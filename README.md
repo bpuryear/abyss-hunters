@@ -16,6 +16,10 @@ In External, a rising stream of bubbles marks an open breach on Sable. Look for 
 
 Run `node tools/crew.js`, `node tools/single.js` and `node tools/pump-watch.js` after the offline build to check entry, pumping, restart, completion and the repair warning.
 
+**Support deck** in Single battle opens Workshop, Quarters and Stores. After the first breach, assign the second crew a job. Their 60 seconds of work are shared across the whole battle. Click **Pause assignment** or change jobs to keep progress. The second crew can work during a main repair. The one-minute forecast assumes no new incidents.
+
+After building offline, run `node tools/support.js` for the desktop check. Run `node tools/support-bench.mjs` and `node tools/support-survival.mjs` for paired simulation trials. Pass 5001 as the first argument to repeat either trial on a second set of seeds.
+
 ## Historical theatres
 
 In a desktop browser open **Historical theatres**, select a year, then choose **Open orders**. The three numbered areas correspond to three assignments. Each setting has its own saved five-day operation. Spend a day to deploy or refit. Return through the gold passage and stay there for 12 seconds after completing the objective. Optional encounters and damage affect later patrols. See [fleet register](docs/evidence/v13/era-register0.png) and [exterior](docs/evidence/v13/era-C05.png).

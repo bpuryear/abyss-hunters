@@ -1,3 +1,4 @@
+import {newSupport} from './support.js'
 // Single battle only. The escort sees public fleet events and the public
 // traffic timetable. The planner receives neither helm orders nor player pose.
 const range=(v,g)=>Math.hypot(v.x-g.x,v.y-g.y)
@@ -5,6 +6,7 @@ const inside=(v,g)=>range(v,g)<=g.radius
 const escort=s=>s.contacts.find(v=>v.id==='C06')
 export function prepareCrossing(s){
   s.single=true
+  s.battle.support??=newSupport()
   s.battle.own.rooms??=[0,0,0]
   const v=escort(s),seed=s.battle.c.seed
   // Keep the original approach for the introductory encounter.

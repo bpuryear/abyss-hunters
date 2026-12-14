@@ -89,3 +89,11 @@ Direct gives 10–60 extra seconds in the encounter. Tender subtracts 15 seconds
 C opens the dedicated exterior desk. An unattended crew waits for a manual decision by default. The player can give one standing order to start pumps or commit a patch on the next breach. That instruction belongs to the crew, so leaving the desk keeps it active. Taking a conflicting job cancels the instruction. The desk reports the actual current job separately from the next one. The log retains acceptance and cancellation messages.
 
 Cinematic mode starts at Sable, cuts to the public event subject and follows the aftermath before returning home. Sable taking damage temporarily has priority. Clock, crew readiness and camera subject remain on the desk. Manual selection in the roster and the filmed subject can differ. Dragging, zooming, switching scale or choosing a camera transfers control to the player. Camera animation uses interpolated game time. The event itself remains abstract.
+
+## Single battle · support crew
+
+The second deck shares the main deck's three water levels. Workshop depends on Drive, Quarters on Helm and Stores on Trim. A support room closes at 50% in its linked section and reopens below that level. An assigned job resumes automatically. Work already completed survives reassignment. All three jobs share 60 seconds of effort per battle. Suspended time costs nothing.
+
+Workshop spends 45 seconds to supply one kit. Quarters spends 15 seconds to clear up to 45 of 600 water units from the fullest section. Stores spends 30 seconds to clear up to 130 across sections. Each job completes once at most. The player can combine Workshop with Quarters or use both drainage jobs, but cannot finish all three.
+
+Flooding resolves first, then main crew completion, then support. A full boat cannot be recovered on that tick. Estimates exclude future incidents and stop at the deadline. A warning indicates the first interruption when a job is projected to remain incomplete.

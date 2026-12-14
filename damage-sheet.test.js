@@ -1,3 +1,4 @@
+import {floodRisk} from './support.js'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {sortie,step,order} from './sim.js'
@@ -55,4 +56,52 @@ test('patch completion identifies the remaining impairment',()=>{
   assert.match(s.battle.patch.result,/Breach sealed.*slow turns/)
   assert.doesNotMatch(s.battle.patch.result,/depth locked/)
   assert.equal(s.repairs,1)
+})
+
+for(const assignment of [0,1,2]){
+  test('support projection tracks actual room water, work and interruptions '+assignment,()=>{
+    const s=twice(),original=structuredClone(s)
+    const forecast=waterPreview(s,undefined,assignment)
+    assert.match(damageSheet(s,false,'support'),/Suspends in 11s/)
+    assert.deepEqual(s,original)
+    order(s,'support',assignment)
+    for(let i=1;i<=60;i++){
+      step(s)
+      if(i===forecast.stall)assert.match(s.log[0],/suspended by flooding/)
+    }
+    assert.deepEqual(s.battle.own,forecast.own)
+    assert.deepEqual(s.battle.support,forecast.support)
+    assert.equal(forecast.stall,assignment===1?11:undefined)
+  })
+}
+
+test('Stores finishing during Helm repair prevents flooding on the final tick',()=>{
+  const s=twice()
+  order(s,'pump')
+  for(let t=159;t<218;t++)step(s)
+  assert.ok(order(s,'support',2))
+  for(let t=218;t<241;t++)step(s)
+  order(s,'pump')
+  for(let t=241;t<246;t++)step(s)
+  assert.equal(s.time,246)
+  assert.equal(s.battle.support.progress[2],28)
+
+  const paused=structuredClone(s)
+  assert.ok(order(paused,'support',-1))
+  assert.equal(floodRisk(s),false)
+  assert.equal(floodRisk(paused),true)
+  assert.equal(waterPreview(paused,1).lost,60)
+  const prediction=waterPreview(s,1)
+  assert.equal(prediction.lost,undefined)
+  for(const branch of [s,paused]){
+    order(branch,'priority',1)
+    order(branch,'repair')
+    for(let i=0;i<60;i++)step(branch)
+    assert.equal(branch.time,306)
+  }
+  assert.equal(paused.result,'loss')
+  assert.equal(s.result,null)
+  assert.equal(s.battle.own.water,290)
+  assert.deepEqual(s.battle.own,prediction.own)
+  assert.deepEqual(s.battle.support,prediction.support)
 })

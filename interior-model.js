@@ -2,7 +2,7 @@ import * as T from 'three'
 
 // Fictional stage set in local metres. The front wall is cut away at z=.8.
 // Static parts share vertex buffers and each room owns its practical lighting.
-export function createInterior(){
+export function createInterior(support=false){
   const root=new T.Group()
   root.userData.rooms=[]
   const oak=0x895737,steel=0x556365,dark=0x213038,iron=0x344349,black=0x121919,brass=0xc18c48
@@ -14,7 +14,7 @@ export function createInterior(){
   for(let room=0;room<3;room++){
     const group=new T.Group()
     group.position.x=(room-1)*10
-    group.name=['Drive','Helm','Trim'][room]
+    group.name=(support?['Workshop','Quarters','Stores']:['Drive','Helm','Trim'])[room]
     root.add(group)
     root.userData.rooms.push(group)
     const buffers=[0,1].map(()=>({p:[],n:[],c:[],i:[]}))
@@ -105,7 +105,150 @@ export function createInterior(){
       box(creamTone,x-.04,-1.21,z+.34,.32,.205,.028,.12)
     }
     const creamTone=0xe3d6b2
-    if(room===0){
+    const walnut=0x57372c,denim=0x426077,ochre=0xb07d34
+    if(support&&room===0){
+      // Tool board with spanners, hammers, a coiled lead and inspection light.
+      box(walnut,-1.57,.58,-1.99,5.98,2.34,.28)
+      box(0x86634a,-1.57,.58,-1.81,5.75,2.12,.11)
+      for(const y of [-.31,1.33])box(black,-1.57,y,-1.7,5.74,.08,.14)
+      for(let i=0;i<6;i++){
+        const x=-4.1+i*.45,y=.03+i*.096
+        box(ivory,x,(1.04+y)*.5,-1.62,.073,1.04-y,.084)
+        part(ring,ivory,x,y,-1.62,.084,.084,.084)
+        box(steel,x,1.049,-1.62,.242,.092,.115)
+        for(const sign of [-1,1])box(ivory,x+sign*.091,1.15,-1.62,.063,.159,.1,sign*-.21)
+      }
+      for(let i=0;i<2;i++){
+        box(ochre,-1.24+i*.56,.52,-1.63,.084,1.06,.12)
+        box(iron,-1.24+i*.56,1.08,-1.63,.46,.19,.168)
+      }
+      for(let i=0;i<3;i++)part(ring,i%2?black:red,.46,.64,-1.58+i*.03,.59-i*.126,.59-i*.126,.47)
+      box(black,.94,.03,-1.56,.076,1.12,.072)
+      box(steel,-1.54,-1.64,-1.17,6.05,1.32,1.69)
+      for(const a of [-3.53,.45])for(let i=0;i<3;i++){
+        const y=-1.19-.427*i
+        box(teal,a,y,-.276,1.87,.382,.16)
+        box(brass,a,y,-.17,.64,.063,.1)
+      }
+      box(black,-1.54,-1.65,-.29,1.78,1.21,.19)
+      box(oak,-1.54,-.87,-1.11,6.19,.21,1.93)
+      box(walnut,-1.54,-.917,-.142,6.19,.091,.053)
+      post(iron,.38,-3.8,-.76,-.61,-.58)
+      box(teal,-3.8,-.476,-.58,.88,.249,.48)
+      for(const x of [-4.04,-3.5])box(steel,x,-.29,-.58,.187,.32,.5)
+      across(ivory,.054,-4.45,-3.2,-.49,-.58)
+      post(brass,.035,-4.41,-.76,-.23,-.58)
+      for(const x of [-2.94,-2.67,-2.4]){
+        post(iron,.115,x,-.76,-.413,-.94)
+        post(creamTone,.12,x,-.678,-.486,-.94)
+      }
+      box(ivory,-.81,-.74,-.696,1.47,.04,.812)
+      pipe(iron,.05,[.78,-.75,-.57],[1.01,.07,-.57])
+      pipe(iron,.05,[1.01,.07,-.57],[.15,.386,-.57])
+      orb(teal,.12,.357,-.57,.31,.215,.31)
+      lamp(0xffdf8a,.12,.223,-.57,.56,.084,.52)
+      sailor(-1.83,.36,denim,navy)
+      // Tall parts cabinet with labelled cubbies and folded coveralls.
+      box(dark,3.25,-.23,-1.21,2.63,4.12,1.52)
+      for(let j=0;j<5;j++)for(let k=0;k<3;k++){
+        const x=2.46+.789*k,y=1.34-j*.735
+        box((j+k)%3?0x485e58:0x705144,x,y,-.39,.741,.686,.21)
+        box(black,x,y-.139,-.246,.447,.068,.12)
+        box(linen,x,y+.083,-.27,.433,.183,.05)
+      }
+      box(red,2.62,-1.95,.19,1.44,.66,.8)
+      box(walnut,2.62,-1.91,.19,1.46,.07,.835)
+      for(const x of [2.28,2.96])box(brass,x,-1.91,.62,.11,.186,.04)
+      across(black,.046,2.41,2.83,-1.534,.19)
+    }else if(support&&room===1){
+      // Stacked bunks with personal books, folded blankets and end ladder.
+      for(const x of [-4.48,-.67])post(steel,.064,x,-2.24,1.79,-.52)
+      for(let j=0;j<3;j++){
+        const y=-1.99+1.21*j
+        box(iron,-2.57,y,-1.29,3.94,.126,1.55)
+        box(creamTone,-2.57,y+.194,-1.29,3.77,.287,1.48)
+        const quilt=[0x775448,denim,0x60705c][j]
+        box(quilt,-2.059,y+.343,-1.263,2.68,.31,1.57)
+        for(const x of [-3.16,-3.01])box(linen,x,y+.343,-1.263,.063,.327,1.58)
+        orb(ivory,-3.939,y+.453,-1.277,.44,.17,.73)
+        across(steel,.042,-4.47,-1.91,y+.64,-.46)
+        post(steel,.04,-1.91,y,y+.64,-.46)
+        lamp(0xffce78,-4.24,y+.899,-1.49,.338,.092,.27)
+      }
+      for(const x of [-1.44,-.782])post(oak,.061,x,-2.27,1.38,-.272)
+      for(let i=0;i<7;i++)across(oak,.064,-1.45,-.78,-2.016+i*.49,-.276)
+      // Wall clock, corkboard, family photographs, crockery and a shared table.
+      disk(walnut,.448,.857,-1.807,.653,.25)
+      disk(creamTone,.448,.857,-1.65,.56,.095)
+      for(let j=0;j<12;j++){
+        const a=j*Math.PI/6
+        box(iron,.448+Math.sin(a)*.456,.857+Math.cos(a)*.456,-1.584,.039,.108,.043,-a)
+      }
+      box(dark,.568,.994,-1.557,.053,.399,.048,-.73)
+      box(dark,.274,.754,-1.551,.052,.415,.051,2.11)
+      box(oak,2.3,.857,-1.877,1.945,1.609,.177)
+      for(let i=0;i<3;i++){
+        const x=1.696+.57*i,y=.841+Math.sin(i*2)*.256,a=.143*(1-i)
+        box(creamTone,x,y,-1.742,.519,.744,.04,a)
+        box(i===1?denim:iron,x,y+.056,-1.702,.413,.478,.04,a)
+        disk(brass,x,y+.334,-1.666,.041,.036)
+      }
+      box(walnut,3.99,.695,-1.796,1.129,1.846,.42)
+      for(let i=0;i<4;i++){
+        const x=3.615+i*.247
+        box([teal,0x943a2e,ochre,navy][i],x,1.041,-1.51,.211,.744,.421)
+        box(ivory,x,1.245,-1.292,.218,.054,.028)
+      }
+      box(oak,2.14,-.952,-.72,4.24,.166,1.443)
+      for(const x of [.43,3.86])post(iron,.105,x,-2.29,-1.01,-.79)
+      for(const x of [.58,2.16,3.62]){
+        post(ivory,.129,x,-.867,-.57,-.53)
+        part(ring,ivory,x+.146,-.701,-.53,.074,.076,.074)
+      }
+      orb(steel,2.919,-.616,-.735,.318,.268,.324)
+      part(ring,iron,2.919,-.377,-.735,.231,.267,.241)
+      pipe(steel,.064,[2.71,-.594,-.735],[2.444,-.332,-.735])
+      for(const x of [.79,3.243]){
+        box(walnut,x,-1.54,.268,1.167,.184,.65)
+        for(const a of [-.37,.37])post(iron,.051,x+a,-2.29,-1.61,.267)
+      }
+      sailor(1.46,-1.396,0x73513b,ivory)
+    }else if(support){
+      // Stencilled food boxes, a rack of small tins and tied cargo.
+      function crate(x,y,z,w,h,d,col){
+        box(col,x,y,z,w,h,d)
+        const face=z+d*.5
+        for(const sign of [-1,1]){
+          box(walnut,x,y+sign*(h*.5-.055),face+.042,w,.108,.08)
+          box(oak,x+sign*(w*.5-.064),y,face+.04,.116,h,.104)
+        }
+        box(ochre,x,y,face+.091,Math.hypot(w-.19,h-.19),.098,.079,Math.atan2(h-.19,w-.19))
+        box(creamTone,x+.19,y+.084,face+.147,.394,.236,.042)
+        box(iron,x+.19,y+.084,face+.175,.217,.047,.019)
+      }
+      for(let j=0;j<3;j++)for(let i=0;i<3-j;i++)
+        crate(-3.921+i*1.562,-1.654+j*1.302,-1.24,1.536,1.28,1.728,[oak,0x986636,0x907356][(j+i)%3])
+      for(let j=0;j<4;j++){
+        const y=-2.13+j*.941
+        box(steel,2.611,y,-1.48,3.9,.11,1.322)
+        for(let k=0;k<8;k++){
+          const x=.986+k*.46,c=[0x943a2e,teal,denim,ochre][(j+Math.floor(k/3))%4]
+          post(c,.379,x,y+.061,y+.741,-1.203)
+          post(ivory,.386,x,y+.251,y+.441,-1.203)
+          post(steel,.401,x,y+.737,y+.791,-1.203)
+        }
+        across(iron,.038,.675,4.56,y+.197,-.769)
+      }
+      for(const x of [.681,2.603,4.531])post(steel,.068,x,-2.284,1.647,-.783)
+      for(let k=0;k<4;k++){
+        const x=2.135+k*.639
+        orb(linen,x,-1.831,.057,.362,.496,.485)
+        post(oak,.18,x,-1.421,-1.34,.059)
+        orb(creamTone,x,-1.285,.057,.163,.127,.176)
+      }
+      for(let j=0;j<3;j++)part(ring,linen,-.072,.968,-1.668+j*.077,.63-j*.12,.679-j*.115,.57)
+      sailor(.479,.259,teal,navy)
+    }else if(room===0){
       // Two heavy cast housings on shared beds with flanged joints.
       box(black,-.18,-2.09,-.81,8.71,.36,2.13)
       for(const x of [-2.55,1.48]){

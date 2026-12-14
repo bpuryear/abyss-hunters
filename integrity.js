@@ -16,7 +16,7 @@ export function integrity(){
 // its budget. Replace arrays so shallow forecast copies cannot wet live rooms.
 const capacity=full/keys.length
 const total=rooms=>rooms[0]+rooms[1]+rooms[2]
-function setWater(m,amount,drain=-1){
+export function setWater(m,amount,drain=-1){
   m.water=Math.max(0,Math.min(full,amount))
   if(!m.rooms || total(m.rooms)===m.water)return
   if(m.water===full || !m.water){

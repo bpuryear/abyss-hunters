@@ -1,6 +1,10 @@
-# Damage control · next design test
+# Damage control · six rooms
 
-**Keep three sections visible and test six selectable rooms.** A room earns its place if damage there changes a decision. The current build tracks three sections with separate water levels and one crew. The six rooms below are proposed gameplay spaces for Sable. They do not describe an actual vessel.
+Version 0.26 implements the paired-room option in Single battle. Workshop provides a kit, Quarters drains the wettest section and Stores drains across sections. Each closes while its linked section is at least half full. See GAME_DESIGN.md for shipped rules and PLAYTESTS.md for results.
+
+## Original design test
+
+**Keep three sections visible and test six selectable rooms.** A room earns its place if damage there changes a decision. The original build tracked three sections with separate water levels and one crew. The six rooms below are proposed gameplay spaces for Sable. They do not describe an actual vessel.
 
 ## Evidence and limits
 

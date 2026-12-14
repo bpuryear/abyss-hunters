@@ -548,3 +548,15 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
  #game.combat #watchPlan{margin-bottom:5px;padding-bottom:6px}
  #game.combat #liveLeg p{margin:4px 0}
 }
+
+#damageSheet .lens button[data-deck]{background:#1d2e33;border-color:#56696b}
+#damageSheet .lens button[data-deck][aria-pressed=true]{background:#bfcebf;color:#182827}
+#damageSheet[data-deck=support] .detailRow{grid-template-columns:25% 31% 1fr}
+#damageSheet button[data-support][aria-pressed=true]{opacity:1;color:#f4cf88;background:#313b35;border-color:#bf9b54}
+#damageSheet[data-deck=support] .roomBar button{flex-direction:column;gap:3px;padding:8px;font-size:12px}
+#damageSheet[data-deck=support] .roomBar span{font-size:12px}
+@media(max-width:1360px){
+ #game.single:has([data-act=damage].assigned) #weather{display:none}
+ #game.single:has([data-act=damage].assigned) #weather+.timer{margin-left:auto}
+}
+#damageSheet .roomBar button.assigned{border-color:#bf9b54;color:#ffda99;background:#343934}

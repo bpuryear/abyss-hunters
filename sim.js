@@ -1,3 +1,4 @@
+import {chooseSupport} from './support.js'
 import {beginPatch,advancePatch,patchSpeed,patchOffer} from './patch.js'
 import {tickDrive} from './drive.js'
 import {weatherAt} from './weather.js'
@@ -97,6 +98,7 @@ function offerRescue(s) {
 }
 
 export function order(s,key,value) {
+  if(key==='support')return chooseSupport(s,value)
   if (s.result) return
   if(s.battle?.traffic&&key==='divert'){
     if(s.repairing)return false
@@ -358,7 +360,10 @@ export function forecast(s,previewPatch=false){
     battle:b?{lastOwn:b.lastOwn,declined:b.declined,patch:b.patch&&{...b.patch},
       pumping:b.pumping,drive:b.drive&&{...b.drive},own:{...b.own},
       priority:b.priority,guided:b.guided}:null}
-  if(previewPatch)beginPatch({...boat,single:s.single,repairs:s.repairs,time:s.time,result:s.result})
+  if(previewPatch&&b){
+    boat.battle.support=b.support
+    beginPatch({...boat,single:s.single,repairs:s.repairs,time:s.time,deadline:s.deadline,result:s.result})
+  }
   const points=[]
   let warning,arrival,trip
   const horizon=s.battle?Math.min(360,s.deadline-s.time):360

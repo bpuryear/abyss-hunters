@@ -1,6 +1,7 @@
+import {floodRisk} from './support.js'
 // One emergency crew assignment per Single battle. Only a fresh incident
 // qualifies. Running the pumps voluntarily leaves the emergency choice open.
-import {full,waterFlow,condition} from './integrity.js'
+import {condition} from './integrity.js'
 export const patchSeconds=30
 export const patchWindow=18
 export const patchSpeed=4
@@ -11,7 +12,7 @@ export function patchOffer(s){
   const left=b.lastOwn+patchWindow-s.time
   if(left<=0||!m[key]||b.declined===b.lastOwn)return
   const benefit=m[key]===1?'restore '+effects[key]:'reduce leak only'
-  const unsafe=m.water+patchSeconds*waterFlow(m,false,false)>=full
+  const unsafe=floodRisk(s,patchSeconds,false)
   return {key,left,benefit,unsafe}
 }
 export function beginPatch(s){

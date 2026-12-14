@@ -1,6 +1,6 @@
 # Open risks
 
-- The cutaway has three fictional rooms. Water is allocated locally under the existing boat-wide flood clock. Isolating a breach has no separate flooding multiplier. Crew figures are static. The 2D fallback omits live camera controls.
+- The six fictional rooms share three flood levels. Water on the support deck represents overflow above 50% in a linked room. A stalled job can remain suspended indefinitely. The Workshop kit has no measured benefit in the current fixed-order survival trials. Water is allocated locally under the existing boat-wide flood clock. Isolating a breach has no separate flooding multiplier. Crew figures are static. The 2D fallback omits live camera controls.
 - The visual history follows Sable only. Other boats retain simplified drifting effects. Single battle scars reset on replay. Streams can overlap, become hard to distinguish at long range and intersect the sail on tight turns. No GPU performance claim follows from the Chromium captures.
 - The emergency patch preview compares sailing time and excludes closures, dwell and subsequent incidents. Early guided departures rarely punish always patching. Delayed departures expose the cost. These runs are scripted and offer no evidence about human comprehension or enjoyment.
 - In 0.15 the old main-route script (1, 3, 2) won 60/96 fresh campaigns at the standard helm order. With the helm set to maximum it won 96/96. The game still offers too little reason to moderate speed. At standard speed, Iceland seed 113 defeated this controller in every order and exit combination.

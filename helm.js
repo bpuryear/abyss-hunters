@@ -1,6 +1,7 @@
+import {floodRisk} from './support.js'
 import {patchSpeed} from './patch.js'
 import {hullState} from './campaign.js'
-import {unsafeRepair,condition,waterFlow,waterLevel,pumpLimit} from './integrity.js'
+import {condition,waterFlow,waterLevel,pumpLimit} from './integrity.js'
 const instruments = [
   {key:'heading', title:'Heading', unit:'°', max:359, interval:10, marks:{0:'N',90:'E',180:'S',270:'W',360:'N'}},
   {key:'speed', title:'Speed', unit:' kn', max:28, interval:1, marks:{0:'0',6:'6',12:'12',18:'18',24:'24',28:'28'}},
@@ -128,7 +129,7 @@ export function mountHelm(container,command){
     repair.title=(b?.pumping?'Stop pumps and engines':'Stop engines')+' and assign the crew to repairs for one minute'
     repair.disabled=!!b?.patch?.remaining||!!s.repairing||!s.repairs||s.hull===100&&!leak
     repair.textContent=b?.patch?.remaining?'Crew busy':s.repairing?'Repairing '+s.repairing+' s':
-      !s.repairs?'No kits':b&&unsafeRepair(b.own)?'Repair risk':'Repair · '+s.repairs+(s.repairs===1?' kit':' kits')
+      !s.repairs?'No kits':b&&floodRisk(s)?'Repair risk':'Repair · '+s.repairs+(s.repairs===1?' kit':' kits')
     bar.parentElement.hidden=!!s.battle
   }
 }

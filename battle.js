@@ -1,3 +1,4 @@
+import {suspended,workrooms,tickSupport} from './support.js'
 import {advancePatch} from './patch.js'
 import {assemble,commit,runTheatre} from './breakwater.js'
 import {advanceRace,newRace} from './rival.js'
@@ -53,6 +54,7 @@ export function contest(s,report,finish,random,working){
   const b=s.battle,v=s.contacts[0]
   let rivalEvent
   b.cue=''
+  const held=suspended(s)
   const ownUpdate=tickIntegrity(b.own,working,b.priority,b.pumping)
   if(working&&!s.repairing)delete b.priority
   if(ownUpdate)message(s,report,ownUpdate,working?'clear':'')
@@ -67,6 +69,12 @@ export function contest(s,report,finish,random,working){
       b.patch.result=result
       message(s,report,'Emergency crew clear. '+result,'clear')
     }
+  }
+  if(s.single&&b.support?.active>=0){
+    const blocked=suspended(s)
+    const room=workrooms[b.support.active]
+    const notice=tickSupport(s)||(blocked!==held&&room+(blocked?' suspended by flooding.':' resumed.'))
+    if(notice)message(s,report,notice,"clear")
   }
   if(b.assigned)return runTheatre(s,report,finish,random)
   if(!b.ended){

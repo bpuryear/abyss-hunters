@@ -1,6 +1,7 @@
+import {suspended,floodRisk} from './support.js'
 import {assignWatch,respond,renderWatch,shotAt,shotElapsed} from './combat-watch.js'
 import {cinematicMotion} from './cinematic-motion.js'
-import {damageSheet,refreshSheet} from './damage-sheet.js'
+import {damageSheet,refreshSheet,supportSummary} from './damage-sheet.js'
 import {breachHistory} from './breach.js'
 import {updateCrew} from './patch-ui.js'
 import {prepareCrossing} from './crossing.js'
@@ -16,7 +17,7 @@ import {band,inBand} from './sector.js'
 import {raceHold} from './rival.js'
 import {readFront,writeFront} from './checkpoint.js'
 import {diagram} from './diagram.js'
-import {unsafeRepair,waterLevel,modules,condition,repairPlan} from './integrity.js'
+import {waterLevel,modules,condition,repairPlan} from './integrity.js'
 import {newFront,advance,sectors} from './front.js'
 import {validFront,hullState,command,doctrine} from './campaign.js'
 import {inside} from './battle.js'
@@ -232,6 +233,11 @@ function refresh(){
     renderWatch(s,$,act,director,focusId)
   }
   act('damage').hidden=!s.single
+  if(s.single){
+    const job=supportSummary(s)
+    act('damage').textContent=job||'Damage [D]'
+    act('damage').classList.toggle('assigned',!!job)
+  }
   act('damage').classList.toggle('leaking',!!s.single&&condition(s.battle.own).flooding)
   $('clock').textContent=clock(s.time)+' / '+clock(s.deadline)
   const icon=paused?'play':'pause'
@@ -643,7 +649,8 @@ const singleOrders=`<p>Norwegian Sea · 1987. Complete the Petrel objective and 
 <p>W watches the current event. Auto camera slows to 1× two seconds before impact in External. Choose Manual camera to keep your own framing.</p>
 <p>Drag to orbit, scroll to zoom. Select a ship to follow it. V switches to the chart. Space pauses. O folds orders.</p>
 <p>Press C for Combat watch. Choose Manual, Pumps or Patch for the next breach. The order applies once and remains queued outside the station. Drag the camera to take over, or turn Cinematic back on.</p>
-<p>Press D to compare water levels and assign a repair to a specific compartment. Once per battle, press J within 18 seconds of a breach to patch one level of damage for one kit. The crew needs 30 seconds at reduced speed with pumps off. Choose Save for later to keep the option for a later breach. Entry times use the encounter clock and exclude future events.</p>
+<p>Press D to switch between Main deck and Support deck. After the first breach the support crew has 60 seconds of work. A section at 50% water suspends its support job. The main crew can work at the same time.</p>
+<p>Compare water levels and assign a repair to a specific compartment. Once per battle, press J within 18 seconds of a breach to patch one level of damage for one kit. The crew needs 30 seconds at reduced speed with pumps off. Choose Save for later to keep the option for a later breach. Entry times use the encounter clock and exclude future events.</p>
 <p>Press B to run the pumps after a breach. They limit speed to 4 kn and leave the leak open. Repair stops the pumps and engines for one minute and uses one kit. Set speed again afterwards.</p>
 <p>This single encounter can be restarted at any time. It does not change your patrol save or campaign.</p>`
 const actions={
@@ -798,6 +805,7 @@ const actions={
     show('Damage control',damageSheet(s),'Back to helm')
     panel.querySelector('[data-act=close]').focus({preventScroll:true})
     const sheet=$('damageSheet')
+    sheet.deckChanged=()=>refreshSheet(sheet,s,sheet.dataset.live==='true')
     import('./interior.js').then(({inspect})=>inspect(sheet,s)).catch(()=>{
       if(sheet.isConnected)sheet.querySelector('.inspectHint').textContent='3D unavailable · Plan view'
     })
@@ -806,7 +814,7 @@ const actions={
   declinePatch:()=>{if(order(s,'declinePatch'))stopReason='';refresh()},
   pump:()=>{order(s,'pump');refresh()},
   repair:()=>{
-    if(s.battle&&unsafeRepair(s.battle.own)){
+    if(s.battle&&floodRisk(s)){
       return show('Flooding warning','<p>The crew must leave the pumps for one minute. At the current leak rate, Sable will flood before repairs finish.</p>'+button('acceptRepair','Start repairs anyway'),'Cancel')
     }
     actions.acceptRepair()
@@ -872,6 +880,16 @@ function settleSheet(action){
 }
 document.onclick=e=>{
   const target=e.target.closest('button')
+  if(target?.dataset.support!==undefined&&s?.single&&panel.open){
+    const sheet=$('damageSheet'),job=Number(target.dataset.support)
+    if(!sheet||sheet.dataset.deck!=='support'||!settleSheet())return
+    if(order(s,'support',job)){
+      sound?.cue(job<0?'crewCancel':'crewAck')
+      refreshSheet(sheet,s,sheet.dataset.live==='true')
+      refresh()
+    }
+    return
+  }
   if(target?.dataset.detail!==undefined&&s?.single&&panel.open){
     const key=target.dataset.detail
     if(!settleSheet(key))return
@@ -880,7 +898,7 @@ document.onclick=e=>{
       actions[key]()
     }else{
       const priority=Number(key)
-      if(unsafeRepair(s.battle.own)){
+      if(floodRisk(s)){
         show('Flooding warning','<p>The crew will be overwhelmed before this repair finishes.</p><button data-confirm-bay="'+priority+'">Start repairs anyway</button>','Cancel')
         return
       }
@@ -945,6 +963,8 @@ window.onresize=()=>{if(s)refresh()}
 document.onvisibilitychange=()=>{if(document.hidden&&s&&!s.result){cancelSeek();if(photo)wasPaused=true;paused=true;refresh()}}
 function tick(){
   const phase=s.phase,danger=s.damage,d=distance(),entry=s.log[0]
+  const held=suspended(s)
+  const priorJob=s.battle?.support?.active
   const finishing=s.repairing===1||s.battle?.patch?.remaining===1
   const active=s.rescue?.active,ready=s.rescue?.ready
   previousPose=publicFrame(s)
@@ -971,9 +991,10 @@ function tick(){
       paused=true
       acc=0
     }
-    if(prefs.assist&&rate>1&&s.single&&(s.battle.lastOwn===s.time||finishing)){
+    const supportEvent=priorJob>=0&&(s.battle.support.active<0||held!==suspended(s))
+    if(prefs.assist&&rate>1&&s.single&&(s.battle.lastOwn===s.time||finishing||supportEvent)){
       paused=true;acc=0
-      stopReason=s.battle.lastOwn===s.time?'Sable hit · D for damage control':'Crew clear · '+condition(s.battle.own).summary
+      stopReason=s.battle.lastOwn===s.time?'Sable hit · D for damage control':supportEvent?s.log[0]:'Crew clear · '+condition(s.battle.own).summary
     }
     if(prefs.assist&&s.battle.drive?.cooldown===60){paused=true;acc=0;stopReason='Drive overheated · cooling'}
     if(station&&!photo)direct()
