@@ -1,3 +1,4 @@
+import {laneReadout} from './watch-line.js'
 import {sailingBoard} from './weather-board.js'
 import {schedule,occupied,blocked} from './traffic.js'
 import {regions,vesselFor,periodOrder} from './regions.js'
@@ -86,6 +87,10 @@ export function renderUnits(s,focusId,$,act){
 
 export function withdrawal(s){
   const {goal:g,battle:b}=s
+  if(s.single){
+    const state=laneReadout(s,b.traffic.diverted?'alternate':'main')
+    if(state.closed)return state.title+' closed · '+state.text
+  }
   if(blocked(s))return g.name+' closed · traffic clears in '+clock(b.traffic.opens-s.time)+' · alternate '+b.traffic.alternate.name
   const gap=Math.hypot(s.x-g.x,s.y-g.y)-g.radius
   if(gap>0)return g.name+' · '+Math.ceil(gap)+' m to circle · hold inside for '+g.hold+' s'

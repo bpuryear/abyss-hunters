@@ -1,0 +1,45 @@
+1987 old { win: true, time: 210, pass: undefined }
+1987 main {
+  win: true,
+  time: 210,
+  pass: {
+    lane: 'alternate',
+    enter: 170,
+    clear: 250,
+    announced: true,
+    holding: true
+  }
+}
+1987 alternate {
+  win: true,
+  time: 261,
+  pass: {
+    lane: 'alternate',
+    enter: 170,
+    clear: 250,
+    announced: true,
+    holding: true,
+    done: true
+  }
+}
+1987 react {
+  win: true,
+  time: 210,
+  pass: {
+    lane: 'alternate',
+    enter: 170,
+    clear: 250,
+    announced: true,
+    holding: true
+  }
+}
+Seeds 1 to 128
+┌─────────┬─────────────┬──────┬──────────────┬────────────┬──────────────┐
+│ (index) │ policy      │ wins │ gainedVsMain │ lostVsMain │ fasterVsMain │
+├─────────┼─────────────┼──────┼──────────────┼────────────┼──────────────┤
+│ 0       │ 'old'       │ 107  │ 0            │ 0          │ 17           │
+│ 1       │ 'main'      │ 107  │ 0            │ 0          │ 0            │
+│ 2       │ 'alternate' │ 104  │ 1            │ 4          │ 60           │
+│ 3       │ 'react'     │ 106  │ 0            │ 1          │ 35           │
+└─────────┴─────────────┴──────┴──────────────┴────────────┴──────────────┘
+Main passes 41 held 128

@@ -1,0 +1,60 @@
+import {clock} from './operations.js'
+import {escortAt} from './crossing.js'
+import {occupied} from './traffic.js'
+
+// The event display follows the original commitment across camera changes.
+export function eventReadout(s){
+  const b=s.battle
+  const id=b.committed??b.lastEvent
+  const v=s.contacts.find(v=>v.id===id)
+  if(!v)return {title:'Torpedoes',text:b.ammo+' aboard'}
+  if(b.pending)return {title:'Torpedo in water',text:v.name+' · '+clock(b.pending-s.time),id}
+  return {title:'Impact · '+clock(v.hit),text:v.name+' · '+(v.loss===2?'Lost':'Damaged'),id}
+}
+
+export function laneReadout(s,lane){
+  const {sweep,traffic:t}=s.battle
+  const crossing=lane==='main'&&occupied(t,s.time)
+  const held=escortAt(s,lane)
+  const inbound=sweep?.lane===lane&&!sweep.done&&!held
+  const title=t[lane].name
+  if(lane==='main'&&(inbound||held)&&s.time<t.opens){
+    const overlaps=sweep.enter<=t.opens&&sweep.clear>=t.closes
+    if(overlaps){
+      const start=Math.min(t.closes,sweep.enter),end=Math.max(t.opens,sweep.clear)
+      if(s.time>=start){
+        const reason=held&&crossing?'Tern + transit':held?'Tern then transit':'Transit then Tern'
+        return {title,text:reason+' · '+clock(end-s.time)+' left',closed:true}
+      }
+      return {title,text:'Tern + transit · '+clock(start)+'–'+clock(end),inbound:true}
+    }
+  }
+  if(held||crossing){
+    const end=Math.max(held?sweep.clear:0,crossing?t.opens:0)
+    const reason=held&&crossing?'Tern + transit':held?'Tern holds':'Transit'
+    return {title,text:reason+' · '+clock(end-s.time)+' left',closed:true}
+  }
+  if(inbound)return {title,text:'Tern inbound · '+clock(sweep.enter)+'–'+clock(sweep.clear),inbound:true}
+  if(lane==='main'&&s.time<t.closes)return {title,text:'Transit · '+clock(t.closes)+'–'+clock(t.opens)}
+  return {title,text:'Open'}
+}
+
+export function updateWatchLine(s,$,act,follow){
+  const event=eventReadout(s)
+  const eventButton=act('watchEvent')
+  eventButton.disabled=!event.id
+  eventButton.firstElementChild.textContent=event.title
+  eventButton.lastElementChild.textContent=event.text
+  eventButton.classList.toggle('live',!!s.battle.pending)
+  act('cuts').textContent=follow?'Camera · Auto':'Camera · Manual'
+  act('cuts').setAttribute('aria-pressed',follow)
+  for(const lane of ['main','alternate']){
+    const info=laneReadout(s,lane)
+    const chosen=s.battle.traffic.diverted===(lane==='alternate')
+    const el=$(lane+'Lane')
+    el.firstElementChild.textContent=(chosen?'◆ ':'')+info.title
+    el.lastElementChild.textContent=info.text
+    el.classList.toggle('closed',!!info.closed)
+    el.classList.toggle('inbound',!!info.inbound)
+  }
+}

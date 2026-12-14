@@ -265,6 +265,22 @@ export function chart(canvas, steer, select){
         }
         c.textAlign='center'
       }
+      const pass=s.battle.sweep
+      if(pass&&!pass.done){
+        const gate=traffic[pass.lane],a=X(gate.x),b=Y(gate.y),r=gate.radius*scale
+        const ship=s.contacts.find(v=>v.id==='C06')
+        c.save()
+        c.lineWidth=2
+        if(!pass.holding){
+          c.setLineDash([3,5])
+          line(X(ship.x),Y(ship.y),a,b,'#ffa864')
+          circle(a,b,r+4,'#ffa864')
+        }else{
+          circle(a,b,r+3,rust,'#b44d3433')
+          for(const k of [-1,1])line(a-r*.73,b+k*r*.73,a+r*.73,b-k*r*.73,rust)
+        }
+        c.restore()
+      }
       if(occupied(traffic,s.time)){
         const cx=X(traffic.main.x),cy=Y(traffic.main.y),r=traffic.main.radius*scale
         c.lineWidth=2

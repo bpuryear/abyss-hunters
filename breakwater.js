@@ -1,3 +1,4 @@
+import {moveEscort,updateCrossing,escortAt} from './crossing.js'
 import {validVoyage,voyageInfo,arrived} from './voyage.js'
 import {newDrive,validDrive} from './drive.js'
 import {seaState,weatherAt} from './weather.js'
@@ -123,7 +124,7 @@ export function runTheatre(s,report,finish,random){
     if(v.role==='Traffic'){
       const t=b.traffic
       moveTransit(v,t,s.time)
-      if(s.time===t.closes||s.time===t.opens)log(s,report,t.main.name+(s.time===t.closes?' closed for traffic.':' open again.'))
+      if(s.time===t.closes||s.time===t.opens)log(s,report,t.main.name+(s.time===t.closes?' closed for traffic.':s.single?' · transit clear.':' open again.'))
       continue
     }
     if(v.loss===2||v.kind==='site')continue
@@ -131,6 +132,7 @@ export function runTheatre(s,report,finish,random){
       v.speed=0
       log(s,report,v.name+' stopped. Machinery flooded.')
     }
+    if(s.single&&v.id==='C06'&&moveEscort(s,v))continue
     if(v.kind==='sub')v.heading=(v.heading+.3)%360
     const a=v.heading*Math.PI/180
     v.x+=Math.sin(a)*v.speed*.514444
@@ -138,6 +140,7 @@ export function runTheatre(s,report,finish,random){
   }
   if(b.pending&&s.time>=b.pending){
     const v=s.contacts.find(v=>v.id===b.committed)
+    if(s.single)b.lastEvent=b.committed
     b.committed=null;b.pending=0
     v.hit=s.time
     v.loss=v.kind==='site'?2:v.loss+1
@@ -155,8 +158,16 @@ export function runTheatre(s,report,finish,random){
       if(condition(b.own).lost){s.hull=0;return finish(s,'loss','Sable foundered.')}
     }
   }
+  if(s.single){
+    const message=updateCrossing(s)
+    if(message){
+      b.report=b.cue?b.report+' '+message:message
+      report(s,b.report)
+    }
+  }
   const g=s.goal
-  b.plan.seconds=b.secured&&!blocked(s)&&Math.hypot(g.x-s.x,g.y-s.y)<=g.radius?b.plan.seconds+1:0
+  const contested=s.single&&escortAt(s,b.traffic.diverted?'alternate':'main')
+  b.plan.seconds=b.secured&&!contested&&!blocked(s)&&Math.hypot(g.x-s.x,g.y-s.y)<=g.radius?b.plan.seconds+1:0
   s.progress=b.secured ? .5+.5*b.plan.seconds/g.hold : 0
   if(b.plan.seconds===g.hold)return finish(s,'win',b.rival+' objective complete. Sable cleared '+g.name+'.')
   if(s.time>=s.deadline)return finish(s,'loss',b.secured?'Withdrawal window closed.':'Assignment expired.')

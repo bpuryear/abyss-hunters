@@ -1,3 +1,5 @@
+import {prepareCrossing} from './crossing.js'
+import {eventReadout,updateWatchLine} from './watch-line.js'
 import {watchReport} from './voyage.js'
 import {openVoyage} from './voyage-ui.js'
 import {registerSheet} from './region-ui.js'
@@ -134,6 +136,7 @@ function start(state){
   recentCourse.length=0
   visual.reset();previousPose=null;render?.reset()
   $("game").classList.remove("folded","wide")
+  $('game').classList.toggle('single',!!state.single)
   focusId=null;selectedId=state.battle?.selected??null;s=state;paused=false;rate=1;acc=0;frames=[];last=performance.now()
   $('mission').textContent=missionName(s)
   document.title='Project Abyss — '+missionName(s)
@@ -299,9 +302,15 @@ function refresh(){
   $('hint').textContent=(paused?'PAUSED · Space to resume   ':'')+(s.damage||
     (paused?'':external?'Drag to orbit   ·   Scroll to zoom':'Click to steer   ·   Drag to pan   ·   Scroll to zoom'))
   if(external&&paused&&!s.damage)$('hint').textContent=s.battle?'PAUSED · Space to resume':'PAUSED · '+instruction+'  [V] Chart'
-  if(seeking)$('hint').textContent='32× · Running to next event · N to stop'
+  if(seeking)$('hint').textContent=rate+'× · Running to next event · N to stop'
   if(paused&&stopReason)$('hint').textContent='PAUSED · '+stopReason
   $('hint').classList.toggle('alarm',!!s.damage||paused)
+  if(s.single){
+    updateWatchLine(s,$,act,prefs.followHits)
+    act('changeLane').disabled=!!s.repairing
+    if(!paused&&!seeking&&!s.damage&&s.followNotice&&rate===1&&s.time<s.followNotice.until)
+      $('hint').textContent='1× · '+s.followNotice.text
+  }
   updateHelm(s,projection)
   if(!$('map').hidden)map.draw(s,selectedId,projection)
 }
@@ -420,7 +429,7 @@ function records(){
 }
 // Replaying a leg preserves the operation seed and the cost of the departure choice.
 function replay(){
-  if(s.single)return actions.single()
+  if(s.single)return actions.single(s.battle.c.seed)
   start(s.battle?sortie(s.battle.c,s.battle.index):s.operation?nextPatrol({...s.operation.prior,result:'win'},s.operation.refit):create(s.seed))
 }
 function dock(){
@@ -442,7 +451,7 @@ function summary(){
   if(s.single){
     show(won?'Passage cleared':'Battle lost',
       '<p id="reason"></p><div class="summary"><span>Time under way</span><b>'+clock(s.time)+'</b><span>Sable</span><b>'+hullState(s)+'</b><span>Repair kits left</span><b>'+s.repairs+'</b></div>'+
-      button('single','Fight again')+button('home','Title screen'),'')
+      button('replay','Replay')+button('shuffleBattle','New conditions')+button('home','Title screen'),'')
     $('reason').textContent=s.reason
     return
   }
@@ -572,6 +581,8 @@ function capture(){
   },'image/png')
 }
 const singleOrders=`<p>Norwegian Sea · 1987. Complete the Petrel objective and hold Sable inside the gold return circle for 12 seconds. If traffic closes the passage, wait or use the alternate.</p>
+<p>Tern can move to hold one return circle. An amber ring marks its approach. A red cross resets your hold. Passage times use the battle clock. The diamond marks your selected route.</p>
+<p>W watches the current event. Auto camera slows to 1× two seconds before impact in External. Choose Manual camera to keep your own framing.</p>
 <p>Drag to orbit, scroll to zoom. Select a ship to follow it. V switches to the chart. Space pauses. O folds orders.</p>
 <p>Press B to run the pumps after a breach. They limit speed to 4 kn and leave the leak open. Repair stops the pumps and engines for one minute and uses one kit. Set speed again afterwards.</p>
 <p>This single encounter can be restarted at any time. It does not change your patrol save or campaign.</p>`
@@ -584,9 +595,9 @@ const actions={
     refresh()
   },
   campaign,returnLine:campaign,periods,inspectHull,
-  single:()=>{
-    const state=sortie(newTheatre(1987,2),0)
-    state.single=true
+  shuffleBattle:()=>actions.single(crypto.getRandomValues(new Uint32Array(1))[0]),
+  single:(seed=1987)=>{
+    const state=prepareCrossing(sortie(newTheatre(seed,2),0))
     inset=true
     start(state)
     return actions.external()
@@ -669,9 +680,10 @@ const actions={
     $('scale').value=prefs.scale;$('scale').onchange=e=>{prefs.scale=+e.target.value;options()}
     $('volume').oninput=e=>{prefs.volume=e.target.value/100;options()}
   },
-  menu:()=>show(s.single?'Single battle paused':'Patrol paused',(s.single?'<p>This encounter is unsaved. Your patrol checkpoint stays intact.</p>':button('save','Save patrol'))+button('settings','Settings')+button('restart','Restart patrol')+button('quit','Return to title'),'Resume'),
+  menu:()=>show(s.single?'Single battle paused':'Patrol paused',(s.single?'<p>Encounter '+s.battle.c.seed+' · Unsaved. Your patrol checkpoint stays intact.</p>'+button('newBattle','New conditions'):button('save','Save patrol'))+button('settings','Settings')+button('restart','Restart patrol')+button('quit','Return to title'),'Resume'),
   close:()=>panel.close(),
   save:()=>{const ok=savePatrol(s);sound.cue('save');show(ok?'Patrol saved':'Storage unavailable',ok?'Continue from the title screen on this browser.':'The patrol is still running.','Back to patrol')},
+  newBattle:()=>show('Change conditions?',button('shuffleBattle','Leave this battle and start another'),'Cancel'),
   restart:()=>show('Restart patrol?',button('replay','Discard current run and restart'),'Cancel'),
   quit:()=>show('Leave patrol?',button('home','Leave without saving')+(s.single?'':button('saveHome','Save and leave')),'Cancel'),
   home,saveHome:()=>savePatrol(s)?home():actions.save(),
@@ -696,6 +708,16 @@ const actions={
   },
   acceptRepair:()=>{panel.close();order(s,'repair');refresh()},
   level:()=>{if(s.goal.level!==undefined&&!s.battle.own.trim)order(s,'depth',s.goal.level);refresh()},
+  changeLane:()=>actions.switchLane(),
+  cuts:()=>{prefs.followHits=!prefs.followHits;options();refresh()},
+  watchEvent:async()=>{
+    if(!s?.single)return
+    const id=eventReadout(s).id
+    if(!id)return
+    focusId=id
+    if(!external)await actions.external()
+    render?.cut();refresh()
+  },
   switchLane:()=>{order(s,'divert');refresh()},
   guide:guideOrder,
   course:()=>{
@@ -768,7 +790,7 @@ document.onkeydown=e=>{
     return
   }
   if(external&&e.code==='KeyP'){e.preventDefault();setPhoto(true);return}
-  const a={Space:'pause',KeyB:'pump',KeyO:'fold',KeyM:'wide',KeyN:'nextEvent',KeyT:'rate',KeyV:external?'chart':'external',Escape:'menu'}[e.code]
+  const a={Space:'pause',KeyW:'watchEvent',KeyB:'pump',KeyO:'fold',KeyM:'wide',KeyN:'nextEvent',KeyT:'rate',KeyV:external?'chart':'external',Escape:'menu'}[e.code]
   if(a){e.preventDefault();actions[a]()}
 }
 window.onresize=()=>{if(s)refresh()}
@@ -785,6 +807,7 @@ function tick(){
   step(s)
   render?.sample(s)
   if(s.battle?.cue)sound.cue(s.battle.cue)
+  if(s.single&&s.battle.secured===s.time)sound.cue('secured')
   if(s.result){
     sound.cue(s.result)
     summary()
@@ -797,9 +820,13 @@ function tick(){
       paused=true
       acc=0
     }
-    if(prefs.assist&&s.battle.drive?.cooldown===60){paused=true;acc=0}
+    if(prefs.assist&&s.battle.drive?.cooldown===60){paused=true;acc=0;stopReason='Drive overheated · cooling'}
     const event=external&&prefs.followHits&&cameraEvent(s)
     if(event){
+      if(s.single){
+        const text=event.preview?'Following '+subjectName(s,event.id):event.id?'Impact · '+subjectName(s,event.id):'Sable hit'
+        s.followNotice={text,until:s.time+4}
+      }
       focusId=event.id
       render.cut()
       // End this compressed batch exactly on the event, then stay live.

@@ -139,6 +139,8 @@ export function createSound() {
         const spray = envelope(pan(master, side * .74), .72, ctx.currentTime, .23, 3)
         hiss(spray, 1600 + side * 350, .68, 3 + side, 3)
       }
+    } else if (name === 'secured') {
+      for(const [i,hz] of [392,494,587].entries())note(master,hz,.079,.46+i*.135,.46)
     } else if (name === 'clear') {
       burst(master, 1840, .18, .29)
       note(master, 660, .12, .02, .54)

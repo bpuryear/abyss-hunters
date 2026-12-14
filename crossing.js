@@ -1,0 +1,89 @@
+// Single battle only. The escort sees public fleet events and the public
+// traffic timetable. The planner receives neither helm orders nor player pose.
+const range=(v,g)=>Math.hypot(v.x-g.x,v.y-g.y)
+const inside=(v,g)=>range(v,g)<=g.radius
+const escort=s=>s.contacts.find(v=>v.id==='C06')
+export function prepareCrossing(s){
+  s.single=true
+  const v=escort(s),seed=s.battle.c.seed
+  // Keep the original approach for the introductory encounter.
+  if(seed!==1987){
+    const mix=Math.imul(seed,2654435761)>>>0
+    v.x=(mix&1?1:-1)*(350+(mix>>>8)%460)
+    v.y=480+(mix>>>17)%340
+    v.heading=v.x>0?283:77
+  }
+  return s
+}
+
+function sail(v,g){
+  const wanted=Math.atan2(g.x-v.x,g.y-v.y)*180/Math.PI
+  const turn=(wanted-v.heading+540)%360-180
+  v.heading=(v.heading+Math.max(-2,Math.min(2,turn))+360)%360
+  v.speed=Math.min(14,v.speed+.16)
+}
+function travel(v,g){
+  if(g)sail(v,g)
+  else v.speed=Math.max(7,v.speed-.25)
+  const a=v.heading*Math.PI/180
+  v.x+=Math.sin(a)*v.speed*.514444
+  v.y+=Math.cos(a)*v.speed*.514444
+}
+// Use the same discrete motion for the live pass and the chart's estimate.
+function crossingTimes(ship,gate,now){
+  const v={...ship}
+  let enter
+  for(let dt=0;dt<480;dt++){
+    if(inside(v,gate))enter??=now+dt
+    else if(enter!==undefined)return {enter,clear:now+dt}
+    travel(v,enter===undefined?gate:null)
+  }
+}
+export function chooseCrossing(v,t,now){
+  const options=[]
+  for(const lane of ['main','alternate']){
+    const span=crossingTimes(v,t[lane],now)
+    if(!span)continue
+    const overlap=lane==='main'?Math.max(0,Math.min(t.opens,span.clear)-Math.max(t.closes,span.enter)):0
+    options.push({lane,...span,cost:span.enter+overlap*.35})
+  }
+  return options.sort((a,b)=>a.cost-b.cost)[0]
+}
+
+export function moveEscort(s,v){
+  const {sweep,traffic}=s.battle
+  if(!sweep||sweep.done||v.loss)return false
+  travel(v,s.time<=sweep.enter?traffic[sweep.lane]:null)
+  return true
+}
+export function escortAt(s,lane){
+  const sweep=s.battle.sweep
+  return !!sweep&&!sweep.done&&sweep.lane===lane&&inside(escort(s),s.battle.traffic[lane])
+}
+
+export function updateCrossing(s){
+  const b=s.battle,v=escort(s)
+  if(!b.sweep){
+    if(v.loss||!s.contacts.some(c=>c.hit===s.time))return
+    const choice=chooseCrossing(v,b.traffic,s.time)
+    if(!choice)return
+    b.sweep={lane:choice.lane,enter:choice.enter,clear:choice.clear}
+  }
+  const pass=b.sweep
+  if(pass.done)return
+  const gate=b.traffic[pass.lane]
+  if(v.loss||s.time>=pass.clear){
+    pass.done=true
+    return 'Tern off station · '+gate.name+'.'
+  }
+  if(inside(v,gate)){
+    if(!pass.holding){
+      pass.holding=true
+      const interrupted=b.plan.seconds&&pass.lane===(b.traffic.diverted?'alternate':'main')
+      return 'Tern holds '+gate.name+'.'+(interrupted?' Hold reset.':'')
+    }
+  }else if(!pass.announced){
+    pass.announced=true
+    return 'Tern inbound · '+gate.name+'.'
+  }
+}

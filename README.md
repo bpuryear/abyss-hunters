@@ -2,6 +2,8 @@
 
 Choose **Single battle** for a live, repeatable Norwegian Sea encounter. It opens in External with a chart inset. **Space** pauses, **V** changes view, **O** folds orders and **Esc** lets you restart. The single battle is unsaved and leaves existing patrols intact.
 
+The row above the helm follows the current combat event even when you select a different contact. **W** watches the event, and **Camera · Auto** lets you switch to manual control. The diamond marks the chosen return passage. Watch for Tern approaching a circle and use **Switch passage** to change the route. Changing passage restarts the hold. **Replay** repeats the encounter, while **New conditions** varies the weather, ship traffic and Tern’s starting position. See the [combat survey and playtest results](docs/COMBAT_SURVEY.md).
+
 After a breach, check the water trend at the helm. Use **B** or **Pump** to run pumps while moving. Sable slows toward a 4 kn limit and keeps the current speed order. A dry reading can coexist with an open leak. Stop pumping to regain speed. A repair takes the same crew off pumps, stops propulsion and consumes one kit. If flooding would overwhelm the boat before the repair finishes, the game asks before starting work. Later incidents can still change the outcome.
 
 Run `node tools/single.js` and `node tools/pump-watch.js` after the offline build to check entry, pumping, restart, completion and the repair warning.

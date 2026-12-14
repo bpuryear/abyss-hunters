@@ -48,6 +48,7 @@ export function cameraEvent(s){
   if(b.assigned){
     const unit=s.contacts.find(v=>v.hit===s.time)
     if(unit)return {id:unit.id}
+    if(s.single&&b.committed&&b.pending-s.time===2)return {id:b.committed,preview:true}
   }
   if(b.lastFoe===s.time||b.ended===s.time&&b.sunk)return {id:'C04'}
 }

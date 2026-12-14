@@ -439,3 +439,23 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
 .exterior.wide #map{width:min(40vw,780px);height:min(max(305px,60%),570px);bottom:54px}
 .exterior.wide #hint{max-width:48%;bottom:52px}
 @media(max-width:1360px){#top:has([data-act=fold]:not([hidden])) .nameplate{display:none}}
+
+/* The event and passage records remain at the helm in either view. */
+#watchLine{display:none}
+#game.single:not(.photo){grid-template-rows:48px minmax(310px,1fr) 46px auto}
+#game.single.folded:not(.photo){grid-template-rows:48px minmax(310px,1fr) 46px 32px auto}
+.single:not(.photo) #watchLine{display:grid;grid-column:1/-1;grid-template-columns:1fr auto 1.16fr 1.16fr auto;align-items:center;padding:0 14px;gap:14px;border-block:1px solid #65736b;background:#162020;color:#d2dfd6}
+#watchLine>div{border-left:1px solid #465756;padding-left:16px}
+#watchLine small,#watchLine strong{display:block;text-align:left;font:500 13px/1.35 var(--mono)}
+#watchLine small{font:600 11px/1.4 var(--display);letter-spacing:.09em;text-transform:uppercase;color:#9bbaad}
+#watchLine .closed strong{color:#ffa489}
+#watchLine .inbound strong,#watchLine .live strong{color:#ffcb7b}
+#watchLine button{font-size:13px;padding:6px 12px}
+#watchLine [data-act=watchEvent]{padding:2px 8px;border-left:3px solid #8db9ac}
+#watchLine [data-act=watchEvent]:disabled{background:none;opacity:1;box-shadow:none;border-color:transparent}
+#watchLine [data-act=watchEvent].live{border-left-color:#ffc374}
+#watchLine [data-act=cuts][aria-pressed=true]{color:#9cdbc3}
+.single #traffic{display:none}
+/* Reserve the bottom of the exterior for time and pause notices. */
+#game.single.exterior #stage #hint{bottom:10px;max-width:calc(100% - 540px)}
+.single.exterior #battle{max-height:calc(100% - 68px)}
