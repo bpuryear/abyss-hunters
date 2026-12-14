@@ -1,5 +1,8 @@
 import {forecast,rendezvous,stationFor,tugClearance} from './sim.js'
-export function chart(canvas, steer){
+import {terrain} from './terrain.js'
+export function chart(canvas, steer, select){
+  const relief=terrain()
+  let hits=[]
   const c=canvas.getContext('2d')
   let zoom=1,follow=false,focus={x:4100,y:2900},scale,w,h,drag
   function adjust(action){
@@ -10,10 +13,13 @@ export function chart(canvas, steer){
   canvas.onwheel=e=>{e.preventDefault();adjust(e.deltaY<0?'in':'out')}
   canvas.onpointerdown=e=>{
     canvas.setPointerCapture(e.pointerId)
-    drag={x:e.offsetX,y:e.offsetY,...{start:focus}}
+    drag={x:e.offsetX,y:e.offsetY,start:focus}
   }
   canvas.onpointermove=e=>{
-    if(!drag)return
+    if(!drag){
+      canvas.style.cursor=hits.some(v=>Math.hypot(e.offsetX-v.x,e.offsetY-v.y)<18)?'pointer':'crosshair'
+      return
+    }
     const dx=e.offsetX-drag.x,dy=e.offsetY-drag.y
     if(Math.hypot(dx,dy)>5||drag.moved){
       drag.moved=true;follow=false
@@ -22,7 +28,10 @@ export function chart(canvas, steer){
   }
   canvas.onpointercancel=()=>drag=null
   canvas.onpointerup=e=>{
-    if(drag&&!drag.moved)steer({x:focus.x+(e.offsetX-w/2)/scale,y:focus.y-(e.offsetY-h/2)/scale})
+    const hit=hits.find(v=>Math.hypot(e.offsetX-v.x,e.offsetY-v.y)<18 ||
+      (e.offsetX>=v.l&&e.offsetX<=v.r&&Math.abs(e.offsetY-v.ly)<12))
+    if(drag&&!drag.moved&&hit&&select)select(hit.id)
+    else if(drag&&!drag.moved)steer({x:focus.x+(e.offsetX-w/2)/scale,y:focus.y-(e.offsetY-h/2)/scale})
     drag=null
   }
   const X=x=>w/2+(x-focus.x)*scale,Y=y=>h/2-(y-focus.y)*scale
@@ -33,44 +42,77 @@ export function chart(canvas, steer){
   function line(x,y,a,b,color){
     c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.strokeStyle=color;c.stroke()
   }
-  function label(t,x,y,color='#b5d6d4'){
-    c.strokeStyle='#081e28';c.lineWidth=3;c.strokeText(t,x,y);c.lineWidth=1;c.fillStyle=color;c.fillText(t,x,y)
+  const cream='#f3ebd3',gold='#ffce77',mint='#a6efca',rust='#e29275'
+  const mono='500 14px "IBM Plex Mono",monospace',sans='600 14px "Libre Franklin",sans-serif'
+  function label(t,x,y,color=cream,font=mono){
+    c.font=font;c.lineJoin='round'
+    c.strokeStyle='#132326';c.lineWidth=4;c.strokeText(t,x,y);c.lineWidth=1;c.fillStyle=color;c.fillText(t,x,y)
   }
-  function draw(s){
+  function rose(){
+    c.save()
+    const r=Math.min(44,w*.062,h*.075)
+    c.translate(r+26,r+40)
+    circle(0,0,r,'#a2b9a580')
+    circle(0,0,r*.72,'#a2b9a54a')
+    for(let i=0;i<72;i++){
+      line(0,-r,0,-r*(i%6?i%2?.95:.9:.78),'#bdc9afaa')
+      c.rotate(Math.PI/36)
+    }
+    for(let i=0;i<8;i++){
+      const end=-r*(i%2?.42:i===0?1.07:.7)
+      for(const sign of [-1,1]){
+        c.beginPath();c.moveTo(0,0);c.lineTo(sign*4,-4);c.lineTo(0,end);c.closePath()
+        c.fillStyle=sign===1?'#adc1ad':'#213031';c.fill()
+        c.strokeStyle='#adc1ad';c.lineWidth=.65;c.stroke()
+      }
+      c.rotate(Math.PI/4)
+    }
+    c.textAlign='center'
+    label('N',0,-r-9)
+    c.restore()
+  }
+  function draw(s,selectedId){
     w=canvas.clientWidth;h=canvas.clientHeight
+    if(!w||!h)return
     const ratio=Math.min(devicePixelRatio,2)
     if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){
       canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)
     }
     c.setTransform(ratio,0,0,ratio,0,0)
-    c.fillStyle='#091f2a';c.fillRect(0,0,w,h)
-    c.font='12px "IBM Plex Mono"'
     if(follow)focus={x:s.x,y:s.y}
-    scale=zoom*Math.min(w/12400,h/10200)
-    const km=scale*1000
-    for(let x=X(0)%km;x<w;x+=km)line(x,0,x,h,'#183842')
-    for(let y=Y(0)%km;y<h;y+=km)line(0,y,w,y,'#183842')
-    for(const a of s.hazards){
-      const x=X(a.x),y=Y(a.y),r=a.radius*scale
-      for(let i=5;i>=1;i--){
-        c.beginPath()
-        for(let j=0;j<=100;j++){
-          const t=j*Math.PI/50,d=r*(1+i*.23+(.13*Math.sin(3*t+a.x)+.09*Math.cos(5*t+i*.3)+.05*Math.sin(10*t))*Math.sqrt(i))
-          c.lineTo(x+d*Math.cos(t),y+d*Math.sin(t)*.98)
-        }
-        c.strokeStyle='#38606580';c.stroke();c.fillStyle='#447a7b13';c.fill()
-      }
-      circle(x,y,r,'#ce9b68','#b8895026')
-      c.save();c.clip()
-      for(let j=-2*r;j<2*r;j+=8)line(x+j-r,y+r,x+j+r,y-r,'#eaaa6433')
-      c.restore()
-      const busy=[s,...s.contacts].some(v=>Math.abs(X(v.x)-x)<60&&Math.abs(Y(v.y)-y)<34)
-      const ly=busy?y-r-17:y
-      c.textAlign='center'
-      if(km>=36)label(a.name,x,ly-3,'#ffd2a1')
-      label('≤ '+(a.limit??60)+' m',x,ly+(km>=36?13:4),'#ffd2a1')
+    scale=zoom*Math.min((w-36)/12400,(h-82)/10200)
+    if(scale<=0)return
+    relief(c,s.hazards,focus,w,h,scale,ratio)
+    const km=scale*1000,step=km<34?2000:km>165?500:1000,unit=step*scale
+    const ink='#b1beb2',grid='#93b2a332'
+    const small='12px "IBM Plex Mono", monospace'
+    c.textAlign='center'
+    for(let i=Math.ceil((focus.x-w/2/scale)/step);X(i*step)<w;i++){
+      const x=Math.round(X(i*step))+.5
+      line(x,0,x,h,grid)
+      for(let j=0;j<5;j++)line(x+j*unit/5,0,x+j*unit/5,j?4:10,ink)
+      if(x>Math.min(128,56+w*.12)&&x<w-24&&i%Math.ceil(74/unit)===0)label(i*step/1000+'',x,25,ink,small)
     }
-    const x=X(s.x),y=Y(s.y),g=s.goal,gx=X(g.x),gy=Y(g.y),orange='#ff8353'
+    for(let i=Math.ceil((focus.y-h/2/scale)/step);Y(i*step)>0;i++){
+      const y=Math.round(Y(i*step))+.5
+      line(0,y,w,y,grid)
+      for(let j=0;j<5;j++)line(0,y+j*unit/5,j?4:10,y+j*unit/5,ink)
+      if(y>142&&y<h-92&&i%Math.ceil(62/unit)===0)label(i*step/1000+'',23,y+4,ink,small)
+    }
+    rose()
+    const x=X(s.x),y=Y(s.y),g=s.goal,gx=X(g.x),gy=Y(g.y)
+    const vessels=[s,...s.contacts]
+    for(const a of s.hazards){
+      const cx=X(a.x),cy=Y(a.y),r=a.radius*scale
+      circle(cx,cy,r,rust,'#bd573422')
+      c.save();c.clip()
+      for(let j=-2*r;j<2*r;j+=8)line(cx+j-r,cy+r,cx+j+r,cy-r,'#ed99734a')
+      c.restore()
+      const busy=vessels.some(v=>Math.abs(X(v.x)-cx)<74&&Math.abs(Y(v.y)-cy)<40)
+      const ly=busy?cy-r-26:cy
+      if(km>=38)label(a.name,cx,ly-4,'#ffd0ab','14px "Libre Baskerville",serif' )
+      label('≤'+a.limit+' m',cx,ly+(km>=38?14:4),'#ffc19e')
+    }
     if(s.rescue&&!s.rescued){
       const alt=s.rescue.active?rendezvous:s.rescue
       const ax=X(alt.x),ay=Y(alt.y),r=alt.radius*scale
@@ -78,35 +120,43 @@ export function chart(canvas, steer){
       circle(ax,ay,r,'#95dace','#95dace14')
       line(ax,ay,gx,gy,'#95dace66')
       c.setLineDash([])
-      c.textAlign='center'
-      label(alt.name.toUpperCase(),ax,ay+(ay>h*.75?-r-8:r+16),'#95dace')
+      label(alt.name,ax,ay+(ay>h*.75?-r-8:r+16),'#95dace',sans)
     }
-    circle(gx,gy,g.radius*scale,orange,'#ff642522')
-    c.textAlign='center';label(g.name.toUpperCase(),gx,gy-g.radius*scale-10,orange)
-    c.setLineDash([5,6]);line(x,y,gx,gy,'#ff966585');c.setLineDash([])
+    const radius=g.radius*scale
+    c.setLineDash([7,5]);line(x,y,gx,gy,'#ffce77aa');c.setLineDash([])
+    c.lineWidth=1.6
+    circle(gx,gy,radius,gold,'#efad2c19')
+    for(let i=-1;i<=1;i+=2){
+      line(gx+i*(radius-5),gy,gx+i*(radius+5),gy,gold)
+      line(gx,gy+i*(radius-5),gx,gy+i*(radius+5),gold)
+    }
+    c.lineWidth=1
+    circle(gx,gy,2,gold,gold)
+    const goalY=gy-radius<54?gy+radius+22:gy-radius-13
+    label(g.name.toUpperCase(),gx,goalY,gold,sans)
     if(s.rescue?.ready&&!s.rescued){
       const station=stationFor(s.rescue)
-      circle(X(station.x),Y(station.y),tugClearance*scale,'#ff7654','#ff552240')
-    }
-    for(const v of s.contacts){
-      const a=X(v.x),b=Y(v.y),color=v.kind==='sub'?'#ffae96':'#91c8e2'
-      circle(a,b,9+km*.55*(1-v.confidence),color+'77',color+'18')
-      c.save();c.translate(a,b);c.rotate(v.heading*Math.PI/180)
-      c.strokeStyle=color;c.strokeRect(-4,-7,8,14);line(0,-7,0,-19,color);c.restore()
-      const left=a<x&&x-a<65&&Math.abs(b-y)<42
-      c.textAlign=left?'right':'left'
-      label(v.id,a+(left?-13:13),b+5,color)
+      circle(X(station.x),Y(station.y),tugClearance*scale,rust,'#ff552240')
     }
     const {points,warning}=forecast(s)
     let last={x,y}
     c.textAlign='left'
     for(const point of points){
       const a=X(point.x),b=Y(point.y)
-      const color=warning&&point.t>=warning.t?'#ff7853':'#93ffe5'
-      line(last.x,last.y,a,b,color)
+      const color=warning&&point.t>=warning.t?'#ff7853':mint
+      c.lineWidth=1.7;line(last.x,last.y,a,b,color);c.lineWidth=1
       if(point.t%60===0 && Math.hypot(a-x,b-y)>22){
-        circle(a,b,2,color,'#081e28')
-        if(point.t===360)label('+6m',a+6,b-6,color)
+        circle(a,b,2,color,'#172b29')
+        if(point.t===360&&km>=30&&Math.hypot(a-x,b-y)>64){
+          const width=54
+          for(const [dx,dy] of [[9,14],[9,-9],[-62,-9],[-62,14]]){
+            const cx=a+dx+width/2,cy=b+dy-5
+            if(cx+width/2>w||cx<width/2||cy<30||cy>h-50)continue
+            if([...s.hazards,...vessels,g].some(v=>Math.abs(X(v.x)-cx)<74&&Math.abs(Y(v.y)-cy)<28))continue
+            label('+6 min',a+dx,b+dy,color)
+            break
+          }
+        }
       }
       last={x:a,y:b}
     }
@@ -115,11 +165,42 @@ export function chart(canvas, steer){
       circle(a,b,9,'#ff9254','#662e1e')
       c.textAlign='center';label('!',a,b+4,'#ffdcb5')
     }
-    c.save();c.translate(x,y);c.rotate(s.heading*Math.PI/180);c.beginPath()
-    c.moveTo(0,-13);c.lineTo(8,10);c.lineTo(0,6);c.lineTo(-8,10);c.closePath();c.fillStyle='#8effde';c.fill();c.restore()
-    circle(x,y,17,'#82ffe1aa')
-    c.textAlign='center';label('SABLE',x,y+33,'#8effde')
-    c.textAlign='left';label('↑ N',18,27);label('1 km',18,48);line(18,55,18+km,55,'#aac3c1')
+    hits=[]
+    for(const v of s.contacts){
+      const a=X(v.x),b=Y(v.y),color=v.kind==='sub'?'#ffae96':'#bddeed'
+      const selected=v.id===selectedId
+      c.setLineDash([3,4])
+      circle(a,b,12+km*.55*(1-v.confidence)**2,color+'aa',color+'10')
+      c.setLineDash([])
+      c.save();c.translate(a,b)
+      if(selected){
+        for(let j=0;j<4;j++){
+          line(-17,-17,-10,-17,cream);line(-17,-17,-17,-10,cream);c.rotate(Math.PI/2)
+        }
+      }
+      c.rotate(v.heading*Math.PI/180)
+      c.lineWidth=1.6
+      line(0,-7,0,-24,color)
+      c.beginPath();c.moveTo(0,-9);c.lineTo(5,-3);c.lineTo(5,7);c.lineTo(-5,7);c.lineTo(-5,-3);c.closePath()
+      c.fillStyle=selected?color:'#132326';c.fill();c.strokeStyle=color;c.stroke()
+      c.restore()
+      const left=a>w-64||(a<x&&x-a<75&&Math.abs(b-y)<42)
+      c.textAlign=left?'right':'left'
+      const l=a+(left?-60:28)
+      label(v.id,left?l+30:l,b+5,selected?cream:color)
+      hits.push({id:v.id,x:a,y:b,l,r:l+30,ly:b})
+    }
+    c.save();c.translate(x,y);c.rotate(s.heading*Math.PI/180)
+    circle(0,0,15,mint,'#122923')
+    c.beginPath();c.moveTo(0,-12);c.lineTo(7,9);c.lineTo(0,5);c.lineTo(-7,9);c.closePath();c.fillStyle=mint;c.fill()
+    c.restore()
+    c.textAlign='center';label('SABLE',x,y+33,mint,sans)
+    c.textAlign='left'
+    const bar=unit*(unit>140?.5:1)
+    const baseline=h-48
+    label((bar/km).toFixed(2).replace(/\.?0+$/,'')+' km',22,baseline-11,ink)
+    c.strokeStyle=ink;c.strokeRect(22,baseline-5,bar,5)
+    for(let j=0;j<4;j+=2)c.fillRect(22+j*bar/4,baseline-5,bar/4,5)
   }
   return {draw,adjust}
 }

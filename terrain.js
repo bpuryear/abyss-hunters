@@ -1,0 +1,76 @@
+// Relative relief only. Sounding depths exist solely at charted hazard limits.
+function sample(x,y) {
+  let h=Math.imul(x,3266489917)^Math.imul(y,668265263)
+  h=Math.imul(h^(h>>>15),2246822519)
+  return ((h^(h>>>13))>>>0)/4294967296-.5
+}
+function noise(x,y) {
+  const i=Math.floor(x),j=Math.floor(y)
+  x-=i;y-=j;x*=x*(3-2*x);y*=y*(3-2*y)
+  return ((1-x)*sample(i,j)+x*sample(i+1,j))*(1-y)
+    +((1-x)*sample(i,j+1)+x*sample(i+1,j+1))*y
+}
+function relief(x,y,banks){
+  const u=x+.37*y+320*noise(x/920,y/1100), v=y-.37*x
+  let z=.63*noise(u/3500,v/5100)+.29*noise(u/1600,v/2500)
+    +.12*noise(u/710,v/1040)+.056*noise(u/310,v/510)+.022*noise(u/130,v/240)
+  for(const b of banks){
+    const d=((x-b.x)**2+(y-b.y)**2)/b.radius**2
+    z+=.72/(1+d*.74)
+  }
+  return z
+}
+export function terrain(){
+  const sheet=document.createElement('canvas')
+  const c=sheet.getContext('2d')
+  let anchor,prev
+  return (ctx,banks,focus,w,h,scale,ratio)=>{
+    const margin=128
+    const key=[w,h,scale,ratio,JSON.stringify(banks)].join()
+    const shift=()=>[(anchor.x-focus.x)*scale-margin,(focus.y-anchor.y)*scale-margin]
+    if(key!==prev || shift().some(x=>Math.abs(x+margin)>margin-1)){
+      prev=key;anchor={...focus}
+      const width=w+margin*2,height=h+margin*2
+      sheet.width=Math.ceil(width*ratio);sheet.height=Math.ceil(height*ratio)
+      c.scale(ratio,ratio)
+      const step=5,cols=Math.ceil(width/step)+1,rows=Math.ceil(height/step)+1
+      const tint=document.createElement('canvas')
+      tint.width=cols;tint.height=rows
+      const bmp=tint.getContext('2d'),img=bmp.createImageData(cols,rows)
+      const field=new Float32Array(cols*rows)
+      const paths=[new Path2D(),new Path2D()]
+      const interval=scale<.05?.1:scale>.2?.035:.0625
+      for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+        const k=i+j*cols
+        const z=relief(anchor.x+(i*step-width/2)/scale,anchor.y-(j*step-height/2)/scale,banks)
+        field[k]=z
+        const t=Math.max(-7,Math.round(z*31)+Math.floor(z/interval)*.65)
+        img.data.set([18+t*.83,35+t*1.35,38+t*1.22,255],k*4)
+        if(!i||!j)continue
+        const a=field[k-cols-1],b=field[k-cols],d=field[k-1]
+        // Interpolate the level crossings of this cell. Pair consecutive edges
+        // for the rare saddle where four crossings share one cell.
+        const end=Math.max(a,b,z,d)/interval
+        for(let m=Math.ceil(Math.min(a,b,z,d)/interval);m<=end;m++){
+          const p=paths[+(m%4===0)],v=m*interval
+          let pen=false
+          function point(x,y){
+            const X=(i-1+x)*step,Y=(j-1+y)*step
+            if(pen)p.lineTo(X,Y);else p.moveTo(X,Y)
+            pen=!pen
+          }
+          if((a<v)!=(b<v))point((v-a)/(b-a),0)
+          if((b<v)!=(z<v))point(1,(v-b)/(z-b))
+          if((z<v)!=(d<v))point((v-d)/(z-d),1)
+          if((d<v)!=(a<v))point(0,(v-a)/(d-a))
+        }
+      }
+      bmp.putImageData(img,0,0);c.drawImage(tint,-step/2,-step/2,cols*step,rows*step)
+      c.lineCap='round'
+      c.strokeStyle='#81b5a62a';c.lineWidth=.8;c.stroke(paths[0])
+      c.strokeStyle='#92b9b044';c.lineWidth=1.1;c.stroke(paths[1])
+    }
+    const [x,y]=shift()
+    ctx.drawImage(sheet,x,y,sheet.width/ratio,sheet.height/ratio)
+  }
+}
