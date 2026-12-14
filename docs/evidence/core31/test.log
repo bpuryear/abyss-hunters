@@ -1,0 +1,11 @@
+✔ support work and budget freeze at the water threshold, then resume (13.083304ms)
+✔ recent completion lasts six ticks and gives way to current work (5.472641ms)
+✔ unspent budget alone does not imply available jobs (1.483183ms)
+ℹ tests 186
+ℹ suites 0
+ℹ pass 186
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4183.877182

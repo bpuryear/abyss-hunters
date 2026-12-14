@@ -38,3 +38,5 @@
 
 - Combat watch follows a public event through camera cuts. It does not depict a continuous physical trajectory. Camera angle transitions are scripted. A new own-ship event can interrupt a prior sequence. The crew desk has one automated assignment and no individual crew fatigue or injuries.
 - Long frames on Linux software rendering can last over one second. Live cutaway mode now settles elapsed time through pauses and accepted actions. Smooth playback, long-session stability and M2 performance remain unverified.
+
+- At 1280×720 the chart orders pane can clip the hull diagram below its visible area during a breach. The new header keeps crew timing visible, but the reviewer found its 12px second line harder to scan and the crew allowance label terse. Larger interface scales still need layout checks.

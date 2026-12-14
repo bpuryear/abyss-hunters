@@ -300,3 +300,11 @@ The [baseline seek](evidence/core29/seek-before.log) lost the 690 ms accumulated
 - Chromium at 1280×720 on Linux, offline HTML served by Playwright on an isolated local origin. The fresh title matched 0.29 byte for byte. The saved title gained one row. Independent review flagged the restart wording and invisible default Cancel focus. Corrected both. The keyboard test now checks the outline, byte-for-byte cancellation and paused resume after Save and leave.
 - The independent browser run recovered Quarters assigned at 01:15 and completed at 01:30 with 45 seconds of support time left. Deliberate primary corruption restored 01:15. Also ran the existing patrol recovery script with the same local HTML routing. See [captures and logs](evidence/core30/).
 - Direct file URLs were blocked in this Chromium environment. No conclusion about file storage across browser restarts, Mac performance, extended play or competitive rankings.
+
+## 0.31 · Which crew is working?
+
+At 01:17 in 0.30 the main crew decision and support timer lacked a clear distinction. Assigning Quarters removed the Damage shortcut label. Considered expanding the existing patch row, but it disappears as the decision window ends. Put both crews in the permanent station bar after the first breach instead. This costs the weather label at widths up to 1650px and reduces space for text.
+
+- Built the standalone game and passed 186 Node tests. Held jobs kept both timers fixed. Completed jobs showed Done for six ticks. An early build said complete instead of the expected Done. The final copy labels Support throughout the task.
+- In Chromium the new desktop flow opened Support directly at 01:15, assigned Quarters, reopened via Shift+D, switched twice with D and advanced to completion at 01:30. No header collision, overflow or page error at 1280×720 or 1366×768. The allowance went from 60 to 45 seconds.
+- Independent live play with orders open and folded showed both crews in chart and exterior views. A blinded reviewer preferred the new view at matched 01:17 for job clarity and persistent damage access, while favoring the old layout for lower density. One internal comparison provides no evidence of a competitive win against another game. [Header comparison](evidence/core31/headers.png) monitors the same live second in both builds.

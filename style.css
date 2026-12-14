@@ -556,9 +556,28 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
 #damageSheet button[data-support][aria-pressed=true]{opacity:1;color:#f4cf88;background:#313b35;border-color:#bf9b54}
 #damageSheet[data-deck=support] .roomBar button{flex-direction:column;gap:3px;padding:8px;font-size:12px}
 #damageSheet[data-deck=support] .roomBar span{font-size:12px}
-@media(max-width:1360px){
- #game.single:has([data-act=damage].assigned) #weather{display:none}
- #game.single:has([data-act=damage].assigned) #weather+.timer{margin-left:auto}
+#top:has([data-act=supportDeck]:not([hidden])){
+  & button{font-size:min(.82rem,14px)}
+  & #clock{font-size:min(.95rem,16px);white-space:nowrap}
+  & [data-act=damage],& [data-act=supportDeck]{
+    height:39px;padding:0 7px;line-height:17px;text-align:left;white-space:nowrap;width:152px
+  }
+  & [data-act=supportDeck]{width:174px;border-bottom:2px solid #88b8a9}
+  & #supportStatus,& #mainStatus{display:block;font:500 12px/15px var(--mono);color:#c5d9d5}
+  & [data-tone=held] #supportStatus{color:#ffad89}
+  & [data-tone=completed] #supportTitle{color:#a0e7bf}
+  @media(max-width:1650px){
+    & #weather,& .nameplate{display:none}
+    & .timer{margin-left:auto}
+  }
+  @media(max-width:1340px){
+    & .stations button:not([data-act=damage],[data-act=supportDeck]){padding-inline:6px}
+    & .rates button{min-width:31px}
+  }
+  @media(max-width:1210px){
+    & .rates{display:none}
+    & [data-act=rate]{display:block}
+  }
 }
 #damageSheet .roomBar button.assigned{border-color:#bf9b54;color:#ffda99;background:#343934}
 

@@ -67,6 +67,11 @@ try{
     await capture(done?'title-complete':'title')
     await click('continueBattle')
     await pausedChart(target)
+    if(await action('supportDeck').isVisible()){
+      const status=await action('supportDeck').innerText()
+      assert.match(status,done?/Done · Crew 45s left/:/15s left · Crew 60s/)
+      console.log('Restored header',status)
+    }
     await openSupport()
     await inspect(done)
     await capture(done?'damage-complete':'damage')

@@ -20,7 +20,7 @@ In External, a rising stream of bubbles marks an open breach on Sable. Look for 
 
 Run `node tools/crew.js`, `node tools/single.js` and `node tools/pump-watch.js` after the offline build to check entry, pumping, restart, completion and the repair warning.
 
-**Support deck** in Single battle opens Workshop, Quarters and Stores. After the first breach, assign the second crew a job. Their 60 seconds of work are shared across the whole battle. Click **Pause assignment** or change jobs to keep progress. The second crew can work during a main repair. The one-minute forecast assumes no new incidents.
+**Support deck** in Single battle opens Workshop, Quarters and Stores. Press **Shift+D** to open Support directly. **D** opens Damage control and switches decks while inside. After the first breach, use the Support button beside Damage to assign the second crew a job. The upper line names the room. The lower line shows job time and total crew time. Held means work has stopped until the linked section drains below half full. Their 60 seconds of work are shared across the whole battle. Click **Pause assignment** or change jobs to keep progress. The second crew can work during a main repair. The one-minute forecast assumes no new incidents.
 
 After building offline, run `node tools/support.js` for the desktop check. Run `node tools/support-bench.mjs` and `node tools/support-survival.mjs` for paired simulation trials. Pass 5001 as the first argument to repeat either trial on a second set of seeds.
 
@@ -165,3 +165,7 @@ In a checkout with revision 31455f1, use `BASE=31455f1 node tools/paired28.mjs` 
 ### 0.30 Single battle saves
 
 After building the offline file, run `node tools/checkpoint30.mjs` and `node tools/save-leave.mjs` with Chromium. These exercise two reloads, backup recovery, replacement and keyboard cancellation on a fresh local test origin. A restart or a completed battle leaves the manual save available.
+
+### 0.31 · Live crew status
+
+After building the offline file, run `node tools/crew31.mjs` for the desktop controls, timers, shortcut and header layout checks. Run `node tools/support.js` for water levels, deck selection and a fresh crew after restart.

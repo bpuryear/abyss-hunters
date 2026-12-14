@@ -8,7 +8,8 @@ import {outcomeLine,reviewFrame,reviewMarkup,bindReview} from './review.js'
 import {suspended,floodRisk} from './support.js'
 import {assignWatch,respond,renderWatch,shotAt,shotElapsed} from './combat-watch.js'
 import {cinematicMotion} from './cinematic-motion.js'
-import {damageSheet,refreshSheet,supportSummary} from './damage-sheet.js'
+import {supportReadout} from './support-readout.js'
+import {damageSheet,refreshSheet} from './damage-sheet.js'
 import {breachHistory} from './breach.js'
 import {updateCrew} from './patch-ui.js'
 import {prepareCrossing} from './crossing.js'
@@ -257,10 +258,15 @@ function refresh(){
     renderWatch(s,$,act,director,focusId)
   }
   act('damage').hidden=!s.single
-  if(s.single){
-    const job=supportSummary(s)
-    act('damage').textContent=job||'Damage [D]'
-    act('damage').classList.toggle('assigned',!!job)
+  const support=s.single&&supportReadout(s,review)
+  act('supportDeck').hidden=$('mainStatus').hidden=!support
+  if(support){
+    const patch=s.battle.patch?.remaining
+    const task=s.repairing?'Repair '+s.repairing+'s':patch?'Patch '+patch+'s':s.battle.pumping?'Pumping':'Ready'
+    $('mainStatus').textContent='Main · '+task
+    $('supportTitle').textContent=support.title
+    $('supportStatus').textContent=support.detail
+    act('supportDeck').dataset.tone=support.tone
   }
   act('damage').classList.toggle('leaking',!!s.single&&condition(s.battle.own).flooding)
   $('clock').textContent=clock(s.time)+' / '+clock(s.deadline)
@@ -674,7 +680,7 @@ const singleOrders=`<p>Norwegian Sea · 1987. Complete the Petrel objective and 
 <p>W watches the current event. Auto camera slows to 1× two seconds before impact in External. Choose Manual camera to keep your own framing.</p>
 <p>Drag to orbit, scroll to zoom. Select a ship to follow it. V switches to the chart. Space pauses. O folds orders.</p>
 <p>Press C for Combat watch. Choose Manual, Pumps or Patch for the next breach. The order applies once and remains queued outside the station. Drag the camera to take over, or turn Cinematic back on.</p>
-<p>Press D to switch between Main deck and Support deck. After the first breach the support crew has 60 seconds of work. A section at 50% water suspends its support job. The main crew can work at the same time.</p>
+<p>D opens Damage control. Press D again to switch decks, or Shift+D to open Support directly. After the first breach the support crew has 60 seconds of work. A section at 50% water suspends its support job. The main crew can work at the same time.</p>
 <p>Compare water levels and assign a repair to a specific compartment. Once per battle, press J within 18 seconds of a breach to patch one level of damage for one kit. The crew needs 30 seconds at reduced speed with pumps off. Choose Save for later to keep the option for a later breach. Entry times use the encounter clock and exclude future events.</p>
 <p>Press B to run the pumps after a breach. They limit speed to 4 kn and leave the leak open. Repair stops the pumps and engines for one minute and uses one kit. Set speed again afterwards.</p>
 <p>Press Esc to save this battle separately from patrols and campaigns. Continue from the title to resume paused on the chart.</p>`
@@ -857,9 +863,10 @@ const actions={
     refreshSheet(sheet,s,!paused)
     refresh()
   },
-  damage:()=>{
+  supportDeck:()=>actions.damage('support'),
+  damage:(deck='main')=>{
     if(!s.single)return
-    show('Damage control',damageSheet(s),'Back to helm')
+    show('Damage control',damageSheet(s,false,deck),'Back to helm')
     panel.querySelector('[data-act=close]').focus({preventScroll:true})
     const sheet=$('damageSheet')
     sheet.deckChanged=()=>refreshSheet(sheet,s,sheet.dataset.live==='true')
@@ -995,6 +1002,16 @@ document.onclick=e=>{
 }
 panel.oncancel=e=>{if(s?.result||!settleSheet())e.preventDefault()}
 document.onkeydown=e=>{
+  if(s?.single&&e.code==='KeyD'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+    const sheet=panel.open&&$('damageSheet')
+    if(sheet){
+      e.preventDefault()
+      const deck=e.shiftKey||sheet.dataset.deck==='main'?'support':'main'
+      sheet.querySelector('button[data-deck='+deck+']').click()
+      return
+    }
+    if(e.shiftKey&&!panel.open&&!s.result&&!photo){e.preventDefault();actions.supportDeck();return}
+  }
   if(!s&&!panel.open&&['ArrowDown','ArrowUp','Enter'].includes(e.code)){
     const items=[...document.querySelectorAll('nav button:not([hidden])')]
     const i=items.indexOf(document.activeElement)

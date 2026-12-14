@@ -119,3 +119,7 @@ The camera follows continuous vertical displacement between updates. Seeking cha
 Save from the pause menu without ending play or save while returning to the title. Replacing the slot requires a choice between two encounter states identified by seed and elapsed time. Cancel has keyboard focus. Resume at normal speed, paused on the chart, so the player can inspect the boat before time advances. A corrupt primary exposes the previous readable checkpoint as Recover battle.
 
 The saved input sequence preserves command order within each second. On save, replay must reproduce the live state except for a transient camera caption. Reconstruction also regenerates the review, breach history and recent course. Changing views, restarting or finishing a run leaves the manual checkpoint intact.
+
+## Separate crews on watch
+
+Keep Damage [D] in its station while another crew is busy. After the first breach show the main crew's current job under Damage and place Support alongside. Split the current job countdown from the shared work allowance. When a section floods to half capacity, label its job Held and freeze both values until work resumes. Display Done for six simulation seconds or until another job starts. These messages follow the encounter clock even when time is paused or accelerated. The player can inspect either deck during the incident.
