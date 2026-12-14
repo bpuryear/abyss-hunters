@@ -309,7 +309,8 @@ export function forecast(s){
     hull:s.hull,repairing:s.repairing,goal:s.goal,battle:s.battle?{own:{...s.battle.own},guided:s.battle.guided}:null,log:[]}
   const points=[]
   let warning,arrival
-  for(let t=1;t<=360;t++){
+  const horizon=s.battle?Math.min(360,s.deadline-s.time):360
+  for(let t=1;t<=horizon;t++){
     const working=!!boat.repairing
     helm(boat)
     if(working&&boat.battle)tickIntegrity(boat.battle.own,true)
@@ -318,7 +319,7 @@ export function forecast(s){
       const bank=s.hazards.find(h=>boat.depth>h.limit && range(boat,h)<h.radius)
       if(bank)warning={x:boat.x,y:boat.y,t,name:bank.name,limit:bank.limit}
     }
-    if(t%5===0)points.push({x:boat.x,y:boat.y,t})
+    if(t%5===0||t===horizon)points.push({x:boat.x,y:boat.y,t})
   }
   return {points,warning,arrival}
 }

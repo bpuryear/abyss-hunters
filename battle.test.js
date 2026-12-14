@@ -134,6 +134,8 @@ test('projected entry respects a sluggish helm and station braking',()=>{
 test('a 0.4 circle checkpoint still resumes with its original win condition',()=>{
   const s=begin()
   const db={getItem(k){return this[k]},setItem(k,v){this[k]=v}}
+  delete s.battle.times
+  delete s.battle.race
   delete s.battle.plan
   delete s.battle.guided
   delete s.battle.version
@@ -143,4 +145,47 @@ test('a 0.4 circle checkpoint still resumes with its original win condition',()=
   const old=loadPatrol(db).state
   while(!old.result){order(old,'fire');step(old)}
   assert.equal(old.result,'win')
+})
+test('a rival can claim Rime before relief, including after a mid-hold save',()=>{
+  const s=begin(),db={getItem(k){return this[k]},setItem(k,v){this[k]=v}}
+  run(s,200)
+  assert.ok(s.battle.race.seconds>0)
+  assert(savePatrol(s,db))
+  const copy=loadPatrol(db).state
+  run(s,600);run(copy,600)
+  assert.deepEqual(copy,s)
+  assert.equal(s.result,'loss')
+  assert.match(s.reason,/completed the route first/)
+  assert.ok(s.time<s.deadline)
+  assert.deepEqual(s.battle.times,{own:[],other:[s.time]})
+})
+test('old 0.5 patrols keep their original orbit and objective rules',()=>{
+  const s=begin(),db={getItem(k){return this[k]},setItem(k,v){this[k]=v}}
+  s.battle.version=1
+  delete s.battle.race
+  delete s.battle.times
+  assert(savePatrol(s,db))
+  const copy=loadPatrol(db).state
+  run(copy,250)
+  assert(!copy.result)
+})
+test('unearned station times cannot be injected into a saved race',()=>{
+  const s=begin()
+  s.battle.times.other=[10]
+  assert(!savePatrol(s,{getItem(){},setItem(){}}))
+})
+test('the projection stops at relief even between five-second points',()=>{
+  const s=begin()
+  s.time=s.deadline-17
+  const {points,arrival}=forecast(s)
+  assert.equal(points.at(-1).t,17)
+  assert.equal(arrival,undefined)
+})
+test('an identical crew and route give the same result on a changed player course',()=>{
+  const a=begin(),b=begin()
+  order(b,'heading',240)
+  run(a,125);run(b,125)
+  assert.notEqual(a.x,b.x)
+  assert.deepEqual(a.contacts,b.contacts)
+  assert.deepEqual(a.battle.race,b.battle.race)
 })

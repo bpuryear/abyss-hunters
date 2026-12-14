@@ -234,3 +234,13 @@ dialog.paper.war{width:min(94vw,724px);padding:1.2rem 1.65rem}
 
 .stationsheet time{font:.85rem var(--mono)}
 .slip button.nextLeg,#liveLeg button.nextLeg{background:#74402a;color:#ffe3a1}
+
+#race{display:flex;gap:.4rem;align-items:center;justify-content:space-between;margin-top:.55rem;font:500 .79rem var(--mono);color:#723c29;border-block:1px solid #36351f4d;padding:.3rem 0}
+#race strong{font-weight:500;text-align:right}
+#race.closing{background:#803d29;color:#fff3cd;padding-inline:.3rem}
+#battle:has(#race:not([hidden])) #report{min-height:1.4em;font-size:.83rem;margin:.45rem 0}
+.timeSheet{width:100%;font:.9rem var(--mono);border-collapse:collapse;text-align:right}
+.timeSheet caption{text-align:left;color:#4a5449;margin-bottom:.4rem}
+.timeSheet th,.timeSheet td{padding:.3rem 0;border-bottom:1px solid #374a3938}
+.timeSheet th:first-child,.timeSheet td:first-child{text-align:left}
+.timeSheet th{border-block:1px solid #616957;font-weight:500}

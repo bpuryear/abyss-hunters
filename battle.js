@@ -1,3 +1,4 @@
+import {advanceRace,newRace} from './rival.js'
 import {plan,progress} from './sector.js'
 // Continuous fictional encounter. Events use the simulation clock only.
 import {sectors} from './front.js'
@@ -17,14 +18,17 @@ export function deploy(s,c,index){
   s.battle.plan=plan(c,index)
   s.deadline=s.battle.plan.deadline
   s.battle.guided=false
-  s.battle.version=1
+  s.battle.version=2
+  s.battle.times={own:[],other:[]}
+  s.battle.race=newRace(s.seed)
+  s.battle.report=rival+' is racing for '+s.battle.plan.stops[0].name+'.'
   s.goal={...s.battle.plan.stops[0]}
   s.log.unshift(s.battle.plan.title+' · '+s.goal.name+'.')
   s.hazards[0]={x:x-1630,y:y+1150,radius:650,limit:24,name:'West Reef'}
   s.hazards[1]={x:x+1500,y:y-1100,radius:640,limit:30,name:'East Bank'}
   s.hazards[2]={x:950,y:2300,radius:480,limit:32,name:'High Rock'}
   s.world.vessels=[]
-  s.contacts=[{id:'C04',name:'Submarine · '+rival,kind:'sub',x:x+550,y,heading:0,depth:38,speed:9,confidence:1}]
+  s.contacts=[{id:'C04',name:'Submarine · '+rival,kind:'sub',x:1400,y:0,heading:0,depth:38,speed:9,confidence:1}]
 }
 export function inside(s){return Math.hypot(s.x-s.goal.x,s.y-s.goal.y)<=s.goal.radius}
 function message(s,report,text,cue=''){
@@ -43,6 +47,7 @@ export function fire(s,report){
 }
 export function contest(s,report,finish,random,working){
   const b=s.battle,v=s.contacts[0]
+  let rivalEvent
   b.cue=''
   const ownUpdate=tickIntegrity(b.own,working)
   if(ownUpdate)message(s,report,ownUpdate,working?'clear':'')
@@ -60,10 +65,17 @@ export function contest(s,report,finish,random,working){
     if(b.recovery)b.recovery--
     if(foeUpdate)message(s,report,b.rival+' · '+foeUpdate)
     const limits=condition(b.foe)
-    v.speed=limits.speedLimited?2:9
-    v.heading=(v.heading-(limits.slowTurn ? .14 : .43)+360)%360
-    v.x+=Math.sin(v.heading*Math.PI/180)*v.speed*.514444
-    v.y+=Math.cos(v.heading*Math.PI/180)*v.speed*.514444
+    if(b.race){
+      rivalEvent=advanceRace(b.race,b.plan.stops,v,limits)
+      if(rivalEvent)b.times.other.push(s.time)
+      if(rivalEvent==='next')message(s,report,b.rival+' cleared '+b.plan.stops[0].name+'.')
+    }else{
+      // Preserve running patrols from before the race rules.
+      v.speed=limits.speedLimited?2:9
+      v.heading=(v.heading-(limits.slowTurn ? .14 : .43)+360)%360
+      v.x+=Math.sin(v.heading*Math.PI/180)*v.speed*.514444
+      v.y+=Math.cos(v.heading*Math.PI/180)*v.speed*.514444
+    }
     if(b.pending&&s.time>=b.pending){
       b.pending=0
       if(random(s)<.12)message(s,report,'No impact. '+b.rival+' still under way.')
@@ -94,6 +106,7 @@ export function contest(s,report,finish,random,working){
   }
   if(b.plan){
     const event=progress(s)
+    if(event&&b.times)b.times.own.push(s.time)
     if(event==='next'){
       b.guided=false
       message(s,report,'Station clear. Next objective · '+s.goal.name+'.','clear')
@@ -103,5 +116,7 @@ export function contest(s,report,finish,random,working){
       return finish(s,'win',done[b.plan.type]+' Sable holds '+sectors[b.index]+'.')
     }
   }
+  if(rivalEvent==='win'&&!b.sunk)
+    return finish(s,'loss',b.rival+' completed the route first.')
   if(s.time>=s.deadline)return finish(s,'loss',b.plan?'Enemy relief arrived before Sable could secure '+sectors[b.index]+'.':'The sector fell before Sable could secure it.')
 }

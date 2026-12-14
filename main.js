@@ -1,3 +1,4 @@
+import {raceHold} from './rival.js'
 import {readFront,writeFront} from './checkpoint.js'
 import {diagram} from './diagram.js'
 import {modules,condition} from './integrity.js'
@@ -175,12 +176,25 @@ function refresh(){
     $('objective').textContent=b.ended?'Secure the gold sector before time runs out.':
       'Contest '+s.goal.name+' and keep Sable afloat. Hold the sector when '+b.rival+' goes down.'
     $('report').textContent=b.report
+    const line=$('race')
+    line.hidden=!b.race||b.sunk
+    if(!line.hidden){
+      const rival=b.race, mark=b.plan.stops[rival.leg]
+      const left=raceHold(rival,mark)-rival.seconds
+      const final=rival.leg===b.plan.stops.length-1
+      const track=s.contacts[0]
+      const km=Math.hypot(track.x-mark.x,track.y-mark.y)/1000
+      line.firstElementChild.textContent=b.rival
+      line.lastElementChild.textContent=rival.seconds?
+        (final?'Finishes in ':mark.name+' · ')+clock(left):km.toFixed(1)+' km to '+mark.name
+      line.classList.toggle('closing',final&&rival.seconds>0)
+    }
     $('wet').textContent=list[3].status
     $('battle').classList.toggle('leaking',condition(b.own).flooding)
     $('faults').textContent=condition(b.own).summary
     const key=JSON.stringify(list)
     if(register!==key){$('cutaway').innerHTML=diagram(list);register=key}
-    $('count').textContent=b.rival+' · '+(b.sunk?'Sunk':condition(b.foe).flooding?'Flooding':'Under way')
+    $('count').textContent=b.rival+' · '+(b.sunk?'Sunk':condition(b.foe).flooding?'Flooding':b.race?.seconds?'On station':'Under way')
     $('progress').hidden=true
     act('course').textContent=inside(s)?'Battle orders':'Steer for '+s.goal.name
     act('fire').disabled=!!b.pending||!b.ammo||!!b.ended
@@ -195,7 +209,7 @@ function refresh(){
   rows($('history'),s.log.slice(0,8))
   $('hint').textContent=(paused?'PAUSED · Space to resume   ':'')+(s.damage||
     (paused?'':external?'Drag to orbit   ·   Scroll to zoom':'Click to steer   ·   Drag to pan   ·   Scroll to zoom'))
-  if(external&&paused&&!s.damage)$('hint').textContent='PAUSED · '+instruction+'  [V] Chart'
+  if(external&&paused&&!s.damage)$('hint').textContent=s.battle?'PAUSED · Space to resume':'PAUSED · '+instruction+'  [V] Chart'
   $('hint').classList.toggle('alarm',!!s.damage||paused)
   updateHelm(s)
   if(!$('map').hidden)map.draw(s,selectedId,projection)
@@ -215,7 +229,7 @@ function routeOrders(b,projection){
   const detail=action+' '+note
   $('objective').textContent=detail
   $('liveLeg').querySelector('p').textContent=detail
-  $('eta').textContent=onStation?'On station':!s.targetSpeed?'Stopped':projection.arrival?'ETA '+clock(projection.arrival):'No entry in 6 min'
+  $('eta').textContent=onStation?'On station':!s.targetSpeed?'Stopped':projection.arrival?'ETA '+clock(projection.arrival):s.deadline-s.time<=360?'No entry by relief':'No entry in 6 min'
   $('progress').hidden=false
   const text=s.repairing?'Repairing · '+s.repairing+' s':
     onStation?stopped?'On station':'Order stop':
@@ -279,6 +293,11 @@ function records(){
       const note=document.createElement('small')
       note.textContent='Series '+entry.seed+(entry.passage?(entry.yard?' · Refit':' · Immediate sailing'):'')
       row.append(note)
+      if(typeof entry.outcome==='string'){
+        const outcome=document.createElement('small')
+        outcome.textContent=entry.outcome
+        row.append(outcome)
+      }
     }
     $('entries').append(row)
   }
@@ -293,18 +312,27 @@ function dock(){
   const body=dockOrders(nextPatrol(pending,'rush'),nextPatrol(pending,'yard'))
   show('Sound Passage',body+(s?.result?button('home','Title screen'):''),s?.result?'':'Close')
 }
+function timeSheet(b){
+  if(!b.times)return ''
+  const stamp=t=>t==null?'—':clock(t)
+  return `<table class="timeSheet"><caption>Station times · relief at ${clock(s.deadline)}</caption>
+    <thead><tr><th>Station</th><th>Sable</th><th>${b.rival}</th></tr></thead>
+    <tbody>${b.plan.stops.map((g,i)=>`<tr><td>${g.name}</td><td>${stamp(b.times.own[i])}</td><td>${stamp(b.times.other[i])}</td></tr>`).join('')}</tbody>
+    </table>`
+}
 function summary(){
   const won=s.result==='win'
   const history=read('history')
   const entry={condition:hullState(s),sector:s.battle?.index,time:s.time,win:won,people:s.rescued,hull:s.hull,seed:s.battle?.c.seed??s.seed,passage:!!s.operation,yard:s.operation?.refit==='yard'}
+  if(s.battle)entry.outcome=s.reason
   write('history',[entry,...(Array.isArray(history)?history:[])].slice(0,10))
   if(s.battle){
     const b=s.battle
     front=advance(b.c,b.index,{win:won,hull:s.hull,ammo:b.ammo,repairs:s.repairs,systems:b.own})
     const ok=writeFront(front)
-    show(won?'Sector secured':'Sector lost',
+    show(won?'Patrol successful':'Patrol failed',
       '<label>North Line · '+sectors[b.index]+'<span>Turn '+b.c.turn+'</span></label><p id="reason"></p>'+
-      '<p>'+front.report+'</p><div class="summary"><span>'+b.rival+'</span><b>'+(b.sunk?'Sunk':'Survived')+
+      timeSheet(b)+'<p>'+front.report+'</p><div class="summary"><span>'+b.rival+'</span><b>'+(b.sunk?'Sunk':'Survived')+
       '</b><span>Hull</span><b>'+hullState(s)+'</b><span>Torpedoes left</span><b>'+b.ammo+
       '</b></div>'+(ok?'':'<p>Progress is temporary. Storage unavailable.</p>')+button('returnLine',front.result?'Campaign result':'Next deployment'),'')
     $('reason').textContent=s.reason

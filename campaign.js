@@ -16,7 +16,7 @@ export function command(c,saved,recovered){
     ${warMap(c,c.result?-1:next)}
     <p>${recovered?'<strong>Previous campaign checkpoint restored.</strong> ':''}${c.report} ${saved?'':'Storage unavailable. Progress is temporary.'}</p>
     ${c.result?`<p><strong>Campaign ${c.result==='win'?'won':'lost'}.</strong> ${c.reason}</p>`:`
-    <p><strong>Enemy push at ${sectors[next]}.</strong> Win there to block it or lose one step there. Finish before enemy relief arrives at the time shown. Victory gains two steps. Hold three sectors at +2 or lead after turn 12.</p>
+    <p><strong>Enemy push at ${sectors[next]}.</strong> Win there to block it or lose one step there. Beat the rival crew and finish before the relief time shown. Victory gains two steps. Hold three sectors at +2 or lead after turn 12.</p>
     <div class="stationsheet">${sectors.map((name,i)=>{const route=plan(c,i);return `<button data-sector="${i}" class="${i===next?'threat':''}">${name}<span>${route.type}</span><time>${clock(route.deadline)}</time><small>${c.front[i]>0?'+':''}${c.front[i]} ${i===next?'◆':''}</small></button>`}).join('')}</div>`}
     <div class="ports">${c.result?'':'<button data-act="refit">Repair &amp; resupply · 1 turn</button>'}<button data-act="newWar">New campaign</button><button data-act="home">Title screen</button></div>`
 }
@@ -25,7 +25,7 @@ export function hullState(s){
   const m=s.systems||s.battle?.own
   return !s.hull?'Lost':m&&condition(m).flooding?'Flooding':s.hull<50?'Critical':s.hull<100?'Damaged':'Sound'
 }
-export const doctrine=`<p>Complete the gold objective before time runs out. Rime requires a continuous minute on station. Cross both gates in Sula or Hest. In Varg or Narvik, hold each relay for 20 consecutive seconds. The other submarine can still be afloat when you win.</p>
+export const doctrine=`<p>Complete the route before the rival crew and the relief deadline. The rival’s current stop appears beside its name. A red countdown means the rival is holding the final station. Ties go to Sable. Rime requires a continuous minute on station. Cross both gates in Sula or Hest. In Varg or Narvik, hold each relay for 20 consecutive seconds. The other submarine can still be afloat when you win.</p>
 <p>Run to a station to engage steering assistance for that leg at 16 kn or your higher ordered speed. It slows to a stop inside a timed circle. A manual heading cancels assistance. Choose the next leg yourself. Repairs stop the engines until you order speed again.</p>
 <p>The clock runs continuously. Fire torpedo spends a store immediately. The crew reports the outcome later. Damage and flooding continue while you change views or issue orders.</p>
 <p>Drive damage limits speed. Helm damage slows turns. A trim fault locks depth. Repair stops propulsion and assigns a crew for one minute. A leak can keep spreading while they work. Refit between patrols to restore all compartments.</p>
