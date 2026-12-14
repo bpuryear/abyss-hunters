@@ -1,0 +1,105 @@
+idle {
+  wins: 0,
+  N: 128,
+  campaign: 0,
+  cease: 0,
+  lostShip: 128,
+  bw: 0,
+  bouts: 161,
+  battle: 0,
+  sunk: 0,
+  refits: 0,
+  fullSector: 0,
+  structuralLoss: 79.5031055900621,
+  seconds: 231.5527950310559
+}
+immediate {
+  wins: 0,
+  N: 128,
+  campaign: 0,
+  cease: 0,
+  lostShip: 16,
+  bw: 0,
+  bouts: 287,
+  battle: 0,
+  sunk: 284,
+  refits: 212,
+  fullSector: 0,
+  structuralLoss: 5.574912891986063,
+  seconds: 348.7979094076655
+}
+repair {
+  wins: 0,
+  N: 128,
+  campaign: 0,
+  cease: 0,
+  lostShip: 0,
+  bw: 0,
+  bouts: 297,
+  battle: 0,
+  sunk: 296,
+  refits: 225,
+  fullSector: 0,
+  structuralLoss: 0,
+  seconds: 353.3838383838384
+}
+conserve {
+  wins: 0,
+  N: 128,
+  campaign: 0,
+  cease: 0,
+  lostShip: 101,
+  bw: 0,
+  bouts: 291,
+  battle: 0,
+  sunk: 124,
+  refits: 46,
+  fullSector: 0,
+  structuralLoss: 34.707903780068726,
+  seconds: 298.49828178694156
+}
+helm {
+  wins: 0,
+  N: 128,
+  campaign: 0,
+  cease: 0,
+  lostShip: 128,
+  bw: 49,
+  bouts: 189,
+  battle: 25.9,
+  sunk: 0,
+  refits: 0,
+  fullSector: 0,
+  structuralLoss: 67.72486772486772,
+  seconds: 196.76719576719577
+}
+route {
+  wins: 3,
+  N: 128,
+  campaign: 2.3,
+  cease: 46,
+  lostShip: 13,
+  bw: 371,
+  bouts: 572,
+  battle: 64.9,
+  sunk: 561,
+  refits: 537,
+  fullSector: 21,
+  structuralLoss: 2.534965034965035,
+  seconds: 285.4755244755245
+}
+crew {
+  wins: 39,
+  N: 128,
+  campaign: 30.5,
+  cease: 99,
+  lostShip: 0,
+  bw: 644,
+  bouts: 713,
+  battle: 90.3,
+  sunk: 710,
+  refits: 705,
+  fullSector: 40,
+  structuralLoss: 0,
+  seconds: 286.46423562412343
+}

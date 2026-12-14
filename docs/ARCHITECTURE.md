@@ -21,3 +21,9 @@ The service record stores up to ten local summaries under history. It records a 
 North Line uses front.js for the separate strategic state and battle.js for continuous encounters. The former advances on debrief or refit. The latter resolves data-only events on the existing one-second clock and never requests a pause. integrity.js supplies a compartment model for both boats. The public C04 track remains in the scene during sinking. The camera can follow either public subject. Diagram and helm always reflect Sable. The UI renders crew messages as text. The map renderer also consumes the forecast with simulated repair effects. The civil operations still use assisted pauses.
 
 The initial watch-order implementation at b9fd405 was removed. Old evidence in evidence/v4 refers to that internal prototype. Use evidence/realtime for the new mode.
+
+## 0.5
+
+sector.js generates stops and the relief deadline with its own seed. Advancing the route cannot consume a combat random draw. battle.js adjudicates the boat before objective completion and the deadline last. New patrols carry a route version. save.js validates the snapshot against regenerated geometry. checkpoint.js manages distinct strategic saves separately from manual snapshots.
+
+Helm assistance changes the ordered bearing against the current public stop. The six-minute chart projection uses the same helm and a copy of the damage register. It does not advance the encounter. The first projected entry is used for the current leg only. The renderer places the spar at the current objective on the moving surface.

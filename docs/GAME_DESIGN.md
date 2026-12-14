@@ -4,7 +4,11 @@ A seeded front spans Rime, Sula, Varg, Hest and Narvik. The red arrow forecasts 
 
 ### Encounters
 
-Sable starts inside the disputed sector with a single named rival. Time runs continuously for up to ten simulated minutes. Secure the sector after the rival founders. The encounter can end through loss of Sable, running out of time or holding the sector after the sinking. The strategy board remains a sequence of deployments and refits.
+Each deployment starts outside the first station with a named rival. Complete the route by the relief deadline on the campaign sheet. The clock runs continuously. Loss of Sable ends the campaign, and a missed deadline forfeits the patrol. Control follows the completed route even when the rival survives.
+
+Rime requires 60 uninterrupted seconds inside the station. Sula and Hest have two gates to enter in sequence. Varg and Narvik require 20 uninterrupted seconds at each relay. Leaving early resets the current hold. Completed stops remain credited. The dashed circle is the second stop. A check marks the cleared first stop. The active objective has a gold ring and an orange spar buoy.
+
+Run to engages helm assistance on one leg and sets at least 16 kn. A manual course overrides it. The helmsman orders a stop inside timed stations. Choosing another leg and restarting after repairs are player decisions. ETA is the first entry predicted by the helm under current orders, including steering faults and work in progress. The strategy board remains a sequence of deployments and refits.
 
 Fire torpedo spends a store. A fictional event timer resolves the outcome separately from helm movement. There is no physical guidance model. Both crews face equipment failures and water ingress. Damage to the drive limits speed, helm faults slow turns and trim faults prevent depth changes. The chart projection accounts for those constraints. The register marks affected compartments. Watch reports persist in the log. A repair takes a minute, consumes a kit and stops propulsion. The crew can seal one fault at a time. Damage and remaining water carry to the next deployment. Refitting clears both.
 

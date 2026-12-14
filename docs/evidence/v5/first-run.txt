@@ -1,0 +1,15 @@
+1 Sector lost North Line · Rime Turn 1  Enemy relief arrived before Sable completed Station.  Rime patrol failed. Rime lost one step.  Gannet Sunk Hull Sound Torpedoes left 0 Next deployment
+3 Sector secured North Line · Hest Turn 3  Cross the gates complete. Sable holds Hest.  Hest gained +2. Hest push blocked.  Shrike Sunk Hull Sound Torpedoes left 1 Next deployment
+5 Sector lost North Line · Varg Turn 5  Enemy relief arrived before Sable completed East relay.  Varg patrol failed. Varg lost one step.  Kite Sunk Hull Sound Torpedoes left 1 Next deployment
+7 Sector secured North Line · Rime Turn 7  Hold station complete. Sable holds Rime.  Rime gained +2. Rime push blocked.  Gannet Sunk Hull Sound Torpedoes left 2 Next deployment
+{
+  seed: 1987,
+  turn: 8,
+  front: [ 1, -2, -2, 1, -2 ],
+  hull: 100,
+  repairs: 2,
+  ammo: 6,
+  result: 'loss',
+  reason: 'Three sectors fell.',
+  report: 'Refit complete. Hull and stores restored. Varg lost one step.'
+}

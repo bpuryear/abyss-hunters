@@ -11,7 +11,7 @@ Use 0 for absent or blocked, 1 for prototype, 2 for competent, 3 for commercial 
 |AI|10|Independent rival|Distinct reactions across routes|Fair under unexpected play|Emergent fleet behavior|1 scripted rival and reactive repair|
 |UI|10|Issue orders|Novices explain every pause|Accessible across devices|Blind preference in timed tasks|1 reviewer confusion|
 |Audio|5|Signal and mute|Listeners identify cues|Mix survives device trials|Blind listening preference|1 signal tests|
-|Campaign|5|Linked patrols|Persistent consequences|Balanced careers|Repeatable emergent stories|1 linked deployments and carryover, limited variety|
+|Campaign|5|Linked patrols|Persistent consequences|Balanced careers|Repeatable emergent stories|2 verified persistent damage and strategic recovery, balance open|
 |Performance|10|Runs instrumented|Extended device stability|Verified M2 minimum|60 FPS high detail with margin|1 Linux only|
 
 ## Blind trial sheet
