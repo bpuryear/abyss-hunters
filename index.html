@@ -11,6 +11,7 @@
 <div class="project">PROJECT</div><h1>ABYSS</h1>
 <nav aria-label="Main menu">
 <button data-act="resume" hidden>Continue patrol</button>
+<button data-act="dock" hidden>Sound Passage</button>
 <button data-act="start">New patrol</button>
 <button data-act="brief">Patrol orders</button>
 <button data-act="records">Service record</button>
@@ -36,7 +37,8 @@
 <article class="orders">
 <div class="slip">
 <div class="stamp">Patrol orders <span id="phase"></span></div>
-<h2>Glass Tide</h2><p id="objective"></p>
+<h2 id="mission">Glass Tide</h2><p id="objective"></p>
+<div id="schedule" hidden></div>
 <progress max="1" id="progress"></progress>
 <div class="dist"><span id="range"></span><span id="eta"></span></div>
 <button data-act="course">Set course</button>

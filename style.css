@@ -25,8 +25,8 @@ nav{display:grid;margin-top:clamp(32px,7vh,102px);justify-items:start;gap:.3em;f
 #home button{position:relative;box-shadow:none;background:none;border:0;padding:0;text-shadow:0 2px 6px #03070c}
 nav button{font:400 1em/2.05 var(--display);letter-spacing:.035em;color:#c9d0d5}
 nav button:before{content:'';position:absolute;width:.47em;height:.47em;left:-1.24em;top:50%;transform:translateY(-50%) rotate(45deg);background:currentColor;visibility:hidden}
-nav:not(:has(:hover,:focus)) button:first-child:not([hidden]),nav:not(:has(:hover,:focus)) button[hidden]+button,nav button:hover,nav button:focus{color:#f5d496}
-nav button[style]:before,nav:not(:has(:hover,:focus)) button:first-child:not([hidden]):before,nav:not(:has(:hover,:focus)) button[hidden]+button:before,nav button:hover:before,nav button:focus:before{visibility:visible}
+nav:not(:has(:hover,:focus)) .preferred,nav button:hover,nav button:focus{color:#f5d496}
+nav:not(:has(:hover,:focus)) .preferred:before,nav button:hover:before,nav button:focus:before{visibility:visible}
 #home nav button:focus-visible{outline:none}
 footer{position:absolute;bottom:5%;left:var(--edge);right:4vw;display:flex;align-items:center;justify-content:space-between;color:#bdc5c9;text-shadow:0 1px 5px #000;font:400 clamp(12px,1.02vw,19px) var(--book)}
 .tools{display:flex;gap:1.5rem}
@@ -153,4 +153,39 @@ dialog.paper button[data-act=start]{padding:1em}
 .helm-bank .instrument:nth-child(4) .major:nth-child(11) span,
 .helm-bank .instrument:nth-child(4) .major:nth-child(31) span,
 .helm-bank .instrument:nth-child(3) .major:nth-child(25) span{display:none}
+}
+
+/* The next sailing is printed with the brief so both outcomes share one chart. */
+#panel.dispatch-book{width:min(94vw,590px);padding:1.45rem 1.8rem}
+.dispatch-line{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:500 .8rem var(--mono);border-block:1px solid #6c776d;padding:.42rem 0}
+.dispatch p{margin:.8rem 0;font-size:.94rem;line-height:1.44}
+.dispatch .route{max-width:500px;margin:0 auto}
+.departures{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin:.45rem 0 .25rem}
+.departure{display:grid;gap:5px;text-align:left;color:#faf7e8;font-size:.88rem;padding:.8rem .9rem;background:linear-gradient(#3a4d44,#25362e)}
+.departure strong{font:400 1rem var(--book);margin-bottom:.15rem}
+.departure span{font:500 .78rem var(--mono);color:#c5d8cb}
+.departure span:last-child{color:#efcb87}
+.dispatch-book button[data-act=home]{background:transparent;color:#25362e;border-color:#677167}
+#schedule{font:500 .87rem var(--mono);color:#344536;margin-top:.6rem;border-left:3px solid #556b5c;padding:.18rem .55rem}
+#schedule.late{color:#862e15;border-color:#862e15}
+#entries small{display:block;font:.77rem var(--mono);color:#495849;margin-top:.25rem}
+.seed{display:flex;gap:.7rem;align-items:center}
+.seed input,.seed button{margin:0;width:auto}
+.seed input{background:#ebeadb;border:1px solid #6b796b;padding:.48rem;min-width:0;font:.91rem var(--mono);flex:1;cursor:text}
+.seed button{padding:.55rem}
+dialog.paper .seed label{border:none;margin:0}
+@media(max-width:525px){
+ #panel.dispatch-book{padding:1.2rem}
+ .departures{gap:.4rem}
+ .departure{padding:.65rem .45rem}
+ .departure span{font-size:.68rem}
+ .departure strong{font-size:.85rem}
+ .dispatch-line{font-size:.69rem}
+ .title{bottom:10%}
+ nav{font-size:16px;margin-top:2.5vh}
+}
+@media(max-height:650px){
+ nav{font-size:16px;margin-top:20px}
+ h1{font-size:min(7.6vw,90px)}
+ .title{top:46%}
 }

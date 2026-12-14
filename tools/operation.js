@@ -1,0 +1,88 @@
+import {chromium} from 'playwright-core'
+import {mkdir} from 'node:fs/promises'
+import assert from 'node:assert/strict'
+import {create,step,order} from '../sim.js'
+await mkdir('results',{recursive:true})
+const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium'})
+try{
+  const p=await browser.newPage({viewport:{width:1280,height:800}})
+  p.on('pageerror',e=>{console.error(e);process.exitCode=1})
+  await p.goto(process.env.URL||'http://localhost:3000',{waitUntil:'networkidle'})
+  const click=a=>p.locator('[data-act='+a+']:visible').first().click()
+  const shot=async name=>p.screenshot({path:'results/'+name+'.png'})
+  const wait=async name=>{
+    await p.waitForSelector('#panel[open],#hint:text("PAUSED")',{timeout:60000})
+    console.log(name,await p.innerText('#clock'),await p.innerText('#objective'))
+    await shot(name)
+  }
+  async function set(id,value){
+    const control=p.locator('#'+id)
+    await control.press('Home')
+    for(let j=0;j<value;j++)await control.press('ArrowRight')
+  }
+  // Short mode uses an actual deterministic Glass Tide victory as the dock fixture.
+  if(!process.env.FULL){
+    const s=create()
+    while(!s.result){
+      const d=Math.hypot(s.goal.x-s.x,s.goal.y-s.y)
+      order(s,'heading',Math.atan2(s.goal.x-s.x,s.goal.y-s.y)*180/Math.PI)
+      order(s,'speed',s.phase==='recover'&&d<1100?6:18)
+      if(s.phase==='escape')order(s,'depth',20)
+      step(s)
+    }
+    assert.equal(s.result,'win')
+    await p.evaluate(state=>localStorage.setItem('abyss.dock.1',JSON.stringify(state)),s)
+    await p.reload()
+    await click('dock')
+  }else{
+    await click('start')
+    await p.click('[data-rate="32"]')
+    await wait('survey')
+    await click('course')
+    await click('pause')
+    await wait('approach')
+    await set('speed',6)
+    await click('course')
+    await click('pause')
+    await wait('recovery')
+    await click('course')
+    await set('depth',20)
+    await set('speed',22)
+    await click('pause')
+    await wait('direct')
+    await click('debriefDock')
+  }
+  await shot('dock')
+  await click(process.env.REFIT||'yard')
+  await click('pause')
+  await set('depth',20)
+  await p.click('[data-rate="32"]')
+  await click('pause')
+  await wait('west')
+  await click('course')
+  assert.equal(await p.inputValue('#speed'),'10')
+  await click('pause')
+  await wait('eastward')
+  await click('course')
+  await set('speed',20)
+  await click('menu')
+  await click('save')
+  assert.match(await p.innerText('#panel'),/patrol saved/i)
+  await p.reload()
+  await click('resume')
+  assert.equal(await p.innerText('#mission'),'Sound Passage')
+  await p.click('[data-rate="32"]')
+  await wait('east')
+  await click('course')
+  await click('pause')
+  await wait('escort')
+  await set('speed',20)
+  await click('course')
+  await click('pause')
+  await wait('arrival')
+  assert.match(await p.innerText('#panel'),/operation complete/i)
+  await click('home')
+  await click('records')
+  assert.match(await p.innerText('#entries'),/Ferry escorted/)
+  await shot('operation-record')
+}finally{await browser.close()}

@@ -6,8 +6,9 @@ import './style.css'
 import './helm.css'
 import {mountHelm} from './helm.js'
 import {createIcons,FileText,Maximize,Menu,LocateFixed,Play,Volume2,VolumeX,Pause} from 'lucide'
-import {savePatrol,loadPatrol} from './save.js'
-import {create,step,order,forecast,rendezvous,tugRange,tugClearance} from './sim.js'
+import {savePatrol,loadPatrol,decodeDock} from './save.js'
+import {clock,missionName,passageBrief,dockOrders,gateOrders,schedule} from "./operations.js"
+import {create,nextPatrol,step,order,forecast,rendezvous,tugRange,tugClearance} from './sim.js'
 import {chart} from './chart.js'
 import {createSound} from './sound.js'
 
@@ -16,6 +17,9 @@ const icons=()=>createIcons({icons:{FileText,Maximize,Menu,LocateFixed,Play,Volu
 const panel=$('panel')
 const read=key=>{try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
 const write=(key,data)=>{try{localStorage.setItem(key,JSON.stringify(data));return true}catch{return false}}
+const dockKey='abyss.dock.1'
+let port,pending
+try{port=decodeDock(localStorage.getItem(dockKey))}catch{port=null}
 let prefs={volume:.65,muted:false,assist:true,scale:100,stats:false,eco:false,...read('options')}
 let s,paused=false,rate=1,sound,render,external=false,acc=0,last=performance.now(),frames=[],updated=0
 function options(){
@@ -27,6 +31,11 @@ function options(){
 function home(){
   s=null;panel.close();$('game').hidden=true;$('home').hidden=false
   act('resume').hidden=!loadPatrol().state
+  act('dock').hidden=!port
+  const visible=document.querySelectorAll('nav button:not([hidden])')
+  document.querySelectorAll('nav .preferred').forEach(b=>b.classList.remove('preferred'))
+  visible[0].classList.add('preferred')
+  document.title='Project Abyss'
 }
 options();home()
 let selectedId=null, inset=true
@@ -56,17 +65,22 @@ function view(useSea){
 }
 function start(state){
   selectedId=null;s=state;paused=false;rate=1;acc=0;frames=[];last=performance.now()
+  $('mission').textContent=missionName(s)
+  document.title='Project Abyss — '+missionName(s)
+  document.querySelector('aside').scrollTo(0,0)
+  $('trackBody').hidden=false
   $('home').hidden=true;$('game').hidden=false;panel.close()
   map.adjust('reset');view(false);sound.cue('start');refresh()
 }
 const button=(a,t)=>`<button data-act="${a}">${t}</button>`
 function show(title,html,back='Close'){
-  panel.classList.toggle('paper',title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
+  const passage=title==='Sound Passage'
+  panel.classList.toggle('dispatch-book',passage)
+  panel.classList.toggle('paper',passage||title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
   panel.innerHTML='<h2>'+title+'</h2>'+html+(back?button('close',back):'')
   if(!panel.open)panel.showModal()
+  panel.scrollTop=0
 }
-const format=n=>String(n).padStart(2,'0')
-const clock=n=>format(Math.floor(n/60))+':'+format(n%60)
 const distance=()=>Math.hypot(s.goal.x-s.x,s.goal.y-s.y)
 function rescueOrders(){
   const r=s.rescue
@@ -89,7 +103,7 @@ function rows(el,lines){
 }
 function refresh(){
   $('weather').textContent=s.storm>.7?'Heavy seas':'Moderate seas'
-  $('clock').textContent=clock(s.time)+' / 45:00'
+  $('clock').textContent=clock(s.time)+' / '+clock(s.deadline)
   const icon=paused?'play':'pause'
   if(act('pause').dataset.icon!==icon){
     act('pause').innerHTML='<i data-lucide="'+icon+'"></i>';act('pause').dataset.icon=icon;icons()
@@ -104,7 +118,14 @@ function refresh(){
   $('clearance').hidden=!warning||!!s.damage
   if(warning)$('clearance').textContent=warning.name+' in '+clock(warning.t)+' · Rise to '+warning.limit+' m or shallower'
   const remaining=distance()-s.goal.radius
-  const arrival=s.speed>0?clock(Math.ceil(Math.max(0,remaining)/(s.speed*.514444))):'—'
+  const eta=s.speed>0?Math.ceil(Math.max(0,remaining)/(s.speed*.514444)):null
+  const arrival=eta==null?'—':clock(eta)
+  $('schedule').hidden=!s.operation
+  if(s.operation){
+    const {text,urgent}=schedule(s,eta)
+    $('schedule').textContent=text
+    $('schedule').classList.toggle('late',urgent)
+  }
   let instruction=s.objective
   if(s.phase==='survey'&&remaining>0)instruction='Proceed to Runa’s last reported position. Stay inside the circle for 35 seconds.'
   if(s.phase==='recover'&&distance()>1100)instruction='Set course for the recorder. Maintain transit speed until 1.1 km out.'
@@ -119,14 +140,15 @@ function refresh(){
     else instruction='Hold at the surface for 90 s. Stay at or below 4 kn.'
   }
   if(s.rescued)instruction='Six aboard. Return to rendezvous. Keep 15–25 m across Black Ridge.'
+  if(s.operation)instruction=gateOrders(s,remaining)
   $('objective').textContent=instruction
   $('eta').textContent=remaining>0?'ETA '+arrival:'On station'
   $('range').textContent=(distance()/1000).toFixed(2)+' km'
   const stationStop=diverting&&remaining<=0&&s.targetSpeed>0
-  act('course').textContent=stationStop?'Order stop':'Steer '+degrees(bearing(s.goal))+'  ·  '+s.goal.name
+  act('course').textContent=buoyApproach()?'Set 10 kn · 20 m':stationStop?'Order stop':'Steer '+degrees(bearing(s.goal))+'  ·  '+s.goal.name
   $('progress').value=s.progress
   $('progress').hidden=s.phase==='escape'&&!diverting||s.progress===0&&remaining>0
-  $('count').textContent=s.phase==='escape'?'Recorder aboard':'Rival claim '+Math.floor(s.pressure)+'%'
+  $('count').textContent=s.operation?s.operation.leg+' / 2 marked':s.phase==='escape'?'Recorder aboard':'Rival claim '+Math.floor(s.pressure)+'%'
   updateContacts()
   rows($('history'),s.log.slice(0,8))
   $('hint').textContent=(paused?'PAUSED · Space to resume   ':'')+(s.damage||
@@ -135,6 +157,10 @@ function refresh(){
   $('hint').classList.toggle('alarm',!!s.damage||paused)
   updateHelm(s)
   if(!$('map').hidden)map.draw(s,selectedId)
+}
+function buoyApproach(){
+  return s.operation&&s.operation.leg<2&&distance()<=1100&&
+    (s.targetSpeed<8||s.targetSpeed>12||s.targetDepth<15||s.targetDepth>25)
 }
 function updateContacts(){
   const tracks=$('tracks')
@@ -171,11 +197,64 @@ function records(){
   for(const entry of history){
     if(!entry||!Number.isFinite(entry.time))continue
     const row=document.createElement('p')
-    row.textContent='Glass Tide · '+clock(entry.time)+' · '+(entry.win?'Delivered':'Failed')+' · '+Math.ceil(entry.hull)+'% hull'+(entry.people?' · Six '+(entry.win?'returned':'aboard'):'')
+    const name=entry.passage?'Sound Passage':'Glass Tide'
+    const report=entry.passage?(entry.win?'Ferry escorted':'Passage lost'):(entry.win?'Delivered':'Failed')
+    row.textContent=name+' · '+clock(entry.time)+' · '+report+' · '+Math.ceil(entry.hull)+'% hull'+(entry.people?' · Six '+(entry.win?'returned':'aboard'):'')
+    if(Number.isInteger(entry.seed)){
+      const note=document.createElement('small')
+      note.textContent='Series '+entry.seed+(entry.passage?(entry.yard?' · Refit':' · Immediate sailing'):'')
+      row.append(note)
+    }
     $('entries').append(row)
   }
 }
+// Replaying a leg preserves the operation seed and the cost of the departure choice.
+function replay(){
+  start(s.operation?nextPatrol({...s.operation.prior,result:'win'},s.operation.refit):create(s.seed))
+}
+function dock(){
+  pending=s?.operation?{...s.operation.prior,result:'win'}:port
+  if(!pending)return home()
+  const body=dockOrders(nextPatrol(pending,'rush'),nextPatrol(pending,'yard'))
+  show('Sound Passage',body+(s?.result?button('home','Title screen'):''),s?.result?'':'Close')
+}
+function summary(){
+  const won=s.result==='win'
+  const history=read('history')
+  const entry={time:s.time,win:won,people:s.rescued,hull:s.hull,seed:s.seed,passage:!!s.operation,yard:s.operation?.refit==='yard'}
+  write('history',[entry,...(Array.isArray(history)?history:[])].slice(0,10))
+  let details,follow=''
+  if(s.operation){
+    const op=s.operation
+    details='<span>Buoys marked</span><b>'+op.leg+' of 2</b><span>Ferry Orla</span><b>'+(won?'Escorted':'No escort')+
+      '</b><span>Runa pilot</span><b>'+(op.prior.rescued?'Aboard':'Unavailable')+'</b><span>Departure</span><b>'+
+      (op.refit==='yard'?'After refit':'Immediate')+'</b>'
+    if(!won)follow=button('dock','Reconsider departure')
+  }else{
+    const rescue=s.rescued?(won?'6 returned':'6 taken aboard'):s.rescue?'No transfer':'No report'
+    details='<span>Recorder</span><b>'+(won?'Delivered':s.phase==='escape'?'Undelivered':'Unrecovered')+'</b><span>Runa crew</span><b>'+rescue+'</b>'
+    if(won){
+      port=s
+      if(!write(dockKey,s))follow='<p>Port orders are available only until this page closes.</p>'
+      follow+=button('debriefDock','Next orders · Sound Passage')
+    }
+  }
+  show(won?(s.operation?'Operation complete':'Patrol complete'):'Patrol failed',
+    '<label>'+missionName(s)+' · Sable <span>Series '+s.seed+'</span></label><p id="reason"></p>'+
+    '<div class="summary">'+details+'<span>Patrol time</span><b>'+clock(s.time)+
+    '</b><span>Hull remaining</span><b>'+Math.ceil(s.hull)+'%</b><span>Repair kits</span><b>'+s.repairs+'</b></div>'+
+    follow+button('replay','Replay patrol')+button('home','Title screen'),'')
+  $('reason').textContent=s.reason
+}
 const actions={
+  dock,debriefDock:dock,replay,
+  rush:()=>start(nextPatrol(pending,'rush')),
+  yard:()=>start(nextPatrol(pending,'yard')),
+  shuffle:()=>{$('series').value=crypto.getRandomValues(new Uint32Array(1))[0]},
+  launch:()=>{
+    const input=$('series')
+    if(input.reportValidity())start(create(input.valueAsNumber))
+  },
   records,
   log:()=>{show('Watch log','<div id="allLog"></div>');rows($('allLog'),s.log)},
   roster:()=>{$('trackBody').hidden=!$('trackBody').hidden},
@@ -188,12 +267,12 @@ const actions={
   },
   mute:()=>{prefs.muted=!prefs.muted;options()},
   full:async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{show('Fullscreen unavailable','Try opening the game in a separate browser window.')} },
-  brief:()=>show('Operation Glass Tide',`<label>North Atlantic · 17 October 1987</label>
+  brief:()=>s?.operation?show('Sound Passage',passageBrief(s)):show('Operation Glass Tide',`<label>North Atlantic · 17 October 1987</label>
   <p>The survey ship Runa has gone silent. Take Sable to her last report, retrieve the recorder before Kestrel claims it, then return within 45 minutes.</p>
   <p><strong>Recovery.</strong> Stay in the marked circle for 35 seconds. At the recorder, hold 30–60 m and slow to 6 kn or less for 90 seconds. Start slowing about 1 km out.</p>
   <p><strong>Optional rescue.</strong> Return directly or divert for six survivors. Stop inside the rescue circle, wait for Wren and surface for 90 seconds. Heavy seas can still damage Sable.</p>
   <p><strong>Navigation.</strong> The green line projects six minutes of current orders. Dots mark one minute each. The chart marks maximum safe depths. In heavy seas stay at least 15 m down. Repairs lock propulsion for 60 seconds. Wider contact circles mean lower confidence.</p>
-  <p><strong>Controls.</strong> Space pauses for orders. T cycles time speed up to 32×. V switches views. Esc opens the patrol menu.</p>`+(s?'':button('start','Begin patrol'))),
+  <p><strong>Controls.</strong> Space pauses for orders. T cycles time speed up to 32×. V switches views. Esc opens the patrol menu.</p>`+(s?'':'<p>Bring the recorder home to unlock the next patrol, Sound Passage.</p><div class="seed"><label for="series">Series</label><input id="series" type="number" min="0" max="4294967295" required value="1987">'+button('shuffle','Randomize')+'</div>'+button('launch','Begin patrol'))),
   settings:()=>{
     show('Settings',`<label>Volume<input id="volume" type="range" min="0" max="100" value="${prefs.volume*100}"></label>
     <label>Mute<input id="muted" type="checkbox"></label>
@@ -210,14 +289,16 @@ const actions={
   menu:()=>show('Patrol paused',button('save','Save patrol')+button('settings','Settings')+button('restart','Restart patrol')+button('quit','Return to title'),'Resume'),
   close:()=>panel.close(),
   save:()=>{const ok=savePatrol(s);sound.cue('save');show(ok?'Patrol saved':'Storage unavailable',ok?'Continue from the title screen on this browser.':'The patrol is still running.','Back to patrol')},
-  restart:()=>show('Restart patrol?',button('start','Discard current run and restart'),'Cancel'),
+  restart:()=>show('Restart patrol?',button('replay','Discard current run and restart'),'Cancel'),
   quit:()=>show('Leave patrol?',button('home','Leave without saving')+button('saveHome','Save and leave'),'Cancel'),
   home,saveHome:()=>savePatrol(s)?home():actions.save(),
   pause:()=>{paused=!paused;refresh()},
   rate:()=>{rate=rate===32?1:rate*2;refresh()},
   repair:()=>{order(s,'repair');refresh()},
   course:()=>{
-    if(s.rescue?.active&&distance()<=s.goal.radius&&s.targetSpeed>0){
+    if(buoyApproach()){
+      order(s,'speed',10);order(s,'depth',20);refresh()
+    }else if(s.rescue?.active&&distance()<=s.goal.radius&&s.targetSpeed>0){
       order(s,'speed',0);refresh()
     }else steer(s.goal)
   },
@@ -268,24 +349,16 @@ function tick(){
   step(s)
   if(s.result){
     sound.cue(s.result)
-    const won=s.result==='win'
-    const history=read('history')
-    write('history',[{time:s.time,win:won,people:s.rescued,hull:s.hull},...(Array.isArray(history)?history:[])].slice(0,10))
-    const rescue=s.rescued?(won?'6 returned':'6 taken aboard'):s.rescue?'No transfer':'No report'
-    show(won?'Patrol complete':'Patrol failed',
-      '<label>Glass Tide · Sable</label><p id="reason"></p>'+
-      '<div class="summary"><span>Recorder</span><b>'+(won?'Delivered':phase==='escape'?'Undelivered':'Unrecovered')+
-      '</b><span>Runa crew</span><b>'+rescue+'</b><span>Patrol time</span><b>'+clock(s.time)+
-      '</b><span>Hull remaining</span><b>'+Math.ceil(s.hull)+'%</b></div>'+
-      button('start','Replay patrol')+button('home','Title screen'),'')
-    $('reason').textContent=s.reason
+    summary()
     return
   }
   if(!prefs.assist)return
   const nearRecorder=phase==='recover'&&d>1100&&distance()<=1100&&s.speed>6
+  const nearBuoy=s.operation&&phase===s.phase&&d>1100&&buoyApproach()
   const atRaft=active&&d>s.goal.radius&&distance()<=s.goal.radius
   const tugArrived=active&&!ready&&s.rescue.ready&&distance()<=s.goal.radius
-  if(phase!==s.phase||(!danger&&s.damage)||nearRecorder||atRaft||tugArrived||(active&&s.rescued)){
+  if(phase!==s.phase||(!danger&&s.damage)||nearRecorder||nearBuoy||atRaft||tugArrived||(active&&s.rescued)){
+    if(nearBuoy)s.log.unshift('Approaching '+s.goal.name+'. Set 10 kn and 20 m.')
     if(nearRecorder)s.log.unshift('Approaching recorder. Order 6 kn or less.')
     if(atRaft)s.log.unshift('Inside rescue area. Order stop and check Wren.')
     s.log.length=Math.min(32,s.log.length)
