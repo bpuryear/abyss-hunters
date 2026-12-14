@@ -37,6 +37,7 @@ function validPrior(prior, seed) {
 // Version 0.4 patrols keep the original circle and victory rule.
 function validRoute(s,b){
   if(b.c.fleet!==undefined)return validSortie(s)
+  if(b.drive!==undefined)return false
   if(b.assigned!==undefined||b.traffic!==undefined)return false
   if(b.plan===undefined)return b.guided===undefined&&b.version===undefined&&b.race===undefined&&b.times===undefined
   const p=b.plan, reference=plan(b.c,b.index,b.version)

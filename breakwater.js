@@ -1,3 +1,4 @@
+import {newDrive,validDrive} from './drive.js'
 import {pilotGate,seaState,weatherAt} from './weather.js'
 import {setTraffic,moveTransit,blocked,switchRoute} from './traffic.js'
 import {periodOrder,regions,vesselFor} from './regions.js'
@@ -22,14 +23,15 @@ export function validFleet(c){
     (c.result==='win')===c.fleet.slice(0,3).every(n=>n===2)
 }
 export const status=v=>v.loss===2?v.kind==='site'?'Offline':'Lost':v.loss?'Damaged':v.kind==='site'?'Online':'Under way'
-export function assemble(s,legacy=false,version=6){
+export function assemble(s,legacy=false,version=7){
   const b=s.battle,c=b.c,i=b.index
   if(!roster[i]?.task||c.fleet[i]===2||c.result)throw Error('Assignment unavailable')
   const exit=['North passage','West sound','South channel'][i]
   const offset=s.seed%220
   const region=regions[c.region]
   delete b.weather
-  if(region&&!legacy&&version===6)b.weather=seaState(c,i)
+  delete b.drive
+  if(region&&!legacy&&version>=6)b.weather=seaState(c,i)
   if(region)s.storm=weatherAt(c,b.weather,0)
   let goal={name:exit,x:[540,-1200,920][i],y:[1380,630,-960][i]+offset,radius:330,hold:12}
   if(b.weather)goal=pilotGate(goal,b.weather)
@@ -47,11 +49,13 @@ export function assemble(s,legacy=false,version=6){
     selected:target.id,assigned:target.id,committed:null,strike:1,enemyAt:75,report:target.task+'. Then clear '+exit+'.'})
   delete b.race;delete b.times
   if(!legacy)setTraffic(s)
+  if(region&&!legacy&&version===7){b.version=7;b.drive=newDrive()}
   s.log=[b.report]
 }
 export function validSortie(s){
   const b=s.battle,c=b.c
-  if(!validFleet(c)||b.race!==undefined||b.times!==undefined||b.sunk||s.phase!=='contact'||![4,5,6].includes(b.version)||b.index>2||c.fleet[b.index]===2||typeof b.guided!=='boolean')return false
+  if(!validFleet(c)||b.race!==undefined||b.times!==undefined||b.sunk||s.phase!=='contact'||![4,5,6,7].includes(b.version)||b.index>2||c.fleet[b.index]===2||typeof b.guided!=='boolean')return false
+  if(b.version===7?!validDrive(b.drive):b.drive!==undefined)return false
   const ref={seed:s.seed,battle:{c,index:b.index}}
   assemble(ref,b.version===4,b.version)
   if(b.weather!==ref.battle.weather||b.version!==ref.battle.version)return false

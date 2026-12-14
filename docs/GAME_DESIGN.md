@@ -65,3 +65,7 @@ Historical assignments show the booked crossing and period vessel before deploym
 
 ## Five-day sea forecast
 The historical orders sheet publishes three area forecasts for each of five days. A seeded weather front passes through the areas and stalls for one day. Each refit consumes the current day. Both return circles in calm water are 375 m nearer than normal. Gales push both out 400 m. Crossing schedules stay public. The passing vessel uses the actual gate chosen for the day's main passage. The distances are fictional rules and are independent of visual ship motion.
+
+### Historical drive endurance
+
+Version 7 sorties expose a fictional heat reserve. Each second above 16 kn adds half the excess of the lower of commanded and actual speed. A cruise order immediately starts cooling at 1.5 points per second. At 100, propulsion cuts back toward 8 kn for 60 seconds, respecting lower orders and damage. A player can change the queued order during cooldown. Helm projections use the same rules and ignore future incidents. The event pause option stops time on a trip. Versions 4–6 finish without this gauge.

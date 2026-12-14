@@ -1,3 +1,4 @@
+import {wakeTrail} from './wake.js'
 import {floatPose,seaShader as swell} from './float.js'
 import {squall} from './squall.js'
 import {coastRange} from './horizon.js'
@@ -283,8 +284,7 @@ void main(){
    c=mix(deep(d),c,exp(-distance(pos,cameraPosition)*.009));
  }else{
    c=mix(vec3(.017,.094,.126)+vec3(.02,.045,.054)*h.x,sky(r),.15+.72*f);
-   float wake=abs(abs(uv.x)-(5.+max(0.,uv.y+32.)*.089));
-   float foam=(1.-smoothstep(0.,6.,wake))*smoothstep(-55.,-40.,uv.y)*(1.-smoothstep(40.,210.,uv.y))*min(speed*.13,1.)*(1.-smoothstep(4.,13.,water));
+   float foam=0.;
    // Tracks without published motion displace water but leave no trailing foam.
    for(int i=0;i<hullCount;i++){
      vec4 hull=hulls[i];
@@ -669,6 +669,7 @@ export function createOcean(canvas){
  },{passive:false})
  let spar
  const foam=departureFoam(scene)
+ const trail=wakeTrail(scene)
  const contacts=new Map()
  const origin=new T.Vector3(),target=new T.Vector3()
  let transit=0,focusAngle=0,sunkAt=null,previousTime=-1,effects
@@ -861,6 +862,7 @@ export function createOcean(canvas){
    camera.lookAt(origin.x-6*Math.sin(focusAngle)+shake*Math.cos(t*53),
      origin.y+(focus?.kind==='site'?9:3)+shake*Math.sin(t*61),origin.z-6*Math.cos(focusAngle))
    rain(camera,t,s.storm,submerged,eco)
+   trail.draw(s,t,eco)
    renderer.render(scene,camera)
  }
  render.preset=pose=>{
@@ -871,7 +873,9 @@ export function createOcean(canvas){
    cached=''
  }
  render.cut=()=>{cut=true}
+ render.sample=trail.sample
  render.reset=()=>{
+   trail.reset()
    cut=false
    render.preset('low')
    transit=0;focusAngle=0;last=undefined;sunkAt=null;previousTime=-1

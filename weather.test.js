@@ -24,7 +24,7 @@ test('both circles move by the advertised amount and the alternate survives relo
   const s=sortie(c,i),old=sortie(c,i)
   assemble(old,false,5)
   const b=s.battle
-  assert.equal(b.version,6)
+  assert.equal(b.version,7)
   for(const k of ['main','alternate']){
     const distance=g=>Math.hypot(g.x,g.y)
     const shift=distance(b.traffic[k])-distance(old.battle.traffic[k])

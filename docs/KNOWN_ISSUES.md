@@ -1,7 +1,7 @@
 # Open risks
 
-- The old main-route script (1, 3, 2) won 60/96 fresh campaigns at the standard helm order. With the helm set to maximum it won 96/96. The game still offers too little reason to moderate speed. At standard speed, Iceland seed 113 defeated this controller in every order and exit combination.
-- Matching ship attitude to surface patches improves continuity but long hulls can still clip crests. Sea level for the camera is the mean plane. Straight wakes have no history. Submarine attenuation uses a simplified water path. The storm is a fictional game forecast.
+- In 0.15 the old main-route script (1, 3, 2) won 60/96 fresh campaigns at the standard helm order. With the helm set to maximum it won 96/96. The game still offers too little reason to moderate speed. At standard speed, Iceland seed 113 defeated this controller in every order and exit combination.
+- Matching ship attitude to surface patches improves continuity but long hulls can still clip crests. Sea level for the camera is the mean plane. Contact wakes still have no history. Submarine attenuation uses a simplified water path. The storm is a fictional game forecast.
 
 - Desktop only. Historical theatres reuse Breakwater missions and a fictional common incident model. Period casts are provisional. Seven procedural shapes cover 36 vessel entries. Twenty entries rotate as observation-only traffic. They follow a public schedule without reacting to other vessels. The passage lock is a game rule. There is no collision response. Damage previews on those exhibits are cosmetic. The active ships have game damage stages. Detailed crew repair choices apply to Sable. No class-specific historical combat simulation.
 - Real outlines use generalized modern Natural Earth data. Elevation, port positions and the close island are invented. The exterior compresses horizon distances. The chart is illustrative. No detailed bathymetry or terrain collision for regional land. Local hazards still apply. No human realism rating or performance claim for high-resolution hardware.
@@ -15,3 +15,5 @@
 - Contact labels can still overlap at small scales. The rescue estimate assumes 18 kn and excludes waiting and turns. Large desktop interface scales need retesting. Civil patrol ETAs assume current speed. North Line forecasts current orders up to six minutes ahead, excluding future damage.
 - One manual save per browser origin. One validated fallback and legacy rescue-field defaults. No general schema migration. Direct file access and storage vary by browser. Resume restores the simulation, resets the camera and rate, and starts the clock.
 - No Apple hardware, extended session, user listening test, matched commercial comparison or independent human playtest. See REFERENCES.md for research restrictions.
+
+- In 0.16 single-sprint, 20 kn and 16 kn strategies tied in a fresh sample. No claim of general balance. Visual wake history resets at reload and can fold in tight slow turns. The player hull still looks flat in overhead views.

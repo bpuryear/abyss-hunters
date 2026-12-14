@@ -111,7 +111,9 @@ function view(useSea){
   act('external').classList.toggle('active',external)
   if(!$("map").hidden)map.draw(s,selectedId)
 }
+const recentCourse=[]
 function start(state){
+  recentCourse.length=0
   visual.reset();previousPose=null;render?.reset()
   focusId=null;selectedId=state.battle?.selected??null;s=state;paused=false;rate=1;acc=0;frames=[];last=performance.now()
   $('mission').textContent=missionName(s)
@@ -268,7 +270,7 @@ function refresh(){
     (paused?'':external?'Drag to orbit   ·   Scroll to zoom':'Click to steer   ·   Drag to pan   ·   Scroll to zoom'))
   if(external&&paused&&!s.damage)$('hint').textContent=s.battle?'PAUSED · Space to resume':'PAUSED · '+instruction+'  [V] Chart'
   $('hint').classList.toggle('alarm',!!s.damage||paused)
-  updateHelm(s)
+  updateHelm(s,projection)
   if(!$('map').hidden)map.draw(s,selectedId,projection)
 }
 function relayDepth(){
@@ -315,7 +317,7 @@ function routeOrders(b,projection){
   $('progress').hidden=g.level!==undefined
   const text=s.repairing?'Repairing · '+s.repairing+' s':
     onStation?stopped?(offDepth?'Holding position':'On station'):'Order stop':
-    b.guided&&!stopped?'Release helm assistance':'Run to '+g.name+' · '+Math.max(s.targetSpeed,16)+' kn'
+    b.guided&&!stopped?'Release helm assistance':'Run to '+g.name+' · '+(b.drive?.cooldown?'Cooling':Math.max(s.targetSpeed,16)+' kn')
   for(const button of [act('course'),act('guide')]){
     button.classList.toggle('nextLeg',next)
     button.textContent=text
@@ -413,7 +415,7 @@ function summary(){
     if(b.assigned){
       theatre=nextDay(b.c,s)
       const saved=recordBoard()
-      show(won?'Patrol successful':'Patrol failed','<label>Breakwater · '+b.rival+'<span>Day '+b.c.turn+'</span></label><p id="reason"></p><div class="summary"><span>Patrol time</span><b>'+clock(s.time)+'</b><span>Sable</span><b>'+hullState(s)+'</b>'+modules(b.own).filter(m=>m.bad).map(m=>'<span>'+m.name+'</span><b>'+m.status+'</b>').join('')+'<span>Repair kits</span><b>'+s.repairs+'</b>'+s.contacts.map(v=>'<span>'+v.name+'</span><b>'+status(v)+'</b>').join('')+'</div><p>'+theatre.report+'</p>'+(saved?'':'<p>Storage unavailable.</p>')+button('theatre','Campaign chart'),'')
+      show(won?'Patrol successful':'Patrol failed','<label>Breakwater · '+b.rival+'<span>Day '+b.c.turn+'</span></label><p id="reason"></p><div class="summary"><span>Patrol time</span><b>'+clock(s.time)+'</b><span>Sable</span><b>'+hullState(s)+'</b>'+modules(b.own).filter(m=>m.bad).map(m=>'<span>'+m.name+'</span><b>'+m.status+'</b>').join('')+'<span>Repair kits</span><b>'+s.repairs+'</b>'+(b.drive?'<span>Drive cooldowns</span><b>'+b.drive.trips+'</b>':'')+s.contacts.map(v=>'<span>'+v.name+'</span><b>'+status(v)+'</b>').join('')+'</div><p>'+theatre.report+'</p>'+(saved?'':'<p>Storage unavailable.</p>')+button('theatre','Campaign chart'),'')
       $('reason').textContent=s.reason
       return
     }
@@ -617,7 +619,9 @@ const actions={
   external:async()=>{
     try{
       render??=(await import('./ocean.js')).createOcean($('sea'))
-      if(s){view(true);refresh()}
+      for(const pose of recentCourse)render.sample(pose)
+      recentCourse.length=0
+      if(s){render.sample(s);view(true);refresh()}
     }catch(err){console.error(err);show('External view unavailable','A WebGL2 graphics context is required. The chart remains available.')}
   }
 }
@@ -671,7 +675,13 @@ function tick(){
   const phase=s.phase,danger=s.damage,d=distance()
   const active=s.rescue?.active,ready=s.rescue?.ready
   previousPose=publicFrame(s)
+  if(!render){
+    const {x,y,heading,depth,speed,time}=s
+    recentCourse.push({x,y,heading,depth,speed,time})
+    if(recentCourse.length>38)recentCourse.shift()
+  }
   step(s)
+  render?.sample(s)
   if(s.battle?.cue)sound.cue(s.battle.cue)
   if(s.result){
     sound.cue(s.result)
@@ -679,6 +689,7 @@ function tick(){
     return
   }
   if(s.battle){
+    if(prefs.assist&&s.battle.drive?.cooldown===60){paused=true;acc=0}
     const event=external&&prefs.followHits&&cameraEvent(s)
     if(event){
       focusId=event.id

@@ -1,3 +1,4 @@
+import {tickDrive} from './drive.js'
 import {weatherAt} from './weather.js'
 import {switchRoute} from './traffic.js'
 import {regions} from './regions.js'
@@ -223,7 +224,12 @@ function helm(s) {
   const turn=faults?.slowTurn ? .45 : 2
   s.heading=(s.heading+clamp(delta,-turn,turn)+360)%360
   if(!faults?.depthLocked)s.depth=approach(s.depth,s.targetDepth,1)
-  s.speed=approach(s.speed,Math.min(s.targetSpeed,faults?.speedLimited?5:s.hull<50?14:28),.5)
+  const drive=s.battle?.drive
+  s.speed=approach(s.speed,Math.min(s.targetSpeed,drive?.cooldown?8:28,faults?.speedLimited?5:s.hull<50?14:28),drive?.cooldown&&s.speed>8?1.5:.5)
+  if(drive){
+    const notice=tickDrive(drive,Math.min(s.speed,s.targetSpeed))
+    if(notice)report(s,s.time+' s · '+notice)
+  }
   move(s,s.heading,s.speed*.514444)
   if (s.repairing && !--s.repairing) {
     s.hull=Math.min(100,s.hull+25)
@@ -324,13 +330,14 @@ export function step(s) {
 export function forecast(s){
   const boat={x:s.x,y:s.y,heading:s.heading,depth:s.depth,speed:s.speed,
     targetHeading:s.targetHeading,targetDepth:s.targetDepth,targetSpeed:s.targetSpeed,
-    hull:s.hull,repairing:s.repairing,goal:s.goal,battle:s.battle?{own:{...s.battle.own},priority:s.battle.priority,guided:s.battle.guided}:null,log:[]}
+    hull:s.hull,repairing:s.repairing,goal:s.goal,battle:s.battle?{drive:s.battle.drive&&{...s.battle.drive},own:{...s.battle.own},priority:s.battle.priority,guided:s.battle.guided}:null,log:[]}
   const points=[]
-  let warning,arrival
+  let warning,arrival,trip
   const horizon=s.battle?Math.min(360,s.deadline-s.time):360
   for(let t=1;t<=horizon;t++){
     const working=!!boat.repairing
     helm(boat)
+    if(!trip&&boat.battle?.drive?.trips>s.battle?.drive?.trips)trip=t
     if(working&&boat.battle)tickIntegrity(boat.battle.own,true,boat.battle.priority)
     if(boat.battle&&!arrival&&range(boat,s.goal)<=s.goal.radius)arrival=t
     if(!warning){
@@ -339,5 +346,5 @@ export function forecast(s){
     }
     if(t%5===0||t===horizon)points.push({x:boat.x,y:boat.y,t})
   }
-  return {points,warning,arrival}
+  return {points,warning,arrival,trip}
 }

@@ -42,6 +42,7 @@ function panel(d) {
       </div>
       <button aria-label="Increase ${d.key}">+</button>
     </div>
+    ${d.key==='speed'?'<div class="thermal" hidden title="Over 16 kn builds heat. Order 16 kn to cool down. At 100%, the drive drops to 8 kn for 60 simulation seconds, then resumes your order."><span></span><button>16 kn cruise</button></div>':''}
   </section>`
 }
 
@@ -78,14 +79,26 @@ export function mountHelm(container,command){
       down.disabled=blocked||(key!=='heading'&&value<=0)
       up.disabled=blocked||(key!=='heading'&&value>=max)
       actual.textContent=display(d,s[key])
-      requested.textContent=blocked?'Locked':'Set '+display(d,value)
+      const cooling=key==='speed'&&s.battle?.drive?.cooldown
+      requested.textContent=blocked?'Locked':cooling?'→ '+Math.min(value,s.battle.own.drive?5:8)+' kn':'Set '+display(d,value)
       root.style.setProperty('--reading',Math.min(100,s[key]/max*100)+'%')
       root.classList.toggle('pending',value!==Math.round(s[key])||blocked)
     }
   })
   const hull=find('#hull'), repair=find('[data-act=repair]'), bar=find('.integrity div')
   const needle=find('.gyro-actual'), bug=find('.gyro-order')
-  return s=>{
+  const thermal=find('.thermal'),readout=thermal.firstChild,cruise=thermal.lastChild
+  cruise.onclick=()=>command('speed',16)
+  return (s,projection)=>{
+    const d=s.battle?.drive
+    thermal.hidden=!d
+    if(d){
+      cruise.disabled=!!s.repairing
+      readout.textContent=d.cooldown?
+        s.targetSpeed+' kn set · Cool '+d.cooldown+'s':
+        'Heat '+Math.floor(d.heat)+'%'+(projection.trip?' · Limit in '+projection.trip+'s':d.heat===0?' · Cool ≤16 kn':'')
+      thermal.classList.toggle('alert',!!d.cooldown||!!projection.trip||d.heat>=55)
+    }
     panels.forEach(update=>update(s))
     needle.setAttribute('transform','rotate('+s.heading+')')
     bug.setAttribute('transform','rotate('+s.targetHeading+')')

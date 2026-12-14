@@ -99,3 +99,7 @@ Run `npm test`, `npm run build` and `npm run offline`. Then run `node tools/stan
 ## Sea and forecast checks
 
 [Water research](docs/WATER_RESEARCH.md) covers the public sources and the implementation choices. Run `node tools/wave-check.js` for the WebGL2 vertex comparison. With a dev server at port 3000, `node tools/sea-profile.js` renders the fixed exterior benchmark. Run `node tools/weather.js` against the standalone build to verify the forecast and a gale after reload. Use `node tools/weather-balance.mjs` to compare assignment choices and set HELM to 20 or 28 to vary the speed order.
+
+In new historical patrols, watch the heat forecast below the speed dial. Click **16 kn cruise** to cool down before a forced slowdown. The watch logs the event. Use **Pause on events** to stop on the cooldown.
+
+Reproduce with `node tools/drive.js` against the offline build, `node tools/drive-balance.js` and `START=501 node tools/drive-balance.js`. For the wake capture run `URL=http://localhost:3016 node tools/wake-turn.js` with Vite on that port.

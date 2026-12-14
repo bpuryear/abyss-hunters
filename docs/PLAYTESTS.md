@@ -134,3 +134,20 @@ A separate reviewer compared the two 1280×720 opening frames without a version 
 The v14 main script won 96/96 sampled campaigns with order 132. Simple three-day cycling merely shifted the automatic win to taking the calm assignment every day. A moving front now stalls for one day. Every time the pilot circles shift, traffic tracks shift with them. The new baseline in campaigns.log wins 62/96 at order 132 with the same seeds. On 96 fresh seed-region pairs, the independent script won 60 with fixed order and 75 with calm-first. Twenty-five cases favored only calm-first and ten favored only fixed. A main route alone could not resolve two cases under the controller. Using alternate exits resolved one. The other lost all 48 combinations. At 20 kn both remained beatable with some order and exit. At 28 kn both policies won 96/96. See evidence/v15. These are script comparisons without manual repairs, not player success predictions.
 
 An independent reviewer completed Iceland Silent Passage in 01:51 at 1280×720. Flooding persisted through the next day and cleared after a refit. Day 3 matched the first forecast. The reviewer noted a crowded chart label, ambiguous closure timing and a refit report that claimed enemy repairs without damage. Moved the label and corrected the text. The packaged weather check verifies 1280×720 fit, the day change, active save and resuming a gale. The Pacific check also verified alternate steering, inspection, region storage, traffic, damage and exterior cameras.
+
+### 0.16 · speed and wake
+
+The previous fixed full order swept 96 campaigns. A first cut adding .25 heat per excess knot still produced identical outcomes for all four faster policies on seeds 301–324. Harsher limits alone made little difference. Doubling heat and crediting a cruise order immediately gave the following results. Each column covers four theatres and 24 seeds, job order 132 with refits, main exits, and no repair orders.
+
+| Policy | Seeds 101–124 | Fresh seeds 501–524 |
+|---|---:|---:|
+|16|60|64|
+|20|73|64|
+|24|60|60|
+|28|60|60|
+|28 then 16 at 55 heat|77|64|
+|Sprint again at zero|58|46|
+
+The fresh test rejected a universal advantage for a single sprint. The 11,597 sampled active saves in that test reloaded exactly. See evidence/v16. The browser forecast predicted a trip in 43 simulation seconds, paused on it, restored the cooldown from disk and completed it with a changed order.
+
+An independent blind comparison of turn-a and turn-b at 960×540 preferred B for its connected, curved foam. Both are internal renders. B drew criticism for grain, brightness and flat hull detail. Turn-final attenuates the foam and has no independent score. This is a scripted turn with 36 actual helm ticks, not a performance test or comparison with a commercial game. Renderer samples are retained for 38 seconds even across accelerated ticks and first opening External.

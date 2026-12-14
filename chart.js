@@ -183,7 +183,10 @@ export function chart(canvas, steer, select){
       circle(ax,ay,alt.radius*scale,mint,'#98f3bd0b')
       c.setLineDash([])
       if(!mini){
-        if(!s.battle.index)label(alt.name.toUpperCase(),ax,ay-alt.radius*scale-14,mint,small)
+        if(!s.battle.index){
+          c.textAlign=traffic.diverted?'left':'right'
+          label(alt.name.toUpperCase(),ax,ay-alt.radius*scale-14,mint,small)
+        }
         else if(traffic.diverted)label(alt.name.toUpperCase(),ax,ay+alt.radius*scale+17,mint,small)
         else{
           c.textAlign='left'
@@ -209,7 +212,11 @@ export function chart(canvas, steer, select){
     c.lineWidth=1
     circle(gx,gy,2,gold,gold)
     const goalY=gy-radius<54?gy+radius+22:gy-radius-13
-    if(!mini&&traffic?.diverted&&s.battle.index!==0){
+    if(!mini&&traffic&&!s.battle.index){
+      c.textAlign=traffic.diverted?'right':'left'
+      label(stationLabel(g),gx,goalY,gold,sans)
+      c.textAlign='center'
+    }else if(!mini&&traffic?.diverted){
       c.textAlign='left'
       label(stationLabel(g),gx+radius+8,gy+4,gold,sans)
       c.textAlign='center'
