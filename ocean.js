@@ -13,15 +13,124 @@ function vessel(ship = false) {
   const rod=(c,r,h,...p)=>part(new T.CylinderGeometry(r,r,h,12),c,...p)
   const dark=0x20282c, grey=0x41494b, black=0x101820, white=0xc3cacc
   if(ship){
-    box(0x82362c,16,6,100,0,0,0)
-    box(grey,16,5,101,0,5,0)
-    box(white,14,8,16,0,11,32)
-    box(white,17,3,10,0,16,28)
-    box(black,17.1,1,10.1,0,16,28)
-    box(dark,5,8,4,0,17,38)
-    rod(white,.28,16,0,19,30)
-    for(let i=-4;i<=1;i++) for(let j=-2;j<=2;j++)
-      box([0x892e22,0x375c69,0x985830][(i+j+6)%3],2.8,5,9,j*3,10,i*10)
+    const red=0xb5442a,orange=0xe46924,navy=0x163b56,glass=0x183040,honey=0xf3c77e
+    // Shape the stations of each strake. The bow narrows into a raked stem,
+    // the beam carries aft into a broad transom, and the forecastle rises.
+    function hull(length,beam,bands){
+      let base=-beam*.26
+      for(const [height,color] of bands){
+        const g=new T.BoxGeometry(beam,height-base,length,2,1,48)
+        const pos=g.attributes.position
+        for(let i=0;i<pos.count;i++){
+          const y=pos.getY(i)+(height+base)/2,z=pos.getZ(i)
+          const fore=Math.max(0,-z/length*2-.48)/.52
+          const aft=Math.max(0,z/length*2-.74)/.26
+          pos.setXYZ(i,pos.getX(i)*(1-.99*fore**2-.22*aft**2),
+            y+beam*.085*fore**3,z-(y-1)*.62*fore**2)
+        }
+        g.computeVertexNormals()
+        part(g,color);base=height
+      }
+    }
+    function mast(y,z,h){
+      rod(white,.17,h,0,y+h/2,z)
+      for(const side of [-1,1]){
+        rod(white,.08,h*.72,side*.73,y+h*.35,z,0,0,side*.16)
+        rod(dark,.044,3,side*1.65,y+h*.72,z)
+      }
+      box(white,4.6,.12,.23,0,y+h*.64,z)
+      box(white,2.8,.32,.5,0,y+h*.89,z)
+      rod(honey,.18,.3,0,y+h,z)
+    }
+    function bridge(width,y,z){
+      box(white,width,2.7,5,0,y+1.35,z)
+      box(white,width+.65,.22,5.6,0,y+2.75,z)
+      for(let j=-5;j<=5;j++)
+        box(glass,width/12,1.22,.14,j*width/11,y+1.79,z-2.5)
+      for(let j=-1;j<=1;j++)box(glass,width+.12,1.22,1.35,0,y+1.79,z+j*1.54)
+    }
+    function rail(x,y,z,length){
+      for(const h of [.42,1])box(white,.08,.08,length,x,y+h,z)
+      for(let i=0;i<=length;i+=2)rod(white,.048,1,x,y+.5,z-length/2+i)
+    }
+    function tender(x,y,z){
+      for(const d of [-3,3]){
+        box(white,.2,3,.22,x,y+.4,z+d)
+        box(white,3,.2,.22,x-Math.sign(x),y+1.9,z+d)
+      }
+      part(new T.SphereGeometry(1,16,8).scale(1.24,1.1,4.15),orange,x,y,z)
+      box(white,1.75,.5,4.7,x,y+.77,z)
+    }
+    if(ship==='ferry'){
+      hull(126,21,[[1.1,red],[7.5,navy],[7.94,orange],[9,white]])
+      box(white,18.5,8,94,0,13,1)
+      box(navy,18.6,1.85,94.1,0,14,1)
+      for(let j=0;j<39;j++){
+        for(const y of [10.8,14])
+          box(j%7===1? honey:glass,18.65,1.23,1.78,0,y,-44+2.34*j)
+      }
+      box(white,20,.36,97,0,17,1)
+      box(white,13,3,77,0,18.58,-4)
+      box(white,18,3,18,0,18.6,-36)
+      bridge(21,20,-43)
+      mast(22.8,-42,10)
+      for(let j=0;j<7;j++)box(glass,18.1,1.1,1.75,0,19,-43+2.4*j)
+      for(const sign of [-1,1]){
+        rail(sign*9.7,17,1,96)
+        rail(sign*9.9,9,51,10)
+        for(const z of [-16,-5,6,17])tender(sign*8.24,18.4,z)
+        rod(white,.1,6,sign*6,25,-41)
+      }
+      for(const [y,height,color] of [[23,6,red],[26.3,.7,white],[27.8,2.3,dark]])
+        part(new T.CylinderGeometry(1,1,height,20).scale(3.8,1,6.4),color,0,y,22+(y-23)*.18,.18)
+      mast(17,44,8)
+      for(let j=-5;j<=5;j++)box(glass,1.26,1.22,.14,j*1.55,19,-45)
+      for(let j=0;j<26;j++)box(glass,13.1,1,1.55,0,18.95,-25+j*2.2)
+      // Foredeck coaming and the vehicle deck doors aft.
+      rod(white,.085,4,0,11.8,-57)
+      box(navy,12,5.5,.1,0,11.8,48)
+      for(const sign of [-1,1]){
+        box(white,.1,4.8,.25,sign*5.63,11.8,48.08)
+        box(white,.1,.95,11,sign*8.3,9.39,-50,0,sign*.18)
+      }
+    }else if(ship==='tug'){
+      hull(37,11,[[.65,red],[2.9,black],[3.33,orange],[3.55,dark]])
+      box(red,7.8,3.5,14,0,5.3,-4)
+      box(white,8.35,.32,14.5,0,7,-4)
+      bridge(7.4,7.15,-6)
+      mast(10,-5,7)
+      rod(dark,1.5,1.7,0,4.35,8)
+      rod(orange,1.73,.3,0,5.24,8)
+      for(const sign of [-1,1]){
+        rail(sign*4.85,3.55,0,24)
+        rail(sign*4,7,0,5)
+        rod(black,.76,6,sign*2.9,9,1,.19)
+        rod(orange,.78,.73,sign*2.9,10.6,1.32,.19)
+        for(let j=0;j<7;j++){
+          part(new T.TorusGeometry(.82,.34,8,16),black,sign*5.47,1.87,-8.8+j*3.64,0,Math.PI/2)
+          box(glass,.12,.85,.95,sign*3.9,5.79,-9.5+j*1.8)
+        }
+        part(new T.TorusGeometry(.49,.12,8,16),orange,sign*3.8,7.95,-5.45,0,Math.PI/2)
+      }
+    }else{
+      hull(110,18,[[1.6,red],[7,grey],[7.5,white]])
+      box(white,14,8,16,0,11,32)
+      bridge(17,15,28)
+      box(dark,5,8,4,0,17,38)
+      box(red,5.15,1,4.15,0,19,38)
+      mast(18,30,10)
+      for(let j=0;j<5;j++)for(const y of [10,13])
+        box(glass,14.1,1.1,1.7,0,y,26+j*2.6)
+      rod(white,.1,7,0,11.8,-49)
+      for(const side of [-1,1]){
+        tender(side*7.9,10,32)
+        rail(side*8,7.5,43,10)
+      }
+      for(let i=-4;i<=1;i++)for(let j=-2;j<=2;j++)for(let k=0;k<2;k++){
+        const color=[0x892e22,0x375c69,0x985830][(i+j+k+6)%3]
+        box(color,2.8,2.42,9,j*3,8.77+k*2.5,i*10)
+      }
+    }
   } else {
     const profile=[[-52,0],[-51.7,1.9],[-51,3.1],[-50,4.1],[-49,4.65],[-47,5.3],[-44,5.75],[-38,6],[-25,6.1],[12,6.1],[21,5.95],[28,5.55],[34,4.88],[39,3.84],[46,1.8],[50,1],[53,.6],[54,0]]
     const points=profile.map(([z,r])=>new T.Vector2(r,z))
@@ -104,6 +213,8 @@ vec3 sea(vec2 v){
 // grid edge-on. Refine once against actual wave height. Retain displaced geometry
 // for surface silhouettes and close crossings.
 const surface = common+swell+`
+uniform int hullCount;
+uniform vec4 hulls[3];
 void main(){
  vec3 d=normalize(p-cameraPosition);
  vec3 pos=p;
@@ -130,6 +241,20 @@ void main(){
    c=mix(vec3(.017,.094,.126)+vec3(.02,.045,.054)*h.x,sky(r),.15+.72*f);
    float wake=abs(abs(uv.x)-(5.+max(0.,uv.y+32.)*.089));
    float foam=(1.-smoothstep(0.,6.,wake))*smoothstep(-55.,-40.,uv.y)*(1.-smoothstep(40.,210.,uv.y))*min(speed*.13,1.)*(1.-smoothstep(4.,13.,water));
+   // Local wave breaks hug each visible hull. The public tracks have no
+   // speed field, so never draw a long moving wake for a stationary tug.
+   for(int i=0;i<hullCount;i++){
+     vec4 hull=hulls[i];
+     vec2 dp=uv-hull.xy;
+     float cs=cos(hull.z),sn=sin(hull.z);
+     float along=dot(dp,vec2(sn,cs))/hull.w;
+     float side=abs(dot(dp,vec2(cs,-sn)));
+     float beam=hull.w<20.?5.5:hull.w*.165;
+     float edge=beam*(1.-.99*pow(max(0.,-along-.48)/.52,2.));
+     float band=1.-smoothstep(.85,1.08,abs(along));
+     foam+=.81*band*(1.-smoothstep(0.,4.,abs(side-edge)));
+     c*=1.-.4*band*(1.-smoothstep(beam,beam+11.,side));
+   }
    c=mix(c,vec3(.86,.92,.92),smoothstep(.74,1.3,detail+foam*.8+max(0.,h.x-.45)*.32));
    float sun=max(0.,dot(d.xz,normalize(vec3(-.55,.16,-.9)).xz));
    vec3 horizon=vec3(.98,.78,.65)*(1.-.47*storm)+vec3(1.,.58,.25)*.5*pow(sun,24.)*(1.-storm);
@@ -155,6 +280,8 @@ export function createOcean(canvas){
  noise.wrapS=noise.wrapT=T.RepeatWrapping
  noise.needsUpdate=true
  uniforms.noiseField={value:noise}
+ uniforms.hullCount={value:0}
+ uniforms.hulls={value:Array.from({length:3},()=>new T.Vector4())}
  function environment(geometry,vertexShader,fragmentShader){
    const mesh=new T.Mesh(geometry,new T.ShaderMaterial({uniforms,side:T.DoubleSide,vertexShader,fragmentShader}))
    mesh.frustumCulled=false
@@ -234,7 +361,7 @@ export function createOcean(canvas){
    ev.preventDefault()
    r=T.MathUtils.clamp(r*Math.exp(ev.deltaY*.001),64,224)
  },{passive:false})
- const contacts={ship:[],sub:[]}
+ const contacts=new Map()
  return function render(s,t,eco=false){
    const w=canvas.clientWidth,h=canvas.clientHeight
    if(!w||!h)return
@@ -272,21 +399,36 @@ export function createOcean(canvas){
    scene.fog.density=submerged?.0045:.00072
    boat.rotation.z=.045*Math.sin(t*.88)*Math.exp(-s.depth*.1)
    boat.position.y=.55*Math.sin(t*1.26)*Math.exp(-s.depth*.1)
-   Object.values(contacts).flat().forEach(m=>m.visible=false)
-   const count={ship:0,sub:0}
+   contacts.forEach(m=>m.visible=false)
+   uniforms.hullCount.value=0
    for(const c of s.contacts??[]){
      if(!(c.confidence>=.85)||Math.hypot(c.x-s.x,c.y-s.y)>2400)continue
      const kind=c.kind==="ship"?"ship":"sub"
      if(underwater.visible && kind==="ship") continue
-     const i=count[kind]++
-     let m=contacts[kind][i]
+     let m=contacts.get(c.id)
      if(!m){
-       m=contacts[kind][i]=vessel(c.kind==='ship')
+       const silhouette=c.id==='C02'?'ferry':c.id==='C03'?'tug':'cargo'
+       m=vessel(kind==='ship' && silhouette)
+       contacts.set(c.id,m)
        scene.add(m)
      }
      m.visible=true
      m.position.set(c.x-s.x,depth-(c.depth||0),s.y-c.y).applyAxisAngle(new T.Vector3(0,1,0),s.heading*Math.PI/180)
+     m.rotation.order='YXZ'
      m.rotation.y=(s.heading-c.heading)*Math.PI/180
+     if(kind==='ship'){
+       const index=uniforms.hullCount.value
+       if(index<3&&m.position.length()<800){
+         const length=c.id==='C03'?37:c.id==='C02'?126:110
+         uniforms.hulls.value[index].set(m.position.x,m.position.z,m.rotation.y,length/2)
+         uniforms.hullCount.value++
+       }
+       const motion=(c.id==='C03'?1:.45)*(.5+uniforms.storm.value)
+       const phase=t*.88+m.position.x*.017+m.position.z*.007
+       m.rotation.z=.078*motion*Math.sin(phase)
+       m.rotation.x=.027*motion*Math.cos(phase*1.37)
+       m.position.y+=.68*motion*Math.sin(phase*1.5)
+     }
    }
    renderer.render(scene,camera)
  }
