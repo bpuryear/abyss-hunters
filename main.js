@@ -462,6 +462,7 @@ const actions={
   campaign,returnLine:campaign,
   restoreWar:()=>{const {state}=loadPatrol();if(state?.battle)start(state);else home()},
   refit:()=>{front=advance(front,0,null);campaign()},
+  cover:()=>{if(!front.reserveUsed){front=advance(front,null,null,true);campaign()}},
   newWar:()=>show('Campaign seed','<p>Replace the current campaign with a new front. The manual patrol save is separate.</p><div class="seed"><label for="series">Series</label><input id="series" type="number" required min="0" max="4294967295" value="'+crypto.getRandomValues(new Uint32Array(1))[0]+'">'+button('shuffle','Randomize')+'</div>'+button('replace','Begin campaign')+button('returnLine','Keep current campaign'),''),
   replace:()=>{if($('series').reportValidity()){front=newFront($('series').valueAsNumber);campaign()}},
   dock,debriefDock:dock,replay,

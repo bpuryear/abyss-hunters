@@ -1,0 +1,6 @@
+{"strategy":"push","policy":"none","count":128,"wins":44,"secured":8,"lead":36,"fell":15,"spent":0}
+{"strategy":"push","policy":"first","count":128,"wins":64,"secured":10,"lead":54,"fell":5,"spent":128}
+{"strategy":"push","policy":"emergency","count":128,"wins":66,"secured":8,"lead":58,"fell":1,"spent":84}
+{"strategy":"neutral","policy":"none","count":128,"wins":5,"secured":4,"lead":1,"fell":39,"spent":0}
+{"strategy":"neutral","policy":"first","count":128,"wins":23,"secured":18,"lead":5,"fell":7,"spent":128}
+{"strategy":"neutral","policy":"emergency","count":128,"wins":33,"secured":5,"lead":28,"fell":19,"spent":119}

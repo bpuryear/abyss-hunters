@@ -45,15 +45,17 @@ function finish(c,result,reason) {
   return c
 }
 
-export function advance(c,index,outcome) {
+export function advance(c,index,outcome,cover=false) {
   const next = {...c, front:c.front.slice()}
   if (c.result) return next
   const attack = threat(c)
-  const defended = outcome?.win && index === attack
+  if(cover&&(c.reserveUsed||outcome!==null))throw new RangeError('Reserve unavailable')
+  if(cover)next.reserveUsed=true
+  const defended = cover || outcome?.win && index === attack
   if (outcome === null) {
     Object.assign(next, stores)
     delete next.systems
-    next.report = 'Refit complete. Hull and stores restored.'
+    next.report = cover?'Refit complete. Reserve deployed.':'Refit complete. Hull and stores restored.'
   } else {
     if (!Number.isInteger(index) || index<0 || index>=sectors.length)
       throw new RangeError('Unknown sector')
@@ -68,13 +70,30 @@ export function advance(c,index,outcome) {
   next.report += ' ' + sectors[attack] + (defended ? ' push blocked.' : ' lost one step.')
 
   if (next.hull <= 0) return finish(next,'loss','Sable was lost.')
-  if (next.front.filter(v=>v===2).length >= 3) return finish(next,'win','Three sectors secured.')
-  if (next.front.filter(v=>v===-2).length >= 3) return finish(next,'loss','Three sectors fell.')
+  const {ours,theirs,balance}=standing(next)
+  if (ours >= 3) return finish(next,'win','Three sectors secured.')
+  if (theirs >= 3) return finish(next,'loss','Three sectors fell.')
   if (c.turn === 12) {
-    const total = next.front.reduce((sum,n)=>sum+n,0)
-    return total>0 ? finish(next,'win','The line held a lead at the ceasefire.')
+    return balance>0 ? finish(next,'win','The line held a lead at the ceasefire.')
       : finish(next,'loss','The line needed a positive balance at the ceasefire.')
   }
   next.turn++
   return next
+}
+
+export function standing(c){
+  return {ours:c.front.filter(v=>v===2).length,theirs:c.front.filter(v=>v===-2).length,
+    balance:c.front.reduce((sum,n)=>sum+n,0)}
+}
+
+// Use the actual turn resolver for all forecasts. The boat survives
+// in both patrol branches. Crew losses and stores are unknown at this point.
+export function outlook(c,choice){
+  const refit=choice==='refit'||choice==='cover'
+  function branch(win){
+    const outcome=refit?null:{win,hull:c.hull,repairs:c.repairs,ammo:c.ammo}
+    const after=advance(c,choice,outcome,choice==='cover')
+    return {...standing(after),front:after.front,result:after.result}
+  }
+  return {success:branch(true),failure:refit?null:branch(false)}
 }

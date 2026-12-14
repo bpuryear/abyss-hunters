@@ -1,0 +1,51 @@
+crew {
+  cover: 'none',
+  spent: 0,
+  wins: 23,
+  N: 128,
+  campaign: 18,
+  cease: 87,
+  lostShip: 0,
+  bw: 630,
+  bouts: 700,
+  battle: 90,
+  sunk: 698,
+  refits: 689,
+  fullSector: 129,
+  structuralLoss: 0,
+  seconds: 287.2057142857143
+}
+crew {
+  cover: 'first',
+  spent: 128,
+  wins: 35,
+  N: 128,
+  campaign: 27.3,
+  cease: 104,
+  lostShip: 0,
+  bw: 658,
+  bouts: 730,
+  battle: 90.1,
+  sunk: 728,
+  refits: 720,
+  fullSector: 145,
+  structuralLoss: 0,
+  seconds: 288.53561643835616
+}
+crew {
+  cover: 'emergency',
+  spent: 101,
+  wins: 43,
+  N: 128,
+  campaign: 33.6,
+  cease: 108,
+  lostShip: 0,
+  bw: 672,
+  bouts: 746,
+  battle: 90.1,
+  sunk: 744,
+  refits: 731,
+  fullSector: 138,
+  structuralLoss: 0,
+  seconds: 287.5053619302949
+}

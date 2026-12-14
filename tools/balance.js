@@ -1,14 +1,18 @@
-import {newFront,threat,advance} from '../front.js'
+import {newFront,threat,advance,outlook} from '../front.js'
 import {sortie,order,step} from '../sim.js'
 import {condition} from '../integrity.js'
 const N=Number(process.argv[2]??128)
-for(const p of ['idle','immediate','repair','conserve','helm','route','crew']){
-  let wins=0,cease=0,bouts=0,bw=0,refits=0,structuralLoss=0,duration=0,lostShip=0,sunk=0,fullSector=0
+const cover=process.env.COVER||'none'
+if(!['none','first','emergency'].includes(cover))throw Error('Unknown reserve policy')
+for(const p of process.env.CREW_ONLY?['crew']:['idle','immediate','repair','conserve','helm','route','crew']){
+  let spent=0,wins=0,cease=0,bouts=0,bw=0,refits=0,structuralLoss=0,duration=0,lostShip=0,sunk=0,fullSector=0
   for(let seed=1;seed<=N;seed++){
     let c=newFront(seed)
     while(!c.result){
       if(c.hull<60||(p!=='idle'&&c.ammo<(p==='conserve'?2:3))){
-        c=advance(c,null,null);refits++;continue
+        const spend=!c.reserveUsed&&(cover==='first'||cover==='emergency'&&outlook(c,'refit').success.result==='loss')
+        spent+=+spend
+        c=advance(c,null,null,spend);refits++;continue
       }
       let i=threat(c)
       if(process.argv[3]==='flex' && c.front[i]>0) {
@@ -35,5 +39,5 @@ for(const p of ['idle','immediate','repair','conserve','helm','route','crew']){
     lostShip+=+(c.hull===0)
   }
   const pct=(v,d=N)=>Math.round(v*1000/d)/10
-  console.log(p,{wins,N,campaign:pct(wins),cease,lostShip,bw,bouts,battle:pct(bw,bouts),sunk,refits,fullSector,structuralLoss:structuralLoss/bouts,seconds:duration/bouts})
+  console.log(p,{cover,spent,wins,N,campaign:pct(wins),cease,lostShip,bw,bouts,battle:pct(bw,bouts),sunk,refits,fullSector,structuralLoss:structuralLoss/bouts,seconds:duration/bouts})
 }

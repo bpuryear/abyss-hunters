@@ -74,3 +74,9 @@ Run `node tools/leaks.js` after building the standalone game. Set `BASELINE` to 
 In Varg and Narvik, keep Sable inside the circle **and** the marked depth range for 20 consecutive seconds. **Run to** sets the midpoint once. Adjust depth manually or use **Set depth** if you change your mind. The chart and exterior show the active timer. A Trim failure can strand you outside the range. Restoring Trim lets the boat move toward its ordered depth again.
 
 Run `node tools/relays.js` against the standalone build to play both outcomes of a saved Narvik decision. Run `node tools/legacy-relays.js` to compare 48 archived v0.9 saves and their final states. Existing in-progress patrols retain their original rules.
+
+## Planning a deployment
+
+The North Line sheet shows the current balance, the sum of all five sectors. Each patrol row forecasts local control and the overall balance **if you win**, including the announced push. Select **Sail** to commit. Both refits restore the boat and stores and take one turn. **Covered refit** uses your single reserve to hold the threatened sector. It cannot extend turn twelve.
+
+Run `node tools/reserve.js` after building the offline game to replay both refits at the same decision. Use `node tools/strategy.js 128` for the fixed-win control and `CREW_ONLY=1 COVER=emergency node tools/balance.js 128` for simulated patrols. The other cover policies are `none` and `first`.

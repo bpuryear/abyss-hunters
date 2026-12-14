@@ -1,6 +1,6 @@
 # North Line
 
-A seeded front spans Rime, Sula, Varg, Hest and Narvik. The red arrow forecasts an enemy push. Win there to cancel the push, or fight elsewhere and concede a step. Each successful patrol raises its sector by two steps up to +2. Three fully held sectors decide the war. At turn twelve the sum must be positive for Sable to win. Losing Sable ends the campaign immediately. Refit restores the boat and stores but costs a turn and leaves the push uncontested.
+A seeded front spans Rime, Sula, Varg, Hest and Narvik. The red arrow forecasts an enemy push. Win there to cancel the push, or fight elsewhere and concede a step. Each successful patrol raises its sector by two steps up to +2. Three fully held sectors decide the war. At turn twelve the sum must be positive for Sable to win. Losing Sable ends the campaign immediately. Refit restores the boat and stores but costs a turn and leaves the push uncontested. Once per campaign, a covered refit spends the reserve to prevent the loss of a step. Both refits still advance the calendar.
 
 ### Encounters
 

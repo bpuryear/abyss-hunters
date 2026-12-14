@@ -1,26 +1,53 @@
 import {clock} from './operations.js'
 import {plan} from './sector.js'
 import {condition,validIntegrity} from './integrity.js'
-import {sectors,threat} from './front.js'
+import {sectors,threat,standing,outlook} from './front.js'
 import {warMap} from './warMap.js'
 
 export function validFront(c){
   const int=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max
-  return !!c&&(!c.systems||validIntegrity(c.systems))&&int(c.seed,0,4294967295)&&int(c.turn,1,12)&&Array.isArray(c.front)&&c.front.length===5&&
+  return !!c&&(c.reserveUsed===undefined||typeof c.reserveUsed==='boolean')&&(!c.systems||validIntegrity(c.systems))&&int(c.seed,0,4294967295)&&int(c.turn,1,12)&&Array.isArray(c.front)&&c.front.length===5&&
     c.front.every(v=>int(v,-2,2))&&Number.isFinite(c.hull)&&c.hull>=0&&c.hull<=100&&int(c.repairs,0,2)&&
     int(c.ammo,0,6)&&[null,'win','loss'].includes(c.result)&&[c.report,c.reason].every(t=>typeof t==='string'&&t.length<=200&&!/[<>&]/.test(t))
 }
+const signed=n=>n>0?'+'+n:String(n)
+function forecastText(after){
+  return after.result==='loss'?'Defeat':after.result==='win'?'Victory':signed(after.balance)
+}
+function deployments(c,next){
+  const loss=outlook(c,'refit').success
+  const cover=!c.reserveUsed&&outlook(c,'cover').success
+  const exposed=sectors[next]+' '+signed(c.front[next])+' → '+signed(loss.front[next])
+  return `<section class="deployments">
+    <h3>Deploy Sable</h3>
+    <div class="manifest"><span>Sector</span><span>Duty</span><span>Relief</span><span>Control</span><span>Balance</span><span></span></div>
+    ${sectors.map((name,i)=>{
+      const route=plan(c,i),after=outlook(c,i).success
+      const duty=route.type==='crossing'?'Gates':route.type==='relay'?'Relays':'Hold'
+      return `<button class="manifest${i===next?' threat':''}" data-sector="${i}">
+        <strong>${name}</strong><span>${duty}</span><time>${clock(route.deadline)}</time>
+        <span>${signed(c.front[i])} → ${signed(after.front[i])}</span><b>${forecastText(after)}</b><span class="sail">Sail</span></button>`
+    }).join('')}
+    <p>Control and projected balance assume a patrol win. If Sable returns without winning, ${sectors[next]} loses one step.${loss.result?' <strong>That ends the campaign in '+(loss.result==='win'?'victory':'defeat')+'.</strong>':''}</p>
+    <h3>Refit · one turn</h3>
+    <button class="dockOption" data-act="refit"><strong>Refit</strong><span>${exposed}</span><b>${forecastText(loss)}</b></button>
+    <button class="dockOption" data-act="cover" ${c.reserveUsed?'disabled':''}><strong>Covered refit</strong><span>${c.reserveUsed?'Reserve spent':sectors[next]+' holds'}</span><b>${cover?forecastText(cover):'—'}</b></button>
+    <p>Both restore Sable and all stores. The reserve can cover one refit per campaign.</p>
+  </section>`
+}
 export function command(c,saved,recovered){
-  const next=threat(c)
-  return `<div class="dispatch-line">SABLE · ${c.seed} / ${hullState(c).toUpperCase()} · ${c.ammo} ${c.ammo===1?'TORPEDO':'TORPEDOES'} · ${c.repairs} ${c.repairs===1?'KIT':'KITS'}<span>${c.turn}/12</span></div>
+  const next=threat(c),score=standing(c)
+  return `<div class="dispatch-line"><span>SABLE · ${hullState(c).toUpperCase()} · ${c.ammo} ${c.ammo===1?'TORPEDO':'TORPEDOES'} · ${c.repairs} ${c.repairs===1?'KIT':'KITS'}</span><span>Series ${c.seed} · Turn ${c.turn}/12</span></div>
+  <div class="warDesk"><section>
     ${warMap(c,c.result?-1:next)}
+    <div class="lineScore"><span>Ours <b>${score.ours}/3</b></span><span>Enemy <b>${score.theirs}/3</b></span><span>Balance <b>${signed(score.balance)}</b></span></div>
     <p>${recovered?'<strong>Previous campaign checkpoint restored.</strong> ':''}${c.report} ${saved?'':'Storage unavailable. Progress is temporary.'}</p>
     ${c.result?`<p><strong>Campaign ${c.result==='win'?'won':'lost'}.</strong> ${c.reason}</p>`:`
-    <p><strong>Enemy push at ${sectors[next]}.</strong> Win there to block it or lose one step there. Beat the rival crew and finish before the relief time shown. Victory gains two steps. Hold three sectors at +2 or lead after turn 12.</p>
-    <div class="stationsheet">${sectors.map((name,i)=>{const route=plan(c,i);return `<button data-sector="${i}" class="${i===next?'threat':''}">${name}<span>${route.type}</span><time>${clock(route.deadline)}</time><small>${c.front[i]>0?'+':''}${c.front[i]} ${i===next?'◆':''}</small></button>`}).join('')}</div>`}
-    <div class="ports">${c.result?'':'<button data-act="refit">Repair &amp; resupply · 1 turn</button>'}<button data-act="newWar">New campaign</button><button data-act="home">Title screen</button></div>`
+    <p class="push"><strong>Enemy push · ${sectors[next]}</strong><br>Win at ${sectors[next]} to block the push. Sail elsewhere and ${sectors[next]} loses one step.</p>
+    <p>Hold three sectors at +2 before the enemy holds three at −2. At the end of turn 12, the sum of all five sectors must be positive.</p>`}
+  </section>${c.result?'':deployments(c,next)}</div>
+  <div class="ports"><button data-act="newWar">New campaign</button><button data-act="home">Title screen</button></div>`
 }
-
 export function hullState(s){
   const m=s.systems||s.battle?.own
   return !s.hull?'Lost':m&&condition(m).flooding?'Flooding':s.hull<50?'Critical':s.hull<100?'Damaged':'Sound'
