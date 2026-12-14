@@ -1,0 +1,13 @@
+hold Steady min, median, max 241 251 259
+hold Swift min, median, max 230 239 246
+hold Patient min, median, max 244 253 261
+crossing Steady min, median, max 324 355 383
+crossing Swift min, median, max 308 337 361
+crossing Patient min, median, max 336 365 392
+relay Steady min, median, max 360 393 423
+relay Swift min, median, max 345 374 401
+relay Patient min, median, max 372 403 430
+{"mode":"orbit","assist":false,"runs":640,"won":0,"beaten":0,"foundered":501,"deadline":139}
+{"mode":"orbit","assist":true,"runs":640,"won":222,"beaten":0,"foundered":374,"deadline":44}
+{"mode":"race","assist":false,"runs":640,"won":0,"beaten":105,"foundered":463,"deadline":72}
+{"mode":"race","assist":true,"runs":640,"won":220,"beaten":18,"foundered":367,"deadline":35}

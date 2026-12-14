@@ -15,7 +15,7 @@ npm run dev -- --port 3000
 
 Open http://localhost:3000 and select North Line campaign and choose a sector. Use T to cycle 1–32× and Space to pause for orders. Click the chart to steer, drag to pan and scroll to zoom. V toggles the orbit view. Drag there to rotate. Esc opens settings, restart and the single local save slot. Continue from the same browser and origin. Avoid private browsing for saves.
 
-Read each sector’s objective and relief time before deployment. Complete a continuous hold at Rime, pass two gates at Sula or Hest, or hold both relay stations at Varg or Narvik. The rival may still be afloat when you succeed. A sinking alone cannot secure a sector.
+Read each sector’s objective and relief time before deployment. Complete a continuous hold at Rime, pass two gates at Sula or Hest, or hold both relay stations at Varg or Narvik. Your rival now follows the same public route. Beat its crew and the relief deadline. The watch shows their distance to the next station and a countdown while they hold it. The rival may still be afloat when you succeed. A sinking alone cannot secure a sector.
 
 In North Line, encounters start at 1×. Use **Run to** for steering assistance on one leg. It keeps a higher commanded speed or sets 16 kn. Manual heading cancels assistance. Timed stations order a stop on entry. Issue a new order after a repair or a change of leg. Choose External and switch between the two vessel names. Fire torpedo is a fictional game action. Both boats remain in motion and damage evolves continuously while you review reports and assign repairs. Control Sable from either view. The clock stops when you explicitly pause, open a dialog or hide the tab. The strategy map advances once per patrol or refit. To keep an encounter in progress, save in the patrol menu.
 
@@ -44,6 +44,9 @@ Economy graphics is optional and reduces the external rendering resolution and m
 
 With the server running, use `RESCUE=1 node tools/patrol.js` for the rescue branch, `node tools/save-recovery.js` for backup recovery and `node tools/sea-profile.js` for the dedicated Vite rendering test. Headless logic exercises use `node tools/return-risk.js` and `node tools/continuity.js`.
 
-## 0.5 campaign checks
+## 0.6 campaign checks
 
 Run `node tools/north.js` against the running game to play a full campaign with a reload during an unresolved event. Use FAST=1 to exercise a higher speed order, or SEA=1 for the separate exterior test. Run `node tools/front-continuity.js` for save equivalence and `node tools/balance.js 256` or `node tools/balance.js 256 flex` for policy sweeps. Run `node tools/operation.js` for the second civil patrol with a winning first-leg fixture. Set FULL=1 to drive both legs through the browser. Run `node tools/fleet-profile.js` against the development server for synthetic model captures.
+
+
+Run `node tools/rival.js` on the development server for the two Rime outcomes and a mid-race reload. Run `node tools/crew-trials.js` for a timing sweep and paired comparison with the earlier orbit. [Rival on station](docs/evidence/v6/race-countdown.png) · [Time sheet](docs/evidence/v6/race-lost.png).

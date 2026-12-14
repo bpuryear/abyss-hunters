@@ -4,7 +4,7 @@ A seeded front spans Rime, Sula, Varg, Hest and Narvik. The red arrow forecasts 
 
 ### Encounters
 
-Each deployment starts outside the first station with a named rival. Complete the route by the relief deadline on the campaign sheet. The clock runs continuously. Loss of Sable ends the campaign, and a missed deadline forfeits the patrol. Control follows the completed route even when the rival survives.
+Each deployment starts outside the first station with a named rival. Complete the route before the other crew and by the relief deadline on the campaign sheet. A same-second finish goes to Sable. The clock runs continuously. Loss of Sable ends the campaign, and a missed deadline forfeits the patrol. Control follows the completed route even when the rival survives.
 
 Rime requires 60 uninterrupted seconds inside the station. Sula and Hest have two gates to enter in sequence. Varg and Narvik require 20 uninterrupted seconds at each relay. Leaving early resets the current hold. Completed stops remain credited. The dashed circle is the second stop. A check marks the cleared first stop. The active objective has a gold ring and an orange spar buoy.
 
@@ -12,7 +12,7 @@ Run to engages helm assistance on one leg and sets at least 16 kn. A manual cour
 
 Fire torpedo spends a store. A fictional event timer resolves the outcome separately from helm movement. There is no physical guidance model. Both crews face equipment failures and water ingress. Damage to the drive limits speed, helm faults slow turns and trim faults prevent depth changes. The chart projection accounts for those constraints. The register marks affected compartments. Watch reports persist in the log. A repair takes a minute, consumes a kit and stops propulsion. The crew can seal one fault at a time. Damage and remaining water carry to the next deployment. Refitting clears both.
 
-External view has two orbit subjects, an optional chart and the same crew reports and status display as the chart. The damage diagram and helm always describe Sable. The rival can receive a scripted repair response. Its public orbit and fictional events do not simulate a human opponent.
+External view has two orbit subjects, an optional chart and the same crew reports and status display as the chart. The damage diagram and helm always describe Sable. The rival can receive a scripted repair response. Rival crews steer between the same public stations on their own clock. Steady, Swift and Patient crews vary in cruising pace, where they settle inside a stop and how long they spend there. Equipment faults can slow a crew. Both arrival and departure remain visible. The red countdown appears during the final hold. The debrief lists elapsed completion times for each stop. A dash means the crew did not complete the stop.
 
 ## Optional Sound Passage
 

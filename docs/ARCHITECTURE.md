@@ -27,3 +27,7 @@ The initial watch-order implementation at b9fd405 was removed. Old evidence in e
 sector.js generates stops and the relief deadline with its own seed. Advancing the route cannot consume a combat random draw. battle.js adjudicates the boat before objective completion and the deadline last. New patrols carry a route version. save.js validates the snapshot against regenerated geometry. checkpoint.js manages distinct strategic saves separately from manual snapshots.
 
 Helm assistance changes the ordered bearing against the current public stop. The six-minute chart projection uses the same helm and a copy of the damage register. It does not advance the encounter. The first projected entry is used for the current leg only. The renderer places the spar at the current objective on the moving surface.
+
+## 0.6
+
+The second route version adds rival.js. The crew receives the public stops, its own position, heading, speed and mechanical constraints. It cannot read player orders or position. Each step advances both progress registers. Hull loss has priority. After that a successful player finish beats a same-second rival completion. Relief resolves last. A rival that founders before the result cannot claim the sector. The chart projection now ends at the earlier of six minutes and relief.

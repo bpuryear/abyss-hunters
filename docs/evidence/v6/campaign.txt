@@ -1,0 +1,16 @@
+1 Patrol successful North Line · Rime Turn 1  Station held. Sable holds Rime.  Station times · relief at 04:45 Station	Sable	Gannet Station	02:15	—  Rime gained +2. Rime push blocked.  Gannet Survived Hull Flooding Torpedoes left 1 Next deployment
+3 Patrol successful North Line · Hest Turn 3  Both gates crossed. Sable holds Hest.  Station times · relief at 06:20 Station	Sable	Shrike West gate	01:11	— East gate	03:17	—  Hest gained +2. Hest push blocked.  Shrike Sunk Hull Sound Torpedoes left 2 Next deployment
+5 Patrol successful North Line · Hest Turn 5  Both gates crossed. Sable holds Hest.  Station times · relief at 04:50 Station	Sable	Shrike West gate	01:04	— East gate	02:41	—  Hest gained +1. Hest push blocked.  Shrike Sunk Hull Sound Torpedoes left 1 Next deployment
+7 Patrol successful North Line · Varg Turn 7  Both relays secured. Sable holds Varg.  Station times · relief at 06:20 Station	Sable	Kite West relay	01:27	— East relay	03:03	—  Varg gained +2. Varg push blocked.  Kite Sunk Hull Sound Torpedoes left 2 Campaign result
+{
+  seed: 1987,
+  turn: 7,
+  front: [ 2, -2, 2, 2, -2 ],
+  hull: 100,
+  repairs: 2,
+  ammo: 2,
+  result: 'win',
+  reason: 'Three sectors secured.',
+  report: 'Varg gained +2. Varg push blocked.',
+  systems: { drive: 0, helm: 0, trim: 0, water: 0, work: 0 }
+}
