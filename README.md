@@ -62,3 +62,9 @@ After building the standalone file, run `node tools/photo.js` for the surface pa
 Press V to enter External. The upper-left caption identifies the boat on screen. The diagram always shows your boat, Sable. With **Exterior · Follow damage at 1×** enabled in Settings, the camera cuts to the affected boat and returns the clock to normal speed on a hit or when the rival begins to sink. Play continues. Use T to accelerate again. Turn off this setting for full manual camera and clock control. The chart leaves the chosen speed alone.
 
 After `npm run build && npm run offline`, run `node tools/director.js` to check the event frames, manual override and chart speed. Run `node tools/watch.js` for the 00:30 comparison.
+
+## Assigning a repair crew
+
+When multiple compartments on Sable are damaged, **Repair first** appears below the diagram. Choose a compartment or leave **Crew choice** selected. Check the expected effect, then press **Repair** in the helm. One kit buys one minute of work. A failed compartment needs stabilization before restoration. The selected priority survives a patrol save.
+
+Run `node tools/leaks.js` after building the standalone game. Set `BASELINE` to an archived 0.8 HTML file for the matching Sula frame. Run `node tools/priorities.js 128` to replay 640 patrols with different repair choices.

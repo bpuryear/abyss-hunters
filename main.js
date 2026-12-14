@@ -2,7 +2,7 @@ import {cameraEvent,sceneClock,publicFrame,exteriorPose} from './playback.js'
 import {raceHold} from './rival.js'
 import {readFront,writeFront} from './checkpoint.js'
 import {diagram} from './diagram.js'
-import {modules,condition} from './integrity.js'
+import {modules,condition,repairPlan} from './integrity.js'
 import {newFront,advance,sectors} from './front.js'
 import {hullState,command,doctrine} from './campaign.js'
 import {inside} from './battle.js'
@@ -205,6 +205,14 @@ function refresh(){
     $('wet').textContent=list[3].status
     $('battle').classList.toggle('leaking',condition(b.own).flooding)
     $('faults').textContent=condition(b.own).summary
+    const nextRepair=repairPlan(b.own,b.priority)
+    $('repairEffect').hidden=!nextRepair||(!s.repairs&&!s.repairing)
+    if(nextRepair)$('repairEffect').textContent=nextRepair.name+' · '+nextRepair.effect
+    const priority=$('priority')
+    $('detailOrder').hidden=(!s.repairs&&!s.repairing)||list.slice(0,3).filter(x=>x.bad).length<2
+    priority.disabled=!!s.repairing
+    for(let i=0;i<3;i++)priority.options[i+1].disabled=!list[i].bad
+    priority.value=String(b.priority??-1)
     const key=JSON.stringify(list)
     if(register!==key){$('cutaway').innerHTML=diagram(list);register=key}
     $('count').textContent=b.rival+' · '+(b.sunk?'Sunk':condition(b.foe).flooding?'Flooding':b.race?.seconds?'On station':'Under way')
@@ -395,6 +403,7 @@ function setPhoto(on){
   else act('photo').focus({preventScroll:true})
   refresh()
 }
+$('priority').onchange=e=>{order(s,'priority',Number(e.target.value));refresh()}
 $('orbit').onchange=e=>render.preset(e.target.value)
 for(const event of ['pointermove','wheel'])$('sea').addEventListener(event,e=>{
   if(photo&&(event==='wheel'||e.buttons))$('orbit').value='free'
@@ -533,6 +542,7 @@ document.onkeydown=e=>{
     return
   }
   if(!s||panel.open||e.repeat||s.result)return
+  if(e.target===$('priority')&&['Space','ArrowDown','ArrowUp','Enter'].includes(e.code))return
   if(photo){
     if(['Escape','KeyP'].includes(e.code)){e.preventDefault();setPhoto(false)}
     return

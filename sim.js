@@ -1,4 +1,4 @@
-import {condition,tickIntegrity} from './integrity.js'
+import {openBay,condition,tickIntegrity} from './integrity.js'
 import {deploy,contest,fire} from './battle.js'
 // Glass Tide. Each tick is one second. Only the chart's contacts are public tracks.
 import * as passage from './passage.js'
@@ -115,6 +115,11 @@ export function order(s,key,value) {
       s.objective='Surface inside circle at ≤4 kn for 90 s with Wren on station.'
       report(s,'Rescue selected. Stop near the center. Keep clear of Wren.')
     }
+    return
+  }
+  if(key==='priority'&&s.battle&&!s.repairing&&s.repairs){
+    if(value===-1)delete s.battle.priority
+    else if(openBay(s.battle.own,value))s.battle.priority=value
     return
   }
   if (key==='repair') {
@@ -306,14 +311,14 @@ export function step(s) {
 export function forecast(s){
   const boat={x:s.x,y:s.y,heading:s.heading,depth:s.depth,speed:s.speed,
     targetHeading:s.targetHeading,targetDepth:s.targetDepth,targetSpeed:s.targetSpeed,
-    hull:s.hull,repairing:s.repairing,goal:s.goal,battle:s.battle?{own:{...s.battle.own},guided:s.battle.guided}:null,log:[]}
+    hull:s.hull,repairing:s.repairing,goal:s.goal,battle:s.battle?{own:{...s.battle.own},priority:s.battle.priority,guided:s.battle.guided}:null,log:[]}
   const points=[]
   let warning,arrival
   const horizon=s.battle?Math.min(360,s.deadline-s.time):360
   for(let t=1;t<=horizon;t++){
     const working=!!boat.repairing
     helm(boat)
-    if(working&&boat.battle)tickIntegrity(boat.battle.own,true)
+    if(working&&boat.battle)tickIntegrity(boat.battle.own,true,boat.battle.priority)
     if(boat.battle&&!arrival&&range(boat,s.goal)<=s.goal.radius)arrival=t
     if(!warning){
       const bank=s.hazards.find(h=>boat.depth>h.limit && range(boat,h)<h.radius)

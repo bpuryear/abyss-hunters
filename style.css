@@ -209,6 +209,10 @@ dialog.paper.war{width:min(94vw,724px);padding:1.2rem 1.65rem}
  .ports{flex-wrap:wrap}
  .ports button{width:auto;flex:1}
 }
+#repairEffect{font:600 .77rem/1.35 var(--display);margin:.4rem 0 .65rem;color:#284b47}
+#detailOrder{display:flex;align-items:center;justify-content:space-between;margin:.55rem 0;font:600 .8rem var(--display)}
+#priority{background:#eeeada;color:#25342e;font:500 .8rem var(--mono);padding:.32rem .2rem;border:1px solid #676d63}
+#priority:disabled{opacity:1;border-style:dashed}
 #battle #report{font:.89rem/1.35 var(--book);margin:.65rem 0;min-height:2.75em}
 #battle .stamp{padding:.45rem 0;border-top:1px solid #203b324f}
 #faults{font:.78rem var(--mono);margin:.2rem 0 .6rem}

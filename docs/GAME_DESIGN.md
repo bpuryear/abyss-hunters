@@ -50,4 +50,6 @@ Pause holds the moment while the player inspects the scene. The camera can move 
 
 ## Watching damage
 
-The external camera follows damage by default. Cuts preserve the chosen orbit and zoom. The chart keeps the player's selected rate. Switching to manual mode in Settings disables both automatic cuts and automatic speed changes. The subject caption stays on screen as crew reports change. The diagram remains tied to Sable. The newest open bay emits bubbles. After the crew seals it, another open bay can take over. These effects use the symbolic compartment order.
+The external camera follows damage by default. Cuts preserve the chosen orbit and zoom. The chart keeps the player's selected rate. Switching to manual mode in Settings disables both automatic cuts and automatic speed changes. The subject caption stays on screen as crew reports change. The diagram remains tied to Sable. Each open bay emits bubbles independently. Previously released bubbles continue rising after the crew seals a bay. These effects use the symbolic compartment order.
+
+With two or more damaged bays, choose a priority before dispatching the crew. Crew choice treats the most severe fault at completion and resolves ties in diagram order. A specific order stays fixed through new damage and clears at completion. The preview describes the current projected result. A new failure can turn a projected restoration into stabilization. Patrol saves retain selected and active priorities. Strategic deployments start with fresh orders.

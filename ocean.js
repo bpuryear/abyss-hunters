@@ -1,4 +1,4 @@
-import {leakBay} from './integrity.js'
+import {leakBay,openBay} from './integrity.js'
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 
@@ -346,7 +346,7 @@ function departureFoam(scene){
 }
 
 function damagePlume(scene){
- const count=2100,burstCount=1300
+ const count=3100,burstCount=1300
  let seed=113
  const random=()=>((seed=seed*16807%2147483647)/2147483647)
  const points=new Float32Array(count*3),traits=new Float32Array(count*4)
@@ -354,20 +354,20 @@ function damagePlume(scene){
    const a=random()*Math.PI*2,y=2*random()-1,r=Math.sqrt(1-y*y)
    points.set([r*Math.sin(a),y,r*Math.cos(a)],i*3)
    // 0 for air, 1 for scattered spray, 2 for the suspended cloud
-   traits.set([random(),random(),random(),i>=burstCount?0:i<110?2:1],i*4)
+   traits.set([random(),random(),random(),i>=burstCount?-((i-burstCount)%3):i<110?2:1],i*4)
  }
  const geometry=new T.BufferGeometry()
  geometry.setAttribute('position',new T.BufferAttribute(points,3))
  geometry.setAttribute('traits',new T.BufferAttribute(traits,4))
  const uniforms={
-   source:{value:new T.Vector3()},impact:{value:new T.Vector3()},drift:{value:new T.Vector3()},
-   age:{value:99},clock:{value:0},resolution:{value:0},level:{value:0},leak:{value:0},flowTime:{value:0}
+   source:{value:Array.from({length:3},()=>new T.Vector3())},impact:{value:new T.Vector3()},drift:{value:new T.Vector3()},
+   age:{value:99},clock:{value:0},resolution:{value:0},level:{value:0},flowTime:{value:new Float32Array(3)},sealed:{value:new Float32Array(3)}
  }
  const material=new T.ShaderMaterial({uniforms,transparent:true,depthWrite:false,
    vertexShader:`
    attribute vec4 traits;
-   uniform vec3 source,impact,drift;
-   uniform float age,clock,resolution,level,leak,flowTime;
+   uniform vec3 source[3],impact,drift;
+   uniform float age,clock,resolution,level,flowTime[3],sealed[3];
    varying float opacity,kind,flash;
    void main(){
      kind=traits.w;
@@ -375,13 +375,16 @@ function damagePlume(scene){
      vec3 center;
      float size;
      if(kind<.5){
+       int bay=int(-kind);
+       kind=0.;
        float f=fract(traits.x+clock*(.11+.05*traits.z));
        float life=f*7.;
-       center=source+drift*life+vec3(0.,life*(2.7+traits.z*2.),0.);
+       center=source[bay]+drift*life+vec3(0.,life*(2.7+traits.z*2.),0.);
        center+=position*(.55+life*.77)*(.4+traits.y);
        center.x+=sin(life*2.4+traits.x*9.)*.57;
        size=.09+.45*traits.y*traits.y+.1*f;
-       opacity=leak*(1.-smoothstep(.52,1.,f))*smoothstep(0.,.55,flowTime-life);
+       opacity=(1.-smoothstep(.52,1.,f))*smoothstep(0.,.55,flowTime[bay]-life);
+       opacity*=smoothstep(-.25,.05,life-sealed[bay]);
      }else{
        float dt=min(age,9.);
        float spread=1.-exp(-dt*1.8);
@@ -417,17 +420,17 @@ function damagePlume(scene){
  plume.frustumCulled=false
  const light=new T.PointLight(0xffdeb0,0,74,1.7)
  scene.add(plume,light)
- let strike=null,last=-1,leakAt=null,sourceBay=-1
+ // One draw call per vessel. Keep independent birth and sealing times
+ // so a second leak never restarts the first stream.
+ const opened=[null,null,null],closed=[null,null,null],offset=[24,7,-19]
+ let strike=null,last=-1
  return function update(model,unit,s,when,water,t,height,systems){
    plume.visible=false
    light.intensity=0
-   if(!unit||!model?.visible){strike=null;leakAt=null;return 0}
+   if(!unit||!model?.visible){strike=null;opened.fill(null);closed.fill(null);return 0}
    const bay=leakBay(systems)
-   const flooded=bay>=0
-   const z=flooded?[24,7,-19][bay]:0
-   if(!flooded||s.time<last||sourceBay!==bay)leakAt=null
-   sourceBay=bay
-   if(flooded)leakAt??=t-(s.time-when<5?0:7)
+   const z=offset[bay]??0
+   if(s.time<last){opened.fill(null);closed.fill(null)}
    if(s.time<last||when!==strike?.stamp)strike=null
    last=s.time
    const put=(v,x,y,z)=>v.set(x,y,z).applyEuler(model.rotation).add(model.position)
@@ -436,7 +439,22 @@ function damagePlume(scene){
      strike={stamp:when,t,x:s.x+p.x,y:s.y-p.z,depth:water-p.y}
    }
    const age=strike?t-strike.t:99
-   if(!flooded&&age>7)return 0
+   let emitting=false
+   for(let i=0;i<3;i++){
+     if(openBay(systems,i)){
+       opened[i]??=t-(i===bay&&s.time-when<5?0:7)
+       closed[i]=null
+     }else if(opened[i]!==null){
+       closed[i]??=t
+       if(t-closed[i]>=7)opened[i]=null
+     }
+     const active=opened[i]!==null
+     emitting||=active
+     uniforms.flowTime.value[i]=active?t-opened[i]:-1
+     uniforms.sealed.value[i]=closed[i]===null?-1:t-closed[i]
+     put(uniforms.source.value[i],0,7.5,offset[i])
+   }
+   if(!emitting&&age>7)return 0
    if(strike){
      const p=uniforms.impact.value.set(strike.x-s.x,water-strike.depth,s.y-strike.y)
      p.applyAxisAngle(up,s.heading*Math.PI/180)
@@ -447,9 +465,6 @@ function damagePlume(scene){
    uniforms.clock.value=t
    uniforms.resolution.value=height*1.16
    uniforms.age.value=age
-   uniforms.leak.value=flooded?1:0
-   uniforms.flowTime.value=t-(leakAt??t)
-   put(uniforms.source.value,0,7.5,z)
    uniforms.drift.value.set(0,0,(unit.speed||0)*.5144).applyAxisAngle(up,model.rotation.y)
    plume.visible=true
    return Math.exp(-age*3)

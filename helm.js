@@ -96,7 +96,8 @@ export function mountHelm(container,command){
     const leak=s.battle&&condition(s.battle.own).flooding
     repair.title='Stop engines and assign the crew to repairs for one minute'
     repair.disabled=!!s.repairing||!s.repairs||s.hull===100&&!leak
-    repair.textContent=s.repairing?'Repairing '+s.repairing+' s':'Repair ('+s.repairs+')'
+    repair.textContent=s.repairing?'Repairing '+s.repairing+' s':
+      !s.repairs?'No kits':'Repair · '+s.repairs+(s.repairs===1?' kit':' kits')
     bar.parentElement.hidden=!!s.battle
   }
 }

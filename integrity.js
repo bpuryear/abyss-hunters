@@ -35,7 +35,20 @@ export function breach(m,randomFloat){
   return names[k]+(m[k]===2?' failed':' damaged')+' · '+effects[k]+'. Flooding.'
 }
 
-export function tickIntegrity(m,repairing){
+export function openBay(m,index){
+  return Number.isInteger(index)&&index>=0&&index<keys.length&&m[keys[index]]>0
+}
+
+export function repairPlan(m,priority){
+  const worst=Math.max(...keys.map(k=>m[k]))
+  if(!worst)return null
+  const index=openBay(m,priority)?priority:keys.findIndex(k=>m[k]===worst)
+  const k=keys[index]
+  const benefit=['normal speed','normal turns','depth control'][index]
+  return {key:k,name:names[k],effect:m[k]===2?'stabilize only':'restore '+benefit}
+}
+
+export function tickIntegrity(m,repairing,priority){
   if(m.water>=full)return ''
   const prior=stage(m)
   const n=marks(m)
@@ -48,8 +61,7 @@ export function tickIntegrity(m,repairing){
     m.work=0
     m.water=Math.max(0,m.water-180)
     if(!n)return prior!==stage(m)?'Water level falling.':''
-    const worst=Math.max(...keys.map(k=>m[k]))
-    const k=keys.find(k=>m[k]===worst)
+    const k=repairPlan(m,priority).key
     m[k]--
     if(!m[k]&&m.latest===k)delete m.latest
     const state=m[k]?' stabilized':' restored'

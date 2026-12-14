@@ -1,0 +1,73 @@
+{
+  "stats": {
+    "seeds": 128,
+    "patrols": 640,
+    "choices": 344,
+    "differentResults": 34,
+    "differentEndTime": 46,
+    "crewWins": 112,
+    "otherWins": 78
+  },
+  "examples": [
+    {
+      "seed": 12,
+      "sector": 4,
+      "second": 143,
+      "crew": {
+        "repair": "Drive",
+        "win": true,
+        "end": 347
+      },
+      "other": {
+        "repair": "Trim",
+        "win": false,
+        "end": 350
+      }
+    },
+    {
+      "seed": 15,
+      "sector": 2,
+      "second": 120,
+      "crew": {
+        "repair": "Drive",
+        "win": true,
+        "end": 368
+      },
+      "other": {
+        "repair": "Helm",
+        "win": false,
+        "end": 373
+      }
+    },
+    {
+      "seed": 16,
+      "sector": 2,
+      "second": 213,
+      "crew": {
+        "repair": "Drive",
+        "win": true,
+        "end": 336
+      },
+      "other": {
+        "repair": "Helm",
+        "win": false,
+        "end": 359
+      }
+    },
+    {
+      "seed": 16,
+      "sector": 4,
+      "second": 153,
+      "crew": {
+        "repair": "Drive",
+        "win": true,
+        "end": 329
+      },
+      "other": {
+        "repair": "Trim",
+        "win": false,
+        "end": 342
+      }
+    }
+  ]
+}

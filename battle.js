@@ -49,7 +49,8 @@ export function contest(s,report,finish,random,working){
   const b=s.battle,v=s.contacts[0]
   let rivalEvent
   b.cue=''
-  const ownUpdate=tickIntegrity(b.own,working)
+  const ownUpdate=tickIntegrity(b.own,working,b.priority)
+  if(working&&!s.repairing)delete b.priority
   if(ownUpdate)message(s,report,ownUpdate,working?'clear':'')
   if(!s.hull||condition(b.own).lost){
     s.hull=0
