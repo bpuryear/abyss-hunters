@@ -452,6 +452,72 @@ function damagePlume(scene){
 }
 const up=new T.Vector3(0,1,0)
 
+// Only the current objective carries a survey spar. The two longest swells
+// of sea() drive the float, with the ballast damping the shorter chop.
+function surveySpar(scene){
+ const root=new T.Group(),tower=new T.Group()
+ root.add(tower)
+ scene.add(root)
+ const orange=new T.MeshStandardMaterial({color:0xf85b10,roughness:.53})
+ const ivory=new T.MeshStandardMaterial({color:0xfff4d7})
+ const iron=new T.MeshStandardMaterial({color:0x292d2d})
+ const amber=new T.MeshBasicMaterial({color:0xffaf34})
+ function band(parent,material,top,bottom,y0,y1){
+   const part=new T.Mesh(new T.CylinderGeometry(top,bottom,y1-y0,20),material)
+   part.position.y=(y1+y0)/2
+   parent.add(part)
+   return part
+ }
+ band(root,iron,.7,.86,-5,-4)
+ band(root,ivory,.39,.39,-4,-2)
+ band(root,orange,1.4,.39,-2,-.48)
+ band(root,iron,1.44,1.44,-.48,-.23)
+ band(tower,orange,1.36,1.4,-.23,.62)
+ band(tower,ivory,.63,1.36,.62,1.12)
+ for(let j=0;j<4;j++)band(tower,j%2?ivory:orange,.6,.6,1.12+j,2.12+j)
+ band(tower,orange,.78,.78,5.12,5.44)
+ band(tower,iron,.31,.31,5.44,6.32)
+ band(tower,amber,.36,.36,6.32,7.08)
+ band(tower,iron,.16,.44,7.08,7.29)
+ const rail=new T.Mesh(new T.TorusGeometry(.73,.045,6,24),orange)
+ rail.rotation.x=Math.PI/2;rail.position.y=6.13;tower.add(rail)
+ for(let i=0;i<6;i++){
+   const post=band(tower,orange,.035,.035,5.44,6.13)
+   post.position.x=.73*Math.sin(i*Math.PI/3)
+   post.position.z=.73*Math.cos(i*Math.PI/3)
+ }
+ const pixels=new Uint8Array(64*64*4)
+ for(let i=0;i<4096;i++){
+   const r=Math.hypot(i%64-31.5,Math.floor(i/64)-31.5)/32
+   pixels.set([255,255,255,255*Math.max(0,1-r)**3],i*4)
+ }
+ const glow=new T.DataTexture(pixels,64,64)
+ glow.magFilter=T.LinearFilter
+ glow.needsUpdate=true
+ const halo=new T.Sprite(new T.SpriteMaterial({map:glow,color:0xffab38,
+   blending:T.AdditiveBlending,depthWrite:false,transparent:true}))
+ halo.position.y=6.72
+ tower.add(halo)
+ return (goal,locate,camera,below,t,storm)=>{
+   root.visible=false
+   if(!goal||below>52)return
+   const p=locate(root.position,goal)
+   const distance=p.distanceTo(camera.position)
+   if(distance>(below>0?270:1450))return
+   root.visible=true
+   tower.visible=below<10
+   const a=.17*p.x+.07*p.z+1.26*t,b=-.07*p.x+.28*p.z+1.64*t
+   const swell=1+2*storm
+   p.y+=swell*(.65*Math.sin(a)+.35*Math.sin(b))
+   root.rotation.z=swell*(.065*Math.cos(a)-.013*Math.cos(b))
+   root.rotation.x=-swell*(.03*Math.cos(a)+.055*Math.cos(b))
+   const pulse=Math.max(0,Math.cos(t*Math.PI))**10
+   amber.color.setHex(0xdf6919).lerp(new T.Color(0xfff4b3),pulse)
+   halo.material.opacity=pulse*(1-T.MathUtils.smoothstep(distance,750,1450))
+   halo.scale.setScalar(5+distance*.032)
+ }
+}
+
 export function createOcean(canvas){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false})
  const scene=new T.Scene(), camera=new T.PerspectiveCamera(46,1,.25,6000)
@@ -552,6 +618,7 @@ export function createOcean(canvas){
    ev.preventDefault()
    r=T.MathUtils.clamp(r*Math.exp(ev.deltaY*.001),64,224)
  },{passive:false})
+ let spar
  const foam=departureFoam(scene)
  const contacts=new Map()
  const origin=new T.Vector3(),target=new T.Vector3()
@@ -658,6 +725,8 @@ export function createOcean(canvas){
        m.position.y+=.68*motion*Math.sin(phase*1.5)
      }
    }
+   if(b?.plan)spar??=surveySpar(scene)
+   spar?.(b?.plan?s.goal:null,locate,camera,below,t,uniforms.storm.value)
    foam(b,s.time,t)
    let shake=0
    if(b||effects){
