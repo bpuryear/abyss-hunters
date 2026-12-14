@@ -1,0 +1,79 @@
+{
+  "version": "0.37.0",
+  "chromium": "156.0.8078.79",
+  "viewport": {
+    "width": 900,
+    "height": 550
+  },
+  "seed": 1987,
+  "runs": [
+    {
+      "waypoint": [
+        0,
+        1100
+      ],
+      "frames": 130,
+      "active": 130,
+      "afterHandoff": 0,
+      "missing": 0,
+      "etaExpected": 130,
+      "etaShown": 130,
+      "overlap": 0,
+      "moves": 0,
+      "jumpsOver30": 0,
+      "maxJump": 0,
+      "changes": [
+        [
+          0,
+          [
+            464,
+            256,
+            "eta"
+          ]
+        ]
+      ]
+    },
+    {
+      "waypoint": [
+        -500,
+        900
+      ],
+      "frames": 130,
+      "active": 127,
+      "afterHandoff": 3,
+      "missing": 0,
+      "etaExpected": 127,
+      "etaShown": 127,
+      "overlap": 0,
+      "moves": 2,
+      "jumpsOver30": 0,
+      "maxJump": 16,
+      "changes": [
+        [
+          0,
+          [
+            426,
+            247,
+            "eta"
+          ]
+        ],
+        [
+          25,
+          [
+            442,
+            247,
+            "eta"
+          ]
+        ],
+        [
+          73,
+          [
+            458,
+            247,
+            "eta"
+          ]
+        ]
+      ]
+    }
+  ]
+}

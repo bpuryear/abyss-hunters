@@ -1,0 +1,591 @@
+{
+  "build": "/workspace/abyss-hunters/dist/Abyss.html",
+  "trials": [
+    {
+      "level": "default",
+      "name": "PETREL",
+      "part": "start",
+      "position": {
+        "x": 570.6628015567555,
+        "y": 281.85070588235294
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "PETREL",
+      "pass": true
+    },
+    {
+      "level": "default",
+      "name": "PETREL",
+      "part": "middle",
+      "position": {
+        "x": 590.8227136661305,
+        "y": 281.85070588235294
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "PETREL",
+      "pass": true
+    },
+    {
+      "level": "default",
+      "name": "PETREL",
+      "part": "end",
+      "position": {
+        "x": 610.9826257755055,
+        "y": 281.85070588235294
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "PETREL",
+      "pass": true
+    },
+    {
+      "level": "default",
+      "name": "KELDA",
+      "part": "start",
+      "position": {
+        "x": 358.222991986443,
+        "y": 207.59623529411763
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "KELDA",
+      "pass": true
+    },
+    {
+      "level": "default",
+      "name": "KELDA",
+      "part": "middle",
+      "position": {
+        "x": 374.862933392693,
+        "y": 207.59623529411763
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "KELDA",
+      "pass": true
+    },
+    {
+      "level": "default",
+      "name": "KELDA",
+      "part": "end",
+      "position": {
+        "x": 391.50287479894297,
+        "y": 207.59623529411763
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "KELDA",
+      "pass": true
+    },
+    {
+      "level": "default",
+      "name": "SKELD",
+      "part": "start",
+      "position": {
+        "x": 602.7710441750919,
+        "y": 186.52352941176468
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "SKELD",
+      "pass": true
+    },
+    {
+      "level": "default",
+      "name": "SKELD",
+      "part": "middle",
+      "position": {
+        "x": 619.410985581342,
+        "y": 186.52352941176468
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "SKELD",
+      "pass": true
+    },
+    {
+      "level": "default",
+      "name": "SKELD",
+      "part": "end",
+      "position": {
+        "x": 636.050926987592,
+        "y": 186.52352941176468
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "SKELD",
+      "pass": true
+    },
+    {
+      "level": "default",
+      "name": "TERN",
+      "part": "start",
+      "position": {
+        "x": 468.01740077837775,
+        "y": 230.70823529411763
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "TERN",
+      "pass": true
+    },
+    {
+      "level": "default",
+      "name": "TERN",
+      "part": "middle",
+      "position": {
+        "x": 481.29735683306524,
+        "y": 230.70823529411763
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "TERN",
+      "pass": true
+    },
+    {
+      "level": "default",
+      "name": "TERN",
+      "part": "end",
+      "position": {
+        "x": 494.5773128877527,
+        "y": 230.70823529411763
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "TERN",
+      "pass": true
+    },
+    {
+      "level": "default",
+      "name": "TRANSIT",
+      "part": "start",
+      "position": {
+        "x": 339.3090453887672,
+        "y": 138.39188235294117
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "TRANSIT",
+      "pass": true
+    },
+    {
+      "level": "default",
+      "name": "TRANSIT",
+      "part": "middle",
+      "position": {
+        "x": 363.0689574981422,
+        "y": 138.39188235294117
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "TRANSIT",
+      "pass": true
+    },
+    {
+      "level": "default",
+      "name": "TRANSIT",
+      "part": "end",
+      "position": {
+        "x": 386.8288696075173,
+        "y": 138.39188235294117
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "TRANSIT",
+      "pass": true
+    },
+    {
+      "level": "wide",
+      "name": "PETREL",
+      "part": "start",
+      "position": {
+        "x": 550.4025955003683,
+        "y": 270.8879916463627
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "PETREL",
+      "pass": true
+    },
+    {
+      "level": "wide",
+      "name": "PETREL",
+      "part": "middle",
+      "position": {
+        "x": 570.5625076097433,
+        "y": 270.8879916463627
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "PETREL",
+      "pass": true
+    },
+    {
+      "level": "wide",
+      "name": "PETREL",
+      "part": "end",
+      "position": {
+        "x": 590.7224197191183,
+        "y": 270.8879916463627
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "PETREL",
+      "pass": true
+    },
+    {
+      "level": "wide",
+      "name": "KELDA",
+      "part": "start",
+      "position": {
+        "x": 385.1440877052039,
+        "y": 250.74629307344242
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "KELDA",
+      "pass": true
+    },
+    {
+      "level": "wide",
+      "name": "KELDA",
+      "part": "middle",
+      "position": {
+        "x": 401.7840291114539,
+        "y": 250.74629307344242
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "KELDA",
+      "pass": true
+    },
+    {
+      "level": "wide",
+      "name": "KELDA",
+      "part": "end",
+      "position": {
+        "x": 418.4239705177039,
+        "y": 250.74629307344242
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "KELDA",
+      "pass": true
+    },
+    {
+      "level": "wide",
+      "name": "SKELD",
+      "part": "start",
+      "position": {
+        "x": 568.633984655426,
+        "y": 214.27723633832233
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "SKELD",
+      "pass": true
+    },
+    {
+      "level": "wide",
+      "name": "SKELD",
+      "part": "middle",
+      "position": {
+        "x": 585.2739260616761,
+        "y": 214.27723633832233
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "SKELD",
+      "pass": true
+    },
+    {
+      "level": "wide",
+      "name": "SKELD",
+      "part": "end",
+      "position": {
+        "x": 601.9138674679261,
+        "y": 214.27723633832233
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "SKELD",
+      "pass": true
+    },
+    {
+      "level": "wide",
+      "name": "TERN",
+      "part": "start",
+      "position": {
+        "x": 364.9552903884054,
+        "y": 216.42203271841282
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "TERN",
+      "pass": true
+    },
+    {
+      "level": "wide",
+      "name": "TERN",
+      "part": "middle",
+      "position": {
+        "x": 378.2352464430929,
+        "y": 216.42203271841282
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "TERN",
+      "pass": true
+    },
+    {
+      "level": "wide",
+      "name": "TERN",
+      "part": "end",
+      "position": {
+        "x": 391.51520249778036,
+        "y": 216.42203271841282
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "TERN",
+      "pass": true
+    },
+    {
+      "level": "wide",
+      "name": "TRANSIT",
+      "part": "start",
+      "position": {
+        "x": 352.7134953298918,
+        "y": 175.99815523842673
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "TRANSIT",
+      "pass": true
+    },
+    {
+      "level": "wide",
+      "name": "TRANSIT",
+      "part": "middle",
+      "position": {
+        "x": 376.47340743926685,
+        "y": 175.99815523842673
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "TRANSIT",
+      "pass": true
+    },
+    {
+      "level": "wide",
+      "name": "TRANSIT",
+      "part": "end",
+      "position": {
+        "x": 400.2333195486419,
+        "y": 175.99815523842673
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "TRANSIT",
+      "pass": true
+    },
+    {
+      "level": "near",
+      "name": "PETREL",
+      "part": "start",
+      "position": {
+        "x": 604.9025497920496,
+        "y": 300.37769294117646
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "PETREL",
+      "pass": true
+    },
+    {
+      "level": "near",
+      "name": "PETREL",
+      "part": "middle",
+      "position": {
+        "x": 625.0624619014246,
+        "y": 300.37769294117646
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "PETREL",
+      "pass": true
+    },
+    {
+      "level": "near",
+      "name": "PETREL",
+      "part": "end",
+      "position": {
+        "x": 645.2223740107996,
+        "y": 300.37769294117646
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "PETREL",
+      "pass": true
+    },
+    {
+      "level": "near",
+      "name": "KELDA",
+      "part": "start",
+      "position": {
+        "x": 312.72634022173713,
+        "y": 175.23263764705882
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "KELDA",
+      "pass": true
+    },
+    {
+      "level": "near",
+      "name": "KELDA",
+      "part": "middle",
+      "position": {
+        "x": 329.3662816279871,
+        "y": 175.23263764705882
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "KELDA",
+      "pass": true
+    },
+    {
+      "level": "near",
+      "name": "KELDA",
+      "part": "end",
+      "position": {
+        "x": 346.0062230342371,
+        "y": 175.23263764705882
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "KELDA",
+      "pass": true
+    },
+    {
+      "level": "near",
+      "name": "SKELD",
+      "part": "start",
+      "position": {
+        "x": 660.4626747633272,
+        "y": 139.61976470588235
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "SKELD",
+      "pass": true
+    },
+    {
+      "level": "near",
+      "name": "SKELD",
+      "part": "middle",
+      "position": {
+        "x": 677.1026161695772,
+        "y": 139.61976470588235
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "SKELD",
+      "pass": true
+    },
+    {
+      "level": "near",
+      "name": "SKELD",
+      "part": "end",
+      "position": {
+        "x": 693.7425575758273,
+        "y": 139.61976470588235
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "SKELD",
+      "pass": true
+    },
+    {
+      "level": "near",
+      "name": "TERN",
+      "part": "start",
+      "position": {
+        "x": 345.70876138039984,
+        "y": 214.29191764705882
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "TERN",
+      "pass": true
+    },
+    {
+      "level": "near",
+      "name": "TERN",
+      "part": "middle",
+      "position": {
+        "x": 358.9887174350873,
+        "y": 214.29191764705882
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "TERN",
+      "pass": true
+    },
+    {
+      "level": "near",
+      "name": "TERN",
+      "part": "end",
+      "position": {
+        "x": 372.2686734897748,
+        "y": 214.29191764705882
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "TERN",
+      "pass": true
+    },
+    {
+      "level": "near",
+      "name": "TRANSIT",
+      "part": "start",
+      "position": {
+        "x": 316.65552498826656,
+        "y": 98.83728117647055
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "TRANSIT",
+      "pass": true
+    },
+    {
+      "level": "near",
+      "name": "TRANSIT",
+      "part": "middle",
+      "position": {
+        "x": 340.4154370976416,
+        "y": 98.83728117647055
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "TRANSIT",
+      "pass": true
+    },
+    {
+      "level": "near",
+      "name": "TRANSIT",
+      "part": "end",
+      "position": {
+        "x": 364.1753492070166,
+        "y": 98.83728117647055
+      },
+      "before": "36",
+      "after": "36",
+      "actual": "TRANSIT",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

@@ -56,3 +56,5 @@ Engagement remains 1. The [crew matrix](evidence/core35/crew.txt) shows sensitiv
 ## 0.36 · Navigation
 
 [Testing](PLAYTESTS.md) establishes deterministic waypoint replay and clock agreement after crew interruption. The [route benchmark](evidence/core36/routes.json) separates navigation correctness from exposure to further incidents. Only 293/1,024 unattended runs matched the initial entry forecast under ordinary conditions. The comparison with the Silent Hunter review identified a missing control. No head-to-head play result, engagement grade increase or M2 performance claim follows.
+
+0.37 · Chart readability improved in the measured fixtures. The blind comparison concerns two internal builds. External comparative evaluation and M2 performance remain open.

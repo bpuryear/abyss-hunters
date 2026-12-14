@@ -1,3 +1,4 @@
+import {paintLabels} from './chart-labels.js'
 import {gridSpacing,planform} from './scale.js'
 import {vesselFor,regions} from './regions.js'
 import {occupied} from './traffic.js'
@@ -9,7 +10,7 @@ import {terrain} from './terrain.js'
 import {clock} from './operations.js'
 export function chart(canvas, steer, select, plotting=()=>false){
   const relief=terrain()
-  let hits=[],occupiedText
+  let hits=[],occupiedText,waypointSlot
   const c=canvas.getContext('2d')
   let zoom=1,follow=false,focus={x:4100,y:2900},scale,w,h,drag
   let repaint,hover,previewFrame,historical=false,overview=false
@@ -23,6 +24,7 @@ export function chart(canvas, steer, select, plotting=()=>false){
     })
   }
   function adjust(action,state){
+    waypointSlot=null
     if(action==='coast'){
       follow=false;zoom=.078
       const [east,north]=centers[state.battle.c.region][state.battle.index]
@@ -57,7 +59,8 @@ export function chart(canvas, steer, select, plotting=()=>false){
   canvas.onpointerdown=e=>{
     preview()
     canvas.setPointerCapture(e.pointerId)
-    drag={x:e.offsetX,y:e.offsetY,start:focus}
+    // Keep the intended label if the boat moves before pointer release.
+    drag={x:e.offsetX,y:e.offsetY,start:focus,hit:hits.find(v=>over(v,e))}
   }
   function over(v,e){
     const x=e.offsetX-v.x,y=e.offsetY-v.y
@@ -83,7 +86,7 @@ export function chart(canvas, steer, select, plotting=()=>false){
   canvas.onpointerleave=()=>preview()
   canvas.onpointercancel=()=>{drag=null;preview()}
   canvas.onpointerup=e=>{
-    const hit=hits.find(v=>over(v,e))
+    const hit=drag?.hit
     if(drag&&!drag.moved&&overview){zoom=1.62;focus={x:180,y:460};follow=false;repaint?.()}
     else if(drag&&!drag.moved&&hit&&select&&!plotting())select(hit.id)
     else if(drag&&!drag.moved)steer(world({x:e.offsetX,y:e.offsetY}))
@@ -235,7 +238,24 @@ export function chart(canvas, steer, select, plotting=()=>false){
       return
     }
     const vessels=[s,...s.contacts]
-    if(wp)occupiedText=[]
+    const layout=s.single&&!mini
+    if(wp&&!layout)occupiedText=[]
+    const notes=[],blocks=[]
+    function reserve(x,y,rx,ry=rx){
+      blocks.push({left:x-rx,right:x+rx,top:y-ry,bottom:y+ry})
+    }
+    function note(priority,x,y,text,font,color,options){
+      notes.push({priority,x,y,color,lines:[[text,font]],...options})
+    }
+    function finishLabels(){
+      if(layout)paintLabels(c,notes.sort((a,b)=>a.priority-b.priority),blocks,w,h)
+    }
+    if(layout){
+      blocks.push({left:w*.24,right:w*.76,top:h-90,bottom:h})
+      const half=physical?own.length*scale/2:15
+      reserve(x,y,half+3)
+      note(1,x,y,physical?'SABLE · '+own.length+' m':'SABLE',sans,mint,{vertical:half+16,start:half,gap:half+10})
+    }
     const bankLabels=[]
     for(const a of s.hazards){
       const cx=X(a.x),cy=Y(a.y),r=a.radius*scale
@@ -244,6 +264,13 @@ export function chart(canvas, steer, select, plotting=()=>false){
       for(let j=-2*r;j<2*r;j+=8)line(cx+j-r,cy+r,cx+j+r,cy-r,'#ed99734a')
       c.restore()
       if(mini||s.battle?.assigned&&a.name==='Skeld')continue
+      if(layout){
+        const lines=[['≤'+a.limit+' m',mono,'#ffc19e']]
+        if(km>=38)lines.unshift([a.name,'14px "Libre Baskerville",serif'])
+        notes.push({priority:6,x:cx,y:cy,lines,color:'#ffd0ab',side:cx<x?-1:1,vertical:-r-22,start:Math.min(r,10)})
+        reserve(cx,cy,Math.min(12,r))
+        continue
+      }
       const busy=vessels.some(v=>Math.abs(X(v.x)-cx)<74&&Math.abs(Y(v.y)-cy)<40)
       const ly=busy?cy-r-26:cy
       bankLabels.push(()=>{
@@ -280,7 +307,11 @@ export function chart(canvas, steer, select, plotting=()=>false){
       c.setLineDash([4,4])
       circle(ax,ay,alt.radius*scale,mint,'#98f3bd0b')
       c.setLineDash([])
-      if(!mini){
+      if(layout){
+        const size=alt.radius*scale
+        reserve(ax,ay,Math.min(60,size)+3)
+        note(3,ax,ay,alt.name.toUpperCase(),small,mint,{vertical:-size-16,gap:size+10,start:size,side:ax<gx?-1:1})
+      }else if(!mini){
         if(!s.battle.index){
           c.textAlign=traffic.diverted?'left':'right'
           label(alt.name.toUpperCase(),ax,ay-alt.radius*scale-14,mint,small)
@@ -334,7 +365,10 @@ export function chart(canvas, steer, select, plotting=()=>false){
     c.lineWidth=1
     circle(gx,gy,2,gold,gold)
     const goalY=gy-radius<54?gy+radius+22:gy-radius-13
-    if(!mini&&traffic&&!s.battle.index){
+    if(layout){
+      reserve(gx,gy,Math.min(62,radius)+4)
+      note(0,gx,gy,stationLabel(g),sans,gold,{vertical:goalY-gy-5,gap:radius+12,start:radius,side:gx<x?-1:1})
+    }else if(!mini&&traffic&&!s.battle.index){
       c.textAlign=traffic.diverted?'right':'left'
       label(stationLabel(g),gx,goalY+(goalY<gy?-19:0),gold,sans)
       c.textAlign='center'
@@ -373,6 +407,7 @@ export function chart(canvas, steer, select, plotting=()=>false){
     for(const draw of bankLabels)draw()
     if(warning){
       const a=X(warning.x),b=Y(warning.y)
+      if(layout)reserve(a,b,12)
       circle(a,b,9,'#ff9254','#662e1e')
       c.textAlign='center';label('!',a,b+4,'#ffdcb5')
     }
@@ -387,6 +422,13 @@ export function chart(canvas, steer, select, plotting=()=>false){
         const ink=selected?cream:'#acaba2'
         line(a-5,b-5,a+5,b+5,ink)
         line(a-5,b+5,a+5,b-5,ink)
+        if(layout){
+          reserve(a,b,14)
+          const hit={id:v.id,x:a,y:b}
+          hits.push(hit)
+          note(5,a,b,v.kind==='site'?'OFFLINE':'WRECK',small,ink,{hit})
+          continue
+        }
         if(!mini&&Math.hypot(a-x,b-y)>75){
           c.textAlign='left'
           label(v.kind==='site'?'OFFLINE':'WRECK',a+12,b+4,ink,small)
@@ -399,7 +441,7 @@ export function chart(canvas, steer, select, plotting=()=>false){
         hits.push({id:v.id,x:a,y:b})
         continue
       }
-      if(compact){
+      if(compact&&!layout){
         if(a<0||a>w||b<0||b>h)continue
         const tag=v.name.toUpperCase()+(v.id===s.battle.assigned?' ◆':'')
         const left=a<x
@@ -428,10 +470,22 @@ export function chart(canvas, steer, select, plotting=()=>false){
         a=shifted
       }
       const unit=vesselFor(s.battle?.c,v.id)
+      if(layout){
+        const hull=physical&&unit?.kind!=='site'
+        const half=hull?unit.length*scale/2:0,beam=hull?unit.beam*scale/2:0
+        const dx=Math.abs(Math.sin(v.heading*Math.PI/180))*half+beam
+        const dy=Math.abs(Math.cos(v.heading*Math.PI/180))*half+beam
+        const hit={id:v.id,x:a,y:b,heading:v.heading,half,beam}
+        const tag=v.name.toUpperCase()+(hull?' · '+unit.length+' m':v.id===s.battle.assigned?' ◆':'')
+        hits.push(hit)
+        reserve(a,b,Math.max(19,dx),Math.max(19,dy))
+        note(selected?2:4,a,b,tag,mono,selected?cream:color,{hit,side:a<x?-1:1,gap:Math.max(27,dx+10)})
+      }
       if(physical&&unit?.kind!=='site'){
         c.save();c.translate(a,b);c.rotate(v.heading*Math.PI/180)
         planform(c,unit,scale,selected?cream:color,selected?'#856653':'#28444b')
         c.restore()
+        if(layout)continue
         const end=unit.length*scale/2
         const lx=a+Math.abs(Math.sin(v.heading*Math.PI/180))*end+unit.beam*scale/2+9
         c.textAlign='left'
@@ -459,6 +513,7 @@ export function chart(canvas, steer, select, plotting=()=>false){
       c.fillStyle=selected?color:'#132326';c.fill();c.strokeStyle=color;c.stroke()
       }
       c.restore()
+      if(layout)continue
       const left=v.role==='Traffic'&&a>105&&traffic&&a<X(traffic.main.x)+45||a>w-64||(a<x&&x-a<75&&Math.abs(b-y)<42)
       c.textAlign=left?'right':'left'
       const l=a+(left?-60:28)
@@ -472,35 +527,44 @@ export function chart(canvas, steer, select, plotting=()=>false){
       planform(c,own,scale,mint,'#2c6152')
       c.restore()
       c.textAlign='center'
-      label('SABLE · '+own.length+' m',x,y+own.length*scale/2+23,mint,sans)
+      if(!layout)label('SABLE · '+own.length+' m',x,y+own.length*scale/2+23,mint,sans)
       ruler()
       if(wp)waypoint()
+      finishLabels()
       return
     }
     circle(0,0,15,mint,'#122923')
     c.beginPath();c.moveTo(0,-12);c.lineTo(7,9);c.lineTo(0,5);c.lineTo(-7,9);c.closePath();c.fillStyle=mint;c.fill()
     c.restore()
     if(!mini){
-      c.textAlign='center';label('SABLE',x,y+33,mint,sans)
+      c.textAlign='center';if(!layout)label('SABLE',x,y+33,mint,sans)
       ruler()
     }
     if(wp)waypoint()
+    finishLabels()
     function waypoint(){
       const a=X(wp.x),b=Y(wp.y)
       if(a<0||b<0||a>w||b>h)return
       const onTrack=hits.some(m=>Math.hypot(m.x-a,m.y-b)<10)
       const r=mini?5:onTrack?14:8
       c.save()
-      c.lineWidth=1.8
-      // Open plotting mark keeps a coincident track visible underneath.
-      circle(a,b,r,gold)
-      for(const sign of [-1,1]){
-        line(a+sign*(r-2),b,a+sign*(r+3),b,gold)
-        line(a,b+sign*(r-2),a,b+sign*(r+3),gold)
-      }
+      // An open diamond distinguishes the turn from the circular passage.
+      c.beginPath()
+      c.moveTo(a,b-r);c.lineTo(a+r,b);c.lineTo(a,b+r);c.lineTo(a-r,b);c.closePath()
+      c.strokeStyle='#142525';c.lineWidth=4;c.stroke()
+      c.strokeStyle=gold;c.lineWidth=2;c.stroke()
       c.textAlign='left'
       c.font=mini?small:mono
       const timed=!mini&&Number.isFinite(waypointArrival)
+      if(layout){
+        if(!hover){
+          reserve(a,b,r+4)
+          if(waypointSlot?.mark!==wp||waypointSlot.scale!==scale)waypointSlot={mark:wp,scale}
+        }
+        note(hover?7:0,a,b,timed?'W1 +'+clock(waypointArrival):'W1',mono,gold,{side:a<x?-1:1,start:r,slot:hover?null:waypointSlot})
+        c.restore()
+        return
+      }
       const markers=[{x,y},{x:gx,y:gy},...hits]
       // Try either side before extending a leader around other labels.
       const gap=r+(mini?5:8),sides=a<x?[-1,1]:[1,-1]
