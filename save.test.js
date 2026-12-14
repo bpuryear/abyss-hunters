@@ -10,9 +10,9 @@ function storage() {
 
 test('original JSON slot upgrades and follows the same simulation',()=>{
   const db=storage(), s=create()
+  for(let i=0;i<900;i++) step(s)
   delete s.rescue
   delete s.rescued
-  for(let i=0;i<900;i++) step(s)
   db.setItem('abyss.1', JSON.stringify(s))
   const {state,recovered}=loadPatrol(db)
   assert.equal(recovered,false)

@@ -183,3 +183,19 @@ test('legacy escape save supports pausing rescue and restoring progress after JS
   assert.equal(s.rescued,6)
   assert.deepEqual(s.goal,prior)
 })
+
+test('a surfaced rescue transfer stops inside Wren’s clearance circle',()=>{
+  const s=create()
+  while(s.phase!=='escape'&&!s.result)pilot(s)
+  order(s,'divert')
+  order(s,'speed',0)
+  while(!s.rescue.ready&&!s.result)step(s)
+  const tug=s.world.vessels[2]
+  Object.assign(s,{x:tug.x+149,y:tug.y,speed:0,depth:0,targetDepth:0})
+  step(s)
+  assert.match(s.damage,/collision/)
+  assert.equal(s.rescue.seconds,0)
+  s.x=tug.x+150
+  step(s)
+  assert.equal(s.rescue.seconds,1)
+})
