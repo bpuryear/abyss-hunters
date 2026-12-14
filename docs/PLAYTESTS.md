@@ -317,3 +317,12 @@ At 01:15 the chart in 0.31 showed only 38% of the diagram at 1280×720 default s
 - A separate tester found the 120% exterior chart transfer still clipped the hull. Widened the exterior panel with interface size. Added a bounds check and reran both scales at 1280×720. Clicking the diagram opened Main deck. Scrolling orders by 177 and 246 pixels respectively, folding and changing views kept its chart position.
 - The 03:31 priority check, 04:03 loss, debrief navigation and replay passed on the chart fix before the final exterior width change. 186 Node tests passed. No Mac hardware test.
 - A blinded internal reviewer preferred the revised sidebar for clarity at 120%. Costs include less horizontal chart space, additional scrolling to read reports and inconsistent leak wording. No external competitive comparison this round.
+
+## 0.33 · Does the air leave the damaged plating?
+
+The previous large rings started at the top of the hull. Changes in damage also resized earlier bubbles. Compared retinting those particles with a change to origin, motion and intensity history. Chose history because color alone could not preserve an existing trail through patching. [Broadside comparison](evidence/core33/comparison.jpg) at 01:33 shows the previous build above the new one.
+
+- 189 Node tests passed, including interrupted and resumed emission, overlapping work, gaps, reset and replay equality. Production and offline builds passed.
+- Linux Chromium at 1280×720. Matched one breach at 01:33 and two at 03:07. Restarted, assigned a patch at 01:15 and captured its seal at 01:45. Live exterior showed All clear at 01:55. The prior pose fix kept the root at the same scar on a 01:33 reload. The background water differs between captures. See [reload comparison](evidence/core33/resume.jpg).
+- Two independent reviewers saw anonymized pairs of one- and two-breach views. Both preferred West (0.33) for placement and dispersion. East (0.32) had stronger individual bubble visibility. One reviewer called out glitter over the sail. These were paused internal comparisons, with no competitor footage or timing scores.
+- Final fallback for vessels without a fractional clock defaults to zero. The older patrol reload and crew test passed through 03:49. Single battle supplies its own fraction. See PERFORMANCE.md for the peak vertex increase.

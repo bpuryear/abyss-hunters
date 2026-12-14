@@ -203,7 +203,7 @@ function start(state,restored=null){
   cancelSeek()
   recentCourse.length=0
   review=restored?.review??(state.single?[reviewFrame(state)]:[])
-  visual.reset();previousPose=null;render?.reset()
+  visual.reset();previousPose=restored?.previousPose??null;render?.reset()
   breaches=restored?.breaches??breachHistory()
   if(!restored)breaches.sample(state)
   else{

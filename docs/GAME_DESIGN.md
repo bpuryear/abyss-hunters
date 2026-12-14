@@ -127,3 +127,7 @@ Keep Damage [D] in its station while another crew is busy. After the first breac
 ## Chart hull register
 
 The chart keeps the boat's condition separate from the orders scroll position. The diagram opens Main deck directly. A single diagram and repair priority selector move with the player between chart and exterior, preserving the selection. The exterior retains its own scrollable orders overlay and folding orders hides the register.
+
+## Emission history
+
+New bubbles originate at the sides of the scar. Air already released follows the boat's earlier heading and retains its original intensity as it rises. The streams can thin independently and remain visible after a seal for up to seven simulated seconds. The scene uses deterministic particles, small diffuse clouds and highlights. A larger scar remains through the encounter. Other vessels use a simplified trail.

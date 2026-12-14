@@ -175,3 +175,7 @@ After building the offline file, run `node tools/crew31.mjs` for the desktop con
 Click **Sable · Hull** below the Single battle orders to open Main deck. Scroll the orders and watch log above it. If several areas need work, the repair priority stays with the diagram. **O** folds the entire sidebar.
 
 After building the offline file run `node tools/layout32.mjs`, `node tools/inspect32.mjs` and `node tools/debrief.js`. For the previous layout use `BASELINE=1 BUILD=../Abyss-0.31.0.html OUT=/tmp/before32 node tools/layout32.mjs`.
+
+### 0.33 · Underwater damage
+
+In External, watch bubbles leave the damaged plating and spread out behind the moving boat. Once a leak is sealed the last air keeps rising while the scar remains. Run `node tools/leak33.mjs` with the offline build to capture both breaches and the patch. Run `RESUME=1 OUT=results/resume33 node tools/leak33.mjs` to compare paused views before and after a save at 01:33.

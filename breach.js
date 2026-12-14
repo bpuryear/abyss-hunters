@@ -6,20 +6,29 @@ export const plumeOffsets=[24,7,-19]
 const keys=['drive','helm','trim']
 export function breachHistory(){
   const scars=new Float32Array(3)
+  // One row per simulation second, newest first. Keep past emissions
+  // independent of later changes to the same bay.
+  const emissions=new Float32Array(27)
+  function profile(out){out.set(emissions)}
   const path=[],opened=[],closed=[],strength=[]
   function sample(s){
     if(!s.battle)return
     const m=s.battle.own
     if(!path.length||s.time<=path.at(-1).time){
       scars.fill(0)
+      emissions.fill(0)
       path.length=opened.length=closed.length=strength.length=0
     }
+    const shift=Math.min(9,s.time-(path.at(-1)?.time??s.time))
+    emissions.copyWithin(shift*3,0)
+    emissions.fill(0,0,shift*3)
     const job=s.battle.patch
     for(const [i,key] of keys.entries()){
       if(m[key]){
         scars[i]=Math.max(scars[i],m[key])
         const progress=job?.key===key&&job.remaining?1-job.remaining/patchSeconds:0
         strength[i]=(m[key]===2?1.48:1.12)*(1-.5*progress)
+        emissions[i]=strength[i]
         opened[i]??=path.length?s.time:s.time-8
         closed[i]=null
       }else if(opened[i]!=null&&closed[i]==null){
@@ -45,5 +54,5 @@ export function breachHistory(){
   }
   // The exterior starts a tick at the prior pose, including on pause.
   const atImpact=stamp=>path.find(p=>p.time===stamp-1)
-  return {sample,project,scars,opened,closed,strength,atImpact}
+  return {sample,project,profile,scars,opened,closed,strength,atImpact}
 }

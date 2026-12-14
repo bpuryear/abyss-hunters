@@ -70,3 +70,7 @@ The default renders the deep-water dome to a texture at half width and height wh
 [Paired readings](evidence/core29/paired.log) use Chromium 156 SwiftShader, a 38 m submerged view and the same paired method as 0.28. The candidate was faster in all sixteen pairs. Median cost fell 42.1%. The [earlier](evidence/core29/live28.log) and [new](evidence/core29/live29.log) live samples ran once each, including the moving camera, user interface and scene. The two protocols have different resolutions, work and timing. They cannot be converted into a hardware prediction. Neither live run met the 30 FPS target.
 
 The [resize check](evidence/core29/cycle29.log) counted two textures and one framebuffer after warmup and the same counts after 32 size and quality cycles. These counters cover WebGL handles allocated after renderer creation. This does not establish heap stability or long-session performance.
+
+## 0.33 · Plume draw range
+
+Geometry inspection only. A lone steady stream after the seven-second burst submits 960 vertices, down from 3,100. Two adjacent streams submit 1,920. Two nonadjacent streams include the dormant middle range. The maximum during a burst is now 4,180 versus 3,100. Increased shader work and transparency cost mean these counts cannot establish a frame-rate gain. Validate near-camera and multiple-breach cases on M2.

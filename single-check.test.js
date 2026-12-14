@@ -44,6 +44,15 @@ function roundtrip(run){
   assert.deepEqual(out.review,run.review)
   for(const key of ['scars','opened','closed','strength'])
     assert.deepEqual(out.breaches[key],run.breaches[key])
+  const before=new Float32Array(27),after=new Float32Array(27)
+  run.breaches.profile(before)
+  out.breaches.profile(after)
+  assert.deepEqual(after,before)
+  if(original.time){
+    const {contacts,...pose}=out.previousPose
+    assert.ok(Array.isArray(contacts))
+    assert.deepEqual({...pose,time:original.time-1},out.course.at(-2))
+  }else assert.equal(out.previousPose,null)
   assert.ok(Array.isArray(out.course))
   if(original.time>1)assert.ok(out.course.length>0)
   for(const p of out.course){

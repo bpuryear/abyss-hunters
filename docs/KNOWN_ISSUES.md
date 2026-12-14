@@ -40,3 +40,5 @@
 - Long frames on Linux software rendering can last over one second. Live cutaway mode now settles elapsed time through pauses and accepted actions. Smooth playback, long-session stability and M2 performance remain unverified.
 
 - In 0.32 the chart reserves space for the hull. This leaves less of the log visible. Scroll the orders column for longer reports. The support allowance label is terse. The diagram uses Leaking for the first water stage while the helm reports Flooding for any unresolved leak. The blinded reviewer found this distinction unclear. The 12 chart layout tests cover the first breach in Chromium. Exterior, other incidents and different browsers have narrower coverage.
+
+- The 0.33 bubble highlights can look like glitter against the sail. The earlier large rings stood out more at a glance. Close passes, tight turns, other hull shapes and off-axis views need broader testing. A pre-damaged patrol without history starts with an empty trail and builds it over time.

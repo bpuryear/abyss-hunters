@@ -6,7 +6,7 @@ import {prepareCrossing} from './crossing.js'
 import {assignWatch,respond} from './combat-watch.js'
 import {breachHistory} from './breach.js'
 import {reviewFrame} from './review.js'
-import {positionOf} from './playback.js'
+import {positionOf,publicFrame} from './playback.js'
 
 const primary='abyss.single.1',backup=primary+'.backup'
 const maxInputs=16384,maxBytes=768*1024
@@ -59,7 +59,7 @@ export function decodeBattle(raw){
     const state=prepareCrossing(sortie(newTheatre(seed,2),0))
     if(time>=state.deadline)return null
     const review=[],course=[],breaches=breachHistory()
-    let index=0
+    let index=0,previousPose=null
     for(;;){
       review.push(reviewFrame(state))
       breaches.sample(state)
@@ -73,7 +73,8 @@ export function decodeBattle(raw){
         if(!apply(state,row[1],row[2]))return null
         index++
       }
-      if(state.time===time)return {state,review,breaches,course,inputs}
+      if(state.time===time)return {state,review,breaches,course,inputs,previousPose}
+      if(state.time===time-1)previousPose=publicFrame(state)
       step(state)
       if(state.result)return null
       respond(state)

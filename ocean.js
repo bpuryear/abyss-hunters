@@ -379,7 +379,7 @@ function departureFoam(scene){
 }
 
 function damagePlume(scene){
- const count=3100,burstCount=1300
+ const burstCount=1300,perBay=960,count=burstCount+3*perBay
  let seed=113
  const random=()=>((seed=seed*16807%2147483647)/2147483647)
  const points=new Float32Array(count*3),traits=new Float32Array(count*4)
@@ -387,14 +387,14 @@ function damagePlume(scene){
    const a=random()*Math.PI*2,y=2*random()-1,r=Math.sqrt(1-y*y)
    points.set([r*Math.sin(a),y,r*Math.cos(a)],i*3)
    // 0 for air, 1 for scattered spray, 2 for the suspended cloud
-   traits.set([random(),random(),random(),i>=burstCount?-((i-burstCount)%3):i<110?2:1],i*4)
+   traits.set([random(),random(),random(),i>=burstCount?-Math.floor((i-burstCount)/perBay):i<110?2:1],i*4)
  }
  const geometry=new T.BufferGeometry()
  geometry.setAttribute('position',new T.BufferAttribute(points,3))
  geometry.setAttribute('traits',new T.BufferAttribute(traits,4))
  const uniforms={
    trail:{value:Array.from({length:8},()=>new T.Vector4())},
-   strength:{value:new Float32Array(3)},
+   emissions:{value:new Float32Array(27)},phase:{value:0},radius:{value:0},
    source:{value:Array.from({length:3},()=>new T.Vector3())},impact:{value:new T.Vector3()},
    age:{value:99},clock:{value:0},resolution:{value:0},level:{value:0},flowTime:{value:new Float32Array(3)},sealed:{value:new Float32Array(3)}
  }
@@ -403,11 +403,12 @@ function damagePlume(scene){
    attribute vec4 traits;
    uniform vec3 source[3],impact;
    uniform vec4 trail[8];
-   uniform float strength[3];
+   uniform float emissions[27],phase,radius;
    uniform float age,clock,resolution,level,flowTime[3],sealed[3];
-   varying float opacity,kind,flash;
+   varying float opacity,kind,flash,mist;
    void main(){
      kind=traits.w;
+     mist=0.;
      flash=exp(-age*3.);
      vec3 center;
      float size;
@@ -418,13 +419,29 @@ function damagePlume(scene){
        float life=f*7.;
        int i=min(6,int(life));
        vec4 history=mix(trail[i],trail[i+1],fract(life));
-       center=source[bay]+history.xyz+vec3(0.,life*(2.7+traits.z*2.),0.);
-       center.xz+=source[bay].z*vec2(sin(history.w),cos(history.w)-1.);
-       center+=position*(.55+life*.77)*(.4+traits.y);
-       center.x+=sin(life*2.4+traits.x*9.)*.57;
-       size=(.15+.55*traits.y*traits.y+.1*f)*strength[bay];
-       opacity=(1.-smoothstep(.52,1.,f))*smoothstep(0.,.55,flowTime[bay]-life);
-       opacity*=smoothstep(-.25,.05,life-sealed[bay])*min(1.,strength[bay]);
+       // Read the air released at birth. Sealing the hole must not
+       // shrink bubbles already several seconds above the boat.
+       float birth=max(0.,life-phase);
+       int slot=int(ceil(birth))*3+bay;
+       float power=radius>0.?emissions[slot]:1.;
+       float side=position.x<0.?-1.:1.;
+       // Start at the torn plating on each shoulder of the casing.
+       float push=1.-exp(-life*2.6);
+       float spread=.22+life*(.34+.65*traits.z);
+       float eddy=life*2.6+float(bay)*2.1;
+       vec3 local=position*spread;
+       local.x+=side*(radius*.80+push*.72)+push*sin(eddy+position.z)*.73;
+       local.z+=push*cos(eddy*.72+position.y)*.66;
+       local.y+=life*(2.85+1.6*traits.z)+.55*push-radius*.4;
+       local.z+=source[bay].z;
+       float c=cos(history.w),sn=sin(history.w);
+       local.xz=mat2(c,-sn,sn,c)*local.xz;
+       center=vec3(source[bay].xy,0.)+history.xyz+local;
+       mist=step(.89,traits.y);
+       size=mix(.09+.49*traits.y*traits.y+.065*f,1.2+2.8*traits.z,mist)*power;
+       opacity=(1.-smoothstep(.44,1.,f))*min(1.,power);
+       if(radius<=0.)opacity*=smoothstep(0.,.55,flowTime[bay]-life)*smoothstep(-.25,.05,life-sealed[bay]);
+       opacity*=1.-.46*f;
      }else{
        float dt=min(age,9.);
        float spread=1.-exp(-dt*1.8);
@@ -440,11 +457,13 @@ function damagePlume(scene){
      vec4 eye=viewMatrix*vec4(center,1.);
      float dist=length(eye.xyz);
      opacity*=(1.-smoothstep(120.,420.,dist))*smoothstep(0.,1.,level-center.y);
-     gl_PointSize=clamp(size*resolution/max(1.,-eye.z),1.,152.);
+     float pixels=size*resolution/max(1.,-eye.z);
+     if(kind<.5)opacity*=min(1.,pixels*pixels);
+     gl_PointSize=clamp(pixels,1.,152.);
      gl_Position=opacity<.001?vec4(2.,2.,2.,1.):projectionMatrix*eye;
    }`,
    fragmentShader:`
-   varying float opacity,kind,flash;
+   varying float opacity,kind,flash,mist;
    void main(){
      vec2 p=2.*gl_PointCoord-1.;
      float d=dot(p,p);
@@ -453,10 +472,16 @@ function damagePlume(scene){
        vec3 cloud=mix(vec3(.17,.36,.41),vec3(.59,.81,.83),flash);
        gl_FragColor=vec4(cloud,.085*opacity*pow(1.-d,2.));
      }else{
-       float rim=smoothstep(.12,.62,d);
-       float shine=1.-smoothstep(.0,.46,length(p+vec2(.26,.38)));
-       vec3 tint=mix(vec3(.65,.89,.94),vec3(.84,.97,1.),kind*flash);
-       gl_FragColor=vec4(tint+shine*.32,opacity*(.28+rim*.45+shine*.6));
+       if(mist>.5){
+         float soft=1.-d;
+         gl_FragColor=vec4(.49,.8,.84,opacity*.105*soft*soft);
+       }else{
+         float edge=smoothstep(.16,.84,d);
+         float glint=1.-smoothstep(.02,.21,dot(p+vec2(.23,.5),p+vec2(.23,.5)));
+         float sky=clamp(.55-.6*p.y,0.,1.);
+         vec3 tint=mix(vec3(.19,.51,.6),vec3(.77,.94,.98),sky);
+         gl_FragColor=vec4(tint+glint*.34,opacity*(.22+edge*.45+glint*.76)*(1.-smoothstep(.79,1.,d)));
+       }
      }
    }`
  })
@@ -468,7 +493,7 @@ function damagePlume(scene){
  // so a second leak never restarts the first stream.
  const opened=[null,null,null],closed=[null,null,null],offset=plumeOffsets
  let strike=null,last=-1
- return function update(model,unit,s,when,water,t,height,systems,history,fraction){
+ return function update(model,unit,s,when,water,t,height,systems,history,fraction=0){
    plume.visible=false
    light.intensity=0
    if(!unit||!model?.visible){strike=null;opened.fill(null);closed.fill(null);return 0}
@@ -479,18 +504,20 @@ function damagePlume(scene){
    if(s.time<last||when!==strike?.stamp)strike=null
    last=s.time
    const put=(v,x,y,z)=>v.set(x,y,z).applyEuler(model.rotation).add(model.position)
-   if(!strike&&when>=0&&s.time>=when&&s.time-when<5){
+   if(!strike&&when>=0&&s.time>=when&&s.time-when<7){
      const pose=history?.atImpact(when)??s
      const p=put(new T.Vector3(),0,history?top+.5:6.4,z).applyAxisAngle(up,-pose.heading*Math.PI/180)
-     strike={stamp:when,t,x:pose.x+p.x,y:pose.y-p.z,depth:water-p.y+pose.depth-s.depth}
+     strike={stamp:when,t:t-(s.time-when),x:pose.x+p.x,y:pose.y-p.z,depth:water-p.y+pose.depth-s.depth}
    }
    // Own leaks use the same time as the recorded positions. A camera
    // change must never give an old impact a fresh flash.
    const now=history?s.time+fraction:t
    const age=strike?(history?now-when:t-strike.t):99
-   let emitting=false
+   let first=3,end=0
+   uniforms.radius.value=history?top:0
+   uniforms.phase.value=fraction
+   history?.profile(uniforms.emissions.value)
    for(let i=0;i<3;i++){
-     uniforms.strength.value[i]=history?.strength[i]??1
      if(history){
        closed[i]=history.closed[i]??null
        opened[i]=history.opened[i]??(closed[i]!==null&&now-closed[i]<7?closed[i]-7:null)
@@ -502,12 +529,15 @@ function damagePlume(scene){
        if(t-closed[i]>=7)opened[i]=null
      }
      const active=opened[i]!==null
-     emitting||=active
+     if(active){first=Math.min(first,i);end=i+1}
      uniforms.flowTime.value[i]=active?now-opened[i]:-1
      uniforms.sealed.value[i]=closed[i]===null?-1:now-closed[i]
      put(uniforms.source.value[i],0,top,offset[i])
    }
-   if(!emitting&&age>7)return 0
+   if(!end&&age>=7)return 0
+   // Contiguous bay batches skip the expired cloud and dormant outer bays.
+   const start=age<7?0:burstCount+first*perBay
+   geometry.setDrawRange(start,burstCount+end*perBay-start)
    if(strike){
      const p=uniforms.impact.value.set(strike.x-s.x,water-strike.depth,s.y-strike.y)
      p.applyAxisAngle(up,s.heading*Math.PI/180)
