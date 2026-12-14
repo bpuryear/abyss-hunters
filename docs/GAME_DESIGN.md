@@ -97,3 +97,9 @@ The second deck shares the main deck's three water levels. Workshop depends on D
 Workshop spends 45 seconds to supply one kit. Quarters spends 15 seconds to clear up to 45 of 600 water units from the fullest section. Stores spends 30 seconds to clear up to 130 across sections. Each job completes once at most. The player can combine Workshop with Quarters or use both drainage jobs, but cannot finish all three.
 
 Flooding resolves first, then main crew completion, then support. A full boat cannot be recovered on that tick. Estimates exclude future incidents and stop at the deadline. A warning indicates the first interruption when a job is projected to remain incomplete.
+
+## Single battle · review
+
+Time in the selected passage counts after the primary objective clears, only while inside and unopposed with no blocking traffic. The two steps appear in the live orders. A passage can be open while the hold is locked. The debrief distinguishes those states and records best consecutive time for the final route only.
+
+The watch log records Sable at launch and after each simulated second, including the terminal update. Only public boat readings, credited progress and selected route geometry are retained. The course chart keeps the same bounds while scrubbing. Its solid trace ends at the selected second and its dotted trace shows subsequent travel. The final outcome stays fixed. The review is temporary, independent of campaign saves and never feeds back into the simulation.

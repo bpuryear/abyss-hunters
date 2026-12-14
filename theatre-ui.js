@@ -1,3 +1,4 @@
+import {returnState} from './review.js'
 import {laneReadout} from './watch-line.js'
 import {sailingBoard} from './weather-board.js'
 import {schedule,occupied,blocked} from './traffic.js'
@@ -52,9 +53,19 @@ export function renderUnits(s,focusId,$,act){
     change.disabled=!!s.repairing
     change.textContent='Steer to '+to.name+' · '+(Math.hypot(s.x-to.x,s.y-to.y)/1000).toFixed(1)+' km'
   }
-  const task=b.secured?withdrawal(s):assignment.task+'. Return via '+s.goal.name+'.'
+  let task=b.secured?withdrawal(s):assignment.task+'. Return via '+s.goal.name+'.'
+  if(s.single){
+    const passage=returnState(s)
+    task=b.secured?b.rival+' complete · '+withdrawal(s):assignment.task+'. Then hold '+s.goal.name+' for '+s.goal.hold+' s.'
+    const inside=Math.hypot(s.x-s.goal.x,s.y-s.goal.y)<=s.goal.radius
+    if(!b.secured&&inside)task=assignment.task+'. Return hold locked until complete.'
+    if(['Locked','Closed'].includes(passage)&&inside)
+      $('eta').textContent='Hold '+passage.toLowerCase()
+    if(!inside&&$('eta').textContent==='No entry before deadline')$('eta').textContent='No entry in time'
+    if(s.deadline-s.time<s.goal.hold-b.plan.seconds)task='Time remaining is too short for the '+s.goal.hold+' s hold.'
+  }
   $('objective').textContent=task
-  $('phase').textContent=s.single?'Single battle':'Day '+b.c.turn+' / 5'
+  $('phase').textContent=s.single?(b.secured?'Step 2 of 2':'Step 1 of 2'):'Day '+b.c.turn+' / 5'
   $('liveLeg').querySelector('p').textContent=task
   $('progress').hidden=true
   $('count').textContent=b.secured?'Return ordered':b.rival+' assigned'

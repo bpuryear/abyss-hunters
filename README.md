@@ -2,6 +2,10 @@
 
 Choose **Single battle** for a live, repeatable Norwegian Sea encounter. It opens in External with a chart inset. **Space** pauses, **V** changes view, **O** folds orders and **Esc** lets you restart. The single battle is unsaved and leaves existing patrols intact.
 
+Single battle has two steps. The return circle starts counting only after the first objective is complete. Hold the selected open passage for 12 consecutive seconds. Leaving it, switching passages or a closure resets that count. The helm warns when a new breach would sink Sable in her current state.
+
+After the battle, click the watch log or drag the time slider to review Sable’s course, depth, flooding and return status. Use the arrow keys on the slider for one-second steps, or Home and End to jump. The final verdict stays fixed. **Replay** starts a fresh run with the same conditions. Run `node tools/debrief.js` and `node tools/time-limit.js` after the offline build to exercise the two loss paths.
+
 Press **C** in Single battle to enter Combat watch. Choose **Manual**, **Pumps** or **Patch** for the next breach. Crew assignments persist outside the station and clear after one response. A patch spends a kit if accepted. Starting repair work yourself cancels a waiting assignment. Camera shots follow the event while the highlighted roster row stays independent. Drag the exterior or switch **Cinematic** off to take control. Press **C** again to return to External.
 
 The row above the helm follows the current combat event even when you select a different contact. **W** watches the event, and **Camera · Auto** lets you switch to manual control. The diamond marks the chosen return passage. Watch for Tern approaching a circle and use **Switch passage** to change the route. Changing passage restarts the hold. **Replay** repeats the encounter, while **New conditions** varies the weather, ship traffic and Tern’s starting position. See the [combat survey and playtest results](docs/COMBAT_SURVEY.md).

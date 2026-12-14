@@ -1,7 +1,7 @@
 import {floodRisk} from './support.js'
 import {patchSpeed} from './patch.js'
 import {hullState} from './campaign.js'
-import {condition,waterFlow,waterLevel,pumpLimit} from './integrity.js'
+import {breachRisk,condition,waterFlow,waterLevel,pumpLimit} from './integrity.js'
 const instruments = [
   {key:'heading', title:'Heading', unit:'°', max:359, interval:10, marks:{0:'N',90:'E',180:'S',270:'W',360:'N'}},
   {key:'speed', title:'Speed', unit:' kn', max:28, interval:1, marks:{0:'0',6:'6',12:'12',18:'18',24:'24',28:'28'}},
@@ -119,6 +119,9 @@ export function mountHelm(container,command){
       const trend=!leak&&!b.own.water?'Dry':flow<0?'Falling':flow>0?'Rising':'Holding'
       const percent=Math.floor(waterLevel(b.own)*100)
       bilge.firstChild.textContent='Water '+(percent===0&&b.own.water?'<1':percent)+'% · '+trend
+      const risk=s.single&&breachRisk(b.own)
+      bilge.classList.toggle('danger',!!risk)
+      if(risk)bilge.firstChild.textContent=percent+'% '+trend+' · Next breach fatal'
       bilge.lastChild.firstChild.style.width=percent+'%'
       bilge.classList.toggle('rising',flow>0)
       pump.disabled=!!b.patch?.remaining||!leak||!!s.repairing

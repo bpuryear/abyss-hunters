@@ -1,3 +1,4 @@
+import {outcomeLine,reviewFrame,reviewMarkup,bindReview} from './review.js'
 import {suspended,floodRisk} from './support.js'
 import {assignWatch,respond,renderWatch,shotAt,shotElapsed} from './combat-watch.js'
 import {cinematicMotion} from './cinematic-motion.js'
@@ -173,17 +174,19 @@ function cancelSeek(){
   stopReason=''
 }
 const recentCourse=[]
+let review=[]
 function start(state){
   leaveStation()
   act('common').setAttribute('aria-pressed','false')
   cancelSeek()
   recentCourse.length=0
+  review=state.single?[reviewFrame(state)]:[]
   visual.reset();previousPose=null;render?.reset()
   breaches=breachHistory();breaches.sample(state)
   $("game").classList.remove("folded","wide")
   $('game').classList.toggle('single',!!state.single)
   focusId=null;selectedId=state.battle?.selected??null;s=state;paused=false;rate=1;acc=0;frames=[];last=performance.now()
-  $('mission').textContent=missionName(s)
+  $('mission').textContent=s.single?'Norwegian Sea':missionName(s)
   document.title='Project Abyss — '+missionName(s)
   document.querySelector('aside').scrollTo(0,0)
   $('trackBody').hidden=false
@@ -510,10 +513,10 @@ function timeSheet(b){
 function summary(){
   const won=s.result==='win'
   if(s.single){
-    show(won?'Passage cleared':'Battle lost',
-      '<p id="reason"></p><div class="summary"><span>Time under way</span><b>'+clock(s.time)+'</b><span>Sable</span><b>'+hullState(s)+'</b><span>Repair kits left</span><b>'+s.repairs+'</b></div>'+
-      button('replay','Replay')+button('shuffleBattle','New conditions')+button('home','Title screen'),'')
-    $('reason').textContent=s.reason
+    show(won?'Passage cleared':s.hull?'Time expired':'Sable lost',
+      reviewMarkup(s,review)+'<div class="reviewActions">'+button('replay','Replay')+button('shuffleBattle','New conditions')+button('home','Title screen')+'</div>','')
+    $('reason').textContent=outcomeLine(s,review)
+    bindReview(panel,review)
     return
   }
   const history=read('history')
@@ -975,6 +978,7 @@ function tick(){
   }
   step(s)
   processCrew()
+  if(s.single)review.push(reviewFrame(s))
   render?.sample(s)
   breaches.sample(s)
   if(s.battle?.cue)sound.cue(s.battle.cue)

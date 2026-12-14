@@ -114,3 +114,4 @@
 #bilge.rising{color:#ffb07f}
 #bilge .level{margin-top:4px;height:7px;background:#111b1d;box-shadow:0 1px 0 #ffffff1f;mask:repeating-linear-gradient(90deg,black 0 calc(5% - 1px),transparent calc(5% - 1px) 5%)}
 #bilge i{display:block;height:100%;background:currentColor}
+#bilge.danger{font-size:11px;color:#ffaf8d;white-space:nowrap}

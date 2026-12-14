@@ -54,6 +54,9 @@ export function validIntegrity(m){
     keys.every(k=>between(m[k],2)) && between(m.water,full) && between(m.work,59)
 }
 
+const overload=(count,water)=>count>=3&&water>=120
+export const breachRisk=m=>m.water<full&&(marks(m)===6||overload(marks(m)+1,m.water))
+
 export function breach(m,randomFloat){
   if(m.water>=full)return ''
   const available=keys.filter(k=>m[k]<2)
@@ -64,7 +67,7 @@ export function breach(m,randomFloat){
   const k=available[Math.min(available.length-1,Math.floor(randomFloat*available.length))]
   m.latest=k
   m[k]++
-  if(marks(m)>=3 && m.water>=120){
+  if(overload(marks(m),m.water)){
     setWater(m,full)
     return names[k]+' breached. Flooding overwhelmed the boat.'
   }

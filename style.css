@@ -560,3 +560,46 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
  #game.single:has([data-act=damage].assigned) #weather+.timer{margin-left:auto}
 }
 #damageSheet .roomBar button.assigned{border-color:#bf9b54;color:#ffda99;background:#343934}
+
+/* The action report keeps the final verdict above the selectable watch log. */
+#panel.paper:has(#review){width:min(94vw,900px);padding:20px 28px 24px;color:#263a34}
+#panel:has(#review) h2{margin:0 0 10px}
+.reviewHead,.reviewNotes h3{font:650 12px var(--display);letter-spacing:.13em;text-transform:uppercase}
+.reviewHead{display:flex;justify-content:space-between;padding:8px 0;border-block:1px solid #6e7d72}
+#review>p{font:16px/1.5 var(--book);margin:13px 0;color:#552e22}
+.reviewGrid{display:grid;grid-template-columns:1.07fr 1fr;gap:24px;align-items:center}
+#reviewChart{border:1px solid #627268}
+.reviewNotes{font:14px var(--mono)}
+.reviewNotes h3{margin:0 0 6px;border-bottom:1px solid #798578;padding:0 0 5px}
+.reviewNotes h3:nth-of-type(2){margin-top:13px}
+.reviewNotes>div:not(#reviewLog){display:flex;justify-content:space-between;padding:3px 0}
+#reviewLog button,#review .reviewTransport button,.reviewActions button:not(:first-child){box-shadow:none;background:transparent;color:#273c39;border:1px solid #7c8679;border-radius:0}
+#reviewLog button{display:block;margin:0;padding:5px 6px;text-align:left;font:14px var(--mono);border:0;white-space:pre-wrap}
+#reviewLog button[aria-current=time]{background:#9d3e2f;color:#fff8e4}
+#reviewLog button:hover,#review .reviewTransport button:enabled:hover,.reviewActions button:hover{background:#374e47;color:white}
+#reviewReadout{margin:12px 0 8px;padding:9px 12px;background:#293f3c;color:#eeeedd;font:13px var(--mono);white-space:normal}
+.reviewTransport{display:grid;grid-template-columns:144px 1fr 144px;align-items:center;gap:15px}
+#review .reviewTransport button{margin:0;padding:7px;font-size:14px}
+#reviewTime{width:100%;margin:0;accent-color:#953a28;cursor:pointer}
+.reviewActions{margin-top:14px;padding-top:12px;border-top:1px solid #768375;display:flex;gap:12px}
+.reviewActions button{margin:0;padding:10px}
+
+#review>p strong{margin-right:10px;font:600 13px var(--mono);text-transform:uppercase}
+#reviewLog button{overflow-wrap:anywhere}
+@media(max-height:780px){
+  #game.single aside .slip #mission{font-size:17px;margin:7px 0}
+  #game.single aside .slip .dist{margin:6px 0}
+  #game.single aside .slip #objective{font-size:14px;line-height:1.3}
+  #game.single aside .slip #cutaway svg{max-height:48px}
+}
+#reviewReadout{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#reviewReadout span:not(:nth-child(4)){flex-shrink:0}
+@media(max-height:780px){
+  #game.single aside .orders{padding:6px}
+  #game.single aside .slip{padding:10px}
+  #game.single aside .slip>.stamp{padding-bottom:5px}
+  #game.single aside .slip #detailOrder{margin:3px 0}
+  #game.single aside .slip #repairEffect{margin:2px 0}
+  #game.single aside #battle:has(#detailOrder:not([hidden])) .stamp{display:none}
+  #game.single aside #battle #cutaway{order:2}
+}

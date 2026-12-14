@@ -53,7 +53,7 @@ export function updateWatchLine(s,$,act,follow){
     const chosen=s.battle.traffic.diverted===(lane==='alternate')
     const el=$(lane+'Lane')
     el.firstElementChild.textContent=(chosen?'◆ ':'')+info.title
-    el.lastElementChild.textContent=info.text
+    el.lastElementChild.textContent=info.text==='Open'?(chosen&&!s.battle.secured?'Route open · Hold locked':'Route open'):info.text
     el.classList.toggle('closed',!!info.closed)
     el.classList.toggle('inbound',!!info.inbound)
   }
