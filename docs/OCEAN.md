@@ -1,0 +1,35 @@
+# Ocean cost experiment
+
+The full renderer retains the original CSS pixel resolution, antialiasing, five waves, four noise octaves, atmospheric rays and model geometry. The explicit third argument to `render(state, time, eco = false)` switches to half resolution (480 px width cap), and reduces the 300×300 surface grid to 100×100. Eco affects only the external view.
+
+The original renderer drew both the sky and a densely tessellated sea overhead. Now opaque objects draw first. When the camera is over 10 m underwater and the boat is deeper than 12 m, the dome shader estimates the visible water surface along the view ray with one wave correction. It skips fogged rays beyond 600 m. Surface ships are hidden in this mode to prevent above-water geometry showing through. Near the waterline the displaced mesh remains essential for silhouettes. A seeded 512² field replaces per-fragment hashing. The pattern changes and can repeat at long distances. The underwater approximation can briefly shift ripples when crossing the threshold. Surface aliasing and waterline transitions still need work.
+
+## Synchronized render samples, milliseconds
+
+Debian 13, Xeon Platinum 8370C host, four CPU quota, Chromium 156.0.8078.79 headless with SwiftShader. 960×540 viewport, default camera, own vessel only, speed 18 and storm 0.35. Baseline from 0db3ebb. One warm-up per depth then five sequential calls timed via performance.now including a one-pixel readback to force completion. The readback stalls the pipeline. Short runs and shared machine load make small differences inconclusive. These measurements isolate rendering and cannot verify play rate or M2 performance.
+
+| View | Baseline median | Ray change median | Ray + noise median | Eco median |
+| --- | ---: | ---: | ---: | ---: |
+| 38 m | 1010 | 257 | 130 | 95 |
+| Surface | 1282 | 973 | 1131 | 221 |
+
+The underwater saving warrants retaining the change. Full surface rendering remains very expensive on software. The surface result worsened between intermediate and final versions, within the broad observed variation. Review of stills at t=3 showed the same framing, visible underwater shafts, hull silhouette and wake, with changed wave highlights and clouds.
+
+Reproduce in an isolated Vite page with a full-viewport canvas and the same browser. Refresh between modes. Use a fixed canvas with CSS width and height to prevent resizing feedback.
+
+```js
+import { createOcean } from './ocean.js'
+const canvas = document.querySelector('canvas')
+const draw = createOcean(canvas)
+const gl = canvas.getContext('webgl2')
+const eco = false
+for (const depth of [38, 0]) {
+  const samples = Array.from({length:6}, (_,i) => {
+    const t = performance.now()
+    draw({depth, speed:18, storm:.35}, 2.5 + i/10, eco)
+    gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4))
+    return performance.now() - t
+  })
+  console.log(depth, samples.slice(1))
+}
+```

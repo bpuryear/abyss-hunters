@@ -62,14 +62,10 @@ function vessel(ship = false) {
 const common = `
 uniform float t, storm, speed, water, sink;
 varying vec3 p;
-float hash(vec2 v){
- vec3 v3=fract(v.xyx*.1031);
- v3+=dot(v3,v3.yzx+33.33);
- return fract((v3.x+v3.y)*v3.z);
-}
+uniform sampler2D noiseField;
 float n(vec2 v){
  vec2 a=floor(v), f=fract(v); f=f*f*(3.-2.*f);
- return mix(mix(hash(a),hash(a+vec2(1,0)),f.x),mix(hash(a+vec2(0,1)),hash(a+1.),f.x),f.y);
+ return texture2D(noiseField,(a+f+.5)/512.).r;
 }
 float fb(vec2 v){return .54*n(v)+.27*n(v*2.1)+.13*n(v*4.4)+.06*n(v*9.1);}
 vec3 deep(vec3 d){
@@ -96,10 +92,21 @@ vec3 sea(vec2 v){
  return (1.+storm*2.)*(wave(v,vec2(.17,.07),.65,1.26)+wave(v,vec2(-.07,.28),.35,1.64)
  +wave(v,vec2(.55,.21),.17,2.42)+wave(v,vec2(-.54,.62),.11,2.88)+wave(v,vec2(.67,-1.3),.06,3.7));
 }`
+// Away from the waterline, a ray/water intersection avoids drawing a displaced
+// grid edge-on. Refine once against actual wave height. Retain displaced geometry
+// for surface silhouettes and close crossings.
 const surface = common+swell+`
 void main(){
  vec3 d=normalize(p-cameraPosition);
- vec2 uv=p.xz;
+ vec3 pos=p;
+ #ifdef DEEP_VIEW
+   vec3 haze=deep(d);
+   float dy=water-cameraPosition.y;
+   if(d.y<=dy/600.){gl_FragColor=vec4(haze,1.);return;}
+   vec3 plane=cameraPosition+d*(dy/d.y);
+   pos=cameraPosition+d*((dy+sea(plane.xz).x)/d.y);
+ #endif
+ vec2 uv=pos.xz;
  vec3 h=sea(uv);
  float detail=fb(uv*1.8+t*.48);
  vec2 slope=h.yz+vec2(detail-.5,fb(uv*2.5-t*.47)-.5)*.68;
@@ -109,13 +116,15 @@ void main(){
  vec3 c;
  if(cameraPosition.y<water){
    c=deep(d)*(.72+.65*detail)+vec3(.12,.28,.3)*sink*pow(max(0.,dot(r,normalize(vec3(-.4,-.65,-.65)))),6.);
-   c=mix(deep(d),c,exp(-distance(p,cameraPosition)*.009));
+   c=mix(deep(d),c,exp(-distance(pos,cameraPosition)*.009));
  }else{
    c=mix(vec3(.017,.094,.126)+vec3(.02,.045,.054)*h.x,sky(r),.15+.72*f);
    float wake=abs(abs(uv.x)-(5.+max(0.,uv.y+32.)*.089));
    float foam=(1.-smoothstep(0.,6.,wake))*smoothstep(-55.,-40.,uv.y)*(1.-smoothstep(40.,210.,uv.y))*min(speed*.13,1.)*(1.-smoothstep(4.,13.,water));
    c=mix(c,vec3(.86,.92,.92),smoothstep(.74,1.3,detail+foam*.8+max(0.,h.x-.45)*.32));
-   c=mix(c,sky(vec3(d.x,0.,d.z)),smoothstep(95.,530.,length(uv)));
+   float sun=max(0.,dot(d.xz,normalize(vec3(-.55,.16,-.9)).xz));
+   vec3 horizon=vec3(.98,.78,.65)*(1.-.47*storm)+vec3(1.,.58,.25)*.5*pow(sun,24.)*(1.-storm);
+   c=mix(c,horizon,smoothstep(95.,530.,length(uv)));
  }
  gl_FragColor=vec4(c,1.);
 }`
@@ -123,23 +132,42 @@ export function createOcean(canvas){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false})
  const scene=new T.Scene(), camera=new T.PerspectiveCamera(46,1,.25,6000)
  const uniforms=Object.fromEntries(['water','speed','storm','t','sink'].map(key=>[key,{value:0}]))
+ // One reusable noise field. Bilinear sampling interpolates the four corners
+ // in hardware while octave frequencies stay independent.
+ const pixels=new Uint8Array(512*512)
+ let rng=120
+ for(let i=0;i<pixels.length;i++) pixels[i]=(rng=rng*16807%2147483647)&255
+ const noise=new T.DataTexture(pixels,512,512,T.RedFormat)
+ noise.magFilter=noise.minFilter=T.LinearFilter
+ noise.wrapS=noise.wrapT=T.RepeatWrapping
+ noise.needsUpdate=true
+ uniforms.noiseField={value:noise}
  function environment(geometry,vertexShader,fragmentShader){
    const mesh=new T.Mesh(geometry,new T.ShaderMaterial({uniforms,side:T.DoubleSide,vertexShader,fragmentShader}))
    mesh.frustumCulled=false
    scene.add(mesh)
+   return mesh
  }
- environment(new T.SphereGeometry(4500,32,24),`varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,common+`
+ const dome=new T.SphereGeometry(4500,32,24)
+ const vertex=`varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`
+ const underwater=environment(dome,vertex,'#define DEEP_VIEW 1\n'+surface)
+ underwater.renderOrder=2
+ const sky=environment(dome,vertex,common+`
  void main(){
   vec3 d=normalize(p-cameraPosition);
   gl_FragColor=vec4(cameraPosition.y<water?deep(d):sky(d),1.);
  }`)
- environment(new T.PlaneGeometry(2,2,300,300),common+swell+`
+ sky.renderOrder=2
+ const full=new T.PlaneGeometry(2,2,300,300)
+ const sparse=new T.PlaneGeometry(2,2,100,100)
+ const waterMesh=environment(full,common+swell+`
  void main(){
  vec2 v=position.xy;
  vec2 x=v*(102.+1900.*pow(abs(v),vec2(7.)));
  p=vec3(x.x,water+sea(x).x,x.y);
  gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
  }`,surface)
+ waterMesh.renderOrder=1
  const boat=vessel(), sun=new T.DirectionalLight(), ambient=new T.HemisphereLight(0xbcfaff,0x123248,2)
  sun.position.set(-8,10,-5)
  scene.add(boat,sun,ambient)
@@ -166,11 +194,13 @@ export function createOcean(canvas){
    r=T.MathUtils.clamp(r*Math.exp(ev.deltaY*.001),64,224)
  },{passive:false})
  const contacts={ship:[],sub:[]}
- return function render(s,t){
+ return function render(s,t,eco=false){
    const w=canvas.clientWidth,h=canvas.clientHeight
    if(!w||!h)return
-   if(canvas.width!==w||canvas.height!==h){
-     renderer.setSize(w,h,false)
+   const scale=eco?Math.min(.5,480/w):1
+   const width=Math.ceil(w*scale),height=Math.ceil(h*scale)
+   if(canvas.width!==width||canvas.height!==height){
+     renderer.setSize(width,height,false)
      camera.aspect=w/h
      camera.updateProjectionMatrix()
    }
@@ -187,6 +217,9 @@ export function createOcean(canvas){
    uniforms.storm.value=s.storm??0
    uniforms.speed.value=s.speed
    uniforms.t.value=t
+   underwater.visible=below>10 && s.depth>12
+   sky.visible=waterMesh.visible=!underwater.visible
+   waterMesh.geometry=eco?sparse:full
    snow.visible=submerged
    snow.position.z=(t*s.speed*.24)%80-40
    snow.rotation.y=.006*t
@@ -202,6 +235,7 @@ export function createOcean(canvas){
    for(const c of s.contacts??[]){
      if(!(c.confidence>=.85)||Math.hypot(c.x-s.x,c.y-s.y)>2400)continue
      const kind=c.kind==="ship"?"ship":"sub"
+     if(underwater.visible && kind==="ship") continue
      const i=count[kind]++
      let m=contacts[kind][i]
      if(!m){
