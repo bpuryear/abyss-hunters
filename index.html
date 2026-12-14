@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project Abyss — Glass Tide</title></head>
+<link rel="icon" href="data:,"><title>Project Abyss — Glass Tide</title></head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <filter id="wear"><feTurbulence type="fractalNoise" baseFrequency=".45" numOctaves="3" result="noise"/><feColorMatrix in="noise" type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="5" intercept="-1"/><feFuncG type="linear" slope="5" intercept="-1"/><feFuncB type="linear" slope="5" intercept="-1"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in"/><feBlend in2="SourceGraphic" mode="multiply"/></filter>
@@ -24,7 +24,7 @@
 <div id="stage"><canvas id="sea" hidden></canvas><canvas id="map"></canvas>
 <div id="zoom"><button data-act="in" title="Zoom in">+</button><button data-act="out" title="Zoom out">−</button><button data-act="center" title="Follow Sable"><i data-lucide="locate-fixed"></i></button></div>
 <div id="hint"></div><output id="stats" hidden></output></div>
-<aside><article><label>GLASS TIDE <span id="phase"></span></label><p id="objective"></p><div id="range"></div><progress max="1" id="progress"></progress><button data-act="course">Set course to objective</button></article>
+<aside><article><label>GLASS TIDE <span id="phase"></span></label><p id="objective"></p><label id="eta"></label><div id="range"></div><progress max="1" id="progress"></progress><button data-act="course">Set course to objective</button></article>
 <article><label>Contact plot</label><div id="tracks"></div></article>
 <article><label>Watch log</label><div id="history"></div></article></aside>
 <div id="helm"></div>

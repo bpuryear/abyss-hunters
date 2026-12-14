@@ -60,12 +60,18 @@ function refresh(){
   }
   act('rate').textContent=rate+'×'
   $('phase').textContent=s.phase
-  $('objective').textContent=s.objective
+  const remaining=distance()-s.goal.radius
+  const arrival=s.speed>0?clock(Math.ceil(Math.max(0,remaining)/(s.speed*.514444))):'—'
+  let instruction=s.objective
+  if(s.phase==='survey'&&remaining>0)instruction='Reach the orange circle, then stay inside for 35 s.'
+  if(s.phase==='recover'&&distance()>1100)instruction='Set course for the recorder. Maintain transit speed until 1.1 km out.'
+  $('objective').textContent=instruction
+  $('eta').textContent=remaining>0?'Direct transit · '+arrival:'Inside objective area'
   $('range').textContent=(distance()/1000).toFixed(2)+' km · '+(s.phase==='escape'?'Data aboard':'Rival claim '+Math.floor(s.pressure)+'%')
   $('progress').value=s.progress;$('progress').hidden=s.phase==='escape'
   $('tracks').innerHTML=s.contacts.map(v=>v.id+' '+v.name+' · '+Math.round(v.confidence*100)+'%').join('<br>')||'No current tracks'
   $('history').innerHTML=s.log.slice(0,8).map(t=>'<div>'+t+'</div>').join('')
-  $('hint').textContent=(paused?'PAUSED  /  ':'')+(s.damage|| (external?'Drag to orbit · Scroll to zoom':'Click to steer · Drag to pan · Scroll to zoom'))
+  $('hint').textContent=(paused?'PAUSED · Space to resume  /  ':'')+(s.damage||(external?'Drag to orbit · Scroll to zoom':paused?'Orders available':'Click to steer · Drag to pan · T for time speed'))
   $('hint').style.color=s.damage||paused?'#ff9864':''
   for(const [k,,unit] of fields){
     const target=Math.round(s['target'+k[0].toUpperCase()+k.slice(1)])%(k==='heading'?360:1000)
@@ -121,7 +127,7 @@ document.onclick=e=>{
   const a=e.target.closest('button')?.dataset.act
   if(!a)return
   sound??=createSound();sound.cue('click')
-  if(actions[a])actions[a]();else{map.adjust(a);refresh()}
+  if(Object.hasOwn(actions,a))actions[a]();else{map.adjust(a);refresh()}
 }
 panel.oncancel=e=>{if(s?.result)e.preventDefault()}
 document.onkeydown=e=>{
@@ -153,7 +159,7 @@ function frame(now){
         refresh()
       }
     }
-    if(external)render(s,now/1000)
+    if(external&&!panel.open)render(s,now/1000)
     if(prefs.stats){
       frames.push(dt);if(frames.length>600)frames.shift()
       if(now-updated>500){

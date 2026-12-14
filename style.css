@@ -77,3 +77,16 @@ aside{display:flex;max-height:12rem}article{min-width:45%;padding:.7rem}
 header{padding:.5em;background:#071920bb}
 nav{width:100%}
 }
+#eta{display:block;margin-bottom:.35rem}
+@media(max-width:850px){
+aside{scroll-snap-type:x mandatory;max-height:14rem}
+article{min-width:100%;scroll-snap-align:start;padding:.65rem 1rem}
+article p{margin:.4rem 0}
+#helm>div>div{min-height:2.65rem}
+#helm small{display:block}
+#helm>div{min-width:0}
+#hint{font-size:.68rem;left:.45rem;bottom:.45rem}
+#top{justify-content:space-between}
+#top button{min-width:1.85rem;font-size:.84rem}
+#clock{max-width:4.2rem;margin:0;text-align:center}
+}

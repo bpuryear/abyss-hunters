@@ -159,7 +159,7 @@ function mission(s) {
     s.phase='recover'
     s.goal={...s.world.cache}
     s.objective='Recover inside the circle at 30–60 m and ≤6 kn for 90 s.'
-    report(s,'Recorder located. Slow down on approach.')
+    report(s,'Recorder located. Slow to 6 kn at 1.1 km.')
   } else {
     if (s.depth<30 || s.depth>60 || s.speed>6) return
     s.progress+=1/90

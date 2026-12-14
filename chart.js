@@ -63,7 +63,11 @@ export function chart(canvas, steer){
       c.save();c.clip()
       for(let j=-2*r;j<2*r;j+=8)line(x+j-r,y+r,x+j+r,y-r,'#eaaa6433')
       c.restore()
-      c.textAlign='center';label(a.name,x,y-3,'#ffd2a1');label('≤ '+(a.limit??60)+' m',x,y+13,'#ffd2a1')
+      const busy=[s,...s.contacts].some(v=>Math.abs(X(v.x)-x)<60&&Math.abs(Y(v.y)-y)<34)
+      const ly=busy?y-r-17:y
+      c.textAlign='center'
+      if(km>=36)label(a.name,x,ly-3,'#ffd2a1')
+      label('≤ '+(a.limit??60)+' m',x,ly+(km>=36?13:4),'#ffd2a1')
     }
     const x=X(s.x),y=Y(s.y),g=s.goal,gx=X(g.x),gy=Y(g.y),orange='#ff8353'
     circle(gx,gy,g.radius*scale,orange,'#ff642522')

@@ -6,7 +6,7 @@ try{
 const p=await browser.newPage({viewport:{width:1440,height:900}})
 p.on('pageerror',e=>{console.error(e);process.exitCode=1})
 p.on('console',e=>{if(e.type()==='error')console.error(e.text())})
-p.setDefaultTimeout(35000)
+p.setDefaultTimeout(65000)
 await p.goto(process.env.URL||'http://localhost:3000',{waitUntil:'networkidle'})
 const click=a=>p.locator('[data-act='+a+']').first().click()
 const shot=async id=>{await p.waitForTimeout(400);await p.screenshot({path:'results/'+id+'.png'})}
