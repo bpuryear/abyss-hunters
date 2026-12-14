@@ -1,3 +1,4 @@
+import {regions} from './regions.js'
 import {openBay,condition,tickIntegrity} from './integrity.js'
 import {deploy,contest,fire} from './battle.js'
 // Glass Tide. Each tick is one second. Only the chart's contacts are public tracks.
@@ -285,7 +286,8 @@ export function step(s) {
   s.rescue ??= null
   if (s.phase==='escape' && !s.rescue) offerRescue(s)
   s.time++
-  s.storm=s.operation ? .8+.16*Math.sin(s.time/155) : .35+.6*Math.sin(s.time/570)**2
+  const weather=regions[s.battle?.c.region]?.weather
+  s.storm=weather!==undefined?weather+.23*Math.sin(s.time/175)**2:s.operation ? .8+.16*Math.sin(s.time/155) : .35+.6*Math.sin(s.time/570)**2
   if (!s.operation && s.time===450) report(s,'Heavy seas building. Stay at least 15 m below.')
   const working=!!s.repairing
   helm(s)

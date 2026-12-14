@@ -1,10 +1,14 @@
+import {lighthouse} from './beacon.js'
+import {quay} from './quay.js'
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 
 // Model coordinates are metres about the waterline. Group static geometry by
 // paint so that hundreds of small fittings don't become individual draws.
-export function outpost(){
+export function outpost(year=1987){
   const root=new T.Group(),batches=new Map()
+  const dock=quay(year)
+  root.add(dock)
   const chalk=0xe8dec5,red=0xa63322,slate=0x344049,iron=0x222825,
     timber=0x805943,gold=0xffcf76,lamp=0xffefb9,brick=0xc05a39
   let seed=731
@@ -33,26 +37,9 @@ export function outpost(){
     part(i%3?0x787445:0x555638,new T.IcosahedronGeometry(1).scale(1+rand()*2,.7,2),
       r*Math.cos(a),7.42,r*Math.sin(a),0,a)
   }
-  // Keeper's tower and wraparound lantern gallery.
-  const lx=-17,lz=9
-  for(const [base,height,bottom,top,color] of [
-    [7,2,4.2,3.8,slate],[9,6,3.4,2.9,chalk],[15,4,2.9,2.56,red],
-    [19,5,2.56,2.15,chalk],[24,.8,2.15,3.1,iron],[24.8,.28,3.16,3.16,chalk],
-    [25,1.2,1.9,1.9,red],[26.2,2.5,1.73,1.73,lamp],[28.7,.4,2,2,iron],
-    [29,1.36,2,.28,red],[30.3,1.3,.1,.08,iron]
-  ])shaft(color,top,bottom,height,lx,base+height/2,lz)
-  for(let i=0;i<16;i++){
-    const a=i*Math.PI/8
-    shaft(iron,.052,.052,1.25,lx+3*Math.sin(a),25.63,lz+3*Math.cos(a))
-    if(i%2===0)shaft(iron,.1,.1,2.6,lx+1.76*Math.sin(a),27.46,lz+1.76*Math.cos(a))
-  }
-  for(const y of [25.65,26.25])
-    part(iron,new T.TorusGeometry(3,.065,5,24),lx,y,lz,Math.PI/2)
-  for(let i=0;i<4;i++){
-    const a=i*1.57,r=3.16-i*.29
-    box(iron,.72,1.48,.3,lx+r*Math.sin(a),11.6+i*3.3,lz+r*Math.cos(a),0,a)
-  }
-
+  const beacon=lighthouse()
+  beacon.position.set(-17,0,9)
+  root.add(beacon)
   function cottage(x,z,w,d,c){
     box(slate,w+.5,1.2,d+.5,x,8,z)
     box(c,w,5,d,x,10.9,z)
@@ -114,6 +101,8 @@ export function outpost(){
     map,color:i%3?0x242324:0x414040,transparent:true,depthWrite:false,rotation:i*2.4
   })))
   root.userData.update=(t,disabled)=>{
+    beacon.userData.update(t,disabled)
+    dock.userData.update(t,disabled)
     smoke.visible=!!disabled
     for(const [material,color] of paints){
       material.color.setHex(color).multiplyScalar(disabled?.16:1)

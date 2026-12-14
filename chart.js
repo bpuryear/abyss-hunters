@@ -1,3 +1,5 @@
+import {coasts} from './coasts.js'
+import {centers} from './centers.js'
 import {forecast,rendezvous,stationFor,tugClearance} from './sim.js'
 import {band} from './sector.js'
 import {terrain} from './terrain.js'
@@ -98,6 +100,22 @@ export function chart(canvas, steer, select){
     scale=zoom*Math.min((w-(mini?14:36))/12400,(h-(mini?20:82))/10200)
     if(scale<=0)return
     relief(c,s.hazards,focus,w,h,scale,ratio)
+    const region=s.battle?.c.region
+    if(region!==undefined){
+      const [east,north]=centers[region][s.battle.index]
+      c.save()
+      c.fillStyle='#655f46'
+      c.strokeStyle='#c8ba82'
+      c.lineWidth=1.2
+      for(const ring of coasts[region]){
+        c.beginPath()
+        for(const [x,y] of ring)c.lineTo(X((x-east)*1000),Y((y-north)*1000))
+        c.closePath()
+        c.fill()
+        c.stroke()
+      }
+      c.restore()
+    }
     const km=scale*1000,step=km<34?2000:km>165?500:1000,unit=step*scale
     const ink='#b1beb2',grid='#93b2a332'
     const small='13px "IBM Plex Mono", monospace'

@@ -59,3 +59,6 @@ Three reviewers looked for footage. YouTube access failed, as did Steam and Micr
 
 - The [Cold Waters DotMod campaign help](https://github.com/DotModGroup/ColdWaters-DotMod/blob/56571e8838d02ca51ca94292c63eed3a77c1053f/ColdWaters_Data/StreamingAssets/dotmod/language_en/help/HelpCampaign.txt) connects orders, transit, encounter reports and time spent in port. Breakwater spends a day on a refit.
 - A community translation of [Silent Hunter III menus](https://github.com/Kernal77/Lili_Marlene/blob/cf059c3415c2e95d60c13e7f22cbcb32af89b505/SH_III/data/Menu/en_menu.txt#L149-L157) includes dated patrol records and cumulative losses. The [IV menus](https://github.com/Kernal77/Lili_Marlene/blob/cf059c3415c2e95d60c13e7f22cbcb32af89b505/SH_IV/Data/Menu/menu.txt#L948-L973) suggest persistent qualifications. Menu text alone cannot confirm behavior. Breakwater keeps a five-day journal. Crew careers remain open work.
+
+## Geography and period cast
+See [Natural Earth clipping and license](COASTS.md), [wartime estimates](WWII.md) and [1917 and 1987 estimates](LATE.md). The class capsules are provisional. The shoreline data is generalized modern land. No bathymetry, historical reclamation or measured elevations are included.

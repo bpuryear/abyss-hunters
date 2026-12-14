@@ -328,3 +328,20 @@ dialog.paper.war:has(.deployments){width:min(96vw,1080px)}
 #unitList small{text-align:right;font-size:.7rem}
 @media(max-height:740px){nav{margin-top:1.35rem}nav button{line-height:1.75}}
 .daybook{font:500 .8rem/1.65 var(--mono);border-top:1px solid #35483b66;padding:.4rem 0}.daybook summary{cursor:pointer;color:#28443b}
+dialog.paper.folioPage{width:min(94vw,1270px);padding:1rem 1.55rem}
+.folioPage h2{margin-bottom:.7rem}
+.folioPage .folioTabs,.folioPage .fleetRows{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid #495549}
+.folioPage .fleetRows{grid-template-columns:1fr 1fr}
+.folioPage .folioTabs button,.folioPage .fleetRows button,.folioPage .registerHead button{padding:.58rem .45rem;margin:0;background:none;color:#213933;border:none;box-shadow:none;border-radius:0;font:600 .88rem var(--display)}
+.folioPage button[aria-pressed=true],.folioPage .folio button:hover,.folioPage .folioTabs button:hover{background:#254038;color:#fff2cc}
+.folio{display:grid;grid-template-columns:.97fr 1.13fr;gap:1.75rem;margin-top:.8rem}
+.folio .fleetRows button,.registerHead,.plateTitle{display:flex;align-items:center;justify-content:space-between;gap:.3rem}
+.folio .fleetRows button{text-align:left;border-bottom:1px solid #62706b55;font-size:.82rem;padding:.43rem}
+.folio .fleetRows small{font:500 .69rem var(--mono)}
+.folio .registerHead button{width:auto;text-decoration:underline}
+.folio h3,.plateTitle{font:500 .87rem var(--mono);margin:.6rem 0}
+.folio p{font-size:.84rem;margin:.52rem 0}
+#plateView{background:#41483b0a}
+#plateView svg{display:block;width:100%;max-height:150px}
+#plateView.drydock{height:clamp(220px,29vh,340px);position:relative;background:#142020}
+.folioPage:has(.drydock) .fleetRows button{padding:.32rem}

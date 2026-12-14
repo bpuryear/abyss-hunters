@@ -1,4 +1,10 @@
-# Project Abyss • North Line
+# Project Abyss • Historical theatres
+
+In a desktop browser open **Historical theatres**, select a year, then choose **Open orders**. The three numbered areas correspond to three assignments. Each setting has its own saved five-day operation. Spend a day to deploy or refit. Return through the gold passage and stay there for 12 seconds after completing the objective. Optional encounters and damage affect later patrols. See [fleet register](docs/evidence/v13/era-register0.png) and [exterior](docs/evidence/v13/era-C05.png).
+
+Select any vessel in the register and choose **Inspect 3D model** to orbit, zoom and compare three cosmetic damage stages. The register includes 36 vessel entries. Four vessels and one facility participate in each period campaign. The others appear in the archive. The historical casts share fictional callsigns, orders, and a common real-time ruleset. Historical dimensions are approximate. See [coast sources](docs/COASTS.md), [WWII](docs/WWII.md) and [other eras](docs/LATE.md).
+
+Breakwater on the title screen opens a separate fictional operation. During a patrol click a unit on the chart or in the orders sheet, and choose External for a close view. Changing focus leaves an existing order committed. The ship diagram always describes Sable. The separate North Line mode offers a longer campaign.
 
 Command Sable in a fictional North Atlantic submarine conflict. The seeded, five-sector campaign runs for up to twelve turns. Decide where to fight and when to risk a refit. Hull, repair kits and torpedoes carry between battles. Combat runs in real time with fictional outcomes and persistent compartment failures. Two linked civil patrols remain available separately.
 
@@ -80,3 +86,7 @@ Run `node tools/relays.js` against the standalone build to play both outcomes of
 The North Line sheet shows the current balance, the sum of all five sectors. Each patrol row forecasts local control and the overall balance **if you win**, including the announced push. Select **Sail** to commit. Both refits restore the boat and stores and take one turn. **Covered refit** uses your single reserve to hold the threatened sector. It cannot extend turn twelve.
 
 Run `node tools/reserve.js` after building the offline game to replay both refits at the same decision. Use `node tools/strategy.js 128` for the fixed-win control and `CREW_ONLY=1 COVER=emergency node tools/balance.js 128` for simulated patrols. The other cover policies are `none` and `first`.
+
+## Desktop release checks
+
+Run `npm test`, `npm run build` and `npm run offline`. Then run `node tools/standalone.js`, `node tools/breakwater.js`, `SEA=1 node tools/breakwater.js` and `node tools/periods.js`. The last check visits all four theatre sheets, verifies reload, opens an archive model and inspects a Pacific patrol. Browser scripts expect Chromium at /usr/bin/chromium unless CHROME is set.

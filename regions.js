@@ -1,0 +1,13 @@
+import {wwii} from './fleet.js'
+import {later} from './fleet-late.js'
+
+export const regions=[
+ {year:1943,name:'North Atlantic',coast:'Reykjanes · Iceland',lat:63.65,lon:-23,weather:.56},
+ {year:1944,name:'Western Pacific',coast:'Mindanao · Philippines',lat:6,lon:125,weather:.15},
+ {year:1987,name:'Norwegian Sea',coast:'Vesterålen · Norway',lat:69,lon:16,weather:.41},
+ {year:1917,name:'Mediterranean',coast:'Eastern Sicily · Italy',lat:37,lon:15,weather:.24}
+]
+export const fleets=[...wwii,...later]
+const slots={C04:0,C05:1,C06:2,C07:4,Sable:3}
+export const vesselFor=(c,id)=>fleets[c?.region]?.[slots[id]]
+export const periodOrder=c=>c?.region===undefined||c.region===2?'Cruise strike':'Port blackout'

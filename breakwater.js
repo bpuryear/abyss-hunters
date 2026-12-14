@@ -1,3 +1,4 @@
+import {periodOrder,regions,vesselFor} from './regions.js'
 // A separate fictional campaign. Every unit in the sector is public.
 // Outcomes use authored story beats, with no physical weapon model.
 import {newFront} from './front.js'
@@ -8,11 +9,12 @@ export const roster=[
   {id:'C07',name:'Skeld',role:'Radar station',kind:'site',title:'Dark coast',task:'Disable Skeld station',effect:'The island goes dark. Later withdrawals gain a minute.'},
   {id:'C06',name:'Tern',role:'Escort',kind:'ship'}
 ]
-export function newTheatre(seed=1987){
-  return {...newFront(seed),journal:[],fleet:[0,0,0,0],report:'Three assignments. Five days. Your choice of order.'}
+export function newTheatre(seed=1987,region){
+  return {...newFront(seed),...(region===undefined?{}:{region}),journal:[],fleet:[0,0,0,0],report:'Three assignments. Five days. Your choice of order.'}
 }
 export function validFleet(c){
   return Array.isArray(c?.fleet)&&c.fleet.length===4&&c.fleet.every(n=>[0,1,2].includes(n))&&c.turn<=5&&
+    (c.region===undefined||[0,1,2,3].includes(c.region))&&
     Array.isArray(c.journal)&&c.journal.length===c.turn-(c.result?0:1)&&
     c.journal.every(e=>e&&[-1,0,1,2].includes(e.job)&&typeof e.won==='boolean'&&Number.isInteger(e.time)&&e.time>=0&&e.time<=435)&&
     (c.result==='win')===c.fleet.slice(0,3).every(n=>n===2)
@@ -23,12 +25,14 @@ export function assemble(s){
   if(!roster[i]?.task||c.fleet[i]===2||c.result)throw Error('Assignment unavailable')
   const exit=['North passage','West sound','South channel'][i]
   const offset=s.seed%220
+  const region=regions[c.region]
+  if(region)s.storm=region.weather
   const goal={name:exit,x:[540,-1200,920][i],y:[1380,630,-960][i]+offset,radius:330,hold:12}
   const positions=[[850,65,290,6,44],[-850,1150,94,8,0], [1350,1460,0,0,0],[-620,810,94,8,0]]
   s.contacts=roster.flatMap(({id,name,role,kind},j)=>{
     if(c.fleet[j]===2&&kind!=='site')return []
     const [x,y,heading,speed,depth]=positions[j]
-    return [{id,name,role,kind,x:x+offset,y,heading,speed,depth,confidence:1,loss:c.fleet[j],hit:-100}]
+    return [{id,name,role:kind==='site'&&periodOrder(c)==='Port blackout'?'Shore depot':role,kind,x:x+offset,y,heading,speed,depth,confidence:1,loss:c.fleet[j],hit:-100}]
   })
   s.deadline=[330,280,375][i]+(c.fleet[2]===2?60:0)
   s.goal=goal
@@ -81,13 +85,17 @@ export function commit(s,report){
   b.pending=s.time+(v.kind==='site'?32:18)
   if(v.kind==='site')b.strike=0
   else{b.ammo--;b.departure=s.time}
-  log(s,report,(v.kind==='site'?'Cruise strike':'Torpedo')+' committed · '+v.name+'.','departure')
+  log(s,report,(v.kind==='site'?periodOrder(b.c):'Torpedo')+' committed · '+v.name+'.','departure')
   return true
 }
 export function runTheatre(s,report,finish,random){
   const b=s.battle
   for(const v of s.contacts){
     if(v.loss===2||v.kind==='site')continue
+    if(v.loss===1&&v.hit>=0&&v.kind==='ship'&&s.time-v.hit===45*(vesselFor(b.c,v.id)?.resilience??2)){
+      v.speed=0
+      log(s,report,v.name+' stopped. Machinery flooded.')
+    }
     if(v.kind==='sub')v.heading=(v.heading+.3)%360
     const a=v.heading*Math.PI/180
     v.x+=Math.sin(a)*v.speed*.514444
@@ -98,7 +106,8 @@ export function runTheatre(s,report,finish,random){
     b.committed=null;b.pending=0
     v.hit=s.time
     v.loss=v.kind==='site'?2:v.loss+1
-    v.speed=v.loss===2?0:v.speed*.5
+    const endurance=vesselFor(b.c,v.id)?.resilience??2
+    v.speed=v.loss===2?0:v.speed*(.2+.15*endurance)
     if(v.id===b.assigned&&v.loss===2)b.secured=s.time
     log(s,report,v.name+' · '+status(v)+'.'+(b.secured===s.time?' Withdraw via '+s.goal.name+'.':''),'impact')
   }

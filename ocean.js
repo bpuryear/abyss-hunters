@@ -1,3 +1,9 @@
+import {coastRange} from './horizon.js'
+import {regions,vesselFor} from './regions.js'
+import {historical} from './historical.js'
+import {shipEffects} from './ship-effects.js'
+import {weatherHull} from './weathering.js'
+import {skyShader} from './atmosphere.js'
 import {escort} from './escort.js'
 import {outpost} from './outpost.js'
 import {leakBay,openBay} from './integrity.js'
@@ -241,15 +247,7 @@ vec3 deep(vec3 d){
  float rays=fb(vec2((d.x-.36*d.y)*15.+t*.18,d.z*2.+d.y));
  return mix(vec3(.006,.038,.073),vec3(.066,.45,.53),smoothstep(-.55,.65,d.y)*.77+glow*(.22+.85*rays))*sink;
 }
-vec3 sky(vec3 d){
- vec3 sun=normalize(vec3(-.55,.16,-.9));
- float s=max(0.,dot(d,sun));
- vec2 uv=d.xz/(abs(d.y)+.03);
- float cloud=fb(uv*.7+vec2(t*.01,0));
- vec3 c=mix(vec3(.98,.78,.65),vec3(.17,.34,.46),smoothstep(.0,.65,d.y));
- c=mix(c,vec3(.26,.35,.43),smoothstep(.31,.82,cloud+storm*.17)*smoothstep(0.,.21,d.y));
- return c*(1.-.47*storm)+vec3(1.,.58,.25)*(pow(s,24.)*.5+pow(s,2800.)*2.)*(1.-storm);
-}
+${skyShader}
 `
 const swell = `
 vec3 wave(vec2 v,vec2 k,float a,float w){
@@ -306,12 +304,19 @@ void main(){
      foam+=.81*band*(1.-smoothstep(0.,4.,abs(side-edge)));
      c*=1.-.4*band*(1.-smoothstep(beam,beam+11.,side));
    }
-   c=mix(c,vec3(.86,.92,.92),smoothstep(.74,1.3,detail+foam*.8+max(0.,h.x-.45)*.32));
+   float streak=n(uv*vec2(.49,2.4)+t*.29);
+   float lace=detail+.17*(streak-.45)+foam*.8+max(0.,h.x-.45)*.32;
+   float whitecap=smoothstep(.77,1.27,lace);
+   vec3 lightDirection=normalize(vec3(-.55,.16,-.9));
+   float sparkle=pow(max(0.,dot(r,lightDirection)),235.)*(1.-storm);
+   float scatter=max(0.,h.x)*pow(1.-max(0.,N.y),.55);
+   c+=vec3(.018,.126,.117)*scatter+vec3(1.,.73,.49)*sparkle;
+   c=mix(c,vec3(.85,.91,.91)*(.76+.24*streak),whitecap);
    float sun=max(0.,dot(d.xz,normalize(vec3(-.55,.16,-.9)).xz));
    vec3 horizon=vec3(.98,.78,.65)*(1.-.47*storm)+vec3(1.,.58,.25)*.5*pow(sun,24.)*(1.-storm);
    // A distant pixel spans many facets. Fade to their average before haze.
    c=mix(c,vec3(.16,.22,.26)+.14*horizon,farWater*.72);
-   c=mix(c,horizon,smoothstep(145.,580.,distance(cameraPosition,pos)));
+   c=mix(c,horizon,smoothstep(190.,1900.,distance(cameraPosition,pos)));
  }
  gl_FragColor=vec4(c,1.);
 }`
@@ -584,7 +589,7 @@ export function createOcean(canvas){
  gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
  }`,surface)
  waterMesh.renderOrder=1
- const boat=vessel(), sun=new T.DirectionalLight(), ambient=new T.HemisphereLight(0xbcfaff,0x123248,2)
+ const baseBoat=vessel(), sun=new T.DirectionalLight(), ambient=new T.HemisphereLight(0xbcfaff,0x123248,2)
  sun.position.set(-8,10,-5)
  const rim=new T.DirectionalLight(0x9ee8ff)
  rim.position.set(5,3,7)
@@ -615,6 +620,24 @@ export function createOcean(canvas){
      `)
    }
  }
+ }
+ let boat=baseBoat
+ const models=new Map(),fires=new Map(),stock=new Map()
+ let coast,coastKey
+ function periodModel(c,id){
+   const key=c.region+':'+id
+   if(!models.has(key)){
+     const unit=vesselFor(c,id)
+     const m=historical(unit,regions[c.region].year)
+     if(unit.kind==='sub'){
+       m.userData.level=id==='Sable'?uniforms.water:{value:0}
+       filteredLight(m,m.userData.level)
+     }
+     weatherHull(m)
+     scene.add(m)
+     models.set(key,m)
+   }
+   return models.get(key)
  }
  filteredLight(boat,uniforms.water)
  scene.add(boat,sun,ambient)
@@ -651,7 +674,7 @@ export function createOcean(canvas){
 
    const w=canvas.clientWidth,h=canvas.clientHeight
    if(!w||!h)return
-   const scale=eco?Math.min(.5,480/w):1
+   const scale=eco?Math.min(.5,480/w):Math.min(2,window.devicePixelRatio||1,3840/w)
    const width=Math.ceil(w*scale),height=Math.ceil(h*scale)
    // Keep the orbit pivot in the open water beside the orders panel.
    const offset=w>720?Math.round(sidebar/2):0
@@ -665,6 +688,11 @@ export function createOcean(canvas){
    last=wall
    az+=(a-az)*k;el+=(e-el)*k;rad+=(r-rad)*k
    const depth=s.depth+2.3,b=s.battle
+   const region=regions[b?.c.region], year=region?.year
+   boat.visible=false
+   boat=region?periodModel(b.c,'Sable'):baseBoat
+   boat.visible=true
+   boat.userData.setDamage?.(Math.min(2,b.own.drive+b.own.helm+b.own.trim))
    const publicTrack=c=>c.confidence>=.85 &&
      (Math.hypot(c.x-s.x,c.y-s.y)<=2400||(b&&(b.assigned||c.id==='C04')))
    const focus=focusId&&s.contacts?.find(c=>c.id===focusId&&publicTrack(c))
@@ -695,9 +723,11 @@ export function createOcean(canvas){
      if(!force&&cached===key)return
      cached=key
    }else cached=''
-   camera.position.setFromSphericalCoords(rad*Math.max(1,1.62*h/Math.max(1,w-2*offset)),Math.PI/2-el,az+focusAngle+.025*Math.sin(t*.24))
+   const lengthScale=(vesselFor(b?.c,focus?.id??'Sable')?.length??105)/105
+   const framing=focus?.kind==='site'?1.23:Math.max(.64,lengthScale)
+   camera.position.setFromSphericalCoords(rad*framing*Math.max(1,1.62*h/Math.max(1,w-2*offset)),Math.PI/2-el,az+focusAngle+.025*Math.sin(t*.24))
    camera.position.add(origin)
-   camera.position.y+=3+.46*Math.cos(t*.36)
+   camera.position.y+=(focus?.kind==='site'?8:3)+.46*Math.cos(t*.36)
    underwater.position.copy(origin)
    sky.position.copy(origin)
    waterMesh.position.copy(origin)
@@ -711,6 +741,26 @@ export function createOcean(canvas){
    underwater.visible=below>10 && depth-origin.y>14.3
    sky.visible=waterMesh.visible=!underwater.visible
    waterMesh.geometry=eco?sparse:full
+   if(coast)coast.visible=false
+   if(region&&!underwater.visible){
+     const key=b.c.region+':'+b.index
+     if(coastKey!==key){
+       if(coast){
+         scene.remove(coast)
+         coast.traverse(m=>{m.geometry?.dispose();m.material?.dispose()})
+       }
+       coast=coastRange(b.c.region,b.index)
+       scene.add(coast)
+       coastKey=key
+     }
+     coast.visible=true
+     coast.rotation.y=s.heading*Math.PI/180
+     // Scale the horizon about the current subject. Scaling around Sable
+     // alone would put distant camera subjects inside the terrain.
+     coast.position.set(-s.x*.052,depth,s.y*.052).applyAxisAngle(up,coast.rotation.y)
+     coast.position.x+=.948*origin.x
+     coast.position.z+=.948*origin.z
+   }
    snow.visible=submerged
    snow.position.copy(origin)
    snow.position.z+=(t*s.speed*.24)%80-40
@@ -724,16 +774,23 @@ export function createOcean(canvas){
    boat.rotation.z=.045*Math.sin(t*.88)*Math.exp(-s.depth*.1)
    boat.position.y=.55*Math.sin(t*1.26)*Math.exp(-s.depth*.1)
    contacts.forEach(m=>m.visible=false)
+   for(const update of fires.values())update(null,null,t,height,depth,s.time)
    uniforms.hullCount.value=0
    for(const c of s.contacts??[]){
      if(!publicTrack(c))continue
      const kind=c.kind
      if(underwater.visible&&kind!=='sub'&&descent(c)<8)continue
      let m=contacts.get(c.id)
-     if(!m){
+     if(!m||m.userData.year!==year){
        const silhouette=c.id==='C02'?'ferry':c.id==='C03'?'tug':'cargo'
-       m=c.id==='C07'?outpost():c.id==='C06'?escort():vessel(kind==='ship'?silhouette:c.id==='C04'?'gannet':false)
-       if(kind==='sub'){
+       const key=(year??0)+':'+c.id
+       if(!stock.has(key)){
+         const model=c.id==='C07'?outpost(year):region?periodModel(b.c,c.id):c.id==='C06'?escort():vessel(kind==='ship'?silhouette:c.id==='C04'?'gannet':false)
+         stock.set(key,model)
+       }
+       m=stock.get(key)
+       m.userData.year=year
+       if(kind==='sub'&&!region&&!m.userData.level){
          m.userData.level={value:0}
          filteredLight(m,m.userData.level)
        }
@@ -741,6 +798,7 @@ export function createOcean(canvas){
        scene.add(m)
      }
      m.visible=true
+     m.userData.setDamage?.(c.loss??0)
      if(m.userData.level)m.userData.level.value=c.depth||0
      locate(m.position,c)
      if(kind==='site'){
@@ -757,7 +815,7 @@ export function createOcean(canvas){
      if(kind==='ship'){
        const index=uniforms.hullCount.value
        if(index<3&&m.position.distanceTo(origin)<800&&descent(c)<5){
-         const length=c.id==='C03'?37:c.id==='C02'?126:110
+         const length=vesselFor(b?.c,c.id)?.length??(c.id==='C03'?37:c.id==='C02'?126:110)
          uniforms.hulls.value[index].set(m.position.x,m.position.z,m.rotation.y,length/2)
          uniforms.hullCount.value++
        }
@@ -768,7 +826,11 @@ export function createOcean(canvas){
        m.position.y+=.68*motion*Math.sin(phase*1.5)
      }
      if(c.loss){
-       m.rotation.z+=c.loss===2?.3+descent(c)*.01:.13
+       if(kind==='ship'){
+         if(!fires.has(c.id))fires.set(c.id,shipEffects(scene))
+         fires.get(c.id)(m,{...c,length:vesselFor(b?.c,c.id)?.length},t,height,depth,s.time)
+       }
+       m.rotation.z+=c.loss===2 ? .3+descent(c)*.01 : .13
        m.rotation.x-=Math.min(.55,descent(c)*.025)
      }
    }
@@ -785,7 +847,7 @@ export function createOcean(canvas){
    }
    camera.position.y+=shake*Math.sin(t*79)
    camera.lookAt(origin.x-6*Math.sin(focusAngle)+shake*Math.cos(t*53),
-     origin.y+3+shake*Math.sin(t*61),origin.z-6*Math.cos(focusAngle))
+     origin.y+(focus?.kind==='site'?9:3)+shake*Math.sin(t*61),origin.z-6*Math.cos(focusAngle))
    renderer.render(scene,camera)
  }
  render.preset=pose=>{

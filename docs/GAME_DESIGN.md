@@ -56,3 +56,6 @@ With two or more damaged bays, choose a priority before dispatching the crew. Cr
 
 ## Breakwater
 Five days for three assignments. The captain sets their order. Secondary damage, the optional escort and a shared repair budget link encounters. A refit gives surviving units time to recover while the supply ship remains. Each assignment requires withdrawal through a designated passage. All units are public. Outcomes are fictional timed events. The campaign remembers each day and ends when remaining assignments exceed remaining days.
+
+## Historical theatres
+Select a year in the desktop atlas. Each of three sea areas leads to a corresponding assignment. The four vessel callsigns and island name stay constant across settings. Each region changes the models, weather and shore scenery. Earlier settings use a scripted port blackout. Damaged surface ships slow down and later lose propulsion on an abstract incident clock. These events use invented game values. Only Sable has the full compartment and crew board. The archive provides a separate 3D inspection view, with reversible cosmetic damage that has no effect on a saved patrol.

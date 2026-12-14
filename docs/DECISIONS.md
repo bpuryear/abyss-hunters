@@ -8,3 +8,6 @@ First priority is an executable patrol with reproducible input and instant acces
 * Three.js (MIT) with browser WebGL2, Web Audio and plain ES modules wins for this slice. Node can exercise exactly the same fixed-step logic, Chromium can capture frames, and Vite builds static assets. Modern Apple Silicon browsers are intended targets. No editor dependency. Use procedural vessels, local camera coordinates, typed buffer geometry and browser profiling. Tradeoffs include browser memory limits, variable driver support and limited GPU timing. Reassess after measuring on M2.
 
 No remote deployment or branch merge authorized. Use local topic commits and validate before establishing local main.
+
+## 0.13 · Desktop periods
+The fourth setting is the Mediterranean in 1917 to cover a separate period from the requested WWII and Cold War theatres. The 1962 candidate would have added another Cold War backdrop. Each theatre keeps a separate five-day board to preserve progress across switches. The first release shares the assignment rules so that geography, lighting, fleet composition and saves can be compared directly. Its main design risk is repetition across the four casts. The archive separates inspectable models from the smaller active cast. Future comparisons should use matched clock, subject, view and render scale.

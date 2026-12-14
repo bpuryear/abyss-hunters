@@ -1,0 +1,67 @@
+import {chromium} from 'playwright-core'
+import {resolve} from 'node:path'
+import {mkdir} from 'node:fs/promises'
+import assert from 'node:assert/strict'
+await mkdir('results',{recursive:true})
+const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader']})
+try{
+ const p=await browser.newPage({viewport:{width:1440,height:900}})
+ const errors=[]
+ p.setDefaultTimeout(60000)
+ const error=e=>{console.error(String(e).slice(0,1200));errors.push(e)}
+ p.on('pageerror',error)
+ p.on('console',m=>{if(m.type()==='error')error(m.text())})
+ await p.route('**/*',r=>r.request().url()==='http://localhost/play'?r.fulfill({path:resolve('dist/Abyss.html'),contentType:'text/html'}):r.abort())
+ await p.goto('http://localhost/play')
+ const click=a=>{console.log('click',a);return p.locator('[data-act='+a+']:visible').last().click()}
+ const shot=name=>p.screenshot({path:'results/era-'+name+'.png'})
+ await shot('home')
+ await click('periods')
+ for(const i of [0,2,3,1]){
+   await p.click('[data-region="'+i+'"]')
+   await p.click('[data-slot="'+(i===1?5:3)+'"]')
+   await shot('register'+i)
+   assert.equal(await p.locator('[data-slot]').count(),10)
+   assert(await p.locator('#panel').evaluate(el=>el.scrollWidth<=el.clientWidth+1))
+   if(i===1){
+     await click('inspectHull')
+     await p.waitForSelector('.study-mark:text("m ×")')
+     await p.click('.study-tools button:text("Severe")')
+     await p.waitForTimeout(650)
+     await shot('study')
+     await click('inspectHull')
+   }
+   if(i===3){
+     await p.reload()
+     await click('periods')
+     await p.click('[data-region="0"]')
+     assert.match(await p.innerText('[data-act=enterPeriod]'),/Day 2/)
+     await p.click('[data-region="3"]')
+   }
+   await click('enterPeriod')
+   console.log(await p.innerText('.dispatch-line'))
+   if(i!==1){
+     await click('refitTheatre')
+     await click('periods')
+   }
+ }
+ await p.click('[data-job="1"]')
+ await click('pause')
+ await shot('chart')
+ await click('fire')
+ await p.click('[data-rate="16"]')
+ await click('pause')
+ await p.waitForSelector('[data-unit=C05] small:text("Damaged")')
+ await click('pause')
+ await click('external')
+ await p.waitForSelector('#sea:visible')
+ await click('inset')
+ for(const id of ['C05','C06','C07','C04']){
+   await p.click('[data-unit='+id+']')
+   await p.waitForTimeout(800)
+   await shot(id)
+   console.log(id,await p.innerText('#watch'))
+ }
+ assert.deepEqual(errors,[])
+ console.log('Historical register and Pacific patrol passed.')
+}finally{await browser.close()}

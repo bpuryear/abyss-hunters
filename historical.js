@@ -1,0 +1,231 @@
+import * as T from 'three'
+
+// Original period impressions. Metres, -Z forward, +Y up. Bake a single
+// coloured mesh per hull so the number of fittings doesn't cost draw calls.
+export function historical(unit,year){
+  const {length:L,beam:B,shape}=unit,old=year<1950,steam=year<1920
+  const seed=[...unit.name].reduce((v,c)=>(v*31+c.charCodeAt(0))>>>0,0)
+  const p=[],c=[],tint=new T.Color()
+  function tri(col,a,b,d){
+    p.push(...a,...b,...d)
+    tint.setHex(col)
+    for(let i=0;i<3;i++)c.push(tint.r,tint.g,tint.b)
+  }
+  function quad(col,a,b,d,e){tri(col,a,b,d);tri(col,a,d,e)}
+  function skin(col,a,b){
+    for(let i=0;i<a.length;i++){
+      const j=(i+1)%a.length
+      quad(col,a[i],b[i],b[j],a[j])
+    }
+  }
+  function cap(col,a){
+    for(let i=1;i<a.length-1;i++)tri(col,a[0],a[i+1],a[i])
+  }
+  function block(col,x,y,z,w,h,l,cut=0,rake=0){
+    function ring(i){
+      const a=w/2,b=l/2,k=Math.min(a*.99,b*.99,cut)
+      return (k?[[a-k,-b],[a,-b+k],[a,b-k],[a-k,b],[-a+k,b],[-a,b-k],[-a,-b+k],[-a+k,-b]]:
+        [[a,-b],[a,b],[-a,b],[-a,-b]]).map(([u,v])=>[x+u,y+h*i,z+v+rake*i])
+    }
+    const lo=ring(0),hi=ring(1)
+    skin(col,lo,hi)
+    cap(col,hi);cap(col,lo.reverse())
+  }
+  const up=new T.Vector3(0,1,0)
+  function pole(col,a,b,r=.055){
+    const q=new T.Quaternion().setFromUnitVectors(up,new T.Vector3(...b).sub(new T.Vector3(...a)).normalize())
+    const ring=v=>Array.from({length:6},(_,i)=>{
+      const t=i*Math.PI/3
+      return new T.Vector3(r*Math.cos(t),0,r*Math.sin(t)).applyQuaternion(q).add(new T.Vector3(...v)).toArray()
+    })
+    const A=ring(a),D=ring(b)
+    skin(col,A,D);cap(col,D);cap(col,A.reverse())
+  }
+  const ink=0x192932,iron=0x37484b,cream=0xe6dcc1,ochre=0xc17a31,oxide=0x873427
+  const grey=[0x667778,0x65727b,0x748687,0x7d8281][seed%4]
+  const light=old?0xa9b2a9:0xb4c2c4
+  const liner=shape==='liner',carrier=shape==='carrier',cargo=shape==='cargo',tanker=shape==='tanker'
+  const trade=liner||cargo||tanker
+  const paint=trade?(liner?ink:seed%2?0x3b4845:0x394653):grey
+  const wall=trade?cream:light,deck=old?0x746959:0x47565b
+  function mast(x,y,z,h){
+    const point=[x,y+h,z+.6]
+    pole(grey,[x,y,z],point,.2)
+    pole(iron,[x-2,y+h-.9,z+.55],[x+2,y+h-.9,z+.55],.095)
+    for(const s of [-1,1])pole(iron,[x+2*s,y,z],point,.035)
+    block(cream,x,y+h,z+.6,.25,.42,.25)
+  }
+  if(shape==='sub'){
+    const skinColor=old?0x465456:0x242e33
+    const stations=old?[[-.5,.01],[-.486,.43],[-.45,.69],[-.36,.91],[-.21,1],[.23,1],[.39,.67],[.47,.35],[.5,.08]]:
+      [[-.5,.01],[-.493,.51],[-.475,.8],[-.45,.94],[-.4,1],[.24,1],[.34,.91],[.41,.69],[.47,.36],[.5,.11]]
+    let prev
+    for(const [z,r] of stations){
+      const ring=Array.from({length:32},(_,i)=>{
+        const t=i*Math.PI/16
+        return [B*r*.5*Math.cos(t),B*r*.5*Math.sin(t),L*z]
+      })
+      if(prev)for(let i=0;i<32;i++){
+        const j=(i+1)%32
+        quad(i>=16?0x20292c:i===1&&old?grey:skinColor,prev[i],prev[j],ring[j],ring[i])
+      }
+      prev=ring
+    }
+    const tower=steam?.02:old?-.02:-.14+(seed%5)*.012
+    const y=B*.5,h=B*(steam?.35:old?.51:.57)
+    if(old){
+      block(grey,0,.23*B,0,.54*B,.29*B,.8*L,B*.26)
+      for(let i=-16;i<=16;i++)for(const s of [-1,1])
+        block(ink,s*.27*B,.435*B,L*i*.022,.04,.18,L*.012)
+    }
+    block(skinColor,0,y*.87,L*tower,.28*B,h+.13*y,.135*L,.135*B,old?0:.5)
+    block(old?grey:iron,0,y+h,L*tower+(old?0:.5),.29*B,.19,.135*L,.135*B)
+    if(old&&!steam)block(iron,0,y+h+.18,L*tower,.37*B,.72,.095*L,.18*B)
+    for(let i=0;i<(steam?1:3);i++)pole(i===1?iron:grey,[0,y+h,L*tower+i*.54],[0,y+h+2.1+i*.45,L*tower+i*.54],.095)
+    block(skinColor,0,-.57*B,.408*L,.09*B,1.15*B,.068*L,.04*B,1)
+    block(skinColor,0,0,.415*L,1.35*B,.18,.045*L,.8)
+  }else{
+    const y=Math.max(3.2,B*(carrier?.36:trade?.33:.28)),beam=carrier?B*.73:B
+    const stations=[[-.5,.005,1],[-.46,.48,.65],[-.4,.77,.28],[-.31,.94,.04],[-.22,1,0],[.21,1,0],[.37,.93,0],[.465,.76,.06],[.5,.48,.1]]
+    const outline=[...stations,...stations.slice().reverse().map(([z,r,h])=>[z,-r,h])]
+    const layer=(height,w,l,rise)=>outline.map(([z,r,h])=>[r*beam*.5*w,height+h*rise,z*L*l])
+    let prev=layer(-y*.95,.58,.81,0)
+    cap(oxide,prev.slice().reverse())
+    for(const [h,w,l,s,col] of [[-.45,.92,.95,0,oxide],[.48,.955,.966,0,ink],[y-.22,.999,.998,1.65,paint],[y,1,1,1.65,wall]]){
+      const next=layer(h,w,l,s)
+      skin(col,prev,next)
+      prev=next
+    }
+    cap(deck,prev)
+    for(let i=0;i<prev.length;i++){
+      const a=prev[i],b=prev[(i+1)%prev.length]
+      const lift=v=>[v[0],v[1]+.82,v[2]]
+      const steps=Math.ceil(Math.hypot(b[0]-a[0],b[2]-a[2])/4)
+      for(let j=0;j<steps;j++){
+        const v=a.map((n,k)=>n+(b[k]-n)*j/steps)
+        pole(light,v,lift(v),.041)
+      }
+      pole(light,lift(a),lift(b),.04)
+    }
+    function house(x,base,z,w,l,n){
+      const h=Math.min(2.85,beam*.195)
+      for(let i=0;i<n;i++){
+        const a=i===n-1?w*1.09:w,b=l*(1-.09*i),v=base+h*i
+        block(wall,x,v,z,a,h-.17,b,.8)
+        block(grey,x,v+h-.17,z,a+.48,.17,b+.48,.98)
+        for(const s of [-1,1]){
+          for(let j=0;j<6;j++)block(ink,x+s*a/2,v+h*.48,z+b*(j-2.5)*.13,.07,h*.29,b*.084)
+        }
+        if(i===n-1)for(let j=0;j<7;j++)block(ink,x+a*(j-3)*.11,v+h*.48,z-b/2,a*.082,h*.32,.08)
+      }
+      return base+n*h
+    }
+    function funnel(x,base,z,w){
+      const h=Math.min(w*2.2,11)
+      for(const [a,b,col] of [[0,.63,trade?ochre:grey],[.63,.79,trade?oxide:iron],[.79,1,ink]]){
+        block(col,x,base+h*a,z+a,w,h*(b-a),1.34*w,.32*w,b-a)
+      }
+    }
+    if(carrier){
+      const base=y+4.6,x=B*.35
+      block(grey,0,y,0,beam*.89,3.7,L*.79,4)
+      block(deck,0,base-.9,0,B,.9,L*.98,5)
+      for(const s of [-1,1])block(cream,s*.25*B,base,0,.29,.05,L*.92)
+      for(let i=-9;i<=9;i++)block(cream,0,base,i*L*.05,.31,.05,L*.026)
+      // Hangar recesses and overhanging gallery walks.
+      for(const sign of [-1,1]){
+        const side=sign*beam*.445
+        for(let i=-9;i<=9;i++){
+          const z=L*.039*i
+          block(i%5===0?ink:iron,side,y+.24,z,.12,2.86,L*.032)
+          for(let j=1;j<6;j++)block(grey,side+sign*.074,y+.24+.45*j,z,.07,.053,L*.032)
+          pole(grey,[side,y+.25,z],[sign*B*.473,base-.95,z],.14)
+        }
+        const edge=sign*(B*.5+.8)
+        for(const i of [-1,1]){
+          const z=i*.239*L
+          block(iron,edge,base-1.12,z,1.8,.25,L*.414)
+          for(const h of [.04,.55])pole(light,[edge+sign*.8,base-h,z-.207*L],[edge+sign*.8,base-h,z+.207*L],.046)
+          for(let j=-16;j<=16;j++){
+            const u=z+j*L*.0129
+            pole(grey,[edge+sign*.8,base-1,u],[edge+sign*.8,base,u],.055)
+          }
+        }
+      }
+      for(const t of [-.31,.05,.32]){
+        const z=t*L
+        block(iron,0,base+.018,z,B*.49,.044,L*.068)
+        block(grey,0,base+.063,z,B*.465,.026,L*.065)
+      }
+      for(let j=0;j<12;j++)block(cream,B*(j-5.5)*.058,base,-.447*L,B*.026,.04,L*.034)
+      const top=house(x,base,-.03*L,beam*.235,L*.13,3)
+      mast(x,top,0,11)
+      funnel(x,base,.06*L,5)
+    }else{
+      const z=L*(tanker&&old?-.09:tanker?.315:liner?-.04:cargo?(old?0:.29):-.138)
+      const top=house(0,y,z,beam*(liner?.8:.61),L*(liner?.59:steam?.108:.153),liner?4:steam?2:3)
+      mast(0,top,z,old?8:11)
+      if(liner){
+        for(const i of [-1,1])funnel(0,top,z+i*.095*L,beam*.27)
+      }else{
+        const f=tanker&&old?L*.35:z+L*(steam?.085:.108)
+        block(wall,0,y,f,.54*beam,3,.06*L,.5)
+        funnel(0,y+3,f,beam*.24)
+        if(steam&&shape==='escort')funnel(0,y,L*.003,beam*.22)
+      }
+      if(steam){
+        for(const t of [-.33,.32]){
+          const h=Math.max(13,L*.125)
+          mast(0,y,t*L,h)
+          for(const sign of [-1,1])pole(iron,[0,y+h,t*L+.6],[sign*beam*.265,y+.25,t*L*.59],.06)
+        }
+        pole(iron,[0,y+Math.max(13,L*.125),-.33*L+.6],[0,y+Math.max(13,L*.125),.32*L+.6],.055)
+      }
+      if(tanker){
+        for(let i=-3;i<3;i++)for(const sign of [-1,1]){
+          const x=sign*beam*.275,t=(i+.45)*L*.09
+          pole(iron,[x,y,t],[x,y+.65,t],beam*.069)
+          pole(oxide,[x,y+.65,t],[x,y+.84,t],beam*.06)
+        }
+        for(let i=-2;i<=2;i++)pole(i?grey:oxide,[i*.78,y+.5,-L*.32],[i*.78,y+.5,L*.19],.24)
+        for(let i=-3;i<3;i++)block(iron,0,y,i*L*.09,beam*.64,.28,1)
+      }else if(cargo){
+        for(const t of old?[-.31,-.17,.21,.34]:[-.31,-.17,-.03,.11]){
+          block(iron,0,y+.04,t*L,beam*.67,.83,.11*L,.47)
+          block(deck,0,y+.87,t*L,beam*.62,.19,.105*L)
+        }
+        for(const t of old?[-.24,.275]:[-.24,.04]){
+          mast(0,y,t*L,13)
+          for(const s of [-1,1]){
+            const tip=[0,y+6,L*(t+s*.085)]
+            pole(ochre,[0,y+1,t*L],tip,.17)
+            pole(iron,tip,[0,y+12,t*L],.055)
+          }
+        }
+      }else if(!liner){
+        for(const dir of [-1,1])for(const side of [-1,1]){
+          const x=side*beam*.18,t=dir*L*.333
+          block(grey,x,y+.05,t,beam*.23,.58,L*.058,.22)
+          block(light,x,y+.63,t,beam*.25,.15,L*.061,.22)
+          for(let i=0;i<2;i++)pole(iron,[x,y,t+dir*(.047+i*.012)*L],[x,y+1.1,t+dir*(.047+i*.012)*L],.21)
+        }
+        const top2=house(0,y,L*.18,beam*.5,L*.175,shape==='capital'?3:1)
+        mast(0,top2,L*.18,8)
+        if(old||shape==='capital')funnel(0,y,L*(steam?.073:.056),beam*.27)
+      }
+      for(const s of [-1,1])for(let j=0;j<(liner?6:1);j++){
+        const t=z+L*(liner?(j-2.5)*.075:0)
+        block(iron,s*beam*.36,y+2,t,.18,1.8,.053*L)
+        block(ochre,s*beam*.415,y+2,t,beam*.103,.8,.06*L,.82)
+        block(cream,s*beam*.415,y+2.8,t,beam*.08,.24,.052*L,.5)
+      }
+    }
+  }
+  const geo=new T.BufferGeometry()
+  geo.setAttribute('position',new T.Float32BufferAttribute(p,3))
+  geo.setAttribute('color',new T.Float32BufferAttribute(c,3))
+  geo.computeVertexNormals()
+  const root=new T.Group()
+  root.add(new T.Mesh(geo,new T.MeshStandardMaterial({vertexColors:true,roughness:.74})))
+  return root
+}
