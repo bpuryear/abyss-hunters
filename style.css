@@ -98,6 +98,7 @@ dialog h2{font-size:1.65rem;margin:.2rem 0 1rem}
 dialog p,#entries{font-size:.97rem;line-height:1.52;margin:1em 0}
 dialog label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:1rem 0;font-size:.95rem}
 dialog.paper label{border-block:1px solid #677167;padding:.55rem 0;font:.87rem var(--mono)}
+dialog:has([data-act=replaceBattle]) button:focus{outline:2px solid #eabc70;outline-offset:2px}
 dialog button{margin-top:.45rem;width:100%;padding:.82em;color:#f0eee6}
 dialog input{accent-color:var(--hot)}
 dialog select{background:#141b1b;color:inherit;border:1px solid var(--rule);padding:.32em}

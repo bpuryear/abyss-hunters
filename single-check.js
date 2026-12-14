@@ -1,0 +1,133 @@
+// Single battle has a short, deterministic clock. Store player inputs only.
+// Reconstruct through the simulation so saved strings never become UI markup.
+import {newTheatre} from './breakwater.js'
+import {sortie,step,order} from './sim.js'
+import {prepareCrossing} from './crossing.js'
+import {assignWatch,respond} from './combat-watch.js'
+import {breachHistory} from './breach.js'
+import {reviewFrame} from './review.js'
+import {positionOf} from './playback.js'
+
+const primary='abyss.single.1',backup=primary+'.backup'
+const maxInputs=16384,maxBytes=768*1024
+const dial=['heading','depth','speed']
+const simple=['guide','divert','fire','patch','declinePatch','repair','pump']
+
+export function record(inputs,s,key,value=null){
+  if(!s.single||s.result)return
+  // Collapse drag events only when no intervening command or tick can observe them.
+  const last=inputs.at(-1)
+  if(last&&last[0]===s.time&&last[1]===key&&dial.includes(key))last[2]=value
+  else if(inputs.length<=maxInputs)inputs.push([s.time,key,value])
+}
+
+function apply(s,key,value){
+  if(key==='select'){
+    if(!s.contacts.some(c=>c.id===value))return false
+    s.battle.selected=value
+  }else if(key==='watch'){
+    if(!['hold','patch','pump'].includes(value))return false
+    assignWatch(s,value)
+  }else{
+    if(dial.includes(key)){
+      if(!Number.isFinite(value)||Math.abs(value)>720)return false
+    }else if(key==='priority'||key==='support'){
+      if(!Number.isInteger(value)||value< -1||value>2)return false
+    }else if(!simple.includes(key)||value!==null)return false
+    const accepted=order(s,key,value)
+    if((key==='patch'&&accepted)||(key==='repair'&&s.repairing))respond(s)
+  }
+  return true
+}
+
+// A check for accidental truncation or corruption. Validation below is independent.
+function checksum(text){
+  let n=2166136261
+  for(let i=0;i<text.length;i++)n=Math.imul(n^text.charCodeAt(i),16777619)
+  return n>>>0
+}
+
+export function decodeBattle(raw){
+  if(typeof raw!=='string'||raw.length>maxBytes)return null
+  try{
+    const packet=JSON.parse(raw)
+    if(!Array.isArray(packet)||packet.length!==5)return null
+    const [version,seed,time,inputs,check]=packet
+    if(version!==1||!Number.isInteger(seed)||seed<0||seed>0xffffffff||
+       !Number.isInteger(time)||time<0||!Array.isArray(inputs)||inputs.length>maxInputs)return null
+    if(check!==checksum(JSON.stringify(packet.slice(0,4))))return null
+    const state=prepareCrossing(sortie(newTheatre(seed,2),0))
+    if(time>=state.deadline)return null
+    const review=[],course=[],breaches=breachHistory()
+    let index=0
+    for(;;){
+      review.push(reviewFrame(state))
+      breaches.sample(state)
+      course.push({...positionOf(state),time:state.time})
+      if(course.length>38)course.shift()
+      while(index<inputs.length){
+        const row=inputs[index]
+        if(!Array.isArray(row)||row.length!==3||!Number.isInteger(row[0])||
+           row[0]<state.time||row[0]>time)return null
+        if(row[0]!==state.time)break
+        if(!apply(state,row[1],row[2]))return null
+        index++
+      }
+      if(state.time===time)return {state,review,breaches,course,inputs}
+      step(state)
+      if(state.result)return null
+      respond(state)
+    }
+  }catch{return null}
+}
+
+export function encodeBattle(s,inputs){
+  if(!s.single||s.result)throw Error('No ongoing single battle')
+  const packet=[1,s.battle.c.seed,s.time,inputs]
+  packet.push(checksum(JSON.stringify(packet)))
+  const raw=JSON.stringify(packet)
+  const replay=decodeBattle(raw)
+  // A cinematic banner expires on its own and is not part of the simulation.
+  const live={...s}
+  delete live.followNotice
+  if(!replay||JSON.stringify(live)!==JSON.stringify(replay.state))
+    throw Error('Battle did not replay exactly')
+  return raw
+}
+
+export function loadBattle(storage){
+  try{
+    storage??=globalThis.localStorage
+    const current=storage.getItem(primary),prior=storage.getItem(backup)
+    const live=decodeBattle(current)
+    if(live)return {...live,raw:current,recovered:false}
+    const old=decodeBattle(prior)
+    if(old)return {...old,raw:prior,recovered:true}
+    return {invalid:current!==null||prior!==null}
+  }catch{return {unavailable:true}}
+}
+
+export function saveBattle(s,inputs,expected,storage){
+  try{
+    storage??=globalThis.localStorage
+    const raw=encodeBattle(s,inputs)
+    const slot=loadBattle(storage)
+    if(slot.unavailable)return false
+    if(slot.raw!==expected)return false
+    const rotate=slot.raw&&slot.raw!==raw&&!slot.recovered
+    const prior=rotate?storage.getItem(backup):null
+    if(rotate){
+      storage.setItem(backup,slot.raw)
+      if(storage.getItem(backup)!==slot.raw)return false
+    }
+    try{
+      storage.setItem(primary,raw)
+      if(storage.getItem(primary)===raw)return true
+    }catch{/* A quota failure can occur after rotating the backup. */}
+    if(rotate&&storage.getItem(primary)===slot.raw&&storage.getItem(backup)===slot.raw){
+      if(prior===null)storage.removeItem(backup)
+      else storage.setItem(backup,prior)
+    }
+    return false
+  }catch{return false}
+}

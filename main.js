@@ -1,3 +1,9 @@
+import {record,saveBattle,loadBattle} from './single-check.js'
+let inputs=[],replacement=null
+function order(state,key,value){
+  if(state?.single)record(inputs,state,key,value)
+  return simulateOrder(state,key,value)
+}
 import {outcomeLine,reviewFrame,reviewMarkup,bindReview} from './review.js'
 import {suspended,floodRisk} from './support.js'
 import {assignWatch,respond,renderWatch,shotAt,shotElapsed} from './combat-watch.js'
@@ -33,7 +39,7 @@ import {mountHelm} from './helm.js'
 import {createIcons,FileText,Maximize,Menu,LocateFixed,Play,Volume2,VolumeX,Pause} from 'lucide'
 import {savePatrol,loadPatrol,decodeDock} from './save.js'
 import {clock,missionName,passageBrief,dockOrders,gateOrders,schedule} from "./operations.js"
-import {create,nextPatrol,step,order,forecast,rendezvous,tugRange,tugClearance} from './sim.js'
+import {create,nextPatrol,step,order as simulateOrder,forecast,rendezvous,tugRange,tugClearance} from './sim.js'
 import {chart} from './chart.js'
 import {createSound} from './sound.js'
 
@@ -74,10 +80,13 @@ function releaseModel(){cleanupModel?.();cleanupModel=null}
 function home(){
   releaseModel()
   s=null;panel.close();$('game').hidden=true;$('home').hidden=false
+  const slot=loadBattle(),resume=act('continueBattle')
+  resume.hidden=!slot.state&&!slot.invalid
+  resume.textContent=slot.state?(slot.recovered?'Recover battle':'Continue single battle')+' · '+clock(slot.state.time):'Battle save unavailable'
   const saved=loadPatrol().state
   act('resume').hidden=!saved
   const older=saved?.battle&&olderThanBoard(saved.battle)
-  act('resume').textContent=older?'Earlier checkpoint':'Continue patrol'
+  act('resume').textContent=older?'Earlier patrol checkpoint':'Continue patrol'
   if(older)act('campaign').after(act('resume'))
   else act('campaign').before(act('resume'))
   act('dock').hidden=!port
@@ -126,12 +135,14 @@ function processCrew(){
   if(cue)sound?.cue(cue)
 }
 function stand(job){
+  record(inputs,s,"watch",job)
   if(assignWatch(s,job))sound.cue(job==='hold'?'crewCancel':'crewAck')
   refresh()
 }
 function selectTrack(id){
   if(s.battle?.assigned){
     if(!s.contacts.some(v=>v.id===id))return
+    record(inputs,s,'select',id)
     s.battle.selected=id
     selectedId=id
     if(external&&!(station&&director&&shot)){focusId=id;render.cut()}
@@ -175,17 +186,27 @@ function cancelSeek(){
 }
 const recentCourse=[]
 let review=[]
-function start(state){
+function start(state,restored=null){
+  inputs=restored?.inputs??[]
+  replacement=null
   leaveStation()
   act('common').setAttribute('aria-pressed','false')
   cancelSeek()
   recentCourse.length=0
-  review=state.single?[reviewFrame(state)]:[]
+  review=restored?.review??(state.single?[reviewFrame(state)]:[])
   visual.reset();previousPose=null;render?.reset()
-  breaches=breachHistory();breaches.sample(state)
+  breaches=restored?.breaches??breachHistory()
+  if(!restored)breaches.sample(state)
+  else{
+    for(const pose of restored.course){
+      if(render)render.sample(pose)
+      else recentCourse.push(pose)
+    }
+    stopReason=restored.recovered?'Recovered earlier battle save':'Battle restored'
+  }
   $("game").classList.remove("folded","wide")
   $('game').classList.toggle('single',!!state.single)
-  focusId=null;selectedId=state.battle?.selected??null;s=state;paused=false;rate=1;acc=0;frames=[];last=performance.now()
+  focusId=null;selectedId=state.battle?.selected??null;s=state;paused=!!restored;rate=1;acc=0;frames=[];last=performance.now()
   $('mission').textContent=s.single?'Norwegian Sea':missionName(s)
   document.title='Project Abyss — '+missionName(s)
   document.querySelector('aside').scrollTo(0,0)
@@ -656,8 +677,39 @@ const singleOrders=`<p>Norwegian Sea · 1987. Complete the Petrel objective and 
 <p>Press D to switch between Main deck and Support deck. After the first breach the support crew has 60 seconds of work. A section at 50% water suspends its support job. The main crew can work at the same time.</p>
 <p>Compare water levels and assign a repair to a specific compartment. Once per battle, press J within 18 seconds of a breach to patch one level of damage for one kit. The crew needs 30 seconds at reduced speed with pumps off. Choose Save for later to keep the option for a later breach. Entry times use the encounter clock and exclude future events.</p>
 <p>Press B to run the pumps after a breach. They limit speed to 4 kn and leave the leak open. Repair stops the pumps and engines for one minute and uses one kit. Set speed again afterwards.</p>
-<p>This single encounter can be restarted at any time. It does not change your patrol save or campaign.</p>`
+<p>Press Esc to save this battle separately from patrols and campaigns. Continue from the title to resume paused on the chart.</p>`
+function requestBattleSave(leave){
+  if(!s?.single||s.result)return
+  const current=loadBattle()
+  if(!current.state&&!current.invalid)return finishBattleSave(leave,undefined)
+  replacement={leave,expected:current.raw}
+  const old=current.state
+  const label=old?'Encounter '+old.battle.c.seed+' at '+clock(old.time):'An unreadable battle save'
+  show('Replace battle save?','<p>'+label+' will be replaced by encounter '+s.battle.c.seed+' at '+clock(s.time)+'.</p>'+button('replaceBattle','Replace save'),'Cancel')
+  panel.querySelector('[data-act=close]').focus()
+}
+function finishBattleSave(leave,expected){
+  if(!s?.single||s.result)return
+  if(!saveBattle(s,inputs,expected))return show('Battle not saved','<p>Keep this tab open. The checkpoint could not be verified, storage is unavailable or the save has changed.</p>','Resume')
+  sound.cue('save')
+  if(leave)return home()
+  show('Battle saved','<p>Encounter '+s.battle.c.seed+' · '+clock(s.time)+'. Choose Continue single battle on the title screen to resume paused.</p>','Resume')
+}
 const actions={
+  continueBattle:()=>{
+    const slot=loadBattle()
+    if(!slot.state)return show('Battle save unavailable','<p>No readable battle checkpoint found in this browser.</p>')
+    inset=true
+    start(slot.state,slot)
+  },
+  saveBattle:()=>requestBattleSave(false),
+  leaveBattle:()=>requestBattleSave(true),
+  replaceBattle:()=>{
+    if(!replacement)return
+    const {leave,expected}=replacement
+    replacement=null
+    finishBattleSave(leave,expected)
+  },
   photo:()=>setPhoto(true),leavePhoto:()=>setPhoto(false),capture,
   switchBoat:()=>{
     const subjects=[null,...s.contacts.map(v=>v.id)]
@@ -774,12 +826,12 @@ const actions={
     $('scale').value=prefs.scale;$('scale').onchange=e=>{prefs.scale=+e.target.value;options()}
     $('volume').oninput=e=>{prefs.volume=e.target.value/100;options()}
   },
-  menu:()=>show(s.single?'Single battle paused':'Patrol paused',(s.single?'<p>Encounter '+s.battle.c.seed+' · Unsaved. Your patrol checkpoint stays intact.</p>'+button('newBattle','New conditions'):button('save','Save patrol'))+button('settings','Settings')+button('restart','Restart patrol')+button('quit','Return to title'),'Resume'),
+  menu:()=>show(s.single?'Single battle paused':'Patrol paused',(s.single?'<p>Encounter '+s.battle.c.seed+' · '+clock(s.time)+'</p>'+button('saveBattle','Save battle')+button('newBattle','New conditions'):button('save','Save patrol'))+button('settings','Settings')+button('restart',s.single?'Restart battle':'Restart patrol')+button('quit','Return to title'),'Resume'),
   close:()=>{if(settleSheet())panel.close()},
   save:()=>{const ok=savePatrol(s);sound.cue('save');show(ok?'Patrol saved':'Storage unavailable',ok?'Continue from the title screen on this browser.':'The patrol is still running.','Back to patrol')},
   newBattle:()=>show('Change conditions?',button('shuffleBattle','Leave this battle and start another'),'Cancel'),
-  restart:()=>show('Restart patrol?',button('replay','Discard current run and restart'),'Cancel'),
-  quit:()=>show('Leave patrol?',button('home','Leave without saving')+(s.single?'':button('saveHome','Save and leave')),'Cancel'),
+  restart:()=>show(s.single?'Restart battle?':'Restart patrol?',button('replay','Discard current run and restart'),'Cancel'),
+  quit:()=>show(s.single?'Leave battle?':'Leave patrol?',button('home','Leave without saving')+(s.single?button('leaveBattle','Save and leave'):button('saveHome','Save and leave')),'Cancel'),
   home,saveHome:()=>savePatrol(s)?home():actions.save(),
   nextEvent:()=>{
     if(!s.battle?.assigned)return

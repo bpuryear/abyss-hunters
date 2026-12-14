@@ -1,0 +1,19 @@
+✔ Single save preserves tick zero, fractional helm orders and a same-tick route change (41.277026ms)
+✔ watch queued after the current incident waits for the next one, even across two saves (96.037437ms)
+✔ manual repair cancels a standing assignment immediately, automatic patch runs once (38.119493ms)
+✔ deterministic randomized Single replays include the full unsigned seed range endpoints (251.220109ms)
+✔ save refuses unrecorded changes, malformed events and unknown commands (4.076698ms)
+✔ Single rotates the last distinct save and leaves patrol and campaign alone (22.75463ms)
+✔ Single recovers missing, truncated and checksum-damaged saves without overwriting the good backup (20.612911ms)
+✔ Single distinguishes an empty slot from corruption and prioritizes a valid primary (8.699516ms)
+✔ Single refuses stale writes from blank, superseded and recovered sessions before any write (4.603043ms)
+✔ Single keeps the current save readable if either write exceeds quota (4.306936ms)
+✔ Single reports denied reads and failed readback without claiming success (1.663013ms)
+ℹ tests 183
+ℹ suites 0
+ℹ pass 183
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4476.081254

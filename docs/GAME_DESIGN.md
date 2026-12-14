@@ -113,3 +113,9 @@ Depth, viewing angle and the boat's heading change the light behind the hull. Th
 The deep background can be sampled separately from the hull because that camera path does not intersect the surface geometry. A far-plane triangle composites it behind the foreground. Pausing or capturing restores the full detail pass. Waterline and shallow scenes retain the original mesh renderer. Economy uses its existing reduced canvas directly. An independent preference restores full-resolution deep water during motion.
 
 The camera follows continuous vertical displacement between updates. Seeking changes clock speed and preserves the portion of the second already seen. On resize the camera tracks the visible viewport even when the pixel dimensions of an economy canvas stay fixed.
+
+## Single battle checkpoint
+
+Save from the pause menu without ending play or save while returning to the title. Replacing the slot requires a choice between two encounter states identified by seed and elapsed time. Cancel has keyboard focus. Resume at normal speed, paused on the chart, so the player can inspect the boat before time advances. A corrupt primary exposes the previous readable checkpoint as Recover battle.
+
+The saved input sequence preserves command order within each second. On save, replay must reproduce the live state except for a transient camera caption. Reconstruction also regenerates the review, breach history and recent course. Changing views, restarting or finishing a run leaves the manual checkpoint intact.

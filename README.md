@@ -1,6 +1,6 @@
 # Project Abyss
 
-Choose **Single battle** for a live, repeatable Norwegian Sea encounter. It opens in External with a chart inset. **Space** pauses, **V** changes view, **O** folds orders and **Esc** lets you restart. The single battle is unsaved and leaves existing patrols intact.
+Choose **Single battle** for a live, repeatable Norwegian Sea encounter. It opens in External with a chart inset. **Space** pauses, **V** changes view, **O** folds orders and **Esc** lets you restart. Choose **Save battle** from Esc or **Save and leave** under Return to title. **Continue single battle** restores the last manual checkpoint paused on the chart. Press Space to continue. Patrols and campaigns keep their own saves. Use the same browser profile and file location. Private browsing, moving the HTML or clearing site data may lose access.
 
 Single battle has two steps. The return circle starts counting only after the first objective is complete. Hold the selected open passage for 12 consecutive seconds. Leaving it, switching passages or a closure resets that count. The helm warns when a new breach would sink Sable in her current state.
 
@@ -161,3 +161,7 @@ Run `npm run offline` and `LIVE=12 INCIDENT=1 node tools/orbit.js`. The script p
 After `npm run offline`, run `LIVE=15 OUT=results/core29 node tools/orbit.js` to measure real gameplay callback intervals. Run `node tools/clock29.mjs` for the settings and seek regression, then `node tools/resize29.mjs` for the paused resize and WebGL resource checks.
 
 In a checkout with revision 31455f1, use `BASE=31455f1 node tools/paired28.mjs` for render costs and `node tools/cmp29.mjs` for nine matched image checks. These are software-rendered comparisons. The release archive contains the recorded results under docs/evidence/core29.
+
+### 0.30 Single battle saves
+
+After building the offline file, run `node tools/checkpoint30.mjs` and `node tools/save-leave.mjs` with Chromium. These exercise two reloads, backup recovery, replacement and keyboard cancellation on a fresh local test origin. A restart or a completed battle leaves the manual save available.
