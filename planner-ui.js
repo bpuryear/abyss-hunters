@@ -4,9 +4,9 @@ import {clock} from './operations.js'
 
 const picks=[97,197,92]
 export function chooseEncounter(show,launch){
-  let outer=false,watch=0
+  let outer=false,watch=0,ocean=true
   show('Plan single battle',`<div id="planner">
-    <div class="planStamp">Norwegian Sea　/　1987 <span>SSN Sable</span></div>
+    <div class="planStamp">Norwegian Sea　/　1987 <span class="planScale"><button data-size="ocean">Open ocean</button><button data-size="drill">Coastal drill</button></span></div>
     <div class="planGrid">
       <section><div id="returnChart"></div>
         <div id="sailingNote" aria-live="polite"></div>
@@ -29,6 +29,7 @@ export function chooseEncounter(show,launch){
   const get=q=>root.querySelector(q)
   const field=get('#encounterNumber'),go=get('[data-act=launchPlan]')
   function update(){
+    for(const el of root.querySelectorAll('[data-size]'))el.setAttribute('aria-pressed',String(ocean===(el.dataset.size==='ocean')))
     const seed=parseEncounter(field.value)
     go.disabled=seed===null
     field.setAttribute('aria-invalid',String(go.disabled))
@@ -44,7 +45,7 @@ export function chooseEncounter(show,launch){
       get('#sailingNote').textContent='No encounter selected'
       return
     }
-    const p=planFor(seed)
+    const p=planFor(seed,ocean)
     get('#returnChart').innerHTML=planChart(p,outer)
     for(const [route,g] of [['north',p.main],['outer',p.alternate]]){
       const label=document.createElement('small')
@@ -58,6 +59,7 @@ export function chooseEncounter(show,launch){
       'North passage closed '+clock(p.closes)+'–'+clock(p.opens)+'.<br>'+
       'Times to circle edge assume a steady 16 kn.<br>'+helm
   }
+  for(const el of root.querySelectorAll('[data-size]'))el.onclick=()=>{ocean=el.dataset.size==='ocean';update()}
   field.oninput=update
   field.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go.click()}}
   get('#drawPlan').onclick=()=>{field.value=crypto.getRandomValues(new Uint32Array(1))[0];update()}
@@ -67,7 +69,7 @@ export function chooseEncounter(show,launch){
   go.onclick=e=>{
     e.stopPropagation()
     const seed=parseEncounter(field.value)
-    if(seed!==null)launch(seed,outer,watch)
+    if(seed!==null)launch(seed,outer,watch,true,ocean?'ocean':true)
   }
   update()
   field.focus()

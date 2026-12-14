@@ -1,3 +1,4 @@
+import {openOcean} from './bluewater.js'
 import {spreadFleet} from './offshore.js'
 import {newWake} from './resonance.js'
 import {newTheatre} from './breakwater.js'
@@ -25,6 +26,7 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
   }
   if(offshore){
     spreadFleet(s)
+    if(offshore==='ocean')openOcean(s)
     s.battle.wake=newWake()
   }
   if(watch){
@@ -35,8 +37,8 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
   return s
 }
 
-export function planFor(seed){
-  const s=startEncounter(seed)
+export function planFor(seed,ocean=false){
+  const s=startEncounter(seed,false,0,true,ocean&&'ocean')
   const {main,alternate,closes,opens}=s.battle.traffic
   return {seed,weather:s.battle.weather,main,alternate,closes,opens,deadline:s.deadline}
 }

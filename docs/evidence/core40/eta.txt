@@ -1,0 +1,74 @@
+first late closure {
+  seed: 8,
+  arrival: 860,
+  clear: 954,
+  min: 189.76251085500226,
+  near: 900,
+  err: 0,
+  warning: false,
+  wait: 83,
+  enteredBlocked: false,
+  holdInterrupted: true,
+  trial: 0,
+  closes: 871,
+  opens: 943
+}
+{
+  outer: false,
+  n: 256,
+  arrival: [ 767, 868, 984 ],
+  clear: [ 778, 923, 1011 ],
+  error: [ 0, 0, 0 ],
+  wait: [ 0, 0, 115 ],
+  min: [ 181.1375853535718, 256.4500186106988, 1226.7888867341123 ],
+  missing: 0,
+  warning: 0,
+  enteredBlocked: 95,
+  interrupted: 17,
+  departed: 0,
+  nearest: {
+    seed: 176,
+    arrival: 769,
+    clear: 780,
+    min: 181.1375853535718,
+    near: 910,
+    err: 0,
+    warning: false,
+    wait: 0,
+    enteredBlocked: false,
+    holdInterrupted: false,
+    trial: 0,
+    closes: 875,
+    opens: 965
+  }
+}
+first late closure undefined
+{
+  outer: true,
+  n: 256,
+  arrival: [ 900, 1009, 1127 ],
+  clear: [ 911, 1020, 1138 ],
+  error: [ 0, 0, 0 ],
+  wait: [ 0, 0, 0 ],
+  min: [ 2117.2657884736827, 3231.355623519271, 4170.488409813533 ],
+  missing: 0,
+  warning: 0,
+  enteredBlocked: 0,
+  interrupted: 0,
+  departed: 0,
+  nearest: {
+    seed: 228,
+    arrival: 927,
+    clear: 938,
+    min: 2117.2657884736827,
+    near: 593,
+    err: 0,
+    warning: false,
+    wait: 0,
+    enteredBlocked: false,
+    holdInterrupted: false,
+    trial: 0,
+    closes: 895,
+    opens: 967
+  }
+}

@@ -26,3 +26,5 @@
 #planner p{margin:9px 0 0;font-size:14px;line-height:1.35}
 .planFooter{border-top:1px solid #58635b;padding-top:13px;display:grid;grid-template-columns:1fr 2fr;gap:10px}
 #planner [data-act=launchPlan]{background:#23423f;color:#fff1d2}
+.planStamp{align-items:center}
+#planner .planScale button{width:auto;padding:4px 12px;font-size:13px}

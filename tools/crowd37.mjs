@@ -46,7 +46,7 @@ try{
     }
     const seeds=[1987,97,197,92,1,42,101,256],times=[0,45,75,110,150,190,215]
     const totals={},rows=[]
-    for(const size of [[980,512],[600,400]])for(const zoom of [-2,0,1]){
+    for(const size of [[980,512],[600,400]])for(const zoom of offshore==='ocean'?[-2,-1,0]:[-2,0,1]){
       ;[width,height]=size
       canvas.style.width=width+'px';canvas.style.height=height+'px'
       for(const seed of seeds){
@@ -80,7 +80,7 @@ try{
     }
     rows.sort((a,b)=>(b.textPairs+b.markerPairs)-(a.textPairs+a.markerPairs))
     return {seeds,times,totals,worst:rows.slice(0,5)}
-  },!process.env.BASELINE)
+  },process.env.OCEAN?'ocean':!process.env.BASELINE)
   assert.deepEqual(errors,[])
   assert.ok(summary.totals.overall.markers>=summary.totals.overall.frames*4,'Check chart marker geometry')
   if(!process.env.BASELINE){

@@ -8,7 +8,7 @@ function order(state,key,value){
   return accepted
 }
 import {outcomeLine,reviewFrame,reviewMarkup,bindReview} from './review.js'
-import {occupied} from './traffic.js'
+import {transitConflict} from './traffic.js'
 import {suspended,floodRisk} from './support.js'
 import {assignWatch,respond,renderWatch,shotAt,shotElapsed} from './combat-watch.js'
 import {cinematicMotion} from './cinematic-motion.js'
@@ -364,7 +364,7 @@ function refresh(){
       const watchState=focusId&&b.assigned?status(s.contacts.find(v=>v.id===focusId)):focusId?(b.sunk?'Sinking':condition(b.foe).flooding?'Flooding':b.foe.water?'Draining':'Under way'):condition(b.own).summary
       watching.firstElementChild.textContent='Watching '+subjectName(s,focusId)
       const unit=vesselFor(b.c,focusId??'Sable')
-      watching.lastElementChild.textContent=watchState+(unit&&unit.kind!=='site'?' · '+unit.length+' m':'')
+      watching.lastElementChild.textContent=watchState+(unit&&unit.kind!=='site'?' · Length '+unit.length+' m':'')
       watching.classList.toggle('urgent',watchState.startsWith('Flooding')||['Sinking','Damaged','Lost','Offline'].includes(watchState))
     }
     $('objective').textContent=b.ended?'Secure the gold sector before time runs out.':
@@ -388,6 +388,7 @@ function refresh(){
       $('hullState').textContent=list[3].status
       $('hullDock').classList.toggle('leaking',condition(b.own).flooding)
     }
+    $('battle').classList.toggle('clearSea',!!b.bluewater&&list[3].status==='Dry')
     $('battle').classList.toggle('leaking',condition(b.own).flooding)
     $('faults').textContent=condition(b.own).summary
     const nextRepair=repairPlan(b.own,b.priority)
@@ -441,11 +442,11 @@ function refresh(){
     act('waypoint').setAttribute('aria-pressed',String(plotting))
     act('direct').hidden=!via||plotting
     const t=s.battle.traffic
-    const closure=projection.arrival&&!t.diverted&&occupied(t,s.time+projection.arrival)
+    const closure=transitConflict(s,projection.arrival)
     const warnings=[]
     if(projection.wideBy)warnings.push('Turn passes '+projection.wideBy+' m from W1')
-    if(closure)warnings.push('Transit at entry · clears '+clock(t.opens))
-    $('plotNotice').hidden=plotting||!via||!warnings.length
+    if(closure)warnings.push(closure+' · clears '+clock(t.opens))
+    $('plotNotice').hidden=plotting||(!via&&!s.battle.bluewater)||!warnings.length
     $('plotNotice').textContent=warnings.join(' / ')
     if(plotting)$('hint').textContent=plotError||'Click to set W1 · Drag to pan · Esc cancels'
     updateWatchLine(s,$,act,prefs.followHits,projection)
@@ -497,7 +498,7 @@ function routeOrders(b,projection){
   }
   $('objective').textContent=detail
   $('liveLeg').querySelector('p').textContent=detail
-  $('eta').textContent=onStation?(offDepth?'Outside depth range':'On station'):!s.targetSpeed?'Stopped':projection.arrival?'ETA '+clock((s.single?s.time:0)+projection.arrival):b.assigned?(s.deadline-s.time>360?'No entry in 6 min':b.guided?'Too late at current speed':'No entry before deadline'):s.deadline-s.time<=360?'No entry by relief':'No entry in 6 min'
+  $('eta').textContent=onStation?(offDepth?'Outside depth range':'On station'):!s.targetSpeed?'Stopped':projection.arrival?'ETA '+clock((s.single?s.time:0)+projection.arrival):b.bluewater?(b.guided?'Late at this speed':'Manual helm'):b.assigned?(s.deadline-s.time>360?'No entry in 6 min':b.guided?'Too late at current speed':'No entry before deadline'):s.deadline-s.time<=360?'No entry by relief':'No entry in 6 min'
   $('progress').hidden=g.level!==undefined
   const text=s.repairing?'Repairing · '+s.repairing+' s':
     onStation?stopped?(offDepth?'Holding position':'On station'):'Order stop':
@@ -573,7 +574,7 @@ function records(){
 // Replaying a leg preserves the operation seed and the cost of the departure choice.
 function replay(){
   if(s.single){
-    const offshore=!!s.battle.offshore,planned=offshore||inputs[0]?.[1]==='plan'
+    const offshore=s.battle.bluewater?'ocean':!!s.battle.offshore,planned=offshore||inputs[0]?.[1]==='plan'
     const code=planned?inputs[0][2]:0
     return actions.single(s.battle.c.seed,!!(code%2),Math.floor(code/2),planned,offshore)
   }
@@ -597,7 +598,7 @@ function departure(state=s,journal=inputs){
   const planned=state.battle.offshore||journal[0]?.[1]==='plan'
   const code=planned?journal[0][2]:0
   const prefix=!planned&&state.battle.c.seed!==1987?'Classic timing · ':''
-  return prefix+(code%2?'Outer reach':'North passage')+' · '+watches[Math.floor(code/2)].name
+  return prefix+(state.battle.bluewater?'Open ocean · ':'')+(code%2?'Outer reach':'North passage')+' · '+watches[Math.floor(code/2)].name
 }
 function summary(){
   const won=s.result==='win'
@@ -787,13 +788,14 @@ const actions={
     refresh()
   },
   campaign,returnLine:campaign,periods,inspectHull,
-  shuffleBattle:()=>actions.single(crypto.getRandomValues(new Uint32Array(1))[0]),
+  ocean:()=>actions.single(1987,false,0,true,'ocean'),
+  shuffleBattle:()=>actions.single(crypto.getRandomValues(new Uint32Array(1))[0],false,0,true,s.battle.bluewater?'ocean':true),
   planner:()=>chooseEncounter(show,actions.single),
   single:(seed=1987,outer=false,watch=0,planned=true,offshore=true)=>{
     const state=startEncounter(seed,outer,watch,planned,offshore)
     inset=true
     start(state)
-    if(offshore)inputs.push([0,'offshore',watch*2+Number(outer)])
+    if(offshore)inputs.push([0,offshore==='ocean'?'ocean':'offshore',watch*2+Number(outer)])
     else if(planned&&(seed!==1987||outer||watch))inputs.push([0,'plan',watch*2+Number(outer)])
     return actions.external()
   },
@@ -1120,14 +1122,14 @@ document.onkeydown=e=>{
     if(e.shiftKey&&!panel.open&&!s.result&&!photo){e.preventDefault();actions.supportDeck();return}
   }
   if(!s&&!panel.open&&['ArrowRight','ArrowLeft'].includes(e.code)){
-    const pair=[act('single'),act('planner')]
+    const pair=[act('ocean'),act('planner')]
     const i=pair.indexOf(document.activeElement)
     if(i>=0){e.preventDefault();pair[1-i].focus()}
     return
   }
   if(!s&&!panel.open&&['ArrowDown','ArrowUp','Enter'].includes(e.code)){
     const items=[...document.querySelectorAll('nav button:not([hidden],[data-act=planner])')]
-    const i=items.indexOf(document.activeElement===act('planner')?act('single'):document.activeElement)
+    const i=items.indexOf(document.activeElement===act('planner')?act('ocean'):document.activeElement)
     if(e.code==='Enter'){
       if(document.activeElement===document.body){e.preventDefault();items[0].click()}
     }else{

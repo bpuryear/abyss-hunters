@@ -68,3 +68,15 @@ export function passageTraffic(c,v,info=voyageInfo(c,v)){
     return ship
   })
 }
+
+// Project a continuous hold, including the arrival tick. A closure that
+// begins exactly one tick after completion leaves the passage clear.
+export function transitConflict(s,arrival){
+  const {traffic:t,plan}=s.battle
+  if(!arrival||!t||t.diverted)return
+  const entry=s.time+arrival
+  if(entry>=t.opens)return
+  if(entry>=t.closes)return 'Transit at entry'
+  const remaining=s.goal.hold-(plan.seconds||0)
+  if(entry+remaining>t.closes)return 'Transit during hold'
+}

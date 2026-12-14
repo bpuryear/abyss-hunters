@@ -14,6 +14,12 @@ export function chart(canvas, steer, select, plotting=()=>false){
   const c=canvas.getContext('2d')
   let zoom=1,follow=false,focus={x:4100,y:2900},scale,w,h,drag
   let repaint,hover,previewFrame,historical=false,overview=false
+  let bluewater=false
+  function localView(){
+    zoom=bluewater?.32:1.62
+    follow=false
+    focus=bluewater?{x:0,y:3000}:{x:180,y:460}
+  }
   const world=({x,y})=>({x:focus.x+(x-w/2)/scale,y:focus.y-(y-h/2)/scale})
   function preview(point){
     if(!point&&!hover)return
@@ -24,6 +30,7 @@ export function chart(canvas, steer, select, plotting=()=>false){
     })
   }
   function adjust(action,state){
+    if(action==='reset')bluewater=!!state?.battle?.bluewater
     waypointSlot=null
     if(action==='coast'){
       follow=false;zoom=.078
@@ -33,7 +40,7 @@ export function chart(canvas, steer, select, plotting=()=>false){
     }
     if(action==='hulls'){zoom=26;follow=true;return}
     if(action==='reset'&&state?.battle?.assigned){
-      zoom=1.62;follow=false;focus={x:180,y:460};return
+      localView();return
     }
     if(action==='reset'&&state?.battle){
       if(state.battle.plan){
@@ -87,7 +94,7 @@ export function chart(canvas, steer, select, plotting=()=>false){
   canvas.onpointercancel=()=>{drag=null;preview()}
   canvas.onpointerup=e=>{
     const hit=drag?.hit
-    if(drag&&!drag.moved&&overview){zoom=1.62;focus={x:180,y:460};follow=false;repaint?.()}
+    if(drag&&!drag.moved&&overview){localView();repaint?.()}
     else if(drag&&!drag.moved&&hit&&select&&!plotting())select(hit.id)
     else if(drag&&!drag.moved)steer(world({x:e.offsetX,y:e.offsetY}))
     drag=null
@@ -150,8 +157,15 @@ export function chart(canvas, steer, select, plotting=()=>false){
       canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)
     }
     c.setTransform(ratio,0,0,ratio,0,0)
+    const sectorZoom=bluewater?.14:.46
     if(follow)focus={x:s.x,y:s.y}
     scale=(mini&&historical?1.62:zoom)*Math.min((w-(mini?14:36))/12400,(h-(mini?20:82))/10200)
+    // Fit 40 × 26 km around the opening patrol, independent of the
+    // portrait inset and widescreen chart aspect ratios.
+    if(bluewater){
+      const fit=Math.min((w-(mini?30:80))/40000,(h-(mini?50:100))/26000)
+      scale=fit*(mini?1:zoom/.32)
+    }
     if(scale<=0)return
     relief(c,s.hazards,focus,w,h,scale,ratio)
     const region=s.battle?.c.region
@@ -170,7 +184,7 @@ export function chart(canvas, steer, select, plotting=()=>false){
       c.rect(0,0,w,h)
       c.rect(left,top,width,height)
       c.fill('evenodd')
-      if(zoom<.46&&!mini){
+      if(zoom<sectorZoom&&!mini){
         c.fillStyle='#102026aa'
         c.fillRect(left,top,width,height)
       }
@@ -208,7 +222,7 @@ export function chart(canvas, steer, select, plotting=()=>false){
     const x=X(s.x),y=Y(s.y),g=s.goal,gx=X(g.x),gy=Y(g.y)
     const own=vesselFor(s.battle?.c,'Sable')
     const physical=!mini&&own&&scale*own.length>=36
-    overview=historical&&!mini&&zoom<.46
+    overview=historical&&!mini&&zoom<sectorZoom
     if(overview)hover=null
     const wp=hover?world(hover):s.battle?.waypoint
     canvas.classList.toggle('overview',overview)
@@ -259,14 +273,14 @@ export function chart(canvas, steer, select, plotting=()=>false){
     const bankLabels=[]
     for(const a of s.hazards){
       const cx=X(a.x),cy=Y(a.y),r=a.radius*scale
-      circle(cx,cy,r,rust,'#bd573422')
+      circle(cx,cy,r,rust,bluewater?'#c764394d':'#bd573422')
       c.save();c.clip()
-      for(let j=-2*r;j<2*r;j+=8)line(cx+j-r,cy+r,cx+j+r,cy-r,'#ed99734a')
+      for(let j=-2*r;j<2*r;j+=bluewater?5:8)line(cx+j-r,cy+r,cx+j+r,cy-r,bluewater?'#ffb684ad':'#ed99734a')
       c.restore()
       if(mini||s.battle?.assigned&&a.name==='Skeld')continue
       if(layout){
         const lines=[['≤'+a.limit+' m',mono,'#ffc19e']]
-        if(km>=38)lines.unshift([a.name,'14px "Libre Baskerville",serif'])
+        if(km>=38||bluewater&&w>=740)lines.unshift([a.name,'14px "Libre Baskerville",serif'])
         notes.push({priority:6,x:cx,y:cy,lines,color:'#ffd0ab',side:cx<x?-1:1,vertical:-r-22,start:Math.min(r,10)})
         reserve(cx,cy,Math.min(12,r))
         continue
@@ -437,6 +451,12 @@ export function chart(canvas, steer, select, plotting=()=>false){
         continue
       }
       if(mini){
+        if(bluewater&&selected){
+          circle(a,b,7,cream)
+          const left=a>w/2
+          c.textAlign=left?'right':'left'
+          label(v.name.toUpperCase(),a+(left?-10:10),b+4,cream,small)
+        }
         circle(a,b,3,color,selected?cream:color)
         hits.push({id:v.id,x:a,y:b})
         continue
@@ -476,7 +496,8 @@ export function chart(canvas, steer, select, plotting=()=>false){
         const dx=Math.abs(Math.sin(v.heading*Math.PI/180))*half+beam
         const dy=Math.abs(Math.cos(v.heading*Math.PI/180))*half+beam
         const hit={id:v.id,x:a,y:b,heading:v.heading,half,beam}
-        const tag=v.name.toUpperCase()+(hull?' · '+unit.length+' m':v.id===s.battle.assigned?' ◆':'')
+        const range=bluewater&&!compact&&!hull?' · '+(Math.hypot(v.x-s.x,v.y-s.y)/1000).toFixed(1)+' km':''
+        const tag=v.name.toUpperCase()+(hull?' · '+unit.length+' m':v.id===s.battle.assigned?' ◆':'')+range
         hits.push(hit)
         reserve(a,b,Math.max(19,dx),Math.max(19,dy))
         note(selected?2:4,a,b,tag,mono,selected?cream:color,{hit,side:a<x?-1:1,gap:Math.max(27,dx+10)})
@@ -498,6 +519,7 @@ export function chart(canvas, steer, select, plotting=()=>false){
       circle(a,b,12+km*.55*(1-v.confidence)**2,color+'aa',color+'10')
       c.setLineDash([])
       c.save();c.translate(a,b)
+      if(bluewater&&km<30)c.scale(.78,.78)
       if(selected){
         for(let j=0;j<4;j++){
           line(-17,-17,-10,-17,cream);line(-17,-17,-17,-10,cream);c.rotate(Math.PI/2)
@@ -523,6 +545,7 @@ export function chart(canvas, steer, select, plotting=()=>false){
     }
     c.save();c.translate(x,y);c.rotate(s.heading*Math.PI/180)
     if(mini)c.scale(.55,.55)
+    else if(bluewater&&km<30)c.scale(.8,.8)
     if(physical){
       planform(c,own,scale,mint,'#2c6152')
       c.restore()
@@ -539,6 +562,15 @@ export function chart(canvas, steer, select, plotting=()=>false){
     if(!mini){
       c.textAlign='center';if(!layout)label('SABLE',x,y+33,mint,sans)
       ruler()
+    }else if(bluewater){
+      c.textAlign='center'
+      if(Math.hypot(gx-x,gy-y)>32)label((traffic.diverted?'Outer':'North')+' · '+(Math.hypot(g.x-s.x,g.y-s.y)/1000).toFixed(1)+' km',gx,gy-12,gold,small)
+      const distance=km*10>w*.36?5:10
+      const right=12+km*distance
+      c.textAlign='left'
+      label(distance+' km',12,h-14,cream,small)
+      line(12,h-8,right,h-8,cream)
+      for(const tick of [12,(12+right)/2,right])line(tick,h-12,tick,h-6,cream)
     }
     if(wp)waypoint()
     finishLabels()

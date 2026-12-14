@@ -53,6 +53,7 @@ try{
   }
   async function checkPlanner(){
     await click('planner')
+  if(await p.locator('[data-size=drill]').count())await p.click('[data-size=drill]')
     await planner.waitFor()
     await layout('planner120')
     for(const value of ['', '-1', '1.5', '4294967296']){
@@ -138,6 +139,7 @@ try{
   await capture('title')
   if(!baseline){
     await click('planner')
+  if(await p.locator('[data-size=drill]').count())await p.click('[data-size=drill]')
     await planner.waitFor()
     await layout('planner')
     await p.keyboard.press('Escape')

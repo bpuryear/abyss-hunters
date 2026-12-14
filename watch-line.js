@@ -1,6 +1,6 @@
 import {clock} from './operations.js'
 import {escortAt} from './crossing.js'
-import {occupied} from './traffic.js'
+import {occupied,transitConflict} from './traffic.js'
 
 // The event display follows the original commitment across camera changes.
 export function eventReadout(s){
@@ -55,13 +55,15 @@ export function updateWatchLine(s,$,act,follow,projection){
     const el=$(lane+'Lane')
     const via=chosen&&s.battle.waypoint
     const eta=projection?.arrival
-    const timing=via?(eta?' · ETA '+clock(s.time+eta):' · No ETA'):''
+    const projected=via||chosen&&s.battle.bluewater&&eta
+    const conflict=chosen&&s.battle.bluewater&&transitConflict(s,eta)
+    const timing=projected?(eta?' · ETA '+clock(s.time+eta):' · No ETA'):''
     el.firstElementChild.textContent=(via?'W1 → ':chosen?'◆ ':'')+info.title+timing
-    el.firstElementChild.title=via?'Projected entry on the battle clock, excluding future incidents and closures':''
+    el.firstElementChild.title=projected?'Projected entry on the battle clock, excluding future incidents and closures':''
     const open=chosen&&!s.battle.secured?'Route open · Hold locked':info.title+' open'
-    el.lastElementChild.textContent=info.text==='Open'?open:info.text
+    el.lastElementChild.textContent=conflict&&!info.closed?conflict+' · '+clock(s.battle.traffic.opens):info.text==='Open'?open:info.text
     el.classList.toggle('via',!!via)
     el.classList.toggle('closed',!!info.closed)
-    el.classList.toggle('inbound',!!info.inbound)
+    el.classList.toggle('inbound',!!info.inbound||!!conflict)
   }
 }

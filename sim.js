@@ -413,7 +413,7 @@ export function forecast(s,previewPatch=false){
   }
   const points=[]
   let warning,arrival,trip,waypointArrival,wideBy
-  const horizon=s.battle?Math.min(360,s.deadline-s.time):360
+  const horizon=b?.bluewater?s.deadline-s.time:b?Math.min(360,s.deadline-s.time):360
   for(let t=1;t<=horizon;t++){
     const working=!!boat.repairing
     helm(boat)
@@ -430,7 +430,7 @@ export function forecast(s,previewPatch=false){
       const bank=s.hazards.find(h=>boat.depth>h.limit && range(boat,h)<h.radius)
       if(bank)warning={x:boat.x,y:boat.y,t,name:bank.name,limit:bank.limit}
     }
-    if(t%5===0||t===horizon)points.push({x:boat.x,y:boat.y,t})
+    if(t<=360&&(t%5===0||t===horizon))points.push({x:boat.x,y:boat.y,t})
   }
   return {points,warning,arrival,trip,waypointArrival,wideBy}
 }

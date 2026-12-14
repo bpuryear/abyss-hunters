@@ -57,7 +57,7 @@ export function decodeBattle(raw){
        !Number.isInteger(time)||time<0||!Array.isArray(inputs)||inputs.length>maxInputs)return null
     if(check!==checksum(JSON.stringify(packet.slice(0,4))))return null
     // An optional opening order precedes the first review frame.
-    const first=inputs[0],offshore=first?.[1]==='offshore',planned=offshore||first?.[1]==='plan'
+    const first=inputs[0],offshore=first?.[1]==='ocean'?'ocean':first?.[1]==='offshore',planned=offshore||first?.[1]==='plan'
     const code=planned?first[2]:0
     if(planned&&(!Array.isArray(first)||first.length!==3||first[0]!==0||
         !Number.isInteger(code)||code<0||code>=2*watches.length))return null

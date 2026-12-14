@@ -33,19 +33,19 @@ function travel(v,g){
   v.y+=Math.cos(a)*v.speed*.514444
 }
 // Use the same discrete motion for the live pass and the chart's estimate.
-function crossingTimes(ship,gate,now){
+function crossingTimes(ship,gate,now,horizon){
   const v={...ship}
   let enter
-  for(let dt=0;dt<480;dt++){
+  for(let dt=0;dt<horizon;dt++){
     if(inside(v,gate))enter??=now+dt
     else if(enter!==undefined)return {enter,clear:now+dt}
     travel(v,enter===undefined?gate:null)
   }
 }
-export function chooseCrossing(v,t,now){
+export function chooseCrossing(v,t,now,horizon=480){
   const options=[]
   for(const lane of ['main','alternate']){
-    const span=crossingTimes(v,t[lane],now)
+    const span=crossingTimes(v,t[lane],now,horizon)
     if(!span)continue
     const overlap=lane==='main'?Math.max(0,Math.min(t.opens,span.clear)-Math.max(t.closes,span.enter)):0
     options.push({lane,...span,cost:span.enter+overlap*.35})
@@ -68,8 +68,8 @@ export function updateCrossing(s){
   const b=s.battle,v=escort(s)
   if(!b.sweep){
     if(v.loss||!s.contacts.some(c=>c.hit===s.time))return
-    const choice=chooseCrossing(v,b.traffic,s.time)
-    if(!choice)return
+    const choice=chooseCrossing(v,b.traffic,s.time,b.bluewater?s.deadline-s.time+120:480)
+    if(!choice||b.bluewater&&choice.enter>=s.deadline)return
     b.sweep={lane:choice.lane,enter:choice.enter,clear:choice.clear}
   }
   const pass=b.sweep

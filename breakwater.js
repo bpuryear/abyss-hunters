@@ -158,7 +158,7 @@ export function runTheatre(s,report,finish,random){
   }
   if(s.time>=b.enemyAt){
     const threats=s.contacts.filter(v=>['C04','C06'].includes(v.id)&&v.loss<2)
-    b.enemyAt=s.time+(threats.length===2?84:136)
+    b.enemyAt=s.time+(threats.length===2?84:136)*(b.bluewater?5:1)
     if(threats.length){
       b.lastOwn=s.time
       log(s,report,'Sable hit. '+breach(b.own,random(s)),'breach')

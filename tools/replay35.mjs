@@ -18,6 +18,7 @@ try{
   const click=a=>p.locator('[data-act='+a+']:visible').last().click()
   const capture=name=>p.screenshot({path:resolve(out,name+'.png')})
   await click('planner')
+  if(await p.locator('[data-size=drill]').count())await p.click('[data-size=drill]')
   await p.fill('#encounterNumber','97')
   await p.click('[data-watch="1"]')
   assert.equal(await p.getAttribute('[data-route=north]','aria-pressed'),'true')

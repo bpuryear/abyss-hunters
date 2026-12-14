@@ -771,3 +771,4 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
 .crewTag svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;stroke-linejoin:round}
 .crewTag:after{content:'';position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(to right,currentColor var(--progress),#344846 var(--progress))}
 #damageSheet .roomBar button.assigned:not([aria-pressed=true]){background:#18332e;border-color:#639983;color:#bcf5d9}
+#game.exterior #battle.clearSea :is(#cutaway,.stamp){display:none}

@@ -305,11 +305,15 @@ void main(){
    vec3 haze=deep(d);
  #endif
    c=haze*(.72+.65*detail)+vec3(.12,.28,.3)*sink*pow(max(0.,dot(r,normalize(vec3(-.4,-.65,-.65)))),6.);
+   // Reuse the crest curvature and ripple field to break light into short
+   // glints on the underside of the sea. Attenuate with the same water path.
+   float glint=smoothstep(.74,1.04,detail+.74*h.w+.10*h.x);
+   c+=vec3(.28,.40,.43)*glint*sink*smoothstep(.02,.23,d.y);
    c=mix(haze,c,exp(-distance(pos,cameraPosition)*.009));
  #ifndef DEEP_VIEW
  }else{
    c=mix(vec3(.017,.094,.126)+vec3(.02,.045,.054)*h.x,sky(r),.15+.72*f);
-   float foam=0.;
+   float foam=0.,contact=0.;
    // Tracks without published motion displace water but leave no trailing foam.
    for(int i=0;i<hullCount;i++){
      vec4 hull=hulls[i];
@@ -327,9 +331,12 @@ void main(){
      foam+=motion*tail*(.75*wash+.45*curl);
      float edge=beam*(1.-.99*pow(max(0.,-along-.48)/.52,2.));
      float band=1.-smoothstep(.85,1.08,abs(along));
-     foam+=.81*band*(1.-smoothstep(0.,4.,abs(side-edge)));
-     c*=1.-.4*band*(1.-smoothstep(beam,beam+11.,side));
+     float waterline=band*(1.-smoothstep(0.,4.,abs(side-edge)));
+     foam+=waterline*(.39+.42*motion+.35*(detail-.5));
+     contact=max(contact,band*(1.-smoothstep(beam,beam+11.,side)));
    }
+   // A broken dark band anchors the hull while bright wash remains local.
+   c*=1.-contact*(.57-.38*detail);
    float streak=n(chartPos*vec2(.49,2.4)+t*.29);
    float lace=detail+.17*(streak-.45)+foam*.8+smoothstep(.036,.24,h.w)*.29+max(0.,h.x-.7)*.12;
    float whitecap=smoothstep(.77,1.27,lace);
@@ -341,7 +348,9 @@ void main(){
    float sun=max(0.,dot(d.xz,normalize(vec3(-.55,.16,-.9)).xz));
    vec3 horizon=vec3(.98,.78,.65)*(1.-.47*storm)+vec3(1.,.58,.25)*.5*pow(sun,24.)*(1.-storm);
    // A distant pixel spans many facets. Fade to their average before haze.
-   c=mix(c,vec3(.16,.22,.26)+.14*horizon,farWater*.72);
+   // Preserve the local wash before applying distance haze.
+   float disturbed=min(1.,contact+foam);
+   c=mix(c,vec3(.16,.22,.26)+.14*horizon,farWater*(.72-.54*disturbed));
    c=mix(c,horizon,smoothstep(190.,1900.,distance(cameraPosition,pos)));
  }
  #endif
@@ -760,7 +769,7 @@ export function createOcean(canvas){
  scene.add(insert)
  const drawTrail=createCurrentTrail(insert)
  const origin=new T.Vector3(),target=new T.Vector3()
- let transit=0,focusAngle=0,sunkAt=null,previousTime=-1,effects
+ let transit=0,focusAngle=0,sunkAt=null,previousTime=-1,effects,previousSubject
  let previousOffset=-1
  let cached='',cut=false,lastMotion,baseElevation
  function render(s,t,eco=false,focusId=null,sidebar=0,wall=t,force=false,frozen=false,chartWidth=0,history,fraction=0,motion={azimuth:0,elevation:0,zoom:1},inWake=false){
@@ -798,6 +807,11 @@ export function createOcean(canvas){
    const locate=(v,c)=>v.set(c.x-s.x,depth-(c.depth||0)-descent(c),s.y-c.y)
      .applyAxisAngle(up,s.heading*Math.PI/180)
    if(focus)locate(target,focus)
+   // In open water a change of subject can span tens of kilometres.
+   // Cut between local camera pivots without resetting the player's orbit.
+   const bluewater=!!b?.bluewater
+   if(bluewater&&previousSubject!==focus?.id)cut=true
+   previousSubject=focus?.id
    // Translate all environment geometry along with the local camera.
    const blend=dt?1-Math.exp(-6*dt):1
    const step=dt?dt*1.65:1
@@ -812,12 +826,16 @@ export function createOcean(canvas){
      transit===(focus?1:0)&&Math.abs(Math.sin((angle-focusAngle)/2))<.00001
    if(frozen&&settled){
      az=a;el=e;rad=r;focusAngle=angle
-     const key=[inWake,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
+     const key=[bluewater,inWake,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
      if(!force&&cached===key)return
      cached=key
    }else cached=''
    const unit=vesselFor(b?.c,focus?.id??'Sable')
-   const orbit=b?.offshore&&focus&&focus.kind!=='site'&&!sharedOrbit?Math.max(125,rad*1.6):orbitDistance(unit?.length??105,focus?.kind==='site',sharedOrbit,rad)
+   // The same lens and metres per zoom step apply to Sable and every
+   // bluewater subject. Only the closest orbit needs a hull clearance floor.
+   const orbit=bluewater&&!sharedOrbit?Math.max(rad*1.49,(unit?.length??105)*.5+12):
+     b?.offshore&&focus&&focus.kind!=='site'&&!sharedOrbit?Math.max(125,rad*1.6):
+     orbitDistance(unit?.length??105,focus?.kind==='site',sharedOrbit,rad)
    const elevation=autoElevation&&depth-origin.y>8?-.055:el
    baseElevation=elevation
    lastMotion=motion
@@ -874,6 +892,11 @@ export function createOcean(canvas){
      coast.position.set(-s.x*.052,depth,s.y*.052).applyAxisAngle(up,coast.rotation.y)
      coast.position.x+=.948*camera.position.x
      coast.position.z+=.948*camera.position.z
+     // The scenic mesh stores horizontal kilometres as 52 units, heights
+     // as metres. Match its vertical projection about the eye in bluewater,
+     // retaining the original exaggerated relief for coastal scenarios.
+     coast.scale.y=bluewater?.052:1
+     if(bluewater)coast.position.y=camera.position.y+.052*(depth-camera.position.y)
    }
    snow.visible=submerged
    uniforms.viewportH.value=height
@@ -885,7 +908,8 @@ export function createOcean(canvas){
    rim.intensity=(submerged?1.25:1.05)*sink
    ambient.intensity=2.5*sink
    scene.fog.color.setHex(submerged?0x0b5869:0xc1c8cd).multiplyScalar(sink)
-   scene.fog.density=submerged?.0036:.00072
+   // Maintain foreground contrast on the longer underwater orbit.
+   scene.fog.density=submerged?(bluewater&&!inWake?.0024:.0036):.00072
    const own=vesselFor(b?.c,'Sable')
    const float=floatPose(s.x??0,-(s.y??0),-heading,own?.length??105,own?.beam??10,t,uniforms.storm.value)
    const buoyancy=Math.exp(-s.depth*.1)
@@ -1009,7 +1033,7 @@ export function createOcean(canvas){
    trail.reset()
    cut=false
    render.preset('low')
-   transit=0;focusAngle=0;last=undefined;sunkAt=null;previousTime=-1
+   transit=0;focusAngle=0;last=undefined;sunkAt=null;previousTime=-1;previousSubject=undefined
    target.set(0,0,0)
    foam(null,0,0)
    effects?.forEach(effect=>effect(null,null))

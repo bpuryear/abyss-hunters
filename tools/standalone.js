@@ -18,6 +18,8 @@ try{
  assert.ok(await page.evaluate(()=>getComputedStyle(document.querySelector('#home')).backgroundImage.includes('data:image/png')))
  await page.screenshot({path:'results/offline.png'})
  await page.keyboard.press('ArrowDown')
+ assert.equal(await page.evaluate(()=>document.activeElement.dataset.act),'ocean')
+ await page.keyboard.press('ArrowDown')
  assert.equal(await page.evaluate(()=>document.activeElement.dataset.act),'single')
  await page.keyboard.press('ArrowDown')
  assert.equal(await page.evaluate(()=>document.activeElement.dataset.act),'campaign')

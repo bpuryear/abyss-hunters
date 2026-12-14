@@ -39,7 +39,7 @@ export function terrain(){
       const bmp=tint.getContext('2d'),img=bmp.createImageData(cols,rows)
       const field=new Float32Array(cols*rows)
       const paths=[new Path2D(),new Path2D()]
-      const interval=scale<.05?.1:scale>.2?.035:.0625
+      const interval=scale<.022?.175:scale<.05?.1:scale>.2?.035:.0625
       for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
         const k=i+j*cols
         const z=relief(anchor.x+(i*step-width/2)/scale,anchor.y-(j*step-height/2)/scale,banks)

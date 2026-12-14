@@ -5,7 +5,7 @@ export function planChart(plan,outer){
   const escape=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
   const round=v=>Math.round(v*10)/10
   const scale=187/Math.max(main.y+main.radius,alternate.y+alternate.radius)
-  const ox=173,oy=249,unit=500*scale
+  const ox=173,oy=249,unit=(plan.deadline>600?2000:500)*scale
   let grid='',ticks=''
   for(const axis of [0,1]){
     const from=axis?oy:ox,limit=axis?295:364
@@ -54,7 +54,7 @@ export function planChart(plan,outer){
     </g>
     <g transform="translate(18 266)" fill="${ivory}">
       <path d="M0 -9V0H${round(unit)}V-9M${round(unit/2)} 0V-6" stroke="${ivory}" stroke-width="1.5" fill="none"/>
-      <text y="-15" font-family="IBM Plex Mono,monospace" font-size="13">500 m</text>
+      <text y="-15" font-family="IBM Plex Mono,monospace" font-size="13">${plan.deadline>600?'2 km':'500 m'}</text>
     </g>
   </svg>`
 }
