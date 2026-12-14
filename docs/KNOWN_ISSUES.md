@@ -17,3 +17,6 @@
 - No Apple hardware, extended session, user listening test, matched commercial comparison or independent human playtest. See REFERENCES.md for research restrictions.
 
 - In 0.16 single-sprint, 20 kn and 16 kn strategies tied in a fresh sample. No claim of general balance. Visual wake history resets at reload and can fold in tight slow turns. The player hull still looks flat in overhead views.
+
+- Coast is a framed planning sheet. The 3D horizon still uses a compressed proxy. Routes average only a few minutes of simulated time. The shore objective is a fictional island. Common-distance external comparisons retain occlusion and perspective. Patrol outlines are schematic, and the beam excludes projecting fittings. The scale tests use our own fleet data and do not establish historical accuracy.
+- Repeated identical watch messages without a change in the first log line may pass through Next event. No first-time user result, external blind comparison or M2 performance result is available.

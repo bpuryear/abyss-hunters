@@ -1,5 +1,5 @@
 import {registerSheet} from './region-ui.js'
-import {regions,fleets} from './regions.js'
+import {regions,fleets,vesselFor} from './regions.js'
 import {cameraEvent,sceneClock,publicFrame,exteriorPose} from './playback.js'
 import {newTheatre,validFleet,nextDay,roster,status} from './breakwater.js'
 import {renderUnits,theatreSheet,subjectName,theatreOrders} from './theatre-ui.js'
@@ -103,6 +103,8 @@ function view(useSea){
   $('game').classList.toggle('exterior',external)
   $('map').hidden=external&&!inset
   $('zoom').hidden=external
+  const historical=s.battle?.c.region!==undefined
+  for(const key of ['coast','local','hulls','common'])act(key).hidden=!historical
   $('sea').hidden=!external
   $('viewTools').hidden=!external
   act('inset').hidden=!external
@@ -111,8 +113,16 @@ function view(useSea){
   act('external').classList.toggle('active',external)
   if(!$("map").hidden)map.draw(s,selectedId)
 }
+let seeking=false,stopReason=''
+function cancelSeek(){
+  if(seeking)rate=1
+  seeking=false
+  stopReason=''
+}
 const recentCourse=[]
 function start(state){
+  act('common').setAttribute('aria-pressed','false')
+  cancelSeek()
   recentCourse.length=0
   visual.reset();previousPose=null;render?.reset()
   focusId=null;selectedId=state.battle?.selected??null;s=state;paused=false;rate=1;acc=0;frames=[];last=performance.now()
@@ -162,6 +172,9 @@ function refresh(){
   if(act('pause').dataset.icon!==icon){
     act('pause').innerHTML='<i data-lucide="'+icon+'"></i>';act('pause').dataset.icon=icon;icons()
   }
+  act('nextEvent').hidden=!s.battle?.assigned
+  act('nextEvent').textContent=seeking?'Stop run':'Next event'
+  act('nextEvent').classList.toggle('active',seeking)
   act('rate').textContent=rate+'×'
   for(const key of document.querySelectorAll('[data-rate]'))key.classList.toggle('active',+key.dataset.rate===rate)
   act('pause').classList.toggle('active',paused)
@@ -214,7 +227,8 @@ function refresh(){
       const watching=$('watch')
       const watchState=focusId&&b.assigned?status(s.contacts.find(v=>v.id===focusId)):focusId?(b.sunk?'Sinking':condition(b.foe).flooding?'Flooding':b.foe.water?'Draining':'Under way'):condition(b.own).summary
       watching.firstElementChild.textContent='Watching '+subjectName(s,focusId)
-      watching.lastElementChild.textContent=watchState
+      const unit=vesselFor(b.c,focusId??'Sable')
+      watching.lastElementChild.textContent=watchState+(unit&&unit.kind!=='site'?' · '+unit.length+' m':'')
       watching.classList.toggle('urgent',watchState.startsWith('Flooding')||['Sinking','Damaged','Lost','Offline'].includes(watchState))
     }
     $('objective').textContent=b.ended?'Secure the gold sector before time runs out.':
@@ -269,6 +283,8 @@ function refresh(){
   $('hint').textContent=(paused?'PAUSED · Space to resume   ':'')+(s.damage||
     (paused?'':external?'Drag to orbit   ·   Scroll to zoom':'Click to steer   ·   Drag to pan   ·   Scroll to zoom'))
   if(external&&paused&&!s.damage)$('hint').textContent=s.battle?'PAUSED · Space to resume':'PAUSED · '+instruction+'  [V] Chart'
+  if(seeking)$('hint').textContent='32× · Running to next event · N to stop'
+  if(paused&&stopReason)$('hint').textContent='PAUSED · '+stopReason
   $('hint').classList.toggle('alarm',!!s.damage||paused)
   updateHelm(s,projection)
   if(!$('map').hidden)map.draw(s,selectedId,projection)
@@ -553,6 +569,15 @@ const actions={
   records,
   log:()=>{show('Watch log','<div id="allLog"></div>');rows($('allLog'),s.log)},
   roster:()=>{$('trackBody').hidden=!$('trackBody').hidden},
+  common:()=>{
+    const on=act('common').getAttribute('aria-pressed')!=='true'
+    act('common').setAttribute('aria-pressed',String(on))
+    render.common(on)
+    refresh()
+  },
+  coast:()=>{map.adjust('coast',s);refresh()},
+  local:()=>{map.adjust('reset',s);refresh()},
+  hulls:()=>{map.adjust('hulls',s);refresh()},
   inset:()=>{inset=!inset;view(true);refresh()},
   start:()=>start(create()),resume:()=>{
     const {state,recovered}=loadPatrol()
@@ -591,8 +616,15 @@ const actions={
   restart:()=>show('Restart patrol?',button('replay','Discard current run and restart'),'Cancel'),
   quit:()=>show('Leave patrol?',button('home','Leave without saving')+button('saveHome','Save and leave'),'Cancel'),
   home,saveHome:()=>savePatrol(s)?home():actions.save(),
-  pause:()=>{paused=!paused;refresh()},
-  rate:()=>{rate=rate===32?1:rate*2;refresh()},
+  nextEvent:()=>{
+    if(!s.battle?.assigned)return
+    if(seeking){cancelSeek();paused=true}
+    else{seeking=true;stopReason='';rate=32;paused=false;last=performance.now()}
+    acc=0
+    refresh()
+  },
+  pause:()=>{cancelSeek();paused=!paused;refresh()},
+  rate:()=>{cancelSeek();rate=rate===32?1:rate*2;refresh()},
   ownCam:()=>{focusId=null;refresh()},
   foeCam:()=>{focusId=s.battle.selected||'C04';refresh()},
   fire:()=>{if(order(s,'fire'))sound.cue('departure');refresh()},
@@ -640,7 +672,7 @@ document.onclick=e=>{
     start(sortie(front,+target.dataset.sector))
     return
   }
-  if(target?.dataset.rate){rate=+target.dataset.rate;refresh();sound?.cue('click');return}
+  if(target?.dataset.rate){cancelSeek();rate=+target.dataset.rate;refresh();sound?.cue('click');return}
   const a=target?.dataset.act
   if(!a)return
   sound??=createSound();sound.cue('click')
@@ -666,13 +698,13 @@ document.onkeydown=e=>{
     return
   }
   if(external&&e.code==='KeyP'){e.preventDefault();setPhoto(true);return}
-  const a={Space:'pause',KeyT:'rate',KeyV:external?'chart':'external',Escape:'menu'}[e.code]
+  const a={Space:'pause',KeyN:'nextEvent',KeyT:'rate',KeyV:external?'chart':'external',Escape:'menu'}[e.code]
   if(a){e.preventDefault();actions[a]()}
 }
 window.onresize=()=>{if(s)refresh()}
-document.onvisibilitychange=()=>{if(document.hidden&&s&&!s.result){if(photo)wasPaused=true;paused=true;refresh()}}
+document.onvisibilitychange=()=>{if(document.hidden&&s&&!s.result){cancelSeek();if(photo)wasPaused=true;paused=true;refresh()}}
 function tick(){
-  const phase=s.phase,danger=s.damage,d=distance()
+  const phase=s.phase,danger=s.damage,d=distance(),entry=s.log[0]
   const active=s.rescue?.active,ready=s.rescue?.ready
   previousPose=publicFrame(s)
   if(!render){
@@ -689,6 +721,12 @@ function tick(){
     return
   }
   if(s.battle){
+    if(seeking&&(entry!==s.log[0]||d>s.goal.radius&&inside(s))){
+      cancelSeek()
+      stopReason=entry!==s.log[0]?s.log[0]:'Arrived at '+s.goal.name
+      paused=true
+      acc=0
+    }
     if(prefs.assist&&s.battle.drive?.cooldown===60){paused=true;acc=0}
     const event=external&&prefs.followHits&&cameraEvent(s)
     if(event){

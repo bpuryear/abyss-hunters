@@ -28,14 +28,16 @@
 <div class="nameplate"><svg><use href="#sable"/></svg>SABLE</div>
 <div class="stations"><button data-act="chart">Chart</button><button data-act="external">External</button><button data-act="brief" aria-label="Patrol orders" title="Patrol orders"><i data-lucide="file-text"></i></button></div>
 <span id="weather"></span><div class="timer"><span id="clock"></span><button data-act="pause" title="Pause or resume (Space)" aria-label="Pause or resume"></button>
+<button data-act="nextEvent" title="Advance at 32× until a watch entry or arrival, then pause (N)" hidden>Next event</button>
 <div class="rates" aria-label="Time compression"><button data-rate="1">1×</button><button data-rate="2">2×</button><button data-rate="4">4×</button><button data-rate="8">8×</button><button data-rate="16">16×</button><button data-rate="32">32×</button></div>
 <button data-act="rate" title="Cycle time compression (T)">1×</button></div>
 </div>
 <div id="stage"><canvas id="sea" hidden></canvas><canvas id="map"></canvas>
-<div id="zoom"><button data-act="in" title="Zoom in">+</button><button data-act="out" title="Zoom out">−</button><button data-act="center" title="Follow Sable"><i data-lucide="locate-fixed"></i></button></div>
+<div id="zoom"><button data-act="coast" hidden>Coast</button><button data-act="local" hidden>Patrol</button><button data-act="hulls" hidden>Hull scale</button><button data-act="in" title="Zoom in">+</button><button data-act="out" title="Zoom out">−</button><button data-act="center" title="Follow Sable"><i data-lucide="locate-fixed"></i></button></div>
 <div id="clearance" hidden></div><div id="hint"></div><output id="stats" hidden></output>
 <div id="watch" hidden><span></span><strong></strong></div>
 <div id="viewTools" hidden>
+<button data-act="common" aria-pressed="false" title="Keep one camera distance across vessels" hidden>Match scale</button>
 <button data-act="inset" hidden>Hide chart</button>
 <button data-act="photo" title="Pause for photo mode (P)">Photo mode</button>
 </div>

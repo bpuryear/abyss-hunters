@@ -151,3 +151,13 @@ The previous fixed full order swept 96 campaigns. A first cut adding .25 heat pe
 The fresh test rejected a universal advantage for a single sprint. The 11,597 sampled active saves in that test reloaded exactly. See evidence/v16. The browser forecast predicted a trip in 43 simulation seconds, paused on it, restored the cooldown from disk and completed it with a changed order.
 
 An independent blind comparison of turn-a and turn-b at 960×540 preferred B for its connected, curved foam. Both are internal renders. B drew criticism for grain, brightness and flat hull detail. Turn-final attenuates the foam and has no independent score. This is a scripted turn with 36 actual helm ticks, not a performance test or comparison with a commercial game. Renderer samples are retained for 38 seconds even across accelerated ticks and first opening External.
+
+### 0.17 · camera scale and meaningful stops
+
+An independent measurement found 36 model lengths within 0.11% of the game's registry. The first camera still filled roughly the same fraction of the frame for the Pacific 100 m and 222.1 m ships. Measured bounds and the default projection are now regression tested. The first attempt at a minimum orbit failed the 179 m ship clearance test. Separating minimum radius from normal framing restored the relative-size difference.
+
+A reviewer confirmed that the 84 m museum view and local plan agree with their 50 m rulers. In the first common-distance comparison the 179 m ship appeared about 1.4 times the length of the 127 m ship but the background vessel merged with it. Raised the comparison orbit to 0.21 radians. The second pair shows separate silhouettes. At 1280×720 the first chart also clipped All clear and crowded two labels. Final event capture shows a visible status and separate labels. A leader now identifies the true position of a displaced traffic symbol. Museum instructions moved above the button row.
+
+The offline test used the Iceland patrol, paused, entered an order, and ran to the next event. It paused at 00:18 on the damage report. The same script switched ships in External and captured a wide chart. The first external test timed out when a local camera flag shadowed shader source. Renaming that flag restored rendering. See evidence/v17 for the final runs.
+
+The 288-start scripted distance sweep recorded 200 successes. Median successful route was 1,219.49 m and 184 simulated seconds. Median vessel-relative distance was 15.206 hull lengths. Scripted samples show a short action radius. They do not measure enjoyment. Longer playable transit remains open.

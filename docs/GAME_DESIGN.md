@@ -69,3 +69,9 @@ The historical orders sheet publishes three area forecasts for each of five days
 ### Historical drive endurance
 
 Version 7 sorties expose a fictional heat reserve. Each second above 16 kn adds half the excess of the lower of commanded and actual speed. A cruise order immediately starts cooling at 1.5 points per second. At 100, propulsion cuts back toward 8 kn for 60 seconds, respecting lower orders and damage. A player can change the queued order during cooldown. Helm projections use the same rules and ignore future incidents. The event pause option stops time on a trip. Versions 4–6 finish without this gauge.
+
+### Scale and pacing
+
+Hull meshes use metres. A default orbit distance proportional to length raised to 0.72 allows longer vessels to take up more screen space. A minimum orbit protects close approaches to long models. The comparison orbit uses a common distance, retaining perspective and occlusion. The orthographic register comparison is the precise alternative. At wide chart scales, glyphs have a minimum readable size. Once Sable projects to at least 36 pixels, surface and submarine symbols change to length and beam outlines. The navigable local action remains within the larger planning sheet.
+
+Next event uses the simulation clock at 32× and checks the latest report and entry into the return circle after each tick. It pauses on the first change and restores normal speed. It does not predict hidden events or change campaign state outside the normal simulation.

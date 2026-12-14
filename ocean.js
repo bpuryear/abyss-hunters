@@ -1,3 +1,4 @@
+import {orbitDistance} from './scale.js'
 import {wakeTrail} from './wake.js'
 import {floatPose,seaShader as swell} from './float.js'
 import {squall} from './squall.js'
@@ -653,6 +654,7 @@ export function createOcean(canvas){
  cloud.setAttribute('position',new T.BufferAttribute(dust,3))
  const snow=new T.Points(cloud,new T.PointsMaterial({color:0x91d6df,size:.12,transparent:true,opacity:.37,fog:false}))
  scene.add(snow)
+ let sharedOrbit=false
  let a=2.18,e=.105,r=105,az=a,el=e,rad=r,last,drag
  canvas.style.touchAction='none'
  canvas.addEventListener('pointerdown',ev=>{canvas.setPointerCapture(ev.pointerId);drag=ev})
@@ -728,9 +730,9 @@ export function createOcean(canvas){
      if(!force&&cached===key)return
      cached=key
    }else cached=''
-   const lengthScale=(vesselFor(b?.c,focus?.id??'Sable')?.length??105)/105
-   const framing=focus?.kind==='site'?1.23:Math.max(.64,lengthScale)
-   camera.position.setFromSphericalCoords(rad*framing*Math.max(1,1.62*h/Math.max(1,w-2*offset)),Math.PI/2-el,az+focusAngle+.025*Math.sin(t*.24))
+   const unit=vesselFor(b?.c,focus?.id??'Sable')
+   const orbit=orbitDistance(unit?.length??105,focus?.kind==='site',sharedOrbit,rad)
+   camera.position.setFromSphericalCoords(orbit*Math.max(1,1.62*h/Math.max(1,w-2*offset)),Math.PI/2-el,az+focusAngle+.025*Math.sin(t*.24))
    camera.position.add(origin)
    camera.position.y+=(focus?.kind==='site'?8:3)+.46*Math.cos(t*.36)
    underwater.position.copy(origin)
@@ -873,8 +875,14 @@ export function createOcean(canvas){
    cached=''
  }
  render.cut=()=>{cut=true}
+ render.common=enabled=>{
+   sharedOrbit=enabled
+   render.preset(enabled?'beam':'low')
+   if(enabled){rad=r=105;az=a=-Math.PI/2;el=e=.21}
+ }
  render.sample=trail.sample
  render.reset=()=>{
+   sharedOrbit=false
    trail.reset()
    cut=false
    render.preset('low')

@@ -386,3 +386,19 @@ dialog.paper.war:has(.met){width:min(94vw,1010px);padding:1rem 1.5rem}
  .met .shipping td{padding-bottom:.32rem}
  .war:has(.met) h2{margin-bottom:.6rem}
 }
+#zoom button[data-act=coast],#zoom button[data-act=local],#zoom button[data-act=hulls]{padding:0 8px;font:500 12px var(--mono)}
+#viewTools button[aria-pressed=true]{background:#d4ceae;color:#192425}
+@media(max-width:1470px){
+  #zoom:has([data-act=coast]:not([hidden]))~#hint{bottom:50px}
+}
+#hint{max-width:52%;white-space:normal;text-align:center}
+@media(max-width:1210px){
+  #top:has([data-act=nextEvent]:not([hidden])) .nameplate svg{display:none}
+}
+#map.overview:not([hidden])~#hint:not(.alarm){display:none}
+@media(max-height:800px){
+  #battle:has(#traffic:not([hidden])) .stamp{padding:.2rem 0}
+  #battle:has(#traffic:not([hidden])) #report{margin:.16rem 0}
+  #battle:has(#traffic:not([hidden])) #faults{margin:.05rem 0 .22rem}
+  #battle:has(#traffic:not([hidden])) #cutaway svg{max-height:52px}
+}

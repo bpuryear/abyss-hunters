@@ -1,0 +1,30 @@
+// All distances are metres. The common view keeps one orbit across subjects.
+export function orbitDistance(length,site,common,radius){
+  if(common)return radius*2.4
+  if(site)return radius*1.23
+  const ratio=length/105
+  return Math.max(radius*Math.max(.72,ratio**.72,.87*ratio),length*.5+10)
+}
+export function gridSpacing(pxPerKm){
+  return [50,100,200,500,1000,2000,5000,10000,20000,50000].find(m=>m*pxPerKm>=58000)??50000
+}
+export function planform(c,unit,scale,ink,fill){
+  const a=unit.length*scale/2,b=unit.beam*scale/2
+  c.lineWidth=1
+  c.fillStyle=fill
+  c.strokeStyle=ink
+  c.beginPath()
+  if(unit.kind==='sub')c.ellipse(0,0,b,a,0,0,2*Math.PI)
+  else{
+    c.moveTo(0,-a)
+    c.quadraticCurveTo(b,-a*.76,b,-a*.4)
+    c.lineTo(b,a*.78)
+    c.quadraticCurveTo(b,a,0,a)
+    c.quadraticCurveTo(-b,a,-b,a*.78)
+    c.lineTo(-b,-a*.4)
+    c.quadraticCurveTo(-b,-a*.76,0,-a)
+  }
+  c.fill();c.stroke()
+  c.fillStyle=ink
+  c.fillRect(-b*.56,-a*.12,b*1.12,a*.25)
+}

@@ -1,3 +1,5 @@
+import {gridSpacing,planform} from './scale.js'
+import {vesselFor,regions} from './regions.js'
 import {occupied} from './traffic.js'
 import {coasts} from './coasts.js'
 import {centers} from './centers.js'
@@ -9,7 +11,15 @@ export function chart(canvas, steer, select){
   let hits=[]
   const c=canvas.getContext('2d')
   let zoom=1,follow=false,focus={x:4100,y:2900},scale,w,h,drag
+  let repaint,historical=false,overview=false
   function adjust(action,state){
+    if(action==='coast'){
+      follow=false;zoom=.078
+      const [east,north]=centers[state.battle.c.region][state.battle.index]
+      focus={x:-east*1000,y:-north*1000}
+      return
+    }
+    if(action==='hulls'){zoom=26;follow=true;return}
     if(action==='reset'&&state?.battle?.assigned){
       zoom=1.62;follow=false;focus={x:180,y:460};return
     }
@@ -22,29 +32,46 @@ export function chart(canvas, steer, select){
     }
     if(action==='reset'){zoom=1;follow=false;focus={x:4100,y:2900}}
     else if(action==='center') follow=true
-    else zoom=Math.max(.5,Math.min(8,zoom*(action==='in'?1.3:1/1.3)))
+    else zoom=Math.max(historical ? .07 : .5,Math.min(historical?48:8,zoom*(action==='in'?1.3:1/1.3)))
   }
-  canvas.onwheel=e=>{e.preventDefault();adjust(e.deltaY<0?'in':'out')}
+  canvas.onwheel=e=>{
+    e.preventDefault()
+    const previous=zoom
+    adjust(e.deltaY<0?'in':'out')
+    if(!follow&&scale){
+      const shift=(1-previous/zoom)/scale
+      focus={x:focus.x+(e.offsetX-w/2)*shift,y:focus.y-(e.offsetY-h/2)*shift}
+    }
+    repaint?.()
+  }
   canvas.onpointerdown=e=>{
     canvas.setPointerCapture(e.pointerId)
     drag={x:e.offsetX,y:e.offsetY,start:focus}
   }
+  function over(v,e){
+    const x=e.offsetX-v.x,y=e.offsetY-v.y
+    if(Math.hypot(x,y)<18||e.offsetX>=v.l&&e.offsetX<=v.r&&Math.abs(e.offsetY-v.ly)<12)return true
+    if(!v.half)return false
+    const a=v.heading*Math.PI/180
+    return Math.abs(x*Math.cos(a)+y*Math.sin(a))<v.beam+4&&Math.abs(x*Math.sin(a)-y*Math.cos(a))<=v.half
+  }
   canvas.onpointermove=e=>{
     if(!drag){
-      canvas.style.cursor=hits.some(v=>Math.hypot(e.offsetX-v.x,e.offsetY-v.y)<18)?'pointer':'crosshair'
+      canvas.style.cursor=hits.some(v=>over(v,e))?'pointer':'crosshair'
       return
     }
     const dx=e.offsetX-drag.x,dy=e.offsetY-drag.y
     if(Math.hypot(dx,dy)>5||drag.moved){
       drag.moved=true;follow=false
       focus={x:drag.start.x-dx/scale,y:drag.start.y+dy/scale}
+      repaint?.()
     }
   }
   canvas.onpointercancel=()=>drag=null
   canvas.onpointerup=e=>{
-    const hit=hits.find(v=>Math.hypot(e.offsetX-v.x,e.offsetY-v.y)<18 ||
-      (e.offsetX>=v.l&&e.offsetX<=v.r&&Math.abs(e.offsetY-v.ly)<12))
-    if(drag&&!drag.moved&&hit&&select)select(hit.id)
+    const hit=hits.find(v=>over(v,e))
+    if(drag&&!drag.moved&&overview){zoom=1.62;focus={x:180,y:460};follow=false;repaint?.()}
+    else if(drag&&!drag.moved&&hit&&select)select(hit.id)
     else if(drag&&!drag.moved)steer({x:focus.x+(e.offsetX-w/2)/scale,y:focus.y-(e.offsetY-h/2)/scale})
     drag=null
   }
@@ -92,13 +119,15 @@ export function chart(canvas, steer, select){
     w=canvas.clientWidth;h=canvas.clientHeight
     if(!w||!h)return
     const mini=h<300||w<315
+    historical=s.battle?.c.region!==undefined
+    repaint=()=>draw(s,selectedId,projection)
     const ratio=Math.min(devicePixelRatio,2)
     if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){
       canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)
     }
     c.setTransform(ratio,0,0,ratio,0,0)
     if(follow)focus={x:s.x,y:s.y}
-    scale=zoom*Math.min((w-(mini?14:36))/12400,(h-(mini?20:82))/10200)
+    scale=(mini&&historical?1.62:zoom)*Math.min((w-(mini?14:36))/12400,(h-(mini?20:82))/10200)
     if(scale<=0)return
     relief(c,s.hazards,focus,w,h,scale,ratio)
     const region=s.battle?.c.region
@@ -108,6 +137,20 @@ export function chart(canvas, steer, select){
       c.fillStyle='#655f46'
       c.strokeStyle='#c8ba82'
       c.lineWidth=1.2
+      const left=X((-90-east)*1000),top=Y((65-north)*1000)
+      const width=180000*scale,height=130000*scale
+      // Mask the edge of the source survey so a clipped polygon never
+      // reads as a ruler-straight coast.
+      c.fillStyle='#0b1417'
+      c.beginPath()
+      c.rect(0,0,w,h)
+      c.rect(left,top,width,height)
+      c.fill('evenodd')
+      if(zoom<.46&&!mini){
+        c.fillStyle='#102026aa'
+        c.fillRect(left,top,width,height)
+      }
+      c.fillStyle='#655f46'
       for(const ring of coasts[region]){
         c.beginPath()
         for(const [x,y] of ring)c.lineTo(X((x-east)*1000),Y((y-north)*1000))
@@ -115,9 +158,11 @@ export function chart(canvas, steer, select){
         c.fill()
         c.stroke()
       }
+      c.strokeStyle='#748581'
+      c.strokeRect(left,top,width,height)
       c.restore()
     }
-    const km=scale*1000,step=km<34?2000:km>165?500:1000,unit=step*scale
+    const km=scale*1000,step=gridSpacing(km),unit=step*scale
     const ink='#b1beb2',grid='#93b2a332'
     const small='13px "IBM Plex Mono", monospace'
     c.textAlign='center'
@@ -137,6 +182,32 @@ export function chart(canvas, steer, select){
     rose()
     }
     const x=X(s.x),y=Y(s.y),g=s.goal,gx=X(g.x),gy=Y(g.y)
+    const own=vesselFor(s.battle?.c,'Sable')
+    const physical=!mini&&own&&scale*own.length>=36
+    overview=historical&&!mini&&zoom<.46
+    canvas.classList.toggle('overview',overview)
+    if(overview){
+      hits=[]
+      const [east,north]=centers[region][s.battle.index]
+      const area=regions[region]
+      c.textAlign='left'
+      label(area.coast.toUpperCase(),22,h-119,cream,sans)
+      label('KM FROM PATROL ORIGIN  ·  CLICK TO RETURN',22,h-99,ink,small)
+      for(const [i,[ex,ny]] of centers[region].entries()){
+        const a=X((ex-east)*1000),b=Y((ny-north)*1000)
+        const active=i===s.battle.index
+        const tint=active?gold:cream
+        circle(a,b,active?18:11,tint,'#112427')
+        if(active){
+          line(x,y,gx,gy,gold)
+          circle(x,y,3,mint,mint)
+          circle(gx,gy,3,gold)
+        }
+        label('0'+(i+1)+(active?'  PATROL':''),a+(active?24:16),b+5,tint,small)
+      }
+      ruler()
+      return
+    }
     const vessels=[s,...s.contacts]
     const bankLabels=[]
     for(const a of s.hazards){
@@ -214,7 +285,7 @@ export function chart(canvas, steer, select){
     const goalY=gy-radius<54?gy+radius+22:gy-radius-13
     if(!mini&&traffic&&!s.battle.index){
       c.textAlign=traffic.diverted?'right':'left'
-      label(stationLabel(g),gx,goalY,gold,sans)
+      label(stationLabel(g),gx,goalY+(goalY<gy?-19:0),gold,sans)
       c.textAlign='center'
     }else if(!mini&&traffic?.diverted){
       c.textAlign='left'
@@ -256,7 +327,8 @@ export function chart(canvas, steer, select){
     }
     hits=[]
     for(const v of s.contacts){
-      const a=X(v.x),b=Y(v.y),color=v.role==='Traffic'?mint:v.kind==='site'?'#f5c384':v.kind==='sub'?'#ffae96':'#bddeed'
+      let a=X(v.x)
+      const b=Y(v.y),color=v.role==='Traffic'?mint:v.kind==='site'?'#f5c384':v.kind==='sub'?'#ffae96':'#bddeed'
       const selected=v.id===selectedId
       if(s.battle?.sunk&&v.id==='C04'||v.loss===2){
         const ink=selected?cream:'#acaba2'
@@ -272,6 +344,26 @@ export function chart(canvas, steer, select){
       if(mini){
         circle(a,b,3,color,selected?cream:color)
         hits.push({id:v.id,x:a,y:b})
+        continue
+      }
+      if(!physical&&v.role==='Traffic'&&s.contacts.some(other=>other!==v&&Math.hypot(a-X(other.x),b-Y(other.y))<29)){
+        // Separate only the chart glyph. Mark the true position at the end of a leader.
+        const shifted=a>135?a-46:a+46
+        line(shifted,b,a,b,color)
+        circle(a,b,2,color,color)
+        a=shifted
+      }
+      const unit=vesselFor(s.battle?.c,v.id)
+      if(physical&&unit?.kind!=='site'){
+        c.save();c.translate(a,b);c.rotate(v.heading*Math.PI/180)
+        planform(c,unit,scale,selected?cream:color,selected?'#856653':'#28444b')
+        c.restore()
+        const end=unit.length*scale/2
+        const lx=a+Math.abs(Math.sin(v.heading*Math.PI/180))*end+unit.beam*scale/2+9
+        c.textAlign='left'
+        const tag=v.name.toUpperCase()+' · '+unit.length+' m'
+        label(tag,lx,b+4,color,small)
+        hits.push({id:v.id,x:a,y:b,l:lx,r:lx+c.measureText(tag).width,ly:b,heading:v.heading,half:end,beam:unit.beam*scale/2})
         continue
       }
       c.setLineDash([3,4])
@@ -302,17 +394,28 @@ export function chart(canvas, steer, select){
     }
     c.save();c.translate(x,y);c.rotate(s.heading*Math.PI/180)
     if(mini)c.scale(.55,.55)
+    if(physical){
+      planform(c,own,scale,mint,'#2c6152')
+      c.restore()
+      c.textAlign='center'
+      label('SABLE · '+own.length+' m',x,y+own.length*scale/2+23,mint,sans)
+      ruler()
+      return
+    }
     circle(0,0,15,mint,'#122923')
     c.beginPath();c.moveTo(0,-12);c.lineTo(7,9);c.lineTo(0,5);c.lineTo(-7,9);c.closePath();c.fillStyle=mint;c.fill()
     c.restore()
     if(mini)return
     c.textAlign='center';label('SABLE',x,y+33,mint,sans)
-    c.textAlign='left'
-    const bar=unit*(unit>140?.5:1)
-    const baseline=h-48
-    label((bar/km).toFixed(2).replace(/\.?0+$/,'')+' km',22,baseline-11,ink)
-    c.strokeStyle=ink;c.strokeRect(22,baseline-5,bar,5)
-    for(let j=0;j<4;j+=2)c.fillRect(22+j*bar/4,baseline-5,bar/4,5)
+    ruler()
+    function ruler(){
+      c.textAlign='left'
+      const bar=unit*(unit>140?.5:1)
+      const baseline=h-48
+      label((bar/km<.999?Math.round(bar/scale)+' m':Number((bar/km).toFixed(2))+' km')+(physical?' · HULL SCALE':''),22,baseline-11,ink)
+      c.strokeStyle=ink;c.strokeRect(22,baseline-5,bar,5)
+      for(let j=0;j<4;j+=2)c.fillRect(22+j*bar/4,baseline-5,bar/4,5)
+    }
   }
   return {draw,adjust}
 }

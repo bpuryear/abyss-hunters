@@ -1,4 +1,7 @@
 // Museum only. Every opening owns a fresh model and independent damage state.
+// Keep a common horizontal span between ship changes for this session.
+const commonSpan=330
+let comparing=false
 export function drydock(host,unit,year){
   const stage=document.createElement('div')
   stage.className='vessel-study'
@@ -10,22 +13,29 @@ export function drydock(host,unit,year){
     .vessel-study .study-tools button{padding:4px 8px;margin:0;width:auto;min-width:26px;color:#d6dbd2;background:#1a292bec;font:inherit;line-height:17px;box-shadow:none;border:1px solid #617171}
     .vessel-study .study-tools button:hover{color:white;border-color:#e2d6b4}
     .vessel-study .study-tools button[aria-pressed=true]{background:#d7cba9;color:#142725;border-color:#d7cba9}
-    .vessel-study .study-hint{margin-left:auto;padding-right:7px}
+    .vessel-study .study-hint{position:absolute;bottom:43px;left:12px;color:#e6e8df;text-shadow:1px 1px 2px #122323}
     .vessel-study .study-key{margin-right:4px}
+    .vessel-study .study-hint+button{margin-left:auto}
     .vessel-study .study-mark{position:absolute;top:10px;left:12px;text-shadow:1px 1px 2px #112225;font:500 11px var(--mono,monospace);letter-spacing:.07em}
+    .vessel-study .study-scale{position:absolute;right:12px;top:10px;font:500 11px var(--mono,monospace);text-align:right;text-shadow:1px 1px 2px #112225;pointer-events:none}
+    .vessel-study .study-scale::after{content:"";display:block;height:5px;margin-top:2px;border-inline:1px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%) bottom/50% 3px repeat-x;border-bottom:1px solid currentColor}
+    .vessel-study .study-hint{white-space:nowrap;overflow:hidden;min-width:0;text-overflow:ellipsis}
+    .vessel-study .study-tools button{white-space:nowrap;flex:none}
     @media(max-width:740px){.vessel-study .study-hint{font-size:0}.vessel-study .study-tools button{padding:4px 5px}.vessel-study .study-key{display:none}}
   </style>
   <canvas aria-label="Vessel model. Arrow keys rotate, plus and minus zoom, Home resets." tabindex="0"></canvas>
   <div class="study-mark">Preparing model…</div>
+  <div class="study-scale"></div>
   <div class="study-tools">
     <span class="study-key">Condition</span>
     <button type="button" aria-pressed="true">Intact</button>
     <button type="button" aria-pressed="false">Damaged</button>
     <button type="button" aria-pressed="false">Severe</button>
-    <span class="study-hint">Drag to orbit · Scroll to zoom</span>
+    <span class="study-hint">Drag orbit · Scroll zoom</span>
     <button type="button" aria-label="Zoom out">−</button>
     <button type="button" aria-label="Zoom in">+</button>
     <button type="button">Reset</button>
+    <button type="button" aria-pressed="${comparing}" title="Show every vessel broadside at the same scale. Zoom or reset to leave comparison.">Compare · 330 m</button>
   </div>`
   host.replaceChildren(stage)
   const canvas=stage.querySelector('canvas'),label=stage.querySelector('.study-mark')
@@ -98,13 +108,28 @@ export function drydock(host,unit,year){
     shade.rotation.x=-Math.PI/2
     shade.position.y=floor.position.y+.01
     scene.add(shade)
-    label.textContent=unit.length+' m × '+unit.beam+' m'
-    let yaw=.28,pitch=.19,zoom=1,drag=null
+    label.textContent=unit.length+' m × '+unit.beam+' m hull beam'
+    const scale=stage.querySelector('.study-scale')
+    let yaw=comparing?0:.28,pitch=comparing?0:.19,zoom=1,drag=null,baseSpan=null
+    function magnify(factor){
+      // Leave comparison without a jump to fit, even on the smallest hull.
+      if(comparing)baseSpan=commonSpan
+      comparing=false
+      zoom*=factor
+    }
     function render(){
       frame=0
       if(disposed||!stage.isConnected||!stage.clientHeight||!stage.clientWidth)return
       const aspect=stage.clientWidth/stage.clientHeight
-      const span=Math.max(length*1.16,(size.y+length*.095)*aspect*1.16)/zoom
+      const fit=Math.max(length*1.16,(size.y+length*.095)*aspect*1.16)
+      const span=comparing?commonSpan:(baseSpan??fit)/zoom
+      controls[6].setAttribute('aria-pressed',String(comparing))
+      // Choose a round metric interval under one fifth of the view width.
+      const max=span*.2
+      const decade=10**Math.floor(Math.log10(max))
+      const metres=decade*(max>=5*decade?5:max>=2*decade?2:1)
+      scale.textContent=metres+' m'
+      scale.style.width=(stage.clientWidth*metres/span)+'px'
       const half=span*.5
       Object.assign(camera,{left:-half,right:half,top:half/aspect,bottom:-half/aspect})
       camera.updateProjectionMatrix()
@@ -115,7 +140,7 @@ export function drydock(host,unit,year){
       renderer.render(scene,camera)
     }
     function draw(){
-      zoom=T.MathUtils.clamp(zoom,.62,4)
+      zoom=T.MathUtils.clamp(zoom,.62,baseSpan?Math.max(4,baseSpan*3/length):4)
       pitch=T.MathUtils.clamp(pitch,-1.5,1.5)
       if(!frame&&!disposed)frame=requestAnimationFrame(render)
     }
@@ -123,9 +148,15 @@ export function drydock(host,unit,year){
       if(i<3){
         model.userData.setDamage(i)
         controls.slice(0,3).forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)))
-      }else if(i===3)zoom/=1.2
-      else if(i===4)zoom*=1.2
-      else{yaw=.28;pitch=.19;zoom=1}
+      }else if(i===3)magnify(1/1.2)
+      else if(i===4)magnify(1.2)
+      else{
+        comparing=i===6&&!comparing
+        yaw=comparing?0:.28
+        pitch=comparing?0:.19
+        zoom=1
+        baseSpan=null
+      }
       draw()
     }
     controls.forEach((button,i)=>button.addEventListener('click',()=>action(i),{signal:listeners.signal}))
@@ -141,7 +172,7 @@ export function drydock(host,unit,year){
       draw()
     })
     on('lostpointercapture',()=>{drag=null})
-    on('wheel',e=>{e.preventDefault();zoom*=Math.exp(-e.deltaY*(e.deltaMode ? .05 : .0012));draw()})
+    on('wheel',e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*(e.deltaMode ? .05 : .0012)));draw()})
     on('keydown',e=>{
       const {key}=e
       if(key==='ArrowLeft')yaw-=.15

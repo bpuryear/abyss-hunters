@@ -103,3 +103,11 @@ Run `npm test`, `npm run build` and `npm run offline`. Then run `node tools/stan
 In new historical patrols, watch the heat forecast below the speed dial. Click **16 kn cruise** to cool down before a forced slowdown. The watch logs the event. Use **Pause on events** to stop on the cooldown.
 
 Reproduce with `node tools/drive.js` against the offline build, `node tools/drive-balance.js` and `START=501 node tools/drive-balance.js`. For the wake capture run `URL=http://localhost:3016 node tools/wake-turn.js` with Vite on that port.
+
+### Camera, chart and pacing
+
+Historical patrols open on **Patrol**. Use **Coast** to place the action on the 180 × 130 km sheet and **Hull scale** to follow Sable at close range. The plan views and scale bar use the same metre coordinates. In External, select **Match scale** before switching subjects to keep camera distance consistent. In the register, **Compare · 330 m** fixes the horizontal span for comparison across ships.
+
+Press **N** or click **Next event** in Breakwater to run until the next watch entry or arrival. Press it again to stop. Every intermediate second is simulated. Space resumes at 1× after the event.
+
+Run `node tools/scale.js` against the offline build and `node tools/scale-distance.js` for the patrol distance sweep. See [scale and interaction research](docs/SCALE_RESEARCH.md).
