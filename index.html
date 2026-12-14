@@ -32,7 +32,20 @@
 <div id="stage"><canvas id="sea" hidden></canvas><canvas id="map"></canvas>
 <div id="zoom"><button data-act="in" title="Zoom in">+</button><button data-act="out" title="Zoom out">−</button><button data-act="center" title="Follow Sable"><i data-lucide="locate-fixed"></i></button></div>
 <div id="clearance" hidden></div><div id="hint"></div><output id="stats" hidden></output>
+<div id="viewTools" hidden>
 <button data-act="inset" hidden>Hide chart</button>
+<button data-act="photo" title="Pause for photo mode (P)">Photo mode</button>
+</div>
+<div id="photoTools" hidden>
+<span id="subject"></span>
+<button data-act="switchBoat">Switch boat</button>
+<select id="orbit" aria-label="Camera angle">
+<option value="free">Free orbit</option><option value="low">Waterline</option><option value="quarter">Quarter</option>
+<option value="beam">Broadside</option><option value="bow">Bow</option><option value="overhead">Overhead</option>
+</select>
+<button data-act="capture">Save PNG</button>
+<button data-act="leavePhoto">Return</button>
+</div>
 </div>
 <aside>
 <article class="orders">

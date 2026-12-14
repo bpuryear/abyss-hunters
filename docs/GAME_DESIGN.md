@@ -43,3 +43,7 @@ Command heading in degrees clockwise from north, 0–28 kn and 0–220 m depth. 
 ## Scope
 
 A fixed-step patrol with limited seeded variation. The escape leg tests passage timing and depth management after the rival withdraws. Glass Tide has no pursuit or crew progression. The automated pilot demonstrates winnability and checks rule changes. It cannot establish pacing or enjoyment.
+
+## Exterior time
+
+Pause holds the moment while the player inspects the scene. The camera can move independently. Photo mode temporarily hides the instruments, with five fixed angles and a free orbit. Returning retains the chosen viewpoint. Waterline is the starting view for silhouette contrast. Quarter shows more wake. Departures, impacts, damage and flooding use the same timeline in ordinary and photographic views. No photo changes campaign state.

@@ -50,3 +50,9 @@ Run `node tools/north.js` against the running game to play a full campaign with 
 
 
 Run `node tools/rival.js` on the development server for the two Rime outcomes and a mid-race reload. Run `node tools/crew-trials.js` for a timing sweep and paired comparison with the earlier orbit. [Rival on station](docs/evidence/v6/race-countdown.png) · [Time sheet](docs/evidence/v6/race-lost.png).
+
+## Exterior photography
+
+Press V for the exterior, then P for photo mode. Drag and scroll to compose the shot or choose a preset. In North Line, Switch boat changes the subject. Save PNG exports the viewport at full CSS resolution without instruments, even in Economy. P or Escape returns to the previous pause state. Switching tabs keeps the patrol paused.
+
+After building the standalone file, run `node tools/photo.js` for the surface pause, camera, download and clock checks. With the dev server running, `SEA=1 node tools/north.js` exercises the campaign exterior and compares two exports during flooding.

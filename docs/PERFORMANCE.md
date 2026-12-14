@@ -35,3 +35,7 @@ The [renderer microbenchmark](OCEAN.md) uses a different workload. With the dev 
 ## 0.3 scope
 
 The chart now caches terrain and the exterior uses a wider canvas with an optional interactive inset. The 0.2 results above are historical. Repeat the same protocol for this build before drawing performance conclusions.
+
+## Frozen views in 0.7
+
+The renderer skips unchanged frames after a paused camera settles. Capture forces a draw before reading the WebGL buffer. Economy uses full viewport resolution during photography. RAF counts during pause measure browser callbacks and are unsuitable for reporting gameplay throughput. No new sustained M2 result.

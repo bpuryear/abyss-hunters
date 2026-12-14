@@ -1,3 +1,4 @@
+import {sceneClock,publicFrame,exteriorPose} from './playback.js'
 import {raceHold} from './rival.js'
 import {readFront,writeFront} from './checkpoint.js'
 import {diagram} from './diagram.js'
@@ -53,6 +54,8 @@ function home(){
   document.title='Project Abyss'
 }
 options();home()
+const visual=sceneClock()
+let previousPose,photo=false,wasPaused=false
 let selectedId=null, inset=true,focusId=null,register=''
 const updateHelm=mountHelm($('helm'),(key,value)=>{order(s,key,value);refresh()})
 const bearing=point=>Math.atan2(point.x-s.x,point.y-s.y)*180/Math.PI
@@ -74,6 +77,7 @@ function view(useSea){
   $('map').hidden=external&&!inset
   $('zoom').hidden=external
   $('sea').hidden=!external
+  $('viewTools').hidden=!external
   act('inset').hidden=!external
   act('inset').textContent=inset?'Hide chart':'Show chart'
   act('chart').classList.toggle('active',!external)
@@ -81,6 +85,7 @@ function view(useSea){
   if(!$("map").hidden)map.draw(s,selectedId)
 }
 function start(state){
+  visual.reset();previousPose=null;render?.reset()
   focusId=null;selectedId=null;s=state;paused=false;rate=1;acc=0;frames=[];last=performance.now()
   $('mission').textContent=missionName(s)
   document.title='Project Abyss — '+missionName(s)
@@ -366,7 +371,49 @@ function campaign(){
   show('North Line',command(front,writeFront(front),checkpoint.recovered),'')
   checkpoint.recovered=false
 }
+function setPhoto(on){
+  if(on===photo||!external)return
+  photo=on
+  if(on){wasPaused=paused;paused=true}
+  else paused=wasPaused
+  $('game').classList.toggle('photo',on)
+  $('photoTools').hidden=!on
+  $('viewTools').hidden=on
+  act('switchBoat').hidden=!s.battle
+  $('subject').textContent=focusId?s.battle.rival:'Sable'
+  $('orbit').value='free'
+  act('capture').textContent='Save PNG'
+  if(on)act('leavePhoto').focus({preventScroll:true})
+  else act('photo').focus({preventScroll:true})
+  refresh()
+}
+$('orbit').onchange=e=>render.preset(e.target.value)
+for(const event of ['pointermove','wheel'])$('sea').addEventListener(event,e=>{
+  if(photo&&(event==='wheel'||e.buttons))$('orbit').value='free'
+})
+function drawSea(wall,force=false){
+  const sidebar=s.battle&&!photo?$('battle').offsetWidth+14:0
+  render(exteriorPose(previousPose,s,acc),visual.time,prefs.eco&&!photo,focusId,sidebar,wall,force,paused)
+}
+function capture(){
+  const name=$('subject').textContent+'-'+s.time+'s.png'
+  // Read on the drawing frame, before WebGL discards the buffer.
+  drawSea(performance.now()/1000,true)
+  $('sea').toBlob(blob=>{
+    if(!blob){act('capture').textContent='Retry PNG';return}
+    const url=URL.createObjectURL(blob)
+    const a=document.createElement('a')
+    a.href=url;a.download='Abyss-'+name;a.click()
+    setTimeout(()=>URL.revokeObjectURL(url),15000)
+  },'image/png')
+}
 const actions={
+  photo:()=>setPhoto(true),leavePhoto:()=>setPhoto(false),capture,
+  switchBoat:()=>{
+    focusId=focusId?null:'C04'
+    $('subject').textContent=focusId?s.battle.rival:'Sable'
+    refresh()
+  },
   campaign,returnLine:campaign,
   restoreWar:()=>{const {state}=loadPatrol();if(state?.battle)start(state);else home()},
   refit:()=>{front=advance(front,0,null);campaign()},
@@ -477,14 +524,20 @@ document.onkeydown=e=>{
     return
   }
   if(!s||panel.open||e.repeat||s.result)return
+  if(photo){
+    if(['Escape','KeyP'].includes(e.code)){e.preventDefault();setPhoto(false)}
+    return
+  }
+  if(external&&e.code==='KeyP'){e.preventDefault();setPhoto(true);return}
   const a={Space:'pause',KeyT:'rate',KeyV:external?'chart':'external',Escape:'menu'}[e.code]
   if(a){e.preventDefault();actions[a]()}
 }
 window.onresize=()=>{if(s)refresh()}
-document.onvisibilitychange=()=>{if(document.hidden&&s&&!s.result){paused=true;refresh()}}
+document.onvisibilitychange=()=>{if(document.hidden&&s&&!s.result){if(photo)wasPaused=true;paused=true;refresh()}}
 function tick(){
   const phase=s.phase,danger=s.damage,d=distance()
   const active=s.rescue?.active,ready=s.rescue?.ready
+  previousPose=publicFrame(s)
   step(s)
   if(s.battle?.cue)sound.cue(s.battle.cue)
   if(s.result){
@@ -507,17 +560,18 @@ function tick(){
   }
 }
 function frame(now){
-  const dt=now-last;last=now
+  const dt=Math.max(0,now-last);last=now
   sound?.update(s,!s||paused||panel.open,prefs.muted?0:prefs.volume)
   if(s){
     if(!paused&&!panel.open){
+      visual.advance(dt,false)
       acc+=Math.min(dt,1000)*rate/1000
       if(acc>=1){
         while(acc>=1&&!paused&&!s.result){acc--;tick()}
         refresh()
       }
     }
-    if(external&&!panel.open)render(s,now/1000,prefs.eco,focusId,s.battle?$('battle').offsetWidth+14:0)
+    if(external&&!panel.open)drawSea(now/1000)
     if(prefs.stats){
       frames.push(dt);if(frames.length>600)frames.shift()
       if(now-updated>500){

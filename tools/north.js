@@ -42,6 +42,23 @@ try{
         await click('fire')
         await wait('#battle.leaking')
         await shot('leak')
+        await click('ownCam')
+        await click('photo')
+        await p.waitForTimeout(2400)
+        const frozen=await p.innerText('#clock')
+        async function leakPhoto(name){
+          const download=p.waitForEvent('download')
+          await click('capture')
+          const file=await download
+          await file.saveAs('results/'+name+'.png')
+          return (await import('node:fs/promises')).readFile(await file.path())
+        }
+        const first=await leakPhoto('flooding')
+        await p.waitForTimeout(1300)
+        assert(first.equals(await leakPhoto('flooding-repeat')),'Flooding effects moved in photo mode')
+        assert.equal(await p.innerText('#clock'),frozen)
+        await click('leavePhoto')
+        console.log('Identical flooding photos at',frozen)
         await click('repair')
         await click('ownCam')
         await shot('own')

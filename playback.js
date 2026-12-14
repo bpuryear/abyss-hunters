@@ -1,0 +1,40 @@
+// Visual effects run at normal speed during time compression. The orbit has
+// its own real-time input clock so a frozen scene can still be inspected.
+export function sceneClock(){
+  let seconds=0
+  return {
+    get time(){return seconds},
+    advance(elapsedMs,stopped){
+      if(!stopped)seconds+=Math.max(0,Math.min(1000,elapsedMs))/1000
+      return seconds
+    },
+    reset(){seconds=0}
+  }
+}
+
+export function positionOf(v){
+  return {x:v.x,y:v.y,depth:v.depth,heading:v.heading,speed:v.speed}
+}
+
+export function publicFrame(s){
+  return {...positionOf(s),contacts:s.contacts.map(c=>({...positionOf(c),id:c.id}))}
+}
+
+function blend(prev,current,f){
+  if(!prev)return current
+  const mix=k=>prev[k]+(current[k]-prev[k])*f
+  const arc=(current.heading-prev.heading+540)%360-180
+  return {...current,x:mix('x'),y:mix('y'),depth:mix('depth'),
+    heading:(prev.heading+arc*f+360)%360,speed:mix('speed')}
+}
+
+// Only interpolate disclosed continuous poses. Events, damage, track
+// admission and disappearance remain authoritative on the simulation tick.
+export function exteriorPose(previous,current,fraction){
+  if(!previous)return current
+  const f=Math.max(0,Math.min(fraction,1))
+  const view=blend(previous,current,f)
+  if(current.battle)view.contacts=current.contacts.map(c=>
+    blend(previous.contacts.find(old=>old.id===c.id),c,f))
+  return view
+}

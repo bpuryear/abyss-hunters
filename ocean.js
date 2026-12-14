@@ -624,7 +624,9 @@ export function createOcean(canvas){
  const origin=new T.Vector3(),target=new T.Vector3()
  let transit=0,focusAngle=0,sunkAt=null,previousTime=-1,effects
  let previousOffset=-1
- return function render(s,t,eco=false,focusId=null,sidebar=0){
+ let cached=''
+ function render(s,t,eco=false,focusId=null,sidebar=0,wall=t,force=false,frozen=false){
+
    const w=canvas.clientWidth,h=canvas.clientHeight
    if(!w||!h)return
    const scale=eco?Math.min(.5,480/w):1
@@ -636,9 +638,9 @@ export function createOcean(canvas){
      camera.setViewOffset(w,h,offset,0,w,h)
      previousOffset=offset
    }
-   const dt=Math.max(0,t-(last??t))
+   const dt=Math.max(0,wall-(last??wall))
    const k=1-Math.exp(-10*dt)
-   last=t
+   last=wall
    az+=(a-az)*k;el+=(e-el)*k;rad+=(r-rad)*k
    const depth=s.depth+2.3,b=s.battle
    const publicTrack=c=>c.confidence>=.85 &&
@@ -659,6 +661,15 @@ export function createOcean(canvas){
    origin.copy(target).multiplyScalar(transit*transit*(3-2*transit))
    const angle=focus?(s.heading-focus.heading)*Math.PI/180:0
    focusAngle+=Math.atan2(Math.sin(angle-focusAngle),Math.cos(angle-focusAngle))*blend
+   // Once an orbit settles a paused view needs no more GPU work.
+   const settled=Math.abs(az-a)+Math.abs(el-e)+Math.abs(rad-r)<.0001 &&
+     transit===(focus?1:0)&&Math.abs(Math.sin((angle-focusAngle)/2))<.00001
+   if(frozen&&settled){
+     az=a;el=e;rad=r;focusAngle=angle
+     const key=[t,width,height,offset,focusId,a,e,r,s.time,b?.departure].join('|')
+     if(!force&&cached===key)return
+     cached=key
+   }else cached=''
    camera.position.setFromSphericalCoords(rad*Math.max(1,1.62*h/Math.max(1,w-2*offset)),Math.PI/2-el,az+focusAngle+.025*Math.sin(t*.24))
    camera.position.add(origin)
    camera.position.y+=3+.46*Math.cos(t*.36)
@@ -744,4 +755,19 @@ export function createOcean(canvas){
      origin.y+3+shake*Math.sin(t*61),origin.z-6*Math.cos(focusAngle))
    renderer.render(scene,camera)
  }
+ render.preset=pose=>{
+   const poses={low:[2.18,.105,105],quarter:[2.18,.205,105],beam:[Math.PI/2,.04,122],bow:[2.82,-.11,95],overhead:[1.57,1.28,145]}
+   if(!Object.hasOwn(poses,pose))return
+   ;[a,e,r]=poses[pose]
+   az=a;el=e;rad=r
+   cached=''
+ }
+ render.reset=()=>{
+   render.preset('low')
+   transit=0;focusAngle=0;last=undefined;sunkAt=null;previousTime=-1
+   target.set(0,0,0)
+   foam(null,0,0)
+   effects?.forEach(effect=>effect(null,null))
+ }
+ return render
 }
