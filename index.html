@@ -11,9 +11,10 @@
 <div class="project">PROJECT</div><h1>ABYSS</h1>
 <nav aria-label="Main menu">
 <button data-act="resume" hidden>Continue patrol</button>
+<button data-act="campaign">North Line campaign</button>
 <button data-act="dock" hidden>Sound Passage</button>
-<button data-act="start">New patrol</button>
-<button data-act="brief">Patrol orders</button>
+<button data-act="start">Glass Tide</button>
+<button data-act="brief">Glass Tide orders</button>
 <button data-act="records">Service record</button>
 <button data-act="settings">Options</button>
 </nav></section>
@@ -42,6 +43,10 @@
 <progress max="1" id="progress"></progress>
 <div class="dist"><span id="range"></span><span id="eta"></span></div>
 <button data-act="course">Set course</button>
+<div id="battle" hidden>
+<div id="score"></div>
+<div id="commands"><button data-move="press">Press</button><button data-move="brace">Brace</button><button data-move="torpedo">Torpedo</button><button data-move="commit">Commit</button></div>
+<div id="report"></div></div>
 <div id="choice" hidden><label>Runa · 6 survivors</label><p id="estimate"></p><button data-act="divert">Divert to rescue</button></div>
 </div>
 </article>

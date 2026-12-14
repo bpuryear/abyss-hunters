@@ -57,11 +57,12 @@ function compass() {
     <text y="-28" font-size="13" text-anchor="middle">N</text></g>`
 }
 
-function marker([name,x,y],value) {
+function marker([name,x,y],value,push) {
   const ink=value<0?rust:value>0?navy:'#414239'
   const shape=value<0?'M0 -10L10 0 0 10 -10 0Z':'M-8 -8H8V8H-8Z'
   const symbol=value===0?'<circle r="7"/>':`<path d="${shape}" fill="${Math.abs(value)===2?ink:paper}"/>`
   return `<g transform="translate(${x} ${y})" fill="${ink}">
+    ${push?`<path d="M-5 -51L0 -46L5 -51V-32L10 -35L0 -18L-10 -35L-5 -32Z" fill="${rust}" stroke="${paper}" stroke-width="1.6"/>`:''}
     <g stroke="${ink}" stroke-width="1.7" fill="${paper}"><circle r="14"/>${symbol}</g>
     <circle r="2" fill="${Math.abs(value)===2?paper:ink}"/>
     <text y="37" font-size="19" font-weight="bold" fill="${navy}">${name}</text>
@@ -69,7 +70,7 @@ function marker([name,x,y],value) {
   </g>`
 }
 
-export function warMap(c) {
+export function warMap(c,push=-1) {
   if(!stations.every((_,i)=>Number.isInteger(c.front[i]) && Math.abs(c.front[i])<=2)) return ""
   const turn=Number.isSafeInteger(c.turn)?c.turn:1
   const grid=Array.from({length:16},(_,i)=>`M${25+i*40} 6v223${i<5?`M6 ${37+i*40}h638`:''}`).join('')
@@ -92,6 +93,6 @@ export function warMap(c) {
     <text x="84" y="41" letter-spacing="2" font-size="16" font-weight="bold">NORTH LINE</text>
     <text x="85" y="60" font-size="13" letter-spacing="1" font-family="var(--mono,monospace)">TURN ${String(turn).padStart(2,'0')}</text>
     <polyline points="${stations.map(([,x,y])=>[x,y]).join(' ')}" fill="none" stroke="${navy}" stroke-width="2" stroke-dasharray="7 4"/>
-    <g text-anchor="middle">${stations.map((s,i)=>marker(s,c.front[i])).join('')}</g>
+    <g text-anchor="middle">${stations.map((s,i)=>marker(s,c.front[i],i===push)).join('')}</g>
   </svg>`
 }

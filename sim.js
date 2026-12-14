@@ -1,3 +1,4 @@
+import {deploy,contest,choose} from './battle.js'
 // Glass Tide. Each tick is one second. Only the chart's contacts are public tracks.
 import * as passage from './passage.js'
 
@@ -56,6 +57,12 @@ export function create(seed=1987) {
   return s
 }
 
+export function sortie(c,index){
+  const s=create((c.seed+Math.imul(c.turn,713)+index*197)>>>0)
+  deploy(s,c,index)
+  return s
+}
+
 export function nextPatrol(previous,refit) {
   if (previous?.result!=='win' || previous.operation || !['yard','rush'].includes(refit))
     throw new Error('Sound Passage requires a Glass Tide victory and a refit choice.')
@@ -85,6 +92,7 @@ function offerRescue(s) {
 
 export function order(s,key,value) {
   if (s.result) return
+  if (s.battle && key==='move') return choose(s,value)
   if (key==='divert') {
     const r=s.rescue
     if (!r || s.rescued) return
@@ -102,6 +110,7 @@ export function order(s,key,value) {
   }
   if (key==='repair') {
     if (s.repairing || !s.repairs || s.hull>=100) return
+    if(s.battle&&s.battle.due-s.time<=60)s.battle.crewBusy=true
     s.repairs--
     s.repairing=60
     s.targetSpeed=0
@@ -252,12 +261,23 @@ export function step(s) {
   s.storm=s.operation ? .8+.16*Math.sin(s.time/155) : .35+.6*Math.sin(s.time/570)**2
   if (!s.operation && s.time===450) report(s,'Heavy seas building. Stay at least 15 m below.')
   helm(s)
+  if(s.battle){
+    damage(s)
+    contest(s,report,finish,random)
+    return
+  }
   if (s.operation) passage.sail(s,move)
   else fleet(s)
   damage(s)
   if (s.operation) passage.resolve(s,report,finish)
   else mission(s)
   if (s.time%5===0 || s.result) observe(s)
+  if(s.operation?.leg===2){
+    const ferry=s.world.vessels[1]
+    s.contacts=s.contacts.filter(v=>v.id!==ferry.id)
+    s.contacts.push({...ferry,confidence:1})
+    s.contacts.sort((a,b)=>a.id.localeCompare(b.id))
+  }
 }
 
 // Project current orders without evolving the world or observing hidden actors.

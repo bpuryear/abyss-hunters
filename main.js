@@ -1,3 +1,7 @@
+import {newFront,advance,sectors} from './front.js'
+import {watch,command,doctrine,validFront} from './campaign.js'
+import {inside} from './battle.js'
+import {sortie} from './sim.js'
 import '@fontsource/libre-baskerville/latin-400.css'
 import '@fontsource/libre-franklin/latin-400.css'
 import '@fontsource/libre-franklin/latin-600.css'
@@ -18,6 +22,9 @@ const panel=$('panel')
 const read=key=>{try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
 const write=(key,data)=>{try{localStorage.setItem(key,JSON.stringify(data));return true}catch{return false}}
 const dockKey='abyss.dock.1'
+const warKey='abyss.line.1'
+let front=read(warKey)
+if(!validFront(front))front=newFront()
 let port,pending
 try{port=decodeDock(localStorage.getItem(dockKey))}catch{port=null}
 let prefs={volume:.65,muted:false,assist:true,scale:100,stats:false,eco:false,...read('options')}
@@ -30,7 +37,12 @@ function options(){
 }
 function home(){
   s=null;panel.close();$('game').hidden=true;$('home').hidden=false
-  act('resume').hidden=!loadPatrol().state
+  const saved=loadPatrol().state
+  act('resume').hidden=!saved
+  const older=saved?.battle&&JSON.stringify(saved.battle.c)!==JSON.stringify(front)
+  act('resume').textContent=older?'Earlier checkpoint':'Continue patrol'
+  if(older)act('campaign').after(act('resume'))
+  else act('campaign').before(act('resume'))
   act('dock').hidden=!port
   const visible=document.querySelectorAll('nav button:not([hidden])')
   document.querySelectorAll('nav .preferred').forEach(b=>b.classList.remove('preferred'))
@@ -70,13 +82,14 @@ function start(state){
   document.querySelector('aside').scrollTo(0,0)
   $('trackBody').hidden=false
   $('home').hidden=true;$('game').hidden=false;panel.close()
-  map.adjust('reset');view(false);sound.cue('start');refresh()
+  map.adjust('reset',s);view(false);sound.cue('start');refresh()
 }
 const button=(a,t)=>`<button data-act="${a}">${t}</button>`
 function show(title,html,back='Close'){
+  panel.classList.toggle('war',title==='North Line')
   const passage=title==='Sound Passage'
   panel.classList.toggle('dispatch-book',passage)
-  panel.classList.toggle('paper',passage||title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
+  panel.classList.toggle('paper',title==='North Line'||title==='Campaign seed'||title==='Battle orders'||passage||title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
   panel.innerHTML='<h2>'+title+'</h2>'+html+(back?button('close',back):'')
   if(!panel.open)panel.showModal()
   panel.scrollTop=0
@@ -149,6 +162,28 @@ function refresh(){
   $('progress').value=s.progress
   $('progress').hidden=s.phase==='escape'&&!diverting||s.progress===0&&remaining>0
   $('count').textContent=s.operation?s.operation.leg+' / 2 marked':s.phase==='escape'?'Recorder aboard':'Rival claim '+Math.floor(s.pressure)+'%'
+  $('battle').hidden=!s.battle
+  if(s.battle){
+    const b=s.battle,w=watch(s)
+    $('objective').textContent=w.text
+    $('schedule').hidden=false
+    $('schedule').classList.toggle('late',b.intent==='strike')
+    $('schedule').textContent=w.status
+    $('score').textContent=w.score
+    $('progress').hidden=false
+    $('report').textContent=b.report
+    if(b.crewBusy)$('objective').textContent='Crew on repairs. This watch’s order is forfeited. '+b.rival+' · '+b.intent
+    $('count').textContent=w.supply
+    act('course').textContent=inside(s)?s.targetSpeed?'Order stop':'Battle orders':'Steer for '+s.goal.name
+    for(const key of document.querySelectorAll('[data-move]')){
+      const move=key.dataset.move
+      key.hidden=move==='commit'?!b.pending:move==='torpedo'&&b.pending
+      key.disabled=b.crewBusy||move==='torpedo'&&!b.ammo
+      if(move==='torpedo')key.textContent='Torpedo '+b.ammo
+      key.classList.toggle('armed',b.choice===move)
+      key.setAttribute('aria-pressed',b.choice===move)
+    }
+  }
   updateContacts()
   rows($('history'),s.log.slice(0,8))
   $('hint').textContent=(paused?'PAUSED · Space to resume   ':'')+(s.damage||
@@ -197,8 +232,8 @@ function records(){
   for(const entry of history){
     if(!entry||!Number.isFinite(entry.time))continue
     const row=document.createElement('p')
-    const name=entry.passage?'Sound Passage':'Glass Tide'
-    const report=entry.passage?(entry.win?'Ferry escorted':'Passage lost'):(entry.win?'Delivered':'Failed')
+    const name=sectors[entry.sector]|| (entry.passage?'Sound Passage':'Glass Tide')
+    const report=Number.isInteger(entry.sector)?(entry.win?'Victory':'Defeat'):entry.passage?(entry.win?'Ferry escorted':'Passage lost'):(entry.win?'Delivered':'Failed')
     row.textContent=name+' · '+clock(entry.time)+' · '+report+' · '+Math.ceil(entry.hull)+'% hull'+(entry.people?' · Six '+(entry.win?'returned':'aboard'):'')
     if(Number.isInteger(entry.seed)){
       const note=document.createElement('small')
@@ -210,7 +245,7 @@ function records(){
 }
 // Replaying a leg preserves the operation seed and the cost of the departure choice.
 function replay(){
-  start(s.operation?nextPatrol({...s.operation.prior,result:'win'},s.operation.refit):create(s.seed))
+  start(s.battle?sortie(s.battle.c,s.battle.index):s.operation?nextPatrol({...s.operation.prior,result:'win'},s.operation.refit):create(s.seed))
 }
 function dock(){
   pending=s?.operation?{...s.operation.prior,result:'win'}:port
@@ -221,8 +256,20 @@ function dock(){
 function summary(){
   const won=s.result==='win'
   const history=read('history')
-  const entry={time:s.time,win:won,people:s.rescued,hull:s.hull,seed:s.seed,passage:!!s.operation,yard:s.operation?.refit==='yard'}
+  const entry={sector:s.battle?.index,time:s.time,win:won,people:s.rescued,hull:s.hull,seed:s.battle?.c.seed??s.seed,passage:!!s.operation,yard:s.operation?.refit==='yard'}
   write('history',[entry,...(Array.isArray(history)?history:[])].slice(0,10))
+  if(s.battle){
+    const b=s.battle
+    front=advance(b.c,b.index,{win:won,hull:s.hull,ammo:b.ammo,repairs:s.repairs})
+    const ok=write(warKey,front)
+    show(won?'Sector secured':'Sector lost',
+      '<label>North Line · '+s.goal.name+'<span>Turn '+b.c.turn+'</span></label><p id="reason"></p>'+
+      '<p>'+front.report+'</p><div class="summary"><span>Control</span><b>Sable '+b.ours+' — '+b.rival+' '+b.theirs+
+      '</b><span>Hull</span><b>'+Math.ceil(s.hull)+'%</b><span>Torpedoes left</span><b>'+b.ammo+
+      '</b></div>'+(ok?'':'<p>Progress is temporary. Storage unavailable.</p>')+button('returnLine',front.result?'Campaign result':'Next deployment'),'')
+    $('reason').textContent=b.report+' '+s.reason
+    return
+  }
   let details,follow=''
   if(s.operation){
     const op=s.operation
@@ -246,7 +293,16 @@ function summary(){
     follow+button('replay','Replay patrol')+button('home','Title screen'),'')
   $('reason').textContent=s.reason
 }
+function campaign(){
+  home()
+  show('North Line',command(front,write(warKey,front)),'')
+}
 const actions={
+  campaign,returnLine:campaign,
+  restoreWar:()=>{const {state}=loadPatrol();if(state?.battle)start(state);else home()},
+  refit:()=>{front=advance(front,0,null);campaign()},
+  newWar:()=>show('Campaign seed','<p>Replace the current campaign with a new front. The manual patrol save is separate.</p><div class="seed"><label for="series">Series</label><input id="series" type="number" required min="0" max="4294967295" value="'+crypto.getRandomValues(new Uint32Array(1))[0]+'">'+button('shuffle','Randomize')+'</div>'+button('replace','Begin campaign')+button('returnLine','Keep current campaign'),''),
+  replace:()=>{if($('series').reportValidity()){front=newFront($('series').valueAsNumber);campaign()}},
   dock,debriefDock:dock,replay,
   rush:()=>start(nextPatrol(pending,'rush')),
   yard:()=>start(nextPatrol(pending,'yard')),
@@ -261,13 +317,16 @@ const actions={
   inset:()=>{inset=!inset;view(true);refresh()},
   start:()=>start(create()),resume:()=>{
     const {state,recovered}=loadPatrol()
+    if(state?.battle&&JSON.stringify(state.battle.c)!==JSON.stringify(front)){
+      return show('Older campaign','Finishing this saved patrol will replace the current North Line campaign.'+button('restoreWar','Resume older campaign'),'Cancel')
+    }
     if(!state||state.result)return show('Save unavailable','A playable snapshot could not be found.')
     start(state)
     if(recovered)show('Previous save restored','The newest save could not be read. Resuming from '+clock(s.time)+'.','Continue')
   },
   mute:()=>{prefs.muted=!prefs.muted;options()},
   full:async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{show('Fullscreen unavailable','Try opening the game in a separate browser window.')} },
-  brief:()=>s?.operation?show('Sound Passage',passageBrief(s)):show('Operation Glass Tide',`<label>North Atlantic · 17 October 1987</label>
+  brief:()=>s?.battle?show('Battle orders',doctrine):s?.operation?show('Sound Passage',passageBrief(s)):show('Operation Glass Tide',`<label>North Atlantic · 17 October 1987</label>
   <p>The survey ship Runa has gone silent. Take Sable to her last report, retrieve the recorder before Kestrel claims it, then return within 45 minutes.</p>
   <p><strong>Recovery.</strong> Stay in the marked circle for 35 seconds. At the recorder, hold 30–60 m and slow to 6 kn or less for 90 seconds. Start slowing about 1 km out.</p>
   <p><strong>Optional rescue.</strong> Return directly or divert for six survivors. Stop inside the rescue circle, wait for Wren and surface for 90 seconds. Heavy seas can still damage Sable.</p>
@@ -296,6 +355,10 @@ const actions={
   rate:()=>{rate=rate===32?1:rate*2;refresh()},
   repair:()=>{order(s,'repair');refresh()},
   course:()=>{
+    if(s.battle&&inside(s)){
+      if(!s.targetSpeed)return actions.brief()
+      order(s,'speed',0);refresh();return
+    }
     if(buoyApproach()){
       order(s,'speed',10);order(s,'depth',20);refresh()
     }else if(s.rescue?.active&&distance()<=s.goal.radius&&s.targetSpeed>0){
@@ -318,6 +381,14 @@ const actions={
 }
 document.onclick=e=>{
   const target=e.target.closest('button')
+  if(target?.dataset.sector!==undefined){
+    sound??=createSound()
+    start(sortie(front,+target.dataset.sector))
+    return
+  }
+  if(target?.dataset.move){
+    order(s,'move',target.dataset.move);sound.cue('click');refresh();return
+  }
   if(target?.dataset.rate){rate=+target.dataset.rate;refresh();sound?.cue('click');return}
   const a=target?.dataset.act
   if(!a)return
@@ -346,11 +417,15 @@ document.onvisibilitychange=()=>{if(document.hidden&&s&&!s.result){paused=true;r
 function tick(){
   const phase=s.phase,danger=s.damage,d=distance()
   const active=s.rescue?.active,ready=s.rescue?.ready
+  const previous=s.battle?.round
   step(s)
   if(s.result){
     sound.cue(s.result)
     summary()
     return
+  }
+  if(s.battle&&s.battle.round!==previous){
+    sound.cue('start');paused=true;acc=0;view(false);return
   }
   if(!prefs.assist)return
   const nearRecorder=phase==='recover'&&d>1100&&distance()<=1100&&s.speed>6

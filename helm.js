@@ -90,7 +90,8 @@ export function mountHelm(container,command){
     hull.textContent=Math.ceil(s.hull)+'%'
     bar.style.width=s.hull+'%'
     bar.style.background=s.hull<50?'#ef8969':s.hull<100?'var(--hot)':'#9ad5b0'
+    repair.title=s.battle&&s.battle.due-s.time<=60?'Repairs forfeit the next order, including a pending attack.':'Stop engines for 60 seconds and restore up to 25 hull points'
     repair.disabled=!!s.repairing||!s.repairs||s.hull===100
-    repair.textContent=s.repairing?'Repairing '+s.repairing+' s':'Repair ('+s.repairs+')'
+    repair.textContent=s.repairing?'Repairing '+s.repairing+' s':s.battle&&s.battle.due-s.time<=60?'Skip & repair':'Repair ('+s.repairs+')'
   }
 }

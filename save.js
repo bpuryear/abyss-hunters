@@ -1,3 +1,5 @@
+import {validFront} from './campaign.js'
+import {moves} from './battle.js'
 // Keep the original storage key and read earlier Glass Tide snapshots.
 const primary = 'abyss.1'
 const backup = primary + '.backup'
@@ -29,7 +31,22 @@ function validPrior(prior, seed) {
     && [0, 6].includes(prior.rescued)
 }
 
+function validBattle(s){
+  const b=s.battle
+  return !s.operation && validFront(b.c) && !b.c.result && b.c.hull>0 &&
+    count(b.index,4) && count(b.ammo,b.c.ammo) && count(b.focus,2) &&
+    count(b.round,10) && b.due===240+60*b.round && s.time<b.due &&
+    count(b.ours,2) && count(b.theirs,2) && count(b.strength,5) && b.strength>0 &&
+    typeof b.crewBusy==='boolean' && typeof b.pending==='boolean' && moves.includes(b.choice) &&
+    (b.choice!=='commit'||b.pending) && (b.choice!=='torpedo'||(!b.pending&&b.ammo>0)) &&
+    ['guard','strike','advance'].includes(b.intent) && label(b.rival) &&
+    typeof b.report==='string' && ['contest','approach'].includes(s.phase) &&
+    s.deadline===840 && !s.rescue && !s.result && s.contacts?.length===1 &&
+    s.contacts[0].id==='C04' && Array.isArray(s.world?.vessels) && s.world.vessels.length===0
+}
+
 function validMission(s) {
+  if(s.battle!=null)return validBattle(s)
   const op = s.operation
   if (op == null) {
     return s.deadline === 2700 && ['survey','recover','escape'].includes(s.phase)
@@ -66,7 +83,7 @@ function valid(s) {
     && Array.isArray(s.contacts) && s.contacts.length <= 4 && s.contacts.every(track)
     && Array.isArray(s.hazards) && s.hazards.length === 3
     && s.hazards.every(h => zone(h) && bounded(h.limit, 220))
-    && zone(s.goal) && validWorld(s.world)
+    && zone(s.goal) && (s.battle!=null || validWorld(s.world))
 }
 
 function decode(raw) {

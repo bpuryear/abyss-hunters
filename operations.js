@@ -2,7 +2,7 @@ import {routeCard} from './routecard.js'
 
 const two=n=>String(n).padStart(2,'0')
 export const clock=n=>two(Math.floor(n/60))+':'+two(n%60)
-export const missionName=s=>s.operation?'Sound Passage':'Glass Tide'
+export const missionName=s=>s.battle?s.goal.name+' Sound':s.operation?'Sound Passage':'Glass Tide'
 
 // All readable route information comes from the signed orders, never world.vessels.
 export function passageBrief(s){
@@ -34,7 +34,9 @@ export function gateOrders(s,remaining){
   const {hold,seconds,leg}=s.operation
   if(leg>=2)return 'Meet Orla at 15–25 m. Her position changes as she sails. Correct your course as needed.'
   if(remaining>0&&Math.hypot(s.goal.x-s.x,s.goal.y-s.y)>1100)
-    return 'Reach '+s.goal.name+' ahead of Orla. Set depth 20 m now. Slow to 10 kn at 1.1 km.'
+    return (s.targetDepth<15||s.targetDepth>22?'Set depth 20 m. ':'')+
+      (s.targetSpeed<18?'Increase speed to 20 kn for '+s.goal.name+'. ':'Reach '+s.goal.name+' ahead of Orla. ')+
+      'Slow to 10 kn at 1.1 km.'
   if(s.targetSpeed<8||s.targetSpeed>12||s.targetDepth<15||s.targetDepth>25)
     return 'Order 10 kn and 20 m. Stay inside the buoy circle for '+(hold-seconds)+' s.'
   if(remaining>0)return 'Enter the circle at 8–12 kn and 15–25 m. Hold for '+(hold-seconds)+' s.'
@@ -42,7 +44,7 @@ export function gateOrders(s,remaining){
 }
 export function schedule(s,eta){
   const {leg,gates,hold,seconds}=s.operation
-  if(leg>=2)return {text:'Meet Orla in '+clock(Math.max(0,s.deadline-s.time)),urgent:false}
+  if(leg>=2)return {text:'Meet Orla by '+clock(s.deadline),urgent:false}
   const left=Math.max(0,gates[leg].by-s.time)
   const urgent=left<(eta||0)+hold-seconds
   return {text:'Orla arrives in '+clock(left),urgent}

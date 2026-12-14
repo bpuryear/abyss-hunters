@@ -189,3 +189,22 @@ dialog.paper .seed label{border:none;margin:0}
  h1{font-size:min(7.6vw,90px)}
  .title{top:46%}
 }
+dialog.paper.war{width:min(94vw,724px);padding:1.2rem 1.65rem}
+.war p{margin:.6rem 0;font-size:.91rem}
+.war svg{margin-top:.75rem}
+.stationsheet,.ports,#commands{display:flex;gap:5px}
+.stationsheet button,.ports button{padding:.7rem .2rem}
+.stationsheet small{display:block;font:500 .86rem var(--mono);margin-top:.25rem}
+.stationsheet .threat,#commands .armed{background:#803d29;color:#fff3cd}
+.ports button{color:#263b32;border-color:#667268;background:transparent;font-weight:400}
+.ports button:hover{background:#fff3}
+#battle{border-top:1px solid #263b3266;margin-top:.6rem}
+#battle button{padding:.56rem .2rem}
+#score{font:.82rem var(--mono);padding:.52rem 0}
+#report:not(:empty){font-size:.82rem;margin-top:.6rem;line-height:1.4}
+@media(max-width:600px){
+ dialog.paper.war{padding:.85rem}
+ .stationsheet button,.ports button{font-size:.75rem}
+ .ports{flex-wrap:wrap}
+ .ports button{width:auto;flex:1}
+}

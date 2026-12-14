@@ -5,7 +5,10 @@ export function chart(canvas, steer, select){
   let hits=[]
   const c=canvas.getContext('2d')
   let zoom=1,follow=false,focus={x:4100,y:2900},scale,w,h,drag
-  function adjust(action){
+  function adjust(action,state){
+    if(action==='reset'&&state?.battle){
+      zoom=2.05;follow=false;focus={x:state.goal.x*.68,y:state.goal.y*.67};return
+    }
     if(action==='reset'){zoom=1;follow=false;focus={x:4100,y:2900}}
     else if(action==='center') follow=true
     else zoom=Math.max(.5,Math.min(8,zoom*(action==='in'?1.3:1/1.3)))
@@ -105,6 +108,7 @@ export function chart(canvas, steer, select){
     }
     const x=X(s.x),y=Y(s.y),g=s.goal,gx=X(g.x),gy=Y(g.y)
     const vessels=[s,...s.contacts]
+    const bankLabels=[]
     for(const a of s.hazards){
       const cx=X(a.x),cy=Y(a.y),r=a.radius*scale
       circle(cx,cy,r,rust,'#bd573422')
@@ -114,8 +118,10 @@ export function chart(canvas, steer, select){
       if(mini)continue
       const busy=vessels.some(v=>Math.abs(X(v.x)-cx)<74&&Math.abs(Y(v.y)-cy)<40)
       const ly=busy?cy-r-26:cy
+      bankLabels.push(()=>{
       if(km>=38)label(a.name,cx,ly-4,'#ffd0ab','14px "Libre Baskerville",serif' )
       label('≤'+a.limit+' m',cx,ly+(km>=38?14:4),'#ffc19e')
+      })
     }
     if(s.rescue&&!s.rescued){
       const alt=s.rescue.active?rendezvous:s.rescue
@@ -164,6 +170,8 @@ export function chart(canvas, steer, select){
       }
       last={x:a,y:b}
     }
+    c.textAlign='center'
+    for(const draw of bankLabels)draw()
     if(warning){
       const a=X(warning.x),b=Y(warning.y)
       circle(a,b,9,'#ff9254','#662e1e')
@@ -196,7 +204,8 @@ export function chart(canvas, steer, select){
       const left=a>w-64||(a<x&&x-a<75&&Math.abs(b-y)<42)
       c.textAlign=left?'right':'left'
       const l=a+(left?-60:28)
-      label(v.id,left?l+30:l,b+5,selected?cream:color)
+      const tag=s.battle?s.battle.rival.toUpperCase():v.id
+      if(!(s.operation?.leg===2&&v.id==='C02'))label(tag,left?l+30:l,b+5,selected?cream:color)
       hits.push({id:v.id,x:a,y:b,l,r:l+30,ly:b})
     }
     c.save();c.translate(x,y);c.rotate(s.heading*Math.PI/180)
