@@ -9,3 +9,9 @@
 ## 0.2 changes
 
 forecast copies only helm inputs and pose, projects the existing helm function for 360 ticks and reports the first depth conflict. It excludes future traffic, weather damage and order changes. The chart shows minute dots. The alternate return goal and tug station are public scenario data. Wren navigates independently once the recorder is aboard. The saved transfer clock survives a change of objective. The browser now uses [validated checkpoints](SAVES.md). Weather may damage a surfaced boat throughout a transfer.
+
+## 0.3 changes
+
+helm.js owns the compass and calibrated range controls. It sends orders through the same order function and reflects actual and requested values separately. chart.js shares focus and selected IDs between full and inset views. terrain.js caches an illustrative contour layer with margins for panning. Repaint when moving beyond the margins or changing viewport or zoom. The forecast remains independent of this decorative relief.
+
+The service record stores up to ten local summaries under history. It records a patrol only when the simulation ends and does not modify loadouts or unlock missions. A browser without persistent storage can still play. The standalone packaging test serves one artifact from memory and rejects any other request.

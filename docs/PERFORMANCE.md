@@ -31,3 +31,7 @@ Same short 1440×900, 1×, default full-detail Chromium protocol and Linux guest
 External cadence improved from 0.97 to 2.68 FPS on this software renderer and the measured JS heap increased. This remains far below playable. The small chart change could be ordinary run variation. No M2 test.
 
 The [renderer microbenchmark](OCEAN.md) uses a different workload. With the dev server running use node tools/sea-profile.js. Set ECO=1 to request the optional lower-resolution mode. In the final lighting pass, isolated 960×540 synchronized warm medians were [232 and 1180 ms](evidence/v2/isolated.jsonl) at 38 m and at the surface. [Concurrent testing](evidence/v2/concurrent.jsonl) gave 304 and 2518 ms. The final lighting is more expensive underwater than the 130 ms first optimization. Kept the lighting because the review favored hull readability and the median remained well below the original 1010 ms. Surface improvement remains uncertain. All numbers are short shared-host observations.
+
+## 0.3 scope
+
+The chart now caches terrain and the exterior uses a wider canvas with an optional interactive inset. The 0.2 results above are historical. Repeat the same protocol for this build before drawing performance conclusions.

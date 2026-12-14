@@ -34,3 +34,7 @@ One evaluator saw two randomized pairs per round. All are 960×540 stills at 18 
 |c896a71|38|old / [new](evidence/v2/sea38.png)|Loss|Win|Win|Win|Win, moderate confidence|
 
 The judge found blocky reflections and banding in round one, with very dark hulls in both versions. After horizon filtering and animated hull illumination the reviewer found improved scale and form. Bright foam, angular reflections and stretched overhead ripples remain. The baseline won underwater ocean texture twice. Include an upward-looking camera and a different evaluator next time. No category advances a tier based on these stills. Keep the simulation at 2, campaign at 0 and the remaining categories at 1 pending broader tests.
+
+## 0.3 UI evaluation
+
+The original interface failed the user's art direction review. Independent agents identified generic action styling, excessive uppercase text and control crowding. Revised stills and control tests are recorded in PLAYTESTS.md. The functional compass and scale tests support operability, but the reviewers were aware of the revision and no uncoached human session has been completed. Retain UI at 1 for now. No new competitive verdict.
