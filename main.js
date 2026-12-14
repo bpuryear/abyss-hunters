@@ -1,3 +1,5 @@
+import {updateCrew} from './patch-ui.js'
+import {patchOffer} from './patch.js'
 import {prepareCrossing} from './crossing.js'
 import {eventReadout,updateWatchLine} from './watch-line.js'
 import {watchReport} from './voyage.js'
@@ -263,10 +265,10 @@ function refresh(){
     $('battle').classList.toggle('leaking',condition(b.own).flooding)
     $('faults').textContent=condition(b.own).summary
     const nextRepair=repairPlan(b.own,b.priority)
-    $('repairEffect').hidden=!nextRepair||(!s.repairs&&!s.repairing)
+    $('repairEffect').hidden=!!b.patch?.remaining||!nextRepair||(!s.repairs&&!s.repairing)
     if(nextRepair)$('repairEffect').textContent=nextRepair.name+' · '+nextRepair.effect
     const priority=$('priority')
-    $('detailOrder').hidden=(!s.repairs&&!s.repairing)||list.slice(0,3).filter(x=>x.bad).length<2
+    $('detailOrder').hidden=!!b.patch?.remaining||(!s.repairs&&!s.repairing)||list.slice(0,3).filter(x=>x.bad).length<2
     priority.disabled=!!s.repairing
     for(let i=0;i<3;i++)priority.options[i+1].disabled=!list[i].bad
     priority.value=String(b.priority??-1)
@@ -306,6 +308,7 @@ function refresh(){
   if(paused&&stopReason)$('hint').textContent='PAUSED · '+stopReason
   $('hint').classList.toggle('alarm',!!s.damage||paused)
   if(s.single){
+    updateCrew(s,projection,$,act)
     updateWatchLine(s,$,act,prefs.followHits)
     act('changeLane').disabled=!!s.repairing
     if(!paused&&!seeking&&!s.damage&&s.followNotice&&rate===1&&s.time<s.followNotice.until)
@@ -584,6 +587,7 @@ const singleOrders=`<p>Norwegian Sea · 1987. Complete the Petrel objective and 
 <p>Tern can move to hold one return circle. An amber ring marks its approach. A red cross resets your hold. Passage times use the battle clock. The diamond marks your selected route.</p>
 <p>W watches the current event. Auto camera slows to 1× two seconds before impact in External. Choose Manual camera to keep your own framing.</p>
 <p>Drag to orbit, scroll to zoom. Select a ship to follow it. V switches to the chart. Space pauses. O folds orders.</p>
+<p>Once per battle, press J within 18 seconds of a breach to patch one level of damage for one kit. The crew needs 30 seconds at reduced speed with pumps off. Pass to save the option for a later breach. Entry times use the encounter clock and exclude future events.</p>
 <p>Press B to run the pumps after a breach. They limit speed to 4 kn and leave the leak open. Repair stops the pumps and engines for one minute and uses one kit. Set speed again afterwards.</p>
 <p>This single encounter can be restarted at any time. It does not change your patrol save or campaign.</p>`
 const actions={
@@ -699,6 +703,8 @@ const actions={
   ownCam:()=>{focusId=null;refresh()},
   foeCam:()=>{focusId=s.battle.selected||'C04';refresh()},
   fire:()=>{if(order(s,'fire'))sound.cue('departure');refresh()},
+  patch:()=>{if(order(s,'patch'))stopReason='';refresh()},
+  declinePatch:()=>{if(order(s,'declinePatch'))stopReason='';refresh()},
   pump:()=>{order(s,'pump');refresh()},
   repair:()=>{
     if(s.battle&&unsafeRepair(s.battle.own)){
@@ -790,7 +796,7 @@ document.onkeydown=e=>{
     return
   }
   if(external&&e.code==='KeyP'){e.preventDefault();setPhoto(true);return}
-  const a={Space:'pause',KeyW:'watchEvent',KeyB:'pump',KeyO:'fold',KeyM:'wide',KeyN:'nextEvent',KeyT:'rate',KeyV:external?'chart':'external',Escape:'menu'}[e.code]
+  const a={Space:'pause',KeyW:'watchEvent',KeyJ:'patch',KeyB:'pump',KeyO:'fold',KeyM:'wide',KeyN:'nextEvent',KeyT:'rate',KeyV:external?'chart':'external',Escape:'menu'}[e.code]
   if(a){e.preventDefault();actions[a]()}
 }
 window.onresize=()=>{if(s)refresh()}
@@ -819,6 +825,9 @@ function tick(){
       stopReason=entry!==s.log[0]?s.log[0]:'Arrived at '+s.goal.name
       paused=true
       acc=0
+    }
+    if(prefs.assist&&rate>1&&s.battle.lastOwn===s.time&&patchOffer(s)){
+      paused=true;acc=0;stopReason='Crew available · Space to resume'
     }
     if(prefs.assist&&s.battle.drive?.cooldown===60){paused=true;acc=0;stopReason='Drive overheated · cooling'}
     const event=external&&prefs.followHits&&cameraEvent(s)

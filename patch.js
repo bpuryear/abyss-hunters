@@ -1,0 +1,36 @@
+// One emergency crew assignment per Single battle. Only a fresh incident
+// qualifies. Running the pumps voluntarily leaves the emergency choice open.
+import {full,waterFlow} from './integrity.js'
+export const patchSeconds=30
+export const patchWindow=18
+export const patchSpeed=4
+const effects={drive:'normal speed',helm:'normal turns',trim:'depth control'}
+export function patchOffer(s){
+  if(!s.single||s.result||s.repairing||!s.repairs||s.battle.patch)return
+  const b=s.battle,m=b.own,key=m.latest
+  const left=b.lastOwn+patchWindow-s.time
+  if(left<=0||!m[key]||b.declined===b.lastOwn)return
+  const benefit=m[key]===1?'restore '+effects[key]:'reduce leak only'
+  const unsafe=m.water+patchSeconds*waterFlow(m,false,false)>=full
+  return {key,left,benefit,unsafe}
+}
+export function beginPatch(s){
+  const offer=patchOffer(s)
+  if(!offer||offer.unsafe)return false
+  const b=s.battle
+  s.repairs--
+  delete b.pumping
+  delete b.priority
+  b.patch={key:offer.key,remaining:patchSeconds}
+  return true
+}
+// At the end of the tick, after flooding. The same state transition runs
+// in the projected path without mutating the live crew or consuming RNG.
+export function advancePatch(b){
+  const p=b.patch
+  if(!p?.remaining||--p.remaining)return
+  const m=b.own
+  if(m[p.key])m[p.key]--
+  if(!m[p.key]&&m.latest===p.key)delete m.latest
+  return m[p.key]?'Leak reduced. Damage remains.':'Breach sealed.'
+}

@@ -459,3 +459,15 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
 /* Reserve the bottom of the exterior for time and pause notices. */
 #game.single.exterior #stage #hint{bottom:10px;max-width:calc(100% - 540px)}
 .single.exterior #battle{max-height:calc(100% - 68px)}
+
+#game.single:not(.photo):has(#crewCall:not([hidden])){grid-template-rows:48px minmax(310px,1fr) 92px auto}
+#game.single.folded:not(.photo):has(#crewCall:not([hidden])){grid-template-rows:48px minmax(310px,1fr) 92px 32px auto}
+.single #watchLine:has(#crewCall:not([hidden])){grid-template-rows:46px 44px;row-gap:0}
+#watchLine>#crewCall{grid-column:1/-1;display:flex;align-items:center;gap:14px;height:100%;padding-left:10px;border-left:3px solid #ffc374;border-bottom:1px solid #465756;font:13px var(--mono);background:#282b26}
+#watchLine #crewTask{color:#ffcf8c;font-weight:600}
+#crewETA{margin-left:auto;color:#bfdfd3}
+#crewCall [data-act=patch]{border-color:#cca568;color:#ffcf8c}
+.single #battle:has(#traffic:not([hidden])) #faults{order:0;color:#7d301c;font-weight:600}
+@media(max-width:1350px){
+  #watchLine>#crewCall{gap:9px;font-size:12px}
+}

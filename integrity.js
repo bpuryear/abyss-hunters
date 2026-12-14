@@ -2,7 +2,7 @@
 const names={drive:'Drive',helm:'Helm',trim:'Trim'}
 const keys=Object.keys(names)
 const effects={drive:'speed limited',helm:'slow turns',trim:'depth locked'}
-const full=600
+export const full=600
 export const waterLevel=m=>m.water/full
 const marks=m=>m.drive+m.helm+m.trim
 const stage=m=>m.water>=full?'Lost':!marks(m)?(m.water?'Draining':'Dry'):

@@ -76,7 +76,7 @@
 <div id="unitList" hidden></div>
 <div id="report" aria-live="polite"></div>
 <div class="stamp">Sable · Your boat <span id="wet"></span></div>
-<div id="cutaway"></div><div id="faults"></div>
+<div id="faults"></div><div id="cutaway"></div>
 <label id="detailOrder" hidden>Repair first
 <select id="priority"><option value="-1">Crew choice</option>
 <option value="0">Drive</option><option value="1">Helm</option><option value="2">Trim</option></select></label>
@@ -92,6 +92,7 @@
 <article class="log"><button class="plate" data-act="log">Watch log <span>＋</span></button><div id="history"></div></article>
 </aside>
 <div id="watchLine">
+<div id="crewCall" hidden><strong id="crewTask"></strong><span id="crewCost"></span><span id="crewETA" title="Projected circle entry on the encounter clock. Excludes future incidents and closures."></span><button data-act="patch">Patch · 1 kit [J]</button><button data-act="declinePatch">Pass</button></div>
 <button data-act="watchEvent" title="Watch this event in External (W)"><small></small><strong></strong></button>
 <button data-act="cuts" title="Toggle automatic camera cuts at 1×"></button>
 <div id="mainLane"><small></small><strong></strong></div>

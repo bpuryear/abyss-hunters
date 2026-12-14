@@ -1,0 +1,23 @@
+Alternate lane helm delay 0 Seeds 1 through 128 inclusive. First damage from the unmodified run. Kits consumed across all runs.
+┌─────────┬─────────┬───────────┬──────────┬─────┬──────┬───────┬─────────────┬──────┬──────────┬──────────┬────────────┬───────────────┐
+│ (index) │ damage  │ policy    │ baseline │ n   │ wins │ gains │ regressions │ kits │ accepted │ rejected │ rescuedETA │ fasterBothWon │
+├─────────┼─────────┼───────────┼──────────┼─────┼──────┼───────┼─────────────┼──────┼──────────┼──────────┼────────────┼───────────────┤
+│ 0       │ 'all'   │ 'none'    │ 'none'   │ 128 │ 96   │ 0     │ 0           │ 0    │ 0        │ 0        │ 0          │ 0             │
+│ 1       │ 'all'   │ 'always'  │ 'none'   │ 128 │ 114  │ 18    │ 0           │ 128  │ 128      │ 0        │ 0          │ 14            │
+│ 2       │ 'all'   │ 'earlier' │ 'none'   │ 128 │ 114  │ 18    │ 0           │ 43   │ 43       │ 0        │ 23         │ 14            │
+│ 3       │ 'all'   │ 'earlier' │ 'always' │ 128 │ 114  │ 0     │ 0           │ 43   │ 43       │ 0        │ 23         │ 37            │
+│ 4       │ 'drive' │ 'none'    │ 'none'   │ 43  │ 19   │ 0     │ 0           │ 0    │ 0        │ 0        │ 0          │ 0             │
+│ 5       │ 'drive' │ 'always'  │ 'none'   │ 43  │ 37   │ 18    │ 0           │ 43   │ 43       │ 0        │ 0          │ 14            │
+│ 6       │ 'drive' │ 'earlier' │ 'none'   │ 43  │ 37   │ 18    │ 0           │ 43   │ 43       │ 0        │ 23         │ 14            │
+│ 7       │ 'drive' │ 'earlier' │ 'always' │ 43  │ 37   │ 0     │ 0           │ 43   │ 43       │ 0        │ 23         │ 0             │
+│ 8       │ 'helm'  │ 'none'    │ 'none'   │ 45  │ 42   │ 0     │ 0           │ 0    │ 0        │ 0        │ 0          │ 0             │
+│ 9       │ 'helm'  │ 'always'  │ 'none'   │ 45  │ 42   │ 0     │ 0           │ 45   │ 45       │ 0        │ 0          │ 0             │
+│ 10      │ 'helm'  │ 'earlier' │ 'none'   │ 45  │ 42   │ 0     │ 0           │ 0    │ 0        │ 0        │ 0          │ 0             │
+│ 11      │ 'helm'  │ 'earlier' │ 'always' │ 45  │ 42   │ 0     │ 0           │ 0    │ 0        │ 0        │ 0          │ 19            │
+│ 12      │ 'trim'  │ 'none'    │ 'none'   │ 40  │ 35   │ 0     │ 0           │ 0    │ 0        │ 0        │ 0          │ 0             │
+│ 13      │ 'trim'  │ 'always'  │ 'none'   │ 40  │ 35   │ 0     │ 0           │ 40   │ 40       │ 0        │ 0          │ 0             │
+│ 14      │ 'trim'  │ 'earlier' │ 'none'   │ 40  │ 35   │ 0     │ 0           │ 0    │ 0        │ 0        │ 0          │ 0             │
+│ 15      │ 'trim'  │ 'earlier' │ 'always' │ 40  │ 35   │ 0     │ 0           │ 0    │ 0        │ 0        │ 0          │ 18            │
+└─────────┴─────────┴───────────┴──────────┴─────┴──────┴───────┴─────────────┴──────┴──────────┴──────────┴────────────┴───────────────┘
+always regression seeds vs none []
+earlier regression seeds vs none []

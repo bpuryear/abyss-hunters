@@ -1,0 +1,65 @@
+import {chromium} from 'playwright-core'
+import {resolve} from 'node:path'
+import {mkdir} from 'node:fs/promises'
+import assert from 'node:assert/strict'
+await mkdir('results',{recursive:true})
+const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader']})
+try{
+ const p=await browser.newPage({viewport:{width:1280,height:720}})
+ const errors=[]
+ p.setDefaultTimeout(60000)
+ p.on('pageerror',e=>errors.push(e.message))
+ p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,500))})
+ await p.route('**/*',r=>r.request().url()==='http://localhost/play'?r.fulfill({path:resolve(process.env.BASELINE||'dist/Abyss.html'),contentType:'text/html'}):r.abort())
+ await p.goto('http://localhost/play')
+ const click=a=>p.locator('[data-act='+a+']:visible').last().click()
+ await click('single')
+ await p.waitForSelector('#sea:visible')
+ await click('pause')
+ await click('chart')
+ await click('course')
+ if(process.env.BASELINE){
+   await click('nextEvent')
+   await p.waitForSelector('[data-act=pump]:enabled')
+   await p.waitForSelector('[data-act=pause].active')
+   await p.screenshot({path:'results/crew-before.png'})
+ }else{
+   await p.click('[data-rate="32"]')
+   await click('pause')
+   await p.waitForSelector('#crewCall:visible')
+   assert.ok(await p.isVisible('[data-act=pause].active'))
+   console.log(await p.innerText('#clock'),await p.innerText('#crewCall'))
+   assert.match(await p.innerText('#crewTask'),/18s/)
+   await p.screenshot({path:'results/crew-offer.png'})
+   const speed=await p.inputValue('#speed')
+   await p.keyboard.press('j')
+   await p.keyboard.press('j')
+   assert.match(await p.innerText('#crewTask'),/30s/)
+   for(const a of ['pump','repair'])assert.ok(await p.isDisabled('[data-act='+a+']'))
+   await click('external')
+   await click('fold')
+   await p.waitForSelector('#sea:visible')
+   await p.screenshot({path:'results/crew-work.png'})
+   await click('chart')
+   await click('nextEvent')
+   await p.waitForSelector('[data-act=pause].active')
+   console.log(await p.innerText('#clock'),await p.innerText('#crewCall'))
+   for(let i=0;i<3&&!(await p.innerText('#crewTask')).includes('Crew clear');i++){
+     await click('nextEvent')
+     await p.waitForSelector('[data-act=pause].active')
+     console.log(await p.innerText('#clock'),await p.innerText('#crewCall'))
+   }
+   assert.match(await p.innerText('#crewTask'),/Crew clear/)
+   assert.equal(await p.inputValue('#speed'),speed)
+   await click('menu')
+   await click('restart')
+   await click('replay')
+   await p.waitForSelector('#sea:visible')
+   assert.ok(!await p.isVisible('#crewCall'))
+   await click('nextEvent')
+   await p.waitForSelector('#crewCall:visible')
+   await click('declinePatch')
+   assert.ok(!await p.isVisible('#crewCall'))
+   assert.deepEqual(errors,[])
+ }
+}finally{await browser.close()}

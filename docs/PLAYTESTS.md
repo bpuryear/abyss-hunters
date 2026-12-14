@@ -194,3 +194,21 @@ The original [0.20 opening](evidence/core20/single-start.png) lost the commitmen
 In the [folded exterior](evidence/core21/watch21-away.png), Kelda is on screen while the clock tracks Petrel. Compare the [outcome](evidence/core21/watch21-outcome.png) and [alternate route](evidence/core21/watch21-divert.png). The control and timing checks are separate from the 128-start route comparisons in [COMBAT_SURVEY.md](COMBAT_SURVEY.md). The independent simulation reviewer found a misleading reopening announcement when closures overlap. The notice now identifies transit clearance separately and the passage row accounts for both delays.
 
 An independent screenshot reader identified the watched ship, committed contact, remaining time and route on the folded frame, and the changed passage on the chart. They flagged the ambiguous camera button. The final label names the current mode. This was a readability review of two stills, not a blinded playtest. The first notice fix lost to a higher-specificity zoom rule. The final browser check logs the actual pixel bounds.
+
+## 0.22 · A crew decision during the crossing
+
+In the first 128 guided runs, 21 of 29 losses followed drive damage. All 29 timed out. Compared leaving damage alone with spending a kit on the first breach and spending it only for earlier projected entry. A patch takes 30 seconds underway, costs one kit, suspends pumps and slows the boat. A full repair remains available separately.
+
+Each row compares identical starts across policies. Results count wins in 128 scripted encounters per column. Delay means the helm starts guiding after 65 seconds of initial motion. These are deterministic checks of choice consequences, with repeated seeds across conditions.
+
+| Route and seeds | No patch | Always patch | Earlier entry only | Kits used by selective crew |
+|---|---:|---:|---:|---:|
+| [Main 1–128](evidence/core22/sample.log) | 99 | 115 | 115 | 43 |
+| [Main 2501–2628](evidence/core22/holdout.log) | 98 | 113 | 113 | 45 |
+| [Alternate 1–128](evidence/core22/alternate.log) | 96 | 114 | 114 | 43 |
+| [Delayed main 1–128](evidence/core22/late.log) | 92 | 106 | 110 | 47 |
+| [Delayed main 2501–2628](evidence/core22/late-holdout.log) | 90 | 106 | 111 | 51 |
+
+The early returns expose little cost in wins. In the delayed sample, always patching lost four formerly winning runs including seed 19. This exploratory variation repeated with five regressions on the second seed range. Selective play avoided all nine but still lost 35 delayed runs. Reproduce with `node tools/patch-benchmark.mjs` and optional environment variables `START=2501`, `LANE=alternate` or `DELAY=65`.
+
+At 1280×720, compare the [old chart](evidence/core22/crew-before.png) and [offer](evidence/core22/crew-offer.png) at 01:15. Independent review flagged ambiguous timers and a clipped diagram. The final row labels decision time and duration separately and moves the damage summary above the diagram. The full schematic may still require scrolling. [Exterior during work](evidence/core22/crew-work.png) retains the order. The [browser run](evidence/core22/crew.log) paused at a traffic event 18 seconds into the job and completed at 01:45. The first test wrongly assumed completion would be the next event. The revised check steps through intervening reports. Run `node tools/crew.js` after the offline build. For the old capture use `BASELINE=../Abyss-0.21.0.html`.

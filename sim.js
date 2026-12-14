@@ -1,3 +1,4 @@
+import {beginPatch,advancePatch,patchSpeed,patchOffer} from './patch.js'
 import {tickDrive} from './drive.js'
 import {weatherAt} from './weather.js'
 import {switchRoute} from './traffic.js'
@@ -130,6 +131,18 @@ export function order(s,key,value) {
     }
     return
   }
+  if(key==='patch'){
+    if(!beginPatch(s))return false
+    s.battle.report='Emergency crew on '+s.battle.patch.key+'. Pumps offline.'
+    report(s,s.battle.report)
+    return true
+  }
+  if(key==='declinePatch'){
+    if(!patchOffer(s))return false
+    s.battle.declined=s.battle.lastOwn
+    return true
+  }
+  if(s.battle?.patch?.remaining&&['pump','repair','priority'].includes(key))return false
   if(key==='priority'&&s.battle&&!s.repairing&&s.repairs){
     if(value===-1)delete s.battle.priority
     else if(openBay(s.battle.own,value))s.battle.priority=value
@@ -235,7 +248,7 @@ function helm(s) {
   s.heading=(s.heading+clamp(delta,-turn,turn)+360)%360
   if(!faults?.depthLocked)s.depth=approach(s.depth,s.targetDepth,1)
   const drive=s.battle?.drive
-  s.speed=approach(s.speed,Math.min(s.targetSpeed,s.battle?.pumping?pumpLimit:28,drive?.cooldown?8:28,faults?.speedLimited?5:s.hull<50?14:28),drive?.cooldown&&s.speed>8?1.5:.5)
+  s.speed=approach(s.speed,Math.min(s.targetSpeed,s.battle?.patch?.remaining?patchSpeed:28,s.battle?.pumping?pumpLimit:28,drive?.cooldown?8:28,faults?.speedLimited?5:s.hull<50?14:28),drive?.cooldown&&s.speed>8?1.5:.5)
   if(drive){
     const notice=tickDrive(drive,Math.min(s.speed,s.targetSpeed))
     if(notice)report(s,s.time+' s · '+notice)
@@ -337,10 +350,15 @@ export function step(s) {
 }
 
 // Project current orders without evolving the world or observing hidden actors.
-export function forecast(s){
+export function forecast(s,previewPatch=false){
+  const b=s.battle
   const boat={x:s.x,y:s.y,heading:s.heading,depth:s.depth,speed:s.speed,
     targetHeading:s.targetHeading,targetDepth:s.targetDepth,targetSpeed:s.targetSpeed,
-    hull:s.hull,repairing:s.repairing,goal:s.goal,battle:s.battle?{pumping:s.battle.pumping,drive:s.battle.drive&&{...s.battle.drive},own:{...s.battle.own},priority:s.battle.priority,guided:s.battle.guided}:null,log:[]}
+    hull:s.hull,repairing:s.repairing,goal:s.goal,log:[],
+    battle:b?{lastOwn:b.lastOwn,declined:b.declined,patch:b.patch&&{...b.patch},
+      pumping:b.pumping,drive:b.drive&&{...b.drive},own:{...b.own},
+      priority:b.priority,guided:b.guided}:null}
+  if(previewPatch)beginPatch({...boat,single:s.single,repairs:s.repairs,time:s.time,result:s.result})
   const points=[]
   let warning,arrival,trip
   const horizon=s.battle?Math.min(360,s.deadline-s.time):360
@@ -348,6 +366,7 @@ export function forecast(s){
     const working=!!boat.repairing
     helm(boat)
     if(!trip&&boat.battle?.drive?.trips>s.battle?.drive?.trips)trip=t
+    if(boat.battle?.patch?.remaining)advancePatch(boat.battle)
     if(working&&boat.battle)tickIntegrity(boat.battle.own,true,boat.battle.priority)
     if(boat.battle&&!arrival&&range(boat,s.goal)<=s.goal.radius)arrival=t
     if(!warning){

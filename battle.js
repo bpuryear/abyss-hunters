@@ -1,3 +1,4 @@
+import {advancePatch} from './patch.js'
 import {assemble,commit,runTheatre} from './breakwater.js'
 import {advanceRace,newRace} from './rival.js'
 import {plan,progress} from './sector.js'
@@ -58,6 +59,14 @@ export function contest(s,report,finish,random,working){
   if(!s.hull||condition(b.own).lost){
     s.hull=0
     return finish(s,'loss','Sable lost. '+(s.damage||'Flooding overwhelmed the crew.'))
+  }
+  if(b.patch?.remaining){
+    const result=advancePatch(b)
+    if(result){
+      b.patch.finished=s.time
+      b.patch.result=result
+      message(s,report,'Emergency crew clear. '+result,'clear')
+    }
   }
   if(b.assigned)return runTheatre(s,report,finish,random)
   if(!b.ended){

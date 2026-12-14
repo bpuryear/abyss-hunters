@@ -1,0 +1,23 @@
+Main lane helm delay 65 Seeds 2501 through 2628 inclusive. First damage from the unmodified run. Kits consumed across all runs.
+┌─────────┬─────────┬───────────┬──────────┬─────┬──────┬───────┬─────────────┬──────┬──────────┬──────────┬────────────┬───────────────┐
+│ (index) │ damage  │ policy    │ baseline │ n   │ wins │ gains │ regressions │ kits │ accepted │ rejected │ rescuedETA │ fasterBothWon │
+├─────────┼─────────┼───────────┼──────────┼─────┼──────┼───────┼─────────────┼──────┼──────────┼──────────┼────────────┼───────────────┤
+│ 0       │ 'all'   │ 'none'    │ 'none'   │ 128 │ 90   │ 0     │ 0           │ 0    │ 0        │ 0        │ 0          │ 0             │
+│ 1       │ 'all'   │ 'always'  │ 'none'   │ 128 │ 106  │ 21    │ 5           │ 128  │ 128      │ 0        │ 0          │ 14            │
+│ 2       │ 'all'   │ 'earlier' │ 'none'   │ 128 │ 111  │ 21    │ 0           │ 51   │ 51       │ 0        │ 30         │ 19            │
+│ 3       │ 'all'   │ 'earlier' │ 'always' │ 128 │ 111  │ 5     │ 0           │ 51   │ 51       │ 0        │ 30         │ 21            │
+│ 4       │ 'helm'  │ 'none'    │ 'none'   │ 38  │ 34   │ 0     │ 0           │ 0    │ 0        │ 0        │ 0          │ 0             │
+│ 5       │ 'helm'  │ 'always'  │ 'none'   │ 38  │ 33   │ 0     │ 1           │ 38   │ 38       │ 0        │ 0          │ 0             │
+│ 6       │ 'helm'  │ 'earlier' │ 'none'   │ 38  │ 34   │ 0     │ 0           │ 2    │ 2        │ 0        │ 0          │ 1             │
+│ 7       │ 'helm'  │ 'earlier' │ 'always' │ 38  │ 34   │ 1     │ 0           │ 2    │ 2        │ 0        │ 0          │ 8             │
+│ 8       │ 'trim'  │ 'none'    │ 'none'   │ 45  │ 41   │ 0     │ 0           │ 0    │ 0        │ 0        │ 0          │ 0             │
+│ 9       │ 'trim'  │ 'always'  │ 'none'   │ 45  │ 37   │ 0     │ 4           │ 45   │ 45       │ 0        │ 0          │ 0             │
+│ 10      │ 'trim'  │ 'earlier' │ 'none'   │ 45  │ 41   │ 0     │ 0           │ 4    │ 4        │ 0        │ 0          │ 4             │
+│ 11      │ 'trim'  │ 'earlier' │ 'always' │ 45  │ 41   │ 4     │ 0           │ 4    │ 4        │ 0        │ 0          │ 13            │
+│ 12      │ 'drive' │ 'none'    │ 'none'   │ 45  │ 15   │ 0     │ 0           │ 0    │ 0        │ 0        │ 0          │ 0             │
+│ 13      │ 'drive' │ 'always'  │ 'none'   │ 45  │ 36   │ 21    │ 0           │ 45   │ 45       │ 0        │ 0          │ 14            │
+│ 14      │ 'drive' │ 'earlier' │ 'none'   │ 45  │ 36   │ 21    │ 0           │ 45   │ 45       │ 0        │ 30         │ 14            │
+│ 15      │ 'drive' │ 'earlier' │ 'always' │ 45  │ 36   │ 0     │ 0           │ 45   │ 45       │ 0        │ 30         │ 0             │
+└─────────┴─────────┴───────────┴──────────┴─────┴──────┴───────┴─────────────┴──────┴──────────┴──────────┴────────────┴───────────────┘
+always regression seeds vs none [ 2508, 2556, 2559, 2580, 2586 ]
+earlier regression seeds vs none []

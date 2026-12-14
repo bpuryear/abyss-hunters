@@ -1,3 +1,4 @@
+import {patchSpeed} from './patch.js'
 import {hullState} from './campaign.js'
 import {unsafeRepair,condition,waterFlow,waterLevel,pumpLimit} from './integrity.js'
 const instruments = [
@@ -81,7 +82,7 @@ export function mountHelm(container,command){
       up.disabled=blocked||(key!=='heading'&&value>=max)
       actual.textContent=display(d,s[key])
       const cooling=key==='speed'&&s.battle?.drive?.cooldown
-      requested.textContent=blocked?'Locked':key==='speed'&&s.battle?.pumping?'Set '+value+' · Max '+pumpLimit:cooling?'→ '+Math.min(value,s.battle.own.drive?5:8)+' kn':'Set '+display(d,value)
+      requested.textContent=blocked?'Locked':key==='speed'&&s.battle?.patch?.remaining?'Set '+value+' · Max '+patchSpeed:key==='speed'&&s.battle?.pumping?'Set '+value+' · Max '+pumpLimit:cooling?'→ '+Math.min(value,s.battle.own.drive?5:8)+' kn':'Set '+display(d,value)
       root.style.setProperty('--reading',Math.min(100,s[key]/max*100)+'%')
       root.classList.toggle('pending',value!==Math.round(s[key])||blocked)
     }
@@ -119,14 +120,14 @@ export function mountHelm(container,command){
       bilge.firstChild.textContent='Water '+(percent===0&&b.own.water?'<1':percent)+'% · '+trend
       bilge.lastChild.firstChild.style.width=percent+'%'
       bilge.classList.toggle('rising',flow>0)
-      pump.disabled=!leak||!!s.repairing
+      pump.disabled=!!b.patch?.remaining||!leak||!!s.repairing
       pump.setAttribute('aria-pressed',!!b.pumping)
       pump.textContent=b.pumping?'Stop pump':'Pump · '+pumpLimit+' kn'
       pump.title=b.pumping?'Stop pumps and resume the ordered speed (B)':'Slow flooding at up to '+pumpLimit+' kn. Leaks remain until repaired (B)'
     }
     repair.title=(b?.pumping?'Stop pumps and engines':'Stop engines')+' and assign the crew to repairs for one minute'
-    repair.disabled=!!s.repairing||!s.repairs||s.hull===100&&!leak
-    repair.textContent=s.repairing?'Repairing '+s.repairing+' s':
+    repair.disabled=!!b?.patch?.remaining||!!s.repairing||!s.repairs||s.hull===100&&!leak
+    repair.textContent=b?.patch?.remaining?'Crew busy':s.repairing?'Repairing '+s.repairing+' s':
       !s.repairs?'No kits':b&&unsafeRepair(b.own)?'Repair risk':'Repair · '+s.repairs+(s.repairs===1?' kit':' kits')
     bar.parentElement.hidden=!!s.battle
   }
