@@ -1,0 +1,175 @@
+// All voices are synthesized locally. Schedule against audio time so a fast
+// simulation clock cannot accelerate the mix or queue bursts of alerts.
+export function createSound() {
+  const Audio = window.AudioContext || window.webkitAudioContext
+  if (!Audio) return {update() {}, cue() {}}
+  const ctx = new Audio()
+  const master = ctx.createGain()
+  const limiter = ctx.createDynamicsCompressor()
+  master.gain.value = 0
+  limiter.threshold.value = -10
+  limiter.knee.value = 8
+  limiter.ratio.value = 8
+  master.connect(limiter).connect(ctx.destination)
+
+  function gain(out, level = 0) {
+    const node = ctx.createGain()
+    node.gain.value = level
+    node.connect(out)
+    return node
+  }
+  const bed = gain(master)
+  const events = gain(master)
+  function pan(out, position) {
+    const node = ctx.createStereoPanner()
+    node.pan.value = position
+    node.connect(out)
+    return node
+  }
+  function osc(out, hz, shape = 'sine') {
+    const node = ctx.createOscillator()
+    node.type = shape
+    node.frequency.value = hz
+    node.connect(out)
+    return node
+  }
+  function pulse(param, rate, amount) {
+    osc(gain(param, amount), rate).start()
+  }
+
+  const buffer = ctx.createBuffer(1, ctx.sampleRate * 7, ctx.sampleRate)
+  const samples = buffer.getChannelData(0)
+  for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1
+
+  function hiss(out, hz, q, offset, duration) {
+    const source = ctx.createBufferSource()
+    source.buffer = buffer
+    source.loop = true
+    const filter = ctx.createBiquadFilter()
+    filter.type = 'bandpass'
+    filter.Q.value = q
+    filter.frequency.value = hz
+    source.connect(filter).connect(out)
+    source.start(ctx.currentTime, offset)
+    if (duration) source.stop(ctx.currentTime + duration)
+    return filter
+  }
+
+  // Independent swell on each side, narrower and darker below the surface.
+  const weather = gain(bed)
+  const water = gain(bed)
+  for (const side of [-1, 1]) {
+    const wash = gain(pan(weather, side * .82), .7)
+    pulse(wash.gain, side > 0 ? .105 : .13, .28)
+    hiss(wash, 1350, .7, 2 + side)
+    hiss(gain(wash, .28), 4650, .85, 4 + side)
+    const swell = gain(pan(water, side * .5), .84)
+    pulse(swell.gain, side > 0 ? .063 : .048, .15)
+    hiss(swell, 105, .65, 3 + side * 1.6)
+    hiss(gain(swell, .23), 360, 1.4, 3 + side)
+  }
+
+  const drive = gain(bed)
+  const motor = gain(drive, .78)
+  const rotor = osc(gain(motor, .18), 1)
+  rotor.start()
+  const bass = osc(motor, 50, 'triangle')
+  const overtone = osc(gain(motor, .31), 101)
+  bass.start()
+  overtone.start()
+  const rush = hiss(gain(drive, 5), 340, 1.6, 2.54)
+  const fan = gain(bed, .013)
+  osc(fan, 99.6).start()
+  osc(gain(fan, .46), 150.4).start()
+  pulse(fan.gain, .23, .003)
+
+  function envelope(out, level, start, attack, duration) {
+    const node = gain(out)
+    node.gain.setValueAtTime(0, start)
+    node.gain.linearRampToValueAtTime(level, start + attack)
+    node.gain.exponentialRampToValueAtTime(.00001, start + duration)
+    return node
+  }
+  function note(out, hz, level, delay, duration, end = hz, attack = .01) {
+    const start = ctx.currentTime + delay
+    const voice = osc(envelope(out, level, start, attack, duration), hz)
+    voice.frequency.setValueAtTime(hz, start)
+    voice.frequency.exponentialRampToValueAtTime(end, start + duration)
+    voice.start(start)
+    voice.stop(start + duration)
+  }
+  function burst(out, hz, level, duration) {
+    hiss(envelope(out, level, ctx.currentTime, .004, duration), hz, .9, Math.random() * 6, duration)
+  }
+  function cue(name) {
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {})
+    if (name === 'click') {
+      burst(master, 2000, .28, .065)
+      note(master, 480, .055, 0, .08, 260, .002)
+    } else if (name === 'save') {
+      note(master, 440, .063, 0, .28)
+      note(master, 660, .052, .065, .37)
+    } else if (['start', 'win', 'loss'].includes(name)) {
+      const chord = {start: [110, 165, 246.94], win: [110, 220, 329.63, 415.3], loss: [130.81, 98, 61.74]}[name]
+      chord.forEach((hz, i) => {
+        note(master, hz, .095, i * .21, 4, hz, .18)
+        note(master, hz * 2.004, .032, i * .21, 3, hz * 2, .24)
+      })
+    }
+  }
+
+  let previous, nextCreak = 6, nextDamage = 0, nextReport = 0
+  const reported = new Set()
+  function update(s, paused, volume = .65) {
+    const t = ctx.currentTime
+    const fade = (param, value, tau = .45) => param.setTargetAtTime(value, t, tau)
+    fade(master.gain, document.hidden ? 0 : volume, .035)
+    fade(bed.gain, paused ? .17 : 1, .14)
+    fade(events.gain, paused ? 0 : 1, .04)
+    if (!s || paused) return
+    const speed = Math.min(1, s.speed / 30)
+    const surface = Math.exp(-s.depth / 13)
+    fade(weather.gain, surface * (.24 + .47 * s.storm))
+    fade(water.gain, .74 + .33 * s.storm + .21 * speed)
+    fade(drive.gain, .126 * speed ** .72)
+    fade(rotor.frequency, 1 + 6 * speed)
+    fade(bass.frequency, 39 + speed * 30)
+    fade(overtone.frequency, 79 + speed * 60)
+    fade(rush.frequency, 210 + speed * 570)
+
+    if (previous && s.time < previous.time) {
+      previous = undefined
+      reported.clear()
+      nextCreak = t + 6
+    }
+    if (previous && s.hull < previous.hull && t >= nextDamage) {
+      nextDamage = t + 3
+      burst(events, 256, 2, 1.7)
+      note(events, 132, .33, 0, 1.4, 38)
+      for (const delay of [.16, .47]) note(events, 349, .09, delay, .32, 294)
+    }
+    if (t >= nextCreak) {
+      const moving = previous && previous.depth !== s.depth
+      nextCreak = t + (moving ? 4 : 17) + Math.random() * 12
+      const hull = pan(events, Math.random() * 1.5 - .75)
+      const hz = 140 + Math.random() * 100
+      const strength = .015 + Math.min(.03, s.depth / 7000)
+      burst(hull, 480, strength * 3, .32)
+      note(hull, hz, strength, 0, 1.8, hz * .82, .09)
+      note(hull, hz * 1.61, strength * .5, .14, 1.3, hz * 1.55, .13)
+    }
+    // Only pan the watch report to an estimate already available on the chart.
+    for (const c of s.contacts) {
+      if (c.confidence < .55 || reported.has(c.id) || t < nextReport) continue
+      reported.add(c.id)
+      nextReport = t + 2
+      const angle = Math.atan2(c.x - s.x, c.y - s.y) - s.heading * Math.PI / 180
+      const radio = pan(events, .68 * Math.sin(angle))
+      burst(radio, 1680, .21, .53)
+      note(radio, 587, .05, .04, .48)
+      note(radio, 784, .035, .155, .62)
+    }
+    previous = {time:s.time, hull:s.hull, depth:s.depth}
+  }
+  return {update, cue}
+}
