@@ -603,3 +603,46 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
   #game.single aside #battle:has(#detailOrder:not([hidden])) .stamp{display:none}
   #game.single aside #battle #cutaway{order:2}
 }
+
+/* Single battle exterior orders. */
+#game.single.exterior:not(.combat):not(.photo) #stage #battle {
+  background:linear-gradient(155deg,#192a2bee,#101b1efa);
+  border:1px solid #68817e;
+  color:#e3ece6;
+  padding:7px 10px;
+  box-shadow:0 3px 12px #0005;
+  scrollbar-color:#72908b #102022;
+  & button {padding:6px 3px;font-size:13px}
+  & #cameras {gap:4px}
+  & #cameras .active {color:#a3e4c4;border-bottom:2px solid #88cfaf;padding-bottom:5px}
+  & #liveLeg p {margin:6px 1px;font-size:14px;color:#fff4d8}
+  & #unitList {margin:4px 0 2px}
+  & #unitList button {padding:2px 4px;color:#e0e7e4;border-color:#435757}
+  & #unitList span {color:#b5c8c3}
+  & #unitList button[aria-pressed=true] {color:#ffdc9a;background:#354e4b;box-shadow:inset 2px 0 #ffcf82}
+  & #unitList button:hover {outline:1px solid #dfc394;outline-offset:-1px}
+  & #faults, & #wet {color:#9ddabe}
+  & #faults {margin:1px 0 2px;font-size:12px}
+  &.leaking :is(#faults,#wet) {color:#ffae83}
+  & #report {margin:3px 0;color:#ffda99}
+  & .stamp {padding:3px 0;border-color:#435757;color:#c0d5cf;margin:2px 0 4px}
+  & #cutaway svg {max-height:58px}
+  & #cutaway [stroke="#283736"] {stroke:#c4d9d3}
+  & #cutaway [fill="#283736"] {fill:#c4d9d3}
+  & #cutaway [stroke="#90391e"] {stroke:#ff9e72}
+  & #cutaway [fill="#90391e"] {fill:#ff9e72}
+  & #cutaway [fill="#286368"] {fill:#78c9da;stroke:#78c9da}
+  & #detailOrder {margin:4px 0}
+  & #priority {background:#283c3c;color:#eff4ef;border-color:#647e78;padding:3px}
+  & #repairEffect {margin:2px 0;color:#acd9cc}
+}
+@media(max-height:800px){
+  #game.single.exterior:not(.combat):not(.photo):has(#crewCall:not([hidden])) #stage #battle{
+    padding-block:6px;
+    & #liveLeg p{margin:4px 0;font-size:13px}
+    & .stamp{display:none}
+    & #report{font:12px/1.25 var(--display);margin:2px 0}
+    & #cutaway svg{max-height:47px}
+    & #unitList button{padding-block:2px}
+  }
+}

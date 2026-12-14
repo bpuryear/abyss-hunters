@@ -1,5 +1,6 @@
 # Open risks
 
+- Underwater lighting is an artistic approximation. The shafts are directional noise, not a volumetric solve. The stern and sail still read as simple shapes. The exterior is slow on software rendering. The short live sample in PERFORMANCE.md is insufficient for a hardware or long-session claim.
 - The 0.27 watch log samples Sable once per simulated second. It omits orders canceled within a tick, does not replay 3D poses and is discarded on restart. The passage chart includes only circles selected during the run. Longer reports can still require sidebar scrolling. The warning reflects the immediate state. Crew work can change risk before the next incident.
 
 - The six fictional rooms share three flood levels. Water on the support deck represents overflow above 50% in a linked room. A stalled job can remain suspended indefinitely. The Workshop kit has no measured benefit in the current fixed-order survival trials. Water is allocated locally under the existing boat-wide flood clock. Isolating a breach has no separate flooding multiplier. Crew figures are static. The 2D fallback omits live camera controls.

@@ -103,3 +103,7 @@ Flooding resolves first, then main crew completion, then support. A full boat ca
 Time in the selected passage counts after the primary objective clears, only while inside and unopposed with no blocking traffic. The two steps appear in the live orders. A passage can be open while the hold is locked. The debrief distinguishes those states and records best consecutive time for the final route only.
 
 The watch log records Sable at launch and after each simulated second, including the terminal update. Only public boat readings, credited progress and selected route geometry are retained. The course chart keeps the same bounds while scrubbing. Its solid trace ends at the selected second and its dotted trace shows subsequent travel. The final outcome stays fixed. The review is temporary, independent of campaign saves and never feeds back into the simulation.
+
+## Exterior · underwater readability
+
+Depth, viewing angle and the boat's heading change the light behind the hull. The light field and suspended particles follow the chart frame. The particle volume wraps outside the visible radius and fades at the surface. Hull smooth normals end at the skin, preserving hard edges on raised fittings. The 1987 hulls use fictional yard marks and surface trim. These are visual changes only. The darker orders panel is limited to Single battle's regular exterior. The chart retains its paper slip.

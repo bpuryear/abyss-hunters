@@ -151,3 +151,7 @@ Run `node tools/voyage.js` and `node tools/visual-standard.js` after `npm run of
 In a historical patrol, press **O** or click **Orders** to fold the right panel. The strip above the helm shows the current task and Sable’s condition. After the objective it shows the remaining distance to the return circle, a traffic delay or the time to stay inside. Press **O** again to reach the full controls.
 
 Press **V** for External. Use **M** to switch between small and large charts, or to restore a hidden chart. **Hide chart** clears the sea view. These controls work during play and while paused. Run `node tools/stations.js` after the offline build to repeat the desktop check.
+
+### 0.28 exterior checks
+
+Run `npm run offline` and `LIVE=12 INCIDENT=1 node tools/orbit.js`. The script pauses the opening at 00:00, saves the main view and a native broadside PNG, samples live play and checks the orders panel after the first incident. Use `BUILD` and `OUT` to select a different standalone file and output directory. Omit INCIDENT when checking older releases. In a Git checkout containing 2646926, run `node tools/paired28.mjs` to compare rendering cost with 0.27. The source ZIP lacks Git history.

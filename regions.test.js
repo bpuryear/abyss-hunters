@@ -52,3 +52,29 @@ test('period and initial weather survive active saves across all assignments',()
  }
  assert(!validFleet(newTheatre(1943,4)))
 })
+
+test('submarine skins use unit-length continuous normals without softening deck seams',()=>{
+  for(const [i,fleet] of fleets.entries())for(const unit of fleet){
+    if(unit.shape!=='sub')continue
+    const root=historical(unit,regions[i].year)
+    assert.equal(root.children.length,1)
+    weatherHull(root)
+    const mesh=root.children[0]
+    assert.equal(mesh.material.defines.SUB_FINISH,1)
+    const {normal,position}=mesh.geometry.attributes
+    assert.equal(normal.count,position.count)
+    assert.ok(normal.count/3<2200)
+    const normals=new Map()
+    const bands=regions[i].year<1950?8:9
+    for(let j=0;j<bands*32*6;j++){
+      const nx=normal.getX(j),ny=normal.getY(j),nz=normal.getZ(j)
+      const x=position.getX(j),y=position.getY(j),z=position.getZ(j)
+      assert.ok(Math.abs(1-Math.hypot(nx,ny,nz))<1e-5)
+      assert.ok(nx*x+ny*y>0,'skin faces outwards')
+      const key=[x,y,z].join(',')
+      if(normals.has(key))assert.deepEqual([nx,ny,nz],normals.get(key))
+      normals.set(key,[nx,ny,nz])
+    }
+    assert.equal(normals.size,(bands+1)*32)
+  }
+})

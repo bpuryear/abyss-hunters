@@ -39,3 +39,18 @@ The chart now caches terrain and the exterior uses a wider canvas with an option
 ## Frozen views in 0.7
 
 The renderer skips unchanged frames after a paused camera settles. Capture forces a draw before reading the WebGL buffer. Economy uses full viewport resolution during photography. RAF counts during pause measure browser callbacks and are unsuitable for reporting gameplay throughput. No new sustained M2 result.
+
+## 0.28 · underwater cost
+
+The full-screen underwater shader was the first candidate for optimization. A diagnostic removal of the dome in an isolated boat view substantially reduced cost. The production renderer keeps the dome, reuses its underwater haze and excludes the above-water branch from the deep program. The measurements below include the rest of the visual changes.
+
+|Test|0.27|0.28|
+|---|---:|---:|
+|960×540 render plus pixel readback, median|121.85 ms|91.75 ms|
+|1280×720 live exterior callback rate|4.89/s|8.57/s|
+|Live p95 interval|301.6 ms|187.5 ms|
+|Elapsed game seconds in about 12 real seconds|12|12|
+
+[Paired samples](evidence/core28/paired.log) came from `node tools/paired28.mjs` with Chromium 156 and SwiftShader. At 38 m, the isolated own-boat scene rendered sixteen paired timestamps after two warmups. The first renderer alternated. The new renderer was faster in 15 pairs, slower at 3.4 seconds, and reduced median time 24.7%. Both versions include a synchronous one-pixel readback. This measures render cost in a controlled scene, not playable FPS.
+
+The [earlier](evidence/core28/live27.log) and [revised](evidence/core28/live28.log) live checks each ran once using LIVE=12 in tools/orbit.js after leaving photo mode. These include other vessels, interface and simulation. Callback intervals proxy presentation and host contention can change these numbers. The final CSS adjustment applies only when the emergency panel opens, after this sample. Neither run establishes target M2 performance. Both are below 30 FPS on this software stack.

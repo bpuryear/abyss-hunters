@@ -45,6 +45,9 @@ const paint=`
   float runoff=yardNoise(metal*vec2(5.2,.34));
   float rust=upright*smoothstep(.56,.9,runoff+.18*(coating-.5))*
              (.06+.24*mottling+.21*seam)*nearPlates;
+  #ifdef SUB_FINISH
+    rust*=.07+.48*smoothstep(.57,.94,mottling)*seam;
+  #endif
   float stain=yardPos.y+.28*(mottling-.5)+.11*(coating-.5);
   float tide=1.-smoothstep(.16,.94,abs(stain));
   float salt=yardLine(abs(stain-.43),.085,pixel*.7)*upright;
@@ -53,7 +56,11 @@ const paint=`
           (yardHash(floor(plate))-.5)*.12)-.32*seam+.16*rivet-.24*pit;
   yPaint=mix(yPaint,vec3(.20,.079,.036),rust);
   yPaint*=1.-.22*tide;
-  yPaint+=vec3(.047,.053,.045)*salt*(.3+.7*runoff);
+  #ifdef SUB_FINISH
+    yPaint+=vec3(.006,.007,.006)*salt*(.3+.7*runoff);
+  #else
+    yPaint+=vec3(.047,.053,.045)*salt*(.3+.7*runoff);
+  #endif
   float charred=0.;
   if(any(greaterThan(yardScars,vec3(0.)))){
     vec3 centers=vec3(${plumeOffsets.map(z=>z.toFixed(1)).join(',')});
@@ -100,6 +107,7 @@ export function weatherHull(model){
     scars.value=marks??clean
   }
   for(const mat of materials){
+    if(model.userData.subFinish)mat.defines={...mat.defines,SUB_FINISH:1}
     const previous=mat.onBeforeCompile
     // Capture before wrapping. Three's default key is the hook source.
     const key=mat.customProgramCacheKey()+'|yard-v1|'+previous.toString()

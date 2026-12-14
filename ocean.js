@@ -1,3 +1,4 @@
+import {marineSnow} from './marine-snow.js'
 import {plumeOffsets} from './breach.js'
 import {orbitDistance} from './scale.js'
 import {wakeTrail} from './wake.js'
@@ -247,10 +248,25 @@ float fb(vec2 v){
  v=turn*v*2.09;
  return a+.13*n(v)+.06*n(turn*v*2.07);
 }
+uniform vec2 lightAxis;
 vec3 deep(vec3 d){
- float glow=pow(max(0.,dot(d,normalize(vec3(-.70,.55,.54)))),5.);
- float rays=fb(vec2((d.x-.36*d.y)*15.+t*.18,d.z*2.+d.y));
- return mix(vec3(.006,.038,.073),vec3(.066,.45,.53),smoothstep(-.55,.65,d.y)*.77+glow*(.22+.85*rays))*sink;
+ // Project the sky onto the plane perpendicular to the refracted light.
+ // Two scales of broken shafts share one vanishing direction.
+ vec2 side=vec2(lightAxis.y,-lightAxis.x);
+ float facing=dot(lightAxis,d.xz);
+ float u=dot(side,d.xz);
+ float v=.83*facing-.56*d.y;
+ float scatter=smoothstep(-.83,1.,.56*facing+.83*d.y);
+ vec2 uv=vec2(u,v)/(1.21-.59*d.y);
+ float broad=n(uv*vec2(6.,2.8)+t*vec2(.034,-.018));
+ float fine=n(uv*vec2(31.,4.)+vec2(t*.064,1.9));
+ float threads=n(uv*vec2(83.,6.)-vec2(t*.096,.41));
+ float veils=(.3+.7*broad)*(.34+.45*fine+.21*threads);
+ float column=exp(2.65*min(0.,d.y-.14));
+ vec3 base=mix(vec3(.004,.019,.041),vec3(.039,.29,.378),column);
+ vec3 diffuse=vec3(.055,.143,.16)*smoothstep(-.46,.54,d.y);
+ vec3 rays=vec3(.175,.293,.322)*veils*scatter*(.23+.77*column);
+ return (base+diffuse+rays)*sink;
 }
 ${skyShader}
 `
@@ -281,9 +297,13 @@ void main(){
  vec3 r=reflect(d,N);
  float f=pow(1.-abs(dot(N,d)),4.);
  vec3 c;
+ #ifndef DEEP_VIEW
  if(cameraPosition.y<water){
-   c=deep(d)*(.72+.65*detail)+vec3(.12,.28,.3)*sink*pow(max(0.,dot(r,normalize(vec3(-.4,-.65,-.65)))),6.);
-   c=mix(deep(d),c,exp(-distance(pos,cameraPosition)*.009));
+   vec3 haze=deep(d);
+ #endif
+   c=haze*(.72+.65*detail)+vec3(.12,.28,.3)*sink*pow(max(0.,dot(r,normalize(vec3(-.4,-.65,-.65)))),6.);
+   c=mix(haze,c,exp(-distance(pos,cameraPosition)*.009));
+ #ifndef DEEP_VIEW
  }else{
    c=mix(vec3(.017,.094,.126)+vec3(.02,.045,.054)*h.x,sky(r),.15+.72*f);
    float foam=0.;
@@ -321,6 +341,7 @@ void main(){
    c=mix(c,vec3(.16,.22,.26)+.14*horizon,farWater*.72);
    c=mix(c,horizon,smoothstep(190.,1900.,distance(cameraPosition,pos)));
  }
+ #endif
  gl_FragColor=vec4(c,1.);
 }`
 // Two independent world-space effects. A cloud remains at the reported
@@ -588,6 +609,8 @@ export function createOcean(canvas){
  noise.wrapS=noise.wrapT=T.RepeatWrapping
  noise.needsUpdate=true
  uniforms.noiseField={value:noise}
+ uniforms.viewportH={value:720}
+ uniforms.lightAxis={value:new T.Vector2()}
  uniforms.seaFrame={value:new T.Vector4(0,0,1,0)}
  uniforms.wakeProfile={value:Array.from({length:3},()=>new T.Vector2())}
  uniforms.hullCount={value:0}
@@ -630,22 +653,26 @@ export function createOcean(canvas){
      shader.uniforms.abyssClock=uniforms.t
      shader.uniforms.surfaceLevel=level
      shader.uniforms.rippleField=uniforms.noiseField
+     shader.uniforms.hullFrame=uniforms.seaFrame
      shader.vertexShader='varying vec3 localHull;\n'+shader.vertexShader.replace('#include <begin_vertex>',
-       '#include <begin_vertex>\n localHull=position;')
+       '#include <begin_vertex>\n localHull=vec3((modelMatrix*vec4(position,1.)).xz,position.y).xzy;')
      shader.fragmentShader=`
        varying vec3 localHull;
        uniform float abyssClock,surfaceLevel;
        uniform sampler2D rippleField;
+       uniform vec4 hullFrame;
      `+shader.fragmentShader.replace('#include <color_fragment>',`
        #include <color_fragment>
        float column=surfaceLevel-localHull.y;
-       vec2 uvHull=(localHull.xz+vec2(.51,-.27)*localHull.y)*.00048;
+       vec2 atHull=hullFrame.xy+mat2(hullFrame.z,hullFrame.w,-hullFrame.w,hullFrame.z)*localHull.xz;
+       vec2 uvHull=(atHull+vec2(.51,-.27)*localHull.y)*.00026;
        float phase=abyssClock*.00032;
        float band=texture2D(rippleField,uvHull+vec2(phase,-phase)).r;
        float knot=texture2D(rippleField,uvHull.yx*1.73+vec2(-phase,.15)).r;
        float network=1.-smoothstep(.01,.12,abs(band+.33*knot-.64));
        float light=smoothstep(0.,5.,column)*exp(-max(0.,column)*.018);
-       diffuseColor.rgb*=1.+light*(1.25*band+1.65*network);
+       float crown=smoothstep(-.3,3.6,localHull.y);
+       diffuseColor.rgb*=1.+light*(.15+.85*crown)*(1.25*band+1.6*network);
      `)
    }
  }
@@ -672,12 +699,7 @@ export function createOcean(canvas){
  filteredLight(boat,uniforms.water)
  scene.add(boat,sun,ambient)
  scene.fog=new T.FogExp2(0x116276,.004)
- const dust=new Float32Array(10500)
- let seed=56
- for(let i=0;i<dust.length;i++)dust[i]=((seed=seed*16807%2147483647)/2147483647-.5)*240
- const cloud=new T.BufferGeometry()
- cloud.setAttribute('position',new T.BufferAttribute(dust,3))
- const snow=new T.Points(cloud,new T.PointsMaterial({color:0x91d6df,size:.12,transparent:true,opacity:.37,fog:false}))
+ const snow=marineSnow(uniforms)
  scene.add(snow)
  let sharedOrbit=false,autoElevation=false
  let a=2.18,e=.105,r=105,az=a,el=e,rad=r,last,drag
@@ -699,6 +721,7 @@ export function createOcean(canvas){
  const foam=departureFoam(scene)
  const trail=wakeTrail(scene)
  const contacts=new Map()
+ const zero=new T.Vector2()
  const origin=new T.Vector3(),target=new T.Vector3()
  let transit=0,focusAngle=0,sunkAt=null,previousTime=-1,effects
  let previousOffset=-1
@@ -800,15 +823,16 @@ export function createOcean(canvas){
      coast.position.z+=.948*origin.z
    }
    snow.visible=submerged
-   snow.position.copy(origin)
-   snow.position.z+=(t*s.speed*.24)%80-40
-   snow.rotation.y=.006*t
+   uniforms.viewportH.value=height
+   uniforms.lightAxis.value.set(-.8,.6).rotateAround(zero,-heading)
+   if(submerged)sun.position.set(8*uniforms.lightAxis.value.x,12,8*uniforms.lightAxis.value.y)
+   else sun.position.set(-8,10,-5)
    sun.color.setHex(submerged?0x8ce8ff:0xffdfb3)
    sun.intensity=(submerged?4:3)*sink
    rim.intensity=(submerged?1.25:1.05)*sink
    ambient.intensity=2.5*sink
-   scene.fog.color.setHex(submerged?0x106a83:0xc1c8cd).multiplyScalar(sink)
-   scene.fog.density=submerged?.0045:.00072
+   scene.fog.color.setHex(submerged?0x0b5869:0xc1c8cd).multiplyScalar(sink)
+   scene.fog.density=submerged?.0036:.00072
    const own=vesselFor(b?.c,'Sable')
    const float=floatPose(s.x??0,-(s.y??0),-heading,own?.length??105,own?.beam??10,t,uniforms.storm.value)
    const buoyancy=Math.exp(-s.depth*.1)

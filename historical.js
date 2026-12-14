@@ -55,21 +55,30 @@ export function historical(unit,year){
     for(const s of [-1,1])pole(iron,[x+2*s,y,z],point,.035)
     block(cream,x,y+h,z+.6,.25,.42,.25)
   }
+  // The skin is unindexed for panel colours. Store smooth normals only for
+  // its lathed surface so fittings and plate edges keep their sharp creases.
+  const smooth=[]
   if(shape==='sub'){
     const skinColor=old?0x465456:0x242e33
     const stations=old?[[-.5,.01],[-.486,.43],[-.45,.69],[-.36,.91],[-.21,1],[.23,1],[.39,.67],[.47,.35],[.5,.08]]:
       [[-.5,.01],[-.493,.51],[-.475,.8],[-.45,.94],[-.4,1],[.24,1],[.34,.91],[.41,.69],[.47,.36],[.5,.11]]
-    let prev
-    for(const [z,r] of stations){
+    let prev,lastNormals
+    for(const [k,[z,r]] of stations.entries()){
+      const [za,ra]=stations[Math.max(0,k-1)], [zb,rb]=stations[Math.min(k+1,stations.length-1)]
+      const slope=(ra-rb)*B*.5/((zb-za)*L)
+      const normals=[]
       const ring=Array.from({length:32},(_,i)=>{
         const t=i*Math.PI/16
+        normals.push(new T.Vector3(Math.cos(t),Math.sin(t),slope).normalize())
         return [B*r*.5*Math.cos(t),B*r*.5*Math.sin(t),L*z]
       })
       if(prev)for(let i=0;i<32;i++){
         const j=(i+1)%32
+        smooth.push(lastNormals[i],lastNormals[j],normals[j],lastNormals[i],normals[j],normals[i])
         quad(i>=16?0x20292c:i===1&&old?grey:skinColor,prev[i],prev[j],ring[j],ring[i])
       }
       prev=ring
+      lastNormals=normals
     }
     const tower=steam?.02:old?-.02:-.14+(seed%5)*.012
     const y=B*.5,h=B*(steam?.35:old?.51:.57)
@@ -84,6 +93,77 @@ export function historical(unit,year){
     for(let i=0;i<(steam?1:3);i++)pole(i===1?iron:grey,[0,y+h,L*tower+i*.54],[0,y+h+2.1+i*.45,L*tower+i*.54],.095)
     block(skinColor,0,-.57*B,.408*L,.09*B,1.15*B,.068*L,.04*B,1)
     block(skinColor,0,0,.415*L,1.35*B,.18,.045*L,.8)
+    if(!old){
+      // Fictional yard finish. Trace the actual faceted plating so the
+      // fine raised strips sit flush on the hull at every viewing angle.
+      const soot=0x10191d,pewter=0x485256,stone=0xbdbba5
+      const side=(sign,t,z,r)=>{
+        const i=Math.floor(t),a=i*Math.PI/16,b=a+Math.PI/16,f=t-i
+        return [sign*r*((1-f)*Math.cos(a)+f*Math.cos(b)),r*((1-f)*Math.sin(a)+f*Math.sin(b)),z*L]
+      }
+      function strip(col,sign,a,b,lo,hi,lift=.021){
+        let last
+        for(const [z,r] of stations){
+          if(z<lo||z>hi)continue
+          const row=[]
+          for(let t=a;t<b;t=Math.floor(t)+1)row.push(side(sign,t,z,r*y+lift))
+          row.push(side(sign,b,z,r*y+lift))
+          if(last)for(let i=1;i<row.length;i++){
+            if(sign>0)quad(col,last[i-1],last[i],row[i],row[i-1])
+            else quad(col,last[i],last[i-1],row[i-1],row[i])
+          }
+          last=row
+        }
+      }
+      function patch(col,sign,a,b,lo,hi,lift=.036){
+        const at=(t,z)=>side(sign,t,z,y+lift)
+        if(sign>0)quad(col,at(a,lo),at(b,lo),at(b,hi),at(a,hi))
+        else quad(col,at(b,lo),at(a,lo),at(a,hi),at(b,hi))
+      }
+      // Stepped coaming, footplates and recessed covers.
+      block(iron,0,y-.21,-.074*L,B*.34,.29,L*.589,.64)
+      block(soot,0,y+.08,-.074*L,B*.245,.046,L*.575,.47)
+      for(const z of [-.315,-.244,.038,.169]){
+        block(pewter,0,y+.126,z*L,1.78,.067,1.94,.55)
+        block(skinColor,0,y+.193,z*L,1.53,.053,1.69,.49)
+        block(iron,0,y+.246,z*L,.18,.089,1.02)
+      }
+      const center=L*tower
+      block(iron,0,y+.13,center,.369*B,.36,.151*L,.16*B,.144)
+      block(soot,0,y+h-.84,center+.45,.285*B,.69,.1354*L,.134*B,.046)
+      for(const sign of [-1,1]){
+        strip(soot,sign,-1,-.89,-.45,.41)
+        strip(pewter,sign,-.89,-.834,-.45,.41)
+        strip(soot,sign,4.9,5,-.4,.34)
+        strip(iron,sign,5,5.13,-.4,.34)
+        strip(soot,sign,6.42,6.92,-.4,.24)
+        for(let i=0;i<30;i++){
+          const z=-.355+i*.019
+          patch(iron,sign,6.46,6.89,z,z+.017,.048)
+          patch(soot,sign,6.51,6.73,z+.002,z+.015,.067)
+          patch(soot,sign,5.54,5.73,z,z+.012)
+        }
+        for(const z of [-.387,.224])for(let i=0;i<9;i++){
+          const t=.16+i*.268
+          patch(stone,sign,t,t+.097,z,z+(i%2?.0034:.0063))
+        }
+        // Fictional yard insignia and a contrasting trim stripe around the sail.
+        const wall=(c,v,u,z0,z1,width)=>{
+          const at=(k,z)=>[sign*(.14*B+.031),y+h*k,center+z]
+          if(sign>0)quad(c,at(v,z0),at(u,z1),at(u,z1+width),at(v,z0+width))
+          else quad(c,at(v,z0+width),at(u,z1+width),at(u,z1),at(v,z0))
+        }
+        wall(pewter,.77,.794,-.039*L,-.039*L,.083*L)
+        if(seed%3===2)wall(ochre,.47,.58,-.019*L,-.019*L,.038*L)
+        else for(const dz of (seed%3?[-.005*L]:[-.012*L,.002*L]))wall(stone,.39,.68,dz,dz+.013*L,.006*L)
+        for(let i=0;i<8;i++)wall(iron,.113+i*.071,.143+i*.071,.034*L,.034*L,.008*L)
+        for(let i=0;i<6;i++){
+          const z=center+L*(-.027+i*.011)
+          block(iron,sign*.142*B,y+h-.755,z,.064,.498,.0086*L)
+        }
+        for(let j=0;j<8;j++)block(skinColor,sign*.142*B,y+.091,L*(-.32+j*.071),.126,.066,.054*L)
+      }
+    }
   }else{
     const y=Math.max(3.2,B*(carrier?.36:trade?.33:.28)),beam=carrier?B*.73:B
     const stations=[[-.5,.005,1],[-.46,.48,.65],[-.4,.77,.28],[-.31,.94,.04],[-.22,1,0],[.21,1,0],[.37,.93,0],[.465,.76,.06],[.5,.48,.1]]
@@ -226,6 +306,8 @@ export function historical(unit,year){
   geo.setAttribute('color',new T.Float32BufferAttribute(c,3))
   geo.computeVertexNormals()
   const root=new T.Group()
+  for(const [i,v] of smooth.entries())geo.attributes.normal.setXYZ(i,v.x,v.y,v.z)
+  root.userData.subFinish=shape==='sub'
   root.add(new T.Mesh(geo,new T.MeshStandardMaterial({vertexColors:true,roughness:.74})))
   return root
 }
