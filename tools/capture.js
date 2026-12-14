@@ -1,0 +1,31 @@
+import {chromium} from 'playwright-core'
+import {mkdir} from 'node:fs/promises'
+await mkdir('results',{recursive:true})
+const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--no-sandbox']})
+try{
+const p=await browser.newPage({viewport:{width:1440,height:900}})
+p.on('pageerror',e=>{console.error(e);process.exitCode=1})
+p.on('console',e=>{if(e.type()==='error')console.error(e.text())})
+p.setDefaultTimeout(35000)
+await p.goto(process.env.URL||'http://localhost:3000',{waitUntil:'networkidle'})
+const click=a=>p.locator('[data-act='+a+']').first().click()
+const shot=async id=>{await p.waitForTimeout(400);await p.screenshot({path:'results/'+id+'.png'})}
+await shot('title')
+await click('start')
+await shot('patrol')
+await click('external')
+await p.waitForSelector('#sea:visible')
+await shot('deep')
+await click('chart')
+await click('menu')
+await click('save')
+await p.reload({waitUntil:'networkidle'})
+await click('resume')
+await p.locator('#depth').press('Home')
+for(let i=0;i<4;i++)await click('rate')
+await p.waitForTimeout(3000)
+await click('pause')
+await click('external')
+await p.waitForSelector('#sea:visible')
+await shot('surface')
+}finally{await browser.close()}
