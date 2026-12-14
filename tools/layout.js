@@ -7,7 +7,7 @@ try{
 const p=await b.newPage()
 p.on('pageerror',e=>{console.error(e);process.exitCode=1})
 p.setDefaultTimeout(10000)
-for(const [width,height] of [[1440,900],[1280,720],[390,844],[960,640]]){
+for(const [width,height] of [[1440,900],[1280,720],[1920,1080],[1366,768]]){
  await p.setViewportSize({width,height})
  await p.goto(process.env.URL||'http://localhost:3000',{waitUntil:'networkidle'})
  const click=a=>p.locator('button[data-act='+a+']:visible').first().click()

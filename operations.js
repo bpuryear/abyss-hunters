@@ -3,7 +3,7 @@ import {routeCard} from './routecard.js'
 
 const two=n=>String(n).padStart(2,'0')
 export const clock=n=>two(Math.floor(n/60))+':'+two(n%60)
-export const missionName=s=>s.battle?sectors[s.battle.index]+' Sound':s.operation?'Sound Passage':'Glass Tide'
+export const missionName=s=>s.battle?.assigned?'Breakwater · '+s.battle.rival:s.battle?sectors[s.battle.index]+' Sound':s.operation?'Sound Passage':'Glass Tide'
 
 // All readable route information comes from the signed orders, never world.vessels.
 export function passageBrief(s){

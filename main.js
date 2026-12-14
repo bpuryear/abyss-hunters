@@ -1,11 +1,13 @@
 import {cameraEvent,sceneClock,publicFrame,exteriorPose} from './playback.js'
+import {newTheatre,validFleet,nextDay,roster,status} from './breakwater.js'
+import {renderUnits,theatreSheet,subjectName,theatreOrders} from './theatre-ui.js'
 import {band,inBand} from './sector.js'
 import {raceHold} from './rival.js'
 import {readFront,writeFront} from './checkpoint.js'
 import {diagram} from './diagram.js'
 import {modules,condition,repairPlan} from './integrity.js'
 import {newFront,advance,sectors} from './front.js'
-import {hullState,command,doctrine} from './campaign.js'
+import {validFront,hullState,command,doctrine} from './campaign.js'
 import {inside} from './battle.js'
 import {sortie} from './sim.js'
 import '@fontsource/libre-baskerville/latin-400.css'
@@ -28,6 +30,10 @@ const panel=$('panel')
 const read=key=>{try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
 const write=(key,data)=>{try{localStorage.setItem(key,JSON.stringify(data));return true}catch{return false}}
 const dockKey='abyss.dock.1'
+const theatreKey='abyss.breakwater.1'
+const theatreSave=read(theatreKey)
+let theatre=validFront(theatreSave)&&validFleet(theatreSave)?theatreSave:newTheatre()
+const olderThanBoard=b=>JSON.stringify(b.c)!==JSON.stringify(b.assigned?theatre:front)
 const checkpoint=readFront()
 let front=checkpoint.front??newFront()
 let port,pending
@@ -44,7 +50,7 @@ function home(){
   s=null;panel.close();$('game').hidden=true;$('home').hidden=false
   const saved=loadPatrol().state
   act('resume').hidden=!saved
-  const older=saved?.battle&&JSON.stringify(saved.battle.c)!==JSON.stringify(front)
+  const older=saved?.battle&&olderThanBoard(saved.battle)
   act('resume').textContent=older?'Earlier checkpoint':'Continue patrol'
   if(older)act('campaign').after(act('resume'))
   else act('campaign').before(act('resume'))
@@ -62,7 +68,12 @@ const updateHelm=mountHelm($('helm'),(key,value)=>{order(s,key,value);refresh()}
 const bearing=point=>Math.atan2(point.x-s.x,point.y-s.y)*180/Math.PI
 const degrees=value=>String((Math.round(value)+360)%360).padStart(3,'0')+'°'
 function selectTrack(id){
-  selectedId=id===selectedId?null:id
+  if(s.battle?.assigned){
+    if(!s.contacts.some(v=>v.id===id))return
+    s.battle.selected=id
+    selectedId=id
+    if(external){focusId=id;render.cut()}
+  }else selectedId=id===selectedId?null:id
   refresh()
 }
 function steer(point){
@@ -87,7 +98,7 @@ function view(useSea){
 }
 function start(state){
   visual.reset();previousPose=null;render?.reset()
-  focusId=null;selectedId=null;s=state;paused=false;rate=1;acc=0;frames=[];last=performance.now()
+  focusId=null;selectedId=state.battle?.selected??null;s=state;paused=false;rate=1;acc=0;frames=[];last=performance.now()
   $('mission').textContent=missionName(s)
   document.title='Project Abyss — '+missionName(s)
   document.querySelector('aside').scrollTo(0,0)
@@ -97,10 +108,10 @@ function start(state){
 }
 const button=(a,t)=>`<button data-act="${a}">${t}</button>`
 function show(title,html,back='Close'){
-  panel.classList.toggle('war',title==='North Line')
+  panel.classList.toggle('war',title==='North Line'||title==='Breakwater')
   const passage=title==='Sound Passage'
   panel.classList.toggle('dispatch-book',passage)
-  panel.classList.toggle('paper',title==='North Line'||title==='Campaign seed'||title==='Battle orders'||passage||title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
+  panel.classList.toggle('paper',title==='North Line'||title==='Breakwater'||title==='Campaign seed'||title==='Battle orders'||passage||title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
   panel.innerHTML='<h2>'+title+'</h2>'+html+(back?button('close',back):'')
   if(!panel.open)panel.showModal()
   panel.scrollTop=0
@@ -182,10 +193,10 @@ function refresh(){
     const b=s.battle, list=modules(b.own)
     if(external){
       const watching=$('watch')
-      const status=focusId?(b.sunk?'Sinking':condition(b.foe).flooding?'Flooding':b.foe.water?'Draining':'Under way'):condition(b.own).summary
-      watching.firstElementChild.textContent='Watching '+(focusId?b.rival:'Sable')
-      watching.lastElementChild.textContent=status
-      watching.classList.toggle('urgent',status.startsWith('Flooding')||status==='Sinking')
+      const watchState=focusId&&b.assigned?status(s.contacts.find(v=>v.id===focusId)):focusId?(b.sunk?'Sinking':condition(b.foe).flooding?'Flooding':b.foe.water?'Draining':'Under way'):condition(b.own).summary
+      watching.firstElementChild.textContent='Watching '+subjectName(s,focusId)
+      watching.lastElementChild.textContent=watchState
+      watching.classList.toggle('urgent',watchState.startsWith('Flooding')||['Sinking','Damaged','Lost','Offline'].includes(watchState))
     }
     $('objective').textContent=b.ended?'Secure the gold sector before time runs out.':
       'Contest '+s.goal.name+' and keep Sable afloat. Hold the sector when '+b.rival+' goes down.'
@@ -228,8 +239,12 @@ function refresh(){
     if(!$('relay').hidden)relayDepth()
     $('liveLeg').hidden=!b.plan||!external
     if(b.plan)routeOrders(b,projection)
+    $('unitList').hidden=!b.assigned
+    if(b.assigned)renderUnits(s,focusId,$,act)
   }
-  updateContacts()
+  const registerPanel=act('roster').parentElement
+  registerPanel.hidden=!!s.battle?.assigned
+  if(!registerPanel.hidden)updateContacts()
   rows($('history'),s.log.slice(0,8))
   $('hint').textContent=(paused?'PAUSED · Space to resume   ':'')+(s.damage||
     (paused?'':external?'Drag to orbit   ·   Scroll to zoom':'Click to steer   ·   Drag to pan   ·   Scroll to zoom'))
@@ -278,7 +293,7 @@ function routeOrders(b,projection){
   }
   $('objective').textContent=detail
   $('liveLeg').querySelector('p').textContent=detail
-  $('eta').textContent=onStation?(offDepth?'Outside depth range':'On station'):!s.targetSpeed?'Stopped':projection.arrival?'ETA '+clock(projection.arrival):s.deadline-s.time<=360?'No entry by relief':'No entry in 6 min'
+  $('eta').textContent=onStation?(offDepth?'Outside depth range':'On station'):!s.targetSpeed?'Stopped':projection.arrival?'ETA '+clock(projection.arrival):b.assigned?'Course misses passage':s.deadline-s.time<=360?'No entry by relief':'No entry in 6 min'
   $('progress').hidden=g.level!==undefined
   const text=s.repairing?'Repairing · '+s.repairing+' s':
     onStation?stopped?(offDepth?'Holding position':'On station'):'Order stop':
@@ -335,7 +350,7 @@ function records(){
   for(const entry of history){
     if(!entry||!Number.isFinite(entry.time))continue
     const row=document.createElement('p')
-    const name=sectors[entry.sector]|| (entry.passage?'Sound Passage':'Glass Tide')
+    const name=entry.assignment?'Breakwater · '+roster[entry.sector]?.name:sectors[entry.sector]|| (entry.passage?'Sound Passage':'Glass Tide')
     const report=Number.isInteger(entry.sector)?(entry.win?'Victory':'Defeat'):entry.passage?(entry.win?'Ferry escorted':'Passage lost'):(entry.win?'Delivered':'Failed')
     row.textContent=name+' · '+clock(entry.time)+' · '+report+' · '+(entry.condition||hullState(entry))+(entry.people?' · Six '+(entry.win?'returned':'aboard'):'')
     if(Number.isInteger(entry.seed)){
@@ -372,11 +387,18 @@ function timeSheet(b){
 function summary(){
   const won=s.result==='win'
   const history=read('history')
-  const entry={condition:hullState(s),sector:s.battle?.index,time:s.time,win:won,people:s.rescued,hull:s.hull,seed:s.battle?.c.seed??s.seed,passage:!!s.operation,yard:s.operation?.refit==='yard'}
+  const entry={assignment:s.battle?.assigned,condition:hullState(s),sector:s.battle?.index,time:s.time,win:won,people:s.rescued,hull:s.hull,seed:s.battle?.c.seed??s.seed,passage:!!s.operation,yard:s.operation?.refit==='yard'}
   if(s.battle)entry.outcome=s.reason
   write('history',[entry,...(Array.isArray(history)?history:[])].slice(0,10))
   if(s.battle){
     const b=s.battle
+    if(b.assigned){
+      theatre=nextDay(b.c,s)
+      const saved=write(theatreKey,theatre)
+      show(won?'Patrol successful':'Patrol failed','<label>Breakwater · '+b.rival+'<span>Day '+b.c.turn+'</span></label><p id="reason"></p><div class="summary"><span>Patrol time</span><b>'+clock(s.time)+'</b><span>Sable</span><b>'+hullState(s)+'</b>'+modules(b.own).filter(m=>m.bad).map(m=>'<span>'+m.name+'</span><b>'+m.status+'</b>').join('')+'<span>Repair kits</span><b>'+s.repairs+'</b>'+s.contacts.map(v=>'<span>'+v.name+'</span><b>'+status(v)+'</b>').join('')+'</div><p>'+theatre.report+'</p>'+(saved?'':'<p>Storage unavailable.</p>')+button('theatre','Campaign chart'),'')
+      $('reason').textContent=s.reason
+      return
+    }
     front=advance(b.c,b.index,{win:won,hull:s.hull,ammo:b.ammo,repairs:s.repairs,systems:b.own})
     const ok=writeFront(front)
     show(won?'Patrol successful':'Patrol failed',
@@ -410,6 +432,11 @@ function summary(){
     follow+button('replay','Replay patrol')+button('home','Title screen'),'')
   $('reason').textContent=s.reason
 }
+function showTheatre(){
+  home()
+  const ok=write(theatreKey,theatre)
+  show('Breakwater',theatreSheet(theatre)+(ok?'':'<p>Storage unavailable.</p>'),'')
+}
 function campaign(){
   home()
   show('North Line',command(front,writeFront(front),checkpoint.recovered),'')
@@ -424,7 +451,7 @@ function setPhoto(on){
   $('photoTools').hidden=!on
   $('viewTools').hidden=on
   act('switchBoat').hidden=!s.battle
-  $('subject').textContent=focusId?s.battle.rival:'Sable'
+  $('subject').textContent=subjectName(s,focusId)
   $('orbit').value='free'
   act('capture').textContent='Save PNG'
   if(on)act('leavePhoto').focus({preventScroll:true})
@@ -455,11 +482,21 @@ function capture(){
 const actions={
   photo:()=>setPhoto(true),leavePhoto:()=>setPhoto(false),capture,
   switchBoat:()=>{
-    focusId=focusId?null:'C04'
-    $('subject').textContent=focusId?s.battle.rival:'Sable'
+    const subjects=[null,...s.contacts.map(v=>v.id)]
+    focusId=subjects[(subjects.indexOf(focusId)+1)%subjects.length]
+    $('subject').textContent=subjectName(s,focusId)
     refresh()
   },
-  campaign,returnLine:campaign,
+  campaign,returnLine:campaign,theatre:showTheatre,
+  refitTheatre:()=>{
+    const after=nextDay(theatre,null)
+    if(after.result==='loss')return show('Refit ends operation','<p>'+after.reason+'</p>'+button('theatre','Return to orders')+button('endTheatre','Refit and accept defeat'),'')
+    theatre=after
+    showTheatre()
+  },
+  endTheatre:()=>{theatre=nextDay(theatre,null);showTheatre()},
+  resetTheatre:()=>show('New operation','<p>Replace Breakwater progress? North Line and the manual patrol save are separate.</p>'+button('replaceTheatre','Begin new operation')+button('theatre','Keep current operation'),''),
+  replaceTheatre:()=>{theatre=newTheatre(crypto.getRandomValues(new Uint32Array(1))[0]);showTheatre()},
   restoreWar:()=>{const {state}=loadPatrol();if(state?.battle)start(state);else home()},
   refit:()=>{front=advance(front,0,null);campaign()},
   cover:()=>{if(!front.reserveUsed){front=advance(front,null,null,true);campaign()}},
@@ -479,7 +516,7 @@ const actions={
   inset:()=>{inset=!inset;view(true);refresh()},
   start:()=>start(create()),resume:()=>{
     const {state,recovered}=loadPatrol()
-    if(state?.battle&&JSON.stringify(state.battle.c)!==JSON.stringify(front)){
+    if(state?.battle&&olderThanBoard(state.battle)){
       return show('Older campaign','Finishing this saved patrol will replace the current North Line campaign.'+button('restoreWar','Resume older campaign'),'Cancel')
     }
     if(!state||state.result)return show('Save unavailable','A playable snapshot could not be found.')
@@ -488,7 +525,7 @@ const actions={
   },
   mute:()=>{prefs.muted=!prefs.muted;options()},
   full:async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{show('Fullscreen unavailable','Try opening the game in a separate browser window.')} },
-  brief:()=>s?.battle?show('Battle orders',doctrine):s?.operation?show('Sound Passage',passageBrief(s)):show('Operation Glass Tide',`<label>North Atlantic · 17 October 1987</label>
+  brief:()=>s?.battle?show('Battle orders',s.battle.assigned?theatreOrders:doctrine):s?.operation?show('Sound Passage',passageBrief(s)):show('Operation Glass Tide',`<label>North Atlantic · 17 October 1987</label>
   <p>The survey ship Runa has gone silent. Take Sable to her last report, retrieve the recorder before Kestrel claims it, then return within 45 minutes.</p>
   <p><strong>Recovery.</strong> Stay in the marked circle for 35 seconds. At the recorder, hold 30–60 m and slow to 6 kn or less for 90 seconds. Start slowing about 1 km out.</p>
   <p><strong>Optional rescue.</strong> Return directly or divert for six survivors. Stop inside the rescue circle, wait for Wren and surface for 90 seconds. Heavy seas can still damage Sable.</p>
@@ -517,7 +554,7 @@ const actions={
   pause:()=>{paused=!paused;refresh()},
   rate:()=>{rate=rate===32?1:rate*2;refresh()},
   ownCam:()=>{focusId=null;refresh()},
-  foeCam:()=>{focusId='C04';refresh()},
+  foeCam:()=>{focusId=s.battle.selected||'C04';refresh()},
   fire:()=>{if(order(s,'fire'))sound.cue('departure');refresh()},
   repair:()=>{order(s,'repair');refresh()},
   level:()=>{if(s.goal.level!==undefined&&!s.battle.own.trim)order(s,'depth',s.goal.level);refresh()},
@@ -547,6 +584,12 @@ const actions={
 }
 document.onclick=e=>{
   const target=e.target.closest('button')
+  if(target?.dataset.unit){selectTrack(target.dataset.unit);return}
+  if(target?.dataset.job!==undefined){
+    sound??=createSound()
+    start(sortie(theatre,+target.dataset.job))
+    return
+  }
   if(target?.dataset.sector!==undefined){
     sound??=createSound()
     start(sortie(front,+target.dataset.sector))

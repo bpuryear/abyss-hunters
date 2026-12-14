@@ -1,3 +1,4 @@
+import {validSortie} from './breakwater.js'
 import {validRace,newRace,raceHold} from './rival.js'
 import {plan,inBand} from './sector.js'
 import {validFront} from './campaign.js'
@@ -35,6 +36,8 @@ function validPrior(prior, seed) {
 
 // Version 0.4 patrols keep the original circle and victory rule.
 function validRoute(s,b){
+  if(b.c.fleet!==undefined)return validSortie(s)
+  if(b.assigned!==undefined)return false
   if(b.plan===undefined)return b.guided===undefined&&b.version===undefined&&b.race===undefined&&b.times===undefined
   const p=b.plan, reference=plan(b.c,b.index,b.version)
   if(!p||p.deadline!==reference.deadline||![1,2,3].includes(b.version)||typeof b.guided!=='boolean'||!count(p.leg,reference.stops.length-1)||
@@ -60,8 +63,8 @@ function validBattle(s){
     bounded(b.departure,s.time,-100)&&bounded(b.lastOwn,s.time,-100)&&bounded(b.lastFoe,s.time,-100)&&
     count(b.ended,s.time)&&b.sunk===!!b.ended&&label(b.rival)&&
     typeof b.report==='string'&&['contact','sinking'].includes(s.phase)&&
-    s.deadline===(b.plan?.deadline??600)&&!s.rescue&&!s.result&&s.contacts?.length===1&&
-    s.contacts[0].id==='C04' && Array.isArray(s.world?.vessels) && s.world.vessels.length===0
+    !s.rescue&&!s.result&&
+    (b.c.fleet||s.deadline===(b.plan?.deadline??600)&&s.contacts?.length===1&&s.contacts[0].id==='C04')&& Array.isArray(s.world?.vessels) && s.world.vessels.length===0
 }
 
 function validMission(s) {
@@ -99,7 +102,7 @@ function valid(s) {
     && [null,'win','loss'].includes(s.result)
     && typeof s.reason === 'string' && typeof s.damage === 'string' && label(s.objective)
     && Array.isArray(s.log) && s.log.length <= 32 && s.log.every(label)
-    && Array.isArray(s.contacts) && s.contacts.length <= 4 && s.contacts.every(track)
+    && Array.isArray(s.contacts) && s.contacts.length <= 4 && s.contacts.every(v=>s.battle?.c?.fleet?point(v)&&bounded(v.speed,50)&&bounded(v.heading,360)&&v.confidence===1:track(v))
     && Array.isArray(s.hazards) && s.hazards.length === 3
     && s.hazards.every(h => zone(h) && bounded(h.limit, 220))
     && zone(s.goal) && (s.battle!=null || validWorld(s.world))

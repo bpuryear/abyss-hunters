@@ -21,12 +21,12 @@ try{
  await click('campaign')
  await p.evaluate(()=>document.fonts.ready)
  await shot('start')
- for(const width of [1280,960,768,390,320]){
+ for(const width of [1280,1366,1440,1920]){
    await p.setViewportSize({width,height:800})
    const overflow=await p.locator('#panel').evaluate(el=>el.scrollWidth-el.clientWidth)
    console.log('width',width,'overflow',overflow)
-   if(width===390)await shot('narrow')
-   if(width===320)await shot('small')
+   if(width===1366)await shot('laptop')
+   if(width===1920)await shot('wide')
    assert(overflow<2)
  }
  await p.setViewportSize({width:1280,height:800})

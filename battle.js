@@ -1,3 +1,4 @@
+import {assemble,commit,runTheatre} from './breakwater.js'
 import {advanceRace,newRace} from './rival.js'
 import {plan,progress} from './sector.js'
 // Continuous fictional encounter. Events use the simulation clock only.
@@ -29,6 +30,7 @@ export function deploy(s,c,index){
   s.hazards[2]={x:950,y:2300,radius:480,limit:32,name:'High Rock'}
   s.world.vessels=[]
   s.contacts=[{id:'C04',name:'Submarine · '+rival,kind:'sub',x:1400,y:0,heading:0,depth:38,speed:9,confidence:1}]
+  if(c.fleet)assemble(s)
 }
 export function inside(s){return Math.hypot(s.x-s.goal.x,s.y-s.goal.y)<=s.goal.radius}
 function message(s,report,text,cue=''){
@@ -38,6 +40,7 @@ function message(s,report,text,cue=''){
 }
 export function fire(s,report){
   const b=s.battle
+  if(b?.assigned)return commit(s,report)
   if(!b||b.pending||!b.ammo||b.ended||s.result)return false
   b.departure=s.time
   b.ammo--
@@ -56,6 +59,7 @@ export function contest(s,report,finish,random,working){
     s.hull=0
     return finish(s,'loss','Sable lost. '+(s.damage||'Flooding overwhelmed the crew.'))
   }
+  if(b.assigned)return runTheatre(s,report,finish,random)
   if(!b.ended){
     // Some crews spend a single repair detail during the engagement.
     if(!b.crewSent&&b.foe.water>=45&&condition(b.foe).flooding&&(s.seed%3===0||b.c.front[b.index]<0)){

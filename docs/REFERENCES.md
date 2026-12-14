@@ -53,3 +53,9 @@ Retained the idea of a visible ship with an optional small plot and controls gro
 ## External camera review
 
 Two independent agents attempted YouTube playback for Cold Waters and Sea Power. Both reported a browser tunnel failure and HTTP 403 on direct public requests, including alternate storefronts. No reference clip was attached. No video playback, timestamp, audio comparison or verified motion judgment resulted. The [Cold Waters manual](https://github.com/pclaurent/ColdWaters/blob/HEAD/Docs/Cold_Waters_Operations_Manual.pdf) documents camera focus, an expandable small plot and crew messages on pages 15–19. These supported retaining controls across camera changes. Camera tracking, crew reports, the original damage register and flooding effects were checked against our own build. Sea Power motion remains unreviewed.
+
+## Campaign study · 0.12
+Three reviewers looked for footage. YouTube access failed, as did Steam and MicroProse for Sea Power. No playback or timestamp claims. The earlier SeaPowerUX material remains a mod example. The multi-unit roster and optional escort are original experiments.
+
+- The [Cold Waters DotMod campaign help](https://github.com/DotModGroup/ColdWaters-DotMod/blob/56571e8838d02ca51ca94292c63eed3a77c1053f/ColdWaters_Data/StreamingAssets/dotmod/language_en/help/HelpCampaign.txt) connects orders, transit, encounter reports and time spent in port. Breakwater spends a day on a refit.
+- A community translation of [Silent Hunter III menus](https://github.com/Kernal77/Lili_Marlene/blob/cf059c3415c2e95d60c13e7f22cbcb32af89b505/SH_III/data/Menu/en_menu.txt#L149-L157) includes dated patrol records and cumulative losses. The [IV menus](https://github.com/Kernal77/Lili_Marlene/blob/cf059c3415c2e95d60c13e7f22cbcb32af89b505/SH_IV/Data/Menu/menu.txt#L948-L973) suggest persistent qualifications. Menu text alone cannot confirm behavior. Breakwater keeps a five-day journal. Crew careers remain open work.

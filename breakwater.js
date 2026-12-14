@@ -1,0 +1,147 @@
+// A separate fictional campaign. Every unit in the sector is public.
+// Outcomes use authored story beats, with no physical weapon model.
+import {newFront} from './front.js'
+import {condition,breach} from './integrity.js'
+export const roster=[
+  {id:'C04',name:'Petrel',role:'Submarine',kind:'sub',title:'Silent passage',task:'Hunt Petrel',effect:'Petrel leaves the theatre. Later patrols face fewer incidents.'},
+  {id:'C05',name:'Kelda',role:'Supply ship',kind:'ship',title:'Broken convoy',task:'Stop the naval supply ship',effect:'Supply trips end. Damage to other units persists through refits.'},
+  {id:'C07',name:'Skeld',role:'Radar station',kind:'site',title:'Dark coast',task:'Disable Skeld station',effect:'The island goes dark. Later withdrawals gain a minute.'},
+  {id:'C06',name:'Tern',role:'Escort',kind:'ship'}
+]
+export function newTheatre(seed=1987){
+  return {...newFront(seed),journal:[],fleet:[0,0,0,0],report:'Three assignments. Five days. Your choice of order.'}
+}
+export function validFleet(c){
+  return Array.isArray(c?.fleet)&&c.fleet.length===4&&c.fleet.every(n=>[0,1,2].includes(n))&&c.turn<=5&&
+    Array.isArray(c.journal)&&c.journal.length===c.turn-(c.result?0:1)&&
+    c.journal.every(e=>e&&[-1,0,1,2].includes(e.job)&&typeof e.won==='boolean'&&Number.isInteger(e.time)&&e.time>=0&&e.time<=435)&&
+    (c.result==='win')===c.fleet.slice(0,3).every(n=>n===2)
+}
+export const status=v=>v.loss===2?v.kind==='site'?'Offline':'Lost':v.loss?'Damaged':v.kind==='site'?'Online':'Under way'
+export function assemble(s){
+  const b=s.battle,c=b.c,i=b.index
+  if(!roster[i]?.task||c.fleet[i]===2||c.result)throw Error('Assignment unavailable')
+  const exit=['North passage','West sound','South channel'][i]
+  const offset=s.seed%220
+  const goal={name:exit,x:[540,-1200,920][i],y:[1380,630,-960][i]+offset,radius:330,hold:12}
+  const positions=[[850,65,290,6,44],[-850,1150,94,8,0], [1350,1460,0,0,0],[-620,810,94,8,0]]
+  s.contacts=roster.flatMap(({id,name,role,kind},j)=>{
+    if(c.fleet[j]===2&&kind!=='site')return []
+    const [x,y,heading,speed,depth]=positions[j]
+    return [{id,name,role,kind,x:x+offset,y,heading,speed,depth,confidence:1,loss:c.fleet[j],hit:-100}]
+  })
+  s.deadline=[330,280,375][i]+(c.fleet[2]===2?60:0)
+  s.goal=goal
+  s.hazards=[{x:-1340,y:1550,radius:305,limit:20,name:'Shoal'},{x:1350+offset,y:1460,radius:150,limit:0,name:'Skeld'},{x:-1060,y:-650,radius:310,limit:22,name:'Spur'}]
+  const target=roster[i]
+  Object.assign(b,{version:4,plan:{type:'breakwater',leg:0,stops:[{...goal}],seconds:0},rival:target.name,
+    selected:target.id,assigned:target.id,committed:null,strike:1,enemyAt:75,report:target.task+'. Then clear '+exit+'.'})
+  delete b.race;delete b.times
+  s.log=[b.report]
+}
+export function validSortie(s){
+  const b=s.battle,c=b.c
+  if(!validFleet(c)||b.race!==undefined||b.times!==undefined||b.sunk||s.phase!=='contact'||b.version!==4||b.index>2||c.fleet[b.index]===2||typeof b.guided!=='boolean')return false
+  const ref={seed:s.seed,battle:{c,index:b.index}}
+  assemble(ref)
+  const p=b.plan
+  if(!p||p.type!=='breakwater'||!Number.isInteger(p.seconds)||p.seconds<0||p.seconds>=12||p.leg!==0||
+    JSON.stringify(p.stops)!==JSON.stringify(ref.battle.plan.stops)||JSON.stringify(s.goal)!==JSON.stringify(ref.goal)||
+    s.deadline!==ref.deadline||b.assigned!==ref.battle.assigned||b.rival!==ref.battle.rival||
+    ![0,1].includes(b.strike)||s.contacts?.length!==ref.contacts.length)return false
+  if(!Array.isArray(s.contacts)||!s.contacts.every(v=>v&&typeof v==='object'))return false
+  const primary=s.contacts.find(v=>v.id===b.assigned)
+  if(!primary||(primary.loss===2)!==!!b.secured||(b.secured!==undefined&&(!Number.isInteger(b.secured)||b.secured<1||b.secured>s.time)))return false
+  const exists=id=>s.contacts.some(v=>v.id===id)
+  const locked=s.contacts.find(v=>v.id===b.committed)
+  if(p.seconds&&(!b.secured||Math.hypot(s.x-s.goal.x,s.y-s.goal.y)>s.goal.radius))return false
+  if(b.pending&&(!locked||locked.loss===2||b.pending-s.time>(locked.kind==='site'?32:18)))return false
+  if(b.strike!==Number(b.committed!=='C07'&&!(b.index===2&&b.secured)))return false
+  return exists(b.selected)&&(b.pending||b.committed===null)&&s.contacts.every((v,j)=>{
+    const r=ref.contacts[j]
+    return v.id===r.id&&v.name===r.name&&v.role===r.role&&v.kind===r.kind&&[0,1,2].includes(v.loss)&&v.loss>=r.loss&&
+      Number.isInteger(v.hit)&&v.hit>=-100&&v.hit<=s.time&&Number.isFinite(v.depth)&&v.depth>=0&&v.depth<=220
+  })
+}
+export function available(s,v){
+  const b=s.battle
+  if(!v||v.loss===2||b.pending||s.result)return false
+  if(v.kind==='site')return b.index===2&&!!b.strike
+  return b.ammo>0&&(v.id===b.assigned||v.id==='C06'||!v.loss)
+}
+function log(s,report,line,cue){
+  s.battle.report=line
+  if(cue)s.battle.cue=cue
+  report(s,line)
+}
+export function commit(s,report){
+  const b=s.battle,v=s.contacts.find(v=>v.id===b.selected)
+  if(!available(s,v))return false
+  b.committed=v.id
+  b.pending=s.time+(v.kind==='site'?32:18)
+  if(v.kind==='site')b.strike=0
+  else{b.ammo--;b.departure=s.time}
+  log(s,report,(v.kind==='site'?'Cruise strike':'Torpedo')+' committed · '+v.name+'.','departure')
+  return true
+}
+export function runTheatre(s,report,finish,random){
+  const b=s.battle
+  for(const v of s.contacts){
+    if(v.loss===2||v.kind==='site')continue
+    if(v.kind==='sub')v.heading=(v.heading+.3)%360
+    const a=v.heading*Math.PI/180
+    v.x+=Math.sin(a)*v.speed*.514444
+    v.y+=Math.cos(a)*v.speed*.514444
+  }
+  if(b.pending&&s.time>=b.pending){
+    const v=s.contacts.find(v=>v.id===b.committed)
+    b.committed=null;b.pending=0
+    v.hit=s.time
+    v.loss=v.kind==='site'?2:v.loss+1
+    v.speed=v.loss===2?0:v.speed*.5
+    if(v.id===b.assigned&&v.loss===2)b.secured=s.time
+    log(s,report,v.name+' · '+status(v)+'.'+(b.secured===s.time?' Withdraw via '+s.goal.name+'.':''),'impact')
+  }
+  if(s.time>=b.enemyAt){
+    const threats=s.contacts.filter(v=>['C04','C06'].includes(v.id)&&v.loss<2)
+    b.enemyAt=s.time+(threats.length===2?84:136)
+    if(threats.length){
+      b.lastOwn=s.time
+      log(s,report,'Sable hit. '+breach(b.own,random(s)),'breach')
+      if(condition(b.own).lost){s.hull=0;return finish(s,'loss','Sable foundered.')}
+    }
+  }
+  const g=s.goal
+  b.plan.seconds=b.secured&&Math.hypot(g.x-s.x,g.y-s.y)<=g.radius?b.plan.seconds+1:0
+  s.progress=b.secured ? .5+.5*b.plan.seconds/g.hold : 0
+  if(b.plan.seconds===g.hold)return finish(s,'win',b.rival+' objective complete. Sable cleared '+g.name+'.')
+  if(s.time>=s.deadline)return finish(s,'loss',b.secured?'Withdrawal window closed.':'Assignment expired.')
+}
+export function nextDay(c,s){
+  if(c.result)return c
+  const entry={job:s?.battle.index??-1,time:s?.time??0,won:s?.result==='win'}
+  const n={...c,fleet:c.fleet.slice(),journal:[...c.journal,entry]}
+  if(s){
+    const b=s.battle
+    Object.assign(n,{hull:s.hull,repairs:s.repairs,ammo:b.ammo,systems:{...b.own,work:0}})
+    for(const v of s.contacts){
+      const i=roster.findIndex(unit=>unit.id===v.id)
+      n.fleet[i]=v.loss
+    }
+    if(!s.result||s.result!=='win')n.fleet[b.index]=Math.min(n.fleet[b.index],1)
+    n.report=s.result==='win'?roster[b.index].effect:'Assignment incomplete. Return to finish it.'
+  }else{
+    Object.assign(n,{hull:100,ammo:6,repairs:2})
+    delete n.systems
+    if(n.fleet[1]!==2)n.fleet=n.fleet.map(v=>v===1?0:v)
+    n.report='Sable refitted.'+(n.fleet[1]===2?'':' Enemy supply crews repaired survivors.')
+  }
+  if(!n.hull){n.result='loss';n.reason='Sable was lost.'}
+  else if(n.fleet.slice(0,3).every(v=>v===2)){n.result='win';n.reason='All three assignments complete.'}
+  else if(n.fleet.slice(0,3).filter(v=>v!==2).length>5-c.turn){
+    n.result='loss'
+    n.reason=c.turn===5?'The five-day operation ended.':'Too few days remain for the outstanding assignments.'
+  }
+  else n.turn++
+  return n
+}

@@ -1,3 +1,5 @@
+import {escort} from './escort.js'
+import {outpost} from './outpost.js'
 import {leakBay,openBay} from './integrity.js'
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
@@ -664,14 +666,15 @@ export function createOcean(canvas){
    az+=(a-az)*k;el+=(e-el)*k;rad+=(r-rad)*k
    const depth=s.depth+2.3,b=s.battle
    const publicTrack=c=>c.confidence>=.85 &&
-     (Math.hypot(c.x-s.x,c.y-s.y)<=2400||(b&&c.id==='C04'))
+     (Math.hypot(c.x-s.x,c.y-s.y)<=2400||(b&&(b.assigned||c.id==='C04')))
    const focus=focusId&&s.contacts?.find(c=>c.id===focusId&&publicTrack(c))
    if(!b?.sunk||s.time<previousTime)sunkAt=null
    else sunkAt??=t
    previousTime=s.time
    const sinking=sunkAt===null?0:t-sunkAt
    const drop=Math.min(420,sinking*sinking*.34)
-   const locate=(v,c)=>v.set(c.x-s.x,depth-(c.depth||0)-(c.id==='C04'?drop:0),s.y-c.y)
+   const descent=c=>c.loss===2&&c.kind!=='site'?Math.min(110,Math.max(0,s.time-c.hit)**1.5*.34):c.id==='C04'?drop:0
+   const locate=(v,c)=>v.set(c.x-s.x,depth-(c.depth||0)-descent(c),s.y-c.y)
      .applyAxisAngle(up,s.heading*Math.PI/180)
    if(focus)locate(target,focus)
    // Translate all environment geometry along with the local camera.
@@ -724,12 +727,12 @@ export function createOcean(canvas){
    uniforms.hullCount.value=0
    for(const c of s.contacts??[]){
      if(!publicTrack(c))continue
-     const kind=c.kind==="ship"?"ship":"sub"
-     if(underwater.visible && kind==="ship") continue
+     const kind=c.kind
+     if(underwater.visible&&kind!=='sub'&&descent(c)<8)continue
      let m=contacts.get(c.id)
      if(!m){
        const silhouette=c.id==='C02'?'ferry':c.id==='C03'?'tug':'cargo'
-       m=vessel(kind==='ship'?silhouette:c.id==='C04'?'gannet':false)
+       m=c.id==='C07'?outpost():c.id==='C06'?escort():vessel(kind==='ship'?silhouette:c.id==='C04'?'gannet':false)
        if(kind==='sub'){
          m.userData.level={value:0}
          filteredLight(m,m.userData.level)
@@ -740,16 +743,20 @@ export function createOcean(canvas){
      m.visible=true
      if(m.userData.level)m.userData.level.value=c.depth||0
      locate(m.position,c)
+     if(kind==='site'){
+       m.userData.update(t,c.loss===2)
+       continue
+     }
      if(c.id==='C04'&&kind==='sub'){
        m.rotation.z=.85*(1-Math.exp(-sinking*.18))
        m.rotation.x=-.47*(1-Math.exp(-sinking*.13))
-       m.userData.level.value+=drop
+       m.userData.level.value+=descent(c)
      }
      m.rotation.order='YXZ'
      m.rotation.y=(s.heading-c.heading)*Math.PI/180
      if(kind==='ship'){
        const index=uniforms.hullCount.value
-       if(index<3&&m.position.length()<800){
+       if(index<3&&m.position.distanceTo(origin)<800&&descent(c)<5){
          const length=c.id==='C03'?37:c.id==='C02'?126:110
          uniforms.hulls.value[index].set(m.position.x,m.position.z,m.rotation.y,length/2)
          uniforms.hullCount.value++
@@ -760,6 +767,10 @@ export function createOcean(canvas){
        m.rotation.x=.027*motion*Math.cos(phase*1.37)
        m.position.y+=.68*motion*Math.sin(phase*1.5)
      }
+     if(c.loss){
+       m.rotation.z+=c.loss===2?.3+descent(c)*.01:.13
+       m.rotation.x-=Math.min(.55,descent(c)*.025)
+     }
    }
    if(b?.plan)spar??=surveySpar(scene)
    spar?.(b?.plan?s.goal:null,locate,camera,below,t,uniforms.storm.value)
@@ -769,7 +780,7 @@ export function createOcean(canvas){
      effects??=[damagePlume(scene),damagePlume(scene)]
      const foe=s.contacts?.find(c=>c.id==='C04'&&publicTrack(c))
      const ownFlash=effects[0](boat,b&&s,s,b?.lastOwn,depth,t,height,b?.own)
-     const foeFlash=effects[1](contacts.get('C04'),b&&foe,s,b?.lastFoe,depth,t,height,b?.foe)
+     const foeFlash=effects[1](contacts.get('C04'),b&&foe,s,b?.assigned?foe?.hit:b?.lastFoe,depth,t,height,b?.foe)
      shake=(focus?foeFlash:ownFlash)*2
    }
    camera.position.y+=shake*Math.sin(t*79)

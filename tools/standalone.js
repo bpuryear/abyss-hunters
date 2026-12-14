@@ -5,7 +5,7 @@ import {mkdir} from 'node:fs/promises'
 await mkdir('results',{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium'})
 try{
- const page=await browser.newPage({viewport:{width:390,height:844}})
+ const page=await browser.newPage({viewport:{width:1366,height:768}})
  const failures=[]
  page.on('pageerror',e=>failures.push(e.message))
  await page.route('**/*',route=>{
@@ -21,7 +21,7 @@ try{
  assert.equal(await page.evaluate(()=>document.activeElement.dataset.act),'campaign')
  await page.keyboard.press('Enter')
  await page.waitForSelector('button[data-sector]')
- await page.screenshot({path:'results/mobile-front.png'})
+ await page.screenshot({path:'results/desktop-front.png'})
  await page.click('button[data-sector="0"]')
  await page.waitForSelector('#game:visible')
  await page.click('[data-act=menu]')

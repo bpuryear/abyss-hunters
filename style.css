@@ -316,3 +316,15 @@ dialog.paper.war:has(.deployments){width:min(96vw,1080px)}
  .war div.manifest{font-size:clamp(8px,2.65vw,11px)}
  .war .dockOption span{padding-left:.15em}
 }
+.assignments button{display:grid;grid-template-columns:1.2fr 2fr .6fr;align-items:center;gap:12px;text-align:left;margin:0;border-radius:0;background:none;box-shadow:none;border:0;border-block-start:1px solid #35483b80;color:#20342e;padding:1rem .3rem}
+.assignments small{display:block;font:400 .82rem/1.4 var(--display);margin-top:.28rem}
+.assignments b{background:#29493e;color:#fff6da;text-align:center;padding:.5rem .25rem;font:500 .82rem var(--mono)}
+.assignments button:enabled:hover{background:#30423217}
+#unitList{margin-top:.6rem}
+#unitList button{display:grid;grid-template-columns:1fr 1.28fr 1fr;width:100%;align-items:center;background:transparent;box-shadow:none;border:0;border-top:1px solid #35483b66;border-radius:0;font:500 .77rem var(--mono);padding:.44rem .25rem;color:#243a32;text-align:left}
+#unitList button[aria-pressed=true]{background:#253e39;color:#fcf3d7}
+#unitList button:hover{box-shadow:inset 0 0 0 1px #986535}
+#unitList span{font:400 .72rem var(--display)}
+#unitList small{text-align:right;font-size:.7rem}
+@media(max-height:740px){nav{margin-top:1.35rem}nav button{line-height:1.75}}
+.daybook{font:500 .8rem/1.65 var(--mono);border-top:1px solid #35483b66;padding:.4rem 0}.daybook summary{cursor:pointer;color:#28443b}

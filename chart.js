@@ -7,6 +7,9 @@ export function chart(canvas, steer, select){
   const c=canvas.getContext('2d')
   let zoom=1,follow=false,focus={x:4100,y:2900},scale,w,h,drag
   function adjust(action,state){
+    if(action==='reset'&&state?.battle?.assigned){
+      zoom=1.62;follow=false;focus={x:180,y:460};return
+    }
     if(action==='reset'&&state?.battle){
       if(state.battle.plan){
         const end=state.battle.plan.stops.at(-1)
@@ -123,7 +126,7 @@ export function chart(canvas, steer, select){
       c.save();c.clip()
       for(let j=-2*r;j<2*r;j+=8)line(cx+j-r,cy+r,cx+j+r,cy-r,'#ed99734a')
       c.restore()
-      if(mini)continue
+      if(mini||s.battle?.assigned&&a.name==='Skeld')continue
       const busy=vessels.some(v=>Math.abs(X(v.x)-cx)<74&&Math.abs(Y(v.y)-cy)<40)
       const ly=busy?cy-r-26:cy
       bankLabels.push(()=>{
@@ -200,15 +203,15 @@ export function chart(canvas, steer, select){
     }
     hits=[]
     for(const v of s.contacts){
-      const a=X(v.x),b=Y(v.y),color=v.kind==='sub'?'#ffae96':'#bddeed'
+      const a=X(v.x),b=Y(v.y),color=v.kind==='site'?'#f5c384':v.kind==='sub'?'#ffae96':'#bddeed'
       const selected=v.id===selectedId
-      if(s.battle?.sunk&&v.id==='C04'){
+      if(s.battle?.sunk&&v.id==='C04'||v.loss===2){
         const ink=selected?cream:'#acaba2'
         line(a-5,b-5,a+5,b+5,ink)
         line(a-5,b+5,a+5,b-5,ink)
         if(!mini&&Math.hypot(a-x,b-y)>75){
           c.textAlign='left'
-          label('WRECK',a+12,b+4,ink,small)
+          label(v.kind==='site'?'OFFLINE':'WRECK',a+12,b+4,ink,small)
         }
         hits.push({id:v.id,x:a,y:b})
         continue
@@ -229,14 +232,18 @@ export function chart(canvas, steer, select){
       }
       c.rotate(v.heading*Math.PI/180)
       c.lineWidth=1.6
+      if(v.kind==='site'){
+        c.strokeStyle=color;c.strokeRect(-8,-8,16,16);circle(0,0,3,color,color)
+      }else{
       line(0,-7,0,-24,color)
       c.beginPath();c.moveTo(0,-9);c.lineTo(5,-3);c.lineTo(5,7);c.lineTo(-5,7);c.lineTo(-5,-3);c.closePath()
       c.fillStyle=selected?color:'#132326';c.fill();c.strokeStyle=color;c.stroke()
+      }
       c.restore()
       const left=a>w-64||(a<x&&x-a<75&&Math.abs(b-y)<42)
       c.textAlign=left?'right':'left'
       const l=a+(left?-60:28)
-      const tag=s.battle?s.battle.rival.toUpperCase():v.id
+      const tag=s.battle?.assigned?v.name.toUpperCase()+(v.id===s.battle.assigned?' ◆':''):s.battle?s.battle.rival.toUpperCase():v.id
       if(!(s.operation?.leg===2&&v.id==='C02'))label(tag,left?l+30:l,b+5,selected?cream:color)
       hits.push({id:v.id,x:a,y:b,l,r:l+30,ly:b})
     }
