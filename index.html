@@ -35,6 +35,11 @@
 <button data-act="rate" title="Cycle time compression (T)">1×</button></div>
 </div>
 <div id="stage"><canvas id="sea" hidden></canvas><canvas id="map"></canvas>
+<div id="plotTools" hidden>
+<button data-act="waypoint" aria-pressed="false" title="Plot one waypoint before returning to the passage">Add waypoint</button>
+<button data-act="direct" hidden title="Clear W1 and steer straight to the passage">Direct</button>
+<output id="plotNotice" hidden></output>
+</div>
 <div id="zoom"><button data-act="coast" hidden>Coast</button><button data-act="local" hidden>Patrol</button><button data-act="hulls" hidden>Hull scale</button><button data-act="in" title="Zoom in">+</button><button data-act="out" title="Zoom out">−</button><button data-act="center" title="Follow Sable"><i data-lucide="locate-fixed"></i></button></div>
 <div id="clearance" hidden></div><div id="hint"></div><output id="stats" hidden></output>
 <div id="watch" hidden><span></span><strong></strong></div>

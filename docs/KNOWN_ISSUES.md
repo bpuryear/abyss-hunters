@@ -44,3 +44,5 @@
 - The 0.33 bubble highlights can look like glitter against the sail. The earlier large rings stood out more at a glance. Close passes, tight turns, other hull shapes and off-axis views need broader testing. A pre-damaged patrol without history starts with an empty trail and builds it over time.
 
 - Leak audio is a stereo representation of the diagram. Mono playback loses separation. Water volume follows open damage and crew work, not a fluid model. The browser tests measure signal levels and placement. Human listening tests on speakers and headphones, Safari and the M2 performance cost are outstanding.
+
+- 0.36 supports one intermediate mark in Single battle. A tight turn can pass wide and the helm proceeds after closest approach. Forecasts assume no further incidents and do not solve for future passage clearance. A warning covers scheduled transit at entry only. The W1 label can shorten or disappear in crowded areas. Hover displays the proposed legs while the order strip still describes the accepted route.

@@ -31,3 +31,7 @@ Version 6 historical deployments validate their stored weather class, return cir
 ## Single battle 0.35
 
 The first journal row may be [0, "plan", code]. The low bit selects Outer reach. The remaining bits select Standard, Extra hands or Extra stores, in that order. Only integer codes 0–5 are accepted. Apply the plan before reconstructing frame zero. Older journals without a plan retain original timing. Outside 1987 they are labeled Classic timing. The default 1987 run needs no marker. Later orders never rewrite the initial departure. Older builds cannot replay a marked journal.
+
+## Single battle 0.36
+
+A waypoint journal entry contains the tick, "waypoint", and a pair of integer chart coordinates bounded to ±20000. A null payload orders a direct return. Replaying the journal reconstructs the current turn, including whether the boat has started closing on the mark. Hover previews and cancelled edits are local UI state. Earlier builds cannot load a journal containing these orders.

@@ -39,7 +39,7 @@ export function laneReadout(s,lane){
   return {title,text:'Open'}
 }
 
-export function updateWatchLine(s,$,act,follow){
+export function updateWatchLine(s,$,act,follow,projection){
   const event=eventReadout(s)
   const eventButton=act('watchEvent')
   eventButton.disabled=!event.id
@@ -52,8 +52,14 @@ export function updateWatchLine(s,$,act,follow){
     const info=laneReadout(s,lane)
     const chosen=s.battle.traffic.diverted===(lane==='alternate')
     const el=$(lane+'Lane')
-    el.firstElementChild.textContent=(chosen?'◆ ':'')+info.title
-    el.lastElementChild.textContent=info.text==='Open'?(chosen&&!s.battle.secured?'Route open · Hold locked':'Route open'):info.text
+    const via=chosen&&s.battle.waypoint
+    const eta=projection?.arrival
+    const timing=via?(eta?' · ETA '+clock(s.time+eta):' · No ETA'):''
+    el.firstElementChild.textContent=(via?'W1 → ':chosen?'◆ ':'')+info.title+timing
+    el.firstElementChild.title=via?'Projected entry on the battle clock, excluding future incidents and closures':''
+    const open=chosen&&!s.battle.secured?'Route open · Hold locked':info.title+' open'
+    el.lastElementChild.textContent=info.text==='Open'?open:info.text
+    el.classList.toggle('via',!!via)
     el.classList.toggle('closed',!!info.closed)
     el.classList.toggle('inbound',!!info.inbound)
   }

@@ -722,3 +722,11 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
   #game.single #orderRoll .slip #objective{clear:both}
   #game.single #orderRoll #battle #unitList button{grid-template-columns:1fr 1.53fr 1fr}
 }
+
+#plotTools{position:absolute;left:14px;bottom:12px;display:flex;gap:3px}
+#plotTools button{padding:7px 11px;font:600 13px var(--display)}
+#plotTools [aria-pressed=true]{color:#ffcf8c;border-color:#cca568;background:#302e21}
+#plotTools:not([hidden])~#hint{bottom:52px}
+#plotNotice{align-self:center;padding:6px 8px;background:#121e20ed;color:#ffd089;font:500 12px var(--mono)}
+#watchLine>div.via{border-left-color:#ffcf8c}
+#watchLine .via small{color:#ffcf8c}

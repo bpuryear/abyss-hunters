@@ -4,6 +4,10 @@ Choose **Single battle** for a live, repeatable Norwegian Sea encounter. It open
 
 **Plan battle** beside Single battle opens the chart before departure. Try Calm 97, Settled 197 or Gale 92, enter a number from 0 to 4294967295, or roll Random. The chart measures to each center. The passage buttons estimate time to the near edge at a constant 16 kn, ignoring turns, acceleration and delays. North starts with manual helm. Outer starts assisted at 16 kn. The repair detail trades kits for support time. Standard has 2 kits and 60 seconds, Extra hands 1 and 90, Extra stores 3 and 30. Workshop needs 45 seconds to make another kit. Replay restores your original departure choices.
 
+**Add waypoint** on the Single battle chart previews a course through W1. Click to commit it and start helm assistance at 16 kn or your higher speed order. Drag to pan. **Move W1** replaces it, **Esc** cancels editing, and **Direct** skips W1. Manual steering or changing the passage clears W1. You can adjust speed after plotting. A repair stop requires a new speed order.
+
+The label **W1 +00:50** means 50 seconds until the helm turns toward the passage. **ETA** is the estimated time of circle entry on the battle clock, assuming current conditions. It can change as the boat takes damage. A close turn can pass wide. The chart warns of a projected miss and scheduled traffic at entry. Neither estimate guarantees a successful hold. **Next event** can stop on the handoff.
+
 Single battle has two steps. The return circle starts counting only after the first objective is complete. Hold the selected open passage for 12 consecutive seconds. Leaving it, switching passages or a closure resets that count. The helm warns when a new breach would sink Sable in her current state.
 
 After the battle, click the watch log or drag the time slider to review Sable’s course, depth, flooding and return status. Use the arrow keys on the slider for one-second steps, or Home and End to jump. The final verdict stays fixed. **Replay** starts a fresh run with the same conditions. Run `node tools/debrief.js` and `node tools/time-limit.js` after the offline build to exercise the two loss paths.

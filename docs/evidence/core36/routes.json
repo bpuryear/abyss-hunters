@@ -1,0 +1,98 @@
+[
+  {
+    "control": true,
+    "mark": "200,350",
+    "runs": 256,
+    "handoffExact": 256,
+    "wide": 0,
+    "predicted": 256,
+    "exact": 256,
+    "shifted": 0,
+    "missed": 0,
+    "unforecast": 0
+  },
+  {
+    "control": true,
+    "mark": "-430,640",
+    "runs": 256,
+    "handoffExact": 256,
+    "wide": 0,
+    "predicted": 256,
+    "exact": 256,
+    "shifted": 0,
+    "missed": 0,
+    "unforecast": 0
+  },
+  {
+    "control": true,
+    "mark": "250,1200",
+    "runs": 256,
+    "handoffExact": 256,
+    "wide": 0,
+    "predicted": 256,
+    "exact": 256,
+    "shifted": 0,
+    "missed": 0,
+    "unforecast": 0
+  },
+  {
+    "control": true,
+    "mark": "200,0",
+    "runs": 256,
+    "handoffExact": 256,
+    "wide": 256,
+    "predicted": 256,
+    "exact": 256,
+    "shifted": 0,
+    "missed": 0,
+    "unforecast": 0
+  },
+  {
+    "control": false,
+    "mark": "200,350",
+    "runs": 256,
+    "handoffExact": 256,
+    "wide": 0,
+    "predicted": 256,
+    "exact": 125,
+    "shifted": 48,
+    "missed": 83,
+    "unforecast": 0
+  },
+  {
+    "control": false,
+    "mark": "-430,640",
+    "runs": 256,
+    "handoffExact": 172,
+    "wide": 0,
+    "predicted": 256,
+    "exact": 49,
+    "shifted": 12,
+    "missed": 195,
+    "unforecast": 0
+  },
+  {
+    "control": false,
+    "mark": "250,1200",
+    "runs": 256,
+    "handoffExact": 168,
+    "wide": 0,
+    "predicted": 256,
+    "exact": 65,
+    "shifted": 54,
+    "missed": 137,
+    "unforecast": 0
+  },
+  {
+    "control": false,
+    "mark": "200,0",
+    "runs": 256,
+    "handoffExact": 256,
+    "wide": 256,
+    "predicted": 256,
+    "exact": 54,
+    "shifted": 38,
+    "missed": 164,
+    "unforecast": 0
+  }
+]

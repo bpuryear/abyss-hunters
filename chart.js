@@ -6,12 +6,22 @@ import {centers} from './centers.js'
 import {forecast,rendezvous,stationFor,tugClearance} from './sim.js'
 import {band} from './sector.js'
 import {terrain} from './terrain.js'
-export function chart(canvas, steer, select){
+import {clock} from './operations.js'
+export function chart(canvas, steer, select, plotting=()=>false){
   const relief=terrain()
-  let hits=[]
+  let hits=[],occupiedText
   const c=canvas.getContext('2d')
   let zoom=1,follow=false,focus={x:4100,y:2900},scale,w,h,drag
-  let repaint,historical=false,overview=false
+  let repaint,hover,previewFrame,historical=false,overview=false
+  const world=({x,y})=>({x:focus.x+(x-w/2)/scale,y:focus.y-(y-h/2)/scale})
+  function preview(point){
+    if(!point&&!hover)return
+    hover=point
+    previewFrame??=requestAnimationFrame(()=>{
+      previewFrame=null
+      repaint?.()
+    })
+  }
   function adjust(action,state){
     if(action==='coast'){
       follow=false;zoom=.078
@@ -45,6 +55,7 @@ export function chart(canvas, steer, select){
     repaint?.()
   }
   canvas.onpointerdown=e=>{
+    preview()
     canvas.setPointerCapture(e.pointerId)
     drag={x:e.offsetX,y:e.offsetY,start:focus}
   }
@@ -57,7 +68,9 @@ export function chart(canvas, steer, select){
   }
   canvas.onpointermove=e=>{
     if(!drag){
-      canvas.style.cursor=hits.some(v=>over(v,e))?'pointer':'crosshair'
+      const plot=plotting()&&!overview
+      preview(plot?{x:e.offsetX,y:e.offsetY}:null)
+      canvas.style.cursor=!plot&&hits.some(v=>over(v,e))?'pointer':'crosshair'
       return
     }
     const dx=e.offsetX-drag.x,dy=e.offsetY-drag.y
@@ -67,12 +80,13 @@ export function chart(canvas, steer, select){
       repaint?.()
     }
   }
-  canvas.onpointercancel=()=>drag=null
+  canvas.onpointerleave=()=>preview()
+  canvas.onpointercancel=()=>{drag=null;preview()}
   canvas.onpointerup=e=>{
     const hit=hits.find(v=>over(v,e))
     if(drag&&!drag.moved&&overview){zoom=1.62;focus={x:180,y:460};follow=false;repaint?.()}
-    else if(drag&&!drag.moved&&hit&&select)select(hit.id)
-    else if(drag&&!drag.moved)steer({x:focus.x+(e.offsetX-w/2)/scale,y:focus.y-(e.offsetY-h/2)/scale})
+    else if(drag&&!drag.moved&&hit&&select&&!plotting())select(hit.id)
+    else if(drag&&!drag.moved)steer(world({x:e.offsetX,y:e.offsetY}))
     drag=null
   }
   const X=x=>w/2+(x-focus.x)*scale,Y=y=>h/2-(y-focus.y)*scale
@@ -87,6 +101,11 @@ export function chart(canvas, steer, select){
   const mono='500 14px "IBM Plex Mono",monospace',sans='600 14px "Libre Franklin",sans-serif'
   function label(t,x,y,color=cream,font=mono){
     c.font=font;c.lineJoin='round'
+    if(occupiedText){
+      const width=c.measureText(t).width
+      const left=x-(c.textAlign==='left'?0:c.textAlign==='right'?width:width/2)
+      occupiedText.push({left,right:left+width,y:y-5})
+    }
     c.strokeStyle='#132326';c.lineWidth=4;c.strokeText(t,x,y);c.lineWidth=1;c.fillStyle=color;c.fillText(t,x,y)
   }
   function stationLabel(stop){
@@ -116,6 +135,8 @@ export function chart(canvas, steer, select){
     c.restore()
   }
   function draw(s,selectedId,projection){
+    occupiedText=null
+    if(!plotting()||canvas.hidden)hover=null
     w=canvas.clientWidth;h=canvas.clientHeight
     if(!w||!h)return
     const mini=h<300||w<315
@@ -185,6 +206,8 @@ export function chart(canvas, steer, select){
     const own=vesselFor(s.battle?.c,'Sable')
     const physical=!mini&&own&&scale*own.length>=36
     overview=historical&&!mini&&zoom<.46
+    if(overview)hover=null
+    const wp=hover?world(hover):s.battle?.waypoint
     canvas.classList.toggle('overview',overview)
     if(overview){
       hits=[]
@@ -199,7 +222,10 @@ export function chart(canvas, steer, select){
         const tint=active?gold:cream
         circle(a,b,active?18:11,tint,'#112427')
         if(active){
-          line(x,y,gx,gy,gold)
+          if(wp){
+            line(x,y,X(wp.x),Y(wp.y),gold)
+            line(X(wp.x),Y(wp.y),gx,gy,gold)
+          }else line(x,y,gx,gy,gold)
           circle(x,y,3,mint,mint)
           circle(gx,gy,3,gold)
         }
@@ -209,6 +235,7 @@ export function chart(canvas, steer, select){
       return
     }
     const vessels=[s,...s.contacts]
+    if(wp)occupiedText=[]
     const bankLabels=[]
     for(const a of s.hazards){
       const cx=X(a.x),cy=Y(a.y),r=a.radius*scale
@@ -289,7 +316,15 @@ export function chart(canvas, steer, select){
       }
     }
     const radius=g.radius*scale
-    c.setLineDash([7,5]);line(x,y,gx,gy,'#ffce77aa');c.setLineDash([])
+    if(wp){
+      c.setLineDash(mini?[4,3]:[9,5])
+      line(x,y,X(wp.x),Y(wp.y),gold)
+      c.setLineDash(mini?[2,3]:[4,5])
+      line(X(wp.x),Y(wp.y),gx,gy,'#ffce77ce')
+      c.setLineDash([])
+    }else{
+      c.setLineDash([7,5]);line(x,y,gx,gy,'#ffce77aa');c.setLineDash([])
+    }
     c.lineWidth=1.6
     circle(gx,gy,radius,gold,'#efad2c19')
     for(let i=-1;i<=1;i+=2){
@@ -312,7 +347,7 @@ export function chart(canvas, steer, select){
       const station=stationFor(s.rescue)
       circle(X(station.x),Y(station.y),tugClearance*scale,rust,'#ff552240')
     }
-    const {points,warning}=projection??forecast(s)
+    const {points,warning,waypointArrival}=hover?{points:[]}:projection??forecast(s)
     let last={x,y}
     c.textAlign='left'
     for(const point of points){
@@ -439,14 +474,62 @@ export function chart(canvas, steer, select){
       c.textAlign='center'
       label('SABLE · '+own.length+' m',x,y+own.length*scale/2+23,mint,sans)
       ruler()
+      if(wp)waypoint()
       return
     }
     circle(0,0,15,mint,'#122923')
     c.beginPath();c.moveTo(0,-12);c.lineTo(7,9);c.lineTo(0,5);c.lineTo(-7,9);c.closePath();c.fillStyle=mint;c.fill()
     c.restore()
-    if(mini)return
-    c.textAlign='center';label('SABLE',x,y+33,mint,sans)
-    ruler()
+    if(!mini){
+      c.textAlign='center';label('SABLE',x,y+33,mint,sans)
+      ruler()
+    }
+    if(wp)waypoint()
+    function waypoint(){
+      const a=X(wp.x),b=Y(wp.y)
+      if(a<0||b<0||a>w||b>h)return
+      const onTrack=hits.some(m=>Math.hypot(m.x-a,m.y-b)<10)
+      const r=mini?5:onTrack?14:8
+      c.save()
+      c.lineWidth=1.8
+      // Open plotting mark keeps a coincident track visible underneath.
+      circle(a,b,r,gold)
+      for(const sign of [-1,1]){
+        line(a+sign*(r-2),b,a+sign*(r+3),b,gold)
+        line(a,b+sign*(r-2),a,b+sign*(r+3),gold)
+      }
+      c.textAlign='left'
+      c.font=mini?small:mono
+      const timed=!mini&&Number.isFinite(waypointArrival)
+      const markers=[{x,y},{x:gx,y:gy},...hits]
+      // Try either side before extending a leader around other labels.
+      const gap=r+(mini?5:8),sides=a<x?[-1,1]:[1,-1]
+      for(const text of timed?['W1 +'+clock(waypointArrival),'W1']:['W1']){
+        const width=c.measureText(text).width
+        for(const offset of [0,-20,20,-40,40,-60,60]){
+          const row=b+offset
+          if(row<(mini?10:36)||row>h-(mini?10:42))continue
+          for(const side of sides){
+            const edge=a+side*gap
+            const left=edge-(side===1?0:width),right=left+width
+            if(left<6||right>w-6)continue
+            if(!mini&&((left<125&&row<129)||(left<36&&row<h-92)))continue
+            if(occupiedText.some(t=>left<t.right+6&&right>t.left-6&&Math.abs(row-t.y)<19))continue
+            const pad=mini?9:23
+            if(markers.some(m=>left<m.x+pad&&right>m.x-pad&&Math.abs(row-m.y)<pad))continue
+            if(offset){
+              const angle=Math.atan2(offset,side*gap)
+              c.lineWidth=1
+              line(a+r*Math.cos(angle),b+r*Math.sin(angle),edge,row,gold+'aa')
+            }
+            label(text,left,row+5,gold,c.font)
+            c.restore()
+            return
+          }
+        }
+      }
+      c.restore()
+    }
     function ruler(){
       c.textAlign='left'
       const bar=unit*(unit>140?.5:1)

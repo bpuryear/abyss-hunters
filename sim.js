@@ -100,6 +100,21 @@ function offerRescue(s) {
 export function order(s,key,value) {
   if(key==='support')return chooseSupport(s,value)
   if (s.result) return
+  if(key==='waypoint'){
+    const b=s.battle
+    if(!s.single||!b?.traffic)return false
+    if(value!==null&&(!Array.isArray(value)||value.length!==2||
+      ![value[0],value[1]].every(n=>Number.isInteger(n)&&Math.abs(n)<=20000)))return false
+    clearWaypoint(b)
+    report(s,value===null?'Direct to '+s.goal.name+'.':'W1 set · then '+s.goal.name+'.')
+    if(value!==null){
+      b.waypoint={x:value[0],y:value[1]}
+      if(!s.repairing)s.targetSpeed=Math.max(s.targetSpeed,16)
+    }
+    b.guided=true
+    guide(s)
+    return true
+  }
   if(s.battle?.traffic&&key==='divert'){
     if(s.repairing)return false
     switchRoute(s)
@@ -109,6 +124,7 @@ export function order(s,key,value) {
     return true
   }
   if(s.battle?.plan && key==='guide'){
+    clearWaypoint(s.battle)
     s.battle.guided=!s.battle.guided
     if(s.battle.guided){
       if(s.goal.level!==undefined)s.targetDepth=s.goal.level
@@ -169,7 +185,11 @@ export function order(s,key,value) {
     return
   }
   if (!Number.isFinite(value)) return
-  if (key==='heading'&&s.battle?.plan)s.battle.guided=false
+  if (key==='heading'&&s.battle?.plan){
+    if(s.battle.waypoint)report(s,'Manual helm · W1 cleared.')
+    clearWaypoint(s.battle)
+    s.battle.guided=false
+  }
   if (key==='heading') s.targetHeading=((value%360)+360)%360
   if (key==='depth') s.targetDepth=clamp(value,0,220)
   if (key==='speed' && !s.repairing) s.targetSpeed=clamp(value,0,28)
@@ -233,8 +253,20 @@ function observe(s) {
   s.contacts=contacts
 }
 
-// Helm assistance tracks one public objective. The player retains engine control.
+function clearWaypoint(b){
+  delete b.waypoint
+  delete b.waypointClosing
+}
+const waypointRadius=60
 function guide(s){
+  const mark=s.battle.waypoint
+  if(mark){
+    if(range(s,mark)>waypointRadius){
+      s.targetHeading=course(s,mark)
+      return
+    }
+    clearWaypoint(s.battle)
+  }
   if(range(s,s.goal)>s.goal.radius){
     s.targetHeading=course(s,s.goal)
   }else{
@@ -255,7 +287,19 @@ function helm(s) {
     const notice=tickDrive(drive,Math.min(s.speed,s.targetSpeed))
     if(notice)report(s,s.time+' s · '+notice)
   }
+  const b=s.battle,mark=b?.waypoint
+  const before=mark&&range(s,mark)
   move(s,s.heading,s.speed*.514444)
+  if(mark&&s.speed>0){
+    const after=range(s,mark)
+    // Allow the initial turn away from a mark astern. Once closing, a
+    // missed turn transfers the helm to the goal instead of circling.
+    if(after<=waypointRadius||(b.waypointClosing&&after>=before)){
+      if(s.single)report(s,(after<=waypointRadius?'W1 reached':'W1 passed wide')+' · continuing to '+s.goal.name+'.')
+      clearWaypoint(b)
+      guide(s)
+    }else if(after<before)b.waypointClosing=true
+  }
   if (s.repairing && !--s.repairing) {
     s.hull=Math.min(100,s.hull+25)
     report(s,'Repairs complete. Set speed to resume.')
@@ -359,17 +403,23 @@ export function forecast(s,previewPatch=false){
     hull:s.hull,repairing:s.repairing,goal:s.goal,log:[],
     battle:b?{lastOwn:b.lastOwn,declined:b.declined,patch:b.patch&&{...b.patch},
       pumping:b.pumping,drive:b.drive&&{...b.drive},own:{...b.own},
-      priority:b.priority,guided:b.guided}:null}
+      priority:b.priority,guided:b.guided,
+      waypoint:b.waypoint&&{...b.waypoint},waypointClosing:b.waypointClosing}:null}
   if(previewPatch&&b){
     boat.battle.support=b.support
     beginPatch({...boat,single:s.single,repairs:s.repairs,time:s.time,deadline:s.deadline,result:s.result})
   }
   const points=[]
-  let warning,arrival,trip
+  let warning,arrival,trip,waypointArrival,wideBy
   const horizon=s.battle?Math.min(360,s.deadline-s.time):360
   for(let t=1;t<=horizon;t++){
     const working=!!boat.repairing
     helm(boat)
+    if(b?.waypoint&&!boat.battle.waypoint&&!waypointArrival){
+      waypointArrival=t
+      const offset=range(boat,b.waypoint)
+      if(offset>waypointRadius)wideBy=Math.ceil(offset)
+    }
     if(!trip&&boat.battle?.drive?.trips>s.battle?.drive?.trips)trip=t
     if(boat.battle?.patch?.remaining)advancePatch(boat.battle)
     if(working&&boat.battle)tickIntegrity(boat.battle.own,true,boat.battle.priority)
@@ -380,5 +430,5 @@ export function forecast(s,previewPatch=false){
     }
     if(t%5===0||t===horizon)points.push({x:boat.x,y:boat.y,t})
   }
-  return {points,warning,arrival,trip}
+  return {points,warning,arrival,trip,waypointArrival,wideBy}
 }

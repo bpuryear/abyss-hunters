@@ -50,7 +50,7 @@ try{
   }
   const inspect=async done=>{
     assert.equal(await relief.getAttribute('aria-pressed'),String(!done))
-    assert.match(await quarters.innerText(),done?/Helm 0% water · Done/i:/Assigned/i)
+    assert.match(await quarters.innerText(),done?/Helm leaking · 0% water · Done/i:/Assigned/i)
     assert.match(await sheet.innerText(),done?/45s left/i:/60s left/i)
     assert.ok(await relief.isDisabled())
     assert.match(await sheet.innerText(),/2 kits left/i)

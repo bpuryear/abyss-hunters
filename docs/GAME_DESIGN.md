@@ -139,3 +139,7 @@ A brief breach transient gives way to sustained water noise. Stereo placement fo
 ## Departure choices · 0.35
 
 Unattended openings had identical loss times across 128 sampled seeds. A weather chooser alone would leave crew decisions unchanged. Randomizing every event would make learning from a replay harder. Keep the introductory run stable and seed a bounded first incident shift for new encounters. Let players trade a kit for 30 seconds of crew time in either direction. Test whether changing crew priorities changes survival with identical seeds, then test whether players understand the trade. Only the scripted comparison is complete.
+
+## 0.36 · Delegating a turn
+
+The [Silent Hunter IV review](SH4_REVIEW.md) values waypoint editing and order acknowledgments. The previous chart required steering again after every detour. A chain of draggable points would compete with existing pan and selection controls. Test one explicit edit mode and one turn before the selected exit. Keep the original course until a click commits its replacement. Measure whether chart, helm and crew estimates stay in agreement across a paused support assignment. Compare forecast and actual entry with and without new incidents.

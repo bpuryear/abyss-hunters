@@ -52,3 +52,7 @@ Keep engagement, UI and visuals at 1 pending novice or blind external comparison
 ## 0.35 · Repeated play
 
 Engagement remains 1. The [crew matrix](evidence/core35/crew.txt) shows sensitivity to job order, with identical outcomes on both routes under these scripts. They never complete the mission. The opening objective is unchanged. Reviewers identified ambiguous route tradeoffs, misleading room availability and a clipped repair line. See [playtests](PLAYTESTS.md). No comparable external blind preference trial, extended stability result or M2 frame-rate measurement. No aggregate grade.
+
+## 0.36 · Navigation
+
+[Testing](PLAYTESTS.md) establishes deterministic waypoint replay and clock agreement after crew interruption. The [route benchmark](evidence/core36/routes.json) separates navigation correctness from exposure to further incidents. Only 293/1,024 unattended runs matched the initial entry forecast under ordinary conditions. The comparison with the Silent Hunter review identified a missing control. No head-to-head play result, engagement grade increase or M2 performance claim follows.

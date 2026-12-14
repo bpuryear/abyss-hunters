@@ -1,10 +1,13 @@
 import {record,saveBattle,loadBattle} from './single-check.js'
 let inputs=[],replacement=null
 function order(state,key,value){
-  if(state?.single)record(inputs,state,key,value)
-  return simulateOrder(state,key,value)
+  const accepted=simulateOrder(state,key,value)
+  if(state?.single&&(key!=='waypoint'||accepted))record(inputs,state,key,value)
+  if(['guide','heading','divert'].includes(key))plotting=false
+  return accepted
 }
 import {outcomeLine,reviewFrame,reviewMarkup,bindReview} from './review.js'
+import {occupied} from './traffic.js'
 import {suspended,floodRisk} from './support.js'
 import {assignWatch,respond,renderWatch,shotAt,shotElapsed} from './combat-watch.js'
 import {cinematicMotion} from './cinematic-motion.js'
@@ -152,12 +155,22 @@ function selectTrack(id){
   }else selectedId=id===selectedId?null:id
   refresh()
 }
+let plotting=false,plotError=''
 function steer(point){
-  order(s,'heading',bearing(point))
+  if(plotting){
+    const x=Math.round(point.x),y=Math.round(point.y)
+    if(Math.hypot(s.x-x,s.y-y)<=60)plotError='Choose a point more than 60 m away'
+    else if(!order(s,'waypoint',[x,y]))plotError='Outside chart limits · Choose a closer point'
+    else{
+      plotting=false
+      sound?.cue('crewAck')
+    }
+  }else order(s,'heading',bearing(point))
   refresh()
 }
-const map=chart($('map'),steer,selectTrack)
+const map=chart($('map'),steer,selectTrack,()=>plotting)
 function view(useSea){
+  plotting=false
   if(!useSea)leaveStation()
   external=useSea
   const host=external&&s.battle?$('stage'):$('damageMount')
@@ -173,6 +186,7 @@ function view(useSea){
   $('game').classList.toggle('exterior',external)
   $('map').hidden=external&&!inset
   $('zoom').hidden=external
+  $('plotTools').hidden=external||!s.single
   const historical=s.battle?.c.region!==undefined
   for(const key of ['coast','local','hulls','common'])act(key).hidden=!historical
   $('sea').hidden=!external
@@ -259,7 +273,7 @@ function rows(el,lines){
   }))
 }
 function refresh(){
-  $('weather').textContent=s.battle?.weather?(s.battle.weather==='Gale'?'Gale · outer return':s.battle.weather==='Calm'?'Calm · near return':'Settled seas'):s.storm>.7?'Heavy seas':'Moderate seas'
+  $('weather').textContent=s.single?s.battle.weather:s.battle?.weather?(s.battle.weather==='Gale'?'Gale · outer return':s.battle.weather==='Calm'?'Calm · near return':'Settled seas'):s.storm>.7?'Heavy seas':'Moderate seas'
   act('combat').hidden=!s.single
   act('combat').setAttribute('aria-pressed',station)
   const job=s.battle?.watchJob
@@ -413,7 +427,19 @@ function refresh(){
   if(paused&&stopReason)$('hint').textContent='PAUSED · '+stopReason
   $('hint').classList.toggle('alarm',!!s.damage||paused)
   if(s.single){
-    updateWatchLine(s,$,act,prefs.followHits)
+    const via=!!s.battle.waypoint
+    act('waypoint').textContent=plotting?'Cancel · Esc':via?'Move W1':'Add waypoint'
+    act('waypoint').setAttribute('aria-pressed',String(plotting))
+    act('direct').hidden=!via||plotting
+    const t=s.battle.traffic
+    const closure=projection.arrival&&!t.diverted&&occupied(t,s.time+projection.arrival)
+    const warnings=[]
+    if(projection.wideBy)warnings.push('Turn passes '+projection.wideBy+' m from W1')
+    if(closure)warnings.push('Transit at entry · clears '+clock(t.opens))
+    $('plotNotice').hidden=plotting||!via||!warnings.length
+    $('plotNotice').textContent=warnings.join(' / ')
+    if(plotting)$('hint').textContent=plotError||'Click to set W1 · Drag to pan · Esc cancels'
+    updateWatchLine(s,$,act,prefs.followHits,projection)
     act('changeLane').disabled=!!s.repairing
     if(!paused&&!seeking&&!s.damage&&s.followNotice&&rate===1&&s.time<s.followNotice.until)
       $('hint').textContent='1× · '+s.followNotice.text
@@ -461,7 +487,7 @@ function routeOrders(b,projection){
   }
   $('objective').textContent=detail
   $('liveLeg').querySelector('p').textContent=detail
-  $('eta').textContent=onStation?(offDepth?'Outside depth range':'On station'):!s.targetSpeed?'Stopped':projection.arrival?'ETA '+clock(projection.arrival):b.assigned?(s.deadline-s.time>360?'No entry in 6 min':b.guided?'Too late at current speed':'No entry before deadline'):s.deadline-s.time<=360?'No entry by relief':'No entry in 6 min'
+  $('eta').textContent=onStation?(offDepth?'Outside depth range':'On station'):!s.targetSpeed?'Stopped':projection.arrival?'ETA '+clock((s.single?s.time:0)+projection.arrival):b.assigned?(s.deadline-s.time>360?'No entry in 6 min':b.guided?'Too late at current speed':'No entry before deadline'):s.deadline-s.time<=360?'No entry by relief':'No entry in 6 min'
   $('progress').hidden=g.level!==undefined
   const text=s.repairing?'Repairing · '+s.repairing+' s':
     onStation?stopped?(offDepth?'Holding position':'On station'):'Order stop':
@@ -701,6 +727,7 @@ function capture(){
   },'image/png')
 }
 const singleOrders=`<p>Norwegian Sea · 1987. Complete the Petrel objective and hold Sable inside the gold return circle for 12 seconds. If traffic closes the passage, wait or use the alternate.</p>
+<p>On Chart, Add waypoint plots W1 before your return passage. The helm orders at least 16 kn. Adjust speed as needed. The helm turns for the passage when close to W1 or after a missed turn. W1 shows time until the turn. ETA gives projected circle entry on the battle clock under current conditions. Direct skips W1. Manual heading or switching passages clears it.</p>
 <p>Tern can move to hold one return circle. An amber ring marks its approach. A red cross resets your hold. Passage times use the battle clock. The diamond marks your selected route.</p>
 <p>W watches the current event. Auto camera slows to 1× two seconds before impact in External. Choose Manual camera to keep your own framing.</p>
 <p>Drag to orbit, scroll to zoom. Select a ship to follow it. V switches to the chart. Space pauses. O folds orders.</p>
@@ -950,6 +977,13 @@ const actions={
     paused=true
     refresh()
   },
+  waypoint:()=>{
+    if($('map').classList.contains('overview'))map.adjust('reset',s)
+    plotting=!plotting
+    plotError=''
+    refresh()
+  },
+  direct:()=>{order(s,'waypoint',null);refresh()},
   chart:()=>{view(false);refresh()},
   external:async()=>{
     leaveStation()
@@ -1034,6 +1068,7 @@ document.onclick=e=>{
   if(target?.dataset.rate){cancelSeek();rate=+target.dataset.rate;refresh();sound?.cue('click');return}
   const a=target?.dataset.act
   if(!a)return
+  if(a==='coast')plotting=false
   sound??=createSound();sound.cue('click')
   if(Object.hasOwn(actions,a))actions[a]();else{map.adjust(a);refresh()}
 }
@@ -1072,6 +1107,7 @@ document.onkeydown=e=>{
     if(['Escape','KeyP'].includes(e.code)){e.preventDefault();setPhoto(false)}
     return
   }
+  if(plotting&&e.code==='Escape'){e.preventDefault();actions.waypoint();return}
   if(external&&e.code==='KeyP'){e.preventDefault();setPhoto(true);return}
   const a={Space:'pause',KeyW:'watchEvent',KeyC:'combat',KeyD:'damage',KeyJ:'patch',KeyB:'pump',KeyO:'fold',KeyM:'wide',KeyN:'nextEvent',KeyT:'rate',KeyV:external?'chart':'external',Escape:'menu'}[e.code]
   if(a){e.preventDefault();actions[a]()}
