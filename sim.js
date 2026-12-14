@@ -28,7 +28,7 @@ export function create(seed=1987) {
   const s = {
     seed,rng:seed>>>0,time:0,deadline:2700,x:0,y:0,heading:36.25,targetHeading:36.25,
     speed:18,targetSpeed:18,depth:38,targetDepth:38,hull:100,storm:.35,
-    phase:'survey',progress:0,pressure:0,repairs:2,repairing:0,
+    phase:'survey',rescue:null,rescued:0,progress:0,pressure:0,repairs:2,repairing:0,
     objective:'Hold inside the search area for 35 s.',
     goal:{x:3300,y:4500,radius:850,name:'Last report'},
     hazards:[
@@ -54,8 +54,38 @@ export function create(seed=1987) {
   return s
 }
 
+export const rendezvous = {x:2500,y:-1000,radius:700,name:'Rendezvous'}
+function selectReturn(s) {
+  s.goal={...rendezvous}
+  s.objective='Reach rendezvous. Black Ridge limit 25 m.'
+  s.progress=0
+  s.rescue.active=false
+}
+
+function offerRescue(s) {
+  s.rescue={x:3350,y:4950,radius:550,name:'Runa survivors',
+    active:false,ready:false,seconds:0,total:90,count:6}
+  s.rescued=0
+  report(s,'Wren reports six survivors from Runa. Diversion possible.')
+}
+
 export function order(s,key,value) {
   if (s.result) return
+  if (key==='divert') {
+    const r=s.rescue
+    if (!r || s.rescued) return
+    if (r.active) {
+      selectReturn(s)
+      report(s,'Rescue suspended. Rendezvous selected.')
+    } else {
+      r.active=true
+      s.goal={x:r.x,y:r.y,radius:r.radius,name:r.name}
+      s.progress=r.seconds/r.total
+      s.objective='Surface inside circle at ≤4 kn for 90 s with Wren on station.'
+      report(s,'Rescue selected. Stop near the center. Keep clear of Wren.')
+    }
+    return
+  }
   if (key==='repair') {
     if (s.repairing || !s.repairs || s.hull>=100) return
     s.repairs--
@@ -88,8 +118,21 @@ function fleet(s) {
   if (ai.state==='race' && range(rival,ai.goal)<250)
     plan('claim',ai.goal,1)
   rival.heading=course(rival,ai.goal)
-  for (const v of vessels) move(v,v.heading,Math.min(v.speed*.514444,
-    v===rival ? range(v,ai.goal) : Infinity))
+  for (const v of vessels) {
+    if (v.id==='C03' && s.rescue && !s.rescued) {
+      // The tug responds to Runa independently of the player's decision.
+      const station={x:s.rescue.x,y:s.rescue.y+340}
+      const distance=range(v,station)
+      if (distance>0) v.heading=course(v,station)
+      v.speed=distance>0 ? 14 : 0
+      if (distance<=v.speed*.514444) {
+        Object.assign(v,station,{speed:0})
+        if (!s.rescue.ready && s.rescue.active) report(s,'Wren on station. Ready to transfer.')
+        s.rescue.ready=true
+      } else move(v,v.heading,v.speed*.514444)
+    } else move(v,v.heading,Math.min(v.speed*.514444,
+      v===rival ? range(v,ai.goal) : Infinity))
+  }
   if (ai.state==='withdraw') return
   if (ai.state==='claim') s.pressure=Math.min(100,s.pressure+.2)
   else s.pressure=Math.max(0,60*(1-range(rival,cache)/10500))
@@ -151,8 +194,21 @@ function mission(s) {
   if (s.pressure>=100) return finish(s,'loss','Kestrel secured the recorder first.')
   if (s.time>=s.deadline) return finish(s,'loss','The 45-minute passage window closed.')
   if (range(s,s.goal)>s.goal.radius) return
+  if (s.rescue?.active) {
+    const r=s.rescue
+    if (!r.ready || s.depth>0 || s.speed>4 || range(s,s.world.vessels[2])<150) return
+    s.progress=++r.seconds/r.total
+    if (r.seconds===r.total) {
+      s.rescued=r.count
+      selectReturn(s)
+      Object.assign(s.world.vessels[2],{heading:315,speed:9})
+      report(s,'Six survivors aboard. Descend to 20 m and set course for rendezvous.')
+    }
+    return
+  }
   if (s.phase==='escape')
-    return finish(s,'win','Recorder delivered. The survey ship’s final log is safe.')
+    return finish(s,'win',s.rescued ? 'Recorder delivered. All six Runa survivors are safe.' :
+      'Recorder delivered. The survey ship’s final log is safe.')
   if (s.phase==='survey') {
     s.progress+=1/35
     if (s.progress<1-1e-9) return
@@ -165,8 +221,8 @@ function mission(s) {
     s.progress+=1/90
     if (s.progress<1-1e-9) return
     s.phase='escape'
-    s.goal={x:2500,y:-1000,radius:700,name:'Rendezvous'}
-    s.objective='Reach rendezvous. Black Ridge limit 25 m.'
+    offerRescue(s)
+    selectReturn(s)
     report(s,'Recorder aboard. Cross Black Ridge at 25 m or shallower, or steer around.')
   }
   s.progress=0
@@ -174,6 +230,10 @@ function mission(s) {
 
 export function step(s) {
   if (s.result) return
+  // Upgrade older snapshot fields without changing its helm orders.
+  s.rescued ??= 0
+  s.rescue ??= null
+  if (s.phase==='escape' && !s.rescue) offerRescue(s)
   s.time++
   s.storm=.35+.6*Math.sin(s.time/570)**2
   if (s.time===450) report(s,'Heavy seas building. Stay at least 15 m below.')
