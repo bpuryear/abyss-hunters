@@ -1,6 +1,6 @@
 # Patrol storage
 
-One manual slot per browser origin. The existing raw JSON key `abyss.1` remains readable. Loading fills absent rescue fields with null for the diversion and zero for the count. An old patrol already returning keeps its original mission. A saved diversion retains progress.
+One manual slot per browser origin. The existing raw JSON key `abyss.1` remains readable. Loading fills absent rescue fields with null for the diversion and zero for the count. An old patrol already returning receives the optional diversion on the next tick. A saved diversion retains progress.
 
 A single-slot overwrite used to leave no fallback. On a distinct save the last valid primary goes to `abyss.1.backup` before writing the new primary. An invalid primary never overwrites a good backup. Resume reads the backup only if the primary is unreadable or fails validation. Recovery keeps storage untouched until the next explicit save. With only one successful save there is no previous checkpoint.
 
