@@ -18,7 +18,7 @@ export function deploy(s,c,index){
   s.battle.plan=plan(c,index)
   s.deadline=s.battle.plan.deadline
   s.battle.guided=false
-  s.battle.version=2
+  s.battle.version=3
   s.battle.times={own:[],other:[]}
   s.battle.race=newRace(s.seed)
   s.battle.report=rival+' is racing for '+s.battle.plan.stops[0].name+'.'

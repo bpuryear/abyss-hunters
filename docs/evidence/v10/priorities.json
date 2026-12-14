@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "seeds": 128,
+    "patrols": 640,
+    "choices": 345,
+    "differentResults": 39,
+    "differentEndTime": 47,
+    "crewWins": 91,
+    "otherWins": 78,
+    "crewOnly": 26,
+    "otherOnly": 13
+  },
+  "examples": [
+    {
+      "seed": 13,
+      "sector": 4,
+      "second": 149,
+      "crew": {
+        "repair": "Helm",
+        "win": false,
+        "end": 380
+      },
+      "other": {
+        "repair": "Trim",
+        "win": true,
+        "end": 364
+      }
+    },
+    {
+      "seed": 15,
+      "sector": 2,
+      "second": 120,
+      "crew": {
+        "repair": "Drive",
+        "win": true,
+        "end": 368
+      },
+      "other": {
+        "repair": "Helm",
+        "win": false,
+        "end": 373
+      }
+    },
+    {
+      "seed": 16,
+      "sector": 2,
+      "second": 213,
+      "crew": {
+        "repair": "Drive",
+        "win": true,
+        "end": 336
+      },
+      "other": {
+        "repair": "Helm",
+        "win": false,
+        "end": 359
+      }
+    },
+    {
+      "seed": 25,
+      "sector": 2,
+      "second": 213,
+      "crew": {
+        "repair": "Helm",
+        "win": false,
+        "end": 380
+      },
+      "other": {
+        "repair": "Trim",
+        "win": true,
+        "end": 359
+      }
+    },
+    {
+      "seed": 29,
+      "sector": 4,
+      "second": 132,
+      "crew": {
+        "repair": "Helm",
+        "win": false,
+        "end": 367
+      },
+      "other": {
+        "repair": "Trim",
+        "win": true,
+        "end": 325
+      }
+    },
+    {
+      "seed": 36,
+      "sector": 3,
+      "second": 125,
+      "crew": {
+        "repair": "Drive",
+        "win": true,
+        "end": 306
+      },
+      "other": {
+        "repair": "Helm",
+        "win": false,
+        "end": 337
+      }
+    }
+  ]
+}

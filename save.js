@@ -1,5 +1,5 @@
 import {validRace,newRace,raceHold} from './rival.js'
-import {plan} from './sector.js'
+import {plan,inBand} from './sector.js'
 import {validFront} from './campaign.js'
 import {openBay,validIntegrity} from './integrity.js'
 // Keep the original storage key and read earlier Glass Tide snapshots.
@@ -36,11 +36,11 @@ function validPrior(prior, seed) {
 // Version 0.4 patrols keep the original circle and victory rule.
 function validRoute(s,b){
   if(b.plan===undefined)return b.guided===undefined&&b.version===undefined&&b.race===undefined&&b.times===undefined
-  const p=b.plan, reference=plan(b.c,b.index)
-  if(!p||p.deadline!==reference.deadline||![1,2].includes(b.version)||typeof b.guided!=='boolean'||!count(p.leg,reference.stops.length-1)||
+  const p=b.plan, reference=plan(b.c,b.index,b.version)
+  if(!p||p.deadline!==reference.deadline||![1,2,3].includes(b.version)||typeof b.guided!=='boolean'||!count(p.leg,reference.stops.length-1)||
       p.type!==reference.type||p.title!==reference.title||
       JSON.stringify(p.stops)!==JSON.stringify(reference.stops))return false
-  if(b.version===2){
+  if(b.version>=2){
     const times=(values,n)=>Array.isArray(values)&&values.length===n&&values.every((value,i)=>count(value,s.time)&&value>(values[i-1]??0))
     if(!validRace(b.race,p.stops)||b.race.style!==newRace(s.seed).style)return false
     const completed=b.race.seconds===raceHold(b.race,p.stops[b.race.leg])
@@ -48,7 +48,8 @@ function validRoute(s,b){
     if(!b.sunk&&b.race.seconds>=raceHold(b.race,p.stops[b.race.leg]))return false
   }else if(b.race!==undefined||b.times!==undefined)return false
   const g=reference.stops[p.leg]
-  return count(p.seconds,g.hold-1)&&Object.keys(g).every(k=>s.goal?.[k]===g[k])
+  return count(p.seconds,g.hold-1)&&(!p.seconds||inBand(g,s.depth))&&
+    s.goal?.level===g.level&&Object.keys(g).every(k=>s.goal?.[k]===g[k])
 }
 function validBattle(s){
   const b=s.battle

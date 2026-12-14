@@ -10,7 +10,7 @@ function sail(s){
   }
   step(s)
 }
-const stats={seeds,patrols:0,choices:0,differentResults:0,differentEndTime:0,crewWins:0,otherWins:0}
+const stats={seeds,patrols:0,choices:0,differentResults:0,differentEndTime:0,crewWins:0,otherWins:0,crewOnly:0,otherOnly:0}
 const examples=[]
 for(let seed=1;seed<=seeds;seed++){
  for(let i=0;i<5;i++){
@@ -36,7 +36,8 @@ for(let seed=1;seed<=seeds;seed++){
    if(crew.end!==other.end)stats.differentEndTime++
    if(crew.win!==other.win){
      stats.differentResults++
-     if(examples.length<4)examples.push({seed,sector:i,second:s.time,crew,other})
+     stats[crew.win?'crewOnly':'otherOnly']++
+     if(examples.filter(x=>x.crew.win===crew.win).length<3)examples.push({seed,sector:i,second:s.time,crew,other})
    }
  }
 }

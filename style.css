@@ -270,3 +270,11 @@ dialog.paper.war{width:min(94vw,724px);padding:1.2rem 1.65rem}
 #watch.urgent strong{color:var(--hot)}
 @media(max-width:720px){#watch{top:6px;left:6px;max-width:calc(100% - 240px);padding:.32rem}#watch span{font-size:.68rem}#watch strong{font-size:.8rem}}
 #stats:not([hidden])~#watch{top:3.5rem}
+#relay{margin-top:.6rem;color:#225645}
+#relay>div:first-child{display:flex;align-items:baseline;justify-content:space-between;font:500 .83rem var(--mono)}
+#relay.outside{color:#8d351e}
+#sounding{position:relative;height:9px;margin:.45rem 0 .75rem;background:repeating-linear-gradient(90deg,#29373066 0 1px,transparent 1px 8.333%);border-block:1px solid #25352e77}
+#sounding i,#sounding b{position:absolute}
+#sounding i{background:#347866a1;left:var(--zone);width:var(--span);inset-block:0}
+#sounding b{background:currentColor;left:var(--boat);width:3px;inset-block:-4px;transform:translateX(-50%);box-shadow:0 0 0 1px #ede8d3}
+#relay button{width:100%;padding:.4rem 0}

@@ -1,4 +1,5 @@
 import {forecast,rendezvous,stationFor,tugClearance} from './sim.js'
+import {band} from './sector.js'
 import {terrain} from './terrain.js'
 export function chart(canvas, steer, select){
   const relief=terrain()
@@ -54,6 +55,9 @@ export function chart(canvas, steer, select){
   function label(t,x,y,color=cream,font=mono){
     c.font=font;c.lineJoin='round'
     c.strokeStyle='#132326';c.lineWidth=4;c.strokeText(t,x,y);c.lineWidth=1;c.fillStyle=color;c.fillText(t,x,y)
+  }
+  function stationLabel(stop){
+    return stop.name.toUpperCase()+(stop.level?' · '+band(stop):'')
   }
   function rose(){
     c.save()
@@ -144,7 +148,7 @@ export function chart(canvas, steer, select){
       circle(a,b,other.radius*scale,tint,tint+'0e')
       line(a,b,gx,gy,tint+'aa')
       c.setLineDash([])
-      if(!mini&&!route.leg)label('NEXT · '+other.name.toUpperCase(),a,b+other.radius*scale+19,tint,sans)
+      if(!mini&&!route.leg)label('NEXT · '+stationLabel(other),a,b+other.radius*scale+19,tint,sans)
       if(route.leg) {
         line(a-6,b,a-1,b+5,tint);line(a-1,b+5,a+8,b-5,tint)
       }
@@ -160,7 +164,7 @@ export function chart(canvas, steer, select){
     c.lineWidth=1
     circle(gx,gy,2,gold,gold)
     const goalY=gy-radius<54?gy+radius+22:gy-radius-13
-    if(!mini)label(g.name.toUpperCase(),gx,goalY,gold,sans)
+    if(!mini)label(stationLabel(g),gx,goalY,gold,sans)
     if(s.rescue?.ready&&!s.rescued){
       const station=stationFor(s.rescue)
       circle(X(station.x),Y(station.y),tugClearance*scale,rust,'#ff552240')

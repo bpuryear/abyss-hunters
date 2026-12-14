@@ -1,4 +1,5 @@
 import {cameraEvent,sceneClock,publicFrame,exteriorPose} from './playback.js'
+import {band,inBand} from './sector.js'
 import {raceHold} from './rival.js'
 import {readFront,writeFront} from './checkpoint.js'
 import {diagram} from './diagram.js'
@@ -223,6 +224,8 @@ function refresh(){
     act('foeCam').textContent=b.rival
     act('foeCam').classList.toggle('active',!!focusId)
     act('ownCam').classList.toggle('active',!focusId)
+    $('relay').hidden=s.goal.level===undefined
+    if(!$('relay').hidden)relayDepth()
     $('liveLeg').hidden=!b.plan||!external
     if(b.plan)routeOrders(b,projection)
   }
@@ -235,25 +238,50 @@ function refresh(){
   updateHelm(s)
   if(!$('map').hidden)map.draw(s,selectedId,projection)
 }
+function relayDepth(){
+  const g=s.goal,ok=inBand(g,s.depth),locked=!!s.battle.own.trim
+  const ordered=inBand(g,s.targetDepth)
+  $('band').textContent='Hold '+s.battle.plan.seconds+'/'+g.hold+' s'
+  $('bandStatus').textContent=ok?'In range':locked?'Trim locked':s.depth<g.level?'Too shallow':'Too deep'
+  $('relay').classList.toggle('outside',!ok)
+  const scale=Math.max(120,s.depth+10)
+  $('sounding').style.setProperty('--zone',(g.level-5)*100/scale+'%')
+  $('sounding').style.setProperty('--span',1000/scale+'%')
+  $('sounding').style.setProperty('--boat',s.depth*100/scale+'%')
+  const button=act('level')
+  button.hidden=ordered||locked
+  button.textContent='Set depth · '+g.level+' m'
+}
 function routeOrders(b,projection){
   const p=b.plan, g=s.goal
   const onStation=inside(s)
   const stopped=!s.targetSpeed&&!s.repairing
   const title=p.type+(p.stops.length>1?' · '+(p.leg+1)+'/'+p.stops.length:'')
-  const task=g.hold===1?'Cross '+g.name+'.':onStation?
-    'Stay inside '+g.name+' for '+(g.hold-p.seconds)+' s.':
-    'Stay inside '+(p.type==='hold'?'the gold circle':g.name)+' for '+g.hold+' s.'
-  const note=s.repairing?'Engines locked for repairs.':!onStation&&stopped?'Engines stopped.':p.leg===0&&p.stops.length>1?'Then '+p.stops[1].name+'.':''
-  $('phase').textContent=title
+  const offDepth=!inBand(g,s.depth)
   const next=p.leg>0&&!b.guided&&!onStation
-  const action=next?'West clear. '+task:task
-  const detail=action+' '+note
+  const note=s.repairing?'Engines locked for repairs.':!onStation&&stopped?'Engines stopped.':p.leg===0&&p.stops.length>1?'Then '+p.stops[1].name+'.':''
+  let detail
+  if(g.level!==undefined){
+    $('phase').textContent=p.leg+' of '+p.stops.length+' clear'
+    let cue=note
+    if(offDepth&&b.own.trim){
+      const fix=s.repairing?'Crew working.':!s.repairs?'No kits left.':'Repair Trim first.'
+      cue='Locked at '+Math.round(s.depth)+' m. '+fix
+    }else if(offDepth&&onStation)cue='Timer waits for depth.'
+    detail='Hold '+g.name+' at '+band(g)+' for '+g.hold+' s. '+cue
+  }else{
+    $('phase').textContent=title
+    const task=g.hold===1?'Cross '+g.name+'.':onStation?
+      'Stay inside '+g.name+' for '+(g.hold-p.seconds)+' s.':
+      'Stay inside '+(p.type==='hold'?'the gold circle':g.name)+' for '+g.hold+' s.'
+    detail=(next?'West clear. ':'')+task+' '+note
+  }
   $('objective').textContent=detail
   $('liveLeg').querySelector('p').textContent=detail
-  $('eta').textContent=onStation?'On station':!s.targetSpeed?'Stopped':projection.arrival?'ETA '+clock(projection.arrival):s.deadline-s.time<=360?'No entry by relief':'No entry in 6 min'
-  $('progress').hidden=false
+  $('eta').textContent=onStation?(offDepth?'Outside depth range':'On station'):!s.targetSpeed?'Stopped':projection.arrival?'ETA '+clock(projection.arrival):s.deadline-s.time<=360?'No entry by relief':'No entry in 6 min'
+  $('progress').hidden=g.level!==undefined
   const text=s.repairing?'Repairing · '+s.repairing+' s':
-    onStation?stopped?'On station':'Order stop':
+    onStation?stopped?(offDepth?'Holding position':'On station'):'Order stop':
     b.guided&&!stopped?'Release helm assistance':'Run to '+g.name+' · '+Math.max(s.targetSpeed,16)+' kn'
   for(const button of [act('course'),act('guide')]){
     button.classList.toggle('nextLeg',next)
@@ -491,6 +519,7 @@ const actions={
   foeCam:()=>{focusId='C04';refresh()},
   fire:()=>{if(order(s,'fire'))sound.cue('departure');refresh()},
   repair:()=>{order(s,'repair');refresh()},
+  level:()=>{if(s.goal.level!==undefined&&!s.battle.own.trim)order(s,'depth',s.goal.level);refresh()},
   guide:guideOrder,
   course:()=>{
     if(s.battle?.plan)return guideOrder()

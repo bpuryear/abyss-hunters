@@ -31,6 +31,7 @@ test('manual chart piloting with one course per stop finishes within ten minutes
     const s=state(index,seed)
     let heading=36,order=0,event='next'
     for(let t=0;t<600 && event!=='win';t++){
+      if(event==='next')s.depth=s.goal.level??38
       if(event==='next')order=Math.atan2(s.goal.x-s.x,s.goal.y-s.y)*180/Math.PI
       heading+=Math.max(-2,Math.min(2,order-heading))
       s.x+=Math.sin(heading*Math.PI/180)*9*.514444
@@ -45,7 +46,7 @@ test('manual chart piloting with one course per stop finishes within ten minutes
 
 test('interrupted watches reset only the current stop and snapshots resume exactly',()=>{
   const s=state(2)
-  const enter=s=>{s.x=s.goal.x;s.y=s.goal.y}
+  const enter=s=>{s.x=s.goal.x;s.y=s.goal.y;s.depth=s.goal.level}
   enter(s)
   for(let t=0;t<19;t++)assert.equal(progress(s),null)
   assert.equal(progress(s),'next')

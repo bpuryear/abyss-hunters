@@ -1,0 +1,2 @@
+crew 06:20 / 06:20 Patrol failed Trim locked
+trim 06:04 / 06:20 Patrol successful In range

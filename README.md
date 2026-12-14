@@ -68,3 +68,9 @@ After `npm run build && npm run offline`, run `node tools/director.js` to check 
 When multiple compartments on Sable are damaged, **Repair first** appears below the diagram. Choose a compartment or leave **Crew choice** selected. Check the expected effect, then press **Repair** in the helm. One kit buys one minute of work. A failed compartment needs stabilization before restoration. The selected priority survives a patrol save.
 
 Run `node tools/leaks.js` after building the standalone game. Set `BASELINE` to an archived 0.8 HTML file for the matching Sula frame. Run `node tools/priorities.js 128` to replay 640 patrols with different repair choices.
+
+## Relay watches
+
+In Varg and Narvik, keep Sable inside the circle **and** the marked depth range for 20 consecutive seconds. **Run to** sets the midpoint once. Adjust depth manually or use **Set depth** if you change your mind. The chart and exterior show the active timer. A Trim failure can strand you outside the range. Restoring Trim lets the boat move toward its ordered depth again.
+
+Run `node tools/relays.js` against the standalone build to play both outcomes of a saved Narvik decision. Run `node tools/legacy-relays.js` to compare 48 archived v0.9 saves and their final states. Existing in-progress patrols retain their original rules.

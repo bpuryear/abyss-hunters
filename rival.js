@@ -1,3 +1,4 @@
+import {inBand} from './sector.js'
 // Cruise speed, extra seconds on station, and preferred stop radius.
 const crews={
   Steady:{knots:17,wait:4,approach:.59},
@@ -27,6 +28,9 @@ export function advanceRace(race,stops,v,limits={}){
   const stop=stops[race.leg],crew=crews[race.style]
   const needed=raceHold(race,stop)
   if(race.seconds===needed)return null
+  if(stop.level!==undefined&&!limits.depthLocked){
+    v.depth+=Math.max(-1,Math.min(1,stop.level-v.depth))
+  }
   const dx=stop.x-v.x,dy=stop.y-v.y
   const distance=Math.hypot(dx,dy)
   const gap=distance-crew.approach*stop.radius
@@ -46,6 +50,7 @@ export function advanceRace(race,stops,v,limits={}){
     return null
   }
   v.speed=0
+  if(!inBand(stop,v.depth)){race.seconds=0;return null}
   if(++race.seconds<needed)return null
   if(race.leg===stops.length-1)return 'win'
   race.leg++

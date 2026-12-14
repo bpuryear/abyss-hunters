@@ -96,6 +96,7 @@ export function order(s,key,value) {
   if(s.battle?.plan && key==='guide'){
     s.battle.guided=!s.battle.guided
     if(s.battle.guided){
+      if(s.goal.level!==undefined)s.targetDepth=s.goal.level
       if(!s.repairing)s.targetSpeed=Math.max(s.targetSpeed,16)
       guide(s)
     }

@@ -5,7 +5,14 @@ const objectives={
   relay:{title:'Relay watch',names:['West relay','East relay'],hold:20}
 }
 
-export function plan(c,index){
+export function inBand(stop,depth){
+  return stop.level===undefined||Math.abs(depth-stop.level)<=5
+}
+export function band(stop){
+  return stop.level===undefined?'':(stop.level-5)+'–'+(stop.level+5)+' m'
+}
+
+export function plan(c,index,version=3){
   const type=routes[index]
   const {title,names,hold}=objectives[type]
   // Keep route generation independent of the live simulation's random stream.
@@ -25,6 +32,10 @@ export function plan(c,index){
   })
   // The relief schedule is disclosed before selecting a deployment.
   const deadline=({hold:225,crossing:290,relay:350})[type]+30*Math.floor(draw()*5)
+  if(version>=3&&type==='relay'){
+    stops[0].level=38
+    stops[1].level=65+5*Math.floor(draw()*7)
+  }
   return {type,title,stops,deadline,leg:0,seconds:0}
 }
 
@@ -33,7 +44,7 @@ export function progress(s){
   const stop=p.stops[p.leg]
   if(p.seconds===stop.hold)return null
   const inside=Math.hypot(s.x-stop.x,s.y-stop.y)<=stop.radius
-  p.seconds=inside?p.seconds+1:0
+  p.seconds=inside&&inBand(stop,s.depth)?p.seconds+1:0
   s.progress=(p.leg+p.seconds/stop.hold)/p.stops.length
   if(p.seconds<stop.hold)return null
   if(p.leg===p.stops.length-1)return 'win'
