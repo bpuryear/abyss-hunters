@@ -1,0 +1,52 @@
+[
+  {
+    "folder": "fleet43",
+    "fjord_shell": {
+      "pixels": 10620,
+      "median": 43.57,
+      "variance": 3.75,
+      "sd": 1.94,
+      "p90_minus_p10": 3.0
+    },
+    "fjord_containers": {
+      "pixels": 5676,
+      "median": 77.0,
+      "variance": 395.87,
+      "sd": 19.9,
+      "p90_minus_p10": 51.19,
+      "mean_abs_horizontal_step": 1.08
+    },
+    "bergen_covers": {
+      "pixels": 7437,
+      "median": 152.97,
+      "variance": 60.44,
+      "sd": 7.77,
+      "p90_minus_p10": 9.64
+    }
+  },
+  {
+    "folder": "fleet44b",
+    "fjord_shell": {
+      "pixels": 10620,
+      "median": 41.35,
+      "variance": 14.34,
+      "sd": 3.79,
+      "p90_minus_p10": 9.43
+    },
+    "fjord_containers": {
+      "pixels": 5676,
+      "median": 60.88,
+      "variance": 218.91,
+      "sd": 14.8,
+      "p90_minus_p10": 39.51,
+      "mean_abs_horizontal_step": 3.29
+    },
+    "bergen_covers": {
+      "pixels": 7437,
+      "median": 148.6,
+      "variance": 474.93,
+      "sd": 21.79,
+      "p90_minus_p10": 64.31
+    }
+  }
+]

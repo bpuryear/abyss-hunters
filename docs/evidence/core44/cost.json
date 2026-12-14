@@ -1,0 +1,100 @@
+{
+  "node": "v24.22.3",
+  "baseline": "01a6734",
+  "warmup": 3,
+  "runs": 11,
+  "data": {
+    "liner": {
+      "baseline": {
+        "triangles": 10704,
+        "geometryBytes": 1156032,
+        "textureBytes": 0,
+        "totalBytes": 1156032,
+        "medianCpuMs": 32.049,
+        "medianWallMs": 48.073
+      },
+      "current": {
+        "triangles": 12862,
+        "geometryBytes": 938828,
+        "textureBytes": 65536,
+        "totalBytes": 1004364,
+        "medianCpuMs": 17.567,
+        "medianWallMs": 31.882
+      },
+      "deltaPercent": {
+        "totalBytes": -13.1,
+        "medianCpuMs": -45.2,
+        "medianWallMs": -33.7
+      }
+    },
+    "bergen": {
+      "baseline": {
+        "triangles": 8684,
+        "geometryBytes": 937872,
+        "textureBytes": 0,
+        "totalBytes": 937872,
+        "medianCpuMs": 27.969,
+        "medianWallMs": 48.022
+      },
+      "current": {
+        "triangles": 11052,
+        "geometryBytes": 797728,
+        "textureBytes": 65536,
+        "totalBytes": 863264,
+        "medianCpuMs": 16.687,
+        "medianWallMs": 24.33
+      },
+      "deltaPercent": {
+        "totalBytes": -8,
+        "medianCpuMs": -40.3,
+        "medianWallMs": -49.3
+      }
+    },
+    "tug": {
+      "baseline": {
+        "triangles": 6772,
+        "geometryBytes": 731376,
+        "textureBytes": 0,
+        "totalBytes": 731376,
+        "medianCpuMs": 16.909,
+        "medianWallMs": 28.709
+      },
+      "current": {
+        "triangles": 9324,
+        "geometryBytes": 526140,
+        "textureBytes": 65536,
+        "totalBytes": 591676,
+        "medianCpuMs": 14.704,
+        "medianWallMs": 23.163
+      },
+      "deltaPercent": {
+        "totalBytes": -19.1,
+        "medianCpuMs": -13,
+        "medianWallMs": -19.3
+      }
+    },
+    "all": {
+      "baseline": {
+        "triangles": 26160,
+        "geometryBytes": 2825280,
+        "textureBytes": 0,
+        "totalBytes": 2825280,
+        "medianCpuMs": 75.649,
+        "medianWallMs": 155.962
+      },
+      "current": {
+        "triangles": 33238,
+        "geometryBytes": 2262696,
+        "textureBytes": 196608,
+        "totalBytes": 2459304,
+        "medianCpuMs": 50.839,
+        "medianWallMs": 80.476
+      },
+      "deltaPercent": {
+        "totalBytes": -13,
+        "medianCpuMs": -32.8,
+        "medianWallMs": -48.4
+      }
+    }
+  }
+}

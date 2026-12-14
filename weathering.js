@@ -1,7 +1,7 @@
 import {plumeOffsets} from './breach.js'
 // Plate layout and weathering use model metres, independent of camera and time.
 // Flat decks and end faces have their own projection so seams do not smear.
-const header=`
+export const yardHeader=`
 varying vec3 yardPos;
 varying vec3 yardNormal;
 uniform float yardLoss;
@@ -120,7 +120,7 @@ export function weatherHull(model){
       shader.vertexShader='varying vec3 yardPos;\nvarying vec3 yardNormal;\n'+
         shader.vertexShader.replace('#include <begin_vertex>',
           '#include <begin_vertex>\nyardPos=position;yardNormal=normal;')
-      shader.fragmentShader=header+shader.fragmentShader
+      shader.fragmentShader=yardHeader+shader.fragmentShader
         .replace('#include <color_fragment>','#include <color_fragment>\n'+paint)
         .replace('#include <roughnessmap_fragment>',
           '#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor+.17*charred+.12*pit-.19*tide,.16,1.);')

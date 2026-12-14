@@ -26,3 +26,15 @@ Future model changes require independent desktop review under AGENTS.md. Track m
 - **Bergen.** The forward house and two open gantries distinguish it from Fjord in the [small silhouette comparison](evidence/core41/sheet.png). The [green hull](evidence/core41/G2-beam.jpg) shares Fjord’s underwater form. Review prompted softer, irregular runoff marks.
 - **Puffin.** [Forward glazing and side doors](evidence/core41/G3-quarter.jpg) give the tug’s cabin a clearer scale. Some close-up weathering still resolves into wedges.
 - **Kelda.** Compare the [previous deck](evidence/core41/tanker-before/deck.png) and [raised walkways](evidence/core41/tanker-after/deck.png). The reviewer preferred all three revised angles. The bright pipes still draw the eye overhead, and the wash is hard to see [broadside](evidence/core41/tanker-after/beam.png).
+
+## 0.44 · Civilian fleet at sea
+
+**Independent, unblinded review.** I knew which build I was viewing. I inspected seven final 1280 × 720 in-game stills with the interface hidden. All three ships pass this visual check. I saw no obvious clipping, floating hulls or paint applied to the wrong surfaces.
+
+- **Fjord · Accepted.** The [broadside](evidence/core44/B/G1-beam.png) occupies about 55% of the frame width, close to the 54% example in the [Sea Power study](SEA_VISUALS.md). The gaps between the three cranes keep the skyline legible. In the [quarter view](evidence/core44/B/G1-quarter.png), ribbed containers and dark recesses beneath the cargo give the deck depth. The yellow crane faces look flat and the rust streaks are too evenly spaced.
+- **Bergen · Accepted.** The forward house, green hull and two open gantries distinguish Bergen from Fjord [broadside](evidence/core44/B/G2-beam.png). The [quarter view](evidence/core44/B/G2-quarter.png) shows a narrow ochre rail above the worn hull. The [overhead view](evidence/core44/B/G2-overhead.png) separates the hatch covers, hinges and gantry shadows clearly. Repeating rows of whitecaps are most conspicuous from this angle.
+- **Puffin · Accepted.** The [quarter view](evidence/core44/B/G3-quarter.png) gives the strongest sense of distance. The dark glass, white wake and hazy ship near the horizon create distinct layers, as in the [Cold Waters briefing study, page 5](COLD_VISUALS.md). In the [broadside](evidence/core44/B/G3-beam.png), the tires look evenly stamped and a bright foreground crest competes with the tug. Both views use the nearest zoom stop, so apparent width across these captures cannot establish relative vessel scale.
+
+**Next visual test.** Compare short matched sequences with broken hull reflections and localized bow spray, two cues visible in the Sea Power reference. Keep the orbit, weather and elapsed time fixed. Check whether the waterline stays readable at half size and whether seams or glass shimmer during a turn. These stills cannot establish motion quality, performance or parity with either reference game.
+
+[Separate blind comparison of the two internal builds](evidence/core44/blind.md)

@@ -1,0 +1,61 @@
+[
+  {
+    "name": "launch",
+    "paused": true,
+    "time": "00:00 / 22:00",
+    "watch": "WATCHING SABLE\nAll clear · Length 85 m",
+    "selected": []
+  },
+  {
+    "name": "convoy",
+    "paused": true,
+    "time": "00:00 / 22:00",
+    "watch": "WATCHING FJORD\nUnder way · Cargo liner",
+    "selected": [
+      "G1"
+    ]
+  },
+  {
+    "name": "G1",
+    "paused": true,
+    "time": "00:00 / 22:00",
+    "watch": "WATCHING FJORD\nUnder way · Cargo liner",
+    "selected": [
+      "G1"
+    ]
+  },
+  {
+    "name": "G2",
+    "paused": true,
+    "time": "00:00 / 22:00",
+    "watch": "WATCHING BERGEN\nUnder way · Cargo liner",
+    "selected": [
+      "G2"
+    ]
+  },
+  {
+    "name": "G3",
+    "paused": true,
+    "time": "00:00 / 22:00",
+    "watch": "WATCHING PUFFIN\nUnder way · Tug",
+    "selected": [
+      "G3"
+    ]
+  },
+  {
+    "name": "running",
+    "paused": false,
+    "time": "00:19 / 22:00",
+    "watch": "WATCHING PUFFIN\nUnder way · Tug",
+    "selected": [
+      "G3"
+    ]
+  },
+  {
+    "name": "sable",
+    "paused": false,
+    "time": "00:43 / 22:00",
+    "watch": "WATCHING SABLE\nAll clear · Length 85 m",
+    "selected": []
+  }
+]
