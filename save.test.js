@@ -136,3 +136,11 @@ test('the final survey second survives a reload at both gates',()=>{
   assert.ok(savePatrol(s,db))
   assert.deepEqual(loadPatrol(db).state,s)
 })
+
+test('the ferry timetable can extend past the player clock for a synthetic early departure',()=>{
+  const early={...arrival(),seed:11,time:1}
+  const s=nextPatrol(early,'rush'), db=storage()
+  assert.ok(s.operation.gates[1].by>s.deadline)
+  assert.ok(savePatrol(s,db))
+  assert.deepEqual(loadPatrol(db).state,s)
+})

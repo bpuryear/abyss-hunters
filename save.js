@@ -42,7 +42,7 @@ function validMission(s) {
     && hold === (prior.rescued ? 45 : 60) && count(seconds, hold - 1)
     && s.progress === seconds / hold
     && Array.isArray(gates) && gates.length === 2
-    && gates.every(g => zone(g) && count(g.by, s.deadline - 1) && g.by > 0)
+    && gates.every(g => zone(g) && count(g.by, 2170) && g.by > 0)
     && gates[0].by < gates[1].by
     && (leg === 2 || ['by','x','y','radius'].every(k => s.goal?.[k] === gates[leg][k]))
 }
