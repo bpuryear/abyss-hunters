@@ -7,6 +7,10 @@ export function chart(canvas, steer, select){
   let zoom=1,follow=false,focus={x:4100,y:2900},scale,w,h,drag
   function adjust(action,state){
     if(action==='reset'&&state?.battle){
+      if(state.battle.plan){
+        const end=state.battle.plan.stops.at(-1)
+        zoom=2.3;follow=false;focus={x:end.x/2,y:end.y/2};return
+      }
       zoom=2.05;follow=false;focus={x:state.goal.x*.68,y:state.goal.y*.67};return
     }
     if(action==='reset'){zoom=1;follow=false;focus={x:4100,y:2900}}
@@ -74,7 +78,7 @@ export function chart(canvas, steer, select){
     label('N',0,-r-9)
     c.restore()
   }
-  function draw(s,selectedId){
+  function draw(s,selectedId,projection){
     w=canvas.clientWidth;h=canvas.clientHeight
     if(!w||!h)return
     const mini=h<300||w<315
@@ -132,6 +136,19 @@ export function chart(canvas, steer, select){
       c.setLineDash([])
       if(!mini)label(alt.name,ax,ay+(ay>h*.75?-r-8:r+16),'#95dace',sans)
     }
+    const route=s.battle?.plan
+    if(route?.stops.length>1){
+      const other=route.stops[1-route.leg],a=X(other.x),b=Y(other.y)
+      const tint=route.leg?mint:'#bdd3d8'
+      c.setLineDash([4,5])
+      circle(a,b,other.radius*scale,tint,tint+'0e')
+      line(a,b,gx,gy,tint+'aa')
+      c.setLineDash([])
+      if(!mini&&!route.leg)label('NEXT · '+other.name.toUpperCase(),a,b+other.radius*scale+19,tint,sans)
+      if(route.leg) {
+        line(a-6,b,a-1,b+5,tint);line(a-1,b+5,a+8,b-5,tint)
+      }
+    }
     const radius=g.radius*scale
     c.setLineDash([7,5]);line(x,y,gx,gy,'#ffce77aa');c.setLineDash([])
     c.lineWidth=1.6
@@ -148,7 +165,7 @@ export function chart(canvas, steer, select){
       const station=stationFor(s.rescue)
       circle(X(station.x),Y(station.y),tugClearance*scale,rust,'#ff552240')
     }
-    const {points,warning}=forecast(s)
+    const {points,warning}=projection??forecast(s)
     let last={x,y}
     c.textAlign='left'
     for(const point of points){
@@ -181,6 +198,17 @@ export function chart(canvas, steer, select){
     for(const v of s.contacts){
       const a=X(v.x),b=Y(v.y),color=v.kind==='sub'?'#ffae96':'#bddeed'
       const selected=v.id===selectedId
+      if(s.battle?.sunk&&v.id==='C04'){
+        const ink=selected?cream:'#acaba2'
+        line(a-5,b-5,a+5,b+5,ink)
+        line(a-5,b+5,a+5,b-5,ink)
+        if(!mini&&Math.hypot(a-x,b-y)>75){
+          c.textAlign='left'
+          label('WRECK',a+12,b+4,ink,small)
+        }
+        hits.push({id:v.id,x:a,y:b})
+        continue
+      }
       if(mini){
         circle(a,b,3,color,selected?cream:color)
         hits.push({id:v.id,x:a,y:b})

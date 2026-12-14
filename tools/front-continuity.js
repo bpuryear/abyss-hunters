@@ -9,6 +9,10 @@ const storage={getItem(k){return this[k]},setItem(k,v){this[k]=v}}
 const stats={campaigns:total,patrols:0,ticks:0,saves:0,pending:0,repairs:0,victories:0}
 function update(s){
   const b=s.battle
+  if(!s.repairing&&!b.plan.seconds){
+    if(!b.guided)order(s,'guide')
+    if(!s.targetSpeed)order(s,'speed',16)
+  }
   if(s.time%11===0)order(s,'fire')
   if(condition(b.own).flooding&&s.time%7===0)order(s,'repair')
   step(s)

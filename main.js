@@ -1,7 +1,8 @@
+import {readFront,writeFront} from './checkpoint.js'
 import {diagram} from './diagram.js'
 import {modules,condition} from './integrity.js'
 import {newFront,advance,sectors} from './front.js'
-import {hullState,command,doctrine,validFront} from './campaign.js'
+import {hullState,command,doctrine} from './campaign.js'
 import {inside} from './battle.js'
 import {sortie} from './sim.js'
 import '@fontsource/libre-baskerville/latin-400.css'
@@ -24,9 +25,8 @@ const panel=$('panel')
 const read=key=>{try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
 const write=(key,data)=>{try{localStorage.setItem(key,JSON.stringify(data));return true}catch{return false}}
 const dockKey='abyss.dock.1'
-const warKey='abyss.line.1'
-let front=read(warKey)
-if(!validFront(front))front=newFront()
+const checkpoint=readFront()
+let front=checkpoint.front??newFront()
 let port,pending
 try{port=decodeDock(localStorage.getItem(dockKey))}catch{port=null}
 let prefs={volume:.65,muted:false,assist:true,scale:100,stats:false,eco:false,...read('options')}
@@ -131,7 +131,8 @@ function refresh(){
   const diverting=s.rescue?.active
   $('phase').textContent=diverting?'rescue':s.phase
   rescueOrders()
-  const {warning}=forecast(s)
+  const projection=forecast(s)
+  const {warning}=projection
   $('clearance').hidden=!warning||!!s.damage
   if(warning)$('clearance').textContent=warning.name+' in '+clock(warning.t)+' · Rise to '+warning.limit+' m or shallower'
   const remaining=distance()-s.goal.radius
@@ -166,6 +167,8 @@ function refresh(){
   $('progress').value=s.progress
   $('progress').hidden=s.phase==='escape'&&!diverting||s.progress===0&&remaining>0
   $('count').textContent=s.operation?s.operation.leg+' / 2 marked':s.phase==='escape'?'Recorder aboard':'Rival claim '+Math.floor(s.pressure)+'%'
+  act('course').classList.remove('nextLeg')
+  act('course').disabled=false
   $('battle').hidden=!s.battle
   if(s.battle){
     const b=s.battle, list=modules(b.own)
@@ -181,10 +184,12 @@ function refresh(){
     $('progress').hidden=true
     act('course').textContent=inside(s)?'Battle orders':'Steer for '+s.goal.name
     act('fire').disabled=!!b.pending||!b.ammo||!!b.ended
-    act('fire').textContent=b.ended?'Sector action over':b.pending?'Torpedo in water':b.ammo?'Fire torpedo · '+b.ammo+' left':'No torpedoes left'
+    act('fire').textContent=b.ended?b.rival+' lost · '+b.ammo+' left':b.pending?'Torpedo in water':b.ammo?'Fire torpedo · '+b.ammo+' left':'No torpedoes left'
     act('foeCam').textContent=b.rival
     act('foeCam').classList.toggle('active',!!focusId)
     act('ownCam').classList.toggle('active',!focusId)
+    $('liveLeg').hidden=!b.plan||!external
+    if(b.plan)routeOrders(b,projection)
   }
   updateContacts()
   rows($('history'),s.log.slice(0,8))
@@ -193,7 +198,40 @@ function refresh(){
   if(external&&paused&&!s.damage)$('hint').textContent='PAUSED · '+instruction+'  [V] Chart'
   $('hint').classList.toggle('alarm',!!s.damage||paused)
   updateHelm(s)
-  if(!$('map').hidden)map.draw(s,selectedId)
+  if(!$('map').hidden)map.draw(s,selectedId,projection)
+}
+function routeOrders(b,projection){
+  const p=b.plan, g=s.goal
+  const onStation=inside(s)
+  const stopped=!s.targetSpeed&&!s.repairing
+  const title=p.type+(p.stops.length>1?' · '+(p.leg+1)+'/'+p.stops.length:'')
+  const task=g.hold===1?'Cross '+g.name+'.':onStation?
+    'Stay inside '+g.name+' for '+(g.hold-p.seconds)+' s.':
+    'Stay inside '+(p.type==='hold'?'the gold circle':g.name)+' for '+g.hold+' s.'
+  const note=s.repairing?'Engines locked for repairs.':!onStation&&stopped?'Engines stopped.':p.leg===0&&p.stops.length>1?'Then '+p.stops[1].name+'.':''
+  $('phase').textContent=title
+  const next=p.leg>0&&!b.guided&&!onStation
+  const action=next?'West clear. '+task:task
+  const detail=action+' '+note
+  $('objective').textContent=detail
+  $('liveLeg').querySelector('p').textContent=detail
+  $('eta').textContent=onStation?'On station':!s.targetSpeed?'Stopped':projection.arrival?'ETA '+clock(projection.arrival):'No entry in 6 min'
+  $('progress').hidden=false
+  const text=s.repairing?'Repairing · '+s.repairing+' s':
+    onStation?stopped?'On station':'Order stop':
+    b.guided&&!stopped?'Release helm assistance':'Run to '+g.name+' · '+Math.max(s.targetSpeed,16)+' kn'
+  for(const button of [act('course'),act('guide')]){
+    button.classList.toggle('nextLeg',next)
+    button.textContent=text
+    button.disabled=!!s.repairing||onStation&&stopped
+    button.dataset.leg=p.leg
+  }
+}
+function guideOrder(){
+  if(inside(s))order(s,'speed',0)
+  else if(s.battle.guided&&!s.targetSpeed)order(s,'speed',16)
+  else order(s,'guide')
+  refresh()
 }
 function buoyApproach(){
   return s.operation&&s.operation.leg<2&&distance()<=1100&&
@@ -263,9 +301,9 @@ function summary(){
   if(s.battle){
     const b=s.battle
     front=advance(b.c,b.index,{win:won,hull:s.hull,ammo:b.ammo,repairs:s.repairs,systems:b.own})
-    const ok=write(warKey,front)
+    const ok=writeFront(front)
     show(won?'Sector secured':'Sector lost',
-      '<label>North Line · '+s.goal.name+'<span>Turn '+b.c.turn+'</span></label><p id="reason"></p>'+
+      '<label>North Line · '+sectors[b.index]+'<span>Turn '+b.c.turn+'</span></label><p id="reason"></p>'+
       '<p>'+front.report+'</p><div class="summary"><span>'+b.rival+'</span><b>'+(b.sunk?'Sunk':'Survived')+
       '</b><span>Hull</span><b>'+hullState(s)+'</b><span>Torpedoes left</span><b>'+b.ammo+
       '</b></div>'+(ok?'':'<p>Progress is temporary. Storage unavailable.</p>')+button('returnLine',front.result?'Campaign result':'Next deployment'),'')
@@ -297,7 +335,8 @@ function summary(){
 }
 function campaign(){
   home()
-  show('North Line',command(front,write(warKey,front)),'')
+  show('North Line',command(front,writeFront(front),checkpoint.recovered),'')
+  checkpoint.recovered=false
 }
 const actions={
   campaign,returnLine:campaign,
@@ -359,7 +398,9 @@ const actions={
   foeCam:()=>{focusId='C04';refresh()},
   fire:()=>{if(order(s,'fire'))sound.cue('departure');refresh()},
   repair:()=>{order(s,'repair');refresh()},
+  guide:guideOrder,
   course:()=>{
+    if(s.battle?.plan)return guideOrder()
     if(s.battle&&inside(s))return actions.brief()
     if(buoyApproach()){
       order(s,'speed',10);order(s,'depth',20);refresh()
@@ -448,7 +489,7 @@ function frame(now){
         refresh()
       }
     }
-    if(external&&!panel.open)render(s,now/1000,prefs.eco,focusId)
+    if(external&&!panel.open)render(s,now/1000,prefs.eco,focusId,s.battle?$('battle').offsetWidth+14:0)
     if(prefs.stats){
       frames.push(dt);if(frames.length>600)frames.shift()
       if(now-updated>500){

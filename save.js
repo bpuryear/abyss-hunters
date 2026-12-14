@@ -1,3 +1,4 @@
+import {plan} from './sector.js'
 import {validFront} from './campaign.js'
 import {validIntegrity} from './integrity.js'
 // Keep the original storage key and read earlier Glass Tide snapshots.
@@ -31,16 +32,26 @@ function validPrior(prior, seed) {
     && [0, 6].includes(prior.rescued)
 }
 
+// Version 0.4 patrols keep the original circle and victory rule.
+function validRoute(s,b){
+  if(b.plan===undefined)return b.guided===undefined&&b.version===undefined
+  const p=b.plan, reference=plan(b.c,b.index)
+  if(!p||p.deadline!==reference.deadline||b.version!==1||typeof b.guided!=='boolean'||!count(p.leg,reference.stops.length-1)||
+      p.type!==reference.type||p.title!==reference.title||
+      JSON.stringify(p.stops)!==JSON.stringify(reference.stops))return false
+  const g=reference.stops[p.leg]
+  return count(p.seconds,g.hold-1)&&Object.keys(g).every(k=>s.goal?.[k]===g[k])
+}
 function validBattle(s){
   const b=s.battle
   return !s.operation && validFront(b.c) && !b.c.result && b.c.hull>0 &&
-    count(b.index,4) && count(b.ammo,b.c.ammo) &&
+    count(b.index,4) && validRoute(s,b) && count(b.ammo,b.c.ammo) &&
     validIntegrity(b.own)&&validIntegrity(b.foe)&&count(b.recovery,60)&&typeof b.crewSent==='boolean'&&
     count(b.pending,630)&&(!b.pending||b.pending>s.time)&&count(b.enemyAt,750)&&
     bounded(b.departure,s.time,-100)&&bounded(b.lastOwn,s.time,-100)&&bounded(b.lastFoe,s.time,-100)&&
     count(b.ended,s.time)&&b.sunk===!!b.ended&&label(b.rival)&&
     typeof b.report==='string'&&['contact','sinking'].includes(s.phase)&&
-    s.deadline===600&&!s.rescue&&!s.result&&s.contacts?.length===1&&
+    s.deadline===(b.plan?.deadline??600)&&!s.rescue&&!s.result&&s.contacts?.length===1&&
     s.contacts[0].id==='C04' && Array.isArray(s.world?.vessels) && s.world.vessels.length===0
 }
 

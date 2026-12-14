@@ -623,15 +623,18 @@ export function createOcean(canvas){
  const contacts=new Map()
  const origin=new T.Vector3(),target=new T.Vector3()
  let transit=0,focusAngle=0,sunkAt=null,previousTime=-1,effects
- return function render(s,t,eco=false,focusId=null){
+ let previousOffset=-1
+ return function render(s,t,eco=false,focusId=null,sidebar=0){
    const w=canvas.clientWidth,h=canvas.clientHeight
    if(!w||!h)return
    const scale=eco?Math.min(.5,480/w):1
    const width=Math.ceil(w*scale),height=Math.ceil(h*scale)
-   if(canvas.width!==width||canvas.height!==height){
-     renderer.setSize(width,height,false)
-     camera.aspect=w/h
-     camera.updateProjectionMatrix()
+   // Keep the orbit pivot in the open water beside the orders panel.
+   const offset=w>720?Math.round(sidebar/2):0
+   if(canvas.width!==width||canvas.height!==height||offset!==previousOffset){
+     if(canvas.width!==width||canvas.height!==height)renderer.setSize(width,height,false)
+     camera.setViewOffset(w,h,offset,0,w,h)
+     previousOffset=offset
    }
    const dt=Math.max(0,t-(last??t))
    const k=1-Math.exp(-10*dt)
@@ -656,7 +659,7 @@ export function createOcean(canvas){
    origin.copy(target).multiplyScalar(transit*transit*(3-2*transit))
    const angle=focus?(s.heading-focus.heading)*Math.PI/180:0
    focusAngle+=Math.atan2(Math.sin(angle-focusAngle),Math.cos(angle-focusAngle))*blend
-   camera.position.setFromSphericalCoords(rad,Math.PI/2-el,az+focusAngle+.025*Math.sin(t*.24))
+   camera.position.setFromSphericalCoords(rad*Math.max(1,1.62*h/Math.max(1,w-2*offset)),Math.PI/2-el,az+focusAngle+.025*Math.sin(t*.24))
    camera.position.add(origin)
    camera.position.y+=3+.46*Math.cos(t*.36)
    underwater.position.copy(origin)

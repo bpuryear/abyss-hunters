@@ -1,3 +1,5 @@
+import {clock} from './operations.js'
+import {plan} from './sector.js'
 import {condition,validIntegrity} from './integrity.js'
 import {sectors,threat} from './front.js'
 import {warMap} from './warMap.js'
@@ -8,22 +10,23 @@ export function validFront(c){
     c.front.every(v=>int(v,-2,2))&&Number.isFinite(c.hull)&&c.hull>=0&&c.hull<=100&&int(c.repairs,0,2)&&
     int(c.ammo,0,6)&&[null,'win','loss'].includes(c.result)&&[c.report,c.reason].every(t=>typeof t==='string'&&t.length<=200&&!/[<>&]/.test(t))
 }
-export function command(c,saved){
+export function command(c,saved,recovered){
   const next=threat(c)
-  return `<div class="dispatch-line">SABLE · ${c.seed} / ${hullState(c).toUpperCase()} · ${c.ammo} TORPEDOES · ${c.repairs} KITS<span>${c.turn}/12</span></div>
+  return `<div class="dispatch-line">SABLE · ${c.seed} / ${hullState(c).toUpperCase()} · ${c.ammo} ${c.ammo===1?'TORPEDO':'TORPEDOES'} · ${c.repairs} ${c.repairs===1?'KIT':'KITS'}<span>${c.turn}/12</span></div>
     ${warMap(c,c.result?-1:next)}
-    <p>${c.report} ${saved?'':'Storage unavailable. Progress is temporary.'}</p>
+    <p>${recovered?'<strong>Previous campaign checkpoint restored.</strong> ':''}${c.report} ${saved?'':'Storage unavailable. Progress is temporary.'}</p>
     ${c.result?`<p><strong>Campaign ${c.result==='win'?'won':'lost'}.</strong> ${c.reason}</p>`:`
-    <p><strong>Enemy push at ${sectors[next]}.</strong> Win there to block it or lose one step there. Pick a sector below. Each victory adds two steps. Hold three sectors at +2 or lead after turn 12.</p>
-    <div class="stationsheet">${sectors.map((name,i)=>`<button data-sector="${i}" class="${i===next?'threat':''}">${name}<small>${c.front[i]>0?'+':''}${c.front[i]} ${i===next?'◆':''}</small></button>`).join('')}</div>`}
-    <div class="ports">${c.result?'':'<button data-act="refit">Refit · spend one turn</button>'}<button data-act="newWar">New campaign</button><button data-act="home">Title screen</button></div>`
+    <p><strong>Enemy push at ${sectors[next]}.</strong> Win there to block it or lose one step there. Finish before enemy relief arrives at the time shown. Victory gains two steps. Hold three sectors at +2 or lead after turn 12.</p>
+    <div class="stationsheet">${sectors.map((name,i)=>{const route=plan(c,i);return `<button data-sector="${i}" class="${i===next?'threat':''}">${name}<span>${route.type}</span><time>${clock(route.deadline)}</time><small>${c.front[i]>0?'+':''}${c.front[i]} ${i===next?'◆':''}</small></button>`}).join('')}</div>`}
+    <div class="ports">${c.result?'':'<button data-act="refit">Repair &amp; resupply · 1 turn</button>'}<button data-act="newWar">New campaign</button><button data-act="home">Title screen</button></div>`
 }
 
 export function hullState(s){
   const m=s.systems||s.battle?.own
   return !s.hull?'Lost':m&&condition(m).flooding?'Flooding':s.hull<50?'Critical':s.hull<100?'Damaged':'Sound'
 }
-export const doctrine=`<p>Keep Sable afloat and secure the gold sector before time runs out. The opposing submarine can founder from progressive flooding. Return inside the circle to claim the sector.</p>
+export const doctrine=`<p>Complete the gold objective before time runs out. Rime requires a continuous minute on station. Cross both gates in Sula or Hest. In Varg or Narvik, hold each relay for 20 consecutive seconds. The other submarine can still be afloat when you win.</p>
+<p>Run to a station to engage steering assistance for that leg at 16 kn or your higher ordered speed. It slows to a stop inside a timed circle. A manual heading cancels assistance. Choose the next leg yourself. Repairs stop the engines until you order speed again.</p>
 <p>The clock runs continuously. Fire torpedo spends a store immediately. The crew reports the outcome later. Damage and flooding continue while you change views or issue orders.</p>
 <p>Drive damage limits speed. Helm damage slows turns. A trim fault locks depth. Repair stops propulsion and assigns a crew for one minute. A leak can keep spreading while they work. Refit between patrols to restore all compartments.</p>
 <p>V switches views. In External, switch between Sable and the opposing boat. Space pauses and T changes time compression.</p>`

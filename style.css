@@ -224,3 +224,13 @@ dialog.paper.war{width:min(94vw,724px);padding:1.2rem 1.65rem}
  #battle #report{font-size:.78rem}
  aside:has(#battle:not([hidden])){max-height:314px}
 }
+.stationsheet span{display:block;font:500 .82rem var(--mono);margin:.3rem 0;text-transform:uppercase;letter-spacing:.055em;color:#f5d796}
+#liveLeg p{font-size:.86rem;line-height:1.3;margin:.6rem 0}
+#liveLeg button{width:100%;color:#fff}
+#phase{letter-spacing:0}
+.slip:has(#battle:not([hidden])) .dist{margin:.3rem 0}
+.slip:has(#battle:not([hidden])) h2{margin:.4rem 0}
+@media(max-width:600px){.stationsheet span{font-size:.59rem;letter-spacing:0}}
+
+.stationsheet time{font:.85rem var(--mono)}
+.slip button.nextLeg,#liveLeg button.nextLeg{background:#74402a;color:#ffe3a1}

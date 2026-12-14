@@ -93,6 +93,14 @@ function offerRescue(s) {
 
 export function order(s,key,value) {
   if (s.result) return
+  if(s.battle?.plan && key==='guide'){
+    s.battle.guided=!s.battle.guided
+    if(s.battle.guided){
+      if(!s.repairing)s.targetSpeed=Math.max(s.targetSpeed,16)
+      guide(s)
+    }
+    return
+  }
   if (s.battle && key==='fire')return fire(s,report)
   if (key==='divert') {
     const r=s.rescue
@@ -118,6 +126,7 @@ export function order(s,key,value) {
     return
   }
   if (!Number.isFinite(value)) return
+  if (key==='heading'&&s.battle?.plan)s.battle.guided=false
   if (key==='heading') s.targetHeading=((value%360)+360)%360
   if (key==='depth') s.targetDepth=clamp(value,0,220)
   if (key==='speed' && !s.repairing) s.targetSpeed=clamp(value,0,28)
@@ -181,7 +190,17 @@ function observe(s) {
   s.contacts=contacts
 }
 
+// Helm assistance tracks one public objective. The player retains engine control.
+function guide(s){
+  if(range(s,s.goal)>s.goal.radius){
+    s.targetHeading=course(s,s.goal)
+  }else{
+    if(s.goal.hold>1)s.targetSpeed=0
+    s.battle.guided=false
+  }
+}
 function helm(s) {
+  if(s.battle?.guided)guide(s)
   const delta=(s.targetHeading-s.heading+540)%360-180
   const faults=s.battle?condition(s.battle.own):null
   const turn=faults?.slowTurn ? .45 : 2
@@ -287,18 +306,19 @@ export function step(s) {
 export function forecast(s){
   const boat={x:s.x,y:s.y,heading:s.heading,depth:s.depth,speed:s.speed,
     targetHeading:s.targetHeading,targetDepth:s.targetDepth,targetSpeed:s.targetSpeed,
-    hull:s.hull,repairing:s.repairing,battle:s.battle?{own:{...s.battle.own}}:null,log:[]}
+    hull:s.hull,repairing:s.repairing,goal:s.goal,battle:s.battle?{own:{...s.battle.own},guided:s.battle.guided}:null,log:[]}
   const points=[]
-  let warning
+  let warning,arrival
   for(let t=1;t<=360;t++){
     const working=!!boat.repairing
     helm(boat)
     if(working&&boat.battle)tickIntegrity(boat.battle.own,true)
+    if(boat.battle&&!arrival&&range(boat,s.goal)<=s.goal.radius)arrival=t
     if(!warning){
       const bank=s.hazards.find(h=>boat.depth>h.limit && range(boat,h)<h.radius)
       if(bank)warning={x:boat.x,y:boat.y,t,name:bank.name,limit:bank.limit}
     }
     if(t%5===0)points.push({x:boat.x,y:boat.y,t})
   }
-  return {points,warning}
+  return {points,warning,arrival}
 }

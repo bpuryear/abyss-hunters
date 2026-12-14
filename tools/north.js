@@ -8,7 +8,7 @@ try{
   const errors=[]
   p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)})
   p.setDefaultTimeout(45000)
-  const shot=name=>p.screenshot({path:'results/rt-'+name+'.png'})
+  const shot=name=>p.screenshot({path:'results/route-'+name+'.png'})
   const click=a=>p.locator('[data-act='+a+']:visible').first().click()
   const rate=n=>p.click('[data-rate="'+n+'"]')
   const front=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('abyss.line.1')))
@@ -51,17 +51,36 @@ try{
         break
       }
     }
-    await rate(32)
-    for(let i=0;i<100;i++){
-      if(await p.isVisible('#panel[open]'))break
-      if(await p.isVisible('#battle.leaking')&&!await p.isVisible('#phase:text("sinking")')&&await p.isEnabled('[data-act=repair]')){
-        if(turn===1)await shot('damage')
-        await click('repair')
+    if(process.env.FAST)await p.locator('#speed').press('End')
+    await click('course')
+    if(turn===1)await shot('steering')
+    await rate(16)
+    const start=Date.now()
+    let second=false
+    while(!await p.isVisible('#panel[open]')){
+      if(Date.now()-start>75000)throw Error('No result')
+      const snap=await p.evaluate(()=>{
+        const action=a=>document.querySelector('[data-act='+a+']')
+        if(document.querySelector('#panel[open]'))return {}
+        return {leg:action('course').dataset.leg,run:action('course').textContent.startsWith('Run to'),
+          repair:!action('repair').disabled&&document.querySelector('#battle.leaking')!==null,
+          fire:!action('fire').disabled,clock:document.querySelector('#clock').textContent}
+      })
+      if(!snap.clock)break
+      const action=snap.run?'course':snap.repair?'repair':snap.fire?'fire':null
+      if(action){
+        try{
+          await p.locator('[data-act='+action+']').click({timeout:1100})
+          if(process.env.FAST&&action==='course')await p.locator('#speed').press('End',{timeout:1100})
+        }
+        catch(e){if(!await p.isVisible('#panel[open]'))console.log('State changed while issuing '+action)}
       }
-      if(await p.isEnabled('[data-act=fire]'))await click('fire')
+      if(snap.leg==='1'&&!second){
+        second=true
+        await shot('second'+turn)
+      }
       assert.doesNotMatch(await p.innerText('#hint'),/PAUSED/)
-      if(await p.isVisible('#phase:text("sinking")'))break
-      await p.waitForTimeout(80)
+      await p.waitForTimeout(100)
     }
     await wait('#panel[open]')
     console.log(turn,(await p.innerText('#panel')).replaceAll('\n',' '))
@@ -79,5 +98,10 @@ try{
     await click('campaign')
     assert.match(await p.innerText('#panel'),/Campaign (won|lost)/)
     assert.deepEqual(errors,[])
+    await p.evaluate(()=>localStorage.setItem('abyss.line.1','{bad'))
+    await p.reload()
+    await click('campaign')
+    assert.match(await p.innerText('#panel'),/Previous campaign checkpoint restored/)
+    await shot('recovered')
   }
 }finally{await browser.close()}

@@ -23,7 +23,9 @@ export function plan(c,index){
     y+=distance*Math.cos(radians)
     return {name,x,y,radius:400,hold}
   })
-  return {type,title,stops,leg:0,seconds:0}
+  // The relief schedule is disclosed before selecting a deployment.
+  const deadline=({hold:225,crossing:290,relay:350})[type]+30*Math.floor(draw()*5)
+  return {type,title,stops,deadline,leg:0,seconds:0}
 }
 
 export function progress(s){

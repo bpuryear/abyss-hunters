@@ -2,7 +2,7 @@ import {newFront,threat,advance} from '../front.js'
 import {sortie,order,step} from '../sim.js'
 import {condition} from '../integrity.js'
 const N=Number(process.argv[2]??128)
-for(const p of ['idle','immediate','repair','conserve']){
+for(const p of ['idle','immediate','repair','conserve','helm','route','crew']){
   let wins=0,cease=0,bouts=0,bw=0,refits=0,structuralLoss=0,duration=0,lostShip=0,sunk=0,fullSector=0
   for(let seed=1;seed<=N;seed++){
     let c=newFront(seed)
@@ -18,8 +18,12 @@ for(const p of ['idle','immediate','repair','conserve']){
       const s=sortie(c,i),b=s.battle
       if(c.front[i]===2)fullSector++
       while(!s.result){
-        if(p!=='idle'&&(!condition(b.foe).flooding||p!=='conserve'||s.time%95===0))order(s,'fire')
-        if((p==='repair'||p==='conserve')&&condition(b.own).flooding)order(s,'repair')
+        if(['helm','route','crew'].includes(p)&&!s.repairing&&!b.plan.seconds){
+          if(!b.guided)order(s,'guide')
+          if(!s.targetSpeed)order(s,'speed',16)
+        }
+        if(p!=='helm'&&p!=='idle'&&(!condition(b.foe).flooding||p!=='conserve'||s.time%95===0))order(s,'fire')
+        if((p==='repair'||p==='conserve'||p==='crew')&&condition(b.own).flooding)order(s,'repair')
         step(s)
       }
       bouts++;bw+=+(s.result==='win');duration+=s.time;structuralLoss+=c.hull-s.hull

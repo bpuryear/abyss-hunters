@@ -1,3 +1,4 @@
+import {plan,progress} from './sector.js'
 // Continuous fictional encounter. Events use the simulation clock only.
 import {sectors} from './front.js'
 import {integrity,condition,breach,tickIntegrity} from './integrity.js'
@@ -8,14 +9,20 @@ export function deploy(s,c,index){
   const rival=boats[index]
   const own=c.systems?{...c.systems,work:0}:integrity()
   Object.assign(s,{phase:'contact',deadline:600,hull:c.hull,repairs:c.repairs,
-    heading:angle*180/Math.PI,targetHeading:angle*180/Math.PI,
+    heading:36,targetHeading:36,
     speed:9,targetSpeed:9,goal:{x,y,radius:1450,name:sectors[index]},
     objective:'Contest the sector.',log:[rival+' challenges Sable for '+sectors[index]+'.'],
     battle:{c,index,rival,ammo:c.ammo,own,foe:integrity(),pending:0,recovery:0,crewSent:false,enemyAt:34+s.rng%16,
       departure:-100,lastOwn:-100,lastFoe:-100,sunk:false,ended:0,report:rival+' in sight. Both boats under way.',cue:''}})
+  s.battle.plan=plan(c,index)
+  s.deadline=s.battle.plan.deadline
+  s.battle.guided=false
+  s.battle.version=1
+  s.goal={...s.battle.plan.stops[0]}
+  s.log.unshift(s.battle.plan.title+' · '+s.goal.name+'.')
   s.hazards[0]={x:x-1630,y:y+1150,radius:650,limit:24,name:'West Reef'}
   s.hazards[1]={x:x+1500,y:y-1100,radius:640,limit:30,name:'East Bank'}
-  s.hazards[2]={x:4500,y:4300,radius:960,limit:50,name:'High Rock'}
+  s.hazards[2]={x:950,y:2300,radius:480,limit:32,name:'High Rock'}
   s.world.vessels=[]
   s.contacts=[{id:'C04',name:'Submarine · '+rival,kind:'sub',x:x+550,y,heading:0,depth:38,speed:9,confidence:1}]
 }
@@ -82,8 +89,19 @@ export function contest(s,report,finish,random,working){
   }else{
     v.speed=0
     v.depth=Math.min(220,v.depth+1)
-    if(s.time-b.ended>=18&&inside(s))
+    if(!b.plan&&s.time-b.ended>=18&&inside(s))
       return finish(s,'win',b.rival+' lost. Sable holds '+s.goal.name+'.')
   }
-  if(s.time>=s.deadline)return finish(s,'loss','The sector fell before Sable could secure it.')
+  if(b.plan){
+    const event=progress(s)
+    if(event==='next'){
+      b.guided=false
+      message(s,report,'Station clear. Next objective · '+s.goal.name+'.','clear')
+    }
+    if(event==='win'){
+      const done={hold:'Station held.',crossing:'Both gates crossed.',relay:'Both relays secured.'}
+      return finish(s,'win',done[b.plan.type]+' Sable holds '+sectors[b.index]+'.')
+    }
+  }
+  if(s.time>=s.deadline)return finish(s,'loss',b.plan?'Enemy relief arrived before Sable could secure '+sectors[b.index]+'.':'The sector fell before Sable could secure it.')
 }
