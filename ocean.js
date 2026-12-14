@@ -67,7 +67,15 @@ float n(vec2 v){
  vec2 a=floor(v), f=fract(v); f=f*f*(3.-2.*f);
  return texture2D(noiseField,(a+f+.5)/512.).r;
 }
-float fb(vec2 v){return .54*n(v)+.27*n(v*2.1)+.13*n(v*4.4)+.06*n(v*9.1);}
+float fb(vec2 v){
+ // Rotate successive octaves to avoid coherent horizontal bands.
+ mat2 turn=mat2(.8,.6,-.6,.8);
+ float a=.54*n(v);
+ v=turn*v*2.1;
+ a+=.27*n(v);
+ v=turn*v*2.09;
+ return a+.13*n(v)+.06*n(turn*v*2.07);
+}
 vec3 deep(vec3 d){
  float glow=pow(max(0.,dot(d,normalize(vec3(-.70,.55,.54)))),5.);
  float rays=fb(vec2((d.x-.36*d.y)*15.+t*.18,d.z*2.+d.y));
@@ -109,7 +117,8 @@ void main(){
  vec2 uv=pos.xz;
  vec3 h=sea(uv);
  float detail=fb(uv*1.8+t*.48);
- vec2 slope=h.yz+vec2(detail-.5,fb(uv*2.5-t*.47)-.5)*.68;
+ float farWater=smoothstep(65.,270.,distance(pos,cameraPosition));
+ vec2 slope=h.yz+vec2(detail-.5,fb(uv*2.5-t*.47)-.5)*(.68-.5*farWater);
  vec3 N=normalize(vec3(-slope.x,1.,-slope.y));
  vec3 r=reflect(d,N);
  float f=pow(1.-abs(dot(N,d)),4.);
@@ -124,7 +133,9 @@ void main(){
    c=mix(c,vec3(.86,.92,.92),smoothstep(.74,1.3,detail+foam*.8+max(0.,h.x-.45)*.32));
    float sun=max(0.,dot(d.xz,normalize(vec3(-.55,.16,-.9)).xz));
    vec3 horizon=vec3(.98,.78,.65)*(1.-.47*storm)+vec3(1.,.58,.25)*.5*pow(sun,24.)*(1.-storm);
-   c=mix(c,horizon,smoothstep(95.,530.,length(uv)));
+   // A distant pixel spans many facets. Fade to their average before haze.
+   c=mix(c,vec3(.16,.22,.26)+.14*horizon,farWater*.72);
+   c=mix(c,horizon,smoothstep(145.,580.,distance(cameraPosition,pos)));
  }
  gl_FragColor=vec4(c,1.);
 }`
@@ -138,7 +149,9 @@ export function createOcean(canvas){
  let rng=120
  for(let i=0;i<pixels.length;i++) pixels[i]=(rng=rng*16807%2147483647)&255
  const noise=new T.DataTexture(pixels,512,512,T.RedFormat)
- noise.magFilter=noise.minFilter=T.LinearFilter
+ noise.generateMipmaps=true
+ noise.magFilter=T.LinearFilter
+ noise.minFilter=T.LinearMipmapLinearFilter
  noise.wrapS=noise.wrapT=T.RepeatWrapping
  noise.needsUpdate=true
  uniforms.noiseField={value:noise}
@@ -170,6 +183,34 @@ export function createOcean(canvas){
  waterMesh.renderOrder=1
  const boat=vessel(), sun=new T.DirectionalLight(), ambient=new T.HemisphereLight(0xbcfaff,0x123248,2)
  sun.position.set(-8,10,-5)
+ const rim=new T.DirectionalLight(0x9ee8ff)
+ rim.position.set(5,3,7)
+ scene.add(rim)
+ // Animate filtered illumination only on the ship, independent of chart state.
+ for(const mesh of boat.children){
+   mesh.material.onBeforeCompile=shader=>{
+     shader.uniforms.abyssClock=uniforms.t
+     shader.uniforms.surfaceLevel=uniforms.water
+     shader.uniforms.rippleField=uniforms.noiseField
+     shader.vertexShader='varying vec3 localHull;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+       '#include <begin_vertex>\n localHull=position;')
+     shader.fragmentShader=`
+       varying vec3 localHull;
+       uniform float abyssClock,surfaceLevel;
+       uniform sampler2D rippleField;
+     `+shader.fragmentShader.replace('#include <color_fragment>',`
+       #include <color_fragment>
+       float column=surfaceLevel-localHull.y;
+       vec2 uvHull=(localHull.xz+vec2(.51,-.27)*localHull.y)*.00048;
+       float phase=abyssClock*.00032;
+       float band=texture2D(rippleField,uvHull+vec2(phase,-phase)).r;
+       float knot=texture2D(rippleField,uvHull.yx*1.73+vec2(-phase,.15)).r;
+       float network=1.-smoothstep(.01,.12,abs(band+.33*knot-.64));
+       float light=smoothstep(0.,5.,column)*exp(-max(0.,column)*.018);
+       diffuseColor.rgb*=1.+light*(1.25*band+1.65*network);
+     `)
+   }
+ }
  scene.add(boat,sun,ambient)
  scene.fog=new T.FogExp2(0x116276,.004)
  const dust=new Float32Array(10500)
@@ -225,6 +266,7 @@ export function createOcean(canvas){
    snow.rotation.y=.006*t
    sun.color.setHex(submerged?0x8ce8ff:0xffdfb3)
    sun.intensity=(submerged?4:3)*sink
+   rim.intensity=(submerged?1.25:1.05)*sink
    ambient.intensity=2.5*sink
    scene.fog.color.setHex(submerged?0x106a83:0xc1c8cd).multiplyScalar(sink)
    scene.fog.density=submerged?.0045:.00072
