@@ -1,0 +1,266 @@
+[
+  {
+    "name": "breach-1280x720-100",
+    "font": 16,
+    "diagram": {
+      "height": 52,
+      "visible": 20,
+      "pct": 38,
+      "belowFold": 33,
+      "asideScroll": 203
+    },
+    "header": [],
+    "crew": [],
+    "watch": [],
+    "helm": [
+      "hull text overflow 0x2"
+    ],
+    "pageOverflow": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "breach-1366x768-100",
+    "font": 16,
+    "diagram": {
+      "height": 52,
+      "visible": 52,
+      "pct": 100,
+      "belowFold": 0,
+      "asideScroll": 155
+    },
+    "header": [],
+    "crew": [],
+    "watch": [],
+    "helm": [
+      "hull text overflow 0x2"
+    ],
+    "pageOverflow": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "breach-1920x1080-100",
+    "font": 16,
+    "diagram": {
+      "height": 79,
+      "visible": 79,
+      "pct": 100,
+      "belowFold": 0,
+      "asideScroll": 0
+    },
+    "header": [],
+    "crew": [],
+    "watch": [],
+    "helm": [
+      "hull text overflow 0x2"
+    ],
+    "pageOverflow": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "breach-1280x720-120",
+    "font": 19.2,
+    "diagram": {
+      "height": 52,
+      "visible": 0,
+      "pct": 0,
+      "belowFold": 164,
+      "asideScroll": 389
+    },
+    "header": [
+      "combat text overflow 0x4",
+      "nextEvent text overflow 0x4"
+    ],
+    "crew": [],
+    "watch": [],
+    "helm": [
+      "16 kn cruise outside #helm",
+      "hull text overflow 0x2",
+      "overflow 0 x 4"
+    ],
+    "pageOverflow": [
+      0,
+      4
+    ]
+  },
+  {
+    "name": "breach-1366x768-120",
+    "font": 19.2,
+    "diagram": {
+      "height": 52,
+      "visible": 0,
+      "pct": 0,
+      "belowFold": 116,
+      "asideScroll": 341
+    },
+    "header": [
+      "combat text overflow 0x4",
+      "nextEvent text overflow 0x4"
+    ],
+    "crew": [],
+    "watch": [],
+    "helm": [
+      "16 kn cruise outside #helm",
+      "hull text overflow 0x2",
+      "overflow 0 x 4"
+    ],
+    "pageOverflow": [
+      0,
+      4
+    ]
+  },
+  {
+    "name": "breach-1920x1080-120",
+    "font": 19.2,
+    "diagram": {
+      "height": 77,
+      "visible": 77,
+      "pct": 100,
+      "belowFold": 0,
+      "asideScroll": 105
+    },
+    "header": [],
+    "crew": [],
+    "watch": [],
+    "helm": [
+      "16 kn cruise outside #helm",
+      "hull text overflow 0x2",
+      "overflow 0 x 4"
+    ],
+    "pageOverflow": [
+      0,
+      4
+    ]
+  },
+  {
+    "name": "breach-1280x720-90",
+    "font": 14.4,
+    "diagram": {
+      "height": 52,
+      "visible": 52,
+      "pct": 100,
+      "belowFold": 0,
+      "asideScroll": 135
+    },
+    "header": [],
+    "crew": [],
+    "watch": [],
+    "helm": [
+      "hull text overflow 0x2"
+    ],
+    "pageOverflow": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "breach-1366x768-90",
+    "font": 14.4,
+    "diagram": {
+      "height": 52,
+      "visible": 52,
+      "pct": 100,
+      "belowFold": 0,
+      "asideScroll": 87
+    },
+    "header": [],
+    "crew": [],
+    "watch": [],
+    "helm": [
+      "hull text overflow 0x2"
+    ],
+    "pageOverflow": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "breach-1920x1080-90",
+    "font": 14.4,
+    "diagram": {
+      "height": 80,
+      "visible": 80,
+      "pct": 100,
+      "belowFold": 0,
+      "asideScroll": 0
+    },
+    "header": [],
+    "crew": [],
+    "watch": [],
+    "helm": [
+      "hull text overflow 0x2"
+    ],
+    "pageOverflow": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "breach-1280x720-110",
+    "font": 17.6,
+    "diagram": {
+      "height": 52,
+      "visible": 0,
+      "pct": 0,
+      "belowFold": 69,
+      "asideScroll": 278
+    },
+    "header": [],
+    "crew": [],
+    "watch": [],
+    "helm": [
+      "hull text overflow 0x2"
+    ],
+    "pageOverflow": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "breach-1366x768-110",
+    "font": 17.6,
+    "diagram": {
+      "height": 52,
+      "visible": 31,
+      "pct": 60,
+      "belowFold": 21,
+      "asideScroll": 207
+    },
+    "header": [],
+    "crew": [],
+    "watch": [],
+    "helm": [
+      "hull text overflow 0x2"
+    ],
+    "pageOverflow": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "breach-1920x1080-110",
+    "font": 17.6,
+    "diagram": {
+      "height": 78,
+      "visible": 78,
+      "pct": 100,
+      "belowFold": 0,
+      "asideScroll": 20
+    },
+    "header": [],
+    "crew": [],
+    "watch": [],
+    "helm": [
+      "hull text overflow 0x2"
+    ],
+    "pageOverflow": [
+      0,
+      0
+    ]
+  }
+]

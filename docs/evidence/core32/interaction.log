@@ -1,0 +1,8 @@
+PASS 100% {
+  scroll: { before: 0, after: 177 },
+  box: { x: 991, y: 446.609375, width: 277, height: 60 }
+}
+PASS 120% {
+  scroll: { before: 0, after: 246 },
+  box: { x: 930.203125, y: 441.328125, width: 337.796875, height: 60 }
+}

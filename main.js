@@ -160,6 +160,14 @@ function view(useSea){
   external=useSea
   const host=external&&s.battle?$('stage'):$('damageMount')
   if($('battle').parentNode!==host)host.append($('battle'))
+  const dock=$('hullDock')
+  dock.hidden=external||!s.single
+  if(!dock.hidden){
+    act('inspectHullDamage').append($('cutaway'))
+    dock.append($('detailOrder'))
+  }else if(dock.contains($('cutaway'))){
+    $('faults').after($('cutaway'),$('detailOrder'))
+  }
   $('game').classList.toggle('exterior',external)
   $('map').hidden=external&&!inset
   $('zoom').hidden=external
@@ -211,6 +219,7 @@ function start(state,restored=null){
   $('mission').textContent=s.single?'Norwegian Sea':missionName(s)
   document.title='Project Abyss — '+missionName(s)
   document.querySelector('aside').scrollTo(0,0)
+  $('orderRoll').scrollTop=0
   $('trackBody').hidden=false
   $('home').hidden=true;$('game').hidden=false;panel.close()
   map.adjust('reset',s);view(false);sound.cue('start');refresh()
@@ -350,6 +359,10 @@ function refresh(){
       line.classList.toggle('closing',final&&rival.seconds>0)
     }
     $('wet').textContent=list[3].status
+    if(s.single){
+      $('hullState').textContent=list[3].status
+      $('hullDock').classList.toggle('leaking',condition(b.own).flooding)
+    }
     $('battle').classList.toggle('leaking',condition(b.own).flooding)
     $('faults').textContent=condition(b.own).summary
     const nextRepair=repairPlan(b.own,b.priority)
@@ -863,6 +876,7 @@ const actions={
     refreshSheet(sheet,s,!paused)
     refresh()
   },
+  inspectHullDamage:()=>actions.damage(),
   supportDeck:()=>actions.damage('support'),
   damage:(deck='main')=>{
     if(!s.single)return

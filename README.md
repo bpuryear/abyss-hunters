@@ -169,3 +169,9 @@ After building the offline file, run `node tools/checkpoint30.mjs` and `node too
 ### 0.31 · Live crew status
 
 After building the offline file, run `node tools/crew31.mjs` for the desktop controls, timers, shortcut and header layout checks. Run `node tools/support.js` for water levels, deck selection and a fresh crew after restart.
+
+### 0.32 · Chart hull
+
+Click **Sable · Hull** below the Single battle orders to open Main deck. Scroll the orders and watch log above it. If several areas need work, the repair priority stays with the diagram. **O** folds the entire sidebar.
+
+After building the offline file run `node tools/layout32.mjs`, `node tools/inspect32.mjs` and `node tools/debrief.js`. For the previous layout use `BASELINE=1 BUILD=../Abyss-0.31.0.html OUT=/tmp/before32 node tools/layout32.mjs`.

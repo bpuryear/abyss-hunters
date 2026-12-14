@@ -123,3 +123,7 @@ The saved input sequence preserves command order within each second. On save, re
 ## Separate crews on watch
 
 Keep Damage [D] in its station while another crew is busy. After the first breach show the main crew's current job under Damage and place Support alongside. Split the current job countdown from the shared work allowance. When a section floods to half capacity, label its job Held and freeze both values until work resumes. Display Done for six simulation seconds or until another job starts. These messages follow the encounter clock even when time is paused or accelerated. The player can inspect either deck during the incident.
+
+## Chart hull register
+
+The chart keeps the boat's condition separate from the orders scroll position. The diagram opens Main deck directly. A single diagram and repair priority selector move with the player between chart and exterior, preserving the selection. The exterior retains its own scrollable orders overlay and folding orders hides the register.

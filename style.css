@@ -626,6 +626,7 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
 
 /* Single battle exterior orders. */
 #game.single.exterior:not(.combat):not(.photo) #stage #battle {
+  width:min(40vw,max(276px,17.5rem));
   background:linear-gradient(155deg,#192a2bee,#101b1efa);
   border:1px solid #68817e;
   color:#e3ece6;
@@ -665,4 +666,58 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
     & #cutaway svg{max-height:47px}
     & #unitList button{padding-block:2px}
   }
+}
+
+/* Keep the hull in the chart while the orders and watch log scroll. */
+#orderRoll{display:contents}
+#game.single:not(.folded):not(.exterior) aside{
+  display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;
+  & #orderRoll{display:block;overflow:auto;scrollbar-width:thin;scrollbar-color:#75847b #212c29}
+  & #battle .stamp{display:none}
+  & #battle #faults{margin:2px 0}
+  & #battle #report{margin:3px 0}
+  & #battle{margin-top:5px}
+}
+#hullDock{
+  background:var(--stock);color:#243634;border-top:3px solid #263832;
+  padding:0 12px 5px;box-shadow:0 -2px 7px #0c14124d;position:relative;
+  & button{display:block;width:100%;background:none;color:inherit;border:0;padding:0;box-shadow:none}
+  & button:hover{background:#fff2;filter:none}
+  & button:focus-visible{outline:2px solid #246366;outline-offset:0}
+  & .stamp{padding:5px 0 3px;margin-bottom:3px}
+  &.leaking #hullState{color:#923722}
+  & #cutaway svg{max-height:74px}
+  & #detailOrder{margin:4px 0 0;border-top:1px solid #203b324f;padding-top:4px}
+}
+@media(max-height:800px){
+  #game.single aside #hullDock #cutaway svg{max-height:60px}
+  #game.single aside #orderRoll{
+    & .slip #mission{margin:4px 0}
+    & .slip>.stamp{padding-bottom:3px}
+    & .slip .dist{margin:3px 0}
+    & .slip{padding:7px 10px}
+    & [data-act=course]{padding-block:6px}
+  }
+}
+@media(min-width:1152px){
+  #game.single:not(.folded):not(.exterior){grid-template-columns:minmax(0,1fr) clamp(19rem,23vw,390px)}
+  #game.single #top button{white-space:nowrap}
+  #game.single #top:has([data-act=supportDeck]:not([hidden])){
+    gap:7px;
+    & .timer{margin-left:auto}
+    & .timer button{padding-inline:6px}
+  }
+}
+@media(min-width:1211px) and (max-width:1450px){
+  #game.single #top:has([data-act=supportDeck]:not([hidden])){
+    & .stations button:not([data-act=damage],[data-act=supportDeck]){padding-inline:6px}
+    & .rates button{min-width:30px;padding-inline:4px}
+    & #clock{padding-inline:6px;margin-right:1px}
+  }
+}
+@media(max-height:800px){
+  #game.single #orderRoll .slip>.stamp{float:right;border:0;font-size:0;letter-spacing:0}
+  #game.single #orderRoll .slip #mission{margin-top:0}
+  #game.single #orderRoll .slip #objective{clear:both}
+  #game.single #orderRoll #battle #unitList button{grid-template-columns:1fr 1.53fr 1fr}
 }

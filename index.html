@@ -56,6 +56,7 @@
 </div>
 </div>
 <aside>
+<div id="orderRoll">
 <article class="orders">
 <div class="slip">
 <div class="stamp">Patrol orders <span id="phase"></span></div>
@@ -99,6 +100,10 @@
 <div id="trackBody"><div class="columns"><span>ID</span><span>Contact</span><span>km</span><span>Conf.</span></div>
 <div id="tracks"></div><div id="detail" hidden></div></div></article>
 <article class="log"><button class="plate" data-act="log">Watch log <span>＋</span></button><div id="history"></div></article>
+</div>
+<section id="hullDock" hidden>
+<button data-act="inspectHullDamage" title="Inspect damage (D)"><span class="stamp">Sable · Hull <span id="hullState"></span></span></button>
+</section>
 </aside>
 <div id="watchLine">
 <div id="crewCall" hidden><strong id="crewTask"></strong><span id="crewCost"></span><span id="crewETA" title="Projected circle entry on the encounter clock. Excludes future incidents and closures."></span><button data-act="patch">Patch once · 1 kit [J]</button><button data-act="declinePatch">Save for later</button></div>

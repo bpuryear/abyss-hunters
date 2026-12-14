@@ -308,3 +308,12 @@ At 01:17 in 0.30 the main crew decision and support timer lacked a clear distinc
 - Built the standalone game and passed 186 Node tests. Held jobs kept both timers fixed. Completed jobs showed Done for six ticks. An early build said complete instead of the expected Done. The final copy labels Support throughout the task.
 - In Chromium the new desktop flow opened Support directly at 01:15, assigned Quarters, reopened via Shift+D, switched twice with D and advanced to completion at 01:30. No header collision, overflow or page error at 1280×720 or 1366×768. The allowance went from 60 to 45 seconds.
 - Independent live play with orders open and folded showed both crews in chart and exterior views. A blinded reviewer preferred the new view at matched 01:17 for job clarity and persistent damage access, while favoring the old layout for lower density. One internal comparison provides no evidence of a competitive win against another game. [Header comparison](evidence/core31/headers.png) monitors the same live second in both builds.
+
+## 0.32 · Keeping the damaged hull in view
+
+At 01:15 the chart in 0.31 showed only 38% of the diagram at 1280×720 default scale. At 120% it disappeared completely. Reordering the existing scroll contents could still push the diagram out of view. Reserved a separate footer for the same diagram and priority selector. [Comparison at 120%](evidence/core32/comparison.jpg) shows 0.31 above 0.32.
+
+- Chromium geometry at 1280×720, 1366×768 and 1920×1080, each at 90%, 100%, 110% and 120%. The full diagram fit in 7/12 baseline cases and 12/12 after. No measured crew, watch, helm or header overflow in the final sweep. Before the second pass the scaled cruise control extended four pixels below the viewport and two header buttons wrapped.
+- A separate tester found the 120% exterior chart transfer still clipped the hull. Widened the exterior panel with interface size. Added a bounds check and reran both scales at 1280×720. Clicking the diagram opened Main deck. Scrolling orders by 177 and 246 pixels respectively, folding and changing views kept its chart position.
+- The 03:31 priority check, 04:03 loss, debrief navigation and replay passed on the chart fix before the final exterior width change. 186 Node tests passed. No Mac hardware test.
+- A blinded internal reviewer preferred the revised sidebar for clarity at 120%. Costs include less horizontal chart space, additional scrolling to read reports and inconsistent leak wording. No external competitive comparison this round.
