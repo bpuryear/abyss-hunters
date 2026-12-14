@@ -59,3 +59,6 @@ Five days for three assignments. The captain sets their order. Secondary damage,
 
 ## Historical theatres
 Select a year in the desktop atlas. Each of three sea areas leads to a corresponding assignment. The four vessel callsigns and island name stay constant across settings. Each region changes the models, weather and shore scenery. Earlier settings use a scripted port blackout. Damaged surface ships slow down and later lose propulsion on an abstract incident clock. These events use invented game values. Only Sable has the full compartment and crew board. The archive provides a separate 3D inspection view, with reversible cosmetic damage that has no effect on a saved patrol.
+
+## Passage traffic
+Historical assignments show the booked crossing and period vessel before deployment. The main circle closes for the crossing. Its continuous hold resets, including a hold in progress when traffic arrives. The selected destination is gold. The other is mint and dashed. Steering to the alternate is optional and reversible while propulsion is available. The daybook records which route was selected at the end. Transit vessels remain outside combat. Their shipping schedule is independent of player actions.

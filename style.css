@@ -345,3 +345,21 @@ dialog.paper.folioPage{width:min(94vw,1270px);padding:1rem 1.55rem}
 #plateView svg{display:block;width:100%;max-height:150px}
 #plateView.drydock{height:clamp(220px,29vh,340px);position:relative;background:#142020}
 .folioPage:has(.drydock) .fleetRows button{padding:.32rem}
+.crossing{color:#604225}
+#traffic{font:500 .745rem/1.45 var(--mono);margin:.35rem 0}
+#traffic.occupied div{color:#872c17}
+#battle #traffic button{width:100%;padding:.34rem .2rem;border:1px solid #54645e;background:transparent;box-shadow:none;color:#233d36;font:600 .8rem var(--display)}
+#battle #traffic button:hover{background:#2e4842;color:#fff}
+#battle:has(#traffic:not([hidden])) #unitList button{padding:.32rem .2rem;grid-template-columns:.95fr 1.5fr .86fr}
+#battle:has(#traffic:not([hidden])) #report{min-height:1.35em;margin:.4rem 0;font-size:.8rem}
+#battle [data-unit^=P] span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+@media(max-height:800px){
+ #battle:has(#traffic:not([hidden])) #unitList button{padding:.17rem .2rem}
+ #battle:has(#traffic:not([hidden])) #unitList{margin-top:.2rem}
+ .slip:has(#traffic:not([hidden])){padding:.6rem}
+}
+#battle:has(#traffic:not([hidden])){display:flex;flex-direction:column}
+#battle:has(#traffic:not([hidden]))>*{flex-shrink:0}
+#battle:has(#traffic:not([hidden])) :is(#report,.stamp,#cutaway,#faults,#detailOrder,#repairEffect){order:1}
+#battle:has(#traffic:not([hidden])) #report:empty{display:none}
+#battle:has(#traffic:not([hidden])) [data-act=fire]{margin:.25rem 0}

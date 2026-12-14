@@ -2,7 +2,9 @@
 
 In a desktop browser open **Historical theatres**, select a year, then choose **Open orders**. The three numbered areas correspond to three assignments. Each setting has its own saved five-day operation. Spend a day to deploy or refit. Return through the gold passage and stay there for 12 seconds after completing the objective. Optional encounters and damage affect later patrols. See [fleet register](docs/evidence/v13/era-register0.png) and [exterior](docs/evidence/v13/era-C05.png).
 
-Select any vessel in the register and choose **Inspect 3D model** to orbit, zoom and compare three cosmetic damage stages. The register includes 36 vessel entries. Four vessels and one facility participate in each period campaign. The others appear in the archive. The historical casts share fictional callsigns, orders, and a common real-time ruleset. Historical dimensions are approximate. See [coast sources](docs/COASTS.md), [WWII](docs/WWII.md) and [other eras](docs/LATE.md).
+Select any vessel in the register and choose **Inspect 3D model** to orbit, zoom and compare three cosmetic damage stages. The register includes 36 vessel entries. Four recurring vessels and one facility share the area with a passing ship. Five transit entries per theatre rotate through the schedule. The historical casts share fictional callsigns, orders, and a common real-time ruleset. Historical dimensions are approximate. See [coast sources](docs/COASTS.md), [WWII](docs/WWII.md) and [other eras](docs/LATE.md).
+
+Read the crossing time on the orders sheet. In historical patrols, the ship marked **Transit** has right of way. It is available for observation in External. A red cross marks a closed passage. Wait for it to clear or use **Steer to** to change to the dashed return circle. Switching routes engages helm assistance and resets your 12-second hold. [View the chart](docs/evidence/v14/era-chart.png) or [see passing traffic](docs/evidence/v14/era-transit.png).
 
 Breakwater on the title screen opens a separate fictional operation. During a patrol click a unit on the chart or in the orders sheet, and choose External for a close view. Changing focus leaves an existing order committed. The ship diagram always describes Sable. The separate North Line mode offers a longer campaign.
 
@@ -89,4 +91,4 @@ Run `node tools/reserve.js` after building the offline game to replay both refit
 
 ## Desktop release checks
 
-Run `npm test`, `npm run build` and `npm run offline`. Then run `node tools/standalone.js`, `node tools/breakwater.js`, `SEA=1 node tools/breakwater.js` and `node tools/periods.js`. The last check visits all four theatre sheets, verifies reload, opens an archive model and inspects a Pacific patrol. Browser scripts expect Chromium at /usr/bin/chromium unless CHROME is set.
+Run `npm test`, `npm run build` and `npm run offline`. Then run `node tools/standalone.js`, `node tools/breakwater.js`, `SEA=1 node tools/breakwater.js` and `node tools/periods.js`. The last check visits all four theatre sheets, verifies reload, opens a transit model and inspects a Pacific patrol. Browser scripts expect Chromium at /usr/bin/chromium unless CHROME is set.

@@ -256,6 +256,7 @@ function refresh(){
     if(!$('relay').hidden)relayDepth()
     $('liveLeg').hidden=!b.plan||!external
     if(b.plan)routeOrders(b,projection)
+    $('traffic').hidden=!b.traffic
     $('unitList').hidden=!b.assigned
     if(b.assigned)renderUnits(s,focusId,$,act)
   }
@@ -310,7 +311,7 @@ function routeOrders(b,projection){
   }
   $('objective').textContent=detail
   $('liveLeg').querySelector('p').textContent=detail
-  $('eta').textContent=onStation?(offDepth?'Outside depth range':'On station'):!s.targetSpeed?'Stopped':projection.arrival?'ETA '+clock(projection.arrival):b.assigned?'Course misses passage':s.deadline-s.time<=360?'No entry by relief':'No entry in 6 min'
+  $('eta').textContent=onStation?(offDepth?'Outside depth range':'On station'):!s.targetSpeed?'Stopped':projection.arrival?'ETA '+clock(projection.arrival):b.assigned?(s.deadline-s.time>360?'No entry in 6 min':b.guided?'Too late at current speed':'No entry before deadline'):s.deadline-s.time<=360?'No entry by relief':'No entry in 6 min'
   $('progress').hidden=g.level!==undefined
   const text=s.repairing?'Repairing · '+s.repairing+' s':
     onStation?stopped?(offDepth?'Holding position':'On station'):'Order stop':
@@ -595,6 +596,7 @@ const actions={
   fire:()=>{if(order(s,'fire'))sound.cue('departure');refresh()},
   repair:()=>{order(s,'repair');refresh()},
   level:()=>{if(s.goal.level!==undefined&&!s.battle.own.trim)order(s,'depth',s.goal.level);refresh()},
+  switchLane:()=>{order(s,'divert');refresh()},
   guide:guideOrder,
   course:()=>{
     if(s.battle?.plan)return guideOrder()

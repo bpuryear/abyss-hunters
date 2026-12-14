@@ -17,7 +17,7 @@ export function registerSheet(index,slot,c){
  <button data-act="enterPeriod">Open orders · Day ${c.turn} of 5${c.result?' · Ended':''}</button>
  </section>
  <section><div class="registerHead"><h3>Fleet register &nbsp; / &nbsp; ${region.year}</h3><button data-act="home">Title screen</button></div>
- <div class="fleetRows">${units.map((v,i)=>`<button data-slot="${i}" aria-pressed="${i===slot}"><span>${v.name}</span><small>${i<5?['Petrel','Kelda','Tern','Sable','Skeld'][i]:'Archive'}</small></button>`).join('')}</div>
+ <div class="fleetRows">${units.map((v,i)=>`<button data-slot="${i}" aria-pressed="${i===slot}"><span>${v.name}</span><small>${i<5?['Petrel','Kelda','Tern','Sable','Skeld'][i]:'Transit'}</small></button>`).join('')}</div>
  <div class="plateTitle"><strong>${u.name} · ${u.nation}</strong><span>${u.kind==='site'?'Shore facility':'≈ '+u.length+' × '+u.beam+' m'}</span></div>
  <div id="plateView">${profile(u,region.year)}</div>
  <p>${u.caption} ${u.kind==='site'?'Fictional installation.':'Dimensions and appearance are approximate.'}</p>

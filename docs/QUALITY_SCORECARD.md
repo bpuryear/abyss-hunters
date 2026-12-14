@@ -38,3 +38,6 @@ The judge found blocky reflections and banding in round one, with very dark hull
 ## 0.3 UI evaluation
 
 The original interface failed the user's art direction review. Independent agents identified generic action styling, excessive uppercase text and control crowding. Revised stills and control tests are recorded in PLAYTESTS.md. The functional compass and scale tests support operability, but the reviewers were aware of the revision and no uncoached human session has been completed. Retain UI at 1 for now. No new competitive verdict.
+
+### 0.14 review
+Campaign variation stays at prototype quality. Seventeen paired patrols favored only the alternate exit, but a single mission order still dominates the campaign. Automated desktop evidence and agent criticism cannot establish human replay preference. See PLAYTESTS.md for losses and sample definitions. Hardware and commercial comparisons remain open.

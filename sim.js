@@ -1,3 +1,4 @@
+import {switchRoute} from './traffic.js'
 import {regions} from './regions.js'
 import {openBay,condition,tickIntegrity} from './integrity.js'
 import {deploy,contest,fire} from './battle.js'
@@ -94,6 +95,14 @@ function offerRescue(s) {
 
 export function order(s,key,value) {
   if (s.result) return
+  if(s.battle?.traffic&&key==='divert'){
+    if(s.repairing)return false
+    switchRoute(s)
+    order(s,'guide')
+    s.battle.report='Return route changed to '+s.goal.name+'.'
+    report(s,s.battle.report)
+    return true
+  }
   if(s.battle?.plan && key==='guide'){
     s.battle.guided=!s.battle.guided
     if(s.battle.guided){

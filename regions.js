@@ -8,6 +8,6 @@ export const regions=[
  {year:1917,name:'Mediterranean',coast:'Eastern Sicily · Italy',lat:37,lon:15,weather:.24}
 ]
 export const fleets=[...wwii,...later]
-const slots={C04:0,C05:1,C06:2,C07:4,Sable:3}
+const slots={P5:5,P6:6,P7:7,P8:8,P9:9,C04:0,C05:1,C06:2,C07:4,Sable:3}
 export const vesselFor=(c,id)=>fleets[c?.region]?.[slots[id]]
 export const periodOrder=c=>c?.region===undefined||c.region===2?'Cruise strike':'Port blackout'

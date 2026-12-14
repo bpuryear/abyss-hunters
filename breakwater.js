@@ -1,3 +1,4 @@
+import {setTraffic,moveTransit,blocked,switchRoute} from './traffic.js'
 import {periodOrder,regions,vesselFor} from './regions.js'
 // A separate fictional campaign. Every unit in the sector is public.
 // Outcomes use authored story beats, with no physical weapon model.
@@ -20,7 +21,7 @@ export function validFleet(c){
     (c.result==='win')===c.fleet.slice(0,3).every(n=>n===2)
 }
 export const status=v=>v.loss===2?v.kind==='site'?'Offline':'Lost':v.loss?'Damaged':v.kind==='site'?'Online':'Under way'
-export function assemble(s){
+export function assemble(s,legacy=false){
   const b=s.battle,c=b.c,i=b.index
   if(!roster[i]?.task||c.fleet[i]===2||c.result)throw Error('Assignment unavailable')
   const exit=['North passage','West sound','South channel'][i]
@@ -41,13 +42,23 @@ export function assemble(s){
   Object.assign(b,{version:4,plan:{type:'breakwater',leg:0,stops:[{...goal}],seconds:0},rival:target.name,
     selected:target.id,assigned:target.id,committed:null,strike:1,enemyAt:75,report:target.task+'. Then clear '+exit+'.'})
   delete b.race;delete b.times
+  if(!legacy)setTraffic(s)
   s.log=[b.report]
 }
 export function validSortie(s){
   const b=s.battle,c=b.c
-  if(!validFleet(c)||b.race!==undefined||b.times!==undefined||b.sunk||s.phase!=='contact'||b.version!==4||b.index>2||c.fleet[b.index]===2||typeof b.guided!=='boolean')return false
+  if(!validFleet(c)||b.race!==undefined||b.times!==undefined||b.sunk||s.phase!=='contact'||![4,5].includes(b.version)||b.index>2||c.fleet[b.index]===2||typeof b.guided!=='boolean')return false
   const ref={seed:s.seed,battle:{c,index:b.index}}
-  assemble(ref)
+  assemble(ref,b.version===4)
+  if(b.version!==ref.battle.version)return false
+  if(b.traffic?.diverted&&ref.battle.traffic)switchRoute(ref)
+  if(JSON.stringify(b.traffic)!==JSON.stringify(ref.battle.traffic))return false
+  if(b.traffic){
+    const expected=ref.contacts.at(-1)
+    moveTransit(expected,b.traffic,s.time)
+    if(b.committed===expected.id||JSON.stringify(expected)!==JSON.stringify(s.contacts?.at(-1)))return false
+    if(blocked(s)&&b.plan?.seconds)return false
+  }
   const p=b.plan
   if(!p||p.type!=='breakwater'||!Number.isInteger(p.seconds)||p.seconds<0||p.seconds>=12||p.leg!==0||
     JSON.stringify(p.stops)!==JSON.stringify(ref.battle.plan.stops)||JSON.stringify(s.goal)!==JSON.stringify(ref.goal)||
@@ -69,7 +80,7 @@ export function validSortie(s){
 }
 export function available(s,v){
   const b=s.battle
-  if(!v||v.loss===2||b.pending||s.result)return false
+  if(!v||v.role==='Traffic'||v.loss===2||b.pending||s.result)return false
   if(v.kind==='site')return b.index===2&&!!b.strike
   return b.ammo>0&&(v.id===b.assigned||v.id==='C06'||!v.loss)
 }
@@ -91,6 +102,12 @@ export function commit(s,report){
 export function runTheatre(s,report,finish,random){
   const b=s.battle
   for(const v of s.contacts){
+    if(v.role==='Traffic'){
+      const t=b.traffic
+      moveTransit(v,t,s.time)
+      if(s.time===t.closes||s.time===t.opens)log(s,report,t.main.name+(s.time===t.closes?' closed for traffic.':' open again.'))
+      continue
+    }
     if(v.loss===2||v.kind==='site')continue
     if(v.loss===1&&v.hit>=0&&v.kind==='ship'&&s.time-v.hit===45*(vesselFor(b.c,v.id)?.resilience??2)){
       v.speed=0
@@ -121,7 +138,7 @@ export function runTheatre(s,report,finish,random){
     }
   }
   const g=s.goal
-  b.plan.seconds=b.secured&&Math.hypot(g.x-s.x,g.y-s.y)<=g.radius?b.plan.seconds+1:0
+  b.plan.seconds=b.secured&&!blocked(s)&&Math.hypot(g.x-s.x,g.y-s.y)<=g.radius?b.plan.seconds+1:0
   s.progress=b.secured ? .5+.5*b.plan.seconds/g.hold : 0
   if(b.plan.seconds===g.hold)return finish(s,'win',b.rival+' objective complete. Sable cleared '+g.name+'.')
   if(s.time>=s.deadline)return finish(s,'loss',b.secured?'Withdrawal window closed.':'Assignment expired.')
@@ -132,10 +149,11 @@ export function nextDay(c,s){
   const n={...c,fleet:c.fleet.slice(),journal:[...c.journal,entry]}
   if(s){
     const b=s.battle
+    if(b.traffic)entry.detour=b.traffic.diverted
     Object.assign(n,{hull:s.hull,repairs:s.repairs,ammo:b.ammo,systems:{...b.own,work:0}})
     for(const v of s.contacts){
       const i=roster.findIndex(unit=>unit.id===v.id)
-      n.fleet[i]=v.loss
+      if(i>=0)n.fleet[i]=v.loss
     }
     if(!s.result||s.result!=='win')n.fleet[b.index]=Math.min(n.fleet[b.index],1)
     n.report=s.result==='win'?roster[b.index].effect:'Assignment incomplete. Return to finish it.'
@@ -152,5 +170,6 @@ export function nextDay(c,s){
     n.reason=c.turn===5?'The five-day operation ended.':'Too few days remain for the outstanding assignments.'
   }
   else n.turn++
+  if(n.result==='loss')n.report='Operation ended. '+n.reason
   return n
 }

@@ -1,3 +1,4 @@
+import {schedule,occupied,blocked} from './traffic.js'
 import {regions,vesselFor,periodOrder} from './regions.js'
 import {roster,status,available} from './breakwater.js'
 import {clock} from './operations.js'
@@ -6,8 +7,14 @@ import {hullState} from './campaign.js'
 export const theatreOrders=`<p>Breakwater lasts five days. Complete three assignments in any order. Each patrol or refit takes one day. Losing Sable ends the operation.</p>
 <p>Select a named unit on the chart or the unit list. External follows the selected unit. Each order is a fictional timed event. Switching the view leaves an existing order unchanged.</p>
 <p>Complete the assigned objective and keep Sable inside the gold return circle for 12 seconds. A secondary assignment can be damaged, but only the assigned objective and the escort can be removed. The shore event is available on Dark Coast only.</p>
+<p>In historical theatres a ship marked Transit has right of way. Its crossing interrupts the 12-second hold on the main passage. Wait for it to clear or choose the dashed alternate. Changing routes starts helm assistance and resets the hold. Transit is for observation only.</p>
 <p>Units left damaged return damaged. A refit restores Sable, but Kelda also restores enemy survivors while afloat. If the return window closes, the assignment must be repeated.</p>`
 
+function sailing(c,i){
+  const t=schedule(c,i)
+  if(!t||c.result||c.fleet[i]===2)return ''
+  return '<small class="crossing">'+vesselFor(c,'P'+t.slot).name+' · passage closed '+clock(t.closes)+'–'+clock(t.opens)+'</small>'
+}
 export function theatreSheet(c){
   const area=regions[c.region]
   const complete=c.fleet.slice(0,3).filter(v=>v===2).length
@@ -16,10 +23,10 @@ export function theatreSheet(c){
   <p>${area?`<strong>${area.year} · ${area.name} · ${vesselFor(c,'Sable').name}</strong> &nbsp; `:''}${c.report}</p>
   ${c.result?`<h3>Operation ${c.result==='win'?'complete':'lost'}</h3><p>${c.reason}</p>`:'<p>Choose one assignment. Bring Sable back through the marked passage. Each patrol or refit costs a day.</p>'}
   ${c.journal.length?`<details class="daybook" ${c.result?'open':''}><summary>Patrol log · ${c.journal.length} days recorded</summary>
-    ${c.journal.map((e,i)=>`<div>Day ${i+1} · ${e.job===-1?'Refit':roster[e.job].title+' · '+clock(e.time)+' · '+(e.won?'Complete':'Failed')}</div>`).join('')}</details>`:''}
+    ${c.journal.map((e,i)=>`<div>Day ${i+1} · ${e.job===-1?'Refit':roster[e.job].title+' · '+clock(e.time)+' · '+(e.won?'Complete':'Failed')+(e.detour?' · Alternate':'')}</div>`).join('')}</details>`:''}
   <section class="assignments">${roster.slice(0,3).map((v,i)=>`<button data-job="${i}" ${c.fleet[i]===2||c.result?'disabled':''}>
   <span>${area?i+1+' · ':''}${v.title}<small>${area?vesselFor(c,v.id).name:v.role} · ${v.name}</small></span>
-  <span>${v.task}<small>${v.effect}</small></span>
+  <span>${v.task}<small>${v.effect}</small>${sailing(c,i)}</span>
   <b>${c.fleet[i]===2?'Clear':c.fleet[i]?'Damaged':'Sail'}</b></button>`).join('')}</section>
   <p><strong>Tern · ${['Patrolling','Damaged','Lost'][c.fleet[3]]}</strong> · ${c.fleet[3]===2?'The escort is out of the operation.':'The escort is an optional objective. Removing it reduces pressure on later patrols.'}</p>
   ${c.result?'':`<p>${c.fleet[1]===2?'Only Sable benefits from refitting.':'Refitting also lets Kelda restore damaged enemy ships.'}</p>`}
@@ -30,7 +37,19 @@ export const subjectName=(s,id)=>s.contacts.find(v=>v.id===id)?.name.split(' · 
 export function renderUnits(s,focusId,$,act){
   const b=s.battle,selected=currentUnit(s)
   const assignment=roster[b.index]
-  const task=b.secured?'Withdraw · '+s.goal.name+' · hold '+(s.goal.hold-b.plan.seconds)+' s.':assignment.task+'. Return via '+s.goal.name+'.'
+  const t=b.traffic
+  if(t){
+    if(b.report===assignment.task+'. Then clear '+t.main.name+'.')$('report').textContent=''
+    const notice=$('traffic')
+    const closed=occupied(t,s.time)
+    notice.classList.toggle('occupied',closed)
+    notice.firstElementChild.textContent=t.main.name+(closed?' closed · '+clock(t.opens-s.time)+' left':s.time<t.closes?' shuts '+clock(t.closes)+'–'+clock(t.opens):' open · traffic clear')
+    const to=t.diverted?t.main:t.alternate
+    const change=act('switchLane')
+    change.disabled=!!s.repairing
+    change.textContent='Steer to '+to.name+' · '+(Math.hypot(s.x-to.x,s.y-to.y)/1000).toFixed(1)+' km'
+  }
+  const task=b.secured&&blocked(s)?'Wait for traffic or switch passage.':b.secured?'Withdraw · '+s.goal.name+' · hold '+(s.goal.hold-b.plan.seconds)+' s.':assignment.task+'. Return via '+s.goal.name+'.'
   $('objective').textContent=task
   $('phase').textContent='Day '+b.c.turn+' / 5'
   $('liveLeg').querySelector('p').textContent=task
@@ -57,6 +76,7 @@ export function renderUnits(s,focusId,$,act){
   const button=act('fire')
   button.disabled=!available(s,selected)
   button.textContent=b.pending?subjectName(s,b.committed)+' · '+clock(b.pending-s.time):
+    selected.role==='Traffic'?'Transit · observation only':
     selected.loss===2?selected.name+' · '+status(selected):
     selected.kind==='site'?(b.index===2?periodOrder(b.c)+' · Skeld':'Dark Coast only'):
     !b.ammo?'Torpedoes depleted':button.disabled?'Secondary objective disabled':'Fire torpedo · '+selected.name+' · '+b.ammo+' left'

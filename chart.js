@@ -1,3 +1,4 @@
+import {occupied} from './traffic.js'
 import {coasts} from './coasts.js'
 import {centers} from './centers.js'
 import {forecast,rendezvous,stationFor,tugClearance} from './sim.js'
@@ -174,6 +175,28 @@ export function chart(canvas, steer, select){
         line(a-6,b,a-1,b+5,tint);line(a-1,b+5,a+8,b-5,tint)
       }
     }
+    const traffic=s.battle?.traffic
+    if(traffic){
+      const alt=traffic.diverted?traffic.main:traffic.alternate
+      const ax=X(alt.x),ay=Y(alt.y)
+      c.setLineDash([4,4])
+      circle(ax,ay,alt.radius*scale,mint,'#98f3bd0b')
+      c.setLineDash([])
+      if(!mini){
+        if(traffic.diverted)label(alt.name.toUpperCase(),ax,ay+alt.radius*scale+17,mint,small)
+        else{
+          c.textAlign='left'
+          label(alt.name.toUpperCase(),ax+alt.radius*scale+8,ay+4,mint,small)
+        }
+        c.textAlign='center'
+      }
+      if(occupied(traffic,s.time)){
+        const cx=X(traffic.main.x),cy=Y(traffic.main.y),r=traffic.main.radius*scale
+        c.lineWidth=2
+        for(const k of [-1,1])line(cx-r*.73,cy+k*r*.73,cx+r*.73,cy-k*r*.73,rust)
+        c.lineWidth=1
+      }
+    }
     const radius=g.radius*scale
     c.setLineDash([7,5]);line(x,y,gx,gy,'#ffce77aa');c.setLineDash([])
     c.lineWidth=1.6
@@ -185,7 +208,11 @@ export function chart(canvas, steer, select){
     c.lineWidth=1
     circle(gx,gy,2,gold,gold)
     const goalY=gy-radius<54?gy+radius+22:gy-radius-13
-    if(!mini)label(stationLabel(g),gx,goalY,gold,sans)
+    if(!mini&&traffic?.diverted){
+      c.textAlign='left'
+      label(stationLabel(g),gx+radius+8,gy+4,gold,sans)
+      c.textAlign='center'
+    }else if(!mini)label(stationLabel(g),gx,goalY,gold,sans)
     if(s.rescue?.ready&&!s.rescued){
       const station=stationFor(s.rescue)
       circle(X(station.x),Y(station.y),tugClearance*scale,rust,'#ff552240')
@@ -221,7 +248,7 @@ export function chart(canvas, steer, select){
     }
     hits=[]
     for(const v of s.contacts){
-      const a=X(v.x),b=Y(v.y),color=v.kind==='site'?'#f5c384':v.kind==='sub'?'#ffae96':'#bddeed'
+      const a=X(v.x),b=Y(v.y),color=v.role==='Traffic'?mint:v.kind==='site'?'#f5c384':v.kind==='sub'?'#ffae96':'#bddeed'
       const selected=v.id===selectedId
       if(s.battle?.sunk&&v.id==='C04'||v.loss===2){
         const ink=selected?cream:'#acaba2'
@@ -258,7 +285,7 @@ export function chart(canvas, steer, select){
       c.fillStyle=selected?color:'#132326';c.fill();c.strokeStyle=color;c.stroke()
       }
       c.restore()
-      const left=a>w-64||(a<x&&x-a<75&&Math.abs(b-y)<42)
+      const left=v.role==='Traffic'&&a>105&&traffic&&a<X(traffic.main.x)+45||a>w-64||(a<x&&x-a<75&&Math.abs(b-y)<42)
       c.textAlign=left?'right':'left'
       const l=a+(left?-60:28)
       const tag=s.battle?.assigned?v.name.toUpperCase()+(v.id===s.battle.assigned?' ◆':''):s.battle?s.battle.rival.toUpperCase():v.id

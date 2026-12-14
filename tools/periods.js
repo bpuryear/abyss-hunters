@@ -47,7 +47,15 @@ try{
  }
  await p.click('[data-job="1"]')
  await click('pause')
+ await p.setViewportSize({width:1280,height:720})
  await shot('chart')
+ const action=await p.locator('[data-act=fire]').boundingBox()
+ assert(action.y+action.height<=(await p.locator('#helm').boundingBox()).y)
+ await click('switchLane')
+ assert.match(await p.innerText('#objective'),/North road/)
+ await shot('detour')
+ await click('switchLane')
+ await p.setViewportSize({width:1440,height:900})
  await click('fire')
  await p.click('[data-rate="16"]')
  await click('pause')
@@ -56,10 +64,12 @@ try{
  await click('external')
  await p.waitForSelector('#sea:visible')
  await click('inset')
- for(const id of ['C05','C06','C07','C04']){
+ const traffic=await p.locator('[data-unit^=P]').getAttribute('data-unit')
+ for(const id of [traffic,'C05','C06','C07','C04']){
    await p.click('[data-unit='+id+']')
    await p.waitForTimeout(800)
-   await shot(id)
+   if(id===traffic)assert(await p.isDisabled('[data-act=fire]'))
+   await shot(id===traffic?'transit':id)
    console.log(id,await p.innerText('#watch'))
  }
  assert.deepEqual(errors,[])

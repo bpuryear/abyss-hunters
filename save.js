@@ -37,7 +37,7 @@ function validPrior(prior, seed) {
 // Version 0.4 patrols keep the original circle and victory rule.
 function validRoute(s,b){
   if(b.c.fleet!==undefined)return validSortie(s)
-  if(b.assigned!==undefined)return false
+  if(b.assigned!==undefined||b.traffic!==undefined)return false
   if(b.plan===undefined)return b.guided===undefined&&b.version===undefined&&b.race===undefined&&b.times===undefined
   const p=b.plan, reference=plan(b.c,b.index,b.version)
   if(!p||p.deadline!==reference.deadline||![1,2,3].includes(b.version)||typeof b.guided!=='boolean'||!count(p.leg,reference.stops.length-1)||
@@ -102,7 +102,7 @@ function valid(s) {
     && [null,'win','loss'].includes(s.result)
     && typeof s.reason === 'string' && typeof s.damage === 'string' && label(s.objective)
     && Array.isArray(s.log) && s.log.length <= 32 && s.log.every(label)
-    && Array.isArray(s.contacts) && s.contacts.length <= 4 && s.contacts.every(v=>s.battle?.c?.fleet?point(v)&&bounded(v.speed,50)&&bounded(v.heading,360)&&v.confidence===1:track(v))
+    && Array.isArray(s.contacts) && s.contacts.length <= (s.battle?.traffic?5:4) && s.contacts.every(v=>s.battle?.c?.fleet?point(v)&&bounded(v.speed,50)&&bounded(v.heading,360)&&v.confidence===1:track(v))
     && Array.isArray(s.hazards) && s.hazards.length === 3
     && s.hazards.every(h => zone(h) && bounded(h.limit, 220))
     && zone(s.goal) && (s.battle!=null || validWorld(s.world))
