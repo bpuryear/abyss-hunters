@@ -12,7 +12,9 @@ import {supportReadout} from './support-readout.js'
 import {damageSheet,refreshSheet} from './damage-sheet.js'
 import {breachHistory} from './breach.js'
 import {updateCrew} from './patch-ui.js'
-import {prepareCrossing} from './crossing.js'
+import {startEncounter,watches} from './planner.js'
+import {chooseEncounter} from './planner-ui.js'
+import './planner.css'
 import {eventReadout,updateWatchLine} from './watch-line.js'
 import {watchReport} from './voyage.js'
 import {openVoyage} from './voyage-ui.js'
@@ -231,7 +233,7 @@ function show(title,html,back='Close'){
   panel.classList.toggle('war',title==='North Line'||title==='Breakwater')
   const passage=title==='Sound Passage'
   panel.classList.toggle('dispatch-book',passage)
-  panel.classList.toggle('paper',folio||title==='North Line'||title==='Breakwater'||title==='Campaign seed'||title==='Battle orders'||passage||title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
+  panel.classList.toggle('paper',folio||title==='Plan single battle'||title==='North Line'||title==='Breakwater'||title==='Campaign seed'||title==='Battle orders'||passage||title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
   panel.innerHTML='<h2>'+title+'</h2>'+html+(back?button('close',back):'')
   if(!panel.open)panel.showModal()
   panel.scrollTop=0
@@ -366,7 +368,9 @@ function refresh(){
     $('battle').classList.toggle('leaking',condition(b.own).flooding)
     $('faults').textContent=condition(b.own).summary
     const nextRepair=repairPlan(b.own,b.priority)
-    $('repairEffect').hidden=!!b.patch?.remaining||!nextRepair||(!s.repairs&&!s.repairing)
+    const prompt=s.single?updateCrew(s,projection,$,act):null
+    const repeated=prompt&&prompt.key===nextRepair?.key&&prompt.benefit===nextRepair.effect
+    $('repairEffect').hidden=!!repeated||!!b.patch?.remaining||!nextRepair||(!s.repairs&&!s.repairing)
     if(nextRepair)$('repairEffect').textContent=nextRepair.name+' · '+nextRepair.effect
     const priority=$('priority')
     $('detailOrder').hidden=!!b.patch?.remaining||(!s.repairs&&!s.repairing)||list.slice(0,3).filter(x=>x.bad).length<2
@@ -409,7 +413,6 @@ function refresh(){
   if(paused&&stopReason)$('hint').textContent='PAUSED · '+stopReason
   $('hint').classList.toggle('alarm',!!s.damage||paused)
   if(s.single){
-    updateCrew(s,projection,$,act)
     updateWatchLine(s,$,act,prefs.followHits)
     act('changeLane').disabled=!!s.repairing
     if(!paused&&!seeking&&!s.damage&&s.followNotice&&rate===1&&s.time<s.followNotice.until)
@@ -533,7 +536,10 @@ function records(){
 }
 // Replaying a leg preserves the operation seed and the cost of the departure choice.
 function replay(){
-  if(s.single)return actions.single(s.battle.c.seed)
+  if(s.single){
+    const code=inputs[0]?.[1]==='plan'?inputs[0][2]:0
+    return actions.single(s.battle.c.seed,!!(code%2),Math.floor(code/2),inputs[0]?.[1]==='plan')
+  }
   start(s.battle?sortie(s.battle.c,s.battle.index):s.operation?nextPatrol({...s.operation.prior,result:'win'},s.operation.refit):create(s.seed))
 }
 function dock(){
@@ -550,11 +556,17 @@ function timeSheet(b){
     <tbody>${b.plan.stops.map((g,i)=>`<tr><td>${g.name}</td><td>${stamp(b.times.own[i])}</td><td>${stamp(b.times.other[i])}</td></tr>`).join('')}</tbody>
     </table>`
 }
+function departure(state=s,journal=inputs){
+  const planned=journal[0]?.[1]==='plan'
+  const code=planned?journal[0][2]:0
+  const prefix=!planned&&state.battle.c.seed!==1987?'Classic timing · ':''
+  return prefix+(code%2?'Outer reach':'North passage')+' · '+watches[Math.floor(code/2)].name
+}
 function summary(){
   const won=s.result==='win'
   if(s.single){
     show(won?'Passage cleared':s.hull?'Time expired':'Sable lost',
-      reviewMarkup(s,review)+'<div class="reviewActions">'+button('replay','Replay')+button('shuffleBattle','New conditions')+button('home','Title screen')+'</div>','')
+      reviewMarkup(s,review,departure())+'<div class="reviewActions">'+button('replay','Replay')+button('shuffleBattle','New conditions')+button('home','Title screen')+'</div>','')
     $('reason').textContent=outcomeLine(s,review)
     bindReview(panel,review)
     return
@@ -693,7 +705,7 @@ const singleOrders=`<p>Norwegian Sea · 1987. Complete the Petrel objective and 
 <p>W watches the current event. Auto camera slows to 1× two seconds before impact in External. Choose Manual camera to keep your own framing.</p>
 <p>Drag to orbit, scroll to zoom. Select a ship to follow it. V switches to the chart. Space pauses. O folds orders.</p>
 <p>Press C for Combat watch. Choose Manual, Pumps or Patch for the next breach. The order applies once and remains queued outside the station. Drag the camera to take over, or turn Cinematic back on.</p>
-<p>D opens Damage control. Press D again to switch decks, or Shift+D to open Support directly. After the first breach the support crew has 60 seconds of work. A section at 50% water suspends its support job. The main crew can work at the same time.</p>
+<p>D opens Damage control. Press D again to switch decks, or Shift+D to open Support directly. After the first breach, the support crew can work for the time allotted at departure. A section at 50% water suspends its support job. The main crew can work at the same time.</p>
 <p>Compare water levels and assign a repair to a specific compartment. Once per battle, press J within 18 seconds of a breach to patch one level of damage for one kit. The crew needs 30 seconds at reduced speed with pumps off. Choose Save for later to keep the option for a later breach. Entry times use the encounter clock and exclude future events.</p>
 <p>Press B to run the pumps after a breach. They limit speed to 4 kn and leave the leak open. Repair stops the pumps and engines for one minute and uses one kit. Set speed again afterwards.</p>
 <p>Press Esc to save this battle separately from patrols and campaigns. Continue from the title to resume paused on the chart.</p>`
@@ -703,8 +715,8 @@ function requestBattleSave(leave){
   if(!current.state&&!current.invalid)return finishBattleSave(leave,undefined)
   replacement={leave,expected:current.raw}
   const old=current.state
-  const label=old?'Encounter '+old.battle.c.seed+' at '+clock(old.time):'An unreadable battle save'
-  show('Replace battle save?','<p>'+label+' will be replaced by encounter '+s.battle.c.seed+' at '+clock(s.time)+'.</p>'+button('replaceBattle','Replace save'),'Cancel')
+  const label=old?'Encounter '+old.battle.c.seed+' at '+clock(old.time)+' ('+departure(old,current.inputs)+')':'An unreadable battle save'
+  show('Replace battle save?','<p>'+label+' will be replaced by encounter '+s.battle.c.seed+' at '+clock(s.time)+' ('+departure()+').</p>'+button('replaceBattle','Replace save'),'Cancel')
   panel.querySelector('[data-act=close]').focus()
 }
 function finishBattleSave(leave,expected){
@@ -738,10 +750,12 @@ const actions={
   },
   campaign,returnLine:campaign,periods,inspectHull,
   shuffleBattle:()=>actions.single(crypto.getRandomValues(new Uint32Array(1))[0]),
-  single:(seed=1987)=>{
-    const state=prepareCrossing(sortie(newTheatre(seed,2),0))
+  planner:()=>chooseEncounter(show,actions.single),
+  single:(seed=1987,outer=false,watch=0,planned=true)=>{
+    const state=startEncounter(seed,outer,watch,planned)
     inset=true
     start(state)
+    if(planned&&(seed!==1987||outer||watch))inputs.push([0,'plan',watch*2+Number(outer)])
     return actions.external()
   },
   enterPeriod:()=>{theatre=board(period);showTheatre()},
@@ -845,7 +859,7 @@ const actions={
     $('scale').value=prefs.scale;$('scale').onchange=e=>{prefs.scale=+e.target.value;options()}
     $('volume').oninput=e=>{prefs.volume=e.target.value/100;options()}
   },
-  menu:()=>show(s.single?'Single battle paused':'Patrol paused',(s.single?'<p>Encounter '+s.battle.c.seed+' · '+clock(s.time)+'</p>'+button('saveBattle','Save battle')+button('newBattle','New conditions'):button('save','Save patrol'))+button('settings','Settings')+button('restart',s.single?'Restart battle':'Restart patrol')+button('quit','Return to title'),'Resume'),
+  menu:()=>show(s.single?'Single battle paused':'Patrol paused',(s.single?'<p>Encounter '+s.battle.c.seed+' · '+clock(s.time)+'<br>Departure · '+departure()+'</p>'+button('saveBattle','Save battle')+button('newBattle','New conditions'):button('save','Save patrol'))+button('settings','Settings')+button('restart',s.single?'Restart battle':'Restart patrol')+button('quit','Return to title'),'Resume'),
   close:()=>{if(settleSheet())panel.close()},
   save:()=>{const ok=savePatrol(s);sound.cue('save');show(ok?'Patrol saved':'Storage unavailable',ok?'Continue from the title screen on this browser.':'The patrol is still running.','Back to patrol')},
   newBattle:()=>show('Change conditions?',button('shuffleBattle','Leave this battle and start another'),'Cancel'),
@@ -1035,9 +1049,15 @@ document.onkeydown=e=>{
     }
     if(e.shiftKey&&!panel.open&&!s.result&&!photo){e.preventDefault();actions.supportDeck();return}
   }
+  if(!s&&!panel.open&&['ArrowRight','ArrowLeft'].includes(e.code)){
+    const pair=[act('single'),act('planner')]
+    const i=pair.indexOf(document.activeElement)
+    if(i>=0){e.preventDefault();pair[1-i].focus()}
+    return
+  }
   if(!s&&!panel.open&&['ArrowDown','ArrowUp','Enter'].includes(e.code)){
-    const items=[...document.querySelectorAll('nav button:not([hidden])')]
-    const i=items.indexOf(document.activeElement)
+    const items=[...document.querySelectorAll('nav button:not([hidden],[data-act=planner])')]
+    const i=items.indexOf(document.activeElement===act('planner')?act('single'):document.activeElement)
     if(e.code==='Enter'){
       if(document.activeElement===document.body){e.preventDefault();items[0].click()}
     }else{

@@ -21,4 +21,5 @@ export function updateCrew(s,projection,$,act){
   $('crewETA').textContent=offer?.unsafe?'Flooding too fast for patch':inside?'Inside circle':
     entry==='no entry'&&patched==='no entry'?'No entry projected either way':
     'Entry · '+entry+(patched?' / patch '+patched:'')
+  return offer
 }

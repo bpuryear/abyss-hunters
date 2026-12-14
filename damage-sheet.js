@@ -60,7 +60,7 @@ function supportForecast(s,live){
     const {remaining,done,available,blocked}=supportState(s,i),on=a.active===i
     const canStart=available||on
     const forecast=canStart?waterPreview(s,undefined,i):null
-    const status=done?'Completed':blocked?(on?'Suspended · drains to resume':'Closed · paired section flooded'):b.lastOwn<0?'After first breach':!available?'Too little time left':
+    const status=done?'Completed':blocked?(on?'Suspended · drains to resume':'Closed · paired section flooded'):b.lastOwn<0?'After first breach':remaining>a.left?'Need '+(remaining-a.left)+'s more crew time':!available?'Unavailable':
       forecast.lost?'Flooded at +'+clock(forecast.lost):
       (forecast.support.active===i?(forecast.stall?'Suspends in '+forecast.stall+'s · ':'Unfinished · '):'')+level(forecast.own)+' water'
     return `<div class="detailRow" data-bay="${i}">
@@ -71,16 +71,22 @@ function supportForecast(s,live){
     <div class="detailRow"><button data-support="-1" ${a.active<0?'disabled':''}>Pause assignment</button>
     <span>${supportSummary(s)||'Standing by'}</span><span>Current plan · ${outcome(s)}</span></div>
     ${rows.join('')}
-    <p>${live?'Running at 1×.':'Paused.'} ${!live&&a.active>=0?'Resume to continue. ':''}Jobs share 60 seconds. At 50% water in the paired section, work stops until it drains. Switching jobs keeps progress.</p>`
+    <p>${live?'Running at 1×.':'Paused.'} ${!live&&a.active>=0?'Resume to continue. ':''}Jobs share ${a.left+a.progress.reduce((n,v)=>n+v,0)} seconds. At 50% water in the paired section, work stops until it drains. Switching jobs keeps progress.</p>`
 }
 export function damageSheet(s,live=false,deck='main'){
   const b=s.battle,m=b.own,p=b.patch,offer=patchOffer(s),busy=s.repairing||p?.remaining
   const support=deck==='support'
   const rooms=modules(m).slice(0,3).map((bay,i)=>{
     if(!support)return {...bay,label:roomStatus(m,bay,i)}
-    const {blocked,done}=supportState(s,i)
-    const water=m.rooms[i]
-    return {name:workrooms[i],bad:blocked,assigned:b.support.active===i,label:'Linked to '+bay.name+' '+Math.floor(water/2)+'% water · '+(blocked?'Closed':done?'Done':b.support.active===i?(live?'Working':'Assigned'):'Open')}
+    const {blocked,done,remaining,available}=supportState(s,i)
+    const assigned=b.support.active===i,short=remaining-b.support.left
+    const status=done?'Done':blocked?(assigned?'Held':'Closed'):assigned?(live?'Working':'Assigned'):
+      short>0?short+'s short':available?'Open':'Standby'
+    const wet=m.rooms[i]
+    const level=wet===1?'&lt;1':Math.floor(wet/2)
+    const link=bay.bad?bay.name+' leaking ·':'Linked to '+bay.name
+    return {name:workrooms[i],bad:blocked,assigned,leak:bay.bad,
+      label:link+' '+level+'% water · '+status}
   })
   const plan=repairPlan(m,b.priority)
   const state=s.repairing?(plan?.name??'Hull')+' repair · '+s.repairing+'s':
@@ -99,7 +105,7 @@ export function damageSheet(s,live=false,deck='main'){
     <div class="sheetLine"><strong>Sable · ${clock(s.time)}</strong><span>${support?'Main crew · '+(state==='Crew ready'?'Ready':state):state}</span><span>${s.repairs} kit${s.repairs===1?'':'s'} left</span><span>Boat water ${level(m)} · ${trend(m,s.repairing,b.pumping)}</span></div>
     <div class="cutawayScene">${diagram(modules(m),waterLevel(m)).replaceAll('watch-','sheet-')}</div>
     <div class="roomBar">
-      ${rooms.map((bay,i)=>'<button disabled data-room="'+i+'" class="'+(bay.bad?'hurt':bay.assigned?'assigned':'')+'"><strong>'+bay.name+'</strong><span>'+bay.label+'</span></button>').join('')}
+      ${rooms.map((bay,i)=>'<button disabled data-room="'+i+'" class="'+(bay.bad?'hurt':bay.assigned?'assigned':'')+(bay.leak?' linkedLeak':'')+'"><strong>'+bay.name+'</strong><span>'+bay.label+'</span></button>').join('')}
     </div>
     <div class="lens"><button disabled data-deck="main">Main deck</button><button disabled data-deck="support">Support deck</button><button disabled data-room="-1">Full cutaway</button><span class="inspectHint">Compartment plan</span></div>
     <button class="sheetClock" data-act="sheetClock" disabled>Run 1×</button>

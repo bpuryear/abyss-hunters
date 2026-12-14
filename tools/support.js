@@ -60,6 +60,8 @@ try{
   await click('single')
   await chart()
   await advance('01:15')
+  assert.ok(await p.isHidden('#repairEffect'))
+  assert.match(await p.innerText('#crewCost'),/restore normal turns/)
   await open()
   assert.match(await room(1).innerText(),/Helm/i)
   await pickCenter()
@@ -81,7 +83,7 @@ try{
   await support()
   await capture('complete')
   assert.ok(await relief.isDisabled())
-  assert.match(await room(1).innerText(),/Helm 0% water · Done/i)
+  assert.match(await room(1).innerText(),/Helm leaking · 0% water · Done/i)
   assert.match(await sheet.innerText(),/45s left/i)
   await click('close')
 

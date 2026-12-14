@@ -39,11 +39,11 @@ export function outcomeLine(s,frames){
   return 'Sable held '+last.gate+' for '+last.hold+' of the required '+s.goal.hold+' consecutive seconds.'
 }
 
-export function reviewMarkup(s,frames){
+export function reviewMarkup(s,frames,departure=''){
   const last=frames.at(-1),won=s.result==='win'
   const best=Math.max(...frames.filter(f=>f.alternate===last.alternate).map(f=>f.hold))
   return `<section id="review">
-    <div class="reviewHead">Norwegian Sea &nbsp; / &nbsp; Sable &nbsp; / &nbsp; ${s.battle.c.seed}<span>${clock(s.time)} of ${clock(s.deadline)}</span></div>
+    <div class="reviewHead">Norwegian Sea &nbsp; / &nbsp; Sable &nbsp; / &nbsp; ${s.battle.c.seed}${departure?' · '+departure:''}<span>${clock(s.time)} of ${clock(s.deadline)}</span></div>
     <p><strong>Final · ${clock(last.time)}</strong> <span id="reason"></span></p>
     <div class="reviewGrid">
       <div id="reviewChart"></div>

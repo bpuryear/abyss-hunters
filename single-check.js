@@ -1,8 +1,7 @@
 // Single battle has a short, deterministic clock. Store player inputs only.
 // Reconstruct through the simulation so saved strings never become UI markup.
-import {newTheatre} from './breakwater.js'
-import {sortie,step,order} from './sim.js'
-import {prepareCrossing} from './crossing.js'
+import {startEncounter,watches} from './planner.js'
+import {step,order} from './sim.js'
 import {assignWatch,respond} from './combat-watch.js'
 import {breachHistory} from './breach.js'
 import {reviewFrame} from './review.js'
@@ -56,10 +55,15 @@ export function decodeBattle(raw){
     if(version!==1||!Number.isInteger(seed)||seed<0||seed>0xffffffff||
        !Number.isInteger(time)||time<0||!Array.isArray(inputs)||inputs.length>maxInputs)return null
     if(check!==checksum(JSON.stringify(packet.slice(0,4))))return null
-    const state=prepareCrossing(sortie(newTheatre(seed,2),0))
+    // An optional opening order precedes the first review frame.
+    const first=inputs[0],planned=first?.[1]==='plan'
+    const code=planned?first[2]:0
+    if(planned&&(!Array.isArray(first)||first.length!==3||first[0]!==0||
+        !Number.isInteger(code)||code<0||code>=2*watches.length))return null
+    const state=startEncounter(seed,!!(code%2),Math.floor(code/2),planned)
     if(time>=state.deadline)return null
     const review=[],course=[],breaches=breachHistory()
-    let index=0,previousPose=null
+    let index=planned?1:0,previousPose=null
     for(;;){
       review.push(reviewFrame(state))
       breaches.sample(state)

@@ -48,3 +48,7 @@ Two blind underwater losses and one internal surface tie. The new hull animation
 ## 0.25 review
 
 Keep engagement, UI and visuals at 1 pending novice or blind external comparisons. The new station has scripted evidence for crew orders and handoff, and the live sheet has timing measurements. The first software-rendered run missed its timing threshold. A revision retained elapsed time through long frames and when accepting input. Two seed ranges yielded identical survival time within each crew policy, a sign that the pressure curve is still overly scripted. No commercial or hardware rating follows.
+
+## 0.35 · Repeated play
+
+Engagement remains 1. The [crew matrix](evidence/core35/crew.txt) shows sensitivity to job order, with identical outcomes on both routes under these scripts. They never complete the mission. The opening objective is unchanged. Reviewers identified ambiguous route tradeoffs, misleading room availability and a clipped repair line. See [playtests](PLAYTESTS.md). No comparable external blind preference trial, extended stability result or M2 frame-rate measurement. No aggregate grade.

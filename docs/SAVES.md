@@ -27,3 +27,7 @@ Breakwater writes a campaign record to abyss.breakwater.1 and period campaigns a
 Version 5 historical saves include one transit entry, route selection and crossing time. Loading recomputes the timetable, location and both passages from the original campaign and patrol seed. Version 4 historical patrols keep their original single exit through completion. The next historical deployment adds traffic. The regionless scenario still uses version 4.
 
 Version 6 historical deployments validate their stored weather class, return circles and traffic against the starting board. Version 5 restores the earlier weather formula and unshifted circles, including a mid-patrol diversion. Version 4 keeps one exit. Newly deployed patrols use the latest rules. Cosmetic wave motion and rain do not add simulation state.
+
+## Single battle 0.35
+
+The first journal row may be [0, "plan", code]. The low bit selects Outer reach. The remaining bits select Standard, Extra hands or Extra stores, in that order. Only integer codes 0–5 are accepted. Apply the plan before reconstructing frame zero. Older journals without a plan retain original timing. Outside 1987 they are labeled Classic timing. The default 1987 run needs no marker. Later orders never rewrite the initial departure. Older builds cannot replay a marked journal.

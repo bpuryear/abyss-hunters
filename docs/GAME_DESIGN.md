@@ -135,3 +135,7 @@ New bubbles originate at the sides of the scar. Air already released follows the
 ## Listening to the crew
 
 A brief breach transient gives way to sustained water noise. Stereo placement follows the cutaway even when the camera turns. Each compartment has a different combination of low surges and higher spray. Repair work reduces the sound. The last leak sealing releases the chime even if water is still draining. A change to a worse water level during a repair gives a descending warning. Support suspension and resumption use the same sounds as cancellation and acknowledgment. Concurrent main crew events take precedence.
+
+## Departure choices · 0.35
+
+Unattended openings had identical loss times across 128 sampled seeds. A weather chooser alone would leave crew decisions unchanged. Randomizing every event would make learning from a replay harder. Keep the introductory run stable and seed a bounded first incident shift for new encounters. Let players trade a kit for 30 seconds of crew time in either direction. Test whether changing crew priorities changes survival with identical seeds, then test whether players understand the trade. Only the scripted comparison is complete.

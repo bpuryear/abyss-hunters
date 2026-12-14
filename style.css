@@ -491,6 +491,7 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
 #damageSheet .roomBar button{display:flex;align-items:center;justify-content:center;gap:16px;padding:10px;border-radius:0;background:#233135;border:1px solid #415156;box-shadow:none}
 .roomBar strong{font:600 13px var(--display);text-transform:uppercase;letter-spacing:.09em}
 .roomBar span{color:#a9d5c2;font:13px var(--mono)}
+.roomBar .linkedLeak:not(.hurt) span{color:#ffd489}
 .roomBar .hurt span,.detailRow b{color:#ffb391}
 .roomBar strong:before{content:'';display:inline-block;width:7px;height:7px;margin:0 10px 1px 0;border-radius:50%;background:#83c3a9}
 .roomBar .hurt strong:before{background:#ff9667;box-shadow:0 0 8px #ff712b88}
