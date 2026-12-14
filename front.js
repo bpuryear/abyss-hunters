@@ -52,12 +52,14 @@ export function advance(c,index,outcome) {
   const defended = outcome?.win && index === attack
   if (outcome === null) {
     Object.assign(next, stores)
+    delete next.systems
     next.report = 'Refit complete. Hull and stores restored.'
   } else {
     if (!Number.isInteger(index) || index<0 || index>=sectors.length)
       throw new RangeError('Unknown sector')
     const {win,hull,repairs,ammo} = outcome
     Object.assign(next,{hull,repairs,ammo})
+    if(outcome.systems)next.systems={...outcome.systems,work:0}
     if (win) next.front[index] = Math.min(2, next.front[index]+2)
     const gain = next.front[index] - c.front[index]
     next.report = sectors[index] + (win ? (gain ? ' gained +'+gain+'.' : ' held.') : ' patrol failed.')

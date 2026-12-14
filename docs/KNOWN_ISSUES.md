@@ -1,6 +1,7 @@
 # Open risks
 
-- North Line has one encounter structure. The opening course is preset, then remaining stationary inside the sector is often enough. The rival circles on a fixed path. Intent reacts to the previous choice and the outcome uses points, strength and focus. No realistic weapon operation, target guidance, physical projectile model or crew roster. There are no matched human campaign trials.
+- North Line uses one encounter template and a predictable opposing boat. A repeated action wins nearly every single engagement in scripted tests. Patrol wins do not guarantee campaign wins. Real-time damage is independent of a physical projectile or real-world guidance model. The game shows the launch disturbance and aftermath. It has no followable projectile, compartment interior, spoken crew voices or human campaign trial.
+- A time-compressed impact may pass between rendered frames. Some effects use the renderer clock, so they can keep moving during manual pause. The public rival camera can cross long distances quickly. The sinking roll begins when rendered. Software graphics are slow.
 - The sector sheet and the departure record have no backup. One manual save is shared across all modes. An earlier checkpoint can replace campaign progress after a warning and a completed encounter. Mobile orders require scrolling. The compressed map legend is small.
 
 - External rendering is very slow on the Linux software renderer. Use Chart for responsive orders there. WebGL2 required for orbit. Waterline transitions are abrupt. Contact models are simplified. No aircraft, interiors or full weather effects.

@@ -15,3 +15,7 @@ Both missions share the manual slot and its fallback. Glass Tide saves from 0.3 
 The separate `abyss.dock.1` record holds a winning Glass Tide snapshot for departure. The dock decoder rejects unfinished patrols, losses, second missions and out-of-range carryover. A malformed dock record cannot replace or invalidate a manual save. There is no second copy of the dock record.
 
 For regression, finish Glass Tide, choose each refit and save during the passage. Check resumed gate timing, ferry progress and resources. Save tests exercise both refits and recovery across mission boundaries. Schema validation targets malformed state and cannot prove that a plausible record came from a real playthrough.
+
+## North Line
+
+The campaign checkpoint in abyss.line.1 records the strategic board, deployment number, damage model, seed and remaining stores. It advances on a completed patrol or refit. A manual patrol snapshot in abyss.1 additionally preserves pending events, random state, repair work, both compartment models and the public rival. A stale checkpoint displays a warning before resuming. The internal watch prototype is incompatible with the continuous battle schema. Civil saves from 0.3 retain the previous path. The strategic checkpoint has no independent backup. Run node tools/front-continuity.js to compare serialized and uninterrupted simulations.

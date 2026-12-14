@@ -1,4 +1,5 @@
-import {deploy,contest,choose} from './battle.js'
+import {condition,tickIntegrity} from './integrity.js'
+import {deploy,contest,fire} from './battle.js'
 // Glass Tide. Each tick is one second. Only the chart's contacts are public tracks.
 import * as passage from './passage.js'
 
@@ -92,7 +93,7 @@ function offerRescue(s) {
 
 export function order(s,key,value) {
   if (s.result) return
-  if (s.battle && key==='move') return choose(s,value)
+  if (s.battle && key==='fire')return fire(s,report)
   if (key==='divert') {
     const r=s.rescue
     if (!r || s.rescued) return
@@ -109,8 +110,7 @@ export function order(s,key,value) {
     return
   }
   if (key==='repair') {
-    if (s.repairing || !s.repairs || s.hull>=100) return
-    if(s.battle&&s.battle.due-s.time<=60)s.battle.crewBusy=true
+    if (s.repairing || !s.repairs || (s.hull>=100&&!condition(s.battle?.own??{}).flooding)) return
     s.repairs--
     s.repairing=60
     s.targetSpeed=0
@@ -183,9 +183,11 @@ function observe(s) {
 
 function helm(s) {
   const delta=(s.targetHeading-s.heading+540)%360-180
-  s.heading=(s.heading+clamp(delta,-2,2)+360)%360
-  s.depth=approach(s.depth,s.targetDepth,1)
-  s.speed=approach(s.speed,Math.min(s.targetSpeed,s.hull<50?14:28),.5)
+  const faults=s.battle?condition(s.battle.own):null
+  const turn=faults?.slowTurn ? .45 : 2
+  s.heading=(s.heading+clamp(delta,-turn,turn)+360)%360
+  if(!faults?.depthLocked)s.depth=approach(s.depth,s.targetDepth,1)
+  s.speed=approach(s.speed,Math.min(s.targetSpeed,faults?.speedLimited?5:s.hull<50?14:28),.5)
   move(s,s.heading,s.speed*.514444)
   if (s.repairing && !--s.repairing) {
     s.hull=Math.min(100,s.hull+25)
@@ -260,10 +262,11 @@ export function step(s) {
   s.time++
   s.storm=s.operation ? .8+.16*Math.sin(s.time/155) : .35+.6*Math.sin(s.time/570)**2
   if (!s.operation && s.time===450) report(s,'Heavy seas building. Stay at least 15 m below.')
+  const working=!!s.repairing
   helm(s)
   if(s.battle){
     damage(s)
-    contest(s,report,finish,random)
+    contest(s,report,finish,random,working)
     return
   }
   if (s.operation) passage.sail(s,move)
@@ -284,11 +287,13 @@ export function step(s) {
 export function forecast(s){
   const boat={x:s.x,y:s.y,heading:s.heading,depth:s.depth,speed:s.speed,
     targetHeading:s.targetHeading,targetDepth:s.targetDepth,targetSpeed:s.targetSpeed,
-    hull:s.hull,repairing:s.repairing,log:[]}
+    hull:s.hull,repairing:s.repairing,battle:s.battle?{own:{...s.battle.own}}:null,log:[]}
   const points=[]
   let warning
   for(let t=1;t<=360;t++){
+    const working=!!boat.repairing
     helm(boat)
+    if(working&&boat.battle)tickIntegrity(boat.battle.own,true)
     if(!warning){
       const bank=s.hazards.find(h=>boat.depth>h.limit && range(boat,h)<h.radius)
       if(bank)warning={x:boat.x,y:boat.y,t,name:bank.name,limit:bank.limit}

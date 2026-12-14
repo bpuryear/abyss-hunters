@@ -314,6 +314,36 @@ void main(){
 }`
 // Two independent world-space effects. A cloud remains at the reported
 // impact, while newly shed bubbles follow the moving boat.
+// Short-lived air disturbance for the launch cue. Decorative particles only.
+function departureFoam(scene){
+ const count=560,xyz=new Float32Array(count*3)
+ const geometry=new T.BufferGeometry()
+ const position=new T.BufferAttribute(xyz,3)
+ geometry.setAttribute('position',position)
+ const foam=new T.Points(geometry,new T.PointsMaterial({
+   size:.38,color:0xcbf5fc,transparent:true,depthWrite:false,opacity:0
+ }))
+ foam.frustumCulled=false
+ scene.add(foam)
+ let stamp=null,start=0
+ return (b,time,t)=>{
+   foam.visible=false
+   if(!b||b.departure<0||time-b.departure>8){stamp=null;return}
+   if(stamp!==b.departure){stamp=b.departure;start=t}
+   const age=t-start
+   if(age>4)return
+   for(let i=0;i<count;i++){
+     const f=i/count,phase=i*2.39996
+     const r=(.8+f*2.5)*(1+age*.6)
+     position.setXYZ(i,Math.cos(phase)*r,2+age*(1.4+f*2.1)+Math.sin(phase)*r,
+       -46-f*(12+33*age)+Math.sin(i)*2)
+   }
+   position.needsUpdate=true
+   foam.material.opacity=.84*(1-age/4)
+   foam.visible=true
+ }
+}
+
 function damagePlume(scene){
  const count=2100,burstCount=1300
  let seed=113
@@ -522,6 +552,7 @@ export function createOcean(canvas){
    ev.preventDefault()
    r=T.MathUtils.clamp(r*Math.exp(ev.deltaY*.001),64,224)
  },{passive:false})
+ const foam=departureFoam(scene)
  const contacts=new Map()
  const origin=new T.Vector3(),target=new T.Vector3()
  let transit=0,focusAngle=0,sunkAt=null,previousTime=-1,effects
@@ -627,6 +658,7 @@ export function createOcean(canvas){
        m.position.y+=.68*motion*Math.sin(phase*1.5)
      }
    }
+   foam(b,s.time,t)
    let shake=0
    if(b||effects){
      effects??=[damagePlume(scene),damagePlume(scene)]

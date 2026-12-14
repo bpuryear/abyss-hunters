@@ -1,21 +1,16 @@
-// Save across watch boundaries, with crew, repair and pending-attack state in play.
+// Save across pending events, with crew, repair and pending-attack state in play.
 import assert from 'node:assert/strict'
 import {newFront,advance,threat} from '../front.js'
 import {sortie,order,step} from '../sim.js'
 import {loadPatrol,savePatrol} from '../save.js'
-import {moves} from '../battle.js'
+import {condition} from '../integrity.js'
 const total=Number(process.env.CAMPAIGNS||128)
 const storage={getItem(k){return this[k]},setItem(k,v){this[k]=v}}
 const stats={campaigns:total,patrols:0,ticks:0,saves:0,pending:0,repairs:0,victories:0}
 function update(s){
   const b=s.battle
-  if(s.time===197)order(s,'speed',0)
-  if(s.time===b.due-30){
-    if(s.hull<60&&s.repairs)order(s,'repair')
-    const choice=b.pending?'commit':b.ammo&&b.round%3!==1?'torpedo':b.intent==='strike'?'brace':'press'
-    assert.ok(moves.includes(choice))
-    order(s,'move',choice)
-  }
+  if(s.time%11===0)order(s,'fire')
+  if(condition(b.own).flooding&&s.time%7===0)order(s,'repair')
   step(s)
 }
 for(let i=0;i<total;i++){
@@ -28,7 +23,7 @@ for(let i=0;i<total;i++){
     while(!s.result){
       update(s);update(clone)
       stats.ticks++
-      if(!s.result&&(s.time%67===0||s.time===s.battle.due-1)){
+      if(!s.result&&(s.time%67===0||s.time===s.battle.pending-1||s.time%23===0)){
         assert.ok(savePatrol(clone,storage))
         const {state,recovered}=loadPatrol(storage)
         assert.ok(state&&!recovered)
@@ -39,7 +34,7 @@ for(let i=0;i<total;i++){
       }
     }
     assert.deepEqual(s,clone)
-    c=advance(c,index,{win:s.result==='win',ammo:s.battle.ammo,hull:s.hull,repairs:s.repairs})
+    c=advance(c,index,{win:s.result==='win',ammo:s.battle.ammo,systems:s.battle.own,hull:s.hull,repairs:s.repairs})
   }
   if(c.result==='win')stats.victories++
 }

@@ -1,3 +1,5 @@
+import {hullState} from './campaign.js'
+import {condition} from './integrity.js'
 const instruments = [
   {key:'heading', title:'Heading', unit:'°', max:359, interval:10, marks:{0:'N',90:'E',180:'S',270:'W',360:'N'}},
   {key:'speed', title:'Speed', unit:' kn', max:28, interval:1, marks:{0:'0',6:'6',12:'12',18:'18',24:'24',28:'28'}},
@@ -31,7 +33,7 @@ function panel(d) {
   }
   return `<section class="instrument">
     <div class="dial-head"><label for="${d.key}">${d.title}</label>
-      <span class="actual" id="${d.key}Val"></span><span class="ordered">Set <span></span></span></div>
+      <span class="actual" id="${d.key}Val"></span><span class="ordered"><span></span></span></div>
     <div class="control-line">
       <button aria-label="Decrease ${d.key}">−</button>
       <div class="tape">
@@ -71,12 +73,12 @@ export function mountHelm(container,command){
     return s=>{
       const value=key==='heading'?Math.round(s[target])%360:s[target]
       input.value=value
-      const blocked=key==='speed'&&!!s.repairing
+      const blocked=key==='speed'&&!!s.repairing||key==='depth'&&!!s.battle?.own.trim
       input.disabled=blocked
       down.disabled=blocked||(key!=='heading'&&value<=0)
       up.disabled=blocked||(key!=='heading'&&value>=max)
       actual.textContent=display(d,s[key])
-      requested.textContent=blocked?'Locked':display(d,value)
+      requested.textContent=blocked?'Locked':'Set '+display(d,value)
       root.style.setProperty('--reading',Math.min(100,s[key]/max*100)+'%')
       root.classList.toggle('pending',value!==Math.round(s[key])||blocked)
     }
@@ -87,11 +89,15 @@ export function mountHelm(container,command){
     panels.forEach(update=>update(s))
     needle.setAttribute('transform','rotate('+s.heading+')')
     bug.setAttribute('transform','rotate('+s.targetHeading+')')
-    hull.textContent=Math.ceil(s.hull)+'%'
+    hull.textContent=hullState(s)
+    hull.style.color=hullState(s)==='Sound'?'var(--mint)':'#ff9b78'
     bar.style.width=s.hull+'%'
     bar.style.background=s.hull<50?'#ef8969':s.hull<100?'var(--hot)':'#9ad5b0'
-    repair.title=s.battle&&s.battle.due-s.time<=60?'Repairs forfeit the next order, including a pending attack.':'Stop engines for 60 seconds and restore up to 25 hull points'
-    repair.disabled=!!s.repairing||!s.repairs||s.hull===100
-    repair.textContent=s.repairing?'Repairing '+s.repairing+' s':s.battle&&s.battle.due-s.time<=60?'Skip & repair':'Repair ('+s.repairs+')'
+    const leak=s.battle&&condition(s.battle.own).flooding
+    repair.title='Stop engines and assign the crew to repairs for one minute'
+    repair.disabled=!!s.repairing||!s.repairs||s.hull===100&&!leak
+    repair.textContent=s.repairing?'Repairing '+s.repairing+' s':'Repair ('+s.repairs+')'
+    if(s.battle)bar.style.width=leak?'35%':s.hull<50?'20%':s.hull<100?'65%':'100%'
+    if(leak)bar.style.background='#ef8969'
   }
 }

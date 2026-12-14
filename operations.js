@@ -23,7 +23,7 @@ export function dockOrders(rush,yard){
     const op=s.operation
     return `<button class="departure" data-act="${op.refit}">
       <strong>${description}</strong>
-      <span>${Math.ceil(s.hull)}% hull · ${s.repairs} repair${s.repairs===1?"":"s"}</span>
+      <span>${s.hull<50?"Critical hull":s.hull<100?"Damaged hull":"Sound hull"} · ${s.repairs} repair${s.repairs===1?"":"s"}</span>
       <span>West buoy by ${clock(op.gates[0].by)}</span>
     </button>`
   }

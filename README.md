@@ -1,8 +1,8 @@
 # Project Abyss • North Line
 
-Command Sable in a fictional North Atlantic submarine conflict. The seeded, five-sector campaign runs for up to twelve turns. Decide where to fight and when to risk a refit. Hull, repair kits and torpedoes carry between battles. Combat uses abstract simultaneous orders. Two linked civil patrols remain available separately.
+Command Sable in a fictional North Atlantic submarine conflict. The seeded, five-sector campaign runs for up to twelve turns. Decide where to fight and when to risk a refit. Hull, repair kits and torpedoes carry between battles. Combat runs in real time with fictional outcomes and persistent compartment failures. Two linked civil patrols remain available separately.
 
-[Campaign chart](docs/evidence/v4/north-orders.png) · [Battle](docs/evidence/v4/north-commit.png) · [Known limitations](docs/KNOWN_ISSUES.md)
+[Campaign chart](docs/evidence/realtime/rt-orders.png) · [Battle](docs/evidence/realtime/rt-damage.png) · [Known limitations](docs/KNOWN_ISSUES.md)
 
 ## Play
 
@@ -15,7 +15,7 @@ npm run dev -- --port 3000
 
 Open http://localhost:3000 and select North Line campaign and choose a sector. Use T to cycle 1–32× and Space to pause for orders. Click the chart to steer, drag to pan and scroll to zoom. V toggles the orbit view. Drag there to rotate. Esc opens settings, restart and the single local save slot. Continue from the same browser and origin. Avoid private browsing for saves.
 
-In North Line, Sable starts underway. Stop inside the gold sector when the game pauses. Read Battle orders for the simultaneous watch rules. Each resolved watch pauses the game. Review the rival’s next action and your selected order before pressing Space. The campaign saves between deployments. To preserve a watch in progress, save in the patrol menu.
+In North Line, encounters start at 1×. Choose External and switch between the two vessel names. Fire torpedo is a fictional game action. Both boats remain in motion and damage evolves continuously while you review reports and assign repairs. Control Sable from either view. The clock stops when you explicitly pause, open a dialog or hide the tab. The strategy map advances once per patrol or refit. To keep an encounter in progress, save in the patrol menu.
 
 For the optional Glass Tide patrol, enter the gold circle, then set course to the recorder when the watch pauses. Slow at 1.1 km, recover the log and set a new course, speed and depth for the return. Keep an eye on the depth numbers in the hatched areas. [Full rules](docs/GAME_DESIGN.md).
 
@@ -44,4 +44,4 @@ With the server running, use `RESCUE=1 node tools/patrol.js` for the rescue bran
 
 ## 0.4 campaign checks
 
-Run `node tools/north.js` against the running game to play a full campaign with a mid-decision reload. Run `node tools/front-continuity.js` for save equivalence and `node tools/balance.js 256` or `node tools/balance.js 256 flex` for policy sweeps. Run `node tools/operation.js` for the second civil patrol with a winning first-leg fixture. Set FULL=1 to drive both legs through the browser. Run `node tools/fleet-profile.js` against the development server for synthetic model captures.
+Run `node tools/north.js` against the running game to play a full campaign with a reload during an unresolved event. Use SEA=1 for the separate exterior test. Run `node tools/front-continuity.js` for save equivalence and `node tools/balance.js 256` or `node tools/balance.js 256 flex` for policy sweeps. Run `node tools/operation.js` for the second civil patrol with a winning first-leg fixture. Set FULL=1 to drive both legs through the browser. Run `node tools/fleet-profile.js` against the development server for synthetic model captures.

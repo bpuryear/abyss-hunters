@@ -1,0 +1,60 @@
+idle {
+  wins: 0,
+  N: 128,
+  campaign: 0,
+  cease: 0,
+  lostShip: 128,
+  bw: 0,
+  bouts: 128,
+  battle: 0,
+  sunk: 0,
+  refits: 0,
+  fullSector: 0,
+  structuralLoss: 100,
+  seconds: 293.796875
+}
+immediate {
+  wins: 43,
+  N: 128,
+  campaign: 33.6,
+  cease: 102,
+  lostShip: 3,
+  bw: 722,
+  bouts: 725,
+  battle: 99.6,
+  sunk: 722,
+  refits: 714,
+  fullSector: 154,
+  structuralLoss: 0.41379310344827586,
+  seconds: 122.88275862068966
+}
+repair {
+  wins: 44,
+  N: 128,
+  campaign: 34.4,
+  cease: 104,
+  lostShip: 1,
+  bw: 728,
+  bouts: 729,
+  battle: 99.9,
+  sunk: 728,
+  refits: 720,
+  fullSector: 154,
+  structuralLoss: 0.13717421124828533,
+  seconds: 123.41975308641975
+}
+conserve {
+  wins: 4,
+  N: 128,
+  campaign: 3.1,
+  cease: 1,
+  lostShip: 124,
+  bw: 248,
+  bouts: 374,
+  battle: 66.3,
+  sunk: 251,
+  refits: 88,
+  fullSector: 64,
+  structuralLoss: 33.155080213903744,
+  seconds: 282.52139037433153
+}

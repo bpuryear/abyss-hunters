@@ -1,0 +1,16 @@
+1 Sector secured North Line · Rime Turn 1  Gannet lost. Sable holds Rime.  Rime gained +2. Rime push blocked.  Gannet Sunk Hull Flooding Torpedoes left 0 Next deployment
+3 Sector secured North Line · Hest Turn 3  Shrike lost. Sable holds Hest.  Hest gained +2. Hest push blocked.  Shrike Sunk Hull Sound Torpedoes left 1 Next deployment
+5 Sector secured North Line · Hest Turn 5  Shrike lost. Sable holds Hest.  Hest gained +1. Hest push blocked.  Shrike Sunk Hull Sound Torpedoes left 1 Next deployment
+7 Sector secured North Line · Varg Turn 7  Kite lost. Sable holds Varg.  Varg gained +2. Varg push blocked.  Kite Sunk Hull Sound Torpedoes left 2 Campaign result
+{
+  seed: 1987,
+  turn: 7,
+  front: [ 2, -2, 2, 2, -2 ],
+  hull: 100,
+  repairs: 2,
+  ammo: 2,
+  result: 'win',
+  reason: 'Three sectors secured.',
+  report: 'Varg gained +2. Varg push blocked.',
+  systems: { drive: 0, helm: 0, trim: 0, water: 0, work: 0 }
+}

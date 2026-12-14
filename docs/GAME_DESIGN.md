@@ -2,9 +2,13 @@
 
 A seeded front spans Rime, Sula, Varg, Hest and Narvik. The red arrow forecasts an enemy push. Win there to cancel the push, or fight elsewhere and concede a step. Each successful patrol raises its sector by two steps up to +2. Three fully held sectors decide the war. At turn twelve the sum must be positive for Sable to win. Losing Sable ends the campaign immediately. Refit restores the boat and stores but costs a turn and leaves the push uncontested.
 
-Battle is a fictional simultaneous-order game on the moving chart. Enter the gold circle before the fourth minute. Each subsequent minute the crews resolve another watch. Orders outside lapse and the enemy scores. Three points wins, with ties going to the enemy. A rival at zero strength withdraws. Each rival starts with four strength or five in enemy-leaning sectors. The rival’s next intent depends on the preceding order and seeded chance. Its public marker circles the sector. There is no hidden pursuit simulation in these encounters.
+### Encounters
 
-Press scores unless struck. Brace against a strike to avoid 28 hull damage and regain one focus. A torpedo consumes one store and creates a pending decision. Commit next watch to deal two strength damage and stop an advance, or surrender the attack to do something else. Guard requires a focus to overcome. A new torpedo at enemy match point spends one available focus to deny an advance. Repairs overlapping the next watch consume its order. In-game controls and rules are invented.
+Sable starts inside the disputed sector with a single named rival. Time runs continuously for up to ten simulated minutes. Secure the sector after the rival founders. The encounter can end through loss of Sable, running out of time or holding the sector after the sinking. The strategy board remains a sequence of deployments and refits.
+
+Fire torpedo spends a store. A fictional event timer resolves the outcome separately from helm movement. There is no physical guidance model. Both crews face equipment failures and water ingress. Damage to the drive limits speed, helm faults slow turns and trim faults prevent depth changes. The chart projection accounts for those constraints. The register marks affected compartments. Watch reports persist in the log. A repair takes a minute, consumes a kit and stops propulsion. The crew can seal one fault at a time. Damage and remaining water carry to the next deployment. Refitting clears both.
+
+External view has two orbit subjects, an optional chart and the same crew reports and status display as the chart. The damage diagram and helm always describe Sable. The rival can receive a scripted repair response. Its public orbit and fictional events do not simulate a human opponent.
 
 ## Optional Sound Passage
 

@@ -1,5 +1,5 @@
 import {validFront} from './campaign.js'
-import {moves} from './battle.js'
+import {validIntegrity} from './integrity.js'
 // Keep the original storage key and read earlier Glass Tide snapshots.
 const primary = 'abyss.1'
 const backup = primary + '.backup'
@@ -34,14 +34,13 @@ function validPrior(prior, seed) {
 function validBattle(s){
   const b=s.battle
   return !s.operation && validFront(b.c) && !b.c.result && b.c.hull>0 &&
-    count(b.index,4) && count(b.ammo,b.c.ammo) && count(b.focus,2) &&
-    count(b.round,10) && b.due===240+60*b.round && s.time<b.due &&
-    count(b.ours,2) && count(b.theirs,2) && count(b.strength,5) && b.strength>0 &&
-    typeof b.crewBusy==='boolean' && typeof b.pending==='boolean' && moves.includes(b.choice) &&
-    (b.choice!=='commit'||b.pending) && (b.choice!=='torpedo'||(!b.pending&&b.ammo>0)) &&
-    ['guard','strike','advance'].includes(b.intent) && label(b.rival) &&
-    typeof b.report==='string' && ['contest','approach'].includes(s.phase) &&
-    s.deadline===840 && !s.rescue && !s.result && s.contacts?.length===1 &&
+    count(b.index,4) && count(b.ammo,b.c.ammo) &&
+    validIntegrity(b.own)&&validIntegrity(b.foe)&&count(b.recovery,60)&&typeof b.crewSent==='boolean'&&
+    count(b.pending,630)&&(!b.pending||b.pending>s.time)&&count(b.enemyAt,750)&&
+    bounded(b.departure,s.time,-100)&&bounded(b.lastOwn,s.time,-100)&&bounded(b.lastFoe,s.time,-100)&&
+    count(b.ended,s.time)&&b.sunk===!!b.ended&&label(b.rival)&&
+    typeof b.report==='string'&&['contact','sinking'].includes(s.phase)&&
+    s.deadline===600&&!s.rescue&&!s.result&&s.contacts?.length===1&&
     s.contacts[0].id==='C04' && Array.isArray(s.world?.vessels) && s.world.vessels.length===0
 }
 

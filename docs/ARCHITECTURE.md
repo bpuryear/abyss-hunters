@@ -15,3 +15,9 @@ forecast copies only helm inputs and pose, projects the existing helm function f
 helm.js owns the compass and calibrated range controls. It sends orders through the same order function and reflects actual and requested values separately. chart.js shares focus and selected IDs between full and inset views. terrain.js caches an illustrative contour layer with margins for panning. Repaint when moving beyond the margins or changing viewport or zoom. The forecast remains independent of this decorative relief.
 
 The service record stores up to ten local summaries under history. It records a patrol only when the simulation ends and does not modify loadouts or unlock missions. A browser without persistent storage can still play. The standalone packaging test serves one artifact from memory and rejects any other request.
+
+## 0.4
+
+North Line uses front.js for the separate strategic state and battle.js for continuous encounters. The former advances on debrief or refit. The latter resolves data-only events on the existing one-second clock and never requests a pause. integrity.js supplies a compartment model for both boats. The public C04 track remains in the scene during sinking. The camera can follow either public subject. Diagram and helm always reflect Sable. The UI renders crew messages as text. The map renderer also consumes the forecast with simulated repair effects. The civil operations still use assisted pauses.
+
+The initial watch-order implementation at b9fd405 was removed. Old evidence in evidence/v4 refers to that internal prototype. Use evidence/realtime for the new mode.
