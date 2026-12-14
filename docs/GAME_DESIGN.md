@@ -131,3 +131,7 @@ The chart keeps the boat's condition separate from the orders scroll position. T
 ## Emission history
 
 New bubbles originate at the sides of the scar. Air already released follows the boat's earlier heading and retains its original intensity as it rises. The streams can thin independently and remain visible after a seal for up to seven simulated seconds. The scene uses deterministic particles, small diffuse clouds and highlights. A larger scar remains through the encounter. Other vessels use a simplified trail.
+
+## Listening to the crew
+
+A brief breach transient gives way to sustained water noise. Stereo placement follows the cutaway even when the camera turns. Each compartment has a different combination of low surges and higher spray. Repair work reduces the sound. The last leak sealing releases the chime even if water is still draining. A change to a worse water level during a repair gives a descending warning. Support suspension and resumption use the same sounds as cancellation and acknowledgment. Concurrent main crew events take precedence.

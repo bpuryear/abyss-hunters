@@ -70,6 +70,21 @@ export function createSound() {
     hiss(gain(swell, .23), 360, 1.4, 3 + side)
   }
 
+  // The stereo field follows the cutaway's left-to-right room order.
+  // Keep each loop running out of phase so reopening never restarts a sample.
+  const leaks = ['drive','helm','trim'].map((key,i)=>{
+    const inlet = gain(pan(bed,(i-1)*.62))
+    const spray = gain(inlet,.8)
+    pulse(spray.gain,.61+i*.22,.16)
+    pulse(spray.gain,3.8+i*.63,.085)
+    hiss(spray,1120+i*380,1.14,.38+i*1.78)
+    const surge = gain(inlet,1.35)
+    pulse(surge.gain,.37+i*.057,.49)
+    const throat = hiss(surge,340+i*92,2.45,1.18+i*1.56)
+    pulse(throat.frequency,1.72+i*.39,59)
+    return {key,level:inlet.gain}
+  })
+
   const pump = gain(bed)
   const stroke = gain(pan(pump,-.28),.6)
   pulse(stroke.gain,2.35,.36)
@@ -109,6 +124,12 @@ export function createSound() {
   }
   function cue(name) {
     if (ctx.state === 'suspended') ctx.resume().catch(() => {})
+    if(name==='start'){
+      previous=undefined
+      nextCreak=ctx.currentTime+6
+      nextDamage=nextReport=0
+      reported.clear()
+    }
     if(crewCue(name,master,note,burst))return
     if (name === 'click') {
       burst(master, 2000, .28, .065)
@@ -143,6 +164,10 @@ export function createSound() {
       }
     } else if (name === 'secured') {
       for(const [i,hz] of [392,494,587].entries())note(master,hz,.079,.46+i*.135,.46)
+    } else if (name === 'waterRise') {
+      burst(master,420,.27,.34)
+      note(master,235,.072,0,.46,142)
+      note(master,184,.058,.16,.5,105)
     } else if (name === 'clear') {
       burst(master, 1840, .18, .29)
       note(master, 660, .12, .02, .54)
@@ -166,6 +191,13 @@ export function createSound() {
     fade(bed.gain, paused ? .17 : 1, .14)
     fade(events.gain, paused ? 0 : 1, .04)
     fade(pump.gain,s?.battle?.pumping&&!paused ? .094 : 0,.13)
+    const b=s?.single&&!s.result&&!paused?s.battle:null
+    for(const {key,level} of leaks){
+      const severity=b?.own?.[key]||0
+      const patch=b?.patch?.key===key&&b.patch.remaining
+      const intensity=patch ? .42+.58*patch/30 : s?.repairing ? .75 : 1
+      fade(level,severity?(severity===1 ? .16 : .235)*intensity:0,paused ? .045 : .18)
+    }
     if (!s || paused) return
     const speed = Math.min(1, s.speed / 30)
     const surface = Math.exp(-s.depth / 13)

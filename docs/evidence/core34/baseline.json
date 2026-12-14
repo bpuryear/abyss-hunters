@@ -1,0 +1,171 @@
+{
+  "build": "/workspace/Abyss-0.33.0.html",
+  "readings": {
+    "clear": {
+      "clock": "00:07",
+      "rms": 0.07146434371309751,
+      "upperBand": 0.008569185209826637,
+      "peak": 0.27717486023902893,
+      "elapsed": 5.749841269841269,
+      "frames": [
+        {
+          "state": "running",
+          "sampleRate": 44100,
+          "audioTime": 6.861496598639456,
+          "peak": 0.25198838114738464,
+          "rms": 0.07495908681167271,
+          "upperBand": 0.008775410887757833
+        },
+        {
+          "state": "running",
+          "sampleRate": 44100,
+          "audioTime": 7.270748299319728,
+          "peak": 0.27717486023902893,
+          "rms": 0.06741649823676517,
+          "upperBand": 0.00837018053001745
+        },
+        {
+          "state": "running",
+          "sampleRate": 44100,
+          "audioTime": 7.68,
+          "peak": 0.23735518753528595,
+          "rms": 0.07201744609085464,
+          "upperBand": 0.00856196421170463
+        }
+      ]
+    },
+    "running": {
+      "clock": "01:19",
+      "rms": 0.059737925271732,
+      "upperBand": 0.006948564653191137,
+      "peak": 0.24593189358711243,
+      "elapsed": 4.821043083900227,
+      "frames": [
+        {
+          "state": "running",
+          "sampleRate": 44100,
+          "audioTime": 14.201904761904762,
+          "peak": 0.24593189358711243,
+          "rms": 0.05871149137585256,
+          "upperBand": 0.006804830338833093
+        },
+        {
+          "state": "running",
+          "sampleRate": 44100,
+          "audioTime": 14.602448979591836,
+          "peak": 0.23301167786121368,
+          "rms": 0.06088204492141641,
+          "upperBand": 0.00693245472462416
+        },
+        {
+          "state": "running",
+          "sampleRate": 44100,
+          "audioTime": 15.011700680272108,
+          "peak": 0.22321337461471558,
+          "rms": 0.05962023951792704,
+          "upperBand": 0.007108408896116158
+        }
+      ]
+    },
+    "paused": {
+      "clock": "01:19",
+      "rms": 0.011478173018115377,
+      "upperBand": 0.0012957440015337865,
+      "peak": 0.051904547959566116,
+      "elapsed": 2.3190929705215417,
+      "frames": [
+        {
+          "state": "running",
+          "sampleRate": 44100,
+          "audioTime": 16.590657596371884,
+          "peak": 0.04326692223548889,
+          "rms": 0.011545914328225113,
+          "upperBand": 0.0012695922776340973
+        },
+        {
+          "state": "running",
+          "sampleRate": 44100,
+          "audioTime": 16.991201814058957,
+          "peak": 0.04104822501540184,
+          "rms": 0.011364722455506562,
+          "upperBand": 0.001286409837380658
+        },
+        {
+          "state": "running",
+          "sampleRate": 44100,
+          "audioTime": 17.40045351473923,
+          "peak": 0.051904547959566116,
+          "rms": 0.011523882270614452,
+          "upperBand": 0.0013312298895866042
+        }
+      ]
+    },
+    "muted": {
+      "clock": "01:22",
+      "rms": 0,
+      "upperBand": 0,
+      "peak": 0,
+      "elapsed": 2.3103854875283467,
+      "frames": [
+        {
+          "state": "running",
+          "sampleRate": 44100,
+          "audioTime": 19.28126984126984,
+          "peak": 0,
+          "rms": 0,
+          "upperBand": 0
+        },
+        {
+          "state": "running",
+          "sampleRate": 44100,
+          "audioTime": 19.690521541950112,
+          "peak": 0,
+          "rms": 0,
+          "upperBand": 0
+        },
+        {
+          "state": "running",
+          "sampleRate": 44100,
+          "audioTime": 20.09106575963719,
+          "peak": 0,
+          "rms": 0,
+          "upperBand": 0
+        }
+      ]
+    },
+    "resumed": {
+      "clock": "01:25",
+      "rms": 0.07146726339426383,
+      "upperBand": 0.008580953739383864,
+      "peak": 0.3130713701248169,
+      "elapsed": 2.809614512471658,
+      "frames": [
+        {
+          "state": "running",
+          "sampleRate": 44100,
+          "audioTime": 22.540770975056688,
+          "peak": 0.26375970244407654,
+          "rms": 0.06980381458651314,
+          "upperBand": 0.008682018269072665
+        },
+        {
+          "state": "running",
+          "sampleRate": 44100,
+          "audioTime": 22.941315192743765,
+          "peak": 0.2464417964220047,
+          "rms": 0.06871311156412274,
+          "upperBand": 0.00862870822386209
+        },
+        {
+          "state": "running",
+          "sampleRate": 44100,
+          "audioTime": 23.350566893424038,
+          "peak": 0.3130713701248169,
+          "rms": 0.07588486403215564,
+          "upperBand": 0.008432134725216839
+        }
+      ]
+    }
+  },
+  "errors": []
+}

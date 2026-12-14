@@ -1,0 +1,17 @@
+✔ damage forecast stops at the deadline and respects flooding on the final repair tick (0.993663ms)
+✔ repair completion distinguishes the last seal (8.424208ms)
+✔ repair completion distinguishes remaining leaks (3.848676ms)
+✔ patch completion distinguishes the last seal (2.083871ms)
+✔ patch completion distinguishes remaining leaks (2.96971ms)
+✔ water crossing the high threshold during repairs never signals all clear (2.157003ms)
+✔ support completion acknowledges work even when the water reaches zero (1.664444ms)
+✔ flooded workroom suspends once and acknowledges resumption as the water falls (1.261211ms)
+✔ loss on the final repair tick cannot play a seal chime (2.948749ms)
+ℹ tests 197
+ℹ suites 0
+ℹ pass 197
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2531.243185

@@ -55,10 +55,20 @@ export function contest(s,report,finish,random,working){
   let rivalEvent
   b.cue=''
   const held=suspended(s)
+  const hadLeak=working&&condition(b.own).flooding
+  const priorWater=b.own.water
   const ownUpdate=tickIntegrity(b.own,working,b.priority,b.pumping)
   if(working&&!s.repairing)delete b.priority
-  if(ownUpdate)message(s,report,ownUpdate,working?'clear':'')
-  if(!s.hull||condition(b.own).lost){
+  const damage=condition(b.own)
+  if(ownUpdate){
+    let cue=''
+    if(s.hull&&!damage.lost){
+      if(hadLeak&&!s.repairing)cue=damage.flooding?'crewAck':'clear'
+      else if(working&&b.own.water>priorWater)cue='waterRise'
+    }
+    message(s,report,ownUpdate,cue)
+  }
+  if(!s.hull||damage.lost){
     s.hull=0
     return finish(s,'loss','Sable lost. '+(s.damage||'Flooding overwhelmed the crew.'))
   }
@@ -67,14 +77,14 @@ export function contest(s,report,finish,random,working){
     if(result){
       b.patch.finished=s.time
       b.patch.result=result
-      message(s,report,'Emergency crew clear. '+result,'clear')
+      message(s,report,'Emergency crew clear. '+result,condition(b.own).flooding?'crewAck':'clear')
     }
   }
   if(s.single&&b.support?.active>=0){
     const blocked=suspended(s)
     const room=workrooms[b.support.active]
     const notice=tickSupport(s)||(blocked!==held&&room+(blocked?' suspended by flooding.':' resumed.'))
-    if(notice)message(s,report,notice,"clear")
+    if(notice)message(s,report,notice,b.cue||(blocked?'crewCancel':'crewAck'))
   }
   if(b.assigned)return runTheatre(s,report,finish,random)
   if(!b.ended){

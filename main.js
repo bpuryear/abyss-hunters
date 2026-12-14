@@ -888,7 +888,7 @@ const actions={
       if(sheet.isConnected)sheet.querySelector('.inspectHint').textContent='3D unavailable · Plan view'
     })
   },
-  patch:()=>{if(order(s,'patch')){stopReason='';processCrew()}refresh()},
+  patch:()=>{if(order(s,'patch')){stopReason='';sound.cue('crewStart');processCrew()}refresh()},
   declinePatch:()=>{if(order(s,'declinePatch'))stopReason='';refresh()},
   pump:()=>{order(s,'pump');refresh()},
   repair:()=>{
@@ -897,7 +897,16 @@ const actions={
     }
     actions.acceptRepair()
   },
-  acceptRepair:()=>{panel.close();order(s,'repair');if(s.repairing)processCrew();refresh()},
+  acceptRepair:()=>{
+    panel.close()
+    const busy=s.repairing
+    order(s,'repair')
+    if(!busy&&s.repairing){
+      if(s.single)sound.cue('crewStart')
+      processCrew()
+    }
+    refresh()
+  },
   level:()=>{if(s.goal.level!==undefined&&!s.battle.own.trim)order(s,'depth',s.goal.level);refresh()},
   changeLane:()=>actions.switchLane(),
   cuts:()=>{prefs.followHits=!prefs.followHits;options();refresh()},

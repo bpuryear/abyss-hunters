@@ -179,3 +179,9 @@ After building the offline file run `node tools/layout32.mjs`, `node tools/inspe
 ### 0.33 · Underwater damage
 
 In External, watch bubbles leave the damaged plating and spread out behind the moving boat. Once a leak is sealed the last air keeps rising while the scar remains. Run `node tools/leak33.mjs` with the offline build to capture both breaches and the patch. Run `RESUME=1 OUT=results/resume33 node tools/leak33.mjs` to compare paused views before and after a save at 01:33.
+
+### 0.34 · Listening for flooding
+
+In Single battle, stereo water sounds follow the diagram from left to right. Drive is on the left, Helm in the center and Trim on the right. The sound fades while the crew patches that room. The seal chime means all leaks have closed. Water may still be draining. A shorter acknowledgment means a crew finished a task while other work may remain.
+
+Run `node tools/audio34.mjs` against the offline build for live audio checks. `WAV=/tmp/flood.wav node tools/floodmix34.mjs` renders a ten-second stereo demonstration with a controlled sequence of leaks, a pause, a seal and mute. `node tools/crew-audio-check.js` measures crew cues separately.
