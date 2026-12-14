@@ -1,5 +1,5 @@
 import {hullState} from './campaign.js'
-import {condition} from './integrity.js'
+import {unsafeRepair,condition,waterFlow,waterLevel,pumpLimit} from './integrity.js'
 const instruments = [
   {key:'heading', title:'Heading', unit:'°', max:359, interval:10, marks:{0:'N',90:'E',180:'S',270:'W',360:'N'}},
   {key:'speed', title:'Speed', unit:' kn', max:28, interval:1, marks:{0:'0',6:'6',12:'12',18:'18',24:'24',28:'28'}},
@@ -52,7 +52,8 @@ export function mountHelm(container,command){
     <section class="damage-panel">
       <div class="dial-head"><span>Sable · Hull</span><span class="actual" id="hull"></span></div>
       <div class="integrity"><div></div></div>
-      <button data-act="repair"></button>
+      <div id="bilge" hidden><span></span><div class="level"><i></i></div></div>
+      <div class="damage-actions"><button data-act="pump" aria-pressed="false" hidden></button><button data-act="repair"></button></div>
     </section>`
   const find=q=>container.querySelector(q)
   const compass=find('.gyro')
@@ -80,11 +81,12 @@ export function mountHelm(container,command){
       up.disabled=blocked||(key!=='heading'&&value>=max)
       actual.textContent=display(d,s[key])
       const cooling=key==='speed'&&s.battle?.drive?.cooldown
-      requested.textContent=blocked?'Locked':cooling?'→ '+Math.min(value,s.battle.own.drive?5:8)+' kn':'Set '+display(d,value)
+      requested.textContent=blocked?'Locked':key==='speed'&&s.battle?.pumping?'Set '+value+' · Max '+pumpLimit:cooling?'→ '+Math.min(value,s.battle.own.drive?5:8)+' kn':'Set '+display(d,value)
       root.style.setProperty('--reading',Math.min(100,s[key]/max*100)+'%')
       root.classList.toggle('pending',value!==Math.round(s[key])||blocked)
     }
   })
+  const pump=find('[data-act=pump]'), bilge=find('#bilge')
   const hull=find('#hull'), repair=find('[data-act=repair]'), bar=find('.integrity div')
   const needle=find('.gyro-actual'), bug=find('.gyro-order')
   const thermal=find('.thermal'),readout=thermal.firstChild,cruise=thermal.lastChild
@@ -107,10 +109,25 @@ export function mountHelm(container,command){
     bar.style.width=s.hull+'%'
     bar.style.background=s.hull<50?'#ef8969':s.hull<100?'var(--hot)':'#9ad5b0'
     const leak=s.battle&&condition(s.battle.own).flooding
-    repair.title='Stop engines and assign the crew to repairs for one minute'
+    const b=s.battle
+    pump.hidden=!b
+    bilge.hidden=!b
+    if(!bilge.hidden){
+      const flow=waterFlow(b.own,s.repairing,b.pumping)
+      const trend=!leak&&!b.own.water?'Dry':flow<0?'Falling':flow>0?'Rising':'Holding'
+      const percent=Math.floor(waterLevel(b.own)*100)
+      bilge.firstChild.textContent='Water '+(percent===0&&b.own.water?'<1':percent)+'% · '+trend
+      bilge.lastChild.firstChild.style.width=percent+'%'
+      bilge.classList.toggle('rising',flow>0)
+      pump.disabled=!leak||!!s.repairing
+      pump.setAttribute('aria-pressed',!!b.pumping)
+      pump.textContent=b.pumping?'Stop pump':'Pump · '+pumpLimit+' kn'
+      pump.title=b.pumping?'Stop pumps and resume the ordered speed (B)':'Slow flooding at up to '+pumpLimit+' kn. Leaks remain until repaired (B)'
+    }
+    repair.title=(b?.pumping?'Stop pumps and engines':'Stop engines')+' and assign the crew to repairs for one minute'
     repair.disabled=!!s.repairing||!s.repairs||s.hull===100&&!leak
     repair.textContent=s.repairing?'Repairing '+s.repairing+' s':
-      !s.repairs?'No kits':'Repair · '+s.repairs+(s.repairs===1?' kit':' kits')
+      !s.repairs?'No kits':b&&unsafeRepair(b.own)?'Repair risk':'Repair · '+s.repairs+(s.repairs===1?' kit':' kits')
     bar.parentElement.hidden=!!s.battle
   }
 }

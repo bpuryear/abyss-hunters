@@ -3,9 +3,10 @@ const names={drive:'Drive',helm:'Helm',trim:'Trim'}
 const keys=Object.keys(names)
 const effects={drive:'speed limited',helm:'slow turns',trim:'depth locked'}
 const full=600
+export const waterLevel=m=>m.water/full
 const marks=m=>m.drive+m.helm+m.trim
 const stage=m=>m.water>=full?'Lost':!marks(m)?(m.water?'Draining':'Dry'):
-  m.water>=420?'Critical':m.water>=240?'Rising':'Leaking'
+  m.water>=420?'Critical':m.water>=240?'High':'Leaking'
 
 export function integrity(){
   return {drive:0,helm:0,trim:0,water:0,work:0}
@@ -48,13 +49,24 @@ export function repairPlan(m,priority){
   return {key:k,name:names[k],effect:m[k]===2?'stabilize only':'restore '+benefit}
 }
 
-export function tickIntegrity(m,repairing,priority){
+export const pumpLimit=4
+export function waterFlow(m,repairing,pumping){
+  const n=marks(m)
+  const incoming=n===0?-4:n===1?1:n===2?3:10
+  const flow=incoming-(repairing?2:pumping?3:0)
+  return Math.max(-m.water,flow)
+}
+// Flooding is checked before the last repair tick seals a leak.
+export function unsafeRepair(m){
+  return m.water+60*waterFlow(m,true,false)>=full
+}
+export function tickIntegrity(m,repairing,priority,pumping=false){
   if(m.water>=full)return ''
   const prior=stage(m)
   const n=marks(m)
   // A crew at work slows the clock but cannot hold back a major flood.
-  const flow=n===0?-4:n===1?1:n===2?3:10
-  m.water=Math.max(0,Math.min(full,m.water+flow-(repairing?2:0)))
+  const flow=waterFlow(m,repairing,pumping)
+  m.water=Math.max(0,Math.min(full,m.water+flow))
   if(m.water===full)return 'Flooding overwhelmed the boat.'
   m.work=repairing?m.work+1:0
   if(m.work===60){
@@ -69,7 +81,7 @@ export function tickIntegrity(m,repairing,priority){
   }
   if(prior===stage(m))return ''
   if(m.water===0 && !n)return 'Compartments dry.'
-  if(!n || flow<(repairing?2:0))return 'Water level falling.'
+  if(!n || flow<0)return 'Water level falling.'
   return stage(m)==='Critical'?'Flooding critical.':'Water rising.'
 }
 

@@ -69,6 +69,11 @@ export function createSound() {
     hiss(gain(swell, .23), 360, 1.4, 3 + side)
   }
 
+  const pump = gain(bed)
+  const stroke = gain(pan(pump,-.28),.6)
+  pulse(stroke.gain,2.35,.36)
+  osc(stroke,86,'triangle').start()
+  hiss(gain(stroke,4),510,2,1.4)
   const drive = gain(bed)
   const motor = gain(drive, .78)
   const rotor = osc(gain(motor, .18), 1)
@@ -156,6 +161,7 @@ export function createSound() {
     fade(master.gain, document.hidden ? 0 : volume, .035)
     fade(bed.gain, paused ? .17 : 1, .14)
     fade(events.gain, paused ? 0 : 1, .04)
+    fade(pump.gain,s?.battle?.pumping&&!paused ? .094 : 0,.13)
     if (!s || paused) return
     const speed = Math.min(1, s.speed / 30)
     const surface = Math.exp(-s.depth / 13)

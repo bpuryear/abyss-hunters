@@ -53,7 +53,7 @@ export function renderUnits(s,focusId,$,act){
   }
   const task=b.secured?withdrawal(s):assignment.task+'. Return via '+s.goal.name+'.'
   $('objective').textContent=task
-  $('phase').textContent='Day '+b.c.turn+' / 5'
+  $('phase').textContent=s.single?'Single battle':'Day '+b.c.turn+' / 5'
   $('liveLeg').querySelector('p').textContent=task
   $('progress').hidden=true
   $('count').textContent=b.secured?'Return ordered':b.rival+' assigned'

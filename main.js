@@ -9,7 +9,7 @@ import {band,inBand} from './sector.js'
 import {raceHold} from './rival.js'
 import {readFront,writeFront} from './checkpoint.js'
 import {diagram} from './diagram.js'
-import {modules,condition,repairPlan} from './integrity.js'
+import {unsafeRepair,waterLevel,modules,condition,repairPlan} from './integrity.js'
 import {newFront,advance,sectors} from './front.js'
 import {validFront,hullState,command,doctrine} from './campaign.js'
 import {inside} from './battle.js'
@@ -267,8 +267,8 @@ function refresh(){
     priority.disabled=!!s.repairing
     for(let i=0;i<3;i++)priority.options[i+1].disabled=!list[i].bad
     priority.value=String(b.priority??-1)
-    const key=JSON.stringify(list)
-    if(register!==key){$('cutaway').innerHTML=diagram(list);register=key}
+    const key=JSON.stringify(list)+b.own.water
+    if(register!==key){$('cutaway').innerHTML=diagram(list,waterLevel(b.own));register=key}
     $('count').textContent=b.rival+' · '+(b.sunk?'Sunk':condition(b.foe).flooding?'Flooding':b.race?.seconds?'On station':'Under way')
     $('progress').hidden=true
     act('course').textContent=inside(s)?'Battle orders':'Steer for '+s.goal.name
@@ -286,7 +286,7 @@ function refresh(){
     if(b.assigned){
       renderUnits(s,focusId,$,act)
       const strip=$('dispatch')
-      strip.firstElementChild.textContent=b.secured?'Withdrawal':'Day '+b.c.turn+' / 5'
+      strip.firstElementChild.textContent=b.secured?'Withdrawal':s.single?'Single battle':'Day '+b.c.turn+' / 5'
       strip.children[1].textContent=$('objective').textContent
       strip.lastElementChild.textContent='Sable · '+$('faults').textContent
       strip.classList.toggle('urgent',list.some(m=>m.bad))
@@ -420,6 +420,7 @@ function records(){
 }
 // Replaying a leg preserves the operation seed and the cost of the departure choice.
 function replay(){
+  if(s.single)return actions.single()
   start(s.battle?sortie(s.battle.c,s.battle.index):s.operation?nextPatrol({...s.operation.prior,result:'win'},s.operation.refit):create(s.seed))
 }
 function dock(){
@@ -438,6 +439,13 @@ function timeSheet(b){
 }
 function summary(){
   const won=s.result==='win'
+  if(s.single){
+    show(won?'Passage cleared':'Battle lost',
+      '<p id="reason"></p><div class="summary"><span>Time under way</span><b>'+clock(s.time)+'</b><span>Sable</span><b>'+hullState(s)+'</b><span>Repair kits left</span><b>'+s.repairs+'</b></div>'+
+      button('single','Fight again')+button('home','Title screen'),'')
+    $('reason').textContent=s.reason
+    return
+  }
   const history=read('history')
   const entry={assignment:s.battle?.assigned,condition:hullState(s),sector:s.battle?.index,time:s.time,win:won,people:s.rescued,hull:s.hull,seed:s.battle?.c.seed??s.seed,passage:!!s.operation,yard:s.operation?.refit==='yard'}
   if(s.battle)entry.outcome=s.reason
@@ -547,7 +555,7 @@ for(const event of ['pointermove','wheel'])$('sea').addEventListener(event,e=>{
 })
 function drawSea(wall,force=false){
   const right=$('battle').offsetWidth
-  const left=$('game').classList.contains('wide')?$('map').offsetWidth:0
+  const left=$('map').offsetWidth
   const sidebar=right?right+14:0
   render(exteriorPose(previousPose,s,acc),visual.time,prefs.eco&&!photo,focusId,sidebar,wall,force,paused,left?left+14:0)
 }
@@ -563,6 +571,10 @@ function capture(){
     setTimeout(()=>URL.revokeObjectURL(url),15000)
   },'image/png')
 }
+const singleOrders=`<p>Norwegian Sea · 1987. Complete the Petrel objective and hold Sable inside the gold return circle for 12 seconds. If traffic closes the passage, wait or use the alternate.</p>
+<p>Drag to orbit, scroll to zoom. Select a ship to follow it. V switches to the chart. Space pauses. O folds orders.</p>
+<p>Press B to run the pumps after a breach. They limit speed to 4 kn and leave the leak open. Repair stops the pumps and engines for one minute and uses one kit. Set speed again afterwards.</p>
+<p>This single encounter can be restarted at any time. It does not change your patrol save or campaign.</p>`
 const actions={
   photo:()=>setPhoto(true),leavePhoto:()=>setPhoto(false),capture,
   switchBoat:()=>{
@@ -572,6 +584,13 @@ const actions={
     refresh()
   },
   campaign,returnLine:campaign,periods,inspectHull,
+  single:()=>{
+    const state=sortie(newTheatre(1987,2),0)
+    state.single=true
+    inset=true
+    start(state)
+    return actions.external()
+  },
   enterPeriod:()=>{theatre=board(period);showTheatre()},
   theatre:()=>{theatre=s?.battle?.assigned?board(s.battle.c.region):!s&&!panel.open?board():theatre;period=theatre.region??period;showTheatre()},
   refitTheatre:()=>{
@@ -630,7 +649,7 @@ const actions={
   },
   mute:()=>{prefs.muted=!prefs.muted;options()},
   full:async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{show('Fullscreen unavailable','Try opening the game in a separate browser window.')} },
-  brief:()=>s?.battle?show('Battle orders',s.battle.assigned?theatreOrders:doctrine):s?.operation?show('Sound Passage',passageBrief(s)):show('Operation Glass Tide',`<label>North Atlantic · 17 October 1987</label>
+  brief:()=>s?.battle?show('Battle orders',s.single?singleOrders:s.battle.assigned?theatreOrders:doctrine):s?.operation?show('Sound Passage',passageBrief(s)):show('Operation Glass Tide',`<label>North Atlantic · 17 October 1987</label>
   <p>The survey ship Runa has gone silent. Take Sable to her last report, retrieve the recorder before Kestrel claims it, then return within 45 minutes.</p>
   <p><strong>Recovery.</strong> Stay in the marked circle for 35 seconds. At the recorder, hold 30–60 m and slow to 6 kn or less for 90 seconds. Start slowing about 1 km out.</p>
   <p><strong>Optional rescue.</strong> Return directly or divert for six survivors. Stop inside the rescue circle, wait for Wren and surface for 90 seconds. Heavy seas can still damage Sable.</p>
@@ -650,11 +669,11 @@ const actions={
     $('scale').value=prefs.scale;$('scale').onchange=e=>{prefs.scale=+e.target.value;options()}
     $('volume').oninput=e=>{prefs.volume=e.target.value/100;options()}
   },
-  menu:()=>show('Patrol paused',button('save','Save patrol')+button('settings','Settings')+button('restart','Restart patrol')+button('quit','Return to title'),'Resume'),
+  menu:()=>show(s.single?'Single battle paused':'Patrol paused',(s.single?'<p>This encounter is unsaved. Your patrol checkpoint stays intact.</p>':button('save','Save patrol'))+button('settings','Settings')+button('restart','Restart patrol')+button('quit','Return to title'),'Resume'),
   close:()=>panel.close(),
   save:()=>{const ok=savePatrol(s);sound.cue('save');show(ok?'Patrol saved':'Storage unavailable',ok?'Continue from the title screen on this browser.':'The patrol is still running.','Back to patrol')},
   restart:()=>show('Restart patrol?',button('replay','Discard current run and restart'),'Cancel'),
-  quit:()=>show('Leave patrol?',button('home','Leave without saving')+button('saveHome','Save and leave'),'Cancel'),
+  quit:()=>show('Leave patrol?',button('home','Leave without saving')+(s.single?'':button('saveHome','Save and leave')),'Cancel'),
   home,saveHome:()=>savePatrol(s)?home():actions.save(),
   nextEvent:()=>{
     if(!s.battle?.assigned)return
@@ -668,7 +687,14 @@ const actions={
   ownCam:()=>{focusId=null;refresh()},
   foeCam:()=>{focusId=s.battle.selected||'C04';refresh()},
   fire:()=>{if(order(s,'fire'))sound.cue('departure');refresh()},
-  repair:()=>{order(s,'repair');refresh()},
+  pump:()=>{order(s,'pump');refresh()},
+  repair:()=>{
+    if(s.battle&&unsafeRepair(s.battle.own)){
+      return show('Flooding warning','<p>The crew must leave the pumps for one minute. At the current leak rate, Sable will flood before repairs finish.</p>'+button('acceptRepair','Start repairs anyway'),'Cancel')
+    }
+    actions.acceptRepair()
+  },
+  acceptRepair:()=>{panel.close();order(s,'repair');refresh()},
   level:()=>{if(s.goal.level!==undefined&&!s.battle.own.trim)order(s,'depth',s.goal.level);refresh()},
   switchLane:()=>{order(s,'divert');refresh()},
   guide:guideOrder,
@@ -742,7 +768,7 @@ document.onkeydown=e=>{
     return
   }
   if(external&&e.code==='KeyP'){e.preventDefault();setPhoto(true);return}
-  const a={Space:'pause',KeyO:'fold',KeyM:'wide',KeyN:'nextEvent',KeyT:'rate',KeyV:external?'chart':'external',Escape:'menu'}[e.code]
+  const a={Space:'pause',KeyB:'pump',KeyO:'fold',KeyM:'wide',KeyN:'nextEvent',KeyT:'rate',KeyV:external?'chart':'external',Escape:'menu'}[e.code]
   if(a){e.preventDefault();actions[a]()}
 }
 window.onresize=()=>{if(s)refresh()}

@@ -2,7 +2,7 @@ import {validSortie} from './breakwater.js'
 import {validRace,newRace,raceHold} from './rival.js'
 import {plan,inBand} from './sector.js'
 import {validFront} from './campaign.js'
-import {openBay,validIntegrity} from './integrity.js'
+import {condition,openBay,validIntegrity} from './integrity.js'
 // Keep the original storage key and read earlier Glass Tide snapshots.
 const primary = 'abyss.1'
 const backup = primary + '.backup'
@@ -59,7 +59,8 @@ function validBattle(s){
   const b=s.battle
   return !s.operation && validFront(b.c) && !b.c.result && b.c.hull>0 &&
     count(b.index,4) && validRoute(s,b) && count(b.ammo,b.c.ammo) &&
-    validIntegrity(b.own)&&(b.priority===undefined||openBay(b.own,b.priority))&&validIntegrity(b.foe)&&count(b.recovery,60)&&typeof b.crewSent==='boolean'&&
+    validIntegrity(b.own)&&(b.pumping===undefined||b.pumping===true&&!s.repairing&&condition(b.own).flooding)&&
+    (b.priority===undefined||openBay(b.own,b.priority))&&validIntegrity(b.foe)&&count(b.recovery,60)&&typeof b.crewSent==='boolean'&&
     count(b.pending,630)&&(!b.pending||b.pending>s.time)&&count(b.enemyAt,750)&&
     bounded(b.departure,s.time,-100)&&bounded(b.lastOwn,s.time,-100)&&bounded(b.lastFoe,s.time,-100)&&
     count(b.ended,s.time)&&b.sunk===!!b.ended&&label(b.rival)&&

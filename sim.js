@@ -2,7 +2,7 @@ import {tickDrive} from './drive.js'
 import {weatherAt} from './weather.js'
 import {switchRoute} from './traffic.js'
 import {regions} from './regions.js'
-import {openBay,condition,tickIntegrity} from './integrity.js'
+import {pumpLimit,openBay,condition,tickIntegrity} from './integrity.js'
 import {deploy,contest,fire} from './battle.js'
 // Glass Tide. Each tick is one second. Only the chart's contacts are public tracks.
 import * as passage from './passage.js'
@@ -135,8 +135,18 @@ export function order(s,key,value) {
     else if(openBay(s.battle.own,value))s.battle.priority=value
     return
   }
+  if(key==='pump'){
+    const b=s.battle
+    if(!b||s.repairing||!condition(b.own).flooding)return false
+    if(b.pumping)delete b.pumping
+    else b.pumping=true
+    b.report=b.pumping?'Pumps running. Limited to '+pumpLimit+' kn. Leaks remain.':'Pumps stopped. Speed order resumes.'
+    report(s,b.report)
+    return true
+  }
   if (key==='repair') {
     if (s.repairing || !s.repairs || (s.hull>=100&&!condition(s.battle?.own??{}).flooding)) return
+    if(s.battle?.pumping){delete s.battle.pumping;s.battle.report='Pumps stopped. Crew repairing.'}
     s.repairs--
     s.repairing=60
     s.targetSpeed=0
@@ -225,7 +235,7 @@ function helm(s) {
   s.heading=(s.heading+clamp(delta,-turn,turn)+360)%360
   if(!faults?.depthLocked)s.depth=approach(s.depth,s.targetDepth,1)
   const drive=s.battle?.drive
-  s.speed=approach(s.speed,Math.min(s.targetSpeed,drive?.cooldown?8:28,faults?.speedLimited?5:s.hull<50?14:28),drive?.cooldown&&s.speed>8?1.5:.5)
+  s.speed=approach(s.speed,Math.min(s.targetSpeed,s.battle?.pumping?pumpLimit:28,drive?.cooldown?8:28,faults?.speedLimited?5:s.hull<50?14:28),drive?.cooldown&&s.speed>8?1.5:.5)
   if(drive){
     const notice=tickDrive(drive,Math.min(s.speed,s.targetSpeed))
     if(notice)report(s,s.time+' s · '+notice)
@@ -330,7 +340,7 @@ export function step(s) {
 export function forecast(s){
   const boat={x:s.x,y:s.y,heading:s.heading,depth:s.depth,speed:s.speed,
     targetHeading:s.targetHeading,targetDepth:s.targetDepth,targetSpeed:s.targetSpeed,
-    hull:s.hull,repairing:s.repairing,goal:s.goal,battle:s.battle?{drive:s.battle.drive&&{...s.battle.drive},own:{...s.battle.own},priority:s.battle.priority,guided:s.battle.guided}:null,log:[]}
+    hull:s.hull,repairing:s.repairing,goal:s.goal,battle:s.battle?{pumping:s.battle.pumping,drive:s.battle.drive&&{...s.battle.drive},own:{...s.battle.own},priority:s.battle.priority,guided:s.battle.guided}:null,log:[]}
   const points=[]
   let warning,arrival,trip
   const horizon=s.battle?Math.min(360,s.deadline-s.time):360

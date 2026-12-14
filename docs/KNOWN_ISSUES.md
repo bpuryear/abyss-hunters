@@ -24,3 +24,5 @@
 - 0.18 presents a timed passage on a course chart. Direct steering, a continuous 3D ocean between assignments, and free route plotting remain open. Only the relevant crossing ship carries through to the local roster. Radio reports are text and synthesized cues. Officer identity is stable per campaign, with no personality or crew skill simulation yet.
 - The early-service strategy can avoid scheduled refits. The scripted benchmark stops at the first failed assignment and omits manual repairs. It cannot establish best play. The final tender choice can waste service after the campaign ends.
 - Resume passage reopens the latest strategic stop. Resuming a live local encounter still needs a manual patrol save. A crash mid-passage may lose the latest unsaved ticks. Storage depends on browser support for local files.
+
+- Single battle reuses a fixed encounter. The fictional incident clock and abstract opponent outcomes remain predictable. Water is a shared hull load, separate from the compartment damage marks. A repair warning considers current inflow only. The new pump sound has no listening-panel validation.

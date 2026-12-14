@@ -1,4 +1,12 @@
-# Project Abyss • Historical theatres
+# Project Abyss
+
+Choose **Single battle** for a live, repeatable Norwegian Sea encounter. It opens in External with a chart inset. **Space** pauses, **V** changes view, **O** folds orders and **Esc** lets you restart. The single battle is unsaved and leaves existing patrols intact.
+
+After a breach, check the water trend at the helm. Use **B** or **Pump** to run pumps while moving. Sable slows toward a 4 kn limit and keeps the current speed order. A dry reading can coexist with an open leak. Stop pumping to regain speed. A repair takes the same crew off pumps, stops propulsion and consumes one kit. If flooding would overwhelm the boat before the repair finishes, the game asks before starting work. Later incidents can still change the outcome.
+
+Run `node tools/single.js` and `node tools/pump-watch.js` after the offline build to check entry, pumping, restart, completion and the repair warning.
+
+## Historical theatres
 
 In a desktop browser open **Historical theatres**, select a year, then choose **Open orders**. The three numbered areas correspond to three assignments. Each setting has its own saved five-day operation. Spend a day to deploy or refit. Return through the gold passage and stay there for 12 seconds after completing the objective. Optional encounters and damage affect later patrols. See [fleet register](docs/evidence/v13/era-register0.png) and [exterior](docs/evidence/v13/era-C05.png).
 

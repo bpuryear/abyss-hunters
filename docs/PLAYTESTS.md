@@ -178,3 +178,11 @@ The synthetic controller uses job order 132 at 16 kn and main passages, stopping
 | 901–924, low stores |0|0|73|73|
 
 Supply-only service produced no low-store wins. Restoring compartments after the patrol changed that outcome. The later crossing changes timing and vessel identity, though the fresh fixed-refit test gave the same number of wins. These are scripted comparisons with no evidence yet of player preference. The direct route's small advantage in the first fixed-refit set disappeared on new seeds. See [visual checks](VISUAL_STANDARD.md) for the independent camera failure.
+
+## 0.20 · Core play
+
+A static water graphic gave no indication of rate, and repairs were the only response to flooding. A second use for the crew makes speed and temporary stabilization compete. Pumping drains one damage mark's inflow, holds two and loses ground with three. The latest load and trend remain visible with orders folded. Pumps cannot seal a breach. The ordinary speed order survives pumping. Repair still requires a new speed order after completion.
+
+The initial single battle frame hid part of the stern behind the small chart. See [rejected](evidence/core20/rejected-stern.png) and [revised](evidence/core20/single-start.png). The orbit now allows for both inset sizes. The independent review flagged a fatal transition from steady pumping to repairs at 90% with two marks. A synthetic saved patrol in tools/pump-watch.js checks [the warning](evidence/core20/pump-warning.png) and both choices. The 539 and 540 boundary test checks the order of updates. Forecast and no-kit behavior have separate tests.
+
+The [old](evidence/core20/leaks-old.png) and [new](evidence/core20/leaks-current.png) 1280 × 800 Sula captures compare the same 02:49 state. In Single battle, a separate live test verifies falling water, holding at dry, then rising on release. The first test expected dry and the speed cap to arrive together. The boat was still slowing at 6 kn. The test now waits independently for both states. A loaded-machine drive check lost one second after resume before pause. Running it separately passed. Keep real-time browser test timing under review.

@@ -3,7 +3,7 @@
 const escape = value => String(value).replace(/[&<>"']/g, c=>({
   '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'
 })[c])
-export function diagram(items) {
+export function diagram(items,water=0) {
   const ink='#283736', rust='#90391e', sea='#286368'
   const hull='M13 28 Q43 17 66 17 H228 C258 17 259 40 228 40 H66 Q43 40 13 29Z'
   const centers=[37,99,161,223]
@@ -25,7 +25,7 @@ export function diagram(items) {
         ${items.map(({bad},i)=>{
           const left=6+62*i
           if(!bad)return ''
-          if(i===3)return `<path d="M192 26q6 -4 12 0t12 0t12 0t12 0t12 0V42H192Z" stroke="${sea}" fill="${sea}" fill-opacity=".74"/>`
+          if(i===3)return `<path d="M192 ${40-23*water}q6 -2 12 0t12 0t12 0t12 0t12 0V44H192Z" stroke="${sea}" fill="${sea}" fill-opacity=".74"/>`
           return `<rect x="${left}" y="16" width="62" height="26" stroke="none" fill="url(#watch-hatch)"/>`
         }).join('')}
         <path d="M68 16V41M130 16V41M192 16V41"/>
