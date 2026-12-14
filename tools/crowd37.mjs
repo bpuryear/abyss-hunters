@@ -16,7 +16,7 @@ try{
   page.on('pageerror',e=>errors.push(e.message))
   await page.goto(server.resolvedUrls.local[0])
   await page.waitForFunction(()=>document.fonts.size>=4)
-  const summary=await page.evaluate(async()=>{
+  const summary=await page.evaluate(async offshore=>{
     const {chart}=await import('/chart.js')
     const {startEncounter}=await import('/planner.js')
     const {step,order}=await import('/sim.js')
@@ -50,7 +50,7 @@ try{
       ;[width,height]=size
       canvas.style.width=width+'px';canvas.style.height=height+'px'
       for(const seed of seeds){
-        const s=startEncounter(seed)
+        const s=startEncounter(seed,false,0,true,offshore)
         map.adjust('reset',s)
         for(let i=0;i<Math.abs(zoom);i++)map.adjust(zoom>0?'in':'out',s)
         for(const time of times){
@@ -80,7 +80,7 @@ try{
     }
     rows.sort((a,b)=>(b.textPairs+b.markerPairs)-(a.textPairs+a.markerPairs))
     return {seeds,times,totals,worst:rows.slice(0,5)}
-  })
+  },!process.env.BASELINE)
   assert.deepEqual(errors,[])
   assert.ok(summary.totals.overall.markers>=summary.totals.overall.frames*4,'Check chart marker geometry')
   if(!process.env.BASELINE){

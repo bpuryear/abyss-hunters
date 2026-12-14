@@ -1,3 +1,4 @@
+import {createCurrentTrail} from './current-trail.js'
 import {sinkingDepth} from './playback.js'
 import {waterBackdrop} from './water-backdrop.js'
 import {marineSnow} from './marine-snow.js'
@@ -755,11 +756,14 @@ export function createOcean(canvas){
  const trail=wakeTrail(scene)
  const contacts=new Map()
  const zero=new T.Vector2()
+ const insert=new T.Group()
+ scene.add(insert)
+ const drawTrail=createCurrentTrail(insert)
  const origin=new T.Vector3(),target=new T.Vector3()
  let transit=0,focusAngle=0,sunkAt=null,previousTime=-1,effects
  let previousOffset=-1
  let cached='',cut=false,lastMotion,baseElevation
- function render(s,t,eco=false,focusId=null,sidebar=0,wall=t,force=false,frozen=false,chartWidth=0,history,fraction=0,motion={azimuth:0,elevation:0,zoom:1}){
+ function render(s,t,eco=false,focusId=null,sidebar=0,wall=t,force=false,frozen=false,chartWidth=0,history,fraction=0,motion={azimuth:0,elevation:0,zoom:1},inWake=false){
 
    const w=canvas.clientWidth,h=canvas.clientHeight
    if(!w||!h)return
@@ -808,18 +812,27 @@ export function createOcean(canvas){
      transit===(focus?1:0)&&Math.abs(Math.sin((angle-focusAngle)/2))<.00001
    if(frozen&&settled){
      az=a;el=e;rad=r;focusAngle=angle
-     const key=[t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
+     const key=[inWake,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
      if(!force&&cached===key)return
      cached=key
    }else cached=''
    const unit=vesselFor(b?.c,focus?.id??'Sable')
-   const orbit=orbitDistance(unit?.length??105,focus?.kind==='site',sharedOrbit,rad)
+   const orbit=b?.offshore&&focus&&focus.kind!=='site'&&!sharedOrbit?Math.max(125,rad*1.6):orbitDistance(unit?.length??105,focus?.kind==='site',sharedOrbit,rad)
    const elevation=autoElevation&&depth-origin.y>8?-.055:el
    baseElevation=elevation
    lastMotion=motion
    camera.position.setFromSphericalCoords(orbit*motion.zoom*Math.max(1,1.62*h/Math.max(1,w-sidebar-chartWidth)),Math.PI/2-elevation-motion.elevation,az+focusAngle+motion.azimuth+.025*Math.sin(t*.24))
    camera.position.add(origin)
    camera.position.y+=(focus?.kind==='site'?8:3)+.46*Math.cos(t*.36)
+   // An isolated cinematic insert. The world simulation keeps running.
+   if(inWake){
+     const seconds=s.time-b.wake.run.start+fraction
+     const progress=seconds/(3*b.wake.run.span)
+     origin.set(0,depth-24,-350-progress*320)
+     insert.position.copy(origin)
+     drawTrail(progress,seconds,b.wake.run.card)
+     camera.position.set(8+2*Math.sin(progress*4),-.24+.36*Math.cos(progress*4),7-11*progress).add(origin)
+   }else drawTrail(null,0)
    underwater.position.copy(origin)
    sky.position.copy(origin)
    waterMesh.position.copy(origin)
@@ -836,6 +849,7 @@ export function createOcean(canvas){
    sky.visible=waterMesh.visible=!underwater.visible
    waterMesh.geometry=eco?sparse:full
    if(coast)coast.visible=false
+   sky.renderOrder=2
    if(region&&!underwater.visible){
      const key=b.c.region+':'+b.index
      if(coastKey!==key){
@@ -844,16 +858,22 @@ export function createOcean(canvas){
          coast.traverse(m=>{m.geometry?.dispose();m.material?.dispose()})
        }
        coast=coastRange(b.c.region,b.index)
+       // The compressed relief is scenery. Preserve depth within the ridge
+       // mesh, then let the real-scale sea and vessels cover it at any range.
+       const ridge=coast.children[0]
+       ridge.renderOrder=-1
+       ridge.onAfterRender=renderer=>renderer.clearDepth()
        scene.add(coast)
        coastKey=key
      }
+     sky.renderOrder=-2
      coast.visible=true
      coast.rotation.y=s.heading*Math.PI/180
-     // Scale the horizon about the current subject. Scaling around Sable
-     // alone would put distant camera subjects inside the terrain.
+     // Match the coast's 52 units per chart kilometre in camera space.
+     // Orbiting or changing subjects must not move the eye through a ridge.
      coast.position.set(-s.x*.052,depth,s.y*.052).applyAxisAngle(up,coast.rotation.y)
-     coast.position.x+=.948*origin.x
-     coast.position.z+=.948*origin.z
+     coast.position.x+=.948*camera.position.x
+     coast.position.z+=.948*camera.position.z
    }
    snow.visible=submerged
    uniforms.viewportH.value=height
@@ -949,6 +969,7 @@ export function createOcean(canvas){
    camera.position.y+=shake*Math.sin(t*79)
    camera.lookAt(origin.x-6*Math.sin(focusAngle)+shake*Math.cos(t*53),
      origin.y+(focus?.kind==='site'?9:3)+shake*Math.sin(t*61),origin.z-6*Math.cos(focusAngle))
+   if(inWake)camera.lookAt(origin)
    rain(camera,t,s.storm,submerged,eco)
    trail.draw(s,t,eco)
    backdrop(renderer,camera,width,height,!force&&!frozen&&!render.nativeWater&&!eco)

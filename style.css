@@ -730,3 +730,34 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
 #plotNotice{align-self:center;padding:6px 8px;background:#121e20ed;color:#ffd089;font:500 12px var(--mono)}
 #watchLine>div.via{border-left-color:#ffcf8c}
 #watchLine .via small{color:#ffcf8c}
+#eventStrip{display:flex;align-items:stretch;gap:6px;min-width:0}
+#eventStrip button{white-space:nowrap}
+#eventStrip [data-act=loadout]{padding:2px 9px;border-left:2px solid #ffd18a}
+#eventStrip [data-act=watchEvent] strong{font-size:12px;white-space:normal;line-height:1.13}
+#panel:has(#wakePanel){width:575px}
+#wakePanel p{font:400 15px/1.5 var(--display);color:#cedbd6;margin:14px 0}
+#wakePanel button{width:100%;display:grid;grid-template-columns:80px 1fr auto;align-items:center;text-align:left;margin:5px 0;padding:14px;border-left:3px solid var(--signal)}
+#wakePanel button[aria-pressed=true]{background:#172724;outline:1px solid var(--signal)}
+#wakePanel b{font:600 17px var(--display);color:var(--signal)}
+#wakePanel span{font-weight:400}
+#wakePanel strong{font:500 15px var(--mono)}
+#wakeRun{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:218px 92px;gap:6px 14px;align-items:center;background:#0b1619e8;padding:11px 15px;border-top:2px solid var(--signal);font:500 13px var(--mono);color:#f4f0d9}
+#wakeRun>div:first-child{display:flex;justify-content:space-between;color:var(--signal)}
+#wakeRun button{grid-row:1/4;grid-column:2;height:100%;padding:4px}
+#wakeRun button.ready{background:var(--signal);color:#102226}
+#beatMeter{height:12px;background:repeating-linear-gradient(to right,#375458 0 1px,transparent 1px 16.6667%),#233539;position:relative}
+#beatMeter:before{content:'';position:absolute;left:var(--band);width:var(--width);height:100%;background:var(--signal)}
+#beatMeter i{position:absolute;height:18px;width:3px;background:white;top:-3px;box-shadow:0 0 2px 1px #000;left:var(--cursor,0%)}
+.photo #wakeRun{display:none}
+#battle #wakeRun{position:static;transform:none;padding:6px;grid-template-columns:1fr 65px;gap:4px 8px;font-size:11px}
+#battle:has(#wakeRun:not([hidden])) [data-act=fire]{display:none}
+#battle #wakeRun button{font-size:12px}
+#game.single #eventStrip [data-act=watchEvent] small{letter-spacing:.025em;white-space:normal}
+#echoTrack{position:relative;height:16px;background:linear-gradient(transparent 48%,#466265 48% 55%,transparent 55%)}
+#echoTrack:before{content:'';position:absolute;left:50%;transform:translateX(-50%);top:1px;width:30px;height:11px;background:#acbfbd;clip-path:polygon(0 42%,35% 42%,35% 0,59% 0,59% 42%,100% 42%,84% 100%,14% 100%)}
+#echoTrack i{position:absolute;top:0;left:var(--echo-pos);width:38px;height:15px;transform:translateX(-50%);transition:left .38s;border-inline:2px solid var(--signal)}
+.locked #echoTrack:before{background:var(--signal)}
+#wakeRun:has(#echoTrack:not([hidden])) button{grid-row:1/5}
+#wakeResult{position:absolute;top:14px;left:50%;transform:translateX(-50%);padding:11px 15px;background:#0b1619ed;font:500 14px var(--mono);color:#98e5bb;border-top:2px solid;pointer-events:none}
+#wakeResult.miss{color:#ffd089}
+.photo #wakeResult{display:none}

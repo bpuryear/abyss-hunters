@@ -1,3 +1,4 @@
+import {beginWake,finishWake} from './resonance.js'
 import {moveEscort,updateCrossing,escortAt} from './crossing.js'
 import {validVoyage,voyageInfo,arrived} from './voyage.js'
 import {newDrive,validDrive} from './drive.js'
@@ -89,7 +90,7 @@ export function validSortie(s){
   const exists=id=>s.contacts.some(v=>v.id===id)
   const locked=s.contacts.find(v=>v.id===b.committed)
   if(p.seconds&&(!b.secured||Math.hypot(s.x-s.goal.x,s.y-s.goal.y)>s.goal.radius))return false
-  if(b.pending&&(!locked||locked.loss===2||b.pending-s.time>(locked.kind==='site'?32:18)))return false
+  if(b.pending&&(!locked||locked.loss===2||b.pending-s.time>(locked.kind==='site'?32:b.wake?36:18)))return false
   if(b.strike!==Number(b.committed!=='C07'&&!(b.index===2&&b.secured)))return false
   return exists(b.selected)&&(b.pending||b.committed===null)&&s.contacts.every((v,j)=>{
     const r=ref.contacts[j]
@@ -114,7 +115,7 @@ export function commit(s,report){
   b.committed=v.id
   b.pending=s.time+(v.kind==='site'?32:18)
   if(v.kind==='site')b.strike=0
-  else{b.ammo--;b.departure=s.time}
+  else{b.ammo--;b.departure=s.time;beginWake(s,v)}
   log(s,report,(v.kind==='site'?periodOrder(b.c):'Torpedo')+' committed · '+v.name+'.','departure')
   return true
 }
@@ -141,13 +142,19 @@ export function runTheatre(s,report,finish,random){
   if(b.pending&&s.time>=b.pending){
     const v=s.contacts.find(v=>v.id===b.committed)
     if(s.single)b.lastEvent=b.committed
+    const stages=finishWake(s)
     b.committed=null;b.pending=0
-    v.hit=s.time
-    v.loss=v.kind==='site'?2:v.loss+1
-    const endurance=vesselFor(b.c,v.id)?.resilience??2
-    v.speed=v.loss===2?0:v.speed*(.2+.15*endurance)
-    if(v.id===b.assigned&&v.loss===2)b.secured=s.time
-    log(s,report,v.name+' · '+status(v)+'.'+(b.secured===s.time?' Withdraw via '+s.goal.name+'.':''),'impact')
+    if(b.wake)b.wake.missed=stages===0
+    if(!stages){
+      log(s,report,v.name+' · contact lost. No impact.','click')
+    }else{
+      v.hit=s.time
+      v.loss=v.kind==='site'?2:Math.min(2,v.loss+stages)
+      const endurance=vesselFor(b.c,v.id)?.resilience??2
+      v.speed=v.loss===2?0:v.speed*(.2+.15*endurance)
+      if(v.id===b.assigned&&v.loss===2)b.secured=s.time
+      log(s,report,v.name+' · '+status(v)+'.'+(b.secured===s.time?' Withdraw via '+s.goal.name+'.':''),'impact')
+    }
   }
   if(s.time>=b.enemyAt){
     const threats=s.contacts.filter(v=>['C04','C06'].includes(v.id)&&v.loss<2)

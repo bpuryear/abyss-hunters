@@ -35,6 +35,11 @@
 <button data-act="rate" title="Cycle time compression (T)">1×</button></div>
 </div>
 <div id="stage"><canvas id="sea" hidden></canvas><canvas id="map"></canvas>
+<div id="wakeResult" role="status" hidden></div>
+<section id="wakeRun" hidden>
+<div><strong id="wakeTitle"></strong><span id="notes"></span></div>
+<div id="beatMeter"><i></i></div><span id="wakeBenefit"></span><div id="echoTrack" hidden aria-hidden="true"><i></i></div><button data-act="beat">Pulse · F</button>
+</section>
 <div id="plotTools" hidden>
 <button data-act="waypoint" aria-pressed="false" title="Plot one waypoint before returning to the passage">Add waypoint</button>
 <button data-act="direct" hidden title="Clear W1 and steer straight to the passage">Direct</button>
@@ -112,8 +117,8 @@
 </aside>
 <div id="watchLine">
 <div id="crewCall" hidden><strong id="crewTask"></strong><span id="crewCost"></span><span id="crewETA" title="Projected circle entry on the encounter clock. Excludes future incidents and closures."></span><button data-act="patch">Patch once · 1 kit [J]</button><button data-act="declinePatch">Save for later</button></div>
-<button data-act="watchEvent" title="Watch this event in External (W)"><small></small><strong></strong></button>
-<button data-act="cuts" title="Toggle automatic camera cuts at 1×"></button>
+<section id="eventStrip"><button data-act="loadout" hidden></button><button data-act="watchEvent" title="Watch this event in External (W)"><small></small><strong></strong></button>
+</section><button data-act="cuts" title="Toggle automatic camera cuts at 1×"></button>
 <div id="mainLane"><small></small><strong></strong></div>
 <div id="alternateLane"><small></small><strong></strong></div>
 <button data-act="changeLane" title="Switch return route and start helm assistance">Switch passage</button>

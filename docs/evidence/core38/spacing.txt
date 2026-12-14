@@ -1,0 +1,35 @@
+Single opening frames, seeds 1–256. Chart margins exclude labels.
+┌─────────┬───────────────────────────────────────────────────────┬──────────┬──────────┬──────────┐
+│ (index) │ metric                                                │ min      │ median   │ max      │
+├─────────┼───────────────────────────────────────────────────────┼──────────┼──────────┼──────────┤
+│ 0       │ 'near nearest non-Transit vessel (m)'                 │ 629.003  │ 874.918  │ 1046.022 │
+│ 1       │ 'near nearest non-Transit vessel (Sable lengths)'     │ 7.4      │ 10.293   │ 12.306   │
+│ 2       │ 'near nearest vessel including Transit (m)'           │ 629.003  │ 874.918  │ 1046.022 │
+│ 3       │ 'near closest contact pair (m)'                       │ 32.464   │ 444.127  │ 790.242  │
+│ 4       │ 'near Kelda to Tern (m)'                              │ 350.464  │ 934.879  │ 1705.581 │
+│ 5       │ 'near Petrel (m)'                                     │ 852.482  │ 943.741  │ 1070.974 │
+│ 6       │ 'near Kelda (m)'                                      │ 1311.74  │ 1377.615 │ 1430.035 │
+│ 7       │ 'near Skeld (m)'                                      │ 1988.492 │ 2051.712 │ 2143.213 │
+│ 8       │ 'near Tern (m)'                                       │ 629.003  │ 887.837  │ 1142.074 │
+│ 9       │ 'near 980×512 minimum edge margin (px)'               │ 152.603  │ 186.716  │ 187.706  │
+│ 10      │ 'near 980×512 closest contact pair (px)'              │ 2.217    │ 30.331   │ 53.969   │
+│ 11      │ 'near 600×400 minimum edge margin (px)'               │ 123.534  │ 148.762  │ 149.494  │
+│ 12      │ 'near 600×400 closest contact pair (px)'              │ 1.64     │ 22.431   │ 39.912   │
+│ 13      │ 'offshore nearest non-Transit vessel (m)'             │ 2515.37  │ 3300.755 │ 3746.912 │
+│ 14      │ 'offshore nearest non-Transit vessel (Sable lengths)' │ 29.593   │ 38.832   │ 44.081   │
+│ 15      │ 'offshore nearest vessel including Transit (m)'       │ 1238.75  │ 1790.439 │ 2374.49  │
+│ 16      │ 'offshore closest contact pair (m)'                   │ 655.641  │ 1740.564 │ 2424.308 │
+│ 17      │ 'offshore Kelda to Tern (m)'                          │ 1944.568 │ 4339.828 │ 6929.761 │
+│ 18      │ 'offshore Petrel (m)'                                 │ 3128.274 │ 3451.262 │ 3902.513 │
+│ 19      │ 'Petrel ratio'                                        │ 3.644    │ 3.657    │ 3.67     │
+│ 20      │ 'offshore Kelda (m)'                                  │ 4226.329 │ 4348.106 │ 4435.696 │
+│ 21      │ 'Kelda ratio'                                         │ 3.102    │ 3.156    │ 3.222    │
+│ 22      │ 'offshore Skeld (m)'                                  │ 4771.96  │ 4936.987 │ 5174.201 │
+│ 23      │ 'Skeld ratio'                                         │ 2.4      │ 2.406    │ 2.414    │
+│ 24      │ 'offshore Tern (m)'                                   │ 2515.37  │ 3367.359 │ 3884.128 │
+│ 25      │ 'Tern ratio'                                          │ 3.401    │ 3.809    │ 4        │
+│ 26      │ 'offshore 980×512 minimum edge margin (px)'           │ 68.874   │ 68.874   │ 68.874   │
+│ 27      │ 'offshore 980×512 closest contact pair (px)'          │ 44.776   │ 118.87   │ 165.566  │
+│ 28      │ 'offshore 600×400 minimum edge margin (px)'           │ 61.614   │ 61.614   │ 61.614   │
+│ 29      │ 'offshore 600×400 closest contact pair (px)'          │ 33.114   │ 87.909   │ 122.442  │
+└─────────┴───────────────────────────────────────────────────────┴──────────┴──────────┴──────────┘

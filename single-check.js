@@ -21,7 +21,7 @@ export function record(inputs,s,key,value=null){
 }
 
 function apply(s,key,value){
-  if(key==='waypoint')return order(s,key,value)
+  if(['waypoint','card','beat'].includes(key))return order(s,key,value)
   if(key==='select'){
     if(!s.contacts.some(c=>c.id===value))return false
     s.battle.selected=value
@@ -57,11 +57,11 @@ export function decodeBattle(raw){
        !Number.isInteger(time)||time<0||!Array.isArray(inputs)||inputs.length>maxInputs)return null
     if(check!==checksum(JSON.stringify(packet.slice(0,4))))return null
     // An optional opening order precedes the first review frame.
-    const first=inputs[0],planned=first?.[1]==='plan'
+    const first=inputs[0],offshore=first?.[1]==='offshore',planned=offshore||first?.[1]==='plan'
     const code=planned?first[2]:0
     if(planned&&(!Array.isArray(first)||first.length!==3||first[0]!==0||
         !Number.isInteger(code)||code<0||code>=2*watches.length))return null
-    const state=startEncounter(seed,!!(code%2),Math.floor(code/2),planned)
+    const state=startEncounter(seed,!!(code%2),Math.floor(code/2),planned,offshore)
     if(time>=state.deadline)return null
     const review=[],course=[],breaches=breachHistory()
     let index=planned?1:0,previousPose=null

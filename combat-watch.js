@@ -54,7 +54,7 @@ export function shotAt(s){
   const b=s.battle
   const id=b.committed??b.lastEvent
   const unit=s.contacts.find(c=>c.id===id)
-  const stamp=b.pending||unit?.hit
+  const stamp=b.pending||(b.wake?.missed?null:unit?.hit)
   if(b.lastOwn>=0&&s.time>=b.lastOwn&&s.time-b.lastOwn<5)return {id:null,angle:'beam',title:'Sable hit',stamp:b.lastOwn}
   if(!unit||stamp==null||stamp<0)return
   const left=stamp-s.time

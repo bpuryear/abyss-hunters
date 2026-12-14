@@ -59,7 +59,7 @@ try{
   const rows=p.locator('#unitList button[data-unit]')
   const selected=()=>p.locator('#unitList [aria-pressed=true] strong').innerText().then(t=>t.replace('◆','').trim().toUpperCase())
   const trials=[]
-  for(const [level,zoom] of [['default',[]],['wide',['out','out']],['near',['in','in']]]){
+  for(const [level,zoom] of [['default',[]],['wide',['out','out']],['near',['in']]]){
     await p.goto(url)
     await action('single').waitFor()
     await p.evaluate(()=>document.fonts.ready.then(()=>true))

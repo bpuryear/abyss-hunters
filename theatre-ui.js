@@ -82,7 +82,9 @@ export function renderUnits(s,focusId,$,act){
     const row=box.children[i]
     row.firstElementChild.textContent=(b.assigned===v.id?'◆ ':'')+v.name
     row.children[1].textContent=vesselFor(b.c,v.id)?.name??v.role
-    row.lastElementChild.textContent=status(v)
+    const distance=(Math.hypot(v.x-s.x,v.y-s.y)/1000).toFixed(2)+' km'
+    row.lastElementChild.textContent=b.offshore&&!v.loss?distance:status(v)
+    row.title=b.offshore?v.name+' · '+status(v)+' · '+distance:''
     row.setAttribute('aria-pressed',String(v.id===b.selected))
   })
   act('foeCam').textContent=selected.name

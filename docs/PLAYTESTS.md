@@ -366,3 +366,22 @@ Run npm test (213 passing), npm run build and npm run offline. Then run the foll
 - node tools/crowd37.mjs recorded zero overlapping text pairs or marker intersections in 336 canvas frames versus 268 and 205 before. All 2,016 vessel labels remained. Leaders, UI overlays, ring boundaries and individual glyph shapes are outside this test.
 - node tools/motion37.mjs showed W1 in all 257 active frames versus 218 before. The first pass introduced a 203 px jump. The final maximum was 16 px across the two fixtures. These samples measure game seconds, not render speed.
 - node tools/crew-accept36.mjs and node tools/waypoint36.mjs passed. Raw paired JSON is in docs/evidence/core37. Use BASELINE=1 for the earlier builds with the click and crowd scripts and ROOT for motion.
+
+## 0.38 · Offshore and Echo
+
+Across 256 opening seeds the median distance to the closest vessel excluding Transit rose from 875 m to 3,301 m. Including Transit it rose to 1,790 m. Median minimum pair separation rose from 444 m to 1,741 m. Hull sizes stayed fixed. See [opening measurements](evidence/core38/spacing.txt) and [336 chart frames](evidence/core38/crowd.json) with zero measured label collisions. The full passage run in development cleared at 03:30 after pumping and renewed flooding. This predates the final Echo changes.
+
+Run npm test, npm run build and npm run offline. From the root, use the following commands for the evidence checks.
+
+```sh
+node tools/scale38.mjs
+node tools/crowd37.mjs
+node tools/wake38.mjs
+node tools/reward38.mjs
+MISS=1 OUT=results/miss38 node tools/reward38.mjs
+node tools/standalone.js
+```
+
+221 tests passed including the 24 card and input combinations, four distance tiers and deterministic replay. The browser test initially mistook a successful button caption for the next prompt. It now waits for the active state. In the 1280 × 720 browser run on seed 1987, three F inputs at 00:02, 00:09 and 00:13 produced full lock at 00:18 with two kits remaining. [Second pulse](evidence/core38/middle.png) and [result](evidence/core38/end.png). See [model reviews](MODEL_REVIEW.md) for the lighting changes.
+
+The no-input comparison left Petrel underway without an impact or kit change. An additional HUD reviewer found the result hard to follow when it moved from top center to the lower left and misread the repair count. The final HUD holds the outcome above the scene for five simulation seconds. The [miss](evidence/core38/miss.png) and full lock checks verify both readouts and confirm two kits on the damage sheet. Resuming a saved scene restored the paused chart at 00:03 and the External panel on the same second before this final message change.

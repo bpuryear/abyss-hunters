@@ -1,3 +1,5 @@
+import {spreadFleet} from './offshore.js'
+import {newWake} from './resonance.js'
 import {newTheatre} from './breakwater.js'
 import {prepareCrossing} from './crossing.js'
 import {sortie,order} from './sim.js'
@@ -13,13 +15,17 @@ export const watches=[
   {name:'Extra hands',kits:1,seconds:90},
   {name:'Extra stores',kits:3,seconds:30}
 ]
-export function startEncounter(seed,outer=false,watch=0,planned=true){
+export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=false){
   const s=prepareCrossing(sortie(newTheatre(seed,2),0))
   // Only planned encounters vary the opening. Existing journals and the
   // introductory scenario must retain their original event clock.
   if(planned&&seed!==1987){
     const roll=Math.imul(seed^(seed>>>16),0x7feb352d)>>>0
     s.battle.enemyAt+=roll%49-24
+  }
+  if(offshore){
+    spreadFleet(s)
+    s.battle.wake=newWake()
   }
   if(watch){
     s.repairs=watches[watch].kits

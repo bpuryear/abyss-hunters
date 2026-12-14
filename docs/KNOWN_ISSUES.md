@@ -46,3 +46,5 @@
 - Leak audio is a stereo representation of the diagram. Mono playback loses separation. Water volume follows open damage and crew work, not a fluid model. The browser tests measure signal levels and placement. Human listening tests on speakers and headphones, Safari and the M2 performance cost are outstanding.
 
 - 0.36 supports one intermediate mark in Single battle. A tight turn can pass wide and the helm proceeds after closest approach. Forecasts assume no further incidents and do not solve for future passage clearance. A warning covers scheduled transit at entry only. The W1 label can shorten or disappear in crowded areas. Hover displays the proposed legs while the order strip still describes the accepted route.
+
+0.38 uses a separate underwater camera scene. Its progress follows the encounter clock but the model is absent from the world view outside that scene. The brackets convey the Echo result. The animation does not show the vessel passing during a miss. Drift and Tide still award unrelated crew benefits. The time tiers and effect of a perfect Echo need player balance trials. See MODEL_REVIEW.md for visual gaps.

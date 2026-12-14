@@ -1,0 +1,19 @@
+# Model reviews · 0.38
+
+The [Cold Waters study](COLD_VISUALS.md) provides visual criteria for these internal reviews. The available manual art and editorial stills cannot establish parity in moving gameplay. No marks, textures or models from another game are included.
+
+## Underwater insert
+
+Two independent reviewers inspected the new model. One preferred the top of the [unlabeled pair](evidence/core38/pair38.jpg) for its proportions and metal finish but lost the bottom edge against the dark sea. The other judged the specks too much like stars and asked for a visible source of light above. We increased the edge reflection and brought the rippled surface into frame. Both reviewers preferred the new separation and the softer surface in motion. Strong swirls in the initial frame remain distracting.
+
+[Initial view](evidence/core38/paused.png) · [Live](evidence/core38/live.png) · [Side view](evidence/core38/middle.png) · [Outcome](evidence/core38/end.png)
+
+The final UI changed after the lighting review. The three paint accents share one model. Echo received detailed in-game inspection. Drift and Tide need separate paint checks in motion.
+
+## Existing library
+
+- [Individual findings for 36 gallery slots, six legacy vessels and four shore variants](evidence/core38/vessel-review38.md). The main weakness is silhouette repetition. Start with King George V and Bismarck and the three 1987 submarine profiles at 200 pixels. Gallery evidence covers intact views. It leaves damaged states, distance transitions and motion unverified.
+- [Six room assessments](evidence/core38/interior-review38.md). It is hard to tell where the crew is working. Compare the [support deck](evidence/core38/support-working.png) and [damage view](evidence/core38/damage-room.png). Only Helm had a second angle available.
+- [Additional objects, terrain and effect coverage](evidence/core38/other-review38.md). This audit used earlier stills. Referenced local results paths are working captures, only selected examples are archived here.
+
+Future model changes require independent desktop review under AGENTS.md. Track missing views separately from judged captures.

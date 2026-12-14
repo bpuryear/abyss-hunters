@@ -1,3 +1,4 @@
+import {wakeOrder} from './resonance.js'
 import {chooseSupport} from './support.js'
 import {beginPatch,advancePatch,patchSpeed,patchOffer} from './patch.js'
 import {tickDrive} from './drive.js'
@@ -98,6 +99,7 @@ function offerRescue(s) {
 }
 
 export function order(s,key,value) {
+  if(key==='card'||key==='beat')return wakeOrder(s,key,value)
   if(key==='support')return chooseSupport(s,value)
   if (s.result) return
   if(key==='waypoint'){

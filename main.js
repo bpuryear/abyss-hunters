@@ -1,8 +1,9 @@
+import {wakePanel,updateWake} from './wake-ui.js'
 import {record,saveBattle,loadBattle} from './single-check.js'
 let inputs=[],replacement=null
 function order(state,key,value){
   const accepted=simulateOrder(state,key,value)
-  if(state?.single&&(key!=='waypoint'||accepted))record(inputs,state,key,value)
+  if(state?.single&&(!['card','beat','waypoint'].includes(key)||accepted))record(inputs,state,key,value)
   if(['guide','heading','divert'].includes(key))plotting=false
   return accepted
 }
@@ -109,6 +110,8 @@ let selectedId=null, inset=true,focusId=null,register=''
 const updateHelm=mountHelm($('helm'),(key,value)=>{order(s,key,value);refresh()})
 const bearing=point=>Math.atan2(point.x-s.x,point.y-s.y)*180/Math.PI
 const degrees=value=>String((Math.round(value)+360)%360).padStart(3,'0')+'°'
+let wakeCamera=false
+const inWake=()=>!!(external&&!photo&&wakeCamera&&s?.battle?.wake?.run&&s.battle.pending-s.time>2)
 let station=false,director=false,shot,previousFold=false
 function leaveStation(){
   if(!station)return
@@ -130,7 +133,9 @@ function direct(){
   shot=next
 }
 function manualCamera(){
-  if(!station||!director)return
+  const release=wakeCamera
+  wakeCamera=false
+  if(!station||!director){if(release)refresh();return}
   if(shot)render.adoptMotion()
   director=false;shot=null
   refresh()
@@ -151,6 +156,7 @@ function selectTrack(id){
     record(inputs,s,'select',id)
     s.battle.selected=id
     selectedId=id
+    wakeCamera=false
     if(external&&!(station&&director&&shot)){focusId=id;render.cut()}
   }else selectedId=id===selectedId?null:id
   refresh()
@@ -185,6 +191,8 @@ function view(useSea){
   }
   $('game').classList.toggle('exterior',external)
   $('map').hidden=external&&!inset
+  if(external)$('stage').append($('wakeRun'))
+  else act('fire').after($('wakeRun'))
   $('zoom').hidden=external
   $('plotTools').hidden=external||!s.single
   const historical=s.battle?.c.region!==undefined
@@ -213,6 +221,7 @@ const recentCourse=[]
 let review=[]
 function start(state,restored=null){
   inputs=restored?.inputs??[]
+  wakeCamera=!!state.battle?.wake?.run
   replacement=null
   leaveStation()
   act('common').setAttribute('aria-pressed','false')
@@ -444,6 +453,7 @@ function refresh(){
     if(!paused&&!seeking&&!s.damage&&s.followNotice&&rate===1&&s.time<s.followNotice.until)
       $('hint').textContent='1× · '+s.followNotice.text
   }
+  updateWake(s,$,act,paused,inWake())
   updateHelm(s,projection)
   if(!$('map').hidden)map.draw(s,selectedId,projection)
 }
@@ -563,8 +573,9 @@ function records(){
 // Replaying a leg preserves the operation seed and the cost of the departure choice.
 function replay(){
   if(s.single){
-    const code=inputs[0]?.[1]==='plan'?inputs[0][2]:0
-    return actions.single(s.battle.c.seed,!!(code%2),Math.floor(code/2),inputs[0]?.[1]==='plan')
+    const offshore=!!s.battle.offshore,planned=offshore||inputs[0]?.[1]==='plan'
+    const code=planned?inputs[0][2]:0
+    return actions.single(s.battle.c.seed,!!(code%2),Math.floor(code/2),planned,offshore)
   }
   start(s.battle?sortie(s.battle.c,s.battle.index):s.operation?nextPatrol({...s.operation.prior,result:'win'},s.operation.refit):create(s.seed))
 }
@@ -583,7 +594,7 @@ function timeSheet(b){
     </table>`
 }
 function departure(state=s,journal=inputs){
-  const planned=journal[0]?.[1]==='plan'
+  const planned=state.battle.offshore||journal[0]?.[1]==='plan'
   const code=planned?journal[0][2]:0
   const prefix=!planned&&state.battle.c.seed!==1987?'Classic timing · ':''
   return prefix+(code%2?'Outer reach':'North passage')+' · '+watches[Math.floor(code/2)].name
@@ -712,7 +723,7 @@ function drawSea(wall,force=false){
   const left=$('map').offsetWidth
   const sidebar=right?right+14:0
   render.nativeWater=prefs.nativeWater
-  render(exteriorPose(previousPose,s,acc),visual.time,prefs.eco&&!photo,focusId,sidebar,wall,force,paused,left?left+14:0,breaches,acc,cinematicMotion(photo?null:shot?.title,shotElapsed(s,shot,acc)))
+  render(exteriorPose(previousPose,s,acc),visual.time,prefs.eco&&!photo,focusId,sidebar,wall,force,paused,left?left+14:0,breaches,acc,cinematicMotion(photo?null:shot?.title,shotElapsed(s,shot,acc)),inWake())
 }
 function capture(){
   const name=$('subject').textContent+'-'+s.time+'s.png'
@@ -778,11 +789,12 @@ const actions={
   campaign,returnLine:campaign,periods,inspectHull,
   shuffleBattle:()=>actions.single(crypto.getRandomValues(new Uint32Array(1))[0]),
   planner:()=>chooseEncounter(show,actions.single),
-  single:(seed=1987,outer=false,watch=0,planned=true)=>{
-    const state=startEncounter(seed,outer,watch,planned)
+  single:(seed=1987,outer=false,watch=0,planned=true,offshore=true)=>{
+    const state=startEncounter(seed,outer,watch,planned,offshore)
     inset=true
     start(state)
-    if(planned&&(seed!==1987||outer||watch))inputs.push([0,'plan',watch*2+Number(outer)])
+    if(offshore)inputs.push([0,'offshore',watch*2+Number(outer)])
+    else if(planned&&(seed!==1987||outer||watch))inputs.push([0,'plan',watch*2+Number(outer)])
     return actions.external()
   },
   enterPeriod:()=>{theatre=board(period);showTheatre()},
@@ -902,9 +914,27 @@ const actions={
   },
   pause:()=>{cancelSeek();paused=!paused;refresh()},
   rate:()=>{cancelSeek();rate=rate===32?1:rate*2;refresh()},
-  ownCam:()=>{manualCamera();focusId=null;refresh()},
-  foeCam:()=>{manualCamera();focusId=s.battle.selected||'C04';refresh()},
-  fire:()=>{if(order(s,'fire'))sound.cue('departure');refresh()},
+  ownCam:()=>{manualCamera();focusId=null;render?.cut();refresh()},
+  foeCam:()=>{manualCamera();focusId=s.battle.selected||'C04';render?.cut();refresh()},
+  loadout:()=>{
+    if(s.battle.wake&&!s.battle.pending)show('Torpedo loadout',wakePanel(s.battle.wake),'Back')
+  },
+  beat:()=>{
+    if(!paused&&order(s,'beat',null)){
+      sound.cue(s.battle.wake.run.notes[Math.floor((s.time-s.battle.wake.run.start)/s.battle.wake.run.span)]?'crewAck':'click')
+      refresh()
+    }
+  },
+  fire:()=>{
+    if(order(s,'fire')){
+      sound.cue('departure')
+      if(s.battle.wake?.run){
+        wakeCamera=prefs.followHits||director
+        if(external&&wakeCamera){cancelSeek();rate=1}
+      }
+    }
+    refresh()
+  },
   sheetClock:()=>{
     const sheet=$('damageSheet')
     if(!sheet?.animateWater)return
@@ -950,12 +980,13 @@ const actions={
   },
   level:()=>{if(s.goal.level!==undefined&&!s.battle.own.trim)order(s,'depth',s.goal.level);refresh()},
   changeLane:()=>actions.switchLane(),
-  cuts:()=>{prefs.followHits=!prefs.followHits;options();refresh()},
+  cuts:()=>{prefs.followHits=!prefs.followHits;wakeCamera=prefs.followHits&&!!s.battle.wake?.run;options();refresh()},
   watchEvent:async()=>{
     if(!s?.single)return
     const id=eventReadout(s).id
     if(!id)return
     manualCamera()
+    wakeCamera=!!s.battle.wake?.run
     focusId=id
     if(!external)await actions.external()
     render?.cut();refresh()
@@ -1015,6 +1046,10 @@ function settleSheet(action){
 }
 document.onclick=e=>{
   const target=e.target.closest('button')
+  if(target?.dataset.card!==undefined&&panel.open&&$('wakePanel')){
+    if(order(s,'card',Number(target.dataset.card))){panel.close();refresh()}
+    return
+  }
   if(target?.dataset.support!==undefined&&s?.single&&panel.open){
     const sheet=$('damageSheet'),job=Number(target.dataset.support)
     if(!sheet||sheet.dataset.deck!=='support'||!settleSheet())return
@@ -1107,6 +1142,7 @@ document.onkeydown=e=>{
     if(['Escape','KeyP'].includes(e.code)){e.preventDefault();setPhoto(false)}
     return
   }
+  if(e.code==='KeyF'&&s.battle?.wake?.run&&!e.metaKey&&!e.ctrlKey){e.preventDefault();actions.beat();return}
   if(plotting&&e.code==='Escape'){e.preventDefault();actions.waypoint();return}
   if(external&&e.code==='KeyP'){e.preventDefault();setPhoto(true);return}
   const a={Space:'pause',KeyW:'watchEvent',KeyC:'combat',KeyD:'damage',KeyJ:'patch',KeyB:'pump',KeyO:'fold',KeyM:'wide',KeyN:'nextEvent',KeyT:'rate',KeyV:external?'chart':'external',Escape:'menu'}[e.code]
@@ -1204,6 +1240,10 @@ function frame(now){
     if(live&&!s.result){
       if(paused&&sheet.dataset.live==='true')refreshSheet(sheet,s,false)
       sheet.animateWater(s.time+acc)
+    }
+    if(s.battle?.wake?.run&&!panel.open){
+      const {span}=s.battle.wake.run
+      $('beatMeter').style.setProperty('--cursor',((s.time-s.battle.wake.run.start+acc)%span)*100/span+'%')
     }
     if(external&&!panel.open)drawSea(now/1000)
     if(prefs.stats){

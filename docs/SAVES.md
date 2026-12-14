@@ -35,3 +35,5 @@ The first journal row may be [0, "plan", code]. The low bit selects Outer reach.
 ## Single battle 0.36
 
 A waypoint journal entry contains the tick, "waypoint", and a pair of integer chart coordinates bounded to ±20000. A null payload orders a direct return. Replaying the journal reconstructs the current turn, including whether the boat has started closing on the mark. Hover previews and cancelled edits are local UI state. Earlier builds cannot load a journal containing these orders.
+
+0.38 identifies new Single battles with the offshore journal entry. It retains the departure code and replays accepted card and beat inputs at their simulation seconds. Old departure codes retain the earlier spacing and rules. Replaying the original scene restores its time tier even when the contact moves.
