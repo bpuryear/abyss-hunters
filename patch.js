@@ -1,6 +1,6 @@
 // One emergency crew assignment per Single battle. Only a fresh incident
 // qualifies. Running the pumps voluntarily leaves the emergency choice open.
-import {full,waterFlow} from './integrity.js'
+import {full,waterFlow,condition} from './integrity.js'
 export const patchSeconds=30
 export const patchWindow=18
 export const patchSpeed=4
@@ -32,5 +32,7 @@ export function advancePatch(b){
   const m=b.own
   if(m[p.key])m[p.key]--
   if(!m[p.key]&&m.latest===p.key)delete m.latest
-  return m[p.key]?'Leak reduced. Damage remains.':'Breach sealed.'
+  const status=condition(m)
+  if(!status.flooding)return 'Breach sealed.'
+  return (m[p.key]?'Leak reduced. ':'Breach sealed. ')+status.summary
 }

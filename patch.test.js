@@ -68,5 +68,5 @@ test('patch rejects lethal flooding and only removes one damage mark',()=>{
   for(let i=0;i<30;i++)step(s)
   assert.equal(m.drive,1)
   assert.equal(m.latest,'drive')
-  assert.match(s.battle.patch.result,/Damage remains/)
+  assert.match(s.battle.patch.result,/speed limited/)
 })

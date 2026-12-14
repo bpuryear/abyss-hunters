@@ -5,6 +5,7 @@ const inside=(v,g)=>range(v,g)<=g.radius
 const escort=s=>s.contacts.find(v=>v.id==='C06')
 export function prepareCrossing(s){
   s.single=true
+  s.battle.own.rooms??=[0,0,0]
   const v=escort(s),seed=s.battle.c.seed
   // Keep the original approach for the introductory encounter.
   if(seed!==1987){

@@ -471,3 +471,36 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
 @media(max-width:1350px){
   #watchLine>#crewCall{gap:9px;font-size:12px}
 }
+
+#top [data-act=damage].leaking{color:#ffcd92;border-bottom:2px solid #df9468}
+#panel:has(#damageSheet){width:min(94vw,1060px);padding:0;background:#172022;border:1px solid #738080;box-shadow:0 15px 55px #000c}
+#panel:has(#damageSheet) h2{margin:0;padding:14px 20px 10px;font:400 21px var(--book)}
+#panel:has(#damageSheet)>[data-act=close]{position:absolute;top:10px;right:14px;width:auto;margin:0;padding:6px 14px}
+#damageSheet{position:relative;font:500 14px/1.35 var(--mono)}
+#damageSheet .sheetLine{position:absolute;right:158px;top:-37px;display:flex;gap:20px;color:#bed5cc;font-size:13px}
+#damageSheet .sheetLine strong{color:#f6d192}
+.cutawayScene{position:relative;height:clamp(206px,35vh,315px);background:#081216;display:grid;place-items:center;overflow:hidden}
+.cutawayScene svg{max-height:100%;background:var(--stock);max-width:560px}
+.cutawayScene canvas{inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.cutawayScene canvas:active{cursor:grabbing}
+#damageSheet .lens{position:absolute;left:12px;top:6px;display:flex;align-items:center;gap:10px;color:#b2c3c1;font-size:11px;pointer-events:none}
+#damageSheet .lens button{width:auto;padding:4px 9px;font-size:12px;pointer-events:auto}
+#damageSheet button{margin:0}
+.roomBar{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:12px}
+#damageSheet .roomBar button{display:flex;align-items:center;justify-content:center;gap:16px;padding:10px;border-radius:0;background:#233135;border:1px solid #415156;box-shadow:none}
+.roomBar strong{font:600 13px var(--display);text-transform:uppercase;letter-spacing:.09em}
+.roomBar span{color:#a9d5c2;font:13px var(--mono)}
+.roomBar .hurt span,.detailRow b{color:#ffb391}
+.roomBar strong:before{content:'';display:inline-block;width:7px;height:7px;margin:0 10px 1px 0;border-radius:50%;background:#83c3a9}
+.roomBar .hurt strong:before{background:#ff9667;box-shadow:0 0 8px #ff712b88}
+#damageSheet [data-room][aria-pressed=true]{border-color:#e6bd7b;color:#ffda99;background:#343934}
+.detailRow{display:grid;align-items:center;grid-template-columns:23% 28% 1fr;gap:16px;border-bottom:1px solid #3d4b4d;padding:4px 0;margin:0 20px}
+.detailRow.headings{color:#a3bab8;letter-spacing:.1em;text-transform:uppercase;font:600 12px var(--display);padding:6px 0}
+.detailRow>:first-child:not(button){padding-left:10px}
+#damageSheet .detailRow button{padding:7px 10px;font:600 14px var(--display);text-align:left}
+#damageSheet p{color:#adbfbc;font:13px/1.45 var(--display);margin:11px 20px 14px}
+#damageSheet .sheetClock{position:absolute;top:6px;right:12px;width:88px;padding:4px;font:600 12px var(--display)}
+#damageSheet[data-live=true] .sheetClock{color:#ffcf88;border-color:#dda657}
+#damageSheet:has([data-room="0"][aria-pressed=true]) [data-bay="0"],
+#damageSheet:has([data-room="1"][aria-pressed=true]) [data-bay="1"],
+#damageSheet:has([data-room="2"][aria-pressed=true]) [data-bay="2"]{background:#343934;color:#ffda99;box-shadow:-4px 0 #d6a462}

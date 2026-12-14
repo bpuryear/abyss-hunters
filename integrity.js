@@ -12,10 +12,45 @@ export function integrity(){
   return {drive:0,helm:0,trim:0,water:0,work:0}
 }
 
+// Only Single battle allocates a room ledger. The existing flood clock sets
+// its budget. Replace arrays so shallow forecast copies cannot wet live rooms.
+const capacity=full/keys.length
+const total=rooms=>rooms[0]+rooms[1]+rooms[2]
+function setWater(m,amount,drain=-1){
+  m.water=Math.max(0,Math.min(full,amount))
+  if(!m.rooms || total(m.rooms)===m.water)return
+  if(m.water===full || !m.water){
+    m.rooms=keys.map(()=>m.water/keys.length)
+    return
+  }
+  const rooms=m.rooms.slice()
+  let current=total(rooms)
+  if(current<m.water){
+    // Each damage mark gets a turn. Overflow goes to the least flooded bay.
+    const sources=keys.flatMap((k,i)=>Array(m[k]).fill(i))
+    for(;current<m.water;current++){
+      let i=sources[current%sources.length]
+      if(i===undefined||rooms[i]>=capacity)i=rooms.indexOf(Math.min(...rooms))
+      rooms[i]++
+    }
+  }else{
+    // A completed repair drains its bay first. Shared pumps draw from the fullest.
+    while(current>m.water){
+      const i=rooms[drain]>0?drain:rooms.indexOf(Math.max(...rooms))
+      const take=Math.min(current-m.water,rooms[i])
+      rooms[i]-=take
+      current-=take
+    }
+  }
+  m.rooms=rooms
+}
+
 export function validIntegrity(m){
   const between=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max
   return !!m && typeof m==='object' && !Array.isArray(m) &&
     (m.latest===undefined||keys.includes(m.latest)&&m[m.latest]>0)&&
+    (m.rooms===undefined||Array.isArray(m.rooms)&&m.rooms.length===3&&
+      m.rooms.every(n=>between(n,capacity))&&total(m.rooms)===m.water)&&
     keys.every(k=>between(m[k],2)) && between(m.water,full) && between(m.work,59)
 }
 
@@ -23,14 +58,14 @@ export function breach(m,randomFloat){
   if(m.water>=full)return ''
   const available=keys.filter(k=>m[k]<2)
   if(!available.length){
-    m.water=full
+    setWater(m,full)
     return 'Flooding overwhelmed the boat.'
   }
   const k=available[Math.min(available.length-1,Math.floor(randomFloat*available.length))]
   m.latest=k
   m[k]++
   if(marks(m)>=3 && m.water>=120){
-    m.water=full
+    setWater(m,full)
     return names[k]+' breached. Flooding overwhelmed the boat.'
   }
   return names[k]+(m[k]===2?' failed':' damaged')+' · '+effects[k]+'. Flooding.'
@@ -66,14 +101,14 @@ export function tickIntegrity(m,repairing,priority,pumping=false){
   const n=marks(m)
   // A crew at work slows the clock but cannot hold back a major flood.
   const flow=waterFlow(m,repairing,pumping)
-  m.water=Math.max(0,Math.min(full,m.water+flow))
+  setWater(m,m.water+flow)
   if(m.water===full)return 'Flooding overwhelmed the boat.'
   m.work=repairing?m.work+1:0
   if(m.work===60){
     m.work=0
-    m.water=Math.max(0,m.water-180)
+    const k=repairPlan(m,priority)?.key
+    setWater(m,m.water-180,keys.indexOf(k))
     if(!n)return prior!==stage(m)?'Water level falling.':''
-    const k=repairPlan(m,priority).key
     m[k]--
     if(!m[k]&&m.latest===k)delete m.latest
     const state=m[k]?' stabilized':' restored'

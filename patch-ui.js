@@ -17,6 +17,8 @@ export function updateCrew(s,projection,$,act){
   const cost=patchSpeed+' kn max · pumps off'
   $('crewCost').textContent=offer?'Patch takes '+patchSeconds+'s · '+cost+' · '+offer.benefit:
     p.remaining?cost+' · order held at '+s.targetSpeed+' kn':p.result
-  $('crewETA').textContent=offer?.unsafe?'Flooding too fast for patch':
-    'Entry at '+eta(projection)+(offer?' / patch '+eta(forecast(s,true)):'')
+  const entry=eta(projection),patched=offer&&!offer.unsafe?eta(forecast(s,true)):null
+  $('crewETA').textContent=offer?.unsafe?'Flooding too fast for patch':inside?'Inside circle':
+    entry==='no entry'&&patched==='no entry'?'No entry projected either way':
+    'Entry · '+entry+(patched?' / patch '+patched:'')
 }
