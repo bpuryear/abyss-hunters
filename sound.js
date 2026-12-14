@@ -106,6 +106,9 @@ export function createSound() {
     if (name === 'click') {
       burst(master, 2000, .28, .065)
       note(master, 480, .055, 0, .08, 260, .002)
+    } else if (name === 'dispatch') {
+      burst(master, 1700, .23, .44)
+      for(const delay of [0,.085,.26])note(master,790,.047,delay,.082)
     } else if (name === 'save') {
       note(master, 440, .063, 0, .28)
       note(master, 660, .052, .065, .37)

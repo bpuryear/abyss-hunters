@@ -28,7 +28,7 @@ nav button:before{content:'';position:absolute;width:.47em;height:.47em;left:-1.
 nav:not(:has(:hover,:focus)) .preferred,nav button:hover,nav button:focus{color:#f5d496}
 nav:not(:has(:hover,:focus)) .preferred:before,nav button:hover:before,nav button:focus:before{visibility:visible}
 #home nav button:focus-visible{outline:none}
-footer{position:absolute;bottom:5%;left:var(--edge);right:4vw;display:flex;align-items:center;justify-content:space-between;color:#bdc5c9;text-shadow:0 1px 5px #000;font:400 clamp(12px,1.02vw,19px) var(--book)}
+#home footer{position:absolute;bottom:5%;left:var(--edge);right:4vw;display:flex;align-items:center;justify-content:space-between;color:#bdc5c9;text-shadow:0 1px 5px #000;font:400 clamp(12px,1.02vw,19px) var(--book)}
 .tools{display:flex;gap:1.5rem}
 .tools button{font-size:1rem}
 .tools button:hover{color:#fff}
@@ -142,7 +142,7 @@ article{min-width:100%;scroll-snap-align:start;overflow:auto}
 #home::before{background:linear-gradient(0deg,#07101ac9,transparent 85%)}
 .title{top:auto;left:12vw;bottom:12%;transform:none}
 h1{font-size:clamp(43px,15vw,115px)}
-nav{margin-top:4vh}footer{font-size:11px}
+nav{margin-top:4vh}#home footer{font-size:11px}
 }
 #trackBody>.columns{font-size:.81rem}
 .exterior #hint.alarm{white-space:normal;max-width:55%;line-height:1.5}
@@ -402,3 +402,27 @@ dialog.paper.war:has(.met){width:min(94vw,1010px);padding:1rem 1.5rem}
   #battle:has(#traffic:not([hidden])) #faults{margin:.05rem 0 .22rem}
   #battle:has(#traffic:not([hidden])) #cutaway svg{max-height:52px}
 }
+.met td:last-child button[data-job],.met td:last-child button[data-voyage]{padding:.32rem .15rem;font-size:.76rem}
+.met td:last-child button[data-job]{background:none;box-shadow:none;color:#20423e;border-color:#75827a;margin-bottom:2px}
+.met td:last-child button[data-job]:hover{background:#d0ccaf}
+dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem}
+.war .crossingSheet :is(header,footer,.sailStats,#voyageKeys){display:flex;align-items:center;justify-content:space-between;gap:.65rem}
+.crossingSheet header span,.sailStats,.crossingSheet footer span{font:500 .82rem var(--mono);letter-spacing:.02em}
+.crossingSheet header h2{margin:.15rem 0 .6rem}
+.coursePlot svg{display:block;width:100%;height:auto;background:#11282b}
+.sailStats{padding:.5rem .75rem;color:#f1ecd4;background:#203937;border-top:1px solid #63766c}
+.war #message{margin:.75rem 0;font:600 .95rem/1.4 var(--display)}
+.crossingSheet button{margin:0;padding:.65rem;font:600 .88rem var(--display)}
+.crossingSheet button small{display:block;font:500 .76rem/1.4 var(--mono);margin-top:.15rem;color:#d3e2d5}
+.crossingSheet button[aria-pressed=true]{color:#ffe59c;background:#32534b;box-shadow:inset 0 -3px #daba68}
+.war #voyageKeys{align-items:stretch}
+.crossingSheet footer{margin-top:.85rem;padding-top:.55rem;border-top:1px solid #928e75}
+.crossingSheet footer button{background:none;box-shadow:none;width:auto;padding:.4rem .6rem;color:#203432;border:1px solid #6c7667}
+.crossingSheet footer button:hover{background:#203937;color:white}
+@media(max-height:780px){
+  dialog.paper.war:has(.crossingSheet){width:min(94vw,862px);padding:.72rem 1.1rem}
+  .crossingSheet footer{margin-top:.5rem;padding-top:.4rem}
+  .war #message{margin:.55rem 0}
+}
+.crossingSheet .wire{background:#e2dcc6;border-block:1px solid #aca786;color:#23332c;font:500 .82rem/1.3 var(--mono);padding:.48rem .7rem}
+.war .crossingSheet #voyageKeys{align-items:stretch}

@@ -161,3 +161,20 @@ A reviewer confirmed that the 84 m museum view and local plan agree with their 5
 The offline test used the Iceland patrol, paused, entered an order, and ran to the next event. It paused at 00:18 on the damage report. The same script switched ships in External and captured a wide chart. The first external test timed out when a local camera flag shadowed shader source. Renaming that flag restored rendering. See evidence/v17 for the final runs.
 
 The 288-start scripted distance sweep recorded 200 successes. Median successful route was 1,219.49 m and 184 simulated seconds. Median vessel-relative distance was 15.206 hull lengths. Scripted samples show a short action radius. They do not measure enjoyment. Longer playable transit remains open.
+
+### 0.18 · route choice, persistence and visual review
+
+The 0.17 successful local route median was 1.219 km. In the offline 1943 run the separate passage covered 11.73 km in 23:46 of simulated travel before the 01:51 encounter. The clock paused at dispatch after 4.70 km at 09:32, reloaded there and then stopped at arrival. The tender route reduced the starting window to 05:15. The browser saved during the patrol, reloaded, finished and recorded Officer Bell's stores and service on day two. The patrol and the real-time approach use separate clocks. The new route adds one decision. It does not establish longer player engagement.
+
+Initial UI failure at 1280 × 720 placed a footer over the rate buttons. The independent tester reproduced this in Sicily, then verified the corrected layout in the Norwegian Sea. The direct Sicily run reached dispatch at 10:43, restored after reload and arrived at 21:56 with a 05:20 local window. The final test checks the controls and footer bounding boxes. A separate reviewer flagged three confusing clocks and a contradictory flooding report. The dispatch now labels each clock and the debrief distinguishes exit from return. See [evidence](evidence/v18/).
+
+The synthetic controller uses job order 132 at 16 kn and main passages, stopping on its first failure. It skips manual repairs. Fixed refits occur after both of the first two successes. The low-store controller refits only below two stores and never reached that trigger here. Mixed means tender for the first two jobs, direct on the third.
+
+| 96 campaigns per cell | Quick | Direct | Tender | Mixed |
+|---|---:|---:|---:|---:|
+| 301–324, fixed |64|65|61|61|
+| 301–324, low stores |0|0|67|67|
+| 901–924, fixed |64|64|64|64|
+| 901–924, low stores |0|0|73|73|
+
+Supply-only service produced no low-store wins. Restoring compartments after the patrol changed that outcome. The later crossing changes timing and vessel identity, though the fresh fixed-refit test gave the same number of wins. These are scripted comparisons with no evidence yet of player preference. The direct route's small advantage in the first fixed-refit set disappeared on new seeds. See [visual checks](VISUAL_STANDARD.md) for the independent camera failure.

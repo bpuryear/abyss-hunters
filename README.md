@@ -111,3 +111,11 @@ Historical patrols open on **Patrol**. Use **Coast** to place the action on the 
 Press **N** or click **Next event** in Breakwater to run until the next watch entry or arrival. Press it again to stop. Every intermediate second is simulated. Space resumes at 1× after the event.
 
 Run `node tools/scale.js` against the offline build and `node tools/scale-distance.js` for the patrol distance sweep. See [scale and interaction research](docs/SCALE_RESEARCH.md).
+
+### Sail the approach
+
+In **Historical theatres**, select **Open orders** and **Sail 8+ km** beside an assignment. Choose 1×, 32× or 128×. The passage pauses for dispatch. Choose **Direct** for extra patrol time or **Tender** to arrange compartment service and limited stores on return. Both choices show the crossing scheduled on the local patrol clock. Choose a speed again to continue. At arrival select **Begin patrol**. The patrol starts at 1×.
+
+**Return to title** saves passage progress in that theatre. Reopen **Historical theatres → Resume passage**. In a local encounter, use the normal patrol save. **Quick start** still skips the approach.
+
+Run `node tools/voyage.js` and `node tools/visual-standard.js` after `npm run offline`. Reproduce the campaign comparison with `node tools/voyage-balance.js` and `START=901 node tools/voyage-balance.js`. See [visual standard](docs/VISUAL_STANDARD.md) and [playtest notes](docs/PLAYTESTS.md).

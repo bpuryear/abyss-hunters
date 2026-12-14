@@ -1,13 +1,26 @@
+import {voyageInfo} from './voyage.js'
 import {pilotGate} from './weather.js'
 // Public harbour schedule. Only the main lane has right-of-way traffic.
 import {fleets} from './regions.js'
 
-export function schedule(c,index){
+export function primaryGate(i,seed,weather){
+  const goal={name:['North passage','West sound','South channel'][i],
+    x:[540,-1200,920][i],y:[1380,630,-960][i]+seed%220,radius:330,hold:12}
+  return weather?pilotGate(goal,weather):goal
+}
+// The next scheduled vessel crosses five minutes after the first.
+// Local patrol clocks start on arrival, whichever route was taken.
+export function schedule(c,index,route=c.voyage?.route){
   if(c.region===undefined)return
-  const slot=5+(c.seed+c.turn+index*2)%5
+  const next=route==='tender'
+  const slot=5+(c.seed+c.turn+index*2+Number(next))%5
   const ship=fleets[c.region][slot]
   const roll=Math.imul(c.seed+97*c.turn+index*139,2654435761)>>>0
-  const closes=85+roll%126
+  let closes=85+roll%126
+  if(next){
+    const {directAt,tenderAt}=voyageInfo(c,c.voyage)
+    closes+=300+directAt-tenderAt
+  }
   const opens=closes+55+Math.round(ship.length*.19)
   return {slot,closes,opens}
 }
@@ -42,4 +55,16 @@ export function switchRoute(s){
   b.plan.seconds=0
   s.progress=b.secured ? .5 : 0
   b.guided=false
+}
+
+// Share the actual patrol track across the transition between clocks.
+export function passageTraffic(c,v,info=voyageInfo(c,v)){
+  const seed=(c.seed+Math.imul(c.turn,713)+v.job*197)>>>0
+  const main=primaryGate(v.job,seed,info.weather)
+  return ['direct','tender'].map(route=>{
+    const plan=schedule(c,v.job,route)
+    const ship={heading:v.job===2?180:90,route,slot:plan.slot}
+    moveTransit(ship,{...plan,main},v.elapsed-(route==='direct'?info.directAt:info.tenderAt))
+    return ship
+  })
 }

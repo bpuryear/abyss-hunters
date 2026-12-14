@@ -1,3 +1,5 @@
+import {watchReport} from './voyage.js'
+import {openVoyage} from './voyage-ui.js'
 import {registerSheet} from './region-ui.js'
 import {regions,fleets,vesselFor} from './regions.js'
 import {cameraEvent,sceneClock,publicFrame,exteriorPose} from './playback.js'
@@ -41,7 +43,7 @@ function board(region){
   }
   return boards.get(region)
 }
-let theatre=board(),period=0,slot=3,cleanupModel
+let theatre=board(),period=Math.max(0,regions.findIndex((_,i)=>board(i).voyage)),slot=3,cleanupModel
 const olderThanBoard=b=>JSON.stringify(b.c)!==JSON.stringify(b.assigned?board(b.c.region):front)
 function recordBoard(){
   boards.set(theatre.region,theatre)
@@ -431,7 +433,9 @@ function summary(){
     if(b.assigned){
       theatre=nextDay(b.c,s)
       const saved=recordBoard()
-      show(won?'Patrol successful':'Patrol failed','<label>Breakwater · '+b.rival+'<span>Day '+b.c.turn+'</span></label><p id="reason"></p><div class="summary"><span>Patrol time</span><b>'+clock(s.time)+'</b><span>Sable</span><b>'+hullState(s)+'</b>'+modules(b.own).filter(m=>m.bad).map(m=>'<span>'+m.name+'</span><b>'+m.status+'</b>').join('')+'<span>Repair kits</span><b>'+s.repairs+'</b>'+(b.drive?'<span>Drive cooldowns</span><b>'+b.drive.trips+'</b>':'')+s.contacts.map(v=>'<span>'+v.name+'</span><b>'+status(v)+'</b>').join('')+'</div><p>'+theatre.report+'</p>'+(saved?'':'<p>Storage unavailable.</p>')+button('theatre','Campaign chart'),'')
+      const after=b.c.voyage&&theatre.hull?
+        '<div class="dispatch-line"><span>'+(b.c.voyage.route==='tender'?'After service':'On return')+' · '+hullState(theatre)+'</span><span>'+watchReport(theatre)+'</span></div>':''
+      show(won?'Patrol successful':'Patrol failed','<label>Breakwater · '+b.rival+'<span>Day '+b.c.turn+'</span></label><p id="reason"></p><div class="summary"><span>Patrol time</span><b>'+clock(s.time)+'</b>'+(b.c.voyage?'<span>Approach · '+b.c.voyage.route+'</span><b>'+clock(b.c.voyage.elapsed)+'</b>':'')+'<span>Sable at exit</span><b>'+hullState(s)+'</b>'+modules(b.own).filter(m=>m.bad).map(m=>'<span>'+m.name+'</span><b>'+m.status+'</b>').join('')+'<span>Repair kits</span><b>'+s.repairs+'</b>'+(b.drive?'<span>Drive cooldowns</span><b>'+b.drive.trips+'</b>':'')+s.contacts.map(v=>'<span>'+v.name+'</span><b>'+status(v)+'</b>').join('')+'</div>'+after+'<p>'+theatre.report+'</p>'+(saved?'':'<p>Storage unavailable.</p>')+button('theatre','Campaign chart'),'')
       $('reason').textContent=s.reason
       return
     }
@@ -471,7 +475,7 @@ function summary(){
 panel.addEventListener('close',()=>{if(!panel.open)releaseModel()})
 function periods(){
   home()
-  show('Historical theatres',registerSheet(period,slot,board(period)),'')
+  show('Historical theatres',registerSheet(period,slot,board(period),regions.map((_,i)=>!!board(i).voyage)),'')
 }
 async function inspectHull(){
   const host=$('plateView')
@@ -488,6 +492,16 @@ async function inspectHull(){
 }
 function showTheatre(){
   home()
+  if(theatre.voyage){
+    show('Breakwater','','')
+    return openVoyage(theatre,panel,recordBoard,job=>{
+      sound??=createSound()
+      start(sortie(theatre,job))
+    },()=>{delete theatre.voyage;showTheatre()},home,()=>{
+      sound??=createSound()
+      if(!prefs.muted&&prefs.volume)sound.cue('dispatch')
+    })
+  }
   const ok=recordBoard()
   show('Breakwater',theatreSheet(theatre)+(ok?'':'<p>Storage unavailable.</p>'),'')
 }
@@ -662,6 +676,10 @@ document.onclick=e=>{
   if(target?.dataset.region!==undefined){period=+target.dataset.region;slot=3;periods();return}
   if(target?.dataset.slot!==undefined){slot=+target.dataset.slot;periods();return}
   if(target?.dataset.unit){selectTrack(target.dataset.unit);return}
+  if(target?.dataset.voyage!==undefined){
+    theatre.voyage={job:+target.dataset.voyage,route:null,elapsed:0}
+    return showTheatre()
+  }
   if(target?.dataset.job!==undefined){
     sound??=createSound()
     start(sortie(theatre,+target.dataset.job))

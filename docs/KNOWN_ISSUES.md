@@ -20,3 +20,7 @@
 
 - Coast is a framed planning sheet. The 3D horizon still uses a compressed proxy. Routes average only a few minutes of simulated time. The shore objective is a fictional island. Common-distance external comparisons retain occlusion and perspective. Patrol outlines are schematic, and the beam excludes projecting fittings. The scale tests use our own fleet data and do not establish historical accuracy.
 - Repeated identical watch messages without a change in the first log line may pass through Next event. No first-time user result, external blind comparison or M2 performance result is available.
+
+- 0.18 presents a timed passage on a course chart. Direct steering, a continuous 3D ocean between assignments, and free route plotting remain open. Only the relevant crossing ship carries through to the local roster. Radio reports are text and synthesized cues. Officer identity is stable per campaign, with no personality or crew skill simulation yet.
+- The early-service strategy can avoid scheduled refits. The scripted benchmark stops at the first failed assignment and omits manual repairs. It cannot establish best play. The final tender choice can waste service after the campaign ends.
+- Resume passage reopens the latest strategic stop. Resuming a live local encounter still needs a manual patrol save. A crash mid-passage may lose the latest unsaved ticks. Storage depends on browser support for local files.

@@ -23,9 +23,9 @@ export function theatreSheet(c){
   const spare=6-c.turn-(3-complete)
   return `<div class="dispatch-line"><span>DAY ${c.turn} / 5  ·  ${complete} OF 3 COMPLETE</span><span>SABLE · ${hullState(c).toUpperCase()} · ${c.ammo} TORPEDOES · ${c.repairs} KITS</span></div>
   <p>${area?`<strong>${area.year} · ${area.name} · ${vesselFor(c,'Sable').name}</strong> &nbsp; `:''}${c.report}</p>
-  ${c.result?`<h3>Operation ${c.result==='win'?'complete':'lost'}</h3><p>${c.reason}</p>`:'<p>Choose one assignment. Bring Sable back through the marked passage. Each patrol or refit costs a day.</p>'}
+  ${c.result?`<h3>Operation ${c.result==='win'?'complete':'lost'}</h3><p>${c.reason}</p>`:area?'<p>Quick start opens the patrol. Sail 8+ km for a choice of extra time or service. Each patrol or refit costs a day.</p>':'<p>Choose one assignment. Bring Sable back through the marked passage. Each patrol or refit costs a day.</p>'}
   ${c.journal.length?`<details class="daybook" ${c.result?'open':''}><summary>Patrol log · ${c.journal.length} ${c.journal.length===1?'day':'days'} recorded</summary>
-    ${c.journal.map((e,i)=>`<div>Day ${i+1} · ${e.job===-1?'Refit':roster[e.job].title+' · '+clock(e.time)+' · '+(e.won?'Complete':'Failed')+(e.detour?' · Alternate':'')}</div>`).join('')}</details>`:''}
+    ${c.journal.map((e,i)=>`<div>Day ${i+1} · ${e.job===-1?'Refit':roster[e.job].title+' · '+clock(e.time)+' · '+(e.won?'Complete':'Failed')+(e.detour?' · Alternate':'')+(e.approach?' · '+e.approach+' passage '+clock(e.sailing):'')}</div>`).join('')}</details>`:''}
   ${area&&!c.result?sailingBoard(c,roster):`<section class="assignments">${roster.slice(0,3).map((v,i)=>`<button data-job="${i}" ${c.fleet[i]===2||c.result?'disabled':''}>
   <span>${area?i+1+' · ':''}${v.title}<small>${area?vesselFor(c,v.id).name:v.role} · ${v.name}</small></span>
   <span>${v.task}<small>${v.effect}</small>${sailing(c,i)}</span>

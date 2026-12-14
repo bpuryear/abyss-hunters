@@ -1,6 +1,7 @@
+import {validVoyage,voyageInfo,arrived} from './voyage.js'
 import {newDrive,validDrive} from './drive.js'
-import {pilotGate,seaState,weatherAt} from './weather.js'
-import {setTraffic,moveTransit,blocked,switchRoute} from './traffic.js'
+import {seaState,weatherAt} from './weather.js'
+import {primaryGate,setTraffic,moveTransit,blocked,switchRoute} from './traffic.js'
 import {periodOrder,regions,vesselFor} from './regions.js'
 // A separate fictional campaign. Every unit in the sector is public.
 // Outcomes use authored story beats, with no physical weapon model.
@@ -15,33 +16,41 @@ export const roster=[
 export function newTheatre(seed=1987,region){
   return {...newFront(seed),...(region===undefined?{}:{region}),journal:[],fleet:[0,0,0,0],report:'Three assignments. Five days. Your choice of order.'}
 }
+function validDay(c,e,index){
+  if(!e||![-1,0,1,2].includes(e.job)||typeof e.won!=='boolean'||!Number.isInteger(e.time)||e.time<0)return false
+  if(e.approach===undefined)return e.time<=435&&e.sailing===undefined
+  if(c.region===undefined||e.job===-1||!['direct','tender'].includes(e.approach))return false
+  const {arrival,window}=voyageInfo({...c,turn:index+1},{job:e.job,route:e.approach,elapsed:0})
+  return e.sailing===arrival&&e.time<=435+window
+}
 export function validFleet(c){
   return Array.isArray(c?.fleet)&&c.fleet.length===4&&c.fleet.every(n=>[0,1,2].includes(n))&&c.turn<=5&&
     (c.region===undefined||[0,1,2,3].includes(c.region))&&
     Array.isArray(c.journal)&&c.journal.length===c.turn-(c.result?0:1)&&
-    c.journal.every(e=>e&&[-1,0,1,2].includes(e.job)&&typeof e.won==='boolean'&&Number.isInteger(e.time)&&e.time>=0&&e.time<=435)&&
-    (c.result==='win')===c.fleet.slice(0,3).every(n=>n===2)
+    c.journal.every((e,i)=>validDay(c,e,i))&&
+    validVoyage(c)&&(c.result==='win')===c.fleet.slice(0,3).every(n=>n===2)
 }
 export const status=v=>v.loss===2?v.kind==='site'?'Offline':'Lost':v.loss?'Damaged':v.kind==='site'?'Online':'Under way'
+export const patrolWindow=(c,i)=>[330,280,375][i]+(c.fleet[2]===2?60:0)
 export function assemble(s,legacy=false,version=7){
   const b=s.battle,c=b.c,i=b.index
   if(!roster[i]?.task||c.fleet[i]===2||c.result)throw Error('Assignment unavailable')
-  const exit=['North passage','West sound','South channel'][i]
+  if(c.voyage&&(legacy||version!==7||c.voyage.job!==i||!arrived(c)))throw Error('Approach incomplete')
   const offset=s.seed%220
   const region=regions[c.region]
   delete b.weather
   delete b.drive
   if(region&&!legacy&&version>=6)b.weather=seaState(c,i)
   if(region)s.storm=weatherAt(c,b.weather,0)
-  let goal={name:exit,x:[540,-1200,920][i],y:[1380,630,-960][i]+offset,radius:330,hold:12}
-  if(b.weather)goal=pilotGate(goal,b.weather)
+  const goal=primaryGate(i,s.seed,b.weather),exit=goal.name
   const positions=[[850,65,290,6,44],[-850,1150,94,8,0], [1350,1460,0,0,0],[-620,810,94,8,0]]
   s.contacts=roster.flatMap(({id,name,role,kind},j)=>{
     if(c.fleet[j]===2&&kind!=='site')return []
     const [x,y,heading,speed,depth]=positions[j]
     return [{id,name,role:kind==='site'&&periodOrder(c)==='Port blackout'?'Shore depot':role,kind,x:x+offset,y,heading,speed,depth,confidence:1,loss:c.fleet[j],hit:-100}]
   })
-  s.deadline=[330,280,375][i]+(c.fleet[2]===2?60:0)
+  s.deadline=patrolWindow(c,i)
+  if(c.voyage)s.deadline+=voyageInfo(c,c.voyage).window
   s.goal=goal
   s.hazards=[{x:-1340,y:1550,radius:305,limit:20,name:'Shoal'},{x:1350+offset,y:1460,radius:150,limit:0,name:'Skeld'},{x:-1060,y:-650,radius:310,limit:22,name:'Spur'}]
   const target=roster[i]
@@ -55,6 +64,7 @@ export function assemble(s,legacy=false,version=7){
 export function validSortie(s){
   const b=s.battle,c=b.c
   if(!validFleet(c)||b.race!==undefined||b.times!==undefined||b.sunk||s.phase!=='contact'||![4,5,6,7].includes(b.version)||b.index>2||c.fleet[b.index]===2||typeof b.guided!=='boolean')return false
+  if(c.voyage&&(b.version!==7||c.voyage.job!==b.index||!arrived(c)))return false
   if(b.version===7?!validDrive(b.drive):b.drive!==undefined)return false
   const ref={seed:s.seed,battle:{c,index:b.index}}
   assemble(ref,b.version===4,b.version)
@@ -155,6 +165,7 @@ export function nextDay(c,s){
   if(c.result)return c
   const entry={job:s?.battle.index??-1,time:s?.time??0,won:s?.result==='win'}
   const n={...c,fleet:c.fleet.slice(),journal:[...c.journal,entry]}
+  delete n.voyage
   if(s){
     const b=s.battle
     if(b.traffic)entry.detour=b.traffic.diverted
@@ -165,6 +176,17 @@ export function nextDay(c,s){
     }
     if(!s.result||s.result!=='win')n.fleet[b.index]=Math.min(n.fleet[b.index],1)
     n.report=s.result==='win'?roster[b.index].effect:'Assignment incomplete. Return to finish it.'
+    if(c.voyage){
+      entry.approach=c.voyage.route
+      entry.sailing=c.voyage.elapsed
+      if(entry.approach==='tender'&&n.hull){
+        const rounds=Math.min(2,6-n.ammo),kits=Math.min(1,2-n.repairs)
+        n.ammo+=rounds
+        delete n.systems
+        n.repairs+=kits
+        n.report+=' Tender serviced all compartments.'
+      }
+    }
   }else{
     Object.assign(n,{hull:100,ammo:6,repairs:2})
     delete n.systems
