@@ -16,6 +16,7 @@ import {skyShader} from './atmosphere.js'
 import {escort} from './escort.js'
 import {outpost} from './outpost.js'
 import {leakBay,openBay} from './integrity.js'
+import {groupModel} from './group-models.js'
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 
@@ -793,11 +794,11 @@ export function createOcean(canvas){
    const region=regions[b?.c.region], year=region?.year
    boat.visible=false
    boat=region?periodModel(b.c,'Sable'):baseBoat
-   boat.visible=true
    boat.userData.setDamage?.(Math.min(2,b.own.drive+b.own.helm+b.own.trim),s.single?history?.scars:null)
    const publicTrack=c=>c.confidence>=.85 &&
      (Math.hypot(c.x-s.x,c.y-s.y)<=2400||(b&&(b.assigned||c.id==='C04')))
-   const focus=focusId&&s.contacts?.find(c=>c.id===focusId&&publicTrack(c))
+   const traffic=b?.convoy?.members
+   const focus=focusId&&(traffic?.find(v=>v.id===focusId)??s.contacts?.find(c=>c.id===focusId&&publicTrack(c)))
    if(!b?.sunk||s.time<previousTime)sunkAt=null
    else sunkAt??=t
    previousTime=s.time
@@ -818,6 +819,7 @@ export function createOcean(canvas){
    transit=T.MathUtils.clamp(transit+(focus?step:-step),0,1)
    if(cut)transit=focus?1:0
    origin.copy(target).multiplyScalar(transit*transit*(3-2*transit))
+   boat.visible=!bluewater||Math.hypot(origin.x,origin.z)<=1900
    const angle=focus?(s.heading-focus.heading)*Math.PI/180:0
    if(cut){focusAngle=angle;cut=false}
    focusAngle+=Math.atan2(Math.sin(angle-focusAngle),Math.cos(angle-focusAngle))*blend
@@ -908,8 +910,14 @@ export function createOcean(canvas){
    rim.intensity=(submerged?1.25:1.05)*sink
    ambient.intensity=2.5*sink
    scene.fog.color.setHex(submerged?0x0b5869:0xc1c8cd).multiplyScalar(sink)
+   // The surface shader reaches complete horizon haze at 1900 metres.
+   // Use the same storm palette for ships before they leave the water grid.
+   if(bluewater&&!submerged){
+     const haze=1-.47*uniforms.storm.value
+     scene.fog.color.setRGB(.98*haze,.78*haze,.65*haze,T.SRGBColorSpace)
+   }
    // Maintain foreground contrast on the longer underwater orbit.
-   scene.fog.density=submerged?(bluewater&&!inWake?.0024:.0036):.00072
+   scene.fog.density=submerged?(bluewater&&!inWake?.0024:.0036):bluewater?.00115:.00072
    const own=vesselFor(b?.c,'Sable')
    const float=floatPose(s.x??0,-(s.y??0),-heading,own?.length??105,own?.beam??10,t,uniforms.storm.value)
    const buoyancy=Math.exp(-s.depth*.1)
@@ -919,16 +927,21 @@ export function createOcean(canvas){
    contacts.forEach(m=>m.visible=false)
    for(const update of fires.values())update(null,null,t,height,depth,s.time)
    uniforms.hullCount.value=0
-   for(const c of s.contacts??[]){
-     if(!publicTrack(c))continue
-     const kind=c.kind
+   const visible=traffic&&!underwater.visible?s.contacts.concat(traffic):s.contacts
+   for(const c of visible??[]){
+     const civilian=c.kind==='liner'||c.kind==='tug'
+     if(!civilian&&!publicTrack(c))continue
+     const kind=civilian?'ship':c.kind
      if(underwater.visible&&kind!=='sub'&&descent(c)<8)continue
+     // A perspective far plane measures axial depth, so at wide angles
+     // ships beyond the finite water grid could appear above its edge.
+     if(bluewater&&focus!==c&&Math.hypot(c.x-(focus?.x??s.x),c.y-(focus?.y??s.y))>1900)continue
      let m=contacts.get(c.id)
      if(!m||m.userData.year!==year){
        const silhouette=c.id==='C02'?'ferry':c.id==='C03'?'tug':'cargo'
        const key=(year??0)+':'+c.id
        if(!stock.has(key)){
-         const model=c.id==='C07'?outpost(year):region?periodModel(b.c,c.id):c.id==='C06'?escort():vessel(kind==='ship'?silhouette:c.id==='C04'?'gannet':false)
+         const model=civilian?groupModel(c.id==='G2'?'bergen':c.kind):c.id==='C07'?outpost(year):region?periodModel(b.c,c.id):c.id==='C06'?escort():vessel(kind==='ship'?silhouette:c.id==='C04'?'gannet':false)
          stock.set(key,model)
        }
        m=stock.get(key)
@@ -958,8 +971,8 @@ export function createOcean(canvas){
      if(kind==='ship'){
        const index=uniforms.hullCount.value
        const unit=vesselFor(b?.c,c.id)
-       const length=unit?.length??(c.id==='C03'?37:c.id==='C02'?126:110)
-       const beam=unit?.beam??(length<40?11:length*.165)
+       const length=unit?.length??(civilian?(c.kind==='liner'?148:42):c.id==='C03'?37:c.id==='C02'?126:110)
+       const beam=unit?.beam??(civilian?(c.kind==='liner'?22:11):length<40?11:length*.165)
        if(index<3&&m.position.distanceTo(origin)<800&&descent(c)<5){
          uniforms.hulls.value[index].set(m.position.x,m.position.z,m.rotation.y,length/2)
          uniforms.wakeProfile.value[index].set(beam/2,Math.min(1,(c.speed??0)/12))

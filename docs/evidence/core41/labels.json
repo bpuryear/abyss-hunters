@@ -1,0 +1,178 @@
+{
+  "chromium": "156.0.8078.79",
+  "seeds": [
+    1987,
+    97,
+    197,
+    92,
+    1,
+    42,
+    101,
+    256
+  ],
+  "times": [
+    0,
+    45,
+    75,
+    110,
+    150,
+    190,
+    215
+  ],
+  "totals": {
+    "overall": {
+      "frames": 336,
+      "groups": 336,
+      "labels": 4192,
+      "clipped": 0,
+      "names": 2016,
+      "markers": 2352,
+      "textPairs": 0,
+      "markerPairs": 0,
+      "crowded": 0
+    },
+    "980px zoom -2": {
+      "frames": 56,
+      "groups": 56,
+      "labels": 743,
+      "clipped": 0,
+      "names": 336,
+      "markers": 392,
+      "textPairs": 0,
+      "markerPairs": 0,
+      "crowded": 0
+    },
+    "980px zoom -1": {
+      "frames": 56,
+      "groups": 56,
+      "labels": 757,
+      "clipped": 0,
+      "names": 336,
+      "markers": 392,
+      "textPairs": 0,
+      "markerPairs": 0,
+      "crowded": 0
+    },
+    "980px zoom 0": {
+      "frames": 56,
+      "groups": 56,
+      "labels": 757,
+      "clipped": 0,
+      "names": 336,
+      "markers": 392,
+      "textPairs": 0,
+      "markerPairs": 0,
+      "crowded": 0
+    },
+    "600px zoom -2": {
+      "frames": 56,
+      "groups": 56,
+      "labels": 645,
+      "clipped": 0,
+      "names": 336,
+      "markers": 392,
+      "textPairs": 0,
+      "markerPairs": 0,
+      "crowded": 0
+    },
+    "600px zoom -1": {
+      "frames": 56,
+      "groups": 56,
+      "labels": 645,
+      "clipped": 0,
+      "names": 336,
+      "markers": 392,
+      "textPairs": 0,
+      "markerPairs": 0,
+      "crowded": 0
+    },
+    "600px zoom 0": {
+      "frames": 56,
+      "groups": 56,
+      "labels": 645,
+      "clipped": 0,
+      "names": 336,
+      "markers": 392,
+      "textPairs": 0,
+      "markerPairs": 0,
+      "crowded": 0
+    }
+  },
+  "worst": [
+    {
+      "width": 980,
+      "zoom": -2,
+      "seed": 1987,
+      "time": 0,
+      "frames": 1,
+      "groups": 1,
+      "labels": 11,
+      "clipped": 0,
+      "names": 6,
+      "markers": 7,
+      "textPairs": 0,
+      "markerPairs": 0,
+      "crowded": 0
+    },
+    {
+      "width": 980,
+      "zoom": -2,
+      "seed": 1987,
+      "time": 45,
+      "frames": 1,
+      "groups": 1,
+      "labels": 11,
+      "clipped": 0,
+      "names": 6,
+      "markers": 7,
+      "textPairs": 0,
+      "markerPairs": 0,
+      "crowded": 0
+    },
+    {
+      "width": 980,
+      "zoom": -2,
+      "seed": 1987,
+      "time": 75,
+      "frames": 1,
+      "groups": 1,
+      "labels": 11,
+      "clipped": 0,
+      "names": 6,
+      "markers": 7,
+      "textPairs": 0,
+      "markerPairs": 0,
+      "crowded": 0
+    },
+    {
+      "width": 980,
+      "zoom": -2,
+      "seed": 1987,
+      "time": 110,
+      "frames": 1,
+      "groups": 1,
+      "labels": 12,
+      "clipped": 0,
+      "names": 6,
+      "markers": 7,
+      "textPairs": 0,
+      "markerPairs": 0,
+      "crowded": 0
+    },
+    {
+      "width": 980,
+      "zoom": -2,
+      "seed": 1987,
+      "time": 150,
+      "frames": 1,
+      "groups": 1,
+      "labels": 13,
+      "clipped": 0,
+      "names": 6,
+      "markers": 7,
+      "textPairs": 0,
+      "markerPairs": 0,
+      "crowded": 0
+    }
+  ]
+}

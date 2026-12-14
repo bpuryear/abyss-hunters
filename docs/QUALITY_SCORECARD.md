@@ -60,3 +60,11 @@ Engagement remains 1. The [crew matrix](evidence/core35/crew.txt) shows sensitiv
 0.37 · Chart readability improved in the measured fixtures. The blind comparison concerns two internal builds. External comparative evaluation and M2 performance remain open.
 
 0.38 · Opening separation improved across 256 seeds. Chart labels passed the offshore crowd check. Echo outcomes and checkpoint replay have regression coverage. Model reviews flagged repetitive ship silhouettes and unclear crew positions. No blind external comparison, M2 frame rate, or extended-session certification. See MODEL_REVIEW.md for review scope.
+
+## 0.39–0.41 · Crews, distance and traffic
+
+- **Scale.** In the 1987 opening, nearest traffic moved from 1.84 km to 8.44 km. The chart fits 40 × 26 km. The first internal blind review preferred the wider chart but lost immersion with the distant camera. Only the unblinded follow-up favored the revised orbit. [Framing measurements](evidence/core41/framing.md) cover two desktop sizes.
+- **Traffic.** Group members slow and regroup. [Movement](evidence/core41/ribbon41.md) shows a timed incident and fixed lanes. Tern's choice varies but 124/128 western approaches still favor Outer. There is no coordinated opposing battlegroup.
+- **Decisions.** [Route outcomes](evidence/core41/routes.txt) show that the same crew policy wins 256/256 North and 242/256 Outer in Open ocean. North is too forgiving under that policy. No engagement score increase.
+- **Art.** [Four vessel reviews](evidence/core41/models41.md) identified silhouette and material problems. Storm lighting still leaves hulls looking too clean. A distant vessel floated above the sea in the 1920 capture. The repeated view passed after the visibility change. Extreme angles can still reveal a sudden cutoff.
+- **Cost.** [Linux CPU measurements](evidence/core41/cpu41.md) show higher simulation and replay costs. Target M2 frame rates, extended stability and blind external preference remain unverified.

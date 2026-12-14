@@ -78,7 +78,7 @@ export function renderWatch(s,$,act,auto,focusId){
     busy?'Crew occupied · no order queued':b.pumping?'Pumps on · no order queued':'Manual response to next breach'
   const shot=shotAt(s)
   $('shotTitle').textContent=auto?(shot?.title??'Standing by'):'Manual camera'
-  $('shotEvent').textContent='View · '+(s.contacts.find(c=>c.id===focusId)?.name??'Sable')
+  $('shotEvent').textContent='View · '+(s.battle.convoy?.members.find(v=>v.id===focusId)?.name??s.contacts.find(c=>c.id===focusId)?.name??'Sable')
   $('shotTime').textContent=clock(s.time)
   act('director').setAttribute('aria-pressed',auto)
   act('director').textContent=auto?'Cinematic · On':'Cinematic · Off'

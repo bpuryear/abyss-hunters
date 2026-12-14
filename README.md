@@ -1,6 +1,12 @@
 # Project Abyss
 
-**0.38 · Single battle** starts farther offshore. Open **Ammo** at lower left and select **Echo** for the new contact challenge. Press **W** for the underwater camera. At 1×, press **F** once in the bright band on each of three sweeps. Watch the brackets close around the vessel. Zero or one success means a miss, two advances the vessel by one damage stage and three by two. Echo never grants repair kits. Drift and Tide keep their support and pumping bonuses. Scene length varies from 18 to 36 seconds with opening distance. Older checkpoints keep their original layout.
+**0.41 · Open ocean** is the default new encounter. The chart fits a 40 × 26 km area and the mission clock allows 22 minutes. Choose **Coastal drill** for the earlier short scenario. **Plan battle** offers both layouts. The green track projects six minutes, while the passage ETA in Open ocean looks through the deadline. **Next event** advances at 32× and pauses when the log changes or you arrive.
+
+Only in Open ocean, **Convoy** in External switches the camera to three civilian ships. Pick a name to follow it. On the chart, click the convoy or zoom to inspect individual ships. In encounter 1987, check near 03:20 to see Bergen struggling, Puffin matching its pace and Fjord slowing down. Click the grouped incident alert to pause at 1×. Click **Sable** to return. Camera changes leave your orders intact.
+
+**Damage control** now pins the crew assignment and remaining time to the compartment. A separate color marks the room being inspected. Both crews are listed on Main when both have orders.
+
+**Contact challenge**. Open **Ammo** at lower left and select **Echo** for the new contact challenge. Press **W** for the underwater camera. At 1×, press **F** once in the bright band on each of three sweeps. Watch the brackets close around the vessel. Zero or one success means a miss, two advances the vessel by one damage stage and three by two. Echo never grants repair kits. Drift and Tide keep their support and pumping bonuses. Scene length varies from 18 to 36 seconds with opening distance. Older checkpoints keep their original layout.
 
 Choose **Single battle** for a live, repeatable Norwegian Sea encounter. It opens in External with a chart inset. **Space** pauses, **V** changes view, **O** folds orders and **Esc** lets you restart. Choose **Save battle** from Esc or **Save and leave** under Return to title. **Continue single battle** restores the last manual checkpoint paused on the chart. Press Space to continue. Patrols and campaigns keep their own saves. Use the same browser profile and file location. Private browsing, moving the HTML or clearing site data may lose access.
 
@@ -180,7 +186,7 @@ After building the offline file, run `node tools/crew31.mjs` for the desktop con
 
 ### 0.32 · Chart hull
 
-Click **Sable · Hull** below the Single battle orders to open Main deck. Scroll the orders and watch log above it. If several areas need work, the repair priority stays with the diagram. **O** folds the entire sidebar.
+In External press **D**. On the chart click **Sable · Hull** below the Single battle orders to open Main deck. Scroll the orders and watch log above it. If several areas need work, the repair priority stays with the diagram. **O** folds the entire sidebar.
 
 After building the offline file run `node tools/layout32.mjs`, `node tools/inspect32.mjs` and `node tools/debrief.js`. For the previous layout use `BASELINE=1 BUILD=../Abyss-0.31.0.html OUT=/tmp/before32 node tools/layout32.mjs`.
 

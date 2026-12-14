@@ -40,7 +40,7 @@ try{
     ctx.arc=(x,y,r,...args)=>{
       arc(x,y,r,...args)
       // Use drawn centers, including displaced Transit, not the world position.
-      if(![5,12,15].includes(r))return
+      if(![5,12,13,15].includes(r))return
       const p=ctx.getTransform().transformPoint({x,y})
       if(p.x>=0&&p.x<width&&p.y>=0&&p.y<height)markers.push({x:p.x,y:p.y,r})
     }
@@ -67,7 +67,7 @@ try{
               if(Math.hypot(Math.max(a.l-x,x-a.r,0),Math.max(a.top-y,y-a.bottom,0))<r)markerPairs++
           }
           const names=['SABLE',...s.contacts.map(v=>v.name.toUpperCase())]
-          const metrics={frames:1,labels:labels.length,clipped:labels.filter(l=>l.clipped).length,
+          const metrics={frames:1,groups:labels.filter(l=>l.t==='CONVOY · 3').length,labels:labels.length,clipped:labels.filter(l=>l.clipped).length,
             names:names.filter(n=>labels.some(l=>l.t.startsWith(n))).length,markers:markers.length,
             textPairs,markerPairs,crowded:Number(textPairs+markerPairs>0)}
           rows.push({width,zoom,seed,time,...metrics})
@@ -89,6 +89,7 @@ try{
     assert.equal(textPairs+markerPairs+clipped,0,'Overlapping or clipped labels')
   }
   console.log(JSON.stringify({chromium:browser.version(),...summary},null,2))
+  if(process.env.OCEAN)assert.equal(summary.totals.overall.groups,summary.totals.overall.frames)
 }finally{
   await browser?.close()
   await server.close()

@@ -37,7 +37,7 @@ export function theatreSheet(c){
   <div class="ports">${area?'<button data-act="periods">Theatre chart</button>':''}${c.result?'':'<button data-act="refitTheatre">Refit · '+(spare?'1 day':'Defeat')+'</button>'}<button data-act="resetTheatre">New operation</button><button data-act="home">Title screen</button></div>`
 }
 export const currentUnit=s=>s.contacts.find(v=>v.id===s.battle.selected)
-export const subjectName=(s,id)=>s.contacts.find(v=>v.id===id)?.name.split(' · ').at(-1)||'Sable'
+export const subjectName=(s,id)=>s.battle?.convoy?.members.find(v=>v.id===id)?.name||s.contacts.find(v=>v.id===id)?.name.split(' · ').at(-1)||'Sable'
 export function renderUnits(s,focusId,$,act){
   const b=s.battle,selected=currentUnit(s)
   const assignment=roster[b.index]

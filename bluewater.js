@@ -1,3 +1,4 @@
+import {newConvoy} from './convoy.js'
 import {moveTransit} from './traffic.js'
 
 // Separate scene layout, in metres. Leave hull dimensions, helm rates,
@@ -5,6 +6,7 @@ import {moveTransit} from './traffic.js'
 export function openOcean(s){
   const b=s.battle,t=b.traffic
   b.bluewater=true
+  b.convoy=newConvoy(s.battle.c.seed)
   s.deadline=1320
   b.enemyAt*=5
   const shift=(t.main.y-1450)*2
@@ -24,6 +26,9 @@ export function openOcean(s){
   // depends on its own journey time and the public crossing timetable.
   const east=tern.x>0
   Object.assign(tern,{x:(east?8500:-9500)+Math.round(tern.x*.5),y:12000+shift,heading:east?240:110})
+  // Northern approaches have two similar route lengths. Keep the
+  // narrower east and west approaches in the other half of encounters.
+  if((b.c.seed&2)===0)Object.assign(tern,{x:east?400:-100,y:14100,heading:east?250:35})
   Object.assign(skeld,{x:skeld.x*4,y:12400})
   const banks={
     Skeld:[skeld.x,skeld.y],Shoal:[-12600,4300],Spur:[-6800,-7400]

@@ -71,7 +71,7 @@ export function chart(canvas, steer, select, plotting=()=>false){
   }
   function over(v,e){
     const x=e.offsetX-v.x,y=e.offsetY-v.y
-    if(Math.hypot(x,y)<18||e.offsetX>=v.l&&e.offsetX<=v.r&&Math.abs(e.offsetY-v.ly)<12)return true
+    if(Math.hypot(x,y)<18||e.offsetX>=v.l&&e.offsetX<=v.r&&Math.abs(e.offsetY-v.ly)<(v.hitHeight??12))return true
     if(!v.half)return false
     const a=v.heading*Math.PI/180
     return Math.abs(x*Math.cos(a)+y*Math.sin(a))<v.beam+4&&Math.abs(x*Math.sin(a)-y*Math.cos(a))<=v.half
@@ -94,8 +94,8 @@ export function chart(canvas, steer, select, plotting=()=>false){
   canvas.onpointercancel=()=>{drag=null;preview()}
   canvas.onpointerup=e=>{
     const hit=drag?.hit
-    if(drag&&!drag.moved&&overview){localView();repaint?.()}
-    else if(drag&&!drag.moved&&hit&&select&&!plotting())select(hit.id)
+    if(drag&&!drag.moved&&overview&&(!hit||plotting())){localView();repaint?.()}
+    else if(drag&&!drag.moved&&hit&&select&&!plotting())select(hit.id,hit.incident)
     else if(drag&&!drag.moved)steer(world({x:e.offsetX,y:e.offsetY}))
     drag=null
   }
@@ -144,14 +144,14 @@ export function chart(canvas, steer, select, plotting=()=>false){
     label('N',0,-r-9)
     c.restore()
   }
-  function draw(s,selectedId,projection){
+  function draw(s,selectedId,projection,convoyFocus=s.battle?.convoy?.focus??selectedId){
     occupiedText=null
     if(!plotting()||canvas.hidden)hover=null
     w=canvas.clientWidth;h=canvas.clientHeight
     if(!w||!h)return
     const mini=h<300||w<315
     historical=s.battle?.c.region!==undefined
-    repaint=()=>draw(s,selectedId,projection)
+    repaint=()=>draw(s,selectedId,projection,convoyFocus)
     const ratio=Math.min(devicePixelRatio,2)
     if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){
       canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)
@@ -226,7 +226,67 @@ export function chart(canvas, steer, select, plotting=()=>false){
     if(overview)hover=null
     const wp=hover?world(hover):s.battle?.waypoint
     canvas.classList.toggle('overview',overview)
+    const layout=s.single&&!mini&&!overview
+    const members=s.battle?.convoy?.members
+    function drawConvoy(){
+      if(!members?.length)return
+      const current=members.find(v=>v.id===convoyFocus)
+      // Resolve individual hulls only when the group has room to spread.
+      const grouped=mini||overview||!physical&&(km<32||members.some((v,i)=>
+        members.slice(i+1).some(u=>Math.hypot(u.x-v.x,u.y-v.y)*scale<42)))
+      const tint='#7ed8df'
+      if(grouped){
+        const center=members.reduce((p,v)=>({x:p.x+v.x/members.length,y:p.y+v.y/members.length}),{x:0,y:0})
+        const a=X(center.x),b=Y(center.y)
+        const color=current?cream:tint
+        const hit={id:(current??members[0]).id,x:a,y:b}
+        hits.push(hit)
+        c.save()
+        c.translate(a,b)
+        if(mini||overview)c.scale(.7,.7)
+        circle(0,0,13,color,'#0b222a')
+        c.rotate(members[0].heading*Math.PI/180)
+        for(const i of [-1,0,1]){
+          c.save();c.translate(i*6,i?2:-3)
+          planform(c,{length:12,beam:4},1,color,current?color:'#335155')
+          c.restore()
+        }
+        c.restore()
+        const text='CONVOY · '+members.length
+        if(layout){
+          reserve(a,b,16)
+          const delayed=members.find(v=>v.job==='Engine trouble'||v.job==='Yielding')
+          if(delayed){hit.id=delayed.id;hit.incident=true}
+          const status=delayed?(w<740?'':delayed.name+' · ')+delayed.job:
+            members.some(v=>v.job==='Regrouping')?'Regrouping':''
+          const lines=[[text,mono]]
+          if(status)lines.push([status,small,gold])
+          note(current?2:status?2.5:4,a,b,text,mono,color,{hit,lines,required:true})
+        }else{
+          const blocked=[{left:x-13,right:x+13,top:y-13,bottom:y+13},
+            ...hits.map(m=>({left:m.x-10,right:m.x+10,top:m.y-10,bottom:m.y+10})),
+            ...occupiedText.map(t=>({left:t.left,right:t.right,top:t.y-9,bottom:t.y+9}))]
+          paintLabels(c,[{x:a,y:b,lines:[[text,small]],color,gap:15,start:9,hit}],blocked,w,h)
+        }
+        return
+      }
+      for(const v of members){
+        const a=X(v.x),b=Y(v.y),color=v===current?cream:tint
+        const unit=v.kind==='liner'?{length:148,beam:22}:{length:42,beam:11}
+        const size=physical?scale:Math.max(scale,(v.kind==='liner'?25:16)/unit.length)
+        const half=size*unit.length/2,beam=size*unit.beam/2,angle=v.heading*Math.PI/180
+        const dx=Math.abs(Math.sin(angle))*half+beam,dy=Math.abs(Math.cos(angle))*half+beam
+        c.save();c.translate(a,b);c.rotate(angle)
+        planform(c,unit,size,color,v===current?'#856653':'#24464b')
+        c.restore()
+        const hit={id:v.id,x:a,y:b,heading:v.heading,half,beam}
+        hits.push(hit)
+        reserve(a,b,Math.max(16,dx),Math.max(16,dy))
+        note(v===current?2:4,a,b,v.name.toUpperCase()+' · '+(v.job==='Waiting'?'Pacing':v.job),mono,color,{hit,gap:Math.max(22,dx+9)})
+      }
+    }
     if(overview){
+      if(members?.length)occupiedText=[]
       hits=[]
       const [east,north]=centers[region][s.battle.index]
       const area=regions[region]
@@ -249,11 +309,11 @@ export function chart(canvas, steer, select, plotting=()=>false){
         label('0'+(i+1)+(active?'  PATROL':''),a+(active?24:16),b+5,tint,small)
       }
       ruler()
+      drawConvoy()
       return
     }
     const vessels=[s,...s.contacts]
-    const layout=s.single&&!mini
-    if(wp&&!layout)occupiedText=[]
+    if((wp||members?.length)&&!layout)occupiedText=[]
     const notes=[],blocks=[]
     function reserve(x,y,rx,ry=rx){
       blocks.push({left:x-rx,right:x+rx,top:y-ry,bottom:y+ry})
@@ -543,6 +603,7 @@ export function chart(canvas, steer, select, plotting=()=>false){
       if(!(s.operation?.leg===2&&v.id==='C02'))label(tag,left?l+30:l,b+5,selected?cream:color)
       hits.push({id:v.id,x:a,y:b,l,r:l+30,ly:b})
     }
+    if(!mini)drawConvoy()
     c.save();c.translate(x,y);c.rotate(s.heading*Math.PI/180)
     if(mini)c.scale(.55,.55)
     else if(bluewater&&km<30)c.scale(.8,.8)
@@ -572,6 +633,7 @@ export function chart(canvas, steer, select, plotting=()=>false){
       line(12,h-8,right,h-8,cream)
       for(const tick of [12,(12+right)/2,right])line(tick,h-12,tick,h-6,cream)
     }
+    if(mini)drawConvoy()
     if(wp)waypoint()
     finishLabels()
     function waypoint(){

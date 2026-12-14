@@ -1,0 +1,25 @@
+{
+  "version": "3e42a08",
+  "seeds": [
+    1987,
+    97,
+    197,
+    92,
+    0,
+    4294967295
+  ],
+  "checkpoints": 504,
+  "continued": 504,
+  "legacyRoutes": 36,
+  "journalHash": "1047d655a1570730e01c6965a2659f6f1507fb924c6aca8ea8d0a90e9b6d14df",
+  "ocean": {
+    "time": 262,
+    "deadline": 1320,
+    "jobs": [
+      "Waiting",
+      "Engine trouble",
+      "Assisting"
+    ],
+    "legacyRejected": true
+  }
+}

@@ -772,3 +772,12 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
 .crewTag:after{content:'';position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(to right,currentColor var(--progress),#344846 var(--progress))}
 #damageSheet .roomBar button.assigned:not([aria-pressed=true]){background:#18332e;border-color:#639983;color:#bcf5d9}
 #game.exterior #battle.clearSea :is(#cutaway,.stamp){display:none}
+#groupWatch{margin:7px 0 4px;border-block:1px solid #668789;padding:5px 0}
+#groupWatch>div{color:#84cbd0;text-transform:uppercase;font:600 11px var(--display);letter-spacing:.08em;margin-bottom:4px}
+#groupWatch>div span{float:right}
+#game #groupWatch button{display:grid;grid-template-columns:1fr 1.5fr auto;width:100%;text-align:left;align-items:center;padding:4px;background:none;font:500 12px var(--mono);border:0;box-shadow:none;color:#e2ece2}
+#game #groupWatch button.active{background:#24444a;color:#a0edeb}
+#game #groupWatch button:hover{outline:1px solid #dda657}
+#groupWatch small{font-size:11px}
+#battle:has(#groupWatch:not([hidden])) :is(#unitList,[data-act=fire],#liveLeg button){display:none}
+#stage:has(#map.overview:not([hidden])):has([data-act=waypoint][aria-pressed=true]) #hint{display:none}

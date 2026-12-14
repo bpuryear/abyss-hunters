@@ -17,7 +17,8 @@ export function positionOf(v){
 }
 
 export function publicFrame(s){
-  return {...positionOf(s),contacts:s.contacts.map(c=>({...positionOf(c),id:c.id}))}
+  const convoy=s.battle?.convoy
+  return {...positionOf(s),...(convoy?{members:convoy.members.map(positionOf)}:{}),contacts:s.contacts.map(c=>({...positionOf(c),id:c.id}))}
 }
 
 function blend(prev,current,f){
@@ -36,6 +37,10 @@ export function exteriorPose(previous,current,fraction){
   const view=blend(previous,current,f)
   if(current.battle)view.contacts=current.contacts.map(c=>
     blend(previous.contacts.find(old=>old.id===c.id),c,f))
+  if(current.battle?.convoy&&previous.members){
+    const convoy=current.battle.convoy
+    view.battle={...current.battle,convoy:{...convoy,members:convoy.members.map((v,i)=>blend(previous.members[i],v,f))}}
+  }
   return view
 }
 

@@ -47,6 +47,14 @@ export function placeLabels(items,blocks,w,h){
       }
       if(best&&score<50)break
     }
+    // A two-line group report can fit between ordinary row candidates.
+    // Only scan the gaps when the cheap placements have all failed.
+    if(!best&&item.required){
+      for(let cy=32+half;cy<=h-47-half;cy+=6){
+        for(let left=34;left<=w-6-width;left+=8)
+          tryAt(left,cy,Math.hypot(left+width/2-x,cy-y))
+      }
+    }
     if(!best)continue
     if(item.slot)Object.assign(item.slot,{dx:best.left-x,dy:best.cy-y})
     placements.push(best)
@@ -83,7 +91,7 @@ export function paintLabels(c,items,blocks,w,h){
   c.strokeStyle='#132326'
   c.lineWidth=4
   for(const {item,left,right,cy,top} of placed){
-    if(item.hit)Object.assign(item.hit,{l:left,r:right,ly:cy})
+    if(item.hit)Object.assign(item.hit,{l:left,r:right,ly:cy,hitHeight:Math.max(12,item.height/2)})
     for(const [i,[text,font,color]] of item.lines.entries()){
       c.font=font
       c.fillStyle=color||item.color

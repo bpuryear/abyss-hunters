@@ -1,0 +1,6 @@
+{"mode":true,"outer":false,"won":202,"lost":[19,25,27,29,47,51,59,61,67,77,79,83,89,91,93,95,99,105,107,115,121,133,137,139,141,142,143,149,157,159,165,169,171,173,175,179,185,189,191,195,197,201,203,205,211,221,223,227,229,239,243,249,251,255],"late":0,"neverEntered":0,"blockedDuringHold":164,"hiddenScheduledClosures":0,"labelMismatch":0,"lateInbound":93,"margin":4,"short":3}
+{"mode":true,"outer":true,"won":230,"lost":[19,30,32,34,44,46,60,76,82,90,92,98,112,130,136,146,156,170,178,190,194,202,210,226,242,256],"late":0,"neverEntered":1,"blockedDuringHold":34,"hiddenScheduledClosures":0,"labelMismatch":0,"lateInbound":63,"margin":0,"short":5}
+no wins on either route [ 19 ]
+{"mode":"ocean","outer":false,"won":256,"lost":[],"late":0,"neverEntered":0,"blockedDuringHold":109,"hiddenScheduledClosures":0,"labelMismatch":0,"lateInbound":0,"margin":173,"short":0}
+{"mode":"ocean","outer":true,"won":242,"lost":[13,19,34,61,64,67,82,112,115,130,142,178,190,256],"late":0,"neverEntered":8,"blockedDuringHold":40,"hiddenScheduledClosures":0,"labelMismatch":0,"lateInbound":12,"margin":0,"short":2}
+no wins on either route []

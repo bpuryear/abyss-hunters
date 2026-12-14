@@ -17,3 +17,12 @@ The final UI changed after the lighting review. The three paint accents share on
 - [Additional objects, terrain and effect coverage](evidence/core38/other-review38.md). This audit used earlier stills. Referenced local results paths are working captures, only selected examples are archived here.
 
 Future model changes require independent desktop review under AGENTS.md. Track missing views separately from judged captures.
+
+## 0.41 · Civilian silhouettes and the supply tanker
+
+[Geometry measurements, review limits and paired captures](evidence/core41/models41.md) cover four original models. The comparisons used internal reviewers and the reference studies above.
+
+- **Fjord.** The revised [funnel bands](evidence/core41/G1-quarter.jpg) appear cleanly separated in the quarter view. Broadside paint variation remains subtle.
+- **Bergen.** The forward house and two open gantries distinguish it from Fjord in the [small silhouette comparison](evidence/core41/sheet.png). The [green hull](evidence/core41/G2-beam.jpg) shares Fjord’s underwater form. Review prompted softer, irregular runoff marks.
+- **Puffin.** [Forward glazing and side doors](evidence/core41/G3-quarter.jpg) give the tug’s cabin a clearer scale. Some close-up weathering still resolves into wedges.
+- **Kelda.** Compare the [previous deck](evidence/core41/tanker-before/deck.png) and [raised walkways](evidence/core41/tanker-after/deck.png). The reviewer preferred all three revised angles. The bright pipes still draw the eye overhead, and the wash is hard to see [broadside](evidence/core41/tanker-after/beam.png).

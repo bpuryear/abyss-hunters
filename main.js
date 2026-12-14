@@ -150,7 +150,16 @@ function stand(job){
   if(assignWatch(s,job))sound.cue(job==='hold'?'crewCancel':'crewAck')
   refresh()
 }
-function selectTrack(id){
+function observeMember(id){
+  manualCamera()
+  focusId=id
+  render?.cut()
+  if(!external)return actions.external()
+  refresh()
+}
+function selectTrack(id,incident=false){
+  if(incident){cancelSeek();paused=true;rate=1;acc=0}
+  if(s.battle?.convoy?.members.some(v=>v.id===id))return observeMember(id)
   if(s.battle?.assigned){
     if(!s.contacts.some(v=>v.id===id))return
     record(inputs,s,'select',id)
@@ -361,7 +370,8 @@ function refresh(){
     const b=s.battle, list=modules(b.own)
     if(external){
       const watching=$('watch')
-      const watchState=focusId&&b.assigned?status(s.contacts.find(v=>v.id===focusId)):focusId?(b.sunk?'Sinking':condition(b.foe).flooding?'Flooding':b.foe.water?'Draining':'Under way'):condition(b.own).summary
+      const member=b.convoy?.members.find(v=>v.id===focusId)
+      const watchState=member?(member.job==='Waiting'?'Pacing':member.job)+' · '+(member.kind==='liner'?'Cargo liner':'Tug'):focusId&&b.assigned?status(s.contacts.find(v=>v.id===focusId)):focusId?(b.sunk?'Sinking':condition(b.foe).flooding?'Flooding':b.foe.water?'Draining':'Under way'):condition(b.own).summary
       watching.firstElementChild.textContent='Watching '+subjectName(s,focusId)
       const unit=vesselFor(b.c,focusId??'Sable')
       watching.lastElementChild.textContent=watchState+(unit&&unit.kind!=='site'?' · Length '+unit.length+' m':'')
@@ -411,6 +421,20 @@ function refresh(){
     act('foeCam').textContent=b.rival
     act('foeCam').classList.toggle('active',!!focusId)
     act('ownCam').classList.toggle('active',!focusId)
+    const observing=b.convoy?.members.some(v=>v.id===focusId)
+    act('convoy').hidden=!b.convoy
+    act('convoy').classList.toggle('active',!!observing)
+    $('groupWatch').hidden=!observing||!external
+    for(const row of $('groupWatch').querySelectorAll('[data-member]')){
+      row.classList.toggle('active',row.dataset.member===focusId)
+      row.setAttribute('aria-pressed',String(row.dataset.member===focusId))
+    }
+    if(observing&&external){
+      for(const v of b.convoy.members){
+        const row=$('groupWatch').querySelector('[data-member="'+v.id+'"]')
+        row.innerHTML='<strong>'+v.name+'</strong><span>'+(v.job==='Waiting'?'Pacing':v.job)+'</span><small>'+v.speed.toFixed(1)+' kn</small>'
+      }
+    }
     $('relay').hidden=s.goal.level===undefined
     if(!$('relay').hidden)relayDepth()
     $('liveLeg').hidden=!b.plan||!external
@@ -456,7 +480,7 @@ function refresh(){
   }
   updateWake(s,$,act,paused,inWake())
   updateHelm(s,projection)
-  if(!$('map').hidden)map.draw(s,selectedId,projection)
+  if(!$('map').hidden)map.draw(s,selectedId,projection,focusId)
 }
 function relayDepth(){
   const g=s.goal,ok=inBand(g,s.depth),locked=!!s.battle.own.trim
@@ -782,7 +806,7 @@ const actions={
   },
   photo:()=>setPhoto(true),leavePhoto:()=>setPhoto(false),capture,
   switchBoat:()=>{
-    const subjects=[null,...s.contacts.map(v=>v.id)]
+    const subjects=[null,...s.contacts.map(v=>v.id),...(s.battle.convoy?.members.map(v=>v.id)??[])]
     focusId=subjects[(subjects.indexOf(focusId)+1)%subjects.length]
     $('subject').textContent=subjectName(s,focusId)
     refresh()
@@ -916,6 +940,7 @@ const actions={
   },
   pause:()=>{cancelSeek();paused=!paused;refresh()},
   rate:()=>{cancelSeek();rate=rate===32?1:rate*2;refresh()},
+  convoy:()=>observeMember(s.battle.convoy.members.find(v=>v.id===focusId)?.id??s.battle.convoy.members[0].id),
   ownCam:()=>{manualCamera();focusId=null;render?.cut();refresh()},
   foeCam:()=>{manualCamera();focusId=s.battle.selected||'C04';render?.cut();refresh()},
   loadout:()=>{
@@ -1048,6 +1073,7 @@ function settleSheet(action){
 }
 document.onclick=e=>{
   const target=e.target.closest('button')
+  if(target?.dataset.member){sound?.cue('click');return selectTrack(target.dataset.member)}
   if(target?.dataset.card!==undefined&&panel.open&&$('wakePanel')){
     if(order(s,'card',Number(target.dataset.card))){panel.close();refresh()}
     return

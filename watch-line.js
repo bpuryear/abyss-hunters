@@ -35,8 +35,10 @@ export function laneReadout(s,lane){
     const reason=held&&crossing?'Tern + transit':held?'Tern holds':'Transit'
     return {title,text:reason+' · '+clock(end-s.time)+' left',closed:true}
   }
+  // Disjoint future closures share one line. Announce the earlier one first.
+  if(lane==='main'&&s.time<t.closes&&(!inbound||t.closes<sweep.enter))
+    return {title,text:'Transit · '+clock(t.closes)+'–'+clock(t.opens)}
   if(inbound)return {title,text:'Tern inbound · '+clock(sweep.enter)+'–'+clock(sweep.clear),inbound:true}
-  if(lane==='main'&&s.time<t.closes)return {title,text:'Transit · '+clock(t.closes)+'–'+clock(t.opens)}
   return {title,text:'Open'}
 }
 

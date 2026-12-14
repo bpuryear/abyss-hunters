@@ -169,10 +169,16 @@ export function historical(unit,year){
     const stations=[[-.5,.005,1],[-.46,.48,.65],[-.4,.77,.28],[-.31,.94,.04],[-.22,1,0],[.21,1,0],[.37,.93,0],[.465,.76,.06],[.5,.48,.1]]
     const outline=[...stations,...stations.slice().reverse().map(([z,r,h])=>[z,-r,h])]
     const layer=(height,w,l,rise)=>outline.map(([z,r,h])=>[r*beam*.5*w,height+h*rise,z*L*l])
+    const shuttle=tanker&&year===1987
     let prev=layer(-y*.95,.58,.81,0)
     cap(oxide,prev.slice().reverse())
     for(const [h,w,l,s,col] of [[-.45,.92,.95,0,oxide],[.48,.955,.966,0,ink],[y-.22,.999,.998,1.65,paint],[y,1,1,1.65,wall]]){
       const next=layer(h,w,l,s)
+      if(shuttle&&h===y-.22){
+        const stripe=layer(.85,.9576,.9679,.1)
+        skin(0x8e9b91,prev,stripe)
+        prev=stripe
+      }
       skin(col,prev,next)
       prev=next
     }
@@ -269,6 +275,45 @@ export function historical(unit,year){
         }
         for(let i=-2;i<=2;i++)pole(i?grey:oxide,[i*.78,y+.5,-L*.32],[i*.78,y+.5,L*.19],.24)
         for(let i=-3;i<3;i++)block(iron,0,y,i*L*.09,beam*.64,.28,1)
+        if(shuttle){
+          // Broken raised catwalk and two open transfer frames. Keep air
+          // between frames and house when seen as a small broadside.
+          const gold=0xe0a653
+          for(const [a,b] of [[-.34,-.21],[-.18,.04],[.07,.225]]){
+            const center=(a+b)*L/2,length=(b-a)*L
+            block(light,0,y+2.37,center,2.5,.32,length)
+            for(const side of [-1,1]){
+              block(iron,side*1.05,y+3.45,center,.09,.1,length)
+              for(let k=0;k<=5;k++)
+                block(grey,side*1.05,y,a*L+length*k/5,.19,3.5,.26)
+            }
+          }
+          for(const [t,height] of [[-.195,10],[.055,12.4]]){
+            const mid=t*L
+            block(iron,0,y,mid,15,1.05,4.8)
+            for(const side of [-1,1]){
+              const foot=side*6.6,tip=side*4.9
+              block(gold,foot,y+1,mid,1.5,1.3,3.1)
+              pole(light,[foot,y+2,mid],[tip,y+height,mid],.47)
+              pole(gold,[foot,y+2,mid],[foot,y+height*.77,mid+6],.22)
+              pole(ink,[tip,y+height,mid],[foot,y+height*.77,mid+6],.052)
+              block(iron,tip,y+height-1.8,mid,1.68,.52,2.2)
+            }
+            block(light,0,y+height-.55,mid,11.9,.74,1.4)
+            block(iron,0,y+height+.2,mid,5,.24,1.44)
+          }
+          block(wall,0,y,-L*.368,10,2.4,8,.5)
+          block(iron,0,y+2.4,-L*.368,10.6,.3,8.35)
+          mast(0,y+2.7,-L*.37,7)
+          const front=z-L*.046
+          for(const side of [-1,1]){
+            block(grey,side*7.66,top-2.8,front,4.5,.35,5.9)
+            block(cream,side*8.3,top-2.45,front,3.04,.89,5.55)
+            block(ink,side*8.3,top-1.56,front,3.04,.75,5.55)
+            block(light,side*8.3,top-.81,front,3.24,.24,5.83)
+            pole(grey,[side*6.07,top-5.6,front],[side*9.2,top-2.7,front],.17)
+          }
+        }
       }else if(cargo){
         for(const t of old?[-.31,-.17,.21,.34]:[-.31,-.17,-.03,.11]){
           block(iron,0,y+.04,t*L,beam*.67,.83,.11*L,.47)

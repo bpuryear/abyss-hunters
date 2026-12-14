@@ -1,0 +1,119 @@
+{
+  "stats": {
+    "seeds": 256,
+    "replays": 256,
+    "released": 164,
+    "stillHeld": 92,
+    "clearForHold": 150,
+    "insufficientTime": 14,
+    "observedPostExitTicks": 22893
+  },
+  "groups": {
+    "east alternate": {
+      "count": 64,
+      "entered": [
+        836,
+        1081
+      ],
+      "heldTicks": [
+        146,
+        148
+      ],
+      "scheduledExit": [
+        982,
+        1228
+      ],
+      "released": 64
+    },
+    "west alternate": {
+      "count": 124,
+      "entered": [
+        907,
+        1213
+      ],
+      "heldTicks": [
+        108,
+        148
+      ],
+      "scheduledExit": [
+        1053,
+        1360
+      ],
+      "released": 96
+    },
+    "east main": {
+      "count": 64,
+      "entered": [
+        1154,
+        1212
+      ],
+      "heldTicks": [
+        109,
+        167
+      ],
+      "scheduledExit": [
+        1323,
+        1381
+      ],
+      "released": 0
+    },
+    "west main": {
+      "count": 4,
+      "entered": [
+        950,
+        1146
+      ],
+      "heldTicks": [
+        168,
+        170
+      ],
+      "scheduledExit": [
+        1118,
+        1316
+      ],
+      "released": 4
+    }
+  },
+  "min": {
+    "other contacts before exit": {
+      "seed": 167,
+      "metres": 12688.26,
+      "time": 560
+    },
+    "Transit before exit": {
+      "seed": 92,
+      "metres": 368.48,
+      "time": 967
+    },
+    "banks before exit": {
+      "seed": 175,
+      "metres": 4391.32,
+      "time": 1
+    },
+    "convoy centers before exit": {
+      "seed": 192,
+      "metres": 6841.95,
+      "time": 1275
+    },
+    "other contacts after exit": {
+      "seed": 92,
+      "metres": 13839.03,
+      "time": 1320
+    },
+    "Transit after exit": {
+      "seed": 92,
+      "metres": 1281.37,
+      "time": 1136
+    },
+    "banks after exit": {
+      "seed": 77,
+      "metres": 9075.71,
+      "time": 1320
+    },
+    "convoy centers after exit": {
+      "seed": 153,
+      "metres": 6397.33,
+      "time": 1320
+    }
+  }
+}
