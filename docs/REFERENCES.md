@@ -1,0 +1,39 @@
+# Competitive research · 14 December 2026
+
+## What to test first
+
+Give the player a reason to reconsider a decision. A change in a contact estimate should alter the balance between continuing a patrol and preserving the boat. Ask a first-time player to describe what changed, their next order and what they stand to lose. Record the answer before explaining the interface. A successful mission with no such decision would fail this design test.
+
+This is a hypothesis derived from the references below. No reference game was played here. Store descriptions document the intended experience. Mods reveal individual priorities. Neither establishes audience consensus or actual quality.
+
+| Reference | Evidence observed | Design inference and possible failure |
+|---|---|---|
+| Cold Waters | The store copy explicitly asks whether an unseen opponent remains. A community tool aims to connect traffic to mission and campaign data. | Keep ambiguity alive beyond the opening. A fixed traffic pattern could turn a second run into memorization. Compare a repeat seed with a new one. |
+| Silent Hunter III | The description pairs crew command with day and night at sea and stresses simplicity. | Test whether the player can read the sea and issue an order from the first view. Transitions that conceal controls risk breaking that continuity. |
+| Silent Hunter IV | The Pacific installment promotes crew evolution. | A persistent name and remembered incident could make loss matter. Ask returning players whom they remember before adding skills or ranks. |
+| Silent Hunter V | The description centers first-person command in a dynamic campaign. File parsers cover all three installments. | An embodied viewpoint may build attachment. Mandatory traversal may also delay urgent orders. Test a one-action return to the chart. The tools suggest interest in extensibility but do not explain retention. |
+| Sea Power | A community mod screenshot shows a dark chart, dense blue label cluster and a lower-left ship view. Another tool varies civilian traffic along authored routes. | Preserve selection between views. Test label overlap at fleet convergence. Route variation should leave a coherent journey visible. The screenshot shows a modified build. |
+| Dangerous Waters | The description pairs individual stations with an overhead view. PC Gamer praises mastery. Cyber Gaming Network describes initial frustration. The campaign page describes branching editor support. | Offer a useful default order before teaching specialist controls. Time the first deliberate course change without a manual. Test whether an unsuccessful outcome still informs the next run. |
+| Sub Command | Three playable boats and two campaigns are advertised. PC GameWorld cites the title favorably in its Dangerous Waters review. | Specialization may encourage replay. First establish whether one hull supports distinct decisions across multiple runs. Evidence for specific weaknesses is missing. |
+| Silent Waters | No unambiguous match established in the available records. | Leave the comparison open pending a verified publisher or title link. Do not substitute another game. |
+
+The strongest evidence of friction here concerns the learning curve. Broader claims about repetition, audio, movement quality, AI fairness, modern player complaints and long-term retention need gameplay footage, direct play and a wider review sample. The network denied Steam and press access. No complete manual, developer interview or matched reference recording was verified. **All competitive verdicts remain inconclusive.**
+
+## What the original gauntlet did
+
+Shumer's published prompt calls for parallel ownership, harsh separate visual critics and blind side-by-side comparisons. The project README reports losses in every blind round and a score decline in one iteration. Its authors report that a later pass with one owner per coupled concern reduced defects from 66 to 26. This is their account, with no raw ballots reviewed here. Sequential work also benefited from earlier iterations, so these results cannot establish causation.
+
+The published harness provides stronger evidence about measurement. The baseline script opens a fresh page for each shot and advances a fixed frame count. The profiler samples at a configured device scale and computes frame-time percentiles. Its comments warn that dropping the first 60 frames can lose startup stalls. Keep cold and warm figures separately. Lock seed, simulation tick, camera, viewport and device scale when inspecting a visual change. Preserve the previous frame and report regressions alongside gains. Keep sky, sea and grading under one owner through visual review.
+
+Voyager's published agent code separates action feedback and critic evaluation, including a manual critic mode. It plays a game. Its use here is an analogy for replaying failed tasks with feedback. Passing an automated objective cannot measure suspense.
+
+## Engineering candidates
+
+- Three.js Water mixes four moving normal samples and uses angle-dependent reflectance. This is a flat reflector example. Check a low horizon in motion to judge displacement and a high view for repeated patterns. Profile reflection cost independently.
+- Three.js ImprovedNoise exposes a continuous field suitable for coherent variation. Keep presentation noise independent from the patrol random stream. Compare identical orders with the renderer disabled.
+- Three.js Octree illustrates spatial subdivision for triangle queries. At patrol scale benchmark direct checks first. For larger worlds, compare camera-relative GPU coordinates with absolute coordinates by replaying the same shot far from the origin.
+- MDN's AudioParam example schedules gain changes against audio time. Test ramps during pause, perspective switches and mute with headphones. Capture audio alongside video for review.
+
+## Source register
+
+The [private reading index](PRIVATE_SOURCES.md) identifies inspected artifacts and provenance. Review excerpts were curated by a publisher and preserved in an unofficial mirror. They may overrepresent favorable opinions. Keep source material separate from shipping assets.

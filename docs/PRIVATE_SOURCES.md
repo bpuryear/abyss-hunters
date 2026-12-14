@@ -1,0 +1,11 @@
+# Internal reading index
+
+Research links only. No source media or game files are included. Accessed 14 December 2026.
+
+- [Steam description dataset](https://github.com/ssnyder7/AiDecisionSupportProject/blob/HEAD/TitleToAppID.csv) attributed to FronkonGames by the repository. The CSV extension conceals an XLSX archive. Read the shared strings as data. The title and following description start at zero-based nonempty text offsets 12619 (Cold Waters), 18640 (Sub Command), 19651 (SH III), 21452 (SH V), 87179 (Wolves of the Pacific), 182584 (Dangerous Waters). Some punctuation and trademarks have encoding damage.
+- [Cold Waters traffic management goals](https://github.com/archer884/subman) and [Silent Hunter III–V parser project](https://github.com/skwasjer/SilentHunter). README files.
+- [SeaPowerUX](https://github.com/MoseySauce/SeaPowerUX/tree/dd01dfec00ab39448b96be19a448a167f6f7df97) and [modified chart screenshot](https://github.com/MoseySauce/SeaPowerUX/blob/dd01dfec00ab39448b96be19a448a167f6f7df97/docs/screenshots/pip.png). Inspected at reduced size for composition. [Civilian route generator](https://github.com/gilgameshcro/sea-power-civ-generator).
+- Dangerous Waters site mirror, [campaign](https://github.com/eviljay/www.scs-dangerouswaters.com-/blob/ec8167bb63f5cf50f9ac8ca8b099aed705e5f7a8/campaign.html) and [selected press excerpts](https://github.com/eviljay/www.scs-dangerouswaters.com-/blob/ec8167bb63f5cf50f9ac8ca8b099aed705e5f7a8/coverage.html). Consult source text only. Some other pages in this mirror contain unrelated domain parking content.
+- [Claude of Duty repository](https://github.com/mshumer/Claude-of-Duty/tree/d9b237b75c9304ab8d9ef4cfa0c3568c7c11a853). Reviewed prompt.md, README.md, tools/baseline.mjs and tools/profile.mjs. No benchmark rerun.
+- [Voyager project](https://github.com/MineDojo/Voyager) and [controller](https://github.com/MineDojo/Voyager/blob/main/voyager/voyager.py).
+- Three.js examples [Water](https://github.com/mrdoob/three.js/blob/dev/examples/jsm/objects/Water.js), [ImprovedNoise](https://github.com/mrdoob/three.js/blob/dev/examples/jsm/math/ImprovedNoise.js), [Octree](https://github.com/mrdoob/three.js/blob/dev/examples/jsm/math/Octree.js). [MDN AudioParam](https://github.com/mdn/webaudio-examples/blob/main/audio-param/index.html). These branches can change.
