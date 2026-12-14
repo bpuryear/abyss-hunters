@@ -1,3 +1,5 @@
+import {recordStern} from './stern.js'
+
 // Civilian traffic on a curved northbound route. Each member has a lane.
 // Only public surface positions and the group's own schedule affect its pace.
 const rad=Math.PI/180
@@ -14,6 +16,7 @@ export function newConvoy(seed){
     const heading=Math.atan2(lane(group,i,y+180)-x,180)/rad
     return {id:'G'+(i+1),name,kind:i===2?'tug':'liner',x,y,heading,speed:9,depth:0,job:'Under way'}
   })
+  group.members.forEach(recordStern)
   return group
 }
 
@@ -73,6 +76,7 @@ export function moveConvoy(group,time,traffic=[]){
     v.heading=(v.heading+clamp(turn,-.6,.6)+360)%360
     v.x+=Math.sin(v.heading*rad)*v.speed*.514444
     v.y+=Math.cos(v.heading*rad)*v.speed*.514444
+    recordStern(v)
   })
   return group
 }

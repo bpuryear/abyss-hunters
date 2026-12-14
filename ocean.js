@@ -1,3 +1,4 @@
+import {writeSternPath} from './stern.js'
 import {createCurrentTrail} from './current-trail.js'
 import {sinkingDepth} from './playback.js'
 import {waterBackdrop} from './water-backdrop.js'
@@ -280,7 +281,28 @@ ${skyShader}
 const surface = common+swell+`
 uniform int hullCount;
 uniform vec4 hulls[3];
-uniform vec2 wakeProfile[3];
+uniform vec3 wakeProfile[3];
+// Four ten-second stern samples per civilian hull. XY is in metres in
+// the current stern frame, Z holds the old speed as a foam strength.
+uniform vec3 sternPath[12];
+float washTrail(int index,vec2 p,float beam,float motion,float detail){
+ float best=0.;
+ vec3 a=vec3(0.,0.,motion);
+ for(int j=0;j<4;j++){
+   vec3 b=sternPath[4*index+j];
+   vec2 line=b.xy-a.xy;
+   float u=clamp(dot(p-a.xy,line)/max(.001,dot(line,line)),0.,1.);
+   float age=(float(j)+u)*.25;
+   float side=length(p-mix(a.xy,b.xy,u));
+   float width=beam*.58+1.5+age*17.;
+   float wash=1.-smoothstep(0.,width,side);
+   float edge=1.-smoothstep(.1,3.5+age*2.,abs(side-width*(.8+.36*detail)));
+   float decay=1.-smoothstep(.04,1.,age);
+   best=max(best,(.96*wash+.5*edge)*mix(a.z,b.z,u)*decay);
+   a=b;
+ }
+ return best*smoothstep(-5.,3.,p.y);
+}
 void main(){
  vec3 d=normalize(p-cameraPosition);
  vec3 pos=p;
@@ -296,7 +318,7 @@ void main(){
  vec2 chartPos=worldWater(uv);
  float detail=fb(chartPos*1.8+t*.48);
  float farWater=smoothstep(65.,270.,distance(pos,cameraPosition));
- vec2 slope=h.yz+vec2(detail-.5,fb(chartPos*2.5-t*.47)-.5)*(.68-.5*farWater);
+ vec2 slope=h.yz+vec2(detail-.5,fb(chartPos*2.5-t*.47)-.5)*(.71-.52*farWater);
  vec3 N=normalize(vec3(-slope.x,1.,-slope.y));
  vec3 r=reflect(d,N);
  float f=pow(1.-abs(dot(N,d)),4.);
@@ -321,30 +343,43 @@ void main(){
      vec2 dp=uv-hull.xy;
      float cs=cos(hull.z),sn=sin(hull.z);
      float along=dot(dp,vec2(sn,cs))/hull.w;
-     float side=abs(dot(dp,vec2(cs,-sn)));
+     float lateral=dot(dp,vec2(cs,-sn));
+     float side=abs(lateral);
      float beam=wakeProfile[i].x;
      float motion=wakeProfile[i].y;
      float astern=(along-1.)*hull.w;
-     float tail=smoothstep(-8.,6.,astern)*(1.-smoothstep(15.,65.+125.*motion,astern));
-     float spread=beam*.58+max(0.,astern)*.145;
-     float wash=1.-smoothstep(0.,spread+1.,side);
-     float curl=1.-smoothstep(.2,4.5,abs(side-spread));
-     foam+=motion*tail*(.75*wash+.45*curl);
+     if(wakeProfile[i].z>0.){
+       if(astern> -5.&&astern<310.&&side<115.)
+         foam+=washTrail(i,vec2(lateral,astern),beam,motion,detail);
+     }else{
+       float tail=smoothstep(-8.,6.,astern)*(1.-smoothstep(15.,65.+125.*motion,astern));
+       float spread=beam*.58+max(0.,astern)*.145;
+       float wash=1.-smoothstep(0.,spread+1.,side);
+       float curl=1.-smoothstep(.2,4.5,abs(side-spread));
+       foam+=motion*tail*(.75*wash+.45*curl);
+     }
      float edge=beam*(1.-.99*pow(max(0.,-along-.48)/.52,2.));
      float band=1.-smoothstep(.85,1.08,abs(along));
-     float waterline=band*(1.-smoothstep(0.,4.,abs(side-edge)));
+     float grazing=(1.-smoothstep(.04,.28,abs(d.y)))*smoothstep(6.,10.,beam);
+     float waterline=band*(1.-smoothstep(0.,4.+3.6*grazing*motion,abs(side-edge)));
+     // Breaking bow wave fans aft, leaving irregular pockets of clear water.
+     float shoulder=abs(side-edge-1.6-max(0.,along+.91)*beam*.65);
+     float bow=smoothstep(-1.06,-.83,along)*(1.-smoothstep(-.8,-.15,along));
+     foam+=bow*motion*(1.-smoothstep(.1,2.+beam*.38,shoulder))*(.37+.35*detail);
      foam+=waterline*(.39+.42*motion+.35*(detail-.5));
      contact=max(contact,band*(1.-smoothstep(beam,beam+11.,side)));
    }
    // A broken dark band anchors the hull while bright wash remains local.
    c*=1.-contact*(.57-.38*detail);
    float streak=n(chartPos*vec2(.49,2.4)+t*.29);
-   float lace=detail+.17*(streak-.45)+foam*.8+smoothstep(.036,.24,h.w)*.29+max(0.,h.x-.7)*.12;
+   float crest=smoothstep(.016,.155,h.w);
+   float lace=detail+.21*(streak-.45)+foam*.85+crest*.28+max(0.,h.x-.65)*.11;
    float whitecap=smoothstep(.77,1.27,lace);
    vec3 lightDirection=normalize(vec3(-.55,.16,-.9));
    float sparkle=pow(max(0.,dot(r,lightDirection)),235.)*(1.-storm);
    float scatter=max(0.,h.x)*pow(1.-max(0.,N.y),.55);
    c+=vec3(.018,.126,.117)*scatter+vec3(1.,.73,.49)*sparkle;
+   c+=vec3(.012,.093,.098)*crest*smoothstep(-.35,1.9,h.x);
    c=mix(c,vec3(.85,.91,.91)*(.76+.24*streak),whitecap);
    float sun=max(0.,dot(d.xz,normalize(vec3(-.55,.16,-.9)).xz));
    vec3 horizon=vec3(.98,.78,.65)*(1.-.47*storm)+vec3(1.,.58,.25)*.5*pow(sun,24.)*(1.-storm);
@@ -570,8 +605,8 @@ function damagePlume(scene){
 }
 const up=new T.Vector3(0,1,0)
 
-// Only the current objective carries a survey spar. The two longest swells
-// of sea() drive the float, with the ballast damping the shorter chop.
+// The survey spar samples the same surface as ships. Its 2.8 m base
+// averages the chop, and the ballasted tower leans less than the float.
 function surveySpar(scene){
  const root=new T.Group(),tower=new T.Group()
  root.add(tower)
@@ -616,7 +651,7 @@ function surveySpar(scene){
    blending:T.AdditiveBlending,depthWrite:false,transparent:true}))
  halo.position.y=6.72
  tower.add(halo)
- return (goal,locate,camera,below,t,storm)=>{
+ return (goal,locate,camera,below,t,storm,heading)=>{
    root.visible=false
    if(!goal||below>52)return
    const p=locate(root.position,goal)
@@ -624,11 +659,10 @@ function surveySpar(scene){
    if(distance>(below>0?270:1450))return
    root.visible=true
    tower.visible=below<10
-   const a=.17*goal.x-.07*goal.y+1.26*t,b=-.07*goal.x-.28*goal.y+1.64*t
-   const swell=1+2*storm
-   p.y+=swell*(.65*Math.sin(a)+.35*Math.sin(b))
-   root.rotation.z=swell*(.065*Math.cos(a)-.013*Math.cos(b))
-   root.rotation.x=-swell*(.03*Math.cos(a)+.055*Math.cos(b))
+   const pose=floatPose(goal.x,-goal.y,-heading,2.8,2.8,t,storm)
+   p.y+=pose.heave
+   root.rotation.z=pose.roll*.8
+   root.rotation.x=pose.pitch*.8
    const pulse=Math.max(0,Math.cos(t*Math.PI))**10
    amber.color.setHex(0xdf6919).lerp(new T.Color(0xfff4b3),pulse)
    halo.material.opacity=pulse*(1-T.MathUtils.smoothstep(distance,750,1450))
@@ -655,7 +689,8 @@ export function createOcean(canvas){
  uniforms.viewportH={value:720}
  uniforms.lightAxis={value:new T.Vector2()}
  uniforms.seaFrame={value:new T.Vector4(0,0,1,0)}
- uniforms.wakeProfile={value:Array.from({length:3},()=>new T.Vector2())}
+ uniforms.wakeProfile={value:Array.from({length:3},()=>new T.Vector3())}
+ uniforms.sternPath={value:Array.from({length:12},()=>new T.Vector3())}
  uniforms.hullCount={value:0}
  uniforms.hulls={value:Array.from({length:3},()=>new T.Vector4())}
  function environment(geometry,vertexShader,fragmentShader){
@@ -773,7 +808,7 @@ export function createOcean(canvas){
  let transit=0,focusAngle=0,sunkAt=null,previousTime=-1,effects,previousSubject
  let previousOffset=-1
  let cached='',cut=false,lastMotion,baseElevation
- function render(s,t,eco=false,focusId=null,sidebar=0,wall=t,force=false,frozen=false,chartWidth=0,history,fraction=0,motion={azimuth:0,elevation:0,zoom:1},inWake=false){
+ function render(s,t,eco=false,focusId=null,sidebar=0,wall=t,force=false,frozen=false,chartWidth=0,history,fraction=0,motion={azimuth:0,elevation:0,zoom:1},inWake=false,poseFraction=fraction){
 
    const w=canvas.clientWidth,h=canvas.clientHeight
    if(!w||!h)return
@@ -975,7 +1010,8 @@ export function createOcean(canvas){
        const beam=unit?.beam??(civilian?(c.kind==='liner'?22:11):length<40?11:length*.165)
        if(index<3&&m.position.distanceTo(origin)<800&&descent(c)<5){
          uniforms.hulls.value[index].set(m.position.x,m.position.z,m.rotation.y,length/2)
-         uniforms.wakeProfile.value[index].set(beam/2,Math.min(1,(c.speed??0)/12))
+         uniforms.wakeProfile.value[index].set(beam/2,Math.min(1,(c.speed??0)/12),civilian?1:0)
+         if(civilian)writeSternPath(c,length,poseFraction,uniforms.sternPath.value,index*4)
          uniforms.hullCount.value++
        }
        const pose=floatPose(c.x,-c.y,-c.heading*Math.PI/180,length,beam,t,uniforms.storm.value)
@@ -993,7 +1029,7 @@ export function createOcean(canvas){
      }
    }
    if(b?.plan)spar??=surveySpar(scene)
-   spar?.(b?.plan?s.goal:null,locate,camera,below,t,uniforms.storm.value)
+   spar?.(b?.plan?s.goal:null,locate,camera,below,t,uniforms.storm.value,heading)
    foam(b,s.time,t)
    let shake=0
    if(b||effects){
@@ -1008,7 +1044,7 @@ export function createOcean(canvas){
      origin.y+(focus?.kind==='site'?9:3)+shake*Math.sin(t*61),origin.z-6*Math.cos(focusAngle))
    if(inWake)camera.lookAt(origin)
    rain(camera,t,s.storm,submerged,eco)
-   trail.draw(s,t,eco)
+   trail.draw(s,t,eco,camera.position.y>depth)
    backdrop(renderer,camera,width,height,!force&&!frozen&&!render.nativeWater&&!eco)
    renderer.render(scene,camera)
  }

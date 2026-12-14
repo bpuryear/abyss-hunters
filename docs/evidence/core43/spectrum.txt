@@ -1,0 +1,35 @@
+Surface statistics for 0.42 vs working float.js; storm 1. Times real-time at 1x. No video or GPU measurements.
+
+ 0.42
+wave lengths m [34.18 21.77 10.67  7.64  4.3 ] dispersion relative error % [-6.18 -2.54  0.7   1.41 -2.32]
+height RMS m 1.6289 slope RMS 0.4761
+exact coefficient period s 314.15926535897927
+height strongest power share 0.7166 effective #components 1.79
+ normalized spatial ACF over 20-150m (0.25m x 1deg), peak 0.9850 at 90.50m / 90deg; % grid >.8 5.487, >.95 0.2474
+ normalized temporal ACF peak 3-120s 0.9583 at 64.94s
+gradient strongest power share 0.2834 effective #components 4.75
+ normalized spatial ACF over 20-150m (0.25m x 1deg), peak 0.9777 at 65.00m / 111deg; % grid >.8 0.358, >.95 0.0053
+ normalized temporal ACF peak 3-120s 0.9308 at 15.32s
+Puffin exact phase-averaged heave m across 180 headings, RMS 0.711 min 0.051 max 1.241, abs upper bound 2.037
+Fjord exact phase-averaged heave m across 180 headings, RMS 0.257 min 0.005 max 0.852, abs upper bound 1.297
+Kelda exact phase-averaged heave m across 180 headings, RMS 0.255 min 0.009 max 0.894, abs upper bound 1.403
+old spar minus surface (x,y) 2400 7730 RMS 0.446m, max abs 1.017m
+old spar minus surface (x,y) -3000 8948 RMS 0.446m, max abs 1.014m
+
+ new
+wave lengths m [84.8  43.71 33.39 28.44 21.22 12.04  8.49  4.54] dispersion relative error % [ 0.05  0.04  0.03 -0.02 -0.03  0.01  0.01 -0.01]
+height RMS m 1.47 slope RMS 0.3366
+exact coefficient period s 6283.185307179586
+height strongest power share 0.3007 effective #components 4.65
+ normalized spatial ACF over 20-150m (0.25m x 1deg), peak 0.9299 at 118.00m / 79deg; % grid >.8 0.143, >.95 0.0000
+ normalized temporal ACF peak 3-120s 0.9432 at 110.92s
+gradient strongest power share 0.1691 effective #components 7.15
+ normalized spatial ACF over 20-150m (0.25m x 1deg), peak 0.8921 at 116.75m / 80deg; % grid >.8 0.017, >.95 0.0000
+ normalized temporal ACF peak 3-120s 0.6945 at 110.94s
+Puffin exact phase-averaged heave m across 180 headings, RMS 0.861 min 0.558 max 1.179, abs upper bound 3.240
+Fjord exact phase-averaged heave m across 180 headings, RMS 0.384 min 0.038 max 0.794, abs upper bound 1.965
+Kelda exact phase-averaged heave m across 180 headings, RMS 0.374 min 0.047 max 0.781, abs upper bound 1.971
+old spar minus surface (x,y) 2400 7730 RMS 2.183m, max abs 6.657m
+new floatPose 2.8m spar minus surface RMS 0.049m, max abs 0.132m
+old spar minus surface (x,y) -3000 8948 RMS 2.149m, max abs 6.959m
+new floatPose 2.8m spar minus surface RMS 0.049m, max abs 0.122m

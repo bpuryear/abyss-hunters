@@ -25,7 +25,7 @@ import {watchReport} from './voyage.js'
 import {openVoyage} from './voyage-ui.js'
 import {registerSheet} from './region-ui.js'
 import {regions,fleets,vesselFor} from './regions.js'
-import {cameraEvent,sceneClock,publicFrame,exteriorPose} from './playback.js'
+import {cameraEvent,sceneClock,poseBuffer} from './playback.js'
 import {newTheatre,validFleet,nextDay,roster,status} from './breakwater.js'
 import {renderUnits,theatreSheet,subjectName,theatreOrders} from './theatre-ui.js'
 import {band,inBand} from './sector.js'
@@ -104,9 +104,9 @@ function home(){
   document.title='Project Abyss'
 }
 options();home()
-const visual=sceneClock()
+const visual=sceneClock(),poses=poseBuffer()
 let breaches=breachHistory()
-let previousPose,photo=false,wasPaused=false
+let photo=false,wasPaused=false
 let selectedId=null, inset=true,focusId=null,register=''
 const updateHelm=mountHelm($('helm'),(key,value)=>{order(s,key,value);refresh()})
 const bearing=point=>Math.atan2(point.x-s.x,point.y-s.y)*180/Math.PI
@@ -159,7 +159,7 @@ function observeMember(id){
   refresh()
 }
 function selectTrack(id,incident=false){
-  if(incident){cancelSeek();paused=true;rate=1;acc=0}
+  if(incident){cancelSeek();paused=true;rate=1;acc=0;poses.align()}
   if(s.battle?.convoy?.members.some(v=>v.id===id))return observeMember(id)
   if(s.battle?.assigned){
     if(!s.contacts.some(v=>v.id===id))return
@@ -238,7 +238,7 @@ function start(state,restored=null){
   cancelSeek()
   recentCourse.length=0
   review=restored?.review??(state.single?[reviewFrame(state)]:[])
-  visual.reset();previousPose=restored?.previousPose??null;render?.reset()
+  visual.reset();poses.align();render?.reset()
   breaches=restored?.breaches??breachHistory()
   if(!restored)breaches.sample(state)
   else{
@@ -751,7 +751,8 @@ function drawSea(wall,force=false){
   const left=$('map').offsetWidth
   const sidebar=right?right+14:0
   render.nativeWater=prefs.nativeWater
-  render(exteriorPose(previousPose,s,acc),visual.time,prefs.eco&&!photo,focusId,sidebar,wall,force,paused,left?left+14:0,breaches,acc,cinematicMotion(photo?null:shot?.title,shotElapsed(s,shot,acc)),inWake())
+  const {pose,poseFraction}=poses.read(s,acc)
+  render(pose,visual.time,prefs.eco&&!photo,focusId,sidebar,wall,force,paused,left?left+14:0,breaches,acc,cinematicMotion(photo?null:shot?.title,shotElapsed(s,shot,acc)),inWake(),poseFraction)
 }
 function capture(){
   const name=$('subject').textContent+'-'+s.time+'s.png'
@@ -1189,7 +1190,7 @@ function tick(){
   const priorJob=s.battle?.support?.active
   const finishing=s.repairing===1||s.battle?.patch?.remaining===1
   const active=s.rescue?.active,ready=s.rescue?.ready
-  previousPose=publicFrame(s)
+  poses.sample(s)
   if(!render){
     const {x,y,heading,depth,speed,time}=s
     recentCourse.push({x,y,heading,depth,speed,time})
@@ -1259,6 +1260,9 @@ function advanceClock(dt,live){
       paused=true;acc=0
     }
   }
+  // Only automatic tick-boundary stops align. Manual pause and photos
+  // keep the fractional pose the player was looking at.
+  if(paused)poses.align()
   return true
 }
 function frame(now){

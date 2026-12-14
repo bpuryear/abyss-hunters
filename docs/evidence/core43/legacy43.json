@@ -1,0 +1,18 @@
+{
+  "revision": "c99594fad2584d8efa020fd3892812ae42ae7ee3",
+  "seeds": [
+    1987,
+    55,
+    8,
+    97,
+    92,
+    4294967295
+  ],
+  "v1Restored": 48,
+  "v1Continued": 12,
+  "v1ResavedAfterAdvance": 12,
+  "v2Restored": 12,
+  "wins": 10,
+  "losses": 2,
+  "changedPassages": 4
+}

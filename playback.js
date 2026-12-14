@@ -1,3 +1,5 @@
+import {withStern} from './stern.js'
+
 // Visual effects run at normal speed during time compression. The orbit has
 // its own real-time input clock so a frozen scene can still be inspected.
 export function sceneClock(){
@@ -39,9 +41,23 @@ export function exteriorPose(previous,current,fraction){
     blend(previous.contacts.find(old=>old.id===c.id),c,f))
   if(current.battle?.convoy&&previous.members){
     const convoy=current.battle.convoy
-    view.battle={...current.battle,convoy:{...convoy,members:convoy.members.map((v,i)=>blend(previous.members[i],v,f))}}
+    view.battle={...current.battle,convoy:{...convoy,members:convoy.members.map((v,i)=>withStern(v,blend(previous.members[i],v,f)))}}
   }
   return view
+}
+
+// At an exact stop or restore, discard the old endpoint. Keep the current
+// pose through resume until the next tick supplies a new interpolation pair.
+export function poseBuffer(){
+  let previous=null
+  return {
+    sample(s){previous=publicFrame(s)},
+    align(){previous=null},
+    read(s,fraction){
+      const poseFraction=previous?Math.max(0,Math.min(1,fraction)):1
+      return {pose:exteriorPose(previous,s,poseFraction),poseFraction}
+    }
+  }
 }
 
 // Observe public event stamps after every tick, including intermediate

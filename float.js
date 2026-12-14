@@ -1,10 +1,15 @@
 // Single wave table for the renderer and the analytic hull probes.
 export const swell=[
-  [.17,.07,.65,1.26],
-  [-.07,.28,.35,1.64],
-  [.55,.21,.17,2.42],
-  [-.54,.62,.11,2.88],
-  [.67,-1.3,.06,3.7]
+  // Angular frequencies follow sqrt(9.81 * |k|), rounded to 0.001 rad/s.
+  // Long cross-swell under shorter groups travelling on related bearings.
+  [.063,.039,.32,.853],
+  [.141,.028,.38,1.188],
+  [.173,.074,.34,1.359],
+  [.102,.196,.24,1.472],
+  [-.073,.287,.19,1.704],
+  [.456,.254,.125,2.263],
+  [-.412,.615,.081,2.695],
+  [.74,-1.17,.044,3.685]
 ]
 const sinc=x=>Math.abs(x)<1e-6 ? 1-x*x/6 : Math.sin(x)/x
 

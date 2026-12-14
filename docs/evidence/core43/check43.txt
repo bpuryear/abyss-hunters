@@ -1,0 +1,35 @@
+{
+  seed: 1987,
+  time: 262,
+  jobs: 'Waiting / Engine trouble / Matching pace',
+  watch: 'patch',
+  main: 'Crew ready',
+  support: -1
+}
+{
+  seed: 1987,
+  time: 358,
+  jobs: 'Waiting / Regrouping / Regrouping',
+  watch: 'patch',
+  main: 'Crew ready',
+  support: -1
+}
+{
+  seed: 1987,
+  time: 383,
+  jobs: 'Waiting / Regrouping / Regrouping',
+  watch: 'hold',
+  main: 'Patch · helm · 22s',
+  support: 2
+}
+{
+  seeds: 33,
+  checks: 99,
+  active: 40,
+  jobs: {
+    'Waiting / Engine trouble / Matching pace': 41,
+    'Waiting / Regrouping / Regrouping': 51,
+    'Under way / Engine trouble / Matching pace': 6,
+    'Under way / Under way / Under way': 1
+  }
+}

@@ -1,6 +1,6 @@
 # Project Abyss
 
-**0.42 · Open ocean** is the default new encounter. The chart fits a 40 × 26 km area and the mission clock allows 22 minutes. Choose **Coastal drill** for the earlier short scenario. **Plan battle** offers both layouts. The green track projects six minutes, while the passage ETA in Open ocean looks through the deadline. **Next event** advances at 32× and pauses when the log changes or you arrive.
+**0.43 · Open ocean** is the default new encounter. The chart fits a 40 × 26 km area and the mission clock allows 22 minutes. Choose **Coastal drill** for the earlier short scenario. **Plan battle** offers both layouts. The green track projects six minutes, while the passage ETA in Open ocean looks through the deadline. **Next event** advances at 32× and pauses when the log changes or you arrive.
 
 Only in Open ocean, **Convoy** in External switches the camera to three civilian ships. Pick a name to follow it. On the chart, click the convoy or zoom to inspect individual ships. In encounter 1987, check near 03:20 to see Bergen struggling, Puffin matching its pace and Fjord slowing down. Click the grouped incident alert to pause at 1×. Click **Sable** to return. Camera changes leave your orders intact.
 
@@ -203,3 +203,9 @@ In External, watch bubbles leave the damaged plating and spread out behind the m
 In Single battle, stereo water sounds follow the diagram from left to right. Drive is on the left, Helm in the center and Trim on the right. The sound fades while the crew patches that room. The seal chime means all leaks have closed. Water may still be draining. A shorter acknowledgment means a crew finished a task while other work may remain.
 
 Run `node tools/audio34.mjs` against the offline build for live audio checks. `WAV=/tmp/flood.wav node tools/floodmix34.mjs` renders a ten-second stereo demonstration with a controlled sequence of leaks, a pause, a seal and mute. `node tools/crew-audio-check.js` measures crew cues separately.
+
+## Sea and ship motion in 0.43
+
+Choose Open ocean, then Convoy and Bergen. In Photo mode choose Overhead to see the wake. Return to the chart and use Next event from departure. At 02:12 select View Bergen, then resume at 1×. As the ship slows, the wake behind it fades over the next 40 simulated seconds. Saving preserves the path through replay. Wave phase is local to the session.
+
+The [internal comparison](docs/evidence/core43/blind.md) includes full-size captures. Run node tools/surface43.mjs and node tools/stern43.mjs after the offline build to repeat the desktop views with Chromium.

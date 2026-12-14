@@ -1,0 +1,37 @@
+{
+  "node": "v24.22.3",
+  "seed": 1987,
+  "seconds": 1300,
+  "waves": [
+    5,
+    8
+  ],
+  "journalBytes": 94,
+  "units": "Main-thread CPU microseconds per operation. Median of seven batches, excluding two warmups.",
+  "measurements": {
+    "fourHulls": {
+      "runsPerBatch": 4000,
+      "baseline": 9.887,
+      "current": 15.001,
+      "changePercent": 51.7
+    },
+    "tickWithPoseAndReview": {
+      "runsPerBatch": 10,
+      "baseline": 3.387,
+      "current": 3.669,
+      "changePercent": 8.3
+    },
+    "encodeWithValidation": {
+      "runsPerBatch": 10,
+      "baseline": 4391.2,
+      "current": 4397.5,
+      "changePercent": 0.1
+    },
+    "decode": {
+      "runsPerBatch": 10,
+      "baseline": 3996.9,
+      "current": 4728,
+      "changePercent": 18.3
+    }
+  }
+}

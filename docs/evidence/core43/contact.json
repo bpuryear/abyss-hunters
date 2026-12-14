@@ -1,0 +1,100 @@
+[
+  {
+    "sha256": "806f3eaa645ef3630442f6991822e28707f47280671d53813b61358267934cc4",
+    "frames": [
+      {
+        "file": "bergen-0.png",
+        "columns": 560,
+        "contact": {
+          "bright_pct": 15.0,
+          "longest_px": 22,
+          "median_luma": 73.9
+        },
+        "nearby": {
+          "bright_pct": 7.86,
+          "longest_px": 15,
+          "median_luma": 61.0
+        }
+      },
+      {
+        "file": "bergen-1.png",
+        "columns": 559,
+        "contact": {
+          "bright_pct": 15.92,
+          "longest_px": 12,
+          "median_luma": 73.7
+        },
+        "nearby": {
+          "bright_pct": 7.87,
+          "longest_px": 9,
+          "median_luma": 61.1
+        }
+      },
+      {
+        "file": "bergen-2.png",
+        "columns": 557,
+        "contact": {
+          "bright_pct": 27.29,
+          "longest_px": 19,
+          "median_luma": 63.2
+        },
+        "nearby": {
+          "bright_pct": 9.34,
+          "longest_px": 8,
+          "median_luma": 60.3
+        }
+      }
+    ],
+    "median_contact_pct": 15.92,
+    "median_nearby_pct": 7.87
+  },
+  {
+    "sha256": "0a8a443daf80603403ad3fb5b6c4bc51fa8218110c4b3725510ef0350e435dca",
+    "frames": [
+      {
+        "file": "bergen-0.png",
+        "columns": 560,
+        "contact": {
+          "bright_pct": 22.32,
+          "longest_px": 36,
+          "median_luma": 78.7
+        },
+        "nearby": {
+          "bright_pct": 5.89,
+          "longest_px": 9,
+          "median_luma": 58.1
+        }
+      },
+      {
+        "file": "bergen-1.png",
+        "columns": 560,
+        "contact": {
+          "bright_pct": 30.54,
+          "longest_px": 54,
+          "median_luma": 87.0
+        },
+        "nearby": {
+          "bright_pct": 5.18,
+          "longest_px": 8,
+          "median_luma": 61.6
+        }
+      },
+      {
+        "file": "bergen-2.png",
+        "columns": 558,
+        "contact": {
+          "bright_pct": 55.56,
+          "longest_px": 68,
+          "median_luma": 117.8
+        },
+        "nearby": {
+          "bright_pct": 10.57,
+          "longest_px": 12,
+          "median_luma": 67.0
+        }
+      }
+    ],
+    "median_contact_pct": 30.54,
+    "median_nearby_pct": 5.89
+  }
+]

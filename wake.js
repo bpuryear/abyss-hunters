@@ -91,8 +91,11 @@ export function wakeTrail(scene){
     history.push({time:s.time,x:s.x,y:s.y,angle:s.heading*rad,strength:power(s)})
     if(history.length>lifetime+1)history.shift()
   }
-  function draw(s,t,eco=false){
+  function draw(s,t,eco=false,aboveWater=true){
     mesh.visible=false
+    // The fragment shader discards this whole ribbon at or below water.
+    // Keep sampling during the cut so resurfacing restores the latest trail.
+    if(!aboveWater)return
     const strength=power(s)
     if(!strength&&!history.some(h=>h.strength&&s.time-h.time<lifetime))return
     const heading=(s.heading??0)*rad,cs=Math.cos(heading),sn=Math.sin(heading)

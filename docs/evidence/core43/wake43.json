@@ -1,0 +1,32 @@
+{
+  "node": "v24.22.3",
+  "batches": 7,
+  "high": {
+    "unconditional": {
+      "callsPerBatch": 800,
+      "medianCpuUs": 77.6475,
+      "dirtyBytes": 184100,
+      "triangles": 12576
+    },
+    "underwater": {
+      "callsPerBatch": 80000,
+      "medianCpuUs": 0.03605,
+      "dirtyBytes": 0,
+      "triangles": 0
+    }
+  },
+  "economy": {
+    "unconditional": {
+      "callsPerBatch": 800,
+      "medianCpuUs": 39.9625,
+      "dirtyBytes": 105000,
+      "triangles": 7152
+    },
+    "underwater": {
+      "callsPerBatch": 80000,
+      "medianCpuUs": 0.02495,
+      "dirtyBytes": 0,
+      "triangles": 0
+    }
+  }
+}

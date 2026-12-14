@@ -1,6 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {sceneClock,publicFrame,exteriorPose} from './playback.js'
+import {recordStern,sternAt} from './stern.js'
+import {sceneClock,publicFrame,exteriorPose,poseBuffer} from './playback.js'
 
 test('long pauses and backwards frame stamps cannot advance scene time',()=>{
   const t=sceneClock()
@@ -51,4 +52,42 @@ test('the orbit pivot descends continuously across seconds and stops at the dept
   assert.equal(last,110)
   assert.equal(sinkingDepth(0,-1),0)
   assert.equal(sinkingDepth(1,4),sinkingDepth(2))
+})
+
+test('event stop and restore use the current public pose until a new sample arrives',()=>{
+  const boat={x:0,y:1,depth:0,heading:90,speed:9}
+  const member={...boat,id:'G2',job:'Under way'}
+  const s={...boat,contacts:[{...boat,id:'civil'}],battle:{convoy:{members:[member]}}}
+  const poses=poseBuffer()
+  recordStern(member)
+  const move=x=>{
+    s.x=x
+    s.contacts[0].x=2*x
+    member.x=3*x
+    recordStern(member)
+  }
+  poses.sample(s)
+  move(4)
+  // Manual pause and photo leave both the endpoints and fraction intact.
+  const frozen=poses.read(s,.25)
+  assert.equal(frozen.pose.x,1)
+  assert.equal(frozen.poseFraction,.25)
+  assert.deepEqual(poses.read(s,.25),frozen)
+  assert.equal(sternAt(frozen.pose.battle.convoy.members[0],.25,frozen.poseFraction).x,0)
+  poses.align()
+  for(const buffer of [poses,poseBuffer()]){
+    for(const f of [0,.01,.5,.999]){
+      const {pose,poseFraction}=buffer.read(s,f)
+      assert.equal(poseFraction,1)
+      assert.equal(sternAt(pose.battle.convoy.members[0],0,poseFraction).x,12)
+      assert.deepEqual([pose.x,pose.contacts[0].x,pose.battle.convoy.members[0].x],[4,8,12])
+    }
+  }
+  poses.sample(s)
+  move(8)
+  assert.equal(poses.read(s,0).pose.x,4)
+  const {pose,poseFraction}=poses.read(s,.5)
+  assert.equal(poseFraction,.5)
+  assert.equal(sternAt(pose.battle.convoy.members[0],1,poseFraction).x,6)
+  assert.deepEqual([pose.x,pose.contacts[0].x,pose.battle.convoy.members[0].x],[6,12,18])
 })

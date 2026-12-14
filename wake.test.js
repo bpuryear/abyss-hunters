@@ -66,3 +66,34 @@ test('bounded geometry under sustained high compression and no stretched discont
   trail.draw(pose(2000),9)
   assert.ok(Math.abs(stern()[1]-105*.39)<.001)
 })
+
+test('underwater camera skips geometry while preserving the full trail on return',()=>{
+  for(const eco of [false,true]){
+    const view=setup(),reference=setup()
+    for(const {trail} of [view,reference]){
+      trail.sample(pose(0))
+      trail.draw(pose(0),0,eco)
+    }
+    assert.ok(view.mesh.visible)
+    const versions=()=>[view.position.version,view.profile.version]
+    const before=versions()
+    for(let i=1;i<=50;i++){
+      const s={...pose(i,i*2),depth:i>40?14:1}
+      for(const {trail} of [view,reference])trail.sample(s)
+      reference.trail.draw(s,i,eco)
+      view.trail.draw(s,i,eco,false)
+      assert.equal(view.mesh.visible,false)
+      assert.deepEqual(versions(),before)
+    }
+    // Look back from above while the boat is still below the surface.
+    view.trail.draw({...pose(50,100),depth:14},50,eco,true)
+    assert.ok(view.mesh.visible)
+    const count=reference.mesh.geometry.drawRange.count
+    assert.equal(view.mesh.geometry.drawRange.count,count)
+    const vertices=Math.max(...reference.mesh.geometry.index.array.subarray(0,count))+1
+    for(const key of ['position','profile']){
+      const end=vertices*view[key].itemSize
+      assert.deepEqual(view[key].array.subarray(0,end),reference[key].array.subarray(0,end))
+    }
+  }
+})
