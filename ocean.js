@@ -312,6 +312,116 @@ void main(){
  }
  gl_FragColor=vec4(c,1.);
 }`
+// Two independent world-space effects. A cloud remains at the reported
+// impact, while newly shed bubbles follow the moving boat.
+function damagePlume(scene){
+ const count=2100,burstCount=1300
+ let seed=113
+ const random=()=>((seed=seed*16807%2147483647)/2147483647)
+ const points=new Float32Array(count*3),traits=new Float32Array(count*4)
+ for(let i=0;i<count;i++){
+   const a=random()*Math.PI*2,y=2*random()-1,r=Math.sqrt(1-y*y)
+   points.set([r*Math.sin(a),y,r*Math.cos(a)],i*3)
+   // 0 for air, 1 for scattered spray, 2 for the suspended cloud
+   traits.set([random(),random(),random(),i>=burstCount?0:i<110?2:1],i*4)
+ }
+ const geometry=new T.BufferGeometry()
+ geometry.setAttribute('position',new T.BufferAttribute(points,3))
+ geometry.setAttribute('traits',new T.BufferAttribute(traits,4))
+ const uniforms={
+   source:{value:new T.Vector3()},impact:{value:new T.Vector3()},drift:{value:new T.Vector3()},
+   age:{value:99},clock:{value:0},resolution:{value:0},level:{value:0},leak:{value:0},flowTime:{value:0}
+ }
+ const material=new T.ShaderMaterial({uniforms,transparent:true,depthWrite:false,
+   vertexShader:`
+   attribute vec4 traits;
+   uniform vec3 source,impact,drift;
+   uniform float age,clock,resolution,level,leak,flowTime;
+   varying float opacity,kind,flash;
+   void main(){
+     kind=traits.w;
+     flash=exp(-age*3.);
+     vec3 center;
+     float size;
+     if(kind<.5){
+       float f=fract(traits.x+clock*(.11+.05*traits.z));
+       float life=f*7.;
+       center=source+drift*life+vec3(0.,life*(2.7+traits.z*2.),0.);
+       center+=position*(.55+life*.77)*(.4+traits.y);
+       center.x+=sin(life*2.4+traits.x*9.)*.57;
+       size=.09+.45*traits.y*traits.y+.1*f;
+       opacity=leak*(1.-smoothstep(.52,1.,f))*smoothstep(0.,.55,flowTime-life);
+     }else{
+       float dt=min(age,9.);
+       float spread=1.-exp(-dt*1.8);
+       center=impact+position*(1.+traits.y*(5.+spread*15.)+dt*1.5);
+       center.y+=dt*(1.+traits.z*2.2);
+       opacity=1.-smoothstep(1.,7.,dt+traits.y*2.);
+       size=kind>1.5?7.+traits.z*5.+spread*(6.+traits.z*12.):.1+traits.z*.62;
+     }
+     vec4 eye=viewMatrix*vec4(center,1.);
+     float dist=length(eye.xyz);
+     opacity*=(1.-smoothstep(120.,420.,dist))*smoothstep(0.,1.,level-center.y);
+     gl_PointSize=clamp(size*resolution/max(1.,-eye.z),1.,152.);
+     gl_Position=opacity<.001?vec4(2.,2.,2.,1.):projectionMatrix*eye;
+   }`,
+   fragmentShader:`
+   varying float opacity,kind,flash;
+   void main(){
+     vec2 p=2.*gl_PointCoord-1.;
+     float d=dot(p,p);
+     if(d>1.)discard;
+     if(kind>1.5){
+       vec3 cloud=mix(vec3(.21,.39,.42),vec3(1.,.88,.64),flash);
+       gl_FragColor=vec4(cloud,.27*opacity*pow(1.-d,2.));
+     }else{
+       float rim=smoothstep(.12,.62,d);
+       float shine=1.-smoothstep(.0,.46,length(p+vec2(.26,.38)));
+       vec3 tint=mix(vec3(.65,.89,.94),vec3(1.,.96,.82),kind*flash);
+       gl_FragColor=vec4(tint+shine*.32,opacity*(.28+rim*.45+shine*.6));
+     }
+   }`
+ })
+ const plume=new T.Points(geometry,material)
+ plume.frustumCulled=false
+ const light=new T.PointLight(0xffdeb0,0,74,1.7)
+ scene.add(plume,light)
+ let strike=null,last=-1,leakAt=null
+ return function update(model,unit,s,when,water,t,height,flooded){
+   plume.visible=false
+   light.intensity=0
+   if(!unit||!model?.visible){strike=null;leakAt=null;return 0}
+   if(!flooded||s.time<last)leakAt=null
+   else leakAt??=t-(s.time-when<5?0:7)
+   if(s.time<last||when!==strike?.stamp)strike=null
+   last=s.time
+   const put=(v,x,y,z)=>v.set(x,y,z).applyEuler(model.rotation).add(model.position)
+   if(!strike&&when>=0&&s.time>=when&&s.time-when<5){
+     const p=put(new T.Vector3(),0,6.4,18).applyAxisAngle(up,-s.heading*Math.PI/180)
+     strike={stamp:when,t,x:s.x+p.x,y:s.y-p.z,depth:water-p.y}
+   }
+   const age=strike?t-strike.t:99
+   if(!flooded&&age>7)return 0
+   if(strike){
+     const p=uniforms.impact.value.set(strike.x-s.x,water-strike.depth,s.y-strike.y)
+     p.applyAxisAngle(up,s.heading*Math.PI/180)
+     light.position.copy(p);light.position.y+=3
+     light.intensity=2400*Math.exp(-age*6)
+   }
+   uniforms.level.value=water
+   uniforms.clock.value=t
+   uniforms.resolution.value=height*1.16
+   uniforms.age.value=age
+   uniforms.leak.value=flooded?1:0
+   uniforms.flowTime.value=t-(leakAt??t)
+   put(uniforms.source.value,0,7.5,18)
+   uniforms.drift.value.set(0,0,(unit.speed||0)*.5144).applyAxisAngle(up,model.rotation.y)
+   plume.visible=true
+   return Math.exp(-age*3)
+ }
+}
+const up=new T.Vector3(0,1,0)
+
 export function createOcean(canvas){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false})
  const scene=new T.Scene(), camera=new T.PerspectiveCamera(46,1,.25,6000)
@@ -337,7 +447,7 @@ export function createOcean(canvas){
    return mesh
  }
  const dome=new T.SphereGeometry(4500,32,24)
- const vertex=`varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`
+ const vertex=`varying vec3 p;void main(){p=position+modelMatrix[3].xyz;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`
  const underwater=environment(dome,vertex,'#define DEEP_VIEW 1\n'+surface)
  underwater.renderOrder=2
  const sky=environment(dome,vertex,common+`
@@ -351,7 +461,7 @@ export function createOcean(canvas){
  const waterMesh=environment(full,common+swell+`
  void main(){
  vec2 v=position.xy;
- vec2 x=v*(102.+1900.*pow(abs(v),vec2(7.)));
+ vec2 x=v*(102.+1900.*pow(abs(v),vec2(7.)))+modelMatrix[3].xz;
  p=vec3(x.x,water+sea(x).x,x.y);
  gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
  }`,surface)
@@ -413,7 +523,9 @@ export function createOcean(canvas){
    r=T.MathUtils.clamp(r*Math.exp(ev.deltaY*.001),64,224)
  },{passive:false})
  const contacts=new Map()
- return function render(s,t,eco=false){
+ const origin=new T.Vector3(),target=new T.Vector3()
+ let transit=0,focusAngle=0,sunkAt=null,previousTime=-1,effects
+ return function render(s,t,eco=false,focusId=null){
    const w=canvas.clientWidth,h=canvas.clientHeight
    if(!w||!h)return
    const scale=eco?Math.min(.5,480/w):1
@@ -423,24 +535,48 @@ export function createOcean(canvas){
      camera.aspect=w/h
      camera.updateProjectionMatrix()
    }
-   const k=1-Math.exp(-10*Math.max(0,t-(last??t)))
+   const dt=Math.max(0,t-(last??t))
+   const k=1-Math.exp(-10*dt)
    last=t
    az+=(a-az)*k;el+=(e-el)*k;rad+=(r-rad)*k
-   camera.position.setFromSphericalCoords(rad,Math.PI/2-el,az+.025*Math.sin(t*.24))
+   const depth=s.depth+2.3,b=s.battle
+   const publicTrack=c=>c.confidence>=.85 &&
+     (Math.hypot(c.x-s.x,c.y-s.y)<=2400||(b&&c.id==='C04'))
+   const focus=focusId&&s.contacts?.find(c=>c.id===focusId&&publicTrack(c))
+   if(!b?.sunk||s.time<previousTime)sunkAt=null
+   else sunkAt??=t
+   previousTime=s.time
+   const sinking=sunkAt===null?0:t-sunkAt
+   const drop=Math.min(420,sinking*sinking*.34)
+   const locate=(v,c)=>v.set(c.x-s.x,depth-(c.depth||0)-(c.id==='C04'?drop:0),s.y-c.y)
+     .applyAxisAngle(up,s.heading*Math.PI/180)
+   if(focus)locate(target,focus)
+   // Translate all environment geometry along with the local camera.
+   const blend=dt?1-Math.exp(-6*dt):1
+   const step=dt?dt*1.65:1
+   transit=T.MathUtils.clamp(transit+(focus?step:-step),0,1)
+   origin.copy(target).multiplyScalar(transit*transit*(3-2*transit))
+   const angle=focus?(s.heading-focus.heading)*Math.PI/180:0
+   focusAngle+=Math.atan2(Math.sin(angle-focusAngle),Math.cos(angle-focusAngle))*blend
+   camera.position.setFromSphericalCoords(rad,Math.PI/2-el,az+focusAngle+.025*Math.sin(t*.24))
+   camera.position.add(origin)
    camera.position.y+=3+.46*Math.cos(t*.36)
-   camera.lookAt(0,3,-6)
-   const depth=s.depth+2.3,below=depth-camera.position.y,submerged=below>0
+   underwater.position.copy(origin)
+   sky.position.copy(origin)
+   waterMesh.position.copy(origin)
+   const below=depth-camera.position.y,submerged=below>0
    const sink=.23+.77*Math.exp(-Math.max(below,0)*.006)
    uniforms.water.value=depth
    uniforms.sink.value=sink
    uniforms.storm.value=s.storm??0
    uniforms.speed.value=s.speed
    uniforms.t.value=t
-   underwater.visible=below>10 && s.depth>12
+   underwater.visible=below>10 && depth-origin.y>14.3
    sky.visible=waterMesh.visible=!underwater.visible
    waterMesh.geometry=eco?sparse:full
    snow.visible=submerged
-   snow.position.z=(t*s.speed*.24)%80-40
+   snow.position.copy(origin)
+   snow.position.z+=(t*s.speed*.24)%80-40
    snow.rotation.y=.006*t
    sun.color.setHex(submerged?0x8ce8ff:0xffdfb3)
    sun.intensity=(submerged?4:3)*sink
@@ -453,7 +589,7 @@ export function createOcean(canvas){
    contacts.forEach(m=>m.visible=false)
    uniforms.hullCount.value=0
    for(const c of s.contacts??[]){
-     if(!(c.confidence>=.85)||Math.hypot(c.x-s.x,c.y-s.y)>2400)continue
+     if(!publicTrack(c))continue
      const kind=c.kind==="ship"?"ship":"sub"
      if(underwater.visible && kind==="ship") continue
      let m=contacts.get(c.id)
@@ -469,7 +605,12 @@ export function createOcean(canvas){
      }
      m.visible=true
      if(m.userData.level)m.userData.level.value=c.depth||0
-     m.position.set(c.x-s.x,depth-(c.depth||0),s.y-c.y).applyAxisAngle(new T.Vector3(0,1,0),s.heading*Math.PI/180)
+     locate(m.position,c)
+     if(c.id==='C04'&&kind==='sub'){
+       m.rotation.z=.85*(1-Math.exp(-sinking*.18))
+       m.rotation.x=-.47*(1-Math.exp(-sinking*.13))
+       m.userData.level.value+=drop
+     }
      m.rotation.order='YXZ'
      m.rotation.y=(s.heading-c.heading)*Math.PI/180
      if(kind==='ship'){
@@ -486,6 +627,17 @@ export function createOcean(canvas){
        m.position.y+=.68*motion*Math.sin(phase*1.5)
      }
    }
+   let shake=0
+   if(b||effects){
+     effects??=[damagePlume(scene),damagePlume(scene)]
+     const foe=s.contacts?.find(c=>c.id==='C04'&&publicTrack(c))
+     const ownFlash=effects[0](boat,b&&s,s,b?.lastOwn,depth,t,height,b?.own?.water)
+     const foeFlash=effects[1](contacts.get('C04'),b&&foe,s,b?.lastFoe,depth,t,height,b?.foe?.water||b?.sunk)
+     shake=(focus?foeFlash:ownFlash)*2
+   }
+   camera.position.y+=shake*Math.sin(t*79)
+   camera.lookAt(origin.x-6*Math.sin(focusAngle)+shake*Math.cos(t*53),
+     origin.y+3+shake*Math.sin(t*61),origin.z-6*Math.cos(focusAngle))
    renderer.render(scene,camera)
  }
 }
