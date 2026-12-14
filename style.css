@@ -90,3 +90,19 @@ article p{margin:.4rem 0}
 #top button{min-width:1.85rem;font-size:.84rem}
 #clock{max-width:4.2rem;margin:0;text-align:center}
 }
+#clearance{position:absolute;left:50%;top:1rem;transform:translateX(-50%);padding:.65em 1em;color:#ffd2a1;border-left:3px solid var(--hot);background:#3b251ef2;font:500 .82rem/1.45 var(--mono);pointer-events:none}
+#choice{border-top:1px solid var(--rule);margin-top:1rem;padding-top:1rem}
+#choice label{color:#92e4cc}
+#choice p{font:.83rem/1.45 var(--mono);margin:.45rem 0;color:#c0d7d5}
+#choice button{color:#92e4cc;border-color:#428675}
+#choice button:hover{background:#17453f}
+.summary{display:grid;grid-template-columns:1fr auto;gap:.65rem;font:.9rem var(--mono);padding:1.2rem 0;margin:1rem 0;border-block:1px solid var(--rule)}
+.summary span{color:var(--soft)}
+.summary b{text-align:right}
+#game:has(#choice:not([hidden])) article:first-child{background:#0a232c}
+@media(max-width:850px){
+#game:has(#choice:not([hidden])) aside{max-height:18rem}
+#choice{padding-top:.45rem;margin-top:.5rem}
+#choice p{font-size:.75rem;margin:.2rem 0}
+#clearance{width:72%;left:60%;font-size:.7rem}
+}

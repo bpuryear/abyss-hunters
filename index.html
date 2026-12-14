@@ -17,14 +17,14 @@
 <button data-act="brief"><i data-lucide="file-text"></i>Mission briefing</button>
 <button data-act="settings"><i data-lucide="sliders-horizontal"></i>Settings</button>
 </nav></section>
-<footer><span>V.0.1.0</span><b></b><i data-lucide="crosshair"></i> 64°08′N &nbsp; 21°56′W</footer>
+<footer><span>V.0.2.0</span><b></b><i data-lucide="crosshair"></i> 64°08′N &nbsp; 21°56′W</footer>
 </main>
 <main id="game" hidden>
 <div id="top"><button data-act="menu" title="Patrol menu"><i data-lucide="menu"></i></button><strong>SABLE</strong><button data-act="chart">Chart</button><button data-act="external">External</button><span id="clock"></span><button data-act="pause" title="Pause or resume (Space)"></button><button data-act="rate" title="Cycle time compression (T)">1×</button><button data-act="brief" title="Mission briefing"><i data-lucide="file-text"></i></button></div>
 <div id="stage"><canvas id="sea" hidden></canvas><canvas id="map"></canvas>
 <div id="zoom"><button data-act="in" title="Zoom in">+</button><button data-act="out" title="Zoom out">−</button><button data-act="center" title="Follow Sable"><i data-lucide="locate-fixed"></i></button></div>
-<div id="hint"></div><output id="stats" hidden></output></div>
-<aside><article><label>GLASS TIDE <span id="phase"></span></label><p id="objective"></p><label id="eta"></label><div id="range"></div><progress max="1" id="progress"></progress><button data-act="course">Set course to objective</button></article>
+<div id="clearance" hidden></div><div id="hint"></div><output id="stats" hidden></output></div>
+<aside><article><label>GLASS TIDE <span id="phase"></span></label><p id="objective"></p><label id="eta"></label><div id="range"></div><progress max="1" id="progress"></progress><button data-act="course">Set course to objective</button><div id="choice" hidden><label>Runa · 6 survivors</label><p id="estimate"></p><button data-act="divert">Divert to rescue</button></div></article>
 <article><label>Contact plot</label><div id="tracks"></div></article>
 <article><label>Watch log</label><div id="history"></div></article></aside>
 <div id="helm"></div>

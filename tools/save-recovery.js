@@ -1,0 +1,30 @@
+import {chromium} from 'playwright-core'
+import assert from 'node:assert/strict'
+import {mkdir} from 'node:fs/promises'
+await mkdir('results',{recursive:true})
+const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium'})
+try{
+ const page=await browser.newPage()
+ const click=a=>page.locator('button[data-act='+a+']:visible').first().click()
+ await page.goto(process.env.URL||'http://localhost:3000')
+ await click('start')
+ await click('pause')
+ const clock=()=>page.locator('#clock').innerText()
+ const first=await clock()
+ await click('menu')
+ await click('save')
+ await click('close')
+ await click('pause')
+ await page.waitForTimeout(1500)
+ await click('pause')
+ assert.notEqual(await clock(),first)
+ await click('menu')
+ await click('save')
+ await page.evaluate(()=>localStorage.setItem('abyss.1','{broken'))
+ await page.reload()
+ await click('resume')
+ assert.equal(await clock(),first)
+ assert.match(await page.locator('#panel').innerText(),/previous save restored/i)
+ await page.screenshot({path:'results/backup.png'})
+ console.log('Previous checkpoint recovered through menu at '+first)
+}finally{await browser.close()}

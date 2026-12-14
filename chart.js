@@ -1,3 +1,4 @@
+import {forecast,rendezvous} from './sim.js'
 export function chart(canvas, steer){
   const c=canvas.getContext('2d')
   let zoom=1,follow=false,focus={x:4100,y:2900},scale,w,h,drag
@@ -70,6 +71,16 @@ export function chart(canvas, steer){
       label('≤ '+(a.limit??60)+' m',x,ly+(km>=36?13:4),'#ffd2a1')
     }
     const x=X(s.x),y=Y(s.y),g=s.goal,gx=X(g.x),gy=Y(g.y),orange='#ff8353'
+    if(s.rescue&&!s.rescued){
+      const alt=s.rescue.active?rendezvous:s.rescue
+      const ax=X(alt.x),ay=Y(alt.y),r=alt.radius*scale
+      c.setLineDash([4,4])
+      circle(ax,ay,r,'#95dace','#95dace14')
+      line(ax,ay,gx,gy,'#95dace66')
+      c.setLineDash([])
+      c.textAlign='center'
+      label(alt.name.toUpperCase(),ax,ay+r+16,'#95dace')
+    }
     circle(gx,gy,g.radius*scale,orange,'#ff642522')
     c.textAlign='center';label(g.name.toUpperCase(),gx,gy-g.radius*scale-10,orange)
     c.setLineDash([5,6]);line(x,y,gx,gy,'#ff966585');c.setLineDash([])
@@ -80,8 +91,24 @@ export function chart(canvas, steer){
       c.strokeStyle=color;c.strokeRect(-4,-7,8,14);line(0,-7,0,-19,color);c.restore()
       c.textAlign='left';label(v.id,a+10,b+5,color)
     }
-    const angle=s.targetHeading*Math.PI/180
-    c.setLineDash([3,4]);line(x,y,x+Math.sin(angle)*165,y-Math.cos(angle)*165,'#93ffe5');c.setLineDash([])
+    const {points,warning}=forecast(s)
+    let last={x,y}
+    c.textAlign='left'
+    for(const point of points){
+      const a=X(point.x),b=Y(point.y)
+      const color=warning&&point.t>=warning.t?'#ff7853':'#93ffe5'
+      line(last.x,last.y,a,b,color)
+      if(point.t%60===0 && Math.hypot(a-x,b-y)>22){
+        circle(a,b,2,color,'#081e28')
+        if(point.t===360)label('+6m',a+6,b-6,color)
+      }
+      last={x:a,y:b}
+    }
+    if(warning){
+      const a=X(warning.x),b=Y(warning.y)
+      circle(a,b,9,'#ff9254','#662e1e')
+      c.textAlign='center';label('!',a,b+4,'#ffdcb5')
+    }
     c.save();c.translate(x,y);c.rotate(s.heading*Math.PI/180);c.beginPath()
     c.moveTo(0,-13);c.lineTo(8,10);c.lineTo(0,6);c.lineTo(-8,10);c.closePath();c.fillStyle='#8effde';c.fill();c.restore()
     circle(x,y,17,'#82ffe1aa')
