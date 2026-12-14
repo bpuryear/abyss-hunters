@@ -74,19 +74,21 @@ export function chart(canvas, steer, select){
   function draw(s,selectedId){
     w=canvas.clientWidth;h=canvas.clientHeight
     if(!w||!h)return
+    const mini=h<300||w<315
     const ratio=Math.min(devicePixelRatio,2)
     if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){
       canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)
     }
     c.setTransform(ratio,0,0,ratio,0,0)
     if(follow)focus={x:s.x,y:s.y}
-    scale=zoom*Math.min((w-36)/12400,(h-82)/10200)
+    scale=zoom*Math.min((w-(mini?14:36))/12400,(h-(mini?20:82))/10200)
     if(scale<=0)return
     relief(c,s.hazards,focus,w,h,scale,ratio)
     const km=scale*1000,step=km<34?2000:km>165?500:1000,unit=step*scale
     const ink='#b1beb2',grid='#93b2a332'
-    const small='12px "IBM Plex Mono", monospace'
+    const small='13px "IBM Plex Mono", monospace'
     c.textAlign='center'
+    if(!mini){
     for(let i=Math.ceil((focus.x-w/2/scale)/step);X(i*step)<w;i++){
       const x=Math.round(X(i*step))+.5
       line(x,0,x,h,grid)
@@ -100,6 +102,7 @@ export function chart(canvas, steer, select){
       if(y>142&&y<h-92&&i%Math.ceil(62/unit)===0)label(i*step/1000+'',23,y+4,ink,small)
     }
     rose()
+    }
     const x=X(s.x),y=Y(s.y),g=s.goal,gx=X(g.x),gy=Y(g.y)
     const vessels=[s,...s.contacts]
     for(const a of s.hazards){
@@ -108,6 +111,7 @@ export function chart(canvas, steer, select){
       c.save();c.clip()
       for(let j=-2*r;j<2*r;j+=8)line(cx+j-r,cy+r,cx+j+r,cy-r,'#ed99734a')
       c.restore()
+      if(mini)continue
       const busy=vessels.some(v=>Math.abs(X(v.x)-cx)<74&&Math.abs(Y(v.y)-cy)<40)
       const ly=busy?cy-r-26:cy
       if(km>=38)label(a.name,cx,ly-4,'#ffd0ab','14px "Libre Baskerville",serif' )
@@ -120,7 +124,7 @@ export function chart(canvas, steer, select){
       circle(ax,ay,r,'#95dace','#95dace14')
       line(ax,ay,gx,gy,'#95dace66')
       c.setLineDash([])
-      label(alt.name,ax,ay+(ay>h*.75?-r-8:r+16),'#95dace',sans)
+      if(!mini)label(alt.name,ax,ay+(ay>h*.75?-r-8:r+16),'#95dace',sans)
     }
     const radius=g.radius*scale
     c.setLineDash([7,5]);line(x,y,gx,gy,'#ffce77aa');c.setLineDash([])
@@ -133,7 +137,7 @@ export function chart(canvas, steer, select){
     c.lineWidth=1
     circle(gx,gy,2,gold,gold)
     const goalY=gy-radius<54?gy+radius+22:gy-radius-13
-    label(g.name.toUpperCase(),gx,goalY,gold,sans)
+    if(!mini)label(g.name.toUpperCase(),gx,goalY,gold,sans)
     if(s.rescue?.ready&&!s.rescued){
       const station=stationFor(s.rescue)
       circle(X(station.x),Y(station.y),tugClearance*scale,rust,'#ff552240')
@@ -145,7 +149,7 @@ export function chart(canvas, steer, select){
       const a=X(point.x),b=Y(point.y)
       const color=warning&&point.t>=warning.t?'#ff7853':mint
       c.lineWidth=1.7;line(last.x,last.y,a,b,color);c.lineWidth=1
-      if(point.t%60===0 && Math.hypot(a-x,b-y)>22){
+      if(!mini&&point.t%60===0 && Math.hypot(a-x,b-y)>22){
         circle(a,b,2,color,'#172b29')
         if(point.t===360&&km>=30&&Math.hypot(a-x,b-y)>64){
           const width=54
@@ -169,6 +173,11 @@ export function chart(canvas, steer, select){
     for(const v of s.contacts){
       const a=X(v.x),b=Y(v.y),color=v.kind==='sub'?'#ffae96':'#bddeed'
       const selected=v.id===selectedId
+      if(mini){
+        circle(a,b,3,color,selected?cream:color)
+        hits.push({id:v.id,x:a,y:b})
+        continue
+      }
       c.setLineDash([3,4])
       circle(a,b,12+km*.55*(1-v.confidence)**2,color+'aa',color+'10')
       c.setLineDash([])
@@ -191,9 +200,11 @@ export function chart(canvas, steer, select){
       hits.push({id:v.id,x:a,y:b,l,r:l+30,ly:b})
     }
     c.save();c.translate(x,y);c.rotate(s.heading*Math.PI/180)
+    if(mini)c.scale(.55,.55)
     circle(0,0,15,mint,'#122923')
     c.beginPath();c.moveTo(0,-12);c.lineTo(7,9);c.lineTo(0,5);c.lineTo(-7,9);c.closePath();c.fillStyle=mint;c.fill()
     c.restore()
+    if(mini)return
     c.textAlign='center';label('SABLE',x,y+33,mint,sans)
     c.textAlign='left'
     const bar=unit*(unit>140?.5:1)

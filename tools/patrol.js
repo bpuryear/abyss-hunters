@@ -19,7 +19,7 @@ async function set(id,value){
   for(let i=0;i<value;i++)await slider.press('ArrowRight')
 }
 await click('start')
-for(let i=0;i<5;i++)await click('rate')
+await p.locator('[data-rate="32"]').click()
 await wait('survey')
 await click('course')
 await click('pause')

@@ -1,6 +1,6 @@
 {
   "name": "abyss-hunters",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "",
   "scripts": {
     "test": "node --test",
@@ -22,9 +22,9 @@
   },
   "homepage": "https://github.com/bpuryear/abyss-hunters#readme",
   "dependencies": {
-    "@fontsource/anton": "^5.3.1",
-    "@fontsource/barlow-condensed": "^5.3.1",
     "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/libre-baskerville": "^5.3.1",
+    "@fontsource/libre-franklin": "^5.3.1",
     "lucide": "^1.91.0",
     "three": "^0.180.0"
   },

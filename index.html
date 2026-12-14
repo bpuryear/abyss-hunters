@@ -2,31 +2,52 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,"><title>Project Abyss — Glass Tide</title></head>
 <body>
-<svg width="0" height="0" style="position:absolute"><defs>
-<filter id="wear"><feTurbulence type="fractalNoise" baseFrequency=".45" numOctaves="3" result="noise"/><feColorMatrix in="noise" type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="5" intercept="-1"/><feFuncG type="linear" slope="5" intercept="-1"/><feFuncB type="linear" slope="5" intercept="-1"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in"/><feBlend in2="SourceGraphic" mode="multiply"/></filter>
-<symbol id="crest" viewBox="0 0 64 60"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M9 32V17L32 4l23 13v15M4 37l10-3 9 3 9-3 9 3 9-3 10 3M10 43l4-1 9 3 9-3 9 3 9-3 4 1M20 49l12 7 12-7"/></g><path fill="currentColor" d="M14 30q1-6 14-6l1-6h4v-6h2v6h2l1 6 8 2 5-4v9l-6-2z"/></symbol>
-</defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="sable" viewBox="0 0 140 28">
+<path fill="currentColor" d="M2 19Q4 14 18 14L36 13H45L46 6H49V2H50V6H54V1H55V6H59L60 13L86 14Q108 14 126 18L130 10H132V18L139 19L132 20V26H130L126 20Q90 27 17 24Q5 24 2 19"/>
+</symbol></defs></svg>
 <main id="home">
-<header><svg class="crest"><use href="#crest"/></svg>NORTH ATLANTIC <i></i> 1987</header>
-<div class="tools"><button data-act="mute" title="Toggle audio"></button><button data-act="full" title="Toggle fullscreen"><i data-lucide="maximize"></i></button></div>
 <section class="title">
 <div class="project">PROJECT</div><h1>ABYSS</h1>
-<nav>
-<button data-act="resume" hidden><i data-lucide="play"></i>Continue patrol</button>
-<button data-act="start"><i data-lucide="navigation"></i>Begin patrol<i data-lucide="chevrons-right"></i></button>
-<button data-act="brief"><i data-lucide="file-text"></i>Mission briefing</button>
-<button data-act="settings"><i data-lucide="sliders-horizontal"></i>Settings</button>
+<nav aria-label="Main menu">
+<button data-act="resume" hidden>Continue patrol</button>
+<button data-act="start">New patrol</button>
+<button data-act="brief">Patrol orders</button>
+<button data-act="records">Service record</button>
+<button data-act="settings">Options</button>
 </nav></section>
-<footer><span>V.0.2.0</span><b></b><i data-lucide="crosshair"></i> 64°08′N &nbsp; 21°56′W</footer>
+<footer><span>North Atlantic, October 1987</span><span class="tools"><button data-act="mute" title="Toggle audio" aria-label="Toggle audio"></button><button data-act="full" title="Toggle fullscreen" aria-label="Toggle fullscreen"><i data-lucide="maximize"></i></button></span></footer>
 </main>
 <main id="game" hidden>
-<div id="top"><button data-act="menu" title="Patrol menu"><i data-lucide="menu"></i></button><strong>SABLE</strong><button data-act="chart">Chart</button><button data-act="external">External</button><span id="clock"></span><button data-act="pause" title="Pause or resume (Space)"></button><button data-act="rate" title="Cycle time compression (T)">1×</button><button data-act="brief" title="Mission briefing"><i data-lucide="file-text"></i></button></div>
+<div id="top">
+<button data-act="menu" aria-label="Patrol menu" title="Patrol menu (Esc)"><i data-lucide="menu"></i></button>
+<div class="nameplate"><svg><use href="#sable"/></svg>SABLE</div>
+<div class="stations"><button data-act="chart">Chart</button><button data-act="external">External</button><button data-act="brief" aria-label="Patrol orders" title="Patrol orders"><i data-lucide="file-text"></i></button></div>
+<span id="weather"></span><div class="timer"><span id="clock"></span><button data-act="pause" title="Pause or resume (Space)" aria-label="Pause or resume"></button>
+<div class="rates" aria-label="Time compression"><button data-rate="1">1×</button><button data-rate="2">2×</button><button data-rate="4">4×</button><button data-rate="8">8×</button><button data-rate="16">16×</button><button data-rate="32">32×</button></div>
+<button data-act="rate" title="Cycle time compression (T)">1×</button></div>
+</div>
 <div id="stage"><canvas id="sea" hidden></canvas><canvas id="map"></canvas>
 <div id="zoom"><button data-act="in" title="Zoom in">+</button><button data-act="out" title="Zoom out">−</button><button data-act="center" title="Follow Sable"><i data-lucide="locate-fixed"></i></button></div>
-<div id="clearance" hidden></div><div id="hint"></div><output id="stats" hidden></output></div>
-<aside><article><label>GLASS TIDE <span id="phase"></span></label><p id="objective"></p><label id="eta"></label><div id="range"></div><progress max="1" id="progress"></progress><button data-act="course">Set course to objective</button><div id="choice" hidden><label>Runa · 6 survivors</label><p id="estimate"></p><button data-act="divert">Divert to rescue</button></div></article>
-<article><label>Contact plot</label><div id="tracks"></div></article>
-<article><label>Watch log</label><div id="history"></div></article></aside>
+<div id="clearance" hidden></div><div id="hint"></div><output id="stats" hidden></output>
+<button data-act="inset" hidden>Hide chart</button>
+</div>
+<aside>
+<article class="orders">
+<div class="slip">
+<div class="stamp">Patrol orders <span id="phase"></span></div>
+<h2>Glass Tide</h2><p id="objective"></p>
+<progress max="1" id="progress"></progress>
+<div class="dist"><span id="range"></span><span id="eta"></span></div>
+<button data-act="course">Set course</button>
+<div id="choice" hidden><label>Runa · 6 survivors</label><p id="estimate"></p><button data-act="divert">Divert to rescue</button></div>
+</div>
+</article>
+<article class="roster"><button class="plate" data-act="roster">Contact register <span id="count"></span></button>
+<div id="trackBody"><div class="columns"><span>ID</span><span>Contact</span><span>km</span><span>Conf.</span></div>
+<div id="tracks"></div><div id="detail" hidden></div></div></article>
+<article class="log"><button class="plate" data-act="log">Watch log <span>＋</span></button><div id="history"></div></article>
+</aside>
 <div id="helm"></div>
 </main>
 <dialog id="panel"></dialog>
