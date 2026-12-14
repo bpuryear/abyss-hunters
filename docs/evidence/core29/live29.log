@@ -1,0 +1,6 @@
+Title ready 1133ms 1133ms total
+Exterior 00:00 / 05:30 1232ms 2366ms total
+Broadside in photo mode 612ms 2978ms total
+Native broadside PNG 253ms 3231ms total
+{"startClock":"00:00 / 05:30","endClock":"00:15 / 05:30","duration":15053.299999998882,"callbacks":222,"fps":14.747596872447668,"p95":92.59999999962747,"worst":154.60000000149012}
+/workspace/abyss-hunters/dist/Abyss.html /workspace/abyss-hunters/results/core29

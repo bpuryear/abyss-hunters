@@ -1,0 +1,5 @@
+{"before":{"draws":3,"size":[480,270]},"unchanged":{"draws":0,"size":[480,270]},"resize":{"draws":3,"size":[480,270]},"repeat":{"draws":0,"size":[480,270]},"forced":{"draws":3,"size":[480,270]},"fresh":{"draws":3,"size":[480,270]},"differentBefore":true,"resizeMatches":true,"forcedMatches":true}
+32 resize and quality cycles {
+  start: { Texture: 2, Framebuffer: 1, Renderbuffer: 0 },
+  finish: { Texture: 2, Framebuffer: 1, Renderbuffer: 0 }
+}

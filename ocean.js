@@ -1,3 +1,5 @@
+import {sinkingDepth} from './playback.js'
+import {waterBackdrop} from './water-backdrop.js'
 import {marineSnow} from './marine-snow.js'
 import {plumeOffsets} from './breach.js'
 import {orbitDistance} from './scale.js'
@@ -360,7 +362,7 @@ function departureFoam(scene){
  let stamp=null,start=0
  return (b,time,t)=>{
    foam.visible=false
-   if(!b||b.departure<0||time-b.departure>8){stamp=null;return}
+   if(!Number.isFinite(b?.departure)||b.departure<0||time-b.departure>8){stamp=null;return}
    if(stamp!==b.departure){stamp=b.departure;start=t}
    const age=t-start
    if(age>4)return
@@ -625,6 +627,7 @@ export function createOcean(canvas){
  const vertex=`varying vec3 p;void main(){p=position+modelMatrix[3].xyz;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`
  const underwater=environment(dome,vertex,'#define DEEP_VIEW 1\n'+surface)
  underwater.renderOrder=2
+ const backdrop=waterBackdrop(scene,underwater)
  const sky=environment(dome,vertex,common+`
  void main(){
   vec3 d=normalize(p-cameraPosition);
@@ -734,7 +737,7 @@ export function createOcean(canvas){
    const width=Math.ceil(w*scale),height=Math.ceil(h*scale)
    // Keep the orbit pivot in the open water beside the orders panel.
    const offset=w>720?Math.round((sidebar-chartWidth)/2):0
-   if(canvas.width!==width||canvas.height!==height||offset!==previousOffset){
+   if(canvas.width!==width||canvas.height!==height||offset!==previousOffset||camera.view?.fullWidth!==w||camera.view?.fullHeight!==h){
      if(canvas.width!==width||canvas.height!==height)renderer.setSize(width,height,false)
      camera.setViewOffset(w,h,offset,0,w,h)
      previousOffset=offset
@@ -757,7 +760,7 @@ export function createOcean(canvas){
    previousTime=s.time
    const sinking=sunkAt===null?0:t-sunkAt
    const drop=Math.min(420,sinking*sinking*.34)
-   const descent=c=>c.loss===2&&c.kind!=='site'?Math.min(110,Math.max(0,s.time-c.hit)**1.5*.34):c.id==='C04'?drop:0
+   const descent=c=>c.loss===2&&c.kind!=='site'?sinkingDepth(s.time-c.hit,fraction):c.id==='C04'?drop:0
    const locate=(v,c)=>v.set(c.x-s.x,depth-(c.depth||0)-descent(c),s.y-c.y)
      .applyAxisAngle(up,s.heading*Math.PI/180)
    if(focus)locate(target,focus)
@@ -775,7 +778,7 @@ export function createOcean(canvas){
      transit===(focus?1:0)&&Math.abs(Math.sin((angle-focusAngle)/2))<.00001
    if(frozen&&settled){
      az=a;el=e;rad=r;focusAngle=angle
-     const key=[t,width,height,offset,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
+     const key=[t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
      if(!force&&cached===key)return
      cached=key
    }else cached=''
@@ -918,6 +921,7 @@ export function createOcean(canvas){
      origin.y+(focus?.kind==='site'?9:3)+shake*Math.sin(t*61),origin.z-6*Math.cos(focusAngle))
    rain(camera,t,s.storm,submerged,eco)
    trail.draw(s,t,eco)
+   backdrop(renderer,camera,width,height,!force&&!frozen&&!render.nativeWater&&!eco)
    renderer.render(scene,camera)
  }
  // Keep the displayed pose when the director hands off to free orbit.

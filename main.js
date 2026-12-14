@@ -62,7 +62,7 @@ const checkpoint=readFront()
 let front=checkpoint.front??newFront()
 let port,pending
 try{port=decodeDock(localStorage.getItem(dockKey))}catch{port=null}
-let prefs={volume:.65,muted:false,assist:true,followHits:true,scale:100,stats:false,eco:false,...read('options')}
+let prefs={volume:.65,muted:false,assist:true,followHits:true,scale:100,stats:false,nativeWater:false,eco:false,...read('options')}
 let s,paused=false,rate=1,sound,render,external=false,acc=0,last=performance.now(),frames=[],updated=0
 function options(){
   document.documentElement.style.fontSize=16*prefs.scale/100+'px'
@@ -633,6 +633,7 @@ function drawSea(wall,force=false){
   const right=$('battle').offsetWidth
   const left=$('map').offsetWidth
   const sidebar=right?right+14:0
+  render.nativeWater=prefs.nativeWater
   render(exteriorPose(previousPose,s,acc),visual.time,prefs.eco&&!photo,focusId,sidebar,wall,force,paused,left?left+14:0,breaches,acc,cinematicMotion(photo?null:shot?.title,shotElapsed(s,shot,acc)))
 }
 function capture(){
@@ -764,9 +765,10 @@ const actions={
     <label>Exterior · Follow damage at 1×<input id="followHits" type="checkbox"></label>
     <label>Pause on events<input id="assist" type="checkbox"></label>
     <label>Performance display<input id="statsOn" type="checkbox"></label>
+    <label title="Draw distant water at the same resolution as the hull during motion. Paused views and photos already do this.">Full-resolution deep water<input id="nativeWater" type="checkbox"></label>
     <label>Economy graphics · up to 480 px<input id="eco" type="checkbox"></label>
     <label>Interface size<select id="scale">${[90,100,110,120].map(x=>'<option value="'+x+'">'+x+'%</option>').join('')}</select></label>`)
-    for(const k of ['muted','assist','followHits','stats','eco']){
+    for(const k of ['muted','assist','followHits','stats','nativeWater','eco']){
       const el=$(k==='stats'?'statsOn':k);el.checked=prefs[k];el.onchange=()=>{prefs[k]=el.checked;options()}
     }
     $('scale').value=prefs.scale;$('scale').onchange=e=>{prefs.scale=+e.target.value;options()}
@@ -783,7 +785,7 @@ const actions={
     if(!s.battle?.assigned)return
     if(seeking){cancelSeek();paused=true}
     else{seeking=true;stopReason='';rate=32;paused=false;last=performance.now()}
-    acc=0
+    // Seeking changes speed, not the portion of the current tick already seen.
     refresh()
   },
   pause:()=>{cancelSeek();paused=!paused;refresh()},

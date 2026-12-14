@@ -76,7 +76,7 @@ See [title](docs/evidence/v3/title.png), [chart](docs/evidence/v3/patrol.png), [
 
 After the recorder is aboard, choose **Divert to rescue** or return directly. Diverting sets an initial bearing and pauses for orders. Turn slowly, correct the heading and accelerate once aligned. Stop in the rescue area, wait for Wren to be on station and stay outside its 150 m circle. Surface for 90 seconds. On completion, order depth, course and speed to reach rendezvous. Both routes share the 45-minute deadline. The green prediction covers six minutes under current orders, with one dot per minute. It only checks charted banks.
 
-Economy graphics is optional and reduces the external rendering resolution and mesh density. The default uses full detail. Save validation keeps the previous distinct manual checkpoint for fallback. See [save behavior](docs/SAVES.md).
+Economy graphics is optional and reduces the external rendering resolution and mesh density. During motion the default draws deep water at half width and height behind a full-resolution foreground. Enable **Full-resolution deep water** under Options to retain finer ripples. This preference persists. Pausing, exporting a photo or approaching the surface already draws the water at the foreground resolution. Economy mode limits both layers. Save validation keeps the previous distinct manual checkpoint for fallback. See [save behavior](docs/SAVES.md).
 
 With the server running, use `RESCUE=1 node tools/patrol.js` for the rescue branch, `node tools/save-recovery.js` for backup recovery and `node tools/sea-profile.js` for the dedicated Vite rendering test. Headless logic exercises use `node tools/return-risk.js` and `node tools/continuity.js`.
 
@@ -155,3 +155,9 @@ Press **V** for External. Use **M** to switch between small and large charts, or
 ### 0.28 exterior checks
 
 Run `npm run offline` and `LIVE=12 INCIDENT=1 node tools/orbit.js`. The script pauses the opening at 00:00, saves the main view and a native broadside PNG, samples live play and checks the orders panel after the first incident. Use `BUILD` and `OUT` to select a different standalone file and output directory. Omit INCIDENT when checking older releases. In a Git checkout containing 2646926, run `node tools/paired28.mjs` to compare rendering cost with 0.27. The source ZIP lacks Git history.
+
+### 0.29 motion and quality tests
+
+After `npm run offline`, run `LIVE=15 OUT=results/core29 node tools/orbit.js` to measure real gameplay callback intervals. Run `node tools/clock29.mjs` for the settings and seek regression, then `node tools/resize29.mjs` for the paused resize and WebGL resource checks.
+
+In a checkout with revision 31455f1, use `BASE=31455f1 node tools/paired28.mjs` for render costs and `node tools/cmp29.mjs` for nine matched image checks. These are software-rendered comparisons. The release archive contains the recorded results under docs/evidence/core29.

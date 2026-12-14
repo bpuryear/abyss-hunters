@@ -44,7 +44,7 @@ try{
       const draw=api.createOcean(canvas)
       const gl=canvas.getContext('webgl2'),pixel=new Uint8Array(4)
       const state={x:0,y:0,depth:38,speed:18,heading:0,storm:.35,time:10,contacts:[],single:true,
-        battle:{own:{drive:0,helm:0,trim:0,water:0},foe:{},lastOwn:-100,lastFoe:-100,c:{region:2},index:0,assigned:true}}
+        battle:{own:{drive:0,helm:0,trim:0,water:0},foe:{},departure:-100,lastOwn:-100,lastFoe:-100,c:{region:2},index:0,assigned:true}}
       function sample(t){
         const start=performance.now()
         draw(state,t,false)

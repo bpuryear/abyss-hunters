@@ -1,5 +1,6 @@
 # Open risks
 
+- At default quality the moving deep background loses some surface ripple detail. The native override restores it at a higher rendering cost. Stationary, near-surface and photo paths bypass the scaled pass. See the 0.29 timing and image comparisons.
 - Underwater lighting is an artistic approximation. The shafts are directional noise, not a volumetric solve. The stern and sail still read as simple shapes. The exterior is slow on software rendering. The short live sample in PERFORMANCE.md is insufficient for a hardware or long-session claim.
 - The 0.27 watch log samples Sable once per simulated second. It omits orders canceled within a tick, does not replay 3D poses and is discarded on restart. The passage chart includes only circles selected during the run. Longer reports can still require sidebar scrolling. The warning reflects the immediate state. Crew work can change risk before the next incident.
 

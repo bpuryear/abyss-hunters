@@ -1,0 +1,6 @@
+Title ready 1448ms 1448ms total
+Exterior 00:00 / 05:30 1487ms 2935ms total
+Broadside in photo mode 576ms 3512ms total
+Native broadside PNG 237ms 3749ms total
+{"startClock":"00:00 / 05:30","endClock":"00:15 / 05:30","duration":15067.699999999255,"callbacks":147,"fps":9.755968064137676,"p95":145.59999999962747,"worst":192.5}
+/workspace/Abyss-0.28.0.html /tmp/base29

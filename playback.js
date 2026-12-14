@@ -52,3 +52,10 @@ export function cameraEvent(s){
   }
   if(b.lastFoe===s.time||b.ended===s.time&&b.sunk)return {id:'C04'}
 }
+
+// The simulation owns the event stamp. The visual descent and orbit pivot
+// share its fractional age between updates, including during a paused orbit.
+export function sinkingDepth(elapsed,fraction=0){
+  const age=Math.max(0,elapsed+Math.max(0,Math.min(1,fraction)))
+  return Math.min(110,age**1.5*.34)
+}

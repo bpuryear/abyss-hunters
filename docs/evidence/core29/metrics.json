@@ -1,0 +1,89 @@
+{
+  "base": "31455f1b713cde6c313094cb170c1e970da310bf",
+  "hashes": [
+    "954ed279c81e7096208a5064447b9877d79f2dc7917688743b4c7eaefdd1c583",
+    "8c9428b9e73baf90a56c6850247830a24419160d394a37dc4b9c735b388d96cf"
+  ],
+  "chromium": "156.0.8078.79",
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "width": 960,
+  "height": 540,
+  "metric": "Mean absolute RGB channel difference (0–255), percent pixels with any channel difference >8",
+  "rows": [
+    {
+      "name": "opening",
+      "pose": null,
+      "depth": 38,
+      "t": 0,
+      "mae": 0.2561046810699589,
+      "changedPct": 0.03915895061728395
+    },
+    {
+      "name": "bow",
+      "pose": "bow",
+      "depth": 38,
+      "t": 10,
+      "mae": 0.44024948559670785,
+      "changedPct": 0.026234567901234566
+    },
+    {
+      "name": "quarter",
+      "pose": "quarter",
+      "depth": 55,
+      "t": 10,
+      "mae": 0.09069701646090535,
+      "changedPct": 0
+    },
+    {
+      "name": "overhead",
+      "pose": "overhead",
+      "depth": 170,
+      "t": 10,
+      "mae": 0.003612397119341564,
+      "changedPct": 0
+    },
+    {
+      "name": "waterline",
+      "pose": "low",
+      "depth": 0,
+      "t": 10,
+      "mae": 0,
+      "changedPct": 0
+    },
+    {
+      "name": "shallow",
+      "pose": "beam",
+      "depth": 7,
+      "t": 10,
+      "mae": 0,
+      "changedPct": 0
+    },
+    {
+      "name": "native",
+      "pose": "bow",
+      "depth": 38,
+      "t": 10,
+      "native": true,
+      "mae": 0,
+      "changedPct": 0
+    },
+    {
+      "name": "paused",
+      "pose": "bow",
+      "depth": 38,
+      "t": 10,
+      "paused": true,
+      "mae": 0,
+      "changedPct": 0
+    },
+    {
+      "name": "capture",
+      "pose": "bow",
+      "depth": 38,
+      "t": 10,
+      "capture": true,
+      "mae": 0,
+      "changedPct": 0
+    }
+  ]
+}

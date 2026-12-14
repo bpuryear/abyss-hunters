@@ -54,3 +54,19 @@ The full-screen underwater shader was the first candidate for optimization. A di
 [Paired samples](evidence/core28/paired.log) came from `node tools/paired28.mjs` with Chromium 156 and SwiftShader. At 38 m, the isolated own-boat scene rendered sixteen paired timestamps after two warmups. The first renderer alternated. The new renderer was faster in 15 pairs, slower at 3.4 seconds, and reduced median time 24.7%. Both versions include a synchronous one-pixel readback. This measures render cost in a controlled scene, not playable FPS.
 
 The [earlier](evidence/core28/live27.log) and [revised](evidence/core28/live28.log) live checks each ran once using LIVE=12 in tools/orbit.js after leaving photo mode. These include other vessels, interface and simulation. Callback intervals proxy presentation and host contention can change these numbers. The final CSS adjustment applies only when the emergency panel opens, after this sample. Neither run establishes target M2 performance. Both are below 30 FPS on this software stack.
+
+## 0.29 · isolating the underwater background
+
+The default renders the deep-water dome to a texture at half width and height while moving. The original foreground resolution and multisampling are unchanged. All measurements below use this setting on 0.29 and the old single-pass renderer on 0.28. Do not use these numbers as a test of full-resolution water on M2. Enable Full-resolution deep water and disable Economy graphics for that test.
+
+|Measurement|0.28|0.29|
+|---|---:|---:|
+|Median synchronized render at 960×540|91.40 ms|52.95 ms|
+|Live exterior callbacks per second at 1280×720|9.76|14.75|
+|Live p95 interval|145.6 ms|92.6 ms|
+|Live worst interval|192.5 ms|154.6 ms|
+|Game seconds over 15 real seconds|15|15|
+
+[Paired readings](evidence/core29/paired.log) use Chromium 156 SwiftShader, a 38 m submerged view and the same paired method as 0.28. The candidate was faster in all sixteen pairs. Median cost fell 42.1%. The [earlier](evidence/core29/live28.log) and [new](evidence/core29/live29.log) live samples ran once each, including the moving camera, user interface and scene. The two protocols have different resolutions, work and timing. They cannot be converted into a hardware prediction. Neither live run met the 30 FPS target.
+
+The [resize check](evidence/core29/cycle29.log) counted two textures and one framebuffer after warmup and the same counts after 32 size and quality cycles. These counters cover WebGL handles allocated after renderer creation. This does not establish heap stability or long-session performance.

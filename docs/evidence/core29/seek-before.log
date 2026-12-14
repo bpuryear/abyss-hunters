@@ -1,0 +1,19 @@
+690 ms, seek and immediately cancel, 450 ms 00:00 / 05:30 → 00:00 / 05:30
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^00:01/. Input:
+
+'00:00 / 05:30'
+
+    at file:///workspace/abyss-hunters/tools/clock29.mjs:50:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '00:00 / 05:30',
+  expected: /^00:01/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

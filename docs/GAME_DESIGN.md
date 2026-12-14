@@ -107,3 +107,9 @@ The watch log records Sable at launch and after each simulated second, including
 ## Exterior · underwater readability
 
 Depth, viewing angle and the boat's heading change the light behind the hull. The light field and suspended particles follow the chart frame. The particle volume wraps outside the visible radius and fades at the surface. Hull smooth normals end at the skin, preserving hard edges on raised fittings. The 1987 hulls use fictional yard marks and surface trim. These are visual changes only. The darker orders panel is limited to Single battle's regular exterior. The chart retains its paper slip.
+
+## Rendering · motion and rest
+
+The deep background can be sampled separately from the hull because that camera path does not intersect the surface geometry. A far-plane triangle composites it behind the foreground. Pausing or capturing restores the full detail pass. Waterline and shallow scenes retain the original mesh renderer. Economy uses its existing reduced canvas directly. An independent preference restores full-resolution deep water during motion.
+
+The camera follows continuous vertical displacement between updates. Seeking changes clock speed and preserves the portion of the second already seen. On resize the camera tracks the visible viewport even when the pixel dimensions of an economy canvas stay fixed.
