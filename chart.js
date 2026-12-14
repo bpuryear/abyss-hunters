@@ -1,4 +1,4 @@
-import {forecast,rendezvous} from './sim.js'
+import {forecast,rendezvous,stationFor,tugClearance} from './sim.js'
 export function chart(canvas, steer){
   const c=canvas.getContext('2d')
   let zoom=1,follow=false,focus={x:4100,y:2900},scale,w,h,drag
@@ -79,17 +79,23 @@ export function chart(canvas, steer){
       line(ax,ay,gx,gy,'#95dace66')
       c.setLineDash([])
       c.textAlign='center'
-      label(alt.name.toUpperCase(),ax,ay+r+16,'#95dace')
+      label(alt.name.toUpperCase(),ax,ay+(ay>h*.75?-r-8:r+16),'#95dace')
     }
     circle(gx,gy,g.radius*scale,orange,'#ff642522')
     c.textAlign='center';label(g.name.toUpperCase(),gx,gy-g.radius*scale-10,orange)
     c.setLineDash([5,6]);line(x,y,gx,gy,'#ff966585');c.setLineDash([])
+    if(s.rescue?.ready&&!s.rescued){
+      const station=stationFor(s.rescue)
+      circle(X(station.x),Y(station.y),tugClearance*scale,'#ff7654','#ff552240')
+    }
     for(const v of s.contacts){
       const a=X(v.x),b=Y(v.y),color=v.kind==='sub'?'#ffae96':'#91c8e2'
       circle(a,b,9+km*.55*(1-v.confidence),color+'77',color+'18')
       c.save();c.translate(a,b);c.rotate(v.heading*Math.PI/180)
       c.strokeStyle=color;c.strokeRect(-4,-7,8,14);line(0,-7,0,-19,color);c.restore()
-      c.textAlign='left';label(v.id,a+10,b+5,color)
+      const left=a<x&&x-a<65&&Math.abs(b-y)<42
+      c.textAlign=left?'right':'left'
+      label(v.id,a+(left?-13:13),b+5,color)
     }
     const {points,warning}=forecast(s)
     let last={x,y}

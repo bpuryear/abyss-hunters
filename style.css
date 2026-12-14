@@ -106,3 +106,4 @@ article p{margin:.4rem 0}
 #choice p{font-size:.75rem;margin:.2rem 0}
 #clearance{width:72%;left:60%;font-size:.7rem}
 }
+#game:has(#choice:not([hidden])) #hint{max-width:46%}

@@ -4,7 +4,7 @@ import '@fontsource/ibm-plex-mono/latin-500.css'
 import './style.css'
 import {createIcons,Navigation,FileText,SlidersHorizontal,Maximize,ChevronsRight,Crosshair,Menu,LocateFixed,Play,Volume2,VolumeX,Pause} from 'lucide'
 import {savePatrol,loadPatrol} from './save.js'
-import {create,step,order,forecast,rendezvous} from './sim.js'
+import {create,step,order,forecast,rendezvous,tugRange,tugClearance} from './sim.js'
 import {chart} from './chart.js'
 import {createSound} from './sound.js'
 
@@ -60,9 +60,9 @@ function rescueOrders(){
   const range=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
   const additional=range(s,r)+range(r,rendezvous)-range(s,rendezvous)
   const extra=Math.ceil(additional/(18*.514444)+r.total-r.seconds)
-  act('divert').textContent=r.active?'Break off · Return to port':'Divert to rescue'
+  act('divert').textContent=r.active?'Break off · Rendezvous':'Divert to rescue'
   $('estimate').textContent=r.active?
-    (r.ready?'Wren on station':'Awaiting Wren')+' · '+r.seconds+' / 90 s transferred':
+    (r.ready?'Wren on station · '+Math.floor(tugRange(s))+' m away':'Awaiting Wren')+' · '+r.seconds+' / 90 s transferred':
     'About +'+clock(extra)+' at 18 kn, plus turns and waiting. '+clock(s.deadline-s.time)+' remaining.'
 }
 function rows(el,lines){
@@ -91,10 +91,13 @@ function refresh(){
   if(s.phase==='survey'&&remaining>0)instruction='Reach the orange circle, then stay inside for 35 s.'
   if(s.phase==='recover'&&distance()>1100)instruction='Set course for the recorder. Maintain transit speed until 1.1 km out.'
   if(diverting){
-    if(remaining>0)instruction='Approach submerged. Stop inside the circle before surfacing.'
+    if(remaining>0)instruction=Math.abs((s.heading-s.targetHeading+540)%360-180)>35?
+      'Keep speed low through the turn, then set course again and accelerate.':
+      'Approach submerged. Stop inside the circle before surfacing.'
     else if(!s.rescue.ready)instruction='Stop and stay submerged until Wren arrives.'
+    else if(tugRange(s)<tugClearance)instruction='Too close to Wren. Keep submerged and move at least 150 m away.'
     else if(s.speed>4||s.targetSpeed>4)instruction='Stop here. Wren is ready for transfer.'
-    else if(s.depth>0)instruction='Order depth 0 m. Stay clear of Wren during transfer.'
+    else if(s.depth>0)instruction='Order depth 0 m. Keep at least 150 m from Wren.'
     else instruction='Hold at the surface for 90 s. Stay at or below 4 kn.'
   }
   if(s.rescued)instruction='Six aboard. Return to rendezvous. Keep 15–25 m across Black Ridge.'
@@ -137,7 +140,7 @@ const actions={
     <label>Mute<input id="muted" type="checkbox"></label>
     <label>Pause on events<input id="assist" type="checkbox"></label>
     <label>Performance display<input id="statsOn" type="checkbox"></label>
-    <label>Economy graphics · half resolution<input id="eco" type="checkbox"></label>
+    <label>Economy graphics · up to 480 px<input id="eco" type="checkbox"></label>
     <label>Interface size<select id="scale">${[90,100,110,120].map(x=>'<option value="'+x+'">'+x+'%</option>').join('')}</select></label>`)
     for(const k of ['muted','assist','stats','eco']){
       const el=$(k==='stats'?'statsOn':k);el.checked=prefs[k];el.onchange=()=>{prefs[k]=el.checked;options()}

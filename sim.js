@@ -54,6 +54,9 @@ export function create(seed=1987) {
   return s
 }
 
+export const tugClearance=150
+export const stationFor=r=>({x:r.x,y:r.y+340})
+export const tugRange=s=>range(s,stationFor(s.rescue))
 export const rendezvous = {x:2500,y:-1000,radius:700,name:'Rendezvous'}
 function selectReturn(s) {
   s.goal={...rendezvous}
@@ -111,7 +114,7 @@ function fleet(s) {
   }
   if (s.phase==='escape' && ai.state!=='withdraw') {
     plan('withdraw',{x:15500,y:8400},1)
-    report(s,'Kestrel breaks off. Black Ridge ahead, limit 25 m.')
+    report(s,'Kestrel withdraws. Wren is assisting Runa.')
   }
   if (ai.state==='survey' && range(rival,ai.goal)<200)
     plan('race',{x:cache.x,y:cache.y},1)
@@ -121,7 +124,7 @@ function fleet(s) {
   for (const v of vessels) {
     if (v.id==='C03' && s.rescue && !s.rescued) {
       // The tug responds to Runa independently of the player's decision.
-      const station={x:s.rescue.x,y:s.rescue.y+340}
+      const station=stationFor(s.rescue)
       const distance=range(v,station)
       if (distance>0) v.heading=course(v,station)
       v.speed=distance>0 ? 14 : 0
@@ -171,7 +174,7 @@ function helm(s) {
 }
 function damage(s) {
   const rock=s.hazards.find(h=>range(h,s)<h.radius && s.depth>h.limit)
-  const traffic=s.depth<15 && s.world.vessels.some(v=>v.kind==='ship' && range(s,v)<150)
+  const traffic=s.depth<15 && s.world.vessels.some(v=>v.kind==='ship' && range(s,v)<tugClearance)
   let warning='',cost=0
   if (rock) {
     warning=rock.name+' grounding. Rise to ' + rock.limit + ' m or shallower.'
@@ -196,7 +199,7 @@ function mission(s) {
   if (range(s,s.goal)>s.goal.radius) return
   if (s.rescue?.active) {
     const r=s.rescue
-    if (!r.ready || s.depth>0 || s.speed>4 || range(s,s.world.vessels[2])<150) return
+    if (!r.ready || s.depth>0 || s.speed>4 || tugRange(s)<tugClearance) return
     s.progress=++r.seconds/r.total
     if (r.seconds===r.total) {
       s.rescued=r.count
