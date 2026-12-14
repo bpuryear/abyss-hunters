@@ -183,3 +183,21 @@ export function step(s) {
   mission(s)
   if (s.time%5===0 || s.result) observe(s)
 }
+
+// Project current orders without evolving the world or observing hidden actors.
+export function forecast(s){
+  const boat={x:s.x,y:s.y,heading:s.heading,depth:s.depth,speed:s.speed,
+    targetHeading:s.targetHeading,targetDepth:s.targetDepth,targetSpeed:s.targetSpeed,
+    hull:s.hull,repairing:s.repairing,log:[]}
+  const points=[]
+  let warning
+  for(let t=1;t<=360;t++){
+    helm(boat)
+    if(!warning){
+      const bank=s.hazards.find(h=>boat.depth>h.limit && range(boat,h)<h.radius)
+      if(bank)warning={x:boat.x,y:boat.y,t,name:bank.name,limit:bank.limit}
+    }
+    if(t%5===0)points.push({x:boat.x,y:boat.y,t})
+  }
+  return {points,warning}
+}
