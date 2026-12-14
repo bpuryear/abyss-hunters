@@ -70,9 +70,9 @@ export function renderUnits(s,focusId,$,act){
   $('progress').hidden=true
   $('count').textContent=b.secured?'Return ordered':b.rival+' assigned'
   const box=$('unitList')
-  if([...box.children].map(x=>x.dataset.unit).join()!==s.contacts.map(v=>v.id).join()){
+  if(box.children.length!==s.contacts.length||s.contacts.some((v,i)=>box.children[i].dataset.unit!==v.id)){
     box.replaceChildren(...s.contacts.map(v=>{
-      const row=document.createElement('button')
+      const row=box.ownerDocument.createElement('button')
       row.dataset.unit=v.id
       row.innerHTML='<strong></strong><span></span><small></small>'
       return row
@@ -80,12 +80,17 @@ export function renderUnits(s,focusId,$,act){
   }
   s.contacts.forEach((v,i)=>{
     const row=box.children[i]
-    row.firstElementChild.textContent=(b.assigned===v.id?'◆ ':'')+v.name
-    row.children[1].textContent=vesselFor(b.c,v.id)?.name??v.role
+    const name=(b.assigned===v.id?'◆ ':'')+v.name
+    const role=vesselFor(b.c,v.id)?.name??v.role
     const distance=(Math.hypot(v.x-s.x,v.y-s.y)/1000).toFixed(2)+' km'
-    row.lastElementChild.textContent=b.offshore&&!v.loss?distance:status(v)
-    row.title=b.offshore?v.name+' · '+status(v)+' · '+distance:''
-    row.setAttribute('aria-pressed',String(v.id===b.selected))
+    const detail=b.offshore&&!v.loss?distance:status(v)
+    const title=b.offshore?v.name+' · '+status(v)+' · '+distance:''
+    const pressed=String(v.id===b.selected)
+    if(row.firstElementChild.textContent!==name)row.firstElementChild.textContent=name
+    if(row.children[1].textContent!==role)row.children[1].textContent=role
+    if(row.lastElementChild.textContent!==detail)row.lastElementChild.textContent=detail
+    if(row.title!==title)row.title=title
+    if(row.getAttribute('aria-pressed')!==pressed)row.setAttribute('aria-pressed',pressed)
   })
   act('foeCam').textContent=selected.name
   act('foeCam').classList.toggle('active',focusId===selected.id)

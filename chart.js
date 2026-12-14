@@ -38,7 +38,7 @@ export function chart(canvas, steer, select, plotting=()=>false){
       focus={x:-east*1000,y:-north*1000}
       return
     }
-    if(action==='hulls'){zoom=26;follow=true;return}
+    if(action==='hulls'){zoom=26;follow='watched';return}
     if(action==='reset'&&state?.battle?.assigned){
       localView();return
     }
@@ -50,7 +50,7 @@ export function chart(canvas, steer, select, plotting=()=>false){
       zoom=2.05;follow=false;focus={x:state.goal.x*.68,y:state.goal.y*.67};return
     }
     if(action==='reset'){zoom=1;follow=false;focus={x:4100,y:2900}}
-    else if(action==='center') follow=true
+    else if(action==='center') follow='own'
     else zoom=Math.max(historical ? .07 : .5,Math.min(historical?48:8,zoom*(action==='in'?1.3:1/1.3)))
   }
   canvas.onwheel=e=>{
@@ -158,7 +158,13 @@ export function chart(canvas, steer, select, plotting=()=>false){
     }
     c.setTransform(ratio,0,0,ratio,0,0)
     const sectorZoom=bluewater?.14:.46
-    if(follow)focus={x:s.x,y:s.y}
+    const members=s.battle?.convoy?.members
+    const current=members?.find(v=>v.id===convoyFocus)
+    if(follow){
+      // Only public convoy positions can replace Sable as the chart pivot.
+      const pivot=follow==='watched'&&!mini&&current?current:s
+      focus={x:pivot.x,y:pivot.y}
+    }
     scale=(mini&&historical?1.62:zoom)*Math.min((w-(mini?14:36))/12400,(h-(mini?20:82))/10200)
     // Fit 40 × 26 km around the opening patrol, independent of the
     // portrait inset and widescreen chart aspect ratios.
@@ -227,10 +233,8 @@ export function chart(canvas, steer, select, plotting=()=>false){
     const wp=hover?world(hover):s.battle?.waypoint
     canvas.classList.toggle('overview',overview)
     const layout=s.single&&!mini&&!overview
-    const members=s.battle?.convoy?.members
     function drawConvoy(){
       if(!members?.length)return
-      const current=members.find(v=>v.id===convoyFocus)
       // Resolve individual hulls only when the group has room to spread.
       const grouped=mini||overview||!physical&&(km<32||members.some((v,i)=>
         members.slice(i+1).some(u=>Math.hypot(u.x-v.x,u.y-v.y)*scale<42)))
@@ -282,7 +286,12 @@ export function chart(canvas, steer, select, plotting=()=>false){
         const hit={id:v.id,x:a,y:b,heading:v.heading,half,beam}
         hits.push(hit)
         reserve(a,b,Math.max(16,dx),Math.max(16,dy))
-        note(v===current?2:4,a,b,v.name.toUpperCase()+' · '+(v.job==='Waiting'?'Pacing':v.job),mono,color,{hit,gap:Math.max(22,dx+9)})
+        let text=v.name.toUpperCase()+' · '+(v.job==='Waiting'?'Pacing':v.job)
+        if(physical&&v===current&&!mini){
+          const range=(Math.hypot(v.x-s.x,v.y-s.y)/1000).toFixed(2)
+          text+=' · '+unit.length+' m · Sable '+range+' km'
+        }
+        note(v===current?2:4,a,b,text,mono,color,{hit,gap:Math.max(22,dx+9)})
       }
     }
     if(overview){

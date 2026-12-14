@@ -1,0 +1,67 @@
+{
+  "mode": "economy",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "64e0960d1ca634977b35ef3ff7751f4e008f71c0e5e0d538eff60a71c168201e",
+  "frames": [
+    {
+      "t": 7095.4,
+      "width": 480,
+      "height": 192,
+      "clock": "00:00 / 22:00"
+    },
+    {
+      "t": 7128.8,
+      "width": 480,
+      "height": 192,
+      "clock": "00:00 / 22:00"
+    },
+    {
+      "t": 7795.4,
+      "width": 480,
+      "height": 192,
+      "clock": "00:01 / 22:00"
+    },
+    {
+      "t": 8462,
+      "width": 480,
+      "height": 192,
+      "clock": "00:01 / 22:00"
+    },
+    {
+      "t": 8678.7,
+      "width": 480,
+      "height": 192,
+      "clock": "00:01 / 22:00"
+    },
+    {
+      "t": 8945.4,
+      "width": 480,
+      "height": 192,
+      "clock": "00:02 / 22:00"
+    },
+    {
+      "t": 9162,
+      "width": 480,
+      "height": 192,
+      "clock": "00:02 / 22:00"
+    },
+    {
+      "t": 9328.7,
+      "width": 480,
+      "height": 192,
+      "clock": "00:02 / 22:00"
+    }
+  ],
+  "after": {
+    "width": 480,
+    "height": 192,
+    "clock": "00:03 / 22:00",
+    "subject": "WATCHING FJORD\nUnder way · Cargo liner",
+    "paused": false,
+    "contextLost": false
+  },
+  "errors": []
+}

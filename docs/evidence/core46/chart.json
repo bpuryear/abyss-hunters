@@ -1,0 +1,30 @@
+[
+  {
+    "name": "hull-scale",
+    "paint": {
+      "Bergen": 1854,
+      "Sable": 0
+    },
+    "labels": [
+      {
+        "text": "BERGEN · Under way · 148 m · Sable 12.76 km",
+        "x": 549,
+        "y": 260
+      }
+    ]
+  },
+  {
+    "name": "follow-sable",
+    "paint": {
+      "Bergen": 0,
+      "Sable": 721
+    },
+    "labels": [
+      {
+        "text": "SABLE · 85 m",
+        "x": 443,
+        "y": 330
+      }
+    ]
+  }
+]

@@ -1,0 +1,24 @@
+Before hit {
+  time: '05:52',
+  paused: false,
+  rate: '32',
+  chart: true,
+  decision: '',
+  available: false
+}
+First hit {
+  time: '06:15',
+  paused: true,
+  rate: '1',
+  chart: true,
+  decision: 'Helm · Decide in 18s',
+  available: true
+}
+After Space {
+  time: '06:16',
+  paused: false,
+  rate: '1',
+  chart: true,
+  decision: 'Helm · Decide in 17s',
+  available: true
+}

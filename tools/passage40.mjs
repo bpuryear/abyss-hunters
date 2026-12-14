@@ -41,6 +41,8 @@ try{
   assert.match(await p.innerText('#clock'),/^06:15/)
   await click('patch')
   await log('patch')
+  assert.equal(await p.getAttribute('[data-rate].active','data-rate'),'1')
+  await p.click('[data-rate="32"]')
   await click('pause')
   await p.waitForFunction(()=>document.querySelector('[data-act=pause].active')&&document.querySelector('#clock').textContent.startsWith('06:45'))
   await log('repaired')

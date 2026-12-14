@@ -1,6 +1,6 @@
 # Project Abyss
 
-**0.45 · Open ocean** is the default new encounter. The chart fits a 40 × 26 km area and the mission clock allows 22 minutes. Choose **Coastal drill** for the earlier short scenario. **Plan battle** offers both layouts. The green track projects six minutes, while the passage ETA in Open ocean looks through the deadline. **Next event** advances at 32× and pauses when the log changes or you arrive.
+**0.46 · Open ocean** is the default new encounter. The chart fits a 40 × 26 km area and the mission clock allows 22 minutes. Choose **Coastal drill** for the earlier short scenario. **Plan battle** offers both layouts. The green track projects six minutes, while the passage ETA in Open ocean looks through the deadline. **Next event** advances at 32× and pauses when the log changes or you arrive.
 
 Only in Open ocean, **Convoy** in External switches the camera to three civilian ships. Pick a name to follow it. On the chart, click the convoy or zoom to inspect individual ships. In encounter 1987, check near 03:20 to see Bergen struggling, Puffin matching its pace and Fjord slowing down. Click the grouped incident alert to pause at 1×. Click **Sable** to return. Camera changes leave your orders intact.
 
@@ -30,7 +30,7 @@ The row above the helm follows the current combat event even when you select a d
 
 Press **D** for Damage control. Inspect the cutaway by clicking a room or dragging to turn it. The clock opens paused. **Run 1×** advances the real encounter inside the cutaway. Compare crew orders and water forecasts, then click an order to assign it. See the [compartment design study](docs/COMPARTMENTS.md). Run `node tools/damage.js` after the offline build.
 
-In **Single battle**, a breach opens an 18-second window. Press **J** to spend one kit on a 30-second emergency patch or **Save for later** to keep the option for later. The crew can do this once. Pumps stop and speed eases toward 4 kn while the crew works. Compare both entry times against the encounter clock. Future damage and passage closures may change the result. With **Pause on events** enabled, accelerated time pauses at the offer.
+In **Single battle**, a breach opens an 18-second window. Press **J** to spend one kit on a 30-second emergency patch or **Save for later** to keep the option for later. The crew can do this once. Pumps stop and speed eases toward 4 kn while the crew works. Compare both entry times against the encounter clock. Future damage and passage closures may change the result. With **Pause on events** enabled, accelerated time pauses at the offer and resets to 1×. Press Space to resume with the full decision window.
 
 After a breach, check the water trend at the helm. Use **B** or **Pump** to run pumps while moving. Sable slows toward a 4 kn limit and keeps the current speed order. A dry reading can coexist with an open leak. Stop pumping to regain speed. A repair takes the same crew off pumps, stops propulsion and consumes one kit. If flooding would overwhelm the boat before the repair finishes, the game asks before starting work. Later incidents can still change the outcome.
 
@@ -152,7 +152,7 @@ Reproduce with `node tools/drive.js` against the offline build, `node tools/driv
 
 ### Camera, chart and pacing
 
-Historical patrols open on **Patrol**. Use **Coast** to place the action on the 180 × 130 km sheet and **Hull scale** to follow Sable at close range. The plan views and scale bar use the same metre coordinates. In External, select **Match scale** before switching subjects to keep camera distance consistent. In the register, **Compare · 330 m** fixes the horizontal span for comparison across ships.
+Historical patrols open on **Patrol**. Use **Coast** to place the action on the 180 × 130 km sheet and **Hull scale** to follow Sable at close range. If you were watching a civilian convoy ship in External, Hull scale follows that ship instead. Its chart label gives hull length and distance to Sable. Use **Follow Sable** at the bottom right to recenter on your submarine. The plan views and scale bar use the same metre coordinates. In External, select **Match scale** before switching subjects to keep camera distance consistent. In the register, **Compare · 330 m** fixes the horizontal span for comparison across ships.
 
 Press **N** or click **Next event** in Breakwater to run until the next watch entry or arrival. Press it again to stop. Every intermediate second is simulated. Space resumes at 1× after the event.
 

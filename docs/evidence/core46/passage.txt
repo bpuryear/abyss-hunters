@@ -1,0 +1,42 @@
+guided 00:00 / 22:00 PAUSED · Space to resume ETA 15:47 Water 0% · Dry
+incident 06:15 / 22:00 PAUSED · Sable hit · D for damage control ETA 15:47 Water 0% · Rising
+patch 06:15 / 22:00 PAUSED · Space to resume ETA 16:09 Water 0% · Rising
+repaired 06:45 / 22:00 PAUSED · Crew clear · Draining ETA 16:09 Water 5% · Falling
+Passage cleared
+NORWEGIAN SEA   /   SABLE   /   1987 · OPEN OCEAN · NORTH PASSAGE · STANDARD
+16:20 OF 22:00
+
+FINAL · 16:20 Mission complete. Sable cleared North passage after 12 consecutive seconds.
+
+N
+Start
+End
+Selected
+Return
+2 km
+MISSION RECORD
+01   Petrel
+Complete · 01:19
+02   North passage
+Clear · 16:20
+Repair kits left
+1
+WATCH LOG
+00:00   Under way
+01:19   Objective complete
+02:12   Bergen reports engine trouble.
+05:33   Bergen reports engine trouble cleared.
+06:15   Helm breach
+06:45   Patch complete
+16:20   End
+Selected · 16:20
+38 m
+Water 0%
+All clear
+North passage · 12/12 s
+‹ Previous event
+Next event ›
+Retry same conditions
+New conditions
+Title screen
+PASS /workspace/abyss-hunters/dist/Abyss.html /workspace/abyss-hunters/results/passage46

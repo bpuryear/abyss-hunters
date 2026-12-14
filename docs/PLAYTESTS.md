@@ -442,3 +442,12 @@ The release suite ran 240 Node tests. For Chromium checks run npm run build and 
 ## 0.45 · Display options
 
 After the offline build, run tools/quality45.mjs with Node. [Browser log](evidence/core45/settings.txt) covers all four preference reloads, live play, manual pause, resumption, photo export and leaving photo mode. In tools/surface43.mjs both time-zero Fjord photos were byte-identical to core44/B. The standalone check reported zero external requests. Clock cancellation advanced 00:00 to 00:01 and the convoy stop selected Bergen at 02:12. See PERFORMANCE.md for live frame intervals.
+
+## 0.46 · Hull scale and incident timing
+
+Use the offline HTML with Node and the scripts below. Each test runs Chromium at 1280 × 720. Set BUILD to the HTML path and OUT to a separate folder for each run. Seed 1987, Open ocean.
+
+- **tools/hull-scale46.mjs** checks visible chart labels and the 80 × 80 pixel center. In [0.45](evidence/core46/previous.png) with BASELINE=1, watching Bergen then selecting Hull scale showed Sable. [0.46](evidence/core46/hull-scale.png) centered Bergen with 1,854 matching pixels and a 148 m length label. [Follow Sable](evidence/core46/follow-sable.png) matched the 0.45 Follow Sable screenshot byte for byte. The chart pointer test checks centering again after 200 simulation seconds.
+- **tools/damage-rate46.mjs** drives the chart with a controlled browser clock. In 0.45 the 06:15 pause left manual compression at 32×. In 0.46 the [incident](evidence/core46/breach.png) opened at 1× with 18 seconds, stayed frozen for one second and showed [17 seconds](evidence/core46/resumed.png) after resuming. [State log](evidence/core46/decision.txt).
+- **tools/live-water46.mjs** requests live screenshots after eight moving callbacks. [Economy](evidence/core46/Fjord-economy.png) and [Adaptive](evidence/core46/Fjord-adaptive.png) both reached 480 × 192. The clocks differed by three seconds. These document rendering artifacts and cannot rank the presets. **tools/quality45.mjs**, **tools/clock29.mjs** and **tools/standalone.js** passed on this build.
+- **tools/passage40.mjs** reached [debrief](evidence/core46/result.png) at 16:20 with the twelve-second hold complete. The script explicitly returned to 32× after assigning the patch. The crew finished at 06:45. See the [event log](evidence/core46/passage.txt). All 279 automated tests passed.

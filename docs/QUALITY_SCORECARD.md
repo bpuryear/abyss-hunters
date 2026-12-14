@@ -90,3 +90,7 @@ One [anonymous internal review](evidence/core44/blind.md) preferred the new artw
 ## 0.45 · Frame pacing
 
 Adaptive restored native detail on pause and exported a 1280 × 720 image. Both Fjord comparison photos matched the preceding build byte for byte. The [software performance runs](PERFORMANCE.md) miss 30 FPS in every measured configuration. The largest observed interval grew from 2.10 to 2.43 s at default quality. Frame pacing and independent hardware evaluation remain open.
+
+## 0.46 · Scale and reaction time
+
+Two reproduced failures now pass in Chromium. The chart can follow a public convoy ship 12.76 km away at hull scale. A damage decision after manual compression again gives 18 seconds after resuming at 1×. See [playtest evidence](PLAYTESTS.md). The simulated contact-list test reduced writes from 1,500 to 242 over 60 ticks. This measures DOM work only. At the lowest graphics settings the crane silhouettes break up against the sky and individual white crests stand out disproportionately. No blinded competitive result or hardware certification.

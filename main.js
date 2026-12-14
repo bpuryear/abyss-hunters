@@ -453,7 +453,10 @@ function refresh(){
     act('foeCam').textContent=b.rival
     act('foeCam').classList.toggle('active',!!focusId)
     act('ownCam').classList.toggle('active',!focusId)
-    const observing=b.convoy?.members.some(v=>v.id===focusId)
+    const watched=b.convoy?.members.find(v=>v.id===focusId)
+    const observing=!!watched
+    const hullTitle='Follow '+(watched?.name??'Sable')+' at hull scale'
+    if(act('hulls').title!==hullTitle)act('hulls').title=hullTitle
     act('convoy').hidden=!b.convoy
     act('convoy').classList.toggle('active',!!observing)
     updateGroupWatch(b.convoy,!!observing&&external)
@@ -1253,6 +1256,8 @@ function tick(){
     }
     const supportEvent=priorJob>=0&&(s.battle.support.active<0||held!==suspended(s))
     if(prefs.assist&&rate>1&&s.single&&(s.battle.lastOwn===s.time||finishing||supportEvent)){
+      // Preserve the entire decision window after manually compressed play.
+      if(s.battle.lastOwn===s.time){cancelSeek();rate=1}
       paused=true;acc=0
       stopReason=s.battle.lastOwn===s.time?'Sable hit · D for damage control':supportEvent?s.log[0]:'Crew clear · '+condition(s.battle.own).summary
     }
