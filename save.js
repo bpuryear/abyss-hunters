@@ -1,4 +1,4 @@
-// Keep the original raw JSON slot readable by earlier builds.
+// Keep the original storage key and read earlier Glass Tide snapshots.
 const primary = 'abyss.1'
 const backup = primary + '.backup'
 const bounded = (n, max, min = 0) => Number.isFinite(n) && n >= min && n <= max
@@ -23,20 +23,44 @@ function validWorld(world) {
     && (ai.state !== 'claim' || ai.history.length > 0)
 }
 
+function validPrior(prior, seed) {
+  return prior && prior.seed === seed && count(prior.time, 2699) && prior.time > 0
+    && bounded(prior.hull, 100) && prior.hull > 0 && count(prior.repairs, 2)
+    && [0, 6].includes(prior.rescued)
+}
+
+function validMission(s) {
+  const op = s.operation
+  if (op == null) {
+    return s.deadline === 2700 && ['survey','recover','escape'].includes(s.phase)
+  }
+  if (s.deadline !== 2100 || s.rescue !== null || s.rescued !== 0 || s.pressure !== 0)
+    return false
+  const {prior, refit, gates, leg, ferryLeg, hold, seconds} = op
+  return validPrior(prior, s.seed) && ['rush', 'yard'].includes(refit)
+    && count(leg, 2) && ['west','east','escort'][leg] === s.phase && count(ferryLeg, 2)
+    && hold === (prior.rescued ? 45 : 60) && count(seconds, hold - 1)
+    && s.progress === seconds / hold
+    && Array.isArray(gates) && gates.length === 2
+    && gates.every(g => zone(g) && count(g.by, s.deadline - 1) && g.by > 0)
+    && gates[0].by < gates[1].by
+    && (leg === 2 || ['by','x','y','radius'].every(k => s.goal?.[k] === gates[leg][k]))
+}
+
 function valid(s) {
   if (!point(s) || !Number.isSafeInteger(s.seed) || !count(s.rng, 4294967295)) return false
   if (s.rescued !== undefined && !count(s.rescued, 6)) return false
   const r = s.rescue
   if (r != null && !(zone(r) && typeof r.active === 'boolean' && typeof r.ready === 'boolean'
       && count(r.seconds, 90) && r.total === 90 && r.count === 6)) return false
-  return s.deadline === 2700 && count(s.time, s.deadline)
+  return validMission(s) && count(s.time, s.deadline)
     && bounded(s.heading, 360) && bounded(s.targetHeading, 360)
     && bounded(s.depth, 220) && bounded(s.targetDepth, 220)
     && bounded(s.speed, 28) && bounded(s.targetSpeed, 28)
     && bounded(s.hull, 100) && bounded(s.storm, 1)
-    && count(s.repairs, 2) && count(s.repairing, 60)
+    && count(s.repairs, s.operation?.refit === 'yard' ? 3 : 2) && count(s.repairing, 60)
     && bounded(s.pressure, 100) && bounded(s.progress, 1)
-    && ['survey','recover','escape'].includes(s.phase) && [null,'win','loss'].includes(s.result)
+    && [null,'win','loss'].includes(s.result)
     && typeof s.reason === 'string' && typeof s.damage === 'string' && label(s.objective)
     && Array.isArray(s.log) && s.log.length <= 32 && s.log.every(label)
     && Array.isArray(s.contacts) && s.contacts.length <= 4 && s.contacts.every(track)
@@ -58,6 +82,15 @@ function decode(raw) {
   } catch {
     return null
   }
+}
+
+// A dock record is the completed first patrol, independent of the manual slot.
+export function decodeDock(raw) {
+  const s = decode(raw)
+  if (!s || s.operation != null || s.result !== 'win' || s.phase !== 'escape') return null
+  s.rescue ??= null
+  s.rescued ??= 0
+  return validPrior(s, s.seed) && !s.rescue?.active ? s : null
 }
 
 export function loadPatrol(storage) {

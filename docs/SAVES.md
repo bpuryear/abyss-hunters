@@ -7,3 +7,11 @@ A single-slot overwrite used to leave no fallback. On a distinct save the last v
 The loader checks the scenario shape, numeric bounds, text, and a 65,536 character limit. Keep rendering text as plain text. This validates structure and does not detect every plausible edit or distinguish valid tampering. The two writes are individually atomic. Concurrent tabs can race. If storage is denied or full, saving returns false. Clearing site data removes both copies. File URLs and private browsing may have temporary or unavailable storage.
 
 Run `node --test save.test.js` for legacy continuation, diversion progress, repeated save, backup recovery, invalid data, denied storage and quota failure. For browser regression, save twice at different clock times, replace the primary with malformed JSON, resume and compare the clock to the first save.
+
+## Linked operation
+
+Both missions share the manual slot and its fallback. Glass Tide saves from 0.3 lack an operation object and keep their original 45-minute deadline. A second-patrol save includes the previous patrol summary, refit choice, two gate positions and closing times, work timer and ferry position in its route. Resume reads those values from the snapshot even if a later patrol has changed the dock record. An earlier build cannot resume the new mission.
+
+The separate `abyss.dock.1` record holds a winning Glass Tide snapshot for departure. The dock decoder rejects unfinished patrols, losses, second missions and out-of-range carryover. A malformed dock record cannot replace or invalidate a manual save. There is no second copy of the dock record.
+
+For regression, finish Glass Tide, choose each refit and save during the passage. Check resumed gate timing, ferry progress and resources. Save tests exercise both refits and recovery across mission boundaries. Schema validation targets malformed state and cannot prove that a plausible record came from a real playthrough.

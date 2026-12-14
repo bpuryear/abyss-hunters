@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {create,step} from './sim.js'
-import {savePatrol,loadPatrol} from './save.js'
+import {create,step,nextPatrol} from './sim.js'
+import {savePatrol,loadPatrol,decodeDock} from './save.js'
 
 function storage() {
   const data = new Map()
@@ -66,4 +66,73 @@ test('denied storage and exhausted quota do not throw or discard the primary',()
   db.setItem=fail
   assert.equal(savePatrol(s,db),false)
   assert.equal(loadPatrol(db).state.time,0)
+})
+
+// One tick before a successful rendezvous. Exercise the simulation's actual
+// terminal state, keeping the route and timing tests in sim.test.js.
+function arrival() {
+  const s=create(1746340732)
+  Object.assign(s,{x:2500,y:-1000,time:1980,phase:'escape',hull:63.75,repairs:1,
+    goal:{x:2500,y:-1000,radius:700,name:'Rendezvous'}})
+  step(s)
+  assert.equal(s.result,'win')
+  return s
+}
+
+test('dock admits only completed first patrols with valid carryover',()=>{
+  const first=arrival()
+  assert.deepEqual(decodeDock(JSON.stringify(first)),first)
+  for(const bad of [create(), {...first,result:'loss'}, {...first,hull:0},
+    {...first,rescued:7}, {...first,repairs:-1}, {...first,time:2700},
+    {...first,log:['<script>']}, {...nextPatrol(first,'yard'),result:'win'}])
+    assert.equal(decodeDock(JSON.stringify(bad)),null)
+  assert.equal(decodeDock('{'),null)
+})
+
+test('both refits continue deterministically after saving and loading',()=>{
+  for(const refit of ['rush','yard']) {
+    const s=nextPatrol(arrival(),refit), db=storage()
+    for(let i=0;i<120;i++) step(s)
+    assert.equal(s.result,null)
+    assert.ok(savePatrol(s,db))
+    const {state,recovered}=loadPatrol(db)
+    assert.equal(recovered,false)
+    assert.deepEqual(state,s)
+    while(!s.result && s.time<s.deadline) {step(s);step(state)}
+    assert.deepEqual(state,s)
+  }
+})
+
+test('invalid follow-up state falls back to an intact Glass Tide checkpoint',()=>{
+  const db=storage(), first=create()
+  assert.ok(savePatrol(first,db))
+  assert.ok(savePatrol(nextPatrol(arrival(),'rush'),db))
+  for(const alter of [
+    op=>op.prior.seed++, op=>op.prior.hull=-1, op=>op.refit='missing',
+    op=>op.gates.pop(), op=>op.gates[0].by=0, op=>op.leg=1, op=>op.ferryLeg=3,
+    op=>op.seconds=op.hold, op=>op.hold=0
+  ]) {
+    const s=nextPatrol(arrival(),'rush')
+    alter(s.operation)
+    assert.equal(savePatrol(s,db),false)
+    db.setItem('abyss.1',JSON.stringify(s))
+    assert.deepEqual(loadPatrol(db),{state:first,recovered:true})
+  }
+})
+
+test('the final survey second survives a reload at both gates',()=>{
+  const s=nextPatrol(arrival(),'yard'), db=storage()
+  for (const gate of s.operation.gates) {
+    Object.assign(s,{x:gate.x,y:gate.y,speed:10,targetSpeed:10,depth:20,targetDepth:20})
+    for(let i=1;i<s.operation.hold;i++) step(s)
+    assert.equal(s.operation.seconds,s.operation.hold-1)
+    assert.ok(savePatrol(s,db))
+    const {state}=loadPatrol(db)
+    step(s)
+    step(state)
+    assert.deepEqual(state,s)
+  }
+  assert.equal(s.phase,'escort')
+  assert.ok(savePatrol(s,db))
+  assert.deepEqual(loadPatrol(db).state,s)
 })
