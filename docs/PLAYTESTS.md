@@ -438,3 +438,7 @@ The release suite ran 240 Node tests. For Chromium checks run npm run build and 
 - The 0.44 candidate passed tools/groupplay41.mjs, switching among all three ships at departure and back to Sable [during play](evidence/core44/states.json). The tools/live42.mjs check covered the [watch panel](evidence/core44/watch.png) at 1280 × 720 and 1920 × 1080 before and after damage. Under concurrent load, five frame gaps per ship on Fjord and Bergen at 1280 × 720 under SwiftShader ranged from 2.53 to 4.80 seconds. This environment was unsuitable for judging smooth motion. No target device was available.
 - The historical shader header was shared without changing its text. Four regional tests passed. One viewer sample from each era showed a visible change under Severe damage and recovered the intact image in the inspected region after reset.
 - The optimized build passed 259 Node tests and the offline standalone check with zero external requests. All seven 1280 × 720 fleet44 PNGs were byte-identical to the reviewed B set after indexing.
+
+## 0.45 · Display options
+
+After the offline build, run tools/quality45.mjs with Node. [Browser log](evidence/core45/settings.txt) covers all four preference reloads, live play, manual pause, resumption, photo export and leaving photo mode. In tools/surface43.mjs both time-zero Fjord photos were byte-identical to core44/B. The standalone check reported zero external requests. Clock cancellation advanced 00:00 to 00:01 and the convoy stop selected Bergen at 02:12. See PERFORMANCE.md for live frame intervals.

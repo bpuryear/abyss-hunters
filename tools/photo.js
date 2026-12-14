@@ -25,7 +25,7 @@ try{
    return bytes
  }
  await click('settings')
- await p.locator('#eco').check()
+ await p.selectOption('#quality','economy')
  await click('close')
  await click('start')
  await p.locator('#depth').press('Home')

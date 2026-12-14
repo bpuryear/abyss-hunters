@@ -74,3 +74,18 @@ The [resize check](evidence/core29/cycle29.log) counted two textures and one fra
 ## 0.33 · Plume draw range
 
 Geometry inspection only. A lone steady stream after the seven-second burst submits 960 vertices, down from 3,100. Two adjacent streams submit 1,920. Two nonadjacent streams include the dormant middle range. The maximum during a burst is now 4,180 versus 3,100. Increased shader work and transparency cost mean these counts cannot establish a frame-rate gain. Validate near-camera and multiple-breach cases on M2.
+
+## 0.45 · Fjord at 1×
+
+[Raw callbacks and environment](evidence/core45). One headless Chromium 156 process at a time under Linux SwiftShader, four CPU quota cores, 1280 × 720 at DPR 1. Live exterior of Fjord above the helm. For each build set BUILD to the offline HTML and run `QUALITY=default node tools/frames45.mjs`, then repeat with `QUALITY=economy`. For the longer pair set a distinct OUT folder and add `SAMPLES=30 WARMUP=10`. All rows report callback intervals. They include scheduling delays and exclude warmup. The first baseline script expected a full-height viewport after writing its report. The HUD leaves 510 px for water. Only the final buffer size was recorded for this baseline.
+
+| Build | Mode | Width | Warmup + samples | FPS | Median ms | p95 ms | Worst ms |
+|---|---|---:|---:|---:|---:|---:|---:|
+|0.44|Balanced|1280|4 + 10|0.66|1358.3|2099.9|2099.9|
+|0.45|Balanced|1280|4 + 10|0.66|1358.3|2433.2|2433.2|
+|0.44|Economy|480|4 + 10|5.17|200.0|283.4|283.4|
+|0.45|Economy|480|4 + 10|4.14|183.3|650.0|650.0|
+|0.45|Adaptive|480|10 + 30|5.28|183.3|350.0|366.6|
+|0.45|Economy|480|10 + 30|4.77|183.3|366.6|466.7|
+
+Adaptive stepped from 1080 to 640 to 480 during warmup. The median at 480 was identical to Economy. A large stall made the short Economy run slower than its predecessor. Default remained extremely slow. These short single runs cannot establish a shader speedup. Simulation caps each normal frame's advancement at one second, so under heavy load the clock falls behind elapsed time. The baseline default sample advanced ten game seconds in 15.1 seconds. No hardware GPU timing or M2 result. Test High separately on target hardware with the protocol above.

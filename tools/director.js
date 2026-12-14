@@ -12,7 +12,7 @@ try{
  await p.goto('http://localhost/play')
  const click=a=>p.click('[data-act='+a+']:visible')
  await click('settings')
- await p.check('#eco')
+ await p.selectOption('#quality','economy')
  await click('close')
  for(const mode of ['auto','manual','chart']){
    if(mode==='manual'){

@@ -62,6 +62,7 @@ canvas{position:absolute;width:100%;height:100%;touch-action:none}
 .exterior #hint{transform:none}
 #clearance{top:14px;bottom:auto;background:#452f21;color:#ffcc92;white-space:normal}
 #stats{top:1rem;left:1rem;bottom:auto;transform:none;font:500 .8rem var(--mono)}
+#clearance:not([hidden])~#stats,#wakeResult:not([hidden])~#stats{visibility:hidden}
 aside{background:#222a28;border-left:3px solid #121816;overflow:auto;scrollbar-color:#50615b #18201e}
 article{border-bottom:1px solid #0c1412}
 .orders{padding:10px;background:linear-gradient(105deg,#38403c,#212a28)}

@@ -1,3 +1,4 @@
+import {renderScale} from './graphics.js'
 import {writeSternPath} from './stern.js'
 import {createCurrentTrail} from './current-trail.js'
 import {sinkingDepth} from './playback.js'
@@ -279,12 +280,29 @@ ${skyShader}
 // grid edge-on. Refine once against actual wave height. Retain displaced geometry
 // for surface silhouettes and close crossings.
 const surface = common+swell+`
+uniform bool fastWater;
 uniform int hullCount;
 uniform vec4 hulls[3];
 uniform vec3 wakeProfile[3];
 // Four ten-second stern samples per civilian hull. XY is in metres in
 // the current stern frame, Z holds the old speed as a foam strength.
 uniform vec3 sternPath[12];
+float rippleNoise(vec2 v){
+ if(!fastWater)return fb(v);
+ // Two resolved octaves plus the mean of the two omitted ones.
+ return .54*n(v)+.27*n(mat2(.8,.6,-.6,.8)*v*2.1)+.095;
+}
+vec3 reflectedSky(vec3 r){
+ if(!fastWater)return sky(r);
+ // Keep the dome's horizon and solar halo. Average the cloud layers
+ // reflected in small facets without changing the sky above the water.
+ float h=max(0.,r.y);
+ float mu=max(0.,dot(r,normalize(vec3(-.55,.16,-.9))));
+ vec3 glow=vec3(1.,.58,.25)*pow(mu,24.)*(1.-storm);
+ vec3 horizon=vec3(.98,.78,.65)*(1.-.47*storm)+.5*glow;
+ vec3 air=mix(vec3(.65,.72,.78),vec3(.19,.31,.43),1.-exp(-h*3.7));
+ return mix(horizon,mix(air,vec3(.20,.25,.30),storm)+.4*glow,1.-exp(-h*10.));
+}
 float washTrail(int index,vec2 p,float beam,float motion,float detail){
  float best=0.;
  vec3 a=vec3(0.,0.,motion);
@@ -316,9 +334,9 @@ void main(){
  vec2 uv=pos.xz;
  vec4 h=sea(uv);
  vec2 chartPos=worldWater(uv);
- float detail=fb(chartPos*1.8+t*.48);
+ float detail=rippleNoise(chartPos*1.8+t*.48);
  float farWater=smoothstep(65.,270.,distance(pos,cameraPosition));
- vec2 slope=h.yz+vec2(detail-.5,fb(chartPos*2.5-t*.47)-.5)*(.71-.52*farWater);
+ vec2 slope=h.yz+vec2(detail-.5,rippleNoise(chartPos*2.5-t*.47)-.5)*(.71-.52*farWater);
  vec3 N=normalize(vec3(-slope.x,1.,-slope.y));
  vec3 r=reflect(d,N);
  float f=pow(1.-abs(dot(N,d)),4.);
@@ -335,12 +353,16 @@ void main(){
    c=mix(haze,c,exp(-distance(pos,cameraPosition)*.009));
  #ifndef DEEP_VIEW
  }else{
-   c=mix(vec3(.017,.094,.126)+vec3(.02,.045,.054)*h.x,sky(r),.15+.72*f);
+   c=mix(vec3(.017,.094,.126)+vec3(.02,.045,.054)*h.x,reflectedSky(r),.15+.72*f);
    float foam=0.,contact=0.;
    // Tracks without published motion displace water but leave no trailing foam.
    for(int i=0;i<hullCount;i++){
      vec4 hull=hulls[i];
      vec2 dp=uv-hull.xy;
+     // The longest wash extends 310 m astern and 115 m sideways
+     // (331 m diagonally). The straight tail ends at 190 m.
+     float reach=hull.w+350.;
+     if(dot(dp,dp)>reach*reach)continue;
      float cs=cos(hull.z),sn=sin(hull.z);
      float along=dot(dp,vec2(sn,cs))/hull.w;
      float lateral=dot(dp,vec2(cs,-sn));
@@ -686,6 +708,7 @@ export function createOcean(canvas){
  noise.wrapS=noise.wrapT=T.RepeatWrapping
  noise.needsUpdate=true
  uniforms.noiseField={value:noise}
+ uniforms.fastWater={value:false}
  uniforms.viewportH={value:720}
  uniforms.lightAxis={value:new T.Vector2()}
  uniforms.seaFrame={value:new T.Vector4(0,0,1,0)}
@@ -812,12 +835,14 @@ export function createOcean(canvas){
 
    const w=canvas.clientWidth,h=canvas.clientHeight
    if(!w||!h)return
-   const scale=eco?Math.min(.5,480/w):Math.min(2,window.devicePixelRatio||1,3840/w)
+   const cap=force||frozen?Infinity:render.motionWidth??Infinity
+   const scale=renderScale(w,window.devicePixelRatio,eco,cap)
+   const light=eco||cap<=640
    const width=Math.ceil(w*scale),height=Math.ceil(h*scale)
    // Keep the orbit pivot in the open water beside the orders panel.
    const offset=w>720?Math.round((sidebar-chartWidth)/2):0
    if(canvas.width!==width||canvas.height!==height||offset!==previousOffset||camera.view?.fullWidth!==w||camera.view?.fullHeight!==h){
-     if(canvas.width!==width||canvas.height!==height)renderer.setSize(width,height,false)
+     if(canvas.width!==width||canvas.height!==height){cached='';renderer.setSize(width,height,false)}
      camera.setViewOffset(w,h,offset,0,w,h)
      previousOffset=offset
    }
@@ -863,7 +888,7 @@ export function createOcean(canvas){
      transit===(focus?1:0)&&Math.abs(Math.sin((angle-focusAngle)/2))<.00001
    if(frozen&&settled){
      az=a;el=e;rad=r;focusAngle=angle
-     const key=[bluewater,inWake,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
+     const key=[light,fraction,poseFraction,autoElevation,bluewater,inWake,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
      if(!force&&cached===key)return
      cached=key
    }else cached=''
@@ -898,11 +923,12 @@ export function createOcean(canvas){
    uniforms.water.value=depth
    uniforms.sink.value=sink
    uniforms.storm.value=s.storm??0
+   uniforms.fastWater.value=light
    uniforms.speed.value=s.speed
    uniforms.t.value=t
    underwater.visible=below>10 && depth-origin.y>14.3
    sky.visible=waterMesh.visible=!underwater.visible
-   waterMesh.geometry=eco?sparse:full
+   waterMesh.geometry=light?sparse:full
    if(coast)coast.visible=false
    sky.renderOrder=2
    if(region&&!underwater.visible){
@@ -1043,8 +1069,8 @@ export function createOcean(canvas){
    camera.lookAt(origin.x-6*Math.sin(focusAngle)+shake*Math.cos(t*53),
      origin.y+(focus?.kind==='site'?9:3)+shake*Math.sin(t*61),origin.z-6*Math.cos(focusAngle))
    if(inWake)camera.lookAt(origin)
-   rain(camera,t,s.storm,submerged,eco)
-   trail.draw(s,t,eco,camera.position.y>depth)
+   rain(camera,t,s.storm,submerged,light)
+   trail.draw(s,t,light,camera.position.y>depth)
    backdrop(renderer,camera,width,height,!force&&!frozen&&!render.nativeWater&&!eco)
    renderer.render(scene,camera)
  }

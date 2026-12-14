@@ -1,0 +1,53 @@
+persisted high
+persisted economy
+persisted balanced
+persisted adaptive
+opening pause {
+  width: 1280,
+  height: 510,
+  clientWidth: 1280,
+  clientHeight: 510,
+  stats: 'Paused',
+  clock: '00:00 / 22:00'
+}
+moving {
+  width: 1080,
+  height: 431,
+  clientWidth: 1280,
+  clientHeight: 510,
+  stats: '20.0 FPS · p95 150.0 ms · max 150.0 ms · 1080 px',
+  clock: '00:00 / 22:00'
+}
+manual pause {
+  width: 1280,
+  height: 510,
+  clientWidth: 1280,
+  clientHeight: 510,
+  stats: 'Paused',
+  clock: '00:00 / 22:00'
+}
+resumed {
+  width: 900,
+  height: 359,
+  clientWidth: 1280,
+  clientHeight: 510,
+  stats: '36.8 FPS · p95 33.4 ms · max 33.4 ms · 900 px',
+  clock: '00:01 / 22:00'
+}
+photo {
+  width: 1280,
+  height: 720,
+  clientWidth: 1280,
+  clientHeight: 720,
+  stats: 'Paused',
+  clock: '00:01 / 22:00'
+}
+photo exit {
+  width: 900,
+  height: 359,
+  clientWidth: 1280,
+  clientHeight: 510,
+  stats: '36.0 FPS · p95 50.0 ms · max 50.0 ms · 900 px',
+  clock: '00:02 / 22:00'
+}
+PASS /workspace/abyss-hunters/dist/Abyss.html

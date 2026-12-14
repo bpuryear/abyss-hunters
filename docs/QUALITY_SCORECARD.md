@@ -86,3 +86,7 @@ Engagement remains 1. The [crew matrix](evidence/core35/crew.txt) shows sensitiv
 One [anonymous internal review](evidence/core44/blind.md) preferred the new artwork for each ship across seven matched angles. Structural detail and material scores rose from 2 to 3 out of 4. Grounding and scale tied. There is no external preference result. The new cargo also lost some tonal contrast between stacks. The painted vertical ribs are more distinct.
 
 **Resource tradeoff.** The first detailed models increased retained buffer size from 2,825,280 to 3,886,026 bytes. Reusing box geometry and keeping primitive indices lowered the [final total](evidence/core44/cost.json) to 2,459,304 bytes, including 196,608 bytes of textures. The triangle count increased 27.1%. Median CPU time for constructing all three went from 75.65 to 50.84 ms in one paired Node test. This excludes object overhead, temporary allocations, rendering and shader compilation. The first loads may hitch. Shared software rendering was slow in motion. No M2 or frame rate certification.
+
+## 0.45 · Frame pacing
+
+Adaptive restored native detail on pause and exported a 1280 × 720 image. Both Fjord comparison photos matched the preceding build byte for byte. The [software performance runs](PERFORMANCE.md) miss 30 FPS in every measured configuration. The largest observed interval grew from 2.10 to 2.43 s at default quality. Frame pacing and independent hardware evaluation remain open.

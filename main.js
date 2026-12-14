@@ -1,3 +1,6 @@
+import {qualityFor} from './graphics.js'
+import {frameMeter} from './frame-meter.js'
+import {adaptiveScale} from './adaptive.js'
 import {convoyEvent} from './convoy.js'
 import {wakePanel,updateWake} from './wake-ui.js'
 import {record,saveBattle,loadBattle} from './single-check.js'
@@ -76,9 +79,14 @@ const checkpoint=readFront()
 let front=checkpoint.front??newFront()
 let port,pending
 try{port=decodeDock(localStorage.getItem(dockKey))}catch{port=null}
-let prefs={volume:.65,muted:false,assist:true,convoyStops:true,followHits:true,scale:100,stats:false,nativeWater:false,eco:false,...read('options')}
-let s,paused=false,rate=1,sound,render,external=false,acc=0,last=performance.now(),frames=[],updated=0
+let prefs={volume:.65,muted:false,assist:true,convoyStops:true,followHits:true,scale:100,stats:false,...read('options')}
+let s,paused=false,rate=1,sound,render,external=false,acc=0,last=performance.now()
+prefs.quality=qualityFor(prefs)
+delete prefs.eco
+delete prefs.nativeWater
+const meter=frameMeter(),adaptive=adaptiveScale()
 function options(){
+  meter.reset()
   document.documentElement.style.fontSize=16*prefs.scale/100+'px'
   act('mute').innerHTML='<i data-lucide="'+(prefs.muted?'volume-x':'volume-2')+'"></i>'
   $('stats').hidden=!prefs.stats
@@ -219,7 +227,6 @@ function view(useSea){
   act('inset').textContent=inset?'Hide chart':'Show chart'
   act('chart').classList.toggle('active',!external)
   act('external').classList.toggle('active',external)
-  if(!$("map").hidden)map.draw(s,selectedId)
 }
 let seeking=false,stopReason=''
 function cancelSeek(){
@@ -250,7 +257,7 @@ function start(state,restored=null){
   }
   $("game").classList.remove("folded","wide")
   $('game').classList.toggle('single',!!state.single)
-  focusId=null;selectedId=state.battle?.selected??null;s=state;paused=!!restored;rate=1;acc=0;frames=[];last=performance.now()
+  focusId=null;selectedId=state.battle?.selected??null;s=state;paused=!!restored;rate=1;acc=0;meter.reset();adaptive.reset();last=performance.now()
   $('mission').textContent=s.single?'Norwegian Sea':missionName(s)
   document.title='Project Abyss — '+missionName(s)
   document.querySelector('aside').scrollTo(0,0)
@@ -284,12 +291,36 @@ function rescueOrders(){
     (r.ready?'Wren on station · '+Math.floor(tugRange(s))+' m away':'Awaiting Wren')+' · '+r.seconds+' / 90 s transferred':
     'About +'+clock(extra)+' at 18 kn, plus turns and waiting. '+clock(s.deadline-s.time)+' remaining.'
 }
-function rows(el,lines){
-  el.replaceChildren(...lines.map(text=>{
-    const line=document.createElement('div')
-    line.textContent=text
-    return line
-  }))
+// These log and convoy cells contain text only. Retain their text nodes
+// so unchanged values cause no DOM writes and speed changes keep focus.
+function updateCell(cell,value){
+  const text=cell.firstChild
+  if(!text)cell.textContent=value
+  else if(text.data!==value)text.data=value
+}
+function rows(el,lines,limit=lines.length){
+  const count=Math.min(lines.length,limit)
+  while(el.childElementCount>count)el.lastElementChild.remove()
+  for(let i=0;i<count;i++){
+    const line=el.children[i]??el.appendChild(document.createElement('div'))
+    updateCell(line,lines[i])
+  }
+}
+const groupWatch=$('groupWatch')
+const memberRows=groupWatch.querySelectorAll('[data-member]')
+function updateGroupWatch(convoy,visible){
+  if(groupWatch.hidden===visible)groupWatch.hidden=!visible
+  for(const row of memberRows){
+    const active=row.dataset.member===focusId
+    row.classList.toggle('active',active)
+    if(row.getAttribute('aria-pressed')!==String(active))row.setAttribute('aria-pressed',String(active))
+    if(!visible)continue
+    const member=convoy.members.find(v=>v.id===row.dataset.member)
+    if(!member)continue
+    updateCell(row.children[0],member.name)
+    updateCell(row.children[1],member.job==='Waiting'?'Pacing':member.job)
+    updateCell(row.children[2],member.speed.toFixed(1)+' kn')
+  }
 }
 function refresh(){
   $('weather').textContent=s.single?s.battle.weather:s.battle?.weather?(s.battle.weather==='Gale'?'Gale · outer return':s.battle.weather==='Calm'?'Calm · near return':'Settled seas'):s.storm>.7?'Heavy seas':'Moderate seas'
@@ -425,18 +456,8 @@ function refresh(){
     const observing=b.convoy?.members.some(v=>v.id===focusId)
     act('convoy').hidden=!b.convoy
     act('convoy').classList.toggle('active',!!observing)
-    $('groupWatch').hidden=!observing||!external
-    for(const row of $('groupWatch').querySelectorAll('[data-member]')){
-      row.classList.toggle('active',row.dataset.member===focusId)
-      row.setAttribute('aria-pressed',String(row.dataset.member===focusId))
-    }
+    updateGroupWatch(b.convoy,!!observing&&external)
     $('faults').textContent=(observing&&external?'SABLE / ':'')+ownStatus
-    if(observing&&external){
-      for(const v of b.convoy.members){
-        const row=$('groupWatch').querySelector('[data-member="'+v.id+'"]')
-        row.innerHTML='<strong>'+v.name+'</strong><span>'+(v.job==='Waiting'?'Pacing':v.job)+'</span><small>'+v.speed.toFixed(1)+' kn</small>'
-      }
-    }
     $('relay').hidden=s.goal.level===undefined
     if(!$('relay').hidden)relayDepth()
     $('liveLeg').hidden=!b.plan||!external
@@ -455,7 +476,7 @@ function refresh(){
   const registerPanel=act('roster').parentElement
   registerPanel.hidden=!!s.battle?.assigned
   if(!registerPanel.hidden)updateContacts()
-  rows($('history'),s.log.slice(0,8))
+  rows($('history'),s.log,8)
   $('hintText').textContent=(paused?'PAUSED · Space to resume   ':'')+(s.damage||
     (paused?'':external?'Drag to orbit   ·   Scroll to zoom':'Click to steer   ·   Drag to pan   ·   Scroll to zoom'))
   if(external&&paused&&!s.damage)$('hintText').textContent=s.battle?'PAUSED · Space to resume':'PAUSED · '+instruction+'  [V] Chart'
@@ -750,9 +771,10 @@ function drawSea(wall,force=false){
   const right=$('battle').offsetWidth
   const left=$('map').offsetWidth
   const sidebar=right?right+14:0
-  render.nativeWater=prefs.nativeWater
+  render.nativeWater=prefs.quality==='high'
+  render.motionWidth=prefs.quality==='adaptive'&&!photo?adaptive.width:Infinity
   const {pose,poseFraction}=poses.read(s,acc)
-  render(pose,visual.time,prefs.eco&&!photo,focusId,sidebar,wall,force,paused,left?left+14:0,breaches,acc,cinematicMotion(photo?null:shot?.title,shotElapsed(s,shot,acc)),inWake(),poseFraction)
+  render(pose,visual.time,prefs.quality==='economy'&&!photo,focusId,sidebar,wall,force,paused,left?left+14:0,breaches,acc,cinematicMotion(photo?null:shot?.title,shotElapsed(s,shot,acc)),inWake(),poseFraction)
 }
 function capture(){
   const name=$('subject').textContent+'-'+s.time+'s.png'
@@ -919,13 +941,25 @@ const actions={
     <label>Exterior · Follow damage at 1×<input id="followHits" type="checkbox"></label>
     <label>Pause on events<input id="assist" type="checkbox"></label>
     <label>Next event · Include convoy reports<input id="convoyStops" type="checkbox"></label>
-    <label>Performance display<input id="statsOn" type="checkbox"></label>
-    <label title="Draw distant water at the same resolution as the hull during motion. Paused views and photos already do this.">Full-resolution deep water<input id="nativeWater" type="checkbox"></label>
-    <label>Economy graphics · up to 480 px<input id="eco" type="checkbox"></label>
+    <label>FPS and frame time<input id="statsOn" type="checkbox"></label>
+    <label>Exterior graphics<select id="quality" aria-describedby="qualityNote">
+      <option value="balanced">Balanced</option><option value="high">High</option>
+      <option value="adaptive">Adaptive · 30 FPS target</option><option value="economy">Economy</option>
+    </select></label>
+    <p id="qualityNote"></p>
     <label>Interface size<select id="scale">${[90,100,110,120].map(x=>'<option value="'+x+'">'+x+'%</option>').join('')}</select></label>`)
-    for(const k of ['muted','assist','convoyStops','followHits','stats','nativeWater','eco']){
+    for(const k of ['muted','assist','convoyStops','followHits','stats']){
       const el=$(k==='stats'?'statsOn':k);el.checked=prefs[k];el.onchange=()=>{prefs[k]=el.checked;options()}
     }
+    const describeQuality=()=>{$('qualityNote').textContent={
+      balanced:'Full detail on vessels. Deep water renders at half width and height in motion.',
+      high:'Full resolution throughout the scene, including deep water.',
+      adaptive:'Adjusts the moving view up to 1,920 px wide to target 30 FPS. Pause for full detail.',
+      economy:'Simplified waves and a 480 px width limit. Photos keep full detail.'
+    }[prefs.quality]}
+    $('quality').value=prefs.quality
+    $('quality').onchange=e=>{prefs.quality=e.target.value;adaptive.reset();describeQuality();options()}
+    describeQuality()
     $('scale').value=prefs.scale;$('scale').onchange=e=>{prefs.scale=+e.target.value;options()}
     $('volume').oninput=e=>{prefs.volume=e.target.value/100;options()}
   },
@@ -1183,7 +1217,7 @@ document.onkeydown=e=>{
   if(a){e.preventDefault();actions[a]()}
 }
 window.onresize=()=>{if(s)refresh()}
-document.onvisibilitychange=()=>{if(document.hidden&&s&&!s.result){cancelSeek();if(photo)wasPaused=true;paused=true;refresh()}}
+document.onvisibilitychange=()=>{meter.reset();adaptive.sample(performance.now(),false);if(document.hidden&&s&&!s.result){cancelSeek();if(photo)wasPaused=true;paused=true;refresh()}}
 function tick(){
   const phase=s.phase,danger=s.damage,d=distance(),entry=s.log[0]
   const held=suspended(s)
@@ -1284,14 +1318,13 @@ function frame(now){
       const {span}=s.battle.wake.run
       $('beatMeter').style.setProperty('--cursor',((s.time-s.battle.wake.run.start+acc)%span)*100/span+'%')
     }
-    if(external&&!panel.open)drawSea(now/1000)
+    const active=!paused&&!held&&!s.result&&!document.hidden
+    const sea=external&&!panel.open
+    adaptive.sample(now,active&&sea&&!photo&&prefs.quality==='adaptive')
+    if(sea)drawSea(now/1000)
     if(prefs.stats){
-      frames.push(dt);if(frames.length>600)frames.shift()
-      if(now-updated>500){
-        updated=now
-        const sorted=frames.slice().sort((a,b)=>a-b)
-        $('stats').textContent=(1000*frames.length/frames.reduce((a,b)=>a+b)).toFixed(1)+' FPS · p95 '+sorted[Math.floor(.95*frames.length)].toFixed(1)+' ms'
-      }
+      const text=meter.sample(now,active,sea?'Exterior '+focusId:live?'Crew':'Chart')
+      if(text!==null)$('stats').textContent=text+(active&&sea?' · '+$('sea').width+' px':'')
     }
   }
   requestAnimationFrame(frame)

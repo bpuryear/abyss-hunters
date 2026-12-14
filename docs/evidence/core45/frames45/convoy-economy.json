@@ -1,0 +1,199 @@
+{
+  "build": "Abyss.html",
+  "sha256": "8b4447fc58f322ad0ecb6e0d79cba2e801413c4a3b2e7d3b04f145e692554586",
+  "scene": "convoy",
+  "eco": true,
+  "quality": "economy",
+  "effectiveQuality": "economy",
+  "subject": "WATCHING FJORD\nUnder way · Cargo liner",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "env": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "release": "6.18.64",
+    "arch": "x64",
+    "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+    "parallelism": 4,
+    "cpuMax": "400000 100000",
+    "memoryMax": "17179869184",
+    "loadBefore": [
+      2.87,
+      3.57,
+      4.01
+    ],
+    "executablePath": "/usr/bin/chromium",
+    "args": [
+      "--enable-unsafe-swiftshader",
+      "--use-angle=swiftshader"
+    ],
+    "chromium": "156.0.8078.79",
+    "loadAfter": [
+      2.73,
+      3.52,
+      3.98
+    ]
+  },
+  "started": "2026-12-14T23:53:51.750Z",
+  "durationMs": 11332,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "frames": [
+    {
+      "t": 7269.6,
+      "now": 7687,
+      "width": 480,
+      "height": 192,
+      "clock": "00:00 / 22:00",
+      "paused": false
+    },
+    {
+      "t": 7686.3,
+      "now": 7692.800000000745,
+      "width": 480,
+      "height": 192,
+      "clock": "00:00 / 22:00",
+      "paused": false
+    },
+    {
+      "t": 7702.9,
+      "now": 7704.699999999255,
+      "width": 480,
+      "height": 192,
+      "clock": "00:00 / 22:00",
+      "paused": false
+    },
+    {
+      "t": 8236.3,
+      "now": 8261.599999997765,
+      "width": 480,
+      "height": 192,
+      "clock": "00:01 / 22:00",
+      "paused": false
+    },
+    {
+      "t": 8419.6,
+      "now": 8436.099999997765,
+      "width": 480,
+      "height": 192,
+      "clock": "00:01 / 22:00",
+      "paused": false
+    },
+    {
+      "t": 8602.9,
+      "now": 8605.199999999255,
+      "width": 480,
+      "height": 192,
+      "clock": "00:01 / 22:00",
+      "paused": false
+    },
+    {
+      "t": 9252.9,
+      "now": 9273.5,
+      "width": 480,
+      "height": 192,
+      "clock": "00:02 / 22:00",
+      "paused": false
+    },
+    {
+      "t": 9419.6,
+      "now": 9434.699999999255,
+      "width": 480,
+      "height": 192,
+      "clock": "00:02 / 22:00",
+      "paused": false
+    },
+    {
+      "t": 9602.9,
+      "now": 9612.39999999851,
+      "width": 480,
+      "height": 192,
+      "clock": "00:02 / 22:00",
+      "paused": false
+    },
+    {
+      "t": 9852.8,
+      "now": 9867.699999999255,
+      "width": 480,
+      "height": 192,
+      "clock": "00:02 / 22:00",
+      "paused": false
+    },
+    {
+      "t": 10219.5,
+      "now": 10236.099999997765,
+      "width": 480,
+      "height": 192,
+      "clock": "00:03 / 22:00",
+      "paused": false
+    },
+    {
+      "t": 10236.2,
+      "now": 10245,
+      "width": 480,
+      "height": 192,
+      "clock": "00:03 / 22:00",
+      "paused": false
+    },
+    {
+      "t": 10586.2,
+      "now": 10608.099999997765,
+      "width": 480,
+      "height": 192,
+      "clock": "00:03 / 22:00",
+      "paused": false
+    },
+    {
+      "t": 10652.9,
+      "now": 10660,
+      "width": 480,
+      "height": 192,
+      "clock": "00:03 / 22:00",
+      "paused": false
+    },
+    {
+      "t": 10836.2,
+      "now": 10845,
+      "width": 480,
+      "height": 192,
+      "clock": "00:03 / 22:00",
+      "paused": false
+    }
+  ],
+  "contextLost": false,
+  "width": 480,
+  "height": 192,
+  "origin": 1797292432211.6,
+  "subjectEnd": "Watching FjordUnder way · Cargo liner",
+  "samples": 10,
+  "warmup": 4,
+  "warmupMs": [
+    416.6999999999998,
+    16.599999999999454,
+    533.3999999999996,
+    183.3000000000011
+  ],
+  "frameMs": [
+    183.29999999999927,
+    650,
+    166.70000000000073,
+    183.29999999999927,
+    249.89999999999964,
+    366.7000000000007,
+    16.700000000000728,
+    350,
+    66.69999999999891,
+    183.3000000000011
+  ],
+  "summary": {
+    "sampleMs": 2416.6000000000004,
+    "meanMs": 241.66000000000003,
+    "medianMs": 183.30000000000018,
+    "p95Ms": 650,
+    "maxMs": 650,
+    "fps": 4.1380451874534465
+  },
+  "warnings": [],
+  "errors": []
+}
