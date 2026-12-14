@@ -1,0 +1,96 @@
+const instruments = [
+  {key:'heading', title:'Heading', unit:'°', max:359, interval:10, marks:{0:'N',90:'E',180:'S',270:'W',360:'N'}},
+  {key:'speed', title:'Speed', unit:' kn', max:28, interval:1, marks:{0:'0',6:'6',12:'12',18:'18',24:'24',28:'28'}},
+  {key:'depth', title:'Depth', unit:' m', max:220, interval:5, marks:{0:'0',50:'50',100:'100',150:'150',200:'200'}}
+]
+
+function display(d,value) {
+  if(d.key==='heading')return String(Math.round(value)%360).padStart(3,'0')+'°'
+  return value+d.unit
+}
+
+function gyro(){
+  let ticks=''
+  for(let i=0;i<360;i+=5){
+    ticks+='<path transform="rotate('+i+')" d="M0 -46v'+(i%30?i%10?3:5:8)+'"/>'
+  }
+  return `<svg class="gyro" viewBox="-51 -51 102 102" aria-hidden="true">
+    <circle r="49" fill="#101818" stroke="#68746c" stroke-width="1.5"/>
+    <g stroke="#9fafa7" stroke-width="1">${ticks}</g>
+    <g text-anchor="middle" fill="#e4e5db"><text y="-25">N</text><text x="30" y="4">E</text><text y="35">S</text><text x="-30" y="4">W</text></g>
+    <path class="gyro-order" fill="var(--hot)" d="M-6 -48h12L0 -37Z"/>
+    <g class="gyro-actual"><path fill="#9ad5b0" d="M0 -25L6 4L0 0L-6 4Z"/><path fill="#557f6a" d="M0 22L-5 6L0 3L5 6Z"/></g>
+  </svg>`
+}
+
+function panel(d) {
+  let ticks=''
+  for(let i=0;i<=d.max+1;i+=d.interval){
+    const label=d.marks[i]
+    ticks+=`<i style="left:${Math.min(i/d.max,1)*100}%" class="${label?'major':''}">${label?'<span>'+label+'</span>':''}</i>`
+  }
+  return `<section class="instrument">
+    <div class="dial-head"><label for="${d.key}">${d.title}</label>
+      <span class="actual" id="${d.key}Val"></span><span class="ordered">Set <span></span></span></div>
+    <div class="control-line">
+      <button aria-label="Decrease ${d.key}">−</button>
+      <div class="tape">
+        <div class="increments" aria-hidden="true">${ticks}<span class="index"></span></div>
+        <input type="range" id="${d.key}" min="0" max="${d.max}" step="1">
+      </div>
+      <button aria-label="Increase ${d.key}">+</button>
+    </div>
+  </section>`
+}
+
+export function mountHelm(container,command){
+  container.classList.add('helm-bank')
+  container.innerHTML=`<div class="compass">${gyro()}</div>${instruments.map(panel).join('')}
+    <section class="damage-panel">
+      <div class="dial-head"><span>Hull</span><span class="actual" id="hull"></span></div>
+      <div class="integrity"><div></div></div>
+      <button data-act="repair" title="Stop engines for 60 seconds and restore up to 25 hull points"></button>
+    </section>`
+  const find=q=>container.querySelector(q)
+  const compass=find('.gyro')
+  const steer=e=>{
+    const r=compass.getBoundingClientRect()
+    const x=e.clientX-r.x-r.width/2, y=e.clientY-r.y-r.height/2
+    if(Math.hypot(x,y)>6)command('heading',Math.round(Math.atan2(x,-y)*180/Math.PI+360)%360)
+  }
+  compass.onpointerdown=e=>{compass.setPointerCapture(e.pointerId);steer(e)}
+  compass.onpointermove=e=>{if(compass.hasPointerCapture(e.pointerId))steer(e)}
+  const panels=instruments.map(d=>{
+    const {key,max}=d, target='target'+d.title
+    const input=find('#'+key), root=input.closest('section')
+    const [down,up]=root.querySelectorAll('button')
+    const actual=find('#'+key+'Val'), requested=root.querySelector('.ordered span')
+    input.oninput=()=>command(key,+input.value)
+    down.onclick=()=>command(key,+input.value-1)
+    up.onclick=()=>command(key,+input.value+1)
+    return s=>{
+      const value=key==='heading'?Math.round(s[target])%360:s[target]
+      input.value=value
+      const blocked=key==='speed'&&!!s.repairing
+      input.disabled=blocked
+      down.disabled=blocked||(key!=='heading'&&value<=0)
+      up.disabled=blocked||(key!=='heading'&&value>=max)
+      actual.textContent=display(d,s[key])
+      requested.textContent=blocked?'Locked':display(d,value)
+      root.style.setProperty('--reading',Math.min(100,s[key]/max*100)+'%')
+      root.classList.toggle('pending',value!==Math.round(s[key])||blocked)
+    }
+  })
+  const hull=find('#hull'), repair=find('[data-act=repair]'), bar=find('.integrity div')
+  const needle=find('.gyro-actual'), bug=find('.gyro-order')
+  return s=>{
+    panels.forEach(update=>update(s))
+    needle.setAttribute('transform','rotate('+s.heading+')')
+    bug.setAttribute('transform','rotate('+s.targetHeading+')')
+    hull.textContent=Math.ceil(s.hull)+'%'
+    bar.style.width=s.hull+'%'
+    bar.style.background=s.hull<50?'#ef8969':s.hull<100?'var(--hot)':'#9ad5b0'
+    repair.disabled=!!s.repairing||!s.repairs||s.hull===100
+    repair.textContent=s.repairing?'Repairing '+s.repairing+' s':'Repair ('+s.repairs+')'
+  }
+}
