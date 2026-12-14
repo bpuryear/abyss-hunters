@@ -5,7 +5,9 @@
   "scripts": {
     "test": "node --test",
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "offline": "node tools/offline.js",
+    "bench": "node tools/bench.js"
   },
   "repository": {
     "type": "git",
@@ -27,6 +29,7 @@
     "three": "^0.180.0"
   },
   "devDependencies": {
+    "esbuild": "^0.28.2",
     "playwright-core": "^1.66.0",
     "vite": "^7.3.8"
   }
