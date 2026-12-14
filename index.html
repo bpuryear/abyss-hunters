@@ -26,7 +26,7 @@
 <div id="top">
 <button data-act="menu" aria-label="Patrol menu" title="Patrol menu (Esc)"><i data-lucide="menu"></i></button>
 <div class="nameplate"><svg><use href="#sable"/></svg>SABLE</div>
-<div class="stations"><button data-act="chart">Chart</button><button data-act="external">External</button><button data-act="brief" aria-label="Patrol orders" title="Patrol orders"><i data-lucide="file-text"></i></button></div>
+<div class="stations"><button data-act="chart">Chart</button><button data-act="external">External</button><button data-act="fold" title="Toggle orders panel (O)" aria-expanded="true" hidden>Orders</button><button data-act="brief" aria-label="Patrol orders" title="Patrol orders"><i data-lucide="file-text"></i></button></div>
 <span id="weather"></span><div class="timer"><span id="clock"></span><button data-act="pause" title="Pause or resume (Space)" aria-label="Pause or resume"></button>
 <button data-act="nextEvent" title="Advance at 32× until a watch entry or arrival, then pause (N)" hidden>Next event</button>
 <div class="rates" aria-label="Time compression"><button data-rate="1">1×</button><button data-rate="2">2×</button><button data-rate="4">4×</button><button data-rate="8">8×</button><button data-rate="16">16×</button><button data-rate="32">32×</button></div>
@@ -38,6 +38,7 @@
 <div id="watch" hidden><span></span><strong></strong></div>
 <div id="viewTools" hidden>
 <button data-act="common" aria-pressed="false" title="Keep one camera distance across vessels" hidden>Match scale</button>
+<button data-act="wide" title="Change chart size (M)" aria-pressed="false">Large chart</button>
 <button data-act="inset" hidden>Hide chart</button>
 <button data-act="photo" title="Pause for photo mode (P)">Photo mode</button>
 </div>
@@ -89,6 +90,7 @@
 <div id="tracks"></div><div id="detail" hidden></div></div></article>
 <article class="log"><button class="plate" data-act="log">Watch log <span>＋</span></button><div id="history"></div></article>
 </aside>
+<div id="dispatch"><strong></strong><span></span><b></b></div>
 <div id="helm"></div>
 </main>
 <dialog id="panel"></dialog>

@@ -51,7 +51,7 @@ export function renderUnits(s,focusId,$,act){
     change.disabled=!!s.repairing
     change.textContent='Steer to '+to.name+' · '+(Math.hypot(s.x-to.x,s.y-to.y)/1000).toFixed(1)+' km'
   }
-  const task=b.secured&&blocked(s)?'Wait for traffic or switch passage.':b.secured?'Withdraw · '+s.goal.name+' · hold '+(s.goal.hold-b.plan.seconds)+' s.':assignment.task+'. Return via '+s.goal.name+'.'
+  const task=b.secured?withdrawal(s):assignment.task+'. Return via '+s.goal.name+'.'
   $('objective').textContent=task
   $('phase').textContent='Day '+b.c.turn+' / 5'
   $('liveLeg').querySelector('p').textContent=task
@@ -82,4 +82,12 @@ export function renderUnits(s,focusId,$,act){
     selected.loss===2?selected.name+' · '+status(selected):
     selected.kind==='site'?(b.index===2?periodOrder(b.c)+' · Skeld':'Dark Coast only'):
     !b.ammo?'Torpedoes depleted':button.disabled?'Secondary objective disabled':'Fire torpedo · '+selected.name+' · '+b.ammo+' left'
+}
+
+export function withdrawal(s){
+  const {goal:g,battle:b}=s
+  if(blocked(s))return g.name+' closed · traffic clears in '+clock(b.traffic.opens-s.time)+' · alternate '+b.traffic.alternate.name
+  const gap=Math.hypot(s.x-g.x,s.y-g.y)-g.radius
+  if(gap>0)return g.name+' · '+Math.ceil(gap)+' m to circle · hold inside for '+g.hold+' s'
+  return g.name+' · stay inside · '+(g.hold-b.plan.seconds)+' s remaining'
 }

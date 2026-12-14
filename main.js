@@ -109,6 +109,12 @@ function view(useSea){
   for(const key of ['coast','local','hulls','common'])act(key).hidden=!historical
   $('sea').hidden=!external
   $('viewTools').hidden=!external
+  act('fold').hidden=!s.battle?.assigned
+  act('fold').setAttribute('aria-expanded',!$('game').classList.contains('folded'))
+  const wide=$('game').classList.contains('wide')
+  act('wide').hidden=!external||!inset
+  act('wide').textContent=wide?'Small chart':'Large chart'
+  act('wide').setAttribute('aria-pressed',wide)
   act('inset').hidden=!external
   act('inset').textContent=inset?'Hide chart':'Show chart'
   act('chart').classList.toggle('active',!external)
@@ -127,6 +133,7 @@ function start(state){
   cancelSeek()
   recentCourse.length=0
   visual.reset();previousPose=null;render?.reset()
+  $("game").classList.remove("folded","wide")
   focusId=null;selectedId=state.battle?.selected??null;s=state;paused=false;rate=1;acc=0;frames=[];last=performance.now()
   $('mission').textContent=missionName(s)
   document.title='Project Abyss — '+missionName(s)
@@ -276,7 +283,14 @@ function refresh(){
     if(b.plan)routeOrders(b,projection)
     $('traffic').hidden=!b.traffic
     $('unitList').hidden=!b.assigned
-    if(b.assigned)renderUnits(s,focusId,$,act)
+    if(b.assigned){
+      renderUnits(s,focusId,$,act)
+      const strip=$('dispatch')
+      strip.firstElementChild.textContent=b.secured?'Withdrawal':'Day '+b.c.turn+' / 5'
+      strip.children[1].textContent=$('objective').textContent
+      strip.lastElementChild.textContent='Sable · '+$('faults').textContent
+      strip.classList.toggle('urgent',list.some(m=>m.bad))
+    }
   }
   const registerPanel=act('roster').parentElement
   registerPanel.hidden=!!s.battle?.assigned
@@ -532,8 +546,10 @@ for(const event of ['pointermove','wheel'])$('sea').addEventListener(event,e=>{
   if(photo&&(event==='wheel'||e.buttons))$('orbit').value='free'
 })
 function drawSea(wall,force=false){
-  const sidebar=s.battle&&!photo?$('battle').offsetWidth+14:0
-  render(exteriorPose(previousPose,s,acc),visual.time,prefs.eco&&!photo,focusId,sidebar,wall,force,paused)
+  const right=$('battle').offsetWidth
+  const left=$('game').classList.contains('wide')?$('map').offsetWidth:0
+  const sidebar=right?right+14:0
+  render(exteriorPose(previousPose,s,acc),visual.time,prefs.eco&&!photo,focusId,sidebar,wall,force,paused,left?left+14:0)
 }
 function capture(){
   const name=$('subject').textContent+'-'+s.time+'s.png'
@@ -592,6 +608,16 @@ const actions={
   coast:()=>{map.adjust('coast',s);refresh()},
   local:()=>{map.adjust('reset',s);refresh()},
   hulls:()=>{map.adjust('hulls',s);refresh()},
+  fold:()=>{
+    if(!s.battle?.assigned)return
+    $('game').classList.toggle('folded')
+    view(external);refresh()
+  },
+  wide:()=>{
+    if(!external)return
+    if(inset)$('game').classList.toggle('wide')
+    inset=true;view(true);refresh()
+  },
   inset:()=>{inset=!inset;view(true);refresh()},
   start:()=>start(create()),resume:()=>{
     const {state,recovered}=loadPatrol()
@@ -716,7 +742,7 @@ document.onkeydown=e=>{
     return
   }
   if(external&&e.code==='KeyP'){e.preventDefault();setPhoto(true);return}
-  const a={Space:'pause',KeyN:'nextEvent',KeyT:'rate',KeyV:external?'chart':'external',Escape:'menu'}[e.code]
+  const a={Space:'pause',KeyO:'fold',KeyM:'wide',KeyN:'nextEvent',KeyT:'rate',KeyV:external?'chart':'external',Escape:'menu'}[e.code]
   if(a){e.preventDefault();actions[a]()}
 }
 window.onresize=()=>{if(s)refresh()}

@@ -678,14 +678,14 @@ export function createOcean(canvas){
  let transit=0,focusAngle=0,sunkAt=null,previousTime=-1,effects
  let previousOffset=-1
  let cached='',cut=false
- function render(s,t,eco=false,focusId=null,sidebar=0,wall=t,force=false,frozen=false){
+ function render(s,t,eco=false,focusId=null,sidebar=0,wall=t,force=false,frozen=false,chartWidth=0){
 
    const w=canvas.clientWidth,h=canvas.clientHeight
    if(!w||!h)return
    const scale=eco?Math.min(.5,480/w):Math.min(2,window.devicePixelRatio||1,3840/w)
    const width=Math.ceil(w*scale),height=Math.ceil(h*scale)
    // Keep the orbit pivot in the open water beside the orders panel.
-   const offset=w>720?Math.round(sidebar/2):0
+   const offset=w>720?Math.round((sidebar-chartWidth)/2):0
    if(canvas.width!==width||canvas.height!==height||offset!==previousOffset){
      if(canvas.width!==width||canvas.height!==height)renderer.setSize(width,height,false)
      camera.setViewOffset(w,h,offset,0,w,h)
@@ -727,14 +727,14 @@ export function createOcean(canvas){
      transit===(focus?1:0)&&Math.abs(Math.sin((angle-focusAngle)/2))<.00001
    if(frozen&&settled){
      az=a;el=e;rad=r;focusAngle=angle
-     const key=[t,width,height,offset,focusId,a,e,r,s.time,b?.departure].join('|')
+     const key=[t,width,height,offset,chartWidth,focusId,a,e,r,s.time,b?.departure].join('|')
      if(!force&&cached===key)return
      cached=key
    }else cached=''
    const unit=vesselFor(b?.c,focus?.id??'Sable')
    const orbit=orbitDistance(unit?.length??105,focus?.kind==='site',sharedOrbit,rad)
    const elevation=autoElevation&&depth-origin.y>8?-.055:el
-   camera.position.setFromSphericalCoords(orbit*Math.max(1,1.62*h/Math.max(1,w-2*offset)),Math.PI/2-elevation,az+focusAngle+.025*Math.sin(t*.24))
+   camera.position.setFromSphericalCoords(orbit*Math.max(1,1.62*h/Math.max(1,w-sidebar-chartWidth)),Math.PI/2-elevation,az+focusAngle+.025*Math.sin(t*.24))
    camera.position.add(origin)
    camera.position.y+=(focus?.kind==='site'?8:3)+.46*Math.cos(t*.36)
    underwater.position.copy(origin)

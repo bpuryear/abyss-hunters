@@ -326,6 +326,8 @@ export function chart(canvas, steer, select){
       c.textAlign='center';label('!',a,b+4,'#ffdcb5')
     }
     hits=[]
+    const compact=historical&&!physical&&w<740
+    const labels=[]
     for(const v of s.contacts){
       let a=X(v.x)
       const b=Y(v.y),color=v.role==='Traffic'?mint:v.kind==='site'?'#f5c384':v.kind==='sub'?'#ffae96':'#bddeed'
@@ -344,6 +346,27 @@ export function chart(canvas, steer, select){
       if(mini){
         circle(a,b,3,color,selected?cream:color)
         hits.push({id:v.id,x:a,y:b})
+        continue
+      }
+      if(compact){
+        if(a<0||a>w||b<0||b>h)continue
+        const tag=v.name.toUpperCase()+(v.id===s.battle.assigned?' ◆':'')
+        const left=a<x
+        const edge=left?Math.max(88,a-66):Math.min(w-88,a+66)
+        const l=left?edge-78:edge
+        let ly=b
+        for(const shift of [0,22,-22,44,-44,66,-66]){
+          const row=b+shift
+          if(row<24||row>h-25||labels.some(t=>Math.abs(t.ly-row)<19&&Math.abs(t.l-l)<84))continue
+          if([...s.contacts,s,g].some(p=>X(p.x)>l-12&&X(p.x)<l+90&&Math.abs(Y(p.y)-row)<20))continue
+          ly=row;break
+        }
+        const hit={id:v.id,x:a,y:b,l,r:l+78,ly}
+        labels.push(hit);hits.push(hit)
+        c.textAlign=left?'right':'left'
+        line(a,b,edge+(left?5:-5),ly,color+'88')
+        circle(a,b,5,selected?cream:color,selected?color:'#142525')
+        label(tag,edge,ly+4,selected?cream:color,small)
         continue
       }
       if(!physical&&v.role==='Traffic'&&s.contacts.some(other=>other!==v&&Math.hypot(a-X(other.x),b-Y(other.y))<29)){

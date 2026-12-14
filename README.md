@@ -119,3 +119,9 @@ In **Historical theatres**, select **Open orders** and **Sail 8+ km** beside an 
 **Return to title** saves passage progress in that theatre. Reopen **Historical theatres → Resume passage**. In a local encounter, use the normal patrol save. **Quick start** still skips the approach.
 
 Run `node tools/voyage.js` and `node tools/visual-standard.js` after `npm run offline`. Reproduce the campaign comparison with `node tools/voyage-balance.js` and `START=901 node tools/voyage-balance.js`. See [visual standard](docs/VISUAL_STANDARD.md) and [playtest notes](docs/PLAYTESTS.md).
+
+### Desktop watch controls in 0.19
+
+In a historical patrol, press **O** or click **Orders** to fold the right panel. The strip above the helm shows the current task and Sable’s condition. After the objective it shows the remaining distance to the return circle, a traffic delay or the time to stay inside. Press **O** again to reach the full controls.
+
+Press **V** for External. Use **M** to switch between small and large charts, or to restore a hidden chart. **Hide chart** clears the sea view. These controls work during play and while paused. Run `node tools/stations.js` after the offline build to repeat the desktop check.
