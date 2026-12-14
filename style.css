@@ -16,7 +16,8 @@ button:disabled{opacity:.52;cursor:default}
 button:active,button.active{box-shadow:inset 0 2px 4px #0008,0 1px #ffffff21;background:#121b18;color:#a4e0b8}
 button svg{width:1.25em;height:1.25em;vertical-align:middle;stroke-width:1.65}
 main{height:100dvh;position:relative;overflow:auto}
-#home{--atlantic:url(/atlantic.png);background:linear-gradient(90deg,#060d18a6,transparent 62%),linear-gradient(0deg,#020711ad,transparent 24%),var(--atlantic) center/cover;min-height:550px;--edge:8vw;color:#f5f3e9}
+#home{background:#0a121b url(/atlantic.png) center/cover no-repeat;min-height:550px;--edge:8vw;color:#f5f3e9}
+#home::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#060d18a6,transparent 62%),linear-gradient(0deg,#020711ad,transparent 24%);pointer-events:none}
 .title{position:absolute;left:var(--edge);top:47%;transform:translateY(-50%);text-shadow:0 3px 16px #03080ccc}
 .project{font:600 clamp(13px,1.25vw,23px) var(--display);letter-spacing:.61em;margin-left:.16em;color:#dbd1b6}
 h1{font:400 clamp(66px,7.6vw,170px)/1.28 var(--book);letter-spacing:.088em;margin-left:-.04em}
@@ -136,7 +137,8 @@ article{min-width:100%;scroll-snap-align:start;overflow:auto}
 .exterior #hint{width:50%}
 }
 @media(max-aspect-ratio:1/1){
-#home{background:linear-gradient(0deg,#07101ac9,transparent 85%),var(--atlantic) 70% top/auto 56% no-repeat,#0a121b}
+#home{background-position:70% top;background-size:auto 56%}
+#home::before{background:linear-gradient(0deg,#07101ac9,transparent 85%)}
 .title{top:auto;left:12vw;bottom:12%;transform:none}
 h1{font-size:clamp(43px,15vw,115px)}
 nav{margin-top:4vh}footer{font-size:11px}
