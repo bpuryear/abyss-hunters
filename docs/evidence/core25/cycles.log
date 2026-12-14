@@ -1,0 +1,35 @@
+Offline SHA256 daaad142732a03b80e321d2573a2ec7f7bcc4fba3986ec8e7ce7e0c98a47782e
+{
+  room: 1,
+  before: '02:39',
+  after: '02:45',
+  elapsedMs: 6893,
+  advanced: 6,
+  heldDelta: 0,
+  longestFrameMs: 633,
+  staleMs: 245
+}
+{
+  room: 2,
+  before: '02:45',
+  after: '02:51',
+  elapsedMs: 6042,
+  advanced: 6,
+  heldDelta: 0,
+  longestFrameMs: 467,
+  staleMs: 248
+}
+{
+  room: 0,
+  before: '02:51',
+  after: '03:03',
+  elapsedMs: 11628,
+  advanced: 12,
+  heldDelta: 0,
+  longestFrameMs: 717,
+  staleMs: 620
+}
+{ driftMs: -563, path: '/tmp/cutaway-cycle.png' }
+Chart advanced on live close 03:12 03:13
+{ errors: [] }
+Process elapsed 71 s, exit 0

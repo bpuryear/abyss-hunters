@@ -504,3 +504,47 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
 #damageSheet:has([data-room="0"][aria-pressed=true]) [data-bay="0"],
 #damageSheet:has([data-room="1"][aria-pressed=true]) [data-bay="1"],
 #damageSheet:has([data-room="2"][aria-pressed=true]) [data-bay="2"]{background:#343934;color:#ffda99;box-shadow:-4px 0 #d6a462}
+
+#combatDesk{display:none}
+.combat.exterior #combatDesk{display:block;font:500 13px/1.45 var(--mono)}
+#game.combat.exterior #stage #battle{display:flex;flex-direction:column;top:10px;right:10px;padding:12px;width:310px;max-height:calc(100% - 20px);background:#111c20ef;color:#dce4de;border:1px solid #728080;box-shadow:0 5px 16px #0006}
+.combat.exterior #battle :is(.stamp,#cutaway,#faults,#detailOrder,#repairEffect){display:none}
+#combatDesk .crewHeader,#combatDesk .watchFrame{display:flex;align-items:center;justify-content:space-between}
+#combatDesk .crewHeader{font:600 13px var(--display);color:#b5d4c8;letter-spacing:.035em}
+.crewHeader span{font:500 13px var(--mono)}
+#combatDesk .watchFrame{color:#ffcf88;border-top:1px solid #485857;padding:8px 0;margin-top:6px}
+#combatDesk [data-act=director]{width:100%;margin-bottom:15px}
+#combatDesk .standOrders{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:7px 0}
+#combatDesk button,#game.combat #cameras button{font-size:13px;padding:6px 3px}
+#combatDesk button[aria-pressed=true]{border-color:#91b5aa;background:#243b3a;color:#b6ead8}
+#watchPlan{font:12px/1.3 var(--mono);color:#c9d9da;border-bottom:1px solid #485857;padding-bottom:10px;margin-bottom:10px}
+#game.combat #unitList button{color:#d2e0dc;border-color:#364a4a;background:transparent}
+#game.combat #unitList button[aria-pressed=true]{background:#3a504d;color:#ffda95}
+#game.combat #unitList :is(span,small){color:inherit}
+#game.combat #battle #report{color:#efcc98;font:500 12px/1.4 var(--mono)}
+#game.single.exterior.combat #stage #hint{left:10px;right:auto;bottom:58px;max-width:calc(100% - 360px);text-align:left}
+#game.combat #map,#game.combat [data-act=wide],#game.combat [data-act=inset],#game.combat [data-act=cuts]{display:none}
+#game.combat #watchLine{grid-template-columns:1fr 1fr 1fr auto}
+#game.combat #top [data-act=combat]{color:#ffda95;border-color:#c69f66}
+@media(max-height:800px){
+ #game.combat.exterior #stage #battle{padding:9px 11px}
+ #combatDesk [data-act=director]{margin-bottom:9px}
+ #combatDesk .watchFrame{padding:4px 0}
+ #combatDesk button,#game.combat #cameras button{padding:4px}
+}
+#game.combat #liveLeg p{margin:6px 0;font-size:13px}
+#game.combat #liveLeg button{padding:6px;font-size:13px}
+#game.combat #battle [data-act=fire]{padding:6px}
+#game.combat #battle #report{margin:2px 0}
+#game.combat #battle:has(#traffic:not([hidden])) #unitList button{padding:3px 2px}
+@media(max-height:760px){
+ #game.combat #battle:has(#traffic:not([hidden])) #unitList button{padding:2px}
+ #game.combat #battle #report{line-height:1.2}
+}
+@media(max-height:760px){
+ #game.combat.exterior #stage #battle{top:5px;max-height:calc(100% - 10px);padding-block:6px}
+ #combatDesk [data-act=director]{margin-bottom:6px}
+ #combatDesk .standOrders{margin:4px 0}
+ #game.combat #watchPlan{margin-bottom:5px;padding-bottom:6px}
+ #game.combat #liveLeg p{margin:4px 0}
+}

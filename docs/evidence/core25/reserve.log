@@ -1,0 +1,33 @@
+Single battle. Main route guidance at 65 s. First assignment preselected. Opposite assignment queued 60 s after first breach for the next breach.
+Both orders verified per run: 30 s pumping, 30 s patching, one kit spent. No further intervention.
+Circle entries count any live tick inside the initial circle from first breach onward, regardless of mission status. No victory inferred.
+Mean water (capacity 600) and difference in metres gained toward the original center measured 145 s after first breach. Positive favors pump-first progress.
+Only foundering establishes survival time. Other end times are censored.
+
+Seeds 2501 through 2628
+┌─────────┬─────────┬─────┬───────────┬──────────┬──────┬─────────┬────────────┬───────────┬──────────────────────┐
+│ (index) │ opening │ n   │ patchOnly │ pumpOnly │ both │ neither │ patchWater │ pumpWater │ pumpMinusPatchMetres │
+├─────────┼─────────┼─────┼───────────┼──────────┼──────┼─────────┼────────────┼───────────┼──────────────────────┤
+│ 0       │ 'all'   │ 128 │ 21        │ 9        │ 84   │ 14      │ 31         │ 175       │ -97.03               │
+│ 1       │ 'drive' │ 45  │ 21        │ 0        │ 15   │ 9       │ 31         │ 175       │ -315.78              │
+│ 2       │ 'helm'  │ 38  │ 0         │ 4        │ 32   │ 2       │ 31         │ 175       │ 25.06                │
+│ 3       │ 'trim'  │ 45  │ 0         │ 5        │ 37   │ 3       │ 31         │ 175       │ 18.61                │
+└─────────┴─────────┴─────┴───────────┴──────────┴──────┴─────────┴────────────┴───────────┴──────────────────────┘
+patch first · first inside on terminal tick only (excluded seeds) []
+patch first · entered 105 · foundered 128 · end times from launch and reasons {"327s · Sable foundered.":128}
+pump first · first inside on terminal tick only (excluded seeds) []
+pump first · entered 93 · foundered 128 · end times from launch and reasons {"327s · Sable foundered.":128}
+
+Seeds 5001 through 5128
+┌─────────┬─────────┬─────┬───────────┬──────────┬──────┬─────────┬────────────┬───────────┬──────────────────────┐
+│ (index) │ opening │ n   │ patchOnly │ pumpOnly │ both │ neither │ patchWater │ pumpWater │ pumpMinusPatchMetres │
+├─────────┼─────────┼─────┼───────────┼──────────┼──────┼─────────┼────────────┼───────────┼──────────────────────┤
+│ 0       │ 'all'   │ 128 │ 21        │ 7        │ 89   │ 11      │ 31         │ 175       │ -86.78               │
+│ 1       │ 'drive' │ 41  │ 21        │ 0        │ 13   │ 7       │ 31         │ 175       │ -319.44              │
+│ 2       │ 'helm'  │ 45  │ 0         │ 4        │ 40   │ 1       │ 31         │ 175       │ 23.26                │
+│ 3       │ 'trim'  │ 42  │ 0         │ 3        │ 36   │ 3       │ 31         │ 175       │ 22.43                │
+└─────────┴─────────┴─────┴───────────┴──────────┴──────┴─────────┴────────────┴───────────┴──────────────────────┘
+patch first · first inside on terminal tick only (excluded seeds) [5072]
+patch first · entered 110 · foundered 128 · end times from launch and reasons {"327s · Sable foundered.":128}
+pump first · first inside on terminal tick only (excluded seeds) [5072]
+pump first · entered 96 · foundered 128 · end times from launch and reasons {"327s · Sable foundered.":128}

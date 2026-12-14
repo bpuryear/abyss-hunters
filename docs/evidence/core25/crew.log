@@ -1,0 +1,18 @@
+Single battle, guided approach. Seeds 1987 through 2114 inclusive. No follow-up orders. Water units out of 600 at 30 and 60 seconds after first breach. Progress is metres closer to the original goal center after 60 seconds.
+Times are simulated seconds from launch to terminal state. Any deadline is censored, not evidence of survival beyond it. No mission success metric.
+┌─────────┬─────────┬─────────┬─────┬─────────────┬─────────────┬────────────────┬───────────┬────────────┬───────────┬─────────────┬───────────────┐
+│ (index) │ damage  │ job     │ n   │ meanWater30 │ meanWater60 │ meanProgress60 │ kitsTotal │ meanEndSec │ foundered │ laterVsHold │ earlierVsHold │
+├─────────┼─────────┼─────────┼─────┼─────────────┼─────────────┼────────────────┼───────────┼────────────┼───────────┼─────────────┼───────────────┤
+│ 0       │ 'all'   │ 'hold'  │ 128 │ 30          │ 60          │ 375.01         │ 0         │ 243        │ 128       │ 0           │ 0             │
+│ 1       │ 'all'   │ 'pump'  │ 128 │ 0           │ 0           │ 194.46         │ 0         │ 327        │ 128       │ 128         │ 0             │
+│ 2       │ 'all'   │ 'patch' │ 128 │ 30          │ 0           │ 307.84         │ 128       │ 327        │ 128       │ 128         │ 0             │
+│ 3       │ 'helm'  │ 'hold'  │ 38  │ 30          │ 60          │ 463.87         │ 0         │ 243        │ 38        │ 0           │ 0             │
+│ 4       │ 'helm'  │ 'pump'  │ 38  │ 0           │ 0           │ 194.46         │ 0         │ 327        │ 38        │ 38          │ 0             │
+│ 5       │ 'helm'  │ 'patch' │ 38  │ 30          │ 0           │ 307.79         │ 38        │ 327        │ 38        │ 38          │ 0             │
+│ 6       │ 'trim'  │ 'hold'  │ 45  │ 30          │ 60          │ 461.23         │ 0         │ 243        │ 45        │ 0           │ 0             │
+│ 7       │ 'trim'  │ 'pump'  │ 45  │ 0           │ 0           │ 194.46         │ 0         │ 327        │ 45        │ 45          │ 0             │
+│ 8       │ 'trim'  │ 'patch' │ 45  │ 30          │ 0           │ 307.42         │ 45        │ 327        │ 45        │ 45          │ 0             │
+│ 9       │ 'drive' │ 'hold'  │ 45  │ 30          │ 60          │ 213.75         │ 0         │ 243        │ 45        │ 0           │ 0             │
+│ 10      │ 'drive' │ 'pump'  │ 45  │ 0           │ 0           │ 194.46         │ 0         │ 327        │ 45        │ 45          │ 0             │
+│ 11      │ 'drive' │ 'patch' │ 45  │ 30          │ 0           │ 308.3          │ 45        │ 327        │ 45        │ 45          │ 0             │
+└─────────┴─────────┴─────────┴─────┴─────────────┴─────────────┴────────────────┴───────────┴────────────┴───────────┴─────────────┴───────────────┘

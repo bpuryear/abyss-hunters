@@ -1,3 +1,5 @@
+import {assignWatch,respond,renderWatch,shotAt,shotElapsed} from './combat-watch.js'
+import {cinematicMotion} from './cinematic-motion.js'
 import {damageSheet,refreshSheet} from './damage-sheet.js'
 import {breachHistory} from './breach.js'
 import {updateCrew} from './patch-ui.js'
@@ -90,12 +92,47 @@ let selectedId=null, inset=true,focusId=null,register=''
 const updateHelm=mountHelm($('helm'),(key,value)=>{order(s,key,value);refresh()})
 const bearing=point=>Math.atan2(point.x-s.x,point.y-s.y)*180/Math.PI
 const degrees=value=>String((Math.round(value)+360)%360).padStart(3,'0')+'°'
+let station=false,director=false,shot,previousFold=false
+function leaveStation(){
+  if(!station)return
+  if(shot)render.adoptMotion()
+  station=director=false
+  shot=null
+  $('game').classList.remove('combat')
+  $('game').classList.toggle('folded',previousFold)
+}
+function direct(){
+  const next=station&&director?shotAt(s):null
+  if(next&&(next.stamp!==shot?.stamp||next.title!==shot?.title)){
+    if(!seeking&&rate>1){rate=1;acc=0}
+    focusId=next.id
+    render.preset(next.angle)
+    render.cut()
+  }
+  if(shot&&!next)render.adoptMotion()
+  shot=next
+}
+function manualCamera(){
+  if(!station||!director)return
+  if(shot)render.adoptMotion()
+  director=false;shot=null
+  refresh()
+}
+function processCrew(){
+  if(!s.single)return
+  const cue=respond(s)
+  if(cue)sound?.cue(cue)
+}
+function stand(job){
+  if(assignWatch(s,job))sound.cue(job==='hold'?'crewCancel':'crewAck')
+  refresh()
+}
 function selectTrack(id){
   if(s.battle?.assigned){
     if(!s.contacts.some(v=>v.id===id))return
     s.battle.selected=id
     selectedId=id
-    if(external){focusId=id;render.cut()}
+    if(external&&!(station&&director&&shot)){focusId=id;render.cut()}
   }else selectedId=id===selectedId?null:id
   refresh()
 }
@@ -105,6 +142,7 @@ function steer(point){
 }
 const map=chart($('map'),steer,selectTrack)
 function view(useSea){
+  if(!useSea)leaveStation()
   external=useSea
   const host=external&&s.battle?$('stage'):$('damageMount')
   if($('battle').parentNode!==host)host.append($('battle'))
@@ -135,6 +173,7 @@ function cancelSeek(){
 }
 const recentCourse=[]
 function start(state){
+  leaveStation()
   act('common').setAttribute('aria-pressed','false')
   cancelSeek()
   recentCourse.length=0
@@ -184,6 +223,14 @@ function rows(el,lines){
 }
 function refresh(){
   $('weather').textContent=s.battle?.weather?(s.battle.weather==='Gale'?'Gale · outer return':s.battle.weather==='Calm'?'Calm · near return':'Settled seas'):s.storm>.7?'Heavy seas':'Moderate seas'
+  act('combat').hidden=!s.single
+  act('combat').setAttribute('aria-pressed',station)
+  const job=s.battle?.watchJob
+  act('combat').textContent=job&&job!=='hold'?'Combat · '+job:'Combat [C]'
+  if(station&&!photo){
+    direct()
+    renderWatch(s,$,act,director,focusId)
+  }
   act('damage').hidden=!s.single
   act('damage').classList.toggle('leaking',!!s.single&&condition(s.battle.own).flooding)
   $('clock').textContent=clock(s.time)+' / '+clock(s.deadline)
@@ -551,6 +598,8 @@ function campaign(){
 }
 function setPhoto(on){
   if(on===photo||!external)return
+  if(on&&shot)render.adoptMotion()
+  if(!on&&station&&director)shot=null
   photo=on
   if(on){wasPaused=paused;paused=true}
   else paused=wasPaused
@@ -568,13 +617,14 @@ function setPhoto(on){
 $('priority').onchange=e=>{order(s,'priority',Number(e.target.value));refresh()}
 $('orbit').onchange=e=>render.preset(e.target.value)
 for(const event of ['pointermove','wheel'])$('sea').addEventListener(event,e=>{
+  if(!photo&&(event==='wheel'||e.buttons))manualCamera()
   if(photo&&(event==='wheel'||e.buttons))$('orbit').value='free'
 })
 function drawSea(wall,force=false){
   const right=$('battle').offsetWidth
   const left=$('map').offsetWidth
   const sidebar=right?right+14:0
-  render(exteriorPose(previousPose,s,acc),visual.time,prefs.eco&&!photo,focusId,sidebar,wall,force,paused,left?left+14:0,breaches,acc)
+  render(exteriorPose(previousPose,s,acc),visual.time,prefs.eco&&!photo,focusId,sidebar,wall,force,paused,left?left+14:0,breaches,acc,cinematicMotion(photo?null:shot?.title,shotElapsed(s,shot,acc)))
 }
 function capture(){
   const name=$('subject').textContent+'-'+s.time+'s.png'
@@ -592,7 +642,8 @@ const singleOrders=`<p>Norwegian Sea · 1987. Complete the Petrel objective and 
 <p>Tern can move to hold one return circle. An amber ring marks its approach. A red cross resets your hold. Passage times use the battle clock. The diamond marks your selected route.</p>
 <p>W watches the current event. Auto camera slows to 1× two seconds before impact in External. Choose Manual camera to keep your own framing.</p>
 <p>Drag to orbit, scroll to zoom. Select a ship to follow it. V switches to the chart. Space pauses. O folds orders.</p>
-<p>Press D to compare water levels and assign a repair to a specific compartment. Once per battle, press J within 18 seconds of a breach to patch one level of damage for one kit. The crew needs 30 seconds at reduced speed with pumps off. Pass to save the option for a later breach. Entry times use the encounter clock and exclude future events.</p>
+<p>Press C for Combat watch. Choose Manual, Pumps or Patch for the next breach. The order applies once and remains queued outside the station. Drag the camera to take over, or turn Cinematic back on.</p>
+<p>Press D to compare water levels and assign a repair to a specific compartment. Once per battle, press J within 18 seconds of a breach to patch one level of damage for one kit. The crew needs 30 seconds at reduced speed with pumps off. Choose Save for later to keep the option for a later breach. Entry times use the encounter clock and exclude future events.</p>
 <p>Press B to run the pumps after a breach. They limit speed to 4 kn and leave the leak open. Repair stops the pumps and engines for one minute and uses one kit. Set speed again afterwards.</p>
 <p>This single encounter can be restarted at any time. It does not change your patrol save or campaign.</p>`
 const actions={
@@ -641,13 +692,35 @@ const actions={
   common:()=>{
     const on=act('common').getAttribute('aria-pressed')!=='true'
     act('common').setAttribute('aria-pressed',String(on))
+    manualCamera()
     render.common(on)
     refresh()
   },
   coast:()=>{map.adjust('coast',s);refresh()},
   local:()=>{map.adjust('reset',s);refresh()},
   hulls:()=>{map.adjust('hulls',s);refresh()},
+  combat:async()=>{
+    if(!s?.single)return
+    if(station){leaveStation();view(true);refresh();return}
+    if(!external)await actions.external()
+    if(!external||!s?.single)return
+    if(act('common').getAttribute('aria-pressed')==='true')actions.common()
+    station=director=true
+    previousFold=$('game').classList.contains('folded')
+    $('game').classList.remove('folded')
+    $('game').classList.add('combat')
+    view(true);refresh()
+  },
+  standhold:()=>stand('hold'),
+  standpump:()=>stand('pump'),
+  standpatch:()=>stand('patch'),
+  director:()=>{
+    if(director)return manualCamera()
+    if(act('common').getAttribute('aria-pressed')==='true')actions.common()
+    director=true;refresh()
+  },
   fold:()=>{
+    if(station)leaveStation()
     if(!s.battle?.assigned)return
     $('game').classList.toggle('folded')
     view(external);refresh()
@@ -690,7 +763,7 @@ const actions={
     $('volume').oninput=e=>{prefs.volume=e.target.value/100;options()}
   },
   menu:()=>show(s.single?'Single battle paused':'Patrol paused',(s.single?'<p>Encounter '+s.battle.c.seed+' · Unsaved. Your patrol checkpoint stays intact.</p>'+button('newBattle','New conditions'):button('save','Save patrol'))+button('settings','Settings')+button('restart','Restart patrol')+button('quit','Return to title'),'Resume'),
-  close:()=>panel.close(),
+  close:()=>{if(settleSheet())panel.close()},
   save:()=>{const ok=savePatrol(s);sound.cue('save');show(ok?'Patrol saved':'Storage unavailable',ok?'Continue from the title screen on this browser.':'The patrol is still running.','Back to patrol')},
   newBattle:()=>show('Change conditions?',button('shuffleBattle','Leave this battle and start another'),'Cancel'),
   restart:()=>show('Restart patrol?',button('replay','Discard current run and restart'),'Cancel'),
@@ -705,14 +778,16 @@ const actions={
   },
   pause:()=>{cancelSeek();paused=!paused;refresh()},
   rate:()=>{cancelSeek();rate=rate===32?1:rate*2;refresh()},
-  ownCam:()=>{focusId=null;refresh()},
-  foeCam:()=>{focusId=s.battle.selected||'C04';refresh()},
+  ownCam:()=>{manualCamera();focusId=null;refresh()},
+  foeCam:()=>{manualCamera();focusId=s.battle.selected||'C04';refresh()},
   fire:()=>{if(order(s,'fire'))sound.cue('departure');refresh()},
   sheetClock:()=>{
     const sheet=$('damageSheet')
     if(!sheet?.animateWater)return
     cancelSeek()
-    paused=sheet.dataset.live==='true'
+    const stopping=sheet.dataset.live==='true'
+    if(stopping&&!settleSheet())return
+    paused=stopping
     rate=1
     last=performance.now()
     refreshSheet(sheet,s,!paused)
@@ -727,7 +802,7 @@ const actions={
       if(sheet.isConnected)sheet.querySelector('.inspectHint').textContent='3D unavailable · Plan view'
     })
   },
-  patch:()=>{if(order(s,'patch'))stopReason='';refresh()},
+  patch:()=>{if(order(s,'patch')){stopReason='';processCrew()}refresh()},
   declinePatch:()=>{if(order(s,'declinePatch'))stopReason='';refresh()},
   pump:()=>{order(s,'pump');refresh()},
   repair:()=>{
@@ -736,7 +811,7 @@ const actions={
     }
     actions.acceptRepair()
   },
-  acceptRepair:()=>{panel.close();order(s,'repair');refresh()},
+  acceptRepair:()=>{panel.close();order(s,'repair');if(s.repairing)processCrew();refresh()},
   level:()=>{if(s.goal.level!==undefined&&!s.battle.own.trim)order(s,'depth',s.goal.level);refresh()},
   changeLane:()=>actions.switchLane(),
   cuts:()=>{prefs.followHits=!prefs.followHits;options();refresh()},
@@ -744,6 +819,7 @@ const actions={
     if(!s?.single)return
     const id=eventReadout(s).id
     if(!id)return
+    manualCamera()
     focusId=id
     if(!external)await actions.external()
     render?.cut();refresh()
@@ -767,6 +843,7 @@ const actions={
   },
   chart:()=>{view(false);refresh()},
   external:async()=>{
+    leaveStation()
     try{
       render??=(await import('./ocean.js')).createOcean($('sea'))
       for(const pose of recentCourse)render.sample(pose)
@@ -775,10 +852,29 @@ const actions={
     }catch(err){console.error(err);show('External view unavailable','A WebGL2 graphics context is required. The chart remains available.')}
   }
 }
+// Settle an open, running sheet up to the user action. Never apply a new
+// assignment to elapsed time, or to a breach that arrived during a slow frame.
+function settleSheet(action){
+  const sheet=panel.open&&$('damageSheet')
+  if(!sheet||sheet.dataset.live!=='true'||paused)return true
+  const now=performance.now(),incident=s.battle.lastOwn
+  const advanced=advanceClock(Math.max(0,now-last),true)
+  last=now
+  if(s.result)return false
+  if(advanced){
+    refresh()
+    refreshSheet(sheet,s,!paused)
+    if(action!==undefined&&(incident!==s.battle.lastOwn||
+      ![...sheet.querySelectorAll('[data-detail]:enabled')].some(el=>el.dataset.detail===action)))return false
+  }
+  if(action===undefined)sheet.animateWater(s.time+acc)
+  return true
+}
 document.onclick=e=>{
   const target=e.target.closest('button')
   if(target?.dataset.detail!==undefined&&s?.single&&panel.open){
     const key=target.dataset.detail
+    if(!settleSheet(key))return
     if(key==='patch'||key==='pump'){
       panel.close()
       actions[key]()
@@ -822,7 +918,7 @@ document.onclick=e=>{
   sound??=createSound();sound.cue('click')
   if(Object.hasOwn(actions,a))actions[a]();else{map.adjust(a);refresh()}
 }
-panel.oncancel=e=>{if(s?.result)e.preventDefault()}
+panel.oncancel=e=>{if(s?.result||!settleSheet())e.preventDefault()}
 document.onkeydown=e=>{
   if(!s&&!panel.open&&['ArrowDown','ArrowUp','Enter'].includes(e.code)){
     const items=[...document.querySelectorAll('nav button:not([hidden])')]
@@ -842,7 +938,7 @@ document.onkeydown=e=>{
     return
   }
   if(external&&e.code==='KeyP'){e.preventDefault();setPhoto(true);return}
-  const a={Space:'pause',KeyW:'watchEvent',KeyD:'damage',KeyJ:'patch',KeyB:'pump',KeyO:'fold',KeyM:'wide',KeyN:'nextEvent',KeyT:'rate',KeyV:external?'chart':'external',Escape:'menu'}[e.code]
+  const a={Space:'pause',KeyW:'watchEvent',KeyC:'combat',KeyD:'damage',KeyJ:'patch',KeyB:'pump',KeyO:'fold',KeyM:'wide',KeyN:'nextEvent',KeyT:'rate',KeyV:external?'chart':'external',Escape:'menu'}[e.code]
   if(a){e.preventDefault();actions[a]()}
 }
 window.onresize=()=>{if(s)refresh()}
@@ -858,6 +954,7 @@ function tick(){
     if(recentCourse.length>38)recentCourse.shift()
   }
   step(s)
+  processCrew()
   render?.sample(s)
   breaches.sample(s)
   if(s.battle?.cue)sound.cue(s.battle.cue)
@@ -879,7 +976,8 @@ function tick(){
       stopReason=s.battle.lastOwn===s.time?'Sable hit · D for damage control':'Crew clear · '+condition(s.battle.own).summary
     }
     if(prefs.assist&&s.battle.drive?.cooldown===60){paused=true;acc=0;stopReason='Drive overheated · cooling'}
-    const event=external&&prefs.followHits&&cameraEvent(s)
+    if(station&&!photo)direct()
+    const event=external&&!station&&prefs.followHits&&cameraEvent(s)
     if(event){
       if(s.single){
         const text=event.preview?'Following '+subjectName(s,event.id):event.id?'Impact · '+subjectName(s,event.id):'Sable hit'
@@ -905,24 +1003,28 @@ function tick(){
     paused=true;acc=0
   }
 }
+function advanceClock(dt,live){
+  visual.advance(dt,false)
+  acc+=(live?dt:Math.min(dt,1000))*rate/1000
+  if(acc<1)return false
+  while(acc>=1&&!paused&&!s.result){
+    acc--;tick()
+    if(live&&prefs.assist&&(s.battle.lastOwn===s.time||s.battle.patch?.finished===s.time)){
+      paused=true;acc=0
+    }
+  }
+  return true
+}
 function frame(now){
-  const dt=Math.max(0,now-last);last=now
+  const dt=Math.max(0,now-last);last=Math.max(now,last)
   const sheet=panel.open&&$('damageSheet')
   const live=sheet&&sheet.dataset.live==='true'
   const held=panel.open&&!live
   sound?.update(s,!s||paused||held,prefs.muted?0:prefs.volume)
   if(s){
-    if(!paused&&!held){
-      visual.advance(dt,false)
-      acc+=Math.min(dt,1000)*rate/1000
-      if(acc>=1){
-        while(acc>=1&&!paused&&!s.result){acc--;tick()}
-        refresh()
-        if(live&&!s.result){
-          if(prefs.assist&&(s.battle.lastOwn===s.time||s.battle.patch?.finished===s.time))paused=true
-          refreshSheet(sheet,s,!paused)
-        }
-      }
+    if(!paused&&!held&&advanceClock(dt,live)){
+      refresh()
+      if(live&&!s.result)refreshSheet(sheet,s,!paused)
     }
     if(live&&!s.result){
       if(paused&&sheet.dataset.live==='true')refreshSheet(sheet,s,false)

@@ -44,3 +44,7 @@ Campaign variation stays at prototype quality. Seventeen paired patrols favored 
 
 ### 0.15 review
 Two blind underwater losses and one internal surface tie. The new hull animation has numerical coverage but no blind motion win. Performance remains open. The forecast beats the old fixed-order strategy in the independent standard-speed sample. Both policies win every sampled campaign at full speed. This gap prevents a campaign quality promotion.
+
+## 0.25 review
+
+Keep engagement, UI and visuals at 1 pending novice or blind external comparisons. The new station has scripted evidence for crew orders and handoff, and the live sheet has timing measurements. The first software-rendered run missed its timing threshold. A revision retained elapsed time through long frames and when accepting input. Two seed ranges yielded identical survival time within each crew policy, a sign that the pressure curve is still overly scripted. No commercial or hardware rating follows.

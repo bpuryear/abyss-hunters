@@ -1,0 +1,18 @@
+Single battle, guided approach. Seeds 1 through 128 inclusive. No follow-up orders. Water units out of 600 at 30 and 60 seconds after first breach. Progress is metres closer to the original goal center after 60 seconds.
+Times are simulated seconds from launch to terminal state. Any deadline is censored, not evidence of survival beyond it. No mission success metric.
+┌─────────┬─────────┬─────────┬─────┬─────────────┬─────────────┬────────────────┬───────────┬────────────┬───────────┬─────────────┬───────────────┐
+│ (index) │ damage  │ job     │ n   │ meanWater30 │ meanWater60 │ meanProgress60 │ kitsTotal │ meanEndSec │ foundered │ laterVsHold │ earlierVsHold │
+├─────────┼─────────┼─────────┼─────┼─────────────┼─────────────┼────────────────┼───────────┼────────────┼───────────┼─────────────┼───────────────┤
+│ 0       │ 'all'   │ 'hold'  │ 128 │ 30          │ 60          │ 383.24         │ 0         │ 243        │ 128       │ 0           │ 0             │
+│ 1       │ 'all'   │ 'pump'  │ 128 │ 0           │ 0           │ 194.46         │ 0         │ 327        │ 128       │ 128         │ 0             │
+│ 2       │ 'all'   │ 'patch' │ 128 │ 30          │ 0           │ 307.6          │ 128       │ 327        │ 128       │ 128         │ 0             │
+│ 3       │ 'drive' │ 'hold'  │ 43  │ 30          │ 60          │ 213.75         │ 0         │ 243        │ 43        │ 0           │ 0             │
+│ 4       │ 'drive' │ 'pump'  │ 43  │ 0           │ 0           │ 194.46         │ 0         │ 327        │ 43        │ 43          │ 0             │
+│ 5       │ 'drive' │ 'patch' │ 43  │ 30          │ 0           │ 306.87         │ 43        │ 327        │ 43        │ 43          │ 0             │
+│ 6       │ 'helm'  │ 'hold'  │ 45  │ 30          │ 60          │ 470.3          │ 0         │ 243        │ 45        │ 0           │ 0             │
+│ 7       │ 'helm'  │ 'pump'  │ 45  │ 0           │ 0           │ 194.46         │ 0         │ 327        │ 45        │ 45          │ 0             │
+│ 8       │ 'helm'  │ 'patch' │ 45  │ 30          │ 0           │ 308.19         │ 45        │ 327        │ 45        │ 45          │ 0             │
+│ 9       │ 'trim'  │ 'hold'  │ 40  │ 30          │ 60          │ 467.5          │ 0         │ 243        │ 40        │ 0           │ 0             │
+│ 10      │ 'trim'  │ 'pump'  │ 40  │ 0           │ 0           │ 194.46         │ 0         │ 327        │ 40        │ 40          │ 0             │
+│ 11      │ 'trim'  │ 'patch' │ 40  │ 30          │ 0           │ 307.73         │ 40        │ 327        │ 40        │ 40          │ 0             │
+└─────────┴─────────┴─────────┴─────┴─────────────┴─────────────┴────────────────┴───────────┴────────────┴───────────┴─────────────┴───────────────┘

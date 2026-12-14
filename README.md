@@ -2,6 +2,8 @@
 
 Choose **Single battle** for a live, repeatable Norwegian Sea encounter. It opens in External with a chart inset. **Space** pauses, **V** changes view, **O** folds orders and **Esc** lets you restart. The single battle is unsaved and leaves existing patrols intact.
 
+Press **C** in Single battle to enter Combat watch. Choose **Manual**, **Pumps** or **Patch** for the next breach. Crew assignments persist outside the station and clear after one response. A patch spends a kit if accepted. Starting repair work yourself cancels a waiting assignment. Camera shots follow the event while the highlighted roster row stays independent. Drag the exterior or switch **Cinematic** off to take control. Press **C** again to return to External.
+
 The row above the helm follows the current combat event even when you select a different contact. **W** watches the event, and **Camera · Auto** lets you switch to manual control. The diamond marks the chosen return passage. Watch for Tern approaching a circle and use **Switch passage** to change the route. Changing passage restarts the hold. **Replay** repeats the encounter, while **New conditions** varies the weather, ship traffic and Tern’s starting position. See the [combat survey and playtest results](docs/COMBAT_SURVEY.md).
 
 Press **D** for Damage control. Inspect the cutaway by clicking a room or dragging to turn it. The clock opens paused. **Run 1×** advances the real encounter inside the cutaway. Compare crew orders and water forecasts, then click an order to assign it. See the [compartment design study](docs/COMPARTMENTS.md). Run `node tools/damage.js` after the offline build.

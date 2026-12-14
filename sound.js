@@ -1,3 +1,4 @@
+import {crewCue} from './crew-audio.js'
 // All voices are synthesized locally. Schedule against audio time so a fast
 // simulation clock cannot accelerate the mix or queue bursts of alerts.
 export function createSound() {
@@ -108,6 +109,7 @@ export function createSound() {
   }
   function cue(name) {
     if (ctx.state === 'suspended') ctx.resume().catch(() => {})
+    if(crewCue(name,master,note,burst))return
     if (name === 'click') {
       burst(master, 2000, .28, .065)
       note(master, 480, .055, 0, .08, 260, .002)

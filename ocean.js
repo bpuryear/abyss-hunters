@@ -702,8 +702,8 @@ export function createOcean(canvas){
  const origin=new T.Vector3(),target=new T.Vector3()
  let transit=0,focusAngle=0,sunkAt=null,previousTime=-1,effects
  let previousOffset=-1
- let cached='',cut=false
- function render(s,t,eco=false,focusId=null,sidebar=0,wall=t,force=false,frozen=false,chartWidth=0,history,fraction=0){
+ let cached='',cut=false,lastMotion,baseElevation
+ function render(s,t,eco=false,focusId=null,sidebar=0,wall=t,force=false,frozen=false,chartWidth=0,history,fraction=0,motion={azimuth:0,elevation:0,zoom:1}){
 
    const w=canvas.clientWidth,h=canvas.clientHeight
    if(!w||!h)return
@@ -752,14 +752,16 @@ export function createOcean(canvas){
      transit===(focus?1:0)&&Math.abs(Math.sin((angle-focusAngle)/2))<.00001
    if(frozen&&settled){
      az=a;el=e;rad=r;focusAngle=angle
-     const key=[t,width,height,offset,chartWidth,focusId,a,e,r,s.time,b?.departure].join('|')
+     const key=[t,width,height,offset,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
      if(!force&&cached===key)return
      cached=key
    }else cached=''
    const unit=vesselFor(b?.c,focus?.id??'Sable')
    const orbit=orbitDistance(unit?.length??105,focus?.kind==='site',sharedOrbit,rad)
    const elevation=autoElevation&&depth-origin.y>8?-.055:el
-   camera.position.setFromSphericalCoords(orbit*Math.max(1,1.62*h/Math.max(1,w-sidebar-chartWidth)),Math.PI/2-elevation,az+focusAngle+.025*Math.sin(t*.24))
+   baseElevation=elevation
+   lastMotion=motion
+   camera.position.setFromSphericalCoords(orbit*motion.zoom*Math.max(1,1.62*h/Math.max(1,w-sidebar-chartWidth)),Math.PI/2-elevation-motion.elevation,az+focusAngle+motion.azimuth+.025*Math.sin(t*.24))
    camera.position.add(origin)
    camera.position.y+=(focus?.kind==='site'?8:3)+.46*Math.cos(t*.36)
    underwater.position.copy(origin)
@@ -894,9 +896,23 @@ export function createOcean(canvas){
    trail.draw(s,t,eco)
    renderer.render(scene,camera)
  }
+ // Keep the displayed pose when the director hands off to free orbit.
+ // Bake the multiplier into the radius before either orbit scale is applied.
+ render.adoptMotion=()=>{
+   if(!lastMotion)return
+   const {azimuth,elevation,zoom}=lastMotion
+   lastMotion=null
+   if(!azimuth&&!elevation&&zoom===1)return
+   if(autoElevation){el=e=baseElevation;autoElevation=false}
+   az+=azimuth;a+=azimuth
+   el+=elevation;e+=elevation
+   rad*=zoom;r*=zoom
+   cached=''
+ }
  render.preset=pose=>{
    const poses={low:[2.18,.105,105],quarter:[2.18,.205,105],beam:[Math.PI/2,.04,122],bow:[2.82,-.11,95],overhead:[1.57,1.28,145]}
    if(!Object.hasOwn(poses,pose))return
+   lastMotion=null
    autoElevation=false
    ;[a,e,r]=poses[pose]
    az=a;el=e;rad=r

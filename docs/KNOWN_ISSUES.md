@@ -29,3 +29,6 @@
 - Resume passage reopens the latest strategic stop. Resuming a live local encounter still needs a manual patrol save. A crash mid-passage may lose the latest unsaved ticks. Storage depends on browser support for local files.
 
 - Single battle has a fixed opening and a New conditions option. Tern can commit to one crossing. Its passage decision is deterministic and the opening objective remains the same. The fictional incident clock and abstract opponent outcomes remain predictable. Water is a shared hull load, separate from the compartment damage marks. A repair warning considers current inflow only. The new pump sound has no listening-panel validation.
+
+- Combat watch follows a public event through camera cuts. It does not depict a continuous physical trajectory. Camera angle transitions are scripted. A new own-ship event can interrupt a prior sequence. The crew desk has one automated assignment and no individual crew fatigue or injuries.
+- Long frames on Linux software rendering can last over one second. Live cutaway mode now settles elapsed time through pauses and accepted actions. Smooth playback, long-session stability and M2 performance remain unverified.
