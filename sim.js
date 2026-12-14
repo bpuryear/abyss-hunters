@@ -1,4 +1,6 @@
 // Glass Tide. Each tick is one second. Only the chart's contacts are public tracks.
+import * as passage from './passage.js'
+
 const rad = Math.PI / 180
 const clamp = (v,min,max) => Math.max(min, Math.min(v,max))
 const range = (a,b) => Math.hypot(b.x-a.x,b.y-a.y)
@@ -50,6 +52,15 @@ export function create(seed=1987) {
   }
   s.world.cache={x:7750+600*random(s),y:5900+600*random(s),radius:700,name:'Recorder'}
   s.world.vessels[3].speed=16+3*random(s)
+  observe(s)
+  return s
+}
+
+export function nextPatrol(previous,refit) {
+  if (previous?.result!=='win' || previous.operation || !['yard','rush'].includes(refit))
+    throw new Error('Sound Passage requires a Glass Tide victory and a refit choice.')
+  const s=create(previous.seed)
+  passage.prepare(s,previous,refit,random)
   observe(s)
   return s
 }
@@ -238,12 +249,14 @@ export function step(s) {
   s.rescue ??= null
   if (s.phase==='escape' && !s.rescue) offerRescue(s)
   s.time++
-  s.storm=.35+.6*Math.sin(s.time/570)**2
-  if (s.time===450) report(s,'Heavy seas building. Stay at least 15 m below.')
+  s.storm=s.operation ? .8+.16*Math.sin(s.time/155) : .35+.6*Math.sin(s.time/570)**2
+  if (!s.operation && s.time===450) report(s,'Heavy seas building. Stay at least 15 m below.')
   helm(s)
-  fleet(s)
+  if (s.operation) passage.sail(s,move)
+  else fleet(s)
   damage(s)
-  mission(s)
+  if (s.operation) passage.resolve(s,report,finish)
+  else mission(s)
   if (s.time%5===0 || s.result) observe(s)
 }
 
