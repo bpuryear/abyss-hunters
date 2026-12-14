@@ -1,0 +1,198 @@
+{
+  "policy": "routes41, Standard crew, guided helm and one automatic patch",
+  "comparison": "First successful finish includes exclusive wins. Faster when both win excludes them.",
+  "baseline": {
+    "initial": {
+      "mode": "ocean41",
+      "first": 1,
+      "last": 256,
+      "seedCount": 256,
+      "games": 512,
+      "wins": {
+        "north": 256,
+        "outer": 242
+      },
+      "bothWon": 242,
+      "exclusiveWins": {
+        "north": 14,
+        "outer": 0
+      },
+      "bothLost": 0,
+      "fasterWhenBothWin": {
+        "north": 240,
+        "outer": 2,
+        "tied": 0
+      },
+      "firstSuccessfulFinish": {
+        "north": 254,
+        "outer": 2,
+        "tied": 0,
+        "neither": 0
+      },
+      "exclusiveSeeds": {
+        "north": [
+          13,
+          19,
+          34,
+          61,
+          64,
+          67,
+          82,
+          112,
+          115,
+          130,
+          142,
+          178,
+          190,
+          256
+        ],
+        "outer": []
+      },
+      "bothLossSeeds": []
+    },
+    "holdout": {
+      "mode": "ocean41",
+      "first": 257,
+      "last": 512,
+      "seedCount": 256,
+      "games": 512,
+      "wins": {
+        "north": 256,
+        "outer": 244
+      },
+      "bothWon": 244,
+      "exclusiveWins": {
+        "north": 12,
+        "outer": 0
+      },
+      "bothLost": 0,
+      "fasterWhenBothWin": {
+        "north": 243,
+        "outer": 1,
+        "tied": 0
+      },
+      "firstSuccessfulFinish": {
+        "north": 255,
+        "outer": 1,
+        "tied": 0,
+        "neither": 0
+      },
+      "exclusiveSeeds": {
+        "north": [
+          259,
+          262,
+          286,
+          289,
+          307,
+          310,
+          337,
+          355,
+          358,
+          433,
+          448,
+          481
+        ],
+        "outer": []
+      },
+      "bothLossSeeds": []
+    }
+  },
+  "revised": {
+    "initial": {
+      "mode": "ocean",
+      "first": 1,
+      "last": 256,
+      "seedCount": 256,
+      "games": 512,
+      "wins": {
+        "north": 250,
+        "outer": 250
+      },
+      "bothWon": 244,
+      "exclusiveWins": {
+        "north": 6,
+        "outer": 6
+      },
+      "bothLost": 0,
+      "fasterWhenBothWin": {
+        "north": 131,
+        "outer": 113,
+        "tied": 0
+      },
+      "firstSuccessfulFinish": {
+        "north": 137,
+        "outer": 119,
+        "tied": 0,
+        "neither": 0
+      },
+      "exclusiveSeeds": {
+        "north": [
+          19,
+          67,
+          130,
+          142,
+          178,
+          190
+        ],
+        "outer": [
+          31,
+          43,
+          64,
+          112,
+          115,
+          157
+        ]
+      },
+      "bothLossSeeds": []
+    },
+    "holdout": {
+      "mode": "ocean",
+      "first": 257,
+      "last": 512,
+      "seedCount": 256,
+      "games": 512,
+      "wins": {
+        "north": 247,
+        "outer": 251
+      },
+      "bothWon": 242,
+      "exclusiveWins": {
+        "north": 5,
+        "outer": 9
+      },
+      "bothLost": 0,
+      "fasterWhenBothWin": {
+        "north": 127,
+        "outer": 115,
+        "tied": 0
+      },
+      "firstSuccessfulFinish": {
+        "north": 132,
+        "outer": 124,
+        "tied": 0,
+        "neither": 0
+      },
+      "exclusiveSeeds": {
+        "north": [
+          259,
+          262,
+          310,
+          355,
+          433
+        ],
+        "outer": [
+          289,
+          307,
+          337,
+          358,
+          451,
+          481,
+          487,
+          499,
+          511
+        ]
+      },
+      "bothLossSeeds": []
+    }
+  }
+}

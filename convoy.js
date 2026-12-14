@@ -17,6 +17,14 @@ export function newConvoy(seed){
   return group
 }
 
+// A traffic hold may mask the current job. Report each incident boundary once.
+export function convoyEvent(group,time){
+  if(!group)return ''
+  if(time===group.delay)return 'Bergen reports engine trouble.'
+  if(time===group.delay+group.service)return 'Bergen reports engine trouble cleared.'
+  return ''
+}
+
 export function moveConvoy(group,time,traffic=[]){
   // Read all three positions before moving anyone, so every decision
   // refers to the same tick. Slacken the pace when a member falls behind.

@@ -1,3 +1,4 @@
+import {convoyEvent} from './convoy.js'
 import {supportState,workrooms} from './support.js'
 import {clock} from './operations.js'
 import {waterLevel,condition} from './integrity.js'
@@ -23,6 +24,7 @@ export function reviewFrame(s){
     water:m.water&&waterLevel(m)<.01?'<1':Math.floor(100*waterLevel(m)),
     patch:b.patch?.finished===s.time,repair:s.repairing,completed:b.support.progress.map((v,i)=>v>0&&supportState(s,i).done),depth:Math.round(s.depth),
     status:s.hull?condition(m).summary:'Lost',
+    convoy:convoyEvent(b.convoy,s.time),
     incident:incident?incident[0].toUpperCase()+incident.slice(1)+' breach':''}
 }
 
@@ -73,6 +75,7 @@ export function bindReview(panel,frames){
     if(f.secure===f.time&&i)notes.push('Objective complete')
     if(prev&&prev.alternate!==f.alternate)notes.push(f.gate)
     if(prev)f.completed.forEach((done,j)=>{if(done&&!prev.completed[j])notes.push(workrooms[j]+' complete')})
+    if(f.convoy)notes.push(f.convoy)
     if(f.patch)notes.push('Patch complete')
     if(prev?.repair===1&&!f.repair&&f.status!=='Lost')notes.push('Repair complete')
     if(prev?.hold&&f.hold<prev.hold)notes.push('Hold reset')
@@ -80,6 +83,13 @@ export function bindReview(panel,frames){
     if(notes.length)events.push({index:i,text:notes.join(' · ')})
   })
   const previous=panel.querySelector('[data-review=previous]'),next=panel.querySelector('[data-review=next]')
+  const rows=events.map(e=>{
+    const row=document.createElement('button')
+    row.textContent=clock(frames[e.index].time)+'   '+e.text
+    row.onclick=()=>draw(e.index)
+    return row
+  })
+  get('reviewLog').replaceChildren(...rows)
   function draw(i){
     const f=frames[i]
     slider.value=i
@@ -92,14 +102,10 @@ export function bindReview(panel,frames){
       return field
     }))
     const current=events.findLastIndex(e=>e.index<=i)
-    const start=Math.max(0,Math.min(current-2,events.length-4))
-    get('reviewLog').replaceChildren(...events.slice(start,start+4).map(e=>{
-      const row=document.createElement('button')
-      row.textContent=clock(frames[e.index].time)+'   '+e.text
-      row.setAttribute('aria-current',e.index===i?'time':'false')
-      row.onclick=()=>draw(e.index)
-      return row
-    }))
+    for(const [n,row] of rows.entries())row.setAttribute('aria-current',events[n].index===i?'time':'false')
+    const log=get('reviewLog'),row=rows[current]
+    if(row.offsetTop<log.scrollTop||row.offsetTop+row.offsetHeight>log.scrollTop+log.clientHeight)
+      log.scrollTop=row.offsetTop-(log.clientHeight-row.offsetHeight)/2
     previous.disabled=i===0
     next.disabled=i===frames.length-1
   }

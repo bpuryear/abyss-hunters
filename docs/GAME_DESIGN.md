@@ -153,3 +153,9 @@ A repair kit for timing an Echo sweep was disconnected from what appeared on scr
 Moving just the opening contacts left travel and camera framing cramped. Open ocean now has distinct passage geometry and traffic timing. The default 22-minute duration allows compressed travel with real-time inspection. The earlier layout remains selectable. All distances use the same metre coordinates as the ship art. The overview symbols are deliberately enlarged, with physical outlines available at high zoom.
 
 Three civilians follow a curved route in public space. Their schedule and relative progress set their pace. A seeded delay changes the group even if the player never intervenes. The tug slows in its own lane. The group is available to the camera separately from the mission contact selection. A group report can open the affected ship directly. Tern chooses its lane using its own voyage and the public crossing timetable. Both east and west starts can now lead to either passage. Review distribution and timing separately because an apparent route choice can still be predictable.
+
+## Passage decisions and reports
+
+In 0.42, one of two open-ocean layouts is chosen by seed. Translating both return circles and their traffic together changes relative sailing distances without changing the crossing timetable. The planner states which circle edge is nearer. Steering, closures and delays can reverse the order of actual completion. The recommended passage remains the player's choice.
+
+Bergen reports a slowdown and recovery at the two public schedule transitions. Inspection pauses at the current second. The debrief retains both reports even if the live log rotates them out. When events coincide, one timestamp holds several notes. The camera and report preference never change the course or crew order.

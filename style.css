@@ -691,6 +691,7 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
   & #detailOrder{margin:4px 0 0;border-top:1px solid #203b324f;padding-top:4px}
 }
 @media(max-height:800px){
+  #game.single:not(.exterior) aside #history{display:none}
   #game.single aside #hullDock #cutaway svg{max-height:60px}
   #game.single aside #orderRoll{
     & .slip #mission{margin:4px 0}
@@ -781,3 +782,27 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
 #groupWatch small{font-size:11px}
 #battle:has(#groupWatch:not([hidden])) :is(#unitList,[data-act=fire],#liveLeg button){display:none}
 #stage:has(#map.overview:not([hidden])):has([data-act=waypoint][aria-pressed=true]) #hint{display:none}
+#inspectConvoy{pointer-events:auto;margin-left:.8em;padding:.35em .7em;color:#ffe4a9;border:1px solid #ab945f;background:#233331}
+#inspectConvoy:hover{background:#455446}
+#reviewLog{position:relative;max-height:112px;overflow-y:auto;scrollbar-color:#65756b #c1bfae}
+#reviewLog button{width:100%;line-height:18px;font-size:13px}
+/* Keep own-boat status separate from the observed civilian's condition. */
+#game.single.exterior #stage #battle:has(#groupWatch:not([hidden])){
+  & #groupWatch{border:0;margin:5px 0 0;padding:0}
+  & #groupWatch>div{font-size:11px;padding:5px 4px 4px;margin:0;border-bottom:1px solid #638087}
+  & #groupWatch button{padding:5px 5px;grid-template-columns:31% 1fr auto}
+  & #groupWatch button:not(.active){color:#c3d1cd}
+  & #groupWatch button.active{
+    background:linear-gradient(90deg,#235257,#1e3c41);
+    box-shadow:inset 3px 0 #9ae6e2;
+    color:#edfffa
+  }
+  & #groupWatch small{font-size:12px}
+  & #liveLeg p{border-top:1px solid #638087;margin:0;padding:7px 3px 3px;color:#ddd9c7;font-size:13px}
+  & #faults{padding:2px 3px}
+}
+#game.single.exterior #stage:has(#groupWatch:not([hidden])) #watch:not(.urgent){
+  border-left:3px solid #9ae6e2;
+  background:linear-gradient(90deg,#071414ed,#071414ab 85%,transparent)
+}
+#game.single.exterior #stage:has(#groupWatch:not([hidden])) #watch span{color:#9ae6e2}

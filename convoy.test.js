@@ -1,8 +1,9 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {newConvoy,moveConvoy} from './convoy.js'
+import {newConvoy,moveConvoy,convoyEvent} from './convoy.js'
 import {startEncounter} from './planner.js'
 import {step} from './sim.js'
+import {encodeBattle,decodeBattle} from './single-check.js'
 
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
 const obstacle=(v,d)=>({id:'civil',kind:'ship',x:v.x+Math.sin(v.heading*Math.PI/180)*d,y:v.y+Math.cos(v.heading*Math.PI/180)*d})
@@ -95,5 +96,40 @@ test('extended operation brings all three members to rest, without leaving strag
     const positions=g.members.map(({x,y})=>[x,y])
     for(let t=2501;t<=3000;t++)moveConvoy(g,t)
     assert.deepEqual(g.members.map(({x,y})=>[x,y]),positions)
+  }
+})
+
+test('Bergen reports the delay and recovery once each, including across checkpoints',()=>{
+  const inputs=[[0,'ocean',0]]
+  let s=startEncounter(1987,false,0,true,'ocean')
+  const delay='Bergen reports engine trouble.'
+  const recovery='Bergen reports engine trouble cleared.'
+  for(let t=1;t<=350;t++){
+    step(s)
+    const entries=s.log.filter(line=>line.startsWith('Bergen '))
+    assert.deepEqual(entries,t<132?[]:t<333?[delay]:[recovery,delay])
+    if(t===132||t===333){
+      assert.equal(s.battle.report,t===132?delay:recovery)
+      assert.equal(s.log[0],s.battle.report)
+      assert.equal(s.battle.convoy.members[1].job,t===132?'Engine trouble':'Regrouping')
+    }
+    if([131,132,332,333].includes(t))s=decodeBattle(encodeBattle(s,inputs)).state
+  }
+})
+
+test('coastal drill has no convoy announcements',()=>{
+  const s=startEncounter(1987,false,0,true,true)
+  while(!s.result)step(s)
+  assert.ok(!s.log.some(line=>line.startsWith('Bergen ')))
+})
+
+test('convoy notices follow each seed schedule and are silent outside its boundaries',()=>{
+  assert.equal(convoyEvent(undefined,132),'')
+  for(let seed=1;seed<=256;seed++){
+    const g=newConvoy(seed)
+    for(const offset of [-1,0,1]){
+      assert.equal(convoyEvent(g,g.delay+offset),offset?'':'Bergen reports engine trouble.')
+      assert.equal(convoyEvent(g,g.delay+g.service+offset),offset?'':'Bergen reports engine trouble cleared.')
+    }
   }
 })

@@ -53,11 +53,13 @@ export function chooseEncounter(show,launch){
       label.textContent=g.radius+' m radius · '+clock(seconds)
       get('[data-route='+route+']').append(label)
     }
+    const edge=g=>Math.hypot(g.x,g.y)-g.radius
+    const shorter=edge(p.main)<edge(p.alternate)?'North passage':'Outer reach'
     const helm=outer?'Auto helm · Outer reach at 16 kn':'Manual helm · North passage'
     get('#sailingNote').innerHTML='<strong>'+p.weather+' · '+clock(p.deadline)+' limit</strong>'+
       'Finish the objective, then hold the circle for 12 s.<br>'+
       'North passage closed '+clock(p.closes)+'–'+clock(p.opens)+'.<br>'+
-      'Times to circle edge assume a steady 16 kn.<br>'+helm
+      (ocean?shorter+' is nearer. ':'')+'Times assume 16 kn.<br>'+helm
   }
   for(const el of root.querySelectorAll('[data-size]'))el.onclick=()=>{ocean=el.dataset.size==='ocean';update()}
   field.oninput=update

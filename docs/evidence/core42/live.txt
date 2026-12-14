@@ -1,0 +1,16 @@
+03:20
+Group label {
+  text: 'CONVOY · 3',
+  x: 98.50210373327485,
+  y: 306.8456048046245,
+  status: {
+    text: 'Bergen · Engine trouble',
+    x: 98.50210373327485,
+    y: 324.8456048046245,
+    width: 179.4000701904297
+  }
+}
+jobs 1280 {"time":"03:20 / 22:00","watch":"WATCHING BERGEN\nEngine trouble · Cargo liner","status":"SABLE / All clear","visible":true,"scrollHeight":0,"scrollWidth":0,"rows":[["Fjord\nPacing\n8.9 kn",258,258,27],["Bergen\nEngine trouble\n1.0 kn",258,258,27],["Puffin\nMatching pace\n0.6 kn",258,258,27]]}
+jobs 1920 {"time":"03:20 / 22:00","watch":"WATCHING BERGEN\nEngine trouble · Cargo liner","status":"SABLE / All clear","visible":true,"scrollHeight":0,"scrollWidth":0,"rows":[["Fjord\nPacing\n8.9 kn",258,258,27],["Bergen\nEngine trouble\n1.0 kn",258,258,27],["Puffin\nMatching pace\n0.6 kn",258,258,27]]}
+damage 1920 {"time":"06:15 / 22:00","watch":"WATCHING BERGEN\nRegrouping · Cargo liner","status":"SABLE / Flooding · slow turns","visible":true,"scrollHeight":0,"scrollWidth":0,"rows":[["Fjord\nPacing\n2.7 kn",258,258,27],["Bergen\nRegrouping\n4.9 kn",258,258,27],["Puffin\nRegrouping\n4.8 kn",258,258,27]]}
+damage 1280 {"time":"06:15 / 22:00","watch":"WATCHING BERGEN\nRegrouping · Cargo liner","status":"SABLE / Flooding · slow turns","visible":true,"scrollHeight":0,"scrollWidth":0,"rows":[["Fjord\nPacing\n2.7 kn",258,258,27],["Bergen\nRegrouping\n4.9 kn",258,258,27],["Puffin\nRegrouping\n4.8 kn",258,258,27]]}

@@ -1,3 +1,4 @@
+import {convoyEvent} from './convoy.js'
 import {wakePanel,updateWake} from './wake-ui.js'
 import {record,saveBattle,loadBattle} from './single-check.js'
 let inputs=[],replacement=null
@@ -75,7 +76,7 @@ const checkpoint=readFront()
 let front=checkpoint.front??newFront()
 let port,pending
 try{port=decodeDock(localStorage.getItem(dockKey))}catch{port=null}
-let prefs={volume:.65,muted:false,assist:true,followHits:true,scale:100,stats:false,nativeWater:false,eco:false,...read('options')}
+let prefs={volume:.65,muted:false,assist:true,convoyStops:true,followHits:true,scale:100,stats:false,nativeWater:false,eco:false,...read('options')}
 let s,paused=false,rate=1,sound,render,external=false,acc=0,last=performance.now(),frames=[],updated=0
 function options(){
   document.documentElement.style.fontSize=16*prefs.scale/100+'px'
@@ -400,7 +401,7 @@ function refresh(){
     }
     $('battle').classList.toggle('clearSea',!!b.bluewater&&list[3].status==='Dry')
     $('battle').classList.toggle('leaking',condition(b.own).flooding)
-    $('faults').textContent=condition(b.own).summary
+    const ownStatus=condition(b.own).summary
     const nextRepair=repairPlan(b.own,b.priority)
     const prompt=s.single?updateCrew(s,projection,$,act):null
     const repeated=prompt&&prompt.key===nextRepair?.key&&prompt.benefit===nextRepair.effect
@@ -429,6 +430,7 @@ function refresh(){
       row.classList.toggle('active',row.dataset.member===focusId)
       row.setAttribute('aria-pressed',String(row.dataset.member===focusId))
     }
+    $('faults').textContent=(observing&&external?'SABLE / ':'')+ownStatus
     if(observing&&external){
       for(const v of b.convoy.members){
         const row=$('groupWatch').querySelector('[data-member="'+v.id+'"]')
@@ -446,7 +448,7 @@ function refresh(){
       const strip=$('dispatch')
       strip.firstElementChild.textContent=b.secured?'Withdrawal':s.single?'Single battle':'Day '+b.c.turn+' / 5'
       strip.children[1].textContent=$('objective').textContent
-      strip.lastElementChild.textContent='Sable · '+$('faults').textContent
+      strip.lastElementChild.textContent='Sable · '+ownStatus
       strip.classList.toggle('urgent',list.some(m=>m.bad))
     }
   }
@@ -454,11 +456,12 @@ function refresh(){
   registerPanel.hidden=!!s.battle?.assigned
   if(!registerPanel.hidden)updateContacts()
   rows($('history'),s.log.slice(0,8))
-  $('hint').textContent=(paused?'PAUSED · Space to resume   ':'')+(s.damage||
+  $('hintText').textContent=(paused?'PAUSED · Space to resume   ':'')+(s.damage||
     (paused?'':external?'Drag to orbit   ·   Scroll to zoom':'Click to steer   ·   Drag to pan   ·   Scroll to zoom'))
-  if(external&&paused&&!s.damage)$('hint').textContent=s.battle?'PAUSED · Space to resume':'PAUSED · '+instruction+'  [V] Chart'
-  if(seeking)$('hint').textContent=rate+'× · Running to next event · N to stop'
-  if(paused&&stopReason)$('hint').textContent='PAUSED · '+stopReason
+  if(external&&paused&&!s.damage)$('hintText').textContent=s.battle?'PAUSED · Space to resume':'PAUSED · '+instruction+'  [V] Chart'
+  if(seeking)$('hintText').textContent=rate+'× · Running to next event · N to stop'
+  if(paused&&stopReason)$('hintText').textContent='PAUSED · '+stopReason
+  $('inspectConvoy').hidden=!(paused&&!plotting&&!(external&&focusId==='G2')&&stopReason&&stopReason===convoyEvent(s.battle?.convoy,s.time))
   $('hint').classList.toggle('alarm',!!s.damage||paused)
   if(s.single){
     const via=!!s.battle.waypoint
@@ -472,11 +475,11 @@ function refresh(){
     if(closure)warnings.push(closure+' · clears '+clock(t.opens))
     $('plotNotice').hidden=plotting||(!via&&!s.battle.bluewater)||!warnings.length
     $('plotNotice').textContent=warnings.join(' / ')
-    if(plotting)$('hint').textContent=plotError||'Click to set W1 · Drag to pan · Esc cancels'
+    if(plotting)$('hintText').textContent=plotError||'Click to set W1 · Drag to pan · Esc cancels'
     updateWatchLine(s,$,act,prefs.followHits,projection)
     act('changeLane').disabled=!!s.repairing
     if(!paused&&!seeking&&!s.damage&&s.followNotice&&rate===1&&s.time<s.followNotice.until)
-      $('hint').textContent='1× · '+s.followNotice.text
+      $('hintText').textContent='1× · '+s.followNotice.text
   }
   updateWake(s,$,act,paused,inWake())
   updateHelm(s,projection)
@@ -598,7 +601,7 @@ function records(){
 // Replaying a leg preserves the operation seed and the cost of the departure choice.
 function replay(){
   if(s.single){
-    const offshore=s.battle.bluewater?'ocean':!!s.battle.offshore,planned=offshore||inputs[0]?.[1]==='plan'
+    const offshore=s.battle.legacyOcean?'ocean41':s.battle.bluewater?'ocean':!!s.battle.offshore,planned=offshore||inputs[0]?.[1]==='plan'
     const code=planned?inputs[0][2]:0
     return actions.single(s.battle.c.seed,!!(code%2),Math.floor(code/2),planned,offshore)
   }
@@ -628,7 +631,7 @@ function summary(){
   const won=s.result==='win'
   if(s.single){
     show(won?'Passage cleared':s.hull?'Time expired':'Sable lost',
-      reviewMarkup(s,review,departure())+'<div class="reviewActions">'+button('replay','Replay')+button('shuffleBattle','New conditions')+button('home','Title screen')+'</div>','')
+      reviewMarkup(s,review,departure())+'<div class="reviewActions">'+button('replay','Retry same conditions')+button('shuffleBattle','New conditions')+button('home','Title screen')+'</div>','')
     $('reason').textContent=outcomeLine(s,review)
     bindReview(panel,review)
     return
@@ -819,7 +822,7 @@ const actions={
     const state=startEncounter(seed,outer,watch,planned,offshore)
     inset=true
     start(state)
-    if(offshore)inputs.push([0,offshore==='ocean'?'ocean':'offshore',watch*2+Number(outer)])
+    if(offshore)inputs.push([0,state.battle.bluewater?'ocean':'offshore',watch*2+Number(outer)])
     else if(planned&&(seed!==1987||outer||watch))inputs.push([0,'plan',watch*2+Number(outer)])
     return actions.external()
   },
@@ -914,11 +917,12 @@ const actions={
     <label>Mute<input id="muted" type="checkbox"></label>
     <label>Exterior · Follow damage at 1×<input id="followHits" type="checkbox"></label>
     <label>Pause on events<input id="assist" type="checkbox"></label>
+    <label>Next event · Include convoy reports<input id="convoyStops" type="checkbox"></label>
     <label>Performance display<input id="statsOn" type="checkbox"></label>
     <label title="Draw distant water at the same resolution as the hull during motion. Paused views and photos already do this.">Full-resolution deep water<input id="nativeWater" type="checkbox"></label>
     <label>Economy graphics · up to 480 px<input id="eco" type="checkbox"></label>
     <label>Interface size<select id="scale">${[90,100,110,120].map(x=>'<option value="'+x+'">'+x+'%</option>').join('')}</select></label>`)
-    for(const k of ['muted','assist','followHits','stats','nativeWater','eco']){
+    for(const k of ['muted','assist','convoyStops','followHits','stats','nativeWater','eco']){
       const el=$(k==='stats'?'statsOn':k);el.checked=prefs[k];el.onchange=()=>{prefs[k]=el.checked;options()}
     }
     $('scale').value=prefs.scale;$('scale').onchange=e=>{prefs.scale=+e.target.value;options()}
@@ -940,6 +944,7 @@ const actions={
   },
   pause:()=>{cancelSeek();paused=!paused;refresh()},
   rate:()=>{cancelSeek();rate=rate===32?1:rate*2;refresh()},
+  inspectConvoy:()=>selectTrack('G2',true),
   convoy:()=>observeMember(s.battle.convoy.members.find(v=>v.id===focusId)?.id??s.battle.convoy.members[0].id),
   ownCam:()=>{manualCamera();focusId=null;render?.cut();refresh()},
   foeCam:()=>{manualCamera();focusId=s.battle.selected||'C04';render?.cut();refresh()},
@@ -1203,9 +1208,11 @@ function tick(){
     return
   }
   if(s.battle){
-    if(seeking&&(entry!==s.log[0]||d>s.goal.radius&&inside(s))){
+    const latest=s.log[0]
+    const report=!prefs.convoyStops&&latest===convoyEvent(s.battle.convoy,s.time)?s.log[1]:latest
+    if(seeking&&(entry!==report||d>s.goal.radius&&inside(s))){
       cancelSeek()
-      stopReason=entry!==s.log[0]?s.log[0]:'Arrived at '+s.goal.name
+      stopReason=entry!==report?report:'Arrived at '+s.goal.name
       paused=true
       acc=0
     }

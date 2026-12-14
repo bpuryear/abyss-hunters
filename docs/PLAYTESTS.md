@@ -409,3 +409,14 @@ Run from the repository root after npm ci, npm run build and npm run offline.
 - horizon41 repeated the 1920 × 1080 Bergen shot after the reviewer spotted Kelda beyond the water grid. Compare the same 520 × 270 crop at (0,250) [before](evidence/core41/horizon-before.png) and [after](evidence/core41/horizon-after.png). The reviewer confirmed the silhouette disappeared.
 - node tools/routes41.mjs ran seeds 1–256 on both routes and maps with guided helm, Standard crew and one automatic patch. Earlier closures hidden by later ones fell from 114 to zero. Coastal seed 19 lost on both routes with these orders. [Crossing audit](evidence/core41/crossing41.md) separately covers return timing.
 - node tools/checkpoint41.mjs verified [99 restores](evidence/core41/checkpoints.txt) over 33 seeds. With git history available, node tools/coastal41.mjs verified [504 older checkpoints](evidence/core41/coastal41.json) and 40-second continuations. These scripted tests do not establish long-session stability.
+
+## 0.42 · Open ocean
+
+The release suite ran 240 Node tests. For Chromium checks run npm run build and npm run offline first. These are scripted desktop runs using the packaged game. They do not establish human preference.
+
+- node tools/incident42.mjs stopped at [02:12](evidence/core42/incident.png) at 1× and inspected Bergen while paused. node tools/skip42.mjs persisted the opt-out across reload, stopped at 06:15 and retained [both reports](evidence/core42/watch-log.png).
+- node tools/debrief42.mjs reached the loss at 14:15 and revisited [02:12](evidence/core42/trouble.png) and 05:33 from the last frame by keyboard. The active row kept focus. A separate unit test covers simultaneous damage and recovery at 06:55 on seed 55.
+- node tools/live42.mjs checked the roster at 1280 × 720 and 1920 × 1080 [before and after damage](evidence/core42/live.txt). At 06:15 Bergen was regrouping and Sable was flooding. No overflow in the sampled rows.
+- node tools/shift42.mjs checked the planner, save, reload and retry for 197. The reading of 8.66 km to North and 7.83 km to Outer uses circle centers. The buttons estimate time to the edges. The [legacy audit](SAVES.md) exercises old and current save formats.
+- node tools/eta40.mjs matched 512 arrival forecasts without incidents. North had 51 blocked entries and seven additional interruptions during the hold. OCEAN=1 node tools/crowd37.mjs found all 336 group labels and 2,016 vessel names with zero measured intersections in [336 frames](evidence/core42/labels.json). The test excludes nautical chart furniture and does not establish readability.
+- OUT=results/passage42 node tools/passage40.mjs reached the [successful debrief](evidence/core42/result.png) at 16:20 with both civilian reports and the twelve-second hold recorded.

@@ -72,3 +72,20 @@ test('both approaches occur without reading the selected return passage',()=>{
   }
   assert.equal(seen.size,2)
 })
+
+test('the passage pair shifts together and the saved layout survives a retry',()=>{
+  for(const [seed,shift] of [[97,0],[197,2700],[92,2700]]){
+    const original=startEncounter(seed,false,0,true,'ocean41')
+    const fresh=start(seed)
+    for(const key of ['main','alternate']){
+      assert.equal(fresh.battle.traffic[key].x-original.battle.traffic[key].x,shift)
+    }
+    for(const [version,state] of [[1,original],[2,fresh]]){
+      const raw=encodeBattle(state,[[0,'ocean',0]])
+      assert.equal(JSON.parse(raw)[0],version)
+      const saved=decodeBattle(raw)
+      assert.deepEqual(saved.state,state)
+      assert.equal(encodeBattle(saved.state,saved.inputs),raw)
+    }
+  }
+})

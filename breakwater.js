@@ -1,4 +1,4 @@
-import {moveConvoy} from './convoy.js'
+import {moveConvoy,convoyEvent} from './convoy.js'
 import {beginWake,finishWake} from './resonance.js'
 import {moveEscort,updateCrossing,escortAt} from './crossing.js'
 import {validVoyage,voyageInfo,arrived} from './voyage.js'
@@ -140,7 +140,11 @@ export function runTheatre(s,report,finish,random){
     v.x+=Math.sin(a)*v.speed*.514444
     v.y+=Math.cos(a)*v.speed*.514444
   }
-  if(b.convoy)moveConvoy(b.convoy,s.time,s.contacts.filter(v=>v.kind==='ship'&&v.loss!==2))
+  if(b.convoy){
+    moveConvoy(b.convoy,s.time,s.contacts.filter(v=>v.kind==='ship'&&v.loss!==2))
+    const message=convoyEvent(b.convoy,s.time)
+    if(message)log(s,report,message)
+  }
   if(b.pending&&s.time>=b.pending){
     const v=s.contacts.find(v=>v.id===b.committed)
     if(s.single)b.lastEvent=b.committed

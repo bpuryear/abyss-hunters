@@ -39,3 +39,9 @@ A waypoint journal entry contains the tick, "waypoint", and a pair of integer ch
 0.38 identifies new Single battles with the offshore journal entry. It retains the departure code and replays accepted card and beat inputs at their simulation seconds. Old departure codes retain the earlier spacing and rules. Replaying the original scene restores its time tier even when the contact moves.
 
 Open ocean uses the ocean opening journal marker. Coastal drill retains offshore. Campaign and older Single saves retain their prior markers. Ship movement, scheduled delays and crew work are reconstructed from the seed and journal. Camera focus and temporary chart zoom remain local to the view. Continue opens the paused chart. Development snapshots between unreleased builds can replay differently if their layout changed.
+
+## Open ocean 0.42
+
+New Open ocean saves use v2 with the `ocean` marker and seed-dependent passage positions. Version 0.41 cannot load v2. Existing v1 Open ocean saves keep their original passages and remain v1 when saved again. Replayed watch logs gain Bergen’s incident reports. Coastal drill still uses v1.
+
+Run `node tools/ocean-legacy42.mjs` from a checkout with Git history through `c99594f` and tar installed. The [audit](evidence/core42/ocean-legacy.json) generated 48 v1 checkpoints across six seeds and both routes. All restored with matching movement and byte-identical journals. All 12 continuations matched their original outcomes and retained v1 after another tick. All 12 fresh v2 saves restored.

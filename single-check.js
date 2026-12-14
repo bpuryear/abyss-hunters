@@ -53,11 +53,14 @@ export function decodeBattle(raw){
     const packet=JSON.parse(raw)
     if(!Array.isArray(packet)||packet.length!==5)return null
     const [version,seed,time,inputs,check]=packet
-    if(version!==1||!Number.isInteger(seed)||seed<0||seed>0xffffffff||
+    if((version!==1&&version!==2)||!Number.isInteger(seed)||seed<0||seed>0xffffffff||
        !Number.isInteger(time)||time<0||!Array.isArray(inputs)||inputs.length>maxInputs)return null
     if(check!==checksum(JSON.stringify(packet.slice(0,4))))return null
     // An optional opening order precedes the first review frame.
-    const first=inputs[0],offshore=first?.[1]==='ocean'?'ocean':first?.[1]==='offshore',planned=offshore||first?.[1]==='plan'
+    const first=inputs[0],ocean=first?.[1]==='ocean'
+    if(version===2&&!ocean)return null
+    const offshore=ocean?(version===1?'ocean41':'ocean'):first?.[1]==='offshore'
+    const planned=offshore||first?.[1]==='plan'
     const code=planned?first[2]:0
     if(planned&&(!Array.isArray(first)||first.length!==3||first[0]!==0||
         !Number.isInteger(code)||code<0||code>=2*watches.length))return null
@@ -89,7 +92,8 @@ export function decodeBattle(raw){
 
 export function encodeBattle(s,inputs){
   if(!s.single||s.result)throw Error('No ongoing single battle')
-  const packet=[1,s.battle.c.seed,s.time,inputs]
+  const version=s.battle.bluewater&&!s.battle.legacyOcean?2:1
+  const packet=[version,s.battle.c.seed,s.time,inputs]
   packet.push(checksum(JSON.stringify(packet)))
   const raw=JSON.stringify(packet)
   const replay=decodeBattle(raw)

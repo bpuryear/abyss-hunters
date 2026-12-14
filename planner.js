@@ -26,7 +26,7 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
   }
   if(offshore){
     spreadFleet(s)
-    if(offshore==='ocean')openOcean(s)
+    if(offshore==='ocean'||offshore==='ocean41')openOcean(s,offshore==='ocean41')
     s.battle.wake=newWake()
   }
   if(watch){

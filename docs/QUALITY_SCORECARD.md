@@ -68,3 +68,9 @@ Engagement remains 1. The [crew matrix](evidence/core35/crew.txt) shows sensitiv
 - **Decisions.** [Route outcomes](evidence/core41/routes.txt) show that the same crew policy wins 256/256 North and 242/256 Outer in Open ocean. North is too forgiving under that policy. No engagement score increase.
 - **Art.** [Four vessel reviews](evidence/core41/models41.md) identified silhouette and material problems. Storm lighting still leaves hulls looking too clean. A distant vessel floated above the sea in the 1920 capture. The repeated view passed after the visibility change. Extreme angles can still reveal a sudden cutoff.
 - **Cost.** [Linux CPU measurements](evidence/core41/cpu41.md) show higher simulation and replay costs. Target M2 frame rates, extended stability and blind external preference remain unverified.
+
+## 0.42 · Route choice and watch reports
+
+- The [paired route test](evidence/core42/parity.md) improved the distribution of first finishes on previously unseen seeds. On the 256 holdout seeds, both routes still succeeded 242 times under one fixed policy. No evidence yet of increased human engagement. Tern's earlier scheduling bias remains.
+- Earlier debrief rows are reachable by scrolling or keyboard. A 0.41 review found Enter discarded focus. The revised [keyboard run](evidence/core42/checks.json) retained it. Two ship conditions now have separate labels. At short desktop heights the chart log opens from its header.
+- The planner initially placed North's marker on its distance. Compare [before](evidence/core42/plan-before.png) and [after](evidence/core42/plan.png). No new 3D model in this release. The visual comparison is internal. No external blind preference, target Mac benchmark or extended stability certification.
