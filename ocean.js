@@ -12,7 +12,55 @@ function vessel(ship = false) {
   const box=(c,w,h,l,...p)=>part(new T.BoxGeometry(w,h,l),c,...p)
   const rod=(c,r,h,...p)=>part(new T.CylinderGeometry(r,r,h,12),c,...p)
   const dark=0x20282c, grey=0x41494b, black=0x101820, white=0xc3cacc
-  if(ship){
+  if(ship==='gannet'){
+    // Gannet has a long raised casing, a raked two-tier sail with a painted
+    // gull, a copper-red lower hull and an X-shaped stern silhouette.
+    const slate=0x485256,oxide=0x913c27,ivory=0xe9dfc0
+    const stations=[[-63,0],[-62.5,2.1],[-61,4.1],[-58,5.7],[-54,6.6],[-48,7.1],
+      [-38,7.35],[13,7.35],[26,7.1],[36,6.4],[43,5.4],[52,3.2],[60,1.1],[63,0]]
+    const curve=stations.map(([z,r])=>new T.Vector2(r,z))
+    const arc=(start,end,color)=>part(new T.LatheGeometry(curve,60,start,end-start),color,0,0,0,Math.PI/2)
+    arc(-1.39,1.39,oxide)
+    arc(1.39,1.46,black)
+    arc(1.46,2*Math.PI-1.46,slate)
+    arc(2*Math.PI-1.46,2*Math.PI-1.39,black)
+    for(const [z,r] of stations.slice(3,-2))
+      part(new T.TorusGeometry(r,.045,6,64),black,0,0,z)
+    for(const [y,h,w,l,z,c] of [[6.9,2.1,4,45,-6,slate],[7.95,.25,3.5,42,-6,dark],
+        [8.9,3.7,3.2,16,-13,slate],[13,6,2.55,9.5,-16,dark],
+        [16,.36,2.48,9.35,-16,ivory],[16.48,.61,2.43,9.2,-16,dark]]){
+      const fairing=new T.CylinderGeometry(.94,1,h,48).scale(w,1,l)
+      const p=fairing.attributes.position
+      if(y>8)for(let i=0;i<p.count;i++)p.setZ(i,p.getZ(i)+p.getY(i)*.22)
+      fairing.computeVertexNormals()
+      part(fairing,c,0,y,z)
+    }
+    for(let j=-4;j<=4;j++){
+      const theta=j*.205
+      box(black,.51,.86,.28,2.42*Math.sin(theta),15,-15.56-9.08*Math.cos(theta),0,-theta*.5)
+    }
+    for(const [z,h,r] of [[-20,2.2,.24],[-17,4,.15],[-15,2.8,.31],[-12,1.2,.27]]){
+      rod(black,r,h,0,16.7+h/2,z)
+      rod(slate,r*1.28,.36,0,16.7+h,z)
+    }
+    for(const sign of [-1,1]){
+      for(const wing of [-1,1])
+        box(ivory,.17,.36,2.2,sign*2.44,13.28,-16+wing,.45*-wing)
+      for(let i=0;i<40;i++){
+        const z=-43+i*1.78
+        box(black,.17,.31,1.28,sign*4,6.24,z)
+      }
+      box(slate,7,.58,4.3,sign*7.9,1.45,-39,0,-sign*.36)
+      box(black,5,.13,2.8,sign*8.9,1.76,-38.68,0,-sign*.36)
+    }
+    for(let i=0;i<4;i++){
+      const angle=(2*i+1)*Math.PI/4
+      const fin=new T.BoxGeometry(7,.72,5.7)
+      const p=fin.attributes.position
+      for(let j=0;j<p.count;j++)p.setZ(j,p.getZ(j)*(1-.07*p.getX(j))+.47*p.getX(j))
+      part(fin,slate,7*Math.cos(angle),7*Math.sin(angle),49,0,0,angle)
+    }
+  } else if(ship){
     const red=0xb5442a,orange=0xe46924,navy=0x163b56,glass=0x183040,honey=0xf3c77e
     // Shape the stations of each strake. The bow narrows into a raked stem,
     // the beam carries aft into a broad transom, and the forecastle rises.
@@ -313,11 +361,12 @@ export function createOcean(canvas){
  const rim=new T.DirectionalLight(0x9ee8ff)
  rim.position.set(5,3,7)
  scene.add(rim)
- // Animate filtered illumination only on the ship, independent of chart state.
- for(const mesh of boat.children){
+ // Animate the same filtered light field for both vessels at their displayed depths.
+ function filteredLight(model,level){
+  for(const mesh of model.children){
    mesh.material.onBeforeCompile=shader=>{
      shader.uniforms.abyssClock=uniforms.t
-     shader.uniforms.surfaceLevel=uniforms.water
+     shader.uniforms.surfaceLevel=level
      shader.uniforms.rippleField=uniforms.noiseField
      shader.vertexShader='varying vec3 localHull;\n'+shader.vertexShader.replace('#include <begin_vertex>',
        '#include <begin_vertex>\n localHull=position;')
@@ -338,6 +387,8 @@ export function createOcean(canvas){
      `)
    }
  }
+ }
+ filteredLight(boat,uniforms.water)
  scene.add(boat,sun,ambient)
  scene.fog=new T.FogExp2(0x116276,.004)
  const dust=new Float32Array(10500)
@@ -408,11 +459,16 @@ export function createOcean(canvas){
      let m=contacts.get(c.id)
      if(!m){
        const silhouette=c.id==='C02'?'ferry':c.id==='C03'?'tug':'cargo'
-       m=vessel(kind==='ship' && silhouette)
+       m=vessel(kind==='ship'?silhouette:c.id==='C04'?'gannet':false)
+       if(kind==='sub'){
+         m.userData.level={value:0}
+         filteredLight(m,m.userData.level)
+       }
        contacts.set(c.id,m)
        scene.add(m)
      }
      m.visible=true
+     if(m.userData.level)m.userData.level.value=c.depth||0
      m.position.set(c.x-s.x,depth-(c.depth||0),s.y-c.y).applyAxisAngle(new T.Vector3(0,1,0),s.heading*Math.PI/180)
      m.rotation.order='YXZ'
      m.rotation.y=(s.heading-c.heading)*Math.PI/180

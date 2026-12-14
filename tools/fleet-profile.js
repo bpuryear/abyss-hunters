@@ -14,6 +14,11 @@ try{
    const draw=(await import('/ocean.js')).createOcean(canvas)
    // Fixed public tracks for silhouette review. No private scenario state.
    window.shot=(id,confidence=1)=>{
+     if(id==='C04'||id==='deep'){
+       const contacts=id==='C04'?[{id,kind:'sub',confidence,x:-35,y:-39,heading:174,depth:37}]:[]
+       draw({speed:6,storm:.18,x:0,y:0,heading:0,depth:65,contacts},3)
+       return
+     }
      const contacts=id?[{id,kind:'ship',confidence,x:id==="C03"?-99:-88,y:id==="C03"?-20:-36,heading:354,depth:0}]:[]
      draw({speed:6,storm:.18,x:0,y:0,heading:0,depth:0,contacts},3)
    }
@@ -22,6 +27,9 @@ try{
    await page.evaluate(([id,c])=>window.shot(id,c),[id,confidence])
    return page.screenshot({path:'results/fleet-'+(id||'clear')+'-'+confidence+'.png'})
  }
+ const deep=await capture('deep',0)
+ if((await capture('C04',1)).equals(deep))throw Error('Missing Gannet')
+ if(!(await capture('C04',.84)).equals(deep))throw Error('Low-confidence Gannet visible')
  const clear=await capture(null,0)
  for(const id of ['C01','C02','C03']){
    if((await capture(id,1)).equals(clear))throw Error('Missing vessel '+id)
