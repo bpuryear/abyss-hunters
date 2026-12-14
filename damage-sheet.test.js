@@ -105,3 +105,21 @@ test('Stores finishing during Helm repair prevents flooding on the final tick',(
   assert.deepEqual(s.battle.own,prediction.own)
   assert.deepEqual(s.battle.support,prediction.support)
 })
+
+test('dual crew assignments remain distinct and flooding holds support until drained',()=>{
+  const s=twice(),b=s.battle
+  b.own.rooms=[0,98,0];b.own.water=98
+  assert.ok(order(s,'support',1))
+  order(s,'priority',1)
+  order(s,'repair')
+  assert.match(damageSheet(s),/Main · Helm repair · 60s<br>Support · Quarters · 15s/)
+  assert.match(damageSheet(s),/Repair · Helm · 60s/)
+  assert.match(damageSheet(s,false,'support'),/Support · Quarters · 15s/)
+  b.own.rooms[1]=100;b.own.water=100
+  const html=damageSheet(s,false,'support')
+  assert.match(html,/Suspended · Quarters · 15s/)
+  assert.match(html,/Helm must drain below 50%/)
+  assert.doesNotMatch(html,/Resume to continue/)
+  order(s,'support',-1)
+  assert.doesNotMatch(damageSheet(s,false,'support'),/class="crewTag/)
+})

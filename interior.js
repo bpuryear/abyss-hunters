@@ -69,6 +69,8 @@ function createInspection(){
   rim.position.set(-6,9,6)
   scene.add(decks.main,decks.support,water.group,rim,new T.HemisphereLight(0xe2f2ff,0x887567,1.12))
   const ray=new T.Raycaster()
+  const anchor=new T.Vector3()
+  let projection=''
   let yaw=0,pitch=.12,focus=-1,drag,frame
   function draw(){
     if(!canvas.isConnected||!canvas.closest('dialog[open]'))return
@@ -85,6 +87,15 @@ function createInspection(){
     camera.lookAt(target,0,0)
     camera.updateProjectionMatrix()
     renderer.render(scene,camera)
+    const view=[w,h,focus,yaw,pitch].join(',')
+    if(view!==projection){
+      projection=view
+      const sheet=canvas.closest('#damageSheet')
+      decks.main.userData.rooms.forEach((room,i)=>{
+        const x=anchor.copy(room.position).project(camera).x
+        sheet.style.setProperty('--station'+i,(x+1)*50+'%')
+      })
+    }
   }
   function schedule(){
     cancelAnimationFrame(frame)
@@ -105,6 +116,7 @@ function createInspection(){
   }
   return (sheet,s)=>{
     const mount=sheet.querySelector('.cutawayScene')
+    projection=''
     mount.replaceChildren(canvas)
     const buttons=sheet.querySelectorAll('[data-room]')
     let rooms,time=s.time

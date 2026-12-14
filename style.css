@@ -761,3 +761,13 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
 #wakeResult{position:absolute;top:14px;left:50%;transform:translateX(-50%);padding:11px 15px;background:#0b1619ed;font:500 14px var(--mono);color:#98e5bb;border-top:2px solid;pointer-events:none}
 #wakeResult.miss{color:#ffd089}
 .photo #wakeResult{display:none}
+/* Deck assignments stay pinned to the projected room center during inspection. */
+.crewRail{position:relative;pointer-events:none}
+.crewTag{position:absolute;bottom:4px;left:clamp(120px,var(--anchor),100% - 120px);transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#071714f5;color:#bcf5d9;border:1px solid #5e9683;padding:3px 10px 5px;white-space:nowrap;font:500 13px var(--mono);box-shadow:0 1px 6px #0009}
+.crewTag[data-station="0"]{--anchor:var(--station0,17%)}
+.crewTag[data-station="1"]{--anchor:var(--station1,50%)}
+.crewTag[data-station="2"]{--anchor:var(--station2,83%)}
+.crewTag.held{color:#ffc097;border-color:#e28a69}
+.crewTag svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;stroke-linejoin:round}
+.crewTag:after{content:'';position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(to right,currentColor var(--progress),#344846 var(--progress))}
+#damageSheet .roomBar button.assigned:not([aria-pressed=true]){background:#18332e;border-color:#639983;color:#bcf5d9}

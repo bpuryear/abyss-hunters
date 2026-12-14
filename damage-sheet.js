@@ -60,7 +60,7 @@ function supportForecast(s,live){
     const {remaining,done,available,blocked}=supportState(s,i),on=a.active===i
     const canStart=available||on
     const forecast=canStart?waterPreview(s,undefined,i):null
-    const status=done?'Completed':blocked?(on?'Suspended · drains to resume':'Closed · paired section flooded'):b.lastOwn<0?'After first breach':remaining>a.left?'Need '+(remaining-a.left)+'s more crew time':!available?'Unavailable':
+    const status=done?'Completed':blocked?(on?'Suspended · '+modules(b.own)[i].name+' must drain below 50%':'Closed · paired section flooded'):b.lastOwn<0?'After first breach':remaining>a.left?'Need '+(remaining-a.left)+'s more crew time':!available?'Unavailable':
       forecast.lost?'Flooded at +'+clock(forecast.lost):
       (forecast.support.active===i?(forecast.stall?'Suspends in '+forecast.stall+'s · ':'Unfinished · '):'')+level(forecast.own)+' water'
     return `<div class="detailRow" data-bay="${i}">
@@ -71,7 +71,22 @@ function supportForecast(s,live){
     <div class="detailRow"><button data-support="-1" ${a.active<0?'disabled':''}>Pause assignment</button>
     <span>${supportSummary(s)||'Standing by'}</span><span>Current plan · ${outcome(s)}</span></div>
     ${rows.join('')}
-    <p>${live?'Running at 1×.':'Paused.'} ${!live&&a.active>=0?'Resume to continue. ':''}Jobs share ${a.left+a.progress.reduce((n,v)=>n+v,0)} seconds. At 50% water in the paired section, work stops until it drains. Switching jobs keeps progress.</p>`
+    <p>${live?'Running at 1×.':'Paused.'} ${!live&&a.active>=0&&!suspended(s)?'Resume to continue. ':''}Jobs share ${a.left+a.progress.reduce((n,v)=>n+v,0)} seconds. At 50% water in the paired section, work stops until it drains. Switching jobs keeps progress.</p>`
+}
+// The camera can inspect another compartment while the crew keeps working.
+function crewMarker(s,support,plan){
+  const b=s.battle,p=b.patch,a=b.support
+  const key=s.repairing?plan?.key:p?.remaining?p.key:null
+  const i=support?a.active:['drive','helm','trim'].indexOf(key)
+  if(i<0)return ''
+  const held=support&&suspended(s)
+  const left=support?supportState(s,i).remaining:s.repairing||p.remaining
+  const total=support?left+a.progress[i]:s.repairing?60:patchSeconds
+  const room=support?workrooms[i]:modules(b.own)[i].name
+  const action=held?'Suspended':support?'Support':p?.remaining?'Patch':b.own[key]===2?'Stabilize':'Repair'
+  const glyph=held?'<path d="M8 5v14M16 5v14"/>':'<path d="M21 8a6 6 0 0 1-8 6L6 21a2.2 2.2 0 0 1-3-3l7-7a6 6 0 0 1 7-8l-4 4 4 4 4-4Z"/>'
+  return `<span class="crewTag${held?' held':''}" data-station="${i}" style="--progress:${100*(total-left)/total}%">
+    <svg aria-hidden="true" viewBox="0 0 24 24">${glyph}</svg>${action} · ${room} · ${left}s</span>`
 }
 export function damageSheet(s,live=false,deck='main'){
   const b=s.battle,m=b.own,p=b.patch,offer=patchOffer(s),busy=s.repairing||p?.remaining
@@ -104,6 +119,7 @@ export function damageSheet(s,live=false,deck='main'){
   return `<section id="damageSheet" data-deck="${deck}">
     <div class="sheetLine"><strong>Sable · ${clock(s.time)}</strong><span>${support?'Main crew · '+(state==='Crew ready'?'Ready':state):state}</span><span>${s.repairs} kit${s.repairs===1?'':'s'} left</span><span>Boat water ${level(m)} · ${trend(m,s.repairing,b.pumping)}</span></div>
     <div class="cutawayScene">${diagram(modules(m),waterLevel(m)).replaceAll('watch-','sheet-')}</div>
+    <div class="crewRail">${crewMarker(s,support,plan)}</div>
     <div class="roomBar">
       ${rooms.map((bay,i)=>'<button disabled data-room="'+i+'" class="'+(bay.bad?'hurt':bay.assigned?'assigned':'')+(bay.leak?' linkedLeak':'')+'"><strong>'+bay.name+'</strong><span>'+bay.label+'</span></button>').join('')}
     </div>
@@ -111,9 +127,9 @@ export function damageSheet(s,live=false,deck='main'){
     <button class="sheetClock" data-act="sheetClock" disabled>Run 1×</button>
     <div class="sheetForecast">
     ${support?supportForecast(s,live):`<div class="detailRow headings"><span>Crew orders</span><span>Cost</span><span>Water at ${clock(Math.min(s.deadline,s.time+60))}</span></div>
-    <div class="detailRow"><strong>Current orders</strong><span>${supportSummary(s)||(busy?'Crew assigned':'No change')}</span><span>${outcome(s)}</span></div>
+    <div class="detailRow"><strong>Current orders</strong><span>Main · ${state}${supportSummary(s)?'<br>Support · '+supportSummary(s):''}</span><span>${outcome(s)}</span></div>
     ${choices.join('')}
-    <p>${live?'Running at 1×.':'Paused.'} Estimates exclude new damage. ${offer?'One patch per battle. '+offer.left+(live?'s to choose.':'s to choose after resuming.'):p?'Emergency patch used.':''}</p>`} </div>
+    <p>${live?'Running at 1×.':'Paused.'} Estimates exclude new damage. ${offer?'One patch per battle. '+offer.left+(live?'s to choose.':'s to choose after resuming.'):p?'Emergency patch used.':''} ${busy&&m[p?.remaining?p.key:plan?.key]===2?'Stabilization only. A leak will remain.':''}</p>`} </div>
   </section>`
 }
 
@@ -123,7 +139,7 @@ export function refreshSheet(sheet,s,live){
   sheet.querySelector('.sheetClock').textContent=live?'Pause':'Run 1×'
   const next=document.createElement('template')
   next.innerHTML=damageSheet(s,live,sheet.dataset.deck)
-  for(const part of ['.sheetLine','.sheetForecast']){
+  for(const part of ['.sheetLine','.sheetForecast','.crewRail']){
     const area=sheet.querySelector(part),fresh=next.content.querySelector(part)
     if(area.innerHTML!==fresh.innerHTML)area.replaceChildren(...fresh.childNodes)
   }
