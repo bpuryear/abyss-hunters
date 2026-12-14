@@ -1,0 +1,72 @@
+// Abstract compartment board. Each damage mark accelerates the flood clock.
+const names={drive:'Drive',helm:'Helm',trim:'Trim'}
+const keys=Object.keys(names)
+const effects={drive:'speed limited',helm:'slow turns',trim:'depth locked'}
+const full=600
+const marks=m=>m.drive+m.helm+m.trim
+const stage=m=>m.water>=full?'Lost':!marks(m)?(m.water?'Draining':'Dry'):
+  m.water>=420?'Critical':m.water>=240?'Rising':'Leaking'
+
+export function integrity(){
+  return {drive:0,helm:0,trim:0,water:0,work:0}
+}
+
+export function validIntegrity(m){
+  const between=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max
+  return !!m && typeof m==='object' && !Array.isArray(m) &&
+    keys.every(k=>between(m[k],2)) && between(m.water,full) && between(m.work,59)
+}
+
+export function breach(m,randomFloat){
+  if(m.water>=full)return ''
+  const available=keys.filter(k=>m[k]<2)
+  if(!available.length){
+    m.water=full
+    return 'Flooding overwhelmed the boat.'
+  }
+  const k=available[Math.min(available.length-1,Math.floor(randomFloat*available.length))]
+  m[k]++
+  if(marks(m)>=3 && m.water>=120){
+    m.water=full
+    return names[k]+' breached. Flooding overwhelmed the boat.'
+  }
+  return names[k]+(m[k]===2?' failed':' damaged')+' · '+effects[k]+'. Flooding.'
+}
+
+export function tickIntegrity(m,repairing){
+  if(m.water>=full)return ''
+  const prior=stage(m)
+  const n=marks(m)
+  // A crew at work slows the clock but cannot hold back a major flood.
+  const flow=n===0?-4:n===1?1:n===2?3:10
+  m.water=Math.max(0,Math.min(full,m.water+flow-(repairing?2:0)))
+  if(m.water===full)return 'Flooding overwhelmed the boat.'
+  m.work=repairing?m.work+1:0
+  if(m.work===60){
+    m.work=0
+    m.water=Math.max(0,m.water-180)
+    if(!n)return prior!==stage(m)?'Water level falling.':''
+    const worst=Math.max(...keys.map(k=>m[k]))
+    const k=keys.find(k=>m[k]===worst)
+    m[k]--
+    const state=m[k]?' stabilized':' restored'
+    return names[k]+state+(marks(m)?'. Leaks remain.':'. Leaks sealed.')
+  }
+  if(prior===stage(m))return ''
+  if(m.water===0 && !n)return 'Compartments dry.'
+  if(!n || flow<(repairing?2:0))return 'Water level falling.'
+  return stage(m)==='Critical'?'Flooding critical.':'Water rising.'
+}
+
+export function condition(m){
+  const lost=m.water>=full
+  const faults=keys.filter(k=>m[k]).map(k=>effects[k])
+  return {lost,speedLimited:!!m.drive,slowTurn:!!m.helm,depthLocked:!!m.trim,
+    flooding:!lost&&marks(m)>0,
+    summary:lost?'Boat lost':faults.length?'Flooding · '+faults.join(' · '):m.water?'Draining':'All clear'}
+}
+
+export function modules(m){
+  return [...keys.map(k=>({name:names[k],status:['Sound','Damaged','Failed'][m[k]],bad:!!m[k]})),
+    {name:'Water',status:stage(m),bad:!!marks(m)||!!m.water}]
+}
