@@ -27,3 +27,13 @@ test('interpolation follows shortest heading arc and keeps current disclosures',
   assert.deepEqual(view.contacts.map(c=>c.id),['C04','C03'])
   assert.deepEqual(s,original)
 })
+
+import {cameraEvent} from './playback.js'
+test('exterior events fire once, with own ship first and no switch at debrief',()=>{
+  const battle={lastOwn:39,lastFoe:24,sunk:true,ended:102}
+  const events=Array.from({length:110},(_,i)=>cameraEvent({time:i+1,battle})).filter(Boolean)
+  assert.deepEqual(events,[{id:'C04'},{id:null},{id:'C04'}])
+  assert.deepEqual(cameraEvent({time:39,battle:{...battle,lastFoe:39}}),{id:null})
+  assert.equal(cameraEvent({time:39,battle,result:'loss'}),undefined)
+  assert.equal(cameraEvent({time:39}),undefined)
+})

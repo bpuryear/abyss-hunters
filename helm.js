@@ -49,9 +49,9 @@ export function mountHelm(container,command){
   container.classList.add('helm-bank')
   container.innerHTML=`<div class="compass">${gyro()}</div>${instruments.map(panel).join('')}
     <section class="damage-panel">
-      <div class="dial-head"><span>Hull</span><span class="actual" id="hull"></span></div>
+      <div class="dial-head"><span>Sable · Hull</span><span class="actual" id="hull"></span></div>
       <div class="integrity"><div></div></div>
-      <button data-act="repair" title="Stop engines for 60 seconds and restore up to 25 hull points"></button>
+      <button data-act="repair"></button>
     </section>`
   const find=q=>container.querySelector(q)
   const compass=find('.gyro')
@@ -97,7 +97,6 @@ export function mountHelm(container,command){
     repair.title='Stop engines and assign the crew to repairs for one minute'
     repair.disabled=!!s.repairing||!s.repairs||s.hull===100&&!leak
     repair.textContent=s.repairing?'Repairing '+s.repairing+' s':'Repair ('+s.repairs+')'
-    if(s.battle)bar.style.width=leak?'35%':s.hull<50?'20%':s.hull<100?'65%':'100%'
-    if(leak)bar.style.background='#ef8969'
+    bar.parentElement.hidden=!!s.battle
   }
 }

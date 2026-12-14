@@ -56,3 +56,9 @@ Run `node tools/rival.js` on the development server for the two Rime outcomes an
 Press V for the exterior, then P for photo mode. Drag and scroll to compose the shot or choose a preset. In North Line, Switch boat changes the subject. Save PNG exports the viewport at full CSS resolution without instruments, even in Economy. P or Escape returns to the previous pause state. Switching tabs keeps the patrol paused.
 
 After building the standalone file, run `node tools/photo.js` for the surface pause, camera, download and clock checks. With the dev server running, `SEA=1 node tools/north.js` exercises the campaign exterior and compares two exports during flooding.
+
+## Following damage in North Line
+
+Press V to enter External. The upper-left caption identifies the boat on screen. The diagram always shows your boat, Sable. With **Exterior · Follow damage at 1×** enabled in Settings, the camera cuts to the affected boat and returns the clock to normal speed on a hit or when the rival begins to sink. Play continues. Use T to accelerate again. Turn off this setting for full manual camera and clock control. The chart leaves the chosen speed alone.
+
+After `npm run build && npm run offline`, run `node tools/director.js` to check the event frames, manual override and chart speed. Run `node tools/watch.js` for the 00:30 comparison.

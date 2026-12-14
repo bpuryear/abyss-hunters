@@ -47,3 +47,7 @@ A fixed-step patrol with limited seeded variation. The escape leg tests passage 
 ## Exterior time
 
 Pause holds the moment while the player inspects the scene. The camera can move independently. Photo mode temporarily hides the instruments, with five fixed angles and a free orbit. Returning retains the chosen viewpoint. Waterline is the starting view for silhouette contrast. Quarter shows more wake. Departures, impacts, damage and flooding use the same timeline in ordinary and photographic views. No photo changes campaign state.
+
+## Watching damage
+
+The external camera follows damage by default. Cuts preserve the chosen orbit and zoom. The chart keeps the player's selected rate. Switching to manual mode in Settings disables both automatic cuts and automatic speed changes. The subject caption stays on screen as crew reports change. The diagram remains tied to Sable. The newest open bay emits bubbles. After the crew seals it, another open bay can take over. These effects use the symbolic compartment order.

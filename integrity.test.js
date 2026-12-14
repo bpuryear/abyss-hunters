@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {integrity,breach,tickIntegrity,condition,modules,validIntegrity} from './integrity.js'
+import {leakBay,integrity,breach,tickIntegrity,condition,modules,validIntegrity} from './integrity.js'
 
 function run(m,seconds,repair=false){
   const events=[]
@@ -71,4 +71,21 @@ test('a further breach can overwhelm a boat already taking water',()=>{
   assert.match(breach(m,.1),/overwhelmed/)
   assert.equal(condition(m).lost,true)
   assert.deepEqual(modules(m).map(v=>v.name),['Drive','Helm','Trim','Water'])
+})
+
+test('bubble source follows the latest open bay and clears after repair',()=>{
+  const m=integrity()
+  assert.equal(leakBay(m),-1)
+  breach(m,.95)
+  assert.equal(leakBay(m),2)
+  breach(m,0)
+  const copy=structuredClone(m)
+  assert.equal(leakBay(copy),0)
+  assert(validIntegrity(copy))
+  assert(!validIntegrity({...copy,latest:'unknown'}))
+  run(copy,60,true)
+  assert.equal(leakBay(copy),2)
+  run(copy,60,true)
+  assert.equal(leakBay(copy),-1)
+  assert(validIntegrity(copy))
 })

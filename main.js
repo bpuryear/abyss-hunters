@@ -1,4 +1,4 @@
-import {sceneClock,publicFrame,exteriorPose} from './playback.js'
+import {cameraEvent,sceneClock,publicFrame,exteriorPose} from './playback.js'
 import {raceHold} from './rival.js'
 import {readFront,writeFront} from './checkpoint.js'
 import {diagram} from './diagram.js'
@@ -31,7 +31,7 @@ const checkpoint=readFront()
 let front=checkpoint.front??newFront()
 let port,pending
 try{port=decodeDock(localStorage.getItem(dockKey))}catch{port=null}
-let prefs={volume:.65,muted:false,assist:true,scale:100,stats:false,eco:false,...read('options')}
+let prefs={volume:.65,muted:false,assist:true,followHits:true,scale:100,stats:false,eco:false,...read('options')}
 let s,paused=false,rate=1,sound,render,external=false,acc=0,last=performance.now(),frames=[],updated=0
 function options(){
   document.documentElement.style.fontSize=16*prefs.scale/100+'px'
@@ -175,9 +175,17 @@ function refresh(){
   $('count').textContent=s.operation?s.operation.leg+' / 2 marked':s.phase==='escape'?'Recorder aboard':'Rival claim '+Math.floor(s.pressure)+'%'
   act('course').classList.remove('nextLeg')
   act('course').disabled=false
+  $('watch').hidden=!s.battle||!external
   $('battle').hidden=!s.battle
   if(s.battle){
     const b=s.battle, list=modules(b.own)
+    if(external){
+      const watching=$('watch')
+      const status=focusId?(b.sunk?'Sinking':condition(b.foe).flooding?'Flooding':b.foe.water?'Draining':'Under way'):condition(b.own).summary
+      watching.firstElementChild.textContent='Watching '+(focusId?b.rival:'Sable')
+      watching.lastElementChild.textContent=status
+      watching.classList.toggle('urgent',status.startsWith('Flooding')||status==='Sinking')
+    }
     $('objective').textContent=b.ended?'Secure the gold sector before time runs out.':
       'Contest '+s.goal.name+' and keep Sable afloat. Hold the sector when '+b.rival+' goes down.'
     $('report').textContent=b.report
@@ -451,11 +459,12 @@ const actions={
   settings:()=>{
     show('Settings',`<label>Volume<input id="volume" type="range" min="0" max="100" value="${prefs.volume*100}"></label>
     <label>Mute<input id="muted" type="checkbox"></label>
+    <label>Exterior · Follow damage at 1×<input id="followHits" type="checkbox"></label>
     <label>Pause on events<input id="assist" type="checkbox"></label>
     <label>Performance display<input id="statsOn" type="checkbox"></label>
     <label>Economy graphics · up to 480 px<input id="eco" type="checkbox"></label>
     <label>Interface size<select id="scale">${[90,100,110,120].map(x=>'<option value="'+x+'">'+x+'%</option>').join('')}</select></label>`)
-    for(const k of ['muted','assist','stats','eco']){
+    for(const k of ['muted','assist','followHits','stats','eco']){
       const el=$(k==='stats'?'statsOn':k);el.checked=prefs[k];el.onchange=()=>{prefs[k]=el.checked;options()}
     }
     $('scale').value=prefs.scale;$('scale').onchange=e=>{prefs.scale=+e.target.value;options()}
@@ -545,7 +554,16 @@ function tick(){
     summary()
     return
   }
-  if(s.battle)return
+  if(s.battle){
+    const event=external&&prefs.followHits&&cameraEvent(s)
+    if(event){
+      focusId=event.id
+      render.cut()
+      // End this compressed batch exactly on the event, then stay live.
+      if(rate>1){rate=1;acc=0}
+    }
+    return
+  }
   if(!prefs.assist)return
   const nearRecorder=phase==='recover'&&d>1100&&distance()<=1100&&s.speed>6
   const nearBuoy=s.operation&&phase===s.phase&&d>1100&&buoyApproach()

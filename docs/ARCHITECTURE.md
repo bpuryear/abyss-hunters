@@ -31,3 +31,5 @@ Helm assistance changes the ordered bearing against the current public stop. The
 ## 0.6
 
 The second route version adds rival.js. The crew receives the public stops, its own position, heading, speed and mechanical constraints. It cannot read player orders or position. Each step advances both progress registers. Hull loss has priority. After that a successful player finish beats a same-second rival completion. Relief resolves last. A rival that founders before the result cannot claim the sector. The chart projection now ends at the earlier of six minutes and relief.
+
+In the exterior, cameraEvent reads the current tick's public damage stamps after step. It ignores debrief and gives Sable priority. On a compressed cut the scheduler discards unspent frame time so the next render shows the event. The renderer moves to the public subject immediately. User-selected switches retain their normal travel. Optional latest on a compartment record identifies the latest open bay for graphics. Older records default to the first open bay. Campaign progression and load validation use the same integrity record.

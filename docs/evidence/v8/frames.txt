@@ -1,0 +1,4 @@
+auto 00:22 / 04:45 1× WATCHING GANNET Flooding Gannet hit. Trim damaged · depth locked. Flooding.
+auto 00:39 / 04:45 1× WATCHING SABLE Flooding · speed limited Sable hit. Drive damaged · speed limited. Flooding.
+manual 00:23 / 04:45 32× WATCHING SABLE All clear Gannet hit. Trim damaged · depth locked. Flooding.
+chart 00:22 / 04:45 32×  Gannet hit. Trim damaged · depth locked. Flooding.

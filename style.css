@@ -259,3 +259,10 @@ dialog.paper.war{width:min(94vw,724px);padding:1.2rem 1.65rem}
  .exterior #hint{max-width:43%;right:4px;font-size:.64rem}
 }
 @media(min-width:721px){.exterior #hint{font-size:max(.85rem,14px);white-space:normal;line-height:1.4;max-width:55%}}
+#watch{position:absolute;left:16px;top:16px;pointer-events:none;color:#eef2e7;text-shadow:0 1px 3px #000;line-height:1.4;max-width:46%;padding:.42rem .85rem;border-left:2px solid #b4ccc3;background:linear-gradient(90deg,#071414ce,#07141477 80%,transparent)}
+#watch span{font:500 .8rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
+#watch strong{display:block;font-weight:600;font-size:.96rem}
+#watch.urgent{border-color:var(--hot)}
+#watch.urgent strong{color:var(--hot)}
+@media(max-width:720px){#watch{top:6px;left:6px;max-width:calc(100% - 240px);padding:.32rem}#watch span{font-size:.68rem}#watch strong{font-size:.8rem}}
+#stats:not([hidden])~#watch{top:3.5rem}

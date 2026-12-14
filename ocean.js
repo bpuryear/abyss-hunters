@@ -1,3 +1,4 @@
+import {leakBay} from './integrity.js'
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 
@@ -416,18 +417,22 @@ function damagePlume(scene){
  plume.frustumCulled=false
  const light=new T.PointLight(0xffdeb0,0,74,1.7)
  scene.add(plume,light)
- let strike=null,last=-1,leakAt=null
- return function update(model,unit,s,when,water,t,height,flooded){
+ let strike=null,last=-1,leakAt=null,sourceBay=-1
+ return function update(model,unit,s,when,water,t,height,systems){
    plume.visible=false
    light.intensity=0
    if(!unit||!model?.visible){strike=null;leakAt=null;return 0}
-   if(!flooded||s.time<last)leakAt=null
-   else leakAt??=t-(s.time-when<5?0:7)
+   const bay=leakBay(systems)
+   const flooded=bay>=0
+   const z=flooded?[24,7,-19][bay]:0
+   if(!flooded||s.time<last||sourceBay!==bay)leakAt=null
+   sourceBay=bay
+   if(flooded)leakAt??=t-(s.time-when<5?0:7)
    if(s.time<last||when!==strike?.stamp)strike=null
    last=s.time
    const put=(v,x,y,z)=>v.set(x,y,z).applyEuler(model.rotation).add(model.position)
    if(!strike&&when>=0&&s.time>=when&&s.time-when<5){
-     const p=put(new T.Vector3(),0,6.4,18).applyAxisAngle(up,-s.heading*Math.PI/180)
+     const p=put(new T.Vector3(),0,6.4,z).applyAxisAngle(up,-s.heading*Math.PI/180)
      strike={stamp:when,t,x:s.x+p.x,y:s.y-p.z,depth:water-p.y}
    }
    const age=strike?t-strike.t:99
@@ -444,7 +449,7 @@ function damagePlume(scene){
    uniforms.age.value=age
    uniforms.leak.value=flooded?1:0
    uniforms.flowTime.value=t-(leakAt??t)
-   put(uniforms.source.value,0,7.5,18)
+   put(uniforms.source.value,0,7.5,z)
    uniforms.drift.value.set(0,0,(unit.speed||0)*.5144).applyAxisAngle(up,model.rotation.y)
    plume.visible=true
    return Math.exp(-age*3)
@@ -624,7 +629,7 @@ export function createOcean(canvas){
  const origin=new T.Vector3(),target=new T.Vector3()
  let transit=0,focusAngle=0,sunkAt=null,previousTime=-1,effects
  let previousOffset=-1
- let cached=''
+ let cached='',cut=false
  function render(s,t,eco=false,focusId=null,sidebar=0,wall=t,force=false,frozen=false){
 
    const w=canvas.clientWidth,h=canvas.clientHeight
@@ -658,8 +663,10 @@ export function createOcean(canvas){
    const blend=dt?1-Math.exp(-6*dt):1
    const step=dt?dt*1.65:1
    transit=T.MathUtils.clamp(transit+(focus?step:-step),0,1)
+   if(cut)transit=focus?1:0
    origin.copy(target).multiplyScalar(transit*transit*(3-2*transit))
    const angle=focus?(s.heading-focus.heading)*Math.PI/180:0
+   if(cut){focusAngle=angle;cut=false}
    focusAngle+=Math.atan2(Math.sin(angle-focusAngle),Math.cos(angle-focusAngle))*blend
    // Once an orbit settles a paused view needs no more GPU work.
    const settled=Math.abs(az-a)+Math.abs(el-e)+Math.abs(rad-r)<.0001 &&
@@ -746,8 +753,8 @@ export function createOcean(canvas){
    if(b||effects){
      effects??=[damagePlume(scene),damagePlume(scene)]
      const foe=s.contacts?.find(c=>c.id==='C04'&&publicTrack(c))
-     const ownFlash=effects[0](boat,b&&s,s,b?.lastOwn,depth,t,height,b?.own?.water)
-     const foeFlash=effects[1](contacts.get('C04'),b&&foe,s,b?.lastFoe,depth,t,height,b?.foe?.water||b?.sunk)
+     const ownFlash=effects[0](boat,b&&s,s,b?.lastOwn,depth,t,height,b?.own)
+     const foeFlash=effects[1](contacts.get('C04'),b&&foe,s,b?.lastFoe,depth,t,height,b?.foe)
      shake=(focus?foeFlash:ownFlash)*2
    }
    camera.position.y+=shake*Math.sin(t*79)
@@ -762,7 +769,9 @@ export function createOcean(canvas){
    az=a;el=e;rad=r
    cached=''
  }
+ render.cut=()=>{cut=true}
  render.reset=()=>{
+   cut=false
    render.preset('low')
    transit=0;focusAngle=0;last=undefined;sunkAt=null;previousTime=-1
    target.set(0,0,0)

@@ -38,3 +38,12 @@ export function exteriorPose(previous,current,fraction){
     blend(previous.contacts.find(old=>old.id===c.id),c,f))
   return view
 }
+
+// Observe public event stamps after every tick, including intermediate
+// ticks at high compression. Prefer own ship on a simultaneous breach.
+export function cameraEvent(s){
+  const b=s.battle
+  if(!b||s.result)return
+  if(b.lastOwn===s.time)return {id:null}
+  if(b.lastFoe===s.time||b.ended===s.time&&b.sunk)return {id:'C04'}
+}

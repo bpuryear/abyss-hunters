@@ -14,6 +14,7 @@ export function integrity(){
 export function validIntegrity(m){
   const between=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max
   return !!m && typeof m==='object' && !Array.isArray(m) &&
+    (m.latest===undefined||keys.includes(m.latest)&&m[m.latest]>0)&&
     keys.every(k=>between(m[k],2)) && between(m.water,full) && between(m.work,59)
 }
 
@@ -25,6 +26,7 @@ export function breach(m,randomFloat){
     return 'Flooding overwhelmed the boat.'
   }
   const k=available[Math.min(available.length-1,Math.floor(randomFloat*available.length))]
+  m.latest=k
   m[k]++
   if(marks(m)>=3 && m.water>=120){
     m.water=full
@@ -49,6 +51,7 @@ export function tickIntegrity(m,repairing){
     const worst=Math.max(...keys.map(k=>m[k]))
     const k=keys.find(k=>m[k]===worst)
     m[k]--
+    if(!m[k]&&m.latest===k)delete m.latest
     const state=m[k]?' stabilized':' restored'
     return names[k]+state+(marks(m)?'. Leaks remain.':'. Leaks sealed.')
   }
@@ -69,4 +72,12 @@ export function condition(m){
 export function modules(m){
   return [...keys.map(k=>({name:names[k],status:['Sound','Damaged','Failed'][m[k]],bad:!!m[k]})),
     {name:'Water',status:stage(m),bad:!!marks(m)||!!m.water}]
+}
+
+// Use the diagram's left-to-right order for the decorative plume.
+// Old patrol saves lack the last reported bay.
+export function leakBay(m){
+  if(!m)return -1
+  const recent=keys.indexOf(m.latest)
+  return recent>=0&&m[m.latest]?recent:keys.findIndex(k=>m[k]>0)
 }
