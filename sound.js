@@ -109,6 +109,33 @@ export function createSound() {
     } else if (name === 'save') {
       note(master, 440, .063, 0, .28)
       note(master, 660, .052, .065, .37)
+    } else if (name === 'departure') {
+      // A latch, a rolling mechanical vibration, then a softer second clunk.
+      burst(master, 1120, .68, .18)
+      burst(master, 177, 1.5, 1.15)
+      note(master, 73, .21, .018, 1.2, 102, .095)
+      note(master, 147, .079, .026, .91, 203, .09)
+      note(master, 240, .12, .32, .23, 82)
+    } else if (name === 'impact') {
+      // Diffuse, low-pitched onset, then two widely spaced reflections.
+      burst(master, 145, 2.1, 2.35)
+      note(master, 86, .32, .01, 2.2, 37, .044)
+      note(pan(master, -.6), 117, .14, .18, 1.7, 48, .08)
+      note(pan(master, .54), 92, .11, .37, 2.4, 51, .12)
+    } else if (name === 'breach') {
+      // Leave the alarm to the automatic hull-loss alert.
+      burst(master, 870, 1.08, .29)
+      note(master, 324, .23, 0, .44, 76, .003)
+      note(master, 509, .10, .036, .74, 366)
+      for (const side of [-1, 1]) {
+        const spray = envelope(pan(master, side * .74), .72, ctx.currentTime, .23, 3)
+        hiss(spray, 1600 + side * 350, .68, 3 + side, 3)
+      }
+    } else if (name === 'clear') {
+      burst(master, 1840, .18, .29)
+      note(master, 660, .12, .02, .54)
+      note(master, 495, .11, .17, .94)
+      note(master, 991, .038, .17, .63)
     } else if (['start', 'win', 'loss'].includes(name)) {
       const chord = {start: [110, 165, 246.94], win: [110, 220, 329.63, 415.3], loss: [130.81, 98, 61.74]}[name]
       chord.forEach((hz, i) => {
