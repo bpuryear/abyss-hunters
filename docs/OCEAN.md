@@ -37,3 +37,12 @@ for (const depth of [38, 0]) {
 ## Second pass
 
 After two losses in [blind still review](QUALITY_SCORECARD.md), rotate octave coordinates, use trilinear mip filtering, average distant facets into haze, add a rim light and sample a moving light pattern on the vessel. The isolated timings in [PERFORMANCE.md](PERFORMANCE.md) supersede the intermediate measurements above for the current build. The game keeps full detail until the player opts into economy graphics.
+
+## 0.15 · Wave field and trial results
+The [research log](WATER_RESEARCH.md) records the open-source comparisons. A single analytic field now drives water height, surface normals and a 21-patch heave and inclination estimate. Phase is chart anchored, so yaw and translation change the sample position. The vessel footprint uses an analytic area integral per patch. Roll and pitch are smoothly limited for presentation. Tests compare the predicted orientation with 40,320 midpoint samples for each of four cases. They do not validate actual sea trials.
+
+The WebGL2 vertex check covered 2,400 positions and conditions. Maximum height discrepancy was 0.00057 m, below the 0.02 m threshold. This measures CPU versus GPU arithmetic before triangle interpolation. It does not measure the distance from the hull to the displaced mesh. The game still samples a mean plane to decide when the camera changes medium.
+
+At 960 × 540 in Chromium SwiftShader, tools/sea-profile.js forces a synchronous pixel read after each draw. There are six samples per depth, including cold start, with the median of the final five used as a rough diagnostic. The baseline medians were 235 ms underwater and 1,382 ms above. The release run was slower at 364 ms underwater and 1,915 ms above. These tiny samples have high host variance. Neither the reported timings nor the visual tests establish M2 performance. Logs include the two rejected underwater passes for comparison.
+
+An immediate repeat on the same release measured 249.5 ms underwater and 1,382.2 ms at the surface. This leaves the net performance impact inconclusive. Both runs are well below real-time responsiveness on the software renderer.

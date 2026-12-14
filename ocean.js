@@ -1,3 +1,5 @@
+import {floatPose,seaShader as swell} from './float.js'
+import {squall} from './squall.js'
 import {coastRange} from './horizon.js'
 import {regions,vesselFor} from './regions.js'
 import {historical} from './historical.js'
@@ -249,21 +251,13 @@ vec3 deep(vec3 d){
 }
 ${skyShader}
 `
-const swell = `
-vec3 wave(vec2 v,vec2 k,float a,float w){
- float phase=dot(v,k)+w*t;
- return a*vec3(sin(phase),k*cos(phase));
-}
-vec3 sea(vec2 v){
- return (1.+storm*2.)*(wave(v,vec2(.17,.07),.65,1.26)+wave(v,vec2(-.07,.28),.35,1.64)
- +wave(v,vec2(.55,.21),.17,2.42)+wave(v,vec2(-.54,.62),.11,2.88)+wave(v,vec2(.67,-1.3),.06,3.7));
-}`
 // Away from the waterline, a ray/water intersection avoids drawing a displaced
 // grid edge-on. Refine once against actual wave height. Retain displaced geometry
 // for surface silhouettes and close crossings.
 const surface = common+swell+`
 uniform int hullCount;
 uniform vec4 hulls[3];
+uniform vec2 wakeProfile[3];
 void main(){
  vec3 d=normalize(p-cameraPosition);
  vec3 pos=p;
@@ -275,10 +269,11 @@ void main(){
    pos=cameraPosition+d*((dy+sea(plane.xz).x)/d.y);
  #endif
  vec2 uv=pos.xz;
- vec3 h=sea(uv);
- float detail=fb(uv*1.8+t*.48);
+ vec4 h=sea(uv);
+ vec2 chartPos=worldWater(uv);
+ float detail=fb(chartPos*1.8+t*.48);
  float farWater=smoothstep(65.,270.,distance(pos,cameraPosition));
- vec2 slope=h.yz+vec2(detail-.5,fb(uv*2.5-t*.47)-.5)*(.68-.5*farWater);
+ vec2 slope=h.yz+vec2(detail-.5,fb(chartPos*2.5-t*.47)-.5)*(.68-.5*farWater);
  vec3 N=normalize(vec3(-slope.x,1.,-slope.y));
  vec3 r=reflect(d,N);
  float f=pow(1.-abs(dot(N,d)),4.);
@@ -290,22 +285,28 @@ void main(){
    c=mix(vec3(.017,.094,.126)+vec3(.02,.045,.054)*h.x,sky(r),.15+.72*f);
    float wake=abs(abs(uv.x)-(5.+max(0.,uv.y+32.)*.089));
    float foam=(1.-smoothstep(0.,6.,wake))*smoothstep(-55.,-40.,uv.y)*(1.-smoothstep(40.,210.,uv.y))*min(speed*.13,1.)*(1.-smoothstep(4.,13.,water));
-   // Local wave breaks hug each visible hull. The public tracks have no
-   // speed field, so never draw a long moving wake for a stationary tug.
+   // Tracks without published motion displace water but leave no trailing foam.
    for(int i=0;i<hullCount;i++){
      vec4 hull=hulls[i];
      vec2 dp=uv-hull.xy;
      float cs=cos(hull.z),sn=sin(hull.z);
      float along=dot(dp,vec2(sn,cs))/hull.w;
      float side=abs(dot(dp,vec2(cs,-sn)));
-     float beam=hull.w<20.?5.5:hull.w*.165;
+     float beam=wakeProfile[i].x;
+     float motion=wakeProfile[i].y;
+     float astern=(along-1.)*hull.w;
+     float tail=smoothstep(-8.,6.,astern)*(1.-smoothstep(15.,65.+125.*motion,astern));
+     float spread=beam*.58+max(0.,astern)*.145;
+     float wash=1.-smoothstep(0.,spread+1.,side);
+     float curl=1.-smoothstep(.2,4.5,abs(side-spread));
+     foam+=motion*tail*(.75*wash+.45*curl);
      float edge=beam*(1.-.99*pow(max(0.,-along-.48)/.52,2.));
      float band=1.-smoothstep(.85,1.08,abs(along));
      foam+=.81*band*(1.-smoothstep(0.,4.,abs(side-edge)));
      c*=1.-.4*band*(1.-smoothstep(beam,beam+11.,side));
    }
-   float streak=n(uv*vec2(.49,2.4)+t*.29);
-   float lace=detail+.17*(streak-.45)+foam*.8+max(0.,h.x-.45)*.32;
+   float streak=n(chartPos*vec2(.49,2.4)+t*.29);
+   float lace=detail+.17*(streak-.45)+foam*.8+smoothstep(.036,.24,h.w)*.29+max(0.,h.x-.7)*.12;
    float whitecap=smoothstep(.77,1.27,lace);
    vec3 lightDirection=normalize(vec3(-.55,.16,-.9));
    float sparkle=pow(max(0.,dot(r,lightDirection)),235.)*(1.-storm);
@@ -533,7 +534,7 @@ function surveySpar(scene){
    if(distance>(below>0?270:1450))return
    root.visible=true
    tower.visible=below<10
-   const a=.17*p.x+.07*p.z+1.26*t,b=-.07*p.x+.28*p.z+1.64*t
+   const a=.17*goal.x-.07*goal.y+1.26*t,b=-.07*goal.x-.28*goal.y+1.64*t
    const swell=1+2*storm
    p.y+=swell*(.65*Math.sin(a)+.35*Math.sin(b))
    root.rotation.z=swell*(.065*Math.cos(a)-.013*Math.cos(b))
@@ -561,6 +562,8 @@ export function createOcean(canvas){
  noise.wrapS=noise.wrapT=T.RepeatWrapping
  noise.needsUpdate=true
  uniforms.noiseField={value:noise}
+ uniforms.seaFrame={value:new T.Vector4(0,0,1,0)}
+ uniforms.wakeProfile={value:Array.from({length:3},()=>new T.Vector2())}
  uniforms.hullCount={value:0}
  uniforms.hulls={value:Array.from({length:3},()=>new T.Vector4())}
  function environment(geometry,vertexShader,fragmentShader){
@@ -622,6 +625,7 @@ export function createOcean(canvas){
  }
  }
  let boat=baseBoat
+ const rain=squall(scene)
  const models=new Map(),fires=new Map(),stock=new Map()
  let coast,coastKey
  function periodModel(c,id){
@@ -733,6 +737,8 @@ export function createOcean(canvas){
    waterMesh.position.copy(origin)
    const below=depth-camera.position.y,submerged=below>0
    const sink=.23+.77*Math.exp(-Math.max(below,0)*.006)
+   const heading=(s.heading??0)*Math.PI/180
+   uniforms.seaFrame.value.set(s.x??0,-(s.y??0),Math.cos(heading),Math.sin(heading))
    uniforms.water.value=depth
    uniforms.sink.value=sink
    uniforms.storm.value=s.storm??0
@@ -771,8 +777,12 @@ export function createOcean(canvas){
    ambient.intensity=2.5*sink
    scene.fog.color.setHex(submerged?0x106a83:0xc1c8cd).multiplyScalar(sink)
    scene.fog.density=submerged?.0045:.00072
-   boat.rotation.z=.045*Math.sin(t*.88)*Math.exp(-s.depth*.1)
-   boat.position.y=.55*Math.sin(t*1.26)*Math.exp(-s.depth*.1)
+   const own=vesselFor(b?.c,'Sable')
+   const float=floatPose(s.x??0,-(s.y??0),-heading,own?.length??105,own?.beam??10,t,uniforms.storm.value)
+   const buoyancy=Math.exp(-s.depth*.1)
+   boat.rotation.z=float.roll*buoyancy
+   boat.rotation.x=float.pitch*buoyancy
+   boat.position.y=float.heave*buoyancy
    contacts.forEach(m=>m.visible=false)
    for(const update of fires.values())update(null,null,t,height,depth,s.time)
    uniforms.hullCount.value=0
@@ -814,16 +824,18 @@ export function createOcean(canvas){
      m.rotation.y=(s.heading-c.heading)*Math.PI/180
      if(kind==='ship'){
        const index=uniforms.hullCount.value
+       const unit=vesselFor(b?.c,c.id)
+       const length=unit?.length??(c.id==='C03'?37:c.id==='C02'?126:110)
+       const beam=unit?.beam??(length<40?11:length*.165)
        if(index<3&&m.position.distanceTo(origin)<800&&descent(c)<5){
-         const length=vesselFor(b?.c,c.id)?.length??(c.id==='C03'?37:c.id==='C02'?126:110)
          uniforms.hulls.value[index].set(m.position.x,m.position.z,m.rotation.y,length/2)
+         uniforms.wakeProfile.value[index].set(beam/2,Math.min(1,(c.speed??0)/12))
          uniforms.hullCount.value++
        }
-       const motion=(c.id==='C03'?1:.45)*(.5+uniforms.storm.value)
-       const phase=t*.88+m.position.x*.017+m.position.z*.007
-       m.rotation.z=.078*motion*Math.sin(phase)
-       m.rotation.x=.027*motion*Math.cos(phase*1.37)
-       m.position.y+=.68*motion*Math.sin(phase*1.5)
+       const pose=floatPose(c.x,-c.y,-c.heading*Math.PI/180,length,beam,t,uniforms.storm.value)
+       m.rotation.z=pose.roll
+       m.rotation.x=pose.pitch
+       m.position.y+=pose.heave
      }
      if(c.loss){
        if(kind==='ship'){
@@ -848,6 +860,7 @@ export function createOcean(canvas){
    camera.position.y+=shake*Math.sin(t*79)
    camera.lookAt(origin.x-6*Math.sin(focusAngle)+shake*Math.cos(t*53),
      origin.y+(focus?.kind==='site'?9:3)+shake*Math.sin(t*61),origin.z-6*Math.cos(focusAngle))
+   rain(camera,t,s.storm,submerged,eco)
    renderer.render(scene,camera)
  }
  render.preset=pose=>{

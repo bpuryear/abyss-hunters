@@ -1,3 +1,4 @@
+import {pilotGate,seaState,weatherAt} from './weather.js'
 import {setTraffic,moveTransit,blocked,switchRoute} from './traffic.js'
 import {periodOrder,regions,vesselFor} from './regions.js'
 // A separate fictional campaign. Every unit in the sector is public.
@@ -21,14 +22,17 @@ export function validFleet(c){
     (c.result==='win')===c.fleet.slice(0,3).every(n=>n===2)
 }
 export const status=v=>v.loss===2?v.kind==='site'?'Offline':'Lost':v.loss?'Damaged':v.kind==='site'?'Online':'Under way'
-export function assemble(s,legacy=false){
+export function assemble(s,legacy=false,version=6){
   const b=s.battle,c=b.c,i=b.index
   if(!roster[i]?.task||c.fleet[i]===2||c.result)throw Error('Assignment unavailable')
   const exit=['North passage','West sound','South channel'][i]
   const offset=s.seed%220
   const region=regions[c.region]
-  if(region)s.storm=region.weather
-  const goal={name:exit,x:[540,-1200,920][i],y:[1380,630,-960][i]+offset,radius:330,hold:12}
+  delete b.weather
+  if(region&&!legacy&&version===6)b.weather=seaState(c,i)
+  if(region)s.storm=weatherAt(c,b.weather,0)
+  let goal={name:exit,x:[540,-1200,920][i],y:[1380,630,-960][i]+offset,radius:330,hold:12}
+  if(b.weather)goal=pilotGate(goal,b.weather)
   const positions=[[850,65,290,6,44],[-850,1150,94,8,0], [1350,1460,0,0,0],[-620,810,94,8,0]]
   s.contacts=roster.flatMap(({id,name,role,kind},j)=>{
     if(c.fleet[j]===2&&kind!=='site')return []
@@ -47,10 +51,10 @@ export function assemble(s,legacy=false){
 }
 export function validSortie(s){
   const b=s.battle,c=b.c
-  if(!validFleet(c)||b.race!==undefined||b.times!==undefined||b.sunk||s.phase!=='contact'||![4,5].includes(b.version)||b.index>2||c.fleet[b.index]===2||typeof b.guided!=='boolean')return false
+  if(!validFleet(c)||b.race!==undefined||b.times!==undefined||b.sunk||s.phase!=='contact'||![4,5,6].includes(b.version)||b.index>2||c.fleet[b.index]===2||typeof b.guided!=='boolean')return false
   const ref={seed:s.seed,battle:{c,index:b.index}}
-  assemble(ref,b.version===4)
-  if(b.version!==ref.battle.version)return false
+  assemble(ref,b.version===4,b.version)
+  if(b.weather!==ref.battle.weather||b.version!==ref.battle.version)return false
   if(b.traffic?.diverted&&ref.battle.traffic)switchRoute(ref)
   if(JSON.stringify(b.traffic)!==JSON.stringify(ref.battle.traffic))return false
   if(b.traffic){
@@ -161,7 +165,7 @@ export function nextDay(c,s){
     Object.assign(n,{hull:100,ammo:6,repairs:2})
     delete n.systems
     if(n.fleet[1]!==2)n.fleet=n.fleet.map(v=>v===1?0:v)
-    n.report='Sable refitted.'+(n.fleet[1]===2?'':' Enemy supply crews repaired survivors.')
+    n.report='Sable refitted.'+(n.fleet[1]===2||!c.fleet.includes(1)?'':' Enemy supply crews repaired survivors.')
   }
   if(!n.hull){n.result='loss';n.reason='Sable was lost.'}
   else if(n.fleet.slice(0,3).every(v=>v===2)){n.result='win';n.reason='All three assignments complete.'}

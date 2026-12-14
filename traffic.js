@@ -1,3 +1,4 @@
+import {pilotGate} from './weather.js'
 // Public harbour schedule. Only the main lane has right-of-way traffic.
 import {fleets} from './regions.js'
 
@@ -18,8 +19,8 @@ export function setTraffic(s){
   const tide=((s.seed%7)-3)*42
   const alternate={name:['Outer reach','North road','East road'][b.index],
     x:[-375,-670,1670+tide][b.index],y:[1550+tide,1620+tide,-450][b.index],radius:290,hold:12}
-  b.traffic={...plan,alternate,main:{...s.goal},diverted:false}
-  b.version=5
+  b.traffic={...plan,alternate:b.weather?pilotGate(alternate,b.weather):alternate,main:{...s.goal},diverted:false}
+  b.version=b.weather?6:5
   const speed=660/(plan.opens-plan.closes)/.514444
   const track={id:'P'+plan.slot,name:'Transit',role:'Traffic',kind:ship.kind,
     heading:b.index===2?180:90,speed,depth:0,confidence:1,loss:0,hit:-100}

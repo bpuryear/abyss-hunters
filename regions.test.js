@@ -1,3 +1,4 @@
+import {seaState,weatherAt} from './weather.js'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {regions,fleets,periodOrder} from './regions.js'
@@ -44,7 +45,7 @@ test('period and initial weather survive active saves across all assignments',()
    const s=sortie(c,job)
    order(s,'fire')
    step(s)
-   assert(Math.abs(s.storm-regions[region].weather)<.001)
+   assert.equal(s.storm,weatherAt(c,seaState(c,job),1))
    const store={getItem(k){return this[k]},setItem(k,v){this[k]=v}}
    assert(savePatrol(s,store))
    assert.deepEqual(loadPatrol(store).state,s)

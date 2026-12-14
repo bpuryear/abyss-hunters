@@ -62,3 +62,6 @@ Three reviewers looked for footage. YouTube access failed, as did Steam and Micr
 
 ## Geography and period cast
 See [Natural Earth clipping and license](COASTS.md), [wartime estimates](WWII.md) and [1917 and 1987 estimates](LATE.md). The class capsules are provisional. The shoreline data is generalized modern land. No bathymetry, historical reclamation or measured elevations are included.
+
+## Water rendering and dynamics
+[Water research](WATER_RESEARCH.md) reviews Crest, GodotOceanWaves, Namhae Sail, Contril, a Three.js FFT sample, OpenMW and two WebGL approaches to underwater lighting. See the report for individual source links, provenance, performance tradeoffs and unsuccessful trials.

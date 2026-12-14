@@ -363,3 +363,26 @@ dialog.paper.folioPage{width:min(94vw,1270px);padding:1rem 1.55rem}
 #battle:has(#traffic:not([hidden])) :is(#report,.stamp,#cutaway,#faults,#detailOrder,#repairEffect){order:1}
 #battle:has(#traffic:not([hidden])) #report:empty{display:none}
 #battle:has(#traffic:not([hidden])) [data-act=fire]{margin:.25rem 0}
+dialog.paper.war:has(.met){width:min(94vw,1010px);padding:1rem 1.5rem}
+.met{width:100%;border-collapse:collapse;table-layout:fixed;font:500 .84rem var(--mono);color:#253832}
+.met :is(td,th){text-align:center;padding:.45rem .22rem}
+.met thead{border-block:1px solid #465448;text-transform:uppercase;font-size:.75rem;letter-spacing:.04em}
+.met th:first-child{width:38%;text-align:left}
+.met tbody th{font:600 .96rem/1.35 var(--display);padding-top:.68rem}
+.met th small{display:block;font-weight:400;font-size:.8rem}
+.met th:last-child{width:12%}
+.met td:last-child button{padding:.62rem .25rem;margin:0;color:#fff9dc;font-size:.84rem}
+.met [aria-current]{background:#22443812;border-inline:1px solid #435d4c}
+.met th[aria-current]{background:#254538;color:#fff9dc}
+.met .shipping td{text-align:left;font-size:.78rem;border-bottom:1px solid #4250477a;padding:.1rem .22rem .55rem;color:#534328}
+.met .Calm{color:#185241}
+.met .Gale{color:#8b351c;font-weight:bold}
+.met .past,.met .complete{color:#61665a}
+.met .complete{border-bottom:1px solid #4250477a}
+.war .metKey{font-size:.84rem}
+@media(max-height:780px){
+ .war:has(.met) p{font-size:.84rem;margin:.42rem 0}
+ .met tbody th{padding-block:.42rem .18rem}
+ .met .shipping td{padding-bottom:.32rem}
+ .war:has(.met) h2{margin-bottom:.6rem}
+}

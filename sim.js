@@ -1,3 +1,4 @@
+import {weatherAt} from './weather.js'
 import {switchRoute} from './traffic.js'
 import {regions} from './regions.js'
 import {openBay,condition,tickIntegrity} from './integrity.js'
@@ -296,7 +297,7 @@ export function step(s) {
   if (s.phase==='escape' && !s.rescue) offerRescue(s)
   s.time++
   const weather=regions[s.battle?.c.region]?.weather
-  s.storm=weather!==undefined?weather+.23*Math.sin(s.time/175)**2:s.operation ? .8+.16*Math.sin(s.time/155) : .35+.6*Math.sin(s.time/570)**2
+  s.storm=weather!==undefined?weatherAt(s.battle.c,s.battle.weather,s.time):s.operation ? .8+.16*Math.sin(s.time/155) : .35+.6*Math.sin(s.time/570)**2
   if (!s.operation && s.time===450) report(s,'Heavy seas building. Stay at least 15 m below.')
   const working=!!s.repairing
   helm(s)

@@ -4,6 +4,8 @@ In a desktop browser open **Historical theatres**, select a year, then choose **
 
 Select any vessel in the register and choose **Inspect 3D model** to orbit, zoom and compare three cosmetic damage stages. The register includes 36 vessel entries. Four recurring vessels and one facility share the area with a passing ship. Five transit entries per theatre rotate through the schedule. The historical casts share fictional callsigns, orders, and a common real-time ruleset. Historical dimensions are approximate. See [coast sources](docs/COASTS.md), [WWII](docs/WWII.md) and [other eras](docs/LATE.md).
 
+Use the five-day forecast to plan patrols and refits. Calm seas move both return circles 375 m closer. Gales move them 400 m farther out and bring heavy surface rain. **Sail today** starts the selected assignment. [See the orders screen](docs/evidence/v15/weather-week.png) and [gale](docs/evidence/v15/weather-rain.png).
+
 Read the crossing time on the orders sheet. In historical patrols, the ship marked **Transit** has right of way. It is available for observation in External. A red cross marks a closed passage. Wait for it to clear or use **Steer to** to change to the dashed return circle. Switching routes engages helm assistance and resets your 12-second hold. [View the chart](docs/evidence/v14/era-chart.png) or [see passing traffic](docs/evidence/v14/era-transit.png).
 
 Breakwater on the title screen opens a separate fictional operation. During a patrol click a unit on the chart or in the orders sheet, and choose External for a close view. Changing focus leaves an existing order committed. The ship diagram always describes Sable. The separate North Line mode offers a longer campaign.
@@ -92,3 +94,8 @@ Run `node tools/reserve.js` after building the offline game to replay both refit
 ## Desktop release checks
 
 Run `npm test`, `npm run build` and `npm run offline`. Then run `node tools/standalone.js`, `node tools/breakwater.js`, `SEA=1 node tools/breakwater.js` and `node tools/periods.js`. The last check visits all four theatre sheets, verifies reload, opens a transit model and inspects a Pacific patrol. Browser scripts expect Chromium at /usr/bin/chromium unless CHROME is set.
+
+
+## Sea and forecast checks
+
+[Water research](docs/WATER_RESEARCH.md) covers the public sources and the implementation choices. Run `node tools/wave-check.js` for the WebGL2 vertex comparison. With a dev server at port 3000, `node tools/sea-profile.js` renders the fixed exterior benchmark. Run `node tools/weather.js` against the standalone build to verify the forecast and a gale after reload. Use `node tools/weather-balance.mjs` to compare assignment choices and set HELM to 20 or 28 to vary the speed order.

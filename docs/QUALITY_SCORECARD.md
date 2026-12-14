@@ -41,3 +41,6 @@ The original interface failed the user's art direction review. Independent agent
 
 ### 0.14 review
 Campaign variation stays at prototype quality. Seventeen paired patrols favored only the alternate exit, but a single mission order still dominates the campaign. Automated desktop evidence and agent criticism cannot establish human replay preference. See PLAYTESTS.md for losses and sample definitions. Hardware and commercial comparisons remain open.
+
+### 0.15 review
+Two blind underwater losses and one internal surface tie. The new hull animation has numerical coverage but no blind motion win. Performance remains open. The forecast beats the old fixed-order strategy in the independent standard-speed sample. Both policies win every sampled campaign at full speed. This gap prevents a campaign quality promotion.

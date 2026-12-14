@@ -154,7 +154,7 @@ function rows(el,lines){
   }))
 }
 function refresh(){
-  $('weather').textContent=s.storm>.7?'Heavy seas':'Moderate seas'
+  $('weather').textContent=s.battle?.weather?(s.battle.weather==='Gale'?'Gale · outer return':s.battle.weather==='Calm'?'Calm · near return':'Settled seas'):s.storm>.7?'Heavy seas':'Moderate seas'
   $('clock').textContent=clock(s.time)+' / '+clock(s.deadline)
   const icon=paused?'play':'pause'
   if(act('pause').dataset.icon!==icon){

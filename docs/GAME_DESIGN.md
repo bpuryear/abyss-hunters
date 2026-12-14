@@ -62,3 +62,6 @@ Select a year in the desktop atlas. Each of three sea areas leads to a correspon
 
 ## Passage traffic
 Historical assignments show the booked crossing and period vessel before deployment. The main circle closes for the crossing. Its continuous hold resets, including a hold in progress when traffic arrives. The selected destination is gold. The other is mint and dashed. Steering to the alternate is optional and reversible while propulsion is available. The daybook records which route was selected at the end. Transit vessels remain outside combat. Their shipping schedule is independent of player actions.
+
+## Five-day sea forecast
+The historical orders sheet publishes three area forecasts for each of five days. A seeded weather front passes through the areas and stalls for one day. Each refit consumes the current day. Both return circles in calm water are 375 m nearer than normal. Gales push both out 400 m. Crossing schedules stay public. The passing vessel uses the actual gate chosen for the day's main passage. The distances are fictional rules and are independent of visual ship motion.

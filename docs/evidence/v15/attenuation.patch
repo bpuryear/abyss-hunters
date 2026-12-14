@@ -1,0 +1,53 @@
+--- a/ocean.js
++++ b/ocean.js
+@@ -601,12 +601,16 @@
+  function filteredLight(model,level){
+   for(const mesh of model.children){
+    mesh.material.onBeforeCompile=shader=>{
++     shader.uniforms.tideLevel=uniforms.water
++     shader.uniforms.deepLight=uniforms.sink
+      shader.uniforms.abyssClock=uniforms.t
+      shader.uniforms.surfaceLevel=level
+      shader.uniforms.rippleField=uniforms.noiseField
+-     shader.vertexShader='varying vec3 localHull;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+-       '#include <begin_vertex>\n localHull=position;')
++     shader.vertexShader='varying float localY; varying vec3 localHull;\n'+shader.vertexShader.replace('#include <begin_vertex>',
++       '#include <begin_vertex>\n localHull=position; localY=(modelMatrix*vec4(position,1.)).y;')
+      shader.fragmentShader=`
++       varying float localY;
++       uniform float tideLevel,deepLight;
+        varying vec3 localHull;
+        uniform float abyssClock,surfaceLevel;
+        uniform sampler2D rippleField;
+@@ -620,6 +624,20 @@
+        float network=1.-smoothstep(.01,.12,abs(band+.33*knot-.64));
+        float light=smoothstep(0.,5.,column)*exp(-max(0.,column)*.018);
+        diffuseColor.rgb*=1.+light*(1.25*band+1.65*network);
++     `).replace('#include <opaque_fragment>',`
++       // Beer-Lambert transmission along the submerged part of the view ray.
++       float eyeDepth=tideLevel-cameraPosition.y;
++       float hullDepth=tideLevel-localY;
++       float pathFraction=clamp(max(eyeDepth,hullDepth)/
++         max(.0001,abs(eyeDepth-hullDepth)),0.,1.);
++       vec3 transmission=exp(-vec3(.006,.0027,.0018)*length(vViewPosition)*pathFraction);
++       vec3 scatter=vec3(.002,.019,.033)*deepLight;
++       outgoingLight=mix(scatter,outgoingLight,transmission);
++       #include <opaque_fragment>
++     `).replace('#include <fog_fragment>',`
++       if(eyeDepth<=0.){
++         #include <fog_fragment>
++       }
+      `)
+    }
+  }
+@@ -772,8 +790,8 @@
+    snow.position.z+=(t*s.speed*.24)%80-40
+    snow.rotation.y=.006*t
+    sun.color.setHex(submerged?0x8ce8ff:0xffdfb3)
+-   sun.intensity=(submerged?4:3)*sink
+-   rim.intensity=(submerged?1.25:1.05)*sink
++   sun.intensity=(submerged?5.4:3)*sink
++   rim.intensity=(submerged?1.8:1.05)*sink
+    ambient.intensity=2.5*sink
+    scene.fog.color.setHex(submerged?0x106a83:0xc1c8cd).multiplyScalar(sink)
+    scene.fog.density=submerged?.0045:.00072
