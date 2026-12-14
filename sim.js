@@ -1,0 +1,185 @@
+// Glass Tide. Each tick is one second. Only the chart's contacts are public tracks.
+const rad = Math.PI / 180
+const clamp = (v,min,max) => Math.max(min, Math.min(v,max))
+const range = (a,b) => Math.hypot(b.x-a.x,b.y-a.y)
+const course = (a,b) => (Math.atan2(b.x-a.x,b.y-a.y)/rad+360)%360
+const move = (v,heading,d) => {
+  v.x += Math.sin(heading*rad)*d
+  v.y += Math.cos(heading*rad)*d
+}
+const approach = (v,t,rate) => v + clamp(t-v,-rate,rate)
+function random(s) {
+  s.rng = (Math.imul(s.rng,1664525)+1013904223) >>> 0
+  return s.rng / 4294967296
+}
+function report(s,message) {
+  s.log.unshift(message)
+  s.log.length = Math.min(s.log.length,32)
+}
+function finish(s,result,reason) {
+  s.result=result
+  s.reason=reason
+  report(s,reason)
+}
+const ship = (id,name,x,y,heading,speed) =>
+  ({id,name,x,y,kind:'ship',heading,depth:0,speed,confidence:0})
+
+export function create(seed=1987) {
+  const s = {
+    seed,rng:seed>>>0,time:0,deadline:2700,x:0,y:0,heading:36.25,targetHeading:36.25,
+    speed:18,targetSpeed:18,depth:38,targetDepth:38,hull:100,storm:.35,
+    phase:'survey',progress:0,pressure:0,repairs:2,repairing:0,
+    objective:'Hold inside the search area for 35 s.',
+    goal:{x:3300,y:4500,radius:850,name:'Last report'},
+    hazards:[
+      {x:1500,y:3000,radius:760,limit:60,name:'Skar Rocks'},
+      {x:5810,y:5400,radius:980,limit:60,name:'East Bank'},
+      {x:4850,y:1920,radius:1200,limit:25,name:'Black Ridge'}
+    ],
+    contacts:[],result:null,reason:'',log:['Helm set for the survey ship’s last report.'],
+    damage:'',world:{
+      vessels:[
+        ship('C01','Freighter · Linnet',-1550,2340,90,14),
+        ship('C02','Ferry · Orla',10700,5480,270,12),
+        ship('C03','Tug · Wren',2800,-900,5,9),
+        {id:'C04',name:'Rival · Kestrel',kind:'sub',x:11200,y:-3400,
+          heading:340,speed:17,depth:96,confidence:0}
+      ],
+      ai:{state:'survey',history:[],confidence:0,goal:{x:9200,y:5200}}
+    }
+  }
+  s.world.cache={x:7750+600*random(s),y:5900+600*random(s),radius:700,name:'Recorder'}
+  s.world.vessels[3].speed=16+3*random(s)
+  observe(s)
+  return s
+}
+
+export function order(s,key,value) {
+  if (s.result) return
+  if (key==='repair') {
+    if (s.repairing || !s.repairs || s.hull>=100) return
+    s.repairs--
+    s.repairing=60
+    s.targetSpeed=0
+    report(s,'Repair detail out. Engines locked for 60 s.')
+    return
+  }
+  if (!Number.isFinite(value)) return
+  if (key==='heading') s.targetHeading=((value%360)+360)%360
+  if (key==='depth') s.targetDepth=clamp(value,0,220)
+  if (key==='speed' && !s.repairing) s.targetSpeed=clamp(value,0,28)
+}
+
+// The rival follows its own survey. It learns the cache location from a story
+// clue and learns of the withdrawal from a public salvage notice, never Sable's pose.
+function fleet(s) {
+  const {ai,vessels,cache}=s.world
+  const rival=vessels[3]
+  function plan(state,goal,confidence) {
+    ai.history.push({time:s.time,state,goal,confidence})
+    Object.assign(ai,{state,goal,confidence})
+  }
+  if (s.phase==='escape' && ai.state!=='withdraw') {
+    plan('withdraw',{x:15500,y:8400},1)
+    report(s,'Kestrel breaks off. Black Ridge ahead, limit 25 m.')
+  }
+  if (ai.state==='survey' && range(rival,ai.goal)<200)
+    plan('race',{x:cache.x,y:cache.y},1)
+  if (ai.state==='race' && range(rival,ai.goal)<250)
+    plan('claim',ai.goal,1)
+  rival.heading=course(rival,ai.goal)
+  for (const v of vessels) move(v,v.heading,Math.min(v.speed*.514444,
+    v===rival ? range(v,ai.goal) : Infinity))
+  if (ai.state==='withdraw') return
+  if (ai.state==='claim') s.pressure=Math.min(100,s.pressure+.2)
+  else s.pressure=Math.max(0,60*(1-range(rival,cache)/10500))
+  if (ai.state==='claim' && ai.history.at(-1).time===s.time)
+    report(s,'Kestrel is claiming the recorder. Finish recovery first.')
+}
+
+function observe(s) {
+  const contacts=[]
+  for (const v of s.world.vessels) {
+    const prior=v.confidence
+    const quality=clamp(1.2-range(s,v)/7200-.18*s.storm,0,1)
+    v.confidence=approach(prior,quality,s.time ? .04 : 1)
+    if (v.confidence<.08) continue
+    const known=v.confidence>=.55
+    if (known && prior<.55) report(s,v.id+' identified as '+v.name+'.')
+    const error=550*(1-v.confidence)**2
+    const angle=Number(v.id.slice(1))*2+s.time*.004
+    contacts.push({id:v.id,x:v.x+Math.cos(angle)*error,y:v.y+Math.sin(angle)*error,
+      kind:v.kind,name:known?v.name:'Unconfirmed',confidence:v.confidence,
+      heading:v.heading,depth:v.depth})
+  }
+  s.contacts=contacts
+}
+
+function helm(s) {
+  const delta=(s.targetHeading-s.heading+540)%360-180
+  s.heading=(s.heading+clamp(delta,-2,2)+360)%360
+  s.depth=approach(s.depth,s.targetDepth,1)
+  s.speed=approach(s.speed,Math.min(s.targetSpeed,s.hull<50?14:28),.5)
+  move(s,s.heading,s.speed*.514444)
+  if (s.repairing && !--s.repairing) {
+    s.hull=Math.min(100,s.hull+25)
+    report(s,'Repairs complete. Set speed to resume.')
+  }
+}
+function damage(s) {
+  const rock=s.hazards.find(h=>range(h,s)<h.radius && s.depth>h.limit)
+  const traffic=s.depth<15 && s.world.vessels.some(v=>v.kind==='ship' && range(s,v)<150)
+  let warning='',cost=0
+  if (rock) {
+    warning=rock.name+' grounding. Rise to ' + rock.limit + ' m or shallower.'
+    cost=1
+  } else if (traffic) {
+    warning='Surface collision. Descend to 15 m or deeper.'
+    cost=3
+  } else if (s.depth<15 && s.storm>.7) {
+    warning='Storm damage. Descend to 15 m or deeper.'
+    cost=.25
+  }
+  if (warning!==s.damage) report(s,warning || 'Hull damage contained.')
+  s.damage=warning
+  const previous=s.hull
+  s.hull=Math.max(0,s.hull-cost)
+  if (previous>=50 && s.hull<50) report(s,'Hull critical. Limited to 14 kn until repaired.')
+}
+function mission(s) {
+  if (!s.hull) return finish(s,'loss','Hull failed. '+s.damage)
+  if (s.pressure>=100) return finish(s,'loss','Kestrel secured the recorder first.')
+  if (s.time>=s.deadline) return finish(s,'loss','The 45-minute passage window closed.')
+  if (range(s,s.goal)>s.goal.radius) return
+  if (s.phase==='escape')
+    return finish(s,'win','Recorder delivered. The survey ship’s final log is safe.')
+  if (s.phase==='survey') {
+    s.progress+=1/35
+    if (s.progress<1-1e-9) return
+    s.phase='recover'
+    s.goal={...s.world.cache}
+    s.objective='Recover inside the circle at 30–60 m and ≤6 kn for 90 s.'
+    report(s,'Recorder located. Slow down on approach.')
+  } else {
+    if (s.depth<30 || s.depth>60 || s.speed>6) return
+    s.progress+=1/90
+    if (s.progress<1-1e-9) return
+    s.phase='escape'
+    s.goal={x:2500,y:-1000,radius:700,name:'Rendezvous'}
+    s.objective='Reach rendezvous. Black Ridge limit 25 m.'
+    report(s,'Recorder aboard. Cross Black Ridge at 25 m or shallower, or steer around.')
+  }
+  s.progress=0
+}
+
+export function step(s) {
+  if (s.result) return
+  s.time++
+  s.storm=.35+.6*Math.sin(s.time/570)**2
+  if (s.time===450) report(s,'Heavy seas building. Stay at least 15 m below.')
+  helm(s)
+  fleet(s)
+  damage(s)
+  mission(s)
+  if (s.time%5===0 || s.result) observe(s)
+}
