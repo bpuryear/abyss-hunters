@@ -654,13 +654,14 @@ export function createOcean(canvas){
  cloud.setAttribute('position',new T.BufferAttribute(dust,3))
  const snow=new T.Points(cloud,new T.PointsMaterial({color:0x91d6df,size:.12,transparent:true,opacity:.37,fog:false}))
  scene.add(snow)
- let sharedOrbit=false
+ let sharedOrbit=false,autoElevation=false
  let a=2.18,e=.105,r=105,az=a,el=e,rad=r,last,drag
  canvas.style.touchAction='none'
  canvas.addEventListener('pointerdown',ev=>{canvas.setPointerCapture(ev.pointerId);drag=ev})
  canvas.addEventListener('lostpointercapture',()=>drag=null)
  canvas.addEventListener('pointermove',ev=>{
    if(!drag)return
+   autoElevation=false
    a-=(ev.clientX-drag.clientX)*.006
    e=T.MathUtils.clamp(e+(ev.clientY-drag.clientY)*.006,-1.3,1.3)
    drag=ev
@@ -732,7 +733,8 @@ export function createOcean(canvas){
    }else cached=''
    const unit=vesselFor(b?.c,focus?.id??'Sable')
    const orbit=orbitDistance(unit?.length??105,focus?.kind==='site',sharedOrbit,rad)
-   camera.position.setFromSphericalCoords(orbit*Math.max(1,1.62*h/Math.max(1,w-2*offset)),Math.PI/2-el,az+focusAngle+.025*Math.sin(t*.24))
+   const elevation=autoElevation&&depth-origin.y>8?-.055:el
+   camera.position.setFromSphericalCoords(orbit*Math.max(1,1.62*h/Math.max(1,w-2*offset)),Math.PI/2-elevation,az+focusAngle+.025*Math.sin(t*.24))
    camera.position.add(origin)
    camera.position.y+=(focus?.kind==='site'?8:3)+.46*Math.cos(t*.36)
    underwater.position.copy(origin)
@@ -870,6 +872,7 @@ export function createOcean(canvas){
  render.preset=pose=>{
    const poses={low:[2.18,.105,105],quarter:[2.18,.205,105],beam:[Math.PI/2,.04,122],bow:[2.82,-.11,95],overhead:[1.57,1.28,145]}
    if(!Object.hasOwn(poses,pose))return
+   autoElevation=false
    ;[a,e,r]=poses[pose]
    az=a;el=e;rad=r
    cached=''
@@ -878,7 +881,7 @@ export function createOcean(canvas){
  render.common=enabled=>{
    sharedOrbit=enabled
    render.preset(enabled?'beam':'low')
-   if(enabled){rad=r=105;az=a=-Math.PI/2;el=e=.21}
+   if(enabled){autoElevation=true;rad=r=105;az=a=-Math.PI/2;el=e=.21}
  }
  render.sample=trail.sample
  render.reset=()=>{
