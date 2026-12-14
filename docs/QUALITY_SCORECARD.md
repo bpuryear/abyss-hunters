@@ -1,0 +1,23 @@
+# Evaluation protocol v1
+
+Use 0 for absent or blocked, 1 for prototype, 2 for competent, 3 for commercial and 4 for exceptional. Each higher level requires all prior evidence. Leave untested qualities open. These provisional engineering assessments on 14 December 2026 use [test evidence](PLAYTESTS.md). No total until independent tests and target performance are available.
+
+|Category|Weight|1|2|3|4|Current evidence|
+|---|---:|---|---|---|---|---|
+|Engagement|20|Complete loop|Novices finish unaided|Repeat voluntary runs|Repeated blind preference|1 scripted finish|
+|Simulation|15|Coupled damage|Seeded outcomes and save continuity|Independent edge-case suite|Emergent decisions across careers|2 tests|
+|Visuals|15|Orbit and hull|Readable all angles|Asset and motion review passes|Blind wins across views|1 captures|
+|Ocean|10|Moving swell|Smooth waterline|Weather and wake review passes|Repeated matched wins|1 transition flaw|
+|AI|10|Independent rival|Distinct reactions across routes|Fair under unexpected play|Emergent fleet behavior|1 seeded race|
+|UI|10|Issue orders|Novices explain every pause|Accessible across devices|Blind preference in timed tasks|1 reviewer confusion|
+|Audio|5|Signal and mute|Listeners identify cues|Mix survives device trials|Blind listening preference|1 signal tests|
+|Campaign|5|Linked patrols|Persistent consequences|Balanced careers|Repeatable emergent stories|0 absent|
+|Performance|10|Runs instrumented|Extended device stability|Verified M2 minimum|60 FPS high detail with margin|1 Linux only|
+
+## Blind trial sheet
+
+Freeze reference versions, seed, tick, weather, camera, viewport, audio level and hardware before capture. Use bow-quarter surface, broadside at depth and a converging chart. Remove identifying overlays only for visual trials. Randomize A/B order independently per judge, store the key separately and reveal after scoring. Record trial ID, matching conditions, axis, winner or tie, confidence, reasons, limitations and regressions. Mark unmatched or missing evidence inconclusive. Preserve all ballots.
+
+Rate water, underwater scene, hull, lighting, weather, effects, framing, consistency, chart readability and production quality separately. Use matched motion and listening trials for audio and atmosphere. Require playable trials for controls, AI, choices and immersion. Test a novice and a returning player. Record orders, errors, time to understand an alert, perceived cause of failure and willingness to repeat. A blocked patrol, save corruption or a missed performance gate blocks release irrespective of score.
+
+Current ledger for Cold Waters, Sea Power, Silent Hunter III–V and Silent Waters has zero matched trials, zero wins, losses or ties. All comparisons inconclusive. The internal reviewer saw the named game.

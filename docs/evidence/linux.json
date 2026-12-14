@@ -1,0 +1,17 @@
+{
+  "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+  "platform": "linux",
+  "arch": "x64",
+  "node": "v24.22.3",
+  "durationMs": 2190.212071,
+  "patrols": 500,
+  "p50Ms": 2.8016700000002857,
+  "p95Ms": 9.611665000000016,
+  "p99Ms": 26.13701900000001,
+  "rssBytes": 41934848,
+  "outcomes": {
+    "Recorder delivered. The survey ship’s final log is safe.": 167,
+    "Kestrel secured the recorder first.": 167,
+    "Hull failed. Black Ridge grounding. Rise to 25 m or shallower.": 166
+  }
+}
