@@ -8,10 +8,10 @@ Use 0 for absent or blocked, 1 for prototype, 2 for competent, 3 for commercial 
 |Simulation|15|Coupled damage|Seeded outcomes and save continuity|Independent edge-case suite|Emergent decisions across careers|2 tests|
 |Visuals|15|Orbit and hull|Readable all angles|Asset and motion review passes|Blind wins across views|1 captures|
 |Ocean|10|Moving swell|Smooth waterline|Weather and wake review passes|Repeated matched wins|1 transition flaw|
-|AI|10|Independent rival|Distinct reactions across routes|Fair under unexpected play|Emergent fleet behavior|1 seeded race|
+|AI|10|Independent rival|Distinct reactions across routes|Fair under unexpected play|Emergent fleet behavior|1 seeded race and reactive intents|
 |UI|10|Issue orders|Novices explain every pause|Accessible across devices|Blind preference in timed tasks|1 reviewer confusion|
 |Audio|5|Signal and mute|Listeners identify cues|Mix survives device trials|Blind listening preference|1 signal tests|
-|Campaign|5|Linked patrols|Persistent consequences|Balanced careers|Repeatable emergent stories|0 absent|
+|Campaign|5|Linked patrols|Persistent consequences|Balanced careers|Repeatable emergent stories|1 linked deployments and carryover, limited variety|
 |Performance|10|Runs instrumented|Extended device stability|Verified M2 minimum|60 FPS high detail with margin|1 Linux only|
 
 ## Blind trial sheet

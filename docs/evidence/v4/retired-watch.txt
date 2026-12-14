@@ -1,0 +1,18 @@
+1 Sector secured North Line · Rime Turn 1  Hit. Gannet lost 2 strength. Focus spent. Gannet defeated. Sable secures Rime.  Rime gained +2. Rime push blocked.  Control Sable 0 — Gannet 1 Hull 72% Torpedoes left 4 Next deployment
+2 Sector secured North Line · Hest Turn 2  Hit. Shrike lost 2 strength. Strike cost 28 hull. Shrike defeated. Sable secures Hest.  Hest gained +2. Sula lost one step.  Control Sable 0 — Shrike 1 Hull 44% Torpedoes left 2 Next deployment
+4 Sector secured North Line · Hest Turn 4  Hit. Shrike lost 2 strength. Strike cost 28 hull. Shrike defeated. Sable secures Hest.  Hest gained +1. Hest push blocked.  Control Sable 0 — Shrike 2 Hull 44% Torpedoes left 4 Next deployment
+6 Sector secured North Line · Varg Turn 6  Hit. Kite lost 2 strength. Strike cost 28 hull. Kite defeated. Sable secures Varg.  Varg gained +1. Varg push blocked.  Control Sable 0 — Kite 2 Hull 72% Torpedoes left 4 Next deployment
+7 Sector secured North Line · Varg Turn 7  Hit. Kite lost 2 strength. Strike cost 28 hull. Kite defeated. Sable secures Varg.  Varg held. Varg push blocked.  Control Sable 0 — Kite 2 Hull 16% Torpedoes left 2 Next deployment
+9 Sector secured North Line · Varg Turn 9  Hit. Kite lost 2 strength. Kite defeated. Sable secures Varg.  Varg gained +1. Varg push blocked.  Control Sable 0 — Kite 1 Hull 100% Torpedoes left 4 Next deployment
+10 Sector secured North Line · Hest Turn 10  Hit. Shrike lost 2 strength. Strike cost 28 hull. Shrike defeated. Sable secures Hest.  Hest gained +1. Hest push blocked.  Control Sable 0 — Shrike 2 Hull 72% Torpedoes left 1 Campaign result
+{
+  seed: 1987,
+  turn: 10,
+  front: [ 2, -2, 2, 2, -2 ],
+  hull: 72,
+  repairs: 2,
+  ammo: 1,
+  result: 'win',
+  reason: 'Three sectors secured.',
+  report: 'Hest gained +1. Hest push blocked.'
+}

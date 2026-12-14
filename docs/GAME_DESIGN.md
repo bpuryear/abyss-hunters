@@ -1,3 +1,15 @@
+# North Line
+
+A seeded front spans Rime, Sula, Varg, Hest and Narvik. The red arrow forecasts an enemy push. Win there to cancel the push, or fight elsewhere and concede a step. Each successful patrol raises its sector by two steps up to +2. Three fully held sectors decide the war. At turn twelve the sum must be positive for Sable to win. Losing Sable ends the campaign immediately. Refit restores the boat and stores but costs a turn and leaves the push uncontested.
+
+Battle is a fictional simultaneous-order game on the moving chart. Enter the gold circle before the fourth minute. Each subsequent minute the crews resolve another watch. Orders outside lapse and the enemy scores. Three points wins, with ties going to the enemy. A rival at zero strength withdraws. Each rival starts with four strength or five in enemy-leaning sectors. The rival’s next intent depends on the preceding order and seeded chance. Its public marker circles the sector. There is no hidden pursuit simulation in these encounters.
+
+Press scores unless struck. Brace against a strike to avoid 28 hull damage and regain one focus. A torpedo consumes one store and creates a pending decision. Commit next watch to deal two strength damage and stop an advance, or surrender the attack to do something else. Guard requires a focus to overcome. A new torpedo at enemy match point spends one available focus to deny an advance. Repairs overlapping the next watch consume its order. In-game controls and rules are invented.
+
+## Optional Sound Passage
+
+Return from Glass Tide to unlock the ferry patrol. An earlier return gives more time, and the rescued pilot cuts each buoy check from 60 to 45 seconds. Take your current hull and kits or spend two minutes on a refit. Mark both buoys before Orla reaches them, then meet the ferry by 35 minutes.
+
 # Glass Tide
 
 North Atlantic, October 1987. Command Sable, a fictional nuclear submarine, in a disputed salvage operation. A missing survey ship left a final log. Kestrel, a rival submarine, is racing to claim it. The encounter is a navigation and recovery contest. All parameters are invented for play.
@@ -22,4 +34,4 @@ Command heading in degrees clockwise from north, 0–28 kn and 0–220 m depth. 
 
 ## Scope
 
-A fixed-step patrol with limited seeded variation. The escape leg tests passage timing and depth management after the rival withdraws. There is no pursuit, campaign, weapon simulation or crew progression. The automated pilot demonstrates winnability and checks rule changes. It cannot establish pacing or enjoyment.
+A fixed-step patrol with limited seeded variation. The escape leg tests passage timing and depth management after the rival withdraws. Glass Tide has no pursuit or crew progression. The automated pilot demonstrates winnability and checks rule changes. It cannot establish pacing or enjoyment.

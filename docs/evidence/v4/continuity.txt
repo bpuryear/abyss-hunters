@@ -1,0 +1,9 @@
+{
+  campaigns: 128,
+  patrols: 890,
+  ticks: 420720,
+  saves: 10308,
+  pending: 3291,
+  repairs: 548,
+  victories: 18
+}

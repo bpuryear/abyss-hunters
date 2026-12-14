@@ -1,0 +1,90 @@
+idle {
+  wins: 0,
+  N: 256,
+  campaign: 0,
+  cease: 0,
+  lostShip: 0,
+  bw: 0,
+  bouts: 930,
+  battle: 0,
+  byControl: 0,
+  refits: 121,
+  fullSector: 0,
+  hullLost: 13.036559139784947,
+  rounds: 3.6268817204301076
+}
+press {
+  wins: 7,
+  N: 256,
+  campaign: 2.7,
+  cease: 16,
+  lostShip: 177,
+  bw: 384,
+  bouts: 970,
+  battle: 39.6,
+  byControl: 384,
+  refits: 315,
+  fullSector: 39,
+  hullLost: 42.40824742268041,
+  rounds: 4.349484536082474
+}
+react {
+  wins: 135,
+  N: 256,
+  campaign: 52.7,
+  cease: 132,
+  lostShip: 0,
+  bw: 1346,
+  bouts: 2480,
+  battle: 54.3,
+  byControl: 1346,
+  refits: 0,
+  fullSector: 365,
+  hullLost: 0,
+  rounds: 3.953225806451613
+}
+random {
+  wins: 4,
+  N: 256,
+  campaign: 1.6,
+  cease: 7,
+  lostShip: 38,
+  bw: 203,
+  bouts: 1077,
+  battle: 18.8,
+  byControl: 158,
+  refits: 244,
+  fullSector: 15,
+  hullLost: 23.312906220984214,
+  rounds: 5.503249767873723
+}
+cards {
+  wins: 121,
+  N: 256,
+  campaign: 47.3,
+  cease: 118,
+  lostShip: 12,
+  bw: 1373,
+  bouts: 1722,
+  battle: 79.7,
+  byControl: 3,
+  refits: 712,
+  fullSector: 282,
+  hullLost: 23.05458768873403,
+  rounds: 4.7560975609756095
+}
+hybrid {
+  wins: 128,
+  N: 256,
+  campaign: 50,
+  cease: 120,
+  lostShip: 2,
+  bw: 1404,
+  bouts: 1753,
+  battle: 80.1,
+  byControl: 6,
+  refits: 726,
+  fullSector: 289,
+  hullLost: 22.31602966343411,
+  rounds: 4.74843126069595
+}
