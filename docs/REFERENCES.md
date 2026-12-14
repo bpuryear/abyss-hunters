@@ -37,3 +37,9 @@ Voyager's published agent code separates action feedback and critic evaluation, 
 ## Source register
 
 The [private reading index](PRIVATE_SOURCES.md) identifies inspected artifacts and provenance. Review excerpts were curated by a publisher and preserved in an unofficial mirror. They may overrepresent favorable opinions. Keep source material separate from shipping assets.
+
+## Return decision research • 0.2
+
+The store metadata corpus in PRIVATE_SOURCES.md describes time pressure and whom to save in 60 Seconds! (offset 144177) and remembered travel decisions in The Banner Saga (101933). These indicate design intent. We tested whether a later start could make the cost of a diversion matter. The paired runs in PLAYTESTS.md support that narrower hypothesis. Human investment remains unmeasured.
+
+A researcher inspected a [community Sea Power exterior](https://github.com/brothermunro/heartsofoak/blob/02accce9fd1fec433f787b2d28b68538bc7307d3/Swiftsure%20Class/Screenshot%202024-11-29%20100541.jpg). The upward angle exposes more overhead texture and underside contrast than the first Sable orbit. Estimated vessel widths were 35% and 54% respectively. Different framing, unknown settings, a modified game and an unblinded researcher make this inconclusive. The source image is excluded from the game and repository.

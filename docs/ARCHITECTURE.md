@@ -5,3 +5,7 @@
 - main.js accumulates animation time with a one-second real-time stall cap. It stops on dialogs, hidden tabs and optional event pauses. This avoids skipping choices at 32×. Stalls can lengthen real elapsed time. The single browser save stores the simulation, including random state. Presentation settings are separate. Loading resumes at 1× on the chart.
 - sound.js starts on gesture. Filtered noise and oscillators feed a compressor. Events use audio time and public contact estimates. Audio randomness never feeds back to simulation.
 - Run tools/bench.js --trace with Node for initial rival transitions, intentions and clue confidence. sim.test.js demonstrates scripted pilots. No full command replay recorder or interactive truth inspector yet.
+
+## 0.2 changes
+
+forecast copies only helm inputs and pose, projects the existing helm function for 360 ticks and reports the first depth conflict. It excludes future traffic, weather damage and order changes. The chart shows minute dots. The alternate return goal and tug station are public scenario data. Wren navigates independently once the recorder is aboard. The saved transfer clock survives a change of objective. The browser now uses [validated checkpoints](SAVES.md). Weather may damage a surfaced boat throughout a transfer.

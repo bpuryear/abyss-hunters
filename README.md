@@ -23,3 +23,11 @@ Sable starts underway. Enter the orange circle, then set course to the recorder 
 - [Current evidence](docs/PLAYTESTS.md) • [Known issues](docs/KNOWN_ISSUES.md) • [Project state](docs/PROJECT_STATE.md)
 
 Original procedural models and synthesis. Title illustration generated for this project with OpenAI image generation. Three.js (MIT), Lucide (ISC and MIT), Anton, Barlow Condensed and IBM Plex Mono (OFL). Review distribution licensing before commercial release.
+
+## 0.2 • Optional rescue
+
+After the recorder is aboard, choose **Divert to rescue** or return directly. Diverting sets an initial bearing and pauses for orders. Turn slowly, correct the heading and accelerate once aligned. Stop in the rescue area, wait for Wren to be on station and stay outside its 150 m circle. Surface for 90 seconds. On completion, order depth, course and speed to reach rendezvous. Both routes share the 45-minute deadline. The green prediction covers six minutes under current orders, with one dot per minute. It only checks charted banks.
+
+Economy graphics is optional and reduces the external rendering resolution and mesh density. The default uses full detail. Save validation keeps the previous distinct manual checkpoint for fallback. See [save behavior](docs/SAVES.md).
+
+With the server running, use `RESCUE=1 node tools/patrol.js` for the rescue branch, `node tools/save-recovery.js` for backup recovery and `node tools/sea-profile.js` for the dedicated Vite rendering test. Headless logic exercises use `node tools/return-risk.js` and `node tools/continuity.js`.

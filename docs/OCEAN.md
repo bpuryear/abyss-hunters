@@ -33,3 +33,7 @@ for (const depth of [38, 0]) {
   console.log(depth, samples.slice(1))
 }
 ```
+
+## Second pass
+
+After two losses in [blind still review](QUALITY_SCORECARD.md), rotate octave coordinates, use trilinear mip filtering, average distant facets into haze, add a rim light and sample a moving light pattern on the vessel. The isolated timings in [PERFORMANCE.md](PERFORMANCE.md) supersede the intermediate measurements above for the current build. The game keeps full detail until the player opts into economy graphics.

@@ -18,3 +18,16 @@ Debian 13 cloud guest, Intel Xeon Platinum 8370C, kernel 6.18.64, Chromium 156.0
 Use a 13-inch 2022 MacBook Pro, Apple M2 8-core CPU and 10-core GPU, 16 GB unified memory, plugged in, low power disabled. Record actual OS build, browser version, WebGL renderer, thermals and exact configuration before testing. Use hardware acceleration, 1440×900 at scale 1, full detail, default camera and seed. Repeat three times after cold launch, report load stalls separately, record 60 s warmup and 300 s per case. Use the on-screen stats for triage only. Record callback times, worst rolling second, p50/p95/p99, peak process memory and CPU/GPU traces with Instruments. Budget 33.3 ms, stretch 16.7 ms. Require sustained 30 FPS minimum and investigate each missed frame.
 
 Run chart, submerged orbit, surface at 0 m, rough weather after 10 simulated minutes, repair and traffic, 32× return and a two-hour sequence of patrols. Compare captures at fixed ticks. Dense fleet, complex adversary and multiple effect stress scenarios still need fixtures. No target data, GPU traces or soak result exists.
+
+## 0.2 rerun
+
+Same short 1440×900, 1×, default full-detail Chromium protocol and Linux guest as above. [Record](evidence/v2/frames.jsonl).
+
+|View|Seconds|Frames|Mean FPS|p50 ms|p95 ms|p99 ms|Worst ms|JS heap MB|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|Chart|12.01|707|58.89|16.7|19.3|26|136.2|5.55|
+|External|12.31|33|2.68|357.8|682.6|773.8|773.8|16.14|
+
+External cadence improved from 0.97 to 2.68 FPS on this software renderer and the measured JS heap increased. This remains far below playable. The small chart change could be ordinary run variation. No M2 test.
+
+The [renderer microbenchmark](OCEAN.md) uses a different workload. With the dev server running use node tools/sea-profile.js. Set ECO=1 to request the optional lower-resolution mode. In the final lighting pass, isolated 960×540 synchronized warm medians were [232 and 1180 ms](evidence/v2/isolated.jsonl) at 38 m and at the surface. [Concurrent testing](evidence/v2/concurrent.jsonl) gave 304 and 2518 ms. The final lighting is more expensive underwater than the 130 ms first optimization. Kept the lighting because the review favored hull readability and the median remained well below the original 1010 ms. Surface improvement remains uncertain. All numbers are short shared-host observations.

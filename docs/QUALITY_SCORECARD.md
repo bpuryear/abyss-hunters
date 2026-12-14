@@ -21,3 +21,16 @@ Freeze reference versions, seed, tick, weather, camera, viewport, audio level an
 Rate water, underwater scene, hull, lighting, weather, effects, framing, consistency, chart readability and production quality separately. Use matched motion and listening trials for audio and atmosphere. Require playable trials for controls, AI, choices and immersion. Test a novice and a returning player. Record orders, errors, time to understand an alert, perceived cause of failure and willingness to repeat. A blocked patrol, save corruption or a missed performance gate blocks release irrespective of score.
 
 Current ledger for Cold Waters, Sea Power, Silent Hunter III–V and Silent Waters has zero matched trials, zero wins, losses or ties. All comparisons inconclusive. The internal reviewer saw the named game.
+
+## Internal blind comparisons • 0.2
+
+One evaluator saw two randomized pairs per round. All are 960×540 stills at 18 kn, sea 0.35, default orbit and presentation time 3 s. No results against commercial games. The judge received only labeled images. The same judge remembered parts of the first round, reducing second-round independence. The baseline was 0db3ebb throughout. Keep visual results separate from performance and motion.
+
+|Candidate|Depth|Key for A / B|Ocean|Vessel|Lighting|Atmosphere|Overall candidate|
+|---|---|---|---|---|---|---|---|
+|7caf124|0|[old](evidence/v2/old0.png) / [new](evidence/v2/next0.png)|Loss|Tie|Tie|Tie|Loss, low confidence|
+|7caf124|38|[new](evidence/v2/next38.png) / [old](evidence/v2/old38.png)|Loss|Tie|Tie|Loss|Loss, low confidence|
+|c896a71|0|[new](evidence/v2/sea0.png) / old|Win|Win|Win|Win|Win, high confidence|
+|c896a71|38|old / [new](evidence/v2/sea38.png)|Loss|Win|Win|Win|Win, moderate confidence|
+
+The judge found blocky reflections and banding in round one, with very dark hulls in both versions. After horizon filtering and animated hull illumination the reviewer found improved scale and form. Bright foam, angular reflections and stretched overhead ripples remain. The baseline won underwater ocean texture twice. Include an upward-looking camera and a different evaluator next time. No category advances a tier based on these stills. Keep the simulation at 2, campaign at 0 and the remaining categories at 1 pending broader tests.
