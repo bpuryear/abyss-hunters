@@ -8,6 +8,8 @@ In **Single battle**, a breach opens an 18-second window. Press **J** to spend o
 
 After a breach, check the water trend at the helm. Use **B** or **Pump** to run pumps while moving. Sable slows toward a 4 kn limit and keeps the current speed order. A dry reading can coexist with an open leak. Stop pumping to regain speed. A repair takes the same crew off pumps, stops propulsion and consumes one kit. If flooding would overwhelm the boat before the repair finishes, the game asks before starting work. Later incidents can still change the outcome.
 
+In External, a rising stream of bubbles marks an open breach on Sable. Look for a thinning trail as the crew works. A sealed bay stops releasing bubbles but the hull stays scarred until replay. Run `node tools/breach.js` after building offline to capture the four stages.
+
 Run `node tools/crew.js`, `node tools/single.js` and `node tools/pump-watch.js` after the offline build to check entry, pumping, restart, completion and the repair warning.
 
 ## Historical theatres

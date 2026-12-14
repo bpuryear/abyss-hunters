@@ -212,3 +212,20 @@ Each row compares identical starts across policies. Results count wins in 128 sc
 The early returns expose little cost in wins. In the delayed sample, always patching lost four formerly winning runs including seed 19. This exploratory variation repeated with five regressions on the second seed range. Selective play avoided all nine but still lost 35 delayed runs. Reproduce with `node tools/patch-benchmark.mjs` and optional environment variables `START=2501`, `LANE=alternate` or `DELAY=65`.
 
 At 1280×720, compare the [old chart](evidence/core22/crew-before.png) and [offer](evidence/core22/crew-offer.png) at 01:15. Independent review flagged ambiguous timers and a clipped diagram. The final row labels decision time and duration separately and moves the damage summary above the diagram. The full schematic may still require scrolling. [Exterior during work](evidence/core22/crew-work.png) retains the order. The [browser run](evidence/core22/crew.log) paused at a traffic event 18 seconds into the job and completed at 01:45. The first test wrongly assumed completion would be the next event. The revised check steps through intervening reports. Run `node tools/crew.js` after the offline build. For the old capture use `BASELINE=../Abyss-0.21.0.html`.
+
+## 0.23 · Can the exterior show a sealed breach?
+
+A reviewer found that the old warm sphere hid the casing. A second reviewer traced the trails to the current speed and renderer time. Recoloring alone would leave that timing problem in place. We sampled the last eight seconds of Sable's poses across both views and used the encounter clock for its cloud and seven-second streams. Movement, heading, depth, patch progress and damage severity affect the plume. The game keeps the same particle allocation and draw count. GPU cost of the shader changes remains unmeasured.
+
+[Compare four matched crops](evidence/core23/comparison.jpg) from 1280×720 Chromium. The left column shows 0.22 and the right shows 0.23. The default encounter switches back to External from Chart at every stop. Both scripts reached the same [times and ship conditions](evidence/core23/browser.log).
+
+| Clock | Check | Observed in 0.23 |
+|---|---|---|
+| 01:15 | Breach | Pale rising spray over a scar on the hull |
+| 01:33 | Crew working | Connected stream, initial cloud gone |
+| 01:45 | Sealed | Residual bubbles moving clear of the boat |
+| 01:53 | All clear | No stream, scar remains |
+
+An independent reviewer preferred the intermediate sequence K over J (0.22) in unlabeled crops, describing a connected plume and gradual dispersal. They flagged the pristine hull at the end. The final pass added a persistent material scar for each affected bay in Single battle and lowered the source to the casing. Review of the final captures was internal. This was one comparison against a prior build. The scar is cosmetic, does not deform the mesh and can appear on both sides. No claim of genre parity or Mac performance.
+
+Reproduce with `BASELINE=../Abyss-0.22.0.html node tools/breach.js` and `node tools/breach.js` after building offline. The script verifies clock stops, all clear and browser errors. Pixel judgments are manual. Run `node tools/leaks.js` for a loaded patrol and `node tools/crew.js` for a patch interrupted by traffic.

@@ -1,3 +1,4 @@
+import {breachHistory} from './breach.js'
 import {updateCrew} from './patch-ui.js'
 import {patchOffer} from './patch.js'
 import {prepareCrossing} from './crossing.js'
@@ -83,6 +84,7 @@ function home(){
 }
 options();home()
 const visual=sceneClock()
+let breaches=breachHistory()
 let previousPose,photo=false,wasPaused=false
 let selectedId=null, inset=true,focusId=null,register=''
 const updateHelm=mountHelm($('helm'),(key,value)=>{order(s,key,value);refresh()})
@@ -137,6 +139,7 @@ function start(state){
   cancelSeek()
   recentCourse.length=0
   visual.reset();previousPose=null;render?.reset()
+  breaches=breachHistory();breaches.sample(state)
   $("game").classList.remove("folded","wide")
   $('game').classList.toggle('single',!!state.single)
   focusId=null;selectedId=state.battle?.selected??null;s=state;paused=false;rate=1;acc=0;frames=[];last=performance.now()
@@ -569,7 +572,7 @@ function drawSea(wall,force=false){
   const right=$('battle').offsetWidth
   const left=$('map').offsetWidth
   const sidebar=right?right+14:0
-  render(exteriorPose(previousPose,s,acc),visual.time,prefs.eco&&!photo,focusId,sidebar,wall,force,paused,left?left+14:0)
+  render(exteriorPose(previousPose,s,acc),visual.time,prefs.eco&&!photo,focusId,sidebar,wall,force,paused,left?left+14:0,breaches,acc)
 }
 function capture(){
   const name=$('subject').textContent+'-'+s.time+'s.png'
@@ -812,6 +815,7 @@ function tick(){
   }
   step(s)
   render?.sample(s)
+  breaches.sample(s)
   if(s.battle?.cue)sound.cue(s.battle.cue)
   if(s.single&&s.battle.secured===s.time)sound.cue('secured')
   if(s.result){

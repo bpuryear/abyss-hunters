@@ -1,9 +1,11 @@
+import {plumeOffsets} from './breach.js'
 // Plate layout and weathering use model metres, independent of camera and time.
 // Flat decks and end faces have their own projection so seams do not smear.
 const header=`
 varying vec3 yardPos;
 varying vec3 yardNormal;
 uniform float yardLoss;
+uniform vec3 yardScars;
 uniform float yardLength;
 
 float yardHash(vec2 p){
@@ -53,7 +55,20 @@ const paint=`
   yPaint*=1.-.22*tide;
   yPaint+=vec3(.047,.053,.045)*salt*(.3+.7*runoff);
   float charred=0.;
-  if(yardLoss>.5){
+  if(any(greaterThan(yardScars,vec3(0.)))){
+    vec3 centers=vec3(${plumeOffsets.map(z=>z.toFixed(1)).join(',')});
+    float edgeDist=10.;
+    for(int i=0;i<3;i++){
+      if(yardScars[i]<.5)continue;
+      vec2 rel=vec2(yardPos.z-centers[i],yardPos.y-2.9);
+      float radius=length(rel/vec2(6.1,3.4))/(.86+.14*yardScars[i]);
+      edgeDist=min(edgeDist,radius+.62*(mottling-.5)+.36*(coating-.5));
+    }
+    charred=1.-smoothstep(.58,1.38,edgeDist);
+    float torn=1.-smoothstep(.025,.18,abs(edgeDist-.83));
+    vec3 scrape=vec3(.009,.012,.014)+vec3(.41,.37,.29)*torn*coating;
+    yPaint=mix(yPaint,scrape,charred);
+  }else if(yardLoss>.5){
     float span=clamp(yardLength*.056,3.4,12.);
     vec2 patchUV=vec2(yardPos.z,yardPos.y+.21*abs(yardPos.x));
     float spot=length((patchUV-vec2(-.16*yardLength,.72*span))/vec2(1.55,1.));
@@ -69,6 +84,7 @@ const paint=`
 `
 
 export function weatherHull(model){
+  const clean=new Float32Array(3),scars={value:clean}
   const loss={value:0}
   const length={value:1}
   const materials=new Set()
@@ -79,7 +95,10 @@ export function weatherHull(model){
     length.value=Math.max(length.value,bounds.max.z-bounds.min.z)
     for(const mat of [].concat(mesh.material))materials.add(mat)
   })
-  model.userData.setDamage=value=>{loss.value=value===2?2:value===1?1:0}
+  model.userData.setDamage=(value,marks)=>{
+    loss.value=value===2?2:value===1?1:0
+    scars.value=marks??clean
+  }
   for(const mat of materials){
     const previous=mat.onBeforeCompile
     // Capture before wrapping. Three's default key is the hook source.
@@ -87,6 +106,7 @@ export function weatherHull(model){
     mat.customProgramCacheKey=()=>key
     mat.onBeforeCompile=function(shader,renderer){
       previous.call(this,shader,renderer)
+      shader.uniforms.yardScars=scars
       shader.uniforms.yardLoss=loss
       shader.uniforms.yardLength=length
       shader.vertexShader='varying vec3 yardPos;\nvarying vec3 yardNormal;\n'+

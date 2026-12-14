@@ -1,0 +1,49 @@
+// Visual history only. Keep eight seconds of public own-ship motion, even
+// while the chart is up or the exterior renderer hasn't loaded yet.
+import {patchSeconds} from './patch.js'
+import {positionOf} from './playback.js'
+export const plumeOffsets=[24,7,-19]
+const keys=['drive','helm','trim']
+export function breachHistory(){
+  const scars=new Float32Array(3)
+  const path=[],opened=[],closed=[],strength=[]
+  function sample(s){
+    if(!s.battle)return
+    const m=s.battle.own
+    if(!path.length||s.time<=path.at(-1).time){
+      scars.fill(0)
+      path.length=opened.length=closed.length=strength.length=0
+    }
+    const job=s.battle.patch
+    for(const [i,key] of keys.entries()){
+      if(m[key]){
+        scars[i]=Math.max(scars[i],m[key])
+        const progress=job?.key===key&&job.remaining?1-job.remaining/patchSeconds:0
+        strength[i]=(m[key]===2?1.48:1.12)*(1-.5*progress)
+        opened[i]??=path.length?s.time:s.time-8
+        closed[i]=null
+      }else if(opened[i]!=null&&closed[i]==null){
+        closed[i]=s.time
+        opened[i]=null
+      }
+    }
+    path.push({...positionOf(s),time:s.time})
+    if(path.length>9)path.shift()
+  }
+  // The render pose interpolates from the previous tick. Rotate each
+  // past position into its local frame before uploading the trail.
+  function project(s,fraction,trail){
+    const h=s.heading*Math.PI/180,c=Math.cos(h),d=Math.sin(h)
+    const f=Math.max(0,Math.min(1,fraction))
+    for(let i=0;i<trail.length;i++){
+      const a=path[Math.max(0,path.length-2-i)],b=path[Math.max(0,path.length-1-i)]
+      const x=a.x+(b.x-a.x)*f-s.x,z=s.y-a.y-(b.y-a.y)*f
+      const yaw=a.heading+((b.heading-a.heading+540)%360-180)*f
+      const delta=((s.heading-yaw+540)%360-180)*Math.PI/180
+      trail[i].set(c*x+d*z,s.depth-a.depth-(b.depth-a.depth)*f,c*z-d*x,delta)
+    }
+  }
+  // The exterior starts a tick at the prior pose, including on pause.
+  const atImpact=stamp=>path.find(p=>p.time===stamp-1)
+  return {sample,project,scars,opened,closed,strength,atImpact}
+}

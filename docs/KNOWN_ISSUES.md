@@ -1,6 +1,7 @@
 # Open risks
 
-n- The emergency patch preview compares sailing time and excludes closures, dwell and subsequent incidents. Early guided departures rarely punish always patching. Delayed departures expose the cost. These runs are scripted and offer no evidence about human comprehension or enjoyment.
+- The visual history follows Sable only. Other boats retain simplified drifting effects. Single battle scars reset on replay. Streams can overlap, become hard to distinguish at long range and intersect the sail on tight turns. No GPU performance claim follows from the Chromium captures.
+- The emergency patch preview compares sailing time and excludes closures, dwell and subsequent incidents. Early guided departures rarely punish always patching. Delayed departures expose the cost. These runs are scripted and offer no evidence about human comprehension or enjoyment.
 - In 0.15 the old main-route script (1, 3, 2) won 60/96 fresh campaigns at the standard helm order. With the helm set to maximum it won 96/96. The game still offers too little reason to moderate speed. At standard speed, Iceland seed 113 defeated this controller in every order and exit combination.
 - Matching ship attitude to surface patches improves continuity but long hulls can still clip crests. Sea level for the camera is the mean plane. Contact wakes still have no history. Submarine attenuation uses a simplified water path. The storm is a fictional game forecast.
 

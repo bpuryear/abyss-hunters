@@ -1,3 +1,4 @@
+import {plumeOffsets} from './breach.js'
 import {orbitDistance} from './scale.js'
 import {wakeTrail} from './wake.js'
 import {floatPose,seaShader as swell} from './float.js'
@@ -369,13 +370,17 @@ function damagePlume(scene){
  geometry.setAttribute('position',new T.BufferAttribute(points,3))
  geometry.setAttribute('traits',new T.BufferAttribute(traits,4))
  const uniforms={
-   source:{value:Array.from({length:3},()=>new T.Vector3())},impact:{value:new T.Vector3()},drift:{value:new T.Vector3()},
+   trail:{value:Array.from({length:8},()=>new T.Vector4())},
+   strength:{value:new Float32Array(3)},
+   source:{value:Array.from({length:3},()=>new T.Vector3())},impact:{value:new T.Vector3()},
    age:{value:99},clock:{value:0},resolution:{value:0},level:{value:0},flowTime:{value:new Float32Array(3)},sealed:{value:new Float32Array(3)}
  }
  const material=new T.ShaderMaterial({uniforms,transparent:true,depthWrite:false,
    vertexShader:`
    attribute vec4 traits;
-   uniform vec3 source[3],impact,drift;
+   uniform vec3 source[3],impact;
+   uniform vec4 trail[8];
+   uniform float strength[3];
    uniform float age,clock,resolution,level,flowTime[3],sealed[3];
    varying float opacity,kind,flash;
    void main(){
@@ -386,20 +391,27 @@ function damagePlume(scene){
      if(kind<.5){
        int bay=int(-kind);
        kind=0.;
-       float f=fract(traits.x+clock*(.11+.05*traits.z));
+       float f=fract(traits.x+clock/7.);
        float life=f*7.;
-       center=source[bay]+drift*life+vec3(0.,life*(2.7+traits.z*2.),0.);
+       int i=min(6,int(life));
+       vec4 history=mix(trail[i],trail[i+1],fract(life));
+       center=source[bay]+history.xyz+vec3(0.,life*(2.7+traits.z*2.),0.);
+       center.xz+=source[bay].z*vec2(sin(history.w),cos(history.w)-1.);
        center+=position*(.55+life*.77)*(.4+traits.y);
        center.x+=sin(life*2.4+traits.x*9.)*.57;
-       size=.09+.45*traits.y*traits.y+.1*f;
+       size=(.15+.55*traits.y*traits.y+.1*f)*strength[bay];
        opacity=(1.-smoothstep(.52,1.,f))*smoothstep(0.,.55,flowTime[bay]-life);
-       opacity*=smoothstep(-.25,.05,life-sealed[bay]);
+       opacity*=smoothstep(-.25,.05,life-sealed[bay])*min(1.,strength[bay]);
      }else{
        float dt=min(age,9.);
        float spread=1.-exp(-dt*1.8);
        center=impact+position*(1.+traits.y*(5.+spread*15.)+dt*1.5);
-       center.y+=dt*(1.+traits.z*2.2);
-       opacity=1.-smoothstep(1.,7.,dt+traits.y*2.);
+       // Irregular lobes of entrained air lift away from the casing.
+       float lift=pow(traits.x,3.)*(10.+3.*spread);
+       center.y+=dt*(1.+traits.z*2.2)+lift;
+       center.xz+=vec2(sin(lift*.65),cos(lift*.42))*(lift*.36);
+       center.z+=.32*lift+position.z*traits.z*4.;
+       opacity=(1.-smoothstep(1.,7.,dt+traits.y*2.))*(kind>1.5?1.:.6);
        size=kind>1.5?7.+traits.z*5.+spread*(6.+traits.z*12.):.1+traits.z*.62;
      }
      vec4 eye=viewMatrix*vec4(center,1.);
@@ -415,42 +427,51 @@ function damagePlume(scene){
      float d=dot(p,p);
      if(d>1.)discard;
      if(kind>1.5){
-       vec3 cloud=mix(vec3(.21,.39,.42),vec3(1.,.88,.64),flash);
-       gl_FragColor=vec4(cloud,.27*opacity*pow(1.-d,2.));
+       vec3 cloud=mix(vec3(.17,.36,.41),vec3(.59,.81,.83),flash);
+       gl_FragColor=vec4(cloud,.085*opacity*pow(1.-d,2.));
      }else{
        float rim=smoothstep(.12,.62,d);
        float shine=1.-smoothstep(.0,.46,length(p+vec2(.26,.38)));
-       vec3 tint=mix(vec3(.65,.89,.94),vec3(1.,.96,.82),kind*flash);
+       vec3 tint=mix(vec3(.65,.89,.94),vec3(.84,.97,1.),kind*flash);
        gl_FragColor=vec4(tint+shine*.32,opacity*(.28+rim*.45+shine*.6));
      }
    }`
  })
  const plume=new T.Points(geometry,material)
  plume.frustumCulled=false
- const light=new T.PointLight(0xffdeb0,0,74,1.7)
+ const light=new T.PointLight(0xb4e3ff,0,74,1.7)
  scene.add(plume,light)
  // One draw call per vessel. Keep independent birth and sealing times
  // so a second leak never restarts the first stream.
- const opened=[null,null,null],closed=[null,null,null],offset=[24,7,-19]
+ const opened=[null,null,null],closed=[null,null,null],offset=plumeOffsets
  let strike=null,last=-1
- return function update(model,unit,s,when,water,t,height,systems){
+ return function update(model,unit,s,when,water,t,height,systems,history,fraction){
    plume.visible=false
    light.intensity=0
    if(!unit||!model?.visible){strike=null;opened.fill(null);closed.fill(null);return 0}
    const bay=leakBay(systems)
    const z=offset[bay]??0
+   const top=history?(vesselFor(s.battle.c,'Sable')?.beam??10)*.5:7.5
    if(s.time<last){opened.fill(null);closed.fill(null)}
    if(s.time<last||when!==strike?.stamp)strike=null
    last=s.time
    const put=(v,x,y,z)=>v.set(x,y,z).applyEuler(model.rotation).add(model.position)
    if(!strike&&when>=0&&s.time>=when&&s.time-when<5){
-     const p=put(new T.Vector3(),0,6.4,z).applyAxisAngle(up,-s.heading*Math.PI/180)
-     strike={stamp:when,t,x:s.x+p.x,y:s.y-p.z,depth:water-p.y}
+     const pose=history?.atImpact(when)??s
+     const p=put(new T.Vector3(),0,history?top+.5:6.4,z).applyAxisAngle(up,-pose.heading*Math.PI/180)
+     strike={stamp:when,t,x:pose.x+p.x,y:pose.y-p.z,depth:water-p.y+pose.depth-s.depth}
    }
-   const age=strike?t-strike.t:99
+   // Own leaks use the same time as the recorded positions. A camera
+   // change must never give an old impact a fresh flash.
+   const now=history?s.time+fraction:t
+   const age=strike?(history?now-when:t-strike.t):99
    let emitting=false
    for(let i=0;i<3;i++){
-     if(openBay(systems,i)){
+     uniforms.strength.value[i]=history?.strength[i]??1
+     if(history){
+       closed[i]=history.closed[i]??null
+       opened[i]=history.opened[i]??(closed[i]!==null&&now-closed[i]<7?closed[i]-7:null)
+     }else if(openBay(systems,i)){
        opened[i]??=t-(i===bay&&s.time-when<5?0:7)
        closed[i]=null
      }else if(opened[i]!==null){
@@ -459,22 +480,26 @@ function damagePlume(scene){
      }
      const active=opened[i]!==null
      emitting||=active
-     uniforms.flowTime.value[i]=active?t-opened[i]:-1
-     uniforms.sealed.value[i]=closed[i]===null?-1:t-closed[i]
-     put(uniforms.source.value[i],0,7.5,offset[i])
+     uniforms.flowTime.value[i]=active?now-opened[i]:-1
+     uniforms.sealed.value[i]=closed[i]===null?-1:now-closed[i]
+     put(uniforms.source.value[i],0,top,offset[i])
    }
    if(!emitting&&age>7)return 0
    if(strike){
      const p=uniforms.impact.value.set(strike.x-s.x,water-strike.depth,s.y-strike.y)
      p.applyAxisAngle(up,s.heading*Math.PI/180)
      light.position.copy(p);light.position.y+=3
-     light.intensity=2400*Math.exp(-age*6)
+     light.intensity=1000*Math.exp(-age*6)
    }
    uniforms.level.value=water
-   uniforms.clock.value=t
+   uniforms.clock.value=now
    uniforms.resolution.value=height*1.16
    uniforms.age.value=age
-   uniforms.drift.value.set(0,0,(unit.speed||0)*.5144).applyAxisAngle(up,model.rotation.y)
+   if(history)history.project(s,fraction,uniforms.trail.value)
+   else{
+     const speed=(unit.speed||0)*.5144
+     uniforms.trail.value.forEach((v,i)=>v.set(i*speed*Math.sin(model.rotation.y),0,i*speed*Math.cos(model.rotation.y),0))
+   }
    plume.visible=true
    return Math.exp(-age*3)
  }
@@ -678,7 +703,7 @@ export function createOcean(canvas){
  let transit=0,focusAngle=0,sunkAt=null,previousTime=-1,effects
  let previousOffset=-1
  let cached='',cut=false
- function render(s,t,eco=false,focusId=null,sidebar=0,wall=t,force=false,frozen=false,chartWidth=0){
+ function render(s,t,eco=false,focusId=null,sidebar=0,wall=t,force=false,frozen=false,chartWidth=0,history,fraction=0){
 
    const w=canvas.clientWidth,h=canvas.clientHeight
    if(!w||!h)return
@@ -700,7 +725,7 @@ export function createOcean(canvas){
    boat.visible=false
    boat=region?periodModel(b.c,'Sable'):baseBoat
    boat.visible=true
-   boat.userData.setDamage?.(Math.min(2,b.own.drive+b.own.helm+b.own.trim))
+   boat.userData.setDamage?.(Math.min(2,b.own.drive+b.own.helm+b.own.trim),s.single?history?.scars:null)
    const publicTrack=c=>c.confidence>=.85 &&
      (Math.hypot(c.x-s.x,c.y-s.y)<=2400||(b&&(b.assigned||c.id==='C04')))
    const focus=focusId&&s.contacts?.find(c=>c.id===focusId&&publicTrack(c))
@@ -858,9 +883,9 @@ export function createOcean(canvas){
    if(b||effects){
      effects??=[damagePlume(scene),damagePlume(scene)]
      const foe=s.contacts?.find(c=>c.id==='C04'&&publicTrack(c))
-     const ownFlash=effects[0](boat,b&&s,s,b?.lastOwn,depth,t,height,b?.own)
+     const ownFlash=effects[0](boat,b&&s,s,b?.lastOwn,depth,t,height,b?.own,history,fraction)
      const foeFlash=effects[1](contacts.get('C04'),b&&foe,s,b?.assigned?foe?.hit:b?.lastFoe,depth,t,height,b?.foe)
-     shake=(focus?foeFlash:ownFlash)*2
+     shake=(focus?.id==='C04'?foeFlash:focus?0:ownFlash)*2
    }
    camera.position.y+=shake*Math.sin(t*79)
    camera.lookAt(origin.x-6*Math.sin(focusAngle)+shake*Math.cos(t*53),
