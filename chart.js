@@ -378,6 +378,31 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
         members.slice(i+1).some(u=>Math.hypot(u.x-v.x,u.y-v.y)*scale<42)))
       const tint='#7ed8df'
       if(grouped&&!paired&&!draft?.goal){
+        const splitAt=s.battle.convoy.splitAt
+        const split=Number.isFinite(splitAt)&&splitAt<=s.time
+        // A close pair must not pull the independent ship back to a false
+        // centroid. Use true positions and keep each caption selectable.
+        if(layout&&split){
+          for(const v of members){
+            const a=X(v.x),b=Y(v.y)
+            const color=v===current?cream:v.job==='Port hold'?gold:tint
+            const hit={id:v.id,x:a,y:b,radius:7}
+            hits.push(hit)
+            reserve(a,b,8)
+            c.save()
+            c.translate(a,b)
+            c.rotate(v.heading*Math.PI/180)
+            planform(c,{length:v.kind==='tug'?9:13,beam:7},1,'#07181b',color)
+            c.restore()
+            const job=v.job==='Independent'?'Solo':activity(v.job)
+            const text=v.name.toUpperCase()+' · '+job
+            const lines=[[text,small]]
+            if(v===current&&!savedChart)lines.push([independent?'Chart focus':'Camera',small,cream])
+            note(v===current?2:3,a,b,text,small,color,{hit,lines,required:true,
+              start:7,gap:25,outlineLeader:true,side:v.id==='G3'?1:-1})
+          }
+          return
+        }
         const center=members.reduce((p,v)=>({x:p.x+v.x/members.length,y:p.y+v.y/members.length}),{x:0,y:0})
         const a=X(center.x),b=Y(center.y)
         const color=current?cream:tint
@@ -394,11 +419,10 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
           c.restore()
         }
         c.restore()
-        const splitAt=s.battle.convoy.splitAt
-        const text=Number.isFinite(splitAt)&&splitAt<=s.time?'CONVOY · SPLIT':'CONVOY · '+members.length
+        const text=split?'CONVOY · SPLIT':'CONVOY · '+members.length
         if(layout){
           reserve(a,b,16)
-          const delayed=members.filter(v=>v.job==='Engine trouble'||v.job==='Yielding')
+          const delayed=members.filter(v=>v.job==='Engine trouble'||v.job==='Yielding'||v.job==='Port hold')
           if(delayed.length){hit.id=delayed[0].id;hit.incident=true}
           const regrouping=!delayed.length&&members.some(v=>v.job==='Regrouping')
           const lines=[[text,mono]]

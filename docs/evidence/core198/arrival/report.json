@@ -1,0 +1,40 @@
+{
+  "viewport": {
+    "width": 1152,
+    "height": 720
+  },
+  "raw": "[41,28,778,[[0,\"ocean197-2\",0,\"manual\"]],1357001430]",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "sha256": "33a6c851c413394eb0be3d02ec14efbf601bc498264dec1dc3079a8b539e27a6",
+      "start": "12:58 / 22:00",
+      "orders": [
+        36,
+        9,
+        38
+      ],
+      "arrival": "12:59 / 22:00",
+      "hint": "PAUSED · Fjord reached the pilot station.\nReport [I]Follow Bergen",
+      "follow": "Follow Bergen",
+      "selected": "Bergen",
+      "text": "Bergen · Cargo liner\n7.95 km from Sable\nFjord’s pilot · 17:00 · With convoy · On time at 12:59\nWest exit · No convoy inside.\nThrough water\n024°\n9.7 kn\nOver ground\n029°\n8.7 kn\nCurrent to\n168°\n1.3 kn"
+    },
+    {
+      "sha256": "154f5790eec9d6d5570d9b49c1247541cf595d8d047153613c8a9927d007a079",
+      "start": "12:58 / 22:00",
+      "orders": [
+        36,
+        9,
+        38
+      ],
+      "arrival": "12:59 / 22:00",
+      "hint": "PAUSED · Fjord reached the pilot station.\nReport [I]Follow Fjord",
+      "follow": "Follow Fjord",
+      "selected": "Fjord",
+      "text": "Fjord · Cargo liner\n8.25 km from Sable\nFjord’s pilot · 17:00 · With convoy · On time at 12:59\nWest exit · No convoy inside.\nThrough water\n009°\n9.0 kn\nOver ground\n012°\n7.8 kn\nCurrent to\n168°\n1.3 kn"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

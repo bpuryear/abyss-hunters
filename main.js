@@ -326,7 +326,8 @@ function convoyStop(){
   return paused&&stopReason&&stopReason===convoyEvent(s.battle?.convoy,s.time)
 }
 function incidentMember(){
-  return s.battle?.convoy?.splitAt===s.time?'G1':'G2'
+  const group=s.battle?.convoy
+  return group?.splitAt===s.time||group?.arrivedAt===s.time?'G1':'G2'
 }
 function pilotReport(group){
   if(!group.pilotAt)return ''

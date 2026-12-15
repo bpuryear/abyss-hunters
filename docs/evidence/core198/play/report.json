@@ -1,0 +1,183 @@
+{
+  "baseline": false,
+  "runs": [
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "location": "Norwegian Sea · 1987 · Area chart",
+      "seed": "5",
+      "initial": [
+        36,
+        9,
+        38
+      ],
+      "group": {
+        "time": 64,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "history": "Bergen · Berth closed. Slowing to a stop.",
+        "labels": [
+          {
+            "text": "CONVOY · 3",
+            "x": 282.6871934273412,
+            "y": 260.3024487940522
+          }
+        ]
+      },
+      "split": {
+        "time": 160,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "history": "Fjord leaves for pilot · Puffin stays with Bergen.",
+        "labels": [
+          {
+            "text": "FJORD · Solo",
+            "x": 346.87415037413103,
+            "y": 228.27809345884057
+          },
+          {
+            "text": "BERGEN · Port hold",
+            "x": 302.498084178378,
+            "y": 270.9389057039854
+          },
+          {
+            "text": "PUFFIN · Holding back",
+            "x": 522.2108199112314,
+            "y": 271.9604709391924
+          }
+        ],
+        "Fjord": "Fjord · Cargo liner\n5.67 km from Sable\nFjord’s pilot · 11:00 · Left group at 02:00\nIf Fjord reaches the pilot alone\nEast 12 s · West 210 s\nThrough water\n038°\n9.0 kn\nOver ground\n035°\n9.5 kn\nCurrent to\n000°\n0.7 kn",
+        "Bergen": "Bergen · Cargo liner\n4.90 km from Sable\nFjord’s pilot · 11:00 · Left group at 02:00\nIf Fjord reaches the pilot alone\nEast 12 s · West 210 s\nThrough water\n028°\n0.0 kn\nOver ground\n—\n0.0 kn\nCurrent to\n000°\n0.7 kn",
+        "Puffin": "Puffin · Tug\n4.48 km from Sable\nFjord’s pilot · 11:00 · Left group at 02:00\nIf Fjord reaches the pilot alone\nEast 12 s · West 210 s\nThrough water\n032°\n3.7 kn\nOver ground\n027°\n4.3 kn\nCurrent to\n000°\n0.7 kn"
+      },
+      "released": {
+        "time": 192,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "history": "Bergen · Berth reopened. Under way.",
+        "labels": [
+          {
+            "text": "FJORD · Solo",
+            "x": 348.30352443519,
+            "y": 250.2382074807747
+          },
+          {
+            "text": "BERGEN · Under way",
+            "x": 302.5286412797721,
+            "y": 294.8069121390678
+          },
+          {
+            "text": "PUFFIN · Holding back",
+            "x": 522.6214733763834,
+            "y": 295.1488749046247
+          }
+        ],
+        "Fjord": "Fjord · Cargo liner\n5.67 km from Sable\nFjord’s pilot · 11:00 · Left group at 02:00\nIf Fjord reaches the pilot alone\nEast 12 s · West 210 s\nThrough water\n038°\n9.0 kn\nOver ground\n035°\n9.5 kn\nCurrent to\n000°\n0.7 kn",
+        "Bergen": "Bergen · Cargo liner\n4.83 km from Sable\nFjord’s pilot · 11:00 · Left group at 02:00\nIf Fjord reaches the pilot alone\nEast 12 s · West 210 s\nThrough water\n035°\n1.1 kn\nOver ground\n022°\n1.7 kn\nCurrent to\n000°\n0.7 kn",
+        "Puffin": "Puffin · Tug\n4.41 km from Sable\nFjord’s pilot · 11:00 · Left group at 02:00\nIf Fjord reaches the pilot alone\nEast 12 s · West 210 s\nThrough water\n036°\n2.3 kn\nOver ground\n028°\n2.9 kn\nCurrent to\n000°\n0.7 kn"
+      }
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "location": "Norwegian Sea · 1987 · Area chart",
+      "seed": "5",
+      "initial": [
+        36,
+        9,
+        38
+      ],
+      "group": {
+        "time": 64,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "history": "Bergen · Berth closed. Slowing to a stop.\nPatrol started.",
+        "labels": [
+          {
+            "text": "CONVOY · 3",
+            "x": 600.4996982664002,
+            "y": 335.14090616185985
+          }
+        ]
+      },
+      "split": {
+        "time": 160,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "history": "Fjord leaves for pilot · Puffin stays with Bergen.\nBergen · Berth closed. Slowing to a stop.\nPatrol started.",
+        "labels": [
+          {
+            "text": "FJORD · Solo",
+            "x": 474.95566560831764,
+            "y": 319.61591353735747
+          },
+          {
+            "text": "BERGEN · Port hold",
+            "x": 421.37965845409474,
+            "y": 346.50110507828674
+          },
+          {
+            "text": "PUFFIN · Holding back",
+            "x": 648.7863341974349,
+            "y": 347.9714563226015
+          }
+        ],
+        "Fjord": "Fjord · Cargo liner\n5.67 km from Sable\nFjord’s pilot · 11:00 · Left group at 02:00\nIf Fjord reaches the pilot alone\nEast 12 s · West 210 s\nThrough water\n038°\n9.0 kn\nOver ground\n035°\n9.5 kn\nCurrent to\n000°\n0.7 kn",
+        "Bergen": "Bergen · Cargo liner\n4.90 km from Sable\nFjord’s pilot · 11:00 · Left group at 02:00\nIf Fjord reaches the pilot alone\nEast 12 s · West 210 s\nThrough water\n028°\n0.0 kn\nOver ground\n—\n0.0 kn\nCurrent to\n000°\n0.7 kn",
+        "Puffin": "Puffin · Tug\n4.48 km from Sable\nFjord’s pilot · 11:00 · Left group at 02:00\nIf Fjord reaches the pilot alone\nEast 12 s · West 210 s\nThrough water\n032°\n3.7 kn\nOver ground\n027°\n4.3 kn\nCurrent to\n000°\n0.7 kn"
+      },
+      "released": {
+        "time": 192,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "history": "Bergen · Berth reopened. Under way.\nFjord leaves for pilot · Puffin stays with Bergen.\nBergen · Berth closed. Slowing to a stop.\nPatrol started.",
+        "labels": [
+          {
+            "text": "FJORD · Solo",
+            "x": 477.0122219816401,
+            "y": 316.70633882969156
+          },
+          {
+            "text": "BERGEN · Under way",
+            "x": 421.4236234338256,
+            "y": 346.33758308170684
+          },
+          {
+            "text": "PUFFIN · Holding back",
+            "x": 649.3771746387114,
+            "y": 346.8297742414266
+          }
+        ],
+        "Fjord": "Fjord · Cargo liner\n5.67 km from Sable\nFjord’s pilot · 11:00 · Left group at 02:00\nIf Fjord reaches the pilot alone\nEast 12 s · West 210 s\nThrough water\n038°\n9.0 kn\nOver ground\n035°\n9.5 kn\nCurrent to\n000°\n0.7 kn",
+        "Bergen": "Bergen · Cargo liner\n4.83 km from Sable\nFjord’s pilot · 11:00 · Left group at 02:00\nIf Fjord reaches the pilot alone\nEast 12 s · West 210 s\nThrough water\n035°\n1.1 kn\nOver ground\n022°\n1.7 kn\nCurrent to\n000°\n0.7 kn",
+        "Puffin": "Puffin · Tug\n4.41 km from Sable\nFjord’s pilot · 11:00 · Left group at 02:00\nIf Fjord reaches the pilot alone\nEast 12 s · West 210 s\nThrough water\n036°\n2.3 kn\nOver ground\n028°\n2.9 kn\nCurrent to\n000°\n0.7 kn"
+      }
+    }
+  ],
+  "sha256": "154f5790eec9d6d5570d9b49c1247541cf595d8d047153613c8a9927d007a079",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "passed": true
+}
