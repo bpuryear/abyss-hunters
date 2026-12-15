@@ -24,6 +24,7 @@ if(css.includes('/atlantic.png'))throw Error('Unbundled title art')
 const js=file('.js').replaceAll(/<\/script/gi,'<\\/script')
 const licenses=await Promise.all(['three','lucide','@fontsource/libre-franklin','@fontsource/libre-baskerville','@fontsource/ibm-plex-mono'].map(async name=>
   name+'\n'+await readFile('node_modules/'+name+'/LICENSE','utf8')))
+licenses.push('fflate 0.8.2\n'+await readFile('public/licenses/fflate.txt','utf8'))
 const html=(await readFile('index.html','utf8')).replace('</head>',()=>'<style>'+css+'</style></head>')
   .replace('<script type="module" src="/main.js"></script>',()=>'<script>'+js+'</script>')
   .replace('</body>',()=>'<pre hidden>'+licenses.join('\n').replaceAll('&','&amp;').replaceAll('<','&lt;')+'</pre></body>')
