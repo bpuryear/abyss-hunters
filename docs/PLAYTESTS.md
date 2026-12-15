@@ -1695,3 +1695,9 @@ cmp /tmp/sealedverify101.json docs/evidence/core101/sealed.json
 cmp /tmp/checkverify101.json docs/evidence/core101/replication.json
 python3 tools/study52.py
 ```
+
+## 0.102 · Fixed formation, crossing 371
+
+[Results, reviewers and losses](gap51/water.md) · [Decision roadmap](gap51/next.md). Separate specialists diagnosed spray, captured Chromium and selected pixel regions on the baseline. Six fresh blinded reviewers across two iterations compared stills. Another reviewer checked the duty rule. No models changed. Retained the second iteration for less repetitive waves despite weaker sampled wake contrast. No external playtest.
+
+Run npm test, npm run build, npm run offline and node tools/standalone.js. From the repository root use BUILD=../Abyss-0.101.0.html OUT=/tmp/control node tools/foam102.mjs and OUT=/tmp/revision node tools/foam102.mjs. Compare with python3 tools/foam102.py /tmp/control /tmp/revision (Pillow). To repeat the review run python3 tools/blind102.py /tmp/control /tmp/revision /tmp/pairs and withhold stdout from judges. Show A then B, B then A or alternate by elapsed time. Ask which ships moved, which look stopped and which water looks more natural, allowing ties. The first round retains numeric results only. Reproduce the final measurements directly with python3 tools/foam102.py docs/evidence/core102/baseline docs/evidence/core102/revision.

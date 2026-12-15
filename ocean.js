@@ -350,7 +350,7 @@ void main(){
    // Deflect short crest lines in different directions across gusts.
    vec2 gustCell=chartPos*.014+vec2(.021,-.038)*t;
    vec2 chop=vec2(n(gustCell),n(gustCell+vec2(33.,11.)))-.5;
-   samplePoint+=mat2(seaFrame.z,-seaFrame.w,seaFrame.w,seaFrame.z)*(drift*52.+chop*17.);
+   samplePoint+=mat2(seaFrame.z,-seaFrame.w,seaFrame.w,seaFrame.z)*(drift*78.+chop*32.);
  }
  vec4 h=seaAt(samplePoint,chartPos);
  float detail=rippleNoise(chartPos*1.8+t*.48);
@@ -385,7 +385,7 @@ void main(){
  #ifndef DEEP_VIEW
  }else{
    c=mix(vec3(.017,.094,.126)+vec3(.02,.045,.054)*h.x,reflectedSky(r),.15+.72*f);
-   float foam=0.,contact=0.;
+   float foam=0.,contact=0.,shelter=0.;
    // Tracks without published motion displace water but leave no trailing foam.
    for(int i=0;i<hullCount;i++){
      vec4 hull=hulls[i];
@@ -402,6 +402,11 @@ void main(){
      float motion=wakeProfile[i].y;
      float astern=(along-1.)*hull.w;
      if(wakeProfile[i].z>0.){
+       // Keep airborne spray distinct from hull wash in the group view.
+       if(aerial>1.){
+         vec2 gap=vec2(side,max(0.,abs(along)-.82)*hull.w);
+         shelter=max(shelter,1.-smoothstep(beam+20.,beam+123.,length(gap)));
+       }
        if(astern> -5.&&astern<310.&&side<115.)
          foam+=washTrail(i,vec2(lateral,astern),beam,motion,detail);
      }else{
@@ -419,7 +424,9 @@ void main(){
      float shoulder=abs(side-edge-1.6-max(0.,along+.91)*beam*.65);
      float bow=smoothstep(-1.06,-.83,along)*(1.-smoothstep(-.8,-.15,along));
      foam+=bow*motion*(1.-smoothstep(.1,2.+beam*.38,shoulder))*(.37+.35*detail);
-     foam+=waterline*(.39+.42*motion+.35*(detail-.5));
+     float rim=.39+.42*motion+.35*(detail-.5);
+     if(aerial>1.&&wakeProfile[i].z>0.)rim*=mix(.14,1.,smoothstep(0.,.55,motion));
+     foam+=waterline*rim;
      contact=max(contact,band*(1.-smoothstep(beam,beam+11.,side)));
    }
    // A broken dark band anchors the hull while bright wash remains local.
@@ -472,13 +479,14 @@ void main(){
      if(front.y>0.){
        float capPatch=n(chartPos*vec2(.012,.035)+vec2(.06,-.16)*t);
        float rough=gust*openSea;
-       float breaks=smoothstep(.28,.79,wind*.42+capPatch*.58);
+       float squall=fb(chartPos*vec2(.004,.007)+vec2(.018,-.03)*t);
+       float breaks=smoothstep(.32,.74,wind*.19+capPatch*.37+squall*.44);
        c*=1.-rough*(.18+.15*(1.-wind));
        // Leave a broken apron of spindrift below the highest crest tips.
        float spray=n(chartPos*vec2(.046,.091)-vec2(.09,.24)*t);
        float lip=smoothstep(.045,.42,crest+.22*(spray-.5));
-       float froth=.48*lip+.16*smoothstep(.49,.83,capPatch+.28*(spray-.5));
-       c+=vec3(.32,.43,.46)*rough*breaks*froth;
+       float froth=.38*lip+.19*smoothstep(.49,.83,capPatch+.28*(spray-.5));
+       c+=vec3(.32,.43,.46)*rough*breaks*froth*(1.-.88*shelter);
      }
      c+=vec3(.24,.32,.34)*min(1.,foam);
    }

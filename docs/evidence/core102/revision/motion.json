@@ -1,0 +1,276 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "1e62bd11f17d4d3f9fecb882e19e56dab9edd0736d147ffb4c9142e3a73af239",
+  "seed": 371,
+  "time": 186,
+  "steps": [
+    {
+      "clock": "03:06",
+      "rate": "1",
+      "locked": "true",
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.51 KM\nNorth → · Sable lower left · Camera fixed",
+      "map": {
+        "x": 14,
+        "y": 244.8125,
+        "width": 332.796875,
+        "height": 268.796875,
+        "top": 244.8125,
+        "right": 346.796875,
+        "bottom": 513.609375,
+        "left": 14
+      },
+      "panel": {
+        "x": 986,
+        "y": 62,
+        "width": 280,
+        "height": 279.046875,
+        "top": 62,
+        "right": 1266,
+        "bottom": 341.046875,
+        "left": 986
+      },
+      "tags": [
+        {
+          "id": "G1",
+          "text": "FJORD\n6.44 km",
+          "x": 824,
+          "y": 457,
+          "box": {
+            "x": 786,
+            "y": 437,
+            "width": 76,
+            "height": 40,
+            "top": 437,
+            "right": 862,
+            "bottom": 477,
+            "left": 786
+          },
+          "leader": "0px",
+          "hit": true,
+          "world": {
+            "x": -3329.177797101673,
+            "y": 7164.986986735104,
+            "speed": 9,
+            "job": "Under way"
+          },
+          "dx": 0,
+          "dy": 0,
+          "metres": 0,
+          "range": "6.44",
+          "projected": {
+            "x": 824,
+            "y": 365
+          }
+        },
+        {
+          "id": "G2",
+          "text": "BERGEN\n6.32 km",
+          "x": 599,
+          "y": 266,
+          "box": {
+            "x": 561,
+            "y": 246,
+            "width": 76,
+            "height": 40,
+            "top": 246,
+            "right": 637,
+            "bottom": 286,
+            "left": 561
+          },
+          "leader": "0px",
+          "hit": true,
+          "world": {
+            "x": -4512.384965172408,
+            "y": 6226.103256741053,
+            "speed": 1,
+            "job": "Engine trouble"
+          },
+          "dx": 0,
+          "dy": 0,
+          "metres": 0,
+          "range": "6.32",
+          "projected": {
+            "x": 599,
+            "y": 174
+          }
+        },
+        {
+          "id": "G3",
+          "text": "PUFFIN\n5.50 km",
+          "x": 516,
+          "y": 422,
+          "box": {
+            "x": 478,
+            "y": 402,
+            "width": 76,
+            "height": 40,
+            "top": 402,
+            "right": 554,
+            "bottom": 442,
+            "left": 478
+          },
+          "leader": "0px",
+          "hit": true,
+          "world": {
+            "x": -3498.8529314389853,
+            "y": 5977.128150464539,
+            "speed": 0,
+            "job": "Matching pace"
+          },
+          "dx": 0,
+          "dy": 0,
+          "metres": 0,
+          "range": "5.50",
+          "projected": {
+            "x": 516,
+            "y": 330
+          }
+        }
+      ],
+      "elapsed": 0,
+      "sea": {
+        "x": 0,
+        "y": 48,
+        "width": 1280,
+        "height": 509.609375
+      }
+    },
+    {
+      "clock": "03:16",
+      "rate": "1",
+      "locked": "true",
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.55 KM\nNorth → · Sable lower left · Camera fixed",
+      "map": {
+        "x": 14,
+        "y": 244.8125,
+        "width": 332.796875,
+        "height": 268.796875,
+        "top": 244.8125,
+        "right": 346.796875,
+        "bottom": 513.609375,
+        "left": 14
+      },
+      "panel": {
+        "x": 986,
+        "y": 62,
+        "width": 280,
+        "height": 279.046875,
+        "top": 62,
+        "right": 1266,
+        "bottom": 341.046875,
+        "left": 986
+      },
+      "tags": [
+        {
+          "id": "G1",
+          "text": "FJORD\n6.38 km",
+          "x": 834,
+          "y": 463,
+          "box": {
+            "x": 796,
+            "y": 443,
+            "width": 76,
+            "height": 40,
+            "top": 443,
+            "right": 872,
+            "bottom": 483,
+            "left": 796
+          },
+          "leader": "0px",
+          "hit": true,
+          "world": {
+            "x": -3302.29701947494,
+            "y": 7202.684597885112,
+            "speed": 9,
+            "job": "Under way"
+          },
+          "dx": 10,
+          "dy": 6,
+          "metres": 46.299957799495715,
+          "range": "6.38",
+          "projected": {
+            "x": 834,
+            "y": 371
+          }
+        },
+        {
+          "id": "G2",
+          "text": "BERGEN\n6.24 km",
+          "x": 600,
+          "y": 267,
+          "box": {
+            "x": 562,
+            "y": 247,
+            "width": 76,
+            "height": 40,
+            "top": 247,
+            "right": 638,
+            "bottom": 287,
+            "left": 562
+          },
+          "leader": "0px",
+          "hit": true,
+          "world": {
+            "x": -4509.776870653172,
+            "y": 6230.537566627621,
+            "speed": 1,
+            "job": "Engine trouble"
+          },
+          "dx": 1,
+          "dy": 1,
+          "metres": 5.14443983261374,
+          "range": "6.24",
+          "projected": {
+            "x": 600,
+            "y": 175
+          }
+        },
+        {
+          "id": "G3",
+          "text": "PUFFIN\n5.42 km",
+          "x": 516,
+          "y": 422,
+          "box": {
+            "x": 478,
+            "y": 402,
+            "width": 76,
+            "height": 40,
+            "top": 402,
+            "right": 554,
+            "bottom": 442,
+            "left": 478
+          },
+          "leader": "0px",
+          "hit": true,
+          "world": {
+            "x": -3498.8529314389853,
+            "y": 5977.128150464539,
+            "speed": 0,
+            "job": "Matching pace"
+          },
+          "dx": 0,
+          "dy": 0,
+          "metres": 0,
+          "range": "5.42",
+          "projected": {
+            "x": 516,
+            "y": 330
+          }
+        }
+      ],
+      "elapsed": 10,
+      "sea": {
+        "x": 0,
+        "y": 48,
+        "width": 1280,
+        "height": 509.609375
+      }
+    }
+  ],
+  "issues": [],
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}

@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.102 · Formation view** · [Current roadmap](docs/gap51/next.md) · [Compare the water](docs/gap51/water.md). Try Convoy crossing 371. In the fixed formation view compare the three ships from 03:06 to 03:16.
+
 **0.101 · Sealed orders** · Plan battle → Convoy crossing → Sealed orders. Choose Auto and Outer reach, then Begin patrol. Press N for the next event. Read the 01:00 dispatch before committing to the 03:00 position. [Play the comparison](docs/gap51/dispatch.md).
 
 **0.100 · Retry a decision** · In a single battle debrief, select an earlier event or drag the timeline and press **Retry from**. The chart opens paused before the orders you gave at that second. **H** changes helm size, **O** toggles the sidebar and **M** changes the exterior inset. Single battles remember those layout choices in this browser. [Current priorities](docs/gap51/priorities.md).
