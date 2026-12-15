@@ -106,11 +106,20 @@ async function roll(){
   await screenshot(page,'new-roll')
   await click(page,'shutter')
   assert.equal(await text(page,'saved'),'0 / 4')
-  for(const [i,keys] of ['www','dddd','aaaa','--'].entries()){
+  // Mix cases at the framing thresholds so ignoring either case fails the roll.
+  for(const [i,keys] of ['Ww','DdDd','Aa','--'].entries()){
     if(i)await click(page,'next')
     await click(page,'sea')
     for(const key of keys)await page.keyboard.press(key)
     await page.locator('#state',{hasText:'Ready'}).waitFor()
+    if(i===0){
+      for(const key of 'Ss'){
+        await page.keyboard.press(key)
+        await page.locator('#state',{hasText:'Drag up'}).waitFor()
+        await page.keyboard.press('w')
+        await page.locator('#state',{hasText:'Ready'}).waitFor()
+      }
+    }
     await page.keyboard.press('Enter')
     assert.equal(await text(page,'saved'),(i+1)+' / 4')
   }

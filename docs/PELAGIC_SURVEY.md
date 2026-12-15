@@ -63,3 +63,9 @@ Set CHROME to override /usr/bin/chromium. The film command uses FFmpeg and produ
 The [scene counters](evidence/pelagic/render.json) cover 12 views, including the water, marine snow and background swimmers. Frustum culling reduced submitted triangles for the default whale view from 77,508 to 61,592 and for the tuna from 112,860 to 90,370. All 12 scene JPEGs and the camera overlay capture matched byte for byte. The comparison used Linux Chromium with SwiftShader. Hardware frame pacing remains unmeasured.
 
 The [offline play report](evidence/pelagic/play.json) records both rolls at 1440 × 900 in Linux Chromium 156, including a rejected framing attempt, a retake and the 2400 × 1760 contact sheet. The optional 0.218 host opened and closed the survey at desktop size and in 390 × 844 touch emulation. Keyboard focus returned to the launch button. No page errors or unexpected network requests occurred. Some unrelated home menu labels clip at phone width. All 1,107 tests and the production build passed on the branch based on `5039d7e`.
+
+## Follow-up review
+
+The bluefin now uses the linear branch of the sRGB transfer function for dark channels. Comparing the new export to `3c06486` found 1,215 changed vertex colors among 10,125. All bytes outside the color buffer matched. A clean second export reproduced the revised GLB. An independent review of all three matched bluefin views at 1440 × 900 found no perceptible change. The bright upper companion still lacks separation and the eye rim and gill line look sharp at a quarter angle. Scene counters were unchanged. The JPEG hashes in the culling comparison above are from before this color correction.
+
+Orbit now accepts uppercase WASD, including Caps Lock. The second roll in the browser test alternates upper and lower case at the framing thresholds and checks both S keys undo the vertical adjustment. Both rolls, JPEG export and the desktop and touch host flows passed after the correction.

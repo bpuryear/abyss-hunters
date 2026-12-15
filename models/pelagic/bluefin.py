@@ -39,7 +39,8 @@ def tint(c,t):
     return tuple(min(255,max(0,v*t)) for v in c)
 
 def linear(c):
-    return tuple(((i/255+.055)/1.055)**2.4 for i in c)+(1.,)
+    return tuple(v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4
+                 for v in (i/255 for i in c))+(1.,)
 
 @lru_cache(None)
 def profile(s):

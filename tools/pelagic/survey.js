@@ -245,13 +245,14 @@ async function begin(){
    if(e.key==='Enter'){e.preventDefault();if(!e.repeat)photograph()}
    if(e.key==='ArrowRight')visit(station+1)
    if(e.key==='ArrowLeft')visit(station-1)
-   if(e.key.toLowerCase()==='h')document.body.classList.toggle('clear')
+   const key=e.key.toLowerCase()
+   if(key==='h')document.body.classList.toggle('clear')
    if(e.key==='+'||e.key==='=')adjust(1.12)
    if(e.key==='-')adjust(1/1.12)
    if(e.key==='0')frame()
-   if(['a','d','w','s'].includes(e.key)){
-     yaw+=e.key==='a'?-.05:e.key==='d'?.05:0
-     pitch=clamp(pitch+(e.key==='w'?-.06:e.key==='s'?.06:0),-1.15,1.15)
+   if(['a','d','w','s'].includes(key)){
+     yaw+=key==='a'?-.05:key==='d'?.05:0
+     pitch=clamp(pitch+(key==='w'?-.06:key==='s'?.06:0),-1.15,1.15)
      dirty=true
    }
  })

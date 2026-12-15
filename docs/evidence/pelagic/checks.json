@@ -162,8 +162,8 @@
     {
       "id": "bluefin",
       "file": "bluefin.glb",
-      "sha256": "7130f890f41f22a9426cc5830b4146fa7ac54cd935ac7899c3af97f5d5e13ddc",
-      "blendSha256": "3863a6e70eb74f8e19e82e383dc7305bc60d84c35f028abcbbc63090a2c0445b",
+      "sha256": "623d27e9d09beae8a1f572b25c4e841de9b865b13c6583d37ac0d46b82760359",
+      "blendSha256": "d76b1d049865062ef8a1944eb2a78683dfb6b5ea422936b1059a048087fab323",
       "bytes": 774724,
       "meshes": 1,
       "triangles": 16948,
