@@ -1,0 +1,100 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "7fa562fa3b37c276e908954fab6f933e96da74dcacb4fb4b9317b154d9159d70",
+  "steps": [
+    {
+      "name": "opening",
+      "clock": "00:00 / 22:00",
+      "angle": null,
+      "paused": true,
+      "buffer": [
+        1280,
+        510
+      ],
+      "hash": "90524569f877d5621095fc93e53cbb0d51e488dd9ae8c81ca20bf51563af26a3"
+    },
+    {
+      "name": "photo",
+      "clock": "00:00 / 22:00",
+      "angle": "free",
+      "paused": true,
+      "buffer": [
+        1280,
+        720
+      ],
+      "hash": "71dfc5715f8c4f6aceab91dd51a4265d66120939a4e902b0376c45433777bf51"
+    },
+    {
+      "name": "quarter",
+      "clock": "00:00 / 22:00",
+      "angle": "quarter",
+      "paused": true,
+      "buffer": [
+        1280,
+        720
+      ],
+      "hash": "32fa6f1d77fed659beae845bf429b3e9d8d8e5c0f72e1e100bdb67fbb60e0e12"
+    },
+    {
+      "name": "beam",
+      "clock": "00:00 / 22:00",
+      "angle": "beam",
+      "paused": true,
+      "buffer": [
+        1280,
+        720
+      ],
+      "hash": "be83e5ea2cac3e07ca6d6c9d67138cdbe45cb7b3599ce8adba67680897400f5a"
+    },
+    {
+      "name": "bow",
+      "clock": "00:00 / 22:00",
+      "angle": "bow",
+      "paused": true,
+      "buffer": [
+        1280,
+        720
+      ],
+      "hash": "8aef2f1b1712958733081b562633839460b81811f6a44360175178ac5fac421d"
+    },
+    {
+      "name": "stern",
+      "clock": "00:00 / 22:00",
+      "angle": "free",
+      "paused": true,
+      "buffer": [
+        1280,
+        720
+      ],
+      "hash": "5f6f61a8ba50177e61e757e56a6c7a5d8c5d797eb5493ea909ccb6c9e74dca51"
+    },
+    {
+      "name": "sail1",
+      "clock": "00:01 / 22:00",
+      "angle": null,
+      "paused": false,
+      "buffer": [
+        1280,
+        510
+      ],
+      "hash": "8e9a1950897c25d71d48717130e330b8c9ce0fbd4f7121b8fd4f83116009289d"
+    },
+    {
+      "name": "sail4",
+      "clock": "00:04 / 22:00",
+      "angle": null,
+      "paused": false,
+      "buffer": [
+        1280,
+        510
+      ],
+      "hash": "a4a0a289cd0902b5a1ec921fe1277c3a6224bd4aaf7c9d83af06d41cd5717d6a"
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "pass": true
+}

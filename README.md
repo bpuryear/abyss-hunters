@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.130 · Sable** · Revised player hull in the 1987 setting. See the [stern, bow and matched captures](docs/gap51/sable.md).
+
 **0.129 · Underwater exterior** · Enter Open ocean for the revised low orbit. Match scale keeps its common distance. [Matched views and review](docs/gap51/framing.md).
 
 **0.128 · Compare routes** · Press Q when shown. Escape keeps the existing course and restores the previous clock state. [A five-second gap](docs/gap51/inspect-routes.md).

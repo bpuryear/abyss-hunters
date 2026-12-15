@@ -1,5 +1,7 @@
 # Where Abyss loses the captain
 
+**[Sable from astern](../evidence/core130/new/stern.jpg)** has a new profile. [All three readers](sable.md) preferred the first revision at the stern and tied the bow views. The geometric improvement at the bow brought no clear visual win. Test lower hull shading and moving water against a fixed camera before adding more geometry.
+
 **[Sable at 38 m](../evidence/core129/new/photo.jpg)** fills more of the available view. [The camera and lighting study](framing.md) records one rejected treatment. Greater apparent size still leaves little independent evidence of physical scale. Test movement past a fixed reference and perceived speed before changing the camera again.
 
 **[Five seconds of clear water](../evidence/core128/convoy/new.jpg)** leave a 12-second hold unfinished. [The route review](inspect-routes.md) now exposes that interruption and the return clock. Both internal readers could already infer the gap. Test whether captains understand the lost progress before adding more warnings.

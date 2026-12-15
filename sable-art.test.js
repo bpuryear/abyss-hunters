@@ -19,7 +19,7 @@ test('1987 Sable adds curvature within one draw and the submarine triangle budge
   const original=mesh(sable,1987).attributes.position.count/3
   const triangles=position.count/3
   assert.equal(g.index,null)
-  assert.ok(Number.isInteger(triangles)&&triangles>original&&triangles<2200)
+  assert.ok(Number.isInteger(triangles)&&triangles>original&&triangles<4096)
   assert.equal(normal.count,position.count)
   assert.equal(color.count,position.count)
   assert.ok(position.array.every(Number.isFinite))
@@ -71,8 +71,8 @@ test('rounded bow closes on axis and widens smoothly to the registered beam',()=
   const [end,radius]=profile.at(-1)
   assert.equal(end,-.4*sable.length)
   assert.ok(Math.abs(2*radius-sable.beam)<1e-5)
-  assert.equal(vertices,1+32*(profile.length-1))
-  assert.equal(triangles,32+64*(profile.length-2))
+  assert.equal(vertices,1+48*(profile.length-1))
+  assert.equal(triangles,48+96*(profile.length-2))
   let previous=Infinity
   for(let i=1;i<profile.length;i++){
     const [z,r]=profile[i], [lastZ,lastR]=profile[i-1]
@@ -98,7 +98,7 @@ test('aft skin tapers from the full beam to an outward facing stern cap',()=>{
   const g=mesh(sable,1987,true)
   const {position,normal}=g.attributes
   const start=bow(g).triangles*3
-  const end=start+5*64*3 // cylinder and four taper bands
+  const end=start+8*96*3 // cylinder and seven taper bands
   let lastRadius=sable.beam/2
   const smooth=new Map()
   for(let i=start;i<end;i++){
@@ -110,16 +110,34 @@ test('aft skin tapers from the full beam to an outward facing stern cap',()=>{
     assert.ok(n.x*p.x+n.y*p.y>0)
     if(p.z<=.24*sable.length+1e-5)assert.ok(Math.abs(n.z)<1e-6)
     else assert.ok(n.z>0)
-    if((i-start)%(64*3)===2){
+    if((i-start)%(96*3)===2){
       const radius=Math.hypot(p.x,p.y)
       if(i===start+2)assert.ok(Math.abs(radius-lastRadius)<1e-5)
       else assert.ok(radius<lastRadius)
       lastRadius=radius
     }
   }
-  assert.equal(smooth.size,6*32)
-  for(let i=end;i<end+30*3;i++){
+  assert.equal(smooth.size,9*48)
+  for(let i=end;i<end+46*3;i++){
     assert.equal(position.getZ(i),sable.length/2)
     assert.equal(normal.getZ(i),1)
+  }
+})
+
+test('Sable silhouette keeps its original envelope and limits bow chord deviation',()=>{
+  const g=mesh(sable,1987,true)
+  g.computeBoundingBox()
+  const {min,max}=g.boundingBox
+  assert.deepEqual([...min.toArray(),...max.toArray()].map(v=>+v.toFixed(3)),[-6.75,-5.7,-42.5,6.75,13.7,42.5])
+  const {profile}=bow(g)
+  for(let i=1;i<profile.length;i++){
+    const [a,r]=profile[i-1],[b,s]=profile[i]
+    const slope=(s-r)/(b-a)
+    for(let j=1;j<64;j++){
+      const z=a+(b-a)*j/64
+      const ideal=sable.beam*.5*Math.sqrt(1-((-.4-z/sable.length)/.1)**3)
+      const deviation=Math.abs(ideal-r-(z-a)*slope)/Math.hypot(1,slope)
+      assert.ok(deviation<.027,'bow departs from the art profile at '+z)
+    }
   }
 })

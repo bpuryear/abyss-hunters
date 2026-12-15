@@ -1,5 +1,7 @@
 # Handoff · 14 December 2026
 
+0.130 changes only the detailed Sable mesh. Its 4,002 triangles remain in one mesh. All three masked readers tied the bow views despite the geometry improvement. [Measurements and caveats](gap51/sable.md).
+
 0.129 brings the low orbit closer underwater, strengthens the shoulder reflection and makes suspended particles easier to see. Hull dimensions and simulation are unchanged. [The comparison](gap51/framing.md) records the rejected shafts and remaining silhouette problems.
 
 0.128 adds a guarded Q preview and warns about a convoy forecast during the hold. The simulation and save format are unchanged. See [review evidence](gap51/inspect-routes.md).

@@ -66,29 +66,30 @@ export function historical(unit,year,playerHull=false){
     // Normalized axial station, radius and derivative. The paint strips
     // below use these same stations, including their original endpoints.
     function sableProfile(){
-      const bow=[-.5,-.499,-.496,-.49,-.481,-.468,-.45,-.4].map(z=>{
+      const bow=[-.5,-.499,-.496,-.491,-.484,-.475,-.464,-.45,-.433,-.416,-.4].map(z=>{
         const u=(-.4-z)/.1,r=Math.sqrt(1-u**3)
         return z===-.5?[z,0,0]:[z,r,15*u*u/r]
       })
-      const stern=[.24,.34,.41,.47,.5].map(z=>{
+      const stern=[.24,.29,.34,.375,.41,.44,.47,.5].map(z=>{
         const t=(z-.24)/.26
         return [z,1-.89*t**2.4,-.89*2.4*t**1.4/.26]
       })
       return bow.concat(stern)
     }
+    const sectors=detailed?48:32
     let prev,lastNormals
     for(const [k,[z,r,dr]] of stations.entries()){
       const [za,ra]=stations[Math.max(0,k-1)], [zb,rb]=stations[Math.min(k+1,stations.length-1)]
       const slope=detailed?-dr*B*.5/L:(ra-rb)*B*.5/((zb-za)*L)
       const normals=[]
-      const ring=Array.from({length:32},(_,i)=>{
-        const t=i*Math.PI/16
+      const ring=Array.from({length:sectors},(_,i)=>{
+        const t=i*Math.PI/(sectors/2)
         normals.push(r===0?new T.Vector3(0,0,-1):new T.Vector3(Math.cos(t),Math.sin(t),slope).normalize())
         return [B*r*.5*Math.cos(t),B*r*.5*Math.sin(t),L*z]
       })
-      if(prev)for(let i=0;i<32;i++){
-        const j=(i+1)%32
-        const color=i>=16?0x20292c:i===1&&old?grey:skinColor
+      if(prev)for(let i=0;i<sectors;i++){
+        const j=(i+1)%sectors
+        const color=i>=sectors/2?0x20292c:i===1&&old?grey:skinColor
         // At the pole only one triangle per sector has area.
         if(stations[k-1][1]!==0){
           smooth.push(lastNormals[i],lastNormals[j],normals[j])
@@ -112,14 +113,54 @@ export function historical(unit,year,playerHull=false){
     block(old?grey:iron,0,y+h,L*tower+(old?0:.5),.29*B,.19,.135*L,.135*B)
     if(old&&!steam)block(iron,0,y+h+.18,L*tower,.37*B,.72,.095*L,.18*B)
     for(let i=0;i<(steam?1:3);i++)pole(i===1?iron:grey,[0,y+h,L*tower+i*.54],[0,y+h+2.1+i*.45,L*tower+i*.54],.095)
-    block(detailed?0x10191d:skinColor,0,-.57*B,.408*L,.09*B,1.15*B,.068*L,.04*B,1)
-    block(skinColor,0,0,.415*L,1.35*B,.18,.045*L,.8)
+    if(detailed){
+      // Sable's four swept fins share a rounded leading edge and a short
+      // contrasting tip. Rotate the same cross section about the long axis.
+      for(let k=0;k<4;k++){
+        const angle=k*Math.PI/2,cs=Math.cos(angle),sn=Math.sin(angle)
+        const extent=B*(k%2?.675:k===0?.58:.57)
+        const at=(u,v,z)=>[u*cs-v*sn,u*sn+v*cs,z]
+        const rib=(v,w,front,back)=>[
+          [-.34,front],[.34,front],[1,front+.72],[.6,back-.23],
+          [.24,back],[-.24,back],[-.6,back-.23],[-1,front+.72]
+        ].map(([q,z])=>at(w*q,v,z))
+        const root=rib(1.65,.51,L*.357,L*.45)
+        const edge=rib(extent-.25,.235,L*.409,L*.455)
+        const tip=rib(extent,.15,L*.414,L*.452)
+        skin(k%2?iron:0x182329,root,edge)
+        skin(0x566265,edge,tip)
+        cap(iron,tip)
+      }
+      // Rolled rim, matte interior and radial struts on the tail fairing.
+      const shadow=0x0e181f
+      const ring=(r,z)=>Array.from({length:32},(_,i)=>{
+        const a=i*Math.PI/16
+        return [r*Math.cos(a),r*Math.sin(a),z]
+      })
+      const rings=[[1.68,39.65],[1.85,39.86],[1.83,41.57],[1.76,41.7],
+        [1.57,41.7],[1.54,41.53],[1.53,39.89],[1.68,39.65]]
+      for(let j=1;j<rings.length;j++){
+        const a=ring(...rings[j-1]),b=ring(...rings[j])
+        skin([null,iron,skinColor,0x43535a,0x39444a,shadow,shadow,iron][j],b,a)
+      }
+      for(let i=0;i<7;i++){
+        const angle=i*2*Math.PI/7
+        const point=(r,z)=>[Math.cos(angle)*r,Math.sin(angle)*r,z]
+        pole(0x4a5150,point(.75,41.68),point(1.63,41.37),.095)
+      }
+      skin(0x655a46,ring(.67,42.27),ring(.71,42.01))
+      skin(iron,ring(.55,42.5),ring(.67,42.27))
+    }else{
+      block(skinColor,0,-.57*B,.408*L,.09*B,1.15*B,.068*L,.04*B,1)
+      block(skinColor,0,0,.415*L,1.35*B,.18,.045*L,.8)
+    }
     if(!old){
       // Fictional yard finish. Trace the actual faceted plating so the
       // fine raised strips sit flush on the hull at every viewing angle.
       const soot=0x10191d,pewter=0x485256,stone=0xbdbba5
       const side=(sign,t,z,r)=>{
-        const i=Math.floor(t),a=i*Math.PI/16,b=a+Math.PI/16,f=t-i
+        t*=sectors/32
+        const i=Math.floor(t),a=i*Math.PI/(sectors/2),b=a+Math.PI/(sectors/2),f=t-i
         return [sign*r*((1-f)*Math.cos(a)+f*Math.cos(b)),r*((1-f)*Math.sin(a)+f*Math.sin(b)),z*L]
       }
       function strip(col,sign,a,b,lo,hi,lift=.021){
@@ -127,7 +168,8 @@ export function historical(unit,year,playerHull=false){
         for(const [z,r] of stations){
           if(z<lo||z>hi)continue
           const row=[]
-          for(let t=a;t<b;t=Math.floor(t)+1)row.push(side(sign,t,z,r*y+lift))
+          row.push(side(sign,a,z,r*y+lift))
+          for(let i=Math.floor(a*sectors/32)+1;i*32/sectors<b;i++)row.push(side(sign,i*32/sectors,z,r*y+lift))
           row.push(side(sign,b,z,r*y+lift))
           if(last)for(let i=1;i<row.length;i++){
             if(sign>0)quad(col,last[i-1],last[i],row[i],row[i-1])

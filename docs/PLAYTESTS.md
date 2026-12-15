@@ -1872,3 +1872,7 @@ At 1280 × 720 the [revised view](evidence/core127/view/new/live.json) preserved
 ## 0.129 · Sable underwater
 
 [Exterior study](gap51/framing.md). Three masked AI reviewers preferred the closer opening. Two preferred softer light shafts in the fixed beam view. The final build restored those shafts. Checked the opening at three sizes, plus photo angles and running frames at 1280 × 720. Node passed 634 tests. Offline smoke and all six pairs in the comparison viewer passed. The High software-rendered smoke averaged 3.74 callbacks per second. No target hardware validation.
+
+## 0.130 · Sable geometry
+
+[Eight paired frames and four performance runs](gap51/sable.md). Three independent AI readers favored the revised stern and tied the bow. Their criticism prompted cooler trim. The final review still found angular edges in close views. Original model bounds retained. The 635 Node tests, standalone smoke, frame hash comparison and slider passed. No hardware performance conclusion.
