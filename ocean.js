@@ -1,3 +1,4 @@
+import {pinView,pinnedView} from './stationary-view.js'
 import {departureFilm} from './departure-film.js'
 import {sediment} from './sediment.js'
 import {regionalBed} from './regional-bed.js'
@@ -991,6 +992,7 @@ export function createOcean(canvas){
  canvas.addEventListener('lostpointercapture',()=>drag=null)
  canvas.addEventListener('pointermove',ev=>{
    if(!drag)return
+   releasePin()
    if(autoElevation&&Number.isFinite(baseElevation))el=e=baseElevation
    autoElevation=false
    a-=(ev.clientX-drag.clientX)*.006
@@ -999,6 +1001,7 @@ export function createOcean(canvas){
  })
  canvas.addEventListener('wheel',ev=>{
    ev.preventDefault()
+   releasePin()
    r=T.MathUtils.clamp(r*Math.exp(ev.deltaY*.001),64,224)
  },{passive:false})
  let spar
@@ -1014,6 +1017,25 @@ export function createOcean(canvas){
  const origin=new T.Vector3(),target=new T.Vector3()
  let transit=0,focusAngle=0,sunkAt=null,previousTime=-1,effects,previousSubject
  let previousOffset=-1
+ // Keep the pose associated with the last displayed camera, even between ticks.
+ const displayed={}
+ let anchor
+ function releasePin(){
+   if(!anchor)return
+   anchor=null
+   cached=''
+   render.onPin?.(false)
+ }
+ render.releasePin=releasePin
+ render.togglePin=()=>{
+   if(anchor)return releasePin()
+   if(displayed.heading==null)return
+   anchor=pinView(displayed,camera.position,camera.getWorldDirection(look),camera.view.offsetY)
+   anchor.startX=displayed.x
+   anchor.startY=displayed.y
+   cached=''
+   render.onPin?.(true)
+ }
  let cached='',cut=false,lastMotion,baseElevation,followElevation
  function render(s,t,eco=false,focusId=null,sidebar=0,wall=t,force=false,frozen=false,chartWidth=0,history,fraction=0,motion={azimuth:0,elevation:0,zoom:1},inWake=false,poseFraction=fraction){
 
@@ -1130,6 +1152,10 @@ export function createOcean(canvas){
      camera.position.setFromSphericalCoords(group.radius,Math.PI/2-formationPitch,
        Math.PI/2+s.heading*Math.PI/180).add(origin)
    }
+   // Avoid losing the boat indefinitely under time compression.
+   if(anchor&&(!render.followBoat||focus||Math.hypot(s.x-anchor.startX,s.y-anchor.startY)>500))releasePin()
+   const held=anchor&&pinnedView(anchor,s)
+   if(held)camera.position.copy(held.eye)
    sky.position.copy(origin)
    waterMesh.position.copy(origin)
    const heading=(s.heading??0)*Math.PI/180
@@ -1310,13 +1336,18 @@ export function createOcean(canvas){
      const foeFlash=effects[1](contacts.get('C04'),b&&foe,s,b?.assigned?foe?.hit:b?.lastFoe,depth,t,height,b?.foe)
      shake=(focus?.id==='C04'?foeFlash:focus?0:ownFlash)*2
    }
-   camera.position.y+=shake*Math.sin(t*79)
-   camera.lookAt(origin.x-6*Math.sin(focusAngle)+shake*Math.cos(t*53),
-     origin.y+(focus?.kind==='site'?9:3)+shake*Math.sin(t*61),origin.z-6*Math.cos(focusAngle))
-   if(inWake||group)camera.lookAt(origin)
+   displayed.x=s.x;displayed.y=s.y;displayed.depth=s.depth;displayed.heading=s.heading
+   if(held){
+     camera.lookAt(look.copy(held.direction).add(camera.position))
+   }else{
+     camera.position.y+=shake*Math.sin(t*79)
+     camera.lookAt(origin.x-6*Math.sin(focusAngle)+shake*Math.cos(t*53),
+       origin.y+(focus?.kind==='site'?9:3)+shake*Math.sin(t*61),origin.z-6*Math.cos(focusAngle))
+     if(inWake||group)camera.lookAt(origin)
+   }
    const inset=ownLow&&!transit&&render.followBoat?render.bridgeInset:0
    if(inset)camera.updateMatrixWorld()
-   const rise=bridgeRise(camera,h,inset,own?.length??105,own?.beam??10,boat.position.y)
+   const rise=held?.rise??bridgeRise(camera,h,inset,own?.length??105,own?.beam??10,boat.position.y)
    if(camera.view.offsetY!==rise)camera.setViewOffset(w,h,offset,rise,w,h)
    render.viewAngle=inWake||group?null:viewAngle(camera.getWorldDirection(look),s.heading)
    if(coast?.visible||traffic)camera.updateMatrixWorld()
@@ -1395,7 +1426,7 @@ export function createOcean(canvas){
    az=a;el=e;rad=r
    cached=''
  }
- render.cut=()=>{cut=true}
+ render.cut=()=>{releasePin();cut=true}
  render.common=enabled=>{
    sharedOrbit=enabled
    render.preset(enabled?'beam':'low')
@@ -1403,6 +1434,8 @@ export function createOcean(canvas){
  }
  render.sample=trail.sample
  render.reset=()=>{
+   releasePin()
+   displayed.heading=null
    savedOrbit=null
    followElevation=undefined
    sharedOrbit=false

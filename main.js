@@ -913,6 +913,9 @@ function bridgeLayout(){
   const prior=document.activeElement
   game.classList.toggle('bridge',active)
   $('bridgeTabs').hidden=!available
+  const pin=active&&!shot&&!inWake()
+  act('pinCamera').hidden=!pin
+  if(!pin)render?.releasePin()
   $('moreDetails').textContent=active?'Full HUD':'Corner HUD'
   $('moreDetails').setAttribute('aria-expanded',String(!active))
   $('conditions').hidden=!active||!conditions
@@ -2095,6 +2098,9 @@ const actions={
   },
   incidentReport:()=>inspectGroup(incidentMember()),
   inspectConvoy:()=>observeMember(incidentMember()),
+  pinCamera:()=>{
+    if(!act('pinCamera').hidden)render.togglePin()
+  },
   lockFrame:()=>{
     if(canFixShip()){
       const {free,height}=seaViewport()
@@ -2423,6 +2429,12 @@ const actions={
         const ocean=await import('./ocean.js')
         if(request!==seaRequest)return
         render=ocean.createOcean($('sea'))
+        render.onPin=held=>{
+          const button=act('pinCamera')
+          button.setAttribute('aria-pressed',String(held))
+          button.textContent=held?'Follow Sable':'Fix camera'
+          button.title=held?'Resume following Sable (G)':'Hold the camera in place for up to 500 m (G)'
+        }
       }
       for(const pose of recentCourse)render.sample(pose)
       recentCourse.length=0
@@ -2688,6 +2700,11 @@ document.onkeydown=e=>{
     e.preventDefault()
     if(external)restoreFormation()
     else actions.pair()
+    return
+  }
+  if(e.code==='KeyG'&&!act('pinCamera').hidden){
+    e.preventDefault()
+    if(!e.repeat)actions.pinCamera()
     return
   }
   if((external&&formation&&(e.code==='KeyL'||e.code==='KeyG'))||(e.code==='KeyG'&&canFixShip())){

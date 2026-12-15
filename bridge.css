@@ -15,7 +15,8 @@
     box-shadow:none;background:none;border:0;padding:0;gap:4px;pointer-events:none;
   }
   & #top :is(button,#clock){pointer-events:auto;font-size:13px}
-  & #top :is(.nameplate,.rates,#weather), & #top .stations button:not([data-act=chart],[data-act=brief]){display:none}
+  & #top :is(.nameplate,.rates,#weather), & #top .stations button:not([data-act=chart],[data-act=brief],[data-act=pinCamera]){display:none}
+  & #top [data-act=pinCamera][aria-pressed=true]{color:#ffe6ad;border-color:#bc9858;background:#342c21}
   & #top .timer{margin-left:auto}
   & #top .timer [data-act=rate]{display:block;min-width:42px}
   & #top button,& #viewTools button,& #watchLine button,& #stage #battle button{

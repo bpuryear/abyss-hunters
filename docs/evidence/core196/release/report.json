@@ -1,0 +1,354 @@
+{
+  "sha256": "b5cafb576dfb7426dd1c8e14e2e2cd77457bdc87d4c934d4d4ac2c041a62b82a",
+  "chromium": "156.0.8078.79",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "steps": [
+    {
+      "step": "start",
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "orders": [
+        36,
+        9,
+        38
+      ],
+      "view": "corner",
+      "pressed": "false",
+      "label": "Fix camera",
+      "title": "Hold the camera in place for up to 500 m (G)",
+      "bounds": {
+        "x": 162.859375,
+        "y": 11,
+        "width": 79.90625,
+        "height": 32
+      },
+      "fits": true
+    },
+    {
+      "step": "G on",
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "orders": [
+        36,
+        9,
+        38
+      ],
+      "view": "corner",
+      "pressed": "true",
+      "label": "Follow Sable",
+      "title": "Resume following Sable (G)",
+      "bounds": {
+        "x": 162.859375,
+        "y": 11,
+        "width": 88.828125,
+        "height": 32
+      },
+      "fits": true
+    },
+    {
+      "step": "rapid repin",
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "orders": [
+        36,
+        9,
+        38
+      ],
+      "view": "corner",
+      "pressed": "true",
+      "label": "Follow Sable",
+      "title": "Resume following Sable (G)",
+      "bounds": {
+        "x": 162.859375,
+        "y": 11,
+        "width": 88.828125,
+        "height": 32
+      },
+      "fits": true
+    },
+    {
+      "step": "G off",
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "orders": [
+        36,
+        9,
+        38
+      ],
+      "view": "corner",
+      "pressed": "false",
+      "label": "Fix camera",
+      "title": "Hold the camera in place for up to 500 m (G)",
+      "bounds": {
+        "x": 162.859375,
+        "y": 11,
+        "width": 79.90625,
+        "height": 32
+      },
+      "fits": true
+    },
+    {
+      "step": "pin before drag",
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "orders": [
+        36,
+        9,
+        38
+      ],
+      "view": "corner",
+      "pressed": "true",
+      "label": "Follow Sable",
+      "title": "Resume following Sable (G)",
+      "bounds": {
+        "x": 162.859375,
+        "y": 11,
+        "width": 88.828125,
+        "height": 32
+      },
+      "fits": true
+    },
+    {
+      "step": "drag",
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "orders": [
+        36,
+        9,
+        38
+      ],
+      "view": "corner",
+      "pressed": "false",
+      "label": "Fix camera",
+      "title": "Hold the camera in place for up to 500 m (G)",
+      "bounds": {
+        "x": 162.859375,
+        "y": 11,
+        "width": 79.90625,
+        "height": 32
+      },
+      "fits": true
+    },
+    {
+      "step": "pin before wheel",
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "orders": [
+        36,
+        9,
+        38
+      ],
+      "view": "corner",
+      "pressed": "true",
+      "label": "Follow Sable",
+      "title": "Resume following Sable (G)",
+      "bounds": {
+        "x": 162.859375,
+        "y": 11,
+        "width": 88.828125,
+        "height": 32
+      },
+      "fits": true
+    },
+    {
+      "step": "wheel",
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "orders": [
+        36,
+        9,
+        38
+      ],
+      "view": "corner",
+      "pressed": "false",
+      "label": "Fix camera",
+      "title": "Hold the camera in place for up to 500 m (G)",
+      "bounds": {
+        "x": 162.859375,
+        "y": 11,
+        "width": 79.90625,
+        "height": 32
+      },
+      "fits": true
+    },
+    {
+      "step": "pin before photo",
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "orders": [
+        36,
+        9,
+        38
+      ],
+      "view": "corner",
+      "pressed": "true",
+      "label": "Follow Sable",
+      "title": "Resume following Sable (G)",
+      "bounds": {
+        "x": 162.859375,
+        "y": 11,
+        "width": 88.828125,
+        "height": 32
+      },
+      "fits": true
+    },
+    {
+      "step": "photo",
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "orders": [
+        36,
+        9,
+        38
+      ],
+      "view": "photo",
+      "pressed": "false",
+      "label": "Fix camera",
+      "title": "Hold the camera in place for up to 500 m (G)",
+      "bounds": null,
+      "fits": false
+    },
+    {
+      "step": "photo return",
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "orders": [
+        36,
+        9,
+        38
+      ],
+      "view": "corner",
+      "pressed": "false",
+      "label": "Fix camera",
+      "title": "Hold the camera in place for up to 500 m (G)",
+      "bounds": {
+        "x": 162.859375,
+        "y": 11,
+        "width": 79.90625,
+        "height": 32
+      },
+      "fits": true
+    },
+    {
+      "step": "pin before chart",
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "orders": [
+        36,
+        9,
+        38
+      ],
+      "view": "corner",
+      "pressed": "true",
+      "label": "Follow Sable",
+      "title": "Resume following Sable (G)",
+      "bounds": {
+        "x": 162.859375,
+        "y": 11,
+        "width": 88.828125,
+        "height": 32
+      },
+      "fits": true
+    },
+    {
+      "step": "chart",
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "orders": [
+        36,
+        9,
+        38
+      ],
+      "view": "chart",
+      "pressed": "false",
+      "label": "Fix camera",
+      "title": "Hold the camera in place for up to 500 m (G)",
+      "bounds": null,
+      "fits": false
+    },
+    {
+      "step": "chart return",
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "orders": [
+        36,
+        9,
+        38
+      ],
+      "view": "corner",
+      "pressed": "false",
+      "label": "Fix camera",
+      "title": "Hold the camera in place for up to 500 m (G)",
+      "bounds": {
+        "x": 162.859375,
+        "y": 11,
+        "width": 79.90625,
+        "height": 32
+      },
+      "fits": true
+    },
+    {
+      "step": "pin before full HUD",
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "orders": [
+        36,
+        9,
+        38
+      ],
+      "view": "corner",
+      "pressed": "true",
+      "label": "Follow Sable",
+      "title": "Resume following Sable (G)",
+      "bounds": {
+        "x": 162.859375,
+        "y": 11,
+        "width": 88.828125,
+        "height": 32
+      },
+      "fits": true
+    },
+    {
+      "step": "full HUD",
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "orders": [
+        36,
+        9,
+        38
+      ],
+      "view": "full",
+      "pressed": "false",
+      "label": "Fix camera",
+      "title": "Hold the camera in place for up to 500 m (G)",
+      "bounds": null,
+      "fits": false
+    },
+    {
+      "step": "corner HUD return",
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "orders": [
+        36,
+        9,
+        38
+      ],
+      "view": "corner",
+      "pressed": "false",
+      "label": "Fix camera",
+      "title": "Hold the camera in place for up to 500 m (G)",
+      "bounds": {
+        "x": 162.859375,
+        "y": 11,
+        "width": 79.90625,
+        "height": 32
+      },
+      "fits": true
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

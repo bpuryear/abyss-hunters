@@ -2172,3 +2172,7 @@ For [scale trial #3](https://github.com/bpuryear/abyss-hunters/issues/3), two st
 ## 0.195 · Review follow-up
 
 [Paired exit checks](EVENT195.md) passed in Chromium at two desktop sizes and both text settings after correcting a stale message on the chart. All 982 Node tests passed with concurrency four, including legacy restart cancellation and [turn timing](MOTION195.md). Production and offline builds passed. The standalone smoke test reported zero external requests and no script errors. No human or M2 trial.
+
+## 0.196 · Stationary exterior
+
+[Matched follow and fixed turns](FIXED196.md) passed at 1152 × 720. At 1440 × 900, 17 paused states covered G, click, drag, wheel, photo, chart, full HUD and rapid repinning without a change to time or helm orders. The earlier build passed 984 Node tests. After a small pose and tooltip revision, the production, offline, standalone and both camera browser trials passed on b5cafb57. No target hardware or human playtest.
