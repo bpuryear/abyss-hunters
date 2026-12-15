@@ -66,7 +66,7 @@ export function pod(scene,sunPosition){
       scale:.81+.23*random(),phase:2*PI*random()
     }))
   }))
-  function update(x,y,heading,water,camera,t,bed,banks,sink){
+  function update(x,y,heading,water,camera,t,bed,banks,sink,hullY=0){
     animals.visible=false
     animals.count=0
     const eye=camera.position,below=water-eye.y
@@ -91,7 +91,7 @@ export function pod(scene,sunPosition){
         const dist=eye.distanceTo(pose.position)
         if(dist>=90||!frustum.intersectsSphere(limit))continue
         const clearance=Math.min(d-3,floorAt(x+c*px-s*pz,y-s*px-c*pz,banks,bed)-d-4,
-          hypot(px,water-d,Math.max(0,Math.abs(pz)-52))-11)
+          hypot(px,water-d-hullY,Math.max(0,Math.abs(pz)-52))-11)
         const opacity=fade(clearance,0,6)*fade(below,0,4)*fade(dist,2,5)*(1-fade(dist,54,90))
         if(!opacity)continue
         pose.rotation.set(Math.atan(.48384*cos(a)/speed),yaw,.06*sin(bend+f),'YXZ')

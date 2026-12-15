@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.215 · [Wildlife](docs/WILDLIFE215.md)** · Orbit your submerged boat in Open ocean for a sense of scale. Herring and dolphins also appear off Iceland and Norway. Economy gameplay omits them.
+
 **0.214 · [Leak status](docs/CONTAINMENT214.md)** · The exterior shows when water is rising, a leak is contained or a section has been sealed. A contained leak can still limit handling.
 
 **0.213 · [Grounding](docs/GROUNDING213.md)** · Check the underside in the exterior view after touching bottom. A heavy scrape can leave a lasting dent even after the crew seals a leak.

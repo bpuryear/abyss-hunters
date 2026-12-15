@@ -1,3 +1,4 @@
+import {showAtlanticLife} from './models/patrol-life.js'
 import {pod} from './models/pod.js'
 import {shoal} from './models/shoal.js'
 import {pinView,pinnedView} from './stationary-view.js'
@@ -1379,15 +1380,17 @@ export function createOcean(canvas){
    rain(camera,t,s.storm,submerged,light)
    trail.underwater(s,seaTime,submerged&&boat.visible&&!inWake&&camera.position.lengthSq()<400*400,height,bed&&region?hullLift:undefined)
    trail.draw(s,t,light,camera.position.y>depth)
-   const wildlife=!eco&&submerged&&!group
+   const wildlife=showAtlanticLife(b,submerged,eco,focus||group||inWake||transit>0)
    if(wildlife){
-     fish??=shoal(scene)
-     fish(s.x,s.y,heading,depth,camera,t,bed,s.hazards,sink)
-   }else fish?.hide()
-   if(wildlife&&(!region||year===1987)){
+     const swim=s.time+fraction
+     fish??=shoal(scene,sun.position)
+     fish(s.x,s.y,heading,depth,camera,swim,bed,s.hazards,sink,boat.position.y)
      dolphins??=pod(scene,sun.position)
-     dolphins(s.x,s.y,heading,depth,camera,t,bed,s.hazards,sink)
-   }else dolphins?.hide()
+     dolphins(s.x,s.y,heading,depth,camera,swim,bed,s.hazards,sink,boat.position.y)
+   }else{
+     fish?.hide()
+     dolphins?.hide()
+   }
    backdrop(renderer,camera,width,height,!force&&!frozen&&!render.nativeWater&&!eco)
    renderer.render(scene,camera)
  }

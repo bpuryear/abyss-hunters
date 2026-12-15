@@ -1,5 +1,7 @@
 # A sense of scale in open water
 
+Original art branch review. See [0.215 integration](WILDLIFE215.md) for revised geography, lighting, timing and draw limits.
+
 [Issue #3](https://github.com/bpuryear/abyss-hunters/issues/3) asks when an empty stretch conveys distance and when it just looks empty. This change tests 31 cm herring and occasional white-beaked dolphins as moving reference points. It leaves heading, propulsion, contacts, collision, saves and mission state alone.
 
 The pods and shoals move through chart space on the existing visual clock. Each species shares one instanced draw. Cull against the frustum and fade near the camera, surface, boat and seabed. Keep Economy, aerial groups and above-water views clear. Only Open ocean and the 1987 region can show dolphins. This is ambient art, with no interaction between individual animals.

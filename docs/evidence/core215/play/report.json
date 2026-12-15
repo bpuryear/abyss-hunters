@@ -1,0 +1,129 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "07b6dd7035cfad88b3a586450e323f53df189096c1438c0d68ea6e5742e83e3b",
+  "samples": [
+    {
+      "quality": "balanced",
+      "elapsedMs": 0,
+      "clock": "00:00 / 22:00",
+      "angle": "305°",
+      "paused": true,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-herring.jpg",
+      "sha256": "00ac8f5fb5edd6d0a324f6b7266760a64cf3facff2bfe6be1ef7b48244ea8bce"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 0,
+      "clock": "00:00 / 22:00",
+      "angle": "124°",
+      "paused": true,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-dolphins.jpg",
+      "sha256": "93ef84ffe1ba72f50131b49fec53338e7bafbe0ead415f1977bb60614348f6e7"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 500,
+      "clock": "00:00 / 22:00",
+      "angle": "124°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-live-1.jpg",
+      "sha256": "b6cfdb0c329c427885b21116b2234dae38e8cc12da9fed339dd38e4002f82ebe"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 1000,
+      "clock": "00:01 / 22:00",
+      "angle": "124°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-live-2.jpg",
+      "sha256": "e27dff37f42e252afe679e30e19598876f1c2c1399217c6259481af0616f975a"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 1500,
+      "clock": "00:01 / 22:00",
+      "angle": "124°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-live-3.jpg",
+      "sha256": "cb7238cab57dfe3a921cc45d5b4d228ac6dadad9a7ef2246568772ea3bdd1c60"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 2000,
+      "clock": "00:02 / 22:00",
+      "angle": "124°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-live-4.jpg",
+      "sha256": "60bb27468e4153fe4dc89b463ca72dc748395c2c5aba7632187f4849af7492ef"
+    },
+    {
+      "quality": "economy",
+      "elapsedMs": 0,
+      "clock": "00:00 / 22:00",
+      "angle": "305°",
+      "paused": true,
+      "buffer": [
+        480,
+        300
+      ],
+      "file": "economy-herring.jpg",
+      "sha256": "66548801fd148b858d8f5d8d0a2cd1709494897f3f81826dee93053c685984cf"
+    },
+    {
+      "quality": "economy",
+      "elapsedMs": 0,
+      "clock": "00:00 / 22:00",
+      "angle": "124°",
+      "paused": true,
+      "buffer": [
+        480,
+        300
+      ],
+      "file": "economy-dolphins.jpg",
+      "sha256": "b48b60d33cd4f06df86ae09e922bc2735645216be9754d28e1a53c1b83ac8d04"
+    }
+  ],
+  "errors": [],
+  "method": "Open ocean through the UI at 1×. Advance the controlled Chromium clock while running, then compare central scene PNG hashes across two paused seconds. Scene changes include the ocean and boat. Inspect animals separately in captures.",
+  "pause": {
+    "paused": true,
+    "clock": "00:02 / 22:00",
+    "angle": "124°",
+    "scene": "6803f67bad58626372a9c9aae9c1d3992217632a3da3089c992796fdb6c8255f"
+  },
+  "afterPause": {
+    "paused": true,
+    "clock": "00:02 / 22:00",
+    "angle": "124°",
+    "scene": "6803f67bad58626372a9c9aae9c1d3992217632a3da3089c992796fdb6c8255f"
+  },
+  "passed": true
+}

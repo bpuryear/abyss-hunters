@@ -8,22 +8,29 @@ const fade=T.MathUtils.smoothstep
 const wrap=d=>d-120*round(d/120)
 
 // Like marine snow, wrap in chart space beyond the visible radius. Each
-// school swims along its own gently curving track on the visual clock.
-export function shoal(scene){
+// school swims along its own gently curving track on the patrol clock.
+export function shoal(scene,sunPosition=new T.Vector3(-6,12,5)){
   const geometry=unpack(baked,decode(baked.data).buffer)
   const material=new T.ShaderMaterial({
     vertexColors:true,transparent:true,depthWrite:false,
-    uniforms:{sink:{value:1}},
+    uniforms:{sink:{value:1},sunPosition:{value:sunPosition}},
     vertexShader:`
       uniform float sink;
+      uniform vec3 sunPosition;
       varying vec4 paint;
       void main(){
         float aft=smoothstep(-.11,.155,position.z);
         vec3 body=position;
         body.x+=.023*aft*aft*sin(instanceColor.x-10.*position.z);
         vec4 p=instanceMatrix*vec4(body,1.);
-        float silver=.64+.20*abs(normal.x)+.16*sin(instanceColor.z);
-        paint=vec4(color*vec3(.51,.85,.94)*silver*sink,instanceColor.y);
+        vec3 n=normalize(mat3(instanceMatrix)*normal);
+        vec3 sun=normalize(sunPosition);
+        vec3 view=normalize(cameraPosition-p.xyz);
+        float glint=pow(max(0.,dot(n,normalize(view+sun))),18.);
+        float silver=.48+.38*max(0.,dot(n,sun))+.09*sin(instanceColor.z);
+        vec3 flank=color*vec3(.51,.85,.94)*silver+vec3(.06,.14,.17)*glint;
+        float haze=1.-exp(-.017*distance(cameraPosition,p.xyz));
+        paint=vec4(mix(flank,vec3(.004,.085,.118),haze)*sink,instanceColor.y);
         gl_Position=projectionMatrix*viewMatrix*p;
       }`,
     fragmentShader:`
@@ -33,7 +40,7 @@ export function shoal(scene){
         #include <colorspace_fragment>
       }`
   })
-  const fish=new T.InstancedMesh(geometry,material,120)
+  const fish=new T.InstancedMesh(geometry,material,240)
   fish.frustumCulled=false
   fish.instanceMatrix.setUsage(T.DynamicDrawUsage)
   scene.add(fish)
@@ -49,7 +56,7 @@ export function shoal(scene){
       size:.92+.35*random(),phase:random()*6.28
     }))
   }))
-  function update(x,y,heading,water,camera,time,bed,banks,sink){
+  function update(x,y,heading,water,camera,time,bed,banks,sink,hullY=0){
     fish.count=0
     fish.visible=false
     const eye=camera.position,below=water-eye.y
@@ -69,8 +76,7 @@ export function shoal(scene){
       const center=school.center.set(eye.x+c*dx-s*dy,eye.y-dz,eye.z-s*dx-c*dy)
       if(!frustum.intersectsSphere(school))continue
       const depth=below+dz
-      const clear=Math.min(depth-8,floorAt(east+dx,north+dy,banks,bed)-depth-5,
-        hypot(center.x,center.y,Math.max(0,Math.abs(center.z)-52))-14)
+      const clear=Math.min(depth-8,hypot(center.x,center.y-hullY,Math.max(0,Math.abs(center.z)-52))-14)
       const alpha=fade(clear,0,5)*fade(below,0,4)
       if(!alpha)continue
       const yaw=heading-angle-Math.atan2(.18*cos(bend),speed)
@@ -80,7 +86,11 @@ export function shoal(scene){
         pose.position.set(center.x+side*cos(yaw)-along*sin(yaw),center.y+f.rise+.1*sin(beat),
           center.z-side*sin(yaw)-along*cos(yaw))
         const dist=eye.distanceTo(pose.position)
-        const opacity=alpha*fade(dist,2,6)*(1-fade(dist,28,52))
+        if(dist<=2||dist>=52)continue
+        // The school can span both sides of a cliff or a chart boundary.
+        const p=pose.position
+        const floor=floorAt(x+c*p.x-s*p.z,y-s*p.x-c*p.z,banks,bed)
+        const opacity=alpha*fade(floor-(water-p.y),5,10)*fade(dist,2,6)*(1-fade(dist,28,52))
         if(!opacity)continue
         pose.rotation.set(.12*cos(beat),yaw-.16*cos(beat),.13*sin(beat),'YXZ')
         pose.scale.setScalar(f.size)
