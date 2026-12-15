@@ -1,0 +1,194 @@
+{
+  "sha256": "b5cafb576dfb7426dd1c8e14e2e2cd77457bdc87d4c934d4d4ac2c041a62b82a",
+  "chromium": "156.0.8078.79",
+  "viewport": {
+    "width": 1152,
+    "height": 720
+  },
+  "seed": 1987,
+  "method": "1x game clock, Playwright synthetic seconds, Norway, Sable broadside at 9 kn. Camera distance from local origin and vertical FOV read from WebGL uniforms. Helm and clearance are whole-tick UI values. Exterior pose interpolates one tick behind. No FPS claim.",
+  "name": "fixed",
+  "frames": [
+    {
+      "file": "fixed-00.jpg",
+      "bytes": 63306,
+      "time": "00:00 / 22:00",
+      "rate": "1×",
+      "paused": true,
+      "exterior": true,
+      "orders": [
+        72,
+        9,
+        38
+      ],
+      "actual": [
+        "036°",
+        "9 kn",
+        "38 m"
+      ],
+      "underKeel": "Under keel 62 m",
+      "track": "Ground 030° · 9.7 kn",
+      "mode": "Sable · Manual helm",
+      "pinned": true,
+      "angle": "308°",
+      "fov": 46,
+      "distanceM": 165.71
+    },
+    {
+      "file": "fixed-05.jpg",
+      "bytes": 58217,
+      "time": "00:05 / 22:00",
+      "rate": "1×",
+      "paused": false,
+      "exterior": true,
+      "orders": [
+        72,
+        9,
+        38
+      ],
+      "actual": [
+        "046°",
+        "9 kn",
+        "38 m"
+      ],
+      "underKeel": "Under keel 63 m",
+      "track": "Ground 040° · 9.6 kn",
+      "mode": "Sable · Manual helm",
+      "pinned": true,
+      "angle": "308°",
+      "fov": 46,
+      "distanceM": 167.361
+    },
+    {
+      "file": "fixed-10.jpg",
+      "bytes": 58113,
+      "time": "00:10 / 22:00",
+      "rate": "1×",
+      "paused": false,
+      "exterior": true,
+      "orders": [
+        72,
+        9,
+        38
+      ],
+      "actual": [
+        "056°",
+        "9 kn",
+        "38 m"
+      ],
+      "underKeel": "Under keel 64 m",
+      "track": "Ground 049° · 9.4 kn",
+      "mode": "Sable · Manual helm",
+      "pinned": true,
+      "angle": "308°",
+      "fov": 46,
+      "distanceM": 168.998
+    },
+    {
+      "file": "fixed-released.jpg",
+      "bytes": 63096,
+      "time": "00:10 / 22:00",
+      "rate": "1×",
+      "paused": true,
+      "exterior": true,
+      "orders": [
+        72,
+        9,
+        38
+      ],
+      "actual": [
+        "056°",
+        "9 kn",
+        "38 m"
+      ],
+      "underKeel": "Under keel 64 m",
+      "track": "Ground 049° · 9.4 kn",
+      "mode": "Sable · Manual helm",
+      "pinned": false,
+      "angle": "326°",
+      "fov": 46,
+      "distanceM": 165.625
+    }
+  ],
+  "bounds": [
+    {
+      "second": 0,
+      "left": 310,
+      "right": 775,
+      "top": 297,
+      "bottom": 418
+    },
+    {
+      "second": 1,
+      "left": 314,
+      "right": 778,
+      "top": 297,
+      "bottom": 418
+    },
+    {
+      "second": 2,
+      "left": 342,
+      "right": 805,
+      "top": 297,
+      "bottom": 416
+    },
+    {
+      "second": 3,
+      "left": 370,
+      "right": 832,
+      "top": 297,
+      "bottom": 417
+    },
+    {
+      "second": 4,
+      "left": 397,
+      "right": 860,
+      "top": 297,
+      "bottom": 418
+    },
+    {
+      "second": 5,
+      "left": 424,
+      "right": 887,
+      "top": 297,
+      "bottom": 420
+    },
+    {
+      "second": 6,
+      "left": 451,
+      "right": 916,
+      "top": 297,
+      "bottom": 421
+    },
+    {
+      "second": 7,
+      "left": 477,
+      "right": 944,
+      "top": 297,
+      "bottom": 422
+    },
+    {
+      "second": 8,
+      "left": 502,
+      "right": 974,
+      "top": 297,
+      "bottom": 424
+    },
+    {
+      "second": 9,
+      "left": 528,
+      "right": 1004,
+      "top": 297,
+      "bottom": 426
+    },
+    {
+      "second": 10,
+      "left": 553,
+      "right": 1034,
+      "top": 297,
+      "bottom": 428
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

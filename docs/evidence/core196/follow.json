@@ -1,0 +1,169 @@
+{
+  "sha256": "b951e4a6c26a25eafa857f8a7c8a1cd75f9463bdff467fc01842712690cf032a",
+  "chromium": "156.0.8078.79",
+  "viewport": {
+    "width": 1152,
+    "height": 720
+  },
+  "seed": 1987,
+  "method": "1x game clock, Playwright synthetic seconds, Norway, Sable broadside at 9 kn. Camera distance from local origin and vertical FOV read from WebGL uniforms. Helm and clearance are whole-tick UI values. Exterior pose interpolates one tick behind. No FPS claim.",
+  "name": "follow",
+  "frames": [
+    {
+      "file": "follow-00.jpg",
+      "bytes": 62614,
+      "time": "00:00 / 22:00",
+      "rate": "1×",
+      "paused": true,
+      "exterior": true,
+      "orders": [
+        72,
+        9,
+        38
+      ],
+      "actual": [
+        "036°",
+        "9 kn",
+        "38 m"
+      ],
+      "underKeel": "Under keel 62 m",
+      "track": "Ground 030° · 9.7 kn",
+      "mode": "Sable · Manual helm",
+      "pinned": false,
+      "angle": "308°",
+      "fov": 46,
+      "distanceM": 165.71
+    },
+    {
+      "file": "follow-05.jpg",
+      "bytes": 57698,
+      "time": "00:05 / 22:00",
+      "rate": "1×",
+      "paused": false,
+      "exterior": true,
+      "orders": [
+        72,
+        9,
+        38
+      ],
+      "actual": [
+        "046°",
+        "9 kn",
+        "38 m"
+      ],
+      "underKeel": "Under keel 63 m",
+      "track": "Ground 040° · 9.6 kn",
+      "mode": "Sable · Manual helm",
+      "pinned": false,
+      "angle": "315°",
+      "fov": 46,
+      "distanceM": 165.652
+    },
+    {
+      "file": "follow-10.jpg",
+      "bytes": 57437,
+      "time": "00:10 / 22:00",
+      "rate": "1×",
+      "paused": false,
+      "exterior": true,
+      "orders": [
+        72,
+        9,
+        38
+      ],
+      "actual": [
+        "056°",
+        "9 kn",
+        "38 m"
+      ],
+      "underKeel": "Under keel 64 m",
+      "track": "Ground 049° · 9.4 kn",
+      "mode": "Sable · Manual helm",
+      "pinned": false,
+      "angle": "326°",
+      "fov": 46,
+      "distanceM": 165.625
+    }
+  ],
+  "bounds": [
+    {
+      "second": 0,
+      "left": 310,
+      "right": 775,
+      "top": 297,
+      "bottom": 418
+    },
+    {
+      "second": 1,
+      "left": 310,
+      "right": 775,
+      "top": 297,
+      "bottom": 418
+    },
+    {
+      "second": 2,
+      "left": 311,
+      "right": 775,
+      "top": 297,
+      "bottom": 418
+    },
+    {
+      "second": 3,
+      "left": 311,
+      "right": 776,
+      "top": 297,
+      "bottom": 417
+    },
+    {
+      "second": 4,
+      "left": 311,
+      "right": 776,
+      "top": 297,
+      "bottom": 417
+    },
+    {
+      "second": 5,
+      "left": 311,
+      "right": 776,
+      "top": 298,
+      "bottom": 417
+    },
+    {
+      "second": 6,
+      "left": 311,
+      "right": 776,
+      "top": 298,
+      "bottom": 417
+    },
+    {
+      "second": 7,
+      "left": 311,
+      "right": 776,
+      "top": 298,
+      "bottom": 417
+    },
+    {
+      "second": 8,
+      "left": 311,
+      "right": 776,
+      "top": 298,
+      "bottom": 417
+    },
+    {
+      "second": 9,
+      "left": 311,
+      "right": 776,
+      "top": 298,
+      "bottom": 417
+    },
+    {
+      "second": 10,
+      "left": 311,
+      "right": 776,
+      "top": 298,
+      "bottom": 417
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

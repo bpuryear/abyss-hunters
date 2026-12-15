@@ -1,5 +1,7 @@
 # Open risks
 
+- 0.196 A stationary view can lose Sable before the 500 m horizontal displacement limit. Press G to resume follow. Current evidence covers a zoomed-out ten-second submerged pass. Longer, near-surface and performance trials remain open.
+
 - 0.195 Full watch history retains the original selection wording. The [motion trial](MOTION195.md) distinguished depth but yielded weak apparent speed in sampled frames. Fixed-camera and continuous comparison remain open.
 
 - 0.194 The ruler compares a distance with current speed. It ignores route direction, obstacles and later speed changes. Chart labels may disappear in crowded water. The toolbar retains the estimate.
