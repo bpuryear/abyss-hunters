@@ -124,7 +124,7 @@ options();home()
 const visual=sceneClock(),poses=poseBuffer()
 let breaches=breachHistory()
 let photo=false,wasPaused=false,priorSubject=null
-let formation=false,priorFormation=false
+let formation=false,priorFormation=false,shipLabels=true
 let selectedId=null, inset=true,focusId=null,register=''
 const updateHelm=mountHelm($('helm'),(key,value)=>{order(s,key,value);refresh()})
 const bearing=point=>Math.atan2(point.x-s.x,point.y-s.y)*180/Math.PI
@@ -380,6 +380,7 @@ const recentCourse=[]
 let review=[]
 function start(state,restored=null){
   formation=false
+  shipLabels=true
   inputs=restored?.inputs??[]
   wakeCamera=!!state.battle?.wake?.run
   replacement=null
@@ -508,7 +509,9 @@ function incidentText(text){
 }
 function refresh(){
   if(formation&&(station||photo||inWake()||!s.battle?.convoy?.members.some(v=>v.id===focusId)))formation=false
-  $('formationLabels').hidden=!formation||!external
+  $('formationLabels').hidden=!formation||!external||!shipLabels
+  act('shipLabels').hidden=!formation||!external
+  act('shipLabels').textContent=shipLabels?'Hide labels':'Show labels'
   act('formation').setAttribute('aria-pressed',String(formation))
   act('formation').textContent=formation?'Return to '+subjectName(s,focusId):'View formation'
   $('weather').textContent=s.single?s.battle.weather:s.battle?.weather?(s.battle.weather==='Gale'?'Gale · outer return':s.battle.weather==='Calm'?'Calm · near return':'Settled seas'):s.storm>.7?'Heavy seas':'Moderate seas'
@@ -601,7 +604,7 @@ function refresh(){
       if(formation){
         const {pair,span,direction}=formationGuide(b.convoy.members,s)
         watching.firstElementChild.textContent='Convoy formation · '+pair+' '+(span/1000).toFixed(2)+' km'
-        watching.lastElementChild.textContent='North → · Sable '+direction+' · Ranges to Sable'
+        watching.lastElementChild.textContent='North → · Sable '+direction+(shipLabels?' · Ranges to Sable':' · Labels off')
       }
       watching.classList.toggle('urgent',(!focusId&&water.urgent)||watchState.startsWith('Flooding')||['Sinking','Damaged','Lost','Offline'].includes(watchState))
     }
@@ -1057,7 +1060,7 @@ ${s.battle.civilianCrossing?'<p>Convoy crossing · Outer reach needs 12 uninterr
 </details>
 <details><summary>Camera controls</summary>
 <p>W watches the current event. Auto camera slows to 1× two seconds before impact in External. Choose Manual camera to keep your own framing.</p>
-<p>In Open ocean, click a civilian convoy on the chart or inset, or press I for reports. Select the traffic notice to review a ship’s delay. Its timer includes time spent slowing down. Frame places both ships on the chart. Patrol clears that choice. Follow changes the exterior camera. Choose View formation to see the entire convoy. The banner names the widest pair and points toward Sable from the center. Each ship shows its distance to Sable. Click a ship label to return to its orbit. Drag to orbit, scroll to zoom. V switches to the chart. Space pauses. O toggles the side panel.</p>
+<p>In Open ocean, click a civilian convoy on the chart or inset, or press I for reports. Select the traffic notice to review a ship’s delay. Its timer includes time spent slowing down. Frame places both ships on the chart. Patrol clears that choice. Follow changes the exterior camera. Choose View formation to see the entire convoy. The banner names the widest pair and points toward Sable from the center. Each ship shows its distance to Sable. L hides or restores ship labels. Click a ship label or roster row to return to its orbit. Drag to orbit, scroll to zoom. V switches to the chart. Space pauses. O toggles the side panel.</p>
 </details>
 <details><summary>Crew and damage</summary>
 <p>Press C for Combat watch. Choose Manual, Pumps or Patch for the next breach. The order applies once and remains queued outside the station. Drag the camera to take over, or turn Cinematic back on.</p>
@@ -1279,6 +1282,10 @@ const actions={
   },
   incidentReport:()=>inspectGroup('G2'),
   inspectConvoy:()=>observeMember('G2'),
+  shipLabels:()=>{
+    shipLabels=!shipLabels
+    refresh()
+  },
   formation:()=>{
     const enable=!formation
     manualCamera()
@@ -1615,6 +1622,11 @@ document.onkeydown=e=>{
   if(e.target===$('priority')&&['Space','ArrowDown','ArrowUp','Enter'].includes(e.code))return
   if(photo){
     if(['Escape','KeyP'].includes(e.code)){e.preventDefault();setPhoto(false)}
+    return
+  }
+  if(e.code==='KeyL'&&external&&formation&&!e.metaKey&&!e.ctrlKey&&!e.altKey){
+    e.preventDefault()
+    actions.shipLabels()
     return
   }
   if(e.code==='KeyH'&&s.single&&!e.metaKey&&!e.ctrlKey&&!e.altKey){

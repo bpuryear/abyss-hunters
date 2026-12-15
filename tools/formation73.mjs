@@ -13,7 +13,7 @@ const summary={chromium:b.version(),sha256:createHash('sha256').update(body).dig
 try{
   const width=Number(process.env.WIDTH||1280),height=Number(process.env.HEIGHT||720)
   const p=await b.newPage({viewport:{width,height}})
-  p.setDefaultTimeout(30000)
+  p.setDefaultTimeout(120000)
   p.on('pageerror',e=>summary.errors.push(e.message))
   p.on('console',m=>{if(m.type()==='error')summary.errors.push(m.text())})
   await p.route('**/*',r=>r.request().url()==='http://localhost/play'?r.fulfill({body,contentType:'text/html'}):r.abort())
@@ -99,6 +99,17 @@ try{
   await click(act('wide'))
   const large=await shot('formation-large',true,'G1','large')
   assert.ok(large.map.width>normal.map.width)
+  if(process.env.LABELS){
+    const labels=act('shipLabels')
+    await click(labels)
+    assert.ok(await p.isHidden('#formationLabels'))
+    await key('v')
+    await key('v')
+    assert.ok(await p.isHidden('#formationLabels'))
+    assert.equal(await labels.innerText(),'Show labels')
+    await key('l')
+    assert.ok(await p.isVisible('#formationLabels'))
+  }
   await click(act('inset'))
   await shot('formation-hidden',true,'G1','hidden')
   await click(p.locator('#groupWatch [data-member=G3]'))

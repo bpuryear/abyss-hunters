@@ -1,0 +1,155 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "9117dbcaf9679c15d3024eb7c5fb4005ce5e3f22a0721cd6a4976717f8651dba",
+  "steps": [
+    {
+      "clock": "01:00 / 22:00",
+      "rate": "16",
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.38 KM\nNorth → · Sable ← from center · Labels off",
+      "weather": "Gale",
+      "inset": {
+        "x": 14,
+        "y": 244.8125,
+        "width": 332.796875,
+        "height": 268.796875,
+        "top": 244.8125,
+        "right": 346.796875,
+        "bottom": 513.609375,
+        "left": 14
+      },
+      "viewport": {
+        "x": 0,
+        "y": 48,
+        "width": 1280,
+        "height": 509.609375,
+        "top": 48,
+        "right": 1280,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "labels": [
+        {
+          "ship": "G1",
+          "visibility": "hidden",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "ship": "G2",
+          "visibility": "hidden",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "ship": "G3",
+          "visibility": "hidden",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ],
+      "hash": "df7f6b8aeb48f9c875d3c20de5a4881a58b0feac8992b222619a953757f939dc"
+    },
+    {
+      "clock": "02:00 / 22:00",
+      "rate": "16",
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.31 KM\nNorth → · Sable ← from center · Labels off",
+      "weather": "Gale",
+      "inset": {
+        "x": 14,
+        "y": 244.8125,
+        "width": 332.796875,
+        "height": 268.796875,
+        "top": 244.8125,
+        "right": 346.796875,
+        "bottom": 513.609375,
+        "left": 14
+      },
+      "viewport": {
+        "x": 0,
+        "y": 48,
+        "width": 1280,
+        "height": 509.609375,
+        "top": 48,
+        "right": 1280,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "labels": [
+        {
+          "ship": "G1",
+          "visibility": "hidden",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "ship": "G2",
+          "visibility": "hidden",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "ship": "G3",
+          "visibility": "hidden",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ],
+      "hash": "a597026f3a04ed390a70106f202b8901763cd866f1e591e271735a31e3d063fc"
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "plan": "Auto · 16 kn · Reach circle ~16:45\nGale · 22:00 limit · North closed 14:33–16:07.\nAfter the objective, hold Outer reach for 12 s.\nConvoy traffic can reset an Outer reach hold.",
+  "seed": 92
+}

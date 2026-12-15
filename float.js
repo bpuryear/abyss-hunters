@@ -60,16 +60,17 @@ vec4 wave(vec2 v,vec2 k,float a,float w){
  float h=a*sin(phase);
  return vec4(h,k*(a*cos(phase)),h*min(.21,dot(k,k)));
 }
-vec4 sea(vec2 localPoint){
+vec4 seaAt(vec2 localPoint,vec2 weatherPoint){
  vec2 v=worldWater(localPoint);
  vec4 h=(${swell.map(([x,z,a,w])=>'wave(v,vec2('+x+','+z+'),'+a+','+w+')').join('+')});
  // Differentiate the smooth band envelope as well as each wave.
- float offset=v.y+front.x;
+ float offset=weatherPoint.y+front.x;
  float f=clamp((abs(offset)-${inner}.)/${outer-inner}.,0.,1.);
  float slope=-front.y*sign(offset)*6.*f*(1.-f)/${outer-inner}.;
  float base=h.x;
- h*=1.+(storm+${extraSea}*seaBand(v))*2.;
+ h*=1.+(storm+${extraSea}*seaBand(weatherPoint))*2.;
  h.z+=base*2.*${extraSea}*slope;
  h.yz=mat2(seaFrame.z,-seaFrame.w,seaFrame.w,seaFrame.z)*h.yz;
  return h;
-}`
+}
+vec4 sea(vec2 point){return seaAt(point,worldWater(point));}`

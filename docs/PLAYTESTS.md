@@ -1050,3 +1050,36 @@ OUT=/tmp/final81 node tools/fjord81.mjs
 node tools/rates81.mjs
 OUT=/tmp/traffic81 node tools/traffic75.mjs
 ```
+
+## 0.82 · Formation view
+
+**Problem.** From the formation camera the distance blend muted most of the local sea change. The low-density mesh could also displace water at wavelengths shorter than two grid intervals. The new wide view shades waves on a plane and uses the original chart coordinates for weather even where crest sampling drifts. It applies changes in roughness after the distance blend, with less influence near wakes. Close views keep geometric displacement. L or Hide labels removes clickable ship tags while keeping the roster. The preference lasts for the encounter.
+
+**Matched observations.** Crossing 92 Gale Outer Auto, Chromium 1280×720, 16× until each pause. The baseline used a test-only CSS override to hide tags. The new builds use the actual button and shortcut. The inset and camera viewport stayed fixed. Each evaluation crop covers 630×390 pixels starting at (350,110), removing HUD text without rescaling.
+
+| View | 01:00 | 02:00 |
+| --- | --- | --- |
+| 0.81 | [Baseline](evidence/core82/baseline/wide-0100.png) | [Baseline](evidence/core82/baseline/wide-0200.png) |
+| First pass | [Earlier foam](evidence/core82/first/wide-0100.png) | [Earlier foam](evidence/core82/first/wide-0200.png) |
+| 0.82 | [Fjord](evidence/core82/wide-0100.png) | [Bergen](evidence/core82/wide-0200.png) |
+
+**Independent criticism.** A reviewer given anonymous baseline and first-pass crops found the baseline positions uncertain and identified both roughest locations in the first pass. Another viewer identified both but called the even lines of reflected light sun glitter. The revision perturbed crest spacing and added patches of broken foam. A fresh reviewer shown [F](evidence/core82/blind/F0100.png) and [H](evidence/core82/blind/H0100.png) slightly preferred H, the revision. Another saw only [H at 01:00](evidence/core82/blind/H0100.png) and [H at 02:00](evidence/core82/blind/H0200.png) and identified the lower-right then upper vessel. They could not establish the physical cause from stills. These are internal agent judgments. Human recognition, motion clarity and competitive superiority remain unverified. No ship models changed.
+
+**Continuous audio.** The [offline comparison](evidence/core82/audio82.json) uses the actual sound module and 80 seconds of Sable's recorded states, 06:20 through 07:40 at 1× with 4 seconds of preroll. Chromium rendered 48 kHz stereo with and without the local front, updating once per second. Player depth was 38 m. The 06:53–07:10 core raised RMS by 0.738 dB. The full render peaked at 0.439 with no clipping. The recording uses the existing player perspective, omitting contact reports and UI cues. This is a mix check, with no human listening test or sound code change.
+
+**Regression.** [Formation checks](evidence/core82/formation.json) covered chart and photo returns, inset sizes, label visibility across a chart round trip, ship selection and return from formation. The [Gale run](evidence/core82/wide.json) verified both captures with no browser errors. 442 tests, [33 legacy checks](evidence/core82/legacy.txt), [37 journal checks](evidence/core82/verify.txt) and standalone smoke passed. Added texture samples in formation have no M2 timing yet.
+
+```sh
+npm test
+npm run build
+npm run offline
+node tools/standalone.js
+node tools/legacy51.mjs
+node tools/verify76.mjs
+BASELINE=1 BUILD=../Abyss-0.81.0.html OUT=/tmp/base82 node tools/wide82.mjs
+OUT=/tmp/wide82b node tools/wide82.mjs
+LABELS=1 OUT=/tmp/form82b node tools/formation73.mjs
+node tools/audio82.mjs
+```
+
+The audio probe writes /tmp/sea82.wav and /tmp/audio82.json. Small sample-level differences between Chromium runs are possible.

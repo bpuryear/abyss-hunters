@@ -341,9 +341,12 @@ void main(){
  if(aerial>1.){
    vec2 current=chartPos*.008+vec2(.006,-.011)*t;
    vec2 drift=vec2(fb(current),fb(current+vec2(71.,8.)))-.5;
-   samplePoint+=mat2(seaFrame.z,-seaFrame.w,seaFrame.w,seaFrame.z)*drift*52.;
+   // Deflect short crest lines in different directions across gusts.
+   vec2 gustCell=chartPos*.014+vec2(.021,-.038)*t;
+   vec2 chop=vec2(n(gustCell),n(gustCell+vec2(33.,11.)))-.5;
+   samplePoint+=mat2(seaFrame.z,-seaFrame.w,seaFrame.w,seaFrame.z)*(drift*52.+chop*17.);
  }
- vec4 h=sea(samplePoint);
+ vec4 h=seaAt(samplePoint,chartPos);
  float detail=rippleNoise(chartPos*1.8+t*.48);
  float farWater=smoothstep(65.,270.,distance(pos,cameraPosition));
  vec2 ripple=vec2(detail-.5,rippleNoise(chartPos*2.5-t*.47)-.5);
@@ -436,7 +439,7 @@ void main(){
    float lace=detail+.21*(streak-.45)+foam*.85+crest*.28+max(0.,h.x-.65)*.11;
    // Break up wind streaks in world space, preserving the near-hull wash.
    float gust=seaBand(chartPos)*(1.-min(1.,contact+foam));
-   if(gust>0.){
+   if(front.y>0.&&aerial<=1.){
      float streaks=n(chartPos*vec2(.021,.078)+vec2(0.,-.26*t));
      c*=1.-.09*gust;
      lace+=gust*crest*(.24*smoothstep(.34,.83,streaks)-.019);
@@ -457,7 +460,21 @@ void main(){
    c=mix(c,vec3(.16,.22,.26)+.14*horizon,farWater*(.72-.54*disturbed));
    if(aerial>1.){
      c*=mix(vec3(.65,.84,.9),vec3(.93,1.17,1.24),smoothstep(.16,.87,wind));
-     c+=vec3(.14,.19,.20)*min(1.,foam);
+     // At kilometre scale the distance blend erases much of the difference
+     // between a breaking crest and a ship's wake. Keep the wake on top.
+     float openSea=1.-smoothstep(.03,.35,disturbed);
+     if(front.y>0.){
+       float capPatch=n(chartPos*vec2(.012,.035)+vec2(.06,-.16)*t);
+       float rough=gust*openSea;
+       float breaks=smoothstep(.28,.79,wind*.42+capPatch*.58);
+       c*=1.-rough*(.18+.15*(1.-wind));
+       // Leave a broken apron of spindrift below the highest crest tips.
+       float spray=n(chartPos*vec2(.046,.091)-vec2(.09,.24)*t);
+       float lip=smoothstep(.045,.42,crest+.22*(spray-.5));
+       float froth=.48*lip+.16*smoothstep(.49,.83,capPatch+.28*(spray-.5));
+       c+=vec3(.32,.43,.46)*rough*breaks*froth;
+     }
+     c+=vec3(.24,.32,.34)*min(1.,foam);
    }
    c=mix(c,horizon,smoothstep(190.,1900.,distance(cameraPosition,pos)/aerial));
  }
@@ -792,7 +809,9 @@ export function createOcean(canvas){
  void main(){
  vec2 v=position.xy;
  vec2 x=(aerial>1.?v*extent:v*(102.+1900.*pow(abs(v),vec2(7.))))+modelMatrix[3].xz;
- p=vec3(x.x,water+sea(x).x,x.y);
+ // In formation the vertex spacing can exceed a wavelength. Resolve
+ // these waves in fragment shading instead of aliasing the hull waterline.
+ p=vec3(x.x,water+(aerial>1.?0.:sea(x).x),x.y);
  gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
  }`,surface)
  waterMesh.renderOrder=1
