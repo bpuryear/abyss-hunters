@@ -1,0 +1,349 @@
+[
+  {
+    "offset": 10800,
+    "lookahead": 0,
+    "runs": 512,
+    "yieldRuns": 77,
+    "occupiedRuns": 416,
+    "min": {
+      "shore": {
+        "metres": 14950.5,
+        "seed": 163,
+        "delayed": false,
+        "t": 0,
+        "id": "G3",
+        "other": "land"
+      },
+      "bank": {
+        "metres": 7299.2,
+        "seed": 0,
+        "delayed": false,
+        "t": 0,
+        "id": "G2",
+        "other": "Shoal"
+      },
+      "ship": {
+        "metres": -96.1,
+        "seed": 238,
+        "delayed": false,
+        "t": 332,
+        "id": "G1",
+        "other": "P9"
+      },
+      "convoy": {
+        "metres": 861.7,
+        "seed": 147,
+        "delayed": true,
+        "t": 574,
+        "id": "G3",
+        "other": "G2"
+      }
+    },
+    "flags": {
+      "ship": 6
+    },
+    "sample": [
+      {
+        "seed": 178,
+        "delayed": false,
+        "flags": [
+          "ship"
+        ]
+      },
+      {
+        "seed": 223,
+        "delayed": false,
+        "flags": [
+          "ship"
+        ]
+      },
+      {
+        "seed": 223,
+        "delayed": true,
+        "flags": [
+          "ship"
+        ]
+      },
+      {
+        "seed": 228,
+        "delayed": false,
+        "flags": [
+          "ship"
+        ]
+      },
+      {
+        "seed": 238,
+        "delayed": false,
+        "flags": [
+          "ship"
+        ]
+      },
+      {
+        "seed": 238,
+        "delayed": true,
+        "flags": [
+          "ship"
+        ]
+      }
+    ],
+    "changed": [
+      {
+        "seed": 1,
+        "north": 1026,
+        "steady": 923,
+        "delayed": 1037
+      },
+      {
+        "seed": 14,
+        "north": 1026,
+        "steady": 984,
+        "delayed": 1031
+      },
+      {
+        "seed": 52,
+        "north": 1026,
+        "steady": 931,
+        "delayed": 1046
+      },
+      {
+        "seed": 53,
+        "north": 1026,
+        "steady": 960,
+        "delayed": 1036
+      },
+      {
+        "seed": 65,
+        "north": 1026,
+        "steady": 918,
+        "delayed": 1040
+      },
+      {
+        "seed": 74,
+        "north": 1038,
+        "steady": 953,
+        "delayed": 1049
+      },
+      {
+        "seed": 103,
+        "north": 1026,
+        "steady": 950,
+        "delayed": 1030
+      },
+      {
+        "seed": 122,
+        "north": 1026,
+        "steady": 915,
+        "delayed": 1032
+      },
+      {
+        "seed": 144,
+        "north": 1026,
+        "steady": 920,
+        "delayed": 1038
+      },
+      {
+        "seed": 167,
+        "north": 1026,
+        "steady": 986,
+        "delayed": 1038
+      },
+      {
+        "seed": 177,
+        "north": 1026,
+        "steady": 944,
+        "delayed": 1058
+      },
+      {
+        "seed": 185,
+        "north": 1026,
+        "steady": 955,
+        "delayed": 1029
+      },
+      {
+        "seed": 187,
+        "north": 1026,
+        "steady": 975,
+        "delayed": 1027
+      },
+      {
+        "seed": 224,
+        "north": 1026,
+        "steady": 983,
+        "delayed": 1032
+      },
+      {
+        "seed": 234,
+        "north": 1026,
+        "steady": 943,
+        "delayed": 1052
+      },
+      {
+        "seed": 245,
+        "north": 1028,
+        "steady": 984,
+        "delayed": 1042
+      },
+      {
+        "seed": 247,
+        "north": 1026,
+        "steady": 927,
+        "delayed": 1047
+      }
+    ],
+    "misses": []
+  },
+  {
+    "offset": 10800,
+    "lookahead": 60,
+    "runs": 512,
+    "yieldRuns": 85,
+    "occupiedRuns": 416,
+    "min": {
+      "shore": {
+        "metres": 14950.5,
+        "seed": 163,
+        "delayed": false,
+        "t": 0,
+        "id": "G3",
+        "other": "land"
+      },
+      "bank": {
+        "metres": 7299.2,
+        "seed": 0,
+        "delayed": false,
+        "t": 0,
+        "id": "G2",
+        "other": "Shoal"
+      },
+      "ship": {
+        "metres": 94.8,
+        "seed": 228,
+        "delayed": false,
+        "t": 376,
+        "id": "G1",
+        "other": "P9"
+      },
+      "convoy": {
+        "metres": 818,
+        "seed": 243,
+        "delayed": false,
+        "t": 431,
+        "id": "G3",
+        "other": "G1"
+      }
+    },
+    "flags": {},
+    "sample": [],
+    "changed": [
+      {
+        "seed": 1,
+        "north": 1026,
+        "steady": 923,
+        "delayed": 1037
+      },
+      {
+        "seed": 14,
+        "north": 1026,
+        "steady": 984,
+        "delayed": 1031
+      },
+      {
+        "seed": 52,
+        "north": 1026,
+        "steady": 931,
+        "delayed": 1046
+      },
+      {
+        "seed": 53,
+        "north": 1026,
+        "steady": 983,
+        "delayed": 1036
+      },
+      {
+        "seed": 65,
+        "north": 1026,
+        "steady": 918,
+        "delayed": 1040
+      },
+      {
+        "seed": 74,
+        "north": 1038,
+        "steady": 953,
+        "delayed": 1049
+      },
+      {
+        "seed": 103,
+        "north": 1026,
+        "steady": 1003,
+        "delayed": 1032
+      },
+      {
+        "seed": 122,
+        "north": 1026,
+        "steady": 915,
+        "delayed": 1032
+      },
+      {
+        "seed": 144,
+        "north": 1026,
+        "steady": 920,
+        "delayed": 1038
+      },
+      {
+        "seed": 167,
+        "north": 1026,
+        "steady": 986,
+        "delayed": 1038
+      },
+      {
+        "seed": 177,
+        "north": 1026,
+        "steady": 944,
+        "delayed": 1058
+      },
+      {
+        "seed": 185,
+        "north": 1026,
+        "steady": 955,
+        "delayed": 1029
+      },
+      {
+        "seed": 187,
+        "north": 1026,
+        "steady": 975,
+        "delayed": 1027
+      },
+      {
+        "seed": 203,
+        "north": 1026,
+        "steady": 1023,
+        "delayed": 1029
+      },
+      {
+        "seed": 224,
+        "north": 1026,
+        "steady": 983,
+        "delayed": 1032
+      },
+      {
+        "seed": 234,
+        "north": 1026,
+        "steady": 943,
+        "delayed": 1052
+      },
+      {
+        "seed": 245,
+        "north": 1028,
+        "steady": 984,
+        "delayed": 1042
+      },
+      {
+        "seed": 247,
+        "north": 1026,
+        "steady": 927,
+        "delayed": 1047
+      }
+    ],
+    "misses": []
+  }
+]

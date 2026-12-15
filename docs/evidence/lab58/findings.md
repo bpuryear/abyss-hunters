@@ -20,3 +20,18 @@ Run `node tools/passage-lab58.mjs` in the repository root. The two runs used for
 This assumes the boat can remain in the circle after entry. The group follows its own movement rules in isolation. The probe omits external traffic response, route revision costs, newly encountered terrain, crew incidents and the preceding mission objective. It uses complete trajectories for retrospective scoring. These outcomes cannot be shown to the player as advance knowledge. No change to the playable build.
 
 Before adopting the geometry, check clearance in the actual scene and compare two fixed choices with a policy using public reports at the same decision time. Test whether the controller can actually maintain the hold. Report completion, crew cost and extra waiting separately. With both options finishing so often, the key question is whether the information saves enough time to justify a change of plan.
+
+## Follow-up with moving ships and land
+
+[Geometry screen](../../../tools/lane-clear58.mjs) · [Shoreline distance calculation](../../../tools/coast-clear58.mjs) · [Results and counterexamples](clearance.json)
+
+For each of 256 seeds run the delayed and steady convoy for 1,320 seconds. Other surface ships maintain their opening courses, with scheduled traffic using the actual transit function. Include every scheduled transit, including the surface passage marked P9. Apply the convoy’s existing yield response in its local coordinates. Check the initial frame and every second against chart polygons, circular banks, the other ships and other group members.
+
+| Response | Runs flagged for possible overlap | Minimum ship clearance | Paired route reversals |
+|---|---:|---:|---:|
+| Current positions only | 6 of 512 | −96.1 m | 17 of 256 |
+| Reserve the next minute of scheduled transit | 0 of 512 | 94.8 m | 18 of 256 |
+
+The second variant uses five-second samples of the transit schedule and extends the reservation 55 m toward the approach. Both variants cleared land by at least 14,950 m and banks by at least 7,299 m. Approximate civilian hulls with 80 m liner and 25 m tug radii. Other ships use half their hull diagonal. Negative clearance indicates overlapping test circles. Actual mesh intersections were not tested.
+
+The reserved lane keeps the timing effect but offers no evidence of a win-rate gain. All forecast holds finished. The same seeds informed the earlier study. The next checks need fresh seeds, continuous movement between samples, reactive traffic, player navigation and conservative validation of the altered lane. No lane change ships in 0.57.
