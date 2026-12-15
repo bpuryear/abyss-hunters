@@ -11,6 +11,8 @@
 
 **Route decision in 0.59** · [Lead-time comparison](../evidence/core59/lead.json) found that a switch at closure came too late in every observed case. [The new review](../evidence/core59/review.png) gives both estimates before a switch. Next measure whether players can tell a possible interruption from a confirmed closure and independently choose a course.
 
+**Crew decision in 0.64** · [Paired orders](../PLAYTESTS.md#064--paired-crew-orders) let the player compare support work against each main order. In the scripted first-breach sweep, 384 of 768 drainage jobs found nothing to drain on completion. Test whether a new player preserves that time and can explain which later jobs a choice rules out. The effect on win rate and long-term strategy remains open.
+
 # Why the current game feels thin
 
 Open ocean gives away most of the situation at the start. The roster supplies the answers, the objective is usually settled early under the tested script, and much of the remaining trip is spent executing a return. The game has detailed controls for individual moments. It rarely asks the captain to reconsider an earlier commitment.

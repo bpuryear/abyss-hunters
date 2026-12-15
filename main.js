@@ -24,7 +24,7 @@ import {suspended,floodRisk} from './support.js'
 import {assignWatch,respond,renderWatch,shotAt,shotElapsed} from './combat-watch.js'
 import {cinematicMotion} from './cinematic-motion.js'
 import {supportReadout} from './support-readout.js'
-import {damageSheet,refreshSheet} from './damage-sheet.js'
+import {damageSheet,refreshSheet,withSupport} from './damage-sheet.js'
 import {breachHistory} from './breach.js'
 import {updateCrew} from './patch-ui.js'
 import {startEncounter,watches} from './planner.js'
@@ -1232,6 +1232,11 @@ const actions={
     show('Damage control',damageSheet(s,false,deck),'Back to helm')
     panel.querySelector('[data-act=close]').focus({preventScroll:true})
     const sheet=$('damageSheet')
+    sheet.onchange=e=>{
+      if(e.target.id!=='pairSupport')return
+      refreshSheet(sheet,s,false,Number(e.target.value))
+      $('pairSupport')?.focus({preventScroll:true})
+    }
     sheet.deckChanged=()=>refreshSheet(sheet,s,sheet.dataset.live==='true')
     import('./interior.js').then(({inspect})=>inspect(sheet,s)).catch(()=>{
       if(sheet.isConnected)sheet.querySelector('.inspectHint').textContent='3D unavailable · Plan view'
@@ -1360,22 +1365,30 @@ document.onclick=e=>{
   if(target?.dataset.detail!==undefined&&s?.single&&panel.open){
     const key=target.dataset.detail
     if(!settleSheet(key))return
-    if(key==='patch'||key==='pump'){
+    const job=$('pairSupport')?Number($('pairSupport').value):undefined
+    const plan=withSupport(s,job)
+    const paired=plan!==s
+    if(key==='only'&&!paired)return
+    if(key==='patch'||key==='pump'||key==='only'){
+      if(paired&&!order(s,'support',job))return
       panel.close()
-      actions[key]()
+      if(key==='only'){sound?.cue(job<0?'crewCancel':'crewAck');refresh()}
+      else actions[key]()
     }else{
       const priority=Number(key)
-      if(floodRisk(s)){
-        show('Flooding warning','<p>The crew will be overwhelmed before this repair finishes.</p><button data-confirm-bay="'+priority+'">Start repairs anyway</button>','Cancel')
+      if(floodRisk(plan)){
+        const support=paired?' data-job-id="'+job+'"':''
+        show('Flooding warning','<p>The crew will be overwhelmed before this repair finishes.</p><button data-confirm-bay="'+priority+'"'+support+'>Start repairs anyway</button>','Cancel')
         return
       }
-      panel.close()
+      if(paired&&!order(s,'support',job))return
       order(s,'priority',priority)
-      actions.repair()
+      actions.acceptRepair()
     }
     return
   }
   if(target?.dataset.confirmBay!==undefined&&s?.single&&panel.open){
+    if(target.dataset.jobId!==undefined&&!order(s,'support',Number(target.dataset.jobId)))return
     order(s,'priority',Number(target.dataset.confirmBay))
     actions.acceptRepair()
     return

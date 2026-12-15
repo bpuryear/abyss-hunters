@@ -995,3 +995,11 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 #game.single #dispatch{font-size:13px;gap:12px}
 #game.single #dispatch span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #game.single #dispatch b{white-space:nowrap}
+
+#damageSheet .pairPlan{background:#1c3032;font:500 13px var(--display);color:#bfd2ce}
+#damageSheet .pairPlan label{margin:0;display:flex;gap:8px;align-items:center;padding-left:9px}
+#pairSupport{flex:1;min-width:0;padding:5px;border:1px solid #627d76;background:#172523;color:var(--paper);font:600 13px var(--display)}
+#damageSheet .pairPlan[data-draft=true]{box-shadow:inset 3px 0 #d7b470;color:#f7d091}
+#damageSheet .detailRow small{display:block;font:500 12px var(--display);color:#afc7c2}
+#damageSheet .detailRow b{color:#f0bd80}
+#damageSheet:has(.pairPlan[data-draft=true]) .cutawayScene{height:clamp(188px,29vh,290px)}
