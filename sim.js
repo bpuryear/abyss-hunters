@@ -1,3 +1,4 @@
+import {fileDiversion} from './cargo.js'
 import {canWithdraw} from './withdrawal.js'
 import {pilotOffer} from './patrol-duty.js'
 import {addReport as report} from './watch-stamps.js'
@@ -104,6 +105,11 @@ export function order(s,key,value) {
     if(!pilotOffer(s))return false
     s.battle.duty.boarding='waiting'
     s.battle.report='Pilot boarding · Stay stopped until 05:15. Moving cancels.'
+    report(s,s.battle.report)
+    return true
+  }
+  if(key==='fileDiversion'){
+    if(!fileDiversion(s))return false
     report(s,s.battle.report)
     return true
   }

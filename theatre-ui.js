@@ -66,6 +66,10 @@ export function renderUnits(s,focusId,$,act){
     if(!inside&&$('eta').textContent==='No entry before deadline')$('eta').textContent='No entry in time'
     if(s.deadline-s.time<s.goal.hold-b.plan.seconds)task='Time remaining is too short for the '+s.goal.hold+' s hold.'
   }
+  if(b.cargo&&!unlocked(b)){
+    const state=b.cargo.state
+    task=state==='Delivered'?'Kelda delivered · Withdraw via Brief':state==='Diverted'?'Kelda diverted · File report or withdraw in Brief':state==='Stopped'?'Kelda stopped · Delivery suspended':'Kelda · '+state+' · Prevent delivery by 11:00'
+  }
   if(b.withdrawnAt!=null)task='Withdrawing · '+withdrawal(s)
   if(b.duty&&!b.secured)task=dutyText(s)
   if(b.duty?.handedAt)task='Watch forfeited · '+withdrawal(s)

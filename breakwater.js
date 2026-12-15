@@ -1,3 +1,4 @@
+import {moveCargo} from './cargo.js'
 import {unlocked} from './withdrawal.js'
 import {transferPilot} from './return-pilot.js'
 import {updateDuty} from './patrol-duty.js'
@@ -173,9 +174,13 @@ export function runTheatre(s,report,finish,random){
       v.loss=v.kind==='site'?2:Math.min(2,v.loss+stages)
       const endurance=vesselFor(b.c,v.id)?.resilience??2
       v.speed=v.loss===2?0:v.speed*(.2+.15*endurance)
-      if(b.withdrawnAt==null&&v.id===b.assigned&&v.loss===2)b.secured=s.time
+      if(!b.secured&&b.withdrawnAt==null&&v.id===b.assigned&&v.loss===2&&!['Delivered','Diverted'].includes(b.cargo?.state))b.secured=s.time
       log(s,report,v.name+' · '+status(v)+'.'+(b.secured===s.time?' Withdraw via '+s.goal.name+'.':''),'impact')
     }
+  }
+  if(b.cargo){
+    const message=moveCargo(b.cargo,s.contacts.find(v=>v.id===b.assigned),b.convoy,s.time)
+    if(message)log(s,report,message)
   }
   if(!b.duty&&s.time>=b.enemyAt){
     const threats=s.contacts.filter(v=>['C04','C06'].includes(v.id)&&v.loss<2)

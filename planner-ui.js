@@ -9,7 +9,7 @@ import {clock} from './operations.js'
 const picks=[97,197,92]
 export function chooseEncounter(show,launch){
   let sealed=false,kelda=false
-  const oceanMode=()=>kelda?'kelda145':'ocean112'
+  const oceanMode=()=>kelda?'kelda147':'ocean112'
   const remembered=[1,15,8]
   let chosenOuter=false,watch=0,size='ocean',chosenHelm,duty='crossing'
   const departure=()=>size==='crossing'&&['slot','exchange'].includes(duty)
@@ -107,7 +107,7 @@ export function chooseEncounter(show,launch){
     for(const el of root.querySelectorAll('[data-brief]')){
       el.setAttribute('aria-pressed',String(seed!==null&&el.dataset.brief===(kelda?'kelda':sealed?'watch':'battle')))
     }
-    const objective=kelda?'Stop the supply ship Kelda':'Hunt Petrel'
+    const objective=kelda?'Prevent Kelda’s delivery by 11:00':'Hunt Petrel'
     root.previousElementSibling.textContent=size==='ocean'&&seed!==null&&!sealed
       ?objective+' · Return via '+(outer?'Outer reach':'North passage')
       :'Plan single battle'

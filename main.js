@@ -1,3 +1,4 @@
+import {closing,recordCost,filingIssue} from './cargo.js'
 import {unlocked,canWithdraw} from './withdrawal.js'
 import {crewMargin} from './support-cost.js'
 import {dispatchDesk} from './dispatch-desk.js'
@@ -34,7 +35,7 @@ import {record,saveBattle,loadBattle,retryAt,pilotDrill,holdDrill,stormDrill,cre
 let inputs=[],replacement=null
 function order(state,key,value){
   const accepted=simulateOrder(state,key,value)
-  if(state?.single&&(!['card','beat','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw'].includes(key)||accepted))record(inputs,state,key,value)
+  if(state?.single&&(!['card','beat','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion'].includes(key)||accepted))record(inputs,state,key,value)
   if(['guide','heading','divert'].includes(key))plotting=false
   return accepted
 }
@@ -612,6 +613,7 @@ function show(title,html,back='Close',paper=false){
   const passage=title==='Sound Passage'
   panel.classList.toggle('dispatch-book',passage)
   panel.classList.toggle('paper',folio||paper||title==='Review heading'||title==='Review course'||title==='Compare passages'||title==='Plan single battle'||title==='North Line'||title==='Breakwater'||title==='Campaign seed'||title==='Battle orders'||passage||title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
+  if(title==='Battle orders')html='<div class="briefBody">'+html+'</div>'
   panel.innerHTML='<h2>'+title+'</h2>'+html+(back?button('close',back):'')
   if(!panel.open)panel.showModal()
   panel.scrollTop=0
@@ -1165,7 +1167,7 @@ function records(){
 // Replaying a leg preserves the operation seed and the cost of the departure choice.
 function replay(){
   if(s.single){
-    const offshore=s.battle.kelda145?'kelda145':s.battle.ocean112?'ocean112':s.battle.ocean111?'ocean111':s.battle.ocean110?'ocean110':s.battle.civilianCrossing?(s.battle.convoy.front!==undefined?'crossing':s.battle.variableConvoy?'crossing80':'crossing75'):s.battle.legacyOcean?'ocean41':s.battle.bluewater?'ocean':!!s.battle.offshore,planned=offshore||inputs[0]?.[1]==='plan'
+    const offshore=s.battle.cargo?'kelda147':s.battle.kelda145?'kelda145':s.battle.ocean112?'ocean112':s.battle.ocean111?'ocean111':s.battle.ocean110?'ocean110':s.battle.civilianCrossing?(s.battle.convoy.front!==undefined?'crossing':s.battle.variableConvoy?'crossing80':'crossing75'):s.battle.legacyOcean?'ocean41':s.battle.bluewater?'ocean':!!s.battle.offshore,planned=offshore||inputs[0]?.[1]==='plan'
     const code=planned?inputs[0][2]:0
     return actions.single(s.battle.c.seed,!!(code%2),Math.floor(code/2),planned,s.battle.ocean112?offshore:s.battle.duty?.mode||offshore,planned?inputs[0][3]:undefined)
   }
@@ -1427,9 +1429,25 @@ function capture(){
     setTimeout(()=>URL.revokeObjectURL(url),15000)
   },'image/png')
 }
+function cargoBrief(state){
+  const b=state.battle,c=b.cargo
+  if(!c)return ''
+  let detail=''
+  if(c.filedAt)detail='Filed at '+clock(c.filedAt)+'.'
+  else if(c.state==='Diverted'&&canWithdraw(state)){
+    const issue=filingIssue(state)
+    const choice=issue||button('fileDiversion','File diversion · '+recordCost+' s support')
+    detail='File for mission credit or keep the crew for damage control. Support remaining · '+b.support.left+' s. '+choice
+  }else if(!unlocked(b)&&c.state!=='Delivered'){
+    detail='Bergen has priority during engine trouble. If Kelda diverts, reserve '+recordCost+' s of support to file a report.'
+  }
+  return '<p><strong>'+clock(c.at)+' · '+c.message+'</strong> '+detail+'</p>'
+}
 function singleOrders(){
   const hold='Hold the gold circle at '+s.goal.name+' for '+s.goal.hold+' seconds while open.'
-  const task=s.battle.withdrawnAt!=null?'Kelda assignment abandoned. '+hold:s.battle.duty?dutyText(s):s.battle.secured?hold:'Complete the '+s.battle.rival+' objective.'
+  const c=s.battle.cargo
+  const cargoTask=c?.state==='Diverted'?'File the diversion or withdraw.':c?.state==='Delivered'?'Delivery complete. Withdraw to bring Sable home.':c?'Prevent delivery to East Quay by '+clock(closing)+'.':null
+  const task=s.battle.withdrawnAt!=null?'Kelda assignment abandoned. '+hold:s.battle.duty?dutyText(s):s.battle.secured?hold:cargoTask||'Complete the '+s.battle.rival+' objective.'
   const next=unlocked(s.battle)?'Passage · '+returnState(s):'Then · '+hold
   if(s.battle.duty?.mode==='exchange'&&s.battle.secured){
     const d=s.battle.duty
@@ -1448,6 +1466,7 @@ function singleOrders(){
     <p>Auto helm heads straight for the passage. Set speed to zero to wait. Restore speed to leave. N advances to the next report. V changes view.</p>`
   return `<div class="briefLead">Sable · Norwegian Sea · 1987 <span>Clock held · ${clock(s.time)} / ${clock(s.deadline)}</span></div>
 <p><strong>Now · ${task}</strong><br>${next}</p>
+${cargoBrief(s)}
 ${canWithdraw(s)?button('askWithdraw','Withdraw from Kelda…'):''}
 ${s.battle.civilianCrossing?'<p>'+(s.battle.ocean110?'Open ocean · Fjord may leave a delayed convoy to meet its pilot at '+clock(s.battle.convoy.pilotAt)+'. Bergen and Puffin then travel together. ':'Convoy crossing · ')+(s.battle.traffic.main.hold!==s.battle.traffic.alternate.hold?'Return holds · '+pilotTimes(s.battle.traffic)+'. '+(s.battle.transfer?'Fjord arrived alone. Sable’s pilot has changed passages. ':s.battle.convoy.arrivedAt?'Pilot assignments final. ':'If Fjord arrives alone, Sable’s pilot switches passages. A hold in progress is protected. '):'Outer reach needs 12 uninterrupted seconds. ')+'A civilian entering Outer reach resets your hold. Next event pauses when Bergen comes within 1.8 km of the circle and when a nearby traffic delay ends. Compare routes accounts for scheduled transit. A yielding convoy has no reliable crossing time. Compare routes previews a switch. Press I to check the convoy. Engine trouble varies by encounter. Retry repeats the same sailing.</p>':''}
 <p>You command Sable. Switching views keeps your orders. V changes view, Space pauses or resumes, O toggles the side panel, and H switches between compact and full helm controls.</p>
@@ -1606,14 +1625,14 @@ const actions={
   },
   ocean:()=>actions.single(...quickStart),
   nextWatch:()=>newDeparture(true),
-  newKelda:()=>newDeparture(false,'kelda145'),
+  newKelda:()=>newDeparture(false,'kelda147'),
   shuffleBattle:()=>s.battle.ocean112?newDeparture(false):actions.single(crypto.getRandomValues(new Uint32Array(1))[0],false,0,true,s.battle.ocean111?'ocean111':s.battle.ocean110?'ocean110':s.battle.duty?.mode||(s.battle.civilianCrossing?'crossing':s.battle.bluewater?'ocean':true)),
   planner:()=>chooseEncounter(show,actions.single),
   single:(seed=1987,outer=false,watch=0,planned=true,offshore=true,helm,chartStart=false)=>{
     const state=startEncounter(seed,outer,watch,planned,offshore,helm)
     inset=true
     start(state)
-    if(offshore)inputs.push([0,state.battle.kelda145?'kelda145':state.battle.ocean112?'ocean112':state.battle.ocean111?'ocean111':state.battle.ocean110?'ocean110':state.battle.duty?.mode||(state.battle.civilianCrossing?'crossing':state.battle.bluewater?'ocean':'offshore'),watch*2+Number(outer)])
+    if(offshore)inputs.push([0,state.battle.cargo?'kelda147':state.battle.kelda145?'kelda145':state.battle.ocean112?'ocean112':state.battle.ocean111?'ocean111':state.battle.ocean110?'ocean110':state.battle.duty?.mode||(state.battle.civilianCrossing?'crossing':state.battle.bluewater?'ocean':'offshore'),watch*2+Number(outer)])
     else if(planned&&(seed!==1987||outer||watch||helm))inputs.push([0,'plan',watch*2+Number(outer)])
     if(helm)inputs[0].push(helm)
     if(state.battle.duty){
@@ -1942,6 +1961,7 @@ const actions={
       panel.querySelector('[data-act=close]').focus()
       return
     }
+    if(eventReadout(s).cargo)return actions.brief()
     const id=eventReadout(s).id
     if(!id)return
     manualCamera()
@@ -1956,6 +1976,16 @@ const actions={
     if(!review?.change)return
     cancelSeek()
     order(s,'speed',review.speed)
+    panel.close()
+    refresh()
+  },
+  fileDiversion:()=>{
+    if(!panel.open||!panel.querySelector('[data-act=fileDiversion]')||!order(s,'fileDiversion'))return
+    cancelSeek()
+    paused=true
+    rate=1
+    acc=0
+    stopReason=s.battle.report
     panel.close()
     refresh()
   },
@@ -2413,6 +2443,13 @@ function tick(){
       stopReason=s.battle.lastOwn===s.time?'Sable hit · D for damage control':supportEvent?s.log[0]:'Main crew clear · '+waterReadout(s.battle.own).summary
     }
     if(prefs.assist&&s.battle.drive?.cooldown===60){paused=true;acc=0;stopReason='Drive overheated · cooling'}
+    if(s.battle.cargo?.at===s.time&&prefs.assist&&rate>1&&!paused&&!unlocked(s.battle)){
+      cancelSeek()
+      rate=1
+      paused=true
+      acc=0
+      stopReason=s.battle.cargo.message+' Open Brief.'
+    }
     if(bookingDue(s))offerPilot()
     else if(s.battle.duty?.boardingEndedAt===s.time){
       cancelSeek()

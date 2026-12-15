@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.147 · [Kelda’s delivery](gap51/cargo.md)** · Scenario setup → Broken convoy → 6 → Auto. A delayed freighter can now divert. Compare filing a report against preserving crew time. One of 146 fresh diversions reversed survival under the tested orders.
+
 **0.146 · [Withdraw from Broken convoy](gap51/withdrawal.md)** · Open Brief or the pause menu. You can now forfeit the assignment and still bring Sable home. Only one of 64 matched starts changed outcome between the two withdrawal times.
 
 **0.145 · [Broken convoy](gap51/kelda.md)** · Scenario setup → Open ocean → Broken convoy opens the Kelda assignment. The original quick start still opens Petrel. Independent group decisions remain the next test.

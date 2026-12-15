@@ -21,6 +21,7 @@ export function eventReadout(s){
     return {title:'Due 03:00 · '+(recalled(s)?'Outside':'Inside')+' 900 m',text:gap+' m from start'}
   }
   if(b.withdrawnAt!=null&&!b.pending)return {title:'Withdrawal',text:s.goal.name+' · '+s.goal.hold+' s'}
+  if(b.cargo&&!b.pending&&!unlocked(b))return {title:'Kelda · '+b.cargo.state,text:'Brief [W]',cargo:true}
   const id=b.committed??b.lastEvent
   const v=s.contacts.find(v=>v.id===id)
   if(!v)return {title:'Torpedoes',text:b.ammo+' aboard'}
@@ -89,8 +90,8 @@ export function holdStatus(s,lane){
 export function updateWatchLine(s,$,act,follow,projection,commandLine,reset){
   const event=commandLine??eventReadout(s)
   const eventButton=act('watchEvent')
-  eventButton.disabled=!event.id&&!event.station
-  eventButton.title=event.station?'Review station orders and shore relief (W)':commandLine?'Sable’s current orders and posted hold. Estimates exclude new delays, changes of pilot and damage.':'Watch this event in External (W)'
+  eventButton.disabled=!event.id&&!event.station&&!event.cargo
+  eventButton.title=event.cargo?'Review cargo orders (W)':event.station?'Review station orders and shore relief (W)':commandLine?'Sable’s current orders and posted hold. Estimates exclude new delays, changes of pilot and damage.':'Watch this event in External (W)'
   for(const tone of ['normal','warning','uncertain','tight']){
     eventButton.classList.toggle('command-'+tone,commandLine?.tone===tone)
   }

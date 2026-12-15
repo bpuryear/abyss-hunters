@@ -36,6 +36,7 @@ export function reviewFrame(s){
     gate:g.name,hold:b.plan.seconds,required:g.hold,passage:returnState(s),secure:b.secured||0,
     ...(pilotOffer(s)?{pilotBaseline:[pilotOutlook(s,false),pilotOutlook(s,true)]}:{}),
     ...(b.duty?.boarding?{boarding:b.duty.boarding}:{}),
+    ...(b.cargo?{cargo:b.cargo.state,cargoAt:b.cargo.at,filedAt:b.cargo.filedAt}:{}),
     ...(b.withdrawnAt!=null?{withdrawnAt:b.withdrawnAt,returned:!!b.returned}:{}),
     ...(b.duty?.handedAt?{handedAt:b.duty.handedAt,returned:!!b.duty.returned}:{}),
     trend:water.trend,water:m.water&&!water.percent?'<1':water.percent,
@@ -132,12 +133,14 @@ export function outcomeLine(s,frames){
     if(!s.hull)return assignment+(last.water===100?'Flooding overwhelmed Sable.':'Sable was lost before returning.')
     return assignment+'Return failed. '+last.gate+' · '+(last.passage==='Closed'?'closed':last.passage)+'.'
   }
-  if(s.result==='win')return 'Mission complete. Sable cleared '+last.gate+' after '+last.hold+' consecutive seconds.'
+  if(s.result==='win')return (last.filedAt?'Diversion filed at '+clock(last.filedAt)+'. ':'Mission complete. ')+'Sable cleared '+last.gate+' after '+last.hold+' consecutive seconds.'
   if(!s.hull){
     if(last.incident&&last.water===100)return 'A '+last.incident+' overwhelmed Sable. Water was at '+frames.at(-2).water+'% at '+clock(frames.at(-2).time)+'.'
     return last.water===100?'Flooding overwhelmed Sable.':s.reason
   }
   if(last.dispatch&&!last.secure)return last.dispatch+' Distance '+last.stationRange+' m.'
+  if(!last.secure&&last.cargo==='Delivered')return 'Kelda delivered to East Quay. No withdrawal was ordered.'
+  if(!last.secure&&last.cargo==='Diverted')return 'Kelda diverted. No report was filed and Sable did not return.'
   if(!last.secure)return 'The '+s.battle.rival+' objective remained incomplete. Time in the return circle could not count.'
   if(last.passage==='Closed')return last.gate+' was closed when time ran out. A closure resets the hold.'
   if(last.passage.endsWith('outside'))return 'Sable finished '+last.passage+' the return circle.'
@@ -151,6 +154,7 @@ export function reviewMarkup(s,frames,departure=''){
   const baseline=frames.find(f=>f.pilotBaseline)?.pilotBaseline[last.alternate?1:0]
   const estimate=time=>time?clock(time):'Late'
   const comparison=baseline?'<div class="pilotEstimate"><span>03:00 est. · '+(last.alternate?'Outer':'North')+' · 16&nbsp;kn</span><b>Leave '+estimate(baseline.now)+' · Board '+estimate(baseline.later)+'</b></div>':''
+  if(last.cargo)detail='<div><span>Kelda cargo</span><b>'+last.cargo+' · '+clock(last.cargoAt)+'</b></div>'
   const handed=b.duty?.handedAt
   if(b.duty?.boarding==='aboard'){
     detail='<div><span>Pilot aboard · 05:15</span><b>Both holds · 12 s</b></div>'
@@ -170,7 +174,7 @@ export function reviewMarkup(s,frames,departure=''){
   const assignment=last.withdrawnAt!=null?'Abandoned · '+clock(last.withdrawnAt):handed?'Surrendered · '+clock(handed):last.secure?'Complete · '+clock(last.secure):'Incomplete'
   const passage=won||last.returned||b.duty?.returned?'Clear · '+clock(last.time):!unlocked(b)?'Locked':'Best hold · '+best.hold+'/'+best.required+' s'
   return `<section id="review">
-    <div class="reviewHead">Norwegian Sea &nbsp; / &nbsp; Sable &nbsp; / &nbsp; ${s.battle.c.seed}${departure?' · '+departure:''}<span>${clock(s.time)} of ${clock(s.deadline)}</span></div>
+    <div class="reviewHead">Norwegian Sea &nbsp; / &nbsp; Sable &nbsp; / &nbsp; ${s.battle.c.seed}${b.cargo?' · Broken convoy':departure?' · '+departure:''}<span>${clock(s.time)} of ${clock(s.deadline)}</span></div>
     <p><strong>Final · ${clock(last.time)}</strong> <span id="reason"></span></p>
     <div class="reviewGrid">
       <div id="reviewChart"></div>
@@ -256,6 +260,8 @@ export function bindReview(panel,frames,retry){
     // Orders are issued after sampling. Jump to the pre-order frame so
     // retrying the surrender still lets the captain keep the watch.
     const following=frames[i+1]
+    if(f.cargo&&f.cargo!==prev?.cargo)notes.push('Kelda cargo · '+f.cargo)
+    if(following?.filedAt===f.time)notes.push('Diversion filed · 30 s support')
     if(following?.withdrawnAt===f.time)notes.push('Kelda assignment abandoned · Helm unchanged')
     if(following?.handedAt===f.time)notes.push('Watch surrendered to shore pilot · Both holds 210 s')
     if(!f.boarding&&following?.boarding)notes.push('You requested a relief pilot')
@@ -280,7 +286,7 @@ export function bindReview(panel,frames,retry){
     if(prev?.repair===1&&!f.repair&&f.status!=='Lost')notes.push('Repair complete')
     const loss=byIndex.get(i)
     if(loss)notes.push((changed&&loss.route?'':loss.detail+' · ')+loss.seconds+' s lost')
-    if(i===frames.length-1)notes.push(f.status==='Lost'?'Lost':f.returned?'Sable returned':f.handedAt||f.withdrawnAt!=null?'Return failed':'End')
+    if(i===frames.length-1)notes.push(f.status==='Lost'?'Lost':f.returned?'Sable returned':f.handedAt||f.withdrawnAt!=null?'Return failed':f.cargo&&f.secure&&f.hold===f.required?'Mission complete':'End')
     if(notes.length)events.push({index:i,text:notes.join(' · ')})
   })
   const previous=panel.querySelector('[data-review=previous]'),next=panel.querySelector('[data-review=next]')
@@ -323,14 +329,14 @@ export function bindReview(panel,frames,retry){
       const button=get('retryMoment')
       button.disabled=i===frames.length-1
       const job=crewOrder(f.crew,frames[i+1]?.crew)
-      button.textContent=button.disabled?'Retry from log':frames[i+1]?.withdrawnAt===f.time?'Retry before orders':frames[i+1]?.handedAt===f.time?'Retry before surrender':job>=0?'Retry before '+workrooms[job]:'Retry from '+clock(f.time)
+      button.textContent=button.disabled?'Retry from log':frames[i+1]?.filedAt===f.time||frames[i+1]?.withdrawnAt===f.time?'Retry before orders':frames[i+1]?.handedAt===f.time?'Retry before surrender':job>=0?'Retry before '+workrooms[job]:'Retry from '+clock(f.time)
     }
     slider.value=i
     slider.setAttribute('aria-valuetext',clock(f.time))
     get('reviewChart').innerHTML=coursePlot(frames,i)
     const loss=byIndex.get(i)
     const passage=loss?.route?loss.seconds+' s → 0 s':f.passage==='Locked'?'Hold locked':f.passage
-    const fields=[ (f.withdrawnAt!=null?'Recorded · ':'Selected · ')+clock(f.time),f.depth+' m','Water '+f.water+'%'+(f.trend==='Dry'||f.trend==='Lost'?'':' · '+f.trend),f.status==='All clear'?'Hull clear':f.status,f.stationRange!=null&&(!f.secure||f.time<=f.secure)?f.stationRange+' m from start':f.gate+' · '+passage]
+    const fields=[(f.cargo||f.withdrawnAt!=null?'Recorded · ':'Selected · ')+clock(f.time),f.depth+' m','Water '+f.water+'%'+(f.trend==='Dry'||f.trend==='Lost'?'':' · '+f.trend),f.status==='All clear'?'Hull clear':f.status,f.stationRange!=null&&(!f.secure||f.time<=f.secure)?f.stationRange+' m from start':f.gate+' · '+passage]
     get('reviewReadout').replaceChildren(...fields.map(value=>{
       const field=document.createElement('span')
       field.textContent=value
