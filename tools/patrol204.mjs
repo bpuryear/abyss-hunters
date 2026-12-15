@@ -34,6 +34,7 @@ async function check(viewport){
   const key=async k=>{await p.keyboard.press(k);await tick(120)}
   async function save(replace=false){
     await click('[data-act=menu]')
+    if(!baseline)assert.equal(await p.innerText('#panel button:focus'),'Resume')
     await click('[data-act=saveBattle]')
     if(replace)await click('[data-act=replaceBattle]')
     await p.locator('#panel[open] h2').filter({hasText:'Battle saved'}).waitFor({timeout:10000})
@@ -114,6 +115,19 @@ async function check(viewport){
   for(const field of ["targetSpeed","targetHeading","targetDepth"])assert.equal(final[field],s[field])
   run.restored=await resume()
   assert.equal(run.restored,run.after)
+  run.phase=await p.innerText('#phase')
+  run.task=await p.innerText('#objective')
+  assert.equal(run.phase,'FREE PATROL')
+  assert.match(run.task,/Optional return/)
+  assert.doesNotMatch(run.task,/expired/i)
+  run.labels=await p.locator('#clock').evaluate(el=>({
+    caption:getComputedStyle(el,'::before').content,
+    text:el.getAttribute('aria-label'),
+    fits:el.getBoundingClientRect().bottom<=document.querySelector('#top').getBoundingClientRect().bottom+1
+  }))
+  assert.match(run.labels.caption,/ELAPSED +LIMIT/)
+  assert.equal(run.labels.text,'Elapsed '+run.restored.split(' / ')[0]+', patrol limit 120:00')
+  assert.ok(run.labels.fits)
   await snap('restored')
 }
 try{

@@ -765,9 +765,16 @@ function show(title,html,back='Close',paper=false){
   panel.classList.toggle('paper',folio||paper||title==='Review heading'||title==='Review course'||title==='Compare exits'||title==='Port waits'||title==='Plan single battle'||title==='North Line'||title==='Breakwater'||title==='Campaign seed'||title==='Battle orders'||passage||title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
   if(title==='Battle orders')html='<div class="briefBody">'+html+'</div>'
   panel.innerHTML='<h2>'+title+'</h2>'+html+(back?button('close',back):'')
+  // Neither route comparison may default to a binding reservation.
+  const heading=panel.querySelector('#passageReview')&&panel.querySelector('h2')
+  if(heading){
+    heading.tabIndex=-1
+    heading.autofocus=true
+  }
   if(!panel.open)panel.showModal()
   panel.scrollTop=0
-  const neutral=back==='Cancel'||panel.querySelector('#seaBrief')?'close':'keepOrders'
+  if(heading)return heading.focus({preventScroll:true})
+  const neutral=back==='Cancel'||back==='Resume'||panel.querySelector('#seaBrief')?'close':'keepOrders'
   panel.querySelector('[data-act='+neutral+']')?.focus({preventScroll:true})
 }
 const distance=()=>Math.hypot(s.goal.x-s.x,s.goal.y-s.y)
@@ -994,7 +1001,16 @@ function refresh(){
     act('supportDeck').dataset.tone=support.tone
   }
   act('damage').classList.toggle('leaking',!!s.single&&condition(s.battle.own).flooding)
-  $('clock').textContent=clock(s.time)+' / '+clock(s.deadline)
+  const timer=$('clock')
+  timer.textContent=clock(s.time)+' / '+clock(s.deadline)
+  timer.classList.toggle('patrolClock',!!s.battle?.patrol204)
+  if(s.battle?.patrol204){
+    timer.title='Elapsed game time / Patrol limit'
+    timer.setAttribute('aria-label','Elapsed '+clock(s.time)+', patrol limit '+clock(s.deadline))
+  }else{
+    timer.removeAttribute('title')
+    timer.removeAttribute('aria-label')
+  }
   const icon=paused?'play':'pause'
   if(act('pause').dataset.icon!==icon){
     act('pause').innerHTML='<i data-lucide="'+icon+'"></i>';act('pause').dataset.icon=icon;icons()
@@ -2407,9 +2423,6 @@ const actions={
     show('Compare exits',passageMarkup(s,comparison,{paused,seeking,rate,reset:recentHoldLoss(s,review)}),'')
     $('passageReview').draft={sameCourse:manualOrders(s)&&!s.battle.guided,goal:comparison.goal,current:comparison.current.projection,waypoint:null,proposed:comparison.alternate.projection}
     refresh()
-    const title=panel.querySelector('h2')
-    title.tabIndex=-1
-    title.focus({preventScroll:true})
     const confirm=act('confirmPassage')
     confirm.onclick=e=>{
       e.stopPropagation()
@@ -2645,6 +2658,11 @@ panel.oncancel=e=>{
 }
 document.onkeydown=e=>{
   if(e.defaultPrevented||e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return
+  if(e.repeat&&['Enter','NumpadEnter','Space'].includes(e.code)&&
+     (e.target===document.body||e.target.closest('button'))){
+    e.preventDefault()
+    return
+  }
   // Native typeahead includes D (Drive), H (Helm) and T (Trim).
   if((e.target===$('priority')||e.target===$('readShip'))&&e.code!=='Escape')return
   if(s?.single&&e.code==='KeyD'&&!e.repeat){
