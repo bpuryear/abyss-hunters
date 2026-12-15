@@ -2194,3 +2194,7 @@ All 991 Node checks passed with concurrency four. Production, offline, standalon
 ## 0.200 · Regional resume
 
 [Menu comparison and two restarts](RESUME200.md) cover paused orders and four regional journals.
+
+## 0.201 · Watch reports
+
+[Paired viewing paths and three civilian decisions](INTERVAL201.md) include journal compatibility checks.

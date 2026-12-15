@@ -1,0 +1,40 @@
+{
+  "fixture": "docs/evidence/core85/checkpoint85.txt",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "af8c2210d4f362ee5caaf51d2581b901b5e0d9c401818b29309f23ecd47cc2a1",
+  "browser": "156.0.8078.79",
+  "baseline": true,
+  "version": 2,
+  "errors": [],
+  "live": {
+    "text": "Drift · 33s\n0/3\n×\n2\n3\n+5 s support per beat\nMissed",
+    "clock": "00:03 / 22:00",
+    "beat": true
+  },
+  "exterior": {
+    "text": "Drift · 33s\n0/3\n×\n2\n3\n+5 s support per beat\nPaused",
+    "clock": "00:03 / 22:00",
+    "beat": true
+  },
+  "chart": {
+    "text": "Drift · 33s\n0/3\n×\n2\n3\n+5 s support per beat\nPaused",
+    "clock": "00:03 / 22:00",
+    "beat": true
+  },
+  "restored": {
+    "text": "Drift · 33s\n0/3\n×\n2\n3\n+5 s support per beat\nPaused",
+    "clock": "00:03 / 22:00",
+    "beat": true
+  },
+  "watch": "Watch log\nMove left\nExpand\nSABLE　/　DEPTH RECORD\nPAUSED 01:07 · 38 M\n0 m\n15 m\n30 m\n45 m\n00:00\n00:15\n00:30\n00:45\n01:07\nReview 01:07\nActual 38 m\nOrdered 38 m\n16.0 kn　·　017°　·　Water 0%\nLatest\nFirst sample 00:00\nReached 00:00\nREPORTS\nNEWEST FIRST · KEEPS LAST 32\nPetrel · Damaged. Tern inbound · West exit.\nPetrel · Damaged.\nDrift · 0/3 · No bonus\nTorpedo committed · Petrel.\nPatrol started.\nSelect a report to review depth. Orders appear one second later.\nClose · Stay paused",
+  "muted": {
+    "text": "Drift · 33s\n0/3\n×\n2\n3\n+5 s support per beat\nPaused",
+    "clock": "00:03 / 22:00",
+    "beat": true
+  },
+  "mutedWatch": "Watch log\nMove left\nExpand\nSABLE　/　DEPTH RECORD\nPAUSED 01:07 · 38 M\n0 m\n15 m\n30 m\n45 m\n00:00\n00:15\n00:30\n00:45\n01:07\nReview 01:07\nActual 38 m\nOrdered 38 m\n16.0 kn　·　017°　·　Water 0%\nLatest\nFirst sample 00:00\nReached 00:00\nREPORTS\nNEWEST FIRST · KEEPS LAST 32\nPetrel · Damaged. Tern inbound · West exit.\nPetrel · Damaged.\nDrift · 0/3 · No bonus\nTorpedo committed · Petrel.\nPatrol started.\nSelect a report to review depth. Orders appear one second later.\nClose · Stay paused",
+  "passed": true
+}

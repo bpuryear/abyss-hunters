@@ -1,18 +1,18 @@
 import {addReport} from './watch-stamps.js'
 import {setWater} from './integrity.js'
 
-// Echo resolves as a three-note arcade challenge on the crew clock.
+// Rhythm data is retained only to reconstruct legacy journals.
 export const cards=[
-  {name:'Drift',benefit:'+5 s support per beat',color:'#8cdecb'},
-  {name:'Echo',benefit:'2 pulses hold contact · 3 double the effect',color:'#ffd089'},
-  {name:'Tide',benefit:'Drain up to 10% water per beat',color:'#9bc9ff'}
+  {name:'Drift',color:'#8cdecb'},
+  {name:'Echo',color:'#ffd089'},
+  {name:'Tide',color:'#9bc9ff'}
 ]
 export function newWake(){
   return {stock:[3,2,1],card:0,run:null,last:''}
 }
 export function pulse(s){
   const run=s.battle.wake?.run
-  if(!run)return
+  if(!run||s.battle.wake.automatic)return
   const elapsed=s.time-run.start,index=Math.floor(elapsed/run.span)
   if(index<0||index>=3)return
   const offset=elapsed%run.span,start=run.windows[index]
@@ -40,8 +40,12 @@ export function beginWake(s,contact){
   const span=distance<3500?6:distance<4250?8:distance<5000?10:12
   if(contact)b.pending=s.time+span*3
   w.stock[card]--
-  const windows=[0,1,2].map(i=>1+(((s.seed>>>i)+s.time+card+i)%(span-3)))
-  w.run={card,span,windows,start:s.time,notes:[null,null,null]}
+  if(w.automatic){
+    w.run={card,span,start:s.time}
+  }else{
+    const windows=[0,1,2].map(i=>1+(((s.seed>>>i)+s.time+card+i)%(span-3)))
+    w.run={card,span,windows,start:s.time,notes:[null,null,null]}
+  }
   // Freeze public chart artwork when the scene starts. Replaying an input
   // journal reproduces these anchors without saving any rendered frames.
   if(contact)w.run.anchors=[{x:s.x,y:s.y},{x:contact.x,y:contact.y}]
@@ -51,6 +55,12 @@ export function beginWake(s,contact){
 export function finishWake(s){
   const b=s.battle,w=b.wake
   if(!w?.run)return 1
+  if(w.automatic){
+    w.last=cards[w.run.card].name
+    w.lastAt=s.time
+    w.run=null
+    return 1
+  }
   const {card,notes}=w.run
   const n=notes.filter(Boolean).length
   let reward='No bonus',stages=1

@@ -123,7 +123,8 @@ export function commit(s,report){
   b.pending=s.time+(v.kind==='site'?32:18)
   if(v.kind==='site')b.strike=0
   else{b.ammo--;b.departure=s.time;beginWake(s,v)}
-  log(s,report,(v.kind==='site'?periodOrder(b.c):'Torpedo')+' committed · '+v.name+'.','departure')
+  const message=b.wake?.automatic?'Crew acknowledged · '+v.name+' · Pending.':(v.kind==='site'?periodOrder(b.c):'Torpedo')+' committed · '+v.name+'.'
+  log(s,report,message,'departure')
   return true
 }
 export function runTheatre(s,report,finish,random){
@@ -200,7 +201,7 @@ export function runTheatre(s,report,finish,random){
     const message=updateCrossing(s)
     if(message){
       b.report=b.cue?b.report+' '+message:message
-      report(s,b.report)
+      report(s,b.wake?.automatic?message:b.report)
     }
   }
   const g=s.goal
