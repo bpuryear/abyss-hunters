@@ -14,7 +14,7 @@ test('earlier transit is visible through closure and yields to later Tern on ope
   for(const mode of [true,'ocean']){
     const s=separateWindows(mode)
     s.time=99
-    assert.equal(laneReadout(s,'main').text,'Transit · 01:40–02:30')
+    assert.equal(laneReadout(s,'main').text,'Blocked · 01:40–02:30')
     assert.equal(laneReadout(s,'alternate').text,'Open')
     s.time=100
     assert.equal(laneReadout(s,'main').text,'Transit · 00:50 left')

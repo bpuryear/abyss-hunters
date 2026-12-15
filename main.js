@@ -795,7 +795,8 @@ function refresh(){
         const {pair,span,direction}=formationGuide(b.convoy.members,s,fixedFrame)
         watching.firstElementChild.textContent='Convoy formation · '+pair+' '+(span/1000).toFixed(2)+' km'
         const mode=fixedFrame?'Camera fixed':resumeNotice?'Tracking resumed · edge':shipLabels?'Ranges to Sable':'Labels off'
-        watching.lastElementChild.textContent='North → · Sable '+direction+' · '+mode
+        const arrow={left:'←',right:'→',above:'↑',below:'↓','lower left':'↙','lower right':'↘','upper left':'↖','upper right':'↗'}
+        watching.lastElementChild.textContent='North → · Sable '+(arrow[direction]??direction)+' · '+mode
       }
       watching.classList.toggle('urgent',(!focusId&&water.urgent)||watchState.startsWith('Flooding')||['Sinking','Damaged','Lost','Offline'].includes(watchState))
     }
@@ -1837,6 +1838,15 @@ const actions={
     $('passageReview').draft={goal:comparison.goal,current:comparison.current.projection,waypoint:null,proposed:comparison.alternate.projection}
     refresh()
     panel.querySelector('[data-act=close]').focus({preventScroll:true})
+    const auto=panel.querySelector('[data-act=autoPassage]')
+    if(auto)auto.onclick=e=>{
+      e.stopPropagation()
+      if(!panel.open||!panel.contains(auto)||auto.disabled||s.battle.guided||inside(s)||s.repairing)return
+      auto.disabled=true
+      cancelSeek()
+      panel.close()
+      guideOrder()
+    }
     const confirm=act('confirmPassage')
     confirm.onclick=e=>{
       e.stopPropagation()

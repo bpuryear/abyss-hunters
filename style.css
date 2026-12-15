@@ -1295,3 +1295,10 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 #watchLine #eventStrip [data-act=watchEvent].command-warning{border-left-color:#ff996c;background:#342823}
 #watchLine #eventStrip .command-warning strong{color:#ffb190}
 #watchLine #eventStrip :is(.command-tight,.command-uncertain) strong{color:#ffce86}
+
+#passageReview .autoRoute{
+  display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 8px;
+  margin-top:6px;padding:6px;background:#d3ded2;color:#183f37;font:600 13px/1.3 var(--display)
+}
+#panel #passageReview .autoRoute button{margin:0;min-height:34px;padding:5px 8px;font-size:14px}
+#passageReview .autoRoute small{grid-column:1/-1;font-size:13px;font-weight:400}

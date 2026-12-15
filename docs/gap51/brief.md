@@ -1,5 +1,7 @@
 # Where Abyss loses the captain
 
+**The return is too easy to solve with one check.** [A simple rule won 94 of 96 watches and all 96 in a second sample](helm-choice.md). In the [updated comparison](../evidence/core123/choice/compare.jpg), the captain can keep the passage and change the helm. Pause further route expansion. Test decisions before the pilot moves, then try a voluntary handover that trades assignment credit against the safety of the boat.
+
 **Can you tell who has the helm?** Try [the same watch before and after](command.md). The boat misses North even at 16 knots on manual. The [revised warning](../evidence/core122/desk/folded.jpg) made that risk visible. Next, separate traffic time from arrival time and measure whether independent events actually make captains revise their plans.
 
 **Start with [Gale at 04:00](gale.md).** A minute of repair regained enough speed to save seven of 44 deliberately damaged patrols. With lighter damage the same minute cost six wins. The [new decision table](../evidence/core121/verified/damage.jpg) compares posted and revised holds without revealing the port decision. The remaining risk is that a single hull threshold explains too much. Measure voluntary changes of plan across less scripted departures next.

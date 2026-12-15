@@ -193,3 +193,35 @@ test('coastal drill compares both directions only during a single battle hold',(
     assert.equal(comparePassages(s),undefined)
   }
 })
+
+test('manual Sealed return can preview Auto without changing the passage or committing the helm',()=>{
+  const s=startEncounter(63,false,0,true,'ocean112')
+  assert.equal(comparePassages(s)?.auto,undefined)
+  while(s.time<332)step(s)
+  const {current,alternate,auto,html}=review(s)
+  assert.ok(current.noWindow&&alternate.noWindow)
+  assert.equal(auto.finish,1256)
+  assert.equal(auto.speed,16)
+  assert.equal(auto.revised.hold,210)
+  assert.equal(auto.revised.finish,undefined)
+  assert.match(html,/Auto to North · 16 kn/)
+  assert.match(html,/If ordered · Hold ends 20:56/)
+  assert.match(html,/If transferred · no full hold/)
+  order(s,'guide')
+  assert.deepEqual(auto.projection,forecast(s))
+  assert.equal(auto.lane.title,s.goal.name)
+  assert.equal(comparePassages(s).auto,undefined)
+})
+
+test('same-lane Auto preserves faster speed orders and distinguishes entry from a full hold',()=>{
+  const s=startEncounter(12,false,0,true,'ocean112')
+  while(s.time<332)step(s)
+  const {auto,html}=review(s)
+  assert.ok(auto.eta&&auto.noWindow)
+  assert.match(html,/If ordered · No full hold/)
+  order(s,'speed',19)
+  const next=review(s).auto
+  assert.equal(next.speed,19)
+  order(s,'guide')
+  assert.deepEqual(next.projection,forecast(s))
+})

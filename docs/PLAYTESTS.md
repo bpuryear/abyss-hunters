@@ -1842,3 +1842,7 @@ A code reviewer reproduced a below-rounding speed on Puffin at 03:03 in Open oce
 ## 0.122 · Command while inspecting civilians
 
 [Matched screens, losses and next trials](gap51/command.md). 616 Node tests passed. Build, offline packaging and standalone smoke passed. Chromium at 1280 × 720 restored #63 at 05:32 and #45 at 04:59 on both builds. The current build retained the fixed camera and orders across a fold and resume. A separate click on Run to North while folded set Auto to 16 knots. Resuming on the chart finished at the displayed 20:56. A four-way simulation retained both manual losses and the Outer loss. The two single-frame interpretations came from separate internal readers. Human transfer, live comparisons and M2 performance remain open.
+
+## 0.123 · Compare routes
+
+[Paired departures, holdout, desktop evidence and limitations](gap51/helm-choice.md). 618 Node tests passed. Production build and offline standalone passed. At 1280 × 720, the first comparison placed Switch under the pointer. On revision a second click at the opener kept the original helm. Reopening and choosing Auto left the Fjord report, fixed camera, pause and 4× setting intact. Chart playback at 32× cleared at 20:56. The initial 94/96 policy was chosen after examining the data. With only the departure range changed it cleared 96/96. The short-hold approach and first minute were scripted. No human trials or M2 measurements.

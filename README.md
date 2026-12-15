@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.123 · Compare routes** · After Sealed orders on manual helm, compare engaging Auto on your passage against changing passages. [Trials and screenshots](docs/gap51/helm-choice.md).
+
 **0.122 · Helm** · After Sealed orders, check the current helm and projected hold while watching another ship. [Four returns from the same position](docs/gap51/command.md).
 
 **0.121 · Gale** · Choose patrol → Gale · 04:00. Compare staying stopped with restarting at 16 knots after a repair. Press D during work to cancel the restart. [Matched patrols](docs/gap51/gale.md).

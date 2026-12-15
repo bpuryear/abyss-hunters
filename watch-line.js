@@ -72,7 +72,7 @@ export function laneReadout(s,lane){
   }
   // Disjoint future closures share one line. Announce the earlier one first.
   if(lane==='main'&&s.time<t.closes&&(!inbound||t.closes<sweep.enter))
-    return {title,text:'Transit · '+clock(t.closes)+'–'+clock(t.opens)}
+    return {title,text:'Blocked · '+clock(t.closes)+'–'+clock(t.opens)}
   if(inbound)return {title,text:'Tern inbound · '+clock(sweep.enter)+'–'+clock(sweep.clear),inbound:true}
   return {title,text:'Open'}
 }

@@ -57,7 +57,16 @@ export function comparePassages(s){
     const lost=waterPreview(s,undefined,undefined,s.deadline-s.time).lost
     if(lost)lossAt=s.time+lost
   }
-  return {lossAt,crew,goal:proposed.goal,current,alternate:estimate(proposed,s),speed:proposed.targetSpeed,heading:Math.round(proposed.targetHeading)%360,limit:speedLimit(proposed)}
+  // Divert changes the passage AND engages Auto. Price the helm change
+  // separately so the captain can compare both passages on equal terms.
+  let auto
+  const b=s.battle
+  if(s.single&&b.ocean112&&b.duty?.mode==='sealed'&&b.secured&&!b.guided&&!inside(s)){
+    const guided=structuredClone(s)
+    order(guided,'guide')
+    auto={...estimate(guided,s,current.schedule),speed:guided.targetSpeed,max:speedLimit(guided).max}
+  }
+  return {auto,lossAt,crew,goal:proposed.goal,current,alternate:estimate(proposed,s),speed:proposed.targetSpeed,heading:Math.round(proposed.targetHeading)%360,limit:speedLimit(proposed)}
 }
 
 function crewTable(s,crew){
@@ -78,7 +87,7 @@ function crewTable(s,crew){
     Pump cap ${pumpLimit} kn. <b>${repair}</b></figure>`
 }
 
-export function passageMarkup(s,{current,alternate,speed,heading,limit,lossAt,crew}){
+export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,lossAt,crew}){
   const entryDelta=alternate.eta-current.eta
   const finishDelta=alternate.finish-current.finish
   const compareEntry=Number.isFinite(entryDelta)&&!inside(s)&&alternate.entry!=='On station'
@@ -94,6 +103,23 @@ export function passageMarkup(s,{current,alternate,speed,heading,limit,lossAt,cr
     ${compareEnd?'<div>Finish if switched <b>'+delta(finishDelta)+'</b></div>':''}
     ${compareEntry?'<div>Entry if switched <span>'+delta(entryDelta)+'</span></div>':''}
   </div>`:''
+  function autoOption(){
+    if(!auto)return ''
+    const lane=auto.lane.title.split(' ')[0]
+    const hazard=auto.projection.warning
+    const finish=auto.finish
+    const outlook=hazard&&(!finish||s.time+hazard.t<=finish)?'Check depth':
+      !auto.eta?'No entry':auto.noWindow?'No full hold':!finish?'Traffic uncertain':
+      lossAt<=finish?'Hull loss first':'Hold ends '+clock(finish)
+    const transfer=auto.revised
+    const revised=transfer&&auto.eta?'If transferred · '+(auto.schedule.unknown?'uncertain':transfer.finish?'ends '+clock(transfer.finish):'no full hold'):''
+    const notes=[auto.speed>auto.max?auto.max+' kn limit':'',s.battle.waypoint?'Clears W1':'',revised].filter(Boolean)
+    return `<aside class="autoRoute">
+      <button data-act="autoPassage">Auto to ${lane} · ${auto.speed} kn</button>
+      <span>If ordered · ${outlook}</span>
+      ${notes.length?'<small>'+notes.join(' · ')+'</small>':''}
+    </aside>`
+  }
   function timing({schedule,entry,eta,finish,late,noWindow}){
     const {windows,unknown,delay}=schedule
     const pct=time=>100*Math.max(0,Math.min(1,(time-s.time)/Math.max(1,s.deadline-s.time)))
@@ -127,7 +153,7 @@ export function passageMarkup(s,{current,alternate,speed,heading,limit,lossAt,cr
     ${late?'<p class="late">Too late for a full hold</p>':''}
     ${timing(route)}
     ${route.revised?'<p class="late">After transfer · '+route.revised.hold+' s · '+(route.schedule.unknown?'Uncertain':route.revised.finish?'Finish '+clock(route.revised.finish):'No full hold')+'</p>':''}
-    ${route===current?crewTable(s,crew):''}
+    ${route===current?autoOption()+crewTable(s,crew):''}
   </section>`
   }
   const held=s.battle.plan.seconds
@@ -143,6 +169,6 @@ export function passageMarkup(s,{current,alternate,speed,heading,limit,lossAt,cr
     ${warning}
     <p>${command}${s.battle.waypoint?' · clears W1':''}.</p>
     <p>${s.battle.secured?'':'Hold locked until objective complete. '}${current.required!==alternate.required?'Holds include entry.':'Hold '+s.goal.hold+'&nbsp;s including entry.'} ${current.revised?(s.battle.ocean112&&s.battle.duty?'Fjord must arrive alone by '+clock(s.battle.convoy.pilotAt)+' to swap holds.':'Fjord’s solo arrival will swap holds unless yours has started.'):'Stripes show traffic. No new damage or delays assumed.'}</p>
-    <footer class="${alternate.noWindow?'miss':''}"><button data-act="close">Keep course</button><button data-act="confirmPassage">Switch to ${alternate.lane.title.split(' ')[0]}</button></footer>
+    <footer class="${alternate.noWindow?'miss':''}"><button data-act="confirmPassage">Switch to ${alternate.lane.title.split(' ')[0]}</button><button data-act="close">Keep course</button></footer>
   </section>`
 }

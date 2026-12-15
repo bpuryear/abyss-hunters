@@ -1,0 +1,45 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "d588745e68a6328448b68964f04b3447ce6f1575677baf4e33a43cc4b2e035eb",
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "first": {
+    "clock": "05:32 / 22:00",
+    "rate": "4",
+    "helm": [
+      "36",
+      "9",
+      "38"
+    ],
+    "event": "SABLE · MANUAL · 9 KN SET\nNorth · No entry by 22:00",
+    "watch": "CONVOY FORMATION · FJORD–BERGEN 1.61 KM\nNorth → · Sable left · Camera fixed",
+    "read": "G1",
+    "report": "Fjord · 05:32 · Paused\n\nCargo liner · 6.30 km from Sable\n\nYielding to traffic since 04:01\n\nFjord solo at pilot by 11:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged.",
+    "locked": "true"
+  },
+  "comparison": {
+    "focus": "close",
+    "text": "Compare passages\nPaused 05:32 → Limit 22:00\nMANUAL COURSE · HOLD 12 S\nNorth passage\nNo entry\n\nTransit · 13:34–14:46\n\nNo entry by 22:00 on current orders.\n\nAfter transfer · 210 s · No full hold\n\nPROPOSED COURSE · HOLD 210 S\nOuter reach\nETA 20:59\n\nCircle clear now\n\nToo late for a full hold\n\nConvoy timing uncertain\n\nAfter transfer · 12 s · Uncertain\n\nSwitch order 16 kn.\n\nHolds include entry. Fjord must arrive alone by 11:00 to swap holds.\n\nKeep course\nSwitch to Outer",
+    "scroll": [
+      0,
+      0
+    ],
+    "controls": [
+      {
+        "act": "close",
+        "clear": true,
+        "clipped": false
+      },
+      {
+        "act": "confirmPassage",
+        "clear": true,
+        "clipped": false
+      }
+    ]
+  },
+  "cancelUnchanged": true,
+  "reopened": true
+}

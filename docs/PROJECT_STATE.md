@@ -1,5 +1,7 @@
 # Handoff · 14 December 2026
 
+0.123 adds the same-lane Auto action to manual Sealed returns. [Testing](gap51/helm-choice.md) found a simple rule won 94 of 96. Try earlier decisions and voluntary handover next. No simulation or journal changes.
+
 0.122 reuses the Sealed return strip for current orders and a conditional passage forecast. No journal migration. [Command study](gap51/command.md).
 
 0.121 adds a v15 Gale journal, optional restart and cancellation during hull work on completed Sealed watches. Earlier journals retain manual restart. Older builds cannot read the new order names. [Evidence and limits](gap51/gale.md).
