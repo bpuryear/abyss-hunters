@@ -190,7 +190,6 @@ function proposeDetour(point){
   if(!preview)return false
   plotting=false
   plotError=''
-  refresh()
   const {current,proposed,speed}=preview
   const conflict=transitConflict(s,proposed.arrival)
   const alerts=[]
@@ -198,21 +197,23 @@ function proposeDetour(point){
   if(conflict)alerts.push(conflict+' · clears at '+clock(s.battle.traffic.opens)+'.')
   if(proposed.warning)alerts.push(proposed.warning.name+' depth warning in '+clock(proposed.warning.t)+'.')
   const late=!proposed.arrival||s.time+proposed.arrival+s.goal.hold-s.battle.plan.seconds>s.deadline
-  if(!proposed.arrival)alerts.push('At this speed, Sable will miss the deadline.')
-  else if(late)
+  if(proposed.arrival&&late)
     alerts.push('Too little time remains after entry to complete the hold.')
   const turn=proposed.waypointArrival?'Turn in '+clock(proposed.waypointArrival):'No turn before deadline'
   const verb=point?s.battle.waypoint?'Move W1':'Set W1':'Go direct'
   show('Review course',`<section id="detourPreview">
-    <div>${s.goal.name} · Clock held at ${clock(s.time)}</div>
+    <div>${s.goal.name} · Held ${clock(s.time)}</div>
     <dl><dt>Current entry</dt><dd>${entryText(s,current)}</dd>
     <dt>${point?'Entry via W1':'Direct entry'}</dt><dd class="${proposed.arrival?'':'late'}">${entryText(s,proposed)}</dd></dl>
-    <p>${point?turn+' · ':''}Ordered speed ${speed} kn</p>
+    <p>${point?turn+' · ':''}Speed order ${speed} kn</p>
     ${alerts.length?'<p class="late">'+alerts.join('<br>')+'</p>':''}
-    <p>Entry times exclude future incidents and the ${s.goal.hold} s hold. ${paused?'The clock will stay paused.':'The clock resumes when you close this review.'}</p>
+    <p>Excludes future incidents and the ${s.goal.hold} s hold.</p>
     <footer class="${late?'miss':''}">${button('close','Keep course')}${button('confirmDetour',late?verb+' anyway':verb)}</footer>
   </section>`,'')
   // The draft lives only on this dialog. Dismissal never writes an order.
+  const review=$('detourPreview')
+  review.draft={waypoint:point?{x:point[0],y:point[1]}:null,proposed}
+  refresh()
   const confirm=act('confirmDetour')
   confirm.onclick=e=>{
     e.stopPropagation()
@@ -577,7 +578,14 @@ function refresh(){
   }
   updateWake(s,$,act,paused,inWake())
   updateHelm(s,projection)
-  if(!$('map').hidden)map.draw(s,selectedId,projection,focusId)
+  if(!$('map').hidden){
+    const draft=panel.open&&$('detourPreview')?.draft
+    if(draft){
+      $('hintText').textContent='PREVIEW · Gold proposal · Dotted current track'
+      $('plotNotice').hidden=true
+    }
+    map.draw(s,selectedId,projection,focusId,draft)
+  }
 }
 function relayDepth(){
   const g=s.goal,ok=inBand(g,s.depth),locked=!!s.battle.own.trim
@@ -778,7 +786,15 @@ function summary(){
     follow+button('replay','Replay patrol')+button('home','Title screen'),'')
   $('reason').textContent=s.reason
 }
-panel.addEventListener('close',()=>{if(!panel.open)releaseModel()})
+panel.addEventListener('close',()=>{
+  if(panel.open)return
+  releaseModel()
+  const review=$('detourPreview')
+  if(review?.draft){
+    delete review.draft
+    if(s)refresh()
+  }
+})
 function periods(){
   home()
   show('Historical theatres',registerSheet(period,slot,board(period),regions.map((_,i)=>!!board(i).voyage)),'')

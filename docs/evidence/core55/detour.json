@@ -1,0 +1,455 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "49b18cd041e8aca63745c6570f731f41f31b22cf1c68b681b2d299d3185bf060",
+  "steps": [
+    {
+      "name": "direct",
+      "clock": "00:00 / 22:00",
+      "visibleButtons": [
+        "Patrol menu (Esc)",
+        "Chart",
+        "External",
+        "Panel",
+        "Combat [C]",
+        "Damage [D]",
+        "Brief",
+        "Pause or resume (Space)",
+        "Next event",
+        "1×",
+        "2×",
+        "4×",
+        "8×",
+        "16×",
+        "32×",
+        "Add waypoint",
+        "Coast",
+        "Patrol",
+        "Hull scale",
+        "+",
+        "−",
+        "Follow Sable",
+        "Release helm assistance",
+        "◆ Petrel\nVictor III\n13.18 km",
+        "Kelda\nBoris Chilikin\n18.10 km",
+        "Skeld\nKola wharf\n19.26 km",
+        "Tern\nKrivak I\n16.50 km",
+        "Transit\nRoyal Viking Star\n8.44 km",
+        "Fire torpedo · Petrel · 6 left",
+        "WATCH LOG\n＋",
+        "SABLE · HULL\nDRY\nDrive\nHelm\nTrim\nWater",
+        "AMMO · 6\nDrift × 3",
+        "TORPEDOES\n6 aboard",
+        "Camera · Auto",
+        "Switch passage",
+        "−",
+        "+",
+        "−",
+        "+",
+        "16 kn cruise",
+        "−",
+        "+",
+        "Pump · 4 kn",
+        "Repair · 2 left"
+      ]
+    },
+    {
+      "name": "preview",
+      "clock": "00:00 / 22:00",
+      "visibleButtons": [
+        "Keep course",
+        "Set W1 anyway"
+      ],
+      "geometry": {
+        "panel": {
+          "x": 976,
+          "y": 48,
+          "width": 304,
+          "height": 294.453125,
+          "top": 48,
+          "right": 1280,
+          "bottom": 342.453125,
+          "left": 976
+        },
+        "map": {
+          "x": 0,
+          "y": 48,
+          "width": 976,
+          "height": 509.609375,
+          "top": 48,
+          "right": 976,
+          "bottom": 557.609375,
+          "left": 0
+        },
+        "inside": true,
+        "overlap": 0,
+        "buttons": [
+          {
+            "act": "close",
+            "inside": true,
+            "hit": true
+          },
+          {
+            "act": "confirmDetour",
+            "inside": true,
+            "hit": true
+          }
+        ],
+        "blur": []
+      },
+      "preview": "North passage · Held 00:00\nCurrent entry\n15:47\nEntry via W1\nNo entry by 22:00\n\nTurn in 07:42 · Speed order 16 kn\n\nExcludes future incidents and the 12 s hold.\n\nKeep course\nSet W1 anyway"
+    },
+    {
+      "name": "cancelled",
+      "clock": "00:00 / 22:00",
+      "visibleButtons": [
+        "Patrol menu (Esc)",
+        "Chart",
+        "External",
+        "Panel",
+        "Combat [C]",
+        "Damage [D]",
+        "Brief",
+        "Pause or resume (Space)",
+        "Next event",
+        "1×",
+        "2×",
+        "4×",
+        "8×",
+        "16×",
+        "32×",
+        "Add waypoint",
+        "Coast",
+        "Patrol",
+        "Hull scale",
+        "+",
+        "−",
+        "Follow Sable",
+        "Release helm assistance",
+        "◆ Petrel\nVictor III\n13.18 km",
+        "Kelda\nBoris Chilikin\n18.10 km",
+        "Skeld\nKola wharf\n19.26 km",
+        "Tern\nKrivak I\n16.50 km",
+        "Transit\nRoyal Viking Star\n8.44 km",
+        "Fire torpedo · Petrel · 6 left",
+        "WATCH LOG\n＋",
+        "SABLE · HULL\nDRY\nDrive\nHelm\nTrim\nWater",
+        "AMMO · 6\nDrift × 3",
+        "TORPEDOES\n6 aboard",
+        "Camera · Auto",
+        "Switch passage",
+        "−",
+        "+",
+        "−",
+        "+",
+        "16 kn cruise",
+        "−",
+        "+",
+        "Pump · 4 kn",
+        "Repair · 2 left"
+      ]
+    },
+    {
+      "name": "repeated",
+      "clock": "00:00 / 22:00",
+      "visibleButtons": [
+        "Keep course",
+        "Set W1 anyway"
+      ],
+      "geometry": {
+        "panel": {
+          "x": 976,
+          "y": 48,
+          "width": 304,
+          "height": 294.453125,
+          "top": 48,
+          "right": 1280,
+          "bottom": 342.453125,
+          "left": 976
+        },
+        "map": {
+          "x": 0,
+          "y": 48,
+          "width": 976,
+          "height": 509.609375,
+          "top": 48,
+          "right": 976,
+          "bottom": 557.609375,
+          "left": 0
+        },
+        "inside": true,
+        "overlap": 0,
+        "buttons": [
+          {
+            "act": "close",
+            "inside": true,
+            "hit": true
+          },
+          {
+            "act": "confirmDetour",
+            "inside": true,
+            "hit": true
+          }
+        ],
+        "blur": []
+      },
+      "preview": "North passage · Held 00:00\nCurrent entry\n15:47\nEntry via W1\nNo entry by 22:00\n\nTurn in 07:42 · Speed order 16 kn\n\nExcludes future incidents and the 12 s hold.\n\nKeep course\nSet W1 anyway"
+    },
+    {
+      "name": "confirmed",
+      "clock": "00:00 / 22:00",
+      "visibleButtons": [
+        "Patrol menu (Esc)",
+        "Chart",
+        "External",
+        "Panel",
+        "Combat [C]",
+        "Damage [D]",
+        "Brief",
+        "Pause or resume (Space)",
+        "Next event",
+        "1×",
+        "2×",
+        "4×",
+        "8×",
+        "16×",
+        "32×",
+        "Move W1",
+        "Direct",
+        "Coast",
+        "Patrol",
+        "Hull scale",
+        "+",
+        "−",
+        "Follow Sable",
+        "Release helm assistance",
+        "◆ Petrel\nVictor III\n13.18 km",
+        "Kelda\nBoris Chilikin\n18.10 km",
+        "Skeld\nKola wharf\n19.26 km",
+        "Tern\nKrivak I\n16.50 km",
+        "Transit\nRoyal Viking Star\n8.44 km",
+        "Fire torpedo · Petrel · 6 left",
+        "WATCH LOG\n＋",
+        "SABLE · HULL\nDRY\nDrive\nHelm\nTrim\nWater",
+        "AMMO · 6\nDrift × 3",
+        "TORPEDOES\n6 aboard",
+        "Camera · Auto",
+        "Switch passage",
+        "−",
+        "+",
+        "−",
+        "+",
+        "16 kn cruise",
+        "−",
+        "+",
+        "Pump · 4 kn",
+        "Repair · 2 left"
+      ]
+    },
+    {
+      "name": "move",
+      "clock": "00:00 / 22:00",
+      "visibleButtons": [
+        "Keep course",
+        "Move W1"
+      ],
+      "geometry": {
+        "panel": {
+          "x": 976,
+          "y": 48,
+          "width": 304,
+          "height": 294.453125,
+          "top": 48,
+          "right": 1280,
+          "bottom": 342.453125,
+          "left": 976
+        },
+        "map": {
+          "x": 0,
+          "y": 48,
+          "width": 976,
+          "height": 509.609375,
+          "top": 48,
+          "right": 976,
+          "bottom": 557.609375,
+          "left": 0
+        },
+        "inside": true,
+        "overlap": 0,
+        "buttons": [
+          {
+            "act": "close",
+            "inside": true,
+            "hit": true
+          },
+          {
+            "act": "confirmDetour",
+            "inside": true,
+            "hit": true
+          }
+        ],
+        "blur": []
+      }
+    },
+    {
+      "name": "remove",
+      "clock": "00:00 / 22:00",
+      "visibleButtons": [
+        "Keep course",
+        "Go direct"
+      ],
+      "geometry": {
+        "panel": {
+          "x": 976,
+          "y": 48,
+          "width": 304,
+          "height": 294.453125,
+          "top": 48,
+          "right": 1280,
+          "bottom": 342.453125,
+          "left": 976
+        },
+        "map": {
+          "x": 0,
+          "y": 48,
+          "width": 976,
+          "height": 509.609375,
+          "top": 48,
+          "right": 976,
+          "bottom": 557.609375,
+          "left": 0
+        },
+        "inside": true,
+        "overlap": 0,
+        "buttons": [
+          {
+            "act": "close",
+            "inside": true,
+            "hit": true
+          },
+          {
+            "act": "confirmDetour",
+            "inside": true,
+            "hit": true
+          }
+        ],
+        "blur": []
+      }
+    },
+    {
+      "name": "remove-cancelled",
+      "clock": "00:00 / 22:00",
+      "visibleButtons": [
+        "Patrol menu (Esc)",
+        "Chart",
+        "External",
+        "Panel",
+        "Combat [C]",
+        "Damage [D]",
+        "Brief",
+        "Pause or resume (Space)",
+        "Next event",
+        "1×",
+        "2×",
+        "4×",
+        "8×",
+        "16×",
+        "32×",
+        "Move W1",
+        "Direct",
+        "Coast",
+        "Patrol",
+        "Hull scale",
+        "+",
+        "−",
+        "Follow Sable",
+        "Release helm assistance",
+        "◆ Petrel\nVictor III\n13.18 km",
+        "Kelda\nBoris Chilikin\n18.10 km",
+        "Skeld\nKola wharf\n19.26 km",
+        "Tern\nKrivak I\n16.50 km",
+        "Transit\nRoyal Viking Star\n8.44 km",
+        "Fire torpedo · Petrel · 6 left",
+        "WATCH LOG\n＋",
+        "SABLE · HULL\nDRY\nDrive\nHelm\nTrim\nWater",
+        "AMMO · 6\nDrift × 3",
+        "TORPEDOES\n6 aboard",
+        "Camera · Auto",
+        "Switch passage",
+        "−",
+        "+",
+        "−",
+        "+",
+        "16 kn cruise",
+        "−",
+        "+",
+        "Pump · 4 kn",
+        "Repair · 2 left"
+      ]
+    },
+    {
+      "name": "restored",
+      "clock": "00:00 / 22:00",
+      "visibleButtons": [
+        "Patrol menu (Esc)",
+        "Chart",
+        "External",
+        "Panel",
+        "Combat [C]",
+        "Damage [D]",
+        "Brief",
+        "Pause or resume (Space)",
+        "Next event",
+        "1×",
+        "2×",
+        "4×",
+        "8×",
+        "16×",
+        "32×",
+        "Add waypoint",
+        "Coast",
+        "Patrol",
+        "Hull scale",
+        "+",
+        "−",
+        "Follow Sable",
+        "Release helm assistance",
+        "◆ Petrel\nVictor III\n13.18 km",
+        "Kelda\nBoris Chilikin\n18.10 km",
+        "Skeld\nKola wharf\n19.26 km",
+        "Tern\nKrivak I\n16.50 km",
+        "Transit\nRoyal Viking Star\n8.44 km",
+        "Fire torpedo · Petrel · 6 left",
+        "WATCH LOG\n＋",
+        "SABLE · HULL\nDRY\nDrive\nHelm\nTrim\nWater",
+        "AMMO · 6\nDrift × 3",
+        "TORPEDOES\n6 aboard",
+        "Camera · Auto",
+        "Switch passage",
+        "−",
+        "+",
+        "−",
+        "+",
+        "16 kn cruise",
+        "−",
+        "+",
+        "Pump · 4 kn",
+        "Repair · 2 left"
+      ]
+    }
+  ],
+  "errors": [],
+  "before": {
+    "clock": "00:00 / 22:00",
+    "helm": "\n    \n    \n    NESW\n    \n    \n  \n    Heading\n      036°Set 017°\n    \n      −\n      \n        NESWN\n        \n      \n      +\n    \n    \n  \n    Speed\n      9 knSet 16 kn\n    \n      −\n      \n        0612182428\n        \n      \n      +\n    \n    Heat 0% · Cool ≤16 kn16 kn cruise\n  \n    Depth\n      38 mSet 38 m\n    \n      −\n      \n        050100150200\n        \n      \n      +\n    \n    \n  \n    \n      Sable · HullSound\n      \n      Water 0% · Dry\n      Pump · 4 knRepair · 2 left\n    ",
+    "eta": "ETA 15:47",
+    "lane": "◆ North passage · ETA 15:47Transit · 12:58–14:32",
+    "paused": true
+  },
+  "after": {
+    "clock": "00:00 / 22:00",
+    "helm": "\n    \n    \n    NESW\n    \n    \n  \n    Heading\n      036°Set 303°\n    \n      −\n      \n        NESWN\n        \n      \n      +\n    \n    \n  \n    Speed\n      9 knSet 16 kn\n    \n      −\n      \n        0612182428\n        \n      \n      +\n    \n    Heat 0% · Cool ≤16 kn16 kn cruise\n  \n    Depth\n      38 mSet 38 m\n    \n      −\n      \n        050100150200\n        \n      \n      +\n    \n    \n  \n    \n      Sable · HullSound\n      \n      Water 0% · Dry\n      Pump · 4 knRepair · 2 left\n    ",
+    "eta": "Late at this speed",
+    "lane": "W1 → North · No entry by 22:00Transit · 12:58–14:32",
+    "paused": true
+  }
+}

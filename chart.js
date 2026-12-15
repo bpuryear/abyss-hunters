@@ -169,7 +169,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
     label('N',0,-r-9)
     c.restore()
   }
-  function draw(s,selectedId,projection,convoyFocus=s.battle?.convoy?.focus??selectedId){
+  function draw(s,selectedId,projection,convoyFocus=s.battle?.convoy?.focus??selectedId,draft){
     occupiedText=null
     if(!plotting()||canvas.hidden)hover=null
     w=canvas.clientWidth;h=canvas.clientHeight
@@ -177,7 +177,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
     const mini=(h<300||w<315)&&(!bluewater||!!savedChart)
     smallInset=mini
     historical=s.battle?.c.region!==undefined
-    repaint=()=>draw(s,selectedId,projection,convoyFocus)
+    repaint=()=>draw(s,selectedId,projection,convoyFocus,draft)
     const ratio=Math.min(devicePixelRatio,2)
     if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){
       canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)
@@ -265,7 +265,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
     const physical=!mini&&own&&scale*own.length>=36
     overview=historical&&!mini&&!paired&&zoom<sectorZoom
     if(overview)hover=null
-    const wp=hover?world(hover):s.battle?.waypoint
+    const wp=draft?draft.waypoint:hover?world(hover):s.battle?.waypoint
     canvas.classList.toggle('overview',overview)
     const layout=s.single&&!mini&&!overview
     function drawConvoy(){
@@ -518,12 +518,24 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       const station=stationFor(s.rescue)
       circle(X(station.x),Y(station.y),tugClearance*scale,rust,'#ff552240')
     }
-    const {points,warning,waypointArrival}=hover?{points:[]}:projection??forecast(s)
+    if(draft){
+      // The live track remains a reference while the helm is unchanged.
+      c.save()
+      c.lineWidth=2
+      c.setLineDash([2,4])
+      c.strokeStyle='#b8eeed'
+      c.beginPath()
+      c.moveTo(x,y)
+      for(const point of projection.points)c.lineTo(X(point.x),Y(point.y))
+      c.stroke()
+      c.restore()
+    }
+    const {points,warning,waypointArrival}=hover?{points:[]}:draft?.proposed??projection??forecast(s)
     let last={x,y}
     c.textAlign='left'
     for(const point of points){
       const a=X(point.x),b=Y(point.y)
-      const color=warning&&point.t>=warning.t?'#ff7853':mint
+      const color=warning&&point.t>=warning.t?'#ff7853':draft?gold:mint
       c.lineWidth=1.7;line(last.x,last.y,a,b,color);c.lineWidth=1
       if(!mini&&point.t%60===0 && Math.hypot(a-x,b-y)>22){
         circle(a,b,2,color,'#172b29')

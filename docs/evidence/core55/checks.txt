@@ -1,0 +1,3 @@
+restored false { diff: { different: 3, max: 45 }, labels: [] }
+PASS 1440 × 900 · 120% · paused preview and cancellation /workspace/abyss-hunters/dist/Abyss.html
+Standalone artifact ran with zero external requests and no script errors.
