@@ -1,0 +1,40 @@
+{
+  "seeds": [
+    0,
+    127
+  ],
+  "policy": "Passive, standard crew, main passage, stop at encounter end",
+  "results": [
+    {
+      "variant": "current",
+      "paths": {
+        "Under way → Waiting → Under way / Under way → Engine trouble → Regrouping → Under way / Under way → Matching pace → Regrouping → Under way": 38,
+        "Under way → Waiting → Under way → Waiting → Under way / Under way → Engine trouble → Regrouping → Under way / Under way → Matching pace → Regrouping → Under way → Regrouping → Under way": 33,
+        "Under way → Waiting / Under way → Engine trouble → Regrouping → Under way / Under way → Matching pace → Regrouping": 25,
+        "Under way → Waiting → Under way → Waiting / Under way → Engine trouble → Regrouping → Under way / Under way → Matching pace → Regrouping → Under way → Regrouping": 28,
+        "Under way → Waiting → Under way / Under way → Engine trouble → Regrouping → Under way / Under way → Matching pace → Regrouping → Under way → Regrouping → Under way": 4
+      },
+      "closestToPassageEdgeMetres": 7816,
+      "runsEnteringEitherPassage": 0,
+      "changedEndTimes": 0
+    },
+    {
+      "variant": "short interruption",
+      "paths": {
+        "Under way / Under way → Engine trouble → Under way / Under way → Matching pace → Under way": 128
+      },
+      "closestToPassageEdgeMetres": 7498,
+      "runsEnteringEitherPassage": 0,
+      "changedEndTimes": 0
+    },
+    {
+      "variant": "uninterrupted",
+      "paths": {
+        "Under way / Under way / Under way": 128
+      },
+      "closestToPassageEdgeMetres": 7498,
+      "runsEnteringEitherPassage": 0,
+      "changedEndTimes": 0
+    }
+  ]
+}
