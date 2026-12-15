@@ -1,5 +1,7 @@
 # Open risks
 
+- [0.209](FORECAST209.md) Median calculation time improved but the slowest comparison took 301 ms before rendering. Chart text still repeats the selected exit.
+
 - [0.208](COMPARE208.md) The comparison uses more chart width. Long patrol projections add synchronous cost when opening Q. Player comprehension still needs testing.
 
 - [0.207](SHUTTLE207.md) One recurring service uses common timings across regions. General vessel separation remains unverified. The original approach can show At anchor before the boat stops.

@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.209 · [Forecast timing](FORECAST209.md)** · Long patrol comparisons skip distant civilian traffic samples and presentation history. Save versions are unchanged.
+
 **0.208 · [Compare exit waits](COMPARE208.md)** · The two regular and repair comparisons share one table. Booking terms precede the controls. Longer forecasts scroll above the actions.
 
 **0.207 · [Independent civilian service](SHUTTLE207.md)** · Puffin visits two berths, takes delayed cargo and publishes its revised departure. New long patrols use versions 101–104.

@@ -1,4 +1,4 @@
-import {newConvoy,crossingService} from './convoy.js'
+import {newConvoy,crossingService,transitBounds} from './convoy.js'
 import {recordStern} from './stern.js'
 import {moveTransit} from './traffic.js'
 
@@ -29,12 +29,26 @@ export function crossingTraffic(s){
 
 // Both the live convoy and the planner use the published transit timetable.
 // Only the live simulation has other traffic on the same lanes.
+const reserveAhead=120,reserveShift=55
 function reserveTransit(traffic,plan,time,heading){
-  for(let dt=5;dt<=120;dt+=5){
+  for(let dt=5;dt<=reserveAhead;dt+=5){
     const p={heading}
     moveTransit(p,plan,time+dt)
-    p.y-=55
+    p.y-=reserveShift
     traffic.push(p)
+  }
+}
+
+// Public transit moves east along a straight line. If the whole interval
+// misses every lane on both rows, none of its samples can cause a delay.
+export function forecastTraffic(plan,group){
+  const {min,max}=transitBounds(group,[plan.main.y,plan.main.y-reserveShift])
+  const first={heading:90},last={heading:90},empty=[]
+  return time=>{
+    moveTransit(first,plan,time)
+    moveTransit(last,plan,time+reserveAhead)
+    if(last.x<min||first.x>max)return empty
+    return scheduledTraffic(plan,time)
   }
 }
 

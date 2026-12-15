@@ -6,6 +6,11 @@ import {recordStern} from './stern.js'
 // Civilian traffic on a curved northbound route. Each member has a lane.
 // Only public surface positions and the group's own schedule affect its pace.
 const rad=Math.PI/180
+const laneClearance=240,northBerth=4670
+export function transitBounds(group,rows){
+  const centers=rows.flatMap(y=>offsets.map((_,i)=>lane(group,i,y)))
+  return {min:Math.min(...centers)-laneClearance,max:Math.max(...centers)+laneClearance}
+}
 const offsets=[0,-550,600]
 const astern=[0,900,1250]
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n))
@@ -87,6 +92,8 @@ export function moveConvoy(group,time,traffic=[]){
     }
   }
   group.members.forEach((v,i)=>{
+    // Only the tug needs to turn in place for another departure.
+    if(group.outlook&&i<2&&v.job==='At anchor'&&v.speed===0&&stations[i]>=northBerth)return
     const shuttle=i===2&&order
     const destination=shuttle==='hold'?group.shuttle.destination:shuttle
     const direction=destination==='south'?-1:1
@@ -125,7 +132,7 @@ export function moveConvoy(group,time,traffic=[]){
     let clearance=Infinity
     for(const p of traffic){
       const gap=(p.y-v.y)*direction
-      if(gap>0&&gap<420&&Math.abs(p.x-lane(group,i,p.y))<240)
+      if(gap>0&&gap<420&&Math.abs(p.x-lane(group,i,p.y))<laneClearance)
         clearance=Math.min(clearance,gap)
     }
     if(i===1&&held){
@@ -138,7 +145,7 @@ export function moveConvoy(group,time,traffic=[]){
     }
     // Reverse along the tug's own lane. At either end, brake through
     // the boundary and then turn in place during the scheduled layover.
-    const reached=direction>0?stations[i]>=4670:v.y<=group.north-1750
+    const reached=direction>0?stations[i]>=northBerth:v.y<=group.north-1750
     if(shuttle==='hold'||reached){
       v.job='At anchor'
       speed=0
@@ -150,8 +157,8 @@ export function moveConvoy(group,time,traffic=[]){
     v.speed=Math.min(v.speed+clamp(speed-v.speed,-.18,.09),Math.max(0,clearance-165)/.514444)
     if(shuttle&&reached&&v.speed>0)v.job='Braking'
     // Record only the final public job after all overrides for this tick.
-    const history=group.history[v.id]
-    if(history.at(-1).job!==v.job){
+    const history=group.history?.[v.id]
+    if(history&&history.at(-1).job!==v.job){
       // A retained presentation frame must not acquire later activity.
       group.history={...group.history,[v.id]:[...history.slice(-7),{time,job:v.job}]}
     }
@@ -165,7 +172,7 @@ export function moveConvoy(group,time,traffic=[]){
       v.y+=Math.cos(v.heading*rad)*v.speed*.514444
     }
     if(i===0&&group.pilotAt&&!group.arrivedAt&&v.y>=group.north+1950)group.arrivedAt=time
-    recordStern(v)
+    if(!group.outlook)recordStern(v)
   })
   return group
 }
