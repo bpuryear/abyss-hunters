@@ -1,6 +1,6 @@
 # Project Abyss · What should change the captain’s mind?
 
-**Desktop roadmap · 0.156** · [Cold Waters study](cold-waters.md) · [Sea Power study](sea-power.md) · [Performance results](load154.md)
+**Desktop roadmap · 0.157** · [Cold Waters study](cold-waters.md) · [Sea Power study](sea-power.md) · [Performance results](load154.md)
 
 **The return deadline now competes with mission credit.** On [64 unseen Outer departures](booking156.md), reserving a pilot at 03:59 brought 44 boats home and earned 19 credits. Waiting for the queue report at 05:59 brought 24 home and earned 24 credits. The difference was entirely timeouts. No boats sank. Kelda’s plans remain independent of the player’s commitment.
 
@@ -8,7 +8,7 @@
 
 | Priority | What we learned | Next experiment and decision |
 |---|---|---|
-| 1 · Find the booked passage again | [Booking](booking156.md) survives save restoration and a retry after acceptance. The reservation stays on its original passage if the player changes course. | Switch passages, inspect another vessel, interrupt at 4× and restore a save. Test whether players can name the booked passage and what would reset a hold. Count wrong orders separately from slow answers. |
+| 1 · Explain what unlocks both holds | [The latest chart](inspection157.md) distinguishes the selected passage from the pilot. A reader identified both locks but could not say why they were locked. | Compare the current hover hint against a visible condition in the objective line. Ask unfamiliar players to explain what would unlock both holds, then change course without losing track of the pilot. Count wrong orders separately from slow answers. |
 | 2 · Command during inspection | [Chart framing](views152.md) now survives switching views. A Sea Power screenshot shows simultaneous views. It cannot tell us whether players recover their prior intent. | Compare a persistent revision line with a short list of unresolved decisions. Change the passage hold at 4× during inspection, then deliver a routine ferry update. Randomize order across matched runs. Keep the simpler design only if players recover equally well. Track missed changes, wrong orders and recovery time separately. |
 | 3 · The cost of continuing | [Crew forecasts](crew148.md) and [queued responses](deck149.md) exist. The earlier apparent cost of active repairs included a [test error](return150.md). | Let the independent group change its plans in response to a visible port disruption. Compare accepting, continuing and leaving. Require distinct consequences for the boat and group before extending the campaign. |
 | Parallel · Readability in motion | [Sable’s finish](finish153.md) was compared against earlier Abyss builds. [Nine stable images](load154.md) check rendering regressions. | Compare motion at matched scale with and without labels. Test recognition of speed and separation. Keep the physical M2 performance test and blinded cross-game comparison open. |
@@ -98,6 +98,8 @@ Reference material includes [SUBSIM review notes](../COLD_REVIEW.md) for Neal St
 [Prior release decisions](through143.md) · [Historical roadmap](roadmap.md) · [Desktop interface](interface.md) · [World and scale](world.md) · [Performance protocol](../PERFORMANCE.md)
 
 ## Release evidence since the audit
+
+**0.157 · [Camera restoration and pilot labels](inspection157.md)**
 
 **0.156 · [A pilot or a later report](booking156.md)**
 

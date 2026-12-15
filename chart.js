@@ -587,11 +587,18 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     const outerClosure=!s.battle?.civilianCrossing?'':outerShip||escortAt(s,'alternate')?' · CLOSED':' · CLEAR NOW'
     // The watch strip already reports both passages. Prioritize their names
     // in the inset, retaining the warning only when a passage closes.
-    const closure=text=>savedChart&&text===' · CLEAR NOW'?'':text
+    // Keep the booking on the physical passage, even when comparing
+    // courses. Use the existing caption's priority and collision box.
+    function closure(outer){
+      const text=outer?outerClosure:northClosure
+      if(savedChart)return text===' · CLEAR NOW'?'':text
+      const lane=outer?'alternate':'main'
+      return s.battle?.cargo?.reservedLane===lane?' · PILOT'+text:text
+    }
     if(traffic){
       const alt=traffic.diverted?traffic.main:traffic.alternate
       const ax=X(alt.x),ay=Y(alt.y)
-      const altLabel=alt.name.toUpperCase()+(draft?.goal?' · CURRENT':'')+closure(traffic.diverted?northClosure:outerClosure)
+      const altLabel=alt.name.toUpperCase()+(draft?.goal?' · CURRENT':'')+closure(!traffic.diverted)
       c.setLineDash([4,4])
       circle(ax,ay,alt.radius*scale,mint,'#98f3bd0b')
       c.setLineDash([])
@@ -669,7 +676,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     const goalY=gy-radius<54?gy+radius+22:gy-radius-13
     if(layout){
       reserve(gx,gy,Math.min(62,radius)+4)
-      note(0,gx,gy,(later?'STEP 2 · ':'')+stationLabel(g)+(draft?.goal?' · PROPOSED':'')+closure(traffic?.diverted?outerClosure:northClosure),savedChart?small:sans,stationInk,{required:!!savedChart,vertical:goalY-gy-5,gap:radius+12,start:radius,side:gx<x?-1:1})
+      note(0,gx,gy,(later?'STEP 2 · ':'')+stationLabel(g)+(draft?.goal?' · PROPOSED':'')+closure(traffic?.diverted),savedChart?small:sans,stationInk,{required:!!savedChart,vertical:goalY-gy-5,gap:radius+12,start:radius,side:gx<x?-1:1})
     }else if(!mini&&traffic&&!s.battle.index){
       c.textAlign=traffic.diverted?'right':'left'
       label(stationLabel(g),gx,goalY+(goalY<gy?-19:0),gold,sans)

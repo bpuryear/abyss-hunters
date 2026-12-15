@@ -13,14 +13,18 @@ export function convoyImpact(s){
   if(!b?.civilianCrossing)return ''
   const g=b.convoy,t=b.traffic
   const occupant=convoyAtOuter(s)
-  if(occupant&&t.diverted)return occupant.name+' in Outer · Hold blocked.'
+  const blocked=occupant&&t.diverted?occupant.name+' in Outer · Hold blocked.':''
+  if(b.cargo?.reservedLane){
+    const terms=pilotReservation(b)+'.\n'+pilotTimes(t)
+    return blocked?blocked+'\n'+terms:terms
+  }
+  if(blocked)return blocked
   if(!b.ocean111||t.main.hold===t.alternate.hold){
     const pace=g.splitAt?'Bergen now sets the pace. ':''
     if(!t.diverted)return pace+'Alternate · '+(occupant?occupant.name+' in Outer.':'No convoy in Outer.')
     return pace+(b.plan.seconds?'Convoy entry resets your Outer hold.':'Outer selected · No convoy in circle.')
   }
   const times=pilotTimes(t)
-  if(b.cargo?.reservedLane)return pilotReservation(b)+'.\n'+times
   if(b.transfer)return 'Fjord arrived solo. Holds swapped.\n'+times
   if(b.missedPilot)return 'Fjord missed '+clock(g.pilotAt)+'. Holds unchanged.\n'+times
   if(g.arrivedAt)return 'Pilot stayed. Holds unchanged.\n'+times

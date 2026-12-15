@@ -1,0 +1,141 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "10ab455a251d7f759b8f6d5f34914ae6e90cd2bf8b025cfb9e44299a2d49ce63",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "booked",
+    {
+      "clock": "03:30 / 22:00",
+      "watch": "Watching SableView 274° WAll clear · Length 85 m",
+      "lanes": [
+        {
+          "name": "◆ NORTH · 12 S · 10:45",
+          "notice": "Clear · closes 13:36–15:22",
+          "height": 33,
+          "width": 325,
+          "overflow": 0
+        },
+        {
+          "name": "OUTER · 210 S",
+          "notice": "Circle clear now",
+          "height": 33,
+          "width": 325,
+          "overflow": 0
+        }
+      ]
+    },
+    "switched",
+    {
+      "clock": "03:30 / 22:00",
+      "watch": "Watching SableView 274° WAll clear · Length 85 m",
+      "lanes": [
+        {
+          "name": "NORTH · 12 S",
+          "notice": "Clear · closes 13:36–15:22",
+          "height": 33,
+          "width": 325,
+          "overflow": 0
+        },
+        {
+          "name": "◆ OUTER · 210 S · 16:52",
+          "notice": "Circle clear · Hold locked",
+          "height": 33,
+          "width": 325,
+          "overflow": 0
+        }
+      ]
+    },
+    "inspection",
+    {
+      "clock": "03:46 / 22:00",
+      "watch": "WATCHING BERGEN · 5.80 KM FROM SABLEVIEW 270° W\nUnder way · Cargo liner",
+      "lanes": [
+        {
+          "name": "NORTH · 12 S",
+          "notice": "Clear · closes 13:36–15:22",
+          "height": 33,
+          "width": 325,
+          "overflow": 0
+        },
+        {
+          "name": "◆ OUTER · 210 S · 16:52",
+          "notice": "Circle clear · Hold locked",
+          "height": 33,
+          "width": 325,
+          "overflow": 0
+        }
+      ]
+    },
+    "restored",
+    {
+      "clock": "03:46 / 22:00",
+      "watch": "",
+      "lanes": [
+        {
+          "name": "NORTH · 12 S",
+          "notice": "Clear · closes 13:36–15:22",
+          "height": 33,
+          "width": 325,
+          "overflow": 0
+        },
+        {
+          "name": "◆ OUTER · 210 S · 16:52",
+          "notice": "Circle clear · Hold locked",
+          "height": 33,
+          "width": 325,
+          "overflow": 0
+        }
+      ]
+    },
+    "camera",
+    {
+      "clock": "03:46 / 22:00",
+      "watch": "WATCHING SABLEVIEW 231° SW\nAll clear · Length 85 m",
+      "lanes": [
+        {
+          "name": "NORTH · 12 S",
+          "notice": "Clear · closes 13:36–15:22",
+          "height": 33,
+          "width": 325,
+          "overflow": 0
+        },
+        {
+          "name": "◆ OUTER · 210 S · 16:52",
+          "notice": "Circle clear · Hold locked",
+          "height": 33,
+          "width": 325,
+          "overflow": 0
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "packet": [
+    19,
+    8,
+    226,
+    [
+      [
+        0,
+        "kelda155",
+        4,
+        "auto"
+      ],
+      [
+        210,
+        "bookWatch",
+        null
+      ],
+      [
+        210,
+        "divert",
+        null
+      ]
+    ],
+    277127478
+  ],
+  "passed": true
+}

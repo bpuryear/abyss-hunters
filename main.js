@@ -1,3 +1,4 @@
+import {rememberInspection,restoredInspection} from './inspection-save.js'
 import {showAngle} from './view-angle.js'
 import {ferryReport} from './ferry.js'
 import {returnCheck} from './return-check.js'
@@ -989,6 +990,9 @@ function refresh(){
     $('hintText').textContent=stopReason==='Drive heat'
       ?'AUTO-PAUSED · '+rate+'× · '+heatMessage(s,projection.trip)
       :'PAUSED · '+incidentText(stopReason)
+    if(stopReason==='Battle restored'&&s.single&&s.battle.convoy?.members.some(v=>v.id===focusId)){
+      $('hintText').textContent+=external?' · Orders to Sable':' · V to watch '+subjectName(s,focusId)
+    }
   }
   $('report').hidden=!!(s.single&&!external&&paused&&stopReason&&!plotting&&
     $('report').textContent===incidentText(stopReason))
@@ -1549,7 +1553,12 @@ async function finishBattleSave(leave,expected){
   if(!s?.single||s.result||saving)return
   saving=true
   show('Saving battle','<p role="status">Checking the checkpoint…</p>','')
-  const ok=await guardedSave(()=>saveBattle(s,inputs,expected))
+  const inspected=canFixShip()?focusId:!external?chartSubject():null
+  const ok=await guardedSave(()=>{
+    if(!saveBattle(s,inputs,expected))return false
+    rememberInspection(s,inspected)
+    return true
+  })
   saving=false
   if(!ok)return show('Battle not saved','<p>Keep this tab open. Another tab may be saving, the checkpoint may have changed, or storage could not be verified. Check the existing save before trying again.</p>','Resume')
   sound.cue('save')
@@ -1643,7 +1652,13 @@ const actions={
     const slot=loadBattle()
     if(!slot.state)return show('Battle save unavailable','<p>No readable battle checkpoint found in this browser.</p>')
     inset=true
+    const member=restoredInspection(slot)
     start(slot.state,slot)
+    if(member){
+      manualCamera()
+      focusId=member
+      refresh()
+    }
   },
   saveBattle:()=>requestBattleSave(false),
   leaveBattle:()=>requestBattleSave(true),

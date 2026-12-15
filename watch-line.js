@@ -120,6 +120,8 @@ export function updateWatchLine(s,$,act,follow,projection,commandLine,reset){
     const crossing=chosen&&s.battle.civilianCrossing
     const holding=chosen&&s.battle.plan.seconds>0
     const timing=holding?' · '+holdStatus(s,info):arrived?(crossing?' · Inside · '+holdStatus(s,info):' · On station'):projected?(eta?' · ETA '+clock(s.time+eta):' · '+entryText(s,projection)):''
+    const booked=s.battle.cargo?.reservedLane===lane
+    const bothLocked=s.battle.cargo?.revisions&&!unlocked(s.battle)
     const locked=chosen&&!unlocked(s.battle)&&!timing&&!via
     el.firstElementChild.textContent=(via?'W1 → ':chosen?'◆ ':'')+(via&&!eta?info.title.split(' ')[0]:info.title)+(locked?' · Hold locked':timing)
     if(s.battle.duty?.handedAt||s.battle.traffic.main.hold!==s.battle.traffic.alternate.hold){
@@ -134,10 +136,10 @@ export function updateWatchLine(s,$,act,follow,projection,commandLine,reset){
       el.firstElementChild.textContent='◆ '+budget.lane+' · '+budget.needed+'s hold · '+(-budget.margin)+'s short'
     }
     el.firstElementChild.title=short?budget.left+'s left under current terms. Hold '+budget.status+'. Excludes travel and closures.':projected?'Projected entry on the battle clock, excluding future incidents and closures':''
-    const open=chosen&&!unlocked(s.battle)&&!locked?'Route open · Hold locked':info.title+' open'
+    const open=!bothLocked&&chosen&&!unlocked(s.battle)&&!locked?'Route open · Hold locked':info.title+' open'
     let status=info.text
     if(conflict&&!info.closed&&!info.inbound)status='Clear · '+conflict.toLowerCase()
-    else if(crossing&&!arrived&&info.clear)status='Circle clear · '+holdStatus(s,info)
+    else if(!bothLocked&&crossing&&!arrived&&info.clear)status='Circle clear · '+holdStatus(s,info)
     else if(status==='Open')status=open
     el.lastElementChild.textContent=status
     el.lastElementChild.title=conflict&&!info.closed?
@@ -153,6 +155,20 @@ export function updateWatchLine(s,$,act,follow,projection,commandLine,reset){
       }
       el.firstElementChild.title=clock(reset.time)+' · '+reset.detail+'. Hold '+name+' for '+need+' uninterrupted seconds.'
     }
+    // A booking belongs to a passage, even if Sable changes course.
+    // Keep the route diamond, warnings and traffic line independent.
+    el.classList.toggle('booked',booked)
+    const heading=el.firstElementChild
+    const name=info.title.split(' ')[0]
+    if(bothLocked&&!short&&!lost){
+      const route=(chosen?'◆ ':'')+(via?'W1 → ':'')+name+(booked?' · Pilot':'')
+      const when=projected&&eta?' · '+clock(s.time+eta):''
+      heading.textContent=route+' · '+s.battle.traffic[lane].hold+' s'+when+' · Hold locked'
+      heading.title='Both holds unlock on mission completion or withdrawal. '+heading.title
+    }else if(booked){
+      heading.textContent=heading.textContent.replace(name,name+' · Pilot')
+    }
+    if(booked)heading.title=('Pilot reserved at '+info.title+'. '+heading.title).trim()
     el.classList.toggle('via',!!via)
     el.classList.toggle('closed',!!info.closed)
     el.classList.toggle('inbound',!info.closed&&(!!info.inbound||!!conflict))

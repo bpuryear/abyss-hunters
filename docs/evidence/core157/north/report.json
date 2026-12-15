@@ -1,0 +1,146 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "98e71e22b5af4b34e47f8a0ec7350b96f6f93a37677557f78063f694b0db9df3",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "booked",
+    {
+      "clock": "03:30 / 22:00",
+      "watch": "Watching SableView 274° WAll clear · Length 85 m",
+      "hint": "PAUSED · Arrival watch accepted. Pilot reserved at North passage · 12 s hold. Only delivery earns credit.",
+      "lanes": [
+        {
+          "name": "◆ NORTH · PILOT · 12 S · 10:45 · HOLD LOCKED",
+          "notice": "Clear · closes 13:36–15:22",
+          "height": 33,
+          "width": 324,
+          "overflow": 0
+        },
+        {
+          "name": "OUTER · 210 S · HOLD LOCKED",
+          "notice": "Circle clear now",
+          "height": 33,
+          "width": 325,
+          "overflow": 0
+        }
+      ]
+    },
+    "switched",
+    {
+      "clock": "03:30 / 22:00",
+      "watch": "Watching SableView 274° WAll clear · Length 85 m",
+      "hint": "PAUSED · Click open water to preview heading · Space resumes",
+      "lanes": [
+        {
+          "name": "NORTH · PILOT · 12 S · HOLD LOCKED",
+          "notice": "Clear · closes 13:36–15:22",
+          "height": 33,
+          "width": 324,
+          "overflow": 0
+        },
+        {
+          "name": "◆ OUTER · 210 S · 16:52 · HOLD LOCKED",
+          "notice": "Circle clear now",
+          "height": 33,
+          "width": 325,
+          "overflow": 0
+        }
+      ]
+    },
+    "inspection",
+    {
+      "clock": "03:46 / 22:00",
+      "watch": "WATCHING BERGEN · 5.80 KM FROM SABLEVIEW 270° W\nUnder way · Cargo liner",
+      "hint": "PAUSED · Space to resume",
+      "lanes": [
+        {
+          "name": "NORTH · PILOT · 12 S · HOLD LOCKED",
+          "notice": "Clear · closes 13:36–15:22",
+          "height": 33,
+          "width": 324,
+          "overflow": 0
+        },
+        {
+          "name": "◆ OUTER · 210 S · 16:52 · HOLD LOCKED",
+          "notice": "Circle clear now",
+          "height": 33,
+          "width": 325,
+          "overflow": 0
+        }
+      ]
+    },
+    "restored",
+    {
+      "clock": "03:46 / 22:00",
+      "watch": "",
+      "hint": "PAUSED · Battle restored · V to watch Bergen",
+      "lanes": [
+        {
+          "name": "NORTH · PILOT · 12 S · HOLD LOCKED",
+          "notice": "Clear · closes 13:36–15:22",
+          "height": 33,
+          "width": 324,
+          "overflow": 0
+        },
+        {
+          "name": "◆ OUTER · 210 S · 16:52 · HOLD LOCKED",
+          "notice": "Circle clear now",
+          "height": 33,
+          "width": 325,
+          "overflow": 0
+        }
+      ]
+    },
+    "camera",
+    {
+      "clock": "03:46 / 22:00",
+      "watch": "WATCHING BERGEN · 5.80 KM FROM SABLEVIEW 270° W\nUnder way · Cargo liner",
+      "hint": "PAUSED · Battle restored · Orders to Sable",
+      "lanes": [
+        {
+          "name": "NORTH · PILOT · 12 S · HOLD LOCKED",
+          "notice": "Clear · closes 13:36–15:22",
+          "height": 33,
+          "width": 324,
+          "overflow": 0
+        },
+        {
+          "name": "◆ OUTER · 210 S · 16:52 · HOLD LOCKED",
+          "notice": "Circle clear now",
+          "height": 33,
+          "width": 325,
+          "overflow": 0
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "packet": [
+    19,
+    8,
+    226,
+    [
+      [
+        0,
+        "kelda155",
+        4,
+        "auto"
+      ],
+      [
+        210,
+        "bookWatch",
+        null
+      ],
+      [
+        210,
+        "divert",
+        null
+      ]
+    ],
+    277127478
+  ],
+  "passed": true
+}

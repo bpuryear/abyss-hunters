@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.157 · [Keeping a pilot in sight](gap51/inspection157.md)** · The route diamond follows Sable’s orders. The pilot stays at the booked passage. Press V after Continue to return to the convoy ship you were watching.
+
 **0.156 · [Book a return pilot](gap51/booking156.md)** · Broken convoy → Auto → Extra stores. Open Brief at 03:30 or wait for the cargo report. [Competitive roadmap](gap51/brief.md)
 
 **0.155 · [Arrival watch](gap51/watch155.md)** · Broken convoy → 8 → Auto → Extra stores. Open Brief at 05:30 to compare assignments. [Competitive roadmap](gap51/brief.md)

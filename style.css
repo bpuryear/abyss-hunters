@@ -1427,3 +1427,5 @@ dialog:has(.returnCheck) [data-act=close]:focus{outline:2px solid #a8d5bf;outlin
 #lookDirection:not(:empty){display:inline-flex;align-items:center;gap:.42rem;margin-left:.85rem;padding-left:.78rem;border-left:1px solid #d1e5de65;font:500 .78rem var(--mono);letter-spacing:.03em;text-transform:uppercase;color:#a9e5df}
 #lookDirection:not(:empty)::before{content:"";width:12px;height:14px;background:currentColor;clip-path:polygon(50% 0,100% 95%,50% 72%,0 95%);transform:rotate(var(--direction))}
 #panel .diversion .crewLine+h3{margin:10px 0 0}
+#watchLine>div.booked{border-left:2px solid #86cdb9;background:linear-gradient(90deg,#31534977,transparent)}
+#watchLine .booked:not(.holdReset,.via) small:not(#holdClock){color:#b6eddb}

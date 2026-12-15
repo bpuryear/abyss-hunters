@@ -2014,3 +2014,7 @@ A second simulation probe used 128 new Sealed starts. Among 62 eligible, the var
 ## 0.156 · A pilot or a later report
 
 [Booking study](gap51/booking156.md). On unseen Outer departures the pilot saved 20 deadlines in 64 comparisons. The late queue rule earned five more credits. At the two assisted pauses the credit difference shrank to one. Both desktop branches passed save, restore, completion and retry checks. All 716 tests passed. Standalone used no external requests and raised no script errors.
+
+## 0.157 · Which passage has the pilot?
+
+[Inspection and recovery](gap51/inspection157.md). The old build restored Sable while inspecting Bergen. The revision restores the convoy subject with a matching primary journal. Independent readers mistook a clear passage for an available hold on the original and the first pass. The revised helm labels both locks. Full suite 728 passed. Chromium standalone ran without external requests or page errors. Human comprehension remains untested.
