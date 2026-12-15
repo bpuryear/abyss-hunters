@@ -1794,3 +1794,7 @@ The [matched runs](gap51/return.md) record the civilian forecast, unattended los
 ## 0.114 · Live convoy report
 
 The earlier report held the scene. A report inside the roster leaves the clock available and keeps the camera subject independent. In [both browser runs](gap51/inspection.md), the report updated during 4× play and paused changes left all ship label positions unchanged. Keyboard typeahead selected Bergen, switching event cuts kept the frame fixed in this test, and Off hid the panel. An independent reader identified the report subject but missed the convoy's relevance. Test a delay and the connection to the mission next. All 585 Node tests, production build, offline package and standalone Chromium passed. No new human or target hardware evidence.
+
+## 0.115 · Delay and pilot decision
+
+[Matched saved excerpts](gap51/consequence.md) compare the 0.114 live report with conditional and final hold times. The alternative of simply showing a delay timer left an independent reader unable to connect Fjord to North. The first revision lacked a named destination and late outcome. Adding those lines initially pushed the event text below the visible area. Tightened short desktop spacing and added a panel scroll assertion. Five new regression tests cover conditional and final reports, save replay, protected holds and actual occupancy. 590 Node tests passed, as did production, offline and standalone checks. The 96 unattended starts describe observed world events only.

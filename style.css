@@ -1259,3 +1259,15 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 #shipReading{padding:7px 4px;border-bottom:1px solid #486367;font:13px/1.4 var(--display);color:#d4e2e0}
 #shipReading strong{font:600 12px var(--mono);color:#96ded9}
 #shipReading p{margin:1px 0}
+#shipReading .impact{white-space:pre-line;color:#f2d09e;margin-top:4px;font-variant-numeric:tabular-nums}
+
+/* Retain the event line below a pinned report on short desktop displays. */
+@media (max-height:800px){
+  #game.single.exterior #stage #battle:has(#shipReading:not([hidden])) #groupWatch{
+    margin-top:2px;
+    &>div{padding-block:2px}
+    & button[data-member]{padding-block:3px}
+    & [data-act=formation]{padding-block:4px;margin-top:2px}
+    & #shipReading{padding-block:4px;line-height:1.26}
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "48bcdc6de139d853c5eeacfbb2dc9093bcc30d118a2b72b9c434a96422d5378e",
+  "steps": [
+    {
+      "name": "delay",
+      "orders": {
+        "time": "05:32 / 22:00",
+        "rate": "4",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "guide": "Run to North passage · 16 kn"
+      },
+      "scroll": 0,
+      "bottom": 412.125,
+      "reportOverflow": 0,
+      "notice": "Fjord · Yielding for 01:31 ›",
+      "report": "Fjord · 05:32 · Paused\n\nCargo liner · 6.30 km from Sable\n\nYielding to traffic since 04:01\n\nFjord solo at pilot by 11:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged.",
+      "cuts": "Event cuts · On",
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.61 KM\nNorth → · Sable left · Camera fixed",
+      "tags": [
+        {
+          "ship": "G1",
+          "x": 1288,
+          "y": 717,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G2",
+          "x": 891,
+          "y": 388,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G3",
+          "x": 727,
+          "y": 615,
+          "leader": 0,
+          "clear": true
+        }
+      ],
+      "inset": 350,
+      "button": "Return to Fjord",
+      "overflow": 0,
+      "formation": true,
+      "locked": true
+    },
+    {
+      "name": "resumed",
+      "orders": {
+        "time": "05:34 / 22:00",
+        "rate": "4",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "guide": "Run to North passage · 16 kn"
+      },
+      "scroll": 0,
+      "bottom": 412.125,
+      "reportOverflow": 0,
+      "notice": "Fjord · Delay ended at 05:33 ›",
+      "report": "Fjord · 05:34 · Paused\n\nCargo liner · 6.30 km from Sable\n\nSailing independently since 05:33\n\nFjord solo at pilot by 11:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged.",
+      "cuts": "Event cuts · On",
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.61 KM\nNorth → · Sable left · Camera fixed",
+      "tags": [
+        {
+          "ship": "G1",
+          "x": 1288,
+          "y": 717,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G2",
+          "x": 891,
+          "y": 388,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G3",
+          "x": 727,
+          "y": 615,
+          "leader": 0,
+          "clear": true
+        }
+      ],
+      "inset": 350,
+      "button": "Return to Fjord",
+      "overflow": 0,
+      "formation": true,
+      "locked": true
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  }
+}

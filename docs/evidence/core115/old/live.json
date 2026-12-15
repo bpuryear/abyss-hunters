@@ -1,0 +1,101 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "218f072ac9d3fb03d61b37fdd99a5438a53cca9ca1bcca4156120af08c30b789",
+  "steps": [
+    {
+      "name": "delay",
+      "orders": {
+        "time": "05:32 / 22:00",
+        "rate": "4",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "guide": "Run to North passage · 16 kn"
+      },
+      "notice": "Fjord · Yielding for 01:31 ›",
+      "report": "Fjord · 05:32 · Paused\n\nCargo liner · 6.30 km from Sable\n\nYielding to traffic since 04:01",
+      "cuts": "Event cuts · On",
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.61 KM\nNorth → · Sable left · Camera fixed",
+      "tags": [
+        {
+          "ship": "G1",
+          "x": 838,
+          "y": 459,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G2",
+          "x": 605,
+          "y": 266,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G3",
+          "x": 509,
+          "y": 399,
+          "leader": 0,
+          "clear": true
+        }
+      ],
+      "inset": 332.796875,
+      "button": "Return to Fjord",
+      "overflow": 0,
+      "formation": true,
+      "locked": true
+    },
+    {
+      "name": "resumed",
+      "orders": {
+        "time": "05:34 / 22:00",
+        "rate": "4",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "guide": "Run to North passage · 16 kn"
+      },
+      "notice": "Fjord · Delay ended at 05:33 ›",
+      "report": "Fjord · 05:34 · Paused\n\nCargo liner · 6.30 km from Sable\n\nSailing independently since 05:33",
+      "cuts": "Event cuts · On",
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.61 KM\nNorth → · Sable left · Camera fixed",
+      "tags": [
+        {
+          "ship": "G1",
+          "x": 838,
+          "y": 459,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G2",
+          "x": 605,
+          "y": 266,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G3",
+          "x": 509,
+          "y": 399,
+          "leader": 0,
+          "clear": true
+        }
+      ],
+      "inset": 332.796875,
+      "button": "Return to Fjord",
+      "overflow": 0,
+      "formation": true,
+      "locked": true
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}

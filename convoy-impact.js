@@ -1,0 +1,22 @@
+import {convoyAtOuter} from './traffic.js'
+import {pilotTimes} from './return-pilot.js'
+import {clock} from './operations.js'
+
+// Describe posted terms. A delay is neither a closure nor a predicted arrival.
+export function convoyImpact(s){
+  const b=s.battle
+  if(!b?.civilianCrossing)return ''
+  const g=b.convoy,t=b.traffic
+  const occupant=convoyAtOuter(s)
+  if(occupant)return occupant.name+' in Outer · Outer hold resets.'
+  if(!b.ocean111||t.main.hold===t.alternate.hold){
+    return (g.splitAt?'Bergen now sets the pace. ':'')+'A ship entering Outer resets your Outer hold.'
+  }
+  const times=pilotTimes(t)
+  if(b.transfer)return 'Fjord arrived solo. Holds swapped.\n'+times
+  if(b.missedPilot)return 'Fjord missed '+clock(g.pilotAt)+'. Holds unchanged.\n'+times
+  if(g.arrivedAt)return 'Pilot stayed. Holds unchanged.\n'+times
+  if(b.plan.seconds)return 'Active hold protected from pilot swaps.\n'+times
+  const due=b.ocean112&&b.duty?' by '+clock(g.pilotAt):''
+  return 'Fjord solo at pilot'+due+' swaps holds.\nNorth '+t.main.hold+' → '+t.alternate.hold+' s · Outer '+t.alternate.hold+' → '+t.main.hold+' s'+(due?'\nLate or together · holds unchanged.':'')
+}

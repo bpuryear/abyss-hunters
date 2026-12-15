@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.115 · Passage changes** · In Open ocean, choose Convoy → Report → Fjord. The panel explains when an independent arrival changes your return holds. [Delay and deadline](docs/gap51/consequence.md) · [Roadmap](docs/gap51/brief.md).
+
 **0.114 · Live reports** · Open ocean → Convoy → Report → Bergen. Choose Off to hide it. Tab out of the selector for game shortcuts. [Comparison](docs/gap51/inspection.md) · [Roadmap](docs/gap51/brief.md).
 
 **0.113 · Inspect and return** · After framing a civilian on Chart or inspecting a ship from a fixed formation, press R to restore the previous view. [Desktop comparison](docs/gap51/inspection.md) · [Roadmap](docs/gap51/brief.md).

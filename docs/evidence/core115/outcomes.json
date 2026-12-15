@@ -1,0 +1,900 @@
+{
+  "method": "Open ocean 1–96, initial North, no input. Stop at pilot decision, Fjord arrival, game end or 20 minutes. Unresolved means no observed decision by stop.",
+  "totals": {
+    "standard": {
+      "moved": 11,
+      "missed": 0,
+      "stayed": 51,
+      "unresolved": 2
+    },
+    "watch": {
+      "moved": 2,
+      "missed": 3,
+      "stayed": 14,
+      "unresolved": 13
+    }
+  },
+  "rows": [
+    {
+      "seed": 1,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s",
+      "due": 660,
+      "at": 611,
+      "decision": "moved",
+      "report": "Fjord arrived solo. Holds swapped.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 2,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 1020,
+      "at": 779,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 3,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 11:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged.",
+      "due": 660,
+      "at": 180,
+      "decision": "unresolved",
+      "report": "Fjord solo at pilot by 11:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged."
+    },
+    {
+      "seed": 4,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 1020,
+      "at": 739,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 5,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 660,
+      "at": 611,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 6,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 17:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged.",
+      "due": 1020,
+      "at": 774,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 7,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 660,
+      "at": 611,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 8,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s",
+      "due": 1020,
+      "firstYield": 319,
+      "at": 721,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 9,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 11:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged.",
+      "due": 660,
+      "at": 180,
+      "decision": "unresolved",
+      "report": "Fjord solo at pilot by 11:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged."
+    },
+    {
+      "seed": 10,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 1020,
+      "at": 611,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 11,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s",
+      "due": 660,
+      "at": 611,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 12,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 17:00 swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s\nLate or together · holds unchanged.",
+      "due": 1020,
+      "at": 794,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 13,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 660,
+      "firstYield": 237,
+      "at": 655,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 14,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s",
+      "due": 1020,
+      "at": 611,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 15,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 11:00 swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s\nLate or together · holds unchanged.",
+      "due": 660,
+      "at": 180,
+      "decision": "unresolved",
+      "report": "Fjord solo at pilot by 11:00 swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s\nLate or together · holds unchanged."
+    },
+    {
+      "seed": 16,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s",
+      "due": 1020,
+      "at": 770,
+      "decision": "unresolved",
+      "report": "Fjord solo at pilot swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s"
+    },
+    {
+      "seed": 17,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s",
+      "due": 660,
+      "at": 611,
+      "decision": "moved",
+      "report": "Fjord arrived solo. Holds swapped.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 18,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 17:00 swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s\nLate or together · holds unchanged.",
+      "due": 1020,
+      "firstYield": 284,
+      "at": 806,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 19,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s",
+      "due": 660,
+      "at": 643,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 20,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 1020,
+      "at": 742,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 21,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 11:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged.",
+      "due": 660,
+      "firstYield": 202,
+      "at": 661,
+      "decision": "missed",
+      "report": "Fjord missed 11:00. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 22,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s",
+      "due": 1020,
+      "at": 727,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 23,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 660,
+      "firstYield": 311,
+      "at": 724,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 24,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 17:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged.",
+      "due": 1020,
+      "at": 180,
+      "decision": "unresolved",
+      "report": "Fjord solo at pilot by 17:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged."
+    },
+    {
+      "seed": 25,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 660,
+      "at": 611,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 26,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 1020,
+      "at": 611,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 27,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 11:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged.",
+      "due": 660,
+      "at": 611,
+      "decision": "moved",
+      "report": "Fjord arrived solo. Holds swapped.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 28,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 1020,
+      "firstYield": 222,
+      "at": 727,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 29,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s",
+      "due": 660,
+      "at": 643,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 30,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 17:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged.",
+      "due": 1020,
+      "at": 611,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 31,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 660,
+      "at": 643,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 32,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s",
+      "due": 1020,
+      "at": 643,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 33,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 11:00 swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s\nLate or together · holds unchanged.",
+      "due": 660,
+      "firstYield": 252,
+      "at": 661,
+      "decision": "missed",
+      "report": "Fjord missed 11:00. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 34,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 1020,
+      "at": 643,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 35,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s",
+      "due": 660,
+      "at": 643,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 36,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 17:00 swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s\nLate or together · holds unchanged.",
+      "due": 1020,
+      "at": 763,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 37,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s",
+      "due": 660,
+      "at": 611,
+      "decision": "moved",
+      "report": "Fjord arrived solo. Holds swapped.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 38,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 1020,
+      "firstYield": 298,
+      "at": 717,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 39,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 11:00 swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s\nLate or together · holds unchanged.",
+      "due": 660,
+      "at": 611,
+      "decision": "moved",
+      "report": "Fjord arrived solo. Holds swapped.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 40,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s",
+      "due": 1020,
+      "at": 611,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 41,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 660,
+      "at": 611,
+      "decision": "moved",
+      "report": "Fjord arrived solo. Holds swapped.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 42,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 17:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged.",
+      "due": 1020,
+      "at": 748,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 43,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s",
+      "due": 660,
+      "at": 611,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 44,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 1020,
+      "at": 643,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 45,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 11:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged.",
+      "due": 660,
+      "at": 643,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 46,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 1020,
+      "at": 611,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 47,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 660,
+      "at": 643,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 48,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 17:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged.",
+      "due": 1020,
+      "firstYield": 256,
+      "at": 720,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 49,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 660,
+      "firstYield": 217,
+      "at": 612,
+      "decision": "moved",
+      "report": "Fjord arrived solo. Holds swapped.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 50,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s",
+      "due": 1020,
+      "at": 643,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 51,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 11:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged.",
+      "due": 660,
+      "at": 180,
+      "decision": "unresolved",
+      "report": "Fjord solo at pilot by 11:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged."
+    },
+    {
+      "seed": 52,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 1020,
+      "at": 764,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 53,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s",
+      "due": 660,
+      "firstYield": 284,
+      "at": 711,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 54,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 17:00 swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s\nLate or together · holds unchanged.",
+      "due": 1020,
+      "at": 180,
+      "decision": "unresolved",
+      "report": "Fjord solo at pilot by 17:00 swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s\nLate or together · holds unchanged."
+    },
+    {
+      "seed": 55,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s",
+      "due": 660,
+      "at": 611,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 56,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s",
+      "due": 1020,
+      "at": 611,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 57,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 11:00 swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s\nLate or together · holds unchanged.",
+      "due": 660,
+      "at": 611,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 58,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s",
+      "due": 1020,
+      "at": 611,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 59,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 660,
+      "at": 611,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 60,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 17:00 swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s\nLate or together · holds unchanged.",
+      "due": 1020,
+      "at": 180,
+      "decision": "unresolved",
+      "report": "Fjord solo at pilot by 17:00 swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s\nLate or together · holds unchanged."
+    },
+    {
+      "seed": 61,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s",
+      "due": 660,
+      "at": 643,
+      "decision": "moved",
+      "report": "Fjord arrived solo. Holds swapped.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 62,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 1020,
+      "firstYield": 242,
+      "at": 728,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 63,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 11:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged.",
+      "due": 660,
+      "firstYield": 241,
+      "at": 661,
+      "decision": "missed",
+      "report": "Fjord missed 11:00. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 64,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s",
+      "due": 1020,
+      "at": 643,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 65,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 660,
+      "at": 611,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 66,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 17:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged.",
+      "due": 1020,
+      "at": 779,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 67,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 660,
+      "at": 643,
+      "decision": "moved",
+      "report": "Fjord arrived solo. Holds swapped.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 68,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 1020,
+      "firstYield": 270,
+      "at": 740,
+      "decision": "unresolved",
+      "report": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s"
+    },
+    {
+      "seed": 69,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 11:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged.",
+      "due": 660,
+      "at": 180,
+      "decision": "unresolved",
+      "report": "Fjord solo at pilot by 11:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged."
+    },
+    {
+      "seed": 70,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 1020,
+      "at": 753,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 71,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s",
+      "due": 660,
+      "at": 611,
+      "decision": "moved",
+      "report": "Fjord arrived solo. Holds swapped.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 72,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 17:00 swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s\nLate or together · holds unchanged.",
+      "due": 1020,
+      "at": 180,
+      "decision": "unresolved",
+      "report": "Fjord solo at pilot by 17:00 swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s\nLate or together · holds unchanged."
+    },
+    {
+      "seed": 73,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 660,
+      "firstYield": 310,
+      "at": 724,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 74,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s",
+      "due": 1020,
+      "at": 611,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 75,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 11:00 swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s\nLate or together · holds unchanged.",
+      "due": 660,
+      "at": 180,
+      "decision": "unresolved",
+      "report": "Fjord solo at pilot by 11:00 swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s\nLate or together · holds unchanged."
+    },
+    {
+      "seed": 76,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s",
+      "due": 1020,
+      "at": 643,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 77,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s",
+      "due": 660,
+      "at": 643,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 78,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 17:00 swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s\nLate or together · holds unchanged.",
+      "due": 1020,
+      "at": 611,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 79,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s",
+      "due": 660,
+      "at": 611,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 80,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 1020,
+      "at": 643,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 81,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 11:00 swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s\nLate or together · holds unchanged.",
+      "due": 660,
+      "at": 611,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 82,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s",
+      "due": 1020,
+      "at": 643,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 83,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 660,
+      "firstYield": 275,
+      "at": 768,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 84,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 17:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged.",
+      "due": 1020,
+      "at": 737,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 85,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s",
+      "due": 660,
+      "at": 611,
+      "decision": "moved",
+      "report": "Fjord arrived solo. Holds swapped.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 86,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 1020,
+      "at": 775,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 87,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 11:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged.",
+      "due": 660,
+      "at": 611,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 88,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 1020,
+      "firstYield": 296,
+      "at": 769,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 89,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 660,
+      "at": 611,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 90,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 17:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged.",
+      "due": 1020,
+      "at": 180,
+      "decision": "unresolved",
+      "report": "Fjord solo at pilot by 17:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged."
+    },
+    {
+      "seed": 91,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 660,
+      "at": 611,
+      "decision": "moved",
+      "report": "Fjord arrived solo. Holds swapped.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 92,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s",
+      "due": 1020,
+      "at": 643,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 12 s · Outer 210 s"
+    },
+    {
+      "seed": 93,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 11:00 swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s\nLate or together · holds unchanged.",
+      "due": 660,
+      "at": 180,
+      "decision": "unresolved",
+      "report": "Fjord solo at pilot by 11:00 swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s\nLate or together · holds unchanged."
+    },
+    {
+      "seed": 94,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s",
+      "due": 1020,
+      "at": 751,
+      "decision": "stayed",
+      "report": "Pilot stayed. Holds unchanged.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 95,
+      "kind": "standard",
+      "opening": "Fjord solo at pilot swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s",
+      "due": 660,
+      "at": 611,
+      "decision": "moved",
+      "report": "Fjord arrived solo. Holds swapped.\nNorth 210 s · Outer 12 s"
+    },
+    {
+      "seed": 96,
+      "kind": "watch",
+      "opening": "Fjord solo at pilot by 17:00 swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s\nLate or together · holds unchanged.",
+      "due": 1020,
+      "at": 180,
+      "decision": "unresolved",
+      "report": "Fjord solo at pilot by 17:00 swaps holds.\nNorth 210 → 12 s · Outer 12 → 210 s\nLate or together · holds unchanged."
+    }
+  ]
+}

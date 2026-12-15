@@ -1,5 +1,7 @@
 # Handoff · 14 December 2026
 
+0.115 connects live and detailed civilian reports to return holds. The fixed title departure never swaps. Watch and standard appointments have different rules. [Evidence](gap51/consequence.md) includes passive departures and saved excerpts. No simulation or save changes.
+
 0.114 adds live civilian reports and separates Event cuts from Camera fixed. The selector resets on a new game. The history sheet still holds play. See [tests and limits](gap51/inspection.md). No save or simulation changes.
 
 0.113 adds [temporary inspection](gap51/inspection.md) from a manually positioned chart or fixed formation. This state is local to the current view. No simulation or save changes. The fixed and automatic camera labels are still easy to confuse.

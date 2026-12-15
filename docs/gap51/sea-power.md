@@ -2,6 +2,8 @@
 
 **Keep the player in command of one submarine. Give the surrounding world independent priorities and make the player decide which reports deserve attention.** The single battle roster already tells much of the story. It offers little reason to revise an interpretation of another ship’s activity.
 
+**Follow-up in 0.115.** [A live delay and appointment](consequence.md) now exercise one part of the proposal below. The report follows the current public state. It still lacks a history of revised estimates and player acknowledgments. The comparison table describes the original 0.51 baseline.
+
 ## Sources and limits
 
 I read the supplied PDF of [Stormbirds’ 9 November 2024 hands-on](https://stormbirds.blog/2024/11/09/hands-on-with-sea-power-naval-combat-in-the-missile-age/) and inspected rendered pp. 4, 8 and 9. Page numbers refer to that 27-page printout. Page 3 explicitly describes a preview. Author impressions reflect one player’s experience. Stills establish layouts. They leave responsiveness and preferences unmeasured. The [Steam listing](https://store.steampowered.com/app/1286220/Sea_Power__Naval_Combat_in_the_Missile_Age/) returned HTTP 403. Current release details and gameplay remain unverified. Treat the mod screenshots in the [earlier image study](../SEA_VISUALS.md) separately.

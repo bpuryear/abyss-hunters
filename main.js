@@ -1,3 +1,4 @@
+import {convoyImpact} from './convoy-impact.js'
 import {isPilot} from './permit104.js'
 import './watch-history.css'
 import {watchHistory} from './watch-history.js'
@@ -229,7 +230,7 @@ function pilotReport(group){
   const plan='Fjord’s pilot · '+clock(group.pilotAt)
   const choice=group.splitAt?'Left group at '+clock(group.splitAt):'With convoy'
   const result=group.arrivedAt?' · '+(group.arrivedAt<=group.pilotAt?'On time':'Late')+' at '+clock(group.arrivedAt):''
-  const impact=group.splitAt&&s.battle.ocean112&&s.battle.duty&&!group.arrivedAt?(s.battle.missedPilot?'Pilot stayed. Holds unchanged.':'On time swaps holds. Late keeps them. Compare routes.'):group.splitAt?'Bergen now sets the pace. Traffic can reset your Outer hold.':''
+  const impact=convoyImpact(s)
   return '\n'+plan+' · '+choice+result+(impact?'\n'+impact:'')
 }
 function inspectGroup(id){
@@ -622,6 +623,9 @@ function updateGroupWatch(convoy,visible){
   reading.hidden=!report
   if(report){
     const last=recentActivity(s,key)[0]
+    const impact=convoyImpact(s)
+    reading.children[3].hidden=!impact
+    updateCell(reading.children[3],impact)
     updateCell(reading.children[0],report.name+' · '+clock(s.time)+' · '+(paused?'Paused':rate+'×'))
     updateCell(reading.children[1],report.kind+' · '+report.range)
     updateCell(reading.children[2],report.job+(last?' since '+clock(last.time):''))
