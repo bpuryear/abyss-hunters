@@ -1,0 +1,396 @@
+{
+  "scenario": "Open ocean 110, standard watch, auto helm, 1320 s, 96 paired seeds (1–96). Seed 1987 excluded from counts.",
+  "definitions": {
+    "shortNorth": "North 12 s, Outer long. shortOuter swaps those orders. Every comparison uses the same seed, starting speed order, convoy appointment and transit schedule.",
+    "pass": "Consecutive unoccupied seconds inside the chosen gate, including the first clear tick. A null finish means unavailable.",
+    "timing": "Median finish in elapsed seconds among successful forecasts for that gate.",
+    "strictReversals": "Both routes pass on both orders, North finishes strictly sooner under shortNorth and Outer strictly sooner under shortOuter.",
+    "exclusiveFlips": "Only North passes under shortNorth and only Outer passes under shortOuter."
+  },
+  "limitations": "Civilian forecast with scheduled traffic and future service known. Excludes other vessels, remaining objectives, survival and replanning. Measures physical opportunity only.",
+  "baseline": {
+    "speed": 16,
+    "duration": 240,
+    "shortNorth": {
+      "northOnly": 21,
+      "outerOnly": 0,
+      "both": 75,
+      "neither": 0,
+      "northMedian": 1026,
+      "outerMedian": 1241
+    },
+    "shortOuter": {
+      "northOnly": 0,
+      "outerOnly": 21,
+      "both": 75,
+      "neither": 0,
+      "northMedian": 1204,
+      "outerMedian": 1014.5
+    },
+    "strictReversals": 58,
+    "exclusiveFlips": 4
+  },
+  "examples": [
+    {
+      "seed": 1987,
+      "speed": 16,
+      "duration": 240,
+      "northShort": 958,
+      "outerLong": null,
+      "northLong": 1186,
+      "outerShort": 1132
+    },
+    {
+      "seed": 4,
+      "speed": 16,
+      "duration": 240,
+      "northShort": 1026,
+      "outerLong": 1241,
+      "northLong": 1254,
+      "outerShort": 1013
+    },
+    {
+      "seed": 15,
+      "speed": 16,
+      "duration": 240,
+      "northShort": 1101,
+      "outerLong": null,
+      "northLong": null,
+      "outerShort": 1097
+    }
+  ],
+  "speedSweep": [
+    {
+      "speed": 14,
+      "duration": 240,
+      "shortNorth": {
+        "northOnly": 69,
+        "outerOnly": 0,
+        "both": 27,
+        "neither": 0,
+        "northMedian": 1170,
+        "outerMedian": 1300
+      },
+      "shortOuter": {
+        "northOnly": 0,
+        "outerOnly": 62,
+        "both": 34,
+        "neither": 0,
+        "northMedian": 1221,
+        "outerMedian": 1135.5
+      },
+      "strictReversals": 9,
+      "exclusiveFlips": 44
+    },
+    {
+      "speed": 15,
+      "duration": 240,
+      "shortNorth": {
+        "northOnly": 44,
+        "outerOnly": 0,
+        "both": 52,
+        "neither": 0,
+        "northMedian": 1093,
+        "outerMedian": 1256.5
+      },
+      "shortOuter": {
+        "northOnly": 0,
+        "outerOnly": 50,
+        "both": 46,
+        "neither": 0,
+        "northMedian": 1183.5,
+        "outerMedian": 1078.5
+      },
+      "strictReversals": 23,
+      "exclusiveFlips": 21
+    },
+    {
+      "speed": 16,
+      "duration": 240,
+      "shortNorth": {
+        "northOnly": 21,
+        "outerOnly": 0,
+        "both": 75,
+        "neither": 0,
+        "northMedian": 1026,
+        "outerMedian": 1241
+      },
+      "shortOuter": {
+        "northOnly": 0,
+        "outerOnly": 21,
+        "both": 75,
+        "neither": 0,
+        "northMedian": 1204,
+        "outerMedian": 1014.5
+      },
+      "strictReversals": 58,
+      "exclusiveFlips": 4
+    },
+    {
+      "speed": 17,
+      "duration": 240,
+      "shortNorth": {
+        "northOnly": 42,
+        "outerOnly": 0,
+        "both": 54,
+        "neither": 0,
+        "northMedian": 1086,
+        "outerMedian": 1248.5
+      },
+      "shortOuter": {
+        "northOnly": 0,
+        "outerOnly": 31,
+        "both": 65,
+        "neither": 0,
+        "northMedian": 1225,
+        "outerMedian": 1060.5
+      },
+      "strictReversals": 40,
+      "exclusiveFlips": 17
+    },
+    {
+      "speed": 18,
+      "duration": 240,
+      "shortNorth": {
+        "northOnly": 60,
+        "outerOnly": 0,
+        "both": 36,
+        "neither": 0,
+        "northMedian": 1138,
+        "outerMedian": 1279
+      },
+      "shortOuter": {
+        "northOnly": 0,
+        "outerOnly": 50,
+        "both": 46,
+        "neither": 0,
+        "northMedian": 1201,
+        "outerMedian": 1115
+      },
+      "strictReversals": 12,
+      "exclusiveFlips": 26
+    },
+    {
+      "speed": 19,
+      "duration": 240,
+      "shortNorth": {
+        "northOnly": 62,
+        "outerOnly": 0,
+        "both": 34,
+        "neither": 0,
+        "northMedian": 1170,
+        "outerMedian": 1301
+      },
+      "shortOuter": {
+        "northOnly": 0,
+        "outerOnly": 55,
+        "both": 41,
+        "neither": 0,
+        "northMedian": 1208,
+        "outerMedian": 1119.5
+      },
+      "strictReversals": 12,
+      "exclusiveFlips": 33
+    },
+    {
+      "speed": 20,
+      "duration": 240,
+      "shortNorth": {
+        "northOnly": 78,
+        "outerOnly": 0,
+        "both": 18,
+        "neither": 0,
+        "northMedian": 1193,
+        "outerMedian": 1304
+      },
+      "shortOuter": {
+        "northOnly": 0,
+        "outerOnly": 60,
+        "both": 34,
+        "neither": 2,
+        "northMedian": 1217,
+        "outerMedian": 1130
+      },
+      "strictReversals": 7,
+      "exclusiveFlips": 49
+    }
+  ],
+  "durationSweep": [
+    {
+      "speed": 16,
+      "duration": 60,
+      "shortNorth": {
+        "northOnly": 0,
+        "outerOnly": 0,
+        "both": 96,
+        "neither": 0,
+        "northMedian": 1026,
+        "outerMedian": 1072
+      },
+      "shortOuter": {
+        "northOnly": 0,
+        "outerOnly": 0,
+        "both": 96,
+        "neither": 0,
+        "northMedian": 1074,
+        "outerMedian": 1014.5
+      },
+      "strictReversals": 35,
+      "exclusiveFlips": 0
+    },
+    {
+      "speed": 16,
+      "duration": 120,
+      "shortNorth": {
+        "northOnly": 0,
+        "outerOnly": 0,
+        "both": 96,
+        "neither": 0,
+        "northMedian": 1026,
+        "outerMedian": 1138
+      },
+      "shortOuter": {
+        "northOnly": 0,
+        "outerOnly": 0,
+        "both": 96,
+        "neither": 0,
+        "northMedian": 1134,
+        "outerMedian": 1014.5
+      },
+      "strictReversals": 77,
+      "exclusiveFlips": 0
+    },
+    {
+      "speed": 16,
+      "duration": 180,
+      "shortNorth": {
+        "northOnly": 0,
+        "outerOnly": 0,
+        "both": 96,
+        "neither": 0,
+        "northMedian": 1026,
+        "outerMedian": 1198
+      },
+      "shortOuter": {
+        "northOnly": 0,
+        "outerOnly": 0,
+        "both": 96,
+        "neither": 0,
+        "northMedian": 1194,
+        "outerMedian": 1014.5
+      },
+      "strictReversals": 94,
+      "exclusiveFlips": 0
+    },
+    {
+      "speed": 16,
+      "duration": 210,
+      "shortNorth": {
+        "northOnly": 5,
+        "outerOnly": 0,
+        "both": 91,
+        "neither": 0,
+        "northMedian": 1026,
+        "outerMedian": 1225
+      },
+      "shortOuter": {
+        "northOnly": 0,
+        "outerOnly": 0,
+        "both": 96,
+        "neither": 0,
+        "northMedian": 1224,
+        "outerMedian": 1014.5
+      },
+      "strictReversals": 91,
+      "exclusiveFlips": 0
+    },
+    {
+      "speed": 16,
+      "duration": 240,
+      "shortNorth": {
+        "northOnly": 21,
+        "outerOnly": 0,
+        "both": 75,
+        "neither": 0,
+        "northMedian": 1026,
+        "outerMedian": 1241
+      },
+      "shortOuter": {
+        "northOnly": 0,
+        "outerOnly": 21,
+        "both": 75,
+        "neither": 0,
+        "northMedian": 1204,
+        "outerMedian": 1014.5
+      },
+      "strictReversals": 58,
+      "exclusiveFlips": 4
+    },
+    {
+      "speed": 16,
+      "duration": 270,
+      "shortNorth": {
+        "northOnly": 33,
+        "outerOnly": 0,
+        "both": 63,
+        "neither": 0,
+        "northMedian": 1026,
+        "outerMedian": 1259
+      },
+      "shortOuter": {
+        "northOnly": 0,
+        "outerOnly": 21,
+        "both": 75,
+        "neither": 0,
+        "northMedian": 1234,
+        "outerMedian": 1014.5
+      },
+      "strictReversals": 52,
+      "exclusiveFlips": 10
+    },
+    {
+      "speed": 16,
+      "duration": 300,
+      "shortNorth": {
+        "northOnly": 46,
+        "outerOnly": 0,
+        "both": 50,
+        "neither": 0,
+        "northMedian": 1026,
+        "outerMedian": 1280
+      },
+      "shortOuter": {
+        "northOnly": 0,
+        "outerOnly": 28,
+        "both": 68,
+        "neither": 0,
+        "northMedian": 1260,
+        "outerMedian": 1014.5
+      },
+      "strictReversals": 40,
+      "exclusiveFlips": 18
+    },
+    {
+      "speed": 16,
+      "duration": 360,
+      "shortNorth": {
+        "northOnly": 78,
+        "outerOnly": 0,
+        "both": 18,
+        "neither": 0,
+        "northMedian": 1026,
+        "outerMedian": 1300
+      },
+      "shortOuter": {
+        "northOnly": 0,
+        "outerOnly": 61,
+        "both": 35,
+        "neither": 0,
+        "northMedian": 1285,
+        "outerMedian": 1014.5
+      },
+      "strictReversals": 6,
+      "exclusiveFlips": 49
+    }
+  ]
+}

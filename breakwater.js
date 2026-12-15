@@ -1,3 +1,4 @@
+import {transferPilot} from './return-pilot.js'
 import {updateDuty} from './patrol-duty.js'
 import {crossingTraffic} from './bluewater.js'
 import {moveConvoy,convoyEvent} from './convoy.js'
@@ -151,7 +152,7 @@ export function runTheatre(s,report,finish,random){
       log(s,report,after.name+' entering Outer reach.'+reset)
     }
     if(before&&!after)log(s,report,'Convoy traffic clear of Outer reach.')
-    const message=convoyEvent(b.convoy,s.time)
+    const message=transferPilot(s)||convoyEvent(b.convoy,s.time)
     if(message)log(s,report,message)
   }
   if(b.duty){

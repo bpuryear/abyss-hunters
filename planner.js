@@ -1,3 +1,4 @@
+import {postPilot} from './return-pilot.js'
 import {setupDuty} from './patrol-duty.js'
 import {transitConflict} from './traffic.js'
 import {openOcean,enableCrossing} from './bluewater.js'
@@ -31,16 +32,18 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
   }
   if(offshore){
     spreadFleet(s)
-    const crossing=['ocean110','crossing','crossing80','crossing75'].includes(offshore)
+    const open=offshore==='ocean111'||offshore==='ocean110'
+    const crossing=open||['crossing','crossing80','crossing75'].includes(offshore)
     if(offshore==='ocean'||offshore==='ocean41'||crossing){
       openOcean(s,offshore==='ocean41')
       if(crossing){
         enableCrossing(s,offshore==='crossing75')
-        if(offshore==='ocean110'){
+        if(open){
+          if(offshore==='ocean111')postPilot(s,seed)
           s.battle.ocean110=true
           s.battle.convoy.pilotAt=seed%2?660:1020
         }
-        if((offshore==='crossing'||offshore==='ocean110')&&s.battle.weather==='Gale'){
+        if((offshore==='crossing'||open)&&s.battle.weather==='Gale'){
           const group=s.battle.convoy
           group.front=group.north+228
         }
@@ -70,7 +73,7 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
 }
 
 export function planFor(seed,ocean=false,departure){
-  const s=startEncounter(seed,departure?.outer,0,true,ocean==='crossing'?'crossing':ocean&&'ocean110',departure?.helm)
+  const s=startEncounter(seed,departure?.outer,0,true,ocean===true?'ocean110':ocean,departure?.helm)
   const route=departure&&forecast(s)
   const opening=departure?{guided:s.battle.guided,speed:s.targetSpeed,entry:route.arrival,conflict:transitConflict(s,route.arrival),points:route.points}:undefined
   const {main,alternate,closes,opens}=s.battle.traffic

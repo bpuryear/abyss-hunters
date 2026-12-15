@@ -1,4 +1,5 @@
 import './planner-duty.css'
+import {pilotTimes} from './return-pilot.js'
 import {openCrossing} from './late-crossing.js'
 import {parseEncounter,planFor,watches} from './planner.js'
 import {planChart} from './plan-chart.js'
@@ -42,7 +43,7 @@ export function chooseEncounter(show,launch){
       <section>
         <h3>Featured encounters</h3>
         <div class="planOptions">${picks.map(seed=>'<button data-preset="'+seed+'">'+planFor(seed).weather+'<small>#'+seed+'</small></button>').join('')}</div>
-        <div class="planEntry"><label for="encounterNumber">Encounter</label><input id="encounterNumber" inputmode="numeric" autocomplete="off" value="1987" aria-describedby="planError"><button id="drawPlan">Random</button></div>
+        <div class="planEntry"><label for="encounterNumber">Encounter</label><input id="encounterNumber" inputmode="numeric" autocomplete="off" value="1" aria-describedby="planError"><button id="drawPlan">Random</button></div>
         <div id="planError" role="alert" hidden>Enter a number from 0 to 4294967295.</div>
         <h3>Return passage <span>Direct at constant 16 kn</span></h3>
         <div class="planOptions"><button data-route="north">North passage</button><button data-route="outer">Outer reach</button></div>
@@ -87,7 +88,7 @@ export function chooseEncounter(show,launch){
       '30s shared. Choose Stores or Quarters. Workshop needs 15s more.'
     ][watch]
     const calm=get('[data-preset]')
-    const pick=size==='crossing'?145:picks[0]
+    const pick=size==='crossing'?145:size==='ocean'?1:picks[0]
     calm.dataset.preset=String(pick)
     calm.querySelector('small').textContent='#'+pick
     const seed=parseEncounter(field.value)
@@ -106,7 +107,7 @@ export function chooseEncounter(show,launch){
       return
     }
     const ocean=size!=='drill'
-    const p=planFor(seed,size==='crossing'?'crossing':ocean,{outer,helm})
+    const p=planFor(seed,size==='crossing'?'crossing':ocean&&'ocean111',{outer,helm})
     get('#returnChart').innerHTML=planChart(p,outer,size==='crossing'&&duty!=='crossing')
     for(const [route,g] of [['north',p.main],['outer',p.alternate]]){
       const label=document.createElement('small')
@@ -127,8 +128,8 @@ export function chooseEncounter(show,launch){
     get('#sailingNote').innerHTML='<strong>'+(guided?'Auto':'Manual')+' · '+speed+' kn · '+arrival+'</strong>'+
       p.weather+' · '+clock(p.deadline)+' limit · North closed '+clock(p.closes)+'–'+clock(p.opens)+'.<br>'+
       (warning?'<b>'+warning+'.</b><br>':'')+
-      'After the objective, hold '+destination.name+' for '+destination.hold+' s.'+
-      (size==='ocean'?'<br>Fjord · Pilot due '+clock(p.pilotAt)+'. Traffic can reset an Outer hold.':size==='crossing'?'<br><b>Convoy traffic can reset an Outer reach hold.</b>':'')
+      (p.main.hold!==p.alternate.hold?'Return holds · '+pilotTimes(p):'After the objective, hold '+destination.name+' for '+destination.hold+' s.')+
+      (p.main.hold!==p.alternate.hold?'<br>Fjord’s solo arrival swaps holds · Due '+clock(p.pilotAt):size==='ocean'?'<br>Fjord · Pilot due '+clock(p.pilotAt)+'. Traffic can reset an Outer hold.':size==='crossing'?'<br><b>Convoy traffic can reset an Outer reach hold.</b>':'')
   }
   for(const el of root.querySelectorAll('[data-duty]'))el.onclick=()=>{duty=el.dataset.duty;update()}
   for(const el of root.querySelectorAll('[data-size]'))el.onclick=()=>{size=el.dataset.size;update()}
@@ -144,7 +145,7 @@ export function chooseEncounter(show,launch){
     e.stopPropagation()
     const seed=parseEncounter(field.value)
     const {outer,helm}=departure()
-    if(seed!==null)launch(seed,outer,watch,true,size==='drill'?true:size==='crossing'?duty:'ocean110',helm)
+    if(seed!==null)launch(seed,outer,watch,true,size==='drill'?true:size==='crossing'?duty:'ocean111',helm)
   }
   update()
   field.focus()

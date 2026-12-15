@@ -10,13 +10,20 @@ import {condition,pumpLimit} from './integrity.js'
 
 function estimate(s,live,schedule=passageWindows(s),restartSpeed){
   const {projection,finish,noWindow,eta}=projectHold(s,schedule,restartSpeed)
+  const {traffic,convoy}=s.battle
+  let revised
+  if(s.battle.ocean111&&convoy.splitAt&&!convoy.arrivedAt&&traffic.main.hold!==traffic.alternate.hold&&!s.battle.plan.seconds){
+    const hold=traffic.diverted?traffic.main.hold:traffic.alternate.hold
+    const changed={...s,goal:{...s.goal,hold}}
+    revised={hold,finish:projectHold(changed,schedule,restartSpeed).finish}
+  }
   const arrived=inside(s)
   const lane=laneReadout(live,s.battle.traffic.diverted?'alternate':'main')
   const conflict=transitConflict(s,eta)
   const remaining=s.goal.hold-s.battle.plan.seconds
   const late=!!eta&&(s.time+eta+remaining-1>s.deadline||
     !!conflict&&s.battle.traffic.opens+s.goal.hold-1>s.deadline)
-  return {projection,lane,eta,late,conflict,schedule,finish,noWindow,hold:holdStatus(s,lane),entry:arrived?'On station':eta?clock(s.time+eta):'No entry'}
+  return {revised,required:s.goal.hold,projection,lane,eta,late,conflict,schedule,finish,noWindow,hold:holdStatus(s,lane),entry:arrived?'On station':eta?clock(s.time+eta):'No entry'}
 }
 
 export function needsPassageReview(s){
@@ -110,7 +117,7 @@ export function passageMarkup(s,{current,alternate,speed,heading,limit,lossAt,cr
   const row=(route,label)=>{
     const {lane,entry,late,conflict,hold}=route
     return `<section>
-    <div>${label}${route===current&&crew.length?'<button data-act="reviewCrew" aria-keyshortcuts="D">Review crew · D</button>':''}</div>
+    <div>${label}${current.required!==alternate.required?' · Hold '+route.required+' s':''}${route===current&&crew.length?'<button data-act="reviewCrew" aria-keyshortcuts="D">Review crew · D</button>':''}</div>
     <strong>${lane.title}<b>${entry==='On station'?'Inside':entry==='No entry'?'No entry':'ETA '+entry}</b></strong>
     <p class="${lane.closed?'late':''}">${lane.text==='Open'?'Traffic clear now':lane.text.replace(' · no convoy',' · no convoy now')}</p>
     ${lane.detail?'<p>'+lane.detail+'</p>':''}
@@ -119,6 +126,7 @@ export function passageMarkup(s,{current,alternate,speed,heading,limit,lossAt,cr
     ${entry==='No entry'?'<p class="late">No entry by '+clock(s.deadline)+(route===current?' on current orders.':held?' at the proposed speed.':' if switched.')+'</p>':''}
     ${late?'<p class="late">Too late for a full hold</p>':''}
     ${timing(route)}
+    ${route.revised?'<p class="late">After transfer · '+route.revised.hold+' s · '+(route.schedule.unknown?'Uncertain':route.revised.finish?'Finish '+clock(route.revised.finish):'No full hold')+'</p>':''}
     ${route===current?crewTable(s,crew):''}
   </section>`
   }
@@ -134,7 +142,7 @@ export function passageMarkup(s,{current,alternate,speed,heading,limit,lossAt,cr
     ${comparison}
     ${warning}
     <p>${command}${s.battle.waypoint?' · clears W1':''}.</p>
-    <p>${s.battle.secured?'':'Hold locked until objective complete. '}Hold ${s.goal.hold}&nbsp;s including entry. Stripes show traffic. No new damage or delays assumed.</p>
+    <p>${s.battle.secured?'':'Hold locked until objective complete. '}${current.required!==alternate.required?'Holds include entry.':'Hold '+s.goal.hold+'&nbsp;s including entry.'} ${current.revised?'Fjord’s solo arrival will swap holds unless yours has started.':'Stripes show traffic. No new damage or delays assumed.'}</p>
     <footer class="${alternate.noWindow?'miss':''}"><button data-act="close">Keep course</button><button data-act="confirmPassage">Switch to ${alternate.lane.title.split(' ')[0]}</button></footer>
   </section>`
 }

@@ -1,0 +1,1058 @@
+{
+  "scenario": "Open ocean 110, seeds 1–96 with a split, standard auto helm at 16 kn, scheduled traffic. Both initially staffed gates evaluated independently per seed. Actual uses North when Math.imul(seed,0x9e3779b1)<0 and Outer otherwise.",
+  "definitions": "At Fjord arrival the initially staffed gate changes from 12 s to the long hold. The other becomes 12 s. Stay and change are elapsed finish seconds, null if unavailable. Faster counts include only departures with two viable routes.",
+  "limitations": "Civilian physical opportunity only. Assumes immediate decision and known service. No other vessels, objectives or subsequent orders.",
+  "splitSeeds": 21,
+  "sweep": [
+    {
+      "long": 60,
+      "actual": {
+        "departures": 21,
+        "stayOnly": 4,
+        "changeOnly": 0,
+        "neither": 0,
+        "stayFaster": 16,
+        "changeFaster": 1,
+        "tied": 0
+      },
+      "fromNorth": {
+        "departures": 21,
+        "stayOnly": 2,
+        "changeOnly": 0,
+        "neither": 0,
+        "stayFaster": 19,
+        "changeFaster": 0,
+        "tied": 0
+      },
+      "fromOuter": {
+        "departures": 21,
+        "stayOnly": 7,
+        "changeOnly": 0,
+        "neither": 0,
+        "stayFaster": 13,
+        "changeFaster": 1,
+        "tied": 0
+      }
+    },
+    {
+      "long": 90,
+      "actual": {
+        "departures": 21,
+        "stayOnly": 4,
+        "changeOnly": 0,
+        "neither": 0,
+        "stayFaster": 15,
+        "changeFaster": 2,
+        "tied": 0
+      },
+      "fromNorth": {
+        "departures": 21,
+        "stayOnly": 2,
+        "changeOnly": 0,
+        "neither": 0,
+        "stayFaster": 19,
+        "changeFaster": 0,
+        "tied": 0
+      },
+      "fromOuter": {
+        "departures": 21,
+        "stayOnly": 7,
+        "changeOnly": 0,
+        "neither": 0,
+        "stayFaster": 8,
+        "changeFaster": 6,
+        "tied": 0
+      }
+    },
+    {
+      "long": 120,
+      "actual": {
+        "departures": 21,
+        "stayOnly": 4,
+        "changeOnly": 0,
+        "neither": 0,
+        "stayFaster": 15,
+        "changeFaster": 2,
+        "tied": 0
+      },
+      "fromNorth": {
+        "departures": 21,
+        "stayOnly": 2,
+        "changeOnly": 0,
+        "neither": 0,
+        "stayFaster": 19,
+        "changeFaster": 0,
+        "tied": 0
+      },
+      "fromOuter": {
+        "departures": 21,
+        "stayOnly": 7,
+        "changeOnly": 0,
+        "neither": 0,
+        "stayFaster": 8,
+        "changeFaster": 6,
+        "tied": 0
+      }
+    },
+    {
+      "long": 150,
+      "actual": {
+        "departures": 21,
+        "stayOnly": 4,
+        "changeOnly": 0,
+        "neither": 0,
+        "stayFaster": 14,
+        "changeFaster": 3,
+        "tied": 0
+      },
+      "fromNorth": {
+        "departures": 21,
+        "stayOnly": 2,
+        "changeOnly": 0,
+        "neither": 0,
+        "stayFaster": 19,
+        "changeFaster": 0,
+        "tied": 0
+      },
+      "fromOuter": {
+        "departures": 21,
+        "stayOnly": 7,
+        "changeOnly": 0,
+        "neither": 0,
+        "stayFaster": 7,
+        "changeFaster": 7,
+        "tied": 0
+      }
+    },
+    {
+      "long": 180,
+      "actual": {
+        "departures": 21,
+        "stayOnly": 4,
+        "changeOnly": 0,
+        "neither": 0,
+        "stayFaster": 12,
+        "changeFaster": 5,
+        "tied": 0
+      },
+      "fromNorth": {
+        "departures": 21,
+        "stayOnly": 2,
+        "changeOnly": 0,
+        "neither": 0,
+        "stayFaster": 15,
+        "changeFaster": 4,
+        "tied": 0
+      },
+      "fromOuter": {
+        "departures": 21,
+        "stayOnly": 7,
+        "changeOnly": 0,
+        "neither": 0,
+        "stayFaster": 6,
+        "changeFaster": 8,
+        "tied": 0
+      }
+    },
+    {
+      "long": 200,
+      "actual": {
+        "departures": 21,
+        "stayOnly": 4,
+        "changeOnly": 0,
+        "neither": 0,
+        "stayFaster": 8,
+        "changeFaster": 9,
+        "tied": 0
+      },
+      "fromNorth": {
+        "departures": 21,
+        "stayOnly": 2,
+        "changeOnly": 0,
+        "neither": 0,
+        "stayFaster": 11,
+        "changeFaster": 8,
+        "tied": 0
+      },
+      "fromOuter": {
+        "departures": 21,
+        "stayOnly": 6,
+        "changeOnly": 0,
+        "neither": 1,
+        "stayFaster": 4,
+        "changeFaster": 10,
+        "tied": 0
+      }
+    },
+    {
+      "long": 210,
+      "actual": {
+        "departures": 21,
+        "stayOnly": 4,
+        "changeOnly": 1,
+        "neither": 0,
+        "stayFaster": 8,
+        "changeFaster": 8,
+        "tied": 0
+      },
+      "fromNorth": {
+        "departures": 21,
+        "stayOnly": 2,
+        "changeOnly": 0,
+        "neither": 0,
+        "stayFaster": 11,
+        "changeFaster": 8,
+        "tied": 0
+      },
+      "fromOuter": {
+        "departures": 21,
+        "stayOnly": 6,
+        "changeOnly": 1,
+        "neither": 1,
+        "stayFaster": 4,
+        "changeFaster": 9,
+        "tied": 0
+      }
+    },
+    {
+      "long": 220,
+      "actual": {
+        "departures": 21,
+        "stayOnly": 4,
+        "changeOnly": 1,
+        "neither": 0,
+        "stayFaster": 7,
+        "changeFaster": 9,
+        "tied": 0
+      },
+      "fromNorth": {
+        "departures": 21,
+        "stayOnly": 2,
+        "changeOnly": 1,
+        "neither": 0,
+        "stayFaster": 10,
+        "changeFaster": 8,
+        "tied": 0
+      },
+      "fromOuter": {
+        "departures": 21,
+        "stayOnly": 5,
+        "changeOnly": 2,
+        "neither": 2,
+        "stayFaster": 2,
+        "changeFaster": 10,
+        "tied": 0
+      }
+    },
+    {
+      "long": 240,
+      "actual": {
+        "departures": 21,
+        "stayOnly": 1,
+        "changeOnly": 5,
+        "neither": 3,
+        "stayFaster": 7,
+        "changeFaster": 5,
+        "tied": 0
+      },
+      "fromNorth": {
+        "departures": 21,
+        "stayOnly": 1,
+        "changeOnly": 4,
+        "neither": 1,
+        "stayFaster": 10,
+        "changeFaster": 5,
+        "tied": 0
+      },
+      "fromOuter": {
+        "departures": 21,
+        "stayOnly": 3,
+        "changeOnly": 8,
+        "neither": 4,
+        "stayFaster": 2,
+        "changeFaster": 4,
+        "tied": 0
+      }
+    }
+  ],
+  "classicCounterfactualOnly": [
+    {
+      "seed": 1987,
+      "fromOuter": false,
+      "splitAt": 210,
+      "arrival": 643,
+      "long": 120,
+      "stay": 1066,
+      "change": null
+    },
+    {
+      "seed": 1987,
+      "fromOuter": true,
+      "splitAt": 210,
+      "arrival": 643,
+      "long": 120,
+      "stay": 1240,
+      "change": 1217
+    }
+  ],
+  "baseline": [
+    {
+      "seed": 1,
+      "fromOuter": false,
+      "splitAt": 209,
+      "arrival": 611,
+      "long": 120,
+      "stay": 1134,
+      "change": 1197
+    },
+    {
+      "seed": 1,
+      "fromOuter": true,
+      "splitAt": 209,
+      "arrival": 611,
+      "long": 120,
+      "stay": 1220,
+      "change": 1277
+    },
+    {
+      "seed": 15,
+      "fromOuter": false,
+      "splitAt": 261,
+      "arrival": 643,
+      "long": 120,
+      "stay": 1209,
+      "change": 1261
+    },
+    {
+      "seed": 15,
+      "fromOuter": true,
+      "splitAt": 261,
+      "arrival": 643,
+      "long": 120,
+      "stay": 1205,
+      "change": null
+    },
+    {
+      "seed": 17,
+      "fromOuter": false,
+      "splitAt": 314,
+      "arrival": 611,
+      "long": 120,
+      "stay": 1105,
+      "change": 1257
+    },
+    {
+      "seed": 17,
+      "fromOuter": true,
+      "splitAt": 314,
+      "arrival": 611,
+      "long": 120,
+      "stay": 1226,
+      "change": 1160
+    },
+    {
+      "seed": 21,
+      "fromOuter": false,
+      "splitAt": 304,
+      "arrival": 692,
+      "long": 120,
+      "stay": 1134,
+      "change": 1305
+    },
+    {
+      "seed": 21,
+      "fromOuter": true,
+      "splitAt": 304,
+      "arrival": 692,
+      "long": 120,
+      "stay": 1150,
+      "change": null
+    },
+    {
+      "seed": 27,
+      "fromOuter": false,
+      "splitAt": 324,
+      "arrival": 611,
+      "long": 120,
+      "stay": 1061,
+      "change": 1295
+    },
+    {
+      "seed": 27,
+      "fromOuter": true,
+      "splitAt": 324,
+      "arrival": 611,
+      "long": 120,
+      "stay": 1197,
+      "change": 1166
+    },
+    {
+      "seed": 33,
+      "fromOuter": false,
+      "splitAt": 236,
+      "arrival": 716,
+      "long": 120,
+      "stay": 1134,
+      "change": 1312
+    },
+    {
+      "seed": 33,
+      "fromOuter": true,
+      "splitAt": 236,
+      "arrival": 716,
+      "long": 120,
+      "stay": 1171,
+      "change": null
+    },
+    {
+      "seed": 37,
+      "fromOuter": false,
+      "splitAt": 333,
+      "arrival": 611,
+      "long": 120,
+      "stay": 1017,
+      "change": 1251
+    },
+    {
+      "seed": 37,
+      "fromOuter": true,
+      "splitAt": 333,
+      "arrival": 611,
+      "long": 120,
+      "stay": 1028,
+      "change": 1164
+    },
+    {
+      "seed": 39,
+      "fromOuter": false,
+      "splitAt": 330,
+      "arrival": 611,
+      "long": 120,
+      "stay": 1006,
+      "change": 1260
+    },
+    {
+      "seed": 39,
+      "fromOuter": true,
+      "splitAt": 330,
+      "arrival": 611,
+      "long": 120,
+      "stay": 1201,
+      "change": 1159
+    },
+    {
+      "seed": 41,
+      "fromOuter": false,
+      "splitAt": 196,
+      "arrival": 611,
+      "long": 120,
+      "stay": 1139,
+      "change": 1232
+    },
+    {
+      "seed": 41,
+      "fromOuter": true,
+      "splitAt": 196,
+      "arrival": 611,
+      "long": 120,
+      "stay": 1183,
+      "change": 1278
+    },
+    {
+      "seed": 49,
+      "fromOuter": false,
+      "splitAt": 340,
+      "arrival": 612,
+      "long": 120,
+      "stay": 1088,
+      "change": 1274
+    },
+    {
+      "seed": 49,
+      "fromOuter": true,
+      "splitAt": 340,
+      "arrival": 612,
+      "long": 120,
+      "stay": 1074,
+      "change": 1153
+    },
+    {
+      "seed": 51,
+      "fromOuter": false,
+      "splitAt": 211,
+      "arrival": 643,
+      "long": 120,
+      "stay": 1216,
+      "change": 1267
+    },
+    {
+      "seed": 51,
+      "fromOuter": true,
+      "splitAt": 211,
+      "arrival": 643,
+      "long": 120,
+      "stay": 1241,
+      "change": null
+    },
+    {
+      "seed": 61,
+      "fromOuter": false,
+      "splitAt": 215,
+      "arrival": 643,
+      "long": 120,
+      "stay": 1219,
+      "change": 1290
+    },
+    {
+      "seed": 61,
+      "fromOuter": true,
+      "splitAt": 215,
+      "arrival": 643,
+      "long": 120,
+      "stay": 1223,
+      "change": null
+    },
+    {
+      "seed": 63,
+      "fromOuter": false,
+      "splitAt": 271,
+      "arrival": 760,
+      "long": 120,
+      "stay": 1219,
+      "change": null
+    },
+    {
+      "seed": 63,
+      "fromOuter": true,
+      "splitAt": 271,
+      "arrival": 760,
+      "long": 120,
+      "stay": 1186,
+      "change": null
+    },
+    {
+      "seed": 67,
+      "fromOuter": false,
+      "splitAt": 311,
+      "arrival": 643,
+      "long": 120,
+      "stay": 1080,
+      "change": null
+    },
+    {
+      "seed": 67,
+      "fromOuter": true,
+      "splitAt": 311,
+      "arrival": 643,
+      "long": 120,
+      "stay": 1217,
+      "change": 1229
+    },
+    {
+      "seed": 69,
+      "fromOuter": false,
+      "splitAt": 176,
+      "arrival": 611,
+      "long": 120,
+      "stay": 1000,
+      "change": 1267
+    },
+    {
+      "seed": 69,
+      "fromOuter": true,
+      "splitAt": 176,
+      "arrival": 611,
+      "long": 120,
+      "stay": 1212,
+      "change": 1156
+    },
+    {
+      "seed": 71,
+      "fromOuter": false,
+      "splitAt": 227,
+      "arrival": 611,
+      "long": 120,
+      "stay": 987,
+      "change": 1245
+    },
+    {
+      "seed": 71,
+      "fromOuter": true,
+      "splitAt": 227,
+      "arrival": 611,
+      "long": 120,
+      "stay": 1207,
+      "change": 1169
+    },
+    {
+      "seed": 75,
+      "fromOuter": false,
+      "splitAt": 273,
+      "arrival": 611,
+      "long": 120,
+      "stay": 1146,
+      "change": 1222
+    },
+    {
+      "seed": 75,
+      "fromOuter": true,
+      "splitAt": 273,
+      "arrival": 611,
+      "long": 120,
+      "stay": 1071,
+      "change": 1281
+    },
+    {
+      "seed": 85,
+      "fromOuter": false,
+      "splitAt": 282,
+      "arrival": 611,
+      "long": 120,
+      "stay": 1134,
+      "change": 1183
+    },
+    {
+      "seed": 85,
+      "fromOuter": true,
+      "splitAt": 282,
+      "arrival": 611,
+      "long": 120,
+      "stay": 1206,
+      "change": 1278
+    },
+    {
+      "seed": 91,
+      "fromOuter": false,
+      "splitAt": 193,
+      "arrival": 611,
+      "long": 120,
+      "stay": 1021,
+      "change": 1298
+    },
+    {
+      "seed": 91,
+      "fromOuter": true,
+      "splitAt": 193,
+      "arrival": 611,
+      "long": 120,
+      "stay": 1235,
+      "change": 1171
+    },
+    {
+      "seed": 93,
+      "fromOuter": false,
+      "splitAt": 234,
+      "arrival": 643,
+      "long": 120,
+      "stay": 1225,
+      "change": 1264
+    },
+    {
+      "seed": 93,
+      "fromOuter": true,
+      "splitAt": 234,
+      "arrival": 643,
+      "long": 120,
+      "stay": 1207,
+      "change": null
+    },
+    {
+      "seed": 95,
+      "fromOuter": false,
+      "splitAt": 293,
+      "arrival": 611,
+      "long": 120,
+      "stay": 1150,
+      "change": 1213
+    },
+    {
+      "seed": 95,
+      "fromOuter": true,
+      "splitAt": 293,
+      "arrival": 611,
+      "long": 120,
+      "stay": 1188,
+      "change": 1283
+    }
+  ],
+  "alternative": [
+    {
+      "seed": 1,
+      "fromOuter": false,
+      "splitAt": 209,
+      "arrival": 611,
+      "long": 210,
+      "stay": 1224,
+      "change": 1197
+    },
+    {
+      "seed": 1,
+      "fromOuter": true,
+      "splitAt": 209,
+      "arrival": 611,
+      "long": 210,
+      "stay": 1310,
+      "change": 1277
+    },
+    {
+      "seed": 15,
+      "fromOuter": false,
+      "splitAt": 261,
+      "arrival": 643,
+      "long": 210,
+      "stay": 1299,
+      "change": 1261
+    },
+    {
+      "seed": 15,
+      "fromOuter": true,
+      "splitAt": 261,
+      "arrival": 643,
+      "long": 210,
+      "stay": 1295,
+      "change": null
+    },
+    {
+      "seed": 17,
+      "fromOuter": false,
+      "splitAt": 314,
+      "arrival": 611,
+      "long": 210,
+      "stay": 1195,
+      "change": 1257
+    },
+    {
+      "seed": 17,
+      "fromOuter": true,
+      "splitAt": 314,
+      "arrival": 611,
+      "long": 210,
+      "stay": 1316,
+      "change": 1160
+    },
+    {
+      "seed": 21,
+      "fromOuter": false,
+      "splitAt": 304,
+      "arrival": 692,
+      "long": 210,
+      "stay": 1224,
+      "change": 1305
+    },
+    {
+      "seed": 21,
+      "fromOuter": true,
+      "splitAt": 304,
+      "arrival": 692,
+      "long": 210,
+      "stay": 1240,
+      "change": null
+    },
+    {
+      "seed": 27,
+      "fromOuter": false,
+      "splitAt": 324,
+      "arrival": 611,
+      "long": 210,
+      "stay": 1151,
+      "change": 1295
+    },
+    {
+      "seed": 27,
+      "fromOuter": true,
+      "splitAt": 324,
+      "arrival": 611,
+      "long": 210,
+      "stay": 1287,
+      "change": 1166
+    },
+    {
+      "seed": 33,
+      "fromOuter": false,
+      "splitAt": 236,
+      "arrival": 716,
+      "long": 210,
+      "stay": 1224,
+      "change": 1312
+    },
+    {
+      "seed": 33,
+      "fromOuter": true,
+      "splitAt": 236,
+      "arrival": 716,
+      "long": 210,
+      "stay": 1261,
+      "change": null
+    },
+    {
+      "seed": 37,
+      "fromOuter": false,
+      "splitAt": 333,
+      "arrival": 611,
+      "long": 210,
+      "stay": 1107,
+      "change": 1251
+    },
+    {
+      "seed": 37,
+      "fromOuter": true,
+      "splitAt": 333,
+      "arrival": 611,
+      "long": 210,
+      "stay": 1118,
+      "change": 1164
+    },
+    {
+      "seed": 39,
+      "fromOuter": false,
+      "splitAt": 330,
+      "arrival": 611,
+      "long": 210,
+      "stay": 1096,
+      "change": 1260
+    },
+    {
+      "seed": 39,
+      "fromOuter": true,
+      "splitAt": 330,
+      "arrival": 611,
+      "long": 210,
+      "stay": 1291,
+      "change": 1159
+    },
+    {
+      "seed": 41,
+      "fromOuter": false,
+      "splitAt": 196,
+      "arrival": 611,
+      "long": 210,
+      "stay": 1229,
+      "change": 1232
+    },
+    {
+      "seed": 41,
+      "fromOuter": true,
+      "splitAt": 196,
+      "arrival": 611,
+      "long": 210,
+      "stay": 1273,
+      "change": 1278
+    },
+    {
+      "seed": 49,
+      "fromOuter": false,
+      "splitAt": 340,
+      "arrival": 612,
+      "long": 210,
+      "stay": 1178,
+      "change": 1274
+    },
+    {
+      "seed": 49,
+      "fromOuter": true,
+      "splitAt": 340,
+      "arrival": 612,
+      "long": 210,
+      "stay": 1164,
+      "change": 1153
+    },
+    {
+      "seed": 51,
+      "fromOuter": false,
+      "splitAt": 211,
+      "arrival": 643,
+      "long": 210,
+      "stay": 1306,
+      "change": 1267
+    },
+    {
+      "seed": 51,
+      "fromOuter": true,
+      "splitAt": 211,
+      "arrival": 643,
+      "long": 210,
+      "stay": null,
+      "change": null
+    },
+    {
+      "seed": 61,
+      "fromOuter": false,
+      "splitAt": 215,
+      "arrival": 643,
+      "long": 210,
+      "stay": 1309,
+      "change": 1290
+    },
+    {
+      "seed": 61,
+      "fromOuter": true,
+      "splitAt": 215,
+      "arrival": 643,
+      "long": 210,
+      "stay": 1313,
+      "change": null
+    },
+    {
+      "seed": 63,
+      "fromOuter": false,
+      "splitAt": 271,
+      "arrival": 760,
+      "long": 210,
+      "stay": 1309,
+      "change": null
+    },
+    {
+      "seed": 63,
+      "fromOuter": true,
+      "splitAt": 271,
+      "arrival": 760,
+      "long": 210,
+      "stay": 1276,
+      "change": null
+    },
+    {
+      "seed": 67,
+      "fromOuter": false,
+      "splitAt": 311,
+      "arrival": 643,
+      "long": 210,
+      "stay": 1170,
+      "change": null
+    },
+    {
+      "seed": 67,
+      "fromOuter": true,
+      "splitAt": 311,
+      "arrival": 643,
+      "long": 210,
+      "stay": 1307,
+      "change": 1229
+    },
+    {
+      "seed": 69,
+      "fromOuter": false,
+      "splitAt": 176,
+      "arrival": 611,
+      "long": 210,
+      "stay": 1090,
+      "change": 1267
+    },
+    {
+      "seed": 69,
+      "fromOuter": true,
+      "splitAt": 176,
+      "arrival": 611,
+      "long": 210,
+      "stay": 1302,
+      "change": 1156
+    },
+    {
+      "seed": 71,
+      "fromOuter": false,
+      "splitAt": 227,
+      "arrival": 611,
+      "long": 210,
+      "stay": 1077,
+      "change": 1245
+    },
+    {
+      "seed": 71,
+      "fromOuter": true,
+      "splitAt": 227,
+      "arrival": 611,
+      "long": 210,
+      "stay": 1297,
+      "change": 1169
+    },
+    {
+      "seed": 75,
+      "fromOuter": false,
+      "splitAt": 273,
+      "arrival": 611,
+      "long": 210,
+      "stay": 1236,
+      "change": 1222
+    },
+    {
+      "seed": 75,
+      "fromOuter": true,
+      "splitAt": 273,
+      "arrival": 611,
+      "long": 210,
+      "stay": 1161,
+      "change": 1281
+    },
+    {
+      "seed": 85,
+      "fromOuter": false,
+      "splitAt": 282,
+      "arrival": 611,
+      "long": 210,
+      "stay": 1224,
+      "change": 1183
+    },
+    {
+      "seed": 85,
+      "fromOuter": true,
+      "splitAt": 282,
+      "arrival": 611,
+      "long": 210,
+      "stay": 1296,
+      "change": 1278
+    },
+    {
+      "seed": 91,
+      "fromOuter": false,
+      "splitAt": 193,
+      "arrival": 611,
+      "long": 210,
+      "stay": 1111,
+      "change": 1298
+    },
+    {
+      "seed": 91,
+      "fromOuter": true,
+      "splitAt": 193,
+      "arrival": 611,
+      "long": 210,
+      "stay": null,
+      "change": 1171
+    },
+    {
+      "seed": 93,
+      "fromOuter": false,
+      "splitAt": 234,
+      "arrival": 643,
+      "long": 210,
+      "stay": 1315,
+      "change": 1264
+    },
+    {
+      "seed": 93,
+      "fromOuter": true,
+      "splitAt": 234,
+      "arrival": 643,
+      "long": 210,
+      "stay": 1297,
+      "change": null
+    },
+    {
+      "seed": 95,
+      "fromOuter": false,
+      "splitAt": 293,
+      "arrival": 611,
+      "long": 210,
+      "stay": 1240,
+      "change": 1213
+    },
+    {
+      "seed": 95,
+      "fromOuter": true,
+      "splitAt": 293,
+      "arrival": 611,
+      "long": 210,
+      "stay": 1278,
+      "change": 1283
+    }
+  ]
+}

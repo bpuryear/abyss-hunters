@@ -25,14 +25,14 @@ export function reviewFrame(s){
   return {time:s.time,speed:s.speed,heading:Math.round(s.heading)%360,x:s.x,y:s.y,gx:g.x,gy:g.y,radius:g.radius,alternate:!!b.traffic.diverted,
     routeReset:b.holdResetAt===s.time-1,trafficClosed:!!blocked(s),
     ternClosed:escortAt(s,b.traffic.diverted?'alternate':'main'),
-    gate:g.name,hold:b.plan.seconds,passage:returnState(s),secure:b.secured||0,
+    gate:g.name,hold:b.plan.seconds,required:g.hold,passage:returnState(s),secure:b.secured||0,
     trend:water.trend,water:m.water&&!water.percent?'<1':water.percent,
     ...(b.lastOwn>=0&&m.rooms?{crew:{active:b.support.active,left:b.support.left,progress:b.support.progress.slice(),rooms:m.rooms.slice()}}:{}),
     patch:b.patch?.finished===s.time,repair:s.repairing,completed:b.support.progress.map((v,i)=>v>0&&supportState(s,i).done),
     depth:Math.round(s.depth),orderedDepth:s.targetDepth,
     status:s.hull&&water.trend!=='Lost'?water.summary:'Lost',
     outerTraffic:convoyAtOuter(s)?.name,
-    convoy:convoyEvent(b.convoy,s.time),
+    convoy:b.transfer?.time===s.time?b.transfer.message:convoyEvent(b.convoy,s.time),
     ...(b.duty?{dispatch:dutyEvent(s),stationRange:Math.ceil(Math.hypot(s.x-b.duty.x,s.y-b.duty.y))}:{}),
     incident:incident?incident[0].toUpperCase()+incident.slice(1)+' breach':''}
 }
@@ -88,12 +88,12 @@ export function outcomeLine(s,frames){
   if(!last.secure)return 'The '+s.battle.rival+' objective remained incomplete. Time in the return circle could not count.'
   if(last.passage==='Closed')return last.gate+' was closed when time ran out. A closure resets the hold.'
   if(last.passage.endsWith('outside'))return 'Sable finished '+last.passage+' the return circle.'
-  return 'Sable held '+last.gate+' for '+last.hold+' of the required '+s.goal.hold+' consecutive seconds.'
+  return 'Sable held '+last.gate+' for '+last.hold+' of the required '+last.required+' consecutive seconds.'
 }
 
 export function reviewMarkup(s,frames,departure=''){
   const last=frames.at(-1),won=s.result==='win'
-  const best=Math.max(...frames.filter(f=>f.alternate===last.alternate).map(f=>f.hold))
+  const best=frames.reduce((a,f)=>f.alternate===last.alternate&&f.hold>a.hold?f:a,last)
   return `<section id="review">
     <div class="reviewHead">Norwegian Sea &nbsp; / &nbsp; Sable &nbsp; / &nbsp; ${s.battle.c.seed}${departure?' · '+departure:''}<span>${clock(s.time)} of ${clock(s.deadline)}</span></div>
     <p><strong>Final · ${clock(last.time)}</strong> <span id="reason"></span></p>
@@ -103,7 +103,7 @@ export function reviewMarkup(s,frames,departure=''){
         <h3><span id="recordTitle">Mission record</span><button id="toggleRecord" hidden>Crew record</button></h3>
         <section id="reviewMission">
         <div><span>01 &nbsp; ${s.battle.rival}</span><b>${last.secure?'Complete · '+clock(last.secure):'Incomplete'}</b></div>
-        <div><span>02 &nbsp; ${last.gate}</span><b>${won?'Clear · '+clock(last.time):!last.secure?'Locked':'Best hold · '+best+'/'+s.goal.hold+' s'}</b></div>
+        <div><span>02 &nbsp; ${last.gate}</span><b>${won?'Clear · '+clock(last.time):!last.secure?'Locked':'Best hold · '+best.hold+'/'+best.required+' s'}</b></div>
         <div><span>Repair kits left</span><b>${s.repairs}</b></div>
         </section>
         <section id="reviewCrew" hidden></section>

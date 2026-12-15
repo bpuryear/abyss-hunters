@@ -2,6 +2,8 @@
 
 Read the [current decision page](brief.md) first. The entries below are historical proposals, in reverse release order. The original 0.51 assessment follows them.
 
+**0.111 · [Return pilot](return.md)**. Which passage remains within reach depends on the crew and route. Neither route worked in seven of 21 managed cases.
+
 **0.110 · [Open ocean convoy](sailing.md)**. Independent schedules change arrival times. The seven-speed forecast found no strict ranking reversal. Test a competing commitment next.
 
 **0.109 · [Crew debrief](after.md)**. A replayable crew order now appears beside the earlier readings. All five crew-only trials lost the assignment.

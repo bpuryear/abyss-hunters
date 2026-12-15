@@ -1,5 +1,7 @@
 # Handoff · 14 December 2026
 
+0.111 varies the second objective on planned Open ocean departures. [Pilot transfers](gap51/return.md) change the viable passage under a managed repair policy. The main assignment still repeats. Measure complete patrols before adding further holds.
+
 0.110 brings [the convoy](gap51/sailing.md) to Open ocean. Journal 13 preserves the appointment and split through replay. All 96 openings repeat the assignment. Test competing commitments during the primary patrol next.
 
 0.109 adds [crew debrief and retry](gap51/after.md). [Current priorities](gap51/brief.md) supersede earlier priority lists. Stop adding side exercises. Test consequences and variation during the default patrol.

@@ -1778,3 +1778,7 @@ The cloud browser blocked direct file URL navigation. The study check used the c
 ## 0.110 · Open ocean
 
 554 Node tests passed. Production build, offline package and standalone Chromium test passed. The [browser trace](evidence/core110/incident.json) covers chart to ship reports and both exterior subjects at 1280 × 720. Planner checks showed no clipped controls at 1024 × 600, 1280 × 720 or 1920 × 1080. [Matched civilian forecasts](gap51/sailing.md) moved 131 finish times out of 672 without reversing speed rankings. Automated checks only. No complete mission or hardware benchmark in this comparison.
+
+## 0.111 · Pilot reassignment
+
+The [matched runs](gap51/return.md) record the civilian forecast, unattended losses and managed returns. The original 240-second backup experiment allowed always choosing the staffed lane. A reader of the pending and transfer frames understood the changed requirement but interpreted Locked as preventing diversion. Changed that label to Step 2 and stated what triggers transfer. The reader has not evaluated the revision. A legacy gate comparison initially failed after changing the planner default. Kept the older boolean plan query on v13 and made the departure screen request v14 explicitly. Regression coverage includes 96 planned gate pairs and timed journal replay.

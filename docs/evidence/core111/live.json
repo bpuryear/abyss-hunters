@@ -1,0 +1,415 @@
+{
+  "crew": "No intervention.",
+  "method": "Open ocean 111. Seeds 1–96, Auto toward the initially staffed route. Fork the live simulation on pilot transfer. Compare continued passage with diversion when repairs permit. Run to the end with no assignment actions. Finish measures physical time in a clear circle only. Includes simulated delays, boat condition and all traffic. All times in seconds.",
+  "north": 47,
+  "outer": 49,
+  "transfers": 21,
+  "stayOnly": 0,
+  "changeOnly": 0,
+  "neither": 21,
+  "both": 0,
+  "wins": 0,
+  "runs": [
+    {
+      "seed": 1,
+      "outer": false,
+      "time": 611,
+      "stay": {
+        "refused": false,
+        "changedAt": null,
+        "finish": null,
+        "end": 945,
+        "result": "loss"
+      },
+      "change": {
+        "refused": false,
+        "changedAt": 611,
+        "finish": null,
+        "end": 945,
+        "result": "loss"
+      }
+    },
+    {
+      "seed": 15,
+      "outer": true,
+      "time": 643,
+      "stay": {
+        "refused": false,
+        "changedAt": null,
+        "finish": null,
+        "end": 805,
+        "result": "loss"
+      },
+      "change": {
+        "refused": false,
+        "changedAt": 643,
+        "finish": null,
+        "end": 805,
+        "result": "loss"
+      }
+    },
+    {
+      "seed": 17,
+      "outer": false,
+      "time": 611,
+      "stay": {
+        "refused": false,
+        "changedAt": null,
+        "first": 782,
+        "finish": null,
+        "end": 785,
+        "result": "loss"
+      },
+      "change": {
+        "refused": false,
+        "changedAt": 611,
+        "finish": null,
+        "end": 785,
+        "result": "loss"
+      }
+    },
+    {
+      "seed": 21,
+      "outer": false,
+      "time": 692,
+      "stay": {
+        "refused": false,
+        "changedAt": null,
+        "finish": null,
+        "end": 745,
+        "result": "loss"
+      },
+      "change": {
+        "refused": false,
+        "changedAt": 692,
+        "finish": null,
+        "end": 745,
+        "result": "loss"
+      }
+    },
+    {
+      "seed": 27,
+      "outer": false,
+      "time": 611,
+      "stay": {
+        "refused": false,
+        "changedAt": null,
+        "finish": null,
+        "end": 930,
+        "result": "loss"
+      },
+      "change": {
+        "refused": false,
+        "changedAt": 611,
+        "finish": null,
+        "end": 930,
+        "result": "loss"
+      }
+    },
+    {
+      "seed": 33,
+      "outer": true,
+      "time": 716,
+      "stay": {
+        "refused": false,
+        "changedAt": null,
+        "finish": null,
+        "end": 870,
+        "result": "loss"
+      },
+      "change": {
+        "refused": false,
+        "changedAt": 716,
+        "finish": null,
+        "end": 870,
+        "result": "loss"
+      }
+    },
+    {
+      "seed": 37,
+      "outer": false,
+      "time": 611,
+      "stay": {
+        "refused": false,
+        "changedAt": null,
+        "first": 798,
+        "finish": null,
+        "end": 830,
+        "result": "loss"
+      },
+      "change": {
+        "refused": false,
+        "changedAt": 611,
+        "finish": null,
+        "end": 830,
+        "result": "loss"
+      }
+    },
+    {
+      "seed": 39,
+      "outer": true,
+      "time": 611,
+      "stay": {
+        "refused": false,
+        "changedAt": null,
+        "finish": null,
+        "end": 810,
+        "result": "loss"
+      },
+      "change": {
+        "refused": false,
+        "changedAt": 611,
+        "finish": null,
+        "end": 810,
+        "result": "loss"
+      }
+    },
+    {
+      "seed": 41,
+      "outer": true,
+      "time": 611,
+      "stay": {
+        "refused": false,
+        "changedAt": null,
+        "finish": null,
+        "end": 790,
+        "result": "loss"
+      },
+      "change": {
+        "refused": false,
+        "changedAt": 611,
+        "finish": null,
+        "end": 790,
+        "result": "loss"
+      }
+    },
+    {
+      "seed": 49,
+      "outer": true,
+      "time": 612,
+      "stay": {
+        "refused": false,
+        "changedAt": null,
+        "finish": null,
+        "end": 955,
+        "result": "loss"
+      },
+      "change": {
+        "refused": false,
+        "changedAt": 612,
+        "finish": null,
+        "end": 955,
+        "result": "loss"
+      }
+    },
+    {
+      "seed": 51,
+      "outer": false,
+      "time": 643,
+      "stay": {
+        "refused": false,
+        "changedAt": null,
+        "finish": null,
+        "end": 935,
+        "result": "loss"
+      },
+      "change": {
+        "refused": false,
+        "changedAt": 643,
+        "finish": null,
+        "end": 935,
+        "result": "loss"
+      }
+    },
+    {
+      "seed": 61,
+      "outer": false,
+      "time": 643,
+      "stay": {
+        "refused": false,
+        "changedAt": null,
+        "finish": null,
+        "end": 835,
+        "result": "loss"
+      },
+      "change": {
+        "refused": false,
+        "changedAt": 643,
+        "finish": null,
+        "end": 835,
+        "result": "loss"
+      }
+    },
+    {
+      "seed": 63,
+      "outer": false,
+      "time": 760,
+      "stay": {
+        "refused": false,
+        "changedAt": null,
+        "finish": null,
+        "end": 815,
+        "result": "loss"
+      },
+      "change": {
+        "refused": false,
+        "changedAt": 760,
+        "finish": null,
+        "end": 815,
+        "result": "loss"
+      }
+    },
+    {
+      "seed": 67,
+      "outer": true,
+      "time": 643,
+      "stay": {
+        "refused": false,
+        "changedAt": null,
+        "finish": null,
+        "end": 775,
+        "result": "loss"
+      },
+      "change": {
+        "refused": false,
+        "changedAt": 643,
+        "finish": null,
+        "end": 775,
+        "result": "loss"
+      }
+    },
+    {
+      "seed": 69,
+      "outer": false,
+      "time": 611,
+      "stay": {
+        "refused": false,
+        "changedAt": null,
+        "finish": null,
+        "end": 755,
+        "result": "loss"
+      },
+      "change": {
+        "refused": false,
+        "changedAt": 611,
+        "finish": null,
+        "end": 755,
+        "result": "loss"
+      }
+    },
+    {
+      "seed": 71,
+      "outer": false,
+      "time": 611,
+      "stay": {
+        "refused": false,
+        "changedAt": null,
+        "finish": null,
+        "end": 735,
+        "result": "loss"
+      },
+      "change": {
+        "refused": false,
+        "changedAt": 611,
+        "finish": null,
+        "end": 735,
+        "result": "loss"
+      }
+    },
+    {
+      "seed": 75,
+      "outer": true,
+      "time": 611,
+      "stay": {
+        "refused": false,
+        "changedAt": null,
+        "finish": null,
+        "end": 940,
+        "result": "loss"
+      },
+      "change": {
+        "refused": false,
+        "changedAt": 611,
+        "finish": null,
+        "end": 940,
+        "result": "loss"
+      }
+    },
+    {
+      "seed": 85,
+      "outer": false,
+      "time": 611,
+      "stay": {
+        "refused": false,
+        "changedAt": null,
+        "finish": null,
+        "end": 840,
+        "result": "loss"
+      },
+      "change": {
+        "refused": false,
+        "changedAt": 611,
+        "finish": null,
+        "end": 840,
+        "result": "loss"
+      }
+    },
+    {
+      "seed": 91,
+      "outer": true,
+      "time": 611,
+      "stay": {
+        "refused": false,
+        "changedAt": null,
+        "finish": null,
+        "end": 780,
+        "result": "loss"
+      },
+      "change": {
+        "refused": false,
+        "changedAt": 611,
+        "finish": null,
+        "end": 780,
+        "result": "loss"
+      }
+    },
+    {
+      "seed": 93,
+      "outer": true,
+      "time": 643,
+      "stay": {
+        "refused": false,
+        "changedAt": null,
+        "finish": null,
+        "end": 760,
+        "result": "loss"
+      },
+      "change": {
+        "refused": false,
+        "changedAt": 643,
+        "finish": null,
+        "end": 760,
+        "result": "loss"
+      }
+    },
+    {
+      "seed": 95,
+      "outer": false,
+      "time": 611,
+      "stay": {
+        "refused": false,
+        "changedAt": null,
+        "finish": null,
+        "end": 740,
+        "result": "loss"
+      },
+      "change": {
+        "refused": false,
+        "changedAt": 611,
+        "finish": null,
+        "end": 740,
+        "result": "loss"
+      }
+    }
+  ]
+}
