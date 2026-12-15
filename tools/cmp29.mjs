@@ -16,7 +16,16 @@ const base=execFileSync('git',['rev-parse','--verify',process.env.BASE||'31455f1
 const out=resolve(process.env.OUT||'results/scenes')
 const groups=['old','new']
 const width=960,height=540
-const scenes=[
+const lighting=process.env.LIGHTING==='1'
+const scenes=lighting?[
+  {name:'opening',pose:null,depth:38,t:0},
+  {name:'deep',pose:null,depth:130,t:0},
+  {name:'bow',pose:'bow',depth:38,t:10},
+  {name:'quarter',pose:'quarter',depth:130,t:10},
+  {name:'beam',pose:'beam',depth:15,t:10},
+  {name:'waterline',pose:'low',depth:0,t:10},
+  {name:'paused',pose:'bow',depth:38,t:10,paused:true}
+]:[
   {name:'opening',pose:null,depth:38,t:0},
   {name:'bow',pose:'bow',depth:38,t:10},
   {name:'quarter',pose:'quarter',depth:55,t:10},
@@ -98,9 +107,10 @@ try{
       }
       return {png:pairs.map(pair=>pair.png),mae:sum/(count*3),changedPct:100*changed/count}
     },{scene,width,height})
-    if((scene.native||scene.paused||scene.capture||scene.depth<=7)&&mae!==0)
+    if(!lighting&&(scene.native||scene.paused||scene.capture||scene.depth<=7)&&mae!==0)
       throw Error('Expected unchanged rendering for '+scene.name)
-    if(mae>.75||changedPct>.15)throw Error('Excessive colour difference for '+scene.name)
+    if(lighting&&scene.name==='waterline'&&mae!==0)throw Error('Surface regression')
+    if(!lighting&&(mae>.75||changedPct>.15))throw Error('Excessive colour difference for '+scene.name)
     if(errors.length)throw Error(errors.join('\n'))
     groups.forEach((group,i)=>writeFileSync(join(out,group,scene.name+'.png'),Buffer.from(png[i],'base64')))
     rows.push({...scene,mae,changedPct})

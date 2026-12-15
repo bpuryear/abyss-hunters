@@ -1,0 +1,71 @@
+{
+  "base": "c7a0933f7474e76e0cfc300320804902a25eea4e",
+  "hashes": [
+    "bc86b76d5bfcdb49d65da482b694d12ce1d1a26d08811d90587603c4dee63087",
+    "7c677708d076990e41e5770ae345e3af341853f5b6c16de1aeb782e7523c6fcf"
+  ],
+  "chromium": "156.0.8078.79",
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "width": 960,
+  "height": 540,
+  "metric": "Mean absolute RGB channel difference (0–255), percent pixels with any channel difference >8",
+  "rows": [
+    {
+      "name": "opening",
+      "pose": null,
+      "depth": 38,
+      "t": 0,
+      "mae": 5.203430426954733,
+      "changedPct": 38.891975308641975
+    },
+    {
+      "name": "deep",
+      "pose": null,
+      "depth": 130,
+      "t": 0,
+      "mae": 4.030866769547325,
+      "changedPct": 21.511381172839506
+    },
+    {
+      "name": "bow",
+      "pose": "bow",
+      "depth": 38,
+      "t": 10,
+      "mae": 4.352008744855967,
+      "changedPct": 22.944444444444443
+    },
+    {
+      "name": "quarter",
+      "pose": "quarter",
+      "depth": 130,
+      "t": 10,
+      "mae": 3.214340920781893,
+      "changedPct": 7.787422839506172
+    },
+    {
+      "name": "beam",
+      "pose": "beam",
+      "depth": 15,
+      "t": 10,
+      "mae": 6.162914094650206,
+      "changedPct": 37.66820987654321
+    },
+    {
+      "name": "waterline",
+      "pose": "low",
+      "depth": 0,
+      "t": 10,
+      "mae": 0,
+      "changedPct": 0
+    },
+    {
+      "name": "paused",
+      "pose": "bow",
+      "depth": 38,
+      "t": 10,
+      "paused": true,
+      "mae": 4.351809413580247,
+      "changedPct": 22.951774691358025
+    }
+  ]
+}

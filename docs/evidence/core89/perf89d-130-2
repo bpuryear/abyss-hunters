@@ -1,0 +1,24 @@
+baseline c7a0933f7474e76e0cfc300320804902a25eea4e
+base 0.88.0 bundle sha256 daefc77cd072a222cbc282aba7b4c65ea729b1ef7b3c6b8e478b0e34a2ca4dee
+current 0.89.0 bundle sha256 e81dd9ab71aea26bbf6fc2ad8fb90797040c8530ef5fbf08c90cac258e513c09
+Chromium 156.0.8078.79 ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+960x540, 130 m, region 2, own ship only, default view. Times in ms including synchronous pixel readback.
+excluded warmups [{"t":2.3,"first":"base","base":398.4,"current":333.2},{"t":2.4,"first":"current","base":50.7,"current":50.6}]
+seconds first base_ms current_ms
+2.5 base 48.8 61
+2.6 current 55.6 44.5
+2.7 base 43.6 62.1
+2.8 current 60.3 42.5
+2.9 base 48.1 57.6
+3 current 56 44.4
+3.1 base 44.8 58.1
+3.2 current 65.1 44.2
+3.3 base 42.9 56.3
+3.4 current 55.1 47.8
+3.5 base 61.5 43.4
+3.6 current 42.4 58.9
+3.7 base 59.4 53.3
+3.8 current 49.1 59.8
+3.9 base 66 68.8
+4 current 59.7 61.2
+medians 55.35 56.95 change 2.9%

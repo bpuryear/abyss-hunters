@@ -61,6 +61,8 @@
 
 **0.88 · Route clarity.** Two fresh agents understood the sequence in 0.87. One hesitated over a route line pointing to a future objective. [Matched chart and inset comparisons](../PLAYTESTS.md#088--return-routes) favored suppressing the line until ordered or due. Keep the helm open. Next test whether players understand why an ETA can remain after releasing Auto helm. Time and score first actions with people before claiming onboarding is solved.
 
+**0.89 · Underwater presentation.** The [depth comparison](../PLAYTESTS.md#089--underwater-lighting) improved perceived descent in anonymous internal review. Prioritize profiling the 38 m regression, preserving lower hull contrast and testing motion during a continuous dive. No change to the hardware performance gate.
+
 # Why the current game feels thin
 
 Open ocean gives away most of the situation at the start. The roster supplies the answers, the objective is usually settled early under the tested script, and much of the remaining trip is spent executing a return. The game has detailed controls for individual moments. It rarely asks the captain to reconsider an earlier commitment.

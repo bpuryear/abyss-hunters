@@ -38,12 +38,13 @@ try{
   page.on('pageerror',err=>{throw err})
   await page.setContent('<style>body{margin:0}canvas{position:absolute;inset:0;width:960px;height:540px}</style><canvas></canvas><canvas></canvas>')
   for(const content of bundles)await page.addScriptTag({content})
-  const {gpu,warmup,rows}=await page.evaluate(()=>{
+  const depth=Number(process.env.DEPTH||38)
+  const {gpu,warmup,rows}=await page.evaluate(depth=>{
     const cases=[view0,view1].map((api,i)=>{
       const canvas=document.querySelectorAll('canvas')[i]
       const draw=api.createOcean(canvas)
       const gl=canvas.getContext('webgl2'),pixel=new Uint8Array(4)
-      const state={x:0,y:0,depth:38,speed:18,heading:0,storm:.35,time:10,contacts:[],single:true,
+      const state={x:0,y:0,depth,speed:18,heading:0,storm:.35,time:10,contacts:[],single:true,
         battle:{own:{drive:0,helm:0,trim:0,water:0},foe:{},departure:-100,lastOwn:-100,lastFoe:-100,c:{region:2},index:0,assigned:true}}
       function sample(t){
         const start=performance.now()
@@ -66,9 +67,9 @@ try{
     const warmup=[pair(0,2.3),pair(1,2.4)]
     const rows=Array.from({length:16},(_,i)=>pair(i,(25+i)/10))
     return {gpu,warmup,rows}
-  })
+  },depth)
   console.log('Chromium',browser.version(),gpu)
-  console.log('960x540, 38 m, region 2, own ship only, default view. Times in ms including synchronous pixel readback.')
+  console.log('960x540, '+depth+' m, region 2, own ship only, default view. Times in ms including synchronous pixel readback.')
   console.log('excluded warmups',JSON.stringify(warmup))
   console.log('seconds first base_ms current_ms')
   for(const r of rows)console.log(r.t,r.first,r.base,r.current)

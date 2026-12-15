@@ -1314,3 +1314,49 @@ OUT=/tmp/route88z node tools/route88.mjs
 WIDTH=1024 HEIGHT=600 OUT=/tmp/route88zs node tools/route88.mjs
 OUT=/tmp/hold88z node tools/hold86.mjs
 ```
+
+## 0.89 · Underwater lighting
+
+The same shaft pattern stayed prominent at 38 and 130 m. Independent reviewers flagged the regular spacing and poor stern separation. The [Cold Waters reference](COLD_VISUALS.md) supplies a cropped manual image of a bright water ceiling. It cannot establish visual parity.
+
+The new shader uses the existing noise field to group shafts, fades direct light faster than skylight, and varies the tint of ambient light and fog with camera depth. The lighting coefficients are artistic choices. No vessel geometry, simulation or extra render pass changed. Compare the full [0.88](evidence/core88/inset.png) and [0.89](evidence/core89/inset.png) paused desktops or the [seven matched renderer scenes](evidence/core89/metrics.json). The waterline control was pixel-identical.
+
+Two independent agents preferred the first variant in anonymous pairs but saw a green hull against blue water and lost underside detail. A third preferred the second variant's cooler hull. A fresh reviewer favored the final variant over the baseline for depth and opening silhouette, with slightly weaker separation under the bow in the quarter view. Shafts still look regular. The agents reviewed stills, not continuous motion. No external game was in the blind comparison.
+
+| 130 m | Stern contrast | Keel contrast |
+|---|---:|---:|
+| [0.88](evidence/core89/old/deep.png) | 16.96 | 10.37 |
+| [First](evidence/core89/first/deep.png) | 25.51 | 3.80 |
+| [Second](evidence/core89/second/deep.png) | 22.31 | 6.07 |
+| [Final](evidence/core89/new/deep.png) | 20.39 | 7.47 |
+
+[Display luma samples](evidence/core89/luma.txt) compare fixed patches of hull and nearby water. These local differences are descriptive only. At 38 m the tradeoff reverses. Keel contrast rose from 17.06 to 23.30 and stern contrast fell from 15.06 to 12.84.
+
+### Performance
+
+Chromium 156, Linux SwiftShader, own boat at 960×540, high detail. Each run discards two warmups then alternates draw order across 16 pairs. Timing includes a synchronous pixel readback. The median of within-pair differences uses all 48 pairs at each depth. Each run column shows change between that run's two medians.
+
+| Depth | Run 1 | Run 2 | Run 3 | Median paired cost |
+|---|---:|---:|---:|---:|
+| 38 m | [+12.6%](evidence/core89/perf89d-38) | [−7.9%](evidence/core89/perf89d-38-2) | [+21.0%](evidence/core89/perf89d-38-3) | +5.60 ms |
+| 130 m | [−4.5%](evidence/core89/perf89d-130) | [+2.9%](evidence/core89/perf89d-130-2) | [+4.8%](evidence/core89/perf89d-130-3) | +1.65 ms |
+
+Treat the shallow regression as open. Moving constant color math out of the fragment shader did not establish a speedup. These measurements cannot certify interactive frame rate on the target Mac.
+
+### Reproduce
+
+The paired scripts require the Git checkout including c7a0933. The luma tool requires Pillow. The comparison viewer uses the archived images and checks all seven pairs and both slider limits in Chromium. Local file navigation was blocked in the runner so the check loaded the HTML content directly.
+
+```sh
+npm test
+npm run build
+npm run offline
+node tools/standalone.js
+OUT=/tmp/route89 node tools/route88.mjs
+BASE=c7a0933 LIGHTING=1 OUT=/tmp/sea89d node tools/cmp29.mjs
+for run in 1 2 3; do
+  for d in 38 130; do BASE=c7a0933 DEPTH=$d node tools/paired28.mjs; done
+done
+python3 tools/light89.py docs/evidence/core89/{old,first,second,new}/{opening,deep}.png
+node tools/light89.mjs
+```

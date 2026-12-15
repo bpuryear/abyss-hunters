@@ -2,6 +2,8 @@
 
 **Plan battle → Passage trial** opens The Late Crossing, a turn-based design experiment separate from the real-time encounter. Read the [competitive study](docs/gap51/roadmap.md) and [test notes](docs/gap51/trial.md).
 
+**0.89 · Underwater lighting** · Direct sunlight fades faster than scattered light as the camera descends. [Matched captures and measured cost](docs/PLAYTESTS.md#089--underwater-lighting) include a shallow render slowdown.
+
 **0.88 · Return routes** · Early in Single battle the passage is marked Later. Choosing early travel draws the route. Releasing Auto helm leaves the last heading and speed set. The folded strip names the helm mode during this phase. [Comparison and reproduction](docs/PLAYTESTS.md#088--return-routes)
 
 **0.87 · Review a turn** · In Single battle, pause and click open water on the chart to compare courses. Escape keeps the current order. Enter takes the helm and clears any waypoint. Under way, open-water clicks still steer immediately. [Navigation and ambient audio checks](docs/PLAYTESTS.md#087--manual-heading-preview)

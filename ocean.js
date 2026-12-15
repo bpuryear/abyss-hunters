@@ -257,6 +257,7 @@ float fb(vec2 v){
  return a+.13*n(v)+.06*n(turn*v*2.07);
 }
 uniform vec2 lightAxis;
+uniform vec4 waterTint;
 vec3 deep(vec3 d){
  // Project the sky onto the plane perpendicular to the refracted light.
  // Two scales of broken shafts share one vanishing direction.
@@ -269,12 +270,17 @@ vec3 deep(vec3 d){
  float broad=n(uv*vec2(6.,2.8)+t*vec2(.034,-.018));
  float fine=n(uv*vec2(31.,4.)+vec2(t*.064,1.9));
  float threads=n(uv*vec2(83.,6.)-vec2(t*.096,.41));
- float veils=(.3+.7*broad)*(.34+.45*fine+.21*threads);
+ // Direct light loses contrast faster than diffuse skylight with depth.
+
+ float gap=smoothstep(.22,.82,broad);
+ float veils=(.16+.84*gap)*(.19+.58*fine+.23*threads);
  float column=exp(2.65*min(0.,d.y-.14));
  vec3 base=mix(vec3(.004,.019,.041),vec3(.039,.29,.378),column);
  vec3 diffuse=vec3(.055,.143,.16)*smoothstep(-.46,.54,d.y);
  vec3 rays=vec3(.175,.293,.322)*veils*scatter*(.23+.77*column);
- return (base+diffuse+rays)*sink;
+ // A soft forward lobe keeps the midwater legible below the shafts.
+ vec3 glow=vec3(.014,.061,.084)*scatter*column*(.54+.46*broad);
+ return (base+diffuse+glow)*waterTint.rgb+rays*waterTint.a;
 }
 ${skyShader}
 `
@@ -775,6 +781,7 @@ export function createOcean(canvas){
  noise.wrapS=noise.wrapT=T.RepeatWrapping
  noise.needsUpdate=true
  uniforms.noiseField={value:noise}
+ uniforms.waterTint={value:new T.Vector4()}
  uniforms.fastWater={value:false}
  uniforms.aerial={value:1}
  uniforms.extent={value:2002}
@@ -1084,8 +1091,18 @@ export function createOcean(canvas){
    sun.color.setHex(submerged?0x8ce8ff:0xffdfb3)
    sun.intensity=(submerged?4:3)*sink
    rim.intensity=(submerged?1.25:1.05)*sink
+   // Keep reflected water light and the distant haze in the same water mass.
+   const twilight=1-T.MathUtils.smoothstep(sink,.40,.98)
+   // Depth is constant across a frame. Precompute the diffuse and direct factors.
+   uniforms.waterTint.value.set(1-.41*twilight,1-.07*twilight,1+.13*twilight,1.26-1.16*twilight).multiplyScalar(sink)
+   ambient.groundColor.setHex(0x123248)
+   ambient.groundColor.b+=twilight*.08
+   ambient.color.setHex(0xbcfaff)
+   ambient.color.g*=1-.22*twilight
    ambient.intensity=2.5*sink
    scene.fog.color.setHex(submerged?0x0b5869:0xc1c8cd).multiplyScalar(sink)
+   scene.fog.color.g*=1-.32*twilight
+   scene.fog.color.b*=1+.23*twilight
    // The surface shader reaches complete horizon haze at 1900 metres.
    // Use the same storm palette for ships before they leave the water grid.
    if(bluewater&&!submerged){

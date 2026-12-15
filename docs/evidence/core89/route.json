@@ -1,0 +1,65 @@
+{
+  "width": 1280,
+  "height": 720,
+  "sha256": "c16a10dccc827025afde76b6e565d4a087e65ce8b9b7335d9befcd6290f617dd",
+  "chromium": "156.0.8078.79",
+  "cases": [
+    {
+      "name": "inset",
+      "labels": [
+        "Later",
+        "LATER · NORTH PASSAGE",
+        "Later · North passage · 8.1 km"
+      ],
+      "mode": "Manual helm",
+      "clock": "00:00 / 22:00",
+      "task": "Hunt Petrel. Then hold North passage for 12 s.",
+      "button": "Head early to North passage · 16 kn"
+    },
+    {
+      "name": "manual",
+      "labels": [
+        "Later",
+        "LATER · NORTH PASSAGE"
+      ],
+      "mode": "Manual helm",
+      "clock": "00:00 / 22:00",
+      "task": "Hunt Petrel. Then hold North passage for 12 s.",
+      "button": "Head early to North passage · 16 kn"
+    },
+    {
+      "name": "ordered",
+      "labels": [
+        "Goal",
+        "NORTH PASSAGE"
+      ],
+      "mode": "Auto helm · North",
+      "clock": "00:00 / 22:00",
+      "task": "Hunt Petrel. Then hold North passage for 12 s.",
+      "button": "Release helm assistance"
+    },
+    {
+      "name": "compact",
+      "labels": [
+        "Goal",
+        "NORTH PASSAGE"
+      ],
+      "mode": "Auto helm · North",
+      "clock": "00:00 / 22:00",
+      "task": "Hunt Petrel. Then hold North passage for 12 s.",
+      "button": "Release helm assistance"
+    },
+    {
+      "name": "released",
+      "labels": [
+        "Later",
+        "LATER · NORTH PASSAGE"
+      ],
+      "mode": "Manual helm",
+      "clock": "00:00 / 22:00",
+      "task": "Hunt Petrel. Then hold North passage for 12 s.",
+      "button": "Head early to North passage · 16 kn"
+    }
+  ],
+  "errors": []
+}

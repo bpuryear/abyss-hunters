@@ -1,0 +1,8 @@
+old opening {'stern': 67.86, 'water aft': 52.8, 'stern difference': 15.06, 'keel': 24.32, 'water below': 41.38, 'keel difference': 17.06, 'upper water': 97.04}
+old deep {'stern': 53.17, 'water aft': 36.21, 'stern difference': 16.96, 'keel': 17.98, 'water below': 28.35, 'keel difference': 10.37, 'upper water': 66.08}
+first opening {'stern': 67.88, 'water aft': 55.24, 'stern difference': 12.64, 'keel': 24.32, 'water below': 47.73, 'keel difference': 23.41, 'upper water': 107.96}
+first deep {'stern': 53.05, 'water aft': 27.54, 'stern difference': 25.51, 'keel': 17.98, 'water below': 21.79, 'keel difference': 3.8, 'upper water': 51.7}
+second opening {'stern': 67.7, 'water aft': 55.5, 'stern difference': 12.21, 'keel': 24.2, 'water below': 47.94, 'keel difference': 23.74, 'upper water': 108.47}
+second deep {'stern': 51.73, 'water aft': 29.42, 'stern difference': 22.31, 'keel': 16.97, 'water below': 23.04, 'keel difference': 6.07, 'upper water': 55.01}
+new opening {'stern': 67.69, 'water aft': 54.85, 'stern difference': 12.84, 'keel': 24.2, 'water below': 47.5, 'keel difference': 23.3, 'upper water': 106.92}
+new deep {'stern': 51.75, 'water aft': 31.36, 'stern difference': 20.39, 'keel': 16.97, 'water below': 24.43, 'keel difference': 7.47, 'upper water': 58.26}
