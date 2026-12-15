@@ -90,7 +90,7 @@ const warning=await reach('warning','06:06')
 assert.match(warning.lane,/Bergen.*approach/i)
 summary.layouts=[]
 summary.issues=[]
-for(const viewport of [{width:1280,height:720},{width:1024,height:640}]){
+for(const viewport of [{width:1280,height:720},{width:1152,height:720},{width:1024,height:640}]){
   await p.setViewportSize(viewport)
   await tick(150)
   await click('changeLane')

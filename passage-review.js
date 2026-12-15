@@ -104,7 +104,7 @@ export function passageMarkup(s,{current,alternate,speed,lossAt,crew}){
   const row=(route,label)=>{
     const {lane,entry,late,conflict,hold}=route
     return `<section>
-    <div>${label}</div>
+    <div>${label}${route===current&&crew.length?'<button data-act="reviewCrew" aria-keyshortcuts="D">Review crew · D</button>':''}</div>
     <strong>${lane.title}<b>${entry==='On station'?'Inside':entry==='No entry'?'No ETA':'ETA '+entry}</b></strong>
     <p class="${lane.closed?'late':''}">${lane.text==='Open'?'Traffic clear now':lane.text}</p>
     ${lane.detail?'<p>'+lane.detail+'</p>':''}

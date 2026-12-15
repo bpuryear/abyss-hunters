@@ -1,0 +1,476 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "355666ffc37b73eac94bae84d3ef4d922d0a391ba7b3bf2bd8531759057680ee",
+  "steps": [
+    {
+      "name": "plan",
+      "clock": "",
+      "visibleButtons": [
+        "Open ocean",
+        "Convoy crossing",
+        "Coastal drill",
+        "Manual · 9 kn",
+        "Auto · 16 kn",
+        "Calm\n#145",
+        "Settled\n#197",
+        "Gale\n#92",
+        "Random",
+        "North passage\n330 m radius · 16:53",
+        "Outer reach\n290 m radius · 14:40",
+        "Standard\n2 kits · 60s",
+        "Extra hands\n1 kit · 90s",
+        "Extra stores\n3 kits · 30s",
+        "Back",
+        "Passage trial",
+        "Begin battle"
+      ]
+    },
+    {
+      "name": "warning",
+      "clock": "06:06 / 22:00",
+      "visibleButtons": [
+        "Patrol menu (Esc)",
+        "Chart",
+        "External",
+        "Panel",
+        "Combat [C]",
+        "Damage [D]\nMain · Ready",
+        "Support available\nCrew 60s left",
+        "Brief",
+        "Pause or resume (Space)",
+        "Next event",
+        "1×",
+        "2×",
+        "4×",
+        "8×",
+        "16×",
+        "32×",
+        "Add waypoint",
+        "Convoy [I]",
+        "Coast",
+        "Patrol",
+        "Hull scale",
+        "+",
+        "−",
+        "Follow Sable",
+        "Release helm assistance",
+        "◆ Petrel\nVictor III\n15.80 km",
+        "Kelda\nBoris Chilikin\n16.87 km",
+        "Skeld\nKola wharf\n18.96 km",
+        "Tern\nKrivak I\n13.96 km",
+        "Transit\nOberon\n4.26 km",
+        "Fire torpedo · Petrel · 6 left",
+        "WATCH LOG\n＋",
+        "SABLE · HULL\nLEAKING\nLeaking · speed limited\nDrive !\nHelm\nTrim\nWater !",
+        "AMMO · 6\nDrift × 3",
+        "TORPEDOES\n6 aboard",
+        "Camera · Auto",
+        "Compare routes",
+        "−",
+        "+",
+        "Compact · H",
+        "−",
+        "+",
+        "16 kn cruise",
+        "−",
+        "+",
+        "Pump · 4 kn",
+        "Repair · 2 left"
+      ],
+      "chart": {
+        "lane": "◆ OUTER REACH\nClear now · Bergen approaching",
+        "helm": "N\nE\nS\nW\nHEADING\n357°\nSet 357°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n5 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 8% · Rising\nPump · 4 kn\nRepair · 2 left",
+        "clock": "06:06 / 22:00"
+      },
+      "alert": "PAUSED · Bergen within 1.8 km of Outer reach · Compare routes"
+    },
+    {
+      "name": "compare-1280",
+      "clock": "06:06 / 22:00",
+      "visibleButtons": [
+        "Review crew · D",
+        "Keep course",
+        "Switch to North"
+      ]
+    },
+    {
+      "name": "compare-1152",
+      "clock": "06:06 / 22:00",
+      "visibleButtons": [
+        "Review crew · D",
+        "Keep course",
+        "Switch to North"
+      ]
+    },
+    {
+      "name": "compare-1024",
+      "clock": "06:06 / 22:00",
+      "visibleButtons": [
+        "Review crew · D",
+        "Keep course",
+        "Switch to North"
+      ]
+    }
+  ],
+  "errors": [],
+  "seed": 163,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "plan": "Auto · 16 kn · Reach circle ~14:44\nCalm · 22:00 limit · North closed 14:30–15:42.\nAfter the objective, hold Outer reach for 12 s.\nConvoy traffic can reset an Outer reach hold.",
+  "layouts": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "panel": {
+        "text": "Compare passages\nPaused 06:06 → Limit 22:00\n\nFlooding · loss at 15:15 on current orders.\n\nCURRENT COURSE\nReview crew · D\nOuter reach\nNo ETA\n\nClear now · Bergen approaching\n\n1798 m from the circle edge\n\nNo entry by 22:00 on current orders.\n\nFjord may yield at 06:20\n\nConvoy est. 13:24–14:30\n\nPreview\tWater +60s\tEntry\tHold end\nKeep\t18%\tLoss 15:15\nPump\t0%\t—\t—\nRepair\t0%\t16:26\t16:37\nPump cap 4 kn. Repair uses 1 kit. Assumes you reset 16 kn at 07:06.\nPROPOSED COURSE\nNorth passage\nNo ETA\n\nTransit · 14:30–15:42\n\nNo entry by 22:00 if switched.\n\nSwitching sets 16 kn.\n\nHold locked until objective complete. Hold 12 s including entry. Stripes show traffic. No new damage or delays assumed.\n\nKeep course\nSwitch to North",
+        "box": {
+          "x": 976,
+          "y": 48,
+          "width": 304,
+          "height": 667.8125,
+          "top": 48,
+          "right": 1280,
+          "bottom": 715.8125,
+          "left": 976
+        },
+        "xOverflow": 0,
+        "yOverflow": 0,
+        "scrollTop": 0,
+        "clipped": false,
+        "hit": true
+      },
+      "review": {
+        "text": "Paused 06:06 → Limit 22:00\n\nFlooding · loss at 15:15 on current orders.\n\nCURRENT COURSE\nReview crew · D\nOuter reach\nNo ETA\n\nClear now · Bergen approaching\n\n1798 m from the circle edge\n\nNo entry by 22:00 on current orders.\n\nFjord may yield at 06:20\n\nConvoy est. 13:24–14:30\n\nPreview\tWater +60s\tEntry\tHold end\nKeep\t18%\tLoss 15:15\nPump\t0%\t—\t—\nRepair\t0%\t16:26\t16:37\nPump cap 4 kn. Repair uses 1 kit. Assumes you reset 16 kn at 07:06.\nPROPOSED COURSE\nNorth passage\nNo ETA\n\nTransit · 14:30–15:42\n\nNo entry by 22:00 if switched.\n\nSwitching sets 16 kn.\n\nHold locked until objective complete. Hold 12 s including entry. Stripes show traffic. No new damage or delays assumed.\n\nKeep course\nSwitch to North",
+        "box": {
+          "x": 991,
+          "y": 97,
+          "width": 274,
+          "height": 601.8125,
+          "top": 97,
+          "right": 1265,
+          "bottom": 698.8125,
+          "left": 991
+        },
+        "xOverflow": 0,
+        "yOverflow": 0,
+        "scrollTop": 0,
+        "clipped": false,
+        "hit": true
+      },
+      "crew": {
+        "text": "Preview\tWater +60s\tEntry\tHold end\nKeep\t18%\tLoss 15:15\nPump\t0%\t—\t—\nRepair\t0%\t16:26\t16:37\nPump cap 4 kn. Repair uses 1 kit. Assumes you reset 16 kn at 07:06.",
+        "box": {
+          "x": 991,
+          "y": 326.65625,
+          "width": 274,
+          "height": 113.8125,
+          "top": 326.65625,
+          "right": 1265,
+          "bottom": 440.46875,
+          "left": 991
+        },
+        "xOverflow": 0,
+        "yOverflow": 0,
+        "scrollTop": 0,
+        "clipped": false,
+        "hit": true
+      },
+      "buttons": [
+        {
+          "text": "Review crew · D",
+          "box": {
+            "x": 1150.734375,
+            "y": 149.890625,
+            "width": 114.265625,
+            "height": 26,
+            "top": 149.890625,
+            "right": 1265,
+            "bottom": 175.890625,
+            "left": 1150.734375
+          },
+          "xOverflow": 0,
+          "yOverflow": 0,
+          "scrollTop": 0,
+          "clipped": false,
+          "hit": true
+        },
+        {
+          "text": "Keep course",
+          "box": {
+            "x": 991,
+            "y": 656.8125,
+            "width": 133,
+            "height": 42,
+            "top": 656.8125,
+            "right": 1124,
+            "bottom": 698.8125,
+            "left": 991
+          },
+          "xOverflow": 0,
+          "yOverflow": 0,
+          "scrollTop": 0,
+          "clipped": false,
+          "hit": true
+        },
+        {
+          "text": "Switch to North",
+          "box": {
+            "x": 1132,
+            "y": 656.8125,
+            "width": 133,
+            "height": 42,
+            "top": 656.8125,
+            "right": 1265,
+            "bottom": 698.8125,
+            "left": 1132
+          },
+          "xOverflow": 0,
+          "yOverflow": 0,
+          "scrollTop": 0,
+          "clipped": false,
+          "hit": true
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "panel": {
+        "text": "Compare passages\nPaused 06:06 → Limit 22:00\n\nFlooding · loss at 15:15 on current orders.\n\nCURRENT COURSE\nReview crew · D\nOuter reach\nNo ETA\n\nClear now · Bergen approaching\n\n1798 m from the circle edge\n\nNo entry by 22:00 on current orders.\n\nFjord may yield at 06:20\n\nConvoy est. 13:24–14:30\n\nPreview\tWater +60s\tEntry\tHold end\nKeep\t18%\tLoss 15:15\nPump\t0%\t—\t—\nRepair\t0%\t16:26\t16:37\nPump cap 4 kn. Repair uses 1 kit. Assumes you reset 16 kn at 07:06.\nPROPOSED COURSE\nNorth passage\nNo ETA\n\nTransit · 14:30–15:42\n\nNo entry by 22:00 if switched.\n\nSwitching sets 16 kn.\n\nHold locked until objective complete. Hold 12 s including entry. Stripes show traffic. No new damage or delays assumed.\n\nKeep course\nSwitch to North",
+        "box": {
+          "x": 848,
+          "y": 48,
+          "width": 304,
+          "height": 667.8125,
+          "top": 48,
+          "right": 1152,
+          "bottom": 715.8125,
+          "left": 848
+        },
+        "xOverflow": 0,
+        "yOverflow": 0,
+        "scrollTop": 0,
+        "clipped": false,
+        "hit": true
+      },
+      "review": {
+        "text": "Paused 06:06 → Limit 22:00\n\nFlooding · loss at 15:15 on current orders.\n\nCURRENT COURSE\nReview crew · D\nOuter reach\nNo ETA\n\nClear now · Bergen approaching\n\n1798 m from the circle edge\n\nNo entry by 22:00 on current orders.\n\nFjord may yield at 06:20\n\nConvoy est. 13:24–14:30\n\nPreview\tWater +60s\tEntry\tHold end\nKeep\t18%\tLoss 15:15\nPump\t0%\t—\t—\nRepair\t0%\t16:26\t16:37\nPump cap 4 kn. Repair uses 1 kit. Assumes you reset 16 kn at 07:06.\nPROPOSED COURSE\nNorth passage\nNo ETA\n\nTransit · 14:30–15:42\n\nNo entry by 22:00 if switched.\n\nSwitching sets 16 kn.\n\nHold locked until objective complete. Hold 12 s including entry. Stripes show traffic. No new damage or delays assumed.\n\nKeep course\nSwitch to North",
+        "box": {
+          "x": 863,
+          "y": 97,
+          "width": 274,
+          "height": 601.8125,
+          "top": 97,
+          "right": 1137,
+          "bottom": 698.8125,
+          "left": 863
+        },
+        "xOverflow": 0,
+        "yOverflow": 0,
+        "scrollTop": 0,
+        "clipped": false,
+        "hit": true
+      },
+      "crew": {
+        "text": "Preview\tWater +60s\tEntry\tHold end\nKeep\t18%\tLoss 15:15\nPump\t0%\t—\t—\nRepair\t0%\t16:26\t16:37\nPump cap 4 kn. Repair uses 1 kit. Assumes you reset 16 kn at 07:06.",
+        "box": {
+          "x": 863,
+          "y": 326.65625,
+          "width": 274,
+          "height": 113.8125,
+          "top": 326.65625,
+          "right": 1137,
+          "bottom": 440.46875,
+          "left": 863
+        },
+        "xOverflow": 0,
+        "yOverflow": 0,
+        "scrollTop": 0,
+        "clipped": false,
+        "hit": true
+      },
+      "buttons": [
+        {
+          "text": "Review crew · D",
+          "box": {
+            "x": 1022.734375,
+            "y": 149.890625,
+            "width": 114.265625,
+            "height": 26,
+            "top": 149.890625,
+            "right": 1137,
+            "bottom": 175.890625,
+            "left": 1022.734375
+          },
+          "xOverflow": 0,
+          "yOverflow": 0,
+          "scrollTop": 0,
+          "clipped": false,
+          "hit": true
+        },
+        {
+          "text": "Keep course",
+          "box": {
+            "x": 863,
+            "y": 656.8125,
+            "width": 133,
+            "height": 42,
+            "top": 656.8125,
+            "right": 996,
+            "bottom": 698.8125,
+            "left": 863
+          },
+          "xOverflow": 0,
+          "yOverflow": 0,
+          "scrollTop": 0,
+          "clipped": false,
+          "hit": true
+        },
+        {
+          "text": "Switch to North",
+          "box": {
+            "x": 1004,
+            "y": 656.8125,
+            "width": 133,
+            "height": 42,
+            "top": 656.8125,
+            "right": 1137,
+            "bottom": 698.8125,
+            "left": 1004
+          },
+          "xOverflow": 0,
+          "yOverflow": 0,
+          "scrollTop": 0,
+          "clipped": false,
+          "hit": true
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1024,
+        "height": 640
+      },
+      "panel": {
+        "text": "Compare passages\nPaused 06:06 → Limit 22:00\n\nFlooding · loss at 15:15 on current orders.\n\nCURRENT COURSE\nReview crew · D\nOuter reach\nNo ETA\n\nClear now · Bergen approaching\n\n1798 m from the circle edge\n\nNo entry by 22:00 on current orders.\n\nFjord may yield at 06:20\n\nConvoy est. 13:24–14:30\n\nPreview\tWater +60s\tEntry\tHold end\nKeep\t18%\tLoss 15:15\nPump\t0%\t—\t—\nRepair\t0%\t16:26\t16:37\nPump cap 4 kn. Repair uses 1 kit. Assumes you reset 16 kn at 07:06.\nPROPOSED COURSE\nNorth passage\nNo ETA\n\nTransit · 14:30–15:42\n\nNo entry by 22:00 if switched.\n\nSwitching sets 16 kn.\n\nHold locked until objective complete. Hold 12 s including entry. Stripes show traffic. No new damage or delays assumed.\n\nKeep course\nSwitch to North",
+        "box": {
+          "x": 232,
+          "y": 20.109375,
+          "width": 560,
+          "height": 599.78125,
+          "top": 20.109375,
+          "right": 792,
+          "bottom": 619.890625,
+          "left": 232
+        },
+        "xOverflow": 0,
+        "yOverflow": 0,
+        "scrollTop": 0,
+        "clipped": false,
+        "hit": true
+      },
+      "review": {
+        "text": "Paused 06:06 → Limit 22:00\n\nFlooding · loss at 15:15 on current orders.\n\nCURRENT COURSE\nReview crew · D\nOuter reach\nNo ETA\n\nClear now · Bergen approaching\n\n1798 m from the circle edge\n\nNo entry by 22:00 on current orders.\n\nFjord may yield at 06:20\n\nConvoy est. 13:24–14:30\n\nPreview\tWater +60s\tEntry\tHold end\nKeep\t18%\tLoss 15:15\nPump\t0%\t—\t—\nRepair\t0%\t16:26\t16:37\nPump cap 4 kn. Repair uses 1 kit. Assumes you reset 16 kn at 07:06.\nPROPOSED COURSE\nNorth passage\nNo ETA\n\nTransit · 14:30–15:42\n\nNo entry by 22:00 if switched.\n\nSwitching sets 16 kn.\n\nHold locked until objective complete. Hold 12 s including entry. Stripes show traffic. No new damage or delays assumed.\n\nKeep course\nSwitch to North",
+        "box": {
+          "x": 253,
+          "y": 59.109375,
+          "width": 518,
+          "height": 551.78125,
+          "top": 59.109375,
+          "right": 771,
+          "bottom": 610.890625,
+          "left": 253
+        },
+        "xOverflow": 0,
+        "yOverflow": 0,
+        "scrollTop": 0,
+        "clipped": false,
+        "hit": true
+      },
+      "crew": {
+        "text": "Preview\tWater +60s\tEntry\tHold end\nKeep\t18%\tLoss 15:15\nPump\t0%\t—\t—\nRepair\t0%\t16:26\t16:37\nPump cap 4 kn. Repair uses 1 kit. Assumes you reset 16 kn at 07:06.",
+        "box": {
+          "x": 253,
+          "y": 283.203125,
+          "width": 518,
+          "height": 97.1875,
+          "top": 283.203125,
+          "right": 771,
+          "bottom": 380.390625,
+          "left": 253
+        },
+        "xOverflow": 0,
+        "yOverflow": 1,
+        "scrollTop": 0,
+        "clipped": false,
+        "hit": true
+      },
+      "buttons": [
+        {
+          "text": "Review crew · D",
+          "box": {
+            "x": 656.734375,
+            "y": 110.609375,
+            "width": 114.265625,
+            "height": 26,
+            "top": 110.609375,
+            "right": 771,
+            "bottom": 136.609375,
+            "left": 656.734375
+          },
+          "xOverflow": 0,
+          "yOverflow": 0,
+          "scrollTop": 0,
+          "clipped": false,
+          "hit": true
+        },
+        {
+          "text": "Keep course",
+          "box": {
+            "x": 253,
+            "y": 570.890625,
+            "width": 255,
+            "height": 40,
+            "top": 570.890625,
+            "right": 508,
+            "bottom": 610.890625,
+            "left": 253
+          },
+          "xOverflow": 0,
+          "yOverflow": 0,
+          "scrollTop": 0,
+          "clipped": false,
+          "hit": true
+        },
+        {
+          "text": "Switch to North",
+          "box": {
+            "x": 516,
+            "y": 570.890625,
+            "width": 255,
+            "height": 40,
+            "top": 570.890625,
+            "right": 771,
+            "bottom": 610.890625,
+            "left": 516
+          },
+          "xOverflow": 0,
+          "yOverflow": 0,
+          "scrollTop": 0,
+          "clipped": false,
+          "hit": true
+        }
+      ],
+      "overflow": []
+    }
+  ],
+  "issues": []
+}

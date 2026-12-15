@@ -172,6 +172,7 @@ test('163 · compare three orders without committing, then replay each through t
   const plan=comparePassages(s)
   const html=passageMarkup(s,plan)
   assert.deepEqual(s,before)
+  assert.equal(html.match(/data-act="reviewCrew"/g)?.length,1)
   assert.match(html,/reset 16 kn at 07:06/)
   assert.equal(plan.lossAt,915)
   assert.deepEqual(plan.crew.map(r=>[r.label,r.water,r.entry,r.finish]),[
@@ -217,5 +218,6 @@ test('crew comparison respects the deadline, existing work and undamaged boats',
   assert.match(passageMarkup(s,comparePassages(s)),/Water \+25s[\s\S]*Repair exceeds limit/)
   s.battle.patch={remaining:12,key:'drive'}
   assert.deepEqual(comparePassages(s).crew,[])
+  assert.doesNotMatch(passageMarkup(s,comparePassages(s)),/reviewCrew/)
   assert.deepEqual(comparePassages(crossing(163)).crew,[])
 })

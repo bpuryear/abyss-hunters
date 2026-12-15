@@ -1257,7 +1257,7 @@ const actions={
     $('volume').oninput=e=>{prefs.volume=e.target.value/100;options()}
   },
   menu:()=>show(s.single?'Single battle paused':'Patrol paused',(s.single?'<p>Encounter '+s.battle.c.seed+' · '+clock(s.time)+'<br>Departure · '+departure()+'</p>'+button('saveBattle','Save battle')+button('newBattle','New conditions'):button('save','Save patrol'))+button('settings','Settings')+button('restart',s.single?'Restart battle':'Restart patrol')+button('quit','Return to title'),'Resume'),
-  close:()=>{if(settleSheet())panel.close()},
+  close:()=>{if(settleSheet()&&!returnFromCrew())panel.close()},
   save:()=>{const ok=savePatrol(s);sound.cue('save');show(ok?'Patrol saved':'Storage unavailable',ok?'Continue from the title screen on this browser.':'The patrol is still running.','Back to patrol')},
   newBattle:()=>show('Change conditions?',button('shuffleBattle','Leave this battle and start another'),'Cancel'),
   restart:()=>show(s.single?'Restart battle?':'Restart patrol?',button('replay','Discard current run and restart'),'Cancel'),
@@ -1319,9 +1319,22 @@ const actions={
     }
     refresh()
   },
+  reviewCrew:(deck='main')=>{
+    if(!panel.open||!$('passageReview')||!s?.battle?.civilianCrossing)return
+    const scroll=panel.scrollTop
+    const back=()=>{
+      actions.switchLane()
+      panel.scrollTop=scroll
+      const button=act('reviewCrew')||panel.querySelector('[data-act=close]')
+      button.focus({preventScroll:true})
+      button.scrollIntoView({block:'nearest'})
+    }
+    actions.damage(deck,back)
+    refresh()
+  },
   sheetClock:()=>{
     const sheet=$('damageSheet')
-    if(!sheet?.animateWater||s.battle?.wake?.run)return
+    if(!sheet?.animateWater||sheet.backToRoutes||s.battle?.wake?.run)return
     cancelSeek()
     const stopping=sheet.dataset.live==='true'
     if(stopping&&!settleSheet())return
@@ -1334,11 +1347,15 @@ const actions={
   compareCrews:()=>actions.damage(),
   inspectHullDamage:()=>actions.damage(),
   supportDeck:()=>actions.damage('support'),
-  damage:(deck='main')=>{
+  damage:(deck='main',backToRoutes)=>{
     if(!s.single)return
-    show('Damage control',damageSheet(s,false,deck),'Back to helm')
+    show('Damage control',damageSheet(s,false,deck),backToRoutes?'Back to comparison':'Back to helm')
     panel.querySelector('[data-act=close]').focus({preventScroll:true})
     const sheet=$('damageSheet')
+    if(backToRoutes){
+      sheet.backToRoutes=backToRoutes
+      sheet.querySelector('.sheetClock').hidden=true
+    }
     sheet.onchange=e=>{
       if(e.target.id!=='pairSupport')return
       refreshSheet(sheet,s,false,Number(e.target.value))
@@ -1388,6 +1405,7 @@ const actions={
     show('Compare passages',passageMarkup(s,comparison),'')
     $('passageReview').draft={goal:comparison.goal,current:comparison.current.projection,waypoint:null,proposed:comparison.alternate.projection}
     refresh()
+    panel.querySelector('[data-act=close]').focus({preventScroll:true})
     const confirm=act('confirmPassage')
     confirm.onclick=e=>{
       e.stopPropagation()
@@ -1451,6 +1469,14 @@ function settleSheet(action){
   if(action===undefined)sheet.animateWater(s.time+acc)
   return true
 }
+// Keep nested navigation on the current dialog content. Replacing the
+// sheet also drops its return path, including when a repair is accepted.
+function returnFromCrew(){
+  const back=$('damageSheet')?.backToRoutes||panel.querySelector('[data-confirm-bay]')?.backToCrew
+  if(!back)return false
+  back()
+  return true
+}
 document.onclick=e=>{
   const target=e.target.closest('button')
   if(target?.dataset.drill&&panel.open)return drill?.input(target.dataset.drill)
@@ -1480,14 +1506,26 @@ document.onclick=e=>{
     if(key==='only'&&!paired)return
     if(key==='patch'||key==='pump'||key==='only'){
       if(paired&&!order(s,'support',job))return
-      panel.close()
+      const back=$('damageSheet').backToRoutes
+      if(!back)panel.close()
       if(key==='only'){sound?.cue(job<0?'crewCancel':'crewAck');refresh()}
       else actions[key]()
+      back?.()
     }else{
       const priority=Number(key)
       if(floodRisk(plan)){
+        const back=$('damageSheet').backToRoutes
         const support=paired?' data-job-id="'+job+'"':''
         show('Flooding warning','<p>The crew will be overwhelmed before this repair finishes.</p><button data-confirm-bay="'+priority+'"'+support+'>Start repairs anyway</button>','Cancel')
+        if(back){
+          panel.querySelector('[data-confirm-bay]').backToCrew=()=>{
+            actions.damage('main',back)
+            const sheet=$('damageSheet')
+            if(paired)refreshSheet(sheet,s,false,job)
+            sheet.querySelector('[data-detail="'+key+'"]')?.focus()
+          }
+          panel.querySelector('[data-act=close]').focus()
+        }
         return
       }
       if(paired&&!order(s,'support',job))return
@@ -1530,7 +1568,7 @@ window.addEventListener('blur',()=>{if(panel.open)drill?.hold()})
 panel.oncancel=e=>{
   if(saving){e.preventDefault();return}
   if(drill){e.preventDefault();actions.practiceBack()}
-  else if(s?.result||!settleSheet())e.preventDefault()
+  else if(s?.result||!settleSheet()||returnFromCrew())e.preventDefault()
 }
 document.onkeydown=e=>{
   if(panel.open&&drill){
@@ -1542,6 +1580,11 @@ document.onkeydown=e=>{
     return
   }
   if(s?.single&&e.code==='KeyD'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+    if(panel.open&&$('passageReview')&&act('reviewCrew')){
+      e.preventDefault()
+      actions.reviewCrew(e.shiftKey?'support':'main')
+      return
+    }
     const sheet=panel.open&&$('damageSheet')
     if(sheet){
       e.preventDefault()

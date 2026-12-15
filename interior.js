@@ -10,8 +10,9 @@ let inspection
 function bindDecks(sheet,show){
   const buttons=sheet.querySelectorAll('button[data-deck]')
   function select(key){
+    const changed=sheet.dataset.deck!==key
     sheet.dataset.deck=key
-    sheet.deckChanged?.()
+    if(changed)sheet.deckChanged?.()
     for(const button of buttons)button.setAttribute('aria-pressed',button.dataset.deck===key)
     show(key)
   }

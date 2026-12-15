@@ -998,3 +998,25 @@ OUT=/tmp/final79 node tools/check79.mjs
 OUT=/tmp/pump79f node tools/pump79.mjs
 OUT=/tmp/cross79 node tools/cross71.mjs
 ```
+
+## 0.80 · Review crew
+
+**Weakness.** The [0.79 comparison](evidence/core79/compare-1280.png) tells the skipper what the crew could do, but requires dismissing the comparison and finding the crew sheet separately. The previous dialogs already preserved pause on dismissal. The missing step was a direct route back with a recalculated forecast. A third footer action competed with the two route choices. [The new shortcut](evidence/core80/compare-1280.png) sits alongside the current course. Neither looking at a forecast nor dismissing it issues an order.
+
+**Encounter 163, Outer, standard.** At 06:54, [Review crew](evidence/core80/comparison.png) opened [Damage control](evidence/core80/damage.png). Escape returned focus to the shortcut with identical rows and helm. Starting pumps on a second visit [reversed the pump rows](evidence/core80/updated.png). Keep course preserved 4 kn maximum, 1× selected and paused. A separate D from the helm still exposed the live clock. In the comparison, Shift+D selected Support with time held. D returned to Main and accepting a [60-second repair](evidence/core80/repair.png) returned to the helm at 06:54. [Browser record](evidence/core80/crew.json).
+
+**Encounter 145, Outer, standard.** At 16:07 with 96% water, [a risky repair](evidence/core80/warn-button.png) required confirmation. [Cancel](evidence/core80/canceled-button.png) restored the bay button, and Back to comparison restored the review shortcut. [Escape](evidence/core80/return-escape.png) repeated the same sequence. No kit spent, no change in helm or time. [Browser record](evidence/core80/risk.json). A reviewer identified a possible reset of draft support work during asynchronous deck binding. Binding now updates the sheet only when the deck changes. All support rooms in this specific 145 fixture are blocked, so it cannot verify a paired support draft during cancellation.
+
+**Desktop checks.** The first attempt wrapped the course heading and overflowed at 1024×640 by 16 px. The compact button and reduced padding passed [layout checks](evidence/core80/layout.json) at 1024×640, 1152×720 and 1280×720 in 163. All three actions were unobscured. 438 tests, [33 legacy checks](evidence/core80/legacy.txt), [37 journal checks](evidence/core80/verify.txt) and standalone Chromium passed. These scripted paths do not establish whether unfamiliar players make better decisions. Independent criticism recommended pausing further route changes until that pilot and testing locally varying weather next.
+
+```sh
+npm test
+npm run build
+npm run offline
+node tools/standalone.js
+node tools/verify76.mjs
+node tools/legacy51.mjs
+OUT=/tmp/l80f node tools/check79.mjs
+OUT=/tmp/crew80f node tools/crew80.mjs
+OUT=/tmp/risk80f node tools/risk80.mjs
+```

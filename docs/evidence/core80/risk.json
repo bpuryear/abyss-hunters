@@ -1,0 +1,257 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "355666ffc37b73eac94bae84d3ef4d922d0a391ba7b3bf2bd8531759057680ee",
+  "steps": [
+    {
+      "name": "plan",
+      "clock": "",
+      "visibleButtons": [
+        "Open ocean",
+        "Convoy crossing",
+        "Coastal drill",
+        "Manual · 9 kn",
+        "Auto · 16 kn",
+        "Calm\n#145",
+        "Settled\n#197",
+        "Gale\n#92",
+        "Random",
+        "North passage\n330 m radius · 16:53",
+        "Outer reach\n290 m radius · 15:15",
+        "Standard\n2 kits · 60s",
+        "Extra hands\n1 kit · 90s",
+        "Extra stores\n3 kits · 30s",
+        "Back",
+        "Passage trial",
+        "Begin battle"
+      ]
+    },
+    {
+      "name": "before",
+      "clock": "16:07 / 22:00",
+      "visibleButtons": [
+        "Patrol menu (Esc)",
+        "Chart",
+        "External",
+        "Panel",
+        "Combat [C]",
+        "Damage [D]\nMain · Ready",
+        "Support unavailable\nCrew 60s left",
+        "Brief",
+        "Pause or resume (Space)",
+        "Next event",
+        "1×",
+        "2×",
+        "4×",
+        "8×",
+        "16×",
+        "32×",
+        "Add waypoint",
+        "Convoy [I]",
+        "Coast",
+        "Patrol",
+        "Hull scale",
+        "+",
+        "−",
+        "Follow Sable",
+        "On station",
+        "◆ Petrel\nVictor III\n18.90 km",
+        "Kelda\nBoris Chilikin\n18.06 km",
+        "Skeld\nKola wharf\n17.04 km",
+        "Tern\nKrivak I\n5.58 km",
+        "Transit\nIowa\n5.98 km",
+        "Fire torpedo · Petrel · 6 left",
+        "WATCH LOG\n＋",
+        "SABLE · HULL\nCRITICAL\nCritical · speed limited · slow turns\nDrive !\nHelm !\nTrim\nWater !",
+        "AMMO · 6\nDrift × 3",
+        "TORPEDOES\n6 aboard",
+        "Camera · Auto",
+        "Compare routes",
+        "−",
+        "+",
+        "Compact · H",
+        "−",
+        "+",
+        "16 kn cruise",
+        "−",
+        "+",
+        "Pump · 4 kn",
+        "Repair risk"
+      ],
+      "focus": "Next event"
+    },
+    {
+      "name": "review",
+      "clock": "16:07 / 22:00",
+      "visibleButtons": [
+        "Review crew · D",
+        "Keep course",
+        "Switch to North"
+      ],
+      "focus": "Keep course"
+    },
+    {
+      "name": "crew-button",
+      "clock": "16:07 / 22:00",
+      "visibleButtons": [
+        "DRIVE\nSpeed limited · 94% water",
+        "HELM\nSlow turns · 100% water",
+        "TRIM\nSealed · 94% water",
+        "Main deck",
+        "Support deck",
+        "Full cutaway",
+        "Start pumps",
+        "Repair Drive",
+        "Repair Helm",
+        "Back to comparison"
+      ],
+      "focus": "Back to comparison"
+    },
+    {
+      "name": "warn-button",
+      "clock": "16:07 / 22:00",
+      "visibleButtons": [
+        "Start repairs anyway",
+        "Cancel"
+      ],
+      "focus": "Cancel"
+    },
+    {
+      "name": "canceled-button",
+      "clock": "16:07 / 22:00",
+      "visibleButtons": [
+        "DRIVE\nSpeed limited · 94% water",
+        "HELM\nSlow turns · 100% water",
+        "TRIM\nSealed · 94% water",
+        "Main deck",
+        "Support deck",
+        "Full cutaway",
+        "Start pumps",
+        "Repair Drive",
+        "Repair Helm",
+        "Back to comparison"
+      ],
+      "focus": "Repair Drive"
+    },
+    {
+      "name": "return-button",
+      "clock": "16:07 / 22:00",
+      "visibleButtons": [
+        "Review crew · D",
+        "Keep course",
+        "Switch to North"
+      ],
+      "focus": "Review crew · D"
+    },
+    {
+      "name": "crew-escape",
+      "clock": "16:07 / 22:00",
+      "visibleButtons": [
+        "DRIVE\nSpeed limited · 94% water",
+        "HELM\nSlow turns · 100% water",
+        "TRIM\nSealed · 94% water",
+        "Main deck",
+        "Support deck",
+        "Full cutaway",
+        "Start pumps",
+        "Repair Drive",
+        "Repair Helm",
+        "Back to comparison"
+      ],
+      "focus": "Back to comparison"
+    },
+    {
+      "name": "warn-escape",
+      "clock": "16:07 / 22:00",
+      "visibleButtons": [
+        "Start repairs anyway",
+        "Cancel"
+      ],
+      "focus": "Cancel"
+    },
+    {
+      "name": "canceled-escape",
+      "clock": "16:07 / 22:00",
+      "visibleButtons": [
+        "DRIVE\nSpeed limited · 94% water",
+        "HELM\nSlow turns · 100% water",
+        "TRIM\nSealed · 94% water",
+        "Main deck",
+        "Support deck",
+        "Full cutaway",
+        "Start pumps",
+        "Repair Drive",
+        "Repair Helm",
+        "Back to comparison"
+      ],
+      "focus": "Repair Drive"
+    },
+    {
+      "name": "return-escape",
+      "clock": "16:07 / 22:00",
+      "visibleButtons": [
+        "Review crew · D",
+        "Keep course",
+        "Switch to North"
+      ],
+      "focus": "Review crew · D"
+    },
+    {
+      "name": "after",
+      "clock": "16:07 / 22:00",
+      "visibleButtons": [
+        "Patrol menu (Esc)",
+        "Chart",
+        "External",
+        "Panel",
+        "Combat [C]",
+        "Damage [D]\nMain · Ready",
+        "Support unavailable\nCrew 60s left",
+        "Brief",
+        "Pause or resume (Space)",
+        "Next event",
+        "1×",
+        "2×",
+        "4×",
+        "8×",
+        "16×",
+        "32×",
+        "Add waypoint",
+        "Convoy [I]",
+        "Coast",
+        "Patrol",
+        "Hull scale",
+        "+",
+        "−",
+        "Follow Sable",
+        "On station",
+        "◆ Petrel\nVictor III\n18.90 km",
+        "Kelda\nBoris Chilikin\n18.06 km",
+        "Skeld\nKola wharf\n17.04 km",
+        "Tern\nKrivak I\n5.58 km",
+        "Transit\nIowa\n5.98 km",
+        "Fire torpedo · Petrel · 6 left",
+        "WATCH LOG\n＋",
+        "SABLE · HULL\nCRITICAL\nCritical · speed limited · slow turns\nDrive !\nHelm !\nTrim\nWater !",
+        "AMMO · 6\nDrift × 3",
+        "TORPEDOES\n6 aboard",
+        "Camera · Auto",
+        "Compare routes",
+        "−",
+        "+",
+        "Compact · H",
+        "−",
+        "+",
+        "16 kn cruise",
+        "−",
+        "+",
+        "Pump · 4 kn",
+        "Repair risk"
+      ],
+      "focus": "Compare routes"
+    }
+  ],
+  "errors": [],
+  "seed": "145",
+  "plan": "Auto · 16 kn · Reach circle ~15:18\nCalm · 22:00 limit · North closed 13:44–15:30.\nAfter the objective, hold Outer reach for 12 s.\nConvoy traffic can reset an Outer reach hold.",
+  "helm": "N\nE\nS\nW\nHEADING\n358°\nSet 358°\n−\nN\nE\nS\nW\nN\n+\nManual helm\nCompact · H\nSPEED\n0 kn\nSet 0 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nCritical\nWater 96% Rising · Breach fatal\nPump · 4 kn\nRepair risk"
+}
