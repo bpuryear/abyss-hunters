@@ -1,0 +1,39 @@
+{
+  "raw": "[1,1,260,[[0,\"plan\",0],[179,\"support\",0],[183,\"support\",2]],2096110399]",
+  "baseline": true,
+  "width": 1280,
+  "height": 720,
+  "sha256": "1822f0559b771342a0970c06ee0b23a3415cef0ef789ef35ea4e18efd5b06acf",
+  "chromium": "156.0.8078.79",
+  "captures": [
+    {
+      "name": "end",
+      "index": 261,
+      "dialog": "Sable lost\nNORWEGIAN SEA   /   SABLE   /   1 · NORTH PASSAGE · STANDARD\n04:21 OF 05:30\n\nFINAL · 04:21 A Helm breach overwhelmed Sable. Water was at 33% at 04:20.\n\nN\nStart\nEnd\nSelected\nReturn\n500 m\nMISSION RECORD\n01   Petrel\nIncomplete\n02   North passage\nLocked\nRepair kits left\n2\nWATCH LOG\n00:00   Under way\n01:33   Drive breach\n02:57   Drive breach\n03:33   Stores complete\n04:21   Helm breach · Lost\nSelected · 04:21\n38 m\nWater 100%\nLost\nNorth passage · Hold locked\n‹ Previous event\nNext event ›\nRestart from 00:00\nRetry from log\nNew conditions\nTitle screen",
+      "overflow": [],
+      "retryVisible": true
+    },
+    {
+      "name": "short",
+      "index": 199,
+      "dialog": "Sable lost\nNORWEGIAN SEA   /   SABLE   /   1 · NORTH PASSAGE · STANDARD\n04:21 OF 05:30\n\nFINAL · 04:21 A Helm breach overwhelmed Sable. Water was at 33% at 04:20.\n\nN\nStart\nEnd\nSelected\nReturn\n500 m\nMISSION RECORD\n01   Petrel\nIncomplete\n02   North passage\nLocked\nRepair kits left\n2\nWATCH LOG\n00:00   Under way\n01:33   Drive breach\n02:57   Drive breach\n03:33   Stores complete\n04:21   Helm breach · Lost\nSelected · 03:19\n38 m\nWater 25% · Rising\nLeaking · speed limited\nNorth passage · Hold locked\n‹ Previous event\nNext event ›\nRestart from 00:00\nRetry from 03:19\nNew conditions\nTitle screen",
+      "overflow": [],
+      "retryVisible": true
+    },
+    {
+      "name": "held",
+      "index": 183,
+      "dialog": "Sable lost\nNORWEGIAN SEA   /   SABLE   /   1 · NORTH PASSAGE · STANDARD\n04:21 OF 05:30\n\nFINAL · 04:21 A Helm breach overwhelmed Sable. Water was at 33% at 04:20.\n\nN\nStart\nEnd\nSelected\nReturn\n500 m\nMISSION RECORD\n01   Petrel\nIncomplete\n02   North passage\nLocked\nRepair kits left\n2\nWATCH LOG\n00:00   Under way\n01:33   Drive breach\n02:57   Drive breach\n03:33   Stores complete\n04:21   Helm breach · Lost\nSelected · 03:03\n38 m\nWater 17% · Rising\nLeaking · speed limited\nNorth passage · Hold locked\n‹ Previous event\nNext event ›\nRestart from 00:00\nRetry from 03:03\nNew conditions\nTitle screen",
+      "overflow": [],
+      "retryVisible": true
+    }
+  ],
+  "errors": [],
+  "retry": {
+    "clock": "03:03 / 05:30",
+    "title": "Workshop · Water hold",
+    "status": "Held 42s · Crew 57s",
+    "paused": true,
+    "saveUnchanged": true
+  }
+}

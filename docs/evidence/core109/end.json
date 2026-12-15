@@ -1,0 +1,766 @@
+{
+  "method": "Coastal encounter 1. Restore the same Workshop hold at 183 seconds. Both job switches start pumps immediately. Resume Workshop at 198 after Quarters. Controls keep Workshop with immediate pump, a one-shot automatic pump at the next incident, or no new order. No player intervention thereafter. Time in seconds. Water out of 600. Rooms in order Drive, Helm, Trim. Job indices Workshop 0, Quarters 1, Stores 2 and idle -1.",
+  "deadline": 330,
+  "trials": [
+    {
+      "plan": "quartersThenWorkshop",
+      "result": "loss",
+      "reason": "Assignment expired.",
+      "time": 330,
+      "incidents": [
+        261
+      ],
+      "automaticAt": null,
+      "spent": 0,
+      "gained": 1,
+      "kits": 3,
+      "water": 540,
+      "snapshots": [
+        {
+          "time": 183,
+          "tag": "start",
+          "water": 102,
+          "rooms": [
+            102,
+            0,
+            0
+          ],
+          "kits": 2,
+          "pumping": false,
+          "watch": "hold",
+          "active": 0,
+          "left": 57,
+          "progress": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "time": 198,
+          "tag": "crew change",
+          "water": 57,
+          "rooms": [
+            57,
+            0,
+            0
+          ],
+          "kits": 2,
+          "pumping": true,
+          "watch": "hold",
+          "active": -1,
+          "left": 42,
+          "progress": [
+            3,
+            15,
+            0
+          ]
+        },
+        {
+          "time": 199,
+          "tag": "crew change",
+          "water": 57,
+          "rooms": [
+            57,
+            0,
+            0
+          ],
+          "kits": 2,
+          "pumping": true,
+          "watch": "hold",
+          "active": 0,
+          "left": 41,
+          "progress": [
+            4,
+            15,
+            0
+          ]
+        },
+        {
+          "time": 213,
+          "tag": "sample",
+          "water": 57,
+          "rooms": [
+            57,
+            0,
+            0
+          ],
+          "kits": 2,
+          "pumping": true,
+          "watch": "hold",
+          "active": 0,
+          "left": 27,
+          "progress": [
+            18,
+            15,
+            0
+          ]
+        },
+        {
+          "time": 240,
+          "tag": "crew change",
+          "water": 57,
+          "rooms": [
+            57,
+            0,
+            0
+          ],
+          "kits": 3,
+          "pumping": true,
+          "watch": "hold",
+          "active": -1,
+          "left": 0,
+          "progress": [
+            45,
+            15,
+            0
+          ]
+        },
+        {
+          "time": 243,
+          "tag": "sample",
+          "water": 57,
+          "rooms": [
+            57,
+            0,
+            0
+          ],
+          "kits": 3,
+          "pumping": true,
+          "watch": "hold",
+          "active": -1,
+          "left": 0,
+          "progress": [
+            45,
+            15,
+            0
+          ]
+        },
+        {
+          "time": 261,
+          "tag": "incident",
+          "water": 57,
+          "rooms": [
+            57,
+            0,
+            0
+          ],
+          "kits": 3,
+          "pumping": true,
+          "watch": "hold",
+          "active": -1,
+          "left": 0,
+          "progress": [
+            45,
+            15,
+            0
+          ]
+        },
+        {
+          "time": 330,
+          "tag": "end",
+          "water": 540,
+          "rooms": [
+            200,
+            171,
+            169
+          ],
+          "kits": 3,
+          "pumping": true,
+          "watch": "hold",
+          "active": -1,
+          "left": 0,
+          "progress": [
+            45,
+            15,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "plan": "stores",
+      "result": "loss",
+      "reason": "Assignment expired.",
+      "time": 330,
+      "incidents": [
+        261
+      ],
+      "automaticAt": null,
+      "spent": 0,
+      "gained": 0,
+      "kits": 2,
+      "water": 483,
+      "snapshots": [
+        {
+          "time": 183,
+          "tag": "start",
+          "water": 102,
+          "rooms": [
+            102,
+            0,
+            0
+          ],
+          "kits": 2,
+          "pumping": false,
+          "watch": "hold",
+          "active": 0,
+          "left": 57,
+          "progress": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "time": 198,
+          "tag": "sample",
+          "water": 102,
+          "rooms": [
+            102,
+            0,
+            0
+          ],
+          "kits": 2,
+          "pumping": true,
+          "watch": "hold",
+          "active": 2,
+          "left": 42,
+          "progress": [
+            3,
+            0,
+            15
+          ]
+        },
+        {
+          "time": 213,
+          "tag": "crew change",
+          "water": 0,
+          "rooms": [
+            0,
+            0,
+            0
+          ],
+          "kits": 2,
+          "pumping": true,
+          "watch": "hold",
+          "active": -1,
+          "left": 27,
+          "progress": [
+            3,
+            0,
+            30
+          ]
+        },
+        {
+          "time": 240,
+          "tag": "sample",
+          "water": 0,
+          "rooms": [
+            0,
+            0,
+            0
+          ],
+          "kits": 2,
+          "pumping": true,
+          "watch": "hold",
+          "active": -1,
+          "left": 27,
+          "progress": [
+            3,
+            0,
+            30
+          ]
+        },
+        {
+          "time": 243,
+          "tag": "sample",
+          "water": 0,
+          "rooms": [
+            0,
+            0,
+            0
+          ],
+          "kits": 2,
+          "pumping": true,
+          "watch": "hold",
+          "active": -1,
+          "left": 27,
+          "progress": [
+            3,
+            0,
+            30
+          ]
+        },
+        {
+          "time": 261,
+          "tag": "incident",
+          "water": 0,
+          "rooms": [
+            0,
+            0,
+            0
+          ],
+          "kits": 2,
+          "pumping": true,
+          "watch": "hold",
+          "active": -1,
+          "left": 27,
+          "progress": [
+            3,
+            0,
+            30
+          ]
+        },
+        {
+          "time": 330,
+          "tag": "end",
+          "water": 483,
+          "rooms": [
+            200,
+            161,
+            122
+          ],
+          "kits": 2,
+          "pumping": true,
+          "watch": "hold",
+          "active": -1,
+          "left": 27,
+          "progress": [
+            3,
+            0,
+            30
+          ]
+        }
+      ]
+    },
+    {
+      "plan": "pumpNow",
+      "result": "loss",
+      "reason": "Assignment expired.",
+      "time": 330,
+      "incidents": [
+        261
+      ],
+      "automaticAt": null,
+      "spent": 0,
+      "gained": 0,
+      "kits": 2,
+      "water": 585,
+      "snapshots": [
+        {
+          "time": 183,
+          "tag": "start",
+          "water": 102,
+          "rooms": [
+            102,
+            0,
+            0
+          ],
+          "kits": 2,
+          "pumping": false,
+          "watch": "hold",
+          "active": 0,
+          "left": 57,
+          "progress": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "time": 198,
+          "tag": "sample",
+          "water": 102,
+          "rooms": [
+            102,
+            0,
+            0
+          ],
+          "kits": 2,
+          "pumping": true,
+          "watch": "hold",
+          "active": 0,
+          "left": 57,
+          "progress": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "time": 213,
+          "tag": "sample",
+          "water": 102,
+          "rooms": [
+            102,
+            0,
+            0
+          ],
+          "kits": 2,
+          "pumping": true,
+          "watch": "hold",
+          "active": 0,
+          "left": 57,
+          "progress": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "time": 240,
+          "tag": "sample",
+          "water": 102,
+          "rooms": [
+            102,
+            0,
+            0
+          ],
+          "kits": 2,
+          "pumping": true,
+          "watch": "hold",
+          "active": 0,
+          "left": 57,
+          "progress": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "time": 243,
+          "tag": "sample",
+          "water": 102,
+          "rooms": [
+            102,
+            0,
+            0
+          ],
+          "kits": 2,
+          "pumping": true,
+          "watch": "hold",
+          "active": 0,
+          "left": 57,
+          "progress": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "time": 261,
+          "tag": "incident",
+          "water": 102,
+          "rooms": [
+            102,
+            0,
+            0
+          ],
+          "kits": 2,
+          "pumping": true,
+          "watch": "hold",
+          "active": 0,
+          "left": 57,
+          "progress": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "time": 330,
+          "tag": "end",
+          "water": 585,
+          "rooms": [
+            200,
+            193,
+            192
+          ],
+          "kits": 2,
+          "pumping": true,
+          "watch": "hold",
+          "active": 0,
+          "left": 57,
+          "progress": [
+            3,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "plan": "automaticPump",
+      "result": "loss",
+      "reason": "Sable foundered.",
+      "time": 261,
+      "incidents": [
+        261
+      ],
+      "automaticAt": null,
+      "spent": 0,
+      "gained": 0,
+      "kits": 2,
+      "water": 600,
+      "snapshots": [
+        {
+          "time": 183,
+          "tag": "start",
+          "water": 102,
+          "rooms": [
+            102,
+            0,
+            0
+          ],
+          "kits": 2,
+          "pumping": false,
+          "watch": "hold",
+          "active": 0,
+          "left": 57,
+          "progress": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "time": 198,
+          "tag": "sample",
+          "water": 147,
+          "rooms": [
+            147,
+            0,
+            0
+          ],
+          "kits": 2,
+          "pumping": false,
+          "watch": "pump",
+          "active": 0,
+          "left": 57,
+          "progress": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "time": 213,
+          "tag": "sample",
+          "water": 192,
+          "rooms": [
+            192,
+            0,
+            0
+          ],
+          "kits": 2,
+          "pumping": false,
+          "watch": "pump",
+          "active": 0,
+          "left": 57,
+          "progress": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "time": 240,
+          "tag": "sample",
+          "water": 273,
+          "rooms": [
+            200,
+            37,
+            36
+          ],
+          "kits": 2,
+          "pumping": false,
+          "watch": "pump",
+          "active": 0,
+          "left": 57,
+          "progress": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "time": 243,
+          "tag": "sample",
+          "water": 282,
+          "rooms": [
+            200,
+            41,
+            41
+          ],
+          "kits": 2,
+          "pumping": false,
+          "watch": "pump",
+          "active": 0,
+          "left": 57,
+          "progress": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "time": 261,
+          "tag": "end",
+          "water": 600,
+          "rooms": [
+            200,
+            200,
+            200
+          ],
+          "kits": 2,
+          "pumping": false,
+          "watch": "pump",
+          "active": 0,
+          "left": 57,
+          "progress": [
+            3,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "plan": "idle",
+      "result": "loss",
+      "reason": "Sable foundered.",
+      "time": 261,
+      "incidents": [
+        261
+      ],
+      "automaticAt": null,
+      "spent": 0,
+      "gained": 0,
+      "kits": 2,
+      "water": 600,
+      "snapshots": [
+        {
+          "time": 183,
+          "tag": "start",
+          "water": 102,
+          "rooms": [
+            102,
+            0,
+            0
+          ],
+          "kits": 2,
+          "pumping": false,
+          "watch": "hold",
+          "active": 0,
+          "left": 57,
+          "progress": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "time": 198,
+          "tag": "sample",
+          "water": 147,
+          "rooms": [
+            147,
+            0,
+            0
+          ],
+          "kits": 2,
+          "pumping": false,
+          "watch": "hold",
+          "active": 0,
+          "left": 57,
+          "progress": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "time": 213,
+          "tag": "sample",
+          "water": 192,
+          "rooms": [
+            192,
+            0,
+            0
+          ],
+          "kits": 2,
+          "pumping": false,
+          "watch": "hold",
+          "active": 0,
+          "left": 57,
+          "progress": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "time": 240,
+          "tag": "sample",
+          "water": 273,
+          "rooms": [
+            200,
+            37,
+            36
+          ],
+          "kits": 2,
+          "pumping": false,
+          "watch": "hold",
+          "active": 0,
+          "left": 57,
+          "progress": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "time": 243,
+          "tag": "sample",
+          "water": 282,
+          "rooms": [
+            200,
+            41,
+            41
+          ],
+          "kits": 2,
+          "pumping": false,
+          "watch": "hold",
+          "active": 0,
+          "left": 57,
+          "progress": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "time": 261,
+          "tag": "end",
+          "water": 600,
+          "rooms": [
+            200,
+            200,
+            200
+          ],
+          "kits": 2,
+          "pumping": false,
+          "watch": "hold",
+          "active": 0,
+          "left": 57,
+          "progress": [
+            3,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

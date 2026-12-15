@@ -603,7 +603,7 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
 .reviewNotes{font:14px var(--mono)}
 .reviewNotes h3{margin:0 0 6px;border-bottom:1px solid #798578;padding:0 0 5px}
 .reviewNotes h3:nth-of-type(2){margin-top:13px}
-.reviewNotes>div:not(#reviewLog){display:flex;justify-content:space-between;padding:3px 0}
+#reviewMission>div{display:flex;justify-content:space-between;padding:3px 0}
 #reviewLog button,#review .reviewTransport button,.reviewActions button:not(:first-child){box-shadow:none;background:transparent;color:#273c39;border:1px solid #7c8679;border-radius:0}
 #reviewLog button{display:block;margin:0;padding:5px 6px;text-align:left;font:14px var(--mono);border:0;white-space:pre-wrap}
 #reviewLog button[aria-current=time]{background:#9d3e2f;color:#fff8e4}
@@ -1244,3 +1244,13 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 }
 #review #waitJump{float:right;width:auto;margin:-5px 0 0;padding:3px 6px;border:1px solid #74644f;background:transparent;color:#74351e;box-shadow:none;font:600 13px/1.15 var(--display)}
 #review #waitJump:is(:hover,:focus-visible){background:#74351e;color:white}
+
+#review #toggleRecord{float:right;margin:-4px 0 0;width:auto;padding:2px 8px;background:#344e49;color:#fff7e2;font:600 13px/1.15 var(--display);box-shadow:none}
+#reviewCrew{min-height:73px}
+#reviewCrew table{width:100%;border-collapse:collapse;font:500 12px/18px var(--mono);white-space:nowrap}
+#reviewCrew th,#reviewCrew td{padding:0 2px;text-align:left;font-weight:500}
+#reviewCrew thead{color:#47534d;background:#263a3415}
+#reviewCrew tr>:last-child{text-align:right}
+#reviewCrew .limited td:last-child{color:#852b1c;font-weight:bold}
+#reviewCrew .finished td:last-child{color:#115443}
+#review #toggleRecord:hover{background:#153631}

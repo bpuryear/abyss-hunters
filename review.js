@@ -1,3 +1,4 @@
+import {crewNotes,crewRows,crewOrder} from './crew-history.js'
 import {dutyEvent} from './patrol-duty.js'
 import {convoyEvent} from './convoy.js'
 import {supportState,workrooms} from './support.js'
@@ -99,10 +100,13 @@ export function reviewMarkup(s,frames,departure=''){
     <div class="reviewGrid">
       <div id="reviewChart"></div>
       <div class="reviewNotes">
-        <h3>Mission record</h3>
+        <h3><span id="recordTitle">Mission record</span><button id="toggleRecord" hidden>Crew record</button></h3>
+        <section id="reviewMission">
         <div><span>01 &nbsp; ${s.battle.rival}</span><b>${last.secure?'Complete · '+clock(last.secure):'Incomplete'}</b></div>
         <div><span>02 &nbsp; ${last.gate}</span><b>${won?'Clear · '+clock(last.time):!last.secure?'Locked':'Best hold · '+best+'/'+s.goal.hold+' s'}</b></div>
         <div><span>Repair kits left</span><b>${s.repairs}</b></div>
+        </section>
+        <section id="reviewCrew" hidden></section>
         <h3>Watch log <button id="waitJump" hidden title="Jump to the longest wait inside a closed passage"></button></h3>
         <div id="reviewLog"></div>
       </div>
@@ -176,6 +180,7 @@ export function bindReview(panel,frames,retry){
     else if(f.secure===f.time&&i)notes.push('Objective complete')
     // The route is selected between this sample and the next one.
     const following=frames[i+1]
+    notes.push(...crewNotes(prev,f,following))
     const changed=following&&f.alternate!==following.alternate
     if(changed)notes.push('You chose '+following.gate)
     if(prev)f.completed.forEach((done,j)=>{if(done&&!prev.completed[j])notes.push(workrooms[j]+' complete')})
@@ -204,12 +209,32 @@ export function bindReview(panel,frames,retry){
     return row
   })
   get('reviewLog').replaceChildren(...rows)
+  const toggle=get('toggleRecord'),crew=get('reviewCrew'),mission=get('reviewMission')
+  const hasCrew=frames.some(f=>f.crew)
+  let showJobs=frames.some(f=>f.crew?.active>=0||f.crew?.progress.some(Boolean))
+  function recordAt(f){
+    if(!hasCrew)return
+    toggle.hidden=false
+    toggle.textContent=showJobs?'Mission record':'Crew record'
+    mission.hidden=showJobs
+    crew.hidden=!showJobs
+    get('recordTitle').textContent=showJobs?'Crew · '+clock(f.time)+(f.crew?' · '+f.crew.left+'s left':''):'Mission record'
+    if(!showJobs)return
+    crew.innerHTML=f.crew?`<table><thead><tr><th>Support</th><th>Flooding</th><th>Spent</th><th>Left</th><th>State</th></tr></thead>
+      <tbody>${crewRows(f.crew,f.status==='Lost')}</tbody></table>`:'No incident yet.'
+  }
+  toggle.onclick=()=>{
+    showJobs=!showJobs
+    recordAt(frames[+slider.value])
+  }
   function draw(i){
     const f=frames[i]
+    recordAt(f)
     if(retry){
       const button=get('retryMoment')
       button.disabled=i===frames.length-1
-      button.textContent=button.disabled?'Retry from log':'Retry from '+clock(f.time)
+      const job=crewOrder(f.crew,frames[i+1]?.crew)
+      button.textContent=button.disabled?'Retry from log':job>=0?'Retry before '+workrooms[job]:'Retry from '+clock(f.time)
     }
     slider.value=i
     slider.setAttribute('aria-valuetext',clock(f.time))

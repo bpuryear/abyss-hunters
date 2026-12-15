@@ -1,0 +1,50 @@
+{
+  "raw": "[1,1,260,[[0,\"plan\",0],[179,\"support\",0],[183,\"support\",2]],2096110399]",
+  "baseline": false,
+  "width": 1280,
+  "height": 720,
+  "sha256": "3f95bcefb2fcea1fad71b18d99b6885b46f0131a4cff0b59ac069e43e37d3539",
+  "chromium": "156.0.8078.79",
+  "captures": [
+    {
+      "name": "end",
+      "index": 261,
+      "dialog": "Sable lost\nNORWEGIAN SEA   /   SABLE   /   1 · NORTH PASSAGE · STANDARD\n04:21 OF 05:30\n\nFINAL · 04:21 A Helm breach overwhelmed Sable. Water was at 33% at 04:20.\n\nN\nStart\nEnd\nSelected\nReturn\n500 m\nCREW · 04:21 · 27S LEFT\nMission record\nSupport\tFlooding\tSpent\tLeft\tState\nWorkshop\tDrive 100%\t3s\t42s\tStopped\nQuarters\tHelm 100%\t0s\t15s\tStopped\nStores\tTrim 100%\t30s\t0s\tDone\nWATCH LOG\n00:00   Under way\n01:33   Drive breach\n02:57   Drive breach\n02:59   Ordered Workshop\n03:03   Workshop water hold · Ordered Stores\n03:19   Workshop now 1s short\n03:33   Workshop reopened · Stores complete\n04:21   Helm breach · Lost\nSelected · 04:21\n38 m\nWater 100%\nLost\nNorth passage · Hold locked\n‹ Previous event\nNext event ›\nRestart from 00:00\nRetry from log\nNew conditions\nTitle screen",
+      "crew": "Support\tFlooding\tSpent\tLeft\tState\nWorkshop\tDrive 100%\t3s\t42s\tStopped\nQuarters\tHelm 100%\t0s\t15s\tStopped\nStores\tTrim 100%\t30s\t0s\tDone",
+      "overflow": [],
+      "retryVisible": true
+    },
+    {
+      "name": "short",
+      "index": 199,
+      "dialog": "Sable lost\nNORWEGIAN SEA   /   SABLE   /   1 · NORTH PASSAGE · STANDARD\n04:21 OF 05:30\n\nFINAL · 04:21 A Helm breach overwhelmed Sable. Water was at 33% at 04:20.\n\nN\nStart\nEnd\nSelected\nReturn\n500 m\nCREW · 03:19 · 41S LEFT\nMission record\nSupport\tFlooding\tSpent\tLeft\tState\nWorkshop\tDrive 75%\t3s\t42s\tClosed · 1s short\nQuarters\tHelm 0%\t0s\t15s\tReady\nStores\tTrim 0%\t16s\t14s\tWorking\nWATCH LOG\n00:00   Under way\n01:33   Drive breach\n02:57   Drive breach\n02:59   Ordered Workshop\n03:03   Workshop water hold · Ordered Stores\n03:19   Workshop now 1s short\n03:33   Workshop reopened · Stores complete\n04:21   Helm breach · Lost\nSelected · 03:19\n38 m\nWater 25% · Rising\nLeaking · speed limited\nNorth passage · Hold locked\n‹ Previous event\nNext event ›\nRestart from 00:00\nRetry from 03:19\nNew conditions\nTitle screen",
+      "crew": "Support\tFlooding\tSpent\tLeft\tState\nWorkshop\tDrive 75%\t3s\t42s\tClosed · 1s short\nQuarters\tHelm 0%\t0s\t15s\tReady\nStores\tTrim 0%\t16s\t14s\tWorking",
+      "overflow": [],
+      "retryVisible": true
+    },
+    {
+      "name": "mission",
+      "index": 199,
+      "dialog": "Sable lost\nNORWEGIAN SEA   /   SABLE   /   1 · NORTH PASSAGE · STANDARD\n04:21 OF 05:30\n\nFINAL · 04:21 A Helm breach overwhelmed Sable. Water was at 33% at 04:20.\n\nN\nStart\nEnd\nSelected\nReturn\n500 m\nMISSION RECORD\nCrew record\n01   Petrel\nIncomplete\n02   North passage\nLocked\nRepair kits left\n2\nWATCH LOG\n00:00   Under way\n01:33   Drive breach\n02:57   Drive breach\n02:59   Ordered Workshop\n03:03   Workshop water hold · Ordered Stores\n03:19   Workshop now 1s short\n03:33   Workshop reopened · Stores complete\n04:21   Helm breach · Lost\nSelected · 03:19\n38 m\nWater 25% · Rising\nLeaking · speed limited\nNorth passage · Hold locked\n‹ Previous event\nNext event ›\nRestart from 00:00\nRetry from 03:19\nNew conditions\nTitle screen",
+      "crew": "SupportFloodingSpentLeftState\n      \n      WorkshopDrive 75%\n      3s42sClosed · 1s short\n      QuartersHelm 0%\n      0s15sReady\n      StoresTrim 0%\n      16s14sWorking",
+      "overflow": [],
+      "retryVisible": true
+    },
+    {
+      "name": "held",
+      "index": 183,
+      "dialog": "Sable lost\nNORWEGIAN SEA   /   SABLE   /   1 · NORTH PASSAGE · STANDARD\n04:21 OF 05:30\n\nFINAL · 04:21 A Helm breach overwhelmed Sable. Water was at 33% at 04:20.\n\nN\nStart\nEnd\nSelected\nReturn\n500 m\nCREW · 03:03 · 57S LEFT\nMission record\nSupport\tFlooding\tSpent\tLeft\tState\nWorkshop\tDrive 51%\t3s\t42s\tHeld\nQuarters\tHelm 0%\t0s\t15s\tReady\nStores\tTrim 0%\t0s\t30s\tReady\nWATCH LOG\n00:00   Under way\n01:33   Drive breach\n02:57   Drive breach\n02:59   Ordered Workshop\n03:03   Workshop water hold · Ordered Stores\n03:19   Workshop now 1s short\n03:33   Workshop reopened · Stores complete\n04:21   Helm breach · Lost\nSelected · 03:03\n38 m\nWater 17% · Rising\nLeaking · speed limited\nNorth passage · Hold locked\n‹ Previous event\nNext event ›\nRestart from 00:00\nRetry before Stores\nNew conditions\nTitle screen",
+      "crew": "Support\tFlooding\tSpent\tLeft\tState\nWorkshop\tDrive 51%\t3s\t42s\tHeld\nQuarters\tHelm 0%\t0s\t15s\tReady\nStores\tTrim 0%\t0s\t30s\tReady",
+      "overflow": [],
+      "retryVisible": true
+    }
+  ],
+  "errors": [],
+  "retry": {
+    "clock": "03:03 / 05:30",
+    "title": "Workshop · Water hold",
+    "status": "Held 42s · Crew 57s",
+    "paused": true,
+    "saveUnchanged": true
+  }
+}

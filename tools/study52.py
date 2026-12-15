@@ -3,9 +3,16 @@ from pathlib import Path
 import base64, re, subprocess, html
 
 source = Path("docs/gap51")
-chapters = dict(crew="Crew drill",exchange="Pilot exchange",depth="Depth orders",history="Watch history",slots="Pilot slots",bergen="Bergen",next="Next decision",water="Water",dispatch="Orders",priorities="Priorities",routing="Route test",current="Findings",roadmap="Roadmap", **{"cold-waters":"Cold Waters","sea-power":"Sea Power"},
-                interface="Interface", playthrough="Walkthrough", decisions="Decisions",
-                world="World", trial="Passage trial")
+chapters = {
+    'brief':'Current roadmap','cold-waters':'Cold Waters','sea-power':'Sea Power',
+    'interface':'Desktop interface','world':'World and scale','decisions':'Decisions',
+    'after':'0.109 · Debrief','crew':'0.108 · Crew drill','exchange':'0.107 · Pilot exchange',
+    'depth':'0.106 · Depth orders','history':'0.105 · Watch history','slots':'0.104 · Pilot slots',
+    'bergen':'0.103 · Bergen','next':'0.102 · Relief','water':'0.102 · Water',
+    'dispatch':'0.101 · Orders','priorities':'0.100 · Openings','routing':'0.99 · Routes',
+    'current':'0.96 · Findings','trial':'Passage trial','playthrough':'Walkthrough','roadmap':'Evidence archive'
+}
+sources = {}
 images = {}
 def link(match):
     name, path = match.groups()
@@ -13,11 +20,13 @@ def link(match):
         return match.group()
     if path.endswith(".md") and path[:-3] in chapters:
         return f"[{name}](#{path[:-3]})"
-    if path == "../evidence/core97/protocol.md" or (path.startswith(("../evidence/core96/", "../evidence/core97/", "../evidence/core99/", "../evidence/core100/", "../evidence/core101/", "../evidence/core102/", "../evidence/core103/", "../evidence/core104/", "../evidence/core105/", "../evidence/core106/", "../evidence/core107/", "../evidence/core108/")) and path.endswith(".json")):
+    if path == "../evidence/core97/protocol.md" or (path.startswith("../evidence/") and path.endswith(".json")):
+        assert (source/"../evidence").resolve() in (source/path).resolve().parents
         data=base64.b64encode((source/path).read_bytes()).decode()
         mime="text/plain" if path.endswith(".md") else "application/json"
         return f'<a download="{Path(path).name}" href="data:{mime};base64,{data}">{html.escape(name)}</a>'
     if path.endswith((".png",".jpg")):
+        sources.setdefault(path,key)
         images.setdefault(path, "frame"+str(len(images)))
         return f"[{name}](#{images[path]})"
     return name+" ("+"\x60"+path+"\x60"+")"
@@ -35,8 +44,28 @@ th,td{text-align:left;vertical-align:top;padding:14px;border-bottom:1px solid #c
 td:first-child{min-width:150px;font-weight:600}code,pre{font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap}
 img{width:100%;display:block;margin:.8em 0 2em}figure{margin:48px 0}figcaption{font-size:14px}
 @media print{nav{display:none}article{break-before:page}tr,figure{break-inside:avoid}}
-</style><nav>''']
-output.extend(f'<a href="#{k}">{v}</a>' for k,v in chapters.items())
+html{scroll-padding-top:24px}
+nav{position:fixed;inset:0 auto 0 0;width:238px;display:block;padding:26px 16px;overflow:auto}
+nav a{display:block;padding:5px 12px;border-left:2px solid transparent}
+nav a[aria-current],nav a:hover{border-color:#ffc677;color:#ffe4b3;background:#ffffff0e}
+nav strong,nav small{display:block;color:#e5c68e;margin:21px 12px 8px}
+nav strong{font:normal 25px Georgia;color:white;margin-top:0}
+main{margin:0 auto 0 238px;max-width:1320px;padding:12px 4vw}
+article{padding:22px 0 42px}
+article>h1:first-of-type{font-size:40px;max-width:32ch}
+#brief>p:first-of-type{font:21px/1.5 Georgia;border-left:3px solid #b97d2a;padding-left:20px}
+th,td{padding:10px 12px}
+figure{scroll-margin-top:12px}
+dialog{background:#102d30;color:white;width:96vw;max-width:1520px;max-height:96vh;padding:12px;border:none}
+dialog::backdrop{background:#061011dd}dialog img{max-height:83vh;object-fit:contain;margin:8px auto 0}
+dialog button{background:#f8f2df;color:#102d30;padding:7px 15px;border:0;margin-right:14px;font:600 14px system-ui;cursor:pointer}
+dialog span{font:14px monospace}
+@media print{main{margin:0}dialog{display:none}}
+</style><nav aria-label="Study chapters"><strong>Project Abyss</strong>''']
+for n,(k,v) in enumerate(chapters.items()):
+    if n in (0,6,19):
+        output.append('<small>'+{0:'STUDY · 0.109',6:'PLAYTESTS',19:'EARLIER WORK'}[n]+'</small>')
+    output.append(f'<a href="#{k}">{v}</a>')
 output.append('<a href="#captures">Captures</a></nav><main>')
 for n, (key,title) in enumerate(chapters.items(),1):
     md = (source/(key+".md")).read_text()
@@ -48,10 +77,39 @@ output.append('<h1 id="captures">Abyss captures</h1>')
 for path, anchor in images.items():
     data = base64.b64encode((source/path).read_bytes()).decode()
     kind='jpeg' if path.endswith('.jpg') else 'png'
-    output.append(f'<figure id="{anchor}"><figcaption>{html.escape(path)} · <a href="#roadmap">Roadmap</a></figcaption><img loading="lazy" alt="{html.escape(path)}" src="data:image/{kind};base64,{data}"></figure>')
-output.append("</main></html>")
+    output.append(f'<figure id="{anchor}"><figcaption>{html.escape(path)} · <a href="#{sources[path]}">{chapters[sources[path]]}</a></figcaption><img loading="lazy" alt="{html.escape(path)}" src="data:image/{kind};base64,{data}"></figure>')
+output.append('''</main><dialog aria-label="Capture"><button>Close · Esc</button><span></span><img alt="Game capture"></dialog>
+<script>
+const viewer=document.querySelector('dialog')
+viewer.querySelector('button').onclick=()=>viewer.close()
+document.querySelectorAll('article a[href^="#frame"]').forEach(link=>{
+  link.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey)return
+    event.preventDefault()
+    const figure=document.getElementById(link.hash.slice(1))
+    viewer.querySelector('img').src=figure.querySelector('img').src
+    viewer.querySelector('span').textContent=link.textContent+' · '+figure.querySelector('figcaption a').textContent
+    viewer.showModal()
+  })
+})
+const links=[...document.querySelectorAll('nav a')]
+const sections=links.map(link=>document.getElementById(link.hash.slice(1)))
+let active
+function highlight(){
+ const current=links[Math.max(0,sections.findLastIndex(node=>node.getBoundingClientRect().top<100))]
+ if(current===active)return
+ active?.removeAttribute('aria-current')
+ active=current
+ current.setAttribute('aria-current','location')
+ const nav=current.parentElement
+ if(current.offsetTop<nav.scrollTop||current.offsetTop+current.offsetHeight>nav.scrollTop+nav.clientHeight)
+   nav.scrollTop=current.offsetTop-nav.clientHeight/2
+}
+addEventListener('scroll',highlight,{passive:true})
+highlight()
+</script></html>''')
 page = ''.join(output)
 for target in re.findall('href="#([^"]+)"',page):
     assert f'id="{target}"' in page, target
-Path('../Abyss-Study-0.108.html').write_text(page)
+Path('../Abyss-Study-0.109.html').write_text(page)
 print(len(chapters),"chapters",len(images),"captures")

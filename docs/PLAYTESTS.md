@@ -1756,3 +1756,21 @@ HORIZON=240 node tools/crew108.mjs
 ```
 
 For the last three browser flows repeat with BASE=1 BUILD=../Abyss-0.107.0.html and a different OUT directory. The historical packet tests cover both v1 and v2. The new crew fields are reconstructed on replay. No models changed. Mac performance, human comparisons and campaign consequences remain untested.
+
+## 0.109 · Crew decisions in the debrief
+
+Read the [current roadmap](gap51/brief.md) and [end-of-encounter findings](gap51/after.md). Run npm test, npm run build, npm run offline and node tools/standalone.js. See [build checks](evidence/core109/checks.txt). No model changes.
+
+```sh
+node tools/open109.mjs
+node tools/end109.mjs
+BASE=1 OUT=/tmp/review109a node tools/review109.mjs
+OUT=/tmp/review109d node tools/review109.mjs
+OUT=/tmp/route109 node tools/retry100.mjs
+python3 tools/study52.py
+node tools/study109.mjs
+```
+
+The paired browser test uses one v1 save, samples the last tick in Chromium and retries the crew choice without replacing the checkpoint. The earlier route retry passed at 1280 × 720 and 1024 × 600 on the intermediate build before the crew label revision. The final crew retry passed at 1280 × 720. Two anonymized internal readings motivated the explicit retry label. Full simulation runs exercised crew choices in isolation. No mission success claim follows from those trials.
+
+The cloud browser blocked direct file URL navigation. The study check used the complete standalone HTML in memory, opened and closed a capture, tested chapter navigation and a JSON download and checked internal targets. No requests left the browser. Direct local-file launch on the target Mac remains untested.

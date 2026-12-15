@@ -1,4 +1,8 @@
-# Project Abyss competitive study and gameplay roadmap
+# Evidence archive and original roadmap
+
+Read the [current decision page](brief.md) first. The entries below are historical proposals, in reverse release order. The original 0.51 assessment follows them.
+
+**0.109 · [Crew debrief](after.md)**. A replayable crew order now appears beside the earlier readings. All five crew-only trials lost the assignment.
 
 **0.108 · [Crew drill](crew.md)**. A third kit and a dry boat are competing outcomes in a playable incident. Both crews survived the sampled minute. Measure later consequences and unprompted choices before adding more roles.
 
@@ -12,11 +16,11 @@
 
 **0.103 · [Bergen watch](bergen.md)**. A late relief ship now extends the watch. The same response rule still wins every main case.
 
-**0.102 · [Current priorities](next.md)**. Watch relief has no actual relief ship. The [water comparison](water.md) tests what players can read from the formation view today.
+**0.102 · [Relief test](next.md)**. Watch relief has no actual relief ship. The [water comparison](water.md) tests what players can read from the formation view today.
 
 **0.101 · [Changing orders](dispatch.md)**. Two movement assignments and a sealed variant are playable. The captain can make a different choice on the same chart. Independent priorities and human evaluation remain open.
 
-**0.100 · [Current priorities](priorities.md)**. Both main modes repeated one assignment in 96 starts each. Test changing orders on fixed geography before further tuning the passage estimates. Older entries below preserve the evidence and proposed tests at the time.
+**0.100 · [Opening audit](priorities.md)**. Both main modes repeated one assignment in 96 starts each. Test changing orders on fixed geography before further tuning the passage estimates. Older entries below preserve the evidence and proposed tests at the time.
 
 **0.99 update** · [Earlier entry can mean later completion](routing.md). We found 42 reversals in 675 comparable forecasts. The comparison now leads with completion when both estimates are usable. The next test should measure whether players notice a changed constraint and can explain why their plan stopped working.
 
@@ -26,7 +30,7 @@
 
 **Read the studies** · [Cold Waters](cold-waters.md) · [Sea Power](sea-power.md) · [Desktop interface](interface.md) · [Scripted walkthrough](playthrough.md) · [Player decisions](decisions.md) · [World and scale](world.md)
 
-**Start with the [0.96 reassessment](current.md).** A repeat of the 0.51 Open ocean tests shows unchanged aggregate results. Convoy crossing offers more varied civilian activity and is now directly playable from the title screen. The analysis below records the original baseline and proposed gates. Release-by-release progress follows the source notes.
+**[0.96 reassessment](current.md)**. A repeat of the 0.51 Open ocean tests shows unchanged aggregate results. Convoy crossing offers more varied civilian activity and is now directly playable from the title screen. The analysis below records the original baseline and proposed gates. Release-by-release progress follows the source notes.
 
 # Why the current game feels thin
 
