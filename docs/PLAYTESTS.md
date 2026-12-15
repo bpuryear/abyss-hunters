@@ -1,5 +1,7 @@
 # Test log · 14 December 2026
 
+**[0.211 · Exterior repairs](REPAIR211.md)** · Checked corner and full views, wide-screen controls, repair completion, same-build reload and manual restart.
+
 **[0.210 · Chart review](QUIET210.md)** · Matched nine views against 0.209, verified the repair lock in both chart layouts and tested keyboard access to a long comparison.
 
 **[0.209 · Forecast timing](FORECAST209.md)** · Compared results at 22 and 60 minutes. Checked repeated gate closures, delays and input preservation.

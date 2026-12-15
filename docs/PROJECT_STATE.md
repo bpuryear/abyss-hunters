@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.211 · [Exterior repairs](REPAIR211.md)** · Keep the camera and corner instruments stable while a single leak is contained. Next, test a shared terminal crew across civilian vessels. Older save compatibility is no longer a requirement.
+
 **0.210 · [Patrol chart](QUIET210.md)** · Separated the current task from return terms, collapsed the healthy diagram and added keyboard scrolling to long forecasts.
 
 **0.209 · [Forecast timing](FORECAST209.md)** · Long patrol comparisons skip distant civilian traffic samples and presentation history. Save versions are unchanged.

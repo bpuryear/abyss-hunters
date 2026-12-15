@@ -105,3 +105,14 @@
   white-space:pre-line;
   &::first-line{font-weight:650;color:#a6e5ef}
 }
+
+/* During a stable repair the watch carries the fault, the speed dial
+   carries the order, and the support button keeps its own live timer. */
+#game.bridge.bridgeRepair.single.exterior{
+  & #top .stations button[data-act=supportDeck]:not([hidden]){
+    display:block;border-bottom-color:#a0d2c9
+  }
+  & #stage #battle :is(#faults,#repairEffect){display:none}
+  & #stage #watch strong{font:600 13px/1.45 var(--display)}
+  & #helm .instrument:has(#speedVal) .ordered{font:500 11px/12px var(--mono)}
+}

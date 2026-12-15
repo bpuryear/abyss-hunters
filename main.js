@@ -96,7 +96,7 @@ import './bridge.css'
 import './bridge-helm.css'
 import {mountRibbon} from './view-ribbon.js'
 import {mountAhead} from './ahead-ui.js'
-import {mountHelm,helmMode,helmMotion} from './helm.js'
+import {mountHelm,helmMode,helmMotion,stableRepair,repairNotice} from './helm.js'
 import {createIcons,FileText,Maximize,Menu,LocateFixed,Play,Volume2,VolumeX,Pause} from 'lucide'
 import {savePatrol,loadPatrol,decodeDock} from './save.js'
 import {clock,missionName,passageBrief,dockOrders,gateOrders,schedule} from "./operations.js"
@@ -937,10 +937,11 @@ function bridgeLayout(){
     !photo&&!station&&!focusId&&!formation&&!s.result&&!listening&&!s.battle.pending&&
     !game.classList.contains('folded')&&!$('helm').classList.contains('compact')&&
     !(inset&&game.classList.contains('wide'))&&$('crewCall').hidden&&
-    !$('battle').classList.contains('leaking')&&!s.repairing&&!s.damage
+    (s.repairing?stableRepair(s):!$('battle').classList.contains('leaking')&&!s.damage)
   const active=!!available&&!prefs.fullExterior
   const prior=document.activeElement
   game.classList.toggle('bridge',active)
+  game.classList.toggle('bridgeRepair',active&&!!s.repairing)
   $('bridgeTabs').hidden=!available
   const pin=active&&!shot&&!inWake()
   act('pinCamera').hidden=!pin
@@ -954,6 +955,14 @@ function bridgeLayout(){
     game.style.setProperty('--insetWidth',inset?'clamp(238px,21vw,320px)':'0px')
     $('conditions').textContent=[s.battle.weather,$('helmCurrent').textContent,$('groundTrack').textContent].filter(Boolean).join('  ·  ')
     if(!focusId)$('watch').firstElementChild.textContent=helmMode(s)
+    if(s.repairing){
+      // The selected lane already carries the future return terms. Keep
+      // incident history in the log and the current leak in the watch.
+      const leg=$('liveLeg').querySelector('p')
+      if(leg.textContent.includes('\n'))leg.textContent=$('objective').textContent
+      if(repairNotice($('report').textContent))$('report').hidden=true
+      if(s.battle.repairResume)$('watch').firstElementChild.textContent+=' · Repair '+s.repairing+'s'
+    }
     if($('hintText').textContent==='Drag to orbit   ·   Scroll to zoom')$('hintText').textContent=''
   }
   if(prior?.matches('button,select,input')&&!prior.getClientRects().length&&!panel.open&&!photo)
