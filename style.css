@@ -1304,13 +1304,6 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 #watchLine #eventStrip .command-warning strong{color:#ffb190}
 #watchLine #eventStrip :is(.command-tight,.command-uncertain) strong{color:#ffce86}
 
-#passageReview .autoRoute{
-  display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 8px;
-  margin-top:6px;padding:6px;background:#d3ded2;color:#183f37;font:600 13px/1.3 var(--display)
-}
-#panel #passageReview .autoRoute button{margin:0;min-height:34px;padding:5px 8px;font-size:14px}
-#passageReview .autoRoute small{grid-column:1/-1;font-size:13px;font-weight:400}
-
 #panel.paper:has(#stationReview){width:480px;padding:20px 24px}
 #stationReview header{font:600 14px var(--mono);color:#475851}
 #panel #stationReview p{margin:12px 0;font-size:16px;line-height:1.35}
@@ -1326,23 +1319,11 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 #panel #stationReview [data-act=handover]:is(:hover,:focus-visible){background:#762e17;color:white}
 #panel #stationReview footer:not(.viable) [data-act=stationSpeed]:not(:hover,:focus-visible){background:transparent;color:#38463e;border:1px solid #788177}
 
-/* Sealed watches keep one helm command beside the current watch. */
-#game.sealedHelm :is([data-act=guide],[data-act=course],[data-act=foldGuide]){display:none}
-#game.sealedHelm #watchLine [data-act=watchHelm]{
-  display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;
-  width:188px;height:38px;padding:2px 8px;gap:0 5px;white-space:nowrap;
-  border:1px solid #607a71;background:#263c38;font:600 13px/1.2 var(--display)
-}
-#watchLine [data-act=watchHelm] kbd{grid-column:2;grid-row:1/3;font:500 12px var(--mono);padding:2px 4px;border:1px solid #91a59d;border-radius:2px}
-#watchLine [data-act=watchHelm] span:last-child{font:500 11px/1.15 var(--mono);color:#b9d9cf}
-#game.sealedHelm #watchLine [data-act=watchHelm].miss{border-color:#bc7450;background:#392d25}
-#watchLine [data-act=watchHelm].miss span:last-child{color:#ffb190}
-#watchLine [data-act=watchHelm]:enabled:is(:hover,:focus-visible){outline:1px solid #b7e2d5;outline-offset:1px}
 #game.sealedHelm.folded:not(.photo){grid-template-rows:48px minmax(var(--stageMin,310px),1fr) 32px 46px auto}
 #game.sealedHelm.folded:not(.photo):has(#crewCall:not([hidden])){grid-template-rows:48px minmax(var(--stageMin,310px),1fr) 32px 92px auto}
 #game.sealedHelm.folded:not(.photo) #dispatch{grid-row:3}
 #game.sealedHelm:not(.photo) #watchLine{
-  grid-template-columns:minmax(250px,1fr) auto minmax(0,1.12fr) minmax(0,1.12fr) auto
+  grid-template-columns:minmax(250px,1fr) minmax(0,1.12fr) minmax(0,1.12fr) auto
 }
 @media(max-width:1199px){
   #game.sealedHelm #watchLine{gap:8px;padding-inline:8px}

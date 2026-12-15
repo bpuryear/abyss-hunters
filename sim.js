@@ -1,3 +1,4 @@
+import {manualOrders} from './helm-action.js'
 import {hullBed,halfLength,halfBeam} from './footprint.js'
 import {protectFleet} from './coast-motion.js'
 import {regionalBed,navigable} from './regional-bed.js'
@@ -185,11 +186,11 @@ export function order(s,key,value) {
     guide(s)
     return true
   }
-  // A regional exit selection changes the objective, leaving the helm manual.
+  // A manual exit selection changes the objective, leaving the helm manual.
   // Recorded divert orders retain their original automatic course and speed.
   if(key==='selectExit'){
     const b=s.battle
-    if(!s.single||!b?.reports166||!b.traffic||s.repairing||value!=null)return false
+    if(!s.single||!manualOrders(s)||!b.traffic||s.repairing||value!=null)return false
     switchRoute(s)
     clearWaypoint(b)
     b.report=s.goal.name+' selected. Manual helm. Heading, speed and depth orders unchanged.'

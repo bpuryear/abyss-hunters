@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {pilotDrill,encodeBattle,decodeBattle} from './single-check.js'
 import {comparePassages,passageMarkup} from './passage-review.js'
+import {projectHold,passageWindows} from './passage-window.js'
 import {step,order} from './sim.js'
 import {respond} from './combat-watch.js'
 
@@ -22,11 +23,19 @@ for(const [seed,stay,turn] of [[512345145,1304,null],[512345241,null,1317]]){
     assert.equal(state.targetSpeed,16)
     const raw=encodeBattle(state,inputs)
     const view=comparePassages(state)
-    assert.match(passageMarkup(state,view),stay?/Hold ends 21:44 · 16 s spare/:/Hold ends 21:57 · 3 s spare/)
+    if(stay)assert.match(passageMarkup(state,view),/Hold ends 21:44 · 16 s spare/)
+    assert.match(passageMarkup(state,view),/releases Auto helm/)
     if(turn)assert.match(passageMarkup(state,view),/Hold at least 96 s late/)
     else assert.doesNotMatch(passageMarkup(state,view),/s late/)
     assert.equal(view.current.finish??null,stay)
-    assert.equal(view.alternate.finish??null,turn)
+    assert.equal(view.alternate.finish,undefined)
+    const manual=decodeBattle(raw).state
+    assert.ok(order(manual,'selectExit'))
+    assert.equal(manual.targetHeading,state.targetHeading)
+    assert.equal(manual.targetSpeed,state.targetSpeed)
+    assert.equal(manual.battle.guided,false)
+    while(!manual.result&&manual.time<manual.deadline){step(manual);respond(manual)}
+    assert.equal(manual.result,'loss')
     assert.deepEqual(state,decodeBattle(raw).state)
     for(const change of [false,true]){
       const s=decodeBattle(raw).state
@@ -54,6 +63,10 @@ test('a known hold deficit survives an uncertain crossing without assuming a pil
   assert.equal(plan.current.schedule.unknown,true)
   assert.equal(plan.current.revised.minLate,55)
   assert.equal(plan.current.finish,undefined)
-  assert.equal(plan.alternate.revised.finish,1267)
+  assert.equal(plan.alternate.revised.finish,undefined)
+  const old=structuredClone(s)
+  assert.ok(order(old,'divert'))
+  const hold=old.battle.traffic.diverted?old.battle.traffic.main.hold:old.battle.traffic.alternate.hold
+  assert.equal(projectHold({...old,goal:{...old.goal,hold}},passageWindows(old)).finish,1267)
   assert.match(passageMarkup(s,plan),/After transfer · 210 s · ≥55 s late/)
 })

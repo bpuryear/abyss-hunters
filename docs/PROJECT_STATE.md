@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.191 · [Manual Sealed watch](MANUAL191.md)** · The player chooses an exit independently of helm orders. Preserve old journal semantics.
+
 **0.190 · [Exterior framing](FRAME190.md)** · Low own-boat orbit accounts for the corner HUD. Keep the camera angle and helm orders independent of the instrument layout.
 
 **0.189 · [Submerged stern wash](WASH189.md)** · The underwater pass shares the sampled course with the surface wake. It uses the interpolated boat clock and each release’s hull height.

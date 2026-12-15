@@ -2150,3 +2150,7 @@ The [close run](evidence/core189/play/report.json) and [wide run](evidence/core1
 ## 0.190 · Exterior framing
 
 [Matched stern views and test commands](FRAME190.md). The manual turn ran at 1440 × 900 and 1152 × 720. Both showed the previously obscured stern. All four wide views matched 0.189 byte for byte. The independent comparison favored the clearer silhouette but flagged the lost surface texture. 968 tests passed on Linux.
+
+## 0.191 · Manual Sealed watch
+
+[Paired exit selection and live helm check](MANUAL191.md). Selecting West preserved all three orders. A six-second run retained separate manual changes. Independent review prompted distance labels for unreachable exits.

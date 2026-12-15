@@ -85,3 +85,23 @@ test('comparing regional exits leaves the live boat and projected course unchang
     assert.deepEqual(review.alternate.projection.points,review.current.projection.points)
   }
 })
+
+test('Sealed watch journals distinguish a legacy diversion from a manual selection',()=>{
+  const s=startEncounter(15,false,0,true,'ocean112','manual')
+  const inputs=[[0,'ocean112',0,'manual']]
+  const issue=(key,value)=>{
+    assert.ok(order(s,key,value))
+    record(inputs,s,key,value)
+  }
+  issue('divert')
+  assert.equal(s.battle.guided,true)
+  assert.equal(s.targetSpeed,16)
+  assert.deepEqual(decodeBattle(encodeBattle(s,inputs)).state,s)
+  step(s)
+  respond(s)
+  const before=helm(s)
+  issue('selectExit')
+  assert.deepEqual(helm(s),before)
+  assert.equal(s.battle.guided,false)
+  assert.deepEqual(decodeBattle(encodeBattle(s,inputs)).state,s)
+})

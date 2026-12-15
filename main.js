@@ -17,10 +17,10 @@ import {unlocked,canWithdraw} from './withdrawal.js'
 import {crewMargin} from './support-cost.js'
 import {dispatchDesk} from './dispatch-desk.js'
 import './dispatch-desk.css'
-import {sealedHelm,watchHelm} from './helm-action.js'
+import {sealedHelm,manualOrders} from './helm-action.js'
 import {stationReview} from './station-review.js'
 import {commandWatch} from './command-watch.js'
-import {drawDeparture} from './ocean-choice.js'
+import {drawDeparture,isWatch} from './ocean-choice.js'
 import {convoyImpact} from './convoy-impact.js'
 import {isPilot} from './permit104.js'
 import './watch-history.css'
@@ -708,10 +708,9 @@ function start(state,restored=null){
   setCompactHelm(!!state.single&&compactWidth.matches&&prefs.compactHelm===true)
   $('game').classList.toggle('single',!!state.single)
   const sealed=sealedHelm(state)
-  const manual=!!state.battle?.reports166
+  const manual=manualOrders(state)
   $('game').classList.toggle('manualOrders',manual)
   for(const name of ['course','guide','foldGuide','waypoint'])act(name).hidden=manual
-  act('watchHelm').hidden=!sealed
   act('cuts').hidden=sealed
   $('game').classList.toggle('sealedHelm',sealed)
   $('readShip').value=''
@@ -1022,7 +1021,7 @@ function refresh(){
   $('helmOrder').hidden=!s.single
   $('eta').textContent=remaining>0?'ETA '+arrival:'On station'
   $('rangeGoal').textContent=s.single&&s.battle.bluewater?s.goal.name+' · ':''
-  const exitRange=s.battle?.reports166
+  const exitRange=manualOrders(s)
   $('range').textContent=exitRange?exitDistance(remaining):(distance()/1000).toFixed(2)+' km'
   $('range').title=exitRange?'Straight-line distance to the edge of the exit':'Distance to centre'
   $('eta').title=exitRange?'Forecast with current orders. Entry time uses the battle clock.':''
@@ -1191,7 +1190,7 @@ function refresh(){
     const via=!!s.battle.waypoint
     act('waypoint').textContent=plotting?'Cancel · Esc':via?'Move W1':'Add waypoint'
     act('waypoint').setAttribute('aria-pressed',String(plotting))
-    act('direct').hidden=!!s.battle.reports166||!via||plotting
+    act('direct').hidden=manualOrders(s)||!via||plotting
     const t=s.battle.traffic
     const closure=transitConflict(s,projection.arrival)
     const warnings=[]
@@ -1294,27 +1293,13 @@ function routeOrders(b,projection){
     $('range').textContent=projection.stopDistance+' m '+projection.stopSide+' of W1'
   }
   $('progress').hidden=g.level!==undefined
-  if(b.reports166)return
+  if(manualOrders(s))return
   const text=s.repairing?'Repairing · '+s.repairing+' s':
     onStation?stopped?(offDepth?'Holding position':'On station'):'Order stop':
     stopped&&!b.secured&&(b.duty?.mode==='berth'||b.duty?.permit==='outer')&&s.time>=60?
       (b.guided?'Resume':'Auto')+' 16 kn · Watch at risk':
     b.guided&&b.waypoint?(stopped?'Resume to W1 · 16 kn':'Manual helm · Clear W1'):
     b.guided&&!stopped?'Switch to manual helm':(s.single&&!unlocked(b)?'Head early to ':'Run to ')+g.name+' · '+(b.drive?.cooldown?'Cooling':Math.max(s.targetSpeed,16)+' kn')
-  if(sealedHelm(s)){
-    const action=watchHelm(s)
-    const button=act('watchHelm')
-    button.disabled=!action?.key
-    if(!action)return
-    const {station,detail,text}=action
-    const effect=station?'03:00 · '+(station.passes?'Pass':'Miss')+' · '+Math.ceil(station.gap)+' m':detail
-    button.firstElementChild.textContent=text
-    button.lastElementChild.textContent=effect
-    button.classList.toggle('miss',!!station&&!station.passes)
-    button.title=text+' · '+detail+(station?' · '+effect:'')+(action.key?' [A]':'')
-    button.setAttribute('aria-label',button.title)
-    return
-  }
   for(const button of [act('course'),act('guide'),act('foldGuide')]){
     button.classList.toggle('nextLeg',next)
     button.textContent=text
@@ -1324,7 +1309,7 @@ function routeOrders(b,projection){
   }
 }
 function guideOrder(){
-  if(s.battle?.reports166)return
+  if(manualOrders(s))return
   if(inside(s))order(s,'speed',0)
   else if(s.battle.guided&&!s.targetSpeed)order(s,'speed',16)
   else order(s,'guide')
@@ -1724,7 +1709,7 @@ function singleOrders(){
     <p><strong>${task}</strong></p><p>${s.battle.duty.line!=null&&!s.battle.secured?'Remote watch. Bergen must cross the chart line 500 m north of her departure. If port holds her at 01:00, be beyond 900 m from your own start at 03:00. Otherwise be within 900 m then. If she runs late, stay inside until she crosses or shore relief arrives at 04:00.':s.battle.duty.handedAt?'Assignment forfeited. Shore covers the watch.':s.battle.ocean112&&!s.battle.secured?'At 01:00 the port sets your station order. Press W to review the 03:00 check or give up mission credit for shore relief.':s.time<60?'Be within 900 m of the start at 03:00 for handover. Check for revised orders at 01:00.':s.battle.secured?'Station duty complete.':'The ring is centred on your departure position. Your position at exactly 03:00 decides the outcome.'}</p>
     <p>${next} You may switch exits.</p>
     ${s.battle.ocean112?'<p>Return holds · '+pilotTimes(s.battle.traffic)+'. '+(s.battle.duty.handedAt?'Shore duty prevents pilot transfers.':s.battle.transfer?'Fjord arrived alone. The pilot has moved.':s.battle.missedPilot?'Fjord missed the appointment. Holds unchanged.':s.battle.convoy.arrivedAt?'Pilot assignments final.':'Fjord must arrive alone by '+clock(s.battle.convoy.pilotAt)+' to swap holds. A hold in progress is protected.')+' Traffic resets a hold. Compare exits before switching.</p>':''}
-    <p>Auto helm heads straight for the exit. Set speed to zero to wait. Restore speed to leave. N advances to the next report. V changes view.</p>`
+    <p>${sealedHelm(s)?'Set heading, speed and depth at the helm. Q compares exits without changing orders.':'Auto helm heads straight for the exit. Set speed to zero to wait. Restore speed to leave.'} N advances to the next report. V changes view.</p>`
   return `<div class="briefLead">Sable · ${regions[s.battle.relief164??2].name} · 1987 <span>Clock held · ${clock(s.time)} / ${clock(s.deadline)}</span></div>
 <p><strong>Now · ${task}</strong><br>${next}</p>
 ${s.battle.survey164?'<p><strong>Sable · Watch</strong> Choose '+(s.battle.reports166?'Sonar, Radar, Periscope or Visual':'Sonar, Periscope or Visual')+' for a 12-second crew report. Each report adds one track for three game minutes. Home returns the camera to Sable. Civilian traffic stays public.</p><p>Modern GEBCO 2026 terrain via Seafloor Atlas · Generalized relief for play only.</p>':''}
@@ -1923,7 +1908,7 @@ const actions={
   shuffleBattle:()=>s.battle.ocean112?newDeparture(false):actions.single(crypto.getRandomValues(new Uint32Array(1))[0],false,0,true,s.battle.ocean111?'ocean111':s.battle.ocean110?'ocean110':s.battle.duty?.mode||(s.battle.civilianCrossing?'crossing':s.battle.bluewater?'ocean':true)),
   planner:()=>chooseEncounter(show,actions.single),
   single:(seed=1987,outer=false,watch=0,planned=true,offshore=true,helm,chartStart=false)=>{
-    if(/^ocean(?:166|172)-/.test(offshore))helm='manual'
+    if(/^ocean(?:166|172)-/.test(offshore)||isWatch(seed)&&/^ocean(?:112|158|159|160|16[45]-[0-3])$/.test(offshore))helm='manual'
     const state=startEncounter(seed,outer,watch,planned,offshore,helm)
     inset=true
     start(state)
@@ -2369,41 +2354,25 @@ const actions={
   },
   switchLane:()=>{
     if(bookingDue(s))return offerPilot()
-    if(!needsPassageReview(s)){order(s,s.battle.reports166?'selectExit':'divert');refresh();return}
+    if(!needsPassageReview(s)){order(s,manualOrders(s)?'selectExit':'divert');refresh();return}
     const comparison=comparePassages(s)
     if(!comparison)return
     show('Compare exits',passageMarkup(s,comparison,{paused,seeking,rate,reset:recentHoldLoss(s,review)}),'')
-    $('passageReview').draft={sameCourse:!!s.battle.reports166&&!s.battle.guided,goal:comparison.goal,current:comparison.current.projection,waypoint:null,proposed:comparison.alternate.projection}
+    $('passageReview').draft={sameCourse:manualOrders(s)&&!s.battle.guided,goal:comparison.goal,current:comparison.current.projection,waypoint:null,proposed:comparison.alternate.projection}
     refresh()
     const title=panel.querySelector('h2')
     title.tabIndex=-1
     title.focus({preventScroll:true})
-    const auto=panel.querySelector('[data-act=autoPassage]')
-    if(auto)auto.onclick=e=>{
-      e.stopPropagation()
-      if(!panel.open||!panel.contains(auto)||auto.disabled||s.battle.guided||inside(s)||s.repairing)return
-      auto.disabled=true
-      cancelSeek()
-      panel.close()
-      guideOrder()
-    }
     const confirm=act('confirmPassage')
     confirm.onclick=e=>{
       e.stopPropagation()
       if(!panel.open||!panel.contains(confirm)||confirm.disabled)return
       confirm.disabled=true
       cancelSeek()
-      order(s,s.battle.reports166?'selectExit':'divert')
+      order(s,manualOrders(s)?'selectExit':'divert')
       panel.close()
       refresh()
     }
-  },
-  watchHelm:()=>{
-    const action=watchHelm(s)
-    if(!action?.key)return
-    cancelSeek()
-    order(s,action.key,action.value)
-    refresh()
   },
   guide:guideOrder,
   course:()=>{
@@ -2431,13 +2400,13 @@ const actions={
   },
   clearMeasure:()=>{endMeasure();ruler.clear();refresh()},
   waypoint:()=>{
-    if(s.battle?.reports166)return
+    if(manualOrders(s))return
     if($('map').classList.contains('overview'))map.adjust('reset',s)
     plotting=!plotting
     plotError=''
     refresh()
   },
-  direct:()=>{if(s.battle.reports166)return;if(s.battle.bluewater)return proposeDetour(null);order(s,'waypoint',null);refresh()},
+  direct:()=>{if(manualOrders(s))return;if(s.battle.bluewater)return proposeDetour(null);order(s,'waypoint',null);refresh()},
   chart:()=>{view(false);refresh()},
   external:async(opening=false)=>{
     leaveStation()
@@ -2713,12 +2682,6 @@ document.onkeydown=e=>{
     needsPassageReview(s)&&!isPilot(s.battle.duty)&&!e.target.closest('select,textarea,input,[contenteditable]')){
     e.preventDefault()
     actions.switchLane()
-    return
-  }
-  if(e.code==='KeyA'&&sealedHelm(s)&&!plotting&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey&&
-    !e.target.closest('select,textarea,input:not([type=range]),[contenteditable]')){
-    e.preventDefault()
-    actions.watchHelm()
     return
   }
   if(e.code==='KeyR'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!plotting&&(external?formationOrigin:chartOrigin)){
