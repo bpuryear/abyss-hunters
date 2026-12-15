@@ -1,0 +1,4525 @@
+{
+  "method": "Cloned civilian formation, pilotAt 660 vs 1020. One tick per second from 1 through 1320 using scheduledTraffic. Occupancy measures any convoy centre inside Outer after movement. Inclusive intervals. onlyEarly and onlyLate give start seconds with 12 consecutive clear samples unique to that appointment. Shifts are early minus late. Spacing is minimum pairwise centre distance between convoy members, rounded down to 0.1 m. No player voyage, other traffic, mission rules or collision model. Quiet means no scheduled breakdown. Seed 1987 excluded from totals.",
+  "all": {
+    "cases": 96,
+    "earlySplit": 41,
+    "lateSplit": 0,
+    "earlyOccupied": 75,
+    "lateOccupied": 75,
+    "changed": 30,
+    "earlyLaterArrival": 30,
+    "earlySoonerArrival": 0,
+    "uniqueEarlyStarts": 30,
+    "uniqueLateStarts": 30,
+    "bothDirections": 30,
+    "minSpacingMetres": 956.7
+  },
+  "quiet": {
+    "cases": 53,
+    "earlySplit": 0,
+    "lateSplit": 0,
+    "earlyOccupied": 44,
+    "lateOccupied": 44,
+    "changed": 0,
+    "earlyLaterArrival": 0,
+    "earlySoonerArrival": 0,
+    "uniqueEarlyStarts": 0,
+    "uniqueLateStarts": 0,
+    "bothDirections": 0,
+    "minSpacingMetres": 956.7
+  },
+  "breakdown": {
+    "cases": 43,
+    "earlySplit": 41,
+    "lateSplit": 0,
+    "earlyOccupied": 31,
+    "lateOccupied": 31,
+    "changed": 30,
+    "earlyLaterArrival": 30,
+    "earlySoonerArrival": 0,
+    "uniqueEarlyStarts": 30,
+    "uniqueLateStarts": 30,
+    "bothDirections": 30,
+    "minSpacingMetres": 966.7
+  },
+  "showcase": {
+    "seed": 1987,
+    "service": 201,
+    "originalPilot": 660,
+    "early": {
+      "pilotAt": 660,
+      "arrivedAt": 643,
+      "splitAt": 210,
+      "first": 996,
+      "last": 1120,
+      "occupied": [
+        [
+          996,
+          1120
+        ]
+      ],
+      "entrants": [
+        "Bergen"
+      ],
+      "minSpacingMetres": 969.3,
+      "possibleStarts": 1173
+    },
+    "late": {
+      "pilotAt": 1020,
+      "arrivedAt": 775,
+      "splitAt": null,
+      "first": 929,
+      "last": 1044,
+      "occupied": [
+        [
+          929,
+          1044
+        ]
+      ],
+      "entrants": [
+        "Bergen"
+      ],
+      "minSpacingMetres": 969,
+      "possibleStarts": 1182
+    },
+    "firstShift": 67,
+    "lastShift": 76,
+    "occupancyChanged": true,
+    "onlyEarly": [
+      [
+        918,
+        984
+      ]
+    ],
+    "onlyLate": [
+      [
+        1045,
+        1120
+      ]
+    ]
+  },
+  "rows": [
+    {
+      "seed": 1,
+      "service": 203,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": 209,
+        "first": 976,
+        "last": 1100,
+        "occupied": [
+          [
+            976,
+            1100
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 969.3,
+        "possibleStarts": 1173
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 757,
+        "splitAt": null,
+        "first": 910,
+        "last": 1025,
+        "occupied": [
+          [
+            910,
+            1025
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 969.6,
+        "possibleStarts": 1182
+      },
+      "firstShift": 66,
+      "lastShift": 75,
+      "occupancyChanged": true,
+      "onlyEarly": [
+        [
+          899,
+          964
+        ]
+      ],
+      "onlyLate": [
+        [
+          1026,
+          1100
+        ]
+      ]
+    },
+    {
+      "seed": 2,
+      "service": 198,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 643,
+        "splitAt": 211,
+        "first": 1011,
+        "last": 1088,
+        "occupied": [
+          [
+            1011,
+            1088
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 968.4,
+        "possibleStarts": 1220
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 779,
+        "splitAt": null,
+        "first": 943,
+        "last": 1015,
+        "occupied": [
+          [
+            943,
+            1015
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 967,
+        "possibleStarts": 1225
+      },
+      "firstShift": 68,
+      "lastShift": 73,
+      "occupancyChanged": true,
+      "onlyEarly": [
+        [
+          932,
+          999
+        ]
+      ],
+      "onlyLate": [
+        [
+          1016,
+          1088
+        ]
+      ]
+    },
+    {
+      "seed": 3,
+      "service": 0,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 726,
+        "splitAt": null,
+        "first": 910,
+        "last": 916,
+        "occupied": [
+          [
+            910,
+            916
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 967.7,
+        "possibleStarts": 1291
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 726,
+        "splitAt": null,
+        "first": 910,
+        "last": 916,
+        "occupied": [
+          [
+            910,
+            916
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 967.7,
+        "possibleStarts": 1291
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 4,
+      "service": 177,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": 257,
+        "first": 953,
+        "last": 1072,
+        "occupied": [
+          [
+            953,
+            1072
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 968.5,
+        "possibleStarts": 1178
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 739,
+        "splitAt": null,
+        "first": 892,
+        "last": 1001,
+        "occupied": [
+          [
+            892,
+            1001
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 968.5,
+        "possibleStarts": 1188
+      },
+      "firstShift": 61,
+      "lastShift": 71,
+      "occupancyChanged": true,
+      "onlyEarly": [
+        [
+          881,
+          941
+        ]
+      ],
+      "onlyLate": [
+        [
+          1002,
+          1072
+        ]
+      ]
+    },
+    {
+      "seed": 5,
+      "service": 0,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1309
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1309
+      },
+      "firstShift": null,
+      "lastShift": null,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 6,
+      "service": 208,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": 306,
+        "first": 987,
+        "last": 1110,
+        "occupied": [
+          [
+            987,
+            1110
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 967.5,
+        "possibleStarts": 1174
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 774,
+        "splitAt": null,
+        "first": 931,
+        "last": 1044,
+        "occupied": [
+          [
+            931,
+            1044
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 967.5,
+        "possibleStarts": 1184
+      },
+      "firstShift": 56,
+      "lastShift": 66,
+      "occupancyChanged": true,
+      "onlyEarly": [
+        [
+          920,
+          975
+        ]
+      ],
+      "onlyLate": [
+        [
+          1045,
+          1110
+        ]
+      ]
+    },
+    {
+      "seed": 7,
+      "service": 0,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 764,
+        "last": 855,
+        "occupied": [
+          [
+            764,
+            855
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1206
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 764,
+        "last": 855,
+        "occupied": [
+          [
+            764,
+            855
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1206
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 8,
+      "service": 0,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 721,
+        "splitAt": null,
+        "first": 875,
+        "last": 940,
+        "occupied": [
+          [
+            875,
+            940
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 968.4,
+        "possibleStarts": 1232
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 721,
+        "splitAt": null,
+        "first": 875,
+        "last": 940,
+        "occupied": [
+          [
+            875,
+            940
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 968.4,
+        "possibleStarts": 1232
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 9,
+      "service": 0,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 758,
+        "last": 874,
+        "occupied": [
+          [
+            758,
+            874
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1181
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 758,
+        "last": 874,
+        "occupied": [
+          [
+            758,
+            874
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1181
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 10,
+      "service": 0,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 787,
+        "last": 823,
+        "occupied": [
+          [
+            787,
+            823
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1261
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 787,
+        "last": 823,
+        "occupied": [
+          [
+            787,
+            823
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1261
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 11,
+      "service": 0,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1309
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1309
+      },
+      "firstShift": null,
+      "lastShift": null,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 12,
+      "service": 209,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 643,
+        "splitAt": 215,
+        "first": 1015,
+        "last": 1125,
+        "occupied": [
+          [
+            1015,
+            1125
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 969,
+        "possibleStarts": 1187
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 794,
+        "splitAt": null,
+        "first": 948,
+        "last": 1049,
+        "occupied": [
+          [
+            948,
+            1049
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 968.3,
+        "possibleStarts": 1196
+      },
+      "firstShift": 67,
+      "lastShift": 76,
+      "occupancyChanged": true,
+      "onlyEarly": [
+        [
+          937,
+          1003
+        ]
+      ],
+      "onlyLate": [
+        [
+          1050,
+          1125
+        ]
+      ]
+    },
+    {
+      "seed": 13,
+      "service": 0,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 655,
+        "splitAt": null,
+        "first": 806,
+        "last": 921,
+        "occupied": [
+          [
+            806,
+            921
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.3,
+        "possibleStarts": 1182
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 655,
+        "splitAt": null,
+        "first": 806,
+        "last": 921,
+        "occupied": [
+          [
+            806,
+            921
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.3,
+        "possibleStarts": 1182
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 14,
+      "service": 0,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 760,
+        "last": 876,
+        "occupied": [
+          [
+            760,
+            876
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1181
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 760,
+        "last": 876,
+        "occupied": [
+          [
+            760,
+            876
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1181
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 15,
+      "service": 184,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 643,
+        "splitAt": 261,
+        "first": 1010,
+        "last": 1085,
+        "occupied": [
+          [
+            1010,
+            1085
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 969.1,
+        "possibleStarts": 1222
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 779,
+        "splitAt": null,
+        "first": 945,
+        "last": 1014,
+        "occupied": [
+          [
+            945,
+            1014
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 969.3,
+        "possibleStarts": 1228
+      },
+      "firstShift": 65,
+      "lastShift": 71,
+      "occupancyChanged": true,
+      "onlyEarly": [
+        [
+          934,
+          998
+        ]
+      ],
+      "onlyLate": [
+        [
+          1015,
+          1085
+        ]
+      ]
+    },
+    {
+      "seed": 16,
+      "service": 219,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": 315,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 967.3,
+        "possibleStarts": 1309
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 785,
+        "splitAt": null,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 967.3,
+        "possibleStarts": 1309
+      },
+      "firstShift": null,
+      "lastShift": null,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 17,
+      "service": 214,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": 314,
+        "first": 988,
+        "last": 1106,
+        "occupied": [
+          [
+            988,
+            1106
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 967.4,
+        "possibleStarts": 1179
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 780,
+        "splitAt": null,
+        "first": 934,
+        "last": 1042,
+        "occupied": [
+          [
+            934,
+            1042
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 967.3,
+        "possibleStarts": 1189
+      },
+      "firstShift": 54,
+      "lastShift": 64,
+      "occupancyChanged": true,
+      "onlyEarly": [
+        [
+          923,
+          976
+        ]
+      ],
+      "onlyLate": [
+        [
+          1043,
+          1106
+        ]
+      ]
+    },
+    {
+      "seed": 18,
+      "service": 210,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 733,
+        "splitAt": 400,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 968,
+        "possibleStarts": 1309
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 806,
+        "splitAt": null,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 968,
+        "possibleStarts": 1309
+      },
+      "firstShift": null,
+      "lastShift": null,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 19,
+      "service": 0,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": 794,
+        "last": 910,
+        "occupied": [
+          [
+            794,
+            910
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1181
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": 794,
+        "last": 910,
+        "occupied": [
+          [
+            794,
+            910
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1181
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 20,
+      "service": 189,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": 177,
+        "first": 967,
+        "last": 1063,
+        "occupied": [
+          [
+            967,
+            1063
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 969.9,
+        "possibleStarts": 1201
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 742,
+        "splitAt": null,
+        "first": 900,
+        "last": 988,
+        "occupied": [
+          [
+            900,
+            988
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 970.2,
+        "possibleStarts": 1209
+      },
+      "firstShift": 67,
+      "lastShift": 75,
+      "occupancyChanged": true,
+      "onlyEarly": [
+        [
+          889,
+          955
+        ]
+      ],
+      "onlyLate": [
+        [
+          989,
+          1063
+        ]
+      ]
+    },
+    {
+      "seed": 21,
+      "service": 172,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 692,
+        "splitAt": 304,
+        "first": 967,
+        "last": 1030,
+        "occupied": [
+          [
+            967,
+            1030
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 969,
+        "possibleStarts": 1234
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 733,
+        "splitAt": null,
+        "first": 904,
+        "last": 962,
+        "occupied": [
+          [
+            904,
+            962
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 969.1,
+        "possibleStarts": 1239
+      },
+      "firstShift": 63,
+      "lastShift": 68,
+      "occupancyChanged": true,
+      "onlyEarly": [
+        [
+          893,
+          955
+        ]
+      ],
+      "onlyLate": [
+        [
+          963,
+          1030
+        ]
+      ]
+    },
+    {
+      "seed": 22,
+      "service": 168,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": 228,
+        "first": 944,
+        "last": 1066,
+        "occupied": [
+          [
+            944,
+            1066
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 969,
+        "possibleStarts": 1175
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 727,
+        "splitAt": null,
+        "first": 880,
+        "last": 993,
+        "occupied": [
+          [
+            880,
+            993
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 969.1,
+        "possibleStarts": 1184
+      },
+      "firstShift": 64,
+      "lastShift": 73,
+      "occupancyChanged": true,
+      "onlyEarly": [
+        [
+          869,
+          932
+        ]
+      ],
+      "onlyLate": [
+        [
+          994,
+          1066
+        ]
+      ]
+    },
+    {
+      "seed": 23,
+      "service": 0,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 724,
+        "splitAt": null,
+        "first": 894,
+        "last": 924,
+        "occupied": [
+          [
+            894,
+            924
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 968.1,
+        "possibleStarts": 1267
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 724,
+        "splitAt": null,
+        "first": 894,
+        "last": 924,
+        "occupied": [
+          [
+            894,
+            924
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 968.1,
+        "possibleStarts": 1267
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 24,
+      "service": 199,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": 277,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 968.1,
+        "possibleStarts": 1309
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 761,
+        "splitAt": null,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 968.1,
+        "possibleStarts": 1309
+      },
+      "firstShift": null,
+      "lastShift": null,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 25,
+      "service": 0,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 761,
+        "last": 862,
+        "occupied": [
+          [
+            761,
+            862
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1196
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 761,
+        "last": 862,
+        "occupied": [
+          [
+            761,
+            862
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1196
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 26,
+      "service": 0,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 763,
+        "last": 878,
+        "occupied": [
+          [
+            763,
+            878
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1182
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 763,
+        "last": 878,
+        "occupied": [
+          [
+            763,
+            878
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1182
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 27,
+      "service": 173,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": 324,
+        "first": 953,
+        "last": 1077,
+        "occupied": [
+          [
+            953,
+            1077
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 967.2,
+        "possibleStarts": 1173
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 745,
+        "splitAt": null,
+        "first": 899,
+        "last": 1014,
+        "occupied": [
+          [
+            899,
+            1014
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 966.9,
+        "possibleStarts": 1182
+      },
+      "firstShift": 54,
+      "lastShift": 63,
+      "occupancyChanged": true,
+      "onlyEarly": [
+        [
+          888,
+          941
+        ]
+      ],
+      "onlyLate": [
+        [
+          1015,
+          1077
+        ]
+      ]
+    },
+    {
+      "seed": 28,
+      "service": 0,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 727,
+        "splitAt": null,
+        "first": 884,
+        "last": 953,
+        "occupied": [
+          [
+            884,
+            953
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 967.2,
+        "possibleStarts": 1228
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 727,
+        "splitAt": null,
+        "first": 884,
+        "last": 953,
+        "occupied": [
+          [
+            884,
+            953
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 967.2,
+        "possibleStarts": 1228
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 29,
+      "service": 0,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1309
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1309
+      },
+      "firstShift": null,
+      "lastShift": null,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 30,
+      "service": 0,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 759,
+        "last": 869,
+        "occupied": [
+          [
+            759,
+            869
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1187
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 759,
+        "last": 869,
+        "occupied": [
+          [
+            759,
+            869
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1187
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 31,
+      "service": 0,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1309
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1309
+      },
+      "firstShift": null,
+      "lastShift": null,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 32,
+      "service": 0,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": 794,
+        "last": 910,
+        "occupied": [
+          [
+            794,
+            910
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1181
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": 794,
+        "last": 910,
+        "occupied": [
+          [
+            794,
+            910
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1181
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 33,
+      "service": 174,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 716,
+        "splitAt": 236,
+        "first": 957,
+        "last": 1051,
+        "occupied": [
+          [
+            957,
+            1051
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 968.9,
+        "possibleStarts": 1203
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 737,
+        "splitAt": null,
+        "first": 897,
+        "last": 982,
+        "occupied": [
+          [
+            897,
+            982
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 969,
+        "possibleStarts": 1212
+      },
+      "firstShift": 60,
+      "lastShift": 69,
+      "occupancyChanged": true,
+      "onlyEarly": [
+        [
+          886,
+          945
+        ]
+      ],
+      "onlyLate": [
+        [
+          983,
+          1051
+        ]
+      ]
+    },
+    {
+      "seed": 34,
+      "service": 0,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": 792,
+        "last": 909,
+        "occupied": [
+          [
+            792,
+            909
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1180
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": 792,
+        "last": 909,
+        "occupied": [
+          [
+            792,
+            909
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1180
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 35,
+      "service": 0,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": 790,
+        "last": 905,
+        "occupied": [
+          [
+            790,
+            905
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1182
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": 790,
+        "last": 905,
+        "occupied": [
+          [
+            790,
+            905
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1182
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 36,
+      "service": 200,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": 284,
+        "first": 1015,
+        "last": 1033,
+        "occupied": [
+          [
+            1015,
+            1033
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 967.9,
+        "possibleStarts": 1279
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 763,
+        "splitAt": null,
+        "first": 953,
+        "last": 970,
+        "occupied": [
+          [
+            953,
+            970
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 967.9,
+        "possibleStarts": 1280
+      },
+      "firstShift": 62,
+      "lastShift": 63,
+      "occupancyChanged": true,
+      "onlyEarly": [
+        [
+          942,
+          970
+        ]
+      ],
+      "onlyLate": [
+        [
+          1004,
+          1033
+        ]
+      ]
+    },
+    {
+      "seed": 37,
+      "service": 184,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": 333,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 967,
+        "possibleStarts": 1309
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 756,
+        "splitAt": null,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 966.8,
+        "possibleStarts": 1309
+      },
+      "firstShift": null,
+      "lastShift": null,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 38,
+      "service": 0,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 717,
+        "splitAt": null,
+        "first": 857,
+        "last": 962,
+        "occupied": [
+          [
+            857,
+            962
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 967.8,
+        "possibleStarts": 1192
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 717,
+        "splitAt": null,
+        "first": 857,
+        "last": 962,
+        "occupied": [
+          [
+            857,
+            962
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 967.8,
+        "possibleStarts": 1192
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 39,
+      "service": 175,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": 330,
+        "first": 958,
+        "last": 1081,
+        "occupied": [
+          [
+            958,
+            1081
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 967.1,
+        "possibleStarts": 1174
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 748,
+        "splitAt": null,
+        "first": 905,
+        "last": 1019,
+        "occupied": [
+          [
+            905,
+            1019
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 966.8,
+        "possibleStarts": 1183
+      },
+      "firstShift": 53,
+      "lastShift": 62,
+      "occupancyChanged": true,
+      "onlyEarly": [
+        [
+          894,
+          946
+        ]
+      ],
+      "onlyLate": [
+        [
+          1020,
+          1081
+        ]
+      ]
+    },
+    {
+      "seed": 40,
+      "service": 0,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 759,
+        "last": 876,
+        "occupied": [
+          [
+            759,
+            876
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1180
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 759,
+        "last": 876,
+        "occupied": [
+          [
+            759,
+            876
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1180
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 41,
+      "service": 206,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": 196,
+        "first": 994,
+        "last": 1063,
+        "occupied": [
+          [
+            994,
+            1063
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 969.5,
+        "possibleStarts": 1228
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 758,
+        "splitAt": null,
+        "first": 926,
+        "last": 989,
+        "occupied": [
+          [
+            926,
+            989
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 969.8,
+        "possibleStarts": 1234
+      },
+      "firstShift": 68,
+      "lastShift": 74,
+      "occupancyChanged": true,
+      "onlyEarly": [
+        [
+          915,
+          982
+        ]
+      ],
+      "onlyLate": [
+        [
+          990,
+          1063
+        ]
+      ]
+    },
+    {
+      "seed": 42,
+      "service": 189,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": 248,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 968.6,
+        "possibleStarts": 1309
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 748,
+        "splitAt": null,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 968.7,
+        "possibleStarts": 1309
+      },
+      "firstShift": null,
+      "lastShift": null,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 43,
+      "service": 0,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 759,
+        "last": 868,
+        "occupied": [
+          [
+            759,
+            868
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1188
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 759,
+        "last": 868,
+        "occupied": [
+          [
+            759,
+            868
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1188
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 44,
+      "service": 0,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1309
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1309
+      },
+      "firstShift": null,
+      "lastShift": null,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 45,
+      "service": 0,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": 793,
+        "last": 910,
+        "occupied": [
+          [
+            793,
+            910
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1180
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": 793,
+        "last": 910,
+        "occupied": [
+          [
+            793,
+            910
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1180
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 46,
+      "service": 0,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 766,
+        "last": 852,
+        "occupied": [
+          [
+            766,
+            852
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1211
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 766,
+        "last": 852,
+        "occupied": [
+          [
+            766,
+            852
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1211
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 47,
+      "service": 0,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": 792,
+        "last": 908,
+        "occupied": [
+          [
+            792,
+            908
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1181
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": 792,
+        "last": 908,
+        "occupied": [
+          [
+            792,
+            908
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1181
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 48,
+      "service": 0,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 720,
+        "splitAt": null,
+        "first": 860,
+        "last": 978,
+        "occupied": [
+          [
+            860,
+            978
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 967.4,
+        "possibleStarts": 1179
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 720,
+        "splitAt": null,
+        "first": 860,
+        "last": 978,
+        "occupied": [
+          [
+            860,
+            978
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 967.4,
+        "possibleStarts": 1179
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 49,
+      "service": 185,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 612,
+        "splitAt": 340,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 966.9,
+        "possibleStarts": 1309
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 758,
+        "splitAt": null,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 966.7,
+        "possibleStarts": 1309
+      },
+      "firstShift": null,
+      "lastShift": null,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 50,
+      "service": 0,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1309
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1309
+      },
+      "firstShift": null,
+      "lastShift": null,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 51,
+      "service": 216,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 643,
+        "splitAt": 211,
+        "first": 1016,
+        "last": 1121,
+        "occupied": [
+          [
+            1016,
+            1121
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 968.9,
+        "possibleStarts": 1192
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 794,
+        "splitAt": null,
+        "first": 949,
+        "last": 1046,
+        "occupied": [
+          [
+            949,
+            1046
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 968,
+        "possibleStarts": 1200
+      },
+      "firstShift": 67,
+      "lastShift": 75,
+      "occupancyChanged": true,
+      "onlyEarly": [
+        [
+          938,
+          1004
+        ]
+      ],
+      "onlyLate": [
+        [
+          1047,
+          1121
+        ]
+      ]
+    },
+    {
+      "seed": 52,
+      "service": 212,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": 204,
+        "first": 986,
+        "last": 1109,
+        "occupied": [
+          [
+            986,
+            1109
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 969.4,
+        "possibleStarts": 1174
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 764,
+        "splitAt": null,
+        "first": 920,
+        "last": 1034,
+        "occupied": [
+          [
+            920,
+            1034
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 969.7,
+        "possibleStarts": 1183
+      },
+      "firstShift": 66,
+      "lastShift": 75,
+      "occupancyChanged": true,
+      "onlyEarly": [
+        [
+          909,
+          974
+        ]
+      ],
+      "onlyLate": [
+        [
+          1035,
+          1109
+        ]
+      ]
+    },
+    {
+      "seed": 53,
+      "service": 0,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 711,
+        "splitAt": null,
+        "first": 850,
+        "last": 971,
+        "occupied": [
+          [
+            850,
+            971
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 967.7,
+        "possibleStarts": 1176
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 711,
+        "splitAt": null,
+        "first": 850,
+        "last": 971,
+        "occupied": [
+          [
+            850,
+            971
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 967.7,
+        "possibleStarts": 1176
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 54,
+      "service": 0,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 776,
+        "last": 837,
+        "occupied": [
+          [
+            776,
+            837
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1236
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 776,
+        "last": 837,
+        "occupied": [
+          [
+            776,
+            837
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1236
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 55,
+      "service": 0,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1309
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1309
+      },
+      "firstShift": null,
+      "lastShift": null,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 56,
+      "service": 0,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 759,
+        "last": 867,
+        "occupied": [
+          [
+            759,
+            867
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1189
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 759,
+        "last": 867,
+        "occupied": [
+          [
+            759,
+            867
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1189
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 57,
+      "service": 0,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1309
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1309
+      },
+      "firstShift": null,
+      "lastShift": null,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 58,
+      "service": 0,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 761,
+        "last": 878,
+        "occupied": [
+          [
+            761,
+            878
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1180
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 761,
+        "last": 878,
+        "occupied": [
+          [
+            761,
+            878
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1180
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 59,
+      "service": 0,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 767,
+        "last": 851,
+        "occupied": [
+          [
+            767,
+            851
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1213
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 767,
+        "last": 851,
+        "occupied": [
+          [
+            767,
+            851
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1213
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 60,
+      "service": 0,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": 791,
+        "last": 908,
+        "occupied": [
+          [
+            791,
+            908
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1180
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": 791,
+        "last": 908,
+        "occupied": [
+          [
+            791,
+            908
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1180
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 61,
+      "service": 175,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 643,
+        "splitAt": 215,
+        "first": 981,
+        "last": 1103,
+        "occupied": [
+          [
+            981,
+            1103
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 968.7,
+        "possibleStarts": 1175
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 763,
+        "splitAt": null,
+        "first": 915,
+        "last": 1027,
+        "occupied": [
+          [
+            915,
+            1027
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 967.4,
+        "possibleStarts": 1185
+      },
+      "firstShift": 66,
+      "lastShift": 76,
+      "occupancyChanged": true,
+      "onlyEarly": [
+        [
+          904,
+          969
+        ]
+      ],
+      "onlyLate": [
+        [
+          1028,
+          1103
+        ]
+      ]
+    },
+    {
+      "seed": 62,
+      "service": 170,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 612,
+        "splitAt": 215,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 969.2,
+        "possibleStarts": 1309
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 728,
+        "splitAt": null,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 969.4,
+        "possibleStarts": 1309
+      },
+      "firstShift": null,
+      "lastShift": null,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 63,
+      "service": 206,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 760,
+        "splitAt": 271,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 969,
+        "possibleStarts": 1309
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 801,
+        "splitAt": null,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 969.3,
+        "possibleStarts": 1309
+      },
+      "firstShift": null,
+      "lastShift": null,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 64,
+      "service": 0,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": 794,
+        "last": 892,
+        "occupied": [
+          [
+            794,
+            892
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1199
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": 794,
+        "last": 892,
+        "occupied": [
+          [
+            794,
+            892
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1199
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 65,
+      "service": 0,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 762,
+        "last": 878,
+        "occupied": [
+          [
+            762,
+            878
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1181
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 762,
+        "last": 878,
+        "occupied": [
+          [
+            762,
+            878
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1181
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 66,
+      "service": 180,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 643,
+        "splitAt": 312,
+        "first": 991,
+        "last": 1115,
+        "occupied": [
+          [
+            991,
+            1115
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 968,
+        "possibleStarts": 1173
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 779,
+        "splitAt": null,
+        "first": 932,
+        "last": 1047,
+        "occupied": [
+          [
+            932,
+            1047
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 968,
+        "possibleStarts": 1182
+      },
+      "firstShift": 59,
+      "lastShift": 68,
+      "occupancyChanged": true,
+      "onlyEarly": [
+        [
+          921,
+          979
+        ]
+      ],
+      "onlyLate": [
+        [
+          1048,
+          1115
+        ]
+      ]
+    },
+    {
+      "seed": 67,
+      "service": 176,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 643,
+        "splitAt": 311,
+        "first": 1007,
+        "last": 1069,
+        "occupied": [
+          [
+            1007,
+            1069
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 968,
+        "possibleStarts": 1235
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 775,
+        "splitAt": null,
+        "first": 947,
+        "last": 1003,
+        "occupied": [
+          [
+            947,
+            1003
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 968,
+        "possibleStarts": 1241
+      },
+      "firstShift": 60,
+      "lastShift": 66,
+      "occupancyChanged": true,
+      "onlyEarly": [
+        [
+          936,
+          995
+        ]
+      ],
+      "onlyLate": [
+        [
+          1004,
+          1069
+        ]
+      ]
+    },
+    {
+      "seed": 68,
+      "service": 171,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 744,
+        "splitAt": null,
+        "first": 897,
+        "last": 1010,
+        "occupied": [
+          [
+            897,
+            1010
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 967.3,
+        "possibleStarts": 1184
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 744,
+        "splitAt": null,
+        "first": 897,
+        "last": 1010,
+        "occupied": [
+          [
+            897,
+            1010
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 967.3,
+        "possibleStarts": 1184
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 69,
+      "service": 207,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": 176,
+        "first": 977,
+        "last": 1092,
+        "occupied": [
+          [
+            977,
+            1092
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 969.9,
+        "possibleStarts": 1182
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 758,
+        "splitAt": null,
+        "first": 910,
+        "last": 1016,
+        "occupied": [
+          [
+            910,
+            1016
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 970.2,
+        "possibleStarts": 1191
+      },
+      "firstShift": 67,
+      "lastShift": 76,
+      "occupancyChanged": true,
+      "onlyEarly": [
+        [
+          899,
+          965
+        ]
+      ],
+      "onlyLate": [
+        [
+          1017,
+          1092
+        ]
+      ]
+    },
+    {
+      "seed": 70,
+      "service": 202,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": 174,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 969.9,
+        "possibleStarts": 1309
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 753,
+        "splitAt": null,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 970.2,
+        "possibleStarts": 1309
+      },
+      "firstShift": null,
+      "lastShift": null,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 71,
+      "service": 186,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": 227,
+        "first": 962,
+        "last": 1087,
+        "occupied": [
+          [
+            962,
+            1087
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 969,
+        "possibleStarts": 1172
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 743,
+        "splitAt": null,
+        "first": 898,
+        "last": 1013,
+        "occupied": [
+          [
+            898,
+            1013
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 969.2,
+        "possibleStarts": 1182
+      },
+      "firstShift": 64,
+      "lastShift": 74,
+      "occupancyChanged": true,
+      "onlyEarly": [
+        [
+          887,
+          950
+        ]
+      ],
+      "onlyLate": [
+        [
+          1014,
+          1087
+        ]
+      ]
+    },
+    {
+      "seed": 72,
+      "service": 181,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": 225,
+        "first": 965,
+        "last": 1052,
+        "occupied": [
+          [
+            965,
+            1052
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 969.1,
+        "possibleStarts": 1210
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 739,
+        "splitAt": null,
+        "first": 900,
+        "last": 980,
+        "occupied": [
+          [
+            900,
+            980
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 969.2,
+        "possibleStarts": 1217
+      },
+      "firstShift": 65,
+      "lastShift": 72,
+      "occupancyChanged": true,
+      "onlyEarly": [
+        [
+          889,
+          953
+        ]
+      ],
+      "onlyLate": [
+        [
+          981,
+          1052
+        ]
+      ]
+    },
+    {
+      "seed": 73,
+      "service": 0,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 724,
+        "splitAt": null,
+        "first": 861,
+        "last": 983,
+        "occupied": [
+          [
+            861,
+            983
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 968.1,
+        "possibleStarts": 1175
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 724,
+        "splitAt": null,
+        "first": 861,
+        "last": 983,
+        "occupied": [
+          [
+            861,
+            983
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 968.1,
+        "possibleStarts": 1175
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 74,
+      "service": 0,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 758,
+        "last": 872,
+        "occupied": [
+          [
+            758,
+            872
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1183
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 758,
+        "last": 872,
+        "occupied": [
+          [
+            758,
+            872
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1183
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 75,
+      "service": 208,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": 273,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 968.2,
+        "possibleStarts": 1309
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 769,
+        "splitAt": null,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 968.2,
+        "possibleStarts": 1309
+      },
+      "firstShift": null,
+      "lastShift": null,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 76,
+      "service": 0,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": 796,
+        "last": 910,
+        "occupied": [
+          [
+            796,
+            910
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1183
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": 796,
+        "last": 910,
+        "occupied": [
+          [
+            796,
+            910
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1183
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 77,
+      "service": 0,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": 794,
+        "last": 891,
+        "occupied": [
+          [
+            794,
+            891
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1200
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": 794,
+        "last": 891,
+        "occupied": [
+          [
+            794,
+            891
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1200
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 78,
+      "service": 0,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 761,
+        "last": 878,
+        "occupied": [
+          [
+            761,
+            878
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1180
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 761,
+        "last": 878,
+        "occupied": [
+          [
+            761,
+            878
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1180
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 79,
+      "service": 0,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 759,
+        "last": 875,
+        "occupied": [
+          [
+            759,
+            875
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1181
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 759,
+        "last": 875,
+        "occupied": [
+          [
+            759,
+            875
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1181
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 80,
+      "service": 0,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": 811,
+        "last": 865,
+        "occupied": [
+          [
+            811,
+            865
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1243
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": 811,
+        "last": 865,
+        "occupied": [
+          [
+            811,
+            865
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1243
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 81,
+      "service": 0,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 758,
+        "last": 873,
+        "occupied": [
+          [
+            758,
+            873
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1182
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 758,
+        "last": 873,
+        "occupied": [
+          [
+            758,
+            873
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1182
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 82,
+      "service": 0,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": 791,
+        "last": 898,
+        "occupied": [
+          [
+            791,
+            898
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1190
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": 791,
+        "last": 898,
+        "occupied": [
+          [
+            791,
+            898
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1190
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 83,
+      "service": 0,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 768,
+        "splitAt": null,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 956.7,
+        "possibleStarts": 1309
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 768,
+        "splitAt": null,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 956.7,
+        "possibleStarts": 1309
+      },
+      "firstShift": null,
+      "lastShift": null,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 84,
+      "service": 171,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": 284,
+        "first": 951,
+        "last": 1075,
+        "occupied": [
+          [
+            951,
+            1075
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 967.9,
+        "possibleStarts": 1173
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 737,
+        "splitAt": null,
+        "first": 893,
+        "last": 1007,
+        "occupied": [
+          [
+            893,
+            1007
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 967.9,
+        "possibleStarts": 1183
+      },
+      "firstShift": 58,
+      "lastShift": 68,
+      "occupancyChanged": true,
+      "onlyEarly": [
+        [
+          882,
+          939
+        ]
+      ],
+      "onlyLate": [
+        [
+          1008,
+          1075
+        ]
+      ]
+    },
+    {
+      "seed": 85,
+      "service": 218,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": 282,
+        "first": 1001,
+        "last": 1086,
+        "occupied": [
+          [
+            1001,
+            1086
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 968,
+        "possibleStarts": 1212
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 779,
+        "splitAt": null,
+        "first": 942,
+        "last": 1020,
+        "occupied": [
+          [
+            942,
+            1020
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 968,
+        "possibleStarts": 1219
+      },
+      "firstShift": 59,
+      "lastShift": 66,
+      "occupancyChanged": true,
+      "onlyEarly": [
+        [
+          931,
+          989
+        ]
+      ],
+      "onlyLate": [
+        [
+          1021,
+          1086
+        ]
+      ]
+    },
+    {
+      "seed": 86,
+      "service": 214,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": 281,
+        "first": 988,
+        "last": 1112,
+        "occupied": [
+          [
+            988,
+            1112
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 968,
+        "possibleStarts": 1173
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 775,
+        "splitAt": null,
+        "first": 929,
+        "last": 1044,
+        "occupied": [
+          [
+            929,
+            1044
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 968,
+        "possibleStarts": 1182
+      },
+      "firstShift": 59,
+      "lastShift": 68,
+      "occupancyChanged": true,
+      "onlyEarly": [
+        [
+          918,
+          976
+        ]
+      ],
+      "onlyLate": [
+        [
+          1045,
+          1112
+        ]
+      ]
+    },
+    {
+      "seed": 87,
+      "service": 0,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 758,
+        "last": 871,
+        "occupied": [
+          [
+            758,
+            871
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1184
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 758,
+        "last": 871,
+        "occupied": [
+          [
+            758,
+            871
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1184
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 88,
+      "service": 193,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 769,
+        "splitAt": null,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 967,
+        "possibleStarts": 1309
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 769,
+        "splitAt": null,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 967,
+        "possibleStarts": 1309
+      },
+      "firstShift": null,
+      "lastShift": null,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 89,
+      "service": 0,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 759,
+        "last": 868,
+        "occupied": [
+          [
+            759,
+            868
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1188
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 759,
+        "last": 868,
+        "occupied": [
+          [
+            759,
+            868
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1188
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 90,
+      "service": 0,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 763,
+        "last": 858,
+        "occupied": [
+          [
+            763,
+            858
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1202
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 611,
+        "splitAt": null,
+        "first": 763,
+        "last": 858,
+        "occupied": [
+          [
+            763,
+            858
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.4,
+        "possibleStarts": 1202
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 91,
+      "service": 219,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": 193,
+        "first": 991,
+        "last": 1115,
+        "occupied": [
+          [
+            991,
+            1115
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 969.6,
+        "possibleStarts": 1173
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 769,
+        "splitAt": null,
+        "first": 924,
+        "last": 1039,
+        "occupied": [
+          [
+            924,
+            1039
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 969.9,
+        "possibleStarts": 1182
+      },
+      "firstShift": 67,
+      "lastShift": 76,
+      "occupancyChanged": true,
+      "onlyEarly": [
+        [
+          913,
+          979
+        ]
+      ],
+      "onlyLate": [
+        [
+          1040,
+          1115
+        ]
+      ]
+    },
+    {
+      "seed": 92,
+      "service": 0,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": 791,
+        "last": 907,
+        "occupied": [
+          [
+            791,
+            907
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1181
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 643,
+        "splitAt": null,
+        "first": 791,
+        "last": 907,
+        "occupied": [
+          [
+            791,
+            907
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 971.5,
+        "possibleStarts": 1181
+      },
+      "firstShift": 0,
+      "lastShift": 0,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    },
+    {
+      "seed": 93,
+      "service": 198,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 643,
+        "splitAt": 234,
+        "first": 1035,
+        "last": 1087,
+        "occupied": [
+          [
+            1035,
+            1087
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 969.3,
+        "possibleStarts": 1245
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 792,
+        "splitAt": null,
+        "first": 967,
+        "last": 1015,
+        "occupied": [
+          [
+            967,
+            1015
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 969.5,
+        "possibleStarts": 1249
+      },
+      "firstShift": 68,
+      "lastShift": 72,
+      "occupancyChanged": true,
+      "onlyEarly": [
+        [
+          956,
+          1015
+        ]
+      ],
+      "onlyLate": [
+        [
+          1024,
+          1087
+        ]
+      ]
+    },
+    {
+      "seed": 94,
+      "service": 193,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": 242,
+        "first": 967,
+        "last": 1088,
+        "occupied": [
+          [
+            967,
+            1088
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 968.8,
+        "possibleStarts": 1176
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 751,
+        "splitAt": null,
+        "first": 904,
+        "last": 1016,
+        "occupied": [
+          [
+            904,
+            1016
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 968.9,
+        "possibleStarts": 1185
+      },
+      "firstShift": 63,
+      "lastShift": 72,
+      "occupancyChanged": true,
+      "onlyEarly": [
+        [
+          893,
+          955
+        ]
+      ],
+      "onlyLate": [
+        [
+          1017,
+          1088
+        ]
+      ]
+    },
+    {
+      "seed": 95,
+      "service": 177,
+      "originalPilot": 660,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 611,
+        "splitAt": 293,
+        "first": 956,
+        "last": 1068,
+        "occupied": [
+          [
+            956,
+            1068
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 967.8,
+        "possibleStarts": 1185
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 744,
+        "splitAt": null,
+        "first": 899,
+        "last": 1002,
+        "occupied": [
+          [
+            899,
+            1002
+          ]
+        ],
+        "entrants": [
+          "Bergen"
+        ],
+        "minSpacingMetres": 967.7,
+        "possibleStarts": 1194
+      },
+      "firstShift": 57,
+      "lastShift": 66,
+      "occupancyChanged": true,
+      "onlyEarly": [
+        [
+          888,
+          944
+        ]
+      ],
+      "onlyLate": [
+        [
+          1003,
+          1068
+        ]
+      ]
+    },
+    {
+      "seed": 96,
+      "service": 172,
+      "originalPilot": 1020,
+      "early": {
+        "pilotAt": 660,
+        "arrivedAt": 643,
+        "splitAt": 290,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 968.5,
+        "possibleStarts": 1309
+      },
+      "late": {
+        "pilotAt": 1020,
+        "arrivedAt": 768,
+        "splitAt": null,
+        "first": null,
+        "last": null,
+        "occupied": [],
+        "entrants": [],
+        "minSpacingMetres": 968.7,
+        "possibleStarts": 1309
+      },
+      "firstShift": null,
+      "lastShift": null,
+      "occupancyChanged": false,
+      "onlyEarly": [],
+      "onlyLate": []
+    }
+  ]
+}

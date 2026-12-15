@@ -6,7 +6,7 @@ source = Path("docs/gap51")
 chapters = {
     'brief':'Current roadmap','cold-waters':'Cold Waters','sea-power':'Sea Power',
     'interface':'Desktop interface','world':'World and scale','decisions':'Decisions',
-    'after':'0.109 · Debrief','crew':'0.108 · Crew drill','exchange':'0.107 · Pilot exchange',
+    'sailing':'0.110 · Open ocean','after':'0.109 · Debrief','crew':'0.108 · Crew drill','exchange':'0.107 · Pilot exchange',
     'depth':'0.106 · Depth orders','history':'0.105 · Watch history','slots':'0.104 · Pilot slots',
     'bergen':'0.103 · Bergen','next':'0.102 · Relief','water':'0.102 · Water',
     'dispatch':'0.101 · Orders','priorities':'0.100 · Openings','routing':'0.99 · Routes',
@@ -63,8 +63,8 @@ dialog span{font:14px monospace}
 @media print{main{margin:0}dialog{display:none}}
 </style><nav aria-label="Study chapters"><strong>Project Abyss</strong>''']
 for n,(k,v) in enumerate(chapters.items()):
-    if n in (0,6,19):
-        output.append('<small>'+{0:'STUDY · 0.109',6:'PLAYTESTS',19:'EARLIER WORK'}[n]+'</small>')
+    if n in (0,6,20):
+        output.append('<small>'+{0:'STUDY · 0.110',6:'PLAYTESTS',20:'EARLIER WORK'}[n]+'</small>')
     output.append(f'<a href="#{k}">{v}</a>')
 output.append('<a href="#captures">Captures</a></nav><main>')
 for n, (key,title) in enumerate(chapters.items(),1):
@@ -111,5 +111,5 @@ highlight()
 page = ''.join(output)
 for target in re.findall('href="#([^"]+)"',page):
     assert f'id="{target}"' in page, target
-Path('../Abyss-Study-0.109.html').write_text(page)
+Path('../Abyss-Study-0.110.html').write_text(page)
 print(len(chapters),"chapters",len(images),"captures")

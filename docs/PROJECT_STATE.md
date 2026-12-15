@@ -1,5 +1,7 @@
 # Handoff · 14 December 2026
 
+0.110 brings [the convoy](gap51/sailing.md) to Open ocean. Journal 13 preserves the appointment and split through replay. All 96 openings repeat the assignment. Test competing commitments during the primary patrol next.
+
 0.109 adds [crew debrief and retry](gap51/after.md). [Current priorities](gap51/brief.md) supersede earlier priority lists. Stop adding side exercises. Test consequences and variation during the default patrol.
 
 0.108 adds [Crew drill and history](gap51/crew.md). Reopen a held Workshop or switch the crew. The standard save replays the full encounter. No persistent training flag. The short-time warning, retained progress and crew status are visible on the watch. Test whether the resource choice affects the eventual outcome during a normal voyage.

@@ -36,6 +36,7 @@ export function crossingService(seed){
 
 // A traffic hold may mask the current job. Report each incident boundary once.
 export function convoyEvent(group,time){
+  if(group?.splitAt===time)return 'Fjord leaves for pilot · Puffin stays with Bergen.'
   if(!group||!group.service)return ''
   if(time===group.delay)return 'Bergen reports engine trouble.'
   if(time===group.delay+group.service)return 'Bergen reports engine trouble cleared.'
@@ -48,11 +49,19 @@ export function moveConvoy(group,time,traffic=[]){
   const stations=group.members.map((v,i)=>v.y-(group.north??0)+astern[i])
   const last=Math.min(...stations)
   const service=time>=group.delay&&time<group.delay+group.service
+  // A pilot boards abeam of Outer reach. Keep a minute and a half
+  // in hand for the bend. Only a real separation during service can
+  // break the group, and the tug always stays with the delayed liner.
+  if(group.pilotAt&&!group.splitAt&&service&&stations[0]-stations[1]>120){
+    const lead=group.members[0],line=group.north+1950
+    const remaining=Math.hypot(lane(group,0,line)-lead.x,line-lead.y)
+    if(time+remaining/(9*.514444)+90>=group.pilotAt)group.splitAt=time
+  }
   group.members.forEach((v,i)=>{
-    const ahead=stations[i]-last
-    const behind=stations[0]-stations[i]
+    const ahead=group.splitAt?(i===0?0:stations[i]-Math.min(stations[1],stations[2])):stations[i]-last
+    const behind=stations[group.splitAt&&i>0?1:0]-stations[i]
     let speed=clamp(9+behind/95,5,12)
-    v.job='Under way'
+    v.job=group.splitAt&&i===0?'Independent':'Under way'
     if(ahead>120){
       v.job='Waiting'
       speed=clamp(9-(ahead-120)/31,0,9)
@@ -108,6 +117,7 @@ export function moveConvoy(group,time,traffic=[]){
     v.heading=(v.heading+clamp(turn,-.6,.6)+360)%360
     v.x+=Math.sin(v.heading*rad)*v.speed*.514444
     v.y+=Math.cos(v.heading*rad)*v.speed*.514444
+    if(i===0&&group.pilotAt&&!group.arrivedAt&&v.y>=group.north+1950)group.arrivedAt=time
     recordStern(v)
   })
   return group

@@ -17,6 +17,7 @@ export function civilianReport(s,id){
 export function activity(job,detail=false){
   switch(job){
     case 'Heavy seas':return detail?'Heavy seas · speed limited':'Heavy seas'
+    case 'Independent':return detail?'Sailing independently':'Independent'
     case 'Waiting':return detail?'Holding back for convoy':'Holding back'
     case 'Matching pace':return detail?'Matching Bergen’s pace':'Pacing Bergen'
     case 'Yielding':return detail?'Yielding to traffic':'Traffic delay'

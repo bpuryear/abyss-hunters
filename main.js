@@ -202,6 +202,17 @@ let chartMember=null
 function convoyStop(){
   return paused&&stopReason&&stopReason===convoyEvent(s.battle?.convoy,s.time)
 }
+function incidentMember(){
+  return s.battle?.convoy?.splitAt===s.time?'G1':'G2'
+}
+function pilotReport(group){
+  if(!group.pilotAt)return ''
+  const plan='Fjord’s pilot · '+clock(group.pilotAt)
+  const choice=group.splitAt?'Left group at '+clock(group.splitAt):'With convoy'
+  const result=group.arrivedAt?' · '+(group.arrivedAt<=group.pilotAt?'On time':'Late')+' at '+clock(group.arrivedAt):''
+  const impact=group.splitAt?'Bergen now sets the pace. Traffic can reset your Outer hold.':''
+  return '\n'+plan+' · '+choice+result+(impact?'\n'+impact:'')
+}
 function inspectGroup(id){
   const group=s.battle.convoy
   const reports=group.members.map(member=>civilianReport(s,member.id))
@@ -221,7 +232,7 @@ function inspectGroup(id){
   function inspect(key){
     const report=reports.find(r=>r.id===key)
     for(const row of rows)row.setAttribute('aria-pressed',String(row.dataset.inspect===key))
-    $('memberReport').textContent=report.name+' · '+report.kind+' · '+report.speed+'\n'+report.range
+    $('memberReport').textContent=report.name+' · '+report.kind+' · '+report.speed+'\n'+report.range+pilotReport(group)
     const log=$('memberHistory').querySelector('ol')
     const entries=recentActivity(s,key)
     log.replaceChildren(...entries.map(({time,job,duration})=>{
@@ -260,7 +271,7 @@ function inspectGroup(id){
   sheet.querySelector('[data-inspect][aria-pressed=true]').focus({preventScroll:true})
 }
 function chartSelection(id,incident,grouped){
-  if(grouped&&convoyStop())id='G2'
+  if(grouped&&convoyStop())id=incidentMember()
   if(!s.single||!s.battle.convoy?.members.some(v=>v.id===id))
     return selectTrack(id,incident)
   if(incident){
@@ -834,7 +845,8 @@ function refresh(){
     $('report').textContent===incidentText(stopReason))
   const incident=!plotting&&convoyStop()
   act('incidentReport').hidden=!incident||external
-  $('inspectConvoy').hidden=!incident||external&&focusId==='G2'
+  if(incident)$('inspectConvoy').textContent=incidentMember()==='G1'?'Follow Fjord':'Follow Bergen'
+  $('inspectConvoy').hidden=!incident||external&&focusId===incidentMember()
   act('compareCrews').hidden=!(paused&&!plotting&&!panel.open&&s.single&&
     s.battle.lastOwn===s.time&&!s.repairing&&!s.battle.patch?.remaining&&
     (support?.tone==='available'||support?.tone==='busy')&&condition(s.battle.own).flooding)
@@ -1002,7 +1014,7 @@ function records(){
 // Replaying a leg preserves the operation seed and the cost of the departure choice.
 function replay(){
   if(s.single){
-    const offshore=s.battle.civilianCrossing?(s.battle.convoy.front!==undefined?'crossing':s.battle.variableConvoy?'crossing80':'crossing75'):s.battle.legacyOcean?'ocean41':s.battle.bluewater?'ocean':!!s.battle.offshore,planned=offshore||inputs[0]?.[1]==='plan'
+    const offshore=s.battle.ocean110?'ocean110':s.battle.civilianCrossing?(s.battle.convoy.front!==undefined?'crossing':s.battle.variableConvoy?'crossing80':'crossing75'):s.battle.legacyOcean?'ocean41':s.battle.bluewater?'ocean':!!s.battle.offshore,planned=offshore||inputs[0]?.[1]==='plan'
     const code=planned?inputs[0][2]:0
     return actions.single(s.battle.c.seed,!!(code%2),Math.floor(code/2),planned,s.battle.duty?.mode||offshore,planned?inputs[0][3]:undefined)
   }
@@ -1028,7 +1040,7 @@ function departure(state=s,journal=inputs){
   const prefix=!planned&&state.battle.c.seed!==1987?'Classic timing · ':''
   const helm=planned&&journal[0][3]
   if(state.battle.duty)return state.battle.rival+' · '+(code%2?'Outer reach':'North passage')+' · '+watches[Math.floor(code/2)].name
-  return prefix+(state.battle.civilianCrossing?(state.battle.variableConvoy?'Convoy crossing · ':'Convoy crossing (classic) · '):state.battle.bluewater?'Open ocean · ':'')+(code%2?'Outer reach':'North passage')+' · '+watches[Math.floor(code/2)].name+(helm?' · '+helm+' helm':'')
+  return prefix+(state.battle.ocean110?'Open ocean · ':state.battle.civilianCrossing?(state.battle.variableConvoy?'Convoy crossing · ':'Convoy crossing (classic) · '):state.battle.bluewater?'Open ocean · ':'')+(code%2?'Outer reach':'North passage')+' · '+watches[Math.floor(code/2)].name+(helm?' · '+helm+' helm':'')
 }
 function summary(){
   const won=s.result==='win'
@@ -1236,7 +1248,7 @@ function singleOrders(){
     <p>${next} You may change passage.</p><p>Auto helm heads straight for the passage. Set speed to zero to wait. Restore speed to leave. N advances to the next report. V changes view.</p>`
   return `<div class="briefLead">Sable · Norwegian Sea · 1987 <span>Clock held · ${clock(s.time)} / ${clock(s.deadline)}</span></div>
 <p><strong>Now · ${task}</strong><br>${next}</p>
-${s.battle.civilianCrossing?'<p>Convoy crossing · Outer reach needs 12 uninterrupted seconds. A civilian entering the circle resets your hold. Next event pauses when Bergen comes within 1.8 km of the circle and when a nearby traffic delay ends. Compare routes accounts for scheduled transit. A yielding convoy has no reliable crossing time. Compare routes previews a switch. Press I to check the convoy. Engine trouble varies by encounter. Retry repeats the same sailing.</p>':''}
+${s.battle.civilianCrossing?'<p>'+(s.battle.ocean110?'Open ocean · Fjord may leave a delayed convoy to meet its pilot at '+clock(s.battle.convoy.pilotAt)+'. Bergen and Puffin then travel together. ':'Convoy crossing · ')+'Outer reach needs 12 uninterrupted seconds. A civilian entering the circle resets your hold. Next event pauses when Bergen comes within 1.8 km of the circle and when a nearby traffic delay ends. Compare routes accounts for scheduled transit. A yielding convoy has no reliable crossing time. Compare routes previews a switch. Press I to check the convoy. Engine trouble varies by encounter. Retry repeats the same sailing.</p>':''}
 <p>You command Sable. Switching views keeps your orders. V changes view, Space pauses or resumes, O toggles the side panel, and H switches between compact and full helm controls.</p>
 <details><summary>Routes and timing</summary>
 <p>During a hold, Compare routes pauses the clock. Keep course or Escape preserves your orders. Switching clears the hold, even if you switch straight back.</p>
@@ -1363,14 +1375,14 @@ const actions={
     const seed=crypto.getRandomValues(new Uint32Array(1))[0]%1000000
     actions.single(seed,true,0,true,'crossing',undefined,true)
   },
-  ocean:()=>actions.single(1987,false,0,true,'ocean'),
-  shuffleBattle:()=>actions.single(crypto.getRandomValues(new Uint32Array(1))[0],false,0,true,s.battle.duty?.mode||(s.battle.civilianCrossing?'crossing':s.battle.bluewater?'ocean':true)),
+  ocean:()=>actions.single(1987,false,0,true,'ocean110'),
+  shuffleBattle:()=>actions.single(crypto.getRandomValues(new Uint32Array(1))[0],false,0,true,s.battle.ocean110?'ocean110':s.battle.duty?.mode||(s.battle.civilianCrossing?'crossing':s.battle.bluewater?'ocean':true)),
   planner:()=>chooseEncounter(show,actions.single),
   single:(seed=1987,outer=false,watch=0,planned=true,offshore=true,helm,chartStart=false)=>{
     const state=startEncounter(seed,outer,watch,planned,offshore,helm)
     inset=true
     start(state)
-    if(offshore)inputs.push([0,state.battle.duty?.mode||(state.battle.civilianCrossing?'crossing':state.battle.bluewater?'ocean':'offshore'),watch*2+Number(outer)])
+    if(offshore)inputs.push([0,state.battle.ocean110?'ocean110':state.battle.duty?.mode||(state.battle.civilianCrossing?'crossing':state.battle.bluewater?'ocean':'offshore'),watch*2+Number(outer)])
     else if(planned&&(seed!==1987||outer||watch||helm))inputs.push([0,'plan',watch*2+Number(outer)])
     if(helm)inputs[0].push(helm)
     if(state.battle.duty){
@@ -1483,7 +1495,7 @@ const actions={
     <label>Mute<input id="muted" type="checkbox"></label>
     <label>Exterior · Follow damage at 1×<input id="followHits" type="checkbox"></label>
     <label>Pause on events<input id="assist" type="checkbox"></label>
-    <label>Next event · Stop for engine reports<input id="convoyStops" type="checkbox"></label>
+    <label>Next event · Stop for convoy reports<input id="convoyStops" type="checkbox"></label>
     <label>FPS and frame time<input id="statsOn" type="checkbox"></label>
     <label>Exterior graphics<select id="quality" aria-describedby="qualityNote">
       <option value="balanced">Balanced</option><option value="high">High</option>
@@ -1525,10 +1537,10 @@ const actions={
   convoyReport:()=>{
     const members=s.battle.convoy.members
     const subject=external?focusId:chartMember??focusId
-    inspectGroup(convoyStop()?'G2':(members.find(v=>v.id===subject)??members[0]).id)
+    inspectGroup(convoyStop()?incidentMember():(members.find(v=>v.id===subject)??members[0]).id)
   },
-  incidentReport:()=>inspectGroup('G2'),
-  inspectConvoy:()=>observeMember('G2'),
+  incidentReport:()=>inspectGroup(incidentMember()),
+  inspectConvoy:()=>observeMember(incidentMember()),
   lockFrame:()=>{
     if(!formation||!external)return
     clearTimeout(resumeNotice)

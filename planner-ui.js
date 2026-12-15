@@ -128,7 +128,7 @@ export function chooseEncounter(show,launch){
       p.weather+' · '+clock(p.deadline)+' limit · North closed '+clock(p.closes)+'–'+clock(p.opens)+'.<br>'+
       (warning?'<b>'+warning+'.</b><br>':'')+
       'After the objective, hold '+destination.name+' for '+destination.hold+' s.'+
-      (size==='crossing'?'<br><b>Convoy traffic can reset an Outer reach hold.</b>':'')
+      (size==='ocean'?'<br>Fjord · Pilot due '+clock(p.pilotAt)+'. Traffic can reset an Outer hold.':size==='crossing'?'<br><b>Convoy traffic can reset an Outer reach hold.</b>':'')
   }
   for(const el of root.querySelectorAll('[data-duty]'))el.onclick=()=>{duty=el.dataset.duty;update()}
   for(const el of root.querySelectorAll('[data-size]'))el.onclick=()=>{size=el.dataset.size;update()}
@@ -144,7 +144,7 @@ export function chooseEncounter(show,launch){
     e.stopPropagation()
     const seed=parseEncounter(field.value)
     const {outer,helm}=departure()
-    if(seed!==null)launch(seed,outer,watch,true,size==='drill'?true:size==='crossing'?duty:size,helm)
+    if(seed!==null)launch(seed,outer,watch,true,size==='drill'?true:size==='crossing'?duty:'ocean110',helm)
   }
   update()
   field.focus()

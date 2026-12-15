@@ -1,0 +1,14 @@
+{
+  "departure": "ocean110",
+  "mode": "Open ocean, manual start, no input",
+  "seeds": [
+    1,
+    96
+  ],
+  "openings": {
+    "Petrel": {
+      "starts": 96,
+      "ongoingAt180": 96
+    }
+  }
+}

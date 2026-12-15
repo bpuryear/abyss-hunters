@@ -1,0 +1,100 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "2cb853a6cd2eaad31af079404309dea23d76e0cd37ee1c4ed5b670fbddccecd0",
+  "steps": [
+    {
+      "name": "alert",
+      "clock": "02:12 / 22:00",
+      "alert": "PAUSED · Bergen reports engine trouble.\nReport [I]Follow Bergen",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "watch": "Watching SableAll clear · Length 85 m",
+      "exterior": false
+    },
+    {
+      "name": "report",
+      "clock": "02:12 / 22:00",
+      "alert": "",
+      "sheet": "02:12 · Paused\n\nCamera · Sable\n\nFjord\nUnder way\nBergen\nEngine trouble\nPuffin\nMatching Bergen’s pace\n\nBergen · Cargo liner · 4.8 kn\n7.50 km from Sable\nFjord’s pilot · 11:00 · With convoy\n\nRecent activity\n02:12\nEngine trouble\n01:52\nHeavy seas · speed limited\n01:47\nHolding back for convoy\n00:00\nUnder way\nFit Sable + Bergen on chart\nBack\nFollow Bergen in exterior",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "watch": "Watching SableAll clear · Length 85 m",
+      "exterior": false
+    },
+    {
+      "name": "back",
+      "clock": "02:12 / 22:00",
+      "alert": "PAUSED · Bergen reports engine trouble.\nReport [I]Follow Bergen",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "watch": "Watching SableAll clear · Length 85 m",
+      "exterior": false
+    },
+    {
+      "name": "follow",
+      "clock": "02:12 / 22:00",
+      "alert": "PAUSED · Bergen reports engine trouble.",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "watch": "WATCHING BERGEN · 7.50 KM FROM SABLE\nEngine trouble · Cargo liner",
+      "exterior": true
+    },
+    {
+      "name": "decision",
+      "clock": "03:30 / 22:00",
+      "alert": "PAUSED · Fjord leaves for pilot · Puffin stays with Bergen.\nReport [I]Follow Fjord",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "watch": "Watching Bergen · 7.50 km from SableEngine trouble · Cargo liner",
+      "exterior": false
+    },
+    {
+      "name": "leader",
+      "clock": "03:30 / 22:00",
+      "alert": "",
+      "sheet": "03:30 · Paused\n\nCamera · Bergen\n\nFjord\nSailing independently\nBergen\nEngine trouble\nPuffin\nMatching Bergen’s pace\n\nFjord · Cargo liner · 9.0 kn\n7.49 km from Sable\nFjord’s pilot · 11:00 · Left group at 03:30\nBergen now sets the pace. Traffic can reset your Outer hold.\n\nRecent activity\n03:30\nSailing independently\n01:36\nUnder way\n00:37\nHeavy seas · speed limited\n00:00\nUnder way\nFit Sable + Fjord on chart\nBack\nFollow Fjord in exterior",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "watch": "Watching Bergen · 7.50 km from SableEngine trouble · Cargo liner",
+      "exterior": false
+    },
+    {
+      "name": "leader-follow",
+      "clock": "03:30 / 22:00",
+      "alert": "PAUSED · Fjord leaves for pilot · Puffin stays with Bergen.",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "watch": "WATCHING FJORD · 7.49 KM FROM SABLE\nSailing independently · Cargo liner",
+      "exterior": true
+    }
+  ],
+  "errors": [],
+  "baseline": false,
+  "openedOn": "G1",
+  "history": "Recent activity\n03:30\nSailing independently\n01:36\nUnder way\n00:37\nHeavy seas · speed limited\n00:00\nUnder way",
+  "overflow": [
+    0,
+    0
+  ]
+}

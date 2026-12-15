@@ -1774,3 +1774,7 @@ node tools/study109.mjs
 The paired browser test uses one v1 save, samples the last tick in Chromium and retries the crew choice without replacing the checkpoint. The earlier route retry passed at 1280 × 720 and 1024 × 600 on the intermediate build before the crew label revision. The final crew retry passed at 1280 × 720. Two anonymized internal readings motivated the explicit retry label. Full simulation runs exercised crew choices in isolation. No mission success claim follows from those trials.
 
 The cloud browser blocked direct file URL navigation. The study check used the complete standalone HTML in memory, opened and closed a capture, tested chapter navigation and a JSON download and checked internal targets. No requests left the browser. Direct local-file launch on the target Mac remains untested.
+
+## 0.110 · Open ocean
+
+554 Node tests passed. Production build, offline package and standalone Chromium test passed. The [browser trace](evidence/core110/incident.json) covers chart to ship reports and both exterior subjects at 1280 × 720. Planner checks showed no clipped controls at 1024 × 600, 1280 × 720 or 1920 × 1080. [Matched civilian forecasts](gap51/sailing.md) moved 131 finish times out of 672 without reversing speed rankings. Automated checks only. No complete mission or hardware benchmark in this comparison.

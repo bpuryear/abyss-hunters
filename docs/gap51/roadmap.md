@@ -2,6 +2,8 @@
 
 Read the [current decision page](brief.md) first. The entries below are historical proposals, in reverse release order. The original 0.51 assessment follows them.
 
+**0.110 · [Open ocean convoy](sailing.md)**. Independent schedules change arrival times. The seven-speed forecast found no strict ranking reversal. Test a competing commitment next.
+
 **0.109 · [Crew debrief](after.md)**. A replayable crew order now appears beside the earlier readings. All five crew-only trials lost the assignment.
 
 **0.108 · [Crew drill](crew.md)**. A third kit and a dry boat are competing outcomes in a playable incident. Both crews survived the sampled minute. Measure later consequences and unprompted choices before adding more roles.

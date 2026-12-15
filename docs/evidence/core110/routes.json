@@ -1,0 +1,157 @@
+{
+  "scenario": "Open ocean 110, Outer reach, standard watch, auto helm, 1320 seconds, seeds 1–96. Seed 1987 excluded from counts.",
+  "definitions": {
+    "appointments": "early 660 s, late 1020 s. The two arms share the same departure and differ only in convoy.pilotAt.",
+    "windows": "Occupied intervals in elapsed seconds, start inclusive, end exclusive.",
+    "pass": "The boat can spend 12 consecutive unobstructed seconds inside Outer by the deadline. Finish is the twelfth such tick, null if unavailable.",
+    "reversal": "Two speeds both pass on both schedules. One finishes strictly sooner on early and strictly later on late. Ties are excluded."
+  },
+  "limitations": "Forecast uses civilian movement and scheduled traffic with future service known. Excludes other vessels, remaining objectives, survival and replanning. Measures physical opportunity, not mission success or what the player can know.",
+  "speeds": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "plans": 672,
+  "changedPlans": 131,
+  "affectedSeeds": 29,
+  "passChanges": 0,
+  "maxFinishShiftSeconds": 115,
+  "seedsWithRankingReversal": 0,
+  "examples": [
+    {
+      "seed": 1,
+      "early": {
+        "windows": [
+          {
+            "start": 976,
+            "end": 1101
+          }
+        ],
+        "splitAt": 209
+      },
+      "late": {
+        "windows": [
+          {
+            "start": 910,
+            "end": 1026
+          }
+        ],
+        "splitAt": null
+      },
+      "routes": [
+        {
+          "speed": 14,
+          "entry": 1041,
+          "early": 1112,
+          "late": 1052
+        },
+        {
+          "speed": 15,
+          "entry": 972,
+          "early": 1112,
+          "late": 1037
+        },
+        {
+          "speed": 16,
+          "entry": 912,
+          "early": 923,
+          "late": 1037
+        },
+        {
+          "speed": 17,
+          "entry": 964,
+          "early": 975,
+          "late": 1037
+        },
+        {
+          "speed": 18,
+          "entry": 998,
+          "early": 1112,
+          "late": 1037
+        },
+        {
+          "speed": 19,
+          "entry": 1044,
+          "early": 1112,
+          "late": 1055
+        },
+        {
+          "speed": 20,
+          "entry": 1060,
+          "early": 1112,
+          "late": 1071
+        }
+      ]
+    },
+    {
+      "seed": 1987,
+      "early": {
+        "windows": [
+          {
+            "start": 996,
+            "end": 1121
+          }
+        ],
+        "splitAt": 210
+      },
+      "late": {
+        "windows": [
+          {
+            "start": 929,
+            "end": 1045
+          }
+        ],
+        "splitAt": null
+      },
+      "routes": [
+        {
+          "speed": 14,
+          "entry": 1275,
+          "early": 1286,
+          "late": 1286
+        },
+        {
+          "speed": 15,
+          "entry": 1191,
+          "early": 1202,
+          "late": 1202
+        },
+        {
+          "speed": 16,
+          "entry": 1118,
+          "early": 1132,
+          "late": 1129
+        },
+        {
+          "speed": 17,
+          "entry": 1193,
+          "early": 1204,
+          "late": 1204
+        },
+        {
+          "speed": 18,
+          "entry": 1253,
+          "early": 1264,
+          "late": 1264
+        },
+        {
+          "speed": 19,
+          "entry": 1256,
+          "early": 1267,
+          "late": 1267
+        },
+        {
+          "speed": 20,
+          "entry": 1299,
+          "early": 1310,
+          "late": 1310
+        }
+      ]
+    }
+  ]
+}

@@ -340,7 +340,8 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
           c.restore()
         }
         c.restore()
-        const text='CONVOY · '+members.length
+        const splitAt=s.battle.convoy.splitAt
+        const text=Number.isFinite(splitAt)&&splitAt<=s.time?'CONVOY · SPLIT':'CONVOY · '+members.length
         if(layout){
           reserve(a,b,16)
           const delayed=members.filter(v=>v.job==='Engine trouble'||v.job==='Yielding')

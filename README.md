@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.110 · Open ocean** · Chart → Next event. Inspect Bergen at 02:12 and Fjord at 03:30 with I. [Roadmap](docs/gap51/brief.md) · [Convoy results](docs/gap51/sailing.md).
+
 **0.109 · Crew debrief** · In a single battle, choose an earlier support order in the final watch log. Retry before that order or inspect the crew and mission records at the same time. [Current comparison and priorities](docs/gap51/brief.md) · [Five crew outcomes](docs/gap51/after.md).
 
 **0.108 · Crew drill** · Plan battle → Crew drill · 03:03. Compare Stores with Quarters, then press K to inspect held work, flooding and the remaining crew time. [Play both paths](docs/gap51/crew.md).

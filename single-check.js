@@ -11,8 +11,8 @@ import {positionOf,publicFrame} from './playback.js'
 const primary='abyss.single.1',backup=primary+'.backup'
 // Versions 3–5 keep their original crossing geometry. Updated orders
 // replay from the selected brief and elapsed time, never a saved status.
-const briefByVersion=new Map([[3,'crossing75'],[4,'crossing80'],[5,'crossing'],[6,'relief'],[7,'recall'],[8,'sealed'],[9,'berth'],[10,'queue'],[11,'slot'],[12,'exchange']])
-const dutyVersion=new Map([...briefByVersion].filter(([version])=>version>=6).map(([version,brief])=>[brief,version]))
+const briefByVersion=new Map([[3,'crossing75'],[4,'crossing80'],[5,'crossing'],[6,'relief'],[7,'recall'],[8,'sealed'],[9,'berth'],[10,'queue'],[11,'slot'],[12,'exchange'],[13,'ocean110']])
+const departureVersion=new Map([...briefByVersion].filter(([version])=>version>=6).map(([version,brief])=>[brief,version]))
 const maxInputs=16384,maxBytes=768*1024
 const dial=['heading','depth','speed']
 const simple=['guide','divert','fire','patch','declinePatch','repair','pump']
@@ -66,7 +66,7 @@ export function decodeBattle(raw){
     // An optional opening order precedes the first review frame.
     const first=inputs[0],key=first?.[1],brief=briefByVersion.get(version)
     if(version>=6&&key!==brief)return null
-    if(version<6&&dutyVersion.has(key))return null
+    if(version<6&&departureVersion.has(key))return null
     if((version>=3&&version<=5)!==(key==='crossing'))return null
     if(version===2&&key!=='ocean')return null
     const offshore=brief??(key==='ocean'?(version===1?'ocean41':'ocean'):key==='offshore')
@@ -78,7 +78,7 @@ export function decodeBattle(raw){
         !Number.isInteger(code)||code<0||code>=2*watches.length))return null
     if(['slot','exchange'].includes(brief)&&(code%2||helm==='manual'))return null
     const state=startEncounter(seed,!!(code%2),Math.floor(code/2),planned,offshore,helm)
-    if(version>=6&&state.battle.duty?.mode!==brief)return null
+    if(version>=6&&version!==13&&state.battle.duty?.mode!==brief)return null
     if(version===5&&state.battle.convoy.front===undefined)return null
     if(time>=state.deadline)return null
     const review=[],course=[],breaches=breachHistory()
@@ -107,7 +107,7 @@ export function decodeBattle(raw){
 }
 
 function packetFor(s,time,inputs){
-  const version=s.battle.duty?dutyVersion.get(s.battle.duty.mode):
+  const version=s.battle.ocean110?13:s.battle.duty?departureVersion.get(s.battle.duty.mode):
     s.battle.civilianCrossing?(s.battle.convoy.front!==undefined?5:s.battle.variableConvoy?4:3):s.battle.bluewater&&!s.battle.legacyOcean?2:1
   const packet=[version,s.battle.c.seed,time,inputs]
   packet.push(checksum(JSON.stringify(packet)))
@@ -119,7 +119,7 @@ function packetFor(s,time,inputs){
 export function retryAt(s,inputs,frame){
   if(!s.single||!s.result||!frame||frame.time>=s.time)return null
   const prior=inputs.filter(([time,key],i)=>time<frame.time||
-    (i===0&&time===0&&(dutyVersion.has(key)||['plan','offshore','ocean','crossing'].includes(key))))
+    (i===0&&time===0&&(departureVersion.has(key)||['plan','offshore','ocean','crossing'].includes(key))))
   const restored=decodeBattle(packetFor(s,frame.time,prior))
   if(!restored||JSON.stringify(restored.review.at(-1))!==JSON.stringify(frame))return null
   return restored
