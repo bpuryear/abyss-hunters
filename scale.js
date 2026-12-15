@@ -6,7 +6,7 @@ export function orbitDistance(length,site,common,radius){
   return Math.max(radius*Math.max(.72,ratio**.72,.87*ratio),length*.5+10)
 }
 export function gridSpacing(pxPerKm){
-  return [50,100,200,500,1000,2000,5000,10000,20000,50000].find(m=>m*pxPerKm>=58000)??50000
+  return [10,20,50,100,200,500,1000,2000,5000,10000,20000,50000].find(m=>m*pxPerKm>=58000)??50000
 }
 export function planform(c,unit,scale,ink,fill){
   const a=unit.length*scale/2,b=unit.beam*scale/2

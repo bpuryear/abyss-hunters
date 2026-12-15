@@ -15,6 +15,8 @@
 
 **First attempts in 0.65** · [Three agents tried the 0.64 drill](../PLAYTESTS.md#065--first-breach) without a walkthrough. They completed their assigned tasks. They also found transient flooding hidden behind dry forecasts and controls that moved during selection. Repeat with human players who choose their own priorities. A scripted alternative and a requested task do not demonstrate a spontaneous change of plan.
 
+**Scale and course in 0.66** · [Chart study](../PLAYTESTS.md#066--chart-scale) separates symbol size from physical distance. Next ask new players to point out where Sable is going and how far away the passage is before touching the helm. Record errors and time to answer at both zoom levels.
+
 # Why the current game feels thin
 
 Open ocean gives away most of the situation at the start. The roster supplies the answers, the objective is usually settled early under the tested script, and much of the remaining trip is spent executing a return. The game has detailed controls for individual moments. It rarely asks the captain to reconsider an earlier commitment.

@@ -26,7 +26,7 @@ test('larger hulls occupy more of the default frame and scale in proportion in c
   assert(Math.abs(width(222,true)/width(100,true)-2.22)<1e-6)
 })
 test('grid stays legible from theatre to individual vessels',()=>{
-  for(const px of [2,4,9,12,28,52,76,120,450,1100,4000]){
+  for(const px of [2,4,9,12,28,52,76,120,450,1100,2899,2900,4000,5799,5800,10385,12000]){
     const spacing=gridSpacing(px)*px/1000
     assert(spacing>=58&&spacing<=200)
   }

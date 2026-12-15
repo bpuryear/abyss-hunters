@@ -1007,3 +1007,10 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 #damageSheet:has(.pairPlan) p{margin-block:6px 8px}
 #damageSheet .detailRow .peak{font:500 12px var(--mono);color:#f0c886}
 #damageSheet .standaloneJob:has(button:disabled){color:#a5b6b3}
+
+/* Leave room for the chart key beside a long paused prompt. */
+@media(min-width:1024px){
+  #game.single:not(.exterior) #map:not([hidden])~#hint{
+    max-width:clamp(300px,100% - 464px,52%);
+  }
+}

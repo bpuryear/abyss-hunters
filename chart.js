@@ -266,6 +266,9 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       c.restore()
     }
     const km=scale*1000,step=gridSpacing(km),unit=step*scale
+    // Grid coordinates are offsets from patrol origin. Use whole metres
+    // at close zoom so the left edge never clips a decimal or minus sign.
+    const coordinate=i=>step<1000?i*step+' m':i*step/1000+''
     const ink='#b1beb2',grid='#93b2a332'
     const small='13px "IBM Plex Mono", monospace'
     c.textAlign='center'
@@ -274,13 +277,17 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       const x=Math.round(X(i*step))+.5
       line(x,0,x,h,grid)
       for(let j=0;j<5;j++)line(x+j*unit/5,0,x+j*unit/5,j?4:10,ink)
-      if(x>Math.min(128,56+w*.12)&&x<w-24&&i%Math.ceil(74/unit)===0)label(i*step/1000+'',x,25,ink,small)
+      if(x>Math.min(128,56+w*.12)&&x<w-6-coordinate(i).length*4&&i%Math.ceil(84/unit)===0)label(coordinate(i),x,25,ink,small)
     }
     for(let i=Math.ceil((focus.y-h/2/scale)/step);Y(i*step)>0;i++){
       const y=Math.round(Y(i*step))+.5
       line(0,y,w,y,grid)
       for(let j=0;j<5;j++)line(0,y+j*unit/5,j?4:10,y+j*unit/5,ink)
-      if(y>142&&y<h-92&&i%Math.ceil(62/unit)===0)label(i*step/1000+'',23,y+4,ink,small)
+      if(y>142&&y<h-112&&i%Math.ceil(62/unit)===0){
+        c.textAlign='left'
+        label(coordinate(i),14,y+4,ink,small)
+        c.textAlign='center'
+      }
     }
     rose()
     }
@@ -356,6 +363,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
         const dx=Math.abs(Math.sin(angle))*half+beam,dy=Math.abs(Math.cos(angle))*half+beam
         c.save();c.translate(a,b);c.rotate(angle)
         planform(c,unit,size,color,v===current?'#856653':'#24464b')
+        if(!physical)circle(0,0,1.7,'#07181b',cream)
         c.restore()
         const hit={id:v.id,x:a,y:b,heading:v.heading,half,beam}
         if(paired&&v===current)hits.unshift(hit)
@@ -422,7 +430,8 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       if(layout)paintLabels(c,notes.sort((a,b)=>a.priority-b.priority),blocks,w,h)
     }
     if(layout){
-      if(paired||draft?.goal)blocks.push({left:0,right:226,top:h-89,bottom:h})
+      blocks.push({left:0,right:226,top:h-110,bottom:h})
+      if(step<1000)blocks.push({left:0,right:75,top:130,bottom:h-90})
       if(draft?.goal)blocks.push({left:0,right:128,top:0,bottom:132})
       blocks.push({left:w*.24,right:w*.76,top:h-90,bottom:h})
       const half=physical?own.length*scale/2:15
@@ -532,14 +541,22 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       }
     }
     const radius=g.radius*scale
+    // The dashed destination link and the solid movement forecast can
+    // diverge. Keep the gaps open so contours still read through them.
+    function routeLeg(x0,y0,x1,y1,dash,tint){
+      c.save()
+      c.setLineDash(dash)
+      c.lineWidth=mini?3:4
+      line(x0,y0,x1,y1,'#06171be6')
+      c.lineWidth=mini?1.5:2
+      line(x0,y0,x1,y1,tint)
+      c.restore()
+    }
     if(wp){
-      c.setLineDash(mini?[4,3]:[9,5])
-      line(x,y,X(wp.x),Y(wp.y),gold)
-      c.setLineDash(mini?[2,3]:[4,5])
-      line(X(wp.x),Y(wp.y),gx,gy,'#ffce77ce')
-      c.setLineDash([])
+      routeLeg(x,y,X(wp.x),Y(wp.y),mini?[4,3]:[9,5],gold)
+      routeLeg(X(wp.x),Y(wp.y),gx,gy,mini?[2,3]:[4,5],'#ffce77ce')
     }else if(!draft?.goal){
-      c.setLineDash([7,5]);line(x,y,gx,gy,'#ffce77aa');c.setLineDash([])
+      routeLeg(x,y,gx,gy,[7,5],gold)
     }
     c.lineWidth=1.6
     circle(gx,gy,radius,gold,'#efad2c19')
@@ -756,6 +773,8 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       line(0,-7,0,-24,color)
       c.beginPath();c.moveTo(0,-9);c.lineTo(5,-3);c.lineTo(5,7);c.lineTo(-5,7);c.lineTo(-5,-3);c.closePath()
       c.fillStyle=selected?color:'#132326';c.fill();c.strokeStyle=color;c.stroke()
+      // A displaced traffic symbol already has a pin at its true position.
+      if(v.role==='Traffic'&&a===X(v.x))circle(0,0,2,'#07181b',cream)
       }
       c.restore()
       if(layout)continue
@@ -820,7 +839,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       const distance=km*10>w*.36?5:10
       const right=12+km*distance
       c.textAlign='left'
-      label(distance+' km',12,h-14,cream,small)
+      label(distance+' km · SYMBOLS ENLARGED',12,h-14,cream,small)
       line(12,h-8,right,h-8,cream)
       for(const tick of [12,(12+right)/2,right])line(tick,h-12,tick,h-6,cream)
     }
@@ -888,11 +907,40 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
     }
     function ruler(){
       c.textAlign='left'
-      const bar=unit*(unit>140?.5:1)
       const baseline=h-48
-      label((bar/km<.999?Math.round(bar/scale)+' m':Number((bar/km).toFixed(2))+' km')+(physical?' · HULL SCALE':paired||draft?.goal?' · SYMBOLS ENLARGED':''),22,baseline-11,ink)
+      const span=w/scale
+      const across=(span<1000?Math.round(span)+' m':Number((span/1000).toFixed(1))+' km')+' wide'
+      c.save()
+      c.font=small
+      // Split a grid interval only when it would crowd the chart width.
+      const room=218-22-10-c.measureText(across).width
+      let metres=step
+      while(metres*scale>room&&metres>1)metres/=2
+      const bar=metres*scale
+      const distance=metres<1000?metres+' m':metres/1000+' km'
+      c.fillStyle='#071618de'
+      const key=layout&&!draft&&points.length>0
+      const extra=key?20:0
+      c.fillRect(14,baseline-38-extra,211,42+extra)
+      if(key){
+        const row=baseline-47
+        c.lineWidth=2
+        line(22,row,46,row,mint)
+        label('Forecast',52,row+5,mint,small)
+        c.lineWidth=2
+        c.setLineDash([7,5])
+        line(128,row,156,row,gold)
+        c.setLineDash([])
+        label(wp?'Route':'Goal',162,row+5,gold,small)
+      }
+      label(distance+(physical?' · HULL SCALE':' · SYMBOLS ENLARGED'),22,baseline-21,cream,small)
+      c.lineWidth=1
       c.strokeStyle=ink;c.strokeRect(22,baseline-5,bar,5)
+      c.fillStyle=cream
       for(let j=0;j<4;j+=2)c.fillRect(22+j*bar/4,baseline-5,bar/4,5)
+      c.textAlign='right'
+      label(across,218,baseline+1,ink,small)
+      c.restore()
     }
   }
   return {draw,adjust,setInset}

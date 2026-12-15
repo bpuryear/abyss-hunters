@@ -1,0 +1,2125 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "e53f73003cd5a6a3d2fd4bcb5f45589dcc2488fa409aa251106453761ebcb09d",
+  "steps": [
+    {
+      "width": 1152,
+      "height": 720,
+      "name": "ocean",
+      "time": "00:00",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 848,
+        "height": 509.609375
+      },
+      "labels": [
+        {
+          "text": "-10",
+          "x": 266.5,
+          "y": 25,
+          "align": "center",
+          "width": 23.400009155273438
+        },
+        {
+          "text": "0",
+          "x": 424.5,
+          "y": 25,
+          "align": "center",
+          "width": 7.8000030517578125
+        },
+        {
+          "text": "10",
+          "x": 582.5,
+          "y": 25,
+          "align": "center",
+          "width": 15.600006103515625
+        },
+        {
+          "text": "20",
+          "x": 739.5,
+          "y": 25,
+          "align": "center",
+          "width": 15.600006103515625
+        },
+        {
+          "text": "-5",
+          "x": 14,
+          "y": 385.5,
+          "align": "left",
+          "width": 15.600006103515625
+        },
+        {
+          "text": "0",
+          "x": 14,
+          "y": 306.5,
+          "align": "left",
+          "width": 7.8000030517578125
+        },
+        {
+          "text": "5",
+          "x": 14,
+          "y": 227.5,
+          "align": "left",
+          "width": 7.8000030517578125
+        },
+        {
+          "text": "10",
+          "x": 14,
+          "y": 149.5,
+          "align": "left",
+          "width": 15.600006103515625
+        },
+        {
+          "text": "N",
+          "x": 0,
+          "y": -47.25,
+          "align": "center",
+          "width": 8.39996337890625
+        },
+        {
+          "text": "Forecast",
+          "x": 52,
+          "y": 420,
+          "align": "left",
+          "width": 62.4000244140625
+        },
+        {
+          "text": "Goal",
+          "x": 162,
+          "y": 420,
+          "align": "left",
+          "width": 31.20001220703125
+        },
+        {
+          "text": "5 km · SYMBOLS ENLARGED",
+          "x": 22,
+          "y": 441,
+          "align": "left",
+          "width": 179.4000701904297
+        },
+        {
+          "text": "53.8 km wide",
+          "x": 218,
+          "y": 463,
+          "align": "right",
+          "width": 93.60003662109375
+        },
+        {
+          "text": "NORTH PASSAGE",
+          "x": 401.7653967050406,
+          "y": 162.20769230769233,
+          "align": "left",
+          "width": 120.16151428222656
+        },
+        {
+          "text": "SABLE",
+          "x": 400.3890914916992,
+          "y": 338.3076923076923,
+          "align": "left",
+          "width": 47.22181701660156
+        },
+        {
+          "text": "PETREL ◆ · 13.2 km",
+          "x": 657.64,
+          "y": 328.91153846153844,
+          "align": "left",
+          "width": 151.22808837890625
+        },
+        {
+          "text": "OUTER REACH",
+          "x": 276.3191971998948,
+          "y": 142.2046153846154,
+          "align": "left",
+          "width": 85.80003356933594
+        },
+        {
+          "text": "KELDA · 18.1 km",
+          "x": 186.70769230769235,
+          "y": 391.0115384615384,
+          "align": "left",
+          "width": 125.99945068359375
+        },
+        {
+          "text": "SKELD · 19.3 km",
+          "x": 683.3753846153846,
+          "y": 111.76923076923077,
+          "align": "left",
+          "width": 125.99945068359375
+        },
+        {
+          "text": "TERN · 16.5 km",
+          "x": 285.34423076923076,
+          "y": 106.56538461538463,
+          "align": "left",
+          "width": 117.5994873046875
+        },
+        {
+          "text": "TRANSIT · 8.4 km",
+          "x": 209.1026317640139,
+          "y": 185.41153846153847,
+          "align": "left",
+          "width": 134.3994140625
+        },
+        {
+          "text": "CONVOY · 3",
+          "x": 262.001597580878,
+          "y": 326.4935897435897,
+          "align": "left",
+          "width": 83.9996337890625
+        },
+        {
+          "text": "Shoal",
+          "x": 156.27912785456732,
+          "y": 230.5,
+          "align": "left",
+          "width": 40.12384033203125
+        },
+        {
+          "text": "≤20 m",
+          "x": 156.27912785456732,
+          "y": 248.5,
+          "align": "left",
+          "width": 42.028564453125
+        },
+        {
+          "text": "Spur",
+          "x": 343.7692307692308,
+          "y": 391,
+          "align": "left",
+          "width": 34.52386474609375
+        },
+        {
+          "text": "≤22 m",
+          "x": 343.7692307692308,
+          "y": 409,
+          "align": "left",
+          "width": 42.028564453125
+        }
+      ],
+      "controls": [
+        {
+          "label": "Add waypoint",
+          "action": "waypoint",
+          "visible": true
+        },
+        {
+          "label": "Coast",
+          "action": "coast",
+          "visible": true
+        },
+        {
+          "label": "Patrol",
+          "action": "local",
+          "visible": true
+        },
+        {
+          "label": "Hull scale",
+          "action": "hulls",
+          "visible": true
+        },
+        {
+          "label": "+",
+          "action": "in",
+          "visible": true
+        },
+        {
+          "label": "−",
+          "action": "out",
+          "visible": true
+        },
+        {
+          "label": "Follow Sable",
+          "action": "center",
+          "visible": true
+        }
+      ],
+      "hintBox": {
+        "x": 335.3359375,
+        "y": 479.984375,
+        "width": 177.328125,
+        "height": 27.625,
+        "top": 479.984375,
+        "right": 512.6640625,
+        "bottom": 507.609375,
+        "left": 335.3359375
+      },
+      "hint": "PAUSED · Space to resume",
+      "crew": "",
+      "digest": "27063747f011139e108fa47b970b785f19916db0a13bea75848270d5124374ca"
+    },
+    {
+      "width": 1152,
+      "height": 720,
+      "name": "hull",
+      "time": "00:00",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 848,
+        "height": 509.609375
+      },
+      "labels": [
+        {
+          "text": "-200 m",
+          "x": 168.5,
+          "y": 25,
+          "align": "center",
+          "width": 46.800018310546875
+        },
+        {
+          "text": "-100 m",
+          "x": 296.5,
+          "y": 25,
+          "align": "center",
+          "width": 46.800018310546875
+        },
+        {
+          "text": "0 m",
+          "x": 424.5,
+          "y": 25,
+          "align": "center",
+          "width": 23.400009155273438
+        },
+        {
+          "text": "100 m",
+          "x": 552.5,
+          "y": 25,
+          "align": "center",
+          "width": 39.00001525878906
+        },
+        {
+          "text": "200 m",
+          "x": 680.5,
+          "y": 25,
+          "align": "center",
+          "width": 39.00001525878906
+        },
+        {
+          "text": "300 m",
+          "x": 808.5,
+          "y": 25,
+          "align": "center",
+          "width": 39.00001525878906
+        },
+        {
+          "text": "-100 m",
+          "x": 14,
+          "y": 387.5,
+          "align": "left",
+          "width": 46.800018310546875
+        },
+        {
+          "text": "-50 m",
+          "x": 14,
+          "y": 323.5,
+          "align": "left",
+          "width": 39.00001525878906
+        },
+        {
+          "text": "0 m",
+          "x": 14,
+          "y": 259.5,
+          "align": "left",
+          "width": 23.400009155273438
+        },
+        {
+          "text": "50 m",
+          "x": 14,
+          "y": 195.5,
+          "align": "left",
+          "width": 31.20001220703125
+        },
+        {
+          "text": "N",
+          "x": 0,
+          "y": -47.25,
+          "align": "center",
+          "width": 8.39996337890625
+        },
+        {
+          "text": "Forecast",
+          "x": 52,
+          "y": 420,
+          "align": "left",
+          "width": 62.4000244140625
+        },
+        {
+          "text": "Goal",
+          "x": 162,
+          "y": 420,
+          "align": "left",
+          "width": 31.20001220703125
+        },
+        {
+          "text": "50 m · HULL SCALE",
+          "x": 22,
+          "y": 441,
+          "align": "left",
+          "width": 132.6000518798828
+        },
+        {
+          "text": "662 m wide",
+          "x": 218,
+          "y": 463,
+          "align": "right",
+          "width": 78.00003051757812
+        },
+        {
+          "text": "SABLE · 85 m",
+          "x": 378.5491714477539,
+          "y": 330.453125,
+          "align": "left",
+          "width": 90.90165710449219
+        }
+      ],
+      "controls": [
+        {
+          "label": "Add waypoint",
+          "action": "waypoint",
+          "visible": true
+        },
+        {
+          "label": "Coast",
+          "action": "coast",
+          "visible": true
+        },
+        {
+          "label": "Patrol",
+          "action": "local",
+          "visible": true
+        },
+        {
+          "label": "Hull scale",
+          "action": "hulls",
+          "visible": true
+        },
+        {
+          "label": "+",
+          "action": "in",
+          "visible": true
+        },
+        {
+          "label": "−",
+          "action": "out",
+          "visible": true
+        },
+        {
+          "label": "Follow Sable",
+          "action": "center",
+          "visible": true
+        }
+      ],
+      "hintBox": {
+        "x": 335.3359375,
+        "y": 479.984375,
+        "width": 177.328125,
+        "height": 27.625,
+        "top": 479.984375,
+        "right": 512.6640625,
+        "bottom": 507.609375,
+        "left": 335.3359375
+      },
+      "hint": "PAUSED · Space to resume",
+      "crew": "",
+      "digest": "80a83df2cc0e6e0184ab75f77736ea950b617cd227375ad53c23802641d6f2fc"
+    },
+    {
+      "width": 1152,
+      "height": 720,
+      "name": "breach",
+      "time": "01:15",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 848,
+        "height": 463.609375
+      },
+      "labels": [
+        {
+          "text": "-4",
+          "x": 170.5,
+          "y": 25,
+          "align": "center",
+          "width": 15.600006103515625
+        },
+        {
+          "text": "-2",
+          "x": 292.5,
+          "y": 25,
+          "align": "center",
+          "width": 15.600006103515625
+        },
+        {
+          "text": "0",
+          "x": 413.5,
+          "y": 25,
+          "align": "center",
+          "width": 7.8000030517578125
+        },
+        {
+          "text": "2",
+          "x": 534.5,
+          "y": 25,
+          "align": "center",
+          "width": 7.8000030517578125
+        },
+        {
+          "text": "4",
+          "x": 656.5,
+          "y": 25,
+          "align": "center",
+          "width": 7.8000030517578125
+        },
+        {
+          "text": "6",
+          "x": 777.5,
+          "y": 25,
+          "align": "center",
+          "width": 7.8000030517578125
+        },
+        {
+          "text": "0",
+          "x": 14,
+          "y": 264.5,
+          "align": "left",
+          "width": 7.8000030517578125
+        },
+        {
+          "text": "N",
+          "x": 0,
+          "y": -43.8,
+          "align": "center",
+          "width": 8.39996337890625
+        },
+        {
+          "text": "Forecast",
+          "x": 52,
+          "y": 374,
+          "align": "left",
+          "width": 62.4000244140625
+        },
+        {
+          "text": "Goal",
+          "x": 162,
+          "y": 374,
+          "align": "left",
+          "width": 31.20001220703125
+        },
+        {
+          "text": "1 km · SYMBOLS ENLARGED",
+          "x": 22,
+          "y": 395,
+          "align": "left",
+          "width": 179.4000701904297
+        },
+        {
+          "text": "14 km wide",
+          "x": 218,
+          "y": 417,
+          "align": "right",
+          "width": 78.00003051757812
+        },
+        {
+          "text": "NORTH PASSAGE",
+          "x": 486.3565882352941,
+          "y": 154.79135294117646,
+          "align": "left",
+          "width": 120.16151428222656
+        },
+        {
+          "text": "SABLE",
+          "x": 401.8517533535938,
+          "y": 278.86422711050716,
+          "align": "left",
+          "width": 47.22181701660156
+        },
+        {
+          "text": "PETREL ◆",
+          "x": 626.9246939807367,
+          "y": 297.0735745200815,
+          "align": "left",
+          "width": 67.22845458984375
+        },
+        {
+          "text": "OUTER REACH",
+          "x": 342.02812439180263,
+          "y": 108.5167294117647,
+          "align": "left",
+          "width": 85.80003356933594
+        },
+        {
+          "text": "KELDA",
+          "x": 108.55106661098856,
+          "y": 189.16315106397624,
+          "align": "left",
+          "width": 41.99981689453125
+        },
+        {
+          "text": "SKELD",
+          "x": 663.5897411764706,
+          "y": 70.76258823529412,
+          "align": "left",
+          "width": 41.99981689453125
+        },
+        {
+          "text": "TERN",
+          "x": 249.2129123428366,
+          "y": 86.02315106397626,
+          "align": "left",
+          "width": 33.599853515625
+        },
+        {
+          "text": "TRANSIT",
+          "x": 340.8465266855787,
+          "y": 202.79135294117646,
+          "align": "left",
+          "width": 58.79974365234375
+        },
+        {
+          "text": "Shoal",
+          "x": 262.75214142922795,
+          "y": 161.8690588235294,
+          "align": "left",
+          "width": 40.12384033203125
+        },
+        {
+          "text": "≤20 m",
+          "x": 262.75214142922795,
+          "y": 179.8690588235294,
+          "align": "left",
+          "width": 42.028564453125
+        },
+        {
+          "text": "Spur",
+          "x": 327.7541883616728,
+          "y": 254.53647058823526,
+          "align": "left",
+          "width": 34.52386474609375
+        },
+        {
+          "text": "≤22 m",
+          "x": 327.7541883616728,
+          "y": 272.53647058823526,
+          "align": "left",
+          "width": 42.028564453125
+        }
+      ],
+      "controls": [
+        {
+          "label": "Add waypoint",
+          "action": "waypoint",
+          "visible": true
+        },
+        {
+          "label": "Coast",
+          "action": "coast",
+          "visible": true
+        },
+        {
+          "label": "Patrol",
+          "action": "local",
+          "visible": true
+        },
+        {
+          "label": "Hull scale",
+          "action": "hulls",
+          "visible": true
+        },
+        {
+          "label": "+",
+          "action": "in",
+          "visible": true
+        },
+        {
+          "label": "−",
+          "action": "out",
+          "visible": true
+        },
+        {
+          "label": "Follow Sable",
+          "action": "center",
+          "visible": true
+        },
+        {
+          "label": "Compare crew orders [D]",
+          "action": "compareCrews",
+          "visible": true
+        }
+      ],
+      "hintBox": {
+        "x": 232,
+        "y": 405.203125,
+        "width": 384,
+        "height": 56.40625,
+        "top": 405.203125,
+        "right": 616,
+        "bottom": 461.609375,
+        "left": 232
+      },
+      "hint": "PAUSED · Sable hit. Helm damaged · slow turns.Compare crew orders [D]",
+      "crew": "Helm · Decide in 18s\nPatch takes 30s · 4 kn limit · pumps off · restore normal turns\nNo entry forecast either way\nPatch once · 1 kit [J]\nSkip this breach",
+      "digest": "576778a5cd7b0a3789b45aeab78be62bd82f0f0aafb2677016efe7ed24ef1d98"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "name": "ocean",
+      "time": "00:00",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 509.609375
+      },
+      "labels": [
+        {
+          "text": "-20",
+          "x": 173.5,
+          "y": 25,
+          "align": "center",
+          "width": 23.400009155273438
+        },
+        {
+          "text": "-10",
+          "x": 330.5,
+          "y": 25,
+          "align": "center",
+          "width": 23.400009155273438
+        },
+        {
+          "text": "0",
+          "x": 488.5,
+          "y": 25,
+          "align": "center",
+          "width": 7.8000030517578125
+        },
+        {
+          "text": "10",
+          "x": 646.5,
+          "y": 25,
+          "align": "center",
+          "width": 15.600006103515625
+        },
+        {
+          "text": "20",
+          "x": 803.5,
+          "y": 25,
+          "align": "center",
+          "width": 15.600006103515625
+        },
+        {
+          "text": "30",
+          "x": 961.5,
+          "y": 25,
+          "align": "center",
+          "width": 15.600006103515625
+        },
+        {
+          "text": "-5",
+          "x": 14,
+          "y": 385.5,
+          "align": "left",
+          "width": 15.600006103515625
+        },
+        {
+          "text": "0",
+          "x": 14,
+          "y": 306.5,
+          "align": "left",
+          "width": 7.8000030517578125
+        },
+        {
+          "text": "5",
+          "x": 14,
+          "y": 227.5,
+          "align": "left",
+          "width": 7.8000030517578125
+        },
+        {
+          "text": "10",
+          "x": 14,
+          "y": 149.5,
+          "align": "left",
+          "width": 15.600006103515625
+        },
+        {
+          "text": "N",
+          "x": 0,
+          "y": -47.25,
+          "align": "center",
+          "width": 8.39996337890625
+        },
+        {
+          "text": "Forecast",
+          "x": 52,
+          "y": 420,
+          "align": "left",
+          "width": 62.4000244140625
+        },
+        {
+          "text": "Goal",
+          "x": 162,
+          "y": 420,
+          "align": "left",
+          "width": 31.20001220703125
+        },
+        {
+          "text": "5 km · SYMBOLS ENLARGED",
+          "x": 22,
+          "y": 441,
+          "align": "left",
+          "width": 179.4000701904297
+        },
+        {
+          "text": "61.9 km wide",
+          "x": 218,
+          "y": 463,
+          "align": "right",
+          "width": 93.60003662109375
+        },
+        {
+          "text": "NORTH PASSAGE",
+          "x": 465.76539670504053,
+          "y": 162.20769230769233,
+          "align": "left",
+          "width": 120.16151428222656
+        },
+        {
+          "text": "SABLE",
+          "x": 464.3890914916992,
+          "y": 338.3076923076923,
+          "align": "left",
+          "width": 47.22181701660156
+        },
+        {
+          "text": "PETREL ◆ · 13.2 km",
+          "x": 721.64,
+          "y": 328.91153846153844,
+          "align": "left",
+          "width": 151.22808837890625
+        },
+        {
+          "text": "OUTER REACH",
+          "x": 340.3191971998948,
+          "y": 142.2046153846154,
+          "align": "left",
+          "width": 85.80003356933594
+        },
+        {
+          "text": "KELDA · 18.1 km",
+          "x": 70.7082416240986,
+          "y": 391.0115384615384,
+          "align": "left",
+          "width": 125.99945068359375
+        },
+        {
+          "text": "SKELD · 19.3 km",
+          "x": 747.3753846153846,
+          "y": 111.76923076923077,
+          "align": "left",
+          "width": 125.99945068359375
+        },
+        {
+          "text": "TERN · 16.5 km",
+          "x": 177.74474346454326,
+          "y": 106.56538461538463,
+          "align": "left",
+          "width": 117.5994873046875
+        },
+        {
+          "text": "TRANSIT · 8.4 km",
+          "x": 273.1026317640139,
+          "y": 185.41153846153847,
+          "align": "left",
+          "width": 134.3994140625
+        },
+        {
+          "text": "CONVOY · 3",
+          "x": 326.001597580878,
+          "y": 326.4935897435897,
+          "align": "left",
+          "width": 83.9996337890625
+        },
+        {
+          "text": "Shoal",
+          "x": 220.27912785456732,
+          "y": 230.5,
+          "align": "left",
+          "width": 40.12384033203125
+        },
+        {
+          "text": "≤20 m",
+          "x": 220.27912785456732,
+          "y": 248.5,
+          "align": "left",
+          "width": 42.028564453125
+        },
+        {
+          "text": "Spur",
+          "x": 359.7549485426683,
+          "y": 388.1115384615385,
+          "align": "left",
+          "width": 34.52386474609375
+        },
+        {
+          "text": "≤22 m",
+          "x": 359.7549485426683,
+          "y": 406.1115384615385,
+          "align": "left",
+          "width": 42.028564453125
+        }
+      ],
+      "controls": [
+        {
+          "label": "Add waypoint",
+          "action": "waypoint",
+          "visible": true
+        },
+        {
+          "label": "Coast",
+          "action": "coast",
+          "visible": true
+        },
+        {
+          "label": "Patrol",
+          "action": "local",
+          "visible": true
+        },
+        {
+          "label": "Hull scale",
+          "action": "hulls",
+          "visible": true
+        },
+        {
+          "label": "+",
+          "action": "in",
+          "visible": true
+        },
+        {
+          "label": "−",
+          "action": "out",
+          "visible": true
+        },
+        {
+          "label": "Follow Sable",
+          "action": "center",
+          "visible": true
+        }
+      ],
+      "hintBox": {
+        "x": 399.3359375,
+        "y": 479.984375,
+        "width": 177.328125,
+        "height": 27.625,
+        "top": 479.984375,
+        "right": 576.6640625,
+        "bottom": 507.609375,
+        "left": 399.3359375
+      },
+      "hint": "PAUSED · Space to resume",
+      "crew": "",
+      "digest": "e0948727985511303d32b4d9612d63d00dbc3c73423ef9a9e8ee8c1c8c5a40e0"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "name": "hull",
+      "time": "00:00",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 509.609375
+      },
+      "labels": [
+        {
+          "text": "-200 m",
+          "x": 232.5,
+          "y": 25,
+          "align": "center",
+          "width": 46.800018310546875
+        },
+        {
+          "text": "-100 m",
+          "x": 360.5,
+          "y": 25,
+          "align": "center",
+          "width": 46.800018310546875
+        },
+        {
+          "text": "0 m",
+          "x": 488.5,
+          "y": 25,
+          "align": "center",
+          "width": 23.400009155273438
+        },
+        {
+          "text": "100 m",
+          "x": 616.5,
+          "y": 25,
+          "align": "center",
+          "width": 39.00001525878906
+        },
+        {
+          "text": "200 m",
+          "x": 744.5,
+          "y": 25,
+          "align": "center",
+          "width": 39.00001525878906
+        },
+        {
+          "text": "300 m",
+          "x": 872.5,
+          "y": 25,
+          "align": "center",
+          "width": 39.00001525878906
+        },
+        {
+          "text": "-100 m",
+          "x": 14,
+          "y": 387.5,
+          "align": "left",
+          "width": 46.800018310546875
+        },
+        {
+          "text": "-50 m",
+          "x": 14,
+          "y": 323.5,
+          "align": "left",
+          "width": 39.00001525878906
+        },
+        {
+          "text": "0 m",
+          "x": 14,
+          "y": 259.5,
+          "align": "left",
+          "width": 23.400009155273438
+        },
+        {
+          "text": "50 m",
+          "x": 14,
+          "y": 195.5,
+          "align": "left",
+          "width": 31.20001220703125
+        },
+        {
+          "text": "N",
+          "x": 0,
+          "y": -47.25,
+          "align": "center",
+          "width": 8.39996337890625
+        },
+        {
+          "text": "Forecast",
+          "x": 52,
+          "y": 420,
+          "align": "left",
+          "width": 62.4000244140625
+        },
+        {
+          "text": "Goal",
+          "x": 162,
+          "y": 420,
+          "align": "left",
+          "width": 31.20001220703125
+        },
+        {
+          "text": "50 m · HULL SCALE",
+          "x": 22,
+          "y": 441,
+          "align": "left",
+          "width": 132.6000518798828
+        },
+        {
+          "text": "762 m wide",
+          "x": 218,
+          "y": 463,
+          "align": "right",
+          "width": 78.00003051757812
+        },
+        {
+          "text": "SABLE · 85 m",
+          "x": 442.5491714477539,
+          "y": 330.453125,
+          "align": "left",
+          "width": 90.90165710449219
+        }
+      ],
+      "controls": [
+        {
+          "label": "Add waypoint",
+          "action": "waypoint",
+          "visible": true
+        },
+        {
+          "label": "Coast",
+          "action": "coast",
+          "visible": true
+        },
+        {
+          "label": "Patrol",
+          "action": "local",
+          "visible": true
+        },
+        {
+          "label": "Hull scale",
+          "action": "hulls",
+          "visible": true
+        },
+        {
+          "label": "+",
+          "action": "in",
+          "visible": true
+        },
+        {
+          "label": "−",
+          "action": "out",
+          "visible": true
+        },
+        {
+          "label": "Follow Sable",
+          "action": "center",
+          "visible": true
+        }
+      ],
+      "hintBox": {
+        "x": 399.3359375,
+        "y": 479.984375,
+        "width": 177.328125,
+        "height": 27.625,
+        "top": 479.984375,
+        "right": 576.6640625,
+        "bottom": 507.609375,
+        "left": 399.3359375
+      },
+      "hint": "PAUSED · Space to resume",
+      "crew": "",
+      "digest": "127463f56a753a501b62aa73711aaf42e4e58b86e9599e2a9b428e1ff93a60c3"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "name": "breach",
+      "time": "01:15",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 463.609375
+      },
+      "labels": [
+        {
+          "text": "-4",
+          "x": 234.5,
+          "y": 25,
+          "align": "center",
+          "width": 15.600006103515625
+        },
+        {
+          "text": "-2",
+          "x": 356.5,
+          "y": 25,
+          "align": "center",
+          "width": 15.600006103515625
+        },
+        {
+          "text": "0",
+          "x": 477.5,
+          "y": 25,
+          "align": "center",
+          "width": 7.8000030517578125
+        },
+        {
+          "text": "2",
+          "x": 598.5,
+          "y": 25,
+          "align": "center",
+          "width": 7.8000030517578125
+        },
+        {
+          "text": "4",
+          "x": 720.5,
+          "y": 25,
+          "align": "center",
+          "width": 7.8000030517578125
+        },
+        {
+          "text": "6",
+          "x": 841.5,
+          "y": 25,
+          "align": "center",
+          "width": 7.8000030517578125
+        },
+        {
+          "text": "8",
+          "x": 962.5,
+          "y": 25,
+          "align": "center",
+          "width": 7.8000030517578125
+        },
+        {
+          "text": "0",
+          "x": 14,
+          "y": 264.5,
+          "align": "left",
+          "width": 7.8000030517578125
+        },
+        {
+          "text": "N",
+          "x": 0,
+          "y": -43.8,
+          "align": "center",
+          "width": 8.39996337890625
+        },
+        {
+          "text": "Forecast",
+          "x": 52,
+          "y": 374,
+          "align": "left",
+          "width": 62.4000244140625
+        },
+        {
+          "text": "Goal",
+          "x": 162,
+          "y": 374,
+          "align": "left",
+          "width": 31.20001220703125
+        },
+        {
+          "text": "1 km · SYMBOLS ENLARGED",
+          "x": 22,
+          "y": 395,
+          "align": "left",
+          "width": 179.4000701904297
+        },
+        {
+          "text": "16.1 km wide",
+          "x": 218,
+          "y": 417,
+          "align": "right",
+          "width": 93.60003662109375
+        },
+        {
+          "text": "NORTH PASSAGE",
+          "x": 550.3565882352941,
+          "y": 154.79135294117646,
+          "align": "left",
+          "width": 120.16151428222656
+        },
+        {
+          "text": "SABLE",
+          "x": 465.8517533535938,
+          "y": 278.86422711050716,
+          "align": "left",
+          "width": 47.22181701660156
+        },
+        {
+          "text": "PETREL ◆",
+          "x": 690.9246939807367,
+          "y": 297.0735745200815,
+          "align": "left",
+          "width": 67.22845458984375
+        },
+        {
+          "text": "OUTER REACH",
+          "x": 406.02812439180263,
+          "y": 108.5167294117647,
+          "align": "left",
+          "width": 85.80003356933594
+        },
+        {
+          "text": "KELDA",
+          "x": 172.55106661098856,
+          "y": 189.16315106397624,
+          "align": "left",
+          "width": 41.99981689453125
+        },
+        {
+          "text": "SKELD",
+          "x": 727.5897411764706,
+          "y": 70.76258823529412,
+          "align": "left",
+          "width": 41.99981689453125
+        },
+        {
+          "text": "TERN",
+          "x": 313.2129123428366,
+          "y": 86.02315106397626,
+          "align": "left",
+          "width": 33.599853515625
+        },
+        {
+          "text": "TRANSIT",
+          "x": 404.8465266855787,
+          "y": 202.79135294117646,
+          "align": "left",
+          "width": 58.79974365234375
+        },
+        {
+          "text": "Shoal",
+          "x": 326.75214142922795,
+          "y": 161.8690588235294,
+          "align": "left",
+          "width": 40.12384033203125
+        },
+        {
+          "text": "≤20 m",
+          "x": 326.75214142922795,
+          "y": 179.8690588235294,
+          "align": "left",
+          "width": 42.028564453125
+        },
+        {
+          "text": "Spur",
+          "x": 391.7541883616728,
+          "y": 254.53647058823526,
+          "align": "left",
+          "width": 34.52386474609375
+        },
+        {
+          "text": "≤22 m",
+          "x": 391.7541883616728,
+          "y": 272.53647058823526,
+          "align": "left",
+          "width": 42.028564453125
+        }
+      ],
+      "controls": [
+        {
+          "label": "Add waypoint",
+          "action": "waypoint",
+          "visible": true
+        },
+        {
+          "label": "Coast",
+          "action": "coast",
+          "visible": true
+        },
+        {
+          "label": "Patrol",
+          "action": "local",
+          "visible": true
+        },
+        {
+          "label": "Hull scale",
+          "action": "hulls",
+          "visible": true
+        },
+        {
+          "label": "+",
+          "action": "in",
+          "visible": true
+        },
+        {
+          "label": "−",
+          "action": "out",
+          "visible": true
+        },
+        {
+          "label": "Follow Sable",
+          "action": "center",
+          "visible": true
+        },
+        {
+          "label": "Compare crew orders [D]",
+          "action": "compareCrews",
+          "visible": true
+        }
+      ],
+      "hintBox": {
+        "x": 244,
+        "y": 405.203125,
+        "width": 488,
+        "height": 56.40625,
+        "top": 405.203125,
+        "right": 732,
+        "bottom": 461.609375,
+        "left": 244
+      },
+      "hint": "PAUSED · Sable hit. Helm damaged · slow turns.Compare crew orders [D]",
+      "crew": "Helm · Decide in 18s\nPatch takes 30s · 4 kn limit · pumps off · restore normal turns\nNo entry forecast either way\nPatch once · 1 kit [J]\nSkip this breach",
+      "digest": "21f03d8e6045e70c361264cedb22564b1803ebbf9a8224d1eecdba600392ea96"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "name": "ocean",
+      "time": "00:00",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1108.8125,
+        "height": 689.609375
+      },
+      "labels": [
+        {
+          "text": "-15",
+          "x": 214.5,
+          "y": 25,
+          "align": "center",
+          "width": 23.400009155273438
+        },
+        {
+          "text": "-10",
+          "x": 328.5,
+          "y": 25,
+          "align": "center",
+          "width": 23.400009155273438
+        },
+        {
+          "text": "-5",
+          "x": 441.5,
+          "y": 25,
+          "align": "center",
+          "width": 15.600006103515625
+        },
+        {
+          "text": "0",
+          "x": 555.5,
+          "y": 25,
+          "align": "center",
+          "width": 7.8000030517578125
+        },
+        {
+          "text": "5",
+          "x": 668.5,
+          "y": 25,
+          "align": "center",
+          "width": 7.8000030517578125
+        },
+        {
+          "text": "10",
+          "x": 781.5,
+          "y": 25,
+          "align": "center",
+          "width": 15.600006103515625
+        },
+        {
+          "text": "15",
+          "x": 895.5,
+          "y": 25,
+          "align": "center",
+          "width": 15.600006103515625
+        },
+        {
+          "text": "20",
+          "x": 1008.5,
+          "y": 25,
+          "align": "center",
+          "width": 15.600006103515625
+        },
+        {
+          "text": "-5",
+          "x": 14,
+          "y": 531.5,
+          "align": "left",
+          "width": 15.600006103515625
+        },
+        {
+          "text": "0",
+          "x": 14,
+          "y": 417.5,
+          "align": "left",
+          "width": 7.8000030517578125
+        },
+        {
+          "text": "5",
+          "x": 14,
+          "y": 304.5,
+          "align": "left",
+          "width": 7.8000030517578125
+        },
+        {
+          "text": "10",
+          "x": 14,
+          "y": 190.5,
+          "align": "left",
+          "width": 15.600006103515625
+        },
+        {
+          "text": "N",
+          "x": 0,
+          "y": -53,
+          "align": "center",
+          "width": 8.39996337890625
+        },
+        {
+          "text": "Forecast",
+          "x": 52,
+          "y": 600,
+          "align": "left",
+          "width": 62.4000244140625
+        },
+        {
+          "text": "Goal",
+          "x": 162,
+          "y": 600,
+          "align": "left",
+          "width": 31.20001220703125
+        },
+        {
+          "text": "2.5 km · SYMBOLS ENLARGED",
+          "x": 22,
+          "y": 621,
+          "align": "left",
+          "width": 195.0000762939453
+        },
+        {
+          "text": "48.9 km wide",
+          "x": 218,
+          "y": 643,
+          "align": "right",
+          "width": 93.60003662109375
+        },
+        {
+          "text": "NORTH PASSAGE",
+          "x": 548.8807813204252,
+          "y": 217.17692307692306,
+          "align": "left",
+          "width": 120.16151428222656
+        },
+        {
+          "text": "SABLE",
+          "x": 530.8890914916992,
+          "y": 449.0769230769231,
+          "align": "left",
+          "width": 47.22181701660156
+        },
+        {
+          "text": "PETREL ◆ · 13.2 km",
+          "x": 878.86,
+          "y": 449.1653846153846,
+          "align": "left",
+          "width": 151.22808837890625
+        },
+        {
+          "text": "OUTER REACH",
+          "x": 443.52306013840894,
+          "y": 192.44538461538463,
+          "align": "left",
+          "width": 85.80003356933594
+        },
+        {
+          "text": "KELDA · 18.1 km",
+          "x": 201.17692307692306,
+          "y": 549.0653846153846,
+          "align": "left",
+          "width": 125.99945068359375
+        },
+        {
+          "text": "SKELD · 19.3 km",
+          "x": 915.8938461538462,
+          "y": 136.6923076923077,
+          "align": "left",
+          "width": 125.99945068359375
+        },
+        {
+          "text": "TERN · 16.5 km",
+          "x": 171.5178203876202,
+          "y": 129.20384615384614,
+          "align": "left",
+          "width": 117.5994873046875
+        },
+        {
+          "text": "TRANSIT · 8.4 km",
+          "x": 316.11572505370293,
+          "y": 242.6653846153846,
+          "align": "left",
+          "width": 134.3994140625
+        },
+        {
+          "text": "CONVOY · 3",
+          "x": 309.52668920175125,
+          "y": 445.68589743589746,
+          "align": "left",
+          "width": 83.9996337890625
+        },
+        {
+          "text": "Shoal",
+          "x": 247.5626408503606,
+          "y": 282.57884615384614,
+          "align": "left",
+          "width": 40.12384033203125
+        },
+        {
+          "text": "≤20 m",
+          "x": 247.5626408503606,
+          "y": 300.57884615384614,
+          "align": "left",
+          "width": 42.028564453125
+        },
+        {
+          "text": "Spur",
+          "x": 379.1780254657452,
+          "y": 547.9653846153847,
+          "align": "left",
+          "width": 34.52386474609375
+        },
+        {
+          "text": "≤22 m",
+          "x": 379.1780254657452,
+          "y": 565.9653846153847,
+          "align": "left",
+          "width": 42.028564453125
+        }
+      ],
+      "controls": [
+        {
+          "label": "Add waypoint",
+          "action": "waypoint",
+          "visible": true
+        },
+        {
+          "label": "Coast",
+          "action": "coast",
+          "visible": true
+        },
+        {
+          "label": "Patrol",
+          "action": "local",
+          "visible": true
+        },
+        {
+          "label": "Hull scale",
+          "action": "hulls",
+          "visible": true
+        },
+        {
+          "label": "+",
+          "action": "in",
+          "visible": true
+        },
+        {
+          "label": "−",
+          "action": "out",
+          "visible": true
+        },
+        {
+          "label": "Follow Sable",
+          "action": "center",
+          "visible": true
+        }
+      ],
+      "hintBox": {
+        "x": 465.7421875,
+        "y": 659.984375,
+        "width": 177.328125,
+        "height": 27.625,
+        "top": 659.984375,
+        "right": 643.0703125,
+        "bottom": 687.609375,
+        "left": 465.7421875
+      },
+      "hint": "PAUSED · Space to resume",
+      "crew": "",
+      "digest": "b439fc4e39950c47f11e4cbf1fb9596dc2e3087bfc97f681aaa373286f6478d3"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "name": "hull",
+      "time": "00:00",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1108.8125,
+        "height": 689.609375
+      },
+      "labels": [
+        {
+          "text": "-200 m",
+          "x": 186.5,
+          "y": 25,
+          "align": "center",
+          "width": 46.800018310546875
+        },
+        {
+          "text": "-150 m",
+          "x": 278.5,
+          "y": 25,
+          "align": "center",
+          "width": 46.800018310546875
+        },
+        {
+          "text": "-100 m",
+          "x": 370.5,
+          "y": 25,
+          "align": "center",
+          "width": 46.800018310546875
+        },
+        {
+          "text": "-50 m",
+          "x": 462.5,
+          "y": 25,
+          "align": "center",
+          "width": 39.00001525878906
+        },
+        {
+          "text": "0 m",
+          "x": 555.5,
+          "y": 25,
+          "align": "center",
+          "width": 23.400009155273438
+        },
+        {
+          "text": "50 m",
+          "x": 647.5,
+          "y": 25,
+          "align": "center",
+          "width": 31.20001220703125
+        },
+        {
+          "text": "100 m",
+          "x": 739.5,
+          "y": 25,
+          "align": "center",
+          "width": 39.00001525878906
+        },
+        {
+          "text": "150 m",
+          "x": 831.5,
+          "y": 25,
+          "align": "center",
+          "width": 39.00001525878906
+        },
+        {
+          "text": "200 m",
+          "x": 923.5,
+          "y": 25,
+          "align": "center",
+          "width": 39.00001525878906
+        },
+        {
+          "text": "250 m",
+          "x": 1015.5,
+          "y": 25,
+          "align": "center",
+          "width": 39.00001525878906
+        },
+        {
+          "text": "-100 m",
+          "x": 14,
+          "y": 533.5,
+          "align": "left",
+          "width": 46.800018310546875
+        },
+        {
+          "text": "-50 m",
+          "x": 14,
+          "y": 441.5,
+          "align": "left",
+          "width": 39.00001525878906
+        },
+        {
+          "text": "0 m",
+          "x": 14,
+          "y": 349.5,
+          "align": "left",
+          "width": 23.400009155273438
+        },
+        {
+          "text": "50 m",
+          "x": 14,
+          "y": 257.5,
+          "align": "left",
+          "width": 31.20001220703125
+        },
+        {
+          "text": "100 m",
+          "x": 14,
+          "y": 165.5,
+          "align": "left",
+          "width": 39.00001525878906
+        },
+        {
+          "text": "N",
+          "x": 0,
+          "y": -53,
+          "align": "center",
+          "width": 8.39996337890625
+        },
+        {
+          "text": "Forecast",
+          "x": 52,
+          "y": 600,
+          "align": "left",
+          "width": 62.4000244140625
+        },
+        {
+          "text": "Goal",
+          "x": 162,
+          "y": 600,
+          "align": "left",
+          "width": 31.20001220703125
+        },
+        {
+          "text": "50 m · HULL SCALE",
+          "x": 22,
+          "y": 621,
+          "align": "left",
+          "width": 132.6000518798828
+        },
+        {
+          "text": "601 m wide",
+          "x": 218,
+          "y": 643,
+          "align": "right",
+          "width": 78.00003051757812
+        },
+        {
+          "text": "SABLE · 85 m",
+          "x": 509.0491714477539,
+          "y": 444.359375,
+          "align": "left",
+          "width": 90.90165710449219
+        }
+      ],
+      "controls": [
+        {
+          "label": "Add waypoint",
+          "action": "waypoint",
+          "visible": true
+        },
+        {
+          "label": "Coast",
+          "action": "coast",
+          "visible": true
+        },
+        {
+          "label": "Patrol",
+          "action": "local",
+          "visible": true
+        },
+        {
+          "label": "Hull scale",
+          "action": "hulls",
+          "visible": true
+        },
+        {
+          "label": "+",
+          "action": "in",
+          "visible": true
+        },
+        {
+          "label": "−",
+          "action": "out",
+          "visible": true
+        },
+        {
+          "label": "Follow Sable",
+          "action": "center",
+          "visible": true
+        }
+      ],
+      "hintBox": {
+        "x": 465.7421875,
+        "y": 659.984375,
+        "width": 177.328125,
+        "height": 27.625,
+        "top": 659.984375,
+        "right": 643.0703125,
+        "bottom": 687.609375,
+        "left": 465.7421875
+      },
+      "hint": "PAUSED · Space to resume",
+      "crew": "",
+      "digest": "1a4e65e0b8332577973675ebb1ec74bfeaf1a269ab55e31e44fcf928a48d2e66"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "name": "breach",
+      "time": "01:15",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1108.8125,
+        "height": 643.609375
+      },
+      "labels": [
+        {
+          "text": "-4",
+          "x": 181.5,
+          "y": 25,
+          "align": "center",
+          "width": 15.600006103515625
+        },
+        {
+          "text": "-3",
+          "x": 271.5,
+          "y": 25,
+          "align": "center",
+          "width": 15.600006103515625
+        },
+        {
+          "text": "-2",
+          "x": 360.5,
+          "y": 25,
+          "align": "center",
+          "width": 15.600006103515625
+        },
+        {
+          "text": "-1",
+          "x": 449.5,
+          "y": 25,
+          "align": "center",
+          "width": 15.600006103515625
+        },
+        {
+          "text": "0",
+          "x": 538.5,
+          "y": 25,
+          "align": "center",
+          "width": 7.8000030517578125
+        },
+        {
+          "text": "1",
+          "x": 628.5,
+          "y": 25,
+          "align": "center",
+          "width": 7.8000030517578125
+        },
+        {
+          "text": "2",
+          "x": 717.5,
+          "y": 25,
+          "align": "center",
+          "width": 7.8000030517578125
+        },
+        {
+          "text": "3",
+          "x": 806.5,
+          "y": 25,
+          "align": "center",
+          "width": 7.8000030517578125
+        },
+        {
+          "text": "4",
+          "x": 895.5,
+          "y": 25,
+          "align": "center",
+          "width": 7.8000030517578125
+        },
+        {
+          "text": "5",
+          "x": 985.5,
+          "y": 25,
+          "align": "center",
+          "width": 7.8000030517578125
+        },
+        {
+          "text": "6",
+          "x": 1074.5,
+          "y": 25,
+          "align": "center",
+          "width": 7.8000030517578125
+        },
+        {
+          "text": "-1",
+          "x": 14,
+          "y": 456.5,
+          "align": "left",
+          "width": 15.600006103515625
+        },
+        {
+          "text": "0",
+          "x": 14,
+          "y": 367.5,
+          "align": "left",
+          "width": 7.8000030517578125
+        },
+        {
+          "text": "1",
+          "x": 14,
+          "y": 278.5,
+          "align": "left",
+          "width": 7.8000030517578125
+        },
+        {
+          "text": "2",
+          "x": 14,
+          "y": 189.5,
+          "align": "left",
+          "width": 7.8000030517578125
+        },
+        {
+          "text": "N",
+          "x": 0,
+          "y": -53,
+          "align": "center",
+          "width": 8.39996337890625
+        },
+        {
+          "text": "Forecast",
+          "x": 52,
+          "y": 554,
+          "align": "left",
+          "width": 62.4000244140625
+        },
+        {
+          "text": "Goal",
+          "x": 162,
+          "y": 554,
+          "align": "left",
+          "width": 31.20001220703125
+        },
+        {
+          "text": "1 km · SYMBOLS ENLARGED",
+          "x": 22,
+          "y": 575,
+          "align": "left",
+          "width": 179.4000701904297
+        },
+        {
+          "text": "12.4 km wide",
+          "x": 218,
+          "y": 597,
+          "align": "right",
+          "width": 93.60003662109375
+        },
+        {
+          "text": "NORTH PASSAGE",
+          "x": 539.0486546235926,
+          "y": 158.59888235294113,
+          "align": "left",
+          "width": 120.16151428222656
+        },
+        {
+          "text": "SABLE",
+          "x": 533.0409657492509,
+          "y": 373.9834964295943,
+          "align": "left",
+          "width": 47.22181701660156
+        },
+        {
+          "text": "PETREL ◆",
+          "x": 840.3211466418168,
+          "y": 415.38049445101,
+          "align": "left",
+          "width": 67.22845458984375
+        },
+        {
+          "text": "OUTER REACH",
+          "x": 375.3322252541934,
+          "y": 187.39919999999998,
+          "align": "left",
+          "width": 85.80003356933594
+        },
+        {
+          "text": "KELDA",
+          "x": 122.9232106711811,
+          "y": 256.6222274815567,
+          "align": "left",
+          "width": 41.99981689453125
+        },
+        {
+          "text": "SKELD",
+          "x": 894.2629176470589,
+          "y": 82.43082352941173,
+          "align": "left",
+          "width": 41.99981689453125
+        },
+        {
+          "text": "TERN",
+          "x": 325.9074093442059,
+          "y": 104.88222748155667,
+          "align": "left",
+          "width": 33.599853515625
+        },
+        {
+          "text": "TRANSIT",
+          "x": 472.59346035266253,
+          "y": 230.05429411764703,
+          "align": "left",
+          "width": 58.79974365234375
+        },
+        {
+          "text": "Shoal",
+          "x": 349.7980237821691,
+          "y": 220.70788235294117,
+          "align": "left",
+          "width": 40.12384033203125
+        },
+        {
+          "text": "≤20 m",
+          "x": 349.7980237821691,
+          "y": 238.70788235294117,
+          "align": "left",
+          "width": 42.028564453125
+        },
+        {
+          "text": "Spur",
+          "x": 422.8047765969669,
+          "y": 367.4070588235294,
+          "align": "left",
+          "width": 34.52386474609375
+        },
+        {
+          "text": "≤22 m",
+          "x": 422.8047765969669,
+          "y": 385.4070588235294,
+          "align": "left",
+          "width": 42.028564453125
+        }
+      ],
+      "controls": [
+        {
+          "label": "Add waypoint",
+          "action": "waypoint",
+          "visible": true
+        },
+        {
+          "label": "Coast",
+          "action": "coast",
+          "visible": true
+        },
+        {
+          "label": "Patrol",
+          "action": "local",
+          "visible": true
+        },
+        {
+          "label": "Hull scale",
+          "action": "hulls",
+          "visible": true
+        },
+        {
+          "label": "+",
+          "action": "in",
+          "visible": true
+        },
+        {
+          "label": "−",
+          "action": "out",
+          "visible": true
+        },
+        {
+          "label": "Follow Sable",
+          "action": "center",
+          "visible": true
+        },
+        {
+          "label": "Compare crew orders [D]",
+          "action": "compareCrews",
+          "visible": true
+        }
+      ],
+      "hintBox": {
+        "x": 308.21875,
+        "y": 600.203125,
+        "width": 492.375,
+        "height": 41.40625,
+        "top": 600.203125,
+        "right": 800.59375,
+        "bottom": 641.609375,
+        "left": 308.21875
+      },
+      "hint": "PAUSED · Sable hit. Helm damaged · slow turns.Compare crew orders [D]",
+      "crew": "Helm · Decide in 18s\nPatch takes 30s · 4 kn limit · pumps off · restore normal turns\nNo entry forecast either way\nPatch once · 1 kit [J]\nSkip this breach",
+      "digest": "ca46ba741111a88486d40f4ae8e4713776b0be69966d3cf16766dbc419f3f65c"
+    }
+  ],
+  "errors": [],
+  "strict": true
+}

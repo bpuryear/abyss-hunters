@@ -1,0 +1,770 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "e53f73003cd5a6a3d2fd4bcb5f45589dcc2488fa409aa251106453761ebcb09d",
+  "seed": 118,
+  "time": 526,
+  "steps": [
+    {
+      "name": "1280-opening",
+      "hash": "8d7e7ea8c39d2d2c56d0c5f1f77858444a742414532fdba99aec6f860c186e12",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 509.609375,
+        "top": 48,
+        "right": 976,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "panel": null,
+      "blocked": [],
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": false,
+      "paused": true
+    },
+    {
+      "name": "1280-default-review",
+      "hash": "f4a9edb33ff51f84b9f5fe10bebf67c55bfc65a9e2d731561cbade8ebd8c5407",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 509.609375,
+        "top": 48,
+        "right": 976,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "panel": {
+        "x": 976,
+        "y": 48,
+        "width": 304,
+        "height": 439.34375,
+        "top": 48,
+        "right": 1280,
+        "bottom": 487.34375,
+        "left": 976
+      },
+      "blocked": [],
+      "review": "Paused 08:46 · Limit 22:00\nCURRENT COURSE\nOuter reach\n15:46\n\nConvoy · Bergen 1800 m from edge\n\nPROPOSED COURSE\nNorth passage\n18:41\n\nTransit · 14:43–15:55\n\nEntry if switched\n2 min 55 s later\n\nSwitching sets 16 kn.\n\nComplete the objective first. Stay inside for 12 s while clear. Estimates exclude future delays.\n\nKeep course\nSwitch to North",
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": false,
+      "paused": true
+    },
+    {
+      "name": "1280-default-escape",
+      "hash": "8d7e7ea8c39d2d2c56d0c5f1f77858444a742414532fdba99aec6f860c186e12",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 509.609375,
+        "top": 48,
+        "right": 976,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "panel": null,
+      "blocked": [],
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": false,
+      "paused": true
+    },
+    {
+      "name": "1280-default-reopen",
+      "hash": "f4a9edb33ff51f84b9f5fe10bebf67c55bfc65a9e2d731561cbade8ebd8c5407",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 509.609375,
+        "top": 48,
+        "right": 976,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "panel": {
+        "x": 976,
+        "y": 48,
+        "width": 304,
+        "height": 439.34375,
+        "top": 48,
+        "right": 1280,
+        "bottom": 487.34375,
+        "left": 976
+      },
+      "blocked": [],
+      "review": "Paused 08:46 · Limit 22:00\nCURRENT COURSE\nOuter reach\n15:46\n\nConvoy · Bergen 1800 m from edge\n\nPROPOSED COURSE\nNorth passage\n18:41\n\nTransit · 14:43–15:55\n\nEntry if switched\n2 min 55 s later\n\nSwitching sets 16 kn.\n\nComplete the objective first. Stay inside for 12 s while clear. Estimates exclude future delays.\n\nKeep course\nSwitch to North",
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": false,
+      "paused": true
+    },
+    {
+      "name": "1280-default-escape-again",
+      "hash": "8d7e7ea8c39d2d2c56d0c5f1f77858444a742414532fdba99aec6f860c186e12",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 509.609375,
+        "top": 48,
+        "right": 976,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "panel": null,
+      "blocked": [],
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": false,
+      "paused": true
+    },
+    {
+      "name": "1280-zoom",
+      "hash": "eebba1ac47b8c913bf33e7cd18b22bfe812c9b43a66122db704b6f913d39277d",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 509.609375,
+        "top": 48,
+        "right": 976,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "panel": null,
+      "blocked": [],
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": false,
+      "paused": true
+    },
+    {
+      "name": "1280-panned",
+      "hash": "9d79b260eb0801de02797d8d5b61dbc15bb0cf5477788ce50f03ce071c8c4622",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 509.609375,
+        "top": 48,
+        "right": 976,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "panel": null,
+      "blocked": [],
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": false,
+      "paused": true
+    },
+    {
+      "name": "1280-panned-review",
+      "hash": "f4a9edb33ff51f84b9f5fe10bebf67c55bfc65a9e2d731561cbade8ebd8c5407",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 509.609375,
+        "top": 48,
+        "right": 976,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "panel": {
+        "x": 976,
+        "y": 48,
+        "width": 304,
+        "height": 439.34375,
+        "top": 48,
+        "right": 1280,
+        "bottom": 487.34375,
+        "left": 976
+      },
+      "blocked": [],
+      "review": "Paused 08:46 · Limit 22:00\nCURRENT COURSE\nOuter reach\n15:46\n\nConvoy · Bergen 1800 m from edge\n\nPROPOSED COURSE\nNorth passage\n18:41\n\nTransit · 14:43–15:55\n\nEntry if switched\n2 min 55 s later\n\nSwitching sets 16 kn.\n\nComplete the objective first. Stay inside for 12 s while clear. Estimates exclude future delays.\n\nKeep course\nSwitch to North",
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": false,
+      "paused": true
+    },
+    {
+      "name": "1280-panned-escape",
+      "hash": "9d79b260eb0801de02797d8d5b61dbc15bb0cf5477788ce50f03ce071c8c4622",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 509.609375,
+        "top": 48,
+        "right": 976,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "panel": null,
+      "blocked": [],
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": false,
+      "paused": true
+    },
+    {
+      "name": "1280-panned-reopen",
+      "hash": "f4a9edb33ff51f84b9f5fe10bebf67c55bfc65a9e2d731561cbade8ebd8c5407",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 509.609375,
+        "top": 48,
+        "right": 976,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "panel": {
+        "x": 976,
+        "y": 48,
+        "width": 304,
+        "height": 439.34375,
+        "top": 48,
+        "right": 1280,
+        "bottom": 487.34375,
+        "left": 976
+      },
+      "blocked": [],
+      "review": "Paused 08:46 · Limit 22:00\nCURRENT COURSE\nOuter reach\n15:46\n\nConvoy · Bergen 1800 m from edge\n\nPROPOSED COURSE\nNorth passage\n18:41\n\nTransit · 14:43–15:55\n\nEntry if switched\n2 min 55 s later\n\nSwitching sets 16 kn.\n\nComplete the objective first. Stay inside for 12 s while clear. Estimates exclude future delays.\n\nKeep course\nSwitch to North",
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": false,
+      "paused": true
+    },
+    {
+      "name": "1280-panned-escape-again",
+      "hash": "9d79b260eb0801de02797d8d5b61dbc15bb0cf5477788ce50f03ce071c8c4622",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 509.609375,
+        "top": 48,
+        "right": 976,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "panel": null,
+      "blocked": [],
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": false,
+      "paused": true
+    },
+    {
+      "name": "1280-folded",
+      "hash": "18e33fb22136a583f37a9706ef83791708a5742986f1af52ef1af8d8bbd77703",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1280,
+        "height": 477.609375,
+        "top": 48,
+        "right": 1280,
+        "bottom": 525.609375,
+        "left": 0
+      },
+      "panel": null,
+      "blocked": [],
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": true,
+      "paused": true
+    },
+    {
+      "name": "1280-folded-review",
+      "hash": "b9b49b7a67a85d22069dab77f723e4a8d32f2d2176d370a697ed4f8316fadc7b",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 477.609375,
+        "top": 48,
+        "right": 976,
+        "bottom": 525.609375,
+        "left": 0
+      },
+      "panel": {
+        "x": 976,
+        "y": 48,
+        "width": 304,
+        "height": 439.34375,
+        "top": 48,
+        "right": 1280,
+        "bottom": 487.34375,
+        "left": 976
+      },
+      "blocked": [],
+      "review": "Paused 08:46 · Limit 22:00\nCURRENT COURSE\nOuter reach\n15:46\n\nConvoy · Bergen 1800 m from edge\n\nPROPOSED COURSE\nNorth passage\n18:41\n\nTransit · 14:43–15:55\n\nEntry if switched\n2 min 55 s later\n\nSwitching sets 16 kn.\n\nComplete the objective first. Stay inside for 12 s while clear. Estimates exclude future delays.\n\nKeep course\nSwitch to North",
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": true,
+      "paused": true
+    },
+    {
+      "name": "1280-folded-escape",
+      "hash": "18e33fb22136a583f37a9706ef83791708a5742986f1af52ef1af8d8bbd77703",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1280,
+        "height": 477.609375,
+        "top": 48,
+        "right": 1280,
+        "bottom": 525.609375,
+        "left": 0
+      },
+      "panel": null,
+      "blocked": [],
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": true,
+      "paused": true
+    },
+    {
+      "name": "1280-folded-reopen",
+      "hash": "b9b49b7a67a85d22069dab77f723e4a8d32f2d2176d370a697ed4f8316fadc7b",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 477.609375,
+        "top": 48,
+        "right": 976,
+        "bottom": 525.609375,
+        "left": 0
+      },
+      "panel": {
+        "x": 976,
+        "y": 48,
+        "width": 304,
+        "height": 439.34375,
+        "top": 48,
+        "right": 1280,
+        "bottom": 487.34375,
+        "left": 976
+      },
+      "blocked": [],
+      "review": "Paused 08:46 · Limit 22:00\nCURRENT COURSE\nOuter reach\n15:46\n\nConvoy · Bergen 1800 m from edge\n\nPROPOSED COURSE\nNorth passage\n18:41\n\nTransit · 14:43–15:55\n\nEntry if switched\n2 min 55 s later\n\nSwitching sets 16 kn.\n\nComplete the objective first. Stay inside for 12 s while clear. Estimates exclude future delays.\n\nKeep course\nSwitch to North",
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": true,
+      "paused": true
+    },
+    {
+      "name": "1280-folded-escape-again",
+      "hash": "18e33fb22136a583f37a9706ef83791708a5742986f1af52ef1af8d8bbd77703",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1280,
+        "height": 477.609375,
+        "top": 48,
+        "right": 1280,
+        "bottom": 525.609375,
+        "left": 0
+      },
+      "panel": null,
+      "blocked": [],
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": true,
+      "paused": true
+    },
+    {
+      "name": "1920-opening",
+      "hash": "ed8ccdb0b2a85fd9eece9c18c724adcf4a5ccae116d7e1418fa4daa1b6072b06",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1530,
+        "height": 869.609375,
+        "top": 48,
+        "right": 1530,
+        "bottom": 917.609375,
+        "left": 0
+      },
+      "panel": null,
+      "blocked": [],
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": false,
+      "paused": true
+    },
+    {
+      "name": "1920-default-review",
+      "hash": "06306a1e4277ed0d6dd1fccc1855efac7959b717b4835882f7846a104d95985f",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1530,
+        "height": 869.609375,
+        "top": 48,
+        "right": 1530,
+        "bottom": 917.609375,
+        "left": 0
+      },
+      "panel": {
+        "x": 1530,
+        "y": 48,
+        "width": 390,
+        "height": 420.453125,
+        "top": 48,
+        "right": 1920,
+        "bottom": 468.453125,
+        "left": 1530
+      },
+      "blocked": [],
+      "review": "Paused 08:46 · Limit 22:00\nCURRENT COURSE\nOuter reach\n15:46\n\nConvoy · Bergen 1800 m from edge\n\nPROPOSED COURSE\nNorth passage\n18:41\n\nTransit · 14:43–15:55\n\nEntry if switched\n2 min 55 s later\n\nSwitching sets 16 kn.\n\nComplete the objective first. Stay inside for 12 s while clear. Estimates exclude future delays.\n\nKeep course\nSwitch to North",
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": false,
+      "paused": true
+    },
+    {
+      "name": "1920-default-escape",
+      "hash": "ed8ccdb0b2a85fd9eece9c18c724adcf4a5ccae116d7e1418fa4daa1b6072b06",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1530,
+        "height": 869.609375,
+        "top": 48,
+        "right": 1530,
+        "bottom": 917.609375,
+        "left": 0
+      },
+      "panel": null,
+      "blocked": [],
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": false,
+      "paused": true
+    },
+    {
+      "name": "1920-default-reopen",
+      "hash": "06306a1e4277ed0d6dd1fccc1855efac7959b717b4835882f7846a104d95985f",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1530,
+        "height": 869.609375,
+        "top": 48,
+        "right": 1530,
+        "bottom": 917.609375,
+        "left": 0
+      },
+      "panel": {
+        "x": 1530,
+        "y": 48,
+        "width": 390,
+        "height": 420.453125,
+        "top": 48,
+        "right": 1920,
+        "bottom": 468.453125,
+        "left": 1530
+      },
+      "blocked": [],
+      "review": "Paused 08:46 · Limit 22:00\nCURRENT COURSE\nOuter reach\n15:46\n\nConvoy · Bergen 1800 m from edge\n\nPROPOSED COURSE\nNorth passage\n18:41\n\nTransit · 14:43–15:55\n\nEntry if switched\n2 min 55 s later\n\nSwitching sets 16 kn.\n\nComplete the objective first. Stay inside for 12 s while clear. Estimates exclude future delays.\n\nKeep course\nSwitch to North",
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": false,
+      "paused": true
+    },
+    {
+      "name": "1920-default-escape-again",
+      "hash": "ed8ccdb0b2a85fd9eece9c18c724adcf4a5ccae116d7e1418fa4daa1b6072b06",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1530,
+        "height": 869.609375,
+        "top": 48,
+        "right": 1530,
+        "bottom": 917.609375,
+        "left": 0
+      },
+      "panel": null,
+      "blocked": [],
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": false,
+      "paused": true
+    },
+    {
+      "name": "1920-zoom",
+      "hash": "c0829ea7c6550dcdfb8c18eb33386b717898afdeae221aef56cfdea79f099e14",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1530,
+        "height": 869.609375,
+        "top": 48,
+        "right": 1530,
+        "bottom": 917.609375,
+        "left": 0
+      },
+      "panel": null,
+      "blocked": [],
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": false,
+      "paused": true
+    },
+    {
+      "name": "1920-panned",
+      "hash": "2ceaf6d610fec385bbfb0406a42764005c97868263196aff33522f4443930ed6",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1530,
+        "height": 869.609375,
+        "top": 48,
+        "right": 1530,
+        "bottom": 917.609375,
+        "left": 0
+      },
+      "panel": null,
+      "blocked": [],
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": false,
+      "paused": true
+    },
+    {
+      "name": "1920-panned-review",
+      "hash": "06306a1e4277ed0d6dd1fccc1855efac7959b717b4835882f7846a104d95985f",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1530,
+        "height": 869.609375,
+        "top": 48,
+        "right": 1530,
+        "bottom": 917.609375,
+        "left": 0
+      },
+      "panel": {
+        "x": 1530,
+        "y": 48,
+        "width": 390,
+        "height": 420.453125,
+        "top": 48,
+        "right": 1920,
+        "bottom": 468.453125,
+        "left": 1530
+      },
+      "blocked": [],
+      "review": "Paused 08:46 · Limit 22:00\nCURRENT COURSE\nOuter reach\n15:46\n\nConvoy · Bergen 1800 m from edge\n\nPROPOSED COURSE\nNorth passage\n18:41\n\nTransit · 14:43–15:55\n\nEntry if switched\n2 min 55 s later\n\nSwitching sets 16 kn.\n\nComplete the objective first. Stay inside for 12 s while clear. Estimates exclude future delays.\n\nKeep course\nSwitch to North",
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": false,
+      "paused": true
+    },
+    {
+      "name": "1920-panned-escape",
+      "hash": "2ceaf6d610fec385bbfb0406a42764005c97868263196aff33522f4443930ed6",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1530,
+        "height": 869.609375,
+        "top": 48,
+        "right": 1530,
+        "bottom": 917.609375,
+        "left": 0
+      },
+      "panel": null,
+      "blocked": [],
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": false,
+      "paused": true
+    },
+    {
+      "name": "1920-panned-reopen",
+      "hash": "06306a1e4277ed0d6dd1fccc1855efac7959b717b4835882f7846a104d95985f",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1530,
+        "height": 869.609375,
+        "top": 48,
+        "right": 1530,
+        "bottom": 917.609375,
+        "left": 0
+      },
+      "panel": {
+        "x": 1530,
+        "y": 48,
+        "width": 390,
+        "height": 420.453125,
+        "top": 48,
+        "right": 1920,
+        "bottom": 468.453125,
+        "left": 1530
+      },
+      "blocked": [],
+      "review": "Paused 08:46 · Limit 22:00\nCURRENT COURSE\nOuter reach\n15:46\n\nConvoy · Bergen 1800 m from edge\n\nPROPOSED COURSE\nNorth passage\n18:41\n\nTransit · 14:43–15:55\n\nEntry if switched\n2 min 55 s later\n\nSwitching sets 16 kn.\n\nComplete the objective first. Stay inside for 12 s while clear. Estimates exclude future delays.\n\nKeep course\nSwitch to North",
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": false,
+      "paused": true
+    },
+    {
+      "name": "1920-panned-escape-again",
+      "hash": "2ceaf6d610fec385bbfb0406a42764005c97868263196aff33522f4443930ed6",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1530,
+        "height": 869.609375,
+        "top": 48,
+        "right": 1530,
+        "bottom": 917.609375,
+        "left": 0
+      },
+      "panel": null,
+      "blocked": [],
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": false,
+      "paused": true
+    },
+    {
+      "name": "1920-folded",
+      "hash": "afb45562bc59511517371ffb71d859bae943c15556c57ac3c7c8d7312bb723c3",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1920,
+        "height": 837.609375,
+        "top": 48,
+        "right": 1920,
+        "bottom": 885.609375,
+        "left": 0
+      },
+      "panel": null,
+      "blocked": [],
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": true,
+      "paused": true
+    },
+    {
+      "name": "1920-folded-review",
+      "hash": "db4f8b97be2f71ea45edf3889353bd3852ce4a8fe069bcd64c83af6d2bc79e7c",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1530,
+        "height": 837.609375,
+        "top": 48,
+        "right": 1530,
+        "bottom": 885.609375,
+        "left": 0
+      },
+      "panel": {
+        "x": 1530,
+        "y": 48,
+        "width": 390,
+        "height": 420.453125,
+        "top": 48,
+        "right": 1920,
+        "bottom": 468.453125,
+        "left": 1530
+      },
+      "blocked": [],
+      "review": "Paused 08:46 · Limit 22:00\nCURRENT COURSE\nOuter reach\n15:46\n\nConvoy · Bergen 1800 m from edge\n\nPROPOSED COURSE\nNorth passage\n18:41\n\nTransit · 14:43–15:55\n\nEntry if switched\n2 min 55 s later\n\nSwitching sets 16 kn.\n\nComplete the objective first. Stay inside for 12 s while clear. Estimates exclude future delays.\n\nKeep course\nSwitch to North",
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": true,
+      "paused": true
+    },
+    {
+      "name": "1920-folded-escape",
+      "hash": "afb45562bc59511517371ffb71d859bae943c15556c57ac3c7c8d7312bb723c3",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1920,
+        "height": 837.609375,
+        "top": 48,
+        "right": 1920,
+        "bottom": 885.609375,
+        "left": 0
+      },
+      "panel": null,
+      "blocked": [],
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": true,
+      "paused": true
+    },
+    {
+      "name": "1920-folded-reopen",
+      "hash": "db4f8b97be2f71ea45edf3889353bd3852ce4a8fe069bcd64c83af6d2bc79e7c",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1530,
+        "height": 837.609375,
+        "top": 48,
+        "right": 1530,
+        "bottom": 885.609375,
+        "left": 0
+      },
+      "panel": {
+        "x": 1530,
+        "y": 48,
+        "width": 390,
+        "height": 420.453125,
+        "top": 48,
+        "right": 1920,
+        "bottom": 468.453125,
+        "left": 1530
+      },
+      "blocked": [],
+      "review": "Paused 08:46 · Limit 22:00\nCURRENT COURSE\nOuter reach\n15:46\n\nConvoy · Bergen 1800 m from edge\n\nPROPOSED COURSE\nNorth passage\n18:41\n\nTransit · 14:43–15:55\n\nEntry if switched\n2 min 55 s later\n\nSwitching sets 16 kn.\n\nComplete the objective first. Stay inside for 12 s while clear. Estimates exclude future delays.\n\nKeep course\nSwitch to North",
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": true,
+      "paused": true
+    },
+    {
+      "name": "1920-folded-escape-again",
+      "hash": "afb45562bc59511517371ffb71d859bae943c15556c57ac3c7c8d7312bb723c3",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1920,
+        "height": 837.609375,
+        "top": 48,
+        "right": 1920,
+        "bottom": 885.609375,
+        "left": 0
+      },
+      "panel": null,
+      "blocked": [],
+      "clock": "08:46 / 22:00",
+      "helm": "N\nE\nS\nW\nHEADING\n337°\nSet 337°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 5% · Rising\nPump · 4 kn\nRepair · 2 left",
+      "folded": true,
+      "paused": true
+    }
+  ],
+  "issues": [],
+  "errors": []
+}

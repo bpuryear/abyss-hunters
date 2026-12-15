@@ -669,3 +669,22 @@ Three independent agents used Chromium and the 0.64 standalone build through a l
 The [simulation comparison](evidence/core65/forecasts.json) matched the maximum displayed water and its first tick across 1,408 plans. In 352, water rose but ended dry. The peak is measured after both crews act. The [browser replay](evidence/core65/resolution.json) restored both assignments from a save, recorded 5% at 01:45, dry at 01:53, and the second kit at 02:00. Late orders carry warnings and remain available under the previous rules. Human usability, spontaneous strategy changes, cross-game performance and M2 frame rates remain open.
 
 Run `npm test`, `npm run build`, `npm run offline`, `node tools/forecast64.mjs`, `OUT=results/steady65 node tools/steady65.mjs`, `OUT=results/resolution65 node tools/resolution65.mjs`, `node tools/damage.js`, `node tools/crew.js`, `node tools/layout32.mjs`, `node tools/standalone.js` and `node tools/legacy51.mjs`. For baseline movement use `BASELINE=1 BUILD=../Abyss-0.64.0.html OUT=results/steady64 node tools/steady65.mjs`.
+
+## 0.66 · Chart scale
+
+[Earlier chart](evidence/core66/before/chart-1280-ocean.png) · [Patrol](evidence/core66/after/chart-1280-ocean.png) · [Hull scale](evidence/core66/after/chart-1280-hull.png) · [Breach](evidence/core66/after/chart-1152-breach.png) · [Canvas measurements](evidence/core66/after/chart.json)
+
+At 1280×720 the opening chart spans 61.9 km. Sable's 85 m hull would occupy about 1.3 pixels there. Enlarging the symbol made it readable but gave a misleading impression of distance. The chart now discloses enlargement and spans 762 m at the Hull scale preset. Distances and travel times are unchanged.
+
+One agent saw three anonymous pairs of 1280 stills before the line key was added. It chose the revised chart each time for clearer metre labels and a more visible route. It noted fewer intermediate numbers. A separate reviewer flagged that the dashed destination link could look like a helm order. After adding the Forecast and Goal key, that reviewer could tell the two lines apart in the breach and close views. A narrow prompt obscured part of the width at 1152, so we reserved space beside the key. The Transit bow still touches the passage ring during the breach. Added legend space also costs room for nearby grid labels.
+
+Reproduce with npm test, npm run build, npm run offline, then run the following in Chromium.
+
+```sh
+STRICT=1 OUT=/tmp/chart66 node tools/chart66.mjs
+STRICT=1 OUT=/tmp/frame66 node tools/frame60.mjs
+node tools/standalone.js
+node tools/legacy51.mjs
+```
+
+The ruler tests compare both ends with chart input coordinates in four views. Browser checks cover three frozen scenes per desktop size at 1152×720, 1280×720 and 1440×900, including the position of the prompt. See [passage samples](evidence/core66/route.json) and [save checks](evidence/core66/legacy.txt). The 4K check covers grid arithmetic only. No human comprehension trial, direct reference-game play or M2 performance result.
