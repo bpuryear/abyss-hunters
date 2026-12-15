@@ -11,19 +11,26 @@ export function resumeBrief(s){
   const east=s.time<t.closes?'East closes in '+clock(t.closes-s.time):
     occupied(t,s.time)?'East reopens in '+clock(t.opens-s.time):'East open'
   const jobs=[]
-  if(s.repairing)jobs.push('Repair '+s.repairing+'s · '+(b.repairResume?'16 kn queued':'Stay stopped'))
-  else if(b.patch?.remaining)jobs.push('Patch '+b.patch.remaining+'s')
-  else if(b.pumping)jobs.push('Pumps running')
+  const add=(text,seconds=Infinity)=>jobs.push({text,seconds})
+  if(s.repairing)add('Repair '+s.repairing+'s · '+(b.repairResume?'16 kn queued':'Stay stopped'),s.repairing)
+  else if(b.patch?.remaining)add('Patch '+b.patch.remaining+'s',b.patch.remaining)
+  else if(b.pumping)add('Pumps running')
   const i=b.support.active
   if(i>=0){
     const task=supportState(s,i)
-    jobs.push(workrooms[i]+(task.blocked?' blocked':' '+task.remaining+'s'))
+    if(task.blocked)add(workrooms[i]+' blocked')
+    else add(workrooms[i]+' '+task.remaining+'s',task.remaining)
   }
-  if(b.observation)jobs.push('Report in '+(b.observation.until-s.time)+'s')
+  if(b.observation){
+    const left=b.observation.until-s.time
+    add('Report in '+left+'s',left)
+  }
+  // Show the first due job first. Ongoing and blocked work has no due time.
+  jobs.sort((a,b)=>a.seconds-b.seconds)
   const heading=String(Math.round(s.targetHeading)%360).padStart(3,'0')
   return {
-    orders:'Orders · '+heading+'° · Speed '+s.targetSpeed+' kn · Depth '+s.targetDepth+' m',
-    status:jobs.slice(0,2).join(' · ')||s.goal.name+' selected · '+b.weather,
+    orders:'Orders · '+heading+'° · Speed '+s.targetSpeed+' kn · Depth '+s.targetDepth+' m'+(b.wake?.run?' · Result pending':''),
+    status:jobs.map(job=>job.text).join(' · ')||s.goal.name+' selected · '+b.weather,
     window:east+' · Chart paused · Space to resume'
   }
 }

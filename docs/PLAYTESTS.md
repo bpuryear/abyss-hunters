@@ -2198,3 +2198,7 @@ All 991 Node checks passed with concurrency four. Production, offline, standalon
 ## 0.201 · Watch reports
 
 [Paired viewing paths and three civilian decisions](INTERVAL201.md) include journal compatibility checks.
+
+## 0.202 · Busy watch
+
+[Three concurrent tasks](CREW202.md) were tested across reload, chart folding and subsequent completions.

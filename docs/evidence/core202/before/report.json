@@ -1,0 +1,91 @@
+{
+  "runs": [
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "title": "Sable · Norwegian Sea · 15:45 left\n\nOrders · 036° · Speed 0 kn · Depth 38 m\n\nRepair 60s · Stay stopped · Workshop 45s\n\nEast closes in 06:43 · Chart paused · Space to resume",
+      "lines": [
+        {
+          "id": "menuLocation",
+          "top": 275.203125,
+          "bottom": 301.640625,
+          "overflow": false
+        },
+        {
+          "id": "menuRecap",
+          "top": 301.640625,
+          "bottom": 327.890625,
+          "overflow": false
+        },
+        {
+          "id": "menuConditions",
+          "top": 332.34375,
+          "bottom": 353.875,
+          "overflow": false
+        },
+        {
+          "id": "menuHint",
+          "top": 358.328125,
+          "bottom": 379.859375,
+          "overflow": false
+        },
+        {
+          "id": "menuColumns",
+          "top": 403.0625,
+          "bottom": 613.296875,
+          "overflow": false
+        }
+      ],
+      "clock": "06:15 / 22:00",
+      "folded": "PAUSED · Battle restored"
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "title": "Sable · Norwegian Sea · 15:45 left\n\nOrders · 036° · Speed 0 kn · Depth 38 m\n\nRepair 60s · Stay stopped · Workshop 45s\n\nEast closes in 06:43 · Chart paused · Space to resume",
+      "lines": [
+        {
+          "id": "menuLocation",
+          "top": 343.15625,
+          "bottom": 376.203125,
+          "overflow": false
+        },
+        {
+          "id": "menuRecap",
+          "top": 376.203125,
+          "bottom": 409.015625,
+          "overflow": false
+        },
+        {
+          "id": "menuConditions",
+          "top": 414.578125,
+          "bottom": 441.515625,
+          "overflow": false
+        },
+        {
+          "id": "menuHint",
+          "top": 447.078125,
+          "bottom": 474.015625,
+          "overflow": false
+        },
+        {
+          "id": "menuColumns",
+          "top": 502.984375,
+          "bottom": 765.796875,
+          "overflow": false
+        }
+      ],
+      "clock": "06:15 / 22:00",
+      "folded": "PAUSED · Battle restored"
+    }
+  ],
+  "baseline": true,
+  "sha256": "d45d572c3409c091b2ec7ae9ab9260a31027a5df787b1b862f970ceb8db00bfe",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "passed": true
+}

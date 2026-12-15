@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.202 · [Busy watch](docs/CREW202.md)** · Continue battle shows the next crew task first. A pending report stays visible on the restored chart even with the sidebar folded.
+
 **0.201 · [Watch reports](docs/INTERVAL201.md)** · The timing game has been retired. Crew reports continue while you work, with the selected exit visible.
 
 **0.200 · [Resume recap](docs/RESUME200.md)** · Hover or focus Continue battle to review saved Open ocean orders, work in progress and the East exit schedule. The chart opens paused.
