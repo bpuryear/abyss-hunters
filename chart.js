@@ -662,8 +662,11 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     // courses. Use the existing caption's priority and collision box.
     function closure(outer){
       const text=outer?outerClosure:northClosure
-      if(savedChart||s.battle?.reports166)return text===' · CLEAR NOW'?'':text
       const lane=outer?'alternate':'main'
+      if(savedChart||s.battle?.reports166){
+        const marker=!savedChart&&s.battle?.exitBooking?.lane===lane?' · BOOKED':''
+        return marker+(text===' · CLEAR NOW'?'':text)
+      }
       return s.battle?.cargo?.reservedLane===lane?' · PILOT'+text:text
     }
     if(traffic){

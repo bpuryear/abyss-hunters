@@ -2202,3 +2202,7 @@ All 991 Node checks passed with concurrency four. Production, offline, standalon
 ## 0.202 · Busy watch
 
 [Three concurrent tasks](CREW202.md) were tested across reload, chart folding and subsequent completions.
+
+## 0.203 · Port reservations
+
+[Booking and quiet paths](PORT203.md) compare the same civilian arrivals under different player commitments.

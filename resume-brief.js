@@ -31,6 +31,7 @@ export function resumeBrief(s){
   return {
     orders:'Orders · '+heading+'° · Speed '+s.targetSpeed+' kn · Depth '+s.targetDepth+' m'+(b.wake?.run?' · Result pending':''),
     status:jobs.map(job=>job.text).join(' · ')||s.goal.name+' selected · '+b.weather,
-    window:east+' · Chart paused · Space to resume'
+    window:b.exitBooking?t[b.exitBooking.lane].name+' booked · '+east+' · Space to resume':
+      east+' · Chart paused · Space to resume'
   }
 }

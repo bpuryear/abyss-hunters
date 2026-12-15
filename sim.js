@@ -8,6 +8,7 @@ import {stepPressure,waterColumn} from './pressure.js'
 import {currentAt} from './current.js'
 import {fileDiversion,acceptWatch,bookWatch} from './cargo.js'
 import {canWithdraw} from './withdrawal.js'
+import {bookExit} from './return-pilot.js'
 import {pilotOffer} from './patrol-duty.js'
 import {addReport as report} from './watch-stamps.js'
 import {bookPassage,bookingDue,isPilot} from './permit104.js'
@@ -111,6 +112,11 @@ function offerRescue(s) {
 
 export function order(s,key,value) {
   if(key==='survey')return beginSurvey(s,value)
+  if(key==='bookExit'){
+    if(value!=null||!bookExit(s))return false
+    report(s,s.battle.report)
+    return true
+  }
   if(key==='takePilot'){
     if(!pilotOffer(s))return false
     s.battle.duty.boarding='waiting'

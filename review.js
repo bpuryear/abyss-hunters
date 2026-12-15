@@ -43,7 +43,7 @@ export function reviewFrame(s){
     ...(pilotOffer(s)?{pilotBaseline:[pilotOutlook(s,false),pilotOutlook(s,true)]}:{}),
     ...(b.duty?.boarding?{boarding:b.duty.boarding}:{}),
     ...(b.cargo?.watchAt!=null?{watchAt:b.cargo.watchAt}:{}),
-    ...(b.cargo?.reservedLane&&b.cargo.watchAt===s.time-1?{booking:pilotReservation(b)+' · '+pilotTimes(b.traffic)}:{}),
+    ...(b.exitBooking?.time===s.time-1||b.cargo?.reservedLane&&b.cargo.watchAt===s.time-1?{booking:pilotReservation(b)+' · '+pilotTimes(b.traffic)}:{}),
     ...(b.cargo?.ferry?{ferry:b.cargo.ferry.state,priority:b.cargo.priority}:{}),
     ...(b.cargo?{cargo:b.cargo.state,cargoAt:b.cargo.at,filedAt:b.cargo.filedAt,supportLeft:b.support.left}:{}),
     ...(b.withdrawnAt!=null?{withdrawnAt:b.withdrawnAt,returned:!!b.returned}:{}),
