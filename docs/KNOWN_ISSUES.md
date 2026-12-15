@@ -1,5 +1,7 @@
 # Open risks
 
+- 0.175 First contact is subtle from the beam. The trailing cloud can resemble prop wash. Silt currently appears on both sand and rock, without a lasting mark. Legacy departures using centreline clearance do not emit it.
+
 - 0.174 The expanded convoy, repair and incident panels can still require scrolling. Returning to the exterior can reset the scroll position. The roster checks cover the default desktop text size. Larger system fonts and long translated strings remain untested.
 
 - 0.173 The exterior sidebar can clip the lower edge of the contact button with the profile open at 720p. The selected forecast time can show a different hull limit from the current helm if damage occurs before that time. Older nonregional patrols and some exit history messages still use “Transit”.

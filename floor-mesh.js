@@ -50,7 +50,10 @@ export function floorMesh(scene,uniforms,common){
         // A broad contact shadow under the boat disappears away from the floor.
         vec2 offset=vec2(p.x,max(0.,abs(p.z)-35.));
         float shade=exp(-dot(offset,offset)/210.+min(p.y,0.)*.032);
-        colour*=1.-.78*shade;
+        // Close occlusion follows the local bottom rather than the camera.
+        float gap=max(0.,-p.y-2.7);
+        float core=exp(-dot(offset,offset)/31.-gap*.48);
+        colour*=(1.-.72*shade)*(1.-.82*core);
         float visibility=exp(-range*.007)*(1.-smoothstep(200.,320.,range));
         gl_FragColor=vec4(mix(deep(ray/range),colour,visibility),1.);
       }`

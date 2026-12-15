@@ -1,0 +1,119 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "ec5645020763f6639fd131d3eae866cf6d096cfdbaf27dbe9de5dfa20cfd655a",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "approach-free",
+    "approach-beam",
+    "contact-free",
+    "contact-beam",
+    "scrape-free",
+    "scrape-beam",
+    "dispersal-free",
+    "dispersal-beam",
+    "recovery-free",
+    "recovery-beam"
+  ],
+  "errors": [],
+  "ordered": {
+    "warning": "Grounding in 01:13 · Max depth 110 m",
+    "hint": "Paused · Click to preview heading · Space to resume",
+    "clock": "00:00",
+    "t": 0,
+    "depth": "38 m",
+    "helm": "Under keel 62 m\nLimit 165 m\nStress 0%",
+    "alert": "Grounding · +1:13",
+    "cursor": "+1:13 · Depth 111 m",
+    "profile": [
+      "116 m",
+      "116 m",
+      "0 m",
+      "164 m"
+    ]
+  },
+  "predicted": 73,
+  "approach": {
+    "warning": "Grounding in 00:01 · Max depth 110 m",
+    "hint": "PAUSED · Space to resume",
+    "clock": "01:12",
+    "t": 72,
+    "depth": "110 m",
+    "helm": "Under keel <1 m\nLimit 165 m\nStress 0%",
+    "alert": "Grounding · +0:01",
+    "cursor": "+0:01 · Depth 111 m",
+    "profile": [
+      "116 m",
+      "116 m",
+      "0 m",
+      "164 m"
+    ]
+  },
+  "contact": {
+    "warning": "Grounded · Order a shallower depth",
+    "hint": "PAUSED · Space to resume",
+    "clock": "01:13",
+    "t": 73,
+    "depth": "111 m",
+    "helm": "Grounded\nLimit 164 m\nStress 0%",
+    "alert": "Grounding · Now",
+    "cursor": "Now · Depth 111 m",
+    "profile": [
+      "116 m",
+      "116 m",
+      "0 m",
+      "164 m"
+    ]
+  },
+  "scrape": {
+    "warning": "Grounded · Order a shallower depth",
+    "hint": "PAUSED · Space to resume",
+    "clock": "01:17",
+    "t": 77,
+    "depth": "111 m",
+    "helm": "Grounded\nLimit 163 m\nStress 0%",
+    "alert": "Grounding · Now",
+    "cursor": "Now · Depth 111 m",
+    "profile": [
+      "116 m",
+      "116 m",
+      "0 m",
+      "163 m"
+    ]
+  },
+  "dispersal": {
+    "warning": "",
+    "hint": "PAUSED · Space to resume",
+    "clock": "01:23",
+    "t": 83,
+    "depth": "105 m",
+    "helm": "Under keel 6 m\nLimit 163 m\nStress 0%",
+    "alert": "",
+    "cursor": "Now · Depth 105 m",
+    "profile": [
+      "110 m",
+      "117 m",
+      "6 m",
+      "163 m"
+    ]
+  },
+  "recovery": {
+    "warning": "",
+    "hint": "PAUSED · Space to resume",
+    "clock": "01:26",
+    "t": 86,
+    "depth": "102 m",
+    "helm": "Under keel 10 m\nLimit 163 m\nStress 0%",
+    "alert": "",
+    "cursor": "Now · Depth 102 m",
+    "profile": [
+      "107 m",
+      "117 m",
+      "10 m",
+      "163 m"
+    ]
+  },
+  "passed": true
+}

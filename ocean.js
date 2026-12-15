@@ -1,3 +1,4 @@
+import {sediment} from './sediment.js'
 import {regionalBed} from './regional-bed.js'
 import {keel} from './seabed.js'
 import {floorMesh} from './floor-mesh.js'
@@ -838,6 +839,7 @@ export function createOcean(canvas){
  underwater.renderOrder=2
  const backdrop=waterBackdrop(scene,underwater)
  const floor=floorMesh(scene,uniforms,common)
+ const disturb=sediment(scene,uniforms,common)
  const sky=environment(dome,vertex,common+`
  void main(){
   vec3 d=normalize(p-cameraPosition);
@@ -1305,6 +1307,7 @@ export function createOcean(canvas){
        model.userData.setRiggingDetail(ppm)
      }
    }
+   disturb(s,submerged&&boat.visible&&!inWake?history?.silt:null,bed,camera.position,depth,fraction,light)
    rain(camera,t,s.storm,submerged,light)
    trail.draw(s,t,light,camera.position.y>depth)
    backdrop(renderer,camera,width,height,!force&&!frozen&&!render.nativeWater&&!eco)

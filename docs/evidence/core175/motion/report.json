@@ -1,0 +1,99 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "ec5645020763f6639fd131d3eae866cf6d096cfdbaf27dbe9de5dfa20cfd655a",
+  "browser": "156.0.8078.79",
+  "steps": [
+    {
+      "t": 73,
+      "depth": "111 m",
+      "helm": "Grounded\nLimit 164 m\nStress 0%"
+    },
+    {
+      "t": 74,
+      "depth": "111 m",
+      "helm": "Grounded\nLimit 164 m\nStress 0%"
+    },
+    {
+      "t": 75,
+      "depth": "111 m",
+      "helm": "Grounded\nLimit 164 m\nStress 0%"
+    },
+    {
+      "t": 76,
+      "depth": "111 m",
+      "helm": "Grounded\nLimit 164 m\nStress 0%"
+    },
+    {
+      "t": 77,
+      "depth": "111 m",
+      "helm": "Grounded\nLimit 163 m\nStress 0%"
+    },
+    {
+      "t": 78,
+      "depth": "110 m",
+      "helm": "Under keel 1 m\nLimit 163 m\nStress 0%"
+    },
+    {
+      "t": 79,
+      "depth": "109 m",
+      "helm": "Under keel 2 m\nLimit 163 m\nStress 0%"
+    },
+    {
+      "t": 80,
+      "depth": "108 m",
+      "helm": "Under keel 3 m\nLimit 163 m\nStress 0%"
+    },
+    {
+      "t": 81,
+      "depth": "107 m",
+      "helm": "Under keel 4 m\nLimit 163 m\nStress 0%"
+    },
+    {
+      "t": 82,
+      "depth": "106 m",
+      "helm": "Under keel 5 m\nLimit 163 m\nStress 0%"
+    },
+    {
+      "t": 83,
+      "depth": "105 m",
+      "helm": "Under keel 6 m\nLimit 163 m\nStress 0%"
+    },
+    {
+      "t": 84,
+      "depth": "104 m",
+      "helm": "Under keel 7 m\nLimit 163 m\nStress 0%"
+    },
+    {
+      "t": 85,
+      "depth": "103 m",
+      "helm": "Under keel 9 m\nLimit 163 m\nStress 0%"
+    },
+    {
+      "t": 86,
+      "depth": "102 m",
+      "helm": "Under keel 10 m\nLimit 163 m\nStress 0%"
+    }
+  ],
+  "errors": [],
+  "ordered": {
+    "warning": "Grounding in 01:13 · Max depth 110 m",
+    "hint": "Paused · Click to preview heading · Space to resume",
+    "clock": "00:00",
+    "t": 0,
+    "depth": "38 m",
+    "helm": "Under keel 62 m\nLimit 165 m\nStress 0%",
+    "alert": "Grounding · +1:13",
+    "cursor": "+1:13 · Depth 111 m",
+    "profile": [
+      "116 m",
+      "116 m",
+      "0 m",
+      "164 m"
+    ]
+  },
+  "predicted": 73,
+  "passed": true
+}

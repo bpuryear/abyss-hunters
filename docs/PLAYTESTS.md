@@ -2086,3 +2086,7 @@ A current could pin the boat after a shore stop. Rolling the whole pose back blo
 ## 0.174 · Desktop patrol controls
 
 [Comparison and reproduction](DESKTOP174.md). All 911 tests passed. The offline build ran without external requests or script errors. At 1152 and 1280 px wide with 720 px height the timed roster had five fully accessible rows and the pause prompt fit one line. The 1152 px profile still requires scrolling for the separate convoy notice. The earlier build also changed the live heading on a right click and dropped focus on Y and V. Matched tests reproduced both defects and passed on the revised build. The wider roster reduces the size of the boat in the exterior view. No Mac hardware or new competitive footage was available.
+
+## 0.175 · Sediment on grounding
+
+[Matched dive and recording](SEDIMENT175.md). The 0.174 and 0.175 builds grounded at the same time. A blinded internal reviewer chose the revised stills from both pairs, with lower confidence on first contact. Another reviewer found no obvious clipping or sprite boundaries at either angle. The first puff remains subtle and can look like prop wash. The HUD recording confirms that the trailing cloud separates from the boat as it rises. All 917 tests passed. The offline smoke test recorded no external requests or script errors. M2 performance and competitor parity remain unverified.

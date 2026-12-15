@@ -10,14 +10,14 @@ export function breachHistory(){
   // independent of later changes to the same bay.
   const emissions=new Float32Array(27)
   function profile(out){out.set(emissions)}
-  const path=[],opened=[],closed=[],strength=[]
+  const path=[],silt=[],opened=[],closed=[],strength=[]
   function sample(s){
     if(!s.battle)return
     const m=s.battle.own
     if(!path.length||s.time<=path.at(-1).time){
       scars.fill(0)
       emissions.fill(0)
-      path.length=opened.length=closed.length=strength.length=0
+      path.length=silt.length=opened.length=closed.length=strength.length=0
     }
     const shift=Math.min(9,s.time-(path.at(-1)?.time??s.time))
     emissions.copyWithin(shift*3,0)
@@ -36,7 +36,11 @@ export function breachHistory(){
         opened[i]=null
       }
     }
-    path.push({...positionOf(s),time:s.time})
+    const pose={...positionOf(s),time:s.time}
+    // Silt stays at the original world position as the boat moves away.
+    while(silt.length&&s.time-silt.at(-1).time>=8)silt.pop()
+    if(s.battle.footprint172&&s.battle.pressure?.grounded)silt.unshift(pose)
+    path.push(pose)
     if(path.length>9)path.shift()
   }
   // The render pose interpolates from the previous tick. Rotate each
@@ -54,5 +58,5 @@ export function breachHistory(){
   }
   // The exterior starts a tick at the prior pose, including on pause.
   const atImpact=stamp=>path.find(p=>p.time===stamp-1)
-  return {sample,project,profile,scars,opened,closed,strength,atImpact}
+  return {sample,project,profile,scars,opened,closed,strength,atImpact,silt}
 }

@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.175 · [Seabed contact](docs/SEDIMENT175.md)** · In a new Open ocean patrol, grounding stirs up a short-lived trail on the seabed. Watch it settle as the boat rises.
+
 **0.174 · [Desktop patrol controls](docs/DESKTOP174.md)** · Use a primary click on the local chart to steer or preview a heading. Right and middle clicks no longer change course.
 
 **0.173 · [Depth warnings and chart labels](docs/WARNINGS173.md)** · Grounding warnings stay visible while you plot. The chart names the crossing vessel. Home centers the chart on Sable.
