@@ -31,11 +31,42 @@
 #top [data-act=listen][aria-expanded=true]{color:#a8d6c7;border-bottom:2px solid currentColor}
 body:has(#panel[open]) #listening{visibility:hidden}
 
-@media(max-width:1240px){
+@media(max-width:979px){
   #game.single #top:has([data-act=listen]:not([hidden])){
     gap:5px;padding-inline:8px;
     & .stations button:not([data-act=damage],[data-act=supportDeck]){padding-inline:5px}
     & .rates button{min-width:30px}
     & #clock{white-space:nowrap;padding-inline:5px;margin-right:2px}
+  }
+}
+
+/* Keep the timer within reach as interface size increases. Preserve the
+   wider damage controls and the existing compact rate selector. */
+@media(min-width:980px) and (max-width:1799px){
+  #game.single #top:has([data-act=listen]:not([hidden])){
+    gap:5px;
+    padding-inline:8px;
+    & button{
+      font-size:min(.82rem,clamp(12px,1.13vw,14px));
+      padding-inline:5px;
+      white-space:nowrap
+    }
+    & .rates button{min-width:30px;padding-inline:4px}
+    @media(max-width:1100px){
+      & .stations button,& .timer button{padding-inline:3px}
+    }
+    @media(max-width:1400px){
+      & .nameplate{display:none}
+    }
+    @media(max-width:1340px){
+      &:has([data-act=supportDeck]:not([hidden])){
+        & .rates{display:none}
+        & [data-act=rate]{display:block}
+      }
+    }
+    & #clock{
+      font-size:min(.95rem,clamp(13px,1.2vw,16px));
+      padding-inline:5px;margin-right:2px;white-space:nowrap
+    }
   }
 }

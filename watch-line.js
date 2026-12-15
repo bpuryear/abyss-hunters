@@ -25,10 +25,10 @@ export function eventReadout(s){
   if(b.withdrawnAt!=null&&!b.pending)return {title:'Withdrawal',text:s.goal.name+' · '+s.goal.hold+' s'}
   if(b.cargo&&!b.pending&&!unlocked(b)){
     const c=b.cargo
-    if(c.watchAt!=null)return {title:'Arrival watch',text:c.state+' · Brief [W]',cargo:true}
+    if(c.watchAt!=null)return {title:'Arrival watch',text:c.state+' · Orders [W]',cargo:true}
     const offer=c.revisions&&s.time>=watchStart&&s.time<watchEnd&&['Inbound','Waiting','Resumed'].includes(c.state)
     if(offer&&s.time<bookingEnd&&!bookingIssue(s))return {title:'Kelda · '+c.state,text:'Pilot [W] · '+clock(bookingEnd-s.time),cargo:true}
-    return {title:'Kelda · '+c.state,text:offer?'Orders [W] · '+clock(watchEnd-s.time):'Brief [W]',cargo:true}
+    return {title:'Kelda · '+c.state,text:offer?'Orders [W] · '+clock(watchEnd-s.time):'Orders [W]',cargo:true}
   }
   const id=b.committed??b.lastEvent
   const v=s.contacts.find(v=>v.id===id)
@@ -100,7 +100,7 @@ export function updateWatchLine(s,$,act,follow,projection,commandLine,reset){
   const event=commandLine??eventReadout(s)
   const eventButton=act('watchEvent')
   eventButton.disabled=!event.id&&!event.station&&!event.cargo
-  eventButton.title=event.cargo?'Review cargo orders (W)':event.station?'Review station orders and shore relief (W)':commandLine?'Sable’s current orders and posted hold. Estimates exclude new delays, changes of pilot and damage.':'Watch this event in External (W)'
+  eventButton.title=event.cargo?'Review cargo orders (W)':event.station?'Review station orders and shore relief (W)':commandLine?'Sable’s current orders and posted hold. Estimates exclude new delays, changes of pilot and damage.':'Watch this event in Exterior (W)'
   for(const tone of ['normal','warning','uncertain','tight']){
     eventButton.classList.toggle('command-'+tone,commandLine?.tone===tone)
   }

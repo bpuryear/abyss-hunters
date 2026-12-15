@@ -22,6 +22,19 @@ function display(d,value) {
   return value+d.unit
 }
 
+// A shore stop suppresses current while pivoting and during the first
+// braced steps away from shore. The current gauge still describes the water.
+export function helmTrack(s){
+  const {coast165,coastStop,current}=s.battle
+  const braced=coast165&&coastStop
+  if(braced&&!s.speed)return {text:'Shore stop',course:null}
+  const motion={heading:s.heading,speed:s.speed}
+  initGroundTrack(motion,braced?{x:0,y:0}:currentAt(current,s.depth))
+  const course=motion.groundSpeed?motion.course:null
+  const bearing=course===null?'—':display(instruments[0],course)
+  return {text:'Ground '+bearing+' · '+civilianSpeed(motion.groundSpeed),course}
+}
+
 function gyro(){
   let ticks=''
   for(let i=0;i<360;i+=5){
@@ -144,12 +157,10 @@ export function mountHelm(container,command){
     const profile=b?.current
     ground.hidden=!profile
     if(profile){
-      const motion={heading:s.heading,speed:s.speed}
-      initGroundTrack(motion,currentAt(profile,s.depth))
-      const course=motion.groundSpeed?display(instruments[0],motion.course):'—'
-      ground.textContent='Ground '+course+' · '+civilianSpeed(motion.groundSpeed)
-      diamond.setAttribute('visibility',motion.groundSpeed?'visible':'hidden')
-      diamond.setAttribute('transform','rotate('+motion.course+')')
+      const track=helmTrack(s)
+      ground.textContent=track.text
+      diamond.setAttribute('visibility',track.course===null?'hidden':'visible')
+      if(track.course!==null)diamond.setAttribute('transform','rotate('+track.course+')')
     }else diamond.setAttribute('visibility','hidden')
     if(profile!==lastProfile){
       lastProfile=profile

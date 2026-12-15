@@ -1,0 +1,410 @@
+{
+  "sha256": "4e4d207b5014f83460a7716a41865ba1efb2af8d97d78ab609a390d9c888400b",
+  "chromium": "156.0.8078.79",
+  "height": 720,
+  "widths": [
+    1152,
+    1241,
+    1280,
+    1361,
+    1440,
+    1451,
+    1600,
+    1920
+  ],
+  "groups": [
+    {
+      "scale": 100,
+      "view": "exterior",
+      "failures": [
+        {
+          "width": 1361,
+          "clipped": [
+            "32"
+          ],
+          "covered": [
+            "32"
+          ],
+          "overlap": [],
+          "lines": 1,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "scale": 100,
+      "view": "chart",
+      "failures": []
+    },
+    {
+      "scale": 100,
+      "view": "folded",
+      "failures": [
+        {
+          "width": 1361,
+          "clipped": [
+            "32"
+          ],
+          "covered": [
+            "32"
+          ],
+          "overlap": [],
+          "lines": 1,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "scale": 120,
+      "view": "exterior",
+      "failures": [
+        {
+          "width": 1152,
+          "clipped": [
+            "8",
+            "16",
+            "32"
+          ],
+          "covered": [
+            "8",
+            "16",
+            "32"
+          ],
+          "overlap": [],
+          "lines": 1,
+          "missing": []
+        },
+        {
+          "width": 1241,
+          "clipped": [
+            "4",
+            "8",
+            "16",
+            "32"
+          ],
+          "covered": [
+            "4",
+            "8",
+            "16",
+            "32"
+          ],
+          "overlap": [],
+          "lines": 1,
+          "missing": []
+        },
+        {
+          "width": 1280,
+          "clipped": [
+            "8",
+            "16",
+            "32"
+          ],
+          "covered": [
+            "8",
+            "16",
+            "32"
+          ],
+          "overlap": [],
+          "lines": 1,
+          "missing": []
+        },
+        {
+          "width": 1361,
+          "clipped": [
+            "1",
+            "2",
+            "4",
+            "8",
+            "16",
+            "32"
+          ],
+          "covered": [
+            "1",
+            "2",
+            "4",
+            "8",
+            "16",
+            "32"
+          ],
+          "overlap": [],
+          "lines": 1,
+          "missing": []
+        },
+        {
+          "width": 1440,
+          "clipped": [
+            "4",
+            "8",
+            "16",
+            "32"
+          ],
+          "covered": [
+            "4",
+            "8",
+            "16",
+            "32"
+          ],
+          "overlap": [],
+          "lines": 1,
+          "missing": []
+        },
+        {
+          "width": 1451,
+          "clipped": [
+            "2",
+            "4",
+            "8",
+            "16",
+            "32"
+          ],
+          "covered": [
+            "2",
+            "4",
+            "8",
+            "16",
+            "32"
+          ],
+          "overlap": [],
+          "lines": 1,
+          "missing": []
+        },
+        {
+          "width": 1600,
+          "clipped": [
+            "32"
+          ],
+          "covered": [
+            "32"
+          ],
+          "overlap": [],
+          "lines": 1,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "scale": 120,
+      "view": "chart",
+      "failures": [
+        {
+          "width": 1152,
+          "clipped": [
+            "32"
+          ],
+          "covered": [
+            "32"
+          ],
+          "overlap": [],
+          "lines": 1,
+          "missing": []
+        },
+        {
+          "width": 1241,
+          "clipped": [
+            "16",
+            "32"
+          ],
+          "covered": [
+            "16",
+            "32"
+          ],
+          "overlap": [],
+          "lines": 1,
+          "missing": []
+        },
+        {
+          "width": 1280,
+          "clipped": [
+            "32"
+          ],
+          "covered": [
+            "32"
+          ],
+          "overlap": [],
+          "lines": 1,
+          "missing": []
+        },
+        {
+          "width": 1361,
+          "clipped": [
+            "4",
+            "8",
+            "16",
+            "32"
+          ],
+          "covered": [
+            "4",
+            "8",
+            "16",
+            "32"
+          ],
+          "overlap": [],
+          "lines": 1,
+          "missing": []
+        },
+        {
+          "width": 1440,
+          "clipped": [
+            "16",
+            "32"
+          ],
+          "covered": [
+            "16",
+            "32"
+          ],
+          "overlap": [],
+          "lines": 1,
+          "missing": []
+        },
+        {
+          "width": 1451,
+          "clipped": [
+            "8",
+            "16",
+            "32"
+          ],
+          "covered": [
+            "8",
+            "16",
+            "32"
+          ],
+          "overlap": [],
+          "lines": 1,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "scale": 120,
+      "view": "folded",
+      "failures": [
+        {
+          "width": 1152,
+          "clipped": [
+            "8",
+            "16",
+            "32"
+          ],
+          "covered": [
+            "8",
+            "16",
+            "32"
+          ],
+          "overlap": [],
+          "lines": 1,
+          "missing": []
+        },
+        {
+          "width": 1241,
+          "clipped": [
+            "4",
+            "8",
+            "16",
+            "32"
+          ],
+          "covered": [
+            "4",
+            "8",
+            "16",
+            "32"
+          ],
+          "overlap": [],
+          "lines": 1,
+          "missing": []
+        },
+        {
+          "width": 1280,
+          "clipped": [
+            "8",
+            "16",
+            "32"
+          ],
+          "covered": [
+            "8",
+            "16",
+            "32"
+          ],
+          "overlap": [],
+          "lines": 1,
+          "missing": []
+        },
+        {
+          "width": 1361,
+          "clipped": [
+            "1",
+            "2",
+            "4",
+            "8",
+            "16",
+            "32"
+          ],
+          "covered": [
+            "1",
+            "2",
+            "4",
+            "8",
+            "16",
+            "32"
+          ],
+          "overlap": [],
+          "lines": 1,
+          "missing": []
+        },
+        {
+          "width": 1440,
+          "clipped": [
+            "4",
+            "8",
+            "16",
+            "32"
+          ],
+          "covered": [
+            "4",
+            "8",
+            "16",
+            "32"
+          ],
+          "overlap": [],
+          "lines": 1,
+          "missing": []
+        },
+        {
+          "width": 1451,
+          "clipped": [
+            "2",
+            "4",
+            "8",
+            "16",
+            "32"
+          ],
+          "covered": [
+            "2",
+            "4",
+            "8",
+            "16",
+            "32"
+          ],
+          "overlap": [],
+          "lines": 1,
+          "missing": []
+        },
+        {
+          "width": 1600,
+          "clipped": [
+            "32"
+          ],
+          "covered": [
+            "32"
+          ],
+          "overlap": [],
+          "lines": 1,
+          "missing": []
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "checked": 48,
+  "failed": 22,
+  "passed": false
+}

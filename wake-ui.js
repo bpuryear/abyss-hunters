@@ -26,7 +26,7 @@ export function updateWake(s,$,act,paused,following){
   if(!w)return
   const type=cards[run?.card??w.card]
   const event=act('watchEvent')
-  event.title='Watch this event in External (W)'
+  event.title='Watch this event in Exterior (W)'
   if(!run){
     load.disabled=false
     load.title='Choose ammo or practice'

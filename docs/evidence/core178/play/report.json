@@ -1,0 +1,903 @@
+{
+  "baseline": false,
+  "sha256": "6f3500e6972ebd5b08e415368cfc8ed52ceed0ab2240fe2a5d5c99c84fff6bd3",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1152,
+      "height": 720,
+      "states": [
+        {
+          "name": "chart",
+          "sea": false,
+          "sidebar": true,
+          "dials": true,
+          "fold": false,
+          "compact": false,
+          "expanded": [
+            "true",
+            "true"
+          ],
+          "active": [
+            "true",
+            "false"
+          ],
+          "paused": true,
+          "orders": [
+            "00:00 / 22:00",
+            "36",
+            "9",
+            "38"
+          ],
+          "helmHeight": 116,
+          "chartWidth": 848,
+          "clipped": [],
+          "buttons": [
+            "Patrol menu",
+            "Chart",
+            "Exterior",
+            "Sidebar",
+            "Combat [C]",
+            "Damage [D]",
+            "Listen [U]",
+            "Orders",
+            "Pause or resume",
+            "Next event",
+            "1×",
+            "2×",
+            "4×",
+            "8×",
+            "16×",
+            "32×"
+          ]
+        },
+        {
+          "name": "closed",
+          "sea": false,
+          "sidebar": false,
+          "dials": true,
+          "fold": true,
+          "compact": false,
+          "expanded": [
+            "false",
+            "true"
+          ],
+          "active": [
+            "true",
+            "false"
+          ],
+          "paused": true,
+          "orders": [
+            "00:00 / 22:00",
+            "36",
+            "9",
+            "38"
+          ],
+          "helmHeight": 116,
+          "chartWidth": 1152,
+          "clipped": [],
+          "buttons": [
+            "Patrol menu",
+            "Chart",
+            "Exterior",
+            "Sidebar",
+            "Combat [C]",
+            "Damage [D]",
+            "Listen [U]",
+            "Orders",
+            "Log [K]",
+            "Pause or resume",
+            "Next event",
+            "1×",
+            "2×",
+            "4×",
+            "8×",
+            "16×",
+            "32×"
+          ]
+        },
+        {
+          "name": "compact",
+          "sea": false,
+          "sidebar": false,
+          "dials": false,
+          "fold": true,
+          "compact": true,
+          "expanded": [
+            "false",
+            "false"
+          ],
+          "active": [
+            "true",
+            "false"
+          ],
+          "paused": true,
+          "orders": [
+            "00:00 / 22:00",
+            "36",
+            "9",
+            "38"
+          ],
+          "helmHeight": 72,
+          "chartWidth": 1152,
+          "clipped": [],
+          "buttons": [
+            "Patrol menu",
+            "Chart",
+            "Exterior",
+            "Sidebar",
+            "Combat [C]",
+            "Damage [D]",
+            "Listen [U]",
+            "Orders",
+            "Log [K]",
+            "Pause or resume",
+            "Next event",
+            "1×",
+            "2×",
+            "4×",
+            "8×",
+            "16×",
+            "32×"
+          ]
+        },
+        {
+          "name": "sea",
+          "sea": true,
+          "sidebar": false,
+          "dials": false,
+          "fold": true,
+          "compact": true,
+          "expanded": [
+            "false",
+            "false"
+          ],
+          "active": [
+            "false",
+            "true"
+          ],
+          "paused": true,
+          "orders": [
+            "00:00 / 22:00",
+            "36",
+            "9",
+            "38"
+          ],
+          "helmHeight": 72,
+          "chartWidth": 300,
+          "clipped": [],
+          "buttons": [
+            "Patrol menu",
+            "Chart",
+            "Exterior",
+            "Sidebar",
+            "Combat [C]",
+            "Damage [D]",
+            "Listen [U]",
+            "Orders",
+            "Log [K]",
+            "Pause or resume",
+            "Next event",
+            "1×",
+            "2×",
+            "4×",
+            "8×",
+            "16×",
+            "32×"
+          ]
+        },
+        {
+          "name": "panel",
+          "sea": true,
+          "sidebar": true,
+          "dials": false,
+          "fold": false,
+          "compact": true,
+          "expanded": [
+            "true",
+            "false"
+          ],
+          "active": [
+            "false",
+            "true"
+          ],
+          "paused": true,
+          "orders": [
+            "00:00 / 22:00",
+            "36",
+            "9",
+            "38"
+          ],
+          "helmHeight": 72,
+          "chartWidth": 300,
+          "clipped": [],
+          "buttons": [
+            "Patrol menu",
+            "Chart",
+            "Exterior",
+            "Sidebar",
+            "Combat [C]",
+            "Damage [D]",
+            "Listen [U]",
+            "Orders",
+            "Log [K]",
+            "Pause or resume",
+            "Next event",
+            "1×",
+            "2×",
+            "4×",
+            "8×",
+            "16×",
+            "32×"
+          ]
+        },
+        {
+          "name": "saved",
+          "sea": false,
+          "sidebar": false,
+          "dials": false,
+          "fold": true,
+          "compact": true,
+          "expanded": [
+            "false",
+            "false"
+          ],
+          "active": [
+            "true",
+            "false"
+          ],
+          "paused": true,
+          "orders": [
+            "00:00 / 22:00",
+            "36",
+            "9",
+            "38"
+          ],
+          "helmHeight": 72,
+          "chartWidth": 1152,
+          "clipped": [],
+          "buttons": [
+            "Patrol menu",
+            "Chart",
+            "Exterior",
+            "Sidebar",
+            "Combat [C]",
+            "Damage [D]",
+            "Listen [U]",
+            "Orders",
+            "Log [K]",
+            "Pause or resume",
+            "Next event",
+            "1×",
+            "2×",
+            "4×",
+            "8×",
+            "16×",
+            "32×"
+          ]
+        },
+        {
+          "name": "restored",
+          "sea": true,
+          "sidebar": true,
+          "dials": true,
+          "fold": false,
+          "compact": false,
+          "expanded": [
+            "true",
+            "true"
+          ],
+          "active": [
+            "false",
+            "true"
+          ],
+          "paused": true,
+          "orders": [
+            "00:00 / 22:00",
+            "36",
+            "9",
+            "38"
+          ],
+          "helmHeight": 116,
+          "chartWidth": 300,
+          "clipped": [],
+          "buttons": [
+            "Patrol menu",
+            "Chart",
+            "Exterior",
+            "Sidebar",
+            "Combat [C]",
+            "Damage [D]",
+            "Listen [U]",
+            "Orders",
+            "Log [K]",
+            "Pause or resume",
+            "Next event",
+            "1×",
+            "2×",
+            "4×",
+            "8×",
+            "16×",
+            "32×"
+          ]
+        },
+        {
+          "name": "return",
+          "sea": false,
+          "sidebar": true,
+          "dials": true,
+          "fold": false,
+          "compact": false,
+          "expanded": [
+            "true",
+            "true"
+          ],
+          "active": [
+            "true",
+            "false"
+          ],
+          "paused": true,
+          "orders": [
+            "00:00 / 22:00",
+            "36",
+            "9",
+            "38"
+          ],
+          "helmHeight": 116,
+          "chartWidth": 848,
+          "clipped": [],
+          "buttons": [
+            "Patrol menu",
+            "Chart",
+            "Exterior",
+            "Sidebar",
+            "Combat [C]",
+            "Damage [D]",
+            "Listen [U]",
+            "Orders",
+            "Pause or resume",
+            "Next event",
+            "1×",
+            "2×",
+            "4×",
+            "8×",
+            "16×",
+            "32×"
+          ]
+        },
+        {
+          "name": "reset",
+          "sea": false,
+          "sidebar": true,
+          "dials": true,
+          "fold": false,
+          "compact": false,
+          "expanded": [
+            "true",
+            "true"
+          ],
+          "active": [
+            "true",
+            "false"
+          ],
+          "paused": true,
+          "orders": [
+            "00:00 / 22:00",
+            "36",
+            "9",
+            "38"
+          ],
+          "helmHeight": 116,
+          "chartWidth": 848,
+          "clipped": [],
+          "buttons": [
+            "Patrol menu",
+            "Chart",
+            "Exterior",
+            "Sidebar",
+            "Combat [C]",
+            "Damage [D]",
+            "Listen [U]",
+            "Orders",
+            "Pause or resume",
+            "Next event",
+            "1×",
+            "2×",
+            "4×",
+            "8×",
+            "16×",
+            "32×"
+          ]
+        }
+      ],
+      "focus": [
+        {
+          "from": "chart",
+          "to": "external",
+          "focused": "external"
+        },
+        {
+          "from": "external",
+          "to": "chart",
+          "focused": "chart"
+        }
+      ],
+      "before": {
+        "distance": "7.76 km",
+        "eta": "Won’t reach exit",
+        "helm": "Sable · Manual helm",
+        "clock": "00:00 / 22:00",
+        "course": "Auto helm to East exit · 16 kn",
+        "speed": "9",
+        "heading": "36"
+      },
+      "guided": {
+        "distance": "7.76 km",
+        "eta": "ETA 14:54",
+        "helm": "Sable · Auto · East exit",
+        "clock": "00:00 / 22:00",
+        "course": "Switch to manual helm",
+        "speed": "16",
+        "heading": "17"
+      },
+      "manual": {
+        "distance": "7.76 km",
+        "eta": "ETA 15:24",
+        "helm": "Sable · Manual helm",
+        "clock": "00:00 / 22:00",
+        "course": "Auto helm to East exit · 16 kn",
+        "speed": "16",
+        "heading": "17"
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "states": [
+        {
+          "name": "chart",
+          "sea": false,
+          "sidebar": true,
+          "dials": true,
+          "fold": false,
+          "compact": false,
+          "expanded": [
+            "true",
+            "true"
+          ],
+          "active": [
+            "true",
+            "false"
+          ],
+          "paused": true,
+          "orders": [
+            "00:00 / 22:00",
+            "36",
+            "9",
+            "38"
+          ],
+          "helmHeight": 116,
+          "chartWidth": 1109,
+          "clipped": [],
+          "buttons": [
+            "Patrol menu",
+            "Chart",
+            "Exterior",
+            "Sidebar",
+            "Combat [C]",
+            "Damage [D]",
+            "Listen [U]",
+            "Orders",
+            "Pause or resume",
+            "Next event",
+            "1×",
+            "2×",
+            "4×",
+            "8×",
+            "16×",
+            "32×"
+          ]
+        },
+        {
+          "name": "closed",
+          "sea": false,
+          "sidebar": false,
+          "dials": true,
+          "fold": true,
+          "compact": false,
+          "expanded": [
+            "false",
+            "true"
+          ],
+          "active": [
+            "true",
+            "false"
+          ],
+          "paused": true,
+          "orders": [
+            "00:00 / 22:00",
+            "36",
+            "9",
+            "38"
+          ],
+          "helmHeight": 116,
+          "chartWidth": 1440,
+          "clipped": [],
+          "buttons": [
+            "Patrol menu",
+            "Chart",
+            "Exterior",
+            "Sidebar",
+            "Combat [C]",
+            "Damage [D]",
+            "Listen [U]",
+            "Orders",
+            "Log [K]",
+            "Pause or resume",
+            "Next event",
+            "1×",
+            "2×",
+            "4×",
+            "8×",
+            "16×",
+            "32×"
+          ]
+        },
+        {
+          "name": "compact",
+          "sea": false,
+          "sidebar": false,
+          "dials": false,
+          "fold": true,
+          "compact": true,
+          "expanded": [
+            "false",
+            "false"
+          ],
+          "active": [
+            "true",
+            "false"
+          ],
+          "paused": true,
+          "orders": [
+            "00:00 / 22:00",
+            "36",
+            "9",
+            "38"
+          ],
+          "helmHeight": 72,
+          "chartWidth": 1440,
+          "clipped": [],
+          "buttons": [
+            "Patrol menu",
+            "Chart",
+            "Exterior",
+            "Sidebar",
+            "Combat [C]",
+            "Damage [D]",
+            "Listen [U]",
+            "Orders",
+            "Log [K]",
+            "Pause or resume",
+            "Next event",
+            "1×",
+            "2×",
+            "4×",
+            "8×",
+            "16×",
+            "32×"
+          ]
+        },
+        {
+          "name": "sea",
+          "sea": true,
+          "sidebar": false,
+          "dials": false,
+          "fold": true,
+          "compact": true,
+          "expanded": [
+            "false",
+            "false"
+          ],
+          "active": [
+            "false",
+            "true"
+          ],
+          "paused": true,
+          "orders": [
+            "00:00 / 22:00",
+            "36",
+            "9",
+            "38"
+          ],
+          "helmHeight": 72,
+          "chartWidth": 350,
+          "clipped": [],
+          "buttons": [
+            "Patrol menu",
+            "Chart",
+            "Exterior",
+            "Sidebar",
+            "Combat [C]",
+            "Damage [D]",
+            "Listen [U]",
+            "Orders",
+            "Log [K]",
+            "Pause or resume",
+            "Next event",
+            "1×",
+            "2×",
+            "4×",
+            "8×",
+            "16×",
+            "32×"
+          ]
+        },
+        {
+          "name": "panel",
+          "sea": true,
+          "sidebar": true,
+          "dials": false,
+          "fold": false,
+          "compact": true,
+          "expanded": [
+            "true",
+            "false"
+          ],
+          "active": [
+            "false",
+            "true"
+          ],
+          "paused": true,
+          "orders": [
+            "00:00 / 22:00",
+            "36",
+            "9",
+            "38"
+          ],
+          "helmHeight": 72,
+          "chartWidth": 350,
+          "clipped": [],
+          "buttons": [
+            "Patrol menu",
+            "Chart",
+            "Exterior",
+            "Sidebar",
+            "Combat [C]",
+            "Damage [D]",
+            "Listen [U]",
+            "Orders",
+            "Log [K]",
+            "Pause or resume",
+            "Next event",
+            "1×",
+            "2×",
+            "4×",
+            "8×",
+            "16×",
+            "32×"
+          ]
+        },
+        {
+          "name": "saved",
+          "sea": false,
+          "sidebar": false,
+          "dials": false,
+          "fold": true,
+          "compact": true,
+          "expanded": [
+            "false",
+            "false"
+          ],
+          "active": [
+            "true",
+            "false"
+          ],
+          "paused": true,
+          "orders": [
+            "00:00 / 22:00",
+            "36",
+            "9",
+            "38"
+          ],
+          "helmHeight": 72,
+          "chartWidth": 1440,
+          "clipped": [],
+          "buttons": [
+            "Patrol menu",
+            "Chart",
+            "Exterior",
+            "Sidebar",
+            "Combat [C]",
+            "Damage [D]",
+            "Listen [U]",
+            "Orders",
+            "Log [K]",
+            "Pause or resume",
+            "Next event",
+            "1×",
+            "2×",
+            "4×",
+            "8×",
+            "16×",
+            "32×"
+          ]
+        },
+        {
+          "name": "restored",
+          "sea": true,
+          "sidebar": true,
+          "dials": true,
+          "fold": false,
+          "compact": false,
+          "expanded": [
+            "true",
+            "true"
+          ],
+          "active": [
+            "false",
+            "true"
+          ],
+          "paused": true,
+          "orders": [
+            "00:00 / 22:00",
+            "36",
+            "9",
+            "38"
+          ],
+          "helmHeight": 116,
+          "chartWidth": 350,
+          "clipped": [],
+          "buttons": [
+            "Patrol menu",
+            "Chart",
+            "Exterior",
+            "Sidebar",
+            "Combat [C]",
+            "Damage [D]",
+            "Listen [U]",
+            "Orders",
+            "Log [K]",
+            "Pause or resume",
+            "Next event",
+            "1×",
+            "2×",
+            "4×",
+            "8×",
+            "16×",
+            "32×"
+          ]
+        },
+        {
+          "name": "return",
+          "sea": false,
+          "sidebar": true,
+          "dials": true,
+          "fold": false,
+          "compact": false,
+          "expanded": [
+            "true",
+            "true"
+          ],
+          "active": [
+            "true",
+            "false"
+          ],
+          "paused": true,
+          "orders": [
+            "00:00 / 22:00",
+            "36",
+            "9",
+            "38"
+          ],
+          "helmHeight": 116,
+          "chartWidth": 1109,
+          "clipped": [],
+          "buttons": [
+            "Patrol menu",
+            "Chart",
+            "Exterior",
+            "Sidebar",
+            "Combat [C]",
+            "Damage [D]",
+            "Listen [U]",
+            "Orders",
+            "Pause or resume",
+            "Next event",
+            "1×",
+            "2×",
+            "4×",
+            "8×",
+            "16×",
+            "32×"
+          ]
+        },
+        {
+          "name": "reset",
+          "sea": false,
+          "sidebar": true,
+          "dials": true,
+          "fold": false,
+          "compact": false,
+          "expanded": [
+            "true",
+            "true"
+          ],
+          "active": [
+            "true",
+            "false"
+          ],
+          "paused": true,
+          "orders": [
+            "00:00 / 22:00",
+            "36",
+            "9",
+            "38"
+          ],
+          "helmHeight": 116,
+          "chartWidth": 1109,
+          "clipped": [],
+          "buttons": [
+            "Patrol menu",
+            "Chart",
+            "Exterior",
+            "Sidebar",
+            "Combat [C]",
+            "Damage [D]",
+            "Listen [U]",
+            "Orders",
+            "Pause or resume",
+            "Next event",
+            "1×",
+            "2×",
+            "4×",
+            "8×",
+            "16×",
+            "32×"
+          ]
+        }
+      ],
+      "focus": [
+        {
+          "from": "chart",
+          "to": "external",
+          "focused": "external"
+        },
+        {
+          "from": "external",
+          "to": "chart",
+          "focused": "chart"
+        }
+      ],
+      "before": {
+        "distance": "7.76 km",
+        "eta": "Won’t reach exit",
+        "helm": "Sable · Manual helm",
+        "clock": "00:00 / 22:00",
+        "course": "Auto helm to East exit · 16 kn",
+        "speed": "9",
+        "heading": "36"
+      },
+      "guided": {
+        "distance": "7.76 km",
+        "eta": "ETA 14:54",
+        "helm": "Sable · Auto · East exit",
+        "clock": "00:00 / 22:00",
+        "course": "Switch to manual helm",
+        "speed": "16",
+        "heading": "17"
+      },
+      "manual": {
+        "distance": "7.76 km",
+        "eta": "ETA 15:24",
+        "helm": "Sable · Manual helm",
+        "clock": "00:00 / 22:00",
+        "course": "Auto helm to East exit · 16 kn",
+        "speed": "16",
+        "heading": "17"
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

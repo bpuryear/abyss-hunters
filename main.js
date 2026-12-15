@@ -1,3 +1,4 @@
+import {arrivalStatus,exitDistance} from './arrival-status.js'
 import {depthNotice} from './depth-notice.js'
 import {reportEvent} from './report-events.js'
 import {watchView} from './watch-view.js'
@@ -623,7 +624,7 @@ function view(useSea,keepPlot=false){
   act('chart').setAttribute('aria-pressed',String(!external))
   act('external').setAttribute('aria-pressed',String(external))
   if(switching&&prior?.matches('button,[role=button],select,input')&&!panel.open){
-    if(!prior.getClientRects().length)act(external?'external':'chart').focus({preventScroll:true})
+    if(prior===act(external?'chart':'external')||!prior.getClientRects().length)act(external?'external':'chart').focus({preventScroll:true})
     else if(document.activeElement!==prior)prior.focus()
   }
 }
@@ -937,7 +938,10 @@ function refresh(){
   $('helmOrder').hidden=!s.single
   $('eta').textContent=remaining>0?'ETA '+arrival:'On station'
   $('rangeGoal').textContent=s.single&&s.battle.bluewater?s.goal.name+' · ':''
-  $('range').textContent=(distance()/1000).toFixed(2)+' km'
+  const exitRange=s.battle?.reports166
+  $('range').textContent=exitRange?exitDistance(remaining):(distance()/1000).toFixed(2)+' km'
+  $('range').title=exitRange?'Straight-line distance to the edge of the exit':'Distance to centre'
+  $('eta').title=exitRange?'Forecast with current orders. Entry time uses the battle clock.':''
   const stationStop=diverting&&remaining<=0&&s.targetSpeed>0
   act('course').textContent=buoyApproach()?'Set 10 kn · 20 m':stationStop?'Order stop':'Steer '+degrees(bearing(s.goal))+'  ·  '+s.goal.name
   $('progress').value=s.progress
@@ -1182,12 +1186,10 @@ function routeOrders(b,projection){
   }
   $('objective').textContent=detail
   $('liveLeg').querySelector('p').textContent=detail
-  $('eta').textContent=onStation?(offDepth?'Outside depth range':'On station'):!s.targetSpeed?(s.speed>0?'Slowing':'Stopped'):b.waypoint?.stop?(projection.stoppedAt?'At rest '+clock(s.time+projection.stoppedAt):'No stop by deadline'):projection.arrival?'ETA '+clock((s.single?s.time:0)+projection.arrival):projection.interruption??(b.bluewater?(b.guided?'Late at this speed':s.single?'No ETA':'Manual helm'):b.assigned?(s.deadline-s.time>360?'No entry in 6 min':b.guided?'Too late at current speed':'No entry before deadline'):s.deadline-s.time<=360?'No entry by relief':'No entry in 6 min')
-  if(b.pressure&&projection.warning&&!projection.arrival&&!onStation&&!projection.stoppedAt)
-    $('eta').textContent=b.pressure.grounded?'Grounded':projection.warning.name==='Seabed'?'Grounding risk':projection.warning.name
-  if(b.current&&!s.speed&&!s.targetSpeed)$('eta').textContent=onStation?'Drifting inside':'Drifting'
+  $('eta').textContent=arrivalStatus(s,projection,onStation,offDepth)
   if(b.waypoint?.stop&&projection.stoppedAt&&!onStation){
     $('rangeGoal').textContent=''
+    $('range').title='Forecast stopping position relative to W1'
     $('range').textContent=projection.stopDistance+' m '+projection.stopSide+' of W1'
   }
   $('progress').hidden=g.level!==undefined
@@ -1195,7 +1197,8 @@ function routeOrders(b,projection){
     onStation?stopped?(offDepth?'Holding position':'On station'):'Order stop':
     stopped&&!b.secured&&(b.duty?.mode==='berth'||b.duty?.permit==='outer')&&s.time>=60?
       (b.guided?'Resume':'Auto')+' 16 kn · Watch at risk':
-    b.guided&&!stopped?'Release helm assistance':(b.reports166?'Auto helm to ':s.single&&!unlocked(b)?'Head early to ':'Run to ')+g.name+' · '+(b.drive?.cooldown?'Cooling':Math.max(s.targetSpeed,16)+' kn')
+    b.guided&&b.waypoint?(stopped?'Resume to W1 · 16 kn':'Manual helm · Clear W1'):
+    b.guided&&!stopped?'Switch to manual helm':(b.reports166?'Auto helm to ':s.single&&!unlocked(b)?'Head early to ':'Run to ')+g.name+' · '+(b.drive?.cooldown?'Cooling':Math.max(s.targetSpeed,16)+' kn')
   if(sealedHelm(s)){
     const action=watchHelm(s)
     const button=act('watchHelm')
@@ -1215,6 +1218,8 @@ function routeOrders(b,projection){
     button.textContent=text
     button.disabled=!!s.repairing||onStation&&stopped
     button.dataset.leg=p.leg
+    button.title=b.reports166&&!s.repairing&&!onStation&&!b.waypoint&&(!b.guided||stopped)&&!unlocked(b)?
+      'You can steer there now. Complete step 1 before leaving.':''
   }
 }
 function guideOrder(){
@@ -1895,8 +1900,11 @@ const actions={
   fold:()=>{
     if(station)leaveStation()
     if(!s.battle?.assigned)return
+    const prior=document.activeElement
     rememberLayout('foldedSidebar',$('game').classList.toggle('folded'))
     view(external,true);refresh()
+    if(prior?.matches('button,[role=button],select,input')&&!prior.getClientRects().length)
+      act('fold').focus({preventScroll:true})
   },
   wide:()=>{
     if(!external)return
@@ -2328,7 +2336,7 @@ const actions={
       if(request.opening)paused=true
       view(false)
       refresh()
-      show('External view unavailable','A WebGL2 graphics context is required. The chart remains available.')
+      show('Exterior view unavailable','A WebGL2 graphics context is required. The chart remains available.')
     }
   }
 }
@@ -2716,7 +2724,7 @@ function tick(){
       rate=1
       paused=true
       acc=0
-      stopReason=bookingDueNow?'Pilot booking closes at 04:00. Open Brief.':revisionDue?'Revised orders available until 06:00. Open Brief.':s.battle.cargo.message+' Open Brief.'
+      stopReason=bookingDueNow?'Pilot booking closes at 04:00. Open Orders.':revisionDue?'Revised orders available until 06:00. Open Orders.':s.battle.cargo.message+' Open Orders.'
     }
     if(bookingDue(s))offerPilot()
     else if(s.battle.duty?.boardingEndedAt===s.time){

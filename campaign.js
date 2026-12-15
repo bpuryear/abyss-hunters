@@ -56,4 +56,4 @@ export const doctrine=`<p>Complete the route before the rival crew and the relie
 <p>Run to a station to engage steering assistance for that leg at 16 kn or your higher ordered speed. It slows to a stop inside a timed circle. At a depth-marked relay, Run to also sets depth once. You can change it manually. A manual heading cancels assistance. Choose the next leg yourself. Repairs stop the engines until you order speed again.</p>
 <p>The clock runs continuously. Fire torpedo spends a store immediately. The crew reports the outcome later. Damage and flooding continue while you change views or issue orders.</p>
 <p>Drive damage limits speed. Helm damage slows turns. A trim fault locks depth. Repair stops propulsion and assigns a crew for one minute. A leak can keep spreading while they work. Refit between patrols to restore all compartments.</p>
-<p>V switches views. In External, switch between Sable and the opposing boat. Space pauses and T changes time compression.</p>`
+<p>V switches views. In Exterior, switch between Sable and the opposing boat. Space pauses and T changes time compression.</p>`

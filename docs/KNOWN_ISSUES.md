@@ -1,5 +1,7 @@
 # Open risks
 
+- 0.178 A missed exit forecast can sound permanent. Zoom presets and step order need clearer visual grouping. Artificially long status labels can overflow below 1152 px. Crossing the compact helm breakpoint can drop keyboard focus.
+
 - 0.177 Enter activates the highlighted title item but is no longer advertised in the opening hint. Cross-tab refresh covers the single-battle slot. Other menu saves still refresh on returning home.
 
 - 0.176 Measurements use Chromium on Linux and simulated visibility. Physical speakers, headphones, Safari and the target Mac are unverified. A compressed frame can still skip a very short grounding between audio updates.

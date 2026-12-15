@@ -12,7 +12,7 @@ import {clock} from './operations.js'
 import {hullState} from './campaign.js'
 
 export const theatreOrders=`<p>Breakwater lasts five days. Complete three assignments in any order. Each patrol or refit takes one day. Losing Sable ends the operation.</p>
-<p>Select a named unit on the chart or the unit list. External follows the selected unit. Each order is a fictional timed event. Switching the view leaves an existing order unchanged.</p>
+<p>Select a named unit on the chart or the unit list. Exterior follows the selected unit. Each order is a fictional timed event. Switching the view leaves an existing order unchanged.</p>
 <p>Complete the assigned objective and keep Sable inside the gold return circle for 12 seconds. A secondary assignment can be damaged, but only the assigned objective and the escort can be removed. The shore event is available on Dark Coast only.</p>
 <p>On patrols with a heat gauge, speeds above 16 kn build heat. Order 16 kn or less to cool down. Overheating forces a 60-second slowdown to 8 kn before the current order resumes.</p>
 <p>In historical theatres a ship marked Transit has right of way. Its crossing interrupts the 12-second hold on the main exit. Wait for it to clear or choose the dashed alternate. Calm seas bring both return circles 375 m closer. Gales move both 400 m farther out. Changing routes starts helm assistance and resets the hold. Transit is for observation only.</p>
@@ -77,12 +77,12 @@ export function renderUnits(s,focusId,$,act){
   }
   if(b.cargo&&!unlocked(b)){
     const state=b.cargo.state
-    task=state==='Delivered'?'Kelda delivered · Withdraw via Brief':state==='Diverted'?'Kelda diverted · File report or withdraw in Brief':state==='Stopped'?'Kelda stopped · Delivery suspended':'Kelda · '+state+' · Prevent delivery by 11:00'
+    task=state==='Delivered'?'Kelda delivered · Withdraw via Orders':state==='Diverted'?'Kelda diverted · File report or withdraw in Orders':state==='Stopped'?'Kelda stopped · Delivery suspended':'Kelda · '+state+' · Prevent delivery by 11:00'
   }
   if(b.cargo?.watchAt!=null){
     const state=b.cargo.state
     task=b.secured?'Arrival logged · '+withdrawal(s):
-      state==='Stopped'||state==='Diverted'?'Arrival watch failed · Withdraw via Brief':
+      state==='Stopped'||state==='Diverted'?'Arrival watch failed · Withdraw via Orders':
       'Arrival watch · Await Kelda at East Quay by 11:00'
   }
   if(b.withdrawnAt!=null)task='Withdrawing · '+withdrawal(s)

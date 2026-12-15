@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.178 · [Navigation and desktop layout](HELM178.md)** · Regional exit range uses the boundary. Shore stops suppress false drift. All 48 standard toolbar cases passed. The regional forecast still depends on current orders.
+
 **0.177 · [Title and resume](START177.md)** · The title updates single-battle saves from other tabs. Replacement checks both original storage values. Keep the region visible when comparing saves. No journal migration.
 
 **0.176 · [Patrol audio](AUDIO176.md)** · Track the pressure record across successive public views. Live contact and continuing friction have separate cues. Visibility changes request silence without waiting for another frame. No journal or simulation changes.

@@ -2098,3 +2098,7 @@ A current could pin the boat after a shore stop. Rolling the whole pose back blo
 ## 0.177 · Title, save and return
 
 [Matched first minute](START177.md) with mouse and keyboard, paused chart restore, discard, navigation and second-tab storage changes. The first candidate dropped focus on deletion. Retest passed after capturing selection before hiding the button. 932 Node tests passed. The standalone smoke check ran without external requests.
+
+## 0.178 · Helm and view controls
+
+[Matched desktop checks](HELM178.md) reduced top bar failures from 22/48 to 0/48. Both builds completed the two-size layout and helm test. Independent review found an interrupted stop hiding a warning and a waypoint tooltip describing the opposite action. Both were corrected. 938 Node tests passed, with the six navigation tests run again after the final corrections. Offline smoke passed.
