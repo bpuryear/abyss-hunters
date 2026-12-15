@@ -2190,3 +2190,7 @@ All 991 Node checks passed with concurrency four. Production, offline, standalon
 ## 0.199 · Civilian priorities
 
 [Matched voyages](CAPTAINS199.md) passed. Two reviewers inferred the tradeoff from paired captures. A third AI reader correctly interpreted [both sets of waits](evidence/core199/solo/detail.jpg) after revision and noted that sailing solo does not imply arrival. Both regional browser checks, save restoration, standalone smoke test, production build, offline build and all 1,007 tests passed on the final revision. The browser reports match 60107b30. Node test concurrency was four. No human or M2 trial.
+
+## 0.200 · Regional resume
+
+[Menu comparison and two restarts](RESUME200.md) cover paused orders and four regional journals.

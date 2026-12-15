@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.200 · [Resume recap](docs/RESUME200.md)** · Hover or focus Continue battle to review saved Open ocean orders, work in progress and the East exit schedule. The chart opens paused.
+
 **0.199 · [Civilian captains](docs/CAPTAINS199.md)** · Fjord may slow down for Bergen even when it risks missing the pilot appointment. Press I on the chart to compare current waits with a possible change, or K to see when the captain decided.
 
 **0.198 · [Split convoy](docs/SPLIT198.md)** · On the regional chart, click any separated civilian ship’s name to inspect it. The helm stays yours.
