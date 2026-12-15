@@ -1345,3 +1345,14 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
   #game.sealedHelm #watchLine>div{padding-left:6px}
   #game.sealedHelm #watchLine strong{font-size:12px}
 }
+
+/* Keep the safe exit visible when several schedules fill the route sheet. */
+#panel:has(#passageReview){scroll-padding-bottom:88px}
+#panel #passageReview footer{
+  position:sticky;bottom:0;background:var(--paper);padding:5px 0 3px;
+  border-top:1px solid #878a80;row-gap:5px;z-index:2
+}
+#panel #passageReview footer small{grid-column:1/-1;font:500 12px var(--mono);color:#344841;text-align:right}
+#panel #passageReview footer [data-act=close]{color:white;background:#263735}
+#panel #passageReview footer [data-act=confirmPassage]{color:#2e4037;background:transparent;border-color:#657468}
+#panel #passageReview footer button:focus{outline:2px solid #28534b;outline-offset:1px}

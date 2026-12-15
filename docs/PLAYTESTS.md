@@ -1864,3 +1864,7 @@ The [launch comparison](gap51/launch.md) covers fresh Open ocean, paused chart c
 ## 0.127 · Passage timing
 
 At 1280 × 720 the [revised view](evidence/core127/view/new/live.json) preserved all four lane lines between exterior, chart, save and restore. A [live 4× run](evidence/core127/reopen/rate.json) on scenario 1 entered and left the closure at 13:58 and 15:28. Manual pauses carried through both returns to chart. A separate [boundary test](evidence/core127/bound/current.json) checked 2,756 simulated seconds and 18 restored snapshots. The default loss at 14:15 survived the change. 631 Node tests and the offline game smoke passed. The [study](gap51/traffic-time.md) records the loss and the remaining keyboard limitation.
+
+## 0.128 · Clock and route review
+
+[The paired review](gap51/inspect-routes.md) records a missed warning in scenario 15, where the convoy arrives five seconds into a 12-second hold. Two readers understood the gap. Only the new reader could predict the clock after Escape. Scenarios 7 and 10 resumed at 4× after Q. Buttons remained reachable at 1024 × 600 and 1280 × 720. The longer 1280 × 720 review covers part of the inactive strip. All 633 Node tests and the offline smoke passed. Linux Chromium results leave human preference and target hardware performance open.

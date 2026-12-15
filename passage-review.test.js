@@ -225,3 +225,31 @@ test('same-lane Auto preserves faster speed orders and distinguishes entry from 
   order(s,'guide')
   assert.deepEqual(next.projection,forecast(s))
 })
+
+test('route sheet exposes the second closure without hover and describes the return clock',()=>{
+  const s=startEncounter(0,false,0,true,'ocean112','auto')
+  s.battle.sweep={lane:'main',enter:30,clear:60}
+  const comparison=comparePassages(s)
+  const text=options=>passageMarkup(s,comparison,options).replace(/<[^>]+>/g,' ')
+  assert.match(text(),/Tern inbound · 00:30–01:00/)
+  assert.match(text(),/Transit · 13:01–14:47/)
+  assert.match(text(),/Esc keeps paused/)
+  assert.match(text({paused:false,rate:4}),/Esc resumes 4×/)
+  assert.match(text({paused:false,seeking:true,rate:32}),/Esc resumes Next event/)
+})
+
+test('forecast flags a convoy interrupting the hold and respects the inclusive entry tick',()=>{
+  const s=startEncounter(15,true,0,true,'ocean112','auto')
+  for(let t=0;t<630;t++)step(s)
+  const comparison=comparePassages(s)
+  const {current}=comparison
+  assert.equal(current.entry,'16:45')
+  assert.equal(current.required,12)
+  const window=current.schedule.windows.find(w=>w.source==='Convoy')
+  assert.equal(window.start,1010)
+  assert.match(passageMarkup(s,comparison),/Convoy during hold/)
+  window.start=s.time+current.eta+current.required-1
+  assert.match(passageMarkup(s,comparison),/Convoy during hold/)
+  window.start++
+  assert.doesNotMatch(passageMarkup(s,comparison),/Convoy during hold/)
+})

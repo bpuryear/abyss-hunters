@@ -1,0 +1,55 @@
+{
+  "runs": [
+    {
+      "seed": 7,
+      "first": {
+        "clock": "00:01 / 22:00",
+        "rate": "4",
+        "paused": false,
+        "helm": [
+          "21",
+          "16",
+          "38"
+        ]
+      },
+      "review": "Paused 00:01 → Limit 22:00\nCURRENT COURSE · HOLD 210 S\nNorth passage\nETA 13:00\n\nClear · closes 13:30–15:04\n\nTransit during hold\n\n◆ Possible finish 18:33\n\nPROPOSED COURSE · HOLD 12 S\nOuter reach\nETA 15:55\n\nCircle clear now\n\nConvoy timing uncertain\n\nEntry if switched\n2 min 55 s later\n\nSwitch order 16 kn.\n\nHold locked until objective complete. Holds include entry. Stripes show traffic. No new damage or delays assumed.\n\nEsc resumes 4×\nSwitch to Outer\nKeep course",
+      "visible": true,
+      "resumed": {
+        "clock": "00:02 / 22:00",
+        "rate": "4",
+        "paused": false,
+        "helm": [
+          "21",
+          "16",
+          "38"
+        ]
+      }
+    },
+    {
+      "seed": 10,
+      "first": {
+        "clock": "00:01 / 22:00",
+        "rate": "4",
+        "paused": false,
+        "helm": [
+          "19",
+          "16",
+          "38"
+        ]
+      },
+      "review": "Paused 00:01 → Limit 22:00\nCURRENT COURSE · HOLD 210 S\nNorth passage\nETA 14:21\n\nClear · closes 14:19–16:05\n\nTransit at entry\n\n◆ Possible finish 19:34\n\nPROPOSED COURSE · HOLD 12 S\nOuter reach\nETA 16:40\n\nCircle clear now\n\nConvoy timing uncertain\n\nEntry if switched\n2 min 19 s later\n\nSwitch order 16 kn.\n\nHold locked until objective complete. Holds include entry. Stripes show traffic. No new damage or delays assumed.\n\nEsc resumes 4×\nSwitch to Outer\nKeep course",
+      "visible": true,
+      "resumed": {
+        "clock": "00:02 / 22:00",
+        "rate": "4",
+        "paused": false,
+        "helm": [
+          "19",
+          "16",
+          "38"
+        ]
+      }
+    }
+  ],
+  "errors": []
+}

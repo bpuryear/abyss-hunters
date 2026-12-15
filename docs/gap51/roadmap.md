@@ -2,6 +2,8 @@
 
 Read the [current decision page](brief.md) first. The entries below are historical proposals, in reverse release order. The original 0.51 assessment follows them.
 
+**0.128 · [Inspect routes](inspect-routes.md)**. Q exposes the traffic schedule. Measure whether the next decision changes when a convoy interrupts a hold.
+
 **0.127 · [Passage timing](traffic-time.md)**. Verify that current access and future changes remain distinguishable at speed. Preserve manual control over interruptions.
 
 **0.126 · [First departure](launch.md)**. Test whether a new captain can distinguish the active step and a future closure on the exterior view.

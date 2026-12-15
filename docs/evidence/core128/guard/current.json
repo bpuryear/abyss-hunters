@@ -1,0 +1,55 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "0600b24e7e8ed29e8d17613b7f483c69d38d704e1fcc71a16244968ffc451680",
+  "baseline": false,
+  "errors": [],
+  "planner": "q remained in the focused scenario field",
+  "pilot": {
+    "clock": "00:00 / 22:00",
+    "paused": true,
+    "panel": false,
+    "main": "◆ NORTH PASSAGE · ETA 15:59\nClear · closes 13:36–15:11",
+    "other": "OUTER REACH\nCircle clear now",
+    "control": "Booking 01:00",
+    "plotting": "false"
+  },
+  "drill": {
+    "clock": "00:00 / 05:30",
+    "paused": true,
+    "panel": false,
+    "main": "◆ NORTH PASSAGE · HOLD LOCKED\nClear · closes 01:33–03:07",
+    "other": "OUTER REACH\nOuter reach open",
+    "control": "Switch passage",
+    "plotting": "false"
+  },
+  "plot": {
+    "clock": "00:01 / 22:00",
+    "paused": true,
+    "panel": false,
+    "main": "◆ NORTH PASSAGE · HOLD LOCKED\nClear · closes 12:58–14:32",
+    "other": "OUTER REACH\nCircle clear now",
+    "control": "Compare routes",
+    "plotting": "true"
+  },
+  "opening": {
+    "clock": "00:01 / 22:00",
+    "paused": true,
+    "panel": false,
+    "main": "◆ NORTH PASSAGE · HOLD LOCKED\nClear · closes 12:58–14:32",
+    "other": "OUTER REACH\nCircle clear now",
+    "control": "Compare routes [Q]",
+    "plotting": "false"
+  },
+  "modifiers": [
+    "Shift+q",
+    "Alt+q",
+    "Control+q",
+    "Meta+q"
+  ],
+  "review": true,
+  "returns": [
+    "Enter on Keep course",
+    "Escape"
+  ],
+  "pass": true
+}

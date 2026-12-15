@@ -87,7 +87,7 @@ function crewTable(s,crew){
     Pump cap ${pumpLimit} kn. <b>${repair}</b></figure>`
 }
 
-export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,lossAt,crew}){
+export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,lossAt,crew},{paused=true,seeking=false,rate=1}={}){
   const showHolds=s.battle.duty?.handedAt||current.required!==alternate.required
   const entryDelta=alternate.eta-current.eta
   const finishDelta=alternate.finish-current.finish
@@ -121,7 +121,7 @@ export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,loss
       ${notes.length?'<small>'+notes.join(' · ')+'</small>':''}
     </aside>`
   }
-  function timing({schedule,entry,eta,finish,late,noWindow}){
+  function timing({schedule,lane,required,entry,eta,finish,late,noWindow}){
     const {windows,unknown,delay}=schedule
     const pct=time=>100*Math.max(0,Math.min(1,(time-s.time)/Math.max(1,s.deadline-s.time)))
     const bars=windows.map(w=>'<i style="left:'+pct(w.start)+'%;width:'+(pct(w.end)-pct(w.start))+'%"></i>').join('')
@@ -129,23 +129,34 @@ export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,loss
     const track='<span class="holdTrack" aria-hidden="true">'+bars+pin+'</span>'
     const convoy=windows.filter(w=>w.source==='Convoy')
     const notes=convoy.map(w=>'Convoy est. '+(w.start===s.time?'now':clock(w.start))+'–'+(w.end>s.deadline?'limit':clock(w.end)))
+    // Every scheduled stripe needs a readable time, including the second
+    // interval when the live strip already reports an earlier closure.
+    const posted=windows.filter(w=>w.source!=='Convoy').sort((a,b)=>a.start-b.start)
+    for(const w of posted){
+      const span=clock(w.start)+'–'+clock(w.end)
+      if(!lane.text.includes(span)||posted.length>1&&lane.text.includes('Tern + transit'))
+        notes.push(w.source+' · '+span)
+    }
     if(delay)notes.unshift(delay.name+' may yield at '+clock(delay.start))
     if(unknown)notes.push('Convoy timing uncertain')
-    if(eta&&convoy.some(w=>s.time+eta>=w.start&&s.time+eta<w.end)&&entry!=='On station')
-      notes.push('Convoy at entry')
+    if(eta&&entry!=='On station'){
+      const arrival=s.time+eta
+      if(convoy.some(w=>arrival>=w.start&&arrival<w.end))notes.push('Convoy at entry')
+      else if(convoy.some(w=>w.start>arrival&&w.start<arrival+required))notes.push('Convoy during hold')
+    }
     if(noWindow){
       if(!late&&entry!=='No entry')notes.push('No full hold on this course')
     }else if(!unknown){
       if(s.battle.civilianCrossing&&schedule.outer&&!convoy.length)notes.push('No convoy crossing expected')
       notes.push((lossAt<=finish?'◆ Hold after hull loss · ':'◆ Possible finish ')+clock(finish))
     }
-    return track+notes.map(line=>'<p class="'+(line==='Convoy at entry'||line.startsWith('◆ Hold after')?'late':'holdNote')+'">'+line+'</p>').join('')
+    return track+notes.map(line=>'<p class="'+(line==='Convoy at entry'||line==='Convoy during hold'||line.startsWith('◆ Hold after')?'late':'holdNote')+'">'+line+'</p>').join('')
   }
   const row=(route,label)=>{
     const {lane,entry,late,conflict,hold}=route
     return `<section>
     <div>${label}${showHolds?' · Hold '+route.required+' s':''}${route===current&&crew.length?'<button data-act="reviewCrew" aria-keyshortcuts="D">Review crew · D</button>':''}</div>
-    <strong>${lane.title}<b>${entry==='On station'?'Inside':entry==='No entry'?'No entry':'ETA '+entry}</b></strong>
+    <strong>${lane.title}<b>${entry==='On station'?'Inside':entry==='No entry'?'No ETA':'ETA '+entry}</b></strong>
     <p class="${lane.closed?'late':''}">${lane.text==='Open'?'Traffic clear now':lane.text.replace(' · no convoy',' · no convoy now')}</p>
     ${lane.detail?'<p>'+lane.detail+'</p>':''}
     ${entry==='On station'?'<p>'+hold+'</p>':''}
@@ -161,6 +172,7 @@ export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,loss
   const warning=held?'<p class="holdCost">Switching resets '+held+' s held. '+(s.goal.hold-held)+' s left if you stay inside while open.</p>':''
   const cap=limit.max<Math.max(s.targetSpeed,speed)?'<br><b class="late">'+limit.cause+' max '+limit.max+' kn</b>':''
   const command=held?'Auto helm · '+String(heading).padStart(3,'0')+'° · Order '+speed+' kn':'Switch order '+speed+'&nbsp;kn'
+  const resume=paused?'Esc keeps paused':seeking?'Esc resumes Next event':'Esc resumes '+rate+'×'
   return `<section id="passageReview">
     <header>Paused ${clock(s.time)} → Limit ${clock(s.deadline)}${held?' · mm:ss':''}${cap}</header>
     ${lossAt?'<p class="late">Flooding · loss at '+clock(lossAt)+' on current orders.</p>':''}
@@ -170,6 +182,6 @@ export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,loss
     ${warning}
     <p>${command}${s.battle.waypoint?' · clears W1':''}.</p>
     <p>${s.battle.secured?'':'Hold locked until objective complete. '}${showHolds?'Holds include entry.':'Hold '+s.goal.hold+'&nbsp;s including entry.'} ${current.revised?(s.battle.ocean112&&s.battle.duty?'Fjord must arrive alone by '+clock(s.battle.convoy.pilotAt)+' to swap holds.':'Fjord’s solo arrival will swap holds unless yours has started.'):'Stripes show traffic. No new damage or delays assumed.'}</p>
-    <footer class="${alternate.noWindow?'miss':''}"><button data-act="confirmPassage">Switch to ${alternate.lane.title.split(' ')[0]}</button><button data-act="close">Keep course</button></footer>
+    <footer class="${alternate.noWindow?'miss':''}"><small>${resume}</small><button data-act="confirmPassage">Switch to ${alternate.lane.title.split(' ')[0]}</button><button data-act="close">Keep course</button></footer>
   </section>`
 }

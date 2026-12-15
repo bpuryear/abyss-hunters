@@ -1,0 +1,13 @@
+{
+  "sha256": "0600b24e7e8ed29e8d17613b7f483c69d38d704e1fcc71a16244968ffc451680",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 15,
+  "clock": "10:30 / 22:00",
+  "review": "Paused 10:30 → Limit 22:00\nCURRENT COURSE · HOLD 12 S\nOuter reach\nETA 16:45\n\nClear now · Bergen approaching\n\n1590 m from the circle edge\n\nConvoy est. 16:50–18:06\n\nConvoy during hold\n\n◆ Possible finish 18:17\n\nAfter transfer · 210 s · Finish 21:35\n\nPROPOSED COURSE · HOLD 210 S\nNorth passage\nETA 21:50\n\nClear · closes 12:54–14:40\n\nToo late for a full hold\n\nAfter transfer · 12 s · No full hold\n\nSwitch order 16 kn.\n\nHolds include entry. Fjord must arrive alone by 11:00 to swap holds.\n\nEsc keeps paused\nSwitch to North\nKeep course",
+  "visible": true,
+  "errors": [],
+  "passed": true
+}

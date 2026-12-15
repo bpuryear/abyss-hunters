@@ -1,5 +1,7 @@
 # Handoff · 14 December 2026
 
+0.128 adds a guarded Q preview and warns about a convoy forecast during the hold. The simulation and save format are unchanged. See [review evidence](gap51/inspect-routes.md).
+
 0.127 distinguishes traffic closures from step two eligibility. See [clock boundary tests](gap51/traffic-time.md). No changes to the clock, journal or simulation. Next test view changes at 4× and how players find a second warning.
 
 0.126 separates immediate departure from setup and groups the other routes into two columns. No simulation or save format changes. The [first departure study](gap51/launch.md) identifies conflicting timing cues on the exterior view.

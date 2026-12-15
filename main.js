@@ -947,9 +947,13 @@ function refresh(){
     $('plotNotice').textContent=warnings.join(' / ')
     if(plotting)$('hintText').textContent=plotError||(s.battle.bluewater?'Click to preview W1':'Click to set W1')+' · Drag to pan · Esc cancels'
     updateWatchLine(s,$,act,prefs.followHits,projection,commandLine)
-    act('changeLane').textContent=needsPassageReview(s)?'Compare routes':'Switch passage'
-    act('changeLane').title=needsPassageReview(s)?'Compare entry estimates before switching':'Switch return route and start helm assistance'
-    act('changeLane').disabled=!!s.repairing
+    const routeButton=act('changeLane')
+    const preview=needsPassageReview(s)&&!isPilot(s.battle.duty)
+    routeButton.textContent=preview?(plotting||s.repairing?'Compare routes':'Compare routes [Q]'):'Switch passage'
+    routeButton.title=preview?'Pause to compare traffic and arrival times (Q)':'Switch return route and start helm assistance'
+    routeButton.disabled=!!s.repairing
+    if(preview&&!plotting&&!s.repairing)routeButton.setAttribute('aria-keyshortcuts','Q')
+    else routeButton.removeAttribute('aria-keyshortcuts')
     if(isPilot(s.battle.duty)){
       for(const id of ['changeLane','switchLane']){
         const el=act(id)
@@ -1888,7 +1892,7 @@ const actions={
     if(!needsPassageReview(s)){order(s,'divert');refresh();return}
     const comparison=comparePassages(s)
     if(!comparison)return
-    show('Compare passages',passageMarkup(s,comparison),'')
+    show('Compare passages',passageMarkup(s,comparison,{paused,seeking,rate}),'')
     $('passageReview').draft={goal:comparison.goal,current:comparison.current.projection,waypoint:null,proposed:comparison.alternate.projection}
     refresh()
     panel.querySelector('[data-act=close]').focus({preventScroll:true})
@@ -2152,6 +2156,13 @@ document.onkeydown=e=>{
   if(!s||panel.open||e.repeat||s.result)return
   if(photo){
     if(['Escape','KeyP'].includes(e.code)){e.preventDefault();setPhoto(false)}
+    return
+  }
+  // Never let a read-only shortcut fall through to an immediate divert or booking.
+  if(e.code==='KeyQ'&&!e.shiftKey&&s.single&&!plotting&&!s.repairing&&
+    needsPassageReview(s)&&!isPilot(s.battle.duty)&&!e.target.closest('select,textarea,input,[contenteditable]')){
+    e.preventDefault()
+    actions.switchLane()
     return
   }
   if(e.code==='KeyA'&&sealedHelm(s)&&!plotting&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey&&

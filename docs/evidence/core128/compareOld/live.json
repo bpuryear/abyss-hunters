@@ -1,0 +1,144 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "4ed62c2581dd690b61bfeeb5017d5ea18d5c8a0c69cde219288cf95f1b924f2d",
+  "steps": [
+    {
+      "view": "exterior",
+      "phase": "start",
+      "clock": "00:00 / 22:00",
+      "rate": "1",
+      "focus": "BODY",
+      "open": false,
+      "review": false,
+      "overflow": [],
+      "lane": "◆ NORTH PASSAGE · HOLD LOCKED\nClear · closes 12:58–14:32",
+      "controls": [
+        {
+          "act": "changeLane",
+          "label": "Compare routes",
+          "clipped": false,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "view": "exterior",
+      "phase": "review",
+      "clock": "00:00 / 22:00",
+      "rate": "1",
+      "focus": "close",
+      "open": true,
+      "review": true,
+      "overflow": [
+        0,
+        0
+      ],
+      "lane": "◆ NORTH PASSAGE · HOLD LOCKED\nClear · closes 12:58–14:32",
+      "controls": [
+        {
+          "act": "confirmPassage",
+          "label": "Switch to Outer",
+          "clipped": false,
+          "hit": true
+        },
+        {
+          "act": "close",
+          "label": "Keep course",
+          "clipped": false,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "view": "exterior",
+      "phase": "return",
+      "clock": "00:00 / 22:00",
+      "rate": "1",
+      "focus": "changeLane",
+      "open": false,
+      "review": false,
+      "overflow": [],
+      "lane": "◆ NORTH PASSAGE · HOLD LOCKED\nClear · closes 12:58–14:32",
+      "controls": [
+        {
+          "act": "changeLane",
+          "label": "Compare routes",
+          "clipped": false,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "view": "chart",
+      "phase": "start",
+      "clock": "00:00 / 22:00",
+      "rate": "1",
+      "focus": "changeLane",
+      "open": false,
+      "review": false,
+      "overflow": [],
+      "lane": "◆ NORTH PASSAGE · HOLD LOCKED\nClear · closes 12:58–14:32",
+      "controls": [
+        {
+          "act": "changeLane",
+          "label": "Compare routes",
+          "clipped": false,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "view": "chart",
+      "phase": "review",
+      "clock": "00:00 / 22:00",
+      "rate": "1",
+      "focus": "close",
+      "open": true,
+      "review": true,
+      "overflow": [
+        0,
+        0
+      ],
+      "lane": "◆ NORTH PASSAGE · HOLD LOCKED\nClear · closes 12:58–14:32",
+      "controls": [
+        {
+          "act": "confirmPassage",
+          "label": "Switch to Outer",
+          "clipped": false,
+          "hit": true
+        },
+        {
+          "act": "close",
+          "label": "Keep course",
+          "clipped": false,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "view": "chart",
+      "phase": "return",
+      "clock": "00:00 / 22:00",
+      "rate": "1",
+      "focus": "changeLane",
+      "open": false,
+      "review": false,
+      "overflow": [],
+      "lane": "◆ NORTH PASSAGE · HOLD LOCKED\nClear · closes 12:58–14:32",
+      "controls": [
+        {
+          "act": "changeLane",
+          "label": "Compare routes",
+          "clipped": false,
+          "hit": true
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "passed": true
+}

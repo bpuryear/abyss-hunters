@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.128 · Compare routes** · Press Q when shown. Escape keeps the existing course and restores the previous clock state. [A five-second gap](docs/gap51/inspect-routes.md).
+
 **0.127 · Passage timing** · The chart and exterior now separate current traffic from scheduled closures. Hover over an arrival warning for the transit window. [Four restored frames](docs/gap51/traffic-time.md).
 
 **0.126 · First departure** · Press Enter for live Open ocean or → then Enter for Scenario setup. Space pauses. V changes views. [Menu comparison and tests](docs/gap51/launch.md).
