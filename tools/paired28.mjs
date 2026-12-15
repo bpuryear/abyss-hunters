@@ -24,7 +24,9 @@ try{
     if(name.endsWith('.js')||name==='package.json')copyFileSync(name,join(dirs[1],name))
   }
   console.log('baseline',base)
-  const bundles=dirs.map((dir,n)=>{
+  const control=!!process.env.CONTROL,reverse=!!process.env.REVERSE
+  console.log({control,reverse})
+  const bundles=(control?[dirs[0],dirs[0]]:dirs).map((dir,n)=>{
     const code=buildSync({absWorkingDir:dir,entryPoints:[join(dir,'ocean.js')],bundle:true,write:false,
       nodePaths:[resolve('node_modules')],globalName:'view'+n,format:'iife'}).outputFiles[0].text
     console.log(n?'current':'base',JSON.parse(readFileSync(join(dir,'package.json'))).version,
@@ -39,35 +41,38 @@ try{
   await page.setContent('<style>body{margin:0}canvas{position:absolute;inset:0;width:960px;height:540px}</style><canvas></canvas><canvas></canvas>')
   for(const content of bundles)await page.addScriptTag({content})
   const depth=Number(process.env.DEPTH||38)
-  const {gpu,warmup,rows}=await page.evaluate(depth=>{
+  const batch=Number(process.env.BATCH||1)
+  if(!Number.isInteger(batch)||batch<1||batch>60)throw Error('Invalid batch')
+  console.log('frames per readback',batch)
+  const {gpu,warmup,rows}=await page.evaluate(({depth,reverse,batch})=>{
     const cases=[view0,view1].map((api,i)=>{
-      const canvas=document.querySelectorAll('canvas')[i]
+      const canvas=document.querySelectorAll('canvas')[reverse?1-i:i]
       const draw=api.createOcean(canvas)
       const gl=canvas.getContext('webgl2'),pixel=new Uint8Array(4)
       const state={x:0,y:0,depth,speed:18,heading:0,storm:.35,time:10,contacts:[],single:true,
         battle:{own:{drive:0,helm:0,trim:0,water:0},foe:{},departure:-100,lastOwn:-100,lastFoe:-100,c:{region:2},index:0,assigned:true}}
       function sample(t){
         const start=performance.now()
-        draw(state,t,false)
+        for(let f=0;f<batch;f++)draw(state,t+f*.1,false)
         gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel)
         const elapsed=performance.now()-start
         if(gl.isContextLost()||gl.getError()!==gl.NO_ERROR||pixel[3]!==255)throw Error('Invalid readback')
-        return +elapsed.toFixed(2)
+        return +(elapsed/batch).toFixed(2)
       }
       return {sample,gl}
     })
     const gl=cases[0].gl
     const gpu=gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL)
     function pair(i,t){
-      const order=i%2?[1,0]:[0,1]
+      const order=(i+Number(reverse))%2?[1,0]:[0,1]
       const ms=[]
       for(const j of order)ms[j]=cases[j].sample(t)
       return {t,first:order[0]?'current':'base',base:ms[0],current:ms[1]}
     }
-    const warmup=[pair(0,2.3),pair(1,2.4)]
-    const rows=Array.from({length:16},(_,i)=>pair(i,(25+i)/10))
+    const warmup=Array.from({length:6},(_,i)=>pair(i,1.9+i*batch/10))
+    const rows=Array.from({length:16},(_,i)=>pair(i,1.9+(6+i)*batch/10))
     return {gpu,warmup,rows}
-  },depth)
+  },{depth,reverse,batch})
   console.log('Chromium',browser.version(),gpu)
   console.log('960x540, '+depth+' m, region 2, own ship only, default view. Times in ms including synchronous pixel readback.')
   console.log('excluded warmups',JSON.stringify(warmup))

@@ -1360,3 +1360,49 @@ done
 python3 tools/light89.py docs/evidence/core89/{old,first,second,new}/{opening,deep}.png
 node tools/light89.mjs
 ```
+
+## 0.90 · Moving water
+
+The [single-frame identical-source control](evidence/core90/bench/aa90) gave a 20.2% difference between medians and a +6.7 ms median paired difference. The previous +5.6 ms result at 38 m cannot reliably isolate the 0.89 shader cost. [Four frames per readback](evidence/core90/bench/ctrl90) reduced the identical-source median difference to 1.3% and the paired difference to −0.86 ms. Both controls matter when interpreting the results below.
+
+**Rejected trials.** Explicit texture levels changed a shallow frame. Limiting the change to the submerged shader and averaging ripple octaves failed the native override. An initial depth cutoff missed the opening camera. A height-dependent cutoff passed the images but improved only 15 of 32 paired batches, with a +0.14 ms median paired difference. [Trial logs](evidence/core90/trials/) retain these failures.
+
+**Shipped change.** Keep horizontal samples across the light bands. In Balanced and Adaptive only, reduce the moving deep backdrop from half height to 40% with a floor of 216 rows capped at the old half height. At 960×540 that saves 20% of the background samples. The foreground keeps its original resolution. [Resize checks](evidence/core90/resize90) switched between 400×225 and 960×540 and native and reduced water. Tracked resource counts were stable after 32 cycles.
+
+### Linux software render results
+
+Each row combines two runs with opposite starting order and canvas assignment. Each run excludes six warmup pairs. Each timed pair uses four moving frames per participant and one synchronized readback each. Costs are divided by four before pairing. Negative values favor the candidate. The initial 38 m repeat and first 130 m run were launched close together, so the final isolated 38 m retest is the primary result. The initial variant lacked the small-buffer guard, which makes no difference at 960×540.
+
+| Depth and build | Faster pairs | Median paired change | Logs |
+|---|---:|---:|---|
+| 38 m initial | 26/32 | −2.58 ms | [1](evidence/core90/bench/e90) · [2](evidence/core90/bench/e901) |
+| 130 m initial | 30/32 | −2.23 ms | [1](evidence/core90/bench/z90) · [2](evidence/core90/bench/z901) |
+| 38 m final | 25/32 | −2.06 ms | [1](evidence/core90/bench/final90) · [2](evidence/core90/bench/final901) |
+
+The final 38 m medians were 53.89 and 51.74 ms. The improvement is modest and host-specific. This test does not establish M2 performance, full recovery of any 0.89 regression, or a change in High mode.
+
+### Image and motion checks
+
+A blind agent found no visible preference between the [old](evidence/core90/old/bow.png) and [new](evidence/core90/new/bow.png) views. [Nine matched scenes](evidence/core90/metrics.json) showed no pixel changes in waterline, shallow, native, paused or forced captures. The largest mean RGB difference was 0.234 on a 0–255 scale. A [36-frame synthetic sweep](evidence/core90/dive.json) moves from 29 to 37.75 m in 0.25 m steps at 12 samples per simulated second. The largest mean difference was 0.240. A separate reviewer measured average absolute RGB change between frames over the top 80 rows. It fell from 1.482 to 1.245. Reduced variation includes lost fine motion as well as any noise reduction. The preview MP4 is compressed. Measurements use the raw frames. The packaged game also passed the [paused navigation walkthrough](evidence/core90/route.json).
+
+### Reproduce
+
+The paired tests require Git history. Use a quiet machine and run each command sequentially. The clip requires FFmpeg with drawtext and libx264.
+
+```sh
+npm test
+npm run build
+npm run offline
+node tools/standalone.js
+node tools/resize29.mjs
+OUT=/tmp/r90 node tools/route88.mjs
+export BASE=e6f6a19
+OUT=/tmp/f90 node tools/cmp29.mjs
+DIVE=1 OUT=/tmp/dive90 node tools/cmp29.mjs
+bash tools/dive90.sh
+CONTROL=1 BATCH=4 node tools/paired28.mjs
+for d in 38 130; do
+  for r in 1 ''; do DEPTH=$d REVERSE=$r BATCH=4 node tools/paired28.mjs > /tmp/run-$d-$r.log; done
+  python3 tools/timing90.py /tmp/run-$d-*.log
+done
+```

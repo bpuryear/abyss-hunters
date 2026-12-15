@@ -17,7 +17,11 @@ const out=resolve(process.env.OUT||'results/scenes')
 const groups=['old','new']
 const width=960,height=540
 const lighting=process.env.LIGHTING==='1'
-const scenes=lighting?[
+// Sweep the moving camera through the region where ripple sampling changes.
+const dive=process.env.DIVE==='1'
+const scenes=dive?Array.from({length:36},(_,i)=>({
+  name:'dive'+String(i).padStart(2,'0'),pose:null,depth:29+i*.25,t:i/12
+})):lighting?[
   {name:'opening',pose:null,depth:38,t:0},
   {name:'deep',pose:null,depth:130,t:0},
   {name:'bow',pose:'bow',depth:38,t:10},

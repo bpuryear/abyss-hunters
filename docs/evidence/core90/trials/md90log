@@ -1,0 +1,13 @@
+Baseline e6f6a19e0ca3b0b424f446f82982fb734af74f51
+Bundle SHA256 old/new 7c677708d076990e41e5770ae345e3af341853f5b6c16de1aeb782e7523c6fcf 45f318350a801ef1ed8631f2ae12b0ec00d58ac38abe81ef2819fbc94c21f003
+Chromium 156.0.8078.79 ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) 960x540
+scene  RGB_MAE_0_to_255  pixels_any_channel_gt_8_pct
+opening 0.00898 0.0000
+bow 0.02187 0.0000
+quarter 0.00075 0.0000
+overhead 0.00000 0.0000
+waterline 0.00000 0.0000
+shallow 0.00000 0.0000
+native 0.00000 0.0000
+paused 0.00000 0.0000
+capture 0.00000 0.0000

@@ -2,6 +2,8 @@
 
 **Plan battle → Passage trial** opens The Late Crossing, a turn-based design experiment separate from the real-time encounter. Read the [competitive study](docs/gap51/roadmap.md) and [test notes](docs/gap51/trial.md).
 
+**0.90 · Moving water** · Balanced and Adaptive draw fewer vertical samples in distant underwater scenery while preserving the foreground. High and photo output are unchanged. [Comparison and timings](docs/PLAYTESTS.md#090--moving-water)
+
 **0.89 · Underwater lighting** · Direct sunlight fades faster than scattered light as the camera descends. [Matched captures and measured cost](docs/PLAYTESTS.md#089--underwater-lighting) include a shallow render slowdown.
 
 **0.88 · Return routes** · Early in Single battle the passage is marked Later. Choosing early travel draws the route. Releasing Auto helm leaves the last heading and speed set. The folded strip names the helm mode during this phase. [Comparison and reproduction](docs/PLAYTESTS.md#088--return-routes)
@@ -168,7 +170,7 @@ See [title](docs/evidence/v3/title.png), [chart](docs/evidence/v3/patrol.png), [
 
 After the recorder is aboard, choose **Divert to rescue** or return directly. Diverting sets an initial bearing and pauses for orders. Turn slowly, correct the heading and accelerate once aligned. Stop in the rescue area, wait for Wren to be on station and stay outside its 150 m circle. Surface for 90 seconds. On completion, order depth, course and speed to reach rendezvous. Both routes share the 45-minute deadline. The green prediction covers six minutes under current orders, with one dot per minute. It only checks charted banks.
 
-**Settings → Exterior graphics** saves one of four choices. Balanced keeps vessels at full resolution and draws the deep background at half width and height in motion. High keeps both layers at full resolution. Adaptive adjusts the moving view between 480 and 1,920 px wide within the native viewport limit, targeting 30 FPS. Pause to inspect at full resolution. Economy caps width at 480 px. Economy and the lowest two Adaptive steps soften small wave reflections and hide crane wires narrower than a quarter of a rendered pixel. Photo mode restores full detail in every preset.
+**Settings → Exterior graphics** saves one of four choices. Balanced keeps vessels at full resolution and draws the deep background at half width and 40–50% height in motion. High keeps both layers at full resolution. Adaptive adjusts the moving view between 480 and 1,920 px wide within the native viewport limit, targeting 30 FPS. Pause to inspect at full resolution. Economy caps width at 480 px. Economy and the lowest two Adaptive steps soften small wave reflections and hide crane wires narrower than a quarter of a rendered pixel. Photo mode restores full detail in every preset.
 
 **FPS and frame time** shows the last ten seconds of active play, with the 95th percentile, longest interval and current exterior buffer width. Switching views or pausing starts a fresh measurement. See [performance results](docs/PERFORMANCE.md). Save validation keeps the previous distinct manual checkpoint for fallback. See [save behavior](docs/SAVES.md).
 

@@ -46,7 +46,7 @@ try{
    assert.equal(result[key].draws>0,!['unchanged','repeat'].includes(key),key)
  }
  assert.ok(result.differentBefore&&result.resizeMatches&&result.forcedMatches)
- // The half-size backdrop must reuse its target and release replaced attachments.
+ // The reduced backdrop must reuse its target and release replaced attachments.
  const stats=await page.evaluate(()=>{
    const c=document.body.appendChild(document.createElement('canvas'))
    const render=createOcean(c),gl=c.getContext('webgl2')
@@ -60,8 +60,8 @@ try{
    }
    const counts=()=>Object.fromEntries(names.map(n=>[n,live[n].size]))
    const renderCycle=i=>{
-     c.style.width=(i%2?400:480)+'px'
-     c.style.height=(i%2?225:270)+'px'
+     c.style.width=(i%2?400:960)+'px'
+     c.style.height=(i%2?225:540)+'px'
      for(const native of [false,true]){
        render.nativeWater=native
        render(game,i,false,null,0,i)

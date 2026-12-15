@@ -121,3 +121,7 @@ Five frames per ship cover one second on a stepped browser clock. The crop spans
 A separate live **Fjord** run on Linux Chromium 156 with SwiftShader measured [4.48 callbacks/s](evidence/core49/B/convoy-economy.json) and [4.80 callbacks/s](evidence/core49/A/convoy-economy.json) at a 480 × 192 drawing buffer. Median intervals went from 208.4 to 199.9 ms and p95 from 500.0 to 383.3 ms. One run per build includes browser scheduling. Both fall short of 30 FPS. Bergen timing and M2 performance remain unverified.
 
 The baseline used build `9231469b`. Candidate screenshots used `55b066ec` and timing used `0cbcad51`. Both candidates shared the water renderer. To repeat, set BUILD and OUT per build, run `node tools/water49.mjs` for each SUBJECT (Fjord and Bergen), then `python3 tools/water-metrics49.py "$OUT"`. Time separately with `SCENE=convoy QUALITY=economy WARMUP=10 SAMPLES=30 node tools/frames45.mjs`.
+
+## 0.90 · Timing controls
+
+For underwater motion use [the 0.90 procedure](PLAYTESTS.md#090--moving-water). At 960×540 the Balanced backdrop now has 480×216 samples. High bypasses that texture. In the benchmark BATCH=4 renders four successive simulated views before one synchronous WebGL readback. CONTROL=1 loads the baseline source into both slots with different JS global names. REVERSE=1 swaps canvases and which participant draws first. Keep other expensive jobs idle. The benchmark reports synchronized render cost. It does not measure frame pacing, input latency, GPU-only time or interactive FPS.

@@ -1330,7 +1330,7 @@ const actions={
       const el=$(k==='stats'?'statsOn':k);el.checked=prefs[k];el.onchange=()=>{prefs[k]=el.checked;options()}
     }
     const describeQuality=()=>{$('qualityNote').textContent={
-      balanced:'Full detail on vessels. Deep water renders at half width and height in motion.',
+      balanced:'Full detail on vessels. Moving deep water uses half width and 40–50% height.',
       high:'Full resolution throughout the scene, including deep water.',
       adaptive:'Adjusts the moving view up to 1,920 px wide to target 30 FPS. Pause for full detail.',
       economy:'Simplified waves and a 480 px width limit. Photos keep full detail.'

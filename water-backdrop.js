@@ -33,7 +33,10 @@ export function waterBackdrop(scene,dome){
     plane.visible=enabled&&dome.visible
     if(!plane.visible)return
     source.position.copy(dome.position)
-    target.setSize(Math.ceil(width/2),Math.ceil(height/2))
+    // Keep horizontal samples across the light shafts. Reduce only the
+    // vertical count, preserving the old half-height on small adaptive buffers.
+    const rows=Math.min(Math.ceil(height/2),Math.max(216,Math.ceil(height*.4)))
+    target.setSize(Math.ceil(width/2),rows)
     renderer.setRenderTarget(target)
     renderer.render(water,camera)
     renderer.setRenderTarget(null)

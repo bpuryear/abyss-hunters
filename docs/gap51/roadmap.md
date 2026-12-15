@@ -63,6 +63,8 @@
 
 **0.89 · Underwater presentation.** The [depth comparison](../PLAYTESTS.md#089--underwater-lighting) improved perceived descent in anonymous internal review. Prioritize profiling the 38 m regression, preserving lower hull contrast and testing motion during a continuous dive. No change to the hardware performance gate.
 
+**0.90 · Render cost.** [Paired runs](../PLAYTESTS.md#090--moving-water) show the limits of timing a single frame on this host. Measure synchronized batches with an identical-build control. Validate visual quality during panning and on a high-density display before further scaling changes.
+
 # Why the current game feels thin
 
 Open ocean gives away most of the situation at the start. The roster supplies the answers, the objective is usually settled early under the tested script, and much of the remaining trip is spent executing a return. The game has detailed controls for individual moments. It rarely asks the captain to reconsider an earlier commitment.
