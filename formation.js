@@ -10,11 +10,11 @@ function center(members){
 
 // At the water-plane pivot, north projects right and east projects down
 // with foreshortening. A local direction stays valid behind the eye.
-export function formationGuide(members,own){
-  const {x,y}=center(members)
+export function formationGuide(members,own,pivot=center(members)){
+  const {x,y}=pivot
   const dx=own.x-x,dy=own.y-y
   const angle=Math.atan2(dx*Math.sin(formationPitch),dy)
-  const arrow='→↘↓↙←↖↑↗'[(8+Math.round(angle*4/Math.PI))%8]
+  const direction=['right','lower right','below','lower left','left','upper left','above','upper right'][(8+Math.round(angle*4/Math.PI))%8]
   let span=-1,pair
   for(let i=0;i<members.length;i++)for(let j=i+1;j<members.length;j++){
     const a=members[i],b=members[j]
@@ -24,11 +24,11 @@ export function formationGuide(members,own){
       pair=a.name+'–'+b.name
     }
   }
-  return {pair,span,direction:Math.hypot(dx,dy)<5?'at center':arrow+' from center'}
+  return {pair,span,direction:Math.hypot(dx,dy)<5?'at center':direction}
 }
 
-export function formationFrame(members,width,height,fov=46){
-  const {x,y}=center(members)
+export function formationFrame(members,width,height,fov=46,pivot=center(members)){
+  const {x,y}=pivot
   const tan=Math.tan(fov*Math.PI/360)
   const sin=Math.sin(formationPitch),cos=Math.cos(formationPitch)
   const horizontal=tan*Math.max(1,width)/height*.83
@@ -42,6 +42,31 @@ export function formationFrame(members,width,height,fov=46){
       front+((Math.abs(dx)+half)*sin+45*cos)/vertical)
   }
   return {x,y,radius}
+}
+
+// Hold a chart position, never a point in Sable's translating local frame.
+// The extra margin leaves room to observe a change before tracking resumes.
+export function fixedFormation(members,width,height){
+  const frame=formationFrame(members,width,height)
+  frame.radius*=1.2
+  return frame
+}
+
+export function fitsFormation(frame,members,width,height){
+  return formationFrame(members,width,height,46,frame).radius<=frame.radius
+}
+
+// Ease back on wall time, even at high compression. A wider inset or
+// continued ship movement may require zooming out immediately for clearance.
+export function resumeFormation(frame,members,width,height,elapsed){
+  if(elapsed>=.7)return
+  const follow=formationFrame(members,width,height)
+  const u=Math.max(0,elapsed/.7),k=u*u*(3-2*u)
+  const mix=key=>frame[key]+k*(follow[key]-frame[key])
+  const pivot={x:mix('x'),y:mix('y')}
+  const fit=formationFrame(members,width,height,46,pivot)
+  fit.radius=Math.max(fit.radius,mix('radius'))
+  return fit
 }
 
 // From the shallowest (top) ray, bound both orthogonal distances to

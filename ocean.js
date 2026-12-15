@@ -962,7 +962,7 @@ export function createOcean(canvas){
    const locate=(v,c)=>v.set(c.x-s.x,depth-(c.depth||0)-descent(c),s.y-c.y)
      .applyAxisAngle(up,s.heading*Math.PI/180)
    const group=render.formation&&traffic?.includes(focus)&&!inWake?
-     formationFrame(traffic,w-sidebar-chartWidth,h,camera.fov):null
+     render.fixedFrame??formationFrame(traffic,w-sidebar-chartWidth,h,camera.fov):null
    if(focus)locate(target,group||focus)
    // In open water a change of subject can span tens of kilometres.
    // Cut between local camera pivots without resetting the player's orbit.
@@ -984,7 +984,7 @@ export function createOcean(canvas){
      transit===(focus?1:0)&&Math.abs(Math.sin((angle-focusAngle)/2))<.00001
    if(frozen&&settled){
      az=a;el=e;rad=r;focusAngle=angle
-     const key=[!!group,light,fraction,poseFraction,autoElevation,lowOrbit,bluewater,inWake,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
+     const key=[group?.x,group?.y,group?.radius,light,fraction,poseFraction,autoElevation,lowOrbit,bluewater,inWake,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
      if(!force&&cached===key)return
      cached=key
    }else cached=''

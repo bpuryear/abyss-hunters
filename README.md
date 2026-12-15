@@ -2,6 +2,8 @@
 
 **Plan battle → Passage trial** opens The Late Crossing, a turn-based design experiment separate from the real-time encounter. Read the [competitive study](docs/gap51/roadmap.md) and [test notes](docs/gap51/trial.md).
 
+**0.83 · Fixed camera** · In External → Convoy → View formation, press G or choose Fix camera to judge motion against a steady frame. Press G again to resume tracking. When a ship nears the edge, tracking resumes automatically. See the [paired trial](docs/PLAYTESTS.md#083--fixed-camera).
+
 **0.82 · Formation view** · In the Gale 92 crossing below, select External → Convoy → View formation. Press L or choose Hide labels. At 01:00 the rough water crosses the lower-right ship. At 02:00 look near the upper ship. Press L again to restore labels. The roster can follow a vessel either way. A fresh encounter starts with labels visible.
 
 **0.81 · Moving seas** · Plan battle → Convoy crossing → Gale #92 → Outer reach → Auto → Begin battle. In External, choose Convoy and follow Fjord. Starting at 00:37 the ship slows as rougher water passes south. Watch Bergen at 02:00 and Puffin at 03:00. Press I for the ship histories. New Gale crossing saves require 0.81 or later. Loading or retrying an older crossing keeps the old weather rules.

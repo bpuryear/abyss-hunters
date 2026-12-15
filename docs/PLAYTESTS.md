@@ -1083,3 +1083,43 @@ node tools/audio82.mjs
 ```
 
 The audio probe writes /tmp/sea82.wav and /tmp/audio82.json. Small sample-level differences between Chromium runs are possible.
+
+## 0.83 · Fixed camera
+
+The tracking camera moves with the formation. In crossing 371 a stationary tug appeared to move farther across the screen than either moving vessel. Keeping a constant scale alone would still let the center move. G in External → Convoy → View formation now holds both chart position and scale after pulling back once for headroom. Tracking remains the default. Pausing, viewing the report and hiding labels preserve the hold. A change of subject or leaving the view clears it.
+
+A reviewer found a large jump on automatic release in an early candidate. The final camera eases back over 700 ms of wall time and refits the formation during that transition. Panel expansion can still force an immediate zoom out. The banner uses words after a [missing diagonal glyph](evidence/core83/before-direction.png) appeared in Chromium.
+
+### Paired replay
+
+[Tracking](evidence/core83/baseline/motion.json) and [fixed](evidence/core83/motion.json) use the same generated checkpoint at 03:06, Outer reach crossing 371, 1280 × 720, 1×, no changes of orders. The comparison generator checks identical ship states at all four samples, ten seconds apart. Shift is displacement of rounded label centers in CSS pixels since 03:06, a proxy for on-screen motion. These are sampled frames. The two views have different zoom.
+
+| Ship at 03:36 | World displacement | 0.82 tracking shift | 0.83 fixed shift |
+|---|---:|---:|---:|
+| Fjord | 138.18 m | 9.2 px | 37.6 px |
+| Bergen | 15.43 m | 5.1 px | 3.2 px |
+| Puffin | 0 m | 15.5 px | 0 px |
+
+We chose 371 because it exposed drift. An exploratory 05:00–05:30 replay of 63 showed no endpoint drift in either view. Two independent agent reviewers saw unlabeled treatments with the names and ranges visible. One saw both pairs and judged Bergen closest to stationary in K (tracking). Both read Fjord as moving most and Puffin as stopped in R (fixed). [Review crops](evidence/core83/blind) precede the banner wording change. Both R crops matched the final frame crops exactly. These are internal judgments on one case. No human or competitor win is established.
+
+The wider fixed frame sacrifices ship size. Both reviewers mentioned changing distances to Sable even when Puffin is stationary. Next test whether showing the reference next to the number helps without covering hulls.
+
+### Verification
+
+445 tests passed. The offline smoke test saw zero external requests and no script errors. The [formation run](evidence/core83/formation.json) covered 11 checkpoints including panel sizes and report return. The motion run exercised manual release, re-fixing, label toggling and [edge release](evidence/core83/release.png) at 32×. The journal (37) and legacy (33) checks ran before the final direction wording edit. Linux Chromium only. M2 performance remains unverified.
+
+From the repository root with the 0.82 standalone alongside the checkout, Chromium and ImageMagick installed, run
+
+```sh
+npm test
+npm run build
+npm run offline
+node tools/standalone.js
+node tools/legacy51.mjs
+node tools/verify76.mjs
+BASELINE=1 BUILD=../Abyss-0.82.0.html OUT=/tmp/old371 node tools/motion83.mjs
+OUT=/tmp/final371 node tools/motion83.mjs
+LABELS=1 LOCK=1 OUT=/tmp/form83f node tools/formation73.mjs
+# Build the paired viewer from the committed evidence
+node tools/compare83.mjs
+```

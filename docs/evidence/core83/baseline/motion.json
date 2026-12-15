@@ -1,0 +1,463 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "9117dbcaf9679c15d3024eb7c5fb4005ce5e3f22a0721cd6a4976717f8651dba",
+  "seed": 371,
+  "time": 186,
+  "steps": [
+    {
+      "clock": "03:06",
+      "rate": "1",
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.51 KM\nNorth → · Sable ↙ from center · Ranges to Sable",
+      "map": {
+        "x": 14,
+        "y": 244.8125,
+        "width": 332.796875,
+        "height": 268.796875,
+        "top": 244.8125,
+        "right": 346.796875,
+        "bottom": 513.609375,
+        "left": 14
+      },
+      "panel": {
+        "x": 986,
+        "y": 62,
+        "width": 280,
+        "height": 279.046875,
+        "top": 62,
+        "right": 1266,
+        "bottom": 341.046875,
+        "left": 986
+      },
+      "tags": [
+        {
+          "id": "G1",
+          "text": "FJORD\n6.44 km",
+          "x": 862,
+          "y": 484,
+          "box": {
+            "x": 824,
+            "y": 464,
+            "width": 76,
+            "height": 40,
+            "top": 464,
+            "right": 900,
+            "bottom": 504,
+            "left": 824
+          },
+          "leader": "0px",
+          "hit": true,
+          "world": {
+            "x": -3329.177797101673,
+            "y": 7164.986986735104,
+            "speed": 9,
+            "job": "Under way"
+          },
+          "dx": 0,
+          "dy": 0,
+          "metres": 0,
+          "range": "6.44"
+        },
+        {
+          "id": "G2",
+          "text": "BERGEN\n6.32 km",
+          "x": 588,
+          "y": 253,
+          "box": {
+            "x": 550,
+            "y": 233,
+            "width": 76,
+            "height": 40,
+            "top": 233,
+            "right": 626,
+            "bottom": 273,
+            "left": 550
+          },
+          "leader": "0px",
+          "hit": true,
+          "world": {
+            "x": -4512.384965172408,
+            "y": 6226.103256741053,
+            "speed": 1,
+            "job": "Engine trouble"
+          },
+          "dx": 0,
+          "dy": 0,
+          "metres": 0,
+          "range": "6.32"
+        },
+        {
+          "id": "G3",
+          "text": "PUFFIN\n5.50 km",
+          "x": 482,
+          "y": 439,
+          "box": {
+            "x": 444,
+            "y": 419,
+            "width": 76,
+            "height": 40,
+            "top": 419,
+            "right": 520,
+            "bottom": 459,
+            "left": 444
+          },
+          "leader": "0px",
+          "hit": true,
+          "world": {
+            "x": -3498.8529314389853,
+            "y": 5977.128150464539,
+            "speed": 0,
+            "job": "Matching pace"
+          },
+          "dx": 0,
+          "dy": 0,
+          "metres": 0,
+          "range": "5.50"
+        }
+      ],
+      "elapsed": 0
+    },
+    {
+      "clock": "03:16",
+      "rate": "1",
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.55 KM\nNorth → · Sable ↙ from center · Ranges to Sable",
+      "map": {
+        "x": 14,
+        "y": 244.8125,
+        "width": 332.796875,
+        "height": 268.796875,
+        "top": 244.8125,
+        "right": 346.796875,
+        "bottom": 513.609375,
+        "left": 14
+      },
+      "panel": {
+        "x": 986,
+        "y": 62,
+        "width": 280,
+        "height": 279.046875,
+        "top": 62,
+        "right": 1266,
+        "bottom": 341.046875,
+        "left": 986
+      },
+      "tags": [
+        {
+          "id": "G1",
+          "text": "FJORD\n6.38 km",
+          "x": 865,
+          "y": 485,
+          "box": {
+            "x": 827,
+            "y": 465,
+            "width": 76,
+            "height": 40,
+            "top": 465,
+            "right": 903,
+            "bottom": 505,
+            "left": 827
+          },
+          "leader": "0px",
+          "hit": true,
+          "world": {
+            "x": -3302.29701947494,
+            "y": 7202.684597885112,
+            "speed": 9,
+            "job": "Under way"
+          },
+          "dx": 3,
+          "dy": 1,
+          "metres": 46.299957799495715,
+          "range": "6.38"
+        },
+        {
+          "id": "G2",
+          "text": "BERGEN\n6.24 km",
+          "x": 586,
+          "y": 253,
+          "box": {
+            "x": 548,
+            "y": 233,
+            "width": 76,
+            "height": 40,
+            "top": 233,
+            "right": 624,
+            "bottom": 273,
+            "left": 548
+          },
+          "leader": "0px",
+          "hit": true,
+          "world": {
+            "x": -4509.776870653172,
+            "y": 6230.537566627621,
+            "speed": 1,
+            "job": "Engine trouble"
+          },
+          "dx": -2,
+          "dy": 0,
+          "metres": 5.14443983261374,
+          "range": "6.24"
+        },
+        {
+          "id": "G3",
+          "text": "PUFFIN\n5.42 km",
+          "x": 481,
+          "y": 434,
+          "box": {
+            "x": 443,
+            "y": 414,
+            "width": 76,
+            "height": 40,
+            "top": 414,
+            "right": 519,
+            "bottom": 454,
+            "left": 443
+          },
+          "leader": "0px",
+          "hit": true,
+          "world": {
+            "x": -3498.8529314389853,
+            "y": 5977.128150464539,
+            "speed": 0,
+            "job": "Matching pace"
+          },
+          "dx": -1,
+          "dy": -5,
+          "metres": 0,
+          "range": "5.42"
+        }
+      ],
+      "elapsed": 10
+    },
+    {
+      "clock": "03:26",
+      "rate": "1",
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.59 KM\nNorth → · Sable ↙ from center · Ranges to Sable",
+      "map": {
+        "x": 14,
+        "y": 244.8125,
+        "width": 332.796875,
+        "height": 268.796875,
+        "top": 244.8125,
+        "right": 346.796875,
+        "bottom": 513.609375,
+        "left": 14
+      },
+      "panel": {
+        "x": 986,
+        "y": 62,
+        "width": 280,
+        "height": 279.046875,
+        "top": 62,
+        "right": 1266,
+        "bottom": 341.046875,
+        "left": 986
+      },
+      "tags": [
+        {
+          "id": "G1",
+          "text": "FJORD\n6.32 km",
+          "x": 868,
+          "y": 486,
+          "box": {
+            "x": 830,
+            "y": 466,
+            "width": 76,
+            "height": 40,
+            "top": 466,
+            "right": 906,
+            "bottom": 506,
+            "left": 830
+          },
+          "leader": "0px",
+          "hit": true,
+          "world": {
+            "x": -3275.4630912657285,
+            "y": 7240.415569774116,
+            "speed": 9,
+            "job": "Under way"
+          },
+          "dx": 6,
+          "dy": 2,
+          "metres": 92.5998961247536,
+          "range": "6.32"
+        },
+        {
+          "id": "G2",
+          "text": "BERGEN\n6.17 km",
+          "x": 585,
+          "y": 253,
+          "box": {
+            "x": 547,
+            "y": 233,
+            "width": 76,
+            "height": 40,
+            "top": 233,
+            "right": 623,
+            "bottom": 273,
+            "left": 547
+          },
+          "leader": "0px",
+          "hit": true,
+          "world": {
+            "x": -4507.164847692233,
+            "y": 6234.969563610731,
+            "speed": 1,
+            "job": "Engine trouble"
+          },
+          "dx": -3,
+          "dy": 0,
+          "metres": 10.288878656788759,
+          "range": "6.17"
+        },
+        {
+          "id": "G3",
+          "text": "PUFFIN\n5.34 km",
+          "x": 480,
+          "y": 429,
+          "box": {
+            "x": 442,
+            "y": 409,
+            "width": 76,
+            "height": 40,
+            "top": 409,
+            "right": 518,
+            "bottom": 449,
+            "left": 442
+          },
+          "leader": "0px",
+          "hit": true,
+          "world": {
+            "x": -3498.8529314389853,
+            "y": 5977.128150464539,
+            "speed": 0,
+            "job": "Matching pace"
+          },
+          "dx": -2,
+          "dy": -10,
+          "metres": 0,
+          "range": "5.34"
+        }
+      ],
+      "elapsed": 20
+    },
+    {
+      "clock": "03:36",
+      "rate": "1",
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.63 KM\nNorth → · Sable ↙ from center · Ranges to Sable",
+      "map": {
+        "x": 14,
+        "y": 244.8125,
+        "width": 332.796875,
+        "height": 268.796875,
+        "top": 244.8125,
+        "right": 346.796875,
+        "bottom": 513.609375,
+        "left": 14
+      },
+      "panel": {
+        "x": 986,
+        "y": 62,
+        "width": 280,
+        "height": 279.046875,
+        "top": 62,
+        "right": 1266,
+        "bottom": 341.046875,
+        "left": 986
+      },
+      "tags": [
+        {
+          "id": "G1",
+          "text": "FJORD\n6.26 km",
+          "x": 871,
+          "y": 486,
+          "box": {
+            "x": 833,
+            "y": 466,
+            "width": 76,
+            "height": 40,
+            "top": 466,
+            "right": 909,
+            "bottom": 506,
+            "left": 833
+          },
+          "leader": "0px",
+          "hit": true,
+          "world": {
+            "x": -3249.1028732767927,
+            "y": 7277.604085513261,
+            "speed": 8.513793213395465,
+            "job": "Waiting"
+          },
+          "dx": 9,
+          "dy": 2,
+          "metres": 138.1832275016385,
+          "range": "6.26"
+        },
+        {
+          "id": "G2",
+          "text": "BERGEN\n6.09 km",
+          "x": 583,
+          "y": 252,
+          "box": {
+            "x": 545,
+            "y": 232,
+            "width": 76,
+            "height": 40,
+            "top": 232,
+            "right": 621,
+            "bottom": 272,
+            "left": 545
+          },
+          "leader": "0px",
+          "hit": true,
+          "world": {
+            "x": -4504.548916001645,
+            "y": 6239.399254639723,
+            "speed": 1,
+            "job": "Engine trouble"
+          },
+          "dx": -5,
+          "dy": -1,
+          "metres": 15.43331548073999,
+          "range": "6.09"
+        },
+        {
+          "id": "G3",
+          "text": "PUFFIN\n5.26 km",
+          "x": 478,
+          "y": 424,
+          "box": {
+            "x": 440,
+            "y": 404,
+            "width": 76,
+            "height": 40,
+            "top": 404,
+            "right": 516,
+            "bottom": 444,
+            "left": 440
+          },
+          "leader": "0px",
+          "hit": true,
+          "world": {
+            "x": -3498.8529314389853,
+            "y": 5977.128150464539,
+            "speed": 0,
+            "job": "Matching pace"
+          },
+          "dx": -4,
+          "dy": -15,
+          "metres": 0,
+          "range": "5.26"
+        }
+      ],
+      "elapsed": 30
+    }
+  ],
+  "issues": [],
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "baseline": true
+}

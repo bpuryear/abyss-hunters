@@ -49,6 +49,8 @@
 
 **Formation view in 0.82** · [Unlabeled crops](../PLAYTESTS.md#082--formation-view) let independent agents locate the rough water in Gale 92 after two shading passes. The next question concerns movement. Can a player watching at 1× distinguish a speed change from a camera adjustment? Test adjacent moving and stopped ships against the same coastline or chart reference. Include an engine delay without the band. Static frames cannot establish this result.
 
+[0.83 paired trial](../PLAYTESTS.md#083--fixed-camera) · An optional steady frame made a stopped tug easier to distinguish in one crossing. Ships appear smaller. Test range comprehension before changing the default.
+
 # Why the current game feels thin
 
 Open ocean gives away most of the situation at the start. The roster supplies the answers, the objective is usually settled early under the tested script, and much of the remaining trip is spent executing a return. The game has detailed controls for individual moments. It rarely asks the captain to reconsider an earlier commitment.

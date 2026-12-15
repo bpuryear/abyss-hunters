@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Box3,Euler,PerspectiveCamera,Vector3} from 'three'
-import {formationFrame,formationPitch,formationExtent,formationGuide} from './formation.js'
+import {formationFrame,formationPitch,formationExtent,formationGuide,fixedFormation,fitsFormation,resumeFormation} from './formation.js'
 import {groupModel} from './group-models.js'
 import {floatPose} from './float.js'
 import {startEncounter} from './planner.js'
@@ -14,10 +14,10 @@ const bounds=new Map(['liner','bergen','tug'].map(kind=>
 
 // Project all eight corners of each real mesh's local bounds, including
 // wave attitude. A convex camera frustum containing them contains the mesh.
-function checkView(s,width,height,left,right,fov=46){
+function checkView(s,width,height,left,right,fov=46,held){
   const ships=s.battle.convoy.members
   const free=width-left-right
-  const frame=formationFrame(ships,free,height,fov)
+  const frame=held??formationFrame(ships,free,height,fov)
   const label=[s.battle.c.seed,s.time,width,height,left,right,fov].join('/')
   const heading=s.heading*radians
   const world=v=>new Vector3(v.x-s.x,s.depth+2.3,s.y-v.y).applyAxisAngle(up,heading)
@@ -52,6 +52,7 @@ function checkView(s,width,height,left,right,fov=46){
     const actual=pixel(world({...ship,y:ship.y+1})).x-pixel(world(ship)).x
     assert.ok(Math.abs(actual-expected)<1e-7,label+' perspective '+ship.name)
   }
+  return ships.map(v=>pixel(world(v)))
 }
 
 for(const [seed,mode,times] of [[1987,'ocean',[0,132,333]],[145,'crossing',[0,543,942,967]]]){
@@ -91,14 +92,64 @@ test('formation guide uses the widest pair and the framing pivot, independent of
   const members=[{name:'A',x:0,y:0},{name:'B',x:300,y:400},{name:'C',x:20,y:80}]
   const own={x:150,y:200}
   assert.deepEqual(formationGuide(members,own),{pair:'A–B',span:500,direction:'at center'})
-  for(const [x,y,arrow] of [[0,1,'→'],[1,1,'↘'],[1,0,'↓'],[1,-1,'↙'],[0,-1,'←'],[-1,-1,'↖'],[-1,0,'↑'],[-1,1,'↗']]){
+  for(const [x,y,direction] of [[0,1,'right'],[1,1,'lower right'],[1,0,'below'],[1,-1,'lower left'],[0,-1,'left'],[-1,-1,'upper left'],[-1,0,'above'],[-1,1,'upper right']]){
     const guide=formationGuide(members,{x:own.x+x*20000,y:own.y+y*20000})
-    assert.equal(guide.direction,arrow+' from center')
+    assert.equal(guide.direction,direction)
   }
 })
 
 test('screen direction accounts for foreshortening and suppresses a near-zero reading',()=>{
   const members=[{name:'A',x:10,y:0},{name:'B',x:-10,y:0}]
-  assert.equal(formationGuide(members,{x:500,y:1000}).direction,'→ from center')
+  assert.equal(formationGuide(members,{x:500,y:1000}).direction,'right')
   assert.equal(formationGuide(members,{x:0,y:4}).direction,'at center')
+})
+
+test('a fixed frame stays chart-relative during a full turn and depth change',()=>{
+  const s=startEncounter(371,true,0,true,'crossing')
+  while(s.time<186)step(s)
+  const frame=fixedFormation(s.battle.convoy.members,639,510)
+  const project=()=>checkView(s,1280,510,347,294,46,frame)
+  const initial=project()
+  for(const heading of [350,359,0,1,10,90,180,270]){
+    Object.assign(s,{heading,x:heading*24,y:heading*-12,depth:heading/2})
+    project().forEach(({x,y},i)=>{
+      assert.ok(Math.hypot(initial[i].x-x,initial[i].y-y)<1e-6)
+    })
+  }
+})
+
+test('371 · stopped Puffin holds position, then all ships fit during a compressed release',()=>{
+  const s=startEncounter(371,true,0,true,'crossing')
+  while(s.time<186)step(s)
+  const ships=s.battle.convoy.members
+  const held=fixedFormation(ships,639,510)
+  const initial=checkView(s,1280,510,347,294,46,held)[2]
+  while(s.time<216)step(s)
+  assert.equal(ships[2].speed,0)
+  assert.ok(fitsFormation(held,ships,639,510))
+  const now=checkView(s,1280,510,347,294,46,held)[2]
+  assert.ok(Math.hypot(initial.x-now.x,initial.y-now.y)<1e-6)
+  while(s.time<347&&fitsFormation(held,ships,639,510))step(s)
+  assert.ok(s.time<347)
+  for(let i=0;i<22;i++){
+    const frame=resumeFormation(held,ships,639,510,i/32)
+    assert.ok(fitsFormation(frame,ships,639,510))
+    checkView(s,1280,510,347,294,46,frame)
+    step(s)
+  }
+  assert.equal(resumeFormation(held,ships,639,510,.7),undefined)
+})
+
+test('widening the inset immediately protects the hulls and the guide uses the held pivot',()=>{
+  const s=startEncounter(92,true,0,true,'crossing')
+  const ships=s.battle.convoy.members
+  const held=fixedFormation(ships,986,510)
+  assert.equal(fitsFormation(held,ships,400,510),false)
+  for(let i=0;i<43;i++){
+    const frame=resumeFormation(held,ships,400,510,i/60)
+    checkView(s,1280,510,586,294,46,frame)
+  }
+  for(let i=0;i<60;i++)step(s)
+  assert.equal(formationGuide(ships,held,held).direction,'at center')
+  assert.notEqual(formationGuide(ships,held).direction,'at center')
 })
