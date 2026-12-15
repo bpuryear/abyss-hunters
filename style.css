@@ -756,33 +756,17 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
 #wakePanel b{font:600 17px var(--display);color:var(--signal)}
 #wakePanel span{font-weight:400}
 #wakePanel strong{font:500 15px var(--mono)}
-#wakeRun{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:218px 92px;gap:6px 14px;align-items:center;background:#0b1619e8;padding:11px 15px;border-top:2px solid var(--signal);font:500 13px var(--mono);color:#f4f0d9}
-#wakeRun>div:first-child{display:flex;align-items:center;justify-content:space-between;color:var(--signal)}
-#wakeRun #notes{display:flex;align-items:center;gap:3px;color:#f4f0d9;white-space:nowrap}
-#wakeRun #notes b{display:grid;place-items:center;width:1.32em;height:1.25em;line-height:1;background:#243539;color:#b8c8c7}
-#wakeRun #notes b:first-child{margin-left:3px}
-#wakeRun #notes .current{box-shadow:inset 0 0 0 1px var(--signal);color:var(--signal)}
-#wakeRun #notes .hit{background:var(--signal);color:#0b1619}
-#wakeRun #notes .miss{background:#532f24;color:#ffbfa5}
-#wakeRun button{grid-row:1/4;grid-column:2;height:100%;padding:4px}
-#wakeRun button.ready{background:var(--signal);color:#102226}
-#wakeRun[data-beat=hit] button{opacity:1;color:var(--signal);border-color:var(--signal);background:#13282b}
-#wakeRun[data-beat=miss] button{opacity:1;color:#ffbfa5;border-color:#b97963;background:#362922}
-#beatMeter{height:12px;background:repeating-linear-gradient(to right,#375458 0 1px,transparent 1px 16.6667%),#233539;position:relative}
-#beatMeter:before{content:'';position:absolute;left:var(--band);width:var(--width);height:100%;background:var(--signal)}
-#wakeRun[data-beat=hit] #beatMeter:before{background:repeating-linear-gradient(120deg,var(--signal) 0 3px,#334848 3px 6px)}
-#wakeRun[data-beat=miss] #beatMeter:before{background:#85503e}
-#beatMeter i{position:absolute;height:18px;width:3px;background:white;top:-3px;box-shadow:0 0 2px 1px #000;left:var(--cursor,0%)}
-.photo #wakeRun{display:none}
-#battle #wakeRun{position:static;transform:none;padding:6px;grid-template-columns:1fr 65px;gap:4px 8px;font-size:11px}
+#wakeRun{
+  position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;
+  gap:14px;padding:9px 13px;border-top:2px solid var(--signal);background:#0b1619e8;
+  font:500 13px var(--mono);color:#f4f0d9;pointer-events:none
+}
+#wakeTitle{color:var(--signal)}
+#wakeView{color:#b8c8c7}
+#wakeView:empty,.photo #wakeRun{display:none}
+#battle #wakeRun{position:static;transform:none;padding:6px;gap:5px 10px;flex-wrap:wrap;font-size:12px}
 #battle:has(#wakeRun:not([hidden])) [data-act=fire]{display:none}
-#battle #wakeRun button{font-size:12px;padding-inline:1px;white-space:nowrap}
 #game.single #eventStrip [data-act=watchEvent] small{letter-spacing:.025em;white-space:normal}
-#echoTrack{position:relative;height:16px;background:linear-gradient(transparent 48%,#466265 48% 55%,transparent 55%)}
-#echoTrack:before{content:'';position:absolute;left:50%;transform:translateX(-50%);top:1px;width:30px;height:11px;background:#acbfbd;clip-path:polygon(0 42%,35% 42%,35% 0,59% 0,59% 42%,100% 42%,84% 100%,14% 100%)}
-#echoTrack i{position:absolute;top:0;left:clamp(19px,var(--echo-pos),100% - 19px);width:38px;height:15px;transform:translateX(-50%);transition:left .38s;border-inline:2px solid var(--signal)}
-.locked #echoTrack:before{background:var(--signal)}
-#wakeRun:has(#echoTrack:not([hidden])) button{grid-row:1/5}
 #wakeResult{position:absolute;top:14px;left:50%;transform:translateX(-50%);padding:11px 15px;background:#0b1619ed;font:500 14px var(--mono);color:#98e5bb;border-top:2px solid;pointer-events:none}
 #wakeResult.miss{color:#ffd089}
 .photo #wakeResult{display:none}
@@ -830,51 +814,14 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
   background:linear-gradient(90deg,#071414ed,#071414ab 85%,transparent)
 }
 #game.single.exterior #stage:has(#groupWatch:not([hidden])) #watch span{color:#9ae6e2}
-/* Keep the full chart available below the pulse console when orders fold. */
-#game.folded:not(.exterior) #stage:has(> #wakeRun:not([hidden])) #map{top:54px;height:calc(100% - 54px)}
-#game.folded:not(.exterior) #stage #wakeRun{
-  top:0;width:100%;height:54px;padding:6px 12px;justify-content:center;
-  grid-template-columns:218px minmax(170px,320px) 224px 92px;grid-template-rows:1fr 1fr;gap:0 22px
-}
-#game.folded:not(.exterior) #wakeRun>:is(div:first-child,#beatMeter,button){grid-row:1/3}
-#game.folded:not(.exterior) #wakeRun button{grid-column:4}
-#game.folded:not(.exterior) #wakeRun #wakeBenefit:has(+ #echoTrack[hidden]){grid-row:1/3;grid-column:3}
+#game.folded:not(.exterior) #stage:has(> #wakeRun:not([hidden])) #map{top:38px;height:calc(100% - 38px)}
+#game.folded:not(.exterior) #stage #wakeRun{top:0;width:100%;height:38px;justify-content:center}
+#game.bridge.exterior #stage :is(#wakeResult,#wakeRun){top:94px}
 #damageSheet>small{display:block;margin:0 20px;color:#f6d192;font-size:13px}
 #game.folded:not(.exterior) #stage:has(> #wakeRun:not([hidden])) :is(#clearance,#stats){top:66px}
-#game.exterior #stage:has(> #wakeRun:not([hidden])) #clearance{top:128px}
-#game.exterior #stage:has(#wakeResult:not([hidden])) #clearance{top:69px}
+#game.exterior #stage:has(> #wakeRun:not([hidden])) #clearance{top:142px}
+#game.exterior #stage:has(#wakeResult:not([hidden])) #clearance{top:142px}
 
-/* The rehearsal strip uses the same amber timing bands as the live console. */
-#panel:has(#practice){width:min(92vw,710px);background:#182224;border-top:3px solid #c6a36a}
-#panel:has(#practice) h2{font:400 24px var(--book);margin:0 0 18px}
-#practice header,#practice footer,#practice .coach{display:flex;align-items:center;gap:12px}
-#practice header{border-block:1px solid #516361;padding:8px 0;font:500 13px var(--mono);color:#b7c9c5}
-#practice header span:nth-child(2){margin-left:auto}
-#practiceScore{font-size:20px;color:#ffd08b}
-#practice p{font:400 15px/1.6 var(--display);color:#d1ded9}
-#practice kbd{color:#ffda98;font:600 15px var(--mono)}
-#practice .sweeps{background:#0d1719;border:1px solid #435453}
-.sweep{display:grid;grid-template-columns:26px 1fr 96px;gap:17px;padding:17px 18px;align-items:center;color:#a7bcb7;font:500 14px var(--mono)}
-.sweep+.sweep{border-top:1px solid #263a3e}
-.sweep[data-state=current]{background:#203032;color:#ffd08b}
-.sweep[data-state=counted]{color:#93dac4}
-.sweep[data-state=missed]{color:#ffb698}
-.sweep .tape{position:relative;height:24px;border-right:1px solid #71807d;background:repeating-linear-gradient(to right,#71807d 0 1px,transparent 1px var(--tick)),#243438}
-.sweep .tape i{position:absolute;left:var(--start);width:var(--width);height:100%;background:repeating-linear-gradient(120deg,#d2ac72 0 4px,#735c3b 4px 7px)}
-.sweep[data-state=current] i{background:repeating-linear-gradient(120deg,#ffd08b 0 4px,#aa7535 4px 7px)}
-.sweep .tape u{position:absolute;left:var(--cursor);width:3px;top:-5px;bottom:-5px;transform:translateX(-50%);background:white;box-shadow:0 0 0 1px #02090a}
-.sweep[data-state=next] u{display:none}
-.sweep[data-state=counted] i{background:#397363}
-.sweep[data-state=missed] i{background:#784537}
-#practice button{width:auto;margin:0;padding:.8em 1em}
-#practice .coach{justify-content:space-between;padding:16px 0;border-bottom:1px solid #516361}
-#practice .coach button{min-width:140px;font-size:16px}
-#practice .ready,#practice [data-drill=start]{color:#142023;background:#ffd08b}
-#practice [aria-pressed=true]{border-color:#ffd08b;color:#ffd08b;background:#11191c}
-#practice footer{margin-top:18px;flex-wrap:wrap}
-#practice footer button:first-child{margin-right:auto}
-.sweep[data-empty=true] u{display:none}
-.sweep:is([data-state=missed],[data-state=counted]) u:before{content:'';position:absolute;top:-2px;left:50%;transform:translateX(-50%);border-inline:5px solid transparent;border-top:6px solid currentColor}
 #panel.battleBrief .briefLead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:500 14px var(--mono);color:#41504c}
 #panel.battleBrief details{border-top:1px solid #82877b}
 #panel.battleBrief summary{cursor:pointer;padding:10px 2px;font-weight:600}

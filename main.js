@@ -43,14 +43,12 @@ import {frameMeter} from './frame-meter.js'
 import {adaptiveScale} from './adaptive.js'
 import {pilotTimes} from './return-pilot.js'
 import {convoyEvent} from './convoy.js'
-import {pulse} from './resonance.js'
-import {practiceConsole,practicePanel} from './practice-ui.js'
-let drill
 import {wakePanel,updateWake} from './wake-ui.js'
 import {guardedSave} from './save-lock.js'
-import {record,saveBattle,loadBattle,battleSnapshot,retryAt,pilotDrill,holdDrill,stormDrill,crewDrill} from './single-check.js'
+import {continueCrew,record,saveBattle,loadBattle,battleSnapshot,retryAt,pilotDrill,holdDrill,stormDrill,crewDrill} from './single-check.js'
 let inputs=[],replacement=null
 function order(state,key,value){
+  if(key==='fire'&&state?.single)continueCrew(state,inputs)
   const accepted=simulateOrder(state,key,value)
   if(state?.single&&(!['survey','card','beat','selectExit','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
   if(['guide','heading','divert','selectExit'].includes(key))plotting=false
@@ -756,7 +754,6 @@ function start(state,restored=null){
 }
 const button=(a,t)=>`<button data-act="${a}">${t}</button>`
 function show(title,html,back='Close',paper=false){
-  drill=null
   panel.classList.toggle('battleBrief',title==='Battle orders')
   const folio=title==='Theatres and ships'
   panel.classList.toggle('folioPage',folio)
@@ -1937,6 +1934,7 @@ const actions={
   single:(seed=1987,outer=false,watch=0,planned=true,offshore=true,helm,chartStart=false)=>{
     if(/^ocean(?:166|172|197|199)-/.test(offshore)||isWatch(seed)&&/^ocean(?:112|158|159|160|16[45]-[0-3])$/.test(offshore))helm='manual'
     const state=startEncounter(seed,outer,watch,planned,offshore,helm)
+    if(state.battle.wake)state.battle.wake.automatic=true
     inset=true
     start(state)
     if(offshore)inputs.push([0,state.battle.survey164?regionalMode(state.battle):state.battle.convoy?.flow?'ocean160':state.battle.strain?'ocean159':state.battle.current?'ocean158':state.battle.cargo?.revisions?'kelda155':state.battle.cargo?.ferry?'kelda151':state.battle.cargo?'kelda147':state.battle.kelda145?'kelda145':state.battle.ocean112?'ocean112':state.battle.ocean111?'ocean111':state.battle.ocean110?'ocean110':state.battle.duty?.mode||(state.battle.civilianCrossing?'crossing':state.battle.bluewater?'ocean':'offshore'),watch*2+Number(outer)])
@@ -2158,32 +2156,15 @@ const actions={
   center:()=>{if(s.battle)returnToSable();else{map.adjust('center');refresh()}},
   ownCam:returnToSable,
   foeCam:()=>{if(!canObserve(s.battle.selected||'C04'))return;manualCamera();focusId=s.battle.selected||'C04';render?.cut();refresh()},
-  practice:()=>{
-    const wake=s.battle?.wake
-    if(!wake||wake.run)return
-    show('Pulse practice',practicePanel(),'')
-    drill=practiceConsole($('practice'),wake.lastPattern,name=>sound.cue(name))
-  },
-  practiceBack:()=>{
-    actions.loadout()
-    panel.querySelector('[data-act=practice]').focus()
-  },
   loadout:()=>{
     if(s.battle.wake&&!s.battle.pending)show('Torpedo loadout',wakePanel(s.battle.wake),'Back')
-  },
-  beat:()=>{
-    if(!paused&&s.battle?.wake?.run&&pulse(s)?.open&&order(s,'beat',null)){
-      sound.cue('beatHit')
-      refresh()
-    }
   },
   fire:()=>{
     if(order(s,'fire')){
       sound.cue('departure')
       if(s.battle.wake?.run){
         wakeCamera=prefs.followHits||director
-        // Preserve the full timing window even when the chart was fast-forwarding.
-        cancelSeek();rate=1
+        cancelSeek()
       }
     }
     refresh()
@@ -2218,7 +2199,7 @@ const actions={
   },
   sheetClock:()=>{
     const sheet=$('damageSheet')
-    if(!sheet?.animateWater||sheet.backToRoutes||s.battle?.wake?.run)return
+    if(!sheet?.animateWater||sheet.backToRoutes)return
     cancelSeek()
     const stopping=sheet.dataset.live==='true'
     if(stopping&&!settleSheet())return
@@ -2519,7 +2500,6 @@ document.onclick=e=>{
     refresh()
     return
   }
-  if(target?.dataset.drill&&panel.open)return drill?.input(target.dataset.drill)
   if(target?.dataset.report)return inspectGroup(target.dataset.report)
   if(target?.dataset.ship)return observeMember(target.dataset.ship)
   if(target?.dataset.member){sound?.cue('click');return selectTrack(target.dataset.member)}
@@ -2623,24 +2603,14 @@ document.onclick=e=>{
   sound??=createSound();sound.cue('click')
   if(Object.hasOwn(actions,a))actions[a]();else{map.adjust(a);refresh()}
 }
-window.addEventListener('blur',()=>{if(panel.open)drill?.hold()})
 panel.oncancel=e=>{
   if(saving){e.preventDefault();return}
-  if(drill){e.preventDefault();actions.practiceBack()}
-  else if(s?.result||!settleSheet()||returnFromCrew())e.preventDefault()
+  if(s?.result||!settleSheet()||returnFromCrew())e.preventDefault()
 }
 document.onkeydown=e=>{
   if(e.defaultPrevented||e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return
   // Native typeahead includes D (Drive), H (Helm) and T (Trim).
   if((e.target===$('priority')||e.target===$('readShip'))&&e.code!=='Escape')return
-  if(panel.open&&drill){
-    if(e.repeat&&e.key==='Enter')e.preventDefault()
-    if(e.code==='KeyF'){
-      e.preventDefault()
-      if(!e.repeat)drill.input('hit')
-    }
-    return
-  }
   if(s?.single&&e.code==='KeyD'&&!e.repeat){
     if(panel.open&&$('passageReview')&&act('reviewCrew')){
       e.preventDefault()
@@ -2745,7 +2715,6 @@ document.onkeydown=e=>{
     actions.helmSize()
     return
   }
-  if(e.code==='KeyF'&&s.battle?.wake?.run){e.preventDefault();actions.beat();return}
   if(e.code==='KeyI'&&!plotting&&s.single&&s.battle.convoy){
     e.preventDefault()
     actions.convoyReport()
@@ -2764,7 +2733,6 @@ document.onvisibilitychange=()=>{
   // The browser may stop animation frames before the next mix update.
   sound?.update(watchView(s),true,0)
   if(s&&!s.result){
-    if(panel.open)drill?.hold()
     cancelSeek()
     if(photo)wasPaused=true
     paused=true
@@ -2797,13 +2765,6 @@ function tick(){
   if(s.single)review.push(reviewFrame(s))
   render?.sample(s)
   breaches.sample(s)
-  if(rate===1&&s.battle?.wake?.run&&!s.result&&!panel.open){
-    const p=pulse(s)
-    if(p&&!p.played){
-      if(p.offset===p.start)sound.cue('beatOpen')
-      if(p.offset===p.start+2)sound.cue('beatMiss')
-    }
-  }
   if(s.battle?.cue)sound.cue(s.battle.cue)
   if(s.single&&s.battle.secured===s.time)sound.cue('secured')
   if(s.result){
@@ -2926,7 +2887,6 @@ function frame(now){
   const sheet=panel.open&&$('damageSheet')
   const live=sheet&&sheet.dataset.live==='true'
   const held=panel.open&&!live
-  if(held&&drill)document.hidden?drill.hold():drill.advance(now)
   sound?.update(watchView(s),!s||paused||held||!!seaRequest?.opening,prefs.muted?0:prefs.volume,listening&&!panel.open?listenFocus:'mix')
   if(s){
     if(!paused&&!held&&advanceClock(dt,live)){
@@ -2936,10 +2896,6 @@ function frame(now){
     if(live&&!s.result){
       if(paused&&sheet.dataset.live==='true')refreshSheet(sheet,s,false)
       sheet.animateWater(s.time+acc)
-    }
-    if(s.battle?.wake?.run&&!panel.open){
-      const {span}=s.battle.wake.run
-      $('beatMeter').style.setProperty('--cursor',((s.time-s.battle.wake.run.start+acc)%span)*100/span+'%')
     }
     const active=!seaRequest?.opening&&!paused&&!held&&!s.result&&!document.hidden
     const sea=external&&!panel.open

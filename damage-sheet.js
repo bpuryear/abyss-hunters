@@ -373,8 +373,7 @@ export function damageSheet(s,live=false,deck='main',job){
     <button class="supportPump" ${canPump?'data-detail="pump"':''} data-running="${!!b.pumping}" ${canPump?'':'disabled hidden'}>${b.pumping?'Stop pumps · resume speed':'Start pumps · '+pumpLimit+' kn max'}</button>
     <div class="lens"><button disabled data-deck="main">Main deck</button><button disabled data-deck="support">Support deck</button><button disabled data-room="-1">Full cutaway</button><span class="inspectHint">Compartment plan</span></div>
     ${b.ocean112&&b.duty&&unlocked(b)?'<button class="sheetStep" data-act="sheetStep" title="Advance the watch one second and stay paused">Step +1s</button>':''}
-    <button class="sheetClock" data-act="sheetClock" disabled ${s.battle?.wake?.run?'hidden':''}>Run 1×</button>
-    ${s.battle?.wake?.run?'<small>Pulse challenge paused · Back to helm to continue</small>':''}
+    <button class="sheetClock" data-act="sheetClock" disabled>Run 1×</button>
     <div class="sheetWatch">${damageWatch(s)}</div>
     <div class="sheetForecast">
     ${sheetHold(s)}

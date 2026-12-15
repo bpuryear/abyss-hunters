@@ -152,7 +152,7 @@ Unattended openings had identical loss times across 128 sampled seeds. A weather
 
 The [Silent Hunter IV review](SH4_REVIEW.md) values waypoint editing and order acknowledgments. The previous chart required steering again after every detour. A chain of draggable points would compete with existing pan and selection controls. Test one explicit edit mode and one turn before the selected exit. Keep the original course until a click commits its replacement. Measure whether chart, helm and crew estimates stay in agreement across a paused support assignment. Compare forecast and actual entry with and without new incidents.
 
-## 0.38 · Contact
+## 0.38 · Contact (superseded by 0.201)
 
 A repair kit for timing an Echo sweep was disconnected from what appeared on screen. Echo now risks losing contact against the chance to skip a damage stage. The three sweeps are a game abstraction. Longer scenes give more time between inputs with the same two-second window. A repeated input cannot undo an early one. Switching selection does not move the challenge to another vessel. Drift and Tide offer less demanding alternatives. Test whether players still choose them after mastering Echo.
 

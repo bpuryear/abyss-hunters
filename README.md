@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.201 · [Watch reports](docs/INTERVAL201.md)** · The timing game has been retired. Crew reports continue while you work, with the selected exit visible.
+
 **0.200 · [Resume recap](docs/RESUME200.md)** · Hover or focus Continue battle to review saved Open ocean orders, work in progress and the East exit schedule. The chart opens paused.
 
 **0.199 · [Civilian captains](docs/CAPTAINS199.md)** · Fjord may slow down for Bergen even when it risks missing the pilot appointment. Press I on the chart to compare current waits with a possible change, or K to see when the captain decided.
@@ -294,17 +296,9 @@ Compare encounters 97 and 197 in **Choose patrol**. The nearer passage changes b
 
 **Damage control** now pins the crew assignment and remaining time to the compartment. A separate color marks the room being inspected. Both crews are listed on Main when both have orders.
 
-### Pulse practice
+### Watch reports
 
-From **Ammo → Pulse practice**, choose **Start**, then press **F** or click **Pulse** as the white line crosses each striped band. A counted tap stays marked. An early press can be corrected while the band is open. Try **Half speed** to double the time available, or pause and resume. At the end, **Retry same** repeats the exercise and **New pattern** moves all three bands. Escape returns to the loadout.
-
-Before any completed run, practice lasts 18 seconds at normal speed. After that it copies the latest completed run, which lasts 18 to 36 seconds. A practice score stays separate from the encounter. Practice holds the battle clock without spending supplies. Switching away from the window pauses practice and requires a manual resume.
-
-### Contact challenge
-
-Open **Ammo** at lower left and select **Echo** for the contact challenge. Press **W** for the underwater camera. At 1×, press **F** once in the bright band on each of three sweeps. Watch the brackets close around the vessel. Zero or one success means a miss, two advances the vessel by one damage stage and three by two.
-
-A cyan line on the chart and camera inset shows how far the timed scene has progressed. The line uses the positions at the start of the scene and disappears when it ends. The game returns to 1× as the scene begins. A bell marks the start of each bright band at 1×. Early, late and repeated presses are ignored. Fold orders with **O** to place the console above the chart. Opening either crew deck holds the clock during the challenge. Drift and Tide keep their support and pumping bonuses. Scene length varies from 18 to 36 seconds with opening distance. Older checkpoints keep their original layout.
+A pending event needs no timed response. Stay on the chart, inspect the crew or switch views. Press K for the Watch log. The crew acknowledges the event and reports the result separately.
 
 Choose **Single battle** for a live, repeatable Norwegian Sea encounter. It opens in External with a chart inset. **Space** pauses, **V** changes view, **O** folds orders and **Esc** lets you restart. Choose **Save battle** from Esc or **Save and leave** under Return to title. **Continue single battle** restores the last manual checkpoint paused on the chart. Press Space to continue. Patrols and campaigns keep their own saves. If another tab is saving, Single battle keeps your current session open. Review the existing checkpoint before retrying. Use the same browser profile and file location. Private browsing, moving the HTML or clearing site data may lose access.
 
