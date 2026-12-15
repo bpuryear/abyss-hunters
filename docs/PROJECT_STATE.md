@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.217 · [Norway shelf](SHELF217.md)** · Added chart-anchored fractured rock and gravel to the shared floor material. Follow up on the coarse coastline overlapping the fine floor in shallow water.
+
 **0.216 · [Convoy exteriors](CONVOY216.md)** · Three focused civilian ships now use baked Blender geometry. The [asset roadmap](ASSET_ROADMAP.md) proposes Norwegian terrain and player boat passes next.
 
 **0.215 · [Wildlife integration](WILDLIFE215.md)** · The art branch supplies the models and bakers. Geography follows the chart. Time follows patrol seconds. Check cold setup and swimming at higher compression on native hardware.

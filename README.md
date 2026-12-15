@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.217 · [Shelf material](docs/SHELF217.md)** · In the Norwegian Sea, inspect the seabed in the exterior view. Balanced and higher settings show broken stone and gravel. Economy keeps the lighter floor.
+
 **0.216 · [Convoy exteriors](docs/CONVOY216.md)** · In Open ocean, open Convoy, select a ship and choose Follow. See the [model and environment roadmap](docs/ASSET_ROADMAP.md).
 
 **0.215 · [Wildlife](docs/WILDLIFE215.md)** · Orbit your submerged boat in Open ocean for a sense of scale. Herring and dolphins also appear off Iceland and Norway. Economy gameplay omits them.

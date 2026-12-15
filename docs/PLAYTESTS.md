@@ -1,5 +1,7 @@
 # Test log · 14 December 2026
 
+**[0.217 · Shelf](SHELF217.md)** · Compared two revisions against the same three paused Norwegian Sea camera views. The first revision lost five of six votes. Both reviewers preferred the second in all three views.
+
 **[0.216 · Convoy](CONVOY216.md)** · Compare three civilian Follow views at 1440 × 900 against 0.215, then return to live play and check orders.
 
 **[0.215 · Patrol wildlife](WILDLIFE215.md)** · Compared first-watch orbits against 0.214 and sampled live motion followed by a pause. Tested steep shorelines and clearance around a lifted hull.
