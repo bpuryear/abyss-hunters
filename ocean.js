@@ -32,7 +32,6 @@ import {escort} from './escort.js'
 import {outpost} from './outpost.js'
 import {leakBay,openBay} from './integrity.js'
 import {groupModel} from './group-models.js'
-import {crossingModel} from './models/crossing.js'
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 
@@ -1275,24 +1274,16 @@ export function createOcean(canvas){
      // ships beyond the finite water grid could appear above its edge.
      const pivot=group||focus||s
      if(bluewater&&focus!==c&&!(group&&civilian)&&Math.hypot(c.x-pivot.x,c.y-pivot.y)>1900)continue
-     // Change hulls on a camera or quality cut, never as the orbit moves.
-     const inspect=civilian&&year===1987&&!eco&&focus===c&&(!group||!!singleLock)
      let m=contacts.get(c.id)
-     if(!m||m.userData.year!==year||m.userData.inspect!==inspect){
-       const key=(year??0)+':'+c.id+(inspect?':inspect':'')
-       m=stock.get(key)
-       if(!m){
-         if(civilian){
-           const model=c.id==='G2'?'bergen':c.kind
-           m=inspect?crossingModel(model):groupModel(model)
-         }else{
-           const silhouette=c.id==='C02'?'ferry':c.id==='C03'?'tug':'cargo'
-           m=c.id==='C07'?outpost(year):region?periodModel(b.c,c.id):c.id==='C06'?escort():vessel(kind==='ship'?silhouette:c.id==='C04'?'gannet':false)
-         }
-         stock.set(key,m)
+     if(!m||m.userData.year!==year){
+       const silhouette=c.id==='C02'?'ferry':c.id==='C03'?'tug':'cargo'
+       const key=(year??0)+':'+c.id
+       if(!stock.has(key)){
+         const model=civilian?groupModel(c.id==='G2'?'bergen':c.kind):c.id==='C07'?outpost(year):region?periodModel(b.c,c.id):c.id==='C06'?escort():vessel(kind==='ship'?silhouette:c.id==='C04'?'gannet':false)
+         stock.set(key,model)
        }
+       m=stock.get(key)
        m.userData.year=year
-       m.userData.inspect=inspect
        if(kind==='sub'&&!region&&!m.userData.level){
          m.userData.level={value:0}
          filteredLight(m,m.userData.level)
@@ -1381,7 +1372,7 @@ export function createOcean(canvas){
        }
        if(!model?.visible||!model.userData.setRiggingDetail)continue
        const distance=-eyePoint.copy(model.position).applyMatrix4(camera.matrixWorldInverse).z
-       const ppm=(light||model.userData.fineRigging)&&distance>0?.5*height*camera.projectionMatrix.elements[5]/distance:Infinity
+       const ppm=light&&distance>0?.5*height*camera.projectionMatrix.elements[5]/distance:Infinity
        model.userData.setRiggingDetail(ppm)
      }
    }

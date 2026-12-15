@@ -7,15 +7,25 @@
     "width": 1440,
     "height": 900
   },
-  "memberPanel": {
-    "left": 1146,
-    "right": 1424,
-    "top": 62,
-    "bottom": 325
-  },
+  "controls": [
+    {
+      "name": "members",
+      "left": 1146,
+      "right": 1424,
+      "top": 62,
+      "bottom": 325
+    },
+    {
+      "name": "camera",
+      "left": 14,
+      "right": 406,
+      "top": 695,
+      "bottom": 726
+    }
+  ],
   "builds": {
     "before": "07b6dd7035cfad88b3a586450e323f53df189096c1438c0d68ea6e5742e83e3b",
-    "final": "b1be4a976297fdeed63da89eb4b0f1db51c9049f9650c60e7056849ecd910824"
+    "final": "cfa8491d1ea87628b799b738cc8ccb1d587eeab8bcf35e85c412ce8840926a88"
   },
   "stats": [
     {
@@ -25,7 +35,7 @@
       "change": {
         "pixels": 98519,
         "peak": 221,
-        "outsidePanel": 98519
+        "outsideControls": 98518
       },
       "identical": false
     },
@@ -34,9 +44,9 @@
       "clock": "00:00 / 22:00",
       "watch": "OBSERVING AI · BERGEN · 6.35 KM FROM SABLEVIEW 296° NW\nReturn to Sable [Home]\nUnder way · Cargo liner",
       "change": {
-        "pixels": 78247,
+        "pixels": 78206,
         "peak": 226,
-        "outsidePanel": 78247
+        "outsideControls": 78206
       },
       "identical": false
     },
@@ -47,7 +57,7 @@
       "change": {
         "pixels": 24169,
         "peak": 210,
-        "outsidePanel": 24169
+        "outsideControls": 24168
       },
       "identical": false
     },
@@ -56,9 +66,9 @@
       "clock": "00:00 / 22:00",
       "watch": "OBSERVING AI · FJORD · 6.28 KM FROM SABLEVIEW 272° W\nReturn to Sable [Home]\nUnder way · Cargo liner",
       "change": {
-        "pixels": 108751,
+        "pixels": 108749,
         "peak": 238,
-        "outsidePanel": 108749
+        "outsideControls": 108749
       },
       "identical": false
     },
@@ -67,9 +77,9 @@
       "clock": "00:00 / 22:00",
       "watch": "OBSERVING AI · BERGEN · 6.35 KM FROM SABLEVIEW 261° W\nReturn to Sable [Home]\nUnder way · Cargo liner",
       "change": {
-        "pixels": 93341,
+        "pixels": 93335,
         "peak": 217,
-        "outsidePanel": 93336
+        "outsideControls": 93334
       },
       "identical": false
     },
@@ -78,9 +88,9 @@
       "clock": "00:00 / 22:00",
       "watch": "OBSERVING AI · PUFFIN · 5.36 KM FROM SABLEVIEW 256° W\nReturn to Sable [Home]\nUnder way · Tug",
       "change": {
-        "pixels": 25689,
+        "pixels": 25688,
         "peak": 230,
-        "outsidePanel": 25688
+        "outsideControls": 25688
       },
       "identical": false
     },
@@ -89,9 +99,9 @@
       "clock": "00:04 / 22:00",
       "watch": "OBSERVING AI · FJORD · 6.28 KM FROM SABLEVIEW 271° W\nReturn to Sable [Home]\nUnder way · Cargo liner",
       "change": {
-        "pixels": 110411,
+        "pixels": 110413,
         "peak": 237,
-        "outsidePanel": 110411
+        "outsideControls": 110411
       },
       "identical": false
     },
@@ -100,9 +110,9 @@
       "clock": "00:04 / 22:00",
       "watch": "OBSERVING AI · BERGEN · 6.36 KM FROM SABLEVIEW 260° W\nReturn to Sable [Home]\nUnder way · Cargo liner",
       "change": {
-        "pixels": 97710,
+        "pixels": 97695,
         "peak": 230,
-        "outsidePanel": 97710
+        "outsideControls": 97694
       },
       "identical": false
     },
@@ -113,7 +123,7 @@
       "change": {
         "pixels": 23092,
         "peak": 229,
-        "outsidePanel": 23092
+        "outsideControls": 23092
       },
       "identical": false
     },
@@ -122,11 +132,11 @@
       "clock": "00:00 / 22:00",
       "watch": "OBSERVING AI · FJORD · 6.28 KM FROM SABLEVIEW 307° NW\nReturn to Sable [Home]\nUnder way · Cargo liner",
       "change": {
-        "pixels": 4,
-        "peak": 8,
-        "outsidePanel": 0
+        "pixels": 0,
+        "peak": 0,
+        "outsideControls": 0
       },
-      "identical": false
+      "identical": true
     },
     {
       "file": "economy-bergen-beam.png",
@@ -135,7 +145,7 @@
       "change": {
         "pixels": 3,
         "peak": 32,
-        "outsidePanel": 0
+        "outsideControls": 0
       },
       "identical": false
     },
@@ -144,9 +154,9 @@
       "clock": "00:00 / 22:00",
       "watch": "OBSERVING AI · PUFFIN · 5.36 KM FROM SABLEVIEW 291° W\nReturn to Sable [Home]\nUnder way · Tug",
       "change": {
-        "pixels": 1,
+        "pixels": 2,
         "peak": 16,
-        "outsidePanel": 0
+        "outsideControls": 0
       },
       "identical": false
     },
@@ -155,9 +165,9 @@
       "clock": "00:00 / 22:00",
       "watch": "OBSERVING AI · FJORD · 6.28 KM FROM SABLEVIEW 272° W\nReturn to Sable [Home]\nUnder way · Cargo liner",
       "change": {
-        "pixels": 1,
+        "pixels": 3,
         "peak": 17,
-        "outsidePanel": 0
+        "outsideControls": 0
       },
       "identical": false
     },
@@ -166,9 +176,9 @@
       "clock": "00:00 / 22:00",
       "watch": "OBSERVING AI · BERGEN · 6.35 KM FROM SABLEVIEW 261° W\nReturn to Sable [Home]\nUnder way · Cargo liner",
       "change": {
-        "pixels": 1,
+        "pixels": 2,
         "peak": 43,
-        "outsidePanel": 0
+        "outsideControls": 0
       },
       "identical": false
     },
@@ -179,7 +189,7 @@
       "change": {
         "pixels": 1,
         "peak": 44,
-        "outsidePanel": 0
+        "outsideControls": 0
       },
       "identical": false
     },
@@ -188,9 +198,9 @@
       "clock": "00:04 / 22:00",
       "watch": "OBSERVING AI · FJORD · 6.28 KM FROM SABLEVIEW 271° W\nReturn to Sable [Home]\nUnder way · Cargo liner",
       "change": {
-        "pixels": 4,
+        "pixels": 2,
         "peak": 8,
-        "outsidePanel": 0
+        "outsideControls": 0
       },
       "identical": false
     },
@@ -201,7 +211,7 @@
       "change": {
         "pixels": 0,
         "peak": 0,
-        "outsidePanel": 0
+        "outsideControls": 0
       },
       "identical": true
     },
@@ -212,47 +222,9 @@
       "change": {
         "pixels": 0,
         "peak": 0,
-        "outsidePanel": 0
+        "outsideControls": 0
       },
       "identical": true
     }
-  ],
-  "costs": {
-    "Fjord": [
-      {
-        "triangles": 12862,
-        "solid": 12526,
-        "bytes": 938828
-      },
-      {
-        "triangles": 26398,
-        "solid": 25790,
-        "bytes": 1406413
-      }
-    ],
-    "Bergen": [
-      {
-        "triangles": 11052,
-        "solid": 10940,
-        "bytes": 797728
-      },
-      {
-        "triangles": 31068,
-        "solid": 23100,
-        "bytes": 1639733
-      }
-    ],
-    "Puffin": [
-      {
-        "triangles": 9324,
-        "solid": 9324,
-        "bytes": 526140
-      },
-      {
-        "triangles": 22712,
-        "solid": 19928,
-        "bytes": 883347
-      }
-    ]
-  }
+  ]
 }
