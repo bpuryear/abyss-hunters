@@ -1,5 +1,7 @@
 # Test log · 14 December 2026
 
+**[0.214 · Containment](CONTAINMENT214.md)** · Compared four phases in the exterior, checked sidebar and helm labels during repairs, and measured deformation on all four player models.
+
 **[0.213 · Grounding](GROUNDING213.md)** · Compared Norway before and after at 02:05 and repeated the exterior view after reload. Reviewed ten isolated model comparisons.
 
 **[0.212 · Terminal service](TERMINAL212.md)** · Compared crew demand with a zero-service control, restored a queue and a sailing, and checked an older cargo notice after log rollover.

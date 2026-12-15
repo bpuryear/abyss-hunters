@@ -82,7 +82,7 @@ import {band,inBand} from './sector.js'
 import {raceHold} from './rival.js'
 import {readFront,writeFront} from './checkpoint.js'
 import {diagram} from './diagram.js'
-import {waterLevel,waterReadout,modules,condition,repairPlan} from './integrity.js'
+import {waterLevel,waterReadout,leakWatch,modules,condition,repairPlan} from './integrity.js'
 import {newFront,advance,sectors} from './front.js'
 import {validFront,hullState,command,doctrine} from './campaign.js'
 import {inside} from './battle.js'
@@ -963,7 +963,7 @@ function bridgeLayout(){
       const leg=$('liveLeg').querySelector('p')
       if(leg.textContent.includes('\n'))leg.textContent=$('objective').textContent
       if(repairNotice($('report').textContent))$('report').hidden=true
-      if(s.battle.repairResume)$('watch').firstElementChild.textContent+=' · Repair '+s.repairing+'s'
+      if(s.battle.repairResume&&!condition(s.battle.own).flooding)$('watch').firstElementChild.textContent+=' · Repair '+s.repairing+'s'
     }
     if($('hintText').textContent==='Drag to orbit   ·   Scroll to zoom')$('hintText').textContent=''
   }
@@ -1101,7 +1101,8 @@ function refresh(){
     if(external){
       const watching=$('watch')
       const member=b.convoy?.members.find(v=>v.id===focusId)
-      const watchState=member?activity(member.job,true)+' · '+(member.kind==='liner'?'Cargo liner':'Tug'):focusId&&b.assigned?status(s.contacts.find(v=>v.id===focusId)):focusId?(b.sunk?'Sinking':condition(b.foe).flooding?'Flooding':b.foe.water?'Draining':'Under way'):boatStatus
+      const ownWatch=!focusId&&s.single?leakWatch(s,water,breaches.closed):null
+      const watchState=member?activity(member.job,true)+' · '+(member.kind==='liner'?'Cargo liner':'Tug'):focusId&&b.assigned?status(s.contacts.find(v=>v.id===focusId)):focusId?(b.sunk?'Sinking':condition(b.foe).flooding?'Flooding':b.foe.water?'Draining':'Under way'):ownWatch??boatStatus
       const range=member?' · '+(Math.hypot(member.x-s.x,member.y-s.y)/1000).toFixed(2)+' km from Sable':''
       watching.firstElementChild.textContent=focusId?'Observing AI · '+subjectName(s,focusId)+range:'Your boat · Sable'
       const unit=vesselFor(b.c,focusId??'Sable')
@@ -1132,9 +1133,9 @@ function refresh(){
         (final?'Finishes in ':mark.name+' · ')+clock(left):km.toFixed(1)+' km to '+mark.name
       line.classList.toggle('closing',final&&rival.seconds>0)
     }
-    $('wet').textContent=list[3].status
+    $('wet').textContent=water.label
     if(s.single){
-      $('hullState').textContent=list[3].status
+      $('hullState').textContent=water.label
       $('hullDock').classList.toggle('leaking',water.urgent)
     }
     $('battle').classList.toggle('clearSea',!!b.bluewater&&list[3].status==='Dry')
@@ -1192,7 +1193,7 @@ function refresh(){
     act('convoy').classList.toggle('active',!!observing)
     updateGroupWatch(b.convoy,!!observing&&external)
     const docked=s.single&&b.reports166&&!external
-    const effect=docked&&ownStatus.startsWith(water.badge+' · ')?ownStatus.slice(water.badge.length+3):ownStatus
+    const effect=docked&&ownStatus.startsWith(water.label+' · ')?ownStatus.slice(water.label.length+3):ownStatus
     $('faults').textContent=(external&&(observing||b.reports166)?'Sable · ':'')+effect
     $('hullDock').classList.toggle('healthy',!!docked&&ownStatus==='All clear'&&!list.some(m=>m.bad))
     $('relay').hidden=s.goal.level===undefined

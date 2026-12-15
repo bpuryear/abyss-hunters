@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.214 · [Leak status](docs/CONTAINMENT214.md)** · The exterior shows when water is rising, a leak is contained or a section has been sealed. A contained leak can still limit handling.
+
 **0.213 · [Grounding](docs/GROUNDING213.md)** · Check the underside in the exterior view after touching bottom. A heavy scrape can leave a lasting dent even after the crew seals a leak.
 
 **0.212 · [Shared terminal crew](docs/TERMINAL212.md)** · Check the berth queue in Convoy (I) and open Earlier change in Watch (K) to trace a delayed delivery. Older patrol saves may replay differently.

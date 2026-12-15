@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.214 · [Leak status and hull cost](CONTAINMENT214.md)** · Player hulls now update only changing sections. Run the default geometry suite after art changes. The optional 0.213 digest check is for comparisons using the original meshes.
+
 **0.213 · [Grounding](GROUNDING213.md)** · The four player hulls now retain local wear through replay. Next compare motion and active versus sealed leaks at ordinary camera distance.
 
 **0.212 · [Shared terminal crew](TERMINAL212.md)** · Actual arrival order determines service, transfer eligibility and sailing time. Later deliveries retain a link to the public cargo change after the original entry leaves Watch. The contributor’s [new roadmap](https://github.com/bpuryear/abyss-hunters/pull/39) prioritizes combat and survival. Compare grounding damage at normal exterior distance under [issue 37](https://github.com/bpuryear/abyss-hunters/issues/37).

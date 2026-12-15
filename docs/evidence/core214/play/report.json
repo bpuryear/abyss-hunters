@@ -1,0 +1,274 @@
+{
+  "baseline": false,
+  "sha256": "b8396f742f8fcd8a30c6583dc900beef8c62a1d5f2f651e4b717ae7b2b554fd6",
+  "browser": "156.0.8078.79",
+  "method": "Words are visible DOM text tokens with letters or digits, split at whitespace within each text node. Count tokens with a rendered center inside viewport and ancestor overflow clips. Excludes canvas, pseudo-elements, opacity zero and hidden elements. Does not measure contrast, occlusion or comprehension.",
+  "runs": [
+    {
+      "name": "leak",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "fixture": "[95,28,415,[[0,\"ocean199-2\",0,\"manual\"]],2600315001]",
+      "start": {
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clock": "06:55 / 22:00",
+        "paused": true
+      },
+      "exterior": {
+        "words": 224,
+        "sections": {
+          "top": {
+            "words": 24,
+            "text": "Chart Exterior Sidebar Combat [C] Damage [D] Main Ready Support available Crew 60s left Listen [U] Briefing Log [K] 06:55 22:00 Next event 1×"
+          },
+          "stage": {
+            "words": 66,
+            "text": "PAUSED Battle restored Compare crew orders [D] Your boat Sable View 273° W Drive leak Water rising speed limited Match scale Large chart Hide chart Photo mode Sable Contact Convoy Now Hunt Petrel Return East exit Hold 210 s Watch 12 s/report Contact log Sonar Periscope Visual Radar Traffic Oberon 6.93 km Sable hit. Drive damaged speed limited. Sable Leaking speed limited Drive Helm Trim Water"
+          },
+          "watchLine": {
+            "words": 54,
+            "text": "Drive Decide in 18s Patch takes 30s 4 kn limit pumps off lift the module speed limit No entry forecast either way Patch once 1 kit [J] Skip this breach Ammo 6 Drift 3 Torpedoes 6 aboard Auto camera On Return East 210 s Traffic 12:59–14:11 West 12 s Alternate exit Compare exits [Q]"
+          },
+          "helm": {
+            "words": 80,
+            "text": "N E S W Heading 036° Set 036° N E S W N Sable Manual helm Ground 043° 8.2 kn Compact H Speed 9 kn Set 9 kn Drive Max 5 0 6 12 18 24 28 Drive damaged Set 16 kn Depth 38 m Set 38 m 0 50 100 150 200 Profile Y Current 168° 1.3 kn Under keel 115 m Limit 165 m Stress 0% Sable Hull Leaking Water 0% Rising Pump 4 kn Repair 2 left"
+          }
+        },
+        "corner": false,
+        "watch": "Drive leak · Water rising · speed limited",
+        "disabled": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "end": {
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clock": "06:55 / 22:00",
+        "paused": true
+      }
+    },
+    {
+      "name": "repair",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "fixture": "[95,28,445,[[0,\"ocean199-2\",0,\"manual\"],[415,\"support\",0],[415,\"repair\",null],[415,\"survey\",\"Visual\"]],1073013763]",
+      "start": {
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ],
+        "clock": "07:25 / 22:00",
+        "paused": true
+      },
+      "exterior": {
+        "words": 120,
+        "sections": {
+          "top": {
+            "words": 15,
+            "text": "Chart Support Workshop 15s left Crew 30s Briefing Fix camera 07:25 22:00 Next event 1×"
+          },
+          "stage": {
+            "words": 32,
+            "text": "240 270 300 330 274° PAUSED Battle restored Sable Manual helm Drive leak contained Sealing 30s speed limited Large chart Hide chart Photo mode Orders Conditions Damage Full HUD Now Hunt Petrel"
+          },
+          "watchLine": {
+            "words": 9,
+            "text": "Return East 210 s Traffic 12:59–14:11 Port waits [Q]"
+          },
+          "helm": {
+            "words": 64,
+            "text": "Heading 036° Set 036° N E S W N Compact H Speed 0 kn Set 0 kn Repair 30s 0 6 12 18 24 28 Drive damaged Set 16 kn Depth 38 m Set 38 m 0 50 100 150 200 Profile Y Under keel 116 m Limit 165 m Stress 0% Sable Hull Contained Water 0% Holding Pump 4 kn Repairing 30 s"
+          }
+        },
+        "corner": true,
+        "watch": "Drive leak contained · Sealing 30s · speed limited",
+        "disabled": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "full": {
+        "words": 213,
+        "sections": {
+          "top": {
+            "words": 26,
+            "text": "Chart Exterior Sidebar Combat [C] Damage [D] Main Repair 30s Support Workshop 15s left Crew 30s Listen [U] Briefing Log [K] 07:25 22:00 Next event 1×"
+          },
+          "stage": {
+            "words": 84,
+            "text": "PAUSED Battle restored Your boat Sable View 274° W Drive leak contained Sealing 30s speed limited Match scale Large chart Hide chart Photo mode Corner HUD Sable Contact Convoy Now Hunt Petrel Return East exit Hold 210 s Watch 12 s/report Contact log Sonar Periscope Visual Radar Visual Petrel reported Petrel Victor III 02:42 12.25 km Traffic Oberon 6.84 km Sable hit. Drive damaged speed limited. Sable Your boat Contained Sable Contained speed limited Drive Helm Trim Water Drive lift the module speed limit"
+          },
+          "watchLine": {
+            "words": 24,
+            "text": "Ammo 6 Drift 3 Torpedoes 6 aboard Auto camera On Return East 210 s Traffic 12:59–14:11 West 12 s Alternate exit Port waits [Q]"
+          },
+          "helm": {
+            "words": 79,
+            "text": "N E S W Heading 036° Set 036° N E S W N Sable Manual helm Ground 168° 1.3 kn Compact H Speed 0 kn Set 0 kn Repair 30s 0 6 12 18 24 28 Drive damaged Set 16 kn Depth 38 m Set 38 m 0 50 100 150 200 Profile Y Current 168° 1.3 kn Under keel 116 m Limit 165 m Stress 0% Sable Hull Contained Water 0% Holding Pump 4 kn Repairing 30 s"
+          }
+        },
+        "hull": "Contained",
+        "faults": "Sable · Contained · speed limited"
+      },
+      "end": {
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ],
+        "clock": "07:25 / 22:00",
+        "paused": true
+      }
+    },
+    {
+      "name": "sealed",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "fixture": "[95,28,475,[[0,\"ocean199-2\",0,\"manual\"],[415,\"support\",0],[415,\"repair\",null],[415,\"survey\",\"Visual\"]],3614054342]",
+      "start": {
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ],
+        "clock": "07:55 / 22:00",
+        "paused": true
+      },
+      "exterior": {
+        "words": 120,
+        "sections": {
+          "top": {
+            "words": 9,
+            "text": "Chart Briefing Fix camera 07:55 22:00 Next event 1×"
+          },
+          "stage": {
+            "words": 37,
+            "text": "240 270 300 330 274° PAUSED Battle restored Sable Manual helm Drive sealed Large chart Hide chart Photo mode Orders Conditions Damage Full HUD Now Hunt Petrel Return East exit Hold 210 s Drive restored. Leaks sealed."
+          },
+          "watchLine": {
+            "words": 9,
+            "text": "Return East 210 s Traffic 12:59–14:11 Compare exits [Q]"
+          },
+          "helm": {
+            "words": 65,
+            "text": "Heading 036° Set 036° N E S W N Compact H Speed 0 kn Set 0 kn 0 6 12 18 24 28 Heat 0% Cool ≤16 kn 16 kn cruise Depth 38 m Set 38 m 0 50 100 150 200 Profile Y Under keel 116 m Limit 165 m Stress 0% Sable Hull Sound Water 0% Dry Pump 4 kn Repair 2 left"
+          }
+        },
+        "corner": true,
+        "watch": "Drive sealed",
+        "disabled": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "full": {
+        "words": 187,
+        "sections": {
+          "top": {
+            "words": 24,
+            "text": "Chart Exterior Sidebar Combat [C] Damage [D] Main Ready Support available Crew 15s left Listen [U] Briefing Log [K] 07:55 22:00 Next event 1×"
+          },
+          "stage": {
+            "words": 59,
+            "text": "PAUSED Battle restored Your boat Sable View 274° W Drive sealed Match scale Large chart Hide chart Photo mode Corner HUD Sable Contact Convoy Now Hunt Petrel Return East exit Hold 210 s Watch 12 s/report Contact log Sonar Periscope Visual Radar Visual Petrel reported Petrel Victor III 02:12 12.33 km Traffic Oberon 6.77 km Drive restored. Leaks sealed."
+          },
+          "watchLine": {
+            "words": 24,
+            "text": "Ammo 6 Drift 3 Torpedoes 6 aboard Auto camera On Return East 210 s Traffic 12:59–14:11 West 12 s Alternate exit Compare exits [Q]"
+          },
+          "helm": {
+            "words": 80,
+            "text": "N E S W Heading 036° Set 036° N E S W N Sable Manual helm Ground 168° 1.3 kn Compact H Speed 0 kn Set 0 kn 0 6 12 18 24 28 Heat 0% Cool ≤16 kn 16 kn cruise Depth 38 m Set 38 m 0 50 100 150 200 Profile Y Current 168° 1.3 kn Under keel 116 m Limit 165 m Stress 0% Sable Hull Sound Water 0% Dry Pump 4 kn Repair 2 left"
+          }
+        }
+      },
+      "end": {
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ],
+        "clock": "07:55 / 22:00",
+        "paused": true
+      }
+    },
+    {
+      "name": "settled",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "fixture": "[95,28,485,[[0,\"ocean199-2\",0,\"manual\"],[415,\"support\",0],[415,\"repair\",null],[415,\"survey\",\"Visual\"]],312989647]",
+      "start": {
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ],
+        "clock": "08:05 / 22:00",
+        "paused": true
+      },
+      "exterior": {
+        "words": 120,
+        "sections": {
+          "top": {
+            "words": 9,
+            "text": "Chart Briefing Fix camera 08:05 22:00 Next event 1×"
+          },
+          "stage": {
+            "words": 37,
+            "text": "240 270 300 330 274° PAUSED Battle restored Sable Manual helm Drive sealed Large chart Hide chart Photo mode Orders Conditions Damage Full HUD Now Hunt Petrel Return East exit Hold 210 s Drive restored. Leaks sealed."
+          },
+          "watchLine": {
+            "words": 9,
+            "text": "Return East 210 s Traffic 12:59–14:11 Compare exits [Q]"
+          },
+          "helm": {
+            "words": 65,
+            "text": "Heading 036° Set 036° N E S W N Compact H Speed 0 kn Set 0 kn 0 6 12 18 24 28 Heat 0% Cool ≤16 kn 16 kn cruise Depth 38 m Set 38 m 0 50 100 150 200 Profile Y Under keel 116 m Limit 165 m Stress 0% Sable Hull Sound Water 0% Dry Pump 4 kn Repair 2 left"
+          }
+        },
+        "corner": true,
+        "watch": "Drive sealed",
+        "disabled": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "end": {
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ],
+        "clock": "08:05 / 22:00",
+        "paused": true
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
