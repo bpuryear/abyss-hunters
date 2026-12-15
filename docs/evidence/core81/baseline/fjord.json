@@ -1,0 +1,67 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "355666ffc37b73eac94bae84d3ef4d922d0a391ba7b3bf2bd8531759057680ee",
+  "steps": [
+    {
+      "clock": "01:00 / 22:00",
+      "watch": "WATCHING FJORD · 5.91 KM FROM SABLE\nUnder way · Cargo liner",
+      "weather": "Gale",
+      "camera": "G1",
+      "inset": {
+        "x": 14,
+        "y": 244.8125,
+        "width": 332.796875,
+        "height": 268.796875,
+        "top": 244.8125,
+        "right": 346.796875,
+        "bottom": 513.609375,
+        "left": 14
+      },
+      "viewport": {
+        "x": 0,
+        "y": 48,
+        "width": 1280,
+        "height": 509.609375,
+        "top": 48,
+        "right": 1280,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "hash": "7223618a93acb0cfe4f049df0b6132ba8d6a6bf7acfdd134e5aa79a21e95a276"
+    },
+    {
+      "clock": "01:10 / 22:00",
+      "watch": "WATCHING FJORD · 5.86 KM FROM SABLE\nUnder way · Cargo liner",
+      "weather": "Gale",
+      "camera": "G1",
+      "inset": {
+        "x": 14,
+        "y": 244.8125,
+        "width": 332.796875,
+        "height": 268.796875,
+        "top": 244.8125,
+        "right": 346.796875,
+        "bottom": 513.609375,
+        "left": 14
+      },
+      "viewport": {
+        "x": 0,
+        "y": 48,
+        "width": 1280,
+        "height": 509.609375,
+        "top": 48,
+        "right": 1280,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "hash": "833e09d4afd493ff408be589fac33678628adf86555093ed85f9a6821785eb93"
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "plan": "Auto · 16 kn · Reach circle ~16:45\nGale · 22:00 limit · North closed 14:33–16:07.\nAfter the objective, hold Outer reach for 12 s.\nConvoy traffic can reset an Outer reach hold.",
+  "seed": 92
+}

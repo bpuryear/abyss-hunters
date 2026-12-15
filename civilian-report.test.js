@@ -49,8 +49,9 @@ test('inspector shows only elapsed activity, newest first, without rewriting the
   assert.equal(rows[0].time,0)
 })
 
-test('Crossing 63 shows both delays, then retires only the elapsed traffic notice after replay',t=>{
-  const state=startEncounter(63,true,0,true,'crossing')
+for(const [mode,start] of [['crossing80',210],['crossing',241]])
+test(mode+' 63 shows both delays, then retires only the elapsed traffic notice after replay',t=>{
+  const state=startEncounter(63,true,0,true,mode)
   for(let n=0;n<332;n++)step(state)
   const canvas=chartCanvas(t)
   const map=chart(canvas,()=>{},()=>{})
@@ -60,15 +61,15 @@ test('Crossing 63 shows both delays, then retires only the elapsed traffic notic
   map.draw(state,null,{points:[]},null)
   assert.ok(labels.includes('Fjord · Traffic delay'))
   assert.ok(labels.includes('Bergen · Engine trouble'))
-  const notice={id:'G1',name:'Fjord',start:210,end:null}
+  const notice={id:'G1',name:'Fjord',start,end:null}
   assert.deepEqual(trafficNotice(state.battle.convoy,state.time),notice)
   const restored=decodeBattle(encodeBattle(state,[[0,'crossing',1]])).state
   for(const s of [state,restored]){
     assert.deepEqual(trafficNotice(s.battle.convoy,s.time),notice)
-    assert.deepEqual(recentActivity(s,'G1')[0],{time:210,job:'Yielding to traffic',duration:122})
+    assert.deepEqual(recentActivity(s,'G1')[0],{time:start,job:'Yielding to traffic',duration:332-start})
     step(s)
     assert.equal(s.time,333)
-    assert.deepEqual(recentActivity(s,'G1')[1],{time:210,job:'Yielded to traffic',duration:123})
+    assert.deepEqual(recentActivity(s,'G1')[1],{time:start,job:'Yielded to traffic',duration:333-start})
     assert.equal(civilianReport(s,'G1').job,'Under way')
     assert.equal(civilianReport(s,'G2').job,'Engine trouble')
     assert.equal(civilianReport(s,'G3').job,'Matching Bergen’s pace')

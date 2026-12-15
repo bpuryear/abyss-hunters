@@ -69,4 +69,4 @@ const summary={
  etaBeyondEnd:count(r=>r.eta>r.end),etaPassedWithoutEntry:count(r=>r.entry===null&&r.eta!==null&&r.eta<=r.end),
  noEtaButEntered:count(r=>r.eta===null&&r.entry!==null)}
 }
-console.log(JSON.stringify({setup:'Crossing v4 Outer Standard defaults. No input after launch. First proximity tick through natural session end inclusive. Occupancy windows [start,end); null observed end means still occupied. ETA error = actual entry minus ETA in seconds. No extrapolation.',summary,rows},null,2))
+console.log(JSON.stringify({setup:'Crossing v5 Gale and v4 other weather, Outer Standard defaults. No input after launch. First proximity tick through natural session end inclusive. Occupancy windows [start,end); null observed end means still occupied. ETA error = actual entry minus ETA in seconds. No extrapolation.',summary,rows},null,2))

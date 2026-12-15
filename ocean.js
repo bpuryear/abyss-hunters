@@ -8,6 +8,7 @@ import {marineSnow} from './marine-snow.js'
 import {plumeOffsets} from './breach.js'
 import {orbitDistance} from './scale.js'
 import {wakeTrail} from './wake.js'
+import {frontNorth,roughWater,extraSea} from './rough-water.js'
 import {floatPose,seaShader as swell} from './float.js'
 import {squall} from './squall.js'
 import {coastRange} from './horizon.js'
@@ -433,6 +434,13 @@ void main(){
      detail=mix(.44,detail,.42)+.24*(wind-.5);
    }
    float lace=detail+.21*(streak-.45)+foam*.85+crest*.28+max(0.,h.x-.65)*.11;
+   // Break up wind streaks in world space, preserving the near-hull wash.
+   float gust=seaBand(chartPos)*(1.-min(1.,contact+foam));
+   if(gust>0.){
+     float streaks=n(chartPos*vec2(.021,.078)+vec2(0.,-.26*t));
+     c*=1.-.09*gust;
+     lace+=gust*crest*(.24*smoothstep(.34,.83,streaks)-.019);
+   }
    float whitecap=smoothstep(.77,1.27,lace);
    vec3 lightDirection=normalize(vec3(-.55,.16,-.9));
    float exponent=mix(235.,62.,unresolved);
@@ -755,6 +763,7 @@ export function createOcean(canvas){
  uniforms.extent={value:2002}
  uniforms.viewportH={value:720}
  uniforms.lightAxis={value:new T.Vector2()}
+ uniforms.front={value:new T.Vector2()}
  uniforms.seaFrame={value:new T.Vector4(0,0,1,0)}
  uniforms.wakeProfile={value:Array.from({length:3},()=>new T.Vector3())}
  uniforms.sternPath={value:Array.from({length:12},()=>new T.Vector3())}
@@ -886,7 +895,7 @@ export function createOcean(canvas){
  },{passive:false})
  let spar
  const foam=departureFoam(scene)
- const trail=wakeTrail(scene)
+ const trail=wakeTrail(scene,uniforms.front)
  const contacts=new Map()
  const eyePoint=new T.Vector3()
  const zero=new T.Vector2()
@@ -1005,6 +1014,10 @@ export function createOcean(canvas){
    uniforms.water.value=depth
    uniforms.sink.value=sink
    uniforms.storm.value=s.storm??0
+   const seaTime=s.time-1+poseFraction
+   const front=frontNorth(b?.convoy,seaTime)
+   uniforms.front.value.set(front??0,front===undefined?0:1)
+   const localStorm=y=>uniforms.storm.value+extraSea*roughWater(b?.convoy,seaTime,y)
    uniforms.fastWater.value=light
    uniforms.speed.value=s.speed
    uniforms.t.value=t
@@ -1063,7 +1076,7 @@ export function createOcean(canvas){
    // Maintain foreground contrast on the longer underwater orbit.
    scene.fog.density=group?.00092/aerial:submerged?(bluewater&&!inWake?.0024:.0036):bluewater?.00115:.00072
    const own=vesselFor(b?.c,'Sable')
-   const float=floatPose(s.x??0,-(s.y??0),-heading,own?.length??105,own?.beam??10,t,uniforms.storm.value)
+   const float=floatPose(s.x??0,-(s.y??0),-heading,own?.length??105,own?.beam??10,t,localStorm(s.y))
    const buoyancy=Math.exp(-s.depth*.1)
    boat.rotation.z=float.roll*buoyancy
    boat.rotation.x=float.pitch*buoyancy
@@ -1124,7 +1137,7 @@ export function createOcean(canvas){
          if(civilian)writeSternPath(c,length,poseFraction,uniforms.sternPath.value,index*4)
          uniforms.hullCount.value++
        }
-       const pose=floatPose(c.x,-c.y,-c.heading*Math.PI/180,length,beam,t,uniforms.storm.value)
+       const pose=floatPose(c.x,-c.y,-c.heading*Math.PI/180,length,beam,t,localStorm(c.y))
        m.rotation.z=pose.roll
        m.rotation.x=pose.pitch
        m.position.y+=pose.heave
@@ -1139,7 +1152,7 @@ export function createOcean(canvas){
      }
    }
    if(b?.plan)spar??=surveySpar(scene)
-   spar?.(b?.plan?s.goal:null,locate,camera,below,t,uniforms.storm.value,heading)
+   spar?.(b?.plan?s.goal:null,locate,camera,below,t,localStorm(s.goal?.y),heading)
    foam(b,s.time,t)
    let shake=0
    if(b||effects){

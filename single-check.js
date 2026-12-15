@@ -53,14 +53,14 @@ export function decodeBattle(raw){
     const packet=JSON.parse(raw)
     if(!Array.isArray(packet)||packet.length!==5)return null
     const [version,seed,time,inputs,check]=packet
-    if(![1,2,3,4].includes(version)||!Number.isInteger(seed)||seed<0||seed>0xffffffff||
+    if(![1,2,3,4,5].includes(version)||!Number.isInteger(seed)||seed<0||seed>0xffffffff||
        !Number.isInteger(time)||time<0||!Array.isArray(inputs)||inputs.length>maxInputs)return null
     if(check!==checksum(JSON.stringify(packet.slice(0,4))))return null
     // An optional opening order precedes the first review frame.
     const first=inputs[0],ocean=first?.[1]==='ocean',crossing=first?.[1]==='crossing'
     if((version>=3)!==crossing)return null
     if(version===2&&!ocean)return null
-    const offshore=crossing?(version===3?'crossing75':'crossing'):ocean?(version===1?'ocean41':'ocean'):first?.[1]==='offshore'
+    const offshore=crossing?(version===3?'crossing75':version===4?'crossing80':'crossing'):ocean?(version===1?'ocean41':'ocean'):first?.[1]==='offshore'
     const planned=offshore||first?.[1]==='plan'
     const code=planned?first[2]:0
     // Only the opening row can include the planner's explicit helm mode.
@@ -68,6 +68,7 @@ export function decodeBattle(raw){
     if(planned&&(!Array.isArray(first)||!(first.length===3||first.length===4&&['manual','auto'].includes(helm))||first[0]!==0||
         !Number.isInteger(code)||code<0||code>=2*watches.length))return null
     const state=startEncounter(seed,!!(code%2),Math.floor(code/2),planned,offshore,helm)
+    if(version===5&&state.battle.convoy.front===undefined)return null
     if(time>=state.deadline)return null
     const review=[],course=[],breaches=breachHistory()
     let index=planned?1:0,previousPose=null
@@ -95,7 +96,7 @@ export function decodeBattle(raw){
 
 export function encodeBattle(s,inputs){
   if(!s.single||s.result)throw Error('No ongoing single battle')
-  const version=s.battle.civilianCrossing?(s.battle.variableConvoy?4:3):s.battle.bluewater&&!s.battle.legacyOcean?2:1
+  const version=s.battle.civilianCrossing?(s.battle.convoy.front!==undefined?5:s.battle.variableConvoy?4:3):s.battle.bluewater&&!s.battle.legacyOcean?2:1
   const packet=[version,s.battle.c.seed,s.time,inputs]
   packet.push(checksum(JSON.stringify(packet)))
   const raw=JSON.stringify(packet)

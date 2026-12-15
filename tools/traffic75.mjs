@@ -69,7 +69,7 @@ const width=Number(process.env.WIDTH||1280),height=Number(process.env.HEIGHT||72
     if(process.env.BASELINE)await key('i')
     else{
       step.notice=await p.innerText('#trafficNotice')
-      assert.match(step.notice,name==='before'?/Fjord · Yielding for 02:02/:/Fjord · Delay ended at 05:33/)
+      assert.match(step.notice,name==='before'?/Fjord · Yielding for 01:31/:/Fjord · Delay ended at 05:33/)
       await click(p.locator('#trafficNotice'))
       assert.ok(await p.isVisible('[data-inspect=G1][aria-pressed=true]'))
     }
@@ -89,7 +89,7 @@ const width=Number(process.env.WIDTH||1280),height=Number(process.env.HEIGHT||72
       assert.match(rows[2].text,/Pacing Bergen/)
       assert.match(step.inspector,/Bergen\s+Engine trouble/)
       assert.match(step.inspector,/Puffin\s+Matching Bergen’s pace/)
-      assert.match(step.history,name==='before'?/03:30\s+Yielding to traffic · 02:02/:/05:33\s+Under way\s+03:30\s+Yielded to traffic · 02:03/)
+      assert.match(step.history,name==='before'?/04:01\s+Yielding to traffic · 01:31/:/05:33\s+Under way\s+04:01\s+Yielded to traffic · 01:32/)
     }
     const fjord=step.expected[0]
     if(!step.report.includes(fjord.speed)||!step.report.includes(fjord.range)||!step.inspector.includes(clock))summary.issues.push({name,report:step.report,fjord})

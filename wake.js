@@ -45,7 +45,7 @@ void main(){
   gl_FragColor=vec4(mix(vec3(.48,.73,.74),vec3(.91,.97,.94),cover),min(.93,alpha));
 }`
 
-export function wakeTrail(scene){
+export function wakeTrail(scene,front={value:new T.Vector2()}){
   const history=[]
   const geometry=new T.BufferGeometry()
   const position=new T.BufferAttribute(new Float32Array(columns*capacity*3),3).setUsage(T.DynamicDrawUsage)
@@ -67,7 +67,7 @@ export function wakeTrail(scene){
   noise.minFilter=T.LinearMipmapLinearFilter
   noise.generateMipmaps=true
   noise.needsUpdate=true
-  const uniforms={field:{value:noise},storm:{value:0},t:{value:0},water:{value:0},seaFrame:{value:new T.Vector4()}}
+  const uniforms={front,field:{value:noise},storm:{value:0},t:{value:0},water:{value:0},seaFrame:{value:new T.Vector4()}}
   const mesh=new T.Mesh(geometry,new T.ShaderMaterial({
     vertexShader,fragmentShader,uniforms,transparent:true,depthWrite:false,
     side:T.DoubleSide,forceSinglePass:true

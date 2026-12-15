@@ -16,6 +16,7 @@ export function civilianReport(s,id){
 // and roster, while reports have room to explain the reason for a change.
 export function activity(job,detail=false){
   switch(job){
+    case 'Heavy seas':return detail?'Heavy seas · speed limited':'Heavy seas'
     case 'Waiting':return detail?'Holding back for convoy':'Holding back'
     case 'Matching pace':return detail?'Matching Bergen’s pace':'Pacing Bergen'
     case 'Yielding':return detail?'Yielding to traffic':'Traffic delay'

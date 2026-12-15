@@ -1,3 +1,5 @@
+import {inner,outer,extraSea} from './rough-water.js'
+
 // Single wave table for the renderer and the analytic hull probes.
 export const swell=[
   // Angular frequencies follow sqrt(9.81 * |k|), rounded to 0.001 rad/s.
@@ -46,6 +48,10 @@ export function floatPose(x,z,yaw,length,beam,t,storm){
 // The hull frame maps chart north to -Z.
 export const seaShader=`
 uniform vec4 seaFrame;
+uniform vec2 front;
+float seaBand(vec2 v){
+ return front.y*(1.-smoothstep(${inner}.,${outer}.,abs(v.y+front.x)));
+}
 vec2 worldWater(vec2 point){
  return seaFrame.xy+mat2(seaFrame.z,seaFrame.w,-seaFrame.w,seaFrame.z)*point;
 }
@@ -56,7 +62,14 @@ vec4 wave(vec2 v,vec2 k,float a,float w){
 }
 vec4 sea(vec2 localPoint){
  vec2 v=worldWater(localPoint);
- vec4 h=(1.+storm*2.)*(${swell.map(([x,z,a,w])=>'wave(v,vec2('+x+','+z+'),'+a+','+w+')').join('+')});
+ vec4 h=(${swell.map(([x,z,a,w])=>'wave(v,vec2('+x+','+z+'),'+a+','+w+')').join('+')});
+ // Differentiate the smooth band envelope as well as each wave.
+ float offset=v.y+front.x;
+ float f=clamp((abs(offset)-${inner}.)/${outer-inner}.,0.,1.);
+ float slope=-front.y*sign(offset)*6.*f*(1.-f)/${outer-inner}.;
+ float base=h.x;
+ h*=1.+(storm+${extraSea}*seaBand(v))*2.;
+ h.z+=base*2.*${extraSea}*slope;
  h.yz=mat2(seaFrame.z,-seaFrame.w,seaFrame.w,seaFrame.z)*h.yz;
  return h;
 }`

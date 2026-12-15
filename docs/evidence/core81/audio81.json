@@ -1,0 +1,123 @@
+{
+  "chromium": "156.0.8078.79",
+  "hashes": {
+    "sound.js": "5f53aa91b2f48f0a8569c1a0b86b263b549f53e5bea0536a7af49518ccf36332",
+    "rough-water.js": "92fb2d76b496cfb7b98ed42c2a12b105ba87bdf3a499ad68a5204c5072dd5f2d",
+    "crew-audio.js": "61aa4c66d75c91a281441a68b89ddb6391d10851f7cc5b5c8c149de3c1031f54"
+  },
+  "seed": 92,
+  "route": "Outer auto",
+  "sampleRate": 48000,
+  "startSeconds": 2,
+  "endSeconds": 6,
+  "volume": 0.65,
+  "noiseSeed": 22,
+  "method": "Single game snapshot per render. Omit unrelated transient cues by clearing contacts. Matched control removes only convoy.front. Results are final stereo output after compression.",
+  "rows": [
+    {
+      "time": 390,
+      "speed": 16,
+      "depth": 38,
+      "y": 3178.043691705574,
+      "storm": 0.9278617604438649,
+      "front": 6800,
+      "center": 3680,
+      "rough": 0,
+      "baseline": {
+        "rough": 0,
+        "peak": 0.3679356873035431,
+        "rmsDb": -21.225253345848913
+      },
+      "actual": {
+        "rough": 0,
+        "peak": 0.3679356873035431,
+        "rmsDb": -21.22525334710719
+      },
+      "deltaDb": -1.2582788144754886e-9
+    },
+    {
+      "time": 400,
+      "speed": 16,
+      "depth": 38,
+      "y": 3260.2903975969584,
+      "storm": 0.9228222328103866,
+      "front": 6800,
+      "center": 3600,
+      "rough": 0.20861418585666716,
+      "baseline": {
+        "rough": 0,
+        "peak": 0.36753079295158386,
+        "rmsDb": -21.23296616743127
+      },
+      "actual": {
+        "rough": 0.20861418585666716,
+        "peak": 0.3765691816806793,
+        "rmsDb": -21.06191054554932
+      },
+      "deltaDb": 0.17105562188195123
+    },
+    {
+      "time": 420,
+      "speed": 16,
+      "depth": 38,
+      "y": 3424.7838093797272,
+      "storm": 0.912562545745225,
+      "front": 6800,
+      "center": 3440,
+      "rough": 1,
+      "baseline": {
+        "rough": 0,
+        "peak": 0.36670657992362976,
+        "rmsDb": -21.24867399651372
+      },
+      "actual": {
+        "rough": 1,
+        "peak": 0.4100326597690582,
+        "rmsDb": -20.440523329126933
+      },
+      "deltaDb": 0.8081506673867871
+    },
+    {
+      "time": 440,
+      "speed": 16,
+      "depth": 38,
+      "y": 3589.277221162496,
+      "storm": 0.9025076765176648,
+      "front": 6800,
+      "center": 3280,
+      "rough": 0.35062400357212403,
+      "baseline": {
+        "rough": 0,
+        "peak": 0.36589887738227844,
+        "rmsDb": -21.264078162061075
+      },
+      "actual": {
+        "rough": 0.35062400357212403,
+        "peak": 0.381089985370636,
+        "rmsDb": -20.976928511593464
+      },
+      "deltaDb": 0.28714965046761165
+    },
+    {
+      "time": 450,
+      "speed": 16,
+      "depth": 38,
+      "y": 3671.5239270538805,
+      "storm": 0.8977216664827943,
+      "front": 6800,
+      "center": 3200,
+      "rough": 0,
+      "baseline": {
+        "rough": 0,
+        "peak": 0.3655143976211548,
+        "rmsDb": -21.271412039196566
+      },
+      "actual": {
+        "rough": 0,
+        "peak": 0.3655143976211548,
+        "rmsDb": -21.271412041675095
+      },
+      "deltaDb": -2.4785293817330967e-9
+    }
+  ]
+}

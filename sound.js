@@ -1,3 +1,4 @@
+import {roughWater} from './rough-water.js'
 import {crewCue} from './crew-audio.js'
 // All voices are synthesized locally. Schedule against audio time so a fast
 // simulation clock cannot accelerate the mix or queue bursts of alerts.
@@ -212,8 +213,11 @@ export function createSound() {
     if (!s || paused) return
     const speed = Math.min(1, s.speed / 30)
     const surface = Math.exp(-s.depth / 13)
-    fade(weather.gain, surface * (.24 + .47 * s.storm))
-    fade(water.gain, .74 + .33 * s.storm + .21 * speed)
+    // Local wind stays near the surface. Low surf carries farther down.
+    // Keep both stereo beds continuous through the edges of the band.
+    const rough = roughWater(s.battle?.convoy, s.time, s.y)
+    fade(weather.gain, surface * (.24 + .47 * s.storm + .18 * rough))
+    fade(water.gain, .74 + .33 * s.storm + .21 * speed + .32 * rough * Math.exp(-s.depth / 65))
     fade(drive.gain, .126 * speed ** .72)
     fade(rotor.frequency, 1 + 6 * speed)
     fade(bass.frequency, 39 + speed * 30)

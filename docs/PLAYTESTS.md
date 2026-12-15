@@ -1020,3 +1020,33 @@ OUT=/tmp/l80f node tools/check79.mjs
 OUT=/tmp/crew80f node tools/crew80.mjs
 OUT=/tmp/risk80f node tools/risk80.mjs
 ```
+
+## 0.81 · Moving seas
+
+**Weakness.** Gale 92 and Calm 145 previously shared the first three minutes of civilian pace and spacing despite their different sea surfaces. A global weather multiplier would change every ship at once. The chosen experiment is a southbound band in new Gale crossings. This is a fictional weather rule with an 8 m/s translation, a 270 m core and a smooth 290 m shoulder on each side. It crosses the whole width of the map. A ship slows toward a 4 kn cap in the core. Existing traffic holds and mechanical delays retain priority. Public ship histories and the route forecast use the same rule. No new alert or panel.
+
+**On screen.** In 92 Outer Auto, [before](evidence/core81/baseline/fjord-0100.png) Fjord made 9 kn at 01:00. [After](evidence/core81/fjord-0100.png) it made 4.7 kn. Bergen and Puffin were still under way. The exterior camera, ship and timestamp match. The camera follows the ship so its world position changes. A reviewer found the first candidate painted too much white over successive crests. The revision leaves patches of darker water between the brighter tips. The front follows interpolated chart positions, while the phase of each individual wave remains on the visual clock. Hull probes sample the multiplier at the vessel center, an approximation across long hulls. No models changed.
+
+**Time and saves.** [Chromium](evidence/core81/rates.json) showed the same ship report at 01:04 under [1×](evidence/core81/rate1.png), [32×](evidence/core81/rate32.png) and [after reload](evidence/core81/reload.png). Fjord began slowing at 00:37 and reached 4 kn. A simulation test separately checks full state after reload at 01:00 and continued play through 04:00. New Gale crossings write v5. Classic v3 and variable v4 saves retain the original pace. Two older assertions caught real timing changes. In 63 the [traffic hold](evidence/core81/traffic.json) now begins at 04:01 instead of 03:30, still ending at 05:33. Both schedules have regression coverage. In 3 the first occupied tick moved to 15:10.
+
+**Paired simulation.** [256 seeds, twice each](evidence/core81/spacing81.json), Outer standard with no input, through natural session end. All 172 non-Gale readings matched. Across 84 Gales, median extra time for 1 km of northward progress was 32, 34 and 34 seconds in roster order. Of the 37 old and 29 new observed Gale entries, 28 occurred in both runs. Their median delay was 32 seconds. In 253 entry came 27 seconds earlier because the new arrival shortened a traffic hold. No overlaps in the tested civilian swept clearances. This excludes Sable and submerged contacts. All sessions ended at the same time as before. Fewer observed entries may weaken the decision in some encounters. [Route audit](evidence/core81/audit.json) found zero occupancy disagreements across 97,672 checked seconds. Three forecasts were uncertain and 96 predicted entries fell beyond observation.
+
+**Audio.** [Five offline stereo snapshots](evidence/core81/audio81.json) from 92 compared identical states with and without local weather. The player boat at 38 m encountered the center around 07:00. The increase there was 0.81 dB RMS and below 0.01 dB outside. The mix follows the player boat even while viewing a distant ship. Neither continuous listening nor unaided recognition has been tested.
+
+442 tests, [37 journal checks](evidence/core81/verify81.txt), [33 legacy checks](evidence/core81/legacy81.txt) and standalone smoke passed. Software Chromium does not establish M2 frame rate. Reproduction from the repository root follows.
+
+```sh
+npm test
+npm run build
+npm run offline
+node tools/standalone.js
+node tools/verify76.mjs
+node tools/legacy51.mjs
+node tools/spacing81.mjs > /tmp/spacing81.json
+node tools/audit77.mjs > /tmp/audit81.json
+node tools/audio81.mjs
+BASELINE=1 BUILD=../Abyss-0.80.0.html OUT=/tmp/base81 node tools/fjord81.mjs
+OUT=/tmp/final81 node tools/fjord81.mjs
+node tools/rates81.mjs
+OUT=/tmp/traffic81 node tools/traffic75.mjs
+```

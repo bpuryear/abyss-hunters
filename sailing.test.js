@@ -37,7 +37,7 @@ test('a classic 197 save preserves its original breakdown and new departures ski
 test('no breakdown does not prevent a traffic yield or actual occupation of Outer reach',()=>{
   const s=sail(3)
   let yielded=false
-  while(!s.result&&s.time<909){
+  while(!s.result&&s.time<910){
     step(s)
     assert.equal(convoyEvent(s.battle.convoy,s.time),'')
     if(s.battle.convoy.members[0].job==='Yielding')yielded=true

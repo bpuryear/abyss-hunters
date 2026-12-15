@@ -1,0 +1,124 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "aa8c40ff8e554411b734bbcf592bf7e57da5b789e59604524eaeca1d2ee01933",
+  "seed": 63,
+  "time": 332,
+  "steps": [
+    {
+      "name": "before",
+      "clock": "05:32",
+      "expected": [
+        {
+          "id": "G1",
+          "name": "Fjord",
+          "job": "Yielding",
+          "speed": "0.0 kn",
+          "range": "4.76 km"
+        },
+        {
+          "id": "G2",
+          "name": "Bergen",
+          "job": "Engine trouble",
+          "speed": "1.0 kn",
+          "range": "3.98 km"
+        },
+        {
+          "id": "G3",
+          "name": "Puffin",
+          "job": "Matching pace",
+          "speed": "0.9 kn",
+          "range": "3.43 km"
+        }
+      ],
+      "rows": [
+        {
+          "id": "G1",
+          "text": "Fjord\nTraffic delay\n0.0 kn",
+          "visible": true,
+          "clickable": true,
+          "overflow": []
+        },
+        {
+          "id": "G2",
+          "text": "Bergen\nEngine trouble\n1.0 kn",
+          "visible": true,
+          "clickable": true,
+          "overflow": []
+        },
+        {
+          "id": "G3",
+          "text": "Puffin\nPacing Bergen\n0.9 kn",
+          "visible": true,
+          "clickable": true,
+          "overflow": []
+        }
+      ],
+      "watch": "WATCHING FJORD · 4.76 KM FROM SABLE\nYielding to traffic · Cargo liner",
+      "notice": "Fjord · Yielding for 01:31 ›",
+      "inspector": "05:32 · Paused\n\nCamera · Fjord\n\nFjord\nYielding to traffic\nBergen\nEngine trouble\nPuffin\nMatching Bergen’s pace\n\nFjord · Cargo liner · 0.0 kn\n4.76 km from Sable\n\nRecent activity\n04:01\nYielding to traffic · 01:31\n01:36\nUnder way\n00:37\nHeavy seas · speed limited\n00:00\nUnder way\nBack\nFollow Fjord in exterior",
+      "report": "Fjord · Cargo liner · 0.0 kn\n4.76 km from Sable",
+      "history": "Recent activity\n04:01\nYielding to traffic · 01:31\n01:36\nUnder way\n00:37\nHeavy seas · speed limited\n00:00\nUnder way"
+    },
+    {
+      "name": "after",
+      "clock": "05:34",
+      "expected": [
+        {
+          "id": "G1",
+          "name": "Fjord",
+          "job": "Under way",
+          "speed": "0.2 kn",
+          "range": "4.75 km"
+        },
+        {
+          "id": "G2",
+          "name": "Bergen",
+          "job": "Engine trouble",
+          "speed": "1.0 kn",
+          "range": "3.96 km"
+        },
+        {
+          "id": "G3",
+          "name": "Puffin",
+          "job": "Matching pace",
+          "speed": "0.9 kn",
+          "range": "3.41 km"
+        }
+      ],
+      "rows": [
+        {
+          "id": "G1",
+          "text": "Fjord\nUnder way\n0.2 kn",
+          "visible": true,
+          "clickable": true,
+          "overflow": []
+        },
+        {
+          "id": "G2",
+          "text": "Bergen\nEngine trouble\n1.0 kn",
+          "visible": true,
+          "clickable": true,
+          "overflow": []
+        },
+        {
+          "id": "G3",
+          "text": "Puffin\nPacing Bergen\n0.9 kn",
+          "visible": true,
+          "clickable": true,
+          "overflow": []
+        }
+      ],
+      "watch": "WATCHING FJORD · 4.75 KM FROM SABLE\nUnder way · Cargo liner",
+      "notice": "Fjord · Delay ended at 05:33 ›",
+      "inspector": "05:34 · Paused\n\nCamera · Fjord\n\nFjord\nUnder way\nBergen\nEngine trouble\nPuffin\nMatching Bergen’s pace\n\nFjord · Cargo liner · 0.2 kn\n4.75 km from Sable\n\nRecent activity\n05:33\nUnder way\n04:01\nYielded to traffic · 01:32\n01:36\nUnder way\n00:37\nHeavy seas · speed limited\n00:00\nUnder way\nBack\nFollow Fjord in exterior",
+      "report": "Fjord · Cargo liner · 0.2 kn\n4.75 km from Sable",
+      "history": "Recent activity\n05:33\nUnder way\n04:01\nYielded to traffic · 01:32\n01:36\nUnder way\n00:37\nHeavy seas · speed limited\n00:00\nUnder way"
+    }
+  ],
+  "issues": [],
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}

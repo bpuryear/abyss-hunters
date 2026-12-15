@@ -27,7 +27,7 @@ export function civilianWindow(s){
   const gate=traffic.alternate
   const members=convoy.members.map(({id,name,kind,x,y,heading,speed,job})=>({id,name,kind,x,y,heading,speed,job}))
   if(members.some(interrupted))return {uncertain:true}
-  const group={west:convoy.west,north:convoy.north,members,delay:0,service:0,
+  const group={front:convoy.front,west:convoy.west,north:convoy.north,members,delay:0,service:0,
     history:Object.fromEntries(members.map(v=>[v.id,[{time:s.time,job:v.job}]]))}
   const windows=[]
   let active,delay

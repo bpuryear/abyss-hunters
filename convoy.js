@@ -1,3 +1,4 @@
+import {roughWater} from './rough-water.js'
 import {recordStern} from './stern.js'
 
 // Civilian traffic on a curved northbound route. Each member has a lane.
@@ -57,6 +58,14 @@ export function moveConvoy(group,time,traffic=[]){
       speed=clamp(9-(ahead-120)/31,0,9)
     }else if(behind>120){
       v.job='Regrouping'
+    }
+    // The sea limits progress through the band. Existing formation,
+    // engine and right-of-way constraints can demand a slower pace.
+    const rough=roughWater(group,time,v.y)
+    const limit=12-8*rough
+    if(speed>limit){
+      speed=limit
+      v.job='Heavy seas'
     }
     if(service&&i===1){
       v.job='Engine trouble'

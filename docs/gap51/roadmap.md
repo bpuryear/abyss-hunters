@@ -45,6 +45,8 @@
 
 **Review crew in 0.80** · [Browser checks](../PLAYTESTS.md#080--review-crew) exercise the shortcut with the three-row preview. This is one arm of the pilot. The warning-only variant and human decision measurements remain open. Stop adding passage details until the pilot shows what players miss. The next independent priority is [weather as part of the world](world.md). Test whether players can tell which civilian ship first encounters rougher water from motion, sound and the surrounding sea. Compare matched sailings with clear weather and with local rough water. Verify replay consistency across speed settings and after reload before judging recognition.
 
+**Moving seas in 0.81** · [Matched Gale departures](../PLAYTESTS.md#081--moving-seas) show local weather changing convoy pace and sometimes shortening a traffic delay. The first pass uses a single front with identical timing relative to the group at departure. Evaluate the result with labels hidden, a wide view and an uninterrupted audio sample. Can players identify the first ship to slow, distinguish weather from engine trouble and explain the change in arrival time? A repeatable answer matters before varying direction, departure phase or coverage.
+
 # Why the current game feels thin
 
 Open ocean gives away most of the situation at the start. The roster supplies the answers, the objective is usually settled early under the tested script, and much of the remaining trip is spent executing a return. The game has detailed controls for individual moments. It rarely asks the captain to reconsider an earlier commitment.

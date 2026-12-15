@@ -27,10 +27,16 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
   }
   if(offshore){
     spreadFleet(s)
-    const crossing=offshore==='crossing'||offshore==='crossing75'
+    const crossing=['crossing','crossing80','crossing75'].includes(offshore)
     if(offshore==='ocean'||offshore==='ocean41'||crossing){
       openOcean(s,offshore==='ocean41')
-      if(crossing)enableCrossing(s,offshore==='crossing75')
+      if(crossing){
+        enableCrossing(s,offshore==='crossing75')
+        if(offshore==='crossing'&&s.battle.weather==='Gale'){
+          const group=s.battle.convoy
+          group.front=group.north+228
+        }
+      }
     }
     s.battle.wake=newWake()
   }
