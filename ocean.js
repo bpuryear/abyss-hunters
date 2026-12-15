@@ -1,3 +1,4 @@
+import {kelpBed} from './models/kelp-bed.js'
 import {showAtlanticLife} from './models/patrol-life.js'
 import {pod} from './models/pod.js'
 import {shoal} from './models/shoal.js'
@@ -861,6 +862,7 @@ export function createOcean(canvas){
  underwater.renderOrder=2
  const backdrop=waterBackdrop(scene,underwater)
  const floor=floorMesh(scene,uniforms,common)
+ const kelp=kelpBed(uniforms,common)
  const disturb=sediment(scene,uniforms,common)
  const sky=environment(dome,vertex,common+`
  void main(){
@@ -1166,7 +1168,7 @@ export function createOcean(canvas){
    sky.position.copy(origin)
    waterMesh.position.copy(origin)
    const heading=(s.heading??0)*Math.PI/180
-   floor(s,camera.position,heading,depth,bed)
+   const patch=floor(s,camera.position,heading,depth,bed)
    const below=depth-camera.position.y,submerged=below>0
    const sink=.23+.77*Math.exp(-Math.max(below,0)*.006)
    uniforms.seaFrame.value.set(s.x??0,-(s.y??0),Math.cos(heading),Math.sin(heading))
@@ -1186,7 +1188,9 @@ export function createOcean(canvas){
    if(group)sky.visible=false
    if(coast)coast.visible=false
    sky.renderOrder=2
-   if(region&&!underwater.visible&&(!group||bed)){
+   // Once below the wave zone, the floor fades to open water at 320 m.
+   // A distant sunlit coast beyond it would read as a floating orange seam.
+   if(region&&!underwater.visible&&(!group||bed)&&(!bed||below<=3)){
      // Free sailing changes geography without changing the period fleet.
      const area=bed?b.relief164:b.c.region
      const key=area+':'+b.index+':'+(bed?.id??'scenic')
@@ -1379,6 +1383,7 @@ export function createOcean(canvas){
        model.userData.setRiggingDetail(ppm)
      }
    }
+   kelp(patch,bed,camera,s.time+fraction,light)
    disturb(s,submerged&&boat.visible&&!inWake?history?.silt:null,bed,camera.position,depth,fraction,light)
    rain(camera,t,s.storm,submerged,light)
    trail.underwater(s,seaTime,submerged&&boat.visible&&!inWake&&camera.position.lengthSq()<400*400,height,bed&&region?hullLift:undefined)

@@ -1,5 +1,7 @@
 # Test log · 14 December 2026
 
+**[0.219 · Northern kelp](KELP219.md)** · Matched five exterior frames, sampled a waterline crossing, isolated a complete swell cycle and replayed the deep patrol controls.
+
 **[0.218 · Coast](COAST218.md)** · Compared the full exterior at a reproducible shallow Norwegian camera position. Tested a near clip volume, distant shore and a separate above-water camera.
 
 **[0.217 · Shelf](SHELF217.md)** · Compared two revisions against the same three paused Norwegian Sea camera views. The first revision lost five of six votes. Both reviewers preferred the second in all three views.

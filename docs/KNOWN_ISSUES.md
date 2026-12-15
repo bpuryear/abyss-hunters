@@ -1,5 +1,7 @@
 # Open risks
 
+- [0.219](KELP219.md) One kelp shape repeats, pale stone bases can show, and the coast can leave a thin seam in the top 3 m. Adaptive resolution may hide kelp during motion.
+
 - [0.218](COAST218.md) The shallow Norwegian orbit obstruction is fixed in the test case. Check the 320 m transition on grazing views and as the eye crosses the surface.
 
 - [0.217](SHELF217.md) The revised material still has regular ripples and needs native frame timings.

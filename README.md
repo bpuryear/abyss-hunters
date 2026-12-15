@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.219 · [Northern kelp](docs/KELP219.md)** · Look for moving stands in water 5–32 m deep off Norway and Iceland. Use Balanced or higher in the submerged exterior.
+
 **0.218 · [Shallow camera](docs/COAST218.md)** · Near shore, the detailed seabed now takes precedence over distant coast geometry in submerged views.
 
 **0.217 · [Shelf material](docs/SHELF217.md)** · In the Norwegian Sea, inspect the seabed in the exterior view. Balanced and higher settings show broken stone and gravel. Economy keeps the lighter floor.

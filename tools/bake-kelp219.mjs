@@ -1,0 +1,111 @@
+// BED=kelp blender -t 2 -b --python-exit-code 1 -P models/atlantic/benthos.py
+// node tools/bake-kelp219.mjs
+import assert from 'node:assert/strict'
+import {readFile,writeFile} from 'node:fs/promises'
+import {gzipSync,gunzipSync} from 'node:zlib'
+import * as T from 'three'
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import {packMesh} from './pack-mesh.mjs'
+import {decode,unpack} from '../models/packed.js'
+
+const bytes=await readFile(new URL('../results/atlantic/kelp.glb',import.meta.url))
+const {scene}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length),'')
+scene.updateMatrixWorld(true)
+const geometry=new T.BufferGeometry()
+const values={position:[],normal:[],color:[]},indices=[],ranges=[]
+const distant=[]
+function strip(a,b,c,d){
+  distant.push(a,b,c,a,c,d)
+}
+// Copy only referenced vertices from the authored rest pose. The growth
+// animation is evaluated at runtime, leaving the stone and lower stalks fixed.
+function source(name,triangles){
+  const mesh=scene.getObjectByName(name)
+  assert.ok(mesh.isMesh&&mesh.matrixWorld.equals(new T.Matrix4()))
+  assert.equal(mesh.geometry.index.count,triangles*3)
+  assert.ok(mesh.material.vertexColors&&mesh.material.color.toArray().every(v=>v===1))
+  const g=mesh.geometry,ids=new Map()
+  function vertex(i){
+    if(!ids.has(i)){
+      ids.set(i,values.position.length/3)
+      for(const [key,list] of Object.entries(values)){
+        const attr=g.attributes[key]
+        list.push(attr.getX(i),attr.getY(i),attr.getZ(i))
+      }
+    }
+    return ids.get(i)
+  }
+  function copy(first,count){
+    for(let k=first*3;k<(first+count)*3;k++)indices.push(vertex(g.index.getX(k)))
+  }
+  return {vertex,copy,uv:g.attributes.uv}
+}
+
+// Retain the main mooring stone. Omit the scattered gravel.
+const stone=source('Mooring_stone',1152)
+stone.copy(0,624)
+const stoneVertices=values.position.length/3,stoneTriangles=indices.length/3
+ranges.push({name:'Stone',vertices:stoneVertices,triangles:stoneTriangles})
+// Beyond 25 m, reuse three octagonal cross sections and both poles.
+// Sample via the original growth UVs because sharp edges split vertices.
+const rock=new Map()
+for(let k=0;k<stoneVertices;k++){
+  const row=Math.round((1-stone.uv.getY(k))*13)
+  const col=Math.round(stone.uv.getX(k)*26)
+  rock.set(row*27+(row===0||row===13?0:col),stone.vertex(k))
+}
+for(let j=0;j<8;j++){
+  const side=row=>rock.get(row*27+Math.round(j*26/8))
+  const next=row=>rock.get(row*27+Math.round(((j+1)%8)*26/8))
+  distant.push(rock.get(0),next(3),side(3))
+  strip(side(3),next(3),next(7),side(7))
+  strip(side(7),next(7),next(10),side(10))
+  distant.push(side(10),next(10),rock.get(13*27))
+}
+// Each plant has six hair roots (16 triangles each) and one 60-triangle stipe.
+const stalks=source('Holdfast_and_stipes',1404)
+for(let i=0;i<9;i++){
+  const start=indices.length
+  stalks.copy(i*156+96,60)
+  // One diametral strip spans each stalk's first and last hexagonal rings.
+  const low=side=>indices[start+6*side]
+  const high=side=>indices[start+4*36+6*side+5]
+  strip(low(0),low(3),high(3),high(0))
+}
+
+// Preserve both edges and the tip of every ribbon. Sample the original
+// 51 x 11 grid at 18 x 4 stations and check the exporter's row order.
+const {vertex,uv}=source('Saccharina_laminae',9000)
+for(let i=0;i<9;i++){
+  let prev,outer
+  for(let j=0;j<=17;j++){
+    const row=Math.round(j*50/17)
+    const ring=[0,3,7,10].map(col=>{
+      const k=(i*51+row)*11+col
+      assert.ok(Math.abs(uv.getX(k)-col/10)<1e-6&&Math.abs(uv.getY(k)-(1-row/50))<1e-6)
+      return vertex(k)
+    })
+    if(prev)for(let c=0;c<3;c++)indices.push(prev[c],prev[c+1],ring[c+1],prev[c],ring[c+1],ring[c])
+    // Keep the root, early widening, and both outer margins through the tip.
+    if([0,1,3,5,7,9,12,15,17].includes(j)){
+      if(outer)strip(outer[0],outer[3],ring[3],ring[0])
+      outer=ring
+    }
+    prev=ring
+  }
+}
+for(const [key,list] of Object.entries(values))geometry.setAttribute(key,new T.Float32BufferAttribute(list,3))
+geometry.setIndex(indices)
+const {vertices,triangles,binary}=packMesh(new T.Mesh(geometry))
+assert.equal(triangles,2082)
+ranges.push({name:'Plant',vertices:vertices-stoneVertices,triangles:triangles-stoneTriangles})
+assert.equal(distant.length,210*3)
+assert.ok(distant.every(i=>Number.isInteger(i)&&i>=0&&i<vertices))
+const output={vertices,triangles,ranges,distant,data:gzipSync(binary,{level:9}).toString('base64')}
+const raw=gunzipSync(decode(output.data))
+const g=unpack(output,raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.length))
+for(let i=0;i<g.index.count;i++)assert.equal(g.index.getX(i)<stoneVertices,i<stoneTriangles*3)
+g.computeBoundingBox()
+assert.equal(g.boundingBox.min.y,0)
+console.log(ranges,g.boundingBox)
+await writeFile(new URL('../models/kelp.json',import.meta.url),JSON.stringify(output)+'\n')
