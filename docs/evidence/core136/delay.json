@@ -1,0 +1,53 @@
+{
+  "sample": 96,
+  "transfers": {
+    "both": 11,
+    "stay": 3,
+    "divert": 2,
+    "neither": 2
+  },
+  "method": "Archived natural watches with a transfer under follow. Compare keeping the initial passage to following the pilot at the transfer. Separately simulate diverting 0 through 60 seconds after 10:43 in each exercise with no further orders. Times in seconds.",
+  "watches": [
+    {
+      "seed": 512345145,
+      "wins": []
+    },
+    {
+      "seed": 512345241,
+      "wins": [
+        {
+          "delay": 0,
+          "finish": 1317
+        },
+        {
+          "delay": 1,
+          "finish": 1317
+        },
+        {
+          "delay": 2,
+          "finish": 1318
+        },
+        {
+          "delay": 3,
+          "finish": 1318
+        },
+        {
+          "delay": 4,
+          "finish": 1319
+        },
+        {
+          "delay": 5,
+          "finish": 1319
+        },
+        {
+          "delay": 6,
+          "finish": 1320
+        },
+        {
+          "delay": 7,
+          "finish": 1320
+        }
+      ]
+    }
+  ]
+}

@@ -31,7 +31,7 @@ export function dispatchDesk(show,launch){
       <div class="scale"><span>0</span><span>900 m</span><span>1,600 m</span></div>
     </div>
     <p class="hint">Click a row to issue that order and open the chart paused. Shading marks the required side at 03:00. Engines stay stopped after repairs.</p>
-    <footer><button data-act="planner">Back to planner</button></footer>
+    <footer><button data-act="planner">Back to planner</button><button data-act="pilotDesk">Other drill · Pilot transfer →</button></footer>
   </section>`,'',true)
   const el=document.getElementById('dispatchDesk')
   const at=el.querySelector('input'),buttons=el.querySelectorAll('[data-seed]')

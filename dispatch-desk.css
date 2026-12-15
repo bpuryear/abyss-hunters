@@ -30,3 +30,11 @@
 #dispatchRows button>span:first-child{margin-right:12px;padding:5px 8px;border:1px solid #73968e;background:#294b4a;display:flex;align-items:center;justify-content:space-between}
 #dispatchRows button>span:first-child:after{content:"";display:block;width:6px;height:6px;border-right:2px solid #f7d091;border-top:2px solid #f7d091;transform:rotate(45deg)}
 #dispatchRows button:is(:hover,:focus-visible)>span:first-child{background:#43675f}
+#dispatchDesk footer,#pilotDesk header,#pilotDesk div,#pilotDesk footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#panel.paper:has(#pilotDesk){width:min(640px,94vw)}
+#pilotDesk header,#pilotDesk div{font:500 14px var(--mono);border-block:1px solid #647169;padding:10px 0;color:#284742}
+#pilotDesk div{background:#253e3b;color:#f2ecd8;padding:14px}
+#pilotDesk b{font-weight:700}
+#panel #pilotDesk p{font:16px/1.5 var(--display);margin:16px 0}
+#panel #pilotDesk footer button{margin:0;padding:10px;font-size:15px}
+#panel #pilotDesk footer button:first-child{background:transparent;color:#283c36;box-shadow:none;border:1px solid #757d71}

@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.136 · Pilot transfer** · Plan battle → Dispatch → Other drill · Pilot transfer. Try two departures with the same orders and a different choice at 10:43. [Playtest and evidence](docs/gap51/pilot-choice.md).
+
 **0.135 · Live chart report** · Start Open ocean. Press I, choose a civilian ship and click Live report. Switch between Chart and the exterior convoy view. Click the report to inspect, or × to close. [Pilot change and camera comparisons](docs/gap51/inspection.md).
 
 **0.134 · Damage control** · Open Plan battle → Crew drill to run pumps, compare job outcomes and catch the last second for a crew reassignment with Next event. [Crew study](docs/gap51/crew-window.md).

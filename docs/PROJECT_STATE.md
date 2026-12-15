@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+0.136 adds [two playable transfers](gap51/pilot-choice.md) and projected finish margins under one minute. Only five of 96 archived natural departures required different responses under the tested policies. The general schedule and simulation are unchanged. Test neutral button emphasis and schedule variation on new departures.
+
 0.135 keeps the [live report](gap51/inspection.md) on Chart and preserves fixed convoy views across a chart visit when the subjects still fit. Next compare human diversion choices at 10:43 against a departure where keeping the original passage wins.
 
 0.134 adds pump controls to Support, displays local Drive access at job completion and stops Next event on the last affordable crew second. [Crew study](gap51/crew-window.md). The next comparison needs later orders because the first-response scripts all lost.

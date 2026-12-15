@@ -28,7 +28,7 @@ import {practiceConsole,practicePanel} from './practice-ui.js'
 let drill
 import {wakePanel,updateWake} from './wake-ui.js'
 import {guardedSave} from './save-lock.js'
-import {record,saveBattle,loadBattle,retryAt,holdDrill,stormDrill,crewDrill} from './single-check.js'
+import {record,saveBattle,loadBattle,retryAt,pilotDrill,holdDrill,stormDrill,crewDrill} from './single-check.js'
 let inputs=[],replacement=null
 function order(state,key,value){
   const accepted=simulateOrder(state,key,value)
@@ -543,8 +543,9 @@ function cancelSeek(){
   stopReason=''
 }
 const recentCourse=[]
-let review=[]
+let review=[],pilotCase=null
 function start(state,restored=null){
+  pilotCase=null
   formation=false
   chartOrigin=formationOrigin=null
   closeFrame=priorCloseFrame=priorFixedFrame=undefined
@@ -1153,6 +1154,16 @@ function replay(){
   }
   start(s.battle?sortie(s.battle.c,s.battle.index):s.operation?nextPatrol({...s.operation.prior,result:'win'},s.operation.refit):create(s.seed))
 }
+function takePilotWatch(seed){
+  const lesson=pilotDrill(seed)
+  if(!lesson)return show('Watch unavailable','<p>The pilot transfer could not be reconstructed.</p>')
+  inset=true
+  start(lesson.state,lesson)
+  pilotCase=seed
+  $('readShip').value='G1'
+  stopReason='Auto stays on North · Compare routes [Q]'
+  refresh()
+}
 function departureButtons(){
   return button('shuffleBattle','New battle')+button('nextWatch','Sealed watch')
 }
@@ -1190,8 +1201,8 @@ function summary(){
   if(s.single){
     show(s.battle.duty?.returned?'Sable returned':won?'Passage cleared':s.battle.duty&&!s.battle.secured&&s.time>=180?'Orders missed':s.hull?'Time expired':'Sable lost',
       reviewMarkup(s,review,departure())+
-      (s.battle.ocean112?'<p class="nextBrief">Keep starting passage, helm and repair detail. Battle starts live. Watch starts paused. Orders at 01:00 set your 03:00 position.</p>':'')+
-      '<div class="reviewActions">'+button('replay','Restart from 00:00')+'<button id="retryMoment" disabled title="Select an earlier second to resume before orders at that moment. Your save stays unchanged.">Retry from log</button>'+(s.battle.ocean112?departureButtons():button('shuffleBattle','New conditions'))+button('home','Title screen')+'</div>','')
+      (pilotCase?'<p class="nextBrief">Pilot transfer · #'+pilotCase+' · Retry at 10:43 to test another order. The other watch begins with the same pilot message.</p>':s.battle.ocean112?'<p class="nextBrief">Keep starting passage, helm and repair detail. Battle starts live. Watch starts paused. Orders at 01:00 set your 03:00 position.</p>':'')+
+      '<div class="reviewActions">'+button('replay','Restart from 00:00')+'<button id="retryMoment" disabled title="Select an earlier second to resume before orders at that moment. Your save stays unchanged.">Retry from log</button>'+(pilotCase?button('retryPilot','Retry 10:43')+button('otherPilot','Other watch'):s.battle.ocean112?departureButtons():button('shuffleBattle','New conditions'))+button('home','Title screen')+'</div>','')
     $('reason').textContent=outcomeLine(s,review)
     bindReview(panel,review,frame=>{
       const restored=retryAt(s,inputs,frame)
@@ -1511,6 +1522,18 @@ const actions={
     refresh()
   },
   foldGuide:guideOrder,
+  pilotDesk:()=>show('Pilot transfer',`<section id="pilotDesk">
+    <header>Norwegian Sea · Sable <span>10:43 / 22:00</span></header>
+    <p>Fjord arrived alone. The pilot moved to Outer reach. Sable is steering for North at 16 kn.</p>
+    <div><span>North passage <b>210 s</b></span><span>Outer reach <b>12 s</b></span></div>
+    <p>Stay on North or turn for Outer? Allow time to reach the passage and complete the full hold before 22:00.</p>
+    <p>Same transfer, different sailing conditions. Open either watch paused and press <b>Q</b> to compare routes. Try both watches.</p>
+    <footer>${button('dispatchDrill','Back')}${button('pilotFirst','Watch A <small>#512345145</small>')}${button('pilotSecond','Watch B <small>#512345241</small>')}</footer>
+  </section>`,'',true),
+  pilotFirst:()=>takePilotWatch(512345145),
+  pilotSecond:()=>takePilotWatch(512345241),
+  retryPilot:()=>takePilotWatch(pilotCase),
+  otherPilot:()=>takePilotWatch(pilotCase===512345145?512345241:512345145),
   dispatchDrill:()=>dispatchDesk(show,lesson=>{
     inset=true
     start(lesson.state,lesson)

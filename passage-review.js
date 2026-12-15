@@ -148,7 +148,10 @@ export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,loss
       if(!late&&entry!=='No entry')notes.push('No full hold on this course')
     }else if(!unknown){
       if(s.battle.civilianCrossing&&schedule.outer&&!convoy.length)notes.push('No convoy crossing expected')
-      notes.push((lossAt<=finish?'◆ Hold after hull loss · ':'◆ Possible finish ')+clock(finish))
+      const margin=s.deadline-finish
+      if(lossAt<=finish)notes.push('◆ Hold after hull loss · '+clock(finish))
+      else if(margin>=0&&margin<60)notes.push('◆ Est. '+clock(finish)+' · '+(margin?margin+' s spare':'at limit'))
+      else notes.push('◆ Possible finish '+clock(finish))
     }
     return track+notes.map(line=>'<p class="'+(line==='Convoy at entry'||line==='Convoy during hold'||line.startsWith('◆ Hold after')?'late':'holdNote')+'">'+line+'</p>').join('')
   }

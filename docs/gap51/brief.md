@@ -1,5 +1,7 @@
 # Where Abyss loses the captain
 
+**Start with [two pilot decisions](pilot-choice.md).** At [10:43 in Watch A](../evidence/core136/1280/A-routes.jpg) and [the same moment in B](../evidence/core136/1280/B-routes.jpg), the port sends the same message. Opposite decisions win. Only five of 96 archived departures made the choice decisive under the tested orders. Test variation in civilian schedules before adding another exercise.
+
 **Read [the same report across views](inspection.md).** At [10:42](../evidence/core135/pilot/before.jpg) Outer needs a short hold. At [10:43](../evidence/core135/pilot/after.jpg) it needs the long one. The captain must decide whether to change course. Test whether unfamiliar players can recognize both outcomes without pausing for inspection.
 
 **Try [Crew drill](crew-window.md).** At [03:18](../evidence/core134/1280/last.jpg), one second separates retaining the Workshop option from losing it. The extra kit changed inventory, but neither scripted branch finished the assignment. Test actual use of the kit under the same later conditions.

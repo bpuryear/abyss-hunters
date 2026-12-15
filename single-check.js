@@ -138,6 +138,16 @@ export function dispatchDrill(seed,at,action){
   return decodeBattle(JSON.stringify([...packet,checksum(JSON.stringify(packet))]))
 }
 
+// Both watches start with the same public orders. Keep the transfer second
+// free of inputs so Retry from log can revisit the decision unchanged.
+export function pilotDrill(seed){
+  if(seed!==512345145&&seed!==512345241)return null
+  const inputs=[[0,'ocean112',0,'auto'],[0,'speed',16],[60,'speed',0],[180,'speed',16]]
+  const packet=[15,seed,643,inputs]
+  const lesson=decodeBattle(JSON.stringify([...packet,checksum(JSON.stringify(packet))]))
+  return lesson?.state.battle.transfer?.time===643?lesson:null
+}
+
 export function stormDrill(){
   const packet=[15,45,240,[[0,'ocean112',0,'auto'],[0,'depth',0],[60,'speed',0],[180,'speed',16],[225,'depth',38]]]
   return decodeBattle(JSON.stringify([...packet,checksum(JSON.stringify(packet))]))
