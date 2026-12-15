@@ -1058,7 +1058,7 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
   }
 }
 
-#convoySheet [data-act=frameCivilian]{grid-column:1/-1;background:#28433f;color:#b3efd0;border-color:#648d7d}
+#convoySheet :is([data-act=frameCivilian],[data-act=readCivilian]){grid-column:1/-1;background:#28433f;color:#b3efd0;border-color:#648d7d}
 #convoySheet footer button{font-size:14px}
 #hint:has([data-act=incidentReport]:not([hidden])) #hintText{display:block;margin-bottom:5px}
 #hint [data-act=incidentReport]{margin-left:0}

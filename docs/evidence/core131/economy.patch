@@ -1,0 +1,26 @@
+diff --git a/main.js b/main.js
+index a238ce1..9c673f9 100644
+--- a/main.js
++++ b/main.js
+@@ -1669,7 +1669,7 @@ const actions={
+       balanced:'Full detail on vessels. Moving deep water uses half width and 40–50% height.',
+       high:'Full resolution throughout the scene, including deep water.',
+       adaptive:'Adjusts the moving view up to 1,920 px wide to target 30 FPS. Pause for full detail.',
+-      economy:'Simplified waves and a 480 px width limit. Photos keep full detail.'
++      economy:'480 px wide at most. Simpler waves and softer deep water while running. Full-detail photos.'
+     }[prefs.quality]}
+     $('quality').value=prefs.quality
+     $('quality').onchange=e=>{prefs.quality=e.target.value;adaptive.reset();describeQuality();options()}
+diff --git a/ocean.js b/ocean.js
+index 8b22d99..274d4e0 100644
+--- a/ocean.js
++++ b/ocean.js
+@@ -1233,7 +1233,7 @@ export function createOcean(canvas){
+    }
+    rain(camera,t,s.storm,submerged,light)
+    trail.draw(s,t,light,camera.position.y>depth)
+-   backdrop(renderer,camera,width,height,!force&&!frozen&&!render.nativeWater&&!eco)
++   backdrop(renderer,camera,width,height,!force&&!frozen&&!render.nativeWater)
+    renderer.render(scene,camera)
+  }
+  // Keep the displayed pose when the director hands off to free orbit.

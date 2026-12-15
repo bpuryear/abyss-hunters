@@ -2,6 +2,8 @@
 
 Read the [current decision page](brief.md) first. The entries below are historical proposals, in reverse release order. The original 0.51 assessment follows them.
 
+**0.131 · [Frame cost](cost.md)**. Separate render time from interactive performance. Revisit the [current roadmap](brief.md) for the order of gameplay work.
+
 **0.130 · [Sable](sable.md)**. Hold the current silhouette. Compare shading and motion on identical meshes and watch for regressions in dark water.
 
 **0.129 · [Underwater framing](framing.md)**. Keep the closer low orbit. Test perceived mass during turns and inspect the stern and bow at a fixed camera distance.

@@ -5,7 +5,7 @@
 // Compares synchronized render cost, not interactive FPS or hardware GPU speed.
 import {execFileSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
-import {mkdtempSync,mkdirSync,readFileSync,copyFileSync,readdirSync,rmSync} from 'node:fs'
+import {mkdtempSync,mkdirSync,readFileSync,copyFileSync,readdirSync,rmSync,writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join,resolve} from 'node:path'
 import {createRequire} from 'node:module'
@@ -41,19 +41,22 @@ try{
   await page.setContent('<style>body{margin:0}canvas{position:absolute;inset:0;width:960px;height:540px}</style><canvas></canvas><canvas></canvas>')
   for(const content of bundles)await page.addScriptTag({content})
   const depth=Number(process.env.DEPTH||38)
+  const high=process.env.HIGH==='1',eco=process.env.ECONOMY==='1'
+  if(high&&eco)throw Error('Select one quality')
   const batch=Number(process.env.BATCH||1)
   if(!Number.isInteger(batch)||batch<1||batch>60)throw Error('Invalid batch')
   console.log('frames per readback',batch)
-  const {gpu,warmup,rows}=await page.evaluate(({depth,reverse,batch})=>{
+  const {gpu,warmup,rows}=await page.evaluate(({depth,reverse,batch,high,eco})=>{
     const cases=[view0,view1].map((api,i)=>{
       const canvas=document.querySelectorAll('canvas')[reverse?1-i:i]
       const draw=api.createOcean(canvas)
+      draw.nativeWater=high
       const gl=canvas.getContext('webgl2'),pixel=new Uint8Array(4)
       const state={x:0,y:0,depth,speed:18,heading:0,storm:.35,time:10,contacts:[],single:true,
-        battle:{own:{drive:0,helm:0,trim:0,water:0},foe:{},departure:-100,lastOwn:-100,lastFoe:-100,c:{region:2},index:0,assigned:true}}
+        battle:{bluewater:high||eco,own:{drive:0,helm:0,trim:0,water:0},foe:{},departure:-100,lastOwn:-100,lastFoe:-100,c:{region:2},index:0,assigned:true}}
       function sample(t){
         const start=performance.now()
-        for(let f=0;f<batch;f++)draw(state,t+f*.1,false)
+        for(let f=0;f<batch;f++)draw(state,t+f*.1,eco)
         gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel)
         const elapsed=performance.now()-start
         if(gl.isContextLost()||gl.getError()!==gl.NO_ERROR||pixel[3]!==255)throw Error('Invalid readback')
@@ -72,9 +75,9 @@ try{
     const warmup=Array.from({length:6},(_,i)=>pair(i,1.9+i*batch/10))
     const rows=Array.from({length:16},(_,i)=>pair(i,1.9+(6+i)*batch/10))
     return {gpu,warmup,rows}
-  },{depth,reverse,batch})
+  },{depth,reverse,batch,high,eco})
   console.log('Chromium',browser.version(),gpu)
-  console.log('960x540, '+depth+' m, region 2, own ship only, default view. Times in ms including synchronous pixel readback.')
+  console.log('960x540 CSS, '+(eco?'480x270':'960x540')+' buffer, '+depth+' m, region 2, own ship only, default view. Times in ms including synchronous pixel readback.')
   console.log('excluded warmups',JSON.stringify(warmup))
   console.log('seconds first base_ms current_ms')
   for(const r of rows)console.log(r.t,r.first,r.base,r.current)
@@ -83,6 +86,7 @@ try{
     return (a[7]+a[8])/2
   }
   const a=median('base'),b=median('current')
+  if(process.env.REPORT)writeFileSync(process.env.REPORT,JSON.stringify({base,control,reverse,high,eco,depth,batch,gpu,chromium:browser.version(),warmup,rows,median:{base:a,current:b}},null,2)+'\n')
   console.log('medians',a.toFixed(2),b.toFixed(2),'change',((b/a-1)*100).toFixed(1)+'%')
 }finally{
   await browser?.close()

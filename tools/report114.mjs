@@ -38,7 +38,7 @@ try{
   const key=async k=>{await p.keyboard.press(k);await tick()}
   summary.viewport={width,height}
   const mode=p.locator('#groupWatch [data-act=formation]')
-  async function shot(name){
+  async function shot(name,held=true){
     await p.mouse.move(1,1)
     await p.clock.fastForward(1800)
     await tick()
@@ -61,11 +61,18 @@ try{
     summary.steps.push({name,...state})
     console.log(name,state.watch,state.button,state.locked,state.orders.time,state.orders.rate)
     await p.screenshot({path:resolve(out,name+'.jpg'),quality:77})
-    assert.ok(await paused()&&await p.isVisible('#sea'))
+    assert.equal(await paused(),held)
+    assert.ok(await p.isVisible('#sea'))
     assert.equal(state.tags.length,state.formation?3:0)
     assert.ok(state.tags.every(t=>t.clear))
     assert.ok(state.overflow<=1,'Formation button overflow')
     return state
+  }
+  if(process.env.INSPECT){
+    await click(act('settings'))
+    await p.selectOption('#quality','economy')
+    await click(act('close'))
+    summary.quality='economy'
   }
   await click(act('ocean'))
   await key('Space')
@@ -106,6 +113,34 @@ try{
   assert.deepEqual(tug.tags,later.tags)
   await select.selectOption('')
   assert.ok(await p.isHidden('#shipReading'))
+  if(process.env.INSPECT){
+    await key('i')
+    await click(p.locator('[data-inspect="G3"]'))
+    assert.match(await act('readCivilian').innerText(),/Puffin/)
+    await p.screenshot({path:resolve(out,'inspect.jpg'),quality:88})
+    await click(act('readCivilian'))
+    const live=await shot('returned')
+    assert.deepEqual(live.orders,tug.orders)
+    assert.deepEqual(live.tags,tug.tags)
+    assert.equal(live.report,tug.report)
+    assert.ok(live.formation&&live.locked)
+    assert.match(live.watch,/Sable lower left/)
+    await key('Space')
+    await key('i')
+    await click(p.locator('[data-inspect="G2"]'))
+    await click(act('readCivilian'))
+    assert.ok(!await paused())
+    const resumed=await shot('resumed',false)
+    assert.match(resumed.report,/Bergen.*4×/)
+    assert.notEqual(resumed.orders.time,tug.orders.time)
+    assert.equal(resumed.selected,tug.selected)
+    await key('Space')
+    await key('o')
+    assert.ok(await p.isHidden('#groupWatch'))
+    await key('i')
+    assert.ok(await p.isVisible('#convoySheet'))
+    assert.equal(await p.locator('[data-act=readCivilian]').count(),0)
+  }
   assert.deepEqual(summary.errors,[])
   console.log('PASS')
 }finally{

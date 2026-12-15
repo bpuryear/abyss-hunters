@@ -1,0 +1,12 @@
+diff --git a/ocean.js b/ocean.js
+index 8b22d99..5485a16 100644
+--- a/ocean.js
++++ b/ocean.js
+@@ -1233,6 +1233,7 @@ export function createOcean(canvas){
+    }
+    rain(camera,t,s.storm,submerged,light)
+    trail.draw(s,t,light,camera.position.y>depth)
++   underwater.visible=false
+    backdrop(renderer,camera,width,height,!force&&!frozen&&!render.nativeWater&&!eco)
+    renderer.render(scene,camera)
+  }

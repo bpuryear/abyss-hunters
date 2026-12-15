@@ -262,7 +262,7 @@ function inspectGroup(id){
     </div>
     <p id="memberReport" aria-live="polite"></p>
     <div id="memberHistory"><h3>Recent activity</h3><ol tabindex="0" aria-label="Activity, newest first"></ol></div>
-    <footer>${!external&&s.battle.bluewater?button('frameCivilian','Frame both'):''}${button('close','Back')}${button('followCivilian','Follow')}</footer>
+    <footer>${external&&groupWatch.getClientRects().length?button('readCivilian','Live report'):''}${!external&&s.battle.bluewater?button('frameCivilian','Frame both'):''}${button('close','Back')}${button('followCivilian','Follow')}</footer>
   </section>`,'')
   const sheet=$('convoySheet'),follow=act('followCivilian')
   const rows=sheet.querySelectorAll('[data-inspect]')
@@ -291,6 +291,18 @@ function inspectGroup(id){
         if(!panel.open||!panel.contains(sheet))return
         panel.close()
         frameMember(key)
+        refresh()
+      }
+    }
+    const read=sheet.querySelector('[data-act=readCivilian]')
+    if(read){
+      read.textContent='Live report · '+report.name
+      read.title='Keep this camera and show updates for '+report.name
+      read.onclick=e=>{
+        e.stopPropagation()
+        if(!panel.open||!panel.contains(sheet))return
+        $('readShip').value=key
+        panel.close()
         refresh()
       }
     }
@@ -810,8 +822,7 @@ function refresh(){
         const {pair,span,direction}=formationGuide(b.convoy.members,s,fixedFrame)
         watching.firstElementChild.textContent='Convoy formation · '+pair+' '+(span/1000).toFixed(2)+' km'
         const mode=fixedFrame?'Camera fixed':resumeNotice?'Tracking resumed · edge':shipLabels?'Ranges to Sable':'Labels off'
-        const arrow={left:'←',right:'→',above:'↑',below:'↓','lower left':'↙','lower right':'↘','upper left':'↖','upper right':'↗'}
-        watching.lastElementChild.textContent='North → · Sable '+(arrow[direction]??direction)+' · '+mode
+        watching.lastElementChild.textContent='North → · Sable '+direction+' · '+mode
       }
       watching.classList.toggle('urgent',(!focusId&&water.urgent)||watchState.startsWith('Flooding')||['Sinking','Damaged','Lost','Offline'].includes(watchState))
     }

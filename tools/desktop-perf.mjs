@@ -1,5 +1,6 @@
 // rAF callback cadence only. Observe GPU/CPU, memory and thermals separately.
 // node tools/desktop-perf.mjs --smoke --view=chart --out=/tmp/chart.json
+// node tools/desktop-perf.mjs --smoke --view=external --quality=economy --seconds=12
 // node tools/desktop-perf.mjs --hardware --view=external --warmup=60 --seconds=300
 // node tools/desktop-perf.mjs --target --view=external --out=/tmp/m2-1.json
 // Repeat with a fresh launch per view and trial. Never mix smoke and hardware data.
@@ -12,9 +13,11 @@ import {platform,release,arch,cpus,totalmem} from 'node:os'
 import {chromium} from 'playwright-core'
 
 const string={type:'string'},flag={type:'boolean'}
-const {values:opt}=parseArgs({options:{smoke:flag,hardware:flag,target:flag,view:string,build:string,chrome:string,out:string,warmup:string,seconds:string}})
+const {values:opt}=parseArgs({options:{smoke:flag,hardware:flag,target:flag,view:string,quality:string,build:string,chrome:string,out:string,warmup:string,seconds:string}})
 assert.equal([opt.smoke,opt.hardware,opt.target].filter(Boolean).length,1,'Choose exactly one of --smoke, --hardware or --target')
 const mode=opt.smoke?'smoke':opt.target?'target':'hardware'
+const quality=opt.quality??'high'
+assert.ok(quality==='high'||(opt.smoke&&quality==='economy'),'Use high quality or economy for --smoke only')
 const view=opt.view??(opt.smoke?'chart':'external')
 assert.ok(['chart','external'].includes(view))
 const warmup=Number(opt.warmup??(opt.smoke?0:60)),seconds=Number(opt.seconds??(opt.smoke?2:300))
@@ -47,8 +50,8 @@ try{
   await page.goto(url)
   const act=name=>page.locator('[data-act='+name+']:visible').last()
   await act('settings').click()
-  await page.selectOption('#quality','high')
-  assert.equal(await page.inputValue('#quality'),'high')
+  await page.selectOption('#quality',quality)
+  assert.equal(await page.inputValue('#quality'),quality)
   await act('close').click()
   const ocean=act('ocean')
   assert.match(await ocean.innerText(),/Open ocean/i)
@@ -116,11 +119,11 @@ try{
   const summary={callbacks:gaps.length,meanFPS:1000*gaps.length/elapsedMs,worstRollingFPS,worstStartMs,
     p50Ms:percentile(.5),p95Ms:percentile(.95),p99Ms:percentile(.99),worstMs:sorted.at(-1),
     overBudget:gaps.filter(t=>t>1000/30).length}
-  const report={mode,view,scenario:'Open ocean',quality:'high',viewport,warmupSeconds:warmup,sampleSeconds:seconds,
+  const report={mode,view,scenario:'Open ocean',quality,viewport,warmupSeconds:warmup,sampleSeconds:seconds,
     started:new Date(launch).toISOString(),loadMs,build,sha256:createHash('sha256').update(body).digest('hex'),
     machine,renderer,executablePath,args,browser:browser.version(),summary,...trial}
-  const path=opt.out??'desktop-'+mode+'-'+view+'.json'
+  const path=opt.out??'desktop-'+mode+'-'+view+(quality==='high'?'':'-'+quality)+'.json'
   await writeFile(path,JSON.stringify(report)+'\n')
-  console.log(path,mode,view,renderer,summary)
+  console.log(path,mode,view,quality,renderer,summary)
   if(opt.target)assert.ok(worstRollingFPS>=30,'Below 30 FPS in at least one rolling second')
 }finally{await browser.close()}

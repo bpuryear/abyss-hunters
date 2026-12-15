@@ -1,0 +1,30 @@
+diff --git a/ocean.js b/ocean.js
+index 8b22d99..c535c9d 100644
+--- a/ocean.js
++++ b/ocean.js
+@@ -258,6 +258,12 @@ float fb(vec2 v){
+ }
+ uniform vec2 lightAxis;
+ uniform vec4 waterTint;
++// These three low-frequency shaft fields magnify even at 400 rows.
++// Leave the surface ripples and fine distant detail on the mip chain.
++float shaftNoise(vec2 v){
++ vec2 a=floor(v), f=fract(v); f=f*f*(3.-2.*f);
++ return textureLod(noiseField,(a+f+.5)/512.,0.).r;
++}
+ vec3 deep(vec3 d){
+  // Project the sky onto the plane perpendicular to the refracted light.
+  // Two scales of broken shafts share one vanishing direction.
+@@ -267,9 +273,9 @@ vec3 deep(vec3 d){
+  float v=.83*facing-.56*d.y;
+  float scatter=smoothstep(-.83,1.,.56*facing+.83*d.y);
+  vec2 uv=vec2(u,v)/(1.21-.59*d.y);
+- float broad=n(uv*vec2(6.,2.8)+t*vec2(.034,-.018));
+- float fine=n(uv*vec2(31.,4.)+vec2(t*.064,1.9));
+- float threads=n(uv*vec2(83.,6.)-vec2(t*.096,.41));
++ float broad=shaftNoise(uv*vec2(6.,2.8)+t*vec2(.034,-.018));
++ float fine=shaftNoise(uv*vec2(31.,4.)+vec2(t*.064,1.9));
++ float threads=shaftNoise(uv*vec2(83.,6.)-vec2(t*.096,.41));
+  // Direct light loses contrast faster than diffuse skylight with depth.
+
+  float gap=smoothstep(.22,.82,broad);

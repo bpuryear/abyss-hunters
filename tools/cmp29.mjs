@@ -1,5 +1,6 @@
 // From the project root with dependencies installed: node tools/cmp29.mjs
 // BASE=31455f1 OUT=results/scenes CHROME=/usr/bin/chromium
+// ECONOMY=1 compares Open ocean at 480x270 inside the same 960x540 CSS viewport.
 // Compare matched, own-vessel-only WebGL readbacks, excluding UI and alpha.
 // MAE averages all RGB channel differences in 8-bit units. A pixel counts
 // once if any of its three absolute channel differences exceeds eight.
@@ -15,7 +16,9 @@ const {chromium}=require('playwright-core')
 const base=execFileSync('git',['rev-parse','--verify',process.env.BASE||'31455f1'],{encoding:'utf8'}).trim()
 const out=resolve(process.env.OUT||'results/scenes')
 const groups=['old','new']
-const width=960,height=540
+const viewport={width:960,height:540}
+const eco=process.env.ECONOMY==='1'
+const width=eco?480:viewport.width,height=eco?270:viewport.height
 const lighting=process.env.LIGHTING==='1'
 // Sweep the moving camera through the region where ripple sampling changes.
 const dive=process.env.DIVE==='1'
@@ -56,7 +59,7 @@ try{
   console.log('Baseline',base,'\nBundle SHA256 old/new',...hashes)
   browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
     args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']})
-  const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1})
+  const page=await browser.newPage({viewport,deviceScaleFactor:1})
   const errors=[]
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
   page.on('pageerror',e=>errors.push(e.message))
@@ -78,7 +81,7 @@ try{
   for(const group of groups)mkdirSync(join(out,group),{recursive:true})
   const rows=[]
   for(const scene of scenes){
-    const {png,mae,changedPct}=await page.evaluate(({scene,width,height})=>{
+    const {png,mae,changedPct}=await page.evaluate(({scene,width,height,eco})=>{
       const {pose,depth,t}=scene
       const count=width*height
       const output=document.createElement('canvas')
@@ -87,10 +90,10 @@ try{
       const ctx=output.getContext('2d')
       const pairs=window.renderers.map(({draw,gl,canvas})=>{
         const state={x:0,y:0,depth,speed:9,heading:36,storm:.35,time:t,contacts:[],single:true,
-          battle:{own:{drive:0,helm:0,trim:0,water:0},foe:{},departure:-100,lastOwn:-100,lastFoe:-100,c:{region:2},index:0,assigned:true}}
+          battle:{bluewater:eco,own:{drive:0,helm:0,trim:0,water:0},foe:{},departure:-100,lastOwn:-100,lastFoe:-100,c:{region:2},index:0,assigned:true}}
         if(pose)draw.preset(pose)
         draw.nativeWater=!!scene.native
-        draw(state,t,false,null,0,t,!!scene.capture,!!scene.paused)
+        draw(state,t,eco,null,0,t,!!scene.capture,!!scene.paused)
         if(canvas.width!==width||canvas.height!==height)throw Error('Unexpected render resolution')
         const pixels=new Uint8Array(count*4)
         gl.readPixels(0,0,width,height,gl.RGBA,gl.UNSIGNED_BYTE,pixels)
@@ -110,7 +113,7 @@ try{
         if(Math.max(r,g,blue)>8)changed++
       }
       return {png:pairs.map(pair=>pair.png),mae:sum/(count*3),changedPct:100*changed/count}
-    },{scene,width,height})
+    },{scene,width,height,eco})
     if(!lighting&&(scene.native||scene.paused||scene.capture||scene.depth<=7)&&mae!==0)
       throw Error('Expected unchanged rendering for '+scene.name)
     if(lighting&&scene.name==='waterline'&&mae!==0)throw Error('Surface regression')
@@ -120,7 +123,7 @@ try{
     rows.push({...scene,mae,changedPct})
     console.log(scene.name,mae.toFixed(5),changedPct.toFixed(4))
   }
-  writeFileSync(join(out,'metrics.json'),JSON.stringify({base,hashes,chromium:browser.version(),gpu,width,height,
+  writeFileSync(join(out,'metrics.json'),JSON.stringify({base,hashes,chromium:browser.version(),gpu,width,height,viewport,eco,
     metric:'Mean absolute RGB channel difference (0–255), percent pixels with any channel difference >8',rows},null,2)+'\n')
 }finally{
   await browser?.close()

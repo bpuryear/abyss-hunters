@@ -1,5 +1,13 @@
 # Can I look at a ship without losing my place?
 
+## 0.131 · From inspection to a live report
+
+In Open ocean, open Convoy with the sidebar visible. Press I, choose a ship and select Live report. Follow moves the camera to the subject. Live report keeps the current framing and changes only the ship whose updates appear in the sidebar. Use Report → Off to dismiss it. The full inspection still holds the clock while open.
+
+Compare [Puffin in inspection](../evidence/core131/1280/inspect.jpg), [the live report while paused](../evidence/core131/1280/returned.jpg) and [Bergen while running at 4×](../evidence/core131/1920/resumed.jpg). The formation caption spells out Sable’s screen direction because the diagonal glyph was missing in the Linux capture. With the sidebar folded, inspection omits the shortcut.
+
+[1280 × 720](../evidence/core131/1280/live.json) · [1920 × 1080](../evidence/core131/1920/live.json). The automated check compares helm orders, clock, three label positions and report text while paused. It then switches reports during play and checks for continued clock progress at 4×. Run `INSPECT=1 OUT=/tmp/live node tools/report114.mjs` and repeat with `WIDTH=1920 HEIGHT=1080` and a fresh output directory. These use Economy with a controlled browser clock. No evidence yet that this improves player judgment or transfers to the chart.
+
 ## 0.114 · Read while watching
 
 In Open ocean, choose **Convoy → View formation**, then G. Set **Report** to Bergen. The report shows the ship’s current job, when it began, type and distance from Sable. Choose Off to close it. The selector takes keyboard input while focused. Tab away to use game shortcuts. The full report under I and the Watch log under K still hold the scene.

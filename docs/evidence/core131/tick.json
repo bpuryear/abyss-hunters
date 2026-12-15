@@ -1,0 +1,445 @@
+{
+  "started": "2026-12-15T10:07:06.592Z",
+  "revision": "e347d5e01cd300c80be0ac4475f37cdaa3707eab",
+  "node": "v24.22.3",
+  "v8": "13.6.233.17-node.63",
+  "platform": "linux",
+  "release": "6.18.64",
+  "arch": "x64",
+  "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+  "availableParallelism": 4,
+  "scenario": "Open ocean",
+  "args": [
+    1987,
+    false,
+    0,
+    true,
+    "ocean112"
+  ],
+  "orders": [],
+  "seconds": 12,
+  "repeats": 16,
+  "warmupBatches": 25,
+  "measuredBatches": 100,
+  "measuredTicks": 19200,
+  "scope": "step(s) only. Percentiles summarize batch means, not individual ticks. Excludes scenario generation, UI, forecasts outside step, browser and rendering.",
+  "simulationSha256": "de19fec1d5eb19e006a0ed02c26b50c409ba411425b6a353dddca9e57d7d4654",
+  "plannerSha256": "2ad1f03e0da17f7b3cf8c3ae832c28527246e740c2fa633e7eb89fc839e3647a",
+  "stateSha256": "f1b9e2fb02a05d404db0b2bd58ce332b653c6bc69f39c4ea24086411337c1257",
+  "stats": {
+    "batchMeanWallUsPerTick": {
+      "median": 6.013255208333334,
+      "p95": 26.687510416666665,
+      "max": 71.62043229166666,
+      "mean": 9.765406250000002
+    },
+    "batchMeanProcessCpuUsPerTick": {
+      "median": 7.119791666666667,
+      "p95": 57.046875,
+      "max": 191.61458333333334,
+      "mean": 17.326093749999995
+    }
+  },
+  "samples": [
+    {
+      "elapsedNs": 2130870,
+      "processCpuUs": 2525
+    },
+    {
+      "elapsedNs": 1099652,
+      "processCpuUs": 1911
+    },
+    {
+      "elapsedNs": 773493,
+      "processCpuUs": 780
+    },
+    {
+      "elapsedNs": 948263,
+      "processCpuUs": 959
+    },
+    {
+      "elapsedNs": 1187037,
+      "processCpuUs": 1303
+    },
+    {
+      "elapsedNs": 2476853,
+      "processCpuUs": 7339
+    },
+    {
+      "elapsedNs": 2789679,
+      "processCpuUs": 9188
+    },
+    {
+      "elapsedNs": 2183806,
+      "processCpuUs": 5091
+    },
+    {
+      "elapsedNs": 3173397,
+      "processCpuUs": 6592
+    },
+    {
+      "elapsedNs": 934357,
+      "processCpuUs": 946
+    },
+    {
+      "elapsedNs": 748905,
+      "processCpuUs": 757
+    },
+    {
+      "elapsedNs": 930942,
+      "processCpuUs": 1876
+    },
+    {
+      "elapsedNs": 822850,
+      "processCpuUs": 2255
+    },
+    {
+      "elapsedNs": 1583575,
+      "processCpuUs": 2586
+    },
+    {
+      "elapsedNs": 985922,
+      "processCpuUs": 995
+    },
+    {
+      "elapsedNs": 909694,
+      "processCpuUs": 918
+    },
+    {
+      "elapsedNs": 1774394,
+      "processCpuUs": 9463
+    },
+    {
+      "elapsedNs": 869642,
+      "processCpuUs": 879
+    },
+    {
+      "elapsedNs": 1154545,
+      "processCpuUs": 4336
+    },
+    {
+      "elapsedNs": 6711513,
+      "processCpuUs": 18022
+    },
+    {
+      "elapsedNs": 13751123,
+      "processCpuUs": 36790
+    },
+    {
+      "elapsedNs": 4093550,
+      "processCpuUs": 8117
+    },
+    {
+      "elapsedNs": 5709690,
+      "processCpuUs": 7475
+    },
+    {
+      "elapsedNs": 3276843,
+      "processCpuUs": 3291
+    },
+    {
+      "elapsedNs": 12261940,
+      "processCpuUs": 16768
+    },
+    {
+      "elapsedNs": 3472221,
+      "processCpuUs": 3998
+    },
+    {
+      "elapsedNs": 2014512,
+      "processCpuUs": 2031
+    },
+    {
+      "elapsedNs": 1818576,
+      "processCpuUs": 1831
+    },
+    {
+      "elapsedNs": 2443448,
+      "processCpuUs": 2844
+    },
+    {
+      "elapsedNs": 1538628,
+      "processCpuUs": 1549
+    },
+    {
+      "elapsedNs": 1625361,
+      "processCpuUs": 2926
+    },
+    {
+      "elapsedNs": 2020301,
+      "processCpuUs": 3095
+    },
+    {
+      "elapsedNs": 3044158,
+      "processCpuUs": 18303
+    },
+    {
+      "elapsedNs": 5124002,
+      "processCpuUs": 14968
+    },
+    {
+      "elapsedNs": 3058208,
+      "processCpuUs": 10953
+    },
+    {
+      "elapsedNs": 1898999,
+      "processCpuUs": 2472
+    },
+    {
+      "elapsedNs": 1186292,
+      "processCpuUs": 1198
+    },
+    {
+      "elapsedNs": 1073550,
+      "processCpuUs": 1081
+    },
+    {
+      "elapsedNs": 1899384,
+      "processCpuUs": 2710
+    },
+    {
+      "elapsedNs": 1513670,
+      "processCpuUs": 1524
+    },
+    {
+      "elapsedNs": 1785304,
+      "processCpuUs": 1796
+    },
+    {
+      "elapsedNs": 1832768,
+      "processCpuUs": 1844
+    },
+    {
+      "elapsedNs": 3135856,
+      "processCpuUs": 7262
+    },
+    {
+      "elapsedNs": 744158,
+      "processCpuUs": 752
+    },
+    {
+      "elapsedNs": 802660,
+      "processCpuUs": 810
+    },
+    {
+      "elapsedNs": 826754,
+      "processCpuUs": 838
+    },
+    {
+      "elapsedNs": 1148646,
+      "processCpuUs": 1474
+    },
+    {
+      "elapsedNs": 2819789,
+      "processCpuUs": 3643
+    },
+    {
+      "elapsedNs": 754122,
+      "processCpuUs": 762
+    },
+    {
+      "elapsedNs": 1095184,
+      "processCpuUs": 1104
+    },
+    {
+      "elapsedNs": 819885,
+      "processCpuUs": 2257
+    },
+    {
+      "elapsedNs": 1287120,
+      "processCpuUs": 1298
+    },
+    {
+      "elapsedNs": 1098164,
+      "processCpuUs": 2963
+    },
+    {
+      "elapsedNs": 1498924,
+      "processCpuUs": 1889
+    },
+    {
+      "elapsedNs": 1245299,
+      "processCpuUs": 1256
+    },
+    {
+      "elapsedNs": 884217,
+      "processCpuUs": 896
+    },
+    {
+      "elapsedNs": 921930,
+      "processCpuUs": 4778
+    },
+    {
+      "elapsedNs": 1137583,
+      "processCpuUs": 1149
+    },
+    {
+      "elapsedNs": 2710532,
+      "processCpuUs": 4479
+    },
+    {
+      "elapsedNs": 1644090,
+      "processCpuUs": 1638
+    },
+    {
+      "elapsedNs": 919018,
+      "processCpuUs": 1138
+    },
+    {
+      "elapsedNs": 845782,
+      "processCpuUs": 855
+    },
+    {
+      "elapsedNs": 1035164,
+      "processCpuUs": 1044
+    },
+    {
+      "elapsedNs": 1792211,
+      "processCpuUs": 2914
+    },
+    {
+      "elapsedNs": 1919087,
+      "processCpuUs": 4184
+    },
+    {
+      "elapsedNs": 654338,
+      "processCpuUs": 664
+    },
+    {
+      "elapsedNs": 1979061,
+      "processCpuUs": 6775
+    },
+    {
+      "elapsedNs": 1252512,
+      "processCpuUs": 1263
+    },
+    {
+      "elapsedNs": 768476,
+      "processCpuUs": 779
+    },
+    {
+      "elapsedNs": 753344,
+      "processCpuUs": 764
+    },
+    {
+      "elapsedNs": 624969,
+      "processCpuUs": 634
+    },
+    {
+      "elapsedNs": 882500,
+      "processCpuUs": 892
+    },
+    {
+      "elapsedNs": 622124,
+      "processCpuUs": 630
+    },
+    {
+      "elapsedNs": 798479,
+      "processCpuUs": 808
+    },
+    {
+      "elapsedNs": 800224,
+      "processCpuUs": 812
+    },
+    {
+      "elapsedNs": 715449,
+      "processCpuUs": 726
+    },
+    {
+      "elapsedNs": 867920,
+      "processCpuUs": 879
+    },
+    {
+      "elapsedNs": 918565,
+      "processCpuUs": 935
+    },
+    {
+      "elapsedNs": 1318341,
+      "processCpuUs": 1367
+    },
+    {
+      "elapsedNs": 1314813,
+      "processCpuUs": 1357
+    },
+    {
+      "elapsedNs": 1636263,
+      "processCpuUs": 1651
+    },
+    {
+      "elapsedNs": 2750686,
+      "processCpuUs": 4209
+    },
+    {
+      "elapsedNs": 723257,
+      "processCpuUs": 733
+    },
+    {
+      "elapsedNs": 763613,
+      "processCpuUs": 774
+    },
+    {
+      "elapsedNs": 622501,
+      "processCpuUs": 631
+    },
+    {
+      "elapsedNs": 717113,
+      "processCpuUs": 727
+    },
+    {
+      "elapsedNs": 814664,
+      "processCpuUs": 825
+    },
+    {
+      "elapsedNs": 2710470,
+      "processCpuUs": 4342
+    },
+    {
+      "elapsedNs": 1359988,
+      "processCpuUs": 1370
+    },
+    {
+      "elapsedNs": 968208,
+      "processCpuUs": 978
+    },
+    {
+      "elapsedNs": 1195841,
+      "processCpuUs": 1207
+    },
+    {
+      "elapsedNs": 1002456,
+      "processCpuUs": 1012
+    },
+    {
+      "elapsedNs": 643073,
+      "processCpuUs": 651
+    },
+    {
+      "elapsedNs": 3103972,
+      "processCpuUs": 4805
+    },
+    {
+      "elapsedNs": 689395,
+      "processCpuUs": 699
+    },
+    {
+      "elapsedNs": 815656,
+      "processCpuUs": 826
+    },
+    {
+      "elapsedNs": 612123,
+      "processCpuUs": 621
+    },
+    {
+      "elapsedNs": 678767,
+      "processCpuUs": 686
+    },
+    {
+      "elapsedNs": 598071,
+      "processCpuUs": 604
+    },
+    {
+      "elapsedNs": 9100476,
+      "processCpuUs": 10357
+    }
+  ]
+}

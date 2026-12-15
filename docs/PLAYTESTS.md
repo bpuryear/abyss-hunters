@@ -1876,3 +1876,11 @@ At 1280 × 720 the [revised view](evidence/core127/view/new/live.json) preserved
 ## 0.130 · Sable geometry
 
 [Eight paired frames and four performance runs](gap51/sable.md). Three independent AI readers favored the revised stern and tied the bow. Their criticism prompted cooler trim. The final review still found angular edges in close views. Original model bounds retained. The 635 Node tests, standalone smoke, frame hash comparison and slider passed. No hardware performance conclusion.
+
+## 0.131 · Keeping the formation while reading another ship’s report
+
+Open ocean, Economy, event cuts off, fixed convoy formation. The [1280](evidence/core131/1280/live.json) and [1920](evidence/core131/1920/live.json) automated desktop runs used the same standalone SHA-256. While paused at 00:06, selecting Puffin in full inspection and returning via Live report preserved the three label positions, helm orders, speed setting and clock. Returning to Bergen while running showed 00:12 at 4×. The folded sidebar omitted the live shortcut. Reproduce with the [inspection protocol](gap51/inspection.md). The first draft of the harness expected every screenshot to be paused, including the running check. It now asserts the intended state at each step.
+
+An independent agent saw only [the returned view](evidence/core131/1280/returned.jpg). It identified Puffin, the fixed formation and Sable correctly. The View Fjord button competed with the selected name. The report also explains Outer while the assignment names North. Recheck relevance before carrying that line onto Chart. One agent reading a still cannot establish a human usability win.
+
+The [renderer study](gap51/cost.md) includes the isolated improvement and both live regressions. No rendering experiments shipped.

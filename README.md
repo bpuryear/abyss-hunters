@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.131 · Live reports** · In the exterior Convoy view with the sidebar open, press I, select a ship and choose Live report to keep the current camera. [Competitive roadmap](docs/gap51/brief.md) · [Performance experiments](docs/gap51/cost.md).
+
 **0.130 · Sable** · Revised player hull in the 1987 setting. See the [stern, bow and matched captures](docs/gap51/sable.md).
 
 **0.129 · Underwater exterior** · Enter Open ocean for the revised low orbit. Match scale keeps its common distance. [Matched views and review](docs/gap51/framing.md).
