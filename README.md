@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.184 · [Inspect forecast hazards](docs/HAZARD184.md)** · Press Y in Open ocean. Click the first hazard to inspect that second, then use the arrow keys to step through the forecast.
+
 **0.183 · [Depth forecast at the helm](docs/PROFILE183.md)** · In Open ocean press Y to preview depth changes alongside the helm. Close the graph with Y.
 
 **0.182 · [Low follow camera](docs/ORBIT182.md)** · In Open ocean, drag to look down on the submerged boat. P opens a free camera. Escape returns.

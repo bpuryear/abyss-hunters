@@ -88,8 +88,7 @@
   & #depthAhead>div:last-child output{font:500 14px var(--mono)}
   & #depthAhead>div:last-child strong{max-width:125px}
   & #depthAhead span{white-space:nowrap}
-  & #aheadAlert:empty{display:none}
-  & #aheadAlert:not(:empty){order:1;width:100%;color:#ffb180}
+  & #aheadJump{order:1;width:100%}
   & #closeAhead{
     display:block;background:var(--key);color:#e3edf4;border:1px solid var(--edge);
     border-radius:1px;font:600 12px var(--display);padding:4px 8px;

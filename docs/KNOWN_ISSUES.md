@@ -1,6 +1,8 @@
 # Open risks
 
-- 0.183 The corner forecast has finer lines than the full graph. Its final sample precedes a predicted loss by one second. The maximum safe depth can differ from the depth at grounding.
+- 0.184 The keel and seabed lines overlap after grounding. The final plotted point is the last surviving sample, one second before a forecast loss.
+
+- 0.183 The corner forecast has finer lines than the full graph. Its final sample precedes a predicted loss by one second. The grounding warning incorrectly labeled the projected depth as a maximum until 0.184.
 
 - 0.182 Near the surface the camera can still cross into air. At steep elevations, low follow responds slowly to further upward movement. Test shallows, rapid zoom and kept photo poses during extended play.
 

@@ -2122,3 +2122,7 @@ A current could pin the boat after a shore stop. Rolling the whole pose back blo
 ## 0.183 · Depth preview
 
 [Matched captures](PROFILE183.md). 944 tests passed. The [exterior run](evidence/core183/play/report.json) verified stationary sea, helm and inset rectangles at 1152×720 and 1920×1080, keyboard scrubbing, a 38 to 39 m order, grounding preview at 220 m and warning cancellation at 0 m. Both HUD modes and focus restoration passed. The [chart test](evidence/core183/chart/report.json) advanced 30 seconds to a measured 68 m depth. Offline smoke passed in Linux Chromium. M2 performance and long sessions remain unverified.
+
+## 0.184 · Inspecting hazards
+
+[Results](HAZARD184.md). 945 tests passed. Linux Chromium checked the 73-second grounding jump, order recovery, chart controls and 30 seconds of simulated motion. Standalone smoke passed. No M2 result.

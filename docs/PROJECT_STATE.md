@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.184 · [Forecast hazards](HAZARD184.md)** · Fixed first-hazard marker, time jump and corrected grounding message.
+
 **0.183 · [Depth forecast](PROFILE183.md)** · Corner instruments remain in place when previewing depth orders. Shift+O still opens the full layout.
 
 **0.182 · [Camera continuity](ORBIT182.md)** · The low regional follow view eases upward orbit under the surface. Photo mode starts from the displayed elevation.

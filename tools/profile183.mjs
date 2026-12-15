@@ -5,7 +5,7 @@ import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
 
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
-const out=process.env.OUT||'docs/evidence/core183/'+(process.env.BUILD?'before':'play')
+const out=process.env.OUT||(process.env.BUILD?'docs/evidence/core183/before':'docs/evidence/core184/play')
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
 const log={sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
@@ -83,9 +83,20 @@ async function check(viewport){
     run.deep.alert=await p.innerText('#aheadAlert')
     assert.ok(run.deep.alert)
     await p.screenshot({path:out+'/deep-'+viewport.width+'.jpg',quality:73})
+    const jump=p.locator('#aheadJump')
+    if(await jump.count()){
+      await graph.press('Home')
+      assert.equal(await graph.getAttribute('aria-valuenow'),'0')
+      await click('#aheadJump')
+      await record('jump',true)
+      run.jump.seconds=await graph.getAttribute('aria-valuenow')
+      assert.equal(run.jump.seconds,'73')
+      await p.screenshot({path:out+'/jump-'+viewport.width+'.jpg',quality:73})
+    }
     await p.locator('#depth').press('Home')
     await record('recovered',true)
     assert.equal(await p.innerText('#aheadAlert'),'')
+    if(run.jump)assert.ok(await jump.isHidden())
     await p.keyboard.press('Shift+o')
     await tick(150)
     assert.ok(!await p.isVisible('#game.bridge')&&await graph.isVisible())
