@@ -1,0 +1,60 @@
+{
+  "scope": "Node SVG string generation only. Excludes DOM, layout, paint and GPU.",
+  "environment": {
+    "node": "v24.22.3",
+    "v8": "13.6.233.17-node.63",
+    "platform": "linux",
+    "release": "6.18.64",
+    "arch": "x64",
+    "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz"
+  },
+  "depthStripSHA256": "0eafd2ac9c86634a1e4898498a34a02ce37e445a02d24ba400e757b1eea93e13",
+  "fixture": {
+    "samples": 1321,
+    "startDepth": 38,
+    "orderEverySeconds": 220,
+    "orders": [
+      180,
+      25,
+      150,
+      40,
+      200,
+      25
+    ]
+  },
+  "warmupPerMode": 50,
+  "runsPerMode": 200,
+  "percentile": "nearest rank",
+  "modes": [
+    {
+      "compact": false,
+      "microseconds": {
+        "min": 42.765,
+        "median": 117.067,
+        "p95": 612.393,
+        "max": 20699.434
+      },
+      "utf8Bytes": {
+        "min": 1861,
+        "median": 1873,
+        "p95": 1875,
+        "max": 1885
+      }
+    },
+    {
+      "compact": true,
+      "microseconds": {
+        "min": 40.211,
+        "median": 99.309,
+        "p95": 398.794,
+        "max": 10430.247
+      },
+      "utf8Bytes": {
+        "min": 1649,
+        "median": 1661,
+        "p95": 1663,
+        "max": 1674
+      }
+    }
+  ]
+}

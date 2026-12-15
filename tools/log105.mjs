@@ -112,9 +112,51 @@ async function run(width,duty){
     assert.equal(log.cursor,'180')
     assert.doesNotMatch(log.dialog,/Hunt Petrel/)
     assert.ok(await p.isVisible('#history div[data-stamp="03:00"]'))
-    const graph=await p.locator('#depthRecord svg').boundingBox()
-    await p.mouse.click(graph.x+graph.width*374/720,graph.y+graph.height/2)
-    assert.equal((await state()).cursor,'90')
+    async function inspectGraph(time){
+      const {x,y}=await p.locator('#depthRecord svg').evaluate((svg,t)=>{
+        const from=Number(svg.dataset.left),to=Number(svg.dataset.right)
+        const elapsed=Number(document.getElementById('logClock').max)
+        const point=new DOMPoint(from+(to-from)*t/elapsed,svg.viewBox.baseVal.height/2)
+          .matrixTransform(svg.getScreenCTM())
+        return {x:point.x,y:point.y}
+      },time)
+      await p.mouse.click(x,y)
+      assert.equal((await state()).cursor,String(time))
+    }
+    const panelWidth=async()=>(await p.locator('#panel').boundingBox()).width
+    const side=await panelWidth()
+    await inspectGraph(90)
+    await inspectGraph(75)
+    await click('[data-first]')
+    assert.equal((await state()).cursor,'61')
+    await click('[data-end]')
+    assert.equal((await state()).cursor,'105')
+    await inspectGraph(75)
+    const panelCenter=async()=>p.locator('#panel').evaluate(el=>{
+      const box=el.getBoundingClientRect()
+      return box.x+box.width/2
+    })
+    const initialCenter=await panelCenter()
+    await click('[data-log-edge]')
+    assert.ok(((await panelCenter())-width/2)*(initialCenter-width/2)<0)
+    assert.equal((await state()).cursor,'75')
+    await click('[data-log-edge]')
+    assert.equal(await panelCenter(),initialCenter)
+    for(const layout of ['side','wide','returned']){
+      if(layout!=='side')await click('[data-log-size]')
+      const selected=layout==='returned'?await state():await shot(layout)
+      assert.equal(selected.clock,'03:00')
+      assert.equal(selected.cursor,'75')
+      const reading=await p.innerText('#watchReading output')
+      assert.match(reading,/actual\s*55\s*m/i)
+      assert.match(reading,/ordered\s*25\s*m/i)
+      assert.equal(await p.isDisabled('[data-log-edge]'),layout==='wide')
+      if(layout==='wide'){
+        assert.ok(await panelWidth()>side)
+        await inspectGraph(90)
+        await inspectGraph(75)
+      }else assert.equal(await panelWidth(),side)
+    }
     await click('#watchReading button')
     assert.equal((await state()).cursor,'180')
     await p.locator('#logClock').fill('60')

@@ -1719,3 +1719,9 @@ Run npm test, npm run build, npm run offline and node tools/standalone.js. Use S
 [Comparison and known limits](gap51/history.md). Specialists independently checked producer coverage, journal replay, the depth plot, desktop layout, shortcut conflicts and browser interaction. One blinded reader assessed the first revision. No model changes. A first browser assertion included the stale cursor of a closed dialog. The harness now reads only a visible cursor. A CSS ordering issue hid the latest report on short desktops. The final test requires it to be visible.
 
 Run npm test, npm run build, npm run offline and node tools/standalone.js. Then BASE=1 node tools/log105.mjs uses the 0.104 standalone alongside the checkout. OUT=/tmp/final105 node tools/log105.mjs and WIDTH=1920 OUT=/tmp/wide105 node tools/log105.mjs run the new edition. Use HISTORY=1 STRICT=1 OUT=/tmp/releaseDesk105 node tools/desk67.mjs to check the Open ocean controls, held and running clocks and original panel ownership. These are scripted Chromium checks with a controlled clock. No hardware frame rate is inferred.
+
+## 0.106 · Depth orders beside a held scene
+
+Run npm run build, npm run offline, npm test and node tools/standalone.js. All 535 tests passed, including a prior v9 journal. Standalone Chromium reported no external requests or script errors. See [checks](evidence/core106/checks.txt).
+
+Run BASE=1 BUILD=../Abyss-0.105.0.html node tools/scene106.mjs with the archived build. Run node tools/scene106.mjs for the current one, WIDTH=1920 OUT=/tmp/wide106 node tools/log105.mjs for desktop controls and node tools/trace106.mjs for SVG generation. The [study](gap51/depth.md) documents the scenario, two blinded internal readings, occlusion, performance scope and remaining overlap. No human competitive test or M2 benchmark.

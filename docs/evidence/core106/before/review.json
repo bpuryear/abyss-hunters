@@ -1,0 +1,258 @@
+{
+  "sha256": "07cd5977fafc592022b03e23be68124860ead95152b5b6f638fb3368e5e48940",
+  "chromium": "156.0.8078.79",
+  "seed": 1987,
+  "baseline": true,
+  "cases": [
+    {
+      "width": 1280,
+      "height": 720,
+      "duty": "berth",
+      "events": [
+        [
+          "01:00",
+          "PAUSED · Bergen under way · Stay within 900 m of start at 03:00."
+        ],
+        [
+          "02:12",
+          "PAUSED · Bergen reports engine trouble."
+        ],
+        [
+          "02:14",
+          "PAUSED · Bergen crossed the line · Stay within 900 m at 03:00."
+        ],
+        [
+          "03:00",
+          "PAUSED · Watch transferred to Bergen · Return via Outer reach."
+        ]
+      ],
+      "captures": [
+        {
+          "name": "chart",
+          "clipped": [],
+          "clock": "03:00",
+          "paused": true,
+          "chart": true,
+          "speed": "0",
+          "depth": "25",
+          "actual": "25 m",
+          "objective": "Bergen watch complete · Outer reach · 8574 m to circle · hold inside for 12 s",
+          "report": "Watch transferred to Bergen · Return via Outer reach.",
+          "hint": "PAUSED · Watch transferred to Bergen · Return via Outer reach.",
+          "dialog": "",
+          "review": false,
+          "overflow": null
+        },
+        {
+          "name": "chart-log",
+          "clipped": [],
+          "clock": "03:00",
+          "paused": true,
+          "chart": true,
+          "speed": "0",
+          "depth": "25",
+          "actual": "25 m",
+          "cursor": "75",
+          "objective": "Bergen watch complete · Outer reach · 8574 m to circle · hold inside for 12 s",
+          "report": "Watch transferred to Bergen · Return via Outer reach.",
+          "hint": "PAUSED · Watch transferred to Bergen · Return via Outer reach.",
+          "dialog": "Watch log\nSABLE　/　DEPTH RECORD\nCLOCK HELD · 03:00\n0 m\n25 m\n50 m\n75 m\n00:00\n00:30\n01:00\n01:30\n02:00\n02:30\n03:00\nAt 01:15　·　55 m　·　8.5 kn　·　341°　·　Water 0%\nLatest\nREPORTS\nNEWEST FIRST · KEEPS LAST 32\nWatch transferred to Bergen · Return via Outer reach.\nBergen crossed the line · Stay within 900 m at 03:00.\nBergen reports engine trouble.\nBergen under way · Stay within 900 m of start at 03:00.\nReturn route changed to Outer reach.\nBergen watch · Check sailing at 01:00.\nSelect a report or a time on the trace. Readings precede orders at that second.\nClose · Stay paused",
+          "review": false,
+          "overflow": [
+            0,
+            0
+          ],
+          "metrics": {
+            "selector": "#map",
+            "surface": {
+              "x": 0,
+              "y": 48,
+              "width": 976,
+              "height": 509.609375,
+              "top": 48,
+              "right": 976,
+              "bottom": 557.609375,
+              "left": 0
+            },
+            "panel": {
+              "x": 243,
+              "y": 28.5625,
+              "width": 794,
+              "height": 662.875,
+              "top": 28.5625,
+              "right": 1037,
+              "bottom": 691.4375,
+              "left": 243
+            },
+            "area": 373543.671875,
+            "occluded": 0.7510245901639344,
+            "filter": "blur(3px)",
+            "tint": "rgba(3, 8, 9, 0.66)",
+            "controls": [
+              {
+                "q": "#panel h2",
+                "width": 736,
+                "height": 31.890625,
+                "font": "29px",
+                "inside": true,
+                "overflow": 0
+              },
+              {
+                "q": "#logClock",
+                "width": 662.390625,
+                "height": 20,
+                "font": "16px",
+                "inside": true,
+                "overflow": 0
+              },
+              {
+                "q": "#watchReading",
+                "width": 736,
+                "height": 51,
+                "font": "16px",
+                "inside": true,
+                "overflow": 0
+              },
+              {
+                "q": "#panel [data-act=close]",
+                "width": 736,
+                "height": 35,
+                "font": "14px",
+                "inside": true,
+                "overflow": 0
+              }
+            ]
+          }
+        },
+        {
+          "name": "external",
+          "clipped": [],
+          "clock": "03:00",
+          "paused": true,
+          "chart": false,
+          "speed": "0",
+          "depth": "25",
+          "actual": "25 m",
+          "objective": "Bergen watch complete · Outer reach · 8574 m to circle · hold inside for 12 s",
+          "report": "Watch transferred to Bergen · Return via Outer reach.",
+          "hint": "PAUSED · Watch transferred to Bergen · Return via Outer reach.",
+          "dialog": "",
+          "review": false,
+          "overflow": null
+        },
+        {
+          "name": "external-log",
+          "clipped": [],
+          "clock": "03:00",
+          "paused": true,
+          "chart": false,
+          "speed": "0",
+          "depth": "25",
+          "actual": "25 m",
+          "cursor": "75",
+          "objective": "Bergen watch complete · Outer reach · 8574 m to circle · hold inside for 12 s",
+          "report": "Watch transferred to Bergen · Return via Outer reach.",
+          "hint": "PAUSED · Watch transferred to Bergen · Return via Outer reach.",
+          "dialog": "Watch log\nSABLE　/　DEPTH RECORD\nCLOCK HELD · 03:00\n0 m\n25 m\n50 m\n75 m\n00:00\n00:30\n01:00\n01:30\n02:00\n02:30\n03:00\nAt 01:15　·　55 m　·　8.5 kn　·　341°　·　Water 0%\nLatest\nREPORTS\nNEWEST FIRST · KEEPS LAST 32\nWatch transferred to Bergen · Return via Outer reach.\nBergen crossed the line · Stay within 900 m at 03:00.\nBergen reports engine trouble.\nBergen under way · Stay within 900 m of start at 03:00.\nReturn route changed to Outer reach.\nBergen watch · Check sailing at 01:00.\nSelect a report or a time on the trace. Readings precede orders at that second.\nClose · Stay paused",
+          "review": false,
+          "overflow": [
+            0,
+            0
+          ],
+          "metrics": {
+            "selector": "#sea",
+            "surface": {
+              "x": 0,
+              "y": 48,
+              "width": 1280,
+              "height": 509.609375,
+              "top": 48,
+              "right": 1280,
+              "bottom": 557.609375,
+              "left": 0
+            },
+            "panel": {
+              "x": 243,
+              "y": 28.5625,
+              "width": 794,
+              "height": 662.875,
+              "top": 28.5625,
+              "right": 1037,
+              "bottom": 691.4375,
+              "left": 243
+            },
+            "area": 404629.84375,
+            "occluded": 0.6203125,
+            "filter": "blur(3px)",
+            "tint": "rgba(3, 8, 9, 0.66)",
+            "controls": [
+              {
+                "q": "#panel h2",
+                "width": 736,
+                "height": 31.890625,
+                "font": "29px",
+                "inside": true,
+                "overflow": 0
+              },
+              {
+                "q": "#logClock",
+                "width": 662.390625,
+                "height": 20,
+                "font": "16px",
+                "inside": true,
+                "overflow": 0
+              },
+              {
+                "q": "#watchReading",
+                "width": 736,
+                "height": 51,
+                "font": "16px",
+                "inside": true,
+                "overflow": 0
+              },
+              {
+                "q": "#panel [data-act=close]",
+                "width": 736,
+                "height": 35,
+                "font": "14px",
+                "inside": true,
+                "overflow": 0
+              }
+            ]
+          }
+        }
+      ],
+      "chartAfter": {
+        "clipped": [],
+        "clock": "03:00",
+        "paused": true,
+        "chart": true,
+        "speed": "0",
+        "depth": "25",
+        "actual": "25 m",
+        "objective": "Bergen watch complete · Outer reach · 8574 m to circle · hold inside for 12 s",
+        "report": "Watch transferred to Bergen · Return via Outer reach.",
+        "hint": "PAUSED · Watch transferred to Bergen · Return via Outer reach.",
+        "dialog": "",
+        "review": false,
+        "overflow": null
+      },
+      "externalAfter": {
+        "clipped": [],
+        "clock": "03:00",
+        "paused": true,
+        "chart": false,
+        "speed": "0",
+        "depth": "25",
+        "actual": "25 m",
+        "objective": "Bergen watch complete · Outer reach · 8574 m to circle · hold inside for 12 s",
+        "report": "Watch transferred to Bergen · Return via Outer reach.",
+        "hint": "PAUSED · Watch transferred to Bergen · Return via Outer reach.",
+        "dialog": "",
+        "review": false,
+        "overflow": null
+      }
+    }
+  ],
+  "errors": []
+}

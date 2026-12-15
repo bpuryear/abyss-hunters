@@ -30,3 +30,34 @@ test('depth strip keeps both clock ends readable at every patrol duration',()=>{
     for(let i=1;i<ticks.length;i++)assert.ok(ticks[i]-ticks[i-1]>=63)
   }
 })
+
+test('ordered depth changes in steps at the order second on a shared scale',()=>{
+  const frames=[10,10,30,30,15].map(orderedDepth=>({orderedDepth,depth:15}))
+  const svg=depthStrip(frames,2)
+  assert.match(svg,/d="M56 41.67H374V101H692V56.5"[^>]+stroke-dasharray="6 4"/)
+  assert.ok(svg.indexOf('stroke-dasharray')<svg.indexOf('stroke="#98e1c7"'))
+  assert.match(svg,/At 00:02, 15 m. Ordered depth 30 m./)
+  assert.match(svg,/cx="374" cy="56.5"/)
+  assert.match(svg,/x="369" y="96"/)
+})
+
+test('compact plot breaks order trace at missing readings',()=>{
+  const frames=[10,10,null,10,10].map(orderedDepth=>({orderedDepth,depth:15}))
+  const svg=depthStrip(frames,2,true)
+  assert.match(svg,/d="M56 68.67H145M323 68.67H412"/)
+  assert.doesNotMatch(svg,/Ordered depth|NaN|Infinity/)
+})
+
+test('compact depth chart ticks stay clear at every duration',()=>{
+  const frames=[]
+  for(let time=0;time<=1320;time++){
+    frames.push({depth:38,orderedDepth:100})
+    const svg=depthStrip(frames,time,true)
+    assert.match(svg,/viewBox="0 0 440 126" data-left="56" data-right="412"/)
+    assert.doesNotMatch(svg,/NaN|Infinity/)
+    const ticks=[...svg.matchAll(/<text x="([\d.]+)" y="117"/g)].map(m=>Number(m[1]))
+    assert.equal(ticks[0],56)
+    if(time)assert.equal(ticks.at(-1),412)
+    for(let i=1;i<ticks.length;i++)assert.ok(ticks[i]-ticks[i-1]>=63)
+  }
+})
