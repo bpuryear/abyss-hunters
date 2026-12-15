@@ -65,6 +65,8 @@
 
 **0.90 · Render cost.** [Paired runs](../PLAYTESTS.md#090--moving-water) show the limits of timing a single frame on this host. Measure synchronized batches with an identical-build control. Validate visual quality during panning and on a high-density display before further scaling changes.
 
+**0.91 · Choose speed while plotting.** The [route comparison](../PLAYTESTS.md#091--route-speeds) lets a player trade speed against cooldown and traffic closures. Next, ask new players to choose between two viable routes and explain how a later interruption would change their decision. Keep this separate from any claim of competitive parity.
+
 # Why the current game feels thin
 
 Open ocean gives away most of the situation at the start. The roster supplies the answers, the objective is usually settled early under the tested script, and much of the remaining trip is spent executing a return. The game has detailed controls for individual moments. It rarely asks the captain to reconsider an earlier commitment.

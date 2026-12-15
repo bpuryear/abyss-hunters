@@ -1,26 +1,16 @@
 import {speedLimit} from './speed-limit.js'
-import {forecast,order} from './sim.js'
+import {order} from './sim.js'
 import {waterPreview} from './damage-sheet.js'
 import {clock} from './operations.js'
 import {inside} from './battle.js'
 import {laneReadout,holdStatus} from './watch-line.js'
-import {passageWindows,holdWindow} from './passage-window.js'
+import {passageWindows,projectHold} from './passage-window.js'
 import {transitConflict} from './traffic.js'
 import {condition,pumpLimit} from './integrity.js'
 
 function estimate(s,live,schedule=passageWindows(s),restartSpeed){
-  const visits=new Uint8Array(s.deadline-s.time+1)
-  const projection=forecast(s,false,(t,x,y)=>{
-    visits[t]=Math.hypot(x-s.goal.x,y-s.goal.y)<=s.goal.radius
-  },restartSpeed)
-  const possible=holdWindow(s,visits,schedule)
-  const finish=schedule.unknown?undefined:possible
-  const noWindow=possible===undefined
+  const {projection,finish,noWindow,eta}=projectHold(s,schedule,restartSpeed)
   const arrived=inside(s)
-  // Physical entry can precede W1. The general helm forecast deliberately
-  // reports arrival after W1, but passage credit starts inside the circle.
-  const first=visits.indexOf(1,1)
-  const eta=first<0?undefined:first
   const lane=laneReadout(live,s.battle.traffic.diverted?'alternate':'main')
   const conflict=transitConflict(s,eta)
   const remaining=s.goal.hold-s.battle.plan.seconds

@@ -2,7 +2,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {startEncounter} from './planner.js'
 import {create,forecast,order,step} from './sim.js'
-import {previewDetour,previewHeading,entryText} from './detour-preview.js'
+import {previewDetour,previewHeading,entryText,detourOptions,commitDetour} from './detour-preview.js'
+
+import {record,encodeBattle,decodeBattle} from './single-check.js'
 
 const ocean=()=>startEncounter(1987,false,0,true,'ocean')
 
@@ -111,4 +113,97 @@ test('heading preview normalizes north, respects a stopped boat and rejects inva
   assert.equal(previewHeading(s,NaN),null)
   assert.equal(previewHeading({...s,result:'loss'},14),null)
   assert.equal(previewHeading(create(1987),14),null)
+})
+
+test('detour speed options reproduce actual holds and cooling under the stated no-incident assumption',()=>{
+  const s=ocean(),point=[200,350],before=structuredClone(s)
+  const choices=detourOptions(s,point)
+  assert.deepEqual(s,before)
+  assert.deepEqual(choices.map(c=>[c.speed,c.finish,c.proposed.trip]),[
+    [16,959,undefined],[9,undefined,undefined],[12,1271,undefined],[22,1103,53],[28,1086,43]
+  ])
+  for(const choice of choices){
+    const run=ocean()
+    run.battle.secured=1
+    run.battle.enemyAt=Infinity // isolate movement and traffic from new incidents
+    assert.ok(commitDetour(run,point,choice))
+    assert.deepEqual(forecast(run),choice.proposed)
+    let cooling
+    while(!run.result&&run.time<run.deadline){
+      step(run)
+      if(run.battle.drive.cooldown)cooling??=run.time
+    }
+    assert.equal(cooling,choice.proposed.trip)
+    assert.equal(run.result,choice.noWindow?'loss':'win')
+    assert.equal(run.time,choice.finish??run.deadline)
+  }
+})
+
+test('a hold may finish exactly at expiry before W1 even when post-turn entry is absent',()=>{
+  const s=startEncounter(118,true,0,true,'crossing')
+  s.time=1309
+  s.battle.secured=1
+  s.battle.plan.seconds=1
+  s.x=s.goal.x
+  s.y=s.goal.y
+  s.speed=s.targetSpeed=0
+  const [choice]=detourOptions(s,[0,0])
+  assert.equal(choice.noWindow,false)
+  assert.equal(choice.uncertain,true)
+  assert.equal(choice.finish,undefined)
+  assert.equal(choice.proposed.arrival,undefined)
+  assert.equal(choice.eta,1)
+  commitDetour(s,[0,0],choice)
+  for(let i=0;i<11;i++)step(s)
+  assert.equal(s.time,s.deadline)
+  assert.equal(s.result,'win')
+})
+
+test('chosen speed applies after setting, moving and removing W1 and replays exactly',()=>{
+  const s=ocean(),inputs=[[0,'ocean',0]]
+  const issue=(state,key,value)=>{
+    const accepted=order(state,key,value)
+    record(inputs,state,key,value)
+    return accepted
+  }
+  for(const [point,speed] of [[[200,350],9],[[1500,500],28],[null,12]]){
+    const before=structuredClone(s)
+    const choice=detourOptions(s,point).find(o=>o.speed===speed)
+    assert.deepEqual(s,before)
+    assert.ok(commitDetour(s,point,choice,issue))
+    assert.equal(s.targetSpeed,speed)
+    assert.deepEqual(forecast(s),choice.proposed)
+    step(s)
+    assert.deepEqual(decodeBattle(encodeBattle(s,inputs)).state,s)
+  }
+})
+
+test('repair lock and a direct order on station cannot be overridden by speed selection',()=>{
+  const s=ocean()
+  s.repairing=30
+  s.targetSpeed=0
+  assert.deepEqual(detourOptions(s,[200,350]).map(o=>o.speed),[0])
+  s.repairing=0
+  s.x=s.goal.x
+  s.y=s.goal.y
+  assert.deepEqual(detourOptions(s,null).map(o=>o.speed),[0])
+})
+
+test('seed 6 · a partial hold before closure is reset and entry on reopening counts',()=>{
+  const s=startEncounter(6,false,0,true,'ocean')
+  const point=[200,350]
+  const choices=detourOptions(s,point)
+  const cruise=choices.find(o=>o.speed===16),fast=choices.find(o=>o.speed===28)
+  assert.equal(cruise.finish,791)
+  assert.equal(fast.eta,876)
+  assert.equal(fast.finish,980)
+  s.battle.secured=1
+  s.battle.enemyAt=Infinity
+  commitDetour(s,point,fast)
+  for(const [time,held] of [[878,3],[879,0],[969,1],[980,12]]){
+    while(!s.result&&s.time<time)step(s)
+    assert.equal(s.time,time)
+    assert.equal(s.battle.plan.seconds,held)
+  }
+  assert.equal(s.result,'win')
 })

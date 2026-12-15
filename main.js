@@ -2,7 +2,8 @@ import {formationGuide,fixedFormation,fitsFormation,resumeFormation} from './for
 import {yieldNearOuter,resumedOutlook} from './passage-window.js'
 import {comparePassages,passageMarkup,needsPassageReview} from './passage-review.js'
 import {civilianReport,recentActivity,activity,trafficNotice} from './civilian-report.js'
-import {previewDetour,previewHeading,entryText} from './detour-preview.js'
+import {speedLimit} from './speed-limit.js'
+import {detourOptions,commitDetour,previewHeading,entryText} from './detour-preview.js'
 import {qualityFor} from './graphics.js'
 import {frameMeter} from './frame-meter.js'
 import {adaptiveScale} from './adaptive.js'
@@ -286,44 +287,66 @@ function selectTrack(id,incident=false){
 }
 let plotting=false,plotError=''
 function proposeDetour(point){
-  const preview=previewDetour(s,point)
-  if(!preview)return false
+  const options=detourOptions(s,point)
+  if(!options.length)return false
   plotting=false
   plotError=''
-  const {current,proposed,speed}=preview
-  const conflict=transitConflict(s,proposed.arrival)
-  const alerts=[]
-  if(s.battle.civilianCrossing&&s.battle.traffic.diverted){
-    const lane=laneReadout(s,'alternate')
-    if(lane.closed)alerts.push('Closed now · '+lane.text+'.')
-  }
-  if(proposed.wideBy)alerts.push('Turn passes '+proposed.wideBy+' m from W1.')
-  if(conflict)alerts.push(conflict+' · clears at '+clock(s.battle.traffic.opens)+'.')
-  if(proposed.warning)alerts.push(proposed.warning.name+' depth warning in '+clock(proposed.warning.t)+'.')
-  const late=!proposed.arrival||s.time+proposed.arrival+s.goal.hold-s.battle.plan.seconds>s.deadline
-  if(proposed.arrival&&late)
-    alerts.push('Too little time remains after entry to complete the hold.')
-  const turn=proposed.waypointArrival?'Turn in '+clock(proposed.waypointArrival):'No turn before deadline'
+  let choice=options[0]
   const verb=point?s.battle.waypoint?'Move W1':'Set W1':'Go direct'
-  show('Review course',`<section id="detourPreview">
+  const rows=options.sort((a,b)=>a.speed-b.speed).map(o=>{
+    const finish=o.noWindow?'No hold':o.uncertain?'Uncertain':clock(o.finish)
+    const cooling=o.proposed.trip?clock(s.time+o.proposed.trip):'—'
+    return `<button type="button" data-kn="${o.speed}" aria-label="${o.speed} kn, hold finish ${finish}, next cooling ${cooling}">
+      <span>${o.speed} kn</span><span>${finish}</span><span>${cooling}</span></button>`
+  }).join('')
+  show('Review course',`<section id="detourPreview" class="speedReview">
     <div>${s.goal.name} · Paused at ${clock(s.time)}</div>
-    <dl><dt>Current entry</dt><dd>${inside(s)?'On station':entryText(s,current)}</dd>
-    <dt>${point?'Entry via W1':'Direct entry'}</dt><dd class="${proposed.arrival?'':'late'}">${entryText(s,proposed)}</dd></dl>
-    <p>${point?turn+' · ':''}Speed order ${speed}&nbsp;kn</p>
-    ${alerts.length?'<p class="late">'+alerts.join('<br>')+'</p>':''}
-    <p>Excludes ${s.battle.civilianCrossing&&s.battle.traffic.diverted?'convoy delays, ':''}future incidents and the ${s.goal.hold} s hold.</p>
-    <footer class="${late?'miss':''}">${button('close','Keep course')}${button('confirmDetour',late?verb+' anyway':verb)}</footer>
+    <dl><dt>Now · ${s.targetSpeed} kn</dt><dd>${inside(s)?'On station':entryText(s,choice.current)}</dd>
+    <dt>${point?'After W1':'Direct entry'}</dt><dd id="routeEntry"></dd></dl>
+    <section id="routeSpeeds" aria-label="Compare speed orders">
+    <header><span>Order</span><span>Hold ends</span><span>Cool at</span></header>${rows}</section>
+    <p id="routeOrder" aria-live="polite"></p>
+    <p id="routeAlert" class="late"></p>
+    <p>${s.battle.secured?'':'Hold locked until objective complete. '}Entry counts as second 1 of ${s.goal.hold}. Assumes no new incidents.</p>
+    <footer>${button('close','Keep course')}${button('confirmDetour',verb)}</footer>
   </section>`,'')
-  // The draft lives only on this dialog. Dismissal never writes an order.
-  const review=$('detourPreview')
-  review.draft={waypoint:point?{x:point[0],y:point[1]}:null,proposed}
-  refresh()
-  const confirm=act('confirmDetour')
+  const review=$('detourPreview'),confirm=act('confirmDetour')
+  const buttons=[...review.querySelectorAll('[data-kn]')]
+  function select(option){
+    choice=option
+    const {proposed,speed,noWindow,eta}=choice
+    const conflict=transitConflict(s,eta)
+    const alerts=[]
+    if(s.battle.civilianCrossing&&s.battle.traffic.diverted){
+      const lane=laneReadout(s,'alternate')
+      if(lane.closed)alerts.push('Closed now · '+lane.text+'.')
+    }
+    if(proposed.wideBy)alerts.push('Turn passes '+proposed.wideBy+' m from W1.')
+    if(conflict)alerts.push(conflict+' · clears at '+clock(s.battle.traffic.opens)+'.')
+    if(proposed.warning)alerts.push(proposed.warning.name+' depth warning in '+clock(proposed.warning.t)+'.')
+    if(noWindow)alerts.push('No full hold before the deadline.')
+    else if(point&&choice.finish&&(!proposed.waypointArrival||choice.finish<=s.time+proposed.waypointArrival))
+      alerts.push('Hold can finish before the turn.')
+    if(proposed.trip)alerts.push('Each cooldown limits speed to 8 kn for 60 s.')
+    const limit=speedLimit(s)
+    if(speed>limit.max)alerts.push(limit.cause+' limits speed to '+limit.max+' kn now.')
+    for(const el of buttons)el.setAttribute('aria-pressed',Number(el.dataset.kn)===speed)
+    $('routeEntry').textContent=entryText(s,proposed)
+    const turn=proposed.waypointArrival?'Turn in '+clock(proposed.waypointArrival):'No turn before deadline'
+    $('routeOrder').textContent=(point?turn+' · ':'')+'Proposed '+speed+' kn'
+    $('routeAlert').textContent=alerts.join(' ')
+    confirm.textContent=verb+' · '+speed+' kn'+(noWindow?' anyway':'')
+    confirm.parentElement.classList.toggle('miss',noWindow)
+    review.draft={waypoint:point?{x:point[0],y:point[1]}:null,proposed}
+    refresh()
+  }
+  buttons.forEach((el,i)=>el.onclick=e=>{e.stopPropagation();select(options[i])})
+  select(choice)
   confirm.onclick=e=>{
     e.stopPropagation()
     if(!panel.open||!panel.contains(confirm)||confirm.disabled)return
     confirm.disabled=true
-    if(order(s,'waypoint',point))sound?.cue('crewAck')
+    if(commitDetour(s,point,choice,order))sound?.cue('crewAck')
     panel.close()
     refresh()
   }
@@ -1137,7 +1160,7 @@ ${s.battle.civilianCrossing?'<p>Convoy crossing · Outer reach needs 12 uninterr
 <details><summary>Routes and timing</summary>
 <p>During a hold, Compare routes pauses the clock. Keep course or Escape preserves your orders. Switching clears the hold, even if you switch straight back.</p>
 <p>On the paused chart, click open water to preview a manual heading. Enter steers and Escape cancels. While running, a click steers immediately. The helm instruments always issue orders directly.</p>
-<p>On Chart, Add waypoint plots W1 before your return passage. In Open ocean, review the projected entry time before confirming. Escape keeps the current course. The helm orders at least 16 kn. Adjust speed as needed. The helm turns for the passage when close to W1 or after a missed turn. W1 shows time until the turn. ETA gives projected circle entry on the battle clock under current conditions. Direct skips W1. Manual heading or switching passages clears it.</p>
+<p>On Chart, Add waypoint plots W1 before your return passage. In Open ocean, choose a speed row to preview the turn, passage hold and first cooldown. Confirm to order the route and speed together. Escape keeps your orders. New waypoints default to at least 16 kn. The helm turns for the passage when close to W1 or after a missed turn. W1 shows time until the turn. ETA gives projected circle entry on the battle clock under current conditions. Direct skips W1. Manual heading or switching passages clears it.</p>
 <p>Tern can move to hold one return circle. An amber ring marks its approach. A red cross resets your hold. Passage times use the battle clock. The diamond marks your selected route.</p>
 </details>
 <details><summary>Camera controls</summary>

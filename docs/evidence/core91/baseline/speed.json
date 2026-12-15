@@ -1,0 +1,22 @@
+{
+  "width": 1280,
+  "height": 720,
+  "sha256": "d93713f12bebd85cfdbf6eba0252cf27bfc65c1f7fe0dbad75f62ae69dfb8c64",
+  "chromium": "156.0.8078.79",
+  "cases": [
+    {
+      "name": "default",
+      "text": "Review course\nNorth passage · Paused at 00:00\nCurrent entry\nNo entry by 22:00\nEntry via W1\n15:57\n\nTurn in 08:06 · Speed order 16 kn\n\nExcludes future incidents and the 12 s hold.\n\nKeep course\nSet W1",
+      "overflow": 0,
+      "widthOverflow": 0,
+      "confirm": "Set W1",
+      "state": [
+        "36",
+        "9",
+        "Manual helm",
+        "00:00 / 22:00"
+      ]
+    }
+  ],
+  "errors": []
+}

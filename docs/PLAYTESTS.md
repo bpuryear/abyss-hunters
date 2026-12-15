@@ -1406,3 +1406,42 @@ for d in 38 130; do
   python3 tools/timing90.py /tmp/run-$d-*.log
 done
 ```
+
+## 0.91 · Route speeds
+
+An independent navigation reviewer found that W1 could falsely warn of failure at the deadline. A second flagged the minimum speed increase in the [0.90 review](evidence/core91/baseline/default.png). The new review compares the current positive order with 12, 16, 22 and 28 kn, removing duplicates. The old default is still selected when the review opens. A repair lock and an on-station stop are respected. Coastal drill keeps its existing interaction.
+
+The [proposed order](evidence/core91/fast.png) changes the chart, turn timing, first cooldown, projected passage entry after W1 and first possible hold finish. The forecast uses public traffic windows and assumes eligibility for the hold and no new incidents. A known interruption with no reliable end leaves completion uncertain. The simulation can still end early. In an initial seed 1987 trial new flooding ended the run at 14:15. The isolated movement test below grants eligibility and suppresses new incidents to check the stated assumption.
+
+### Simulation evidence
+
+Seed 1987, Open ocean, W1 at [200, 350] in chart coordinates. This fixture uses a different waypoint from the browser captures. Each speed was applied through the live order path and advanced one second at a time. The finish and first cooldown matched all five projections.
+
+| Order | First cooldown | Hold complete |
+|---|---|---|
+| 9 kn | — | Missed deadline |
+| 12 kn | — | 21:11 |
+| 16 kn | — | 15:59 |
+| 22 kn | 00:53 | 18:23 |
+| 28 kn | 00:43 | 18:06 |
+
+Seed 6 at 28 kn had three seconds of credit at 14:38. Traffic reset the hold at 14:39. Reopening at 16:09 counted as second one and the hold finished at 16:20. In a synthetic seed 118 boundary case, eleven ticks of an active hold remained at 21:49. The passage was already occupied by the player and W1 lay beyond it. The new check correctly allows a finish at 22:00 even without a forecast arrival after the turn. The civilian window was uncertain, so the preview avoided a precise promise. The actual run finished at 22:00.
+
+### Browser and criticism
+
+A fresh agent found the [early comparison](evidence/core91/early/default.png) ambiguous about cooldowns and the inclusive hold clock. Another correctly explained the delay after the first revision but found the selected speed too easy to confuse with the active order. The review now names the current and proposed orders separately and repeats the speed on acceptance. The first [small dialog](evidence/core91/early/clipped.png) clipped the buttons and a [folded revision](evidence/core91/early/overlap.png) overlapped the table. The [narrow panel](evidence/core91/narrow/fast.png) and [folded view](evidence/core91/folded.png) were rechecked with hit testing and visual inspection.
+
+The [1280×720](evidence/core91/speed.json) and [1024×600](evidence/core91/narrow/speed.json) runs select 9 and 28 kn, cancel, then confirm 12 kn. The journal contains the opening row, W1 and one speed order. Both continue from a reload with W1 and the chosen speed, then go direct at 16 kn. Separate [legacy](evidence/core91/legacy.txt) and [journal](evidence/core91/verify.txt) checks ran before the final label and layout changes.
+
+```sh
+npm test
+npm run build
+npm run offline
+node tools/standalone.js
+node tools/legacy51.mjs
+node tools/verify76.mjs
+BASELINE=1 BUILD=../Abyss-0.90.0.html OUT=/tmp/base91 node tools/speed91.mjs
+OUT=/tmp/s91d node tools/speed91.mjs
+WIDTH=1024 HEIGHT=600 OUT=/tmp/n91d node tools/speed91.mjs
+OUT=/tmp/detour91 node tools/detour55.mjs
+```

@@ -1,13 +1,35 @@
 import {forecast,order} from './sim.js'
 import {clock} from './operations.js'
 
+import {passageWindows,projectHold} from './passage-window.js'
+
+// Reuse the normal waypoint and speed orders in exactly the same sequence
+// during preview, acceptance and journal playback.
+export function commitDetour(s,point,choice,issue=order){
+  if(!issue(s,'waypoint',point))return false
+  if(s.targetSpeed!==choice.speed)issue(s,'speed',choice.speed)
+  return true
+}
+
+export function detourOptions(s,point){
+  if(!s?.single||!s.battle?.traffic||s.result)return []
+  const draft={...s,battle:{...s.battle},log:[]}
+  if(!order(draft,'waypoint',point))return []
+  const current=forecast(s),schedule=passageWindows(s)
+  const speeds=new Set([draft.targetSpeed])
+  if(!s.repairing&&draft.battle.guided&&s.battle.bluewater){
+    if(s.targetSpeed>0)speeds.add(s.targetSpeed)
+    for(const speed of [12,16,22,28])speeds.add(speed)
+  }
+  return [...speeds].map(speed=>{
+    order(draft,'speed',speed)
+    const {projection:proposed,finish,noWindow,eta}=projectHold(draft,schedule)
+    return {current,proposed,speed,finish,noWindow,eta,uncertain:schedule.unknown}
+  })
+}
+
 export function previewDetour(s,point){
-  if(!s?.single||!s.battle?.traffic||s.result)return null
-  // The waypoint order edits helm fields, battle guidance and the log.
-  // forecast() isolates the moving boat and its subsystems internally.
-  const clone={...s,battle:{...s.battle},log:[]}
-  if(!order(clone,'waypoint',point))return null
-  return {current:forecast(s),proposed:forecast(clone),speed:clone.targetSpeed}
+  return detourOptions(s,point)[0]??null
 }
 
 export function entryText(s,projection){

@@ -1,0 +1,89 @@
+{
+  "width": 1024,
+  "height": 600,
+  "sha256": "0811a2f13b74db67295d95b997364288db94c8416f09afb35ae35b7a9c7c0dff",
+  "chromium": "156.0.8078.79",
+  "cases": [
+    {
+      "name": "default",
+      "text": "Review course\nNorth passage · Paused at 00:00\nNow · 9 kn\nNo entry by 22:00\nAfter W1\n15:57\nOrder\nHold ends\nCool at\n9 kn\nNo hold\n—\n12 kn\n21:24\n—\n16 kn\n16:08\n—\n22 kn\n18:40\n00:53\n28 kn\n18:12\n00:43\n\nTurn in 08:17 · Proposed 16 kn\n\nHold locked until objective complete. Entry counts as second 1 of 12. Assumes no new incidents.\n\nKeep course\nSet W1 · 16 kn",
+      "overflow": 0,
+      "widthOverflow": 0,
+      "obscured": [],
+      "chosen": "16",
+      "confirm": "Set W1 · 16 kn",
+      "state": [
+        "36",
+        "9",
+        "Manual helm",
+        "00:00 / 22:00"
+      ]
+    },
+    {
+      "name": "slow",
+      "text": "Review course\nNorth passage · Paused at 00:00\nNow · 9 kn\nNo entry by 22:00\nAfter W1\nNo entry by 22:00\nOrder\nHold ends\nCool at\n9 kn\nNo hold\n—\n12 kn\n21:24\n—\n16 kn\n16:08\n—\n22 kn\n18:40\n00:53\n28 kn\n18:12\n00:43\n\nTurn in 14:37 · Proposed 9 kn\n\nNo full hold before the deadline.\n\nHold locked until objective complete. Entry counts as second 1 of 12. Assumes no new incidents.\n\nKeep course\nSet W1 · 9 kn anyway",
+      "overflow": 0,
+      "widthOverflow": 0,
+      "obscured": [],
+      "chosen": "9",
+      "confirm": "Set W1 · 9 kn anyway",
+      "state": [
+        "36",
+        "9",
+        "Manual helm",
+        "00:00 / 22:00"
+      ]
+    },
+    {
+      "name": "fast",
+      "text": "Review course\nNorth passage · Paused at 00:00\nNow · 9 kn\nNo entry by 22:00\nAfter W1\n18:01\nOrder\nHold ends\nCool at\n9 kn\nNo hold\n—\n12 kn\n21:24\n—\n16 kn\n16:08\n—\n22 kn\n18:40\n00:53\n28 kn\n18:12\n00:43\n\nTurn in 09:16 · Proposed 28 kn\n\nEach cooldown limits speed to 8 kn for 60 s.\n\nHold locked until objective complete. Entry counts as second 1 of 12. Assumes no new incidents.\n\nKeep course\nSet W1 · 28 kn",
+      "overflow": 0,
+      "widthOverflow": 0,
+      "obscured": [],
+      "chosen": "28",
+      "confirm": "Set W1 · 28 kn",
+      "state": [
+        "36",
+        "9",
+        "Manual helm",
+        "00:00 / 22:00"
+      ]
+    },
+    {
+      "name": "folded",
+      "text": "Review course\nNorth passage · Paused at 00:00\nNow · 12 kn\n21:13\nDirect entry\n20:59\nOrder\nHold ends\nCool at\n12 kn\n21:10\n—\n16 kn\n15:58\n—\n22 kn\n18:22\n00:53\n28 kn\n18:05\n00:43\n\nProposed 12 kn\n\nHold locked until objective complete. Entry counts as second 1 of 12. Assumes no new incidents.\n\nKeep course\nGo direct · 12 kn",
+      "overflow": 0,
+      "widthOverflow": 0,
+      "obscured": [],
+      "chosen": "12",
+      "confirm": "Go direct · 12 kn",
+      "state": [
+        "9",
+        "12",
+        "Auto helm · W1",
+        "00:00 / 22:00"
+      ]
+    }
+  ],
+  "errors": [],
+  "journal": [
+    [
+      0,
+      "ocean",
+      0
+    ],
+    [
+      0,
+      "waypoint",
+      [
+        649,
+        4066
+      ]
+    ],
+    [
+      0,
+      "speed",
+      12
+    ]
+  ]
+}

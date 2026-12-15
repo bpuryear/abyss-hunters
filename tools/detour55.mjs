@@ -3,7 +3,9 @@ import assert from "node:assert/strict"
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
-const file=n=>fileURLToPath(new URL(n,import.meta.url))
+import {resolve} from 'node:path'
+const file=n=>process.env.OUT&&n.startsWith('../docs/evidence/core55/')?
+  resolve(process.env.OUT,n.slice('../docs/evidence/core55/'.length)):fileURLToPath(new URL(n,import.meta.url))
 const body=await readFile(file('../dist/Abyss.html'))
 await mkdir(file("../docs/evidence/core55/"),{recursive:true})
 const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})

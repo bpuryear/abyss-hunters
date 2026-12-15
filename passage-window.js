@@ -1,3 +1,4 @@
+import {forecast} from './sim.js'
 import {scheduledTraffic} from './bluewater.js'
 import {moveConvoy} from './convoy.js'
 import {bergenNear,convoyAtOuter} from './traffic.js'
@@ -70,4 +71,19 @@ export function holdWindow(s,visits,{windows}){
     if(!visits[i]||windows.some(w=>time>=w.start&&time<w.end))held=0
     else if(++held===s.goal.hold)return time
   }
+}
+
+export function projectHold(s,schedule,restartSpeed){
+  const visits=new Uint8Array(s.deadline-s.time+1)
+  const projection=forecast(s,false,(t,x,y)=>{
+    visits[t]=Math.hypot(x-s.goal.x,y-s.goal.y)<=s.goal.radius
+  },restartSpeed)
+  const possible=holdWindow(s,visits,schedule)
+  const finish=schedule.unknown?undefined:possible
+  const noWindow=possible===undefined
+  // Physical entry can precede W1. The general helm forecast deliberately
+  // reports arrival after W1, but passage credit starts inside the circle.
+  const first=visits.indexOf(1,1)
+  const eta=first<0?undefined:first
+  return {projection,finish,noWindow,eta}
 }
