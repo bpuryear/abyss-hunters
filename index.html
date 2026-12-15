@@ -103,7 +103,7 @@
 <div id="report" aria-live="polite"></div>
 <div class="stamp">Sable · Your boat <span id="wet"></span></div>
 <div id="faults"></div><div id="cutaway"></div>
-<label id="detailOrder" hidden>Repair first
+<label id="detailOrder" hidden title="Choose a compartment for the next full repair. Crew choice prioritizes the most damaged compartment at completion.">Repair priority
 <select id="priority"><option value="-1">Crew choice</option>
 <option value="0">Drive</option><option value="1">Helm</option><option value="2">Trim</option></select></label>
 <div id="repairEffect" hidden></div>
@@ -118,6 +118,10 @@
 <article class="log"><button class="plate" data-act="log">Watch log <span>＋</span></button><div id="history"></div></article>
 </div>
 <section id="hullDock" hidden>
+<div id="repairOutlook" hidden title="Current leaks and assigned support only. Future incidents are excluded. Pump assumes continuous pumping. A full repair spends a kit and stops pumps and engines. Set speed again afterward.">
+  <span><small>Pump · 4 kn max</small><b></b></span>
+  <span><small>Repair · 60s stop</small><b></b></span>
+</div>
 <button data-act="inspectHullDamage" title="Inspect damage (D)"><span class="stamp">Sable · Hull <span id="hullState"></span></span></button>
 </section>
 </aside>

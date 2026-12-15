@@ -81,13 +81,14 @@ export function openBay(m,index){
   return Number.isInteger(index)&&index>=0&&index<keys.length&&m[keys[index]]>0
 }
 
+export const restoration={drive:'lift the module speed limit',helm:'restore normal turns',trim:'restore depth control'}
+
 export function repairPlan(m,priority){
   const worst=Math.max(...keys.map(k=>m[k]))
   if(!worst)return null
   const index=openBay(m,priority)?priority:keys.findIndex(k=>m[k]===worst)
   const k=keys[index]
-  const benefit=['normal speed','normal turns','depth control'][index]
-  return {key:k,name:names[k],effect:m[k]===2?'stabilize only':'restore '+benefit}
+  return {key:k,name:names[k],effect:m[k]===2?'stabilize only':restoration[k]}
 }
 
 export const pumpLimit=4

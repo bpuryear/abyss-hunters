@@ -1,0 +1,1411 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "6c86b1de3ea2a2c6632376028f861c4b93dbe6c79a8292a9b1b9390d6bdeba2a",
+  "seed": 145,
+  "time": 967,
+  "steps": [
+    {
+      "name": "1152-crew",
+      "clock": "16:07",
+      "paused": true,
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 848,
+        "height": 509.609375,
+        "top": 48,
+        "right": 848,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "dock": {
+        "x": 851,
+        "y": 376.015625,
+        "width": 301,
+        "height": 181.59375,
+        "top": 376.015625,
+        "right": 1152,
+        "bottom": 557.609375,
+        "left": 851
+      },
+      "roll": {
+        "x": 851,
+        "y": 48,
+        "width": 301,
+        "height": 328.015625,
+        "top": 48,
+        "right": 1152,
+        "bottom": 376.015625,
+        "left": 851
+      },
+      "scroll": 0,
+      "priority": "-1",
+      "priorityBox": {
+        "x": 1027,
+        "y": 525.609375,
+        "width": 113,
+        "height": 27,
+        "top": 525.609375,
+        "right": 1140,
+        "bottom": 552.609375,
+        "left": 1027
+      },
+      "reachable": true,
+      "repairEffect": {
+        "text": "Drive · restore normal speed",
+        "parent": "battle",
+        "rect": {
+          "x": 861,
+          "y": 395.015625,
+          "width": 281,
+          "height": 16.609375,
+          "top": 395.015625,
+          "right": 1142,
+          "bottom": 411.625,
+          "left": 861
+        },
+        "textRects": [
+          {
+            "x": 861,
+            "y": 395.015625,
+            "width": 163.671875,
+            "height": 15,
+            "top": 395.015625,
+            "right": 1024.671875,
+            "bottom": 410.015625,
+            "left": 861
+          }
+        ],
+        "clip": {
+          "left": 851,
+          "top": 48,
+          "right": 1152,
+          "bottom": 376.015625
+        },
+        "visible": true,
+        "clipped": true
+      },
+      "faults": {
+        "text": "Critical · speed limited · slow turns",
+        "parent": "",
+        "rect": {
+          "x": 863,
+          "y": 437.015625,
+          "width": 277,
+          "height": 15.59375,
+          "top": 437.015625,
+          "right": 1140,
+          "bottom": 452.609375,
+          "left": 863
+        },
+        "textRects": [
+          {
+            "x": 863,
+            "y": 436.015625,
+            "width": 276.8125,
+            "height": 16,
+            "top": 436.015625,
+            "right": 1139.8125,
+            "bottom": 452.015625,
+            "left": 863
+          }
+        ],
+        "clip": {
+          "left": 848,
+          "top": 48,
+          "right": 1152,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      }
+    },
+    {
+      "name": "1152-drive",
+      "clock": "16:07",
+      "paused": true,
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 848,
+        "height": 509.609375,
+        "top": 48,
+        "right": 848,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "dock": {
+        "x": 851,
+        "y": 376.015625,
+        "width": 301,
+        "height": 181.59375,
+        "top": 376.015625,
+        "right": 1152,
+        "bottom": 557.609375,
+        "left": 851
+      },
+      "roll": {
+        "x": 851,
+        "y": 48,
+        "width": 301,
+        "height": 328.015625,
+        "top": 48,
+        "right": 1152,
+        "bottom": 376.015625,
+        "left": 851
+      },
+      "scroll": 0,
+      "priority": "0",
+      "priorityBox": {
+        "x": 1027,
+        "y": 525.609375,
+        "width": 113,
+        "height": 27,
+        "top": 525.609375,
+        "right": 1140,
+        "bottom": 552.609375,
+        "left": 1027
+      },
+      "reachable": true,
+      "repairEffect": {
+        "text": "Drive · restore normal speed",
+        "parent": "battle",
+        "rect": {
+          "x": 861,
+          "y": 395.015625,
+          "width": 281,
+          "height": 16.609375,
+          "top": 395.015625,
+          "right": 1142,
+          "bottom": 411.625,
+          "left": 861
+        },
+        "textRects": [
+          {
+            "x": 861,
+            "y": 395.015625,
+            "width": 163.671875,
+            "height": 15,
+            "top": 395.015625,
+            "right": 1024.671875,
+            "bottom": 410.015625,
+            "left": 861
+          }
+        ],
+        "clip": {
+          "left": 851,
+          "top": 48,
+          "right": 1152,
+          "bottom": 376.015625
+        },
+        "visible": true,
+        "clipped": true
+      },
+      "faults": {
+        "text": "Critical · speed limited · slow turns",
+        "parent": "",
+        "rect": {
+          "x": 863,
+          "y": 437.015625,
+          "width": 277,
+          "height": 15.59375,
+          "top": 437.015625,
+          "right": 1140,
+          "bottom": 452.609375,
+          "left": 863
+        },
+        "textRects": [
+          {
+            "x": 863,
+            "y": 436.015625,
+            "width": 276.8125,
+            "height": 16,
+            "top": 436.015625,
+            "right": 1139.8125,
+            "bottom": 452.015625,
+            "left": 863
+          }
+        ],
+        "clip": {
+          "left": 848,
+          "top": 48,
+          "right": 1152,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      }
+    },
+    {
+      "name": "1152-helm",
+      "clock": "16:07",
+      "paused": true,
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 848,
+        "height": 509.609375,
+        "top": 48,
+        "right": 848,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "dock": {
+        "x": 851,
+        "y": 376.015625,
+        "width": 301,
+        "height": 181.59375,
+        "top": 376.015625,
+        "right": 1152,
+        "bottom": 557.609375,
+        "left": 851
+      },
+      "roll": {
+        "x": 851,
+        "y": 48,
+        "width": 301,
+        "height": 328.015625,
+        "top": 48,
+        "right": 1152,
+        "bottom": 376.015625,
+        "left": 851
+      },
+      "scroll": 0,
+      "priority": "1",
+      "priorityBox": {
+        "x": 1027,
+        "y": 525.609375,
+        "width": 113,
+        "height": 27,
+        "top": 525.609375,
+        "right": 1140,
+        "bottom": 552.609375,
+        "left": 1027
+      },
+      "reachable": true,
+      "repairEffect": {
+        "text": "Helm · restore normal turns",
+        "parent": "battle",
+        "rect": {
+          "x": 861,
+          "y": 395.015625,
+          "width": 281,
+          "height": 16.609375,
+          "top": 395.015625,
+          "right": 1142,
+          "bottom": 411.625,
+          "left": 861
+        },
+        "textRects": [
+          {
+            "x": 861,
+            "y": 395.015625,
+            "width": 158.8125,
+            "height": 15,
+            "top": 395.015625,
+            "right": 1019.8125,
+            "bottom": 410.015625,
+            "left": 861
+          }
+        ],
+        "clip": {
+          "left": 851,
+          "top": 48,
+          "right": 1152,
+          "bottom": 376.015625
+        },
+        "visible": true,
+        "clipped": true
+      },
+      "faults": {
+        "text": "Critical · speed limited · slow turns",
+        "parent": "",
+        "rect": {
+          "x": 863,
+          "y": 437.015625,
+          "width": 277,
+          "height": 15.59375,
+          "top": 437.015625,
+          "right": 1140,
+          "bottom": 452.609375,
+          "left": 863
+        },
+        "textRects": [
+          {
+            "x": 863,
+            "y": 436.015625,
+            "width": 276.8125,
+            "height": 16,
+            "top": 436.015625,
+            "right": 1139.8125,
+            "bottom": 452.015625,
+            "left": 863
+          }
+        ],
+        "clip": {
+          "left": 848,
+          "top": 48,
+          "right": 1152,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      }
+    },
+    {
+      "name": "1152-resumed",
+      "clock": "16:08",
+      "paused": true,
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 848,
+        "height": 509.609375,
+        "top": 48,
+        "right": 848,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "dock": {
+        "x": 851,
+        "y": 376.015625,
+        "width": 301,
+        "height": 181.59375,
+        "top": 376.015625,
+        "right": 1152,
+        "bottom": 557.609375,
+        "left": 851
+      },
+      "roll": {
+        "x": 851,
+        "y": 48,
+        "width": 301,
+        "height": 328.015625,
+        "top": 48,
+        "right": 1152,
+        "bottom": 376.015625,
+        "left": 851
+      },
+      "scroll": 0,
+      "priority": "1",
+      "priorityBox": {
+        "x": 1027,
+        "y": 525.609375,
+        "width": 113,
+        "height": 27,
+        "top": 525.609375,
+        "right": 1140,
+        "bottom": 552.609375,
+        "left": 1027
+      },
+      "reachable": true,
+      "repairEffect": {
+        "text": "Helm · restore normal turns",
+        "parent": "battle",
+        "rect": {
+          "x": 861,
+          "y": 395.015625,
+          "width": 281,
+          "height": 16.609375,
+          "top": 395.015625,
+          "right": 1142,
+          "bottom": 411.625,
+          "left": 861
+        },
+        "textRects": [
+          {
+            "x": 861,
+            "y": 395.015625,
+            "width": 158.8125,
+            "height": 15,
+            "top": 395.015625,
+            "right": 1019.8125,
+            "bottom": 410.015625,
+            "left": 861
+          }
+        ],
+        "clip": {
+          "left": 851,
+          "top": 48,
+          "right": 1152,
+          "bottom": 376.015625
+        },
+        "visible": true,
+        "clipped": true
+      },
+      "faults": {
+        "text": "Critical · speed limited · slow turns",
+        "parent": "",
+        "rect": {
+          "x": 863,
+          "y": 437.015625,
+          "width": 277,
+          "height": 15.59375,
+          "top": 437.015625,
+          "right": 1140,
+          "bottom": 452.609375,
+          "left": 863
+        },
+        "textRects": [
+          {
+            "x": 863,
+            "y": 436.015625,
+            "width": 276.8125,
+            "height": 16,
+            "top": 436.015625,
+            "right": 1139.8125,
+            "bottom": 452.015625,
+            "left": 863
+          }
+        ],
+        "clip": {
+          "left": 848,
+          "top": 48,
+          "right": 1152,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      }
+    },
+    {
+      "name": "1280-crew",
+      "clock": "16:07",
+      "paused": true,
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 509.609375,
+        "top": 48,
+        "right": 976,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "dock": {
+        "x": 979,
+        "y": 376.015625,
+        "width": 301,
+        "height": 181.59375,
+        "top": 376.015625,
+        "right": 1280,
+        "bottom": 557.609375,
+        "left": 979
+      },
+      "roll": {
+        "x": 979,
+        "y": 48,
+        "width": 301,
+        "height": 328.015625,
+        "top": 48,
+        "right": 1280,
+        "bottom": 376.015625,
+        "left": 979
+      },
+      "scroll": 0,
+      "priority": "-1",
+      "priorityBox": {
+        "x": 1155,
+        "y": 525.609375,
+        "width": 113,
+        "height": 27,
+        "top": 525.609375,
+        "right": 1268,
+        "bottom": 552.609375,
+        "left": 1155
+      },
+      "reachable": true,
+      "repairEffect": {
+        "text": "Drive · restore normal speed",
+        "parent": "battle",
+        "rect": {
+          "x": 989,
+          "y": 395.015625,
+          "width": 281,
+          "height": 16.609375,
+          "top": 395.015625,
+          "right": 1270,
+          "bottom": 411.625,
+          "left": 989
+        },
+        "textRects": [
+          {
+            "x": 989,
+            "y": 395.015625,
+            "width": 163.671875,
+            "height": 15,
+            "top": 395.015625,
+            "right": 1152.671875,
+            "bottom": 410.015625,
+            "left": 989
+          }
+        ],
+        "clip": {
+          "left": 979,
+          "top": 48,
+          "right": 1280,
+          "bottom": 376.015625
+        },
+        "visible": true,
+        "clipped": true
+      },
+      "faults": {
+        "text": "Critical · speed limited · slow turns",
+        "parent": "",
+        "rect": {
+          "x": 991,
+          "y": 437.015625,
+          "width": 277,
+          "height": 15.59375,
+          "top": 437.015625,
+          "right": 1268,
+          "bottom": 452.609375,
+          "left": 991
+        },
+        "textRects": [
+          {
+            "x": 991,
+            "y": 436.015625,
+            "width": 276.8125,
+            "height": 16,
+            "top": 436.015625,
+            "right": 1267.8125,
+            "bottom": 452.015625,
+            "left": 991
+          }
+        ],
+        "clip": {
+          "left": 976,
+          "top": 48,
+          "right": 1280,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      }
+    },
+    {
+      "name": "1280-drive",
+      "clock": "16:07",
+      "paused": true,
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 509.609375,
+        "top": 48,
+        "right": 976,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "dock": {
+        "x": 979,
+        "y": 376.015625,
+        "width": 301,
+        "height": 181.59375,
+        "top": 376.015625,
+        "right": 1280,
+        "bottom": 557.609375,
+        "left": 979
+      },
+      "roll": {
+        "x": 979,
+        "y": 48,
+        "width": 301,
+        "height": 328.015625,
+        "top": 48,
+        "right": 1280,
+        "bottom": 376.015625,
+        "left": 979
+      },
+      "scroll": 0,
+      "priority": "0",
+      "priorityBox": {
+        "x": 1155,
+        "y": 525.609375,
+        "width": 113,
+        "height": 27,
+        "top": 525.609375,
+        "right": 1268,
+        "bottom": 552.609375,
+        "left": 1155
+      },
+      "reachable": true,
+      "repairEffect": {
+        "text": "Drive · restore normal speed",
+        "parent": "battle",
+        "rect": {
+          "x": 989,
+          "y": 395.015625,
+          "width": 281,
+          "height": 16.609375,
+          "top": 395.015625,
+          "right": 1270,
+          "bottom": 411.625,
+          "left": 989
+        },
+        "textRects": [
+          {
+            "x": 989,
+            "y": 395.015625,
+            "width": 163.671875,
+            "height": 15,
+            "top": 395.015625,
+            "right": 1152.671875,
+            "bottom": 410.015625,
+            "left": 989
+          }
+        ],
+        "clip": {
+          "left": 979,
+          "top": 48,
+          "right": 1280,
+          "bottom": 376.015625
+        },
+        "visible": true,
+        "clipped": true
+      },
+      "faults": {
+        "text": "Critical · speed limited · slow turns",
+        "parent": "",
+        "rect": {
+          "x": 991,
+          "y": 437.015625,
+          "width": 277,
+          "height": 15.59375,
+          "top": 437.015625,
+          "right": 1268,
+          "bottom": 452.609375,
+          "left": 991
+        },
+        "textRects": [
+          {
+            "x": 991,
+            "y": 436.015625,
+            "width": 276.8125,
+            "height": 16,
+            "top": 436.015625,
+            "right": 1267.8125,
+            "bottom": 452.015625,
+            "left": 991
+          }
+        ],
+        "clip": {
+          "left": 976,
+          "top": 48,
+          "right": 1280,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      }
+    },
+    {
+      "name": "1280-helm",
+      "clock": "16:07",
+      "paused": true,
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 509.609375,
+        "top": 48,
+        "right": 976,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "dock": {
+        "x": 979,
+        "y": 376.015625,
+        "width": 301,
+        "height": 181.59375,
+        "top": 376.015625,
+        "right": 1280,
+        "bottom": 557.609375,
+        "left": 979
+      },
+      "roll": {
+        "x": 979,
+        "y": 48,
+        "width": 301,
+        "height": 328.015625,
+        "top": 48,
+        "right": 1280,
+        "bottom": 376.015625,
+        "left": 979
+      },
+      "scroll": 0,
+      "priority": "1",
+      "priorityBox": {
+        "x": 1155,
+        "y": 525.609375,
+        "width": 113,
+        "height": 27,
+        "top": 525.609375,
+        "right": 1268,
+        "bottom": 552.609375,
+        "left": 1155
+      },
+      "reachable": true,
+      "repairEffect": {
+        "text": "Helm · restore normal turns",
+        "parent": "battle",
+        "rect": {
+          "x": 989,
+          "y": 395.015625,
+          "width": 281,
+          "height": 16.609375,
+          "top": 395.015625,
+          "right": 1270,
+          "bottom": 411.625,
+          "left": 989
+        },
+        "textRects": [
+          {
+            "x": 989,
+            "y": 395.015625,
+            "width": 158.8125,
+            "height": 15,
+            "top": 395.015625,
+            "right": 1147.8125,
+            "bottom": 410.015625,
+            "left": 989
+          }
+        ],
+        "clip": {
+          "left": 979,
+          "top": 48,
+          "right": 1280,
+          "bottom": 376.015625
+        },
+        "visible": true,
+        "clipped": true
+      },
+      "faults": {
+        "text": "Critical · speed limited · slow turns",
+        "parent": "",
+        "rect": {
+          "x": 991,
+          "y": 437.015625,
+          "width": 277,
+          "height": 15.59375,
+          "top": 437.015625,
+          "right": 1268,
+          "bottom": 452.609375,
+          "left": 991
+        },
+        "textRects": [
+          {
+            "x": 991,
+            "y": 436.015625,
+            "width": 276.8125,
+            "height": 16,
+            "top": 436.015625,
+            "right": 1267.8125,
+            "bottom": 452.015625,
+            "left": 991
+          }
+        ],
+        "clip": {
+          "left": 976,
+          "top": 48,
+          "right": 1280,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      }
+    },
+    {
+      "name": "1280-resumed",
+      "clock": "16:08",
+      "paused": true,
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 509.609375,
+        "top": 48,
+        "right": 976,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "dock": {
+        "x": 979,
+        "y": 376.015625,
+        "width": 301,
+        "height": 181.59375,
+        "top": 376.015625,
+        "right": 1280,
+        "bottom": 557.609375,
+        "left": 979
+      },
+      "roll": {
+        "x": 979,
+        "y": 48,
+        "width": 301,
+        "height": 328.015625,
+        "top": 48,
+        "right": 1280,
+        "bottom": 376.015625,
+        "left": 979
+      },
+      "scroll": 0,
+      "priority": "1",
+      "priorityBox": {
+        "x": 1155,
+        "y": 525.609375,
+        "width": 113,
+        "height": 27,
+        "top": 525.609375,
+        "right": 1268,
+        "bottom": 552.609375,
+        "left": 1155
+      },
+      "reachable": true,
+      "repairEffect": {
+        "text": "Helm · restore normal turns",
+        "parent": "battle",
+        "rect": {
+          "x": 989,
+          "y": 395.015625,
+          "width": 281,
+          "height": 16.609375,
+          "top": 395.015625,
+          "right": 1270,
+          "bottom": 411.625,
+          "left": 989
+        },
+        "textRects": [
+          {
+            "x": 989,
+            "y": 395.015625,
+            "width": 158.8125,
+            "height": 15,
+            "top": 395.015625,
+            "right": 1147.8125,
+            "bottom": 410.015625,
+            "left": 989
+          }
+        ],
+        "clip": {
+          "left": 979,
+          "top": 48,
+          "right": 1280,
+          "bottom": 376.015625
+        },
+        "visible": true,
+        "clipped": true
+      },
+      "faults": {
+        "text": "Critical · speed limited · slow turns",
+        "parent": "",
+        "rect": {
+          "x": 991,
+          "y": 437.015625,
+          "width": 277,
+          "height": 15.59375,
+          "top": 437.015625,
+          "right": 1268,
+          "bottom": 452.609375,
+          "left": 991
+        },
+        "textRects": [
+          {
+            "x": 991,
+            "y": 436.015625,
+            "width": 276.8125,
+            "height": 16,
+            "top": 436.015625,
+            "right": 1267.8125,
+            "bottom": 452.015625,
+            "left": 991
+          }
+        ],
+        "clip": {
+          "left": 976,
+          "top": 48,
+          "right": 1280,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      }
+    },
+    {
+      "name": "1440-crew",
+      "clock": "16:07",
+      "paused": true,
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1108.8125,
+        "height": 689.609375,
+        "top": 48,
+        "right": 1108.8125,
+        "bottom": 737.609375,
+        "left": 0
+      },
+      "dock": {
+        "x": 1111.8125,
+        "y": 542.015625,
+        "width": 328.1875,
+        "height": 195.59375,
+        "top": 542.015625,
+        "right": 1440,
+        "bottom": 737.609375,
+        "left": 1111.8125
+      },
+      "roll": {
+        "x": 1111.8125,
+        "y": 48,
+        "width": 328.1875,
+        "height": 494.015625,
+        "top": 48,
+        "right": 1440,
+        "bottom": 542.015625,
+        "left": 1111.8125
+      },
+      "scroll": 0,
+      "priority": "-1",
+      "priorityBox": {
+        "x": 1315,
+        "y": 705.609375,
+        "width": 113,
+        "height": 27,
+        "top": 705.609375,
+        "right": 1428,
+        "bottom": 732.609375,
+        "left": 1315
+      },
+      "reachable": true,
+      "repairEffect": {
+        "text": "Drive · restore normal speed",
+        "parent": "battle",
+        "rect": {
+          "x": 1124.8125,
+          "y": 483.359375,
+          "width": 302.1875,
+          "height": 16.609375,
+          "top": 483.359375,
+          "right": 1427,
+          "bottom": 499.96875,
+          "left": 1124.8125
+        },
+        "textRects": [
+          {
+            "x": 1124.8125,
+            "y": 483.359375,
+            "width": 163.671875,
+            "height": 15,
+            "top": 483.359375,
+            "right": 1288.484375,
+            "bottom": 498.359375,
+            "left": 1124.8125
+          }
+        ],
+        "clip": {
+          "left": 1111.8125,
+          "top": 48,
+          "right": 1440,
+          "bottom": 542.015625
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "faults": {
+        "text": "Critical · speed limited · slow turns",
+        "parent": "",
+        "rect": {
+          "x": 1123.8125,
+          "y": 603.015625,
+          "width": 304.1875,
+          "height": 15.59375,
+          "top": 603.015625,
+          "right": 1428,
+          "bottom": 618.609375,
+          "left": 1123.8125
+        },
+        "textRects": [
+          {
+            "x": 1123.8125,
+            "y": 602.015625,
+            "width": 276.8125,
+            "height": 16,
+            "top": 602.015625,
+            "right": 1400.625,
+            "bottom": 618.015625,
+            "left": 1123.8125
+          }
+        ],
+        "clip": {
+          "left": 1108.8125,
+          "top": 48,
+          "right": 1440,
+          "bottom": 737.609375
+        },
+        "visible": true,
+        "clipped": false
+      }
+    },
+    {
+      "name": "1440-drive",
+      "clock": "16:07",
+      "paused": true,
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1108.8125,
+        "height": 689.609375,
+        "top": 48,
+        "right": 1108.8125,
+        "bottom": 737.609375,
+        "left": 0
+      },
+      "dock": {
+        "x": 1111.8125,
+        "y": 542.015625,
+        "width": 328.1875,
+        "height": 195.59375,
+        "top": 542.015625,
+        "right": 1440,
+        "bottom": 737.609375,
+        "left": 1111.8125
+      },
+      "roll": {
+        "x": 1111.8125,
+        "y": 48,
+        "width": 328.1875,
+        "height": 494.015625,
+        "top": 48,
+        "right": 1440,
+        "bottom": 542.015625,
+        "left": 1111.8125
+      },
+      "scroll": 0,
+      "priority": "0",
+      "priorityBox": {
+        "x": 1315,
+        "y": 705.609375,
+        "width": 113,
+        "height": 27,
+        "top": 705.609375,
+        "right": 1428,
+        "bottom": 732.609375,
+        "left": 1315
+      },
+      "reachable": true,
+      "repairEffect": {
+        "text": "Drive · restore normal speed",
+        "parent": "battle",
+        "rect": {
+          "x": 1124.8125,
+          "y": 483.359375,
+          "width": 302.1875,
+          "height": 16.609375,
+          "top": 483.359375,
+          "right": 1427,
+          "bottom": 499.96875,
+          "left": 1124.8125
+        },
+        "textRects": [
+          {
+            "x": 1124.8125,
+            "y": 483.359375,
+            "width": 163.671875,
+            "height": 15,
+            "top": 483.359375,
+            "right": 1288.484375,
+            "bottom": 498.359375,
+            "left": 1124.8125
+          }
+        ],
+        "clip": {
+          "left": 1111.8125,
+          "top": 48,
+          "right": 1440,
+          "bottom": 542.015625
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "faults": {
+        "text": "Critical · speed limited · slow turns",
+        "parent": "",
+        "rect": {
+          "x": 1123.8125,
+          "y": 603.015625,
+          "width": 304.1875,
+          "height": 15.59375,
+          "top": 603.015625,
+          "right": 1428,
+          "bottom": 618.609375,
+          "left": 1123.8125
+        },
+        "textRects": [
+          {
+            "x": 1123.8125,
+            "y": 602.015625,
+            "width": 276.8125,
+            "height": 16,
+            "top": 602.015625,
+            "right": 1400.625,
+            "bottom": 618.015625,
+            "left": 1123.8125
+          }
+        ],
+        "clip": {
+          "left": 1108.8125,
+          "top": 48,
+          "right": 1440,
+          "bottom": 737.609375
+        },
+        "visible": true,
+        "clipped": false
+      }
+    },
+    {
+      "name": "1440-helm",
+      "clock": "16:07",
+      "paused": true,
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1108.8125,
+        "height": 689.609375,
+        "top": 48,
+        "right": 1108.8125,
+        "bottom": 737.609375,
+        "left": 0
+      },
+      "dock": {
+        "x": 1111.8125,
+        "y": 542.015625,
+        "width": 328.1875,
+        "height": 195.59375,
+        "top": 542.015625,
+        "right": 1440,
+        "bottom": 737.609375,
+        "left": 1111.8125
+      },
+      "roll": {
+        "x": 1111.8125,
+        "y": 48,
+        "width": 328.1875,
+        "height": 494.015625,
+        "top": 48,
+        "right": 1440,
+        "bottom": 542.015625,
+        "left": 1111.8125
+      },
+      "scroll": 0,
+      "priority": "1",
+      "priorityBox": {
+        "x": 1315,
+        "y": 705.609375,
+        "width": 113,
+        "height": 27,
+        "top": 705.609375,
+        "right": 1428,
+        "bottom": 732.609375,
+        "left": 1315
+      },
+      "reachable": true,
+      "repairEffect": {
+        "text": "Helm · restore normal turns",
+        "parent": "battle",
+        "rect": {
+          "x": 1124.8125,
+          "y": 483.359375,
+          "width": 302.1875,
+          "height": 16.609375,
+          "top": 483.359375,
+          "right": 1427,
+          "bottom": 499.96875,
+          "left": 1124.8125
+        },
+        "textRects": [
+          {
+            "x": 1124.8125,
+            "y": 483.359375,
+            "width": 158.8125,
+            "height": 15,
+            "top": 483.359375,
+            "right": 1283.625,
+            "bottom": 498.359375,
+            "left": 1124.8125
+          }
+        ],
+        "clip": {
+          "left": 1111.8125,
+          "top": 48,
+          "right": 1440,
+          "bottom": 542.015625
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "faults": {
+        "text": "Critical · speed limited · slow turns",
+        "parent": "",
+        "rect": {
+          "x": 1123.8125,
+          "y": 603.015625,
+          "width": 304.1875,
+          "height": 15.59375,
+          "top": 603.015625,
+          "right": 1428,
+          "bottom": 618.609375,
+          "left": 1123.8125
+        },
+        "textRects": [
+          {
+            "x": 1123.8125,
+            "y": 602.015625,
+            "width": 276.8125,
+            "height": 16,
+            "top": 602.015625,
+            "right": 1400.625,
+            "bottom": 618.015625,
+            "left": 1123.8125
+          }
+        ],
+        "clip": {
+          "left": 1108.8125,
+          "top": 48,
+          "right": 1440,
+          "bottom": 737.609375
+        },
+        "visible": true,
+        "clipped": false
+      }
+    },
+    {
+      "name": "1440-resumed",
+      "clock": "16:08",
+      "paused": true,
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1108.8125,
+        "height": 689.609375,
+        "top": 48,
+        "right": 1108.8125,
+        "bottom": 737.609375,
+        "left": 0
+      },
+      "dock": {
+        "x": 1111.8125,
+        "y": 542.015625,
+        "width": 328.1875,
+        "height": 195.59375,
+        "top": 542.015625,
+        "right": 1440,
+        "bottom": 737.609375,
+        "left": 1111.8125
+      },
+      "roll": {
+        "x": 1111.8125,
+        "y": 48,
+        "width": 328.1875,
+        "height": 494.015625,
+        "top": 48,
+        "right": 1440,
+        "bottom": 542.015625,
+        "left": 1111.8125
+      },
+      "scroll": 0,
+      "priority": "1",
+      "priorityBox": {
+        "x": 1315,
+        "y": 705.609375,
+        "width": 113,
+        "height": 27,
+        "top": 705.609375,
+        "right": 1428,
+        "bottom": 732.609375,
+        "left": 1315
+      },
+      "reachable": true,
+      "repairEffect": {
+        "text": "Helm · restore normal turns",
+        "parent": "battle",
+        "rect": {
+          "x": 1124.8125,
+          "y": 483.359375,
+          "width": 302.1875,
+          "height": 16.609375,
+          "top": 483.359375,
+          "right": 1427,
+          "bottom": 499.96875,
+          "left": 1124.8125
+        },
+        "textRects": [
+          {
+            "x": 1124.8125,
+            "y": 483.359375,
+            "width": 158.8125,
+            "height": 15,
+            "top": 483.359375,
+            "right": 1283.625,
+            "bottom": 498.359375,
+            "left": 1124.8125
+          }
+        ],
+        "clip": {
+          "left": 1111.8125,
+          "top": 48,
+          "right": 1440,
+          "bottom": 542.015625
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "faults": {
+        "text": "Critical · speed limited · slow turns",
+        "parent": "",
+        "rect": {
+          "x": 1123.8125,
+          "y": 603.015625,
+          "width": 304.1875,
+          "height": 15.59375,
+          "top": 603.015625,
+          "right": 1428,
+          "bottom": 618.609375,
+          "left": 1123.8125
+        },
+        "textRects": [
+          {
+            "x": 1123.8125,
+            "y": 602.015625,
+            "width": 276.8125,
+            "height": 16,
+            "top": 602.015625,
+            "right": 1400.625,
+            "bottom": 618.015625,
+            "left": 1123.8125
+          }
+        ],
+        "clip": {
+          "left": 1108.8125,
+          "top": 48,
+          "right": 1440,
+          "bottom": 737.609375
+        },
+        "visible": true,
+        "clipped": false
+      }
+    }
+  ],
+  "issues": [
+    "1152-crew repairEffect clipped",
+    "1152-drive repairEffect clipped",
+    "1152-helm repairEffect clipped",
+    "1152-resumed repairEffect clipped",
+    "1280-crew repairEffect clipped",
+    "1280-drive repairEffect clipped",
+    "1280-helm repairEffect clipped",
+    "1280-resumed repairEffect clipped"
+  ],
+  "errors": []
+}

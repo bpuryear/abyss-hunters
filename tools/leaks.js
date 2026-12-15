@@ -34,7 +34,7 @@ try{
    await p.screenshot({path:'results/leaks-'+version+'.png'})
    assert.deepEqual(errors,[])
    if(version==='old'){await p.close();continue}
-   assert.match(await p.innerText('#repairEffect'),/normal speed/)
+   assert.match(await p.innerText('#repairEffect'),/lift the module speed limit/)
    assert.match(await p.innerText('[data-act=repair]'),/2 left/)
    await p.selectOption('#priority','2')
    assert.match(await p.innerText('#repairEffect'),/depth control/)

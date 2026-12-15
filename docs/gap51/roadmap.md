@@ -27,6 +27,8 @@
 
 **Live traffic in 0.71** · [Crossing 145](../PLAYTESTS.md#071--passage-traffic) now distinguishes current occupancy from permission to hold. The same observed gap previously appeared on approach and departure. The chart shows direction and Compare routes shows distance. A staged test showed that even a successful wait for traffic can consume the remaining time before flooding overwhelms the boat. Next test players' understanding of these concurrent clocks. At 09:03, 15:42 and 16:07 ask first-time players to identify the current obstruction and whether time inside counts, without opening a manual. Seek nine correct answers out of ten per checkpoint within twenty seconds and zero unintended course changes. This human test is pending.
 
+**Flooding decisions in 0.72** · [Crossing 145 at 16:07](../PLAYTESTS.md#072--flooding-decisions) now exposes how crew orders can change survival during a passage delay. Under current conditions a 60-second repair loses the boat after 24 seconds. Continuous pumping holds the water level through the forecast. The next usability test should ask players to explain both outcomes before acting and verify that they understand when the forecast will change. The competing cost is less scroll space for orders at larger text sizes.
+
 # Why the current game feels thin
 
 Open ocean gives away most of the situation at the start. The roster supplies the answers, the objective is usually settled early under the tested script, and much of the remaining trip is spent executing a return. The game has detailed controls for individual moments. It rarely asks the captain to reconsider an earlier commitment.

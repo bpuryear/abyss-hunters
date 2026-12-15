@@ -128,7 +128,7 @@ export function mountHelm(container,command){
       const {percent,level,trend}=water
       const risk=s.single&&breachRisk(b.own)
       bilge.firstChild.textContent=trend==='Lost'?'Water 100% · Lost':
-        risk?level+' '+trend+' · Next breach fatal':'Water '+level+' · '+trend
+        risk?'Water '+level+' '+trend+' · Breach fatal':'Water '+level+' · '+trend
       bilge.classList.toggle('danger',!!risk)
       bilge.lastChild.firstChild.style.width=percent+'%'
       bilge.classList.toggle('rising',trend==='Rising'||percent>=70)
@@ -137,7 +137,7 @@ export function mountHelm(container,command){
       pump.textContent=b.pumping?'Stop pump':'Pump · '+pumpLimit+' kn'
       pump.title=b.pumping?'Stop pumps and resume the ordered speed (B)':'Slow flooding at up to '+pumpLimit+' kn. Leaks remain until repaired (B)'
     }
-    repair.title='Use one kit to '+(b?.pumping?'stop pumps and engines':'stop engines')+' and assign the crew to repairs for one minute'
+    repair.title='Use one kit to '+(b?.pumping?'stop pumps and engines':'stop engines')+' for 60 s. Set speed again after repair.'
     repair.disabled=!!b?.patch?.remaining||!!s.repairing||!s.repairs||s.hull===100&&!leak
     repair.textContent=b?.patch?.remaining?'Crew busy':s.repairing?'Repairing '+s.repairing+' s':
       !s.repairs?'No kits':b&&floodRisk(s)?'Repair risk':'Repair · '+s.repairs+' left'

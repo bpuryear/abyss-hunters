@@ -92,11 +92,11 @@ try{
   await click('fold')
   const open=await shot('unfolded')
   assert.equal(open.map.width,initial.map.width)
-  const refs=await p.evaluateHandle(()=>['#faults','#cutaway','[data-act=log]','#detailOrder'].map(q=>document.querySelector(q)))
+  const refs=await p.evaluateHandle(()=>['#faults','#cutaway','[data-act=log]','#detailOrder','#repairEffect'].map(q=>document.querySelector(q)))
   async function verifyParents(exterior){
-    const checks=await refs.evaluate(([faults,cutaway,log,detail],exterior)=>{
+    const checks=await refs.evaluate(([faults,cutaway,log,detail,effect],exterior)=>{
       const host=exterior?'#stage #battle':'#hullDock [data-act=inspectHullDamage]'
-      const tests=[[faults,'#faults',host],[cutaway,'#cutaway',host],[log,'[data-act=log]',exterior?'article.log':'#hullDock'],[detail,'#detailOrder',exterior?'#stage #battle':'#hullDock']]
+      const tests=[[faults,'#faults',host],[cutaway,'#cutaway',host],[log,'[data-act=log]',exterior?'article.log':'#hullDock'],[effect,'#repairEffect',exterior?'#stage #battle':'#hullDock'],[detail,'#detailOrder',exterior?'#stage #battle':'#hullDock']]
       return tests.map(([node,key,parent])=>({key,parent,correct:node.isConnected&&node.parentElement.matches(parent)&&document.querySelectorAll(key).length===1&&document.querySelector(key)===node}))
     },exterior)
     console.log(exterior?'External':'Chart',checks)

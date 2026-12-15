@@ -50,6 +50,23 @@ export function waterPreview(s,action,assignment){
   const kits=copy.repairs-Number(repair||action==='patch')
   return {own,stall,drained,kits,kitAt,peak,peakAt,support:copy.battle.support,...reading(own,working,pumping)}
 }
+// Both columns assume an immediate order. The pump action toggles in
+// waterPreview, so leave a running pump alone to model continued pumping.
+export function repairOutlook(s){
+  const b=s.battle
+  if(!s.single||s.result||s.repairing||!s.repairs||b.patch?.remaining||
+      !waterReadout(b.own).leak||s.time>=s.deadline)return
+  const seconds=Math.min(60,s.deadline-s.time)
+  const pump=waterPreview(s,b.pumping?undefined:'pump')
+  const repair=waterPreview(s,b.priority??-1)
+  const result=p=>p.lost?'Sinks in '+p.lost+'s':
+    !waterReadout(p.own).leak?'Sealed · '+p.level+' water':
+    p.level+' water in '+seconds+'s'
+  const late=seconds<60&&!repair.lost
+  return {seconds,pump:result(pump),repair:late?'Past deadline':result(repair),
+    late,pumpLost:!!pump.lost,repairLost:!!repair.lost}
+}
+
 // A support draft is local to the paused sheet. Use the ordinary order
 // validation on a copy, including when checking an emergency patch.
 export function withSupport(s,job){

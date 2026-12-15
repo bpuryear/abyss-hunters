@@ -1,0 +1,2810 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "0fce95b68b9283622bb6941a7140eb94a775529f47e9eb3ec0a53503d6afc542",
+  "seed": 145,
+  "time": 967,
+  "steps": [
+    {
+      "name": "1152-crew",
+      "clock": "16:07",
+      "paused": true,
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 848,
+        "height": 509.609375,
+        "top": 48,
+        "right": 848,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "dock": {
+        "x": 851,
+        "y": 360.640625,
+        "width": 301,
+        "height": 196.96875,
+        "top": 360.640625,
+        "right": 1152,
+        "bottom": 557.609375,
+        "left": 851
+      },
+      "roll": {
+        "x": 851,
+        "y": 48,
+        "width": 301,
+        "height": 312.640625,
+        "top": 48,
+        "right": 1152,
+        "bottom": 360.640625,
+        "left": 851
+      },
+      "scroll": 0,
+      "priority": "-1",
+      "priorityBox": {
+        "x": 1027,
+        "y": 484.125,
+        "width": 113,
+        "height": 27,
+        "top": 484.125,
+        "right": 1140,
+        "bottom": 511.125,
+        "left": 1027
+      },
+      "reachable": true,
+      "outlook": {
+        "text": "Pump · 4 kn max96% water in 60s\n  Repair · 60s stopSinks in 24s",
+        "parent": "hullDock",
+        "rect": {
+          "x": 863,
+          "y": 515.125,
+          "width": 277,
+          "height": 37.484375,
+          "top": 515.125,
+          "right": 1140,
+          "bottom": 552.609375,
+          "left": 863
+        },
+        "textRects": [
+          {
+            "x": 863,
+            "y": 520.125,
+            "width": 138.5,
+            "height": 32.484375,
+            "top": 520.125,
+            "right": 1001.5,
+            "bottom": 552.609375,
+            "left": 863
+          },
+          {
+            "x": 863,
+            "y": 520.125,
+            "width": 91.5,
+            "height": 15,
+            "top": 520.125,
+            "right": 954.5,
+            "bottom": 535.125,
+            "left": 863
+          },
+          {
+            "x": 863,
+            "y": 535.71875,
+            "width": 109.171875,
+            "height": 16,
+            "top": 535.71875,
+            "right": 972.171875,
+            "bottom": 551.71875,
+            "left": 863
+          },
+          {
+            "x": 1001.5,
+            "y": 520.125,
+            "width": 138.5,
+            "height": 32.484375,
+            "top": 520.125,
+            "right": 1140,
+            "bottom": 552.609375,
+            "left": 1001.5
+          },
+          {
+            "x": 1012.5,
+            "y": 520.125,
+            "width": 93.375,
+            "height": 15,
+            "top": 520.125,
+            "right": 1105.875,
+            "bottom": 535.125,
+            "left": 1012.5
+          },
+          {
+            "x": 1012.5,
+            "y": 535.71875,
+            "width": 73.90625,
+            "height": 16,
+            "top": 535.71875,
+            "right": 1086.40625,
+            "bottom": 551.71875,
+            "left": 1012.5
+          }
+        ],
+        "clip": {
+          "left": 848,
+          "top": 48,
+          "right": 1152,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "repairEffect": {
+        "text": "Drive · lift the module speed limit",
+        "parent": "hullDock",
+        "rect": {
+          "x": 863,
+          "y": 462.234375,
+          "width": 277,
+          "height": 16.890625,
+          "top": 462.234375,
+          "right": 1140,
+          "bottom": 479.125,
+          "left": 863
+        },
+        "textRects": [
+          {
+            "x": 863,
+            "y": 462.234375,
+            "width": 196.4375,
+            "height": 16,
+            "top": 462.234375,
+            "right": 1059.4375,
+            "bottom": 478.234375,
+            "left": 863
+          }
+        ],
+        "clip": {
+          "left": 848,
+          "top": 48,
+          "right": 1152,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "faults": {
+        "text": "Critical · speed limited · slow turns",
+        "parent": "",
+        "rect": {
+          "x": 863,
+          "y": 392.640625,
+          "width": 277,
+          "height": 15.59375,
+          "top": 392.640625,
+          "right": 1140,
+          "bottom": 408.234375,
+          "left": 863
+        },
+        "textRects": [
+          {
+            "x": 863,
+            "y": 391.640625,
+            "width": 276.8125,
+            "height": 16,
+            "top": 391.640625,
+            "right": 1139.8125,
+            "bottom": 407.640625,
+            "left": 863
+          }
+        ],
+        "clip": {
+          "left": 848,
+          "top": 48,
+          "right": 1152,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      }
+    },
+    {
+      "name": "1152-drive",
+      "clock": "16:07",
+      "paused": true,
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 848,
+        "height": 509.609375,
+        "top": 48,
+        "right": 848,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "dock": {
+        "x": 851,
+        "y": 360.640625,
+        "width": 301,
+        "height": 196.96875,
+        "top": 360.640625,
+        "right": 1152,
+        "bottom": 557.609375,
+        "left": 851
+      },
+      "roll": {
+        "x": 851,
+        "y": 48,
+        "width": 301,
+        "height": 312.640625,
+        "top": 48,
+        "right": 1152,
+        "bottom": 360.640625,
+        "left": 851
+      },
+      "scroll": 0,
+      "priority": "0",
+      "priorityBox": {
+        "x": 1027,
+        "y": 484.125,
+        "width": 113,
+        "height": 27,
+        "top": 484.125,
+        "right": 1140,
+        "bottom": 511.125,
+        "left": 1027
+      },
+      "reachable": true,
+      "outlook": {
+        "text": "Pump · 4 kn max96% water in 60s\n  Repair · 60s stopSinks in 24s",
+        "parent": "hullDock",
+        "rect": {
+          "x": 863,
+          "y": 515.125,
+          "width": 277,
+          "height": 37.484375,
+          "top": 515.125,
+          "right": 1140,
+          "bottom": 552.609375,
+          "left": 863
+        },
+        "textRects": [
+          {
+            "x": 863,
+            "y": 520.125,
+            "width": 138.5,
+            "height": 32.484375,
+            "top": 520.125,
+            "right": 1001.5,
+            "bottom": 552.609375,
+            "left": 863
+          },
+          {
+            "x": 863,
+            "y": 520.125,
+            "width": 91.5,
+            "height": 15,
+            "top": 520.125,
+            "right": 954.5,
+            "bottom": 535.125,
+            "left": 863
+          },
+          {
+            "x": 863,
+            "y": 535.71875,
+            "width": 109.171875,
+            "height": 16,
+            "top": 535.71875,
+            "right": 972.171875,
+            "bottom": 551.71875,
+            "left": 863
+          },
+          {
+            "x": 1001.5,
+            "y": 520.125,
+            "width": 138.5,
+            "height": 32.484375,
+            "top": 520.125,
+            "right": 1140,
+            "bottom": 552.609375,
+            "left": 1001.5
+          },
+          {
+            "x": 1012.5,
+            "y": 520.125,
+            "width": 93.375,
+            "height": 15,
+            "top": 520.125,
+            "right": 1105.875,
+            "bottom": 535.125,
+            "left": 1012.5
+          },
+          {
+            "x": 1012.5,
+            "y": 535.71875,
+            "width": 73.90625,
+            "height": 16,
+            "top": 535.71875,
+            "right": 1086.40625,
+            "bottom": 551.71875,
+            "left": 1012.5
+          }
+        ],
+        "clip": {
+          "left": 848,
+          "top": 48,
+          "right": 1152,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "repairEffect": {
+        "text": "Drive · lift the module speed limit",
+        "parent": "hullDock",
+        "rect": {
+          "x": 863,
+          "y": 462.234375,
+          "width": 277,
+          "height": 16.890625,
+          "top": 462.234375,
+          "right": 1140,
+          "bottom": 479.125,
+          "left": 863
+        },
+        "textRects": [
+          {
+            "x": 863,
+            "y": 462.234375,
+            "width": 196.4375,
+            "height": 16,
+            "top": 462.234375,
+            "right": 1059.4375,
+            "bottom": 478.234375,
+            "left": 863
+          }
+        ],
+        "clip": {
+          "left": 848,
+          "top": 48,
+          "right": 1152,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "faults": {
+        "text": "Critical · speed limited · slow turns",
+        "parent": "",
+        "rect": {
+          "x": 863,
+          "y": 392.640625,
+          "width": 277,
+          "height": 15.59375,
+          "top": 392.640625,
+          "right": 1140,
+          "bottom": 408.234375,
+          "left": 863
+        },
+        "textRects": [
+          {
+            "x": 863,
+            "y": 391.640625,
+            "width": 276.8125,
+            "height": 16,
+            "top": 391.640625,
+            "right": 1139.8125,
+            "bottom": 407.640625,
+            "left": 863
+          }
+        ],
+        "clip": {
+          "left": 848,
+          "top": 48,
+          "right": 1152,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      }
+    },
+    {
+      "name": "1152-helm",
+      "clock": "16:07",
+      "paused": true,
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 848,
+        "height": 509.609375,
+        "top": 48,
+        "right": 848,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "dock": {
+        "x": 851,
+        "y": 360.640625,
+        "width": 301,
+        "height": 196.96875,
+        "top": 360.640625,
+        "right": 1152,
+        "bottom": 557.609375,
+        "left": 851
+      },
+      "roll": {
+        "x": 851,
+        "y": 48,
+        "width": 301,
+        "height": 312.640625,
+        "top": 48,
+        "right": 1152,
+        "bottom": 360.640625,
+        "left": 851
+      },
+      "scroll": 0,
+      "priority": "1",
+      "priorityBox": {
+        "x": 1027,
+        "y": 484.125,
+        "width": 113,
+        "height": 27,
+        "top": 484.125,
+        "right": 1140,
+        "bottom": 511.125,
+        "left": 1027
+      },
+      "reachable": true,
+      "outlook": {
+        "text": "Pump · 4 kn max96% water in 60s\n  Repair · 60s stopSinks in 24s",
+        "parent": "hullDock",
+        "rect": {
+          "x": 863,
+          "y": 515.125,
+          "width": 277,
+          "height": 37.484375,
+          "top": 515.125,
+          "right": 1140,
+          "bottom": 552.609375,
+          "left": 863
+        },
+        "textRects": [
+          {
+            "x": 863,
+            "y": 520.125,
+            "width": 138.5,
+            "height": 32.484375,
+            "top": 520.125,
+            "right": 1001.5,
+            "bottom": 552.609375,
+            "left": 863
+          },
+          {
+            "x": 863,
+            "y": 520.125,
+            "width": 91.5,
+            "height": 15,
+            "top": 520.125,
+            "right": 954.5,
+            "bottom": 535.125,
+            "left": 863
+          },
+          {
+            "x": 863,
+            "y": 535.71875,
+            "width": 109.171875,
+            "height": 16,
+            "top": 535.71875,
+            "right": 972.171875,
+            "bottom": 551.71875,
+            "left": 863
+          },
+          {
+            "x": 1001.5,
+            "y": 520.125,
+            "width": 138.5,
+            "height": 32.484375,
+            "top": 520.125,
+            "right": 1140,
+            "bottom": 552.609375,
+            "left": 1001.5
+          },
+          {
+            "x": 1012.5,
+            "y": 520.125,
+            "width": 93.375,
+            "height": 15,
+            "top": 520.125,
+            "right": 1105.875,
+            "bottom": 535.125,
+            "left": 1012.5
+          },
+          {
+            "x": 1012.5,
+            "y": 535.71875,
+            "width": 73.90625,
+            "height": 16,
+            "top": 535.71875,
+            "right": 1086.40625,
+            "bottom": 551.71875,
+            "left": 1012.5
+          }
+        ],
+        "clip": {
+          "left": 848,
+          "top": 48,
+          "right": 1152,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "repairEffect": {
+        "text": "Helm · restore normal turns",
+        "parent": "hullDock",
+        "rect": {
+          "x": 863,
+          "y": 462.234375,
+          "width": 277,
+          "height": 16.890625,
+          "top": 462.234375,
+          "right": 1140,
+          "bottom": 479.125,
+          "left": 863
+        },
+        "textRects": [
+          {
+            "x": 863,
+            "y": 462.234375,
+            "width": 163.75,
+            "height": 16,
+            "top": 462.234375,
+            "right": 1026.75,
+            "bottom": 478.234375,
+            "left": 863
+          }
+        ],
+        "clip": {
+          "left": 848,
+          "top": 48,
+          "right": 1152,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "faults": {
+        "text": "Critical · speed limited · slow turns",
+        "parent": "",
+        "rect": {
+          "x": 863,
+          "y": 392.640625,
+          "width": 277,
+          "height": 15.59375,
+          "top": 392.640625,
+          "right": 1140,
+          "bottom": 408.234375,
+          "left": 863
+        },
+        "textRects": [
+          {
+            "x": 863,
+            "y": 391.640625,
+            "width": 276.8125,
+            "height": 16,
+            "top": 391.640625,
+            "right": 1139.8125,
+            "bottom": 407.640625,
+            "left": 863
+          }
+        ],
+        "clip": {
+          "left": 848,
+          "top": 48,
+          "right": 1152,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      }
+    },
+    {
+      "name": "1152-resumed",
+      "clock": "16:08",
+      "paused": true,
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 848,
+        "height": 509.609375,
+        "top": 48,
+        "right": 848,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "dock": {
+        "x": 851,
+        "y": 360.640625,
+        "width": 301,
+        "height": 196.96875,
+        "top": 360.640625,
+        "right": 1152,
+        "bottom": 557.609375,
+        "left": 851
+      },
+      "roll": {
+        "x": 851,
+        "y": 48,
+        "width": 301,
+        "height": 312.640625,
+        "top": 48,
+        "right": 1152,
+        "bottom": 360.640625,
+        "left": 851
+      },
+      "scroll": 0,
+      "priority": "1",
+      "priorityBox": {
+        "x": 1027,
+        "y": 484.125,
+        "width": 113,
+        "height": 27,
+        "top": 484.125,
+        "right": 1140,
+        "bottom": 511.125,
+        "left": 1027
+      },
+      "reachable": true,
+      "outlook": {
+        "text": "Pump · 4 kn max96% water in 60s\n  Repair · 60s stopSinks in 21s",
+        "parent": "hullDock",
+        "rect": {
+          "x": 863,
+          "y": 515.125,
+          "width": 277,
+          "height": 37.484375,
+          "top": 515.125,
+          "right": 1140,
+          "bottom": 552.609375,
+          "left": 863
+        },
+        "textRects": [
+          {
+            "x": 863,
+            "y": 520.125,
+            "width": 138.5,
+            "height": 32.484375,
+            "top": 520.125,
+            "right": 1001.5,
+            "bottom": 552.609375,
+            "left": 863
+          },
+          {
+            "x": 863,
+            "y": 520.125,
+            "width": 91.5,
+            "height": 15,
+            "top": 520.125,
+            "right": 954.5,
+            "bottom": 535.125,
+            "left": 863
+          },
+          {
+            "x": 863,
+            "y": 535.71875,
+            "width": 109.171875,
+            "height": 16,
+            "top": 535.71875,
+            "right": 972.171875,
+            "bottom": 551.71875,
+            "left": 863
+          },
+          {
+            "x": 1001.5,
+            "y": 520.125,
+            "width": 138.5,
+            "height": 32.484375,
+            "top": 520.125,
+            "right": 1140,
+            "bottom": 552.609375,
+            "left": 1001.5
+          },
+          {
+            "x": 1012.5,
+            "y": 520.125,
+            "width": 93.375,
+            "height": 15,
+            "top": 520.125,
+            "right": 1105.875,
+            "bottom": 535.125,
+            "left": 1012.5
+          },
+          {
+            "x": 1012.5,
+            "y": 535.71875,
+            "width": 71.546875,
+            "height": 16,
+            "top": 535.71875,
+            "right": 1084.046875,
+            "bottom": 551.71875,
+            "left": 1012.5
+          }
+        ],
+        "clip": {
+          "left": 848,
+          "top": 48,
+          "right": 1152,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "repairEffect": {
+        "text": "Helm · restore normal turns",
+        "parent": "hullDock",
+        "rect": {
+          "x": 863,
+          "y": 462.234375,
+          "width": 277,
+          "height": 16.890625,
+          "top": 462.234375,
+          "right": 1140,
+          "bottom": 479.125,
+          "left": 863
+        },
+        "textRects": [
+          {
+            "x": 863,
+            "y": 462.234375,
+            "width": 163.75,
+            "height": 16,
+            "top": 462.234375,
+            "right": 1026.75,
+            "bottom": 478.234375,
+            "left": 863
+          }
+        ],
+        "clip": {
+          "left": 848,
+          "top": 48,
+          "right": 1152,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "faults": {
+        "text": "Critical · speed limited · slow turns",
+        "parent": "",
+        "rect": {
+          "x": 863,
+          "y": 392.640625,
+          "width": 277,
+          "height": 15.59375,
+          "top": 392.640625,
+          "right": 1140,
+          "bottom": 408.234375,
+          "left": 863
+        },
+        "textRects": [
+          {
+            "x": 863,
+            "y": 391.640625,
+            "width": 276.8125,
+            "height": 16,
+            "top": 391.640625,
+            "right": 1139.8125,
+            "bottom": 407.640625,
+            "left": 863
+          }
+        ],
+        "clip": {
+          "left": 848,
+          "top": 48,
+          "right": 1152,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      }
+    },
+    {
+      "name": "1280-crew",
+      "clock": "16:07",
+      "paused": true,
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 509.609375,
+        "top": 48,
+        "right": 976,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "dock": {
+        "x": 979,
+        "y": 360.640625,
+        "width": 301,
+        "height": 196.96875,
+        "top": 360.640625,
+        "right": 1280,
+        "bottom": 557.609375,
+        "left": 979
+      },
+      "roll": {
+        "x": 979,
+        "y": 48,
+        "width": 301,
+        "height": 312.640625,
+        "top": 48,
+        "right": 1280,
+        "bottom": 360.640625,
+        "left": 979
+      },
+      "scroll": 0,
+      "priority": "-1",
+      "priorityBox": {
+        "x": 1155,
+        "y": 484.125,
+        "width": 113,
+        "height": 27,
+        "top": 484.125,
+        "right": 1268,
+        "bottom": 511.125,
+        "left": 1155
+      },
+      "reachable": true,
+      "outlook": {
+        "text": "Pump · 4 kn max96% water in 60s\n  Repair · 60s stopSinks in 24s",
+        "parent": "hullDock",
+        "rect": {
+          "x": 991,
+          "y": 515.125,
+          "width": 277,
+          "height": 37.484375,
+          "top": 515.125,
+          "right": 1268,
+          "bottom": 552.609375,
+          "left": 991
+        },
+        "textRects": [
+          {
+            "x": 991,
+            "y": 520.125,
+            "width": 138.5,
+            "height": 32.484375,
+            "top": 520.125,
+            "right": 1129.5,
+            "bottom": 552.609375,
+            "left": 991
+          },
+          {
+            "x": 991,
+            "y": 520.125,
+            "width": 91.5,
+            "height": 15,
+            "top": 520.125,
+            "right": 1082.5,
+            "bottom": 535.125,
+            "left": 991
+          },
+          {
+            "x": 991,
+            "y": 535.71875,
+            "width": 109.171875,
+            "height": 16,
+            "top": 535.71875,
+            "right": 1100.171875,
+            "bottom": 551.71875,
+            "left": 991
+          },
+          {
+            "x": 1129.5,
+            "y": 520.125,
+            "width": 138.5,
+            "height": 32.484375,
+            "top": 520.125,
+            "right": 1268,
+            "bottom": 552.609375,
+            "left": 1129.5
+          },
+          {
+            "x": 1140.5,
+            "y": 520.125,
+            "width": 93.375,
+            "height": 15,
+            "top": 520.125,
+            "right": 1233.875,
+            "bottom": 535.125,
+            "left": 1140.5
+          },
+          {
+            "x": 1140.5,
+            "y": 535.71875,
+            "width": 73.90625,
+            "height": 16,
+            "top": 535.71875,
+            "right": 1214.40625,
+            "bottom": 551.71875,
+            "left": 1140.5
+          }
+        ],
+        "clip": {
+          "left": 976,
+          "top": 48,
+          "right": 1280,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "repairEffect": {
+        "text": "Drive · lift the module speed limit",
+        "parent": "hullDock",
+        "rect": {
+          "x": 991,
+          "y": 462.234375,
+          "width": 277,
+          "height": 16.890625,
+          "top": 462.234375,
+          "right": 1268,
+          "bottom": 479.125,
+          "left": 991
+        },
+        "textRects": [
+          {
+            "x": 991,
+            "y": 462.234375,
+            "width": 196.4375,
+            "height": 16,
+            "top": 462.234375,
+            "right": 1187.4375,
+            "bottom": 478.234375,
+            "left": 991
+          }
+        ],
+        "clip": {
+          "left": 976,
+          "top": 48,
+          "right": 1280,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "faults": {
+        "text": "Critical · speed limited · slow turns",
+        "parent": "",
+        "rect": {
+          "x": 991,
+          "y": 392.640625,
+          "width": 277,
+          "height": 15.59375,
+          "top": 392.640625,
+          "right": 1268,
+          "bottom": 408.234375,
+          "left": 991
+        },
+        "textRects": [
+          {
+            "x": 991,
+            "y": 391.640625,
+            "width": 276.8125,
+            "height": 16,
+            "top": 391.640625,
+            "right": 1267.8125,
+            "bottom": 407.640625,
+            "left": 991
+          }
+        ],
+        "clip": {
+          "left": 976,
+          "top": 48,
+          "right": 1280,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      }
+    },
+    {
+      "name": "1280-drive",
+      "clock": "16:07",
+      "paused": true,
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 509.609375,
+        "top": 48,
+        "right": 976,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "dock": {
+        "x": 979,
+        "y": 360.640625,
+        "width": 301,
+        "height": 196.96875,
+        "top": 360.640625,
+        "right": 1280,
+        "bottom": 557.609375,
+        "left": 979
+      },
+      "roll": {
+        "x": 979,
+        "y": 48,
+        "width": 301,
+        "height": 312.640625,
+        "top": 48,
+        "right": 1280,
+        "bottom": 360.640625,
+        "left": 979
+      },
+      "scroll": 0,
+      "priority": "0",
+      "priorityBox": {
+        "x": 1155,
+        "y": 484.125,
+        "width": 113,
+        "height": 27,
+        "top": 484.125,
+        "right": 1268,
+        "bottom": 511.125,
+        "left": 1155
+      },
+      "reachable": true,
+      "outlook": {
+        "text": "Pump · 4 kn max96% water in 60s\n  Repair · 60s stopSinks in 24s",
+        "parent": "hullDock",
+        "rect": {
+          "x": 991,
+          "y": 515.125,
+          "width": 277,
+          "height": 37.484375,
+          "top": 515.125,
+          "right": 1268,
+          "bottom": 552.609375,
+          "left": 991
+        },
+        "textRects": [
+          {
+            "x": 991,
+            "y": 520.125,
+            "width": 138.5,
+            "height": 32.484375,
+            "top": 520.125,
+            "right": 1129.5,
+            "bottom": 552.609375,
+            "left": 991
+          },
+          {
+            "x": 991,
+            "y": 520.125,
+            "width": 91.5,
+            "height": 15,
+            "top": 520.125,
+            "right": 1082.5,
+            "bottom": 535.125,
+            "left": 991
+          },
+          {
+            "x": 991,
+            "y": 535.71875,
+            "width": 109.171875,
+            "height": 16,
+            "top": 535.71875,
+            "right": 1100.171875,
+            "bottom": 551.71875,
+            "left": 991
+          },
+          {
+            "x": 1129.5,
+            "y": 520.125,
+            "width": 138.5,
+            "height": 32.484375,
+            "top": 520.125,
+            "right": 1268,
+            "bottom": 552.609375,
+            "left": 1129.5
+          },
+          {
+            "x": 1140.5,
+            "y": 520.125,
+            "width": 93.375,
+            "height": 15,
+            "top": 520.125,
+            "right": 1233.875,
+            "bottom": 535.125,
+            "left": 1140.5
+          },
+          {
+            "x": 1140.5,
+            "y": 535.71875,
+            "width": 73.90625,
+            "height": 16,
+            "top": 535.71875,
+            "right": 1214.40625,
+            "bottom": 551.71875,
+            "left": 1140.5
+          }
+        ],
+        "clip": {
+          "left": 976,
+          "top": 48,
+          "right": 1280,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "repairEffect": {
+        "text": "Drive · lift the module speed limit",
+        "parent": "hullDock",
+        "rect": {
+          "x": 991,
+          "y": 462.234375,
+          "width": 277,
+          "height": 16.890625,
+          "top": 462.234375,
+          "right": 1268,
+          "bottom": 479.125,
+          "left": 991
+        },
+        "textRects": [
+          {
+            "x": 991,
+            "y": 462.234375,
+            "width": 196.4375,
+            "height": 16,
+            "top": 462.234375,
+            "right": 1187.4375,
+            "bottom": 478.234375,
+            "left": 991
+          }
+        ],
+        "clip": {
+          "left": 976,
+          "top": 48,
+          "right": 1280,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "faults": {
+        "text": "Critical · speed limited · slow turns",
+        "parent": "",
+        "rect": {
+          "x": 991,
+          "y": 392.640625,
+          "width": 277,
+          "height": 15.59375,
+          "top": 392.640625,
+          "right": 1268,
+          "bottom": 408.234375,
+          "left": 991
+        },
+        "textRects": [
+          {
+            "x": 991,
+            "y": 391.640625,
+            "width": 276.8125,
+            "height": 16,
+            "top": 391.640625,
+            "right": 1267.8125,
+            "bottom": 407.640625,
+            "left": 991
+          }
+        ],
+        "clip": {
+          "left": 976,
+          "top": 48,
+          "right": 1280,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      }
+    },
+    {
+      "name": "1280-helm",
+      "clock": "16:07",
+      "paused": true,
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 509.609375,
+        "top": 48,
+        "right": 976,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "dock": {
+        "x": 979,
+        "y": 360.640625,
+        "width": 301,
+        "height": 196.96875,
+        "top": 360.640625,
+        "right": 1280,
+        "bottom": 557.609375,
+        "left": 979
+      },
+      "roll": {
+        "x": 979,
+        "y": 48,
+        "width": 301,
+        "height": 312.640625,
+        "top": 48,
+        "right": 1280,
+        "bottom": 360.640625,
+        "left": 979
+      },
+      "scroll": 0,
+      "priority": "1",
+      "priorityBox": {
+        "x": 1155,
+        "y": 484.125,
+        "width": 113,
+        "height": 27,
+        "top": 484.125,
+        "right": 1268,
+        "bottom": 511.125,
+        "left": 1155
+      },
+      "reachable": true,
+      "outlook": {
+        "text": "Pump · 4 kn max96% water in 60s\n  Repair · 60s stopSinks in 24s",
+        "parent": "hullDock",
+        "rect": {
+          "x": 991,
+          "y": 515.125,
+          "width": 277,
+          "height": 37.484375,
+          "top": 515.125,
+          "right": 1268,
+          "bottom": 552.609375,
+          "left": 991
+        },
+        "textRects": [
+          {
+            "x": 991,
+            "y": 520.125,
+            "width": 138.5,
+            "height": 32.484375,
+            "top": 520.125,
+            "right": 1129.5,
+            "bottom": 552.609375,
+            "left": 991
+          },
+          {
+            "x": 991,
+            "y": 520.125,
+            "width": 91.5,
+            "height": 15,
+            "top": 520.125,
+            "right": 1082.5,
+            "bottom": 535.125,
+            "left": 991
+          },
+          {
+            "x": 991,
+            "y": 535.71875,
+            "width": 109.171875,
+            "height": 16,
+            "top": 535.71875,
+            "right": 1100.171875,
+            "bottom": 551.71875,
+            "left": 991
+          },
+          {
+            "x": 1129.5,
+            "y": 520.125,
+            "width": 138.5,
+            "height": 32.484375,
+            "top": 520.125,
+            "right": 1268,
+            "bottom": 552.609375,
+            "left": 1129.5
+          },
+          {
+            "x": 1140.5,
+            "y": 520.125,
+            "width": 93.375,
+            "height": 15,
+            "top": 520.125,
+            "right": 1233.875,
+            "bottom": 535.125,
+            "left": 1140.5
+          },
+          {
+            "x": 1140.5,
+            "y": 535.71875,
+            "width": 73.90625,
+            "height": 16,
+            "top": 535.71875,
+            "right": 1214.40625,
+            "bottom": 551.71875,
+            "left": 1140.5
+          }
+        ],
+        "clip": {
+          "left": 976,
+          "top": 48,
+          "right": 1280,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "repairEffect": {
+        "text": "Helm · restore normal turns",
+        "parent": "hullDock",
+        "rect": {
+          "x": 991,
+          "y": 462.234375,
+          "width": 277,
+          "height": 16.890625,
+          "top": 462.234375,
+          "right": 1268,
+          "bottom": 479.125,
+          "left": 991
+        },
+        "textRects": [
+          {
+            "x": 991,
+            "y": 462.234375,
+            "width": 163.75,
+            "height": 16,
+            "top": 462.234375,
+            "right": 1154.75,
+            "bottom": 478.234375,
+            "left": 991
+          }
+        ],
+        "clip": {
+          "left": 976,
+          "top": 48,
+          "right": 1280,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "faults": {
+        "text": "Critical · speed limited · slow turns",
+        "parent": "",
+        "rect": {
+          "x": 991,
+          "y": 392.640625,
+          "width": 277,
+          "height": 15.59375,
+          "top": 392.640625,
+          "right": 1268,
+          "bottom": 408.234375,
+          "left": 991
+        },
+        "textRects": [
+          {
+            "x": 991,
+            "y": 391.640625,
+            "width": 276.8125,
+            "height": 16,
+            "top": 391.640625,
+            "right": 1267.8125,
+            "bottom": 407.640625,
+            "left": 991
+          }
+        ],
+        "clip": {
+          "left": 976,
+          "top": 48,
+          "right": 1280,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      }
+    },
+    {
+      "name": "1280-resumed",
+      "clock": "16:08",
+      "paused": true,
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 509.609375,
+        "top": 48,
+        "right": 976,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "dock": {
+        "x": 979,
+        "y": 360.640625,
+        "width": 301,
+        "height": 196.96875,
+        "top": 360.640625,
+        "right": 1280,
+        "bottom": 557.609375,
+        "left": 979
+      },
+      "roll": {
+        "x": 979,
+        "y": 48,
+        "width": 301,
+        "height": 312.640625,
+        "top": 48,
+        "right": 1280,
+        "bottom": 360.640625,
+        "left": 979
+      },
+      "scroll": 0,
+      "priority": "1",
+      "priorityBox": {
+        "x": 1155,
+        "y": 484.125,
+        "width": 113,
+        "height": 27,
+        "top": 484.125,
+        "right": 1268,
+        "bottom": 511.125,
+        "left": 1155
+      },
+      "reachable": true,
+      "outlook": {
+        "text": "Pump · 4 kn max96% water in 60s\n  Repair · 60s stopSinks in 21s",
+        "parent": "hullDock",
+        "rect": {
+          "x": 991,
+          "y": 515.125,
+          "width": 277,
+          "height": 37.484375,
+          "top": 515.125,
+          "right": 1268,
+          "bottom": 552.609375,
+          "left": 991
+        },
+        "textRects": [
+          {
+            "x": 991,
+            "y": 520.125,
+            "width": 138.5,
+            "height": 32.484375,
+            "top": 520.125,
+            "right": 1129.5,
+            "bottom": 552.609375,
+            "left": 991
+          },
+          {
+            "x": 991,
+            "y": 520.125,
+            "width": 91.5,
+            "height": 15,
+            "top": 520.125,
+            "right": 1082.5,
+            "bottom": 535.125,
+            "left": 991
+          },
+          {
+            "x": 991,
+            "y": 535.71875,
+            "width": 109.171875,
+            "height": 16,
+            "top": 535.71875,
+            "right": 1100.171875,
+            "bottom": 551.71875,
+            "left": 991
+          },
+          {
+            "x": 1129.5,
+            "y": 520.125,
+            "width": 138.5,
+            "height": 32.484375,
+            "top": 520.125,
+            "right": 1268,
+            "bottom": 552.609375,
+            "left": 1129.5
+          },
+          {
+            "x": 1140.5,
+            "y": 520.125,
+            "width": 93.375,
+            "height": 15,
+            "top": 520.125,
+            "right": 1233.875,
+            "bottom": 535.125,
+            "left": 1140.5
+          },
+          {
+            "x": 1140.5,
+            "y": 535.71875,
+            "width": 71.546875,
+            "height": 16,
+            "top": 535.71875,
+            "right": 1212.046875,
+            "bottom": 551.71875,
+            "left": 1140.5
+          }
+        ],
+        "clip": {
+          "left": 976,
+          "top": 48,
+          "right": 1280,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "repairEffect": {
+        "text": "Helm · restore normal turns",
+        "parent": "hullDock",
+        "rect": {
+          "x": 991,
+          "y": 462.234375,
+          "width": 277,
+          "height": 16.890625,
+          "top": 462.234375,
+          "right": 1268,
+          "bottom": 479.125,
+          "left": 991
+        },
+        "textRects": [
+          {
+            "x": 991,
+            "y": 462.234375,
+            "width": 163.75,
+            "height": 16,
+            "top": 462.234375,
+            "right": 1154.75,
+            "bottom": 478.234375,
+            "left": 991
+          }
+        ],
+        "clip": {
+          "left": 976,
+          "top": 48,
+          "right": 1280,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "faults": {
+        "text": "Critical · speed limited · slow turns",
+        "parent": "",
+        "rect": {
+          "x": 991,
+          "y": 392.640625,
+          "width": 277,
+          "height": 15.59375,
+          "top": 392.640625,
+          "right": 1268,
+          "bottom": 408.234375,
+          "left": 991
+        },
+        "textRects": [
+          {
+            "x": 991,
+            "y": 391.640625,
+            "width": 276.8125,
+            "height": 16,
+            "top": 391.640625,
+            "right": 1267.8125,
+            "bottom": 407.640625,
+            "left": 991
+          }
+        ],
+        "clip": {
+          "left": 976,
+          "top": 48,
+          "right": 1280,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      }
+    },
+    {
+      "name": "1280-returned",
+      "clock": "16:08",
+      "paused": true,
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 509.609375,
+        "top": 48,
+        "right": 976,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "dock": {
+        "x": 979,
+        "y": 360.640625,
+        "width": 301,
+        "height": 196.96875,
+        "top": 360.640625,
+        "right": 1280,
+        "bottom": 557.609375,
+        "left": 979
+      },
+      "roll": {
+        "x": 979,
+        "y": 48,
+        "width": 301,
+        "height": 312.640625,
+        "top": 48,
+        "right": 1280,
+        "bottom": 360.640625,
+        "left": 979
+      },
+      "scroll": 0,
+      "priority": "1",
+      "priorityBox": {
+        "x": 1155,
+        "y": 484.125,
+        "width": 113,
+        "height": 27,
+        "top": 484.125,
+        "right": 1268,
+        "bottom": 511.125,
+        "left": 1155
+      },
+      "reachable": true,
+      "outlook": {
+        "text": "Pump · 4 kn max96% water in 60s\n  Repair · 60s stopSinks in 21s",
+        "parent": "hullDock",
+        "rect": {
+          "x": 991,
+          "y": 515.125,
+          "width": 277,
+          "height": 37.484375,
+          "top": 515.125,
+          "right": 1268,
+          "bottom": 552.609375,
+          "left": 991
+        },
+        "textRects": [
+          {
+            "x": 991,
+            "y": 520.125,
+            "width": 138.5,
+            "height": 32.484375,
+            "top": 520.125,
+            "right": 1129.5,
+            "bottom": 552.609375,
+            "left": 991
+          },
+          {
+            "x": 991,
+            "y": 520.125,
+            "width": 91.5,
+            "height": 15,
+            "top": 520.125,
+            "right": 1082.5,
+            "bottom": 535.125,
+            "left": 991
+          },
+          {
+            "x": 991,
+            "y": 535.71875,
+            "width": 109.171875,
+            "height": 16,
+            "top": 535.71875,
+            "right": 1100.171875,
+            "bottom": 551.71875,
+            "left": 991
+          },
+          {
+            "x": 1129.5,
+            "y": 520.125,
+            "width": 138.5,
+            "height": 32.484375,
+            "top": 520.125,
+            "right": 1268,
+            "bottom": 552.609375,
+            "left": 1129.5
+          },
+          {
+            "x": 1140.5,
+            "y": 520.125,
+            "width": 93.375,
+            "height": 15,
+            "top": 520.125,
+            "right": 1233.875,
+            "bottom": 535.125,
+            "left": 1140.5
+          },
+          {
+            "x": 1140.5,
+            "y": 535.71875,
+            "width": 71.546875,
+            "height": 16,
+            "top": 535.71875,
+            "right": 1212.046875,
+            "bottom": 551.71875,
+            "left": 1140.5
+          }
+        ],
+        "clip": {
+          "left": 976,
+          "top": 48,
+          "right": 1280,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "repairEffect": {
+        "text": "Helm · restore normal turns",
+        "parent": "hullDock",
+        "rect": {
+          "x": 991,
+          "y": 462.234375,
+          "width": 277,
+          "height": 16.890625,
+          "top": 462.234375,
+          "right": 1268,
+          "bottom": 479.125,
+          "left": 991
+        },
+        "textRects": [
+          {
+            "x": 991,
+            "y": 462.234375,
+            "width": 163.75,
+            "height": 16,
+            "top": 462.234375,
+            "right": 1154.75,
+            "bottom": 478.234375,
+            "left": 991
+          }
+        ],
+        "clip": {
+          "left": 976,
+          "top": 48,
+          "right": 1280,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "faults": {
+        "text": "Critical · speed limited · slow turns",
+        "parent": "",
+        "rect": {
+          "x": 991,
+          "y": 392.640625,
+          "width": 277,
+          "height": 15.59375,
+          "top": 392.640625,
+          "right": 1268,
+          "bottom": 408.234375,
+          "left": 991
+        },
+        "textRects": [
+          {
+            "x": 991,
+            "y": 391.640625,
+            "width": 276.8125,
+            "height": 16,
+            "top": 391.640625,
+            "right": 1267.8125,
+            "bottom": 407.640625,
+            "left": 991
+          }
+        ],
+        "clip": {
+          "left": 976,
+          "top": 48,
+          "right": 1280,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      }
+    },
+    {
+      "name": "1280-pumping",
+      "clock": "16:08",
+      "paused": true,
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 509.609375,
+        "top": 48,
+        "right": 976,
+        "bottom": 557.609375,
+        "left": 0
+      },
+      "dock": {
+        "x": 979,
+        "y": 360.640625,
+        "width": 301,
+        "height": 196.96875,
+        "top": 360.640625,
+        "right": 1280,
+        "bottom": 557.609375,
+        "left": 979
+      },
+      "roll": {
+        "x": 979,
+        "y": 48,
+        "width": 301,
+        "height": 312.640625,
+        "top": 48,
+        "right": 1280,
+        "bottom": 360.640625,
+        "left": 979
+      },
+      "scroll": 0,
+      "priority": "1",
+      "priorityBox": {
+        "x": 1155,
+        "y": 484.125,
+        "width": 113,
+        "height": 27,
+        "top": 484.125,
+        "right": 1268,
+        "bottom": 511.125,
+        "left": 1155
+      },
+      "reachable": true,
+      "outlook": {
+        "text": "Pump · 4 kn max96% water in 60s\n  Repair · 60s stopSinks in 21s",
+        "parent": "hullDock",
+        "rect": {
+          "x": 991,
+          "y": 515.125,
+          "width": 277,
+          "height": 37.484375,
+          "top": 515.125,
+          "right": 1268,
+          "bottom": 552.609375,
+          "left": 991
+        },
+        "textRects": [
+          {
+            "x": 991,
+            "y": 520.125,
+            "width": 138.5,
+            "height": 32.484375,
+            "top": 520.125,
+            "right": 1129.5,
+            "bottom": 552.609375,
+            "left": 991
+          },
+          {
+            "x": 991,
+            "y": 520.125,
+            "width": 91.5,
+            "height": 15,
+            "top": 520.125,
+            "right": 1082.5,
+            "bottom": 535.125,
+            "left": 991
+          },
+          {
+            "x": 991,
+            "y": 535.71875,
+            "width": 109.171875,
+            "height": 16,
+            "top": 535.71875,
+            "right": 1100.171875,
+            "bottom": 551.71875,
+            "left": 991
+          },
+          {
+            "x": 1129.5,
+            "y": 520.125,
+            "width": 138.5,
+            "height": 32.484375,
+            "top": 520.125,
+            "right": 1268,
+            "bottom": 552.609375,
+            "left": 1129.5
+          },
+          {
+            "x": 1140.5,
+            "y": 520.125,
+            "width": 93.375,
+            "height": 15,
+            "top": 520.125,
+            "right": 1233.875,
+            "bottom": 535.125,
+            "left": 1140.5
+          },
+          {
+            "x": 1140.5,
+            "y": 535.71875,
+            "width": 71.546875,
+            "height": 16,
+            "top": 535.71875,
+            "right": 1212.046875,
+            "bottom": 551.71875,
+            "left": 1140.5
+          }
+        ],
+        "clip": {
+          "left": 976,
+          "top": 48,
+          "right": 1280,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "repairEffect": {
+        "text": "Helm · restore normal turns",
+        "parent": "hullDock",
+        "rect": {
+          "x": 991,
+          "y": 462.234375,
+          "width": 277,
+          "height": 16.890625,
+          "top": 462.234375,
+          "right": 1268,
+          "bottom": 479.125,
+          "left": 991
+        },
+        "textRects": [
+          {
+            "x": 991,
+            "y": 462.234375,
+            "width": 163.75,
+            "height": 16,
+            "top": 462.234375,
+            "right": 1154.75,
+            "bottom": 478.234375,
+            "left": 991
+          }
+        ],
+        "clip": {
+          "left": 976,
+          "top": 48,
+          "right": 1280,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "faults": {
+        "text": "Critical · speed limited · slow turns",
+        "parent": "",
+        "rect": {
+          "x": 991,
+          "y": 392.640625,
+          "width": 277,
+          "height": 15.59375,
+          "top": 392.640625,
+          "right": 1268,
+          "bottom": 408.234375,
+          "left": 991
+        },
+        "textRects": [
+          {
+            "x": 991,
+            "y": 391.640625,
+            "width": 276.8125,
+            "height": 16,
+            "top": 391.640625,
+            "right": 1267.8125,
+            "bottom": 407.640625,
+            "left": 991
+          }
+        ],
+        "clip": {
+          "left": 976,
+          "top": 48,
+          "right": 1280,
+          "bottom": 557.609375
+        },
+        "visible": true,
+        "clipped": false
+      }
+    },
+    {
+      "name": "1440-crew",
+      "clock": "16:07",
+      "paused": true,
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1108.8125,
+        "height": 689.609375,
+        "top": 48,
+        "right": 1108.8125,
+        "bottom": 737.609375,
+        "left": 0
+      },
+      "dock": {
+        "x": 1111.8125,
+        "y": 479.640625,
+        "width": 328.1875,
+        "height": 257.96875,
+        "top": 479.640625,
+        "right": 1440,
+        "bottom": 737.609375,
+        "left": 1111.8125
+      },
+      "roll": {
+        "x": 1111.8125,
+        "y": 48,
+        "width": 328.1875,
+        "height": 431.640625,
+        "top": 48,
+        "right": 1440,
+        "bottom": 479.640625,
+        "left": 1111.8125
+      },
+      "scroll": 0,
+      "priority": "-1",
+      "priorityBox": {
+        "x": 1315,
+        "y": 664.125,
+        "width": 113,
+        "height": 27,
+        "top": 664.125,
+        "right": 1428,
+        "bottom": 691.125,
+        "left": 1315
+      },
+      "reachable": true,
+      "outlook": {
+        "text": "Pump · 4 kn max96% water in 60s\n  Repair · 60s stopSinks in 24s",
+        "parent": "hullDock",
+        "rect": {
+          "x": 1123.8125,
+          "y": 695.125,
+          "width": 304.1875,
+          "height": 37.484375,
+          "top": 695.125,
+          "right": 1428,
+          "bottom": 732.609375,
+          "left": 1123.8125
+        },
+        "textRects": [
+          {
+            "x": 1123.8125,
+            "y": 700.125,
+            "width": 152.09375,
+            "height": 32.484375,
+            "top": 700.125,
+            "right": 1275.90625,
+            "bottom": 732.609375,
+            "left": 1123.8125
+          },
+          {
+            "x": 1123.8125,
+            "y": 700.125,
+            "width": 91.5,
+            "height": 15,
+            "top": 700.125,
+            "right": 1215.3125,
+            "bottom": 715.125,
+            "left": 1123.8125
+          },
+          {
+            "x": 1123.8125,
+            "y": 715.71875,
+            "width": 109.171875,
+            "height": 16,
+            "top": 715.71875,
+            "right": 1232.984375,
+            "bottom": 731.71875,
+            "left": 1123.8125
+          },
+          {
+            "x": 1275.90625,
+            "y": 700.125,
+            "width": 152.09375,
+            "height": 32.484375,
+            "top": 700.125,
+            "right": 1428,
+            "bottom": 732.609375,
+            "left": 1275.90625
+          },
+          {
+            "x": 1286.90625,
+            "y": 700.125,
+            "width": 93.375,
+            "height": 15,
+            "top": 700.125,
+            "right": 1380.28125,
+            "bottom": 715.125,
+            "left": 1286.90625
+          },
+          {
+            "x": 1286.90625,
+            "y": 715.71875,
+            "width": 73.90625,
+            "height": 16,
+            "top": 715.71875,
+            "right": 1360.8125,
+            "bottom": 731.71875,
+            "left": 1286.90625
+          }
+        ],
+        "clip": {
+          "left": 1108.8125,
+          "top": 48,
+          "right": 1440,
+          "bottom": 737.609375
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "repairEffect": {
+        "text": "Drive · lift the module speed limit",
+        "parent": "hullDock",
+        "rect": {
+          "x": 1123.8125,
+          "y": 638.234375,
+          "width": 304.1875,
+          "height": 16.890625,
+          "top": 638.234375,
+          "right": 1428,
+          "bottom": 655.125,
+          "left": 1123.8125
+        },
+        "textRects": [
+          {
+            "x": 1123.8125,
+            "y": 638.234375,
+            "width": 196.4375,
+            "height": 16,
+            "top": 638.234375,
+            "right": 1320.25,
+            "bottom": 654.234375,
+            "left": 1123.8125
+          }
+        ],
+        "clip": {
+          "left": 1108.8125,
+          "top": 48,
+          "right": 1440,
+          "bottom": 737.609375
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "faults": {
+        "text": "Critical · speed limited · slow turns",
+        "parent": "",
+        "rect": {
+          "x": 1123.8125,
+          "y": 540.640625,
+          "width": 304.1875,
+          "height": 15.59375,
+          "top": 540.640625,
+          "right": 1428,
+          "bottom": 556.234375,
+          "left": 1123.8125
+        },
+        "textRects": [
+          {
+            "x": 1123.8125,
+            "y": 539.640625,
+            "width": 276.8125,
+            "height": 16,
+            "top": 539.640625,
+            "right": 1400.625,
+            "bottom": 555.640625,
+            "left": 1123.8125
+          }
+        ],
+        "clip": {
+          "left": 1108.8125,
+          "top": 48,
+          "right": 1440,
+          "bottom": 737.609375
+        },
+        "visible": true,
+        "clipped": false
+      }
+    },
+    {
+      "name": "1440-drive",
+      "clock": "16:07",
+      "paused": true,
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1108.8125,
+        "height": 689.609375,
+        "top": 48,
+        "right": 1108.8125,
+        "bottom": 737.609375,
+        "left": 0
+      },
+      "dock": {
+        "x": 1111.8125,
+        "y": 479.640625,
+        "width": 328.1875,
+        "height": 257.96875,
+        "top": 479.640625,
+        "right": 1440,
+        "bottom": 737.609375,
+        "left": 1111.8125
+      },
+      "roll": {
+        "x": 1111.8125,
+        "y": 48,
+        "width": 328.1875,
+        "height": 431.640625,
+        "top": 48,
+        "right": 1440,
+        "bottom": 479.640625,
+        "left": 1111.8125
+      },
+      "scroll": 0,
+      "priority": "0",
+      "priorityBox": {
+        "x": 1315,
+        "y": 664.125,
+        "width": 113,
+        "height": 27,
+        "top": 664.125,
+        "right": 1428,
+        "bottom": 691.125,
+        "left": 1315
+      },
+      "reachable": true,
+      "outlook": {
+        "text": "Pump · 4 kn max96% water in 60s\n  Repair · 60s stopSinks in 24s",
+        "parent": "hullDock",
+        "rect": {
+          "x": 1123.8125,
+          "y": 695.125,
+          "width": 304.1875,
+          "height": 37.484375,
+          "top": 695.125,
+          "right": 1428,
+          "bottom": 732.609375,
+          "left": 1123.8125
+        },
+        "textRects": [
+          {
+            "x": 1123.8125,
+            "y": 700.125,
+            "width": 152.09375,
+            "height": 32.484375,
+            "top": 700.125,
+            "right": 1275.90625,
+            "bottom": 732.609375,
+            "left": 1123.8125
+          },
+          {
+            "x": 1123.8125,
+            "y": 700.125,
+            "width": 91.5,
+            "height": 15,
+            "top": 700.125,
+            "right": 1215.3125,
+            "bottom": 715.125,
+            "left": 1123.8125
+          },
+          {
+            "x": 1123.8125,
+            "y": 715.71875,
+            "width": 109.171875,
+            "height": 16,
+            "top": 715.71875,
+            "right": 1232.984375,
+            "bottom": 731.71875,
+            "left": 1123.8125
+          },
+          {
+            "x": 1275.90625,
+            "y": 700.125,
+            "width": 152.09375,
+            "height": 32.484375,
+            "top": 700.125,
+            "right": 1428,
+            "bottom": 732.609375,
+            "left": 1275.90625
+          },
+          {
+            "x": 1286.90625,
+            "y": 700.125,
+            "width": 93.375,
+            "height": 15,
+            "top": 700.125,
+            "right": 1380.28125,
+            "bottom": 715.125,
+            "left": 1286.90625
+          },
+          {
+            "x": 1286.90625,
+            "y": 715.71875,
+            "width": 73.90625,
+            "height": 16,
+            "top": 715.71875,
+            "right": 1360.8125,
+            "bottom": 731.71875,
+            "left": 1286.90625
+          }
+        ],
+        "clip": {
+          "left": 1108.8125,
+          "top": 48,
+          "right": 1440,
+          "bottom": 737.609375
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "repairEffect": {
+        "text": "Drive · lift the module speed limit",
+        "parent": "hullDock",
+        "rect": {
+          "x": 1123.8125,
+          "y": 638.234375,
+          "width": 304.1875,
+          "height": 16.890625,
+          "top": 638.234375,
+          "right": 1428,
+          "bottom": 655.125,
+          "left": 1123.8125
+        },
+        "textRects": [
+          {
+            "x": 1123.8125,
+            "y": 638.234375,
+            "width": 196.4375,
+            "height": 16,
+            "top": 638.234375,
+            "right": 1320.25,
+            "bottom": 654.234375,
+            "left": 1123.8125
+          }
+        ],
+        "clip": {
+          "left": 1108.8125,
+          "top": 48,
+          "right": 1440,
+          "bottom": 737.609375
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "faults": {
+        "text": "Critical · speed limited · slow turns",
+        "parent": "",
+        "rect": {
+          "x": 1123.8125,
+          "y": 540.640625,
+          "width": 304.1875,
+          "height": 15.59375,
+          "top": 540.640625,
+          "right": 1428,
+          "bottom": 556.234375,
+          "left": 1123.8125
+        },
+        "textRects": [
+          {
+            "x": 1123.8125,
+            "y": 539.640625,
+            "width": 276.8125,
+            "height": 16,
+            "top": 539.640625,
+            "right": 1400.625,
+            "bottom": 555.640625,
+            "left": 1123.8125
+          }
+        ],
+        "clip": {
+          "left": 1108.8125,
+          "top": 48,
+          "right": 1440,
+          "bottom": 737.609375
+        },
+        "visible": true,
+        "clipped": false
+      }
+    },
+    {
+      "name": "1440-helm",
+      "clock": "16:07",
+      "paused": true,
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1108.8125,
+        "height": 689.609375,
+        "top": 48,
+        "right": 1108.8125,
+        "bottom": 737.609375,
+        "left": 0
+      },
+      "dock": {
+        "x": 1111.8125,
+        "y": 479.640625,
+        "width": 328.1875,
+        "height": 257.96875,
+        "top": 479.640625,
+        "right": 1440,
+        "bottom": 737.609375,
+        "left": 1111.8125
+      },
+      "roll": {
+        "x": 1111.8125,
+        "y": 48,
+        "width": 328.1875,
+        "height": 431.640625,
+        "top": 48,
+        "right": 1440,
+        "bottom": 479.640625,
+        "left": 1111.8125
+      },
+      "scroll": 0,
+      "priority": "1",
+      "priorityBox": {
+        "x": 1315,
+        "y": 664.125,
+        "width": 113,
+        "height": 27,
+        "top": 664.125,
+        "right": 1428,
+        "bottom": 691.125,
+        "left": 1315
+      },
+      "reachable": true,
+      "outlook": {
+        "text": "Pump · 4 kn max96% water in 60s\n  Repair · 60s stopSinks in 24s",
+        "parent": "hullDock",
+        "rect": {
+          "x": 1123.8125,
+          "y": 695.125,
+          "width": 304.1875,
+          "height": 37.484375,
+          "top": 695.125,
+          "right": 1428,
+          "bottom": 732.609375,
+          "left": 1123.8125
+        },
+        "textRects": [
+          {
+            "x": 1123.8125,
+            "y": 700.125,
+            "width": 152.09375,
+            "height": 32.484375,
+            "top": 700.125,
+            "right": 1275.90625,
+            "bottom": 732.609375,
+            "left": 1123.8125
+          },
+          {
+            "x": 1123.8125,
+            "y": 700.125,
+            "width": 91.5,
+            "height": 15,
+            "top": 700.125,
+            "right": 1215.3125,
+            "bottom": 715.125,
+            "left": 1123.8125
+          },
+          {
+            "x": 1123.8125,
+            "y": 715.71875,
+            "width": 109.171875,
+            "height": 16,
+            "top": 715.71875,
+            "right": 1232.984375,
+            "bottom": 731.71875,
+            "left": 1123.8125
+          },
+          {
+            "x": 1275.90625,
+            "y": 700.125,
+            "width": 152.09375,
+            "height": 32.484375,
+            "top": 700.125,
+            "right": 1428,
+            "bottom": 732.609375,
+            "left": 1275.90625
+          },
+          {
+            "x": 1286.90625,
+            "y": 700.125,
+            "width": 93.375,
+            "height": 15,
+            "top": 700.125,
+            "right": 1380.28125,
+            "bottom": 715.125,
+            "left": 1286.90625
+          },
+          {
+            "x": 1286.90625,
+            "y": 715.71875,
+            "width": 73.90625,
+            "height": 16,
+            "top": 715.71875,
+            "right": 1360.8125,
+            "bottom": 731.71875,
+            "left": 1286.90625
+          }
+        ],
+        "clip": {
+          "left": 1108.8125,
+          "top": 48,
+          "right": 1440,
+          "bottom": 737.609375
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "repairEffect": {
+        "text": "Helm · restore normal turns",
+        "parent": "hullDock",
+        "rect": {
+          "x": 1123.8125,
+          "y": 638.234375,
+          "width": 304.1875,
+          "height": 16.890625,
+          "top": 638.234375,
+          "right": 1428,
+          "bottom": 655.125,
+          "left": 1123.8125
+        },
+        "textRects": [
+          {
+            "x": 1123.8125,
+            "y": 638.234375,
+            "width": 163.75,
+            "height": 16,
+            "top": 638.234375,
+            "right": 1287.5625,
+            "bottom": 654.234375,
+            "left": 1123.8125
+          }
+        ],
+        "clip": {
+          "left": 1108.8125,
+          "top": 48,
+          "right": 1440,
+          "bottom": 737.609375
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "faults": {
+        "text": "Critical · speed limited · slow turns",
+        "parent": "",
+        "rect": {
+          "x": 1123.8125,
+          "y": 540.640625,
+          "width": 304.1875,
+          "height": 15.59375,
+          "top": 540.640625,
+          "right": 1428,
+          "bottom": 556.234375,
+          "left": 1123.8125
+        },
+        "textRects": [
+          {
+            "x": 1123.8125,
+            "y": 539.640625,
+            "width": 276.8125,
+            "height": 16,
+            "top": 539.640625,
+            "right": 1400.625,
+            "bottom": 555.640625,
+            "left": 1123.8125
+          }
+        ],
+        "clip": {
+          "left": 1108.8125,
+          "top": 48,
+          "right": 1440,
+          "bottom": 737.609375
+        },
+        "visible": true,
+        "clipped": false
+      }
+    },
+    {
+      "name": "1440-resumed",
+      "clock": "16:08",
+      "paused": true,
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1108.8125,
+        "height": 689.609375,
+        "top": 48,
+        "right": 1108.8125,
+        "bottom": 737.609375,
+        "left": 0
+      },
+      "dock": {
+        "x": 1111.8125,
+        "y": 479.640625,
+        "width": 328.1875,
+        "height": 257.96875,
+        "top": 479.640625,
+        "right": 1440,
+        "bottom": 737.609375,
+        "left": 1111.8125
+      },
+      "roll": {
+        "x": 1111.8125,
+        "y": 48,
+        "width": 328.1875,
+        "height": 431.640625,
+        "top": 48,
+        "right": 1440,
+        "bottom": 479.640625,
+        "left": 1111.8125
+      },
+      "scroll": 0,
+      "priority": "1",
+      "priorityBox": {
+        "x": 1315,
+        "y": 664.125,
+        "width": 113,
+        "height": 27,
+        "top": 664.125,
+        "right": 1428,
+        "bottom": 691.125,
+        "left": 1315
+      },
+      "reachable": true,
+      "outlook": {
+        "text": "Pump · 4 kn max96% water in 60s\n  Repair · 60s stopSinks in 21s",
+        "parent": "hullDock",
+        "rect": {
+          "x": 1123.8125,
+          "y": 695.125,
+          "width": 304.1875,
+          "height": 37.484375,
+          "top": 695.125,
+          "right": 1428,
+          "bottom": 732.609375,
+          "left": 1123.8125
+        },
+        "textRects": [
+          {
+            "x": 1123.8125,
+            "y": 700.125,
+            "width": 152.09375,
+            "height": 32.484375,
+            "top": 700.125,
+            "right": 1275.90625,
+            "bottom": 732.609375,
+            "left": 1123.8125
+          },
+          {
+            "x": 1123.8125,
+            "y": 700.125,
+            "width": 91.5,
+            "height": 15,
+            "top": 700.125,
+            "right": 1215.3125,
+            "bottom": 715.125,
+            "left": 1123.8125
+          },
+          {
+            "x": 1123.8125,
+            "y": 715.71875,
+            "width": 109.171875,
+            "height": 16,
+            "top": 715.71875,
+            "right": 1232.984375,
+            "bottom": 731.71875,
+            "left": 1123.8125
+          },
+          {
+            "x": 1275.90625,
+            "y": 700.125,
+            "width": 152.09375,
+            "height": 32.484375,
+            "top": 700.125,
+            "right": 1428,
+            "bottom": 732.609375,
+            "left": 1275.90625
+          },
+          {
+            "x": 1286.90625,
+            "y": 700.125,
+            "width": 93.375,
+            "height": 15,
+            "top": 700.125,
+            "right": 1380.28125,
+            "bottom": 715.125,
+            "left": 1286.90625
+          },
+          {
+            "x": 1286.90625,
+            "y": 715.71875,
+            "width": 71.546875,
+            "height": 16,
+            "top": 715.71875,
+            "right": 1358.453125,
+            "bottom": 731.71875,
+            "left": 1286.90625
+          }
+        ],
+        "clip": {
+          "left": 1108.8125,
+          "top": 48,
+          "right": 1440,
+          "bottom": 737.609375
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "repairEffect": {
+        "text": "Helm · restore normal turns",
+        "parent": "hullDock",
+        "rect": {
+          "x": 1123.8125,
+          "y": 638.234375,
+          "width": 304.1875,
+          "height": 16.890625,
+          "top": 638.234375,
+          "right": 1428,
+          "bottom": 655.125,
+          "left": 1123.8125
+        },
+        "textRects": [
+          {
+            "x": 1123.8125,
+            "y": 638.234375,
+            "width": 163.75,
+            "height": 16,
+            "top": 638.234375,
+            "right": 1287.5625,
+            "bottom": 654.234375,
+            "left": 1123.8125
+          }
+        ],
+        "clip": {
+          "left": 1108.8125,
+          "top": 48,
+          "right": 1440,
+          "bottom": 737.609375
+        },
+        "visible": true,
+        "clipped": false
+      },
+      "faults": {
+        "text": "Critical · speed limited · slow turns",
+        "parent": "",
+        "rect": {
+          "x": 1123.8125,
+          "y": 540.640625,
+          "width": 304.1875,
+          "height": 15.59375,
+          "top": 540.640625,
+          "right": 1428,
+          "bottom": 556.234375,
+          "left": 1123.8125
+        },
+        "textRects": [
+          {
+            "x": 1123.8125,
+            "y": 539.640625,
+            "width": 276.8125,
+            "height": 16,
+            "top": 539.640625,
+            "right": 1400.625,
+            "bottom": 555.640625,
+            "left": 1123.8125
+          }
+        ],
+        "clip": {
+          "left": 1108.8125,
+          "top": 48,
+          "right": 1440,
+          "bottom": 737.609375
+        },
+        "visible": true,
+        "clipped": false
+      }
+    }
+  ],
+  "issues": [],
+  "errors": []
+}

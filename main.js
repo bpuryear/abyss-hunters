@@ -24,7 +24,7 @@ import {suspended,floodRisk} from './support.js'
 import {assignWatch,respond,renderWatch,shotAt,shotElapsed} from './combat-watch.js'
 import {cinematicMotion} from './cinematic-motion.js'
 import {supportReadout} from './support-readout.js'
-import {damageSheet,refreshSheet,withSupport} from './damage-sheet.js'
+import {damageSheet,refreshSheet,withSupport,repairOutlook} from './damage-sheet.js'
 import {breachHistory} from './breach.js'
 import {updateCrew} from './patch-ui.js'
 import {startEncounter,watches} from './planner.js'
@@ -339,10 +339,10 @@ function view(useSea,keepPlot=false){
   if(!dock.hidden){
     dock.prepend(act('log'))
     act('inspectHullDamage').append($('faults'),$('cutaway'))
-    dock.append($('detailOrder'))
+    dock.append($('repairEffect'),$('detailOrder'),$('repairOutlook'))
   }else if(dock.contains($('cutaway'))){
     $('history').before(act('log'))
-    $('battle').querySelector('.stamp').after($('faults'),$('cutaway'),$('detailOrder'))
+    $('battle').querySelector('.stamp').after($('faults'),$('cutaway'),$('detailOrder'),$('repairEffect'))
   }
   $('game').classList.toggle('exterior',external)
   $('map').hidden=external&&!inset
@@ -596,6 +596,16 @@ function refresh(){
     const repeated=prompt&&prompt.key===nextRepair?.key&&prompt.benefit===nextRepair.effect
     $('repairEffect').hidden=!!repeated||!!b.patch?.remaining||!nextRepair||(!s.repairs&&!s.repairing)
     if(nextRepair)$('repairEffect').textContent=nextRepair.name+' · '+nextRepair.effect
+    const outlook=$('repairOutlook')
+    const estimate=s.single&&!external&&!$('game').classList.contains('folded')&&repairOutlook(s)
+    outlook.hidden=!estimate
+    if(estimate){
+      const [pump,repair]=outlook.children
+      pump.lastElementChild.textContent=estimate.pump
+      repair.lastElementChild.textContent=estimate.repair
+      pump.classList.toggle('danger',estimate.pumpLost)
+      repair.classList.toggle('danger',estimate.repairLost||estimate.late)
+    }
     const priority=$('priority')
     $('detailOrder').hidden=!!b.patch?.remaining||(!s.repairs&&!s.repairing)||list.slice(0,3).filter(x=>x.bad).length<2
     priority.disabled=!!s.repairing

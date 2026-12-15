@@ -77,7 +77,7 @@ try{
   assert.ok(scroll.after>scroll.before,'Orders did not scroll')
   assert.deepEqual(await checkDock(),box,'Scroll moved diagram')
   await capture('scrolled')
-  await dock.locator('button').click()
+  await dock.locator('[data-act=inspectHullDamage]').click()
   await p.waitForSelector('#damageSheet[data-deck=main][data-ready=true]')
   await capture('main')
   await click('close')
