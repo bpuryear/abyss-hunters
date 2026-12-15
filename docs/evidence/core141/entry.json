@@ -1,0 +1,51 @@
+{
+  "source": "docs/evidence/core140/check.json",
+  "watches": 58,
+  "cases": 1392,
+  "mismatches": 0,
+  "stats": {
+    "14": {
+      "cases": 232,
+      "entered": 124,
+      "noEntry": 108,
+      "wrongNow": 0,
+      "wrongLater": 0
+    },
+    "16": {
+      "cases": 232,
+      "entered": 206,
+      "noEntry": 26,
+      "wrongNow": 0,
+      "wrongLater": 0
+    },
+    "18": {
+      "cases": 232,
+      "entered": 153,
+      "noEntry": 79,
+      "wrongNow": 0,
+      "wrongLater": 0
+    },
+    "20": {
+      "cases": 232,
+      "entered": 126,
+      "noEntry": 106,
+      "wrongNow": 0,
+      "wrongLater": 0
+    },
+    "24": {
+      "cases": 232,
+      "entered": 108,
+      "noEntry": 124,
+      "wrongNow": 0,
+      "wrongLater": 0
+    },
+    "28": {
+      "cases": 232,
+      "entered": 138,
+      "noEntry": 94,
+      "wrongNow": 0,
+      "wrongLater": 0
+    }
+  },
+  "examples": []
+}

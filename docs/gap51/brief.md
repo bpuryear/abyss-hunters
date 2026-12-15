@@ -1,5 +1,7 @@
 # Where Abyss loses the captain
 
+**[Compare six speed orders](speed.md).** At 16 kn leaving immediately had a winning lane in every sampled relief watch. Following the earlier estimate won 50 of 58. The pilot mainly protects against schedule changes. Try changing speed mid-watch before adding further speed choices.
+
 **[Try the relief pilot](boarding.md).** At 03:00, wait for a pilot or sail with the current port schedule. On 58 new eligible watches boarding rescued six and cost five under the earlier-estimate policy. An adaptive rule still won 56. The core problem persists. Test across helm speeds before adding another service.
 
 **The biggest gap is the cost of changing your mind.** A script that waited for confirmation and then compared routes won 123 of 128 busy watches in the [held-out sample](fresh-watches.md). Comparing earlier won 125. More traffic alone leaves too many decisions interchangeable. This result covers one family of Sealed watches. In the [earlier planner sample](../evidence/core112/openings.json), 64 of 96 starts used Petrel. Standard battles still need their own test.

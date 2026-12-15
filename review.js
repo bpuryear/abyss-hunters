@@ -1,5 +1,6 @@
 import {crewNotes,crewRows,crewOrder} from './crew-history.js'
-import {dutyEvent} from './patrol-duty.js'
+import {pilotOutlook} from './pilot-outlook.js'
+import {dutyEvent,pilotOffer} from './patrol-duty.js'
 import {convoyEvent} from './convoy.js'
 import {supportState,workrooms} from './support.js'
 import {clock} from './operations.js'
@@ -32,6 +33,7 @@ export function reviewFrame(s){
     routeReset:b.holdResetAt===s.time-1,trafficClosed:!!blocked(s),
     ternClosed:escortAt(s,b.traffic.diverted?'alternate':'main'),
     gate:g.name,hold:b.plan.seconds,required:g.hold,passage:returnState(s),secure:b.secured||0,
+    ...(pilotOffer(s)?{pilotBaseline:[pilotOutlook(s,false),pilotOutlook(s,true)]}:{}),
     ...(b.duty?.boarding?{boarding:b.duty.boarding}:{}),
     ...(b.duty?.handedAt?{handedAt:b.duty.handedAt,returned:!!b.duty.returned}:{}),
     trend:water.trend,water:m.water&&!water.percent?'<1':water.percent,
@@ -111,6 +113,9 @@ export function reviewMarkup(s,frames,departure=''){
   const last=frames.at(-1),won=s.result==='win'
   const b=s.battle
   let detail='<div><span>Repair kits left</span><b>'+s.repairs+'</b></div>'
+  const baseline=frames.find(f=>f.pilotBaseline)?.pilotBaseline[last.alternate?1:0]
+  const estimate=time=>time?clock(time):'Late'
+  const comparison=baseline?'<div class="pilotEstimate"><span>03:00 est. · '+(last.alternate?'Outer':'North')+' · 16&nbsp;kn</span><b>Leave '+estimate(baseline.now)+' · Board '+estimate(baseline.later)+'</b></div>':''
   const handed=b.duty?.handedAt
   if(b.duty?.boarding==='aboard'){
     detail='<div><span>Pilot aboard · 05:15</span><b>Both holds · 12 s</b></div>'
@@ -139,7 +144,7 @@ export function reviewMarkup(s,frames,departure=''){
         <section id="reviewMission">
         <div><span>01 &nbsp; ${s.battle.rival}</span><b>${assignment}</b></div>
         <div><span>02 &nbsp; ${last.gate}</span><b>${passage}</b></div>
-        ${detail}
+        ${detail}${comparison}
         </section>
         <section id="reviewCrew" hidden></section>
         <h3>Watch log <button id="waitJump" hidden title="Jump to the longest wait inside a closed passage"></button></h3>

@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.141 · Station estimates** · W at 03:00 on a stopped Sealed relief watch shows six speeds on two passages. [Try the comparison](docs/gap51/speed.md).
+
 **0.140 · Relief pilot** · Scenario setup → Open ocean → Sealed watch → 652733259 → Outer reach. Auto 16 kn, stop at 01:00, W at 03:00. [Two choices and outcomes](docs/gap51/boarding.md).
 
 **0.139 · Opening orders** · Press Enter for live Open ocean or → then Enter for Scenario setup. Space pauses. V changes views. The assignment and return condition appear before departure. [Menu and loading tests](docs/gap51/launch-menu.md) · [Competitive roadmap](docs/gap51/brief.md).

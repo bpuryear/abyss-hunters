@@ -1,0 +1,133 @@
+{
+  "source": "docs/evidence/core140/check.json",
+  "relief": 58,
+  "method": "Auto at 16 kn to the initial short lane, stopped from 01:00. At 03:00 leave or board until 05:15. One speed order at departure. Auto braking and drive cooldown remain active. North and Outer count wins. EstimatedChoice uses the earlier displayed finish, prioritizing an arrival over no entry and North on ties. Trips and trippedRuns combine both lanes per arm. Both, onlyBoard, onlyLeave and neither count scenarios with at least one winning lane per arm in hindsight.",
+  "speeds": [
+    {
+      "kn": 14,
+      "leave": {
+        "estimatedChoice": 35,
+        "north": 28,
+        "outer": 24,
+        "trips": 0,
+        "trippedRuns": 0
+      },
+      "pilot": {
+        "estimatedChoice": 22,
+        "north": 19,
+        "outer": 10,
+        "trips": 0,
+        "trippedRuns": 0
+      },
+      "both": 22,
+      "onlyBoard": 0,
+      "onlyLeave": 21,
+      "neither": 15
+    },
+    {
+      "kn": 16,
+      "leave": {
+        "estimatedChoice": 50,
+        "north": 41,
+        "outer": 42,
+        "trips": 0,
+        "trippedRuns": 0
+      },
+      "pilot": {
+        "estimatedChoice": 51,
+        "north": 45,
+        "outer": 44,
+        "trips": 0,
+        "trippedRuns": 0
+      },
+      "both": 51,
+      "onlyBoard": 0,
+      "onlyLeave": 7,
+      "neither": 0
+    },
+    {
+      "kn": 18,
+      "leave": {
+        "estimatedChoice": 40,
+        "north": 29,
+        "outer": 28,
+        "trips": 626,
+        "trippedRuns": 116
+      },
+      "pilot": {
+        "estimatedChoice": 35,
+        "north": 22,
+        "outer": 23,
+        "trips": 569,
+        "trippedRuns": 116
+      },
+      "both": 34,
+      "onlyBoard": 1,
+      "onlyLeave": 13,
+      "neither": 10
+    },
+    {
+      "kn": 20,
+      "leave": {
+        "estimatedChoice": 35,
+        "north": 27,
+        "outer": 24,
+        "trips": 915,
+        "trippedRuns": 116
+      },
+      "pilot": {
+        "estimatedChoice": 24,
+        "north": 19,
+        "outer": 13,
+        "trips": 885,
+        "trippedRuns": 116
+      },
+      "both": 24,
+      "onlyBoard": 0,
+      "onlyLeave": 19,
+      "neither": 15
+    },
+    {
+      "kn": 24,
+      "leave": {
+        "estimatedChoice": 33,
+        "north": 24,
+        "outer": 23,
+        "trips": 1094,
+        "trippedRuns": 116
+      },
+      "pilot": {
+        "estimatedChoice": 20,
+        "north": 19,
+        "outer": 3,
+        "trips": 1026,
+        "trippedRuns": 116
+      },
+      "both": 19,
+      "onlyBoard": 1,
+      "onlyLeave": 19,
+      "neither": 19
+    },
+    {
+      "kn": 28,
+      "leave": {
+        "estimatedChoice": 40,
+        "north": 29,
+        "outer": 28,
+        "trips": 1127,
+        "trippedRuns": 116
+      },
+      "pilot": {
+        "estimatedChoice": 26,
+        "north": 19,
+        "outer": 15,
+        "trips": 1027,
+        "trippedRuns": 116
+      },
+      "both": 26,
+      "onlyBoard": 0,
+      "onlyLeave": 21,
+      "neither": 11
+    }
+  ]
+}

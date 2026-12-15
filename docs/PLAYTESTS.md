@@ -1952,3 +1952,7 @@ The standalone passed keyboard navigation and hit tests at 1280 × 720 and 1920 
 [Experiment and paired results](gap51/boarding.md). At 45 and 90 seconds waiting was dominant under simple strategies. At 135 seconds the earlier-estimate policy produced six gains and five losses in 58 fresh eligible departures. A simple conditional rule still won 56. The stronger design gate remains open.
 
 Chromium restored a stopped 03:00 relief watch, opened W, accepted the pilot, paused at 05:15 under compression and switched to North via Q. Cleared at 21:48. The first ending showed the pilot in the summary but omitted the request and boarding from the event log. Both entries now appear and have browser assertions. A reader could match the result to the offer but wanted the original estimate preserved. No model changes.
+
+## 0.141 · Forecast versus finish
+
+[Evidence and criticisms](gap51/speed.md). Corrected premature course changes in the delayed forecast. All 1,392 physical entry checks matched, including no-entry outcomes. Cooling occurred in all 928 above-cruise trials. 661 Node tests passed. The standalone ran without external requests. Closing and reopening the estimate preserved stopped orders at 1280 and 1920. The 1280 run checked North’s original 22:51 and 21:48 estimates against a 21:48 finish with the pilot. Linux software rendering gives no M2 performance result.

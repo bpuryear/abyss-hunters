@@ -469,6 +469,17 @@ export function step(s) {
   }
 }
 
+// Hold the current helm until boarding ends. Do not advance dispatches,
+// traffic, damage events or any other part of the world in a preview.
+export function stoppedPreview(s,until){
+  const trial=structuredClone(s)
+  while(trial.time<until){
+    trial.time++
+    helm(trial)
+  }
+  return trial
+}
+
 // Project current orders without evolving the world or observing hidden actors.
 export function forecast(s,previewPatch=false,samplePosition,restartSpeed,resumeAt){
   const b=s.battle

@@ -1,42 +1,38 @@
-import {pilotOffer,boardingEnd} from './patrol-duty.js'
-import {pilotTimes} from './return-pilot.js'
+import {pilotOffer} from './patrol-duty.js'
+import {pilotOutlook} from './pilot-outlook.js'
+export {pilotOutlook}
 import {stationWatch} from './command-watch.js'
-import {order,forecast} from './sim.js'
+import {order} from './sim.js'
 import {clock} from './operations.js'
 
-// Compare direct courses from one public fix. No future traffic or
-// dispatch is sampled. The entry tick counts toward each posted hold.
-export function pilotOutlook(s,outer){
-  const trial=structuredClone(s)
-  if(!!trial.battle.traffic.diverted!==outer)order(trial,'divert')
-  if(trial.battle.waypoint)order(trial,'waypoint',null)
-  if(!trial.battle.guided)order(trial,'guide')
-  order(trial,'speed',16)
-  const now=forecast(trial).arrival
-  trial.targetSpeed=0
-  trial.goal.hold=12
-  const later=forecast(trial,false,undefined,undefined,boardingEnd).arrival
-  return {now:now&&s.time+now+trial.battle.traffic[outer?'alternate':'main'].hold-1,
-    later:later&&s.time+later+11}
-}
-
-function pilotRow(s,outer){
-  const {now,later}=pilotOutlook(s,outer)
-  const cell=time=>time&&time<=s.deadline?'<td>'+clock(time)+'</td>':'<td class="miss">Late'+(time?' '+clock(time):'')+'</td>'
-  return '<tr><th scope="row">'+(outer?'Outer':'North')+'</th>'+cell(now)+cell(later)+'</tr>'
+function speedRow(s,kn){
+  const cell=time=>{
+    if(!time)return '<td class="miss">Late</td>'
+    return '<td'+(time>s.deadline?' class="miss"':'')+'>'+clock(time)+'</td>'
+  }
+  const pair=outer=>{
+    const {now,later}=pilotOutlook(s,outer,kn)
+    return cell(now)+cell(later)
+  }
+  return `<tr${kn===16?' class="cruise"':''}><th scope="row">${kn} kn</th>${pair(false)}${pair(true)}</tr>`
 }
 
 export function stationReview(s){
-  if(pilotOffer(s))return {html:`<section id="stationReview">
-    <header>03:00 · Watch complete</header>
+  if(pilotOffer(s)){
+    const t=s.battle.traffic
+    return {html:`<section id="stationReview" class="pilotTable">
+    <header>03:00 · Watch complete · ${t.diverted?'Outer':'North'} selected · Limit ${clock(s.deadline)}</header>
     <h3>Take a relief pilot aboard?</h3>
-    <p>Depart now with the port schedule. <strong>${pilotTimes(s.battle.traffic).replaceAll(' s','&nbsp;s')}</strong>. Fjord can still move the short hold to the other passage.</p>
-    <p>Or stay stopped until <strong>05:15</strong>. Both passages then require 12 uninterrupted seconds, even if Fjord arrives alone. Traffic can reset the hold. The deadline stays at ${clock(s.deadline)}.</p>
-    <table><thead><tr><th>Est. finish</th><th>Leave now</th><th>With pilot</th></tr></thead>
-    <tbody>${pilotRow(s,false)}${pilotRow(s,true)}</tbody></table>
-    <p>Direct Auto at 16 kn with clear passages, posted holds and no new damage. Moving cancels boarding. Resume time to board. The clock pauses at completion.</p>
+    <p>Leave now with North at ${t.main.hold}&nbsp;s and Outer at ${t.alternate.hold}&nbsp;s. If Fjord arrives alone by ${clock(s.battle.convoy.pilotAt)}, the holds swap. Board until <strong>05:15</strong> for 12&nbsp;s on either route.</p>
+    <table aria-label="Estimated finish by speed and passage">
+    <thead><tr><th>Est. finish</th><th colspan="2">North</th><th colspan="2">Outer</th></tr>
+    <tr><th>Order</th><th>Leave now</th><th>Board</th><th>Leave now</th><th>Board</th></tr></thead>
+    <tbody>${[14,16,18,20,24,28].map(kn=>speedRow(s,kn)).join('')}</tbody></table>
+    <p>Direct Auto, clear passages, no new damage. Above 16 kn, drive cooling can slow the boat. Traffic can reset a hold.</p>
+    <p>Preview only. To depart, go back and set course and speed. To board, stay stopped and resume time. Moving cancels boarding.</p>
     <footer><button data-act="close">Back · stay stopped</button><button data-act="takePilot">Board pilot · 2:15</button></footer>
   </section>`}
+  }
   const current=stationWatch(s)
   if(!current)return
   const speed=current.recall?16:0

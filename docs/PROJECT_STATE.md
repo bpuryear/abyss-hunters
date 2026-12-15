@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+0.141 adds comparative station speed estimates and a 16 kn debrief reference. [Speed sweep](gap51/speed.md). Next test changing speed and early reassessment on new departures. No direct competitive play or hardware timing result.
+
 0.140 adds an optional pilot at 03:00 for stopped Sealed relief watches. [Comparison](gap51/boarding.md). Opt-in only, v15 replay tests. Estimates separate both choices but a simple rule still wins 56 of 58 checks. Test other speeds and comprehension before broadening.
 
 0.139 shows the opening assignment, keeps vertical keyboard movement in one column and holds game time through the first exterior draw. [Opening study](gap51/launch-menu.md). Next test whether an independent commitment changes what the player chooses before the return. Separate the cost of abandoning that commitment from the cost of returning late. Human first-run comprehension and hardware timing remain open.
