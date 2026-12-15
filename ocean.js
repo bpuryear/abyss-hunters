@@ -20,7 +20,7 @@ import {plumeOffsets} from './breach.js'
 import {bridgeRise,orbitDistance,followPitch,submergedOrbit} from './scale.js'
 import {wakeTrail} from './wake.js'
 import {frontNorth,roughWater,extraSea} from './rough-water.js'
-import {floatPose,seaShader as swell} from './float.js'
+import {floatPose,eyeWave,seaShader as swell} from './float.js'
 import {squall} from './squall.js'
 import {coastRange} from './horizon.js'
 import {regions,vesselFor} from './regions.js'
@@ -254,7 +254,7 @@ function vessel(ship = false) {
 
 const common = `
 uniform float t, storm, speed, water, sink, aerial, extent;
-uniform bool regionalSea;
+uniform bool regionalSea,wetEye;
 varying vec3 p;
 uniform sampler2D noiseField;
 float n(vec2 v){
@@ -386,7 +386,7 @@ void main(){
  // Keep the displaced mesh and buoyancy phases intact. Suppress the smallest
  // reflected facets first, before the nonlinear Fresnel and sunlight terms.
  float unresolved=0.;
- if((fastWater||aerial>1.)&&cameraPosition.y>=water){
+ if((fastWater||aerial>1.)&&!wetEye){
    float footprint=max(length(dFdx(uv)),length(dFdy(uv)));
    unresolved=smoothstep(.15,1.35,footprint);
    ripple*=1.-.78*unresolved;
@@ -398,7 +398,7 @@ void main(){
  float f=pow(1.-abs(dot(N,d)),4.);
  vec3 c;
  #ifndef DEEP_VIEW
- if(cameraPosition.y<water){
+ if(wetEye){
    vec3 haze=deep(d);
  #endif
    c=haze*(.72+.65*detail)+vec3(.12,.28,.3)*sink*pow(max(0.,dot(r,normalize(vec3(-.4,-.65,-.65)))),6.);
@@ -839,6 +839,7 @@ export function createOcean(canvas){
  uniforms.waterTint={value:new T.Vector4()}
  uniforms.fastWater={value:false}
  uniforms.regionalSea={value:false}
+ uniforms.wetEye={value:false}
  uniforms.aerial={value:1}
  uniforms.extent={value:2002}
  uniforms.viewportH={value:720}
@@ -867,7 +868,7 @@ export function createOcean(canvas){
  const sky=environment(dome,vertex,common+`
  void main(){
   vec3 d=normalize(p-cameraPosition);
-  gl_FragColor=vec4(cameraPosition.y<water?deep(d):sky(d),1.);
+  gl_FragColor=vec4(wetEye?deep(d):sky(d),1.);
  }`)
  sky.renderOrder=2
  const full=new T.PlaneGeometry(2,2,300,300)
@@ -1168,12 +1169,8 @@ export function createOcean(canvas){
    sky.position.copy(origin)
    waterMesh.position.copy(origin)
    const heading=(s.heading??0)*Math.PI/180
-   const patch=floor(s,camera.position,heading,depth,bed)
-   const below=depth-camera.position.y,submerged=below>0
-   const sink=.23+.77*Math.exp(-Math.max(below,0)*.006)
    uniforms.seaFrame.value.set(s.x??0,-(s.y??0),Math.cos(heading),Math.sin(heading))
    uniforms.water.value=depth
-   uniforms.sink.value=sink
    uniforms.storm.value=s.storm??0
    const seaTime=s.time-1+poseFraction
    const front=frontNorth(b?.convoy,seaTime)
@@ -1182,83 +1179,16 @@ export function createOcean(canvas){
    uniforms.fastWater.value=light
    uniforms.speed.value=s.speed
    uniforms.t.value=t
+   // Only the camera changes medium. Keep the chart and hull datum fixed.
+   waterMesh.geometry=light?sparse:full
+   const surface=depth+(group?0:eyeWave(camera.position,origin,uniforms.seaFrame.value,
+     t,localStorm,waterMesh.geometry.parameters.widthSegments,!!bed))
+   let patch=floor(s,camera.position,heading,depth,bed,surface)
+   let submerged=camera.position.y<surface
+   const below=depth-camera.position.y
    underwater.visible=below>10 && depth-origin.y>14.3
    sky.visible=waterMesh.visible=!underwater.visible
-   waterMesh.geometry=light?sparse:full
    if(group)sky.visible=false
-   if(coast)coast.visible=false
-   sky.renderOrder=2
-   // Once below the wave zone, the floor fades to open water at 320 m.
-   // A distant sunlit coast beyond it would read as a floating orange seam.
-   if(region&&!underwater.visible&&(!group||bed)&&(!bed||below<=3)){
-     // Free sailing changes geography without changing the period fleet.
-     const area=bed?b.relief164:b.c.region
-     const key=area+':'+b.index+':'+(bed?.id??'scenic')
-     if(coastKey!==key){
-       if(coast){
-         scene.remove(coast)
-         coast.traverse(m=>{m.geometry?.dispose();m.material?.dispose()})
-       }
-       coast=coastRange(area,b.index??0,bed)
-       // The compressed relief is scenery. Preserve depth within the ridge
-       // mesh, then let the real-scale sea and vessels cover it at any range.
-       const ridge=coast.children[0]
-       ridge.renderOrder=-1
-       if(!bed)ridge.onAfterRender=renderer=>renderer.clearDepth()
-       scene.add(coast)
-       coastKey=key
-     }
-     sky.renderOrder=-2
-     coast.visible=true
-     coast.rotation.y=s.heading*Math.PI/180
-     if(bed){
-       // Place signed chart geometry in the same metric frame as the
-       // hulls and water. The sky dome must not occlude distant land.
-       coast.position.set(-s.x,depth,s.y).applyAxisAngle(up,coast.rotation.y)
-     }else{
-       // Match the coast's 52 units per chart kilometre in camera space.
-       // Orbiting or changing subjects must not move the eye through a ridge.
-       coast.position.set(-s.x*.052,depth,s.y*.052).applyAxisAngle(up,coast.rotation.y)
-       coast.position.x+=.948*camera.position.x
-       coast.position.z+=.948*camera.position.z
-       // The scenic mesh stores horizontal kilometres as 52 units, heights
-       // as metres. Match its vertical projection about the eye in bluewater,
-       // retaining the original exaggerated relief for coastal scenarios.
-       coast.scale.y=bluewater?.052:1
-       if(bluewater)coast.position.y=camera.position.y+.052*(depth-camera.position.y)
-     }
-   }
-   snow.visible=submerged
-   uniforms.viewportH.value=height
-   // Chart north is -Z. Project the origin into the same light-space
-   // basis as the rotated camera offset in deep().
-   uniforms.shaftOrigin.value.set(.6*(s.x??0)-.8*(s.y??0),-.83*(.8*(s.x??0)+.6*(s.y??0)))
-   uniforms.lightAxis.value.set(-.8,.6).rotateAround(zero,-heading)
-   if(submerged)sun.position.set(8*uniforms.lightAxis.value.x,12,8*uniforms.lightAxis.value.y)
-   else sun.position.set(-8,10,-5)
-   sun.color.setHex(submerged?0x8ce8ff:0xffdfb3)
-   sun.intensity=(submerged?4:3)*sink
-   rim.intensity=(submerged?1.25:1.05)*sink
-   // Keep reflected water light and the distant haze in the same water mass.
-   const twilight=1-T.MathUtils.smoothstep(sink,.40,.98)
-   // Depth is constant across a frame. Precompute the diffuse and direct factors.
-   uniforms.waterTint.value.set(1-.41*twilight,1-.07*twilight,1+.13*twilight,1.26-1.16*twilight).multiplyScalar(sink)
-   ambient.groundColor.setHex(0x123248)
-   ambient.groundColor.b+=twilight*.08
-   ambient.color.setHex(0xbcfaff)
-   ambient.color.g*=1-.22*twilight
-   ambient.intensity=2.5*sink
-   scene.fog.color.setHex(submerged?0x0b5869:0xc1c8cd).multiplyScalar(sink)
-   scene.fog.color.g*=1-.32*twilight
-   scene.fog.color.b*=1+.23*twilight
-   // The surface shader reaches complete horizon haze at 1900 metres.
-   // Use the same storm palette for ships before they leave the water grid.
-   if(bluewater&&!submerged){
-     const haze=1-.47*uniforms.storm.value
-     scene.fog.color.setRGB(.98*haze,.78*haze,.65*haze,T.SRGBColorSpace)
-   }
-   // Maintain foreground contrast on the longer underwater orbit.
-   scene.fog.density=group?.00092/aerial:submerged?(bluewater&&!inWake?.0024:.0036):bluewater?.00115:.00072
    const own=vesselFor(b?.c,'Sable')
    const float=floatPose(s.x??0,-(s.y??0),-heading,own?.length??105,own?.beam??10,t,localStorm(s.y))
    const buoyancy=Math.exp(-s.depth*.1)
@@ -1338,8 +1268,6 @@ export function createOcean(canvas){
        m.rotation.x-=Math.min(.55,descent(c)*.025)
      }
    }
-   if(b?.plan)spar??=surveySpar(scene)
-   spar?.(b?.plan?s.goal:null,locate,camera,below,t,localStorm(s.goal?.y),heading)
    foam(b,s.time+fraction,-(own?.length??85)/2,boat.position.y)
    let shake=0
    if(b||effects){
@@ -1354,10 +1282,99 @@ export function createOcean(canvas){
      camera.lookAt(look.copy(held.direction).add(camera.position))
    }else{
      camera.position.y+=shake*Math.sin(t*79)
+     // A vertical jolt can carry the eye through the local surface.
+     if(submerged!==(camera.position.y<surface)){
+       patch=floor(s,camera.position,heading,depth,bed,surface)
+       submerged=camera.position.y<surface
+     }
      camera.lookAt(origin.x-6*Math.sin(focusAngle)+shake*Math.cos(t*53),
        origin.y+(focus?.kind==='site'?9:3)+shake*Math.sin(t*61),origin.z-6*Math.cos(focusAngle))
      if(inWake||group)camera.lookAt(origin)
    }
+   if(b?.plan)spar??=surveySpar(scene)
+   spar?.(b?.plan?s.goal:null,locate,camera,surface-camera.position.y,t,localStorm(s.goal?.y),heading)
+   // Near a crest the normal 25 cm near plane can cut a hole in the
+   // water. Limit the shorter clip distance to the crossing itself.
+   const near=Math.abs(camera.position.y-surface)<.45?.0125:.25
+   if(camera.near!==near){
+     camera.near=near
+     camera.updateProjectionMatrix()
+   }
+   uniforms.wetEye.value=submerged
+   const sink=.23+.77*Math.exp(-Math.max(below,0)*.006)
+   uniforms.sink.value=sink
+   if(coast)coast.visible=false
+   sky.renderOrder=2
+   // A wet camera sees only the local floor and water beyond its edge.
+   if(region&&!submerged&&(!group||bed)){
+     // Free sailing changes geography without changing the period fleet.
+     const area=bed?b.relief164:b.c.region
+     const key=area+':'+b.index+':'+(bed?.id??'scenic')
+     if(coastKey!==key){
+       if(coast){
+         scene.remove(coast)
+         coast.traverse(m=>{m.geometry?.dispose();m.material?.dispose()})
+       }
+       coast=coastRange(area,b.index??0,bed,true)
+       // The compressed relief is scenery. Preserve depth within the ridge
+       // mesh, then let the real-scale sea and vessels cover it at any range.
+       const ridge=coast.children[0]
+       ridge.renderOrder=-1
+       if(!bed)ridge.onAfterRender=renderer=>renderer.clearDepth()
+       scene.add(coast)
+       coastKey=key
+     }
+     sky.renderOrder=-2
+     coast.visible=true
+     coast.rotation.y=s.heading*Math.PI/180
+     if(bed){
+       // Place signed chart geometry in the same metric frame as the
+       // hulls and water. The sky dome must not occlude distant land.
+       coast.position.set(-s.x,depth,s.y).applyAxisAngle(up,coast.rotation.y)
+     }else{
+       // Match the coast's 52 units per chart kilometre in camera space.
+       // Orbiting or changing subjects must not move the eye through a ridge.
+       coast.position.set(-s.x*.052,depth,s.y*.052).applyAxisAngle(up,coast.rotation.y)
+       coast.position.x+=.948*camera.position.x
+       coast.position.z+=.948*camera.position.z
+       // The scenic mesh stores horizontal kilometres as 52 units, heights
+       // as metres. Match its vertical projection about the eye in bluewater,
+       // retaining the original exaggerated relief for coastal scenarios.
+       coast.scale.y=bluewater?.052:1
+       if(bluewater)coast.position.y=camera.position.y+.052*(depth-camera.position.y)
+     }
+   }
+   snow.visible=submerged
+   uniforms.viewportH.value=height
+   // Chart north is -Z. Project the origin into the same light-space
+   // basis as the rotated camera offset in deep().
+   uniforms.shaftOrigin.value.set(.6*(s.x??0)-.8*(s.y??0),-.83*(.8*(s.x??0)+.6*(s.y??0)))
+   uniforms.lightAxis.value.set(-.8,.6).rotateAround(zero,-heading)
+   if(submerged)sun.position.set(8*uniforms.lightAxis.value.x,12,8*uniforms.lightAxis.value.y)
+   else sun.position.set(-8,10,-5)
+   sun.color.setHex(submerged?0x8ce8ff:0xffdfb3)
+   sun.intensity=(submerged?4:3)*sink
+   rim.intensity=(submerged?1.25:1.05)*sink
+   // Keep reflected water light and the distant haze in the same water mass.
+   const twilight=1-T.MathUtils.smoothstep(sink,.40,.98)
+   // Depth is constant across a frame. Precompute the diffuse and direct factors.
+   uniforms.waterTint.value.set(1-.41*twilight,1-.07*twilight,1+.13*twilight,1.26-1.16*twilight).multiplyScalar(sink)
+   ambient.groundColor.setHex(0x123248)
+   ambient.groundColor.b+=twilight*.08
+   ambient.color.setHex(0xbcfaff)
+   ambient.color.g*=1-.22*twilight
+   ambient.intensity=2.5*sink
+   scene.fog.color.setHex(submerged?0x0b5869:0xc1c8cd).multiplyScalar(sink)
+   scene.fog.color.g*=1-.32*twilight
+   scene.fog.color.b*=1+.23*twilight
+   // The surface shader reaches complete horizon haze at 1900 metres.
+   // Use the same storm palette for ships before they leave the water grid.
+   if(bluewater&&!submerged){
+     const haze=1-.47*uniforms.storm.value
+     scene.fog.color.setRGB(.98*haze,.78*haze,.65*haze,T.SRGBColorSpace)
+   }
+   // Maintain foreground contrast on the longer underwater orbit.
+   scene.fog.density=group?.00092/aerial:submerged?(bluewater&&!inWake?.0024:.0036):bluewater?.00115:.00072
    const inset=ownLow&&!transit&&render.followBoat?render.bridgeInset:0
    if(inset)camera.updateMatrixWorld()
    const rise=held?.rise??bridgeRise(camera,h,inset,own?.length??105,own?.beam??10,boat.position.y)
@@ -1387,7 +1404,7 @@ export function createOcean(canvas){
    disturb(s,submerged&&boat.visible&&!inWake?history?.silt:null,bed,camera.position,depth,fraction,light)
    rain(camera,t,s.storm,submerged,light)
    trail.underwater(s,seaTime,submerged&&boat.visible&&!inWake&&camera.position.lengthSq()<400*400,height,bed&&region?hullLift:undefined)
-   trail.draw(s,t,light,camera.position.y>depth)
+   trail.draw(s,t,light,!submerged)
    const wildlife=showAtlanticLife(b,submerged,eco,focus||group||inWake||transit>0)
    if(wildlife){
      const swim=s.time+fraction

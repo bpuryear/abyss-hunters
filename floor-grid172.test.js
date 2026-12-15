@@ -31,3 +31,25 @@ test('Rendered slopes follow regional cell boundaries across camera shifts and c
   sample({x:0,y:0,depth:44,hazards:[],battle:{current:{}}},new T.Vector3(),0,null)
   sample(s,new T.Vector3(),0,bed)
 })
+
+test('a crest exposes the floor to the camera without raising the chart or clamp',()=>{
+  const scene=new T.Scene(),draw=floorMesh(scene,{},'')
+  const s={x:-11125,y:-27700,depth:9,hazards:[],battle:{relief164:2,index:0}}
+  const bed=regionalBed(s),water=s.depth+2.3
+  const eye=new T.Vector3(0,water+1,0)
+  const floor=draw(s,eye,0,water,bed,water+2)
+  assert.ok(floor.visible)
+  assert.equal(floor.position.y,water)
+  const vertices=floor.geometry.attributes.position
+  const version=vertices.version
+  eye.y=water-.5
+  draw(s,eye,0,water,bed,water-1)
+  assert.equal(floor.visible,false)
+  eye.y=-100
+  draw(s,eye,0,water,bed,water+2)
+  const level=eye.y
+  eye.y=-100
+  draw(s,eye,0,water,bed,water-1)
+  assert.equal(eye.y,level)
+  assert.equal(vertices.version,version)
+})

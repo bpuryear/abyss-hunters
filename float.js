@@ -44,6 +44,39 @@ export function floatPose(x,z,yaw,length,beam,t,storm){
   }
 }
 
+// The eye may be under a crest even above mean sea level. Interpolate the
+// displaced triangle in ocean.js, since Economy can span several short waves.
+export function eyeWave(eye,origin,frame,t,stormAt,segments,regional){
+  function coordinate(i){
+    const v=Math.fround(2*i/segments-1)
+    return v*(102+1900*Math.abs(v)**7+(regional&&Math.abs(v)>.999?74000:0))
+  }
+  function cell(p){
+    let lo=0,hi=segments
+    while(hi-lo>1){
+      const mid=(lo+hi)>>1
+      if(coordinate(mid)<=p)lo=mid
+      else hi=mid
+    }
+    const a=coordinate(lo),b=coordinate(hi)
+    return [a,b,(p-a)/(b-a)]
+  }
+  function height(dx,dz){
+    // The extended outer row on regional charts lies flat.
+    if(regional&&Math.max(Math.abs(dx),Math.abs(dz))>2002)return 0
+    const x=origin.x+dx,z=origin.z+dz
+    const east=frame.x+frame.z*x-frame.w*z,south=frame.y+frame.w*x+frame.z*z
+    let h=0
+    for(const [kx,kz,a,w] of swell)h+=a*Math.sin(kx*east+kz*south+w*t)
+    return h*(1+2*stormAt(-south))
+  }
+  const [x0,x1,u]=cell(eye.x-origin.x),[z0,z1,v]=cell(eye.z-origin.z)
+  if(u<0||u>1||v<0||v>1)return 0
+  // PlaneGeometry joins the lower left and upper right in increasing X,Z.
+  return (1-Math.max(u,v))*height(x0,z0)+Math.min(u,v)*height(x1,z1)
+    +Math.abs(u-v)*(u>v?height(x1,z0):height(x0,z1))
+}
+
 // Height, local X and Z slopes, and a band-limited crest curvature proxy.
 // The hull frame maps chart north to -Z.
 export const seaShader=`
