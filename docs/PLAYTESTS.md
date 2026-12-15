@@ -1289,3 +1289,28 @@ OUT=/tmp/coast87c node tools/coast41.mjs
 BASE=docs/evidence/core87/audio/baseline.txt OUT=/tmp/listen87b node tools/audio87.mjs
 node tools/listen87.mjs
 ```
+
+## 0.88 · Return routes
+
+Two independent agents saw one 0.87 opening view each. Both identified the two stages and optional early return. The exterior reader would enlarge the chart. The chart reader would resume but hesitated over the dashed gold line to a locked objective. These were intended clicks, with no human timing or error measurement.
+
+We tried hiding the destination link during the first stage on manual helm. The circle, range, early travel and movement forecast remain. Two other agents compared anonymous image pairs with reversed version order across views. Both preferred the [candidate](evidence/core88/early.png) for distinguishing manual steering from an active route. Both flagged weaker discoverability. The inset reviewer thought the muted button might be disabled. We restored the normal button and brightened the label. These comparisons concern our own builds only.
+
+| Open ocean paused at 00:00 | 0.87 | 0.88 |
+|---|---|---|
+| 1280×720 chart | [Goal and dashed link](evidence/core87/opening.png) | [Later and circle](evidence/core88/manual.png) |
+| Exterior | [Original inset](evidence/core87/exterior.png) | [Revised inset](evidence/core88/inset.png) |
+
+A separate reader of the [early folded view](evidence/core88/narrow/early.png) correctly distinguished 017° and 16 kn ordered from 036° and 9 kn actual. The ETA and transit marker still raised questions. Below 1100 px the helm mode under the heading dial is hidden. The folded strip now names the mode during stage one. [Order](evidence/core88/narrow/compact.png) and [release](evidence/core88/narrow/released.png) preserve the objective. Releasing assistance leaves the last orders in place, so predicted entry can persist. A pause hint can still cover chart details.
+
+The browser script reads the canvas labels, clicks early travel, folds the panel and releases assistance. It checks mode, task width and paused time at [1280×720](evidence/core88/route.json) and [1024×600](evidence/core88/narrow/route.json). The original test cleared the label trace after painting and timed out waiting for another paused frame. Resetting before each action fixes the test. A separate [late hold regression](evidence/core88/hold.json) covers cancelling and changing passage during a return.
+
+```sh
+npm test
+npm run build
+npm run offline
+node tools/standalone.js
+OUT=/tmp/route88z node tools/route88.mjs
+WIDTH=1024 HEIGHT=600 OUT=/tmp/route88zs node tools/route88.mjs
+OUT=/tmp/hold88z node tools/hold86.mjs
+```

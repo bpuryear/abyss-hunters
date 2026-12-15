@@ -1,0 +1,79 @@
+{
+  "width": 1280,
+  "height": 720,
+  "sha256": "70457557e7a9a084b38ead0c2f589b774d36012f51e7ef0fb6e0f2b85263b185",
+  "chromium": "156.0.8078.79",
+  "cases": [
+    {
+      "name": "before",
+      "clock": "16:16 / 22:00",
+      "main": "◆ NORTH PASSAGE · HOLD 8/12 S\nNorth passage open",
+      "outer": "OUTER REACH\nTern inbound · 19:11–21:37",
+      "speed": "0",
+      "heading": "17",
+      "paused": true,
+      "dialog": "",
+      "overflow": 0
+    },
+    {
+      "name": "selected",
+      "clock": "16:16 / 22:00",
+      "main": "◆ NORTH PASSAGE · HOLD 8/12 S\nNorth passage open",
+      "outer": "OUTER REACH\nTern inbound · 19:11–21:37",
+      "speed": "0",
+      "heading": "17",
+      "paused": true,
+      "dialog": "Compare passages\nPaused 16:16 → Limit 22:00 · mm:ss\nMANUAL COURSE\nNorth passage\nInside\n\nTraffic clear now\n\nHold 8/12 s\n\n◆ Possible finish 16:20\n\nPROPOSED COURSE\nOuter reach\nNo entry\n\nTern inbound · 19:11–21:37\n\nNo entry by 22:00 at the proposed speed.\n\nSwitching resets 8 s held. 4 s left if you stay inside while open.\n\nAuto helm · 286° · Order 16 kn.\n\nHold 12 s including entry. Stripes show traffic. No new damage or delays assumed.\n\nKeep course\nSwitch to Outer",
+      "focus": "close",
+      "overflow": 0
+    },
+    {
+      "name": "escaped",
+      "clock": "16:16 / 22:00",
+      "main": "◆ NORTH PASSAGE · HOLD 8/12 S\nNorth passage open",
+      "outer": "OUTER REACH\nTern inbound · 19:11–21:37",
+      "speed": "0",
+      "heading": "17",
+      "paused": true,
+      "dialog": "",
+      "focus": "changeLane",
+      "overflow": 0
+    },
+    {
+      "name": "kept",
+      "clock": "16:16 / 22:00",
+      "main": "◆ NORTH PASSAGE · HOLD 8/12 S\nNorth passage open",
+      "outer": "OUTER REACH\nTern inbound · 19:11–21:37",
+      "speed": "0",
+      "heading": "17",
+      "paused": true,
+      "dialog": "",
+      "focus": "changeLane",
+      "overflow": 0
+    },
+    {
+      "name": "changed",
+      "clock": "16:16 / 22:00",
+      "main": "NORTH PASSAGE\nNorth passage open",
+      "outer": "◆ OUTER REACH\nTern inbound · 19:11–21:37",
+      "speed": "16",
+      "heading": "286",
+      "paused": true,
+      "dialog": "",
+      "focus": "changeLane",
+      "overflow": 0
+    },
+    {
+      "name": "end",
+      "clock": "16:28 / 22:00",
+      "main": "◆ NORTH PASSAGE · HOLD 12/12 S\nNorth passage open",
+      "outer": "OUTER REACH\nTern inbound · 19:11–21:37",
+      "speed": "0",
+      "heading": "286",
+      "paused": false,
+      "dialog": "Passage cleared\nNORWEGIAN SEA   /   SABLE   /   1987 · OPEN OCEAN · NORTH PASSAGE · STANDARD\n16:28 OF 22:00\n\nFINAL · 16:28 Mission complete. Sable cleared North passage after 12 consecutive seconds.\n\nN\nStart\nEnd\nSelected\nReturn\n2 km\nMISSION RECORD\n01   Petrel\nComplete · 01:12\n02   North passage\nClear · 16:28\nRepair kits left\n1\nWATCH LOG\n00:00   Under way\n01:12   Objective complete\n02:12   Bergen reports engine trouble.\n05:33   Bergen reports engine trouble cleared.\n06:15   Helm breach\n06:45   Patch complete\n16:16   Route changed and restored · 8 s lost\n16:28   End\n16:16 · 8 s of hold lost\nNorth passage · Route changed and restored\nReplay from 16:11\nSelected · 16:28\n38 m\nWater 0%\nAll clear\nNorth passage · 12/12 s\n‹ Previous event\nNext event ›\nRetry same conditions\nNew conditions\nTitle screen",
+      "overflow": 0
+    }
+  ],
+  "errors": []
+}

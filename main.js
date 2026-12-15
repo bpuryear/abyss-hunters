@@ -753,7 +753,7 @@ function refresh(){
         order.lastElementChild.textContent=s.targetSpeed+' kn set'
       }
       const strip=$('dispatch')
-      strip.firstElementChild.textContent=b.secured?'Withdrawal':s.single?'Single battle':'Day '+b.c.turn+' / 5'
+      strip.firstElementChild.textContent=b.secured?'Withdrawal':s.single?(b.guided?'Auto helm':'Manual helm'):'Day '+b.c.turn+' / 5'
       strip.children[1].textContent=$('objective').textContent
       strip.lastElementChild.textContent='Sable · '+ownStatus
       strip.classList.toggle('urgent',list.some(m=>m.bad))

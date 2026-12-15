@@ -561,10 +561,13 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       line(x0,y0,x1,y1,tint)
       c.restore()
     }
+    // A future return is a landmark until the player orders a route.
+    const later=s.single&&!s.battle.secured&&!s.battle.guided&&!wp&&!draft?.goal
+    const stationInk=later?cream:gold
     if(wp){
       routeLeg(x,y,X(wp.x),Y(wp.y),mini?[4,3]:[9,5],gold)
       routeLeg(X(wp.x),Y(wp.y),gx,gy,mini?[2,3]:[4,5],'#ffce77ce')
-    }else if(!draft?.goal){
+    }else if(!draft?.goal&&!later){
       routeLeg(x,y,gx,gy,[7,5],gold)
     }
     c.lineWidth=1.6
@@ -578,7 +581,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
     const goalY=gy-radius<54?gy+radius+22:gy-radius-13
     if(layout){
       reserve(gx,gy,Math.min(62,radius)+4)
-      note(0,gx,gy,stationLabel(g)+(draft?.goal?' · PROPOSED':'')+(traffic?.diverted?outerClosure:''),sans,gold,{vertical:goalY-gy-5,gap:radius+12,start:radius,side:gx<x?-1:1})
+      note(0,gx,gy,(later?'LATER · ':'')+stationLabel(g)+(draft?.goal?' · PROPOSED':'')+(traffic?.diverted?outerClosure:''),sans,stationInk,{vertical:goalY-gy-5,gap:radius+12,start:radius,side:gx<x?-1:1})
     }else if(!mini&&traffic&&!s.battle.index){
       c.textAlign=traffic.diverted?'right':'left'
       label(stationLabel(g),gx,goalY+(goalY<gy?-19:0),gold,sans)
@@ -845,10 +848,10 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
     }else if(bluewater){
       c.textAlign='center'
       if(gx>=0&&gx<=w&&gy>=0&&gy<=h&&Math.hypot(gx-x,gy-y)>32){
-        const title=g.name+' · '+(Math.hypot(g.x-s.x,g.y-s.y)/1000).toFixed(1)+' km'
+        const title=(later?'Later · ':'')+g.name+' · '+(Math.hypot(g.x-s.x,g.y-s.y)/1000).toFixed(1)+' km'
         c.font=small
         const margin=c.measureText(title).width/2+6
-        label(title,Math.max(margin,Math.min(w-margin,gx)),gy-12,gold,small)
+        label(title,Math.max(margin,Math.min(w-margin,gx)),gy-12,stationInk,small)
       }
       c.save()
       label('N',16,18,cream,small)
@@ -946,11 +949,15 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
         c.lineWidth=2
         line(22,row,46,row,mint)
         label('Forecast',52,row+5,mint,small)
-        c.lineWidth=2
-        c.setLineDash([7,5])
-        line(128,row,156,row,gold)
-        c.setLineDash([])
-        label(wp?'Route':'Goal',162,row+5,gold,small)
+        if(later){
+          circle(142,row,5,gold,'#efad2c19')
+          label('Later',157,row+5,stationInk,small)
+        }else{
+          c.setLineDash([7,5])
+          line(128,row,156,row,gold)
+          c.setLineDash([])
+          label(wp?'Route':'Goal',162,row+5,gold,small)
+        }
       }
       label(distance+(physical?' · HULL SCALE':' · SYMBOLS ENLARGED'),22,baseline-21,cream,small)
       c.lineWidth=1
