@@ -73,7 +73,22 @@ try{
         await p.keyboard.press('q')
         await tick(100)
         assert.ok(await p.isVisible('#passageReview'))
-        if(!divert)await shot(watch+'-routes')
+        if(!divert){
+          await shot(watch+'-routes')
+          const buttons=await p.locator('#passageReview footer button').evaluateAll(list=>list.map(b=>{
+            const {backgroundColor,color,border,boxShadow}=getComputedStyle(b)
+            return {backgroundColor,color,border,boxShadow}
+          }))
+          assert.equal(buttons.length,2)
+          assert.deepEqual(buttons[0],buttons[1])
+          assert.ok(await p.isVisible('#panel h2:focus'))
+          await p.keyboard.press('Enter')
+          assert.ok(await p.isVisible('#passageReview'))
+          await p.keyboard.press('Tab')
+          assert.ok(await p.isVisible('#passageReview [data-act=confirmPassage]:focus-visible'))
+          await p.keyboard.press('Tab')
+          assert.ok(await p.isVisible('#passageReview [data-act=close]:focus-visible'))
+        }
         await click('#passageReview [data-act='+(divert?'confirmPassage':'close')+']')
         assert.equal(await paused(),true)
         assert.match(await p.innerText('#clock'),/^10:43/)

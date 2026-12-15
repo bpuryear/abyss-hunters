@@ -1112,9 +1112,6 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 #passageReview .holdTrack i{position:absolute;inset-block:0;background:repeating-linear-gradient(125deg,#87451e 0 2px,#f4d8ac 2px 4px)}
 #passageReview .holdTrack b{position:absolute;top:50%;width:11px;height:11px;transform:translate(-50%,-50%) rotate(45deg);border:1px solid #fffcf0;background:#123932}
 #panel #passageReview .holdNote{font:600 13px/1.35 var(--mono);color:#1b4840}
-#panel #passageReview footer.miss [data-act=close]{color:white;background:#263735}
-#panel #passageReview footer.miss [data-act=confirmPassage]{color:#2e4037;background:transparent;border-color:#657468}
-#panel #passageReview footer.miss button:hover{outline:2px solid #28534b}
 
 #crewOutlook{display:block;margin:0;border-top:1px dotted #858b80;margin-top:6px;padding-top:4px;font:13px/1.28 var(--sans,system-ui);color:#37453e}
 #crewOutlook table{width:100%;border-collapse:collapse;margin-bottom:3px;font:500 13px/1.4 var(--mono);font-variant-numeric:tabular-nums}
@@ -1353,9 +1350,9 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
   border-top:1px solid #878a80;row-gap:5px;z-index:2
 }
 #panel #passageReview footer small{grid-column:1/-1;font:500 12px var(--mono);color:#344841;text-align:right}
-#panel #passageReview footer [data-act=close]{color:white;background:#263735}
-#panel #passageReview footer [data-act=confirmPassage]{color:#2e4037;background:transparent;border-color:#657468}
-#panel #passageReview footer button:focus{outline:2px solid #28534b;outline-offset:1px}
+#panel #passageReview footer button{background:transparent;color:#243e38;border:1px solid #657468;box-shadow:none}
+#panel #passageReview footer button:hover{background:#d6dfd4}
+#panel #passageReview footer button:focus-visible{outline:2px dashed #28534b;outline-offset:1px}
 
 @media(max-width:1120px){
   #game.single:not(.photo,.sealedHelm) #watchLine{gap:8px;padding-inline:8px}

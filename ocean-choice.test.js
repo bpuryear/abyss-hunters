@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {isWatch,drawOcean,featuredOcean} from './ocean-choice.js'
+import {isWatch,drawOcean,drawDeparture,featuredOcean} from './ocean-choice.js'
 import {planFor,startEncounter} from './planner.js'
 import {encodeBattle,decodeBattle} from './single-check.js'
 
@@ -40,4 +40,23 @@ test('switching either way preserves replayable route, repair detail and explici
     assert.equal(!!replay.state.battle.traffic.diverted,outer)
     assert.equal(replay.state.repairs,3)
   }
+})
+
+test('fresh watches retain early service schedules or accept one unbiased redraw',()=>{
+  let retained=0
+  for(let i=0;i<100;i++){
+    const initial=drawOcean(true,15,()=>i)
+    const b=startEncounter(initial,false,0,true,'ocean112','auto').battle
+    const keep=b.convoy.pilotAt===660&&!!b.convoy.service
+    const values=[i,100+i]
+    const picked=drawDeparture(true,15,()=>values.shift())
+    assert.equal(picked,keep?initial:drawOcean(true,15,()=>100+i))
+    assert.equal(values.length,Number(keep))
+    assert.notEqual(picked,15)
+    if(keep)retained++
+    const standard=[i,1]
+    assert.equal(drawDeparture(false,1,()=>standard.shift()),drawOcean(false,1,()=>i))
+    assert.equal(standard.length,1)
+  }
+  assert.ok(retained>0&&retained<100)
 })

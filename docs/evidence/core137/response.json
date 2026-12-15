@@ -1,0 +1,126 @@
+{
+  "sample": [
+    {
+      "seed": 2397310755,
+      "immediate": 1189,
+      "delayed": 1192,
+      "result": "win"
+    },
+    {
+      "seed": 3349464105,
+      "immediate": 1256,
+      "delayed": 1259,
+      "result": "win"
+    },
+    {
+      "seed": 3920043879,
+      "immediate": 1244,
+      "delayed": 1248,
+      "result": "win"
+    },
+    {
+      "seed": 1307545341,
+      "immediate": 1263,
+      "delayed": 1266,
+      "result": "win"
+    },
+    {
+      "seed": 2425595799,
+      "immediate": 1237,
+      "delayed": 1240,
+      "result": "win"
+    }
+  ],
+  "holdout": [
+    {
+      "seed": 2879216985,
+      "immediate": 1259,
+      "delayed": 1262,
+      "result": "win"
+    },
+    {
+      "seed": 3533007561,
+      "immediate": 1271,
+      "delayed": 1274,
+      "result": "win"
+    },
+    {
+      "seed": 3343351149,
+      "immediate": 1284,
+      "delayed": 1287,
+      "result": "win"
+    },
+    {
+      "seed": 3991021185,
+      "immediate": 1169,
+      "delayed": 1174,
+      "result": "win"
+    },
+    {
+      "seed": 1038121599,
+      "immediate": 1278,
+      "delayed": 1281,
+      "result": "win"
+    },
+    {
+      "seed": 207968109,
+      "immediate": 1248,
+      "delayed": 1251,
+      "result": "win"
+    },
+    {
+      "seed": 1756590963,
+      "immediate": 1214,
+      "delayed": 1217,
+      "result": "win"
+    },
+    {
+      "seed": 16536321,
+      "immediate": 1195,
+      "delayed": 1198,
+      "result": "win"
+    },
+    {
+      "seed": 864252147,
+      "immediate": 1255,
+      "delayed": 1258,
+      "result": "win"
+    },
+    {
+      "seed": 4261584567,
+      "immediate": 1242,
+      "delayed": 1245,
+      "result": "win"
+    },
+    {
+      "seed": 632328465,
+      "immediate": 1225,
+      "delayed": 1228,
+      "result": "win"
+    },
+    {
+      "seed": 2278181997,
+      "immediate": 1211,
+      "delayed": 1214,
+      "result": "win"
+    },
+    {
+      "seed": 222699735,
+      "immediate": 1206,
+      "delayed": 1209,
+      "result": "win"
+    },
+    {
+      "seed": 2286070917,
+      "immediate": 1251,
+      "delayed": 1254,
+      "result": "win"
+    },
+    {
+      "seed": 828186699,
+      "immediate": 1220,
+      "delayed": 1223,
+      "result": "win"
+    }
+  ]
+}

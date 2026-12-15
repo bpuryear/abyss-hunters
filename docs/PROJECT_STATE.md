@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+0.137 changes only randomized Sealed draws and the route presentation. See [fresh watches](gap51/fresh-watches.md). Both samples produced more consequential transfers and more cases where waiting lost both immediate choices. Simple early comparison still won 125 of 128 held-out busy watches. Test independent obligations and human judgment next.
+
 0.136 adds [two playable transfers](gap51/pilot-choice.md) and projected finish margins under one minute. Only five of 96 archived natural departures required different responses under the tested policies. The general schedule and simulation are unchanged. Test neutral button emphasis and schedule variation on new departures.
 
 0.135 keeps the [live report](gap51/inspection.md) on Chart and preserves fixed convoy views across a chart visit when the subjects still fit. Next compare human diversion choices at 10:43 against a departure where keeping the original passage wins.

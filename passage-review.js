@@ -15,15 +15,19 @@ function estimate(s,live,schedule=passageWindows(s),restartSpeed){
   if(s.battle.ocean111&&!s.battle.missedPilot&&convoy.splitAt&&!convoy.arrivedAt&&traffic.main.hold!==traffic.alternate.hold&&!s.battle.plan.seconds){
     const hold=traffic.diverted?traffic.main.hold:traffic.alternate.hold
     const changed={...s,goal:{...s.goal,hold}}
-    revised={hold,finish:projectHold(changed,schedule,restartSpeed).finish}
+    // Even an unknown crossing cannot make Sable arrive sooner. Each hold
+    // credits the entry tick, and a transfer requires zero accrued credit.
+    const minLate=eta?Math.max(0,s.time+eta+hold-1-s.deadline):0
+    revised={hold,minLate,finish:projectHold(changed,schedule,restartSpeed).finish}
   }
   const arrived=inside(s)
   const lane=laneReadout(live,s.battle.traffic.diverted?'alternate':'main')
   const conflict=transitConflict(s,eta)
   const remaining=s.goal.hold-s.battle.plan.seconds
-  const late=!!eta&&(s.time+eta+remaining-1>s.deadline||
+  const minLate=eta?s.time+eta+remaining-1-s.deadline:0
+  const late=!!eta&&(minLate>0||
     !!conflict&&s.battle.traffic.opens+s.goal.hold-1>s.deadline)
-  return {revised,required:s.goal.hold,projection,lane,eta,late,conflict,schedule,finish,noWindow,hold:holdStatus(s,lane),entry:arrived?'On station':eta?clock(s.time+eta):'No entry'}
+  return {minLate,revised,required:s.goal.hold,projection,lane,eta,late,conflict,schedule,finish,noWindow,hold:holdStatus(s,lane),entry:arrived?'On station':eta?clock(s.time+eta):'No entry'}
 }
 
 export function needsPassageReview(s){
@@ -104,6 +108,12 @@ export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,loss
     ${compareEnd?'<div>Finish if switched <b>'+delta(finishDelta)+'</b></div>':''}
     ${compareEntry?'<div>Entry if switched <span>'+delta(entryDelta)+'</span></div>':''}
   </div>`:''
+  function afterTransfer(route){
+    const {minLate,finish}=route.revised
+    if(minLate)return '≥'+minLate+' s late'
+    if(route.schedule.unknown)return 'uncertain'
+    return finish?'ends '+clock(finish):'no full hold'
+  }
   function autoOption(){
     if(!auto)return ''
     const lane=auto.lane.title.split(' ')[0]
@@ -113,7 +123,7 @@ export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,loss
       !auto.eta?'No entry':auto.noWindow?'No full hold':!finish?'Traffic uncertain':
       lossAt<=finish?'Hull loss first':'Hold ends '+clock(finish)
     const transfer=auto.revised
-    const revised=transfer&&auto.eta?'If transferred · '+(auto.schedule.unknown?'uncertain':transfer.finish?'ends '+clock(transfer.finish):'no full hold'):''
+    const revised=transfer&&auto.eta?'If transferred · '+(transfer.minLate?'no full hold · ':'')+afterTransfer(auto):''
     const notes=[auto.speed>auto.max?auto.max+' kn limit':'',s.battle.waypoint?'Clears W1':'',revised].filter(Boolean)
     return `<aside class="autoRoute">
       <button data-act="autoPassage">Auto to ${lane} · ${auto.speed} kn</button>
@@ -147,16 +157,19 @@ export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,loss
     if(noWindow){
       if(!late&&entry!=='No entry')notes.push('No full hold on this course')
     }else if(!unknown){
-      if(s.battle.civilianCrossing&&schedule.outer&&!convoy.length)notes.push('No convoy crossing expected')
+      if(s.battle.civilianCrossing&&schedule.outer&&!convoy.length)notes.push('Convoy forecast · stays outside')
       const margin=s.deadline-finish
       if(lossAt<=finish)notes.push('◆ Hold after hull loss · '+clock(finish))
-      else if(margin>=0&&margin<60)notes.push('◆ Est. '+clock(finish)+' · '+(margin?margin+' s spare':'at limit'))
+      else if(margin>=0&&margin<60)notes.push('◆ Hold ends '+clock(finish)+' · '+(margin?margin+' s spare':'at limit'))
       else notes.push('◆ Possible finish '+clock(finish))
     }
     return track+notes.map(line=>'<p class="'+(line==='Convoy at entry'||line==='Convoy during hold'||line.startsWith('◆ Hold after')?'late':'holdNote')+'">'+line+'</p>').join('')
   }
   const row=(route,label)=>{
     const {lane,entry,late,conflict,hold}=route
+    const revisedTone=route.revised?.finish?'holdNote':route.revised?.minLate||!route.schedule.unknown?'late':''
+    const miss=s.battle.secured&&!route.revised&&route.minLate>0?
+      'Hold at least '+route.minLate+' s late':'Too late for a full hold'
     return `<section>
     <div>${label}${showHolds?' · Hold '+route.required+' s':''}${route===current&&crew.length?'<button data-act="reviewCrew" aria-keyshortcuts="D">Review crew · D</button>':''}</div>
     <strong>${lane.title}<b>${entry==='On station'?'Inside':entry==='No entry'?'No ETA':'ETA '+entry}</b></strong>
@@ -165,9 +178,9 @@ export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,loss
     ${entry==='On station'?'<p>'+hold+'</p>':''}
     ${conflict?'<p class="late">'+conflict+'</p>':''}
     ${entry==='No entry'?'<p class="late">No entry by '+clock(s.deadline)+(route===current?' on current orders.':held?' at the proposed speed.':' if switched.')+'</p>':''}
-    ${late?'<p class="late">Too late for a full hold</p>':''}
+    ${late?'<p class="late">'+miss+'</p>':''}
     ${timing(route)}
-    ${route.revised?'<p class="late">After transfer · '+route.revised.hold+' s · '+(route.schedule.unknown?'Uncertain':route.revised.finish?'Finish '+clock(route.revised.finish):'No full hold')+'</p>':''}
+    ${route.revised?'<p class="'+revisedTone+'">After transfer · '+route.revised.hold+' s · '+afterTransfer(route)+'</p>':''}
     ${route===current?autoOption()+crewTable(s,crew):''}
   </section>`
   }

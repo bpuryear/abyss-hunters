@@ -22,7 +22,9 @@ for(const [seed,stay,turn] of [[512345145,1304,null],[512345241,null,1317]]){
     assert.equal(state.targetSpeed,16)
     const raw=encodeBattle(state,inputs)
     const view=comparePassages(state)
-    assert.match(passageMarkup(state,view),stay?/Est. 21:44 · 16 s spare/:/Est. 21:57 · 3 s spare/)
+    assert.match(passageMarkup(state,view),stay?/Hold ends 21:44 · 16 s spare/:/Hold ends 21:57 · 3 s spare/)
+    if(turn)assert.match(passageMarkup(state,view),/Hold at least 96 s late/)
+    else assert.doesNotMatch(passageMarkup(state,view),/s late/)
     assert.equal(view.current.finish??null,stay)
     assert.equal(view.alternate.finish??null,turn)
     assert.deepEqual(state,decodeBattle(raw).state)
@@ -36,3 +38,22 @@ for(const [seed,stay,turn] of [[512345145,1304,null],[512345241,null,1317]]){
     }
   })
 }
+
+test('a known hold deficit survives an uncertain crossing without assuming a pilot transfer',async()=>{
+  const {startEncounter}=await import('./planner.js')
+  const s=startEncounter(1234219929,false,0,true,'ocean112','auto')
+  order(s,'divert')
+  order(s,'speed',16)
+  while(s.time<60)step(s)
+  const {recalled}=await import('./patrol-duty.js')
+  if(!recalled(s))order(s,'speed',0)
+  while(s.time<180)step(s)
+  order(s,'speed',16)
+  while(s.time<241)step(s)
+  const plan=comparePassages(s)
+  assert.equal(plan.current.schedule.unknown,true)
+  assert.equal(plan.current.revised.minLate,55)
+  assert.equal(plan.current.finish,undefined)
+  assert.equal(plan.alternate.revised.finish,1267)
+  assert.match(passageMarkup(s,plan),/After transfer · 210 s · ≥55 s late/)
+})

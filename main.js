@@ -4,7 +4,7 @@ import './dispatch-desk.css'
 import {sealedHelm,watchHelm} from './helm-action.js'
 import {stationReview} from './station-review.js'
 import {commandWatch} from './command-watch.js'
-import {drawOcean} from './ocean-choice.js'
+import {drawDeparture} from './ocean-choice.js'
 import {convoyImpact} from './convoy-impact.js'
 import {isPilot} from './permit104.js'
 import './watch-history.css'
@@ -1171,7 +1171,7 @@ function departureButtons(){
 // when the boat changed passages or reassigned crew during the last patrol.
 function newDeparture(sealed){
   const [,mode,code,helm]=inputs[0]
-  const seed=drawOcean(sealed,s.battle.c.seed)
+  const seed=drawDeparture(sealed,s.battle.c.seed)
   actions.single(seed,!!(code%2),Math.floor(code/2),true,mode,helm)
 }
 function dock(){
@@ -1957,7 +1957,9 @@ const actions={
     show('Compare passages',passageMarkup(s,comparison,{paused,seeking,rate}),'')
     $('passageReview').draft={goal:comparison.goal,current:comparison.current.projection,waypoint:null,proposed:comparison.alternate.projection}
     refresh()
-    panel.querySelector('[data-act=close]').focus({preventScroll:true})
+    const title=panel.querySelector('h2')
+    title.tabIndex=-1
+    title.focus({preventScroll:true})
     const auto=panel.querySelector('[data-act=autoPassage]')
     if(auto)auto.onclick=e=>{
       e.stopPropagation()

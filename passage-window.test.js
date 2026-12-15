@@ -44,7 +44,7 @@ test('197 · a close pass can stay outside, and an earlier approach gives no pro
   step(s)
   const plan=comparePassages(s)
   assert.deepEqual(plan.current.schedule.windows,[])
-  assert.match(passageMarkup(s,plan),/No convoy crossing expected/)
+  assert.match(passageMarkup(s,plan),/Convoy forecast · stays outside/)
 })
 
 test('163 · public transit reservation delays entry and an active yield suspends the estimate',()=>{

@@ -1,4 +1,4 @@
-import {drawOcean,featuredOcean,isWatch} from './ocean-choice.js'
+import {drawDeparture,featuredOcean,isWatch} from './ocean-choice.js'
 import './planner-duty.css'
 import {pilotTimes} from './return-pilot.js'
 import {openCrossing} from './late-crossing.js'
@@ -173,7 +173,7 @@ export function chooseEncounter(show,launch){
     update()
   }
   get('#drawPlan').onclick=()=>{
-    field.value=size==='ocean'?drawOcean(sealed,parseEncounter(field.value)):crypto.getRandomValues(new Uint32Array(1))[0]
+    field.value=size==='ocean'?drawDeparture(sealed,parseEncounter(field.value)):crypto.getRandomValues(new Uint32Array(1))[0]
     update()
   }
   for(const el of root.querySelectorAll('[data-preset]'))el.onclick=()=>{field.value=el.dataset.preset;update()}

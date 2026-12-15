@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.137 · Fresh watches** · Plan battle → Open ocean → Sealed watch → Roll watch. A second draw favors busier civilian schedules. Press Q after Fjord leaves the convoy to compare both possible hold lengths. [Outcomes and limitations](docs/gap51/fresh-watches.md).
+
 **0.136 · Pilot transfer** · Plan battle → Dispatch → Other drill · Pilot transfer. Try two departures with the same orders and a different choice at 10:43. [Playtest and evidence](docs/gap51/pilot-choice.md).
 
 **0.135 · Live chart report** · Start Open ocean. Press I, choose a civilian ship and click Live report. Switch between Chart and the exterior convoy view. Click the report to inspect, or × to close. [Pilot change and camera comparisons](docs/gap51/inspection.md).

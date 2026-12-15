@@ -1,5 +1,7 @@
 # Where Abyss loses the captain
 
+**Compare [the early turn](../evidence/core137/early/routes.jpg) with [the missed transfer](../evidence/core137/missed/routes.jpg).** A new draw favors busier schedules on fresh Sealed watches. It raised decisive transfers from 16 to 20 in 128 held-out departures. Five transfers left no winning course at the moment of confirmation. [Read the full comparison](fresh-watches.md).
+
 **Start with [two pilot decisions](pilot-choice.md).** At [10:43 in Watch A](../evidence/core136/1280/A-routes.jpg) and [the same moment in B](../evidence/core136/1280/B-routes.jpg), the port sends the same message. Opposite decisions win. Only five of 96 archived departures made the choice decisive under the tested orders. Test variation in civilian schedules before adding another exercise.
 
 **Read [the same report across views](inspection.md).** At [10:42](../evidence/core135/pilot/before.jpg) Outer needs a short hold. At [10:43](../evidence/core135/pilot/after.jpg) it needs the long one. The captain must decide whether to change course. Test whether unfamiliar players can recognize both outcomes without pausing for inspection.

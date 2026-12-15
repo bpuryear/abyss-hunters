@@ -1,0 +1,11 @@
+{
+  "route": "Paused 04:01 → Limit 22:00\nCURRENT COURSE · HOLD 12 S\nOuter reach\nETA 19:26\n\nCircle clear now\n\nConvoy timing uncertain\n\nAfter transfer · 210 s · Uncertain\n\nPROPOSED COURSE · HOLD 210 S\nNorth passage\nETA 20:56\n\nClear · closes 14:34–16:09\n\nToo late for a full hold\n\nAfter transfer · 12 s · Finish 21:07\n\nSwitch order 16 kn.\n\nHolds include entry. Fjord must arrive alone by 11:00 to swap holds.\n\nEsc keeps paused\nSwitch to North\nKeep course",
+  "time": "21:07 / 22:00",
+  "overflow": [
+    0,
+    0
+  ],
+  "raw": "[15,1234219929,241,[[0,\"ocean112\",0,\"auto\"],[0,\"divert\",null],[0,\"speed\",16],[60,\"speed\",0],[180,\"speed\",16]],1244313378]",
+  "errors": [],
+  "sha256": "0dcf123f3058419bed95ae179f00f25e72155090b605ae71b56e184b4d059ad9"
+}
