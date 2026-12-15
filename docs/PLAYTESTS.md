@@ -1,5 +1,7 @@
 # Test log · 14 December 2026
 
+**[0.205 · Late checkpoint](REPLAY205.md)** · Restored a patrol one second before the limit, changed a helm order, replaced the save and verified the new order and backup.
+
 **[0.204 · Long patrol](LONG204.md)** · Browser checks cover setup, assignment expiry, save and restore, and the busy booking hint reported on #27.
 
 ## Initial patrol

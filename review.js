@@ -35,11 +35,13 @@ export function reviewFrame(s){
   const b=s.battle,m=b.own,g=s.goal
   const water=waterReadout(m,s.repairing,b.pumping)
   const incident=b.lastOwn===s.time&&m.latest
+  // Only an active crossing can contribute an escort closure to this frame.
+  const view=b.sweep&&!b.sweep.done?watchView(s):s
   return {time:s.time,speed:s.speed,heading:Math.round(s.heading)%360,x:s.x,y:s.y,gx:g.x,gy:g.y,radius:g.radius,alternate:!!b.traffic.diverted,
     routeReset:b.holdResetAt===s.time-1,trafficClosed:!!blocked(s),
-    ternClosed:escortAt(watchView(s),b.traffic.diverted?'alternate':'main'),
+    ternClosed:escortAt(view,b.traffic.diverted?'alternate':'main'),
     ...(b.reports166?{alternateExit:b.traffic.alternate.name}:{}),
-    gate:g.name,hold:b.plan.seconds,required:g.hold,passage:returnState(b.patrol204?watchView(s):s),secure:b.secured||0,
+    gate:g.name,hold:b.plan.seconds,required:g.hold,passage:returnState(b.patrol204?view:s),secure:b.secured||0,
     ...(pilotOffer(s)?{pilotBaseline:[pilotOutlook(s,false),pilotOutlook(s,true)]}:{}),
     ...(b.duty?.boarding?{boarding:b.duty.boarding}:{}),
     ...(b.cargo?.watchAt!=null?{watchAt:b.cargo.watchAt}:{}),

@@ -128,8 +128,7 @@ export function decodeBattle(raw){
     for(;;){
       review.push(reviewFrame(state))
       breaches.sample(state)
-      course.push({...positionOf(state),time:state.time})
-      if(course.length>38)course.shift()
+      if(state.time>=time-37)course.push({...positionOf(state),time:state.time})
       while(index<inputs.length){
         const row=inputs[index]
         if(!Array.isArray(row)||row.length!==3||!Number.isInteger(row[0])||
@@ -205,33 +204,54 @@ export function crewDrill(){
   return decodeBattle(JSON.stringify([...packet,checksum(JSON.stringify(packet))]))
 }
 
+// Keep one verified checkpoint, never a reference into the running boat.
+// Full restores always own their mutable review, course and breach history.
+let verified
+function remember(raw,state){
+  verified={raw,state:structuredClone(state),json:JSON.stringify(state)}
+}
+function checkpoint(raw,summary){
+  if(summary&&verified&&verified.raw===raw)
+    return {state:structuredClone(verified.state),inputs:JSON.parse(raw)[3]}
+  const replay=decodeBattle(raw)
+  if(replay)remember(raw,replay.state)
+  return replay
+}
 export function encodeBattle(s,inputs){
   if(!s.single||s.result)throw Error('No ongoing single battle')
   const raw=packetFor(s,s.time,inputs)
-  const replay=decodeBattle(raw)
+  const replay=verified?.raw===raw?verified:decodeBattle(raw)
   // A cinematic banner expires on its own and is not part of the simulation.
   const live={...s}
   delete live.followNotice
-  if(!replay||JSON.stringify(live)!==JSON.stringify(replay.state))
+  if(!replay||JSON.stringify(live)!==(replay.json??JSON.stringify(replay.state)))
     throw Error('Battle did not replay exactly')
   return raw
 }
 
 // Keep both original strings for the confirmation dialog. A decoded backup
 // can stay identical even when a different damaged primary arrives.
-export function battleSnapshot(storage){
+export function battleSnapshot(storage,summary=false){
   try{
     storage??=globalThis.localStorage
     const current=storage.getItem(primary),prior=storage.getItem(backup)
     const expected={current,prior}
-    const live=decodeBattle(current)
+    const live=checkpoint(current,summary)
     if(live)return {slot:{...live,raw:current,recovered:false},expected}
-    const old=decodeBattle(prior)
+    const old=checkpoint(prior,summary)
     if(old)return {slot:{...old,raw:prior,recovered:true},expected}
     return {slot:{invalid:current!==null||prior!==null},expected}
   }catch{return {slot:{unavailable:true}}}
 }
 
+// Consume the title screen replay only if BOTH original strings still match.
+export function unchangedBattle(expected,storage){
+  try{
+    storage??=globalThis.localStorage
+    return !!expected&&storage.getItem(primary)===expected.current&&
+      storage.getItem(backup)===expected.prior
+  }catch{return false}
+}
 export function loadBattle(storage){
   return battleSnapshot(storage).slot
 }
@@ -240,7 +260,7 @@ export function saveBattle(s,inputs,expected,storage){
   try{
     storage??=globalThis.localStorage
     const raw=encodeBattle(s,inputs)
-    const {slot,expected:actual}=battleSnapshot(storage)
+    const {slot,expected:actual}=battleSnapshot(storage,true)
     if(slot.unavailable)return false
     if(expected&&typeof expected==='object'){
       if(actual.current!==expected.current||actual.prior!==expected.prior)return false

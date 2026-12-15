@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.205 · [Long patrol saves](docs/REPLAY205.md)** · Continue opens the paused patrol without replaying the whole voyage again when the checkpoint is unchanged.
+
 **0.204 · [Long patrol](docs/LONG204.md)** · Choose Long patrol in regional Open ocean to keep sailing after the 22-minute assignment expires. Return through either exit or stay out for up to two game hours.
 
 **0.203 · [Port reservations](docs/PORT203.md)** · In regional Open ocean with unequal exit waits, press Q to compare a fixed 90-second hold against the changing pilot schedule. Booking is final. You can still switch exits after booking.

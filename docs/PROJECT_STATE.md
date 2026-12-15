@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.205 · [Checkpoint performance](REPLAY205.md)** · Reuse the title replay once. Keep backup and annotation checks. No journal format change.
+
 **0.204 · [Long patrol](LONG204.md)** · Optional in all four regional Open ocean starts. Assignment expiry leaves the player at the helm. Timed starts and older journals retain their rules.
 
 **0.203 · [Port reservations](PORT203.md)** · Eligible regional patrols can lock waits independently of crew jobs and civilian schedules. Existing saves without a booking retain their outcomes.
