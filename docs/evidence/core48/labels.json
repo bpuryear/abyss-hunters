@@ -1,0 +1,103 @@
+{
+  "method": "Node canvas stub, 8 px per character, guide then pump",
+  "seeds": [
+    1987,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "totals": {
+    "frames": 1980,
+    "missingSable": 0,
+    "missingWatched": 0,
+    "missingRange": 0
+  },
+  "byTime": {
+    "0": {
+      "frames": 396,
+      "missingSable": 0,
+      "missingWatched": 0,
+      "missingRange": 0
+    },
+    "200": {
+      "frames": 396,
+      "missingSable": 0,
+      "missingWatched": 0,
+      "missingRange": 0
+    },
+    "375": {
+      "frames": 396,
+      "missingSable": 0,
+      "missingWatched": 0,
+      "missingRange": 0
+    },
+    "540": {
+      "frames": 396,
+      "missingSable": 0,
+      "missingWatched": 0,
+      "missingRange": 0
+    },
+    "795": {
+      "frames": 396,
+      "missingSable": 0,
+      "missingWatched": 0,
+      "missingRange": 0
+    }
+  },
+  "bySize": {
+    "678x466": {
+      "frames": 495,
+      "missingSable": 0,
+      "missingWatched": 0,
+      "missingRange": 0
+    },
+    "978x510": {
+      "frames": 495,
+      "missingSable": 0,
+      "missingWatched": 0,
+      "missingRange": 0
+    },
+    "1138x690": {
+      "frames": 495,
+      "missingSable": 0,
+      "missingWatched": 0,
+      "missingRange": 0
+    },
+    "1618x870": {
+      "frames": 495,
+      "missingSable": 0,
+      "missingWatched": 0,
+      "missingRange": 0
+    }
+  },
+  "examples": []
+}

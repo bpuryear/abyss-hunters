@@ -192,11 +192,16 @@ function steer(point){
   }else order(s,'heading',bearing(point))
   refresh()
 }
-const map=chart($('map'),steer,selectTrack,()=>plotting)
+const pairButton=act('pair')
+const map=chart($('map'),steer,selectTrack,()=>plotting,paired=>{
+  if(pairButton.getAttribute('aria-pressed')!==String(paired))pairButton.setAttribute('aria-pressed',String(paired))
+})
 function view(useSea){
   plotting=false
   if(!useSea)leaveStation()
   external=useSea
+  map.setInset(useSea)
+  pairButton.hidden=true
   const host=external&&s.battle?$('stage'):$('damageMount')
   if($('battle').parentNode!==host)host.append($('battle'))
   const dock=$('hullDock')
@@ -264,7 +269,7 @@ function start(state,restored=null){
   $('orderRoll').scrollTop=0
   $('trackBody').hidden=false
   $('home').hidden=true;$('game').hidden=false;panel.close()
-  map.adjust('reset',s);view(false);sound.cue('start');refresh()
+  map.setInset(false);map.adjust('reset',s);view(false);sound.cue('start');refresh()
 }
 const button=(a,t)=>`<button data-act="${a}">${t}</button>`
 function show(title,html,back='Close'){
@@ -410,7 +415,8 @@ function refresh(){
       const watching=$('watch')
       const member=b.convoy?.members.find(v=>v.id===focusId)
       const watchState=member?(member.job==='Waiting'?'Pacing':member.job)+' · '+(member.kind==='liner'?'Cargo liner':'Tug'):focusId&&b.assigned?status(s.contacts.find(v=>v.id===focusId)):focusId?(b.sunk?'Sinking':condition(b.foe).flooding?'Flooding':b.foe.water?'Draining':'Under way'):water.summary
-      watching.firstElementChild.textContent='Watching '+subjectName(s,focusId)
+      const range=member?' · '+(Math.hypot(member.x-s.x,member.y-s.y)/1000).toFixed(2)+' km from Sable':''
+      watching.firstElementChild.textContent='Watching '+subjectName(s,focusId)+range
       const unit=vesselFor(b.c,focusId??'Sable')
       watching.lastElementChild.textContent=watchState+(unit&&unit.kind!=='site'?' · Length '+unit.length+' m':'')
       watching.classList.toggle('urgent',(!focusId&&water.urgent)||watchState.startsWith('Flooding')||['Sinking','Damaged','Lost','Offline'].includes(watchState))
@@ -461,6 +467,11 @@ function refresh(){
     act('ownCam').classList.toggle('active',!focusId)
     const watched=b.convoy?.members.find(v=>v.id===focusId)
     const observing=!!watched
+    pairButton.hidden=!watched||!b.bluewater
+    if(watched){
+      const title='Keep Sable and '+watched.name+' in view. Press again for the patrol chart.'
+      if(pairButton.title!==title)pairButton.title=title
+    }
     const hullTitle='Follow '+(watched?.name??'Sable')+' at hull scale'
     if(act('hulls').title!==hullTitle)act('hulls').title=hullTitle
     act('convoy').hidden=!b.convoy
@@ -894,6 +905,7 @@ const actions={
   },
   coast:()=>{map.adjust('coast',s);refresh()},
   local:()=>{map.adjust('reset',s);refresh()},
+  pair:()=>{map.adjust('pair',s);refresh()},
   hulls:()=>{map.adjust('hulls',s);refresh()},
   combat:async()=>{
     if(!s?.single)return

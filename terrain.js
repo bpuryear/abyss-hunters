@@ -23,14 +23,21 @@ function relief(x,y,banks){
 export function terrain(){
   const sheet=document.createElement('canvas')
   const c=sheet.getContext('2d')
-  let anchor,prev
+  let anchor,prev,sheetScale
   return (ctx,banks,focus,w,h,scale,ratio)=>{
     const margin=128
-    const key=[w,h,scale,ratio,JSON.stringify(banks)].join()
-    const shift=()=>[(anchor.x-focus.x)*scale-margin,(focus.y-anchor.y)*scale-margin]
-    if(key!==prev || shift().some(x=>Math.abs(x+margin)>margin-1)){
-      prev=key;anchor={...focus}
-      const width=w+margin*2,height=h+margin*2
+    const width=w+margin*2,height=h+margin*2
+    const interval=scale<.022?.175:scale<.05?.1:scale>.2?.035:.0625
+    const key=[w,h,interval,ratio,JSON.stringify(banks)].join()
+    // Moving pairs change the fit a little each tick. Transform the cached
+    // relief in world coordinates while its margin still covers the viewport.
+    let factor=scale/sheetScale
+    let dx=anchor?(anchor.x-focus.x)*scale:0
+    let dy=anchor?(focus.y-anchor.y)*scale:0
+    if(key!==prev||Math.abs(factor-1)>.04||
+        2*Math.abs(dx)+w+2>width*factor||2*Math.abs(dy)+h+2>height*factor){
+      prev=key;anchor={...focus};sheetScale=scale
+      factor=1;dx=dy=0
       sheet.width=Math.ceil(width*ratio);sheet.height=Math.ceil(height*ratio)
       c.scale(ratio,ratio)
       const step=5,cols=Math.ceil(width/step)+1,rows=Math.ceil(height/step)+1
@@ -39,7 +46,6 @@ export function terrain(){
       const bmp=tint.getContext('2d'),img=bmp.createImageData(cols,rows)
       const field=new Float32Array(cols*rows)
       const paths=[new Path2D(),new Path2D()]
-      const interval=scale<.022?.175:scale<.05?.1:scale>.2?.035:.0625
       for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
         const k=i+j*cols
         const z=relief(anchor.x+(i*step-width/2)/scale,anchor.y-(j*step-height/2)/scale,banks)
@@ -70,7 +76,7 @@ export function terrain(){
       c.strokeStyle='#81b5a62a';c.lineWidth=.8;c.stroke(paths[0])
       c.strokeStyle='#92b9b044';c.lineWidth=1.1;c.stroke(paths[1])
     }
-    const [x,y]=shift()
-    ctx.drawImage(sheet,x,y,sheet.width/ratio,sheet.height/ratio)
+    const x=w/2+dx-width*factor/2,y=h/2+dy-height*factor/2
+    ctx.drawImage(sheet,x,y,sheet.width*factor/ratio,sheet.height*factor/ratio)
   }
 }

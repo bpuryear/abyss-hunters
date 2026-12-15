@@ -1,3 +1,4 @@
+import {pairFrame} from './chart-frame.js'
 import {paintLabels} from './chart-labels.js'
 import {gridSpacing,planform} from './scale.js'
 import {vesselFor,regions} from './regions.js'
@@ -8,13 +9,27 @@ import {forecast,rendezvous,stationFor,tugClearance} from './sim.js'
 import {band} from './sector.js'
 import {terrain} from './terrain.js'
 import {clock} from './operations.js'
-export function chart(canvas, steer, select, plotting=()=>false){
+export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
   const relief=terrain()
   let hits=[],occupiedText,waypointSlot
   const c=canvas.getContext('2d')
   let zoom=1,follow=false,focus={x:4100,y:2900},scale,w,h,drag
   let repaint,hover,previewFrame,historical=false,overview=false
-  let bluewater=false
+  let bluewater=false,smallInset=false,savedChart
+  // Keep the full ocean chart intact while moving the exterior inset.
+  function setInset(enabled){
+    if(!bluewater||enabled===!!savedChart)return
+    drag=hover=waypointSlot=null
+    if(enabled){
+      savedChart={focus,zoom,follow}
+      localView()
+    }else{
+      focus=savedChart.focus
+      zoom=savedChart.zoom
+      follow=savedChart.follow
+      savedChart=null
+    }
+  }
   function localView(){
     zoom=bluewater?.32:1.62
     follow=false
@@ -38,6 +53,11 @@ export function chart(canvas, steer, select, plotting=()=>false){
       focus={x:-east*1000,y:-north*1000}
       return
     }
+    if(action==='pair'){
+      if(follow==='pair')localView()
+      else follow='pair'
+      return
+    }
     if(action==='hulls'){zoom=26;follow='watched';return}
     if(action==='reset'&&state?.battle?.assigned){
       localView();return
@@ -51,10 +71,14 @@ export function chart(canvas, steer, select, plotting=()=>false){
     }
     if(action==='reset'){zoom=1;follow=false;focus={x:4100,y:2900}}
     else if(action==='center') follow='own'
-    else zoom=Math.max(historical ? .07 : .5,Math.min(historical?48:8,zoom*(action==='in'?1.3:1/1.3)))
+    else{
+      if(follow==='pair')follow=false
+      zoom=Math.max(historical ? .07 : .5,Math.min(historical?48:8,zoom*(action==='in'?1.3:1/1.3)))
+    }
   }
   canvas.onwheel=e=>{
     e.preventDefault()
+    if(smallInset&&historical)return
     const previous=zoom
     adjust(e.deltaY<0?'in':'out')
     if(!follow&&scale){
@@ -71,7 +95,7 @@ export function chart(canvas, steer, select, plotting=()=>false){
   }
   function over(v,e){
     const x=e.offsetX-v.x,y=e.offsetY-v.y
-    if(Math.hypot(x,y)<18||e.offsetX>=v.l&&e.offsetX<=v.r&&Math.abs(e.offsetY-v.ly)<(v.hitHeight??12))return true
+    if(Math.hypot(x,y)<(v.radius??18)||e.offsetX>=v.l&&e.offsetX<=v.r&&Math.abs(e.offsetY-v.ly)<(v.hitHeight??12))return true
     if(!v.half)return false
     const a=v.heading*Math.PI/180
     return Math.abs(x*Math.cos(a)+y*Math.sin(a))<v.beam+4&&Math.abs(x*Math.sin(a)-y*Math.cos(a))<=v.half
@@ -149,7 +173,8 @@ export function chart(canvas, steer, select, plotting=()=>false){
     if(!plotting()||canvas.hidden)hover=null
     w=canvas.clientWidth;h=canvas.clientHeight
     if(!w||!h)return
-    const mini=h<300||w<315
+    const mini=(h<300||w<315)&&(!bluewater||!!savedChart)
+    smallInset=mini
     historical=s.battle?.c.region!==undefined
     repaint=()=>draw(s,selectedId,projection,convoyFocus)
     const ratio=Math.min(devicePixelRatio,2)
@@ -160,6 +185,9 @@ export function chart(canvas, steer, select, plotting=()=>false){
     const sectorZoom=bluewater?.14:.46
     const members=s.battle?.convoy?.members
     const current=members?.find(v=>v.id===convoyFocus)
+    if(follow==='pair'&&!current)follow='own'
+    const paired=follow==='pair'&&bluewater&&!mini&&!!current
+    onPair(paired)
     if(follow){
       // Only public convoy positions can replace Sable as the chart pivot.
       const pivot=follow==='watched'&&!mini&&current?current:s
@@ -170,7 +198,13 @@ export function chart(canvas, steer, select, plotting=()=>false){
     // portrait inset and widescreen chart aspect ratios.
     if(bluewater){
       const fit=Math.min((w-(mini?30:80))/40000,(h-(mini?50:100))/26000)
-      scale=fit*(mini?1:zoom/.32)
+      if(paired&&fit>0){
+        const frame=pairFrame(s,current,w,h)
+        focus={x:frame.x,y:frame.y}
+        scale=frame.scale
+        // Preserve this exact scale when the player pans or zooms away.
+        zoom=scale*.32/fit
+      }else scale=fit*(mini?1:zoom/.32)
     }
     if(scale<=0)return
     relief(c,s.hazards,focus,w,h,scale,ratio)
@@ -190,7 +224,7 @@ export function chart(canvas, steer, select, plotting=()=>false){
       c.rect(0,0,w,h)
       c.rect(left,top,width,height)
       c.fill('evenodd')
-      if(zoom<sectorZoom&&!mini){
+      if(zoom<sectorZoom&&!mini&&!paired){
         c.fillStyle='#102026aa'
         c.fillRect(left,top,width,height)
       }
@@ -228,7 +262,7 @@ export function chart(canvas, steer, select, plotting=()=>false){
     const x=X(s.x),y=Y(s.y),g=s.goal,gx=X(g.x),gy=Y(g.y)
     const own=vesselFor(s.battle?.c,'Sable')
     const physical=!mini&&own&&scale*own.length>=36
-    overview=historical&&!mini&&zoom<sectorZoom
+    overview=historical&&!mini&&!paired&&zoom<sectorZoom
     if(overview)hover=null
     const wp=hover?world(hover):s.battle?.waypoint
     canvas.classList.toggle('overview',overview)
@@ -239,7 +273,7 @@ export function chart(canvas, steer, select, plotting=()=>false){
       const grouped=mini||overview||!physical&&(km<32||members.some((v,i)=>
         members.slice(i+1).some(u=>Math.hypot(u.x-v.x,u.y-v.y)*scale<42)))
       const tint='#7ed8df'
-      if(grouped){
+      if(grouped&&!paired){
         const center=members.reduce((p,v)=>({x:p.x+v.x/members.length,y:p.y+v.y/members.length}),{x:0,y:0})
         const a=X(center.x),b=Y(center.y)
         const color=current?cream:tint
@@ -276,6 +310,15 @@ export function chart(canvas, steer, select, plotting=()=>false){
       }
       for(const v of members){
         const a=X(v.x),b=Y(v.y),color=v===current?cream:tint
+        if(grouped&&paired&&v!==current){
+          // A nearby companion must not displace the watched ship's anchor.
+          if(Math.hypot(v.x-current.x,v.y-current.y)*scale>28){
+            circle(a,b,4,tint,'#24464b')
+            hits.push({id:v.id,x:a,y:b,radius:9})
+            reserve(a,b,6)
+          }
+          continue
+        }
         const unit=v.kind==='liner'?{length:148,beam:22}:{length:42,beam:11}
         const size=physical?scale:Math.max(scale,(v.kind==='liner'?25:16)/unit.length)
         const half=size*unit.length/2,beam=size*unit.beam/2,angle=v.heading*Math.PI/180
@@ -284,9 +327,17 @@ export function chart(canvas, steer, select, plotting=()=>false){
         planform(c,unit,size,color,v===current?'#856653':'#24464b')
         c.restore()
         const hit={id:v.id,x:a,y:b,heading:v.heading,half,beam}
-        hits.push(hit)
+        if(paired&&v===current)hits.unshift(hit)
+        else hits.push(hit)
         reserve(a,b,Math.max(16,dx),Math.max(16,dy))
         let text=v.name.toUpperCase()+' · '+(v.job==='Waiting'?'Pacing':v.job)
+        if(paired&&v===current){
+          const range=(Math.hypot(v.x-s.x,v.y-s.y)/1000).toFixed(2)
+          const detail=(physical?unit.length+' m · ':'')+range+' km from Sable'
+          note(1,a,b,text,mono,color,{hit,required:true,gap:Math.max(22,dx+9),
+            lines:[[text,mono],[detail,small,tint]]})
+          continue
+        }
         if(physical&&v===current&&!mini){
           const range=(Math.hypot(v.x-s.x,v.y-s.y)/1000).toFixed(2)
           text+=' · '+unit.length+' m · Sable '+range+' km'
@@ -334,10 +385,11 @@ export function chart(canvas, steer, select, plotting=()=>false){
       if(layout)paintLabels(c,notes.sort((a,b)=>a.priority-b.priority),blocks,w,h)
     }
     if(layout){
+      if(paired)blocks.push({left:0,right:226,top:h-89,bottom:h})
       blocks.push({left:w*.24,right:w*.76,top:h-90,bottom:h})
       const half=physical?own.length*scale/2:15
       reserve(x,y,half+3)
-      note(1,x,y,physical?'SABLE · '+own.length+' m':'SABLE',sans,mint,{vertical:half+16,start:half,gap:half+10})
+      note(1,x,y,physical?'SABLE · '+own.length+' m':'SABLE',sans,mint,{required:paired,vertical:half+16,start:half,gap:half+10})
     }
     const bankLabels=[]
     for(const a of s.hazards){
@@ -701,10 +753,10 @@ export function chart(canvas, steer, select, plotting=()=>false){
       c.textAlign='left'
       const bar=unit*(unit>140?.5:1)
       const baseline=h-48
-      label((bar/km<.999?Math.round(bar/scale)+' m':Number((bar/km).toFixed(2))+' km')+(physical?' · HULL SCALE':''),22,baseline-11,ink)
+      label((bar/km<.999?Math.round(bar/scale)+' m':Number((bar/km).toFixed(2))+' km')+(physical?' · HULL SCALE':paired?' · SYMBOLS ENLARGED':''),22,baseline-11,ink)
       c.strokeStyle=ink;c.strokeRect(22,baseline-5,bar,5)
       for(let j=0;j<4;j+=2)c.fillRect(22+j*bar/4,baseline-5,bar/4,5)
     }
   }
-  return {draw,adjust}
+  return {draw,adjust,setInset}
 }

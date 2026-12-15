@@ -1,0 +1,102 @@
+[
+  {
+    "name": "paired",
+    "labels": [
+      {
+        "text": "SABLE",
+        "x": 837,
+        "y": 250
+      },
+      {
+        "text": "BERGEN · Under way",
+        "x": 137,
+        "y": 364
+      },
+      {
+        "text": "12.76 km from Sable",
+        "x": 137,
+        "y": 382
+      }
+    ],
+    "wheels": 0,
+    "drags": 0,
+    "width": 976,
+    "height": 510,
+    "clock": "00:00 / 22:00",
+    "pressed": "true"
+  },
+  {
+    "name": "inset",
+    "labels": [
+      {
+        "text": "CONVOY · 3",
+        "x": 168,
+        "y": 121
+      }
+    ],
+    "wheels": 0,
+    "drags": 0,
+    "width": 329,
+    "height": 265,
+    "clock": "00:00 / 22:00",
+    "pressed": "false"
+  },
+  {
+    "name": "dragged",
+    "labels": [
+      {
+        "text": "CONVOY · 3",
+        "x": 202,
+        "y": 171
+      }
+    ],
+    "wheels": 1,
+    "drags": 4,
+    "width": 329,
+    "height": 265,
+    "clock": "00:00 / 22:00",
+    "pressed": "false"
+  },
+  {
+    "name": "restored",
+    "labels": [
+      {
+        "text": "SABLE",
+        "x": 837,
+        "y": 250
+      },
+      {
+        "text": "BERGEN · Under way",
+        "x": 137,
+        "y": 364
+      },
+      {
+        "text": "12.76 km from Sable",
+        "x": 137,
+        "y": 382
+      }
+    ],
+    "wheels": 1,
+    "drags": 4,
+    "width": 976,
+    "height": 510,
+    "clock": "00:00 / 22:00",
+    "pressed": "true"
+  },
+  {
+    "name": "manual",
+    "labels": [
+      {
+        "text": "BERGEN · Under way",
+        "x": 70,
+        "y": 297
+      }
+    ],
+    "wheels": 2,
+    "drags": 4,
+    "width": 976,
+    "height": 510,
+    "clock": "00:00 / 22:00",
+    "pressed": "false"
+  }
+]

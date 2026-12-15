@@ -58,3 +58,5 @@
 0.46 · Low resolution breaks thin crane lines and overemphasizes small water highlights. Test filtering against matched moving frames. The return-to-Sable control is icon-only. Damage UI can describe rising and falling water with the same word. “Save for later” declines the current offer and keeps the kit for a future incident. This label needs clearer wording.
 
 0.47 · The active battle displays now distinguish water trend and damage. The historical log preserves original incident wording. Campaign summaries still use the older structural label. The compact repair inventory omits the word kits and the entry forecast omits the destination name. Water severity has numerical tests across all levels, with desktop matrix checks at a first breach.
+
+0.48 · Frame both sacrifices the wider mission view. Patrol restores it. The small inset groups convoy members and ignores wheel zoom until expanded. The range caption stays small at larger interface sizes. The terrain sheet can soften slightly as the chart zooms within the reuse window.

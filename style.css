@@ -388,8 +388,8 @@ dialog.paper.war:has(.met){width:min(94vw,1010px);padding:1rem 1.5rem}
  .met .shipping td{padding-bottom:.32rem}
  .war:has(.met) h2{margin-bottom:.6rem}
 }
-#zoom button[data-act=coast],#zoom button[data-act=local],#zoom button[data-act=hulls]{padding:0 8px;font:500 12px var(--mono)}
-#viewTools button[aria-pressed=true]{background:#d4ceae;color:#192425}
+#zoom button[data-act=coast],#zoom button[data-act=local],#zoom button[data-act=pair],#zoom button[data-act=hulls]{padding:0 8px;font:500 12px var(--mono)}
+#zoom button[aria-pressed=true],#viewTools button[aria-pressed=true]{background:#d4ceae;color:#192425}
 @media(max-width:1470px){
   #zoom:has([data-act=coast]:not([hidden]))~#hint{bottom:50px}
 }
@@ -705,6 +705,7 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
 @media(min-width:1152px){
   #game.single:not(.folded):not(.exterior){grid-template-columns:minmax(0,1fr) clamp(19rem,23vw,390px)}
   #game.single #top button{white-space:nowrap}
+  #game.single #clock{white-space:nowrap;font-size:min(.95rem,16px)}
   #game.single #top:has([data-act=supportDeck]:not([hidden])){
     gap:7px;
     & .timer{margin-left:auto}
@@ -712,6 +713,8 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
   }
 }
 @media(min-width:1211px) and (max-width:1450px){
+  #game.single #top .rates button{padding-inline:5px;min-width:32px}
+  #game.single #top .timer button{padding-inline:7px}
   #game.single #top:has([data-act=supportDeck]:not([hidden])){
     & .stations button:not([data-act=damage],[data-act=supportDeck]){padding-inline:6px}
     & .rates button{min-width:30px;padding-inline:4px}

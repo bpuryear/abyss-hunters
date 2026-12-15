@@ -1,26 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {chart} from './chart.js'
+import {chartCanvas} from './test-support/chart-canvas.js'
 import {startEncounter} from './planner.js'
 import {step} from './sim.js'
 
 test('Hull scale tracks a moving public convoy member until Follow Sable',t=>{
-  // Exercise the real pointer-to-world conversion without rasterizing the chart.
-  const noop=()=>{}
-  const ctx=new Proxy({
-    measureText:text=>({width:text.length*8}),
-    createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)})
-  },{get:(obj,key)=>obj[key]??noop})
-  const canvas={clientWidth:978,clientHeight:510,getContext:()=>ctx,
-    classList:{toggle:noop},setPointerCapture:noop}
-  const stubs={document:{createElement:()=>({getContext:()=>ctx})},
-    devicePixelRatio:1,Path2D:class{moveTo(){}lineTo(){}}}
-  for(const [key,value] of Object.entries(stubs)){
-    const prior=Object.getOwnPropertyDescriptor(globalThis,key)
-    t.after(()=>prior?Object.defineProperty(globalThis,key,prior):delete globalThis[key])
-    globalThis[key]=value
-  }
-
+  const canvas=chartCanvas(t)
   const s=startEncounter(1987,false,0,true,'ocean')
   const [fjord,bergen,puffin]=s.battle.convoy.members
   const pointer={offsetX:canvas.clientWidth/2,offsetY:canvas.clientHeight/2,pointerId:1}

@@ -89,3 +89,17 @@ Geometry inspection only. A lone steady stream after the seven-second burst subm
 |0.45|Economy|480|10 + 30|4.77|183.3|366.6|466.7|
 
 Adaptive stepped from 1080 to 640 to 480 during warmup. The median at 480 was identical to Economy. A large stall made the short Economy run slower than its predecessor. Default remained extremely slow. These short single runs cannot establish a shader speedup. Simulation caps each normal frame's advancement at one second, so under heavy load the clock falls behind elapsed time. The baseline default sample advanced ten game seconds in 15.1 seconds. No hardware GPU timing or M2 result. Test High separately on target hardware with the protocol above.
+
+## 0.48 · Keeping two moving vessels in view
+
+The first version of Frame both recalculated the fit each tick. A tiny change to the zoom invalidated all terrain contours. The corrected renderer transforms the cached sheet to match the new world scale and center. It redraws the sheet after a zoom change beyond 4%, a contour interval change, a viewport, density or hazard change, or a pan that would expose the margin. Ship markers, positions and the ruler still use the exact transform.
+
+| Protocol | First implementation | With reuse |
+|---|---:|---:|
+| Node moving chart, median / p95 ms | 13.669 / 32.735 | 0.509 / 0.855 |
+| Terrain rebuilds over 120 measured moving ticks | 120 | 0 |
+| Chromium terrain submission, median / p95 ms | 25.2 / 28.2 | 0.1 / 0.3 |
+
+Use the commands in tools/pair-cost48.mjs to compare [before](evidence/core48/pair-before48.json) and [after](evidence/core48/pair-after48.json). Same chart source, Bergen at 978 × 510, 21 warmup ticks. The Node canvas stub omits rasterization, forecasts and GPU work.
+
+For [browser before](evidence/core48/before-cache.json) and [browser after](evidence/core48/paired/terrain.json), run tools/pair48.mjs with each offline build. The earlier candidate uses terrain.js from d1b1e3a and the same new paired chart. On Chromium under Linux, 1280 × 720 at 120% UI, the probe times the map transform through the first drawImage submission on each of 20 distinct advancing game seconds at 4×. Each build ran once. Timing resolution matters at the lower end. This cannot establish end-to-end FPS, visual smoothness or M2 performance.

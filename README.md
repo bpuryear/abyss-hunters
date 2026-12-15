@@ -1,8 +1,10 @@
 # Project Abyss
 
-**0.47 · Open ocean** is the default new encounter. The chart fits a 40 × 26 km area and the mission clock allows 22 minutes. Choose **Coastal drill** for the earlier short scenario. **Plan battle** offers both layouts. The green track projects six minutes, while the passage ETA in Open ocean looks through the deadline. **Next event** advances at 32× and pauses when the log changes or you arrive.
+**0.48 · Open ocean** is the default new encounter. The chart fits a 40 × 26 km area and the mission clock allows 22 minutes. Choose **Coastal drill** for the earlier short scenario. **Plan battle** offers both layouts. The green track projects six minutes, while the passage ETA in Open ocean looks through the deadline. **Next event** advances at 32× and pauses when the log changes or you arrive.
 
 Only in Open ocean, **Convoy** in External switches the camera to three civilian ships. Pick a name to follow it. On the chart, click the convoy or zoom to inspect individual ships. In encounter 1987, check near 03:20 to see Bergen struggling, Puffin matching its pace and Fjord slowing down. Click the grouped incident alert to pause at 1×. Click **Sable** to return. Camera changes leave your orders intact.
+
+To judge separation, choose **Convoy → Bergen**, press **V** for the chart and select **Frame both**. The chart follows Sable and Bergen together. The ruler shows the distance scale and indicates when symbols are enlarged. Select **Frame both** again to restore Patrol. Drag or zoom to take over. **Hull scale** follows the watched vessel at close range. The locator button returns to Sable. The exterior inset has its own pan and zoom, so changing it preserves the full chart. Use **M** to expand it before zooming.
 
 Try **Next event** at departure in encounter 1987. At 02:12, **View Bergen** opens the ship camera while time stays paused. The engine trouble clears at 05:33. To skip these stops, clear **Next event · Include convoy reports** in Settings. The reports remain in Watch log and the debrief. On smaller desktop windows, click the Watch log header to open the entries.
 
