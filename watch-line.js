@@ -1,3 +1,4 @@
+import {unlocked} from './withdrawal.js'
 import {holdClock} from './hold-clock.js'
 import {isPilot} from './permit104.js'
 import {recalled} from './patrol-duty.js'
@@ -19,6 +20,7 @@ export function eventReadout(s){
     if(b.duty.line!=null&&s.time>=180)return {title:'Hold to relief · 04:00',text:gap+' m from start'}
     return {title:'Due 03:00 · '+(recalled(s)?'Outside':'Inside')+' 900 m',text:gap+' m from start'}
   }
+  if(b.withdrawnAt!=null&&!b.pending)return {title:'Withdrawal',text:s.goal.name+' · '+s.goal.hold+' s'}
   const id=b.committed??b.lastEvent
   const v=s.contacts.find(v=>v.id===id)
   if(!v)return {title:'Torpedoes',text:b.ammo+' aboard'}
@@ -78,7 +80,7 @@ export function laneReadout(s,lane){
 }
 
 export function holdStatus(s,lane){
-  if(!s.battle.secured)return 'Hold locked'
+  if(!unlocked(s.battle))return 'Hold locked'
   if(lane.closed)return 'Hold blocked'
   if(!inside(s))return 'Hold starts inside'
   return 'Hold '+s.battle.plan.seconds+'/'+s.goal.hold+' s'
@@ -110,7 +112,7 @@ export function updateWatchLine(s,$,act,follow,projection,commandLine,reset){
     const crossing=chosen&&s.battle.civilianCrossing
     const holding=chosen&&s.battle.plan.seconds>0
     const timing=holding?' · '+holdStatus(s,info):arrived?(crossing?' · Inside · '+holdStatus(s,info):' · On station'):projected?(eta?' · ETA '+clock(s.time+eta):' · '+entryText(s,projection)):''
-    const locked=chosen&&!s.battle.secured&&!timing&&!via
+    const locked=chosen&&!unlocked(s.battle)&&!timing&&!via
     el.firstElementChild.textContent=(via?'W1 → ':chosen?'◆ ':'')+(via&&!eta?info.title.split(' ')[0]:info.title)+(locked?' · Hold locked':timing)
     if(s.battle.duty?.handedAt||s.battle.traffic.main.hold!==s.battle.traffic.alternate.hold){
       const name=info.title.split(' ')[0]
@@ -124,7 +126,7 @@ export function updateWatchLine(s,$,act,follow,projection,commandLine,reset){
       el.firstElementChild.textContent='◆ '+budget.lane+' · '+budget.needed+'s hold · '+(-budget.margin)+'s short'
     }
     el.firstElementChild.title=short?budget.left+'s left under current terms. Hold '+budget.status+'. Excludes travel and closures.':projected?'Projected entry on the battle clock, excluding future incidents and closures':''
-    const open=chosen&&!s.battle.secured&&!locked?'Route open · Hold locked':info.title+' open'
+    const open=chosen&&!unlocked(s.battle)&&!locked?'Route open · Hold locked':info.title+' open'
     let status=info.text
     if(conflict&&!info.closed&&!info.inbound)status='Clear · '+conflict.toLowerCase()
     else if(crossing&&!arrived&&info.clear)status='Circle clear · '+holdStatus(s,info)

@@ -1,3 +1,4 @@
+import {unlocked} from './withdrawal.js'
 import {isPilot} from './permit104.js'
 import {recalled} from './patrol-duty.js'
 import {activity} from './civilian-report.js'
@@ -627,7 +628,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       c.restore()
     }
     // A future return is a landmark until the player orders a route.
-    const later=s.single&&!s.battle.secured&&!s.battle.guided&&!wp&&!draft?.goal
+    const later=s.single&&!unlocked(s.battle)&&!s.battle.guided&&!wp&&!draft?.goal
     const stationInk=later?cream:gold
     if(wp){
       routeLeg(x,y,X(wp.x),Y(wp.y),mini?[4,3]:[9,5],gold)
@@ -793,7 +794,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       }
       if(compact&&!layout){
         if(a<0||a>w||b<0||b>h)continue
-        const tag=v.name.toUpperCase()+(v.id===s.battle.assigned?' ◆':'')
+        const tag=v.name.toUpperCase()+(s.battle.withdrawnAt==null&&v.id===s.battle.assigned?' ◆':'')
         const left=a<x
         const edge=left?Math.max(88,a-66):Math.min(w-88,a+66)
         const l=left?edge-78:edge
@@ -827,7 +828,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
         const dy=Math.abs(Math.cos(v.heading*Math.PI/180))*half+beam
         const hit={id:v.id,x:a,y:b,heading:v.heading,half,beam}
         const range=bluewater&&!compact&&!hull?' · '+(Math.hypot(v.x-s.x,v.y-s.y)/1000).toFixed(1)+' km':''
-        const tag=v.name.toUpperCase()+(hull?' · '+unit.length+' m':v.id===s.battle.assigned?' ◆':'')+range
+        const tag=v.name.toUpperCase()+(hull?' · '+unit.length+' m':s.battle.withdrawnAt==null&&v.id===s.battle.assigned?' ◆':'')+range
         hits.push(hit)
         reserve(a,b,Math.max(19,dx),Math.max(19,dy))
         note(selected?2:4,a,b,tag,mono,selected?cream:color,{hit,side:a<x?-1:1,gap:Math.max(27,dx+10)})
@@ -871,7 +872,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       const left=v.role==='Traffic'&&a>105&&traffic&&a<X(traffic.main.x)+45||a>w-64||(a<x&&x-a<75&&Math.abs(b-y)<42)
       c.textAlign=left?'right':'left'
       const l=a+(left?-60:28)
-      const tag=s.battle?.assigned?v.name.toUpperCase()+(v.id===s.battle.assigned?' ◆':''):s.battle?s.battle.rival.toUpperCase():v.id
+      const tag=s.battle?.assigned?v.name.toUpperCase()+(s.battle.withdrawnAt==null&&v.id===s.battle.assigned?' ◆':''):s.battle?s.battle.rival.toUpperCase():v.id
       if(!(s.operation?.leg===2&&v.id==='C02'))label(tag,left?l+30:l,b+5,selected?cream:color)
       hits.push({id:v.id,x:a,y:b,l,r:l+30,ly:b})
     }

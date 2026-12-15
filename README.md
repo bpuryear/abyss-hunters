@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.146 · [Withdraw from Broken convoy](docs/gap51/withdrawal.md)** · Open Brief or the pause menu. You can now forfeit the assignment and still bring Sable home. Only one of 64 matched starts changed outcome between the two withdrawal times.
+
 **0.145 · [Broken convoy](docs/gap51/kelda.md)** · Scenario setup → Open ocean → Broken convoy opens the Kelda assignment. The original quick start still opens Petrel. Independent group decisions remain the next test.
 
 **Audit 144 · [Encounter roadmap](docs/gap51/brief.md)** · 128 ordinary starts produced 128 layouts and one assignment. Prioritize a replayable encounter with independent group decisions. Earlier release priorities below are historical. Run `node tools/standard144.mjs` for the census and `python3 tools/roadmap144.py` with Pandoc 3 for the standalone review.

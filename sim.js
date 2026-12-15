@@ -1,3 +1,4 @@
+import {canWithdraw} from './withdrawal.js'
 import {pilotOffer} from './patrol-duty.js'
 import {addReport as report} from './watch-stamps.js'
 import {bookPassage,bookingDue,isPilot} from './permit104.js'
@@ -104,6 +105,14 @@ export function order(s,key,value) {
     s.battle.duty.boarding='waiting'
     s.battle.report='Pilot boarding · Stay stopped until 05:15. Moving cancels.'
     report(s,s.battle.report)
+    return true
+  }
+  if(key==='withdraw'){
+    if(!canWithdraw(s))return false
+    const b=s.battle
+    b.withdrawnAt=s.time
+    b.report='Kelda assignment abandoned. Return via '+s.goal.name+'. Helm orders unchanged.'
+    report(s,b.report)
     return true
   }
   if(key==='handover'){

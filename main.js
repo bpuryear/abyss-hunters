@@ -1,3 +1,4 @@
+import {unlocked,canWithdraw} from './withdrawal.js'
 import {crewMargin} from './support-cost.js'
 import {dispatchDesk} from './dispatch-desk.js'
 import './dispatch-desk.css'
@@ -33,7 +34,7 @@ import {record,saveBattle,loadBattle,retryAt,pilotDrill,holdDrill,stormDrill,cre
 let inputs=[],replacement=null
 function order(state,key,value){
   const accepted=simulateOrder(state,key,value)
-  if(state?.single&&(!['card','beat','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover'].includes(key)||accepted))record(inputs,state,key,value)
+  if(state?.single&&(!['card','beat','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw'].includes(key)||accepted))record(inputs,state,key,value)
   if(['guide','heading','divert'].includes(key))plotting=false
   return accepted
 }
@@ -396,7 +397,7 @@ function proposeDetour(point,brake=!!(point&&s.battle.waypoint?.stop),speedChoic
     <header><span>Order</span><span>${brake?'At rest':'Hold ends'}</span><span>${brake?'From W1':'Cool at'}</span></header>${rows}</section>
     <p id="routeOrder" aria-live="polite"></p>
     <p id="routeAlert" class="late"></p>
-    <p>${brake?'Auto helm releases at W1 or on a wide pass. Resume manually.':`${s.battle.secured?'':'Hold locked until objective complete. '}Entry counts as second 1 of ${s.goal.hold}. Assumes no new incidents.`}</p>
+    <p>${brake?'Auto helm releases at W1 or on a wide pass. Resume manually.':`${unlocked(s.battle)?'':'Hold locked until objective complete. '}Entry counts as second 1 of ${s.goal.hold}. Assumes no new incidents.`}</p>
     <footer>${button('close','Keep course')}${button('confirmDetour',verb)}</footer>
   </section>`,'')
   const review=$('detourPreview'),confirm=act('confirmDetour')
@@ -952,7 +953,7 @@ function refresh(){
         order.lastElementChild.textContent=b.repairResume?'16 kn queued':s.targetSpeed+' kn set'
       }
       const strip=$('dispatch')
-      strip.firstElementChild.textContent=b.secured?'Withdrawal':s.single?(b.guided?'Auto helm':'Manual helm'):'Day '+b.c.turn+' / 5'
+      strip.firstElementChild.textContent=unlocked(b)?'Withdrawal':s.single?(b.guided?'Auto helm':'Manual helm'):'Day '+b.c.turn+' / 5'
       strip.children[1].textContent=$('objective').textContent
       strip.lastElementChild.textContent='Sable · '+ownStatus
       strip.classList.toggle('urgent',list.some(m=>m.bad))
@@ -1078,7 +1079,7 @@ function routeOrders(b,projection){
     onStation?stopped?(offDepth?'Holding position':'On station'):'Order stop':
     stopped&&!b.secured&&(b.duty?.mode==='berth'||b.duty?.permit==='outer')&&s.time>=60?
       (b.guided?'Resume':'Auto')+' 16 kn · Watch at risk':
-    b.guided&&!stopped?'Release helm assistance':(s.single&&!b.secured?'Head early to ':'Run to ')+g.name+' · '+(b.drive?.cooldown?'Cooling':Math.max(s.targetSpeed,16)+' kn')
+    b.guided&&!stopped?'Release helm assistance':(s.single&&!unlocked(b)?'Head early to ':'Run to ')+g.name+' · '+(b.drive?.cooldown?'Cooling':Math.max(s.targetSpeed,16)+' kn')
   if(sealedHelm(s)){
     const action=watchHelm(s)
     const button=act('watchHelm')
@@ -1215,7 +1216,7 @@ function departure(state=s,journal=inputs){
 function summary(){
   const won=s.result==='win'
   if(s.single){
-    show(s.battle.duty?.returned?'Sable returned':won?'Passage cleared':s.battle.duty&&!s.battle.secured&&s.time>=180?'Orders missed':s.hull?'Time expired':'Sable lost',
+    show(s.battle.returned||s.battle.duty?.returned?'Sable returned':won?'Passage cleared':s.battle.duty&&!s.battle.secured&&s.time>=180?'Orders missed':s.hull?'Time expired':'Sable lost',
       reviewMarkup(s,review,departure())+
       (pilotCase?'<p class="nextBrief">Pilot transfer · #'+pilotCase+' · Retry at 10:43 to test another order. The other watch begins with the same pilot message.</p>':s.battle.ocean112?'<p class="nextBrief">Keep starting passage, helm and repair detail. Battle starts live. Watch starts paused. Orders at 01:00 set your 03:00 position.</p>':'')+
       '<div class="reviewActions">'+button('replay','Restart from 00:00')+'<button id="retryMoment" disabled title="Select an earlier second to resume before orders at that moment. Your save stays unchanged.">Retry from log</button>'+(pilotCase?button('retryPilot','Retry 10:43')+button('otherPilot','Other watch'):s.battle.ocean112?departureButtons():button('shuffleBattle','New conditions'))+button('home','Title screen')+'</div>','')
@@ -1428,8 +1429,8 @@ function capture(){
 }
 function singleOrders(){
   const hold='Hold the gold circle at '+s.goal.name+' for '+s.goal.hold+' seconds while open.'
-  const task=s.battle.duty?dutyText(s):s.battle.secured?hold:'Complete the '+s.battle.rival+' objective.'
-  const next=s.battle.secured?'Passage · '+returnState(s):'Then · '+hold
+  const task=s.battle.withdrawnAt!=null?'Kelda assignment abandoned. '+hold:s.battle.duty?dutyText(s):s.battle.secured?hold:'Complete the '+s.battle.rival+' objective.'
+  const next=unlocked(s.battle)?'Passage · '+returnState(s):'Then · '+hold
   if(s.battle.duty?.mode==='exchange'&&s.battle.secured){
     const d=s.battle.duty
     const note=d.confirmed?'Booking final.':d.revision?'Review pilot before resuming.':'North booked. Check the new schedule at 02:00.'
@@ -1447,6 +1448,7 @@ function singleOrders(){
     <p>Auto helm heads straight for the passage. Set speed to zero to wait. Restore speed to leave. N advances to the next report. V changes view.</p>`
   return `<div class="briefLead">Sable · Norwegian Sea · 1987 <span>Clock held · ${clock(s.time)} / ${clock(s.deadline)}</span></div>
 <p><strong>Now · ${task}</strong><br>${next}</p>
+${canWithdraw(s)?button('askWithdraw','Withdraw from Kelda…'):''}
 ${s.battle.civilianCrossing?'<p>'+(s.battle.ocean110?'Open ocean · Fjord may leave a delayed convoy to meet its pilot at '+clock(s.battle.convoy.pilotAt)+'. Bergen and Puffin then travel together. ':'Convoy crossing · ')+(s.battle.traffic.main.hold!==s.battle.traffic.alternate.hold?'Return holds · '+pilotTimes(s.battle.traffic)+'. '+(s.battle.transfer?'Fjord arrived alone. Sable’s pilot has changed passages. ':s.battle.convoy.arrivedAt?'Pilot assignments final. ':'If Fjord arrives alone, Sable’s pilot switches passages. A hold in progress is protected. '):'Outer reach needs 12 uninterrupted seconds. ')+'A civilian entering Outer reach resets your hold. Next event pauses when Bergen comes within 1.8 km of the circle and when a nearby traffic delay ends. Compare routes accounts for scheduled transit. A yielding convoy has no reliable crossing time. Compare routes previews a switch. Press I to check the convoy. Engine trouble varies by encounter. Retry repeats the same sailing.</p>':''}
 <p>You command Sable. Switching views keeps your orders. V changes view, Space pauses or resumes, O toggles the side panel, and H switches between compact and full helm controls.</p>
 <details><summary>Routes and timing</summary>
@@ -1756,7 +1758,7 @@ const actions={
     $('scale').value=prefs.scale;$('scale').onchange=e=>{prefs.scale=+e.target.value;options()}
     $('volume').oninput=e=>{prefs.volume=e.target.value/100;options()}
   },
-  menu:()=>show(s.single?'Single battle paused':'Patrol paused',(s.single?'<p>Encounter '+s.battle.c.seed+' · '+clock(s.time)+'<br>Departure · '+departure()+'</p>'+button('saveBattle','Save battle')+button('newBattle','New conditions'):button('save','Save patrol'))+button('settings','Settings')+button('restart',s.single?'Restart battle':'Restart patrol')+button('quit','Return to title'),'Resume'),
+  menu:()=>show(s.single?'Single battle paused':'Patrol paused',(s.single?'<p>Encounter '+s.battle.c.seed+' · '+clock(s.time)+'<br>Departure · '+departure()+'</p>'+button('saveBattle','Save battle')+(canWithdraw(s)?button('askWithdraw','Withdraw from Kelda…'):'')+button('newBattle','New conditions'):button('save','Save patrol'))+button('settings','Settings')+button('restart',s.single?'Restart battle':'Restart patrol')+button('quit','Return to title'),'Resume'),
   close:()=>{if(settleSheet()&&!returnFromCrew())panel.close()},
   save:()=>{const ok=savePatrol(s);sound.cue('save');show(ok?'Patrol saved':'Storage unavailable',ok?'Continue from the title screen on this browser.':'The patrol is still running.','Back to patrol')},
   newBattle:()=>s.battle.ocean112?show('Leave this patrol?', '<p>Keep the starting passage, repair detail and helm settings. A new battle starts live. A sealed watch starts paused with orders at 01:00. Unsaved progress will be lost.</p>'+departureButtons(),'Cancel'):show('Change conditions?',button('shuffleBattle','Leave this battle and start another'),'Cancel'),
@@ -1954,6 +1956,21 @@ const actions={
     if(!review?.change)return
     cancelSeek()
     order(s,'speed',review.speed)
+    panel.close()
+    refresh()
+  },
+  askWithdraw:()=>{
+    if(!canWithdraw(s))return
+    show('Abandon the Kelda assignment?', '<p>Mission credit will be lost. Bring Sable home by '+clock(s.deadline)+'. Hold '+s.goal.name+' for '+s.goal.hold+' s while open. Your helm orders will stay unchanged.</p>'+button('confirmWithdraw','Abandon assignment'),'Keep assignment')
+    panel.querySelector('[data-act=close]').focus()
+  },
+  confirmWithdraw:()=>{
+    if(!panel.open||!panel.querySelector('[data-act=confirmWithdraw]')||!order(s,'withdraw'))return
+    cancelSeek()
+    paused=true
+    rate=1
+    acc=0
+    stopReason=s.battle.report
     panel.close()
     refresh()
   },

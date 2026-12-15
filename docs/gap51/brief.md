@@ -1,5 +1,7 @@
 # The same battle in 128 different seas
 
+**0.146 · [Withdraw from Broken convoy](withdrawal.md)** · Open Brief or the pause menu. You can now forfeit the assignment and still bring Sable home. Only one of 64 matched starts changed outcome between the two withdrawal times.
+
 **0.145 · [Broken convoy](kelda.md)** · Scenario setup → Open ocean → Broken convoy opens the Kelda assignment. The original quick start still opens Petrel. Independent group decisions remain the next test.
 
 **Project Abyss · Desktop design review · Build 0.143 · Audit 144**

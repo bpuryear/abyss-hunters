@@ -1,3 +1,4 @@
+import {unlocked} from './withdrawal.js'
 import {repairChoices} from './repair-return.js'
 import {forecast,order} from './sim.js'
 import {stationWatch} from './command-watch.js'
@@ -266,7 +267,7 @@ function sheetHold(s){
   const occupied=blocked(s)
   const transit=!b.traffic.diverted&&occupied
   const closed=occupied||escortAt(s,b.traffic.diverted?'alternate':'main')
-  const status=!b.secured?'locked until assignment complete':transit?'traffic blocks hold until '+clock(b.traffic.opens):closed?'occupied · hold resets':
+  const status=!unlocked(b)?'locked until assignment complete':transit?'traffic blocks hold until '+clock(b.traffic.opens):closed?'occupied · hold resets':
     !inside(s)?'outside circle':h.status
   const timing=h.margin<0?(-h.margin)+'s short':h.margin+'s before travel or delays'
   const job=s.repairing?'Repair ends ':s.repairs&&(s.hull<100||bays(b.own).length)&&!b.patch?.remaining?'Repair would end ':''
@@ -274,7 +275,7 @@ function sheetHold(s){
   const gap=job&&repairStop(s)
   const metres=Math.abs(gap)<1?'&lt;1':Math.round(Math.abs(gap))
   const stop=b.repairResume?'<span class="repairStop">16 kn restart queued · Cancel on Main deck</span>':Number.isFinite(gap)?`<span class="repairStop">Repair stop · ${metres} m ${gap>0?'outside':'inside'} circle${s.repairing?' · Set speed after work':''}</span>`:''
-  const rule=b.secured?'Repairs count while inside a clear circle.':'No credit before unlock. Repairs can overlap the hold.'
+  const rule=unlocked(b)?'Repairs count while inside a clear circle.':'No credit before unlock. Repairs can overlap the hold.'
   return `<div class="sheetHold"><strong>${h.lane} hold · ${status}</strong><span>${h.needed}s needed · ${h.left}s left</span><span class="${h.margin<0?'short':''}">${timing}</span>${job?'<span>'+job+clock(end)+(end>s.deadline?' · late':'')+'</span>':''}
     <div class="holdRule"><span>${rule}</span>${stop}</div></div>`
 }
@@ -325,7 +326,7 @@ export function damageSheet(s,live=false,deck='main',job){
     <div class="pumpPanel">${pumpPanel(s)}</div>
     <button class="supportPump" ${canPump?'data-detail="pump"':''} data-running="${!!b.pumping}" ${canPump?'':'disabled hidden'}>${b.pumping?'Stop pumps · resume speed':'Start pumps · '+pumpLimit+' kn max'}</button>
     <div class="lens"><button disabled data-deck="main">Main deck</button><button disabled data-deck="support">Support deck</button><button disabled data-room="-1">Full cutaway</button><span class="inspectHint">Compartment plan</span></div>
-    ${b.ocean112&&b.duty&&b.secured?'<button class="sheetStep" data-act="sheetStep" title="Advance the watch one second and stay paused">Step +1s</button>':''}
+    ${b.ocean112&&b.duty&&unlocked(b)?'<button class="sheetStep" data-act="sheetStep" title="Advance the watch one second and stay paused">Step +1s</button>':''}
     <button class="sheetClock" data-act="sheetClock" disabled ${s.battle?.wake?.run?'hidden':''}>Run 1×</button>
     ${s.battle?.wake?.run?'<small>Pulse challenge paused · Back to helm to continue</small>':''}
     <div class="sheetForecast">

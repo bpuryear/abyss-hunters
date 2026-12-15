@@ -1970,3 +1970,7 @@ A second simulation probe used 128 new Sealed starts. Among 62 eligible, the var
 ## 0.145 · Broken convoy
 
 [Selector, replay and paired opening checks](gap51/kelda.md) passed. The reviewer recognized the revised objective. Arrival forecast wording remains ambiguous. No full winning run verified.
+
+## 0.146 · Withdrawal
+
+[Scenario 8 and matched withdrawal trials](gap51/withdrawal.md). Safe return and mission credit now have distinct outcomes. Waiting eight minutes rarely changed the result under the tested orders.

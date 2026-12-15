@@ -1,3 +1,4 @@
+import {unlocked} from './withdrawal.js'
 import {voyageInfo} from './voyage.js'
 import {pilotGate} from './weather.js'
 // Only the main lane has a published traffic schedule.
@@ -64,7 +65,7 @@ export function switchRoute(s){
   s.goal={...(t.diverted?t.alternate:t.main)}
   b.plan.stops=[{...s.goal}]
   b.plan.seconds=0
-  s.progress=b.secured ? .5 : 0
+  s.progress=unlocked(b) ? .5 : 0
   b.guided=false
 }
 

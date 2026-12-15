@@ -1,0 +1,1177 @@
+{
+  "summary": [
+    {
+      "at": 480,
+      "returned": 29,
+      "expired": 5,
+      "lost": 30
+    },
+    {
+      "at": 960,
+      "returned": 28,
+      "expired": 5,
+      "lost": 31
+    },
+    {
+      "at": null,
+      "returned": 0,
+      "expired": 12,
+      "lost": 52
+    }
+  ],
+  "differentAtEightVsSixteen": 1,
+  "trials": [
+    {
+      "seed": 2794290961,
+      "outer": false,
+      "results": [
+        [
+          "returned",
+          1049
+        ],
+        [
+          "returned",
+          1049
+        ],
+        [
+          "lost",
+          1230
+        ]
+      ]
+    },
+    {
+      "seed": 2794290961,
+      "outer": true,
+      "results": [
+        [
+          "lost",
+          1230
+        ],
+        [
+          "lost",
+          1230
+        ],
+        [
+          "lost",
+          1230
+        ]
+      ]
+    },
+    {
+      "seed": 2062036284,
+      "outer": false,
+      "results": [
+        [
+          "lost",
+          1200
+        ],
+        [
+          "lost",
+          1200
+        ],
+        [
+          "lost",
+          1200
+        ]
+      ]
+    },
+    {
+      "seed": 2062036284,
+      "outer": true,
+      "results": [
+        [
+          "returned",
+          1143
+        ],
+        [
+          "returned",
+          1143
+        ],
+        [
+          "lost",
+          1200
+        ]
+      ]
+    },
+    {
+      "seed": 1729832811,
+      "outer": false,
+      "results": [
+        [
+          "returned",
+          1150
+        ],
+        [
+          "lost",
+          1165
+        ],
+        [
+          "lost",
+          1165
+        ]
+      ]
+    },
+    {
+      "seed": 1729832811,
+      "outer": true,
+      "results": [
+        [
+          "lost",
+          1165
+        ],
+        [
+          "lost",
+          1165
+        ],
+        [
+          "lost",
+          1165
+        ]
+      ]
+    },
+    {
+      "seed": 603428302,
+      "outer": false,
+      "results": [
+        [
+          "lost",
+          1235
+        ],
+        [
+          "lost",
+          1235
+        ],
+        [
+          "lost",
+          1235
+        ]
+      ]
+    },
+    {
+      "seed": 603428302,
+      "outer": true,
+      "results": [
+        [
+          "lost",
+          1235
+        ],
+        [
+          "lost",
+          1235
+        ],
+        [
+          "lost",
+          1235
+        ]
+      ]
+    },
+    {
+      "seed": 1456448213,
+      "outer": false,
+      "results": [
+        [
+          "returned",
+          683
+        ],
+        [
+          "returned",
+          972
+        ],
+        [
+          "lost",
+          1280
+        ]
+      ]
+    },
+    {
+      "seed": 1456448213,
+      "outer": true,
+      "results": [
+        [
+          "lost",
+          1280
+        ],
+        [
+          "lost",
+          1280
+        ],
+        [
+          "lost",
+          1280
+        ]
+      ]
+    },
+    {
+      "seed": 1185420848,
+      "outer": false,
+      "results": [
+        [
+          "returned",
+          745
+        ],
+        [
+          "returned",
+          972
+        ],
+        [
+          "lost",
+          1305
+        ]
+      ]
+    },
+    {
+      "seed": 1185420848,
+      "outer": true,
+      "results": [
+        [
+          "lost",
+          1305
+        ],
+        [
+          "lost",
+          1305
+        ],
+        [
+          "lost",
+          1305
+        ]
+      ]
+    },
+    {
+      "seed": 4135531471,
+      "outer": false,
+      "results": [
+        [
+          "lost",
+          1160
+        ],
+        [
+          "lost",
+          1160
+        ],
+        [
+          "lost",
+          1160
+        ]
+      ]
+    },
+    {
+      "seed": 4135531471,
+      "outer": true,
+      "results": [
+        [
+          "lost",
+          1160
+        ],
+        [
+          "lost",
+          1160
+        ],
+        [
+          "lost",
+          1160
+        ]
+      ]
+    },
+    {
+      "seed": 2126515938,
+      "outer": false,
+      "results": [
+        [
+          "returned",
+          1157
+        ],
+        [
+          "returned",
+          1170
+        ],
+        [
+          "lost",
+          1290
+        ]
+      ]
+    },
+    {
+      "seed": 2126515938,
+      "outer": true,
+      "results": [
+        [
+          "returned",
+          1249
+        ],
+        [
+          "returned",
+          1249
+        ],
+        [
+          "lost",
+          1290
+        ]
+      ]
+    },
+    {
+      "seed": 2788147417,
+      "outer": false,
+      "results": [
+        [
+          "returned",
+          1049
+        ],
+        [
+          "returned",
+          1049
+        ],
+        [
+          "lost",
+          1235
+        ]
+      ]
+    },
+    {
+      "seed": 2788147417,
+      "outer": true,
+      "results": [
+        [
+          "lost",
+          1235
+        ],
+        [
+          "lost",
+          1235
+        ],
+        [
+          "lost",
+          1235
+        ]
+      ]
+    },
+    {
+      "seed": 2296591460,
+      "outer": false,
+      "results": [
+        [
+          "returned",
+          1247
+        ],
+        [
+          "returned",
+          1247
+        ],
+        [
+          "lost",
+          1310
+        ]
+      ]
+    },
+    {
+      "seed": 2296591460,
+      "outer": true,
+      "results": [
+        [
+          "returned",
+          1169
+        ],
+        [
+          "returned",
+          1169
+        ],
+        [
+          "lost",
+          1310
+        ]
+      ]
+    },
+    {
+      "seed": 3567023219,
+      "outer": false,
+      "results": [
+        [
+          "returned",
+          712
+        ],
+        [
+          "returned",
+          992
+        ],
+        [
+          "lost",
+          1270
+        ]
+      ]
+    },
+    {
+      "seed": 3567023219,
+      "outer": true,
+      "results": [
+        [
+          "lost",
+          1270
+        ],
+        [
+          "lost",
+          1270
+        ],
+        [
+          "lost",
+          1270
+        ]
+      ]
+    },
+    {
+      "seed": 3187781430,
+      "outer": false,
+      "results": [
+        [
+          "lost",
+          1215
+        ],
+        [
+          "lost",
+          1215
+        ],
+        [
+          "lost",
+          1215
+        ]
+      ]
+    },
+    {
+      "seed": 3187781430,
+      "outer": true,
+      "results": [
+        [
+          "lost",
+          1215
+        ],
+        [
+          "lost",
+          1215
+        ],
+        [
+          "lost",
+          1215
+        ]
+      ]
+    },
+    {
+      "seed": 2862243101,
+      "outer": false,
+      "results": [
+        [
+          "returned",
+          674
+        ],
+        [
+          "returned",
+          972
+        ],
+        [
+          "lost",
+          1270
+        ]
+      ]
+    },
+    {
+      "seed": 2862243101,
+      "outer": true,
+      "results": [
+        [
+          "lost",
+          1270
+        ],
+        [
+          "lost",
+          1270
+        ],
+        [
+          "lost",
+          1270
+        ]
+      ]
+    },
+    {
+      "seed": 2134129624,
+      "outer": false,
+      "results": [
+        [
+          "returned",
+          1049
+        ],
+        [
+          "returned",
+          1049
+        ],
+        [
+          "expired",
+          1320
+        ]
+      ]
+    },
+    {
+      "seed": 2134129624,
+      "outer": true,
+      "results": [
+        [
+          "expired",
+          1320
+        ],
+        [
+          "expired",
+          1320
+        ],
+        [
+          "expired",
+          1320
+        ]
+      ]
+    },
+    {
+      "seed": 1510346071,
+      "outer": false,
+      "results": [
+        [
+          "returned",
+          785
+        ],
+        [
+          "returned",
+          972
+        ],
+        [
+          "lost",
+          1265
+        ]
+      ]
+    },
+    {
+      "seed": 1510346071,
+      "outer": true,
+      "results": [
+        [
+          "lost",
+          1265
+        ],
+        [
+          "lost",
+          1265
+        ],
+        [
+          "lost",
+          1265
+        ]
+      ]
+    },
+    {
+      "seed": 2240629450,
+      "outer": false,
+      "results": [
+        [
+          "returned",
+          1049
+        ],
+        [
+          "returned",
+          1049
+        ],
+        [
+          "expired",
+          1320
+        ]
+      ]
+    },
+    {
+      "seed": 2240629450,
+      "outer": true,
+      "results": [
+        [
+          "expired",
+          1320
+        ],
+        [
+          "expired",
+          1320
+        ],
+        [
+          "expired",
+          1320
+        ]
+      ]
+    },
+    {
+      "seed": 2653043617,
+      "outer": false,
+      "results": [
+        [
+          "returned",
+          684
+        ],
+        [
+          "returned",
+          1170
+        ],
+        [
+          "expired",
+          1320
+        ]
+      ]
+    },
+    {
+      "seed": 2653043617,
+      "outer": true,
+      "results": [
+        [
+          "returned",
+          953
+        ],
+        [
+          "returned",
+          972
+        ],
+        [
+          "expired",
+          1320
+        ]
+      ]
+    },
+    {
+      "seed": 3131515020,
+      "outer": false,
+      "results": [
+        [
+          "lost",
+          1220
+        ],
+        [
+          "lost",
+          1220
+        ],
+        [
+          "lost",
+          1220
+        ]
+      ]
+    },
+    {
+      "seed": 3131515020,
+      "outer": true,
+      "results": [
+        [
+          "lost",
+          1220
+        ],
+        [
+          "lost",
+          1220
+        ],
+        [
+          "lost",
+          1220
+        ]
+      ]
+    },
+    {
+      "seed": 2072994427,
+      "outer": false,
+      "results": [
+        [
+          "lost",
+          1250
+        ],
+        [
+          "lost",
+          1250
+        ],
+        [
+          "lost",
+          1250
+        ]
+      ]
+    },
+    {
+      "seed": 2072994427,
+      "outer": true,
+      "results": [
+        [
+          "lost",
+          1250
+        ],
+        [
+          "lost",
+          1250
+        ],
+        [
+          "lost",
+          1250
+        ]
+      ]
+    },
+    {
+      "seed": 1106703774,
+      "outer": false,
+      "results": [
+        [
+          "returned",
+          802
+        ],
+        [
+          "returned",
+          991
+        ],
+        [
+          "expired",
+          1320
+        ]
+      ]
+    },
+    {
+      "seed": 1106703774,
+      "outer": true,
+      "results": [
+        [
+          "expired",
+          1320
+        ],
+        [
+          "expired",
+          1320
+        ],
+        [
+          "expired",
+          1320
+        ]
+      ]
+    },
+    {
+      "seed": 4165230693,
+      "outer": false,
+      "results": [
+        [
+          "returned",
+          1049
+        ],
+        [
+          "returned",
+          1049
+        ],
+        [
+          "lost",
+          1220
+        ]
+      ]
+    },
+    {
+      "seed": 4165230693,
+      "outer": true,
+      "results": [
+        [
+          "lost",
+          1220
+        ],
+        [
+          "lost",
+          1220
+        ],
+        [
+          "lost",
+          1220
+        ]
+      ]
+    },
+    {
+      "seed": 2150438528,
+      "outer": false,
+      "results": [
+        [
+          "returned",
+          745
+        ],
+        [
+          "returned",
+          972
+        ],
+        [
+          "expired",
+          1320
+        ]
+      ]
+    },
+    {
+      "seed": 2150438528,
+      "outer": true,
+      "results": [
+        [
+          "expired",
+          1320
+        ],
+        [
+          "expired",
+          1320
+        ],
+        [
+          "expired",
+          1320
+        ]
+      ]
+    },
+    {
+      "seed": 3895465951,
+      "outer": false,
+      "results": [
+        [
+          "returned",
+          1247
+        ],
+        [
+          "returned",
+          1247
+        ],
+        [
+          "lost",
+          1275
+        ]
+      ]
+    },
+    {
+      "seed": 3895465951,
+      "outer": true,
+      "results": [
+        [
+          "returned",
+          1232
+        ],
+        [
+          "returned",
+          1232
+        ],
+        [
+          "lost",
+          1275
+        ]
+      ]
+    },
+    {
+      "seed": 2234123186,
+      "outer": false,
+      "results": [
+        [
+          "lost",
+          1310
+        ],
+        [
+          "lost",
+          1310
+        ],
+        [
+          "lost",
+          1310
+        ]
+      ]
+    },
+    {
+      "seed": 2234123186,
+      "outer": true,
+      "results": [
+        [
+          "lost",
+          1310
+        ],
+        [
+          "lost",
+          1310
+        ],
+        [
+          "lost",
+          1310
+        ]
+      ]
+    },
+    {
+      "seed": 426512233,
+      "outer": false,
+      "results": [
+        [
+          "returned",
+          715
+        ],
+        [
+          "returned",
+          976
+        ],
+        [
+          "lost",
+          1240
+        ]
+      ]
+    },
+    {
+      "seed": 426512233,
+      "outer": true,
+      "results": [
+        [
+          "returned",
+          1228
+        ],
+        [
+          "returned",
+          1228
+        ],
+        [
+          "lost",
+          1240
+        ]
+      ]
+    },
+    {
+      "seed": 374378932,
+      "outer": false,
+      "results": [
+        [
+          "returned",
+          693
+        ],
+        [
+          "returned",
+          988
+        ],
+        [
+          "lost",
+          1300
+        ]
+      ]
+    },
+    {
+      "seed": 374378932,
+      "outer": true,
+      "results": [
+        [
+          "lost",
+          1300
+        ],
+        [
+          "lost",
+          1300
+        ],
+        [
+          "lost",
+          1300
+        ]
+      ]
+    },
+    {
+      "seed": 3005747587,
+      "outer": false,
+      "results": [
+        [
+          "returned",
+          876
+        ],
+        [
+          "returned",
+          989
+        ],
+        [
+          "expired",
+          1320
+        ]
+      ]
+    },
+    {
+      "seed": 3005747587,
+      "outer": true,
+      "results": [
+        [
+          "expired",
+          1320
+        ],
+        [
+          "expired",
+          1320
+        ],
+        [
+          "expired",
+          1320
+        ]
+      ]
+    },
+    {
+      "seed": 37554438,
+      "outer": false,
+      "results": [
+        [
+          "lost",
+          1155
+        ],
+        [
+          "lost",
+          1155
+        ],
+        [
+          "lost",
+          1155
+        ]
+      ]
+    },
+    {
+      "seed": 37554438,
+      "outer": true,
+      "results": [
+        [
+          "lost",
+          1155
+        ],
+        [
+          "lost",
+          1155
+        ],
+        [
+          "lost",
+          1155
+        ]
+      ]
+    },
+    {
+      "seed": 2360790189,
+      "outer": false,
+      "results": [
+        [
+          "returned",
+          790
+        ],
+        [
+          "returned",
+          972
+        ],
+        [
+          "lost",
+          1255
+        ]
+      ]
+    },
+    {
+      "seed": 2360790189,
+      "outer": true,
+      "results": [
+        [
+          "lost",
+          1255
+        ],
+        [
+          "lost",
+          1255
+        ],
+        [
+          "lost",
+          1255
+        ]
+      ]
+    },
+    {
+      "seed": 875120168,
+      "outer": false,
+      "results": [
+        [
+          "lost",
+          1190
+        ],
+        [
+          "lost",
+          1190
+        ],
+        [
+          "lost",
+          1190
+        ]
+      ]
+    },
+    {
+      "seed": 875120168,
+      "outer": true,
+      "results": [
+        [
+          "lost",
+          1190
+        ],
+        [
+          "lost",
+          1190
+        ],
+        [
+          "lost",
+          1190
+        ]
+      ]
+    },
+    {
+      "seed": 778269543,
+      "outer": false,
+      "results": [
+        [
+          "returned",
+          1049
+        ],
+        [
+          "returned",
+          1049
+        ],
+        [
+          "lost",
+          1180
+        ]
+      ]
+    },
+    {
+      "seed": 778269543,
+      "outer": true,
+      "results": [
+        [
+          "lost",
+          1180
+        ],
+        [
+          "lost",
+          1180
+        ],
+        [
+          "lost",
+          1180
+        ]
+      ]
+    },
+    {
+      "seed": 2089146778,
+      "outer": false,
+      "results": [
+        [
+          "lost",
+          1170
+        ],
+        [
+          "lost",
+          1170
+        ],
+        [
+          "lost",
+          1170
+        ]
+      ]
+    },
+    {
+      "seed": 2089146778,
+      "outer": true,
+      "results": [
+        [
+          "returned",
+          1132
+        ],
+        [
+          "returned",
+          1132
+        ],
+        [
+          "lost",
+          1170
+        ]
+      ]
+    }
+  ]
+}

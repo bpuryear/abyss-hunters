@@ -1,3 +1,4 @@
+import {unlocked} from './withdrawal.js'
 import {speedLimit} from './speed-limit.js'
 import {order} from './sim.js'
 import {waterPreview} from './damage-sheet.js'
@@ -96,7 +97,7 @@ export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,loss
   const entryDelta=alternate.eta-current.eta
   const finishDelta=alternate.finish-current.finish
   const compareEntry=Number.isFinite(entryDelta)&&!inside(s)&&alternate.entry!=='On station'
-  const compareEnd=s.battle.secured&&Number.isFinite(finishDelta)&&
+  const compareEnd=unlocked(s.battle)&&Number.isFinite(finishDelta)&&
     !current.schedule.unknown&&!alternate.schedule.unknown&&
     !(lossAt<=Math.max(current.finish,alternate.finish))
   function delta(difference){
@@ -104,7 +105,7 @@ export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,loss
     if(!duration)return 'Same time'
     return (duration>=60?Math.floor(duration/60)+' min ':'')+duration%60+' s '+(difference>0?'later':'earlier')
   }
-  const comparison=compareEnd||(!s.battle.secured&&compareEntry)?`<div class="arrivalDelta">
+  const comparison=compareEnd||(!unlocked(s.battle)&&compareEntry)?`<div class="arrivalDelta">
     ${compareEnd?'<div>Finish if switched <b>'+delta(finishDelta)+'</b></div>':''}
     ${compareEntry?'<div>Entry if switched <span>'+delta(entryDelta)+'</span></div>':''}
   </div>`:''
@@ -168,7 +169,7 @@ export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,loss
   const row=(route,label)=>{
     const {lane,entry,late,conflict,hold}=route
     const revisedTone=route.revised?.finish?'holdNote':route.revised?.minLate||!route.schedule.unknown?'late':''
-    const miss=s.battle.secured&&!route.revised&&route.minLate>0?
+    const miss=unlocked(s.battle)&&!route.revised&&route.minLate>0?
       'Hold at least '+route.minLate+' s late':'Too late for a full hold'
     return `<section>
     <div>${label}${showHolds?' · Hold '+route.required+' s':''}${route===current&&crew.length?'<button data-act="reviewCrew" aria-keyshortcuts="D">Review crew · D</button>':''}</div>
@@ -198,7 +199,7 @@ export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,loss
     ${comparison}
     ${warning}
     <p>${command}${s.battle.waypoint?' · clears W1':''}.</p>
-    <p>${s.battle.secured?'':'Hold locked until objective complete. '}${showHolds?'Holds include entry.':'Hold '+s.goal.hold+'&nbsp;s including entry.'} ${current.revised?(s.battle.ocean112&&s.battle.duty?'Fjord must arrive alone by '+clock(s.battle.convoy.pilotAt)+' to swap holds.':'Fjord’s solo arrival will swap holds unless yours has started.'):'Stripes show traffic. No new damage or delays assumed.'}</p>
+    <p>${unlocked(s.battle)?'':'Hold locked until objective complete. '}${showHolds?'Holds include entry.':'Hold '+s.goal.hold+'&nbsp;s including entry.'} ${current.revised?(s.battle.ocean112&&s.battle.duty?'Fjord must arrive alone by '+clock(s.battle.convoy.pilotAt)+' to swap holds.':'Fjord’s solo arrival will swap holds unless yours has started.'):'Stripes show traffic. No new damage or delays assumed.'}</p>
     <footer class="${alternate.noWindow?'miss':''}"><small>${resume}</small><button data-act="confirmPassage">Switch to ${alternate.lane.title.split(' ')[0]}</button><button data-act="close">Keep course</button></footer>
   </section>`
 }

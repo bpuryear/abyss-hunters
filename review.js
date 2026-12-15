@@ -1,3 +1,4 @@
+import {unlocked} from './withdrawal.js'
 import {crewNotes,crewRows,crewOrder} from './crew-history.js'
 import {pilotOutlook} from './pilot-outlook.js'
 import {dutyEvent,pilotOffer} from './patrol-duty.js'
@@ -11,7 +12,7 @@ import {coursePlot} from './course-plot.js'
 
 export function returnState(s){
   const b=s.battle,g=s.goal
-  if(!b.secured)return 'Locked'
+  if(!unlocked(b))return 'Locked'
   if(blocked(s)||escortAt(s,b.traffic.diverted?'alternate':'main'))return 'Closed'
   const gap=Math.ceil(Math.hypot(g.x-s.x,g.y-s.y)-g.radius)
   if(gap>0)return gap+' m outside'
@@ -35,6 +36,7 @@ export function reviewFrame(s){
     gate:g.name,hold:b.plan.seconds,required:g.hold,passage:returnState(s),secure:b.secured||0,
     ...(pilotOffer(s)?{pilotBaseline:[pilotOutlook(s,false),pilotOutlook(s,true)]}:{}),
     ...(b.duty?.boarding?{boarding:b.duty.boarding}:{}),
+    ...(b.withdrawnAt!=null?{withdrawnAt:b.withdrawnAt,returned:!!b.returned}:{}),
     ...(b.duty?.handedAt?{handedAt:b.duty.handedAt,returned:!!b.duty.returned}:{}),
     trend:water.trend,water:m.water&&!water.percent?'<1':water.percent,
     ...(b.lastOwn>=0&&m.rooms?{crew:{active:b.support.active,left:b.support.left,progress:b.support.progress.slice(),rooms:m.rooms.slice()}}:{}),
@@ -76,7 +78,7 @@ export function holdLosses(frames){
 // temporary endpoint so a paused diversion is visible before the next tick.
 export function recentHoldLoss(s,frames){
   const b=s.battle,last=frames.at(-1)
-  if(!last||s.result||!b?.secured||b.plan.seconds)return
+  if(!last||s.result||!unlocked(b)||b.plan.seconds)return
   const pending=b.holdResetAt===s.time&&last.hold
   let prev=last,now
   if(pending){
@@ -118,6 +120,12 @@ export function passageWaits(frames){
 export function outcomeLine(s,frames){
   const last=frames.at(-1)
   const duty=s.battle.duty
+  if(last.withdrawnAt!=null){
+    const choice='Kelda assignment abandoned at '+clock(last.withdrawnAt)+'. '
+    if(last.returned)return choice+'Sable returned via '+last.gate+' at '+clock(last.time)+' after a '+last.hold+' s hold.'
+    if(!s.hull)return choice+'Sable was lost before returning.'
+    return choice+'Return window closed. '+last.gate+' · '+last.passage+'.'
+  }
   if(duty?.handedAt){
     const assignment='Watch surrendered at '+clock(duty.handedAt)+'. '
     if(duty.returned)return assignment+'Sable returned via '+last.gate+' at '+clock(last.time)+' after a '+last.hold+' s hold.'
@@ -159,8 +167,8 @@ export function reviewMarkup(s,frames,departure=''){
     }
   }
   const best=frames.reduce((a,f)=>f.alternate===last.alternate&&f.hold>a.hold?f:a,last)
-  const assignment=handed?'Surrendered · '+clock(handed):last.secure?'Complete · '+clock(last.secure):'Incomplete'
-  const passage=won||b.duty?.returned?'Clear · '+clock(last.time):!last.secure?'Locked':'Best hold · '+best.hold+'/'+best.required+' s'
+  const assignment=last.withdrawnAt!=null?'Abandoned · '+clock(last.withdrawnAt):handed?'Surrendered · '+clock(handed):last.secure?'Complete · '+clock(last.secure):'Incomplete'
+  const passage=won||last.returned||b.duty?.returned?'Clear · '+clock(last.time):!unlocked(b)?'Locked':'Best hold · '+best.hold+'/'+best.required+' s'
   return `<section id="review">
     <div class="reviewHead">Norwegian Sea &nbsp; / &nbsp; Sable &nbsp; / &nbsp; ${s.battle.c.seed}${departure?' · '+departure:''}<span>${clock(s.time)} of ${clock(s.deadline)}</span></div>
     <p><strong>Final · ${clock(last.time)}</strong> <span id="reason"></span></p>
@@ -248,6 +256,7 @@ export function bindReview(panel,frames,retry){
     // Orders are issued after sampling. Jump to the pre-order frame so
     // retrying the surrender still lets the captain keep the watch.
     const following=frames[i+1]
+    if(following?.withdrawnAt===f.time)notes.push('Kelda assignment abandoned · Helm unchanged')
     if(following?.handedAt===f.time)notes.push('Watch surrendered to shore pilot · Both holds 210 s')
     if(!f.boarding&&following?.boarding)notes.push('You requested a relief pilot')
     if(f.boarding&&prev?.boarding!==f.boarding&&f.boarding!=='waiting'){
@@ -271,7 +280,7 @@ export function bindReview(panel,frames,retry){
     if(prev?.repair===1&&!f.repair&&f.status!=='Lost')notes.push('Repair complete')
     const loss=byIndex.get(i)
     if(loss)notes.push((changed&&loss.route?'':loss.detail+' · ')+loss.seconds+' s lost')
-    if(i===frames.length-1)notes.push(f.status==='Lost'?'Lost':f.returned?'Sable returned':f.handedAt?'Return failed':'End')
+    if(i===frames.length-1)notes.push(f.status==='Lost'?'Lost':f.returned?'Sable returned':f.handedAt||f.withdrawnAt!=null?'Return failed':'End')
     if(notes.length)events.push({index:i,text:notes.join(' · ')})
   })
   const previous=panel.querySelector('[data-review=previous]'),next=panel.querySelector('[data-review=next]')
@@ -314,14 +323,14 @@ export function bindReview(panel,frames,retry){
       const button=get('retryMoment')
       button.disabled=i===frames.length-1
       const job=crewOrder(f.crew,frames[i+1]?.crew)
-      button.textContent=button.disabled?'Retry from log':frames[i+1]?.handedAt===f.time?'Retry before surrender':job>=0?'Retry before '+workrooms[job]:'Retry from '+clock(f.time)
+      button.textContent=button.disabled?'Retry from log':frames[i+1]?.withdrawnAt===f.time?'Retry before orders':frames[i+1]?.handedAt===f.time?'Retry before surrender':job>=0?'Retry before '+workrooms[job]:'Retry from '+clock(f.time)
     }
     slider.value=i
     slider.setAttribute('aria-valuetext',clock(f.time))
     get('reviewChart').innerHTML=coursePlot(frames,i)
     const loss=byIndex.get(i)
     const passage=loss?.route?loss.seconds+' s → 0 s':f.passage==='Locked'?'Hold locked':f.passage
-    const fields=['Selected · '+clock(f.time),f.depth+' m','Water '+f.water+'%'+(f.trend==='Dry'||f.trend==='Lost'?'':' · '+f.trend),f.status==='All clear'?'Hull clear':f.status,f.stationRange!=null&&(!f.secure||f.time<=f.secure)?f.stationRange+' m from start':f.gate+' · '+passage]
+    const fields=[ (f.withdrawnAt!=null?'Recorded · ':'Selected · ')+clock(f.time),f.depth+' m','Water '+f.water+'%'+(f.trend==='Dry'||f.trend==='Lost'?'':' · '+f.trend),f.status==='All clear'?'Hull clear':f.status,f.stationRange!=null&&(!f.secure||f.time<=f.secure)?f.stationRange+' m from start':f.gate+' · '+passage]
     get('reviewReadout').replaceChildren(...fields.map(value=>{
       const field=document.createElement('span')
       field.textContent=value

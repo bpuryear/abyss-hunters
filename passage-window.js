@@ -1,3 +1,4 @@
+import {unlocked} from './withdrawal.js'
 import {forecast} from './sim.js'
 import {scheduledTraffic} from './bluewater.js'
 import {moveConvoy} from './convoy.js'
@@ -65,7 +66,7 @@ export function passageWindows(s){
 // Count the same post-helm ticks as the passage rule. This tests physical
 // opportunity only. The remaining objective and survival are separate.
 export function holdWindow(s,visits,{windows}){
-  let held=s.battle.secured?s.battle.plan.seconds:0
+  let held=unlocked(s.battle)?s.battle.plan.seconds:0
   for(let i=1;i<visits.length;i++){
     const time=s.time+i
     if(!visits[i]||windows.some(w=>time>=w.start&&time<w.end))held=0

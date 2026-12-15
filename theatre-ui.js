@@ -1,3 +1,4 @@
+import {unlocked} from './withdrawal.js'
 import {dutyText} from './patrol-duty.js'
 import {returnState} from './review.js'
 import {laneReadout} from './watch-line.js'
@@ -59,20 +60,21 @@ export function renderUnits(s,focusId,$,act){
     const passage=returnState(s)
     task=b.secured?b.rival+' complete · '+withdrawal(s):openingOrders(s)
     const inside=Math.hypot(s.x-s.goal.x,s.y-s.goal.y)<=s.goal.radius
-    if(!b.secured&&inside)task=assignment.task+'. Return hold locked until complete.'
+    if(!unlocked(b)&&inside)task=assignment.task+'. Return hold locked until complete.'
     if(['Locked','Closed'].includes(passage)&&inside)
       $('eta').textContent='Hold '+passage.toLowerCase()
     if(!inside&&$('eta').textContent==='No entry before deadline')$('eta').textContent='No entry in time'
     if(s.deadline-s.time<s.goal.hold-b.plan.seconds)task='Time remaining is too short for the '+s.goal.hold+' s hold.'
   }
+  if(b.withdrawnAt!=null)task='Withdrawing · '+withdrawal(s)
   if(b.duty&&!b.secured)task=dutyText(s)
   if(b.duty?.handedAt)task='Watch forfeited · '+withdrawal(s)
   if(b.duty?.permit&&b.secured)task='Pilot booked · '+withdrawal(s)
   $('objective').textContent=task
-  $('phase').textContent=s.single?(b.secured?'Step 2 of 2':'Step 1 of 2'):'Day '+b.c.turn+' / 5'
+  $('phase').textContent=s.single?(unlocked(b)?'Step 2 of 2':'Step 1 of 2'):'Day '+b.c.turn+' / 5'
   $('liveLeg').querySelector('p').textContent=(s.single&&!b.duty?$('phase').textContent+' · ':'')+task
   $('progress').hidden=true
-  $('count').textContent=b.secured?'Return ordered':b.rival+' assigned'
+  $('count').textContent=unlocked(b)?'Return ordered':b.rival+' assigned'
   const box=$('unitList')
   if(box.children.length!==s.contacts.length||s.contacts.some((v,i)=>box.children[i].dataset.unit!==v.id)){
     box.replaceChildren(...s.contacts.map(v=>{
@@ -84,7 +86,7 @@ export function renderUnits(s,focusId,$,act){
   }
   s.contacts.forEach((v,i)=>{
     const row=box.children[i]
-    const name=(b.assigned===v.id?'◆ ':'')+v.name
+    const name=(b.withdrawnAt==null&&b.assigned===v.id?'◆ ':'')+v.name
     const role=vesselFor(b.c,v.id)?.name??v.role
     const distance=(Math.hypot(v.x-s.x,v.y-s.y)/1000).toFixed(2)+' km'
     const detail=b.offshore&&!v.loss?distance:status(v)

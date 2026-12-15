@@ -1,3 +1,4 @@
+import {unlocked} from './withdrawal.js'
 import {transferPilot} from './return-pilot.js'
 import {updateDuty} from './patrol-duty.js'
 import {crossingTraffic} from './bluewater.js'
@@ -172,7 +173,7 @@ export function runTheatre(s,report,finish,random){
       v.loss=v.kind==='site'?2:Math.min(2,v.loss+stages)
       const endurance=vesselFor(b.c,v.id)?.resilience??2
       v.speed=v.loss===2?0:v.speed*(.2+.15*endurance)
-      if(v.id===b.assigned&&v.loss===2)b.secured=s.time
+      if(b.withdrawnAt==null&&v.id===b.assigned&&v.loss===2)b.secured=s.time
       log(s,report,v.name+' · '+status(v)+'.'+(b.secured===s.time?' Withdraw via '+s.goal.name+'.':''),'impact')
     }
   }
@@ -194,14 +195,18 @@ export function runTheatre(s,report,finish,random){
   }
   const g=s.goal
   const contested=s.single&&escortAt(s,b.traffic.diverted?'alternate':'main')
-  b.plan.seconds=b.secured&&!contested&&!blocked(s)&&Math.hypot(g.x-s.x,g.y-s.y)<=g.radius?b.plan.seconds+1:0
-  s.progress=b.secured ? .5+.5*b.plan.seconds/g.hold : 0
+  b.plan.seconds=unlocked(b)&&!contested&&!blocked(s)&&Math.hypot(g.x-s.x,g.y-s.y)<=g.radius?b.plan.seconds+1:0
+  s.progress=unlocked(b) ? .5+.5*b.plan.seconds/g.hold : 0
+  if(b.plan.seconds===g.hold&&b.withdrawnAt!=null){
+    b.returned=true
+    return finish(s,'loss','Sable cleared '+g.name+'. Kelda assignment abandoned.')
+  }
   if(b.plan.seconds===g.hold&&b.duty?.handedAt){
     b.duty.returned=true
     return finish(s,'loss','Sable cleared '+g.name+'. Shore covered the watch. Assignment forfeited.')
   }
   if(b.plan.seconds===g.hold)return finish(s,'win',b.rival+' objective complete. Sable cleared '+g.name+'.')
-  if(s.time>=s.deadline)return finish(s,'loss',b.secured?'Withdrawal window closed.':'Assignment expired.')
+  if(s.time>=s.deadline)return finish(s,'loss',unlocked(b)?'Withdrawal window closed.':'Assignment expired.')
 }
 export function nextDay(c,s){
   if(c.result)return c
