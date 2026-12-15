@@ -94,3 +94,10 @@ Adaptive restored native detail on pause and exported a 1280 × 720 image. Both 
 ## 0.46 · Scale and reaction time
 
 Two reproduced failures now pass in Chromium. The chart can follow a public convoy ship 12.76 km away at hull scale. A damage decision after manual compression again gives 18 seconds after resuming at 1×. See [playtest evidence](PLAYTESTS.md). The simulated contact-list test reduced writes from 1,500 to 242 over 60 ticks. This measures DOM work only. At the lowest graphics settings the crane silhouettes break up against the sky and individual white crests stand out disproportionately. No blinded competitive result or hardware certification.
+
+## 0.47 · Water status and crew decision
+
+Two independent agents reviewed matched pairs of desktop stills with version labels concealed. Both compared versions of Abyss. No external game or human participants were included.
+
+- Round one used [first](evidence/core47/first/falling.png) as A and [previous](evidence/core47/previous/falling.png) as B. B won at breach, falling and empty. The orange “Leak · 2% · Falling” suggested a shrinking breach. The compact 30s label also obscured which time was the work duration.
+- Round two used [previous](evidence/core47/previous/floor.png) as A and [final](evidence/core47/final/floor.png) as B. A fresh reviewer preferred B for all three pairs. The revised gauge explicitly says Water, the hull remains Leaking at zero and “Skip this breach” specifies which offer closes. The reviewer judged the trend itself equally legible. The entry forecast still lacks a destination name, “2 left” omits the unit and the pump control could explain refilling at zero. These small samples measure individual preferences only.

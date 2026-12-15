@@ -56,3 +56,5 @@
 0.44 · Surface occlusion approximates the overhead mass of deck structures with a local height texture. Long shadows, broken reflections and localized bow spray remain weak. Cargo stack color contrast fell in the paired test. The previous paint threshold scripts are suitable for approximate hull spans at 1280 × 720. On Bergen a small change in the segmented edge can move the contact reading by about a percentage point.
 
 0.46 · Low resolution breaks thin crane lines and overemphasizes small water highlights. Test filtering against matched moving frames. The return-to-Sable control is icon-only. Damage UI can describe rising and falling water with the same word. “Save for later” declines the current offer and keeps the kit for a future incident. This label needs clearer wording.
+
+0.47 · The active battle displays now distinguish water trend and damage. The historical log preserves original incident wording. Campaign summaries still use the older structural label. The compact repair inventory omits the word kits and the entry forecast omits the destination name. Water severity has numerical tests across all levels, with desktop matrix checks at a first breach.

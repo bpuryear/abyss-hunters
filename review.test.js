@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {sortie,step,order} from './sim.js'
 import {newTheatre} from './breakwater.js'
 import {prepareCrossing} from './crossing.js'
-import {breachRisk,breach,integrity} from './integrity.js'
+import {breachRisk,breach,integrity,setWater} from './integrity.js'
 import {reviewFrame,returnState,outcomeLine,reviewMarkup} from './review.js'
 import {coursePlot} from './course-plot.js'
 
@@ -18,6 +18,9 @@ test('post-action chart preserves the incident before a fatal flood and cannot c
   const before=structuredClone(s)
   assert.deepEqual(frames.filter(f=>f.incident).map(f=>f.time),[75,159,243])
   assert.equal(frames[76].water,'<1')
+  assert.equal(frames[76].trend,'Rising')
+  assert.equal(frames.at(-1).water,100)
+  assert.equal(frames.at(-1).trend,'Lost')
   assert.match(outcomeLine(s,frames),/Helm breach.*55% at 04:02/)
   const first=coursePlot(frames,0),last=coursePlot(frames,243)
   assert.notEqual(first,last)
@@ -26,6 +29,32 @@ test('post-action chart preserves the incident before a fatal flood and cannot c
     assert.match(svg,/viewBox="0 0 420 246"/)
   }
   assert.deepEqual(s,before)
+})
+
+test('review keeps the exact 29% boundary and the flow at the time of each reading',()=>{
+  const s=start()
+  s.battle.own.drive=1
+  setWater(s.battle.own,174)
+  const before=reviewFrame(s)
+  assert.ok(order(s,'pump'))
+  const after=reviewFrame(s)
+  assert.equal(before.water,29)
+  assert.equal(after.water,29)
+  assert.equal(before.trend,'Rising')
+  assert.equal(after.trend,'Falling')
+})
+
+test('review distinguishes dry compartments from an open leak held at zero by pumps',()=>{
+  const s=start()
+  const dry=reviewFrame(s)
+  for(let i=0;i<76;i++)step(s)
+  assert.ok(order(s,'pump'))
+  step(s)
+  const held=reviewFrame(s)
+  assert.equal(dry.water,0)
+  assert.equal(held.water,0)
+  assert.equal(dry.trend,'Dry')
+  assert.equal(held.trend,'Holding')
 })
 
 test('a return circle has no credit before the primary objective, including at expiry',()=>{

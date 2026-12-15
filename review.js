@@ -1,7 +1,7 @@
 import {convoyEvent} from './convoy.js'
 import {supportState,workrooms} from './support.js'
 import {clock} from './operations.js'
-import {waterLevel,condition} from './integrity.js'
+import {waterReadout} from './integrity.js'
 import {blocked} from './traffic.js'
 import {escortAt} from './crossing.js'
 import {coursePlot} from './course-plot.js'
@@ -18,12 +18,13 @@ export function returnState(s){
 // Copy only own-boat readings and public mission events, once per simulation second.
 export function reviewFrame(s){
   const b=s.battle,m=b.own,g=s.goal
+  const water=waterReadout(m,s.repairing,b.pumping)
   const incident=b.lastOwn===s.time&&m.latest
   return {time:s.time,x:s.x,y:s.y,gx:g.x,gy:g.y,radius:g.radius,alternate:!!b.traffic.diverted,
     gate:g.name,hold:b.plan.seconds,passage:returnState(s),secure:b.secured||0,
-    water:m.water&&waterLevel(m)<.01?'<1':Math.floor(100*waterLevel(m)),
+    trend:water.trend,water:m.water&&!water.percent?'<1':water.percent,
     patch:b.patch?.finished===s.time,repair:s.repairing,completed:b.support.progress.map((v,i)=>v>0&&supportState(s,i).done),depth:Math.round(s.depth),
-    status:s.hull?condition(m).summary:'Lost',
+    status:s.hull&&water.trend!=='Lost'?water.summary:'Lost',
     convoy:convoyEvent(b.convoy,s.time),
     incident:incident?incident[0].toUpperCase()+incident.slice(1)+' breach':''}
 }
@@ -95,7 +96,7 @@ export function bindReview(panel,frames){
     slider.value=i
     slider.setAttribute('aria-valuetext',clock(f.time))
     get('reviewChart').innerHTML=coursePlot(frames,i)
-    const fields=['Selected · '+clock(f.time),f.depth+' m','Water '+f.water+'%',f.status,f.gate+' · '+(f.passage==='Locked'?'Hold locked':f.passage)]
+    const fields=['Selected · '+clock(f.time),f.depth+' m','Water '+f.water+'%'+(f.trend==='Dry'||f.trend==='Lost'?'':' · '+f.trend),f.status,f.gate+' · '+(f.passage==='Locked'?'Hold locked':f.passage)]
     get('reviewReadout').replaceChildren(...fields.map(value=>{
       const field=document.createElement('span')
       field.textContent=value

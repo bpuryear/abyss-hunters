@@ -69,6 +69,37 @@ try{
           if(x>1||y>1)issues.push('overflow '+x+' x '+y)
           return issues
         }
+        function clippedText(selector){
+          const el=q(selector)
+          if(!el||!el.getClientRects().length||getComputedStyle(el).visibility==='hidden')return []
+          // Inline spans have no clientWidth. Measure each rendered line,
+          // including wrapped text, against the panel and its clipping ancestors.
+          const range=document.createRange()
+          range.selectNodeContents(el)
+          const lines=Array.from(range.getClientRects()).filter(r=>r.width&&r.height)
+          const problems=[]
+          function check(name,left,top,right,bottom){
+            for(const [i,line] of lines.entries()){
+              const dx=Math.max(0,left-line.left,line.right-right)
+              const dy=Math.max(0,top-line.top,line.bottom-bottom)
+              if(dx>1||dy>1)problems.push(selector+' "'+el.innerText+'" line '+(i+1)+
+                ' outside '+name+' by '+dx.toFixed(1)+'px horizontal, '+dy.toFixed(1)+'px vertical')
+            }
+          }
+          let panel=true
+          for(let node=el;node;node=node.parentElement){
+            const style=getComputedStyle(node)
+            if(style.display==='inline'||style.display==='contents')continue
+            const x=panel||style.overflowX!=='visible',y=style.overflowY!=='visible'
+            panel=false
+            if(!x&&!y)continue
+            const rect=box(node),left=rect.left+node.clientLeft,top=rect.top+node.clientTop
+            check(id(node),x?left:-Infinity,y?top:-Infinity,
+              x?left+node.clientWidth:Infinity,y?top+node.clientHeight:Infinity)
+          }
+          check('viewport',0,0,innerWidth,innerHeight)
+          return problems
+        }
         const diagram=q('#cutaway svg')||q('#cutaway')
         const b=box(diagram)
         let top=0,bottom=innerHeight,left=0,right=innerWidth
@@ -88,6 +119,7 @@ try{
           crew:row('#crewCall',':scope > *'),
           watch:row('#watchLine',':scope > *'),
           helm:row('#helm','button,input,.actual,.dial-head > span:first-child,.ordered,#bilge,.thermal > span'),
+          text:['#hullState','#faults','#bilge span','#crewETA'].flatMap(clippedText),
           pageOverflow:[q('#game').scrollWidth-innerWidth,q('#game').scrollHeight-innerHeight]
         }
       })
@@ -101,6 +133,6 @@ try{
   if(!process.env.BASELINE)for(const item of results){
     assert.equal(item.diagram.pct,100,item.name)
     assert.deepEqual(item.pageOverflow,[0,0],item.name)
-    for(const key of ['header','crew','watch','helm'])assert.deepEqual(item[key],[],item.name+' '+key)
+    for(const key of ['header','crew','watch','helm','text'])assert.deepEqual(item[key],[],item.name+' '+key+': '+item[key].join(' | '))
   }
 }finally{await browser.close()}

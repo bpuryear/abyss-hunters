@@ -29,6 +29,8 @@ try{
     await p.waitForFunction(()=>document.querySelector('dialog[open]')||document.querySelector('[data-act=pause].active'))
     if(await p.isVisible('dialog[open]'))break
     console.log(await p.innerText('#clock'))
+    // An assisted breach resets time compression to 1×. Resume the long run explicitly.
+    await p.click('[data-rate="32"]')
     await click('pause')
   }
   await p.waitForSelector('#reviewTime')

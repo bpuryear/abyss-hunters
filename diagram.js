@@ -24,7 +24,7 @@ export function diagram(items,water=0) {
       <g clip-path="url(#watch-hull)">
         ${items.map(({bad},i)=>{
           const left=6+62*i
-          if(!bad)return ''
+          if(!bad||i===3&&!water)return ''
           if(i===3)return `<path d="M192 ${40-23*water}q6 -2 12 0t12 0t12 0t12 0t12 0V44H192Z" stroke="${sea}" fill="${sea}" fill-opacity=".74"/>`
           return `<rect x="${left}" y="16" width="62" height="26" stroke="none" fill="url(#watch-hatch)"/>`
         }).join('')}
@@ -34,11 +34,12 @@ export function diagram(items,water=0) {
       <path d="${hull}"/>
     </g>
     ${items.map(({name,bad},i)=>{
-      const x=centers[i],color=bad?rust:ink
+      const warn=bad&&(i!==3||water>0)
+      const x=centers[i],color=warn?rust:ink
       return `<g fill="${color}" stroke="${color}">
         <path d="M${x} ${i?40:36}V48" stroke-width="1"/>
         <circle cx="${x}" cy="48" r="1.35" stroke="none"/>
-        <text text-anchor="middle" x="${x}" y="62" stroke="none" font-size="12" font-weight="600" font-family="Libre Franklin,sans-serif">${escape(name)}${bad?' !':''}</text>
+        <text text-anchor="middle" x="${x}" y="62" stroke="none" font-size="12" font-weight="600" font-family="Libre Franklin,sans-serif">${escape(name)}${warn?' !':''}</text>
       </g>`
     }).join('')}
   </svg>`

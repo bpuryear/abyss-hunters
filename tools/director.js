@@ -60,7 +60,7 @@ try{
      assert.equal(rate,mode==='auto'?'1×':'32×')
      if(mode==='auto'){
        assert.match(watch.toLowerCase(),new RegExp('watching '+subject.toLowerCase()))
-       assert.match(watch,/Flooding/)
+       assert.match(watch,subject==='Sable'?/Leaking/i:/Flooding/i)
        await p.screenshot({path:'results/event-'+subject+'.png'})
      }else if(mode==='manual')assert.match(watch.toLowerCase(),/watching sable/)
      else assert(await p.isHidden('#watch'))

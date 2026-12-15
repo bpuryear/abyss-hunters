@@ -1,6 +1,6 @@
 import {workrooms,suspended,chooseSupport,tickSupport,supportState} from './support.js'
 import {diagram} from './diagram.js'
-import {full,waterLevel,waterFlow,modules,repairPlan,tickIntegrity,pumpLimit} from './integrity.js'
+import {full,waterLevel,waterReadout,modules,repairPlan,tickIntegrity,pumpLimit} from './integrity.js'
 import {advancePatch,patchOffer,patchSeconds,patchSpeed} from './patch.js'
 import {clock} from './operations.js'
 
@@ -11,10 +11,10 @@ const roomStatus=(m,bay,i)=>{
 }
 const faults=['Speed limited','Slow turns','Depth locked']
 const bays=m=>modules(m).slice(0,3).filter(b=>b.bad)
-const level=m=>(m.water&&m.water<full/100?'&lt;1':Math.floor(100*waterLevel(m)))+'%'
-const trend=(m,work,pumps)=>{
-  const flow=waterFlow(m,work,pumps)
-  return flow>0?'rising':flow<0?'falling':m.water?'holding':'dry'
+const htmlLevel=level=>level.replace('<','&lt;')
+function reading(m,work,pumps){
+  const {level,trend}=waterReadout(m,work,pumps)
+  return {level,trend:trend.toLowerCase()}
 }
 
 // Forecast the currently visible leak and crew work only. No world step,
@@ -38,13 +38,13 @@ export function waterPreview(s,action,assignment){
     if(suspended(copy))stall??=i
     else if(copy.battle.support?.active>=0)tickSupport(copy)
   }
-  return {own,stall,support:copy.battle.support,trend:trend(own,working,pumping)}
+  return {own,stall,support:copy.battle.support,...reading(own,working,pumping)}
 }
 function outcome(s,action){
-  const {own,lost,trend}=waterPreview(s,action)
+  const {own,lost,level,trend}=waterPreview(s,action)
   if(lost)return '<b>Flooded at +'+clock(lost)+'</b>'
   const left=bays(own).map(b=>b.name)
-  return level(own)+' '+trend+' · '+(left.length?left.join(' + ')+' leaking':'sealed')
+  return htmlLevel(level)+' '+trend+' · '+(left.length?left.join(' + ')+' leaking':'sealed')
 }
 const tasks=['Kit','Drain wettest','Drain all']
 const benefits=['+1 repair kit','Up to 7.5% of boat capacity','Up to 22% of boat capacity']
@@ -62,7 +62,7 @@ function supportForecast(s,live){
     const forecast=canStart?waterPreview(s,undefined,i):null
     const status=done?'Completed':blocked?(on?'Suspended · '+modules(b.own)[i].name+' must drain below 50%':'Closed · paired section flooded'):b.lastOwn<0?'After first breach':remaining>a.left?'Need '+(remaining-a.left)+'s more crew time':!available?'Unavailable':
       forecast.lost?'Flooded at +'+clock(forecast.lost):
-      (forecast.support.active===i?(forecast.stall?'Suspends in '+forecast.stall+'s · ':'Unfinished · '):'')+level(forecast.own)+' water'
+      (forecast.support.active===i?(forecast.stall?'Suspends in '+forecast.stall+'s · ':'Unfinished · '):'')+htmlLevel(forecast.level)+' water'
     return `<div class="detailRow" data-bay="${i}">
       <button data-support="${i}" aria-pressed="${on}" ${!canStart||on?'disabled':''}>${workrooms[i]} · ${name}</button>
       <span>${done?'Used':remaining+'s · '+benefits[i]}</span><span>${status}</span></div>`
@@ -71,7 +71,7 @@ function supportForecast(s,live){
     <div class="detailRow"><button data-support="-1" ${a.active<0?'disabled':''}>Pause assignment</button>
     <span>${supportSummary(s)||'Standing by'}</span><span>Current plan · ${outcome(s)}</span></div>
     ${rows.join('')}
-    <p>${live?'Running at 1×.':'Paused.'} ${!live&&a.active>=0&&!suspended(s)?'Resume to continue. ':''}Jobs share ${a.left+a.progress.reduce((n,v)=>n+v,0)} seconds. At 50% water in the paired section, work stops until it drains. Switching jobs keeps progress.</p>`
+    <p>${live?'Running at 1×.':'Paused.'} ${!live&&a.active>=0&&!suspended(s)?'Resume to continue. ':''}Jobs share ${a.left+a.progress.reduce((n,v)=>n+v,0)} seconds. Switching keeps progress. Work pauses at 50% in the paired main section. Only overflow shows here.</p>`
 }
 // The camera can inspect another compartment while the crew keeps working.
 function crewMarker(s,support,plan){
@@ -91,6 +91,7 @@ function crewMarker(s,support,plan){
 export function damageSheet(s,live=false,deck='main'){
   const b=s.battle,m=b.own,p=b.patch,offer=patchOffer(s),busy=s.repairing||p?.remaining
   const support=deck==='support'
+  const current=reading(m,s.repairing,b.pumping)
   const rooms=modules(m).slice(0,3).map((bay,i)=>{
     if(!support)return {...bay,label:roomStatus(m,bay,i)}
     const {blocked,done,remaining,available}=supportState(s,i)
@@ -117,7 +118,7 @@ export function damageSheet(s,live=false,deck='main'){
     }
   }
   return `<section id="damageSheet" data-deck="${deck}">
-    <div class="sheetLine"><strong>Sable · ${clock(s.time)}</strong><span>${support?'Main crew · '+(state==='Crew ready'?'Ready':state):state}</span><span>${s.repairs} kit${s.repairs===1?'':'s'} left</span><span>Boat water ${level(m)} · ${trend(m,s.repairing,b.pumping)}</span></div>
+    <div class="sheetLine"><strong>Sable · ${clock(s.time)}</strong><span>${support?'Main crew · '+(state==='Crew ready'?'Ready':state):state}</span><span>${s.repairs} kit${s.repairs===1?'':'s'} left</span><span>Boat water ${htmlLevel(current.level)} · ${current.trend}</span></div>
     <div class="cutawayScene">${diagram(modules(m),waterLevel(m)).replaceAll('watch-','sheet-')}</div>
     <div class="crewRail">${crewMarker(s,support,plan)}</div>
     <div class="roomBar">

@@ -5,8 +5,11 @@ const effects={drive:'speed limited',helm:'slow turns',trim:'depth locked'}
 export const full=600
 export const waterLevel=m=>m.water/full
 const marks=m=>m.drive+m.helm+m.trim
-const stage=m=>m.water>=full?'Lost':!marks(m)?(m.water?'Draining':'Dry'):
-  m.water>=420?'Critical':m.water>=240?'High':'Leaking'
+const highWater=240,criticalWater=420
+const waterBadge=m=>m.water>=full?'Lost':m.water>=criticalWater?'Critical':m.water>=highWater?'High':
+  marks(m)?'Leaking':m.water?'Draining':'Dry'
+// Preserve simulation events while sealed sections are draining.
+const stage=m=>m.water<full&&!marks(m)&&m.water?'Draining':waterBadge(m)
 
 export function integrity(){
   return {drive:0,helm:0,trim:0,water:0,work:0}
@@ -131,9 +134,25 @@ export function condition(m){
     summary:lost?'Boat lost':faults.length?'Flooding · '+faults.join(' · '):m.water?'Draining':'All clear'}
 }
 
+// Display-only. The continuous rate excludes one-time crew completions.
+// A pump can hold an open leak at zero. Sealed sections can still be critical.
+export function waterReadout(m,repairing=false,pumping=false){
+  const lost=m.water>=full,leak=!lost&&marks(m)>0
+  const percent=Math.floor(m.water*100/full)
+  const level=(m.water&&percent===0?'<1':percent)+'%'
+  const flow=lost?0:waterFlow(m,repairing,pumping)
+  const trend=lost?'Lost':flow>0?'Rising':flow<0?'Falling':leak?'Holding':'Dry'
+  const badge=waterBadge(m)
+  const urgent=leak||m.water>=highWater
+  const issues=keys.filter(k=>m[k]).map(k=>effects[k])
+  const summary=lost?'Boat lost':leak?[badge,...issues].join(' · '):
+    !m.water?'All clear':urgent?badge+' · draining':'Draining'
+  return {percent,level,trend,badge,leak,urgent,summary}
+}
+
 export function modules(m){
   return [...keys.map(k=>({name:names[k],status:['Sound','Damaged','Failed'][m[k]],bad:!!m[k]})),
-    {name:'Water',status:stage(m),bad:!!marks(m)||!!m.water}]
+    {name:'Water',status:waterBadge(m),bad:!!marks(m)||!!m.water}]
 }
 
 // Use the diagram's left-to-right order for the decorative plume.

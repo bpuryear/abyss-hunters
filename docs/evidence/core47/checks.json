@@ -1,0 +1,75 @@
+{
+  "events": [
+    "00:00   Under way",
+    "02:12   Bergen reports engine trouble.",
+    "05:33   Bergen reports engine trouble cleared.",
+    "06:15   Helm breach",
+    "13:15   Trim breach",
+    "14:15   Lost"
+  ],
+  "checks": [
+    {
+      "name": "end",
+      "selected": "14:15   Lost",
+      "time": "14:15",
+      "visible": true,
+      "focused": true
+    },
+    {
+      "name": "previous-4",
+      "selected": "13:15   Trim breach",
+      "time": "13:15",
+      "visible": true,
+      "focused": true
+    },
+    {
+      "name": "previous-3",
+      "selected": "06:15   Helm breach",
+      "time": "06:15",
+      "visible": true,
+      "focused": true
+    },
+    {
+      "name": "previous-2",
+      "selected": "05:33   Bergen reports engine trouble cleared.",
+      "time": "05:33",
+      "visible": true,
+      "focused": true
+    },
+    {
+      "name": "previous-1",
+      "selected": "02:12   Bergen reports engine trouble.",
+      "time": "02:12",
+      "visible": true,
+      "focused": true
+    },
+    {
+      "name": "trouble",
+      "selected": "02:12   Bergen reports engine trouble.",
+      "time": "02:12",
+      "visible": true,
+      "focused": true
+    },
+    {
+      "name": "cleared",
+      "selected": "05:33   Bergen reports engine trouble cleared.",
+      "time": "05:33",
+      "visible": true,
+      "focused": true
+    },
+    {
+      "name": "home",
+      "selected": "00:00   Under way",
+      "time": "00:00",
+      "visible": true,
+      "focused": true
+    },
+    {
+      "name": "final",
+      "selected": "14:15   Lost",
+      "time": "14:15",
+      "visible": true,
+      "focused": true
+    }
+  ]
+}

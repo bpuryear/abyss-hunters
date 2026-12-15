@@ -30,6 +30,7 @@ try{
    assert.ok(await p.isVisible('[data-act=pause].active'))
    console.log(await p.innerText('#clock'),await p.innerText('#crewCall'))
    assert.match(await p.innerText('#crewTask'),/18s/)
+   assert.equal(await p.innerText('[data-act=declinePatch]'),'Skip this breach')
    await p.screenshot({path:'results/crew-offer.png'})
    const speed=await p.inputValue('#speed')
    await p.keyboard.press('j')

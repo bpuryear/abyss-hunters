@@ -35,7 +35,7 @@ import {band,inBand} from './sector.js'
 import {raceHold} from './rival.js'
 import {readFront,writeFront} from './checkpoint.js'
 import {diagram} from './diagram.js'
-import {waterLevel,modules,condition,repairPlan} from './integrity.js'
+import {waterLevel,waterReadout,modules,condition,repairPlan} from './integrity.js'
 import {newFront,advance,sectors} from './front.js'
 import {validFront,hullState,command,doctrine} from './campaign.js'
 import {inside} from './battle.js'
@@ -322,6 +322,11 @@ function updateGroupWatch(convoy,visible){
     updateCell(row.children[2],member.speed.toFixed(1)+' kn')
   }
 }
+// The incident log keeps its original message for replay. The live badge
+// and gauge carry the current state even after this report ages.
+function incidentText(text){
+  return text?.replace(/^(Sable hit\..*\.) Flooding\.$/,'$1')
+}
 function refresh(){
   $('weather').textContent=s.single?s.battle.weather:s.battle?.weather?(s.battle.weather==='Gale'?'Gale · outer return':s.battle.weather==='Calm'?'Calm · near return':'Settled seas'):s.storm>.7?'Heavy seas':'Moderate seas'
   act('combat').hidden=!s.single
@@ -400,18 +405,19 @@ function refresh(){
   $('battle').hidden=!s.battle
   if(s.battle){
     const b=s.battle, list=modules(b.own)
+    const water=waterReadout(b.own,s.repairing,b.pumping)
     if(external){
       const watching=$('watch')
       const member=b.convoy?.members.find(v=>v.id===focusId)
-      const watchState=member?(member.job==='Waiting'?'Pacing':member.job)+' · '+(member.kind==='liner'?'Cargo liner':'Tug'):focusId&&b.assigned?status(s.contacts.find(v=>v.id===focusId)):focusId?(b.sunk?'Sinking':condition(b.foe).flooding?'Flooding':b.foe.water?'Draining':'Under way'):condition(b.own).summary
+      const watchState=member?(member.job==='Waiting'?'Pacing':member.job)+' · '+(member.kind==='liner'?'Cargo liner':'Tug'):focusId&&b.assigned?status(s.contacts.find(v=>v.id===focusId)):focusId?(b.sunk?'Sinking':condition(b.foe).flooding?'Flooding':b.foe.water?'Draining':'Under way'):water.summary
       watching.firstElementChild.textContent='Watching '+subjectName(s,focusId)
       const unit=vesselFor(b.c,focusId??'Sable')
       watching.lastElementChild.textContent=watchState+(unit&&unit.kind!=='site'?' · Length '+unit.length+' m':'')
-      watching.classList.toggle('urgent',watchState.startsWith('Flooding')||['Sinking','Damaged','Lost','Offline'].includes(watchState))
+      watching.classList.toggle('urgent',(!focusId&&water.urgent)||watchState.startsWith('Flooding')||['Sinking','Damaged','Lost','Offline'].includes(watchState))
     }
     $('objective').textContent=b.ended?'Secure the gold sector before time runs out.':
       'Contest '+s.goal.name+' and keep Sable afloat. Hold the sector when '+b.rival+' goes down.'
-    $('report').textContent=b.report
+    $('report').textContent=incidentText(b.report)
     const line=$('race')
     line.hidden=!b.race||b.sunk
     if(!line.hidden){
@@ -428,11 +434,11 @@ function refresh(){
     $('wet').textContent=list[3].status
     if(s.single){
       $('hullState').textContent=list[3].status
-      $('hullDock').classList.toggle('leaking',condition(b.own).flooding)
+      $('hullDock').classList.toggle('leaking',water.urgent)
     }
     $('battle').classList.toggle('clearSea',!!b.bluewater&&list[3].status==='Dry')
-    $('battle').classList.toggle('leaking',condition(b.own).flooding)
-    const ownStatus=condition(b.own).summary
+    $('battle').classList.toggle('leaking',water.urgent)
+    const ownStatus=water.summary
     const nextRepair=repairPlan(b.own,b.priority)
     const prompt=s.single?updateCrew(s,projection,$,act):null
     const repeated=prompt&&prompt.key===nextRepair?.key&&prompt.benefit===nextRepair.effect
@@ -484,7 +490,7 @@ function refresh(){
     (paused?'':external?'Drag to orbit   ·   Scroll to zoom':'Click to steer   ·   Drag to pan   ·   Scroll to zoom'))
   if(external&&paused&&!s.damage)$('hintText').textContent=s.battle?'PAUSED · Space to resume':'PAUSED · '+instruction+'  [V] Chart'
   if(seeking)$('hintText').textContent=rate+'× · Running to next event · N to stop'
-  if(paused&&stopReason)$('hintText').textContent='PAUSED · '+stopReason
+  if(paused&&stopReason)$('hintText').textContent='PAUSED · '+incidentText(stopReason)
   $('inspectConvoy').hidden=!(paused&&!plotting&&!(external&&focusId==='G2')&&stopReason&&stopReason===convoyEvent(s.battle?.convoy,s.time))
   $('hint').classList.toggle('alarm',!!s.damage||paused)
   if(s.single){
@@ -798,7 +804,7 @@ const singleOrders=`<p>Norwegian Sea · 1987. Complete the Petrel objective and 
 <p>Drag to orbit, scroll to zoom. Select a ship to follow it. V switches to the chart. Space pauses. O folds orders.</p>
 <p>Press C for Combat watch. Choose Manual, Pumps or Patch for the next breach. The order applies once and remains queued outside the station. Drag the camera to take over, or turn Cinematic back on.</p>
 <p>D opens Damage control. Press D again to switch decks, or Shift+D to open Support directly. After the first breach, the support crew can work for the time allotted at departure. A section at 50% water suspends its support job. The main crew can work at the same time.</p>
-<p>Compare water levels and assign a repair to a specific compartment. Once per battle, press J within 18 seconds of a breach to patch one level of damage for one kit. The crew needs 30 seconds at reduced speed with pumps off. Choose Save for later to keep the option for a later breach. Entry times use the encounter clock and exclude future events.</p>
+<p>Compare water levels and assign a repair to a specific compartment. Once per battle, press J within 18 seconds of a breach to patch one level of damage for one kit. The crew needs 30 seconds at reduced speed with pumps off. Skip this breach closes the offer and keeps the kit for a later breach. Entry times use the encounter clock and exclude future events.</p>
 <p>Press B to run the pumps after a breach. They limit speed to 4 kn and leave the leak open. Repair stops the pumps and engines for one minute and uses one kit. Set speed again afterwards.</p>
 <p>Press Esc to save this battle separately from patrols and campaigns. Continue from the title to resume paused on the chart.</p>`
 function requestBattleSave(leave){
@@ -1259,7 +1265,7 @@ function tick(){
       // Preserve the entire decision window after manually compressed play.
       if(s.battle.lastOwn===s.time){cancelSeek();rate=1}
       paused=true;acc=0
-      stopReason=s.battle.lastOwn===s.time?'Sable hit · D for damage control':supportEvent?s.log[0]:'Crew clear · '+condition(s.battle.own).summary
+      stopReason=s.battle.lastOwn===s.time?'Sable hit · D for damage control':supportEvent?s.log[0]:'Crew clear · '+waterReadout(s.battle.own).summary
     }
     if(prefs.assist&&s.battle.drive?.cooldown===60){paused=true;acc=0;stopReason='Drive overheated · cooling'}
     if(station&&!photo)direct()

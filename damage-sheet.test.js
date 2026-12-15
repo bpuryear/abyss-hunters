@@ -11,6 +11,35 @@ function twice(){
   for(let i=0;i<159;i++)step(s)
   return s
 }
+test('current and forecast boat water agree at exact percentages and below 1%',()=>{
+  const s=twice(),m=s.battle.own
+  order(s,'pump') // Two marks balance the pumps.
+  for(const [water,level] of [[174,'29%'],[342,'57%'],[348,'58%'],[1,'<1%']]){
+    m.water=water
+    m.rooms=[0,Math.floor(water/2),Math.ceil(water/2)]
+    const preview=waterPreview(s)
+    assert.equal(preview.level,level)
+    assert.equal(preview.trend,'holding')
+    const html=level.replace('<','&lt;')
+    for(const deck of ['main','support']){
+      const sheet=damageSheet(s,false,deck)
+      assert.ok(sheet.includes('Boat water '+html+' · holding'))
+      assert.ok(sheet.includes(html+' holding · Helm + Trim leaking'))
+      assert.doesNotMatch(sheet,/<1%/)
+    }
+  }
+})
+
+test('an open leak held at zero by pumps is distinct from a dry hull',()=>{
+  const s=prepareCrossing(sortie(newTheatre(1987,2),0))
+  assert.match(damageSheet(s),/Boat water 0% · dry/)
+  for(let i=0;i<75;i++)step(s)
+  order(s,'pump')
+  assert.match(damageSheet(s),/Boat water 0% · holding/)
+  assert.match(damageSheet(s),/0% holding · Helm leaking/)
+  assert.match(damageSheet(s,false,'support'),/50% in the paired main section. Only overflow shows here/)
+})
+
 for(const choice of [undefined,'pump','patch',1,2]){
   test('damage control matches the next minute for '+(choice??'no change'),()=>{
     const s=twice(),original=structuredClone(s)

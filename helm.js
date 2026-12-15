@@ -1,7 +1,7 @@
 import {floodRisk} from './support.js'
 import {patchSpeed} from './patch.js'
 import {hullState} from './campaign.js'
-import {breachRisk,condition,waterFlow,waterLevel,pumpLimit} from './integrity.js'
+import {breachRisk,waterReadout,pumpLimit} from './integrity.js'
 const instruments = [
   {key:'heading', title:'Heading', unit:'°', max:359, interval:10, marks:{0:'N',90:'E',180:'S',270:'W',360:'N'}},
   {key:'speed', title:'Speed', unit:' kn', max:28, interval:1, marks:{0:'0',6:'6',12:'12',18:'18',24:'24',28:'28'}},
@@ -106,33 +106,34 @@ export function mountHelm(container,command){
     panels.forEach(update=>update(s))
     needle.setAttribute('transform','rotate('+s.heading+')')
     bug.setAttribute('transform','rotate('+s.targetHeading+')')
-    hull.textContent=hullState(s)
-    hull.style.color=hullState(s)==='Sound'?'var(--mint)':'#ff9b78'
+    const b=s.battle
+    const water=b&&waterReadout(b.own,s.repairing,b.pumping)
+    const leak=water?.leak
+    // Keep independent structural damage visible after a leak is sealed.
+    const status=s.hull&&water&&(water.urgent||s.hull===100&&b.own.water)?water.badge:hullState(s)
+    hull.textContent=status
+    hull.style.color=status==='Sound'?'var(--mint)':'#ff9b78'
     bar.style.width=s.hull+'%'
     bar.style.background=s.hull<50?'#ef8969':s.hull<100?'var(--hot)':'#9ad5b0'
-    const leak=s.battle&&condition(s.battle.own).flooding
-    const b=s.battle
     pump.hidden=!b
     bilge.hidden=!b
     if(!bilge.hidden){
-      const flow=waterFlow(b.own,s.repairing,b.pumping)
-      const trend=!leak&&!b.own.water?'Dry':flow<0?'Falling':flow>0?'Rising':'Holding'
-      const percent=Math.floor(waterLevel(b.own)*100)
-      bilge.firstChild.textContent='Water '+(percent===0&&b.own.water?'<1':percent)+'% · '+trend
+      const {percent,level,trend}=water
       const risk=s.single&&breachRisk(b.own)
+      bilge.firstChild.textContent=trend==='Lost'?'Water 100% · Lost':
+        risk?level+' '+trend+' · Next breach fatal':'Water '+level+' · '+trend
       bilge.classList.toggle('danger',!!risk)
-      if(risk)bilge.firstChild.textContent=percent+'% '+trend+' · Next breach fatal'
       bilge.lastChild.firstChild.style.width=percent+'%'
-      bilge.classList.toggle('rising',flow>0)
+      bilge.classList.toggle('rising',trend==='Rising'||percent>=70)
       pump.disabled=!!b.patch?.remaining||!leak||!!s.repairing
       pump.setAttribute('aria-pressed',!!b.pumping)
       pump.textContent=b.pumping?'Stop pump':'Pump · '+pumpLimit+' kn'
       pump.title=b.pumping?'Stop pumps and resume the ordered speed (B)':'Slow flooding at up to '+pumpLimit+' kn. Leaks remain until repaired (B)'
     }
-    repair.title=(b?.pumping?'Stop pumps and engines':'Stop engines')+' and assign the crew to repairs for one minute'
+    repair.title='Use one kit to '+(b?.pumping?'stop pumps and engines':'stop engines')+' and assign the crew to repairs for one minute'
     repair.disabled=!!b?.patch?.remaining||!!s.repairing||!s.repairs||s.hull===100&&!leak
     repair.textContent=b?.patch?.remaining?'Crew busy':s.repairing?'Repairing '+s.repairing+' s':
-      !s.repairs?'No kits':b&&floodRisk(s)?'Repair risk':'Repair · '+s.repairs+(s.repairs===1?' kit':' kits')
+      !s.repairs?'No kits':b&&floodRisk(s)?'Repair risk':'Repair · '+s.repairs+' left'
     bar.parentElement.hidden=!!s.battle
   }
 }

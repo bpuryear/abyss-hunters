@@ -1,0 +1,45 @@
+{
+  "sha256": "a8be6d6bd89996f477a6f129b8cc0b5e0b0051736ae48417e07ffe8b02588a78",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "samples": [
+    {
+      "file": "main-falling.png",
+      "deck": "main",
+      "header": "Sable · 06:45\nPumping\n2 kits left\nBoat water 2% · falling",
+      "forecast": "CREW ORDERS\nCOST\nWATER AT 07:45\nCurrent orders\nMain · Pumping\n0% holding · Helm leaking\nStop pumps\nResume speed order\n12% rising · Helm leaking\nRepair Helm\n60s stopped · 1 kit\n0% dry · sealed\n\nPaused. Estimates exclude new damage.",
+      "rooms": "DRIVE\nSound\nHELM\nSlow turns · 6% water\nTRIM\nSound",
+      "panelHeight": 538.734375,
+      "overflow": []
+    },
+    {
+      "file": "support-falling.png",
+      "deck": "support",
+      "header": "Sable · 06:45\nMain crew · Pumping\n2 kits left\nBoat water 2% · falling",
+      "forecast": "SUPPORT CREW · 60S LEFT\nWORK REMAINING\nAT 07:45 · NO NEW DAMAGE\nPause assignment\nStanding by\nCurrent plan · 0% holding · Helm leaking\nWorkshop · Kit\n45s · +1 repair kit\n0% water\nQuarters · Drain wettest\n15s · Up to 7.5% of boat capacity\n0% water\nStores · Drain all\n30s · Up to 22% of boat capacity\n0% water\n\nPaused. Jobs share 60 seconds. Switching keeps progress. Work pauses at 50% in the paired main section. Only overflow shows here.",
+      "rooms": "WORKSHOP\nLinked to Drive 0% water · Open\nQUARTERS\nHelm leaking · 6% water · Open\nSTORES\nLinked to Trim 0% water · Open",
+      "panelHeight": 607.84375,
+      "overflow": []
+    },
+    {
+      "file": "support-holding.png",
+      "deck": "support",
+      "header": "Sable · 06:52\nMain crew · Pumping\n2 kits left\nBoat water 0% · holding",
+      "forecast": "SUPPORT CREW · 60S LEFT\nWORK REMAINING\nAT 07:52 · NO NEW DAMAGE\nPause assignment\nStanding by\nCurrent plan · 0% holding · Helm leaking\nWorkshop · Kit\n45s · +1 repair kit\n0% water\nQuarters · Drain wettest\n15s · Up to 7.5% of boat capacity\n0% water\nStores · Drain all\n30s · Up to 22% of boat capacity\n0% water\n\nRunning at 1×. Jobs share 60 seconds. Switching keeps progress. Work pauses at 50% in the paired main section. Only overflow shows here.",
+      "rooms": "WORKSHOP\nLinked to Drive 0% water · Open\nQUARTERS\nHelm leaking · 0% water · Open\nSTORES\nLinked to Trim 0% water · Open",
+      "panelHeight": 607.84375,
+      "overflow": []
+    },
+    {
+      "file": "main-holding.png",
+      "deck": "main",
+      "header": "Sable · 06:52\nPumping\n2 kits left\nBoat water 0% · holding",
+      "forecast": "CREW ORDERS\nCOST\nWATER AT 07:52\nCurrent orders\nMain · Pumping\n0% holding · Helm leaking\nStop pumps\nResume speed order\n10% rising · Helm leaking\nRepair Helm\n60s stopped · 1 kit\n0% dry · sealed\n\nRunning at 1×. Estimates exclude new damage.",
+      "rooms": "DRIVE\nSound\nHELM\nSlow turns\nTRIM\nSound",
+      "panelHeight": 538.734375,
+      "overflow": []
+    }
+  ]
+}

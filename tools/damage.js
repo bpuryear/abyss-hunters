@@ -60,7 +60,7 @@ try{
    assert.equal(await p.locator('[data-detail]:enabled').count(),0)
    await click('close')
    for(let i=0;i<8&&!(await p.innerText('#clock')).startsWith('03:39');i++)await event()
-   assert.equal(await p.innerText('#faults'),'Flooding · slow turns')
+   assert.equal(await p.innerText('#faults'),'Leaking · slow turns')
    assert.match(await p.innerText('#bilge'),/0% · Rising/)
    await click('damage')
    await ready()
