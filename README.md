@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.179 · [Underwater departure](docs/DEPARTURE179.md)** · Follow the underwater animation from Sable’s bow. O toggles event details. [Watch the capture](docs/evidence/core179/play/departure.mp4).
+
 **0.178 · [Reading the helm and chart](docs/HELM178.md)** · The exit distance and ETA now refer to the same boundary. V switches views, O toggles the sidebar and Orders opens the briefing.
 
 **0.177 · [Starting and resuming a battle](docs/START177.md)** · Preview the boat, location and time remaining in Continue battle. Find the scenario ID in setup or the pause menu.

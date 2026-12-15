@@ -1,3 +1,4 @@
+import {departureFilm} from './departure-film.js'
 import {sediment} from './sediment.js'
 import {regionalBed} from './regional-bed.js'
 import {keel} from './seabed.js'
@@ -520,27 +521,39 @@ function departureFoam(scene){
  const geometry=new T.BufferGeometry()
  const position=new T.BufferAttribute(xyz,3)
  geometry.setAttribute('position',position)
- const foam=new T.Points(geometry,new T.PointsMaterial({
-   size:.38,color:0xcbf5fc,transparent:true,depthWrite:false,opacity:0
+ const opacity={value:0}
+ const foam=new T.Points(geometry,new T.ShaderMaterial({
+   uniforms:{opacity},transparent:true,depthWrite:false,
+   vertexShader:`
+     void main(){
+       vec4 p=modelViewMatrix*vec4(position,1.);
+       gl_Position=projectionMatrix*p;
+       gl_PointSize=clamp((28.+24.*sin(float(gl_VertexID)*5.2))/max(1.,-p.z),1.,12.);
+     }`,
+   fragmentShader:`
+     uniform float opacity;
+     void main(){
+       vec2 q=gl_PointCoord*2.-1.;
+       float d=dot(q,q);
+       float rim=exp(-abs(d-.5)*7.);
+       float sparkle=exp(-14.*dot(q+vec2(.2,.4),q+vec2(.2,.4)));
+       gl_FragColor=vec4(.71,.91,1.,opacity*(1.-smoothstep(.65,1.,d))*(.18+rim*.6+sparkle));
+     }`
  }))
  foam.frustumCulled=false
  scene.add(foam)
- let stamp=null,start=0
- return (b,time,t)=>{
-   foam.visible=false
-   if(!Number.isFinite(b?.departure)||b.departure<0||time-b.departure>8){stamp=null;return}
-   if(stamp!==b.departure){stamp=b.departure;start=t}
-   const age=t-start
-   if(age>4)return
+ return (b,time,bow=-42,lift=0)=>{
+   const age=time-b?.departure
+   foam.visible=Number.isFinite(b?.departure)&&b.departure>=0&&age>=0&&age<4
+   if(!foam.visible)return
    for(let i=0;i<count;i++){
      const f=i/count,phase=i*2.39996
-     const r=(.8+f*2.5)*(1+age*.6)
-     position.setXYZ(i,Math.cos(phase)*r,2+age*(1.4+f*2.1)+Math.sin(phase)*r,
-       -46-f*(12+33*age)+Math.sin(i)*2)
+     const r=(.12+f*.65)*(1+age*1.2)
+     position.setXYZ(i,Math.cos(phase)*r,lift-1+age*(.5+f*1.3)+Math.sin(phase)*r,
+       bow-(.3+age*2.3)*(1+Math.sin(i))+.24*Math.cos(phase))
    }
    position.needsUpdate=true
-   foam.material.opacity=.84*(1-age/4)
-   foam.visible=true
+   opacity.value=.82*(1-age/4)
  }
 }
 
@@ -1059,7 +1072,7 @@ export function createOcean(canvas){
      az=a;el=e;rad=r;focusAngle=angle
      // A contact can disappear while the simulation clock is paused.
      const publicIds=s.contacts?.filter(publicTrack).map(c=>c.id).join(',')
-     const key=[bed?.id,publicIds,singleLock?.id,group?.x,group?.y,group?.radius,light,fraction,poseFraction,autoElevation,lowOrbit,bluewater,inWake,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
+     const key=[bed?.id,publicIds,singleLock?.id,group?.x,group?.y,group?.radius,light,fraction,poseFraction,autoElevation,lowOrbit,bluewater,inWake,b?.wake?.run?.start,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
      if(!force&&cached===key)return
      cached=key
    }else cached=''
@@ -1077,14 +1090,19 @@ export function createOcean(canvas){
    camera.position.setFromSphericalCoords(orbit*motion.zoom*Math.max(1,1.62*h/Math.max(1,w-sidebar-chartWidth)),Math.PI/2-elevation-motion.elevation,az+focusAngle+motion.azimuth+.025*Math.sin(t*.24))
    camera.position.add(origin)
    camera.position.y+=(focus?.kind==='site'?8:3)+.46*Math.cos(t*.36)
-   // An isolated cinematic insert. The world simulation keeps running.
-   if(inWake){
-     const seconds=s.time-b.wake.run.start+fraction
-     const progress=seconds/(3*b.wake.run.span)
-     origin.set(0,depth-24,-350-progress*320)
-     insert.position.copy(origin)
-     drawTrail(progress,seconds,b.wake.run.card)
-     camera.position.set(8+2*Math.sin(progress*4),-.24+.36*Math.cos(progress*4),7-11*progress).add(origin)
+   // The same animated artwork is visible in free orbit and the event camera.
+   const run=b?.wake?.run
+   if(run){
+     const seconds=s.time-run.start+fraction
+     const lift=bed&&region?submergedLift(s.depth,boat.userData.bottom):0
+     const frame=departureFilm(seconds,(vesselFor(b.c,'Sable')?.length??85)/2,s.depth,lift)
+     insert.position.set(0,frame.y,frame.z)
+     drawTrail(seconds/(3*run.span),seconds,run.card)
+     if(inWake){
+       boat.visible=true
+       origin.set(0,frame.lookY,frame.lookZ)
+       camera.position.set(frame.x,frame.y+frame.up,frame.z+frame.back)
+     }
    }else drawTrail(null,0)
    underwater.position.copy(origin)
    // A formation spans kilometres. Increase the water coverage and far
@@ -1273,7 +1291,7 @@ export function createOcean(canvas){
    }
    if(b?.plan)spar??=surveySpar(scene)
    spar?.(b?.plan?s.goal:null,locate,camera,below,t,localStorm(s.goal?.y),heading)
-   foam(b,s.time,t)
+   foam(b,s.time+fraction,-(own?.length??85)/2,boat.position.y)
    let shake=0
    if(b||effects){
      effects??=[damagePlume(scene),damagePlume(scene)]

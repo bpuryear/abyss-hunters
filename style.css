@@ -1460,3 +1460,9 @@ dialog:has(.returnCheck) [data-act=close]:focus{outline:2px solid #a8d5bf;outlin
     & #memberHistory{padding-top:5px;margin-bottom:6px}
   }
 }
+
+/* Keep the scene clear during an event without overwriting layout choices. */
+#game.single.exterior.film:not(.photo) #stage :is(#map,#viewTools,#battle),
+#game.single.exterior.film:not(:has([data-act=pause].active)) #hint:not(.alarm):not(:has(button:not([hidden]))){display:none}
+#game.single.exterior #watch strong:empty{display:none}
+#game.single.exterior.film #watchLine :is(#mainLane,#alternateLane,[data-act=changeLane]){visibility:hidden}

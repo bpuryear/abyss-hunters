@@ -1,0 +1,37 @@
+{
+  "fixture": "docs/evidence/core85/checkpoint85.txt",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "6f3500e6972ebd5b08e415368cfc8ed52ceed0ab2240fe2a5d5c99c84fff6bd3",
+  "browser": "156.0.8078.79",
+  "frames": [
+    {
+      "t": 0,
+      "clock": "00:00 / 22:00",
+      "mode": "event",
+      "bytes": 97223
+    },
+    {
+      "t": 1,
+      "clock": "00:01 / 22:00",
+      "mode": "event",
+      "bytes": 94722
+    },
+    {
+      "t": 2,
+      "clock": "00:02 / 22:00",
+      "mode": "event",
+      "bytes": 94370
+    },
+    {
+      "t": 4,
+      "clock": "00:04 / 22:00",
+      "mode": "event",
+      "bytes": 94471
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

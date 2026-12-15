@@ -1,0 +1,80 @@
+{
+  "fixture": "docs/evidence/core85/checkpoint85.txt",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "f4993628a4f46cbd16817d922ba0d3361746ade18af09a648db19653a7245d80",
+  "browser": "156.0.8078.79",
+  "frames": [
+    {
+      "t": 0,
+      "ms": 0,
+      "clock": "00:00 / 22:00",
+      "mode": "event",
+      "bytes": 68000
+    },
+    {
+      "t": 1,
+      "ms": 1001,
+      "clock": "00:01 / 22:00",
+      "mode": "event",
+      "bytes": 64571
+    },
+    {
+      "t": 2,
+      "ms": 2001,
+      "clock": "00:02 / 22:00",
+      "mode": "event",
+      "bytes": 65891
+    },
+    {
+      "t": 4,
+      "ms": 4001,
+      "clock": "00:04 / 22:00",
+      "mode": "event",
+      "bytes": 63943
+    }
+  ],
+  "errors": [],
+  "initial": {
+    "label": "Sidebar",
+    "expanded": "true",
+    "panel": true,
+    "map": true,
+    "sea": false
+  },
+  "video": {
+    "fps": 15,
+    "frames": 61
+  },
+  "closed": {
+    "label": "Details",
+    "expanded": "false",
+    "panel": false,
+    "map": false,
+    "sea": true
+  },
+  "opened": {
+    "label": "Details",
+    "expanded": "true",
+    "panel": true,
+    "map": true,
+    "sea": true
+  },
+  "closedAgain": {
+    "label": "Details",
+    "expanded": "false",
+    "panel": false,
+    "map": false,
+    "sea": true
+  },
+  "chart": {
+    "label": "Sidebar",
+    "expanded": "true",
+    "panel": true,
+    "map": true,
+    "sea": false
+  },
+  "passed": true
+}

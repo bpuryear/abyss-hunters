@@ -100,7 +100,7 @@ try{
     await click('pause')
     await p.waitForSelector('[data-act=pause].active')
     console.log('After patch',await clock(),await p.innerText('#watch'))
-    assert.match(await p.innerText('#watch'),/All clear/i)
+    assert.match(await p.textContent('#faults'),/All clear/i)
     await screen('clear')
     assert.deepEqual(errors,[])
     console.log('Matched leak views and live patch recovery passed',build,out)

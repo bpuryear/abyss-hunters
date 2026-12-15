@@ -239,7 +239,7 @@ const updateHelm=mountHelm($('helm'),(key,value)=>{order(s,key,value);refresh()}
 const updateAhead=mountAhead($('depthAhead'),$('toggleAhead'),refresh)
 const bearing=point=>Math.atan2(point.x-s.x,point.y-s.y)*180/Math.PI
 const degrees=value=>String((Math.round(value)+360)%360).padStart(3,'0')+'°'
-let wakeCamera=false
+let wakeCamera=false,filmDetails=false
 const inWake=()=>!!(external&&!photo&&wakeCamera&&s?.battle?.wake?.run&&s.battle.pending-s.time>2)
 let station=false,director=false,shot,previousFold=false
 function leaveStation(){
@@ -644,7 +644,8 @@ function start(state,restored=null){
   closeFrame=priorCloseFrame=priorFixedFrame=undefined
   shipLabels=true
   inputs=restored?.inputs??[]
-  wakeCamera=!!state.battle?.wake?.run
+  filmDetails=false
+  wakeCamera=prefs.followHits&&!!state.battle?.wake?.run
   replacement=null
   leaveStation()
   act('common').setAttribute('aria-pressed','false')
@@ -963,7 +964,8 @@ function refresh(){
       const range=member?' · '+(Math.hypot(member.x-s.x,member.y-s.y)/1000).toFixed(2)+' km from Sable':''
       watching.firstElementChild.textContent=focusId?'Observing AI · '+subjectName(s,focusId)+range:'Your boat · Sable'
       const unit=vesselFor(b.c,focusId??'Sable')
-      watching.lastElementChild.textContent=watchState+(unit&&unit.kind!=='site'?' · Length '+unit.length+' m':'')
+      watching.lastElementChild.textContent=watchState+(focusId&&unit&&unit.kind!=='site'?' · Length '+unit.length+' m':'')
+      if(!focusId&&watchState==='All clear'&&s.single)watching.lastElementChild.textContent=''
       if(closeFrame)watching.lastElementChild.textContent="Camera fixed · North →"
       if(formation){
         const {pair,span,direction}=formationGuide(b.convoy.members,s,fixedFrame)
@@ -1132,11 +1134,22 @@ function refresh(){
     if(!paused&&!seeking&&!s.damage&&s.followNotice&&rate===1&&s.time<s.followNotice.until)
       $('hintText').textContent='1× · '+s.followNotice.text
   }
+  const film=inWake()&&!station
+  if(!film)filmDetails=false
+  const priorFocus=document.activeElement
+  $('game').classList.toggle('film',film&&!filmDetails)
+  if(film&&paused&&!$('hint').classList.contains('alarm'))$('hintText').textContent='Paused · Space to resume'
+  const fold=act('fold')
+  fold.textContent=film?'Details':'Sidebar'
+  fold.title=film?'Toggle event details (O)':'Toggle sidebar (O)'
+  fold.setAttribute('aria-expanded',String(film?filmDetails:!$('game').classList.contains('folded')))
+  if(film&&!filmDetails&&priorFocus?.matches('button,select,input')&&!priorFocus.getClientRects().length)
+    fold.focus({preventScroll:true})
   updateWake(s,$,act,paused,inWake())
   updateOwnership(!!s.battle,external,!!s.battle&&(!!chartSubject()||inWake()||formation),inWake(),s,inSidebar)
   updateHelm(s,projection)
   updateAhead(s,photo)
-  if(!$('map').hidden){
+  if(!$('map').hidden&&(!film||filmDetails)){
     const draft=panel.open&&($('detourPreview')||$('passageReview'))?.draft
     if(draft&&!(external&&draft.goal)){
       $('hintText').textContent=draft.goal?'Next 6 min · Gold proposed · Dotted current':'PREVIEW · Gold proposal · Dotted current track'
@@ -1898,6 +1911,7 @@ const actions={
     director=true;refresh()
   },
   fold:()=>{
+    if(inWake()&&!station){filmDetails=!filmDetails;refresh();return}
     if(station)leaveStation()
     if(!s.battle?.assigned)return
     const prior=document.activeElement
@@ -1907,7 +1921,7 @@ const actions={
       act('fold').focus({preventScroll:true})
   },
   wide:()=>{
-    if(!external)return
+    if(!external||$('game').classList.contains('film'))return
     if(inset)rememberLayout('wideInset',$('game').classList.toggle('wide'))
     inset=true;view(true);refresh()
   },

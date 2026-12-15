@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.179 · [Underwater departure](DEPARTURE179.md)** · The event shot and free orbit share a visual path. [Research](REFERENCE179.md) records the Steam access failure, 2017 manual evidence and a gap between selectable geography and available assignments.
+
 **0.178 · [Navigation and desktop layout](HELM178.md)** · Regional exit range uses the boundary. Shore stops suppress false drift. All 48 standard toolbar cases passed. The regional forecast still depends on current orders.
 
 **0.177 · [Title and resume](START177.md)** · The title updates single-battle saves from other tabs. Replacement checks both original storage values. Keep the region visible when comparing saves. No journal migration.

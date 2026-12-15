@@ -130,6 +130,8 @@ export function createCurrentTrail(scene){
       p.z=z;
       float size=.021+.084*u*u;
       alpha=(.44+.56*u)*(1.-smoothstep(.25,1.,age))*smoothstep(0.,.038,age);
+      // Grow the wake from the hull instead of showing a full ribbon on frame one.
+      alpha*=smoothstep(-.06,.07,clock-.28-age*2.15);
       p.z+=.27*sin(a*13.+u*31.);
       if(kind>2.5){
         float w=fract(position.x+clock*(.24+.17*u));
