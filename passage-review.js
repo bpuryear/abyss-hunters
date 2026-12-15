@@ -13,6 +13,20 @@ import {passageWindows,projectHold} from './passage-window.js'
 import {transitConflict} from './traffic.js'
 import {condition,pumpLimit} from './integrity.js'
 
+// Preserve the heading-to-actions tab order when all readings fit.
+export function observeForecasts(panel){
+  const readings=panel.querySelector('.routeReadings')
+  const measure=()=>{
+    readings.tabIndex=readings.scrollHeight>readings.clientHeight?0:-1
+  }
+  measure()
+  const observer=new ResizeObserver(()=>{
+    if(!readings.isConnected||!panel.open)observer.disconnect()
+    else measure()
+  })
+  observer.observe(readings)
+}
+
 function estimate(s,live,schedule=passageWindows(s),restartSpeed){
   const {projection,finish,noWindow,eta}=projectHold(s,schedule,restartSpeed)
   const {traffic,convoy}=s.battle

@@ -56,7 +56,7 @@ try{
         return {x,y,width,height,scrollTop:el.scrollTop,scrollHeight:el.scrollHeight}
       }
       return {map:box('#map'),sidebar:box('#game aside'),roll:box('#orderRoll'),helm:box('#helm'),panel:box('#panel[open]'),
-        order:document.querySelector('#helmOrder')?.textContent,log:box('[data-act=log]'),hull:box('#hullDock'),
+        order:box('#helmOrder'),log:box('[data-act=log]'),hull:box('#hullDock'),
         mode:document.querySelector('#helmMode').innerText,speed:document.querySelector('#speed').value,clock:document.querySelector('#clock').innerText}
     })
     summary.steps.push({name,...state})
@@ -72,10 +72,14 @@ try{
     if(state.sidebar){
       assert.ok(state.map.x+state.map.width<=state.sidebar.x+1)
       if(process.env.STRICT==='1'){
-        assert.equal(state.order,state.mode+state.speed+' kn set')
+        assert.equal(state.order,null)
+        assert.ok(await p.isVisible('#helmMode'))
+        assert.match(state.mode,/Sable · Manual helm/i)
+        assert.equal(await p.innerText('#speedVal + .ordered:visible'),'Set '+state.speed+' kn')
         assert.ok(state.log.y+state.log.height<=state.hull.y+state.hull.height)
         assert.ok(state.hull.y+state.hull.height<=state.helm.y+1)
-        assert.ok(await p.isVisible('#hullDock #faults'))
+        assert.ok(await p.isHidden('#hullDock #faults'))
+        assert.ok(await p.isVisible('#hullDock [data-act=inspectHullDamage]'))
       }
     }
     return state
@@ -98,8 +102,8 @@ try{
     summary.steps.push({view,before,access:'button and K',held:true})
   }
   await click('ocean')
-  await p.keyboard.press('Space')
   await p.waitForSelector('#sea:visible')
+  if(!await p.isVisible('[data-act=pause].active'))await p.keyboard.press('Space')
   await click('chart')
   const initial=await shot('chart')
   assert.match(initial.mode,/manual/i)
@@ -145,20 +149,31 @@ try{
   await verifyParents(false)
   await click('log')
   assert.ok(await p.isVisible('#panel[open] #allLog'))
-  assert.match(await p.innerText('#allLog'),/hold East exit for 12 s/i)
+  assert.match(await p.innerText('#allLog'),/Patrol started/i)
   await shot('log')
   await p.keyboard.press('Escape')
   await tick()
   assert.ok(await p.isHidden('#panel'))
   assert.equal((await shot('closed')).mode,initial.mode)
-  await click('course')
+  const speed=async side=>{
+    const button=p.locator('#speedControls button:'+side+'-child')
+    const rect=await button.boundingBox()
+    assert.ok(rect&&await button.isEnabled())
+    await p.mouse.click(rect.x+rect.width/2,rect.y+rect.height/2)
+    await tick()
+  }
+  assert.ok(await p.isHidden('[data-act=course]'))
+  await speed('last')
   const ordered=await shot('ordered')
-  assert.match(ordered.mode,/auto/i)
-  assert.equal(ordered.speed,'16')
+  assert.equal(ordered.mode,initial.mode)
+  assert.equal(Number(ordered.speed),Number(initial.speed)+1)
   await click('fold')
-  assert.equal((await shot('ordered-folded',true)).mode,ordered.mode)
-  await click('foldGuide')
-  assert.match((await shot('released',true)).mode,/manual/i)
+  const kept=await shot('ordered-folded',true)
+  assert.equal(kept.mode,ordered.mode)
+  assert.equal(kept.speed,ordered.speed)
+  assert.ok(await p.isHidden('[data-act=foldGuide]'))
+  await speed('first')
+  assert.equal((await shot('released',true)).speed,initial.speed)
   if(process.env.HISTORY){
     await p.keyboard.press('Space')
     await p.clock.fastForward(1100)

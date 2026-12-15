@@ -1,5 +1,7 @@
 # Open risks
 
+- [0.210](QUIET210.md) Repeated warnings persist on the full repair exterior. Free patrol still gives exit distance in two units. Human comprehension remains untested.
+
 - [0.209](FORECAST209.md) Median calculation time improved but the slowest comparison took 301 ms before rendering. Chart text still repeats the selected exit.
 
 - [0.208](COMPARE208.md) The comparison uses more chart width. Long patrol projections add synchronous cost when opening Q. Player comprehension still needs testing.

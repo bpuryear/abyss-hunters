@@ -51,9 +51,16 @@ async function check(viewport){
     state.objective=await objective.innerText()
     if(!baseline){
       const lines=state.objective.split('\n')
-      assert.equal(lines.length,2,name)
+      const lane=selected===west?'West':'East'
       assert.match(lines[0],/^Now · Hunt Petrel/,name)
-      assert.ok(lines[1].startsWith('Return · '+(selected===west?'West':'East')+' exit'),name)
+      if(chart){
+        assert.equal(lines.length,1,name)
+        assert.ok(await p.isVisible('#watchLine'),name)
+        assert.equal(lanes.find(l=>l.id===selected).heading,'◆ Return · '+lane+' · 12 s',name)
+      }else{
+        assert.equal(lines.length,2,name)
+        assert.ok(lines[1].startsWith('Return · '+lane+' exit'),name)
+      }
     }
     assert.ok(await p.isVisible('[data-act=pause].active')&&!await p.isVisible('#panel[open]'),name)
     assert.equal(await p.isVisible('#game.bridge'),!chart,name)
