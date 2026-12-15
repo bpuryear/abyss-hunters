@@ -68,7 +68,7 @@ dialog span{font:14px monospace}
 </style><nav aria-label="Study chapters"><strong>Project Abyss</strong>''']
 for n,(k,v) in enumerate(chapters.items()):
     if n in (0,6,26):
-        output.append('<small>'+{0:'STUDY · 0.118',6:'PLAYTESTS',26:'EARLIER WORK'}[n]+'</small>')
+        output.append('<small>'+{0:'STUDY · 0.119',6:'PLAYTESTS',26:'EARLIER WORK'}[n]+'</small>')
     output.append(f'<a href="#{k}">{v}</a>')
 output.append('<a href="#captures">Captures</a></nav><main>')
 for n, (key,title) in enumerate(chapters.items(),1):
@@ -136,5 +136,5 @@ highlight()
 page = ''.join(output)
 for target in re.findall('href="#([^"]+)"',page):
     assert f'id="{target}"' in page, target
-Path('../Abyss-Study-0.118.html').write_text(page)
+Path('../Abyss-Study-0.119.html').write_text(page)
 print(len(chapters),"chapters",len(images),"captures")

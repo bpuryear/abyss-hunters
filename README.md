@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.119 · Passage deadline** · Open ocean → Damage [D]. Check the hold requirement, time left and repair completion before committing a kit. [Corrected comparison](docs/gap51/brief.md).
+
 **0.118 · Hold a close view** · In External → Convoy, select a civilian ship and press G. Press G again to orbit. If you started from a fixed formation, R returns there. [Matched views](docs/gap51/scale.md) · [Roadmap](docs/gap51/brief.md).
 
 **0.117 · Formation scale** · External → Convoy → View formation. Read speed beside each ship and measure horizontal distances at the ruler’s row. G fixes the frame. L hides labels and ruler. [Comparison](docs/gap51/scale.md) · [Roadmap](docs/gap51/brief.md).

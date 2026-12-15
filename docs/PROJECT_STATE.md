@@ -1,5 +1,7 @@
 # Handoff · 14 December 2026
 
+0.119 shows hold timing on Damage and flags impossible posted holds on the selected passage. The [replay correction](gap51/brief.md) supersedes 0.118’s interpretation of #41. No simulation or save changes.
+
 0.118 extends G to a single civilian orbit. The anchor lives in world coordinates and releases at the edge. [Motion study](gap51/scale.md) and [roadmap](gap51/brief.md). No simulation, save or model changes.
 
 0.117 adds [a local sea-level ruler and civilian speeds](gap51/scale.md) to formation labels. Small positive speeds now agree across the roster, detailed report and formation. No camera, model or simulation scale changes. Test unaided motion and reference-point recognition separately.

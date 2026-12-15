@@ -1,25 +1,34 @@
 # Where Abyss loses the captain
 
-**The biggest gap is what the captain has to reconsider after departure.** In [256 matched runs](../evidence/core118/jobs.json), assigning different support jobs changed whether the boat completed a clear passage hold on just one of 64 standard departures. Use that departure as a design test before adding another station.
+**The captain needs to know when an order has become impossible.** At 19:10 in Open ocean #41 the boat is already inside Outer. The passage looks clear. The hold is locked, and the clock has 170 seconds left for a 210-second requirement. That is a loss of opportunity even if the boat stays dry.
+
+**Correction to 0.118.** I attributed the only difference in [256 trials](../evidence/core118/jobs.json) to a third repair. The [321-run check](../evidence/core119/control.json) isolates a separate speed order and separates time in the circle from official credit. No run earned a second of credit. The earlier conclusion about the cost of the repair is withdrawn.
 
 [Cold Waters](cold-waters.md) suggests sustained responsibility for one boat. [Sea Power](sea-power.md) shows how a live world and an overview can share a screen. Combine those ideas in one test. Can the captain keep watching another ship, see a change that affects Sable and decide whether to interrupt work? The sources do not establish how either game performs on this task.
 
-## What the crew trial exposed
+## Read the decision from either screen
 
-On **#41**, Quarters started at 05:10 and Workshop at 05:25. At 19:10 the two Workshop runs diverged. Spending the third kit dried the boat but cost the Outer hold. Keeping it left 170 units of flooding and completed the hold at 21:31, with 29 seconds left. Both boats survived. The extra kit gave a choice. Automatically spending it had a cost.
+Compare the [old chart](../evidence/core119/old/chart.jpg) and [old Damage panel](../evidence/core119/old/damage.jpg) with the [new chart](../evidence/core119/release/chart.jpg) and [new Damage panel](../evidence/core119/release/damage.jpg). The selected lane now flags a deficit as soon as the remaining requirement exceeds the time left. **D** shows the reason for a locked hold, seconds still needed, available time and when a repair would finish. [After committing](../evidence/core119/release/repair.jpg), that time tracks active work. No order changes automatically.
 
-| Support policy | Clear holds | Third kits spent | Boats afloat at end |
+The margin counts only seconds already credited. Finishing on the deadline counts. A positive margin still has to cover travel, assignment work and interruptions. Repair does not itself suspend an eligible hold. Leaving the circle or losing access can reset progress. A change in the posted terms can change the comparison. A shortfall applies only to the selected passage under its current terms.
+
+Compare the [baseline run](../evidence/core119/old/desk.json) with the [release run](../evidence/core119/release/desk.json). Each restores the same input history and pauses at the same second.
+
+## What actually happened on #41
+
+At 19:10 Sable was stopped with one kit left. In the original trial the script ordered 16 knots after every repair, including 32 cases where the previous order was zero in the Workshop group. On #41 this restarted Sable at 20:10. It left the circle at 21:21, ten seconds before it would have spent 210 consecutive seconds inside. Skipping just that speed order kept Sable inside and dry. Both versions failed the assignment.
+
+| Policy after Quarters and Workshop | Departures | Finished physical interval | Official completions |
 |---|---:|---:|---:|
-| Idle | 58/64 | 0 | 64/64 |
-| Stores | 58/64 | 0 | 64/64 |
-| Quarters then Workshop, keep third kit | 58/64 | 0 | 64/64 |
-| Quarters then Workshop, use third kit if eligible | 57/64 | 42 | 64/64 |
+| Keep third kit, restart at 16 knots | 64 | 58 | 0 |
+| Spend if eligible, restart at 16 knots | 64 | 57 | 0 |
+| Spend if eligible, restore previous speed order | 64 | 58 | 0 |
 
-Run `node tools/jobs118.mjs`. The sample excludes 32 Sealed watches from departures 1–96. The helm takes the initially short passage. The crew requests repairs after incidents and resumes 16 knots after work. The script issues no assignment orders. **All 256 runs lost the assignment.** The hold is a separate measure of physical access. These results cannot tell us what wins a complete patrol or how a human would respond.
+Run `node tools/control119.mjs`. It verifies every field of the original 256 runs, adds 64 previous-speed controls and a single #41 replay that omits the final restart. The sample excludes 32 Sealed watches from departures 1–96. No assignment orders were issued. These controls can explain a departure from the circle. They cannot measure the value of crew work across successful patrols.
 
 ## The next two tests
 
-1. **Make a consequence legible.** At 19:10 on #41 compare the present panel with one showing Sable’s current work, earliest completion and remaining passage time together. Keep the viewed ship distinct from the controlled boat. Avoid predicting a safe arrival when the route can still change. Test whether players can explain both costs, resume the original view within ten seconds and leave unrelated orders untouched.
+1. **Check comprehension and recovery.** The baseline reader could infer repair duration but could not name the passage. The [first revision](../evidence/core119/first/damage.jpg) reader found the correct deficit but could not explain whether repairs interrupted the hold. The revision names the assignment prerequisite. Ask ten new players to explain the deficit, what unlocks progress and what changes after repair. Require eight correct explanations and an unaided return to the original view within ten seconds. Record unintended orders. Internal readers cannot substitute for this test.
 2. **Make the choice cut both ways.** Match standard patrols by starting state. Vary the condition of the boat and timing of an independent port change separately. Compare finishing work, interrupting it and leaving it to the crew. Require cases where each of two plans uniquely brings the boat home after completing its assignment. Reject a design solved by always taking the shortest job. Keep campaign expansion behind this test.
 
 ## A separate test of report clarity

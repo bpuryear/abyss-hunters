@@ -1,0 +1,88 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "a127a09e5c52c8ff4be6ce0a9111fce1b700c84dfc47746cdbb41f139a06781f",
+  "seed": 41,
+  "time": 1150,
+  "raw": "[15,41,1150,[[0,\"ocean112\",1,\"auto\"],[310,\"repair\",null],[310,\"support\",1],[325,\"support\",0],[370,\"speed\",16],[730,\"repair\",null],[790,\"speed\",16]],3014583470]",
+  "baseline": false,
+  "steps": [
+    {
+      "name": "chart",
+      "clock": "19:10",
+      "open": false,
+      "crew": "Main · Ready",
+      "hold": "◆ OUTER · 210S HOLD · 40S SHORT",
+      "box": {
+        "x": 1226.5,
+        "y": 924.140625,
+        "width": 539.734375,
+        "height": 15.390625,
+        "top": 924.140625,
+        "right": 1766.234375,
+        "bottom": 939.53125,
+        "left": 1226.5
+      },
+      "clipped": false
+    },
+    {
+      "name": "damage",
+      "clock": "19:10",
+      "open": true,
+      "crew": "Sable · 19:10\nCrew ready\n1 kit left\nBoat water 0% · rising",
+      "hold": "Outer hold · locked until assignment complete\n210s needed · 170s left\n40s short\nRepair would end 20:10",
+      "box": {
+        "x": 451,
+        "y": 619.6875,
+        "width": 1018,
+        "height": 30,
+        "top": 619.6875,
+        "right": 1469,
+        "bottom": 649.6875,
+        "left": 451
+      },
+      "clipped": false
+    },
+    {
+      "name": "ordered",
+      "clock": "19:10",
+      "open": false,
+      "crew": "Main · Repair 60s",
+      "hold": "◆ OUTER · 210S HOLD · 40S SHORT",
+      "box": {
+        "x": 1226.5,
+        "y": 924.140625,
+        "width": 539.734375,
+        "height": 15.390625,
+        "top": 924.140625,
+        "right": 1766.234375,
+        "bottom": 939.53125,
+        "left": 1226.5
+      },
+      "clipped": false
+    },
+    {
+      "name": "repair",
+      "clock": "19:10",
+      "open": true,
+      "crew": "Sable · 19:10\nHelm repair · 60s\n0 kits left\nBoat water 0% · holding",
+      "hold": "Outer hold · locked until assignment complete\n210s needed · 170s left\n40s short\nRepair ends 20:10",
+      "box": {
+        "x": 451,
+        "y": 683.125,
+        "width": 1018,
+        "height": 30,
+        "top": 683.125,
+        "right": 1469,
+        "bottom": 713.125,
+        "left": 451
+      },
+      "clipped": false
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "passed": true
+}

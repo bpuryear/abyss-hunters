@@ -1,3 +1,4 @@
+import {holdClock} from './hold-clock.js'
 import {isPilot} from './permit104.js'
 import {recalled} from './patrol-duty.js'
 import {sternAt} from './stern.js'
@@ -92,6 +93,7 @@ export function updateWatchLine(s,$,act,follow,projection){
   eventButton.classList.toggle('live',!!s.battle.pending)
   act('cuts').textContent=follow?'Event cuts · On':'Event cuts · Off'
   act('cuts').setAttribute('aria-pressed',follow)
+  const budget=holdClock(s)
   for(const lane of ['main','alternate']){
     const info=laneReadout(s,lane)
     const chosen=s.battle.traffic.diverted===(lane==='alternate')
@@ -112,7 +114,12 @@ export function updateWatchLine(s,$,act,follow,projection){
       const tail=holding?' · '+s.battle.plan.seconds+'/'+duration+' s':duration+' s'+(projected&&eta?' · '+clock(s.time+eta):locked?' · Step 2':'')
       if(!via)el.firstElementChild.textContent=(chosen?'◆ ':'')+name+(holding?'':' · ')+tail
     }
-    el.firstElementChild.title=projected?'Projected entry on the battle clock, excluding future incidents and closures':''
+    const short=chosen&&budget&&budget.margin<0
+    el.firstElementChild.id=short?'holdClock':''
+    if(short){
+      el.firstElementChild.textContent='◆ '+budget.lane+' · '+budget.needed+'s hold · '+(-budget.margin)+'s short'
+    }
+    el.firstElementChild.title=short?budget.left+'s left under current terms. Hold '+budget.status+'. Excludes travel and closures.':projected?'Projected entry on the battle clock, excluding future incidents and closures':''
     const open=chosen&&!s.battle.secured&&!locked?'Route open · Hold locked':info.title+' open'
     let status=info.text
     if(conflict&&!info.closed)status=conflict+' · '+clock(s.battle.traffic.opens)

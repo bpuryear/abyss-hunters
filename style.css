@@ -1274,3 +1274,7 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 #formationLabels button em{display:block;font:12px/15px var(--mono);letter-spacing:0;text-transform:none;color:#ffe2ad;pointer-events:none}
 #seaRuler{position:absolute;left:0;top:-23.5px;min-width:84px;padding:2px 8px 6px;text-align:center;color:#f4f0dd;background:#07191cd9;font:12px/16px var(--mono);white-space:nowrap}
 #seaRuler i{display:block;box-sizing:border-box;height:6px;margin:auto;border:1px solid currentColor;border-top:0;background:linear-gradient(currentColor,currentColor) center bottom / 1px 4px no-repeat}
+
+#watchLine #holdClock,.sheetHold .short{color:#ffad87}
+.sheetHold{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin:0 20px;padding:6px 0;border-bottom:1px solid #526666;color:#cee0db;font:500 13px var(--mono)}
+.sheetHold strong{color:#edf4ee}

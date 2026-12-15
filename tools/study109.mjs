@@ -9,7 +9,7 @@ const errors=[]
 p.on('pageerror',e=>errors.push(e.message))
 p.on('request',r=>{if(/^https?:/.test(r.url()))errors.push('Unexpected external request')})
 try{
-  await p.setContent(await readFile(resolve(process.argv[2]||'../Abyss-Study-0.118.html'),'utf8'),{timeout:120000})
+  await p.setContent(await readFile(resolve(process.argv[2]||'../Abyss-Study-0.119.html'),'utf8'),{timeout:120000})
   const summary=await p.evaluate(()=>({
     chapters:document.querySelectorAll('article').length,
     captures:document.querySelectorAll('figure').length,

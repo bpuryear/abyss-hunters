@@ -1,3 +1,4 @@
+import {holdClock} from './hold-clock.js'
 import {overflowPercent,closedAt,workrooms,suspended,chooseSupport,tickSupport,supportState} from './support.js'
 import {nextJobs} from './support-cost.js'
 import {diagram} from './diagram.js'
@@ -190,6 +191,16 @@ function pumpPanel(s){
   return '<div><strong>Drain first</strong>'+buttons.join('')+'</div>'+
     '<div>'+names[focus+1]+' forecast · '+(lost?'loss in '+lost+'s':'next '+seconds+'s')+'<b>'+times.join(' · ')+'</b></div>'
 }
+function sheetHold(s){
+  const h=holdClock(s)
+  if(!h)return ''
+  const status=s.battle.secured?h.status:'locked until assignment complete'
+  const timing=h.margin<0?(-h.margin)+'s short':h.margin+'s before travel or delays'
+  const job=s.repairing?'Repair ends ':s.repairs&&bays(s.battle.own).length&&!s.battle.patch?.remaining?'Repair would end ':''
+  const end=s.time+(s.repairing||60)
+  return `<div class="sheetHold"><strong>${h.lane} hold · ${status}</strong><span>${h.needed}s needed · ${h.left}s left</span><span class="${h.margin<0?'short':''}">${timing}</span>${job?'<span>'+job+clock(end)+(end>s.deadline?' · late':'')+'</span>':''}</div>`
+}
+
 export function damageSheet(s,live=false,deck='main',job){
   const orders=live||deck!=='main'?s:withSupport(s,job)
   const b=s.battle,m=b.own,p=b.patch,offer=patchOffer(orders),busy=s.repairing||p?.remaining
@@ -234,6 +245,7 @@ export function damageSheet(s,live=false,deck='main',job){
     <button class="sheetClock" data-act="sheetClock" disabled ${s.battle?.wake?.run?'hidden':''}>Run 1×</button>
     ${s.battle?.wake?.run?'<small>Pulse challenge paused · Back to helm to continue</small>':''}
     <div class="sheetForecast">
+    ${sheetHold(s)}
     ${support?supportForecast(s,live):`<div class="detailRow headings"><span>Crew orders</span><span>Cost</span><span>Forecast at ${clock(Math.min(s.deadline,s.time+60))}</span></div>
     <div class="detailRow"><strong>Current orders</strong><span>Main · ${state}${supportSummary(s)?'<br>Support · '+supportSummary(s):''}</span><span>${outcome(s)}</span></div>
     ${choices.length&&!live&&b.support?pairing(s,orders):''}
