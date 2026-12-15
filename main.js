@@ -278,6 +278,7 @@ function start(state,restored=null){
 const button=(a,t)=>`<button data-act="${a}">${t}</button>`
 function show(title,html,back='Close'){
   drill=null
+  panel.classList.toggle('battleBrief',title==='Battle orders')
   const folio=title==='Historical theatres'
   panel.classList.toggle('folioPage',folio)
   panel.classList.toggle('war',title==='North Line'||title==='Breakwater')
@@ -817,7 +818,7 @@ const singleOrders=`<p>Norwegian Sea · 1987. Complete the Petrel objective and 
 <p>On Chart, Add waypoint plots W1 before your return passage. The helm orders at least 16 kn. Adjust speed as needed. The helm turns for the passage when close to W1 or after a missed turn. W1 shows time until the turn. ETA gives projected circle entry on the battle clock under current conditions. Direct skips W1. Manual heading or switching passages clears it.</p>
 <p>Tern can move to hold one return circle. An amber ring marks its approach. A red cross resets your hold. Passage times use the battle clock. The diamond marks your selected route.</p>
 <p>W watches the current event. Auto camera slows to 1× two seconds before impact in External. Choose Manual camera to keep your own framing.</p>
-<p>Drag to orbit, scroll to zoom. Select a ship to follow it. V switches to the chart. Space pauses. O folds orders.</p>
+<p>Drag to orbit, scroll to zoom. Select a ship to follow it. V switches to the chart. Space pauses. O toggles the side panel.</p>
 <p>Press C for Combat watch. Choose Manual, Pumps or Patch for the next breach. The order applies once and remains queued outside the station. Drag the camera to take over, or turn Cinematic back on.</p>
 <p>D opens Damage control. Press D again to switch decks, or Shift+D to open Support directly. After the first breach, the support crew can work for the time allotted at departure. A section at 50% water suspends its support job. The main crew can work at the same time.</p>
 <p>Compare water levels and assign a repair to a specific compartment. Once per battle, press J within 18 seconds of a breach to patch one level of damage for one kit. The crew needs 30 seconds at reduced speed with pumps off. Skip this breach closes the offer and keeps the kit for a later breach. Entry times use the encounter clock and exclude future events.</p>

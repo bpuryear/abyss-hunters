@@ -1,3 +1,4 @@
+import {openCrossing} from './late-crossing.js'
 import {parseEncounter,planFor,watches} from './planner.js'
 import {planChart} from './plan-chart.js'
 import {clock} from './operations.js'
@@ -23,7 +24,7 @@ export function chooseEncounter(show,launch){
         <p>Shared crew time · Workshop 45 s (+1 kit), Quarters 15 s, Stores 30 s. A patch or main repair uses one kit.</p>
       </section>
     </div>
-    <div class="planFooter"><button data-act="close">Back</button><button data-act="launchPlan">Begin battle</button></div>
+    <div class="planFooter"><button data-act="close">Back</button><button id="openCrossing">Passage trial</button><button data-act="launchPlan">Begin battle</button></div>
   </div>`,'')
   const root=document.getElementById('planner')
   const get=q=>root.querySelector(q)
@@ -62,6 +63,7 @@ export function chooseEncounter(show,launch){
       (ocean?shorter+' is nearer. ':'')+'Times assume 16 kn.<br>'+helm
   }
   for(const el of root.querySelectorAll('[data-size]'))el.onclick=()=>{ocean=el.dataset.size==='ocean';update()}
+  get('#openCrossing').onclick=openCrossing
   field.oninput=update
   field.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go.click()}}
   get('#drawPlan').onclick=()=>{field.value=crypto.getRandomValues(new Uint32Array(1))[0];update()}

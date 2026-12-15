@@ -1,0 +1,66 @@
+{
+  "sha256": "96716fb061f20df6dc898a2e9643ec1a5c6e4e6c1ffd64b624eb3244ffc554ff",
+  "samples": [
+    {
+      "file": "opening-1280.png",
+      "order": "Hold",
+      "view": "Overview",
+      "time": "00:00 / 00:18 · Paused",
+      "inspecting": "INSPECTING · Bergen\nBehind schedule",
+      "status": "Unconfirmed delay",
+      "report": "Fjord will keep moving, with or without Bergen. Update due at 00:03. Waiting costs 3 min. Changing passage later costs 7 min.",
+      "hidden": []
+    },
+    {
+      "file": "following-1280.png",
+      "order": "Hold",
+      "view": "Bergen",
+      "time": "00:00 / 00:18 · Paused",
+      "inspecting": "INSPECTING · Fjord\nGroup lead",
+      "status": "Unconfirmed delay",
+      "report": "Fjord will keep moving, with or without Bergen. Update due at 00:03. Waiting costs 3 min. Changing passage later costs 7 min.",
+      "hidden": []
+    },
+    {
+      "file": "result-1280.png",
+      "order": "Outer",
+      "view": "Overview",
+      "time": "00:18 / 00:18 · End",
+      "inspecting": "INSPECTING · Fjord\nContinuing alone",
+      "status": "On time · no margin",
+      "report": "Group split. Fjord proceeds alone. Puffin stays with Bergen in North. Outer is clear.",
+      "hidden": []
+    },
+    {
+      "file": "opening-1440.png",
+      "order": "Hold",
+      "view": "Overview",
+      "time": "00:00 / 00:18 · Paused",
+      "inspecting": "INSPECTING · Bergen\nBehind schedule",
+      "status": "Unconfirmed delay",
+      "report": "Bergen cannot catch up. The group may wait or split. Update due at 00:03. Waiting costs 3 min. Changing passage later costs 7 min.",
+      "hidden": []
+    },
+    {
+      "file": "following-1440.png",
+      "order": "Hold",
+      "view": "Bergen",
+      "time": "00:00 / 00:18 · Paused",
+      "inspecting": "INSPECTING · Fjord\nGroup lead",
+      "status": "Unconfirmed delay",
+      "report": "Bergen cannot catch up. The group may wait or split. Update due at 00:03. Waiting costs 3 min. Changing passage later costs 7 min.",
+      "hidden": []
+    },
+    {
+      "file": "result-1440.png",
+      "order": "Outer",
+      "view": "Overview",
+      "time": "00:23 / 00:18 · End",
+      "inspecting": "INSPECTING · Fjord\nWaiting for Bergen",
+      "status": "Late by 5 min",
+      "report": "Group holding. Fjord and Puffin wait for Bergen near the junction. Both routes lose time.",
+      "hidden": []
+    }
+  ],
+  "errors": []
+}

@@ -151,6 +151,11 @@ nav{margin-top:4vh}#home footer{font-size:11px}
 dialog.paper button[data-act=close]{background:transparent;color:#2e4037;box-shadow:none;border-color:#657468}
 dialog.paper button[data-act=close]:hover{background:#35443719}
 dialog.paper button[data-act=start]{padding:1em}
+/* Keep the dismissal action reachable even at enlarged desktop text sizes. */
+#panel.battleBrief{width:min(92vw,850px);max-height:calc(100vh - 40px);overflow:auto;padding:20px 28px 16px;scroll-padding-bottom:76px}
+#panel.battleBrief p{line-height:1.4;margin:.72em 0}
+#panel.battleBrief>[data-act=close]{position:sticky;bottom:0;background:#263735;color:#f0eee6;box-shadow:0 -8px var(--stock),0 16px var(--stock)}
+#panel.battleBrief>[data-act=close]:hover{background:#334944}
 @media(min-width:1151px){.helm-bank .tape .increments i span{font-size:13px}}
 @media(max-width:480px){
 .helm-bank .instrument:nth-child(4) .major:nth-child(11) span,

@@ -503,3 +503,9 @@ The [release screen](evidence/core50/release.png) distinguishes an attempted lat
 ## 0.51 · Save contention
 
 [Packaged browser evidence](evidence/core51/lockfinal51.txt) covers lock contention, rechecking a stale overwrite prompt, preserving both slots, remaining in the encounter on failed exit and retrying. [Earlier saves](evidence/core51/old51.txt) passed twelve source compatibility checks. [Browser migration](evidence/core51/x51.txt) repeated a 0.49 exercise on this build. [Recovery](evidence/core51/checkpoint51.txt) covers the damaged primary slot. Web Locks availability remains browser dependent. These scripted checks do not measure long sessions.
+
+## 0.52 · Does new information change an order?
+
+[Six independent reviews and roadmap](gap51/roadmap.md) · [Trial design, weaknesses and reproduction](gap51/trial.md)
+
+345 Node tests passed. Chromium exercised the packaged trial at 1280×720 and 1440×900. The earlier single-column layout obscured the three decision buttons. The next layout clipped the exit when following Bergen. Bounds checks passed on all six final captures after revising layout and camera. The briefing close button passed an unscrolled pointer check at 1280×720. Remaining weaknesses include a dense briefing, the unexplained loss of ETA after a detour and ambiguous watch identity in the real-time game. The trial isolates the last two interaction problems. No new external comparison or hardware performance claim.
