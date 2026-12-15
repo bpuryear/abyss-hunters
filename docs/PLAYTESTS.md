@@ -2130,3 +2130,7 @@ A current could pin the boat after a shore stop. Rolling the whole pose back blo
 ## 0.185 · Player control in regional Open ocean
 
 In Chromium at 1440 × 900 the old West selection changed 036° and 9 kn to 341° and 16 kn. The revised selection kept 036°, 9 kn, 38 m and the paused clock. A separate West departure from the planner accepted individual changes to 037°, 8 kn and 39 m and kept those orders after resume. No script errors. Independent review flagged a misleading gold course overlay. The final [capture](evidence/core185/play/exit.jpg) shows the single unchanged track. [Test procedure and limits](MANUAL185.md). All 950 automated tests passed. The offline smoke test made no external requests. No M2 performance claim.
+
+## 0.186 · Chart ruler
+
+The [paused run](evidence/core186/play/report.json) at 1440 × 900 kept a 13.22 km reading through zoom, replacement cancellation and Escape during pointer capture. In the [live run](evidence/core186/play/running.jpg) at 1152 × 720 the clock advanced from 00:04 to 00:05 between clicks. The 24.69 km distance survived an exterior round trip. The overview hid the ruler, the local chart restored it and Clear removed it. Heading, speed and depth remained 036°, 9 kn and 38 m. No browser errors or measured toolbar overlaps. The first pass had a misleading heading hint and weak distinction from the exit symbol. [Review and comparison](MEASURE186.md). All 954 tests passed and the standalone build launched without external requests. Linux Chromium only.

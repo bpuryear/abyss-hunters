@@ -1,6 +1,8 @@
 # Open risks
 
-- 0.185 Legacy scenarios still have assisted controls. Old saves can resume with automatic steering active. Set a heading to take control. Regional Open ocean has no manual waypoint annotations yet.
+- 0.186 The chart ruler keeps one straight segment. It is local to the current game session and does not persist through reloading a save. The midpoint caption can move or disappear on a crowded chart. The distance remains in the toolbar.
+
+- 0.185 Legacy scenarios still have assisted controls. Old saves can resume with automatic steering active. Set a heading to take control.
 
 - 0.184 The keel and seabed lines overlap after grounding. The final plotted point is the last surviving sample, one second before a forecast loss.
 

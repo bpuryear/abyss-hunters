@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.186 · [Chart ruler](docs/MEASURE186.md)** · In regional Open ocean, open Chart and select Measure. Click two points, then choose Done to return to normal chart controls.
+
 **0.185 · [Manual helm](docs/MANUAL185.md)** · Choose either exit in regional Open ocean. Use the helm to set heading, speed and depth independently.
 
 **0.184 · [Inspect forecast hazards](docs/HAZARD184.md)** · Press Y in Open ocean. Click the first hazard to inspect that second, then use the arrow keys to step through the forecast.

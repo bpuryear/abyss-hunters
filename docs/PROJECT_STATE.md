@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.186 · [Chart ruler](MEASURE186.md)** · The full local chart supports one session-only distance line. The ruler owns chart clicks until Done or Escape.
+
 **0.185 · [Manual helm](MANUAL185.md)** · Regional Open ocean now separates exit selection from helm orders. Keep this separation in future controls.
 
 **0.184 · [Forecast hazards](HAZARD184.md)** · Fixed first-hazard marker, time jump and corrected grounding message.

@@ -62,6 +62,9 @@
 <button id="dismissReading" aria-label="Close live report" title="Close live report">×</button>
 </section>
 <div id="plotTools" hidden>
+<button data-act="measure" hidden aria-pressed="false" title="Measure between two chart points without steering">Measure</button>
+<output id="measureLength" hidden></output>
+<button data-act="clearMeasure" hidden title="Clear chart measurement">Clear</button>
 <button data-act="waypoint" aria-pressed="false" title="Plot one waypoint before returning to the exit">Add waypoint</button>
 <button data-act="direct" hidden title="Clear W1 and steer straight to the exit">Direct</button>
 <button data-act="convoyReport" aria-keyshortcuts="I" hidden>Convoy [I]</button>
