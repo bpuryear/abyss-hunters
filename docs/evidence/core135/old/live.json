@@ -1,0 +1,99 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "b8ead7afb126b742c20bf273fc65689d1478e513352da5da988a694b46d41e94",
+  "steps": [
+    {
+      "name": "external",
+      "clock": "00:01",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "rate": "4",
+      "cuts": "Event cuts · Off",
+      "selected": "G2",
+      "report": "Bergen · 00:01 · 4×\n\nCargo liner · 7.43 km from Sable\n\nUnder way since 00:00\n\nAlternate · No convoy in Outer.",
+      "box": {
+        "x": 997,
+        "y": 227,
+        "width": 258,
+        "height": 81.5,
+        "top": 227,
+        "right": 1255,
+        "bottom": 308.5,
+        "left": 997
+      },
+      "overflow": 0,
+      "formation": "true",
+      "lock": "true",
+      "guide": "Head early to North passage · 16 kn"
+    },
+    {
+      "name": "chart",
+      "clock": "00:02",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "rate": "4",
+      "cuts": "Event cuts · Off",
+      "selected": "G2",
+      "report": "",
+      "overflow": null,
+      "formation": "true",
+      "lock": "false",
+      "guide": "Head early to North passage · 16 kn"
+    },
+    {
+      "name": "later",
+      "clock": "00:11",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "rate": "4",
+      "cuts": "Event cuts · Off",
+      "selected": "G2",
+      "report": "",
+      "overflow": null,
+      "formation": "true",
+      "lock": "false",
+      "guide": "Head early to North passage · 16 kn"
+    },
+    {
+      "name": "returned",
+      "clock": "00:12",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "rate": "4",
+      "cuts": "Event cuts · Off",
+      "selected": "G2",
+      "report": "Bergen · 00:12 · 4×\n\nCargo liner · 7.44 km from Sable\n\nUnder way since 00:00\n\nAlternate · No convoy in Outer.",
+      "box": {
+        "x": 997,
+        "y": 227,
+        "width": 258,
+        "height": 81.5,
+        "top": 227,
+        "right": 1255,
+        "bottom": 308.5,
+        "left": 997
+      },
+      "overflow": 0,
+      "formation": "true",
+      "lock": "false",
+      "guide": "Head early to North passage · 16 kn"
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}

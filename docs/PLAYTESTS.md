@@ -1910,3 +1910,9 @@ In [Crew drill](gap51/crew-window.md), toggling pumps on the Support deck preser
 With a main repair and pumps off, pausing Stores at 03:18 allowed the kit at 04:45. Waiting until 03:19 lost it. Both attempts expired. Across 192 North departures and eight opening responses each, none succeeded unattended. Measure subsequent kit use before inferring that the crew decision changes the outcome.
 
 The Node suite passed 647 tests including held work, cutoffs and replay. All three browser reports match the standalone file hash. These are scripted checks. Human transfer, comparative play and target hardware timing remain open.
+
+## 0.135 · Follow Bergen through a chart visit
+
+The 0.134 browser run retained the ship selection but lost both visible updates and the fixed formation camera. The [first revision](evidence/core135/draft.jpg) restored the report. The independent continuity test still failed the camera assertion. Keep the frame through a chart visit and apply the existing edge check when drawing the scene again. A reviewer also found that the strip masked three coordinate labels and confused the camera and report subjects. Moved it below the ruler, reserved its bounds for label placement and named the camera explicitly. The full panel would compete with the helm and the bottom strip with waypoint controls.
+
+[Evidence and reproduction](gap51/inspection.md). Tested the live handoff with cuts off, comparing helm, guide, time setting, formation, lock and report. Separately restored the Sealed watch at 10:42 and advanced one event. The report showed the 10:43 pilot transfer, kept the revised passage times after a subject change and cleared the selection on dismissal. The Node suite passed 647 tests, with a clean offline startup. Human decision quality, long chart absences, single-ship camera return and M2 frame times remain unverified.

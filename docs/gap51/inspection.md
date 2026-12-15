@@ -1,5 +1,17 @@
 # Can I look at a ship without losing my place?
 
+## 0.135 · Keep the report on Chart
+
+The [Sea Power preview](sea-power.md) showed the value of reading about another vessel while retaining map context. The [Cold Waters comparison](cold-waters.md) made the cost of leaving a task the more important question. Here a ship can change your assignment while you are watching someone else.
+
+In Open ocean, open Convoy in the exterior view. Choose Bergen under Report, then switch to Chart. **Report** follows the selected ship’s job. **Camera** identifies the exterior subject. **Chart** marks an independently framed ship. Your orders still apply to Sable. Click the report to inspect another member, or × to end the report. Inspection holds time. The compact strip runs live and yields to clearance and result messages.
+
+Compare [0.134 at 00:02](../evidence/core135/old/chart.jpg), [the first layout](../evidence/core135/draft.jpg) and [the revision](../evidence/core135/1280/chart.jpg). An independent reviewer caught the hidden coordinate ticks. Moving the report below the ruler and reserving the rectangle for label placement leaves more room for the chart than repeating the full exterior panel. Panning can still put a symbol behind it.
+
+At [10:42 on departure 512345115](../evidence/core135/pilot/before.jpg), Outer needs 12 seconds. [One second later](../evidence/core135/pilot/after.jpg), the pilot changes passages. Outer needs 210 seconds. [Switching the report to Puffin](../evidence/core135/pilot/changed.jpg) preserves the new terms. The [matched endings](appointment.md) show why the decision matters. These captures establish visibility. Whether a new captain notices and acts in time is still open.
+
+Run `node tools/pilot135.mjs` and `OUT=/tmp/small node tools/continuity135.mjs` after building offline. Repeat the second with `WIDTH=1920 HEIGHT=1080 OUT=/tmp/large`. The [baseline](../evidence/core135/old/live.json) lost its camera lock. Compare [1280](../evidence/core135/1280/live.json), [1920](../evidence/core135/1920/live.json) and [pilot change](../evidence/core135/pilot/pilot.json). These use a controlled clock and cannot measure frame rate.
+
 ## 0.131 · From inspection to a live report
 
 In Open ocean, open Convoy with the sidebar visible. Press I, choose a ship and select Live report. Follow moves the camera to the subject. Live report keeps the current framing and changes only the ship whose updates appear in the sidebar. Use Report → Off to dismiss it. The full inspection still holds the clock while open.

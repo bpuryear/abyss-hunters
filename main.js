@@ -265,7 +265,7 @@ function inspectGroup(id){
     </div>
     <p id="memberReport" aria-live="polite"></p>
     <div id="memberHistory"><h3>Recent activity</h3><ol tabindex="0" aria-label="Activity, newest first"></ol></div>
-    <footer>${external&&groupWatch.getClientRects().length?button('readCivilian','Live report'):''}${!external&&s.battle.bluewater?button('frameCivilian','Frame both'):''}${button('close','Back')}${button('followCivilian','Follow')}</footer>
+    <footer>${!external||groupWatch.getClientRects().length?button('readCivilian','Live report'):''}${!external&&s.battle.bluewater?button('frameCivilian','Frame both'):''}${button('close','Back')}${button('followCivilian','Follow')}</footer>
   </section>`,'')
   const sheet=$('convoySheet'),follow=act('followCivilian')
   const rows=sheet.querySelectorAll('[data-inspect]')
@@ -496,7 +496,7 @@ function steer(point){
 const pairButton=act('pair')
 const map=chart($('map'),steer,chartSelection,()=>plotting,paired=>{
   if(pairButton.getAttribute('aria-pressed')!==String(paired))pairButton.setAttribute('aria-pressed',String(paired))
-})
+},$('chartReading'))
 function view(useSea,keepPlot=false){
   if(!keepPlot)plotting=false
   if(!useSea)leaveStation()
@@ -576,6 +576,7 @@ function start(state,restored=null){
   act('cuts').hidden=sealed
   $('game').classList.toggle('sealedHelm',sealed)
   $('readShip').value=''
+  $('chartReading').hidden=true
   chartMember=null;focusId=null;selectedId=state.battle?.selected??null;s=state;paused=!!restored;rate=1;acc=0;meter.reset();adaptive.reset();last=performance.now()
   $('mission').textContent=s.single?'Norwegian Sea':missionName(s)
   document.title='Project Abyss — '+missionName(s)
@@ -662,18 +663,34 @@ function placeShip(ship,x,y,left,right,height){
 }
 const memberRows=groupWatch.querySelectorAll('[data-member]')
 $('readShip').addEventListener('change',refresh)
+$('openReading').onclick=()=>inspectGroup($('readShip').value)
+$('dismissReading').onclick=()=>{
+  $('readShip').value=''
+  refresh()
+}
 function updateGroupWatch(convoy,visible){
   const reading=$('shipReading'),key=$('readShip').value
-  const report=visible&&key&&civilianReport(s,key)
-  reading.hidden=!report
+  const chart=$('chartReading')
+  const report=convoy&&key&&(visible||!external)&&civilianReport(s,key)
+  reading.hidden=!report||!visible
+  chart.hidden=!report||external
   if(report){
     const last=recentActivity(s,key)[0]
     const impact=convoyImpact(s)
+    const stamp=report.name+' · '+clock(s.time)+' · '+(paused?'Paused':rate+'×')
+    const job=report.job+(last?' since '+clock(last.time):'')
+    if(!external){
+      const cells=$('openReading').children
+      updateCell(cells[0],'Report · '+stamp)
+      updateCell(cells[1],job)
+      updateCell(cells[2],impact.replaceAll('\n',' · '))
+      cells[2].hidden=!impact
+    }
     reading.children[3].hidden=!impact
     updateCell(reading.children[3],impact)
-    updateCell(reading.children[0],report.name+' · '+clock(s.time)+' · '+(paused?'Paused':rate+'×'))
+    updateCell(reading.children[0],stamp)
     updateCell(reading.children[1],report.kind+' · '+report.range)
-    updateCell(reading.children[2],report.job+(last?' since '+clock(last.time):''))
+    updateCell(reading.children[2],job)
   }
   if(groupWatch.hidden===visible)groupWatch.hidden=!visible
   const notice=visible&&trafficNotice(convoy,s.time)
@@ -711,14 +728,16 @@ function incidentText(text){
 }
 function refresh(){
   if(formation&&(station||photo||inWake()||!s.battle?.convoy?.members.some(v=>v.id===focusId)))formation=false
+  // drawSea revalidates both fixed views against the current viewport on return.
+  if(!formation)fixedFrame=undefined
   if(!formation||!external){
-    fixedFrame=rejoining=undefined
+    rejoining=undefined
     clearTimeout(resumeNotice)
     resumeNotice=undefined
   }
   if(!external||station||inWake()||(!photo&&!s.battle?.convoy?.members.some(v=>v.id===focusId)))formationOrigin=null
   act('backFrame').hidden=!formationOrigin||!$('game').classList.contains('folded')
-  if(closeFrame&&(!canFixShip()||closeFrame.id!==focusId))closeFrame=undefined
+  if(closeFrame&&(closeFrame.id!==focusId||(external&&!canFixShip())))closeFrame=undefined
   act('common').hidden=formation||!!closeFrame||s.battle?.c.region===undefined
   act('lockFrame').hidden=!external||(!formation&&!canFixShip())
   act('lockFrame').setAttribute('aria-pressed',String(!!(fixedFrame||closeFrame)))

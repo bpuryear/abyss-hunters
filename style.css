@@ -1368,3 +1368,12 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 /* Leave room below the cutaway for pump priority controls. */
 #panel[open]:has(#damageSheet[data-deck=support]){margin-block-start:max(6px,calc(50vh - 350px))}
 #damageSheet .supportPump{min-width:184px}
+
+/* Keep the chart's scale, plotting controls and passage warnings unobstructed. */
+#chartReading{position:absolute;top:31px;left:50%;transform:translateX(-50%);display:flex;max-width:calc(100% - 280px);width:max-content;background:#0b1c20f5;border-left:3px solid #85ccca;box-shadow:0 2px 6px #0005}
+#game #chartReading button{background:transparent;border:none;color:#e0ece7;box-shadow:none;text-align:left;padding:5px 10px;font:13px/1.35 var(--display)}
+#game #chartReading button:hover{background:#24444a}
+#chartReading strong{font:600 12px var(--mono);color:#9fe6e2;margin-right:14px}
+#chartReading small{display:block;color:#f2d09e;font-size:12px}
+#game #chartReading #dismissReading{border-left:1px solid #395355;font-size:19px}
+#stage:has(#clearance:not([hidden]),#wakeResult:not([hidden])) #chartReading,.exterior #chartReading{display:none}

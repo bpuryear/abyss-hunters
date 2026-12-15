@@ -1,0 +1,119 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "cd154d7c5d04e27a0d0bc2ac4a5b21d981ef2235824309691494cb0da3ab729e",
+  "steps": [
+    {
+      "name": "external",
+      "clock": "00:01",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "rate": "4",
+      "cuts": "Event cuts · Off",
+      "selected": "G2",
+      "report": "Bergen · 00:01 · 4×\n\nCargo liner · 7.43 km from Sable\n\nUnder way since 00:00\n\nAlternate · No convoy in Outer.",
+      "box": {
+        "x": 997,
+        "y": 227,
+        "width": 258,
+        "height": 81.5,
+        "top": 227,
+        "right": 1255,
+        "bottom": 308.5,
+        "left": 997
+      },
+      "overflow": 0,
+      "formation": "true",
+      "lock": "true",
+      "guide": "Head early to North passage · 16 kn"
+    },
+    {
+      "name": "chart",
+      "clock": "00:02",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "rate": "4",
+      "cuts": "Event cuts · Off",
+      "selected": "G2",
+      "report": "Report · Bergen · 00:02 · 4×Under way since 00:00\nAlternate · No convoy in Outer.\n×",
+      "box": {
+        "x": 283.109375,
+        "y": 79,
+        "width": 409.78125,
+        "height": 43.734375,
+        "top": 79,
+        "right": 692.890625,
+        "bottom": 122.734375,
+        "left": 283.109375
+      },
+      "overflow": 0,
+      "formation": "true",
+      "lock": "true",
+      "guide": "Head early to North passage · 16 kn"
+    },
+    {
+      "name": "later",
+      "clock": "00:11",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "rate": "4",
+      "cuts": "Event cuts · Off",
+      "selected": "G2",
+      "report": "Report · Bergen · 00:11 · 4×Under way since 00:00\nAlternate · No convoy in Outer.\n×",
+      "box": {
+        "x": 283.109375,
+        "y": 79,
+        "width": 409.78125,
+        "height": 43.734375,
+        "top": 79,
+        "right": 692.890625,
+        "bottom": 122.734375,
+        "left": 283.109375
+      },
+      "overflow": 0,
+      "formation": "true",
+      "lock": "true",
+      "guide": "Head early to North passage · 16 kn"
+    },
+    {
+      "name": "returned",
+      "clock": "00:12",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "rate": "4",
+      "cuts": "Event cuts · Off",
+      "selected": "G2",
+      "report": "Bergen · 00:12 · 4×\n\nCargo liner · 7.44 km from Sable\n\nUnder way since 00:00\n\nAlternate · No convoy in Outer.",
+      "box": {
+        "x": 997,
+        "y": 227,
+        "width": 258,
+        "height": 81.5,
+        "top": 227,
+        "right": 1255,
+        "bottom": 308.5,
+        "left": 997
+      },
+      "overflow": 0,
+      "formation": "true",
+      "lock": "true",
+      "guide": "Head early to North passage · 16 kn"
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}

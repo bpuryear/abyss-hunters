@@ -14,7 +14,7 @@ import {forecast,rendezvous,stationFor,tugClearance} from './sim.js'
 import {band} from './sector.js'
 import {terrain} from './terrain.js'
 import {clock} from './operations.js'
-export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
+export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},report){
   let relief=terrain(),insetRelief
   let reviewRelief
   let hits=[],occupiedText,waypointSlot
@@ -371,7 +371,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
           const lines=[[text,mono]]
           // The exterior already names the camera subject and reports
           // incidents. Keep the inset label small enough to remain clickable.
-          if(current&&!savedChart)lines.push([(independent?'Chart · ':'Watching ')+current.name,small,cream])
+          if(current&&!savedChart)lines.push([(independent?'Chart · ':'Camera · ')+current.name,small,cream])
           if(!savedChart){
             for(const ship of delayed){
               const prefix=w<740&&!current&&delayed.length===1?'':ship.name+' · '
@@ -477,6 +477,10 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       if(layout)paintLabels(c,notes.sort((a,b)=>a.priority-b.priority),blocks,w,h)
     }
     if(layout){
+      if(!savedChart&&report&&!report.hidden){
+        const {offsetWidth:width,offsetTop:top,offsetHeight:height}=report
+        if(width)reserve(w/2,top+height/2,width/2+4,height/2+3)
+      }
       blocks.push({left:0,right:226,top:h-110,bottom:h})
       if(step<1000)blocks.push({left:0,right:75,top:130,bottom:h-90})
       if(draft?.goal)blocks.push({left:0,right:128,top:0,bottom:132})
