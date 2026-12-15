@@ -1,5 +1,7 @@
 # Open risks
 
+- [0.216](CONVOY216.md) Detailed ships increase offline size and retained memory. Check first focus on native hardware, rail aliasing and bow foam.
+
 - [0.215](WILDLIFE215.md) Dolphin setup took 21 ms in one isolated CPU sample. Distant fish can resemble particles. The two northern charts use the same wildlife set.
 
 - [0.214](CONTAINMENT214.md) A contained plume is hard to see in bright water. The full view repeats incident text. Geometry updates still upload full attributes.
