@@ -1,0 +1,8 @@
+planner { height: 665, scroll: 0, issues: [] }
+planner120 { height: 670, scroll: 0, issues: [] }
+97 Norwegian Sea / 1987 Open ocean Convoy crossing Coastal drill Outer reach 1.30 km North passage 1.25 km Course · 330 s Direct route SABLE N 500 m Manual · 9 kn Auto · 16 kn Manual · 9 kn · No arrival by deadlineCalm · 05:30 limit · North closed 01:43–03:17.After the objective, hold North passage for 12 s. Featured encounters EncounterRandom Enter a number fr
+197 Norwegian Sea / 1987 Open ocean Convoy crossing Coastal drill Outer reach 1.47 km North passage 1.51 km Course · 330 s Direct route SABLE N 500 m Manual · 9 kn Auto · 16 kn Manual · 9 kn · No arrival by deadlineSettled · 05:30 limit · North closed 02:39–04:13.After the objective, hold North passage for 12 s. Featured encounters EncounterRandom Enter a number
+92 Norwegian Sea / 1987 Open ocean Convoy crossing Coastal drill Outer reach 1.87 km North passage 2.02 km Course · 330 s Direct route SABLE N 500 m Manual · 9 kn Auto · 16 kn Manual · 9 kn · No arrival by deadlineGale · 05:30 limit · North closed 03:08–04:42.After the objective, hold North passage for 12 s. Featured encounters EncounterRandom Enter a number fr
+outer { height: 670, scroll: 0, issues: [] }
+Encounter 92, Outer reach, restored at 00:01 and restarted at 00:00
+Planner passed /tmp/oldtest70

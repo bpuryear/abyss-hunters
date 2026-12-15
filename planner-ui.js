@@ -5,7 +5,7 @@ import {clock} from './operations.js'
 
 const picks=[97,197,92]
 export function chooseEncounter(show,launch){
-  let outer=false,watch=0,size='ocean'
+  let outer=false,watch=0,size='ocean',helm
   show('Plan single battle',`<div id="planner">
     <div class="planStamp">Norwegian Sea　/　1987
       <span class="planScale" role="group" aria-label="Scenario">
@@ -16,18 +16,28 @@ export function chooseEncounter(show,launch){
     </div>
     <div class="planGrid">
       <section><div id="returnChart"></div>
+        <div class="planOptions helmPick" role="group" aria-label="Departure helm">
+          <button data-helm="manual">Manual · 9 kn</button>
+          <button data-helm="auto">Auto · 16 kn</button>
+        </div>
         <div id="sailingNote" aria-live="polite"></div>
       </section>
       <section>
         <h3>Featured encounters</h3>
-        <div class="planOptions">${picks.map(seed=>'<button data-preset="'+seed+'">'+planFor(seed).weather+'<small>№ '+seed+'</small></button>').join('')}</div>
+        <div class="planOptions">${picks.map(seed=>'<button data-preset="'+seed+'">'+planFor(seed).weather+'<small>#'+seed+'</small></button>').join('')}</div>
         <div class="planEntry"><label for="encounterNumber">Encounter</label><input id="encounterNumber" inputmode="numeric" autocomplete="off" value="1987" aria-describedby="planError"><button id="drawPlan">Random</button></div>
         <div id="planError" role="alert" hidden>Enter a number from 0 to 4294967295.</div>
-        <h3>Return passage</h3>
+        <h3>Return passage <span>Direct at constant 16 kn</span></h3>
         <div class="planOptions"><button data-route="north">North passage</button><button data-route="outer">Outer reach</button></div>
-        <h3>Repair detail</h3>
+        <h3>Repair detail <span>1 kit per patch or repair</span></h3>
         <div class="planOptions">${watches.map((w,i)=>'<button data-watch="'+i+'">'+w.name+'<small>'+w.kits+(w.kits===1?' kit':' kits')+' · '+w.seconds+'s</small></button>').join('')}</div>
-        <p>Shared crew time · Workshop 45 s (+1 kit), Quarters 15 s, Stores 30 s. A patch or main repair uses one kit.</p>
+        <div class="planJobs">
+          <div>Workshop <b>45s</b><span>Build one kit</span></div>
+          <div>Quarters <b>15s</b><span>Pump wettest room</span></div>
+          <div>Stores <b>30s</b><span>Pump across rooms</span></div>
+        </div>
+        <p id="crewScope" aria-live="polite"></p>
+        <div class="jobLimits">After the first breach, each job runs once at most. Work pauses when its room is half flooded.</div>
       </section>
     </div>
     <div class="planFooter"><button data-act="close">Back</button><button id="openCrossing">Passage trial</button><button data-act="launchPlan">Begin battle</button></div>
@@ -37,10 +47,16 @@ export function chooseEncounter(show,launch){
   const field=get('#encounterNumber'),go=get('[data-act=launchPlan]')
   function update(){
     for(const el of root.querySelectorAll('[data-size]'))el.setAttribute('aria-pressed',String(size===el.dataset.size))
+    for(const el of root.querySelectorAll('[data-helm]'))el.setAttribute('aria-pressed',String(el.dataset.helm===(helm??(outer?'auto':'manual'))))
+    get('#crewScope').textContent=[
+      '60s shared. Quarters fits with either Workshop or Stores.',
+      '90s shared. Budget covers all three jobs. One kit aboard.',
+      '30s shared. Choose Stores or Quarters. Workshop needs 15s more.'
+    ][watch]
     const calm=get('[data-preset]')
     const pick=size==='crossing'?145:picks[0]
     calm.dataset.preset=String(pick)
-    calm.querySelector('small').textContent='№ '+pick
+    calm.querySelector('small').textContent='#'+pick
     const seed=parseEncounter(field.value)
     go.disabled=seed===null
     field.setAttribute('aria-invalid',String(go.disabled))
@@ -57,7 +73,7 @@ export function chooseEncounter(show,launch){
       return
     }
     const ocean=size!=='drill'
-    const p=planFor(seed,ocean)
+    const p=planFor(seed,size==='crossing'?'crossing':ocean,{outer,helm})
     get('#returnChart').innerHTML=planChart(p,outer)
     for(const [route,g] of [['north',p.main],['outer',p.alternate]]){
       const label=document.createElement('small')
@@ -65,16 +81,18 @@ export function chooseEncounter(show,launch){
       label.textContent=g.radius+' m radius · '+clock(seconds)
       get('[data-route='+route+']').append(label)
     }
-    const edge=g=>Math.hypot(g.x,g.y)-g.radius
-    const shorter=edge(p.main)<edge(p.alternate)?'North passage':'Outer reach'
-    const helm=outer?'Auto helm · Outer reach at 16 kn':'Manual helm · North passage'
-    get('#sailingNote').innerHTML='<strong>'+p.weather+' · '+clock(p.deadline)+' limit</strong>'+
-      'Finish the objective, then hold the circle for 12 s.<br>'+
-      'North passage closed '+clock(p.closes)+'–'+clock(p.opens)+'.<br>'+
-      (size==='crossing'?'<b>A convoy may reset your hold at Outer reach.</b><br>':'')+
-      (ocean?shorter+' is nearer. ':'')+'Times assume 16 kn.<br>'+helm
+    const {entry,guided,speed}=p.opening
+    const destination=outer?p.alternate:p.main
+    const arrival=entry?'Reach circle ~'+clock(entry):'No arrival by deadline'
+    const warning=p.opening.conflict==='Transit during hold'?'Closure interrupts hold':p.opening.conflict?'Hold blocked until '+clock(p.opens):''
+    get('#sailingNote').innerHTML='<strong>'+(guided?'Auto':'Manual')+' · '+speed+' kn · '+arrival+'</strong>'+
+      p.weather+' · '+clock(p.deadline)+' limit · North closed '+clock(p.closes)+'–'+clock(p.opens)+'.<br>'+
+      (warning?'<b>'+warning+'.</b><br>':'')+
+      'After the objective, hold '+destination.name+' for '+destination.hold+' s.'+
+      (size==='crossing'?'<br><b>Convoy traffic can reset an Outer reach hold.</b>':'')
   }
   for(const el of root.querySelectorAll('[data-size]'))el.onclick=()=>{size=el.dataset.size;update()}
+  for(const el of root.querySelectorAll('[data-helm]'))el.onclick=()=>{helm=el.dataset.helm;update()}
   get('#openCrossing').onclick=openCrossing
   field.oninput=update
   field.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go.click()}}
@@ -85,7 +103,7 @@ export function chooseEncounter(show,launch){
   go.onclick=e=>{
     e.stopPropagation()
     const seed=parseEncounter(field.value)
-    if(seed!==null)launch(seed,outer,watch,true,size==='drill'?true:size)
+    if(seed!==null)launch(seed,outer,watch,true,size==='drill'?true:size,helm)
   }
   update()
   field.focus()

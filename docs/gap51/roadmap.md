@@ -23,6 +23,8 @@
 
 **Crew consequences in 0.69** · [Matched survival trials](../PLAYTESTS.md#069--crew-time) show that the value of a first job depends on starting supplies and later incidents. Test whether Workshop remains the obvious early choice on different routes with human players. Record completed goals, abandonment, water exposure and time spent inspecting forecasts separately.
 
+**Departure choices in 0.70** · [Matched route trials and planner captures](../PLAYTESTS.md#070--departure-orders) exposed a misleading assumption. A route's direct travel time at 16 kn said little about the boat's actual opening order. Players can now choose helm independently, compare projected motion with the route and see scheduled hold conflicts. Next test whether a new player can explain the difference between arriving, finding the passage clear and completing a hold as convoy traffic changes. Start with Convoy crossing 145 on Outer, compare the opening estimate to the first traffic report, then restore a save during closure. Keep scripted survival results separate from judgments about player preference and mission balance.
+
 # Why the current game feels thin
 
 Open ocean gives away most of the situation at the start. The roster supplies the answers, the objective is usually settled early under the tested script, and much of the remaining trip is spent executing a return. The game has detailed controls for individual moments. It rarely asks the captain to reconsider an earlier commitment.

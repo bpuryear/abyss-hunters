@@ -1,0 +1,93 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "96621c630a455b10caa43913d2610d6a5e28bc9c0716516c78ecb8636f36f644",
+  "steps": [
+    {
+      "id": "north",
+      "helm": "auto",
+      "speed": "16",
+      "checks": [
+        {
+          "phase": "opening",
+          "time": "00:00",
+          "mode": "Auto helm · North",
+          "speed": "16",
+          "heading": "17",
+          "depth": "38"
+        },
+        {
+          "phase": "save",
+          "time": "00:05",
+          "mode": "Auto helm · North",
+          "speed": "16",
+          "heading": "17",
+          "depth": "38",
+          "menu": "Single battle paused\n\nEncounter 1987 · 00:05\nDeparture · Open ocean · North passage · Standard · auto helm\n\nSave battleNew conditionsSettingsRestart battleReturn to titleResume"
+        },
+        {
+          "phase": "restored",
+          "time": "00:05",
+          "mode": "Auto helm · North",
+          "speed": "16",
+          "heading": "17",
+          "depth": "38",
+          "menu": "Single battle paused\n\nEncounter 1987 · 00:05\nDeparture · Open ocean · North passage · Standard · auto helm\n\nSave battleNew conditionsSettingsRestart battleReturn to titleResume"
+        },
+        {
+          "phase": "restart",
+          "time": "00:00",
+          "mode": "Auto helm · North",
+          "speed": "16",
+          "heading": "17",
+          "depth": "38",
+          "menu": "Single battle paused\n\nEncounter 1987 · 00:00\nDeparture · Open ocean · North passage · Standard · auto helm\n\nSave battleNew conditionsSettingsRestart battleReturn to titleResume"
+        }
+      ],
+      "preview": "NORWEGIAN SEA　/　1987\nOpen ocean\nConvoy crossing\nCoastal drill\nOuter reach\n9.44 km\nNorth passage\n8.09 km\nCourse · 360 s\nDirect route\nSABLE\nN\n2 km\nManual · 9 kn\nAuto · 16 kn\nAuto · 16 kn · Reach circle ~15:47\nGale · 22:00 limit · North closed 12:58–14:32.\nAfter the objective, hold North passage for 12 s.\nFEATURED ENCOUNTERS\nCalm\n#97\nSettled\n#197\nGale\n#92\nEncounter\nRandom\nRETURN PASSAGE\nDirect at constant 16 kn\nNorth passage\n330 m radius · 15:44\nOuter reach\n290 m radius · 18:32\nREPAIR DETAIL\n1 kit per patch or repair\nStandard\n2 kits · 60s\nExtra hands\n1 kit · 90s\nExtra stores\n3 kits · 30s\nWorkshop\n45s\nBuild one kit\nQuarters\n15s\nPump wettest room\nStores\n30s\nPump across rooms\n\n60s shared. Quarters fits with either Workshop or Stores.\n\nAfter the first breach, each job runs once at most. Work pauses when its room is half flooded.\nBack\nPassage trial\nBegin battle"
+    },
+    {
+      "id": "outer",
+      "helm": "manual",
+      "speed": "9",
+      "checks": [
+        {
+          "phase": "opening",
+          "time": "00:00",
+          "mode": "Manual helm",
+          "speed": "9",
+          "heading": "36",
+          "depth": "38"
+        },
+        {
+          "phase": "save",
+          "time": "00:05",
+          "mode": "Manual helm",
+          "speed": "9",
+          "heading": "36",
+          "depth": "38",
+          "menu": "Single battle paused\n\nEncounter 1987 · 00:05\nDeparture · Open ocean · Outer reach · Standard · manual helm\n\nSave battleNew conditionsSettingsRestart battleReturn to titleResume"
+        },
+        {
+          "phase": "restored",
+          "time": "00:05",
+          "mode": "Manual helm",
+          "speed": "9",
+          "heading": "36",
+          "depth": "38",
+          "menu": "Single battle paused\n\nEncounter 1987 · 00:05\nDeparture · Open ocean · Outer reach · Standard · manual helm\n\nSave battleNew conditionsSettingsRestart battleReturn to titleResume"
+        },
+        {
+          "phase": "restart",
+          "time": "00:00",
+          "mode": "Manual helm",
+          "speed": "9",
+          "heading": "36",
+          "depth": "38",
+          "menu": "Single battle paused\n\nEncounter 1987 · 00:00\nDeparture · Open ocean · Outer reach · Standard · manual helm\n\nSave battleNew conditionsSettingsRestart battleReturn to titleResume"
+        }
+      ],
+      "preview": "NORWEGIAN SEA　/　1987\nOpen ocean\nConvoy crossing\nCoastal drill\nOuter reach\n9.44 km\nNorth passage\n8.09 km\nCourse · 360 s\nDirect route\nSABLE\nN\n2 km\nManual · 9 kn\nAuto · 16 kn\nManual · 9 kn · No arrival by deadline\nGale · 22:00 limit · North closed 12:58–14:32.\nAfter the objective, hold Outer reach for 12 s.\nFEATURED ENCOUNTERS\nCalm\n#97\nSettled\n#197\nGale\n#92\nEncounter\nRandom\nRETURN PASSAGE\nDirect at constant 16 kn\nNorth passage\n330 m radius · 15:44\nOuter reach\n290 m radius · 18:32\nREPAIR DETAIL\n1 kit per patch or repair\nStandard\n2 kits · 60s\nExtra hands\n1 kit · 90s\nExtra stores\n3 kits · 30s\nWorkshop\n45s\nBuild one kit\nQuarters\n15s\nPump wettest room\nStores\n30s\nPump across rooms\n\n60s shared. Quarters fits with either Workshop or Stores.\n\nAfter the first breach, each job runs once at most. Work pauses when its room is half flooded.\nBack\nPassage trial\nBegin battle"
+    }
+  ],
+  "errors": []
+}

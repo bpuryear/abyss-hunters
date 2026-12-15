@@ -63,9 +63,11 @@ export function decodeBattle(raw){
     const offshore=crossing?'crossing':ocean?(version===1?'ocean41':'ocean'):first?.[1]==='offshore'
     const planned=offshore||first?.[1]==='plan'
     const code=planned?first[2]:0
-    if(planned&&(!Array.isArray(first)||first.length!==3||first[0]!==0||
+    // Only the opening row can include the planner's explicit helm mode.
+    const helm=planned?first[3]:undefined
+    if(planned&&(!Array.isArray(first)||!(first.length===3||first.length===4&&['manual','auto'].includes(helm))||first[0]!==0||
         !Number.isInteger(code)||code<0||code>=2*watches.length))return null
-    const state=startEncounter(seed,!!(code%2),Math.floor(code/2),planned,offshore)
+    const state=startEncounter(seed,!!(code%2),Math.floor(code/2),planned,offshore,helm)
     if(time>=state.deadline)return null
     const review=[],course=[],breaches=breachHistory()
     let index=planned?1:0,previousPose=null

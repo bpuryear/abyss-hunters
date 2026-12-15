@@ -86,3 +86,15 @@
 #abyss-cross .cmd{min-height:248px}
 #abyss-cross .log{min-height:116px}
 #abyss-cross > .row{min-height:96px}
+
+#planner .helmPick{margin-top:8px}
+#planner .helmPick button{padding:7px 4px}
+#planner h3 span{float:right;text-transform:none;font-weight:500;letter-spacing:0}
+#planner .planJobs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:9px;font:600 13px var(--display)}
+#planner .planJobs div{border-top:1px solid #849087;padding:5px 2px 0}
+#planner .planJobs b{float:right;font:500 12px var(--mono)}
+#planner .planJobs span{display:block;margin-top:3px;font-weight:400}
+#planner #crewScope{min-height:2.7em;color:#21423d;font-weight:600}
+#planner #sailingNote strong{font-size:14px}
+#planner .planJobs div+div{border-left:1px solid #a9ac99;padding-left:6px}
+#planner .jobLimits{font:400 13px/1.3 var(--display);margin-top:4px}

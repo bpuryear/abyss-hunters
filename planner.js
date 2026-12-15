@@ -1,9 +1,10 @@
+import {transitConflict} from './traffic.js'
 import {openOcean,enableCrossing} from './bluewater.js'
 import {spreadFleet} from './offshore.js'
 import {newWake} from './resonance.js'
 import {newTheatre} from './breakwater.js'
 import {prepareCrossing} from './crossing.js'
-import {sortie,order} from './sim.js'
+import {sortie,order,forecast} from './sim.js'
 
 export function parseEncounter(text){
   if(typeof text!=='string'||!/^\d{1,10}$/.test(text))return null
@@ -16,7 +17,7 @@ export const watches=[
   {name:'Extra hands',kits:1,seconds:90},
   {name:'Extra stores',kits:3,seconds:30}
 ]
-export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=false){
+export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=false,helm){
   const s=prepareCrossing(sortie(newTheatre(seed,2),0))
   // Only planned encounters vary the opening. Existing journals and the
   // introductory scenario must retain their original event clock.
@@ -37,11 +38,19 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
     s.battle.support.left=watches[watch].seconds
   }
   if(outer)order(s,'divert')
+  // Old departures use route defaults. Explicit manual always holds the
+  // starting heading and speed, even after selecting the other passage.
+  if(helm==='manual'&&s.battle.guided){
+    order(s,'heading',s.heading)
+    order(s,'speed',s.speed)
+  }else if(helm==='auto'&&!s.battle.guided)order(s,'guide')
   return s
 }
 
-export function planFor(seed,ocean=false){
-  const s=startEncounter(seed,false,0,true,ocean&&'ocean')
+export function planFor(seed,ocean=false,departure){
+  const s=startEncounter(seed,departure?.outer,0,true,ocean==='crossing'?'crossing':ocean&&'ocean',departure?.helm)
+  const route=departure&&forecast(s)
+  const opening=departure?{guided:s.battle.guided,speed:s.targetSpeed,entry:route.arrival,conflict:transitConflict(s,route.arrival),points:route.points}:undefined
   const {main,alternate,closes,opens}=s.battle.traffic
-  return {seed,weather:s.battle.weather,main,alternate,closes,opens,deadline:s.deadline}
+  return {seed,opening,weather:s.battle.weather,main,alternate,closes,opens,deadline:s.deadline}
 }

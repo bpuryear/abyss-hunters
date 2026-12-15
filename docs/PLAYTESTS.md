@@ -770,3 +770,22 @@ OUT=/tmp/support69 node tools/support47.mjs
 node tools/standalone.js
 node tools/legacy51.mjs
 ```
+
+## 0.70 · Departure orders
+
+**Finding.** The [previous planner](evidence/core70/before/plan-2-ocean.png) showed direct travel times at 16 kn even when the opening order was manual at 9 kn on a different heading. A reviewer comparing two unlabeled screenshots preferred the new crew and helm information but mistook the gold line for the actual course. The [updated planner](evidence/core70/plan-2-ocean.png) separates the projected mint track from the dashed direct route. An additional reviewer identified a conflict between physical entry and passage availability. [Open ocean 9](evidence/core70/depart-north-closed.png) projects arrival during closure. [Open ocean 0](evidence/core70/depart-north-interrupted.png) reaches the circle three seconds before a closure that interrupts a twelve-second hold. These are initial estimates. A changed order or incident can alter the result.
+
+**Crew study.** The [9,216 scripted runs](evidence/core70/routes.json) match seeds 257–384 across two passages, three crew budgets, three policies and four Workshop timings. Each row below uses Extra hands and 128 Coastal drill runs per passage under automatic steering. Entry counts include visits during traffic closures and boats subsequently lost.
+
+| Policy | Workshop requested | Afloat at timeout on each passage | North entries | Outer entries |
+|---|---|---:|---:|---:|
+| Repair each breach | Never | 52 | 103 | 99 |
+| Repair each breach | First breach | 128 | 80 | 80 |
+| Repair each breach | Second breach | 128 | 90 | 81 |
+| Continuous pumping | Any tested timing | 52 | 49 | 49 |
+
+The repair policy can spend an extra kit and lose travel time while stopped. Continuous pumping never consumes a kit. Extra stores lacks the 45 seconds required for Workshop. Requests under that budget repeat the baseline. All scripts omitted mission actions and lost the mission. These results do not establish a winning loadout, preference or balance in other scenarios. We kept the balance unchanged and made the costs visible.
+
+**Reproduction.** Run `npm test`, `npm run build`, `npm run offline`, then `node tools/standalone.js`. From the checkout run `node tools/legacy51.mjs` and `node tools/routes70.mjs`. Use `STRICT=1 OUT=/tmp/plan70 node tools/planner70.mjs` and `OUT=/tmp/helm70 node tools/depart70.mjs` for [planner](evidence/core70/planner.json) and [departure](evidence/core70/depart.json) evidence. Set BUILD to the older HTML and omit STRICT to reproduce the baseline planner. Browser checks use 1280×720 Chromium with a controlled clock. No human trial, direct competitor play session or M2 performance measurement took place.
+
+**Result.** 405 tests passed, including 54 scenario, crew, passage and helm combinations checked through five seconds and reconstruction. The production build passed. The standalone HTML made zero external requests and raised no script errors. All [33 historical save checks](evidence/core70/legacy.txt) passed. Explicit North auto and Outer manual survived passage switching, save at five seconds, reload and retry at zero. All three crews matched their initial budgets at 01:15 in the drill. The existing `node tools/planner35.mjs` [layout and retry test](evidence/core70/layout.txt) passed at default and [120% interface scale](evidence/core70/outer120.png). The first blinded comparison covered the in-progress layout against 0.69. No blinded comparison against another game was conducted.

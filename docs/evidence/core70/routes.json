@@ -1,0 +1,4434 @@
+{
+  "setup": "Planned Coastal drill, same seeds 257–384 on North passage and Outer reach. All three crew budgets.",
+  "runs": 9216,
+  "navigation": "Direct auto helm at 16 kn from departure. Resume 16 kn outside the circle after repairs. No rerouting.",
+  "orders": "Pump starts continuous pumping on first breach. Repair requests a repair at each breach. Patch then repair uses the emergency patch first and requests repairs at later breaches. Workshop is requested once before the main crew order on the specified nonterminal incident, if available. No retries.",
+  "measurements": "Metres from patrol origin, rounded coordinates. Entry means physical circle entry, even if traffic is present. Gap is closest distance to circle edge, zero inside. Times in elapsed seconds. Wet seconds and peak water (out of 600) exclude the terminal tick. Jobs completed may be fewer than accepted.",
+  "limitations": "No mission actions. All trials lost the mission. Afloat means positive hull at timeout. Entry does not qualify as a completed hold. Earlier losses shorten exposure. Sample is the first matched seed, set RAW=1 for every row.",
+  "records": [
+    {
+      "crew": "Standard",
+      "route": "North passage",
+      "policy": "pump",
+      "workshopIncident": null,
+      "runs": 128,
+      "jobs": {
+        "not requested": 128
+      },
+      "completed": 0,
+      "afloat": 52,
+      "entered": 49,
+      "enteredWhileBlocked": 21,
+      "afloatInsideAtTimeout": 25,
+      "meanFirstEntrySeconds": 217.14,
+      "meanClosestGapM": 222.91,
+      "meanWetSeconds": 78.57,
+      "meanPeakWater": 549.99,
+      "meanRepairs": 0,
+      "meanKitsLeft": 2,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": null,
+        "closestGapM": 486,
+        "end": {
+          "time": 323,
+          "x": 399,
+          "y": 1079,
+          "inside": false
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "not requested",
+        "started": null,
+        "completed": null,
+        "repairs": 0,
+        "kitsLeft": 2,
+        "wet": 83,
+        "peak": 581
+      }
+    },
+    {
+      "crew": "Standard",
+      "route": "North passage",
+      "policy": "pump",
+      "workshopIncident": 1,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 128,
+      "afloat": 52,
+      "entered": 49,
+      "enteredWhileBlocked": 21,
+      "afloatInsideAtTimeout": 25,
+      "meanFirstEntrySeconds": 217.14,
+      "meanClosestGapM": 222.91,
+      "meanWetSeconds": 78.57,
+      "meanPeakWater": 549.99,
+      "meanRepairs": 0,
+      "meanKitsLeft": 3,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": null,
+        "closestGapM": 486,
+        "end": {
+          "time": 323,
+          "x": 399,
+          "y": 1079,
+          "inside": false
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "accepted",
+        "started": 71,
+        "completed": 116,
+        "repairs": 0,
+        "kitsLeft": 3,
+        "wet": 83,
+        "peak": 581
+      }
+    },
+    {
+      "crew": "Standard",
+      "route": "North passage",
+      "policy": "pump",
+      "workshopIncident": 2,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 128,
+      "afloat": 52,
+      "entered": 49,
+      "enteredWhileBlocked": 21,
+      "afloatInsideAtTimeout": 25,
+      "meanFirstEntrySeconds": 217.14,
+      "meanClosestGapM": 222.91,
+      "meanWetSeconds": 78.57,
+      "meanPeakWater": 549.99,
+      "meanRepairs": 0,
+      "meanKitsLeft": 3,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": null,
+        "closestGapM": 486,
+        "end": {
+          "time": 323,
+          "x": 399,
+          "y": 1079,
+          "inside": false
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "accepted",
+        "started": 155,
+        "completed": 200,
+        "repairs": 0,
+        "kitsLeft": 3,
+        "wet": 83,
+        "peak": 581
+      }
+    },
+    {
+      "crew": "Standard",
+      "route": "North passage",
+      "policy": "pump",
+      "workshopIncident": 3,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 34,
+      "afloat": 52,
+      "entered": 49,
+      "enteredWhileBlocked": 21,
+      "afloatInsideAtTimeout": 25,
+      "meanFirstEntrySeconds": 217.14,
+      "meanClosestGapM": 222.91,
+      "meanWetSeconds": 78.57,
+      "meanPeakWater": 549.99,
+      "meanRepairs": 0,
+      "meanKitsLeft": 2.27,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": null,
+        "closestGapM": 486,
+        "end": {
+          "time": 323,
+          "x": 399,
+          "y": 1079,
+          "inside": false
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "accepted",
+        "started": 239,
+        "completed": 284,
+        "repairs": 0,
+        "kitsLeft": 3,
+        "wet": 83,
+        "peak": 581
+      }
+    },
+    {
+      "crew": "Standard",
+      "route": "Outer reach",
+      "policy": "pump",
+      "workshopIncident": null,
+      "runs": 128,
+      "jobs": {
+        "not requested": 128
+      },
+      "completed": 0,
+      "afloat": 52,
+      "entered": 49,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 27,
+      "meanFirstEntrySeconds": 223.57,
+      "meanClosestGapM": 247.39,
+      "meanWetSeconds": 78.57,
+      "meanPeakWater": 549.99,
+      "meanRepairs": 0,
+      "meanKitsLeft": 2,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 6,
+        "onlyOuterEntered": 6
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": null,
+        "closestGapM": 613,
+        "end": {
+          "time": 323,
+          "x": -230,
+          "y": 1110,
+          "inside": false
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "not requested",
+        "started": null,
+        "completed": null,
+        "repairs": 0,
+        "kitsLeft": 2,
+        "wet": 83,
+        "peak": 581
+      }
+    },
+    {
+      "crew": "Standard",
+      "route": "Outer reach",
+      "policy": "pump",
+      "workshopIncident": 1,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 128,
+      "afloat": 52,
+      "entered": 49,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 27,
+      "meanFirstEntrySeconds": 223.57,
+      "meanClosestGapM": 247.39,
+      "meanWetSeconds": 78.57,
+      "meanPeakWater": 549.99,
+      "meanRepairs": 0,
+      "meanKitsLeft": 3,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 6,
+        "onlyOuterEntered": 6
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": null,
+        "closestGapM": 613,
+        "end": {
+          "time": 323,
+          "x": -230,
+          "y": 1110,
+          "inside": false
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "accepted",
+        "started": 71,
+        "completed": 116,
+        "repairs": 0,
+        "kitsLeft": 3,
+        "wet": 83,
+        "peak": 581
+      }
+    },
+    {
+      "crew": "Standard",
+      "route": "Outer reach",
+      "policy": "pump",
+      "workshopIncident": 2,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 128,
+      "afloat": 52,
+      "entered": 49,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 27,
+      "meanFirstEntrySeconds": 223.57,
+      "meanClosestGapM": 247.39,
+      "meanWetSeconds": 78.57,
+      "meanPeakWater": 549.99,
+      "meanRepairs": 0,
+      "meanKitsLeft": 3,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 6,
+        "onlyOuterEntered": 6
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": null,
+        "closestGapM": 613,
+        "end": {
+          "time": 323,
+          "x": -230,
+          "y": 1110,
+          "inside": false
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "accepted",
+        "started": 155,
+        "completed": 200,
+        "repairs": 0,
+        "kitsLeft": 3,
+        "wet": 83,
+        "peak": 581
+      }
+    },
+    {
+      "crew": "Standard",
+      "route": "Outer reach",
+      "policy": "pump",
+      "workshopIncident": 3,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 34,
+      "afloat": 52,
+      "entered": 49,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 27,
+      "meanFirstEntrySeconds": 223.57,
+      "meanClosestGapM": 247.39,
+      "meanWetSeconds": 78.57,
+      "meanPeakWater": 549.99,
+      "meanRepairs": 0,
+      "meanKitsLeft": 2.27,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 6,
+        "onlyOuterEntered": 6
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": null,
+        "closestGapM": 613,
+        "end": {
+          "time": 323,
+          "x": -230,
+          "y": 1110,
+          "inside": false
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "accepted",
+        "started": 239,
+        "completed": 284,
+        "repairs": 0,
+        "kitsLeft": 3,
+        "wet": 83,
+        "peak": 581
+      }
+    },
+    {
+      "crew": "Standard",
+      "route": "North passage",
+      "policy": "repair",
+      "workshopIncident": null,
+      "runs": 128,
+      "jobs": {
+        "not requested": 128
+      },
+      "completed": 0,
+      "afloat": 128,
+      "entered": 80,
+      "enteredWhileBlocked": 23,
+      "afloatInsideAtTimeout": 80,
+      "meanFirstEntrySeconds": 255.01,
+      "meanClosestGapM": 67.51,
+      "meanWetSeconds": 86.66,
+      "meanPeakWater": 101.7,
+      "meanRepairs": 2,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": {
+          "time": 328,
+          "x": 566,
+          "y": 1538,
+          "trafficBlocked": false
+        },
+        "closestGapM": 0,
+        "end": {
+          "time": 330,
+          "x": 571,
+          "y": 1553,
+          "inside": true
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "not requested",
+        "started": null,
+        "completed": null,
+        "repairs": 2,
+        "kitsLeft": 0,
+        "wet": 90,
+        "peak": 102
+      }
+    },
+    {
+      "crew": "Standard",
+      "route": "North passage",
+      "policy": "repair",
+      "workshopIncident": 1,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 128,
+      "afloat": 128,
+      "entered": 42,
+      "enteredWhileBlocked": 17,
+      "afloatInsideAtTimeout": 42,
+      "meanFirstEntrySeconds": 228.76,
+      "meanClosestGapM": 252.97,
+      "meanWetSeconds": 7.52,
+      "meanPeakWater": 7.52,
+      "meanRepairs": 3,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 38
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": null,
+        "closestGapM": 524,
+        "end": {
+          "time": 330,
+          "x": 386,
+          "y": 1043,
+          "inside": false
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "accepted",
+        "started": 71,
+        "completed": 116,
+        "repairs": 3,
+        "kitsLeft": 0,
+        "wet": 6,
+        "peak": 6
+      }
+    },
+    {
+      "crew": "Standard",
+      "route": "North passage",
+      "policy": "repair",
+      "workshopIncident": 2,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 128,
+      "afloat": 128,
+      "entered": 42,
+      "enteredWhileBlocked": 17,
+      "afloatInsideAtTimeout": 42,
+      "meanFirstEntrySeconds": 228.76,
+      "meanClosestGapM": 252.97,
+      "meanWetSeconds": 7.52,
+      "meanPeakWater": 7.52,
+      "meanRepairs": 3,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 38
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": null,
+        "closestGapM": 524,
+        "end": {
+          "time": 330,
+          "x": 386,
+          "y": 1043,
+          "inside": false
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "accepted",
+        "started": 155,
+        "completed": 200,
+        "repairs": 3,
+        "kitsLeft": 0,
+        "wet": 6,
+        "peak": 6
+      }
+    },
+    {
+      "crew": "Standard",
+      "route": "North passage",
+      "policy": "repair",
+      "workshopIncident": 3,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 128,
+      "afloat": 128,
+      "entered": 78,
+      "enteredWhileBlocked": 23,
+      "afloatInsideAtTimeout": 78,
+      "meanFirstEntrySeconds": 253.14,
+      "meanClosestGapM": 73.8,
+      "meanWetSeconds": 86.66,
+      "meanPeakWater": 86.66,
+      "meanRepairs": 2.58,
+      "meanKitsLeft": 0.42,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 2
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": {
+          "time": 329,
+          "x": 567,
+          "y": 1541,
+          "trafficBlocked": false
+        },
+        "closestGapM": 0,
+        "end": {
+          "time": 330,
+          "x": 569,
+          "y": 1547,
+          "inside": true
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "accepted",
+        "started": 239,
+        "completed": 284,
+        "repairs": 3,
+        "kitsLeft": 0,
+        "wet": 90,
+        "peak": 90
+      }
+    },
+    {
+      "crew": "Standard",
+      "route": "Outer reach",
+      "policy": "repair",
+      "workshopIncident": null,
+      "runs": 128,
+      "jobs": {
+        "not requested": 128
+      },
+      "completed": 0,
+      "afloat": 128,
+      "entered": 80,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 80,
+      "meanFirstEntrySeconds": 259.46,
+      "meanClosestGapM": 86.05,
+      "meanWetSeconds": 86.66,
+      "meanPeakWater": 101.7,
+      "meanRepairs": 2,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 7,
+        "onlyOuterEntered": 7
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": null,
+        "closestGapM": 108,
+        "end": {
+          "time": 330,
+          "x": -363,
+          "y": 1597,
+          "inside": false
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "not requested",
+        "started": null,
+        "completed": null,
+        "repairs": 2,
+        "kitsLeft": 0,
+        "wet": 90,
+        "peak": 102
+      }
+    },
+    {
+      "crew": "Standard",
+      "route": "Outer reach",
+      "policy": "repair",
+      "workshopIncident": 1,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 128,
+      "afloat": 128,
+      "entered": 41,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 41,
+      "meanFirstEntrySeconds": 235.68,
+      "meanClosestGapM": 275.25,
+      "meanWetSeconds": 7.52,
+      "meanPeakWater": 7.52,
+      "meanRepairs": 3,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 1,
+        "lostEntry": 40
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 1,
+        "onlyOuterEntered": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": null,
+        "closestGapM": 651,
+        "end": {
+          "time": 330,
+          "x": -220,
+          "y": 1073,
+          "inside": false
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "accepted",
+        "started": 71,
+        "completed": 116,
+        "repairs": 3,
+        "kitsLeft": 0,
+        "wet": 6,
+        "peak": 6
+      }
+    },
+    {
+      "crew": "Standard",
+      "route": "Outer reach",
+      "policy": "repair",
+      "workshopIncident": 2,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 128,
+      "afloat": 128,
+      "entered": 41,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 41,
+      "meanFirstEntrySeconds": 235.68,
+      "meanClosestGapM": 275.25,
+      "meanWetSeconds": 7.52,
+      "meanPeakWater": 7.52,
+      "meanRepairs": 3,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 1,
+        "lostEntry": 40
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 1,
+        "onlyOuterEntered": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": null,
+        "closestGapM": 651,
+        "end": {
+          "time": 330,
+          "x": -220,
+          "y": 1073,
+          "inside": false
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "accepted",
+        "started": 155,
+        "completed": 200,
+        "repairs": 3,
+        "kitsLeft": 0,
+        "wet": 6,
+        "peak": 6
+      }
+    },
+    {
+      "crew": "Standard",
+      "route": "Outer reach",
+      "policy": "repair",
+      "workshopIncident": 3,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 128,
+      "afloat": 128,
+      "entered": 78,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 78,
+      "meanFirstEntrySeconds": 257.81,
+      "meanClosestGapM": 92.22,
+      "meanWetSeconds": 86.66,
+      "meanPeakWater": 86.66,
+      "meanRepairs": 2.58,
+      "meanKitsLeft": 0.42,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 2
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 5,
+        "onlyOuterEntered": 5
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": null,
+        "closestGapM": 115,
+        "end": {
+          "time": 330,
+          "x": -361,
+          "y": 1590,
+          "inside": false
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "accepted",
+        "started": 239,
+        "completed": 284,
+        "repairs": 3,
+        "kitsLeft": 0,
+        "wet": 90,
+        "peak": 90
+      }
+    },
+    {
+      "crew": "Standard",
+      "route": "North passage",
+      "policy": "patch then repair",
+      "workshopIncident": null,
+      "runs": 128,
+      "jobs": {
+        "not requested": 128
+      },
+      "completed": 0,
+      "afloat": 128,
+      "entered": 117,
+      "enteredWhileBlocked": 47,
+      "afloatInsideAtTimeout": 117,
+      "meanFirstEntrySeconds": 212.41,
+      "meanClosestGapM": 13.88,
+      "meanWetSeconds": 123.66,
+      "meanPeakWater": 101.7,
+      "meanRepairs": 1,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": {
+          "time": 285,
+          "x": 568,
+          "y": 1542,
+          "trafficBlocked": false
+        },
+        "closestGapM": 0,
+        "end": {
+          "time": 330,
+          "x": 611,
+          "y": 1662,
+          "inside": true
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "not requested",
+        "started": null,
+        "completed": null,
+        "repairs": 1,
+        "kitsLeft": 0,
+        "wet": 127,
+        "peak": 102
+      }
+    },
+    {
+      "crew": "Standard",
+      "route": "North passage",
+      "policy": "patch then repair",
+      "workshopIncident": 1,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 128,
+      "afloat": 128,
+      "entered": 85,
+      "enteredWhileBlocked": 36,
+      "afloatInsideAtTimeout": 85,
+      "meanFirstEntrySeconds": 193.93,
+      "meanClosestGapM": 72.84,
+      "meanWetSeconds": 44.52,
+      "meanPeakWater": 30,
+      "meanRepairs": 2,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 32
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": null,
+        "closestGapM": 166,
+        "end": {
+          "time": 330,
+          "x": 508,
+          "y": 1379,
+          "inside": false
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "accepted",
+        "started": 71,
+        "completed": 116,
+        "repairs": 2,
+        "kitsLeft": 0,
+        "wet": 43,
+        "peak": 30
+      }
+    },
+    {
+      "crew": "Standard",
+      "route": "North passage",
+      "policy": "patch then repair",
+      "workshopIncident": 2,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 128,
+      "afloat": 128,
+      "entered": 85,
+      "enteredWhileBlocked": 36,
+      "afloatInsideAtTimeout": 85,
+      "meanFirstEntrySeconds": 193.93,
+      "meanClosestGapM": 72.84,
+      "meanWetSeconds": 44.52,
+      "meanPeakWater": 30,
+      "meanRepairs": 2,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 32
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": null,
+        "closestGapM": 166,
+        "end": {
+          "time": 330,
+          "x": 508,
+          "y": 1379,
+          "inside": false
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "accepted",
+        "started": 155,
+        "completed": 200,
+        "repairs": 2,
+        "kitsLeft": 0,
+        "wet": 43,
+        "peak": 30
+      }
+    },
+    {
+      "crew": "Standard",
+      "route": "North passage",
+      "policy": "patch then repair",
+      "workshopIncident": 3,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 128,
+      "afloat": 128,
+      "entered": 117,
+      "enteredWhileBlocked": 47,
+      "afloatInsideAtTimeout": 117,
+      "meanFirstEntrySeconds": 212.41,
+      "meanClosestGapM": 15.31,
+      "meanWetSeconds": 123.66,
+      "meanPeakWater": 86.66,
+      "meanRepairs": 1.58,
+      "meanKitsLeft": 0.42,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": {
+          "time": 285,
+          "x": 568,
+          "y": 1542,
+          "trafficBlocked": false
+        },
+        "closestGapM": 0,
+        "end": {
+          "time": 330,
+          "x": 611,
+          "y": 1662,
+          "inside": true
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "accepted",
+        "started": 239,
+        "completed": 284,
+        "repairs": 2,
+        "kitsLeft": 0,
+        "wet": 127,
+        "peak": 90
+      }
+    },
+    {
+      "crew": "Standard",
+      "route": "Outer reach",
+      "policy": "patch then repair",
+      "workshopIncident": null,
+      "runs": 128,
+      "jobs": {
+        "not requested": 128
+      },
+      "completed": 0,
+      "afloat": 128,
+      "entered": 118,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 118,
+      "meanFirstEntrySeconds": 218.55,
+      "meanClosestGapM": 16.48,
+      "meanWetSeconds": 123.66,
+      "meanPeakWater": 101.7,
+      "meanRepairs": 1,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 0,
+        "onlyOuterEntered": 1
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": {
+          "time": 300,
+          "x": -392,
+          "y": 1704,
+          "trafficBlocked": false
+        },
+        "closestGapM": 0,
+        "end": {
+          "time": 330,
+          "x": -425,
+          "y": 1827,
+          "inside": true
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "not requested",
+        "started": null,
+        "completed": null,
+        "repairs": 1,
+        "kitsLeft": 0,
+        "wet": 127,
+        "peak": 102
+      }
+    },
+    {
+      "crew": "Standard",
+      "route": "Outer reach",
+      "policy": "patch then repair",
+      "workshopIncident": 1,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 128,
+      "afloat": 128,
+      "entered": 85,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 85,
+      "meanFirstEntrySeconds": 201.04,
+      "meanClosestGapM": 85.34,
+      "meanWetSeconds": 44.52,
+      "meanPeakWater": 30,
+      "meanRepairs": 2,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 33
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 0,
+        "onlyOuterEntered": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": null,
+        "closestGapM": 293,
+        "end": {
+          "time": 330,
+          "x": -314,
+          "y": 1418,
+          "inside": false
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "accepted",
+        "started": 71,
+        "completed": 116,
+        "repairs": 2,
+        "kitsLeft": 0,
+        "wet": 43,
+        "peak": 30
+      }
+    },
+    {
+      "crew": "Standard",
+      "route": "Outer reach",
+      "policy": "patch then repair",
+      "workshopIncident": 2,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 128,
+      "afloat": 128,
+      "entered": 85,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 85,
+      "meanFirstEntrySeconds": 201.04,
+      "meanClosestGapM": 85.34,
+      "meanWetSeconds": 44.52,
+      "meanPeakWater": 30,
+      "meanRepairs": 2,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 33
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 0,
+        "onlyOuterEntered": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": null,
+        "closestGapM": 293,
+        "end": {
+          "time": 330,
+          "x": -314,
+          "y": 1418,
+          "inside": false
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "accepted",
+        "started": 155,
+        "completed": 200,
+        "repairs": 2,
+        "kitsLeft": 0,
+        "wet": 43,
+        "peak": 30
+      }
+    },
+    {
+      "crew": "Standard",
+      "route": "Outer reach",
+      "policy": "patch then repair",
+      "workshopIncident": 3,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 128,
+      "afloat": 128,
+      "entered": 117,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 117,
+      "meanFirstEntrySeconds": 217.68,
+      "meanClosestGapM": 18.03,
+      "meanWetSeconds": 123.66,
+      "meanPeakWater": 86.66,
+      "meanRepairs": 1.58,
+      "meanKitsLeft": 0.42,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 1
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 1,
+        "onlyOuterEntered": 1
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": {
+          "time": 300,
+          "x": -392,
+          "y": 1704,
+          "trafficBlocked": false
+        },
+        "closestGapM": 0,
+        "end": {
+          "time": 330,
+          "x": -425,
+          "y": 1827,
+          "inside": true
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "accepted",
+        "started": 239,
+        "completed": 284,
+        "repairs": 2,
+        "kitsLeft": 0,
+        "wet": 127,
+        "peak": 90
+      }
+    },
+    {
+      "crew": "Extra hands",
+      "route": "North passage",
+      "policy": "pump",
+      "workshopIncident": null,
+      "runs": 128,
+      "jobs": {
+        "not requested": 128
+      },
+      "completed": 0,
+      "afloat": 52,
+      "entered": 49,
+      "enteredWhileBlocked": 21,
+      "afloatInsideAtTimeout": 25,
+      "meanFirstEntrySeconds": 217.14,
+      "meanClosestGapM": 222.91,
+      "meanWetSeconds": 78.57,
+      "meanPeakWater": 549.99,
+      "meanRepairs": 0,
+      "meanKitsLeft": 1,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": null,
+        "closestGapM": 486,
+        "end": {
+          "time": 323,
+          "x": 399,
+          "y": 1079,
+          "inside": false
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "not requested",
+        "started": null,
+        "completed": null,
+        "repairs": 0,
+        "kitsLeft": 1,
+        "wet": 83,
+        "peak": 581
+      }
+    },
+    {
+      "crew": "Extra hands",
+      "route": "North passage",
+      "policy": "pump",
+      "workshopIncident": 1,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 128,
+      "afloat": 52,
+      "entered": 49,
+      "enteredWhileBlocked": 21,
+      "afloatInsideAtTimeout": 25,
+      "meanFirstEntrySeconds": 217.14,
+      "meanClosestGapM": 222.91,
+      "meanWetSeconds": 78.57,
+      "meanPeakWater": 549.99,
+      "meanRepairs": 0,
+      "meanKitsLeft": 2,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": null,
+        "closestGapM": 486,
+        "end": {
+          "time": 323,
+          "x": 399,
+          "y": 1079,
+          "inside": false
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "accepted",
+        "started": 71,
+        "completed": 116,
+        "repairs": 0,
+        "kitsLeft": 2,
+        "wet": 83,
+        "peak": 581
+      }
+    },
+    {
+      "crew": "Extra hands",
+      "route": "North passage",
+      "policy": "pump",
+      "workshopIncident": 2,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 128,
+      "afloat": 52,
+      "entered": 49,
+      "enteredWhileBlocked": 21,
+      "afloatInsideAtTimeout": 25,
+      "meanFirstEntrySeconds": 217.14,
+      "meanClosestGapM": 222.91,
+      "meanWetSeconds": 78.57,
+      "meanPeakWater": 549.99,
+      "meanRepairs": 0,
+      "meanKitsLeft": 2,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": null,
+        "closestGapM": 486,
+        "end": {
+          "time": 323,
+          "x": 399,
+          "y": 1079,
+          "inside": false
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "accepted",
+        "started": 155,
+        "completed": 200,
+        "repairs": 0,
+        "kitsLeft": 2,
+        "wet": 83,
+        "peak": 581
+      }
+    },
+    {
+      "crew": "Extra hands",
+      "route": "North passage",
+      "policy": "pump",
+      "workshopIncident": 3,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 34,
+      "afloat": 52,
+      "entered": 49,
+      "enteredWhileBlocked": 21,
+      "afloatInsideAtTimeout": 25,
+      "meanFirstEntrySeconds": 217.14,
+      "meanClosestGapM": 222.91,
+      "meanWetSeconds": 78.57,
+      "meanPeakWater": 549.99,
+      "meanRepairs": 0,
+      "meanKitsLeft": 1.27,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": null,
+        "closestGapM": 486,
+        "end": {
+          "time": 323,
+          "x": 399,
+          "y": 1079,
+          "inside": false
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "accepted",
+        "started": 239,
+        "completed": 284,
+        "repairs": 0,
+        "kitsLeft": 2,
+        "wet": 83,
+        "peak": 581
+      }
+    },
+    {
+      "crew": "Extra hands",
+      "route": "Outer reach",
+      "policy": "pump",
+      "workshopIncident": null,
+      "runs": 128,
+      "jobs": {
+        "not requested": 128
+      },
+      "completed": 0,
+      "afloat": 52,
+      "entered": 49,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 27,
+      "meanFirstEntrySeconds": 223.57,
+      "meanClosestGapM": 247.39,
+      "meanWetSeconds": 78.57,
+      "meanPeakWater": 549.99,
+      "meanRepairs": 0,
+      "meanKitsLeft": 1,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 6,
+        "onlyOuterEntered": 6
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": null,
+        "closestGapM": 613,
+        "end": {
+          "time": 323,
+          "x": -230,
+          "y": 1110,
+          "inside": false
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "not requested",
+        "started": null,
+        "completed": null,
+        "repairs": 0,
+        "kitsLeft": 1,
+        "wet": 83,
+        "peak": 581
+      }
+    },
+    {
+      "crew": "Extra hands",
+      "route": "Outer reach",
+      "policy": "pump",
+      "workshopIncident": 1,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 128,
+      "afloat": 52,
+      "entered": 49,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 27,
+      "meanFirstEntrySeconds": 223.57,
+      "meanClosestGapM": 247.39,
+      "meanWetSeconds": 78.57,
+      "meanPeakWater": 549.99,
+      "meanRepairs": 0,
+      "meanKitsLeft": 2,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 6,
+        "onlyOuterEntered": 6
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": null,
+        "closestGapM": 613,
+        "end": {
+          "time": 323,
+          "x": -230,
+          "y": 1110,
+          "inside": false
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "accepted",
+        "started": 71,
+        "completed": 116,
+        "repairs": 0,
+        "kitsLeft": 2,
+        "wet": 83,
+        "peak": 581
+      }
+    },
+    {
+      "crew": "Extra hands",
+      "route": "Outer reach",
+      "policy": "pump",
+      "workshopIncident": 2,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 128,
+      "afloat": 52,
+      "entered": 49,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 27,
+      "meanFirstEntrySeconds": 223.57,
+      "meanClosestGapM": 247.39,
+      "meanWetSeconds": 78.57,
+      "meanPeakWater": 549.99,
+      "meanRepairs": 0,
+      "meanKitsLeft": 2,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 6,
+        "onlyOuterEntered": 6
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": null,
+        "closestGapM": 613,
+        "end": {
+          "time": 323,
+          "x": -230,
+          "y": 1110,
+          "inside": false
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "accepted",
+        "started": 155,
+        "completed": 200,
+        "repairs": 0,
+        "kitsLeft": 2,
+        "wet": 83,
+        "peak": 581
+      }
+    },
+    {
+      "crew": "Extra hands",
+      "route": "Outer reach",
+      "policy": "pump",
+      "workshopIncident": 3,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 34,
+      "afloat": 52,
+      "entered": 49,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 27,
+      "meanFirstEntrySeconds": 223.57,
+      "meanClosestGapM": 247.39,
+      "meanWetSeconds": 78.57,
+      "meanPeakWater": 549.99,
+      "meanRepairs": 0,
+      "meanKitsLeft": 1.27,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 6,
+        "onlyOuterEntered": 6
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": null,
+        "closestGapM": 613,
+        "end": {
+          "time": 323,
+          "x": -230,
+          "y": 1110,
+          "inside": false
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "accepted",
+        "started": 239,
+        "completed": 284,
+        "repairs": 0,
+        "kitsLeft": 2,
+        "wet": 83,
+        "peak": 581
+      }
+    },
+    {
+      "crew": "Extra hands",
+      "route": "North passage",
+      "policy": "repair",
+      "workshopIncident": null,
+      "runs": 128,
+      "jobs": {
+        "not requested": 128
+      },
+      "completed": 0,
+      "afloat": 52,
+      "entered": 103,
+      "enteredWhileBlocked": 57,
+      "afloatInsideAtTimeout": 48,
+      "meanFirstEntrySeconds": 221.57,
+      "meanClosestGapM": 62.75,
+      "meanWetSeconds": 162.57,
+      "meanPeakWater": 319.71,
+      "meanRepairs": 1,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": {
+          "time": 262,
+          "x": 566,
+          "y": 1538,
+          "trafficBlocked": false
+        },
+        "closestGapM": 0,
+        "end": {
+          "time": 323,
+          "x": 610,
+          "y": 1658,
+          "inside": true
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "not requested",
+        "started": null,
+        "completed": null,
+        "repairs": 1,
+        "kitsLeft": 0,
+        "wet": 167,
+        "peak": 333
+      }
+    },
+    {
+      "crew": "Extra hands",
+      "route": "North passage",
+      "policy": "repair",
+      "workshopIncident": 1,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 128,
+      "afloat": 128,
+      "entered": 80,
+      "enteredWhileBlocked": 23,
+      "afloatInsideAtTimeout": 80,
+      "meanFirstEntrySeconds": 255.01,
+      "meanClosestGapM": 67.51,
+      "meanWetSeconds": 86.66,
+      "meanPeakWater": 101.7,
+      "meanRepairs": 2,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 76,
+        "lostAfloat": 0,
+        "gainedEntry": 10,
+        "lostEntry": 33
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": {
+          "time": 328,
+          "x": 566,
+          "y": 1538,
+          "trafficBlocked": false
+        },
+        "closestGapM": 0,
+        "end": {
+          "time": 330,
+          "x": 571,
+          "y": 1553,
+          "inside": true
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "accepted",
+        "started": 71,
+        "completed": 116,
+        "repairs": 2,
+        "kitsLeft": 0,
+        "wet": 90,
+        "peak": 102
+      }
+    },
+    {
+      "crew": "Extra hands",
+      "route": "North passage",
+      "policy": "repair",
+      "workshopIncident": 2,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 128,
+      "afloat": 128,
+      "entered": 90,
+      "enteredWhileBlocked": 53,
+      "afloatInsideAtTimeout": 90,
+      "meanFirstEntrySeconds": 217.81,
+      "meanClosestGapM": 78.06,
+      "meanWetSeconds": 169.66,
+      "meanPeakWater": 143,
+      "meanRepairs": 2,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 76,
+        "lostAfloat": 0,
+        "gainedEntry": 1,
+        "lostEntry": 14
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": {
+          "time": 320,
+          "x": 565,
+          "y": 1536,
+          "trafficBlocked": false
+        },
+        "closestGapM": 0,
+        "end": {
+          "time": 330,
+          "x": 579,
+          "y": 1573,
+          "inside": true
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "accepted",
+        "started": 155,
+        "completed": 200,
+        "repairs": 2,
+        "kitsLeft": 0,
+        "wet": 173,
+        "peak": 143
+      }
+    },
+    {
+      "crew": "Extra hands",
+      "route": "North passage",
+      "policy": "repair",
+      "workshopIncident": 3,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 86,
+      "afloat": 52,
+      "entered": 103,
+      "enteredWhileBlocked": 57,
+      "afloatInsideAtTimeout": 48,
+      "meanFirstEntrySeconds": 221.57,
+      "meanClosestGapM": 62.75,
+      "meanWetSeconds": 162.57,
+      "meanPeakWater": 319.71,
+      "meanRepairs": 1,
+      "meanKitsLeft": 0.67,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": {
+          "time": 262,
+          "x": 566,
+          "y": 1538,
+          "trafficBlocked": false
+        },
+        "closestGapM": 0,
+        "end": {
+          "time": 323,
+          "x": 610,
+          "y": 1658,
+          "inside": true
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "accepted",
+        "started": 239,
+        "completed": 284,
+        "repairs": 1,
+        "kitsLeft": 1,
+        "wet": 167,
+        "peak": 333
+      }
+    },
+    {
+      "crew": "Extra hands",
+      "route": "Outer reach",
+      "policy": "repair",
+      "workshopIncident": null,
+      "runs": 128,
+      "jobs": {
+        "not requested": 128
+      },
+      "completed": 0,
+      "afloat": 52,
+      "entered": 99,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 44,
+      "meanFirstEntrySeconds": 222.01,
+      "meanClosestGapM": 71.49,
+      "meanWetSeconds": 162.57,
+      "meanPeakWater": 319.71,
+      "meanRepairs": 1,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 4,
+        "onlyOuterEntered": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": {
+          "time": 278,
+          "x": -393,
+          "y": 1708,
+          "trafficBlocked": false
+        },
+        "closestGapM": 0,
+        "end": {
+          "time": 323,
+          "x": -426,
+          "y": 1831,
+          "inside": true
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "not requested",
+        "started": null,
+        "completed": null,
+        "repairs": 1,
+        "kitsLeft": 0,
+        "wet": 167,
+        "peak": 333
+      }
+    },
+    {
+      "crew": "Extra hands",
+      "route": "Outer reach",
+      "policy": "repair",
+      "workshopIncident": 1,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 128,
+      "afloat": 128,
+      "entered": 80,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 80,
+      "meanFirstEntrySeconds": 259.46,
+      "meanClosestGapM": 86.05,
+      "meanWetSeconds": 86.66,
+      "meanPeakWater": 101.7,
+      "meanRepairs": 2,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 76,
+        "lostAfloat": 0,
+        "gainedEntry": 15,
+        "lostEntry": 34
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 7,
+        "onlyOuterEntered": 7
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": null,
+        "closestGapM": 108,
+        "end": {
+          "time": 330,
+          "x": -363,
+          "y": 1597,
+          "inside": false
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "accepted",
+        "started": 71,
+        "completed": 116,
+        "repairs": 2,
+        "kitsLeft": 0,
+        "wet": 90,
+        "peak": 102
+      }
+    },
+    {
+      "crew": "Extra hands",
+      "route": "Outer reach",
+      "policy": "repair",
+      "workshopIncident": 2,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 128,
+      "afloat": 128,
+      "entered": 81,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 81,
+      "meanFirstEntrySeconds": 211.43,
+      "meanClosestGapM": 95.4,
+      "meanWetSeconds": 169.66,
+      "meanPeakWater": 143,
+      "meanRepairs": 2,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 76,
+        "lostAfloat": 0,
+        "gainedEntry": 2,
+        "lostEntry": 20
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 14,
+        "onlyOuterEntered": 5
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": null,
+        "closestGapM": 59,
+        "end": {
+          "time": 330,
+          "x": -375,
+          "y": 1645,
+          "inside": false
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "accepted",
+        "started": 155,
+        "completed": 200,
+        "repairs": 2,
+        "kitsLeft": 0,
+        "wet": 173,
+        "peak": 143
+      }
+    },
+    {
+      "crew": "Extra hands",
+      "route": "Outer reach",
+      "policy": "repair",
+      "workshopIncident": 3,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 86,
+      "afloat": 52,
+      "entered": 99,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 44,
+      "meanFirstEntrySeconds": 222.01,
+      "meanClosestGapM": 71.49,
+      "meanWetSeconds": 162.57,
+      "meanPeakWater": 319.71,
+      "meanRepairs": 1,
+      "meanKitsLeft": 0.67,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 4,
+        "onlyOuterEntered": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": {
+          "time": 278,
+          "x": -393,
+          "y": 1708,
+          "trafficBlocked": false
+        },
+        "closestGapM": 0,
+        "end": {
+          "time": 323,
+          "x": -426,
+          "y": 1831,
+          "inside": true
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "accepted",
+        "started": 239,
+        "completed": 284,
+        "repairs": 1,
+        "kitsLeft": 1,
+        "wet": 167,
+        "peak": 333
+      }
+    },
+    {
+      "crew": "Extra hands",
+      "route": "North passage",
+      "policy": "patch then repair",
+      "workshopIncident": null,
+      "runs": 128,
+      "jobs": {
+        "not requested": 128
+      },
+      "completed": 0,
+      "afloat": 52,
+      "entered": 115,
+      "enteredWhileBlocked": 59,
+      "afloatInsideAtTimeout": 49,
+      "meanFirstEntrySeconds": 183.41,
+      "meanClosestGapM": 16.16,
+      "meanWetSeconds": 199.57,
+      "meanPeakWater": 319.71,
+      "meanRepairs": 0,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": {
+          "time": 225,
+          "x": 568,
+          "y": 1542,
+          "trafficBlocked": true
+        },
+        "closestGapM": 0,
+        "end": {
+          "time": 323,
+          "x": 611,
+          "y": 1662,
+          "inside": true
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "not requested",
+        "started": null,
+        "completed": null,
+        "repairs": 0,
+        "kitsLeft": 0,
+        "wet": 204,
+        "peak": 333
+      }
+    },
+    {
+      "crew": "Extra hands",
+      "route": "North passage",
+      "policy": "patch then repair",
+      "workshopIncident": 1,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 128,
+      "afloat": 128,
+      "entered": 117,
+      "enteredWhileBlocked": 47,
+      "afloatInsideAtTimeout": 117,
+      "meanFirstEntrySeconds": 212.41,
+      "meanClosestGapM": 13.88,
+      "meanWetSeconds": 123.66,
+      "meanPeakWater": 101.7,
+      "meanRepairs": 1,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 76,
+        "lostAfloat": 0,
+        "gainedEntry": 10,
+        "lostEntry": 8
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": {
+          "time": 285,
+          "x": 568,
+          "y": 1542,
+          "trafficBlocked": false
+        },
+        "closestGapM": 0,
+        "end": {
+          "time": 330,
+          "x": 611,
+          "y": 1662,
+          "inside": true
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "accepted",
+        "started": 71,
+        "completed": 116,
+        "repairs": 1,
+        "kitsLeft": 0,
+        "wet": 127,
+        "peak": 102
+      }
+    },
+    {
+      "crew": "Extra hands",
+      "route": "North passage",
+      "policy": "patch then repair",
+      "workshopIncident": 2,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 128,
+      "afloat": 128,
+      "entered": 115,
+      "enteredWhileBlocked": 57,
+      "afloatInsideAtTimeout": 115,
+      "meanFirstEntrySeconds": 186.4,
+      "meanClosestGapM": 23.98,
+      "meanWetSeconds": 206.66,
+      "meanPeakWater": 143,
+      "meanRepairs": 1,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 76,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": {
+          "time": 225,
+          "x": 568,
+          "y": 1542,
+          "trafficBlocked": true
+        },
+        "closestGapM": 0,
+        "end": {
+          "time": 330,
+          "x": 611,
+          "y": 1662,
+          "inside": true
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "accepted",
+        "started": 155,
+        "completed": 200,
+        "repairs": 1,
+        "kitsLeft": 0,
+        "wet": 210,
+        "peak": 143
+      }
+    },
+    {
+      "crew": "Extra hands",
+      "route": "North passage",
+      "policy": "patch then repair",
+      "workshopIncident": 3,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 86,
+      "afloat": 52,
+      "entered": 115,
+      "enteredWhileBlocked": 59,
+      "afloatInsideAtTimeout": 49,
+      "meanFirstEntrySeconds": 183.41,
+      "meanClosestGapM": 16.16,
+      "meanWetSeconds": 199.57,
+      "meanPeakWater": 319.71,
+      "meanRepairs": 0,
+      "meanKitsLeft": 0.67,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": {
+          "time": 225,
+          "x": 568,
+          "y": 1542,
+          "trafficBlocked": true
+        },
+        "closestGapM": 0,
+        "end": {
+          "time": 323,
+          "x": 611,
+          "y": 1662,
+          "inside": true
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "accepted",
+        "started": 239,
+        "completed": 284,
+        "repairs": 0,
+        "kitsLeft": 1,
+        "wet": 204,
+        "peak": 333
+      }
+    },
+    {
+      "crew": "Extra hands",
+      "route": "Outer reach",
+      "policy": "patch then repair",
+      "workshopIncident": null,
+      "runs": 128,
+      "jobs": {
+        "not requested": 128
+      },
+      "completed": 0,
+      "afloat": 52,
+      "entered": 116,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 50,
+      "meanFirstEntrySeconds": 190.88,
+      "meanClosestGapM": 17.79,
+      "meanWetSeconds": 199.57,
+      "meanPeakWater": 319.71,
+      "meanRepairs": 0,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 0,
+        "onlyOuterEntered": 1
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": {
+          "time": 240,
+          "x": -392,
+          "y": 1704,
+          "trafficBlocked": false
+        },
+        "closestGapM": 0,
+        "end": {
+          "time": 323,
+          "x": -425,
+          "y": 1827,
+          "inside": true
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "not requested",
+        "started": null,
+        "completed": null,
+        "repairs": 0,
+        "kitsLeft": 0,
+        "wet": 204,
+        "peak": 333
+      }
+    },
+    {
+      "crew": "Extra hands",
+      "route": "Outer reach",
+      "policy": "patch then repair",
+      "workshopIncident": 1,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 128,
+      "afloat": 128,
+      "entered": 118,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 118,
+      "meanFirstEntrySeconds": 218.55,
+      "meanClosestGapM": 16.48,
+      "meanWetSeconds": 123.66,
+      "meanPeakWater": 101.7,
+      "meanRepairs": 1,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 76,
+        "lostAfloat": 0,
+        "gainedEntry": 9,
+        "lostEntry": 7
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 0,
+        "onlyOuterEntered": 1
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": {
+          "time": 300,
+          "x": -392,
+          "y": 1704,
+          "trafficBlocked": false
+        },
+        "closestGapM": 0,
+        "end": {
+          "time": 330,
+          "x": -425,
+          "y": 1827,
+          "inside": true
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "accepted",
+        "started": 71,
+        "completed": 116,
+        "repairs": 1,
+        "kitsLeft": 0,
+        "wet": 127,
+        "peak": 102
+      }
+    },
+    {
+      "crew": "Extra hands",
+      "route": "Outer reach",
+      "policy": "patch then repair",
+      "workshopIncident": 2,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 128,
+      "afloat": 128,
+      "entered": 114,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 114,
+      "meanFirstEntrySeconds": 193.08,
+      "meanClosestGapM": 25.61,
+      "meanWetSeconds": 206.66,
+      "meanPeakWater": 143,
+      "meanRepairs": 1,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 76,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 2
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 1,
+        "onlyOuterEntered": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": {
+          "time": 240,
+          "x": -392,
+          "y": 1704,
+          "trafficBlocked": false
+        },
+        "closestGapM": 0,
+        "end": {
+          "time": 330,
+          "x": -423,
+          "y": 1819,
+          "inside": true
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "accepted",
+        "started": 155,
+        "completed": 200,
+        "repairs": 1,
+        "kitsLeft": 0,
+        "wet": 210,
+        "peak": 143
+      }
+    },
+    {
+      "crew": "Extra hands",
+      "route": "Outer reach",
+      "policy": "patch then repair",
+      "workshopIncident": 3,
+      "runs": 128,
+      "jobs": {
+        "accepted": 128
+      },
+      "completed": 86,
+      "afloat": 52,
+      "entered": 116,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 50,
+      "meanFirstEntrySeconds": 190.88,
+      "meanClosestGapM": 17.79,
+      "meanWetSeconds": 199.57,
+      "meanPeakWater": 319.71,
+      "meanRepairs": 0,
+      "meanKitsLeft": 0.67,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 0,
+        "onlyOuterEntered": 1
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": {
+          "time": 240,
+          "x": -392,
+          "y": 1704,
+          "trafficBlocked": false
+        },
+        "closestGapM": 0,
+        "end": {
+          "time": 323,
+          "x": -425,
+          "y": 1827,
+          "inside": true
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "accepted",
+        "started": 239,
+        "completed": 284,
+        "repairs": 0,
+        "kitsLeft": 1,
+        "wet": 204,
+        "peak": 333
+      }
+    },
+    {
+      "crew": "Extra stores",
+      "route": "North passage",
+      "policy": "pump",
+      "workshopIncident": null,
+      "runs": 128,
+      "jobs": {
+        "not requested": 128
+      },
+      "completed": 0,
+      "afloat": 52,
+      "entered": 49,
+      "enteredWhileBlocked": 21,
+      "afloatInsideAtTimeout": 25,
+      "meanFirstEntrySeconds": 217.14,
+      "meanClosestGapM": 222.91,
+      "meanWetSeconds": 78.57,
+      "meanPeakWater": 549.99,
+      "meanRepairs": 0,
+      "meanKitsLeft": 3,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": null,
+        "closestGapM": 486,
+        "end": {
+          "time": 323,
+          "x": 399,
+          "y": 1079,
+          "inside": false
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "not requested",
+        "started": null,
+        "completed": null,
+        "repairs": 0,
+        "kitsLeft": 3,
+        "wet": 83,
+        "peak": 581
+      }
+    },
+    {
+      "crew": "Extra stores",
+      "route": "North passage",
+      "policy": "pump",
+      "workshopIncident": 1,
+      "runs": 128,
+      "jobs": {
+        "insufficient crew time": 128
+      },
+      "completed": 0,
+      "afloat": 52,
+      "entered": 49,
+      "enteredWhileBlocked": 21,
+      "afloatInsideAtTimeout": 25,
+      "meanFirstEntrySeconds": 217.14,
+      "meanClosestGapM": 222.91,
+      "meanWetSeconds": 78.57,
+      "meanPeakWater": 549.99,
+      "meanRepairs": 0,
+      "meanKitsLeft": 3,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": null,
+        "closestGapM": 486,
+        "end": {
+          "time": 323,
+          "x": 399,
+          "y": 1079,
+          "inside": false
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "insufficient crew time",
+        "started": null,
+        "completed": null,
+        "repairs": 0,
+        "kitsLeft": 3,
+        "wet": 83,
+        "peak": 581
+      }
+    },
+    {
+      "crew": "Extra stores",
+      "route": "North passage",
+      "policy": "pump",
+      "workshopIncident": 2,
+      "runs": 128,
+      "jobs": {
+        "insufficient crew time": 128
+      },
+      "completed": 0,
+      "afloat": 52,
+      "entered": 49,
+      "enteredWhileBlocked": 21,
+      "afloatInsideAtTimeout": 25,
+      "meanFirstEntrySeconds": 217.14,
+      "meanClosestGapM": 222.91,
+      "meanWetSeconds": 78.57,
+      "meanPeakWater": 549.99,
+      "meanRepairs": 0,
+      "meanKitsLeft": 3,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": null,
+        "closestGapM": 486,
+        "end": {
+          "time": 323,
+          "x": 399,
+          "y": 1079,
+          "inside": false
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "insufficient crew time",
+        "started": null,
+        "completed": null,
+        "repairs": 0,
+        "kitsLeft": 3,
+        "wet": 83,
+        "peak": 581
+      }
+    },
+    {
+      "crew": "Extra stores",
+      "route": "North passage",
+      "policy": "pump",
+      "workshopIncident": 3,
+      "runs": 128,
+      "jobs": {
+        "insufficient crew time": 128
+      },
+      "completed": 0,
+      "afloat": 52,
+      "entered": 49,
+      "enteredWhileBlocked": 21,
+      "afloatInsideAtTimeout": 25,
+      "meanFirstEntrySeconds": 217.14,
+      "meanClosestGapM": 222.91,
+      "meanWetSeconds": 78.57,
+      "meanPeakWater": 549.99,
+      "meanRepairs": 0,
+      "meanKitsLeft": 3,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": null,
+        "closestGapM": 486,
+        "end": {
+          "time": 323,
+          "x": 399,
+          "y": 1079,
+          "inside": false
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "insufficient crew time",
+        "started": null,
+        "completed": null,
+        "repairs": 0,
+        "kitsLeft": 3,
+        "wet": 83,
+        "peak": 581
+      }
+    },
+    {
+      "crew": "Extra stores",
+      "route": "Outer reach",
+      "policy": "pump",
+      "workshopIncident": null,
+      "runs": 128,
+      "jobs": {
+        "not requested": 128
+      },
+      "completed": 0,
+      "afloat": 52,
+      "entered": 49,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 27,
+      "meanFirstEntrySeconds": 223.57,
+      "meanClosestGapM": 247.39,
+      "meanWetSeconds": 78.57,
+      "meanPeakWater": 549.99,
+      "meanRepairs": 0,
+      "meanKitsLeft": 3,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 6,
+        "onlyOuterEntered": 6
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": null,
+        "closestGapM": 613,
+        "end": {
+          "time": 323,
+          "x": -230,
+          "y": 1110,
+          "inside": false
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "not requested",
+        "started": null,
+        "completed": null,
+        "repairs": 0,
+        "kitsLeft": 3,
+        "wet": 83,
+        "peak": 581
+      }
+    },
+    {
+      "crew": "Extra stores",
+      "route": "Outer reach",
+      "policy": "pump",
+      "workshopIncident": 1,
+      "runs": 128,
+      "jobs": {
+        "insufficient crew time": 128
+      },
+      "completed": 0,
+      "afloat": 52,
+      "entered": 49,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 27,
+      "meanFirstEntrySeconds": 223.57,
+      "meanClosestGapM": 247.39,
+      "meanWetSeconds": 78.57,
+      "meanPeakWater": 549.99,
+      "meanRepairs": 0,
+      "meanKitsLeft": 3,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 6,
+        "onlyOuterEntered": 6
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": null,
+        "closestGapM": 613,
+        "end": {
+          "time": 323,
+          "x": -230,
+          "y": 1110,
+          "inside": false
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "insufficient crew time",
+        "started": null,
+        "completed": null,
+        "repairs": 0,
+        "kitsLeft": 3,
+        "wet": 83,
+        "peak": 581
+      }
+    },
+    {
+      "crew": "Extra stores",
+      "route": "Outer reach",
+      "policy": "pump",
+      "workshopIncident": 2,
+      "runs": 128,
+      "jobs": {
+        "insufficient crew time": 128
+      },
+      "completed": 0,
+      "afloat": 52,
+      "entered": 49,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 27,
+      "meanFirstEntrySeconds": 223.57,
+      "meanClosestGapM": 247.39,
+      "meanWetSeconds": 78.57,
+      "meanPeakWater": 549.99,
+      "meanRepairs": 0,
+      "meanKitsLeft": 3,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 6,
+        "onlyOuterEntered": 6
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": null,
+        "closestGapM": 613,
+        "end": {
+          "time": 323,
+          "x": -230,
+          "y": 1110,
+          "inside": false
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "insufficient crew time",
+        "started": null,
+        "completed": null,
+        "repairs": 0,
+        "kitsLeft": 3,
+        "wet": 83,
+        "peak": 581
+      }
+    },
+    {
+      "crew": "Extra stores",
+      "route": "Outer reach",
+      "policy": "pump",
+      "workshopIncident": 3,
+      "runs": 128,
+      "jobs": {
+        "insufficient crew time": 128
+      },
+      "completed": 0,
+      "afloat": 52,
+      "entered": 49,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 27,
+      "meanFirstEntrySeconds": 223.57,
+      "meanClosestGapM": 247.39,
+      "meanWetSeconds": 78.57,
+      "meanPeakWater": 549.99,
+      "meanRepairs": 0,
+      "meanKitsLeft": 3,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 6,
+        "onlyOuterEntered": 6
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": null,
+        "closestGapM": 613,
+        "end": {
+          "time": 323,
+          "x": -230,
+          "y": 1110,
+          "inside": false
+        },
+        "afloat": false,
+        "incidents": [
+          71,
+          155,
+          239
+        ],
+        "workshop": "insufficient crew time",
+        "started": null,
+        "completed": null,
+        "repairs": 0,
+        "kitsLeft": 3,
+        "wet": 83,
+        "peak": 581
+      }
+    },
+    {
+      "crew": "Extra stores",
+      "route": "North passage",
+      "policy": "repair",
+      "workshopIncident": null,
+      "runs": 128,
+      "jobs": {
+        "not requested": 128
+      },
+      "completed": 0,
+      "afloat": 128,
+      "entered": 42,
+      "enteredWhileBlocked": 17,
+      "afloatInsideAtTimeout": 42,
+      "meanFirstEntrySeconds": 228.76,
+      "meanClosestGapM": 252.97,
+      "meanWetSeconds": 7.52,
+      "meanPeakWater": 7.52,
+      "meanRepairs": 3,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": null,
+        "closestGapM": 524,
+        "end": {
+          "time": 330,
+          "x": 386,
+          "y": 1043,
+          "inside": false
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "not requested",
+        "started": null,
+        "completed": null,
+        "repairs": 3,
+        "kitsLeft": 0,
+        "wet": 6,
+        "peak": 6
+      }
+    },
+    {
+      "crew": "Extra stores",
+      "route": "North passage",
+      "policy": "repair",
+      "workshopIncident": 1,
+      "runs": 128,
+      "jobs": {
+        "insufficient crew time": 128
+      },
+      "completed": 0,
+      "afloat": 128,
+      "entered": 42,
+      "enteredWhileBlocked": 17,
+      "afloatInsideAtTimeout": 42,
+      "meanFirstEntrySeconds": 228.76,
+      "meanClosestGapM": 252.97,
+      "meanWetSeconds": 7.52,
+      "meanPeakWater": 7.52,
+      "meanRepairs": 3,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": null,
+        "closestGapM": 524,
+        "end": {
+          "time": 330,
+          "x": 386,
+          "y": 1043,
+          "inside": false
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "insufficient crew time",
+        "started": null,
+        "completed": null,
+        "repairs": 3,
+        "kitsLeft": 0,
+        "wet": 6,
+        "peak": 6
+      }
+    },
+    {
+      "crew": "Extra stores",
+      "route": "North passage",
+      "policy": "repair",
+      "workshopIncident": 2,
+      "runs": 128,
+      "jobs": {
+        "insufficient crew time": 128
+      },
+      "completed": 0,
+      "afloat": 128,
+      "entered": 42,
+      "enteredWhileBlocked": 17,
+      "afloatInsideAtTimeout": 42,
+      "meanFirstEntrySeconds": 228.76,
+      "meanClosestGapM": 252.97,
+      "meanWetSeconds": 7.52,
+      "meanPeakWater": 7.52,
+      "meanRepairs": 3,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": null,
+        "closestGapM": 524,
+        "end": {
+          "time": 330,
+          "x": 386,
+          "y": 1043,
+          "inside": false
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "insufficient crew time",
+        "started": null,
+        "completed": null,
+        "repairs": 3,
+        "kitsLeft": 0,
+        "wet": 6,
+        "peak": 6
+      }
+    },
+    {
+      "crew": "Extra stores",
+      "route": "North passage",
+      "policy": "repair",
+      "workshopIncident": 3,
+      "runs": 128,
+      "jobs": {
+        "insufficient crew time": 128
+      },
+      "completed": 0,
+      "afloat": 128,
+      "entered": 42,
+      "enteredWhileBlocked": 17,
+      "afloatInsideAtTimeout": 42,
+      "meanFirstEntrySeconds": 228.76,
+      "meanClosestGapM": 252.97,
+      "meanWetSeconds": 7.52,
+      "meanPeakWater": 7.52,
+      "meanRepairs": 3,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": null,
+        "closestGapM": 524,
+        "end": {
+          "time": 330,
+          "x": 386,
+          "y": 1043,
+          "inside": false
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "insufficient crew time",
+        "started": null,
+        "completed": null,
+        "repairs": 3,
+        "kitsLeft": 0,
+        "wet": 6,
+        "peak": 6
+      }
+    },
+    {
+      "crew": "Extra stores",
+      "route": "Outer reach",
+      "policy": "repair",
+      "workshopIncident": null,
+      "runs": 128,
+      "jobs": {
+        "not requested": 128
+      },
+      "completed": 0,
+      "afloat": 128,
+      "entered": 41,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 41,
+      "meanFirstEntrySeconds": 235.68,
+      "meanClosestGapM": 275.25,
+      "meanWetSeconds": 7.52,
+      "meanPeakWater": 7.52,
+      "meanRepairs": 3,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 1,
+        "onlyOuterEntered": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": null,
+        "closestGapM": 651,
+        "end": {
+          "time": 330,
+          "x": -220,
+          "y": 1073,
+          "inside": false
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "not requested",
+        "started": null,
+        "completed": null,
+        "repairs": 3,
+        "kitsLeft": 0,
+        "wet": 6,
+        "peak": 6
+      }
+    },
+    {
+      "crew": "Extra stores",
+      "route": "Outer reach",
+      "policy": "repair",
+      "workshopIncident": 1,
+      "runs": 128,
+      "jobs": {
+        "insufficient crew time": 128
+      },
+      "completed": 0,
+      "afloat": 128,
+      "entered": 41,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 41,
+      "meanFirstEntrySeconds": 235.68,
+      "meanClosestGapM": 275.25,
+      "meanWetSeconds": 7.52,
+      "meanPeakWater": 7.52,
+      "meanRepairs": 3,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 1,
+        "onlyOuterEntered": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": null,
+        "closestGapM": 651,
+        "end": {
+          "time": 330,
+          "x": -220,
+          "y": 1073,
+          "inside": false
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "insufficient crew time",
+        "started": null,
+        "completed": null,
+        "repairs": 3,
+        "kitsLeft": 0,
+        "wet": 6,
+        "peak": 6
+      }
+    },
+    {
+      "crew": "Extra stores",
+      "route": "Outer reach",
+      "policy": "repair",
+      "workshopIncident": 2,
+      "runs": 128,
+      "jobs": {
+        "insufficient crew time": 128
+      },
+      "completed": 0,
+      "afloat": 128,
+      "entered": 41,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 41,
+      "meanFirstEntrySeconds": 235.68,
+      "meanClosestGapM": 275.25,
+      "meanWetSeconds": 7.52,
+      "meanPeakWater": 7.52,
+      "meanRepairs": 3,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 1,
+        "onlyOuterEntered": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": null,
+        "closestGapM": 651,
+        "end": {
+          "time": 330,
+          "x": -220,
+          "y": 1073,
+          "inside": false
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "insufficient crew time",
+        "started": null,
+        "completed": null,
+        "repairs": 3,
+        "kitsLeft": 0,
+        "wet": 6,
+        "peak": 6
+      }
+    },
+    {
+      "crew": "Extra stores",
+      "route": "Outer reach",
+      "policy": "repair",
+      "workshopIncident": 3,
+      "runs": 128,
+      "jobs": {
+        "insufficient crew time": 128
+      },
+      "completed": 0,
+      "afloat": 128,
+      "entered": 41,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 41,
+      "meanFirstEntrySeconds": 235.68,
+      "meanClosestGapM": 275.25,
+      "meanWetSeconds": 7.52,
+      "meanPeakWater": 7.52,
+      "meanRepairs": 3,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 1,
+        "onlyOuterEntered": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": null,
+        "closestGapM": 651,
+        "end": {
+          "time": 330,
+          "x": -220,
+          "y": 1073,
+          "inside": false
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "insufficient crew time",
+        "started": null,
+        "completed": null,
+        "repairs": 3,
+        "kitsLeft": 0,
+        "wet": 6,
+        "peak": 6
+      }
+    },
+    {
+      "crew": "Extra stores",
+      "route": "North passage",
+      "policy": "patch then repair",
+      "workshopIncident": null,
+      "runs": 128,
+      "jobs": {
+        "not requested": 128
+      },
+      "completed": 0,
+      "afloat": 128,
+      "entered": 85,
+      "enteredWhileBlocked": 36,
+      "afloatInsideAtTimeout": 85,
+      "meanFirstEntrySeconds": 193.93,
+      "meanClosestGapM": 72.84,
+      "meanWetSeconds": 44.52,
+      "meanPeakWater": 30,
+      "meanRepairs": 2,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": null,
+        "closestGapM": 166,
+        "end": {
+          "time": 330,
+          "x": 508,
+          "y": 1379,
+          "inside": false
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "not requested",
+        "started": null,
+        "completed": null,
+        "repairs": 2,
+        "kitsLeft": 0,
+        "wet": 43,
+        "peak": 30
+      }
+    },
+    {
+      "crew": "Extra stores",
+      "route": "North passage",
+      "policy": "patch then repair",
+      "workshopIncident": 1,
+      "runs": 128,
+      "jobs": {
+        "insufficient crew time": 128
+      },
+      "completed": 0,
+      "afloat": 128,
+      "entered": 85,
+      "enteredWhileBlocked": 36,
+      "afloatInsideAtTimeout": 85,
+      "meanFirstEntrySeconds": 193.93,
+      "meanClosestGapM": 72.84,
+      "meanWetSeconds": 44.52,
+      "meanPeakWater": 30,
+      "meanRepairs": 2,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": null,
+        "closestGapM": 166,
+        "end": {
+          "time": 330,
+          "x": 508,
+          "y": 1379,
+          "inside": false
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "insufficient crew time",
+        "started": null,
+        "completed": null,
+        "repairs": 2,
+        "kitsLeft": 0,
+        "wet": 43,
+        "peak": 30
+      }
+    },
+    {
+      "crew": "Extra stores",
+      "route": "North passage",
+      "policy": "patch then repair",
+      "workshopIncident": 2,
+      "runs": 128,
+      "jobs": {
+        "insufficient crew time": 128
+      },
+      "completed": 0,
+      "afloat": 128,
+      "entered": 85,
+      "enteredWhileBlocked": 36,
+      "afloatInsideAtTimeout": 85,
+      "meanFirstEntrySeconds": 193.93,
+      "meanClosestGapM": 72.84,
+      "meanWetSeconds": 44.52,
+      "meanPeakWater": 30,
+      "meanRepairs": 2,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": null,
+        "closestGapM": 166,
+        "end": {
+          "time": 330,
+          "x": 508,
+          "y": 1379,
+          "inside": false
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "insufficient crew time",
+        "started": null,
+        "completed": null,
+        "repairs": 2,
+        "kitsLeft": 0,
+        "wet": 43,
+        "peak": 30
+      }
+    },
+    {
+      "crew": "Extra stores",
+      "route": "North passage",
+      "policy": "patch then repair",
+      "workshopIncident": 3,
+      "runs": 128,
+      "jobs": {
+        "insufficient crew time": 128
+      },
+      "completed": 0,
+      "afloat": 128,
+      "entered": 85,
+      "enteredWhileBlocked": 36,
+      "afloatInsideAtTimeout": 85,
+      "meanFirstEntrySeconds": 193.93,
+      "meanClosestGapM": 72.84,
+      "meanWetSeconds": 44.52,
+      "meanPeakWater": 30,
+      "meanRepairs": 2,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "North passage",
+          "x": 678,
+          "y": 1845,
+          "radius": 330
+        },
+        "entry": null,
+        "closestGapM": 166,
+        "end": {
+          "time": 330,
+          "x": 508,
+          "y": 1379,
+          "inside": false
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "insufficient crew time",
+        "started": null,
+        "completed": null,
+        "repairs": 2,
+        "kitsLeft": 0,
+        "wet": 43,
+        "peak": 30
+      }
+    },
+    {
+      "crew": "Extra stores",
+      "route": "Outer reach",
+      "policy": "patch then repair",
+      "workshopIncident": null,
+      "runs": 128,
+      "jobs": {
+        "not requested": 128
+      },
+      "completed": 0,
+      "afloat": 128,
+      "entered": 85,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 85,
+      "meanFirstEntrySeconds": 201.04,
+      "meanClosestGapM": 85.34,
+      "meanWetSeconds": 44.52,
+      "meanPeakWater": 30,
+      "meanRepairs": 2,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 0,
+        "onlyOuterEntered": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": null,
+        "closestGapM": 293,
+        "end": {
+          "time": 330,
+          "x": -314,
+          "y": 1418,
+          "inside": false
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "not requested",
+        "started": null,
+        "completed": null,
+        "repairs": 2,
+        "kitsLeft": 0,
+        "wet": 43,
+        "peak": 30
+      }
+    },
+    {
+      "crew": "Extra stores",
+      "route": "Outer reach",
+      "policy": "patch then repair",
+      "workshopIncident": 1,
+      "runs": 128,
+      "jobs": {
+        "insufficient crew time": 128
+      },
+      "completed": 0,
+      "afloat": 128,
+      "entered": 85,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 85,
+      "meanFirstEntrySeconds": 201.04,
+      "meanClosestGapM": 85.34,
+      "meanWetSeconds": 44.52,
+      "meanPeakWater": 30,
+      "meanRepairs": 2,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 0,
+        "onlyOuterEntered": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": null,
+        "closestGapM": 293,
+        "end": {
+          "time": 330,
+          "x": -314,
+          "y": 1418,
+          "inside": false
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "insufficient crew time",
+        "started": null,
+        "completed": null,
+        "repairs": 2,
+        "kitsLeft": 0,
+        "wet": 43,
+        "peak": 30
+      }
+    },
+    {
+      "crew": "Extra stores",
+      "route": "Outer reach",
+      "policy": "patch then repair",
+      "workshopIncident": 2,
+      "runs": 128,
+      "jobs": {
+        "insufficient crew time": 128
+      },
+      "completed": 0,
+      "afloat": 128,
+      "entered": 85,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 85,
+      "meanFirstEntrySeconds": 201.04,
+      "meanClosestGapM": 85.34,
+      "meanWetSeconds": 44.52,
+      "meanPeakWater": 30,
+      "meanRepairs": 2,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 0,
+        "onlyOuterEntered": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": null,
+        "closestGapM": 293,
+        "end": {
+          "time": 330,
+          "x": -314,
+          "y": 1418,
+          "inside": false
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "insufficient crew time",
+        "started": null,
+        "completed": null,
+        "repairs": 2,
+        "kitsLeft": 0,
+        "wet": 43,
+        "peak": 30
+      }
+    },
+    {
+      "crew": "Extra stores",
+      "route": "Outer reach",
+      "policy": "patch then repair",
+      "workshopIncident": 3,
+      "runs": 128,
+      "jobs": {
+        "insufficient crew time": 128
+      },
+      "completed": 0,
+      "afloat": 128,
+      "entered": 85,
+      "enteredWhileBlocked": 0,
+      "afloatInsideAtTimeout": 85,
+      "meanFirstEntrySeconds": 201.04,
+      "meanClosestGapM": 85.34,
+      "meanWetSeconds": 44.52,
+      "meanPeakWater": 30,
+      "meanRepairs": 2,
+      "meanKitsLeft": 0,
+      "vsNoSupport": {
+        "gainedAfloat": 0,
+        "lostAfloat": 0,
+        "gainedEntry": 0,
+        "lostEntry": 0
+      },
+      "vsNorth": {
+        "differentSurvival": 0,
+        "onlyNorthEntered": 0,
+        "onlyOuterEntered": 0
+      },
+      "sample": {
+        "seed": 257,
+        "gate": {
+          "name": "Outer reach",
+          "x": -467,
+          "y": 1981,
+          "radius": 290
+        },
+        "entry": null,
+        "closestGapM": 293,
+        "end": {
+          "time": 330,
+          "x": -314,
+          "y": 1418,
+          "inside": false
+        },
+        "afloat": true,
+        "incidents": [
+          71,
+          155,
+          239,
+          323
+        ],
+        "workshop": "insufficient crew time",
+        "started": null,
+        "completed": null,
+        "repairs": 2,
+        "kitsLeft": 0,
+        "wet": 43,
+        "peak": 30
+      }
+    }
+  ]
+}

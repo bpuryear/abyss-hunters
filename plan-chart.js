@@ -26,7 +26,7 @@ export function planChart(plan,outer){
     const distance=(d/1000).toFixed(2)+' km'
     return `<g fill="${color}" stroke="${color}">
       <path d="M${round(ox+u*13)} ${round(oy+v*13)}L${round(x-u*r)} ${round(y-v*r)}" fill="none"
-        stroke-width="${active?2:1.3}" ${active?'':'stroke-dasharray="5 5" opacity=".65"'}/>
+        stroke-width="${active?2:1.3}" ${active?'stroke-dasharray="6 4"':'stroke-dasharray="5 5" opacity=".65"'}/>
       <circle cx="${x}" cy="${y}" r="${r}" fill-opacity="${active?.105:.025}" stroke-width="${active?1.8:1.2}"
         ${active?'':'stroke-dasharray="5 4" stroke-opacity=".8"'}/>
       <g transform="translate(${x} ${y})">
@@ -38,12 +38,19 @@ export function planChart(plan,outer){
       <text x="${tx}" y="${ty+25}" text-anchor="${left?'start':'end'}" stroke="none" font-family="IBM Plex Mono,monospace" font-size="13">${distance}</text>
     </g>`
   }
+  const trail=plan.opening?.points.filter(p=>p.t<=Math.min(360,plan.opening.entry||Infinity))
+  const course=trail?.length?`<g fill="${mint}">
+    <path d="M${ox} ${oy}${trail.map(p=>'L'+round(ox+p.x*scale)+' '+round(oy-p.y*scale)).join('')}" stroke="${mint}" fill="none" stroke-width="2.5"/>
+    <circle cx="${round(ox+trail.at(-1).x*scale)}" cy="${round(oy-trail.at(-1).y*scale)}" r="3"/>
+    <path d="M15 18h20" stroke="${mint}" stroke-width="2.5"/><text x="42" y="23" font-size="13">Course · ${trail.at(-1).t} s</text>
+    <path d="M202 18h23" stroke="${gold}" stroke-width="2" stroke-dasharray="6 4"/><text x="230" y="23" font-size="13" fill="${gold}">Direct route</text>
+  </g>`:''
   return `<svg viewBox="0 0 364 295" role="img" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto"
     font-family="Libre Franklin,sans-serif" aria-label="Return options from Sable, north up. ${escape((outer?alternate:main).name)} selected.">
     <rect width="364" height="295" fill="${ink}"/>
     <path d="${grid}" stroke="#416267" stroke-opacity=".52"/>
     <path d="${ticks}" stroke="#63868a" stroke-opacity=".7"/>
-    ${gate(alternate,true)}${gate(main,false)}
+    ${gate(alternate,true)}${gate(main,false)}${course}
     <g transform="translate(${ox} ${oy})" stroke="${mint}" fill="${mint}">
       <circle r="8" fill="${ink}" stroke-width="1.6"/><circle r="2.5"/>
       <path d="M-13 0h7M6 0h7M0 6v7"/>

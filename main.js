@@ -815,7 +815,7 @@ function replay(){
   if(s.single){
     const offshore=s.battle.civilianCrossing?'crossing':s.battle.legacyOcean?'ocean41':s.battle.bluewater?'ocean':!!s.battle.offshore,planned=offshore||inputs[0]?.[1]==='plan'
     const code=planned?inputs[0][2]:0
-    return actions.single(s.battle.c.seed,!!(code%2),Math.floor(code/2),planned,offshore)
+    return actions.single(s.battle.c.seed,!!(code%2),Math.floor(code/2),planned,offshore,planned?inputs[0][3]:undefined)
   }
   start(s.battle?sortie(s.battle.c,s.battle.index):s.operation?nextPatrol({...s.operation.prior,result:'win'},s.operation.refit):create(s.seed))
 }
@@ -837,7 +837,8 @@ function departure(state=s,journal=inputs){
   const planned=state.battle.offshore||journal[0]?.[1]==='plan'
   const code=planned?journal[0][2]:0
   const prefix=!planned&&state.battle.c.seed!==1987?'Classic timing · ':''
-  return prefix+(state.battle.civilianCrossing?'Convoy crossing · ':state.battle.bluewater?'Open ocean · ':'')+(code%2?'Outer reach':'North passage')+' · '+watches[Math.floor(code/2)].name
+  const helm=planned&&journal[0][3]
+  return prefix+(state.battle.civilianCrossing?'Convoy crossing · ':state.battle.bluewater?'Open ocean · ':'')+(code%2?'Outer reach':'North passage')+' · '+watches[Math.floor(code/2)].name+(helm?' · '+helm+' helm':'')
 }
 function summary(){
   const won=s.result==='win'
@@ -1081,12 +1082,13 @@ const actions={
   ocean:()=>actions.single(1987,false,0,true,'ocean'),
   shuffleBattle:()=>actions.single(crypto.getRandomValues(new Uint32Array(1))[0],false,0,true,s.battle.civilianCrossing?'crossing':s.battle.bluewater?'ocean':true),
   planner:()=>chooseEncounter(show,actions.single),
-  single:(seed=1987,outer=false,watch=0,planned=true,offshore=true)=>{
-    const state=startEncounter(seed,outer,watch,planned,offshore)
+  single:(seed=1987,outer=false,watch=0,planned=true,offshore=true,helm)=>{
+    const state=startEncounter(seed,outer,watch,planned,offshore,helm)
     inset=true
     start(state)
     if(offshore)inputs.push([0,state.battle.civilianCrossing?'crossing':state.battle.bluewater?'ocean':'offshore',watch*2+Number(outer)])
-    else if(planned&&(seed!==1987||outer||watch))inputs.push([0,'plan',watch*2+Number(outer)])
+    else if(planned&&(seed!==1987||outer||watch||helm))inputs.push([0,'plan',watch*2+Number(outer)])
+    if(helm)inputs[0].push(helm)
     return actions.external()
   },
   enterPeriod:()=>{theatre=board(period);showTheatre()},

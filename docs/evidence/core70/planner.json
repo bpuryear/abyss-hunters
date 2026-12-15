@@ -1,0 +1,109 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "96621c630a455b10caa43913d2610d6a5e28bc9c0716516c78ecb8636f36f644",
+  "steps": [
+    {
+      "id": 0,
+      "name": "Standard",
+      "kits": 2,
+      "seconds": 60,
+      "routeChecks": [
+        [
+          "route",
+          "outer"
+        ],
+        [
+          "size",
+          "crossing"
+        ],
+        [
+          "route",
+          "north"
+        ],
+        [
+          "size",
+          "drill"
+        ]
+      ],
+      "planner": "NORWEGIAN SEA　/　1987\nOpen ocean\nConvoy crossing\nCoastal drill\nOuter reach\n2.08 km\nNorth passage\n1.94 km\nCourse · 330 s\nDirect route\nSABLE\nN\n500 m\nManual · 9 kn\nAuto · 16 kn\nManual · 9 kn · No arrival by deadline\nGale · 05:30 limit · North closed 01:33–03:07.\nAfter the objective, hold North passage for 12 s.\nFEATURED ENCOUNTERS\nCalm\n#97\nSettled\n#197\nGale\n#92\nEncounter\nRandom\nRETURN PASSAGE\nDirect at constant 16 kn\nNorth passage\n330 m radius · 03:16\nOuter reach\n290 m radius · 03:38\nREPAIR DETAIL\n1 kit per patch or repair\nStandard\n2 kits · 60s\nExtra hands\n1 kit · 90s\nExtra stores\n3 kits · 30s\nWorkshop\n45s\nBuild one kit\nQuarters\n15s\nPump wettest room\nStores\n30s\nPump across rooms\n\n60s shared. Quarters fits with either Workshop or Stores.\n\nAfter the first breach, each job runs once at most. Work pauses when its room is half flooded.\nBack\nPassage trial\nBegin battle",
+      "label": "Standard\n2 kits · 60s",
+      "clock": "01:15",
+      "header": [
+        "Main · Ready",
+        "Support available",
+        "Crew 60s left"
+      ],
+      "breach": "Sable · 01:15\nCrew ready\n2 kits left\nBoat water 0% · rising",
+      "projection": "CREW ORDERS\nCOST\nFORECAST AT 02:15\nCurrent orders\nMain · Crew ready\n10% rising · Helm leaking\nSupport\nStand by\nWorkshop · 45s\nQuarters · 15s\nStores · 30s\n60s available\nSelect a job to compare paired orders\nSupport only\nKeep main orders\nSame as current orders\nStart pumps\n4 kn max · no kit\n0% holding · Helm leaking\nPatch Helm\n30s · 4 kn · 1 kit · only patch\n0% dry · sealed\nPeak 5% at 01:45\nRepair Helm\n60s stopped · 1 kit\n0% dry · sealed\n\nPaused. Estimates exclude new damage. One patch per battle. 18s to choose after resuming."
+    },
+    {
+      "id": 1,
+      "name": "Extra hands",
+      "kits": 1,
+      "seconds": 90,
+      "routeChecks": [
+        [
+          "route",
+          "outer"
+        ],
+        [
+          "size",
+          "crossing"
+        ],
+        [
+          "route",
+          "north"
+        ],
+        [
+          "size",
+          "drill"
+        ]
+      ],
+      "planner": "NORWEGIAN SEA　/　1987\nOpen ocean\nConvoy crossing\nCoastal drill\nOuter reach\n2.08 km\nNorth passage\n1.94 km\nCourse · 330 s\nDirect route\nSABLE\nN\n500 m\nManual · 9 kn\nAuto · 16 kn\nManual · 9 kn · No arrival by deadline\nGale · 05:30 limit · North closed 01:33–03:07.\nAfter the objective, hold North passage for 12 s.\nFEATURED ENCOUNTERS\nCalm\n#97\nSettled\n#197\nGale\n#92\nEncounter\nRandom\nRETURN PASSAGE\nDirect at constant 16 kn\nNorth passage\n330 m radius · 03:16\nOuter reach\n290 m radius · 03:38\nREPAIR DETAIL\n1 kit per patch or repair\nStandard\n2 kits · 60s\nExtra hands\n1 kit · 90s\nExtra stores\n3 kits · 30s\nWorkshop\n45s\nBuild one kit\nQuarters\n15s\nPump wettest room\nStores\n30s\nPump across rooms\n\n90s shared. Budget covers all three jobs. One kit aboard.\n\nAfter the first breach, each job runs once at most. Work pauses when its room is half flooded.\nBack\nPassage trial\nBegin battle",
+      "label": "Extra hands\n1 kit · 90s",
+      "clock": "01:15",
+      "header": [
+        "Main · Ready",
+        "Support available",
+        "Crew 90s left"
+      ],
+      "breach": "Sable · 01:15\nCrew ready\n1 kit left\nBoat water 0% · rising",
+      "projection": "CREW ORDERS\nCOST\nFORECAST AT 02:15\nCurrent orders\nMain · Crew ready\n10% rising · Helm leaking\nSupport\nStand by\nWorkshop · 45s\nQuarters · 15s\nStores · 30s\n90s available\nSelect a job to compare paired orders\nSupport only\nKeep main orders\nSame as current orders\nStart pumps\n4 kn max · no kit\n0% holding · Helm leaking\nPatch Helm\n30s · 4 kn · 1 kit · only patch\n0% dry · sealed\nPeak 5% at 01:45\nRepair Helm\n60s stopped · 1 kit\n0% dry · sealed\n\nPaused. Estimates exclude new damage. One patch per battle. 18s to choose after resuming."
+    },
+    {
+      "id": 2,
+      "name": "Extra stores",
+      "kits": 3,
+      "seconds": 30,
+      "routeChecks": [
+        [
+          "route",
+          "outer"
+        ],
+        [
+          "size",
+          "crossing"
+        ],
+        [
+          "route",
+          "north"
+        ],
+        [
+          "size",
+          "drill"
+        ]
+      ],
+      "planner": "NORWEGIAN SEA　/　1987\nOpen ocean\nConvoy crossing\nCoastal drill\nOuter reach\n2.08 km\nNorth passage\n1.94 km\nCourse · 330 s\nDirect route\nSABLE\nN\n500 m\nManual · 9 kn\nAuto · 16 kn\nManual · 9 kn · No arrival by deadline\nGale · 05:30 limit · North closed 01:33–03:07.\nAfter the objective, hold North passage for 12 s.\nFEATURED ENCOUNTERS\nCalm\n#97\nSettled\n#197\nGale\n#92\nEncounter\nRandom\nRETURN PASSAGE\nDirect at constant 16 kn\nNorth passage\n330 m radius · 03:16\nOuter reach\n290 m radius · 03:38\nREPAIR DETAIL\n1 kit per patch or repair\nStandard\n2 kits · 60s\nExtra hands\n1 kit · 90s\nExtra stores\n3 kits · 30s\nWorkshop\n45s\nBuild one kit\nQuarters\n15s\nPump wettest room\nStores\n30s\nPump across rooms\n\n30s shared. Choose Stores or Quarters. Workshop needs 15s more.\n\nAfter the first breach, each job runs once at most. Work pauses when its room is half flooded.\nBack\nPassage trial\nBegin battle",
+      "label": "Extra stores\n3 kits · 30s",
+      "clock": "01:15",
+      "header": [
+        "Main · Ready",
+        "Support available",
+        "Crew 30s left"
+      ],
+      "breach": "Sable · 01:15\nCrew ready\n3 kits left\nBoat water 0% · rising",
+      "projection": "CREW ORDERS\nCOST\nFORECAST AT 02:15\nCurrent orders\nMain · Crew ready\n10% rising · Helm leaking\nSupport\nStand by\nQuarters · 15s\nStores · 30s\n30s available\nSelect a job to compare paired orders\nSupport only\nKeep main orders\nSame as current orders\nStart pumps\n4 kn max · no kit\n0% holding · Helm leaking\nPatch Helm\n30s · 4 kn · 1 kit · only patch\n0% dry · sealed\nPeak 5% at 01:45\nRepair Helm\n60s stopped · 1 kit\n0% dry · sealed\n\nPaused. Estimates exclude new damage. One patch per battle. 18s to choose after resuming."
+    }
+  ],
+  "errors": []
+}
