@@ -842,3 +842,22 @@ OUT=/tmp/inset73 node tools/inset68.mjs
 ```
 
 415 tests passed including hull projections across 42 combinations and ocean coverage checks. Standalone made zero external requests. [33 legacy checks](evidence/core73/legacy.txt) passed. Chromium 156 with SwiftShader passed [1280](evidence/core73/formation.json) and [1152](evidence/core73/narrow/formation.json) by 720, covering inset sizes, label access, chart and ordinary photo return, member switching and clock and helm preservation. Independent [10-step framing](evidence/core73/frame.json) and [21-step inset](evidence/core73/inset.json) runs recorded no errors. No M2 timing. Photo mode uses an individual vessel. Normal camera traffic culling at 1.9 km remains. This test does not establish continuous visibility between Sable and the convoy.
+
+## 0.74 · Orientation
+
+The [world study](gap51/world.md) separates judging distance from choosing a camera. The 0.73 overview could hold three ships in frame while leaving their relationship to Sable ambiguous. Including Sable in the camera fit would further shrink the tug. A reviewer estimated a 130 px single-line tag could cross the chart edge at 1152 px. We kept the original view and used two lines, a 76 px wide tag and a short leader that stays aligned when a tag shifts clear of the panels. Low labels can move above their ship.
+
+The banner measures the longest center-to-center pair. The eight-way arrow is a local screen direction from the bounding box center at sea level. North projects right and east projects down with foreshortening. Within 5 m it reads “at center”. Ship ranges use the current simulation tick, while hull animation interpolates between ticks.
+
+**Masked internal comparison** · A reviewer given only S [0.73](evidence/core73/live/formation.png) and R [0.74](evidence/core74/live/opening.png) at 1280 × 720, Crossing 145 Outer at 07:06, inferred Sable lay left in S but could not rank distances or name the widest pair. In R the reviewer correctly picked Puffin nearest (1.69 km), Fjord farthest (3.26 km), Fjord–Bergen as the 1.85 km pair and Sable to the left. R had heavier labels and lost the instruction to select a ship. The tooltip and help remain. Separate candidate critics flagged small arrows, possible confusion between north and the North waypoint, and Puffin's weak silhouette against water highlights. One agent comparison cannot establish human usability or superiority over a reference game.
+
+**Reproduce** · npm test passed 417 tests, including all eight screen directions, near-center suppression and foreshortening. npm run build and npm run offline succeeded. node tools/standalone.js reported zero external requests or script errors. node tools/legacy51.mjs passed [33 checks](evidence/core74/legacy.txt). Run with Chromium from the project root.
+
+```
+OUT=/tmp/normal74 node tools/formation73.mjs
+WIDTH=1152 OUT=/tmp/narrow74 node tools/formation73.mjs
+OUT=/tmp/live74 node tools/ranges74.mjs
+OUT=/tmp/late74 node tools/edge74.mjs
+```
+
+[Live readings](evidence/core74/live/ranges.json) · 21/21 matches on opening, five one-second steps and pause. The same harness flagged all 21 missing readings in the previous build. [Late crossing](evidence/core74/edge/edge.json) · At 16:07 on a 1152 × 720 desktop Puffin cleared the expanded chart by 6.2 px. Clicking its tag retained pause and the chart size. [Overview](evidence/core74/edge/overview.png) · [After click](evidence/core74/edge/puffin.png). [Normal](evidence/core74/formation.json) and [narrow](evidence/core74/narrow/formation.json) checks cover switching cameras and returning from chart and photo. No M2 measurement or new model assets.

@@ -31,6 +31,8 @@
 
 **Spatial continuity in 0.73** · The [formation view](../PLAYTESTS.md#073--convoy-formation) gives the civilian convoy a shared frame of reference. The cut from Sable still jumps over 11 km at the opening. Next run the [world scale study](world.md) with matched lenses. Ask players to rank the three ships by distance from Sable and locate Sable after switching views. Record errors and time to reorient with the inset open and closed. Test a north-up view if the rotation causes mistakes.
 
+**Orientation in 0.74** · In a [masked internal screenshot comparison](../PLAYTESTS.md#074--orientation) one independent reviewer could now rank ships and identify the widest pair. Check the loss of the persistent follow instruction with new players. Then test whether viewers can explain why Fjord resumes movement while Bergen still reports engine trouble in Crossing 63. The group's activity history already records job changes. Try clearer language for the existing reports before changing the simulation.
+
 # Why the current game feels thin
 
 Open ocean gives away most of the situation at the start. The roster supplies the answers, the objective is usually settled early under the tested script, and much of the remaining trip is spent executing a return. The game has detailed controls for individual moments. It rarely asks the captain to reconsider an earlier commitment.

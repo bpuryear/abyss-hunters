@@ -1,3 +1,4 @@
+import {formationGuide} from './formation.js'
 import {comparePassages,passageMarkup} from './passage-review.js'
 import {civilianReport,recentActivity} from './civilian-report.js'
 import {previewDetour,entryText} from './detour-preview.js'
@@ -460,10 +461,13 @@ function rows(el,lines,limit=lines.length){
 }
 const groupWatch=$('groupWatch')
 const tags=new Map([...$('formationLabels').children].map(el=>[el.dataset.ship,el]))
-function placeShip(ship,x,y){
+function placeShip(ship,x,y,left,right,height){
   const tag=tags.get(ship.id)
-  updateCell(tag,ship.name)
-  tag.style.transform='translate('+Math.round(x)+'px,'+Math.round(y+24)+'px) translateX(-50%)'
+  const cx=Math.max(left+44,Math.min(right-44,Math.round(x)))
+  const above=y+70>height
+  tag.classList.toggle('above',above)
+  tag.style.setProperty('--leader',Math.round(x)-cx+'px')
+  tag.style.transform='translate('+cx+'px,'+Math.round(y+(above?-24:24))+'px) translate(-50%,'+(above?'-100%':'0')+')'
 }
 const memberRows=groupWatch.querySelectorAll('[data-member]')
 function updateGroupWatch(convoy,visible){
@@ -475,6 +479,13 @@ function updateGroupWatch(convoy,visible){
     if(!visible)continue
     const member=convoy.members.find(v=>v.id===row.dataset.member)
     if(!member)continue
+    if(formation){
+      const tag=tags.get(member.id)
+      updateCell(tag.firstElementChild,member.name)
+      updateCell(tag.lastElementChild,(Math.hypot(member.x-s.x,member.y-s.y)/1000).toFixed(2)+' km')
+      const title='Follow '+member.name+' · '+tag.lastElementChild.textContent+' from Sable'
+      if(tag.title!==title)tag.title=title
+    }
     updateCell(row.children[0],member.name)
     updateCell(row.children[1],member.job==='Waiting'?'Pacing':member.job)
     updateCell(row.children[2],member.speed.toFixed(1)+' kn')
@@ -578,10 +589,9 @@ function refresh(){
       const unit=vesselFor(b.c,focusId??'Sable')
       watching.lastElementChild.textContent=watchState+(unit&&unit.kind!=='site'?' · Length '+unit.length+' m':'')
       if(formation){
-        const ships=b.convoy.members
-        const span=Math.max(...ships.flatMap(v=>ships.map(u=>Math.hypot(v.x-u.x,v.y-u.y))))
-        watching.firstElementChild.textContent='Convoy formation · '+(span/1000).toFixed(2)+' km across'
-        watching.lastElementChild.textContent='Camera north →   ·   Select a ship to follow'
+        const {pair,span,direction}=formationGuide(b.convoy.members,s)
+        watching.firstElementChild.textContent='Convoy formation · '+pair+' '+(span/1000).toFixed(2)+' km'
+        watching.lastElementChild.textContent='North → · Sable '+direction+' · Ranges to Sable'
       }
       watching.classList.toggle('urgent',(!focusId&&water.urgent)||watchState.startsWith('Flooding')||['Sinking','Damaged','Lost','Offline'].includes(watchState))
     }
@@ -1037,7 +1047,7 @@ ${s.battle.civilianCrossing?'<p>Convoy crossing · Outer reach needs 12 uninterr
 </details>
 <details><summary>Camera controls</summary>
 <p>W watches the current event. Auto camera slows to 1× two seconds before impact in External. Choose Manual camera to keep your own framing.</p>
-<p>In Open ocean, click a civilian convoy on the chart or inset, or press I for reports. Frame places both ships on the chart. Patrol clears that choice. Follow changes the exterior camera. Choose View formation to see the entire convoy. Click a ship label to return to its orbit. Drag to orbit, scroll to zoom. V switches to the chart. Space pauses. O toggles the side panel.</p>
+<p>In Open ocean, click a civilian convoy on the chart or inset, or press I for reports. Frame places both ships on the chart. Patrol clears that choice. Follow changes the exterior camera. Choose View formation to see the entire convoy. The banner names the widest pair and points toward Sable from the center. Each ship shows its distance to Sable. Click a ship label to return to its orbit. Drag to orbit, scroll to zoom. V switches to the chart. Space pauses. O toggles the side panel.</p>
 </details>
 <details><summary>Crew and damage</summary>
 <p>Press C for Combat watch. Choose Manual, Pumps or Patch for the next breach. The order applies once and remains queued outside the station. Drag the camera to take over, or turn Cinematic back on.</p>

@@ -1,0 +1,356 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "7b3141160f82f4f3069331b25e551b2aaa9fd2769907fda054f49c2d1a70c115",
+  "steps": [
+    {
+      "name": "fjord",
+      "clock": "00:00 / 22:00",
+      "watch": "WATCHING FJORD · 11.64 KM FROM SABLE\nUnder way · Cargo liner",
+      "labels": [],
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "selected": [
+        "G1"
+      ],
+      "pressed": "false",
+      "button": "View formation",
+      "map": {
+        "x": 14,
+        "y": 271.703125,
+        "width": 299.515625,
+        "height": 241.90625,
+        "top": 271.703125,
+        "right": 313.515625,
+        "bottom": 513.609375,
+        "left": 14
+      },
+      "hash": "9c9dd16b825c24b20ba30f8911345594c0e1fb0a876c89b2dfcd46a77ec12c7d"
+    },
+    {
+      "name": "formation",
+      "clock": "00:00 / 22:00",
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.38 KM\nNorth → · Sable ↓ from center · Ranges to Sable",
+      "labels": [
+        {
+          "ship": "G1",
+          "x": 738,
+          "y": 439,
+          "clear": true
+        },
+        {
+          "ship": "G2",
+          "x": 487,
+          "y": 246,
+          "clear": true
+        },
+        {
+          "ship": "G3",
+          "x": 359,
+          "y": 434,
+          "clear": true
+        }
+      ],
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "selected": [],
+      "pressed": "true",
+      "button": "Return to Fjord",
+      "map": {
+        "x": 14,
+        "y": 271.703125,
+        "width": 299.515625,
+        "height": 241.90625,
+        "top": 271.703125,
+        "right": 313.515625,
+        "bottom": 513.609375,
+        "left": 14
+      },
+      "hash": "4519d02b219be3095698be3f1e05c0bf0851f70dc8c29279909a8befacff35d8"
+    },
+    {
+      "name": "after-chart",
+      "clock": "00:00 / 22:00",
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.38 KM\nNorth → · Sable ↓ from center · Ranges to Sable",
+      "labels": [
+        {
+          "ship": "G1",
+          "x": 738,
+          "y": 439,
+          "clear": true
+        },
+        {
+          "ship": "G2",
+          "x": 487,
+          "y": 246,
+          "clear": true
+        },
+        {
+          "ship": "G3",
+          "x": 359,
+          "y": 434,
+          "clear": true
+        }
+      ],
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "selected": [],
+      "pressed": "true",
+      "button": "Return to Fjord",
+      "map": {
+        "x": 14,
+        "y": 271.703125,
+        "width": 299.515625,
+        "height": 241.90625,
+        "top": 271.703125,
+        "right": 313.515625,
+        "bottom": 513.609375,
+        "left": 14
+      },
+      "hash": "4519d02b219be3095698be3f1e05c0bf0851f70dc8c29279909a8befacff35d8"
+    },
+    {
+      "name": "after-photo",
+      "clock": "00:00 / 22:00",
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.38 KM\nNorth → · Sable ↓ from center · Ranges to Sable",
+      "labels": [
+        {
+          "ship": "G1",
+          "x": 738,
+          "y": 439,
+          "clear": true
+        },
+        {
+          "ship": "G2",
+          "x": 487,
+          "y": 246,
+          "clear": true
+        },
+        {
+          "ship": "G3",
+          "x": 359,
+          "y": 434,
+          "clear": true
+        }
+      ],
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "selected": [],
+      "pressed": "true",
+      "button": "Return to Fjord",
+      "map": {
+        "x": 14,
+        "y": 271.703125,
+        "width": 299.515625,
+        "height": 241.90625,
+        "top": 271.703125,
+        "right": 313.515625,
+        "bottom": 513.609375,
+        "left": 14
+      },
+      "hash": "cafbbb83a4b131f64ec8d16b93323899b5cb9af511add7c49be8683145faed4f"
+    },
+    {
+      "name": "formation-large",
+      "clock": "00:00 / 22:00",
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.38 KM\nNorth → · Sable ↓ from center · Ranges to Sable",
+      "labels": [
+        {
+          "ship": "G1",
+          "x": 764,
+          "y": 407,
+          "clear": true
+        },
+        {
+          "ship": "G2",
+          "x": 581,
+          "y": 264,
+          "clear": true
+        },
+        {
+          "ship": "G3",
+          "x": 493,
+          "y": 404,
+          "clear": true
+        }
+      ],
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "selected": [],
+      "pressed": "true",
+      "button": "Return to Fjord",
+      "map": {
+        "x": 14,
+        "y": 197.84375,
+        "width": 460.796875,
+        "height": 305.765625,
+        "top": 197.84375,
+        "right": 474.796875,
+        "bottom": 503.609375,
+        "left": 14
+      },
+      "hash": "585cb090b5ae4dd9242125a3d73eecbcd79d9b891322b053c0df08efc4df1119"
+    },
+    {
+      "name": "formation-hidden",
+      "clock": "00:00 / 22:00",
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.38 KM\nNorth → · Sable ↓ from center · Ranges to Sable",
+      "labels": [
+        {
+          "ship": "G1",
+          "x": 618,
+          "y": 461,
+          "clear": true
+        },
+        {
+          "ship": "G2",
+          "x": 322,
+          "y": 235,
+          "clear": true
+        },
+        {
+          "ship": "G3",
+          "x": 166,
+          "y": 455,
+          "clear": true
+        }
+      ],
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "selected": [],
+      "pressed": "true",
+      "button": "Return to Fjord",
+      "map": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hash": "85cde27656b16275e347bd6c14bdc86efff198d55b8477d21c83baf79b944b7a"
+    },
+    {
+      "name": "puffin",
+      "clock": "00:00 / 22:00",
+      "watch": "WATCHING PUFFIN · 11.78 KM FROM SABLE\nUnder way · Tug",
+      "labels": [],
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "selected": [
+        "G3"
+      ],
+      "pressed": "false",
+      "button": "View formation",
+      "map": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hash": "73ad2f9f146bc2043c0da6706f686e8392f885556eb1ffded0c771580228e886"
+    },
+    {
+      "name": "formation-puffin",
+      "clock": "00:00 / 22:00",
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.38 KM\nNorth → · Sable ↓ from center · Ranges to Sable",
+      "labels": [
+        {
+          "ship": "G1",
+          "x": 618,
+          "y": 461,
+          "clear": true
+        },
+        {
+          "ship": "G2",
+          "x": 322,
+          "y": 235,
+          "clear": true
+        },
+        {
+          "ship": "G3",
+          "x": 166,
+          "y": 455,
+          "clear": true
+        }
+      ],
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "selected": [],
+      "pressed": "true",
+      "button": "Return to Puffin",
+      "map": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hash": "8cccaa7fc7e32db67a36982c67c8d35d3d9ae8975bfd285130fe9853ab7bcbaa"
+    },
+    {
+      "name": "puffin-return",
+      "clock": "00:00 / 22:00",
+      "watch": "WATCHING PUFFIN · 11.78 KM FROM SABLE\nUnder way · Tug",
+      "labels": [],
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "selected": [
+        "G3"
+      ],
+      "pressed": "false",
+      "button": "View formation",
+      "map": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hash": "73ad2f9f146bc2043c0da6706f686e8392f885556eb1ffded0c771580228e886"
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 1152,
+    "height": 720
+  }
+}

@@ -74,7 +74,7 @@ const width=Number(process.env.WIDTH||1280),height=Number(process.env.HEIGHT||72
   await click(mode)
   await tick()
   const first=await sample('formation','07:06')
-  assert.equal(first[1].label.toLowerCase(),'bergen')
+  assert.match(first[1].label,/^bergen\b/i)
   await click(p.locator('[data-ship=G2]'))
   await sample('bergen','07:06',false)
   await click(mode)

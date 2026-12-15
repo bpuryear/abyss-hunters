@@ -1,0 +1,118 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "7b3141160f82f4f3069331b25e551b2aaa9fd2769907fda054f49c2d1a70c115",
+  "seed": 145,
+  "time": 967,
+  "steps": [],
+  "issues": [],
+  "errors": [],
+  "viewport": {
+    "width": 1152,
+    "height": 720
+  },
+  "layout": {
+    "clock": "16:07",
+    "map": {
+      "x": 14,
+      "y": 197.84375,
+      "width": 460.796875,
+      "height": 305.765625,
+      "top": 197.84375,
+      "right": 474.796875,
+      "bottom": 503.609375,
+      "left": 14
+    },
+    "panel": {
+      "x": 858,
+      "y": 62,
+      "width": 280,
+      "height": 435.65625,
+      "top": 62,
+      "right": 1138,
+      "bottom": 497.65625,
+      "left": 858
+    },
+    "stage": {
+      "x": 0,
+      "y": 48,
+      "width": 1152,
+      "height": 509.609375,
+      "top": 48,
+      "right": 1152,
+      "bottom": 557.609375,
+      "left": 0
+    },
+    "tags": [
+      {
+        "id": "G1",
+        "text": "FJORD\n1.49 km",
+        "r": {
+          "x": 764,
+          "y": 346,
+          "width": 76,
+          "height": 40,
+          "top": 346,
+          "right": 840,
+          "bottom": 386,
+          "left": 764
+        },
+        "left": 289.203125,
+        "right": 18,
+        "top": 298,
+        "bottom": 171.609375,
+        "hit": true,
+        "fits": true,
+        "range": "1.49"
+      },
+      {
+        "id": "G2",
+        "text": "BERGEN\n0.34 km",
+        "r": {
+          "x": 577,
+          "y": 263,
+          "width": 76,
+          "height": 40,
+          "top": 263,
+          "right": 653,
+          "bottom": 303,
+          "left": 577
+        },
+        "left": 102.203125,
+        "right": 205,
+        "top": 215,
+        "bottom": 254.609375,
+        "hit": true,
+        "fits": true,
+        "range": "0.34"
+      },
+      {
+        "id": "G3",
+        "text": "PUFFIN\n1.34 km",
+        "r": {
+          "x": 481,
+          "y": 408,
+          "width": 76,
+          "height": 40,
+          "top": 408,
+          "right": 557,
+          "bottom": 448,
+          "left": 481
+        },
+        "left": 6.203125,
+        "right": 301,
+        "top": 360,
+        "bottom": 109.609375,
+        "hit": true,
+        "fits": true,
+        "range": "1.34"
+      }
+    ]
+  },
+  "follow": {
+    "watch": "WATCHING PUFFIN · 1.34 KM FROM SABLE\nUnder way · Tug",
+    "clock": "16:07 / 22:00",
+    "paused": true,
+    "large": "true",
+    "formation": "false"
+  }
+}

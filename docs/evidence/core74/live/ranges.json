@@ -1,0 +1,297 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "7b3141160f82f4f3069331b25e551b2aaa9fd2769907fda054f49c2d1a70c115",
+  "seed": 145,
+  "time": 426,
+  "steps": [
+    {
+      "label": "opening",
+      "clock": "07:06",
+      "stopped": true,
+      "sable": {
+        "x": -112.59144439184621,
+        "y": 3473.623146910264
+      },
+      "rows": [
+        {
+          "id": "G1",
+          "text": "FJORD\n3.26 km",
+          "clickable": true,
+          "fits": true,
+          "x": 105.42773272404989,
+          "y": 6724.991308246276,
+          "expected": "3.26",
+          "actual": "3.26"
+        },
+        {
+          "id": "G2",
+          "text": "BERGEN\n2.33 km",
+          "clickable": true,
+          "fits": true,
+          "x": -1281.7531333730362,
+          "y": 5493.487856017299,
+          "expected": "2.33",
+          "actual": "2.33"
+        },
+        {
+          "id": "G3",
+          "text": "PUFFIN\n1.69 km",
+          "clickable": true,
+          "fits": true,
+          "x": -360.8090278635804,
+          "y": 5146.399543739655,
+          "expected": "1.69",
+          "actual": "1.69"
+        }
+      ]
+    },
+    {
+      "label": "live-1",
+      "clock": "07:07",
+      "stopped": false,
+      "sable": {
+        "x": -112.94700632300083,
+        "y": 3481.84656765664
+      },
+      "rows": [
+        {
+          "id": "G1",
+          "text": "FJORD\n3.25 km",
+          "clickable": true,
+          "fits": true,
+          "x": 105.99048987538914,
+          "y": 6725.959778789475,
+          "expected": "3.25",
+          "actual": "3.25"
+        },
+        {
+          "id": "G2",
+          "text": "BERGEN\n2.33 km",
+          "clickable": true,
+          "fits": true,
+          "x": -1281.1190352974972,
+          "y": 5494.406628239309,
+          "expected": "2.33",
+          "actual": "2.33"
+        },
+        {
+          "id": "G3",
+          "text": "PUFFIN\n1.68 km",
+          "clickable": true,
+          "fits": true,
+          "x": -360.2476918755675,
+          "y": 5147.299089195434,
+          "expected": "1.68",
+          "actual": "1.68"
+        }
+      ]
+    },
+    {
+      "label": "live-2",
+      "clock": "07:08",
+      "stopped": false,
+      "sable": {
+        "x": -113.30256825415546,
+        "y": 3490.0699884030164
+      },
+      "rows": [
+        {
+          "id": "G1",
+          "text": "FJORD\n3.24 km",
+          "clickable": true,
+          "fits": true,
+          "x": 106.5526339992528,
+          "y": 6726.927651651229,
+          "expected": "3.24",
+          "actual": "3.24"
+        },
+        {
+          "id": "G2",
+          "text": "BERGEN\n2.32 km",
+          "clickable": true,
+          "fits": true,
+          "x": -1280.4585596148747,
+          "y": 5495.363451964578,
+          "expected": "2.32",
+          "actual": "2.32"
+        },
+        {
+          "id": "G3",
+          "text": "PUFFIN\n1.68 km",
+          "clickable": true,
+          "fits": true,
+          "x": -359.6616977648048,
+          "y": 5148.237822557278,
+          "expected": "1.68",
+          "actual": "1.68"
+        }
+      ]
+    },
+    {
+      "label": "live-3",
+      "clock": "07:09",
+      "stopped": false,
+      "sable": {
+        "x": -113.65813018531009,
+        "y": 3498.2934091493926
+      },
+      "rows": [
+        {
+          "id": "G1",
+          "text": "FJORD\n3.24 km",
+          "clickable": true,
+          "fits": true,
+          "x": 107.11448729586496,
+          "y": 6727.895481355952,
+          "expected": "3.24",
+          "actual": "3.24"
+        },
+        {
+          "id": "G2",
+          "text": "BERGEN\n2.31 km",
+          "clickable": true,
+          "fits": true,
+          "x": -1279.7716968921666,
+          "y": 5496.358320671774,
+          "expected": "2.31",
+          "actual": "2.31"
+        },
+        {
+          "id": "G3",
+          "text": "PUFFIN\n1.67 km",
+          "clickable": true,
+          "fits": true,
+          "x": -359.05102677253706,
+          "y": 5149.215732081887,
+          "expected": "1.67",
+          "actual": "1.67"
+        }
+      ]
+    },
+    {
+      "label": "live-4",
+      "clock": "07:10",
+      "stopped": false,
+      "sable": {
+        "x": -114.01369211646471,
+        "y": 3506.5168298957688
+      },
+      "rows": [
+        {
+          "id": "G1",
+          "text": "FJORD\n3.23 km",
+          "clickable": true,
+          "fits": true,
+          "x": 107.67636683706007,
+          "y": 6728.863814639503,
+          "expected": "3.23",
+          "actual": "3.23"
+        },
+        {
+          "id": "G2",
+          "text": "BERGEN\n2.31 km",
+          "clickable": true,
+          "fits": true,
+          "x": -1279.058437359949,
+          "y": 5497.391227604912,
+          "expected": "2.31",
+          "actual": "2.31"
+        },
+        {
+          "id": "G3",
+          "text": "PUFFIN\n1.66 km",
+          "clickable": true,
+          "fits": true,
+          "x": -358.41565938881456,
+          "y": 5150.232805548279,
+          "expected": "1.66",
+          "actual": "1.66"
+        }
+      ]
+    },
+    {
+      "label": "live-5",
+      "clock": "07:11",
+      "stopped": false,
+      "sable": {
+        "x": -114.36925404761934,
+        "y": 3514.740250642145
+      },
+      "rows": [
+        {
+          "id": "G1",
+          "text": "FJORD\n3.22 km",
+          "clickable": true,
+          "fits": true,
+          "x": 108.23858463608619,
+          "y": 6729.833190553305,
+          "expected": "3.22",
+          "actual": "3.22"
+        },
+        {
+          "id": "G2",
+          "text": "BERGEN\n2.30 km",
+          "clickable": true,
+          "fits": true,
+          "x": -1278.3187709177057,
+          "y": 5498.462165776823,
+          "expected": "2.30",
+          "actual": "2.30"
+        },
+        {
+          "id": "G3",
+          "text": "PUFFIN\n1.65 km",
+          "clickable": true,
+          "fits": true,
+          "x": -357.75557535822963,
+          "y": 5151.289030260506,
+          "expected": "1.65",
+          "actual": "1.65"
+        }
+      ]
+    },
+    {
+      "label": "paused",
+      "clock": "07:11",
+      "stopped": true,
+      "sable": {
+        "x": -114.36925404761934,
+        "y": 3514.740250642145
+      },
+      "rows": [
+        {
+          "id": "G1",
+          "text": "FJORD\n3.22 km",
+          "clickable": true,
+          "fits": true,
+          "x": 108.23858463608619,
+          "y": 6729.833190553305,
+          "expected": "3.22",
+          "actual": "3.22"
+        },
+        {
+          "id": "G2",
+          "text": "BERGEN\n2.30 km",
+          "clickable": true,
+          "fits": true,
+          "x": -1278.3187709177057,
+          "y": 5498.462165776823,
+          "expected": "2.30",
+          "actual": "2.30"
+        },
+        {
+          "id": "G3",
+          "text": "PUFFIN\n1.65 km",
+          "clickable": true,
+          "fits": true,
+          "x": -357.75557535822963,
+          "y": 5151.289030260506,
+          "expected": "1.65",
+          "actual": "1.65"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "errors": []
+}

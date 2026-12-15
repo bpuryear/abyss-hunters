@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Box3,Euler,PerspectiveCamera,Vector3} from 'three'
-import {formationFrame,formationPitch,formationExtent} from './formation.js'
+import {formationFrame,formationPitch,formationExtent,formationGuide} from './formation.js'
 import {groupModel} from './group-models.js'
 import {floatPose} from './float.js'
 import {startEncounter} from './planner.js'
@@ -85,4 +85,20 @@ test('formation ocean reaches every corner with asymmetric panels and ultrawide 
       assert.ok(sea.length()<extent)
     }
   }
+})
+
+test('formation guide uses the widest pair and the framing pivot, independent of the followed ship',()=>{
+  const members=[{name:'A',x:0,y:0},{name:'B',x:300,y:400},{name:'C',x:20,y:80}]
+  const own={x:150,y:200}
+  assert.deepEqual(formationGuide(members,own),{pair:'A–B',span:500,direction:'at center'})
+  for(const [x,y,arrow] of [[0,1,'→'],[1,1,'↘'],[1,0,'↓'],[1,-1,'↙'],[0,-1,'←'],[-1,-1,'↖'],[-1,0,'↑'],[-1,1,'↗']]){
+    const guide=formationGuide(members,{x:own.x+x*20000,y:own.y+y*20000})
+    assert.equal(guide.direction,arrow+' from center')
+  }
+})
+
+test('screen direction accounts for foreshortening and suppresses a near-zero reading',()=>{
+  const members=[{name:'A',x:10,y:0},{name:'B',x:-10,y:0}]
+  assert.equal(formationGuide(members,{x:500,y:1000}).direction,'→ from center')
+  assert.equal(formationGuide(members,{x:0,y:4}).direction,'at center')
 })

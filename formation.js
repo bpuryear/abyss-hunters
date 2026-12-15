@@ -1,10 +1,34 @@
 // North is screen right. The eye looks west, down at the sea. Use the
 // nearest face of a conservative box around each ship for perspective fit.
 export const formationPitch=.78
-export function formationFrame(members,width,height,fov=46){
+function center(members){
   const xs=members.map(v=>v.x),ys=members.map(v=>v.y)
   const x=(Math.min(...xs)+Math.max(...xs))/2
   const y=(Math.min(...ys)+Math.max(...ys))/2
+  return {x,y}
+}
+
+// At the water-plane pivot, north projects right and east projects down
+// with foreshortening. A local direction stays valid behind the eye.
+export function formationGuide(members,own){
+  const {x,y}=center(members)
+  const dx=own.x-x,dy=own.y-y
+  const angle=Math.atan2(dx*Math.sin(formationPitch),dy)
+  const arrow='→↘↓↙←↖↑↗'[(8+Math.round(angle*4/Math.PI))%8]
+  let span=-1,pair
+  for(let i=0;i<members.length;i++)for(let j=i+1;j<members.length;j++){
+    const a=members[i],b=members[j]
+    const distance=Math.hypot(a.x-b.x,a.y-b.y)
+    if(distance>span){
+      span=distance
+      pair=a.name+'–'+b.name
+    }
+  }
+  return {pair,span,direction:Math.hypot(dx,dy)<5?'at center':arrow+' from center'}
+}
+
+export function formationFrame(members,width,height,fov=46){
+  const {x,y}=center(members)
   const tan=Math.tan(fov*Math.PI/360)
   const sin=Math.sin(formationPitch),cos=Math.cos(formationPitch)
   const horizontal=tan*Math.max(1,width)/height*.83

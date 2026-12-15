@@ -1087,10 +1087,12 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 }
 #game.single.exterior #stage #groupWatch [data-act=formation][aria-pressed=true]{background:#335b60;color:#f1ffff}
 #formationLabels{position:absolute;inset:0;pointer-events:none}
-#formationLabels button{
+#formationLabels button{width:76px;height:40px;
   position:absolute;top:0;left:0;pointer-events:auto;
   font:600 12px var(--display);letter-spacing:.07em;text-transform:uppercase;
   border:1px solid #9aced387;color:#d3fffa;background:#0b1d20df;padding:4px 8px
 }
-#formationLabels button::before{content:"";position:absolute;left:50%;top:-11px;height:10px;border-left:1px solid #b1ece9}
+#formationLabels button small{display:block;font:12px/15px var(--mono);letter-spacing:0;text-transform:none;color:#b1d6d6;pointer-events:none}
+#formationLabels button::before{content:"";position:absolute;left:calc(50% + var(--leader));top:-11px;height:10px;border-left:1px solid #b1ece9}
+#formationLabels button.above::before{top:100%}
 #formationLabels button:hover{border-color:#b1ece9}

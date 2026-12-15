@@ -1163,7 +1163,7 @@ export function createOcean(canvas){
        const model=contacts.get(ship.id)
        if(group&&model?.visible){
          eyePoint.copy(model.position).project(camera)
-         render.formation(ship,(1+eyePoint.x)*w/2,(1-eyePoint.y)*h/2)
+         render.formation(ship,(1+eyePoint.x)*w/2,(1-eyePoint.y)*h/2,chartWidth,w-sidebar,h)
        }
        if(!model?.visible||!model.userData.setRiggingDetail)continue
        const distance=-eyePoint.copy(model.position).applyMatrix4(camera.matrixWorldInverse).z
