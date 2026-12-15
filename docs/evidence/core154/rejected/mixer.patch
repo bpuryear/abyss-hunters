@@ -1,0 +1,23 @@
+--- a/sound.js
++++ b/sound.js
+@@ -224 +224 @@
+-  // Only update() schedules these continuous gains. Their exponential
++  // Only update() schedules these continuous parameters. Their exponential
+@@ -235,3 +234,0 @@
+-    // Preserve oscillator phase and filter tuning. Repeated frequency
+-    // ramps round differently from a single long ramp in Chromium.
+-    const tune=(param,value,tau=.45)=>param.setTargetAtTime(value,t,tau)
+@@ -245,2 +242,2 @@
+-      tune(valve.frequency,vertical>0?390:770,.32)
+-      tune(whirr.frequency,vertical>0?123:182,.38)
++      fade(valve.frequency,vertical>0?390:770,.32)
++      fade(whirr.frequency,vertical>0?123:182,.38)
+@@ -264,4 +261,4 @@
+-    tune(rotor.frequency, 1 + 6 * speed)
+-    tune(bass.frequency, 39 + speed * 30)
+-    tune(overtone.frequency, 79 + speed * 60)
+-    tune(rush.frequency, 210 + speed * 570)
++    fade(rotor.frequency, 1 + 6 * speed)
++    fade(bass.frequency, 39 + speed * 30)
++    fade(overtone.frequency, 79 + speed * 60)
++    fade(rush.frequency, 210 + speed * 570)

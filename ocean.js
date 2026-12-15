@@ -349,6 +349,9 @@ void main(){
  // Break up the repeating slope field over kilometre-wide views. Advect
  // only the distant shading sample, leaving geometry and hull wakes fixed.
  vec2 samplePoint=uv;
+ // Aerial framing looks down from above water. The deep dome cannot
+ // enter this path, so omit the distant surface noise there.
+ #ifndef DEEP_VIEW
  if(aerial>1.){
    vec2 current=chartPos*.008+vec2(.006,-.011)*t;
    vec2 drift=vec2(fb(current),fb(current+vec2(71.,8.)))-.5;
@@ -357,6 +360,7 @@ void main(){
    vec2 chop=vec2(n(gustCell),n(gustCell+vec2(33.,11.)))-.5;
    samplePoint+=mat2(seaFrame.z,-seaFrame.w,seaFrame.w,seaFrame.z)*(drift*78.+chop*32.);
  }
+ #endif
  vec4 h=seaAt(samplePoint,chartPos);
  float detail=rippleNoise(chartPos*1.8+t*.48);
  float farWater=smoothstep(65.,270.,distance(pos,cameraPosition));

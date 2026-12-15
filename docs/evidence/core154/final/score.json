@@ -1,0 +1,54 @@
+{
+  "samples": [
+    {
+      "id": "old1",
+      "callbacks": 17,
+      "wallSeconds": 12.299499999999997,
+      "simulationSeconds": 11,
+      "withinOneTick": false,
+      "mean": 1.3821700069108505,
+      "p95": 1366.5999999999985,
+      "worst": 1366.5999999999985
+    },
+    {
+      "id": "new1",
+      "callbacks": 28,
+      "wallSeconds": 12.3495,
+      "simulationSeconds": 12,
+      "withinOneTick": true,
+      "mean": 2.2672982711850684,
+      "p95": 800,
+      "worst": 933.2999999999956
+    },
+    {
+      "id": "new2",
+      "callbacks": 34,
+      "wallSeconds": 12.316199999999997,
+      "simulationSeconds": 12,
+      "withinOneTick": true,
+      "mean": 2.760591740959063,
+      "p95": 633.3000000000029,
+      "worst": 1283.2999999999993
+    },
+    {
+      "id": "old2",
+      "callbacks": 19,
+      "wallSeconds": 12.532900000000001,
+      "simulationSeconds": 13,
+      "withinOneTick": true,
+      "mean": 1.5160098620431024,
+      "p95": 999.9000000000015,
+      "worst": 999.9000000000015
+    }
+  ],
+  "pairChanges": [
+    {
+      "callbackChangePct": 64.03902992023964,
+      "p95ChangeMs": -566.5999999999985
+    },
+    {
+      "callbackChangePct": 82.09589594876758,
+      "p95ChangeMs": -366.59999999999854
+    }
+  ]
+}

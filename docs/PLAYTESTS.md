@@ -2002,3 +2002,7 @@ A second simulation probe used 128 new Sealed starts. Among 62 eligible, the var
 ## 0.153 · Sable material
 
 [Matched captures, blind review and performance limits](gap51/finish153.md). All three final readers preferred the revised opening and beam. Two preferred the revised stern. Verified the offline game and both comparison sliders. All 695 tests passed. High quality SwiftShader averaged 2.94 callbacks per second for eight seconds. M2 still unmeasured.
+
+## 0.154 · What changed an order?
+
+[Four crew rules](gap51/schedule154.md) brought the same 112 of 128 boats home. The timetable and status rules agreed on every order. [Exterior and mixer checks](gap51/load154.md) include a rejected audio change, nine identical image comparisons and a compromised first baseline. All 698 tests passed. The offline build ran with no external requests or script errors. M2 remains untested.

@@ -221,9 +221,20 @@ export function createSound() {
 
   let previous, nextCreak = 6, nextDamage = 0, nextReport = 0
   const reported = new Set()
+  // Only update() schedules these continuous gains. Their exponential
+  // approach continues between frames. One-shot voices own separate ramps.
+  const targets = new WeakMap()
   function update(s, paused, volume = .65) {
     const t = ctx.currentTime
-    const fade = (param, value, tau = .45) => param.setTargetAtTime(value, t, tau)
+    function fade(param, value, tau = .45) {
+      const last = targets.get(param)
+      if (last && last.value === value && last.tau === tau) return
+      param.setTargetAtTime(value, t, tau)
+      targets.set(param, {value, tau})
+    }
+    // Preserve oscillator phase and filter tuning. Repeated frequency
+    // ramps round differently from a single long ramp in Chromium.
+    const tune=(param,value,tau=.45)=>param.setTargetAtTime(value,t,tau)
     fade(master.gain, document.hidden ? 0 : volume, .035)
     fade(bed.gain, paused ? .17 : 1, .14)
     fade(events.gain, paused ? 0 : 1, .04)
@@ -231,8 +242,8 @@ export function createSound() {
     const vertical=motion(s,paused)
     fade(trim.gain,vertical ? .19 : 0,vertical ? .24 : .085)
     if(vertical){
-      fade(valve.frequency,vertical>0?390:770,.32)
-      fade(whirr.frequency,vertical>0?123:182,.38)
+      tune(valve.frequency,vertical>0?390:770,.32)
+      tune(whirr.frequency,vertical>0?123:182,.38)
     }
     const b=s?.single&&!s.result&&!paused?s.battle:null
     for(const {key,level} of leaks){
@@ -250,10 +261,10 @@ export function createSound() {
     fade(weather.gain, surface * (.24 + .47 * s.storm + .18 * rough))
     fade(water.gain, .74 + .33 * s.storm + .21 * speed + .32 * rough * Math.exp(-s.depth / 65))
     fade(drive.gain, .126 * speed ** .72)
-    fade(rotor.frequency, 1 + 6 * speed)
-    fade(bass.frequency, 39 + speed * 30)
-    fade(overtone.frequency, 79 + speed * 60)
-    fade(rush.frequency, 210 + speed * 570)
+    tune(rotor.frequency, 1 + 6 * speed)
+    tune(bass.frequency, 39 + speed * 30)
+    tune(overtone.frequency, 79 + speed * 60)
+    tune(rush.frequency, 210 + speed * 570)
 
     if (previous && s.time < previous.time) {
       previous = undefined

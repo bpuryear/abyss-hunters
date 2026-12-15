@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.154 · [Exterior and audio measurements](docs/gap51/load154.md)** · [Updated competitive roadmap](docs/gap51/brief.md) · Four crew policies brought the same 112 boats home across 128 starts.
+
 **0.153 · [Sable in low light](docs/gap51/finish153.md)** · Revised 1987 hull reflections and joint shadows. Three matched angles, two rounds of blinded art review.
 
 **0.152 · [Chart and camera continuity](docs/gap51/views152.md)** · V switches views without replacing a framed ship. The exterior shows the camera direction beside the subject. M changes the inset size.
