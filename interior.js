@@ -1,55 +1,12 @@
 // One reusable inspection scene. The sheet supplies live or paused time.
 // Orbit changes are local to this canvas, independent of the exterior.
 import * as T from 'three'
-import {createInterior} from './interior-model.js'
+import {createInterior,updateOccupants} from './interior-model.js'
 import {createFlooding} from './interior-water.js'
-import {diagram} from './diagram.js'
-import {modules,waterLevel} from './integrity.js'
+import {bindDecks,planView} from './interior-plan.js'
+import {closedAt} from './support.js'
 
 let inspection
-function bindDecks(sheet,show){
-  const buttons=sheet.querySelectorAll('button[data-deck]')
-  function select(key){
-    const changed=sheet.dataset.deck!==key
-    sheet.dataset.deck=key
-    if(changed)sheet.deckChanged?.()
-    for(const button of buttons)button.setAttribute('aria-pressed',button.dataset.deck===key)
-    show(key)
-  }
-  for(const button of buttons){
-    button.disabled=false
-    button.onclick=()=>select(button.dataset.deck)
-  }
-  select(sheet.dataset.deck||'main')
-}
-
-function planView(sheet,s){
-  const mount=sheet.querySelector('.cutawayScene')
-  const rooms=sheet.querySelectorAll('.roomBar button')
-  let last
-  function draw(){
-    const own=s.battle.own,items=modules(own)
-    rooms.forEach((button,i)=>{
-      items[i]={name:button.firstChild.textContent,status:button.lastChild.textContent,bad:button.classList.contains('hurt')}
-    })
-    mount.innerHTML=diagram(items,waterLevel(own)).replaceAll('watch-','sheet-')
-    if(sheet.dataset.deck==='support'){
-      for(const label of mount.querySelectorAll('text'))label.setAttribute('font-size','9')
-    }
-    last=s.time
-  }
-  for(const button of sheet.querySelectorAll('[data-room]')){
-    button.onclick=null
-    button.disabled=true
-    button.removeAttribute('aria-pressed')
-  }
-  sheet.querySelector('.inspectHint').textContent='3D unavailable · Plan view'
-  sheet.querySelector('.sheetClock').disabled=false
-  sheet.animateWater=()=>{if(last!==s.time)draw()}
-  sheet.dataset.ready='true'
-  bindDecks(sheet,draw)
-}
-
 function createInspection(){
   const canvas=document.createElement('canvas')
   const context=canvas.getContext('webgl2',{antialias:true,alpha:false,preserveDrawingBuffer:true})
@@ -123,9 +80,10 @@ function createInspection(){
     let rooms,time=s.time
     function updateWater(){
       const own=s.battle.own
+      updateOccupants(decks[sheet.dataset.deck],own,decks.support.visible)
       if(decks.main.visible)return water.update(own,time)
       // A visual continuation of the paired room, never a second leak.
-      for(let i=0;i<3;i++)overflow.rooms[i]=Math.max(0,((own.rooms?.[i]??0)-100)*2)
+      for(let i=0;i<3;i++)overflow.rooms[i]=Math.max(0,((own.rooms?.[i]??0)-closedAt)*2)
       water.update(overflow,time)
     }
     function select(index,resetView=true){

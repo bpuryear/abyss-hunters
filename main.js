@@ -23,7 +23,8 @@ function order(state,key,value){
 }
 import {returnState,outcomeLine,reviewFrame,reviewMarkup,bindReview} from './review.js'
 import {bergenNear,transitConflict} from './traffic.js'
-import {suspended,floodRisk} from './support.js'
+import {planView} from './interior-plan.js'
+import {suspended,floodRisk,supportState,workrooms} from './support.js'
 import {assignWatch,respond,renderWatch,shotAt,shotElapsed} from './combat-watch.js'
 import {cinematicMotion} from './cinematic-motion.js'
 import {supportReadout} from './support-readout.js'
@@ -1510,7 +1511,7 @@ const actions={
     }
     sheet.deckChanged=()=>refreshSheet(sheet,s,sheet.dataset.live==='true')
     import('./interior.js').then(({inspect})=>inspect(sheet,s)).catch(()=>{
-      if(sheet.isConnected)sheet.querySelector('.inspectHint').textContent='3D unavailable · Plan view'
+      if(sheet.isConnected&&sheet.closest('dialog[open]'))planView(sheet,s)
     })
   },
   patch:()=>{if(order(s,'patch')){stopReason='';sound.cue('crewStart');processCrew()}refresh()},
@@ -1807,6 +1808,8 @@ function tick(){
   const phase=s.phase,danger=s.damage,d=distance(),entry=s.log[0]
   const held=suspended(s)
   const priorJob=s.battle?.support?.active
+  const focus=seeking&&priorJob===-1?s.battle.pumpFocus:undefined
+  const waiting=focus!=null&&supportState(s,focus).blocked
   const finishing=s.repairing===1||s.battle?.patch?.remaining===1
   const active=s.rescue?.active,ready=s.rescue?.ready
   poses.sample(s)
@@ -1842,12 +1845,14 @@ function tick(){
     const resumed=resumedOutlook(s,yielding)
     const braking=brakeMark&&!s.battle.waypoint&&!s.targetSpeed
     const rested=coasting&&!s.speed
-    if(seeking&&(braking||rested||entry!==report||arrived||approach||resumed)){
+    const reopened=waiting&&supportState(s,focus).available
+    if(seeking&&(braking||rested||reopened||entry!==report||arrived||approach||resumed)){
       cancelSeek()
       if(braking){
         const wide=Math.hypot(s.x-brakeMark.x,s.y-brakeMark.y)>waypointRadius
         stopReason=(wide?'W1 passed wide':'W1 reached')+' · braking to a stop.'
       }else if(entry!==report)stopReason=report
+      else if(reopened)stopReason=workrooms[focus]+' reopened · Shift+D to assign crew'
       else if(rested)stopReason='Stopped · Set speed to resume'
       else stopReason=arrived?'Arrived at '+s.goal.name:resumed||'Bergen within 1.8 km of Outer reach · Compare routes'
       paused=true

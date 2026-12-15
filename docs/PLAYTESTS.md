@@ -1506,3 +1506,32 @@ node tools/bind93.mjs
 BASELINE=1 BUILD=../Abyss-0.92.0.html OUT=/tmp/base93 node tools/pump93.mjs
 OUT=/tmp/pump93f node tools/pump93.mjs
 ```
+
+## 0.94 · Workroom reopening
+
+The [previous main deck](evidence/core93/1280-auto.png) and [support deck](evidence/core93/1280-support.png) left five sailors visibly standing underwater. To keep the static room batches and ray picking intact we build each occupant last and omit its triangles when the room floods. Tests check two room meshes per bay and reversible visibility with no new geometry. Main figures withdraw at 25% local water, roughly waist level in this set. Support figures follow the existing 50% closure of the linked main compartment. This is a visual convention. Assigned crew progress is a separate simulation state.
+
+### Live test and criticism
+
+In Open ocean 1987, the automated [Chromium run](evidence/core94/report.json) restores 13:45 with the pumps running. It prioritizes Trim, switches deck, leaves the sheet and uses Next event. The game [pauses at 14:13](evidence/core94/reopened.png) after 28 seconds for the first usable Stores tick. Shift+D opens support and Stores accepts the assignment. The new stop requires explicit pump priority, idle support and a newly available job. Ordinary reports can pause earlier.
+
+An independent reviewer compared 1280×720 captures using the [Cold Waters manual page 38 study](COLD_VISUALS.md). That reference is a labeled diagram. This is internal criticism, with no claim of a comparative win.
+
+- [Main deck](evidence/core94/flooded.png) · Drive gauges and Helm hatch remain visible without submerged bodies. Trim has no figure. Its bunks and lockers are unchanged.
+- [Support deck](evidence/core94/support.png) · Workshop drawers, Quarters ladder and table, and four pale Stores containers remain. All three rooms are closed.
+- [Reopening](evidence/core94/drained.png) and [focused view](evidence/core94/stores.png) · Only Stores regains its sailor, about 65 pixels tall in overview and 85 in focus. Warm practical lights distinguish it from the blue flood tint. Materials and room dimensions are unchanged. The static figure lacks facial detail. The focused room leaves space at the right edge. A dry support room beside a linked 49% water label can still confuse players. Only overflow appears upstairs. No walking animation or new angled review of each bay.
+
+Ocean seed 0 gives a second regression. Assign Workshop at 05:52, start pumps at 05:59. Progress holds at two seconds from 05:55 through 06:01 and resumes at 06:02. The figure disappears and returns on those exact simulation ticks. The test checks the mesh draw range, independently of screenshot comparisons.
+
+### Failure recovery
+
+Forced WebGL loss after inspecting Workshop cleared stale camera coordinates and preserved the [Stores assignment](evidence/core94/plan.png). A separate [browser test](evidence/core94/fallback/report.json) blocked the 3D module and then ran the offline build without WebGL. Both paths supported deck switching, live closure and pause. An initial 4.5 second wait timed out on the software renderer. We advanced the paused browser clock and allowed up to 30 seconds for readiness. [Checks](evidence/core94/checks.txt) cover 478 tests and offline startup. Human comprehension and target Mac performance remain open.
+
+```sh
+npm test
+npm run build
+npm run offline
+node tools/standalone.js
+node tools/rooms94.mjs
+node tools/fallback94.mjs
+```

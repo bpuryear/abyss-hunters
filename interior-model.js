@@ -1,4 +1,6 @@
 import * as T from 'three'
+import {closedAt} from './support.js'
+import {waterLevel} from './integrity.js'
 
 // Fictional stage set in local metres. The front wall is cut away at z=.8.
 // Static parts share vertex buffers and each room owns its practical lighting.
@@ -89,7 +91,11 @@ export function createInterior(support=false){
       lamp(0xffdf9e,x,1.84,-.06,1.4,.13,.31)
       for(const sign of [-1,1])box(iron,x+sign*.57,1.84,-.06,.036,.15,.33)
     }
-    function sailor(x,z,coat,cap){
+    // Append the occupant last so a closed room can omit its triangles
+    // without another draw call or a second mesh for hit testing.
+    let occupant
+    function sailor(...args){occupant=args}
+    function buildSailor(x,z,coat,cap){
       for(const side of [-1,1]){
         post(navy,.122,x+side*.15,-2.17,-1.39,z)
         orb(black,x+side*.15,-2.17,z+.066,.137,.103,.215)
@@ -342,10 +348,13 @@ export function createInterior(support=false){
       box(oak,1.74,1.21,-1.21,3.72,.13,1.47)
       for(let k=0;k<7;k++)box(k%2?linen:oak,.21+k*.506,1.51,-1.06,.449,.48,1.17)
     }
+    const emptyCount=buffers[0].i.length
+    if(occupant)buildSailor(...occupant)
     buffers.forEach(({p,n,c,i},lit)=>{
       const geo=new T.BufferGeometry()
       for(const [name,data] of [['position',p],['normal',n],['color',c]])geo.setAttribute(name,new T.Float32BufferAttribute(data,3))
       geo.setIndex(i)
+      if(!lit&&occupant)geo.userData.emptyCount=emptyCount
       const material=lit?new T.MeshBasicMaterial({vertexColors:true}):new T.MeshStandardMaterial({vertexColors:true,roughness:.72,metalness:.13})
       group.add(new T.Mesh(geo,material))
     })
@@ -355,4 +364,16 @@ export function createInterior(support=false){
   }
   for(const g of [cube,tube,ring,ball])g.dispose()
   return root
+}
+
+// Main deck figures reach waist height at one quarter of the room.
+// The support deck closes on the paired main room's actual access limit.
+export function updateOccupants(deck,own,support){
+  const threshold=support?closedAt:50
+  deck.userData.rooms.forEach((room,i)=>{
+    const geo=room.children[0].geometry
+    if(geo.userData.emptyCount==null)return
+    const water=own.rooms?.[i]??waterLevel(own)*200
+    geo.setDrawRange(0,water>=threshold?geo.userData.emptyCount:geo.index.count)
+  })
 }

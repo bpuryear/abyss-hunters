@@ -71,6 +71,8 @@
 
 **0.93 · Reopen a workroom.** [Pump priority](../PLAYTESTS.md#093--pump-priority) links compartment water to the order in which support jobs become available. Test whether a new player can free Stores early, recognize the loss of Workshop time after assigning Stores, and explain when to keep Auto.
 
+**0.94 · Catch the reopening.** [Next event and crew visibility](../PLAYTESTS.md#094--workroom-reopening) connect the pump decision to an opportunity to assign support. Test whether players can distinguish a linked compartment’s water level from actual overflow on the support deck.
+
 # Why the current game feels thin
 
 Open ocean gives away most of the situation at the start. The roster supplies the answers, the objective is usually settled early under the tested script, and much of the remaining trip is spent executing a return. The game has detailed controls for individual moments. It rarely asks the captain to reconsider an earlier commitment.
