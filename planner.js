@@ -1,3 +1,5 @@
+import {startStern} from './stern.js'
+import {initGroundTrack} from './surface-motion.js'
 import {newCurrent} from './current.js'
 import {newPressure} from './pressure.js'
 import {sailing} from './ferry.js'
@@ -28,7 +30,8 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
   const revisions=offshore==='kelda155'
   const ferry=revisions||offshore==='kelda151'
   const kelda=ferry||offshore==='kelda145'||offshore==='kelda147'
-  const strain=offshore==='ocean159'
+  const surface=offshore==='ocean160'
+  const strain=surface||offshore==='ocean159'
   const ordinary=strain||offshore==='ocean158'
   const mixed=kelda||ordinary||offshore==='ocean112'
   const duty=!kelda&&mixed&&isWatch(seed)?'sealed':['relief','recall','sealed','berth','queue','slot','exchange'].includes(offshore)?offshore:null
@@ -80,6 +83,14 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
     s.battle.current=newCurrent(seed,s.battle.weather)
     s.battle.pressure=newPressure()
     if(strain)s.battle.strain={wear:[0,0,0]}
+    if(surface){
+      const group=s.battle.convoy
+      group.flow={...s.battle.current.shallow}
+      for(const member of group.members){
+        initGroundTrack(member,group.flow)
+        startStern(member)
+      }
+    }
   }
   if(watch){
     s.repairs=watches[watch].kits

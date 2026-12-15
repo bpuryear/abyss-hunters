@@ -4,11 +4,19 @@ const tracks=new WeakMap()
 const capacity=42 // 40 seconds before the previous tick, plus both tick endpoints
 const rad=Math.PI/180
 
+// Re-seed after the final departure position and surface flow are known.
+// No previous samples from scene layout belong to the sailing.
+export function startStern(v){
+  tracks.delete(v)
+  recordStern(v)
+}
+
 export function recordStern(v){
   let track=tracks.get(v)
   // A forecast fork of a visual pose must never append to the live ring.
   if(track?.owner!==v){
-    track={owner:v,data:new Float64Array(capacity*4),head:-1,size:0}
+    track={owner:v,data:new Float64Array(capacity*4),head:-1,size:0,
+      groundSpeed:v.groundSpeed,course:v.course}
     tracks.set(v,track)
   }
   track.head=(track.head+1)%capacity
@@ -28,22 +36,25 @@ export function withStern(source,view){
   return view
 }
 
-function departure(x,y,speed,heading,seconds){
-  const distance=seconds*speed*.514444
-  return {x:x-distance*Math.sin(heading*rad),y:y-distance*Math.cos(heading*rad),speed,heading}
+// Only extrapolate before the first sample. Once the ring wraps it
+// spans the full lookback. Keep power and hull rotation water-relative.
+function departure(x,y,speed,heading,seconds,initial){
+  const distance=seconds*(initial.groundSpeed??speed)*.514444
+  const angle=(initial.course??heading)*rad
+  return {x:x-distance*Math.sin(angle),y:y-distance*Math.cos(angle),speed,heading}
 }
 
 export function sternAt(v,age,fraction=1){
   const track=tracks.get(v)
   const seconds=Math.max(0,Math.min(40,age))
-  if(!track)return departure(v.x,v.y,v.speed,v.heading,seconds)
+  if(!track)return departure(v.x,v.y,v.speed,v.heading,seconds,v)
   const {size,head,data:a}=track
   const back=seconds+(size>1?1-Math.max(0,Math.min(1,fraction)):0)
   const ticks=Math.min(size-1,Math.floor(back))
   const i=((head+capacity-ticks)%capacity)*4
   const f=back-ticks
   if(!f)return {x:a[i],y:a[i+1],speed:a[i+2],heading:a[i+3]}
-  if(ticks===size-1)return departure(a[i],a[i+1],a[i+2],a[i+3],f)
+  if(ticks===size-1)return departure(a[i],a[i+1],a[i+2],a[i+3],f,track)
   const j=i===0?a.length-4:i-4
   const arc=(a[j+3]-a[i+3]+540)%360-180
   return {

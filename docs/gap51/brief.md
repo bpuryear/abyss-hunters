@@ -1,6 +1,6 @@
 # Project Abyss · Sandbox systems
 
-**Desktop roadmap · 0.159** · [Cold Waters study](cold-waters.md) · [Sea Power study](sea-power.md) · [Performance results](load154.md)
+**Desktop roadmap · 0.160** · [Cold Waters study](cold-waters.md) · [Sea Power study](sea-power.md) · [Performance results](load154.md)
 
 Build rules that still work after changing the map, vessel, weather and starting position. Use encounters as regression fixtures only. Defer campaign work. A useful improvement gives the player a decision and makes the consequence observable across many starting states.
 
@@ -8,11 +8,11 @@ Build rules that still work after changing the map, vessel, weather and starting
 
 | System | Present gap | Evidence required |
 |---|---|---|
-| Ocean and handling | [Bathymetry, current and pressure](water158.md) affect Sable in fresh Open ocean. Other vessels still ignore them. | Apply the same environment contract to civilian motion. Test drift, course changes and grounding across maps, hull lengths and time steps. |
+| Ocean and handling | [Bathymetry, current and pressure](water158.md) affect Sable in fresh Open ocean. [Convoy members](surface160.md) now share surface flow. | Compare ship-specific handling and hull clearance across varying drafts, currents and terrain. Test drifting under reduced power and realistic transitions into stationary holds. |
 | Vessel models | One keel shape and a common hull limit hide class differences. | Bind each model to dimensions, articulation and visible compartment damage. Check clearance on slopes. Require independent reviews of side, quarter and moving views at matched distance. |
 | Sound and listening | Listening lacks a distinctive interactive soundscape. | Build a fictional audio station with controllable ambience, hull creaks, machinery and accessible visual equivalents. Test whether players recognize changing conditions without reading a message. |
 | Crew and flooding | [Compartment strain](strain159.md) now causes local flooding and handling faults. Crew movement is still simplified. | Model travel and interrupted work across a larger set of rooms. Replay identical events with different assignments and verify conservation and save recovery. |
-| Independent groups | Traffic still relies on authored schedules. | Give civilian groups destinations, internal state and disruption recovery. Check behavior with the player absent, idle and moving. |
+| Independent groups | The group can compensate for current and rejoin its lanes. Disruptions and destinations still rely on authored schedules. | Give civilian groups destinations, internal state and disruption recovery. Check behavior with the player absent, idle and moving. |
 | Presentation and reliability | Stills cannot establish motion readability or sustained performance. | Review camera motion at matched clearances, long-run saves, input latency and frame times on the target M2. Retain independent blinded comparisons as an open gate. |
 
 ## Historical audit

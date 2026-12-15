@@ -31,6 +31,9 @@ export function civilianWindow(s){
   if(members.some(interrupted))return {uncertain:true}
   const group={splitAt:convoy.splitAt,front:convoy.front,west:convoy.west,north:convoy.north,members,delay:0,service:0,
     history:Object.fromEntries(members.map(v=>[v.id,[{time:s.time,job:v.job}]]))}
+  // The chart publishes the surface current. Project the same lane
+  // correction and drift without sharing any mutable live motion state.
+  if(convoy.flow)group.flow={x:convoy.flow.x,y:convoy.flow.y}
   const windows=[]
   let active,delay
   for(let t=s.time;t<=s.deadline;t++){
@@ -47,7 +50,9 @@ export function civilianWindow(s){
       active.end=t
       active=null
     }
-    if(members.every(v=>v.y>gate.y+gate.radius))break
+    // A waiting ship can drift back across the edge on an adverse current.
+    if(group.flow?members.every(v=>v.job==='At anchor'&&!v.speed):
+      members.every(v=>v.y>gate.y+gate.radius))break
   }
   return {windows,delay}
 }

@@ -1,0 +1,101 @@
+{
+  "flows": "0.5, 1 and 1.69 kn toward 15 to 345 degrees every 30 degrees",
+  "models": "Still is legacy motion. Naive adds uniform current after each legacy tick including stops. Compensated uses group.flow.",
+  "trials": "Offset moves lead +/-100 m laterally. Failure slows second ship at t121–300. Yield places a stationary obstruction 180 m north on the lane for 180 s.",
+  "metrics": "Metres. Lane error is east displacement from lane at own northing for the affected ship. RMS over final 180 of 480 recovery seconds. Last outside is seconds after release beyond 25 m, 480 means unsettled. Minimum pair distance uses ship centres. Hold drift starts at zero propulsion.",
+  "results": {
+    "offset": {
+      "still": {
+        "runs": 72,
+        "minimumPairDistance": 971.33,
+        "worstPeak": 100,
+        "meanRMS": 4.49,
+        "worstRMS": 4.6,
+        "latestOutsideSeconds": 85,
+        "unsettled": 0
+      },
+      "naive": {
+        "runs": 72,
+        "minimumPairDistance": 969.38,
+        "worstPeak": 109.22,
+        "meanRMS": 18.88,
+        "worstRMS": 56.02,
+        "latestOutsideSeconds": 480,
+        "unsettled": 16
+      },
+      "compensated": {
+        "runs": 72,
+        "minimumPairDistance": 969.48,
+        "worstPeak": 109.22,
+        "meanRMS": 4.42,
+        "worstRMS": 5.21,
+        "latestOutsideSeconds": 117,
+        "unsettled": 0
+      }
+    },
+    "failure": {
+      "still": {
+        "runs": 36,
+        "minimumPairDistance": 970.02,
+        "worstPeak": 5.01,
+        "meanRMS": 3.55,
+        "worstRMS": 3.55,
+        "latestOutsideSeconds": 0,
+        "unsettled": 0
+      },
+      "naive": {
+        "runs": 36,
+        "minimumPairDistance": 967.51,
+        "worstPeak": 180.5,
+        "meanRMS": 17.63,
+        "worstRMS": 50.14,
+        "latestOutsideSeconds": 480,
+        "unsettled": 9
+      },
+      "compensated": {
+        "runs": 36,
+        "minimumPairDistance": 964.16,
+        "worstPeak": 80.11,
+        "meanRMS": 3.35,
+        "worstRMS": 5.05,
+        "latestOutsideSeconds": 91,
+        "unsettled": 0
+      }
+    },
+    "yield": {
+      "still": {
+        "runs": 36,
+        "minimumPairDistance": 884.45,
+        "worstPeak": 5.1,
+        "meanRMS": 3.84,
+        "worstRMS": 3.84,
+        "latestOutsideSeconds": 0,
+        "unsettled": 0,
+        "minimumNorthGap": 165,
+        "maxHoldDrift": 0
+      },
+      "naive": {
+        "runs": 36,
+        "minimumPairDistance": 874.93,
+        "worstPeak": 207.2,
+        "meanRMS": 19.81,
+        "worstRMS": 59.66,
+        "latestOutsideSeconds": 480,
+        "unsettled": 9,
+        "minimumNorthGap": 16.63,
+        "maxHoldDrift": 152.15
+      },
+      "compensated": {
+        "runs": 36,
+        "minimumPairDistance": 832.12,
+        "worstPeak": 29.22,
+        "meanRMS": 3.77,
+        "worstRMS": 4.76,
+        "latestOutsideSeconds": 61,
+        "unsettled": 0,
+        "minimumNorthGap": 165,
+        "maxHoldDrift": 0
+      }
+    }
+  }
+}

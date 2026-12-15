@@ -1,0 +1,25 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "3f6bb67a5e2d6070782015ab1dc7009bb69b2589d3dc22a6bdf2799308776d82",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "initial",
+    "live",
+    "underway"
+  ],
+  "errors": [],
+  "initial": "Bergen · Cargo liner · 9.0 kn\n7.43 km from Sable\nFjord’s pilot · 11:00 · With convoy\nAlternate · No convoy in Outer.",
+  "initialBounds": [
+    0,
+    0
+  ],
+  "underway": "Bergen · Cargo liner · 1.0 kn\n7.28 km from Sable\nFjord’s pilot · 11:00 · Left group at 03:30\nBergen now sets the pace. Alternate · No convoy in Outer.",
+  "underwayBounds": [
+    0,
+    0
+  ],
+  "passed": true
+}

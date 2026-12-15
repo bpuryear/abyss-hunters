@@ -2026,3 +2026,7 @@ A second simulation probe used 128 new Sealed starts. Among 62 eligible, the var
 ## 0.159 · Compartment strain
 
 [Desktop trace and comparison](gap51/strain159.md). All 777 tests passed, including 25 focused checks. The independent 1,344-case matrix found matching final states or loss times with external incidents suppressed. Production and offline builds succeeded. Chromium ran the standalone without external requests or script errors. A paired 1280 × 720 run reproduced the same hull condition in 0.158 and 0.159 with a new local leak in 0.159. Save restoration, pumping, stabilization and full repair were verified. Initial testing caught a journal mismatch, queued orders skipping local leaks and estimates that ignored sustained pressure. The revised alarm reports a changing depth limit. No human study or target Mac measurement was performed.
+
+## 0.160 · Civilian motion in current
+
+[Movement and desktop evidence](gap51/surface160.md). 792 tests passed including 15 focused checks. Production and offline builds succeeded. Chromium restored exact ship readings at [1280 × 720](evidence/core160/ui/report.json) and [1440 × 900](evidence/core160/wide/report.json). Both passed overflow checks after two layout revisions. Standalone ran with no external requests or script errors. All 144 revised synthetic movement trials finished inside the lateral tolerance. Minimum pair separation decreased in yield trials. No target Mac or human blind evaluation.

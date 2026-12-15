@@ -176,3 +176,8 @@
 @media(max-width:1199px){
   #helmColumn:not([hidden]),#helmCurrent{font-size:11px}
 }
+#groundTrack:not([hidden]){display:block;color:#95deff;line-height:15px}
+.helm-bank .instrument:has(#groundTrack:not([hidden])){gap:2px}
+@media(max-width:1210px){
+  #game.single #helm .helm-tools:has(#groundTrack:not([hidden])){font-size:11px;gap:3px}
+}

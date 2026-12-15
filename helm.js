@@ -1,5 +1,7 @@
 import {waterColumn} from './pressure.js'
-import {drift} from './current.js'
+import {drift,currentAt} from './current.js'
+import {initGroundTrack} from './surface-motion.js'
+import {civilianSpeed} from './civilian-report.js'
 import {clock} from './operations.js'
 import {floodRisk} from './support.js'
 import {speedLimit} from './speed-limit.js'
@@ -30,6 +32,7 @@ function gyro(){
     <g stroke="#9fafa7" stroke-width="1">${ticks}</g>
     <g text-anchor="middle" fill="#e4e5db"><text y="-25">N</text><text x="30" y="4">E</text><text y="35">S</text><text x="-30" y="4">W</text></g>
     <path class="gyro-order" fill="var(--hot)" d="M-6 -48h12L0 -37Z"/>
+    <path class="gyro-course" visibility="hidden" fill="#95deff" stroke="#102122" d="M0 -42L4 -38L0 -34L-4 -38Z"/>
     <g class="gyro-actual"><path fill="#9ad5b0" d="M0 -25L6 4L0 0L-6 4Z"/><path fill="#557f6a" d="M0 22L-5 6L0 3L5 6Z"/></g>
   </svg>`
 }
@@ -57,7 +60,7 @@ function panel(d) {
         <span></span><span title="Pressure limit at current hull condition. Amber hatching marks depths that build stress."></span><span title="Above 0% stress, return within the pressure limit to recover. At 100% the hull takes damage."></span>
       </div>
     </div>`:''}
-    ${d.key==='heading'?'<div class="helm-tools"><span id="helmMode"></span><button data-act="helmSize" aria-controls="headingControls speedControls depthControls" aria-expanded="true" aria-keyshortcuts="H">Compact · H</button></div>':''}
+    ${d.key==='heading'?'<div class="helm-tools"><span><span id="helmMode"></span><span id="groundTrack" hidden title="Blue diamond · actual course and speed over ground, including current"></span></span><button data-act="helmSize" aria-controls="headingControls speedControls depthControls" aria-expanded="true" aria-keyshortcuts="H">Compact · H</button></div>':''}
     ${d.key==='speed'?'<div class="thermal" hidden title="Over 16 kn builds heat. Order 16 kn to cool down. At 100%, the drive drops to 8 kn for 60 simulation seconds, then resumes your order."><span></span><button>16 kn cruise</button></div>':''}
   </section>`
 }
@@ -72,7 +75,7 @@ export function mountHelm(container,command){
       <div class="damage-actions"><button data-act="pump" aria-pressed="false" hidden></button><button data-act="repair"></button></div>
     </section>`
   const find=q=>container.querySelector(q)
-  const mode=find('#helmMode')
+  const mode=find('#helmMode'),ground=find('#groundTrack'),diamond=find('.gyro-course')
   const current=find('#helmCurrent')
   const column=find('#helmColumn'),depthPanel=column.closest('section')
   const [gap,rating,stress]=column.children
@@ -138,6 +141,15 @@ export function mountHelm(container,command){
     const b=s.battle
     if(s.single)mode.textContent=helmMode(s)
     const profile=b?.current
+    ground.hidden=!profile
+    if(profile){
+      const motion={heading:s.heading,speed:s.speed}
+      initGroundTrack(motion,currentAt(profile,s.depth))
+      const course=motion.groundSpeed?display(instruments[0],motion.course):'—'
+      ground.textContent='Ground '+course+' · '+civilianSpeed(motion.groundSpeed)
+      diamond.setAttribute('visibility',motion.groundSpeed?'visible':'hidden')
+      diamond.setAttribute('transform','rotate('+motion.course+')')
+    }else diamond.setAttribute('visibility','hidden')
     if(profile!==lastProfile){
       lastProfile=profile
       lastDepth=undefined

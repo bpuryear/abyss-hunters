@@ -1,5 +1,7 @@
 # Open risks
 
+- 0.160 adds surface flow to the three civilian convoy members in ordinary Open ocean starts. Anchoring, port and traffic holds cancel drift during braking. Currents are spatially uniform. Other ships still have their previous movement rules. The ground marker is an instantaneous reading, not a route prediction.
+
 - 0.159 local strain uses three functional bays on Sable. The pressure load concentrates on Helm for this fictional hull. Damage forecasts assume current orders and exclude new external incidents. Repairs leave residual strain. No verification of sustained target-hardware frame rates.
 
 - 0.158 water physics apply to the player in new ordinary Open ocean starts. Currents vary by depth only. Bathymetry is fictional. Three keel samples approximate contact. The exterior mesh interpolates at 8 m spacing and may intersect thin features between samples. Dark sediment obscures the contact shadow. Moving shimmer and M2 performance need measurement.

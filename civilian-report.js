@@ -4,6 +4,14 @@ export function civilianSpeed(knots,zero='0.0 kn'){
   return knots<.05?'<0.1 kn':knots.toFixed(1)+' kn'
 }
 
+const bearing=value=>String(Math.round(value+360)%360).padStart(3,'0')+'°'
+function motion(v,flow){
+  const speed=Math.hypot(flow.x,flow.y)
+  return {heading:bearing(v.heading),track:v.groundSpeed?bearing(v.course):'—',
+    speed:civilianSpeed(v.groundSpeed),set:speed?bearing(Math.atan2(flow.x,flow.y)*180/Math.PI):'—',
+    drift:civilianSpeed(speed/.514444)}
+}
+
 // Copy only the current public readings. A report carries no live references.
 export function civilianReport(s,id){
   const member=s?.battle?.convoy?.members?.find(v=>v.id===id)
@@ -11,6 +19,7 @@ export function civilianReport(s,id){
   const {name,kind,job,speed,x,y}=member
   return {
     id:member.id,name,
+    ...(s.battle.convoy.flow?{motion:motion(member,s.battle.convoy.flow)}:{}),
     kind:kind==='liner'?'Cargo liner':'Tug',
     job:activity(job,true),
     speed:civilianSpeed(speed),

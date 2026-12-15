@@ -4,6 +4,8 @@
 
 Build reusable systems and gameplay mechanics that work across the sandbox. Do not optimize individual encounters, script special cases for a particular scenario or tune seed outcomes. Use encounters only as reproducible tests of shared rules. Defer campaign development until the sandbox supports deep, varied play. Priorities include vessel models, physical seabed terrain, underwater atmosphere, listening gameplay, depth pressure, handling, damage and independent groups.
 
+**0.160 · [Civilian motion](gap51/surface160.md)** · Start Open ocean. Press V for the chart and I for the convoy. Select a ship to compare heading, track and current. Live report follows its motion without moving the camera. Sable’s blue compass diamond marks course over ground.
+
 **0.159 · [Compartment strain](gap51/strain159.md)** · In a fresh Open ocean game, press D to inspect the boat. Sustained pressure and scraping can open local leaks. Check how continuing a dive changes the crew’s forecast. A seal restores function but leaves residual strain.
 
 **0.158 · [Water column](gap51/water158.md)** · Start Open ocean and open Brief to compare currents. Read keel clearance, pressure limit and stress at the depth control. The same seabed shapes the chart, exterior view and grounding. [Sandbox roadmap](gap51/brief.md)

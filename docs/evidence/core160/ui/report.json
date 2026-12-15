@@ -1,0 +1,39 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "7c5d29a1f3d0aef4a2bc73c44417eb167befabbcd4e9e368ab1bbdd9b6058caf",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "compact",
+    "initial",
+    "live",
+    "underway",
+    "restored",
+    "later"
+  ],
+  "errors": [],
+  "own": "Ground 030° · 9.7 kn",
+  "initial": "Bergen · Cargo liner\n7.43 km from Sable\nFjord’s pilot · 11:00 · With convoy\nAlternate · No convoy in Outer.\nThrough water\n024°\n9.0 kn\nOver ground\n019°\n9.9 kn\nCurrent to\n341°\n1.2 kn",
+  "initialBounds": [
+    0,
+    0
+  ],
+  "underway": "Bergen · Cargo liner\n7.32 km from Sable\nFjord’s pilot · 11:00 · Left group at 03:33\nBergen now sets the pace. Alternate · No convoy in Outer.\nThrough water\n067°\n1.0 kn\nOver ground\n019°\n1.6 kn\nCurrent to\n341°\n1.2 kn",
+  "underwayBounds": [
+    0,
+    0
+  ],
+  "restored": "Bergen · Cargo liner\n7.32 km from Sable\nFjord’s pilot · 11:00 · Left group at 03:33\nBergen now sets the pace. Alternate · No convoy in Outer.\nThrough water\n067°\n1.0 kn\nOver ground\n019°\n1.6 kn\nCurrent to\n341°\n1.2 kn",
+  "restoredBounds": [
+    0,
+    0
+  ],
+  "later": "Bergen · Cargo liner\n7.14 km from Sable\nFjord’s pilot · 11:00 · Left group at 03:33\nBergen now sets the pace. Alternate · No convoy in Outer.\nThrough water\n042°\n9.0 kn\nOver ground\n036°\n9.6 kn\nCurrent to\n341°\n1.2 kn",
+  "laterBounds": [
+    0,
+    0
+  ],
+  "passed": true
+}

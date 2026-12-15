@@ -1,3 +1,4 @@
+import {surfaceMotion} from './surface-motion.js'
 import {roughWater} from './rough-water.js'
 import {recordStern} from './stern.js'
 
@@ -110,13 +111,18 @@ export function moveConvoy(group,time,traffic=[]){
       group.history={...group.history,[v.id]:[...history.slice(-7),{time,job:v.job}]}
     }
     const desired=Math.atan2(lane(group,i,v.y+180)-v.x,180)/rad
-    const turn=(desired-v.heading+540)%360-180
     // A late obstruction can appear inside the normal slowdown distance.
     // Cap this tick's travel and displayed speed together in that case.
     v.speed=Math.min(v.speed+clamp(speed-v.speed,-.18,.09),Math.max(0,clearance-165)/.514444)
-    v.heading=(v.heading+clamp(turn,-.6,.6)+360)%360
-    v.x+=Math.sin(v.heading*rad)*v.speed*.514444
-    v.y+=Math.cos(v.heading*rad)*v.speed*.514444
+    if(group.flow){
+      const hold=v.job==='At anchor'||v.job==='Port hold'||v.job==='Yielding'
+      surfaceMotion(v,group.flow,desired,hold,clearance-165)
+    }else{
+      const turn=(desired-v.heading+540)%360-180
+      v.heading=(v.heading+clamp(turn,-.6,.6)+360)%360
+      v.x+=Math.sin(v.heading*rad)*v.speed*.514444
+      v.y+=Math.cos(v.heading*rad)*v.speed*.514444
+    }
     if(i===0&&group.pilotAt&&!group.arrivedAt&&v.y>=group.north+1950)group.arrivedAt=time
     recordStern(v)
   })

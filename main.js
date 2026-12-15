@@ -23,6 +23,7 @@ import {dutyText,dutyEvent,pilotOffer} from './patrol-duty.js'
 import {formationGuide,fixedFormation,fitsFormation,resumeFormation} from './formation.js'
 import {yieldNearOuter,resumedOutlook} from './passage-window.js'
 import {comparePassages,passageMarkup,needsPassageReview} from './passage-review.js'
+import {showMotion} from './motion-reading.js'
 import {civilianSpeed,civilianReport,recentActivity,activity,trafficNotice} from './civilian-report.js'
 import {heatDecision,heatMessage} from './drive.js'
 import {speedLimit} from './speed-limit.js'
@@ -130,7 +131,7 @@ function options(){
 }
 function releaseModel(){cleanupModel?.();cleanupModel=null}
 const menu=$('home').querySelector('nav')
-const quickStart=[1987,false,0,true,'ocean159']
+const quickStart=[1987,false,0,true,'ocean160']
 function openingConditions(){
   const opening=startEncounter(...quickStart)
   $('menuOrders').textContent=openingOrders(opening)
@@ -279,7 +280,7 @@ function inspectGroup(id){
     <div class="members" role="group" aria-label="Inspect a ship">
       ${reports.map(r=>`<button data-inspect="${r.id}"><b>${r.name}</b><span>${r.job}</span></button>`).join('')}
     </div>
-    <p id="memberReport" aria-live="polite"></p>
+    <div id="memberReport" aria-live="polite"><span></span><div class="motionReading" hidden></div></div>
     <div id="memberHistory"><h3>Recent activity</h3><ol tabindex="0" aria-label="Activity, newest first"></ol></div>
     <footer>${!external||groupWatch.getClientRects().length?button('readCivilian','Live report'):''}${!external&&s.battle.bluewater?button('frameCivilian','Frame both'):''}${button('close','Back')}${button('followCivilian','Follow')}</footer>
   </section>`,'')
@@ -289,7 +290,9 @@ function inspectGroup(id){
   function inspect(key){
     const report=reports.find(r=>r.id===key)
     for(const row of rows)row.setAttribute('aria-pressed',String(row.dataset.inspect===key))
-    $('memberReport').textContent=report.name+' · '+report.kind+' · '+report.speed+'\n'+report.range+pilotReport(group)
+    const details=$('memberReport')
+    details.firstElementChild.textContent=report.name+' · '+report.kind+(report.motion?'':' · '+report.speed)+'\n'+report.range+pilotReport(group)
+    showMotion(details.lastElementChild,report)
     const log=$('memberHistory').querySelector('ol')
     const entries=recentActivity(s,key)
     log.replaceChildren(...entries.map(({time,job,duration})=>{
@@ -707,12 +710,13 @@ function updateGroupWatch(convoy,visible){
   if(report){
     const last=recentActivity(s,key)[0]
     const impact=convoyImpact(s)
+    const track=report.motion?' · Ground '+report.motion.track+' / '+report.motion.speed:''
     const stamp=report.name+' · '+clock(s.time)+' · '+(paused?'Paused':rate+'×')
     const job=report.job+(last?' since '+clock(last.time):'')
     if(!external){
       const cells=$('openReading').children
       updateCell(cells[0],'Report · '+stamp)
-      updateCell(cells[1],job)
+      updateCell(cells[1],job+track)
       updateCell(cells[2],impact.replaceAll('\n',' · '))
       cells[2].hidden=!impact
     }
@@ -720,8 +724,9 @@ function updateGroupWatch(convoy,visible){
     updateCell(reading.children[3],impact)
     updateCell(reading.children[0],stamp)
     updateCell(reading.children[1],report.kind+' · '+report.range)
-    updateCell(reading.children[2],job)
+    updateCell(reading.children[2],job+track)
   }
+  if(visible)updateCell(groupWatch.querySelector('div>span'),convoy?.flow?'Over ground':'Speed')
   if(groupWatch.hidden===visible)groupWatch.hidden=!visible
   const notice=visible&&trafficNotice(convoy,s.time)
   const traffic=$('trafficNotice')
@@ -741,14 +746,14 @@ function updateGroupWatch(convoy,visible){
     if(formation){
       const tag=tags.get(member.id)
       updateCell(tag.firstElementChild,member.name)
-      updateCell(tag.children[1],civilianSpeed(member.speed,'Stopped'))
+      updateCell(tag.children[1],civilianSpeed(member.groundSpeed??member.speed,'Stopped'))
       updateCell(tag.lastElementChild,(Math.hypot(member.x-s.x,member.y-s.y)/1000).toFixed(2)+' km')
       const title='Follow '+member.name+' · '+tag.lastElementChild.textContent+' from Sable'
       if(tag.title!==title)tag.title=title
     }
     updateCell(row.children[0],member.name)
     updateCell(row.children[1],activity(member.job))
-    updateCell(row.children[2],civilianSpeed(member.speed))
+    updateCell(row.children[2],civilianSpeed(member.groundSpeed??member.speed))
   }
 }
 // The incident log keeps its original message for replay. The live badge
@@ -1191,7 +1196,7 @@ function records(){
 // Replaying a leg preserves the operation seed and the cost of the departure choice.
 function replay(){
   if(s.single){
-    const offshore=s.battle.strain?'ocean159':s.battle.current?'ocean158':s.battle.cargo?.revisions?'kelda155':s.battle.cargo?.ferry?'kelda151':s.battle.cargo?'kelda147':s.battle.kelda145?'kelda145':s.battle.ocean112?'ocean112':s.battle.ocean111?'ocean111':s.battle.ocean110?'ocean110':s.battle.civilianCrossing?(s.battle.convoy.front!==undefined?'crossing':s.battle.variableConvoy?'crossing80':'crossing75'):s.battle.legacyOcean?'ocean41':s.battle.bluewater?'ocean':!!s.battle.offshore,planned=offshore||inputs[0]?.[1]==='plan'
+    const offshore=s.battle.convoy?.flow?'ocean160':s.battle.strain?'ocean159':s.battle.current?'ocean158':s.battle.cargo?.revisions?'kelda155':s.battle.cargo?.ferry?'kelda151':s.battle.cargo?'kelda147':s.battle.kelda145?'kelda145':s.battle.ocean112?'ocean112':s.battle.ocean111?'ocean111':s.battle.ocean110?'ocean110':s.battle.civilianCrossing?(s.battle.convoy.front!==undefined?'crossing':s.battle.variableConvoy?'crossing80':'crossing75'):s.battle.legacyOcean?'ocean41':s.battle.bluewater?'ocean':!!s.battle.offshore,planned=offshore||inputs[0]?.[1]==='plan'
     const code=planned?inputs[0][2]:0
     return actions.single(s.battle.c.seed,!!(code%2),Math.floor(code/2),planned,s.battle.ocean112?offshore:s.battle.duty?.mode||offshore,planned?inputs[0][3]:undefined)
   }
@@ -1212,7 +1217,7 @@ function departureButtons(){
 }
 // Reroll the assignment while keeping the original departure orders, even
 // when the boat changed passages or reassigned crew during the last patrol.
-function newDeparture(sealed,mode=sealed?'ocean112':'ocean159'){
+function newDeparture(sealed,mode=sealed?'ocean112':'ocean160'){
   const [,,code,helm]=inputs[0]
   const seed=drawDeparture(sealed,s.battle.c.seed)
   actions.single(seed,!!(code%2),Math.floor(code/2),true,mode,helm)
@@ -1696,7 +1701,7 @@ const actions={
     const state=startEncounter(seed,outer,watch,planned,offshore,helm)
     inset=true
     start(state)
-    if(offshore)inputs.push([0,state.battle.strain?'ocean159':state.battle.current?'ocean158':state.battle.cargo?.revisions?'kelda155':state.battle.cargo?.ferry?'kelda151':state.battle.cargo?'kelda147':state.battle.kelda145?'kelda145':state.battle.ocean112?'ocean112':state.battle.ocean111?'ocean111':state.battle.ocean110?'ocean110':state.battle.duty?.mode||(state.battle.civilianCrossing?'crossing':state.battle.bluewater?'ocean':'offshore'),watch*2+Number(outer)])
+    if(offshore)inputs.push([0,state.battle.convoy?.flow?'ocean160':state.battle.strain?'ocean159':state.battle.current?'ocean158':state.battle.cargo?.revisions?'kelda155':state.battle.cargo?.ferry?'kelda151':state.battle.cargo?'kelda147':state.battle.kelda145?'kelda145':state.battle.ocean112?'ocean112':state.battle.ocean111?'ocean111':state.battle.ocean110?'ocean110':state.battle.duty?.mode||(state.battle.civilianCrossing?'crossing':state.battle.bluewater?'ocean':'offshore'),watch*2+Number(outer)])
     else if(planned&&(seed!==1987||outer||watch||helm))inputs.push([0,'plan',watch*2+Number(outer)])
     if(helm)inputs[0].push(helm)
     if(state.battle.duty){
