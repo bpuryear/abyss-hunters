@@ -1,0 +1,245 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "3b453d299c07d62c0a3ba472c0ece085a2559d4218aea28bbfdc1e2192649f8d",
+  "quality": "balanced",
+  "runs": [
+    {
+      "name": "Fjord",
+      "id": "G1",
+      "frames": [
+        {
+          "angle": "beam",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "subject": "FJORD",
+          "buffer": [
+            1440,
+            900
+          ],
+          "file": "fjord-beam.jpg",
+          "sha256": "c48df89843cd755d15992d8caf796e5d9f2eefbfa7890864fdee009d2fee6f18"
+        },
+        {
+          "angle": "quarter",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "subject": "FJORD",
+          "buffer": [
+            1440,
+            900
+          ],
+          "file": "fjord-quarter.jpg",
+          "sha256": "e45b0a6962b8e2d6d39730423d721a357c87fdda9eca7811df1c7a11a1392bbe"
+        },
+        {
+          "angle": "bow",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "subject": "FJORD",
+          "buffer": [
+            1440,
+            900
+          ],
+          "file": "fjord-bow.jpg",
+          "sha256": "fedec226ed89d898395430217d6f413236e9a4e9ebd7de8028316d6fd7e5c0a6"
+        },
+        {
+          "angle": "live",
+          "clock": "00:04 / 22:00",
+          "paused": false,
+          "subject": "OBSERVING AI · FJORD · 7.54 KM FROM SABLEVIEW 248° W\nReturn to Sable [Home]\nUnder way · Cargo liner",
+          "buffer": [
+            1440,
+            690
+          ],
+          "file": "fjord-live.jpg",
+          "sha256": "c35c277c6ef6d7891c41bb6ecc53ee349ea5b4495811b237cdbc22c6b06b0529"
+        },
+        {
+          "angle": "bow4",
+          "clock": "00:04 / 22:00",
+          "paused": true,
+          "subject": "FJORD",
+          "buffer": [
+            1440,
+            900
+          ],
+          "file": "fjord-bow4.jpg",
+          "sha256": "c7c54ed27a94e4481c05d20595f94c2d3407218298434afed4ff40f860b58f94"
+        }
+      ],
+      "start": [
+        "36",
+        "9",
+        "38"
+      ],
+      "details": "Fjord · Cargo liner\n7.54 km from Sable\nFjord’s pilot · 11:00 · With convoy\nWest exit · No convoy inside.\nThrough water\n035°\n9.0 kn\nOver ground\n029°\n9.8 kn\nCurrent to\n341°\n1.2 kn",
+      "end": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    {
+      "name": "Bergen",
+      "id": "G2",
+      "frames": [
+        {
+          "angle": "beam",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "subject": "BERGEN",
+          "buffer": [
+            1440,
+            900
+          ],
+          "file": "bergen-beam.jpg",
+          "sha256": "82f15565c43a6b6e655b04043f2883c85884d348dc668da711a1964a5f1c497b"
+        },
+        {
+          "angle": "quarter",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "subject": "BERGEN",
+          "buffer": [
+            1440,
+            900
+          ],
+          "file": "bergen-quarter.jpg",
+          "sha256": "2a7499b234fc5f92145d7ea79ee5dc905c8f0d5b19452b3bcda709322d151add"
+        },
+        {
+          "angle": "bow",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "subject": "BERGEN",
+          "buffer": [
+            1440,
+            900
+          ],
+          "file": "bergen-bow.jpg",
+          "sha256": "4e172f374bcde3a251b9c37f7feae83b8c164e5da26ad3e17a379e106084f1c6"
+        },
+        {
+          "angle": "live",
+          "clock": "00:04 / 22:00",
+          "paused": false,
+          "subject": "OBSERVING AI · BERGEN · 7.43 KM FROM SABLEVIEW 238° SW\nReturn to Sable [Home]\nUnder way · Cargo liner",
+          "buffer": [
+            1440,
+            690
+          ],
+          "file": "bergen-live.jpg",
+          "sha256": "11a96b99e897d43890955850aba31ca33fbe26ab74f20f1ee634fc99af92bca0"
+        },
+        {
+          "angle": "bow4",
+          "clock": "00:04 / 22:00",
+          "paused": true,
+          "subject": "BERGEN",
+          "buffer": [
+            1440,
+            900
+          ],
+          "file": "bergen-bow4.jpg",
+          "sha256": "bc0115ae597a253fd12a9c5432f9a47ea792740b351613b42c087a8d07b373ce"
+        }
+      ],
+      "start": [
+        "36",
+        "9",
+        "38"
+      ],
+      "details": "Bergen · Cargo liner\n7.43 km from Sable\nFjord’s pilot · 11:00 · With convoy\nWest exit · No convoy inside.\nThrough water\n024°\n9.0 kn\nOver ground\n019°\n9.9 kn\nCurrent to\n341°\n1.2 kn",
+      "end": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    {
+      "name": "Puffin",
+      "id": "G3",
+      "frames": [
+        {
+          "angle": "beam",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "subject": "PUFFIN",
+          "buffer": [
+            1440,
+            900
+          ],
+          "file": "puffin-beam.jpg",
+          "sha256": "a44b48b2d90000f2020cb94d89c8ec3044f71dcf5118cc4e80e7cc16ca3cd3c4"
+        },
+        {
+          "angle": "quarter",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "subject": "PUFFIN",
+          "buffer": [
+            1440,
+            900
+          ],
+          "file": "puffin-quarter.jpg",
+          "sha256": "d44857a8fed57a2cd07bb5a7e001f11761483b0b59b18701229d96160b45c7d8"
+        },
+        {
+          "angle": "bow",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "subject": "PUFFIN",
+          "buffer": [
+            1440,
+            900
+          ],
+          "file": "puffin-bow.jpg",
+          "sha256": "b6d4f82d081f316d76f0b111f18e406bd1b9b8eca0d3f05a37738b88bd7f39d8"
+        },
+        {
+          "angle": "live",
+          "clock": "00:04 / 22:00",
+          "paused": false,
+          "subject": "OBSERVING AI · PUFFIN · 6.51 KM FROM SABLEVIEW 231° SW\nReturn to Sable [Home]\nUnder way · Tug",
+          "buffer": [
+            1440,
+            690
+          ],
+          "file": "puffin-live.jpg",
+          "sha256": "47aad7ea6eda60dd8118255ddefb77129393c9d7cff30a3af676ee8e3919fdcd"
+        },
+        {
+          "angle": "bow4",
+          "clock": "00:04 / 22:00",
+          "paused": true,
+          "subject": "PUFFIN",
+          "buffer": [
+            1440,
+            900
+          ],
+          "file": "puffin-bow4.jpg",
+          "sha256": "b4ad6a042cfaa4bd9605f6623b9d27789d29bebec6ee1ee50b2db6e5749c4ce5"
+        }
+      ],
+      "start": [
+        "36",
+        "9",
+        "38"
+      ],
+      "details": "Puffin · Tug\n6.51 km from Sable\nFjord’s pilot · 11:00 · With convoy\nWest exit · No convoy inside.\nThrough water\n017°\n9.0 kn\nOver ground\n013°\n10.0 kn\nCurrent to\n341°\n1.2 kn",
+      "end": [
+        "36",
+        "9",
+        "38"
+      ]
+    }
+  ],
+  "errors": [],
+  "method": "Open ocean, Convoy, Follow. Photograph beam, quarter and a forward oblique orbit. Keep view, run four seconds at 1×, pause and repeat the oblique view. Hide the toolbar only in photos.",
+  "passed": true
+}

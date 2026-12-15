@@ -6,7 +6,7 @@
 
 - [0.217](SHELF217.md) The revised material still has regular ripples and needs native frame timings.
 
-- [0.216](CONVOY216.md) Detailed ships increase offline size and retained memory. Check first focus on native hardware, rail aliasing and bow foam.
+- [0.216](CONVOY216.md) Detailed ships increase offline size and retained memory. Check first focus on native hardware and rail aliasing. The [bow foam review](BOW_FOAM.md) records repeated peaks and visible droplets on the liners.
 
 - [0.215](WILDLIFE215.md) Dolphin setup took 21 ms in one isolated CPU sample. Distant fish can resemble particles. The two northern charts use the same wildlife set.
 

@@ -10,7 +10,7 @@ import {chromium} from 'playwright-core'
 const ships=['Fjord','Bergen','Puffin']
 if(process.env.SHIP)assert.ok(ships.includes(process.env.SHIP),'Unknown SHIP')
 const film=process.env.FILM==='1'
-if(film)assert.equal(process.env.SHIP,'Fjord','Film requires SHIP=Fjord')
+if(film)assert.ok(process.env.SHIP,'Choose one SHIP for the film')
 const viewport={width:1440,height:900}
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const out=process.env.OUT||(film?'results/bow-film':'results/bow-play')
@@ -126,7 +126,7 @@ async function check(name,id){
         assert.deepEqual(await orders(),run.start)
       }
     }
-    assert.match(await p.innerText('#watch'),/Observing AI.*Fjord/i)
+    assert.match(await p.innerText('#watch'),new RegExp('Observing AI.*'+name,'i'))
     assert.equal(new Set(run.frames.map(f=>f.sha256)).size,fps*4)
     await key('Space')
   }else{
