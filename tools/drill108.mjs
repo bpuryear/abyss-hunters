@@ -7,7 +7,7 @@ import assert from 'node:assert/strict'
 const {chromium}=createRequire(resolve('package.json'))('playwright-core')
 const out=resolve(process.env.OUT||'/tmp/drill108')
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
-const width=1280,height=720
+const width=Number(process.env.WIDTH||1280),height=width*9/16
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 const report={width,height,sha256:createHash('sha256').update(body).digest('hex'),chromium:browser.version(),captures:[],errors:[]}
@@ -42,7 +42,7 @@ try{
     const data=await p.evaluate(()=>{
       const by=id=>document.getElementById(id)
       const panel=by('panel'),sheet=by('damageSheet')
-      const ui=['[data-act=crewDrill]','#panel','#crewRecord','#watchHistory','#damageSheet','.roomBar button','.detailRow>*']
+      const ui=['[data-act=crewDrill]','#panel','#crewRecord','#watchHistory','#damageSheet','.roomBar button','.detailRow>*','.supportPump','.pumpPanel button']
       const clipped=[...document.querySelectorAll(ui.join(','))].filter(el=>{
         if(!el.getClientRects().length)return false
         const r=el.getBoundingClientRect()
@@ -66,12 +66,51 @@ try{
   assert.match(initial.dialog,/Workshop/i)
   assert.match(initial.dialog,/Held|Suspended/i)
   assert.equal(await p.getAttribute('[data-support="0"]','aria-pressed'),'true')
-  if(process.env.KIT==='1'){
-    await click('[data-support="1"]')
+  if(process.env.PUMPS==='1'){
+    assert.match(initial.dialog,/Limit to 15s to keep time for Workshop/)
+    const toggle=p.locator('.supportPump')
+    const bounds=await toggle.boundingBox()
+    await click('.supportPump')
+    const running=await shot('pumping')
+    assert.deepEqual(await toggle.boundingBox(),bounds)
+    assert.match(running.dialog,/Stop pumps/)
+    assert.match(running.dialog,/Pumping/)
+    assert.equal(running.time,'03:03')
+    assert.equal(running.live,'false')
+    assert.equal(await p.getAttribute('[data-support="0"]','aria-pressed'),'true')
+    await click('.supportPump')
+    assert.equal(await p.innerText('#panel'),initial.dialog)
+    await click('[data-support="2"]')
+    await click('[data-act=sheetClock]')
+    await tick(1000)
+    await click('.supportPump')
+    assert.equal(await p.getAttribute('#damageSheet','data-live'),'true')
+    assert.equal(await p.getAttribute('[data-support="2"]','aria-pressed'),'true')
+    assert.match(await p.innerText('#damageSheet'),/Limit to 14s/)
+    await click('.supportPump')
+    await click('[data-act=sheetClock]')
     await click('#panel [data-act=close]')
-    await p.keyboard.press('b')
+    await click('[data-act=nextEvent]')
+    for(let n=0;n<20&&!await p.isVisible('[data-act=pause].active');n++)await tick(200)
+    report.stop=await p.innerText('#hintText')
+    console.log(report.stop,await p.innerText('#clock'))
+    assert.match(report.stop,/Workshop/)
     await p.keyboard.press('Shift+d')
     await p.waitForSelector('#damageSheet[data-deck=support][data-ready=true]')
+    const last=await shot('last')
+    assert.equal(last.time,'03:18')
+    assert.match(last.dialog,/Pause now to keep time for Workshop/)
+    await click('[data-support="-1"]')
+    assert.match(await p.innerText('#damageSheet'),/42s left/i)
+  }else if(process.env.KIT==='1'){
+    await click('[data-support="1"]')
+    if(process.env.DECK_PUMP==='1')await click('.supportPump')
+    else{
+      await click('#panel [data-act=close]')
+      await p.keyboard.press('b')
+      await p.keyboard.press('Shift+d')
+      await p.waitForSelector('#damageSheet[data-deck=support][data-ready=true]')
+    }
     async function work(seconds){
       await click('[data-act=sheetClock]')
       await tick(seconds*1000)

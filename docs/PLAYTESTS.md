@@ -1902,3 +1902,11 @@ The first browser harness stopped at 02:30 because completing repairs pauses the
 A separate HUD regression now checks the exact remaining mission time before advertising support work. The order itself remains available under existing rules. Active jobs that cannot finish display their time shortfall.
 
 Rebuild the linked study in this workspace with `python3 tools/study52.py --linked`. The latest captures are embedded. Historical images outside the comparison widget use paths relative to the workspace. The full generator still embeds every capture when run without the flag.
+
+## 0.134 · What does one more second cost?
+
+In [Crew drill](gap51/crew-window.md), toggling pumps on the Support deck preserved the assignment. The first browser check compared the inner sheet with the outer panel. Correcting the check to compare the same panel before and after exposed a moving pump control in the draft. Anchored the control, separated current orders from proposed work after review and limited the displayed margin by the mission clock. The revised offline build passed at 1280 and 1920. Next event stopped Stores at 03:18. In a separate run Quarters and pumps reopened Workshop at 03:18 and the kit arrived at 04:00.
+
+With a main repair and pumps off, pausing Stores at 03:18 allowed the kit at 04:45. Waiting until 03:19 lost it. Both attempts expired. Across 192 North departures and eight opening responses each, none succeeded unattended. Measure subsequent kit use before inferring that the crew decision changes the outcome.
+
+The Node suite passed 647 tests including held work, cutoffs and replay. All three browser reports match the standalone file hash. These are scripted checks. Human transfer, comparative play and target hardware timing remain open.

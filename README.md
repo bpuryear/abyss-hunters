@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.134 · Damage control** · Open Plan battle → Crew drill to run pumps, compare job outcomes and catch the last second for a crew reassignment with Next event. [Crew study](docs/gap51/crew-window.md).
+
 **0.133 · Gale dispatch** · Plan battle → Dispatch. Choose a watch, adjust the time and click a row to take command at that moment. [Exercise and results](docs/gap51/gale-dispatch.md).
 
 **0.132 · Watch log** · See how each passage changed before a diversion. The live convoy report distinguishes the alternate passage from the current one. [Matched playthroughs](docs/gap51/appointment.md) · [Roadmap](docs/gap51/brief.md).

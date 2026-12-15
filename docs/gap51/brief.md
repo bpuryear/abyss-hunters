@@ -1,5 +1,7 @@
 # Where Abyss loses the captain
 
+**Try [Crew drill](crew-window.md).** At [03:18](../evidence/core134/1280/last.jpg), one second separates retaining the Workshop option from losing it. The extra kit changed inventory, but neither scripted branch finished the assignment. Test actual use of the kit under the same later conditions.
+
 **Play the [Gale dispatch exercise](gale-dispatch.md).** Change the time of a repair before the assignment check. The [01:30 comparison](../evidence/core133/1280/relief.jpg) gives stopping and repairing the same position. The two orders leave different resources. Neither resource difference changed the final result in the tested branches.
 
 In [96 fresh Sealed watches](appointment.md), the simple return rule changed course just twice and cleared 94. The next design question comes earlier. Once the captain understands the initial order, can anything happen that makes two reasonable plans compete?

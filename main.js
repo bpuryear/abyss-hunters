@@ -1,3 +1,4 @@
+import {crewMargin} from './support-cost.js'
 import {dispatchDesk} from './dispatch-desk.js'
 import './dispatch-desk.css'
 import {sealedHelm,watchHelm} from './helm-action.js'
@@ -2032,7 +2033,17 @@ document.onclick=e=>{
   }
   if(target?.dataset.detail!==undefined&&s?.single&&panel.open){
     const key=target.dataset.detail
+    const pumping=target.dataset.running
     if(!settleSheet(key))return
+    if(key==='pump'&&pumping!==undefined){
+      const sheet=$('damageSheet')
+      if(sheet?.dataset.deck!=='support'||String(!!s.battle.pumping)!==pumping||target.disabled)return
+      if(order(s,'pump')){
+        refreshSheet(sheet,s,sheet.dataset.live==='true')
+        refresh()
+      }
+      return
+    }
     if(key==='hull')return actions.repair()
     if(key==='resume'){
       if(order(s,'repairResume')){
@@ -2234,6 +2245,7 @@ function tick(){
   const phase=s.phase,danger=s.damage,d=distance(),entry=s.log[0]
   const held=suspended(s)
   const priorJob=s.battle?.support?.active
+  const budgetBefore=seeking&&priorJob>=0?s.battle.support.left:undefined
   const focus=seeking&&priorJob===-1?s.battle.pumpFocus:undefined
   const waiting=focus!=null&&supportState(s,focus).blocked
   const finishing=s.repairing===1||s.battle?.patch?.remaining===1
@@ -2272,12 +2284,17 @@ function tick(){
     const braking=brakeMark&&!s.battle.waypoint&&!s.targetSpeed
     const rested=coasting&&!s.speed
     const reopened=waiting&&supportState(s,focus).available
-    if(seeking&&(braking||rested||reopened||entry!==report||arrived||approach||resumed)){
+    const margin=budgetBefore!==undefined&&(s.battle.support.left<budgetBefore||s.deadline-s.time<=budgetBefore)&&
+      s.battle.support.active===priorJob?crewMargin(s,priorJob):null
+    const lastChance=margin?.spare===0
+    if(seeking&&(lastChance||braking||rested||reopened||entry!==report||arrived||approach||resumed)){
       cancelSeek()
       if(braking){
         const wide=Math.hypot(s.x-brakeMark.x,s.y-brakeMark.y)>waypointRadius
         stopReason=(wide?'W1 passed wide':'W1 reached')+' · braking to a stop.'
       }else if(entry!==report)stopReason=report
+      else if(lastChance)stopReason=margin.jobs.join(' or ')+(s.deadline-s.time<=s.battle.support.left?
+        ' · Last chance before deadline · Shift+D':' · Pause support to reserve crew time · Shift+D')
       else if(reopened)stopReason=workrooms[focus]+' reopened · Shift+D to assign crew'
       else if(rested)stopReason='Stopped · Set speed to resume'
       else stopReason=arrived?'Arrived at '+s.goal.name:resumed||'Bergen within 1.8 km of Outer reach · Compare routes'

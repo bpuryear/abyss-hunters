@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+0.134 adds pump controls to Support, displays local Drive access at job completion and stops Next event on the last affordable crew second. [Crew study](gap51/crew-window.md). The next comparison needs later orders because the first-response scripts all lost.
+
 0.133 adds [Gale dispatch](gap51/gale-dispatch.md) and a deadline check in the support readout. Repair timing affects assignments, but stopping without repairs works equally well in the two fixed exercises. Test if preserving a kit changes a later choice before extending this lesson.
 
 0.132 clarifies transfer events in the debrief and makes live convoy updates specific to the selected passage. The [fresh return trial](gap51/appointment.md) moved the next test before return. Check that assignment and crew choices matter independently.

@@ -27,3 +27,21 @@ export function nextJobs(s,i){
   }
   return {left,excluded,fits,together:total<=budget,seconds}
 }
+
+// Earliest opportunity lost if the current order continues. The crew clock
+// stops during a suspension, but the mission deadline keeps approaching.
+export function crewMargin(s,i){
+  const cost=supportState(s,i).remaining
+  let spare=cost
+  const jobs=[]
+  for(const [j,name] of workrooms.entries()){
+    if(j===i)continue
+    const other=supportState(s,j)
+    const budget=Math.min(s.battle.support.left,s.deadline-s.time)-other.remaining
+    if(other.done||budget<0||budget>=cost||budget>spare)continue
+    if(budget<spare)jobs.length=0
+    spare=budget
+    jobs.push(name)
+  }
+  return jobs.length?{spare,jobs}:null
+}

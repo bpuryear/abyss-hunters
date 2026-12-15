@@ -2,6 +2,8 @@
 
 Read the [current decision page](brief.md) first. The entries below are historical proposals, in reverse release order. The original 0.51 assessment follows them.
 
+**0.134 · [Crew time](crew-window.md)**. Test whether a later order turns the extra kit into an assignment saved.
+
 **0.133 · [Gale dispatch](gale-dispatch.md)**. Compare orders before return. The next priority is whether preserving a kit changes what a captain can do later.
 
 **0.132 · [A different appointment](appointment.md)**. The synthetic appointment trial missed the proposed threshold. Keep it as a regression check and move the next test before the return.

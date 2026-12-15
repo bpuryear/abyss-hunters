@@ -1,0 +1,38 @@
+{
+  "width": 1280,
+  "height": 720,
+  "sha256": "b8ead7afb126b742c20bf273fc65689d1478e513352da5da988a694b46d41e94",
+  "chromium": "156.0.8078.79",
+  "captures": [
+    {
+      "name": "planner",
+      "time": "",
+      "dialog": "Plan single battle\nNORWEGIAN SEA　/　1987\nSCENARIO\nOpen ocean\nConvoy crossing\nCoastal drill\nOuter reach\n7.76 km\nNorth passage\n8.66 km\nCourse · 360 s\nDirect route\nSABLE\nN\n2 km\nManual · 9 kn\nAuto · 16 kn\nManual · 9 kn · No arrival by deadline\nCalm · 22:00 limit · North closed 13:58–15:28.\nReturn holds · North 12 s · Outer 210 s\nFjord’s solo arrival swaps holds · Due 11:00\nASSIGNMENT\nStandard battle\nSealed watch\nCalm\n#1\nSettled\n#197\nGale\n#92\nEncounter\nRoll battle\nRETURN PASSAGE\nDirect at constant 16 kn\nNorth passage\n330 m radius · 16:53\nOuter reach\n290 m radius · 15:08\nREPAIR DETAIL\n1 kit per patch or repair\nStandard\n2 kits · 60s\nExtra hands\n1 kit · 90s\nExtra stores\n3 kits · 30s\nWorkshop\n45s\nBuild one kit\nQuarters\n15s\nPump wettest room\nStores\n30s\nPump across rooms\n\n60s shared. Quarters fits with either Workshop or Stores.\n\nAfter the first breach, each job runs once at most. Work pauses when its room is half flooded.\nBack\nDispatch\nCrew drill · 03:03\nGale · 04:00\nRepair run · 15:43\nPassage trial\nBegin battle",
+      "clipped": []
+    },
+    {
+      "name": "initial",
+      "time": "03:03",
+      "dialog": "Damage control\nSable · 03:03\nMain crew · Ready\n2 kits left\nBoat water 17% · rising\nSuspended · Workshop · 42s\nWORKSHOP · 2% overflow\nDrive leaking · 51% water · Held\nQUARTERS · Dry\nHelm sealed · 0% water · Open\nSTORES · Dry\nTrim sealed · 0% water · Open\nStart pumps · 4 kn max\nMain deck\nSupport deck\nFull cutaway\nClick a room · Drag to turn\nRun 1×\nSUPPORT CREW · 57S LEFT\nWORK REMAINING\nAT 04:03 · NO NEW DAMAGE\nPause assignment\nWorkshop · suspended\nIf assignment paused · 47% rising · Drive leaking\nWorkshop · +1 kit\n42s · Makes a repair kit\nSuspended · Drive must drain below 50%\nQuarters · Drain wettest\n15s · Drains 7.5% of capacity\n03:18 · Drive 51% · Workshop closed\n39% water\nCrew · 57s now → 42s after · Next · Workshop if reopened or Stores\nStores · Drain all rooms\n30s · Drains 21.7% of capacity\nLimit to 15s to keep time for Workshop\n03:33 · Drive 31% · Workshop open\n25% water\nCrew · 57s now → 27s after · Next · Quarters · No time for Workshop\n\nPaused. Jobs share 60 seconds. Switching keeps progress. Work pauses at 50% in the paired main section. Only overflow shows here.\n\nBack to helm",
+      "live": "false",
+      "clipped": []
+    },
+    {
+      "name": "pumping",
+      "time": "03:03",
+      "dialog": "Damage control\nSable · 03:03\nMain crew · Pumping · Auto\n2 kits left\nBoat water 17% · holding\nSuspended · Workshop · 42s\nWORKSHOP · 2% overflow\nDrive leaking · 51% water · Held\nQUARTERS · Dry\nHelm sealed · 0% water · Open\nSTORES · Dry\nTrim sealed · 0% water · Open\nDrain first\nAuto\nDrive → Workshop closed\nHelm\nTrim\nCurrent orders · Auto forecast · next 120s\nWorkshop closed · Quarters open · Stores open\nStop pumps · resume speed\nMain deck\nSupport deck\nFull cutaway\nClick a room · Drag to turn\nRun 1×\nSUPPORT CREW · 57S LEFT\nWORK REMAINING\nAT 04:03 · NO NEW DAMAGE\nPause assignment\nWorkshop · suspended\nIf assignment paused · 17% holding · Drive leaking\nWorkshop · +1 kit\n42s · Makes a repair kit\nSuspended · Drive must drain below 50%\nQuarters · Drain wettest\n15s · Drains 7.5% of capacity\n03:18 · Drive 28% · Workshop open\n9% water\nCrew · 57s now → 42s after · Next · Workshop or Stores\nStores · Drain all rooms\n30s · Drains 17.0% of capacity\nLimit to 15s to keep time for Workshop\n03:33 · Drive 0% · Workshop open\n0% water\nCrew · 57s now → 27s after · Next · Quarters · No time for Workshop\n\nPaused. Jobs share 60 seconds. Switching keeps progress. Work pauses at 50% in the paired main section. Only overflow shows here.\n\nBack to helm",
+      "live": "false",
+      "clipped": []
+    },
+    {
+      "name": "last",
+      "time": "03:18",
+      "dialog": "Damage control\nSable · 03:18\nMain crew · Ready\n2 kits left\nBoat water 24% · rising\nSupport · Stores · 15s\nWORKSHOP · 47% overflow\nDrive leaking · 73% water · Closed\nQUARTERS · Dry\nHelm sealed · 0% water · Open\nSTORES · Dry\nTrim sealed · 0% water · Assigned\nStart pumps · 4 kn max\nMain deck\nSupport deck\nFull cutaway\nClick a room · Drag to turn\nRun 1×\nSUPPORT CREW · 42S LEFT\nWORK REMAINING\nAT 04:18 · NO NEW DAMAGE\nPause assignment\nStores · 15s\nIf assignment paused · 54% rising · Drive leaking\nWorkshop · +1 kit\n42s · 3s saved\nClosed · paired section flooded\nQuarters · Drain wettest\n15s · Drains 7.5% of capacity\nPause now to keep time for Workshop\n03:33 · Drive 73% · Workshop closed\n47% water\nCrew · 42s now → 27s after · Next · Stores · No time for Workshop\nStores · Drain all rooms\n15s · Drains 21.7% of capacity\nPause now to keep time for Workshop\n03:33 · Drive 31% · Workshop open\n32% water\nCrew · 42s now → 27s after · Next · Quarters · No time for Workshop\n\nPaused. Resume to continue. Jobs share 60 seconds. Switching keeps progress. Work pauses at 50% in the paired main section. Only overflow shows here.\n\nBack to helm",
+      "live": "false",
+      "clipped": []
+    }
+  ],
+  "errors": [],
+  "stop": "PAUSED · Workshop · Pause support to reserve crew time · Shift+D",
+  "saves": []
+}

@@ -6,7 +6,7 @@ import {blocked} from './traffic.js'
 import {escortAt} from './crossing.js'
 import {holdClock} from './hold-clock.js'
 import {overflowPercent,closedAt,workrooms,suspended,chooseSupport,tickSupport,supportState} from './support.js'
-import {nextJobs} from './support-cost.js'
+import {nextJobs,crewMargin} from './support-cost.js'
 import {diagram} from './diagram.js'
 import {full,waterLevel,waterReadout,modules,repairPlan,tickIntegrity,pumpLimit} from './integrity.js'
 import {advancePatch,patchOffer,patchSeconds,patchSpeed} from './patch.js'
@@ -34,7 +34,7 @@ export function waterPreview(s,action,assignment,seconds=60,access){
   if(assignment!==undefined)chooseSupport(copy,assignment)
   const pumping=action==='pump'?!b.pumping:!repair&&action!=='patch'&&b.pumping
   const priority=repair?action:b.priority
-  let stall,drained,kitAt,peak=own.water,peakAt=0
+  let stall,drained,kitAt,completion,peak=own.water,peakAt=0
   let working=repair?60:s.repairing
   const horizon=Math.min(seconds,s.deadline-s.time)
   for(let i=1;i<=horizon;i++){
@@ -47,6 +47,7 @@ export function waterPreview(s,action,assignment,seconds=60,access){
     else if(copy.battle.support?.active>=0){
       const prior=own.water
       if(tickSupport(copy)){
+        if(assignment!==undefined&&own.rooms)completion={time:copy.time,rooms:own.rooms.slice()}
         drained=prior-own.water
         if(copy.repairs>s.repairs)kitAt=copy.time
       }
@@ -56,7 +57,7 @@ export function waterPreview(s,action,assignment,seconds=60,access){
     if(own.water>peak){peak=own.water;peakAt=i}
   }
   const kits=copy.repairs-Number(repair||action==='patch')
-  return {own,stall,drained,kits,kitAt,peak,peakAt,support:copy.battle.support,...reading(own,working,pumping)}
+  return {own,stall,drained,completion,kits,kitAt,peak,peakAt,support:copy.battle.support,...reading(own,working,pumping)}
 }
 // Both columns assume an immediate order. The pump action toggles in
 // waterPreview, so leave a running pump alone to model continued pumping.
@@ -82,11 +83,15 @@ export function withSupport(s,job){
   const plan={...s,battle:{...s.battle}}
   return chooseSupport(plan,job)?plan:s
 }
-function crewBudget(s,i,inline=false){
+function crewBudget(s,i,inline=false,rooms){
   if(supportState(s,i).blocked)return 'Suspended · waiting for room to reopen'
   const {left,excluded,fits,together,seconds}=nextJobs(s,i)
   if(seconds<0)return 'Past deadline'
-  const jobs=fits.map(name=>supportState(s,workrooms.indexOf(name)).blocked?name+' if reopened':name)
+  const jobs=fits.map(name=>{
+    const index=workrooms.indexOf(name)
+    const blocked=rooms?rooms[index]>=closedAt:supportState(s,index).blocked
+    return blocked?name+' if reopened':name
+  })
   const done=workrooms.every((_,j)=>j===i||supportState(s,j).done)
   const next=jobs.length?'Next · '+jobs.join(together?' and ':' or '):done?'All other jobs done':'No further job fits'
   const limit=seconds<left?' · '+seconds+'s to deadline':''
@@ -133,6 +138,26 @@ export function supportSummary(s){
   const state=supportState(s,a.active)
   return workrooms[a.active]+' · '+(state.blocked?'suspended':state.remaining+'s')
 }
+// A suspended job preserves crew time while the mission clock continues.
+function tradeoff(s,i,forecast){
+  if(!forecast?.completion)return ''
+  const {time,rooms}=forecast.completion
+  const lines=[]
+  const margin=crewMargin(s,i)
+  if(margin){
+    const {jobs,spare}=margin
+    const urgent=s.deadline-s.time<=s.battle.support.left?'Switch now':'Pause now'
+    lines.push('<b>'+(spare?'Limit to '+spare+'s':urgent)+' to keep time for '+jobs.join(' or ')+'</b>')
+  }
+  // The Workshop needs the drive section below half full when work resumes.
+  const workshop=supportState(s,0)
+  if(i!==0&&!workshop.done&&workshop.blocked){
+    const wet=rooms[0]
+    lines.push(clock(time)+' · Drive '+(wet===1?'&lt;1':Math.floor(wet/2))+'% · Workshop '+(wet<closedAt?'open':'closed'))
+  }
+  return lines.map(line=>'<small>'+line+'</small>').join('')
+}
+
 function supportForecast(s,live){
   const b=s.battle,a=b.support
   const rows=tasks.map((name,i)=>{
@@ -142,12 +167,12 @@ function supportForecast(s,live){
     const status=done?'Completed':blocked?(on?'Suspended · '+modules(b.own)[i].name+' must drain below 50%':remaining>a.left?'Closed · '+(remaining-a.left)+'s short':'Closed · paired section flooded'):b.lastOwn<0?'After first breach':remaining>a.left?'Need '+(remaining-a.left)+'s more crew time':!available?'Unavailable':
       forecast.lost?'Flooded at +'+clock(forecast.lost):
       (forecast.support.active===i?(forecast.stall?'Suspends in '+forecast.stall+'s · ':'Unfinished · '):'')+htmlLevel(forecast.level)+' water'
-    const spent=canStart&&!blocked&&!forecast.lost&&forecast.support.active!==i?crewBudget(s,i,true):''
+    const spent=canStart&&!blocked&&!forecast.lost&&forecast.support.active!==i?crewBudget(s,i,true,forecast.completion?.rooms):''
     const effect=remaining>s.deadline-s.time?'Past deadline':i>0&&forecast?.drained!==undefined?
       (forecast.drained?'Drains '+(forecast.drained/full*100).toFixed(1)+'% of capacity':'No water to drain'):forecast?.kitAt?'Kit ready '+clock(forecast.kitAt):benefits[i]
     return `<div class="detailRow" data-bay="${i}">
       <button data-support="${i}" aria-pressed="${on}" ${!canStart||on?'disabled':''}>${workrooms[i]} · ${name}</button>
-      <span>${done?'Used':remaining+'s · '+(a.progress[i]&&!on&&!available&&remaining<=s.deadline-s.time?a.progress[i]+'s saved':effect)}</span><span>${status}${spent?'<small>'+spent+'</small>':''}</span></div>`
+      <span>${done?'Used':remaining+'s · '+(a.progress[i]&&!on&&!available&&remaining<=s.deadline-s.time?a.progress[i]+'s saved':effect)}${tradeoff(s,i,forecast)}</span><span>${status}${spent?'<small>'+spent+'</small>':''}</span></div>`
   })
   return `<div class="detailRow headings"><span>Support crew · ${a.left}s left</span><span>Work remaining</span><span>At ${clock(Math.min(s.deadline,s.time+60))} · no new damage</span></div>
     <div class="detailRow"><button data-support="-1" ${a.active<0?'disabled':''}>Pause assignment</button>
@@ -195,7 +220,7 @@ function pumpPanel(s){
   })
   const times=workrooms.map((room,i)=>room+' '+(access[i]===0?'open':access[i]?'+'+access[i]+'s':'closed'))
   return '<div><strong>Drain first</strong>'+buttons.join('')+'</div>'+
-    '<div>'+names[focus+1]+' forecast · '+(lost?'loss in '+lost+'s':'next '+seconds+'s')+'<b>'+times.join(' · ')+'</b></div>'
+    '<div>Current orders · '+names[focus+1]+' forecast · '+(lost?'loss in '+lost+'s':'next '+seconds+'s')+'<b>'+times.join(' · ')+'</b></div>'
 }
 // Reuse the helm forecast. Bound the copy to the job, omit future events,
 // and leave crew assignments, speed orders and the live log untouched.
@@ -286,6 +311,7 @@ export function damageSheet(s,live=false,deck='main',job){
       if(bay.bad)choices.push(row(i,(bay.status==='Failed'?'Stabilize ':'Repair ')+bay.name,timeLeft<60?'Past deadline · stopped · 1 kit':'60s stopped · 1 kit',!s.repairs))
     }
   }
+  const canPump=support&&!busy&&bays(m).length>0
   const hullOnly=b.ocean112&&!support&&!busy&&s.hull<100&&!bays(m).length
   const comparison=!support&&!bays(m).length&&repairChoices(s)
   const hullRow=hullOnly?`<div class="detailRow"><button data-detail="hull" ${s.repairs?'':'disabled'}>Repair hull</button><span>60s · engines off · 1 kit</span><span>${!s.repairs?'No kits left':timeLeft<60?'Past deadline':'Hull '+Math.floor(Math.min(100,s.hull+25))+'% · set speed to move'}</span></div>`:''
@@ -297,6 +323,7 @@ export function damageSheet(s,live=false,deck='main',job){
       ${rooms.map((bay,i)=>'<button disabled data-room="'+i+'" class="'+(bay.bad?'hurt':bay.assigned?'assigned':'')+(bay.leak?' linkedLeak':'')+'"><strong>'+bay.name+(bay.local?'<em> · '+bay.local+'</em>':'')+'</strong><span>'+bay.label+'</span></button>').join('')}
     </div>
     <div class="pumpPanel">${pumpPanel(s)}</div>
+    <button class="supportPump" ${canPump?'data-detail="pump"':''} data-running="${!!b.pumping}" ${canPump?'':'disabled hidden'}>${b.pumping?'Stop pumps · resume speed':'Start pumps · '+pumpLimit+' kn max'}</button>
     <div class="lens"><button disabled data-deck="main">Main deck</button><button disabled data-deck="support">Support deck</button><button disabled data-room="-1">Full cutaway</button><span class="inspectHint">Compartment plan</span></div>
     ${b.ocean112&&b.duty&&b.secured?'<button class="sheetStep" data-act="sheetStep" title="Advance the watch one second and stay paused">Step +1s</button>':''}
     <button class="sheetClock" data-act="sheetClock" disabled ${s.battle?.wake?.run?'hidden':''}>Run 1×</button>
@@ -317,6 +344,13 @@ export function refreshSheet(sheet,s,live,job){
   sheet.querySelector('.sheetClock').textContent=live?'Pause':'Run 1×'
   const next=document.createElement('template')
   next.innerHTML=damageSheet(s,live,sheet.dataset.deck,job)
+  const toggle=sheet.querySelector('.supportPump'),control=next.content.querySelector('.supportPump')
+  if(control.disabled)delete toggle.dataset.detail
+  else toggle.dataset.detail='pump'
+  toggle.hidden=control.hidden
+  toggle.disabled=control.disabled
+  toggle.dataset.running=control.dataset.running
+  if(toggle.textContent!==control.textContent)toggle.textContent=control.textContent
   const area=sheet.querySelector('.pumpPanel'),fresh=next.content.querySelector('.pumpPanel')
   if(area.children.length!==fresh.children.length)area.replaceChildren(...fresh.childNodes)
   else if(area.children.length){

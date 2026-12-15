@@ -1362,3 +1362,9 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
   #game.single:not(.sealedHelm) #watchLine>div{padding-left:8px}
   #game.single:not(.sealedHelm) #watchLine small{letter-spacing:.045em}
 }
+#damageSheet .supportPump{grid-row:2;position:absolute;top:6px;right:110px;width:auto;padding:4px 10px;font:600 12px var(--display);background:#204443;color:#d3f2e6;border-color:#60837b}
+#damageSheet .supportPump[data-running=true]{color:#ffdc9e;border-color:#cfa361}
+#damageSheet .detailRow small b{color:#ffcf88}
+/* Leave room below the cutaway for pump priority controls. */
+#panel[open]:has(#damageSheet[data-deck=support]){margin-block-start:max(6px,calc(50vh - 350px))}
+#damageSheet .supportPump{min-width:184px}
