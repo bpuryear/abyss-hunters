@@ -4,6 +4,10 @@
 
 This optional build lets artists check an asset against waves, sky, other vessels and player cameras before proposing it for patrol. The usual Vite and offline game builds stay independent. Only the studio copy of the menu opens the three companions. They keep their own state and leave patrol saves alone.
 
+## Planned expansion
+
+The [effects roadmap](FX_ROADMAP.md) covers fictional torpedo and VLS missile art, underwater trails, atmospheric effects, impact, aftermath and sound. The proposals are separate from the current inventory.
+
 ## Build and play
 
 Use Node 24, Blender 4.3.2 on PATH and NumPy and SciPy available to Blender's Python. The iceberg generator imports scipy.ndimage. Run from the repository root.
