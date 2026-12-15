@@ -613,3 +613,17 @@ In [control checks](evidence/core61/helm.json) at 1280 × 720 and 1440 × 900, O
 An independent reviewer preferred the [closer candidate](evidence/core61/candidate.png) over the prior exterior with version labels withheld, rating the helm readability tied. A second reviewer using the Cold Waters study estimated 212 to 290 px hull width. Only the camera changed. The closer orbit exposes a faceted bow and dark stern, and manual mode is still small. The final label uses higher contrast. The stills do not establish motion quality or reference-game parity.
 
 Reproduce with `npm test`, `npm run build`, `npm run offline`, `node tools/desk61.mjs`, `node tools/helm61.mjs`, `OUT=results/full61 node tools/layout32.mjs`, `COMPACT=1 OUT=results/compact61 node tools/layout32.mjs` and `node tools/standalone.js`.
+
+## 0.62 · Sable exterior
+
+[Original quarter](evidence/core62/before/quarter.png) · [Shape only](evidence/core62/shape/quarter.png) · [First reflection](evidence/core62/finish/quarter.png) · [Revised stern](evidence/core62/after/quarter.png) · [Playing view](evidence/core62/after/external.png) · [Broadside](evidence/core62/after/beam.png) · [Under way at two seconds](evidence/core62/after/sailing.png)
+
+The closer camera exposed a stepped bow. The 1987 player mesh now uses a rounded profile with smooth normals and closed ends. It retains one draw, an 85 m length and a 10 m beam, with 2,186 triangles up from 1,996. A view-dependent reflection follows the overhead light field, fading with depth and surface damage. Only the battle model received this pass.
+
+One reviewer saw four stills each from P (first reflection), Q (0.61) and R (shape only), without labels identifying the changes. P and R nearly tied ahead of Q. P preserved more detail in shadow. R had a slightly stronger silhouette from below. All three looked similar broadside. Two separate reviewers using the [Cold Waters](COLD_VISUALS.md) and [Sea Power](SEA_VISUALS.md) studies found a clearer curve and preserved scale at roughly 290 px in the playing view. Both flagged the lower fin against dark water. This was internal visual criticism. No external game ran alongside Abyss.
+
+[Fixed sample measurements](evidence/core62/diagnostics.json) use display luma on a 0–255 scale at 1280 × 720. The opening view's lower fin separated from nearby water by 7.05 originally, fell to 6.09 in the first reflection pass and reached 14.63 with darker paint. This small sample covers only 6 × 5 px. Median upper edge contrast rose from 20.29 to 30.01 in play and 9.96 to 14.18 broadside. The lower mid-hull lost 0.80 and 0.91 respectively. Sampled water was unchanged.
+
+A final reviewer kept the darker paint after checking the exterior and broadside again. Fin edges remain subtle in play. Reviewers also saw jagged deck edges, long paint bands and a small bow view. Test closer photo framing next. Motion quality and M2 performance remain unverified.
+
+Run `npm test` (376 passed), `npm run build`, `npm run offline`, `node tools/standalone.js`, `node tools/legacy51.mjs` ([33 passes](evidence/core62/legacy.txt)), `OUT=results/helm node tools/helm61.mjs` ([desktop checks](evidence/core62/helm.json)) and `OUT=results/hull node tools/hull62.mjs` ([capture record](evidence/core62/after/hull.json)). Set CHROME to Chromium if needed. Compare via `python3 tools/hull-read62.py docs/evidence/core62/before results/hull` with NumPy and Pillow. Set BUILD to the earlier standalone HTML to repeat the original capture.

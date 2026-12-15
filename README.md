@@ -2,6 +2,8 @@
 
 **Plan battle → Passage trial** opens The Late Crossing, a turn-based design experiment separate from the real-time encounter. Read the [competitive study](docs/gap51/roadmap.md) and [test notes](docs/gap51/trial.md).
 
+**0.62 · Sable** · Choose Open ocean in 1987 and press **P** for Photo mode. Select Quarter or Broadside to inspect the curved bow and the reflected light on the upper hull. The camera distance and vessel dimensions are unchanged from 0.61.
+
 **0.61 · Helm** · In a single battle, press **H** to switch between the full controls and a compact readout. Full controls are the default at departure. The compact view keeps orders, actual readings, heat and flooding visible. Use **O** to fold the panel and keep the route assistance button beside the objective. **V** switches between chart and exterior without changing the helm layout. The opening camera is closer to Sable in Open ocean and Convoy crossing. Use **Match scale** for a common viewing distance across ships.
 
 **Compare routes** is available in Convoy crossing. Enter 118 and choose Outer reach. On the chart press **N** at each stop until 08:46, when Bergen comes within 1.8 km of the circle. Select **Compare routes**. The gold track previews the alternative, and the dotted track shows the current course. The chart temporarily frames both circles, Sable and nearby civilian traffic. The tracks show up to six minutes. Each entry estimate uses the battle clock, and the difference compares estimated entry times before any delays. Escape keeps your course. Confirming clears W1 and any partial hold, then changes the helm order. A ship near the passage can pass outside the circle.

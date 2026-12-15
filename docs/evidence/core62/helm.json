@@ -1,0 +1,151 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "6bf8ca279ea08e6db9d41f65d348488e5673b67380d71de8e3c54887e5c56d95",
+  "steps": [
+    {
+      "width": 1280,
+      "height": 720,
+      "name": "full",
+      "mode": "Manual helm",
+      "clock": "00:00 / 22:00",
+      "helm": 116.390625,
+      "stage": 509.609375
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "name": "compact",
+      "mode": "Manual helm",
+      "clock": "00:00 / 22:00",
+      "helm": 72,
+      "stage": 554
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "name": "folded",
+      "mode": "Manual helm",
+      "clock": "00:00 / 22:00",
+      "helm": 72,
+      "stage": 522
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "name": "auto",
+      "mode": "Auto helm · North",
+      "clock": "00:00 / 22:00",
+      "helm": 72,
+      "stage": 522
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "name": "external",
+      "mode": "Auto helm · North",
+      "clock": "00:00 / 22:00",
+      "helm": 72,
+      "stage": 522
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "name": "return",
+      "mode": "Auto helm · North",
+      "clock": "00:00 / 22:00",
+      "helm": 72,
+      "stage": 522
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "name": "expanded",
+      "mode": "Auto helm · North",
+      "clock": "00:00 / 22:00",
+      "helm": 116.390625,
+      "stage": 477.609375
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "name": "restored",
+      "mode": "Auto helm · North",
+      "clock": "00:00 / 22:00",
+      "helm": 116.390625,
+      "stage": 509.609375
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "name": "full",
+      "mode": "Manual helm",
+      "clock": "00:00 / 22:00",
+      "helm": 116.390625,
+      "stage": 689.609375
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "name": "compact",
+      "mode": "Manual helm",
+      "clock": "00:00 / 22:00",
+      "helm": 72,
+      "stage": 734
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "name": "folded",
+      "mode": "Manual helm",
+      "clock": "00:00 / 22:00",
+      "helm": 72,
+      "stage": 702
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "name": "auto",
+      "mode": "Auto helm · North",
+      "clock": "00:00 / 22:00",
+      "helm": 72,
+      "stage": 702
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "name": "external",
+      "mode": "Auto helm · North",
+      "clock": "00:00 / 22:00",
+      "helm": 72,
+      "stage": 702
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "name": "return",
+      "mode": "Auto helm · North",
+      "clock": "00:00 / 22:00",
+      "helm": 72,
+      "stage": 702
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "name": "expanded",
+      "mode": "Auto helm · North",
+      "clock": "00:00 / 22:00",
+      "helm": 116.390625,
+      "stage": 657.609375
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "name": "restored",
+      "mode": "Auto helm · North",
+      "clock": "00:00 / 22:00",
+      "helm": 116.390625,
+      "stage": 689.609375
+    }
+  ],
+  "errors": []
+}

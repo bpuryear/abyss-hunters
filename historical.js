@@ -2,7 +2,7 @@ import * as T from 'three'
 
 // Original period impressions. Metres, -Z forward, +Y up. Bake a single
 // coloured mesh per hull so the number of fittings doesn't cost draw calls.
-export function historical(unit,year){
+export function historical(unit,year,playerHull=false){
   const {length:L,beam:B,shape}=unit,old=year<1950,steam=year<1920
   const seed=[...unit.name].reduce((v,c)=>(v*31+c.charCodeAt(0))>>>0,0)
   const p=[],c=[],tint=new T.Color()
@@ -60,26 +60,47 @@ export function historical(unit,year){
   const smooth=[]
   if(shape==='sub'){
     const skinColor=old?0x465456:0x242e33
-    const stations=old?[[-.5,.01],[-.486,.43],[-.45,.69],[-.36,.91],[-.21,1],[.23,1],[.39,.67],[.47,.35],[.5,.08]]:
+    const detailed=playerHull&&year===1987&&unit.name==='Trafalgar'
+    const stations=detailed?sableProfile():old?[[-.5,.01],[-.486,.43],[-.45,.69],[-.36,.91],[-.21,1],[.23,1],[.39,.67],[.47,.35],[.5,.08]]:
       [[-.5,.01],[-.493,.51],[-.475,.8],[-.45,.94],[-.4,1],[.24,1],[.34,.91],[.41,.69],[.47,.36],[.5,.11]]
+    // Normalized axial station, radius and derivative. The paint strips
+    // below use these same stations, including their original endpoints.
+    function sableProfile(){
+      const bow=[-.5,-.499,-.496,-.49,-.481,-.468,-.45,-.4].map(z=>{
+        const u=(-.4-z)/.1,r=Math.sqrt(1-u**3)
+        return z===-.5?[z,0,0]:[z,r,15*u*u/r]
+      })
+      const stern=[.24,.34,.41,.47,.5].map(z=>{
+        const t=(z-.24)/.26
+        return [z,1-.89*t**2.4,-.89*2.4*t**1.4/.26]
+      })
+      return bow.concat(stern)
+    }
     let prev,lastNormals
-    for(const [k,[z,r]] of stations.entries()){
+    for(const [k,[z,r,dr]] of stations.entries()){
       const [za,ra]=stations[Math.max(0,k-1)], [zb,rb]=stations[Math.min(k+1,stations.length-1)]
-      const slope=(ra-rb)*B*.5/((zb-za)*L)
+      const slope=detailed?-dr*B*.5/L:(ra-rb)*B*.5/((zb-za)*L)
       const normals=[]
       const ring=Array.from({length:32},(_,i)=>{
         const t=i*Math.PI/16
-        normals.push(new T.Vector3(Math.cos(t),Math.sin(t),slope).normalize())
+        normals.push(r===0?new T.Vector3(0,0,-1):new T.Vector3(Math.cos(t),Math.sin(t),slope).normalize())
         return [B*r*.5*Math.cos(t),B*r*.5*Math.sin(t),L*z]
       })
       if(prev)for(let i=0;i<32;i++){
         const j=(i+1)%32
-        smooth.push(lastNormals[i],lastNormals[j],normals[j],lastNormals[i],normals[j],normals[i])
-        quad(i>=16?0x20292c:i===1&&old?grey:skinColor,prev[i],prev[j],ring[j],ring[i])
+        const color=i>=16?0x20292c:i===1&&old?grey:skinColor
+        // At the pole only one triangle per sector has area.
+        if(stations[k-1][1]!==0){
+          smooth.push(lastNormals[i],lastNormals[j],normals[j])
+          tri(color,prev[i],prev[j],ring[j])
+        }
+        smooth.push(lastNormals[i],normals[j],normals[i])
+        tri(color,prev[i],ring[j],ring[i])
       }
       prev=ring
       lastNormals=normals
     }
+    if(detailed)cap(skinColor,prev.reverse())
     const tower=steam?.02:old?-.02:-.14+(seed%5)*.012
     const y=B*.5,h=B*(steam?.35:old?.51:.57)
     if(old){
@@ -91,7 +112,7 @@ export function historical(unit,year){
     block(old?grey:iron,0,y+h,L*tower+(old?0:.5),.29*B,.19,.135*L,.135*B)
     if(old&&!steam)block(iron,0,y+h+.18,L*tower,.37*B,.72,.095*L,.18*B)
     for(let i=0;i<(steam?1:3);i++)pole(i===1?iron:grey,[0,y+h,L*tower+i*.54],[0,y+h+2.1+i*.45,L*tower+i*.54],.095)
-    block(skinColor,0,-.57*B,.408*L,.09*B,1.15*B,.068*L,.04*B,1)
+    block(detailed?0x10191d:skinColor,0,-.57*B,.408*L,.09*B,1.15*B,.068*L,.04*B,1)
     block(skinColor,0,0,.415*L,1.35*B,.18,.045*L,.8)
     if(!old){
       // Fictional yard finish. Trace the actual faceted plating so the

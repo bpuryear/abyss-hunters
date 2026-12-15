@@ -796,6 +796,23 @@ export function createOcean(canvas){
        float light=smoothstep(0.,5.,column)*exp(-max(0.,column)*.018);
        float crown=smoothstep(-.3,3.6,localHull.y);
        diffuseColor.rgb*=1.+light*(.15+.85*crown)*(1.25*band+1.6*network);
+     `).replace('#include <normal_fragment_begin>',`
+       #ifdef ABYSS_SABLE_FINISH
+         float immersed=smoothstep(0.,8.,surfaceLevel-cameraPosition.y)*light*(1.-charred);
+         roughnessFactor-=.14*immersed*(.6+.4*coating);
+       #endif
+       #include <normal_fragment_begin>
+     `).replace('#include <opaque_fragment>',`
+       #ifdef ABYSS_SABLE_FINISH
+         // Broad reflection of the brighter water overhead, before fog and tone mapping.
+         vec3 eyeDir=normalize(vViewPosition);
+         vec3 reflected=inverseTransformDirection(reflect(-eyeDir,normal),viewMatrix);
+         float grazing=pow(1.-clamp(dot(normal,eyeDir),0.,1.),3.);
+         float overhead=smoothstep(.0,.9,reflected.y);
+         outgoingLight+=vec3(.035,.136,.17)*immersed*(.62+.26*network+.24*mottling)
+           *(.16*overhead+grazing*(.13+.65*overhead));
+       #endif
+       #include <opaque_fragment>
      `)
    }
  }
@@ -808,7 +825,10 @@ export function createOcean(canvas){
    const key=c.region+':'+id
    if(!models.has(key)){
      const unit=vesselFor(c,id)
-     const m=historical(unit,regions[c.region].year)
+     const year=regions[c.region].year,sable=id==='Sable'&&year===1987
+     const m=historical(unit,year,sable)
+     if(sable)for(const {material} of m.children)
+       material.defines={...material.defines,ABYSS_SABLE_FINISH:1}
      if(unit.kind==='sub'){
        m.userData.level=id==='Sable'?uniforms.water:{value:0}
        filteredLight(m,m.userData.level)

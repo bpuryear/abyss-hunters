@@ -1,0 +1,183 @@
+{
+  "before": "docs/evidence/core62/before",
+  "after": "docs/evidence/core62/after",
+  "units": "Rec.709 weighted display RGB luma, 0 to 255. Delta = after minus before.",
+  "scope": "Matched mid-hull bands and a 6 by 5 px stern sample. Weak = absolute gap below 8 luma units, a diagnostic threshold. Check water changes and alignment before attributing differences to lighting.",
+  "external": {
+    "columns": 142,
+    "body_p10": {
+      "before": 28.68,
+      "after": 28.18,
+      "delta": -0.5
+    },
+    "body_median": {
+      "before": 45.84,
+      "after": 48.41,
+      "delta": 2.57
+    },
+    "body_p90": {
+      "before": 77.8,
+      "after": 86.94,
+      "delta": 9.14
+    },
+    "body_p90_minus_p10": {
+      "before": 49.11,
+      "after": 58.76,
+      "delta": 9.64
+    },
+    "body_mean_absolute_pixel_change": 3.52,
+    "upper": {
+      "hull_mean": {
+        "before": 80.74,
+        "after": 90.16,
+        "delta": 9.42
+      },
+      "water_mean": {
+        "before": 60.37,
+        "after": 60.37,
+        "delta": 0.0
+      },
+      "signed_hull_minus_water": {
+        "before": 20.37,
+        "after": 29.8,
+        "delta": 9.42
+      },
+      "median_absolute_gap": {
+        "before": 20.29,
+        "after": 30.01,
+        "delta": 9.72
+      },
+      "weak_columns_percent": {
+        "before": 0.0,
+        "after": 0.0,
+        "delta": 0.0
+      },
+      "water_mean_absolute_column_change": 0.0
+    },
+    "lower": {
+      "hull_mean": {
+        "before": 21.69,
+        "after": 22.55,
+        "delta": 0.87
+      },
+      "water_mean": {
+        "before": 46.92,
+        "after": 46.92,
+        "delta": 0.0
+      },
+      "signed_hull_minus_water": {
+        "before": -25.24,
+        "after": -24.37,
+        "delta": 0.87
+      },
+      "median_absolute_gap": {
+        "before": 25.46,
+        "after": 24.65,
+        "delta": -0.8
+      },
+      "weak_columns_percent": {
+        "before": 0.0,
+        "after": 0.0,
+        "delta": 0.0
+      },
+      "water_mean_absolute_column_change": 0.0
+    },
+    "stern": {
+      "fin": {
+        "before": 42.95,
+        "after": 35.37,
+        "delta": -7.58
+      },
+      "water": {
+        "before": 50.0,
+        "after": 50.0,
+        "delta": 0.0
+      },
+      "water_minus_fin": {
+        "before": 7.05,
+        "after": 14.63,
+        "delta": 7.58
+      }
+    }
+  },
+  "beam": {
+    "columns": 185,
+    "body_p10": {
+      "before": 23.18,
+      "after": 23.76,
+      "delta": 0.57
+    },
+    "body_median": {
+      "before": 37.05,
+      "after": 36.98,
+      "delta": -0.07
+    },
+    "body_p90": {
+      "before": 66.43,
+      "after": 71.15,
+      "delta": 4.72
+    },
+    "body_p90_minus_p10": {
+      "before": 43.25,
+      "after": 47.39,
+      "delta": 4.14
+    },
+    "body_mean_absolute_pixel_change": 2.0,
+    "upper": {
+      "hull_mean": {
+        "before": 70.28,
+        "after": 75.32,
+        "delta": 5.04
+      },
+      "water_mean": {
+        "before": 60.34,
+        "after": 60.34,
+        "delta": 0.0
+      },
+      "signed_hull_minus_water": {
+        "before": 9.94,
+        "after": 14.98,
+        "delta": 5.04
+      },
+      "median_absolute_gap": {
+        "before": 9.96,
+        "after": 14.18,
+        "delta": 4.22
+      },
+      "weak_columns_percent": {
+        "before": 32.43,
+        "after": 0.0,
+        "delta": -32.43
+      },
+      "water_mean_absolute_column_change": 0.0
+    },
+    "lower": {
+      "hull_mean": {
+        "before": 19.56,
+        "after": 20.64,
+        "delta": 1.09
+      },
+      "water_mean": {
+        "before": 50.7,
+        "after": 50.7,
+        "delta": 0.0
+      },
+      "signed_hull_minus_water": {
+        "before": -31.15,
+        "after": -30.06,
+        "delta": 1.09
+      },
+      "median_absolute_gap": {
+        "before": 31.1,
+        "after": 30.19,
+        "delta": -0.91
+      },
+      "weak_columns_percent": {
+        "before": 0.0,
+        "after": 0.0,
+        "delta": 0.0
+      },
+      "water_mean_absolute_column_change": 0.0
+    }
+  }
+}
