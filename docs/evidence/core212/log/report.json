@@ -1,0 +1,33 @@
+{
+  "sha256": "7458d5d78ab129a9704eb33f27ddf1e663f53408b260586622996850c90e91a1",
+  "browser": "156.0.8078.79",
+  "fixture": "[103,7,7199,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0],[2400,\"selectExit\",null],[2520,\"selectExit\",null],[2640,\"selectExit\",null],[2760,\"selectExit\",null],[2880,\"selectExit\",null],[3000,\"selectExit\",null],[3120,\"selectExit\",null],[3240,\"selectExit\",null],[3360,\"selectExit\",null],[3480,\"selectExit\",null],[3600,\"selectExit\",null],[3720,\"selectExit\",null],[3840,\"selectExit\",null],[3960,\"selectExit\",null],[4080,\"selectExit\",null],[4200,\"selectExit\",null],[4320,\"selectExit\",null],[4440,\"selectExit\",null],[4560,\"selectExit\",null],[4680,\"selectExit\",null],[4800,\"selectExit\",null],[4920,\"selectExit\",null],[5040,\"selectExit\",null],[5160,\"selectExit\",null],[5280,\"selectExit\",null],[5400,\"selectExit\",null]],2746492912]",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "errors": [],
+  "before": {
+    "orders": [
+      "36",
+      "0",
+      "38"
+    ],
+    "clock": "119:59 / 120:00",
+    "paused": true
+  },
+  "rows": 32,
+  "delivery": "Puffin · Cargo delivered at south berth. Northbound 64:00.",
+  "arrival": "57:16",
+  "change": "Earlier change\n27:15 · Puffin takes Bergen’s delayed cargo. Southbound 32:15 instead of 29:15.",
+  "after": {
+    "orders": [
+      "36",
+      "0",
+      "38"
+    ],
+    "clock": "119:59 / 120:00",
+    "paused": true
+  },
+  "passed": true
+}

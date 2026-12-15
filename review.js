@@ -37,6 +37,10 @@ export function reviewFrame(s){
   const incident=b.lastOwn===s.time&&m.latest
   // Only an active crossing can contribute an escort closure to this frame.
   const view=b.sweep&&!b.sweep.done?watchView(s):s
+  const convoy=b.missedPilot?.time===s.time?b.missedPilot.message:b.transfer?.time===s.time?b.transfer.message:convoyEvent(b.convoy,s.time)
+  const trip=b.convoy?.shuttle
+  // Link only public notices for the same consignment, never a private schedule.
+  const announced=trip?.stamp===s.time&&trip.message&&convoy?.includes(trip.message)
   return {time:s.time,speed:s.speed,heading:Math.round(s.heading)%360,x:s.x,y:s.y,gx:g.x,gy:g.y,radius:g.radius,alternate:!!b.traffic.diverted,
     routeReset:b.holdResetAt===s.time-1,trafficClosed:!!blocked(s),
     ternClosed:escortAt(view,b.traffic.diverted?'alternate':'main'),
@@ -58,7 +62,9 @@ export function reviewFrame(s){
     status:s.hull&&water.trend!=='Lost'?water.summary:'Lost',
     outerTraffic:convoyAtOuter(s)?.name,
     ...(b.transfer?.time===s.time?{pilotChange:pilotChange(b.traffic)}:{}),
-    convoy:b.missedPilot?.time===s.time?b.missedPilot.message:b.transfer?.time===s.time?b.transfer.message:convoyEvent(b.convoy,s.time),
+    convoy,
+    ...(announced&&trip.cargoAt===s.time?{shuttleChange:true}:{}),
+    ...(announced&&trip.delivered&&trip.alongside===s.time?{shuttleDelivery:trip.cargoAt}:{}),
     ...(b.duty?{dispatch:b.duty.handedAt?'':dutyEvent(s),stationRange:Math.ceil(Math.hypot(s.x-b.duty.x,s.y-b.duty.y))}:{}),
     incident:incident?incident[0].toUpperCase()+incident.slice(1)+' breach':''}
 }

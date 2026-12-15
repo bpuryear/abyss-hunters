@@ -16,6 +16,9 @@
 #watchHistory #allLog div[aria-pressed=true]{background:#30433e;color:#f4e8cf;box-shadow:inset 3px 0 #edb55e}
 #watchHistory #allLog div[aria-pressed=true]::before{color:#f5c77b}
 #watchHistory #allLog div:focus-visible{outline:2px solid #ecc485;outline-offset:-2px}
+#watchHistory .earlierChange{padding:0 8px 8px 5rem;font:500 14px/1.4 var(--display);color:#c5d9d3}
+#watchHistory .earlierChange summary{cursor:pointer;color:#98e1c7;padding:3px}
+#watchHistory .earlierChange summary:focus-visible{outline:2px solid #ecc485;outline-offset:-2px}
 #watchHistory footer{display:block;font:500 13px/1.35 var(--display);margin-top:11px;color:#b2c4bd}
 #panel:has(#watchHistory)>button{padding:8px 12px;margin-top:12px}
 @media(max-height:800px) and (min-height:700px){

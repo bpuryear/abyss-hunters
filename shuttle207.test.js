@@ -16,7 +16,7 @@ test('one unmet consignment delays both departure and delivery, then clears',()=
   const g=launch().battle.convoy
   for(let t=1;t<=1378;t++)moveConvoy(g,t)
   assert.equal(g.cargoPending,true)
-  assert.equal(shuttleNotice(g),'Southbound 28:00')
+  assert.equal(shuttleNotice(g),'Southbound 29:15 · Original 28:00')
   const quiet=structuredClone(g)
   quiet.cargoPending=false
   const trips=[[],[]]
@@ -30,7 +30,7 @@ test('one unmet consignment delays both departure and delivery, then clears',()=
     assert.deepEqual(g.members.slice(0,2),quiet.members.slice(0,2))
   }
   assert.equal(g.cargoPending,false)
-  assert.match(trips[0][0][1],/31:00 instead of 28:00/)
+  assert.match(trips[0][0][1],/32:15 instead of 29:15/)
   assert.equal(trips[0][1][0]-trips[1][0][0],180)
   assert.equal(trips[0][2][0]-trips[1][1][0],180)
   assert.equal(trips[0].filter(([,msg])=>msg.includes('Cargo delivered')).length,1)

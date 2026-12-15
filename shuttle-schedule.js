@@ -1,3 +1,4 @@
+import {berthCall,checkInLiners,extendCall} from './terminal.js'
 import {clock} from './operations.js'
 
 // The tug is released at the northern anchorage. A berth stop leaves a
@@ -6,6 +7,7 @@ const cargoCutoff=150
 const bound=direction=>direction==='south'?'Southbound':'Northbound'
 export function shuttleOrder(group,time){
   const [,liner,tug]=group.members
+  checkInLiners(group,time)
   let trip=group.shuttle
   if(!trip){
     if(time===cargoCutoff&&liner.job==='Port hold')group.cargoPending=true
@@ -19,19 +21,31 @@ export function shuttleOrder(group,time){
     const destination=trip?.destination==='south'?'north':'south'
     const due=Math.ceil((time+360)/60)*60
     const arrival=trip?(trip.cargo?'Cargo delivered':'Arrived')+' at '+trip.destination+' berth':'At north berth'
-    group.shuttle={destination,due,departure:due,alongside:time,sailing:false,
-      stamp:time,message:'Puffin · '+arrival+'. '+bound(destination)+' '+clock(due)+'.'}
-    return 'hold'
+    const service=destination==='south'?berthCall(group,tug.id,time,120):null
+    const departure=Math.max(due,service?.end??0)
+    const delay=departure>due?'Crew busy. Southbound '+clock(departure)+' instead of '+clock(due):bound(destination)+' '+clock(due)
+    const delivery=trip?.cargo?{delivered:true,cargoAt:trip.cargoAt}:{}
+    trip={destination,due,departure,alongside:time,sailing:false,...delivery,
+      stamp:time,message:'Puffin · '+arrival+'. '+delay+'.'}
+    group.shuttle=trip
   }
-  if(group.cargoPending&&trip.destination==='south'&&time>=trip.alongside+60&&
-     time+180<trip.departure&&liner.job==='At anchor'&&!liner.speed){
-    group.cargoPending=false
-    const departure=trip.due+180
-    group.shuttle={...trip,cargo:true,departure,stamp:time,
-      message:'Puffin takes Bergen’s delayed cargo. Southbound '+clock(departure)+' instead of '+clock(trip.due)+'.'}
+  // Only accept a transfer at the start of the tug's turn. A late
+  // consignment stays with the terminal for the next southbound visit.
+  if(group.cargoPending&&trip.destination==='south'){
+    const calls=group.terminal.calls
+    const slot=calls.findLast(c=>c.id===tug.id)
+    if(time===slot.start&&calls.some(c=>c.id===liner.id&&c.end<=time)){
+      group.cargoPending=false
+      const loading=extendCall(group,slot,180)
+      const departure=Math.max(trip.due,loading.end)
+      const changed=departure!==trip.departure?' instead of '+clock(trip.departure):''
+      group.shuttle={...trip,cargo:true,cargoAt:time,departure,stamp:time,
+        message:'Puffin takes Bergen’s delayed cargo. Southbound '+clock(departure)+changed+'.'}
+      return 'hold'
+    }
   }
   if(time<trip.departure)return 'hold'
-  group.shuttle={...trip,sailing:true,stamp:time,message:'Puffin · '+bound(trip.destination)+(trip.cargo?' with Bergen’s cargo.':'.')}
+  group.shuttle={...trip,delivered:false,sailing:true,stamp:time,message:'Puffin · '+bound(trip.destination)+(trip.cargo?' with Bergen’s cargo.':'.')}
   return trip.destination
 }
 
@@ -42,5 +56,5 @@ export function shuttleNotice(group){
   const trip=group?.shuttle
   if(!trip)return group?.cargoPending?'Bergen missed cargo cutoff · Awaiting collection':''
   const route=bound(trip.destination)+(trip.sailing?' since ':' ')+clock(trip.departure)
-  return trip.cargo?'Bergen’s cargo · '+route+' instead of '+clock(trip.due):route
+  return (trip.cargo?'Bergen’s cargo · ':'')+route+(trip.departure>trip.due?' · Original '+clock(trip.due):'')
 }

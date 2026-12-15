@@ -5,7 +5,7 @@ import {newConvoy,moveConvoy} from './convoy.js'
 import {scheduledTraffic} from './bluewater.js'
 import {civilianWindow} from './passage-window.js'
 
-function anchored(time=1400){
+function anchored(time){
   const {convoy,traffic}=startEncounter(7,false,0,true,'ocean207-2','manual').battle
   for(let t=1;t<=time;t++)moveConvoy(convoy,t,scheduledTraffic(traffic,t))
   assert.ok(convoy.members.every(v=>v.job==='At anchor'&&!v.speed))
@@ -36,8 +36,42 @@ function check(s){
   return expected
 }
 
+test('the gate forecast accounts for a pending transfer before the tug joins the queue',()=>{
+  // Bergen is in the public queue. Puffin joins on the next tick.
+  const s=anchored(1318)
+  const {convoy,traffic}=s.battle
+  function until(time){
+    while(s.time<time){
+      s.time++
+      moveConvoy(convoy,s.time,scheduledTraffic(traffic,s.time))
+    }
+  }
+  assert.deepEqual(convoy.terminal.calls.map(c=>c.id),['G1','G2'])
+  const early=check(s)
+  assert.deepEqual(early.windows.map(w=>[w.start,w.end]),[[2262,2349],[4761,4832],[5787,5873]])
+  until(1634)
+  assert.equal(convoy.cargoPending,true)
+  assert.equal(convoy.shuttle.departure,1755)
+  assert.deepEqual(check(s),early)
+  const clear=structuredClone(s)
+  clear.battle.convoy.cargoPending=false
+  const regular=check(clear)
+  assert.deepEqual(regular.windows.map(w=>({...w,start:w.start+180,end:w.end+180})),early.windows)
+  until(1635)
+  assert.equal(convoy.shuttle.cargoAt,s.time)
+  assert.equal(convoy.shuttle.departure,1935)
+  assert.deepEqual(check(s),early)
+  // The last closure is still counted if entry falls on the very last tick.
+  const last=early.windows.at(-1)
+  until(last.start-1)
+  s.deadline=s.time
+  assert.deepEqual(check(s).windows,[])
+  s.deadline++
+  assert.deepEqual(check(s).windows,[{...last,end:s.deadline+1}])
+})
+
 test('a delayed tug closes the same gate on three legs after the convoy anchors',()=>{
-  const s=anchored()
+  const s=anchored(1635)
   assert.ok(s.battle.convoy.shuttle.departure>s.battle.convoy.shuttle.due)
   const {windows,delay}=check(s)
   assert.equal(windows.length,3)

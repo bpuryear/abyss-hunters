@@ -72,7 +72,10 @@ test('civilian schedules match continuous play through three successive patrol r
     assert.equal(restored.review.length,time+1)
     const {shuttle}=restored.state.battle.convoy
     assert.equal(shuttle.destination,time===3600?"north":"south")
-    if(time<3600){
+    if(time===1400){
+      assert.equal(restored.state.battle.convoy.cargoPending,true)
+      assert.equal(shuttle.departure,1755)
+    }else if(time<3600){
       assert.equal(shuttle.cargo,true)
       assert.ok(shuttle.departure>shuttle.due)
     }
