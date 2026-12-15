@@ -17,6 +17,10 @@ export function convoyImpact(s){
     const exit=t.alternate.name
     if(occupant)return occupant.name+' in '+exit+(t.diverted?' · Exit closed.':'.')
     if(b.plan.seconds&&t.diverted)return 'A convoy entering '+exit+' restarts the timer.'
+    if(g?.port197&&g.splitAt&&t.main.hold!==t.alternate.hold){
+      if(b.transfer)return 'Pilot moved · '+pilotTimes(t)
+      if(!g.arrivedAt&&!b.plan.seconds)return 'If Fjord reaches the pilot alone\nEast '+t.alternate.hold+' s · West '+t.main.hold+' s'
+    }
     return exit+' · No convoy inside.'
   }
   const blocked=occupant&&t.diverted?occupant.name+' in West · Hold blocked.':''

@@ -35,9 +35,23 @@ export function crossingService(seed){
   return (x^(x>>>15))>=0
 }
 
+// Keep port closures separate from engine delays so a single interruption
+// has a clear cause. The departure seed also reconstructs the schedule on reload.
+export const portClosure=seed=>!crossingService(seed)&&Math.imul(seed,0x85ebca6b)<0
+const closeAt=60,reopenAt=181
+
 // A traffic hold may mask the current job. Report each incident boundary once.
 export function convoyEvent(group,time){
   if(group?.splitAt===time)return 'Fjord leaves for pilot · Puffin stays with Bergen.'
+  if(group?.port197&&group.arrivedAt===time)return 'Fjord reached the pilot station.'
+  if(group?.port197&&group.berthHold){
+    if(time===closeAt)return 'Bergen · Berth closed. Slowing to a stop.'
+    if(time===reopenAt){
+      const ship=group.members[1]
+      const moving=ship.job!=='Yielding'&&ship.job!=='At anchor'&&ship.speed>0
+      return 'Bergen · Berth reopened. '+(moving?'Under way.':'Hold lifted.')
+    }
+  }
   if(!group||!group.service)return ''
   if(time===group.delay)return 'Bergen reports engine trouble.'
   if(time===group.delay+group.service)return 'Bergen reports engine trouble cleared.'
@@ -50,10 +64,11 @@ export function moveConvoy(group,time,traffic=[]){
   const stations=group.members.map((v,i)=>v.y-(group.north??0)+astern[i])
   const last=Math.min(...stations)
   const service=time>=group.delay&&time<group.delay+group.service
+  const held=group.berthHold&&time>=closeAt&&time<reopenAt
   // A pilot boards abeam of Outer reach. Keep a minute and a half
-  // in hand for the bend. Only a real separation during service can
+  // in hand for the bend. Only a real separation during a delay can
   // break the group, and the tug always stays with the delayed liner.
-  if(group.pilotAt&&!group.splitAt&&service&&stations[0]-stations[1]>120){
+  if(group.pilotAt&&!group.splitAt&&(service||group.port197&&held)&&stations[0]-stations[1]>120){
     const lead=group.members[0],line=group.north+1950
     const remaining=Math.hypot(lane(group,0,line)-lead.x,line-lead.y)
     if(time+remaining/(9*.514444)+90>=group.pilotAt)group.splitAt=time
@@ -92,7 +107,7 @@ export function moveConvoy(group,time,traffic=[]){
       if(gap>0&&gap<420&&Math.abs(p.x-lane(group,i,p.y))<240)
         clearance=Math.min(clearance,gap)
     }
-    if(i===1&&group.berthHold&&time>=60&&time<=180){
+    if(i===1&&held){
       v.job='Port hold'
       speed=0
     }

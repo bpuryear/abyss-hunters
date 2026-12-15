@@ -1,0 +1,522 @@
+[
+  {
+    "seed": 7,
+    "key": "ocean172-1",
+    "raw": "[36,7,90,[[0,\"ocean172-1\",0,\"manual\"]],2192033918]",
+    "comparisonThrough": 800,
+    "driftingM": 418,
+    "movingM": 3237,
+    "pilotDue": 660,
+    "split": null,
+    "arrival": 559,
+    "transfer": null,
+    "eastWestSeconds": [
+      210,
+      12
+    ],
+    "sample": [
+      {
+        "t": 59,
+        "job": "Under way",
+        "speedKn": 8.76,
+        "northM": 4437.6
+      },
+      {
+        "t": 60,
+        "job": "Under way",
+        "speedKn": 8.75,
+        "northM": 4442
+      },
+      {
+        "t": 90,
+        "job": "Under way",
+        "speedKn": 8.68,
+        "northM": 4572.6
+      },
+      {
+        "t": 180,
+        "job": "Under way",
+        "speedKn": 8.61,
+        "northM": 4948.4
+      },
+      {
+        "t": 181,
+        "job": "Under way",
+        "speedKn": 8.61,
+        "northM": 4952.5
+      },
+      {
+        "t": 300,
+        "job": "Under way",
+        "speedKn": 8.82,
+        "northM": 5432.4
+      },
+      {
+        "t": 800,
+        "job": "Under way",
+        "speedKn": 9.54,
+        "northM": 7796.4
+      }
+    ],
+    "detachedThrough": 1320,
+    "westEntryAndClear": [
+      699,
+      782
+    ]
+  },
+  {
+    "seed": 7,
+    "key": "ocean197-1",
+    "raw": "[40,7,90,[[0,\"ocean197-1\",0,\"manual\"]],3244105592]",
+    "comparisonThrough": 800,
+    "driftingM": 418,
+    "movingM": 3237,
+    "pilotDue": 660,
+    "split": 119,
+    "arrival": 559,
+    "transfer": 559,
+    "eastWestSeconds": [
+      12,
+      210
+    ],
+    "sample": [
+      {
+        "t": 59,
+        "job": "Under way",
+        "speedKn": 8.76,
+        "northM": 4437.6
+      },
+      {
+        "t": 60,
+        "job": "Port hold",
+        "speedKn": 8.58,
+        "northM": 4441.5
+      },
+      {
+        "t": 90,
+        "job": "Port hold",
+        "speedKn": 3.18,
+        "northM": 4520.7
+      },
+      {
+        "t": 180,
+        "job": "Port hold",
+        "speedKn": 0,
+        "northM": 4532.7
+      },
+      {
+        "t": 181,
+        "job": "Under way",
+        "speedKn": 0.09,
+        "northM": 4533.2
+      },
+      {
+        "t": 300,
+        "job": "Under way",
+        "speedKn": 9,
+        "northM": 4859.9
+      },
+      {
+        "t": 800,
+        "job": "Under way",
+        "speedKn": 9,
+        "northM": 6996.2
+      }
+    ],
+    "detachedThrough": 1320,
+    "westEntryAndClear": [
+      855,
+      944
+    ]
+  },
+  {
+    "seed": 28,
+    "key": "ocean172-1",
+    "raw": "[36,28,90,[[0,\"ocean172-1\",0,\"manual\"]],1508587063]",
+    "comparisonThrough": 800,
+    "driftingM": 502,
+    "movingM": 2598,
+    "pilotDue": 1020,
+    "split": null,
+    "arrival": 755,
+    "transfer": null,
+    "eastWestSeconds": [
+      210,
+      12
+    ],
+    "sample": [
+      {
+        "t": 59,
+        "job": "Under way",
+        "speedKn": 8.66,
+        "northM": 5897.5
+      },
+      {
+        "t": 60,
+        "job": "Under way",
+        "speedKn": 8.64,
+        "northM": 5901
+      },
+      {
+        "t": 90,
+        "job": "Under way",
+        "speedKn": 8.01,
+        "northM": 6001.2
+      },
+      {
+        "t": 180,
+        "job": "Under way",
+        "speedKn": 5.69,
+        "northM": 6197.7
+      },
+      {
+        "t": 181,
+        "job": "Under way",
+        "speedKn": 5.78,
+        "northM": 6199.8
+      },
+      {
+        "t": 300,
+        "job": "Under way",
+        "speedKn": 8.2,
+        "northM": 6582.3
+      },
+      {
+        "t": 800,
+        "job": "Under way",
+        "speedKn": 9.44,
+        "northM": 8269.7
+      }
+    ],
+    "detachedThrough": 1320,
+    "westEntryAndClear": [
+      936,
+      1017
+    ]
+  },
+  {
+    "seed": 28,
+    "key": "ocean197-1",
+    "raw": "[40,28,90,[[0,\"ocean197-1\",0,\"manual\"]],3651660683]",
+    "comparisonThrough": 800,
+    "driftingM": 502,
+    "movingM": 2598,
+    "pilotDue": 1020,
+    "split": null,
+    "arrival": 779,
+    "transfer": null,
+    "eastWestSeconds": [
+      210,
+      12
+    ],
+    "sample": [
+      {
+        "t": 59,
+        "job": "Under way",
+        "speedKn": 8.66,
+        "northM": 5897.5
+      },
+      {
+        "t": 60,
+        "job": "Port hold",
+        "speedKn": 8.48,
+        "northM": 5901.6
+      },
+      {
+        "t": 90,
+        "job": "Port hold",
+        "speedKn": 3.08,
+        "northM": 5980.4
+      },
+      {
+        "t": 180,
+        "job": "Port hold",
+        "speedKn": 0,
+        "northM": 5991.7
+      },
+      {
+        "t": 181,
+        "job": "Heavy seas",
+        "speedKn": 0.09,
+        "northM": 5991.1
+      },
+      {
+        "t": 300,
+        "job": "Regrouping",
+        "speedKn": 10.8,
+        "northM": 6228.4
+      },
+      {
+        "t": 800,
+        "job": "Under way",
+        "speedKn": 9.74,
+        "northM": 8145.3
+      }
+    ],
+    "detachedThrough": 1320,
+    "westEntryAndClear": [
+      964,
+      1043
+    ]
+  },
+  {
+    "seed": 7,
+    "key": "ocean172-2",
+    "raw": "[37,7,90,[[0,\"ocean172-2\",0,\"manual\"]],1590929146]",
+    "comparisonThrough": 800,
+    "driftingM": 418,
+    "movingM": 3237,
+    "pilotDue": 660,
+    "split": null,
+    "arrival": 559,
+    "transfer": null,
+    "eastWestSeconds": [
+      210,
+      12
+    ],
+    "sample": [
+      {
+        "t": 59,
+        "job": "Under way",
+        "speedKn": 8.76,
+        "northM": 4437.6
+      },
+      {
+        "t": 60,
+        "job": "Under way",
+        "speedKn": 8.75,
+        "northM": 4442
+      },
+      {
+        "t": 90,
+        "job": "Under way",
+        "speedKn": 8.68,
+        "northM": 4572.6
+      },
+      {
+        "t": 180,
+        "job": "Under way",
+        "speedKn": 8.61,
+        "northM": 4948.4
+      },
+      {
+        "t": 181,
+        "job": "Under way",
+        "speedKn": 8.61,
+        "northM": 4952.5
+      },
+      {
+        "t": 300,
+        "job": "Under way",
+        "speedKn": 8.82,
+        "northM": 5432.4
+      },
+      {
+        "t": 800,
+        "job": "Under way",
+        "speedKn": 9.54,
+        "northM": 7796.4
+      }
+    ],
+    "detachedThrough": 1320,
+    "westEntryAndClear": [
+      699,
+      782
+    ]
+  },
+  {
+    "seed": 7,
+    "key": "ocean197-2",
+    "raw": "[41,7,90,[[0,\"ocean197-2\",0,\"manual\"]],1109650036]",
+    "comparisonThrough": 800,
+    "driftingM": 418,
+    "movingM": 3237,
+    "pilotDue": 660,
+    "split": 119,
+    "arrival": 559,
+    "transfer": 559,
+    "eastWestSeconds": [
+      12,
+      210
+    ],
+    "sample": [
+      {
+        "t": 59,
+        "job": "Under way",
+        "speedKn": 8.76,
+        "northM": 4437.6
+      },
+      {
+        "t": 60,
+        "job": "Port hold",
+        "speedKn": 8.58,
+        "northM": 4441.5
+      },
+      {
+        "t": 90,
+        "job": "Port hold",
+        "speedKn": 3.18,
+        "northM": 4520.7
+      },
+      {
+        "t": 180,
+        "job": "Port hold",
+        "speedKn": 0,
+        "northM": 4532.7
+      },
+      {
+        "t": 181,
+        "job": "Under way",
+        "speedKn": 0.09,
+        "northM": 4533.2
+      },
+      {
+        "t": 300,
+        "job": "Under way",
+        "speedKn": 9,
+        "northM": 4859.9
+      },
+      {
+        "t": 800,
+        "job": "Under way",
+        "speedKn": 9,
+        "northM": 6996.2
+      }
+    ],
+    "detachedThrough": 1320,
+    "westEntryAndClear": [
+      855,
+      944
+    ]
+  },
+  {
+    "seed": 28,
+    "key": "ocean172-2",
+    "raw": "[37,28,90,[[0,\"ocean172-2\",0,\"manual\"]],2981284589]",
+    "comparisonThrough": 800,
+    "driftingM": 502,
+    "movingM": 2598,
+    "pilotDue": 1020,
+    "split": null,
+    "arrival": 755,
+    "transfer": null,
+    "eastWestSeconds": [
+      210,
+      12
+    ],
+    "sample": [
+      {
+        "t": 59,
+        "job": "Under way",
+        "speedKn": 8.66,
+        "northM": 5897.5
+      },
+      {
+        "t": 60,
+        "job": "Under way",
+        "speedKn": 8.64,
+        "northM": 5901
+      },
+      {
+        "t": 90,
+        "job": "Under way",
+        "speedKn": 8.01,
+        "northM": 6001.2
+      },
+      {
+        "t": 180,
+        "job": "Under way",
+        "speedKn": 5.69,
+        "northM": 6197.7
+      },
+      {
+        "t": 181,
+        "job": "Under way",
+        "speedKn": 5.78,
+        "northM": 6199.8
+      },
+      {
+        "t": 300,
+        "job": "Under way",
+        "speedKn": 8.2,
+        "northM": 6582.3
+      },
+      {
+        "t": 800,
+        "job": "Under way",
+        "speedKn": 9.44,
+        "northM": 8269.7
+      }
+    ],
+    "detachedThrough": 1320,
+    "westEntryAndClear": [
+      936,
+      1017
+    ]
+  },
+  {
+    "seed": 28,
+    "key": "ocean197-2",
+    "raw": "[41,28,90,[[0,\"ocean197-2\",0,\"manual\"]],3837519957]",
+    "comparisonThrough": 800,
+    "driftingM": 502,
+    "movingM": 2598,
+    "pilotDue": 1020,
+    "split": null,
+    "arrival": 779,
+    "transfer": null,
+    "eastWestSeconds": [
+      210,
+      12
+    ],
+    "sample": [
+      {
+        "t": 59,
+        "job": "Under way",
+        "speedKn": 8.66,
+        "northM": 5897.5
+      },
+      {
+        "t": 60,
+        "job": "Port hold",
+        "speedKn": 8.48,
+        "northM": 5901.6
+      },
+      {
+        "t": 90,
+        "job": "Port hold",
+        "speedKn": 3.08,
+        "northM": 5980.4
+      },
+      {
+        "t": 180,
+        "job": "Port hold",
+        "speedKn": 0,
+        "northM": 5991.7
+      },
+      {
+        "t": 181,
+        "job": "Heavy seas",
+        "speedKn": 0.09,
+        "northM": 5991.1
+      },
+      {
+        "t": 300,
+        "job": "Regrouping",
+        "speedKn": 10.8,
+        "northM": 6228.4
+      },
+      {
+        "t": 800,
+        "job": "Under way",
+        "speedKn": 9.74,
+        "northM": 8145.3
+      }
+    ],
+    "detachedThrough": 1320,
+    "westEntryAndClear": [
+      964,
+      1043
+    ]
+  }
+]

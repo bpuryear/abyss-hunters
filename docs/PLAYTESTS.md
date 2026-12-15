@@ -2176,3 +2176,9 @@ For [scale trial #3](https://github.com/bpuryear/abyss-hunters/issues/3), two st
 ## 0.196 · Stationary exterior
 
 [Matched follow and fixed turns](FIXED196.md) passed at 1152 × 720. At 1440 × 900, 17 paused states covered G, click, drag, wheel, photo, chart, full HUD and rapid repinning without a change to time or helm orders. The earlier build passed 984 Node tests. After a small pose and tooltip revision, the production, offline, standalone and both camera browser trials passed on b5cafb57. No target hardware or human playtest.
+
+## 0.197 · Independent traffic
+
+[Two-region port trial](PORT197.md) passed. Across both test seeds each civilian followed the same trip for 800 ticks when detached, with Sable stopped, with Sable moving and after reload. A third AI reader correctly distinguished the conditional faster East exit from the current faster West exit in the revision. They found the dimmed current times hard to compare. No human decision test.
+
+All 991 Node checks passed with concurrency four. Production, offline, standalone, 1152 × 720 chart and log, and 1440 × 900 save checks passed. Both revised browser runs used 33a6c851. Old regional journals 35–38 retained their original rules.

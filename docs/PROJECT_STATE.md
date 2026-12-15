@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.197 · [Independent traffic](PORT197.md)** · Regional Open ocean journals 39–42 enable berth delays. Versions 35–38 replay their prior schedules. Fjord may leave to meet the pilot while Puffin stays with Bergen.
+
 **0.196 · [Stationary view](FIXED196.md)** · Regional corner HUD adds a fixed viewpoint for Sable. Matched 1× samples improved perceived travel. Judging turn and weight in continuous play remains open.
 
 **0.195 · [Exit reports](EVENT195.md)** · Live selection reports no longer describe later orders. Includes a last-second restart regression and a [matched scale study](MOTION195.md) of the previous build.
