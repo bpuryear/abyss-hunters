@@ -6,13 +6,13 @@ Start with the [design direction](VISION.md) and the [live backlog](https://gith
 
 **Playtest question** — When something changes in the world, can the captain explain what happened, what they decided and why they stayed out or returned? Use the same underlying rules in different regions. Keep the existing timed modes playable.
 
-| Work | Evidence through [0.191](https://github.com/bpuryear/abyss-hunters/pull/11) | Next comparison |
+| Work | Evidence through [0.193](https://github.com/bpuryear/abyss-hunters/pull/14) | Next comparison |
 | --- | --- | --- |
-| [Patrol UI · #2](https://github.com/bpuryear/abyss-hunters/issues/2) | Exit selection preserves heading, speed and depth orders in [regional Open ocean](MANUAL185.md) and [Open ocean Sealed watch](MANUAL191.md). Changing exits resets the hold. | Before redesigning the panel, ask newcomers what they need to do now and what changing the exit will do. Compare the existing layout with separate current task and return rows. Check chart, ruler, forecast and exterior round trips for unintended orders. |
+| [Patrol UI · #2](https://github.com/bpuryear/abyss-hunters/issues/2) | Exit selection preserves heading, speed and depth orders in [regional Open ocean](MANUAL185.md) and [Open ocean Sealed watch](MANUAL191.md). Changing exits resets the hold. | The [Now and Return rows](https://github.com/bpuryear/abyss-hunters/pull/14) are in place. Ask newcomers to distinguish the selected return, the latest event and current orders after a manual adjustment. Test warnings and the transition to a single task on return. |
 | [Scale and movement · #3](https://github.com/bpuryear/abyss-hunters/issues/3) | [Stern framing](FRAME190.md) improved at two desktop sizes. Some surface detail was lost. [Wash](WASH189.md) was checked in Norway. | Compare matched turns in shallow and deep water at normal speed. Ask which cues convey mass and distance. Vary framing, sound and traffic separately. Check the cost in visibility and frame time. |
 | [Independent groups · #4](https://github.com/bpuryear/abyss-hunters/issues/4) | [Earlier group work](gap51/brief.md) describes formation recovery and authored schedules. | Give a civilian group a destination. Compare normal travel with a temporary delay, with and without the player present. Check that the group recovers after a reload and that public reports explain why the captain might reconsider the trip. |
 
-**Continuity across all three · [#6](https://github.com/bpuryear/abyss-hunters/issues/6).** The [Open ocean deadline](../bluewater.js) is 1,320 simulated seconds. Prototype a voyage where a local commitment can expire while the voyage continues. Preserve existing journals. The [chart save](CHARTSAVE187.md) restores a completed line on the primary checkpoint. Backup recovery omits it. Test optional annotations separately from simulation continuity.
+**Continuity across all three · [#6](https://github.com/bpuryear/abyss-hunters/issues/6).** The [Open ocean deadline](../bluewater.js) is 1,320 simulated seconds. Prototype a voyage where a local commitment can expire while the voyage continues. Preserve existing journals. The [chart save](CHARTSAVE187.md) restores a completed line on the primary checkpoint. Backup recovery omits it. Test optional annotations separately from simulation continuity. [Repair and speed](https://github.com/bpuryear/abyss-hunters/pull/13) are separate orders. Check that restoring and cancelling an older queued restart still works on the final repair tick.
 
 ### Try the work together
 
@@ -26,7 +26,7 @@ After repeated sandbox play demonstrates meaningful choices, connect [the strate
 
 ## Handoff and research
 
-Check the linked work before starting a parallel change. In a PR, identify the baseline, the player decision, the test and any loss. Link captures or logs where relevant. A later review can then keep, revise or retire the proposal. Record changing assignments and evidence in the linked issues. Update this page when the order of work changes.
+Follow [PR review and follow-up](../AGENTS.md#pr-review-and-follow-up) for feedback on work in progress or already merged. In a PR, identify the baseline, the player decision, the test and any loss. Link captures or logs where relevant. A later review can then keep, revise or retire the proposal. Record changing assignments and evidence in the linked issues. Update this page when the order of work changes.
 
 See the [comparative research](COMPARATIVE_RESEARCH.md) for design hypotheses and their limits.
 

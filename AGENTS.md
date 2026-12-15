@@ -11,3 +11,10 @@ Before picking work, read [the roadmap](docs/ROADMAP.md) for current priorities 
 For a change, record a weakness, candidate approaches and a measurable test. Run npm test, npm run build and affected browser flows from README.md. Compare with the previous capture at the same viewport and phase. Seek separate review, log criticisms and preserve losses. Update docs and commit focused changes. Keep private reference material out of public/ and dist/. Do not publish or merge without authorization. Do not infer Mac performance from Linux.
 
 For every new or visually changed 3D model, obtain independent visual criticism before shipping. Give the reviewer the Cold Waters reference study in docs/COLD_VISUALS.md and the closest available game imagery, plus fresh in-game captures at intended desktop size. Include a second angle or motion sample where possible. Record per-model evidence, scale, silhouette, materials, lighting, visible defects, revisions and remaining gaps. Mark missing views and unreviewed assets explicitly. Preserve original artwork. Distinguish internal comparisons from verified external evaluations.
+
+## PR review and follow-up
+
+- Before picking up a feature, check its [roadmap issue](https://github.com/bpuryear/abyss-hunters/issues/1) and recent PR discussions, including merged PRs. A design review can arrive after merge.
+- Review the actual diff, tests and available play evidence at the relevant commit. Check later changes before reporting a defect. Put specific critique on the PR with the reviewed revision, player impact, evidence, priority and a check that would demonstrate improvement. Distinguish defects from ideas to try.
+- Link open follow-ups from the feature issue so the next contributor can find them. For a direct push, link the commit there. Reuse existing threads. When addressing feedback, link the fix and test result, or explain why the evidence supports a different decision.
+- Keep durable working agreements here and changes in priority in [the roadmap](docs/ROADMAP.md). Keep individual findings in GitHub discussions. A review does not grant merge permission.
