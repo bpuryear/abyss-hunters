@@ -53,5 +53,5 @@ output.append("</main></html>")
 page = ''.join(output)
 for target in re.findall('href="#([^"]+)"',page):
     assert f'id="{target}"' in page, target
-Path('../Abyss-Study-0.97.html').write_text(page)
+Path('../Abyss-Study-0.98.html').write_text(page)
 print(len(chapters),"chapters",len(images),"captures")

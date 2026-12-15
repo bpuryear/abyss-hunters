@@ -1,0 +1,137 @@
+{
+  "sha256": "bcfaf9f5400a74fef332a8432ef09fcae8efe7282d0d9de68584665293845a7c",
+  "chromium": "156.0.8078.79",
+  "cases": [
+    {
+      "width": 1280,
+      "label": "final",
+      "time": 1176,
+      "text": "Selected · 19:36\n38 m\nWater 32% · Rising\nLeaking · speed limited\nOuter reach · 12/12 s",
+      "button": "Review 3m 07s wait ›",
+      "log": "00:00   Under way\n01:12   Objective complete\n04:14   Bergen reports engine trouble.\n05:00   Drive breach\n05:30   Patch complete\n07:16   Bergen reports engine trouble cleared.\n15:07   Bergen entering Outer reach\n16:18   Inside closed Outer reach · 3m 07s\n16:20   Drive breach\n18:00   Convoy clear · Tern holds Outer reach\n19:25   Outer reach reopened\n19:36   End",
+      "overflow": [
+        0,
+        0
+      ],
+      "detail": "Outer reach\n    \n    \n    \n    12/12 s\n    Radius 290 m"
+    },
+    {
+      "width": 1280,
+      "label": "wait",
+      "time": 978,
+      "text": "Selected · 16:18\n38 m\nWater 0%\nHull clear\nOuter reach · Closed",
+      "button": "Review 3m 07s wait ›",
+      "log": "00:00   Under way\n01:12   Objective complete\n04:14   Bergen reports engine trouble.\n05:00   Drive breach\n05:30   Patch complete\n07:16   Bergen reports engine trouble cleared.\n15:07   Bergen entering Outer reach\n16:18   Inside closed Outer reach · 3m 07s\n16:20   Drive breach\n18:00   Convoy clear · Tern holds Outer reach\n19:25   Outer reach reopened\n19:36   End",
+      "overflow": [
+        0,
+        0
+      ],
+      "detail": "Outer reach\n    \n    \n    \n    Blocked by Bergen\n    Radius 290 m"
+    },
+    {
+      "width": 1280,
+      "label": "tern",
+      "time": 1080,
+      "text": "Selected · 18:00\n38 m\nWater 16% · Rising\nLeaking · speed limited\nOuter reach · Closed",
+      "button": "Review 3m 07s wait ›",
+      "log": "00:00   Under way\n01:12   Objective complete\n04:14   Bergen reports engine trouble.\n05:00   Drive breach\n05:30   Patch complete\n07:16   Bergen reports engine trouble cleared.\n15:07   Bergen entering Outer reach\n16:18   Inside closed Outer reach · 3m 07s\n16:20   Drive breach\n18:00   Convoy clear · Tern holds Outer reach\n19:25   Outer reach reopened\n19:36   End",
+      "overflow": [
+        0,
+        0
+      ],
+      "detail": "Outer reach\n    \n    \n    \n    Blocked by Tern\n    Radius 290 m"
+    },
+    {
+      "width": 1280,
+      "label": "clear",
+      "time": 1165,
+      "text": "Selected · 19:25\n38 m\nWater 30% · Rising\nLeaking · speed limited\nOuter reach · 1/12 s",
+      "button": "Review 3m 07s wait ›",
+      "log": "00:00   Under way\n01:12   Objective complete\n04:14   Bergen reports engine trouble.\n05:00   Drive breach\n05:30   Patch complete\n07:16   Bergen reports engine trouble cleared.\n15:07   Bergen entering Outer reach\n16:18   Inside closed Outer reach · 3m 07s\n16:20   Drive breach\n18:00   Convoy clear · Tern holds Outer reach\n19:25   Outer reach reopened\n19:36   End",
+      "overflow": [
+        0,
+        0
+      ],
+      "detail": "Outer reach\n    \n    \n    \n    1/12 s\n    Radius 290 m"
+    },
+    {
+      "width": 1280,
+      "label": "back",
+      "time": 978,
+      "text": "Selected · 16:18\n38 m\nWater 0%\nHull clear\nOuter reach · Closed",
+      "button": "Review 3m 07s wait ›",
+      "log": "00:00   Under way\n01:12   Objective complete\n04:14   Bergen reports engine trouble.\n05:00   Drive breach\n05:30   Patch complete\n07:16   Bergen reports engine trouble cleared.\n15:07   Bergen entering Outer reach\n16:18   Inside closed Outer reach · 3m 07s\n16:20   Drive breach\n18:00   Convoy clear · Tern holds Outer reach\n19:25   Outer reach reopened\n19:36   End",
+      "overflow": [
+        0,
+        0
+      ],
+      "detail": "Outer reach\n    \n    \n    \n    Blocked by Bergen\n    Radius 290 m"
+    },
+    {
+      "width": 1024,
+      "label": "final",
+      "time": 1176,
+      "text": "Selected · 19:36\n38 m\nWater 32% · Rising\nLeaking · speed limited\nOuter reach · 12/12 s",
+      "button": "Review 3m 07s wait ›",
+      "log": "00:00   Under way\n01:12   Objective complete\n04:14   Bergen reports engine trouble.\n05:00   Drive breach\n05:30   Patch complete\n07:16   Bergen reports engine trouble cleared.\n15:07   Bergen entering Outer reach\n16:18   Inside closed Outer reach · 3m 07s\n16:20   Drive breach\n18:00   Convoy clear · Tern holds Outer reach\n19:25   Outer reach reopened\n19:36   End",
+      "overflow": [
+        0,
+        0
+      ],
+      "detail": "Outer reach\n    \n    \n    \n    12/12 s\n    Radius 290 m"
+    },
+    {
+      "width": 1024,
+      "label": "wait",
+      "time": 978,
+      "text": "Selected · 16:18\n38 m\nWater 0%\nHull clear\nOuter reach · Closed",
+      "button": "Review 3m 07s wait ›",
+      "log": "00:00   Under way\n01:12   Objective complete\n04:14   Bergen reports engine trouble.\n05:00   Drive breach\n05:30   Patch complete\n07:16   Bergen reports engine trouble cleared.\n15:07   Bergen entering Outer reach\n16:18   Inside closed Outer reach · 3m 07s\n16:20   Drive breach\n18:00   Convoy clear · Tern holds Outer reach\n19:25   Outer reach reopened\n19:36   End",
+      "overflow": [
+        0,
+        0
+      ],
+      "detail": "Outer reach\n    \n    \n    \n    Blocked by Bergen\n    Radius 290 m"
+    },
+    {
+      "width": 1024,
+      "label": "tern",
+      "time": 1080,
+      "text": "Selected · 18:00\n38 m\nWater 16% · Rising\nLeaking · speed limited\nOuter reach · Closed",
+      "button": "Review 3m 07s wait ›",
+      "log": "00:00   Under way\n01:12   Objective complete\n04:14   Bergen reports engine trouble.\n05:00   Drive breach\n05:30   Patch complete\n07:16   Bergen reports engine trouble cleared.\n15:07   Bergen entering Outer reach\n16:18   Inside closed Outer reach · 3m 07s\n16:20   Drive breach\n18:00   Convoy clear · Tern holds Outer reach\n19:25   Outer reach reopened\n19:36   End",
+      "overflow": [
+        0,
+        0
+      ],
+      "detail": "Outer reach\n    \n    \n    \n    Blocked by Tern\n    Radius 290 m"
+    },
+    {
+      "width": 1024,
+      "label": "clear",
+      "time": 1165,
+      "text": "Selected · 19:25\n38 m\nWater 30% · Rising\nLeaking · speed limited\nOuter reach · 1/12 s",
+      "button": "Review 3m 07s wait ›",
+      "log": "00:00   Under way\n01:12   Objective complete\n04:14   Bergen reports engine trouble.\n05:00   Drive breach\n05:30   Patch complete\n07:16   Bergen reports engine trouble cleared.\n15:07   Bergen entering Outer reach\n16:18   Inside closed Outer reach · 3m 07s\n16:20   Drive breach\n18:00   Convoy clear · Tern holds Outer reach\n19:25   Outer reach reopened\n19:36   End",
+      "overflow": [
+        0,
+        0
+      ],
+      "detail": "Outer reach\n    \n    \n    \n    1/12 s\n    Radius 290 m"
+    },
+    {
+      "width": 1024,
+      "label": "back",
+      "time": 978,
+      "text": "Selected · 16:18\n38 m\nWater 0%\nHull clear\nOuter reach · Closed",
+      "button": "Review 3m 07s wait ›",
+      "log": "00:00   Under way\n01:12   Objective complete\n04:14   Bergen reports engine trouble.\n05:00   Drive breach\n05:30   Patch complete\n07:16   Bergen reports engine trouble cleared.\n15:07   Bergen entering Outer reach\n16:18   Inside closed Outer reach · 3m 07s\n16:20   Drive breach\n18:00   Convoy clear · Tern holds Outer reach\n19:25   Outer reach reopened\n19:36   End",
+      "overflow": [
+        0,
+        0
+      ],
+      "detail": "Outer reach\n    \n    \n    \n    Blocked by Bergen\n    Radius 290 m"
+    }
+  ],
+  "errors": []
+}

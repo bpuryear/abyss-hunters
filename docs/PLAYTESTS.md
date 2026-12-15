@@ -1610,3 +1610,21 @@ OUT=/tmp/wait97f node tools/wait97.mjs
 OUT=/tmp/hold97 node tools/hold85.mjs
 python3 tools/study52.py
 ```
+
+## 0.98 · Passage close-up
+
+Two agent reviews of [0.97](evidence/core97/1024-wait.png) flagged overlapping markers and the conflicting “All clear” reading. A text callout alone could explain a closure but could not show how far Sable had moved. The chosen close-up retains the overview, enlarges the selected circle and labels the boat condition separately. See the [selected-time sequence](gap51/routing.md#read-the-passage-at-the-selected-second).
+
+The first placement rule failed in Chromium at 1176 s. It reserved horizontal room for the compass even below it. Allowing the lower-left slot under the compass fixed this case. An independent agent read the [early label](evidence/core98/early.png) as a possible name for the red dot. The final label explicitly names the blocker. The dot still coincides with the end square when stationary. The inset can be absent on crowded tracks. This was an internal scripted comparison, with no independent human trials or M2 performance measurements.
+
+Use the 0.97 encounter 385 save. Check 978 s, 1080 s, 1165 s and 1176 s, then confirm that returning to 978 s restores the same text. Compare [browser readings](evidence/core98/review.json), [lost holds](evidence/core98/hold.json) and [checks](evidence/core98/checks.txt).
+
+```sh
+npm test
+npm run build
+npm run offline
+DETAIL=1 OUT=/tmp/final98 node tools/wait97.mjs
+OUT=/tmp/hold98 node tools/hold85.mjs
+node tools/standalone.js
+python3 tools/study52.py
+```

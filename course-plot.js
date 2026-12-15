@@ -42,9 +42,10 @@ export function coursePlot(samples,index=0){
   const dot=(u,v)=>`<circle cx="${u}" cy="${v}" r="3.9" fill="${rust}" stroke="${paper}" stroke-width="1.4"/>`
   const first=(u,v)=>`<circle cx="${u}" cy="${v}" r="7.5" fill="none" stroke="${ink}" stroke-width="1.9"/>`
   const last=(u,v)=>`<rect x="${u-5}" y="${v-5}" width="10" height="10" fill="${ink}"/>`
+  const detail=passageDetail(samples,pick,end,x,y,k,ink,paper,rust,dot,last)
   const line=path(samples)
   return svg('Sable course, north up. Selected position at '+Math.floor(pick.time)+' seconds. '+
-    (gates.has(!!pick.alternate)?(pick.alternate?'Alternate':'Main')+' return selected.':''))+`
+    (gates.has(!!pick.alternate)?(pick.alternate?'Alternate':'Main')+' return selected. ':'')+passageLabel(pick))+`
     <path d="${grid}" fill="none" stroke="${ink}" stroke-opacity=".16"/>
     <rect x="7" y="7" width="406" height="202" fill="none" stroke="${ink}" stroke-opacity=".55"/>
     <g transform="translate(24 27)">
@@ -58,7 +59,7 @@ export function coursePlot(samples,index=0){
       <polyline points="${path(samples.slice(0,i+1))}" stroke="${ink}" stroke-width="2.2"/>
     </g>
     ${first(x(start.x),y(start.y))}${last(x(end.x),y(end.y))}
-    <circle cx="${x(pick.x)}" cy="${y(pick.y)}" r="10.5" fill="none" stroke="${rust}" stroke-width="1.6"/>
+    ${detail||`<circle cx="${x(pick.x)}" cy="${y(pick.y)}" r="10.5" fill="none" stroke="${rust}" stroke-width="1.6"/>`}
     ${dot(x(pick.x),y(pick.y))}
     ${first(16,228)}<text x="30" y="233">Start</text>
     ${last(77,228)}<text x="88" y="233">End</text>
@@ -69,4 +70,41 @@ export function coursePlot(samples,index=0){
       <text x="${-bar-7}" y="2" text-anchor="end" font-family="IBM Plex Mono, monospace">${step>=1000?step/1000+' km':step+' m'}</text>
       <path d="M0 -9v10h-${bar}v-10M-${bar/2} -5v6" stroke="${ink}" stroke-width="1.5" fill="none"/>
     </g></svg>`
+}
+
+// Keep the voyage projection fixed. Enlarge the recorded return circle
+// only on approach, in a clear corner away from the course and compass.
+function passageDetail(samples,pick,end,x,y,k,ink,paper,rust,dot,last){
+  const {gx,gy,radius:r}=pick
+  if(!(r>0&&r*k<22&&Math.hypot(pick.x-gx,pick.y-gy)<=r*1.2))return ''
+  const slot=[[255,14],[255,60],[38,14],[14,60]].find(([a,b])=>
+    samples.every(p=>{
+      const clear=(u,v,m)=>x(u)<a-m||x(u)>a+150+m||y(v)<b-m||y(v)>b+142+m
+      return clear(p.x,p.y,13)&&(!(p.radius>0)||clear(p.gx,p.gy,p.radius*k+2))
+    }))
+  if(!slot)return ''
+  const [a,b]=slot
+  const u=p=>75+39*(p.x-gx)/r,v=p=>68-39*(p.y-gy)/r
+  const atEnd=Math.hypot(end.x-gx,end.y-gy)<=r*1.2
+  const status=passageLabel(pick)
+  return `<g data-passage-detail="" transform="translate(${a} ${b})" text-anchor="middle">
+    <rect width="150" height="142" fill="${paper}" stroke="${ink}"/>
+    <text x="75" y="17" font-weight="600">${escapeLabel(pick.gate)}</text>
+    <circle cx="75" cy="68" r="39" stroke="${ink}" stroke-dasharray="6 3" fill="${ink}" fill-opacity=".07"/>
+    ${atEnd?last(u(end),v(end)):''}
+    ${dot(u(pick),v(pick))}
+    <text x="75" y="122" font-weight="600" fill="${pick.passage==='Closed'?rust:ink}">${status}</text>
+    <text x="75" y="137" font-size="12">Radius ${Math.round(r)} m</text>
+  </g>`
+}
+
+function escapeLabel(t){
+  return String(t??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+}
+function passageLabel(p){
+  if(p.passage!=='Closed')return escapeLabel(p.passage)
+  const traffic=p.alternate?(p.outerTraffic||'convoy'):'traffic'
+  if(p.trafficClosed&&p.ternClosed)return 'Held by '+escapeLabel(traffic)+' + Tern'
+  if(p.trafficClosed)return 'Blocked by '+escapeLabel(traffic)
+  return p.ternClosed?'Blocked by Tern':'Closed'
 }

@@ -22,6 +22,7 @@ export function reviewFrame(s){
   const incident=b.lastOwn===s.time&&m.latest
   return {time:s.time,x:s.x,y:s.y,gx:g.x,gy:g.y,radius:g.radius,alternate:!!b.traffic.diverted,
     routeReset:b.holdResetAt===s.time-1,trafficClosed:!!blocked(s),
+    ternClosed:escortAt(s,b.traffic.diverted?'alternate':'main'),
     gate:g.name,hold:b.plan.seconds,passage:returnState(s),secure:b.secured||0,
     trend:water.trend,water:m.water&&!water.percent?'<1':water.percent,
     patch:b.patch?.finished===s.time,repair:s.repairing,completed:b.support.progress.map((v,i)=>v>0&&supportState(s,i).done),depth:Math.round(s.depth),
@@ -204,7 +205,7 @@ export function bindReview(panel,frames){
     get('reviewChart').innerHTML=coursePlot(frames,i)
     const loss=byIndex.get(i)
     const passage=loss?.route?loss.seconds+' s → 0 s':f.passage==='Locked'?'Hold locked':f.passage
-    const fields=['Selected · '+clock(f.time),f.depth+' m','Water '+f.water+'%'+(f.trend==='Dry'||f.trend==='Lost'?'':' · '+f.trend),f.status,f.gate+' · '+passage]
+    const fields=['Selected · '+clock(f.time),f.depth+' m','Water '+f.water+'%'+(f.trend==='Dry'||f.trend==='Lost'?'':' · '+f.trend),f.status==='All clear'?'Hull clear':f.status,f.gate+' · '+passage]
     get('reviewReadout').replaceChildren(...fields.map(value=>{
       const field=document.createElement('span')
       field.textContent=value

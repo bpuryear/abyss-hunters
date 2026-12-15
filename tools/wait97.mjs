@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 
 const out=resolve(process.env.OUT||'/tmp/wait97')
+const detail=process.env.DETAIL==='1'
 await mkdir(out,{recursive:true})
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
@@ -24,6 +25,12 @@ try{
   const slider=p.locator('#reviewTime')
   await slider.waitFor()
   await p.evaluate(()=>document.fonts.ready)
+  async function scrub(index){
+    await slider.evaluate((control,value)=>{
+      control.value=value
+      control.dispatchEvent(new Event('input',{bubbles:true}))
+    },index)
+  }
   async function capture(label){
     const data=await p.evaluate(()=>{
       const by=id=>document.getElementById(id)
@@ -32,6 +39,12 @@ try{
         button:jump?.innerText,log:by('reviewLog').innerText,
         overflow:[panel.scrollWidth-panel.clientWidth,panel.scrollHeight-panel.clientHeight]}
     })
+    if(detail){
+      const inset=p.locator('[data-passage-detail]')
+      assert.ok(await inset.isVisible(),`Missing passage detail at ${data.time}s`)
+      data.detail=(await inset.textContent()).trim()
+      assert.ok(data.detail)
+    }
     console.log(name,label,data.time,data.button,data.overflow)
     summary.cases.push({width,label,...data})
     await p.screenshot({path:resolve(out,name+'-'+label+'.png')})
@@ -48,10 +61,26 @@ try{
     assert.match(wait.text,/Outer reach · Closed/)
     assert.match(wait.log,/16:18 +.*Inside closed Outer reach · 3m 07s/)
     assert.match(wait.log,/18:00 +Convoy clear · Tern holds Outer reach/)
+    if(detail){
+      assert.match(wait.detail,/Blocked by Bergen/)
+      assert.match(wait.text,/Hull clear/)
+      await scrub(1080)
+      const tern=await capture('tern')
+      assert.equal(tern.time,1080)
+      assert.match(tern.detail,/Blocked by Tern/)
+    }
     for(let j=0;j<8&&Number(await slider.inputValue())<1165;j++)await p.click('[data-review=next]')
     const clear=await capture('clear')
     assert.equal(clear.time,1165)
     assert.match(clear.text,/1\/12 s/)
+    if(detail){
+      assert.match(clear.detail,/1\/12 s/)
+      await scrub(978)
+      const back=await capture('back')
+      assert.equal(back.time,978)
+      assert.equal(back.detail,wait.detail)
+      await scrub(1165)
+    }
     await p.click('#waitJump')
     assert.equal(Number(await slider.inputValue()),978)
   }

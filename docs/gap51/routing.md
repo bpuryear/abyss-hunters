@@ -38,4 +38,17 @@ On encounter 385 at 09:12 the comparison projected a finish of 18:28 after switc
 
 The [old debrief](../evidence/core97/before/1280-final.png) gave no total for this wait. The [new watch log](../evidence/core97/1280-wait.png) jumps to 16:18. The convoy cleared at 18:00, but Tern continued to hold Outer reach. At [19:25](../evidence/core97/1280-clear.png) the first second counted toward the required twelve. These are observations of the successful Outer run. They cannot establish why the alternate estimate failed.
 
+## Read the passage at the selected second
+
+The 0.97 chart compressed a 290 m radius into about six pixels. In 0.98 the overview stays north up and a second view enlarges the selected passage. The red dot always represents Sable. The square marks the final position. When Sable stays still they can coincide.
+
+| Encounter 385 | What the chart now tells you |
+|---|---|
+| [16:18](../evidence/core98/1280-wait.png) | Sable is inside the boundary. Bergen blocks the passage. |
+| [18:00](../evidence/core98/1280-tern.png) | Tern still blocks access after the convoy leaves. |
+| [19:25](../evidence/core98/1280-clear.png) | The first second now counts. |
+| [19:36](../evidence/core98/1280-final.png) | The full twelve seconds have counted. |
+
+The chart follows the selected time even if the log shows later events. It omits the inset on short journeys, far from the passage, or when all four placements would cover the track or a return circle. The log and status strip remain available. The name represents the first convoy member inside the circle and can appear alongside Tern. No other vessel positions are drawn in the inset.
+
 **Next test.** Compare players starting on Outer with and without the two-route forecast. Record the estimate they relied on, whether they revised the route and what happened after the choice. Ask them to explain why a convoy clearing does not guarantee immediate access. Track finish time, deadline misses, hold credit and waiting separately. Leave the default start unchanged.
