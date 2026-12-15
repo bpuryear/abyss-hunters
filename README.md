@@ -391,6 +391,8 @@ For the optional Glass Tide patrol, enter the gold circle, then set course to th
 
 ## Reproduce
 
+The optional [North Atlantic art studio](docs/ART_STUDIO.md) builds editable Blender scenes, a field guide and two playable companions.
+
 - Run `npm test` for mission and state regressions, `npm run bench` for seeded outcomes and `npm run bench -- --trace` for rival decisions.
 - Run `npm run build` for the static site, then `npm run offline` for a self-contained dist/Abyss.html. Serve dist over HTTP if local pages or local storage are restricted. The standalone build inlines the library and font notices.
 - With the development server running, use `node tools/patrol.js` and `node tools/capture.js`. Override CHROME with an installed Chromium executable and URL with the exact test page. Results go to results/. On macOS a typical path is /Applications/Google Chrome.app/Contents/MacOS/Google Chrome.
