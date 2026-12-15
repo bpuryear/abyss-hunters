@@ -10,22 +10,25 @@ const out=process.env.OUT||'docs/evidence/core178/play'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
-const log={sha256:createHash('sha256').update(body).digest('hex'),chromium:browser.version(),height,widths,groups:[],errors:[],checked:0,failed:0}
+const log={sha256:createHash('sha256').update(body).digest('hex'),chromium:browser.version(),height,widths,groups:[],bridge:{groups:[],checked:0,failed:0},errors:[],checked:0,failed:0}
 
 function inspect(){
   const top=document.querySelector('#top'),game=document.querySelector('#game')
   const clock=document.querySelector('#clock'),bounds=top.getBoundingClientRect()
-  const name=e=>e.dataset.act||e.dataset.rate||e.id||e.className
+  const bridge=game.classList.contains('bridge')
+  const name=e=>e.dataset.act||e.dataset.rate||e.id||e.getAttribute('aria-label')||e.className
   const cells=[...top.querySelectorAll('button,#clock,#weather,.nameplate')].filter(e=>e.getClientRects().length)
+  if(bridge)cells.push(...game.querySelectorAll('#bridgeTabs button,#liveLeg button,#viewTools button,#watchLine button,#helm button,#helm input'))
+  const visible=cells.filter(e=>e.offsetWidth&&e.offsetHeight&&getComputedStyle(e).visibility==='visible')
   const clipped=[],covered=[],overlap=[]
-  for(const [index,el] of cells.entries()){
+  for(const [index,el] of visible.entries()){
     const r=el.getBoundingClientRect()
-    if(r.left<Math.max(0,bounds.left)-.5||r.right>Math.min(innerWidth,bounds.right)+.5||
-       r.top<Math.max(0,bounds.top)-.5||r.bottom>Math.min(innerHeight,bounds.bottom)+.5||
+    const outsideTop=top.contains(el)&&(r.left<bounds.left-.5||r.right>bounds.right+.5||r.top<bounds.top-.5||r.bottom>bounds.bottom+.5)
+    if(outsideTop||r.left<-.5||r.right>innerWidth+.5||r.top<-.5||r.bottom>innerHeight+.5||
        el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1)clipped.push(name(el))
-    if(el.tagName==='BUTTON'&&[r.left+3,r.left+r.width/2,r.right-3].some(x=>
+    if(el.matches('button,input')&&[r.left+3,r.left+r.width/2,r.right-3].some(x=>
       !el.contains(document.elementFromPoint(x,r.top+r.height/2))))covered.push(name(el))
-    for(const other of cells.slice(0,index)){
+    for(const other of visible.slice(0,index)){
       const a=other.getBoundingClientRect()
       if(Math.min(a.right,r.right)-Math.max(a.left,r.left)>.5&&Math.min(a.bottom,r.bottom)-Math.max(a.top,r.top)>.5)
         overlap.push([name(other),name(el)])
@@ -34,10 +37,14 @@ function inspect(){
   const range=document.createRange()
   range.selectNodeContents(clock)
   const lines=new Set([...range.getClientRects()].filter(r=>r.width).map(r=>Math.round(r.top))).size
-  const missing=['chart','external','fold','brief','pause','nextEvent','clock'].filter(id=>!cells.some(e=>name(e)===id))
-  if(!cells.some(e=>e.dataset.rate||e.dataset.act==='rate'))missing.push('rate')
+  const required=bridge
+    ?['menu','chart','brief','pause','nextEvent','clock','rate','ordersTab','seaTab','bridgeDamage','moreDetails',
+      'guide','changeLane','wide','inset','photo','heading','speed','depth','helmSize','toggleAhead']
+    :['chart','external','fold','brief','pause','nextEvent','clock']
+  const missing=required.filter(id=>!visible.some(e=>name(e)===id))
+  if(!bridge&&!visible.some(e=>e.dataset.rate||e.dataset.act==='rate'))missing.push('rate')
   return {width:innerWidth,scale:Math.round(parseFloat(getComputedStyle(document.documentElement).fontSize)*100/16),
-    exterior:game.classList.contains('exterior'),folded:game.classList.contains('folded'),
+    bridge,exterior:game.classList.contains('exterior'),folded:game.classList.contains('folded'),
     clipped,covered,overlap,lines,missing}
 }
 
@@ -53,19 +60,23 @@ try{
     await p.waitForSelector('#sea:visible',{timeout:90000})
     if(!await p.isVisible('[data-act=pause].active'))await p.keyboard.press('Space')
     await p.evaluate(()=>document.fonts.ready)
-    for(const view of ['exterior','chart','folded']){
-      if(view!=='exterior')await p.keyboard.press(view==='chart'?'v':'o')
+    const hasBridge=await p.locator('#bridgeTabs').count()>0
+    if(hasBridge)assert.ok(await p.isVisible('#game.bridge'),'Expected bridge on fresh departure')
+    for(const view of [...(hasBridge?['bridge']:[]),'exterior','chart','folded']){
+      const compact=view==='bridge',results=compact?log.bridge:log
+      if(hasBridge&&view==='exterior')await p.locator('#moreDetails').click()
+      if(view==='chart'||view==='folded')await p.keyboard.press(view==='chart'?'v':'o')
       const group={scale,view,failures:[]}
-      log.groups.push(group)
+      results.groups.push(group)
       for(const width of widths){
         await p.setViewportSize({width,height})
         await p.evaluate(()=>document.fonts.ready)
-        const {exterior,folded,scale:actual,...sample}=await p.evaluate(inspect)
-        assert.deepEqual([sample.width,actual,exterior,folded],[width,scale,view==='exterior',view==='folded'])
-        log.checked++
+        const {bridge,exterior,folded,scale:actual,...sample}=await p.evaluate(inspect)
+        assert.deepEqual([sample.width,actual,bridge,exterior,folded],[width,scale,compact,compact||view==='exterior',view==='folded'])
+        results.checked++
         if(sample.lines!==1||sample.clipped.length||sample.covered.length||sample.overlap.length||sample.missing.length){
           group.failures.push(sample)
-          log.failed++
+          results.failed++
         }
       }
       console.log(scale,view,group.failures.map(s=>s.width))
@@ -74,8 +85,9 @@ try{
   }
   assert.deepEqual(log.errors,[])
   assert.equal(log.checked,48)
-  log.passed=log.failed===0
-  if(!process.env.BUILD)assert.equal(log.failed,0,'See '+out+'/rail.json')
+  if(log.bridge.groups.length)assert.equal(log.bridge.checked,16)
+  log.passed=log.failed+log.bridge.failed===0
+  if(!process.env.BUILD)assert.equal(log.failed+log.bridge.failed,0,'See '+out+'/rail.json')
 }finally{
   await writeFile(out+'/rail.json',JSON.stringify(log,null,2)+'\n')
   await browser.close()

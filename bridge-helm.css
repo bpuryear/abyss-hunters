@@ -1,0 +1,83 @@
+/* Bridge overlay. The full-width helm retains the gyro and secondary drift figures. */
+#game.bridge #helm.helm-bank {
+  --mint: #90e3f3;
+  --hot: #ffcb79;
+  position: fixed;
+  left: calc(var(--insetWidth) + 20px);
+  bottom: 10px;
+  width: 290px;
+  height: 246px;
+  grid-template-columns: 100%;
+  grid-template-rows: 50px 68px 64px 62px;
+  background: #101d29;
+  border: 1px solid #587184;
+  box-shadow: 0 3px 12px #030a1266, inset 0 1px #a2d5ec24;
+  color: #e3edf4;
+
+  & :is(.compass, .helm-tools > span, #helmCurrent, #bilge .level) { display: none }
+  & section {
+    position: relative;
+    padding: 0 7px;
+    gap: 1px;
+    align-content: center;
+    background: linear-gradient(#203342, #101d29);
+    box-shadow: inset 0 1px #405768, inset 0 -1px #080f17;
+  }
+  & .dial-head, & label {
+    font: 600 12px/20px var(--display);
+    letter-spacing: .045em;
+    color: #d0dfea;
+    gap: 7px;
+  }
+  & .actual { font-size: 16px; line-height: 20px }
+  & .ordered { font-size: 12px; padding-left: 6px; min-width: 72px; border-color: #526778 }
+  & .limited .ordered { font-size: 11px }
+  & button {
+    height: 24px;
+    border-radius: 2px;
+    border-color: #4b6478;
+    background: linear-gradient(#304555, #1a3041);
+    box-shadow: inset 0 1px #a8d2e518;
+    color: #ecf4fa;
+  }
+  & button:hover:enabled { background: #3b566b; border-color: #9cd5e7 }
+  & button:active:enabled { background: #0c1721 }
+  & :is(input, button):focus-visible { outline-offset: -1px }
+  & .control-line { grid-template-columns: 30px auto 30px; gap: 5px }
+  & .control-line button { font: 500 18px/20px var(--mono) }
+  & .tape { height: 24px; background: #091621 }
+  & .increments { top: 8px; border-color: #667f93 }
+  & .increments i { height: 3px; background: #52687c }
+  & .increments .major { height: 5px; background: #acc7d7 }
+  & .increments i span { top: 4px; color: #c4d8e4; font: 500 10px/11px var(--mono) }
+  & .index { height: 7px }
+  & input::-webkit-slider-thumb { height: 24px }
+  & input::-moz-range-thumb { height: 24px }
+
+  & .helm-tools, & #toggleAhead { position: absolute; top: 2px; left: 75px }
+  & #toggleAhead { left: 60px }
+  & .helm-tools button, & #toggleAhead, & .thermal button {
+    width: auto;
+    height: 18px;
+    padding: 0 5px;
+    font: 600 11px/16px var(--display);
+  }
+  & #toggleAhead[aria-expanded=true] { background: var(--mint); color: #101d29 }
+  & .thermal, & #helmColumn { font-size: 11px; line-height: 15px }
+  & .thermal button.heatChoice:enabled { background: var(--hot); color: #101d29 }
+  & .damage-panel { padding: 0 7px; gap: 1px }
+  & .damage-panel .dial-head { flex-direction: row; justify-content: space-between; align-items: center }
+  & #hull { font-size: 14px; line-height: 18px }
+  & #bilge { font-size: 12px; line-height: 14px }
+  & .damage-actions button { height: 22px; font: 600 12px var(--display) }
+  & [data-act=pump][aria-pressed=true] { background: #195269; color: #c2f3ff }
+}
+/* A low bank keeps the sea visible below the subject on wide desktops. */
+@media (min-width:1700px){
+  #game.bridge #helm.helm-bank{
+    width:870px;height:76px;
+    grid-template-columns:repeat(3,1fr);
+    grid-template-rows:74px;
+    & .damage-panel{display:none}
+  }
+}

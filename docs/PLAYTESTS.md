@@ -2106,3 +2106,7 @@ A current could pin the boat after a shore stop. Rolling the whole pose back blo
 ## 0.179 · Exterior event
 
 [Matched journal and movie](DEPARTURE179.md). The previous shot omitted Sable at all four checkpoints. The new one showed hull separation and a growing trail. The Details toggle and chart return passed. Independent Coastal drill checks confirmed the live camera. All 941 Node tests passed, including pause, continuity and projected framing checks. Standalone smoke passed.
+
+## 0.180 · Corner instruments
+
+[Comparison and reproduction](BRIDGE180.md). The suite passed 943 tests. Linux Chromium passed 16 corner and 48 full toolbar cases, plus offline smoke. At 1152, 1440 and 1920, clicked heading changed the order from 036° to 037°. Orbit changed View from 274° to 316° while paused without changing that order. Conditions, Orders, Damage, Escape, chart round trip and saves of both layouts passed. The 1920 task panel fell from 236 to 110 px. Full HUD grows from 236 to 271 px there. No blinded player or Mac performance result.

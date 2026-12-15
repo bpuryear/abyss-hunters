@@ -45,13 +45,13 @@
 <div id="top">
 <button data-act="menu" aria-label="Patrol menu" title="Patrol menu (Esc)"><i data-lucide="menu"></i></button>
 <div class="nameplate"><svg><use href="#sable"/></svg>SABLE</div>
-<div class="stations"><button data-act="chart" title="Switch views (V)">Chart</button><button data-act="external" title="Switch views (V)">Exterior</button><button data-act="fold" title="Toggle sidebar (O)" aria-keyshortcuts="O" aria-expanded="true" hidden>Sidebar</button><button data-act="combat" hidden title="Combat station (C)">Combat [C]</button><button data-act="damage" hidden title="Damage control (D)">Damage [D]<span id="mainStatus" hidden></span></button><button data-act="supportDeck" hidden title="Support deck (Shift+D)"><span id="supportTitle"></span><span id="supportStatus"></span></button><button data-act="listen" hidden aria-controls="listening" aria-expanded="false" aria-keyshortcuts="U" title="Monitor Sable’s machinery, hull and surrounding water (U)">Listen [U]</button><button data-act="brief" title="Open mission briefing and controls">Orders</button><button data-act="watchHistory" title="Watch log and depth history" aria-keyshortcuts="K" hidden>Log [K]</button></div>
+<div class="stations"><button data-act="chart" title="Switch views (V)">Chart</button><button data-act="external" title="Switch views (V)">Exterior</button><button data-act="fold" title="Toggle sidebar (O)" aria-keyshortcuts="O" aria-expanded="true" hidden>Sidebar</button><button data-act="combat" hidden title="Combat station (C)">Combat [C]</button><button data-act="damage" hidden title="Damage control (D)">Damage [D]<span id="mainStatus" hidden></span></button><button data-act="supportDeck" hidden title="Support deck (Shift+D)"><span id="supportTitle"></span><span id="supportStatus"></span></button><button data-act="listen" hidden aria-controls="listening" aria-expanded="false" aria-keyshortcuts="U" title="Monitor Sable’s machinery, hull and surrounding water (U)">Listen [U]</button><button data-act="brief" title="Open mission briefing and controls">Briefing</button><button data-act="watchHistory" title="Watch log and depth history" aria-keyshortcuts="K" hidden>Log [K]</button></div>
 <span id="weather"></span><div class="timer"><span id="clock"></span><button data-act="pause" title="Pause or resume (Space)" aria-label="Pause or resume"></button>
 <button data-act="nextEvent" title="Advance at 32× until a watch entry or arrival, then pause (N)" hidden>Next event</button>
 <div class="rates" aria-label="Time compression"><button data-rate="1">1×</button><button data-rate="2">2×</button><button data-rate="4">4×</button><button data-rate="8">8×</button><button data-rate="16">16×</button><button data-rate="32">32×</button></div>
 <button data-act="rate" title="Cycle time compression (T)">1×</button></div>
 </div>
-<div id="stage"><canvas id="sea" hidden></canvas><canvas id="map"></canvas>
+<div id="stage"><div id="viewRibbon" role="group" aria-label="Camera direction"></div><canvas id="sea" hidden></canvas><canvas id="map"></canvas>
 <div id="wakeResult" role="status" hidden></div>
 <section id="wakeRun" hidden>
 <div><strong id="wakeTitle"></strong><span id="notes"></span></div>
@@ -112,6 +112,13 @@
 <div class="standOrders"><button data-act="standhold">Manual</button><button data-act="standpump">Pumps</button><button data-act="standpatch">Patch</button></div>
 <div id="watchPlan"></div>
 </div>
+<div id="bridgeTabs" hidden>
+<button id="ordersTab" aria-pressed="true">Orders</button>
+<button id="seaTab" aria-pressed="false">Conditions</button>
+<button id="bridgeDamage">Damage</button>
+<button id="moreDetails" aria-keyshortcuts="Shift+O" title="Switch between full and corner instruments (Shift+O)">Full HUD</button>
+</div>
+<div id="conditions" hidden></div>
 <div id="cameras"><button data-act="ownCam">Sable</button><button data-act="foeCam"></button><button data-act="convoy" hidden>Convoy</button></div>
 <div id="groupWatch" hidden><div><span>Speed</span><label>Report <select id="readShip" title="Show a live report without moving the camera">
 <option value="">Off</option><option value="G1">Fjord</option><option value="G2">Bergen</option><option value="G3">Puffin</option></select></label></div>

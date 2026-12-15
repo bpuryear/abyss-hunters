@@ -90,6 +90,9 @@ import '@fontsource/libre-franklin/latin-600.css'
 import '@fontsource/ibm-plex-mono/latin-500.css'
 import './style.css'
 import './helm.css'
+import './bridge.css'
+import './bridge-helm.css'
+import {mountRibbon} from './view-ribbon.js'
 import {mountAhead} from './ahead-ui.js'
 import {mountHelm,helmMode} from './helm.js'
 import {createIcons,FileText,Maximize,Menu,LocateFixed,Play,Volume2,VolumeX,Pause} from 'lucide'
@@ -644,6 +647,7 @@ function start(state,restored=null){
   closeFrame=priorCloseFrame=priorFixedFrame=undefined
   shipLabels=true
   inputs=restored?.inputs??[]
+  conditions=false
   filmDetails=false
   wakeCamera=prefs.followHits&&!!state.battle?.wake?.run
   replacement=null
@@ -837,6 +841,44 @@ document.addEventListener('surveyStation',e=>{
 })
 function canObserve(id){
   return !id||!s?.battle?.survey164||watchView(s).contacts.some(v=>v.id===id)||s.battle.convoy?.members.some(v=>v.id===id)
+}
+const ribbon=mountRibbon($('viewRibbon'))
+const bridgeSize=matchMedia('(min-width:1152px) and (min-height:680px)')
+bridgeSize.addEventListener('change',()=>{if(s)refresh()})
+let conditions=false
+$('moreDetails').onclick=()=>{
+  rememberLayout('fullExterior',!prefs.fullExterior)
+  conditions=false
+  refresh()
+  $('moreDetails').focus({preventScroll:true})
+}
+$('seaTab').onclick=()=>{conditions=true;refresh()}
+$('ordersTab').onclick=()=>{conditions=false;refresh()}
+$('bridgeDamage').onclick=()=>act('damage').click()
+function bridgeLayout(){
+  const game=$('game')
+  const available=external&&s.single&&s.battle?.reports166&&bridgeSize.matches&&
+    !photo&&!station&&!focusId&&!formation&&!s.result&&!listening&&!s.battle.pending&&
+    !game.classList.contains('folded')&&!$('helm').classList.contains('compact')&&
+    !(inset&&game.classList.contains('wide'))&&$('depthAhead').hidden&&$('crewCall').hidden&&
+    !$('battle').classList.contains('leaking')&&!s.repairing&&!s.damage
+  const active=!!available&&!prefs.fullExterior
+  const prior=document.activeElement
+  game.classList.toggle('bridge',active)
+  $('bridgeTabs').hidden=!available
+  $('moreDetails').textContent=active?'Full HUD':'Corner HUD'
+  $('moreDetails').setAttribute('aria-expanded',String(!active))
+  $('conditions').hidden=!active||!conditions
+  $('seaTab').setAttribute('aria-pressed',String(conditions))
+  $('ordersTab').setAttribute('aria-pressed',String(!conditions))
+  if(active){
+    game.style.setProperty('--insetWidth',inset?'clamp(238px,21vw,320px)':'0px')
+    $('conditions').textContent=[s.battle.weather,$('helmCurrent').textContent,$('groundTrack').textContent].filter(Boolean).join('  ·  ')
+    if(!focusId)$('watch').firstElementChild.textContent=helmMode(s)
+    if($('hintText').textContent==='Drag to orbit   ·   Scroll to zoom')$('hintText').textContent=''
+  }
+  if(prior?.matches('button,select,input')&&!prior.getClientRects().length&&!panel.open&&!photo)
+    (available?$('moreDetails'):act(external?'external':'chart')).focus({preventScroll:true})
 }
 function refresh(){
   if(s?.battle?.survey164)selectedId=s.battle.selected
@@ -1149,6 +1191,7 @@ function refresh(){
   updateOwnership(!!s.battle,external,!!s.battle&&(!!chartSubject()||inWake()||formation),inWake(),s,inSidebar)
   updateHelm(s,projection)
   updateAhead(s,photo)
+  bridgeLayout()
   if(!$('map').hidden&&(!film||filmDetails)){
     const draft=panel.open&&($('detourPreview')||$('passageReview'))?.draft
     if(draft&&!(external&&draft.goal)){
@@ -1512,6 +1555,7 @@ for(const event of ['pointermove','wheel'])$('sea').addEventListener(event,e=>{
   if(photo&&(event==='wheel'||e.buttons))$('orbit').value='free'
 })
 function seaViewport(){
+  if($('game').classList.contains('bridge'))return {sidebar:0,chart:0,free:$('sea').clientWidth,height:$('sea').clientHeight}
   const right=$('battle').offsetWidth
   const left=$('map').offsetWidth
   const sidebar=right?right+14:0,chart=left?left+14:0
@@ -1549,6 +1593,7 @@ function drawSea(wall,force=false){
     if(!render.fixedFrame)rejoining=undefined
   }
   render(watchView(pose),visual.time,prefs.quality==='economy'&&!photo,focusId,sidebar,wall,force,paused,chart,breaches,acc,cinematicMotion(photo?null:shot?.title,shotElapsed(s,shot,acc)),inWake(),poseFraction)
+  if($('game').classList.contains('bridge'))ribbon(render.viewAngle)
   showAngle($('lookDirection'),station||photo||formation||closeFrame?null:render.viewAngle)
 }
 function capture(){
@@ -2620,6 +2665,11 @@ document.onkeydown=e=>{
   if(e.code==='KeyK'&&s.single){
     e.preventDefault()
     actions.log()
+    return
+  }
+  if(e.code==='KeyO'&&e.shiftKey){
+    e.preventDefault()
+    if(!$('bridgeTabs').hidden)$('moreDetails').click()
     return
   }
   if(e.code==='KeyH'&&s.single){

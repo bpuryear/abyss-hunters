@@ -1,0 +1,387 @@
+{
+  "baseline": true,
+  "sha256": "f4993628a4f46cbd16817d922ba0d3361746ade18af09a648db19653a7245d80",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1152,
+      "height": 720,
+      "states": [
+        {
+          "name": "initial",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "exterior": true,
+          "panel": {
+            "x": 858,
+            "y": 62,
+            "width": 280,
+            "height": 212.78125
+          },
+          "controls": [
+            {
+              "id": "ownCam",
+              "label": "Sable",
+              "box": {
+                "x": 869,
+                "y": 70,
+                "width": 83.328125,
+                "height": 27
+              },
+              "hit": true
+            },
+            {
+              "id": "foeCam",
+              "label": "Contact",
+              "box": {
+                "x": 956.328125,
+                "y": 70,
+                "width": 83.34375,
+                "height": 27
+              },
+              "hit": true
+            },
+            {
+              "id": "convoy",
+              "label": "Convoy",
+              "box": {
+                "x": 1043.671875,
+                "y": 70,
+                "width": 83.328125,
+                "height": 27
+              },
+              "hit": true
+            },
+            {
+              "id": "guide",
+              "label": "Auto helm to East exit · 16 kn",
+              "box": {
+                "x": 869,
+                "y": 136.78125,
+                "width": 258,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "openReports",
+              "label": "Contact log",
+              "box": {
+                "x": 1039.421875,
+                "y": 174.78125,
+                "width": 87.578125,
+                "height": 26
+              },
+              "hit": true
+            },
+            {
+              "label": "Sonar",
+              "box": {
+                "x": 869,
+                "y": 204.78125,
+                "width": 58.65625,
+                "height": 26
+              },
+              "hit": true
+            },
+            {
+              "label": "Periscope",
+              "box": {
+                "x": 931.65625,
+                "y": 204.78125,
+                "width": 70.015625,
+                "height": 26
+              },
+              "hit": true
+            },
+            {
+              "label": "Visual",
+              "box": {
+                "x": 1005.671875,
+                "y": 204.78125,
+                "width": 58.671875,
+                "height": 26
+              },
+              "hit": true
+            },
+            {
+              "label": "Radar",
+              "box": {
+                "x": 1068.34375,
+                "y": 204.78125,
+                "width": 58.65625,
+                "height": 26
+              },
+              "hit": true
+            },
+            {
+              "id": "P8",
+              "label": "Traffic\nRoyal Viking Star\n8.44 km",
+              "box": {
+                "x": 869,
+                "y": 242.78125,
+                "width": 258,
+                "height": 22
+              },
+              "hit": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "states": [
+        {
+          "name": "initial",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "exterior": true,
+          "panel": {
+            "x": 1146,
+            "y": 62,
+            "width": 280,
+            "height": 236.375
+          },
+          "controls": [
+            {
+              "id": "ownCam",
+              "label": "Sable",
+              "box": {
+                "x": 1157,
+                "y": 70,
+                "width": 83.328125,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "foeCam",
+              "label": "Contact",
+              "box": {
+                "x": 1244.328125,
+                "y": 70,
+                "width": 83.34375,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "convoy",
+              "label": "Convoy",
+              "box": {
+                "x": 1331.671875,
+                "y": 70,
+                "width": 83.328125,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "guide",
+              "label": "Auto helm to East exit · 16 kn",
+              "box": {
+                "x": 1157,
+                "y": 148.375,
+                "width": 258,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "openReports",
+              "label": "Contact log",
+              "box": {
+                "x": 1327.421875,
+                "y": 191.375,
+                "width": 87.578125,
+                "height": 24
+              },
+              "hit": true
+            },
+            {
+              "label": "Sonar",
+              "box": {
+                "x": 1157,
+                "y": 220.375,
+                "width": 58.65625,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "label": "Periscope",
+              "box": {
+                "x": 1219.65625,
+                "y": 220.375,
+                "width": 70.015625,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "label": "Visual",
+              "box": {
+                "x": 1293.671875,
+                "y": 220.375,
+                "width": 58.671875,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "label": "Radar",
+              "box": {
+                "x": 1356.34375,
+                "y": 220.375,
+                "width": 58.65625,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "P8",
+              "label": "Traffic\nRoyal Viking Star\n8.44 km",
+              "box": {
+                "x": 1157,
+                "y": 266.375,
+                "width": 258,
+                "height": 22
+              },
+              "hit": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "states": [
+        {
+          "name": "initial",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "exterior": true,
+          "panel": {
+            "x": 1626,
+            "y": 62,
+            "width": 280,
+            "height": 236.375
+          },
+          "controls": [
+            {
+              "id": "ownCam",
+              "label": "Sable",
+              "box": {
+                "x": 1637,
+                "y": 70,
+                "width": 83.328125,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "foeCam",
+              "label": "Contact",
+              "box": {
+                "x": 1724.328125,
+                "y": 70,
+                "width": 83.34375,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "convoy",
+              "label": "Convoy",
+              "box": {
+                "x": 1811.671875,
+                "y": 70,
+                "width": 83.328125,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "guide",
+              "label": "Auto helm to East exit · 16 kn",
+              "box": {
+                "x": 1637,
+                "y": 148.375,
+                "width": 258,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "openReports",
+              "label": "Contact log",
+              "box": {
+                "x": 1807.421875,
+                "y": 191.375,
+                "width": 87.578125,
+                "height": 24
+              },
+              "hit": true
+            },
+            {
+              "label": "Sonar",
+              "box": {
+                "x": 1637,
+                "y": 220.375,
+                "width": 58.65625,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "label": "Periscope",
+              "box": {
+                "x": 1699.65625,
+                "y": 220.375,
+                "width": 70.015625,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "label": "Visual",
+              "box": {
+                "x": 1773.671875,
+                "y": 220.375,
+                "width": 58.671875,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "label": "Radar",
+              "box": {
+                "x": 1836.34375,
+                "y": 220.375,
+                "width": 58.65625,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "P8",
+              "label": "Traffic\nRoyal Viking Star\n8.44 km",
+              "box": {
+                "x": 1637,
+                "y": 266.375,
+                "width": 258,
+                "height": 22
+              },
+              "hit": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

@@ -1,5 +1,7 @@
 # Open risks
 
+- 0.180 Special views and damage can switch the HUD abruptly. At 1152 px the seconds suffix may wrap. Test long orders and readability during live play.
+
 - 0.179 The close-up is cinematic and hull-relative. The camera label overlaps part of the sail in the opening shot. Extreme terrain and simultaneous alerts need more review.
 
 - 0.178 A missed exit forecast can sound permanent. Zoom presets and step order need clearer visual grouping. Artificially long status labels can overflow below 1152 px. Crossing the compact helm breakpoint can drop keyboard focus.

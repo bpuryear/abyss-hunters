@@ -1,0 +1,67 @@
+{
+  "sha256": "8e894ddc3fd514a167ad375c906bf603d1583bcd44bca48aa1608afffb534f00",
+  "chromium": "156.0.8078.79",
+  "height": 720,
+  "widths": [
+    1152,
+    1241,
+    1280,
+    1361,
+    1440,
+    1451,
+    1600,
+    1920
+  ],
+  "groups": [
+    {
+      "scale": 100,
+      "view": "exterior",
+      "failures": []
+    },
+    {
+      "scale": 100,
+      "view": "chart",
+      "failures": []
+    },
+    {
+      "scale": 100,
+      "view": "folded",
+      "failures": []
+    },
+    {
+      "scale": 120,
+      "view": "exterior",
+      "failures": []
+    },
+    {
+      "scale": 120,
+      "view": "chart",
+      "failures": []
+    },
+    {
+      "scale": 120,
+      "view": "folded",
+      "failures": []
+    }
+  ],
+  "bridge": {
+    "groups": [
+      {
+        "scale": 100,
+        "view": "bridge",
+        "failures": []
+      },
+      {
+        "scale": 120,
+        "view": "bridge",
+        "failures": []
+      }
+    ],
+    "checked": 16,
+    "failed": 0
+  },
+  "errors": [],
+  "checked": 48,
+  "failed": 0,
+  "passed": true
+}

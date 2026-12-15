@@ -1,0 +1,65 @@
+#viewRibbon{display:none}
+#bridgeTabs{display:flex;gap:2px}
+#bridgeTabs button{flex:auto;white-space:nowrap;font:600 12px var(--display)}
+#game:not(.bridge) #bridgeTabs button:not(#moreDetails){display:none}
+#game:not(.bridge) #bridgeTabs{order:-1;margin-bottom:5px}
+#game.bridge.single.exterior{
+  --key:linear-gradient(#344b5f,#162938);
+  --dock:clamp(355px,27vw,465px);
+  --edge:#597389;
+  display:block;
+  overflow:hidden;
+  & #stage{width:100%;height:100%}
+  & #top{
+    position:absolute;inset:10px 10px auto;z-index:3;
+    box-shadow:none;background:none;border:0;padding:0;gap:4px;pointer-events:none;
+  }
+  & #top :is(button,#clock){pointer-events:auto;font-size:13px}
+  & #top :is(.nameplate,.rates,#weather), & #top .stations button:not([data-act=chart],[data-act=brief]){display:none}
+  & #top .timer{margin-left:auto}
+  & #top .timer [data-act=rate]{display:block;min-width:42px}
+  & #top button,& #viewTools button,& #watchLine button,& #stage #battle button{
+    background:var(--key);border:1px solid #506779;border-radius:1px;color:#d8e5ef;
+    box-shadow:inset 0 1px #b4ddff18,0 1px 3px #020a1499;
+    text-shadow:0 1px 1px #050e1c;
+  }
+  & #clock{background:#081726ce;border:1px solid #53697b;color:#a4e7ed}
+  & #viewRibbon{position:absolute;display:block;top:7px;left:50%;transform:translateX(-50%);z-index:2}
+  & #stage #watch{top:50px;left:10px;background:linear-gradient(90deg,#091825bd,transparent);font:500 12px var(--mono);padding:6px 11px}
+  & #lookDirection{display:none}
+  & #stage #hint{top:52px;bottom:auto;right:10px;font:500 12px var(--mono);background:#0b1926bf;max-width:40vw;white-space:normal}
+  & #hint:has(#hintText:empty):not(:has(button:not([hidden]))){display:none}
+  & #clearance{top:90px}
+  & #stage #map{left:10px;bottom:42px;width:var(--insetWidth);height:214px;border:2px solid var(--edge);box-shadow:0 3px 12px #06101799}
+  & #viewTools{left:10px;bottom:10px;width:var(--insetWidth);gap:2px}
+  & #viewTools button{padding:0 3px;height:30px;flex:auto;font-size:12px}
+  & #viewTools [data-act=common]{display:none}
+  &:has(#map[hidden]) #viewTools{width:210px;bottom:262px}
+  &:not(.photo):not(.combat) #stage #battle{
+    position:absolute;right:10px;bottom:58px;top:auto;width:var(--dock);max-width:none;
+    color:#dae7ee;background:linear-gradient(#1e3446ed,#0b1826f7);border:1px solid var(--edge);
+    padding:7px;max-height:36vh;
+  }
+  & #stage #battle :is(#cameras,#surveyStations,#unitList,.stamp,#faults.sound,#cutaway,[data-act=fire]){display:none}
+  & #stage #battle #bridgeTabs button{padding:7px 4px;outline-offset:-2px;letter-spacing:.02em}
+  & #stage #battle #bridgeTabs [aria-pressed=true]{background:#091c2c;color:#9be4f5;border-bottom-color:#81d7ef}
+  & #stage #battle #moreDetails{color:#ffda92}
+  & #conditions{font:500 13px/1.65 var(--mono);padding:8px;color:#ace4f1}
+  & #battle:has(#conditions:not([hidden])) #liveLeg{display:none}
+  & #stage #battle #liveLeg p{margin:9px 4px;font:500 14px/1.4 var(--display);color:#e9f1f7}
+  & #stage #battle #liveLeg button{background:#0e202d;color:#a6dace;font-size:13px}
+  & #watchLine{
+    position:absolute;right:10px;bottom:10px;width:var(--dock);height:46px;
+    grid-template-columns:1fr auto;padding:4px 7px;gap:6px;
+    background:#0c1c2cf2;border:1px solid var(--edge);
+  }
+  & #watchLine :is(#eventStrip,[data-act=cuts],#alternateLane){display:none}
+  & #watchLine #mainLane{padding:0 6px;border:0}
+  & #watchLine small{color:#94b7cd}
+  & #watchLine strong{font-size:12px}
+  & #watchLine button{font-size:12px;padding:6px}
+}
+#viewRibbon b::before{
+  content:"VIEW";position:absolute;right:calc(50% + 25px);
+  color:#d4eef9;font:600 11px/16px var(--display);letter-spacing:.08em;
+}
