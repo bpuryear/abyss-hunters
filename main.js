@@ -1,3 +1,4 @@
+import {civilianReport} from './civilian-report.js'
 import {previewDetour,entryText} from './detour-preview.js'
 import {qualityFor} from './graphics.js'
 import {frameMeter} from './frame-meter.js'
@@ -164,6 +165,50 @@ function stand(job){
   if(assignWatch(s,job))sound.cue(job==='hold'?'crewCancel':'crewAck')
   refresh()
 }
+function inspectGroup(id){
+  const group=s.battle.convoy
+  const reports=group.members.map(member=>civilianReport(s,member.id))
+  show('Convoy',`<section id="convoySheet">
+    <div class="stamp">${clock(s.time)} · ${paused?'Paused':'Held at '+rate+'×'}</div>
+    <p id="cameraName"></p>
+    <div class="members" role="group" aria-label="Inspect a ship">
+      ${reports.map(r=>`<button data-inspect="${r.id}"><b>${r.name}</b><span>${r.job}</span></button>`).join('')}
+    </div>
+    <p id="memberReport" aria-live="polite"></p>
+    <footer>${button('close','Back')}${button('followCivilian','Follow')}</footer>
+  </section>`,'')
+  const sheet=$('convoySheet'),follow=act('followCivilian')
+  const rows=sheet.querySelectorAll('[data-inspect]')
+  $('cameraName').textContent='Camera · '+subjectName(s,focusId)
+  function inspect(key){
+    const report=reports.find(r=>r.id===key)
+    for(const row of rows)row.setAttribute('aria-pressed',String(row.dataset.inspect===key))
+    $('memberReport').textContent=report.name+' · '+report.kind+' · '+report.speed+'\n'+report.range
+    follow.textContent='Follow '+report.name
+    follow.title='Open the exterior camera on '+report.name
+    follow.onclick=e=>{
+      e.stopPropagation()
+      if(!panel.open||!panel.contains(sheet))return
+      panel.close()
+      observeMember(key)
+    }
+  }
+  for(const row of rows)row.onclick=()=>inspect(row.dataset.inspect)
+  inspect(id)
+  sheet.querySelector('[data-inspect][aria-pressed=true]').focus({preventScroll:true})
+}
+function chartSelection(id,incident){
+  if(external||!s.single||!s.battle.convoy?.members.some(v=>v.id===id))
+    return selectTrack(id,incident)
+  if(incident){
+    const reason=stopReason
+    cancelSeek()
+    if(reason&&reason===convoyEvent(s.battle.convoy,s.time))stopReason=reason
+    paused=true;rate=1;acc=0;poses.align()
+    refresh()
+  }
+  inspectGroup(id)
+}
 function observeMember(id){
   manualCamera()
   focusId=id
@@ -242,7 +287,7 @@ function steer(point){
   refresh()
 }
 const pairButton=act('pair')
-const map=chart($('map'),steer,selectTrack,()=>plotting,paired=>{
+const map=chart($('map'),steer,chartSelection,()=>plotting,paired=>{
   if(pairButton.getAttribute('aria-pressed')!==String(paired))pairButton.setAttribute('aria-pressed',String(paired))
 })
 function view(useSea){
@@ -890,7 +935,7 @@ function singleOrders(){
 </details>
 <details><summary>Camera controls</summary>
 <p>W watches the current event. Auto camera slows to 1× two seconds before impact in External. Choose Manual camera to keep your own framing.</p>
-<p>Drag to orbit, scroll to zoom. Select a ship to follow it. V switches to the chart. Space pauses. O toggles the side panel.</p>
+<p>In Open ocean, click a civilian convoy on the chart or press I to inspect its ships. Follow changes the exterior camera. Drag to orbit, scroll to zoom. V switches to the chart. Space pauses. O toggles the side panel.</p>
 </details>
 <details><summary>Crew and damage</summary>
 <p>Press C for Combat watch. Choose Manual, Pumps or Patch for the next breach. The order applies once and remains queued outside the station. Drag the camera to take over, or turn Cinematic back on.</p>
@@ -1347,6 +1392,12 @@ document.onkeydown=e=>{
     return
   }
   if(e.code==='KeyF'&&s.battle?.wake?.run&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();actions.beat();return}
+  if(e.code==='KeyI'&&!external&&!plotting&&s.single&&s.battle.convoy&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+    e.preventDefault()
+    const members=s.battle.convoy.members
+    inspectGroup((members.find(v=>v.id===focusId)??members[0]).id)
+    return
+  }
   if(plotting&&e.code==='Escape'){e.preventDefault();actions.waypoint();return}
   if(external&&e.code==='KeyP'){e.preventDefault();setPhoto(true);return}
   const a={Space:'pause',KeyW:'watchEvent',KeyC:'combat',KeyD:'damage',KeyJ:'patch',KeyB:'pump',KeyO:'fold',KeyM:'wide',KeyN:'nextEvent',KeyT:'rate',KeyV:external?'chart':'external',Escape:'menu'}[e.code]

@@ -25,7 +25,7 @@ try{
   await p.waitForSelector('#groupWatch:visible')
   await snap('start')
   await click('chart')
-  // Capture the most recent full-size group caption and the next row only.
+  // Capture the most recent full-size group caption and its watch and incident rows.
   await p.evaluate(()=>{
     const map=document.querySelector('#map'),ctx=map.getContext('2d')
     const stroke=ctx.strokeText.bind(ctx),reset=ctx.setTransform.bind(ctx)
@@ -37,6 +37,7 @@ try{
     ctx.strokeText=(text,x,y,...rest)=>{
       if(map.clientWidth>=740){
         if(/^CONVOY · 3$/i.test(text))window.groupLabel={text,x,y}
+        if(/^Watching Fjord$/i.test(text)&&window.groupLabel)window.groupLabel.watch={x,y}
         if(/^Bergen · Engine trouble$/i.test(text)&&window.groupLabel)
           window.groupLabel.status={text,x,y,width:ctx.measureText(text).width}
       }
@@ -64,12 +65,25 @@ try{
   console.log('Group label',caption)
   assert.ok(caption?.status,'Missing group-level Bergen status on patrol chart')
   const row=caption.status
-  assert.ok(Math.abs(row.x-caption.x)<2&&row.y-caption.y>=14&&row.y-caption.y<=24,'Expected aligned second line')
+  assert.ok(caption.watch,'Missing watched ship between group and status')
+  for(const [above,below] of [[caption,caption.watch],[caption.watch,row]])
+    assert.ok(Math.abs(below.x-above.x)<2&&below.y-above.y>=14&&below.y-above.y<=24,'Misaligned convoy caption')
   const area=await p.locator('#map').boundingBox()
   assert.ok(row.x>=0&&row.x+row.width<=area.width&&row.y>=14&&row.y<=area.height,'Status clipped')
   const activeRate=()=>p.getAttribute('[data-rate].active','data-rate')
+  const followBergen=async()=>{
+    const report=p.locator('#convoySheet:visible')
+    await report.waitFor()
+    assert.ok(await p.isVisible('#map')&&await p.isHidden('#sea'),'Inspect must keep the chart open')
+    assert.match(await report.locator('[data-act=followCivilian]').innerText(),/Bergen/i)
+    await click('followCivilian')
+    await p.waitForSelector('#sea:visible')
+  }
   const inspectAlert=async status=>{
     await p.mouse.click(area.x+status.x+8,area.y+status.y-4)
+    assert.ok(await p.isVisible('[data-act=pause].active'),'Alert must pause before Follow')
+    assert.equal(await activeRate(),'1','Alert must reset compression before Follow')
+    await followBergen()
     await p.waitForSelector('[data-member=G2][aria-pressed=true]:visible')
     assert.ok(await p.isVisible('[data-act=pause].active'),'Alert inspection must pause the clock')
     assert.equal(await activeRate(),'1','Alert inspection must reset compression to 1×')
