@@ -2,6 +2,11 @@ import {convoyAtOuter} from './traffic.js'
 import {pilotTimes} from './return-pilot.js'
 import {clock} from './operations.js'
 
+export function pilotReservation(b){
+  const lane=b.cargo?.reservedLane
+  return lane?'Pilot fixed at '+b.traffic[lane].name:''
+}
+
 // Describe posted terms. A delay is neither a closure nor a predicted arrival.
 export function convoyImpact(s){
   const b=s.battle
@@ -15,6 +20,7 @@ export function convoyImpact(s){
     return pace+(b.plan.seconds?'Convoy entry resets your Outer hold.':'Outer selected · No convoy in circle.')
   }
   const times=pilotTimes(t)
+  if(b.cargo?.reservedLane)return pilotReservation(b)+'.\n'+times
   if(b.transfer)return 'Fjord arrived solo. Holds swapped.\n'+times
   if(b.missedPilot)return 'Fjord missed '+clock(g.pilotAt)+'. Holds unchanged.\n'+times
   if(g.arrivedAt)return 'Pilot stayed. Holds unchanged.\n'+times

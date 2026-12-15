@@ -2,7 +2,7 @@ import {showAngle} from './view-angle.js'
 import {ferryReport} from './ferry.js'
 import {returnCheck} from './return-check.js'
 import {canAssignStores,diversionBrief} from './diversion-brief.js'
-import {closing,recordCost,watchStart,watchEnd,watchIssue} from './cargo.js'
+import {closing,recordCost,watchStart,watchEnd,watchIssue,bookingIssue,bookingEnd} from './cargo.js'
 import {unlocked,canWithdraw} from './withdrawal.js'
 import {crewMargin} from './support-cost.js'
 import {dispatchDesk} from './dispatch-desk.js'
@@ -39,7 +39,7 @@ import {record,saveBattle,loadBattle,retryAt,pilotDrill,holdDrill,stormDrill,cre
 let inputs=[],replacement=null
 function order(state,key,value){
   const accepted=simulateOrder(state,key,value)
-  if(state?.single&&(!['card','beat','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch'].includes(key)||accepted))record(inputs,state,key,value)
+  if(state?.single&&(!['card','beat','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
   if(['guide','heading','divert'].includes(key))plotting=false
   return accepted
 }
@@ -1448,16 +1448,24 @@ function capture(){
 function watchOffer(state){
   const b=state.battle,c=b.cargo
   if(!c?.revisions||c.watchAt!=null||!canWithdraw(state)||!['Inbound','Waiting','Resumed'].includes(c.state))return ''
-  if(state.time<watchStart)return '<p>Arrival watch opens at 03:00. Review Kelda’s progress before 06:00.</p>'
+  const t=b.traffic,hasPilot=t.main.hold!==t.alternate.hold
+  if(state.time<watchStart)return '<p>Arrival watch opens at 03:00. '+(hasPilot?'Accept before 04:00 to reserve a pilot. ':'')+'Orders close at 06:00.</p>'
   if(state.time>=watchEnd)return ''
-  const issue=watchIssue(state)
+  const issue=watchIssue(state),book=!bookingIssue(state)
+  const offer=book?'Accept watch + pilot':'Accept watch'
+  const holdChange=(now,after)=>now===after?after+' s fixed':now+' → '+after+' s'
+  const pilot=book?`<div class="crewForecast"><span>North hold <b>${holdChange(t.main.hold,t.diverted?210:12)}</b></span>
+    <span>Outer hold <b>${holdChange(t.alternate.hold,t.diverted?12:210)}</b></span></div>
+    <small>Booking fixes the pilot at ${state.goal.name}. Otherwise Fjord’s solo arrival can swap holds. Traffic can still interrupt either hold.</small>`:''
+
   return `<section class="diversion">
-    <div class="crewLine"><strong>Revised orders · Decide before 06:00</strong><span>${b.support.left} s crew</span></div>
+    <div class="crewLine"><strong>${book?'Pilot booking · '+clock(bookingEnd-state.time)+' left':'Revised orders · Decide before 06:00'}</strong><span>${b.support.left} s crew</span></div>
     <h3>Kelda · ${c.state}${c.priority?' for '+c.priority:''}</h3>
+    ${pilot}
     <div class="crewChoices">
-      <div><b>Original assignment</b><span>Prevent delivery. If Kelda diverts, file for ${recordCost} s of crew time. You can reconsider until 06:00.</span>${button('keepOrders','Keep current orders')}</div>
+      <div><b>Original assignment</b><span>Prevent delivery. If Kelda diverts, file for ${recordCost} s of crew time. ${book?'After booking closes at 04:00, you can still accept the watch until 06:00.':'You can reconsider until 06:00.'}</span>${button('keepOrders',book?'Wait for reports':'Keep current orders')}</div>
       <div><b>Arrival watch</b><span>Fleet needs proof East Quay is operating. Record Kelda’s delivery instead. No credit for diversion. This change is final.</span>
-        ${issue?'<strong>'+issue+'</strong>':button('arrivalWatch','Accept watch · '+recordCost+' s now · '+(b.support.left-recordCost)+' s left')}</div>
+        ${issue?'<strong>'+issue+'</strong>':button(book?'bookWatch':'arrivalWatch',offer+' · '+recordCost+' s now · '+(b.support.left-recordCost)+' s left')}</div>
     </div>
   </section>`
 }
@@ -1472,6 +1480,7 @@ function cargoBrief(state){
     detail=(c.state==='Waiting'?'':'Bergen has priority during engine trouble. ')+'If Kelda diverts, reserve '+recordCost+' s of support to file a report.'
   }
   if(c.revisions&&c.watchAt==null&&canWithdraw(state)&&state.time>=watchStart&&state.time<watchEnd&&['Waiting','Resumed','Inbound'].includes(c.state))return ''
+  if(c.reservedLane)detail+=' Pilot reserved at '+b.traffic[c.reservedLane].name+' · '+pilotTimes(b.traffic)+'.'
   return '<p><strong>'+clock(c.at)+' · '+c.message+'</strong> '+detail+'</p>'
 }
 function singleOrders(){
@@ -1504,7 +1513,7 @@ ${cargoBrief(s)}
 ${canWithdraw(s)&&(failedWatch||c?.state!=='Diverted')?button('askWithdraw','Withdraw from Kelda…'):''}
 <p>You command Sable. Switching views keeps your orders. V changes view, Space pauses or resumes, O toggles the side panel, and H switches between compact and full helm controls.</p>
 <details><summary>Routes and timing</summary>
-${s.battle.civilianCrossing?'<p>'+(s.battle.ocean110?'Open ocean · Fjord may leave a delayed convoy to meet its pilot at '+clock(s.battle.convoy.pilotAt)+'. Bergen and Puffin then travel together. ':'Convoy crossing · ')+(s.battle.traffic.main.hold!==s.battle.traffic.alternate.hold?'Return holds · '+pilotTimes(s.battle.traffic)+'. '+(s.battle.transfer?'Fjord arrived alone. Sable’s pilot has changed passages. ':s.battle.convoy.arrivedAt?'Pilot assignments final. ':'If Fjord arrives alone, Sable’s pilot switches passages. A hold in progress is protected. '):'Outer reach needs 12 uninterrupted seconds. ')+'A civilian entering Outer reach resets your hold. Next event pauses when Bergen comes within 1.8 km of the circle and when a nearby traffic delay ends. Compare routes accounts for scheduled transit. A yielding convoy has no reliable crossing time. Compare routes previews a switch. Press I to check the convoy. Engine trouble varies by encounter. Retry repeats the same sailing.</p>':''}
+${s.battle.civilianCrossing?'<p>'+(s.battle.ocean110?'Open ocean · Fjord may leave a delayed convoy to meet its pilot at '+clock(s.battle.convoy.pilotAt)+'. Bergen and Puffin then travel together. ':'Convoy crossing · ')+(s.battle.traffic.main.hold!==s.battle.traffic.alternate.hold?'Return holds · '+pilotTimes(s.battle.traffic)+'. '+(c?.reservedLane?'Your pilot stays at the booked passage. ':s.battle.transfer?'Fjord arrived alone. Sable’s pilot has changed passages. ':s.battle.convoy.arrivedAt?'Pilot assignments final. ':'If Fjord arrives alone, Sable’s pilot switches passages. A hold in progress is protected. '):'Outer reach needs 12 uninterrupted seconds. ')+'A civilian entering Outer reach resets your hold. Next event pauses when Bergen comes within 1.8 km of the circle and when a nearby traffic delay ends. Compare routes accounts for scheduled transit. A yielding convoy has no reliable crossing time. Compare routes previews a switch. Press I to check the convoy. Engine trouble varies by encounter. Retry repeats the same sailing.</p>':''}
 <p>During a hold, Compare routes pauses the clock. Keep course or Escape preserves your orders. Switching clears the hold, even if you switch straight back.</p>
 <p>On the paused chart, click open water to preview a manual heading. Enter steers and Escape cancels. While running, a click steers immediately. The helm instruments always issue orders directly.</p>
 <p>On Chart, Add waypoint plots W1 before your return passage. In Open ocean, choose a speed row to preview the turn, passage hold and first cooldown. Confirm to order the route and speed together. Escape keeps your orders. New waypoints default to at least 16 kn. Choose Brake at W1 to release Auto helm and slow to rest on arrival or after passing wide. The preview shows your predicted stop time and distance from W1. Order speed again to resume. The helm turns for the passage when close to W1 or after a missed turn. W1 shows time until the turn. ETA gives projected circle entry on the battle clock under current conditions. Direct skips W1. Manual heading or switching passages clears it.</p>
@@ -2030,8 +2039,10 @@ const actions={
     panel.querySelector('.briefBody').scrollTop=0
   },
   keepOrders:()=>actions.close(),
-  arrivalWatch:()=>{
-    if(!panel.open||!panel.querySelector('[data-act=arrivalWatch]')||!order(s,'arrivalWatch'))return
+  arrivalWatch:()=>actions.commitWatch('arrivalWatch'),
+  bookWatch:()=>actions.commitWatch('bookWatch'),
+  commitWatch:key=>{
+    if(!panel.open||!panel.querySelector('[data-act='+key+']')||!order(s,key))return
     cancelSeek()
     paused=true
     rate=1
@@ -2519,13 +2530,14 @@ function tick(){
     }
     if(prefs.assist&&s.battle.drive?.cooldown===60){paused=true;acc=0;stopReason='Drive overheated · cooling'}
     // The first queue report can arrive well after the offer opens.
-    const revisionDue=s.time===watchEnd-30&&s.battle.cargo?.revisions&&!watchIssue(s)
+    const bookingDueNow=s.time===bookingEnd-30&&s.battle.cargo?.revisions&&!bookingIssue(s)
+    const revisionDue=bookingDueNow||s.time===watchEnd-30&&s.battle.cargo?.revisions&&!watchIssue(s)
     if((revisionDue||s.battle.cargo?.at===s.time)&&(prefs.assist||revisionDue&&seeking)&&rate>1&&!paused&&!unlocked(s.battle)){
       cancelSeek()
       rate=1
       paused=true
       acc=0
-      stopReason=revisionDue?'Revised orders available until 06:00. Open Brief.':s.battle.cargo.message+' Open Brief.'
+      stopReason=bookingDueNow?'Pilot booking closes at 04:00. Open Brief.':revisionDue?'Revised orders available until 06:00. Open Brief.':s.battle.cargo.message+' Open Brief.'
     }
     if(bookingDue(s))offerPilot()
     else if(s.battle.duty?.boardingEndedAt===s.time){

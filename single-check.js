@@ -26,7 +26,7 @@ export function record(inputs,s,key,value=null){
 }
 
 function apply(s,key,value){
-  if(key==='arrivalWatch'||key==='fileDiversion'||key==='withdraw'||key==='takePilot'||key==='handover'||key==='repairResume'||key==='cancelResume')return value===null&&order(s,key)
+  if(key==='bookWatch'||key==='arrivalWatch'||key==='fileDiversion'||key==='withdraw'||key==='takePilot'||key==='handover'||key==='repairResume'||key==='cancelResume')return value===null&&order(s,key)
   if(key==='northSlot'||key==='outerSlot')return value===null&&order(s,key)
   if(key==='divert'&&s.battle?.duty?.permit)return false
   if(['waypoint','card','beat','pumpFocus'].includes(key))return order(s,key,value)

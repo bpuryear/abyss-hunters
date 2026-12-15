@@ -1,4 +1,4 @@
-import {fileDiversion,acceptWatch} from './cargo.js'
+import {fileDiversion,acceptWatch,bookWatch} from './cargo.js'
 import {canWithdraw} from './withdrawal.js'
 import {pilotOffer} from './patrol-duty.js'
 import {addReport as report} from './watch-stamps.js'
@@ -108,8 +108,9 @@ export function order(s,key,value) {
     report(s,s.battle.report)
     return true
   }
-  if(key==='fileDiversion'||key==='arrivalWatch'){
-    if(!(key==='arrivalWatch'?acceptWatch(s):fileDiversion(s)))return false
+  if(key==='fileDiversion'||key==='arrivalWatch'||key==='bookWatch'){
+    const apply=key==='fileDiversion'?fileDiversion:key==='bookWatch'?bookWatch:acceptWatch
+    if(!apply(s))return false
     report(s,s.battle.report)
     return true
   }

@@ -2010,3 +2010,7 @@ A second simulation probe used 128 new Sealed starts. Among 62 eligible, the var
 ## 0.155 · Arrival watch
 
 [Revised orders and timing study](gap51/watch155.md). At 05:30 the queue rule scored 88 of 128, with the same 118 returns as both fixed policies. Later was better on the timing sample. An automated Chromium run on seed 8 verified neutral focus, keeping orders, accepting, restoring the save, returning and retrying with the full crew budget. The standalone passed without external requests or script errors. All 705 tests passed.
+
+## 0.156 · A pilot or a later report
+
+[Booking study](gap51/booking156.md). On unseen Outer departures the pilot saved 20 deadlines in 64 comparisons. The late queue rule earned five more credits. At the two assisted pauses the credit difference shrank to one. Both desktop branches passed save, restore, completion and retry checks. All 716 tests passed. Standalone used no external requests and raised no script errors.

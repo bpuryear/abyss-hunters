@@ -18,9 +18,16 @@ export function pilotTimes(t){
   return 'North '+t.main.hold+' s · Outer '+t.alternate.hold+' s'
 }
 
+// The reservation stays at the booked passage if Sable changes course.
+export function reservePilot(s){
+  const b=s.battle
+  b.cargo.reservedLane=b.traffic.diverted?'alternate':'main'
+  assign(s,!b.traffic.diverted)
+}
+
 export function transferPilot(s){
   const b=s.battle,t=b.traffic,g=b.convoy
-  if(!b.ocean111||!g.splitAt||b.transfer||b.missedPilot||t.main.hold===t.alternate.hold)return ''
+  if(!b.ocean111||b.cargo?.reservedLane||!g.splitAt||b.transfer||b.missedPilot||t.main.hold===t.alternate.hold)return ''
   if(b.ocean112&&b.duty&&s.time>g.pilotAt&&(!g.arrivedAt||g.arrivedAt>g.pilotAt)){
     b.missedPilot={time:s.time,message:'Fjord late · Pilot stays · '+pilotTimes(t)}
     return b.missedPilot.message

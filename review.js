@@ -1,3 +1,5 @@
+import {pilotReservation} from './convoy-impact.js'
+import {pilotTimes} from './return-pilot.js'
 import {recordCost} from './cargo.js'
 import {unlocked} from './withdrawal.js'
 import {crewNotes,crewRows,crewOrder} from './crew-history.js'
@@ -38,6 +40,7 @@ export function reviewFrame(s){
     ...(pilotOffer(s)?{pilotBaseline:[pilotOutlook(s,false),pilotOutlook(s,true)]}:{}),
     ...(b.duty?.boarding?{boarding:b.duty.boarding}:{}),
     ...(b.cargo?.watchAt!=null?{watchAt:b.cargo.watchAt}:{}),
+    ...(b.cargo?.reservedLane&&b.cargo.watchAt===s.time-1?{booking:pilotReservation(b)+' · '+pilotTimes(b.traffic)}:{}),
     ...(b.cargo?.ferry?{ferry:b.cargo.ferry.state,priority:b.cargo.priority}:{}),
     ...(b.cargo?{cargo:b.cargo.state,cargoAt:b.cargo.at,filedAt:b.cargo.filedAt,supportLeft:b.support.left}:{}),
     ...(b.withdrawnAt!=null?{withdrawnAt:b.withdrawnAt,returned:!!b.returned}:{}),
@@ -270,6 +273,7 @@ export function bindReview(panel,frames,retry){
     const jobs=crewNotes(prev,f,following)
     if(filing&&f.crew?.active>=0)notes.push(...jobs)
     if(following?.watchAt===f.time)notes.push('Arrival watch accepted · Support '+f.supportLeft+' → '+(f.supportLeft-recordCost)+' s')
+    if(following?.booking)notes.push(following.booking)
     if(filing)notes.push('Diversion filed · Support '+f.supportLeft+' → '+(f.supportLeft-recordCost)+' s')
     if(following?.withdrawnAt===f.time)notes.push((following.watchAt!=null?'Arrival watch':'Kelda assignment')+' abandoned · Helm unchanged')
     if(following?.handedAt===f.time)notes.push('Watch surrendered to shore pilot · Both holds 210 s')

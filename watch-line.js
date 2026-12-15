@@ -1,4 +1,4 @@
-import {watchStart,watchEnd} from './cargo.js'
+import {watchStart,watchEnd,bookingEnd,bookingIssue} from './cargo.js'
 import {unlocked} from './withdrawal.js'
 import {holdClock} from './hold-clock.js'
 import {isPilot} from './permit104.js'
@@ -26,6 +26,7 @@ export function eventReadout(s){
     const c=b.cargo
     if(c.watchAt!=null)return {title:'Arrival watch',text:c.state+' · Brief [W]',cargo:true}
     const offer=c.revisions&&s.time>=watchStart&&s.time<watchEnd&&['Inbound','Waiting','Resumed'].includes(c.state)
+    if(offer&&s.time<bookingEnd&&!bookingIssue(s))return {title:'Kelda · '+c.state,text:'Pilot [W] · '+clock(bookingEnd-s.time),cargo:true}
     return {title:'Kelda · '+c.state,text:offer?'Orders [W] · '+clock(watchEnd-s.time):'Brief [W]',cargo:true}
   }
   const id=b.committed??b.lastEvent

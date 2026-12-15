@@ -1,0 +1,40 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "10ab455a251d7f759b8f6d5f34914ae6e90cd2bf8b025cfb9e44299a2d49ce63",
+  "browser": "156.0.8078.79",
+  "steps": [
+    {
+      "time": "05:30 / 22:00",
+      "hint": "PAUSED · Revised orders available until 06:00. Open Brief."
+    },
+    "offer",
+    "restored",
+    "end",
+    "retry before orders"
+  ],
+  "errors": [],
+  "packet": [
+    19,
+    8,
+    330,
+    [
+      [
+        0,
+        "kelda155",
+        4,
+        "auto"
+      ],
+      [
+        330,
+        "arrivalWatch",
+        null
+      ]
+    ],
+    3760772349
+  ],
+  "end": "Passage cleared\nNORWEGIAN SEA   /   SABLE   /   8 · BROKEN CONVOY\n10:56 OF 22:00\n\nFINAL · 10:56 Kelda’s arrival recorded at 09:35. Sable cleared North passage after 12 consecutive seconds.\n\nN\nNorth passage\n12/12 s\nRadius 330 m\nStart\nEnd\nSelected\nReturn\n2 km\nMISSION RECORD\nCrew record\n01   Arrival watch\nComplete · 09:35\n02   North passage\nClear · 10:56\nKelda cargo\nDelivered · 09:35\nWATCH LOG\n00:00   Under way · Aster · Due · Kelda cargo · Inbound\n01:50   Aster · Berthed\n03:45   Aster · Cleared\n05:30   Arrival watch accepted · Support 30 → 0 s\n06:10   Helm breach\n09:35   Objective complete · Kelda cargo · Delivered\n10:56   Mission complete\nRecorded · 10:56\n38 m\nWater 47% · Rising\nHigh · slow turns\nNorth passage · 12/12 s\n‹ Previous event\nNext event ›\n\nSelect 05:30 in the watch log to retry before accepting Arrival watch. Your save stays unchanged.\n\nRestart from 00:00\nRetry from log\nNew battle\nBroken convoy\nSealed watch\nTitle screen",
+  "passed": true
+}

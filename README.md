@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.156 · [Book a return pilot](docs/gap51/booking156.md)** · Broken convoy → Auto → Extra stores. Open Brief at 03:30 or wait for the cargo report. [Competitive roadmap](docs/gap51/brief.md)
+
 **0.155 · [Arrival watch](docs/gap51/watch155.md)** · Broken convoy → 8 → Auto → Extra stores. Open Brief at 05:30 to compare assignments. [Competitive roadmap](docs/gap51/brief.md)
 
 **0.154 · [Exterior and audio measurements](docs/gap51/load154.md)** · [Updated competitive roadmap](docs/gap51/brief.md) · Four crew policies brought the same 112 boats home across 128 starts.

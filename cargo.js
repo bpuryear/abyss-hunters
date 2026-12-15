@@ -1,9 +1,10 @@
 // Broken convoy v17. The freighter sees its own progress and public port
 // reports only. East Quay accepts deliveries through 11:00 inclusive.
+import {reservePilot} from './return-pilot.js'
 import {portBusy} from './ferry.js'
 export const closing=660
 export const recordCost=30
-export const watchStart=180,watchEnd=360
+export const watchStart=180,bookingEnd=240,watchEnd=360
 export const newCargo=ship=>({state:'Inbound',at:0,east:ship.x+2360,message:'Kelda bound for East Quay.'})
 
 function change(c,state,time,message){
@@ -73,6 +74,22 @@ export function acceptWatch(s){
   b.support.left-=recordCost
   b.cargo.watchAt=s.time
   b.report='Arrival watch accepted. Record Kelda’s delivery to East Quay. Diversion no longer earns credit.'
+  return true
+}
+
+export function bookingIssue(s){
+  const issue=watchIssue(s)
+  if(issue)return issue
+  if(s.time>=bookingEnd)return 'Pilot reservations closed at 04:00.'
+  const t=s.battle.traffic
+  if(t.main.hold===12&&t.alternate.hold===12)return 'Both passages already have pilots.'
+  return ''
+}
+
+export function bookWatch(s){
+  if(bookingIssue(s)||!acceptWatch(s))return false
+  reservePilot(s)
+  s.battle.report='Arrival watch accepted. Pilot reserved at '+s.goal.name+' · 12 s hold. Only delivery earns credit.'
   return true
 }
 

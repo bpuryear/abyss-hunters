@@ -163,10 +163,10 @@ export function chooseEncounter(show,launch){
     }
     get('#sailingNote').innerHTML='<strong>'+(guided?'Auto':'Manual')+' · '+speed+' kn · '+arrival+'</strong>'+
       p.weather+' · '+clock(p.deadline)+' limit · North closed '+clock(p.closes)+'–'+clock(p.opens)+'.<br>'+
-      (size==='ocean'&&kelda?ferryNotice(seed)+'<br>03:00 · Arrival watch or diversion report · '+recordCost+' s of crew time.<br>':'')+
+      (size==='ocean'&&kelda?ferryNotice(seed)+(p.main.hold!==p.alternate.hold?'<br>03:00–04:00 · Watch with pilot · ':'<br>03:00 · Arrival watch · ')+recordCost+' s of crew time.<br>':'')+
       (warning?'<b>'+warning+'.</b><br>':'')+
       (p.main.hold!==p.alternate.hold?'Return holds · '+pilotTimes(p):'After the objective, hold '+destination.name+' for '+destination.hold+' s.')+
-      (p.main.hold!==p.alternate.hold?'<br>Fjord’s solo arrival swaps holds · Due '+clock(p.pilotAt):size==='ocean'?'<br>Fjord · Pilot due '+clock(p.pilotAt)+'. Traffic can reset an Outer hold.':size==='crossing'?'<br><b>Convoy traffic can reset an Outer reach hold.</b>':'')
+      (p.main.hold!==p.alternate.hold?(kelda?'<br>Unreserved pilot moves if Fjord arrives alone · ':'<br>Fjord’s solo arrival swaps holds · Due ')+clock(p.pilotAt):size==='ocean'?'<br>Fjord · Pilot due '+clock(p.pilotAt)+'. Traffic can reset an Outer hold.':size==='crossing'?'<br><b>Convoy traffic can reset an Outer reach hold.</b>':'')
   }
   for(const el of root.querySelectorAll('[data-duty]'))el.onclick=()=>{duty=el.dataset.duty;update()}
   for(const el of root.querySelectorAll('[data-size]'))el.onclick=()=>{size=el.dataset.size;update()}
