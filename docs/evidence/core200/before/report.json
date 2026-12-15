@@ -1,0 +1,89 @@
+{
+  "runs": [
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "initial": {
+        "paused": true,
+        "chart": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "9"
+        }
+      },
+      "saved": {
+        "paused": true,
+        "chart": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "10"
+        }
+      },
+      "title": "Sable · Norwegian Sea\n\n00:00 elapsed · 22:00 remaining\n\nManual helm · Gale · 9 kn · 38 m\n\nOpens on the paused chart. Space resumes play.",
+      "restored": {
+        "paused": true,
+        "chart": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "10"
+        }
+      }
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "initial": {
+        "paused": true,
+        "chart": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "9"
+        }
+      },
+      "saved": {
+        "paused": true,
+        "chart": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "10"
+        }
+      },
+      "title": "Sable · Norwegian Sea\n\n00:00 elapsed · 22:00 remaining\n\nManual helm · Gale · 9 kn · 38 m\n\nOpens on the paused chart. Space resumes play.",
+      "restored": {
+        "paused": true,
+        "chart": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "10"
+        }
+      }
+    }
+  ],
+  "baseline": true,
+  "sha256": "60107b3034f3a04ee9b16a625de6a64730884a50d45fe3b771c4699a8ad3d978",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "passed": true
+}

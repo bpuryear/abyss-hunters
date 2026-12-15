@@ -1,5 +1,7 @@
 # Open risks
 
+- 0.200 Resume shows up to two jobs and the East schedule. It omits decision history and actual speed. Timed battles still end at 22 minutes in Open ocean.
+
 - 0.199 Only Fjord chooses between two priorities. One decision per voyage, one shared lane layout and one closure window. No human or cross-game trial yet.
 
 - 0.198 The small inset and regional overview retain a group symbol. At crowded zoom use individual labels on the full patrol chart. No human legibility or Mac frame-time result.

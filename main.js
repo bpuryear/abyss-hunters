@@ -1,3 +1,4 @@
+import {resumeBrief} from './resume-brief.js'
 import {measureTool,travelTime} from './chart-measure.js'
 import {arrivalStatus,exitDistance} from './arrival-status.js'
 import {depthNotice} from './depth-notice.js'
@@ -184,7 +185,17 @@ function describeMode(button){
   button.classList.add('preferred')
   const state=button===act('ocean')?opening:button===act('continueBattle')?titleSlot.state:null
   $('menuLocation').textContent=state?boatLocation(state):button.textContent
-  $('menuOrders').hidden=$('menuConditions').hidden=!state
+  $('menuConditions').hidden=!state
+  const recap=state&&state!==opening&&resumeBrief(state)
+  $('menuRecap').hidden=!recap
+  $('menuOrders').hidden=!state||!!recap
+  if(recap){
+    $('menuLocation').textContent+=' · '+clock(state.deadline-state.time)+' left'
+    $('menuRecap').textContent=recap.orders
+    $('menuConditions').textContent=recap.status
+    $('menuHint').textContent=recap.window
+    return
+  }
   if(state){
     const {battle,speed,depth,time,deadline}=state
     $('menuOrders').textContent=state===opening?openingOrders(state):
