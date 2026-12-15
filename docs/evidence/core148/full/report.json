@@ -1,0 +1,40 @@
+{
+  "baseline": false,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "a94135f79d7488c26a82961e55b91b6dc256bc2d19b7940a3d6f2f6468290e21",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "opening",
+    {
+      "time": "04:16",
+      "hint": "PAUSED · Kelda waiting. Bergen has port priority. Open Brief."
+    },
+    "waiting",
+    {
+      "time": "06:30",
+      "hint": "PAUSED · Sable hit · D for damage control"
+    },
+    {
+      "time": "06:35",
+      "hint": "PAUSED · Kelda diverted to South Harbour. East Quay out of reach. Open Brief."
+    },
+    "decision",
+    "brief",
+    "filed",
+    {
+      "time": "12:19",
+      "hint": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    "win",
+    {
+      "time": "12:19",
+      "hint": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    "returned"
+  ],
+  "errors": [],
+  "passed": true
+}

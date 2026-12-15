@@ -1,3 +1,4 @@
+import {recordCost} from './cargo.js'
 import {unlocked} from './withdrawal.js'
 import {crewNotes,crewRows,crewOrder} from './crew-history.js'
 import {pilotOutlook} from './pilot-outlook.js'
@@ -36,7 +37,7 @@ export function reviewFrame(s){
     gate:g.name,hold:b.plan.seconds,required:g.hold,passage:returnState(s),secure:b.secured||0,
     ...(pilotOffer(s)?{pilotBaseline:[pilotOutlook(s,false),pilotOutlook(s,true)]}:{}),
     ...(b.duty?.boarding?{boarding:b.duty.boarding}:{}),
-    ...(b.cargo?{cargo:b.cargo.state,cargoAt:b.cargo.at,filedAt:b.cargo.filedAt}:{}),
+    ...(b.cargo?{cargo:b.cargo.state,cargoAt:b.cargo.at,filedAt:b.cargo.filedAt,supportLeft:b.support.left}:{}),
     ...(b.withdrawnAt!=null?{withdrawnAt:b.withdrawnAt,returned:!!b.returned}:{}),
     ...(b.duty?.handedAt?{handedAt:b.duty.handedAt,returned:!!b.duty.returned}:{}),
     trend:water.trend,water:m.water&&!water.percent?'<1':water.percent,
@@ -261,14 +262,17 @@ export function bindReview(panel,frames,retry){
     // retrying the surrender still lets the captain keep the watch.
     const following=frames[i+1]
     if(f.cargo&&f.cargo!==prev?.cargo)notes.push('Kelda cargo · '+f.cargo)
-    if(following?.filedAt===f.time)notes.push('Diversion filed · 30 s support')
+    const filing=following?.filedAt===f.time
+    const jobs=crewNotes(prev,f,following)
+    if(filing&&f.crew?.active>=0)notes.push(...jobs)
+    if(filing)notes.push('Diversion filed · Support '+f.supportLeft+' → '+(f.supportLeft-recordCost)+' s')
     if(following?.withdrawnAt===f.time)notes.push('Kelda assignment abandoned · Helm unchanged')
     if(following?.handedAt===f.time)notes.push('Watch surrendered to shore pilot · Both holds 210 s')
     if(!f.boarding&&following?.boarding)notes.push('You requested a relief pilot')
     if(f.boarding&&prev?.boarding!==f.boarding&&f.boarding!=='waiting'){
       notes.push(f.boarding==='aboard'?'Pilot aboard · Both holds 12 s':'Boarding cancelled')
     }
-    notes.push(...crewNotes(prev,f,following))
+    if(!filing||!(f.crew?.active>=0))notes.push(...jobs)
     if(f.convoy)notes.push(f.pilotChange??f.convoy)
     const changed=following&&f.alternate!==following.alternate
     if(changed)notes.push('You chose '+following.gate)
@@ -336,7 +340,7 @@ export function bindReview(panel,frames,retry){
     get('reviewChart').innerHTML=coursePlot(frames,i)
     const loss=byIndex.get(i)
     const passage=loss?.route?loss.seconds+' s → 0 s':f.passage==='Locked'?'Hold locked':f.passage
-    const fields=[(f.cargo||f.withdrawnAt!=null?'Recorded · ':'Selected · ')+clock(f.time),f.depth+' m','Water '+f.water+'%'+(f.trend==='Dry'||f.trend==='Lost'?'':' · '+f.trend),f.status==='All clear'?'Hull clear':f.status,f.stationRange!=null&&(!f.secure||f.time<=f.secure)?f.stationRange+' m from start':f.gate+' · '+passage]
+    const fields=[(frames[i+1]?.filedAt===f.time||frames[i+1]?.withdrawnAt===f.time?'Before orders · ':f.cargo||f.withdrawnAt!=null?'Recorded · ':'Selected · ')+clock(f.time),f.depth+' m','Water '+f.water+'%'+(f.trend==='Dry'||f.trend==='Lost'?'':' · '+f.trend),f.status==='All clear'?'Hull clear':f.status,f.stationRange!=null&&(!f.secure||f.time<=f.secure)?f.stationRange+' m from start':f.gate+' · '+passage]
     get('reviewReadout').replaceChildren(...fields.map(value=>{
       const field=document.createElement('span')
       field.textContent=value

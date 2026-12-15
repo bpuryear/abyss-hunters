@@ -1978,3 +1978,7 @@ A second simulation probe used 128 new Sealed starts. Among 62 eligible, the var
 ## 0.147 · Independent delivery
 
 [Two browser endings and crew trials](gap51/cargo.md). One full mission win verified at both desktop sizes. Crew availability changed survival in one of 146 fresh diversion pairs.
+
+## 0.148 · The last crew shift
+
+[Matched choices and water forecasts](gap51/crew148.md). Verified a lost boat and safe return from the same decision at two resolutions. The UI change leaves the underlying balance unchanged.

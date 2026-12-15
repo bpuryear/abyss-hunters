@@ -1,4 +1,5 @@
-import {closing,recordCost,filingIssue} from './cargo.js'
+import {canAssignStores,diversionBrief} from './diversion-brief.js'
+import {closing,recordCost} from './cargo.js'
 import {unlocked,canWithdraw} from './withdrawal.js'
 import {crewMargin} from './support-cost.js'
 import {dispatchDesk} from './dispatch-desk.js'
@@ -1434,11 +1435,8 @@ function cargoBrief(state){
   if(!c)return ''
   let detail=''
   if(c.filedAt)detail='Filed at '+clock(c.filedAt)+'.'
-  else if(c.state==='Diverted'&&canWithdraw(state)){
-    const issue=filingIssue(state)
-    const choice=issue||button('fileDiversion','File diversion · '+recordCost+' s support')
-    detail='File for mission credit or keep the crew for damage control. Support remaining · '+b.support.left+' s. '+choice
-  }else if(!unlocked(b)&&c.state!=='Delivered'){
+  else if(c.state==='Diverted'&&canWithdraw(state))return diversionBrief(state)
+  else if(!unlocked(b)&&c.state!=='Delivered'){
     detail='Bergen has priority during engine trouble. If Kelda diverts, reserve '+recordCost+' s of support to file a report.'
   }
   return '<p><strong>'+clock(c.at)+' · '+c.message+'</strong> '+detail+'</p>'
@@ -1446,7 +1444,7 @@ function cargoBrief(state){
 function singleOrders(){
   const hold='Hold the gold circle at '+s.goal.name+' for '+s.goal.hold+' seconds while open.'
   const c=s.battle.cargo
-  const cargoTask=c?.state==='Diverted'?'File the diversion or withdraw.':c?.state==='Delivered'?'Delivery complete. Withdraw to bring Sable home.':c?'Prevent delivery to East Quay by '+clock(closing)+'.':null
+  const cargoTask=c?.state==='Diverted'?'Choose whether to claim mission credit.':c?.state==='Delivered'?'Delivery complete. Withdraw to bring Sable home.':c?'Prevent delivery to East Quay by '+clock(closing)+'.':null
   const task=s.battle.withdrawnAt!=null?'Kelda assignment abandoned. '+hold:s.battle.duty?dutyText(s):s.battle.secured?hold:cargoTask||'Complete the '+s.battle.rival+' objective.'
   const next=unlocked(s.battle)?'Passage · '+returnState(s):'Then · '+hold
   if(s.battle.duty?.mode==='exchange'&&s.battle.secured){
@@ -1467,10 +1465,10 @@ function singleOrders(){
   return `<div class="briefLead">Sable · Norwegian Sea · 1987 <span>Clock held · ${clock(s.time)} / ${clock(s.deadline)}</span></div>
 <p><strong>Now · ${task}</strong><br>${next}</p>
 ${cargoBrief(s)}
-${canWithdraw(s)?button('askWithdraw','Withdraw from Kelda…'):''}
-${s.battle.civilianCrossing?'<p>'+(s.battle.ocean110?'Open ocean · Fjord may leave a delayed convoy to meet its pilot at '+clock(s.battle.convoy.pilotAt)+'. Bergen and Puffin then travel together. ':'Convoy crossing · ')+(s.battle.traffic.main.hold!==s.battle.traffic.alternate.hold?'Return holds · '+pilotTimes(s.battle.traffic)+'. '+(s.battle.transfer?'Fjord arrived alone. Sable’s pilot has changed passages. ':s.battle.convoy.arrivedAt?'Pilot assignments final. ':'If Fjord arrives alone, Sable’s pilot switches passages. A hold in progress is protected. '):'Outer reach needs 12 uninterrupted seconds. ')+'A civilian entering Outer reach resets your hold. Next event pauses when Bergen comes within 1.8 km of the circle and when a nearby traffic delay ends. Compare routes accounts for scheduled transit. A yielding convoy has no reliable crossing time. Compare routes previews a switch. Press I to check the convoy. Engine trouble varies by encounter. Retry repeats the same sailing.</p>':''}
+${canWithdraw(s)&&c?.state!=='Diverted'?button('askWithdraw','Withdraw from Kelda…'):''}
 <p>You command Sable. Switching views keeps your orders. V changes view, Space pauses or resumes, O toggles the side panel, and H switches between compact and full helm controls.</p>
 <details><summary>Routes and timing</summary>
+${s.battle.civilianCrossing?'<p>'+(s.battle.ocean110?'Open ocean · Fjord may leave a delayed convoy to meet its pilot at '+clock(s.battle.convoy.pilotAt)+'. Bergen and Puffin then travel together. ':'Convoy crossing · ')+(s.battle.traffic.main.hold!==s.battle.traffic.alternate.hold?'Return holds · '+pilotTimes(s.battle.traffic)+'. '+(s.battle.transfer?'Fjord arrived alone. Sable’s pilot has changed passages. ':s.battle.convoy.arrivedAt?'Pilot assignments final. ':'If Fjord arrives alone, Sable’s pilot switches passages. A hold in progress is protected. '):'Outer reach needs 12 uninterrupted seconds. ')+'A civilian entering Outer reach resets your hold. Next event pauses when Bergen comes within 1.8 km of the circle and when a nearby traffic delay ends. Compare routes accounts for scheduled transit. A yielding convoy has no reliable crossing time. Compare routes previews a switch. Press I to check the convoy. Engine trouble varies by encounter. Retry repeats the same sailing.</p>':''}
 <p>During a hold, Compare routes pauses the clock. Keep course or Escape preserves your orders. Switching clears the hold, even if you switch straight back.</p>
 <p>On the paused chart, click open water to preview a manual heading. Enter steers and Escape cancels. While running, a click steers immediately. The helm instruments always issue orders directly.</p>
 <p>On Chart, Add waypoint plots W1 before your return passage. In Open ocean, choose a speed row to preview the turn, passage hold and first cooldown. Confirm to order the route and speed together. Escape keeps your orders. New waypoints default to at least 16 kn. Choose Brake at W1 to release Auto helm and slow to rest on arrival or after passing wide. The preview shows your predicted stop time and distance from W1. Order speed again to resume. The helm turns for the passage when close to W1 or after a missed turn. W1 shows time until the turn. ETA gives projected circle entry on the battle clock under current conditions. Direct skips W1. Manual heading or switching passages clears it.</p>
@@ -1978,6 +1976,22 @@ const actions={
     order(s,'speed',review.speed)
     panel.close()
     refresh()
+  },
+  briefStores:()=>actions.briefCrew(2),
+  briefPauseCrew:()=>actions.briefCrew(-1),
+  briefCrew:job=>{
+    if(!panel.open||!panel.querySelector('.diversion')||!canWithdraw(s))return
+    if(job===-1?s.battle.support.active<0:job!==2||!canAssignStores(s))return
+    if(!order(s,'support',job))return
+    cancelSeek()
+    paused=true
+    rate=1
+    acc=0
+    stopReason=job===-1?'Support paused':'Stores assigned · Work starts on resume'
+    refresh()
+    actions.brief()
+    panel.querySelector('[data-act=close]').focus({preventScroll:true})
+    panel.querySelector('.briefBody').scrollTop=0
   },
   fileDiversion:()=>{
     if(!panel.open||!panel.querySelector('[data-act=fileDiversion]')||!order(s,'fileDiversion'))return

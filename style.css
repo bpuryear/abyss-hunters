@@ -1393,3 +1393,19 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 /* Keep the active clock distinct from keyboard focus after an automatic stop. */
 #top .rates button.active{background:#bad3c5;color:#132d29;border-color:#d3e7da;box-shadow:none;font-weight:600}
 #top .rates button:focus-visible{outline:1px dashed #fff;outline-offset:1px}
+
+/* Retain both commitments on one line of sight while the clock is held. */
+#panel .diversion{border-block:1px solid #69766c;padding:10px 0;margin-block:10px}
+#panel .diversion h3{margin:0 0 9px;font:650 16px var(--display)}
+.diversion .crewLine,.diversion .storesOrder{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.diversion .crewLine{font:600 15px var(--mono);background:#243c37;color:#f6f3e7;padding:9px 12px}
+.diversion .crewForecast,.diversion .crewChoices{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:9px 0}
+.diversion .crewForecast span{display:flex;justify-content:space-between;gap:6px;font-size:14px}
+.diversion small,.diversion .storesOrder span,.diversion .crewChoices span{font:500 14px/1.35 var(--display);color:#374941}
+.diversion .crewChoices>div{display:flex;flex-direction:column;gap:4px;padding-top:9px;border-top:1px solid #8b9289}
+.diversion .crewChoices span{flex:1}
+#panel .diversion button{padding:10px;margin-top:0;font-size:15px}
+#panel .diversion button[data-act=askWithdraw]{background:transparent;border:1px solid #354942;color:#243c37}
+#panel .diversion button[data-act=askWithdraw]:hover{background:#334b411c}
+#panel .diversion button:focus-visible{outline:2px solid #96572a;outline-offset:2px}
+#panel .diversion .storesOrder button{width:auto;flex-shrink:0}

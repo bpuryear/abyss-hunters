@@ -1,0 +1,10 @@
+{
+  "decisions": 146,
+  "available": 87,
+  "closed": 7,
+  "beforeBreach": 52,
+  "checked": 200,
+  "interrupted": 33,
+  "improved": 79,
+  "unchanged": 8
+}
