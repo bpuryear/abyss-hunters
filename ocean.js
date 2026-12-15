@@ -18,6 +18,7 @@ import {waterBackdrop} from './water-backdrop.js'
 import {marineSnow} from './marine-snow.js'
 import {plumeOffsets} from './breach.js'
 import {bridgeRise,orbitDistance,followPitch,submergedOrbit} from './scale.js'
+import {bowFoam} from './bow-foam.js'
 import {wakeTrail} from './wake.js'
 import {frontNorth,roughWater,extraSea} from './rough-water.js'
 import {floatPose,seaShader as swell} from './float.js'
@@ -310,7 +311,7 @@ ${skyShader}
 // for surface silhouettes and close crossings.
 const surface = common+swell+`
 uniform bool fastWater;
-uniform int hullCount;
+uniform int hullCount, breakerIndex;
 uniform vec4 hulls[3];
 uniform vec3 wakeProfile[3];
 // Four ten-second stern samples per civilian hull. XY is in metres in
@@ -451,6 +452,7 @@ void main(){
      foam+=bow*motion*(1.-smoothstep(.1,2.+beam*.38,shoulder))*(.37+.35*detail);
      float rim=.39+.42*motion+.35*(detail-.5);
      if(aerial>1.&&wakeProfile[i].z>0.)rim*=mix(.14,1.,smoothstep(0.,.55,motion));
+     if(i==breakerIndex)rim*=1.-motion*mix(.65,.22,smoothstep(-.46,.65,along));
      foam+=waterline*rim;
      contact=max(contact,band*(1.-smoothstep(beam,beam+11.,side)));
    }
@@ -849,6 +851,8 @@ export function createOcean(canvas){
  uniforms.wakeProfile={value:Array.from({length:3},()=>new T.Vector3())}
  uniforms.sternPath={value:Array.from({length:12},()=>new T.Vector3())}
  uniforms.hullCount={value:0}
+ uniforms.breakerIndex={value:-1}
+ const breaker=bowFoam(scene,uniforms)
  uniforms.hulls={value:Array.from({length:3},()=>new T.Vector4())}
  function environment(geometry,vertexShader,fragmentShader){
    const mesh=new T.Mesh(geometry,new T.ShaderMaterial({uniforms,side:T.DoubleSide,vertexShader,fragmentShader}))
@@ -1269,6 +1273,8 @@ export function createOcean(canvas){
    contacts.forEach(m=>m.visible=false)
    for(const update of fires.values())update(null,null,t,height,depth,s.time)
    uniforms.hullCount.value=0
+   uniforms.breakerIndex.value=-1
+   breaker.begin()
    const visible=traffic&&!underwater.visible?(group?traffic.concat(s.contacts):s.contacts.concat(traffic)):s.contacts
    for(const c of visible??[]){
      const civilian=c.kind==='liner'||c.kind==='tug'
@@ -1318,7 +1324,12 @@ export function createOcean(canvas){
        const unit=vesselFor(b?.c,c.id)
        const length=unit?.length??(civilian?(c.kind==='liner'?148:42):c.id==='C03'?37:c.id==='C02'?126:110)
        const beam=unit?.beam??(civilian?(c.kind==='liner'?22:11):length<40?11:length*.165)
+       // The focused spray is independent of the three waterline slots.
+       // Thin the painted rim only if this vessel actually has one.
+       const breaking=detailed&&!submerged&&!light&&!c.loss&&c.speed>0
+       if(breaking)breaker.show(m,length,beam,c.speed)
        if(index<3&&((group&&civilian)||m.position.distanceTo(origin)<800)&&descent(c)<5){
+         if(breaking)uniforms.breakerIndex.value=index
          uniforms.hulls.value[index].set(m.position.x,m.position.z,m.rotation.y,length/2)
          uniforms.wakeProfile.value[index].set(beam/2,Math.min(1,(c.speed??0)/12),civilian?1:0)
          if(civilian)writeSternPath(c,length,poseFraction,uniforms.sternPath.value,index*4)
@@ -1465,6 +1476,7 @@ export function createOcean(canvas){
    followElevation=undefined
    sharedOrbit=false
    trail.reset()
+   breaker.begin()
    cut=false
    render.preset('low')
    transit=0;focusAngle=0;last=undefined;sunkAt=null;previousTime=-1;previousSubject=undefined
