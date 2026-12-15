@@ -6,6 +6,7 @@ import {pulse} from './resonance.js'
 import {practiceConsole,practicePanel} from './practice-ui.js'
 let drill
 import {wakePanel,updateWake} from './wake-ui.js'
+import {guardedSave} from './save-lock.js'
 import {record,saveBattle,loadBattle} from './single-check.js'
 let inputs=[],replacement=null
 function order(state,key,value){
@@ -832,9 +833,14 @@ function requestBattleSave(leave){
   show('Replace battle save?','<p>'+label+' will be replaced by encounter '+s.battle.c.seed+' at '+clock(s.time)+' ('+departure()+').</p>'+button('replaceBattle','Replace save'),'Cancel')
   panel.querySelector('[data-act=close]').focus()
 }
-function finishBattleSave(leave,expected){
-  if(!s?.single||s.result)return
-  if(!saveBattle(s,inputs,expected))return show('Battle not saved','<p>Keep this tab open. The checkpoint could not be verified, storage is unavailable or the save has changed.</p>','Resume')
+let saving=false
+async function finishBattleSave(leave,expected){
+  if(!s?.single||s.result||saving)return
+  saving=true
+  show('Saving battle','<p role="status">Checking the checkpoint…</p>','')
+  const ok=await guardedSave(()=>saveBattle(s,inputs,expected))
+  saving=false
+  if(!ok)return show('Battle not saved','<p>Keep this tab open. Another tab may be saving, the checkpoint may have changed, or storage could not be verified. Check the existing save before trying again.</p>','Resume')
   sound.cue('save')
   if(leave)return home()
   show('Battle saved','<p>Encounter '+s.battle.c.seed+' · '+clock(s.time)+'. Choose Continue single battle on the title screen to resume paused.</p>','Resume')
@@ -1214,6 +1220,7 @@ document.onclick=e=>{
 }
 window.addEventListener('blur',()=>{if(panel.open)drill?.hold()})
 panel.oncancel=e=>{
+  if(saving){e.preventDefault();return}
   if(drill){e.preventDefault();actions.practiceBack()}
   else if(s?.result||!settleSheet())e.preventDefault()
 }

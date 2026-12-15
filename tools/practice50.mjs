@@ -60,7 +60,10 @@ try{
     await act('menu')
     await act('saveBattle')
     if(replace)await act('replaceBattle')
-    assert.match(await p.innerText('#panel'),/Battle saved/i)
+    // The lock callback runs asynchronously while the game clock is frozen.
+    const result=p.locator('#panel[open] h2').filter({hasText:/^Battle (?:not )?saved$/i})
+    await result.waitFor({state:'visible'})
+    assert.equal(await result.innerText(),'Battle saved')
     await act('close')
   }
 

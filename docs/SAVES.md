@@ -45,3 +45,18 @@ Open ocean uses the ocean opening journal marker. Coastal drill retains offshore
 New Open ocean saves use v2 with the `ocean` marker and seed-dependent passage positions. Version 0.41 cannot load v2. Existing v1 Open ocean saves keep their original passages and remain v1 when saved again. Replayed watch logs gain Bergen’s incident reports. Coastal drill still uses v1.
 
 Run `node tools/ocean-legacy42.mjs` from a checkout with Git history through `c99594f` and tar installed. The [audit](evidence/core42/ocean-legacy.json) generated 48 v1 checkpoints across six seeds and both routes. All restored with matching movement and byte-identical journals. All 12 continuations matched their original outcomes and retained v1 after another tick. All 12 fresh v2 saves restored.
+
+## Single battle 0.51
+
+Two tabs could check the same checkpoint, then both report success while one overwrote the other's new save. A simulated storage interleaving reproduced this during backup rotation. Single battle now requests an exclusive Web Lock for the slot before validating the confirmed checkpoint and writing either copy. A busy lock returns immediately. A stale confirmation also fails. A failed **Save and leave** keeps the current session open for retry.
+
+The name of the lock is `abyss.single.1`. An API error does not trigger an unlocked retry. If Web Locks are absent, the earlier synchronous path remains available with its existing cross-tab risk. The guarantee covers cooperating Single battle tabs on the same origin. Other save types and older builds still use their original behavior. The two individual storage writes remain separate. This change does not make them crash-atomic.
+
+### Reproduction
+
+Build with `npm run build` and `npm run offline`. Run each browser test separately. These use Playwright and Chromium on a shared localhost origin. The browser starts with a fresh storage context.
+
+- `node tools/locks51.mjs` exercises lock contention, a stale replacement prompt, retry, backup rotation and the leave path with two documents.
+- `RELOAD=1 node tools/practice-repeat50.mjs` compares the original rhythm, stock, log, helm, clock, result and storage across a reload and subsequent practice.
+- `PRIOR=../Abyss-0.49.0.html node tools/practice-repeat50.mjs` starts in the older build and loads the current build at the same URL. Copying a downloaded HTML file to another location may change which storage is visible.
+- `node tools/legacy51.mjs` reads the pinned 0.41, 0.48 and 0.49 source revisions using Git and Node 22.15+ or 24. An extracted archive lacks Git history. Check the skipped revision count before interpreting this test.

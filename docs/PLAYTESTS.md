@@ -499,3 +499,7 @@ Run `npm test`, `npm run build` and `npm run offline`, then each script below se
 The stress test covers attached DOM counts. It cannot establish heap stability or extended real-time performance. The focus, replay and stress checks used the release candidate before the final coaching and marker changes. Unit tests cover the post-result pace toggle and removal of the cursor on unanswered sweeps. Human learning and preference against other games remain unmeasured.
 
 The [release screen](evidence/core50/release.png) distinguishes an attempted late press from silence. The final practice script and offline standalone checks both passed.
+
+## 0.51 · Save contention
+
+[Packaged browser evidence](evidence/core51/lockfinal51.txt) covers lock contention, rechecking a stale overwrite prompt, preserving both slots, remaining in the encounter on failed exit and retrying. [Earlier saves](evidence/core51/old51.txt) passed twelve source compatibility checks. [Browser migration](evidence/core51/x51.txt) repeated a 0.49 exercise on this build. [Recovery](evidence/core51/checkpoint51.txt) covers the damaged primary slot. Web Locks availability remains browser dependent. These scripted checks do not measure long sessions.

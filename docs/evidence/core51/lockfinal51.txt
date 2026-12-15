@@ -1,0 +1,9 @@
+PASS /workspace/abyss-hunters/dist/Abyss.html {
+  heldLockRejected: true,
+  retrySaved: true,
+  stalePromptRejected: true,
+  bothSlotsPreserved: true,
+  blockedLeaveStayedInGame: true,
+  retryLeftWithBackup: true,
+  clock: '00:00 / 22:00'
+}

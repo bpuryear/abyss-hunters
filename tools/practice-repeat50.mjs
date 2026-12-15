@@ -1,10 +1,14 @@
 // BUILD=dist/Abyss.html node tools/practice-repeat50.mjs
+// Optionally set PRIOR to an older HTML build for the save step.
+// RELOAD=1 saves and reopens the encounter before rehearsing.
 // Compare both seconds of each displayed rhythm window without reading the seed.
 import assert from 'node:assert/strict'
 import {resolve} from 'node:path'
 import {chromium} from 'playwright-core'
 
 const build=resolve(process.env.BUILD||'dist/Abyss.html')
+const prior=process.env.PRIOR&&resolve(process.env.PRIOR)
+let pageBuild=prior||build
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 try{
@@ -13,7 +17,7 @@ try{
   const errors=[]
   p.on('pageerror',e=>errors.push(e.stack||e.message))
   const url='http://localhost/play'
-  await p.route('**/*',r=>r.request().url()===url?r.fulfill({path:build,contentType:'text/html'}):r.abort())
+  await p.route('**/*',r=>r.request().url()===url?r.fulfill({path:pageBuild,contentType:'text/html'}):r.abort())
   const now=new Date('2026-01-01T00:00:00Z')
   await p.clock.install({time:now})
   await p.goto(url)
@@ -57,11 +61,33 @@ try{
   for(const i of [0,2,4])assert.equal(live[i+1],live[i]+1)
   if(!await paused())await click('pause')
   assert.ok(await paused())
+  const reload=!!prior||process.env.RELOAD==='1'
+  let originalCards
+  if(reload){
+    await click('loadout')
+    originalCards=await stock()
+    await click('close')
+    await click('menu')
+    await click('saveBattle')
+    // The lock callback runs asynchronously while the game clock is frozen.
+    const result=p.locator('#panel[open] h2').filter({hasText:/^Battle (?:not )?saved$/i})
+    await result.waitFor({state:'visible'})
+    assert.equal(await result.innerText(),'Battle saved')
+    const saved=await outside()
+    assert.ok(saved.storage['abyss.single.1'])
+    pageBuild=build
+    await p.reload()
+    await click('continueBattle')
+    assert.ok(await paused()&&await p.isVisible('#map')&&await p.isHidden('#sea'))
+    const loaded=await outside()
+    for(const key of Object.keys(saved))assert.deepEqual(loaded[key],saved[key],'Reload changed '+key)
+  }
   const before=await outside()
   assert.match(before.last,/0\s*\/\s*3/)
   await click('loadout')
   const cards=await stock()
   assert.equal(cards.length,3)
+  if(reload)assert.deepEqual(cards,originalCards)
   await click('practice')
   await p.waitForSelector('#practice:visible')
   await p.clock.fastForward(2000)
@@ -72,6 +98,7 @@ try{
   const repeated=[]
   for(let t=1;t<=duration;t++){
     await p.clock.fastForward(1000)
+    assert.equal(await p.isVisible('#practice [data-drill=retry]'),t===duration,'Unexpected completion at sample '+t)
     if(await p.isVisible('#practice [data-drill=hit].ready')){
       repeated.push(t)
       if(live.indexOf(t)%2===1)await press('#practice [data-drill=hit]')
@@ -88,7 +115,7 @@ try{
   assert.ok(await paused()&&await p.isHidden('#panel')&&await p.isVisible('#map'))
   assert.deepEqual(await outside(),before,'Practice changed the paused encounter')
   assert.deepEqual(errors,[])
-  console.log('PASS',{build,live,repeated,score,clock:before.clock,last:before.last})
+  console.log('PASS',{build,prior,reload,live,repeated,score,clock:before.clock,last:before.last})
 }finally{
   await browser.close()
 }
