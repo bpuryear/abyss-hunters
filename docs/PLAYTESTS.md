@@ -1,5 +1,7 @@
 # Test log · 14 December 2026
 
+**[0.213 · Grounding](GROUNDING213.md)** · Compared Norway before and after at 02:05 and repeated the exterior view after reload. Reviewed ten isolated model comparisons.
+
 **[0.212 · Terminal service](TERMINAL212.md)** · Compared crew demand with a zero-service control, restored a queue and a sailing, and checked an older cargo notice after log rollover.
 
 **[0.211 · Exterior repairs](REPAIR211.md)** · Checked corner and full views, wide-screen controls, repair completion, same-build reload and manual restart.

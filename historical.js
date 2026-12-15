@@ -2,7 +2,7 @@ import * as T from 'three'
 
 // Original period impressions. Metres, -Z forward, +Y up. Bake a single
 // coloured mesh per hull so the number of fittings doesn't cost draw calls.
-export function historical(unit,year,playerHull=false){
+export function historical(unit,year,playerHull=false,flexible=false){
   const {length:L,beam:B,shape}=unit,old=year<1950,steam=year<1920
   const seed=[...unit.name].reduce((v,c)=>(v*31+c.charCodeAt(0))>>>0,0)
   const p=[],c=[],tint=new T.Color()
@@ -78,10 +78,23 @@ export function historical(unit,year,playerHull=false){
       return bow.concat(stern)
     }
     const sectors=detailed?48:32
-    let prev,lastNormals
+    // Keep the original silhouette and endpoint normals. The broad spans
+    // need intermediate vertices for a local indentation on the player hull.
+    const rings=[]
     for(const [k,[z,r,dr]] of stations.entries()){
       const [za,ra]=stations[Math.max(0,k-1)], [zb,rb]=stations[Math.min(k+1,stations.length-1)]
       const slope=detailed?-dr*B*.5/L:(ra-rb)*B*.5/((zb-za)*L)
+      if(flexible&&z>-.37&&za<.37){
+        const count=Math.ceil((z-za)*60),prior=rings.at(-1)
+        for(let i=1;i<count;i++){
+          const t=i/count
+          rings.push([za+t*(z-za),ra+t*(r-ra),prior[2]+t*(slope-prior[2])])
+        }
+      }
+      rings.push([z,r,slope])
+    }
+    let prev,lastNormals
+    for(const [k,[z,r,slope]] of rings.entries()){
       const normals=[]
       const ring=Array.from({length:sectors},(_,i)=>{
         const t=i*Math.PI/(sectors/2)
@@ -92,7 +105,7 @@ export function historical(unit,year,playerHull=false){
         const j=(i+1)%sectors
         const color=i>=sectors/2?0x20292c:i===1&&old?grey:skinColor
         // At the pole only one triangle per sector has area.
-        if(stations[k-1][1]!==0){
+        if(rings[k-1][1]!==0){
           smooth.push(lastNormals[i],lastNormals[j],normals[j])
           tri(color,prev[i],prev[j],ring[j])
         }

@@ -1,0 +1,81 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "7458d5d78ab129a9704eb33f27ddf1e663f53408b260586622996850c90e91a1",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "broadside",
+    "oblique",
+    "restored"
+  ],
+  "errors": [],
+  "ordered": {
+    "warning": "Grounding in 01:13 · Order a shallower depth",
+    "hint": "Paused · Click to preview heading · Space to resume",
+    "clock": "00:00",
+    "t": 0,
+    "depth": "38 m",
+    "helm": "Under keel 62 m\nLimit 165 m\nStress 0%",
+    "alert": "Grounding · +1:13",
+    "cursor": "+1:13 · Depth 111 m",
+    "profile": [
+      "116 m",
+      "116 m",
+      "0 m",
+      "164 m"
+    ]
+  },
+  "predicted": 73,
+  "contact": {
+    "warning": "Grounded · Order a shallower depth",
+    "hint": "Paused · Click to preview heading · Space to resume",
+    "clock": "01:13",
+    "t": 73,
+    "depth": "111 m",
+    "helm": "Grounded\nLimit 164 m\nStress 0%",
+    "alert": "Grounding · Now",
+    "cursor": "Now · Depth 111 m",
+    "profile": [
+      "116 m",
+      "116 m",
+      "0 m",
+      "164 m"
+    ]
+  },
+  "clear": {
+    "warning": "",
+    "hint": "Paused · Click to preview heading · Space to resume",
+    "clock": "02:05",
+    "t": 125,
+    "depth": "63 m",
+    "helm": "Under keel 54 m\nLimit 163 m\nStress 0%",
+    "alert": "",
+    "cursor": "Now · Depth 63 m",
+    "profile": [
+      "68 m",
+      "122 m",
+      "54 m",
+      "163 m"
+    ]
+  },
+  "saved": "[95,1987,125,[[0,\"ocean199-2\",0,\"manual\"],[0,\"depth\",220],[77,\"depth\",0]],3549382288]",
+  "restored": {
+    "warning": "",
+    "hint": "PAUSED · Battle restored",
+    "clock": "02:05",
+    "t": 125,
+    "depth": "63 m",
+    "helm": "Under keel 54 m\nLimit 163 m\nStress 0%",
+    "alert": "",
+    "cursor": "",
+    "profile": [
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  "passed": true
+}

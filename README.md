@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.213 · [Grounding](docs/GROUNDING213.md)** · Check the underside in the exterior view after touching bottom. A heavy scrape can leave a lasting dent even after the crew seals a leak.
+
 **0.212 · [Shared terminal crew](docs/TERMINAL212.md)** · Check the berth queue in Convoy (I) and open Earlier change in Watch (K) to trace a delayed delivery. Older patrol saves may replay differently.
 
 **0.211 · [Exterior repairs](docs/REPAIR211.md)** · Repairs at zero water can keep the corner HUD. Shift+O toggles the full view.
