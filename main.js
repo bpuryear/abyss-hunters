@@ -32,7 +32,7 @@ import {offerMarkup,bookingDue} from './slot-offer.js'
 import {dutyText,dutyEvent,pilotOffer} from './patrol-duty.js'
 import {formationGuide,fixedFormation,fitsFormation,resumeFormation} from './formation.js'
 import {yieldNearOuter,resumedOutlook} from './passage-window.js'
-import {comparePassages,passageMarkup,needsPassageReview} from './passage-review.js'
+import {portTerms,comparePassages,passageMarkup,needsPassageReview} from './passage-review.js'
 import {showMotion} from './motion-reading.js'
 import {civilianSpeed,civilianReport,recentActivity,activity,trafficNotice} from './civilian-report.js'
 import {heatDecision,heatMessage} from './drive.js'
@@ -41,7 +41,7 @@ import {detourOptions,commitDetour,previewHeading,entryText} from './detour-prev
 import {qualityFor} from './graphics.js'
 import {frameMeter} from './frame-meter.js'
 import {adaptiveScale} from './adaptive.js'
-import {pilotTimes} from './return-pilot.js'
+import {exitOffer,pilotTimes} from './return-pilot.js'
 import {convoyEvent} from './convoy.js'
 import {wakePanel,updateWake} from './wake-ui.js'
 import {guardedSave} from './save-lock.js'
@@ -50,7 +50,7 @@ let inputs=[],replacement=null
 function order(state,key,value){
   if(key==='fire'&&state?.single)continueCrew(state,inputs)
   const accepted=simulateOrder(state,key,value)
-  if(state?.single&&(!['survey','card','beat','selectExit','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
+  if(state?.single&&(!['bookExit','survey','card','beat','selectExit','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
   if(['guide','heading','divert','selectExit'].includes(key))plotting=false
   return accepted
 }
@@ -760,7 +760,7 @@ function show(title,html,back='Close',paper=false){
   panel.classList.toggle('war',title==='North Line'||title==='Breakwater')
   const passage=title==='Sound Passage'
   panel.classList.toggle('dispatch-book',passage)
-  panel.classList.toggle('paper',folio||paper||title==='Review heading'||title==='Review course'||title==='Compare exits'||title==='Plan single battle'||title==='North Line'||title==='Breakwater'||title==='Campaign seed'||title==='Battle orders'||passage||title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
+  panel.classList.toggle('paper',folio||paper||title==='Review heading'||title==='Review course'||title==='Compare exits'||title==='Port waits'||title==='Plan single battle'||title==='North Line'||title==='Breakwater'||title==='Campaign seed'||title==='Battle orders'||passage||title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
   if(title==='Battle orders')html='<div class="briefBody">'+html+'</div>'
   panel.innerHTML='<h2>'+title+'</h2>'+html+(back?button('close',back):'')
   if(!panel.open)panel.showModal()
@@ -1235,6 +1235,12 @@ function refresh(){
     routeButton.disabled=!!s.repairing
     if(preview&&!plotting&&!s.repairing)routeButton.setAttribute('aria-keyshortcuts','Q')
     else routeButton.removeAttribute('aria-keyshortcuts')
+    if(s.repairing&&exitOffer(s)){
+      routeButton.disabled=false
+      routeButton.textContent='Port waits [Q]'
+      routeButton.title='Review fixed waits during repair'
+      if(!plotting)routeButton.setAttribute('aria-keyshortcuts','Q')
+    }
     if(isPilot(s.battle.duty)){
       for(const id of ['changeLane','switchLane']){
         const el=act(id)
@@ -1708,11 +1714,14 @@ function cargoBrief(state){
 }
 function singleOrders(){
   if(s.battle.reports166){
-    const b=s.battle
+    const b=s.battle,offer=exitOffer(s)
+    const terms=b.exitBooking?b.traffic[b.exitBooking.lane].name+' booked · '+pilotTimes(b.traffic)+'.':
+      offer?'Before '+clock(offer.until)+' or Fjord’s arrival, whichever comes first, Q lets you book the selected exit. This fixes its hold at 90 s and the other at 210 s for this patrol.':''
     return `<div class="briefLead">Sable · ${regions[b.relief164].name} · 1987 <span>${clock(s.time)} / ${clock(s.deadline)}</span></div>
       <p><strong>${unlocked(b)?'Return to the '+s.goal.name:openingOrders(s)}</strong></p>
       <p>Choose a watch station to request a report. It takes 12 game seconds. The chart shows a contact for three minutes. The contact log keeps the original position and time.</p>
       <p>After the objective, stay inside the gold circle for ${s.goal.hold} uninterrupted seconds. Traffic or switching exits restarts the timer. Press Q to compare exits.</p>
+      ${terms?'<p>'+terms+'</p>':''}
       <p>Home returns the camera to Sable. V changes view. Space pauses or resumes.</p>
       <small>Modern GEBCO 2026 terrain via Seafloor Atlas · Generalized for play</small>`
   }
@@ -2366,8 +2375,22 @@ const actions={
     panel.close()
     refresh()
   },
+  bookExit:()=>{
+    if(!panel.open||!$('passageReview')||!order(s,'bookExit'))return
+    panel.close()
+    refresh()
+  },
   switchLane:()=>{
     if(bookingDue(s))return offerPilot()
+    if(s.repairing&&exitOffer(s)){
+      show('Port waits',`<section id="passageReview">
+        <header>${clock(s.time)} · Repair ${s.repairing}s</header>
+        <p>Current waits · ${pilotTimes(s.battle.traffic)}</p>
+        <p>Exit changes resume after repair. Booking leaves your orders unchanged.</p>
+        <footer>${portTerms(s)}<button data-act="close">Keep waits</button></footer>
+      </section>`,'')
+      return
+    }
     if(!needsPassageReview(s)){order(s,manualOrders(s)?'selectExit':'divert');refresh();return}
     const comparison=comparePassages(s)
     if(!comparison)return
@@ -2680,7 +2703,7 @@ document.onkeydown=e=>{
     return
   }
   // Never let a read-only shortcut fall through to an immediate divert or booking.
-  if(e.code==='KeyQ'&&!e.shiftKey&&s.single&&!plotting&&!s.repairing&&
+  if(e.code==='KeyQ'&&!e.shiftKey&&s.single&&!plotting&&(!s.repairing||exitOffer(s))&&
     needsPassageReview(s)&&!isPilot(s.battle.duty)&&!e.target.closest('select,textarea,input,[contenteditable]')){
     e.preventDefault()
     actions.switchLane()

@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.203 · [Port reservations](PORT203.md)** · Eligible regional patrols can lock waits independently of crew jobs and civilian schedules. Existing saves without a booking retain their outcomes.
+
 **0.202 · [Busy watch](CREW202.md)** · All three concurrent jobs survive a return at 06:15. The recap labels elapsed and remaining time.
 
 **0.201 · [Watch reports](INTERVAL201.md)** · New play removes the rhythm challenge. Older journals replay their original inputs. A second test checks civilian decisions after reload.

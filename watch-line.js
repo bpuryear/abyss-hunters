@@ -123,7 +123,8 @@ export function updateWatchLine(s,$,act,follow,projection,commandLine,reset){
     const crossing=chosen&&s.battle.civilianCrossing
     const holding=chosen&&s.battle.plan.seconds>0
     const timing=s.battle.reports166&&arrived&&!unlocked(s.battle)?' · Inside':holding?' · '+holdStatus(s,info):arrived?(crossing?' · Inside · '+holdStatus(s,info):' · On station'):projected?(eta?' · ETA '+clock(s.time+eta):' · '+entryText(s,projection)):''
-    const booked=s.battle.cargo?.reservedLane===lane
+    const booked=(s.battle.exitBooking?.lane??s.battle.cargo?.reservedLane)===lane
+    const marker=s.battle.exitBooking?' · Booked':' · Pilot'
     const bothLocked=s.battle.cargo?.revisions&&!unlocked(s.battle)
     const locked=chosen&&!unlocked(s.battle)&&!timing&&!via
     el.firstElementChild.textContent=(via?'W1 → ':chosen?'◆ ':'')+(via&&!eta?info.title.split(' ')[0]:info.title)+(locked&&!s.battle.reports166?' · Hold locked':timing)
@@ -168,12 +169,12 @@ export function updateWatchLine(s,$,act,follow,projection,commandLine,reset){
     const heading=el.firstElementChild
     const name=info.title.split(' ')[0]
     if(bothLocked&&!short&&!lost){
-      const route=(chosen?'◆ ':'')+(via?'W1 → ':'')+name+(booked?' · Pilot':'')
+      const route=(chosen?'◆ ':'')+(via?'W1 → ':'')+name+(booked?marker:'')
       const when=projected&&eta?' · '+clock(s.time+eta):''
       heading.textContent=route+' · '+s.battle.traffic[lane].hold+' s'+when+' · Hold locked'
       heading.title='Both holds unlock on mission completion or withdrawal. '+heading.title
     }else if(booked){
-      heading.textContent=heading.textContent.replace(name,name+' · Pilot')
+      heading.textContent=heading.textContent.replace(name,name+marker)
     }
     if(booked)heading.title=('Pilot reserved at '+info.title+'. '+heading.title).trim()
     el.classList.toggle('via',!!via)

@@ -3,6 +3,7 @@ import {pilotTimes} from './return-pilot.js'
 import {clock} from './operations.js'
 
 export function pilotReservation(b){
+  if(b.exitBooking)return b.traffic[b.exitBooking.lane].name+' booked'
   const lane=b.cargo?.reservedLane
   return lane?'Pilot fixed at '+b.traffic[lane].name:''
 }
@@ -15,8 +16,10 @@ export function convoyImpact(s){
   const occupant=convoyAtOuter(s)
   if(b.reports166){
     const exit=t.alternate.name
-    if(occupant)return occupant.name+' in '+exit+(t.diverted?' · Exit closed.':'.')
-    if(b.plan.seconds&&t.diverted)return 'A convoy entering '+exit+' restarts the timer.'
+    const alert=occupant?occupant.name+' in '+exit+(t.diverted?' · Exit closed.':'.'):
+      b.plan.seconds&&t.diverted?'A convoy entering '+exit+' restarts the timer.':''
+    if(b.exitBooking)return [alert,pilotReservation(b),'Current waits · '+pilotTimes(t)].filter(Boolean).join('\n')
+    if(alert)return alert
     if(g?.waitAt<=s.time)return 'Current waits · '+pilotTimes(t)
     if(g?.port197&&g.splitAt&&t.main.hold!==t.alternate.hold){
       if(b.transfer)return 'Pilot moved · '+pilotTimes(t)

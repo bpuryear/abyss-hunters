@@ -1,5 +1,6 @@
 import {exitDistance} from './arrival-status.js'
 import {manualOrders} from './helm-action.js'
+import {exitOffer} from './return-pilot.js'
 import {pilotReservation} from './convoy-impact.js'
 import {unlocked} from './withdrawal.js'
 import {speedLimit} from './speed-limit.js'
@@ -16,7 +17,7 @@ function estimate(s,live,schedule=passageWindows(s),restartSpeed){
   const {projection,finish,noWindow,eta}=projectHold(s,schedule,restartSpeed)
   const {traffic,convoy}=s.battle
   let revised
-  if(s.battle.ocean111&&!s.battle.cargo?.reservedLane&&!s.battle.missedPilot&&convoy.splitAt&&!convoy.arrivedAt&&traffic.main.hold!==traffic.alternate.hold&&!s.battle.plan.seconds){
+  if(s.battle.ocean111&&!s.battle.exitBooking&&!s.battle.cargo?.reservedLane&&!s.battle.missedPilot&&convoy.splitAt&&!convoy.arrivedAt&&traffic.main.hold!==traffic.alternate.hold&&!s.battle.plan.seconds){
     const hold=traffic.diverted?traffic.main.hold:traffic.alternate.hold
     const changed={...s,goal:{...s.goal,hold}}
     // Even an unknown crossing cannot make Sable arrive sooner. Each hold
@@ -164,7 +165,7 @@ export function passageMarkup(s,{current,alternate,speed,heading,limit,lossAt,cr
     ${entry==='No entry'?'<p class="late">No entry by '+clock(s.deadline)+(route===current||exits&&!s.battle.guided?' on current orders.':held?' at the proposed speed.':' if switched.')+'</p>':''}
     ${late?'<p class="late">'+miss+'</p>':''}
     ${timing(route)}
-    ${route.revised?'<p class="'+revisedTone+'">After transfer · '+route.revised.hold+' s · '+afterTransfer(route)+'</p>':''}
+    ${route.revised?'<p class="'+revisedTone+'">'+(s.battle.convoy?.priority?'If Fjord arrives solo':'After transfer')+' · '+route.revised.hold+' s · '+afterTransfer(route)+'</p>':''}
     ${route===current?crewTable(s,crew):''}
   </section>`
   }
@@ -185,6 +186,17 @@ export function passageMarkup(s,{current,alternate,speed,heading,limit,lossAt,cr
     ${exits?`<p>Selecting an exit keeps your heading, speed and depth orders${s.battle.guided?' and releases Auto helm':''}${s.battle.waypoint?' (W1 cleared)':''}.</p>
     <p>${unlocked(s.battle)?'Stay':'After the objective, stay'} inside the selected exit for ${showHolds?'the time shown':s.goal.hold+' s'}. ${current.revised&&s.battle.duty?'Fjord must arrive alone by '+clock(s.battle.convoy.pilotAt)+' to swap holds.':'Stripes mark traffic.'}</p>`:`<p>${command}${s.battle.waypoint?' · clears W1':''}.</p>
     <p>${unlocked(s.battle)?'':'Finish the objective first. '}${showHolds?'Stay inside for the time shown.':'Stay inside for '+s.goal.hold+'&nbsp;s.'} ${reservation?reservation+' even if you switch.':current.revised?(s.battle.ocean112&&s.battle.duty?'Fjord must arrive alone by '+clock(s.battle.convoy.pilotAt)+' to swap holds.':'Fjord’s solo arrival will swap holds unless yours has started.'):'Stripes show traffic. No new damage or delays assumed.'}</p>`}
-    <footer class="${alternate.noWindow?'miss':''}"><small>${resume}</small><button data-act="confirmPassage">${exits?'Select':'Switch to'} ${alternate.lane.title}</button><button data-act="close">Keep ${exits?current.lane.title:'course'}</button></footer>
+    <footer class="${alternate.noWindow?'miss':''}">${portTerms(s)}<small>${resume}</small><button data-act="confirmPassage">${exits?'Select':'Switch to'} ${alternate.lane.title}</button><button data-act="close">Keep ${exits?current.lane.title:'course'}</button></footer>
   </section>`
+}
+
+export function portTerms(s){
+  const offer=exitOffer(s),b=s.battle
+  if(b.exitBooking)return `<div class="portTerms">${pilotReservation(b)} at ${clock(b.exitBooking.time)}. Both holds fixed.</div>`
+  if(!offer)return ''
+  const other=b.traffic[offer.lane==='main'?'alternate':'main'].name
+  return `<div class="portTerms">
+    <button data-act="bookExit" aria-describedby="bookingTerms">Book ${s.goal.name} · 90 s</button>
+    <span id="bookingTerms">Booking sets ${other} to 210 s. Both waits are final, even if Fjord arrives solo.${s.repairing?'':' You can still switch exits.'} Book before ${clock(offer.until)} or Fjord’s arrival, whichever comes first.</span>
+  </div>`
 }

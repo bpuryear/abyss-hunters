@@ -1,0 +1,33 @@
+{
+  "viewport": {
+    "width": 1152,
+    "height": 720
+  },
+  "runs": [
+    {
+      "seed": 7,
+      "baseline": true,
+      "raw": "[95,7,160,[[0,\"ocean199-2\",0,\"manual\"],[159,\"survey\",\"Visual\"]],2159886578]",
+      "current": [
+        210,
+        12
+      ],
+      "helm": [
+        "36",
+        "38",
+        "9"
+      ],
+      "comparison": "Compare exits\nPaused 02:40 → Limit 22:00\nMANUAL COURSE · HOLD 210 S\nEast exit\n5.60 km\n\nTraffic 13:30–15:04\n\nNo entry by 22:00 on current orders.\n\nAfter transfer · 12 s · no full hold\n\nOTHER EXIT · HOLD 12 S\nWest exit\n7.37 km\n\nNo traffic\n\nNo entry by 22:00 on current orders.\n\nConvoy timing uncertain\n\nAfter transfer · 210 s · uncertain\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nAfter the objective, stay inside the selected exit for the time shown. Stripes mark traffic.\n\nEsc keeps paused\nSelect West exit\nKeep East exit",
+      "footer": {
+        "x": 863,
+        "y": 515.34375,
+        "width": 274,
+        "height": 71
+      }
+    }
+  ],
+  "sha256": "139a0a5e46a536f8d957dd0ebbfe1c312a5c56e46e9f750236fc79b41a610668",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "passed": true
+}

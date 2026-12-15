@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.203 · [Port reservations](docs/PORT203.md)** · In regional Open ocean with unequal exit waits, press Q to compare a fixed 90-second hold against the changing pilot schedule. Booking is final. You can still switch exits after booking.
+
 **0.202 · [Busy watch](docs/CREW202.md)** · Continue battle shows the next crew task first. A pending report stays visible on the restored chart even with the sidebar folded.
 
 **0.201 · [Watch reports](docs/INTERVAL201.md)** · The timing game has been retired. Crew reports continue while you work, with the selected exit visible.
