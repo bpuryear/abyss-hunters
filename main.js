@@ -602,8 +602,10 @@ function view(useSea,keepPlot=false){
   act('external').classList.toggle('active',external)
   act('chart').setAttribute('aria-pressed',String(!external))
   act('external').setAttribute('aria-pressed',String(external))
-  if(switching&&prior?.matches('button,[role=button]')&&!prior.getClientRects().length&&!panel.open)
-    act(external?'external':'chart').focus({preventScroll:true})
+  if(switching&&prior?.matches('button,[role=button],select,input')&&!panel.open){
+    if(!prior.getClientRects().length)act(external?'external':'chart').focus({preventScroll:true})
+    else if(document.activeElement!==prior)prior.focus()
+  }
 }
 let seeking=false,stopReason=''
 function cancelSeek(){
@@ -1049,7 +1051,7 @@ function refresh(){
   const recorded=updateRecent(s)
   $('hintText').textContent=(paused?'PAUSED · Space to resume'+(inlineDamage?' · ':''):'')+(inlineDamage||
     (paused?'':external?'Drag to orbit   ·   Scroll to zoom':'Click to steer   ·   Drag to pan   ·   Scroll to zoom'))
-  if(s.single&&paused&&!external&&!inlineDamage)$('hintText').textContent='PAUSED · Click open water to preview heading · Space resumes'
+  if(s.single&&paused&&!external&&!inlineDamage)$('hintText').textContent='Paused · Click to preview heading · Space to resume'
   if(external&&paused&&!inlineDamage)$('hintText').textContent=s.battle?'PAUSED · Space to resume':'PAUSED · '+instruction+'  [V] Chart'
   if(seeking)$('hintText').textContent=rate+'× · Running to next event · N to stop'
   if(paused&&stopReason){
@@ -1072,7 +1074,6 @@ function refresh(){
     s.battle.lastOwn===s.time&&!s.repairing&&!s.battle.patch?.remaining&&
     (support?.tone==='available'||support?.tone==='busy')&&condition(s.battle.own).flooding)
   $('hint').classList.toggle('alarm',!!inlineDamage||paused&&!!stopReason)
-  $('hint').classList.toggle('paused',paused)
   if(s.single){
     const via=!!s.battle.waypoint
     act('waypoint').textContent=plotting?'Cancel · Esc':via?'Move W1':'Add waypoint'
@@ -1605,7 +1606,7 @@ ${canWithdraw(s)&&(failedWatch||c?.state!=='Diverted')?button('askWithdraw','Wit
 <details><summary>Routes and timing</summary>
 ${s.battle.civilianCrossing?'<p>'+(s.battle.ocean110?'Open ocean · Fjord may leave a delayed convoy to meet its pilot at '+clock(s.battle.convoy.pilotAt)+'. Bergen and Puffin then travel together. ':'Convoy crossing · ')+(s.battle.traffic.main.hold!==s.battle.traffic.alternate.hold?'Return holds · '+pilotTimes(s.battle.traffic)+'. '+(c?.reservedLane?'Your pilot stays at the booked exit. ':s.battle.transfer?'Fjord arrived alone. Sable’s pilot has changed exits. ':s.battle.convoy.arrivedAt?'Pilot assignments final. ':'If Fjord arrives alone, Sable’s pilot switches exits. A hold in progress is protected. '):'West exit needs 12 uninterrupted seconds. ')+'Civilian traffic at West exit resets its timer. Next event pauses when Bergen comes within 1.8 km of the circle and when a nearby traffic delay ends. Press I for convoy updates. Crossing times are uncertain while the convoy waits.</p>':''}
 <p>Compare exits pauses the clock. Press Esc to keep your orders. Switching exits resets the timer.</p>
-<p>On the paused chart, click open water to preview a manual heading. Enter steers and Escape cancels. While running, a click steers immediately. The helm instruments always issue orders directly.</p>
+<p>Click an empty spot on the local chart to steer. While paused, the click previews a heading. Enter confirms it and Escape cancels. Click the regional overview to return to the local chart. The helm instruments always issue orders directly.</p>
 <p>On Chart, Add waypoint plots W1 before your return exit. In Open ocean, choose a speed row to preview the turn, exit timer and first cooldown. Confirm to order the route and speed together. Escape keeps your orders. New waypoints default to at least 16 kn. Choose Brake at W1 to release Auto helm and slow to rest on arrival or after passing wide. The preview shows your predicted stop time and distance from W1. Order speed again to resume. The helm turns for the exit when close to W1 or after a missed turn. W1 shows time until the turn. ETA gives projected circle entry on the battle clock under current conditions. Direct skips W1. Manual heading or switching exits clears it.</p>
 <p>Tern can move to hold one return circle. An amber ring marks its approach. A red cross resets your hold. Exit times use the battle clock. The diamond marks your selected route.</p>
 </details>

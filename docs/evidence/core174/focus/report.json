@@ -1,0 +1,57 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "80c307a8d78c758b3360da474a53bf2e54d4c571486a5621513791be4c1c456d",
+  "browser": "156.0.8078.79",
+  "steps": [
+    {
+      "name": "scrub",
+      "expected": "aheadGraph",
+      "focus": "aheadGraph",
+      "exterior": false,
+      "profile": true,
+      "clock": "00:00 / 22:00",
+      "paused": true
+    },
+    {
+      "name": "close profile",
+      "expected": "toggleAhead",
+      "focus": "toggleAhead",
+      "exterior": false,
+      "profile": false,
+      "clock": "00:00 / 22:00",
+      "paused": true
+    },
+    {
+      "name": "before switch",
+      "expected": "openReports",
+      "focus": "openReports",
+      "exterior": false,
+      "profile": false,
+      "clock": "00:00 / 22:00",
+      "paused": true
+    },
+    {
+      "name": "chart to exterior",
+      "expected": "openReports",
+      "focus": "openReports",
+      "exterior": true,
+      "profile": false,
+      "clock": "00:00 / 22:00",
+      "paused": true
+    },
+    {
+      "name": "exterior to chart",
+      "expected": "openReports",
+      "focus": "openReports",
+      "exterior": false,
+      "profile": false,
+      "clock": "00:00 / 22:00",
+      "paused": true
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

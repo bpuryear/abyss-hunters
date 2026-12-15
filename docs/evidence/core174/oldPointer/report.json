@@ -1,0 +1,30 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "c5099e9f0174572e9e112fd011cf21b313f0811f60e16e0622dbe6902106ad96",
+  "browser": "156.0.8078.79",
+  "steps": [],
+  "errors": [],
+  "local": {
+    "before": {
+      "overview": false,
+      "paused": false,
+      "heading": "36",
+      "speed": "9",
+      "depth": "38",
+      "mode": "Sable · Manual helm",
+      "panel": false
+    },
+    "right": {
+      "overview": false,
+      "paused": false,
+      "heading": "102",
+      "speed": "9",
+      "depth": "38",
+      "mode": "Sable · Manual helm",
+      "panel": false
+    }
+  }
+}

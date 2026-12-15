@@ -19,6 +19,47 @@ function setup(t){
 }
 const point={pointerId:1,offsetX:70,offsetY:70}
 
+for(const view of ['local','inset','overview']){
+  test(view+' chart only acts on primary clicks',t=>{
+    const canvas=chartCanvas(t),orders=[]
+    let overview,captures=0
+    canvas.classList.toggle=(name,on)=>{if(name==='overview')overview=on}
+    canvas.setPointerCapture=()=>{captures++}
+    const s=startEncounter(1987,false,0,true,'ocean166-0','manual')
+    const map=chart(canvas,p=>orders.push(p),id=>orders.push(id))
+    const draw=()=>map.draw(s,null,{points:[]})
+    map.adjust('reset',s)
+    if(view==='overview')map.adjust('coast',s)
+    if(view==='inset'){
+      map.setInset(true)
+      canvas.clientWidth=280
+      canvas.clientHeight=180
+    }
+    draw()
+    assert.equal(overview,view==='overview')
+    function click(button,release=button){
+      canvas.onpointerdown({...point,button})
+      canvas.onpointerup({...point,button:release})
+    }
+    for(const button of [1,2,3,4])click(button)
+    assert.equal(captures,0)
+    // A chord can start on the primary button but end on a different one.
+    click(0,2)
+    assert.deepEqual(orders,[])
+    assert.equal(overview,view==='overview')
+    if(overview){
+      click(0)
+      assert.equal(overview,false)
+      assert.deepEqual(orders,[])
+    }
+    click(0)
+    click(undefined)
+    assert.equal(orders.length,2)
+    assert.ok(Number.isFinite(orders[0].x))
+    assert.deepEqual(orders[0],orders[1])
+  })
+}
+
 test('changing inset layout or resizing before release cancels a pending click',t=>{
   const {canvas,map,orders,draw}=setup(t)
   for(const change of [

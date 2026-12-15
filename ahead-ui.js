@@ -27,7 +27,11 @@ export function mountAhead(panel,toggle,refresh){
     graph.setAttribute('aria-valuetext',p.t+' seconds ahead, '+values[2]+' under keel')
     scrubAhead(graph.firstElementChild,points,i)
   }
-  toggle.onclick=()=>{open=!open;refresh()}
+  toggle.onclick=()=>{
+    if(open&&document.activeElement===graph)toggle.focus({preventScroll:true})
+    open=!open
+    refresh()
+  }
   graph.onpointermove=e=>{
     const rect=graph.getBoundingClientRect()
     const i=aheadIndex((e.clientX-rect.left)/rect.width,points)

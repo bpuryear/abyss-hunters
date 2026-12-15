@@ -134,7 +134,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     repaint?.()
   }
   canvas.onpointerdown=e=>{
-    if(drag)return
+    if(drag||(e.button??0)!==0)return
     preview()
     canvas.setPointerCapture(e.pointerId)
     // Keep the intended label if the boat moves before pointer release.
@@ -170,6 +170,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     if(!drag||e.pointerId!==drag.id)return
     const {hit,moved,x,y}=drag
     drag=null
+    if((e.button??0)!==0)return
     // A layout change can precede the next draw, or a fast pan can
     // finish without the browser dispatching an intermediate move.
     if(moved||Math.hypot(e.offsetX-x,e.offsetY-y)>5||canvas.clientWidth!==w||canvas.clientHeight!==h)return

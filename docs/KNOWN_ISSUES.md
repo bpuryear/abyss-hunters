@@ -1,5 +1,7 @@
 # Open risks
 
+- 0.174 The expanded convoy, repair and incident panels can still require scrolling. Returning to the exterior can reset the scroll position. The roster checks cover the default desktop text size. Larger system fonts and long translated strings remain untested.
+
 - 0.173 The exterior sidebar can clip the lower edge of the contact button with the profile open at 720p. The selected forecast time can show a different hull limit from the current helm if damage occurs before that time. Older nonregional patrols and some exit history messages still use “Transit”.
 
 - 0.172 The hull check samples a rectangular envelope. It can report contact before the tapered ends touch the bottom. The largest gap in the static 1,000-pose test was 2.42 m. Wave tilt, heave, sub-cell terrain and contact between ticks can still differ from this estimate. Older journals retain their original rules.

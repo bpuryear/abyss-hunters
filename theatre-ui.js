@@ -133,10 +133,11 @@ export function renderUnits(s,focusId,$,act){
   })
   act('foeCam').disabled=!selected
   if(!selected){
-    act('foeCam').textContent='No contact selected'
+    act('foeCam').textContent=b.reports166?'Contact':'No contact selected'
     act('foeCam').classList.toggle('active',false)
     const action=act('fire')
     action.disabled=true
+    if(b.reports166&&s.contacts.length)action.hidden=true
     action.textContent=s.contacts.length?'Select a contact':'No contacts reported'
     return
   }

@@ -72,10 +72,37 @@ try{
     log[name]={watch:await watch(),units:await p.innerText('#unitList'),reports:await p.innerText('#surveyStations'),clock:await p.innerText('#clock')}
     await shot(name)
   }
+  const layout=async name=>{
+    await tick(300)
+    await shot(name)
+    log[name]=await p.evaluate(()=>{
+      const panel=document.querySelector('#battle')
+      const r=panel.getBoundingClientRect()
+      const rows=[...panel.querySelectorAll('#unitList button')]
+      const controls=[...panel.querySelectorAll('#cameras button,#surveyStations button,#unitList button,#faults,[data-act=fire]')].filter(e=>e.offsetHeight)
+      const clipped=controls.filter(el=>{
+        const box=el.getBoundingClientRect()
+        return box.bottom>r.bottom||box.top<r.top||box.right>r.right||box.left<r.left||
+          !el.contains(document.elementFromPoint(box.x+box.width/2,box.bottom-3))
+      }).map(el=>el.innerText)
+      return {rows:rows.length,clipped,scroll:panel.scrollHeight-panel.clientHeight,
+        heights:rows.map(e=>e.offsetHeight),wide:rows.filter(row=>[row,...row.children].some(el=>el.scrollWidth>el.clientWidth+1)).map(el=>el.innerText)}
+    })
+  }
   await capture('start')
+  if(process.env.LAYOUT){
+    await click('#toggleAhead')
+    await layout('single')
+    await click('#toggleAhead')
+  }
   assert.equal(await count(),1)
   assert.match(await watch(),/your boat/i)
   await act('chart')
+  if(process.env.LAYOUT){
+    await tick(300)
+    log.pauseLines=await p.locator('#hintText').evaluate(e=>e.getClientRects().length)
+    await shot('paused')
+  }
   if(process.env.CHECK_LABELS){
     await tick(300)
     const name=await p.innerText('#unitList button span')
@@ -148,6 +175,21 @@ try{
     assert.match(log.complete.reports,/All current/)
   }
   assert.equal(await p.locator('#surveyStations button:disabled').count(),4)
+  if(process.env.LAYOUT){
+    await act('external')
+    await layout('full')
+    await click('#toggleAhead')
+    await layout('profile')
+    if(process.env.LAYOUT==='check'){
+      assert.equal(log.pauseLines,1)
+      assert.equal(log.single.rows,1)
+      assert.equal(log.profile.rows,5)
+      for(const state of [log.single,log.full,log.profile]){
+        assert.deepEqual(state.clipped,[])
+        assert.deepEqual(state.wide,[])
+      }
+    }
+  }
   assert.deepEqual(log.errors,[])
   log.passed=true
 }finally{

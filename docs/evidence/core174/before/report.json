@@ -1,0 +1,98 @@
+{
+  "viewport": {
+    "width": 1152,
+    "height": 720
+  },
+  "sha256": "c5099e9f0174572e9e112fd011cf21b313f0811f60e16e0622dbe6902106ad96",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "start",
+    "single",
+    "paused",
+    "contact",
+    "observer",
+    "expired",
+    "complete",
+    "full",
+    "profile"
+  ],
+  "errors": [],
+  "start": {
+    "watch": "YOUR BOAT · SABLEVIEW 273° W\nAll clear · Length 85 m",
+    "units": "Traffic\nRoyal Viking Star\n8.44 km",
+    "reports": "Sable · Watch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nChoose a station for a report",
+    "clock": "00:00 / 22:00"
+  },
+  "single": {
+    "rows": 1,
+    "clipped": [
+      "Select a contact"
+    ],
+    "scroll": 18,
+    "heights": [
+      22
+    ],
+    "wide": []
+  },
+  "pauseLines": 2,
+  "contact": {
+    "watch": "Your boat · SableView 273° WReturn to Sable [Home]All clear · Length 85 m",
+    "units": "Kelda\nBoris Chilikin\n03:00\n18.10 km\nTraffic\nRoyal Viking Star\n8.37 km",
+    "reports": "Sable · Watch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar",
+    "clock": "00:12 / 22:00"
+  },
+  "observer": {
+    "watch": "OBSERVING AI · KELDAVIEW 329° NW\nReturn to Sable [Home]\nUnder way · Length 162 m",
+    "units": "Kelda\nBoris Chilikin\n03:00\n18.10 km\nTraffic\nRoyal Viking Star\n8.37 km",
+    "reports": "Sable · Watch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Kelda reported",
+    "clock": "00:12 / 22:00"
+  },
+  "expired": {
+    "watch": "Observing AI · KeldaView 329° NWReturn to Sable [Home]Under way · Length 162 m",
+    "units": "Traffic\nRoyal Viking Star\n7.28 km",
+    "reports": "Sable · Watch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar",
+    "clock": "03:24 / 22:00"
+  },
+  "complete": {
+    "watch": "Your boat · SableView 272° WReturn to Sable [Home]All clear · Length 85 m",
+    "units": "◆ Petrel\nVictor III\n03:00\n12.22 km\nKelda\nBoris Chilikin\n02:48\n18.21 km\nSkeld\nKola wharf\n02:36\n15.02 km\nTern\nKrivak I\n02:24\n15.19 km\nTraffic\nRoyal Viking Star\n7.01 km",
+    "reports": "Sable · Watch\nAll current\nContact log\nSonar\nPeriscope\nVisual\nRadar",
+    "clock": "04:12 / 22:00"
+  },
+  "full": {
+    "rows": 5,
+    "clipped": [
+      "Select a contact"
+    ],
+    "scroll": 74,
+    "heights": [
+      36,
+      36,
+      36,
+      36,
+      22
+    ],
+    "wide": []
+  },
+  "profile": {
+    "rows": 5,
+    "clipped": [
+      "Kelda\nBoris Chilikin\n02:48\n18.21 km",
+      "Skeld\nKola wharf\n02:36\n15.02 km",
+      "Tern\nKrivak I\n02:24\n15.19 km",
+      "Traffic\nRoyal Viking Star\n7.01 km",
+      "Sable · All clear",
+      "Select a contact"
+    ],
+    "scroll": 203,
+    "heights": [
+      36,
+      36,
+      36,
+      36,
+      22
+    ],
+    "wide": []
+  },
+  "passed": true
+}

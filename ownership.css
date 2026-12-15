@@ -36,3 +36,25 @@
 #game #battle #unitList time:not([hidden]){font:12px var(--mono);text-align:right;color:#9bded6}
 #game #battle #unitList time.ending:not([hidden]){color:#ffce83;text-decoration:underline}
 #game #battle #unitList time:not([hidden])::after{content:" left";font:12px var(--display)}
+
+/* A timed report needs a fourth column in the exterior roster as well. */
+#game.single.exterior:not(.combat):not(.photo) #stage #battle:has(#surveyStations:not([hidden])){
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  & #faults.sound{display:none}
+  &:has(#unitList time:not([hidden])){width:min(40vw,max(310px,17.5rem))}
+  & #unitList button:has(time:not([hidden])){
+    grid-template-columns:64px minmax(0,1fr) 68px 62px;
+    column-gap:3px;
+    padding-inline:2px
+  }
+  & #unitList time{white-space:nowrap}
+}
+@media(max-height:820px){
+  #game.single.exterior:not(.combat):not(.photo) #stage #battle:has(#surveyStations:not([hidden])){
+    & #liveLeg p{margin-block:3px;font-size:13px}
+    & #surveyStations{margin-block:2px;padding-block:3px}
+    & #surveyStations button{margin-block:2px;padding-block:4px}
+    & #cameras button{padding-block:4px}
+  }
+}

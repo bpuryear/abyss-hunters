@@ -406,7 +406,7 @@ dialog.paper.war:has(.met){width:min(94vw,1010px);padding:1rem 1.5rem}
 @media(max-width:1210px){
   #top:has([data-act=nextEvent]:not([hidden])) .nameplate svg{display:none}
 }
-#map.overview:not([hidden])~#hint:not(.alarm,.paused){display:none}
+#map.overview:not([hidden])~#hint:not(.alarm){display:none}
 @media(max-height:800px){
   #battle:has(#traffic:not([hidden])) .stamp{padding:.2rem 0}
   #battle:has(#traffic:not([hidden])) #report{margin:.16rem 0}

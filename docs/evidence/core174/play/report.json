@@ -1,0 +1,87 @@
+{
+  "viewport": {
+    "width": 1152,
+    "height": 720
+  },
+  "sha256": "80c307a8d78c758b3360da474a53bf2e54d4c571486a5621513791be4c1c456d",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "start",
+    "single",
+    "paused",
+    "contact",
+    "observer",
+    "expired",
+    "complete",
+    "full",
+    "profile"
+  ],
+  "errors": [],
+  "start": {
+    "watch": "YOUR BOAT · SABLEVIEW 273° W\nAll clear · Length 85 m",
+    "units": "Traffic\nRoyal Viking Star\n8.44 km",
+    "reports": "Watch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar",
+    "clock": "00:00 / 22:00"
+  },
+  "single": {
+    "rows": 1,
+    "clipped": [],
+    "scroll": 0,
+    "heights": [
+      22
+    ],
+    "wide": []
+  },
+  "pauseLines": 1,
+  "contact": {
+    "watch": "Your boat · SableView 273° WReturn to Sable [Home]All clear · Length 85 m",
+    "units": "Kelda\nBoris Chilikin\n03:00\n18.10 km\nTraffic\nRoyal Viking Star\n8.37 km",
+    "reports": "Watch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar",
+    "clock": "00:12 / 22:00"
+  },
+  "observer": {
+    "watch": "OBSERVING AI · KELDAVIEW 329° NW\nReturn to Sable [Home]\nUnder way · Length 162 m",
+    "units": "Kelda\nBoris Chilikin\n03:00\n18.10 km\nTraffic\nRoyal Viking Star\n8.37 km",
+    "reports": "Watch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Kelda reported",
+    "clock": "00:12 / 22:00"
+  },
+  "expired": {
+    "watch": "Observing AI · KeldaView 329° NWReturn to Sable [Home]Under way · Length 162 m",
+    "units": "Traffic\nRoyal Viking Star\n7.28 km",
+    "reports": "Watch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar",
+    "clock": "03:24 / 22:00"
+  },
+  "complete": {
+    "watch": "Your boat · SableView 272° WReturn to Sable [Home]All clear · Length 85 m",
+    "units": "◆ Petrel\nVictor III\n03:00\n12.22 km\nKelda\nBoris Chilikin\n02:48\n18.21 km\nSkeld\nKola wharf\n02:36\n15.02 km\nTern\nKrivak I\n02:24\n15.19 km\nTraffic\nRoyal Viking Star\n7.01 km",
+    "reports": "Watch\nAll current\nContact log\nSonar\nPeriscope\nVisual\nRadar",
+    "clock": "04:12 / 22:00"
+  },
+  "full": {
+    "rows": 5,
+    "clipped": [],
+    "scroll": 0,
+    "heights": [
+      22,
+      22,
+      22,
+      22,
+      22
+    ],
+    "wide": []
+  },
+  "profile": {
+    "rows": 5,
+    "clipped": [],
+    "scroll": 44,
+    "heights": [
+      22,
+      22,
+      22,
+      22,
+      22
+    ],
+    "wide": []
+  },
+  "passed": true
+}

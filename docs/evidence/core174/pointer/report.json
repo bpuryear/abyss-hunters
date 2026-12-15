@@ -1,0 +1,83 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "80c307a8d78c758b3360da474a53bf2e54d4c571486a5621513791be4c1c456d",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "local",
+    "overview",
+    "preview"
+  ],
+  "errors": [],
+  "local": {
+    "before": {
+      "overview": false,
+      "paused": false,
+      "heading": "36",
+      "speed": "9",
+      "depth": "38",
+      "mode": "Sable · Manual helm",
+      "panel": false
+    },
+    "right": {
+      "overview": false,
+      "paused": false,
+      "heading": "36",
+      "speed": "9",
+      "depth": "38",
+      "mode": "Sable · Manual helm",
+      "panel": false
+    },
+    "middle": {
+      "overview": false,
+      "paused": false,
+      "heading": "36",
+      "speed": "9",
+      "depth": "38",
+      "mode": "Sable · Manual helm",
+      "panel": false
+    }
+  },
+  "overview": {
+    "before": {
+      "overview": true,
+      "paused": false,
+      "heading": "36",
+      "speed": "9",
+      "depth": "38",
+      "mode": "Sable · Manual helm",
+      "panel": false
+    },
+    "right": {
+      "overview": true,
+      "paused": false,
+      "heading": "36",
+      "speed": "9",
+      "depth": "38",
+      "mode": "Sable · Manual helm",
+      "panel": false
+    },
+    "middle": {
+      "overview": true,
+      "paused": false,
+      "heading": "36",
+      "speed": "9",
+      "depth": "38",
+      "mode": "Sable · Manual helm",
+      "panel": false
+    }
+  },
+  "preview": "Paused · 00:01 · Sable\nCurrent order\n036°\nProposed heading\n102°\n\nSpeed order stays at 9 kn.\n\nEnter to steer. Esc keeps the current course.\n\nKeep course\nSteer 102°",
+  "live": {
+    "overview": false,
+    "paused": false,
+    "heading": "102",
+    "speed": "9",
+    "depth": "38",
+    "mode": "Sable · Manual helm",
+    "panel": false
+  },
+  "passed": true
+}

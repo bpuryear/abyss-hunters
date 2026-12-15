@@ -36,7 +36,7 @@ function mountSurvey(){
   panel.id='surveyStations'
   panel.hidden=true
   panel.setAttribute('aria-label','Observation stations aboard Sable')
-  panel.innerHTML=`<div><b>Sable · Watch</b><small></small></div>
+  panel.innerHTML=`<div><b>Watch</b><small></small></div>
     <div role="group" aria-label="Choose observation station">
       <button type="button">Sonar</button>
       <button type="button">Periscope</button>
@@ -70,7 +70,8 @@ function mountSurvey(){
       b.discovery||(b.reports166?'Choose a station for a report':'Choose a station for a 12 s report')
     // Completed reports already appear in the timestamped chart history.
     const archived=!!(inSidebar&&b.reports166&&b.discovery&&b.discovery!=='All reports received'&&!remaining)
-    if(report.hidden!==archived)report.hidden=archived
+    const hidden=archived||!!(b.reports166&&!remaining&&!b.discovery)
+    if(report.hidden!==hidden)report.hidden=hidden
     if(report.textContent!==message)report.textContent=message
     for(const button of buttons){
       const disabled=!!observation||complete||!!s.result
