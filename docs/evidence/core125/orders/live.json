@@ -1,0 +1,77 @@
+{
+  "sha256": "76580957d613cf632cbe66a0148325a23bf196b31862fd631925d7ce912634dd",
+  "chromium": "156.0.8078.79",
+  "errors": [],
+  "states": [
+    {
+      "seed": 6,
+      "name": "relief",
+      "clock": "01:00 / 22:00",
+      "current": "RELIEF · WITHIN 900 M [W]\n03:00 · 834 m · Pass",
+      "next": "Auto North · 16 kn\nA\n03:00 · Miss · 1234 m",
+      "speed": "9",
+      "mode": "Manual helm",
+      "overflow": 0
+    },
+    {
+      "seed": 6,
+      "name": "relief-auto",
+      "clock": "01:00 / 22:00",
+      "current": "RELIEF · WITHIN 900 M [W]\n03:00 · 1234 m · Miss",
+      "next": "Release Auto\nA\n03:00 · Miss · 1234 m",
+      "speed": "16",
+      "mode": "Auto helm · North",
+      "overflow": 0
+    },
+    {
+      "seed": 3,
+      "name": "recall",
+      "clock": "01:00 / 22:00",
+      "current": "RECALL · BEYOND 900 M [W]\n03:00 · 834 m · Miss",
+      "next": "Auto North · 16 kn\nA\n03:00 · Pass · 1242 m",
+      "speed": "9",
+      "mode": "Manual helm",
+      "overflow": 0
+    },
+    {
+      "seed": 3,
+      "name": "recall-auto",
+      "clock": "01:00 / 22:00",
+      "current": "RECALL · BEYOND 900 M [W]\n03:00 · 1242 m · Pass",
+      "next": "Release Auto\nA\n03:00 · Pass · 1242 m",
+      "speed": "16",
+      "mode": "Auto helm · North",
+      "overflow": 0
+    },
+    {
+      "seed": 9,
+      "name": "waypoint",
+      "clock": "03:00 / 22:00",
+      "current": "SABLE · AUTO · 0 KN SET\nNorth · No entry by 22:00",
+      "next": "Resume W1 · 16 kn\nA\nStop at W1",
+      "speed": "0",
+      "mode": "Auto helm · W1 brake",
+      "overflow": 0
+    },
+    {
+      "seed": 9,
+      "name": "resume",
+      "clock": "03:00 / 22:00",
+      "current": "SABLE · AUTO · 16 KN SET\nNorth · No entry by 22:00",
+      "next": "Release Auto · clear W1\nA\nKeep 142° · 16 kn",
+      "speed": "16",
+      "mode": "Auto helm · W1 brake",
+      "overflow": 0
+    },
+    {
+      "seed": 9,
+      "name": "release",
+      "clock": "03:00 / 22:00",
+      "current": "SABLE · MANUAL · 16 KN SET\nNorth · No entry by 22:00",
+      "next": "Auto North · 16 kn\nA\nDirect to passage",
+      "speed": "16",
+      "mode": "Manual helm",
+      "overflow": 0
+    }
+  ]
+}

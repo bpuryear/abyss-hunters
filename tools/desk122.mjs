@@ -54,6 +54,7 @@ try{
     await tick()
     const state=await p.evaluate(()=>{
       const q=s=>document.querySelector(s)
+      const watchHelm=q('[data-act=watchHelm]:not([hidden])')
       const tags=[...document.querySelectorAll('#formationLabels [data-ship]')].filter(el=>el.getClientRects().length).map(el=>{
         const r=el.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2
         return {ship:el.dataset.ship,x,y,leader:parseFloat(el.style.getPropertyValue('--leader')),clear:el.contains(document.elementFromPoint(x,y))}
@@ -65,12 +66,12 @@ try{
         return {text:el.innerText,clear:el.contains(hit),clipped:el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1||rect.y<strip.y-1||rect.bottom>strip.bottom+1||rect.x<0||rect.right>innerWidth}
       }
       return {
-        event:inspect(event),actions:['cuts','changeLane','fold'].map(name=>{
+        event:inspect(event),actions:[watchHelm?'watchHelm':'cuts','changeLane','fold'].map(name=>{
           const el=q('[data-act='+name+']')
           return [name,inspect(el).clear]
         }),folded:q('#game').classList.contains('folded'),read:q('#readShip').value,
         orders:{time:q('#clock').innerText,rate:q('[data-rate].active').dataset.rate,
-          helm:['heading','speed','depth'].map(id=>q('#'+id).value),guide:q('[data-act=guide]').textContent},
+          helm:['heading','speed','depth'].map(id=>q('#'+id).value),guide:(watchHelm||q('[data-act=guide]')).textContent},
         scroll:q('#battle').scrollHeight-q('#battle').clientHeight,bottom:q('#groupWatch').getBoundingClientRect().bottom,reportOverflow:q('#shipReading').scrollWidth-q('#shipReading').clientWidth,notice:q('#trafficNotice').innerText,report:q('#shipReading').innerText,cuts:q('[data-act=cuts]').innerText,watch:q('#watch').innerText,tags,inset:q('#map').getBoundingClientRect().width,
         selected:q('#groupWatch [data-member][aria-pressed=true]')?.dataset.member,
         button:mode.innerText,overflow:mode.scrollWidth-mode.clientWidth,
@@ -115,7 +116,7 @@ try{
   const folded=await shot('folded')
   assert.ok(folded.folded)
   if(process.env.RECOVER){
-    await click(act('foldGuide'))
+    await click(act(await p.isVisible('[data-act=watchHelm]')?'watchHelm':'foldGuide'))
     summary.guide=await p.innerText('[data-act=watchEvent]')
     console.log(summary.guide)
     assert.match(summary.guide,/Sable.*Auto.*16 kn.*North.*20:56/is)

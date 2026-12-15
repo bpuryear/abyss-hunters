@@ -1,3 +1,4 @@
+import {sealedHelm,watchHelm} from './helm-action.js'
 import {stationReview} from './station-review.js'
 import {commandWatch} from './command-watch.js'
 import {drawOcean} from './ocean-choice.js'
@@ -546,6 +547,10 @@ function start(state,restored=null){
   $('game').classList.toggle('wide',!!state.single&&prefs.wideInset===true)
   setCompactHelm(!!state.single&&compactWidth.matches&&prefs.compactHelm===true)
   $('game').classList.toggle('single',!!state.single)
+  const sealed=sealedHelm(state)
+  act('watchHelm').hidden=!sealed
+  act('cuts').hidden=sealed
+  $('game').classList.toggle('sealedHelm',sealed)
   $('readShip').value=''
   chartMember=null;focusId=null;selectedId=state.battle?.selected??null;s=state;paused=!!restored;rate=1;acc=0;meter.reset();adaptive.reset();last=performance.now()
   $('mission').textContent=s.single?'Norwegian Sea':missionName(s)
@@ -956,7 +961,8 @@ function refresh(){
       $('hintText').textContent=draft.goal?'Next 6 min · Gold proposed · Dotted current':'PREVIEW · Gold proposal · Dotted current track'
       $('plotNotice').hidden=true
     }
-    map.draw(s,selectedId,projection,external?focusId:chartMember??focusId,external&&draft?.goal?null:draft,!external&&!!chartMember)
+    const chartProjection=commandLine?.station?{...projection,check:commandLine.fix}:projection
+    map.draw(s,selectedId,chartProjection,external?focusId:chartMember??focusId,external&&draft?.goal?null:draft,!external&&!!chartMember)
   }
 }
 function relayDepth(){
@@ -1010,6 +1016,20 @@ function routeOrders(b,projection){
     stopped&&!b.secured&&(b.duty?.mode==='berth'||b.duty?.permit==='outer')&&s.time>=60?
       (b.guided?'Resume':'Auto')+' 16 kn · Watch at risk':
     b.guided&&!stopped?'Release helm assistance':(s.single&&!b.secured?'Head early to ':'Run to ')+g.name+' · '+(b.drive?.cooldown?'Cooling':Math.max(s.targetSpeed,16)+' kn')
+  if(sealedHelm(s)){
+    const action=watchHelm(s)
+    const button=act('watchHelm')
+    button.disabled=!action?.key
+    if(!action)return
+    const {station,detail,text}=action
+    const effect=station?'03:00 · '+(station.passes?'Pass':'Miss')+' · '+Math.ceil(station.gap)+' m':detail
+    button.firstElementChild.textContent=text
+    button.lastElementChild.textContent=effect
+    button.classList.toggle('miss',!!station&&!station.passes)
+    button.title=text+' · '+detail+(station?' · '+effect:'')+(action.key?' [A]':'')
+    button.setAttribute('aria-label',button.title)
+    return
+  }
   for(const button of [act('course'),act('guide'),act('foldGuide')]){
     button.classList.toggle('nextLeg',next)
     button.textContent=text
@@ -1883,6 +1903,13 @@ const actions={
       refresh()
     }
   },
+  watchHelm:()=>{
+    const action=watchHelm(s)
+    if(!action?.key)return
+    cancelSeek()
+    order(s,action.key,action.value)
+    refresh()
+  },
   guide:guideOrder,
   course:()=>{
     if(s.battle?.plan)return guideOrder()
@@ -2108,6 +2135,12 @@ document.onkeydown=e=>{
   if(!s||panel.open||e.repeat||s.result)return
   if(photo){
     if(['Escape','KeyP'].includes(e.code)){e.preventDefault();setPhoto(false)}
+    return
+  }
+  if(e.code==='KeyA'&&sealedHelm(s)&&!plotting&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey&&
+    !e.target.closest('select,textarea,input:not([type=range]),[contenteditable]')){
+    e.preventDefault()
+    actions.watchHelm()
     return
   }
   if(e.code==='KeyR'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!plotting&&(external?formationOrigin:chartOrigin)){

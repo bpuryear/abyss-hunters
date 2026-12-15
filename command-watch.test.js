@@ -52,6 +52,7 @@ function checkStation(s,passes){
   assert.equal(line.tone,passes?'normal':'warning')
   while(!s.result&&s.time<180)step(s)
   assert.equal(s.time,180)
+  assert.deepEqual(line.fix,{x:s.x,y:s.y})
   assert.equal(line.gap,Math.hypot(s.x-s.battle.duty.x,s.y-s.battle.duty.y))
   assert.equal(!!s.battle.secured,passes)
   assert.equal(stationWatch(s),undefined)

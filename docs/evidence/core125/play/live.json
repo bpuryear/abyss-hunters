@@ -1,0 +1,360 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "76580957d613cf632cbe66a0148325a23bf196b31862fd631925d7ce912634dd",
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "steps": [
+    {
+      "name": "chart",
+      "stripTop": 557.609375,
+      "clock": "02:59 / 22:00",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "event": "SABLE · MANUAL · 9 KN SET\nNorth · No entry by 22:00",
+      "folded": false,
+      "buttons": [
+        {
+          "rect": [
+            300.28125,
+            561.609375,
+            188,
+            38
+          ],
+          "act": "watchHelm",
+          "label": "Auto North · 16 kn\nA\nDirect to passage",
+          "usable": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "chart-closed",
+      "stripTop": 557.609375,
+      "clock": "02:59 / 22:00",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "event": "SABLE · MANUAL · 9 KN SET\nNorth · No entry by 22:00",
+      "folded": false,
+      "buttons": [
+        {
+          "rect": [
+            300.28125,
+            561.609375,
+            188,
+            38
+          ],
+          "act": "watchHelm",
+          "label": "Auto North · 16 kn\nA\nDirect to passage",
+          "usable": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "chart-auto",
+      "stripTop": 557.609375,
+      "clock": "02:59 / 22:00",
+      "helm": [
+        "17",
+        "16",
+        "38"
+      ],
+      "event": "SABLE · AUTO · 16 KN SET\nNorth · Est. hold end 19:13",
+      "folded": false,
+      "buttons": [
+        {
+          "rect": [
+            300.28125,
+            561.609375,
+            188,
+            38
+          ],
+          "act": "watchHelm",
+          "label": "Release Auto\nA\nKeep 017° · 16 kn",
+          "usable": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "chart-manual",
+      "stripTop": 557.609375,
+      "clock": "02:59 / 22:00",
+      "helm": [
+        "17",
+        "16",
+        "38"
+      ],
+      "event": "SABLE · MANUAL · 16 KN SET\nNorth · No hold by 22:00",
+      "folded": false,
+      "buttons": [
+        {
+          "rect": [
+            300.28125,
+            561.609375,
+            188,
+            38
+          ],
+          "act": "watchHelm",
+          "label": "Auto North · 16 kn\nA\nDirect to passage",
+          "usable": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "chart-restored",
+      "stripTop": 557.609375,
+      "clock": "02:59 / 22:00",
+      "helm": [
+        "17",
+        "16",
+        "38"
+      ],
+      "event": "SABLE · AUTO · 16 KN SET\nNorth · Est. hold end 19:13",
+      "folded": false,
+      "buttons": [
+        {
+          "rect": [
+            300.28125,
+            561.609375,
+            188,
+            38
+          ],
+          "act": "watchHelm",
+          "label": "Release Auto\nA\nKeep 017° · 16 kn",
+          "usable": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "chart-departure",
+      "stripTop": 557.609375,
+      "clock": "02:59 / 22:00",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "event": "SABLE · MANUAL · 9 KN SET\nNorth · No entry by 22:00",
+      "folded": false,
+      "buttons": [
+        {
+          "rect": [
+            300.28125,
+            561.609375,
+            188,
+            38
+          ],
+          "act": "watchHelm",
+          "label": "Auto North · 16 kn\nA\nDirect to passage",
+          "usable": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "folded",
+      "stripTop": 557.609375,
+      "clock": "02:59 / 22:00",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "event": "SABLE · MANUAL · 9 KN SET\nNorth · No entry by 22:00",
+      "folded": true,
+      "buttons": [
+        {
+          "rect": [
+            300.28125,
+            561.609375,
+            188,
+            38
+          ],
+          "act": "watchHelm",
+          "label": "Auto North · 16 kn\nA\nDirect to passage",
+          "usable": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "folded-closed",
+      "stripTop": 557.609375,
+      "clock": "02:59 / 22:00",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "event": "SABLE · MANUAL · 9 KN SET\nNorth · No entry by 22:00",
+      "folded": true,
+      "buttons": [
+        {
+          "rect": [
+            300.28125,
+            561.609375,
+            188,
+            38
+          ],
+          "act": "watchHelm",
+          "label": "Auto North · 16 kn\nA\nDirect to passage",
+          "usable": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "folded-auto",
+      "stripTop": 557.609375,
+      "clock": "02:59 / 22:00",
+      "helm": [
+        "17",
+        "16",
+        "38"
+      ],
+      "event": "SABLE · AUTO · 16 KN SET\nNorth · Est. hold end 19:13",
+      "folded": true,
+      "buttons": [
+        {
+          "rect": [
+            300.28125,
+            561.609375,
+            188,
+            38
+          ],
+          "act": "watchHelm",
+          "label": "Release Auto\nA\nKeep 017° · 16 kn",
+          "usable": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "folded-manual",
+      "stripTop": 557.609375,
+      "clock": "02:59 / 22:00",
+      "helm": [
+        "17",
+        "16",
+        "38"
+      ],
+      "event": "SABLE · MANUAL · 16 KN SET\nNorth · No hold by 22:00",
+      "folded": true,
+      "buttons": [
+        {
+          "rect": [
+            300.28125,
+            561.609375,
+            188,
+            38
+          ],
+          "act": "watchHelm",
+          "label": "Auto North · 16 kn\nA\nDirect to passage",
+          "usable": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "folded-restored",
+      "stripTop": 557.609375,
+      "clock": "02:59 / 22:00",
+      "helm": [
+        "17",
+        "16",
+        "38"
+      ],
+      "event": "SABLE · AUTO · 16 KN SET\nNorth · Est. hold end 19:13",
+      "folded": true,
+      "buttons": [
+        {
+          "rect": [
+            300.28125,
+            561.609375,
+            188,
+            38
+          ],
+          "act": "watchHelm",
+          "label": "Release Auto\nA\nKeep 017° · 16 kn",
+          "usable": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "folded-departure",
+      "stripTop": 557.609375,
+      "clock": "02:59 / 22:00",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "event": "SABLE · MANUAL · 9 KN SET\nNorth · No entry by 22:00",
+      "folded": true,
+      "buttons": [
+        {
+          "rect": [
+            300.28125,
+            561.609375,
+            188,
+            38
+          ],
+          "act": "watchHelm",
+          "label": "Auto North · 16 kn\nA\nDirect to passage",
+          "usable": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "keyboard": true
+}

@@ -507,7 +507,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
           const status=crossed?'Crossed':Math.ceil(duty.line-reliefShip.y)+' m to go'
           note(1,u,v,'Bergen line · '+status,small,tint,{required:true,side:-1,gap:half+6,start:half})
         }
-        const title=isPilot(duty)&&!duty.permit?'Pilot choice · 01:00':reliefShip&&s.time>=180?'Hold until relief':s.time<60?'Pending · Inside 03:00':recall?'Recall · Outside 03:00':'Relief · Inside 03:00'
+        const title=isPilot(duty)&&!duty.permit?'Pilot choice · 01:00':reliefShip&&s.time>=180?'Hold until relief':s.time<60?(s.battle.ocean112?'Orders at 01:00':'Pending · Inside 03:00'):recall?'Recall · Outside 03:00':'Relief · Inside 03:00'
         note(0,a,b,title,sans,color,{required:true,start:r,gap:Math.max(r+10,26),vertical:-r-18})
       }
     }
@@ -692,6 +692,19 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
         }
       }
       last={x:a,y:b}
+    }
+    // Distinguish the position that counts from the six-minute course.
+    // The exact second need not coincide with a five-second chart sample.
+    if(layout&&projection?.check&&!draft&&!hover){
+      const a=X(projection.check.x),b=Y(projection.check.y)
+      if(Math.hypot(a-x,b-y)>24&&a>8&&a<w-8&&b>28&&b<h-12){
+        c.save()
+        c.lineWidth=2
+        circle(a,b,5,cream,'#0b2425')
+        c.restore()
+        reserve(a,b,7)
+        note(1,a,b,'03:00',small,cream,{side:-1,gap:11,start:5})
+      }
     }
     // Keep the illustrative trace below chart symbols. Only the latest
     // sample gets a marker, with no heading or extension beyond it.

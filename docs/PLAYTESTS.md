@@ -1850,3 +1850,9 @@ A code reviewer reproduced a below-rounding speed on Puffin at 03:03 in Open oce
 ## 0.124 · Assignment and return
 
 [Sealed watch trials](gap51/shore.md). All 627 Node tests passed. Production build and offline smoke passed. At 1280 × 720, an early engine order met #9 Recall. A separate late run forfeited at 02:59, engaged Auto through Compare routes, cleared at 19:13 and retried successfully before the handover. The guide button was hidden in this chart layout. The initial attempt to use it stalled under the frozen browser clock. Both hold durations now remain visible after forfeiture. The matched #3 and #12 Damage tests verified both projections, clicking Repair and reopening the job. Linux Chromium with a controlled clock. No competitive gameplay or Mac timings.
+
+## 0.125 · Helm in reach
+
+[Comparison, projection checks and limits](gap51/steady-helm.md). Corrected the earlier chart diagnosis. The previous chart had a different selector, and the open exterior report really did hide Auto. Replaced Event cuts in the Sealed strip with one conditional helm action. Initial 32 px shift removed. On the final offline hash, 12 states at each chart size (1280 × 720 and 1100 × 720), eight exterior states at 1280 × 720, both dispatches and W1 passed. The unchanged 0.122 recovery scenario also cleared North at 20:56 on the pinned build before adding the station marker. One concurrent screenshot timed out after 15 s. Rerunning with a longer browser timeout completed. 630 Node tests, production build, standalone smoke and 204 projected station branches passed. No player trials or Mac timings.
+
+The main Open ocean encounter retained its Event cuts toggle, camera lock and changing reports at 4× in [the regression run](evidence/core125/main/live.json). The updated offline study passed its link, navigation and download checks.

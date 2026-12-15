@@ -1,0 +1,205 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "d78ca3c985d01ce252ab8aea46a736b034107a3bdb8ce85fe0d6d94633e0a433",
+  "steps": [
+    {
+      "name": "open",
+      "controls": [
+        {
+          "act": "guide",
+          "box": null,
+          "visible": false,
+          "clear": false,
+          "clipped": false,
+          "enabled": true,
+          "text": "Run to North passage · 16 kn"
+        },
+        {
+          "act": "course",
+          "box": null,
+          "visible": false,
+          "clear": false,
+          "clipped": false,
+          "enabled": true,
+          "text": "Run to North passage · 16 kn"
+        },
+        {
+          "act": "foldGuide",
+          "box": null,
+          "visible": false,
+          "clear": false,
+          "clipped": false,
+          "enabled": true,
+          "text": "Run to North passage · 16 kn"
+        }
+      ],
+      "time": "05:32 / 22:00",
+      "rate": "4",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "folded": false,
+      "locked": true,
+      "read": "G1",
+      "report": "Fjord · 05:32 · Paused\n\nCargo liner · 6.30 km from Sable\n\nYielding to traffic since 04:01\n\nFjord solo at pilot by 11:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged.",
+      "event": "SABLE · MANUAL · 9 KN SET\nNorth · No entry by 22:00",
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.61 KM\nNorth → · Sable ← · Camera fixed",
+      "overflow": 0
+    },
+    {
+      "name": "folded",
+      "controls": [
+        {
+          "act": "guide",
+          "box": null,
+          "visible": false,
+          "clear": false,
+          "clipped": false,
+          "enabled": true,
+          "text": "Run to North passage · 16 kn"
+        },
+        {
+          "act": "course",
+          "box": null,
+          "visible": false,
+          "clear": false,
+          "clipped": false,
+          "enabled": true,
+          "text": "Run to North passage · 16 kn"
+        },
+        {
+          "act": "foldGuide",
+          "box": [
+            752.421875,
+            574.609375,
+            200.953125,
+            27
+          ],
+          "visible": true,
+          "clear": true,
+          "clipped": false,
+          "enabled": true,
+          "text": "Run to North passage · 16 kn"
+        }
+      ],
+      "time": "05:32 / 22:00",
+      "rate": "4",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "folded": true,
+      "locked": true,
+      "read": "G1",
+      "report": "Fjord · 05:32 · PausedCargo liner · 6.30 km from SableYielding to traffic since 04:01Fjord solo at pilot by 11:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged.",
+      "event": "SABLE · MANUAL · 9 KN SET\nNorth · No entry by 22:00",
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.61 KM\nNorth → · Sable ← · Camera fixed",
+      "overflow": 0
+    },
+    {
+      "name": "foldedAuto",
+      "controls": [
+        {
+          "act": "guide",
+          "box": null,
+          "visible": false,
+          "clear": false,
+          "clipped": false,
+          "enabled": true,
+          "text": "Release helm assistance"
+        },
+        {
+          "act": "course",
+          "box": null,
+          "visible": false,
+          "clear": false,
+          "clipped": false,
+          "enabled": true,
+          "text": "Release helm assistance"
+        },
+        {
+          "act": "foldGuide",
+          "box": [
+            752.421875,
+            574.609375,
+            176.8125,
+            27
+          ],
+          "visible": true,
+          "clear": true,
+          "clipped": false,
+          "enabled": true,
+          "text": "Release helm assistance"
+        }
+      ],
+      "time": "05:32 / 22:00",
+      "rate": "4",
+      "helm": [
+        "32",
+        "16",
+        "38"
+      ],
+      "folded": true,
+      "locked": true,
+      "read": "G1",
+      "report": "Fjord · 05:32 · PausedCargo liner · 6.30 km from SableYielding to traffic since 04:01Fjord solo at pilot by 11:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged.",
+      "event": "SABLE · AUTO · 16 KN SET\nNorth · Est. hold end 20:56",
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.61 KM\nNorth → · Sable ← · Camera fixed",
+      "overflow": 0
+    },
+    {
+      "name": "restored",
+      "controls": [
+        {
+          "act": "guide",
+          "box": null,
+          "visible": false,
+          "clear": false,
+          "clipped": false,
+          "enabled": true,
+          "text": "Release helm assistance"
+        },
+        {
+          "act": "course",
+          "box": null,
+          "visible": false,
+          "clear": false,
+          "clipped": false,
+          "enabled": true,
+          "text": "Release helm assistance"
+        },
+        {
+          "act": "foldGuide",
+          "box": null,
+          "visible": false,
+          "clear": false,
+          "clipped": false,
+          "enabled": true,
+          "text": "Release helm assistance"
+        }
+      ],
+      "time": "05:32 / 22:00",
+      "rate": "4",
+      "helm": [
+        "32",
+        "16",
+        "38"
+      ],
+      "folded": false,
+      "locked": true,
+      "read": "G1",
+      "report": "Fjord · 05:32 · Paused\n\nCargo liner · 6.30 km from Sable\n\nYielding to traffic since 04:01\n\nFjord solo at pilot by 11:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged.",
+      "event": "SABLE · AUTO · 16 KN SET\nNorth · Est. hold end 20:56",
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.61 KM\nNorth → · Sable ← · Camera fixed",
+      "overflow": 0
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}

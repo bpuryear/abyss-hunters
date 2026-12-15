@@ -2,6 +2,8 @@
 
 Read the [current decision page](brief.md) first. The entries below are historical proposals, in reverse release order. The original 0.51 assessment follows them.
 
+**0.125 · [Helm orders](steady-helm.md)**. Restored Auto while inspecting other ships and added a timed station marker. Test how well the command model transfers to the main encounter.
+
 **0.124 · [Shore relief](shore.md)**. The captain can forfeit the assignment and still attempt a return. Test whether players value that outcome. Two different timing rules still won 190 of 192 standard returns.
 
 **0.123 · [The missing choice](helm-choice.md)**. A simple transfer check won 94 of 96 departures. Prioritize a consequential early commitment over more navigation controls.

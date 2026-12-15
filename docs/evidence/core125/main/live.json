@@ -1,0 +1,187 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "76580957d613cf632cbe66a0148325a23bf196b31862fd631925d7ce912634dd",
+  "steps": [
+    {
+      "name": "fixed",
+      "orders": {
+        "time": "00:00 / 22:00",
+        "rate": "1",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "guide": "Head early to North passage · 16 kn"
+      },
+      "report": "",
+      "cuts": "Event cuts · On",
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.38 KM\nNorth → · Sable ↙ · Camera fixed",
+      "tags": [
+        {
+          "ship": "G1",
+          "x": 844,
+          "y": 459.5,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G2",
+          "x": 608,
+          "y": 276.5,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G3",
+          "x": 489,
+          "y": 455.5,
+          "leader": 0,
+          "clear": true
+        }
+      ],
+      "inset": 332.796875,
+      "button": "View Fjord",
+      "overflow": 0,
+      "formation": true,
+      "locked": true
+    },
+    {
+      "name": "reading",
+      "orders": {
+        "time": "00:00 / 22:00",
+        "rate": "1",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "guide": "Head early to North passage · 16 kn"
+      },
+      "report": "Bergen · 00:00 · Paused\n\nCargo liner · 7.43 km from Sable\n\nUnder way since 00:00\n\nA ship entering Outer resets your Outer hold.",
+      "cuts": "Event cuts · On",
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.38 KM\nNorth → · Sable ↙ · Camera fixed",
+      "tags": [
+        {
+          "ship": "G1",
+          "x": 844,
+          "y": 459.5,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G2",
+          "x": 608,
+          "y": 276.5,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G3",
+          "x": 489,
+          "y": 455.5,
+          "leader": 0,
+          "clear": true
+        }
+      ],
+      "inset": 332.796875,
+      "button": "View Fjord",
+      "overflow": 0,
+      "formation": true,
+      "locked": true
+    },
+    {
+      "name": "later",
+      "orders": {
+        "time": "00:06 / 22:00",
+        "rate": "4",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "guide": "Head early to North passage · 16 kn"
+      },
+      "report": "Bergen · 00:06 · Paused\n\nCargo liner · 7.43 km from Sable\n\nUnder way since 00:00\n\nA ship entering Outer resets your Outer hold.",
+      "cuts": "Event cuts · Off",
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.38 KM\nNorth → · Sable ↙ · Camera fixed",
+      "tags": [
+        {
+          "ship": "G1",
+          "x": 852,
+          "y": 463.5,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G2",
+          "x": 613,
+          "y": 278.5,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G3",
+          "x": 496,
+          "y": 457.5,
+          "leader": 0,
+          "clear": true
+        }
+      ],
+      "inset": 332.796875,
+      "button": "View Fjord",
+      "overflow": 0,
+      "formation": true,
+      "locked": true
+    },
+    {
+      "name": "tug",
+      "orders": {
+        "time": "00:06 / 22:00",
+        "rate": "4",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "guide": "Head early to North passage · 16 kn"
+      },
+      "report": "Puffin · 00:06 · Paused\n\nTug · 6.52 km from Sable\n\nUnder way since 00:00\n\nA ship entering Outer resets your Outer hold.",
+      "cuts": "Event cuts · Off",
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.38 KM\nNorth → · Sable ↙ · Camera fixed",
+      "tags": [
+        {
+          "ship": "G1",
+          "x": 852,
+          "y": 463.5,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G2",
+          "x": 613,
+          "y": 278.5,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G3",
+          "x": 496,
+          "y": 457.5,
+          "leader": 0,
+          "clear": true
+        }
+      ],
+      "inset": 332.796875,
+      "button": "View Fjord",
+      "overflow": 0,
+      "formation": true,
+      "locked": true
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}

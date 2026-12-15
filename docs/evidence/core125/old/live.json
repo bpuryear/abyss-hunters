@@ -1,0 +1,347 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "d78ca3c985d01ce252ab8aea46a736b034107a3bdb8ce85fe0d6d94633e0a433",
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "steps": [
+    {
+      "name": "chart",
+      "clock": "02:59 / 22:00",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "event": "SABLE · MANUAL · 9 KN SET\nNorth · No entry by 22:00",
+      "folded": false,
+      "buttons": [
+        {
+          "rect": [
+            989,
+            168.46875,
+            281,
+            30
+          ],
+          "act": "course",
+          "label": "Run to North passage · 16 kn",
+          "usable": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "chart-closed",
+      "clock": "02:59 / 22:00",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "event": "SABLE · MANUAL · 9 KN SET\nNorth · No entry by 22:00",
+      "folded": false,
+      "buttons": [
+        {
+          "rect": [
+            989,
+            168.46875,
+            281,
+            30
+          ],
+          "act": "course",
+          "label": "Run to North passage · 16 kn",
+          "usable": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "chart-auto",
+      "clock": "02:59 / 22:00",
+      "helm": [
+        "17",
+        "16",
+        "38"
+      ],
+      "event": "SABLE · AUTO · 16 KN SET\nNorth · Est. hold end 19:13",
+      "folded": false,
+      "buttons": [
+        {
+          "rect": [
+            989,
+            168.46875,
+            281,
+            30
+          ],
+          "act": "course",
+          "label": "Release helm assistance",
+          "usable": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "chart-manual",
+      "clock": "02:59 / 22:00",
+      "helm": [
+        "17",
+        "16",
+        "38"
+      ],
+      "event": "SABLE · MANUAL · 16 KN SET\nNorth · No hold by 22:00",
+      "folded": false,
+      "buttons": [
+        {
+          "rect": [
+            989,
+            168.46875,
+            281,
+            30
+          ],
+          "act": "course",
+          "label": "Run to North passage · 16 kn",
+          "usable": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "chart-restored",
+      "clock": "02:59 / 22:00",
+      "helm": [
+        "17",
+        "16",
+        "38"
+      ],
+      "event": "SABLE · AUTO · 16 KN SET\nNorth · Est. hold end 19:13",
+      "folded": false,
+      "buttons": [
+        {
+          "rect": [
+            989,
+            168.46875,
+            281,
+            30
+          ],
+          "act": "course",
+          "label": "Release helm assistance",
+          "usable": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "chart-departure",
+      "clock": "02:59 / 22:00",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "event": "SABLE · MANUAL · 9 KN SET\nNorth · No entry by 22:00",
+      "folded": false,
+      "buttons": [
+        {
+          "rect": [
+            989,
+            168.46875,
+            281,
+            30
+          ],
+          "act": "course",
+          "label": "Run to North passage · 16 kn",
+          "usable": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "folded",
+      "clock": "02:59 / 22:00",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "event": "SABLE · MANUAL · 9 KN SET\nNorth · No entry by 22:00",
+      "folded": true,
+      "buttons": [
+        {
+          "rect": [
+            705.609375,
+            574.609375,
+            200.953125,
+            27
+          ],
+          "act": "foldGuide",
+          "label": "Run to North passage · 16 kn",
+          "usable": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "folded-closed",
+      "clock": "02:59 / 22:00",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "event": "SABLE · MANUAL · 9 KN SET\nNorth · No entry by 22:00",
+      "folded": true,
+      "buttons": [
+        {
+          "rect": [
+            705.609375,
+            574.609375,
+            200.953125,
+            27
+          ],
+          "act": "foldGuide",
+          "label": "Run to North passage · 16 kn",
+          "usable": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "folded-auto",
+      "clock": "02:59 / 22:00",
+      "helm": [
+        "17",
+        "16",
+        "38"
+      ],
+      "event": "SABLE · AUTO · 16 KN SET\nNorth · Est. hold end 19:13",
+      "folded": true,
+      "buttons": [
+        {
+          "rect": [
+            705.609375,
+            574.609375,
+            176.8125,
+            27
+          ],
+          "act": "foldGuide",
+          "label": "Release helm assistance",
+          "usable": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "folded-manual",
+      "clock": "02:59 / 22:00",
+      "helm": [
+        "17",
+        "16",
+        "38"
+      ],
+      "event": "SABLE · MANUAL · 16 KN SET\nNorth · No hold by 22:00",
+      "folded": true,
+      "buttons": [
+        {
+          "rect": [
+            705.609375,
+            574.609375,
+            200.953125,
+            27
+          ],
+          "act": "foldGuide",
+          "label": "Run to North passage · 16 kn",
+          "usable": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "folded-restored",
+      "clock": "02:59 / 22:00",
+      "helm": [
+        "17",
+        "16",
+        "38"
+      ],
+      "event": "SABLE · AUTO · 16 KN SET\nNorth · Est. hold end 19:13",
+      "folded": true,
+      "buttons": [
+        {
+          "rect": [
+            705.609375,
+            574.609375,
+            176.8125,
+            27
+          ],
+          "act": "foldGuide",
+          "label": "Release helm assistance",
+          "usable": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "folded-departure",
+      "clock": "02:59 / 22:00",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "event": "SABLE · MANUAL · 9 KN SET\nNorth · No entry by 22:00",
+      "folded": true,
+      "buttons": [
+        {
+          "rect": [
+            705.609375,
+            574.609375,
+            200.953125,
+            27
+          ],
+          "act": "foldGuide",
+          "label": "Run to North passage · 16 kn",
+          "usable": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}
