@@ -1,6 +1,6 @@
 # A one-second difference at the helm
 
-Open **Plan battle → Dispatch**. Compare [Watch relief](../evidence/core133/1280/relief.jpg) with [Early recall](../evidence/core133/1280/recall.jpg). The boat is already moving. The crew has orders to dive after a minute of surface damage in a gale. One dispatch requires Sable within 900 m of the starting point at 03:00. The other requires her beyond it.
+Open **Scenario setup → Dispatch**. Compare [Watch relief](../evidence/core133/1280/relief.jpg) with [Early recall](../evidence/core133/1280/recall.jpg). The boat is already moving. The crew has orders to dive after a minute of surface damage in a gale. One dispatch requires Sable within 900 m of the starting point at 03:00. The other requires her beyond it.
 
 Move the order time with the slider or the arrow keys. Each row shows Sable at the check if you leave that order in place. The hull column rounds down to the nearest whole percent. Click the order to take over at the selected time. Press Space to run. The crew pauses play at repair completion. Check the clock before resuming speed.
 

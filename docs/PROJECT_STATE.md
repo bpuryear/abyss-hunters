@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+0.139 shows the opening assignment, keeps vertical keyboard movement in one column and holds game time through the first exterior draw. [Opening study](gap51/launch-menu.md). Next test whether an independent commitment changes what the player chooses before the return. Separate the cost of abandoning that commitment from the cost of returning late. Human first-run comprehension and hardware timing remain open.
+
 0.138 revises near-field particles, light shafts and trim audio. [Water study](gap51/drift.md). Three independent internal reviewers preferred the new water and correctly identified both builds’ moving samples. Human motion perception, audio preference and M2 performance remain unverified. Next test slow turns at several depths and give new players a clearer assignment before launch.
 
 0.137 changes only randomized Sealed draws and the route presentation. See [fresh watches](gap51/fresh-watches.md). Both samples produced more consequential transfers and more cases where waiting lost both immediate choices. Simple early comparison still won 125 of 128 held-out busy watches. Test independent obligations and human judgment next.

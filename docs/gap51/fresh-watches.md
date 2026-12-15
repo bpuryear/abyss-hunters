@@ -1,6 +1,6 @@
 # When should Sable turn?
 
-Open **Plan battle → Open ocean → Sealed watch → Roll watch**. A fresh watch now gets a second draw unless the first has both an early appointment and scheduled engine trouble. The second draw stands. This favors situations where a liner may leave its convoy and the port may move a pilot. The selector never checks whether either passage wins. The same departure number reproduces the same watch. Presets, typed numbers, standard battles and existing journals retain their previous rules.
+Open **Scenario setup → Open ocean → Sealed watch → Roll watch**. A fresh watch now gets a second draw unless the first has both an early appointment and scheduled engine trouble. The second draw stands. This favors situations where a liner may leave its convoy and the port may move a pilot. The selector never checks whether either passage wins. The same departure number reproduces the same watch. Presets, typed numbers, standard battles and existing journals retain their previous rules.
 
 ## Before the transfer
 

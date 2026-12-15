@@ -1,0 +1,48 @@
+{
+  "browser": "156.0.8078.79",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "delayMs": 3200,
+  "errors": [],
+  "cases": [
+    {
+      "selectChart": true,
+      "held": {
+        "clock": "00:00",
+        "sea": false,
+        "paused": false
+      },
+      "firstSea": "00:03",
+      "end": {
+        "clock": "00:04",
+        "sea": true,
+        "paused": false
+      }
+    },
+    {
+      "selectChart": false,
+      "held": {
+        "clock": "00:00",
+        "sea": false,
+        "paused": false
+      },
+      "firstSea": "00:00",
+      "end": {
+        "clock": "00:02",
+        "sea": true,
+        "paused": false
+      }
+    }
+  ],
+  "sources": {
+    "/assets/index-VuZAJoNM.js": "425fd323261c6df3eb99f46b8b20f72c12359473fa776f637ac9e531851929e6",
+    "/assets/ocean-7uKKyw2k.js": "ef89218b20415e6aadfdbc7e32a8a351a0e61e8e2bfc20ff8276ce76b22c0112",
+    "/assets/three.core-WDiG7Wi2.js": "44192a80667d41f0e3f1072aa3c8cabba5b8dfddcc9661812c359eb724289af9",
+    "/assets/historical-CSdYqMjJ.js": "f85650a06bc4906579833e3d5e3c38e0a42402ab57539fc6068d93c6a8645923",
+    "/assets/weathering-DFZv3qgl.js": "fbe60d8703b5dd9701d8c620ab58510564342dbe9799f0e030c5a38f04f1b0be",
+    "/assets/three.module-GxCk6da9.js": "72dcfa0e3451222f9a0e92b011728b7ddaf306ed8548b485924e4d3e226f477a"
+  },
+  "pass": true
+}

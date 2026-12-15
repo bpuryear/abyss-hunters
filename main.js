@@ -56,7 +56,7 @@ import {registerSheet} from './region-ui.js'
 import {regions,fleets,vesselFor} from './regions.js'
 import {cameraEvent,sceneClock,poseBuffer} from './playback.js'
 import {newTheatre,validFleet,nextDay,roster,status} from './breakwater.js'
-import {renderUnits,theatreSheet,subjectName,theatreOrders} from './theatre-ui.js'
+import {openingOrders,renderUnits,theatreSheet,subjectName,theatreOrders} from './theatre-ui.js'
 import {band,inBand} from './sector.js'
 import {raceHold} from './rival.js'
 import {readFront,writeFront} from './checkpoint.js'
@@ -106,6 +106,7 @@ let front=checkpoint.front??newFront()
 let port,pending
 try{port=decodeDock(localStorage.getItem(dockKey))}catch{port=null}
 let prefs={volume:.65,muted:false,assist:true,convoyStops:true,followHits:true,scale:100,stats:false,...read('options')}
+let seaRequest
 let s,paused=false,rate=1,sound,render,external=false,acc=0,last=performance.now()
 prefs.quality=qualityFor(prefs)
 delete prefs.eco
@@ -123,7 +124,8 @@ const menu=$('home').querySelector('nav')
 const quickStart=[1987,false,0,true,'ocean112']
 function openingConditions(){
   const opening=startEncounter(...quickStart)
-  return `${opening.battle.guided?'Auto':'Manual'} helm · ${opening.battle.weather} · ${opening.speed} kn · ${opening.depth} m · ${opening.deadline/60} min`
+  $('menuOrders').textContent=openingOrders(opening)
+  return `${opening.battle.guided?'Auto':'Manual'} helm · ${opening.battle.weather} · ${opening.speed} kn · ${opening.depth} m · Limit ${opening.deadline/60} min`
 }
 $('menuConditions').textContent=openingConditions()
 function describeMode(button){
@@ -132,7 +134,7 @@ function describeMode(button){
   button.classList.add('preferred')
   $('menuLocation').textContent=button===act('ocean')?`Sable · Norwegian Sea · Scenario ID ${quickStart[0]}`:
     button===act('planner')?'Weather, route and crew':button.textContent
-  $('menuConditions').hidden=button!==act('ocean')
+  $('menuOrders').hidden=$('menuConditions').hidden=button!==act('ocean')
   $('menuHint').textContent=button.dataset.hint
 }
 menu.addEventListener('focusin',e=>describeMode(e.target))
@@ -147,6 +149,7 @@ function restoreHint(){
 menu.addEventListener('pointerleave',restoreHint)
 menu.addEventListener('focusout',e=>{if(!menu.contains(e.relatedTarget))describeMode(act('ocean'))})
 function home(){
+  seaRequest=null
   releaseModel()
   s=null;panel.close();$('game').hidden=true;$('home').hidden=false
   const slot=loadBattle(),resume=act('continueBattle')
@@ -499,7 +502,11 @@ const map=chart($('map'),steer,chartSelection,()=>plotting,paired=>{
 },$('chartReading'))
 function view(useSea,keepPlot=false){
   if(!keepPlot)plotting=false
-  if(!useSea)leaveStation()
+  if(!useSea){
+    if(seaRequest?.opening)last=performance.now()
+    seaRequest=null
+    leaveStation()
+  }
   external=useSea
   map.setInset(useSea)
   pairButton.hidden=true
@@ -1609,7 +1616,7 @@ const actions={
       refresh()
       return
     }
-    return actions.external()
+    return actions.external(true)
   },
   enterPeriod:()=>{theatre=board(period);showTheatre()},
   theatre:()=>{theatre=s?.battle?.assigned?board(s.battle.c.region):!s&&!panel.open?board():theatre;period=theatre.region??period;showTheatre()},
@@ -2011,14 +2018,34 @@ const actions={
   },
   direct:()=>{if(s.battle.bluewater)return proposeDetour(null);order(s,'waypoint',null);refresh()},
   chart:()=>{view(false);refresh()},
-  external:async()=>{
+  external:async(opening=false)=>{
     leaveStation()
+    const request=seaRequest={opening:opening||seaRequest?.opening}
     try{
-      render??=(await import('./ocean.js')).createOcean($('sea'))
+      if(!render){
+        const ocean=await import('./ocean.js')
+        if(request!==seaRequest)return
+        render=ocean.createOcean($('sea'))
+      }
       for(const pose of recentCourse)render.sample(pose)
       recentCourse.length=0
-      if(s){render.sample(s);view(true);refresh()}
-    }catch(err){console.error(err);show('External view unavailable','A WebGL2 graphics context is required. The chart remains available.')}
+      render.sample(s)
+      view(true)
+      refresh()
+      // Charge neither the import nor the initial scene submission to the player.
+      if(request.opening){
+        drawSea(performance.now()/1000,true)
+        last=performance.now()
+      }
+      seaRequest=null
+    }catch(err){
+      if(request!==seaRequest)return
+      console.error(err)
+      if(request.opening)paused=true
+      view(false)
+      refresh()
+      show('External view unavailable','A WebGL2 graphics context is required. The chart remains available.')
+    }
   }
 }
 // Settle an open, running sheet up to the user action. Never apply a new
@@ -2216,9 +2243,12 @@ document.onkeydown=e=>{
     return
   }
   if(!s&&!panel.open&&['ArrowDown','ArrowUp','Enter'].includes(e.code)){
-    const items=[...document.querySelectorAll('nav button:not([hidden],[data-act=planner])')]
     const current=document.activeElement===document.body?menu.querySelector('.preferred'):document.activeElement
-    const i=items.indexOf(current===act('planner')?act('ocean'):current)
+    const columns=menu.querySelector('.menuColumns').children
+    const right=current===act('planner')||columns[1].contains(current)
+    const column=columns[right?1:0]
+    const items=[act(right?'planner':'ocean'),...column.querySelectorAll('button:not([hidden])')]
+    const i=items.indexOf(current)
     if(e.code==='Enter'){
       if(document.activeElement===document.body){e.preventDefault();current.click()}
     }else{
@@ -2388,6 +2418,7 @@ function tick(){
   }
 }
 function advanceClock(dt,live){
+  if(seaRequest?.opening)return false
   visual.advance(dt,false)
   acc+=(live?dt:Math.min(dt,1000))*rate/1000
   if(acc<1)return false
@@ -2408,7 +2439,7 @@ function frame(now){
   const live=sheet&&sheet.dataset.live==='true'
   const held=panel.open&&!live
   if(held&&drill)document.hidden?drill.hold():drill.advance(now)
-  sound?.update(s,!s||paused||held,prefs.muted?0:prefs.volume)
+  sound?.update(s,!s||paused||held||!!seaRequest?.opening,prefs.muted?0:prefs.volume)
   if(s){
     if(!paused&&!held&&advanceClock(dt,live)){
       refresh()
@@ -2422,7 +2453,7 @@ function frame(now){
       const {span}=s.battle.wake.run
       $('beatMeter').style.setProperty('--cursor',((s.time-s.battle.wake.run.start+acc)%span)*100/span+'%')
     }
-    const active=!paused&&!held&&!s.result&&!document.hidden
+    const active=!seaRequest?.opening&&!paused&&!held&&!s.result&&!document.hidden
     const sea=external&&!panel.open
     adaptive.sample(now,active&&sea&&!photo&&prefs.quality==='adaptive')
     if(sea)drawSea(now/1000)

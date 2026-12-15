@@ -57,6 +57,9 @@ try{
   }
   assert.equal(await p.evaluate(()=>localStorage.getItem('abyss.single.1')),null)
   const first=await shot('home')
+  const orders=await p.textContent('#menuOrders')
+  assert.match(orders,/Petrel .*submarine.*North passage.*12/)
+  assert.match(await p.innerText('#menuConditions'),/Limit 22 min/)
   assert.equal(first.screen,'home')
   await key('Enter')
   summary.startedPaused=await paused()
@@ -64,6 +67,8 @@ try{
   await p.waitForSelector('#sea:visible')
   await p.clock.fastForward(1800)
   const open=await shot('first')
+  assert.equal(await p.textContent('#objective'),orders)
+  assert.match(open.clock,/^00:00/)
   assert.ok(open.paused&&open.view==='exterior')
   await key('v')
   const chart=await shot('chart')

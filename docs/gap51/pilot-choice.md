@@ -2,7 +2,7 @@
 
 **Reading test.** An independent agent given the two route captures chose both viable routes and read both margins correctly. The focused Keep course button looked like a recommendation even when staying would lose. Bergen approaching alongside no expected crossing also caused hesitation. Test equal button weight with a visible keyboard focus ring and distinguish an approach from a projected crossing. Human testing remains open.
 
-Open **Plan battle → Dispatch → Other drill · Pilot transfer**. [Choose a watch](../evidence/core136/1280/pilot.jpg). At 10:43 Fjord arrives alone. The port moves its pilot to Outer reach. Sable is on Auto toward North at 16 kn in both watches. Her earlier orders and the new hold lengths are identical.
+Open **Scenario setup → Dispatch → Other drill · Pilot transfer**. [Choose a watch](../evidence/core136/1280/pilot.jpg). At 10:43 Fjord arrives alone. The port moves its pilot to Outer reach. Sable is on Auto toward North at 16 kn in both watches. Her earlier orders and the new hold lengths are identical.
 
 Press **Q** before resuming. Decide whether to keep North or divert to Outer. The clock stays paused until you resume or advance to the next event. Keep orders unchanged after making the decision for a direct comparison. At the debrief use **Retry 10:43** to try another decision or **Other watch** to change conditions. Restart from 00:00 replays the whole departure.
 

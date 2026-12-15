@@ -1,16 +1,18 @@
 # Project Abyss
 
+**0.139 · Opening orders** · Press Enter for live Open ocean or → then Enter for Scenario setup. Space pauses. V changes views. The assignment and return condition appear before departure. [Menu and loading tests](docs/gap51/launch-menu.md) · [Competitive roadmap](docs/gap51/brief.md).
+
 **0.138 · Underwater movement** · Try Open ocean at nine knots. Order a different depth and listen while Sable dives, levels off and rises. [Water study](docs/gap51/drift.md) · [Stopped and moving](docs/evidence/core138/motion.mp4) · [Audio sample](docs/evidence/core138/audio/depth.wav).
 
-**0.137 · Fresh watches** · Plan battle → Open ocean → Sealed watch → Roll watch. A second draw favors busier civilian schedules. Press Q after Fjord leaves the convoy to compare both possible hold lengths. [Outcomes and limitations](docs/gap51/fresh-watches.md).
+**0.137 · Fresh watches** · Scenario setup → Open ocean → Sealed watch → Roll watch. A second draw favors busier civilian schedules. Press Q after Fjord leaves the convoy to compare both possible hold lengths. [Outcomes and limitations](docs/gap51/fresh-watches.md).
 
-**0.136 · Pilot transfer** · Plan battle → Dispatch → Other drill · Pilot transfer. Try two departures with the same orders and a different choice at 10:43. [Playtest and evidence](docs/gap51/pilot-choice.md).
+**0.136 · Pilot transfer** · Scenario setup → Dispatch → Other drill · Pilot transfer. Try two departures with the same orders and a different choice at 10:43. [Playtest and evidence](docs/gap51/pilot-choice.md).
 
-**0.135 · Live chart report** · Start Open ocean. Press I, choose a civilian ship and click Live report. Switch between Chart and the exterior convoy view. Click the report to inspect, or × to close. [Pilot change and camera comparisons](docs/gap51/inspection.md).
+**0.135 · Live chart report** · Start Open ocean. Press V for Chart, then I, choose a civilian ship and click Live report. Switch between Chart and the exterior convoy view. Click the report to inspect, or × to close. [Pilot change and camera comparisons](docs/gap51/inspection.md).
 
-**0.134 · Damage control** · Open Plan battle → Crew drill to run pumps, compare job outcomes and catch the last second for a crew reassignment with Next event. [Crew study](docs/gap51/crew-window.md).
+**0.134 · Damage control** · Open Scenario setup → Crew drill to run pumps, compare job outcomes and catch the last second for a crew reassignment with Next event. [Crew study](docs/gap51/crew-window.md).
 
-**0.133 · Gale dispatch** · Plan battle → Dispatch. Choose a watch, adjust the time and click a row to take command at that moment. [Exercise and results](docs/gap51/gale-dispatch.md).
+**0.133 · Gale dispatch** · Scenario setup → Dispatch. Choose a watch, adjust the time and click a row to take command at that moment. [Exercise and results](docs/gap51/gale-dispatch.md).
 
 **0.132 · Watch log** · See how each passage changed before a diversion. The live convoy report distinguishes the alternate passage from the current one. [Matched playthroughs](docs/gap51/appointment.md) · [Roadmap](docs/gap51/brief.md).
 
@@ -28,7 +30,7 @@
 
 **0.125 · Helm orders** · Sealed watch → Press A or click beside the watch to engage, resume or release Auto. Before 03:00 the button previews the check. [Matched scenarios](docs/gap51/steady-helm.md).
 
-**0.124 · Station orders** · Open ocean → Sealed watch. After dispatch press W to compare engine orders or give the watch to shore. D compares repairing now against continuing. [Results and limits](docs/gap51/shore.md).
+**0.124 · Station orders** · Scenario setup → Open ocean → Sealed watch. After dispatch press W to compare engine orders or give the watch to shore. D compares repairing now against continuing. [Results and limits](docs/gap51/shore.md).
 
 **0.123 · Compare routes** · After Sealed orders on manual helm, compare engaging Auto on your passage against changing passages. [Trials and screenshots](docs/gap51/helm-choice.md).
 
@@ -44,7 +46,7 @@
 
 **0.117 · Formation scale** · External → Convoy → View formation. Read speed beside each ship and measure horizontal distances at the ruler’s row. G fixes the frame. L hides labels and ruler. [Comparison](docs/gap51/scale.md) · [Roadmap](docs/gap51/brief.md).
 
-**0.116 · Choose patrol** · Open ocean → Standard battle or Sealed watch. Each assignment offers three weather presets. Roll another encounter or type an exact number. [Comparison and playthrough](docs/gap51/choice.md) · [Roadmap](docs/gap51/brief.md).
+**0.116 · Choose patrol** · Scenario setup → Open ocean → Standard battle or Sealed watch. Each assignment offers three weather presets. Roll another encounter or type an exact number. [Comparison and playthrough](docs/gap51/choice.md) · [Roadmap](docs/gap51/brief.md).
 
 **0.115 · Passage changes** · In Open ocean, choose Convoy → Report → Fjord. The panel explains when an independent arrival changes your return holds. [Delay and deadline](docs/gap51/consequence.md) · [Roadmap](docs/gap51/brief.md).
 

@@ -57,7 +57,7 @@ export function renderUnits(s,focusId,$,act){
   let task=b.secured?withdrawal(s):assignment.task+'. Return via '+s.goal.name+'.'
   if(s.single){
     const passage=returnState(s)
-    task=b.secured?b.rival+' complete · '+withdrawal(s):assignment.task+'. Then hold '+s.goal.name+' for '+s.goal.hold+'\u00a0s.'
+    task=b.secured?b.rival+' complete · '+withdrawal(s):openingOrders(s)
     const inside=Math.hypot(s.x-s.goal.x,s.y-s.goal.y)<=s.goal.radius
     if(!b.secured&&inside)task=assignment.task+'. Return hold locked until complete.'
     if(['Locked','Closed'].includes(passage)&&inside)
@@ -117,4 +117,10 @@ export function withdrawal(s){
   const gap=Math.hypot(s.x-g.x,s.y-g.y)-g.radius
   if(gap>0)return g.name+' · '+Math.ceil(gap)+' m to circle · hold inside for '+g.hold+' s'
   return g.name+' · stay inside · '+(g.hold-b.plan.seconds)+' s remaining'
+}
+
+export function openingOrders(s){
+  const assignment=roster[s.battle.index]
+  const order=assignment.task+(assignment.kind==='sub'?' ('+assignment.role.toLowerCase()+')':'')
+  return order+'. Then hold '+s.goal.name+' for '+s.goal.hold+'\u00a0s.'
 }

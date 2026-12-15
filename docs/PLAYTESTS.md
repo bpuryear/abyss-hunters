@@ -1940,3 +1940,9 @@ Depth feedback now persists between simulation ticks. The first audio comparison
 655 Node tests passed, with successful production build, standalone run, clock and camera checks. Controlled-clock samples do not measure frame rate.
 
 At 1440 × 900 High the earlier and revised builds averaged 3.21 and 1.16 callbacks/s in SwiftShader, including a 4.43 s stall on the revision. Reversed order with 5 s warmup yielded 3.45 on the revision and 3.24 previously. Retain all four samples. Startup variance and M2 performance remain unresolved.
+
+## 0.139 · Before the clock starts
+
+[Opening study and reproduction](gap51/launch-menu.md). Linux Chromium 156. The 0.138 delayed import switched an explicit Chart selection back to the exterior at 00:03 in one recorded run. The new split build held time during a 3.2 second delay in all three cases. Chart remained selected, the ordinary entry opened at zero and advanced, and a pause during import held at zero. This measures the DOM clock and visibility.
+
+The standalone passed keyboard navigation and hit tests at 1280 × 720 and 1920 × 1080, save recovery and cancellation at 1280, and Enter, Space, Chart, resume and return on a controlled clock. 655 Node tests passed. An internal reader of the first revision could name both orders but questioned the duration. A reader of the revised limit could name it but wanted completion criteria. The checkpoint preview still lacks campaign context. No human or M2 result.

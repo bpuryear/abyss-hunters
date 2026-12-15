@@ -1138,8 +1138,9 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 .singleRow,.menuColumns{display:grid;grid-template-columns:1fr 1fr;gap:2em}
 #home .singleRow button{text-align:left;font-weight:600;font-size:1.21em;line-height:2;border-bottom:1px solid #d6e2e660}
 #home .singleRow .preferred{border-color:currentColor}
-.menuBrief{margin:1em 0 .45em;height:5.65em}
+.menuBrief{margin:1em 0 .45em;height:6.95em}
 #menuLocation{font:400 1.02em/1.5 var(--book);color:#f2ebda}
+#menuOrders{font:500 .98em/1.55 var(--display);color:#fff}
 #menuConditions,#menuHint{margin-top:.3em;font:400 max(14px,.86em)/1.45 var(--display);color:#cbd6de;text-shadow:0 1px 4px #000}
 .menuGroup{display:grid;justify-items:start}
 .menuGroup+.menuGroup{margin-top:1em}

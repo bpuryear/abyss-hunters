@@ -10,7 +10,7 @@ The [Cold Waters](cold-waters.md) manual audit places its short briefing beside 
 
 ## What the evidence changed
 
-Two separate AI readers each saw one screen. Both understood Enter and Space. Only the reader of the first revision could name Sable, the Norwegian Sea and V. Both hesitated over 1987. We changed the label to Scenario ID and replaced Choose patrol with Scenario setup after that reading. A fresh human test of the final labels is outstanding. The screen still omits the assignment.
+Two separate AI readers each saw one screen. Both understood Enter and Space. Only the reader of the first revision could name Sable, the Norwegian Sea and V. Both hesitated over 1987. We changed the label to Scenario ID and replaced Choose patrol with Scenario setup after that reading. A fresh human test of the final labels is outstanding. The 0.126 screen omitted the assignment. See [opening orders](launch-menu.md) for the follow-up.
 
 - [Original launch](../evidence/core126/old/live.json) and [revised launch](../evidence/core126/play/live.json) use fresh storage at 1280 × 720. Enter starts live. The test immediately presses Space for the [exterior capture](../evidence/core126/play/first.jpg). V preserves 00:00 on the [chart](../evidence/core126/play/chart.jpg). Resume advances the clock. Leaving without saving returns to the title.
 - At 1440 × 900, the [earlier navigation run](../evidence/core126/navOld/live.json) and [revised run](../evidence/core126/nav/live.json) cover 13 fresh and 16 populated controls, including audio and fullscreen. The saved battle returns paused at 04:00. These are controlled browser runs. They say little about whether a captain would choose to play again.

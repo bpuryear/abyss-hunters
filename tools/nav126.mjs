@@ -12,7 +12,7 @@ const body=await readFile(process.env.BUILD||(old?'../Abyss-0.125.0.html':'dist/
 const out=process.env.OUT||'docs/evidence/core126/'+(old?'navOld':'nav')
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader','--use-angle=swiftshader']})
-const viewport={width:1440,height:900}
+const viewport={width:Number(process.env.WIDTH||1440),height:Number(process.env.HEIGHT||900)}
 const log={viewport,chromium:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),errors:[]}
 try{
   const p=await browser.newPage({viewport})
@@ -29,6 +29,13 @@ try{
   }
   const survey=async name=>{
     await shot(name)
+    if(!old){
+      const gap=log[name+'BriefGap']=await p.locator('#home .menuBrief').evaluate(brief=>{
+        const bottom=Math.max(...[brief,...brief.querySelectorAll('*')].map(e=>e.getBoundingClientRect().bottom))
+        return document.querySelector('#home .menuColumns').getBoundingClientRect().top-bottom
+      })
+      assert.ok(gap>=0,name+' brief overlaps menu columns by '+(-gap)+' px')
+    }
     const data=log[name]=await p.locator('#home button:visible').evaluateAll(list=>list.map(e=>{
       const r=e.getBoundingClientRect()
       return {act:e.dataset.act,label:e.innerText,clipped:r.left<0||r.top<0||r.right>innerWidth||r.bottom>innerHeight||e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+1,clear:[r.x+3,r.x+r.width/2,r.right-3].every(x=>[r.y+3,r.y+r.height/2,r.bottom-3].every(y=>e.contains(document.elementFromPoint(x,y))))}
@@ -36,6 +43,19 @@ try{
     console.log(name,data.map(x=>x.act),data.filter(x=>x.clipped||!x.clear))
     for(const b of data)assert.ok(!b.clipped&&b.clear,JSON.stringify(b))
     return data
+  }
+  const checkColumns=async name=>{
+    const path=log[name+'Keys']=[]
+    for(const [keyName,expected] of [
+      ['ArrowDown','start'],['ArrowUp','planner'],['ArrowUp','settings'],['ArrowDown','planner'],
+      ['ArrowLeft','ocean'],['ArrowUp','theatre'],['ArrowDown','ocean'],
+      ['ArrowDown','quickCrossing'],['ArrowRight','start'],['ArrowDown','brief'],['ArrowLeft','single']
+    ]){
+      await key(keyName)
+      const actual=await focus()
+      path.push({key:keyName,actual})
+      assert.equal(actual,expected,name+' '+keyName+' expected '+expected+' after '+(path.at(-2)?.actual||'planner'))
+    }
   }
   const fresh=await survey('fresh')
   await key('ArrowRight')
@@ -46,14 +66,7 @@ try{
   await p.waitForSelector('#panel',{state:'hidden'})
   log.plannerBack=await focus()
   assert.equal(log.plannerBack,'planner')
-  if(!old){
-    log.cross=[]
-    for(const [k,a] of [['ArrowDown','quickCrossing'],['ArrowRight','start'],['ArrowDown','brief'],['ArrowLeft','single']]){
-      await key(k)
-      log.cross.push(await focus())
-      assert.equal(log.cross.at(-1),a)
-    }
-  }
+  if(!old)await checkColumns('fresh')
   for(const item of fresh){
     const button=route(item.act)
     await button.hover()
@@ -81,6 +94,8 @@ try{
   assert.ok(saved.some(b=>b.act==='continueBattle'&&b.label.includes('04:00')))
   for(const name of ['resume','dock'])assert.ok(saved.some(b=>b.act===name))
   if(!old){
+    await route('planner').focus()
+    await checkColumns('saved')
     await route('continueBattle').focus()
     await key('ArrowRight')
     assert.equal(log.saveRight=await focus(),'dock')

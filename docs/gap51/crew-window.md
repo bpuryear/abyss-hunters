@@ -1,6 +1,6 @@
 # The last second to change jobs
 
-In **Plan battle → Crew drill**, the support crew has 57 seconds of work left. Workshop needs 42 of them to build a kit. It is closed because Drive is flooded. You can spend 15 seconds elsewhere and still afford the kit if Drive reopens.
+In **Scenario setup → Crew drill**, the support crew has 57 seconds of work left. Workshop needs 42 of them to build a kit. It is closed because Drive is flooded. You can spend 15 seconds elsewhere and still afford the kit if Drive reopens.
 
 In [the previous build](../evidence/core134/old/initial.jpg), the Stores row told you the cost of finishing. [The revision](../evidence/core134/1280/initial.jpg) tells you when to interrupt it and shows how much water Drive will have when the proposed job finishes. Those are different moments. The room can reopen after you lose the time needed to work there.
 
