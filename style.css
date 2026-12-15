@@ -655,11 +655,6 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
   & #report {margin:3px 0;color:#ffda99}
   & .stamp {padding:3px 0;border-color:#435757;color:#c0d5cf;margin:2px 0 4px}
   & #cutaway svg {max-height:58px}
-  & #cutaway [stroke="#283736"] {stroke:#c4d9d3}
-  & #cutaway [fill="#283736"] {fill:#c4d9d3}
-  & #cutaway [stroke="#90391e"] {stroke:#ff9e72}
-  & #cutaway [fill="#90391e"] {fill:#ff9e72}
-  & #cutaway [fill="#286368"] {fill:#78c9da;stroke:#78c9da}
   & #detailOrder {margin:4px 0}
   & #priority {background:#283c3c;color:#eff4ef;border-color:#647e78;padding:3px}
   & #repairEffect {margin:2px 0;color:#acd9cc}
@@ -1012,5 +1007,46 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 @media(min-width:1024px){
   #game.single:not(.exterior) #map:not([hidden])~#hint{
     max-width:clamp(300px,100% - 464px,52%);
+  }
+}
+
+:is(#hullDock,#game.single.exterior:not(.combat):not(.photo) #stage #battle){
+  & #cutaway [stroke="#283736"] {stroke:#c4d9d3}
+  & #cutaway [fill="#283736"] {fill:#c4d9d3}
+  & #cutaway [stroke="#90391e"] {stroke:#ff9e72}
+  & #cutaway [fill="#90391e"] {fill:#ff9e72}
+  & #cutaway [fill="#286368"] {fill:#78c9da;stroke:#78c9da}
+}
+
+/* The live chart uses the same instrument palette as Exterior. */
+#game.single:not(.exterior) aside{
+  background:#101c1e;border-color:#081314;
+  & .orders{background:none;padding:0}
+  & .slip{background:linear-gradient(#1c3031,#132224);box-shadow:none;color:#e2ebe5;padding:11px 13px}
+  & .stamp{border-color:#405758;color:#aec6c0}
+  & #phase{color:#edc384}
+  & #mission{color:#fbf1d6}
+  & #objective{color:#e0e7e1}
+  & #helmOrder,& .dist{display:flex;justify-content:space-between;align-items:baseline;gap:4px;font:500 13px/1.35 var(--mono)}
+  & #helmOrder{border-top:1px solid #415454;margin-top:7px;padding-top:6px;color:#a0e2c4}
+  & .slip .dist{color:#c7d5d0;margin:1px 0 6px}
+  & #eta{text-align:right}
+  & #battle{border:0}
+  & #unitList button{color:#e2ebe6;border-color:#3c5152;padding:4px 5px}
+  & #unitList span{color:#b9cdc8}
+  & #unitList button[aria-pressed=true]{color:#ffda97;background:#314d4b;box-shadow:inset 2px 0 #ffce77}
+  & #unitList button:hover{outline:1px solid #dfc394;outline-offset:-1px}
+  & #report{color:#f1d4a1;font:13px/1.35 var(--display)}
+  & #repairEffect{color:#acd9cc}
+  & #hullDock{
+    background:#192a2b;color:#c4d9d3;border-top:1px solid #435757;box-shadow:none;
+    & .plate{margin:0 -12px;width:calc(100% + 24px);padding:8px 12px;display:flex;background:#203435;border-bottom:1px solid #415757}
+    & .plate:hover{background:#304949}
+    & button:focus-visible{outline:2px solid #88cfaf;outline-offset:-2px}
+    &.leaking #hullState{color:#ff9e72}
+    & #faults{color:#ffae83;text-align:left;margin:2px 0 4px;line-height:1.25}
+    & #faults.sound{color:#9ddabe}
+    & #detailOrder{border-color:#435757}
+    & #priority{background:#283c3c;color:#eff4ef;border-color:#647e78;padding:3px}
   }
 }

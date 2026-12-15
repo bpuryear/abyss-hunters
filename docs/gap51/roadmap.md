@@ -17,6 +17,8 @@
 
 **Scale and course in 0.66** · [Chart study](../PLAYTESTS.md#066--chart-scale) separates symbol size from physical distance. Next ask new players to point out where Sable is going and how far away the passage is before touching the helm. Record errors and time to answer at both zoom levels.
 
+**Command sidebar in 0.67** · [Active helm order and hull status](../PLAYTESTS.md#067--command-sidebar) address two issues in the [desktop review](interface.md). The camera and inspection still need independent controls. Test whether inspecting a civilian can keep the current chart center and selection intact.
+
 # Why the current game feels thin
 
 Open ocean gives away most of the situation at the start. The roster supplies the answers, the objective is usually settled early under the tested script, and much of the remaining trip is spent executing a return. The game has detailed controls for individual moments. It rarely asks the captain to reconsider an earlier commitment.

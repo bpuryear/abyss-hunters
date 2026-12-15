@@ -2,6 +2,10 @@ import {floodRisk} from './support.js'
 import {patchSpeed} from './patch.js'
 import {hullState} from './campaign.js'
 import {breachRisk,waterReadout,pumpLimit} from './integrity.js'
+export function helmMode(s){
+  const b=s.battle
+  return b.guided?'Auto helm · '+(b.waypoint?'W1':s.goal.name.split(' ')[0]):'Manual helm'
+}
 const instruments = [
   {key:'heading', title:'Heading', unit:'°', max:359, interval:10, marks:{0:'N',90:'E',180:'S',270:'W',360:'N'}},
   {key:'speed', title:'Speed', unit:' kn', max:28, interval:1, marks:{0:'0',6:'6',12:'12',18:'18',24:'24',28:'28'}},
@@ -109,7 +113,7 @@ export function mountHelm(container,command){
     needle.setAttribute('transform','rotate('+s.heading+')')
     bug.setAttribute('transform','rotate('+s.targetHeading+')')
     const b=s.battle
-    if(s.single)mode.textContent=b.guided?'Auto helm · '+(b.waypoint?'W1':s.goal.name.split(' ')[0]):'Manual helm'
+    if(s.single)mode.textContent=helmMode(s)
     const water=b&&waterReadout(b.own,s.repairing,b.pumping)
     const leak=water?.leak
     // Keep independent structural damage visible after a leak is sealed.

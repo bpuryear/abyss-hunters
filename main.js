@@ -53,7 +53,7 @@ import '@fontsource/libre-franklin/latin-600.css'
 import '@fontsource/ibm-plex-mono/latin-500.css'
 import './style.css'
 import './helm.css'
-import {mountHelm} from './helm.js'
+import {mountHelm,helmMode} from './helm.js'
 import {createIcons,FileText,Maximize,Menu,LocateFixed,Play,Volume2,VolumeX,Pause} from 'lucide'
 import {savePatrol,loadPatrol,decodeDock} from './save.js'
 import {clock,missionName,passageBrief,dockOrders,gateOrders,schedule} from "./operations.js"
@@ -317,10 +317,12 @@ function view(useSea,keepPlot=false){
   const dock=$('hullDock')
   dock.hidden=external||!s.single
   if(!dock.hidden){
-    act('inspectHullDamage').append($('cutaway'))
+    dock.prepend(act('log'))
+    act('inspectHullDamage').append($('faults'),$('cutaway'))
     dock.append($('detailOrder'))
   }else if(dock.contains($('cutaway'))){
-    $('faults').after($('cutaway'),$('detailOrder'))
+    $('history').before(act('log'))
+    $('battle').querySelector('.stamp').after($('faults'),$('cutaway'),$('detailOrder'))
   }
   $('game').classList.toggle('exterior',external)
   $('map').hidden=external&&!inset
@@ -425,7 +427,12 @@ function rows(el,lines,limit=lines.length){
   while(el.childElementCount>count)el.lastElementChild.remove()
   for(let i=0;i<count;i++){
     const line=el.children[i]??el.appendChild(document.createElement('div'))
-    updateCell(line,lines[i])
+    // Keep archived log data intact when showing the original return order.
+    const gate=s.single&&s.battle.traffic?.main
+    const message=lines[i]
+    updateCell(line,gate&&message.endsWith('. Then clear '+gate.name+'.')
+      ?message.replace('. Then clear '+gate.name+'.','. Then hold '+gate.name+' for '+gate.hold+' s.')
+      :message)
   }
 }
 const groupWatch=$('groupWatch')
@@ -514,6 +521,7 @@ function refresh(){
   if(s.rescued)instruction='Six aboard. Return to rendezvous. Keep 15–25 m across Black Ridge.'
   if(s.operation)instruction=gateOrders(s,remaining)
   $('objective').textContent=instruction
+  $('helmOrder').hidden=!s.single
   $('eta').textContent=remaining>0?'ETA '+arrival:'On station'
   $('range').textContent=(distance()/1000).toFixed(2)+' km'
   const stationStop=diverting&&remaining<=0&&s.targetSpeed>0
@@ -607,6 +615,11 @@ function refresh(){
     $('unitList').hidden=!b.assigned
     if(b.assigned){
       renderUnits(s,focusId,$,act)
+      if(s.single){
+        const order=$('helmOrder')
+        order.firstElementChild.textContent=helmMode(s)
+        order.lastElementChild.textContent=s.targetSpeed+' kn set'
+      }
       const strip=$('dispatch')
       strip.firstElementChild.textContent=b.secured?'Withdrawal':s.single?'Single battle':'Day '+b.c.turn+' / 5'
       strip.children[1].textContent=$('objective').textContent
@@ -623,6 +636,8 @@ function refresh(){
   if(external&&paused&&!s.damage)$('hintText').textContent=s.battle?'PAUSED · Space to resume':'PAUSED · '+instruction+'  [V] Chart'
   if(seeking)$('hintText').textContent=rate+'× · Running to next event · N to stop'
   if(paused&&stopReason)$('hintText').textContent='PAUSED · '+incidentText(stopReason)
+  $('report').hidden=!!(s.single&&!external&&paused&&stopReason&&!plotting&&
+    $('report').textContent===incidentText(stopReason))
   $('inspectConvoy').hidden=!(paused&&!plotting&&!(external&&focusId==='G2')&&stopReason&&stopReason===convoyEvent(s.battle?.convoy,s.time))
   act('compareCrews').hidden=!(paused&&!plotting&&!panel.open&&s.single&&
     s.battle.lastOwn===s.time&&!s.repairing&&!s.battle.patch?.remaining&&
@@ -699,7 +714,7 @@ function routeOrders(b,projection){
   }
   $('objective').textContent=detail
   $('liveLeg').querySelector('p').textContent=detail
-  $('eta').textContent=onStation?(offDepth?'Outside depth range':'On station'):!s.targetSpeed?'Stopped':projection.arrival?'ETA '+clock((s.single?s.time:0)+projection.arrival):b.bluewater?(b.guided?'Late at this speed':'Manual helm'):b.assigned?(s.deadline-s.time>360?'No entry in 6 min':b.guided?'Too late at current speed':'No entry before deadline'):s.deadline-s.time<=360?'No entry by relief':'No entry in 6 min'
+  $('eta').textContent=onStation?(offDepth?'Outside depth range':'On station'):!s.targetSpeed?'Stopped':projection.arrival?'ETA '+clock((s.single?s.time:0)+projection.arrival):b.bluewater?(b.guided?'Late at this speed':s.single?'No ETA':'Manual helm'):b.assigned?(s.deadline-s.time>360?'No entry in 6 min':b.guided?'Too late at current speed':'No entry before deadline'):s.deadline-s.time<=360?'No entry by relief':'No entry in 6 min'
   $('progress').hidden=g.level!==undefined
   const text=s.repairing?'Repairing · '+s.repairing+' s':
     onStation?stopped?(offDepth?'Holding position':'On station'):'Order stop':

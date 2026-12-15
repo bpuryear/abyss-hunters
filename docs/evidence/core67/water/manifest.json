@@ -1,0 +1,143 @@
+{
+  "sha256": "82e70b3b9454023bb76a4b347320f52bfe0589773108f120971c37054a1feb09",
+  "samples": [
+    {
+      "file": "breach.png",
+      "time": "06:15",
+      "chart": true,
+      "paused": true,
+      "rate": "1",
+      "pumping": false,
+      "enabled": true,
+      "percent": 0,
+      "hud": {
+        "#hull": "Leaking",
+        "#bilge": "Water 0% · Rising",
+        "#hullState": "LEAKING",
+        "#wet": null,
+        "#faults": "Leaking · slow turns",
+        "#report": "Sable hit. Helm damaged · slow turns.",
+        "#mainStatus": "Main · Ready",
+        "#crewCall": "Helm · Decide in 18s\nPatch takes 30s · 4 kn limit · pumps off · restore normal turns\nNo entry forecast either way\nPatch once · 1 kit [J]\nSkip this breach",
+        "#hintText": "PAUSED · Sable hit · D for damage control",
+        "[data-act=pump]": "Pump · 4 kn",
+        "[data-act=repair]": "Repair · 2 left"
+      }
+    },
+    {
+      "file": "rising.png",
+      "time": "06:39",
+      "chart": true,
+      "paused": false,
+      "rate": "1",
+      "pumping": false,
+      "enabled": true,
+      "percent": 4,
+      "hud": {
+        "#hull": "Leaking",
+        "#bilge": "Water 4% · Rising",
+        "#hullState": "LEAKING",
+        "#wet": null,
+        "#faults": "Leaking · slow turns",
+        "#report": "Sable hit. Helm damaged · slow turns.",
+        "#mainStatus": "Main · Ready",
+        "#crewCall": null,
+        "#hintText": "Click to steer · Drag to pan · Scroll to zoom",
+        "[data-act=pump]": "Pump · 4 kn",
+        "[data-act=repair]": "Repair · 2 left"
+      }
+    },
+    {
+      "file": "pumping.png",
+      "time": "06:39",
+      "chart": true,
+      "paused": false,
+      "rate": "1",
+      "pumping": true,
+      "enabled": true,
+      "percent": 4,
+      "hud": {
+        "#hull": "Leaking",
+        "#bilge": "Water 4% · Falling",
+        "#hullState": "LEAKING",
+        "#wet": null,
+        "#faults": "Leaking · slow turns",
+        "#report": "Pumps running. Limited to 4 kn. Leaks remain.",
+        "#mainStatus": "Main · Pumping",
+        "#crewCall": null,
+        "#hintText": "Click to steer · Drag to pan · Scroll to zoom",
+        "[data-act=pump]": "Stop pump",
+        "[data-act=repair]": "Repair · 2 left"
+      }
+    },
+    {
+      "file": "falling.png",
+      "time": "06:45",
+      "chart": true,
+      "paused": false,
+      "rate": "1",
+      "pumping": true,
+      "enabled": true,
+      "percent": 2,
+      "hud": {
+        "#hull": "Leaking",
+        "#bilge": "Water 2% · Falling",
+        "#hullState": "LEAKING",
+        "#wet": null,
+        "#faults": "Leaking · slow turns",
+        "#report": "Pumps running. Limited to 4 kn. Leaks remain.",
+        "#mainStatus": "Main · Pumping",
+        "#crewCall": null,
+        "#hintText": "Click to steer · Drag to pan · Scroll to zoom",
+        "[data-act=pump]": "Stop pump",
+        "[data-act=repair]": "Repair · 2 left"
+      }
+    },
+    {
+      "file": "floor.png",
+      "time": "06:52",
+      "chart": true,
+      "paused": false,
+      "rate": "1",
+      "pumping": true,
+      "enabled": true,
+      "percent": 0,
+      "hud": {
+        "#hull": "Leaking",
+        "#bilge": "Water 0% · Holding",
+        "#hullState": "LEAKING",
+        "#wet": null,
+        "#faults": "Leaking · slow turns",
+        "#report": "Pumps running. Limited to 4 kn. Leaks remain.",
+        "#mainStatus": "Main · Pumping",
+        "#crewCall": null,
+        "#hintText": "Click to steer · Drag to pan · Scroll to zoom",
+        "[data-act=pump]": "Stop pump",
+        "[data-act=repair]": "Repair · 2 left"
+      }
+    },
+    {
+      "file": "refilling.png",
+      "time": "06:59",
+      "chart": true,
+      "paused": false,
+      "rate": "1",
+      "pumping": false,
+      "enabled": true,
+      "percent": 1,
+      "hud": {
+        "#hull": "Leaking",
+        "#bilge": "Water 1% · Rising",
+        "#hullState": "LEAKING",
+        "#wet": null,
+        "#faults": "Leaking · slow turns",
+        "#report": "Pumps stopped. Speed order resumes.",
+        "#mainStatus": "Main · Ready",
+        "#crewCall": null,
+        "#hintText": "Click to steer · Drag to pan · Scroll to zoom",
+        "[data-act=pump]": "Pump · 4 kn",
+        "[data-act=repair]": "Repair · 2 left"
+      }
+    }
+  ]
+}

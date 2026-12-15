@@ -2,6 +2,8 @@
 
 **Plan battle → Passage trial** opens The Late Crossing, a turn-based design experiment separate from the real-time encounter. Read the [competitive study](docs/gap51/roadmap.md) and [test notes](docs/gap51/trial.md).
 
+**0.67 · Chart orders** · In Open ocean, choose Chart and pause. The right panel shows your active helm mode and ordered speed above the current forecast. Try Run to North passage. The order changes immediately to 16 kn, while the speed gauge still shows 9 kn until you resume. Open Watch log or click the hull diagram at the foot of the panel to inspect Sable.
+
 **0.66 · Reading the chart** · Open ocean starts with enlarged symbols. The lower left shows the distance across the visible chart. Choose Hull scale to see Sable at its plotted length. The solid mint line forecasts motion under current orders. The dashed gold line connects the boat to the goal or waypoint. It can point away from your course.
 
 **0.65 · First breach** · When the game pauses at a breach and both crews can take orders, select **Compare crew orders [D]**. The amber Peak line shows temporary flooding that will subside before the forecast ends. Choose **Skip this breach** to keep your emergency patch for later. A warning marks jobs that would run past the deadline. You can still order them.

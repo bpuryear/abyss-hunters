@@ -688,3 +688,23 @@ node tools/legacy51.mjs
 ```
 
 The ruler tests compare both ends with chart input coordinates in four views. Browser checks cover three frozen scenes per desktop size at 1152×720, 1280×720 and 1440×900, including the position of the prompt. See [passage samples](evidence/core66/route.json) and [save checks](evidence/core66/legacy.txt). The 4K check covers grid arithmetic only. No human comprehension trial, direct reference-game play or M2 performance result.
+
+## 0.67 · Command sidebar
+
+[Order before](evidence/core67/before-ordered.png) · [Order after](evidence/core67/ordered.png) · [Breach before](evidence/core66/after/chart-1152-breach.png) · [Breach after](evidence/core67/chart-1152-breach.png)
+
+A forecast appeared beside a proposed order without saying what was active. Sable's handling penalty appeared below a list of other boats. The first option was to change only the paper palette. The tested revision also groups the current mode, ordered speed and forecast, pins Watch log with the hull, and moves the handling penalty to that hull. Matching paused reports appear on the chart once. The original log stays intact in saves. The visible opening entry spells out the hold duration.
+
+A blind agent preferred the first dark version but another reviewer caught a regression. Green crew readiness had displaced the urgent hull warning. Restored the amber condition and kept crew readiness at the top. A fresh agent compared the final 1152 breach and 1280 order against anonymous 0.66 stills. It preferred the revised grouping and distinguished the active 9 kn order from the proposed 16 kn. The earlier light diagram stood out more. The ordered speed is mint in the sidebar and amber in the gauge, a remaining inconsistency. No timed human study or direct reference-game comparison.
+
+The [browser run](evidence/core67/desk.json) folded and reopened the chart (976 → 1280 → 976 px), switched to Exterior and back, checked DOM identity and opened the hull inspection and log. Setting 16 kn changed the order immediately while the paused boat held 9 kn. Folding preserved assistance and releasing it preserved the speed order. [Nine chart checks](evidence/core67/chart.json) passed. [Six flooding states](evidence/core67/water/manifest.json) verified that a leak remains visible when the pumps hold water at zero. The checks ran under Linux Chromium with a controlled clock. No Mac performance claim.
+
+After npm test, npm run build and npm run offline, run these from the repository root.
+
+```sh
+STRICT=1 OUT=/tmp/desk67 node tools/desk67.mjs
+STRICT=1 OUT=/tmp/chart67 node tools/chart66.mjs
+CHECK=1 OUT=/tmp/water67 node tools/water47.mjs
+node tools/standalone.js
+node tools/legacy51.mjs
+```
