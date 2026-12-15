@@ -1,0 +1,6716 @@
+{
+  "setup": "Crossing v4 Outer Standard defaults. No input after launch. First proximity tick through natural session end inclusive. Occupancy windows [start,end); null observed end means still occupied. ETA error = actual entry minus ETA in seconds. No extrapolation.",
+  "summary": {
+    "runs": 256,
+    "warnings": 256,
+    "unavailable": 0,
+    "unknown": 5,
+    "known": 251,
+    "checkedTicks": 98992,
+    "wrongTicks": 21,
+    "falseClear": 0,
+    "falseBlocked": 21,
+    "disagreementSeeds": [
+      163
+    ],
+    "endBeforeDeadline": 256,
+    "predictedWindow": 203,
+    "observedWindow": 119,
+    "observedClear": 47,
+    "observedStillOccupied": 72,
+    "predictedEntryBeyondEnd": 86,
+    "predictedClearBeyondEndAfterPredictedStart": 71,
+    "player": {
+      "eta": 193,
+      "entered": 14,
+      "paired": 14,
+      "exact": 11,
+      "minError": 0,
+      "maxError": 23,
+      "medianError": 0,
+      "etaBeyondEnd": 168,
+      "etaPassedWithoutEntry": 11,
+      "noEtaButEntered": 0
+    }
+  },
+  "rows": [
+    {
+      "seed": 0,
+      "deadline": 1320,
+      "warning": 529,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 879,
+          "end": 993,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 207,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 735,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 1,
+      "deadline": 1320,
+      "warning": 562,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 910,
+          "end": 1026,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [
+        {
+          "start": 910,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 384,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 945,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 2,
+      "deadline": 1320,
+      "warning": 539,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 917,
+          "end": 989,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 372,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 910,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 3,
+      "deadline": 1320,
+      "warning": 387,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 909,
+          "end": 916,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1026,
+      "possibleFinish": 1037,
+      "observed": [
+        {
+          "start": 909,
+          "end": 916
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 539,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 925,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 4,
+      "deadline": 1320,
+      "warning": 539,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 892,
+          "end": 1002,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 352,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 890,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 5,
+      "deadline": 1320,
+      "warning": 360,
+      "unknown": false,
+      "windows": [],
+      "eta": 951,
+      "possibleFinish": 962,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 546,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 905,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 6,
+      "deadline": 1320,
+      "warning": 587,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 931,
+          "end": 1045,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 284,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 870,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 7,
+      "deadline": 1320,
+      "warning": 371,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 764,
+          "end": 856,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 955,
+      "possibleFinish": 966,
+      "observed": [
+        {
+          "start": 764,
+          "end": 856
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 515,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 885,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 8,
+      "deadline": 1320,
+      "warning": 368,
+      "unknown": true,
+      "windows": [],
+      "eta": 981,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 0,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 850,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 9,
+      "deadline": 1320,
+      "warning": 383,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 758,
+          "end": 875,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 990,
+      "possibleFinish": 1001,
+      "observed": [
+        {
+          "start": 758,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 483,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 865,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 10,
+      "deadline": 1320,
+      "warning": 363,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 787,
+          "end": 824,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1000,
+      "possibleFinish": 1011,
+      "observed": [
+        {
+          "start": 787,
+          "end": 824
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 468,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 830,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 11,
+      "deadline": 1320,
+      "warning": 359,
+      "unknown": false,
+      "windows": [],
+      "eta": 943,
+      "possibleFinish": 954,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 487,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 845,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 12,
+      "deadline": 1320,
+      "warning": 557,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 917,
+          "end": 1019,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1046,
+      "possibleFinish": 1057,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 254,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 810,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 13,
+      "deadline": 1320,
+      "warning": 438,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 837,
+          "end": 956,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1057,
+      "possibleFinish": 1068,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 388,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 825,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 14,
+      "deadline": 1320,
+      "warning": 387,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 760,
+          "end": 877,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 973,
+      "possibleFinish": 984,
+      "observed": [
+        {
+          "start": 760,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 404,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 790,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 15,
+      "deadline": 1320,
+      "warning": 536,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 913,
+          "end": 983,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1005,
+      "possibleFinish": 1016,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 270,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 805,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 16,
+      "deadline": 1320,
+      "warning": 574,
+      "unknown": false,
+      "windows": [],
+      "eta": 909,
+      "possibleFinish": 920,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 197,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 770,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 17,
+      "deadline": 1320,
+      "warning": 583,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 934,
+          "end": 1043,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 918,
+      "possibleFinish": 929,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 203,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 785,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 18,
+      "deadline": 1320,
+      "warning": 564,
+      "unknown": false,
+      "windows": [],
+      "eta": 1098,
+      "possibleFinish": 1109,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 187,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 750,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 19,
+      "deadline": 1320,
+      "warning": 392,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 762,
+          "end": 879,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1108,
+      "possibleFinish": 1119,
+      "observed": [
+        {
+          "start": 762,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 374,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 765,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 20,
+      "deadline": 1320,
+      "warning": 530,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 900,
+          "end": 989,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 946,
+      "possibleFinish": 1000,
+      "observed": [
+        {
+          "start": 900,
+          "end": null
+        }
+      ],
+      "entry": 946,
+      "checkedTicks": 446,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 975,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": 0
+    },
+    {
+      "seed": 21,
+      "deadline": 1320,
+      "warning": 519,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 904,
+          "end": 963,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 968,
+      "possibleFinish": 979,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 227,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 745,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 22,
+      "deadline": 1320,
+      "warning": 529,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 880,
+          "end": 994,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 907,
+      "possibleFinish": 1005,
+      "observed": [
+        {
+          "start": 880,
+          "end": null
+        }
+      ],
+      "entry": 911,
+      "checkedTicks": 427,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 955,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": 4
+    },
+    {
+      "seed": 23,
+      "deadline": 1320,
+      "warning": 366,
+      "unknown": true,
+      "windows": [],
+      "eta": 917,
+      "possibleFinish": null,
+      "observed": [
+        {
+          "start": 894,
+          "end": 925
+        }
+      ],
+      "entry": 917,
+      "checkedTicks": 0,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 970,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": 0
+    },
+    {
+      "seed": 24,
+      "deadline": 1320,
+      "warning": 545,
+      "unknown": false,
+      "windows": [],
+      "eta": 931,
+      "possibleFinish": 942,
+      "observed": [],
+      "entry": 931,
+      "checkedTicks": 391,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 935,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": 0
+    },
+    {
+      "seed": 25,
+      "deadline": 1320,
+      "warning": 374,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 761,
+          "end": 863,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 942,
+      "possibleFinish": 953,
+      "observed": [
+        {
+          "start": 761,
+          "end": 863
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 577,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 950,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 26,
+      "deadline": 1320,
+      "warning": 393,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 763,
+          "end": 879,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1019,
+      "possibleFinish": 1030,
+      "observed": [
+        {
+          "start": 763,
+          "end": 879
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 523,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 915,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 27,
+      "deadline": 1320,
+      "warning": 555,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 899,
+          "end": 1015,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [
+        {
+          "start": 899,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 376,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 930,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 28,
+      "deadline": 1320,
+      "warning": 442,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 882,
+          "end": 953,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [
+        {
+          "start": 882,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 454,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 895,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 29,
+      "deadline": 1320,
+      "warning": 362,
+      "unknown": false,
+      "windows": [],
+      "eta": 1069,
+      "possibleFinish": 1080,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 549,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 910,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 30,
+      "deadline": 1320,
+      "warning": 378,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 759,
+          "end": 870,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 990,
+      "possibleFinish": 1001,
+      "observed": [
+        {
+          "start": 759,
+          "end": 870
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 498,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 875,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 31,
+      "deadline": 1320,
+      "warning": 359,
+      "unknown": false,
+      "windows": [],
+      "eta": 1026,
+      "possibleFinish": 1037,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 532,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 890,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 32,
+      "deadline": 1320,
+      "warning": 391,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 762,
+          "end": 879,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [
+        {
+          "start": 762,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 465,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 855,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 33,
+      "deadline": 1320,
+      "warning": 527,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 897,
+          "end": 983,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 344,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 870,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 34,
+      "deadline": 1320,
+      "warning": 388,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 760,
+          "end": 878,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [
+        {
+          "start": 760,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 448,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 835,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 35,
+      "deadline": 1320,
+      "warning": 382,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 758,
+          "end": 874,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1067,
+      "possibleFinish": 1078,
+      "observed": [
+        {
+          "start": 758,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 469,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 850,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 36,
+      "deadline": 1320,
+      "warning": 551,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 953,
+          "end": 971,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 900,
+      "possibleFinish": 911,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 265,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 815,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 37,
+      "deadline": 1320,
+      "warning": 541,
+      "unknown": false,
+      "windows": [],
+      "eta": 909,
+      "possibleFinish": 920,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 290,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 830,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 38,
+      "deadline": 1320,
+      "warning": 381,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 857,
+          "end": 963,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 918,
+      "possibleFinish": 974,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 415,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 795,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 39,
+      "deadline": 1320,
+      "warning": 562,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 905,
+          "end": 1020,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 927,
+      "possibleFinish": 1031,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 249,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 810,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 40,
+      "deadline": 1320,
+      "warning": 386,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 759,
+          "end": 877,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1019,
+      "possibleFinish": 1030,
+      "observed": [
+        {
+          "start": 759,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 390,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 775,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 41,
+      "deadline": 1320,
+      "warning": 544,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 926,
+          "end": 990,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 962,
+      "possibleFinish": 1001,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 247,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 790,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 42,
+      "deadline": 1320,
+      "warning": 533,
+      "unknown": false,
+      "windows": [],
+      "eta": 972,
+      "possibleFinish": 983,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 223,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 755,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 43,
+      "deadline": 1320,
+      "warning": 378,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 759,
+          "end": 869,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 911,
+      "possibleFinish": 922,
+      "observed": [
+        {
+          "start": 759,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 393,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 770,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 44,
+      "deadline": 1320,
+      "warning": 359,
+      "unknown": false,
+      "windows": [],
+      "eta": 1015,
+      "possibleFinish": 1026,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 377,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 735,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 45,
+      "deadline": 1320,
+      "warning": 391,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 761,
+          "end": 879,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1026,
+      "possibleFinish": 1037,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 360,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 750,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 46,
+      "deadline": 1320,
+      "warning": 370,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 766,
+          "end": 853,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1009,
+      "possibleFinish": 1020,
+      "observed": [
+        {
+          "start": 766,
+          "end": 853
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 591,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 960,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 47,
+      "deadline": 1320,
+      "warning": 388,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 760,
+          "end": 878,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1108,
+      "possibleFinish": 1119,
+      "observed": [
+        {
+          "start": 760,
+          "end": 878
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 588,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 975,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 48,
+      "deadline": 1320,
+      "warning": 447,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 860,
+          "end": 979,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1118,
+      "possibleFinish": 1129,
+      "observed": [
+        {
+          "start": 860,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 494,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 940,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 49,
+      "deadline": 1320,
+      "warning": 546,
+      "unknown": false,
+      "windows": [],
+      "eta": 955,
+      "possibleFinish": 966,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 410,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 955,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 50,
+      "deadline": 1320,
+      "warning": 358,
+      "unknown": false,
+      "windows": [],
+      "eta": 1069,
+      "possibleFinish": 1080,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 563,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 920,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 51,
+      "deadline": 1320,
+      "warning": 561,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 923,
+          "end": 1022,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1015,
+      "possibleFinish": 1033,
+      "observed": [
+        {
+          "start": 923,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 375,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 935,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 52,
+      "deadline": 1320,
+      "warning": 573,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 920,
+          "end": 1035,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 920,
+      "possibleFinish": 1046,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 328,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 900,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 53,
+      "deadline": 1320,
+      "warning": 412,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 850,
+          "end": 972,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 930,
+      "possibleFinish": 983,
+      "observed": [
+        {
+          "start": 850,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 504,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 915,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 54,
+      "deadline": 1320,
+      "warning": 366,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 776,
+          "end": 838,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 940,
+      "possibleFinish": 951,
+      "observed": [
+        {
+          "start": 776,
+          "end": 838
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 515,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 880,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 55,
+      "deadline": 1320,
+      "warning": 361,
+      "unknown": false,
+      "windows": [],
+      "eta": 950,
+      "possibleFinish": 961,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 535,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 895,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 56,
+      "deadline": 1320,
+      "warning": 377,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 759,
+          "end": 868,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1038,
+      "possibleFinish": 1049,
+      "observed": [
+        {
+          "start": 759,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 484,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 860,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 57,
+      "deadline": 1320,
+      "warning": 359,
+      "unknown": false,
+      "windows": [],
+      "eta": 981,
+      "possibleFinish": 992,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 517,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 875,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 58,
+      "deadline": 1320,
+      "warning": 390,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 761,
+          "end": 879,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [
+        {
+          "start": 761,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 451,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 840,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 59,
+      "deadline": 1320,
+      "warning": 369,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 767,
+          "end": 852,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1000,
+      "possibleFinish": 1011,
+      "observed": [
+        {
+          "start": 767,
+          "end": 852
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 487,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 855,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 60,
+      "deadline": 1320,
+      "warning": 387,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 759,
+          "end": 877,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [
+        {
+          "start": 759,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 434,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 820,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 61,
+      "deadline": 1320,
+      "warning": 532,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 885,
+          "end": 998,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 304,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 835,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 62,
+      "deadline": 1320,
+      "warning": 511,
+      "unknown": false,
+      "windows": [],
+      "eta": 962,
+      "possibleFinish": 973,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 290,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 800,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 63,
+      "deadline": 1320,
+      "warning": 550,
+      "unknown": false,
+      "windows": [],
+      "eta": 1067,
+      "possibleFinish": 1078,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 266,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 815,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 64,
+      "deadline": 1320,
+      "warning": 373,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 762,
+          "end": 861,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1005,
+      "possibleFinish": 1016,
+      "observed": [
+        {
+          "start": 762,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 408,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 780,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 65,
+      "deadline": 1320,
+      "warning": 391,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 762,
+          "end": 879,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 907,
+      "possibleFinish": 918,
+      "observed": [
+        {
+          "start": 762,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 405,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 795,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 66,
+      "deadline": 1320,
+      "warning": 557,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 903,
+          "end": 1019,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1088,
+      "possibleFinish": 1099,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 204,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 760,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 67,
+      "deadline": 1320,
+      "warning": 537,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 918,
+          "end": 975,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1098,
+      "possibleFinish": 1109,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 239,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 775,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 68,
+      "deadline": 1320,
+      "warning": 547,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 897,
+          "end": 1011,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 937,
+      "possibleFinish": 1022,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 194,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 740,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 69,
+      "deadline": 1320,
+      "warning": 551,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 910,
+          "end": 1017,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 946,
+      "possibleFinish": 1028,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 205,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 755,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 70,
+      "deadline": 1320,
+      "warning": 530,
+      "unknown": false,
+      "windows": [],
+      "eta": 955,
+      "possibleFinish": 966,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 436,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 965,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 71,
+      "deadline": 1320,
+      "warning": 551,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 898,
+          "end": 1014,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 900,
+      "possibleFinish": 1025,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 185,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 735,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 72,
+      "deadline": 1320,
+      "warning": 528,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 900,
+          "end": 981,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 921,
+      "possibleFinish": 992,
+      "observed": [
+        {
+          "start": 900,
+          "end": null
+        }
+      ],
+      "entry": 921,
+      "checkedTicks": 418,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 945,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": 0
+    },
+    {
+      "seed": 73,
+      "deadline": 1320,
+      "warning": 394,
+      "unknown": true,
+      "windows": [],
+      "eta": 931,
+      "possibleFinish": null,
+      "observed": [
+        {
+          "start": 861,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 0,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 960,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 74,
+      "deadline": 1320,
+      "warning": 381,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 758,
+          "end": 873,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 942,
+      "possibleFinish": 953,
+      "observed": [
+        {
+          "start": 758,
+          "end": 873
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 545,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 925,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 75,
+      "deadline": 1320,
+      "warning": 555,
+      "unknown": false,
+      "windows": [],
+      "eta": 952,
+      "possibleFinish": 963,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 386,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 940,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 76,
+      "deadline": 1320,
+      "warning": 394,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 764,
+          "end": 879,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1057,
+      "possibleFinish": 1068,
+      "observed": [
+        {
+          "start": 764,
+          "end": 879
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 512,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 905,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 77,
+      "deadline": 1320,
+      "warning": 373,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 762,
+          "end": 860,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1127,
+      "possibleFinish": 1138,
+      "observed": [
+        {
+          "start": 762,
+          "end": 860
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 548,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 920,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 78,
+      "deadline": 1320,
+      "warning": 391,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 761,
+          "end": 879,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 981,
+      "possibleFinish": 992,
+      "observed": [
+        {
+          "start": 761,
+          "end": 879
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 495,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 885,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 79,
+      "deadline": 1320,
+      "warning": 385,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 759,
+          "end": 876,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 990,
+      "possibleFinish": 1001,
+      "observed": [
+        {
+          "start": 759,
+          "end": 876
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 516,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 900,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 80,
+      "deadline": 1320,
+      "warning": 365,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 779,
+          "end": 834,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1088,
+      "possibleFinish": 1099,
+      "observed": [
+        {
+          "start": 779,
+          "end": 834
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 501,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 865,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 81,
+      "deadline": 1320,
+      "warning": 382,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 758,
+          "end": 874,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 927,
+      "possibleFinish": 938,
+      "observed": [
+        {
+          "start": 758,
+          "end": 874
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 499,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 880,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 82,
+      "deadline": 1320,
+      "warning": 376,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 759,
+          "end": 867,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [
+        {
+          "start": 759,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 470,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 845,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 83,
+      "deadline": 1320,
+      "warning": 427,
+      "unknown": false,
+      "windows": [],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 434,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 860,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 84,
+      "deadline": 1320,
+      "warning": 547,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 893,
+          "end": 1008,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 279,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 825,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 85,
+      "deadline": 1320,
+      "warning": 572,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 942,
+          "end": 1021,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 269,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 840,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 86,
+      "deadline": 1320,
+      "warning": 582,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 929,
+          "end": 1045,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 224,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 805,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 87,
+      "deadline": 1320,
+      "warning": 380,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 758,
+          "end": 872,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [
+        {
+          "start": 758,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 441,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 820,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 88,
+      "deadline": 1320,
+      "warning": 552,
+      "unknown": false,
+      "windows": [],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 234,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 785,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 89,
+      "deadline": 1320,
+      "warning": 378,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 759,
+          "end": 869,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1019,
+      "possibleFinish": 1030,
+      "observed": [
+        {
+          "start": 759,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 423,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 800,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 90,
+      "deadline": 1320,
+      "warning": 372,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 763,
+          "end": 859,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1028,
+      "possibleFinish": 1039,
+      "observed": [
+        {
+          "start": 763,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 394,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 765,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 91,
+      "deadline": 1320,
+      "warning": 576,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 924,
+          "end": 1040,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1038,
+      "possibleFinish": 1051,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 205,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 780,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 92,
+      "deadline": 1320,
+      "warning": 384,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 759,
+          "end": 876,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1005,
+      "possibleFinish": 1016,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 362,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 745,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 93,
+      "deadline": 1320,
+      "warning": 543,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 931,
+          "end": 980,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1015,
+      "possibleFinish": 1026,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 218,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 760,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 94,
+      "deadline": 1320,
+      "warning": 553,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 904,
+          "end": 1017,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 931,
+      "possibleFinish": 1028,
+      "observed": [
+        {
+          "start": 904,
+          "end": null
+        }
+      ],
+      "entry": 954,
+      "checkedTicks": 418,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 970,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": 23
+    },
+    {
+      "seed": 95,
+      "deadline": 1320,
+      "warning": 543,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 899,
+          "end": 1003,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 942,
+      "possibleFinish": 1014,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 198,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 740,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 96,
+      "deadline": 1320,
+      "warning": 523,
+      "unknown": false,
+      "windows": [],
+      "eta": 1046,
+      "possibleFinish": 1057,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 428,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 950,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 97,
+      "deadline": 1320,
+      "warning": 389,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 760,
+          "end": 878,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 946,
+      "possibleFinish": 957,
+      "observed": [
+        {
+          "start": 760,
+          "end": 878
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 577,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 965,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 98,
+      "deadline": 1320,
+      "warning": 573,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 946,
+          "end": 1023,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1127,
+      "possibleFinish": 1138,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 358,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 930,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 99,
+      "deadline": 1320,
+      "warning": 580,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 924,
+          "end": 1040,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1069,
+      "possibleFinish": 1080,
+      "observed": [
+        {
+          "start": 924,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 366,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 945,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 100,
+      "deadline": 1320,
+      "warning": 380,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 758,
+          "end": 872,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 909,
+      "possibleFinish": 920,
+      "observed": [
+        {
+          "start": 758,
+          "end": 872
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 531,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 910,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 101,
+      "deadline": 1320,
+      "warning": 515,
+      "unknown": false,
+      "windows": [],
+      "eta": 918,
+      "possibleFinish": 929,
+      "observed": [],
+      "entry": 918,
+      "checkedTicks": 411,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 925,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": 0
+    },
+    {
+      "seed": 102,
+      "deadline": 1320,
+      "warning": 377,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 759,
+          "end": 868,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 919,
+      "possibleFinish": 930,
+      "observed": [
+        {
+          "start": 759,
+          "end": 868
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 514,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 890,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 103,
+      "deadline": 1320,
+      "warning": 562,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 928,
+          "end": 1021,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 928,
+      "possibleFinish": 1032,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 344,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 905,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 104,
+      "deadline": 1320,
+      "warning": 571,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 918,
+          "end": 1033,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 962,
+      "possibleFinish": 1044,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 300,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 870,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 105,
+      "deadline": 1320,
+      "warning": 384,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 759,
+          "end": 875,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 972,
+      "possibleFinish": 983,
+      "observed": [
+        {
+          "start": 759,
+          "end": 875
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 502,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 885,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 106,
+      "deadline": 1320,
+      "warning": 364,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 783,
+          "end": 829,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 911,
+      "possibleFinish": 922,
+      "observed": [
+        {
+          "start": 783,
+          "end": 829
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 487,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 850,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 107,
+      "deadline": 1320,
+      "warning": 381,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 758,
+          "end": 873,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 990,
+      "possibleFinish": 1001,
+      "observed": [
+        {
+          "start": 758,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 485,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 865,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 108,
+      "deadline": 1320,
+      "warning": 375,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 760,
+          "end": 865,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [
+        {
+          "start": 760,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 456,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 830,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 109,
+      "deadline": 1320,
+      "warning": 534,
+      "unknown": false,
+      "windows": [],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 312,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 845,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 110,
+      "deadline": 1320,
+      "warning": 554,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 902,
+          "end": 1018,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 257,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 810,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 111,
+      "deadline": 1320,
+      "warning": 532,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 908,
+          "end": 982,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 294,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 825,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 112,
+      "deadline": 1320,
+      "warning": 543,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 893,
+          "end": 1008,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 248,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 790,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 113,
+      "deadline": 1320,
+      "warning": 379,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 758,
+          "end": 871,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [
+        {
+          "start": 758,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 427,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 805,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 114,
+      "deadline": 1320,
+      "warning": 360,
+      "unknown": false,
+      "windows": [],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 411,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 770,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 115,
+      "deadline": 1320,
+      "warning": 377,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 759,
+          "end": 867,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [
+        {
+          "start": 759,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 409,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 785,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 116,
+      "deadline": 1320,
+      "warning": 371,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 764,
+          "end": 857,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 915,
+      "possibleFinish": 926,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 380,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 750,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 117,
+      "deadline": 1320,
+      "warning": 389,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 761,
+          "end": 878,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 937,
+      "possibleFinish": 948,
+      "observed": [
+        {
+          "start": 761,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 377,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 765,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 118,
+      "deadline": 1320,
+      "warning": 526,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 880,
+          "end": 994,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 946,
+      "possibleFinish": 1005,
+      "observed": [
+        {
+          "start": 880,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 450,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 975,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 119,
+      "deadline": 1320,
+      "warning": 504,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 902,
+          "end": 941,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 955,
+      "possibleFinish": 966,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 242,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 745,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 120,
+      "deadline": 1320,
+      "warning": 562,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 917,
+          "end": 1029,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 981,
+      "possibleFinish": 1040,
+      "observed": [
+        {
+          "start": 917,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 394,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 955,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 121,
+      "deadline": 1320,
+      "warning": 375,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 760,
+          "end": 865,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 990,
+      "possibleFinish": 1001,
+      "observed": [
+        {
+          "start": 760,
+          "end": 865
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 596,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 970,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 122,
+      "deadline": 1320,
+      "warning": 394,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 763,
+          "end": 879,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 904,
+      "possibleFinish": 915,
+      "observed": [
+        {
+          "start": 763,
+          "end": 879
+        }
+      ],
+      "entry": 904,
+      "checkedTicks": 542,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 935,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": 0
+    },
+    {
+      "seed": 123,
+      "deadline": 1320,
+      "warning": 539,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 903,
+          "end": 998,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 942,
+      "possibleFinish": 1009,
+      "observed": [
+        {
+          "start": 903,
+          "end": null
+        }
+      ],
+      "entry": 942,
+      "checkedTicks": 412,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 950,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": 0
+    },
+    {
+      "seed": 124,
+      "deadline": 1320,
+      "warning": 528,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 903,
+          "end": 975,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1046,
+      "possibleFinish": 1057,
+      "observed": [
+        {
+          "start": 903,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 388,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 915,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 125,
+      "deadline": 1320,
+      "warning": 385,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 759,
+          "end": 876,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1057,
+      "possibleFinish": 1068,
+      "observed": [
+        {
+          "start": 759,
+          "end": 876
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 546,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 930,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 126,
+      "deadline": 1320,
+      "warning": 576,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 926,
+          "end": 1036,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 972,
+      "possibleFinish": 1047,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 320,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 895,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 127,
+      "deadline": 1320,
+      "warning": 360,
+      "unknown": false,
+      "windows": [],
+      "eta": 981,
+      "possibleFinish": 992,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 551,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 910,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 128,
+      "deadline": 1320,
+      "warning": 565,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 918,
+          "end": 1023,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 909,
+      "possibleFinish": 1034,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 311,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 875,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 129,
+      "deadline": 1320,
+      "warning": 371,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 764,
+          "end": 856,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 918,
+      "possibleFinish": 929,
+      "observed": [
+        {
+          "start": 764,
+          "end": 856
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 520,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 890,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 130,
+      "deadline": 1320,
+      "warning": 389,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 760,
+          "end": 878,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1098,
+      "possibleFinish": 1109,
+      "observed": [
+        {
+          "start": 760,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 467,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 855,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 131,
+      "deadline": 1320,
+      "warning": 383,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 758,
+          "end": 875,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 937,
+      "possibleFinish": 948,
+      "observed": [
+        {
+          "start": 758,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 488,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 870,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 132,
+      "deadline": 1320,
+      "warning": 546,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 943,
+          "end": 976,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 962,
+      "possibleFinish": 987,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 290,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 835,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 133,
+      "deadline": 1320,
+      "warning": 459,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 896,
+          "end": 1014,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 972,
+      "possibleFinish": 1025,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 392,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 850,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 134,
+      "deadline": 1320,
+      "warning": 375,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 761,
+          "end": 864,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [
+        {
+          "start": 761,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 441,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 815,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 135,
+      "deadline": 1320,
+      "warning": 558,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 903,
+          "end": 1017,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 273,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 830,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 136,
+      "deadline": 1320,
+      "warning": 535,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 898,
+          "end": 992,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 261,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 795,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 137,
+      "deadline": 1320,
+      "warning": 573,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 947,
+          "end": 1016,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 238,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 810,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 138,
+      "deadline": 1320,
+      "warning": 583,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 928,
+          "end": 1043,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 193,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 775,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 139,
+      "deadline": 1320,
+      "warning": 378,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 759,
+          "end": 870,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [
+        {
+          "start": 759,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 413,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 790,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 140,
+      "deadline": 1320,
+      "warning": 360,
+      "unknown": false,
+      "windows": [],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 396,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 755,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 141,
+      "deadline": 1320,
+      "warning": 528,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 888,
+          "end": 992,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 243,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 770,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 142,
+      "deadline": 1320,
+      "warning": 370,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 765,
+          "end": 855,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 366,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 735,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 143,
+      "deadline": 1320,
+      "warning": 388,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 760,
+          "end": 878,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1026,
+      "possibleFinish": 1037,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 363,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 750,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 144,
+      "deadline": 1320,
+      "warning": 564,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 913,
+          "end": 1027,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 909,
+      "possibleFinish": 1038,
+      "observed": [
+        {
+          "start": 913,
+          "end": null
+        }
+      ],
+      "entry": 909,
+      "checkedTicks": 397,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 960,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": 0
+    },
+    {
+      "seed": 145,
+      "deadline": 1320,
+      "warning": 543,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 942,
+          "end": 967,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 918,
+      "possibleFinish": 929,
+      "observed": [
+        {
+          "start": 942,
+          "end": 967
+        }
+      ],
+      "entry": 919,
+      "checkedTicks": 433,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 975,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": 1
+    },
+    {
+      "seed": 146,
+      "deadline": 1320,
+      "warning": 553,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 905,
+          "end": 1016,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1057,
+      "possibleFinish": 1068,
+      "observed": [
+        {
+          "start": 905,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 388,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 940,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 147,
+      "deadline": 1320,
+      "warning": 374,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 761,
+          "end": 863,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 938,
+      "possibleFinish": 949,
+      "observed": [
+        {
+          "start": 761,
+          "end": 863
+        }
+      ],
+      "entry": 938,
+      "checkedTicks": 582,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 955,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": 0
+    },
+    {
+      "seed": 148,
+      "deadline": 1320,
+      "warning": 602,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 944,
+          "end": 1058,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 900,
+      "possibleFinish": 911,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 319,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 920,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 149,
+      "deadline": 1320,
+      "warning": 579,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 940,
+          "end": 1032,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 990,
+      "possibleFinish": 1043,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 357,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 935,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 150,
+      "deadline": 1320,
+      "warning": 366,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 774,
+          "end": 841,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 918,
+      "possibleFinish": 929,
+      "observed": [
+        {
+          "start": 774,
+          "end": 841
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 535,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 900,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 151,
+      "deadline": 1320,
+      "warning": 546,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 898,
+          "end": 1012,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 927,
+      "possibleFinish": 1023,
+      "observed": [
+        {
+          "start": 898,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 370,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 915,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 152,
+      "deadline": 1320,
+      "warning": 535,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 890,
+          "end": 998,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1019,
+      "possibleFinish": 1030,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 346,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 880,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 153,
+      "deadline": 1320,
+      "warning": 364,
+      "unknown": false,
+      "windows": [],
+      "eta": 962,
+      "possibleFinish": 973,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 532,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 895,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 154,
+      "deadline": 1320,
+      "warning": 375,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 760,
+          "end": 865,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 972,
+      "possibleFinish": 983,
+      "observed": [
+        {
+          "start": 760,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 486,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 860,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 155,
+      "deadline": 1320,
+      "warning": 561,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 927,
+          "end": 1013,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 911,
+      "possibleFinish": 922,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 315,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 875,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 156,
+      "deadline": 1320,
+      "warning": 388,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 760,
+          "end": 878,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1015,
+      "possibleFinish": 1026,
+      "observed": [
+        {
+          "start": 760,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 453,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 840,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 157,
+      "deadline": 1320,
+      "warning": 550,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 923,
+          "end": 997,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1026,
+      "possibleFinish": 1037,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 306,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 855,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 158,
+      "deadline": 1320,
+      "warning": 363,
+      "unknown": true,
+      "windows": [],
+      "eta": 1098,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 0,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 820,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 159,
+      "deadline": 1320,
+      "warning": 519,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 877,
+          "end": 987,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1108,
+      "possibleFinish": 1119,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 317,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 835,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 160,
+      "deadline": 1320,
+      "warning": 374,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 761,
+          "end": 862,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 946,
+      "possibleFinish": 957,
+      "observed": [
+        {
+          "start": 761,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 427,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 800,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 161,
+      "deadline": 1320,
+      "warning": 565,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 912,
+          "end": 1027,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 251,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 815,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 162,
+      "deadline": 1320,
+      "warning": 371,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 764,
+          "end": 856,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [
+        {
+          "start": 764,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 410,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 780,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 163,
+      "deadline": 1320,
+      "warning": 366,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 775,
+          "end": 839,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 430,
+      "wrongTicks": 21,
+      "falseClear": 0,
+      "falseBlocked": 21,
+      "firstError": 775,
+      "end": 795,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 164,
+      "deadline": 1320,
+      "warning": 542,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 891,
+          "end": 1006,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 219,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 760,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 165,
+      "deadline": 1320,
+      "warning": 579,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 932,
+          "end": 1039,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 197,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 775,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 166,
+      "deadline": 1320,
+      "warning": 359,
+      "unknown": false,
+      "windows": [],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 382,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 740,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 167,
+      "deadline": 1320,
+      "warning": 375,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 760,
+          "end": 864,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 381,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 755,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 168,
+      "deadline": 1320,
+      "warning": 532,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 912,
+          "end": 996,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [
+        {
+          "start": 912,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 434,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 965,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 169,
+      "deadline": 1320,
+      "warning": 387,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 760,
+          "end": 878,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 349,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 735,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 170,
+      "deadline": 1320,
+      "warning": 515,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 896,
+          "end": 966,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 990,
+      "possibleFinish": 1001,
+      "observed": [
+        {
+          "start": 896,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 431,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 945,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 171,
+      "deadline": 1320,
+      "warning": 550,
+      "unknown": false,
+      "windows": [],
+      "eta": 1000,
+      "possibleFinish": 1011,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 411,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 960,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 172,
+      "deadline": 1320,
+      "warning": 379,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 759,
+          "end": 870,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1098,
+      "possibleFinish": 1109,
+      "observed": [
+        {
+          "start": 759,
+          "end": 870
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 547,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 925,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 173,
+      "deadline": 1320,
+      "warning": 552,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 917,
+          "end": 1015,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1046,
+      "possibleFinish": 1057,
+      "observed": [
+        {
+          "start": 917,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 389,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 940,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 174,
+      "deadline": 1320,
+      "warning": 561,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 906,
+          "end": 1021,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1057,
+      "possibleFinish": 1068,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 345,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 905,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 175,
+      "deadline": 1320,
+      "warning": 371,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 765,
+          "end": 855,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1067,
+      "possibleFinish": 1078,
+      "observed": [
+        {
+          "start": 765,
+          "end": 855
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 550,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 920,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 176,
+      "deadline": 1320,
+      "warning": 366,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 777,
+          "end": 837,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 923,
+      "possibleFinish": 934,
+      "observed": [
+        {
+          "start": 777,
+          "end": 837
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 520,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 885,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 177,
+      "deadline": 1320,
+      "warning": 383,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 758,
+          "end": 874,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 933,
+      "possibleFinish": 944,
+      "observed": [
+        {
+          "start": 758,
+          "end": 874
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 518,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 900,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 178,
+      "deadline": 1320,
+      "warning": 451,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 952,
+          "end": 983,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1088,
+      "possibleFinish": 1099,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 415,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 865,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 179,
+      "deadline": 1320,
+      "warning": 522,
+      "unknown": false,
+      "windows": [],
+      "eta": 1098,
+      "possibleFinish": 1109,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 359,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 880,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 180,
+      "deadline": 1320,
+      "warning": 374,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 761,
+          "end": 864,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 937,
+      "possibleFinish": 948,
+      "observed": [
+        {
+          "start": 761,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 472,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 845,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 181,
+      "deadline": 1320,
+      "warning": 369,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 767,
+          "end": 851,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1028,
+      "possibleFinish": 1039,
+      "observed": [
+        {
+          "start": 767,
+          "end": 851
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 492,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 860,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 182,
+      "deadline": 1320,
+      "warning": 579,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 927,
+          "end": 1042,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 955,
+      "possibleFinish": 1053,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 247,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 825,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 183,
+      "deadline": 1320,
+      "warning": 367,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 773,
+          "end": 842,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 921,
+      "possibleFinish": 932,
+      "observed": [
+        {
+          "start": 773,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 474,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 840,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 184,
+      "deadline": 1320,
+      "warning": 546,
+      "unknown": false,
+      "windows": [],
+      "eta": 934,
+      "possibleFinish": 945,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 260,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 805,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 185,
+      "deadline": 1320,
+      "warning": 556,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 910,
+          "end": 1018,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 944,
+      "possibleFinish": 1029,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 265,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 820,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 186,
+      "deadline": 1320,
+      "warning": 373,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 762,
+          "end": 860,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 954,
+      "possibleFinish": 965,
+      "observed": [
+        {
+          "start": 762,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 413,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 785,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 187,
+      "deadline": 1320,
+      "warning": 558,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 901,
+          "end": 1016,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 964,
+      "possibleFinish": 1027,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 243,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 800,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 188,
+      "deadline": 1320,
+      "warning": 597,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 964,
+          "end": 1051,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 169,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 765,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 189,
+      "deadline": 1320,
+      "warning": 412,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 854,
+          "end": 912,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 369,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 780,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 190,
+      "deadline": 1320,
+      "warning": 382,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 758,
+          "end": 874,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 364,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 745,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 191,
+      "deadline": 1320,
+      "warning": 363,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 795,
+          "end": 816,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 398,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 760,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 192,
+      "deadline": 1320,
+      "warning": 358,
+      "unknown": false,
+      "windows": [],
+      "eta": 918,
+      "possibleFinish": 929,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 613,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 970,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 193,
+      "deadline": 1320,
+      "warning": 537,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 913,
+          "end": 1014,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 204,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 740,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 194,
+      "deadline": 1320,
+      "warning": 369,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 768,
+          "end": 850,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1046,
+      "possibleFinish": 1057,
+      "observed": [
+        {
+          "start": 768,
+          "end": 850
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 582,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 950,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 195,
+      "deadline": 1320,
+      "warning": 575,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 921,
+          "end": 1037,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [
+        {
+          "start": 921,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 391,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 965,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 196,
+      "deadline": 1320,
+      "warning": 366,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 774,
+          "end": 840,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 978,
+      "possibleFinish": 989,
+      "observed": [
+        {
+          "start": 774,
+          "end": 840
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 565,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 930,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 197,
+      "deadline": 1320,
+      "warning": 361,
+      "unknown": false,
+      "windows": [],
+      "eta": 921,
+      "possibleFinish": 932,
+      "observed": [],
+      "entry": 921,
+      "checkedTicks": 585,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 945,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": 0
+    },
+    {
+      "seed": 198,
+      "deadline": 1320,
+      "warning": 378,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 759,
+          "end": 869,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 909,
+      "possibleFinish": 920,
+      "observed": [
+        {
+          "start": 759,
+          "end": 869
+        }
+      ],
+      "entry": 909,
+      "checkedTicks": 533,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 910,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": 0
+    },
+    {
+      "seed": 199,
+      "deadline": 1320,
+      "warning": 556,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 921,
+          "end": 1016,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 918,
+      "possibleFinish": 1027,
+      "observed": [
+        {
+          "start": 921,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 370,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 925,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 200,
+      "deadline": 1320,
+      "warning": 391,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 761,
+          "end": 879,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1009,
+      "possibleFinish": 1020,
+      "observed": [
+        {
+          "start": 761,
+          "end": 879
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 500,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 890,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 201,
+      "deadline": 1320,
+      "warning": 370,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 766,
+          "end": 853,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1019,
+      "possibleFinish": 1030,
+      "observed": [
+        {
+          "start": 766,
+          "end": 853
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 536,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 905,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 202,
+      "deadline": 1320,
+      "warning": 387,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 831,
+          "end": 885,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1028,
+      "possibleFinish": 1039,
+      "observed": [
+        {
+          "start": 831,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 484,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 870,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 203,
+      "deadline": 1320,
+      "warning": 550,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 907,
+          "end": 1021,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 980,
+      "possibleFinish": 1032,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 336,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 885,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 204,
+      "deadline": 1320,
+      "warning": 362,
+      "unknown": false,
+      "windows": [],
+      "eta": 1005,
+      "possibleFinish": 1016,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 489,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 850,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 205,
+      "deadline": 1320,
+      "warning": 562,
+      "unknown": false,
+      "windows": [],
+      "eta": 1015,
+      "possibleFinish": 1026,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 304,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 865,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 206,
+      "deadline": 1320,
+      "warning": 571,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 930,
+          "end": 1029,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1026,
+      "possibleFinish": 1040,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 260,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 830,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 207,
+      "deadline": 1320,
+      "warning": 529,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 906,
+          "end": 984,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1036,
+      "possibleFinish": 1047,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 317,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 845,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 208,
+      "deadline": 1320,
+      "warning": 553,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 916,
+          "end": 1033,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 937,
+      "possibleFinish": 1044,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 258,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 810,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 209,
+      "deadline": 1320,
+      "warning": 366,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 776,
+          "end": 838,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 946,
+      "possibleFinish": 957,
+      "observed": [
+        {
+          "start": 776,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 460,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 825,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 210,
+      "deadline": 1320,
+      "warning": 361,
+      "unknown": false,
+      "windows": [],
+      "eta": 1127,
+      "possibleFinish": 1138,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 430,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 790,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 211,
+      "deadline": 1320,
+      "warning": 377,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 759,
+          "end": 868,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1069,
+      "possibleFinish": 1080,
+      "observed": [
+        {
+          "start": 759,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 429,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 805,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 212,
+      "deadline": 1320,
+      "warning": 359,
+      "unknown": false,
+      "windows": [],
+      "eta": 909,
+      "possibleFinish": 920,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 412,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 770,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 213,
+      "deadline": 1320,
+      "warning": 390,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 761,
+          "end": 879,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1000,
+      "possibleFinish": 1011,
+      "observed": [
+        {
+          "start": 761,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 396,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 785,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 214,
+      "deadline": 1320,
+      "warning": 541,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 911,
+          "end": 994,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 944,
+      "possibleFinish": 1005,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 210,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 750,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 215,
+      "deadline": 1320,
+      "warning": 364,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 782,
+          "end": 830,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 402,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 765,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 216,
+      "deadline": 1320,
+      "warning": 542,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 891,
+          "end": 1004,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [
+        {
+          "start": 891,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 434,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 975,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 217,
+      "deadline": 1320,
+      "warning": 572,
+      "unknown": false,
+      "windows": [],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 174,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 745,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 218,
+      "deadline": 1320,
+      "warning": 526,
+      "unknown": false,
+      "windows": [],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 430,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 955,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 219,
+      "deadline": 1320,
+      "warning": 373,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 762,
+          "end": 861,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 990,
+      "possibleFinish": 1001,
+      "observed": [
+        {
+          "start": 762,
+          "end": 861
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 598,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 970,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 220,
+      "deadline": 1320,
+      "warning": 524,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 899,
+          "end": 975,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [
+        {
+          "start": 899,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 412,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 935,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 221,
+      "deadline": 1320,
+      "warning": 385,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 759,
+          "end": 876,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1098,
+      "possibleFinish": 1109,
+      "observed": [
+        {
+          "start": 759,
+          "end": 876
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 566,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 950,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 222,
+      "deadline": 1320,
+      "warning": 513,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 898,
+          "end": 956,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [
+        {
+          "start": 898,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 403,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 915,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 223,
+      "deadline": 1320,
+      "warning": 559,
+      "unknown": false,
+      "windows": [],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 372,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 930,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 224,
+      "deadline": 1320,
+      "warning": 559,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 915,
+          "end": 1021,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 972,
+      "possibleFinish": 1032,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 337,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 895,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 225,
+      "deadline": 1320,
+      "warning": 540,
+      "unknown": false,
+      "windows": [],
+      "eta": 911,
+      "possibleFinish": 922,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 371,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 910,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 226,
+      "deadline": 1320,
+      "warning": 390,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 761,
+          "end": 878,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1015,
+      "possibleFinish": 1026,
+      "observed": [
+        {
+          "start": 761,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 486,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 875,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 227,
+      "deadline": 1320,
+      "warning": 539,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 907,
+          "end": 989,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1026,
+      "possibleFinish": 1037,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 352,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 890,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 228,
+      "deadline": 1320,
+      "warning": 561,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 980,
+          "end": 1024,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 941,
+      "possibleFinish": 952,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 295,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 855,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 229,
+      "deadline": 1320,
+      "warning": 553,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 908,
+          "end": 1020,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1019,
+      "possibleFinish": 1031,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 318,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 870,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 230,
+      "deadline": 1320,
+      "warning": 532,
+      "unknown": false,
+      "windows": [],
+      "eta": 946,
+      "possibleFinish": 957,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 304,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 835,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 231,
+      "deadline": 1320,
+      "warning": 521,
+      "unknown": false,
+      "windows": [],
+      "eta": 955,
+      "possibleFinish": 966,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 330,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 850,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 232,
+      "deadline": 1320,
+      "warning": 531,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 895,
+          "end": 990,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 981,
+      "possibleFinish": 1001,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 285,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 815,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 233,
+      "deadline": 1320,
+      "warning": 542,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 889,
+          "end": 1004,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 990,
+      "possibleFinish": 1015,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 289,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 830,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 234,
+      "deadline": 1320,
+      "warning": 385,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 759,
+          "end": 876,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 932,
+      "possibleFinish": 943,
+      "observed": [
+        {
+          "start": 759,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 411,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 795,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 235,
+      "deadline": 1320,
+      "warning": 556,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 940,
+          "end": 995,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 942,
+      "possibleFinish": 1006,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 255,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 810,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 236,
+      "deadline": 1320,
+      "warning": 370,
+      "unknown": false,
+      "windows": [],
+      "eta": 1046,
+      "possibleFinish": 1057,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 406,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 775,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 237,
+      "deadline": 1320,
+      "warning": 557,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 910,
+          "end": 1016,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1057,
+      "possibleFinish": 1068,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 234,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 790,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 238,
+      "deadline": 1320,
+      "warning": 547,
+      "unknown": false,
+      "windows": [],
+      "eta": 972,
+      "possibleFinish": 983,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 209,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 755,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 239,
+      "deadline": 1320,
+      "warning": 389,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 760,
+          "end": 878,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1069,
+      "possibleFinish": 1080,
+      "observed": [
+        {
+          "start": 760,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 382,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 770,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 240,
+      "deadline": 1320,
+      "warning": 369,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 768,
+          "end": 849,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 909,
+      "possibleFinish": 920,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 367,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 735,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 241,
+      "deadline": 1320,
+      "warning": 364,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 787,
+          "end": 824,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 918,
+      "possibleFinish": 929,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 387,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 750,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 242,
+      "deadline": 1320,
+      "warning": 549,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 902,
+          "end": 1013,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [
+        {
+          "start": 902,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 412,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 960,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 243,
+      "deadline": 1320,
+      "warning": 550,
+      "unknown": false,
+      "windows": [],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 426,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 975,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 244,
+      "deadline": 1320,
+      "warning": 393,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 763,
+          "end": 879,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 957,
+      "possibleFinish": 968,
+      "observed": [
+        {
+          "start": 763,
+          "end": 879
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 548,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 940,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 245,
+      "deadline": 1320,
+      "warning": 574,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 936,
+          "end": 1031,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [
+        {
+          "start": 936,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 382,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 955,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 246,
+      "deadline": 1320,
+      "warning": 390,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 761,
+          "end": 879,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 906,
+      "possibleFinish": 917,
+      "observed": [
+        {
+          "start": 761,
+          "end": 879
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 531,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 920,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 247,
+      "deadline": 1320,
+      "warning": 576,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 920,
+          "end": 1036,
+          "source": "Convoy"
+        }
+      ],
+      "eta": null,
+      "possibleFinish": null,
+      "observed": [
+        {
+          "start": 920,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 360,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 935,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    },
+    {
+      "seed": 248,
+      "deadline": 1320,
+      "warning": 370,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 832,
+          "end": 885,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 931,
+      "possibleFinish": 942,
+      "observed": [
+        {
+          "start": 832,
+          "end": 885
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 531,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 900,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 249,
+      "deadline": 1320,
+      "warning": 360,
+      "unknown": false,
+      "windows": [],
+      "eta": 1009,
+      "possibleFinish": 1020,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 556,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 915,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 250,
+      "deadline": 1320,
+      "warning": 376,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 760,
+          "end": 866,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1019,
+      "possibleFinish": 1030,
+      "observed": [
+        {
+          "start": 760,
+          "end": 866
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 505,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 880,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 251,
+      "deadline": 1320,
+      "warning": 363,
+      "unknown": false,
+      "windows": [],
+      "eta": 1028,
+      "possibleFinish": 1039,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 533,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 895,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 252,
+      "deadline": 1320,
+      "warning": 567,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 914,
+          "end": 1029,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1127,
+      "possibleFinish": 1138,
+      "observed": [],
+      "entry": null,
+      "checkedTicks": 294,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 860,
+      "projectedEntryBeyondEnd": true,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 253,
+      "deadline": 1320,
+      "warning": 369,
+      "unknown": true,
+      "windows": [],
+      "eta": 1069,
+      "possibleFinish": null,
+      "observed": [
+        {
+          "start": 831,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 0,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 875,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 254,
+      "deadline": 1320,
+      "warning": 363,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 790,
+          "end": 821,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 921,
+      "possibleFinish": 932,
+      "observed": [
+        {
+          "start": 790,
+          "end": 821
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 478,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 840,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": false,
+      "errorSeconds": null
+    },
+    {
+      "seed": 255,
+      "deadline": 1320,
+      "warning": 380,
+      "unknown": false,
+      "windows": [
+        {
+          "start": 758,
+          "end": 872,
+          "source": "Convoy"
+        }
+      ],
+      "eta": 1026,
+      "possibleFinish": 1037,
+      "observed": [
+        {
+          "start": 758,
+          "end": null
+        }
+      ],
+      "entry": null,
+      "checkedTicks": 476,
+      "wrongTicks": 0,
+      "falseClear": 0,
+      "falseBlocked": 0,
+      "end": 855,
+      "projectedEntryBeyondEnd": false,
+      "projectedClearBeyondEnd": true,
+      "errorSeconds": null
+    }
+  ]
+}

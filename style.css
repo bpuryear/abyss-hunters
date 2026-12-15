@@ -1101,3 +1101,12 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
   color:#ffda96;background:#392f21;border-left:2px solid currentColor
 }
 #game.single.exterior #stage #groupWatch #trafficNotice.cleared{background:#1d3933;color:#aeebd9}
+
+#passageReview section{padding:7px 0}
+#passageReview .holdTrack{display:block;position:relative;height:10px;margin:7px 4px 4px;background:#c3c9bd;border-inline:1px solid #66736d}
+#passageReview .holdTrack i{position:absolute;inset-block:0;background:repeating-linear-gradient(125deg,#87451e 0 2px,#f4d8ac 2px 4px)}
+#passageReview .holdTrack b{position:absolute;top:50%;width:11px;height:11px;transform:translate(-50%,-50%) rotate(45deg);border:1px solid #fffcf0;background:#123932}
+#panel #passageReview .holdNote{font:600 13px/1.35 var(--mono);color:#1b4840}
+#panel #passageReview footer.miss [data-act=close]{color:white;background:#263735}
+#panel #passageReview footer.miss [data-act=confirmPassage]{color:#2e4037;background:transparent;border-color:#657468}
+#panel #passageReview footer.miss button:hover{outline:2px solid #28534b}

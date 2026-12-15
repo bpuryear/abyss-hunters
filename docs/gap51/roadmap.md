@@ -37,6 +37,8 @@
 
 **Variable sailings in 0.76** · [Matched runs](../PLAYTESTS.md#076--variable-sailings) show that removing mandatory engine trouble can move a closure earlier by several minutes. The next question is whether earlier traffic creates meaningful choices. Test the same route in 97 and 145 with independent players. At the proximity notice ask whether they expect a conflict at arrival, what evidence they used and whether they changed course. Record time waiting, time lost to switching and outcome. Compare with voyages where the convoy passes wide. Treat proximity as a warning, never as certainty of closure.
 
+**Traffic and timing in 0.77** · [Compare passages](../PLAYTESTS.md#077--passage-timing) shows when a hold could finish and whether near-term flooding makes that too late. Test whether new players can explain why 97 can stay on the same course at its first warning, why 118 expects a delay after entry and why 145 requires an immediate survival decision at 15:42. Then check whether a change of pace in 163 makes players revisit an earlier estimate. The biggest uncertainty in the passive data is how often the boat survives to the planned entry time.
+
 # Why the current game feels thin
 
 Open ocean gives away most of the situation at the start. The roster supplies the answers, the objective is usually settled early under the tested script, and much of the remaining trip is spent executing a return. The game has detailed controls for individual moments. It rarely asks the captain to reconsider an earlier commitment.

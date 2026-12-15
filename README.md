@@ -2,6 +2,8 @@
 
 **Plan battle → Passage trial** opens The Late Crossing, a turn-based design experiment separate from the real-time encounter. Read the [competitive study](docs/gap51/roadmap.md) and [test notes](docs/gap51/trial.md).
 
+**0.77 · Passage timing** · In Convoy crossing, open **Compare routes** at the proximity warning. Each strip runs from the paused clock to the deadline. Stripes show traffic and the diamond marks when a continuous hold could finish. The entry second counts. Credit requires the objective and 12 uninterrupted seconds inside. Current flooding can put the finish out of reach. The warning covers the next 60 seconds of existing leaks and crew orders. Recheck after a change of speed, traffic or damage. Escape keeps your course.
+
 **0.76 · Variable sailings** · Plan battle → Convoy crossing → enter **97** → Outer reach → Begin battle. Press V for the chart and N to advance between events. With unchanged orders, Bergen enters at 12:40 and leaves at 14:38. In encounter **145**, engine trouble slows the group. The encounter number fixes the sailing, even when you change route or crew. Retry repeats it. Random draws another encounter. Older Crossing saves keep their original schedule and show “classic” in the pause menu. New Crossing saves require 0.76 or later. Open ocean retains its original breakdown.
 
 **0.75 · Convoy delays** · Open Convoy in the exterior view. When a ship yields, select the amber timer to inspect the delay. The timer includes deceleration. The green notice gives the time that ship finished yielding and stays for 30 seconds of game time unless another ship needs to yield. Press I to review recent activity later. Check the separate passage indicator to see whether the route is clear.

@@ -912,3 +912,35 @@ OUT=/tmp/cross145 node tools/cross71.mjs
 SEED=197 OUT=/tmp/current197 node tools/menu76.mjs
 CLASSIC=1 OUT=/tmp/classic197 node tools/menu76.mjs
 ```
+
+## 0.77 · Passage timing
+
+The [competitive study](gap51/cold-waters.md) asks what information changes a decision. At 06:29 in 97, the [old comparison](evidence/core77/baseline/compare.png) showed an approaching ship 1,796 m from the circle and two entry times. That left players guessing whether the faster route had space for a hold. The [new comparison](evidence/core77/compare.png) places both routes on the same remaining clock. The tradeoff is two additional lines per route in some states.
+
+**Decision checks**
+
+- [97](evidence/core77/compare.json) · At 06:29 the convoy estimate is 12:40 to 14:38. Unchanged helm projects entry at 15:46 and a possible hold finish at 15:57. The other route projects 16:01 and 16:12. Keep course preserved clock and orders. The convoy entered and cleared at the displayed times. A later loss of speed prevented Sable’s actual entry before this run ended.
+- [118](evidence/core77/review118.png) · The forecast at 08:46 places traffic across the 15:46 entry. Reopening at 16:34 would let the twelfth tick count at 16:45. The estimate for switching is 18:41 entry and 18:52 completion. The unattended run ends before the projected reopening. These times are conditional.
+- [145](evidence/core77/flooding.png) · At 15:42 the group is inside. The actual reopening at 16:07 allows a hold through 16:18 if eligible. Water reaches the loss threshold at 16:15 on current orders, confirmed by replay. A critic caught the original misleading finish message. The final panel shows the shortfall and emphasizes Keep course when North cannot be reached. Switching remains available.
+- 197 · The ship passes wide and the estimate shows no crossing. In 163 a new yield fourteen seconds after the warning invalidates the original estimate. Reopening the panel while yielding shows uncertainty. Both are regression cases.
+
+**Method and limits** · Every projected helm tick counts, including physical entry before a waypoint. Departures or traffic break continuity. The hold assumes eligibility and continued survival. The existing 60-second water preview checks only current leaks and orders. Other damage and future orders can change entry or survival. The route preview uses the published transit schedule, any announced lane closure and a separate civilian copy from current positions and the charted lane shape. The copy continues ordinary station keeping and receives no future delay schedule or other traffic. Straight-line extrapolation missed the curved approach in 145. The panel withholds a civilian forecast outside the proximity area unless occupied, or during disruption. Opening it pauses play and recomputes estimates.
+
+**Independent audit** · [256 Outer departures](evidence/core77/audit.json) reached the warning. Five estimates were uncertain. Of 98,992 checked game seconds, 21 incorrectly predicted occupancy, all in 163. No observed occupied second was predicted clear. The benchmark ends with each session. All 256 ended before the deadline. Of 203 projected closures, 86 started after observation ended. Only 47 actual reopenings were observed. Of 193 player ETAs, 168 were beyond the run, 11 elapsed without entry and 14 had observable entries. Eleven of those were exact. The other three were late by 1, 4 and 23 seconds. This is weak evidence for player arrival accuracy.
+
+A reviewer shown only the [previous](evidence/core77/baseline/compare.png) and [candidate](evidence/core77/candidate.png) screenshots preferred the new information, correctly identifying both traffic gaps and the earlier finish. They flagged the 11-second interval between arrival and a 12-second finish. The final copy explains that arrival counts. No human usability test, external game comparison, new 3D assets or M2 performance check.
+
+**Reproduce** · npm test passed 432 tests. npm run build and npm run offline succeeded. node tools/standalone.js reported no external requests or script errors. [33 historical checks](evidence/core77/legacy.txt) and [37 fixture restores](evidence/core77/verify.txt) passed.
+
+```
+BUILD=../Abyss-0.76.0.html OUT=/tmp/old97 node tools/compare77.mjs
+OUT=/tmp/new97 node tools/compare77.mjs
+OUT=/tmp/route118 node tools/compare59.mjs
+OUT=/tmp/route145 node tools/cross71.mjs
+STRICT=1 OUT=/tmp/layout77 node tools/frame60.mjs
+node tools/audit77.mjs
+node tools/legacy51.mjs
+node tools/verify76.mjs
+```
+
+The [32 framing samples](evidence/core77/frame.json) covered 1280 × 720 and 1920 × 1080, including pan, zoom, folded layout and restoration after Escape. [118](evidence/core77/route118.json) passed cancellation, switching and reload. [145](evidence/core77/crossing.json) retained its mid-closure state on reload.

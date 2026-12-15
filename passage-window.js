@@ -1,0 +1,52 @@
+import {moveConvoy} from './convoy.js'
+import {bergenNear,convoyAtOuter} from './traffic.js'
+
+// Continue the charted lanes and normal station keeping from public poses.
+// Do not copy the seed, service clock, history, or other vessels into the
+// outlook. A current interruption has no reliable end time.
+export function civilianWindow(s){
+  const {convoy,traffic}=s.battle
+  if(!bergenNear(s)&&!convoyAtOuter(s))return
+  const gate=traffic.alternate
+  const members=convoy.members.map(({id,kind,x,y,heading,speed,job})=>({id,kind,x,y,heading,speed,job}))
+  if(members.some(v=>['Yielding','Engine trouble','Matching pace'].includes(v.job)))return {uncertain:true}
+  const group={west:convoy.west,north:convoy.north,members,delay:0,service:0,
+    history:Object.fromEntries(members.map(v=>[v.id,[{time:s.time,job:v.job}]]))}
+  const windows=[]
+  let active
+  for(let t=s.time;t<=s.deadline;t++){
+    if(t>s.time)moveConvoy(group,t)
+    const occupied=members.some(v=>Math.hypot(v.x-gate.x,v.y-gate.y)<=gate.radius)
+    if(occupied&&!active){
+      active={start:t,end:s.deadline+1,source:'Convoy'}
+      windows.push(active)
+    }else if(!occupied&&active){
+      active.end=t
+      active=null
+    }
+    if(members.every(v=>v.y>gate.y+gate.radius))break
+  }
+  return {windows}
+}
+
+export function passageWindows(s){
+  const {traffic:t,sweep}=s.battle
+  const outer=t.diverted
+  const estimate=outer?civilianWindow(s):undefined
+  const windows=estimate?.windows??[]
+  if(!outer&&t.opens>s.time)windows.push({start:t.closes,end:t.opens,source:'Transit'})
+  if(sweep&&!sweep.done&&sweep.clear>s.time&&sweep.lane===(outer?'alternate':'main'))
+    windows.push({start:sweep.enter,end:sweep.clear,source:'Tern'})
+  return {windows,outer,unknown:outer&&!estimate?.windows}
+}
+
+// Count the same post-helm ticks as the passage rule. This tests physical
+// opportunity only. The remaining objective and survival are separate.
+export function holdWindow(s,visits,{windows}){
+  let held=s.battle.secured?s.battle.plan.seconds:0
+  for(let i=1;i<visits.length;i++){
+    const time=s.time+i
+    if(!visits[i]||windows.some(w=>time>=w.start&&time<w.end))held=0
+    else if(++held===s.goal.hold)return time
+  }
+}

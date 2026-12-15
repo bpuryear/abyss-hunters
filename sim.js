@@ -398,7 +398,7 @@ export function step(s) {
 }
 
 // Project current orders without evolving the world or observing hidden actors.
-export function forecast(s,previewPatch=false){
+export function forecast(s,previewPatch=false,samplePosition){
   const b=s.battle
   const boat={x:s.x,y:s.y,heading:s.heading,depth:s.depth,speed:s.speed,
     targetHeading:s.targetHeading,targetDepth:s.targetDepth,targetSpeed:s.targetSpeed,
@@ -430,6 +430,7 @@ export function forecast(s,previewPatch=false){
       const bank=s.hazards.find(h=>boat.depth>h.limit && range(boat,h)<h.radius)
       if(bank)warning={x:boat.x,y:boat.y,t,name:bank.name,limit:bank.limit}
     }
+    samplePosition?.(t,boat.x,boat.y)
     if(t<=360&&(t%5===0||t===horizon))points.push({x:boat.x,y:boat.y,t})
   }
   return {points,warning,arrival,trip,waypointArrival,wideBy}
