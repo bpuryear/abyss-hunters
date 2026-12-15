@@ -537,6 +537,7 @@ function start(state,restored=null){
   $('game').classList.toggle('wide',!!state.single&&prefs.wideInset===true)
   setCompactHelm(!!state.single&&compactWidth.matches&&prefs.compactHelm===true)
   $('game').classList.toggle('single',!!state.single)
+  $('readShip').value=''
   chartMember=null;focusId=null;selectedId=state.battle?.selected??null;s=state;paused=!!restored;rate=1;acc=0;meter.reset();adaptive.reset();last=performance.now()
   $('mission').textContent=s.single?'Norwegian Sea':missionName(s)
   document.title='Project Abyss — '+missionName(s)
@@ -614,7 +615,17 @@ function placeShip(ship,x,y,left,right,height){
   tag.style.transform='translate('+cx+'px,'+Math.round(y+(above?-24:24))+'px) translate(-50%,'+(above?'-100%':'0')+')'
 }
 const memberRows=groupWatch.querySelectorAll('[data-member]')
+$('readShip').addEventListener('change',refresh)
 function updateGroupWatch(convoy,visible){
+  const reading=$('shipReading'),key=$('readShip').value
+  const report=visible&&key&&civilianReport(s,key)
+  reading.hidden=!report
+  if(report){
+    const last=recentActivity(s,key)[0]
+    updateCell(reading.children[0],report.name+' · '+clock(s.time)+' · '+(paused?'Paused':rate+'×'))
+    updateCell(reading.children[1],report.kind+' · '+report.range)
+    updateCell(reading.children[2],report.job+(last?' since '+clock(last.time):''))
+  }
   if(groupWatch.hidden===visible)groupWatch.hidden=!visible
   const notice=visible&&trafficNotice(convoy,s.time)
   const traffic=$('trafficNotice')
@@ -1302,7 +1313,7 @@ ${s.battle.civilianCrossing?'<p>'+(s.battle.ocean110?'Open ocean · Fjord may le
 <p>Tern can move to hold one return circle. An amber ring marks its approach. A red cross resets your hold. Passage times use the battle clock. The diamond marks your selected route.</p>
 </details>
 <details><summary>Camera controls</summary>
-<p>W watches the current event. Auto camera slows to 1× two seconds before impact in External. Choose Manual camera to keep your own framing.</p>
+<p>W watches the current event. Event cuts switch the exterior view and slow time to 1×. Turn them off to keep your framing. In Convoy, choose a Report to read about a ship without moving the camera or pausing.</p>
 <p>In Open ocean, click a civilian convoy on the chart or inset, or press I for reports. Select the traffic notice to review a ship’s delay. Its timer includes time spent slowing down. Frame places both ships on the chart. Press R to restore your previous chart after inspection. Patrol clears that choice. Follow changes the exterior camera. Choose View formation to see the entire convoy. The banner names the widest pair and points toward Sable from the center. Each ship shows its distance to Sable. G widens the view once and fixes the camera. Press G again to resume tracking. Tracking also resumes when a ship nears the edge, a panel leaves too little room or you leave the view. L hides or restores ship labels. Click a ship label or roster row to inspect its orbit. From a fixed formation, R returns to the saved view if the ships still fit. Drag to orbit, scroll to zoom. V switches to the chart. Space pauses. O toggles the side panel.</p>
 </details>
 <details><summary>Crew and damage</summary>
@@ -1547,7 +1558,7 @@ const actions={
   settings:()=>{
     show('Settings',`<label>Volume<input id="volume" type="range" min="0" max="100" value="${prefs.volume*100}"></label>
     <label>Mute<input id="muted" type="checkbox"></label>
-    <label>Exterior · Follow damage at 1×<input id="followHits" type="checkbox"></label>
+    <label>Exterior · Event cuts at 1×<input id="followHits" type="checkbox"></label>
     <label>Pause on events<input id="assist" type="checkbox"></label>
     <label>Next event · Stop for convoy reports<input id="convoyStops" type="checkbox"></label>
     <label>FPS and frame time<input id="statsOn" type="checkbox"></label>
@@ -1918,7 +1929,7 @@ panel.oncancel=e=>{
 document.onkeydown=e=>{
   if(e.defaultPrevented||e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return
   // Native typeahead includes D (Drive), H (Helm) and T (Trim).
-  if(e.target===$('priority')&&e.code!=='Escape')return
+  if((e.target===$('priority')||e.target===$('readShip'))&&e.code!=='Escape')return
   if(panel.open&&drill){
     if(e.repeat&&e.key==='Enter')e.preventDefault()
     if(e.code==='KeyF'){

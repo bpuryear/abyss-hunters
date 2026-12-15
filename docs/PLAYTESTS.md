@@ -1790,3 +1790,7 @@ The [matched runs](gap51/return.md) record the civilian forecast, unattended los
 ## 0.113 · Return from inspection
 
 585 tests passed. Production and offline builds succeeded. The [paired inspection runs](gap51/inspection.md) show 0.112 losing chart scale and moving exterior labels by up to 44 pixels. Returning with the button or R now matches the paused chart crop at both 1280 × 720 and 1920 × 1080. The fixed exterior frame restored all three labels exactly at both resolutions. A live test preserved a new pause at 4× and resumed tracking when the inset widened. An independent agent found the return control and flagged conflicting camera labels. No human usability or target hardware measurements.
+
+## 0.114 · Live convoy report
+
+The earlier report held the scene. A report inside the roster leaves the clock available and keeps the camera subject independent. In [both browser runs](gap51/inspection.md), the report updated during 4× play and paused changes left all ship label positions unchanged. Keyboard typeahead selected Bergen, switching event cuts kept the frame fixed in this test, and Off hid the panel. An independent reader identified the report subject but missed the convoy's relevance. Test a delay and the connection to the mission next. All 585 Node tests, production build, offline package and standalone Chromium passed. No new human or target hardware evidence.

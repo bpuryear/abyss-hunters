@@ -1,6 +1,6 @@
 # Sealed watch · Can one rule still win?
 
-**A captain can now finish a second kind of Open ocean assignment. The strongest simple rule still won 380 of 384 unseen watch departures.** This is a replayability problem. Changing a timer again is unlikely to fix it.
+**A captain can now finish a second kind of Open ocean assignment. The strongest simple rule still won 380 of 384 unseen watch departures.** Only 90 of those departures triggered a switch. Switching won 86 of those 90, compared with 63 wins for staying. The remaining 294 departures were wins either way. Players’ willingness to replay remains unmeasured.
 
 ## Play through the change
 

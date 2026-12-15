@@ -90,7 +90,7 @@ export function updateWatchLine(s,$,act,follow,projection){
   eventButton.firstElementChild.textContent=event.title
   eventButton.lastElementChild.textContent=event.text
   eventButton.classList.toggle('live',!!s.battle.pending)
-  act('cuts').textContent=follow?'Camera · Auto':'Camera · Manual'
+  act('cuts').textContent=follow?'Event cuts · On':'Event cuts · Off'
   act('cuts').setAttribute('aria-pressed',follow)
   for(const lane of ['main','alternate']){
     const info=laneReadout(s,lane)

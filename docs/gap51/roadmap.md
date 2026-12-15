@@ -2,6 +2,8 @@
 
 Read the [current decision page](brief.md) first. The entries below are historical proposals, in reverse release order. The original 0.51 assessment follows them.
 
+**0.114 · [Read while watching](inspection.md)**. Keep the fixed view while checking another ship. The study now separates automated watch success from voluntary replay.
+
 **0.113 · [Inspect and return](inspection.md)**. Chart and fixed exterior views can now survive a closer look. Test whether new players can explain the two camera modes.
 
 **0.112 · [Sealed watch](watch.md)**. Full patrols confirm a second assignment. The early switch dominates fresh departures. Keep separate results for battles.

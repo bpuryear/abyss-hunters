@@ -95,9 +95,11 @@
 <div id="watchPlan"></div>
 </div>
 <div id="cameras"><button data-act="ownCam">Sable</button><button data-act="foeCam"></button><button data-act="convoy" hidden>Convoy</button></div>
-<div id="groupWatch" hidden><div>Civilian convoy <span>Speed</span></div>
+<div id="groupWatch" hidden><div><span>Speed</span><label>Report <select id="readShip" title="Show a live report without moving the camera">
+<option value="">Off</option><option value="G1">Fjord</option><option value="G2">Bergen</option><option value="G3">Puffin</option></select></label></div>
 <button data-member="G1"><strong></strong><span></span><small></small></button><button data-member="G2"><strong></strong><span></span><small></small></button><button data-member="G3"><strong></strong><span></span><small></small></button>
 <button data-act="formation" aria-pressed="false">View formation</button>
+<section id="shipReading" hidden aria-label="Live ship report"><strong></strong><p></p><p></p></section>
 <button id="trafficNotice" title="Review traffic delay" hidden></button></div>
 <div id="liveLeg" hidden><p></p><button data-act="guide"></button></div>
 <div id="relay" hidden>
@@ -136,7 +138,7 @@
 <div id="watchLine">
 <div id="crewCall" hidden><strong id="crewTask"></strong><span id="crewCost"></span><span id="crewETA" title="Projected circle entry on the encounter clock. A dash means no entry forecast. Excludes future incidents and closures."></span><button data-act="patch">Patch once · 1 kit [J]</button><button data-act="declinePatch" title="Decline this offer and keep the kit for a later breach">Skip this breach</button></div>
 <section id="eventStrip"><button data-act="loadout" hidden></button><button data-act="watchEvent" title="Watch this event in External (W)"><small></small><strong></strong></button>
-</section><button data-act="cuts" title="Toggle automatic camera cuts at 1×"></button>
+</section><button data-act="cuts" title="Automatically switch the exterior view to events and slow to 1×"></button>
 <div id="mainLane"><small></small><strong></strong></div>
 <div id="alternateLane"><small></small><strong></strong></div>
 <button data-act="changeLane" title="Switch return route and start helm assistance">Switch passage</button>

@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.114 · Live reports** · Open ocean → Convoy → Report → Bergen. Choose Off to hide it. Tab out of the selector for game shortcuts. [Comparison](docs/gap51/inspection.md) · [Roadmap](docs/gap51/brief.md).
+
 **0.113 · Inspect and return** · After framing a civilian on Chart or inspecting a ship from a fixed formation, press R to restore the previous view. [Desktop comparison](docs/gap51/inspection.md) · [Roadmap](docs/gap51/brief.md).
 
 **0.112 · Sealed watch** · Plan battle → Gale · Watch #15 → North → Auto. Press N for orders. [Complete patrol](docs/gap51/watch.md) · [Competitive roadmap](docs/gap51/brief.md).

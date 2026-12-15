@@ -1254,3 +1254,8 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 #reviewCrew .limited td:last-child{color:#852b1c;font-weight:bold}
 #reviewCrew .finished td:last-child{color:#115443}
 #review #toggleRecord:hover{background:#153631}
+
+#readShip{font:600 12px var(--display);padding:2px 6px;margin-left:3px;color:#dbf4ef;background:#172f34;border:1px solid #507378}
+#shipReading{padding:7px 4px;border-bottom:1px solid #486367;font:13px/1.4 var(--display);color:#d4e2e0}
+#shipReading strong{font:600 12px var(--mono);color:#96ded9}
+#shipReading p{margin:1px 0}

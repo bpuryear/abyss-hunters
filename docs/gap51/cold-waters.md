@@ -1,6 +1,6 @@
 # Cold Waters and the missing decisions in Abyss
 
-**Change what players have to decide before adding another station.** Open ocean already offers varied geometry, chart controls, a time budget and a damage team. In a 96-seed simulation probe, the same assignment and a full-confidence contact roster appeared every time. Making the map bigger without changing the briefing could simply stretch the wait.
+**Change what players have to decide before adding another station.** Open ocean already offers varied geometry, chart controls, a time budget and a damage team. In the earlier 96-seed simulation probe, the same assignment and a full-confidence contact roster appeared every time. The [0.112 planner sample](../evidence/core112/openings.json) now has 64 Petrel starts and 32 watch starts. These are opening assignments, with no record of player choices. Making the map bigger without changing the briefing could simply stretch the wait.
 
 ## Evidence and limits
 

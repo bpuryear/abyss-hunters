@@ -1,5 +1,17 @@
 # Can I look at a ship without losing my place?
 
+## 0.114 · Read while watching
+
+In Open ocean, choose **Convoy → View formation**, then G. Set **Report** to Bergen. The report shows the ship’s current job, when it began, type and distance from Sable. Choose Off to close it. The selector takes keyboard input while focused. Tab away to use game shortcuts. The full report under I and the Watch log under K still hold the scene.
+
+Compare [the earlier panel](../evidence/core113/sea/fixed.jpg) with [Bergen selected](../evidence/core114/small/reading.jpg), [six seconds later](../evidence/core114/small/later.jpg) and [Puffin selected](../evidence/core114/small/tug.jpg). The **Event cuts** preference controls automatic scene changes and slowdown to 1×. **Camera fixed** describes current framing. The two can coexist.
+
+The [small](../evidence/core114/small/live.json) and [large](../evidence/core114/large/live.json) browser trials use the same fixed formation. Type B in the selector while paused. Check the report while running at 4×, pause, then switch reports. Compare the three label positions across each paused change. Reproduce with `OUT=/tmp/small node tools/report114.mjs` and `WIDTH=1920 HEIGHT=1080 OUT=/tmp/large node tools/report114.mjs`.
+
+An independent agent saw only the small Bergen image. It identified Sable, Bergen and the fixed view, inferred Fjord was the return subject and could not tell how the convoy related to the mission. The next comparison should run through a traffic delay and ask new players to describe the delay and name the boat they command. The existing short runs leave that question open.
+
+## 0.113 · Return from inspection
+
 **R returns to the view you left.** The clock, helm and ships continue from their current state. There are two places to try it in Open ocean #1987.
 
 ## On the chart
