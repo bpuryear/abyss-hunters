@@ -1,3 +1,5 @@
+import {pod} from './models/pod.js'
+import {shoal} from './models/shoal.js'
 import {pinView,pinnedView} from './stationary-view.js'
 import {departureFilm} from './departure-film.js'
 import {sediment} from './sediment.js'
@@ -960,7 +962,7 @@ export function createOcean(canvas){
  let boat=baseBoat
  const rain=squall(scene)
  const models=new Map(),fires=new Map(),stock=new Map()
- let coast,coastKey
+ let coast,coastKey,fish,dolphins
  function periodModel(c,id){
    const key=c.region+':'+id
    if(!models.has(key)){
@@ -1377,6 +1379,15 @@ export function createOcean(canvas){
    rain(camera,t,s.storm,submerged,light)
    trail.underwater(s,seaTime,submerged&&boat.visible&&!inWake&&camera.position.lengthSq()<400*400,height,bed&&region?hullLift:undefined)
    trail.draw(s,t,light,camera.position.y>depth)
+   const wildlife=!eco&&submerged&&!group
+   if(wildlife){
+     fish??=shoal(scene)
+     fish(s.x,s.y,heading,depth,camera,t,bed,s.hazards,sink)
+   }else fish?.hide()
+   if(wildlife&&(!region||year===1987)){
+     dolphins??=pod(scene,sun.position)
+     dolphins(s.x,s.y,heading,depth,camera,t,bed,s.hazards,sink)
+   }else dolphins?.hide()
    backdrop(renderer,camera,width,height,!force&&!frozen&&!render.nativeWater&&!eco)
    renderer.render(scene,camera)
  }
