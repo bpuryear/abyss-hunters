@@ -49,6 +49,7 @@
 </div>
 <div id="zoom"><button data-act="coast" hidden>Coast</button><button data-act="local" hidden>Patrol</button><button data-act="pair" aria-pressed="false" hidden>Frame both</button><button data-act="hulls" hidden>Hull scale</button><button data-act="in" title="Zoom in">+</button><button data-act="out" title="Zoom out">−</button><button data-act="center" title="Follow Sable" aria-label="Follow Sable"><i data-lucide="locate-fixed"></i></button></div>
 <div id="clearance" hidden></div><div id="hint"><span id="hintText"></span><button data-act="compareCrews" hidden>Compare crew orders [D]</button><button data-act="incidentReport" aria-keyshortcuts="I" hidden>Report [I]</button><button id="inspectConvoy" data-act="inspectConvoy" hidden>Follow Bergen</button></div><output id="stats" hidden></output>
+<div id="formationLabels" hidden><button data-ship="G1"></button><button data-ship="G2"></button><button data-ship="G3"></button></div>
 <div id="watch" hidden><span></span><strong></strong></div>
 <div id="viewTools" hidden>
 <button data-act="common" aria-pressed="false" title="Keep one camera distance across vessels" hidden>Match scale</button>
@@ -90,7 +91,8 @@
 </div>
 <div id="cameras"><button data-act="ownCam">Sable</button><button data-act="foeCam"></button><button data-act="convoy" hidden>Convoy</button></div>
 <div id="groupWatch" hidden><div>Civilian convoy <span>Speed</span></div>
-<button data-member="G1"><strong></strong><span></span><small></small></button><button data-member="G2"><strong></strong><span></span><small></small></button><button data-member="G3"><strong></strong><span></span><small></small></button></div>
+<button data-member="G1"><strong></strong><span></span><small></small></button><button data-member="G2"><strong></strong><span></span><small></small></button><button data-member="G3"><strong></strong><span></span><small></small></button>
+<button data-act="formation" aria-pressed="false">View formation</button></div>
 <div id="liveLeg" hidden><p></p><button data-act="guide"></button></div>
 <div id="relay" hidden>
 <div><strong id="band"></strong><span id="bandStatus"></span></div>

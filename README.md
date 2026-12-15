@@ -2,6 +2,8 @@
 
 **Plan battle → Passage trial** opens The Late Crossing, a turn-based design experiment separate from the real-time encounter. Read the [competitive study](docs/gap51/roadmap.md) and [test notes](docs/gap51/trial.md).
 
+**0.73 · Convoy formation** · In Open ocean choose Convoy → View formation. The span measures the greatest distance between two ship centers. North points right in the camera and up on the chart. Click a floating name or a roster row to follow that ship, or use Return to resume the previous view. Dragging or zooming leaves the overview. V opens the chart and V again returns. I opens the report. Photo mode temporarily follows an individual vessel.
+
 **0.72 · Flooding decisions** · Open Chart when a compartment leaks. With a free main crew and a kit, the hull panel compares continuous pumping with a full repair. Each forecast uses the current leaks and assigned support for up to 60 seconds, excluding future incidents. The pump limit is 4 kn. A repair stops pumps and engines for 60 seconds and consumes one kit. Set speed again afterward. Changing **Repair priority** updates the expected benefit without committing a repair. **Crew choice** picks the worst damage at completion.
 
 **0.71 · Passage traffic** · Choose **Plan battle → Convoy crossing → Calm #145 → Outer reach**. Press **V** for Chart. Use **N** to advance through events. At 09:03, open **Compare routes** to see how far Bergen is from the circle and when Sable could reach each passage. Escape keeps your orders. “Inside” describes Sable's position. “Clear now” describes traffic at the current time. The hold stays locked until step one is complete. Once eligible, stay inside for 12 consecutive clear seconds. An interruption resets progress.

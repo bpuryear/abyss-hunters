@@ -1,0 +1,62 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "e4353b9b94a72dfb00d491af8eb097fe37f2f8fb031b86455098c1a1a43d7d21",
+  "steps": [
+    {
+      "name": "fjord-default",
+      "clock": "00:00 / 22:00",
+      "watch": "WATCHING FJORD · 11.64 KM FROM SABLE\nUnder way · Cargo liner",
+      "selected": [
+        "G1"
+      ],
+      "hash": "8c3a2bbcd922ffe050b4f87418d4f44784b0c9d5fc5911cd67d857f61179750a"
+    },
+    {
+      "name": "fjord-wide",
+      "clock": "00:00 / 22:00",
+      "watch": "WATCHING FJORD · 11.64 KM FROM SABLE\nUnder way · Cargo liner",
+      "selected": [
+        "G1"
+      ],
+      "hash": "aece507d35105dec1d0e8e845d9074f5cd4bc523aa4211f78d7fbbc3f50f974d"
+    },
+    {
+      "name": "fjord-limit",
+      "clock": "00:00 / 22:00",
+      "watch": "WATCHING FJORD · 11.64 KM FROM SABLE\nUnder way · Cargo liner",
+      "selected": [
+        "G1"
+      ],
+      "hash": "aece507d35105dec1d0e8e845d9074f5cd4bc523aa4211f78d7fbbc3f50f974d"
+    },
+    {
+      "name": "bergen-switch",
+      "clock": "00:00 / 22:00",
+      "watch": "WATCHING BERGEN · 12.76 KM FROM SABLE\nUnder way · Cargo liner",
+      "selected": [
+        "G2"
+      ],
+      "hash": "283cf1af00e3cf042a973c1f8efce4f203cd0c7c3cd43f6fabc9e76dfb9e21ff"
+    },
+    {
+      "name": "puffin-switch",
+      "clock": "00:00 / 22:00",
+      "watch": "WATCHING PUFFIN · 11.78 KM FROM SABLE\nUnder way · Tug",
+      "selected": [
+        "G3"
+      ],
+      "hash": "a34e4ccda8a7e368beaa0285796de8306e56a4e53ed59a3e62cc027e2977e235"
+    },
+    {
+      "name": "fjord-switch",
+      "clock": "00:00 / 22:00",
+      "watch": "WATCHING FJORD · 11.64 KM FROM SABLE\nUnder way · Cargo liner",
+      "selected": [
+        "G1"
+      ],
+      "hash": "4f51149d2d212db15b20a0fe610986ad04ddb5f0bb78fe11c0e1de6dd7c2e2a6"
+    }
+  ],
+  "errors": [],
+  "sameAtLimit": true
+}

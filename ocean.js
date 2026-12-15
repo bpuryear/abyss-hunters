@@ -1,3 +1,4 @@
+import {formationFrame,formationPitch,formationExtent} from './formation.js'
 import {renderScale} from './graphics.js'
 import {writeSternPath} from './stern.js'
 import {createCurrentTrail} from './current-trail.js'
@@ -238,7 +239,7 @@ function vessel(ship = false) {
 }
 
 const common = `
-uniform float t, storm, speed, water, sink;
+uniform float t, storm, speed, water, sink, aerial, extent;
 varying vec3 p;
 uniform sampler2D noiseField;
 float n(vec2 v){
@@ -332,8 +333,16 @@ void main(){
    pos=cameraPosition+d*((dy+sea(plane.xz).x)/d.y);
  #endif
  vec2 uv=pos.xz;
- vec4 h=sea(uv);
  vec2 chartPos=worldWater(uv);
+ // Break up the repeating slope field over kilometre-wide views. Advect
+ // only the distant shading sample, leaving geometry and hull wakes fixed.
+ vec2 samplePoint=uv;
+ if(aerial>1.){
+   vec2 current=chartPos*.008+vec2(.006,-.011)*t;
+   vec2 drift=vec2(fb(current),fb(current+vec2(71.,8.)))-.5;
+   samplePoint+=mat2(seaFrame.z,-seaFrame.w,seaFrame.w,seaFrame.z)*drift*52.;
+ }
+ vec4 h=sea(samplePoint);
  float detail=rippleNoise(chartPos*1.8+t*.48);
  float farWater=smoothstep(65.,270.,distance(pos,cameraPosition));
  vec2 ripple=vec2(detail-.5,rippleNoise(chartPos*2.5-t*.47)-.5);
@@ -342,7 +351,7 @@ void main(){
  // Keep the displaced mesh and buoyancy phases intact. Suppress the smallest
  // reflected facets first, before the nonlinear Fresnel and sunlight terms.
  float unresolved=0.;
- if(fastWater&&cameraPosition.y>=water){
+ if((fastWater||aerial>1.)&&cameraPosition.y>=water){
    float footprint=max(length(dFdx(uv)),length(dFdy(uv)));
    unresolved=smoothstep(.15,1.35,footprint);
    ripple*=1.-.78*unresolved;
@@ -406,7 +415,7 @@ void main(){
    // A broken dark band anchors the hull while bright wash remains local.
    c*=1.-contact*(.57-.38*detail);
    float streak=n(chartPos*vec2(.49,2.4)+t*.29);
-   if(fastWater){
+   if(fastWater||aerial>1.){
      // Replace isolated flecks with broader patches on the same moving crest.
      // Keep the original waterline and wake breakup immediately beside ships.
      float blend=unresolved*(1.-min(1.,contact+foam));
@@ -415,6 +424,14 @@ void main(){
      streak=mix(streak,.5,.7*blend);
    }
    float crest=smoothstep(.016,.155,h.w);
+   // At convoy altitude unresolved crests form repeating bands. Shape
+   // whitecaps with wind patches in chart space without weakening wakes.
+   float wind=.5;
+   if(aerial>1.){
+     wind=fb(chartPos*vec2(.003,.006)+vec2(t*.008,0.));
+     crest*=.22+.55*wind;
+     detail=mix(.44,detail,.42)+.24*(wind-.5);
+   }
    float lace=detail+.21*(streak-.45)+foam*.85+crest*.28+max(0.,h.x-.65)*.11;
    float whitecap=smoothstep(.77,1.27,lace);
    vec3 lightDirection=normalize(vec3(-.55,.16,-.9));
@@ -430,7 +447,11 @@ void main(){
    // Preserve the local wash before applying distance haze.
    float disturbed=min(1.,contact+foam);
    c=mix(c,vec3(.16,.22,.26)+.14*horizon,farWater*(.72-.54*disturbed));
-   c=mix(c,horizon,smoothstep(190.,1900.,distance(cameraPosition,pos)));
+   if(aerial>1.){
+     c*=mix(vec3(.65,.84,.9),vec3(.93,1.17,1.24),smoothstep(.16,.87,wind));
+     c+=vec3(.14,.19,.20)*min(1.,foam);
+   }
+   c=mix(c,horizon,smoothstep(190.,1900.,distance(cameraPosition,pos)/aerial));
  }
  #endif
  gl_FragColor=vec4(c,1.);
@@ -730,6 +751,8 @@ export function createOcean(canvas){
  noise.needsUpdate=true
  uniforms.noiseField={value:noise}
  uniforms.fastWater={value:false}
+ uniforms.aerial={value:1}
+ uniforms.extent={value:2002}
  uniforms.viewportH={value:720}
  uniforms.lightAxis={value:new T.Vector2()}
  uniforms.seaFrame={value:new T.Vector4(0,0,1,0)}
@@ -759,7 +782,7 @@ export function createOcean(canvas){
  const waterMesh=environment(full,common+swell+`
  void main(){
  vec2 v=position.xy;
- vec2 x=v*(102.+1900.*pow(abs(v),vec2(7.)))+modelMatrix[3].xz;
+ vec2 x=(aerial>1.?v*extent:v*(102.+1900.*pow(abs(v),vec2(7.))))+modelMatrix[3].xz;
  p=vec3(x.x,water+sea(x).x,x.y);
  gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
  }`,surface)
@@ -910,7 +933,9 @@ export function createOcean(canvas){
    const descent=c=>c.loss===2&&c.kind!=='site'?sinkingDepth(s.time-c.hit,fraction):c.id==='C04'?drop:0
    const locate=(v,c)=>v.set(c.x-s.x,depth-(c.depth||0)-descent(c),s.y-c.y)
      .applyAxisAngle(up,s.heading*Math.PI/180)
-   if(focus)locate(target,focus)
+   const group=render.formation&&traffic?.includes(focus)&&!inWake?
+     formationFrame(traffic,w-sidebar-chartWidth,h,camera.fov):null
+   if(focus)locate(target,group||focus)
    // In open water a change of subject can span tens of kilometres.
    // Cut between local camera pivots without resetting the player's orbit.
    const bluewater=!!b?.bluewater
@@ -931,7 +956,7 @@ export function createOcean(canvas){
      transit===(focus?1:0)&&Math.abs(Math.sin((angle-focusAngle)/2))<.00001
    if(frozen&&settled){
      az=a;el=e;rad=r;focusAngle=angle
-     const key=[light,fraction,poseFraction,autoElevation,lowOrbit,bluewater,inWake,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
+     const key=[!!group,light,fraction,poseFraction,autoElevation,lowOrbit,bluewater,inWake,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
      if(!force&&cached===key)return
      cached=key
    }else cached=''
@@ -958,6 +983,19 @@ export function createOcean(canvas){
      camera.position.set(8+2*Math.sin(progress*4),-.24+.36*Math.cos(progress*4),7-11*progress).add(origin)
    }else drawTrail(null,0)
    underwater.position.copy(origin)
+   // A formation spans kilometres. Increase the water coverage and far
+   // plane for this downward view only, keeping all hulls at world scale.
+   const aerial=group?Math.max(2,group.radius/480):1
+   uniforms.aerial.value=aerial
+   if(group)uniforms.extent.value=formationExtent(group.radius,w,h,offset,camera.fov)
+   if(camera.far!==6000*aerial){
+     camera.far=6000*aerial
+     camera.updateProjectionMatrix()
+   }
+   if(group){
+     camera.position.setFromSphericalCoords(group.radius,Math.PI/2-formationPitch,
+       Math.PI/2+s.heading*Math.PI/180).add(origin)
+   }
    sky.position.copy(origin)
    waterMesh.position.copy(origin)
    const below=depth-camera.position.y,submerged=below>0
@@ -973,9 +1011,10 @@ export function createOcean(canvas){
    underwater.visible=below>10 && depth-origin.y>14.3
    sky.visible=waterMesh.visible=!underwater.visible
    waterMesh.geometry=light?sparse:full
+   if(group)sky.visible=false
    if(coast)coast.visible=false
    sky.renderOrder=2
-   if(region&&!underwater.visible){
+   if(region&&!underwater.visible&&!group){
      const key=b.c.region+':'+b.index
      if(coastKey!==key){
        if(coast){
@@ -1022,7 +1061,7 @@ export function createOcean(canvas){
      scene.fog.color.setRGB(.98*haze,.78*haze,.65*haze,T.SRGBColorSpace)
    }
    // Maintain foreground contrast on the longer underwater orbit.
-   scene.fog.density=submerged?(bluewater&&!inWake?.0024:.0036):bluewater?.00115:.00072
+   scene.fog.density=group?.00092/aerial:submerged?(bluewater&&!inWake?.0024:.0036):bluewater?.00115:.00072
    const own=vesselFor(b?.c,'Sable')
    const float=floatPose(s.x??0,-(s.y??0),-heading,own?.length??105,own?.beam??10,t,uniforms.storm.value)
    const buoyancy=Math.exp(-s.depth*.1)
@@ -1032,7 +1071,7 @@ export function createOcean(canvas){
    contacts.forEach(m=>m.visible=false)
    for(const update of fires.values())update(null,null,t,height,depth,s.time)
    uniforms.hullCount.value=0
-   const visible=traffic&&!underwater.visible?s.contacts.concat(traffic):s.contacts
+   const visible=traffic&&!underwater.visible?(group?traffic.concat(s.contacts):s.contacts.concat(traffic)):s.contacts
    for(const c of visible??[]){
      const civilian=c.kind==='liner'||c.kind==='tug'
      if(!civilian&&!publicTrack(c))continue
@@ -1040,7 +1079,8 @@ export function createOcean(canvas){
      if(underwater.visible&&kind!=='sub'&&descent(c)<8)continue
      // A perspective far plane measures axial depth, so at wide angles
      // ships beyond the finite water grid could appear above its edge.
-     if(bluewater&&focus!==c&&Math.hypot(c.x-(focus?.x??s.x),c.y-(focus?.y??s.y))>1900)continue
+     const pivot=group||focus||s
+     if(bluewater&&focus!==c&&!(group&&civilian)&&Math.hypot(c.x-pivot.x,c.y-pivot.y)>1900)continue
      let m=contacts.get(c.id)
      if(!m||m.userData.year!==year){
        const silhouette=c.id==='C02'?'ferry':c.id==='C03'?'tug':'cargo'
@@ -1078,7 +1118,7 @@ export function createOcean(canvas){
        const unit=vesselFor(b?.c,c.id)
        const length=unit?.length??(civilian?(c.kind==='liner'?148:42):c.id==='C03'?37:c.id==='C02'?126:110)
        const beam=unit?.beam??(civilian?(c.kind==='liner'?22:11):length<40?11:length*.165)
-       if(index<3&&m.position.distanceTo(origin)<800&&descent(c)<5){
+       if(index<3&&((group&&civilian)||m.position.distanceTo(origin)<800)&&descent(c)<5){
          uniforms.hulls.value[index].set(m.position.x,m.position.z,m.rotation.y,length/2)
          uniforms.wakeProfile.value[index].set(beam/2,Math.min(1,(c.speed??0)/12),civilian?1:0)
          if(civilian)writeSternPath(c,length,poseFraction,uniforms.sternPath.value,index*4)
@@ -1112,7 +1152,7 @@ export function createOcean(canvas){
    camera.position.y+=shake*Math.sin(t*79)
    camera.lookAt(origin.x-6*Math.sin(focusAngle)+shake*Math.cos(t*53),
      origin.y+(focus?.kind==='site'?9:3)+shake*Math.sin(t*61),origin.z-6*Math.cos(focusAngle))
-   if(inWake)camera.lookAt(origin)
+   if(inWake||group)camera.lookAt(origin)
    if(coast?.visible||traffic)camera.updateMatrixWorld()
    if(coast?.visible&&!coast.children[0].userData.inView(camera)){
      coast.visible=false
@@ -1121,6 +1161,10 @@ export function createOcean(canvas){
    if(traffic){
      for(const ship of traffic){
        const model=contacts.get(ship.id)
+       if(group&&model?.visible){
+         eyePoint.copy(model.position).project(camera)
+         render.formation(ship,(1+eyePoint.x)*w/2,(1-eyePoint.y)*h/2)
+       }
        if(!model?.visible||!model.userData.setRiggingDetail)continue
        const distance=-eyePoint.copy(model.position).applyMatrix4(camera.matrixWorldInverse).z
        const ppm=light&&distance>0?.5*height*camera.projectionMatrix.elements[5]/distance:Infinity

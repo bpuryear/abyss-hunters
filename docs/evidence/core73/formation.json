@@ -1,0 +1,356 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "e4353b9b94a72dfb00d491af8eb097fe37f2f8fb031b86455098c1a1a43d7d21",
+  "steps": [
+    {
+      "name": "fjord",
+      "clock": "00:00 / 22:00",
+      "watch": "WATCHING FJORD · 11.64 KM FROM SABLE\nUnder way · Cargo liner",
+      "labels": [],
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "selected": [
+        "G1"
+      ],
+      "pressed": "false",
+      "button": "View formation",
+      "map": {
+        "x": 14,
+        "y": 244.8125,
+        "width": 332.796875,
+        "height": 268.796875,
+        "top": 244.8125,
+        "right": 346.796875,
+        "bottom": 513.609375,
+        "left": 14
+      },
+      "hash": "8c3a2bbcd922ffe050b4f87418d4f44784b0c9d5fc5911cd67d857f61179750a"
+    },
+    {
+      "name": "formation",
+      "clock": "00:00 / 22:00",
+      "watch": "CONVOY FORMATION · 1.38 KM ACROSS\nCamera north → · Select a ship to follow",
+      "labels": [
+        {
+          "ship": "G1",
+          "x": 857.609375,
+          "y": 458,
+          "clear": true
+        },
+        {
+          "ship": "G2",
+          "x": 561.1953125,
+          "y": 236,
+          "clear": true
+        },
+        {
+          "ship": "G3",
+          "x": 412.1015625,
+          "y": 452,
+          "clear": true
+        }
+      ],
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "selected": [],
+      "pressed": "true",
+      "button": "Return to Fjord",
+      "map": {
+        "x": 14,
+        "y": 244.8125,
+        "width": 332.796875,
+        "height": 268.796875,
+        "top": 244.8125,
+        "right": 346.796875,
+        "bottom": 513.609375,
+        "left": 14
+      },
+      "hash": "a55b761f7c8848c7c6b8f5ff9031000c3142727ad4eeb78243b88b009214fa75"
+    },
+    {
+      "name": "after-chart",
+      "clock": "00:00 / 22:00",
+      "watch": "CONVOY FORMATION · 1.38 KM ACROSS\nCamera north → · Select a ship to follow",
+      "labels": [
+        {
+          "ship": "G1",
+          "x": 857.609375,
+          "y": 458,
+          "clear": true
+        },
+        {
+          "ship": "G2",
+          "x": 561.1953125,
+          "y": 236,
+          "clear": true
+        },
+        {
+          "ship": "G3",
+          "x": 412.1015625,
+          "y": 452,
+          "clear": true
+        }
+      ],
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "selected": [],
+      "pressed": "true",
+      "button": "Return to Fjord",
+      "map": {
+        "x": 14,
+        "y": 244.8125,
+        "width": 332.796875,
+        "height": 268.796875,
+        "top": 244.8125,
+        "right": 346.796875,
+        "bottom": 513.609375,
+        "left": 14
+      },
+      "hash": "a55b761f7c8848c7c6b8f5ff9031000c3142727ad4eeb78243b88b009214fa75"
+    },
+    {
+      "name": "after-photo",
+      "clock": "00:00 / 22:00",
+      "watch": "CONVOY FORMATION · 1.38 KM ACROSS\nCamera north → · Select a ship to follow",
+      "labels": [
+        {
+          "ship": "G1",
+          "x": 857.609375,
+          "y": 458,
+          "clear": true
+        },
+        {
+          "ship": "G2",
+          "x": 561.1953125,
+          "y": 236,
+          "clear": true
+        },
+        {
+          "ship": "G3",
+          "x": 412.1015625,
+          "y": 452,
+          "clear": true
+        }
+      ],
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "selected": [],
+      "pressed": "true",
+      "button": "Return to Fjord",
+      "map": {
+        "x": 14,
+        "y": 244.8125,
+        "width": 332.796875,
+        "height": 268.796875,
+        "top": 244.8125,
+        "right": 346.796875,
+        "bottom": 513.609375,
+        "left": 14
+      },
+      "hash": "126b71e0c2ba193de61ce71e3a97ed4f41748cad618a6dc85dd2cca341b8a10c"
+    },
+    {
+      "name": "formation-large",
+      "clock": "00:00 / 22:00",
+      "watch": "CONVOY FORMATION · 1.38 KM ACROSS\nCamera north → · Select a ship to follow",
+      "labels": [
+        {
+          "ship": "G1",
+          "x": 887.609375,
+          "y": 423,
+          "clear": true
+        },
+        {
+          "ship": "G2",
+          "x": 665.1953125,
+          "y": 255,
+          "clear": true
+        },
+        {
+          "ship": "G3",
+          "x": 561.1015625,
+          "y": 419,
+          "clear": true
+        }
+      ],
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "selected": [],
+      "pressed": "true",
+      "button": "Return to Fjord",
+      "map": {
+        "x": 14,
+        "y": 197.84375,
+        "width": 512,
+        "height": 305.765625,
+        "top": 197.84375,
+        "right": 526,
+        "bottom": 503.609375,
+        "left": 14
+      },
+      "hash": "c3feb8231962e9d4ede80d8cb9906a5957481858897116904c082cecb6fdf9b7"
+    },
+    {
+      "name": "formation-hidden",
+      "clock": "00:00 / 22:00",
+      "watch": "CONVOY FORMATION · 1.38 KM ACROSS\nCamera north → · Select a ship to follow",
+      "labels": [
+        {
+          "ship": "G1",
+          "x": 689.609375,
+          "y": 461,
+          "clear": true
+        },
+        {
+          "ship": "G2",
+          "x": 387.1953125,
+          "y": 235,
+          "clear": true
+        },
+        {
+          "ship": "G3",
+          "x": 234.1015625,
+          "y": 455,
+          "clear": true
+        }
+      ],
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "selected": [],
+      "pressed": "true",
+      "button": "Return to Fjord",
+      "map": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hash": "e4e89ec406b67b2528eeb201fdf04a347be49de70d721dbfcfbe4133a73ab5f1"
+    },
+    {
+      "name": "puffin",
+      "clock": "00:00 / 22:00",
+      "watch": "WATCHING PUFFIN · 11.78 KM FROM SABLE\nUnder way · Tug",
+      "labels": [],
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "selected": [
+        "G3"
+      ],
+      "pressed": "false",
+      "button": "View formation",
+      "map": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hash": "8c24fdbd106974ad66a2b44d307abd40b156de9f509bc626d9160999cc43748e"
+    },
+    {
+      "name": "formation-puffin",
+      "clock": "00:00 / 22:00",
+      "watch": "CONVOY FORMATION · 1.38 KM ACROSS\nCamera north → · Select a ship to follow",
+      "labels": [
+        {
+          "ship": "G1",
+          "x": 689.609375,
+          "y": 461,
+          "clear": true
+        },
+        {
+          "ship": "G2",
+          "x": 387.1953125,
+          "y": 235,
+          "clear": true
+        },
+        {
+          "ship": "G3",
+          "x": 234.1015625,
+          "y": 455,
+          "clear": true
+        }
+      ],
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "selected": [],
+      "pressed": "true",
+      "button": "Return to Puffin",
+      "map": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hash": "e62d1430beeb0405df54c64e6a444e4d9e4bdde50c6f9cbfb64eba3059666593"
+    },
+    {
+      "name": "puffin-return",
+      "clock": "00:00 / 22:00",
+      "watch": "WATCHING PUFFIN · 11.78 KM FROM SABLE\nUnder way · Tug",
+      "labels": [],
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "selected": [
+        "G3"
+      ],
+      "pressed": "false",
+      "button": "View formation",
+      "map": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hash": "8c24fdbd106974ad66a2b44d307abd40b156de9f509bc626d9160999cc43748e"
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}

@@ -1,0 +1,30 @@
+// North is screen right. The eye looks west, down at the sea. Use the
+// nearest face of a conservative box around each ship for perspective fit.
+export const formationPitch=.78
+export function formationFrame(members,width,height,fov=46){
+  const xs=members.map(v=>v.x),ys=members.map(v=>v.y)
+  const x=(Math.min(...xs)+Math.max(...xs))/2
+  const y=(Math.min(...ys)+Math.max(...ys))/2
+  const tan=Math.tan(fov*Math.PI/360)
+  const sin=Math.sin(formationPitch),cos=Math.cos(formationPitch)
+  const horizontal=tan*Math.max(1,width)/height*.83
+  const vertical=tan*.69
+  let radius=400
+  for(const ship of members){
+    const dx=ship.x-x,dy=ship.y-y
+    const half=ship.kind==='tug'?28:82
+    const front=(dx+half)*cos+45*sin
+    radius=Math.max(radius,front+(Math.abs(dy)+half)/horizontal,
+      front+((Math.abs(dx)+half)*sin+45*cos)/vertical)
+  }
+  return {x,y,radius}
+}
+
+// From the shallowest (top) ray, bound both orthogonal distances to
+// the water-plane pivot. A diagonal bound survives any ship heading.
+export function formationExtent(radius,width,height,offset,fov){
+  const t=Math.tan(fov*Math.PI/360)
+  const sin=Math.sin(formationPitch),cos=Math.cos(formationPitch)
+  const far=(radius*sin+12)/(sin-t*cos)
+  return 120+Math.hypot(far*(cos+sin*t)-radius*cos,far*t*(width+2*Math.abs(offset))/height)
+}

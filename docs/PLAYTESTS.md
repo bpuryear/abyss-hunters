@@ -821,3 +821,24 @@ The repair policy can spend an extra kit and lose travel time while stopped. Con
 **Reproduction.** Run `npm test`, `npm run build`, `npm run offline`, `node tools/standalone.js` and `node tools/legacy51.mjs` in the Git checkout. For matched captures run `STRICT=1 OUT=/tmp/dock72 node tools/dock72.mjs`. To reproduce the earlier observations omit STRICT and set BUILD to the 0.71 HTML. These Chromium captures use a controlled clock. No M2 performance or human preference claims follow from them.
 
 **Results.** 412 Node tests passed. The production and standalone builds passed, with no external requests or script errors on standalone launch. [33 historical save checks](evidence/core72/legacy.txt) passed. Other passing checks included `STRICT=1 OUT=/tmp/desk72 node tools/desk67.mjs` for [node identity across view changes](evidence/core72/desk.json), `CHECK=1 OUT=/tmp/water72 node tools/water47.mjs` for [water trends](evidence/core72/water.json), `node tools/inspect32.mjs` at 100% and 120% scaling, `node tools/leaks.js` for a saved priority through completion, and `node tools/support.js` for duplicate benefit suppression, assignment and replay.
+
+## 0.73 · Convoy formation
+
+At 00:00 in Open ocean the camera jumps 11.64 km from Sable to Fjord. The [0.72 widest view](evidence/core73/before/fjord-wide.png) and [0.73 equivalent](evidence/core73/after/fjord-wide.png) at 1280 × 720 show Fjord clearly but give little sense of convoy spacing. A longer zoom would sacrifice the horizon composition. We kept that view and added a [downward overview](evidence/core73/formation.png) fitting three civilian ships at their own scale in the free space between the panels. The group spans 1.38 km center to center at departure. North points right, so a player must still translate between the view and north-up inset.
+
+Two reviewers using the Cold Waters visual study found the grouping clearer and the individual silhouette strong. The 42 m tug is hard to read beside 148 m freighters, especially with the [large inset](evidence/core73/formation-large.png). They flagged faint wakes and repetitive ocean bands. A separate reviewer comparing anonymized [Q](evidence/core73/first.png) and [R](evidence/core73/revised.png) preferred R for flow and depth, Q for wake visibility. The final shader lifts wake contrast. Repetition remains. No blinded comparison against a commercial game or independent preference test of the final shader. No model geometry changed.
+
+[Live check](evidence/core73/live/live.json) · Crossing 145 Outer, 07:06–07:11. Follow Bergen from its label, return to formation, run five seconds at 1× and pause. The group spans 1.85 km. Ship centers moved 5–6 m. Distances from Sable fell from 3.26 to 3.22 km, 2.33 to 2.30 km and 1.69 to 1.65 km. All three report readings matched. The tracking view kept labels at the same rounded pixels. Relative motion is difficult to judge in this short interval. [Start](evidence/core73/live/formation.png) · [End](evidence/core73/live/paused.png).
+
+Run npm test, npm run build, npm run offline and node tools/standalone.js. Run node tools/legacy51.mjs and the following browser checks from the repository root. Use BUILD with a saved 0.72 standalone for the baseline sea73 run.
+
+```
+OUT=/tmp/sea73 node tools/sea73.mjs
+OUT=/tmp/formation73 node tools/formation73.mjs
+WIDTH=1152 OUT=/tmp/narrow73 node tools/formation73.mjs
+OUT=/tmp/live73 node tools/live73.mjs
+OUT=/tmp/frame73 node tools/frame68.mjs
+OUT=/tmp/inset73 node tools/inset68.mjs
+```
+
+415 tests passed including hull projections across 42 combinations and ocean coverage checks. Standalone made zero external requests. [33 legacy checks](evidence/core73/legacy.txt) passed. Chromium 156 with SwiftShader passed [1280](evidence/core73/formation.json) and [1152](evidence/core73/narrow/formation.json) by 720, covering inset sizes, label access, chart and ordinary photo return, member switching and clock and helm preservation. Independent [10-step framing](evidence/core73/frame.json) and [21-step inset](evidence/core73/inset.json) runs recorded no errors. No M2 timing. Photo mode uses an individual vessel. Normal camera traffic culling at 1.9 km remains. This test does not establish continuous visibility between Sable and the convoy.

@@ -1080,3 +1080,17 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
   }
   #game.single:not(.exterior) aside #helmOrder{margin-top:3px;padding-top:3px}
 }
+
+#game.single.exterior #stage #groupWatch [data-act=formation]{
+  display:block;margin-top:5px;padding:6px;text-align:center;
+  border:1px solid #547376;background:#1d3336;color:#c6e7e6;font:600 13px var(--display)
+}
+#game.single.exterior #stage #groupWatch [data-act=formation][aria-pressed=true]{background:#335b60;color:#f1ffff}
+#formationLabels{position:absolute;inset:0;pointer-events:none}
+#formationLabels button{
+  position:absolute;top:0;left:0;pointer-events:auto;
+  font:600 12px var(--display);letter-spacing:.07em;text-transform:uppercase;
+  border:1px solid #9aced387;color:#d3fffa;background:#0b1d20df;padding:4px 8px
+}
+#formationLabels button::before{content:"";position:absolute;left:50%;top:-11px;height:10px;border-left:1px solid #b1ece9}
+#formationLabels button:hover{border-color:#b1ece9}

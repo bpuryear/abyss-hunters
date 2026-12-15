@@ -122,6 +122,7 @@ options();home()
 const visual=sceneClock(),poses=poseBuffer()
 let breaches=breachHistory()
 let photo=false,wasPaused=false,priorSubject=null
+let formation=false,priorFormation=false
 let selectedId=null, inset=true,focusId=null,register=''
 const updateHelm=mountHelm($('helm'),(key,value)=>{order(s,key,value);refresh()})
 const bearing=point=>Math.atan2(point.x-s.x,point.y-s.y)*180/Math.PI
@@ -149,7 +150,8 @@ function direct(){
   shot=next
 }
 function manualCamera(){
-  const release=wakeCamera
+  const release=wakeCamera||formation
+  formation=false
   wakeCamera=false
   if(!station||!director){if(release)refresh();return}
   if(shot)render.adoptMotion()
@@ -187,7 +189,7 @@ function inspectGroup(id){
   </section>`,'')
   const sheet=$('convoySheet'),follow=act('followCivilian')
   const rows=sheet.querySelectorAll('[data-inspect]')
-  $('cameraName').textContent='Camera · '+subjectName(s,focusId)
+  $('cameraName').textContent=(formation?'Camera · Convoy formation · Return to ':'Camera · ')+subjectName(s,focusId)
   function inspect(key){
     const report=reports.find(r=>r.id===key)
     for(const row of rows)row.setAttribute('aria-pressed',String(row.dataset.inspect===key))
@@ -374,6 +376,7 @@ function cancelSeek(){
 const recentCourse=[]
 let review=[]
 function start(state,restored=null){
+  formation=false
   inputs=restored?.inputs??[]
   wakeCamera=!!state.battle?.wake?.run
   replacement=null
@@ -456,11 +459,17 @@ function rows(el,lines,limit=lines.length){
   }
 }
 const groupWatch=$('groupWatch')
+const tags=new Map([...$('formationLabels').children].map(el=>[el.dataset.ship,el]))
+function placeShip(ship,x,y){
+  const tag=tags.get(ship.id)
+  updateCell(tag,ship.name)
+  tag.style.transform='translate('+Math.round(x)+'px,'+Math.round(y+24)+'px) translateX(-50%)'
+}
 const memberRows=groupWatch.querySelectorAll('[data-member]')
 function updateGroupWatch(convoy,visible){
   if(groupWatch.hidden===visible)groupWatch.hidden=!visible
   for(const row of memberRows){
-    const active=row.dataset.member===focusId
+    const active=!formation&&row.dataset.member===focusId
     row.classList.toggle('active',active)
     if(row.getAttribute('aria-pressed')!==String(active))row.setAttribute('aria-pressed',String(active))
     if(!visible)continue
@@ -477,6 +486,10 @@ function incidentText(text){
   return text?.replace(/^(Sable hit\..*\.) Flooding\.$/,'$1')
 }
 function refresh(){
+  if(formation&&(station||photo||inWake()||!s.battle?.convoy?.members.some(v=>v.id===focusId)))formation=false
+  $('formationLabels').hidden=!formation||!external
+  act('formation').setAttribute('aria-pressed',String(formation))
+  act('formation').textContent=formation?'Return to '+subjectName(s,focusId):'View formation'
   $('weather').textContent=s.single?s.battle.weather:s.battle?.weather?(s.battle.weather==='Gale'?'Gale · outer return':s.battle.weather==='Calm'?'Calm · near return':'Settled seas'):s.storm>.7?'Heavy seas':'Moderate seas'
   act('combat').hidden=!s.single
   act('combat').setAttribute('aria-pressed',station)
@@ -564,6 +577,12 @@ function refresh(){
       watching.firstElementChild.textContent='Watching '+subjectName(s,focusId)+range
       const unit=vesselFor(b.c,focusId??'Sable')
       watching.lastElementChild.textContent=watchState+(unit&&unit.kind!=='site'?' · Length '+unit.length+' m':'')
+      if(formation){
+        const ships=b.convoy.members
+        const span=Math.max(...ships.flatMap(v=>ships.map(u=>Math.hypot(v.x-u.x,v.y-u.y))))
+        watching.firstElementChild.textContent='Convoy formation · '+(span/1000).toFixed(2)+' km across'
+        watching.lastElementChild.textContent='Camera north →   ·   Select a ship to follow'
+      }
       watching.classList.toggle('urgent',(!focusId&&water.urgent)||watchState.startsWith('Flooding')||['Sinking','Damaged','Lost','Offline'].includes(watchState))
     }
     $('objective').textContent=b.ended?'Secure the gold sector before time runs out.':
@@ -960,8 +979,8 @@ function setPhoto(on,keep=false){
   if(keep)manualCamera()
   render.photo(on,keep)
   photo=on
-  if(on){priorSubject=focusId;wasPaused=paused;paused=true}
-  else{if(!keep)focusId=priorSubject;paused=wasPaused}
+  if(on){priorSubject=focusId;priorFormation=formation;wasPaused=paused;paused=true}
+  else{if(!keep){focusId=priorSubject;formation=priorFormation}paused=wasPaused}
   $('game').classList.toggle('photo',on)
   $('photoTools').hidden=!on
   $('viewTools').hidden=on
@@ -986,6 +1005,7 @@ function drawSea(wall,force=false){
   const right=$('battle').offsetWidth
   const left=$('map').offsetWidth
   const sidebar=right?right+14:0
+  render.formation=formation?placeShip:null
   render.nativeWater=prefs.quality==='high'
   render.motionWidth=prefs.quality==='adaptive'&&!photo?adaptive.width:Infinity
   const {pose,poseFraction}=poses.read(s,acc)
@@ -1017,7 +1037,7 @@ ${s.battle.civilianCrossing?'<p>Convoy crossing · Outer reach needs 12 uninterr
 </details>
 <details><summary>Camera controls</summary>
 <p>W watches the current event. Auto camera slows to 1× two seconds before impact in External. Choose Manual camera to keep your own framing.</p>
-<p>In Open ocean, click a civilian convoy on the chart or inset, or press I for reports. Frame places both ships on the chart. Patrol clears that choice. Follow changes the exterior camera. Drag to orbit, scroll to zoom. V switches to the chart. Space pauses. O toggles the side panel.</p>
+<p>In Open ocean, click a civilian convoy on the chart or inset, or press I for reports. Frame places both ships on the chart. Patrol clears that choice. Follow changes the exterior camera. Choose View formation to see the entire convoy. Click a ship label to return to its orbit. Drag to orbit, scroll to zoom. V switches to the chart. Space pauses. O toggles the side panel.</p>
 </details>
 <details><summary>Crew and damage</summary>
 <p>Press C for Combat watch. Choose Manual, Pumps or Patch for the next breach. The order applies once and remains queued outside the station. Drag the camera to take over, or turn Cinematic back on.</p>
@@ -1239,6 +1259,13 @@ const actions={
   },
   incidentReport:()=>inspectGroup('G2'),
   inspectConvoy:()=>observeMember('G2'),
+  formation:()=>{
+    const enable=!formation
+    manualCamera()
+    formation=enable
+    render.cut()
+    refresh()
+  },
   convoy:()=>observeMember(s.battle.convoy.members.find(v=>v.id===focusId)?.id??s.battle.convoy.members[0].id),
   ownCam:()=>{manualCamera();focusId=null;render?.cut();refresh()},
   foeCam:()=>{manualCamera();focusId=s.battle.selected||'C04';render?.cut();refresh()},
@@ -1407,6 +1434,7 @@ function settleSheet(action){
 document.onclick=e=>{
   const target=e.target.closest('button')
   if(target?.dataset.drill&&panel.open)return drill?.input(target.dataset.drill)
+  if(target?.dataset.ship)return observeMember(target.dataset.ship)
   if(target?.dataset.member){sound?.cue('click');return selectTrack(target.dataset.member)}
   if(target?.dataset.card!==undefined&&panel.open&&$('wakePanel')){
     if(order(s,'card',Number(target.dataset.card))){panel.close();refresh()}

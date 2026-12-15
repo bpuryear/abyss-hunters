@@ -29,6 +29,8 @@
 
 **Flooding decisions in 0.72** · [Crossing 145 at 16:07](../PLAYTESTS.md#072--flooding-decisions) now exposes how crew orders can change survival during a passage delay. Under current conditions a 60-second repair loses the boat after 24 seconds. Continuous pumping holds the water level through the forecast. The next usability test should ask players to explain both outcomes before acting and verify that they understand when the forecast will change. The competing cost is less scroll space for orders at larger text sizes.
 
+**Spatial continuity in 0.73** · The [formation view](../PLAYTESTS.md#073--convoy-formation) gives the civilian convoy a shared frame of reference. The cut from Sable still jumps over 11 km at the opening. Next run the [world scale study](world.md) with matched lenses. Ask players to rank the three ships by distance from Sable and locate Sable after switching views. Record errors and time to reorient with the inset open and closed. Test a north-up view if the rotation causes mistakes.
+
 # Why the current game feels thin
 
 Open ocean gives away most of the situation at the start. The roster supplies the answers, the objective is usually settled early under the tested script, and much of the remaining trip is spent executing a return. The game has detailed controls for individual moments. It rarely asks the captain to reconsider an earlier commitment.
