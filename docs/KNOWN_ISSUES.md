@@ -1,6 +1,8 @@
 # Open risks
 
-- [0.217](SHELF217.md) A shallow Norwegian orbit at 9 m depth near chart coordinates (−11125, −27734) can intersect the coarse shoreline despite 3 m camera clearance above the detailed floor. The revised material still has regular ripples and needs native frame timings.
+- [0.218](COAST218.md) The shallow Norwegian orbit obstruction is fixed in the test case. Check the 320 m transition on grazing views and as the eye crosses the surface.
+
+- [0.217](SHELF217.md) The revised material still has regular ripples and needs native frame timings.
 
 - [0.216](CONVOY216.md) Detailed ships increase offline size and retained memory. Check first focus on native hardware, rail aliasing and bow foam.
 

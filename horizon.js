@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {coasts} from './coasts.js'
+import {floorRange} from './floor-mesh.js'
 import {centers} from './centers.js'
 
 const factor=52
@@ -151,10 +152,15 @@ export function coastRange(index,job,bed=null){
   // so the pattern remains attached to the rock through camera rotations.
   material.customProgramCacheKey=()=>bed?'regional-coast':'scenic-coast'
   material.onBeforeCompile=shader=>{
-    shader.vertexShader='varying vec3 stonePos;\n'+shader.vertexShader.replace('#include <begin_vertex>',
-      '#include <begin_vertex>\n stonePos=position;')
-    shader.fragmentShader='varying vec3 stonePos;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+    // Only the regional coast has a metre-scale waterline. A 250 m
+    // shore triangle can cut through the eye even when the fine floor
+    // leaves three metres of clearance. Let the latter own nearby terrain.
+    const varyings='varying vec3 stonePos;\n'+(bed?'varying float belowSea;\n':'')
+    shader.vertexShader=varyings+shader.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\n stonePos=position;'+(bed?' belowSea=modelMatrix[3].y-cameraPosition.y;':''))
+    shader.fragmentShader=varyings+shader.fragmentShader.replace('#include <color_fragment>',`
       #include <color_fragment>
+      ${bed?`if(belowSea>0. && dot(vViewPosition,vViewPosition)<${floorRange**2}.)discard;`:''}
       vec3 q=stonePos*.089;
       float ledge=sin(q.y*4.+q.x*.41+sin(q.z*.51)+sin(q.x*1.26));
       float grit=fract(sin(dot(floor(q*2.),vec3(13.,53.,27.)))*34567.);
