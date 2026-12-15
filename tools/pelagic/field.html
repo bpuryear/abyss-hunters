@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pelagic survey · Project Abyss</title>
+<style>
+@font-face{font-family:Chart;src:url(data:font/woff2;base64,FONT_MONO)}
+@font-face{font-family:Deck;src:url(data:font/woff2;base64,FONT_TITLE)}
+@font-face{font-family:Watch;src:url(data:font/woff2;base64,FONT_SANS)}
+*{box-sizing:border-box}
+:root{--cream:#f0f2e9;--pale:#b4d7dc;--gold:#f5c785;--line:#c9eae94a;--pad:clamp(17px,3.5vw,70px);color-scheme:dark}
+body{margin:0;background:#031821;color:var(--cream);font:14px Watch,Arial;overflow:hidden;user-select:none}
+button{cursor:pointer;border:1px solid var(--line);color:inherit;background:#02171d55;padding:.66em 1em;font:inherit;line-height:1.25;border-radius:4px}
+button:hover,button:focus-visible{background:#095266aa;border-color:var(--pale)}button:focus-visible{outline:2px solid var(--gold)}
+button:disabled{opacity:.45;cursor:default}button.active{color:var(--gold);border-color:currentColor}
+canvas#sea,.screen{position:fixed;inset:0;width:100%;height:100%}
+#sea{touch-action:none;cursor:grab}#sea:active{cursor:grabbing}
+.screen{pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,4.2vh,52px) var(--pad) 24px;background:linear-gradient(#001320b5,transparent 22%,transparent 66%,#00121dd9 98%),radial-gradient(ellipse at 50% 47%,transparent 52%,#0012204d)}
+.screen button{pointer-events:auto}
+header,.row,.actions,nav,.center,#foot,.label{display:flex;align-items:center;gap:12px}
+header,.row,#foot{justify-content:space-between}
+.label{gap:16px;font:14px Chart;letter-spacing:2.2px;text-transform:uppercase}
+.mark{width:38px;height:38px;stroke:var(--gold);stroke-width:1.6;fill:none}
+small,.mini,.meta,#notice{font:12px Chart,monospace;letter-spacing:1.3px;line-height:1.5;text-transform:uppercase}
+small,.mini{color:var(--pale)}
+.label small{display:block;letter-spacing:1.7px;margin-top:3px;font-size:11px}
+#saved{color:var(--gold);margin-left:8px;font:13px Chart}
+h1,h2{font:clamp(25px,3vw,46px)/1.23 Deck,Georgia;margin:10px 0 4px;font-weight:400}
+em{font:italic 18px Georgia;color:#d0e1df;letter-spacing:.35px}
+strong,.meta{color:var(--gold);font-weight:400}
+.row{position:relative;min-height:110px;align-items:end}
+.center{position:absolute;bottom:0;left:50%;transform:translateX(-50%);gap:22px}
+#shutter{border-radius:50%;width:66px;height:66px;border:2px solid #d2eee8;background:#f1f8ed;padding:0;box-shadow:inset 0 0 0 5px #032731}
+#shutter:hover,#shutter:focus{background:var(--gold)}
+.arrow{background:none;border:0;font:32px Georgia;padding:5px 11px}
+#meter{text-align:right;display:grid;justify-items:end;gap:9px}
+#state{font:15px Watch}
+#foot{border-top:1px solid var(--line);padding-top:14px;margin-top:25px;font:12px Chart;color:var(--pale)}
+#foot span{display:inline-block;margin-right:20px}#foot b{color:var(--cream);font-weight:400}
+#foot button{padding:0;background:none;border:0}
+#foot button:hover{color:var(--gold)}
+.focus{position:absolute;inset:18% 10% 25%}
+.focus i{position:absolute;width:23px;height:23px;border-color:#def6f280;border-width:1px 0 0 1px;border-style:solid}
+.focus i:nth-child(2){right:0;transform:rotate(90deg)}.focus i:nth-child(3){bottom:0;transform:rotate(270deg)}.focus i:nth-child(4){bottom:0;right:0;transform:rotate(180deg)}
+#notice{position:absolute;bottom:27%;align-self:center;background:#031f2cdb;color:var(--gold);padding:.55em 1.3em;border-radius:3px;max-width:92%;text-align:center}
+#flash{pointer-events:none;position:fixed;inset:0;background:#000;opacity:0}
+#load{position:fixed;inset:0;display:grid;place-content:center;background:#051d28;text-align:center;padding:8%;line-height:2}
+#book{position:fixed;inset:0;background:#031823fa;padding:var(--pad);overflow:auto}
+#grid{display:grid;grid-template-columns:1fr 1fr;margin:24px 0;gap:20px}
+.card{position:relative;text-align:left;padding:0;overflow:hidden;border-radius:2px;display:grid;grid-template-columns:44% auto;align-items:center}
+.card img,.empty{width:100%;height:100%;aspect-ratio:1.38;object-fit:cover;display:grid;place-content:center;background:#0d3443}
+.card img{object-fit:contain;background:#021018}
+.card .copy{padding:18px;line-height:1.5}
+.card .name{display:block;font:20px Deck,Georgia;margin:6px 0 12px}
+.card .desc{color:#bad2d4;font-size:13px}
+#book p{max-width:70ch;color:var(--pale);line-height:1.6}
+#book header{align-items:start}#book .actions{flex-wrap:wrap}
+[hidden],body.clear .screen{display:none!important}
+#sea:focus{outline:none}.screen #foot span{white-space:nowrap}
+@media(max-width:1090px){#foot .extra{display:none}}
+@media(max-width:920px){#grid{grid-template-columns:1fr}.center{gap:5px}#shutter{width:54px;height:54px}.label small,#foot .extra{display:none}#foot span{margin-right:7px}#foot{font-size:11px}.label{font-size:11px;letter-spacing:1px;gap:7px}header .actions{gap:6px}button{padding:.55em .7em}#state{font-size:13px}}
+@media(max-width:710px){.label .brand,#foot .mouse,#foot .keys,header .sound,em,.focus{display:none}.screen{padding-bottom:18px}.actions,button{font-size:12px}.row{padding-bottom:78px;align-items:start;gap:5px}.row h1{font-size:20px;margin-top:4px}.meta,small,.mini{font-size:10px}.label .mark{width:28px}.center{gap:16px}#meter{gap:4px}#foot{margin-top:11px;padding-top:10px}.card .name{font-size:17px}.card .copy{padding:12px}.card .desc{font-size:12px}#notice{bottom:31%}#book h2{font-size:22px}}
+@media(max-height:570px){.screen{padding:12px 18px}.focus,em,#foot{display:none}.row{min-height:42px;padding:0}.center{gap:4px}#shutter{width:42px;height:42px}h1{font-size:19px;margin:5px 0}#state{font-size:12px}#meter{gap:3px}#notice{bottom:22%}}
+</style></head>
+<body><canvas id="sea" tabindex="0" aria-label="Underwater camera. Drag or use WASD to orbit, scroll or pinch to zoom."></canvas>
+<main class="screen">
+<header><div class="label">
+<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><path d="M4 19q5-6 10 0t10 0t11 0M6 24q5-6 10 0t10 0t9 0M20 6v7M17 10h6"/></svg>
+<div><span class="brand">Abyss &nbsp; / &nbsp; </span>Pelagic survey<small>North Atlantic &nbsp; · &nbsp; Summer 1987</small></div></div>
+<div class="actions"><button class="sound" id="audio" title="Shutter sound">Sound off</button><button id="pause">Pause</button><button id="log">Logbook <span id="saved">0 / 4</span></button></div></header>
+<div class="focus"><i></i><i></i><i></i><i></i></div>
+<div id="notice" role="status" hidden></div>
+<div>
+<div class="row">
+<section><div id="index" class="meta"></div><h1 id="name"></h1><em id="latin"></em></section>
+<nav class="center" aria-label="Camera"><button class="arrow" id="prev" aria-label="Previous animal">‹</button>
+<button id="shutter" title="Take photograph (Enter)" aria-label="Take photograph"></button><button class="arrow" id="next" aria-label="Next animal">›</button></nav>
+<div id="meter"><span id="range" class="mini"></span><span id="state"></span><div class="actions"><button id="out" aria-label="Zoom out">−</button><button id="reset">Reframe</button><button id="in" aria-label="Zoom in">+</button></div></div>
+</div>
+<div id="foot"><div><span class="mouse"><b>Drag</b> orbit &nbsp; <b>Scroll</b> zoom</span>
+<span class="keys"><b>Enter</b> photograph</span><span class="extra"><b>Space</b> pause &nbsp; <b>H</b> hide</span><span id="task">Photograph all four species</span></div><button id="port">Return to port</button></div>
+</div></main>
+<div id="flash"></div>
+<section id="book" hidden aria-label="Photo logbook"><header><div><small>Survey log &nbsp; / &nbsp; North Atlantic</small><h2 id="title">Field photographs</h2></div><button id="resume">Return to water</button></header>
+<p id="detail"></p><div id="grid"></div><div class="actions"><button id="save" disabled>Save contact sheet</button><button id="again">Next roll · Field marks</button></div></section>
+<div id="load"><strong>PELAGIC SURVEY</strong><span id="progress">Preparing the underwater camera…</span></div>
+<script id="models" type="application/json">SURVEY_DATA</script><script>SURVEY_CODE</script>
+<pre hidden>LICENSES</pre></body></html>

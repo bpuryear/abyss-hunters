@@ -1,0 +1,213 @@
+{
+  "passed": true,
+  "threeRevision": "180",
+  "sampling": "33 uniform times plus every authored key",
+  "limits": {
+    "lengthTolerance": 0.12,
+    "minMotionM": 0.001,
+    "maxSeamM": 0.00001,
+    "minAreaM2": 1e-14
+  },
+  "animals": [
+    {
+      "id": "minke",
+      "file": "minke.glb",
+      "sha256": "6bc4e7b30c4d99e124212e57ec387807ff37b2a1d67aa8db04f9452ee02f548e",
+      "blendSha256": "b833d75c13af4ebf8ef5fd327da1277f29b00449f7ee25ccbac785835fb14428",
+      "bytes": 1326668,
+      "meshes": 1,
+      "triangles": 32440,
+      "vertices": 17217,
+      "colourVertices": 17217,
+      "targetLengthM": 8,
+      "restSizeM": [
+        2.336,
+        1.445002,
+        8
+      ],
+      "restBoundsM": {
+        "min": [
+          -1.168,
+          -0.6850015,
+          -4
+        ],
+        "max": [
+          1.168,
+          0.7600002,
+          4
+        ]
+      },
+      "sweptBoundsM": {
+        "min": [
+          -1.168,
+          -0.7512196,
+          -4.000524
+        ],
+        "max": [
+          1.168,
+          0.9154653,
+          3.972035
+        ]
+      },
+      "clip": "Minke whale • cruise",
+      "durationS": 3,
+      "samples": 121,
+      "maxMotionM": 1.051107,
+      "seamM": 0,
+      "minAreaM2": 1.559294e-9,
+      "maxCollapsedTriangles": 0,
+      "collapsedUVs": 0,
+      "errors": []
+    },
+    {
+      "id": "basking",
+      "file": "basking.glb",
+      "sha256": "c869d4f56cdb12771cf385612a1a0bfe5a2bcd8c9cab017594702c09da8b55a7",
+      "blendSha256": "63243f4aeb3336874fc25332ea5ce9b808b8685b75908e9efed80d7a5b50a335",
+      "bytes": 1282196,
+      "meshes": 1,
+      "triangles": 31492,
+      "vertices": 16582,
+      "colourVertices": 16582,
+      "targetLengthM": 6.8,
+      "restSizeM": [
+        2.906,
+        2.148,
+        6.8
+      ],
+      "restBoundsM": {
+        "min": [
+          -1.453,
+          -0.8579997,
+          -3.4
+        ],
+        "max": [
+          1.453,
+          1.29,
+          3.4
+        ]
+      },
+      "sweptBoundsM": {
+        "min": [
+          -1.542446,
+          -0.8580009,
+          -3.4
+        ],
+        "max": [
+          1.553057,
+          1.29,
+          3.374648
+        ]
+      },
+      "clip": "Basking shark • filter feeding",
+      "durationS": 3.3,
+      "samples": 131,
+      "maxMotionM": 0.6984454,
+      "seamM": 0,
+      "minAreaM2": 3.133851e-8,
+      "maxCollapsedTriangles": 0,
+      "collapsedUVs": 0,
+      "errors": []
+    },
+    {
+      "id": "mola",
+      "file": "mola.glb",
+      "sha256": "28660ec4692d46272aa18efb7d73f4259a7984b126f4cdefbb25260e04bdd703",
+      "blendSha256": "8009c9b2aae620a8d2694df04ae2b6c00f7530ecc5efd706bbac8a58f5cac087",
+      "bytes": 1541880,
+      "meshes": 3,
+      "triangles": 28328,
+      "vertices": 15218,
+      "colourVertices": 15218,
+      "targetLengthM": 1.65,
+      "restSizeM": [
+        0.6327447,
+        2.081647,
+        1.651044
+      ],
+      "restBoundsM": {
+        "min": [
+          -0.311756,
+          -1.009324,
+          -0.827044
+        ],
+        "max": [
+          0.3209887,
+          1.072323,
+          0.824
+        ]
+      },
+      "sweptBoundsM": {
+        "min": [
+          -0.3549794,
+          -1.029967,
+          -0.827044
+        ],
+        "max": [
+          0.3549726,
+          1.092967,
+          0.824
+        ]
+      },
+      "clip": "Mola • paired fin sweep",
+      "durationS": 2.5,
+      "samples": 89,
+      "maxMotionM": 0.4807377,
+      "seamM": 0,
+      "minAreaM2": 2.859076e-8,
+      "maxCollapsedTriangles": 0,
+      "collapsedUVs": 0,
+      "errors": []
+    },
+    {
+      "id": "bluefin",
+      "file": "bluefin.glb",
+      "sha256": "7130f890f41f22a9426cc5830b4146fa7ac54cd935ac7899c3af97f5d5e13ddc",
+      "blendSha256": "3863a6e70eb74f8e19e82e383dc7305bc60d84c35f028abcbbc63090a2c0445b",
+      "bytes": 774724,
+      "meshes": 1,
+      "triangles": 16948,
+      "vertices": 10125,
+      "colourVertices": 10125,
+      "targetLengthM": 2.35,
+      "restSizeM": [
+        0.822,
+        0.852,
+        2.35
+      ],
+      "restBoundsM": {
+        "min": [
+          -0.411,
+          -0.426,
+          -1.175
+        ],
+        "max": [
+          0.411,
+          0.426,
+          1.175
+        ]
+      },
+      "sweptBoundsM": {
+        "min": [
+          -0.4129059,
+          -0.426,
+          -1.175014
+        ],
+        "max": [
+          0.4165667,
+          0.4260001,
+          1.153276
+        ]
+      },
+      "clip": "Bluefin • cruising",
+      "durationS": 0.9,
+      "samples": 59,
+      "maxMotionM": 0.359377,
+      "seamM": 0,
+      "minAreaM2": 2.689638e-9,
+      "maxCollapsedTriangles": 0,
+      "collapsedUVs": 0,
+      "errors": []
+    }
+  ]
+}
