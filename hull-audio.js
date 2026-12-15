@@ -1,7 +1,7 @@
 // Own boat only. Pressure changes the cadence of flexing plates, while
 // contact speed changes the texture of stones moving under the keel.
 export function hullAudio({ctx,events,gain,pan,note,burst}){
-  let mix,ports,target=0,boat,tick
+  let mix,ports,target=0,boat,tick,grounded=false
   let lastFlex=-Infinity,flexAt=-Infinity,rubAt=-Infinity,flexCount=0,rubCount=0
   // Unequal intervals avoid a metronome without depending on the game RNG.
   const variations=[.91,1.14,.83,1.08,.98,1.19,.79]
@@ -9,8 +9,11 @@ export function hullAudio({ctx,events,gain,pan,note,burst}){
     const t=ctx.currentTime
     const p=s?.battle?.pressure
     const active=p&&!paused&&!s.result&&level>0
-    const reset=boat!==s||s?.time<tick
-    boat=s
+    const session=p??s
+    const reset=boat!==session||s?.time<tick
+    const touchdown=active&&!reset&&!grounded&&p.grounded
+    grounded=!!p?.grounded
+    boat=session
     tick=s?.time
     if(reset){
       flexCount=rubCount=0
@@ -50,15 +53,24 @@ export function hullAudio({ctx,events,gain,pan,note,burst}){
       note(out,hz*3.74,strength*.32,.16*bend,.63,hz*3.54,.035)
       if(load>=.75)burst(out,1570,strength*1.95,.11)
     }
-    if(p.grounded&&t>=rubAt){
-      const speed=Math.min(1,Math.max(0,s.speed||0)/24)
+    // Only a live transition strikes the hull. A resumed or restored
+    // scrape continues with sliding friction, without another impact.
+    if(touchdown&&t>=rubAt){
+      burst(ports[1],330,1.24,.52)
+      burst(ports[1],1380,.94,.16)
+      note(ports[1],118,.16,0,.56,63,.005)
+      note(ports[1],242,.048,.038,.31,192,.008)
+      rubAt=t+.12
+    }else if(p.grounded&&s.speed>0&&t>=rubAt){
+      const speed=Math.min(1,s.speed/24)
       const grit=variations[rubCount%variations.length]
       const out=ports[rubCount%2?2:0]
       rubCount++
       rubAt=t+(.37-.16*speed)*grit
-      burst(ports[1],185*grit,.81+.46*speed,.86)
-      burst(out,(820+720*speed)*grit,.38+.31*speed,.36)
-      note(out,77*grit,.075+.03*speed,.011,.32,50*grit,.012)
+      const motion=Math.min(1,s.speed/4)
+      burst(ports[1],185*grit,(.68+.41*speed)*motion,.86)
+      burst(out,(820+720*speed)*grit,(.32+.29*speed)*motion,.36)
+      note(out,77*grit,(.06+.03*speed)*motion,.011,.32,50*grit,.012)
     }
   }
 }

@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.176 · [Patrol audio](AUDIO176.md)** · Track the pressure record across successive public views. Live contact and continuing friction have separate cues. Visibility changes request silence without waiting for another frame. No journal or simulation changes.
+
 **0.175 · [Seabed contact](SEDIMENT175.md)** · Regional journals 35–38 reconstruct the last eight seconds of grounding positions during replay. The effect uses the regional grid and the hull footprint. Save format and physics stay unchanged.
 
 **0.174 · [Desktop patrol controls](DESKTOP174.md)** · Chart gestures ignore secondary buttons. Timed exterior rows have a separate range column. The depth profile and camera switches restore keyboard focus. No simulation or journal changes.

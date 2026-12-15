@@ -1,5 +1,7 @@
 # Open risks
 
+- 0.176 Measurements use Chromium on Linux and simulated visibility. Physical speakers, headphones, Safari and the target Mac are unverified. A compressed frame can still skip a very short grounding between audio updates.
+
 - 0.175 First contact is subtle from the beam. The trailing cloud can resemble prop wash. Silt currently appears on both sand and rock, without a lasting mark. Legacy departures using centreline clearance do not emit it.
 
 - 0.174 The expanded convoy, repair and incident panels can still require scrolling. Returning to the exterior can reset the scroll position. The roster checks cover the default desktop text size. Larger system fonts and long translated strings remain untested.

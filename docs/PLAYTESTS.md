@@ -2090,3 +2090,7 @@ A current could pin the boat after a shore stop. Rolling the whole pose back blo
 ## 0.175 · Sediment on grounding
 
 [Matched dive and recording](SEDIMENT175.md). The 0.174 and 0.175 builds grounded at the same time. A blinded internal reviewer chose the revised stills from both pairs, with lower confidence on first contact. Another reviewer found no obvious clipping or sprite boundaries at either angle. The first puff remains subtle and can look like prop wash. The HUD recording confirms that the trailing cloud separates from the boat as it rises. All 917 tests passed. The offline smoke test recorded no external requests or script errors. M2 performance and competitor parity remain unverified.
+
+## 0.176 · Regional audio
+
+[Clip, measurements and reproduction](AUDIO176.md). Fresh watch views initially failed all 11 projection checks, including nested cases. The corrected depth and structure trackers now match stable game states at 30, 60 and 120 updates per second. The old standalone kept playing at full level when the visibility test stopped browser frames. The revised build measured zero peak in the hidden and muted windows. Returning to the tab restored quiet ambience while the game remained paused. The monitor showed less than a metre before grounding and Grounded at 01:13. All 929 tests passed. The offline smoke test recorded no external requests or script errors. The blind waveform review informed the second impact revision. No human preference or target hardware claim is made.

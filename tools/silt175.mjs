@@ -36,6 +36,14 @@ try{
   const act=key=>click('[data-act='+key+']')
   await p.evaluate(()=>localStorage.setItem('options',JSON.stringify({assist:false})))
   await p.reload()
+  if(process.env.MONITOR){
+    await p.evaluate(()=>localStorage.setItem('options',JSON.stringify({assist:false,volume:0})))
+    await p.reload()
+    assert.match(await p.getAttribute('[data-act=mute]','aria-label'),/Volume 0/)
+    await act('mute')
+    assert.equal(await p.evaluate(()=>document.activeElement.id),'volume')
+    await p.keyboard.press('Escape')
+  }
   await act('ocean')
   await tick(250)
   const paused=()=>p.isVisible('[data-act=pause].active')
@@ -77,73 +85,94 @@ try{
   await click('[data-rate="1"]')
   let left=due-1-(await read()).t
   if(left>0)await advance(left)
-  await act('external')
-  await p.waitForFunction(()=>document.querySelector('#game.exterior')&&document.querySelector('#sea').width>300,null,{polling:200})
-  await tick(500)
-  await tick(300)
-  async function capture(name,t,grounded){
-    const record=log[name]=await read()
-    assert.equal(record.t,t)
-    assert.equal(record.helm.includes('Grounded'),grounded)
-    await p.keyboard.press('p')
-    await tick(300)
-    assert.ok(await p.isVisible('#photoTools'))
-    assert.match(await p.innerText('#subject'),/sable/i)
-    for(const angle of ['free','beam']){
-      if(angle!=='free')await p.selectOption('#orbit',angle)
-      await tick(400)
-      await tick(300)
-      await shot(name+'-'+angle)
-    }
-    await p.keyboard.press('Escape')
-    await tick(200)
-    assert.ok(await paused())
-    assert.equal((await read()).t,t)
-  }
-  assert.equal(due,73)
-  if(process.env.MOTION){
+  if(process.env.MONITOR){
     await click('#toggleAhead')
-    await tick(250)
-    const encoder=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate','12','-i','-',
-      '-pix_fmt','yuv420p','-c:v','libx264','-threads','2','-crf','17','-movflags','+faststart',out+'/dive.mp4'],
-      {stdio:['pipe','ignore','inherit']})
-    const done=once(encoder,'close')
-    try{
-      for(let i=0;i<168;i++){
-        if(i===60){
-          await depth.press('Home')
-          await depth.blur()
-          assert.equal(await depth.inputValue(),'0')
-        }
-        if(await paused())await p.keyboard.press('Space')
-        await tick(Math.floor((i+1)*1000/12)-Math.floor(i*1000/12))
-        if(i%12===11){
-          const {t,depth,helm}=await read()
-          log.steps.push({t,depth,helm})
-        }
-        const frame=await p.screenshot({type:'jpeg',quality:93})
-        if(!encoder.stdin.write(frame))await once(encoder.stdin,'drain')
-      }
-    }finally{
-      encoder.stdin.end()
-      assert.equal((await done)[0],0)
+    await p.keyboard.press('u')
+    await click('[data-listen=hull]')
+    const capture=async name=>{
+      const text=await p.innerText('#listening')
+      const {t,depth,helm,warning}=await read()
+      log[name]={t,depth,helm,warning,monitor:text}
+      assert.equal(t,name==='approach'?72:73)
+      assert.match(text,/Volume 0/)
+      await shot(name)
     }
-    assert.ok(log.steps.some(row=>row.helm.includes('Grounded')))
-    assert.ok(!log.steps.at(-1).helm.includes('Grounded'))
-  }else{
-    await capture('approach',72,false)
+    await capture('approach')
+    assert.match(log.approach.monitor,/<1 m clear/)
     await advance(1)
-    await capture('contact',73,true)
-    await advance(4)
-    await capture('scrape',77,true)
-    await depth.press('Home')
-    await depth.blur()
-    await tick(125)
-    assert.equal(await depth.inputValue(),'0')
-    await advance(6)
-    await capture('dispersal',83,false)
-    await advance(3)
-    await capture('recovery',86,false)
+    await capture('contact')
+    assert.match(log.contact.monitor,/Grounded/)
+    await p.keyboard.press('Escape')
+    assert.ok(!await p.isVisible('#listening'))
+  }else{
+    await act('external')
+    await p.waitForFunction(()=>document.querySelector('#game.exterior')&&document.querySelector('#sea').width>300,null,{polling:200})
+    await tick(500)
+    await tick(300)
+    async function capture(name,t,grounded){
+      const record=log[name]=await read()
+      assert.equal(record.t,t)
+      assert.equal(record.helm.includes('Grounded'),grounded)
+      await p.keyboard.press('p')
+      await tick(300)
+      assert.ok(await p.isVisible('#photoTools'))
+      assert.match(await p.innerText('#subject'),/sable/i)
+      for(const angle of ['free','beam']){
+        if(angle!=='free')await p.selectOption('#orbit',angle)
+        await tick(400)
+        await tick(300)
+        await shot(name+'-'+angle)
+      }
+      await p.keyboard.press('Escape')
+      await tick(200)
+      assert.ok(await paused())
+      assert.equal((await read()).t,t)
+    }
+    assert.equal(due,73)
+    if(process.env.MOTION){
+      await click('#toggleAhead')
+      await tick(250)
+      const encoder=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate','12','-i','-',
+        '-pix_fmt','yuv420p','-c:v','libx264','-threads','2','-crf','17','-movflags','+faststart',out+'/dive.mp4'],
+        {stdio:['pipe','ignore','inherit']})
+      const done=once(encoder,'close')
+      try{
+        for(let i=0;i<168;i++){
+          if(i===60){
+            await depth.press('Home')
+            await depth.blur()
+            assert.equal(await depth.inputValue(),'0')
+          }
+          if(await paused())await p.keyboard.press('Space')
+          await tick(Math.floor((i+1)*1000/12)-Math.floor(i*1000/12))
+          if(i%12===11){
+            const {t,depth,helm}=await read()
+            log.steps.push({t,depth,helm})
+          }
+          const frame=await p.screenshot({type:'jpeg',quality:93})
+          if(!encoder.stdin.write(frame))await once(encoder.stdin,'drain')
+        }
+      }finally{
+        encoder.stdin.end()
+        assert.equal((await done)[0],0)
+      }
+      assert.ok(log.steps.some(row=>row.helm.includes('Grounded')))
+      assert.ok(!log.steps.at(-1).helm.includes('Grounded'))
+    }else{
+      await capture('approach',72,false)
+      await advance(1)
+      await capture('contact',73,true)
+      await advance(4)
+      await capture('scrape',77,true)
+      await depth.press('Home')
+      await depth.blur()
+      await tick(125)
+      assert.equal(await depth.inputValue(),'0')
+      await advance(6)
+      await capture('dispersal',83,false)
+      await advance(3)
+      await capture('recovery',86,false)
+    }
   }
   assert.deepEqual(log.errors,[])
   log.passed=true

@@ -1,0 +1,177 @@
+{
+  "version": "076f85a",
+  "browser": "156.0.8078.79",
+  "sr": 44100,
+  "duration": 14,
+  "lead": 4,
+  "fps": 60,
+  "seed": 1987,
+  "timeline": [
+    {
+      "time": 68,
+      "depth": 106,
+      "speed": 9,
+      "load": 0,
+      "grounded": false
+    },
+    {
+      "time": 69,
+      "depth": 107,
+      "speed": 9,
+      "load": 0,
+      "grounded": false
+    },
+    {
+      "time": 70,
+      "depth": 108,
+      "speed": 9,
+      "load": 0,
+      "grounded": false
+    },
+    {
+      "time": 71,
+      "depth": 109,
+      "speed": 9,
+      "load": 0,
+      "grounded": false
+    },
+    {
+      "time": 72,
+      "depth": 110,
+      "speed": 9,
+      "load": 0,
+      "grounded": false
+    },
+    {
+      "time": 73,
+      "depth": 110.82754918928411,
+      "speed": 9,
+      "load": 0,
+      "grounded": true
+    },
+    {
+      "time": 74,
+      "depth": 110.9540950439667,
+      "speed": 9,
+      "load": 0,
+      "grounded": true
+    },
+    {
+      "time": 75,
+      "depth": 111.08067016137926,
+      "speed": 9,
+      "load": 0,
+      "grounded": true
+    },
+    {
+      "time": 76,
+      "depth": 111.20727454491538,
+      "speed": 9,
+      "load": 0,
+      "grounded": true
+    },
+    {
+      "time": 77,
+      "depth": 111.3339081962017,
+      "speed": 9,
+      "load": 0,
+      "grounded": true
+    },
+    {
+      "time": 78,
+      "depth": 110.3339081962017,
+      "speed": 9,
+      "load": 0,
+      "grounded": false
+    },
+    {
+      "time": 79,
+      "depth": 109.3339081962017,
+      "speed": 9,
+      "load": 0,
+      "grounded": false
+    },
+    {
+      "time": 80,
+      "depth": 108.3339081962017,
+      "speed": 9,
+      "load": 0,
+      "grounded": false
+    },
+    {
+      "time": 81,
+      "depth": 107.3339081962017,
+      "speed": 9,
+      "load": 0,
+      "grounded": false
+    },
+    {
+      "time": 82,
+      "depth": 106.3339081962017,
+      "speed": 9,
+      "load": 0,
+      "grounded": false
+    },
+    {
+      "time": 83,
+      "depth": 105.3339081962017,
+      "speed": 9,
+      "load": 0,
+      "grounded": false
+    },
+    {
+      "time": 84,
+      "depth": 104.3339081962017,
+      "speed": 9,
+      "load": 0,
+      "grounded": false
+    },
+    {
+      "time": 85,
+      "depth": 103.3339081962017,
+      "speed": 9,
+      "load": 0,
+      "grounded": false
+    },
+    {
+      "time": 86,
+      "depth": 102.3339081962017,
+      "speed": 9,
+      "load": 0,
+      "grounded": false
+    }
+  ],
+  "mixerSha256": "0485a952ff3806f678231c1a2c8c9cc0d2fc5f4963ac4d403e156b3099bf428d",
+  "method": "Offline stereo render. Four seconds of preroll. Clip starts at 72 s. Compare with same render omitting the grounded flag. Values are linear full scale.",
+  "measurements": {
+    "onset": 1.0073015873015874,
+    "phases": {
+      "approach": {
+        "peak": 0.32213595509529114,
+        "rms": 0.07825997885816775,
+        "deltaRms": 0
+      },
+      "contact": {
+        "peak": 0.3981113135814667,
+        "rms": 0.08048177845242684,
+        "deltaRms": 0.03192471988724105
+      },
+      "scrape": {
+        "peak": 0.4726492166519165,
+        "rms": 0.07636205628027783,
+        "deltaRms": 0.03051088056398739
+      },
+      "release": {
+        "peak": 0.21758311986923218,
+        "rms": 0.06148349309894311,
+        "deltaRms": 0.005733274587410902
+      },
+      "clear": {
+        "peak": 0.2901908755302429,
+        "rms": 0.06157208488798433,
+        "deltaRms": 0
+      }
+    }
+  },
+  "wavSha256": "23490d8adc15df520ca189186ee87ec7ac1b6c896d37cdbf256f952b034911d0"
+}

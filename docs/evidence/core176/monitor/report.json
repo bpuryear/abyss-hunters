@@ -1,0 +1,45 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "11e663d2b853940a92ac8aee241b36408e469f4b494a9912758e3f49667adb0f",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "approach",
+    "contact"
+  ],
+  "errors": [],
+  "ordered": {
+    "warning": "Grounding in 01:13 · Max depth 110 m",
+    "hint": "Paused · Click to preview heading · Space to resume",
+    "clock": "00:00",
+    "t": 0,
+    "depth": "38 m",
+    "helm": "Under keel 62 m\nLimit 165 m\nStress 0%",
+    "alert": "Grounding · +1:13",
+    "cursor": "+1:13 · Depth 111 m",
+    "profile": [
+      "116 m",
+      "116 m",
+      "0 m",
+      "164 m"
+    ]
+  },
+  "predicted": 73,
+  "approach": {
+    "t": 72,
+    "depth": "110 m",
+    "helm": "Under keel <1 m\nLimit 165 m\nStress 0%",
+    "warning": "Grounding in 00:01 · Max depth 110 m",
+    "monitor": "SABLE\nVolume 0 · Paused\n←\n×\nMix\nHull\nDrive\nWater\nHull\nQuiet · 0% stress\nLeaks\nNone\nMachinery\n9 kn · Pumps off\nWater\n110 m deep · <1 m clear"
+  },
+  "contact": {
+    "t": 73,
+    "depth": "111 m",
+    "helm": "Grounded\nLimit 164 m\nStress 0%",
+    "warning": "Grounded · Order a shallower depth",
+    "monitor": "SABLE\nVolume 0 · Paused\n←\n×\nMix\nHull\nDrive\nWater\nHull\nScraping · 0% stress\nLeaks\nNone\nMachinery\n9 kn · Pumps off\nWater\n111 m deep · Grounded"
+  },
+  "passed": true
+}

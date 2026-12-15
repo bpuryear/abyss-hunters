@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.176 · [Patrol audio](docs/AUDIO176.md)** · Regional dives and ascents now retain their sound cues. Press U to monitor Sable. Hiding the tab silences playback.
+
 **0.175 · [Seabed contact](docs/SEDIMENT175.md)** · In a new Open ocean patrol, grounding stirs up a short-lived trail on the seabed. Watch it settle as the boat rises.
 
 **0.174 · [Desktop patrol controls](docs/DESKTOP174.md)** · Use a primary click on the local chart to steer or preview a heading. Right and middle clicks no longer change course.

@@ -136,7 +136,7 @@ function updateListening(){
   if(!available){listening=false;listenFocus='mix'}
   listenButton.hidden=!available
   listenButton.setAttribute('aria-expanded',String(listening))
-  showListening(s,listening,listenFocus,paused,prefs.muted||!prefs.volume)
+  showListening(s,listening,listenFocus,paused,prefs.muted,prefs.volume)
 }
 function toggleListening(open){
   listening=open
@@ -155,7 +155,10 @@ function options(){
   if(listening)updateListening()
   meter.reset()
   document.documentElement.style.fontSize=16*prefs.scale/100+'px'
-  act('mute').innerHTML='<i data-lucide="'+(prefs.muted?'volume-x':'volume-2')+'"></i>'
+  const audioLabel=!prefs.volume?'Volume 0 · Open settings':prefs.muted?'Unmute':'Mute'
+  act('mute').title=audioLabel
+  act('mute').setAttribute('aria-label',audioLabel)
+  act('mute').innerHTML='<i data-lucide="'+(prefs.muted||!prefs.volume?'volume-x':'volume-2')+'"></i>'
   $('stats').hidden=!prefs.stats
   write('options',prefs);icons()
 }
@@ -1887,7 +1890,11 @@ const actions={
     start(state)
     if(recovered)show('Previous save restored','The newest save could not be read. Resuming from '+clock(s.time)+'.','Continue')
   },
-  mute:()=>{prefs.muted=!prefs.muted;options()},
+  mute:()=>{
+    if(!prefs.volume){actions.settings();$('volume').focus();return}
+    prefs.muted=!prefs.muted
+    options()
+  },
   full:async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{show('Fullscreen unavailable','Try opening the game in a separate browser window.')} },
   brief:()=>s?.battle?show('Battle orders',s.single?singleOrders():s.battle.assigned?theatreOrders:doctrine,s.single?(paused?'Back to helm · Paused':'Back to helm · Resume'):'Close'):s?.operation?show('Sound Passage',passageBrief(s)):show('Operation Glass Tide',`<label>North Atlantic · 17 October 1987</label>
   <p>The survey ship Runa has gone silent. Take Sable to her last report, retrieve the recorder before Kestrel claims it, then return within 45 minutes.</p>
@@ -2587,7 +2594,20 @@ document.onkeydown=e=>{
   if(a){e.preventDefault();actions[a]()}
 }
 window.onresize=()=>{if(s)refresh()}
-document.onvisibilitychange=()=>{meter.reset();adaptive.sample(performance.now(),false);if(document.hidden&&s&&!s.result){if(panel.open)drill?.hold();cancelSeek();if(photo)wasPaused=true;paused=true;refresh()}}
+document.onvisibilitychange=()=>{
+  meter.reset()
+  adaptive.sample(performance.now(),false)
+  if(!document.hidden)return
+  // The browser may stop animation frames before the next mix update.
+  sound?.update(watchView(s),true,0)
+  if(s&&!s.result){
+    if(panel.open)drill?.hold()
+    cancelSeek()
+    if(photo)wasPaused=true
+    paused=true
+    refresh()
+  }
+}
 function tick(){
   if(bookingDue(s))return offerPilot()
   const heatBefore=s.battle?.drive?.heat

@@ -1,0 +1,74 @@
+{
+  "sha256": "ec5645020763f6639fd131d3eae866cf6d096cfdbaf27dbe9de5dfa20cfd655a",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "units": "Peak and RMS across stereo samples after output limiter, before hardware output. Visibility and RAF suspension simulated.",
+  "running": {
+    "rms": 0.06707104864750445,
+    "peak": 0.27243945002555847,
+    "audioSeconds": 0.6008163265306123,
+    "sampleRate": 44100,
+    "paused": false,
+    "hidden": false,
+    "clock": "00:07 / 22:00"
+  },
+  "paused": {
+    "rms": 0.011218107344175223,
+    "peak": 0.05317853391170502,
+    "audioSeconds": 0.6095238095238091,
+    "sampleRate": 44100,
+    "paused": true,
+    "hidden": false,
+    "clock": "00:07 / 22:00"
+  },
+  "mute": {
+    "rms": 0,
+    "peak": 0,
+    "audioSeconds": 0.6095238095238091,
+    "sampleRate": 44100,
+    "paused": true,
+    "hidden": false,
+    "muted": true,
+    "clock": "00:07 / 22:00"
+  },
+  "unmute": {
+    "rms": 0.010178139857002534,
+    "peak": 0.03757524490356445,
+    "audioSeconds": 0.6124263038548747,
+    "sampleRate": 44100,
+    "paused": true,
+    "hidden": false,
+    "muted": false,
+    "clock": "00:07 / 22:00"
+  },
+  "restored": {
+    "rms": 0.06430020187359012,
+    "peak": 0.256379097700119,
+    "audioSeconds": 0.6008163265306123,
+    "sampleRate": 44100,
+    "paused": false,
+    "hidden": false,
+    "muted": false,
+    "clock": "00:09 / 22:00"
+  },
+  "hidden": {
+    "rms": 0.06647378063423376,
+    "peak": 0.2820095717906952,
+    "audioSeconds": 0.6008163265306123,
+    "sampleRate": 44100,
+    "paused": true,
+    "hidden": true,
+    "muted": false,
+    "clock": "00:09 / 22:00"
+  },
+  "visible": {
+    "rms": 0.01166716475176099,
+    "peak": 0.04566233977675438,
+    "audioSeconds": 0.5572789115646266,
+    "sampleRate": 44100,
+    "paused": true,
+    "hidden": false,
+    "muted": false,
+    "clock": "00:09 / 22:00"
+  }
+}

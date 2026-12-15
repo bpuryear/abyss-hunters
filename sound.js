@@ -8,10 +8,13 @@ import {crewCue} from './crew-audio.js'
 export function depthMotion(){
   let boat,time,depth,direction=0
   return (s,paused)=>{
-    if(!s||s!==boat||s.time<time||paused||s.result)direction=0
+    // Public watch projections are rebuilt every frame. Their pressure
+    // record is shared for the lifetime of the patrol.
+    const session=s?.battle?.pressure??s
+    if(!s||session!==boat||s.time<time||paused||s.result)direction=0
     else if(s.time>time)direction=Math.sign(s.depth-depth)
-    if(s!==boat||s?.time!==time){
-      boat=s
+    if(session!==boat||s?.time!==time){
+      boat=session
       time=s?.time
       depth=s?.depth
     }
@@ -257,7 +260,7 @@ export function createSound() {
       fade(machinery.gain,channel==='mix'?1:channel==='drive'?1.2:.27,.11)
       fade(outside.gain,channel==='mix'?1:channel==='water'?1.2:.27,.11)
     }
-    hullLayer(s,paused,hullLevel)
+    hullLayer(s,paused||document.hidden||volume===0,hullLevel)
     fade(pump.gain,s?.battle?.pumping&&!paused ? .094 : 0,.13)
     const vertical=motion(s,paused)
     fade(trim.gain,vertical ? .19 : 0,vertical ? .24 : .085)
