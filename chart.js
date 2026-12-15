@@ -731,7 +731,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     c.textAlign='left'
     for(const point of points){
       const a=X(point.x),b=Y(point.y)
-      const color=warning&&point.t>=warning.t?'#ff7853':draft?gold:mint
+      const color=warning&&point.t>=warning.t?'#ff7853':draft&&!draft.sameCourse?gold:mint
       c.lineWidth=1.7;line(last.x,last.y,a,b,color);c.lineWidth=1
       if(!mini&&point.t%60===0 && Math.hypot(a-x,b-y)>22){
         circle(a,b,2,color,'#172b29')
@@ -956,8 +956,8 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       }
       c.save()
       c.lineJoin=c.lineCap='round'
-      trace(projection.points,'#b8eeed',2,[1,5])
-      trace(points.filter(p=>!warning||p.t<warning.t),gold,2.5,[])
+      if(!draft.sameCourse)trace(projection.points,'#b8eeed',2,[1,5])
+      trace(points.filter(p=>!warning||p.t<warning.t),draft.sameCourse?mint:gold,2.5,[])
       c.restore()
     }
     c.save();c.translate(x,y);c.rotate(s.heading*Math.PI/180)

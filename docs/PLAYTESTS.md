@@ -2126,3 +2126,7 @@ A current could pin the boat after a shore stop. Rolling the whole pose back blo
 ## 0.184 · Inspecting hazards
 
 [Results](HAZARD184.md). 945 tests passed. Linux Chromium checked the 73-second grounding jump, order recovery, chart controls and 30 seconds of simulated motion. Standalone smoke passed. No M2 result.
+
+## 0.185 · Player control in regional Open ocean
+
+In Chromium at 1440 × 900 the old West selection changed 036° and 9 kn to 341° and 16 kn. The revised selection kept 036°, 9 kn, 38 m and the paused clock. A separate West departure from the planner accepted individual changes to 037°, 8 kn and 39 m and kept those orders after resume. No script errors. Independent review flagged a misleading gold course overlay. The final [capture](evidence/core185/play/exit.jpg) shows the single unchanged track. [Test procedure and limits](MANUAL185.md). All 950 automated tests passed. The offline smoke test made no external requests. No M2 performance claim.

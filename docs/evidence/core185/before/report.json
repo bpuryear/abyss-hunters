@@ -1,0 +1,110 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "baseline": true,
+  "sha256": "1f733dd52f82e0af49e457c06354841dc704d131b4abb1342910f565d8c1236e",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "initial": {
+    "exterior": true,
+    "bridge": true,
+    "paused": true,
+    "clock": "00:00 / 22:00",
+    "visible": [
+      "guide"
+    ],
+    "mode": "Sable · Manual helm",
+    "orders": {
+      "heading": "36",
+      "depth": "38",
+      "speed": "9"
+    }
+  },
+  "full": {
+    "exterior": true,
+    "bridge": false,
+    "paused": true,
+    "clock": "00:00 / 22:00",
+    "visible": [
+      "guide"
+    ],
+    "mode": "Sable · Manual helm",
+    "orders": {
+      "heading": "36",
+      "depth": "38",
+      "speed": "9"
+    }
+  },
+  "chart": {
+    "exterior": false,
+    "bridge": false,
+    "paused": true,
+    "clock": "00:00 / 22:00",
+    "visible": [
+      "waypoint",
+      "course"
+    ],
+    "mode": "Sable · Manual helm",
+    "orders": {
+      "heading": "36",
+      "depth": "38",
+      "speed": "9"
+    }
+  },
+  "dialog": {
+    "text": "Paused 00:00 → Limit 22:00\nMANUAL COURSE\nEast exit\nNo ETA\n\nTraffic 12:58–14:32\n\nNo entry by 22:00 on current orders.\n\nPROPOSED COURSE\nWest exit\nETA 17:20\n\nNo traffic\n\nConvoy timing uncertain\n\nSwitching sets Auto helm to 16 kn.\n\nAfter the objective, stay inside the selected exit for 12 s. Stripes mark traffic.\n\nEsc keeps paused\nSwitch to West exit\nKeep course",
+    "visible": [
+      "waypoint",
+      "course"
+    ]
+  },
+  "confirmed": {
+    "exterior": false,
+    "bridge": false,
+    "paused": true,
+    "clock": "00:00 / 22:00",
+    "visible": [
+      "waypoint",
+      "course"
+    ],
+    "mode": "Sable · Auto · West exit",
+    "orders": {
+      "heading": "341",
+      "depth": "38",
+      "speed": "16"
+    }
+  },
+  "returnFull": {
+    "exterior": true,
+    "bridge": false,
+    "paused": true,
+    "clock": "00:00 / 22:00",
+    "visible": [
+      "guide"
+    ],
+    "mode": "Sable · Auto · West exit",
+    "orders": {
+      "heading": "341",
+      "depth": "38",
+      "speed": "16"
+    }
+  },
+  "returned": {
+    "exterior": true,
+    "bridge": true,
+    "paused": true,
+    "clock": "00:00 / 22:00",
+    "visible": [
+      "guide"
+    ],
+    "mode": "Sable · Auto · West exit",
+    "orders": {
+      "heading": "341",
+      "depth": "38",
+      "speed": "16"
+    }
+  },
+  "passed": true
+}

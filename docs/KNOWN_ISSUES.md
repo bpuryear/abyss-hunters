@@ -1,5 +1,7 @@
 # Open risks
 
+- 0.185 Legacy scenarios still have assisted controls. Old saves can resume with automatic steering active. Set a heading to take control. Regional Open ocean has no manual waypoint annotations yet.
+
 - 0.184 The keel and seabed lines overlap after grounding. The final plotted point is the last surviving sample, one second before a forecast loss.
 
 - 0.183 The corner forecast has finer lines than the full graph. Its final sample precedes a predicted loss by one second. The grounding warning incorrectly labeled the projected depth as a maximum until 0.184.

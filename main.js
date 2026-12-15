@@ -50,8 +50,8 @@ import {record,saveBattle,loadBattle,battleSnapshot,retryAt,pilotDrill,holdDrill
 let inputs=[],replacement=null
 function order(state,key,value){
   const accepted=simulateOrder(state,key,value)
-  if(state?.single&&(!['survey','card','beat','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
-  if(['guide','heading','divert'].includes(key))plotting=false
+  if(state?.single&&(!['survey','card','beat','selectExit','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
+  if(['guide','heading','divert','selectExit'].includes(key))plotting=false
   return accepted
 }
 import {recentHoldLoss,returnState,outcomeLine,reviewFrame,reviewMarkup,bindReview} from './review.js'
@@ -671,6 +671,9 @@ function start(state,restored=null){
   setCompactHelm(!!state.single&&compactWidth.matches&&prefs.compactHelm===true)
   $('game').classList.toggle('single',!!state.single)
   const sealed=sealedHelm(state)
+  const manual=!!state.battle?.reports166
+  $('game').classList.toggle('manualOrders',manual)
+  for(const name of ['course','guide','foldGuide','waypoint'])act(name).hidden=manual
   act('watchHelm').hidden=!sealed
   act('cuts').hidden=sealed
   $('game').classList.toggle('sealedHelm',sealed)
@@ -1147,7 +1150,7 @@ function refresh(){
     const via=!!s.battle.waypoint
     act('waypoint').textContent=plotting?'Cancel · Esc':via?'Move W1':'Add waypoint'
     act('waypoint').setAttribute('aria-pressed',String(plotting))
-    act('direct').hidden=!via||plotting
+    act('direct').hidden=!!s.battle.reports166||!via||plotting
     const t=s.battle.traffic
     const closure=transitConflict(s,projection.arrival)
     const warnings=[]
@@ -1196,7 +1199,7 @@ function refresh(){
   if(!$('map').hidden&&(!film||filmDetails)){
     const draft=panel.open&&($('detourPreview')||$('passageReview'))?.draft
     if(draft&&!(external&&draft.goal)){
-      $('hintText').textContent=draft.goal?'Next 6 min · Gold proposed · Dotted current':'PREVIEW · Gold proposal · Dotted current track'
+      $('hintText').textContent=draft.sameCourse?'Next 6 min · Course unchanged':draft.goal?'Next 6 min · Gold proposed · Dotted current':'PREVIEW · Gold proposal · Dotted current track'
       $('plotNotice').hidden=true
     }
     const chartProjection=commandLine?.station?{...projection,check:commandLine.fix}:projection
@@ -1250,12 +1253,13 @@ function routeOrders(b,projection){
     $('range').textContent=projection.stopDistance+' m '+projection.stopSide+' of W1'
   }
   $('progress').hidden=g.level!==undefined
+  if(b.reports166)return
   const text=s.repairing?'Repairing · '+s.repairing+' s':
     onStation?stopped?(offDepth?'Holding position':'On station'):'Order stop':
     stopped&&!b.secured&&(b.duty?.mode==='berth'||b.duty?.permit==='outer')&&s.time>=60?
       (b.guided?'Resume':'Auto')+' 16 kn · Watch at risk':
     b.guided&&b.waypoint?(stopped?'Resume to W1 · 16 kn':'Manual helm · Clear W1'):
-    b.guided&&!stopped?'Switch to manual helm':(b.reports166?'Auto helm to ':s.single&&!unlocked(b)?'Head early to ':'Run to ')+g.name+' · '+(b.drive?.cooldown?'Cooling':Math.max(s.targetSpeed,16)+' kn')
+    b.guided&&!stopped?'Switch to manual helm':(s.single&&!unlocked(b)?'Head early to ':'Run to ')+g.name+' · '+(b.drive?.cooldown?'Cooling':Math.max(s.targetSpeed,16)+' kn')
   if(sealedHelm(s)){
     const action=watchHelm(s)
     const button=act('watchHelm')
@@ -1275,11 +1279,11 @@ function routeOrders(b,projection){
     button.textContent=text
     button.disabled=!!s.repairing||onStation&&stopped
     button.dataset.leg=p.leg
-    button.title=b.reports166&&!s.repairing&&!onStation&&!b.waypoint&&(!b.guided||stopped)&&!unlocked(b)?
-      'You can steer there now. Complete step 1 before leaving.':''
+    button.title=''
   }
 }
 function guideOrder(){
+  if(s.battle?.reports166)return
   if(inside(s))order(s,'speed',0)
   else if(s.battle.guided&&!s.targetSpeed)order(s,'speed',16)
   else order(s,'guide')
@@ -1692,7 +1696,7 @@ ${canWithdraw(s)&&(failedWatch||c?.state!=='Diverted')?button('askWithdraw','Wit
 ${s.battle.civilianCrossing?'<p>'+(s.battle.ocean110?'Open ocean · Fjord may leave a delayed convoy to meet its pilot at '+clock(s.battle.convoy.pilotAt)+'. Bergen and Puffin then travel together. ':'Convoy crossing · ')+(s.battle.traffic.main.hold!==s.battle.traffic.alternate.hold?'Return holds · '+pilotTimes(s.battle.traffic)+'. '+(c?.reservedLane?'Your pilot stays at the booked exit. ':s.battle.transfer?'Fjord arrived alone. Sable’s pilot has changed exits. ':s.battle.convoy.arrivedAt?'Pilot assignments final. ':'If Fjord arrives alone, Sable’s pilot switches exits. A hold in progress is protected. '):'West exit needs 12 uninterrupted seconds. ')+'Civilian traffic at West exit resets its timer. Next event pauses when Bergen comes within 1.8 km of the circle and when a nearby traffic delay ends. Press I for convoy updates. Crossing times are uncertain while the convoy waits.</p>':''}
 <p>Compare exits pauses the clock. Press Esc to keep your orders. Switching exits resets the timer.</p>
 <p>Click an empty spot on the local chart to steer. While paused, the click previews a heading. Enter confirms it and Escape cancels. Click the regional overview to return to the local chart. The helm instruments always issue orders directly.</p>
-<p>On Chart, Add waypoint plots W1 before your return exit. In Open ocean, choose a speed row to preview the turn, exit timer and first cooldown. Confirm to order the route and speed together. Escape keeps your orders. New waypoints default to at least 16 kn. Choose Brake at W1 to release Auto helm and slow to rest on arrival or after passing wide. The preview shows your predicted stop time and distance from W1. Order speed again to resume. The helm turns for the exit when close to W1 or after a missed turn. W1 shows time until the turn. ETA gives projected circle entry on the battle clock under current conditions. Direct skips W1. Manual heading or switching exits clears it.</p>
+${s.battle.reports166?'<p>Selecting an exit changes the objective. Heading, speed and depth stay as ordered.</p>':'<p>On Chart, Add waypoint plots W1 before your return exit. In Open ocean, choose a speed row to preview the turn, exit timer and first cooldown. Confirm to order the route and speed together. Escape keeps your orders. New waypoints default to at least 16 kn. Choose Brake at W1 to release Auto helm and slow to rest on arrival or after passing wide. The preview shows your predicted stop time and distance from W1. Order speed again to resume. The helm turns for the exit when close to W1 or after a missed turn. W1 shows time until the turn. ETA gives projected circle entry on the battle clock under current conditions. Direct skips W1. Manual heading or switching exits clears it.</p>'}
 <p>Tern can move to hold one return circle. An amber ring marks its approach. A red cross resets your hold. Exit times use the battle clock. The diamond marks your selected route.</p>
 </details>
 <details><summary>Camera controls</summary>
@@ -1866,6 +1870,7 @@ const actions={
   shuffleBattle:()=>s.battle.ocean112?newDeparture(false):actions.single(crypto.getRandomValues(new Uint32Array(1))[0],false,0,true,s.battle.ocean111?'ocean111':s.battle.ocean110?'ocean110':s.battle.duty?.mode||(s.battle.civilianCrossing?'crossing':s.battle.bluewater?'ocean':true)),
   planner:()=>chooseEncounter(show,actions.single),
   single:(seed=1987,outer=false,watch=0,planned=true,offshore=true,helm,chartStart=false)=>{
+    if(/^ocean(?:166|172)-/.test(offshore))helm='manual'
     const state=startEncounter(seed,outer,watch,planned,offshore,helm)
     inset=true
     start(state)
@@ -2311,11 +2316,11 @@ const actions={
   },
   switchLane:()=>{
     if(bookingDue(s))return offerPilot()
-    if(!needsPassageReview(s)){order(s,'divert');refresh();return}
+    if(!needsPassageReview(s)){order(s,s.battle.reports166?'selectExit':'divert');refresh();return}
     const comparison=comparePassages(s)
     if(!comparison)return
     show('Compare exits',passageMarkup(s,comparison,{paused,seeking,rate,reset:recentHoldLoss(s,review)}),'')
-    $('passageReview').draft={goal:comparison.goal,current:comparison.current.projection,waypoint:null,proposed:comparison.alternate.projection}
+    $('passageReview').draft={sameCourse:!!s.battle.reports166&&!s.battle.guided,goal:comparison.goal,current:comparison.current.projection,waypoint:null,proposed:comparison.alternate.projection}
     refresh()
     const title=panel.querySelector('h2')
     title.tabIndex=-1
@@ -2335,7 +2340,7 @@ const actions={
       if(!panel.open||!panel.contains(confirm)||confirm.disabled)return
       confirm.disabled=true
       cancelSeek()
-      order(s,'divert')
+      order(s,s.battle.reports166?'selectExit':'divert')
       panel.close()
       refresh()
     }
@@ -2364,12 +2369,13 @@ const actions={
     refresh()
   },
   waypoint:()=>{
+    if(s.battle?.reports166)return
     if($('map').classList.contains('overview'))map.adjust('reset',s)
     plotting=!plotting
     plotError=''
     refresh()
   },
-  direct:()=>{if(s.battle.bluewater)return proposeDetour(null);order(s,'waypoint',null);refresh()},
+  direct:()=>{if(s.battle.reports166)return;if(s.battle.bluewater)return proposeDetour(null);order(s,'waypoint',null);refresh()},
   chart:()=>{view(false);refresh()},
   external:async(opening=false)=>{
     leaveStation()

@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.185 · [Manual helm](MANUAL185.md)** · Regional Open ocean now separates exit selection from helm orders. Keep this separation in future controls.
+
 **0.184 · [Forecast hazards](HAZARD184.md)** · Fixed first-hazard marker, time jump and corrected grounding message.
 
 **0.183 · [Depth forecast](PROFILE183.md)** · Corner instruments remain in place when previewing depth orders. Shift+O still opens the full layout.
