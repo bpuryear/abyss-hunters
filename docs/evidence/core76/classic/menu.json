@@ -1,0 +1,115 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "9f275fd418275e2b62fa9860b52adfa5d9ea8f84864e112996fde85d78f45b5a",
+  "steps": [
+    {
+      "name": "classic",
+      "clock": "06:40 / 22:00",
+      "paused": true,
+      "helm": "N\nE\nS\nW\nHEADING\n358°\nSet 358°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nSound\nWater 0% · Dry\nPump · 4 kn\nRepair · 2 left",
+      "lane": "◆ OUTER REACH · ETA 15:21\nCircle clear · Hold locked"
+    },
+    {
+      "name": "classic-history",
+      "clock": "06:40 / 22:00",
+      "paused": true,
+      "menu": "Convoy\n06:40 · Paused\n\nCamera · Sable\n\nFjord\nHolding back for convoy\nBergen\nEngine trouble\nPuffin\nMatching Bergen’s pace\n\nBergen · Cargo liner · 1.0 kn\n2.62 km from Sable\n\nRecent activity\n04:33\nEngine trouble\n00:00\nUnder way\nFit Sable + Bergen on chart\nBack\nFollow Bergen in exterior",
+      "helm": "N\nE\nS\nW\nHEADING\n358°\nSet 358°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nSound\nWater 0% · Dry\nPump · 4 kn\nRepair · 2 left",
+      "lane": "◆ OUTER REACH · ETA 15:21\nCircle clear · Hold locked"
+    },
+    {
+      "name": "retry",
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "helm": "N\nE\nS\nW\nHEADING\n036°\nSet 358°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n9 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nSound\nWater 0% · Dry\nPump · 4 kn\nRepair · 2 left",
+      "lane": "◆ OUTER REACH · ETA 15:21\nCircle clear · Hold locked"
+    },
+    {
+      "name": "restarted-menu",
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "menu": "Single battle paused\n\nEncounter 197 · 00:00\nDeparture · Convoy crossing (classic) · Outer reach · Standard\n\nSave battleNew conditionsSettingsRestart battleReturn to titleResume",
+      "helm": "N\nE\nS\nW\nHEADING\n036°\nSet 358°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n9 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nSound\nWater 0% · Dry\nPump · 4 kn\nRepair · 2 left",
+      "lane": "◆ OUTER REACH · ETA 15:21\nCircle clear · Hold locked"
+    },
+    {
+      "name": "retry-menu",
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "menu": "Single battle paused\n\nEncounter 197 · 00:00\nDeparture · Convoy crossing (classic) · Outer reach · Standard\n\nSave battleNew conditionsSettingsRestart battleReturn to titleResume",
+      "helm": "N\nE\nS\nW\nHEADING\n036°\nSet 358°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n9 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nSound\nWater 0% · Dry\nPump · 4 kn\nRepair · 2 left",
+      "lane": "◆ OUTER REACH · ETA 15:21\nCircle clear · Hold locked"
+    },
+    {
+      "name": "shuffle",
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "helm": "N\nE\nS\nW\nHEADING\n036°\nSet 036°\n−\nN\nE\nS\nW\nN\n+\nManual helm\nCompact · H\nSPEED\n9 kn\nSet 9 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nSound\nWater 0% · Dry\nPump · 4 kn\nRepair · 2 left",
+      "lane": "OUTER REACH\nCircle clear now"
+    },
+    {
+      "name": "shuffled-menu",
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "menu": "Single battle paused\n\nEncounter 4003515209 · 00:00\nDeparture · Convoy crossing · North passage · Standard\n\nSave battleNew conditionsSettingsRestart battleReturn to titleResume",
+      "helm": "N\nE\nS\nW\nHEADING\n036°\nSet 036°\n−\nN\nE\nS\nW\nN\n+\nManual helm\nCompact · H\nSPEED\n9 kn\nSet 9 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nSound\nWater 0% · Dry\nPump · 4 kn\nRepair · 2 left",
+      "lane": "OUTER REACH\nCircle clear now"
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "journals": {
+    "restarted": [
+      3,
+      197,
+      0,
+      [
+        [
+          0,
+          "crossing",
+          1
+        ]
+      ],
+      390417942
+    ],
+    "shuffled": [
+      4,
+      4003515209,
+      0,
+      [
+        [
+          0,
+          "crossing",
+          0
+        ]
+      ],
+      2244662446
+    ]
+  },
+  "clicks": [
+    "Continue single battle · 06:40",
+    "Bergen\nEngine trouble",
+    "Patrol menu (Esc)",
+    "Restart battle",
+    "Discard current run and restart",
+    "Pause or resume (Space)",
+    "Chart",
+    "Patrol menu (Esc)",
+    "Return to title",
+    "Save and leave",
+    "Replace save",
+    "Continue single battle · 00:00",
+    "Patrol menu (Esc)",
+    "New conditions",
+    "Leave this battle and start another",
+    "Pause or resume (Space)",
+    "Chart",
+    "Patrol menu (Esc)",
+    "Return to title",
+    "Save and leave",
+    "Replace save"
+  ]
+}

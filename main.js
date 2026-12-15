@@ -861,7 +861,7 @@ function records(){
 // Replaying a leg preserves the operation seed and the cost of the departure choice.
 function replay(){
   if(s.single){
-    const offshore=s.battle.civilianCrossing?'crossing':s.battle.legacyOcean?'ocean41':s.battle.bluewater?'ocean':!!s.battle.offshore,planned=offshore||inputs[0]?.[1]==='plan'
+    const offshore=s.battle.civilianCrossing?(s.battle.variableConvoy?'crossing':'crossing75'):s.battle.legacyOcean?'ocean41':s.battle.bluewater?'ocean':!!s.battle.offshore,planned=offshore||inputs[0]?.[1]==='plan'
     const code=planned?inputs[0][2]:0
     return actions.single(s.battle.c.seed,!!(code%2),Math.floor(code/2),planned,offshore,planned?inputs[0][3]:undefined)
   }
@@ -886,7 +886,7 @@ function departure(state=s,journal=inputs){
   const code=planned?journal[0][2]:0
   const prefix=!planned&&state.battle.c.seed!==1987?'Classic timing · ':''
   const helm=planned&&journal[0][3]
-  return prefix+(state.battle.civilianCrossing?'Convoy crossing · ':state.battle.bluewater?'Open ocean · ':'')+(code%2?'Outer reach':'North passage')+' · '+watches[Math.floor(code/2)].name+(helm?' · '+helm+' helm':'')
+  return prefix+(state.battle.civilianCrossing?(state.battle.variableConvoy?'Convoy crossing · ':'Convoy crossing (classic) · '):state.battle.bluewater?'Open ocean · ':'')+(code%2?'Outer reach':'North passage')+' · '+watches[Math.floor(code/2)].name+(helm?' · '+helm+' helm':'')
 }
 function summary(){
   const won=s.result==='win'
@@ -1048,7 +1048,7 @@ function singleOrders(){
   const next=s.battle.secured?'Passage · '+returnState(s):'Then · '+hold
   return `<div class="briefLead">Sable · Norwegian Sea · 1987 <span>Clock held · ${clock(s.time)} / ${clock(s.deadline)}</span></div>
 <p><strong>Now · ${task}</strong><br>${next}</p>
-${s.battle.civilianCrossing?'<p>Convoy crossing · Outer reach needs 12 uninterrupted seconds. A civilian entering the circle resets your hold. Next event pauses when Bergen comes within 1.8 km of the circle. Compare routes previews a switch. Press I to check the convoy.</p>':''}
+${s.battle.civilianCrossing?'<p>Convoy crossing · Outer reach needs 12 uninterrupted seconds. A civilian entering the circle resets your hold. Next event pauses when Bergen comes within 1.8 km of the circle. Compare routes previews a switch. Press I to check the convoy. Engine trouble varies by encounter. Retry repeats the same sailing.</p>':''}
 <p>You command Sable. Switching views keeps your orders. V changes view, Space pauses or resumes, O toggles the side panel, and H switches between compact and full helm controls.</p>
 <details><summary>Routes and timing</summary>
 <p>On Chart, Add waypoint plots W1 before your return passage. In Open ocean, review the projected entry time before confirming. Escape keeps the current course. The helm orders at least 16 kn. Adjust speed as needed. The helm turns for the passage when close to W1 or after a missed turn. W1 shows time until the turn. ETA gives projected circle entry on the battle clock under current conditions. Direct skips W1. Manual heading or switching passages clears it.</p>

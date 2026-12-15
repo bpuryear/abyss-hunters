@@ -1,0 +1,37 @@
+{
+  "setup": "Crossing, Outer reach, standard watch, seeds 0–2047, no input after launch, through loss",
+  "metric": "Minimum clearance of civilian pairs and civilians against non-transit ships and transit separately. Linear motion within each tick. All scheduled transits included regardless of vessel type. Player and submerged contacts excluded.",
+  "radii": "Liner 80 m, tug 25 m, other surface ships half the hull diagonal. Touching counts as overlap before rounding.",
+  "runs": 2048,
+  "ticks": 1750825,
+  "segments": 21009900,
+  "anyOverlap": 0,
+  "overlapRuns": {
+    "convoy": 0,
+    "ship": 0,
+    "transit": 0
+  },
+  "min": {
+    "ship": {
+      "metres": 2322.536,
+      "seed": 537,
+      "seconds": 974,
+      "id": "G1",
+      "other": "C06"
+    },
+    "transit": {
+      "metres": 94.827,
+      "seed": 1778,
+      "seconds": 362.864,
+      "id": "G1",
+      "other": "P9"
+    },
+    "convoy": {
+      "metres": 784.706,
+      "seed": 1078,
+      "seconds": 375,
+      "id": "G3",
+      "other": "G1"
+    }
+  }
+}

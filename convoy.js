@@ -24,9 +24,18 @@ export function newConvoy(seed){
   return group
 }
 
+// One independent SplitMix32 draw per new crossing. Preserve the departure
+// geometry and every other seeded clock, even when there is no breakdown.
+export function crossingService(seed){
+  let x=(seed+0x9e3779b9)>>>0
+  x=Math.imul(x^(x>>>16),0x21f0aaad)
+  x=Math.imul(x^(x>>>15),0x735a2d97)
+  return (x^(x>>>15))>=0
+}
+
 // A traffic hold may mask the current job. Report each incident boundary once.
 export function convoyEvent(group,time){
-  if(!group)return ''
+  if(!group||!group.service)return ''
   if(time===group.delay)return 'Bergen reports engine trouble.'
   if(time===group.delay+group.service)return 'Bergen reports engine trouble cleared.'
   return ''

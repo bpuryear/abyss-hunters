@@ -1,0 +1,2010 @@
+[
+  {
+    "mode": "crossing",
+    "outer": true,
+    "seed": 1987,
+    "time": 400,
+    "raw": "[3,1987,400,[[0,\"crossing\",1]],1232453100]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 199,
+          "job": "Waiting"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Matching pace"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "crossing",
+    "outer": true,
+    "seed": 1987,
+    "time": 450,
+    "raw": "[3,1987,450,[[0,\"crossing\",1]],1977059005]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 199,
+          "job": "Waiting"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Matching pace"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "crossing",
+    "outer": true,
+    "seed": 1987,
+    "time": 500,
+    "raw": "[3,1987,500,[[0,\"crossing\",1]],3606747055]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 199,
+          "job": "Waiting"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Matching pace"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "crossing",
+    "outer": true,
+    "seed": 1987,
+    "time": 600,
+    "raw": "[3,1987,600,[[0,\"crossing\",1]],2973606178]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 199,
+          "job": "Waiting"
+        },
+        {
+          "time": 546,
+          "job": "Under way"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        },
+        {
+          "time": 546,
+          "job": "Under way"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Matching pace"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        },
+        {
+          "time": 508,
+          "job": "Under way"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "crossing",
+    "outer": true,
+    "seed": 1987,
+    "time": 700,
+    "raw": "[3,1987,700,[[0,\"crossing\",1]],4009871405]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 199,
+          "job": "Waiting"
+        },
+        {
+          "time": 546,
+          "job": "Under way"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        },
+        {
+          "time": 546,
+          "job": "Under way"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Matching pace"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        },
+        {
+          "time": 508,
+          "job": "Under way"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "crossing",
+    "outer": true,
+    "seed": 1987,
+    "time": 800,
+    "raw": "[3,1987,800,[[0,\"crossing\",1]],1534000232]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 199,
+          "job": "Waiting"
+        },
+        {
+          "time": 546,
+          "job": "Under way"
+        },
+        {
+          "time": 775,
+          "job": "Waiting"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        },
+        {
+          "time": 546,
+          "job": "Under way"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Matching pace"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        },
+        {
+          "time": 508,
+          "job": "Under way"
+        },
+        {
+          "time": 775,
+          "job": "Regrouping"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "crossing",
+    "outer": true,
+    "seed": 63,
+    "time": 400,
+    "raw": "[3,63,400,[[0,\"crossing\",1]],21077508]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 210,
+          "job": "Yielding"
+        },
+        {
+          "time": 333,
+          "job": "Under way"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Engine trouble"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Matching pace"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "crossing",
+    "outer": true,
+    "seed": 63,
+    "time": 450,
+    "raw": "[3,63,450,[[0,\"crossing\",1]],283745333]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 210,
+          "job": "Yielding"
+        },
+        {
+          "time": 333,
+          "job": "Under way"
+        },
+        {
+          "time": 438,
+          "job": "Waiting"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 406,
+          "job": "Under way"
+        },
+        {
+          "time": 438,
+          "job": "Regrouping"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Matching pace"
+        },
+        {
+          "time": 406,
+          "job": "Under way"
+        },
+        {
+          "time": 439,
+          "job": "Regrouping"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "crossing",
+    "outer": true,
+    "seed": 63,
+    "time": 500,
+    "raw": "[3,63,500,[[0,\"crossing\",1]],2093550823]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 210,
+          "job": "Yielding"
+        },
+        {
+          "time": 333,
+          "job": "Under way"
+        },
+        {
+          "time": 438,
+          "job": "Waiting"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 406,
+          "job": "Under way"
+        },
+        {
+          "time": 438,
+          "job": "Regrouping"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Matching pace"
+        },
+        {
+          "time": 406,
+          "job": "Under way"
+        },
+        {
+          "time": 439,
+          "job": "Regrouping"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "crossing",
+    "outer": true,
+    "seed": 63,
+    "time": 600,
+    "raw": "[3,63,600,[[0,\"crossing\",1]],1247879738]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 210,
+          "job": "Yielding"
+        },
+        {
+          "time": 333,
+          "job": "Under way"
+        },
+        {
+          "time": 438,
+          "job": "Waiting"
+        },
+        {
+          "time": 579,
+          "job": "Under way"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 406,
+          "job": "Under way"
+        },
+        {
+          "time": 438,
+          "job": "Regrouping"
+        },
+        {
+          "time": 579,
+          "job": "Under way"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Matching pace"
+        },
+        {
+          "time": 406,
+          "job": "Under way"
+        },
+        {
+          "time": 439,
+          "job": "Regrouping"
+        },
+        {
+          "time": 550,
+          "job": "Under way"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "crossing",
+    "outer": true,
+    "seed": 63,
+    "time": 700,
+    "raw": "[3,63,700,[[0,\"crossing\",1]],3970015205]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 210,
+          "job": "Yielding"
+        },
+        {
+          "time": 333,
+          "job": "Under way"
+        },
+        {
+          "time": 438,
+          "job": "Waiting"
+        },
+        {
+          "time": 579,
+          "job": "Under way"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 406,
+          "job": "Under way"
+        },
+        {
+          "time": 438,
+          "job": "Regrouping"
+        },
+        {
+          "time": 579,
+          "job": "Under way"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Matching pace"
+        },
+        {
+          "time": 406,
+          "job": "Under way"
+        },
+        {
+          "time": 439,
+          "job": "Regrouping"
+        },
+        {
+          "time": 550,
+          "job": "Under way"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "crossing",
+    "outer": true,
+    "seed": 63,
+    "time": 800,
+    "raw": "[3,63,800,[[0,\"crossing\",1]],1445584880]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 210,
+          "job": "Yielding"
+        },
+        {
+          "time": 333,
+          "job": "Under way"
+        },
+        {
+          "time": 438,
+          "job": "Waiting"
+        },
+        {
+          "time": 579,
+          "job": "Under way"
+        },
+        {
+          "time": 758,
+          "job": "Waiting"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 406,
+          "job": "Under way"
+        },
+        {
+          "time": 438,
+          "job": "Regrouping"
+        },
+        {
+          "time": 579,
+          "job": "Under way"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Matching pace"
+        },
+        {
+          "time": 406,
+          "job": "Under way"
+        },
+        {
+          "time": 439,
+          "job": "Regrouping"
+        },
+        {
+          "time": 550,
+          "job": "Under way"
+        },
+        {
+          "time": 758,
+          "job": "Regrouping"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "ocean",
+    "outer": false,
+    "seed": 1987,
+    "time": 400,
+    "raw": "[2,1987,400,[[0,\"ocean\",0]],3261075228]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 199,
+          "job": "Waiting"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Matching pace"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "ocean",
+    "outer": false,
+    "seed": 1987,
+    "time": 450,
+    "raw": "[2,1987,450,[[0,\"ocean\",0]],185041875]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 199,
+          "job": "Waiting"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Matching pace"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "ocean",
+    "outer": false,
+    "seed": 1987,
+    "time": 500,
+    "raw": "[2,1987,500,[[0,\"ocean\",0]],1751976333]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 199,
+          "job": "Waiting"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Matching pace"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "ocean",
+    "outer": false,
+    "seed": 1987,
+    "time": 600,
+    "raw": "[2,1987,600,[[0,\"ocean\",0]],1149758362]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 199,
+          "job": "Waiting"
+        },
+        {
+          "time": 546,
+          "job": "Under way"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        },
+        {
+          "time": 546,
+          "job": "Under way"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Matching pace"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        },
+        {
+          "time": 508,
+          "job": "Under way"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "ocean",
+    "outer": false,
+    "seed": 1987,
+    "time": 700,
+    "raw": "[2,1987,700,[[0,\"ocean\",0]],1314921443]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 199,
+          "job": "Waiting"
+        },
+        {
+          "time": 546,
+          "job": "Under way"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        },
+        {
+          "time": 546,
+          "job": "Under way"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Matching pace"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        },
+        {
+          "time": 508,
+          "job": "Under way"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "ocean",
+    "outer": false,
+    "seed": 1987,
+    "time": 800,
+    "raw": "[2,1987,800,[[0,\"ocean\",0]],1155698768]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 199,
+          "job": "Waiting"
+        },
+        {
+          "time": 546,
+          "job": "Under way"
+        },
+        {
+          "time": 775,
+          "job": "Waiting"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        },
+        {
+          "time": 546,
+          "job": "Under way"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Matching pace"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        },
+        {
+          "time": 508,
+          "job": "Under way"
+        },
+        {
+          "time": 775,
+          "job": "Regrouping"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "ocean",
+    "outer": false,
+    "seed": 63,
+    "time": 400,
+    "raw": "[2,63,400,[[0,\"ocean\",0]],506422128]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 266,
+          "job": "Waiting"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Engine trouble"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Matching pace"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "ocean",
+    "outer": false,
+    "seed": 63,
+    "time": 450,
+    "raw": "[2,63,450,[[0,\"ocean\",0]],32549567]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 266,
+          "job": "Waiting"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 406,
+          "job": "Regrouping"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Matching pace"
+        },
+        {
+          "time": 406,
+          "job": "Regrouping"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "ocean",
+    "outer": false,
+    "seed": 63,
+    "time": 500,
+    "raw": "[2,63,500,[[0,\"ocean\",0]],1607958401]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 266,
+          "job": "Waiting"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 406,
+          "job": "Regrouping"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Matching pace"
+        },
+        {
+          "time": 406,
+          "job": "Regrouping"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "ocean",
+    "outer": false,
+    "seed": 63,
+    "time": 600,
+    "raw": "[2,63,600,[[0,\"ocean\",0]],4084382782]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 266,
+          "job": "Waiting"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 406,
+          "job": "Regrouping"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Matching pace"
+        },
+        {
+          "time": 406,
+          "job": "Regrouping"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "ocean",
+    "outer": false,
+    "seed": 63,
+    "time": 700,
+    "raw": "[2,63,700,[[0,\"ocean\",0]],4148441639]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 266,
+          "job": "Waiting"
+        },
+        {
+          "time": 684,
+          "job": "Under way"
+        },
+        {
+          "time": 695,
+          "job": "Waiting"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 406,
+          "job": "Regrouping"
+        },
+        {
+          "time": 684,
+          "job": "Under way"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Matching pace"
+        },
+        {
+          "time": 406,
+          "job": "Regrouping"
+        },
+        {
+          "time": 622,
+          "job": "Under way"
+        },
+        {
+          "time": 695,
+          "job": "Regrouping"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "ocean",
+    "outer": false,
+    "seed": 63,
+    "time": 800,
+    "raw": "[2,63,800,[[0,\"ocean\",0]],2185291324]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 266,
+          "job": "Waiting"
+        },
+        {
+          "time": 684,
+          "job": "Under way"
+        },
+        {
+          "time": 695,
+          "job": "Waiting"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 406,
+          "job": "Regrouping"
+        },
+        {
+          "time": 684,
+          "job": "Under way"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Matching pace"
+        },
+        {
+          "time": 406,
+          "job": "Regrouping"
+        },
+        {
+          "time": 622,
+          "job": "Under way"
+        },
+        {
+          "time": 695,
+          "job": "Regrouping"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "ocean",
+    "outer": true,
+    "seed": 1987,
+    "time": 400,
+    "raw": "[2,1987,400,[[0,\"ocean\",1]],133993357]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 199,
+          "job": "Waiting"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Matching pace"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "ocean",
+    "outer": true,
+    "seed": 1987,
+    "time": 450,
+    "raw": "[2,1987,450,[[0,\"ocean\",1]],617617570]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 199,
+          "job": "Waiting"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Matching pace"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "ocean",
+    "outer": true,
+    "seed": 1987,
+    "time": 500,
+    "raw": "[2,1987,500,[[0,\"ocean\",1]],584090908]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 199,
+          "job": "Waiting"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Matching pace"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "ocean",
+    "outer": true,
+    "seed": 1987,
+    "time": 600,
+    "raw": "[2,1987,600,[[0,\"ocean\",1]],1663970187]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 199,
+          "job": "Waiting"
+        },
+        {
+          "time": 546,
+          "job": "Under way"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        },
+        {
+          "time": 546,
+          "job": "Under way"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Matching pace"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        },
+        {
+          "time": 508,
+          "job": "Under way"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "ocean",
+    "outer": true,
+    "seed": 1987,
+    "time": 700,
+    "raw": "[2,1987,700,[[0,\"ocean\",1]],704963634]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 199,
+          "job": "Waiting"
+        },
+        {
+          "time": 546,
+          "job": "Under way"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        },
+        {
+          "time": 546,
+          "job": "Under way"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Matching pace"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        },
+        {
+          "time": 508,
+          "job": "Under way"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "ocean",
+    "outer": true,
+    "seed": 1987,
+    "time": 800,
+    "raw": "[2,1987,800,[[0,\"ocean\",1]],419460225]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 199,
+          "job": "Waiting"
+        },
+        {
+          "time": 546,
+          "job": "Under way"
+        },
+        {
+          "time": 775,
+          "job": "Waiting"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        },
+        {
+          "time": 546,
+          "job": "Under way"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 132,
+          "job": "Matching pace"
+        },
+        {
+          "time": 333,
+          "job": "Regrouping"
+        },
+        {
+          "time": 508,
+          "job": "Under way"
+        },
+        {
+          "time": 775,
+          "job": "Regrouping"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "ocean",
+    "outer": true,
+    "seed": 63,
+    "time": 400,
+    "raw": "[2,63,400,[[0,\"ocean\",1]],3811397025]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 266,
+          "job": "Waiting"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Engine trouble"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Matching pace"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "ocean",
+    "outer": true,
+    "seed": 63,
+    "time": 450,
+    "raw": "[2,63,450,[[0,\"ocean\",1]],3802962446]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 266,
+          "job": "Waiting"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 406,
+          "job": "Regrouping"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Matching pace"
+        },
+        {
+          "time": 406,
+          "job": "Regrouping"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "ocean",
+    "outer": true,
+    "seed": 63,
+    "time": 500,
+    "raw": "[2,63,500,[[0,\"ocean\",1]],2344196944]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 266,
+          "job": "Waiting"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 406,
+          "job": "Regrouping"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Matching pace"
+        },
+        {
+          "time": 406,
+          "job": "Regrouping"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "ocean",
+    "outer": true,
+    "seed": 63,
+    "time": 600,
+    "raw": "[2,63,600,[[0,\"ocean\",1]],2790319791]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 266,
+          "job": "Waiting"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 406,
+          "job": "Regrouping"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Matching pace"
+        },
+        {
+          "time": 406,
+          "job": "Regrouping"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "ocean",
+    "outer": true,
+    "seed": 63,
+    "time": 700,
+    "raw": "[2,63,700,[[0,\"ocean\",1]],1370263414]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 266,
+          "job": "Waiting"
+        },
+        {
+          "time": 684,
+          "job": "Under way"
+        },
+        {
+          "time": 695,
+          "job": "Waiting"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 406,
+          "job": "Regrouping"
+        },
+        {
+          "time": 684,
+          "job": "Under way"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Matching pace"
+        },
+        {
+          "time": 406,
+          "job": "Regrouping"
+        },
+        {
+          "time": 622,
+          "job": "Under way"
+        },
+        {
+          "time": 695,
+          "job": "Regrouping"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "ocean",
+    "outer": true,
+    "seed": 63,
+    "time": 800,
+    "raw": "[2,63,800,[[0,\"ocean\",1]],3586142253]",
+    "history": {
+      "G1": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 266,
+          "job": "Waiting"
+        },
+        {
+          "time": 684,
+          "job": "Under way"
+        },
+        {
+          "time": 695,
+          "job": "Waiting"
+        }
+      ],
+      "G2": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Engine trouble"
+        },
+        {
+          "time": 406,
+          "job": "Regrouping"
+        },
+        {
+          "time": 684,
+          "job": "Under way"
+        }
+      ],
+      "G3": [
+        {
+          "time": 0,
+          "job": "Under way"
+        },
+        {
+          "time": 200,
+          "job": "Matching pace"
+        },
+        {
+          "time": 406,
+          "job": "Regrouping"
+        },
+        {
+          "time": 622,
+          "job": "Under way"
+        },
+        {
+          "time": 695,
+          "job": "Regrouping"
+        }
+      ]
+    }
+  }
+]

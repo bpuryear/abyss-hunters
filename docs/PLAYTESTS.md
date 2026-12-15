@@ -886,3 +886,29 @@ OUT=/tmp/jobs75 node tools/jobs41.mjs
 [History regression](evidence/core75/history.json) passed restore, recovery, enlarged text and folded UI. The [roster regression](evidence/core75/jobs.txt) exercised compressed time, chart zoom, selection and pause.
 
 **Next experiment** · An independent Node probe reported a scheduled Bergen incident in all 128 Crossing Outer runs. Setting service duration to zero in memory still produced the report in all 128 because convoyEvent checks the start independently. In that probe 21 runs still yielded before 750 seconds or earlier session end. These are exploratory findings. Reproduce with a checked-in fixture before changing simulation rules and preserve the original journals.
+
+## 0.76 · Variable sailings
+
+Every previous Crossing scheduled the same Bergen incident with variable timing. The [world study](gap51/world.md) called for a voyage with no incident. A separate probe in 0.75 found that zeroing the service interval alone still generated a false engine report. New crossings take one independent, deterministic SplitMix32 draw from the encounter number. The choice of a nominal 50% probability is a gameplay experiment. It has no historical basis. Using the same seed keeps the incident choice across retries, helm, route and crew. A zero service interval suppresses both reports and the slowdown. Scheduled traffic can still make a ship yield. The existing Open ocean tutorial is unchanged.
+
+**Matched browser runs** · In Chromium at 1280 × 720 select Convoy crossing, 97, Outer reach, Auto, then use Next event repeatedly on the chart. The [0.75 run](evidence/core76/baseline/sailing.json) reported trouble at 04:39, recovery at 08:07 and [Bergen entering at 15:34](evidence/core76/baseline/occupied.png). In the [new run](evidence/core76/current/sailing.json) there was no breakdown. The 1.8 km approach warning moved from 09:51 to 06:29. [Bergen entered at 12:40](evidence/core76/current/occupied.png) and [cleared at 14:38](evidence/core76/current/clear.png). These images match the entry event at different clock times. An independent [145 regression](evidence/core76/crossing.json) retained 09:03, 15:42 and 16:07 for warning, entry and clearance, with an exact mid-closure restore.
+
+**Passive benchmark** · [256 pairs](evidence/core76/pairs.json) with Outer reach, Standard, seeds 0–255 and no orders after departure. Stop at each result. Classic produced 256 incidents and current produced 122. Of 134 sailings without engine trouble, 22 still yielded and 92 entered the circle. Across all seeds, first entries during play rose from 50 to 119 and observed clearances from 1 to 47. Every pair had identical stop times. [All 256 current runs ended in loss](evidence/core76/occupancy.json). These counts measure observed movement within the available time. They cannot establish success rates for active players, improved balance or more interesting choices. [Timing analysis](evidence/core76/lead.json) found 137 approaches without an observed closure before the run ended. A separate [2,048-seed clearance sweep](evidence/core76/clearance.json) found no overlapping civilian bounds with each other, surface ships or scheduled transit in the tested runs. It excluded the player and submerged contacts.
+
+**Save boundary** · Crossing version 4 uses the existing opening row. Version 3 preserves the original service schedule, including Retry. New conditions generates a version 4 session. [Classic 197](evidence/core76/classic/menu.json) restored at 06:40, retained the 04:33 incident, restarted with a v3 journal and shuffled to v4. [New 197](evidence/core76/menu.json) saved at 00:05, restored paused, retried with the same opening and shuffled to another number. Randomized numbers vary across reruns. [37 pre-change saves](evidence/core76/verify.txt) passed history, exact re-encoding and backup recovery, independently verified against fixtures from 6517d97. [33 earlier compatibility cases](evidence/core76/legacy.txt) passed. Keep copies of old saves before replacing them if returning to 0.75. Versions up to 0.75 cannot read new Crossing saves.
+
+**Reproduce** · npm test passed 423 tests. npm run build, npm run offline and node tools/standalone.js passed with no external requests or script errors. No M2 measurement, new models or comparison against a running reference title.
+
+```
+node tools/pairs76.mjs
+node tools/occupancy58.mjs
+node tools/lead59.mjs
+node tools/clearance58.mjs
+node tools/verify76.mjs
+node tools/legacy51.mjs
+BUILD=../Abyss-0.75.0.html VERSION=3 OUT=/tmp/classic97 node tools/sail76.mjs
+OUT=/tmp/current97 node tools/sail76.mjs
+OUT=/tmp/cross145 node tools/cross71.mjs
+SEED=197 OUT=/tmp/current197 node tools/menu76.mjs
+CLASSIC=1 OUT=/tmp/classic197 node tools/menu76.mjs
+```

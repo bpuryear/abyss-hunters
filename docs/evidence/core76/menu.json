@@ -1,0 +1,193 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "9f275fd418275e2b62fa9860b52adfa5d9ea8f84864e112996fde85d78f45b5a",
+  "steps": [
+    {
+      "name": "title",
+      "clock": "",
+      "paused": false,
+      "helm": "\n    \n    \n    NESW\n    \n    \n  \n    Heading\n      \n    \n      −\n      \n        NESWN\n        \n      \n      +\n    \n    Compact · H\n    \n  \n    Speed\n      \n    \n      −\n      \n        0612182428\n        \n      \n      +\n    \n    \n    16 kn cruise\n  \n    Depth\n      \n    \n      −\n      \n        050100150200\n        \n      \n      +\n    \n    \n    \n  \n    \n      Sable · Hull\n      \n      \n      \n    ",
+      "lane": ""
+    },
+    {
+      "name": "defaults",
+      "clock": "",
+      "paused": false,
+      "menu": "Plan single battle\nNORWEGIAN SEA　/　1987\nOpen ocean\nConvoy crossing\nCoastal drill\nOuter reach\n9.44 km\nNorth passage\n8.09 km\nCourse · 360 s\nDirect route\nSABLE\nN\n2 km\nManual · 9 kn\nAuto · 16 kn\nManual · 9 kn · No arrival by deadline\nGale · 22:00 limit · North closed 12:58–14:32.\nAfter the objective, hold North passage for 12 s.\nConvoy traffic can reset an Outer reach hold.\nFEATURED ENCOUNTERS\nCalm\n#145\nSettled\n#197\nGale\n#92\nEncounter\nRandom\nRETURN PASSAGE\nDirect at constant 16 kn\nNorth passage\n330 m radius · 15:44\nOuter reach\n290 m radius · 18:32\nREPAIR DETAIL\n1 kit per patch or repair\nStandard\n2 kits · 60s\nExtra hands\n1 kit · 90s\nExtra stores\n3 kits · 30s\nWorkshop\n45s\nBuild one kit\nQuarters\n15s\nPump wettest room\nStores\n30s\nPump across rooms\n\n60s shared. Quarters fits with either Workshop or Stores.\n\nAfter the first breach, each job runs once at most. Work pauses when its room is half flooded.\nBack\nPassage trial\nBegin battle",
+      "helm": "\n    \n    \n    NESW\n    \n    \n  \n    Heading\n      \n    \n      −\n      \n        NESWN\n        \n      \n      +\n    \n    Compact · H\n    \n  \n    Speed\n      \n    \n      −\n      \n        0612182428\n        \n      \n      +\n    \n    \n    16 kn cruise\n  \n    Depth\n      \n    \n      −\n      \n        050100150200\n        \n      \n      +\n    \n    \n    \n  \n    \n      Sable · Hull\n      \n      \n      \n    ",
+      "lane": ""
+    },
+    {
+      "name": "plan",
+      "clock": "",
+      "paused": false,
+      "menu": "Plan single battle\nNORWEGIAN SEA　/　1987\nOpen ocean\nConvoy crossing\nCoastal drill\nOuter reach\n7.83 km\nNorth passage\n8.66 km\nCourse · 360 s\nDirect route\nSABLE\nN\n2 km\nManual · 9 kn\nAuto · 16 kn\nAuto · 16 kn · Reach circle ~15:21\nSettled · 22:00 limit · North closed 14:04–15:38.\nAfter the objective, hold Outer reach for 12 s.\nConvoy traffic can reset an Outer reach hold.\nFEATURED ENCOUNTERS\nCalm\n#145\nSettled\n#197\nGale\n#92\nEncounter\nRandom\nRETURN PASSAGE\nDirect at constant 16 kn\nNorth passage\n330 m radius · 16:53\nOuter reach\n290 m radius · 15:17\nREPAIR DETAIL\n1 kit per patch or repair\nStandard\n2 kits · 60s\nExtra hands\n1 kit · 90s\nExtra stores\n3 kits · 30s\nWorkshop\n45s\nBuild one kit\nQuarters\n15s\nPump wettest room\nStores\n30s\nPump across rooms\n\n60s shared. Quarters fits with either Workshop or Stores.\n\nAfter the first breach, each job runs once at most. Work pauses when its room is half flooded.\nBack\nPassage trial\nBegin battle",
+      "helm": "\n    \n    \n    NESW\n    \n    \n  \n    Heading\n      \n    \n      −\n      \n        NESWN\n        \n      \n      +\n    \n    Compact · H\n    \n  \n    Speed\n      \n    \n      −\n      \n        0612182428\n        \n      \n      +\n    \n    \n    16 kn cruise\n  \n    Depth\n      \n    \n      −\n      \n        050100150200\n        \n      \n      +\n    \n    \n    \n  \n    \n      Sable · Hull\n      \n      \n      \n    ",
+      "lane": ""
+    },
+    {
+      "name": "opening",
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "helm": "N\nE\nS\nW\nHEADING\n036°\nSet 358°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n9 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nSound\nWater 0% · Dry\nPump · 4 kn\nRepair · 2 left",
+      "lane": "◆ OUTER REACH · ETA 15:21\nCircle clear · Hold locked"
+    },
+    {
+      "name": "before-save",
+      "clock": "00:05 / 22:00",
+      "paused": true,
+      "helm": "N\nE\nS\nW\nHEADING\n026°\nSet 358°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n11.5 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nSound\nWater 0% · Dry\nPump · 4 kn\nRepair · 2 left",
+      "lane": "◆ OUTER REACH · ETA 15:21\nCircle clear · Hold locked"
+    },
+    {
+      "name": "saved-menu",
+      "clock": "00:05 / 22:00",
+      "paused": true,
+      "menu": "Single battle paused\n\nEncounter 197 · 00:05\nDeparture · Convoy crossing · Outer reach · Standard\n\nSave battleNew conditionsSettingsRestart battleReturn to titleResume",
+      "helm": "N\nE\nS\nW\nHEADING\n026°\nSet 358°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n11.5 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nSound\nWater 0% · Dry\nPump · 4 kn\nRepair · 2 left",
+      "lane": "◆ OUTER REACH · ETA 15:21\nCircle clear · Hold locked"
+    },
+    {
+      "name": "continue",
+      "clock": "",
+      "paused": false,
+      "helm": "\n    \n    \n    NESW\n    \n    \n  \n    Heading\n      \n    \n      −\n      \n        NESWN\n        \n      \n      +\n    \n    Compact · H\n    \n  \n    Speed\n      \n    \n      −\n      \n        0612182428\n        \n      \n      +\n    \n    \n    16 kn cruise\n  \n    Depth\n      \n    \n      −\n      \n        050100150200\n        \n      \n      +\n    \n    \n    \n  \n    \n      Sable · Hull\n      \n      \n      \n    ",
+      "lane": ""
+    },
+    {
+      "name": "restored",
+      "clock": "00:05 / 22:00",
+      "paused": true,
+      "helm": "N\nE\nS\nW\nHEADING\n026°\nSet 358°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n11.5 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nSound\nWater 0% · Dry\nPump · 4 kn\nRepair · 2 left",
+      "lane": "◆ OUTER REACH · ETA 15:21\nCircle clear · Hold locked"
+    },
+    {
+      "name": "retry",
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "helm": "N\nE\nS\nW\nHEADING\n036°\nSet 358°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n9 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nSound\nWater 0% · Dry\nPump · 4 kn\nRepair · 2 left",
+      "lane": "◆ OUTER REACH · ETA 15:21\nCircle clear · Hold locked"
+    },
+    {
+      "name": "restarted-menu",
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "menu": "Single battle paused\n\nEncounter 197 · 00:00\nDeparture · Convoy crossing · Outer reach · Standard\n\nSave battleNew conditionsSettingsRestart battleReturn to titleResume",
+      "helm": "N\nE\nS\nW\nHEADING\n036°\nSet 358°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n9 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nSound\nWater 0% · Dry\nPump · 4 kn\nRepair · 2 left",
+      "lane": "◆ OUTER REACH · ETA 15:21\nCircle clear · Hold locked"
+    },
+    {
+      "name": "retry-menu",
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "menu": "Single battle paused\n\nEncounter 197 · 00:00\nDeparture · Convoy crossing · Outer reach · Standard\n\nSave battleNew conditionsSettingsRestart battleReturn to titleResume",
+      "helm": "N\nE\nS\nW\nHEADING\n036°\nSet 358°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n9 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nSound\nWater 0% · Dry\nPump · 4 kn\nRepair · 2 left",
+      "lane": "◆ OUTER REACH · ETA 15:21\nCircle clear · Hold locked"
+    },
+    {
+      "name": "shuffle",
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "helm": "N\nE\nS\nW\nHEADING\n036°\nSet 036°\n−\nN\nE\nS\nW\nN\n+\nManual helm\nCompact · H\nSPEED\n9 kn\nSet 9 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nSound\nWater 0% · Dry\nPump · 4 kn\nRepair · 2 left",
+      "lane": "OUTER REACH\nCircle clear now"
+    },
+    {
+      "name": "shuffled-menu",
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "menu": "Single battle paused\n\nEncounter 4146856053 · 00:00\nDeparture · Convoy crossing · North passage · Standard\n\nSave battleNew conditionsSettingsRestart battleReturn to titleResume",
+      "helm": "N\nE\nS\nW\nHEADING\n036°\nSet 036°\n−\nN\nE\nS\nW\nN\n+\nManual helm\nCompact · H\nSPEED\n9 kn\nSet 9 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nSound\nWater 0% · Dry\nPump · 4 kn\nRepair · 2 left",
+      "lane": "OUTER REACH\nCircle clear now"
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "journals": {
+    "saved": [
+      4,
+      197,
+      5,
+      [
+        [
+          0,
+          "crossing",
+          1
+        ]
+      ],
+      2355179824
+    ],
+    "restarted": [
+      4,
+      197,
+      0,
+      [
+        [
+          0,
+          "crossing",
+          1
+        ]
+      ],
+      1928709383
+    ],
+    "shuffled": [
+      4,
+      4146856053,
+      0,
+      [
+        [
+          0,
+          "crossing",
+          0
+        ]
+      ],
+      2973026229
+    ]
+  },
+  "clicks": [
+    "Plan battle",
+    "Convoy crossing",
+    "Settled\n#197",
+    "Outer reach\n290 m radius · 15:17",
+    "Begin battle",
+    "Pause or resume (Space)",
+    "Chart",
+    "Pause or resume (Space)",
+    "Pause or resume (Space)",
+    "Patrol menu (Esc)",
+    "Return to title",
+    "Save and leave",
+    "Continue single battle · 00:05",
+    "Patrol menu (Esc)",
+    "Restart battle",
+    "Discard current run and restart",
+    "Pause or resume (Space)",
+    "Chart",
+    "Patrol menu (Esc)",
+    "Return to title",
+    "Save and leave",
+    "Replace save",
+    "Continue single battle · 00:00",
+    "Patrol menu (Esc)",
+    "New conditions",
+    "Leave this battle and start another",
+    "Pause or resume (Space)",
+    "Chart",
+    "Patrol menu (Esc)",
+    "Return to title",
+    "Save and leave",
+    "Replace save"
+  ],
+  "defaults": {
+    "seed": "1987",
+    "choices": [
+      "Convoy crossing",
+      "Manual · 9 kn",
+      "North passage\n330 m radius · 15:44",
+      "Standard\n2 kits · 60s"
+    ]
+  },
+  "seed": 197
+}

@@ -1,0 +1,161 @@
+{
+  "setup": "Crossing, Outer reach, standard watch, seeds 0–255. No player input in the observed run.",
+  "metric": "Elapsed seconds. First Bergen within 1800 m of the outer edge versus observed first closure. Independent North diversions forecast entry plus a continuous hold including entry, restarting after scheduled transit if needed. Assumes remaining in the gate and surviving until deadline.",
+  "runs": 256,
+  "approached": 256,
+  "approachFits": 193,
+  "approachedWithoutObservedClosure": 137,
+  "observedClosures": 119,
+  "leadSeconds": {
+    "min": 344,
+    "median": 378,
+    "max": 528
+  },
+  "paired": {
+    "runs": 119,
+    "earlyOnly": 96,
+    "lateOnly": 0,
+    "both": 0,
+    "neither": 23
+  },
+  "alternatives": [
+    {
+      "metres": 1800,
+      "observed": 256,
+      "northFits": 193,
+      "northFitsAmongClosures": 96
+    },
+    {
+      "metres": 1200,
+      "observed": 256,
+      "northFits": 123,
+      "northFitsAmongClosures": 68
+    },
+    {
+      "metres": 600,
+      "observed": 232,
+      "northFits": 51,
+      "northFitsAmongClosures": 42
+    },
+    {
+      "metres": 180,
+      "observed": 182,
+      "northFits": 19,
+      "northFitsAmongClosures": 15
+    }
+  ],
+  "examples": [
+    {
+      "seed": 118,
+      "deadline": 1320,
+      "approach": {
+        "at": 526,
+        "available": true,
+        "entry": 1121,
+        "conflict": null,
+        "finish": 1132,
+        "fits": true
+      },
+      "closure": {
+        "at": 880,
+        "available": true,
+        "entry": null,
+        "conflict": null,
+        "finish": null,
+        "fits": false
+      },
+      "lead": 354,
+      "end": 975,
+      "windows": {
+        "180": {
+          "at": 844,
+          "available": true,
+          "entry": null,
+          "conflict": null,
+          "finish": null,
+          "fits": false
+        },
+        "600": {
+          "at": 761,
+          "available": true,
+          "entry": null,
+          "conflict": null,
+          "finish": null,
+          "fits": false
+        },
+        "1200": {
+          "at": 644,
+          "available": true,
+          "entry": 1263,
+          "conflict": null,
+          "finish": 1274,
+          "fits": true
+        },
+        "1800": {
+          "at": 526,
+          "available": true,
+          "entry": 1121,
+          "conflict": null,
+          "finish": 1132,
+          "fits": true
+        }
+      }
+    },
+    {
+      "seed": 145,
+      "deadline": 1320,
+      "approach": {
+        "at": 543,
+        "available": true,
+        "entry": 1249,
+        "conflict": null,
+        "finish": 1260,
+        "fits": true
+      },
+      "closure": {
+        "at": 942,
+        "available": true,
+        "entry": null,
+        "conflict": null,
+        "finish": null,
+        "fits": false
+      },
+      "lead": 399,
+      "end": 975,
+      "windows": {
+        "180": {
+          "at": 877,
+          "available": true,
+          "entry": null,
+          "conflict": null,
+          "finish": null,
+          "fits": false
+        },
+        "600": {
+          "at": 782,
+          "available": true,
+          "entry": null,
+          "conflict": null,
+          "finish": null,
+          "fits": false
+        },
+        "1200": {
+          "at": 660,
+          "available": true,
+          "entry": null,
+          "conflict": null,
+          "finish": null,
+          "fits": false
+        },
+        "1800": {
+          "at": 543,
+          "available": true,
+          "entry": 1249,
+          "conflict": null,
+          "finish": 1260,
+          "fits": true
+        }
+      }
+    }
+  ]
+}

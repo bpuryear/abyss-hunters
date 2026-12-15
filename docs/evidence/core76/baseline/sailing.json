@@ -1,0 +1,150 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "f42e59574a2058439c700f2fe0d3602a02139e38671851bc02785caa7eae135e",
+  "steps": [
+    {
+      "name": "plan",
+      "clock": "",
+      "visibleButtons": [
+        "Open ocean",
+        "Convoy crossing",
+        "Coastal drill",
+        "Manual · 9 kn",
+        "Auto · 16 kn",
+        "Calm\n#145",
+        "Settled\n#197",
+        "Gale\n#92",
+        "Random",
+        "North passage\n330 m radius · 13:17",
+        "Outer reach\n290 m radius · 15:40",
+        "Standard\n2 kits · 60s",
+        "Extra hands\n1 kit · 90s",
+        "Extra stores\n3 kits · 30s",
+        "Back",
+        "Passage trial",
+        "Begin battle"
+      ]
+    },
+    {
+      "name": "occupied",
+      "clock": "15:34 / 22:00",
+      "visibleButtons": [
+        "Patrol menu (Esc)",
+        "Chart",
+        "External",
+        "Panel",
+        "Combat [C]",
+        "Damage [D]\nMain · Ready",
+        "Support unavailable\nCrew 60s left",
+        "Brief",
+        "Pause or resume (Space)",
+        "Next event",
+        "1×",
+        "2×",
+        "4×",
+        "8×",
+        "16×",
+        "32×",
+        "Add waypoint",
+        "Convoy [I]",
+        "Coast",
+        "Patrol",
+        "Hull scale",
+        "+",
+        "−",
+        "Follow Sable",
+        "Release helm assistance",
+        "◆ Petrel\nVictor III\n20.23 km",
+        "Kelda\nBoris Chilikin\n16.10 km",
+        "Skeld\nKola wharf\n19.19 km",
+        "Tern\nKrivak I\n5.81 km",
+        "Transit\nRoyal Viking Star\n5.93 km",
+        "Fire torpedo · Petrel · 6 left",
+        "WATCH LOG\n＋",
+        "SABLE · HULL\nCRITICAL\nCritical · speed limited · slow turns\nDrive !\nHelm !\nTrim\nWater !",
+        "AMMO · 6\nDrift × 3",
+        "TORPEDOES\n6 aboard",
+        "Camera · Auto",
+        "Compare routes",
+        "−",
+        "+",
+        "Compact · H",
+        "−",
+        "+",
+        "16 kn cruise",
+        "−",
+        "+",
+        "Pump · 4 kn",
+        "Repair · 2 left"
+      ]
+    },
+    {
+      "name": "report",
+      "clock": "15:34 / 22:00",
+      "visibleButtons": [
+        "Fjord\nUnder way",
+        "Bergen\nUnder way",
+        "Puffin\nUnder way",
+        "Fit Sable + Fjord on chart",
+        "Back",
+        "Follow Fjord in exterior"
+      ]
+    }
+  ],
+  "errors": [],
+  "seed": 97,
+  "plan": "Auto · 16 kn · Reach circle ~15:46\nCalm · 22:00 limit · North closed 13:08–14:42.\nAfter the objective, hold Outer reach for 12 s.\nConvoy traffic can reset an Outer reach hold.",
+  "stops": [
+    {
+      "time": "04:39",
+      "alert": "PAUSED · Bergen reports engine trouble.\nReport [I]Follow Bergen",
+      "lane": "◆ OUTER REACH · ETA 15:46\nCircle clear · Hold locked"
+    },
+    {
+      "time": "07:30",
+      "alert": "PAUSED · Heavy seas building. Stay at least 15 m below.",
+      "lane": "◆ OUTER REACH · ETA 15:46\nCircle clear · Hold locked"
+    },
+    {
+      "time": "08:05",
+      "alert": "PAUSED · Sable hit. Helm damaged · slow turns.Compare crew orders [D]",
+      "lane": "◆ OUTER REACH · ETA 15:46\nCircle clear · Hold locked"
+    },
+    {
+      "time": "08:07",
+      "alert": "PAUSED · Bergen reports engine trouble cleared.\nReport [I]Follow Bergen",
+      "lane": "◆ OUTER REACH · ETA 15:46\nCircle clear · Hold locked"
+    },
+    {
+      "time": "09:51",
+      "alert": "PAUSED · Bergen within 1.8 km of Outer reach · Compare routes",
+      "lane": "◆ OUTER REACH · ETA 15:46\nClear now · Bergen approaching"
+    },
+    {
+      "time": "12:05",
+      "alert": "PAUSED · Water rising.",
+      "lane": "◆ OUTER REACH · ETA 15:46\nClear now · Bergen approaching"
+    },
+    {
+      "time": "13:08",
+      "alert": "PAUSED · North passage closed for traffic.",
+      "lane": "◆ OUTER REACH · ETA 15:46\nClear now · Bergen approaching"
+    },
+    {
+      "time": "14:42",
+      "alert": "PAUSED · North passage · transit clear.",
+      "lane": "◆ OUTER REACH · ETA 15:46\nClear now · Bergen approaching"
+    },
+    {
+      "time": "15:05",
+      "alert": "PAUSED · Sable hit. Drive damaged · speed limited.",
+      "lane": "◆ OUTER REACH · ETA 16:52\nClear now · Bergen approaching"
+    },
+    {
+      "time": "15:34",
+      "alert": "PAUSED · Bergen entering Outer reach.",
+      "lane": "◆ OUTER REACH · ETA 16:52\nConvoy · Bergen in circle"
+    }
+  ],
+  "report": "15:34 · Paused\n\nCamera · Sable\n\nFjord\nUnder way\nBergen\nUnder way\nPuffin\nUnder way\n\nFjord · Cargo liner · 9.0 kn\n1.25 km from Sable\n\nRecent activity\n14:55\nUnder way\n05:40\nHolding back for convoy\n00:00\nUnder way\nFit Sable + Fjord on chart\nBack\nFollow Fjord in exterior"
+}

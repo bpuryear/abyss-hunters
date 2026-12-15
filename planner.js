@@ -27,9 +27,10 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
   }
   if(offshore){
     spreadFleet(s)
-    if(offshore==='ocean'||offshore==='ocean41'||offshore==='crossing'){
+    const crossing=offshore==='crossing'||offshore==='crossing75'
+    if(offshore==='ocean'||offshore==='ocean41'||crossing){
       openOcean(s,offshore==='ocean41')
-      if(offshore==='crossing')enableCrossing(s)
+      if(crossing)enableCrossing(s,offshore==='crossing75')
     }
     s.battle.wake=newWake()
   }

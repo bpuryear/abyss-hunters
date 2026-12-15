@@ -1,10 +1,10 @@
-import {newConvoy} from './convoy.js'
+import {newConvoy,crossingService} from './convoy.js'
 import {recordStern} from './stern.js'
 import {moveTransit} from './traffic.js'
 
 // Called at encounter creation, before the first tick. Start fresh stern
 // tracks so the original departure point never appears in the wakes.
-export function enableCrossing(s){
+export function enableCrossing(s,legacy=false){
   const b=s.battle
   if(b.civilianCrossing)return
   const group=b.convoy,gate=b.traffic.alternate
@@ -14,6 +14,10 @@ export function enableCrossing(s){
   group.members=group.members.map(v=>({...v,x:v.x+dx,y:v.y+dy}))
   group.members.forEach(recordStern)
   b.civilianCrossing=true
+  if(!legacy){
+    b.variableConvoy=true
+    if(!crossingService(b.c.seed))group.service=0
+  }
 }
 
 export function crossingTraffic(s){
