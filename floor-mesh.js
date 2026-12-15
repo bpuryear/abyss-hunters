@@ -11,7 +11,7 @@ export function floorMesh(scene,uniforms,common){
   const vertices=geometry.attributes.position
   const anchor=new T.Vector2()
   const material=new T.ShaderMaterial({
-    uniforms:{...uniforms,joints:{value:shingle()},anchor:{value:anchor}},
+    uniforms:{...uniforms,rootShade:{value:null},hasKelp:{value:false},joints:{value:shingle()},anchor:{value:anchor}},
     vertexShader:`
       varying vec3 p,rock;
       varying vec2 bed;
@@ -25,7 +25,9 @@ export function floorMesh(scene,uniforms,common){
     fragmentShader:common+`
       varying vec2 bed;
       varying vec3 rock;
-      uniform sampler2D joints;
+      uniform sampler2D joints,rootShade;
+      uniform vec2 anchor;
+      uniform bool hasKelp;
       uniform bool fastWater;
       void main(){
         vec3 ray=p-cameraPosition;
@@ -94,6 +96,10 @@ export function floorMesh(scene,uniforms,common){
         float gap=max(0.,-p.y-2.7);
         float core=exp(-dot(offset,offset)/31.-gap*.48);
         colour*=(1.-.72*shade)*(1.-.82*core);
+        if(hasKelp){
+          float roots=texture2D(rootShade,(bed-anchor)/250.+.5).r;
+          colour*=1.-roots*(1.-smoothstep(54.,80.,range));
+        }
         float visibility=exp(-range*(.0061+.0019*smoothstep(175.,280.,range)))*(1.-smoothstep(200.,${floorRange}.,range));
         gl_FragColor=vec4(mix(deep(ray/range),colour,visibility),1.);
       }`
@@ -151,5 +157,6 @@ export function floorMesh(scene,uniforms,common){
     }
     mesh.rotation.y=heading
     mesh.position.set(east-s.x,base,s.y-north).applyQuaternion(mesh.quaternion)
+    return mesh
   }
 }

@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.219 · [Kelp](KELP219.md)** · Added a northern shelf plant from the art library. Test the 25 m mesh change and shallow camera transition on native hardware.
+
 **0.218 · [Shoreline clearance](COAST218.md)** · Fixed a camera obstruction caused by overlapping regional meshes. Test waterline crossings and the edge of the floor at grazing angles on native hardware.
 
 **0.217 · [Norway shelf](SHELF217.md)** · Added chart-anchored fractured rock and gravel to the shared floor material. Follow up on the coarse coastline overlapping the fine floor in shallow water.

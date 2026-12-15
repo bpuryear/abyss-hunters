@@ -1,0 +1,98 @@
+// node tools/kelp219.mjs --before renders pinned 0.218. Without --before use working sources.
+import {build} from 'esbuild'
+import {chromium} from 'playwright-core'
+import {execFileSync} from 'node:child_process'
+import {mkdir,writeFile,readFile} from 'node:fs/promises'
+import {createHash} from 'node:crypto'
+import {relative} from 'node:path'
+import assert from 'node:assert/strict'
+const baseline='5039d7ebac81a21a01ae69ea77b5db1e0384a3b1'
+const before=process.argv.includes('--before')
+const out='docs/evidence/core219/'+(before?'before':'play')
+const viewport={width:1280,height:720}
+const hash=b=>createHash('sha256').update(b).digest('hex')
+await mkdir(out,{recursive:true})
+const probe=`
+import * as T from 'three'
+import {startEncounter} from './planner.js'
+import {createOcean} from './ocean.js'
+import {regionalBed} from './regional-bed.js'
+import {sampleHull} from './footprint.js'
+import {keel} from './seabed.js'
+const s=startEncounter(1987,false,0,true,'ocean165-2','manual')
+const bed=regionalBed(s)
+const pose={x:-11125,y:-27700,depth:9,heading:0}
+Object.assign(s,pose,{targetDepth:9,targetHeading:0,speed:0})
+const hullFloor=sampleHull(bed,s.x,s.y,0).floor
+if(!(hullFloor>=s.depth+keel&&hullFloor<=25&&hullFloor>=15&&bed.id==='gebco26-2-0'))throw Error('Invalid fixture')
+window.fixture={pose,hullFloor,bed:bed.id}
+const canvas=document.createElement('canvas')
+document.body.style.margin='0'
+canvas.style.cssText='width:1280px;height:720px;display:block'
+document.body.replaceChildren(canvas)
+const draw=createOcean(canvas)
+draw.followBoat=true
+let eye
+T.Scene.prototype.onBeforeRender=function(renderer,scene,camera){eye=camera.position.clone()}
+let wall=0
+window.renderFrame=t=>{
+  s.time=t
+  draw(s,t,false,null,0,wall,true)
+  wall+=10
+  const x=s.x+eye.x,y=s.y-eye.z
+  return {t,x,y,depth:s.depth+2.3-eye.y,bedDepth:-bed.elevation(x,y),glError:canvas.getContext('webgl2').getError()}
+}
+window.renderFrame(0)
+`
+const {outputFiles:[bundle]}=await build({stdin:{contents:probe,resolveDir:process.cwd()},bundle:true,format:'iife',write:false,minify:true,
+ plugins:before?[{name:'baseline',setup(b){b.onLoad({filter:/\.js$/},({path})=>{
+   if(!path.includes('/node_modules/'))return {contents:execFileSync('git',['show',baseline+':'+relative(process.cwd(),path)],{maxBuffer:32*1024*1024})}
+ })}}]:[]})
+const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
+const log={viewport,browser:browser.version(),source:before?baseline:'working tree',bundle:hash(bundle.contents),frames:[],errors:[]}
+try{
+ const page=await browser.newPage({viewport})
+ page.on('pageerror',e=>log.errors.push(e.message))
+ page.on('console',m=>{if(m.type()==='error')log.errors.push(m.text())})
+ await page.addScriptTag({content:bundle.text})
+ log.fixture=await page.evaluate(()=>window.fixture)
+ for(const [name,dx,dy,t] of [['quarter',0,-48,0],['beam',102,0,0],['beam2',0,0,2],['beam4',0,0,4],['stern',261,0,0]]){
+   if(dx||dy){
+     await page.mouse.move(400,320)
+     await page.mouse.down()
+     await page.mouse.move(400+dx,320+dy)
+     await page.mouse.up()
+   }
+   const readout=await page.evaluate(t=>window.renderFrame(t),t)
+   const sha256=hash(await page.screenshot({path:out+'/'+name+'.jpg',quality:90}))
+   console.log(name,readout)
+   log.frames.push({name,...readout,sha256})
+   assert.ok(!readout.glError&&readout.depth>0&&readout.bedDepth>15&&readout.bedDepth<25)
+ }
+ assert.equal(new Set(log.frames.map(f=>f.sha256)).size,5)
+ if(!before){
+   const prior=JSON.parse(await readFile('docs/evidence/core219/before/report.json','utf8'))
+   assert.deepEqual(log.fixture,prior.fixture)
+   const poses=r=>r.frames.map(({sha256,...pose})=>pose)
+   assert.deepEqual(poses(log),poses(prior))
+   log.rise=[]
+   await page.mouse.move(400,320)
+   await page.mouse.down()
+   for(const dy of [37,38,41,44,60]){
+     await page.mouse.move(400,320+dy)
+     const result=await page.evaluate(()=>window.renderFrame(0))
+     assert.equal(result.glError,0)
+     const file='rise-'+dy+'.jpg'
+     await page.screenshot({path:out+'/'+file,quality:86})
+     log.rise.push({file,...result})
+     console.log(file,result.depth)
+   }
+   await page.mouse.up()
+   assert.ok(log.rise[0].depth>3&&log.rise.at(-1).depth<0)
+ }
+ assert.deepEqual(log.errors,[])
+ log.passed=true
+}finally{
+ await browser.close()
+ await writeFile(out+'/report.json',JSON.stringify(log,null,2)+'\n')
+}
