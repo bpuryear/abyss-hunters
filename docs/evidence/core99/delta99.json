@@ -1,0 +1,54 @@
+{
+  "units": "seconds elapsed",
+  "blocks": {
+    "diagnosis": {
+      "sameLeader": 221,
+      "noFinishComparison": 21,
+      "outerEntryNorthFinish": 11,
+      "uncertain": 1,
+      "noEntryComparison": 1,
+      "northEntryOuterFinish": 1
+    },
+    "comparison": {
+      "outerEntryNorthFinish": 13,
+      "sameLeader": 205,
+      "noFinishComparison": 30,
+      "northEntryOuterFinish": 2,
+      "uncertain": 5,
+      "bothTie": 1
+    },
+    "replication": {
+      "sameLeader": 205,
+      "uncertain": 3,
+      "noFinishComparison": 32,
+      "outerEntryNorthFinish": 12,
+      "northEntryOuterFinish": 3,
+      "entryTieOnly": 1
+    }
+  },
+  "total": {
+    "sameLeader": 631,
+    "noFinishComparison": 83,
+    "outerEntryNorthFinish": 36,
+    "uncertain": 9,
+    "noEntryComparison": 1,
+    "northEntryOuterFinish": 6,
+    "bothTie": 1,
+    "entryTieOnly": 1
+  },
+  "example": {
+    "seed": 385,
+    "at": 552,
+    "outer": {
+      "entry": 978,
+      "finish": 1176
+    },
+    "north": {
+      "entry": 1097,
+      "finish": 1108
+    },
+    "uncertain": false,
+    "lossAt": null,
+    "classification": "outerEntryNorthFinish"
+  }
+}

@@ -68,14 +68,25 @@ function crewTable(s,crew){
   return `<figure id="crewOutlook"><table aria-label="Current course estimates only">
     <thead><tr><th>Preview</th><th>Water +${span}s</th><th>Entry</th><th>Hold end</th></tr></thead>
     <tbody>${rows.join('')}</tbody></table>
-    Pump cap ${pumpLimit} kn. ${repair}</figure>`
+    Pump cap ${pumpLimit} kn. <b>${repair}</b></figure>`
 }
 
 export function passageMarkup(s,{current,alternate,speed,heading,limit,lossAt,crew}){
-  const difference=alternate.eta-current.eta
-  const compare=Number.isFinite(difference)&&!inside(s)&&alternate.entry!=='On station'
-  const duration=Math.abs(difference)
-  const delta=duration?(duration>=60?Math.floor(duration/60)+' min ':'')+duration%60+' s '+(difference>0?'later':'earlier'):'Same entry time'
+  const entryDelta=alternate.eta-current.eta
+  const finishDelta=alternate.finish-current.finish
+  const compareEntry=Number.isFinite(entryDelta)&&!inside(s)&&alternate.entry!=='On station'
+  const compareEnd=s.battle.secured&&Number.isFinite(finishDelta)&&
+    !current.schedule.unknown&&!alternate.schedule.unknown&&
+    !(lossAt<=Math.max(current.finish,alternate.finish))
+  function delta(difference){
+    const duration=Math.abs(difference)
+    if(!duration)return 'Same time'
+    return (duration>=60?Math.floor(duration/60)+' min ':'')+duration%60+' s '+(difference>0?'later':'earlier')
+  }
+  const comparison=compareEnd||(!s.battle.secured&&compareEntry)?`<div class="arrivalDelta">
+    ${compareEnd?'<div>Finish if switched <b>'+delta(finishDelta)+'</b></div>':''}
+    ${compareEntry?'<div>Entry if switched <span>'+delta(entryDelta)+'</span></div>':''}
+  </div>`:''
   function timing({schedule,entry,eta,finish,late,noWindow}){
     const {windows,unknown,delay}=schedule
     const pct=time=>100*Math.max(0,Math.min(1,(time-s.time)/Math.max(1,s.deadline-s.time)))
@@ -101,7 +112,7 @@ export function passageMarkup(s,{current,alternate,speed,heading,limit,lossAt,cr
     return `<section>
     <div>${label}${route===current&&crew.length?'<button data-act="reviewCrew" aria-keyshortcuts="D">Review crew · D</button>':''}</div>
     <strong>${lane.title}<b>${entry==='On station'?'Inside':entry==='No entry'?'No entry':'ETA '+entry}</b></strong>
-    <p class="${lane.closed?'late':''}">${lane.text==='Open'?'Traffic clear now':lane.text}</p>
+    <p class="${lane.closed?'late':''}">${lane.text==='Open'?'Traffic clear now':lane.text.replace(' · no convoy',' · no convoy now')}</p>
     ${lane.detail?'<p>'+lane.detail+'</p>':''}
     ${entry==='On station'?'<p>'+hold+'</p>':''}
     ${conflict?'<p class="late">'+conflict+'</p>':''}
@@ -113,14 +124,14 @@ export function passageMarkup(s,{current,alternate,speed,heading,limit,lossAt,cr
   }
   const held=s.battle.plan.seconds
   const warning=held?'<p class="holdCost">Switching resets '+held+' s held. '+(s.goal.hold-held)+' s left if you stay inside while open.</p>':''
-  const cap=limit.max<speed?' · '+limit.cause+' max '+limit.max+' kn':''
-  const command=held?'Auto helm · '+String(heading).padStart(3,'0')+'° · Order '+speed+' kn'+cap:'Switching sets '+speed+'&nbsp;kn'
+  const cap=limit.max<Math.max(s.targetSpeed,speed)?'<br><b class="late">'+limit.cause+' max '+limit.max+' kn</b>':''
+  const command=held?'Auto helm · '+String(heading).padStart(3,'0')+'° · Order '+speed+' kn':'Switch order '+speed+'&nbsp;kn'
   return `<section id="passageReview">
-    <header>Paused ${clock(s.time)} → Limit ${clock(s.deadline)}${held?' · mm:ss':''}</header>
+    <header>Paused ${clock(s.time)} → Limit ${clock(s.deadline)}${held?' · mm:ss':''}${cap}</header>
     ${lossAt?'<p class="late">Flooding · loss at '+clock(lossAt)+' on current orders.</p>':''}
     ${row(current,s.battle.guided?'Current course':'Manual course')}
     ${row(alternate,'Proposed course')}
-    ${compare?'<div class="arrivalDelta">Entry if switched <b>'+delta+'</b></div>':''}
+    ${comparison}
     ${warning}
     <p>${command}${s.battle.waypoint?' · clears W1':''}.</p>
     <p>${s.battle.secured?'':'Hold locked until objective complete. '}Hold ${s.goal.hold}&nbsp;s including entry. Stripes show traffic. No new damage or delays assumed.</p>

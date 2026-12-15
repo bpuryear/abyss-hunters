@@ -1,5 +1,7 @@
 # Project Abyss competitive study and gameplay roadmap
 
+**0.99 update** · [Earlier entry can mean later completion](routing.md). We found 42 reversals in 675 comparable forecasts. The comparison now leads with completion when both estimates are usable. The next test should measure whether players notice a changed constraint and can explain why their plan stopped working.
+
 **0.97 update** · The [matched route trials](routing.md) found unique successes for each passage. The one-change rule failed the waiting test. Keep both choices, review closures in the watch log and test whether players can explain forecast errors before adding more routes.
 
 **Make the player responsible for one submarine in a changing sea.** Use Cold Waters as the reference for what a captain has to decide and Sea Power for how the surrounding world explains itself. The next build should make a player change a plan for a reason they can explain afterward. Stop expanding the campaign, fleet catalogue and timing game until one encounter passes that test.

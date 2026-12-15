@@ -1,0 +1,55 @@
+{
+  "sha256": "11d32584b59f222a7f27b05815810cd9e2b857fae3ba5c14e3d6f902f530d6eb",
+  "chromium": "156.0.8078.79",
+  "cases": [
+    {
+      "phase": "before",
+      "width": 1280,
+      "text": "Paused 09:12 → Limit 22:00\nCURRENT COURSE\nOuter reach\nETA 16:18\n\nTern 16:59–19:25 · no convoy now\n\nConvoy est. 15:07–16:50\n\nConvoy at entry\n\n◆ Possible finish 19:36\n\nPROPOSED COURSE\nNorth passage\nETA 18:17\n\nTransit · 14:46–16:32\n\n◆ Possible finish 18:28\n\nFinish if switched\n1 min 8 s earlier\nEntry if switched\n1 min 59 s later\n\nSwitch order 16 kn.\n\nHold 12 s including entry. Stripes show traffic. No new damage or delays assumed.\n\nKeep course\nSwitch to North",
+      "lines": 1,
+      "header": "Paused 09:12 → Limit 22:00",
+      "overflow": [
+        0,
+        0
+      ],
+      "bottom": 561.65625
+    },
+    {
+      "phase": "before",
+      "width": 1024,
+      "text": "Paused 09:12 → Limit 22:00\nCURRENT COURSE\nOuter reach\nETA 16:18\n\nTern 16:59–19:25 · no convoy now\n\nConvoy est. 15:07–16:50\n\nConvoy at entry\n\n◆ Possible finish 19:36\n\nPROPOSED COURSE\nNorth passage\nETA 18:17\n\nTransit · 14:46–16:32\n\n◆ Possible finish 18:28\n\nFinish if switched\n1 min 8 s earlier\nEntry if switched\n1 min 59 s later\n\nSwitch order 16 kn.\n\nHold 12 s including entry. Stripes show traffic. No new damage or delays assumed.\n\nKeep course\nSwitch to North",
+      "lines": 1,
+      "header": "Paused 09:12 → Limit 22:00",
+      "overflow": [
+        0,
+        0
+      ],
+      "bottom": 532.703125
+    },
+    {
+      "phase": "after",
+      "width": 1280,
+      "text": "Paused 16:20 → Limit 22:00\nDrive max 5 kn\nCURRENT COURSE\nReview crew · D\nNorth passage\nNo entry\n\nTransit · 00:12 left\n\nNo entry by 22:00 on current orders.\n\nPreview\tWater +60s\tEntry\tHold end\nKeep\t10%\t—\t—\nPump\t0%\t—\t—\nRepair\t0%\t19:17\t19:28\nPump cap 4 kn. Repair uses 1 kit. Assumes you reset 16 kn at 17:20.\nPROPOSED COURSE\nOuter reach\nNo entry\n\nConvoy · Bergen in circle\n\nNo entry by 22:00 if switched.\n\nConvoy est. now–16:50\n\nSwitch order 16 kn.\n\nHold 12 s including entry. Stripes show traffic. No new damage or delays assumed.\n\nKeep course\nSwitch to Outer",
+      "lines": 0,
+      "header": "Paused 16:20 → Limit 22:00\nDrive max 5 kn",
+      "overflow": [
+        0,
+        0
+      ],
+      "bottom": 645.046875
+    },
+    {
+      "phase": "after",
+      "width": 1024,
+      "text": "Paused 16:20 → Limit 22:00\nDrive max 5 kn\nCURRENT COURSE\nReview crew · D\nNorth passage\nNo entry\n\nTransit · 00:12 left\n\nNo entry by 22:00 on current orders.\n\nPreview\tWater +60s\tEntry\tHold end\nKeep\t10%\t—\t—\nPump\t0%\t—\t—\nRepair\t0%\t19:17\t19:28\nPump cap 4 kn. Repair uses 1 kit. Assumes you reset 16 kn at 17:20.\nPROPOSED COURSE\nOuter reach\nNo entry\n\nConvoy · Bergen in circle\n\nNo entry by 22:00 if switched.\n\nConvoy est. now–16:50\n\nSwitch order 16 kn.\n\nHold 12 s including entry. Stripes show traffic. No new damage or delays assumed.\n\nKeep course\nSwitch to Outer",
+      "lines": 0,
+      "header": "Paused 16:20 → Limit 22:00\nDrive max 5 kn",
+      "overflow": [
+        0,
+        0
+      ],
+      "bottom": 564.75
+    }
+  ],
+  "errors": []
+}

@@ -1628,3 +1628,23 @@ OUT=/tmp/hold98 node tools/hold85.mjs
 node tools/standalone.js
 python3 tools/study52.py
 ```
+
+## 0.99 · Passage estimates
+
+The previous comparison made the difference in entry times the most prominent number. We considered dropping that difference entirely. Keeping both reveals why a slower approach can finish sooner. [Study and measurements](gap51/routing.md#which-passage-finishes-first) cover the 768 initial warnings and three branches after the North drive fault. No change to voyage rules. The experiment measures estimates, not player comprehension.
+
+The [first revision](evidence/core99/early/1280-before.png) wrapped the finish comparison and placed the [drive cap](evidence/core99/early/1280-after.png) under a single route. An independent agent correctly interpreted the reversal and flagged both problems. The revised check requires a one-line finish comparison for encounter 385 and locates the speed limit in the shared header.
+
+The Chromium script loads two reconstructed saves of encounter 385, opens Switch passage from the paused chart at 09:12 and 16:20, resizes to 1024×600 from 1280×720 and closes the review. [Baseline](evidence/core99/baseline/review.json), [candidate](evidence/core99/review.json), [checks](evidence/core99/checks.txt). Full recovery and timeout branches run in Node. Human play, cross-platform layout and M2 performance remain unverified.
+
+```sh
+node tools/delta99.mjs >/tmp/delta99-check.json
+cmp /tmp/delta99-check.json docs/evidence/core99/delta99.json
+npm test
+npm run build
+npm run offline
+node tools/standalone.js
+BASELINE=1 BUILD=../Abyss-0.98.0.html OUT=/tmp/old99 node tools/outlook99.mjs
+OUT=/tmp/final99 node tools/outlook99.mjs
+python3 tools/study52.py
+```

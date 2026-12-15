@@ -982,13 +982,14 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
   content:'';display:inline-block;width:24px;border-bottom:3px dotted #235b57;margin-right:8px
 }
 #passageReview section:nth-of-type(2) div::before{border-bottom:3px solid #995609}
-#passageReview strong,#passageReview .arrivalDelta{
+#passageReview strong,#passageReview .arrivalDelta>div{
   display:flex;justify-content:space-between;align-items:baseline;gap:4px
 }
 #passageReview section strong{font-size:16px}
 #passageReview strong b{font:600 16px var(--mono)}
-#passageReview .arrivalDelta{font-size:14px;padding:10px 0;border-bottom:1px solid #878a80}
-#passageReview .arrivalDelta b{font:600 14px var(--mono)}
+#passageReview .arrivalDelta{font-size:14px;padding:4px 0;line-height:1.35;border-bottom:1px solid #878a80}
+#passageReview .arrivalDelta div:has(b){font-weight:600;color:#1b4840}
+#passageReview .arrivalDelta b{font:600 13px var(--mono);white-space:nowrap}
 
 #game.single:not(.exterior) #battle #faults.sound{color:#285749}
 #game:not(.single) [data-act=foldGuide]{display:none}
