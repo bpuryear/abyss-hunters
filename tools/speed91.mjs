@@ -35,7 +35,7 @@ try{
        const box=button.getBoundingClientRect()
        return !button.contains(document.elementFromPoint(box.x+box.width/2,box.y+box.height/2))
      }).map(b=>b.innerText),
-     chosen:el.querySelector('[aria-pressed=true]')?.dataset.kn,
+     chosen:el.querySelector('[data-kn][aria-pressed=true]')?.dataset.kn,
      confirm:el.querySelector('[data-act=confirmDetour]')?.innerText
    }))
    data.cases.push({name,...ui,state:await state()})

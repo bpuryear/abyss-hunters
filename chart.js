@@ -298,7 +298,9 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
     const physical=!mini&&own&&scale*own.length>=36
     overview=historical&&!mini&&!paired&&zoom<sectorZoom
     if(overview)hover=null
-    const wp=draft?draft.waypoint:hover?world(hover):s.battle?.waypoint
+    const mark=draft?draft.waypoint:s.battle?.waypoint
+    const wp=hover&&!draft?world(hover):mark
+    const brake=mark?.stop===true
     canvas.classList.toggle('overview',overview)
     const layout=s.single&&!mini&&!overview
     function drawConvoy(){
@@ -415,7 +417,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
         if(active){
           if(wp){
             line(x,y,X(wp.x),Y(wp.y),gold)
-            line(X(wp.x),Y(wp.y),gx,gy,gold)
+            if(!brake)line(X(wp.x),Y(wp.y),gx,gy,gold)
           }else line(x,y,gx,gy,gold)
           circle(x,y,3,mint,mint)
           circle(gx,gy,3,gold)
@@ -566,7 +568,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
     const stationInk=later?cream:gold
     if(wp){
       routeLeg(x,y,X(wp.x),Y(wp.y),mini?[4,3]:[9,5],gold)
-      routeLeg(X(wp.x),Y(wp.y),gx,gy,mini?[2,3]:[4,5],'#ffce77ce')
+      if(!brake)routeLeg(X(wp.x),Y(wp.y),gx,gy,mini?[2,3]:[4,5],'#ffce77ce')
     }else if(!draft?.goal&&!later){
       routeLeg(x,y,gx,gy,[7,5],gold)
     }
@@ -889,19 +891,21 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       c.textAlign='left'
       c.font=mini?small:mono
       const timed=!mini&&Number.isFinite(waypointArrival)
+      const name=brake?'W1 BRAKE':'W1'
+      const caption=timed?name+' +'+clock(waypointArrival):name
       if(layout){
         if(!hover){
           reserve(a,b,r+4)
           if(waypointSlot?.mark!==wp||waypointSlot.scale!==scale)waypointSlot={mark:wp,scale}
         }
-        note(hover?7:0,a,b,timed?'W1 +'+clock(waypointArrival):'W1',mono,gold,{side:a<x?-1:1,start:r,slot:hover?null:waypointSlot})
+        note(hover?7:0,a,b,caption,mono,gold,{side:a<x?-1:1,start:r,slot:hover?null:waypointSlot})
         c.restore()
         return
       }
       const markers=[{x,y},{x:gx,y:gy},...hits]
       // Try either side before extending a leader around other labels.
       const gap=r+(mini?5:8),sides=a<x?[-1,1]:[1,-1]
-      for(const text of timed?['W1 +'+clock(waypointArrival),'W1']:['W1']){
+      for(const text of timed?[caption,name]:[name]){
         const width=c.measureText(text).width
         for(const offset of [0,-20,20,-40,40,-60,60]){
           const row=b+offset

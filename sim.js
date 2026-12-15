@@ -106,12 +106,14 @@ export function order(s,key,value) {
   if(key==='waypoint'){
     const b=s.battle
     if(!s.single||!b?.traffic)return false
-    if(value!==null&&(!Array.isArray(value)||value.length!==2||
+    const stop=b.bluewater&&Array.isArray(value)&&value.length===3&&value[2]==='stop'
+    if(value!==null&&(!Array.isArray(value)||(!stop&&value.length!==2)||
       ![value[0],value[1]].every(n=>Number.isInteger(n)&&Math.abs(n)<=20000)))return false
     clearWaypoint(b)
-    report(s,value===null?'Direct to '+s.goal.name+'.':'W1 set · then '+s.goal.name+'.')
+    report(s,stop?'W1 set · brake on arrival.':value===null?'Direct to '+s.goal.name+'.':'W1 set · then '+s.goal.name+'.')
     if(value!==null){
       b.waypoint={x:value[0],y:value[1]}
+      if(stop)b.waypoint.stop=true
       if(!s.repairing)s.targetSpeed=Math.max(s.targetSpeed,16)
     }
     b.guided=true
@@ -260,7 +262,14 @@ function clearWaypoint(b){
   delete b.waypoint
   delete b.waypointClosing
 }
-const waypointRadius=60
+export const waypointRadius=60
+function brakeAtWaypoint(s,reason){
+  clearWaypoint(s.battle)
+  s.battle.guided=false
+  s.targetHeading=s.heading
+  s.targetSpeed=0
+  if(s.single)report(s,reason+' · braking to a stop.')
+}
 function guide(s){
   const mark=s.battle.waypoint
   if(mark){
@@ -268,6 +277,7 @@ function guide(s){
       s.targetHeading=course(s,mark)
       return
     }
+    if(mark.stop)return brakeAtWaypoint(s,'W1 reached')
     clearWaypoint(s.battle)
   }
   if(range(s,s.goal)>s.goal.radius){
@@ -296,11 +306,15 @@ function helm(s) {
   if(mark&&s.speed>0){
     const after=range(s,mark)
     // Allow the initial turn away from a mark astern. Once closing, a
-    // missed turn transfers the helm to the goal instead of circling.
+    // missed turn triggers the chosen handoff instead of circling.
     if(after<=waypointRadius||(b.waypointClosing&&after>=before)){
-      if(s.single)report(s,(after<=waypointRadius?'W1 reached':'W1 passed wide')+' · continuing to '+s.goal.name+'.')
-      clearWaypoint(b)
-      guide(s)
+      const reason=after<=waypointRadius?'W1 reached':'W1 passed wide'
+      if(mark.stop)brakeAtWaypoint(s,reason)
+      else{
+        if(s.single)report(s,reason+' · continuing to '+s.goal.name+'.')
+        clearWaypoint(b)
+        guide(s)
+      }
     }else if(after<before)b.waypointClosing=true
   }
   if (s.repairing && !--s.repairing) {
@@ -413,7 +427,7 @@ export function forecast(s,previewPatch=false,samplePosition,restartSpeed){
     beginPatch({...boat,single:s.single,repairs:s.repairs,time:s.time,deadline:s.deadline,result:s.result})
   }
   const points=[]
-  let warning,arrival,trip,waypointArrival,wideBy
+  let warning,arrival,trip,waypointArrival,wideBy,stop
   const horizon=b?.bluewater?s.deadline-s.time:b?Math.min(360,s.deadline-s.time):360
   for(let t=1;t<=horizon;t++){
     const working=!!boat.repairing
@@ -424,6 +438,12 @@ export function forecast(s,previewPatch=false,samplePosition,restartSpeed){
       waypointArrival=t
       const offset=range(boat,b.waypoint)
       if(offset>waypointRadius)wideBy=Math.ceil(offset)
+    }
+    if(!stop&&waypointArrival&&b.waypoint.stop&&boat.speed===0){
+      const gap=Math.round(range(boat,b.waypoint))
+      const angle=Math.atan2(boat.x-b.waypoint.x,boat.y-b.waypoint.y)
+      const side=['N','NE','E','SE','S','SW','W','NW'][(8+Math.round(4*angle/Math.PI))%8]
+      stop={stoppedAt:t,stopDistance:gap,stopSide:gap?side:''}
     }
     if(!trip&&boat.battle?.drive?.trips>s.battle?.drive?.trips)trip=t
     if(boat.battle?.patch?.remaining)advancePatch(boat.battle)
@@ -436,5 +456,5 @@ export function forecast(s,previewPatch=false,samplePosition,restartSpeed){
     samplePosition?.(t,boat.x,boat.y)
     if(t<=360&&(t%5===0||t===horizon))points.push({x:boat.x,y:boat.y,t})
   }
-  return {points,warning,arrival,trip,waypointArrival,wideBy}
+  return {points,warning,arrival,trip,waypointArrival,wideBy,...stop}
 }

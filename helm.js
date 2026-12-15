@@ -4,7 +4,7 @@ import {hullState} from './campaign.js'
 import {breachRisk,waterReadout,pumpLimit} from './integrity.js'
 export function helmMode(s){
   const b=s.battle
-  return b.guided?'Auto helm · '+(b.waypoint?'W1':s.goal.name.split(' ')[0]):'Manual helm'
+  return b.guided?'Auto helm · '+(b.waypoint?.stop?'W1 brake':b.waypoint?'W1':s.goal.name.split(' ')[0]):'Manual helm'
 }
 const instruments = [
   {key:'heading', title:'Heading', unit:'°', max:359, interval:10, marks:{0:'N',90:'E',180:'S',270:'W',360:'N'}},

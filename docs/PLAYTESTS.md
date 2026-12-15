@@ -1445,3 +1445,27 @@ OUT=/tmp/s91d node tools/speed91.mjs
 WIDTH=1024 HEIGHT=600 OUT=/tmp/n91d node tools/speed91.mjs
 OUT=/tmp/detour91 node tools/detour55.mjs
 ```
+
+## 0.92 · Brake at W1
+
+The [prior screen](evidence/core91/default.png) treated every waypoint as a turn toward the passage. A player wanting to wait had to catch that turn manually. Open ocean now offers a choice. Continue remains the default. Brake at W1 releases auto helm at the waypoint or on a wide pass, then lets the boat coast. The [preview](evidence/core92/preview.png) compares when and where the boat will come to rest under current conditions. The [accepted order](evidence/core92/accepted.png) retains the selected estimate.
+
+### Results and limitations
+
+- The [long run](evidence/core92/brake.json) at 1280×720 retained the order after reload. At 16 kn the predicted resting point was 70 m north of W1. Braking began at 06:27 and rest followed at 06:59, matching both times. The [short run](evidence/core92/narrow/brake.json) at 1024×600 matched 00:38 and 01:10 with a forecast of 74 m NE. Browser checks cover speed choice, cancellation, moving the waypoint, reload and manual restart. Final position is checked in simulation fixtures.
+- The first browser scripts expected zero or one [interruption](evidence/core92/early/interruptions.json). Next event correctly paused for Bergen engine trouble at 02:12, its resolution at 05:33 and helm damage at 06:15. The revised script records intervening events and checks that the plan survives.
+- At (200,350), the 16 kn fixture started braking at 00:45 and stopped at 01:17, 71 m NE. The 9 and 28 kn forecasts ended 17 m SW and 331 m NE respectively. At (200,0) the boat passed wide by 76 m at 00:33 and stopped 156 m away at 01:05. Tests cover replay across handoff and rest, immediate arrival and the clock limit.
+- An independent reviewer read the [early wording](evidence/core92/early/preview.png) as a precise stop. We changed the verb, added direction to the offset, kept the estimate visible after confirmation and kept speed units together. A narrow-screen review identified both times and the projected position. The dialog still partially covers the underlying Outer Reach status. After acceptance the countdown to braking is on the chart.
+- 469 tests passed. [Legacy saves](evidence/core92/legacy.txt), [journal checks](evidence/core92/verify.txt) and [ordinary waypoint handoff](evidence/core92/through.txt) passed. Older versions cannot read journals containing the new brake order. Standalone startup had zero external requests and zero script errors. These are automated Chromium runs and agent reviews. Human player comprehension, competitive parity and M2 performance remain unverified.
+
+```sh
+npm test
+npm run build
+npm run offline
+node tools/standalone.js
+node tools/legacy51.mjs
+node tools/verify76.mjs
+OUT=/tmp/way92 node tools/waypoint36.mjs
+WIDTH=1024 HEIGHT=600 OUT=/tmp/nstop92e node tools/brake92.mjs
+LONG=1 OUT=/tmp/stop92f node tools/brake92.mjs
+```

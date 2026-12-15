@@ -1,0 +1,3 @@
+{ initial: '36', original: '286', moved: '54', manual: '140' }
+Handoff 00:50 PAUSED · W1 reached · continuing to North passage.
+Waypoint controls passed /workspace/abyss-hunters/dist/Abyss.html /tmp/way92

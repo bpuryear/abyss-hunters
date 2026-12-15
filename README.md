@@ -2,6 +2,8 @@
 
 **Plan battle → Passage trial** opens The Late Crossing, a turn-based design experiment separate from the real-time encounter. Read the [competitive study](docs/gap51/roadmap.md) and [test notes](docs/gap51/trial.md).
 
+**0.92 · Brake at W1** · In Open ocean, choose Chart → Add waypoint and click a point. Choose **Brake at W1** and compare projected stop times and offsets across speeds. The boat slows on its current heading once it reaches or passes W1. Use Next event to watch the handoff and the stop. Other events can pause the clock first. Set speed to move again. [Evidence and save compatibility](docs/PLAYTESTS.md#092--brake-at-w1)
+
 **0.91 · Route speeds** · Open ocean → Chart → Add waypoint. Click the chart, then compare the speed rows. The table shows projected hold completion and the first cooldown on the encounter clock. Confirm to apply the selected speed with W1. Escape discards both. [Playtest and assumptions](docs/PLAYTESTS.md#091--route-speeds)
 
 **0.90 · Moving water** · Balanced and Adaptive draw fewer vertical samples in distant underwater scenery while preserving the foreground. High and photo output are unchanged. [Comparison and timings](docs/PLAYTESTS.md#090--moving-water)

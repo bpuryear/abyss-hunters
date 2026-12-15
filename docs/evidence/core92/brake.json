@@ -1,0 +1,117 @@
+{
+  "width": 1280,
+  "height": 720,
+  "sha256": "54568019cc0267da064ab061d463c40738a1fdb4ebeaf5da42e3aa09451da1ad",
+  "chromium": "156.0.8078.79",
+  "cases": [
+    {
+      "name": "choice",
+      "time": "00:00 / 22:00",
+      "mode": "Manual helm",
+      "order": "9",
+      "actual": "9 kn",
+      "range": "8.09 km",
+      "eta": "No ETA",
+      "lane": "◆ NORTH PASSAGE · HOLD LOCKED\nTransit · 12:58–14:32",
+      "hint": "PREVIEW · Gold proposal · Dotted current track",
+      "draft": "Review course\nNorth passage · Paused at 00:00\nNow · 9 kn\nNo entry by 22:00\nBrake at\n08:33\nContinue\nBrake at W1\nOrder\nAt rest\nFrom W1\n9 kn\n11:41\n17 m S\n12 kn\n08:57\n14 m N\n16 kn\n06:59\n70 m N\n22 kn\n07:45\n26 m S\n28 kn\n07:56\n121 m N\n\n24 s to slow · Proposed 12 kn\n\nAuto helm releases at W1 or on a wide pass. Resume manually.\n\nKeep course\nW1 brake · 12 kn",
+      "extra": 0
+    },
+    {
+      "name": "preview",
+      "time": "00:00 / 22:00",
+      "mode": "Manual helm",
+      "order": "9",
+      "actual": "9 kn",
+      "range": "8.09 km",
+      "eta": "No ETA",
+      "lane": "◆ NORTH PASSAGE · HOLD LOCKED\nTransit · 12:58–14:32",
+      "hint": "PREVIEW · Gold proposal · Dotted current track",
+      "draft": "Review course\nNorth passage · Paused at 00:00\nNow · 9 kn\nNo entry by 22:00\nBrake at\n06:27\nContinue\nBrake at W1\nOrder\nAt rest\nFrom W1\n9 kn\n11:41\n17 m S\n12 kn\n08:57\n14 m N\n16 kn\n06:59\n70 m N\n22 kn\n07:45\n26 m S\n28 kn\n07:56\n121 m N\n\n32 s to slow · Proposed 16 kn\n\nAuto helm releases at W1 or on a wide pass. Resume manually.\n\nKeep course\nW1 brake · 16 kn",
+      "extra": 0
+    },
+    {
+      "name": "accepted",
+      "time": "00:00 / 22:00",
+      "mode": "Auto helm · W1 brake",
+      "order": "16",
+      "actual": "9 kn",
+      "range": "70 m N of W1",
+      "eta": "At rest 06:59",
+      "lane": "◆ NORTH PASSAGE · HOLD LOCKED\nTransit · 12:58–14:32",
+      "hint": "PAUSED · Click open water to preview heading · Space resumes"
+    },
+    {
+      "name": "interrupt",
+      "time": "02:12 / 22:00",
+      "mode": "Auto helm · W1 brake",
+      "order": "16",
+      "actual": "16 kn",
+      "range": "70 m N of W1",
+      "eta": "At rest 06:59",
+      "lane": "◆ NORTH PASSAGE · HOLD LOCKED\nTransit · 12:58–14:32",
+      "hint": "PAUSED · Bergen reports engine trouble."
+    },
+    {
+      "name": "interrupt2",
+      "time": "05:33 / 22:00",
+      "mode": "Auto helm · W1 brake",
+      "order": "16",
+      "actual": "16 kn",
+      "range": "70 m N of W1",
+      "eta": "At rest 06:59",
+      "lane": "◆ NORTH PASSAGE · HOLD LOCKED\nTransit · 12:58–14:32",
+      "hint": "PAUSED · Bergen reports engine trouble cleared."
+    },
+    {
+      "name": "interrupt3",
+      "time": "06:15 / 22:00",
+      "mode": "Auto helm · W1 brake",
+      "order": "16",
+      "actual": "16 kn",
+      "range": "70 m N of W1",
+      "eta": "At rest 06:59",
+      "lane": "◆ NORTH PASSAGE · HOLD LOCKED\nTransit · 12:58–14:32",
+      "hint": "PAUSED · Sable hit. Helm damaged · slow turns."
+    },
+    {
+      "name": "braking",
+      "time": "06:27 / 22:00",
+      "mode": "Manual helm",
+      "order": "0",
+      "actual": "16 kn",
+      "range": "5.06 km",
+      "eta": "Slowing",
+      "lane": "◆ NORTH PASSAGE · HOLD LOCKED\nTransit · 12:58–14:32",
+      "hint": "PAUSED · W1 reached · braking to a stop."
+    },
+    {
+      "name": "stopped",
+      "time": "06:59 / 22:00",
+      "mode": "Manual helm",
+      "order": "0",
+      "actual": "0 kn",
+      "range": "4.94 km",
+      "eta": "Stopped",
+      "lane": "◆ NORTH PASSAGE · HOLD LOCKED\nTransit · 12:58–14:32",
+      "hint": "PAUSED · Stopped · Set speed to resume"
+    }
+  ],
+  "errors": [],
+  "journal": [
+    [
+      0,
+      "ocean",
+      0
+    ],
+    [
+      0,
+      "waypoint",
+      [
+        248,
+        3206,
+        "stop"
+      ]
+    ]
+  ]
+}

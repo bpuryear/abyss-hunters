@@ -60,7 +60,7 @@ import {mountHelm,helmMode} from './helm.js'
 import {createIcons,FileText,Maximize,Menu,LocateFixed,Play,Volume2,VolumeX,Pause} from 'lucide'
 import {savePatrol,loadPatrol,decodeDock} from './save.js'
 import {clock,missionName,passageBrief,dockOrders,gateOrders,schedule} from "./operations.js"
-import {create,nextPatrol,step,order as simulateOrder,forecast,rendezvous,tugRange,tugClearance} from './sim.js'
+import {create,nextPatrol,step,order as simulateOrder,forecast,rendezvous,tugRange,tugClearance,waypointRadius} from './sim.js'
 import {chart} from './chart.js'
 import {createSound} from './sound.js'
 
@@ -286,14 +286,22 @@ function selectTrack(id,incident=false){
   refresh()
 }
 let plotting=false,plotError=''
-function proposeDetour(point){
-  const options=detourOptions(s,point)
+function proposeDetour(point,brake=!!(point&&s.battle.waypoint?.stop),speedChoice){
+  const command=brake?[...point,'stop']:point
+  const options=detourOptions(s,command)
   if(!options.length)return false
   plotting=false
   plotError=''
-  let choice=options[0]
+  let choice=options.find(o=>o.speed===speedChoice)??options[0]
   const verb=point?s.battle.waypoint?'Move W1':'Set W1':'Go direct'
   const rows=options.sort((a,b)=>a.speed-b.speed).map(o=>{
+    if(brake){
+      const {stoppedAt,stopDistance}=o.proposed
+      const rest=stoppedAt?clock(s.time+stoppedAt):'—'
+      const gap=stoppedAt?stopDistance+' m '+o.proposed.stopSide:'—'
+      return `<button type="button" data-kn="${o.speed}" aria-label="${o.speed} kn, stopped at ${rest}, distance from W1 ${gap}">
+        <span>${o.speed} kn</span><span>${rest}</span><span>${gap}</span></button>`
+    }
     const finish=o.noWindow?'No hold':o.uncertain?'Uncertain':clock(o.finish)
     const cooling=o.proposed.trip?clock(s.time+o.proposed.trip):'—'
     return `<button type="button" data-kn="${o.speed}" aria-label="${o.speed} kn, hold finish ${finish}, next cooling ${cooling}">
@@ -302,12 +310,15 @@ function proposeDetour(point){
   show('Review course',`<section id="detourPreview" class="speedReview">
     <div>${s.goal.name} · Paused at ${clock(s.time)}</div>
     <dl><dt>Now · ${s.targetSpeed} kn</dt><dd>${inside(s)?'On station':entryText(s,choice.current)}</dd>
-    <dt>${point?'After W1':'Direct entry'}</dt><dd id="routeEntry"></dd></dl>
+    <dt>${brake?'Brake at':point?'After W1':'Direct entry'}</dt><dd id="routeEntry"></dd></dl>
     <section id="routeSpeeds" aria-label="Compare speed orders">
-    <header><span>Order</span><span>Hold ends</span><span>Cool at</span></header>${rows}</section>
+    ${point?`<div id="handoff" role="group" aria-label="At W1">
+      <button type="button" aria-pressed="${!brake}">Continue</button>
+      <button type="button" aria-pressed="${brake}">Brake at W1</button></div>`:''}
+    <header><span>Order</span><span>${brake?'At rest':'Hold ends'}</span><span>${brake?'From W1':'Cool at'}</span></header>${rows}</section>
     <p id="routeOrder" aria-live="polite"></p>
     <p id="routeAlert" class="late"></p>
-    <p>${s.battle.secured?'':'Hold locked until objective complete. '}Entry counts as second 1 of ${s.goal.hold}. Assumes no new incidents.</p>
+    <p>${brake?'Auto helm releases at W1 or on a wide pass. Resume manually.':`${s.battle.secured?'':'Hold locked until objective complete. '}Entry counts as second 1 of ${s.goal.hold}. Assumes no new incidents.`}</p>
     <footer>${button('close','Keep course')}${button('confirmDetour',verb)}</footer>
   </section>`,'')
   const review=$('detourPreview'),confirm=act('confirmDetour')
@@ -317,36 +328,44 @@ function proposeDetour(point){
     const {proposed,speed,noWindow,eta}=choice
     const conflict=transitConflict(s,eta)
     const alerts=[]
-    if(s.battle.civilianCrossing&&s.battle.traffic.diverted){
+    if(!brake&&s.battle.civilianCrossing&&s.battle.traffic.diverted){
       const lane=laneReadout(s,'alternate')
       if(lane.closed)alerts.push('Closed now · '+lane.text+'.')
     }
-    if(proposed.wideBy)alerts.push('Turn passes '+proposed.wideBy+' m from W1.')
-    if(conflict)alerts.push(conflict+' · clears at '+clock(s.battle.traffic.opens)+'.')
+    if(proposed.wideBy)alerts.push((brake?'Braking starts ':'Turn passes ')+proposed.wideBy+' m from W1.')
+    if(!brake&&conflict)alerts.push(conflict+' · clears at '+clock(s.battle.traffic.opens)+'.')
     if(proposed.warning)alerts.push(proposed.warning.name+' depth warning in '+clock(proposed.warning.t)+'.')
-    if(noWindow)alerts.push('No full hold before the deadline.')
-    else if(point&&choice.finish&&(!proposed.waypointArrival||choice.finish<=s.time+proposed.waypointArrival))
+    const miss=brake?!proposed.stoppedAt:noWindow
+    if(miss)alerts.push(brake?'No full stop before deadline.':'No full hold before the deadline.')
+    else if(!brake&&point&&choice.finish&&(!proposed.waypointArrival||choice.finish<=s.time+proposed.waypointArrival))
       alerts.push('Hold can finish before the turn.')
     if(proposed.trip)alerts.push('Each cooldown limits speed to 8 kn for 60 s.')
     const limit=speedLimit(s)
     if(speed>limit.max)alerts.push(limit.cause+' limits speed to '+limit.max+' kn now.')
     for(const el of buttons)el.setAttribute('aria-pressed',Number(el.dataset.kn)===speed)
-    $('routeEntry').textContent=entryText(s,proposed)
+    $('routeEntry').textContent=brake?(proposed.waypointArrival?clock(s.time+proposed.waypointArrival):'—'):entryText(s,proposed)
     const turn=proposed.waypointArrival?'Turn in '+clock(proposed.waypointArrival):'No turn before deadline'
-    $('routeOrder').textContent=(point?turn+' · ':'')+'Proposed '+speed+' kn'
+    const coast=brake&&proposed.stoppedAt?(proposed.stoppedAt-proposed.waypointArrival)+' s to slow · ':''
+    $('routeOrder').textContent=(brake?coast:point?turn+' · ':'')+'Proposed '+speed+' kn'
     $('routeAlert').textContent=alerts.join(' ')
-    confirm.textContent=verb+' · '+speed+' kn'+(noWindow?' anyway':'')
-    confirm.parentElement.classList.toggle('miss',noWindow)
-    review.draft={waypoint:point?{x:point[0],y:point[1]}:null,proposed}
+    confirm.textContent=(brake?'W1 brake':verb)+' · '+speed+' kn'+(miss?' anyway':'')
+    confirm.parentElement.classList.toggle('miss',miss)
+    review.draft={waypoint:point?{x:point[0],y:point[1],stop:brake}:null,proposed}
     refresh()
   }
   buttons.forEach((el,i)=>el.onclick=e=>{e.stopPropagation();select(options[i])})
+  review.querySelectorAll('#handoff button').forEach((el,i)=>el.onclick=e=>{
+    e.stopPropagation()
+    if(brake===!!i)return
+    proposeDetour(point,!!i,choice.speed)
+    $('handoff').children[i].focus()
+  })
   select(choice)
   confirm.onclick=e=>{
     e.stopPropagation()
     if(!panel.open||!panel.contains(confirm)||confirm.disabled)return
     confirm.disabled=true
-    if(commitDetour(s,point,choice,order))sound?.cue('crewAck')
+    if(commitDetour(s,command,choice,order))sound?.cue('crewAck')
     panel.close()
     refresh()
   }
@@ -386,7 +405,7 @@ function reviewHeading(point){
 function steer(point){
   if(plotting){
     const x=Math.round(point.x),y=Math.round(point.y)
-    if(Math.hypot(s.x-x,s.y-y)<=60)plotError='Choose a point more than 60 m away'
+    if(Math.hypot(s.x-x,s.y-y)<=waypointRadius)plotError='Choose a point more than '+waypointRadius+' m away'
     else if(s.battle.bluewater){
       if(proposeDetour([x,y]))return
       plotError='Outside chart limits · Choose a closer point'
@@ -809,7 +828,7 @@ function refresh(){
     const t=s.battle.traffic
     const closure=transitConflict(s,projection.arrival)
     const warnings=[]
-    if(projection.wideBy)warnings.push('Turn passes '+projection.wideBy+' m from W1')
+    if(projection.wideBy)warnings.push((s.battle.waypoint?.stop?'Brake starts ':'Turn passes ')+projection.wideBy+' m from W1')
     if(closure)warnings.push(closure+' · clears '+clock(t.opens))
     $('plotNotice').hidden=plotting||(!via&&!s.battle.bluewater)||!warnings.length
     act('convoyReport').hidden=!s.battle.convoy||plotting||incident||!$('plotNotice').hidden
@@ -873,7 +892,9 @@ function routeOrders(b,projection){
   }
   $('objective').textContent=detail
   $('liveLeg').querySelector('p').textContent=detail
-  $('eta').textContent=onStation?(offDepth?'Outside depth range':'On station'):!s.targetSpeed?'Stopped':projection.arrival?'ETA '+clock((s.single?s.time:0)+projection.arrival):b.bluewater?(b.guided?'Late at this speed':s.single?'No ETA':'Manual helm'):b.assigned?(s.deadline-s.time>360?'No entry in 6 min':b.guided?'Too late at current speed':'No entry before deadline'):s.deadline-s.time<=360?'No entry by relief':'No entry in 6 min'
+  $('eta').textContent=onStation?(offDepth?'Outside depth range':'On station'):!s.targetSpeed?(s.speed>0?'Slowing':'Stopped'):b.waypoint?.stop?(projection.stoppedAt?'At rest '+clock(s.time+projection.stoppedAt):'No stop by deadline'):projection.arrival?'ETA '+clock((s.single?s.time:0)+projection.arrival):b.bluewater?(b.guided?'Late at this speed':s.single?'No ETA':'Manual helm'):b.assigned?(s.deadline-s.time>360?'No entry in 6 min':b.guided?'Too late at current speed':'No entry before deadline'):s.deadline-s.time<=360?'No entry by relief':'No entry in 6 min'
+  if(b.waypoint?.stop&&projection.stoppedAt&&!onStation)
+    $('range').textContent=projection.stopDistance+' m '+projection.stopSide+' of W1'
   $('progress').hidden=g.level!==undefined
   const text=s.repairing?'Repairing · '+s.repairing+' s':
     onStation?stopped?(offDepth?'Holding position':'On station'):'Order stop':
@@ -1160,7 +1181,7 @@ ${s.battle.civilianCrossing?'<p>Convoy crossing · Outer reach needs 12 uninterr
 <details><summary>Routes and timing</summary>
 <p>During a hold, Compare routes pauses the clock. Keep course or Escape preserves your orders. Switching clears the hold, even if you switch straight back.</p>
 <p>On the paused chart, click open water to preview a manual heading. Enter steers and Escape cancels. While running, a click steers immediately. The helm instruments always issue orders directly.</p>
-<p>On Chart, Add waypoint plots W1 before your return passage. In Open ocean, choose a speed row to preview the turn, passage hold and first cooldown. Confirm to order the route and speed together. Escape keeps your orders. New waypoints default to at least 16 kn. The helm turns for the passage when close to W1 or after a missed turn. W1 shows time until the turn. ETA gives projected circle entry on the battle clock under current conditions. Direct skips W1. Manual heading or switching passages clears it.</p>
+<p>On Chart, Add waypoint plots W1 before your return passage. In Open ocean, choose a speed row to preview the turn, passage hold and first cooldown. Confirm to order the route and speed together. Escape keeps your orders. New waypoints default to at least 16 kn. Choose Brake at W1 to release Auto helm and slow to rest on arrival or after passing wide. The preview shows your predicted stop time and distance from W1. Order speed again to resume. The helm turns for the passage when close to W1 or after a missed turn. W1 shows time until the turn. ETA gives projected circle entry on the battle clock under current conditions. Direct skips W1. Manual heading or switching passages clears it.</p>
 <p>Tern can move to hold one return circle. An amber ring marks its approach. A red cross resets your hold. Passage times use the battle clock. The diamond marks your selected route.</p>
 </details>
 <details><summary>Camera controls</summary>
@@ -1770,6 +1791,8 @@ document.onkeydown=e=>{
 window.onresize=()=>{if(s)refresh()}
 document.onvisibilitychange=()=>{meter.reset();adaptive.sample(performance.now(),false);if(document.hidden&&s&&!s.result){if(panel.open)drill?.hold();cancelSeek();if(photo)wasPaused=true;paused=true;refresh()}}
 function tick(){
+  const coasting=seeking&&s.battle?.bluewater&&!s.battle.guided&&!s.repairing&&!s.targetSpeed&&s.speed>0
+  const brakeMark=seeking&&s.battle?.waypoint?.stop&&s.battle.waypoint
   const outside=seeking&&!bergenNear(s)
   const yielding=seeking&&yieldNearOuter(s)
   const phase=s.phase,danger=s.damage,d=distance(),entry=s.log[0]
@@ -1808,9 +1831,16 @@ function tick(){
     const approach=outside&&bergenNear(s)
     const arrived=d>s.goal.radius&&inside(s)
     const resumed=resumedOutlook(s,yielding)
-    if(seeking&&(entry!==report||arrived||approach||resumed)){
+    const braking=brakeMark&&!s.battle.waypoint&&!s.targetSpeed
+    const rested=coasting&&!s.speed
+    if(seeking&&(braking||rested||entry!==report||arrived||approach||resumed)){
       cancelSeek()
-      stopReason=entry!==report?report:arrived?'Arrived at '+s.goal.name:resumed||'Bergen within 1.8 km of Outer reach · Compare routes'
+      if(braking){
+        const wide=Math.hypot(s.x-brakeMark.x,s.y-brakeMark.y)>waypointRadius
+        stopReason=(wide?'W1 passed wide':'W1 reached')+' · braking to a stop.'
+      }else if(entry!==report)stopReason=report
+      else if(rested)stopReason='Stopped · Set speed to resume'
+      else stopReason=arrived?'Arrived at '+s.goal.name:resumed||'Bergen within 1.8 km of Outer reach · Compare routes'
       paused=true
       acc=0
     }

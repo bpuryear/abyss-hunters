@@ -1206,3 +1206,15 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
     & footer button{margin:0;padding:6px 4px;font-size:13px}
   }
 }
+
+#handoff{display:flex;gap:2px;border:1px solid #6c786b;padding:2px;margin-bottom:3px}
+#panel #routeSpeeds #handoff button{
+  display:block;flex:1;padding:4px 0;text-align:center;font:600 13px var(--display);
+  border:0;min-height:28px
+}
+@media(max-height:660px){
+  #panel #routeSpeeds [data-kn]{min-height:27px;padding-block:3px}
+}
+#routeSpeeds:has(#handoff button:last-child[aria-pressed=true]) :is(header,[data-kn]){
+  grid-template-columns:.8fr 1fr 1.3fr
+}

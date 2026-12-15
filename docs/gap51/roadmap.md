@@ -67,6 +67,8 @@
 
 **0.91 · Choose speed while plotting.** The [route comparison](../PLAYTESTS.md#091--route-speeds) lets a player trade speed against cooldown and traffic closures. Next, ask new players to choose between two viable routes and explain how a later interruption would change their decision. Keep this separate from any claim of competitive parity.
 
+**0.92 · Choose how to finish a leg.** [Brake at W1](../PLAYTESTS.md#092--brake-at-w1) adds a second outcome to the speed decision. A higher approach speed can carry Sable farther beyond a turn. Test whether players can anticipate this without a tutorial, especially near the zoom limit where the two chart symbols can overlap.
+
 # Why the current game feels thin
 
 Open ocean gives away most of the situation at the start. The roster supplies the answers, the objective is usually settled early under the tested script, and much of the remaining trip is spent executing a return. The game has detailed controls for individual moments. It rarely asks the captain to reconsider an earlier commitment.
