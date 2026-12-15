@@ -1,0 +1,234 @@
+{
+  "baseline": true,
+  "sha256": "b234af77adb0c39c138c730f21c369b32c1f73be71915561125e82447485db03",
+  "browser": "156.0.8078.79",
+  "method": "Words are visible DOM text tokens with letters or digits, split at whitespace within each text node. Count tokens with a rendered center inside viewport and ancestor overflow clips. Excludes canvas, pseudo-elements, opacity zero and hidden elements. Does not measure contrast, occlusion or comprehension.",
+  "runs": [
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "fixture": "[95,28,415,[[0,\"ocean199-2\",0,\"manual\"],[415,\"support\",0],[415,\"repair\",null],[415,\"survey\",\"Visual\"]],3684468380]",
+      "start": {
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ],
+        "clock": "06:55 / 22:00",
+        "paused": true
+      },
+      "initial": {
+        "words": 208,
+        "sections": {
+          "top": {
+            "words": 26,
+            "text": "Chart Exterior Sidebar Combat [C] Damage [D] Main Repair 60s Support Workshop 45s left Crew 60s Listen [U] Briefing Log [K] 06:55 22:00 Next event 1×"
+          },
+          "stage": {
+            "words": 79,
+            "text": "PAUSED Battle restored Report in 12s Space to resume Your boat Sable View 273° W Leaking speed limited Match scale Large chart Hide chart Photo mode Sable Contact Convoy Now Hunt Petrel Return East exit Hold 210 s Watch 12 s Contact log Sonar Periscope Visual Radar Visual N to advance Traffic Oberon 6.93 km Sable hit. Drive damaged speed limited. Sable Your boat Leaking Sable Leaking speed limited Drive Helm Trim Water Drive lift the module speed limit"
+          },
+          "watchLine": {
+            "words": 24,
+            "text": "Ammo 6 Drift 3 Torpedoes 6 aboard Auto camera On Return East 210 s Traffic 12:59–14:11 West 12 s Alternate exit Port waits [Q]"
+          },
+          "helm": {
+            "words": 79,
+            "text": "N E S W Heading 036° Set 036° N E S W N Sable Manual helm Ground 043° 8.2 kn Compact H Speed 9 kn Set 0 kn Repair 60s 0 6 12 18 24 28 Drive damaged Set 16 kn Depth 38 m Set 38 m 0 50 100 150 200 Profile Y Current 168° 1.3 kn Under keel 115 m Limit 165 m Stress 0% Sable Hull Leaking Water 0% Holding Pump 4 kn Repairing 60 s"
+          }
+        },
+        "corner": false,
+        "toggleVisible": false,
+        "disabled": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "toggle": {
+        "words": 208,
+        "sections": {
+          "top": {
+            "words": 26,
+            "text": "Chart Exterior Sidebar Combat [C] Damage [D] Main Repair 60s Support Workshop 45s left Crew 60s Listen [U] Briefing Log [K] 06:55 22:00 Next event 1×"
+          },
+          "stage": {
+            "words": 79,
+            "text": "PAUSED Battle restored Report in 12s Space to resume Your boat Sable View 273° W Leaking speed limited Match scale Large chart Hide chart Photo mode Sable Contact Convoy Now Hunt Petrel Return East exit Hold 210 s Watch 12 s Contact log Sonar Periscope Visual Radar Visual N to advance Traffic Oberon 6.93 km Sable hit. Drive damaged speed limited. Sable Your boat Leaking Sable Leaking speed limited Drive Helm Trim Water Drive lift the module speed limit"
+          },
+          "watchLine": {
+            "words": 24,
+            "text": "Ammo 6 Drift 3 Torpedoes 6 aboard Auto camera On Return East 210 s Traffic 12:59–14:11 West 12 s Alternate exit Port waits [Q]"
+          },
+          "helm": {
+            "words": 79,
+            "text": "N E S W Heading 036° Set 036° N E S W N Sable Manual helm Ground 043° 8.2 kn Compact H Speed 9 kn Set 0 kn Repair 60s 0 6 12 18 24 28 Drive damaged Set 16 kn Depth 38 m Set 38 m 0 50 100 150 200 Profile Y Current 168° 1.3 kn Under keel 115 m Limit 165 m Stress 0% Sable Hull Leaking Water 0% Holding Pump 4 kn Repairing 60 s"
+          }
+        },
+        "corner": false,
+        "toggleVisible": false,
+        "disabled": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "return": {
+        "words": 208,
+        "sections": {
+          "top": {
+            "words": 26,
+            "text": "Chart Exterior Sidebar Combat [C] Damage [D] Main Repair 60s Support Workshop 45s left Crew 60s Listen [U] Briefing Log [K] 06:55 22:00 Next event 1×"
+          },
+          "stage": {
+            "words": 79,
+            "text": "PAUSED Battle restored Report in 12s Space to resume Your boat Sable View 273° W Leaking speed limited Match scale Large chart Hide chart Photo mode Sable Contact Convoy Now Hunt Petrel Return East exit Hold 210 s Watch 12 s Contact log Sonar Periscope Visual Radar Visual N to advance Traffic Oberon 6.93 km Sable hit. Drive damaged speed limited. Sable Your boat Leaking Sable Leaking speed limited Drive Helm Trim Water Drive lift the module speed limit"
+          },
+          "watchLine": {
+            "words": 24,
+            "text": "Ammo 6 Drift 3 Torpedoes 6 aboard Auto camera On Return East 210 s Traffic 12:59–14:11 West 12 s Alternate exit Port waits [Q]"
+          },
+          "helm": {
+            "words": 79,
+            "text": "N E S W Heading 036° Set 036° N E S W N Sable Manual helm Ground 043° 8.2 kn Compact H Speed 9 kn Set 0 kn Repair 60s 0 6 12 18 24 28 Drive damaged Set 16 kn Depth 38 m Set 38 m 0 50 100 150 200 Profile Y Current 168° 1.3 kn Under keel 115 m Limit 165 m Stress 0% Sable Hull Leaking Water 0% Holding Pump 4 kn Repairing 60 s"
+          }
+        },
+        "corner": false,
+        "toggleVisible": false,
+        "disabled": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "end": {
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ],
+        "clock": "06:55 / 22:00",
+        "paused": true
+      }
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fixture": "[95,28,415,[[0,\"ocean199-2\",0,\"manual\"],[415,\"support\",0],[415,\"repair\",null],[415,\"survey\",\"Visual\"]],3684468380]",
+      "start": {
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ],
+        "clock": "06:55 / 22:00",
+        "paused": true
+      },
+      "initial": {
+        "words": 213,
+        "sections": {
+          "top": {
+            "words": 31,
+            "text": "Chart Exterior Sidebar Combat [C] Damage [D] Main Repair 60s Support Workshop 45s left Crew 60s Listen [U] Briefing Log [K] 06:55 22:00 Next event 1× 2× 4× 8× 16× 32×"
+          },
+          "stage": {
+            "words": 79,
+            "text": "PAUSED Battle restored Report in 12s Space to resume Your boat Sable View 273° W Leaking speed limited Match scale Large chart Hide chart Photo mode Sable Contact Convoy Now Hunt Petrel Return East exit Hold 210 s Watch 12 s Contact log Sonar Periscope Visual Radar Visual N to advance Traffic Oberon 6.93 km Sable hit. Drive damaged speed limited. Sable Your boat Leaking Sable Leaking speed limited Drive Helm Trim Water Drive lift the module speed limit"
+          },
+          "watchLine": {
+            "words": 24,
+            "text": "Ammo 6 Drift 3 Torpedoes 6 aboard Auto camera On Return East 210 s Traffic 12:59–14:11 West 12 s Alternate exit Port waits [Q]"
+          },
+          "helm": {
+            "words": 79,
+            "text": "N E S W Heading 036° Set 036° N E S W N Sable Manual helm Ground 043° 8.2 kn Compact H Speed 9 kn Set 0 kn Repair 60s 0 6 12 18 24 28 Drive damaged Set 16 kn Depth 38 m Set 38 m 0 50 100 150 200 Profile Y Current 168° 1.3 kn Under keel 115 m Limit 165 m Stress 0% Sable Hull Leaking Water 0% Holding Pump 4 kn Repairing 60 s"
+          }
+        },
+        "corner": false,
+        "toggleVisible": false,
+        "disabled": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "toggle": {
+        "words": 213,
+        "sections": {
+          "top": {
+            "words": 31,
+            "text": "Chart Exterior Sidebar Combat [C] Damage [D] Main Repair 60s Support Workshop 45s left Crew 60s Listen [U] Briefing Log [K] 06:55 22:00 Next event 1× 2× 4× 8× 16× 32×"
+          },
+          "stage": {
+            "words": 79,
+            "text": "PAUSED Battle restored Report in 12s Space to resume Your boat Sable View 273° W Leaking speed limited Match scale Large chart Hide chart Photo mode Sable Contact Convoy Now Hunt Petrel Return East exit Hold 210 s Watch 12 s Contact log Sonar Periscope Visual Radar Visual N to advance Traffic Oberon 6.93 km Sable hit. Drive damaged speed limited. Sable Your boat Leaking Sable Leaking speed limited Drive Helm Trim Water Drive lift the module speed limit"
+          },
+          "watchLine": {
+            "words": 24,
+            "text": "Ammo 6 Drift 3 Torpedoes 6 aboard Auto camera On Return East 210 s Traffic 12:59–14:11 West 12 s Alternate exit Port waits [Q]"
+          },
+          "helm": {
+            "words": 79,
+            "text": "N E S W Heading 036° Set 036° N E S W N Sable Manual helm Ground 043° 8.2 kn Compact H Speed 9 kn Set 0 kn Repair 60s 0 6 12 18 24 28 Drive damaged Set 16 kn Depth 38 m Set 38 m 0 50 100 150 200 Profile Y Current 168° 1.3 kn Under keel 115 m Limit 165 m Stress 0% Sable Hull Leaking Water 0% Holding Pump 4 kn Repairing 60 s"
+          }
+        },
+        "corner": false,
+        "toggleVisible": false,
+        "disabled": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "return": {
+        "words": 213,
+        "sections": {
+          "top": {
+            "words": 31,
+            "text": "Chart Exterior Sidebar Combat [C] Damage [D] Main Repair 60s Support Workshop 45s left Crew 60s Listen [U] Briefing Log [K] 06:55 22:00 Next event 1× 2× 4× 8× 16× 32×"
+          },
+          "stage": {
+            "words": 79,
+            "text": "PAUSED Battle restored Report in 12s Space to resume Your boat Sable View 273° W Leaking speed limited Match scale Large chart Hide chart Photo mode Sable Contact Convoy Now Hunt Petrel Return East exit Hold 210 s Watch 12 s Contact log Sonar Periscope Visual Radar Visual N to advance Traffic Oberon 6.93 km Sable hit. Drive damaged speed limited. Sable Your boat Leaking Sable Leaking speed limited Drive Helm Trim Water Drive lift the module speed limit"
+          },
+          "watchLine": {
+            "words": 24,
+            "text": "Ammo 6 Drift 3 Torpedoes 6 aboard Auto camera On Return East 210 s Traffic 12:59–14:11 West 12 s Alternate exit Port waits [Q]"
+          },
+          "helm": {
+            "words": 79,
+            "text": "N E S W Heading 036° Set 036° N E S W N Sable Manual helm Ground 043° 8.2 kn Compact H Speed 9 kn Set 0 kn Repair 60s 0 6 12 18 24 28 Drive damaged Set 16 kn Depth 38 m Set 38 m 0 50 100 150 200 Profile Y Current 168° 1.3 kn Under keel 115 m Limit 165 m Stress 0% Sable Hull Leaking Water 0% Holding Pump 4 kn Repairing 60 s"
+          }
+        },
+        "corner": false,
+        "toggleVisible": false,
+        "disabled": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "end": {
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ],
+        "clock": "06:55 / 22:00",
+        "paused": true
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

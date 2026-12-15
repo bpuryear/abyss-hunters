@@ -6,7 +6,20 @@ import {clock} from './operations.js'
 import {floodRisk} from './support.js'
 import {speedLimit} from './speed-limit.js'
 import {hullState} from './campaign.js'
-import {breachRisk,waterReadout,pumpLimit} from './integrity.js'
+import {breachRisk,waterReadout,waterFlow,pumpLimit} from './integrity.js'
+// A repair can hold a single leak at zero. Keep the larger damage
+// readout for accumulated water, increasing flow or structural danger.
+export function stableRepair(s){
+  return s.repairing>0&&!s.damage&&s.hull>=50&&s.battle.own.water===0&&
+    waterFlow(s.battle.own,true,false)===0
+}
+
+// Crossing news can be appended to the same report on the same tick.
+// Only the isolated damage notice duplicates the active watch.
+export function repairNotice(text){
+  return /^Sable hit\. (Drive|Helm|Trim) damaged · [^.]+\.$/.test(text)
+}
+
 export function helmMode(s){
   const b=s.battle
   return (b.survey164?'Sable · ':'')+(b.guided?'Auto · '+(b.waypoint?.stop?'W1 brake':b.waypoint?'W1':s.goal.name):'Manual helm')

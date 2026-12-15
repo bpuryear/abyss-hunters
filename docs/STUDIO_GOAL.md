@@ -1,5 +1,9 @@
 # PROJECT ABYSS · Studio goal
 
+## Development saves
+
+The owner accepts breaking changes to old saves. Change simulation rules and state formats when the sandbox benefits. Verify that a build can save and resume its own games. Keep previous releases available for comparison.
+
 ## Standing UI rule · Player agency
 
 Give players direct controls for each order. Never add a guide button that chooses a solution, performs a sequence or takes over the boat. Keep previews and comparisons free of orders.
