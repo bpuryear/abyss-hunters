@@ -71,6 +71,12 @@ export function renderUnits(s,focusId,$,act){
     const state=b.cargo.state
     task=state==='Delivered'?'Kelda delivered · Withdraw via Brief':state==='Diverted'?'Kelda diverted · File report or withdraw in Brief':state==='Stopped'?'Kelda stopped · Delivery suspended':'Kelda · '+state+' · Prevent delivery by 11:00'
   }
+  if(b.cargo?.watchAt!=null){
+    const state=b.cargo.state
+    task=b.secured?'Arrival logged · '+withdrawal(s):
+      state==='Stopped'||state==='Diverted'?'Arrival watch failed · Withdraw via Brief':
+      'Arrival watch · Await Kelda at East Quay by 11:00'
+  }
   if(b.withdrawnAt!=null)task='Withdrawing · '+withdrawal(s)
   if(b.duty&&!b.secured)task=dutyText(s)
   if(b.duty?.handedAt)task='Watch forfeited · '+withdrawal(s)

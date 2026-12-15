@@ -2,7 +2,7 @@ import {showAngle} from './view-angle.js'
 import {ferryReport} from './ferry.js'
 import {returnCheck} from './return-check.js'
 import {canAssignStores,diversionBrief} from './diversion-brief.js'
-import {closing,recordCost} from './cargo.js'
+import {closing,recordCost,watchStart,watchEnd,watchIssue} from './cargo.js'
 import {unlocked,canWithdraw} from './withdrawal.js'
 import {crewMargin} from './support-cost.js'
 import {dispatchDesk} from './dispatch-desk.js'
@@ -39,7 +39,7 @@ import {record,saveBattle,loadBattle,retryAt,pilotDrill,holdDrill,stormDrill,cre
 let inputs=[],replacement=null
 function order(state,key,value){
   const accepted=simulateOrder(state,key,value)
-  if(state?.single&&(!['card','beat','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion'].includes(key)||accepted))record(inputs,state,key,value)
+  if(state?.single&&(!['card','beat','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch'].includes(key)||accepted))record(inputs,state,key,value)
   if(['guide','heading','divert'].includes(key))plotting=false
   return accepted
 }
@@ -631,6 +631,7 @@ function show(title,html,back='Close',paper=false){
   panel.innerHTML='<h2>'+title+'</h2>'+html+(back?button('close',back):'')
   if(!panel.open)panel.showModal()
   panel.scrollTop=0
+  panel.querySelector('[data-act=keepOrders]')?.focus({preventScroll:true})
 }
 const distance=()=>Math.hypot(s.goal.x-s.x,s.goal.y-s.y)
 function rescueOrders(){
@@ -1181,7 +1182,7 @@ function records(){
 // Replaying a leg preserves the operation seed and the cost of the departure choice.
 function replay(){
   if(s.single){
-    const offshore=s.battle.cargo?.ferry?'kelda151':s.battle.cargo?'kelda147':s.battle.kelda145?'kelda145':s.battle.ocean112?'ocean112':s.battle.ocean111?'ocean111':s.battle.ocean110?'ocean110':s.battle.civilianCrossing?(s.battle.convoy.front!==undefined?'crossing':s.battle.variableConvoy?'crossing80':'crossing75'):s.battle.legacyOcean?'ocean41':s.battle.bluewater?'ocean':!!s.battle.offshore,planned=offshore||inputs[0]?.[1]==='plan'
+    const offshore=s.battle.cargo?.revisions?'kelda155':s.battle.cargo?.ferry?'kelda151':s.battle.cargo?'kelda147':s.battle.kelda145?'kelda145':s.battle.ocean112?'ocean112':s.battle.ocean111?'ocean111':s.battle.ocean110?'ocean110':s.battle.civilianCrossing?(s.battle.convoy.front!==undefined?'crossing':s.battle.variableConvoy?'crossing80':'crossing75'):s.battle.legacyOcean?'ocean41':s.battle.bluewater?'ocean':!!s.battle.offshore,planned=offshore||inputs[0]?.[1]==='plan'
     const code=planned?inputs[0][2]:0
     return actions.single(s.battle.c.seed,!!(code%2),Math.floor(code/2),planned,s.battle.ocean112?offshore:s.battle.duty?.mode||offshore,planned?inputs[0][3]:undefined)
   }
@@ -1234,7 +1235,7 @@ function summary(){
   if(s.single){
     show(s.battle.returned||s.battle.duty?.returned?'Sable returned':won?'Passage cleared':s.battle.duty&&!s.battle.secured&&s.time>=180?'Orders missed':s.hull?'Time expired':'Sable lost',
       reviewMarkup(s,review,departure())+
-      (pilotCase?'<p class="nextBrief">Pilot transfer · #'+pilotCase+' · Retry at 10:43 to test another order. The other watch begins with the same pilot message.</p>':s.battle.ocean112?'<p class="nextBrief">Keep starting passage, helm and repair detail. Battle starts live. Watch starts paused. Orders at 01:00 set your 03:00 position.</p>':'')+
+      (pilotCase?'<p class="nextBrief">Pilot transfer · #'+pilotCase+' · Retry at 10:43 to test another order. The other watch begins with the same pilot message.</p>':s.battle.cargo?.revisions?'<p class="nextBrief">'+(s.battle.cargo.watchAt!=null?'Select '+clock(s.battle.cargo.watchAt)+' in the watch log to retry before accepting Arrival watch. Your save stays unchanged.':'Retry before 06:00 to reconsider the assignment. Arrival watch opens at 03:00.')+'</p>':s.battle.ocean112?'<p class="nextBrief">Keep starting passage, helm and repair detail. Battle starts live. Watch starts paused. Orders at 01:00 set your 03:00 position.</p>':'')+
       '<div class="reviewActions">'+button('replay','Restart from 00:00')+'<button id="retryMoment" disabled title="Select an earlier second to resume before orders at that moment. Your save stays unchanged.">Retry from log</button>'+(pilotCase?button('retryPilot','Retry 10:43')+button('otherPilot','Other watch'):s.battle.ocean112?departureButtons():button('shuffleBattle','New conditions'))+button('home','Title screen')+'</div>','')
     $('reason').textContent=outcomeLine(s,review)
     bindReview(panel,review,frame=>{
@@ -1444,21 +1445,40 @@ function capture(){
     setTimeout(()=>URL.revokeObjectURL(url),15000)
   },'image/png')
 }
+function watchOffer(state){
+  const b=state.battle,c=b.cargo
+  if(!c?.revisions||c.watchAt!=null||!canWithdraw(state)||!['Inbound','Waiting','Resumed'].includes(c.state))return ''
+  if(state.time<watchStart)return '<p>Arrival watch opens at 03:00. Review Kelda’s progress before 06:00.</p>'
+  if(state.time>=watchEnd)return ''
+  const issue=watchIssue(state)
+  return `<section class="diversion">
+    <div class="crewLine"><strong>Revised orders · Decide before 06:00</strong><span>${b.support.left} s crew</span></div>
+    <h3>Kelda · ${c.state}${c.priority?' for '+c.priority:''}</h3>
+    <div class="crewChoices">
+      <div><b>Original assignment</b><span>Prevent delivery. If Kelda diverts, file for ${recordCost} s of crew time. You can reconsider until 06:00.</span>${button('keepOrders','Keep current orders')}</div>
+      <div><b>Arrival watch</b><span>Fleet needs proof East Quay is operating. Record Kelda’s delivery instead. No credit for diversion. This change is final.</span>
+        ${issue?'<strong>'+issue+'</strong>':button('arrivalWatch','Accept watch · '+recordCost+' s now · '+(b.support.left-recordCost)+' s left')}</div>
+    </div>
+  </section>`
+}
 function cargoBrief(state){
   const b=state.battle,c=b.cargo
   if(!c)return ''
   let detail=''
-  if(c.filedAt)detail='Filed at '+clock(c.filedAt)+'.'
+  if(c.watchAt!=null)detail='Arrival watch accepted at '+clock(c.watchAt)+'. '+b.support.left+' s of support left.'
+  else if(c.filedAt)detail='Filed at '+clock(c.filedAt)+'.'
   else if(c.state==='Diverted'&&canWithdraw(state))return diversionBrief(state)
-  else if(!unlocked(b)&&c.state!=='Delivered'){
+  else if(!unlocked(b)&&c.state!=='Delivered'&&!(c.revisions&&state.time>=watchStart&&state.time<watchEnd)){
     detail=(c.state==='Waiting'?'':'Bergen has priority during engine trouble. ')+'If Kelda diverts, reserve '+recordCost+' s of support to file a report.'
   }
+  if(c.revisions&&c.watchAt==null&&canWithdraw(state)&&state.time>=watchStart&&state.time<watchEnd&&['Waiting','Resumed','Inbound'].includes(c.state))return ''
   return '<p><strong>'+clock(c.at)+' · '+c.message+'</strong> '+detail+'</p>'
 }
 function singleOrders(){
   const hold='Hold the gold circle at '+s.goal.name+' for '+s.goal.hold+' seconds while open.'
   const c=s.battle.cargo
-  const cargoTask=c?.state==='Diverted'?'Choose whether to claim mission credit.':c?.state==='Delivered'?'Delivery complete. Withdraw to bring Sable home.':c?'Prevent delivery to East Quay by '+clock(closing)+'.':null
+  const failedWatch=c?.watchAt!=null&&['Stopped','Diverted'].includes(c.state)
+  const cargoTask=failedWatch?'Arrival watch failed. Withdraw to bring Sable home.':c?.watchAt!=null?'Arrival watch · Record Kelda’s delivery at East Quay by '+clock(closing)+'.':c?.state==='Diverted'?'Choose whether to claim mission credit.':c?.state==='Delivered'?'Delivery complete. Withdraw to bring Sable home.':c?'Prevent delivery to East Quay by '+clock(closing)+'.':null
   const task=s.battle.withdrawnAt!=null?'Kelda assignment abandoned. '+hold:s.battle.duty?dutyText(s):s.battle.secured?hold:cargoTask||'Complete the '+s.battle.rival+' objective.'
   const next=unlocked(s.battle)?'Passage · '+returnState(s):'Then · '+hold
   if(s.battle.duty?.mode==='exchange'&&s.battle.secured){
@@ -1478,9 +1498,10 @@ function singleOrders(){
     <p>Auto helm heads straight for the passage. Set speed to zero to wait. Restore speed to leave. N advances to the next report. V changes view.</p>`
   return `<div class="briefLead">Sable · Norwegian Sea · 1987 <span>Clock held · ${clock(s.time)} / ${clock(s.deadline)}</span></div>
 <p><strong>Now · ${task}</strong><br>${next}</p>
+${watchOffer(s)}
 ${c?.ferry?'<p><strong>'+(c.ferry.at?'Port · '+clock(c.ferry.at):'Timetable')+'</strong> '+ferryReport(c.ferry)+'</p>':''}
 ${cargoBrief(s)}
-${canWithdraw(s)&&c?.state!=='Diverted'?button('askWithdraw','Withdraw from Kelda…'):''}
+${canWithdraw(s)&&(failedWatch||c?.state!=='Diverted')?button('askWithdraw','Withdraw from Kelda…'):''}
 <p>You command Sable. Switching views keeps your orders. V changes view, Space pauses or resumes, O toggles the side panel, and H switches between compact and full helm controls.</p>
 <details><summary>Routes and timing</summary>
 ${s.battle.civilianCrossing?'<p>'+(s.battle.ocean110?'Open ocean · Fjord may leave a delayed convoy to meet its pilot at '+clock(s.battle.convoy.pilotAt)+'. Bergen and Puffin then travel together. ':'Convoy crossing · ')+(s.battle.traffic.main.hold!==s.battle.traffic.alternate.hold?'Return holds · '+pilotTimes(s.battle.traffic)+'. '+(s.battle.transfer?'Fjord arrived alone. Sable’s pilot has changed passages. ':s.battle.convoy.arrivedAt?'Pilot assignments final. ':'If Fjord arrives alone, Sable’s pilot switches passages. A hold in progress is protected. '):'Outer reach needs 12 uninterrupted seconds. ')+'A civilian entering Outer reach resets your hold. Next event pauses when Bergen comes within 1.8 km of the circle and when a nearby traffic delay ends. Compare routes accounts for scheduled transit. A yielding convoy has no reliable crossing time. Compare routes previews a switch. Press I to check the convoy. Engine trouble varies by encounter. Retry repeats the same sailing.</p>':''}
@@ -1638,14 +1659,14 @@ const actions={
   },
   ocean:()=>actions.single(...quickStart),
   nextWatch:()=>newDeparture(true),
-  newKelda:()=>newDeparture(false,'kelda151'),
+  newKelda:()=>newDeparture(false,'kelda155'),
   shuffleBattle:()=>s.battle.ocean112?newDeparture(false):actions.single(crypto.getRandomValues(new Uint32Array(1))[0],false,0,true,s.battle.ocean111?'ocean111':s.battle.ocean110?'ocean110':s.battle.duty?.mode||(s.battle.civilianCrossing?'crossing':s.battle.bluewater?'ocean':true)),
   planner:()=>chooseEncounter(show,actions.single),
   single:(seed=1987,outer=false,watch=0,planned=true,offshore=true,helm,chartStart=false)=>{
     const state=startEncounter(seed,outer,watch,planned,offshore,helm)
     inset=true
     start(state)
-    if(offshore)inputs.push([0,state.battle.cargo?.ferry?'kelda151':state.battle.cargo?'kelda147':state.battle.kelda145?'kelda145':state.battle.ocean112?'ocean112':state.battle.ocean111?'ocean111':state.battle.ocean110?'ocean110':state.battle.duty?.mode||(state.battle.civilianCrossing?'crossing':state.battle.bluewater?'ocean':'offshore'),watch*2+Number(outer)])
+    if(offshore)inputs.push([0,state.battle.cargo?.revisions?'kelda155':state.battle.cargo?.ferry?'kelda151':state.battle.cargo?'kelda147':state.battle.kelda145?'kelda145':state.battle.ocean112?'ocean112':state.battle.ocean111?'ocean111':state.battle.ocean110?'ocean110':state.battle.duty?.mode||(state.battle.civilianCrossing?'crossing':state.battle.bluewater?'ocean':'offshore'),watch*2+Number(outer)])
     else if(planned&&(seed!==1987||outer||watch||helm))inputs.push([0,'plan',watch*2+Number(outer)])
     if(helm)inputs[0].push(helm)
     if(state.battle.duty){
@@ -2007,6 +2028,17 @@ const actions={
     actions.brief()
     panel.querySelector('[data-act=close]').focus({preventScroll:true})
     panel.querySelector('.briefBody').scrollTop=0
+  },
+  keepOrders:()=>actions.close(),
+  arrivalWatch:()=>{
+    if(!panel.open||!panel.querySelector('[data-act=arrivalWatch]')||!order(s,'arrivalWatch'))return
+    cancelSeek()
+    paused=true
+    rate=1
+    acc=0
+    stopReason=s.battle.report
+    panel.close()
+    refresh()
   },
   fileDiversion:()=>{
     if(!panel.open||!panel.querySelector('[data-act=fileDiversion]')||!order(s,'fileDiversion'))return
@@ -2486,12 +2518,14 @@ function tick(){
       stopReason=s.battle.lastOwn===s.time?'Sable hit · D for damage control':supportEvent?s.log[0]:'Main crew clear · '+waterReadout(s.battle.own).summary
     }
     if(prefs.assist&&s.battle.drive?.cooldown===60){paused=true;acc=0;stopReason='Drive overheated · cooling'}
-    if(s.battle.cargo?.at===s.time&&prefs.assist&&rate>1&&!paused&&!unlocked(s.battle)){
+    // The first queue report can arrive well after the offer opens.
+    const revisionDue=s.time===watchEnd-30&&s.battle.cargo?.revisions&&!watchIssue(s)
+    if((revisionDue||s.battle.cargo?.at===s.time)&&(prefs.assist||revisionDue&&seeking)&&rate>1&&!paused&&!unlocked(s.battle)){
       cancelSeek()
       rate=1
       paused=true
       acc=0
-      stopReason=s.battle.cargo.message+' Open Brief.'
+      stopReason=revisionDue?'Revised orders available until 06:00. Open Brief.':s.battle.cargo.message+' Open Brief.'
     }
     if(bookingDue(s))offerPilot()
     else if(s.battle.duty?.boardingEndedAt===s.time){

@@ -23,7 +23,8 @@ export const watches=[
   {name:'Extra stores',kits:3,seconds:30}
 ]
 export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=false,helm){
-  const ferry=offshore==='kelda151'
+  const revisions=offshore==='kelda155'
+  const ferry=revisions||offshore==='kelda151'
   const kelda=ferry||offshore==='kelda145'||offshore==='kelda147'
   const mixed=kelda||offshore==='ocean112'
   const duty=!kelda&&mixed&&isWatch(seed)?'sealed':['relief','recall','sealed','berth','queue','slot','exchange'].includes(offshore)?offshore:null
@@ -70,6 +71,7 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
   }
   if(ferry||offshore==='kelda147')s.battle.cargo=newCargo(s.contacts.find(v=>v.id===s.battle.assigned))
   if(ferry)s.battle.cargo.ferry=sailing(seed)
+  if(revisions)s.battle.cargo.revisions=true
   if(watch){
     s.repairs=watches[watch].kits
     s.battle.support.left=watches[watch].seconds

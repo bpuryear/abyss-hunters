@@ -175,14 +175,15 @@ export function runTheatre(s,report,finish,random){
       v.loss=v.kind==='site'?2:Math.min(2,v.loss+stages)
       const endurance=vesselFor(b.c,v.id)?.resilience??2
       v.speed=v.loss===2?0:v.speed*(.2+.15*endurance)
-      if(!b.secured&&b.withdrawnAt==null&&v.id===b.assigned&&v.loss===2&&!['Delivered','Diverted'].includes(b.cargo?.state))b.secured=s.time
+      if(!b.secured&&b.withdrawnAt==null&&b.cargo?.watchAt==null&&v.id===b.assigned&&v.loss===2&&!['Delivered','Diverted'].includes(b.cargo?.state))b.secured=s.time
       log(s,report,v.name+' · '+status(v)+'.'+(b.secured===s.time?' Withdraw via '+s.goal.name+'.':''),'impact')
     }
   }
   if(b.cargo){
     const notice=b.cargo.ferry&&advanceFerry(b.cargo.ferry,b.convoy,s.time)
     if(notice)log(s,report,notice)
-    const message=moveCargo(b.cargo,s.contacts.find(v=>v.id===b.assigned),b.convoy,s.time)
+    const message=moveCargo(b.cargo,s.contacts.find(v=>v.id===b.assigned),b.convoy,s.time,b.withdrawnAt!=null)
+    if(message&&b.cargo.state==='Delivered'&&b.cargo.watchAt!=null&&!unlocked(b))b.secured=s.time
     if(message)log(s,report,message)
   }
   if(!b.duty&&s.time>=b.enemyAt){
@@ -213,7 +214,7 @@ export function runTheatre(s,report,finish,random){
     b.duty.returned=true
     return finish(s,'loss','Sable cleared '+g.name+'. Shore covered the watch. Assignment forfeited.')
   }
-  if(b.plan.seconds===g.hold)return finish(s,'win',b.rival+' objective complete. Sable cleared '+g.name+'.')
+  if(b.plan.seconds===g.hold)return finish(s,'win',(b.cargo?.watchAt!=null?'Arrival watch complete.':b.rival+' objective complete.')+' Sable cleared '+g.name+'.')
   if(s.time>=s.deadline)return finish(s,'loss',unlocked(b)?'Withdrawal window closed.':'Assignment expired.')
 }
 export function nextDay(c,s){

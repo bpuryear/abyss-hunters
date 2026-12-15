@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.155 · [Arrival watch](gap51/watch155.md)** · Broken convoy → 8 → Auto → Extra stores. Open Brief at 05:30 to compare assignments. [Competitive roadmap](gap51/brief.md)
+
 **0.154 · [Exterior and audio measurements](gap51/load154.md)** · [Updated competitive roadmap](gap51/brief.md) · Four crew policies brought the same 112 boats home across 128 starts.
 
 **0.153 · [Sable in low light](gap51/finish153.md)** · Revised 1987 hull reflections and joint shadows. Three matched angles, two rounds of blinded art review.

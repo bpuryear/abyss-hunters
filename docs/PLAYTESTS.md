@@ -2006,3 +2006,7 @@ A second simulation probe used 128 new Sealed starts. Among 62 eligible, the var
 ## 0.154 · What changed an order?
 
 [Four crew rules](gap51/schedule154.md) brought the same 112 of 128 boats home. The timetable and status rules agreed on every order. [Exterior and mixer checks](gap51/load154.md) include a rejected audio change, nine identical image comparisons and a compromised first baseline. All 698 tests passed. The offline build ran with no external requests or script errors. M2 remains untested.
+
+## 0.155 · Arrival watch
+
+[Revised orders and timing study](gap51/watch155.md). At 05:30 the queue rule scored 88 of 128, with the same 118 returns as both fixed policies. Later was better on the timing sample. An automated Chromium run on seed 8 verified neutral focus, keeping orders, accepting, restoring the save, returning and retrying with the full crew budget. The standalone passed without external requests or script errors. All 705 tests passed.

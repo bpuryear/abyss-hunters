@@ -1,3 +1,4 @@
+import {watchStart,watchEnd} from './cargo.js'
 import {unlocked} from './withdrawal.js'
 import {holdClock} from './hold-clock.js'
 import {isPilot} from './permit104.js'
@@ -21,7 +22,12 @@ export function eventReadout(s){
     return {title:'Due 03:00 · '+(recalled(s)?'Outside':'Inside')+' 900 m',text:gap+' m from start'}
   }
   if(b.withdrawnAt!=null&&!b.pending)return {title:'Withdrawal',text:s.goal.name+' · '+s.goal.hold+' s'}
-  if(b.cargo&&!b.pending&&!unlocked(b))return {title:'Kelda · '+b.cargo.state,text:'Brief [W]',cargo:true}
+  if(b.cargo&&!b.pending&&!unlocked(b)){
+    const c=b.cargo
+    if(c.watchAt!=null)return {title:'Arrival watch',text:c.state+' · Brief [W]',cargo:true}
+    const offer=c.revisions&&s.time>=watchStart&&s.time<watchEnd&&['Inbound','Waiting','Resumed'].includes(c.state)
+    return {title:'Kelda · '+c.state,text:offer?'Orders [W] · '+clock(watchEnd-s.time):'Brief [W]',cargo:true}
+  }
   const id=b.committed??b.lastEvent
   const v=s.contacts.find(v=>v.id===id)
   if(!v)return {title:'Torpedoes',text:b.ammo+' aboard'}

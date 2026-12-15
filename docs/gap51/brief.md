@@ -1,16 +1,16 @@
 # Project Abyss · What should change the captain’s mind?
 
-**Desktop roadmap · 0.154** · [Cold Waters study](cold-waters.md) · [Sea Power study](sea-power.md) · [Performance results](load154.md)
+**Desktop roadmap · 0.155** · [Cold Waters study](cold-waters.md) · [Sea Power study](sea-power.md) · [Performance results](load154.md)
 
-**The world can change. The captain still has too few reasons to change orders.** Broken convoy added a second assignment, competing demands on the crew and a ferry with its own schedule. In [35 fresh diversions over two routes](return150.md), filing and withdrawing produced the same return status and time within every pair. Changing the departure route mattered more. Giving players another button did little for the hardest decision.
+**Changing orders now affects mission credit. Returning home is still the same problem.** In [128 paired departures](watch155.md), choosing an assignment from Kelda’s queue status earned 88 credits against 70 for always accepting and 48 for always declining. All policies brought the same 118 boats home at the same times. The freighter’s path never changed.
 
 ## What to build next
 
 | Priority | What we learned | Next experiment and decision |
 |---|---|---|
-| 1 · A choice worth interrupting play for | [Aster](ferry151.md) changed 33 of 128 cargo outcomes. In a [new crew comparison](schedule154.md) all four policies brought home the same 112 boats. Detailed times changed zero orders relative to ferry status. | Keep exact times available in Brief. Give an independent group a reason to abandon its original job. Offer revised orders while the captain can still act. Reject the change if always keeping the original plan performs as well. |
+| 1 · A choice worth interrupting play for | In [Arrival watch](watch155.md) acting at 05:59 earned 52 credits on 64 starts. At 03:00 it earned 33. | Test an early crew commitment that keeps a repair opportunity open at the cost of acting on incomplete information. Reject if waiting still wins everywhere. |
 | 2 · Command during inspection | [Chart framing](views152.md) now survives switching views. A Sea Power screenshot shows simultaneous views. It cannot tell us whether players recover their prior intent. | Compare a persistent revision line with a short list of unresolved decisions. Change the passage hold at 4× during inspection, then deliver a routine ferry update. Randomize order across matched runs. Keep the simpler design only if players recover equally well. Track missed changes, wrong orders and recovery time separately. |
-| 3 · The cost of continuing | [Crew forecasts](crew148.md) and [queued responses](deck149.md) exist. The earlier apparent cost of active repairs included a [test error](return150.md). | Give the captain a revised assignment that competes for a room or crew already committed elsewhere. Compare accepting, continuing and leaving. Require distinct consequences for the boat and group before extending the campaign. |
+| 3 · The cost of continuing | [Crew forecasts](crew148.md) and [queued responses](deck149.md) exist. The earlier apparent cost of active repairs included a [test error](return150.md). | Let the independent group change its plans in response to a visible port disruption. Compare accepting, continuing and leaving. Require distinct consequences for the boat and group before extending the campaign. |
 | Parallel · Readability in motion | [Sable’s finish](finish153.md) was compared against earlier Abyss builds. [Nine stable images](load154.md) check rendering regressions. | Compare motion at matched scale with and without labels. Test recognition of speed and separation. Keep the physical M2 performance test and blinded cross-game comparison open. |
 
 The [original audit](#01--the-0143-baseline--petrel-quick-start) below records the starting point. Its census covers Petrel. Broken convoy is selectable separately. The right column describes proposed tests. The release notes at the end link to completed work.
@@ -98,6 +98,8 @@ Reference material includes [SUBSIM review notes](../COLD_REVIEW.md) for Neal St
 [Prior release decisions](through143.md) · [Historical roadmap](roadmap.md) · [Desktop interface](interface.md) · [World and scale](world.md) · [Performance protocol](../PERFORMANCE.md)
 
 ## Release evidence since the audit
+
+**0.155 · [Arrival watch](watch155.md)**
 
 **0.154 · [Schedule and crew comparison](schedule154.md) · [Exterior and audio measurements](load154.md)**
 

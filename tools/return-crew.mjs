@@ -11,7 +11,7 @@ export function play(base,file,legacy=false){
     assert.ok(order(s,key,value)||key==='repair'&&s.repairing||key==='speed'&&s.targetSpeed===value)
     orders++
   }
-  issue(file?'fileDiversion':'withdraw')
+  if(!b.secured)issue(file?'fileDiversion':'withdraw')
   let restart=false
   while(!s.result&&s.time<s.deadline){
     if(b.own.water>0&&b.support.active<0&&supportState(s,2).available)issue('support',2)
