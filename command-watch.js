@@ -2,7 +2,7 @@ import {clock} from './operations.js'
 import {projectHold,passageWindows} from './passage-window.js'
 import {speedLimit} from './speed-limit.js'
 import {forecast} from './sim.js'
-import {recalled} from './patrol-duty.js'
+import {recalled,pilotOffer,boardingEnd} from './patrol-duty.js'
 
 // The duty check uses the position after movement at exactly 03:00.
 // The chart's five-second samples can miss that tick as the clock advances.
@@ -30,6 +30,8 @@ export function commandWatch(s){
   if(!s.single||!b?.ocean112||b.duty?.mode!=='sealed'||!b.secured||s.result)return
   const schedule=passageWindows(s)
   const {projection,finish,eta,noWindow}=projectHold(s,schedule)
+  if(pilotOffer(s))return {projection,title:'Relief pilot [W]',text:'Wait 2:15 or depart',station:true,tone:'normal'}
+  if(b.duty.boarding==='waiting')return {projection,title:'Boarding · '+(boardingEnd-s.time)+' s',text:'Stay stopped to 05:15',tone:'normal'}
   const lane=b.traffic.diverted?'Outer':'North'
   const helm=b.guided?'Auto':'Manual'
   const limit=speedLimit(s)

@@ -81,10 +81,30 @@ export function dutyEvent(s){
   return (recall?'Recall acknowledged':'Watch handed over')+' · Return via '+s.goal.name+'.'
 }
 
+// A relief pilot is available only during the scheduled dispatch pause.
+export const boardingEnd=315
+export function pilotOffer(s){
+  const b=s.battle
+  return !!(s.single&&b?.ocean112&&b.duty?.mode==='sealed'&&!s.result&&
+    b.secured===180&&s.time===180&&!b.duty.boarding&&!recalled(s)&&
+    !s.repairing&&!s.speed&&!s.targetSpeed&&b.traffic.main.hold!==b.traffic.alternate.hold)
+}
+
 export function updateDuty(s,report,finish){
   if(s.result||!s.battle?.duty)return
   const duty=s.battle.duty
   if(s.battle.secured){
+    if(duty.boarding==='waiting'&&(s.targetSpeed||s.speed||distance(s)>radius||s.time>=boardingEnd)){
+      const aboard=!s.targetSpeed&&!s.speed&&distance(s)<=radius
+      duty.boarding=aboard?'aboard':'cancelled'
+      duty.boardingEndedAt=s.time
+      if(aboard){
+        const b=s.battle
+        b.traffic.main.hold=b.traffic.alternate.hold=b.plan.stops[0].hold=s.goal.hold=12
+      }
+      s.battle.report=aboard?'Pilot aboard · Both holds 12 s · Set speed to depart.':'Boarding cancelled · Original pilot schedule applies.'
+      report(s,s.battle.report)
+    }
     if(duty.mode==='exchange'&&duty.permit==='north'&&s.time===120){
       const seed=s.battle.c.seed
       applySchedule(s,Math.imul(seed^(seed>>>16),0x9e3779b1)<0)
@@ -110,6 +130,8 @@ export function updateDuty(s,report,finish){
 export function dutyText(s){
   const duty=s.battle?.duty
   if(!duty)return ''
+  if(duty.boarding==='waiting')return 'Pilot boarding · Stay stopped until 05:15. Moving cancels.'
+  if(pilotOffer(s))return 'Watch complete · W for pilot or depart now.'
   if(duty.handedAt)return 'Shore took the watch · Hold '+s.goal.name+' for '+s.goal.hold+' s.'
   if(isPilot(duty)&&!duty.permit)return 'Pilot slots · Choose at 01:00 · North 16:45 or Outer 20:15'
   if(s.battle.secured)return 'Return Sable to '+s.goal.name+' · Hold '+s.goal.hold+' s while open.'

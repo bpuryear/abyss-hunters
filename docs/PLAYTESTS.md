@@ -1946,3 +1946,9 @@ At 1440 × 900 High the earlier and revised builds averaged 3.21 and 1.16 callba
 [Opening study and reproduction](gap51/launch-menu.md). Linux Chromium 156. The 0.138 delayed import switched an explicit Chart selection back to the exterior at 00:03 in one recorded run. The new split build held time during a 3.2 second delay in all three cases. Chart remained selected, the ordinary entry opened at zero and advanced, and a pause during import held at zero. This measures the DOM clock and visibility.
 
 The standalone passed keyboard navigation and hit tests at 1280 × 720 and 1920 × 1080, save recovery and cancellation at 1280, and Enter, Space, Chart, resume and return on a controlled clock. 655 Node tests passed. An internal reader of the first revision could name both orders but questioned the duration. A reader of the revised limit could name it but wanted completion criteria. The checkpoint preview still lacks campaign context. No human or M2 result.
+
+## 0.140 · Boarding and the return
+
+[Experiment and paired results](gap51/boarding.md). At 45 and 90 seconds waiting was dominant under simple strategies. At 135 seconds the earlier-estimate policy produced six gains and five losses in 58 fresh eligible departures. A simple conditional rule still won 56. The stronger design gate remains open.
+
+Chromium restored a stopped 03:00 relief watch, opened W, accepted the pilot, paused at 05:15 under compression and switched to North via Q. Cleared at 21:48. The first ending showed the pilot in the summary but omitted the request and boarding from the event log. Both entries now appear and have browser assertions. A reader could match the result to the offer but wanted the original estimate preserved. No model changes.

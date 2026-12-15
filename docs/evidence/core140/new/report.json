@@ -1,0 +1,75 @@
+{
+  "seed": 652733259,
+  "inputs": [
+    [
+      0,
+      "ocean112",
+      0,
+      "auto"
+    ],
+    [
+      0,
+      "divert",
+      null
+    ],
+    [
+      0,
+      "speed",
+      16
+    ],
+    [
+      60,
+      "speed",
+      0
+    ]
+  ],
+  "baseline": false,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "7894ceab298198c86069080abda8e178b5addfc7c1f9cfd2e79399c21ee9c5ff",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "steps": [
+    {
+      "name": "before",
+      "clock": "03:00 / 22:00",
+      "rate": "1",
+      "paused": true,
+      "watch": "RELIEF PILOT [W]\nWait 2:15 or depart\nResume Outer · 16 kn\nA\nDirect to passage\nNORTH · 210 S\nClear · closes 12:54–14:29\n◆ OUTER · 12 S\nCircle clear · Hold starts inside\nCompare routes [Q]"
+    },
+    {
+      "name": "review",
+      "clock": "03:00 / 22:00",
+      "rate": "1",
+      "paused": true,
+      "watch": "RELIEF PILOT [W]\nWait 2:15 or depart\nResume Outer · 16 kn\nA\nDirect to passage\nNORTH · 210 S\nClear · closes 12:54–14:29\n◆ OUTER · 12 S\nCircle clear · Hold starts inside\nCompare routes [Q]",
+      "panel": "Station orders\n03:00 · Watch complete\nTake a relief pilot aboard?\n\nDepart now with the port schedule. North 210 s · Outer 12 s. Fjord can still move the short hold to the other passage.\n\nOr stay stopped until 05:15. Both passages then require 12 uninterrupted seconds, even if Fjord arrives alone. Traffic can reset the hold. The deadline stays at 22:00.\n\nEst. finish\tLeave now\tWith pilot\nNorth\tLate 22:51\t21:48\nOuter\t17:42\t19:57\n\nDirect Auto at 16 kn with clear passages, posted holds and no new damage. Moving cancels boarding. Resume time to board. The clock pauses at completion.\n\nBack · stay stopped\nBoard pilot · 2:15"
+    },
+    {
+      "name": "after",
+      "clock": "05:15 / 22:00",
+      "rate": "16",
+      "paused": true,
+      "watch": "SABLE · AUTO · 0 KN SET\nOuter · No entry by 22:00\nResume Outer · 16 kn\nA\nDirect to passage\nNORTH PASSAGE\nClear · closes 12:54–14:29\n◆ OUTER REACH\nCircle clear · Hold starts inside\nCompare routes [Q]"
+    },
+    {
+      "name": "routes",
+      "clock": "05:15 / 22:00",
+      "rate": "16",
+      "paused": true,
+      "watch": "SABLE · AUTO · 0 KN SET\nOuter · No entry by 22:00\nResume Outer · 16 kn\nA\nDirect to passage\nNORTH PASSAGE\nClear · closes 12:54–14:29\n◆ OUTER REACH\nCircle clear · Hold starts inside\nCompare routes [Q]",
+      "panel": "Compare passages\nPaused 05:15 → Limit 22:00\nCURRENT COURSE\nOuter reach\nNo ETA\n\nCircle clear now\n\nNo entry by 22:00 on current orders.\n\nConvoy timing uncertain\n\nPROPOSED COURSE\nNorth passage\nETA 21:37\n\nClear · closes 12:54–14:29\n\n◆ Hold ends 21:48 · 12 s spare\n\nSwitch order 16 kn.\n\nHold 12 s including entry. Stripes show traffic. No new damage or delays assumed.\n\nEsc keeps paused\nSwitch to North\nKeep course"
+    },
+    {
+      "name": "end",
+      "clock": "21:48 / 22:00",
+      "rate": "32",
+      "paused": false,
+      "watch": "RETURN\nNorth passage\nOn station\nA\nSlowing\n◆ NORTH PASSAGE · HOLD 12/12 S\nNorth passage open\nOUTER REACH\nClear now · Bergen moving away\nCompare routes [Q]",
+      "panel": "Passage cleared\nNORWEGIAN SEA   /   SABLE   /   652733259 · OPEN OCEAN · SEALED ORDERS · NORTH PASSAGE · STANDARD\n21:48 OF 22:00\n\nFINAL · 21:48 Mission complete. Sable cleared North passage after 12 consecutive seconds.\n\nN\nNorth passage\n12/12 s\nRadius 330 m\nStart\nEnd\nSelected\nZones\n2 km\nMISSION RECORD\n01   Sealed orders\nComplete · 03:00\n02   North passage\nClear · 21:48\nPilot aboard · 05:15\nBoth holds · 12 s\nWATCH LOG\n00:00   Under way · You chose Outer reach\n01:00   Relief confirmed · Be within 900 m of start at 03:00.\n02:19   Bergen reports engine trouble.\n03:00   Watch handed over · Return via Outer reach. · You requested a relief pilot\n03:26   Fjord leaves for pilot · Puffin stays with Bergen.\n05:15   Pilot aboard · Both holds 12 s · You chose North passage\n05:33   Bergen reports engine trouble cleared.\n16:07   Bergen entering Outer reach\n18:12   Convoy traffic clear of Outer reach\n21:48   End\nSelected · 21:48\n38 m\nWater 0%\nHull clear\nNorth passage · 12/12 s\n‹ Previous event\nNext event ›\n\nKeep starting passage, helm and repair detail. Battle starts live. Watch starts paused. Orders at 01:00 set your 03:00 position.\n\nRestart from 00:00\nRetry from log\nNew battle\nSealed watch\nTitle screen"
+    }
+  ],
+  "passed": true
+}

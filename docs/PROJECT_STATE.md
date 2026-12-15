@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+0.140 adds an optional pilot at 03:00 for stopped Sealed relief watches. [Comparison](gap51/boarding.md). Opt-in only, v15 replay tests. Estimates separate both choices but a simple rule still wins 56 of 58 checks. Test other speeds and comprehension before broadening.
+
 0.139 shows the opening assignment, keeps vertical keyboard movement in one column and holds game time through the first exterior draw. [Opening study](gap51/launch-menu.md). Next test whether an independent commitment changes what the player chooses before the return. Separate the cost of abandoning that commitment from the cost of returning late. Human first-run comprehension and hardware timing remain open.
 
 0.138 revises near-field particles, light shafts and trim audio. [Water study](gap51/drift.md). Three independent internal reviewers preferred the new water and correctly identified both builds’ moving samples. Human motion perception, audio preference and M2 performance remain unverified. Next test slow turns at several depths and give new players a clearer assignment before launch.

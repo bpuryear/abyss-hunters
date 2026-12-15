@@ -1,0 +1,67 @@
+{
+  "seed": 652733259,
+  "inputs": [
+    [
+      0,
+      "ocean112",
+      0,
+      "auto"
+    ],
+    [
+      0,
+      "divert",
+      null
+    ],
+    [
+      0,
+      "speed",
+      16
+    ],
+    [
+      60,
+      "speed",
+      0
+    ]
+  ],
+  "baseline": false,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "a9a93efbbf1f08bf9b98896b1fad2bd54a9b3651c412a0ea73ddc309a5ca976b",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "steps": [
+    {
+      "name": "before",
+      "clock": "03:00 / 22:00",
+      "rate": "1",
+      "paused": true,
+      "watch": "RELIEF PILOT [W]\nWait 90 s or depart\nResume Outer · 16 kn\nA\nDirect to passage\nNORTH · 210 S\nClear · closes 12:54–14:29\n◆ OUTER · 12 S\nCircle clear · Hold starts inside\nCompare routes [Q]"
+    },
+    {
+      "name": "review",
+      "clock": "03:00 / 22:00",
+      "rate": "1",
+      "paused": true,
+      "watch": "RELIEF PILOT [W]\nWait 90 s or depart\nResume Outer · 16 kn\nA\nDirect to passage\nNORTH · 210 S\nClear · closes 12:54–14:29\n◆ OUTER · 12 S\nCircle clear · Hold starts inside\nCompare routes [Q]",
+      "panel": "Station orders\n03:00 · Watch complete\nTake a relief pilot aboard?\n\nDepart now with the port schedule. North 210 s · Outer 12 s. Fjord can still move the short hold to the other passage.\n\nOr stay stopped until 04:30. Your own pilot guarantees a 12 s hold at either passage. Traffic can still interrupt it. The deadline stays at 22:00.\n\nEst. finish\tLeave now\tWith pilot\nNorth\tLate\t21:03\nOuter\t17:42\t19:12\n\nDirect Auto at 16 kn with clear passages, posted holds and no new damage. Moving cancels boarding. The clock pauses when boarding ends.\n\nKeep orders\nBoard pilot · 90 s"
+    },
+    {
+      "name": "after",
+      "clock": "04:30 / 22:00",
+      "rate": "16",
+      "paused": true,
+      "watch": "SABLE · AUTO · 0 KN SET\nOuter · No entry by 22:00\nResume Outer · 16 kn\nA\nDirect to passage\nNORTH PASSAGE\nClear · closes 12:54–14:29\n◆ OUTER REACH\nCircle clear · Hold starts inside\nCompare routes [Q]"
+    },
+    {
+      "name": "routes",
+      "clock": "04:30 / 22:00",
+      "rate": "16",
+      "paused": true,
+      "watch": "SABLE · AUTO · 0 KN SET\nOuter · No entry by 22:00\nResume Outer · 16 kn\nA\nDirect to passage\nNORTH PASSAGE\nClear · closes 12:54–14:29\n◆ OUTER REACH\nCircle clear · Hold starts inside\nCompare routes [Q]",
+      "panel": "Compare passages\nPaused 04:30 → Limit 22:00\nCURRENT COURSE\nOuter reach\nNo ETA\n\nCircle clear now\n\nNo entry by 22:00 on current orders.\n\nConvoy timing uncertain\n\nPROPOSED COURSE\nNorth passage\nETA 20:52\n\nClear · closes 12:54–14:29\n\n◆ Hold ends 21:03 · 57 s spare\n\nSwitch order 16 kn.\n\nHold 12 s including entry. Stripes show traffic. No new damage or delays assumed.\n\nEsc keeps paused\nSwitch to North\nKeep course"
+    }
+  ],
+  "passed": true
+}

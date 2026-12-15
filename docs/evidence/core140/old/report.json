@@ -1,0 +1,44 @@
+{
+  "seed": 652733259,
+  "inputs": [
+    [
+      0,
+      "ocean112",
+      0,
+      "auto"
+    ],
+    [
+      0,
+      "divert",
+      null
+    ],
+    [
+      0,
+      "speed",
+      16
+    ],
+    [
+      60,
+      "speed",
+      0
+    ]
+  ],
+  "baseline": true,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "9c27d5ad23b8b6fecbe5129903c5acdfa3d373e5a09b6258f0e7b1ffa214d9cf",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "steps": [
+    {
+      "name": "before",
+      "clock": "03:00 / 22:00",
+      "rate": "1",
+      "paused": true,
+      "watch": "SABLE · AUTO · 0 KN SET\nOuter · No entry by 22:00\nResume Outer · 16 kn\nA\nDirect to passage\nNORTH · 210 S\nClear · closes 12:54–14:29\n◆ OUTER · 12 S\nCircle clear · Hold starts inside\nCompare routes [Q]"
+    }
+  ],
+  "passed": true
+}

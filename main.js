@@ -11,7 +11,7 @@ import './watch-history.css'
 import {watchHistory} from './watch-history.js'
 import './slot-offer.css'
 import {offerMarkup,bookingDue} from './slot-offer.js'
-import {dutyText,dutyEvent} from './patrol-duty.js'
+import {dutyText,dutyEvent,pilotOffer} from './patrol-duty.js'
 import {formationGuide,fixedFormation,fitsFormation,resumeFormation} from './formation.js'
 import {yieldNearOuter,resumedOutlook} from './passage-window.js'
 import {comparePassages,passageMarkup,needsPassageReview} from './passage-review.js'
@@ -32,7 +32,7 @@ import {record,saveBattle,loadBattle,retryAt,pilotDrill,holdDrill,stormDrill,cre
 let inputs=[],replacement=null
 function order(state,key,value){
   const accepted=simulateOrder(state,key,value)
-  if(state?.single&&(!['card','beat','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','handover'].includes(key)||accepted))record(inputs,state,key,value)
+  if(state?.single&&(!['card','beat','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover'].includes(key)||accepted))record(inputs,state,key,value)
   if(['guide','heading','divert'].includes(key))plotting=false
   return accepted
 }
@@ -1947,8 +1947,10 @@ const actions={
     panel.close()
     refresh()
   },
-  handover:()=>{
-    if(!panel.open||!$('stationReview')||!order(s,'handover'))return
+  takePilot:()=>actions.stationChoice('takePilot'),
+  handover:()=>actions.stationChoice('handover'),
+  stationChoice:key=>{
+    if(!panel.open||!$('stationReview')||!order(s,key))return
     cancelSeek()
     paused=true
     acc=0
@@ -2384,9 +2386,14 @@ function tick(){
     }
     if(prefs.assist&&s.battle.drive?.cooldown===60){paused=true;acc=0;stopReason='Drive overheated · cooling'}
     if(bookingDue(s))offerPilot()
-    else if(s.battle.duty&&(s.time===60||s.time===180&&(!s.battle.secured||s.battle.secured===180)||s.time>180&&s.battle.secured===s.time)){
+    else if(s.battle.duty?.boardingEndedAt===s.time){
       cancelSeek()
-      stopReason=dutyEvent(s)
+      stopReason=s.battle.report
+      paused=true
+      acc=0
+    }else if(s.battle.duty&&(s.time===60||s.time===180&&(!s.battle.secured||s.battle.secured===180)||s.time>180&&s.battle.secured===s.time)){
+      cancelSeek()
+      stopReason=pilotOffer(s)?dutyText(s):dutyEvent(s)
       paused=true
       acc=0
     }

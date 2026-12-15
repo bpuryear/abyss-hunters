@@ -32,6 +32,7 @@ export function reviewFrame(s){
     routeReset:b.holdResetAt===s.time-1,trafficClosed:!!blocked(s),
     ternClosed:escortAt(s,b.traffic.diverted?'alternate':'main'),
     gate:g.name,hold:b.plan.seconds,required:g.hold,passage:returnState(s),secure:b.secured||0,
+    ...(b.duty?.boarding?{boarding:b.duty.boarding}:{}),
     ...(b.duty?.handedAt?{handedAt:b.duty.handedAt,returned:!!b.duty.returned}:{}),
     trend:water.trend,water:m.water&&!water.percent?'<1':water.percent,
     ...(b.lastOwn>=0&&m.rooms?{crew:{active:b.support.active,left:b.support.left,progress:b.support.progress.slice(),rooms:m.rooms.slice()}}:{}),
@@ -111,7 +112,11 @@ export function reviewMarkup(s,frames,departure=''){
   const b=s.battle
   let detail='<div><span>Repair kits left</span><b>'+s.repairs+'</b></div>'
   const handed=b.duty?.handedAt
-  if(handed){
+  if(b.duty?.boarding==='aboard'){
+    detail='<div><span>Pilot aboard · 05:15</span><b>Both holds · 12 s</b></div>'
+  }else if(b.duty?.boarding==='cancelled'){
+    detail='<div><span>Boarding cancelled</span><b>'+clock(b.duty.boardingEndedAt)+'</b></div>'
+  }else if(handed){
     detail='<div><span>Shore pilot on watch</span><b>Both holds · 210 s</b></div>'
   }else if(b.ocean112&&b.duty){
     if(b.transfer){
@@ -212,6 +217,10 @@ export function bindReview(panel,frames,retry){
     // retrying the surrender still lets the captain keep the watch.
     const following=frames[i+1]
     if(following?.handedAt===f.time)notes.push('Watch surrendered to shore pilot · Both holds 210 s')
+    if(!f.boarding&&following?.boarding)notes.push('You requested a relief pilot')
+    if(f.boarding&&prev?.boarding!==f.boarding&&f.boarding!=='waiting'){
+      notes.push(f.boarding==='aboard'?'Pilot aboard · Both holds 12 s':'Boarding cancelled')
+    }
     notes.push(...crewNotes(prev,f,following))
     if(f.convoy)notes.push(f.pilotChange??f.convoy)
     const changed=following&&f.alternate!==following.alternate

@@ -1,0 +1,6097 @@
+{
+  "source": "xorshift32 0xb195d0d1",
+  "draws": 128,
+  "relief": 58,
+  "method": "Busy draws, relief only. Auto 16 kn to initial short lane, stop at 60 s. Leave at 180 s or take pilot and wait to 315 s. Order 16 kn Auto. Gains are wins only after taking the pilot, losses only after leaving immediately. Estimate takes the earlier clear-water forecast in that column, North if tied. Best fixed is hindsight success on either fixed lane per arm. Stay uses the original short lane. Review uses north123, starting toward the short lane at departure (North on ties), reconsidering only at transfer. No further crew actions.",
+  "summary": {
+    "estimate": {
+      "leaveWins": 50,
+      "pilotWins": 51,
+      "gain": 6,
+      "loss": 5,
+      "both": 45,
+      "neither": 2,
+      "gains": [
+        2956640937,
+        3709862775,
+        1520978145,
+        475436385,
+        4025339733,
+        2524433013
+      ],
+      "losses": [
+        2374223166,
+        1043956920,
+        3578711856,
+        2241992346,
+        1081645530
+      ]
+    },
+    "bestFixed": {
+      "leaveWins": 58,
+      "pilotWins": 51,
+      "gain": 0,
+      "loss": 7,
+      "both": 51,
+      "neither": 0,
+      "gains": [],
+      "losses": [
+        2374223166,
+        2510977545,
+        1043956920,
+        3578711856,
+        2241992346,
+        4288515189,
+        1081645530
+      ]
+    },
+    "review": {
+      "leaveWins": 54,
+      "pilotWins": 45,
+      "gain": 0,
+      "loss": 9,
+      "both": 45,
+      "neither": 4,
+      "gains": [],
+      "losses": [
+        3112222578,
+        2374223166,
+        1043956920,
+        3578711856,
+        2921210454,
+        2241992346,
+        1846510404,
+        2192442372,
+        1081645530
+      ]
+    },
+    "stay": {
+      "leaveWins": 50,
+      "pilotWins": 45,
+      "gain": 5,
+      "loss": 10,
+      "both": 40,
+      "neither": 3,
+      "gains": [
+        2956640937,
+        3709862775,
+        1520978145,
+        475436385,
+        4025339733
+      ],
+      "losses": [
+        3112222578,
+        3038750898,
+        2374223166,
+        1043956920,
+        3578711856,
+        2241992346,
+        1846510404,
+        2192442372,
+        1081645530,
+        4253813982
+      ]
+    },
+    "north": {
+      "leaveWins": 41,
+      "pilotWins": 45,
+      "gain": 12,
+      "loss": 8,
+      "both": 33,
+      "neither": 5,
+      "gains": [
+        2956640937,
+        328457922,
+        1936600143,
+        581268513,
+        464196723,
+        4155741453,
+        1148636754,
+        236162589,
+        263725062,
+        1520978145,
+        2637110187,
+        1514375271
+      ],
+      "losses": [
+        3112222578,
+        2374223166,
+        3578711856,
+        2241992346,
+        3709862775,
+        1846510404,
+        475436385,
+        2192442372
+      ]
+    },
+    "outer": {
+      "leaveWins": 42,
+      "pilotWins": 44,
+      "gain": 9,
+      "loss": 7,
+      "both": 35,
+      "neither": 7,
+      "gains": [
+        3112222578,
+        2642281887,
+        3709862775,
+        1846510404,
+        475436385,
+        2067142638,
+        97251567,
+        4025339733,
+        2192442372
+      ],
+      "losses": [
+        3038750898,
+        1904710401,
+        2510977545,
+        1043956920,
+        4288515189,
+        1081645530,
+        4253813982
+      ]
+    }
+  },
+  "rows": [
+    {
+      "seed": 2956640937,
+      "initial": "north",
+      "north": {
+        "now": 1146,
+        "later": 1281
+      },
+      "outer": {
+        "now": 1302,
+        "later": 1238
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 186,
+          "required": 210,
+          "transfer": 611
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1104,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": 611
+        },
+        "review": {
+          "lane": "outer",
+          "switched": 611,
+          "result": "win",
+          "time": 1269,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": 611
+        },
+        "wins": [
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 186,
+          "required": 210,
+          "transfer": 611
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1281,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1239,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1281,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1239,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 3112222578,
+      "initial": "north",
+      "north": {
+        "now": 1230
+      },
+      "outer": {
+        "now": 1368,
+        "later": 1305
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1230,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 162,
+          "required": 210,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1230,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1230,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1305,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1305,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 328457922,
+      "initial": "outer",
+      "north": {
+        "now": 1359,
+        "later": 1296
+      },
+      "outer": {
+        "now": 1025,
+        "later": 1160
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 171,
+          "required": 210,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1025,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1025,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1025,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1296,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1160,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1296,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1160,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 1936600143,
+      "initial": "outer",
+      "north": {
+        "now": 1359,
+        "later": 1296
+      },
+      "outer": {
+        "now": 1057,
+        "later": 1192
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 171,
+          "required": 210,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1057,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1057,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1057,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1296,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1192,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1296,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1192,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 2642281887,
+      "initial": "north",
+      "north": {
+        "now": 1000,
+        "later": 1135
+      },
+      "outer": {
+        "now": 1382,
+        "later": 1318
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1000,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 148,
+          "required": 210,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1000,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1000,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1135,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1319,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1135,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1135,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 1217557206,
+      "initial": "outer",
+      "north": {
+        "now": 1198,
+        "later": 1135
+      },
+      "outer": {
+        "now": 1150,
+        "later": 1285
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1198,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 210,
+          "required": 210,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1150,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1150,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1150,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1135,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1285,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1135,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1135,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 1199736996,
+      "initial": "north",
+      "north": {
+        "now": 1146,
+        "later": 1281
+      },
+      "outer": {
+        "now": 1282,
+        "later": 1218
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1146,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1282,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 210,
+          "required": 210,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1146,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1146,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1281,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1219,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1281,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1219,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 3554661633,
+      "initial": "north",
+      "north": {
+        "now": 1146,
+        "later": 1281
+      },
+      "outer": {
+        "now": 1307,
+        "later": 1244
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1146,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1307,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 210,
+          "required": 210,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1146,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1146,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1281,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1244,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1281,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1244,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 3705900513,
+      "initial": "north",
+      "north": {
+        "now": 1146,
+        "later": 1281
+      },
+      "outer": {
+        "now": 1300,
+        "later": 1237
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1146,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1300,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 210,
+          "required": 210,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1146,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1146,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1281,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1237,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1281,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1237,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 3038750898,
+      "initial": "outer",
+      "north": {
+        "now": 1290,
+        "later": 1227
+      },
+      "outer": {
+        "now": 1200
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1290,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 210,
+          "required": 210,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1200,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1200,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1200,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1227,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1227,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1227,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 2604249975,
+      "initial": "north",
+      "north": {
+        "now": 904,
+        "later": 1039
+      },
+      "outer": {
+        "now": 1284,
+        "later": 1221
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 921,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1284,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 210,
+          "required": 210,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 921,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 921,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1039,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1221,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1039,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1039,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 2359917231,
+      "initial": "north",
+      "north": {
+        "now": 934,
+        "later": 1069
+      },
+      "outer": {
+        "now": 1302,
+        "later": 1238
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1132,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 210,
+          "required": 210,
+          "transfer": 611
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1104,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": 611
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1132,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 210,
+          "required": 210,
+          "transfer": 611
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1132,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 210,
+          "required": 210,
+          "transfer": 611
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1069,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1239,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1069,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1069,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 1904710401,
+      "initial": "north",
+      "north": {
+        "now": 1105,
+        "later": 1240
+      },
+      "outer": {
+        "now": 1459
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1303,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 210,
+          "required": 210,
+          "transfer": 643
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1261,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": 643
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1303,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 210,
+          "required": 210,
+          "transfer": 643
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1303,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 210,
+          "required": 210,
+          "transfer": 643
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1240,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1240,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1240,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 2374223166,
+      "initial": "north",
+      "north": {
+        "now": 1240
+      },
+      "outer": {
+        "now": 1409
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1240,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 121,
+          "required": 210,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1240,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1240,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 2510977545,
+      "initial": "north",
+      "north": {
+        "now": 1231
+      },
+      "outer": {
+        "now": 1399
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 101,
+          "required": 210,
+          "transfer": 643
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1201,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": 643
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 101,
+          "required": 210,
+          "transfer": 643
+        },
+        "wins": [
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 101,
+          "required": 210,
+          "transfer": 643
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 345236097,
+      "initial": "outer",
+      "north": {
+        "now": 1123,
+        "later": 1060
+      },
+      "outer": {
+        "now": 1049,
+        "later": 1184
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1149,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 210,
+          "required": 210,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1049,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1049,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1049,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1060,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1184,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1060,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1060,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 1043956920,
+      "initial": "outer",
+      "north": {
+        "now": 1461
+      },
+      "outer": {
+        "now": 1188,
+        "later": 1323
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 69,
+          "required": 210,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1188,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1188,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1188,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 9,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 9,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 3578711856,
+      "initial": "north",
+      "north": {
+        "now": 1221
+      },
+      "outer": {
+        "now": 1399
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1221,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 131,
+          "required": 210,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1221,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1221,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 3085148202,
+      "initial": "outer",
+      "north": {
+        "now": 1120,
+        "later": 1057
+      },
+      "outer": {
+        "now": 1049,
+        "later": 1184
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1134,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 210,
+          "required": 210,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1049,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1049,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1049,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1057,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1184,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1057,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1057,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 2921210454,
+      "initial": "outer",
+      "north": {
+        "now": 1444
+      },
+      "outer": {
+        "now": 1136,
+        "later": 1271
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 86,
+          "required": 210,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1136,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1136,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1136,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1271,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1271,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 581268513,
+      "initial": "outer",
+      "north": {
+        "now": 1381,
+        "later": 1318
+      },
+      "outer": {
+        "now": 1103,
+        "later": 1238
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 149,
+          "required": 210,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1103,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1103,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1103,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1318,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1238,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1318,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1238,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 284417799,
+      "initial": "outer",
+      "north": {
+        "now": 1133,
+        "later": 1069
+      },
+      "outer": {
+        "now": 1031,
+        "later": 1166
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 935,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": 611
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1291,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 210,
+          "required": 210,
+          "transfer": 611
+        },
+        "review": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1291,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 210,
+          "required": 210,
+          "transfer": 611
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1291,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 210,
+          "required": 210,
+          "transfer": 611
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1070,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1166,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1070,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1070,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 3677808447,
+      "initial": "outer",
+      "north": {
+        "now": 1361,
+        "later": 1298
+      },
+      "outer": {
+        "now": 1083,
+        "later": 1218
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1163,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": 611
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1281,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 210,
+          "required": 210,
+          "transfer": 611
+        },
+        "review": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1281,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 210,
+          "required": 210,
+          "transfer": 611
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1281,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 210,
+          "required": 210,
+          "transfer": 611
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1298,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1218,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1298,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1218,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 1614224973,
+      "initial": "north",
+      "north": {
+        "now": 921,
+        "later": 1056
+      },
+      "outer": {
+        "now": 1275,
+        "later": 1211
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 939,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1275,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 210,
+          "required": 210,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 939,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 939,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1056,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1212,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1056,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1056,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 2241992346,
+      "initial": "north",
+      "north": {
+        "now": 1232
+      },
+      "outer": {
+        "now": 1399
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1232,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 131,
+          "required": 210,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1232,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1232,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 464196723,
+      "initial": "outer",
+      "north": {
+        "now": 1360,
+        "later": 1297
+      },
+      "outer": {
+        "now": 1073,
+        "later": 1208
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 170,
+          "required": 210,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1073,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1073,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1073,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1297,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1208,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1297,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1208,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 3862952856,
+      "initial": "outer",
+      "north": {
+        "now": 1232,
+        "later": 1169
+      },
+      "outer": {
+        "now": 1169,
+        "later": 1304
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1232,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 210,
+          "required": 210,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1169,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1169,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1169,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1169,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1304,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1169,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1169,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 350914740,
+      "initial": "north",
+      "north": {
+        "now": 1076,
+        "later": 1211
+      },
+      "outer": {
+        "now": 1411
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1076,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 119,
+          "required": 210,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1076,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1076,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1211,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1211,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1211,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 4155741453,
+      "initial": "outer",
+      "north": {
+        "now": 1359,
+        "later": 1296
+      },
+      "outer": {
+        "now": 1070,
+        "later": 1205
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 171,
+          "required": 210,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1100,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1100,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1100,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1296,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1205,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1296,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1205,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 1148636754,
+      "initial": "outer",
+      "north": {
+        "now": 1362,
+        "later": 1299
+      },
+      "outer": {
+        "now": 1093,
+        "later": 1228
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 168,
+          "required": 210,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1093,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1093,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1093,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1299,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1228,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1299,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1228,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 236162589,
+      "initial": "outer",
+      "north": {
+        "now": 1359,
+        "later": 1296
+      },
+      "outer": {
+        "now": 1067,
+        "later": 1202
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 171,
+          "required": 210,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1067,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1067,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1067,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1296,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1202,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1296,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1202,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 3709862775,
+      "initial": "outer",
+      "north": {
+        "now": 1456
+      },
+      "outer": {
+        "now": 1157,
+        "later": 1292
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1258,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": 643
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 175,
+          "required": 210,
+          "transfer": 643
+        },
+        "review": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 175,
+          "required": 210,
+          "transfer": 643
+        },
+        "wins": [
+          "north"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 175,
+          "required": 210,
+          "transfer": 643
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1292,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1292,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 263725062,
+      "initial": "outer",
+      "north": {
+        "now": 1359,
+        "later": 1296
+      },
+      "outer": {
+        "now": 1079,
+        "later": 1214
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 171,
+          "required": 210,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1079,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1079,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1079,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1296,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1214,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1296,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1214,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 1799380869,
+      "initial": "outer",
+      "north": {
+        "now": 1359,
+        "later": 1296
+      },
+      "outer": {
+        "now": 1096,
+        "later": 1231
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1161,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": 611
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1304,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 210,
+          "required": 210,
+          "transfer": 611
+        },
+        "review": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1304,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 210,
+          "required": 210,
+          "transfer": 611
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1304,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 210,
+          "required": 210,
+          "transfer": 611
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1296,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1231,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1296,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1231,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 1515338577,
+      "initial": "outer",
+      "north": {
+        "now": 1154,
+        "later": 1090
+      },
+      "outer": {
+        "now": 1058,
+        "later": 1193
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1154,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 210,
+          "required": 210,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1058,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1058,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1058,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1091,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1193,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1091,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1091,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 1846510404,
+      "initial": "north",
+      "north": {
+        "now": 1223
+      },
+      "outer": {
+        "now": 1379,
+        "later": 1315
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1223,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 151,
+          "required": 210,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1223,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1223,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1316,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1316,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 1520978145,
+      "initial": "north",
+      "north": {
+        "now": 1146,
+        "later": 1281
+      },
+      "outer": {
+        "now": 1259,
+        "later": 1196
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 186,
+          "required": 210,
+          "transfer": 611
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1069,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": 611
+        },
+        "review": {
+          "lane": "outer",
+          "switched": 611,
+          "result": "win",
+          "time": 1232,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": 611
+        },
+        "wins": [
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 186,
+          "required": 210,
+          "transfer": 611
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1281,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1196,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1281,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1196,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 3243115398,
+      "initial": "north",
+      "north": {
+        "now": 1109,
+        "later": 1244
+      },
+      "outer": {
+        "now": 1449
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1109,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 81,
+          "required": 210,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1109,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1109,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1244,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1244,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1244,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 475436385,
+      "initial": "outer",
+      "north": {
+        "now": 1450
+      },
+      "outer": {
+        "now": 1167,
+        "later": 1302
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1252,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": 643
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 165,
+          "required": 210,
+          "transfer": 643
+        },
+        "review": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 165,
+          "required": 210,
+          "transfer": 643
+        },
+        "wins": [
+          "north"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 165,
+          "required": 210,
+          "transfer": 643
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1302,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1302,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 2337176958,
+      "initial": "outer",
+      "north": {
+        "now": 1154,
+        "later": 1090
+      },
+      "outer": {
+        "now": 1058,
+        "later": 1193
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1154,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 210,
+          "required": 210,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1058,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1058,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1058,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1091,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1193,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1091,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1091,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 2067142638,
+      "initial": "north",
+      "north": {
+        "now": 984,
+        "later": 1119
+      },
+      "outer": {
+        "now": 1326,
+        "later": 1262
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 984,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 204,
+          "required": 210,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 984,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 984,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1119,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1263,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1119,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1119,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 97251567,
+      "initial": "north",
+      "north": {
+        "now": 1019,
+        "later": 1154
+      },
+      "outer": {
+        "now": 1381,
+        "later": 1318
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1019,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 149,
+          "required": 210,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1019,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1019,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1154,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1318,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1154,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1154,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 2637110187,
+      "initial": "outer",
+      "north": {
+        "now": 1376,
+        "later": 1313
+      },
+      "outer": {
+        "now": 1083,
+        "later": 1218
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 154,
+          "required": 210,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1083,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1083,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1083,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1313,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1218,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1313,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1218,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 3245828418,
+      "initial": "north",
+      "north": {
+        "now": 1166,
+        "later": 1301
+      },
+      "outer": {
+        "now": 1317,
+        "later": 1253
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1166,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1317,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 210,
+          "required": 210,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1166,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1166,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1301,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1254,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1301,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1254,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 1836980964,
+      "initial": "north",
+      "north": {
+        "now": 1101,
+        "later": 1236
+      },
+      "outer": {
+        "now": 1468
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1101,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 62,
+          "required": 210,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1101,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1101,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1236,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1236,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1236,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 727848060,
+      "initial": "outer",
+      "north": {
+        "now": 1137,
+        "later": 1074
+      },
+      "outer": {
+        "now": 1040,
+        "later": 1175
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1137,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 210,
+          "required": 210,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1040,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1040,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1040,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1074,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1175,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1074,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1074,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 1837423626,
+      "initial": "north",
+      "north": {
+        "now": 937,
+        "later": 1072
+      },
+      "outer": {
+        "now": 1265,
+        "later": 1202
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 948,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1265,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 210,
+          "required": 210,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 948,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 948,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1072,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1202,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1072,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1072,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 4025339733,
+      "initial": "outer",
+      "north": {
+        "now": 1191,
+        "later": 1128
+      },
+      "outer": {
+        "now": 1121,
+        "later": 1256
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 993,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": 611
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 205,
+          "required": 210,
+          "transfer": 611
+        },
+        "review": {
+          "lane": "north",
+          "switched": 611,
+          "result": "win",
+          "time": 1188,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": 611
+        },
+        "wins": [
+          "north"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 205,
+          "required": 210,
+          "transfer": 611
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1128,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1256,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1128,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1128,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 2524433013,
+      "initial": "outer",
+      "north": {
+        "now": 1312,
+        "later": 1249
+      },
+      "outer": {
+        "now": 1229
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1114,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": 643
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 103,
+          "required": 210,
+          "transfer": 643
+        },
+        "review": {
+          "lane": "north",
+          "switched": 643,
+          "result": "win",
+          "time": 1277,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": 643
+        },
+        "wins": [
+          "north"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 103,
+          "required": 210,
+          "transfer": 643
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1249,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1249,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1249,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 159534120,
+      "initial": "outer",
+      "north": {
+        "now": 1128,
+        "later": 1065
+      },
+      "outer": {
+        "now": 1058,
+        "later": 1193
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1188,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 210,
+          "required": 210,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1058,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1058,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1058,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1065,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1193,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1065,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1065,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 3060399321,
+      "initial": "outer",
+      "north": {
+        "now": 1359,
+        "later": 1296
+      },
+      "outer": {
+        "now": 1107,
+        "later": 1242
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1161,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": 644
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1305,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 210,
+          "required": 210,
+          "transfer": 644
+        },
+        "review": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1305,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 210,
+          "required": 210,
+          "transfer": 644
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1305,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 210,
+          "required": 210,
+          "transfer": 644
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1296,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1242,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1296,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1242,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 1514375271,
+      "initial": "outer",
+      "north": {
+        "now": 1359,
+        "later": 1296
+      },
+      "outer": {
+        "now": 1066,
+        "later": 1201
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 171,
+          "required": 210,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1066,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1066,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1066,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1296,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1201,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1296,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1201,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 2192442372,
+      "initial": "north",
+      "north": {
+        "now": 1224
+      },
+      "outer": {
+        "now": 1348,
+        "later": 1284
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1224,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 182,
+          "required": 210,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1224,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1224,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1285,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1285,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 2092472229,
+      "initial": "north",
+      "north": {
+        "now": 1010,
+        "later": 1145
+      },
+      "outer": {
+        "now": 1325,
+        "later": 1262
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1208,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 210,
+          "required": 210,
+          "transfer": 611
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1127,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": 611
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1208,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 210,
+          "required": 210,
+          "transfer": 611
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1208,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 210,
+          "required": 210,
+          "transfer": 611
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1145,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1262,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1145,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1145,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 4288515189,
+      "initial": "north",
+      "north": {
+        "now": 1211
+      },
+      "outer": {
+        "now": 1410
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 121,
+          "required": 210,
+          "transfer": 643
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1212,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": 643
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 121,
+          "required": 210,
+          "transfer": 643
+        },
+        "wins": [
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 121,
+          "required": 210,
+          "transfer": 643
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 1527941979,
+      "initial": "north",
+      "north": {
+        "now": 980,
+        "later": 1115
+      },
+      "outer": {
+        "now": 1354,
+        "later": 1291
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1178,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 210,
+          "required": 210,
+          "transfer": 611
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1156,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": 611
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1178,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 210,
+          "required": 210,
+          "transfer": 611
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1178,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 210,
+          "required": 210,
+          "transfer": 611
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1115,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1291,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1115,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1115,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 1081645530,
+      "initial": "outer",
+      "north": {
+        "now": 1455
+      },
+      "outer": {
+        "now": 1198
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 75,
+          "required": 210,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1198,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1198,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1198,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    },
+    {
+      "seed": 4253813982,
+      "initial": "outer",
+      "north": {
+        "now": 1291,
+        "later": 1227
+      },
+      "outer": {
+        "now": 1239
+      },
+      "leave": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1291,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 210,
+          "required": 210,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1239,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1239,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north",
+          "outer"
+        ],
+        "estimate": {
+          "lane": "outer",
+          "switched": null,
+          "result": "win",
+          "time": 1239,
+          "reason": "Sealed orders objective complete. Sable cleared Outer reach.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      },
+      "pilot": {
+        "north": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1228,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "outer": {
+          "lane": "outer",
+          "switched": null,
+          "result": "loss",
+          "time": 1320,
+          "reason": "Withdrawal window closed.",
+          "credit": 0,
+          "required": 12,
+          "transfer": null
+        },
+        "review": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1228,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        },
+        "wins": [
+          "north"
+        ],
+        "estimate": {
+          "lane": "north",
+          "switched": null,
+          "result": "win",
+          "time": 1228,
+          "reason": "Sealed orders objective complete. Sable cleared North passage.",
+          "credit": 12,
+          "required": 12,
+          "transfer": null
+        }
+      }
+    }
+  ]
+}
