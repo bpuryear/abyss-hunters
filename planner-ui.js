@@ -1,3 +1,4 @@
+import {drawOcean,featuredOcean,isWatch} from './ocean-choice.js'
 import './planner-duty.css'
 import {pilotTimes} from './return-pilot.js'
 import {openCrossing} from './late-crossing.js'
@@ -7,6 +8,8 @@ import {clock} from './operations.js'
 
 const picks=[97,197,92]
 export function chooseEncounter(show,launch){
+  let sealed=false
+  const remembered=[1,15]
   let chosenOuter=false,watch=0,size='ocean',chosenHelm,duty='crossing'
   const departure=()=>size==='crossing'&&['slot','exchange'].includes(duty)
     ?{slot:true,outer:false,helm:'auto'}
@@ -14,6 +17,7 @@ export function chooseEncounter(show,launch){
   show('Plan single battle',`<div id="planner">
     <div class="planStamp">Norwegian Sea　/　1987
       <span class="planScale" role="group" aria-label="Scenario">
+        <span>Scenario</span>
         <button data-size="ocean">Open ocean</button>
         <button data-size="crossing">Convoy crossing</button>
         <button data-size="drill">Coastal drill</button>
@@ -41,7 +45,12 @@ export function chooseEncounter(show,launch){
         <div id="sailingNote" aria-live="polite"></div>
       </section>
       <section>
-        <h3>Featured encounters</h3>
+        <div id="assignment" role="group" aria-label="Open ocean assignment">
+          <span>Assignment</span>
+          <button data-brief="battle">Standard battle</button>
+          <button data-brief="watch">Sealed watch</button>
+        </div>
+        <h3 id="featuredHeading">Featured encounters</h3>
         <div class="planOptions">${picks.map(seed=>'<button data-preset="'+seed+'">'+planFor(seed).weather+'<small>#'+seed+'</small></button>').join('')}</div>
         <div class="planEntry"><label for="encounterNumber">Encounter</label><input id="encounterNumber" inputmode="numeric" autocomplete="off" value="1" aria-describedby="planError"><button id="drawPlan">Random</button></div>
         <div id="planError" role="alert" hidden>Enter a number from 0 to 4294967295.</div>
@@ -63,7 +72,7 @@ export function chooseEncounter(show,launch){
   const root=document.getElementById('planner')
   const get=q=>root.querySelector(q)
   const field=get('#encounterNumber'),go=get('[data-act=launchPlan]')
-  function update(){
+  function update(commit=true){
     const {slot,outer,helm}=departure()
     get('[data-helm=manual]').disabled=slot
     get('[data-route=outer]').disabled=slot
@@ -87,14 +96,23 @@ export function chooseEncounter(show,launch){
       '90s shared. Budget covers all three jobs. One kit aboard.',
       '30s shared. Choose Stores or Quarters. Workshop needs 15s more.'
     ][watch]
-    const calm=get('[data-preset]')
-    const pick=size==='crossing'?145:size==='ocean'?1:picks[0]
-    calm.dataset.preset=String(pick)
-    calm.querySelector('small').textContent='#'+pick
-    const gale=root.querySelectorAll('[data-preset]')[2]
-    gale.dataset.preset=size==='ocean'?'15':String(picks[2])
-    gale.querySelector('small').textContent=size==='ocean'?'Watch #15':'#'+picks[2]
     const seed=parseEncounter(field.value)
+    get('#assignment').hidden=size!=='ocean'
+    get('#featuredHeading').hidden=size==='ocean'
+    if(size==='ocean'&&seed!==null){
+      sealed=isWatch(seed)
+      if(commit)remembered[Number(sealed)]=seed
+    }
+    for(const el of root.querySelectorAll('[data-brief]')){
+      el.setAttribute('aria-pressed',String(seed!==null&&sealed===(el.dataset.brief==='watch')))
+    }
+    const presets=size==='ocean'?featuredOcean(sealed):size==='crossing'?[145,197,92]:picks
+    root.querySelectorAll('[data-preset]').forEach((el,i)=>{
+      el.dataset.preset=String(presets[i])
+      el.querySelector('small').textContent='#'+presets[i]
+    })
+    get('#drawPlan').textContent=size==='ocean'?(sealed?'Roll watch':'Roll battle'):'Random'
+    get('#drawPlan').title=size==='ocean'?'Another '+(sealed?'sealed watch':'standard battle'):'Random encounter'
     go.disabled=seed===null
     field.setAttribute('aria-invalid',String(go.disabled))
     get('#planError').hidden=!go.disabled
@@ -146,9 +164,18 @@ export function chooseEncounter(show,launch){
   for(const el of root.querySelectorAll('[data-size]'))el.onclick=()=>{size=el.dataset.size;update()}
   for(const el of root.querySelectorAll('[data-helm]'))el.onclick=()=>{if(!departure().slot)chosenHelm=el.dataset.helm;update()}
   get('#openCrossing').onclick=openCrossing
-  field.oninput=update
+  // Intermediate digits can refer to the other assignment.
+  field.oninput=()=>update(false)
+  field.onchange=()=>update()
   field.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go.click()}}
-  get('#drawPlan').onclick=()=>{field.value=crypto.getRandomValues(new Uint32Array(1))[0];update()}
+  for(const el of root.querySelectorAll('[data-brief]'))el.onclick=()=>{
+    field.value=remembered[Number(el.dataset.brief==='watch')]
+    update()
+  }
+  get('#drawPlan').onclick=()=>{
+    field.value=size==='ocean'?drawOcean(sealed,parseEncounter(field.value)):crypto.getRandomValues(new Uint32Array(1))[0]
+    update()
+  }
   for(const el of root.querySelectorAll('[data-preset]'))el.onclick=()=>{field.value=el.dataset.preset;update()}
   for(const el of root.querySelectorAll('[data-route]'))el.onclick=()=>{if(!departure().slot)chosenOuter=el.dataset.route==='outer';update()}
   for(const el of root.querySelectorAll('[data-watch]'))el.onclick=()=>{watch=Number(el.dataset.watch);update()}

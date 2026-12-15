@@ -1798,3 +1798,11 @@ The earlier report held the scene. A report inside the roster leaves the clock a
 ## 0.115 · Delay and pilot decision
 
 [Matched saved excerpts](gap51/consequence.md) compare the 0.114 live report with conditional and final hold times. The alternative of simply showing a delay timer left an independent reader unable to connect Fjord to North. The first revision lacked a named destination and late outcome. Adding those lines initially pushed the event text below the visible area. Tightened short desktop spacing and added a panel scroll assertion. Five new regression tests cover conditional and final reports, save replay, protected holds and actual occupancy. 590 Node tests passed, as did production, offline and standalone checks. The 96 unattended starts describe observed world events only.
+
+## 0.116 · Choose the next assignment
+
+[Assignment trial](gap51/choice.md). The first two readers chose scenario controls on the old and first revised screens. A fresh reader identified the assignment and reroll controls once both groups were labeled. A debrief reader still confused the assignment with the initial pause. Added the watch decision time to the final caption. No human preference measurement.
+
+The planner check used a stale viewport in its first coordinate assertion after resizing to 1920. The harness now reads the current viewport. The release run exercised 30 random draws, typeahead through an intermediate watch number, invalid input, planner focus and 1024 × 600, 1280 × 720 and 1920 × 1080 layouts. The title test also exercised six viewport sizes. The planner now commits typed numbers when editing finishes to avoid overwriting the other assignment with a partial number. Unit tests check unsigned bounds, uniform draw exclusions, actual weather categories, both passage choices and journal round trips.
+
+593 tests, production build, offline package and standalone Chromium passed. The final offline run finished #15 at 18:21, started standard #336533986 on Auto North, then opened watch #4250988831 paused. Neither follow-up was played through. Opening choices and replayability are separate claims.

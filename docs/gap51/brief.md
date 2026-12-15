@@ -6,7 +6,7 @@
 
 ## Three findings that change the plan
 
-1. **The main assignment still repeats.** [64 of 96 planner starts](../evidence/core112/openings.json) still named Petrel. The other 32 used a watch assignment. The title shortcut starts the same #1987 battle every time. Test whether a new player finds the alternative and voluntarily starts another patrol.
+1. **The main assignment still repeats.** [64 of 96 planner starts](../evidence/core112/openings.json) still named Petrel. The other 32 used a watch assignment. The title shortcut starts the same #1987 battle every time. The [new planner](choice.md) explicitly separates the assignment from weather. Compare [the old route into play](../evidence/core116/old/battle.jpg) and [the new route](../evidence/core116/launch/battle.jpg). Test whether a new player finds the alternative and voluntarily starts another patrol.
 2. **A repeatable answer can masquerade as depth.** Port schedules reversed the only successful standard route in [18 of 96 paired departures](exchange.md). Yet taking the larger displayed margin won all 96 playable departures. Further changes to the countdown have low priority.
 3. **A crew choice changes the boat. Its effect on success remains open.** A dry boat and a third kit were competing outcomes in [Crew drill](crew.md). In [five full follow-ups](after.md), three crews kept the boat afloat to the deadline. All five failed the assignment. None spent the extra kit.
 

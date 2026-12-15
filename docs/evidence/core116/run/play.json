@@ -1,0 +1,55 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "f966a05b4b678022c7c9b79806d23bebe1edc01ccde2247ff1d80285fbbdbc45",
+  "steps": [
+    {
+      "time": "01:00",
+      "alert": "PAUSED · Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+      "mode": "N"
+    },
+    {
+      "time": "03:00",
+      "alert": "PAUSED · Recall acknowledged · Return via North passage.",
+      "mode": "N"
+    },
+    {
+      "time": "03:20",
+      "alert": "PAUSED · Bergen reports engine trouble.\nReport [I]Follow Bergen",
+      "mode": "N"
+    },
+    {
+      "time": "04:21",
+      "alert": "PAUSED · Fjord leaves for pilot · Puffin stays with Bergen.\nReport [I]Follow Fjord",
+      "mode": "N"
+    },
+    {
+      "time": "06:24",
+      "alert": "PAUSED · Bergen reports engine trouble cleared.\nReport [I]Follow Bergen",
+      "mode": "N"
+    },
+    {
+      "time": "07:30",
+      "alert": "PAUSED · Heavy seas building. Stay at least 15 m below.",
+      "mode": "N"
+    },
+    {
+      "time": "09:43",
+      "alert": "PAUSED · Bergen within 1.8 km of Outer reach · Compare routes",
+      "mode": "N"
+    },
+    {
+      "time": "10:43",
+      "alert": "PAUSED · Fjord arrived · Pilot moved · North 12 s · Outer 210 s",
+      "mode": "N"
+    }
+  ],
+  "errors": [],
+  "note": "Sealed watch · Orders at 01:00\nAt 03:00 be inside or outside the 900 m ring as ordered.\nNorth 210 s · Outer 12 s · Limit 22:00\nHolds swap if Fjord arrives alone by 11:00.",
+  "overflow": [
+    0,
+    0
+  ],
+  "result": "Passage cleared\nNORWEGIAN SEA   /   SABLE   /   15 · OPEN OCEAN · SEALED ORDERS · NORTH PASSAGE · STANDARD\n18:21 OF 22:00\n\nFINAL · 18:21 Mission complete. Sable cleared North passage after 12 consecutive seconds.\n\nN\nNorth passage\n12/12 s\nRadius 330 m\nStart\nEnd\nSelected\nZones\n2 km\nMISSION RECORD\n01   Sealed orders\nComplete · 03:00\n02   North passage\nClear · 18:21\nFjord solo · 10:43\nHold 210 → 12 s\nWATCH LOG\n00:00   Under way\n01:00   Recall · Handover cancelled. Be beyond 900 m from start at 03:00.\n03:00   Recall acknowledged · Return via North passage.\n03:20   Bergen reports engine trouble.\n04:21   Fjord leaves for pilot · Puffin stays with Bergen.\n06:24   Bergen reports engine trouble cleared.\n10:43   Fjord arrived · Pilot moved · North 12 s · Outer 210 s\n16:50   Bergen entering Outer reach\n18:06   Convoy traffic clear of Outer reach\n18:21   End\nSelected · 18:21\n38 m\nWater 0%\nHull clear\nNorth passage · 12/12 s\n‹ Previous event\nNext event ›\n\nNew departures keep your starting passage, helm and repair detail. Battle starts live. Sealed watch starts paused.\n\nRestart from 00:00\nRetry from log\nNew battle\nSealed watch\nTitle screen",
+  "next": "Single battle paused\n\nEncounter 140572664 · 00:00\nDeparture · Open ocean · North passage · Standard · auto helm\n\nSave battleNew conditionsSettingsRestart battleReturn to titleResume",
+  "watch": "Single battle paused\n\nEncounter 1379735013 · 00:00\nDeparture · Open ocean · Sealed orders · North passage · Standard\n\nSave battleNew conditionsSettingsRestart battleReturn to titleResume"
+}

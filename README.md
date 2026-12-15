@@ -1,34 +1,36 @@
 # Project Abyss
 
+**0.116 · Choose patrol** · Open ocean → Standard battle or Sealed watch. Each assignment offers three weather presets. Roll another encounter or type an exact number. [Comparison and playthrough](docs/gap51/choice.md) · [Roadmap](docs/gap51/brief.md).
+
 **0.115 · Passage changes** · In Open ocean, choose Convoy → Report → Fjord. The panel explains when an independent arrival changes your return holds. [Delay and deadline](docs/gap51/consequence.md) · [Roadmap](docs/gap51/brief.md).
 
 **0.114 · Live reports** · Open ocean → Convoy → Report → Bergen. Choose Off to hide it. Tab out of the selector for game shortcuts. [Comparison](docs/gap51/inspection.md) · [Roadmap](docs/gap51/brief.md).
 
 **0.113 · Inspect and return** · After framing a civilian on Chart or inspecting a ship from a fixed formation, press R to restore the previous view. [Desktop comparison](docs/gap51/inspection.md) · [Roadmap](docs/gap51/brief.md).
 
-**0.112 · Sealed watch** · Plan battle → Gale · Watch #15 → North → Auto. Press N for orders. [Complete patrol](docs/gap51/watch.md) · [Competitive roadmap](docs/gap51/brief.md).
+**0.112 · Sealed watch** · Choose patrol → Sealed watch → Gale #15 → North → Auto. Press N for orders. [Complete patrol](docs/gap51/watch.md) · [Competitive roadmap](docs/gap51/brief.md).
 
-**0.111 · Return pilot** · Plan battle → #1 → Auto. Compare routes when Fjord leaves and when the pilot moves. [Test results](docs/gap51/return.md) · [Roadmap](docs/gap51/brief.md).
+**0.111 · Return pilot** · Choose patrol → #1 → Auto. Compare routes when Fjord leaves and when the pilot moves. [Test results](docs/gap51/return.md) · [Roadmap](docs/gap51/brief.md).
 
 **0.110 · Open ocean** · Chart → Next event. Inspect Bergen at 02:12 and Fjord at 03:30 with I. [Roadmap](docs/gap51/brief.md) · [Convoy results](docs/gap51/sailing.md).
 
 **0.109 · Crew debrief** · In a single battle, choose an earlier support order in the final watch log. Retry before that order or inspect the crew and mission records at the same time. [Current comparison and priorities](docs/gap51/brief.md) · [Five crew outcomes](docs/gap51/after.md).
 
-**0.108 · Crew drill** · Plan battle → Crew drill · 03:03. Compare Stores with Quarters, then press K to inspect held work, flooding and the remaining crew time. [Play both paths](docs/gap51/crew.md).
+**0.108 · Crew drill** · Choose patrol → Crew drill · 03:03. Compare Stores with Quarters, then press K to inspect held work, flooding and the remaining crew time. [Play both paths](docs/gap51/crew.md).
 
-**0.107 · Pilot exchange** · Plan battle → Convoy crossing → Exchange. Book North at 01:00 and review both passages at 02:00. Try encounters 70018 and 70019. [Trial and roadmap](docs/gap51/exchange.md).
+**0.107 · Pilot exchange** · Choose patrol → Convoy crossing → Exchange. Book North at 01:00 and review both passages at 02:00. Try encounters 70018 and 70019. [Trial and roadmap](docs/gap51/exchange.md).
 
 **0.106 · Depth orders** · Press K during a single battle. Compare the gold order with the green depth trace. Click Reached to see when Sable got there. [Study and next priorities](docs/gap51/depth.md).
 
 **0.105 · Watch history** · In a single battle press K. Click a report or the depth trace to inspect Sable at an earlier second. Latest returns to now. [Desktop comparison](docs/gap51/history.md).
 
-**0.104 · Pilot slots** · Choose Plan battle → Convoy crossing → Pilot slots. Compare 70001 and 70019 using the [booking guide and trial results](docs/gap51/slots.md).
+**0.104 · Pilot slots** · Choose patrol → Convoy crossing → Pilot slots. Compare 70001 and 70019 using the [booking guide and trial results](docs/gap51/slots.md).
 
-**0.103 · Bergen watch** · Plan battle → Convoy crossing → Bergen → Auto → Outer reach. Enter 159 and follow the [late watch](docs/gap51/bergen.md).
+**0.103 · Bergen watch** · Choose patrol → Convoy crossing → Bergen → Auto → Outer reach. Enter 159 and follow the [late watch](docs/gap51/bergen.md).
 
 **0.102 · Formation view** · [Current roadmap](docs/gap51/next.md) · [Compare the water](docs/gap51/water.md). Try Convoy crossing 371. In the fixed formation view compare the three ships from 03:06 to 03:16.
 
-**0.101 · Sealed orders** · Plan battle → Convoy crossing → Sealed orders. Choose Auto and Outer reach, then Begin patrol. Press N for the next event. Read the 01:00 dispatch before committing to the 03:00 position. [Play the comparison](docs/gap51/dispatch.md).
+**0.101 · Sealed orders** · Choose patrol → Convoy crossing → Sealed orders. Choose Auto and Outer reach, then Begin patrol. Press N for the next event. Read the 01:00 dispatch before committing to the 03:00 position. [Play the comparison](docs/gap51/dispatch.md).
 
 **0.100 · Retry a decision** · In a single battle debrief, select an earlier event or drag the timeline and press **Retry from**. The chart opens paused before the orders you gave at that second. **H** changes helm size, **O** toggles the sidebar and **M** changes the exterior inset. Single battles remember those layout choices in this browser. [Current priorities](docs/gap51/priorities.md).
 
@@ -40,7 +42,7 @@
 
 **0.96 · Convoy crossing** · Press **↓**, then **Enter** from the default title selection for a random crossing. Start paused with standard crew and Outer reach selected. **Space** runs the clock and **N** advances to the next event. Read the [updated competitive findings](docs/gap51/current.md) and [verification](docs/PLAYTESTS.md#096--random-crossing).
 
-**Plan battle → Passage trial** opens The Late Crossing, a turn-based design experiment separate from the real-time encounter. Read the [competitive study](docs/gap51/roadmap.md) and [test notes](docs/gap51/trial.md).
+**Choose patrol → Passage trial** opens The Late Crossing, a turn-based design experiment separate from the real-time encounter. Read the [competitive study](docs/gap51/roadmap.md) and [test notes](docs/gap51/trial.md).
 
 **0.95 · Compare pump choices** · Press **B** after a breach, then **Shift+D** to see support access. Each closed room’s pump button previews its opening time. The forecast underneath describes the current priority. The first line of each room label shows local overflow. The second shows water in the linked main compartment. [Comparison and tests](docs/PLAYTESTS.md#095--compare-pump-choices)
 
@@ -70,17 +72,17 @@
 
 **0.82 · Formation view** · In the Gale 92 crossing below, select External → Convoy → View formation. Press L or choose Hide labels. At 01:00 the rough water crosses the lower-right ship. At 02:00 look near the upper ship. Press L again to restore labels. The roster can follow a vessel either way. A fresh encounter starts with labels visible.
 
-**0.81 · Moving seas** · Plan battle → Convoy crossing → Gale #92 → Outer reach → Auto → Begin battle. In External, choose Convoy and follow Fjord. Starting at 00:37 the ship slows as rougher water passes south. Watch Bergen at 02:00 and Puffin at 03:00. Press I for the ship histories. New Gale crossing saves require 0.81 or later. Loading or retrying an older crossing keeps the old weather rules.
+**0.81 · Moving seas** · Choose patrol → Convoy crossing → Gale #92 → Outer reach → Auto → Begin battle. In External, choose Convoy and follow Fjord. Starting at 00:37 the ship slows as rougher water passes south. Watch Bergen at 02:00 and Puffin at 03:00. Press I for the ship histories. New Gale crossing saves require 0.81 or later. Loading or retrying an older crossing keeps the old weather rules.
 
 **0.80 · Review crew** · When a crew forecast appears in Compare routes, choose **Review crew** or press D. Shift+D opens the support deck. The clock holds while you review. Escape or Back to comparison recalculates the routes. Pump orders take effect immediately and return to the comparison. A confirmed repair sends you to the helm. Use D from the helm for live inspection.
 
 **0.79 · Crew forecast** · At the 06:06 warning in Crossing 163 below, open **Compare routes**. Under the current course, check water after a minute, entry and the earliest possible end of an uninterrupted hold. A dash means no estimate and a question mark means uncertain traffic. A loss time assumes existing leaks and no further damage. Repair costs one kit and leaves the speed order at zero. The preview assumes you set the prior speed again at the time shown. Use Review crew to give orders. The proposed route uses existing crew orders.
 
-**0.78 · Scheduled transit** · Plan battle → Convoy crossing → enter **163** → Outer reach → Begin battle. Press V for the chart and N for the 06:06 warning. Compare routes shows an expected delay for Fjord. Keep course and press N again. At 06:54 the delay ends and you can check the updated crossing. Press B to start the pumps here to stay afloat long enough to see Bergen enter at 13:24 and clear at 14:30 under default conditions. Pumping limits speed to 4 kn. This exercise tests the forecast and does not guarantee passage.
+**0.78 · Scheduled transit** · Choose patrol → Convoy crossing → enter **163** → Outer reach → Begin battle. Press V for the chart and N for the 06:06 warning. Compare routes shows an expected delay for Fjord. Keep course and press N again. At 06:54 the delay ends and you can check the updated crossing. Press B to start the pumps here to stay afloat long enough to see Bergen enter at 13:24 and clear at 14:30 under default conditions. Pumping limits speed to 4 kn. This exercise tests the forecast and does not guarantee passage.
 
 **0.77 · Passage timing** · In Convoy crossing, open **Compare routes** at the proximity warning. Each strip runs from the paused clock to the deadline. Stripes show traffic and the diamond marks when a continuous hold could finish. The entry second counts. Credit requires the objective and 12 uninterrupted seconds inside. Current flooding can put the finish out of reach. The warning covers the next 60 seconds of existing leaks and crew orders. Recheck after a change of speed, traffic or damage. Escape keeps your course.
 
-**0.76 · Variable sailings** · Plan battle → Convoy crossing → enter **97** → Outer reach → Begin battle. Press V for the chart and N to advance between events. With unchanged orders, Bergen enters at 12:40 and leaves at 14:38. In encounter **145**, engine trouble slows the group. The encounter number fixes the sailing, even when you change route or crew. Retry repeats it. Random draws another encounter. Older Crossing saves keep their original schedule and show “classic” in the pause menu. New Crossing saves require 0.76 or later. Open ocean retains its original breakdown.
+**0.76 · Variable sailings** · Choose patrol → Convoy crossing → enter **97** → Outer reach → Begin battle. Press V for the chart and N to advance between events. With unchanged orders, Bergen enters at 12:40 and leaves at 14:38. In encounter **145**, engine trouble slows the group. The encounter number fixes the sailing, even when you change route or crew. Retry repeats it. Random draws another encounter. Older Crossing saves keep their original schedule and show “classic” in the pause menu. New Crossing saves require 0.76 or later. Open ocean retains its original breakdown.
 
 **0.75 · Convoy delays** · Open Convoy in the exterior view. When a ship yields, select the amber timer to inspect the delay. The timer includes deceleration. The green notice gives the time that ship finished yielding and stays for 30 seconds of game time unless another ship needs to yield. Press I to review recent activity later. Check the separate passage indicator to see whether the route is clear.
 
@@ -88,9 +90,9 @@
 
 **0.72 · Flooding decisions** · Open Chart when a compartment leaks. With a free main crew and a kit, the hull panel compares continuous pumping with a full repair. Each forecast uses the current leaks and assigned support for up to 60 seconds, excluding future incidents. The pump limit is 4 kn. A repair stops pumps and engines for 60 seconds and consumes one kit. Set speed again afterward. Changing **Repair priority** updates the expected benefit without committing a repair. **Crew choice** picks the worst damage at completion.
 
-**0.71 · Passage traffic** · Choose **Plan battle → Convoy crossing → Calm #145 → Outer reach**. Press **V** for Chart. Use **N** to advance through events. At 09:03, open **Compare routes** to see how far Bergen is from the circle and when Sable could reach each passage. Escape keeps your orders. “Inside” describes Sable's position. “Clear now” describes traffic at the current time. The hold stays locked until step one is complete. Once eligible, stay inside for 12 consecutive clear seconds. An interruption resets progress.
+**0.71 · Passage traffic** · Choose **Choose patrol → Convoy crossing → Calm #145 → Outer reach**. Press **V** for Chart. Use **N** to advance through events. At 09:03, open **Compare routes** to see how far Bergen is from the circle and when Sable could reach each passage. Escape keeps your orders. “Inside” describes Sable's position. “Clear now” describes traffic at the current time. The hold stays locked until step one is complete. Once eligible, stay inside for 12 consecutive clear seconds. An interruption resets progress.
 
-**0.70 · Departure orders** · Open **Plan battle**. North defaults to Manual at 9 kn and Outer to Auto at 16 kn. Choose a helm explicitly to keep it while changing passage or scenario. Mint shows up to six minutes of projected travel under the opening order. Gold shows the direct line. The button times assume a constant 16 kn. The forecast includes the initial turn and acceleration, and excludes later incidents and new orders. Reaching a circle does not complete the objective or the hold. Try Auto North in Open ocean with encounter 9, then 0, to see both kinds of closure warning. Saves with an explicit helm choice require 0.70 or later.
+**0.70 · Departure orders** · Open **Choose patrol**. North defaults to Manual at 9 kn and Outer to Auto at 16 kn. Choose a helm explicitly to keep it while changing passage or scenario. Mint shows up to six minutes of projected travel under the opening order. Gold shows the direct line. The button times assume a constant 16 kn. The forecast includes the initial turn and acceleration, and excludes later incidents and new orders. Reaching a circle does not complete the objective or the hold. Try Auto North in Open ocean with encounter 9, then 0, to see both kinds of closure warning. Saves with an explicit helm choice require 0.70 or later.
 
 **0.69 · Crew time** · At the Coastal drill breach, press **D** and compare Workshop with Quarters. The cost column shows crew time now and after the proposed job. “Or” means either job fits individually. “And” means both fit if the rooms stay open. You must assign each follow-up yourself. The forecast shows when a new kit arrives. The header shows the kits aboard now.
 
@@ -112,9 +114,9 @@
 
 **Compare routes** is available in Convoy crossing. Enter 118 and choose Outer reach. On the chart press **N** at each stop until 08:46, when Bergen comes within 1.8 km of the circle. Select **Compare routes**. The gold track previews the alternative, and the dotted track shows the current course. The chart temporarily frames both circles, Sable and nearby civilian traffic. The tracks show up to six minutes. Each entry estimate uses the battle clock, and the difference compares estimated entry times before any delays. Escape keeps your course. Confirming clears W1 and any partial hold, then changes the helm order. A ship near the passage can pass outside the circle.
 
-**Plan battle → Convoy crossing** adds a real-time scenario. Try Calm № 145 → Outer reach → Begin battle. Press **V** for the chart and **N** to advance from event to event. Bergen enters the circle at 15:42 and clears at 16:07 in an untouched run. A civilian in the circle interrupts the 12-second hold. Entry time alone cannot tell you when the passage will be clear. Some voyages pass outside the circle. The initial objective still applies.
+**Choose patrol → Convoy crossing** adds a real-time scenario. Try Calm № 145 → Outer reach → Begin battle. Press **V** for the chart and **N** to advance from event to event. Bergen enters the circle at 15:42 and clears at 16:07 in an untouched run. A civilian in the circle interrupts the 12-second hold. Entry time alone cannot tell you when the passage will be clear. Some voyages pass outside the circle. The initial objective still applies.
 
-**Open ocean** is the default new encounter. The chart fits a 40 × 26 km area and the mission clock allows 22 minutes. Choose **Coastal drill** for the earlier short scenario. **Plan battle** offers all three scenarios. The green track projects six minutes, while the passage ETA in Open ocean looks through the deadline. **Next event** advances at 32× and pauses when the log changes or you arrive.
+**Open ocean** is the default new encounter. The chart fits a 40 × 26 km area and the mission clock allows 22 minutes. Choose **Coastal drill** for the earlier short scenario. **Choose patrol** offers all three scenarios. The green track projects six minutes, while the passage ETA in Open ocean looks through the deadline. **Next event** advances at 32× and pauses when the log changes or you arrive.
 
 In Open ocean and Convoy crossing, **Convoy** in External switches the camera to three civilian ships. Pick a name to follow it. Click the convoy on the chart or exterior inset, click an individual civilian at closer zoom, or press **I** to inspect current reports. The clock holds while the sheet is open. Select a row to read its status, speed and distance. **Recent activity** lists the last eight observed states of that ship, newest first. Scroll for older entries. Radio reports in the Watch log are separate. **Follow** changes the exterior camera. **Back** or **Esc** leaves the current camera and orders alone. In Open ocean encounter 1987, check near 03:20 to see Bergen struggling, Puffin matching its pace and Fjord slowing down. Click the grouped incident alert to pause at 1×. Click **Sable** to return. Camera changes leave your orders intact.
 
@@ -122,7 +124,7 @@ To judge separation, choose **Convoy → Bergen**, press **V** for the chart and
 
 Try **Next event** at departure in encounter 1987. At 02:12, **View Bergen** opens the ship camera while time stays paused. The engine trouble clears at 05:33. To skip these stops, clear **Next event · Stop for engine reports** in Settings. The reports remain in Watch log and the debrief. On smaller desktop windows, click the Watch log header to open the entries.
 
-Compare encounters 97 and 197 in **Plan battle**. The nearer passage changes between them. Open ocean saves from 0.41 retain their original layout. Version 0.42 creates new Open ocean saves that require 0.42 or later.
+Compare encounters 97 and 197 in **Choose patrol**. The nearer passage changes between them. Open ocean saves from 0.41 retain their original layout. Version 0.42 creates new Open ocean saves that require 0.42 or later.
 
 **Damage control** now pins the crew assignment and remaining time to the compartment. A separate color marks the room being inspected. Both crews are listed on Main when both have orders.
 
@@ -140,7 +142,7 @@ A cyan line on the chart and camera inset shows how far the timed scene has prog
 
 Choose **Single battle** for a live, repeatable Norwegian Sea encounter. It opens in External with a chart inset. **Space** pauses, **V** changes view, **O** folds orders and **Esc** lets you restart. Choose **Save battle** from Esc or **Save and leave** under Return to title. **Continue single battle** restores the last manual checkpoint paused on the chart. Press Space to continue. Patrols and campaigns keep their own saves. If another tab is saving, Single battle keeps your current session open. Review the existing checkpoint before retrying. Use the same browser profile and file location. Private browsing, moving the HTML or clearing site data may lose access.
 
-**Plan battle** beside Single battle opens the chart before departure. Try Calm 97, Settled 197 or Gale 92, enter a number from 0 to 4294967295, or roll Random. The chart measures to each center. The passage buttons estimate time to the near edge at a constant 16 kn, ignoring turns, acceleration and delays. By default North starts with manual helm and Outer starts assisted at 16 kn. Select either helm to override these defaults. The repair detail trades kits for support time. Standard has 2 kits and 60 seconds, Extra hands 1 and 90, Extra stores 3 and 30. Workshop needs 45 seconds to make another kit. **Retry same conditions** restores your original departure choices.
+**Choose patrol** beside Open ocean opens the chart before departure. For Standard battle try Calm 1, Settled 197 or Gale 92. Enter a number from 0 to 4294967295 or use Roll battle. The chart measures to each center. The passage buttons estimate time to the near edge at a constant 16 kn, ignoring turns, acceleration and delays. By default North starts with manual helm and Outer starts assisted at 16 kn. Select either helm to override these defaults. The repair detail trades kits for support time. Standard has 2 kits and 60 seconds, Extra hands 1 and 90, Extra stores 3 and 30. Workshop needs 45 seconds to make another kit. **Restart from 00:00** restores your original departure choices.
 
 **Add waypoint** on the Single battle chart previews a course through W1. In Open ocean, click the chart to compare entry times while the clock is held. The gold proposal and dotted current track show the next six minutes. The review sits over the sidebar or, with the panel folded, over the helm. New waypoints default to 16 kn or your higher speed order. Select another speed row before confirming to override that default. **Keep course** or Escape discards the proposal. The same review applies to moving or removing W1. Coastal drill keeps the single-click order. Drag to pan. **Move W1** replaces it, **Esc** cancels editing, and **Direct** skips W1. Manual steering or changing the passage clears W1. You can adjust speed after plotting. A repair stop requires a new speed order.
 

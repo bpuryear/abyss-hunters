@@ -1,3 +1,4 @@
+import {drawOcean} from './ocean-choice.js'
 import {convoyImpact} from './convoy-impact.js'
 import {isPilot} from './permit104.js'
 import './watch-history.css'
@@ -1065,6 +1066,16 @@ function replay(){
   }
   start(s.battle?sortie(s.battle.c,s.battle.index):s.operation?nextPatrol({...s.operation.prior,result:'win'},s.operation.refit):create(s.seed))
 }
+function departureButtons(){
+  return button('shuffleBattle','New battle')+button('nextWatch','Sealed watch')
+}
+// Reroll the assignment while keeping the original departure orders, even
+// when the boat changed passages or reassigned crew during the last patrol.
+function newDeparture(sealed){
+  const [,mode,code,helm]=inputs[0]
+  const seed=drawOcean(sealed,s.battle.c.seed)
+  actions.single(seed,!!(code%2),Math.floor(code/2),true,mode,helm)
+}
 function dock(){
   pending=s?.operation?{...s.operation.prior,result:'win'}:port
   if(!pending)return home()
@@ -1091,7 +1102,9 @@ function summary(){
   const won=s.result==='win'
   if(s.single){
     show(won?'Passage cleared':s.battle.duty&&!s.battle.secured&&s.time>=180?'Orders missed':s.hull?'Time expired':'Sable lost',
-      reviewMarkup(s,review,departure())+'<div class="reviewActions">'+button('replay','Restart from 00:00')+'<button id="retryMoment" disabled title="Select an earlier second to resume before orders at that moment. Your save stays unchanged.">Retry from log</button>'+button('shuffleBattle','New conditions')+button('home','Title screen')+'</div>','')
+      reviewMarkup(s,review,departure())+
+      (s.battle.ocean112?'<p class="nextBrief">Keep starting passage, helm and repair detail. Battle starts live. Watch starts paused. Orders at 01:00 set your 03:00 position.</p>':'')+
+      '<div class="reviewActions">'+button('replay','Restart from 00:00')+'<button id="retryMoment" disabled title="Select an earlier second to resume before orders at that moment. Your save stays unchanged.">Retry from log</button>'+(s.battle.ocean112?departureButtons():button('shuffleBattle','New conditions'))+button('home','Title screen')+'</div>','')
     $('reason').textContent=outcomeLine(s,review)
     bindReview(panel,review,frame=>{
       const restored=retryAt(s,inputs,frame)
@@ -1436,7 +1449,8 @@ const actions={
     actions.single(seed,true,0,true,'crossing',undefined,true)
   },
   ocean:()=>actions.single(1987,false,0,true,'ocean112'),
-  shuffleBattle:()=>actions.single(crypto.getRandomValues(new Uint32Array(1))[0],false,0,true,s.battle.ocean112?'ocean112':s.battle.ocean111?'ocean111':s.battle.ocean110?'ocean110':s.battle.duty?.mode||(s.battle.civilianCrossing?'crossing':s.battle.bluewater?'ocean':true)),
+  nextWatch:()=>newDeparture(true),
+  shuffleBattle:()=>s.battle.ocean112?newDeparture(false):actions.single(crypto.getRandomValues(new Uint32Array(1))[0],false,0,true,s.battle.ocean111?'ocean111':s.battle.ocean110?'ocean110':s.battle.duty?.mode||(s.battle.civilianCrossing?'crossing':s.battle.bluewater?'ocean':true)),
   planner:()=>chooseEncounter(show,actions.single),
   single:(seed=1987,outer=false,watch=0,planned=true,offshore=true,helm,chartStart=false)=>{
     const state=startEncounter(seed,outer,watch,planned,offshore,helm)
@@ -1590,7 +1604,7 @@ const actions={
   menu:()=>show(s.single?'Single battle paused':'Patrol paused',(s.single?'<p>Encounter '+s.battle.c.seed+' · '+clock(s.time)+'<br>Departure · '+departure()+'</p>'+button('saveBattle','Save battle')+button('newBattle','New conditions'):button('save','Save patrol'))+button('settings','Settings')+button('restart',s.single?'Restart battle':'Restart patrol')+button('quit','Return to title'),'Resume'),
   close:()=>{if(settleSheet()&&!returnFromCrew())panel.close()},
   save:()=>{const ok=savePatrol(s);sound.cue('save');show(ok?'Patrol saved':'Storage unavailable',ok?'Continue from the title screen on this browser.':'The patrol is still running.','Back to patrol')},
-  newBattle:()=>show('Change conditions?',button('shuffleBattle','Leave this battle and start another'),'Cancel'),
+  newBattle:()=>s.battle.ocean112?show('Leave this patrol?', '<p>Keep the starting passage, repair detail and helm settings. A new battle starts live. A sealed watch starts paused with orders at 01:00. Unsaved progress will be lost.</p>'+departureButtons(),'Cancel'):show('Change conditions?',button('shuffleBattle','Leave this battle and start another'),'Cancel'),
   restart:()=>show(s.single?'Restart battle?':'Restart patrol?',button('replay','Discard current run and restart'),'Cancel'),
   quit:()=>show(s.single?'Leave battle?':'Leave patrol?',button('home','Leave without saving')+(s.single?button('leaveBattle','Save and leave'):button('saveHome','Save and leave')),'Cancel'),
   home,saveHome:()=>savePatrol(s)?home():actions.save(),

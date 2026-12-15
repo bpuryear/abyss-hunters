@@ -24,3 +24,12 @@
   #panel #planner .planGrid button,#panel #planner .planFooter button{padding-block:5px}
   #panel #planner #crewScope{min-height:0;margin-top:4px}
 }
+#assignment:not([hidden]){display:flex;gap:5px;margin-bottom:6px}
+#panel #planner #assignment button{padding:6px 2px;font-weight:600}
+@media(max-height:675px){
+  #panel #planner #assignment button{padding-block:3px}
+  #planner #assignment{margin-bottom:4px}
+}
+#assignment>span,.planScale>span{align-self:center;margin-right:5px;font:600 12px var(--display);text-transform:uppercase;letter-spacing:.08em;color:#374c47}
+#planner .planEntry #drawPlan{font-size:13px}
+#panel .nextBrief{font:500 13px/1.3 var(--display);margin:9px 0 0;color:#243835}

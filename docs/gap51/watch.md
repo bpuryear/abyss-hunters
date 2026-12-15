@@ -4,7 +4,7 @@
 
 ## Play through the change
 
-In Plan battle, choose **Gale · Watch #15**, North passage and Auto. Open the [plan](../evidence/core112/plan.jpg). The dotted circle covers 900 metres. The position at exactly 03:00 matters. Press N to advance to [the 01:00 order](../evidence/core112/orders.jpg). In this departure the watch is recalled. Stay outside the circle at 03:00. Compare [the handover](../evidence/core112/handover.jpg) with [the pilot transfer](../evidence/core112/pilot.jpg).
+In Choose patrol, select **Sealed watch → Gale #15**, North passage and Auto. Open the [plan](../evidence/core112/plan.jpg). The dotted circle covers 900 metres. The position at exactly 03:00 matters. Press N to advance to [the 01:00 order](../evidence/core112/orders.jpg). In this departure the watch is recalled. Stay outside the circle at 03:00. Compare [the handover](../evidence/core112/handover.jpg) with [the pilot transfer](../evidence/core112/pilot.jpg).
 
 The port has one pilot for Sable. A separate appointment for Fjord determines whether that pilot changes passages. Fjord arrives alone at 10:43, seventeen seconds before its appointment. North’s hold falls from 210 seconds to 12. A late arrival leaves the original terms in place. A clearance already under way is protected.
 

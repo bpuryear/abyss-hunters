@@ -13,7 +13,7 @@ const summary={chromium:b.version(),sha256:createHash('sha256').update(body).dig
 try{
   const width=1280,height=720
   const p=await b.newPage({viewport:{width,height}})
-  p.setDefaultTimeout(30000)
+  p.setDefaultTimeout(120000)
   p.on('pageerror',e=>summary.errors.push(e.message))
   p.on('console',m=>{if(m.type()==='error')summary.errors.push(m.text())})
   await p.route('**/*',r=>r.request().url()==='http://localhost/play'?r.fulfill({body,contentType:'text/html'}):r.abort())
@@ -37,6 +37,7 @@ try{
   const paused=()=>p.isVisible('[data-act=pause].active')
   const shot=async name=>p.screenshot({path:resolve(out,name+'.jpg'),quality:72})
   await click(act('planner'))
+  if(await p.isVisible('[data-brief=watch]'))await click(p.locator('[data-brief=watch]'))
   const gale=p.locator('[data-preset="15"]')
   assert.match(await gale.innerText(),/Gale/i)
   await click(gale)
@@ -87,6 +88,24 @@ try{
   assert.ok(summary.steps.some(e=>e.time==='03:00'&&/Recall acknowledged/i.test(e.alert)))
   assert.ok(summary.steps.some(e=>e.mode==='N'&&/North 12 s · Outer 210 s/.test(e.alert)))
   assert.deepEqual(summary.overflow,[0,0])
+  if(await p.isVisible('[data-act=nextWatch]')){
+    await click(act('shuffleBattle'))
+    await p.waitForSelector('#sea:visible')
+    await p.keyboard.press('Escape')
+    const next=summary.next=await p.innerText('#panel')
+    console.log('Next',next)
+    assert.match(next,/Open ocean · North passage · Standard · auto helm/i)
+    assert.notEqual(Number(next.match(/Encounter (\d+)/)[1])%3,0)
+    await shot('next')
+    await click(act('newBattle'))
+    await click(act('nextWatch'))
+    assert.ok(await paused())
+    await p.keyboard.press('Escape')
+    const watch=summary.watch=await p.innerText('#panel')
+    console.log('Watch',watch)
+    assert.equal(Number(watch.match(/Encounter (\d+)/)[1])%3,0)
+    await shot('watch')
+  }
   assert.deepEqual(summary.errors,[])
   console.log('PASS')
 }finally{

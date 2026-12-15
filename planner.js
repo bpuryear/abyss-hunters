@@ -1,3 +1,4 @@
+import {isWatch} from './ocean-choice.js'
 import {postPilot} from './return-pilot.js'
 import {setupDuty} from './patrol-duty.js'
 import {transitConflict} from './traffic.js'
@@ -21,7 +22,7 @@ export const watches=[
 ]
 export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=false,helm){
   const mixed=offshore==='ocean112'
-  const duty=mixed&&seed%3===0?'sealed':['relief','recall','sealed','berth','queue','slot','exchange'].includes(offshore)?offshore:null
+  const duty=mixed&&isWatch(seed)?'sealed':['relief','recall','sealed','berth','queue','slot','exchange'].includes(offshore)?offshore:null
   if(duty==='slot'||duty==='exchange'){outer=false;helm='auto'}
   if(duty&&!mixed)offshore='crossing'
   const s=prepareCrossing(sortie(newTheatre(seed,2),0))

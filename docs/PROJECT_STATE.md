@@ -1,5 +1,7 @@
 # Handoff · 14 December 2026
 
+0.116 exposes [assignment selection](gap51/choice.md) on Open ocean. The planner remembers one encounter per assignment for the open dialog. Keep v15 departure codes unchanged. New battle and Sealed watch retain the initial route, repair detail and helm setting on a fresh number. Standard obligations still repeat.
+
 0.115 connects live and detailed civilian reports to return holds. The fixed title departure never swaps. Watch and standard appointments have different rules. [Evidence](gap51/consequence.md) includes passive departures and saved excerpts. No simulation or save changes.
 
 0.114 adds live civilian reports and separates Event cuts from Camera fixed. The selector resets on a new game. The history sheet still holds play. See [tests and limits](gap51/inspection.md). No save or simulation changes.

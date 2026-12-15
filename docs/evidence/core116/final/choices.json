@@ -1,0 +1,46 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "f966a05b4b678022c7c9b79806d23bebe1edc01ccde2247ff1d80285fbbdbc45",
+  "steps": [
+    {
+      "name": "default",
+      "overflow": [
+        0,
+        0
+      ],
+      "width": 1280,
+      "height": 720,
+      "selected": "battle",
+      "seed": "1",
+      "brief": "Manual · 9 kn · No arrival by deadline\nCalm · 22:00 limit · North closed 13:58–15:28.\nReturn holds · North 12 s · Outer 210 s\nFjord’s solo arrival swaps holds · Due 11:00",
+      "clipped": []
+    },
+    {
+      "name": "watch",
+      "overflow": [
+        0,
+        0
+      ],
+      "width": 1280,
+      "height": 720,
+      "selected": "watch",
+      "seed": "15",
+      "brief": "Sealed watch · Orders at 01:00\nAt 03:00 be inside or outside the 900 m ring as ordered.\nNorth 210 s · Outer 12 s · Limit 22:00\nHolds swap if Fjord arrives alone by 11:00.",
+      "clipped": []
+    },
+    {
+      "name": "battle",
+      "overflow": [
+        0,
+        0
+      ],
+      "width": 1280,
+      "height": 720,
+      "selected": "battle",
+      "seed": "1",
+      "brief": "Manual · 9 kn · No arrival by deadline\nCalm · 22:00 limit · North closed 13:58–15:28.\nReturn holds · North 12 s · Outer 210 s\nFjord’s solo arrival swaps holds · Due 11:00",
+      "clipped": []
+    }
+  ],
+  "errors": []
+}
