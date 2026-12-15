@@ -1,5 +1,7 @@
 # Open risks
 
+- 0.159 local strain uses three functional bays on Sable. The pressure load concentrates on Helm for this fictional hull. Damage forecasts assume current orders and exclude new external incidents. Repairs leave residual strain. No verification of sustained target-hardware frame rates.
+
 - 0.158 water physics apply to the player in new ordinary Open ocean starts. Currents vary by depth only. Bathymetry is fictional. Three keel samples approximate contact. The exterior mesh interpolates at 8 m spacing and may intersect thin features between samples. Dark sediment obscures the contact shadow. Moving shimmer and M2 performance need measurement.
 
 - Single battle saves are local to the browser and restore on a paused chart at the last whole simulation second. There is no autosave or cross-version migration. Replay depends on the same rules and supports up to 16,384 recorded inputs and 768 KiB of JSON text. Quota recovery is best effort. Two tabs writing simultaneously are not atomic. Direct file storage needs target browser testing.

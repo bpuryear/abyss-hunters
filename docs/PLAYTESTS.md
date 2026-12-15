@@ -2022,3 +2022,7 @@ A second simulation probe used 128 new Sealed starts. Among 62 eligible, the var
 ## 0.158 · Sandbox water column
 
 [Evidence and limitations](gap51/water158.md). 752 tests passed, including 24 focused checks. Production and offline builds passed. Standalone Chromium made no external requests and reported no script errors. Automated desktop input changed depth from 38 to 150 m, restored at 03:12 and continued to 182 m with 5% stress. The first pressure run attributed the truncated route to speed. The corrected build showed Hull stress and passed the browser assertion. Independent internal still reviews covered the new seabed and helm. Hardware performance, moving seabed stability and human acceptance remain unverified.
+
+## 0.159 · Compartment strain
+
+[Desktop trace and comparison](gap51/strain159.md). All 777 tests passed, including 25 focused checks. The independent 1,344-case matrix found matching final states or loss times with external incidents suppressed. Production and offline builds succeeded. Chromium ran the standalone without external requests or script errors. A paired 1280 × 720 run reproduced the same hull condition in 0.158 and 0.159 with a new local leak in 0.159. Save restoration, pumping, stabilization and full repair were verified. Initial testing caught a journal mismatch, queued orders skipping local leaks and estimates that ignored sustained pressure. The revised alarm reports a changing depth limit. No human study or target Mac measurement was performed.

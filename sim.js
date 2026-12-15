@@ -7,13 +7,14 @@ import {addReport as report} from './watch-stamps.js'
 import {bookPassage,bookingDue,isPilot} from './permit104.js'
 import {speedLimit} from './speed-limit.js'
 import {wakeOrder} from './resonance.js'
-import {chooseSupport} from './support.js'
+import {respond} from './combat-watch.js'
+import {chooseSupport,tickSupport} from './support.js'
 import {beginPatch,advancePatch,patchOffer} from './patch.js'
 import {tickDrive} from './drive.js'
 import {weatherAt} from './weather.js'
 import {switchRoute} from './traffic.js'
 import {regions} from './regions.js'
-import {pumpLimit,openBay,condition,tickIntegrity} from './integrity.js'
+import {full,pumpLimit,openBay,condition,tickIntegrity} from './integrity.js'
 import {deploy,contest,fire} from './battle.js'
 // Glass Tide. Each tick is one second. Only the chart's contacts are public tracks.
 import * as passage from './passage.js'
@@ -400,11 +401,29 @@ function helm(s) {
     }else report(s,'Repairs complete. Set speed to resume.')
   }
 }
+// Crew windows follow any new breach. Keep the external impact clock
+// separate so a failing seam cannot trigger a detonation or camera cut.
+function applyPressure(s){
+  const b=s.battle
+  if(!b?.strain)return stepPressure(s)
+  const m=b.own,{drive,helm,trim}=m
+  const warning=stepPressure(s)
+  if(drive===m.drive&&helm===m.helm&&trim===m.trim)return warning
+  const bays=[]
+  if(m.drive>drive)bays.push('Drive')
+  if(m.helm>helm)bays.push('Helm')
+  if(m.trim>trim)bays.push('Trim')
+  b.leakAt=b.lastOwn=s.time
+  b.leakReport=(b.pressure.grounded?(b.pressure.load===1?'Grounding and pressure':'Grounding'):'Pressure')+' · '+bays.join(' and ')+' breach'
+  report(s,b.leakReport)
+  return warning
+}
+
 function damage(s) {
   const previous=s.hull
   const rock=!s.battle?.pressure&&s.hazards.find(h=>range(h,s)<h.radius && s.depth>h.limit)
   const traffic=s.depth<15 && s.world.vessels.some(v=>v.kind==='ship' && range(s,v)<tugClearance)
-  let warning=stepPressure(s),cost=0
+  let warning=applyPressure(s),cost=0
   if (rock) {
     warning=rock.name+' grounding. Rise to ' + rock.limit + ' m or shallower.'
     cost=1
@@ -504,7 +523,7 @@ export function stoppedPreview(s,until){
 }
 
 // Project current orders without evolving the world or observing hidden actors.
-export function forecast(s,previewPatch=false,samplePosition,restartSpeed,resumeAt){
+export function projectedBoat(s){
   const b=s.battle
   const boat={x:s.x,y:s.y,heading:s.heading,depth:s.depth,speed:s.speed,
     targetHeading:s.targetHeading,targetDepth:s.targetDepth,targetSpeed:s.targetSpeed,
@@ -514,6 +533,20 @@ export function forecast(s,previewPatch=false,samplePosition,restartSpeed,resume
       pumping:b.pumping,drive:b.drive&&{...b.drive},own:{...b.own},
       priority:b.priority,guided:b.guided,repairResume:b.repairResume,
       waypoint:b.waypoint&&{...b.waypoint},waypointClosing:b.waypointClosing}:null}
+  if(b?.strain){
+    Object.assign(boat,{single:s.single,repairs:s.repairs,deadline:s.deadline,time:s.time,logTimes:[]})
+    Object.assign(boat.battle,{strain:b.strain,support:b.support,pumpFocus:b.pumpFocus,watchJob:b.watchJob})
+  }
+  return boat
+}
+
+export function moveProjection(boat){
+  helm(boat)
+  if(boat.battle?.pressure)return applyPressure(boat)
+}
+
+export function forecast(s,previewPatch=false,samplePosition,restartSpeed,resumeAt){
+  const b=s.battle,boat=projectedBoat(s)
   if(previewPatch&&b){
     boat.battle.support=b.support
     beginPatch({...boat,single:s.single,repairs:s.repairs,time:s.time,deadline:s.deadline,result:s.result})
@@ -522,17 +555,26 @@ export function forecast(s,previewPatch=false,samplePosition,restartSpeed,resume
   let warning,arrival,trip,waypointArrival,wideBy,stop
   const horizon=b?.bluewater?s.deadline-s.time:b?Math.min(360,s.deadline-s.time):360
   for(let t=1;t<=horizon;t++){
+    if(b?.strain)boat.time=s.time+t
     const working=!!boat.repairing
     if(resumeAt===s.time+t-1)boat.targetSpeed=16
-    helm(boat)
+    const risk=moveProjection(boat)
     if(boat.battle?.pressure){
-      const risk=stepPressure(boat)
       if(risk&&!warning){
         const grounded=boat.battle.pressure.grounded
         warning={x:boat.x,y:boat.y,t,name:grounded?'Seabed':'Hull stress',
           limit:grounded?Math.floor(boat.depth):waterColumn(boat).limit}
       }
       if(!boat.hull)break
+      if(b.strain){
+        const team=boat.battle
+        tickIntegrity(team.own,working,team.priority,team.pumping,team.pumpFocus)
+        if(team.own.water>=full)break
+        if(working&&!boat.repairing)delete team.priority
+        if(team.patch?.remaining)advancePatch(team)
+        if(team.support?.active>=0)tickSupport(boat)
+        if(team.watchJob)respond(boat)
+      }
     }
     // A hypothetical follow-up order, only for the paused crew comparison.
     if(working&&!boat.repairing&&restartSpeed!==undefined)boat.targetSpeed=restartSpeed
@@ -548,8 +590,8 @@ export function forecast(s,previewPatch=false,samplePosition,restartSpeed,resume
       stop={stoppedAt:t,stopDistance:gap,stopSide:gap?side:''}
     }
     if(!trip&&boat.battle?.drive?.trips>s.battle?.drive?.trips)trip=t
-    if(boat.battle?.patch?.remaining)advancePatch(boat.battle)
-    if(working&&boat.battle)tickIntegrity(boat.battle.own,true,boat.battle.priority)
+    if(!b?.strain&&boat.battle?.patch?.remaining)advancePatch(boat.battle)
+    if(working&&boat.battle&&!b.strain)tickIntegrity(boat.battle.own,true,boat.battle.priority)
     if(boat.battle&&!boat.battle.waypoint&&!arrival&&range(boat,s.goal)<=s.goal.radius)arrival=t
     if(!warning&&!b?.pressure){
       const bank=s.hazards.find(h=>boat.depth>h.limit && range(boat,h)<h.radius)

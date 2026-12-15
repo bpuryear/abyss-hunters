@@ -1,7 +1,8 @@
-import {damageWatch} from './combat-watch.js'
+import {wearLimit,waterColumn} from './pressure.js'
+import {damageWatch,respond} from './combat-watch.js'
 import {unlocked} from './withdrawal.js'
 import {repairChoices} from './repair-return.js'
-import {forecast,order} from './sim.js'
+import {forecast,order,projectedBoat,moveProjection} from './sim.js'
 import {stationWatch} from './command-watch.js'
 import {inside} from './battle.js'
 import {blocked} from './traffic.js'
@@ -27,39 +28,55 @@ function reading(m,work,pumps){
   return {level,trend:trend.toLowerCase()}
 }
 
-// Forecast the currently visible leak and crew work only. No world step,
+// Include known hull loads on boats with room strain. No world step,
 // hidden events, or random draws. A numeric action fixes a repair bay.
 export function waterPreview(s,action,assignment,seconds=60,access){
   const b=s.battle,own={...b.own},repair=typeof action==='number'
   const job={own,patch:action==='patch'?{key:own.latest,remaining:patchSeconds}:b.patch&&{...b.patch}}
-  const copy={single:s.single,repairs:s.repairs,time:s.time,battle:{...job,lastOwn:b.lastOwn,support:b.support}}
+  const copy=b.strain?projectedBoat(s):{single:s.single,repairs:s.repairs,time:s.time,battle:{...job,lastOwn:b.lastOwn,support:b.support}}
+  if(b.strain){
+    Object.assign(copy.battle,job)
+    if(repair){
+      copy.repairing=60
+      copy.targetSpeed=0
+    }
+  }
   if(assignment!==undefined)chooseSupport(copy,assignment)
-  const pumping=action==='pump'?!b.pumping:!repair&&action!=='patch'&&b.pumping
+  let pumping=action==='pump'?!b.pumping:!repair&&action!=='patch'&&b.pumping
+  if(b.strain)copy.battle.pumping=pumping
   const priority=repair?action:b.priority
   let stall,drained,kitAt,completion,peak=own.water,peakAt=0
   let working=repair?60:s.repairing
   const horizon=Math.min(seconds,s.deadline-s.time)
   for(let i=1;i<=horizon;i++){
     copy.time++
+    if(b.strain){
+      moveProjection(copy)
+      if(!copy.hull)return {lost:i,hullLost:true}
+    }
     tickIntegrity(own,!!working,priority,pumping,b.pumpFocus)
     if(own.water>=full)return {lost:i}
     if(working)working--
-    advancePatch(job)
+    advancePatch(copy.battle)
     if(suspended(copy))stall??=i
     else if(copy.battle.support?.active>=0){
-      const prior=own.water
+      const prior=own.water,priorKits=copy.repairs
       if(tickSupport(copy)){
         if(assignment!==undefined&&own.rooms)completion={time:copy.time,rooms:own.rooms.slice()}
         drained=prior-own.water
-        if(copy.repairs>s.repairs)kitAt=copy.time
+        if(copy.repairs>priorKits)kitAt=copy.time
       }
+    }
+    if(b.strain&&copy.battle.watchJob){
+      respond(copy)
+      pumping=copy.battle.pumping
     }
     if(access)own.rooms.forEach((water,j)=>{if(water<closedAt)access[j]??=i})
     // Sample what the player will actually see after both crews have worked.
     if(own.water>peak){peak=own.water;peakAt=i}
   }
   const kits=copy.repairs-Number(repair||action==='patch')
-  return {own,stall,drained,completion,kits,kitAt,peak,peakAt,support:copy.battle.support,...reading(own,working,pumping)}
+  return {...(b.strain?{hull:copy.hull}:{}),own,stall,drained,completion,kits,kitAt,peak,peakAt,support:copy.battle.support,...reading(own,working,pumping)}
 }
 // Both columns assume an immediate order. The pump action toggles in
 // waterPreview, so leave a running pump alone to model continued pumping.
@@ -120,9 +137,10 @@ function pairing(s,plan){
   <div class="detailRow standaloneJob"><button data-detail="only" ${changed?'':'disabled'}>${!changed?'Support only':active<0?'Pause support only':'Assign '+workrooms[active]+' only'}</button><span>Keep main orders</span><span>${changed?outcome(plan,undefined,true):'Same as current orders'}</span></div>`
 }
 function outcome(s,action,paired=false){
-  const {own,lost,level,trend,kits,kitAt,drained,support,peak,peakAt}=waterPreview(s,action)
-  if(lost)return '<b>Flooded at +'+clock(lost)+'</b>'
+  const {own,lost,hullLost,hull,level,trend,kits,kitAt,drained,support,peak,peakAt}=waterPreview(s,action)
+  if(lost)return '<b>'+(hullLost?'Hull failure':'Flooded')+' at +'+clock(lost)+'</b>'
   const left=bays(own).map(b=>b.name)
+  if(action===-1)return 'Hull '+Math.floor(hull)+'% · '+(left.length?left.join(' + ')+' leaking':'sealed')
   const water=htmlLevel(level)+' '+trend+' · '+(left.length?left.join(' + ')+' leaking':'sealed')
   const high=peak>own.water&&peakAt>0?
     '<small class="peak">Peak '+htmlLevel(waterReadout({...own,water:peak}).level)+' at '+clock(s.time+peakAt)+'</small>':''
@@ -167,7 +185,7 @@ function supportForecast(s,live){
     const canStart=available||on
     const forecast=canStart?waterPreview(s,undefined,i):null
     const status=done?'Completed':blocked?(on?'Suspended · '+modules(b.own)[i].name+' must drain below 50%':remaining>a.left?'Closed · '+(remaining-a.left)+'s short':'Closed · paired section flooded'):b.lastOwn<0?'After first breach':remaining>a.left?'Need '+(remaining-a.left)+'s more crew time':!available?'Unavailable':
-      forecast.lost?'Flooded at +'+clock(forecast.lost):
+      forecast.lost?(forecast.hullLost?'Hull failure':'Flooded')+' at +'+clock(forecast.lost):
       (forecast.support.active===i?(forecast.stall?'Suspends in '+forecast.stall+'s · ':'Unfinished · '):'')+htmlLevel(forecast.level)+' water'
     const spent=canStart&&!blocked&&!forecast.lost&&forecast.support.active!==i?crewBudget(s,i,true,forecast.completion?.rooms):''
     const effect=remaining>s.deadline-s.time?'Past deadline':i>0&&forecast?.drained!==undefined?
@@ -260,6 +278,18 @@ function stationRepair(s,current){
 }
 
 function sheetHold(s){
+  if(s.battle.strain){
+    const {limit,clearance}=waterColumn(s)
+    const bottom=s.depth+clearance
+    const risk=s.battle.pressure.grounded?'Keel scraping':s.depth>limit?'Over pressure limit':
+      s.targetDepth>Math.min(limit,bottom)?'Unsafe depth order':''
+    if(risk){
+      const advice=s.battle.own.trim?'Trim locked · restore depth control':
+        bottom<=limit?'Ascend · local keel limit '+Math.floor(bottom)+' m':
+        'Ascend · current hull limit '+limit+' m'+(s.battle.pressure.load===1?' and falling':'')
+      return `<div class="strainAlert"><strong>${risk} · ${advice}</strong>Forecasts include pressure and grounding at current orders.</div>`
+    }
+  }
   const h=holdClock(s)
   if(!h)return ''
   const station=stationWatch(s)
@@ -279,6 +309,19 @@ function sheetHold(s){
   const rule=unlocked(b)?'Repairs count while inside a clear circle.':'No credit before unlock. Repairs can overlap the hold.'
   return `<div class="sheetHold"><strong>${h.lane} hold · ${status}</strong><span>${h.needed}s needed · ${h.left}s left</span><span class="${h.margin<0?'short':''}">${timing}</span>${job?'<span>'+job+clock(end)+(end>s.deadline?' · late':'')+'</span>':''}
     <div class="holdRule"><span>${rule}</span>${stop}</div></div>`
+}
+
+function strainStrip(b){
+  if(!b.strain)return ''
+  const bays=modules(b.own)
+  const bars=b.strain.wear.map((wear,i)=>{
+    const percent=Math.floor(wear*100/wearLimit)
+    const bay=bays[i]
+    const label=bay.status==='Failed'?'Failed':bay.bad?'Leaking':'Sealed'
+    return `<div class="${percent>=75?'high':''}"><b>${bay.name}</b><i style="--wear:${percent}%"></i>${label} · strain ${wear>0&&!percent?'&lt;1':percent}%</div>`
+  })
+  return `<div class="strainStrip">${bars.join('')}
+    <small>Full bars cause a leak, then failure. Residual strain survives repairs. Pressure strains Helm. Grounding strains the contact area.</small></div>`
 }
 
 export function damageSheet(s,live=false,deck='main',job){
@@ -313,10 +356,11 @@ export function damageSheet(s,live=false,deck='main',job){
       if(bay.bad)choices.push(row(i,(bay.status==='Failed'?'Stabilize ':'Repair ')+bay.name,timeLeft<60?'Past deadline · stopped · 1 kit':'60s stopped · 1 kit',!s.repairs))
     }
   }
+  const pair=choices.length&&!live&&b.support?pairing(s,orders):''
   const canPump=support&&!busy&&bays(m).length>0
   const hullOnly=b.ocean112&&!support&&!busy&&s.hull<100&&!bays(m).length
   const comparison=!support&&!bays(m).length&&repairChoices(s)
-  const hullRow=hullOnly?`<div class="detailRow"><button data-detail="hull" ${s.repairs?'':'disabled'}>Repair hull</button><span>60s · engines off · 1 kit</span><span>${!s.repairs?'No kits left':timeLeft<60?'Past deadline':'Hull '+Math.floor(Math.min(100,s.hull+25))+'% · set speed to move'}</span></div>`:''
+  const hullRow=hullOnly?`<div class="detailRow"><button data-detail="hull" ${s.repairs?'':'disabled'}>Repair hull</button><span>60s · engines off · 1 kit</span><span>${!s.repairs?'No kits left':timeLeft<60?'Past deadline':b.strain?outcome(s,-1):'Hull '+Math.floor(Math.min(100,s.hull+25))+'% · set speed to move'}</span></div>`:''
   return `<section id="damageSheet" data-deck="${deck}" data-live="${live}">
     <div class="sheetLine"><strong>Sable · ${clock(s.time)}</strong><span>${support?'Main crew · '+(state==='Crew ready'?'Ready':state):state}</span><span>${s.repairs} kit${s.repairs===1?'':'s'} left</span><span>${b.ocean112?'Hull '+Math.floor(s.hull)+'% · ':''}Boat water ${htmlLevel(current.level)} · ${current.trend}</span></div>
     <div class="cutawayScene">${diagram(modules(m),waterLevel(m)).replaceAll('watch-','sheet-')}</div>
@@ -324,6 +368,7 @@ export function damageSheet(s,live=false,deck='main',job){
     <div class="roomBar">
       ${rooms.map((bay,i)=>'<button disabled data-room="'+i+'" class="'+(bay.bad?'hurt':bay.assigned?'assigned':'')+(bay.leak?' linkedLeak':'')+'"><strong>'+bay.name+(bay.local?'<em> · '+bay.local+'</em>':'')+'</strong><span>'+bay.label+'</span></button>').join('')}
     </div>
+    ${strainStrip(b)}
     <div class="pumpPanel">${pumpPanel(s)}</div>
     <button class="supportPump" ${canPump?'data-detail="pump"':''} data-running="${!!b.pumping}" ${canPump?'':'disabled hidden'}>${b.pumping?'Stop pumps · resume speed':'Start pumps · '+pumpLimit+' kn max'}</button>
     <div class="lens"><button disabled data-deck="main">Main deck</button><button disabled data-deck="support">Support deck</button><button disabled data-room="-1">Full cutaway</button><span class="inspectHint">Compartment plan</span></div>
@@ -335,9 +380,8 @@ export function damageSheet(s,live=false,deck='main',job){
     ${sheetHold(s)}
     ${support?supportForecast(s,live):comparison||`<div class="detailRow headings"><span>Crew orders</span><span>Cost</span><span>Forecast at ${clock(Math.min(s.deadline,s.time+60))}</span></div>
     <div class="detailRow"><strong>Current orders</strong><span>Main · ${state}${supportSummary(s)?'<br>Support · '+supportSummary(s):''}</span><span>${outcome(s)}</span></div>
-    ${choices.length&&!live&&b.support?pairing(s,orders):''}
-    ${hullRow}${choices.join('')}
-    <p>${live?'Running at 1×.':'Paused.'} Estimates exclude new damage. ${offer?'One patch per battle. '+Math.min(timeLeft,offer.left)+(live?'s to choose.':'s to choose after resuming.'):p?'Emergency patch used.':b.declined===b.lastOwn&&b.lastOwn>=0?'Patch saved for a later breach.':''} ${busy&&m[p?.remaining?p.key:plan?.key]===2?'Stabilization only. A leak will remain.':''}</p>`} </div>
+    ${b.strain?'':pair}${hullRow}${choices.join('')}${b.strain?pair:''}
+    <p>${live?'Running at 1×.':'Paused.'} ${b.strain?'Forecasts exclude external incidents.':'Estimates exclude new damage.'} ${offer?'One patch per battle. '+Math.min(timeLeft,offer.left)+(live?'s to choose.':'s to choose after resuming.'):p?'Emergency patch used.':b.declined===b.lastOwn&&b.lastOwn>=0?'Patch saved for a later breach.':''} ${busy&&m[p?.remaining?p.key:plan?.key]===2?'Stabilization only. A leak will remain.':''}</p>`} </div>
   </section>`
 }
 
@@ -373,9 +417,9 @@ export function refreshSheet(sheet,s,live,job){
   }
   const note=watch.querySelector('span')
   if(note&&note.textContent!==updated.querySelector('span').textContent)note.textContent=updated.querySelector('span').textContent
-  for(const part of ['.sheetLine','.sheetForecast','.crewRail']){
+  for(const part of ['.sheetLine','.sheetForecast','.crewRail','.strainStrip']){
     const area=sheet.querySelector(part),fresh=next.content.querySelector(part)
-    if(area.innerHTML!==fresh.innerHTML)area.replaceChildren(...fresh.childNodes)
+    if(area&&area.innerHTML!==fresh.innerHTML)area.replaceChildren(...fresh.childNodes)
   }
   for(const bay of sheet.querySelectorAll('.roomBar button')){
     const fresh=next.content.querySelector('[data-room="'+bay.dataset.room+'"]')

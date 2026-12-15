@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.159 · [Compartment strain](docs/gap51/strain159.md)** · In a fresh Open ocean game, press D to inspect the boat. Sustained pressure and scraping can open local leaks. Check how continuing a dive changes the crew’s forecast. A seal restores function but leaves residual strain.
+
 **0.158 · [Water column](docs/gap51/water158.md)** · Start Open ocean and open Brief to compare currents. Read keel clearance, pressure limit and stress at the depth control. The same seabed shapes the chart, exterior view and grounding. [Sandbox roadmap](docs/gap51/brief.md)
 
 **0.157 · [Keeping a pilot in sight](docs/gap51/inspection157.md)** · The route diamond follows Sable’s orders. The pilot stays at the booked passage. Press V after Continue to return to the convoy ship you were watching.

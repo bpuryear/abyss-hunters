@@ -11,7 +11,7 @@ import {recordCost} from './cargo.js'
 const picks=[97,197,92]
 export function chooseEncounter(show,launch){
   let sealed=false,kelda=false
-  const oceanMode=()=>kelda?'kelda155':sealed?'ocean112':'ocean158'
+  const oceanMode=()=>kelda?'kelda155':sealed?'ocean112':'ocean159'
   const remembered=[1,15,8]
   let chosenOuter=false,watch=0,size='ocean',chosenHelm,duty='crossing'
   const departure=()=>size==='crossing'&&['slot','exchange'].includes(duty)

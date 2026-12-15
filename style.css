@@ -1429,3 +1429,14 @@ dialog:has(.returnCheck) [data-act=close]:focus{outline:2px solid #a8d5bf;outlin
 #panel .diversion .crewLine+h3{margin:10px 0 0}
 #watchLine>div.booked{border-left:2px solid #86cdb9;background:linear-gradient(90deg,#31534977,transparent)}
 #watchLine .booked:not(.holdReset,.via) small:not(#holdClock){color:#b6eddb}
+
+#damageSheet:has(.strainStrip) .roomBar{margin-bottom:0}
+.strainStrip{display:grid;grid-template-columns:repeat(3,1fr);background:#112023;color:#c4d7d2;font:12px/16px var(--mono)}
+.strainStrip div{display:flex;align-items:center;gap:10px;padding:5px 12px;border-inline:1px solid #34464a}
+.strainStrip i{flex:1;height:5px;background:linear-gradient(to right,currentColor var(--wear),#33474c var(--wear))}
+.strainStrip .high{color:#ffb391}
+.strainStrip small{grid-column:1/-1;text-align:center;font:12px/16px var(--display);padding:0 6px 4px}
+@media(max-height:800px){
+  #damageSheet:has(.strainStrip) .cutawayScene{height:clamp(180px,30vh,240px)}
+}
+.strainAlert{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin:5px 20px;padding:6px 10px;background:#372720;color:#ffd8b2;font:14px/18px var(--display)}

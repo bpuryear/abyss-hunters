@@ -65,7 +65,7 @@ export function poseBuffer(){
 export function cameraEvent(s){
   const b=s.battle
   if(!b||s.result)return
-  if(b.lastOwn===s.time)return {id:null}
+  if((b.strain?b.impactAt:b.lastOwn)===s.time)return {id:null}
   if(b.assigned){
     const unit=s.contacts.find(v=>v.hit===s.time)
     if(unit)return {id:unit.id}

@@ -54,6 +54,10 @@ export function contest(s,report,finish,random,working){
   const b=s.battle,v=s.contacts[0]
   let rivalEvent
   b.cue=''
+  if(b.strain&&b.leakAt===s.time){
+    b.cue='waterRise'
+    b.report=b.leakReport
+  }
   const held=suspended(s)
   const hadLeak=working&&condition(b.own).flooding
   const priorWater=b.own.water

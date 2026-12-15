@@ -28,7 +28,8 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
   const revisions=offshore==='kelda155'
   const ferry=revisions||offshore==='kelda151'
   const kelda=ferry||offshore==='kelda145'||offshore==='kelda147'
-  const ordinary=offshore==='ocean158'
+  const strain=offshore==='ocean159'
+  const ordinary=strain||offshore==='ocean158'
   const mixed=kelda||ordinary||offshore==='ocean112'
   const duty=!kelda&&mixed&&isWatch(seed)?'sealed':['relief','recall','sealed','berth','queue','slot','exchange'].includes(offshore)?offshore:null
   if(duty==='slot'||duty==='exchange'){outer=false;helm='auto'}
@@ -78,6 +79,7 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
   if(ordinary&&!duty){
     s.battle.current=newCurrent(seed,s.battle.weather)
     s.battle.pressure=newPressure()
+    if(strain)s.battle.strain={wear:[0,0,0]}
   }
   if(watch){
     s.repairs=watches[watch].kits

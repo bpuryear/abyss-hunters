@@ -60,7 +60,8 @@ export function shotAt(s){
   const id=b.committed??b.lastEvent
   const unit=s.contacts.find(c=>c.id===id)
   const stamp=b.pending||(b.wake?.missed?null:unit?.hit)
-  if(b.lastOwn>=0&&s.time>=b.lastOwn&&s.time-b.lastOwn<5)return {id:null,angle:'beam',title:'Sable hit',stamp:b.lastOwn}
+  const impact=b.strain?b.impactAt:b.lastOwn
+  if(impact>=0&&s.time>=impact&&s.time-impact<5)return {id:null,angle:'beam',title:'Sable hit',stamp:impact}
   if(!unit||stamp==null||stamp<0)return
   const left=stamp-s.time
   if(left>12)return {id:null,angle:'quarter',title:'Departure',stamp}

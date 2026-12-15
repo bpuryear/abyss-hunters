@@ -1,0 +1,75 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "3f6bb67a5e2d6070782015ab1dc7009bb69b2589d3dc22a6bdf2799308776d82",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "strain",
+    "leak",
+    "damaged",
+    "restored",
+    "pumping",
+    "work",
+    "stabilized",
+    "repaired"
+  ],
+  "errors": [],
+  "strain": {
+    "state": "Sable · 04:16\nCrew ready\n2 kits left\nHull 92% · Boat water 0% · dry",
+    "bays": "DRIVE\nSound\nHELM\nSound\nTRIM\nSound",
+    "wear": "Drive\nSealed · strain 0%\nHelm\nSealed · strain 80%\nTrim\nSealed · strain 0%\nFull bars cause a leak, then failure. Residual strain survives repairs. Pressure strains Helm. Grounding strains the contact area."
+  },
+  "damaged": {
+    "state": "Sable · 04:24\nCrew ready\n2 kits left\nHull 89% · Boat water <1% · rising",
+    "bays": "DRIVE\nSound\nHELM\nSlow turns · 1% water\nTRIM\nSound",
+    "wear": "Drive\nSealed · strain 0%\nHelm\nLeaking · strain 7%\nTrim\nSealed · strain 0%\nFull bars cause a leak, then failure. Residual strain survives repairs. Pressure strains Helm. Grounding strains the contact area."
+  },
+  "packet": [
+    21,
+    1987,
+    264,
+    [
+      [
+        0,
+        "ocean159",
+        0,
+        "manual"
+      ],
+      [
+        0,
+        "speed",
+        0
+      ],
+      [
+        0,
+        "depth",
+        195
+      ]
+    ],
+    1321093507
+  ],
+  "restored": {
+    "state": "Sable · 04:24\nCrew ready\n2 kits left\nHull 89% · Boat water <1% · rising",
+    "bays": "DRIVE\nSound\nHELM\nSlow turns · 1% water\nTRIM\nSound",
+    "wear": "Drive\nSealed · strain 0%\nHelm\nLeaking · strain 7%\nTrim\nSealed · strain 0%\nFull bars cause a leak, then failure. Residual strain survives repairs. Pressure strains Helm. Grounding strains the contact area."
+  },
+  "pump": "Water 0% · Holding",
+  "work": {
+    "state": "Sable · 05:28\nPumping · Auto\n2 kits left\nHull 82% · Boat water 0% · holding",
+    "bays": "DRIVE\nSound\nHELM\nSlow turns\nTRIM\nSound",
+    "wear": "Drive\nSealed · strain 0%\nHelm\nLeaking · strain 71%\nTrim\nSealed · strain 0%\nFull bars cause a leak, then failure. Residual strain survives repairs. Pressure strains Helm. Grounding strains the contact area."
+  },
+  "stabilized": {
+    "state": "Sable · 06:32\nCrew ready\n1 kit left\nHull 100% · Boat water <1% · rising",
+    "bays": "DRIVE\nSound\nHELM\nSlow turns · 2% water\nTRIM\nSound",
+    "wear": "Drive\nSealed · strain 0%\nHelm\nLeaking · strain 71%\nTrim\nSealed · strain 0%\nFull bars cause a leak, then failure. Residual strain survives repairs. Pressure strains Helm. Grounding strains the contact area."
+  },
+  "repaired": {
+    "state": "Sable · 07:36\nCrew ready\n0 kits left\nHull 100% · Boat water 0% · dry",
+    "bays": "DRIVE\nSound\nHELM\nSound\nTRIM\nSound",
+    "wear": "Drive\nSealed · strain 0%\nHelm\nSealed · strain 71%\nTrim\nSealed · strain 0%\nFull bars cause a leak, then failure. Residual strain survives repairs. Pressure strains Helm. Grounding strains the contact area."
+  },
+  "passed": true
+}

@@ -1244,7 +1244,7 @@ export function createOcean(canvas){
    if(b||effects){
      effects??=[damagePlume(scene),damagePlume(scene)]
      const foe=s.contacts?.find(c=>c.id==='C04'&&publicTrack(c))
-     const ownFlash=effects[0](boat,b&&s,s,b?.lastOwn,depth,t,height,b?.own,history,fraction)
+     const ownFlash=effects[0](boat,b&&s,s,b?.strain?(b.impactAt??-100):b?.lastOwn,depth,t,height,b?.own,history,fraction)
      const foeFlash=effects[1](contacts.get('C04'),b&&foe,s,b?.assigned?foe?.hit:b?.lastFoe,depth,t,height,b?.foe)
      shake=(focus?.id==='C04'?foeFlash:focus?0:ownFlash)*2
    }

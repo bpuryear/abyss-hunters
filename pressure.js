@@ -7,17 +7,39 @@ export function newPressure(){
 }
 
 const hullLimit=s=>125+Math.floor(.4*s.hull)
+const sections=['drive','helm','trim']
+export const wearLimit=10
+
+// Charge only the hull damage already applied. Replace the ledger so
+// forecasts can share the old one without changing the live boat.
+function charge(b,bay,amount){
+  if(!b.strain||amount<=0)return
+  const wear=b.strain.wear.slice()
+  wear[bay]+=amount
+  if(wear[bay]>=wearLimit-1e-12){
+    wear[bay]=Math.max(0,wear[bay]-wearLimit)
+    const key=sections[bay]
+    if(b.own[key]<2){
+      b.own[key]++
+      b.own.latest=key
+    }
+  }
+  b.strain={...b.strain,wear}
+}
 
 export function waterColumn(s){
   // Check the bow and stern as well as the centre on rising ground.
-  let floor=floorAt(s.x,s.y,s.hazards)
+  let floor=floorAt(s.x,s.y,s.hazards),bay=1
   if(Number.isFinite(s.heading)){
     const angle=s.heading*Math.PI/180
     const dx=35*Math.sin(angle),dy=35*Math.cos(angle)
-    floor=Math.min(floor,floorAt(s.x+dx,s.y+dy,s.hazards),floorAt(s.x-dx,s.y-dy,s.hazards))
+    const bow=floorAt(s.x+dx,s.y+dy,s.hazards)
+    const stern=floorAt(s.x-dx,s.y-dy,s.hazards)
+    if(bow<floor){floor=bow;bay=2}
+    if(stern<floor){floor=stern;bay=0}
   }
   const limit=hullLimit(s)
-  return {floor,clearance:floor-keel-s.depth,limit,load:s.battle?.pressure?.load??0}
+  return {floor,bay,clearance:floor-keel-s.depth,limit,load:s.battle?.pressure?.load??0}
 }
 
 // Called once per simulated second after movement. Keep the depth order
@@ -37,12 +59,16 @@ export function stepPressure(s){
   if(p.grounded){
     s.depth=Math.max(0,column.floor-keel)
     cost=Math.min(3,-clearance*(.4+s.speed/20))
+    charge(s.battle,column.bay,Math.min(s.hull,cost))
   }
   const excess=s.depth-limit
   // Snap fatigue boundaries to avoid an extra tick at e.g. 30 m for 90 s.
   const next=p.load+(excess>0?excess/2700:-.02)
   p.load=next>=1-1e-12?1:next<1e-12?0:next
-  if(p.load===1)cost+=excess/100
+  if(p.load===1){
+    charge(s.battle,1,Math.min(s.hull-cost,excess/100))
+    cost+=excess/100
+  }
   s.hull=Math.max(0,s.hull-cost)
   if(p.grounded)return 'Keel scraping bottom. Order a shallower depth.'
   if(p.load===1)return 'Pressure damage. Ascend to relieve the hull.'

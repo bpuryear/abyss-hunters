@@ -191,6 +191,7 @@ export function runTheatre(s,report,finish,random){
     b.enemyAt=s.time+(threats.length===2?84:136)*(b.bluewater?5:1)
     if(threats.length){
       b.lastOwn=s.time
+      if(b.strain)b.impactAt=s.time
       log(s,report,'Sable hit. '+breach(b.own,random(s)),'breach')
       if(condition(b.own).lost){s.hull=0;return finish(s,'loss','Sable foundered.')}
     }
