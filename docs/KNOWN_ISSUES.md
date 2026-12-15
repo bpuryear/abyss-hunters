@@ -1,5 +1,7 @@
 # Open risks
 
+**0.220 · [Depth forecast cursor](PROFILE220.md)** · A focused time can crowd the first grounding mark as the clock advances. At crossings hover favors the first equally close sample. Use the graph at coarse scales.
+
 - [0.219](KELP219.md) One kelp shape repeats, pale stone bases can show, and the coast can leave a thin seam in the top 3 m. Adaptive resolution may hide kelp during motion.
 
 - [0.218](COAST218.md) The shallow Norwegian orbit obstruction is fixed in the test case. Check the 320 m transition on grazing views and as the eye crosses the surface.

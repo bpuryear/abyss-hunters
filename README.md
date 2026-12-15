@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.220 · [Depth forecast cursor](docs/PROFILE220.md)** · Press Y and hover over the profile or projected chart path to see the same moment in both views. Chart clicks still control the helm.
+
 **0.219 · [Northern kelp](docs/KELP219.md)** · Look for moving stands in water 5–32 m deep off Norway and Iceland. Use Balanced or higher in the submerged exterior.
 
 **0.218 · [Shallow camera](docs/COAST218.md)** · Near shore, the detailed seabed now takes precedence over distant coast geometry in submerged views.

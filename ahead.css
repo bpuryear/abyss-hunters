@@ -30,3 +30,23 @@
 #depthAhead #aheadJump::before{content:"◇ ";font-size:15px}
 #depthAhead #aheadJump::after{content:" ↗"}
 #depthAhead #aheadAlert{color:inherit}
+
+/* Chart coordinates are relative to the canvas content box in #stage. */
+#profileMark{
+ position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;
+ font:600 12px/18px var(--mono);color:#a0ffdc;white-space:nowrap
+}
+#profileMark::before{
+ content:"";position:absolute;left:-8px;top:-8px;width:16px;height:16px;
+ box-sizing:border-box;border:2px solid currentColor;border-radius:50%;
+ box-shadow:0 0 0 1px #08161c,inset 0 0 0 1px #08161c
+}
+#profileMark.near:empty::before{width:34px;height:34px;left:-17px;top:-17px;border-style:dashed}
+#profileMark.risk{color:#ffb180}
+#profileMark:not(:empty){
+ padding:0 4px;margin: -22px 0 0 10px;width:auto;height:18px;background:#08161ce8
+}
+#profileMark:not(:empty)::before{left:-18px;top:14px}
+#profileMark.below:not(:empty){margin:8px 0 0 13px}
+#profileMark.below:not(:empty)::before{width:12px;height:12px;left:-19px;top:-14px}
+#map[hidden]+#profileMark{display:none}

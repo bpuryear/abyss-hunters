@@ -1,5 +1,7 @@
 # Test log · 14 December 2026
 
+**0.220 · [Depth forecast cursor](PROFILE220.md)** · Six paired desktop views and a live dive checked linked inspection, zoom, pan and measurement. All 1,123 tests passed. Native M2 performance remains open.
+
 **[0.219 · Northern kelp](KELP219.md)** · Matched five exterior frames, sampled a waterline crossing, isolated a complete swell cycle and replayed the deep patrol controls.
 
 **[0.218 · Coast](COAST218.md)** · Compared the full exterior at a reproducible shallow Norwegian camera position. Tested a near clip volume, distant shore and a separate above-water camera.
