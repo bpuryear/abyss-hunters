@@ -39,6 +39,7 @@ export function civilianWindow(s){
   // both live job history and the original port closure draw.
   if(convoy.shuttle207){
     group.shuttle207=true
+    if(convoy.terminal)group.terminal=convoy.terminal
     if(convoy.shuttle)group.shuttle={...convoy.shuttle}
     if(convoy.cargoPending)group.cargoPending=true
   }

@@ -11,10 +11,10 @@ import {clock} from '../operations.js'
 import {convoyEvent} from '../convoy.js'
 
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
-const out=process.env.OUT||'docs/evidence/core207/play'
+const out=process.env.OUT||'docs/evidence/core212/sailing'
 await mkdir(out,{recursive:true})
 const viewport={width:1152,height:720}
-const seed=7,mode='ocean207-2',departure=1860
+const seed=7,mode='ocean207-2',departure=1935
 const s=startEncounter(seed,false,0,true,mode,'manual')
 s.battle.wake.automatic=true
 const inputs=[[0,mode,0,'manual']]
@@ -84,7 +84,8 @@ try{
   assert.equal(log.start,clock(departure-1)+' / 120:00')
   log.anchored=await inspect('anchored')
   assert.match(log.anchored,/At anchor/)
-  assert.ok(log.anchored.includes('Southbound 31:00 instead of 28:00'))
+  assert.ok(log.anchored.includes('North berth · Crew until '+clock(departure)))
+  assert.ok(log.anchored.includes('Southbound '+clock(departure)+' · Original 28:00'))
   await key('k')
   assert.ok(!(await p.innerText('#panel[open]')).includes(event))
   await key('Escape')
@@ -97,7 +98,8 @@ try{
   log.after=await p.innerText('#clock')
   await snap('chart')
   log.moving=await inspect('moving')
-  assert.ok(log.moving.includes('Southbound since 31:00'))
+  assert.doesNotMatch(log.moving,/North berth · Crew until/)
+  assert.ok(log.moving.includes('Southbound since '+clock(departure)))
   assert.ok(log.moving.includes(clock(departure)))
   await key('k')
   log.watch=await p.innerText('#panel[open]')

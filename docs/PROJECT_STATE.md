@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.212 · [Shared terminal crew](TERMINAL212.md)** · Actual arrival order determines service, transfer eligibility and sailing time. Later deliveries retain a link to the public cargo change after the original entry leaves Watch. The contributor’s [new roadmap](https://github.com/bpuryear/abyss-hunters/pull/39) prioritizes combat and survival. Compare grounding damage at normal exterior distance under [issue 37](https://github.com/bpuryear/abyss-hunters/issues/37).
+
 **0.211 · [Exterior repairs](REPAIR211.md)** · Keep the camera and corner instruments stable while a single leak is contained. Next, test a shared terminal crew across civilian vessels. Older save compatibility is no longer a requirement.
 
 **0.210 · [Patrol chart](QUIET210.md)** · Separated the current task from return terms, collapsed the healthy diagram and added keyboard scrolling to long forecasts.

@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.212 · [Shared terminal crew](docs/TERMINAL212.md)** · Check the berth queue in Convoy (I) and open Earlier change in Watch (K) to trace a delayed delivery. Older patrol saves may replay differently.
+
 **0.211 · [Exterior repairs](docs/REPAIR211.md)** · Repairs at zero water can keep the corner HUD. Shift+O toggles the full view.
 
 **0.210 · [Patrol chart](docs/QUIET210.md)** · The current task stays in the sidebar. Look for Return in the exit strip and the repair countdown beside speed.

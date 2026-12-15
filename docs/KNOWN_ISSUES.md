@@ -1,5 +1,7 @@
 # Open risks
 
+- [0.212](TERMINAL212.md) Older shuttle saves may replay under new timings. Four regions still share the same civilian lane. At anchor can appear before actual check-in.
+
 - [0.211](REPAIR211.md) Full exterior remains dense. A new damage escalation can still force a camera reframe. No human readability test yet.
 
 - [0.210](QUIET210.md) Repeated warnings persist on the full repair exterior. Free patrol still gives exit distance in two units. Human comprehension remains untested.

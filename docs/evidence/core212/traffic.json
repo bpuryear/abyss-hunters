@@ -1,0 +1,739 @@
+{
+  "method": "Seeds 1–12 per regional mode. Excluded starts have no shuttle. Same initial poses, exact one-second convoy steps and published transit samples through both first south arrivals. Control gives G1 and G2 zero service duration at physical check-in. Cargo consequences are retained. Includes no other live traffic or player inputs.",
+  "units": "Simulation seconds except maxGapM (peak horizontal tug separation, rounded metres). Pairs are [shared crew, control]. Crossing is first southbound passage of north origin + 1950 m, not exit occupancy. South is scheduled check-in after stopping. Delay is actual first movement difference.",
+  "scope": "Regions share a civilian lane. Repeated seeds across regions are not independent samples.",
+  "results": [
+    {
+      "mode": "ocean207-0",
+      "region": "North Atlantic",
+      "excluded": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "pairs": 8,
+      "delayed": 3,
+      "maxDelay": 255,
+      "rows": [
+        {
+          "seed": 1,
+          "checkIn": 1634,
+          "queue": 239,
+          "due": 2040,
+          "departure": 2040,
+          "delay": 0,
+          "cargo": [
+            false,
+            false
+          ],
+          "crossing": [
+            2395,
+            2395
+          ],
+          "south": [
+            3293,
+            3293
+          ],
+          "maxGapM": 0
+        },
+        {
+          "seed": 2,
+          "checkIn": 1276,
+          "queue": 237,
+          "due": 1680,
+          "departure": 1680,
+          "delay": 0,
+          "cargo": [
+            false,
+            false
+          ],
+          "crossing": [
+            2146,
+            2146
+          ],
+          "south": [
+            3254,
+            3254
+          ],
+          "maxGapM": 0
+        },
+        {
+          "seed": 4,
+          "checkIn": 1258,
+          "queue": 239,
+          "due": 1620,
+          "departure": 1620,
+          "delay": 0,
+          "cargo": [
+            false,
+            false
+          ],
+          "crossing": [
+            2066,
+            2066
+          ],
+          "south": [
+            3152,
+            3152
+          ],
+          "maxGapM": 0
+        },
+        {
+          "seed": 5,
+          "checkIn": 1269,
+          "queue": 239,
+          "due": 1680,
+          "departure": 1808,
+          "delay": 128,
+          "cargo": [
+            true,
+            true
+          ],
+          "crossing": [
+            2232,
+            2104
+          ],
+          "south": [
+            3261,
+            3133
+          ],
+          "maxGapM": 556
+        },
+        {
+          "seed": 7,
+          "checkIn": 1319,
+          "queue": 316,
+          "due": 1680,
+          "departure": 1935,
+          "delay": 255,
+          "cargo": [
+            true,
+            true
+          ],
+          "crossing": [
+            2374,
+            2119
+          ],
+          "south": [
+            3436,
+            3181
+          ],
+          "maxGapM": 1072
+        },
+        {
+          "seed": 8,
+          "checkIn": 1269,
+          "queue": 238,
+          "due": 1680,
+          "departure": 1680,
+          "delay": 0,
+          "cargo": [
+            false,
+            false
+          ],
+          "crossing": [
+            2129,
+            2129
+          ],
+          "south": [
+            3206,
+            3206
+          ],
+          "maxGapM": 0
+        },
+        {
+          "seed": 10,
+          "checkIn": 1161,
+          "queue": 238,
+          "due": 1560,
+          "departure": 1560,
+          "delay": 0,
+          "cargo": [
+            false,
+            false
+          ],
+          "crossing": [
+            1996,
+            1996
+          ],
+          "south": [
+            3044,
+            3044
+          ],
+          "maxGapM": 0
+        },
+        {
+          "seed": 11,
+          "checkIn": 1253,
+          "queue": 239,
+          "due": 1620,
+          "departure": 1792,
+          "delay": 172,
+          "cargo": [
+            true,
+            true
+          ],
+          "crossing": [
+            2230,
+            2058
+          ],
+          "south": [
+            3272,
+            3100
+          ],
+          "maxGapM": 741
+        }
+      ]
+    },
+    {
+      "mode": "ocean207-1",
+      "region": "Western Pacific",
+      "excluded": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "pairs": 8,
+      "delayed": 3,
+      "maxDelay": 255,
+      "rows": [
+        {
+          "seed": 1,
+          "checkIn": 1634,
+          "queue": 239,
+          "due": 2040,
+          "departure": 2040,
+          "delay": 0,
+          "cargo": [
+            false,
+            false
+          ],
+          "crossing": [
+            2395,
+            2395
+          ],
+          "south": [
+            3293,
+            3293
+          ],
+          "maxGapM": 0
+        },
+        {
+          "seed": 2,
+          "checkIn": 1276,
+          "queue": 237,
+          "due": 1680,
+          "departure": 1680,
+          "delay": 0,
+          "cargo": [
+            false,
+            false
+          ],
+          "crossing": [
+            2146,
+            2146
+          ],
+          "south": [
+            3254,
+            3254
+          ],
+          "maxGapM": 0
+        },
+        {
+          "seed": 4,
+          "checkIn": 1258,
+          "queue": 239,
+          "due": 1620,
+          "departure": 1620,
+          "delay": 0,
+          "cargo": [
+            false,
+            false
+          ],
+          "crossing": [
+            2066,
+            2066
+          ],
+          "south": [
+            3152,
+            3152
+          ],
+          "maxGapM": 0
+        },
+        {
+          "seed": 5,
+          "checkIn": 1269,
+          "queue": 239,
+          "due": 1680,
+          "departure": 1808,
+          "delay": 128,
+          "cargo": [
+            true,
+            true
+          ],
+          "crossing": [
+            2232,
+            2104
+          ],
+          "south": [
+            3261,
+            3133
+          ],
+          "maxGapM": 556
+        },
+        {
+          "seed": 7,
+          "checkIn": 1319,
+          "queue": 316,
+          "due": 1680,
+          "departure": 1935,
+          "delay": 255,
+          "cargo": [
+            true,
+            true
+          ],
+          "crossing": [
+            2374,
+            2119
+          ],
+          "south": [
+            3436,
+            3181
+          ],
+          "maxGapM": 1072
+        },
+        {
+          "seed": 8,
+          "checkIn": 1269,
+          "queue": 238,
+          "due": 1680,
+          "departure": 1680,
+          "delay": 0,
+          "cargo": [
+            false,
+            false
+          ],
+          "crossing": [
+            2129,
+            2129
+          ],
+          "south": [
+            3206,
+            3206
+          ],
+          "maxGapM": 0
+        },
+        {
+          "seed": 10,
+          "checkIn": 1161,
+          "queue": 238,
+          "due": 1560,
+          "departure": 1560,
+          "delay": 0,
+          "cargo": [
+            false,
+            false
+          ],
+          "crossing": [
+            1996,
+            1996
+          ],
+          "south": [
+            3044,
+            3044
+          ],
+          "maxGapM": 0
+        },
+        {
+          "seed": 11,
+          "checkIn": 1253,
+          "queue": 239,
+          "due": 1620,
+          "departure": 1792,
+          "delay": 172,
+          "cargo": [
+            true,
+            true
+          ],
+          "crossing": [
+            2230,
+            2058
+          ],
+          "south": [
+            3272,
+            3100
+          ],
+          "maxGapM": 741
+        }
+      ]
+    },
+    {
+      "mode": "ocean207-2",
+      "region": "Norwegian Sea",
+      "excluded": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "pairs": 8,
+      "delayed": 3,
+      "maxDelay": 255,
+      "rows": [
+        {
+          "seed": 1,
+          "checkIn": 1634,
+          "queue": 239,
+          "due": 2040,
+          "departure": 2040,
+          "delay": 0,
+          "cargo": [
+            false,
+            false
+          ],
+          "crossing": [
+            2395,
+            2395
+          ],
+          "south": [
+            3293,
+            3293
+          ],
+          "maxGapM": 0
+        },
+        {
+          "seed": 2,
+          "checkIn": 1276,
+          "queue": 237,
+          "due": 1680,
+          "departure": 1680,
+          "delay": 0,
+          "cargo": [
+            false,
+            false
+          ],
+          "crossing": [
+            2146,
+            2146
+          ],
+          "south": [
+            3254,
+            3254
+          ],
+          "maxGapM": 0
+        },
+        {
+          "seed": 4,
+          "checkIn": 1258,
+          "queue": 239,
+          "due": 1620,
+          "departure": 1620,
+          "delay": 0,
+          "cargo": [
+            false,
+            false
+          ],
+          "crossing": [
+            2066,
+            2066
+          ],
+          "south": [
+            3152,
+            3152
+          ],
+          "maxGapM": 0
+        },
+        {
+          "seed": 5,
+          "checkIn": 1269,
+          "queue": 239,
+          "due": 1680,
+          "departure": 1808,
+          "delay": 128,
+          "cargo": [
+            true,
+            true
+          ],
+          "crossing": [
+            2232,
+            2104
+          ],
+          "south": [
+            3261,
+            3133
+          ],
+          "maxGapM": 556
+        },
+        {
+          "seed": 7,
+          "checkIn": 1319,
+          "queue": 316,
+          "due": 1680,
+          "departure": 1935,
+          "delay": 255,
+          "cargo": [
+            true,
+            true
+          ],
+          "crossing": [
+            2374,
+            2119
+          ],
+          "south": [
+            3436,
+            3181
+          ],
+          "maxGapM": 1072
+        },
+        {
+          "seed": 8,
+          "checkIn": 1269,
+          "queue": 238,
+          "due": 1680,
+          "departure": 1680,
+          "delay": 0,
+          "cargo": [
+            false,
+            false
+          ],
+          "crossing": [
+            2129,
+            2129
+          ],
+          "south": [
+            3206,
+            3206
+          ],
+          "maxGapM": 0
+        },
+        {
+          "seed": 10,
+          "checkIn": 1161,
+          "queue": 238,
+          "due": 1560,
+          "departure": 1560,
+          "delay": 0,
+          "cargo": [
+            false,
+            false
+          ],
+          "crossing": [
+            1996,
+            1996
+          ],
+          "south": [
+            3044,
+            3044
+          ],
+          "maxGapM": 0
+        },
+        {
+          "seed": 11,
+          "checkIn": 1253,
+          "queue": 239,
+          "due": 1620,
+          "departure": 1792,
+          "delay": 172,
+          "cargo": [
+            true,
+            true
+          ],
+          "crossing": [
+            2230,
+            2058
+          ],
+          "south": [
+            3272,
+            3100
+          ],
+          "maxGapM": 741
+        }
+      ]
+    },
+    {
+      "mode": "ocean207-3",
+      "region": "Mediterranean",
+      "excluded": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "pairs": 8,
+      "delayed": 3,
+      "maxDelay": 255,
+      "rows": [
+        {
+          "seed": 1,
+          "checkIn": 1634,
+          "queue": 239,
+          "due": 2040,
+          "departure": 2040,
+          "delay": 0,
+          "cargo": [
+            false,
+            false
+          ],
+          "crossing": [
+            2395,
+            2395
+          ],
+          "south": [
+            3293,
+            3293
+          ],
+          "maxGapM": 0
+        },
+        {
+          "seed": 2,
+          "checkIn": 1276,
+          "queue": 237,
+          "due": 1680,
+          "departure": 1680,
+          "delay": 0,
+          "cargo": [
+            false,
+            false
+          ],
+          "crossing": [
+            2146,
+            2146
+          ],
+          "south": [
+            3254,
+            3254
+          ],
+          "maxGapM": 0
+        },
+        {
+          "seed": 4,
+          "checkIn": 1258,
+          "queue": 239,
+          "due": 1620,
+          "departure": 1620,
+          "delay": 0,
+          "cargo": [
+            false,
+            false
+          ],
+          "crossing": [
+            2066,
+            2066
+          ],
+          "south": [
+            3152,
+            3152
+          ],
+          "maxGapM": 0
+        },
+        {
+          "seed": 5,
+          "checkIn": 1269,
+          "queue": 239,
+          "due": 1680,
+          "departure": 1808,
+          "delay": 128,
+          "cargo": [
+            true,
+            true
+          ],
+          "crossing": [
+            2232,
+            2104
+          ],
+          "south": [
+            3261,
+            3133
+          ],
+          "maxGapM": 556
+        },
+        {
+          "seed": 7,
+          "checkIn": 1319,
+          "queue": 316,
+          "due": 1680,
+          "departure": 1935,
+          "delay": 255,
+          "cargo": [
+            true,
+            true
+          ],
+          "crossing": [
+            2374,
+            2119
+          ],
+          "south": [
+            3436,
+            3181
+          ],
+          "maxGapM": 1072
+        },
+        {
+          "seed": 8,
+          "checkIn": 1269,
+          "queue": 238,
+          "due": 1680,
+          "departure": 1680,
+          "delay": 0,
+          "cargo": [
+            false,
+            false
+          ],
+          "crossing": [
+            2129,
+            2129
+          ],
+          "south": [
+            3206,
+            3206
+          ],
+          "maxGapM": 0
+        },
+        {
+          "seed": 10,
+          "checkIn": 1161,
+          "queue": 238,
+          "due": 1560,
+          "departure": 1560,
+          "delay": 0,
+          "cargo": [
+            false,
+            false
+          ],
+          "crossing": [
+            1996,
+            1996
+          ],
+          "south": [
+            3044,
+            3044
+          ],
+          "maxGapM": 0
+        },
+        {
+          "seed": 11,
+          "checkIn": 1253,
+          "queue": 239,
+          "due": 1620,
+          "departure": 1792,
+          "delay": 172,
+          "cargo": [
+            true,
+            true
+          ],
+          "crossing": [
+            2230,
+            2058
+          ],
+          "south": [
+            3272,
+            3100
+          ],
+          "maxGapM": 741
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "sha256": "7458d5d78ab129a9704eb33f27ddf1e663f53408b260586622996850c90e91a1",
+  "browser": "156.0.8078.79",
+  "fixture": "[103,7,1470,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],2969154129]",
+  "time": 1470,
+  "subject": "Puffin",
+  "runs": [
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "before": {
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "clock": "24:30 / 120:00",
+        "helm": "Sable · Manual helm",
+        "paused": true
+      },
+      "selected": {
+        "chosen": "G3",
+        "details": "Puffin · Tug\n8.53 km from Sable\nAfter Bergen · Crew starts 27:15\nSouthbound 29:15 · Original 28:00\nThrough water\n097°\n0.0 kn\nOver ground\n—\n0.0 kn\nCurrent to\n006°\n0.9 kn",
+        "history": "Recent activity\n21:08\nAt anchor\n09:56\nUnder way\n01:46\nHolding back for convoy\n00:00\nUnder way"
+      },
+      "log": "Assignment expired. Return via either exit or continue patrol.\nPuffin · At north berth. Crew busy. Southbound 29:15 instead of 28:00.\nConvoy traffic clear of West exit.\nEast exit · transit clear.\nBergen entering West exit.\nEast exit closed for traffic.\nFjord arrived · Pilot moved · East 12 s · West 210 s\nHeavy seas building. Stay at least 15 m below.\nPort booking closed. No fixed waits reserved.\nBergen · Berth reopened. Under way.\nFjord leaves for pilot · Puffin stays with Bergen.\nBergen · Berth closed. Slowing to a stop.\nPatrol started.",
+      "saved": "[103,7,1470,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],2969154129]",
+      "after": {
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "clock": "24:30 / 120:00",
+        "helm": "Sable · Manual helm",
+        "paused": true
+      },
+      "restored": {
+        "chosen": "G3",
+        "details": "Puffin · Tug\n8.53 km from Sable\nAfter Bergen · Crew starts 27:15\nSouthbound 29:15 · Original 28:00\nThrough water\n097°\n0.0 kn\nOver ground\n—\n0.0 kn\nCurrent to\n006°\n0.9 kn",
+        "history": "Recent activity\n21:08\nAt anchor\n09:56\nUnder way\n01:46\nHolding back for convoy\n00:00\nUnder way"
+      },
+      "later": {
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "clock": "27:23 / 120:00",
+        "helm": "Sable · Manual helm",
+        "paused": true
+      },
+      "loading": {
+        "chosen": "G3",
+        "details": "Puffin · Tug\n8.45 km from Sable\nNorth berth · Crew until 32:15\nBergen’s cargo · Southbound 32:15 · Original 28:00\nThrough water\n186°\n0.0 kn\nOver ground\n—\n0.0 kn\nCurrent to\n006°\n0.9 kn",
+        "history": "Recent activity\n21:08\nAt anchor\n09:56\nUnder way\n01:46\nHolding back for convoy\n00:00\nUnder way"
+      },
+      "laterLog": "Puffin takes Bergen’s delayed cargo. Southbound 32:15 instead of 29:15.\nAssignment expired. Return via either exit or continue patrol.\nPuffin · At north berth. Crew busy. Southbound 29:15 instead of 28:00.\nConvoy traffic clear of West exit.\nEast exit · transit clear.\nBergen entering West exit.\nEast exit closed for traffic.\nFjord arrived · Pilot moved · East 12 s · West 210 s\nHeavy seas building. Stay at least 15 m below.\nPort booking closed. No fixed waits reserved.\nBergen · Berth reopened. Under way.\nFjord leaves for pilot · Puffin stays with Bergen.\nBergen · Berth closed. Slowing to a stop.\nPatrol started."
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "before": {
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "clock": "24:30 / 120:00",
+        "helm": "Sable · Manual helm",
+        "paused": true
+      },
+      "selected": {
+        "chosen": "G3",
+        "details": "Puffin · Tug\n8.53 km from Sable\nAfter Bergen · Crew starts 27:15\nSouthbound 29:15 · Original 28:00\nThrough water\n097°\n0.0 kn\nOver ground\n—\n0.0 kn\nCurrent to\n006°\n0.9 kn",
+        "history": "Recent activity\n21:08\nAt anchor\n09:56\nUnder way\n01:46\nHolding back for convoy\n00:00\nUnder way"
+      },
+      "log": "Assignment expired. Return via either exit or continue patrol.\nPuffin · At north berth. Crew busy. Southbound 29:15 instead of 28:00.\nConvoy traffic clear of West exit.\nEast exit · transit clear.\nBergen entering West exit.\nEast exit closed for traffic.\nFjord arrived · Pilot moved · East 12 s · West 210 s\nHeavy seas building. Stay at least 15 m below.\nPort booking closed. No fixed waits reserved.\nBergen · Berth reopened. Under way.\nFjord leaves for pilot · Puffin stays with Bergen.\nBergen · Berth closed. Slowing to a stop.\nPatrol started.",
+      "saved": "[103,7,1470,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],2969154129]",
+      "after": {
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "clock": "24:30 / 120:00",
+        "helm": "Sable · Manual helm",
+        "paused": true
+      },
+      "restored": {
+        "chosen": "G3",
+        "details": "Puffin · Tug\n8.53 km from Sable\nAfter Bergen · Crew starts 27:15\nSouthbound 29:15 · Original 28:00\nThrough water\n097°\n0.0 kn\nOver ground\n—\n0.0 kn\nCurrent to\n006°\n0.9 kn",
+        "history": "Recent activity\n21:08\nAt anchor\n09:56\nUnder way\n01:46\nHolding back for convoy\n00:00\nUnder way"
+      },
+      "later": {
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "clock": "27:15 / 120:00",
+        "helm": "Sable · Manual helm",
+        "paused": true
+      },
+      "loading": {
+        "chosen": "G3",
+        "details": "Puffin · Tug\n8.46 km from Sable\nNorth berth · Crew until 32:15\nBergen’s cargo · Southbound 32:15 · Original 28:00\nThrough water\n186°\n0.0 kn\nOver ground\n—\n0.0 kn\nCurrent to\n006°\n0.9 kn",
+        "history": "Recent activity\n21:08\nAt anchor\n09:56\nUnder way\n01:46\nHolding back for convoy\n00:00\nUnder way"
+      },
+      "laterLog": "Puffin takes Bergen’s delayed cargo. Southbound 32:15 instead of 29:15.\nAssignment expired. Return via either exit or continue patrol.\nPuffin · At north berth. Crew busy. Southbound 29:15 instead of 28:00.\nConvoy traffic clear of West exit.\nEast exit · transit clear.\nBergen entering West exit.\nEast exit closed for traffic.\nFjord arrived · Pilot moved · East 12 s · West 210 s\nHeavy seas building. Stay at least 15 m below.\nPort booking closed. No fixed waits reserved.\nBergen · Berth reopened. Under way.\nFjord leaves for pilot · Puffin stays with Bergen.\nBergen · Berth closed. Slowing to a stop.\nPatrol started."
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

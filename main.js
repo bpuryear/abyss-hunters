@@ -24,6 +24,7 @@ import {stationReview} from './station-review.js'
 import {commandWatch} from './command-watch.js'
 import {drawDeparture,isWatch} from './ocean-choice.js'
 import {convoyImpact} from './convoy-impact.js'
+import {terminalNotice} from './terminal.js'
 import {shuttleNotice} from './shuttle-schedule.js'
 import {isPilot} from './permit104.js'
 import './watch-history.css'
@@ -375,8 +376,9 @@ function inspectGroup(id){
     const report=reports.find(r=>r.id===key)
     for(const row of rows)row.setAttribute('aria-pressed',String(row.dataset.inspect===key))
     const details=$('memberReport')
-    const notice=key==='G3'?shuttleNotice(group):''
-    details.firstElementChild.textContent=report.name+' · '+report.kind+(report.motion?'':' · '+report.speed)+'\n'+report.range+(notice?'\n'+notice:pilotReport(group))
+    const service=terminalNotice(group,key,s.time)
+    const notice=[service,key==='G3'?shuttleNotice(group):''].filter(Boolean).join('\n')
+    details.firstElementChild.textContent=report.name+' · '+report.kind+(report.motion?'':' · '+report.speed)+'\n'+report.range+(notice?'\n'+notice:'')+(key==='G1'||!notice?pilotReport(group):'')
     showMotion(details.lastElementChild,report)
     const log=$('memberHistory').querySelector('ol')
     const entries=recentActivity(s,key)
@@ -1761,7 +1763,7 @@ function singleOrders(){
     return `<div class="briefLead">Sable · ${regions[b.relief164].name} · 1987 <span>${clock(s.time)} / ${clock(s.deadline)}</span></div>
       <p><strong>${b.expiredAt?'Assignment expired. Continue or return via '+s.goal.name+'.':unlocked(b)?'Return to the '+s.goal.name:openingOrders(s)}</strong></p>
       ${b.patrol204?'<p>Long patrol · Assignment ends at '+clock(b.assignmentDue)+'. After expiry either exit is available without assignment credit. Patrol ends at 120:00. No scheduled damage.</p>':''}
-      ${b.convoy?.shuttle207?'<p>After reaching the north berth, Puffin runs between berths. Open Convoy (I) and select Puffin for sailing times.</p>':''}
+      ${b.convoy?.shuttle207?'<p>One crew serves the north berth in arrival order. Open Convoy (I) to check the queue and Puffin’s sailing times.</p>':''}
       <p>Choose a watch station to request a report. It takes 12 game seconds. The chart shows a contact for three minutes. The contact log keeps the original position and time.</p>
       <p>${b.patrol204?'To return after completion or expiry,':'After the objective,'} stay inside the gold circle for ${s.goal.hold} uninterrupted seconds. Traffic or switching exits restarts the timer.${shortcut?' Press Q to '+(shortcut==='Port waits'?'open Port waits.':'compare exits.'):''}</p>
       ${terms?'<p>'+terms+'</p>':''}
