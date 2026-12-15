@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**Audit 144 · [Encounter roadmap](gap51/brief.md)** · 128 ordinary starts produced 128 layouts and one assignment. Prioritize a replayable encounter with independent group decisions. Earlier release priorities below are historical. Run `node tools/standard144.mjs` for the census and `python3 tools/roadmap144.py` with Pandoc 3 for the standalone review.
+
 0.143 gives the captain a decision before forced cooling. [Paired tests](gap51/heat.md) found one burst after boarding won 63 of 64. Test sustained cruise across Standard and Sealed starts and check human recovery after interruptions.
 
 0.142 explains lost progress in the live passage strip and Q. [Outcomes](gap51/reset.md). Heat-based cycling with the pilot won all 62 eligible fresh trials. Test a few deliberate speed orders, compare total input burden and check new players’ ability to recover after an interruption.

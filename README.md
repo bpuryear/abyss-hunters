@@ -1,5 +1,7 @@
 # Project Abyss
 
+**Audit 144 · [Encounter roadmap](docs/gap51/brief.md)** · 128 ordinary starts produced 128 layouts and one assignment. Prioritize a replayable encounter with independent group decisions. Earlier release priorities below are historical. Run `node tools/standard144.mjs` for the census and `python3 tools/roadmap144.py` with Pandoc 3 for the standalone review.
+
 **0.143 · Drive heat** · Assisted fast-forward pauses before forced cooling. Choose 16 kn cruise or keep the current order and press Play. [Paired replay and balance results](docs/gap51/heat.md).
 
 **0.142 · Lost hold time** · In Sealed watch 15 keep Outer at 16 kn. At 16:50 press Q to compare routes. [Browser results and variable speed study](docs/gap51/reset.md).
