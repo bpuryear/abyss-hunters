@@ -2,6 +2,8 @@
 
 Read the [current decision page](brief.md) first. The entries below are historical proposals, in reverse release order. The original 0.51 assessment follows them.
 
+**0.118 · [Close observation](scale.md)**. G can hold an individual civilian ship in a fixed overhead frame. Prioritize testing whether a change in the world gives the captain a reason to revise orders.
+
 **0.117 · [Formation scale](scale.md)**. Speed beside each hull distinguishes a stopped ship from one creeping forward. Test whether the water and camera alone can communicate this next.
 
 **0.116 · [Choose patrol](choice.md)**. Players can change assignments directly. Count unprompted second starts and completed returns before drawing conclusions about replayability.

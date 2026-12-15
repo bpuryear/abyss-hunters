@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.118 · Hold a close view** · In External → Convoy, select a civilian ship and press G. Press G again to orbit. If you started from a fixed formation, R returns there. [Matched views](docs/gap51/scale.md) · [Roadmap](docs/gap51/brief.md).
+
 **0.117 · Formation scale** · External → Convoy → View formation. Read speed beside each ship and measure horizontal distances at the ruler’s row. G fixes the frame. L hides labels and ruler. [Comparison](docs/gap51/scale.md) · [Roadmap](docs/gap51/brief.md).
 
 **0.116 · Choose patrol** · Open ocean → Standard battle or Sealed watch. Each assignment offers three weather presets. Roll another encounter or type an exact number. [Comparison and playthrough](docs/gap51/choice.md) · [Roadmap](docs/gap51/brief.md).

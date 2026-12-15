@@ -1,6 +1,30 @@
 # Where Abyss loses the captain
 
-**First test whether players understand a change of plan. Then test whether standard patrols ask for different decisions.** In [Open ocean #63](consequence.md), a 92-second delay and a missed appointment have separate consequences. A comparison of [the earlier report](../evidence/core115/old/delay.jpg) and [the current panel](../evidence/core115/final/delay.jpg) gives us a way to test understanding without adding another mission type.
+**The biggest gap is what the captain has to reconsider after departure.** In [256 matched runs](../evidence/core118/jobs.json), assigning different support jobs changed whether the boat completed a clear passage hold on just one of 64 standard departures. Use that departure as a design test before adding another station.
+
+[Cold Waters](cold-waters.md) suggests sustained responsibility for one boat. [Sea Power](sea-power.md) shows how a live world and an overview can share a screen. Combine those ideas in one test. Can the captain keep watching another ship, see a change that affects Sable and decide whether to interrupt work? The sources do not establish how either game performs on this task.
+
+## What the crew trial exposed
+
+On **#41**, Quarters started at 05:10 and Workshop at 05:25. At 19:10 the two Workshop runs diverged. Spending the third kit dried the boat but cost the Outer hold. Keeping it left 170 units of flooding and completed the hold at 21:31, with 29 seconds left. Both boats survived. The extra kit gave a choice. Automatically spending it had a cost.
+
+| Support policy | Clear holds | Third kits spent | Boats afloat at end |
+|---|---:|---:|---:|
+| Idle | 58/64 | 0 | 64/64 |
+| Stores | 58/64 | 0 | 64/64 |
+| Quarters then Workshop, keep third kit | 58/64 | 0 | 64/64 |
+| Quarters then Workshop, use third kit if eligible | 57/64 | 42 | 64/64 |
+
+Run `node tools/jobs118.mjs`. The sample excludes 32 Sealed watches from departures 1–96. The helm takes the initially short passage. The crew requests repairs after incidents and resumes 16 knots after work. The script issues no assignment orders. **All 256 runs lost the assignment.** The hold is a separate measure of physical access. These results cannot tell us what wins a complete patrol or how a human would respond.
+
+## The next two tests
+
+1. **Make a consequence legible.** At 19:10 on #41 compare the present panel with one showing Sable’s current work, earliest completion and remaining passage time together. Keep the viewed ship distinct from the controlled boat. Avoid predicting a safe arrival when the route can still change. Test whether players can explain both costs, resume the original view within ten seconds and leave unrelated orders untouched.
+2. **Make the choice cut both ways.** Match standard patrols by starting state. Vary the condition of the boat and timing of an independent port change separately. Compare finishing work, interrupting it and leaving it to the crew. Require cases where each of two plans uniquely brings the boat home after completing its assignment. Reject a design solved by always taking the shortest job. Keep campaign expansion behind this test.
+
+## A separate test of report clarity
+
+In [Open ocean #63](consequence.md), a 92-second delay and a missed appointment have separate consequences. A comparison of [the earlier report](../evidence/core115/old/delay.jpg) and [the current panel](../evidence/core115/final/delay.jpg) gives us a way to test understanding without adding another mission type.
 
 **What the evidence covers.** [Sealed watch](watch.md) adds another assignment to the main planner. A short rule won 380 of 384 fresh watch departures. In the [paired results](../evidence/core112/holdout.json), 294 departures were identical wins. Of the 90 where the rule triggered, switching rescued 27 losses and cost four wins. None of these runs measured standard battles or voluntary retries. Earlier [repair trials](return.md) measured which passages remained physically accessible during a battle, without finishing its main assignment.
 
@@ -21,7 +45,7 @@ Counterbalance the two report versions at the same point in #63 across new playe
 | 1 · Default patrol | [Cold Waters](cold-waters.md) reviews describe variation in obligations, conditions and cast. Abyss changes positions more readily than objectives. | Vary the primary obligation within the battle itself. Count complete returns after the player has met it. Preserve #1987 as a repeatable control and keep watch patrols in their own results table. | On 96 matched departures, require at least ten unique successes for each of two competing commitments. Measure completion and safe return together. Record automation and idle time. |
 | 2 · World and crew | [Sea Power](sea-power.md) places autonomous activity beside player orders. The port now responds to a civilian arrival. Damage can remove both choices before the pilot moves. | Fjord can now cause a pilot transfer. A damaged drive erased both routes in the recorded playthrough. Give an early warning when delaying crew work will cost the return passage. | Change one obligation with initial positions and weather fixed. Show different arrival and passage occupancy times. Reject a single displayed-number rule that still solves every case. |
 | 3 · Command screen | [Sea Power’s map and context views](interface.md) preserve orientation. [R now restores a chart or fixed formation](inspection.md). The watch log still pauses time. | The [live report](inspection.md) now separates reading from watching. Compare [the delay](consequence.md) with the moment the pilot decision becomes final. | On 1280 × 720 and 1920 × 1080, restore the camera anchor within two pixels where visible, with unchanged orders. Ask ten new players to explain the change. Require eight correct answers unaided. |
-| 4 · Scale, water and sound | [Six internal readers](water.md) mistook a one-knot ship for a stopped ship. The [world study](world.md) explains why long chart distances still look short outside. | Use the [matched scale comparison](scale.md) as a control. Test a closer fixed view with speed labels hidden. Make hull contact, machinery tone and relative motion agree. Give the same information to players with audio off. | Require eight of ten first-time players to distinguish stopped, slow and moving traffic within 15 seconds. Record frame times on the target Mac before increasing scene detail. |
+| 4 · Scale, water and sound | [Six internal readers](water.md) mistook a one-knot ship for a stopped ship. The [world study](world.md) explains why long chart distances still look short outside. | Use the [matched scale comparison](scale.md) as a control. The close view passed an internal still comparison. Test matched clips with unfamiliar viewers. Make hull contact, machinery tone and relative motion agree. Give the same information to players with audio off. | Require eight of ten first-time players to distinguish stopped, slow and moving traffic within 15 seconds. Record frame times on the target Mac before increasing scene detail. |
 | 5 · Campaign | [North Line trials](decisions.md) produced many individual victories and few campaign wins. The separate modes use different rules. | After the patrol passes, carry its delay, remaining stores and interrupted work into the next departure. Explain the change in the briefing. | Replay the same second departure with and without carryover. Require a changed viable choice, a comprehensible reason and reliable reloads. |
 
 ## Two tests that can change the order

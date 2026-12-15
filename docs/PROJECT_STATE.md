@@ -1,5 +1,7 @@
 # Handoff · 14 December 2026
 
+0.118 extends G to a single civilian orbit. The anchor lives in world coordinates and releases at the edge. [Motion study](gap51/scale.md) and [roadmap](gap51/brief.md). No simulation, save or model changes.
+
 0.117 adds [a local sea-level ruler and civilian speeds](gap51/scale.md) to formation labels. Small positive speeds now agree across the roster, detailed report and formation. No camera, model or simulation scale changes. Test unaided motion and reference-point recognition separately.
 
 0.116 exposes [assignment selection](gap51/choice.md) on Open ocean. The planner remembers one encounter per assignment for the open dialog. Keep v15 departure codes unchanged. New battle and Sealed watch retain the initial route, repair detail and helm setting on a fresh number. Standard obligations still repeat.

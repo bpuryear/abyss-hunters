@@ -1,0 +1,34 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "9f8c142db33434788def41da165f7028a5dcfb5ab6da2f5afac2730e677b3999",
+  "seed": 371,
+  "time": 186,
+  "steps": [
+    {
+      "elapsed": 0,
+      "watch": "WATCHING PUFFIN · 5.50 KM FROM SABLE\nCamera fixed · North →",
+      "clock": "03:06",
+      "name": "Puffin",
+      "speed": 0,
+      "x": -3498.8529314389853,
+      "y": 5977.128150464539
+    },
+    {
+      "elapsed": 10,
+      "watch": "WATCHING PUFFIN · 5.42 KM FROM SABLE\nCamera fixed · North →",
+      "clock": "03:16",
+      "name": "Puffin",
+      "speed": 0,
+      "x": -3498.8529314389853,
+      "y": 5977.128150464539
+    }
+  ],
+  "issues": [],
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "id": "G3",
+  "passed": true
+}

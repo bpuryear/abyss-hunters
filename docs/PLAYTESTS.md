@@ -1814,3 +1814,9 @@ The [comparison](gap51/scale.md) repeats Convoy crossing #371, Outer, at 03:06 a
 A code reviewer reproduced a below-rounding speed on Puffin at 03:03 in Open ocean #2. The roster, detailed report and label now share one speed formatter. The first parallel capture loaded the previous package while the new build was still in progress. Its old hash identified the mismatch. Only the explicit 0.116 baseline and hash-checked results count toward the comparison. The 1024 × 600 check used the intermediate build. The simulated sweep of 5,712 layouts is separate from the browser checks.
 
 597 Node tests, production build, offline build and standalone Chromium passed. The first 720p release run timed out on the last screenshot while concurrent checks were running. The isolated rerun passed with a longer capture timeout. Both desktop checks used the same release hash and measured 46.30, 5.14 and 0 metres respectively. The 1080p label on the stopped ship moved one pixel vertically. Wall time in these Linux software-rendered captures is unsuitable for target Mac performance claims.
+
+## 0.118 · Close observation and crew decisions
+
+- 599 Node tests passed, including the fixed projection and edge checks. Production build, offline packaging and standalone smoke passed.
+- Chromium at 1280 × 720, seed 371, 03:06–03:16. Both captured runs entered a fixed formation, selected a ship, fixed its close view, ran ten simulation seconds, cancelled photo mode, resumed orbit, fixed again and returned to the group with R. The first test harness compared a CSS uppercase subject with mixed case and stopped before capture. Corrected the assertion. [Crops, run data and reader limitations](gap51/scale.md).
+- [Crew opportunity trial](gap51/brief.md). Four support policies × 64 standard departures. Only #41 changed clear passage access. No assignment orders and no wins. Current evidence does not establish a reliable advantage to assigning support.

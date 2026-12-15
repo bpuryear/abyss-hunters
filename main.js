@@ -153,6 +153,7 @@ const visual=sceneClock(),poses=poseBuffer()
 let breaches=breachHistory()
 let photo=false,wasPaused=false,priorSubject=null
 let formation=false,priorFormation=false,shipLabels=true
+let closeFrame,priorCloseFrame
 let fixedFrame,priorFixedFrame,resumeNotice,rejoining
 let selectedId=null, inset=true,focusId=null,register=''
 const updateHelm=mountHelm($('helm'),(key,value)=>{order(s,key,value);refresh()})
@@ -180,8 +181,12 @@ function direct(){
   if(shot&&!next)render.adoptMotion()
   shot=next
 }
+function canFixShip(){
+  return external&&!formation&&!station&&!photo&&!inWake()&&s.battle?.convoy?.members.some(v=>v.id===focusId)
+}
 function manualCamera(){
-  const release=wakeCamera||formation
+  const release=wakeCamera||formation||closeFrame
+  closeFrame=undefined
   formation=false
   wakeCamera=false
   if(!station||!director){if(release)refresh();return}
@@ -515,7 +520,7 @@ let review=[]
 function start(state,restored=null){
   formation=false
   chartOrigin=formationOrigin=null
-  priorFixedFrame=undefined
+  closeFrame=priorCloseFrame=priorFixedFrame=undefined
   shipLabels=true
   inputs=restored?.inputs??[]
   wakeCamera=!!state.battle?.wake?.run
@@ -682,10 +687,11 @@ function refresh(){
   }
   if(!external||station||inWake()||(!photo&&!s.battle?.convoy?.members.some(v=>v.id===focusId)))formationOrigin=null
   act('backFrame').hidden=!formationOrigin||!$('game').classList.contains('folded')
-  act('common').hidden=formation||s.battle?.c.region===undefined
-  act('lockFrame').hidden=!formation||!external
-  act('lockFrame').setAttribute('aria-pressed',String(!!fixedFrame))
-  act('lockFrame').textContent=fixedFrame?'Resume tracking':'Fix camera'
+  if(closeFrame&&(!canFixShip()||closeFrame.id!==focusId))closeFrame=undefined
+  act('common').hidden=formation||!!closeFrame||s.battle?.c.region===undefined
+  act('lockFrame').hidden=!external||(!formation&&!canFixShip())
+  act('lockFrame').setAttribute('aria-pressed',String(!!(fixedFrame||closeFrame)))
+  act('lockFrame').textContent=formation?(fixedFrame?'Resume tracking':'Fix camera'):(closeFrame?'Resume orbit [G]':'Fix over ship [G]')
   $('formationLabels').hidden=!formation||!external||!shipLabels
   act('shipLabels').hidden=!formation||!external
   act('shipLabels').textContent=shipLabels?'Hide labels':'Show labels'
@@ -782,6 +788,7 @@ function refresh(){
       watching.firstElementChild.textContent='Watching '+subjectName(s,focusId)+range
       const unit=vesselFor(b.c,focusId??'Sable')
       watching.lastElementChild.textContent=watchState+(unit&&unit.kind!=='site'?' · Length '+unit.length+' m':'')
+      if(closeFrame)watching.lastElementChild.textContent="Camera fixed · North →"
       if(formation){
         const {pair,span,direction}=formationGuide(b.convoy.members,s,fixedFrame)
         watching.firstElementChild.textContent='Convoy formation · '+pair+' '+(span/1000).toFixed(2)+' km'
@@ -1236,6 +1243,7 @@ function setPhoto(on,keep=false){
   if(on){
     priorSubject=focusId
     priorFormation=formation
+    priorCloseFrame=closeFrame
     priorFixedFrame=fixedFrame
     wasPaused=paused
     paused=true
@@ -1243,9 +1251,10 @@ function setPhoto(on,keep=false){
     if(!keep){
       focusId=priorSubject
       formation=priorFormation
+      closeFrame=priorCloseFrame
       fixedFrame=priorFixedFrame
     }
-    priorFixedFrame=undefined
+    priorCloseFrame=priorFixedFrame=undefined
     paused=wasPaused
   }
   $('game').classList.toggle('photo',on)
@@ -1291,6 +1300,15 @@ function drawSea(wall,force=false){
     },3500)
     refresh()
   }
+  if(closeFrame){
+    const ship=pose.battle.convoy.members.find(v=>v.id===closeFrame.id)
+    if(!ship||!fitsFormation(closeFrame,[ship],free,height)){
+      closeFrame=undefined
+      render.cut()
+      refresh()
+    }
+  }
+  render.closeFrame=closeFrame
   render.fixedFrame=fixedFrame
   if(rejoining){
     render.fixedFrame=resumeFormation(rejoining.frame,pose.battle.convoy.members,free,height,wall-rejoining.wall)
@@ -1341,7 +1359,7 @@ ${s.battle.civilianCrossing?'<p>'+(s.battle.ocean110?'Open ocean · Fjord may le
 </details>
 <details><summary>Camera controls</summary>
 <p>W watches the current event. Event cuts switch the exterior view and slow time to 1×. Turn them off to keep your framing. In Convoy, choose a Report to read about a ship without moving the camera or pausing.</p>
-<p>In Open ocean, click a civilian convoy on the chart or inset, or press I for reports. Select the traffic notice to review a ship’s delay. Its timer includes time spent slowing down. Frame places both ships on the chart. Press R to restore your previous chart after inspection. Patrol clears that choice. Follow changes the exterior camera. Choose View formation to see the entire convoy. The horizontal ruler measures the sea at its own row. Labels show speed and distance from Sable. L hides the labels and ruler. The banner names the widest pair and points toward Sable from the center. Each ship shows its distance to Sable. G widens the view once and fixes the camera. Press G again to resume tracking. Tracking also resumes when a ship nears the edge, a panel leaves too little room or you leave the view. L hides or restores ship labels. Click a ship label or roster row to inspect its orbit. From a fixed formation, R returns to the saved view if the ships still fit. Drag to orbit, scroll to zoom. V switches to the chart. Space pauses. O toggles the side panel.</p>
+<p>In Open ocean, click a civilian convoy on the chart or inset, or press I for reports. Select the traffic notice to review a ship’s delay. Its timer includes time spent slowing down. Frame places both ships on the chart. Press R to restore your previous chart after inspection. Patrol clears that choice. Follow changes the exterior camera. Choose View formation to see the entire convoy. The horizontal ruler measures the sea at its own row. Labels show speed and distance from Sable. L hides the labels and ruler. The banner names the widest pair and points toward Sable from the center. Each ship shows its distance to Sable. G widens the view once and fixes the camera. Press G again to resume tracking. Tracking also resumes when a ship nears the edge, a panel leaves too little room or you leave the view. Click a ship label or roster row to inspect its orbit. Press G there to hold a close overhead view as the ship moves through it. Press G again to orbit. From a fixed formation, R returns to the saved view if the ships still fit. Drag to orbit, scroll to zoom. V switches to the chart. Space pauses. O toggles the side panel.</p>
 </details>
 <details><summary>Crew and damage</summary>
 <p>Press C for Combat watch. Choose Manual, Pumps or Patch for the next breach. The order applies once and remains queued outside the station. Drag the camera to take over, or turn Cinematic back on.</p>
@@ -1635,6 +1653,14 @@ const actions={
   incidentReport:()=>inspectGroup(incidentMember()),
   inspectConvoy:()=>observeMember(incidentMember()),
   lockFrame:()=>{
+    if(canFixShip()){
+      const {free,height}=seaViewport()
+      const ship=poses.read(s,acc).pose.battle.convoy.members.find(v=>v.id===focusId)
+      closeFrame=closeFrame?undefined:{...fixedFormation([ship],free,height),id:focusId}
+      render.cut()
+      refresh()
+      return
+    }
     if(!formation||!external)return
     clearTimeout(resumeNotice)
     resumeNotice=undefined
@@ -2010,7 +2036,7 @@ document.onkeydown=e=>{
     else actions.pair()
     return
   }
-  if((e.code==='KeyL'||e.code==='KeyG')&&external&&formation){
+  if((external&&formation&&(e.code==='KeyL'||e.code==='KeyG'))||(e.code==='KeyG'&&canFixShip())){
     e.preventDefault()
     if(e.code==='KeyG')actions.lockFrame()
     else actions.shipLabels()

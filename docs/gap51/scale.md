@@ -2,6 +2,23 @@
 
 **Open Convoy crossing #371 with Outer reach selected.** At 03:06, pause, switch to External, choose Convoy → View formation and press G to fix the camera. L hides the ship labels and the ruler together. Use I for a ship report or R after a closer look.
 
+## Hold a close view
+
+Select a civilian ship in the formation, then press **G**. The camera stays over that patch of water. Press G again to orbit, or R to restore the fixed group. If the hull approaches the edge or the space between panels gets too narrow, the camera returns to orbit.
+
+Compare each pair before looking at the roster. Which ship moved? The crops omit the interface. The selector in the offline study also includes the earlier group views with labels.
+
+| Ship | 03:06 | 03:16 | Full screen and record |
+|---|---|---|---|
+| Bergen | [First](../evidence/core118/G2/sea-0.jpg) | [Second](../evidence/core118/G2/sea-10.jpg) | [Desktop](../evidence/core118/G2/frame.jpg) · [Run](../evidence/core118/G2/motion.json) |
+| Puffin | [First](../evidence/core118/G3/sea-0.jpg) | [Second](../evidence/core118/G3/sea-10.jpg) | [Desktop](../evidence/core118/G3/frame.jpg) · [Run](../evidence/core118/G3/motion.json) |
+
+Bergen travels about 5.14 m in ten seconds. Puffin stays put. A separate 30-second projection test places Bergen 17–19 pixels from its start in a 640 × 510 opening. Moving the observer and turning its heading leaves the projected ship anchor unchanged. This calculation excludes waves. The hulls differ, so this pair cannot isolate camera effects. A controlled follow-up should use the same hull, wave phase and initial composition across stopped and slow runs, with camera rotation held constant.
+
+Two independent agents each saw a different unlabeled pair and correctly classified it. A third saw both and classified both correctly. All were told the camera was stationary. The Bergen readers noticed a small shift down and right. Neither pair establishes that a person will notice motion during play. The earlier group-view test had a different presentation and different readers. No comparative win is claimed.
+
+Run `node --test close-frame.test.js`. After building the offline game, run `ID=G2 OUT=/tmp/bergen node tools/close118.mjs` and repeat with G3 and a different output directory.
+
 ## Same moment, different scales
 
 The [full chart](../evidence/core117/desktop/chart.jpg) and the [formation view](../evidence/core117/desktop/frame-0.jpg) are taken at the same simulation second. The chart uses enlarged symbols. The exterior preserves the physical hull sizes. The scene has its own horizontal ruler because the chart and the camera show different areas. North is right in this exterior view. Each ship label gives speed in knots and distance from Sable in kilometres. The header gives the widest separation within the group.

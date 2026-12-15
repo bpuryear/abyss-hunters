@@ -976,8 +976,9 @@ export function createOcean(canvas){
    const descent=c=>c.loss===2&&c.kind!=='site'?sinkingDepth(s.time-c.hit,fraction):c.id==='C04'?drop:0
    const locate=(v,c)=>v.set(c.x-s.x,depth-(c.depth||0)-descent(c),s.y-c.y)
      .applyAxisAngle(up,s.heading*Math.PI/180)
-   const group=render.formation&&traffic?.includes(focus)&&!inWake?
-     render.fixedFrame??formationFrame(traffic,w-sidebar-chartWidth,h,camera.fov):null
+   const singleLock=render.closeFrame?.id===focusId&&traffic?.includes(focus)&&!inWake?render.closeFrame:null
+   const group=singleLock??(render.formation&&traffic?.includes(focus)&&!inWake?
+     render.fixedFrame??formationFrame(traffic,w-sidebar-chartWidth,h,camera.fov):null)
    if(focus)locate(target,group||focus)
    // In open water a change of subject can span tens of kilometres.
    // Cut between local camera pivots without resetting the player's orbit.
@@ -999,7 +1000,7 @@ export function createOcean(canvas){
      transit===(focus?1:0)&&Math.abs(Math.sin((angle-focusAngle)/2))<.00001
    if(frozen&&settled){
      az=a;el=e;rad=r;focusAngle=angle
-     const key=[group?.x,group?.y,group?.radius,light,fraction,poseFraction,autoElevation,lowOrbit,bluewater,inWake,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
+     const key=[singleLock?.id,group?.x,group?.y,group?.radius,light,fraction,poseFraction,autoElevation,lowOrbit,bluewater,inWake,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
      if(!force&&cached===key)return
      cached=key
    }else cached=''
@@ -1211,7 +1212,7 @@ export function createOcean(canvas){
      origin.y+(focus?.kind==='site'?9:3)+shake*Math.sin(t*61),origin.z-6*Math.cos(focusAngle))
    if(inWake||group)camera.lookAt(origin)
    if(coast?.visible||traffic)camera.updateMatrixWorld()
-   if(group)render.seaRuler?.(seaRuler(camera,depth,w,h,chartWidth,sidebar))
+   if(group&&!singleLock)render.seaRuler?.(seaRuler(camera,depth,w,h,chartWidth,sidebar))
    if(coast?.visible&&!coast.children[0].userData.inView(camera)){
      coast.visible=false
      sky.renderOrder=2
@@ -1219,7 +1220,7 @@ export function createOcean(canvas){
    if(traffic){
      for(const ship of traffic){
        const model=contacts.get(ship.id)
-       if(group&&model?.visible){
+       if(group&&!singleLock&&model?.visible){
          eyePoint.copy(model.position).project(camera)
          render.formation(ship,(1+eyePoint.x)*w/2,(1-eyePoint.y)*h/2,chartWidth,w-sidebar,h)
        }
