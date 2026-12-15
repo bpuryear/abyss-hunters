@@ -75,3 +75,22 @@ test('Pair prioritizes the watched convoy anchor where a public traffic symbol o
   assert.equal(click(24),traffic.id)
   assert.equal(click(0),watched.id)
 })
+
+test('Framing from a report can switch ship without toggling off',t=>{
+  const canvas=chartCanvas(t)
+  const s=startEncounter(1987,false,0,true,'ocean')
+  let center,paired
+  const map=chart(canvas,point=>center=point,null,()=>true,value=>paired=value)
+  const {clientWidth:w,clientHeight:h}=canvas
+  map.adjust('reset',s)
+  for(const ship of s.battle.convoy.members){
+    map.adjust('frame',s)
+    map.draw(s,null,{points:[]},ship.id,null,true)
+    const pointer={offsetX:w/2,offsetY:h/2,pointerId:1}
+    canvas.onpointerdown(pointer)
+    canvas.onpointerup(pointer)
+    const {x,y}=pairFrame(s,ship,w,h)
+    assert.equal(paired,true)
+    assert.deepEqual(center,{x,y})
+  }
+})

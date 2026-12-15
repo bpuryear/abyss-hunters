@@ -166,6 +166,12 @@ function stand(job){
   if(assignWatch(s,job))sound.cue(job==='hold'?'crewCancel':'crewAck')
   refresh()
 }
+// An explicit chart frame survives trips to the exterior. The inset always
+// uses the camera subject. Neither choice belongs in the simulation log.
+let chartMember=null
+function convoyStop(){
+  return paused&&stopReason&&stopReason===convoyEvent(s.battle?.convoy,s.time)
+}
 function inspectGroup(id){
   const group=s.battle.convoy
   const reports=group.members.map(member=>civilianReport(s,member.id))
@@ -177,7 +183,7 @@ function inspectGroup(id){
     </div>
     <p id="memberReport" aria-live="polite"></p>
     <div id="memberHistory"><h3>Recent activity</h3><ol tabindex="0" aria-label="Activity, newest first"></ol></div>
-    <footer>${button('close','Back')}${button('followCivilian','Follow')}</footer>
+    <footer>${!external&&s.battle.bluewater?button('frameCivilian','Frame both'):''}${button('close','Back')}${button('followCivilian','Follow')}</footer>
   </section>`,'')
   const sheet=$('convoySheet'),follow=act('followCivilian')
   const rows=sheet.querySelectorAll('[data-inspect]')
@@ -196,7 +202,20 @@ function inspectGroup(id){
       return row
     }))
     log.scrollTop=0
-    follow.textContent='Follow '+report.name
+    const frame=sheet.querySelector('[data-act=frameCivilian]')
+    if(frame){
+      frame.textContent='Fit Sable + '+report.name+' on chart'
+      frame.title='Fit both ships on the chart. Keep the exterior camera.'
+      frame.onclick=e=>{
+        e.stopPropagation()
+        if(!panel.open||!panel.contains(sheet))return
+        panel.close()
+        chartMember=key
+        map.adjust('frame',s)
+        refresh()
+      }
+    }
+    follow.textContent='Follow '+report.name+' in exterior'
     follow.title='Open the exterior camera on '+report.name
     follow.onclick=e=>{
       e.stopPropagation()
@@ -209,8 +228,9 @@ function inspectGroup(id){
   inspect(id)
   sheet.querySelector('[data-inspect][aria-pressed=true]').focus({preventScroll:true})
 }
-function chartSelection(id,incident){
-  if(external||!s.single||!s.battle.convoy?.members.some(v=>v.id===id))
+function chartSelection(id,incident,grouped){
+  if(grouped&&convoyStop())id='G2'
+  if(!s.single||!s.battle.convoy?.members.some(v=>v.id===id))
     return selectTrack(id,incident)
   if(incident){
     const reason=stopReason
@@ -375,7 +395,7 @@ function start(state,restored=null){
   $("game").classList.remove("folded","wide")
   setCompactHelm(false)
   $('game').classList.toggle('single',!!state.single)
-  focusId=null;selectedId=state.battle?.selected??null;s=state;paused=!!restored;rate=1;acc=0;meter.reset();adaptive.reset();last=performance.now()
+  chartMember=null;focusId=null;selectedId=state.battle?.selected??null;s=state;paused=!!restored;rate=1;acc=0;meter.reset();adaptive.reset();last=performance.now()
   $('mission').textContent=s.single?'Norwegian Sea':missionName(s)
   document.title='Project Abyss — '+missionName(s)
   document.querySelector('aside').scrollTo(0,0)
@@ -591,7 +611,7 @@ function refresh(){
     act('foeCam').textContent=b.rival
     act('foeCam').classList.toggle('active',!!focusId)
     act('ownCam').classList.toggle('active',!focusId)
-    const watched=b.convoy?.members.find(v=>v.id===focusId)
+    const watched=b.convoy?.members.find(v=>v.id===(external?focusId:chartMember??focusId))
     const observing=!!watched
     pairButton.hidden=!watched||!b.bluewater
     if(watched){
@@ -638,7 +658,9 @@ function refresh(){
   if(paused&&stopReason)$('hintText').textContent='PAUSED · '+incidentText(stopReason)
   $('report').hidden=!!(s.single&&!external&&paused&&stopReason&&!plotting&&
     $('report').textContent===incidentText(stopReason))
-  $('inspectConvoy').hidden=!(paused&&!plotting&&!(external&&focusId==='G2')&&stopReason&&stopReason===convoyEvent(s.battle?.convoy,s.time))
+  const incident=!plotting&&convoyStop()
+  act('incidentReport').hidden=!incident||external
+  $('inspectConvoy').hidden=!incident||external&&focusId==='G2'
   act('compareCrews').hidden=!(paused&&!plotting&&!panel.open&&s.single&&
     s.battle.lastOwn===s.time&&!s.repairing&&!s.battle.patch?.remaining&&
     (support?.tone==='available'||support?.tone==='busy')&&condition(s.battle.own).flooding)
@@ -654,6 +676,7 @@ function refresh(){
     if(projection.wideBy)warnings.push('Turn passes '+projection.wideBy+' m from W1')
     if(closure)warnings.push(closure+' · clears '+clock(t.opens))
     $('plotNotice').hidden=plotting||(!via&&!s.battle.bluewater)||!warnings.length
+    act('convoyReport').hidden=!s.battle.convoy||plotting||incident||!$('plotNotice').hidden
     $('plotNotice').textContent=warnings.join(' / ')
     if(plotting)$('hintText').textContent=plotError||(s.battle.bluewater?'Click to preview W1':'Click to set W1')+' · Drag to pan · Esc cancels'
     updateWatchLine(s,$,act,prefs.followHits,projection)
@@ -671,7 +694,7 @@ function refresh(){
       $('hintText').textContent=draft.goal?'Next 6 min · Gold proposed · Dotted current':'PREVIEW · Gold proposal · Dotted current track'
       $('plotNotice').hidden=true
     }
-    map.draw(s,selectedId,projection,focusId,external&&draft?.goal?null:draft)
+    map.draw(s,selectedId,projection,external?focusId:chartMember??focusId,external&&draft?.goal?null:draft,!external&&!!chartMember)
   }
 }
 function relayDepth(){
@@ -983,7 +1006,7 @@ ${s.battle.civilianCrossing?'<p>Convoy crossing · Outer reach needs 12 uninterr
 </details>
 <details><summary>Camera controls</summary>
 <p>W watches the current event. Auto camera slows to 1× two seconds before impact in External. Choose Manual camera to keep your own framing.</p>
-<p>In Open ocean, click a civilian convoy on the chart or press I to inspect its ships. Follow changes the exterior camera. Drag to orbit, scroll to zoom. V switches to the chart. Space pauses. O toggles the side panel.</p>
+<p>In Open ocean, click a civilian convoy on the chart or inset, or press I for reports. Frame places both ships on the chart. Patrol clears that choice. Follow changes the exterior camera. Drag to orbit, scroll to zoom. V switches to the chart. Space pauses. O toggles the side panel.</p>
 </details>
 <details><summary>Crew and damage</summary>
 <p>Press C for Combat watch. Choose Manual, Pumps or Patch for the next breach. The order applies once and remains queued outside the station. Drag the camera to take over, or turn Cinematic back on.</p>
@@ -1101,7 +1124,7 @@ const actions={
     refresh()
   },
   coast:()=>{map.adjust('coast',s);refresh()},
-  local:()=>{map.adjust('reset',s);refresh()},
+  local:()=>{chartMember=null;map.adjust('reset',s);refresh()},
   pair:()=>{map.adjust('pair',s);refresh()},
   hulls:()=>{map.adjust('hulls',s);refresh()},
   combat:async()=>{
@@ -1197,7 +1220,13 @@ const actions={
   },
   pause:()=>{cancelSeek();paused=!paused;refresh()},
   rate:()=>{cancelSeek();rate=rate===32?1:rate*2;refresh()},
-  inspectConvoy:()=>selectTrack('G2',true),
+  convoyReport:()=>{
+    const members=s.battle.convoy.members
+    const subject=external?focusId:chartMember??focusId
+    inspectGroup(convoyStop()?'G2':(members.find(v=>v.id===subject)??members[0]).id)
+  },
+  incidentReport:()=>inspectGroup('G2'),
+  inspectConvoy:()=>observeMember('G2'),
   convoy:()=>observeMember(s.battle.convoy.members.find(v=>v.id===focusId)?.id??s.battle.convoy.members[0].id),
   ownCam:()=>{manualCamera();focusId=null;render?.cut();refresh()},
   foeCam:()=>{manualCamera();focusId=s.battle.selected||'C04';render?.cut();refresh()},
@@ -1491,10 +1520,9 @@ document.onkeydown=e=>{
   }
   if(e.code==='KeyO'&&(e.metaKey||e.ctrlKey||e.altKey))return
   if(e.code==='KeyF'&&s.battle?.wake?.run&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();actions.beat();return}
-  if(e.code==='KeyI'&&!external&&!plotting&&s.single&&s.battle.convoy&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+  if(e.code==='KeyI'&&!plotting&&s.single&&s.battle.convoy&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
     e.preventDefault()
-    const members=s.battle.convoy.members
-    inspectGroup((members.find(v=>v.id===focusId)??members[0]).id)
+    actions.convoyReport()
     return
   }
   if(plotting&&e.code==='Escape'){e.preventDefault();actions.waypoint();return}

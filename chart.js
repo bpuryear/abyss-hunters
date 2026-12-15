@@ -56,6 +56,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       focus={x:-east*1000,y:-north*1000}
       return
     }
+    if(action==='frame'){follow='pair';return}
     if(action==='pair'){
       if(follow==='pair')localView()
       else follow='pair'
@@ -122,7 +123,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
   canvas.onpointerup=e=>{
     const hit=drag?.hit
     if(drag&&!drag.moved&&overview&&(!hit||plotting())){localView();repaint?.()}
-    else if(drag&&!drag.moved&&hit&&select&&!plotting())select(hit.id,hit.incident)
+    else if(drag&&!drag.moved&&hit&&select&&!plotting())select(hit.id,hit.incident,hit.grouped)
     else if(drag&&!drag.moved)steer(world({x:e.offsetX,y:e.offsetY}))
     drag=null
   }
@@ -171,20 +172,20 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
     label('N',0,-r-9)
     c.restore()
   }
-  function draw(s,selectedId,projection,convoyFocus=s.battle?.convoy?.focus??selectedId,draft){
-    if(!draft?.goal)return paint(s,selectedId,projection,convoyFocus,draft)
+  function draw(s,selectedId,projection,convoyFocus=s.battle?.convoy?.focus??selectedId,draft,independent=false){
+    if(!draft?.goal)return paint(s,selectedId,projection,convoyFocus,draft,independent)
     // The modal borrows the chart. Keep manual framing and follow modes intact.
     const previous={focus,zoom,follow,scale,overview,hover,hits,waypointSlot}
     try{
       follow=false
       hover=null
       zoom=.32
-      paint(s,selectedId,projection,convoyFocus,draft)
+      paint(s,selectedId,projection,convoyFocus,draft,independent)
     }finally{
       ;({focus,zoom,follow,scale,overview,hover,hits,waypointSlot}=previous)
     }
   }
-  function paint(s,selectedId,projection,convoyFocus,draft){
+  function paint(s,selectedId,projection,convoyFocus,draft,independent){
     occupiedText=null
     if(!plotting()||canvas.hidden)hover=null
     w=canvas.clientWidth;h=canvas.clientHeight
@@ -192,7 +193,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
     const mini=(h<300||w<315)&&(!bluewater||!!savedChart)
     smallInset=mini
     historical=s.battle?.c.region!==undefined
-    repaint=()=>draw(s,selectedId,projection,convoyFocus,draft)
+    repaint=()=>draw(s,selectedId,projection,convoyFocus,draft,independent)
     const ratio=Math.min(devicePixelRatio,2)
     if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){
       canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)
@@ -309,7 +310,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
         const center=members.reduce((p,v)=>({x:p.x+v.x/members.length,y:p.y+v.y/members.length}),{x:0,y:0})
         const a=X(center.x),b=Y(center.y)
         const color=current?cream:tint
-        const hit={id:(current??members[0]).id,x:a,y:b}
+        const hit={id:(current??members[0]).id,x:a,y:b,grouped:true}
         hits.push(hit)
         c.save()
         c.translate(a,b)
@@ -330,8 +331,10 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
           const status=delayed?(w<740&&!current?'':delayed.name+' · ')+delayed.job:
             members.some(v=>v.job==='Regrouping')?'Regrouping':''
           const lines=[[text,mono]]
-          if(current)lines.push(['Watching '+current.name,small,cream])
-          if(status)lines.push([status,small,gold])
+          // The exterior already names the camera subject and reports
+          // incidents. Keep the inset label small enough to remain clickable.
+          if(current&&!savedChart)lines.push([(independent?'Chart · ':'Watching ')+current.name,small,cream])
+          if(status&&!savedChart)lines.push([status,small,gold])
           note(current?2:status?2.5:4,a,b,text,mono,color,{hit,lines,required:true})
         }else{
           const blocked=[{left:x-13,right:x+13,top:y-13,bottom:y+13},
@@ -433,7 +436,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       blocks.push({left:0,right:226,top:h-110,bottom:h})
       if(step<1000)blocks.push({left:0,right:75,top:130,bottom:h-90})
       if(draft?.goal)blocks.push({left:0,right:128,top:0,bottom:132})
-      blocks.push({left:w*.24,right:w*.76,top:h-90,bottom:h})
+      if(!savedChart)blocks.push({left:w*.24,right:w*.76,top:h-90,bottom:h})
       const half=physical?own.length*scale/2:15
       reserve(x,y,half+3)
       note(1,x,y,physical?'SABLE · '+own.length+' m':'SABLE',sans,mint,{required:paired||!!draft?.goal,vertical:half+16,start:half,gap:half+10})

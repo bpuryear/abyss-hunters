@@ -708,3 +708,25 @@ CHECK=1 OUT=/tmp/water67 node tools/water47.mjs
 node tools/standalone.js
 node tools/legacy51.mjs
 ```
+
+## 0.68 · Convoy reports
+
+[0.67 report](evidence/core68/before/incident-report.png) · [New report](evidence/core68/incident-report.png) · [Bergen framed](evidence/core68/frame-bergen.png) · [Exterior](evidence/core68/frame-external.png) · [Chart on return](evidence/core68/frame-return.png)
+
+The 0.51 review described a click that changed cameras. The full chart already had a report in 0.56. Three gaps remained in 0.67. The inset still changed cameras, the 02:12 keyboard shortcut opened Fjord by default, and framing Bergen required leaving the chart. We kept a labeled direct Follow shortcut alongside the report at the stop. Choosing Fit stores a separate chart subject until Patrol or a new battle. Switching to Exterior keeps the prior camera. Only the full chart offers Fit.
+
+One agent compared two anonymous 1280×720 stills of the 0.68 report. It correctly identified the camera, selected vessel, chart action and exterior action. It preferred the dark version with explicit labels. The paper panel had stronger separation and shorter text. Strengthened the border and dividers. The exterior action still wraps. This was an internal comparison of two candidates. The older 0.67 baseline needed I followed by selecting Bergen for the same report.
+
+[Inset caption loss](evidence/core68/before/missing-caption.png) · [Retest](evidence/core68/inset-0212-large.png). The first run could click only three of four alert captions. In the enlarged inset the three-line group report did not fit beside other labels at 02:12. Reduced the inset caption to the group name and count, keeping detailed status in the report. The test now fails on a missing caption. Crowded leaders near the enlarged inset ruler still merit review.
+
+Rebuild with npm test, npm run build and npm run offline. Use the following from the repository root with Chromium. The clock is controlled for repeatable input. These captures do not measure M2 performance or human response times.
+
+```sh
+OUT=/tmp/frames68 node tools/frame68.mjs
+OUT=/tmp/stops68 node tools/incident68.mjs
+OUT=/tmp/insets68 node tools/inset68.mjs
+node tools/standalone.js
+node tools/legacy51.mjs
+```
+
+Final 0.68 results on the same offline artifact include [four of four inset clicks](evidence/core68/inset.json) at 02:12 and 05:33 with Puffin on camera, [ten framing states](evidence/core68/frame.json) including a direct change from Bergen to Puffin, and [four stop states](evidence/core68/incident.json) covering the alert, report, return and explicit camera change. All three runs had zero recorded errors. All 397 tests and [33 save loads](evidence/core68/legacy.txt) passed. The earlier folded report and saved history scripts also passed on the candidate before the final inset caption fix.

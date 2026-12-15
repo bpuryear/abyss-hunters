@@ -2,6 +2,8 @@
 
 **Plan battle → Passage trial** opens The Late Crossing, a turn-based design experiment separate from the real-time encounter. Read the [competitive study](docs/gap51/roadmap.md) and [test notes](docs/gap51/trial.md).
 
+**0.68 · Convoy reports** · In Open ocean, select Chart and press **I**. Pick Bergen and choose **Fit Sable + Bergen on chart**. Press **V** to see that the exterior camera still follows Sable. Another **V** returns to your paired chart. Patrol clears the chart choice. At the 02:12 stop, **Report [I]** opens Bergen directly. Use **Follow Bergen** to move the camera.
+
 **0.67 · Chart orders** · In Open ocean, choose Chart and pause. The right panel shows your active helm mode and ordered speed above the current forecast. Try Run to North passage. The order changes immediately to 16 kn, while the speed gauge still shows 9 kn until you resume. Open Watch log or click the hull diagram at the foot of the panel to inspect Sable.
 
 **0.66 · Reading the chart** · Open ocean starts with enlarged symbols. The lower left shows the distance across the visible chart. Choose Hull scale to see Sable at its plotted length. The solid mint line forecasts motion under current orders. The dashed gold line connects the boat to the goal or waypoint. It can point away from your course.
@@ -22,7 +24,7 @@
 
 **Open ocean** is the default new encounter. The chart fits a 40 × 26 km area and the mission clock allows 22 minutes. Choose **Coastal drill** for the earlier short scenario. **Plan battle** offers all three scenarios. The green track projects six minutes, while the passage ETA in Open ocean looks through the deadline. **Next event** advances at 32× and pauses when the log changes or you arrive.
 
-In Open ocean and Convoy crossing, **Convoy** in External switches the camera to three civilian ships. Pick a name to follow it. On the chart, click the convoy, click an individual civilian at closer zoom, or press **I** to inspect current reports. The clock holds while the sheet is open. Select a row to read its status, speed and distance. **Recent activity** lists the last eight observed states of that ship, newest first. Scroll for older entries. Radio reports in the Watch log are separate. **Follow** changes the exterior camera. **Back** or **Esc** leaves the current camera and orders alone. In encounter 1987, check near 03:20 to see Bergen struggling, Puffin matching its pace and Fjord slowing down. Click the grouped incident alert to pause at 1×. Click **Sable** to return. Camera changes leave your orders intact.
+In Open ocean and Convoy crossing, **Convoy** in External switches the camera to three civilian ships. Pick a name to follow it. Click the convoy on the chart or exterior inset, click an individual civilian at closer zoom, or press **I** to inspect current reports. The clock holds while the sheet is open. Select a row to read its status, speed and distance. **Recent activity** lists the last eight observed states of that ship, newest first. Scroll for older entries. Radio reports in the Watch log are separate. **Follow** changes the exterior camera. **Back** or **Esc** leaves the current camera and orders alone. In encounter 1987, check near 03:20 to see Bergen struggling, Puffin matching its pace and Fjord slowing down. Click the grouped incident alert to pause at 1×. Click **Sable** to return. Camera changes leave your orders intact.
 
 To judge separation, choose **Convoy → Bergen**, press **V** for the chart and select **Frame Sable + Bergen**. The chart follows Sable and Bergen together. The ruler shows the distance scale and indicates when symbols are enlarged. Select **Frame Sable + Bergen** again to restore Patrol. Drag or zoom to take over. **Hull scale** follows the watched vessel at close range. The locator button returns to Sable. The exterior inset has its own pan and zoom, so changing it preserves the full chart. Use **M** to expand it before zooming.
 
@@ -184,7 +186,7 @@ Reproduce with `node tools/drive.js` against the offline build, `node tools/driv
 
 ### Camera, chart and pacing
 
-Historical patrols open on **Patrol**. Use **Coast** to place the action on the 180 × 130 km sheet and **Hull scale** to follow Sable at close range. If you were watching a civilian convoy ship in External, Hull scale follows that ship instead. Its chart label gives hull length and distance to Sable. Use **Follow Sable** at the bottom right to recenter on your submarine. The plan views and scale bar use the same metre coordinates. In External, select **Match scale** before switching subjects to keep camera distance consistent. In the register, **Compare · 330 m** fixes the horizontal span for comparison across ships.
+Historical patrols open on **Patrol**. Use **Coast** to place the action on the 180 × 130 km sheet and **Hull scale** to follow Sable at close range. If you chose a civilian for the chart, Hull scale follows that ship. Otherwise, if you were watching a civilian convoy ship in External, Hull scale follows that ship instead. Its chart label gives hull length and distance to Sable. Use **Follow Sable** at the bottom right to recenter on your submarine. The plan views and scale bar use the same metre coordinates. In External, select **Match scale** before switching subjects to keep camera distance consistent. In the register, **Compare · 330 m** fixes the horizontal span for comparison across ships.
 
 Press **N** or click **Next event** in Breakwater to run until the next watch entry or arrival. Press it again to stop. Every intermediate second is simulated. Space resumes at 1× after the event.
 
@@ -240,7 +242,7 @@ Run `node tools/audio34.mjs` against the offline build for live audio checks. `W
 
 ## Sea and ship motion in 0.43
 
-Choose Open ocean, then Convoy and Bergen. In Photo mode choose Overhead to see the wake. Return to the chart and use Next event from departure. At 02:12 select View Bergen, then resume at 1×. As the ship slows, the wake behind it fades over the next 40 simulated seconds. Saving preserves the path through replay. Wave phase is local to the session.
+Choose Open ocean, then Convoy and Bergen. In Photo mode choose Overhead to see the wake. Return to the chart and use Next event from departure. At 02:12 select Follow Bergen, then resume at 1×. As the ship slows, the wake behind it fades over the next 40 simulated seconds. Saving preserves the path through replay. Wave phase is local to the session.
 
 The [internal comparison](docs/evidence/core43/blind.md) includes full-size captures. Run node tools/surface43.mjs and node tools/stern43.mjs after the offline build to repeat the desktop views with Chromium.
 

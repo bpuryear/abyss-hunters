@@ -796,8 +796,8 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
 #groupWatch small{font-size:11px}
 #battle:has(#groupWatch:not([hidden])) :is(#unitList,[data-act=fire],#liveLeg button){display:none}
 #stage:has(#map.overview:not([hidden])):has([data-act=waypoint][aria-pressed=true]) #hint{display:none}
-#inspectConvoy,[data-act=compareCrews]{pointer-events:auto;margin-left:.8em;padding:.35em .7em;color:#ffe4a9;border:1px solid #ab945f;background:#233331}
-#inspectConvoy:hover,[data-act=compareCrews]:hover{background:#455446}
+#inspectConvoy,[data-act=incidentReport],[data-act=compareCrews]{pointer-events:auto;margin-left:.8em;padding:.35em .7em;color:#ffe4a9;border:1px solid #ab945f;background:#233331}
+#inspectConvoy:hover,[data-act=incidentReport]:hover,[data-act=compareCrews]:hover{background:#455446}
 #reviewLog{position:relative;max-height:112px;overflow-y:auto;scrollbar-color:#65756b #c1bfae}
 #reviewLog button{width:100%;line-height:18px;font-size:13px}
 /* Keep own-boat status separate from the observed civilian's condition. */
@@ -915,33 +915,35 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
 }
 
 #panel:has(#convoySheet){
-  background:var(--stock);color:#1e2923;
-  & .stamp{font:500 .83rem var(--mono);letter-spacing:0;text-transform:none;color:#40504c}
+  background:#172a2b;color:#e2ebe6;border-color:#849c94;box-shadow:0 4px 8px #0005;
+  & h2{color:#fbf1d6;font-size:1.1rem}
+  & button:focus-visible{outline-color:#ffce77}
+  & .stamp{font:500 .83rem var(--mono);letter-spacing:0;text-transform:none;color:#b3ccc4;border-color:#69807b}
   & #cameraName{font-weight:600}
   & .members{display:grid;gap:4px}
   & [data-inspect]{
     display:flex;align-items:center;justify-content:space-between;gap:10px;
-    margin:0;padding:8px 10px;border:1px solid #818a7c;box-shadow:none;
-    color:#233831;background:#ffffff29;text-align:left;
+    margin:0;padding:8px 10px;border:1px solid #46605b;box-shadow:none;
+    color:#d8e7df;background:#102122;text-align:left;
   }
   & [data-inspect] span{font-weight:400;text-align:right}
-  & [data-inspect]:hover{background:#ffffff60;filter:none}
-  & [data-inspect][aria-pressed=true]{background:#294540;border-color:#294540;color:#fff9ea;box-shadow:inset 4px 0 #efc577}
+  & [data-inspect]:hover{background:#374d4a;filter:none}
+  & [data-inspect][aria-pressed=true]{background:#36534f;border-color:#36534f;color:#fff9ea;box-shadow:inset 4px 0 #efc577}
   & #memberReport{white-space:pre-line;min-height:2.7em}
   & #memberHistory{
-    margin:0 0 10px;border-top:1px solid #878a80;padding-top:8px;
+    margin:0 0 10px;border-top:1px solid #69807b;padding-top:8px;
     & h3{margin:0 0 4px;font:600 .875rem var(--display)}
     & ol{
       margin:0;padding:0;list-style:none;font-size:.875rem;line-height:1.6;max-height:4.8em;
-      overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#54645e #2637351a
+      overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#849c94 #102122
     }
     & ol:focus-visible{outline:2px solid #28534b;outline-offset:2px}
     & li{display:flex;gap:12px}
-    & time{font-family:var(--mono);color:#40504c}
+    & time{font-family:var(--mono);color:#b3ccc4}
   }
-  & footer{display:grid;grid-template-columns:1fr 1.6fr;gap:8px;border-top:1px solid #878a80;padding-top:12px}
-  & footer button:first-child{background:transparent;color:#2e4037;border-color:#657468}
-  & footer button:first-child:hover{background:#ffffff47}
+  & footer{display:grid;grid-template-columns:1fr 1.6fr;gap:8px;border-top:1px solid #69807b;padding-top:12px}
+  & footer [data-act=close]{background:transparent;color:#d6e2d7;border-color:#687e77}
+  & footer [data-act=close]:hover{background:#324a46}
 }
 @media(min-width:1152px){
   #game.folded:not(.exterior) ~ #panel[open]:has(#convoySheet){
@@ -1050,3 +1052,8 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
     & #priority{background:#283c3c;color:#eff4ef;border-color:#647e78;padding:3px}
   }
 }
+
+#convoySheet [data-act=frameCivilian]{grid-column:1/-1;background:#28433f;color:#b3efd0;border-color:#648d7d}
+#convoySheet footer button{font-size:14px}
+#hint:has([data-act=incidentReport]:not([hidden])) #hintText{display:block;margin-bottom:5px}
+#hint [data-act=incidentReport]{margin-left:0}
