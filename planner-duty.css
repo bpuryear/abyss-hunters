@@ -1,9 +1,11 @@
 #planner #planDuty:not([hidden]){
-  display:grid;grid-template-columns:400px 1fr;align-items:center;gap:16px;
+  display:grid;grid-template-columns:364px 1fr;align-items:center;gap:24px;
   padding-block:8px;border-bottom:1px solid #85877b;font:500 13px/1.32 var(--display)
 }
-#planner #planDuty button{font-size:13px;white-space:nowrap;width:auto;flex:1 0 auto;padding:6px}
-@media(max-height:760px){
+#planner #dutyNote{text-wrap:balance}
+#planner #planDuty .planOptions{display:grid;grid-template-columns:repeat(3,1fr)}
+#planner #planDuty button{font-size:13px;white-space:nowrap;width:auto;padding:5px}
+@media(max-height:834px){
   dialog#panel.paper:has(#planner){max-height:calc(100vh - 12px);padding-block:9px}
   dialog#panel:has(#planner)>h2{font-size:21px;margin-bottom:5px}
   #panel #planner .planGrid{margin-block:8px}

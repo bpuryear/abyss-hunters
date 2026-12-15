@@ -1,0 +1,503 @@
+{
+  "route": "Outer reach",
+  "helm": "Auto",
+  "method": "Matched departure, convoy, weather and passages. Stop at 60s (Late variants at 83s), resume at 16 kn at 180s. Dispatch plans stop only if Bergen under way and resume when released. Idle seconds sum all ticks ending at zero speed. Arrivals count Bergen reaching 500 m north by 180s. Reversals require opposite full wins for sail and stop.",
+  "main": {
+    "seeds": [
+      1,
+      96
+    ],
+    "matched": 96,
+    "reversals": 96,
+    "totals": [
+      {
+        "mode": "berth",
+        "plan": "sail",
+        "runs": 96,
+        "orderedStop": 0,
+        "idleSeconds": 0,
+        "arrivals": 96,
+        "lateTransfers": 0,
+        "shoreRelief": 0,
+        "secured": 0,
+        "wins": 0,
+        "losses": {
+          "Watch missed. Sable left the 900 m station.": 96
+        }
+      },
+      {
+        "mode": "berth",
+        "plan": "stop",
+        "runs": 96,
+        "orderedStop": 96,
+        "idleSeconds": 8547,
+        "arrivals": 96,
+        "lateTransfers": 0,
+        "shoreRelief": 0,
+        "secured": 96,
+        "wins": 96,
+        "losses": {}
+      },
+      {
+        "mode": "berth",
+        "plan": "dispatch",
+        "runs": 96,
+        "orderedStop": 96,
+        "idleSeconds": 8547,
+        "arrivals": 96,
+        "lateTransfers": 0,
+        "shoreRelief": 0,
+        "secured": 96,
+        "wins": 96,
+        "losses": {}
+      },
+      {
+        "mode": "queue",
+        "plan": "sail",
+        "runs": 96,
+        "orderedStop": 0,
+        "idleSeconds": 565,
+        "arrivals": 0,
+        "lateTransfers": 0,
+        "shoreRelief": 0,
+        "secured": 96,
+        "wins": 96,
+        "losses": {}
+      },
+      {
+        "mode": "queue",
+        "plan": "stop",
+        "runs": 96,
+        "orderedStop": 96,
+        "idleSeconds": 8544,
+        "arrivals": 0,
+        "lateTransfers": 0,
+        "shoreRelief": 0,
+        "secured": 0,
+        "wins": 0,
+        "losses": {
+          "Departure missed. Bergen held, Sable still within 900 m.": 96
+        }
+      },
+      {
+        "mode": "queue",
+        "plan": "dispatch",
+        "runs": 96,
+        "orderedStop": 0,
+        "idleSeconds": 565,
+        "arrivals": 0,
+        "lateTransfers": 0,
+        "shoreRelief": 0,
+        "secured": 96,
+        "wins": 96,
+        "losses": {}
+      }
+    ],
+    "faults": [],
+    "examples": [
+      {
+        "seed": 1,
+        "runs": {
+          "berth": {
+            "sail": {
+              "dispatch": "Bergen under way · Stay within 900 m of start at 03:00.",
+              "decision": "Watch missed. Sable left the 900 m station.",
+              "stop": false,
+              "idle": 0,
+              "arrival": 124,
+              "range": 1450.8690769841282,
+              "lateExit": false,
+              "secured": null,
+              "release": null,
+              "won": false,
+              "elapsed": 180,
+              "loss": "Watch missed. Sable left the 900 m station."
+            },
+            "stop": {
+              "dispatch": "Bergen under way · Stay within 900 m of start at 03:00.",
+              "decision": "Watch transferred to Bergen · Return via Outer reach.",
+              "stop": true,
+              "idle": 89,
+              "arrival": 124,
+              "range": 591.4279033425006,
+              "lateExit": false,
+              "secured": 180,
+              "release": "Watch transferred to Bergen · Return via Outer reach.",
+              "won": true,
+              "elapsed": 1043,
+              "loss": null
+            },
+            "dispatch": {
+              "dispatch": "Bergen under way · Stay within 900 m of start at 03:00.",
+              "decision": "Watch transferred to Bergen · Return via Outer reach.",
+              "stop": true,
+              "idle": 89,
+              "arrival": 124,
+              "range": 591.4279033425006,
+              "lateExit": false,
+              "secured": 180,
+              "release": "Watch transferred to Bergen · Return via Outer reach.",
+              "won": true,
+              "elapsed": 1043,
+              "loss": null
+            }
+          },
+          "queue": {
+            "sail": {
+              "dispatch": "Bergen held by port · Clear 900 m from start by 03:00.",
+              "decision": "Port hold · Departure confirmed · Return via Outer reach.",
+              "stop": false,
+              "idle": 0,
+              "arrival": null,
+              "range": 1450.8690769841282,
+              "lateExit": false,
+              "secured": 180,
+              "release": "Port hold · Departure confirmed · Return via Outer reach.",
+              "won": true,
+              "elapsed": 923,
+              "loss": null
+            },
+            "stop": {
+              "dispatch": "Bergen held by port · Clear 900 m from start by 03:00.",
+              "decision": "Departure missed. Bergen held, Sable still within 900 m.",
+              "stop": true,
+              "idle": 89,
+              "arrival": null,
+              "range": 591.4279033425006,
+              "lateExit": false,
+              "secured": null,
+              "release": null,
+              "won": false,
+              "elapsed": 180,
+              "loss": "Departure missed. Bergen held, Sable still within 900 m."
+            },
+            "dispatch": {
+              "dispatch": "Bergen held by port · Clear 900 m from start by 03:00.",
+              "decision": "Port hold · Departure confirmed · Return via Outer reach.",
+              "stop": false,
+              "idle": 0,
+              "arrival": null,
+              "range": 1450.8690769841282,
+              "lateExit": false,
+              "secured": 180,
+              "release": "Port hold · Departure confirmed · Return via Outer reach.",
+              "won": true,
+              "elapsed": 923,
+              "loss": null
+            }
+          }
+        }
+      }
+    ]
+  },
+  "stress": {
+    "seeds": [
+      0,
+      109,
+      159,
+      207,
+      208,
+      269,
+      367,
+      369,
+      418
+    ],
+    "selection": "Bergen behind the line at 180s among seeds 0–511. Late stopping chosen after inspection to test the 900 m boundary.",
+    "matched": 9,
+    "reversals": 4,
+    "totals": [
+      {
+        "mode": "berth",
+        "plan": "sail",
+        "runs": 9,
+        "orderedStop": 0,
+        "idleSeconds": 0,
+        "arrivals": 0,
+        "lateTransfers": 0,
+        "shoreRelief": 0,
+        "secured": 0,
+        "wins": 0,
+        "losses": {
+          "Watch missed. Sable left the 900 m station.": 9
+        }
+      },
+      {
+        "mode": "berth",
+        "plan": "stop",
+        "runs": 9,
+        "orderedStop": 9,
+        "idleSeconds": 801,
+        "arrivals": 0,
+        "lateTransfers": 4,
+        "shoreRelief": 0,
+        "secured": 4,
+        "wins": 4,
+        "losses": {
+          "Watch missed. Sable left the 900 m station.": 5
+        }
+      },
+      {
+        "mode": "berth",
+        "plan": "dispatch",
+        "runs": 9,
+        "orderedStop": 9,
+        "idleSeconds": 1257,
+        "arrivals": 0,
+        "lateTransfers": 5,
+        "shoreRelief": 4,
+        "secured": 9,
+        "wins": 9,
+        "losses": {}
+      },
+      {
+        "mode": "berth",
+        "plan": "stopLate",
+        "runs": 9,
+        "orderedStop": 9,
+        "idleSeconds": 594,
+        "arrivals": 0,
+        "lateTransfers": 1,
+        "shoreRelief": 0,
+        "secured": 1,
+        "wins": 1,
+        "losses": {
+          "Watch missed. Sable left the 900 m station.": 8
+        }
+      },
+      {
+        "mode": "berth",
+        "plan": "dispatchLate",
+        "runs": 9,
+        "orderedStop": 9,
+        "idleSeconds": 1050,
+        "arrivals": 0,
+        "lateTransfers": 5,
+        "shoreRelief": 4,
+        "secured": 9,
+        "wins": 9,
+        "losses": {}
+      },
+      {
+        "mode": "queue",
+        "plan": "sail",
+        "runs": 9,
+        "orderedStop": 0,
+        "idleSeconds": 220,
+        "arrivals": 0,
+        "lateTransfers": 0,
+        "shoreRelief": 0,
+        "secured": 9,
+        "wins": 9,
+        "losses": {}
+      },
+      {
+        "mode": "queue",
+        "plan": "stop",
+        "runs": 9,
+        "orderedStop": 9,
+        "idleSeconds": 801,
+        "arrivals": 0,
+        "lateTransfers": 0,
+        "shoreRelief": 0,
+        "secured": 0,
+        "wins": 0,
+        "losses": {
+          "Departure missed. Bergen held, Sable still within 900 m.": 9
+        }
+      },
+      {
+        "mode": "queue",
+        "plan": "dispatch",
+        "runs": 9,
+        "orderedStop": 0,
+        "idleSeconds": 220,
+        "arrivals": 0,
+        "lateTransfers": 0,
+        "shoreRelief": 0,
+        "secured": 9,
+        "wins": 9,
+        "losses": {}
+      },
+      {
+        "mode": "queue",
+        "plan": "stopLate",
+        "runs": 9,
+        "orderedStop": 9,
+        "idleSeconds": 594,
+        "arrivals": 0,
+        "lateTransfers": 0,
+        "shoreRelief": 0,
+        "secured": 0,
+        "wins": 0,
+        "losses": {
+          "Departure missed. Bergen held, Sable still within 900 m.": 9
+        }
+      },
+      {
+        "mode": "queue",
+        "plan": "dispatchLate",
+        "runs": 9,
+        "orderedStop": 0,
+        "idleSeconds": 220,
+        "arrivals": 0,
+        "lateTransfers": 0,
+        "shoreRelief": 0,
+        "secured": 9,
+        "wins": 9,
+        "losses": {}
+      }
+    ],
+    "faults": [],
+    "examples": [
+      {
+        "seed": 0,
+        "runs": {
+          "berth": {
+            "sail": {
+              "dispatch": "Bergen under way · Stay within 900 m of start at 03:00.",
+              "decision": "Watch missed. Sable left the 900 m station.",
+              "stop": false,
+              "idle": 0,
+              "arrival": null,
+              "range": 1431.5101199329306,
+              "lateExit": false,
+              "secured": null,
+              "release": null,
+              "won": false,
+              "elapsed": 180,
+              "loss": "Watch missed. Sable left the 900 m station."
+            },
+            "stop": {
+              "dispatch": "Bergen under way · Stay within 900 m of start at 03:00.",
+              "decision": "Bergen late · Stay within 900 m until arrival or shore relief at 04:00.",
+              "stop": true,
+              "idle": 89,
+              "arrival": 230,
+              "range": 575.7341637009287,
+              "lateExit": false,
+              "secured": 230,
+              "release": "Watch transferred to Bergen · Return via Outer reach.",
+              "won": true,
+              "elapsed": 1086,
+              "loss": null
+            },
+            "dispatch": {
+              "dispatch": "Bergen under way · Stay within 900 m of start at 03:00.",
+              "decision": "Bergen late · Stay within 900 m until arrival or shore relief at 04:00.",
+              "stop": true,
+              "idle": 139,
+              "arrival": 230,
+              "range": 575.7341637009287,
+              "lateExit": false,
+              "secured": 230,
+              "release": "Watch transferred to Bergen · Return via Outer reach.",
+              "won": true,
+              "elapsed": 1136,
+              "loss": null
+            },
+            "stopLate": {
+              "dispatch": "Bergen under way · Stay within 900 m of start at 03:00.",
+              "decision": "Bergen late · Stay within 900 m until arrival or shore relief at 04:00.",
+              "stop": true,
+              "idle": 66,
+              "arrival": null,
+              "range": 763.2431631502856,
+              "lateExit": true,
+              "secured": null,
+              "release": null,
+              "won": false,
+              "elapsed": 213,
+              "loss": "Watch missed. Sable left the 900 m station."
+            },
+            "dispatchLate": {
+              "dispatch": "Bergen under way · Stay within 900 m of start at 03:00.",
+              "decision": "Bergen late · Stay within 900 m until arrival or shore relief at 04:00.",
+              "stop": true,
+              "idle": 116,
+              "arrival": 230,
+              "range": 763.2431631502856,
+              "lateExit": false,
+              "secured": 230,
+              "release": "Watch transferred to Bergen · Return via Outer reach.",
+              "won": true,
+              "elapsed": 1113,
+              "loss": null
+            }
+          },
+          "queue": {
+            "sail": {
+              "dispatch": "Bergen held by port · Clear 900 m from start by 03:00.",
+              "decision": "Port hold · Departure confirmed · Return via Outer reach.",
+              "stop": false,
+              "idle": 52,
+              "arrival": null,
+              "range": 1431.5101199329306,
+              "lateExit": false,
+              "secured": 180,
+              "release": "Port hold · Departure confirmed · Return via Outer reach.",
+              "won": true,
+              "elapsed": 1038,
+              "loss": null
+            },
+            "stop": {
+              "dispatch": "Bergen held by port · Clear 900 m from start by 03:00.",
+              "decision": "Departure missed. Bergen held, Sable still within 900 m.",
+              "stop": true,
+              "idle": 89,
+              "arrival": null,
+              "range": 575.7341637009287,
+              "lateExit": false,
+              "secured": null,
+              "release": null,
+              "won": false,
+              "elapsed": 180,
+              "loss": "Departure missed. Bergen held, Sable still within 900 m."
+            },
+            "dispatch": {
+              "dispatch": "Bergen held by port · Clear 900 m from start by 03:00.",
+              "decision": "Port hold · Departure confirmed · Return via Outer reach.",
+              "stop": false,
+              "idle": 52,
+              "arrival": null,
+              "range": 1431.5101199329306,
+              "lateExit": false,
+              "secured": 180,
+              "release": "Port hold · Departure confirmed · Return via Outer reach.",
+              "won": true,
+              "elapsed": 1038,
+              "loss": null
+            },
+            "stopLate": {
+              "dispatch": "Bergen held by port · Clear 900 m from start by 03:00.",
+              "decision": "Departure missed. Bergen held, Sable still within 900 m.",
+              "stop": true,
+              "idle": 66,
+              "arrival": null,
+              "range": 763.2431631502856,
+              "lateExit": false,
+              "secured": null,
+              "release": null,
+              "won": false,
+              "elapsed": 180,
+              "loss": "Departure missed. Bergen held, Sable still within 900 m."
+            },
+            "dispatchLate": {
+              "dispatch": "Bergen held by port · Clear 900 m from start by 03:00.",
+              "decision": "Port hold · Departure confirmed · Return via Outer reach.",
+              "stop": false,
+              "idle": 52,
+              "arrival": null,
+              "range": 1431.5101199329306,
+              "lateExit": false,
+              "secured": 180,
+              "release": "Port hold · Departure confirmed · Return via Outer reach.",
+              "won": true,
+              "elapsed": 1038,
+              "loss": null
+            }
+          }
+        }
+      }
+    ]
+  }
+}

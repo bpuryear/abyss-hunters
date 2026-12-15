@@ -82,6 +82,10 @@ export function moveConvoy(group,time,traffic=[]){
       if(gap>0&&gap<420&&Math.abs(p.x-lane(group,i,p.y))<240)
         clearance=Math.min(clearance,gap)
     }
+    if(i===1&&group.berthHold&&time>=60&&time<=180){
+      v.job='Port hold'
+      speed=0
+    }
     if(clearance<Infinity){
       v.job='Yielding'
       speed=0

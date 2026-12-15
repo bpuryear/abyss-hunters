@@ -207,7 +207,9 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
     const sectorZoom=bluewater?.14:.46
     const members=s.battle?.convoy?.members
     const current=members?.find(v=>v.id===convoyFocus)
-    if(follow==='duty'&&s.time>=180)localView()
+    const duty=(s.time<=180||!s.battle?.secured)&&s.battle?.duty
+    const reliefShip=!s.battle?.secured&&Number.isFinite(duty?.line)&&members?.[1]
+    if(follow==='duty'&&s.time>=180&&!reliefShip)localView()
     if(follow==='pair'&&!current)follow='own'
     const paired=follow==='pair'&&bluewater&&!mini&&!!current
     if(!draft?.goal)onPair(paired)
@@ -225,6 +227,14 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
         const frame=passageFrame(s,draft,w,h)
         focus={x:frame.x,y:frame.y}
         scale=frame.scale
+      }else if(follow==='duty'&&reliefShip&&fit>0){
+        // Keep the station and the distant handover in one fixed frame.
+        // Use the public lane origin so the view does not drift with Bergen.
+        const frame=pairFrame({x:duty.x+900,y:duty.y-900},
+          {x:s.battle.convoy.west-900,y:duty.line+500},w,h)
+        focus={x:frame.x,y:frame.y}
+        scale=frame.scale
+        zoom=scale*.32/fit
       }else if(paired&&fit>0){
         const frame=pairFrame(s,current,w,h)
         focus={x:frame.x,y:frame.y}
@@ -306,7 +316,6 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
     const brake=mark?.stop===true
     canvas.classList.toggle('overview',overview)
     const layout=s.single&&!mini&&!overview
-    const duty=s.time<=180&&s.battle?.duty
     function drawConvoy(){
       if(!members?.length)return
       // Resolve individual hulls only when the group has room to spread.
@@ -462,7 +471,20 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       circle(a,b,r,color,color+'16')
       c.restore()
       if(layout){
-        const title=s.time<60?'Pending · Inside 03:00':recall?'Recall · Outside 03:00':'Relief · Inside 03:00'
+        if(reliefShip&&!savedChart){
+          const u=X(reliefShip.x),v=Y(duty.line),half=28
+          const crossed=reliefShip.y>=duty.line
+          const tint=crossed?mint:gold
+          c.save()
+          c.lineWidth=2
+          c.setLineDash([5,3])
+          line(u-half,v,u+half,v,tint)
+          c.restore()
+          reserve(u,v,half,3)
+          const status=crossed?'Crossed':Math.ceil(duty.line-reliefShip.y)+' m to go'
+          note(1,u,v,'Bergen line · '+status,small,tint,{required:true,side:-1,gap:half+6,start:half})
+        }
+        const title=reliefShip&&s.time>=180?'Hold until relief':s.time<60?'Pending · Inside 03:00':recall?'Recall · Outside 03:00':'Relief · Inside 03:00'
         note(0,a,b,title,sans,color,{required:true,start:r,gap:Math.max(r+10,26),vertical:-r-18})
       }
     }

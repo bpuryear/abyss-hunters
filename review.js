@@ -214,7 +214,7 @@ export function bindReview(panel,frames,retry){
     get('reviewChart').innerHTML=coursePlot(frames,i)
     const loss=byIndex.get(i)
     const passage=loss?.route?loss.seconds+' s → 0 s':f.passage==='Locked'?'Hold locked':f.passage
-    const fields=['Selected · '+clock(f.time),f.depth+' m','Water '+f.water+'%'+(f.trend==='Dry'||f.trend==='Lost'?'':' · '+f.trend),f.status==='All clear'?'Hull clear':f.status,f.stationRange!=null&&f.time<=180?f.stationRange+' m from start':f.gate+' · '+passage]
+    const fields=['Selected · '+clock(f.time),f.depth+' m','Water '+f.water+'%'+(f.trend==='Dry'||f.trend==='Lost'?'':' · '+f.trend),f.status==='All clear'?'Hull clear':f.status,f.stationRange!=null&&(!f.secure||f.time<=f.secure)?f.stationRange+' m from start':f.gate+' · '+passage]
     get('reviewReadout').replaceChildren(...fields.map(value=>{
       const field=document.createElement('span')
       field.textContent=value

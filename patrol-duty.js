@@ -7,6 +7,7 @@ const distance=s=>Math.hypot(s.x-s.battle.duty.x,s.y-s.battle.duty.y)
 export function recalled(s){
   const mode=s.battle.duty.mode
   if(s.time<60)return false
+  if(mode==='queue')return !s.battle.duty.arrived
   if(mode!=='sealed')return mode==='recall'
   const seed=s.battle.c.seed
   return Math.imul(seed^(seed>>>16),0x9e3779b1)<0
@@ -14,14 +15,40 @@ export function recalled(s){
 const met=s=>(distance(s)<=radius)!==recalled(s)
 
 export function setupDuty(s,mode){
+  if(mode==='berth'||mode==='queue'){
+    const group=s.battle.convoy
+    group.berthHold=mode==='queue'
+    s.battle.duty={mode,x:s.x,y:s.y,line:group.members[1].y+500}
+    s.battle.rival='Bergen watch'
+    return
+  }
   if(mode!=='relief'&&mode!=='recall'&&mode!=='sealed')return
   s.battle.duty={mode,x:s.x,y:s.y}
   s.battle.rival=mode==='sealed'?'Sealed orders':mode==='relief'?'Watch relief':'Early recall'
 }
 
+function waiting(s){
+  return s.battle.duty.mode==='berth'&&!s.battle.duty.arrived&&s.time<240
+}
+
 export function dutyEvent(s){
   const duty=s.battle?.duty
   if(!duty)return ''
+  if(duty.line!=null){
+    if(s.battle.secured&&s.time>s.battle.secured)return ''
+    if(s.time===60)return recalled(s)?
+      'Bergen held by port · Clear 900 m from start by 03:00.':
+      'Bergen under way · Stay within 900 m of start at 03:00.'
+    if(duty.arrived===s.time&&s.time<180)return 'Bergen crossed the line · Stay within 900 m at 03:00.'
+    if(s.time<180)return ''
+    if(!met(s))return recalled(s)?
+      'Departure missed. Bergen held, Sable still within 900 m.':
+      'Watch missed. Sable left the 900 m station.'
+    if(waiting(s))return s.time===180?'Bergen late · Stay within 900 m until arrival or shore relief at 04:00.':''
+    const release=duty.arrived?'Watch transferred to Bergen':recalled(s)?
+      'Port hold · Departure confirmed':'Bergen delayed · Shore watch took over'
+    return release+' · Return via '+s.goal.name+'.'
+  }
   const recall=recalled(s)
   if(s.time===60)return recall?
     'Recall · Handover cancelled. Be beyond 900 m from start at 03:00.':
@@ -34,14 +61,16 @@ export function dutyEvent(s){
 }
 
 export function updateDuty(s,report,finish){
-  if(s.result||s.battle?.secured)return
+  if(s.result||!s.battle?.duty||s.battle.secured)return
+  const duty=s.battle.duty
+  if(duty.line!=null&&!duty.arrived&&s.battle.convoy.members[1].y>=duty.line)duty.arrived=s.time
   const message=dutyEvent(s)
   if(!message)return
   s.battle.report=message
-  if(s.time===180){
+  if(s.time>=180){
     // finish already writes its reason to the log.
     if(!met(s))return finish(s,'loss',message)
-    s.battle.secured=s.time
+    if(!waiting(s))s.battle.secured=s.time
   }
   report(s,message)
 }
@@ -50,9 +79,15 @@ export function dutyText(s){
   const duty=s.battle?.duty
   if(!duty)return ''
   if(s.battle.secured)return 'Return Sable to '+s.goal.name+' · Hold '+s.goal.hold+' s while open.'
-  if(s.time>=180)return dutyEvent(s)
+  if(s.time>=180&&(!waiting(s)||s.result))return dutyEvent(s)
   // Ceiling keeps a fractional metre outside the circle visibly outside.
   const range=Math.ceil(distance(s))+' m from start'
+  if(duty.line!=null){
+    const left=Math.ceil(duty.line-s.battle.convoy.members[1].y)
+    const status=duty.arrived?'crossed':recalled(s)?'held':left+' m to line'
+    const task=s.time>=180?'Stay inside 900 m until arrival or 04:00':s.time<60?'Orders at 01:00':(recalled(s)?'Beyond':'Within')+' 900 m at 03:00'
+    return 'Bergen '+status+' · '+task+' · '+range
+  }
   if(s.time<60)return 'Handover pending · Orders at 01:00 · '+range
   return (recalled(s)?'Recall · Beyond':'Relief · Within')+' 900 m at 03:00 · '+range
 }

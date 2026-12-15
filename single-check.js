@@ -10,8 +10,8 @@ import {positionOf,publicFrame} from './playback.js'
 const primary='abyss.single.1',backup=primary+'.backup'
 // Versions 3–5 keep their original crossing geometry. Updated orders
 // replay from the selected brief and elapsed time, never a saved status.
-const briefByVersion=new Map([[3,'crossing75'],[4,'crossing80'],[5,'crossing'],[6,'relief'],[7,'recall'],[8,'sealed']])
-const dutyVersion=new Map([['relief',6],['recall',7],['sealed',8]])
+const briefByVersion=new Map([[3,'crossing75'],[4,'crossing80'],[5,'crossing'],[6,'relief'],[7,'recall'],[8,'sealed'],[9,'berth'],[10,'queue']])
+const dutyVersion=new Map([...briefByVersion].filter(([version])=>version>=6).map(([version,brief])=>[brief,version]))
 const maxInputs=16384,maxBytes=768*1024
 const dial=['heading','depth','speed']
 const simple=['guide','divert','fire','patch','declinePatch','repair','pump']
@@ -57,7 +57,7 @@ export function decodeBattle(raw){
     const packet=JSON.parse(raw)
     if(!Array.isArray(packet)||packet.length!==5)return null
     const [version,seed,time,inputs,check]=packet
-    if(!Number.isInteger(version)||version<1||version>8||!Number.isInteger(seed)||seed<0||seed>0xffffffff||
+    if(!Number.isInteger(version)||version<1||(version>2&&!briefByVersion.has(version))||!Number.isInteger(seed)||seed<0||seed>0xffffffff||
        !Number.isInteger(time)||time<0||!Array.isArray(inputs)||inputs.length>maxInputs)return null
     if(check!==checksum(JSON.stringify(packet.slice(0,4))))return null
     // An optional opening order precedes the first review frame.

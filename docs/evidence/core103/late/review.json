@@ -1,0 +1,106 @@
+{
+  "sha256": "4b0d0092f2d5e50de3108190b4b70296a2b6c4923b0b66791c650a129cf7632b",
+  "chromium": "156.0.8078.79",
+  "seed": 159,
+  "cases": [
+    {
+      "width": 1280,
+      "height": 720,
+      "duty": "berth",
+      "events": [
+        [
+          "01:00",
+          "PAUSED · Bergen under way · Stay within 900 m of start at 03:00."
+        ],
+        [
+          "01:33",
+          "PAUSED · Bergen reports engine trouble."
+        ],
+        [
+          "03:00",
+          "PAUSED · Bergen late · Stay within 900 m until arrival or shore relief at 04:00."
+        ],
+        [
+          "04:00",
+          "PAUSED · Bergen delayed · Shore watch took over · Return via Outer reach."
+        ]
+      ],
+      "captures": [
+        {
+          "name": "plan",
+          "clipped": [],
+          "clock": "",
+          "paused": false,
+          "chart": false,
+          "speed": "14",
+          "objective": "",
+          "report": "",
+          "hint": "",
+          "dialog": "Plan single battle\nNORWEGIAN SEA　/　1987\nOpen ocean\nConvoy crossing\nCoastal drill\nStandard\nSealed orders\nWatch relief\nEarly recall\nBergen\nBergen held\nWithin 900 m at 03:00. If Bergen is late, hold until she arrives or shore relief at 04:00.\nOuter reach\n9.36 km\nNorth passage\n8.39 km\nCourse · 360 s\nDirect route\n03:00 estimate\n1436 m from start\nSABLE\nN\n2 km\nManual · 9 kn\nAuto · 16 kn\nAuto · 16 kn · Reach circle ~18:28\nGale · 22:00 limit · North closed 14:46–16:21.\nAfter the objective, hold Outer reach for 12 s.\nConvoy traffic can reset an Outer reach hold.\nFEATURED ENCOUNTERS\nCalm\n#145\nSettled\n#197\nGale\n#92\nEncounter\nRandom\nRETURN PASSAGE\nDirect at constant 16 kn\nNorth passage\n330 m radius · 16:20\nOuter reach\n290 m radius · 18:22\nREPAIR DETAIL\n1 kit per patch or repair\nStandard\n2 kits · 60s\nExtra hands\n1 kit · 90s\nExtra stores\n3 kits · 30s\nWorkshop\n45s\nBuild one kit\nQuarters\n15s\nPump wettest room\nStores\n30s\nPump across rooms\n\n60s shared. Quarters fits with either Workshop or Stores.\n\nAfter the first breach, each job runs once at most. Work pauses when its room is half flooded.\nBack\nPassage trial\nBegin patrol",
+          "review": false,
+          "overflow": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "chart",
+          "clipped": [],
+          "clock": "00:00",
+          "paused": true,
+          "chart": true,
+          "speed": "16",
+          "objective": "Bergen 500 m to line · Orders at 01:00 · 0 m from start",
+          "report": "Bergen watch · Check sailing at 01:00.",
+          "hint": "PAUSED · Bergen watch · Check sailing at 01:00.",
+          "dialog": "",
+          "review": false,
+          "overflow": null
+        },
+        {
+          "name": "dispatch",
+          "clipped": [],
+          "clock": "01:00",
+          "paused": true,
+          "chart": true,
+          "speed": "16",
+          "objective": "Bergen 253 m to line · Within 900 m at 03:00 · 454 m from start",
+          "report": "Bergen under way · Stay within 900 m of start at 03:00.",
+          "hint": "PAUSED · Bergen under way · Stay within 900 m of start at 03:00.",
+          "dialog": "",
+          "review": false,
+          "overflow": null
+        },
+        {
+          "name": "delayed",
+          "clipped": [],
+          "clock": "03:00",
+          "paused": true,
+          "chart": true,
+          "speed": "0",
+          "objective": "Bergen 35 m to line · Stay inside 900 m until arrival or 04:00 · 580 m from start",
+          "report": "Bergen late · Stay within 900 m until arrival or shore relief at 04:00.",
+          "hint": "PAUSED · Bergen late · Stay within 900 m until arrival or shore relief at 04:00.",
+          "dialog": "",
+          "review": false,
+          "overflow": null
+        },
+        {
+          "name": "return",
+          "clipped": [],
+          "clock": "04:00",
+          "paused": true,
+          "chart": true,
+          "speed": "0",
+          "objective": "Bergen watch complete · Outer reach · 8493 m to circle · hold inside for 12 s",
+          "report": "Bergen delayed · Shore watch took over · Return via Outer reach.",
+          "hint": "PAUSED · Bergen delayed · Shore watch took over · Return via Outer reach.",
+          "dialog": "",
+          "review": false,
+          "overflow": null
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

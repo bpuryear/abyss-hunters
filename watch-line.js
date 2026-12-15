@@ -12,6 +12,7 @@ export function eventReadout(s){
   if(b.duty){
     if(b.secured)return {title:'Return',text:s.goal.name}
     const gap=Math.ceil(Math.hypot(s.x-b.duty.x,s.y-b.duty.y))
+    if(b.duty.line!=null&&s.time>=180)return {title:'Hold to relief · 04:00',text:gap+' m from start'}
     return {title:'Due 03:00 · '+(recalled(s)?'Outside':'Inside')+' 900 m',text:gap+' m from start'}
   }
   const id=b.committed??b.lastEvent

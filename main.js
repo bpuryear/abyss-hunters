@@ -505,7 +505,7 @@ function start(state,restored=null){
   $('trackBody').hidden=false
   $('home').hidden=true;$('game').hidden=false;panel.close()
   map.setInset(false);map.adjust('reset',s)
-  if(s.battle?.duty&&s.time<180)map.adjust('duty',s)
+  if(s.battle?.duty&&!s.battle.secured)map.adjust('duty',s)
   view(false);sound.cue('start');refresh()
   // A restored chart stays paused through the initial webfont load.
   if(restored)document.fonts.ready.then(()=>{
@@ -1012,7 +1012,7 @@ function departure(state=s,journal=inputs){
 function summary(){
   const won=s.result==='win'
   if(s.single){
-    show(won?'Passage cleared':s.battle.duty&&!s.battle.secured&&s.time===180?'Orders missed':s.hull?'Time expired':'Sable lost',
+    show(won?'Passage cleared':s.battle.duty&&!s.battle.secured&&s.time>=180?'Orders missed':s.hull?'Time expired':'Sable lost',
       reviewMarkup(s,review,departure())+'<div class="reviewActions">'+button('replay','Restart from 00:00')+'<button id="retryMoment" disabled title="Select an earlier second to resume before orders at that moment. Your save stays unchanged.">Retry from log</button>'+button('shuffleBattle','New conditions')+button('home','Title screen')+'</div>','')
     $('reason').textContent=outcomeLine(s,review)
     bindReview(panel,review,frame=>{
@@ -1201,7 +1201,7 @@ function singleOrders(){
   const task=s.battle.duty?dutyText(s):s.battle.secured?hold:'Complete the Petrel objective.'
   const next=s.battle.secured?'Passage · '+returnState(s):'Then · '+hold
   if(s.battle.duty)return `<div class="briefLead">${s.battle.rival} · Norwegian Sea <span>${clock(s.time)} / ${clock(s.deadline)}</span></div>
-    <p><strong>${task}</strong></p><p>${s.time<60?'Be within 900 m of the start at 03:00 for handover. Check for revised orders at 01:00.':s.battle.secured?'Station duty complete.':'The ring is centred on your departure position. Your position at exactly 03:00 decides the outcome.'}</p>
+    <p><strong>${task}</strong></p><p>${s.battle.duty.line!=null&&!s.battle.secured?'Remote watch. Bergen must cross the chart line 500 m north of her departure. If port holds her at 01:00, be beyond 900 m from your own start at 03:00. Otherwise be within 900 m then. If she runs late, stay inside until she crosses or shore relief arrives at 04:00.':s.time<60?'Be within 900 m of the start at 03:00 for handover. Check for revised orders at 01:00.':s.battle.secured?'Station duty complete.':'The ring is centred on your departure position. Your position at exactly 03:00 decides the outcome.'}</p>
     <p>${next} You may change passage.</p><p>Auto helm heads straight for the passage. Set speed to zero to wait. Restore speed to leave. N advances to the next report. V changes view.</p>`
   return `<div class="briefLead">Sable · Norwegian Sea · 1987 <span>Clock held · ${clock(s.time)} / ${clock(s.deadline)}</span></div>
 <p><strong>Now · ${task}</strong><br>${next}</p>
@@ -1318,7 +1318,7 @@ const actions={
     if(helm)inputs[0].push(helm)
     if(state.battle.duty){
       paused=true
-      stopReason=state.battle.rival+' · Within 900 m at 03:00 · Orders at 01:00'
+      stopReason=state.battle.duty.line!=null?state.battle.report:state.battle.rival+' · Within 900 m at 03:00 · Orders at 01:00'
       refresh()
       return
     }
@@ -1926,7 +1926,7 @@ function tick(){
       stopReason=s.battle.lastOwn===s.time?'Sable hit · D for damage control':supportEvent?s.log[0]:'Main crew clear · '+waterReadout(s.battle.own).summary
     }
     if(prefs.assist&&s.battle.drive?.cooldown===60){paused=true;acc=0;stopReason='Drive overheated · cooling'}
-    if(s.battle.duty&&(s.time===60||s.time===180)){
+    if(s.battle.duty&&(s.time===60||s.time===180||s.time>180&&s.battle.secured===s.time)){
       cancelSeek()
       stopReason=dutyEvent(s)
       paused=true

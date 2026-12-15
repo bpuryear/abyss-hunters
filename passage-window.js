@@ -6,7 +6,7 @@ import {bergenNear,convoyAtOuter} from './traffic.js'
 // Next event can resume planning once the last active delay has ended.
 // Check the public jobs on each tick without running the route projection.
 function interrupted(v){
-  return v.job==='Yielding'||v.job==='Engine trouble'||v.job==='Matching pace'
+  return v.job==='Port hold'||v.job==='Yielding'||v.job==='Engine trouble'||v.job==='Matching pace'
 }
 
 export function yieldNearOuter(s){

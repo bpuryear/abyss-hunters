@@ -19,7 +19,7 @@ export const watches=[
   {name:'Extra stores',kits:3,seconds:30}
 ]
 export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=false,helm){
-  const duty=['relief','recall','sealed'].includes(offshore)?offshore:null
+  const duty=['relief','recall','sealed','berth','queue'].includes(offshore)?offshore:null
   if(duty)offshore='crossing'
   const s=prepareCrossing(sortie(newTheatre(seed,2),0))
   // Only planned encounters vary the opening. Existing journals and the
@@ -57,7 +57,7 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
   if(duty){
     setupDuty(s,duty)
     s.battle.assigned=duty
-    s.battle.report='Handover · Within 900 m of start at 03:00. Orders at 01:00.'
+    s.battle.report=s.battle.duty.line!=null?'Bergen watch · Check sailing at 01:00.':'Handover · Within 900 m of start at 03:00. Orders at 01:00.'
   }
   return s
 }

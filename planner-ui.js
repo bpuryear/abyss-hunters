@@ -21,6 +21,8 @@ export function chooseEncounter(show,launch){
         <button data-duty="sealed">Sealed orders</button>
         <button data-duty="relief">Watch relief</button>
         <button data-duty="recall">Early recall</button>
+        <button data-duty="berth">Bergen</button>
+        <button data-duty="queue">Bergen held</button>
       </div>
       <div id="dutyNote" aria-live="polite"></div>
     </div>
@@ -63,6 +65,8 @@ export function chooseEncounter(show,launch){
       crossing:'Complete the original assignment, then clear either passage.',
       sealed:'Handover planned inside 900 m at 03:00. The 01:00 dispatch may cancel it. Then clear either passage.',
       relief:'01:00 confirms handover. At 03:00 be within 900 m of departure. Then clear either passage.',
+      berth:'Within 900 m at 03:00. If Bergen is late, hold until she arrives or shore relief at 04:00.',
+      queue:'At 01:00 Bergen is held. Be beyond 900 m at 03:00.',
       recall:'01:00 cancels handover. At 03:00 be beyond 900 m from departure. Then clear either passage.'
     }[duty]
     for(const el of root.querySelectorAll('[data-size]'))el.setAttribute('aria-pressed',String(size===el.dataset.size))

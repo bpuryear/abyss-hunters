@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.103 · Bergen watch** · Plan battle → Convoy crossing → Bergen → Auto → Outer reach. Enter 159 and follow the [late watch](docs/gap51/bergen.md).
+
 **0.102 · Formation view** · [Current roadmap](docs/gap51/next.md) · [Compare the water](docs/gap51/water.md). Try Convoy crossing 371. In the fixed formation view compare the three ships from 03:06 to 03:16.
 
 **0.101 · Sealed orders** · Plan battle → Convoy crossing → Sealed orders. Choose Auto and Outer reach, then Begin patrol. Press N for the next event. Read the 01:00 dispatch before committing to the 03:00 position. [Play the comparison](docs/gap51/dispatch.md).

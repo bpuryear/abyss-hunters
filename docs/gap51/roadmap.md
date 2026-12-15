@@ -1,5 +1,7 @@
 # Project Abyss competitive study and gameplay roadmap
 
+**0.103 · [Bergen watch](bergen.md)**. A late relief ship now extends the watch. The same response rule still wins every main case.
+
 **0.102 · [Current priorities](next.md)**. Watch relief has no actual relief ship. The [water comparison](water.md) tests what players can read from the formation view today.
 
 **0.101 · [Changing orders](dispatch.md)**. Two movement assignments and a sealed variant are playable. The captain can make a different choice on the same chart. Independent priorities and human evaluation remain open.
