@@ -117,10 +117,19 @@ function options(){
 }
 function releaseModel(){cleanupModel?.();cleanupModel=null}
 const menu=$('home').querySelector('nav')
+const quickStart=[1987,false,0,true,'ocean112']
+function openingConditions(){
+  const opening=startEncounter(...quickStart)
+  return `${opening.battle.guided?'Auto':'Manual'} helm · ${opening.battle.weather} · ${opening.speed} kn · ${opening.depth} m · ${opening.deadline/60} min`
+}
+$('menuConditions').textContent=openingConditions()
 function describeMode(button){
   if(!button?.dataset.hint)return
   menu.querySelector('.preferred')?.classList.remove('preferred')
   button.classList.add('preferred')
+  $('menuLocation').textContent=button===act('ocean')?`Sable · Norwegian Sea · Scenario ID ${quickStart[0]}`:
+    button===act('planner')?'Weather, route and crew':button.textContent
+  $('menuConditions').hidden=button!==act('ocean')
   $('menuHint').textContent=button.dataset.hint
 }
 menu.addEventListener('focusin',e=>describeMode(e.target))
@@ -139,7 +148,7 @@ function home(){
   s=null;panel.close();$('game').hidden=true;$('home').hidden=false
   const slot=loadBattle(),resume=act('continueBattle')
   resume.hidden=!slot.state&&!slot.invalid
-  resume.textContent=slot.state?(slot.recovered?'Recover battle':'Continue single battle')+' · '+clock(slot.state.time):'Battle save unavailable'
+  resume.textContent=slot.state?(slot.recovered?'Recover battle':'Continue battle')+' · '+clock(slot.state.time):'Battle save unavailable'
   resume.dataset.hint=slot.state?'Return to your saved battle on the paused chart.':'Review the problem with your saved battle.'
   const saved=loadPatrol().state
   act('resume').hidden=!saved
@@ -1511,7 +1520,7 @@ const actions={
     const seed=crypto.getRandomValues(new Uint32Array(1))[0]%1000000
     actions.single(seed,true,0,true,'crossing',undefined,true)
   },
-  ocean:()=>actions.single(1987,false,0,true,'ocean112'),
+  ocean:()=>actions.single(...quickStart),
   nextWatch:()=>newDeparture(true),
   shuffleBattle:()=>s.battle.ocean112?newDeparture(false):actions.single(crypto.getRandomValues(new Uint32Array(1))[0],false,0,true,s.battle.ocean111?'ocean111':s.battle.ocean110?'ocean110':s.battle.duty?.mode||(s.battle.civilianCrossing?'crossing':s.battle.bluewater?'ocean':true)),
   planner:()=>chooseEncounter(show,actions.single),
@@ -2116,7 +2125,15 @@ document.onkeydown=e=>{
   }
   if(!s&&!panel.open&&['ArrowRight','ArrowLeft'].includes(e.code)){
     const pair=[act('ocean'),act('planner')]
-    const i=pair.indexOf(document.activeElement===document.body?menu.querySelector('.preferred'):document.activeElement)
+    const selected=document.activeElement===document.body?menu.querySelector('.preferred'):document.activeElement
+    const i=pair.indexOf(selected)
+    if(selected?.closest('.menuColumns')){
+      e.preventDefault()
+      const column=menu.querySelector('.menuColumns').children[e.code==='ArrowRight'?1:0]
+      const distance=b=>Math.abs(b.getBoundingClientRect().top-selected.getBoundingClientRect().top)
+      const nearest=[...column.querySelectorAll('button:not([hidden])')].sort((a,b)=>distance(a)-distance(b))[0]
+      nearest.focus()
+    }
     if(i>=0){e.preventDefault();pair[1-i].focus()}
     return
   }

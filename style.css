@@ -17,7 +17,7 @@ button:active,button.active{box-shadow:inset 0 2px 4px #0008,0 1px #ffffff21;bac
 button svg{width:1.25em;height:1.25em;vertical-align:middle;stroke-width:1.65}
 main{height:100dvh;position:relative;overflow:auto}
 #home{background:#0a121b url(/atlantic.png) center/cover no-repeat;min-height:550px;--edge:8vw;color:#f5f3e9}
-#home::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#060d18a6,transparent 62%),linear-gradient(0deg,#020711ad,transparent 24%);pointer-events:none}
+#home::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#060d18db,#06101aca 32%,transparent 64%),linear-gradient(0deg,#020711ad,transparent 24%);pointer-events:none}
 .title{position:absolute;left:var(--edge);top:47%;transform:translateY(-50%);text-shadow:0 3px 16px #03080ccc}
 .project{font:600 clamp(13px,1.25vw,23px) var(--display);letter-spacing:.61em;margin-left:.16em;color:#dbd1b6}
 h1{font:400 clamp(66px,7.6vw,170px)/1.28 var(--book);letter-spacing:.088em;margin-left:-.04em}
@@ -1136,15 +1136,19 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 }
 #panel #passageReview button[data-act=reviewCrew]:is(:hover,:focus-visible){background:#1a413a;color:#fff}
 
-#menuHint{margin-top:1.3em;width:38em;max-width:70vw;min-height:2.9em;font:400 clamp(14px,1.08vw,20px)/1.45 var(--display);color:#ebdfc6;text-shadow:0 1px 4px #000}
-@media(min-width:980px){
- #home h1{font-size:min(7.6vw,13vh,170px)}
- #home nav{font-size:clamp(15px,min(1.55vw,2.55vh),30px);margin-top:min(4vh,48px)}
- #home nav button{line-height:1.78}
- #home nav:has([data-act=resume]:not([hidden]),[data-act=continueBattle]:not([hidden]),[data-act=dock]:not([hidden])){gap:0}
- #home nav:has(:is([data-act=resume],[data-act=continueBattle],[data-act=dock]):not([hidden]) ~ :is([data-act=resume],[data-act=continueBattle],[data-act=dock]):not([hidden])) button{line-height:1.54}
-}
-
+#home h1{font-size:min(7.6vw,13vh,170px)}
+#home nav{font-size:clamp(15px,min(1.5vw,2.45vh),29px);margin-top:3vh;width:29em;gap:0;justify-items:stretch}
+.singleRow,.menuColumns{display:grid;grid-template-columns:1fr 1fr;gap:2em}
+#home .singleRow button{text-align:left;font-weight:600;font-size:1.21em;line-height:2;border-bottom:1px solid #d6e2e660}
+#home .singleRow .preferred{border-color:currentColor}
+.menuBrief{margin:1em 0 .45em;height:5.65em}
+#menuLocation{font:400 1.02em/1.5 var(--book);color:#f2ebda}
+#menuConditions,#menuHint{margin-top:.3em;font:400 max(14px,.86em)/1.45 var(--display);color:#cbd6de;text-shadow:0 1px 4px #000}
+.menuGroup{display:grid;justify-items:start}
+.menuGroup+.menuGroup{margin-top:1em}
+.menuGroup h2{font:500 max(12px,.72em)/1.8 var(--mono);text-transform:uppercase;letter-spacing:.15em;color:#c2bca9;margin-bottom:.3em}
+#home .menuGroup button{font-size:.97em;line-height:1.93;letter-spacing:.012em;text-align:left}
+#home nav:has(.menuGroup button[data-act=continueBattle]:not([hidden]),[data-act=resume]:not([hidden]),[data-act=dock]:not([hidden])) .menuGroup button{line-height:1.68}
 #holdLoss:not([hidden]){
   display:flex;align-items:center;gap:14px;margin-top:10px;padding:6px 8px 6px 12px;
   border-left:3px solid #903d2b;background:#d6d0bc;color:#273c39;font:14px var(--display)

@@ -1,0 +1,440 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "76580957d613cf632cbe66a0148325a23bf196b31862fd631925d7ce912634dd",
+  "steps": [
+    {
+      "name": "home",
+      "screen": "home",
+      "buttons": [
+        {
+          "id": "ocean",
+          "label": "Open ocean · #1987",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "planner",
+          "label": "Choose patrol",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "quickCrossing",
+          "label": "Convoy crossing · Random",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "single",
+          "label": "Coastal drill",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "campaign",
+          "label": "North Line campaign",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "periods",
+          "label": "Historical theatres",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "theatre",
+          "label": "Breakwater campaign",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "start",
+          "label": "Glass Tide",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "brief",
+          "label": "Glass Tide orders",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "records",
+          "label": "Service record",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "settings",
+          "label": "Options",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "mute",
+          "label": "",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "full",
+          "label": "",
+          "hit": true,
+          "inside": true
+        }
+      ],
+      "clock": "",
+      "paused": false,
+      "view": "home",
+      "hint": "Enter starts now. Space pauses. Press → then Enter to choose a patrol."
+    },
+    {
+      "name": "first",
+      "screen": "top",
+      "buttons": [
+        {
+          "id": "menu",
+          "label": "",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "chart",
+          "label": "Chart",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "external",
+          "label": "External",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "fold",
+          "label": "Panel",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "combat",
+          "label": "Combat [C]",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "damage",
+          "label": "Damage [D]",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "brief",
+          "label": "Brief",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "watchHistory",
+          "label": "Log [K]",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "pause",
+          "label": "",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "nextEvent",
+          "label": "Next event",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "1",
+          "label": "1×",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "2",
+          "label": "2×",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "4",
+          "label": "4×",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "8",
+          "label": "8×",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "16",
+          "label": "16×",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "32",
+          "label": "32×",
+          "hit": true,
+          "inside": true
+        }
+      ],
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "view": "exterior",
+      "hint": "PAUSED · Space to resume"
+    },
+    {
+      "name": "chart",
+      "screen": "top",
+      "buttons": [
+        {
+          "id": "menu",
+          "label": "",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "chart",
+          "label": "Chart",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "external",
+          "label": "External",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "fold",
+          "label": "Panel",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "combat",
+          "label": "Combat [C]",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "damage",
+          "label": "Damage [D]",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "brief",
+          "label": "Brief",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "pause",
+          "label": "",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "nextEvent",
+          "label": "Next event",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "1",
+          "label": "1×",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "2",
+          "label": "2×",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "4",
+          "label": "4×",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "8",
+          "label": "8×",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "16",
+          "label": "16×",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "32",
+          "label": "32×",
+          "hit": true,
+          "inside": true
+        }
+      ],
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "view": "chart",
+      "hint": "PAUSED · Click open water to preview heading · Space resumes"
+    },
+    {
+      "name": "paused",
+      "screen": "panel",
+      "buttons": [
+        {
+          "id": "saveBattle",
+          "label": "Save battle",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "newBattle",
+          "label": "New conditions",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "settings",
+          "label": "Settings",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "restart",
+          "label": "Restart battle",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "quit",
+          "label": "Return to title",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "close",
+          "label": "Resume",
+          "hit": true,
+          "inside": true
+        }
+      ],
+      "clock": "00:01 / 22:00",
+      "paused": true,
+      "view": "chart",
+      "hint": "Single battle paused\n\nEncounter 1987 · 00:01\nDeparture · Open ocean · North passage · Standard\n\nSave battleNew conditionsSettingsRestart battleReturn to titleResume"
+    },
+    {
+      "name": "returned",
+      "screen": "home",
+      "buttons": [
+        {
+          "id": "ocean",
+          "label": "Open ocean · #1987",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "planner",
+          "label": "Choose patrol",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "quickCrossing",
+          "label": "Convoy crossing · Random",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "single",
+          "label": "Coastal drill",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "campaign",
+          "label": "North Line campaign",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "periods",
+          "label": "Historical theatres",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "theatre",
+          "label": "Breakwater campaign",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "start",
+          "label": "Glass Tide",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "brief",
+          "label": "Glass Tide orders",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "records",
+          "label": "Service record",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "settings",
+          "label": "Options",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "mute",
+          "label": "",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "full",
+          "label": "",
+          "hit": true,
+          "inside": true
+        }
+      ],
+      "clock": "00:01 / 22:00",
+      "paused": true,
+      "view": "home",
+      "hint": "Enter starts now. Space pauses. Press → then Enter to choose a patrol."
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "startedPaused": false
+}

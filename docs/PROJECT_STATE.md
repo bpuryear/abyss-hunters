@@ -1,5 +1,7 @@
 # Handoff · 14 December 2026
 
+0.126 separates immediate departure from setup and groups the other routes into two columns. No simulation or save format changes. The [first departure study](gap51/launch.md) identifies conflicting timing cues on the exterior view.
+
 0.125 pins the Sealed helm control beside the active watch and labels the 03:00 position on the main chart. Event cuts remain in Options. No journal changes. [Evidence](gap51/steady-helm.md).
 
 0.124 adds voluntary shore relief in Sealed watch at 01:00–02:59. The v15 journal now accepts handover with a null payload. Older builds reject journals containing this order. In this branch secured means cleared to return. duty.handedAt records forfeiture. duty.returned means Sable made it back despite an assignment loss. [Evidence](gap51/shore.md).

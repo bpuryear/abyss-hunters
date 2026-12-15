@@ -1,0 +1,200 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromium": "156.0.8078.79",
+  "sha256": "f0f516c97948e71927b8914d5e2ebf4b35191f10c44f0525e6599ed7025d47d9",
+  "errors": [],
+  "fresh": [
+    {
+      "act": "ocean",
+      "label": "Open ocean",
+      "clipped": false,
+      "clear": true
+    },
+    {
+      "act": "planner",
+      "label": "Scenario setup",
+      "clipped": false,
+      "clear": true
+    },
+    {
+      "act": "quickCrossing",
+      "label": "Convoy crossing",
+      "clipped": false,
+      "clear": true
+    },
+    {
+      "act": "single",
+      "label": "Coastal drill",
+      "clipped": false,
+      "clear": true
+    },
+    {
+      "act": "campaign",
+      "label": "North Line",
+      "clipped": false,
+      "clear": true
+    },
+    {
+      "act": "theatre",
+      "label": "Breakwater",
+      "clipped": false,
+      "clear": true
+    },
+    {
+      "act": "start",
+      "label": "Glass Tide",
+      "clipped": false,
+      "clear": true
+    },
+    {
+      "act": "brief",
+      "label": "Glass Tide orders",
+      "clipped": false,
+      "clear": true
+    },
+    {
+      "act": "periods",
+      "label": "Historical theatres",
+      "clipped": false,
+      "clear": true
+    },
+    {
+      "act": "records",
+      "label": "Service record",
+      "clipped": false,
+      "clear": true
+    },
+    {
+      "act": "settings",
+      "label": "Options",
+      "clipped": false,
+      "clear": true
+    },
+    {
+      "act": "mute",
+      "label": "",
+      "clipped": false,
+      "clear": true
+    },
+    {
+      "act": "full",
+      "label": "",
+      "clipped": false,
+      "clear": true
+    }
+  ],
+  "right": "planner",
+  "plannerBack": "planner",
+  "cross": [
+    "quickCrossing",
+    "start",
+    "brief",
+    "single"
+  ],
+  "settingsBack": "settings",
+  "saved": [
+    {
+      "act": "ocean",
+      "label": "Open ocean",
+      "clipped": false,
+      "clear": true
+    },
+    {
+      "act": "planner",
+      "label": "Scenario setup",
+      "clipped": false,
+      "clear": true
+    },
+    {
+      "act": "quickCrossing",
+      "label": "Convoy crossing",
+      "clipped": false,
+      "clear": true
+    },
+    {
+      "act": "single",
+      "label": "Coastal drill",
+      "clipped": false,
+      "clear": true
+    },
+    {
+      "act": "continueBattle",
+      "label": "Continue battle · 04:00",
+      "clipped": false,
+      "clear": true
+    },
+    {
+      "act": "resume",
+      "label": "Continue patrol",
+      "clipped": false,
+      "clear": true
+    },
+    {
+      "act": "campaign",
+      "label": "North Line",
+      "clipped": false,
+      "clear": true
+    },
+    {
+      "act": "theatre",
+      "label": "Breakwater",
+      "clipped": false,
+      "clear": true
+    },
+    {
+      "act": "start",
+      "label": "Glass Tide",
+      "clipped": false,
+      "clear": true
+    },
+    {
+      "act": "brief",
+      "label": "Glass Tide orders",
+      "clipped": false,
+      "clear": true
+    },
+    {
+      "act": "dock",
+      "label": "Sound Passage",
+      "clipped": false,
+      "clear": true
+    },
+    {
+      "act": "periods",
+      "label": "Historical theatres",
+      "clipped": false,
+      "clear": true
+    },
+    {
+      "act": "records",
+      "label": "Service record",
+      "clipped": false,
+      "clear": true
+    },
+    {
+      "act": "settings",
+      "label": "Options",
+      "clipped": false,
+      "clear": true
+    },
+    {
+      "act": "mute",
+      "label": "",
+      "clipped": false,
+      "clear": true
+    },
+    {
+      "act": "full",
+      "label": "",
+      "clipped": false,
+      "clear": true
+    }
+  ],
+  "saveRight": "dock",
+  "dockLeft": "continueBattle",
+  "restored": "04:00 / 22:00",
+  "passed": true
+}

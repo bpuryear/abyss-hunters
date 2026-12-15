@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.126 · First departure** · Press Enter for live Open ocean or → then Enter for Scenario setup. Space pauses. V changes views. [Menu comparison and tests](docs/gap51/launch.md).
+
 **0.125 · Helm orders** · Sealed watch → Press A or click beside the watch to engage, resume or release Auto. Before 03:00 the button previews the check. [Matched scenarios](docs/gap51/steady-helm.md).
 
 **0.124 · Station orders** · Open ocean → Sealed watch. After dispatch press W to compare engine orders or give the watch to shore. D compares repairing now against continuing. [Results and limits](docs/gap51/shore.md).

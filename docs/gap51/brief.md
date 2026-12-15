@@ -1,5 +1,7 @@
 # Where Abyss loses the captain
 
+**Start at the [new title screen](../evidence/core126/play/home.jpg).** Open ocean tells you what starts running. The [first departure study](launch.md) follows Enter into the [exterior view](../evidence/core126/play/first.jpg). At 00:00 the game already says Blocked for a closure nearly 13 minutes away. Fix that ambiguity across both views before expanding the menu again.
+
 **One control now stays visible while inspecting another ship.** Compare [the old report](../evidence/core125/seaOld/open.jpg) and [the new one](../evidence/core125/sea/open.jpg). In [96 Sealed watches](steady-helm.md), Auto at 01:00 saved 45 checks and cost 51. Its effect depends entirely on the dispatch in this sample. Test the main encounter separately before drawing conclusions about the rest of the game.
 
 **Test whether saving the boat matters.** In [the new station decision](shore.md), giving up assignment credit sends the short-clearance pilot to cover the watch. An immediate retry may still appeal more. Count voluntary recoveries and replays before extending the campaign. The [repair comparison](../evidence/core124/damage/watch-3.jpg) also shows when stopping would cost the watch.
