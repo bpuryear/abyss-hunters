@@ -710,6 +710,7 @@ function start(state,restored=null){
   const sealed=sealedHelm(state)
   const manual=manualOrders(state)
   $('game').classList.toggle('manualOrders',manual)
+  $('game').classList.toggle('regionalOrders',!!state.battle?.reports166)
   for(const name of ['course','guide','foldGuide','waypoint'])act(name).hidden=manual
   act('cuts').hidden=sealed
   $('game').classList.toggle('sealedHelm',sealed)

@@ -2158,3 +2158,7 @@ The [close run](evidence/core189/play/report.json) and [wide run](evidence/core1
 ## 0.192 · Repair and restart
 
 [Paired repair run](REPAIR192.md). The automated desktop test verified the lock, completion, four seconds stopped and a separate helm order. The old automatic restart remains cancellable for saved games.
+
+## 0.193 · Regional return display
+
+[Selected exit comparison](ORDERS193.md) for [#2](https://github.com/bpuryear/abyss-hunters/issues/2). At both desktop sizes the old corner display showed East after selecting West. The revised build shows West in the corner and both exits on the chart. Two independent readers disagreed on preferred phrasing. The startup script initially rejected a nonbreaking space in the original menu. It now accepts that spacing and checks the exact revised task text. The rerun progressed through the chart, clock advance and return to title. 971 automated tests passed.

@@ -1,5 +1,7 @@
 # Open risks
 
+- 0.193 The two-line orders summary still assumes the player understands when a task is complete. Larger text, novice play and a live return transition need further checks.
+
 - 0.192 A saved restart order can still run. Cancel it on the Main deck in Damage. Older scenario bookings and combined support orders remain separate review items.
 
 - 0.191 Older saved watches may resume with automatic steering. Set a heading or select an exit to take manual control. Booked departures in other modes and optional repair restart orders still need review.

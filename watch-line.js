@@ -114,6 +114,7 @@ export function updateWatchLine(s,$,act,follow,projection,commandLine,reset){
     const info=laneReadout(s,lane)
     const chosen=s.battle.traffic.diverted===(lane==='alternate')
     const el=$(lane+'Lane')
+    el.classList.toggle('selectedExit',chosen)
     const via=chosen&&!s.battle.waypoint?.stop&&s.battle.waypoint
     const eta=projection?.arrival
     const arrived=chosen&&s.battle.bluewater&&inside(s)

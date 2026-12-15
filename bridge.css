@@ -53,8 +53,8 @@
     grid-template-columns:1fr auto;padding:4px 7px;gap:6px;
     background:#0c1c2cf2;border:1px solid var(--edge);
   }
-  & #watchLine :is(#eventStrip,[data-act=cuts],#alternateLane){display:none}
-  & #watchLine #mainLane{padding:0 6px;border:0}
+  & #watchLine :is(#eventStrip,[data-act=cuts],#mainLane:not(.selectedExit),#alternateLane:not(.selectedExit)){display:none}
+  & #watchLine :is(#mainLane,#alternateLane){padding:0 6px;border:0}
   & #watchLine small{color:#94b7cd}
   & #watchLine strong{font-size:12px}
   & #watchLine button{font-size:12px;padding:6px}
@@ -97,4 +97,10 @@
   & #aheadGraph svg rect:first-child{fill:#0b1926}
   & #aheadGraph svg rect:nth-child(2){fill:#122e40}
   @media (min-width:1700px){& #depthAhead{bottom:94px}}
+}
+
+/* Keep the current task and the later return on separate lines. */
+#game.regionalOrders :is(#objective,#liveLeg p){
+  white-space:pre-line;
+  &::first-line{font-weight:650;color:#a6e5ef}
 }
