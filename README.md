@@ -2,7 +2,7 @@
 
 **Plan battle → Passage trial** opens The Late Crossing, a turn-based design experiment separate from the real-time encounter. Read the [competitive study](docs/gap51/roadmap.md) and [test notes](docs/gap51/trial.md).
 
-**0.52 · Open ocean** is the default new encounter. The chart fits a 40 × 26 km area and the mission clock allows 22 minutes. Choose **Coastal drill** for the earlier short scenario. **Plan battle** offers both layouts. The green track projects six minutes, while the passage ETA in Open ocean looks through the deadline. **Next event** advances at 32× and pauses when the log changes or you arrive.
+**0.53 · Open ocean** is the default new encounter. The chart fits a 40 × 26 km area and the mission clock allows 22 minutes. Choose **Coastal drill** for the earlier short scenario. **Plan battle** offers both layouts. The green track projects six minutes, while the passage ETA in Open ocean looks through the deadline. **Next event** advances at 32× and pauses when the log changes or you arrive.
 
 Only in Open ocean, **Convoy** in External switches the camera to three civilian ships. Pick a name to follow it. On the chart, click the convoy or zoom to inspect individual ships. In encounter 1987, check near 03:20 to see Bergen struggling, Puffin matching its pace and Fjord slowing down. Click the grouped incident alert to pause at 1×. Click **Sable** to return. Camera changes leave your orders intact.
 

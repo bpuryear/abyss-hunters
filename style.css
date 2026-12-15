@@ -870,3 +870,8 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
 #practice footer button:first-child{margin-right:auto}
 .sweep[data-empty=true] u{display:none}
 .sweep:is([data-state=missed],[data-state=counted]) u:before{content:'';position:absolute;top:-2px;left:50%;transform:translateX(-50%);border-inline:5px solid transparent;border-top:6px solid currentColor}
+#panel.battleBrief .briefLead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:500 14px var(--mono);color:#41504c}
+#panel.battleBrief details{border-top:1px solid #82877b}
+#panel.battleBrief summary{cursor:pointer;padding:10px 2px;font-weight:600}
+#panel.battleBrief summary:hover{background:#ffffff42}
+#panel.battleBrief summary:focus-visible{outline:2px solid #296159}

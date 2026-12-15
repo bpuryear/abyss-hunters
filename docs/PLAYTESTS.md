@@ -509,3 +509,11 @@ The [release screen](evidence/core50/release.png) distinguishes an attempted lat
 [Six independent reviews and roadmap](gap51/roadmap.md) · [Trial design, weaknesses and reproduction](gap51/trial.md)
 
 345 Node tests passed. Chromium exercised the packaged trial at 1280×720 and 1440×900. The earlier single-column layout obscured the three decision buttons. The next layout clipped the exit when following Bergen. Bounds checks passed on all six final captures after revising layout and camera. The briefing close button passed an unscrolled pointer check at 1280×720. Remaining weaknesses include a dense briefing, the unexplained loss of ETA after a detour and ambiguous watch identity in the real-time game. The trial isolates the last two interaction problems. No new external comparison or hardware performance claim.
+
+## 0.53 · Keep the watched ship visible
+
+The [earlier chart](evidence/gap51/pilot/chart.png) lost the name of the watched ship when ships were grouped. We kept the existing camera state and exposed it at the group and in the framing control. The latter works even when the group is off screen. The [briefing](evidence/core53/brief.png) now distinguishes the current task from the return and moves four sets of instructions behind expandable headings.
+
+345 Node tests passed. Run `node tools/watch53.mjs` after building offline. At 1280×720, Chromium followed [Fjord](evidence/core53/fjord.png), switched to [chart](evidence/core53/fjord-chart.png), opened [route help](evidence/core53/route-help.png) by keyboard and [returned](evidence/core53/fjord-return.png) with the same subject. The [clock remained paused](evidence/core53/watch.json). The separate `node tools/pair48.mjs` run checked controls at 100% and 120%, advanced at 4× and verified [Watching Bergen](evidence/core53/pair/patrol-120.png) after leaving paired framing. Independent review found the opening labels legible at 720p but the first task in the brief remains vague. No novice or post-objective briefing test.
+
+Clicking a civilian on the main chart still moves the camera. An incident can change the subject selected by a grouped marker. Separating inspection from follow and previewing a detour before commitment remain open.

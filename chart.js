@@ -296,9 +296,10 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
           reserve(a,b,16)
           const delayed=members.find(v=>v.job==='Engine trouble'||v.job==='Yielding')
           if(delayed){hit.id=delayed.id;hit.incident=true}
-          const status=delayed?(w<740?'':delayed.name+' · ')+delayed.job:
+          const status=delayed?(w<740&&!current?'':delayed.name+' · ')+delayed.job:
             members.some(v=>v.job==='Regrouping')?'Regrouping':''
           const lines=[[text,mono]]
+          if(current)lines.push(['Watching '+current.name,small,cream])
           if(status)lines.push([status,small,gold])
           note(current?2:status?2.5:4,a,b,text,mono,color,{hit,lines,required:true})
         }else{

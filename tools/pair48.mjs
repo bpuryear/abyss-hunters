@@ -52,7 +52,7 @@ try{
       return reset(...args)
     }
     ctx.fillText=(text,x,y,...args)=>{
-      if(/^(BERGEN|SABLE|CONVOY)\b|km from Sable$/i.test(text)){
+      if(/^(BERGEN|SABLE|CONVOY|WATCHING)\b|km from Sable$/i.test(text)){
         const pt=ctx.getTransform().transformPoint({x,y})
         const m=ctx.measureText(text)
         window.pairLabels.push({text,left:pt.x-m.actualBoundingBoxLeft,right:pt.x+m.actualBoundingBoxRight,
@@ -144,6 +144,7 @@ try{
   await capture('tracked',120,true)
   await click('pair')
   const returned=await capture('patrol',120,false)
+  assert.ok(returned.some(l=>l.text==='Watching Bergen'),'Watch identity missing')
   assert.ok(returned.some(l=>l.text==='CONVOY · 3'),'Expected grouped convoy after leaving paired tracking')
   assert.ok(!returned.some(l=>/km from Sable$/.test(l.text)))
   // Check the same framing as the explicit Patrol button at the same paused instant.

@@ -1,0 +1,802 @@
+[
+  {
+    "name": "pair",
+    "scale": 100,
+    "clock": "00:00 / 22:00",
+    "paused": true,
+    "pressed": "true",
+    "clockHeight": 32,
+    "font": 16,
+    "map": {
+      "x": 0,
+      "y": 48,
+      "width": 976,
+      "height": 509.609375,
+      "top": 48,
+      "right": 976,
+      "bottom": 557.609375,
+      "left": 0
+    },
+    "buttons": [
+      {
+        "key": "coast",
+        "left": 478.75,
+        "right": 532.765625,
+        "top": 513.609375,
+        "bottom": 545.609375,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "local",
+        "left": 534.765625,
+        "right": 595.96875,
+        "top": 513.609375,
+        "bottom": 545.609375,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "pair",
+        "left": 597.96875,
+        "right": 759.984375,
+        "top": 513.609375,
+        "bottom": 545.609375,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "hulls",
+        "left": 761.984375,
+        "right": 852,
+        "top": 513.609375,
+        "bottom": 545.609375,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "in",
+        "left": 854,
+        "right": 888,
+        "top": 513.609375,
+        "bottom": 545.609375,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "out",
+        "left": 890,
+        "right": 924,
+        "top": 513.609375,
+        "bottom": 545.609375,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "center",
+        "left": 926,
+        "right": 960,
+        "top": 513.609375,
+        "bottom": 545.609375,
+        "hits": true,
+        "overflow": 0
+      }
+    ],
+    "labels": [
+      {
+        "text": "SABLE",
+        "left": 837.3890914916992,
+        "right": 884.580940246582,
+        "top": 238.81034148004386,
+        "bottom": 249.81034148004386
+      },
+      {
+        "text": "BERGEN · Under way",
+        "left": 138,
+        "right": 287.79937744140625,
+        "top": 353.18965851995614,
+        "bottom": 367.18965851995614
+      },
+      {
+        "text": "12.76 km from Sable",
+        "left": 137,
+        "right": 285.4000549316406,
+        "top": 372.18965851995614,
+        "bottom": 382.18965851995614
+      }
+    ]
+  },
+  {
+    "name": "center",
+    "scale": 100,
+    "clock": "00:00 / 22:00",
+    "paused": true,
+    "pressed": "false",
+    "clockHeight": 32,
+    "font": 16,
+    "map": {
+      "x": 0,
+      "y": 48,
+      "width": 976,
+      "height": 509.609375,
+      "top": 48,
+      "right": 976,
+      "bottom": 557.609375,
+      "left": 0
+    },
+    "buttons": [
+      {
+        "key": "coast",
+        "left": 478.75,
+        "right": 532.765625,
+        "top": 513.609375,
+        "bottom": 545.609375,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "local",
+        "left": 534.765625,
+        "right": 595.96875,
+        "top": 513.609375,
+        "bottom": 545.609375,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "pair",
+        "left": 597.96875,
+        "right": 759.984375,
+        "top": 513.609375,
+        "bottom": 545.609375,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "hulls",
+        "left": 761.984375,
+        "right": 852,
+        "top": 513.609375,
+        "bottom": 545.609375,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "in",
+        "left": 854,
+        "right": 888,
+        "top": 513.609375,
+        "bottom": 545.609375,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "out",
+        "left": 890,
+        "right": 924,
+        "top": 513.609375,
+        "bottom": 545.609375,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "center",
+        "left": 926,
+        "right": 960,
+        "top": 513.609375,
+        "bottom": 545.609375,
+        "hits": true,
+        "overflow": 0
+      }
+    ],
+    "labels": [
+      {
+        "text": "SABLE",
+        "left": 464.3890914916992,
+        "right": 511.58094024658203,
+        "top": 280,
+        "bottom": 291
+      }
+    ]
+  },
+  {
+    "name": "hulls",
+    "scale": 100,
+    "clock": "00:00 / 22:00",
+    "paused": true,
+    "pressed": "false",
+    "clockHeight": 32,
+    "font": 16,
+    "map": {
+      "x": 0,
+      "y": 48,
+      "width": 976,
+      "height": 509.609375,
+      "top": 48,
+      "right": 976,
+      "bottom": 557.609375,
+      "left": 0
+    },
+    "buttons": [
+      {
+        "key": "coast",
+        "left": 478.75,
+        "right": 532.765625,
+        "top": 513.609375,
+        "bottom": 545.609375,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "local",
+        "left": 534.765625,
+        "right": 595.96875,
+        "top": 513.609375,
+        "bottom": 545.609375,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "pair",
+        "left": 597.96875,
+        "right": 759.984375,
+        "top": 513.609375,
+        "bottom": 545.609375,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "hulls",
+        "left": 761.984375,
+        "right": 852,
+        "top": 513.609375,
+        "bottom": 545.609375,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "in",
+        "left": 854,
+        "right": 888,
+        "top": 513.609375,
+        "bottom": 545.609375,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "out",
+        "left": 890,
+        "right": 924,
+        "top": 513.609375,
+        "bottom": 545.609375,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "center",
+        "left": 926,
+        "right": 960,
+        "top": 513.609375,
+        "bottom": 545.609375,
+        "hits": true,
+        "overflow": 0
+      }
+    ],
+    "labels": [
+      {
+        "text": "BERGEN · Under way · 148 m · Sable 12.76 km",
+        "left": 550.271834979481,
+        "right": 910.0702968935435,
+        "top": 249,
+        "bottom": 263
+      }
+    ]
+  },
+  {
+    "name": "pair",
+    "scale": 120,
+    "clock": "00:00 / 22:00",
+    "paused": true,
+    "pressed": "true",
+    "clockHeight": 32,
+    "font": 19.2,
+    "map": {
+      "x": 0,
+      "y": 48,
+      "width": 915.203125,
+      "height": 504.328125,
+      "top": 48,
+      "right": 915.203125,
+      "bottom": 552.328125,
+      "left": 0
+    },
+    "buttons": [
+      {
+        "key": "coast",
+        "left": 417.953125,
+        "right": 471.96875,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "local",
+        "left": 473.96875,
+        "right": 535.171875,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "pair",
+        "left": 537.171875,
+        "right": 699.1875,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "hulls",
+        "left": 701.1875,
+        "right": 791.203125,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "in",
+        "left": 793.203125,
+        "right": 827.203125,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "out",
+        "left": 829.203125,
+        "right": 863.203125,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "center",
+        "left": 865.203125,
+        "right": 899.203125,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      }
+    ],
+    "labels": [
+      {
+        "text": "SABLE",
+        "left": 776.3890914916992,
+        "right": 823.580940246582,
+        "top": 239.17839666733252,
+        "bottom": 250.17839666733252
+      },
+      {
+        "text": "BERGEN · Under way",
+        "left": 138,
+        "right": 287.79937744140625,
+        "top": 346.8216033326675,
+        "bottom": 360.8216033326675
+      },
+      {
+        "text": "12.76 km from Sable",
+        "left": 137,
+        "right": 285.4000549316406,
+        "top": 365.8216033326675,
+        "bottom": 375.8216033326675
+      }
+    ]
+  },
+  {
+    "name": "center",
+    "scale": 120,
+    "clock": "00:00 / 22:00",
+    "paused": true,
+    "pressed": "false",
+    "clockHeight": 32,
+    "font": 19.2,
+    "map": {
+      "x": 0,
+      "y": 48,
+      "width": 915.203125,
+      "height": 504.328125,
+      "top": 48,
+      "right": 915.203125,
+      "bottom": 552.328125,
+      "left": 0
+    },
+    "buttons": [
+      {
+        "key": "coast",
+        "left": 417.953125,
+        "right": 471.96875,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "local",
+        "left": 473.96875,
+        "right": 535.171875,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "pair",
+        "left": 537.171875,
+        "right": 699.1875,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "hulls",
+        "left": 701.1875,
+        "right": 791.203125,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "in",
+        "left": 793.203125,
+        "right": 827.203125,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "out",
+        "left": 829.203125,
+        "right": 863.203125,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "center",
+        "left": 865.203125,
+        "right": 899.203125,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      }
+    ],
+    "labels": [
+      {
+        "text": "SABLE",
+        "left": 433.8890914916992,
+        "right": 481.08094024658203,
+        "top": 277,
+        "bottom": 288
+      }
+    ]
+  },
+  {
+    "name": "hulls",
+    "scale": 120,
+    "clock": "00:00 / 22:00",
+    "paused": true,
+    "pressed": "false",
+    "clockHeight": 32,
+    "font": 19.2,
+    "map": {
+      "x": 0,
+      "y": 48,
+      "width": 915.203125,
+      "height": 504.328125,
+      "top": 48,
+      "right": 915.203125,
+      "bottom": 552.328125,
+      "left": 0
+    },
+    "buttons": [
+      {
+        "key": "coast",
+        "left": 417.953125,
+        "right": 471.96875,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "local",
+        "left": 473.96875,
+        "right": 535.171875,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "pair",
+        "left": 537.171875,
+        "right": 699.1875,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "hulls",
+        "left": 701.1875,
+        "right": 791.203125,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "in",
+        "left": 793.203125,
+        "right": 827.203125,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "out",
+        "left": 829.203125,
+        "right": 863.203125,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "center",
+        "left": 865.203125,
+        "right": 899.203125,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      }
+    ],
+    "labels": [
+      {
+        "text": "BERGEN · Under way · 148 m · Sable 12.76 km",
+        "left": 519.0068812968545,
+        "right": 878.805343210917,
+        "top": 246,
+        "bottom": 260
+      }
+    ]
+  },
+  {
+    "name": "tracked",
+    "scale": 120,
+    "clock": "00:20 / 22:00",
+    "paused": true,
+    "pressed": "true",
+    "clockHeight": 32,
+    "font": 19.2,
+    "map": {
+      "x": 0,
+      "y": 48,
+      "width": 915.203125,
+      "height": 504.328125,
+      "top": 48,
+      "right": 915.203125,
+      "bottom": 552.328125,
+      "left": 0
+    },
+    "buttons": [
+      {
+        "key": "coast",
+        "left": 417.953125,
+        "right": 471.96875,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "local",
+        "left": 473.96875,
+        "right": 535.171875,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "pair",
+        "left": 537.171875,
+        "right": 699.1875,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "hulls",
+        "left": 701.1875,
+        "right": 791.203125,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "in",
+        "left": 793.203125,
+        "right": 827.203125,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "out",
+        "left": 829.203125,
+        "right": 863.203125,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "center",
+        "left": 865.203125,
+        "right": 899.203125,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      }
+    ],
+    "labels": [
+      {
+        "text": "SABLE",
+        "left": 776.3890914916992,
+        "right": 823.580940246582,
+        "top": 239.47675603884986,
+        "bottom": 250.47675603884986
+      },
+      {
+        "text": "BERGEN · Under way",
+        "left": 138,
+        "right": 287.79937744140625,
+        "top": 346.5232439611502,
+        "bottom": 360.5232439611502
+      },
+      {
+        "text": "12.77 km from Sable",
+        "left": 137,
+        "right": 285.4000549316406,
+        "top": 365.5232439611502,
+        "bottom": 375.5232439611502
+      }
+    ]
+  },
+  {
+    "name": "patrol",
+    "scale": 120,
+    "clock": "00:20 / 22:00",
+    "paused": true,
+    "pressed": "false",
+    "clockHeight": 32,
+    "font": 19.2,
+    "map": {
+      "x": 0,
+      "y": 48,
+      "width": 915.203125,
+      "height": 504.328125,
+      "top": 48,
+      "right": 915.203125,
+      "bottom": 552.328125,
+      "left": 0
+    },
+    "buttons": [
+      {
+        "key": "coast",
+        "left": 417.953125,
+        "right": 471.96875,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "local",
+        "left": 473.96875,
+        "right": 535.171875,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "pair",
+        "left": 537.171875,
+        "right": 699.1875,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "hulls",
+        "left": 701.1875,
+        "right": 791.203125,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "in",
+        "left": 793.203125,
+        "right": 827.203125,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "out",
+        "left": 829.203125,
+        "right": 863.203125,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      },
+      {
+        "key": "center",
+        "left": 865.203125,
+        "right": 899.203125,
+        "top": 508.328125,
+        "bottom": 540.328125,
+        "hits": true,
+        "overflow": 0
+      }
+    ],
+    "labels": [
+      {
+        "text": "SABLE",
+        "left": 434.7348323534355,
+        "right": 481.9266811083183,
+        "top": 322.4513221838871,
+        "bottom": 333.4513221838871
+      },
+      {
+        "text": "CONVOY · 3",
+        "left": 298.88157497272175,
+        "right": 382.481245382878,
+        "top": 301.2366923135481,
+        "bottom": 312.2366923135481
+      },
+      {
+        "text": "Watching Bergen",
+        "left": 298.88157497272175,
+        "right": 415.0816176973311,
+        "top": 320.2366923135481,
+        "bottom": 333.2366923135481
+      }
+    ]
+  }
+]

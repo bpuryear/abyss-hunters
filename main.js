@@ -15,7 +15,7 @@ function order(state,key,value){
   if(['guide','heading','divert'].includes(key))plotting=false
   return accepted
 }
-import {outcomeLine,reviewFrame,reviewMarkup,bindReview} from './review.js'
+import {returnState,outcomeLine,reviewFrame,reviewMarkup,bindReview} from './review.js'
 import {transitConflict} from './traffic.js'
 import {suspended,floodRisk} from './support.js'
 import {assignWatch,respond,renderWatch,shotAt,shotElapsed} from './combat-watch.js'
@@ -476,7 +476,10 @@ function refresh(){
     pairButton.hidden=!watched||!b.bluewater
     if(watched){
       const title='Keep Sable and '+watched.name+' in view. Press again for the patrol chart.'
-      if(pairButton.title!==title)pairButton.title=title
+      if(pairButton.title!==title){
+        pairButton.title=title
+        pairButton.textContent='Frame Sable + '+watched.name
+      }
     }
     const hullTitle='Follow '+(watched?.name??'Sable')+' at hull scale'
     if(act('hulls').title!==hullTitle)act('hulls').title=hullTitle
@@ -814,16 +817,32 @@ function capture(){
     setTimeout(()=>URL.revokeObjectURL(url),15000)
   },'image/png')
 }
-const singleOrders=`<p>Norwegian Sea · 1987. Complete the Petrel objective and hold Sable inside the gold return circle for 12 seconds. If traffic closes the passage, wait or use the alternate.</p>
+function singleOrders(){
+  const hold='Hold the gold circle at '+s.goal.name+' for '+s.goal.hold+' seconds while open.'
+  const task=s.battle.secured?hold:'Complete the Petrel objective.'
+  const next=s.battle.secured?'Passage · '+returnState(s):'Then · '+hold
+  return `<div class="briefLead">Sable · Norwegian Sea · 1987 <span>Clock held · ${clock(s.time)} / ${clock(s.deadline)}</span></div>
+<p><strong>Now · ${task}</strong><br>${next}</p>
+<p>You command Sable. Switching views keeps your orders. V changes view, Space pauses or resumes, and O toggles the side panel.</p>
+<details><summary>Routes and timing</summary>
 <p>On Chart, Add waypoint plots W1 before your return passage. The helm orders at least 16 kn. Adjust speed as needed. The helm turns for the passage when close to W1 or after a missed turn. W1 shows time until the turn. ETA gives projected circle entry on the battle clock under current conditions. Direct skips W1. Manual heading or switching passages clears it.</p>
 <p>Tern can move to hold one return circle. An amber ring marks its approach. A red cross resets your hold. Passage times use the battle clock. The diamond marks your selected route.</p>
+</details>
+<details><summary>Camera controls</summary>
 <p>W watches the current event. Auto camera slows to 1× two seconds before impact in External. Choose Manual camera to keep your own framing.</p>
 <p>Drag to orbit, scroll to zoom. Select a ship to follow it. V switches to the chart. Space pauses. O toggles the side panel.</p>
+</details>
+<details><summary>Crew and damage</summary>
 <p>Press C for Combat watch. Choose Manual, Pumps or Patch for the next breach. The order applies once and remains queued outside the station. Drag the camera to take over, or turn Cinematic back on.</p>
 <p>D opens Damage control. Press D again to switch decks, or Shift+D to open Support directly. After the first breach, the support crew can work for the time allotted at departure. A section at 50% water suspends its support job. The main crew can work at the same time.</p>
 <p>Compare water levels and assign a repair to a specific compartment. Once per battle, press J within 18 seconds of a breach to patch one level of damage for one kit. The crew needs 30 seconds at reduced speed with pumps off. Skip this breach closes the offer and keeps the kit for a later breach. Entry times use the encounter clock and exclude future events.</p>
 <p>Press B to run the pumps after a breach. They limit speed to 4 kn and leave the leak open. Repair stops the pumps and engines for one minute and uses one kit. Set speed again afterwards.</p>
-<p>Press Esc to save this battle separately from patrols and campaigns. Continue from the title to resume paused on the chart.</p>`
+</details>
+<details><summary>Saving and returning</summary>
+<p>Press Esc to save this battle separately from patrols and campaigns. Continue from the title to resume paused on the chart.</p>
+</details>
+`
+}
 function requestBattleSave(leave){
   if(!s?.single||s.result)return
   const current=loadBattle()
@@ -961,7 +980,7 @@ const actions={
   },
   mute:()=>{prefs.muted=!prefs.muted;options()},
   full:async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{show('Fullscreen unavailable','Try opening the game in a separate browser window.')} },
-  brief:()=>s?.battle?show('Battle orders',s.single?singleOrders:s.battle.assigned?theatreOrders:doctrine):s?.operation?show('Sound Passage',passageBrief(s)):show('Operation Glass Tide',`<label>North Atlantic · 17 October 1987</label>
+  brief:()=>s?.battle?show('Battle orders',s.single?singleOrders():s.battle.assigned?theatreOrders:doctrine,s.single?(paused?'Back to helm · Paused':'Back to helm · Resume'):'Close'):s?.operation?show('Sound Passage',passageBrief(s)):show('Operation Glass Tide',`<label>North Atlantic · 17 October 1987</label>
   <p>The survey ship Runa has gone silent. Take Sable to her last report, retrieve the recorder before Kestrel claims it, then return within 45 minutes.</p>
   <p><strong>Recovery.</strong> Stay in the marked circle for 35 seconds. At the recorder, hold 30–60 m and slow to 6 kn or less for 90 seconds. Start slowing about 1 km out.</p>
   <p><strong>Optional rescue.</strong> Return directly or divert for six survivors. Stop inside the rescue circle, wait for Wren and surface for 90 seconds. Heavy seas can still damage Sable.</p>
