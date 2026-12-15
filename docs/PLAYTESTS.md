@@ -970,3 +970,31 @@ OUT=/tmp/active78 node tools/warning78.mjs
 OUT=/tmp/manual78 node tools/manual78.mjs
 OUT=/tmp/cross78 node tools/cross71.mjs
 ```
+
+## 0.79 · Crew forecast
+
+**Question.** When neither route has an entry time, can the skipper see which crew order could change that? A one-line warning would use less space. We tested the more detailed alternative on the current course only. The proposed course preserves the current crew assignment. Opening the comparison issues no orders.
+
+**Matched runs.** In [163 at 06:06 before](evidence/core79/baseline/compare-1280.png), both courses had no ETA. [The same moment after](evidence/core79/compare-1280.png) shows 18% water after 60 seconds on current orders, 0% with pumps, and 0% with repair. Pumping caps speed at 4 kn. Only the repair branch with a manual 16 kn restart at 07:06 estimates entry at 16:26 and a continuous hold ending at 16:37, conditional on completing the objective. The live boat remains stopped until given a speed order.
+
+[Six live simulation branches](evidence/core79/branches.json) used the first Outer proximity notice in each encounter, standard crew and identical preceding inputs. The only follow-up order was resetting speed after repair. The three 163 branches reproduced the minute readings and entry estimates at 07:06. None made it to the circle. Subsequent events changed the outcome. In 145, keeping orders reached the circle at 15:19 against 15:18 projected. Repair reached it at 18:14 against 16:18 projected. Pumping never reached it. All six lost or expired. These runs expose the limits of unattended orders and give no evidence of improved win rates.
+
+**Review fixes.** An independent reviewer identified a false finish in 8 at 13:09. The old 60-second check missed loss at 16:10 before a 16:32 hold. Existing leaks now run through the deadline for the loss check. Another review caught the opposite error in 145 at 16:07. A hypothetical 16:19 hold can precede a 16:31 loss even when no water reading survives to the minute mark. Show both. A visual critique caught the misleading “cannot reach on this course” above a viable hypothetical repair. The revised warning names the current orders. A dark inherited table background and 9 px of overflow were corrected before packaging.
+
+**Browser evidence.** [Layout checks](evidence/core79/layout.json) at 1280×720 and [1024×640](evidence/core79/compare-1024.png) found no clipping or overflow in 163. Both route actions were clickable. [Pumping at 06:54](evidence/core79/active.png) exchanged the first two estimates. [Keep course](evidence/core79/kept-active.png) preserved pumping, the pause and 4 kn cap. [145 at 15:42](evidence/core79/closed-review.png) shows a shortfall of three seconds under current orders. [Reload](evidence/core79/crossing.json) preserved the closure and clearance at 16:07. These scripted Chromium checks do not establish player comprehension, M2 performance or comparative quality.
+
+438 tests, [33 legacy checks](evidence/core79/legacy.txt), [37 journal checks](evidence/core79/verify.txt) and standalone smoke passed. No external requests or script errors in standalone. Reproduce from the repository root with Chromium installed.
+
+```sh
+npm test
+npm run build
+npm run offline
+node tools/standalone.js
+node tools/legacy51.mjs
+node tools/verify76.mjs
+node tools/branches79.mjs
+BASELINE=1 BUILD=../Abyss-0.78.0.html OUT=/tmp/pre79 node tools/check79.mjs
+OUT=/tmp/final79 node tools/check79.mjs
+OUT=/tmp/pump79f node tools/pump79.mjs
+OUT=/tmp/cross79 node tools/cross71.mjs
+```

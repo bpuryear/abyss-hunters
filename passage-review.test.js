@@ -81,7 +81,7 @@ test('145 · when Bergen occupies Outer at 15:42, switching misses the limit',()
   assert.equal(current.late,false)
   assert.equal(alternate.projection.arrival,undefined)
   assert.equal(alternate.entry,'No entry')
-  assert.match(html,/Cannot reach on this course by 22:00/)
+  assert.match(html,/No entry by 22:00 if switched/)
 })
 
 test('review unavailable outside Crossing, after result, or while repairing',()=>{

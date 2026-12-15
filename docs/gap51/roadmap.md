@@ -41,6 +41,8 @@
 
 **Scheduled transit in 0.78** · [Encounter 163](../PLAYTESTS.md#078--scheduled-transit) now flags a possible delay before it happens. The next decision is still hard to read. Both routes can show no ETA with the damaged boat. Compare starting pumps and stopping to repair from the same save. Show what each costs in time, how long the boat can stay afloat and whether a continuous hold remains possible. Ask independent players to predict those consequences before giving an order.
 
+**Crew decisions in 0.79** · [Paired replays](../PLAYTESTS.md#079--crew-forecast) show why a single water percentage is insufficient. In 163 two choices leave the boat dry after one minute, but only restarting after repair produces an entry estimate. Later damage prevents that entry. Run a counterbalanced pilot with 12 desktop players comparing the original, a short warning with a crew shortcut and the preview with the same shortcut. Rotate matched encounters. Ask players to explain the alternative, restart requirement and what could change the forecast. Record time, scrolling, unintended orders and route errors. Keep the extra detail if at least nine explain it correctly, two more choose a viable option than with the shortcut alone, and switching errors do not rise. This is an open test. The shortcut is a proposed variant.
+
 # Why the current game feels thin
 
 Open ocean gives away most of the situation at the start. The roster supplies the answers, the objective is usually settled early under the tested script, and much of the remaining trip is spent executing a return. The game has detailed controls for individual moments. It rarely asks the captain to reconsider an earlier commitment.

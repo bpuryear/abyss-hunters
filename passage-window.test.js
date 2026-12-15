@@ -165,3 +165,57 @@ test('delays outside the approach and other ongoing interruptions do not announc
     assert.equal(civilianWindow(near).uncertain,true)
   }
 })
+
+test('163 · compare three orders without committing, then replay each through the restart',()=>{
+  const s=crossing(163,366)
+  const before=structuredClone(s)
+  const plan=comparePassages(s)
+  const html=passageMarkup(s,plan)
+  assert.deepEqual(s,before)
+  assert.match(html,/reset 16 kn at 07:06/)
+  assert.equal(plan.lossAt,915)
+  assert.deepEqual(plan.crew.map(r=>[r.label,r.water,r.entry,r.finish]),[
+    ['Keep','18%','No entry',undefined],['Pump','0%','No entry',undefined],['Repair','0%','16:26',997]])
+  for(const row of plan.crew){
+    const branch=structuredClone(s)
+    if(row.label!=='Keep')order(branch,row.label.toLowerCase())
+    for(let i=0;i<60;i++)step(branch)
+    assert.equal(Math.floor(branch.battle.own.water/6)+'%',row.water)
+    if(row.label==='Repair'){
+      assert.equal(branch.targetSpeed,0)
+      order(branch,'speed',s.targetSpeed)
+    }
+    assert.equal(comparePassages(branch).current.entry,row.entry)
+  }
+})
+
+test('8 · a leak can sink the boat beyond the one-minute water sample and before the hold',()=>{
+  const s=crossing(8,789)
+  const review=comparePassages(s)
+  assert.equal(review.lossAt,970)
+  assert.equal(review.current.finish,992)
+  assert.match(passageMarkup(s,review),/Hold after hull loss · 16:32/)
+})
+
+test('145 · a repair can fail inside one minute even when the theoretical hold ends sooner',()=>{
+  const s=crossing(145,967)
+  const review=comparePassages(s)
+  assert.deepEqual(review.crew.map(r=>r.lossAt),[975,undefined,991])
+  assert.match(passageMarkup(s,review),/Loss 16:31<\/td><td>Inside<\/td><td>16:19/)
+  order(s,'pump')
+  s.repairs=0
+  const before=structuredClone(s)
+  const next=comparePassages(s)
+  assert.deepEqual(next.crew.map(r=>[r.label,r.water]),[['Pumping','96%'],['Pumps off',undefined]])
+  assert.deepEqual(s,before)
+  assert.match(passageMarkup(s,next),/No kits/)
+})
+
+test('crew comparison respects the deadline, existing work and undamaged boats',()=>{
+  const s=crossing(163,366)
+  s.deadline=s.time+25
+  assert.match(passageMarkup(s,comparePassages(s)),/Water \+25s[\s\S]*Repair exceeds limit/)
+  s.battle.patch={remaining:12,key:'drive'}
+  assert.deepEqual(comparePassages(s).crew,[])
+  assert.deepEqual(comparePassages(crossing(163)).crew,[])
+})

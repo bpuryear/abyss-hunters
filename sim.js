@@ -398,7 +398,7 @@ export function step(s) {
 }
 
 // Project current orders without evolving the world or observing hidden actors.
-export function forecast(s,previewPatch=false,samplePosition){
+export function forecast(s,previewPatch=false,samplePosition,restartSpeed){
   const b=s.battle
   const boat={x:s.x,y:s.y,heading:s.heading,depth:s.depth,speed:s.speed,
     targetHeading:s.targetHeading,targetDepth:s.targetDepth,targetSpeed:s.targetSpeed,
@@ -417,6 +417,8 @@ export function forecast(s,previewPatch=false,samplePosition){
   for(let t=1;t<=horizon;t++){
     const working=!!boat.repairing
     helm(boat)
+    // A hypothetical follow-up order, only for the paused crew comparison.
+    if(working&&!boat.repairing&&restartSpeed!==undefined)boat.targetSpeed=restartSpeed
     if(b?.waypoint&&!boat.battle.waypoint&&!waypointArrival){
       waypointArrival=t
       const offset=range(boat,b.waypoint)

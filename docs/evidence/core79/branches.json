@@ -1,0 +1,210 @@
+[
+  {
+    "seed": 163,
+    "start": {
+      "time": 366,
+      "water": 51,
+      "trend": "Rising",
+      "speed": 5,
+      "target": 16,
+      "kits": 2,
+      "entryEta": null
+    },
+    "branches": [
+      {
+        "choice": "keep",
+        "points": [
+          {
+            "time": 366,
+            "water": 51,
+            "trend": "Rising",
+            "speed": 5,
+            "target": 16,
+            "kits": 2,
+            "entryEta": null
+          },
+          {
+            "time": 426,
+            "water": 111,
+            "trend": "Rising",
+            "speed": 5,
+            "target": 16,
+            "kits": 2,
+            "entryEta": null
+          }
+        ],
+        "entered": null,
+        "zero": null,
+        "peak": 600,
+        "end": 795,
+        "result": "loss",
+        "reason": "Sable lost. Flooding overwhelmed the crew.",
+        "finalWater": 600
+      },
+      {
+        "choice": "pump",
+        "points": [
+          {
+            "time": 366,
+            "water": 51,
+            "trend": "Falling",
+            "speed": 5,
+            "target": 16,
+            "kits": 2,
+            "entryEta": null
+          },
+          {
+            "time": 426,
+            "water": 0,
+            "trend": "Holding",
+            "speed": 4,
+            "target": 16,
+            "kits": 2,
+            "entryEta": null
+          }
+        ],
+        "entered": null,
+        "zero": 392,
+        "peak": 600,
+        "end": 1241,
+        "result": "loss",
+        "reason": "Sable lost. Flooding overwhelmed the crew.",
+        "finalWater": 600
+      },
+      {
+        "choice": "repair",
+        "points": [
+          {
+            "time": 366,
+            "water": 51,
+            "trend": "Falling",
+            "speed": 5,
+            "target": 0,
+            "kits": 1,
+            "entryEta": null
+          },
+          {
+            "time": 426,
+            "water": 0,
+            "trend": "Dry",
+            "speed": 0,
+            "target": 16,
+            "kits": 1,
+            "entryEta": 986
+          }
+        ],
+        "entered": null,
+        "zero": 417,
+        "peak": 600,
+        "end": 1215,
+        "result": "loss",
+        "reason": "Sable lost. Flooding overwhelmed the crew.",
+        "finalWater": 600
+      }
+    ]
+  },
+  {
+    "seed": 145,
+    "start": {
+      "time": 543,
+      "water": 48,
+      "trend": "Rising",
+      "speed": 16,
+      "target": 16,
+      "kits": 2,
+      "entryEta": 918
+    },
+    "branches": [
+      {
+        "choice": "keep",
+        "points": [
+          {
+            "time": 543,
+            "water": 48,
+            "trend": "Rising",
+            "speed": 16,
+            "target": 16,
+            "kits": 2,
+            "entryEta": 918
+          },
+          {
+            "time": 603,
+            "water": 108,
+            "trend": "Rising",
+            "speed": 16,
+            "target": 16,
+            "kits": 2,
+            "entryEta": 918
+          }
+        ],
+        "entered": 919,
+        "zero": null,
+        "peak": 600,
+        "end": 975,
+        "result": "loss",
+        "reason": "Sable lost. Flooding overwhelmed the crew.",
+        "finalWater": 600
+      },
+      {
+        "choice": "pump",
+        "points": [
+          {
+            "time": 543,
+            "water": 48,
+            "trend": "Falling",
+            "speed": 16,
+            "target": 16,
+            "kits": 2,
+            "entryEta": null
+          },
+          {
+            "time": 603,
+            "water": 0,
+            "trend": "Holding",
+            "speed": 4,
+            "target": 16,
+            "kits": 2,
+            "entryEta": null
+          }
+        ],
+        "entered": null,
+        "zero": 567,
+        "peak": 48,
+        "end": 1320,
+        "result": "loss",
+        "reason": "Assignment expired.",
+        "finalWater": 0
+      },
+      {
+        "choice": "repair",
+        "points": [
+          {
+            "time": 543,
+            "water": 48,
+            "trend": "Falling",
+            "speed": 16,
+            "target": 0,
+            "kits": 1,
+            "entryEta": null
+          },
+          {
+            "time": 603,
+            "water": 0,
+            "trend": "Dry",
+            "speed": 0,
+            "target": 16,
+            "kits": 1,
+            "entryEta": 978
+          }
+        ],
+        "entered": 1094,
+        "zero": 591,
+        "peak": 405,
+        "end": 1320,
+        "result": "loss",
+        "reason": "Assignment expired.",
+        "finalWater": 405
+      }
+    ]
+  }
+]

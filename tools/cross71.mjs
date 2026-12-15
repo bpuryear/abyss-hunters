@@ -113,7 +113,7 @@ if(!process.env.BASELINE){
   await click('changeLane')
   await shot('closed-review')
   summary.closedReview=await p.innerText('#passageReview')
-  assert.match(summary.closedReview,/Inside.*Bergen in circle.*Hold locked.*Traffic clear now.*Cannot reach/is)
+  assert.match(summary.closedReview,/Inside.*Bergen in circle.*Hold locked.*Traffic clear now.*No entry by 22:00 if switched/is)
   await key('Escape')
 }
 await key('Escape')

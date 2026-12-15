@@ -20,7 +20,7 @@ function reading(m,work,pumps){
 
 // Forecast the currently visible leak and crew work only. No world step,
 // hidden events, or random draws. A numeric action fixes a repair bay.
-export function waterPreview(s,action,assignment){
+export function waterPreview(s,action,assignment,seconds=60){
   const b=s.battle,own={...b.own},repair=typeof action==='number'
   const job={own,patch:action==='patch'?{key:own.latest,remaining:patchSeconds}:b.patch&&{...b.patch}}
   const copy={single:s.single,repairs:s.repairs,time:s.time,battle:{...job,lastOwn:b.lastOwn,support:b.support}}
@@ -29,7 +29,7 @@ export function waterPreview(s,action,assignment){
   const priority=repair?action:b.priority
   let stall,drained,kitAt,peak=own.water,peakAt=0
   let working=repair?60:s.repairing
-  const horizon=Math.min(60,s.deadline-s.time)
+  const horizon=Math.min(seconds,s.deadline-s.time)
   for(let i=1;i<=horizon;i++){
     copy.time++
     tickIntegrity(own,!!working,priority,pumping)
