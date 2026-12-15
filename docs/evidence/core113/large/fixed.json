@@ -1,0 +1,203 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "b8116f1a40a52a31ad198b68c2e87d7e4ce05a8a35b77b7b59c44351d2b61ee5",
+  "steps": [
+    {
+      "name": "fixed",
+      "orders": {
+        "time": "00:00 / 22:00",
+        "rate": "1",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "guide": "Head early to North passage · 16 kn"
+      },
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.38 KM\nNorth → · Sable lower left · Camera fixed",
+      "tags": [
+        {
+          "ship": "G1",
+          "x": 1306,
+          "y": 710,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G2",
+          "x": 895,
+          "y": 392,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G3",
+          "x": 686,
+          "y": 702,
+          "leader": 0,
+          "clear": true
+        }
+      ],
+      "button": "Return to Fjord",
+      "overflow": 0,
+      "formation": true,
+      "locked": true,
+      "crop": "44e905d96ed9be5ea052f86a6b14cb401aebf818cf85900830797609b973f1ee"
+    },
+    {
+      "name": "puffin",
+      "orders": {
+        "time": "00:00 / 22:00",
+        "rate": "1",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "guide": "Head early to North passage · 16 kn"
+      },
+      "watch": "WATCHING PUFFIN · 6.51 KM FROM SABLE\nUnder way · Tug",
+      "tags": [],
+      "selected": "G3",
+      "button": "Back to fixed view [R]",
+      "overflow": 0,
+      "formation": false,
+      "locked": false,
+      "crop": "a105cb5fbaa413ecd990b79a1a2b60cb8b4cfe0107d2f74a4d6c069f7e05f9ff"
+    },
+    {
+      "name": "zoom",
+      "orders": {
+        "time": "00:00 / 22:00",
+        "rate": "1",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "guide": "Head early to North passage · 16 kn"
+      },
+      "watch": "WATCHING PUFFIN · 6.51 KM FROM SABLE\nUnder way · Tug",
+      "tags": [],
+      "selected": "G3",
+      "button": "Back to fixed view [R]",
+      "overflow": 0,
+      "formation": false,
+      "locked": false,
+      "crop": "5d2d57c259c6927390db6ac4b664a5d37f650485b39317f5fdbcdc72e7b44d6a"
+    },
+    {
+      "name": "bergen",
+      "orders": {
+        "time": "00:00 / 22:00",
+        "rate": "1",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "guide": "Head early to North passage · 16 kn"
+      },
+      "watch": "WATCHING BERGEN · 7.43 KM FROM SABLE\nUnder way · Cargo liner",
+      "tags": [],
+      "selected": "G2",
+      "button": "Back to fixed view [R]",
+      "overflow": 0,
+      "formation": false,
+      "locked": false,
+      "crop": "9d96f84f7b47b46ccfc466d7add2ce5093f21d7461d7f736065a1476624342c8"
+    },
+    {
+      "name": "return",
+      "orders": {
+        "time": "00:00 / 22:00",
+        "rate": "1",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "guide": "Head early to North passage · 16 kn"
+      },
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.38 KM\nNorth → · Sable lower left · Camera fixed",
+      "tags": [
+        {
+          "ship": "G1",
+          "x": 1306,
+          "y": 710,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G2",
+          "x": 895,
+          "y": 392,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G3",
+          "x": 686,
+          "y": 702,
+          "leader": 0,
+          "clear": true
+        }
+      ],
+      "button": "Return to Fjord",
+      "overflow": 0,
+      "formation": true,
+      "locked": true,
+      "crop": "44e905d96ed9be5ea052f86a6b14cb401aebf818cf85900830797609b973f1ee"
+    },
+    {
+      "name": "photo-return",
+      "orders": {
+        "time": "00:00 / 22:00",
+        "rate": "1",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "guide": "Head early to North passage · 16 kn"
+      },
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.38 KM\nNorth → · Sable lower left · Camera fixed",
+      "tags": [
+        {
+          "ship": "G1",
+          "x": 1306,
+          "y": 710,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G2",
+          "x": 895,
+          "y": 392,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G3",
+          "x": 686,
+          "y": 702,
+          "leader": 0,
+          "clear": true
+        }
+      ],
+      "button": "Return to Fjord",
+      "overflow": 0,
+      "formation": true,
+      "locked": true,
+      "crop": "44e905d96ed9be5ea052f86a6b14cb401aebf818cf85900830797609b973f1ee"
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "baseline": false,
+  "matchesCrop": true,
+  "maxOffset": 0
+}

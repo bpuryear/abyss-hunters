@@ -15,7 +15,7 @@ import {band} from './sector.js'
 import {terrain} from './terrain.js'
 import {clock} from './operations.js'
 export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
-  const relief=terrain()
+  let relief=terrain(),insetRelief
   let reviewRelief
   let hits=[],occupiedText,waypointSlot
   const c=canvas.getContext('2d')
@@ -34,6 +34,27 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       zoom=savedChart.zoom
       follow=savedChart.follow
       savedChart=null
+    }
+  }
+  // Snapshot the full chart. The exterior inset owns a separate view.
+  function bookmark(){
+    // Keep the previous contour sampling origin. Recomputing a panned
+    // chart at the same scale otherwise shifts the five-pixel grid.
+    const original=relief
+    relief=terrain()
+    const view=savedChart??{focus,zoom,follow}
+    const point={...view.focus}
+    return ()=>{
+      drag=hover=waypointSlot=null
+      hits=[]
+      relief=original
+      if(savedChart)savedChart={...view,focus:{...point}}
+      else{
+        focus={...point}
+        zoom=view.zoom
+        follow=view.follow
+      }
+      return view.follow
     }
   }
   function localView(){
@@ -247,7 +268,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
     if(scale<=0)return
     // Panning may leave the live terrain sheet centred off screen. The
     // comparison uses its own cache to keep that exact sampling origin.
-    const backdrop=draft?.goal?(reviewRelief??=terrain()):relief
+    const backdrop=draft?.goal?(reviewRelief??=terrain()):savedChart?(insetRelief??=terrain()):relief
     backdrop(c,s.hazards,focus,w,h,scale,ratio)
     const region=s.battle?.c.region
     if(region!==undefined){
@@ -1015,5 +1036,5 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       c.restore()
     }
   }
-  return {draw,adjust,setInset}
+  return {draw,adjust,setInset,bookmark}
 }

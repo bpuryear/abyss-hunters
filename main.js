@@ -151,7 +151,7 @@ const visual=sceneClock(),poses=poseBuffer()
 let breaches=breachHistory()
 let photo=false,wasPaused=false,priorSubject=null
 let formation=false,priorFormation=false,shipLabels=true
-let fixedFrame,resumeNotice,rejoining
+let fixedFrame,priorFixedFrame,resumeNotice,rejoining
 let selectedId=null, inset=true,focusId=null,register=''
 const updateHelm=mountHelm($('helm'),(key,value)=>{order(s,key,value);refresh()})
 const bearing=point=>Math.atan2(point.x-s.x,point.y-s.y)*180/Math.PI
@@ -199,7 +199,25 @@ function stand(job){
 }
 // An explicit chart frame survives trips to the exterior. The inset always
 // uses the camera subject. Neither choice belongs in the simulation log.
-let chartMember=null
+let chartMember=null,chartOrigin,formationOrigin
+function frameMember(key){
+  // A second inspection must still return to the original chart.
+  chartOrigin??={member:chartMember,camera:focusId,restore:map.bookmark()}
+  chartMember=key
+  map.adjust('frame',s)
+}
+function restoreFormation(){
+  if(!formationOrigin||!external||photo||station)return
+  const origin=formationOrigin
+  formationOrigin=null
+  focusId=origin.subject
+  formation=true
+  fixedFrame=origin.frame
+  origin.restore()
+  act('common').setAttribute('aria-pressed',origin.scale)
+  // drawSea validates this frame against the current ships and viewport.
+  refresh()
+}
 function convoyStop(){
   return paused&&stopReason&&stopReason===convoyEvent(s.battle?.convoy,s.time)
 }
@@ -253,8 +271,7 @@ function inspectGroup(id){
         e.stopPropagation()
         if(!panel.open||!panel.contains(sheet))return
         panel.close()
-        chartMember=key
-        map.adjust('frame',s)
+        frameMember(key)
         refresh()
       }
     }
@@ -285,6 +302,10 @@ function chartSelection(id,incident,grouped){
   inspectGroup(id)
 }
 function observeMember(id){
+  if(external&&formation&&fixedFrame){
+    formationOrigin={subject:focusId,frame:fixedFrame,restore:render.bookmarkOrbit(),
+      scale:act('common').getAttribute('aria-pressed')}
+  }
   manualCamera()
   focusId=id
   render?.cut()
@@ -491,6 +512,8 @@ const recentCourse=[]
 let review=[]
 function start(state,restored=null){
   formation=false
+  chartOrigin=formationOrigin=null
+  priorFixedFrame=undefined
   shipLabels=true
   inputs=restored?.inputs??[]
   wakeCamera=!!state.battle?.wake?.run
@@ -632,6 +655,8 @@ function refresh(){
     clearTimeout(resumeNotice)
     resumeNotice=undefined
   }
+  if(!external||station||inWake()||(!photo&&!s.battle?.convoy?.members.some(v=>v.id===focusId)))formationOrigin=null
+  act('backFrame').hidden=!formationOrigin||!$('game').classList.contains('folded')
   act('common').hidden=formation||s.battle?.c.region===undefined
   act('lockFrame').hidden=!formation||!external
   act('lockFrame').setAttribute('aria-pressed',String(!!fixedFrame))
@@ -640,7 +665,9 @@ function refresh(){
   act('shipLabels').hidden=!formation||!external
   act('shipLabels').textContent=shipLabels?'Hide labels':'Show labels'
   act('formation').setAttribute('aria-pressed',String(formation))
-  act('formation').textContent=formation?'Return to '+subjectName(s,focusId):'View formation'
+  if(formationOrigin)act('formation').setAttribute('aria-keyshortcuts','R')
+  else act('formation').removeAttribute('aria-keyshortcuts')
+  act('formation').textContent=formationOrigin?'Back to fixed view [R]':formation?'Return to '+subjectName(s,focusId):'View formation'
   $('weather').textContent=s.single?s.battle.weather:s.battle?.weather?(s.battle.weather==='Gale'?'Gale · outer return':s.battle.weather==='Calm'?'Calm · near return':'Settled seas'):s.storm>.7?'Heavy seas':'Moderate seas'
   act('combat').hidden=!s.single||!!s.battle?.duty
   act('combat').setAttribute('aria-pressed',station)
@@ -800,10 +827,12 @@ function refresh(){
     const observing=!!watched
     pairButton.hidden=!watched||!b.bluewater
     if(watched){
-      const title='Keep Sable and '+watched.name+' in view. Press again for the patrol chart.'
+      const title=chartOrigin?'Restore chart before framing '+watched.name+' (R)':'Keep Sable and '+watched.name+' in view. Press again for the patrol chart.'
+      if(chartOrigin)pairButton.setAttribute('aria-keyshortcuts','R')
+      else pairButton.removeAttribute('aria-keyshortcuts')
       if(pairButton.title!==title){
         pairButton.title=title
-        pairButton.textContent='Frame Sable + '+watched.name
+        pairButton.textContent=chartOrigin?'Back to chart [R] · '+watched.name:'Frame Sable + '+watched.name
       }
     }
     const hullTitle='Follow '+(watched?.name??'Sable')+' at hull scale'
@@ -1167,8 +1196,21 @@ function setPhoto(on,keep=false){
   if(keep)manualCamera()
   render.photo(on,keep)
   photo=on
-  if(on){priorSubject=focusId;priorFormation=formation;wasPaused=paused;paused=true}
-  else{if(!keep){focusId=priorSubject;formation=priorFormation}paused=wasPaused}
+  if(on){
+    priorSubject=focusId
+    priorFormation=formation
+    priorFixedFrame=fixedFrame
+    wasPaused=paused
+    paused=true
+  }else{
+    if(!keep){
+      focusId=priorSubject
+      formation=priorFormation
+      fixedFrame=priorFixedFrame
+    }
+    priorFixedFrame=undefined
+    paused=wasPaused
+  }
   $('game').classList.toggle('photo',on)
   $('photoTools').hidden=!on
   $('viewTools').hidden=on
@@ -1261,7 +1303,7 @@ ${s.battle.civilianCrossing?'<p>'+(s.battle.ocean110?'Open ocean · Fjord may le
 </details>
 <details><summary>Camera controls</summary>
 <p>W watches the current event. Auto camera slows to 1× two seconds before impact in External. Choose Manual camera to keep your own framing.</p>
-<p>In Open ocean, click a civilian convoy on the chart or inset, or press I for reports. Select the traffic notice to review a ship’s delay. Its timer includes time spent slowing down. Frame places both ships on the chart. Patrol clears that choice. Follow changes the exterior camera. Choose View formation to see the entire convoy. The banner names the widest pair and points toward Sable from the center. Each ship shows its distance to Sable. G widens the view once and fixes the camera. Press G again to resume tracking. Tracking also resumes when a ship nears the edge, a panel leaves too little room or you leave the view. L hides or restores ship labels. Click a ship label or roster row to return to its orbit. Drag to orbit, scroll to zoom. V switches to the chart. Space pauses. O toggles the side panel.</p>
+<p>In Open ocean, click a civilian convoy on the chart or inset, or press I for reports. Select the traffic notice to review a ship’s delay. Its timer includes time spent slowing down. Frame places both ships on the chart. Press R to restore your previous chart after inspection. Patrol clears that choice. Follow changes the exterior camera. Choose View formation to see the entire convoy. The banner names the widest pair and points toward Sable from the center. Each ship shows its distance to Sable. G widens the view once and fixes the camera. Press G again to resume tracking. Tracking also resumes when a ship nears the edge, a panel leaves too little room or you leave the view. L hides or restores ship labels. Click a ship label or roster row to inspect its orbit. From a fixed formation, R returns to the saved view if the ships still fit. Drag to orbit, scroll to zoom. V switches to the chart. Space pauses. O toggles the side panel.</p>
 </details>
 <details><summary>Crew and damage</summary>
 <p>Press C for Combat watch. Choose Manual, Pumps or Patch for the next breach. The order applies once and remains queued outside the station. Drag the camera to take over, or turn Cinematic back on.</p>
@@ -1440,8 +1482,17 @@ const actions={
     refresh()
   },
   coast:()=>{map.adjust('coast',s);refresh()},
-  local:()=>{chartMember=null;map.adjust('reset',s);refresh()},
-  pair:()=>{map.adjust('pair',s);refresh()},
+  local:()=>{chartOrigin=null;chartMember=null;map.adjust('reset',s);refresh()},
+  pair:()=>{
+    if(chartOrigin){
+      const follow=chartOrigin.restore()
+      const {member,camera}=chartOrigin
+      chartMember=member
+      if(!member&&camera!==focusId&&(follow==='pair'||follow==='watched')&&s.battle.convoy.members.some(v=>v.id===camera))chartMember=camera
+      chartOrigin=null
+    }else map.adjust('pair',s)
+    refresh()
+  },
   hulls:()=>{map.adjust('hulls',s);refresh()},
   combat:async()=>{
     if(s?.battle?.duty)return
@@ -1562,7 +1613,9 @@ const actions={
     shipLabels=!shipLabels
     refresh()
   },
+  backFrame:restoreFormation,
   formation:()=>{
+    if(formationOrigin)return restoreFormation()
     const enable=!formation
     manualCamera()
     formation=enable
@@ -1910,6 +1963,12 @@ document.onkeydown=e=>{
   if(!s||panel.open||e.repeat||s.result)return
   if(photo){
     if(['Escape','KeyP'].includes(e.code)){e.preventDefault();setPhoto(false)}
+    return
+  }
+  if(e.code==='KeyR'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!plotting&&(external?formationOrigin:chartOrigin)){
+    e.preventDefault()
+    if(external)restoreFormation()
+    else actions.pair()
     return
   }
   if((e.code==='KeyL'||e.code==='KeyG')&&external&&formation){

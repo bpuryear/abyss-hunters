@@ -1,5 +1,7 @@
 # Handoff · 14 December 2026
 
+0.113 adds [temporary inspection](gap51/inspection.md) from a manually positioned chart or fixed formation. This state is local to the current view. No simulation or save changes. The fixed and automatic camera labels are still easy to confuse.
+
 0.112 links [sealed watch](gap51/watch.md) to Open ocean on multiples of three. Journal 15 keeps earlier departures separate. A simple early switch won 380/384 unseen watch departures. Avoid tuning the clock further. Battle assignments still repeat.
 
 0.111 varies the second objective on planned Open ocean departures. [Pilot transfers](gap51/return.md) change the viable passage under a managed repair policy. The main assignment still repeats. Measure complete patrols before adding further holds.

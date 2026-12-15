@@ -1,0 +1,105 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "b8116f1a40a52a31ad198b68c2e87d7e4ce05a8a35b77b7b59c44351d2b61ee5",
+  "steps": [
+    {
+      "name": "default",
+      "sha256": "64d6ea2be865b5d9849f0b3841b631ce1ad89498aa7ddccce8c8a1d1aa0f3e01",
+      "clock": "00:00 / 22:00",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "paused": true,
+      "pair": null,
+      "pressed": "false",
+      "hulls": "Follow Sable at hull scale"
+    },
+    {
+      "name": "zoom",
+      "sha256": "438622ce90893e27271b725f020091f6262b482c8bb6e53cb02976cc0d333ac9",
+      "clock": "00:00 / 22:00",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "paused": true,
+      "pair": null,
+      "pressed": "false",
+      "hulls": "Follow Sable at hull scale"
+    },
+    {
+      "name": "panned",
+      "sha256": "1e6fc8a4468642935a921ad09af39395aa8d2dbe6fc5201cf9cead399df1d58a",
+      "clock": "00:00 / 22:00",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "paused": true,
+      "pair": null,
+      "pressed": "false",
+      "hulls": "Follow Sable at hull scale"
+    },
+    {
+      "name": "button-paired",
+      "sha256": "de77abafef3830ca128eb503247ac5a1d08c573f12f15caff1b2fee06644e42a",
+      "clock": "00:00 / 22:00",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "paused": true,
+      "pair": "Back to chart [R] · Bergen",
+      "pressed": "true",
+      "hulls": "Follow Bergen at hull scale"
+    },
+    {
+      "name": "button-back",
+      "sha256": "1e6fc8a4468642935a921ad09af39395aa8d2dbe6fc5201cf9cead399df1d58a",
+      "clock": "00:00 / 22:00",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "paused": true,
+      "pair": null,
+      "pressed": "false",
+      "hulls": "Follow Sable at hull scale"
+    },
+    {
+      "name": "shortcut-paired",
+      "sha256": "d2c48037c21d81f4b23919665d571c7f4f91e9ed3047709198250ff62cfffcbd",
+      "clock": "00:00 / 22:00",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "paused": true,
+      "pair": "Back to chart [R] · Puffin",
+      "pressed": "true",
+      "hulls": "Follow Puffin at hull scale"
+    },
+    {
+      "name": "shortcut-back",
+      "sha256": "1e6fc8a4468642935a921ad09af39395aa8d2dbe6fc5201cf9cead399df1d58a",
+      "clock": "00:00 / 22:00",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "paused": true,
+      "pair": null,
+      "pressed": "false",
+      "hulls": "Follow Sable at hull scale"
+    }
+  ],
+  "errors": []
+}

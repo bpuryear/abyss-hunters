@@ -1786,3 +1786,7 @@ The [matched runs](gap51/return.md) record the civilian forecast, unattended los
 ## 0.112 · Sealed watch
 
 579 tests passed. Production build, offline package and standalone Chromium passed. [Release playthrough and paired policies](gap51/watch.md) cover a complete Gale #15 watch at 1280 × 720, 96 tuning departures and 384 additional watch departures. An independent reader missed the reason the required hold changed. Added the pilot transfer beside the passage result, then replayed the whole patrol. No follow-up human comprehension measurement. To bundle the study with the project folder run `python3 tools/study52.py --linked`. Omit the flag for an embedded copy.
+
+## 0.113 · Return from inspection
+
+585 tests passed. Production and offline builds succeeded. The [paired inspection runs](gap51/inspection.md) show 0.112 losing chart scale and moving exterior labels by up to 44 pixels. Returning with the button or R now matches the paused chart crop at both 1280 × 720 and 1920 × 1080. The fixed exterior frame restored all three labels exactly at both resolutions. A live test preserved a new pause at 4× and resumed tracking when the inset widened. An independent agent found the return control and flagged conflicting camera labels. No human usability or target hardware measurements.

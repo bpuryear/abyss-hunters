@@ -1,0 +1,27 @@
+# Can I look at a ship without losing my place?
+
+**R returns to the view you left.** The clock, helm and ships continue from their current state. There are two places to try it in Open ocean #1987.
+
+## On the chart
+
+Pan and zoom. Press **I**, choose Bergen, then **Fit Sable + Bergen on chart**. Press **R** or use **Back to chart**. You can inspect several ships before returning to the original view. Patrol still resets the chart deliberately.
+
+Compare [the panned chart](../evidence/core113/chart/panned.png), [the close look](../evidence/core113/chart/button-paired.png) and [the restored chart](../evidence/core113/chart/button-back.png). These are crops from the central 70% of the map width and 60% of its height. The same gesture in [0.112](../evidence/core113/old-chart/button-back.png) returned to the default scale and kept Bergen selected.
+
+Restoring the centre and scale alone left a visible change. The terrain renderer had resampled its contours from a different origin. Keeping the previous terrain sheet during inspection restored the original crop byte for byte. Both the button and keyboard checks passed in paused runs at 1280 × 720 and [1920 × 1080](../evidence/core113/chart-large/browser.json). Compare the [earlier readings](../evidence/core113/old-chart/browser.json) and [current readings](../evidence/core113/chart/browser.json). A moving ship or a resized window can legitimately change the image.
+
+## In the exterior
+
+Open the convoy and choose View formation. Press **G** to fix the view. Click Puffin’s label, zoom in and choose Bergen in the roster. **Back to fixed view** or **R** returns to the saved formation with the original camera subject. The camera checks whether the group still fits. A narrow view or a ship nearing the edge can resume tracking. Switching to Chart ends the fixed exterior view. Ordinary tracking still lets the last ship you inspected become the next subject.
+
+- **0.112** · [Fixed on Fjord](../evidence/core113/old/fixed.jpg) → [returned with Bergen selected](../evidence/core113/old/return.jpg). The lock disappeared. The largest label displacement was [44 pixels](../evidence/core113/old/fixed.json).
+- **0.113** · [Start](../evidence/core113/sea/fixed.jpg) → [Puffin](../evidence/core113/sea/puffin.jpg) → [zoom](../evidence/core113/sea/zoom.jpg) → [Bergen](../evidence/core113/sea/bergen.jpg) → [return](../evidence/core113/sea/return.jpg). Compare the [1280 × 720](../evidence/core113/sea/fixed.json) and [1920 × 1080](../evidence/core113/large/fixed.json) measurements. The test checks all three ship labels and their leader lengths within two pixels, plus the selected subject, lock, helm settings and clock. At both sizes all three labels returned with zero displacement and the central image crop matched exactly. The test also cancels a [photo preview](../evidence/core113/sea/photo-return.jpg).
+- **Moving ships** · The [live run](../evidence/core113/live/live.json) changes the rate to 4×, advances time and pauses before returning. Compare [the paused inspection](../evidence/core113/live/paused-away.jpg), [the returned formation](../evidence/core113/live/return.jpg) and [the larger inset](../evidence/core113/live/edge.jpg). At six seconds the pause and 4× rate were preserved. The three labels moved 5–9 pixels. The wider inset caused tracking to resume as expected.
+
+## What the comparison supports
+
+The supplied [Sea Power preview](sea-power.md) shows concurrent map and context views. The [Cold Waters materials](cold-waters.md) informed our compact controls. The return action is an Abyss design decision. The stills cannot establish either reference game’s exact camera behavior.
+
+One independent agent identified the new return control on first reading. The same reader found the coexistence of “Camera · Auto” and “Camera fixed” confusing. One describes automatic event cuts, the other describes the viewpoint. Ask unfamiliar players to distinguish the two. The watch log also still pauses time. No human preference or Mac performance result is implied.
+
+Run the offline build first, then run `node tools/chart113.mjs`, `node tools/fixed113.mjs`, `WIDTH=1920 HEIGHT=1080 node tools/fixed113.mjs` `WIDTH=1920 HEIGHT=1080 node tools/chart113.mjs` and `node tools/live113.mjs`. Set a different OUT directory for each run to keep the evidence separate.

@@ -2,6 +2,8 @@
 
 Read the [current decision page](brief.md) first. The entries below are historical proposals, in reverse release order. The original 0.51 assessment follows them.
 
+**0.113 · [Inspect and return](inspection.md)**. Chart and fixed exterior views can now survive a closer look. Test whether new players can explain the two camera modes.
+
 **0.112 · [Sealed watch](watch.md)**. Full patrols confirm a second assignment. The early switch dominates fresh departures. Keep separate results for battles.
 
 **0.111 · [Return pilot](return.md)**. Which passage remains within reach depends on the crew and route. Neither route worked in seven of 21 managed cases.

@@ -1,0 +1,184 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "b8116f1a40a52a31ad198b68c2e87d7e4ce05a8a35b77b7b59c44351d2b61ee5",
+  "steps": [
+    {
+      "name": "fixed",
+      "orders": {
+        "time": "00:00 / 22:00",
+        "rate": "1",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "guide": "Head early to North passage · 16 kn"
+      },
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.38 KM\nNorth → · Sable lower left · Camera fixed",
+      "tags": [
+        {
+          "ship": "G1",
+          "x": 844,
+          "y": 452,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G2",
+          "x": 608,
+          "y": 269,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G3",
+          "x": 489,
+          "y": 448,
+          "leader": 0,
+          "clear": true
+        }
+      ],
+      "inset": 332.796875,
+      "button": "Return to Fjord",
+      "overflow": 0,
+      "formation": true,
+      "locked": true
+    },
+    {
+      "name": "paused-away",
+      "orders": {
+        "time": "00:06 / 22:00",
+        "rate": "4",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "guide": "Head early to North passage · 16 kn"
+      },
+      "watch": "WATCHING PUFFIN · 6.52 KM FROM SABLE\nUnder way · Tug",
+      "tags": [],
+      "inset": 332.796875,
+      "selected": "G3",
+      "button": "Back to fixed view [R]",
+      "overflow": 0,
+      "formation": false,
+      "locked": false
+    },
+    {
+      "name": "return",
+      "orders": {
+        "time": "00:06 / 22:00",
+        "rate": "4",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "guide": "Head early to North passage · 16 kn"
+      },
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.38 KM\nNorth → · Sable lower left · Camera fixed",
+      "tags": [
+        {
+          "ship": "G1",
+          "x": 852,
+          "y": 456,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G2",
+          "x": 613,
+          "y": 271,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G3",
+          "x": 496,
+          "y": 450,
+          "leader": 0,
+          "clear": true
+        }
+      ],
+      "inset": 332.796875,
+      "button": "Return to Fjord",
+      "overflow": 0,
+      "formation": true,
+      "locked": true
+    },
+    {
+      "name": "wide-away",
+      "orders": {
+        "time": "00:06 / 22:00",
+        "rate": "4",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "guide": "Head early to North passage · 16 kn"
+      },
+      "watch": "WATCHING BERGEN · 7.43 KM FROM SABLE\nUnder way · Cargo liner",
+      "tags": [],
+      "inset": 512,
+      "selected": "G2",
+      "button": "Back to fixed view [R]",
+      "overflow": 0,
+      "formation": false,
+      "locked": false
+    },
+    {
+      "name": "edge",
+      "orders": {
+        "time": "00:06 / 22:00",
+        "rate": "4",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "guide": "Head early to North passage · 16 kn"
+      },
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.38 KM\nNorth → · Sable lower left · Tracking resumed · edge",
+      "tags": [
+        {
+          "ship": "G1",
+          "x": 918,
+          "y": 443,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G2",
+          "x": 702,
+          "y": 274,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G3",
+          "x": 595,
+          "y": 438,
+          "leader": 0,
+          "clear": true
+        }
+      ],
+      "inset": 512,
+      "button": "Return to Fjord",
+      "overflow": 0,
+      "formation": true,
+      "locked": false
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "anchorMovement": [
+    8.94427190999916,
+    5.385164807134505,
+    7.280109889280519
+  ]
+}

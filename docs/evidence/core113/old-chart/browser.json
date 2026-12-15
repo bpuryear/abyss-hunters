@@ -1,0 +1,77 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "92cb9611d3706f0617b647f751b57384ad8a076b17d2f43439418269b8282042",
+  "steps": [
+    {
+      "name": "default",
+      "sha256": "64d6ea2be865b5d9849f0b3841b631ce1ad89498aa7ddccce8c8a1d1aa0f3e01",
+      "clock": "00:00 / 22:00",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "paused": true,
+      "pair": null,
+      "pressed": "false",
+      "hulls": "Follow Sable at hull scale"
+    },
+    {
+      "name": "zoom",
+      "sha256": "438622ce90893e27271b725f020091f6262b482c8bb6e53cb02976cc0d333ac9",
+      "clock": "00:00 / 22:00",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "paused": true,
+      "pair": null,
+      "pressed": "false",
+      "hulls": "Follow Sable at hull scale"
+    },
+    {
+      "name": "panned",
+      "sha256": "1e6fc8a4468642935a921ad09af39395aa8d2dbe6fc5201cf9cead399df1d58a",
+      "clock": "00:00 / 22:00",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "paused": true,
+      "pair": null,
+      "pressed": "false",
+      "hulls": "Follow Sable at hull scale"
+    },
+    {
+      "name": "button-paired",
+      "sha256": "de77abafef3830ca128eb503247ac5a1d08c573f12f15caff1b2fee06644e42a",
+      "clock": "00:00 / 22:00",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "paused": true,
+      "pair": "Frame Sable + Bergen",
+      "pressed": "true",
+      "hulls": "Follow Bergen at hull scale"
+    },
+    {
+      "name": "button-back",
+      "sha256": "4b27c167970a3625023f612c831d677c9913a728834d2d28f1ef54ed887b7eee",
+      "clock": "00:00 / 22:00",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "paused": true,
+      "pair": "Frame Sable + Bergen",
+      "pressed": "false",
+      "hulls": "Follow Bergen at hull scale"
+    }
+  ],
+  "errors": []
+}

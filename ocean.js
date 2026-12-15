@@ -1248,6 +1248,16 @@ export function createOcean(canvas){
  }
  // A photo can use a different subject, camera angle and zoom. On return
  // restore the game orbit before the side panels resize the viewport.
+ // Inspection and photo mode can nest. Each caller owns its own snapshot.
+ render.bookmarkOrbit=()=>{
+   const saved={a,e,r,az,el,rad,autoElevation,lowOrbit,sharedOrbit}
+   return ()=>{
+     ;({a,e,r,az,el,rad,autoElevation,lowOrbit,sharedOrbit}=saved)
+     lastMotion=drag=null
+     cut=true
+     cached=''
+   }
+ }
  let savedOrbit
  render.photo=(on,keep)=>{
    if(on)savedOrbit={a,e,r,az,el,rad,autoElevation,lowOrbit}
