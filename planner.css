@@ -31,7 +31,7 @@
   #planner #sailingNote{line-height:1.35}
 }
 
-.planFooter{grid-template-columns:.6fr 1.28fr 1fr 1.36fr 1.04fr 1.1fr}
+.planFooter{grid-template-columns:.58fr .8fr 1.27fr .99fr 1.37fr 1.04fr 1.08fr}
 #crossTrial{width:min(910px,94vw);max-height:96vh;padding:0;border:1px solid #516769;background:#102c32}
 #crossTrial::backdrop{background:#071419de}
 #crossTrial button{width:auto}

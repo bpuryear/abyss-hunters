@@ -1,0 +1,32 @@
+#panel.paper:has(#dispatchDesk){width:min(720px,94vw);padding:22px 28px}
+#panel:has(#dispatchDesk)>h2{margin:0 0 10px;font:400 28px var(--book)}
+#dispatchDesk{font:15px/1.4 var(--display);color:#213a38}
+#dispatchDesk header,#dispatchDesk .bounds,#panel #dispatchDesk label{display:flex;align-items:center;justify-content:space-between;font:500 13px var(--mono)}
+#dispatchDesk header{border-block:1px solid #58635b;padding:8px 0;text-transform:uppercase}
+#dispatchDesk .cases{display:flex;gap:6px;margin-top:14px}
+#panel #dispatchDesk button{margin:0;padding:9px;font-size:15px}
+#dispatchDesk .cases button{flex:1}
+#dispatchDesk [aria-pressed=true]{background:#21403e;color:#fff6df;box-shadow:inset 0 -3px #bf8b48}
+#panel #dispatchDesk p{font:15px/1.4 var(--display);margin:10px 0}
+#panel #dispatchDesk #dispatchOrder{font-weight:650;font-size:17px}
+#panel #dispatchDesk label{padding:0;border:none;margin:14px 0 0;font-size:15px}
+#dispatchDesk output{font-size:18px;font-weight:600}
+#dispatchDesk input{width:100%;margin:6px 0;accent-color:#813d25;cursor:pointer}
+#dispatchDesk .plot{background:#112f32;color:#ecf5ed;padding:12px 14px;margin:14px 0 8px;font:500 13px var(--mono)}
+#dispatchDesk .legend{display:grid;grid-template-columns:24% 1fr 65px 50px;color:#bdd3c9;margin-bottom:6px}
+#dispatchDesk .legend span:nth-last-child(-n+2){text-align:right}
+#panel #dispatchRows button{width:100%;display:grid;align-items:center;grid-template-columns:24% 1fr 90px 65px 50px;padding:0;background:transparent;color:inherit;box-shadow:none;border:0;border-top:1px solid #45605e;text-align:right;font:500 14px var(--mono)}
+#panel #dispatchRows button:is(:hover,:focus-visible){background:#315652;color:white;outline:1px solid #f6ca88}
+#dispatchRows button>span:first-child{text-align:left;padding-left:5px;font:600 15px var(--display)}
+#dispatchRows button>span:last-child{padding-right:8px}
+#dispatchRows .track{position:relative;display:flex;align-items:center;height:39px;background:linear-gradient(to right,#39645b 56.25%,#203f40 56.25%)}
+#dispatchDesk .recall .track{background:linear-gradient(to right,#203f40 56.25%,#39645b 56.25%)}
+#dispatchRows .track:after{content:'';position:absolute;left:56.25%;height:100%;border-left:1px dashed #f3c77b}
+#dispatchRows i{background:#d1e8dd;height:4px;position:relative}
+#dispatchRows i:after{content:'';position:absolute;right:-4px;top:-2px;width:8px;height:8px;background:#f7e4af;transform:rotate(45deg)}
+#dispatchDesk .scale{margin:6px 205px 0 24%;position:relative;display:flex;justify-content:space-between;color:#bdd3c9}
+#dispatchDesk .scale span:nth-child(2){position:absolute;left:56.25%;transform:translateX(-50%);color:#f3c77b}
+#panel #dispatchDesk .hint{font-size:14px}
+#dispatchRows button>span:first-child{margin-right:12px;padding:5px 8px;border:1px solid #73968e;background:#294b4a;display:flex;align-items:center;justify-content:space-between}
+#dispatchRows button>span:first-child:after{content:"";display:block;width:6px;height:6px;border-right:2px solid #f7d091;border-top:2px solid #f7d091;transform:rotate(45deg)}
+#dispatchRows button:is(:hover,:focus-visible)>span:first-child{background:#43675f}

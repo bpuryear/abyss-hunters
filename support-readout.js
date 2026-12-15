@@ -5,8 +5,11 @@ export function supportReadout(s,review=[]){
   if(!s.single||!team||!(b.lastOwn>=0))return null
   const {active,left}=team
   const budget='Crew '+left+'s'
+  const timeLeft=s.deadline-s.time
   if(active>=0){
     const {remaining,blocked}=supportState(s,active)
+    if(!blocked&&remaining>timeLeft)return {title:workrooms[active]+' · Too late',
+      detail:(remaining-timeLeft)+'s short · '+budget,tone:'unavailable'}
     return {title:blocked?workrooms[active]+' · Water hold':'Support · '+workrooms[active],
       detail:(blocked?'Held '+remaining+'s':remaining+'s left')+' · '+budget,tone:blocked?'held':'busy'}
   }
@@ -15,7 +18,12 @@ export function supportReadout(s,review=[]){
     const i=review[j].completed.findIndex((done,k)=>done&&!review[j-1].completed[k])
     if(i>=0)return {title:i===0?'Workshop · +1 kit':'Support · '+workrooms[i],detail:'Done · '+budget+' left',tone:'completed'}
   }
-  const ready=workrooms.some((_,i)=>supportState(s,i).available)
-  return {title:ready?'Support available':'Support unavailable',
-    detail:budget+' left',tone:ready?'available':'unavailable'}
+  let openJob=false
+  for(const i of workrooms.keys()){
+    const job=supportState(s,i)
+    if(!job.available)continue
+    if(job.remaining<=timeLeft)return {title:'Support available',detail:budget+' left',tone:'available'}
+    openJob=true
+  }
+  return {title:openJob?'No job fits':'Support unavailable',detail:budget+' left',tone:'unavailable'}
 }

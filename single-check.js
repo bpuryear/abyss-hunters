@@ -128,6 +128,16 @@ export function retryAt(s,inputs,frame){
 
 // Reconstruct a real incident with the ordinary journal and its history.
 // This entry point never reads or writes the player's save slots.
+export function dispatchDrill(seed,at,action){
+  if(![45,60].includes(seed)||!Number.isInteger(at)||at<60||at>120)return null
+  const inputs=[[0,'ocean112',0,'auto'],[0,'depth',0],[60,'depth',38]]
+  if(action==='repair')inputs.push([at,'repair',null])
+  else if(action==='stop')inputs.push([at,'speed',0])
+  else if(action!=='keep')return null
+  const packet=[15,seed,at,inputs]
+  return decodeBattle(JSON.stringify([...packet,checksum(JSON.stringify(packet))]))
+}
+
 export function stormDrill(){
   const packet=[15,45,240,[[0,'ocean112',0,'auto'],[0,'depth',0],[60,'speed',0],[180,'speed',16],[225,'depth',38]]]
   return decodeBattle(JSON.stringify([...packet,checksum(JSON.stringify(packet))]))

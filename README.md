@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.133 · Gale dispatch** · Plan battle → Dispatch. Choose a watch, adjust the time and click a row to take command at that moment. [Exercise and results](docs/gap51/gale-dispatch.md).
+
 **0.132 · Watch log** · See how each passage changed before a diversion. The live convoy report distinguishes the alternate passage from the current one. [Matched playthroughs](docs/gap51/appointment.md) · [Roadmap](docs/gap51/brief.md).
 
 **0.131 · Live reports** · In the exterior Convoy view with the sidebar open, press I, select a ship and choose Live report to keep the current camera. [Competitive roadmap](docs/gap51/brief.md) · [Performance experiments](docs/gap51/cost.md).

@@ -80,3 +80,34 @@ test('unspent budget alone does not imply available jobs',()=>{
   s.battle.own.rooms[1]=s.battle.own.water=99
   read('available')
 })
+
+test('idle HUD counts only open jobs that can finish by the deadline',()=>{
+  const {s,tick,read}=fixture()
+  chooseSupport(s,1)
+  tick(15)
+  s.deadline=s.time+10
+  read('completed')
+  tick(6)
+  assert.equal(read('unavailable').title,'No job fits')
+  s.deadline=s.time+30
+  read('available')
+  s.deadline--
+  assert.equal(read('unavailable').title,'No job fits')
+})
+
+test('active support uses remaining work, with water holds taking priority over deadline warnings',()=>{
+  const {s,tick,read}=fixture()
+  chooseSupport(s,0)
+  tick(10)
+  s.deadline=s.time+35
+  read('busy')
+  s.battle.own.rooms[0]=s.battle.own.water=100
+  tick(1)
+  read('held')
+  s.battle.own.rooms[0]=s.battle.own.water=99
+  const warning=read('unavailable')
+  assert.equal(warning.title,'Workshop · Too late')
+  assert.equal(warning.detail,'1s short · Crew 50s')
+  assert.ok(chooseSupport(s,-1))
+  read('available')
+})

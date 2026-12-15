@@ -1,5 +1,7 @@
 # Where Abyss loses the captain
 
+**Play the [Gale dispatch exercise](gale-dispatch.md).** Change the time of a repair before the assignment check. The [01:30 comparison](../evidence/core133/1280/relief.jpg) gives stopping and repairing the same position. The two orders leave different resources. Neither resource difference changed the final result in the tested branches.
+
 In [96 fresh Sealed watches](appointment.md), the simple return rule changed course just twice and cleared 94. The next design question comes earlier. Once the captain understands the initial order, can anything happen that makes two reasonable plans compete?
 
 Compare [staying at Outer](../evidence/core132/new/stay.jpg) and [switching to North](../evidence/core132/new/switch.jpg) after the same 10:43 event. This is one of the two saves. The [live report](../evidence/core132/report/returned.jpg) now distinguishes the alternate passage from the one the player selected.

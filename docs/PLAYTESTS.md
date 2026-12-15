@@ -1892,3 +1892,13 @@ The [renderer study](gap51/cost.md) includes the isolated improvement and both l
 An independent agent preferred the first debrief change but misread Outer. A second agent saw both changes in the follow-up version and questioned the reason for moving the pilot. The live sidebar no longer warns about resetting an Outer hold while North is selected on the title departure. For both comparisons use the default 1280 × 720 desktop. Run the two review132 commands in the study, then `INSPECT=1 OUT=docs/evidence/core132/report node tools/report114.mjs` for the live sidebar. The prior [report](evidence/core131/1280/returned.jpg) and [new report](evidence/core132/report/returned.jpg) use the same view and clock.
 
 Two v14 replay tests caught a mismatch when longer presentation text replaced the original transfer message. Retained the original event and added a separate detail field used by the log. No journal schema change.
+
+## 0.133 · Gale dispatch
+
+The [exercise](gap51/gale-dispatch.md) lets the player choose an order and start time before the 03:00 check. Earlier trials started after the assignment was secured. We considered making the support detail responsible for an early decision. In the 96 Sealed starts tested, that team had no available jobs before the check. Existing hull repairs provided a playable alternative with ordinary replay inputs.
+
+The first browser harness stopped at 02:30 because completing repairs pauses the game. The corrected run resumes after that event. Both desktop sizes reached 03:00 with assignment credit. A separate agent verified all 366 journal branches. Readers initially questioned whether the rows were interactive. A second reader understood the revised controls and asked if orders could be undone. The two departure numbers are fixed training cases. Different arrival requirements do not establish that repair kits have strategic value.
+
+A separate HUD regression now checks the exact remaining mission time before advertising support work. The order itself remains available under existing rules. Active jobs that cannot finish display their time shortfall.
+
+Rebuild the linked study in this workspace with `python3 tools/study52.py --linked`. The latest captures are embedded. Historical images outside the comparison widget use paths relative to the workspace. The full generator still embeds every capture when run without the flag.

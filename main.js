@@ -1,3 +1,5 @@
+import {dispatchDesk} from './dispatch-desk.js'
+import './dispatch-desk.css'
 import {sealedHelm,watchHelm} from './helm-action.js'
 import {stationReview} from './station-review.js'
 import {commandWatch} from './command-watch.js'
@@ -1489,6 +1491,12 @@ const actions={
     refresh()
   },
   foldGuide:guideOrder,
+  dispatchDrill:()=>dispatchDesk(show,lesson=>{
+    inset=true
+    start(lesson.state,lesson)
+    stopReason=dutyText(s)
+    refresh()
+  }),
   stormDrill:()=>actions.holdDrill(true),
   holdDrill:(storm=false)=>{
     const lesson=storm?stormDrill():holdDrill()

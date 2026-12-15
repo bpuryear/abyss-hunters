@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+0.133 adds [Gale dispatch](gap51/gale-dispatch.md) and a deadline check in the support readout. Repair timing affects assignments, but stopping without repairs works equally well in the two fixed exercises. Test if preserving a kit changes a later choice before extending this lesson.
+
 0.132 clarifies transfer events in the debrief and makes live convoy updates specific to the selected passage. The [fresh return trial](gap51/appointment.md) moved the next test before return. Check that assignment and crew choices matter independently.
 
 0.131 connects full inspection to the live report in the exterior Convoy view. See the [revised roadmap](gap51/brief.md) before expanding the campaign. The [Economy experiment](gap51/cost.md) regressed in both live comparisons and was reverted.
