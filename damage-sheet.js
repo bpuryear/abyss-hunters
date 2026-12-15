@@ -359,7 +359,7 @@ export function damageSheet(s,live=false,deck='main',job){
   const pair=choices.length&&!live&&b.support?pairing(s,orders):''
   const canPump=support&&!busy&&bays(m).length>0
   const hullOnly=b.ocean112&&!support&&!busy&&s.hull<100&&!bays(m).length
-  const comparison=!support&&!bays(m).length&&repairChoices(s)
+  const comparison=!support&&(b.repairResume||!bays(m).length)&&repairChoices(s)
   const hullRow=hullOnly?`<div class="detailRow"><button data-detail="hull" ${s.repairs?'':'disabled'}>Repair hull</button><span>60s · engines off · 1 kit</span><span>${!s.repairs?'No kits left':timeLeft<60?'Past deadline':b.strain?outcome(s,-1):'Hull '+Math.floor(Math.min(100,s.hull+25))+'% · set speed to move'}</span></div>`:''
   return `<section id="damageSheet" data-deck="${deck}" data-live="${live}">
     <div class="sheetLine"><strong>Sable · ${clock(s.time)}</strong><span>${support?'Main crew · '+(state==='Crew ready'?'Ready':state):state}</span><span>${s.repairs} kit${s.repairs===1?'':'s'} left</span><span>${b.ocean112?'Hull '+Math.floor(s.hull)+'% · ':''}Boat water ${htmlLevel(current.level)} · ${current.trend}</span></div>

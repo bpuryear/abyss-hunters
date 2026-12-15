@@ -2515,14 +2515,6 @@ document.onclick=e=>{
       return
     }
     if(key==='hull')return actions.repair()
-    if(key==='resume'){
-      if(order(s,'repairResume')){
-        sound.cue('crewStart')
-        panel.close()
-        refresh()
-      }
-      return
-    }
     if(key==='cancelResume'){
       if(order(s,'cancelResume')){
         refreshSheet($('damageSheet'),s,!paused&&$('damageSheet').dataset.live==='true')
@@ -2542,6 +2534,7 @@ document.onclick=e=>{
       else actions[key]()
       back?.()
     }else{
+      if(!/^\d+$/.test(key))return
       const priority=Number(key)
       if(floodRisk(plan)){
         const back=$('damageSheet').backToRoutes

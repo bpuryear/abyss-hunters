@@ -1,5 +1,7 @@
 # Open risks
 
+- 0.192 A saved restart order can still run. Cancel it on the Main deck in Damage. Older scenario bookings and combined support orders remain separate review items.
+
 - 0.191 Older saved watches may resume with automatic steering. Set a heading or select an exit to take manual control. Booked departures in other modes and optional repair restart orders still need review.
 
 - 0.190 The close stern view loses some surface texture. The clearance estimate spans the whole screen and can move the boat higher than necessary between the controls. Extreme zoom can still crop the hull.

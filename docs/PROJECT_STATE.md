@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.192 · [Manual restart](REPAIR192.md)** · [Patrol UI #2](https://github.com/bpuryear/abyss-hunters/issues/2) keeps repair and speed orders separate. Review [roadmap PR #12](https://github.com/bpuryear/abyss-hunters/pull/12) and current open work before choosing the next change.
+
 **0.191 · [Manual Sealed watch](MANUAL191.md)** · The player chooses an exit independently of helm orders. Preserve old journal semantics.
 
 **0.190 · [Exterior framing](FRAME190.md)** · Low own-boat orbit accounts for the corner HUD. Keep the camera angle and helm orders independent of the instrument layout.

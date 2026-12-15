@@ -19,7 +19,7 @@ export function repairReturns(s){
       if(finish)return clock(finish)
       return noWindow?'No finish':'Traffic uncertain'
     }
-    return {hold,keep:s.repairing?null:end(s),stop:end(job),resume:end(job,16)}
+    return {hold,keep:s.repairing?null:end(s),stop:end(job),resume:b.repairResume?end(job,16):undefined}
   }
   const other=b.traffic.diverted?b.traffic.main.hold:b.traffic.alternate.hold
   const pending=other!==s.goal.hold&&!b.transfer&&!b.convoy.arrivedAt&&!b.plan.seconds&&s.time<=b.convoy.pilotAt
@@ -43,12 +43,11 @@ export function repairChoices(s){
     row(null,queued?'Restart queued':'Stay stopped',queued?'16 kn at '+clock(s.time+p.duration):cost,p.repaired,queued?'resume':'stop')+
     (queued?row('cancelResume','Cancel restart','Finish repair · stay stopped',p.repaired,'stop'):''):
     row(null,'Keep orders',speed,Math.floor(s.hull),'keep')+
-    row('hull','Repair hull',cost+' · stay stopped',p.repaired,'stop')+
-    row('resume','Repair + 16 kn',cost+' · then restart',p.repaired,'resume')
+    row('hull','Repair hull',cost+' · stay stopped',p.repaired,'stop')
   const pilot=p.change?' If Fjord arrives alone by '+clock(s.battle.convoy.pilotAt)+' before your hold starts, use the last column.':''
   return `<div class="repairChoices" data-swap="${!!p.change}">
     <div class="detailRow headings"><span>Order</span><span>Engine plan</span><span>Hull</span><span>Posted · ${p.hold}s</span>${p.change?'<span>Swap · '+p.change.hold+'s</span>':''}</div>
     ${rows}
-    <p>Estimated hold finish by ${clock(s.deadline)}.${pilot} Excludes new damage and delays.</p>
+    <p>${queued?'':'Set speed at the helm after repairs. '}Estimated hold finish by ${clock(s.deadline)}.${pilot} Excludes new damage and delays.</p>
   </div>`
 }

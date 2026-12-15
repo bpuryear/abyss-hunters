@@ -59,7 +59,7 @@ export function comparePassages(s){
     if(s.repairs){
       const repair=structuredClone(s)
       order(repair,'repair')
-      if(repair.repairing)preview(repair,'Repair',estimate(repair,s,current.schedule,s.targetSpeed))
+      if(repair.repairing)preview(repair,'Repair',estimate(repair,s,current.schedule,manualOrders(s)?undefined:s.targetSpeed))
     }
   }else if(s.battle.patch?.remaining){
     const lost=waterPreview(s,undefined,undefined,s.deadline-s.time).lost
@@ -72,6 +72,7 @@ function crewTable(s,crew){
   if(!crew.length)return ''
   const span=Math.min(s.deadline-s.time,60)
   const repair=!s.repairs?'No kits.':span<60?'Repair exceeds limit.':
+    manualOrders(s)?'Repair uses 1 kit. Engines stay stopped until you set speed.':
     'Repair uses 1 kit. '+(s.targetSpeed?'Assumes you reset '+s.targetSpeed+' kn at '+clock(s.time+60)+'.':'Speed stays at zero.')
   const rows=crew.map(({label,water,lossAt,entry,finish,unknown})=>{
     if(manualOrders(s)&&!unlocked(s.battle))finish=undefined

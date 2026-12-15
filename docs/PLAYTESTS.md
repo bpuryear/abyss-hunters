@@ -2154,3 +2154,7 @@ The [close run](evidence/core189/play/report.json) and [wide run](evidence/core1
 ## 0.191 · Manual Sealed watch
 
 [Paired exit selection and live helm check](MANUAL191.md). Selecting West preserved all three orders. A six-second run retained separate manual changes. Independent review prompted distance labels for unreachable exits.
+
+## 0.192 · Repair and restart
+
+[Paired repair run](REPAIR192.md). The automated desktop test verified the lock, completion, four seconds stopped and a separate helm order. The old automatic restart remains cancellable for saved games.
