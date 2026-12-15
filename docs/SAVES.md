@@ -60,3 +60,7 @@ Build with `npm run build` and `npm run offline`. Run each browser test separate
 - `RELOAD=1 node tools/practice-repeat50.mjs` compares the original rhythm, stock, log, helm, clock, result and storage across a reload and subsequent practice.
 - `PRIOR=../Abyss-0.49.0.html node tools/practice-repeat50.mjs` starts in the older build and loads the current build at the same URL. Copying a downloaded HTML file to another location may change which storage is visible.
 - `node tools/legacy51.mjs` reads the pinned 0.41, 0.48 and 0.49 source revisions using Git and Node 22.15+ or 24. An extracted archive lacks Git history. Check the skipped revision count before interpreting this test.
+
+## 0.57 · Civilian activity
+
+Single battle saves keep their existing input packet. During reconstruction the convoy records each ship’s initial public activity and any subsequent changes up to the saved second. Retain at most eight entries per ship. The inspector renders these observations independently of radio messages in the Watch log. A traffic hold can mask another job, so a change timestamp may differ from a radio announcement. Never prefill the inspector from future schedule data.

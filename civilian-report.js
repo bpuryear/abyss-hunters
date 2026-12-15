@@ -6,8 +6,16 @@ export function civilianReport(s,id){
   return {
     id:member.id,name,
     kind:kind==='liner'?'Cargo liner':'Tug',
-    job:job==='Waiting'?'Pacing':job,
+    job:activity(job),
     speed:speed.toFixed(1)+' kn',
     range:(Math.hypot(x-s.x,y-s.y)/1000).toFixed(2)+' km from Sable'
   }
+}
+
+const activity=job=>job==='Waiting'?'Pacing':job
+export function recentActivity(s,id){
+  const entries=s?.battle?.convoy?.history?.[id]
+  if(!Array.isArray(entries))return []
+  return entries.filter(entry=>entry.time<=s.time).reverse()
+    .map(({time,job})=>({time,job:activity(job)}))
 }

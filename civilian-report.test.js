@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {civilianReport} from './civilian-report.js'
+import {civilianReport,recentActivity} from './civilian-report.js'
 import {startEncounter} from './planner.js'
 
 test('published convoy readings are formatted snapshots and leave the encounter unchanged',()=>{
@@ -33,4 +33,13 @@ test('report ignores private schedules, future activity, contacts and other grou
   assert.equal(civilianReport(s,'C04'),null)
   assert.equal(civilianReport({battle:{}},'G2'),null)
   assert.equal(civilianReport(null,'G2'),null)
+})
+
+test('inspector shows only elapsed activity, newest first, without rewriting the original',()=>{
+  const rows=[{time:0,job:'Under way'},{time:18,job:'Waiting'},{time:27,get job(){assert.fail('future activity')}}]
+  const s={time:18,battle:{convoy:{history:{G1:rows}}}}
+  assert.deepEqual(recentActivity(s,'G1'),[{time:18,job:'Pacing'},{time:0,job:'Under way'}])
+  assert.deepEqual(recentActivity(s,'G2'),[])
+  assert.equal(rows[1].job,'Waiting')
+  assert.equal(rows[0].time,0)
 })

@@ -1,0 +1,20 @@
+PASS historical convoy 131 Under way
+PASS historical convoy 132 Engine trouble
+PASS historical convoy 333 Regrouping
+PASS 0.56 ocean 1s
+PASS 0.56 ocean 36s
+PASS 0.56 offshore 1s
+PASS 0.56 offshore 18s
+PASS 0.49 ocean 1s
+PASS 0.49 ocean 36s
+PASS 0.49 offshore 1s
+PASS 0.49 offshore 18s
+PASS 0.48 ocean 1s
+PASS 0.48 ocean 36s
+PASS 0.48 offshore 1s
+PASS 0.48 offshore 18s
+PASS 0.41 ocean 1s
+PASS 0.41 ocean 36s
+PASS 0.41 offshore 1s
+PASS 0.41 offshore 18s
+{ passed: 19, skippedRevisions: 0 }

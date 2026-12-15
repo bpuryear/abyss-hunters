@@ -17,6 +17,7 @@ export function newConvoy(seed){
     return {id:'G'+(i+1),name,kind:i===2?'tug':'liner',x,y,heading,speed:9,depth:0,job:'Under way'}
   })
   group.members.forEach(recordStern)
+  group.history=Object.fromEntries(group.members.map(({id,job})=>[id,[{time:0,job}]]))
   return group
 }
 
@@ -67,6 +68,12 @@ export function moveConvoy(group,time,traffic=[]){
     if(stations[i]>=4670){
       v.job='At anchor'
       speed=0
+    }
+    // Record only the final public job after all overrides for this tick.
+    const history=group.history[v.id]
+    if(history.at(-1).job!==v.job){
+      // A retained presentation frame must not acquire later activity.
+      group.history={...group.history,[v.id]:[...history.slice(-7),{time,job:v.job}]}
     }
     const desired=Math.atan2(lane(group,i,v.y+180)-v.x,180)/rad
     const turn=(desired-v.heading+540)%360-180

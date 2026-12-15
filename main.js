@@ -1,4 +1,4 @@
-import {civilianReport} from './civilian-report.js'
+import {civilianReport,recentActivity} from './civilian-report.js'
 import {previewDetour,entryText} from './detour-preview.js'
 import {qualityFor} from './graphics.js'
 import {frameMeter} from './frame-meter.js'
@@ -175,6 +175,7 @@ function inspectGroup(id){
       ${reports.map(r=>`<button data-inspect="${r.id}"><b>${r.name}</b><span>${r.job}</span></button>`).join('')}
     </div>
     <p id="memberReport" aria-live="polite"></p>
+    <div id="memberHistory"><h3>Recent activity</h3><ol tabindex="0" aria-label="Activity, newest first"></ol></div>
     <footer>${button('close','Back')}${button('followCivilian','Follow')}</footer>
   </section>`,'')
   const sheet=$('convoySheet'),follow=act('followCivilian')
@@ -184,6 +185,16 @@ function inspectGroup(id){
     const report=reports.find(r=>r.id===key)
     for(const row of rows)row.setAttribute('aria-pressed',String(row.dataset.inspect===key))
     $('memberReport').textContent=report.name+' · '+report.kind+' · '+report.speed+'\n'+report.range
+    const log=$('memberHistory').querySelector('ol')
+    log.replaceChildren(...recentActivity(s,key).map(({time,job})=>{
+      const row=document.createElement('li')
+      const stamp=document.createElement('time'),label=document.createElement('span')
+      stamp.textContent=clock(time)
+      label.textContent=job
+      row.append(stamp,label)
+      return row
+    }))
+    log.scrollTop=0
     follow.textContent='Follow '+report.name
     follow.title='Open the exterior camera on '+report.name
     follow.onclick=e=>{

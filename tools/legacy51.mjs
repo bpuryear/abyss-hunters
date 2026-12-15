@@ -9,6 +9,7 @@ import {decodeBattle,encodeBattle} from '../single-check.js'
 const base=new URL('../',import.meta.url)
 const cwd=fileURLToPath(base)
 const revisions=[
+  ['0.56','7ec0d2c9f9c3f4f2936ad06d47d25a457e20b41d'],
   ['0.49','19aef71a39ab51e0b1729b34f938af985dd5d69f'],
   ['0.48','c32692b849381ba6ad20cfee574acd07bf80f61b'],
   ['0.41','c99594fad2584d8efa020fd3892812ae42ae7ee3']
@@ -44,6 +45,20 @@ for(const [version,rev] of revisions){
     const {startEncounter}=await import('../planner.js'+suffix)
     const old=await import('../single-check.js'+suffix)
     const {order,step}=await import('../sim.js'+suffix)
+    if(version==='0.56'){
+      const sailing=startEncounter(1987,false,0,true,'ocean')
+      for(const time of [131,132,333]){
+        while(sailing.time<time&&!sailing.result)step(sailing)
+        assert.equal(sailing.time,time)
+        const raw=old.encodeBattle(sailing,[[0,'ocean',0]])
+        const {state,inputs}=decodeBattle(raw)
+        assert.equal(encodeBattle(state,inputs),raw)
+        const rows=state.battle.convoy.history.G2
+        assert.deepEqual(rows.map(row=>row.time),[0,132,333].filter(t=>t<=time))
+        console.log('PASS historical convoy',time,rows.at(-1).job)
+        passed++
+      }
+    }
     for(const mode of ['ocean','offshore']){
       const s=startEncounter(1987,false,0,true,mode)
       const inputs=[[0,mode,0],[0,'card',1],[0,'fire',null]]
