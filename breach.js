@@ -2,6 +2,7 @@
 // while the chart is up or the exterior renderer hasn't loaded yet.
 import {patchSeconds} from './patch.js'
 import {positionOf} from './playback.js'
+import {groundingAt} from './pressure.js'
 export const plumeOffsets=[24,7,-19]
 const keys=['drive','helm','trim']
 export function breachHistory(){
@@ -10,14 +11,22 @@ export function breachHistory(){
   // independent of later changes to the same bay.
   const emissions=new Float32Array(27)
   function profile(out){out.set(emissions)}
-  const path=[],silt=[],opened=[],closed=[],strength=[]
+  const path=[],silt=[],grounding=[],opened=[],closed=[],strength=[]
+  let lastBoat,lastGrounded
   function sample(s){
     if(!s.battle)return
     const m=s.battle.own
-    if(!path.length||s.time<=path.at(-1).time){
+    const prior=path.at(-1)
+    const grounded=s.battle.pressure?.grounded
+    // A second view of the same tick must not erase or reapply contact.
+    // Replacing the boat or correcting its grounding still starts a new trail.
+    if(s===lastBoat&&s.time===prior?.time&&grounded===lastGrounded)return
+    lastBoat=s
+    lastGrounded=grounded
+    if(!prior||s.time<=prior.time){
       scars.fill(0)
       emissions.fill(0)
-      path.length=silt.length=opened.length=closed.length=strength.length=0
+      path.length=silt.length=grounding.length=opened.length=closed.length=strength.length=0
     }
     const shift=Math.min(9,s.time-(path.at(-1)?.time??s.time))
     emissions.copyWithin(shift*3,0)
@@ -37,9 +46,22 @@ export function breachHistory(){
       }
     }
     const pose={...positionOf(s),time:s.time}
+    // One lasting mark per bay. Abrasion accumulates up to the damage
+    // of a full grounding tick. Additional rubbing never restarts its onset.
+    const hit=groundingAt(s)
+    if(hit?.cost>0){
+      const index=grounding.findIndex(m=>m.bay===hit.bay)
+      const mark=grounding[index],previous=mark?.severity??0
+      const severity=Math.min(1,previous+hit.cost/3)
+      if(severity>previous){
+        grounding[index<0?grounding.length:index]={
+          bay:hit.bay,time:mark?.time??hit.time,severity,previous,changed:hit.time
+        }
+      }
+    }
     // Silt stays at the original world position as the boat moves away.
     while(silt.length&&s.time-silt.at(-1).time>=8)silt.pop()
-    if(s.battle.footprint172&&s.battle.pressure?.grounded)silt.unshift(pose)
+    if(s.battle.footprint172&&grounded)silt.unshift(pose)
     path.push(pose)
     if(path.length>9)path.shift()
   }
@@ -58,5 +80,5 @@ export function breachHistory(){
   }
   // The exterior starts a tick at the prior pose, including on pause.
   const atImpact=stamp=>path.find(p=>p.time===stamp-1)
-  return {sample,project,profile,scars,opened,closed,strength,atImpact,silt}
+  return {sample,project,profile,scars,opened,closed,strength,atImpact,silt,grounding}
 }

@@ -1,0 +1,94 @@
+{
+  "node": "v24.22.3",
+  "platform": "linux",
+  "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+  "frames": 60,
+  "warmups": 3,
+  "hit": [
+    {
+      "time": 1,
+      "bay": 0,
+      "severity": 0.99
+    }
+  ],
+  "method": "Elapsed ms per synchronous CPU update, nearest-rank percentiles. One contiguous virtual second at 60 Hz changing geometry followed by one settled second. All 60 changing frames and zero settled frames dirty both buffers. Warmups exclude first allocation. No GPU, rendering, FPS or real-time pacing.",
+  "memory": "Extra CPU typed arrays relative to fixed mesh. Mesh adds position, color and normal bytes. First deformation copies rest positions and normals. Excludes JS objects and GPU storage.",
+  "results": [
+    {
+      "name": "T class",
+      "year": 1943,
+      "extraMeshBytes": 331776,
+      "restCopyBytes": 331488,
+      "totalExtraBytes": 663264,
+      "flex": {
+        "p50": 0.431799,
+        "p95": 1.242284,
+        "max": 1.941998,
+        "first": 1.941998
+      },
+      "settled": {
+        "p50": 0.002355,
+        "p95": 0.002944,
+        "max": 0.006545,
+        "first": 0.006545
+      }
+    },
+    {
+      "name": "Gato class",
+      "year": 1944,
+      "extraMeshBytes": 331776,
+      "restCopyBytes": 331488,
+      "totalExtraBytes": 663264,
+      "flex": {
+        "p50": 0.438908,
+        "p95": 1.503931,
+        "max": 13.924451,
+        "first": 0.715281
+      },
+      "settled": {
+        "p50": 0.002327,
+        "p95": 0.002787,
+        "max": 0.006505,
+        "first": 0.006505
+      }
+    },
+    {
+      "name": "Trafalgar",
+      "year": 1987,
+      "extraMeshBytes": 466560,
+      "restCopyBytes": 599184,
+      "totalExtraBytes": 1065744,
+      "flex": {
+        "p50": 0.918247,
+        "p95": 1.991003,
+        "max": 15.754144,
+        "first": 1.270837
+      },
+      "settled": {
+        "p50": 0.001093,
+        "p95": 0.001542,
+        "max": 0.005564,
+        "first": 0.005564
+      }
+    },
+    {
+      "name": "E class",
+      "year": 1917,
+      "extraMeshBytes": 331776,
+      "restCopyBytes": 326592,
+      "totalExtraBytes": 658368,
+      "flex": {
+        "p50": 0.229512,
+        "p95": 0.662062,
+        "max": 1.09263,
+        "first": 0.255813
+      },
+      "settled": {
+        "p50": 0.001059,
+        "p95": 0.001452,
+        "max": 0.003122,
+        "first": 0.003122
+      }
+    }
+  ]
+}

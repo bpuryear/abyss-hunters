@@ -22,6 +22,7 @@ import {coastRange} from './horizon.js'
 import {regions,vesselFor} from './regions.js'
 import {historical} from './historical.js'
 import {shipEffects} from './ship-effects.js'
+import {installGrounding} from './grounding-hull.js'
 import {weatherHull} from './weathering.js'
 import {skyShader} from './atmosphere.js'
 import {escort} from './escort.js'
@@ -965,7 +966,7 @@ export function createOcean(canvas){
    if(!models.has(key)){
      const unit=vesselFor(c,id)
      const year=regions[c.region].year,sable=id==='Sable'&&year===1987
-     const m=historical(unit,year,sable)
+     const m=historical(unit,year,sable,id==='Sable')
      if(id==='Sable')m.userData.bottom=new T.Box3().setFromObject(m,true).min.y
      if(m.userData.sailBase)for(const {material} of m.children)
        material.defines={...material.defines,ABYSS_SABLE_FINISH:1}
@@ -974,6 +975,7 @@ export function createOcean(canvas){
        filteredLight(m,m.userData.level)
      }
      weatherHull(m)
+     if(id==='Sable')m.userData.setGrounding=installGrounding(m,unit)
      scene.add(m)
      models.set(key,m)
    }
@@ -1060,6 +1062,7 @@ export function createOcean(canvas){
    const region=regions[b?.c.region], year=region?.year
    boat.visible=false
    boat=region?periodModel(b.c,'Sable'):baseBoat
+   boat.userData.setGrounding?.(s.single?history?.grounding:null,s.time+fraction)
    boat.userData.setDamage?.(Math.min(2,b.own.drive+b.own.helm+b.own.trim),s.single?history?.scars:null)
    const publicTrack=c=>s.contacts?.includes(c)&&c.confidence>=.85 &&
      (Math.hypot(c.x-s.x,c.y-s.y)<=2400||(b&&(b.assigned||c.id==='C04')))
