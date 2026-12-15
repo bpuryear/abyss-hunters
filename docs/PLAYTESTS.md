@@ -2138,3 +2138,7 @@ The [paused run](evidence/core186/play/report.json) at 1440 × 900 kept a 13.22 
 ## 0.187 · Save and resume
 
 In Chromium at 1440 × 900, the 0.186 baseline lost the completed 13.22 km line on reload. The [new build](evidence/core187/play/report.json) restored it without the incomplete next line. Clearing and saving removed it. A separate upgrade test opened a real 0.186 checkpoint and restarted with no annotation, leaving the stored battle unchanged. A second tab replaced 11.62 km with 24.47 km. The first tab’s stale 16.24 km confirmation was refused and Continue restored 24.47 km. An injected quota failure produced a [separate chart warning](evidence/core187/play/quota.jpg) with Resume and Leave available. All 961 tests passed. The standalone artifact launched offline. [Reproduction and tradeoffs](CHARTSAVE187.md).
+
+## 0.188 · Underwater depth cues
+
+The [1440 × 900 desktop run](evidence/core188/play/report.json) started paused at 274°, orbited to 316°, resumed for eight simulated seconds and paused again. The exit range fell from 7.76 to 7.72 km. Repeating the orbit returned to 315° without advancing time. No browser errors. Offline startup passed. The [rendering comparison](WATER188.md) records the loss of detail in the discarded floor shader, the split blind vote on the revision and the remaining low-resolution particle spread. All 961 automated tests passed.

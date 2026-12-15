@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.188 · [Underwater visibility](docs/WATER188.md)** · Suspended particles retain more consistent brightness across resolution changes. Seabed texture fades with distance.
+
 **0.187 · [Saved chart measurements](docs/CHARTSAVE187.md)** · Save battle keeps your last completed ruler line in regional Open ocean. Continue opens the chart paused with measurement mode off.
 
 **0.186 · [Chart ruler](docs/MEASURE186.md)** · In regional Open ocean, open Chart and select Measure. Click two points, then choose Done to return to normal chart controls.

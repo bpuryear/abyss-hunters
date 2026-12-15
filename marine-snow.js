@@ -34,7 +34,16 @@ export function marineSnow(uniforms){
         visibility=smoothstep(1.5,6.,dist)*falloff*smoothstep(0.,1.8,-eye.z-delta.z)
           *(closeField?.20+.36*scale:.24+.46*scale)*sink;
         float diameter=closeField?.047+.055*scale:.062+.1*scale;
-        gl_PointSize=clamp(viewportH*diameter/max(1.,-view.z),1.45,closeField?5.:8.);
+        // Bound apparent size in the view, independent of the adaptive buffer.
+        float projected=.5*projectionMatrix[1][1]*diameter/max(1.,-view.z);
+        float reference=clamp(1080.*projected,1.45,closeField?5.:8.);
+        float pixels=reference*(viewportH/1080.);
+        // A subpixel sprite can miss all sample centres while moving. Cover
+        // at least two pixels and compensate for the extra area in alpha.
+        float footprint=max(2.,pixels);
+        float coverage=pixels/footprint;
+        visibility*=coverage*coverage;
+        gl_PointSize=footprint;
       }`,
     fragmentShader:`
       varying float visibility;

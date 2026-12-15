@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.188 · [Underwater rendering](WATER188.md)** · Reduced resolution-dependent particle brightness. Rejected the first seabed trial. The revised seabed split the internal blind comparison.
+
 **0.187 · [Chart saves](CHARTSAVE187.md)** · The primary checkpoint can now restore a completed line. A replacement confirmation covers chart changes as well as the battle journal.
 
 **0.186 · [Chart ruler](MEASURE186.md)** · The full local chart supports one session-only distance line. The ruler owns chart clicks until Done or Escape.

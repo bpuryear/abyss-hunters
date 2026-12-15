@@ -1,0 +1,49 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "drag": {
+    "x": 120,
+    "y": 110
+  },
+  "sha256": "16a7c5e0dad78c26bba4afefe9a1d0948a830517607278b119871d742aff8778",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "initial": {
+    "angle": "274°",
+    "clock": "00:00 / 22:00",
+    "paused": true,
+    "range": "7.76 km",
+    "bytes": 114085
+  },
+  "orbit": {
+    "angle": "316°",
+    "clock": "00:00 / 22:00",
+    "paused": true,
+    "range": "7.76 km",
+    "bytes": 105900
+  },
+  "advanced": {
+    "angle": "315°",
+    "clock": "00:08 / 22:00",
+    "paused": true,
+    "range": "7.72 km",
+    "bytes": 105053
+  },
+  "returned": {
+    "angle": "273°",
+    "clock": "00:08 / 22:00",
+    "paused": true,
+    "range": "7.72 km",
+    "bytes": 116280
+  },
+  "repeated": {
+    "angle": "315°",
+    "clock": "00:08 / 22:00",
+    "paused": true,
+    "range": "7.72 km",
+    "bytes": 105068
+  },
+  "passed": true
+}

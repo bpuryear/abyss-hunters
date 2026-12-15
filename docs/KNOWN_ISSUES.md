@@ -1,5 +1,7 @@
 # Open risks
 
+- 0.188 Low-resolution particles still affect a larger screen area. Particle brightness increased at native resolution. The revised seabed retains faint parallel streaks and some reviewers preferred the earlier clearance cues. No M2 measurement.
+
 - 0.187 Only the primary checkpoint has optional chart details. Recovering the backup omits them. If storage blocks both replacing and clearing an existing annotation, an identical checkpoint can retain the older line. The save dialog warns when optional chart storage fails.
 
 - 0.186 The chart ruler keeps one straight segment. The midpoint caption can move or disappear on a crowded chart. The distance remains in the toolbar.
