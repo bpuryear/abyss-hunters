@@ -1,4 +1,5 @@
 import {pairFrame} from './chart-frame.js'
+import {breadcrumbs} from './breadcrumbs.js'
 import {paintLabels} from './chart-labels.js'
 import {gridSpacing,planform} from './scale.js'
 import {vesselFor,regions} from './regions.js'
@@ -538,6 +539,26 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       }
       last={x:a,y:b}
     }
+    // Keep the illustrative trace below chart symbols. Only the latest
+    // sample gets a marker, with no heading or extension beyond it.
+    const trace=breadcrumbs(s),traceColor='#8ae8fb'
+    if(trace.length){
+      c.save()
+      c.lineCap=c.lineJoin='round'
+      c.beginPath()
+      c.moveTo(X(trace[0].x),Y(trace[0].y))
+      for(let i=1;i<trace.length;i++)c.lineTo(X(trace[i].x),Y(trace[i].y))
+      c.lineWidth=mini?3:4;c.strokeStyle='#0a2228cc';c.stroke()
+      c.lineWidth=mini?1.4:1.8;c.strokeStyle=traceColor+'cf';c.stroke()
+      const end=trace.at(-1)
+      if(layout){
+        reserve(X(end.x),Y(end.y),6)
+        blocks.push({left:w-149,right:w,top:31,bottom:53})
+      }
+      c.textAlign='right'
+      label('RUN · ESTIMATE',w-12,mini?19:47,traceColor,small)
+      c.restore()
+    }
     c.textAlign='center'
     for(const draw of bankLabels)draw()
     if(warning){
@@ -574,9 +595,29 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       if(mini){
         if(bluewater&&selected){
           circle(a,b,7,cream)
-          const left=a>w/2
+          const left=a>w/2,edge=a+(left?-10:10),text=v.name.toUpperCase()
+          let row=b
+          if(trace.length){
+            c.font=small
+            const width=c.measureText(text).width
+            const l=left?edge-width:edge,r=l+width
+            // Pad each segment for the endpoint dot and text outline.
+            const crosses=y=>trace.some((p,i)=>{
+              const q=trace[i-1]??p
+              return Math.max(X(p.x),X(q.x))>=l-6&&Math.min(X(p.x),X(q.x))<=r+6&&
+                Math.max(Y(p.y),Y(q.y))>=y-13&&Math.min(Y(p.y),Y(q.y))<=y+13
+            })
+            if(crosses(b))for(const candidate of [b-22,b+22]){
+              if(candidate<32||candidate>h-32||crosses(candidate))continue
+              if(vessels.some(m=>X(m.x)>l-12&&X(m.x)<r+12&&Math.abs(Y(m.y)-candidate)<19))continue
+              if(Math.abs(gx-(l+r)/2)<width/2+62&&Math.abs(gy-6-candidate)<22)continue
+              if(occupiedText?.some(t=>l<t.right+5&&r>t.left-5&&Math.abs(t.y-candidate)<19))continue
+              row=candidate
+              break
+            }
+          }
           c.textAlign=left?'right':'left'
-          label(v.name.toUpperCase(),a+(left?-10:10),b+4,cream,small)
+          label(text,edge,row+4,cream,small)
         }
         circle(a,b,3,color,selected?cream:color)
         hits.push({id:v.id,x:a,y:b})
@@ -695,6 +736,13 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       for(const tick of [12,(12+right)/2,right])line(tick,h-12,tick,h-6,cream)
     }
     if(mini)drawConvoy()
+    if(trace.length){
+      const end=trace.at(-1)
+      c.save()
+      c.lineWidth=2
+      circle(X(end.x),Y(end.y),mini?2.6:3.5,'#0a2228',traceColor)
+      c.restore()
+    }
     if(wp)waypoint()
     finishLabels()
     function waypoint(){

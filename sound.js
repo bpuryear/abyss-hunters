@@ -134,6 +134,17 @@ export function createSound() {
     if (name === 'click') {
       burst(master, 2000, .28, .065)
       note(master, 480, .055, 0, .08, 260, .002)
+    } else if (name === 'beatOpen') {
+      // A single bell at the leading edge of the visual band.
+      note(master, 880, .091, 0, .63, 876, .005)
+      note(master, 1763, .026, 0, .21)
+      note(master, 880, .027, .18, .45, 876)
+    } else if (name === 'beatHit') {
+      note(master, 660, .073, 0, .22)
+      note(master, 990, .078, .07, .39)
+    } else if (name === 'beatMiss') {
+      burst(master, 520, .17, .12)
+      note(master, 280, .083, 0, .26, 147)
     } else if (name === 'dispatch') {
       burst(master, 1700, .23, .44)
       for(const delay of [0,.085,.26])note(master,790,.047,delay,.082)

@@ -2,6 +2,7 @@ import {qualityFor} from './graphics.js'
 import {frameMeter} from './frame-meter.js'
 import {adaptiveScale} from './adaptive.js'
 import {convoyEvent} from './convoy.js'
+import {pulse} from './resonance.js'
 import {wakePanel,updateWake} from './wake-ui.js'
 import {record,saveBattle,loadBattle} from './single-check.js'
 let inputs=[],replacement=null
@@ -214,7 +215,7 @@ function view(useSea){
   }
   $('game').classList.toggle('exterior',external)
   $('map').hidden=external&&!inset
-  if(external)$('stage').append($('wakeRun'))
+  if(external||$('game').classList.contains('folded'))$('stage').append($('wakeRun'))
   else act('fire').after($('wakeRun'))
   $('zoom').hidden=external
   $('plotTools').hidden=external||!s.single
@@ -1008,8 +1009,8 @@ const actions={
     if(s.battle.wake&&!s.battle.pending)show('Torpedo loadout',wakePanel(s.battle.wake),'Back')
   },
   beat:()=>{
-    if(!paused&&order(s,'beat',null)){
-      sound.cue(s.battle.wake.run.notes[Math.floor((s.time-s.battle.wake.run.start)/s.battle.wake.run.span)]?'crewAck':'click')
+    if(!paused&&s.battle?.wake?.run&&pulse(s)?.open&&order(s,'beat',null)){
+      sound.cue('beatHit')
       refresh()
     }
   },
@@ -1018,14 +1019,15 @@ const actions={
       sound.cue('departure')
       if(s.battle.wake?.run){
         wakeCamera=prefs.followHits||director
-        if(external&&wakeCamera){cancelSeek();rate=1}
+        // Preserve the full timing window even when the chart was fast-forwarding.
+        cancelSeek();rate=1
       }
     }
     refresh()
   },
   sheetClock:()=>{
     const sheet=$('damageSheet')
-    if(!sheet?.animateWater)return
+    if(!sheet?.animateWater||s.battle?.wake?.run)return
     cancelSeek()
     const stopping=sheet.dataset.live==='true'
     if(stopping&&!settleSheet())return
@@ -1231,7 +1233,7 @@ document.onkeydown=e=>{
     if(['Escape','KeyP'].includes(e.code)){e.preventDefault();setPhoto(false)}
     return
   }
-  if(e.code==='KeyF'&&s.battle?.wake?.run&&!e.metaKey&&!e.ctrlKey){e.preventDefault();actions.beat();return}
+  if(e.code==='KeyF'&&s.battle?.wake?.run&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();actions.beat();return}
   if(plotting&&e.code==='Escape'){e.preventDefault();actions.waypoint();return}
   if(external&&e.code==='KeyP'){e.preventDefault();setPhoto(true);return}
   const a={Space:'pause',KeyW:'watchEvent',KeyC:'combat',KeyD:'damage',KeyJ:'patch',KeyB:'pump',KeyO:'fold',KeyM:'wide',KeyN:'nextEvent',KeyT:'rate',KeyV:external?'chart':'external',Escape:'menu'}[e.code]
@@ -1256,6 +1258,13 @@ function tick(){
   if(s.single)review.push(reviewFrame(s))
   render?.sample(s)
   breaches.sample(s)
+  if(rate===1&&s.battle?.wake?.run&&!s.result&&!panel.open){
+    const p=pulse(s)
+    if(p&&!p.played){
+      if(p.offset===p.start)sound.cue('beatOpen')
+      if(p.offset===p.start+2)sound.cue('beatMiss')
+    }
+  }
   if(s.battle?.cue)sound.cue(s.battle.cue)
   if(s.single&&s.battle.secured===s.time)sound.cue('secured')
   if(s.result){

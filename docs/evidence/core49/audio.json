@@ -1,0 +1,385 @@
+{
+  "checks": [
+    {
+      "label": "paused input",
+      "cue": "quiet",
+      "time": "00:00",
+      "ready": false,
+      "disabled": true,
+      "button": "Paused",
+      "notes": [
+        "current",
+        "next",
+        "next"
+      ],
+      "voices": []
+    },
+    {
+      "label": "first sweep",
+      "cue": "beatOpen",
+      "time": "00:01",
+      "ready": true,
+      "disabled": false,
+      "button": "Pulse F",
+      "notes": [
+        "current",
+        "next",
+        "next"
+      ],
+      "voices": [
+        {
+          "hz": 880,
+          "start": 1.0826303854875283,
+          "delay": 0,
+          "duration": 0.6300000000000001
+        },
+        {
+          "hz": 1763,
+          "start": 1.0826303854875283,
+          "delay": 0,
+          "duration": 0.20999999999999996
+        },
+        {
+          "hz": 880,
+          "start": 1.2626303854875283,
+          "delay": 0.17999999999999994,
+          "duration": 0.44999999999999996
+        }
+      ]
+    },
+    {
+      "label": "same opening",
+      "cue": "quiet",
+      "time": "00:01",
+      "ready": true,
+      "disabled": false,
+      "button": "Pulse F",
+      "notes": [
+        "current",
+        "next",
+        "next"
+      ],
+      "voices": []
+    },
+    {
+      "label": "accepted input",
+      "cue": "beatHit",
+      "time": "00:01",
+      "ready": false,
+      "disabled": true,
+      "button": "Pulse OK",
+      "notes": [
+        "hit",
+        "next",
+        "next"
+      ],
+      "voices": [
+        {
+          "hz": 660,
+          "start": 1.1116553287981858,
+          "delay": 0,
+          "duration": 0.21999999999999997
+        },
+        {
+          "hz": 990,
+          "start": 1.181655328798186,
+          "delay": 0.07000000000000006,
+          "duration": 0.3899999999999999
+        }
+      ]
+    },
+    {
+      "label": "duplicate input",
+      "cue": "quiet",
+      "time": "00:01",
+      "ready": false,
+      "disabled": true,
+      "button": "Pulse OK",
+      "notes": [
+        "hit",
+        "next",
+        "next"
+      ],
+      "voices": []
+    },
+    {
+      "label": "advance to second",
+      "cue": "quiet",
+      "time": "00:02",
+      "ready": false,
+      "disabled": true,
+      "button": "Pulse OK",
+      "notes": [
+        "hit",
+        "next",
+        "next"
+      ],
+      "voices": []
+    },
+    {
+      "label": "advance to second",
+      "cue": "quiet",
+      "time": "00:03",
+      "ready": false,
+      "disabled": true,
+      "button": "Pulse OK",
+      "notes": [
+        "hit",
+        "next",
+        "next"
+      ],
+      "voices": []
+    },
+    {
+      "label": "advance to second",
+      "cue": "quiet",
+      "time": "00:04",
+      "ready": false,
+      "disabled": true,
+      "button": "Pulse OK",
+      "notes": [
+        "hit",
+        "next",
+        "next"
+      ],
+      "voices": []
+    },
+    {
+      "label": "advance to second",
+      "cue": "quiet",
+      "time": "00:05",
+      "ready": false,
+      "disabled": true,
+      "button": "Pulse OK",
+      "notes": [
+        "hit",
+        "next",
+        "next"
+      ],
+      "voices": []
+    },
+    {
+      "label": "advance to second",
+      "cue": "quiet",
+      "time": "00:06",
+      "ready": false,
+      "disabled": true,
+      "button": "Pulse OK",
+      "notes": [
+        "hit",
+        "next",
+        "next"
+      ],
+      "voices": []
+    },
+    {
+      "label": "advance to second",
+      "cue": "quiet",
+      "time": "00:07",
+      "ready": false,
+      "disabled": true,
+      "button": "Pulse OK",
+      "notes": [
+        "hit",
+        "next",
+        "next"
+      ],
+      "voices": []
+    },
+    {
+      "label": "advance to second",
+      "cue": "quiet",
+      "time": "00:08",
+      "ready": false,
+      "disabled": true,
+      "button": "Pulse OK",
+      "notes": [
+        "hit",
+        "next",
+        "next"
+      ],
+      "voices": []
+    },
+    {
+      "label": "advance to second",
+      "cue": "quiet",
+      "time": "00:09",
+      "ready": false,
+      "disabled": true,
+      "button": "Pulse OK",
+      "notes": [
+        "hit",
+        "next",
+        "next"
+      ],
+      "voices": []
+    },
+    {
+      "label": "advance to second",
+      "cue": "quiet",
+      "time": "00:10",
+      "ready": false,
+      "disabled": true,
+      "button": "Pulse OK",
+      "notes": [
+        "hit",
+        "next",
+        "next"
+      ],
+      "voices": []
+    },
+    {
+      "label": "advance to second",
+      "cue": "quiet",
+      "time": "00:11",
+      "ready": false,
+      "disabled": true,
+      "button": "Pulse OK",
+      "notes": [
+        "hit",
+        "next",
+        "next"
+      ],
+      "voices": []
+    },
+    {
+      "label": "advance to second",
+      "cue": "quiet",
+      "time": "00:12",
+      "ready": false,
+      "disabled": true,
+      "button": "Wait",
+      "notes": [
+        "hit",
+        "current",
+        "next"
+      ],
+      "voices": []
+    },
+    {
+      "label": "ignored early input",
+      "cue": "quiet",
+      "time": "00:12",
+      "ready": false,
+      "disabled": true,
+      "button": "Wait",
+      "notes": [
+        "hit",
+        "current",
+        "next"
+      ],
+      "voices": []
+    },
+    {
+      "label": "second sweep",
+      "cue": "quiet",
+      "time": "00:13",
+      "ready": false,
+      "disabled": true,
+      "button": "Wait",
+      "notes": [
+        "hit",
+        "current",
+        "next"
+      ],
+      "voices": []
+    },
+    {
+      "label": "second sweep",
+      "cue": "beatOpen",
+      "time": "00:14",
+      "ready": true,
+      "disabled": false,
+      "button": "Pulse F",
+      "notes": [
+        "hit",
+        "current",
+        "next"
+      ],
+      "voices": [
+        {
+          "hz": 880,
+          "start": 1.3728798185941042,
+          "delay": 0,
+          "duration": 0.6299999999999999
+        },
+        {
+          "hz": 1763,
+          "start": 1.3728798185941042,
+          "delay": 0,
+          "duration": 0.20999999999999996
+        },
+        {
+          "hz": 880,
+          "start": 1.5528798185941042,
+          "delay": 0.17999999999999994,
+          "duration": 0.44999999999999996
+        }
+      ]
+    },
+    {
+      "label": "still open",
+      "cue": "quiet",
+      "time": "00:15",
+      "ready": true,
+      "disabled": false,
+      "button": "Pulse F",
+      "notes": [
+        "hit",
+        "current",
+        "next"
+      ],
+      "voices": []
+    },
+    {
+      "label": "first tick after expiry",
+      "cue": "beatMiss",
+      "time": "00:16",
+      "ready": false,
+      "disabled": true,
+      "button": "Missed",
+      "notes": [
+        "hit",
+        "miss",
+        "next"
+      ],
+      "voices": [
+        {
+          "hz": 280,
+          "start": 1.4106122448979592,
+          "delay": 0,
+          "duration": 0.26
+        }
+      ]
+    },
+    {
+      "label": "ignored late input",
+      "cue": "quiet",
+      "time": "00:16",
+      "ready": false,
+      "disabled": true,
+      "button": "Missed",
+      "notes": [
+        "hit",
+        "miss",
+        "next"
+      ],
+      "voices": []
+    },
+    {
+      "label": "same expired window",
+      "cue": "quiet",
+      "time": "00:16",
+      "ready": false,
+      "disabled": true,
+      "button": "Missed",
+      "notes": [
+        "hit",
+        "miss",
+        "next"
+      ],
+      "voices": []
+    }
+  ],
+  "errors": []
+}

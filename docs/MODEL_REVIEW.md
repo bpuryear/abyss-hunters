@@ -38,3 +38,20 @@ Future model changes require independent desktop review under AGENTS.md. Track m
 **Next visual test.** Compare short matched sequences with broken hull reflections and localized bow spray, two cues visible in the Sea Power reference. Keep the orbit, weather and elapsed time fixed. Check whether the waterline stays readable at half size and whether seams or glass shimmer during a turn. These stills cannot establish motion quality, performance or parity with either reference game.
 
 [Separate blind comparison of the two internal builds](evidence/core44/blind.md)
+
+## 0.49 · Cargo ships at economy resolution
+
+An independent internal reviewer scored eight anonymous 1280 × 720 gameplay stills before learning that A was 0.49 and B was 0.48. Each score covers both economy views on a ten-point scale. Higher is better throughout. The [Cold Waters briefing](COLD_VISUALS.md) informed the composition review only.
+
+| Model | Build | Scale | Silhouette | Materials | Lighting | Water contact | Freedom from visible flaws |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Fjord | A | 6 | 7 | 5 | 6 | 5 | 5 |
+| Fjord | B | 6 | 7 | 5 | 6 | 5 | 4.5 |
+| Bergen | A | 6 | 7 | 5 | 6 | 6 | 5 |
+| Bergen | B | 6 | 7 | 5 | 6 | 6 | 5 |
+
+**Fjord (G1) · Slight preference for A.** In the [B broadside](evidence/core49/B/G1-beam-economy.png), thin dotted lines above the cranes appear detached against the sky. The [A broadside](evidence/core49/A/G1-beam-economy.png) keeps the crane outlines cleaner. The quarter views in [A](evidence/core49/A/G1-quarter-economy.png) and [B](evidence/core49/B/G1-quarter-economy.png) look nearly identical.
+
+**Bergen (G2) · Tie.** The forward house and gantries read equally well in the [A broadside](evidence/core49/A/G2-beam-economy.png) and [B broadside](evidence/core49/B/G2-beam-economy.png). Bow foam in both quarter views, [A](evidence/core49/A/G2-quarter-economy.png) and [B](evidence/core49/B/G2-quarter-economy.png), gives Bergen a clearer waterline than Fjord.
+
+Oversized foreground waves weaken the sense of scale on both ships. Hull paint looks flat and fine edges remain blurry. A separate byte comparison confirmed that the native broadside PNGs matched exactly across builds for each ship. Native quarter views and motion remain unreviewed. A useful follow-up would count frames with detached rigging during the same slow orbit in each build.

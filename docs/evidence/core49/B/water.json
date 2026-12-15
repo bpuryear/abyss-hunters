@@ -1,0 +1,174 @@
+{
+  "folder": "water49old",
+  "crop_xyxy_exclusive": [
+    368,
+    352,
+    1264,
+    506
+  ],
+  "units": "Rec.709 luma on encoded RGB 0\u2013255",
+  "islands": "8-connected, luma >= 140, 1\u201320 px, excluding crop edge",
+  "notes": "Motion and rain included. Inspect contrast and detail alongside temporal changes.",
+  "series": {
+    "Bergen-economy": {
+      "interval_ms": 250,
+      "frame_mean": {
+        "islands": 21.0,
+        "island_pixels": 125.0,
+        "bright_pct": 1.3602,
+        "mean": 49.2212,
+        "contrast_p90_p10": 68.2116,
+        "mean_abs_step": 2.8756
+      },
+      "pair_mean": {
+        "mean_abs_delta": 11.4965,
+        "p95_abs_delta": 42.5729,
+        "changed_over_64_pct": 1.0769
+      },
+      "frames": {
+        "Bergen-economy-0.png": {
+          "islands": 28,
+          "island_pixels": 142,
+          "bright_pct": 1.1349141929499071,
+          "mean": 48.81590833864796,
+          "contrast_p90_p10": 66.30020000000002,
+          "mean_abs_step": 2.916974656972108
+        },
+        "Bergen-economy-1.png": {
+          "islands": 18,
+          "island_pixels": 66,
+          "bright_pct": 1.347982374768089,
+          "mean": 48.5871045106679,
+          "contrast_p90_p10": 64.6532,
+          "mean_abs_step": 2.819659191757222
+        },
+        "Bergen-economy-2.png": {
+          "islands": 15,
+          "island_pixels": 84,
+          "bright_pct": 1.4284264842300558,
+          "mean": 49.17239583285018,
+          "contrast_p90_p10": 67.63513999999999,
+          "mean_abs_step": 2.871461985335166
+        },
+        "Bergen-economy-3.png": {
+          "islands": 20,
+          "island_pixels": 135,
+          "bright_pct": 1.511044758812616,
+          "mean": 49.53611506406539,
+          "contrast_p90_p10": 70.5128,
+          "mean_abs_step": 2.879366361839651
+        },
+        "Bergen-economy-4.png": {
+          "islands": 24,
+          "island_pixels": 198,
+          "bright_pct": 1.3784206864564008,
+          "mean": 49.99433409815631,
+          "contrast_p90_p10": 71.95654,
+          "mean_abs_step": 2.89054478640108
+        }
+      },
+      "pairs": {
+        "0-1": {
+          "mean_abs_delta": 11.556174633290818,
+          "p95_abs_delta": 44.14900000000002,
+          "changed_over_64_pct": 1.374797077922078
+        },
+        "1-2": {
+          "mean_abs_delta": 11.222568058615492,
+          "p95_abs_delta": 41.994800000000026,
+          "changed_over_64_pct": 0.927643784786642
+        },
+        "2-3": {
+          "mean_abs_delta": 11.457531580473098,
+          "p95_abs_delta": 41.83440000000002,
+          "changed_over_64_pct": 0.9464865491651205
+        },
+        "3-4": {
+          "mean_abs_delta": 11.749854664308906,
+          "p95_abs_delta": 42.3134,
+          "changed_over_64_pct": 1.0588184137291279
+        }
+      }
+    },
+    "Fjord-economy": {
+      "interval_ms": 250,
+      "frame_mean": {
+        "islands": 26.2,
+        "island_pixels": 153.8,
+        "bright_pct": 0.8533,
+        "mean": 48.2513,
+        "contrast_p90_p10": 66.3772,
+        "mean_abs_step": 2.6696
+      },
+      "pair_mean": {
+        "mean_abs_delta": 10.8994,
+        "p95_abs_delta": 39.2194,
+        "changed_over_64_pct": 0.7144
+      },
+      "frames": {
+        "Fjord-economy-0.png": {
+          "islands": 29,
+          "island_pixels": 132,
+          "bright_pct": 1.0066384508348796,
+          "mean": 50.156049891291744,
+          "contrast_p90_p10": 69.1874,
+          "mean_abs_step": 2.7233165436991627
+        },
+        "Fjord-economy-1.png": {
+          "islands": 23,
+          "island_pixels": 155,
+          "bright_pct": 1.0443239795918369,
+          "mean": 49.21831082734229,
+          "contrast_p90_p10": 67.7844,
+          "mean_abs_step": 2.711787270820826
+        },
+        "Fjord-economy-2.png": {
+          "islands": 23,
+          "island_pixels": 168,
+          "bright_pct": 1.0414250927643784,
+          "mean": 47.96484444718228,
+          "contrast_p90_p10": 65.37889999999996,
+          "mean_abs_step": 2.6883694455303706
+        },
+        "Fjord-economy-3.png": {
+          "islands": 29,
+          "island_pixels": 145,
+          "bright_pct": 0.7370419758812615,
+          "mean": 47.132927295918364,
+          "contrast_p90_p10": 64.42653999999999,
+          "mean_abs_step": 2.6461115239302826
+        },
+        "Fjord-economy-4.png": {
+          "islands": 27,
+          "island_pixels": 169,
+          "bright_pct": 0.43700718923933213,
+          "mean": 46.784312333314006,
+          "contrast_p90_p10": 65.10885999999999,
+          "mean_abs_step": 2.5785320541644796
+        }
+      },
+      "pairs": {
+        "0-1": {
+          "mean_abs_delta": 11.256352108940165,
+          "p95_abs_delta": 40.0286,
+          "changed_over_64_pct": 0.5862998608534323
+        },
+        "1-2": {
+          "mean_abs_delta": 10.956789492984694,
+          "p95_abs_delta": 39.6664,
+          "changed_over_64_pct": 0.7181992115027829
+        },
+        "2-3": {
+          "mean_abs_delta": 10.837217420860389,
+          "p95_abs_delta": 38.96039999999999,
+          "changed_over_64_pct": 0.7921208256029685
+        },
+        "3-4": {
+          "mean_abs_delta": 10.547229320790816,
+          "p95_abs_delta": 38.22205000000003,
+          "changed_over_64_pct": 0.7609577922077922
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "samples": [
+    {
+      "name": "folded",
+      "clock": "00:02",
+      "notes": "0 of 3 beats earned. current, next, next",
+      "title": "Echo · 34s",
+      "paused": false,
+      "clipped": []
+    },
+    {
+      "name": "external",
+      "clock": "00:02",
+      "notes": "0 of 3 beats earned. current, next, next",
+      "title": "Echo · 34s",
+      "paused": false,
+      "clipped": []
+    },
+    {
+      "name": "held-main",
+      "clock": "00:02",
+      "notes": "0 of 3 beats earned. current, next, next",
+      "title": "Echo · 34s",
+      "paused": false,
+      "clipped": []
+    },
+    {
+      "name": "held-support",
+      "clock": "00:02",
+      "notes": "0 of 3 beats earned. current, next, next",
+      "title": "Echo · 34s",
+      "paused": false,
+      "clipped": []
+    },
+    {
+      "name": "accepted",
+      "clock": "00:02",
+      "notes": "1 of 3 beats earned. hit, next, next",
+      "title": "Echo · 34s",
+      "paused": false,
+      "clipped": []
+    },
+    {
+      "name": "live-again",
+      "clock": "00:37",
+      "notes": "1 of 3 beats earned. hit, miss, miss",
+      "title": "Echo · 1s",
+      "paused": false,
+      "clipped": []
+    }
+  ],
+  "errors": []
+}

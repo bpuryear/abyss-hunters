@@ -60,3 +60,5 @@
 0.47 · The active battle displays now distinguish water trend and damage. The historical log preserves original incident wording. Campaign summaries still use the older structural label. The compact repair inventory omits the word kits and the entry forecast omits the destination name. Water severity has numerical tests across all levels, with desktop matrix checks at a first breach.
 
 0.48 · Frame both sacrifices the wider mission view. Patrol restores it. The small inset groups convoy members and ignores wheel zoom until expanded. The range caption stays small at larger interface sizes. The terrain sheet can soften slightly as the chart zooms within the reuse window.
+
+- The cyan chart estimate in 0.49 interpolates the scene timer between its opening public positions. It will diverge from moving symbols. No continuous 3D path is sampled. Inset labels may still overlap if both alternate rows are occupied. Manually accelerating after the automatic 1× reset can skip input windows. Scheduled sound events have been checked in Chromium. Human listening and muted first-time use remain untested.

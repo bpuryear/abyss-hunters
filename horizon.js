@@ -7,6 +7,34 @@ const step=.44
 const radius=101
 const size=radius*2+1
 
+// The shader uses unmodified positions. Bound only indexed land cells,
+// keeping both triangles and all four corners together at block seams.
+function coastVisibility(mesh){
+  const {index,attributes:{position}}=mesh.geometry
+  const blocks=new Map(),point=new T.Vector3()
+  for(let i=0;i<index.count;i+=6){
+    const first=index.getX(i)
+    const key=Math.floor(first/size/16)*size+Math.floor((first%size)/16)
+    if(!blocks.has(key))blocks.set(key,new T.Box3())
+    const box=blocks.get(key)
+    for(let j=i;j<i+6;j++)box.expandByPoint(point.fromBufferAttribute(position,index.getX(j)))
+  }
+  const bounds=[...blocks.values()]
+  // Allow for float rounding, including the compressed height scale.
+  for(const box of bounds)box.expandByScalar(1)
+  const clip=new T.Matrix4(),frustum=new T.Frustum()
+  return camera=>{
+    mesh.updateWorldMatrix(true,false)
+    clip.multiplyMatrices(camera.matrixWorldInverse,mesh.matrixWorld)
+    clip.premultiply(camera.projectionMatrix)
+    frustum.setFromProjectionMatrix(clip)
+    // Leave the precision-sensitive far clip to WebGL.
+    frustum.planes[4].constant=Infinity
+    for(const box of bounds)if(frustum.intersectsBox(box))return true
+    return false
+  }
+}
+
 // Sample the actual land outlines on a regular lattice around the selected
 // stop. An inland distance field lifts the coast without inventing islands.
 function landField(rings,x0,y0){
@@ -114,6 +142,8 @@ export function coastRange(index,job){
       gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.72,.56,.48),foot*.44);
     `)
   }
-  group.add(new T.Mesh(geometry,material))
+  const ridge=new T.Mesh(geometry,material)
+  ridge.userData.inView=coastVisibility(ridge)
+  group.add(ridge)
   return group
 }

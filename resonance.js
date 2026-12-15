@@ -41,6 +41,9 @@ export function beginWake(s,contact){
   w.stock[card]--
   const windows=[0,1,2].map(i=>1+(((s.seed>>>i)+s.time+card+i)%(span-3)))
   w.run={card,span,windows,start:s.time,notes:[null,null,null]}
+  // Freeze public chart artwork when the scene starts. Replaying an input
+  // journal reproduces these anchors without saving any rendered frames.
+  if(contact)w.run.anchors=[{x:s.x,y:s.y},{x:contact.x,y:contact.y}]
   w.last=''
   if(!w.stock[card])w.card=Math.max(0,w.stock.findIndex(n=>n>0))
 }

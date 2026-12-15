@@ -1,0 +1,68 @@
+{
+  "sha256": "9231469b970ca709e43060a54a46ff05124c1b7a004720d63166db2bacc52993",
+  "chromium": "156.0.8078.79",
+  "subject": "Fjord",
+  "quality": "economy",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "samples": [
+    {
+      "file": "Fjord-economy-0.png",
+      "ms": 0,
+      "clock": "00:00",
+      "watch": "WATCHING FJORD · 11.64 KM FROM SABLE\nUnder way · Cargo liner",
+      "width": 480,
+      "height": 192,
+      "playing": true,
+      "rate": "1",
+      "sha256": "33eac617d505816ff47d30d11567ed34fa14fa568abb87a4833a58051783ece8"
+    },
+    {
+      "file": "Fjord-economy-1.png",
+      "ms": 250,
+      "clock": "00:00",
+      "watch": "WATCHING FJORD · 11.64 KM FROM SABLE\nUnder way · Cargo liner",
+      "width": 480,
+      "height": 192,
+      "playing": true,
+      "rate": "1",
+      "sha256": "20eb2c2e2ef7b3cee38d868e9e151bc0db66399e161f9a4c582f6688ee03c1c0"
+    },
+    {
+      "file": "Fjord-economy-2.png",
+      "ms": 500,
+      "clock": "00:00",
+      "watch": "WATCHING FJORD · 11.64 KM FROM SABLE\nUnder way · Cargo liner",
+      "width": 480,
+      "height": 192,
+      "playing": true,
+      "rate": "1",
+      "sha256": "b6781dad63f8fc28a5abba162969a0aba69ae1c4fe983429da18886babfffd37"
+    },
+    {
+      "file": "Fjord-economy-3.png",
+      "ms": 750,
+      "clock": "00:00",
+      "watch": "WATCHING FJORD · 11.64 KM FROM SABLE\nUnder way · Cargo liner",
+      "width": 480,
+      "height": 192,
+      "playing": true,
+      "rate": "1",
+      "sha256": "e9b962b52eb7b07cb1533a5e9141f12643cfb1912de6fdf36ba72fdf82b39a8d"
+    },
+    {
+      "file": "Fjord-economy-4.png",
+      "ms": 1000,
+      "clock": "00:01",
+      "watch": "WATCHING FJORD · 11.64 KM FROM SABLE\nUnder way · Cargo liner",
+      "width": 480,
+      "height": 192,
+      "playing": true,
+      "rate": "1",
+      "sha256": "17afd0ff9d8cacd94197d2160f1c7f7e9f19ab7599cf7211ad0121b9330c894d"
+    }
+  ],
+  "errors": []
+}

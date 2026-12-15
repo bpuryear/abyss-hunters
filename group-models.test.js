@@ -80,3 +80,37 @@ for(const [kind,length,beam,draft] of [
     mesh.material.dispose()
   })
 }
+
+for(const [kind,diameter,cables] of [['liner',.12,12],['bergen',.14,4]]){
+  test(kind+' omits only crane cables below a quarter pixel and restores the same index buffer',()=>{
+    const root=groupModel(kind),mesh=root.children[0],g=mesh.geometry
+    const index=g.index,original=index.array.slice(),threshold=.25/diameter
+    const detail=root.userData.setRiggingDetail
+    detail(threshold)
+    assert.equal(g.drawRange.count,Infinity)
+    detail(threshold-.001)
+    // Each seven-sided cylinder has two wall triangles and two cap
+    // triangles per segment. Check the removed vertices are on the cables.
+    const solid=index.count-cables*7*4*3
+    assert.deepEqual(g.drawRange,{start:0,count:solid})
+    for(const i of index.array.subarray(solid)){
+      const {position:p}=g.attributes
+      const x=Math.abs(p.getX(i)),y=p.getY(i),z=p.getZ(i)
+      if(kind==='liner'){
+        assert.ok(Math.abs(x-.6)<.061&&y>16.93&&y<24.07)
+        assert.ok([-28.5,-1.5,25.5].some(base=>z>=base-21.07&&z<=base+2.07))
+      }else{
+        assert.ok(Math.abs(x-1)<.071&&y>=13&&y<=18)
+        assert.ok(Math.min(Math.abs(z+6),Math.abs(z-34))<.071)
+      }
+    }
+    for(const ppm of [0,Infinity,threshold-.01,threshold+.01,Infinity]){
+      detail(ppm)
+      assert.equal(g.drawRange.count,ppm<threshold?solid:Infinity)
+    }
+    assert.equal(g.index,index)
+    assert.deepEqual(g.index.array,original)
+    g.dispose()
+    mesh.material.dispose()
+  })
+}

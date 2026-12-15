@@ -336,7 +336,19 @@ void main(){
  vec2 chartPos=worldWater(uv);
  float detail=rippleNoise(chartPos*1.8+t*.48);
  float farWater=smoothstep(65.,270.,distance(pos,cameraPosition));
- vec2 slope=h.yz+vec2(detail-.5,rippleNoise(chartPos*2.5-t*.47)-.5)*(.71-.52*farWater);
+ vec2 ripple=vec2(detail-.5,rippleNoise(chartPos*2.5-t*.47)-.5);
+ #ifndef DEEP_VIEW
+ // Estimate the water surface covered by one fragment, including foreshortening.
+ // Keep the displaced mesh and buoyancy phases intact. Suppress the smallest
+ // reflected facets first, before the nonlinear Fresnel and sunlight terms.
+ float unresolved=0.;
+ if(fastWater&&cameraPosition.y>=water){
+   float footprint=max(length(dFdx(uv)),length(dFdy(uv)));
+   unresolved=smoothstep(.15,1.35,footprint);
+   ripple*=1.-.78*unresolved;
+ }
+ #endif
+ vec2 slope=h.yz+ripple*(.71-.52*farWater);
  vec3 N=normalize(vec3(-slope.x,1.,-slope.y));
  vec3 r=reflect(d,N);
  float f=pow(1.-abs(dot(N,d)),4.);
@@ -394,11 +406,20 @@ void main(){
    // A broken dark band anchors the hull while bright wash remains local.
    c*=1.-contact*(.57-.38*detail);
    float streak=n(chartPos*vec2(.49,2.4)+t*.29);
+   if(fastWater){
+     // Replace isolated flecks with broader patches on the same moving crest.
+     // Keep the original waterline and wake breakup immediately beside ships.
+     float blend=unresolved*(1.-min(1.,contact+foam));
+     float patches=n(chartPos*vec2(.24,.48)+t*.14);
+     detail=mix(detail,.5+.42*(patches-.5),.72*blend);
+     streak=mix(streak,.5,.7*blend);
+   }
    float crest=smoothstep(.016,.155,h.w);
    float lace=detail+.21*(streak-.45)+foam*.85+crest*.28+max(0.,h.x-.65)*.11;
    float whitecap=smoothstep(.77,1.27,lace);
    vec3 lightDirection=normalize(vec3(-.55,.16,-.9));
-   float sparkle=pow(max(0.,dot(r,lightDirection)),235.)*(1.-storm);
+   float exponent=mix(235.,62.,unresolved);
+   float sparkle=pow(max(0.,dot(r,lightDirection)),exponent)*(exponent/235.)*(1.-storm);
    float scatter=max(0.,h.x)*pow(1.-max(0.,N.y),.55);
    c+=vec3(.018,.126,.117)*scatter+vec3(1.,.73,.49)*sparkle;
    c+=vec3(.012,.093,.098)*crest*smoothstep(-.35,1.9,h.x);
@@ -823,6 +844,7 @@ export function createOcean(canvas){
  const foam=departureFoam(scene)
  const trail=wakeTrail(scene)
  const contacts=new Map()
+ const eyePoint=new T.Vector3()
  const zero=new T.Vector2()
  const insert=new T.Group()
  scene.add(insert)
@@ -1069,6 +1091,20 @@ export function createOcean(canvas){
    camera.lookAt(origin.x-6*Math.sin(focusAngle)+shake*Math.cos(t*53),
      origin.y+(focus?.kind==='site'?9:3)+shake*Math.sin(t*61),origin.z-6*Math.cos(focusAngle))
    if(inWake)camera.lookAt(origin)
+   if(coast?.visible||traffic)camera.updateMatrixWorld()
+   if(coast?.visible&&!coast.children[0].userData.inView(camera)){
+     coast.visible=false
+     sky.renderOrder=2
+   }
+   if(traffic){
+     for(const ship of traffic){
+       const model=contacts.get(ship.id)
+       if(!model?.visible||!model.userData.setRiggingDetail)continue
+       const distance=-eyePoint.copy(model.position).applyMatrix4(camera.matrixWorldInverse).z
+       const ppm=light&&distance>0?.5*height*camera.projectionMatrix.elements[5]/distance:Infinity
+       model.userData.setRiggingDetail(ppm)
+     }
+   }
    rain(camera,t,s.storm,submerged,light)
    trail.draw(s,t,light,camera.position.y>depth)
    backdrop(renderer,camera,width,height,!force&&!frozen&&!render.nativeWater&&!eco)

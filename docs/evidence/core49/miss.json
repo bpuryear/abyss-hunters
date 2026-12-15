@@ -1,0 +1,55 @@
+{
+  "samples": [
+    {
+      "name": "expired-1",
+      "clock": "00:04 / 22:00",
+      "chart": true,
+      "live": true,
+      "segments": 4,
+      "notes": "0 of 3 beats earned. miss, next, next",
+      "text": "Echo · 32s\n0/3\n×\n2\n3\nBoth needed to hold\nMissed",
+      "clipped": []
+    },
+    {
+      "name": "expired-2",
+      "clock": "00:17 / 22:00",
+      "chart": true,
+      "live": true,
+      "segments": 17,
+      "notes": "0 of 3 beats earned. miss, miss, next",
+      "text": "Echo · 19s\n0/3\n×\n×\n3\nContact lost\nMissed",
+      "clipped": []
+    },
+    {
+      "name": "chart",
+      "clock": "00:18 / 22:00",
+      "chart": true,
+      "live": true,
+      "segments": 18,
+      "notes": "0 of 3 beats earned. miss, miss, next",
+      "text": "Echo · 18s\n0/3\n×\n×\n3\nContact lost\nMissed",
+      "clipped": []
+    },
+    {
+      "name": "expired-3",
+      "clock": "00:30 / 22:00",
+      "chart": true,
+      "live": true,
+      "segments": 30,
+      "notes": "0 of 3 beats earned. miss, miss, miss",
+      "text": "Echo · 6s\n0/3\n×\n×\n×\nContact lost\nMissed",
+      "clipped": []
+    },
+    {
+      "name": "aftermath",
+      "clock": "00:36 / 22:00",
+      "chart": false,
+      "live": false,
+      "segments": null,
+      "notes": "0 of 3 beats earned. miss, miss, miss",
+      "text": "Petrel · Miss / Echo · 0/3 · Lost contact",
+      "clipped": []
+    }
+  ],
+  "errors": []
+}

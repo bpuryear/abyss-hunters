@@ -1,6 +1,6 @@
 # Project Abyss
 
-**0.48 · Open ocean** is the default new encounter. The chart fits a 40 × 26 km area and the mission clock allows 22 minutes. Choose **Coastal drill** for the earlier short scenario. **Plan battle** offers both layouts. The green track projects six minutes, while the passage ETA in Open ocean looks through the deadline. **Next event** advances at 32× and pauses when the log changes or you arrive.
+**0.49 · Open ocean** is the default new encounter. The chart fits a 40 × 26 km area and the mission clock allows 22 minutes. Choose **Coastal drill** for the earlier short scenario. **Plan battle** offers both layouts. The green track projects six minutes, while the passage ETA in Open ocean looks through the deadline. **Next event** advances at 32× and pauses when the log changes or you arrive.
 
 Only in Open ocean, **Convoy** in External switches the camera to three civilian ships. Pick a name to follow it. On the chart, click the convoy or zoom to inspect individual ships. In encounter 1987, check near 03:20 to see Bergen struggling, Puffin matching its pace and Fjord slowing down. Click the grouped incident alert to pause at 1×. Click **Sable** to return. Camera changes leave your orders intact.
 
@@ -12,7 +12,11 @@ Compare encounters 97 and 197 in **Plan battle**. The nearer passage changes bet
 
 **Damage control** now pins the crew assignment and remaining time to the compartment. A separate color marks the room being inspected. Both crews are listed on Main when both have orders.
 
-**Contact challenge**. Open **Ammo** at lower left and select **Echo** for the new contact challenge. Press **W** for the underwater camera. At 1×, press **F** once in the bright band on each of three sweeps. Watch the brackets close around the vessel. Zero or one success means a miss, two advances the vessel by one damage stage and three by two. Echo never grants repair kits. Drift and Tide keep their support and pumping bonuses. Scene length varies from 18 to 36 seconds with opening distance. Older checkpoints keep their original layout.
+### Contact challenge
+
+Open **Ammo** at lower left and select **Echo** for the contact challenge. Press **W** for the underwater camera. At 1×, press **F** once in the bright band on each of three sweeps. Watch the brackets close around the vessel. Zero or one success means a miss, two advances the vessel by one damage stage and three by two.
+
+A cyan line on the chart and camera inset shows how far the timed scene has progressed. The line uses the positions at the start of the scene and disappears when it ends. The game returns to 1× as the scene begins. A bell marks the start of each bright band at 1×. Early, late and repeated presses are ignored. Fold orders with **O** to place the console above the chart. Opening either crew deck holds the clock during the challenge. Drift and Tide keep their support and pumping bonuses. Scene length varies from 18 to 36 seconds with opening distance. Older checkpoints keep their original layout.
 
 Choose **Single battle** for a live, repeatable Norwegian Sea encounter. It opens in External with a chart inset. **Space** pauses, **V** changes view, **O** folds orders and **Esc** lets you restart. Choose **Save battle** from Esc or **Save and leave** under Return to title. **Continue single battle** restores the last manual checkpoint paused on the chart. Press Space to continue. Patrols and campaigns keep their own saves. Use the same browser profile and file location. Private browsing, moving the HTML or clearing site data may lose access.
 
@@ -96,7 +100,7 @@ See [title](docs/evidence/v3/title.png), [chart](docs/evidence/v3/patrol.png), [
 
 After the recorder is aboard, choose **Divert to rescue** or return directly. Diverting sets an initial bearing and pauses for orders. Turn slowly, correct the heading and accelerate once aligned. Stop in the rescue area, wait for Wren to be on station and stay outside its 150 m circle. Surface for 90 seconds. On completion, order depth, course and speed to reach rendezvous. Both routes share the 45-minute deadline. The green prediction covers six minutes under current orders, with one dot per minute. It only checks charted banks.
 
-**Settings → Exterior graphics** saves one of four choices. Balanced keeps vessels at full resolution and draws the deep background at half width and height in motion. High keeps both layers at full resolution. Adaptive adjusts the moving view between 480 and 1,920 px wide within the native viewport limit, targeting 30 FPS. Pause to inspect at full resolution. Economy caps width at 480 px. Economy and the lowest two Adaptive steps simplify water detail. Photo mode restores full detail in every preset.
+**Settings → Exterior graphics** saves one of four choices. Balanced keeps vessels at full resolution and draws the deep background at half width and height in motion. High keeps both layers at full resolution. Adaptive adjusts the moving view between 480 and 1,920 px wide within the native viewport limit, targeting 30 FPS. Pause to inspect at full resolution. Economy caps width at 480 px. Economy and the lowest two Adaptive steps soften small wave reflections and hide crane wires narrower than a quarter of a rendered pixel. Photo mode restores full detail in every preset.
 
 **FPS and frame time** shows the last ten seconds of active play, with the 95th percentile, longest interval and current exterior buffer width. Switching views or pausing starts a fresh measurement. See [performance results](docs/PERFORMANCE.md). Save validation keeps the previous distinct manual checkpoint for fallback. See [save behavior](docs/SAVES.md).
 

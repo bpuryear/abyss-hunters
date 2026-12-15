@@ -117,7 +117,7 @@ export function damageSheet(s,live=false,deck='main'){
       if(bay.bad)choices.push(row(i,(bay.status==='Failed'?'Stabilize ':'Repair ')+bay.name,'60s stopped · 1 kit',!s.repairs))
     }
   }
-  return `<section id="damageSheet" data-deck="${deck}">
+  return `<section id="damageSheet" data-deck="${deck}" data-live="${live}">
     <div class="sheetLine"><strong>Sable · ${clock(s.time)}</strong><span>${support?'Main crew · '+(state==='Crew ready'?'Ready':state):state}</span><span>${s.repairs} kit${s.repairs===1?'':'s'} left</span><span>Boat water ${htmlLevel(current.level)} · ${current.trend}</span></div>
     <div class="cutawayScene">${diagram(modules(m),waterLevel(m)).replaceAll('watch-','sheet-')}</div>
     <div class="crewRail">${crewMarker(s,support,plan)}</div>
@@ -125,7 +125,8 @@ export function damageSheet(s,live=false,deck='main'){
       ${rooms.map((bay,i)=>'<button disabled data-room="'+i+'" class="'+(bay.bad?'hurt':bay.assigned?'assigned':'')+(bay.leak?' linkedLeak':'')+'"><strong>'+bay.name+'</strong><span>'+bay.label+'</span></button>').join('')}
     </div>
     <div class="lens"><button disabled data-deck="main">Main deck</button><button disabled data-deck="support">Support deck</button><button disabled data-room="-1">Full cutaway</button><span class="inspectHint">Compartment plan</span></div>
-    <button class="sheetClock" data-act="sheetClock" disabled>Run 1×</button>
+    <button class="sheetClock" data-act="sheetClock" disabled ${s.battle?.wake?.run?'hidden':''}>Run 1×</button>
+    ${s.battle?.wake?.run?'<small>Pulse challenge paused · Back to helm to continue</small>':''}
     <div class="sheetForecast">
     ${support?supportForecast(s,live):`<div class="detailRow headings"><span>Crew orders</span><span>Cost</span><span>Water at ${clock(Math.min(s.deadline,s.time+60))}</span></div>
     <div class="detailRow"><strong>Current orders</strong><span>Main · ${state}${supportSummary(s)?'<br>Support · '+supportSummary(s):''}</span><span>${outcome(s)}</span></div>

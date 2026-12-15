@@ -466,3 +466,19 @@ After building offline, run `CHECK=1 node tools/water47.mjs`, `node tools/suppor
 - With the offline build, run `node tools/pair48.mjs` for [paired chart checks](evidence/core48/paired/chart.json). At 1280 × 720 and 100% or 120% UI scale, Open ocean 1987 started at 12.76 km from Bergen. At 00:20, the [moving chart](evidence/core48/paired/tracked-120.png) reported 12.77 km. Center and Hull scale ended paired follow, and pressing Frame both again restored the Patrol label positions. The initial clock wrapped at 120% and the final check enforces one line.
 - Run `node tools/inset48.mjs` for the [inset round trip](evidence/core48/paired/states.json). The first test used an invalid selector for a hidden canvas. After correction, a wheel gesture and four drag events in the inset left the full chart labels exactly where they started. Manual zoom on the full chart then disengaged tracking. The offline standalone check passed.
 - Run `node tools/pair-labels48.mjs` for the [caption sweep](evidence/core48/labels.json). This checks that both names and the correct separation are drawn, using estimated text widths. The browser checks above cover actual rendering. See PERFORMANCE.md for the moving-chart regression and cache fix. All 305 Node tests passed.
+
+## 0.49 · Following a run across views
+
+In the earlier chart a two-second response window could pass in 62.5 ms at 32×. The [reference review](SUBGAME_REVIEW.md) favored a visible handoff to normal speed with the same score on both stations. The first pass still placed a contact name under the endpoint, hid a ship under the folded score panel and let the failed-state bracket extend outside its track. Repositioning the name, reserving a 54 px row above the folded chart and bounding the bracket by its half-width resolved these cases.
+
+Chromium on Linux ran the offline build at 1280 × 720 using scripted player inputs and stepped time. In the Open ocean scenario each run switched from 32× to 1× at entry. The [chart](evidence/core49/chart.png) showed 18 elapsed line segments after 18 s of the 36 s scene. The [camera inset](evidence/core49/sonar.png) showed progress at 15 s. The estimate follows the timer between fixed opening symbols. The watch strip retains the result when the transient exterior banner clears.
+
+| Script | Recorded outcome | Evidence |
+|---|---|---|
+| `MISS=1 node tools/subgame49.mjs` | 0/3, Miss | [Banner](evidence/core49/miss.png) · [checks](evidence/core49/miss.json) |
+| `PARTIAL=1 node tools/subgame49.mjs` | 2/3, Damaged | [Banner](evidence/core49/partial.png) · [checks](evidence/core49/partial.json) |
+| `node tools/subgame49.mjs` | 3/3, Objective complete | [Banner](evidence/core49/aftermath.png) · [checks](evidence/core49/full.json) |
+
+The [audio test](evidence/core49/audio.json) checked scheduled Web Audio voices. This leaves listening quality and human response time open. The earlier candidate restored the paused challenge at 00:03 in tools/wake38.mjs. The journal tests compare a resumed run against uninterrupted play. See [graphics evidence](PERFORMANCE.md) and [independent model review](MODEL_REVIEW.md) for the parallel rendering work.
+
+The [folded chart](evidence/core49/folded.png) reserves a separate row above the map. A [main deck](evidence/core49/held-main.png) or [support deck](evidence/core49/held-support.png) visit holds the game at 00:02, then returns to the same prompt. The [fold checks](evidence/core49/fold.json) include live clock recovery after the scene. The final CSS pass moved the clearance warning clear of the timing panel. A synthetic warning verified vertical separation in the folded chart and exterior. The three outcome captures precede this CSS-only adjustment.

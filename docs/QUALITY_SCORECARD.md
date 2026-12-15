@@ -105,3 +105,9 @@ Two independent agents reviewed matched pairs of desktop stills with version lab
 ## 0.48 · Distance and context
 
 One independent reviewer saw two anonymous pairs at 1280 × 720. [Pair A chart](evidence/core48/paired/pair-100.png) and [exterior](evidence/core48/paired/inset.png) won for judging separation. Both show 12.76 km between Bergen and Sable. [Pair B chart](evidence/core48/previous/chart.png) won for situational awareness because both passages, hazards and the coast stayed visible. [B exterior](evidence/core48/previous/watch-bergen.png) lacked the distance. These are different chart modes from two internal builds. The result supports retaining the overview as default. No external comparison. The exterior inset still uses a grouped marker. At 120% the distance label remains relatively small.
+
+## 0.49 · Readability under time pressure
+
+The [game comparison](SUBGAME_REVIEW.md) informed the new score marks and timing controls. The first chart layout hid Tern under the folded console. A second pass moved the console above the canvas. At 1280 × 720 the [revised chart](evidence/core49/folded.png) keeps Tern visible. The [inset](evidence/core49/sonar.png) also separates the selected name from the cyan marker. This is internal review of a scripted encounter. Novice comprehension, preference against a reference game and audible feedback quality remain open.
+
+An independent anonymous comparison slightly favored Fjord in the revised Economy build and tied Bergen. See the [per-ship critique](MODEL_REVIEW.md). The short [software rendering check](PERFORMANCE.md) remains well below 30 FPS. No score increase.

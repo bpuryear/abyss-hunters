@@ -1,0 +1,65 @@
+{
+  "samples": [
+    {
+      "name": "ready",
+      "clock": "00:02 / 22:00",
+      "chart": true,
+      "live": true,
+      "segments": 2,
+      "notes": "0 of 3 beats earned. current, next, next",
+      "text": "Echo · 34s\n0/3\n1\n2\n3\n2 to hold · 3 for full lock\nPulse F",
+      "clipped": []
+    },
+    {
+      "name": "beat-1",
+      "clock": "00:02 / 22:00",
+      "chart": true,
+      "live": true,
+      "segments": 2,
+      "notes": "1 of 3 beats earned. hit, next, next",
+      "text": "Echo · 34s\n1/3\n✓\n2\n3\n1 more to hold · 2 for full\nPulse OK",
+      "clipped": []
+    },
+    {
+      "name": "sonar",
+      "clock": "00:15 / 22:00",
+      "chart": false,
+      "live": true,
+      "segments": 15,
+      "notes": "1 of 3 beats earned. hit, current, next",
+      "text": "Echo · 21s\n1/3\n✓\n2\n3\n1 more to hold · 2 for full\nPulse F",
+      "clipped": []
+    },
+    {
+      "name": "beat-2",
+      "clock": "00:15 / 22:00",
+      "chart": false,
+      "live": true,
+      "segments": 15,
+      "notes": "2 of 3 beats earned. hit, hit, next",
+      "text": "Echo · 21s\n2/3\n✓\n✓\n3\nHeld · 1 for full lock\nPulse OK",
+      "clipped": []
+    },
+    {
+      "name": "chart",
+      "clock": "00:18 / 22:00",
+      "chart": true,
+      "live": true,
+      "segments": 18,
+      "notes": "2 of 3 beats earned. hit, hit, next",
+      "text": "Echo · 18s\n2/3\n✓\n✓\n3\nHeld · 1 for full lock\nPulse OK",
+      "clipped": []
+    },
+    {
+      "name": "aftermath",
+      "clock": "00:36 / 22:00",
+      "chart": false,
+      "live": false,
+      "segments": null,
+      "notes": "2 of 3 beats earned. hit, hit, miss",
+      "text": "Petrel · Damaged / Echo · 2/3 · Track held",
+      "clipped": []
+    }
+  ],
+  "errors": []
+}

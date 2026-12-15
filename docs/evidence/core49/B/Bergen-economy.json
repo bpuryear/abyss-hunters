@@ -1,0 +1,68 @@
+{
+  "sha256": "9231469b970ca709e43060a54a46ff05124c1b7a004720d63166db2bacc52993",
+  "chromium": "156.0.8078.79",
+  "subject": "Bergen",
+  "quality": "economy",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "samples": [
+    {
+      "file": "Bergen-economy-0.png",
+      "ms": 0,
+      "clock": "00:00",
+      "watch": "WATCHING BERGEN · 12.76 KM FROM SABLE\nUnder way · Cargo liner",
+      "width": 480,
+      "height": 192,
+      "playing": true,
+      "rate": "1",
+      "sha256": "29c9b661fd5372dbb81db020db71b204cf9c723dfd98c4f2be09eb14cd7b772f"
+    },
+    {
+      "file": "Bergen-economy-1.png",
+      "ms": 250,
+      "clock": "00:00",
+      "watch": "WATCHING BERGEN · 12.76 KM FROM SABLE\nUnder way · Cargo liner",
+      "width": 480,
+      "height": 192,
+      "playing": true,
+      "rate": "1",
+      "sha256": "745ba781ffe6742de86d11f9604ed5bd61b0894dc1b902d3ddcd2cb3b8029f1f"
+    },
+    {
+      "file": "Bergen-economy-2.png",
+      "ms": 500,
+      "clock": "00:00",
+      "watch": "WATCHING BERGEN · 12.76 KM FROM SABLE\nUnder way · Cargo liner",
+      "width": 480,
+      "height": 192,
+      "playing": true,
+      "rate": "1",
+      "sha256": "5684ed9d7840bf8422515c35994e3d4715620f35dc8ee534693b2797e0ce4dc8"
+    },
+    {
+      "file": "Bergen-economy-3.png",
+      "ms": 750,
+      "clock": "00:00",
+      "watch": "WATCHING BERGEN · 12.76 KM FROM SABLE\nUnder way · Cargo liner",
+      "width": 480,
+      "height": 192,
+      "playing": true,
+      "rate": "1",
+      "sha256": "3661ded640129e076e51fa2f79dade7078d16d7ffdd227be8779c760837235a4"
+    },
+    {
+      "file": "Bergen-economy-4.png",
+      "ms": 1000,
+      "clock": "00:01",
+      "watch": "WATCHING BERGEN · 12.76 KM FROM SABLE\nUnder way · Cargo liner",
+      "width": 480,
+      "height": 192,
+      "playing": true,
+      "rate": "1",
+      "sha256": "da49058273c6f0db31b7cae8d77310d67768d6847c9732241b9e89234284d055"
+    }
+  ],
+  "errors": []
+}

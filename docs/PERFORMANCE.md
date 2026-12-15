@@ -103,3 +103,21 @@ The first version of Frame both recalculated the fit each tick. A tiny change to
 Use the commands in tools/pair-cost48.mjs to compare [before](evidence/core48/pair-before48.json) and [after](evidence/core48/pair-after48.json). Same chart source, Bergen at 978 × 510, 21 warmup ticks. The Node canvas stub omits rasterization, forecasts and GPU work.
 
 For [browser before](evidence/core48/before-cache.json) and [browser after](evidence/core48/paired/terrain.json), run tools/pair48.mjs with each offline build. The earlier candidate uses terrain.js from d1b1e3a and the same new paired chart. On Chromium under Linux, 1280 × 720 at 120% UI, the probe times the map transform through the first drawImage submission on each of 20 distinct advancing game seconds at 4×. Each build ran once. Timing resolution matters at the lower end. This cannot establish end-to-end FPS, visual smoothness or M2 performance.
+
+## 0.49 · Economy water at 1×
+
+Both ships show fewer small bright patches and slightly less frame-to-frame change. The tradeoff is softer fine detail. Local contrast fell 7.6% on Fjord and 6.1% on Bergen. The wider tonal range changed by less than 0.4% on either ship.
+
+| Foreground water | [Fjord baseline](evidence/core49/B/water.json) | [Fjord candidate](evidence/core49/A/water.json) | Bergen baseline | Bergen candidate |
+|---|---:|---:|---:|---:|
+| Isolated highlights per frame | 26.2 | 16.0 | 21.0 | 15.6 |
+| Luma spread, p90 − p10 | 66.38 | 66.17 | 68.21 | 68.11 |
+| Mean absolute step between adjacent pixels | 2.67 | 2.47 | 2.88 | 2.70 |
+| Mean absolute change over 250 ms | 10.90 | 10.63 | 11.50 | 11.20 |
+| Pixels changing by more than 64 levels | 0.714% | 0.581% | 1.077% | 0.927% |
+
+Five frames per ship cover one second on a stepped browser clock. The crop spans x 368–1263 and y 352–505 in the 1280 × 720 HUD. Highlights are groups of 1–20 connected pixels at or above 140 on a 0–255 luma scale, excluding groups touching the crop edge. Waves, camera movement and rain contribute to the differences, so the counts alone cannot establish less flicker.
+
+A separate live **Fjord** run on Linux Chromium 156 with SwiftShader measured [4.48 callbacks/s](evidence/core49/B/convoy-economy.json) and [4.80 callbacks/s](evidence/core49/A/convoy-economy.json) at a 480 × 192 drawing buffer. Median intervals went from 208.4 to 199.9 ms and p95 from 500.0 to 383.3 ms. One run per build includes browser scheduling. Both fall short of 30 FPS. Bergen timing and M2 performance remain unverified.
+
+The baseline used build `9231469b`. Candidate screenshots used `55b066ec` and timing used `0cbcad51`. Both candidates shared the water renderer. To repeat, set BUILD and OUT per build, run `node tools/water49.mjs` for each SUBJECT (Fjord and Bergen), then `python3 tools/water-metrics49.py "$OUT"`. Time separately with `SCENE=convoy QUALITY=economy WARMUP=10 SAMPLES=30 node tools/frames45.mjs`.

@@ -1,6 +1,11 @@
 import * as T from 'three'
 import {deckShade,merchantPaint} from './merchant-paint.js'
 
+// Keep the persistent callback independent of the model builder's scratch arrays.
+function riggingDetail(geometry,solidCount,diameter){
+  return pixelsPerMetre=>geometry.setDrawRange(0,pixelsPerMetre*diameter<.25?solidCount:Infinity)
+}
+
 // Civil traffic, metres from the waterline. One vertex-coloured draw per boat.
 export function groupModel(kind){
   const tug=kind==='tug',bergen=kind==='bergen'
@@ -55,6 +60,14 @@ export function groupModel(kind){
     const from=v(...a),to=v(...b),axis=to.clone().sub(from)
     const g=new T.CylinderGeometry(r,r,axis.length(),7)
     part(g,c,...from.lerp(to,.5).toArray(),new T.Quaternion().setFromUnitVectors(v(0,1,0),axis.normalize()))
+  }
+  // Keep the original vertices. Only crane cable indices move to the tail,
+  // so masking unresolved strands needs neither a second mesh nor uploads.
+  const rigging=[],cableDiameter=bergen?.14:.12
+  function cable(a,b){
+    const start=indices.length
+    line(dark,cableDiameter/2,a,b)
+    rigging.push(...indices.splice(start))
   }
   const stations=[[-1,0,1],[-.96,.24,.82],[-.89,.56,.49],[-.78,.81,.12],[-.66,.94,0],
     [-.5,1,0],[.52,1,0],[.75,.96,0],[.92,.8,0],[.98,.62,0],[1,.42,0]]
@@ -270,7 +283,7 @@ export function groupModel(kind){
       box(steel,0,19.4,z,5,1.18,4.2)
       box(ochre,-6,16.1,z,2.2,2.1,2.8)
       box(pane,-6,16.37,z,2.3,1,2.88)
-      for(const x of [-1,1])line(dark,.07,[x,18,z],[x,13,z])
+      for(const x of [-1,1])cable([x,18,z],[x,13,z])
       box(orange,0,13,z,3,.6,1)
     }
     box(cream,0,8.8,61,14,3.6,11)
@@ -323,8 +336,8 @@ export function groupModel(kind){
       line(ochre,.5,[0,16,z],[0,22,z-21])
       line(ochre,.37,[0,17,z+1],[0,24,z+1])
       for(const side of [-.6,.6]){
-        line(dark,.06,[side,24,z+1],[side,22,z-21])
-        line(dark,.06,[side,24,z+1],[side,17,z+2])
+        cable([side,24,z+1],[side,22,z-21])
+        cable([side,24,z+1],[side,17,z+2])
       }
     }
     for(let i=0;i<5;i++){
@@ -349,6 +362,10 @@ export function groupModel(kind){
   }
   cube.dispose()
   const g=new T.BufferGeometry()
+  if(rigging.length){
+    root.userData.setRiggingDetail=riggingDetail(g,indices.length,cableDiameter)
+    indices.push(...rigging)
+  }
   g.setIndex(indices)
   for(const [name,a] of [['position',pos],['normal',normals],['color',colors]])
     g.setAttribute(name,new T.Float32BufferAttribute(a,3))
