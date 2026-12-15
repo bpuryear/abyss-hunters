@@ -1,5 +1,7 @@
 # Open risks
 
+- 0.182 Near the surface the camera can still cross into air. At steep elevations, low follow responds slowly to further upward movement. Test shallows, rapid zoom and kept photo poses during extended play.
+
 - 0.181 The lower hull still has little visible detail. A vertical orbit drag can lift the camera above water and obscure Sable. Check long play, different depths, light transitions and M2 performance.
 
 - 0.180 Special views and damage can switch the HUD abruptly. The opening order could wrap its seconds suffix until 0.181. Test long orders and readability during live play.

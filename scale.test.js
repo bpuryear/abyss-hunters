@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {orbitDistance,gridSpacing,submergedOrbit} from './scale.js'
+import {orbitDistance,gridSpacing,followPitch,submergedOrbit} from './scale.js'
 import {fleets,regions} from './regions.js'
 import {historical} from './historical.js'
 
@@ -45,4 +45,22 @@ test('submerged orbit preserves zoom stops, wheel direction and waterline distan
     const delta=submergedOrbit(105,d-1)-submergedOrbit(105,d)
     assert.ok(delta>=0&&delta<2)
   }
+})
+
+test('low follow orbit keeps a submerged subject in view across zoom and aspect ratios',()=>{
+  for(const water of [14,15,16,17,24,36.84,70,124,230]){
+    for(const radius of [70,89,105,156,220,420]){
+      let last=-2
+      for(let i=-130;i<=130;i++){
+        const pitch=followPitch(i/100,radius,water)
+        assert.ok(pitch>last)
+        assert.ok(water-radius*Math.sin(pitch)>10)
+        last=pitch
+      }
+    }
+  }
+  assert.equal(followPitch(.105,89,36.84),.105)
+  assert.equal(followPitch(-.3,105,30),-.3)
+  assert.equal(followPitch(1,105,8),1)
+  assert.equal(followPitch(.8,89,112),.8)
 })

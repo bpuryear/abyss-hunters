@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.182 · [Camera continuity](ORBIT182.md)** · The low regional follow view eases upward orbit under the surface. Photo mode starts from the displayed elevation.
+
 **0.181 · [Underwater light](LIGHT181.md)** · Midwater color, wave reflections and Sable’s underwater highlight changed. No geometry or simulation change.
 
 **0.180 · [Corner instruments](BRIDGE180.md)** · Regional own-boat exterior has a saved layout preference and a camera direction scale.

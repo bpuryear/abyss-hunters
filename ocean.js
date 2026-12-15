@@ -12,7 +12,7 @@ import {sinkingDepth} from './playback.js'
 import {waterBackdrop} from './water-backdrop.js'
 import {marineSnow} from './marine-snow.js'
 import {plumeOffsets} from './breach.js'
-import {orbitDistance,submergedOrbit} from './scale.js'
+import {orbitDistance,followPitch,submergedOrbit} from './scale.js'
 import {wakeTrail} from './wake.js'
 import {frontNorth,roughWater,extraSea} from './rough-water.js'
 import {floatPose,seaShader as swell} from './float.js'
@@ -991,6 +991,7 @@ export function createOcean(canvas){
  canvas.addEventListener('lostpointercapture',()=>drag=null)
  canvas.addEventListener('pointermove',ev=>{
    if(!drag)return
+   if(autoElevation&&Number.isFinite(baseElevation))el=e=baseElevation
    autoElevation=false
    a-=(ev.clientX-drag.clientX)*.006
    e=T.MathUtils.clamp(e+(ev.clientY-drag.clientY)*.006,-1.3,1.3)
@@ -1012,7 +1013,7 @@ export function createOcean(canvas){
  const origin=new T.Vector3(),target=new T.Vector3()
  let transit=0,focusAngle=0,sunkAt=null,previousTime=-1,effects,previousSubject
  let previousOffset=-1
- let cached='',cut=false,lastMotion,baseElevation
+ let cached='',cut=false,lastMotion,baseElevation,followElevation
  function render(s,t,eco=false,focusId=null,sidebar=0,wall=t,force=false,frozen=false,chartWidth=0,history,fraction=0,motion={azimuth:0,elevation:0,zoom:1},inWake=false,poseFraction=fraction){
 
    const w=canvas.clientWidth,h=canvas.clientHeight
@@ -1075,7 +1076,7 @@ export function createOcean(canvas){
      az=a;el=e;rad=r;focusAngle=angle
      // A contact can disappear while the simulation clock is paused.
      const publicIds=s.contacts?.filter(publicTrack).map(c=>c.id).join(',')
-     const key=[bed?.id,publicIds,singleLock?.id,group?.x,group?.y,group?.radius,light,fraction,poseFraction,autoElevation,lowOrbit,bluewater,inWake,b?.wake?.run?.start,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
+     const key=[bed?.id,publicIds,singleLock?.id,group?.x,group?.y,group?.radius,light,fraction,poseFraction,render.followBoat,autoElevation,lowOrbit,bluewater,inWake,b?.wake?.run?.start,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
      if(!force&&cached===key)return
      cached=key
    }else cached=''
@@ -1090,9 +1091,14 @@ export function createOcean(canvas){
    const elevation=autoElevation&&depth-origin.y>8?-.055:el
    baseElevation=elevation
    lastMotion=motion
-   camera.position.setFromSphericalCoords(orbit*motion.zoom*Math.max(1,1.62*h/Math.max(1,w-sidebar-chartWidth)),Math.PI/2-elevation-motion.elevation,az+focusAngle+motion.azimuth+.025*Math.sin(t*.24))
+   const viewRadius=orbit*motion.zoom*Math.max(1,1.62*h/Math.max(1,w-sidebar-chartWidth))
+   const liftCamera=(focus?.kind==='site'?8:3)+.46*Math.cos(t*.36)
+   const pitch=ownLow&&render.followBoat&&!transit?
+     followPitch(elevation,viewRadius,depth-origin.y-liftCamera):elevation
+   followElevation=pitch!==elevation?pitch:undefined
+   camera.position.setFromSphericalCoords(viewRadius,Math.PI/2-pitch-motion.elevation,az+focusAngle+motion.azimuth+.025*Math.sin(t*.24))
    camera.position.add(origin)
-   camera.position.y+=(focus?.kind==='site'?8:3)+.46*Math.cos(t*.36)
+   camera.position.y+=liftCamera
    // The same animated artwork is visible in free orbit and the event camera.
    const run=b?.wake?.run
    if(run){
@@ -1361,8 +1367,10 @@ export function createOcean(canvas){
  }
  let savedOrbit
  render.photo=(on,keep)=>{
-   if(on)savedOrbit={a,e,r,az,el,rad,autoElevation,lowOrbit}
-   else if(keep)savedOrbit=null
+   if(on){
+     savedOrbit={a,e,r,az,el,rad,autoElevation,lowOrbit}
+     if(followElevation!==undefined)el=e=followElevation
+   }else if(keep)savedOrbit=null
    else if(savedOrbit){
      ;({a,e,r,az,el,rad,autoElevation,lowOrbit}=savedOrbit)
      savedOrbit=null
@@ -1390,6 +1398,7 @@ export function createOcean(canvas){
  render.sample=trail.sample
  render.reset=()=>{
    savedOrbit=null
+   followElevation=undefined
    sharedOrbit=false
    trail.reset()
    cut=false

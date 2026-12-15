@@ -36,3 +36,17 @@ export function submergedOrbit(radius,depth){
   const weight=Math.min(1,Math.max(0,(radius-64)/41))
   return 1.1*radius-27*weight*(1-Math.max(0,radius-105)/119)*t*t*(3-2*t)
 }
+
+// Ease the upper part of the low orbit under the wave surface. Compress
+// the displayed pitch only, so a reverse drag returns to the original pose.
+export function followPitch(angle,radius,waterAbovePivot){
+  if(angle<=0||waterAbovePivot<=8||waterAbovePivot>=radius+10.5)return angle
+  const ceiling=Math.asin(Math.max(0,waterAbovePivot-10.5)/radius)
+  const bend=Math.min(.15,ceiling*.5)
+  const start=ceiling-bend
+  if(angle<=start)return angle
+  const rise=angle-start
+  const limited=start+rise*bend/(rise+bend)
+  const t=Math.min(1,(waterAbovePivot-8)/6)
+  return angle+(limited-angle)*t*t*(3-2*t)
+}

@@ -1,0 +1,34 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "drag": {
+    "x": 120,
+    "y": 55
+  },
+  "sha256": "a92928d8db95c2079387cb06d61ef69573b57ac64d07a10914b71ad4ac78e602",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "initial": {
+    "angle": "274°",
+    "clock": "00:00 / 22:00",
+    "paused": true,
+    "bytes": 90663
+  },
+  "orbit": {
+    "angle": "316°",
+    "clock": "00:00 / 22:00",
+    "paused": true,
+    "bytes": 89503
+  },
+  "photoRoundTrip": true,
+  "returned": {
+    "angle": "274°",
+    "clock": "00:00 / 22:00",
+    "paused": true,
+    "bytes": 90305
+  },
+  "returnErrorDegrees": 0,
+  "passed": true
+}

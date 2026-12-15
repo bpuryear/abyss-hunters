@@ -1587,6 +1587,7 @@ function drawSea(wall,force=false){
     }
   }
   render.closeFrame=closeFrame
+  render.followBoat=external&&!photo&&!shot&&!formation&&!closeFrame&&!inWake()
   render.fixedFrame=fixedFrame
   if(rejoining){
     render.fixedFrame=resumeFormation(rejoining.frame,pose.battle.convoy.members,free,height,wall-rejoining.wall)

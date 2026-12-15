@@ -2114,3 +2114,7 @@ A current could pin the boat after a shore stop. Rolling the whole pose back blo
 ## 0.181 · Underwater light and exterior orders
 
 [Paired review](LIGHT181.md). Linux Chromium ran the final offline build without script errors or external requests. 943 tests passed. On the final artifact, a 120 px horizontal camera drag changed 274° to 316° while paused at 00:00. The [three-size interaction run](evidence/core181/controls/report.json) exercised the identical UI on the first shader trial, including the 036° to 037° helm order, panels, view changes and saved layouts. Only the renderer changed after that run. Keep this separate from the final two-angle result.
+
+## 0.182 · Following the boat
+
+[Camera comparison](ORBIT182.md). Linux Chromium returned 274° → 316° → 274° with a paused Photo mode round trip on both standalone versions. The 0.181 middle frame lost the boat. In 0.182 Sable remains visible. The suite passed 944 tests including 14,094 pitch samples across radii and depths. Standalone smoke passed. Match scale takeover was reviewed in code only. No sustained M2 measurement.

@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.182 · [Low follow camera](docs/ORBIT182.md)** · In Open ocean, drag to look down on the submerged boat. P opens a free camera. Escape returns.
+
 **0.181 · [Underwater light](docs/LIGHT181.md)** · Compare the water column and hull finish at two camera angles in Open ocean.
 
 **0.180 · [Corner instruments](docs/BRIDGE180.md)** · Start Open ocean. Shift+O switches between full and corner instruments. V switches between chart and exterior.
