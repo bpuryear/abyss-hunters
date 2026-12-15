@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.171 · [Recent events](EVENTS171.md)** · The sidebar shares the Watch log timeline and links to the recorded depth at each event. Reports remain in their original journals.
+
 **0.170 · [Exit names](EXITS170.md)** · Standalone patrols use the same exit names across journal versions. Replays keep the original numerical route identifiers. Breakwater snapshots migrate exact legacy names before validation.
 
 **0.169 · [Depth forecast](DEPTH_AHEAD.md)** · Y toggles a six-minute profile in the regional sandbox. The new controls are local to the view. Journals are unchanged.

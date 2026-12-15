@@ -72,3 +72,17 @@
 #watchHistory #allLog .laterReport::before{content:attr(data-stamp) " ↑";color:#9dafa9;white-space:nowrap}
 #watchHistory #allLog .laterReport{grid-template-columns:7ch minmax(0,1fr)}
 #crewRecord table{white-space:nowrap}
+
+#game.single #history[data-recent] div[data-time]{
+  cursor:pointer;color:#cedbd5;position:relative;
+  grid-template-columns:47px minmax(0,1fr);padding-right:15px;gap:5px;
+}
+#history[data-recent] div[data-time]::after{
+  content:"›";position:absolute;right:2px;top:50%;transform:translateY(-50%);
+  font:18px var(--display);color:#97b5ad;
+}
+#game.single #history[data-recent] div.atClock{color:#ffdf9f}
+#game.single #history[data-recent] div.atClock::before{color:#f0bc6f}
+#game.single #history[data-recent] div:is(:hover,:focus-visible){
+  background:#263f3f;outline:1px solid #81b4a4;outline-offset:-1px
+}

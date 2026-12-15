@@ -14,7 +14,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bi
 const report={sha256:createHash('sha256').update(body).digest('hex'),chromium:browser.version(),seed:1987,baseline,cases:[],errors:[]}
 
 async function run(width,duty){
-  const height=width===1280?720:1080
+  const height=Number(process.env.HEIGHT||(width===1280?720:1080))
   const p=await browser.newPage({viewport:{width,height}})
   const sample={width,height,duty,events:[],captures:[]}
   report.cases.push(sample)
@@ -81,6 +81,7 @@ async function run(width,duty){
   }
   await click('[data-act=planner]')
   await click('[data-size=crossing]',true)
+  await p.fill('#encounterNumber',String(report.seed))
   await click('[data-duty='+duty+']',true)
   await click('[data-helm=auto]',true)
   await click('[data-route=outer]',true)
@@ -110,6 +111,7 @@ async function run(width,duty){
   assert.ok(log.dialog)
   if(!baseline){
     assert.equal(log.cursor,'180')
+    assert.equal(await p.evaluate(()=>document.activeElement.id),'logClock')
     assert.doesNotMatch(log.dialog,/Hunt Petrel/)
     assert.ok(await p.isVisible('#history div[data-stamp="03:00"]'))
     async function inspectGraph(time){

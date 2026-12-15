@@ -1,0 +1,27 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "3b45b6f1ab60af52f66a54e1c425ac8255a69d75ef7ac85482419d3449286f85",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "switched",
+    "watch"
+  ],
+  "errors": [],
+  "baseline": true,
+  "seed": 1987,
+  "chart": {
+    "clock": "00:00 / 22:00",
+    "report": "Return route changed to East exit.",
+    "history": "Return route changed to East exit.",
+    "hint": "PAUSED · Click open water to preview heading · Space resumes",
+    "copies": 2
+  },
+  "watch": {
+    "clock": "00:00 / 22:00",
+    "text": "Return route changed to East exit.\nPatrol started."
+  },
+  "passed": true
+}

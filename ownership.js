@@ -13,8 +13,8 @@ export function mountOwnership(watch,center){
   center.append(caption)
   const title=center.title
   const survey=mountSurvey()
-  return (battle,external,remote,wake,s)=>{
-    survey(s)
+  return (battle,external,remote,wake,s,inSidebar)=>{
+    survey(s,inSidebar)
     back.hidden=!external||!battle||!remote
     const mode=!battle?'':wake?'event':remote?'observer':'own'
     if(watch.dataset.mode!==mode)watch.dataset.mode=mode
@@ -56,7 +56,7 @@ function mountSurvey(){
   for(const button of buttons)button.onclick=()=>{
     document.dispatchEvent(new CustomEvent('surveyStation',{detail:button.textContent}))
   }
-  return s=>{
+  return (s,inSidebar)=>{
     const b=s?.battle
     panel.hidden=!b?.survey164
     if(panel.hidden)return
@@ -68,6 +68,9 @@ function mountSurvey(){
     if(progress.textContent!==label)progress.textContent=label
     const message=remaining?observation.station+(b.reports166?' · N to advance':' · In progress'):
       b.discovery||(b.reports166?'Choose a station for a report':'Choose a station for a 12 s report')
+    // Completed reports already appear in the timestamped chart history.
+    const archived=!!(inSidebar&&b.reports166&&b.discovery&&b.discovery!=='All reports received'&&!remaining)
+    if(report.hidden!==archived)report.hidden=archived
     if(report.textContent!==message)report.textContent=message
     for(const button of buttons){
       const disabled=!!observation||complete||!!s.result

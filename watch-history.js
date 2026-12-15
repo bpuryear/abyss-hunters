@@ -3,7 +3,7 @@ import {depthInterval} from './depth-interval.js'
 import {depthStrip} from './depth-strip.js'
 import {clock} from './operations.js'
 
-// Build once per open. Never insert contact events into the saved patrol log.
+// Shared by the sidebar and the full log. Never insert contact events into the saved patrol log.
 export function watchEntries(state,last){
   const reports=state.battle?.reports166
   if(!reports)return {lines:state.log,times:state.logTimes}
@@ -18,7 +18,7 @@ export function watchEntries(state,last){
   return {lines:visible.map(e=>e.line),times:visible.map(e=>e.time)}
 }
 
-export function watchHistory(show,rows,state,frames,paused,rate,seeking){
+export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialTime){
   const last=frames.length-1
   const {lines,times}=watchEntries(state,last)
   const changes=crewChanges(frames)
@@ -127,6 +127,8 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking){
     list.scrollTop=0
     range.focus()
   }
-  select(last)
+  const time=Number.isInteger(initialTime)&&initialTime>=0&&initialTime<=last?initialTime:last
+  select(time)
+  if(time!==last)list.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'})
   range.focus({preventScroll:true})
 }

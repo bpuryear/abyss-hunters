@@ -1,5 +1,7 @@
 # Open risks
 
+- 0.171 Sidebar history uses the available order panel space. At 720p only the latest row is shown, and it can require scrolling with the depth profile open. Keyboard focus stays on the row position as new events arrive. The pause banner can repeat the reason for a stop.
+
 - 0.170 The route audit covers return destinations. Older pilot and convoy briefings still use compact terms such as “hold” and “pilot”. Named operations and the separate trip to the patrol area retain some uses of “passage”.
 
 - 0.169 The profile samples the simulated boat at three positions each second. The model can still intersect steep slopes. In the Norway grounding check the static hull overlapped by about 10 cm. The graph assumes current orders and can end early on loss.

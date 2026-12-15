@@ -1,0 +1,171 @@
+{
+  "sha256": "4fe611d307c8c0fd53280410d4d68609a49f1fc73e07596fec626515cb8092db",
+  "chromium": "156.0.8078.79",
+  "seed": 1987,
+  "baseline": false,
+  "cases": [
+    {
+      "width": 1280,
+      "height": 720,
+      "duty": "berth",
+      "events": [
+        [
+          "01:00",
+          "PAUSED · Bergen under way · Stay within 900 m of start at 03:00."
+        ],
+        [
+          "02:12",
+          "PAUSED · Bergen reports engine trouble."
+        ],
+        [
+          "02:14",
+          "PAUSED · Bergen crossed the line · Stay within 900 m at 03:00."
+        ],
+        [
+          "03:00",
+          "PAUSED · Watch transferred to Bergen · Return via West exit."
+        ]
+      ],
+      "captures": [
+        {
+          "name": "chart",
+          "clipped": [],
+          "clock": "03:00",
+          "paused": true,
+          "chart": true,
+          "speed": "0",
+          "depth": "25",
+          "actual": "25 m",
+          "objective": "Bergen watch complete · West exit · 8574 m to circle · hold inside for 12 s",
+          "report": "Watch transferred to Bergen · Return via West exit.",
+          "hint": "PAUSED · Watch transferred to Bergen · Return via West exit.",
+          "dialog": "",
+          "review": false,
+          "overflow": null
+        },
+        {
+          "name": "log",
+          "clipped": [],
+          "clock": "03:00",
+          "paused": true,
+          "chart": true,
+          "speed": "0",
+          "depth": "25",
+          "actual": "25 m",
+          "cursor": "180",
+          "objective": "Bergen watch complete · West exit · 8574 m to circle · hold inside for 12 s",
+          "report": "Watch transferred to Bergen · Return via West exit.",
+          "hint": "PAUSED · Watch transferred to Bergen · Return via West exit.",
+          "dialog": "Watch log\nMove left\nExpand\nSABLE　/　DEPTH RECORD\nPAUSED 03:00 · 25 M\n0 m\n25 m\n50 m\n75 m\n00:00\n01:00\n02:00\n03:00\nReview 03:00\nActual 25 m\nOrdered 25 m\n0.0 kn　·　341°　·　Water 0%\nLatest\nFirst sample 01:01\nReached 01:45\nREPORTS\nNEWEST FIRST · KEEPS LAST 32\nWatch transferred to Bergen · Return via West exit.\nBergen crossed the line · Stay within 900 m at 03:00.\nBergen reports engine trouble.\nBergen under way · Stay within 900 m of start at 03:00.\nBergen watch · Check sailing at 01:00.\nSelect a report to review depth. Orders appear one second later.\nClose · Stay paused",
+          "review": false,
+          "overflow": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "side",
+          "clipped": [],
+          "clock": "03:00",
+          "paused": true,
+          "chart": true,
+          "speed": "0",
+          "depth": "25",
+          "actual": "25 m",
+          "cursor": "75",
+          "objective": "Bergen watch complete · West exit · 8574 m to circle · hold inside for 12 s",
+          "report": "Watch transferred to Bergen · Return via West exit.",
+          "hint": "PAUSED · Watch transferred to Bergen · Return via West exit.",
+          "dialog": "Watch log\nMove left\nExpand\nSABLE　/　DEPTH RECORD\nPAUSED 03:00 · 25 M\n0 m\n25 m\n50 m\n75 m\n00:00\n01:00\n02:00\n03:00\nReview 01:15\nActual 55 m\nOrdered 25 m\n8.5 kn　·　341°　·　Water 0%\nLatest\nFirst sample 01:01\nReached 01:45\nREPORTS\nNEWEST FIRST · KEEPS LAST 32\nWatch transferred to Bergen · Return via West exit.\nBergen crossed the line · Stay within 900 m at 03:00.\nBergen reports engine trouble.\nBergen under way · Stay within 900 m of start at 03:00.\nBergen watch · Check sailing at 01:00.\nSelect a report to review depth. Orders appear one second later.\nClose · Stay paused",
+          "review": false,
+          "overflow": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "wide",
+          "clipped": [],
+          "clock": "03:00",
+          "paused": true,
+          "chart": true,
+          "speed": "0",
+          "depth": "25",
+          "actual": "25 m",
+          "cursor": "75",
+          "objective": "Bergen watch complete · West exit · 8574 m to circle · hold inside for 12 s",
+          "report": "Watch transferred to Bergen · Return via West exit.",
+          "hint": "PAUSED · Watch transferred to Bergen · Return via West exit.",
+          "dialog": "Watch log\nMove left\nCompact\nSABLE　/　DEPTH RECORD\nPAUSED 03:00 · 25 M\n0 m\n25 m\n50 m\n75 m\n00:00\n00:30\n01:00\n01:30\n02:00\n02:30\n03:00\nReview 01:15\nActual 55 m\nOrdered 25 m\n8.5 kn　·　341°　·　Water 0%\nLatest\nFirst sample 01:01\nReached 01:45\nREPORTS\nNEWEST FIRST · KEEPS LAST 32\nWatch transferred to Bergen · Return via West exit.\nBergen crossed the line · Stay within 900 m at 03:00.\nBergen reports engine trouble.\nBergen under way · Stay within 900 m of start at 03:00.\nBergen watch · Check sailing at 01:00.\nSelect a report to review depth. Orders appear one second later.\nClose · Stay paused",
+          "review": false,
+          "overflow": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "minute",
+          "clipped": [],
+          "clock": "03:00",
+          "paused": true,
+          "chart": true,
+          "speed": "0",
+          "depth": "25",
+          "actual": "25 m",
+          "cursor": "60",
+          "objective": "Bergen watch complete · West exit · 8574 m to circle · hold inside for 12 s",
+          "report": "Watch transferred to Bergen · Return via West exit.",
+          "hint": "PAUSED · Watch transferred to Bergen · Return via West exit.",
+          "dialog": "Watch log\nMove left\nExpand\nSABLE　/　DEPTH RECORD\nPAUSED 03:00 · 25 M\n0 m\n25 m\n50 m\n75 m\n00:00\n01:00\n02:00\n03:00\nReview 01:00\nActual 70 m\nOrdered 70 m\n16.0 kn　·　341°　·　Water 0%\nLatest\nFirst sample 00:01\nReached 00:32\nREPORTS\nNEWEST FIRST · KEEPS LAST 32\nWatch transferred to Bergen · Return via West exit.\nBergen crossed the line · Stay within 900 m at 03:00.\nBergen reports engine trouble.\nBergen under way · Stay within 900 m of start at 03:00.\nBergen watch · Check sailing at 01:00.\nSelect a report to review depth. Orders appear one second later.\nClose · Stay paused",
+          "review": false,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      ],
+      "entries": [
+        [
+          180,
+          "Watch transferred to Bergen · Return via West exit."
+        ],
+        [
+          134,
+          "Bergen crossed the line · Stay within 900 m at 03:00."
+        ],
+        [
+          132,
+          "Bergen reports engine trouble."
+        ],
+        [
+          60,
+          "Bergen under way · Stay within 900 m of start at 03:00."
+        ],
+        [
+          0,
+          "Bergen watch · Check sailing at 01:00."
+        ]
+      ],
+      "selected": {
+        "clipped": [],
+        "clock": "03:00",
+        "paused": true,
+        "chart": true,
+        "speed": "0",
+        "depth": "25",
+        "actual": "25 m",
+        "cursor": "132",
+        "objective": "Bergen watch complete · West exit · 8574 m to circle · hold inside for 12 s",
+        "report": "Watch transferred to Bergen · Return via West exit.",
+        "hint": "PAUSED · Watch transferred to Bergen · Return via West exit.",
+        "dialog": "Watch log\nMove left\nExpand\nSABLE　/　DEPTH RECORD\nPAUSED 03:00 · 25 M\n0 m\n25 m\n50 m\n75 m\n00:00\n01:00\n02:00\n03:00\nReview 02:12\nActual 25 m\nOrdered 25 m\n0.0 kn　·　341°　·　Water 0%\nLatest\nFirst sample 01:01\nReached 01:45\nREPORTS\nNEWEST FIRST · KEEPS LAST 32\nWatch transferred to Bergen · Return via West exit.\nBergen crossed the line · Stay within 900 m at 03:00.\nBergen reports engine trouble.\nBergen under way · Stay within 900 m of start at 03:00.\nBergen watch · Check sailing at 01:00.\nSelect a report to review depth. Orders appear one second later.\nClose · Stay paused",
+        "review": false,
+        "overflow": [
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "errors": []
+}

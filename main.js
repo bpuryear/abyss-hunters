@@ -21,6 +21,7 @@ import {drawDeparture} from './ocean-choice.js'
 import {convoyImpact} from './convoy-impact.js'
 import {isPilot} from './permit104.js'
 import './watch-history.css'
+import {mountRecent} from './recent-watch.js'
 import {watchHistory} from './watch-history.js'
 import './slot-offer.css'
 import {offerMarkup,bookingDue} from './slot-offer.js'
@@ -600,7 +601,7 @@ function view(useSea,keepPlot=false){
   act('external').classList.toggle('active',external)
   act('chart').setAttribute('aria-pressed',String(!external))
   act('external').setAttribute('aria-pressed',String(external))
-  if(switching&&prior?.tagName==='BUTTON'&&!prior.getClientRects().length&&!panel.open)
+  if(switching&&prior?.matches('button,[role=button]')&&!prior.getClientRects().length&&!panel.open)
     act(external?'external':'chart').focus({preventScroll:true})
 }
 let seeking=false,stopReason=''
@@ -715,6 +716,7 @@ function rows(el,lines,limit=lines.length,times=lines===s.log?s.logTimes:null){
       :message)
   }
 }
+const updateRecent=mountRecent($('history'),rows,time=>actions.log(time))
 const groupWatch=$('groupWatch')
 const tags=new Map([...$('formationLabels').querySelectorAll('[data-ship]')].map(el=>[el.dataset.ship,el]))
 function placeRuler(scale){
@@ -942,7 +944,7 @@ function refresh(){
     }
     $('objective').textContent=b.ended?'Secure the gold sector before time runs out.':
       'Contest '+s.goal.name+' and keep Sable afloat. Hold the sector when '+b.rival+' goes down.'
-    $('report').textContent=incidentText(b.report)
+    updateCell($('report'),incidentText(b.report)??'')
     const line=$('race')
     line.hidden=!b.race||b.sunk
     if(!line.hidden){
@@ -1039,7 +1041,7 @@ function refresh(){
   const registerPanel=act('roster').parentElement
   registerPanel.hidden=!!s.battle?.assigned
   if(!registerPanel.hidden)updateContacts()
-  rows($('history'),s.log,8)
+  const recorded=updateRecent(s)
   $('hintText').textContent=(paused?'PAUSED · Space to resume'+(s.damage?' · ':''):'')+(s.damage||
     (paused?'':external?'Drag to orbit   ·   Scroll to zoom':'Click to steer   ·   Drag to pan   ·   Scroll to zoom'))
   if(s.single&&paused&&!external&&!s.damage)$('hintText').textContent='PAUSED · Click open water to preview heading · Space resumes'
@@ -1053,7 +1055,9 @@ function refresh(){
       $('hintText').textContent+=external?' · Orders to Sable':' · V to watch '+subjectName(s,focusId)
     }
   }
-  $('report').hidden=!!(s.battle?.report==='Patrol started.')||!!(s.single&&!external&&paused&&stopReason&&!plotting&&
+  // Compact and exterior views have no sidebar history. Keep their incident strip.
+  const inSidebar=s.single&&!external&&!$('game').classList.contains('folded')&&innerHeight>=700
+  $('report').hidden=(inSidebar&&recorded)||!!(s.battle?.report==='Patrol started.')||!!(s.single&&!external&&paused&&stopReason&&!plotting&&
     $('report').textContent===incidentText(stopReason))
   const incident=!plotting&&convoyStop()
   act('incidentReport').hidden=!incident||external
@@ -1098,7 +1102,7 @@ function refresh(){
       $('hintText').textContent='1× · '+s.followNotice.text
   }
   updateWake(s,$,act,paused,inWake())
-  updateOwnership(!!s.battle,external,!!s.battle&&(!!chartSubject()||inWake()||formation),inWake(),s)
+  updateOwnership(!!s.battle,external,!!s.battle&&(!!chartSubject()||inWake()||formation),inWake(),s,inSidebar)
   updateHelm(s,projection)
   updateAhead(s,photo)
   if(!$('map').hidden){
@@ -1810,8 +1814,8 @@ const actions={
   },
   records,
   watchHistory:()=>actions.log(),
-  log:()=>{
-    if(s.single)return watchHistory(show,rows,s,review,paused,rate,seeking)
+  log:time=>{
+    if(s.single)return watchHistory(show,rows,s,review,paused,rate,seeking,time)
     show('Watch log','<div id="allLog"></div>');rows($('allLog'),s.log)},
   roster:()=>{$('trackBody').hidden=!$('trackBody').hidden},
   common:()=>{

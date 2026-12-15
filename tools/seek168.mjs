@@ -76,12 +76,29 @@ try{
       assert.equal(stop,t)
       assert.equal(await p.locator('#unitList button').count(),count)
     }
+    if(process.env.RECENT){
+      const row=p.locator('#history [data-time]').first()
+      assert.equal(await row.getAttribute('data-time'),'204')
+      assert.match(await row.innerText(),/expired/i)
+      assert.equal(await p.isVisible('#report'),false)
+      assert.equal(await p.isVisible('#surveyStations output'),false)
+      await row.press('Enter')
+      assert.equal(await p.inputValue('#logClock'),'204')
+      await p.keyboard.press('Escape')
+      await tick(125)
+    }
     await p.keyboard.press('k')
     await tick(250)
     assert.ok(await p.isVisible('#watchHistory'))
     log.entries=await p.locator('#allLog > *').evaluateAll(rows=>rows.map(row=>({
       time:Number(row.dataset.time),text:row.innerText
     })))
+    if(process.env.RECENT){
+      log.preview=await p.locator('#history [data-time]').evaluateAll(rows=>rows.map(r=>({
+        time:Number(r.dataset.time),text:r.textContent
+      })))
+      assert.deepEqual(log.preview,log.entries.slice(0,8))
+    }
     await shot('watchLog')
     const row=p.locator('#allLog [data-time="12"]').first()
     await row.focus()
