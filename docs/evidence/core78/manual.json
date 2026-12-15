@@ -1,0 +1,785 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "070e5473006d95b9dd085316ddfab62c09762362b7985594376f517e40f57edb",
+  "steps": [
+    {
+      "name": "plan",
+      "clock": "",
+      "visibleButtons": [
+        "Open ocean",
+        "Convoy crossing",
+        "Coastal drill",
+        "Manual · 9 kn",
+        "Auto · 16 kn",
+        "Calm\n#145",
+        "Settled\n#197",
+        "Gale\n#92",
+        "Random",
+        "North passage\n330 m radius · 16:53",
+        "Outer reach\n290 m radius · 14:40",
+        "Standard\n2 kits · 60s",
+        "Extra hands\n1 kit · 90s",
+        "Extra stores\n3 kits · 30s",
+        "Back",
+        "Passage trial",
+        "Begin battle"
+      ]
+    },
+    {
+      "name": "warning",
+      "clock": "06:06 / 22:00",
+      "visibleButtons": [
+        "Patrol menu (Esc)",
+        "Chart",
+        "External",
+        "Panel",
+        "Combat [C]",
+        "Damage [D]\nMain · Ready",
+        "Support available\nCrew 60s left",
+        "Brief",
+        "Pause or resume (Space)",
+        "Next event",
+        "1×",
+        "2×",
+        "4×",
+        "8×",
+        "16×",
+        "32×",
+        "Add waypoint",
+        "Convoy [I]",
+        "Coast",
+        "Patrol",
+        "Hull scale",
+        "+",
+        "−",
+        "Follow Sable",
+        "Release helm assistance",
+        "◆ Petrel\nVictor III\n15.80 km",
+        "Kelda\nBoris Chilikin\n16.87 km",
+        "Skeld\nKola wharf\n18.96 km",
+        "Tern\nKrivak I\n13.96 km",
+        "Transit\nOberon\n4.26 km",
+        "Fire torpedo · Petrel · 6 left",
+        "WATCH LOG\n＋",
+        "SABLE · HULL\nLEAKING\nLeaking · speed limited\nDrive !\nHelm\nTrim\nWater !",
+        "AMMO · 6\nDrift × 3",
+        "TORPEDOES\n6 aboard",
+        "Camera · Auto",
+        "Compare routes",
+        "−",
+        "+",
+        "Compact · H",
+        "−",
+        "+",
+        "16 kn cruise",
+        "−",
+        "+",
+        "Pump · 4 kn",
+        "Repair · 2 left"
+      ],
+      "chart": {
+        "lane": "◆ OUTER REACH\nClear now · Bergen approaching",
+        "helm": "N\nE\nS\nW\nHEADING\n357°\nSet 357°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n5 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 8% · Rising\nPump · 4 kn\nRepair · 2 left",
+        "clock": "06:06 / 22:00"
+      },
+      "alert": "PAUSED · Bergen within 1.8 km of Outer reach · Compare routes"
+    }
+  ],
+  "errors": [],
+  "seed": 163,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "plan": "Auto · 16 kn · Reach circle ~14:44\nCalm · 22:00 limit · North closed 14:30–15:42.\nAfter the objective, hold Outer reach for 12 s.\nConvoy traffic can reset an Outer reach hold.",
+  "checkpoint": [
+    4,
+    163,
+    366,
+    [
+      [
+        0,
+        "crossing",
+        1,
+        "auto"
+      ]
+    ],
+    2382363602
+  ],
+  "manual": [
+    {
+      "clock": "06:07",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:08",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:09",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:10",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:11",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:12",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:13",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:14",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:15",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:16",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:17",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:18",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:19",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:20",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:21",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:22",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:23",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:24",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:25",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:26",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:27",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:28",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:29",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:30",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:31",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:32",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:33",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:34",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:35",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:36",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:37",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:38",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:39",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:40",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:41",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:42",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:43",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:44",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:45",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:46",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:47",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:49",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:50",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:51",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:52",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:53",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:54",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:55",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "clock": "06:56",
+      "paused": false,
+      "rate": "32",
+      "seeking": false,
+      "alert": "Click to steer · Drag to pan · Scroll to zoom"
+    }
+  ],
+  "next": [
+    {
+      "clock": "06:07",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:08",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:09",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:10",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:11",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:12",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:13",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:14",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:15",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:16",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:17",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:18",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:19",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:20",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:21",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:22",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:23",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:24",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:25",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:26",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:27",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:28",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:29",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:30",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:31",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:32",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:33",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:34",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:35",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:36",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:37",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:38",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:39",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:40",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:41",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:42",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:43",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:44",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:45",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:46",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:47",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:49",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:50",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:51",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:52",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:53",
+      "paused": false,
+      "rate": "32",
+      "seeking": true,
+      "alert": "32× · Running to next event · N to stop"
+    },
+    {
+      "clock": "06:54",
+      "paused": true,
+      "rate": "1",
+      "seeking": false,
+      "alert": "PAUSED · Fjord finished yielding · Compare routes"
+    }
+  ]
+}

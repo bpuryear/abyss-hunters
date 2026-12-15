@@ -43,19 +43,20 @@ export function passageMarkup(s,{current,alternate,speed,lossAt}){
   const duration=Math.abs(difference)
   const delta=duration?(duration>=60?Math.floor(duration/60)+' min ':'')+duration%60+' s '+(difference>0?'later':'earlier'):'Same entry time'
   function timing({schedule,entry,eta,finish,late,noWindow}){
-    const {windows,unknown}=schedule
+    const {windows,unknown,delay}=schedule
     const pct=time=>100*Math.max(0,Math.min(1,(time-s.time)/Math.max(1,s.deadline-s.time)))
     const bars=windows.map(w=>'<i style="left:'+pct(w.start)+'%;width:'+(pct(w.end)-pct(w.start))+'%"></i>').join('')
     const pin=finish?'<b style="left:'+pct(finish)+'%"></b>':''
     const track='<span class="holdTrack" aria-hidden="true">'+bars+pin+'</span>'
     const convoy=windows.filter(w=>w.source==='Convoy')
     const notes=convoy.map(w=>'Convoy est. '+(w.start===s.time?'now':clock(w.start))+'–'+(w.end>s.deadline?'limit':clock(w.end)))
+    if(delay)notes.unshift(delay.name+' may yield at '+clock(delay.start))
+    if(unknown)notes.push('Convoy timing uncertain')
     if(eta&&convoy.some(w=>s.time+eta>=w.start&&s.time+eta<w.end)&&entry!=='On station')
       notes.push('Convoy at entry')
     if(noWindow){
       if(!late&&entry!=='No entry')notes.push('No full hold on this course')
-    }else if(unknown)notes.push('Convoy timing uncertain')
-    else{
+    }else if(!unknown){
       if(schedule.outer&&!convoy.length)notes.push('No convoy crossing expected')
       notes.push((lossAt<=finish?'◆ Hold after hull loss · ':'◆ Possible finish ')+clock(finish))
     }

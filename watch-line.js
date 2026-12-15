@@ -35,6 +35,8 @@ export function laneReadout(s,lane){
       const prior=sternAt(ship,1)
       const gate=t.alternate,gap=bergenGap(s)
       const change=gap+gate.radius-Math.hypot(prior.x-gate.x,prior.y-gate.y)
+      const delayed=s.battle.convoy.members.find(v=>v.job==='Yielding')
+      if(delayed)return {title,text:'Clear now · '+delayed.name+' yielding',inbound:true}
       const motion=!s.time||Math.abs(change)<.01?'':change<0?' approaching':' moving away'
       const distance=gap<1?'Less than 1 m':Math.ceil(gap)+' m'
       return {title,text:'Clear now · Bergen'+(motion||' nearby'),detail:distance+' from the circle edge'}

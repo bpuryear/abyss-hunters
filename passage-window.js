@@ -1,5 +1,22 @@
+import {scheduledTraffic} from './bluewater.js'
 import {moveConvoy} from './convoy.js'
 import {bergenNear,convoyAtOuter} from './traffic.js'
+
+// Next event can resume planning once the last active delay has ended.
+// Check the public jobs on each tick without running the route projection.
+function interrupted(v){
+  return v.job==='Yielding'||v.job==='Engine trouble'||v.job==='Matching pace'
+}
+
+export function yieldNearOuter(s){
+  if(!bergenNear(s))return
+  return s.battle.convoy.members.find(v=>v.job==='Yielding')?.name
+}
+
+export function resumedOutlook(s,previous){
+  if(!previous||!bergenNear(s)||s.battle.convoy.members.some(interrupted))return
+  return previous+' finished yielding · Compare routes'
+}
 
 // Continue the charted lanes and normal station keeping from public poses.
 // Do not copy the seed, service clock, history, or other vessels into the
@@ -8,14 +25,18 @@ export function civilianWindow(s){
   const {convoy,traffic}=s.battle
   if(!bergenNear(s)&&!convoyAtOuter(s))return
   const gate=traffic.alternate
-  const members=convoy.members.map(({id,kind,x,y,heading,speed,job})=>({id,kind,x,y,heading,speed,job}))
-  if(members.some(v=>['Yielding','Engine trouble','Matching pace'].includes(v.job)))return {uncertain:true}
+  const members=convoy.members.map(({id,name,kind,x,y,heading,speed,job})=>({id,name,kind,x,y,heading,speed,job}))
+  if(members.some(interrupted))return {uncertain:true}
   const group={west:convoy.west,north:convoy.north,members,delay:0,service:0,
     history:Object.fromEntries(members.map(v=>[v.id,[{time:s.time,job:v.job}]]))}
   const windows=[]
-  let active
+  let active,delay
   for(let t=s.time;t<=s.deadline;t++){
-    if(t>s.time)moveConvoy(group,t)
+    if(t>s.time)moveConvoy(group,t,scheduledTraffic(traffic,t))
+    if(!delay){
+      const ship=members.find(v=>v.job==='Yielding')
+      if(ship)delay={name:ship.name,start:t}
+    }
     const occupied=members.some(v=>Math.hypot(v.x-gate.x,v.y-gate.y)<=gate.radius)
     if(occupied&&!active){
       active={start:t,end:s.deadline+1,source:'Convoy'}
@@ -26,7 +47,7 @@ export function civilianWindow(s){
     }
     if(members.every(v=>v.y>gate.y+gate.radius))break
   }
-  return {windows}
+  return {windows,delay}
 }
 
 export function passageWindows(s){
@@ -37,7 +58,7 @@ export function passageWindows(s){
   if(!outer&&t.opens>s.time)windows.push({start:t.closes,end:t.opens,source:'Transit'})
   if(sweep&&!sweep.done&&sweep.clear>s.time&&sweep.lane===(outer?'alternate':'main'))
     windows.push({start:sweep.enter,end:sweep.clear,source:'Tern'})
-  return {windows,outer,unknown:outer&&!estimate?.windows}
+  return {windows,outer,delay:estimate?.delay,unknown:outer&&!estimate?.windows}
 }
 
 // Count the same post-helm ticks as the passage rule. This tests physical

@@ -23,13 +23,27 @@ export function enableCrossing(s,legacy=false){
 export function crossingTraffic(s){
   const traffic=s.contacts.filter(v=>v.loss!==2&&(v.kind==='ship'||v.role==='Traffic'))
   const transit=traffic.find(v=>v.role==='Traffic')
-  // Reserve the scheduled crossing and its southern approach for two minutes.
-  if(transit)for(let dt=5;dt<=120;dt+=5){
-    const p={heading:transit.heading}
-    moveTransit(p,s.battle.traffic,s.time+dt)
+  if(transit)reserveTransit(traffic,s.battle.traffic,s.time,transit.heading)
+  return traffic
+}
+
+// Both the live convoy and the planner use the published transit timetable.
+// Only the live simulation has other traffic on the same lanes.
+function reserveTransit(traffic,plan,time,heading){
+  for(let dt=5;dt<=120;dt+=5){
+    const p={heading}
+    moveTransit(p,plan,time+dt)
     p.y-=55
     traffic.push(p)
   }
+}
+
+export function scheduledTraffic(plan,time){
+  // Convoy crossing uses the eastbound transit on the first passage.
+  const transit={heading:90}
+  moveTransit(transit,plan,time)
+  const traffic=[transit]
+  reserveTransit(traffic,plan,time,transit.heading)
   return traffic
 }
 

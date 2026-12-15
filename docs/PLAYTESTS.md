@@ -944,3 +944,29 @@ node tools/verify76.mjs
 ```
 
 The [32 framing samples](evidence/core77/frame.json) covered 1280 × 720 and 1920 × 1080, including pan, zoom, folded layout and restoration after Escape. [118](evidence/core77/route118.json) passed cancellation, switching and reload. [145](evidence/core77/crossing.json) retained its mid-closure state on reload.
+
+## 0.78 · Scheduled transit
+
+At 06:06 in Convoy crossing 163, Outer reach, Standard, the [0.77 chart](evidence/core78/baseline/compare.png) predicted 12:55–13:59. The forecast omitted a two-minute transit reservation used by live civilian traffic. The [revised chart](evidence/core78/compare.png) uses the public timetable and predicts a possible yield at 06:20 and a closure at 13:24–14:30. Future engine trouble remains unknown.
+
+In Chromium, [timing became uncertain](evidence/core78/yield-compare.png) as Fjord yielded. Next event [stopped at 06:54](evidence/core78/next.png) when the last delay ended near Outer reach. [Comparing again](evidence/core78/updated.png) gave the same revised interval. [Reloading during the delay](evidence/core78/restored.png) reproduced the stop. A [separate test](evidence/core78/manual.json) kept manual 32× running through 06:56. The single review stop avoids two interruptions for the same delay. Existing arrival and report events have priority.
+
+The unattended boat sank at 13:15. In the [active run](evidence/core78/warning.json) I started the pumps at 06:54. [Entry at 13:24](evidence/core78/entry.png) and [clearance at 14:30](evidence/core78/clear.png) matched the forecast. This verifies one full crossing with intervention. Both route ETAs can still be unavailable at the current speed. The [145 replay](evidence/core78/crossing.json) retained its timing across a mid-closure save.
+
+[Before](evidence/core77/audit.json) and [after](evidence/core78/audit.json) cover encounters 0–255 without input after launch. From the first warning to session end, occupancy disagreements fell from 21 seconds, all in 163, to zero across 98,992 checked seconds. Five initial forecasts were uncertain. All runs ended before the deadline and 87 predicted entries lay beyond session end. This comparison measures observed traffic occupancy only. Player arrival accuracy, usability, competitive quality and M2 performance remain separate questions.
+
+434 tests passed. Standalone Chromium reported zero external requests and script errors. [33 legacy checks](evidence/core78/legacy.txt) and [37 journal checks](evidence/core78/verify.txt) passed.
+
+```sh
+npm test
+npm run build
+npm run offline
+node tools/standalone.js
+node tools/legacy51.mjs
+node tools/verify76.mjs
+node tools/audit77.mjs
+BASELINE=1 BUILD=../Abyss-0.77.0.html OUT=/tmp/old78 node tools/warning78.mjs
+OUT=/tmp/active78 node tools/warning78.mjs
+OUT=/tmp/manual78 node tools/manual78.mjs
+OUT=/tmp/cross78 node tools/cross71.mjs
+```

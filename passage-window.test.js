@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {startEncounter} from './planner.js'
 import {step,order} from './sim.js'
 import {comparePassages,passageMarkup} from './passage-review.js'
-import {holdWindow,civilianWindow,passageWindows} from './passage-window.js'
+import {holdWindow,civilianWindow,passageWindows,yieldNearOuter,resumedOutlook} from './passage-window.js'
 
 function crossing(seed,t=0,outer=true){
   const s=startEncounter(seed,outer,0,true,'crossing')
@@ -47,9 +47,11 @@ test('197 · a close pass can stay outside, and an earlier approach gives no pro
   assert.match(passageMarkup(s,plan),/No convoy crossing expected/)
 })
 
-test('163 · after an unforeseen yield the old crossing estimate is withdrawn',()=>{
+test('163 · public transit reservation delays entry and an active yield suspends the estimate',()=>{
   const s=crossing(163,366)
-  assert.equal(comparePassages(s).current.schedule.windows[0].start,775)
+  const estimated=comparePassages(s).current.schedule
+  assert.deepEqual(estimated.delay,{name:'Fjord',start:380})
+  assert.deepEqual(estimated.windows,[{start:804,end:870,source:'Convoy'}])
   for(let i=0;i<14;i++)step(s)
   const {current}=comparePassages(s)
   assert.equal(current.schedule.unknown,true)
@@ -121,4 +123,45 @@ test('145 · the available traffic window outlasts the boat under current floodi
   while(!s.result)step(s)
   assert.equal(s.time,review.lossAt)
   assert.equal(s.result,'loss')
+})
+
+test('163 · review returns exactly once after the yield, and live passage times agree with the timetable',()=>{
+  const s=crossing(163,366)
+  const preview=civilianWindow(s)
+  const stops=[]
+  let entry,clear
+  while(!s.result&&s.time<871){
+    const previous=yieldNearOuter(s)
+    step(s)
+    const message=resumedOutlook(s,previous)
+    if(message){
+      stops.push([s.time,message])
+      assert.deepEqual(civilianWindow(s).windows,preview.windows)
+      assert.equal(order(s,'pump'),true)
+    }
+    const gate=s.battle.traffic.alternate
+    const occupied=s.battle.convoy.members.some(v=>Math.hypot(v.x-gate.x,v.y-gate.y)<=gate.radius)
+    if(occupied)entry??=s.time
+    else if(entry)clear??=s.time
+  }
+  assert.deepEqual(stops,[[414,'Fjord finished yielding · Compare routes']])
+  assert.equal(s.time,871)
+  assert.deepEqual(preview.windows,[{start:entry,end:clear,source:'Convoy'}])
+})
+
+test('delays outside the approach and other ongoing interruptions do not announce a fresh estimate',()=>{
+  const s=crossing(163)
+  const [first]=s.battle.convoy.members
+  first.job='Yielding'
+  assert.equal(yieldNearOuter(s),undefined)
+  assert.equal(resumedOutlook(s,'Fjord'),undefined)
+  const near=crossing(163,380)
+  const previous=yieldNearOuter(near)
+  assert.equal(previous,'Fjord')
+  near.battle.convoy.members[0].job='Under way'
+  for(const job of ['Yielding','Engine trouble','Matching pace']){
+    near.battle.convoy.members[1].job=job
+    assert.equal(resumedOutlook(near,previous),undefined)
+    assert.equal(civilianWindow(near).uncertain,true)
+  }
 })

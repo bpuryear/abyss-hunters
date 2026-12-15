@@ -1,4 +1,5 @@
 import {formationGuide} from './formation.js'
+import {yieldNearOuter,resumedOutlook} from './passage-window.js'
 import {comparePassages,passageMarkup} from './passage-review.js'
 import {civilianReport,recentActivity,activity,trafficNotice} from './civilian-report.js'
 import {previewDetour,entryText} from './detour-preview.js'
@@ -1048,7 +1049,7 @@ function singleOrders(){
   const next=s.battle.secured?'Passage · '+returnState(s):'Then · '+hold
   return `<div class="briefLead">Sable · Norwegian Sea · 1987 <span>Clock held · ${clock(s.time)} / ${clock(s.deadline)}</span></div>
 <p><strong>Now · ${task}</strong><br>${next}</p>
-${s.battle.civilianCrossing?'<p>Convoy crossing · Outer reach needs 12 uninterrupted seconds. A civilian entering the circle resets your hold. Next event pauses when Bergen comes within 1.8 km of the circle. Compare routes previews a switch. Press I to check the convoy. Engine trouble varies by encounter. Retry repeats the same sailing.</p>':''}
+${s.battle.civilianCrossing?'<p>Convoy crossing · Outer reach needs 12 uninterrupted seconds. A civilian entering the circle resets your hold. Next event pauses when Bergen comes within 1.8 km of the circle and when a nearby traffic delay ends. Compare routes accounts for scheduled transit. A yielding convoy has no reliable crossing time. Compare routes previews a switch. Press I to check the convoy. Engine trouble varies by encounter. Retry repeats the same sailing.</p>':''}
 <p>You command Sable. Switching views keeps your orders. V changes view, Space pauses or resumes, O toggles the side panel, and H switches between compact and full helm controls.</p>
 <details><summary>Routes and timing</summary>
 <p>On Chart, Add waypoint plots W1 before your return passage. In Open ocean, review the projected entry time before confirming. Escape keeps the current course. The helm orders at least 16 kn. Adjust speed as needed. The helm turns for the passage when close to W1 or after a missed turn. W1 shows time until the turn. ETA gives projected circle entry on the battle clock under current conditions. Direct skips W1. Manual heading or switching passages clears it.</p>
@@ -1594,6 +1595,7 @@ window.onresize=()=>{if(s)refresh()}
 document.onvisibilitychange=()=>{meter.reset();adaptive.sample(performance.now(),false);if(document.hidden&&s&&!s.result){if(panel.open)drill?.hold();cancelSeek();if(photo)wasPaused=true;paused=true;refresh()}}
 function tick(){
   const outside=seeking&&!bergenNear(s)
+  const yielding=seeking&&yieldNearOuter(s)
   const phase=s.phase,danger=s.damage,d=distance(),entry=s.log[0]
   const held=suspended(s)
   const priorJob=s.battle?.support?.active
@@ -1629,9 +1631,10 @@ function tick(){
     const report=!prefs.convoyStops&&latest===convoyEvent(s.battle.convoy,s.time)?s.log[1]:latest
     const approach=outside&&bergenNear(s)
     const arrived=d>s.goal.radius&&inside(s)
-    if(seeking&&(entry!==report||arrived||approach)){
+    const resumed=resumedOutlook(s,yielding)
+    if(seeking&&(entry!==report||arrived||approach||resumed)){
       cancelSeek()
-      stopReason=entry!==report?report:arrived?'Arrived at '+s.goal.name:'Bergen within 1.8 km of Outer reach · Compare routes'
+      stopReason=entry!==report?report:arrived?'Arrived at '+s.goal.name:resumed||'Bergen within 1.8 km of Outer reach · Compare routes'
       paused=true
       acc=0
     }
