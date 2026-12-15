@@ -1,0 +1,310 @@
+{
+  "sha256": "af95ffac0dede17af3964e9f9977e26d548792aaaaf7bbd00a3449f44ac4f09c",
+  "chromium": "156.0.8078.79",
+  "viewport": {
+    "width": 1152,
+    "height": 720
+  },
+  "seed": 1987,
+  "method": "1x game clock, Playwright synthetic seconds, default Sable follow. Camera distance from local origin and vertical FOV read from WebGL uniforms. Helm and clearance are whole-tick UI values. Exterior pose interpolates one tick behind. No FPS claim.",
+  "runs": [
+    {
+      "region": 2,
+      "name": "shallow",
+      "frames": [
+        {
+          "file": "shallow-beam.jpg",
+          "bytes": 61814,
+          "time": "00:00 / 22:00",
+          "rate": "1×",
+          "paused": true,
+          "exterior": true,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "actual": [
+            "036°",
+            "9 kn",
+            "38 m"
+          ],
+          "underKeel": "Under keel 62 m",
+          "track": "Ground 030° · 9.7 kn",
+          "mode": "Sable · Manual helm",
+          "angle": "310°",
+          "fov": 46,
+          "distanceM": 90.304
+        },
+        {
+          "file": "shallow-turn.jpg",
+          "bytes": 59163,
+          "time": "00:06 / 22:00",
+          "rate": "1×",
+          "paused": false,
+          "exterior": true,
+          "orders": [
+            72,
+            9,
+            38
+          ],
+          "actual": [
+            "048°",
+            "9 kn",
+            "38 m"
+          ],
+          "underKeel": "Under keel 63 m",
+          "track": "Ground 041° · 9.5 kn",
+          "mode": "Sable · Manual helm",
+          "angle": "319°",
+          "fov": 46,
+          "distanceM": 90.154
+        },
+        {
+          "file": "shallow-quarter.jpg",
+          "bytes": 58475,
+          "time": "00:12 / 22:00",
+          "rate": "1×",
+          "paused": false,
+          "exterior": true,
+          "orders": [
+            72,
+            9,
+            38
+          ],
+          "actual": [
+            "060°",
+            "9 kn",
+            "38 m"
+          ],
+          "underKeel": "Under keel 64 m",
+          "track": "Ground 053° · 9.3 kn",
+          "mode": "Sable · Manual helm",
+          "angle": "296°",
+          "fov": 46,
+          "distanceM": 89.949
+        },
+        {
+          "file": "shallow-settled.jpg",
+          "bytes": 61155,
+          "time": "00:19 / 22:00",
+          "rate": "1×",
+          "paused": true,
+          "exterior": true,
+          "orders": [
+            72,
+            9,
+            38
+          ],
+          "actual": [
+            "072°",
+            "9 kn",
+            "38 m"
+          ],
+          "underKeel": "Under keel 65 m",
+          "track": "Ground 064° · 9.1 kn",
+          "mode": "Sable · Manual helm",
+          "angle": "312°",
+          "fov": 46,
+          "distanceM": 90.023
+        },
+        {
+          "file": "shallow-chart.jpg",
+          "bytes": 97937,
+          "time": "00:19 / 22:00",
+          "rate": "1×",
+          "paused": true,
+          "exterior": false,
+          "orders": [
+            72,
+            9,
+            38
+          ],
+          "actual": [
+            "072°",
+            "9 kn",
+            "38 m"
+          ],
+          "underKeel": "Under keel 65 m",
+          "track": "Ground 064° · 9.1 kn",
+          "mode": "Sable · Manual helm"
+        },
+        {
+          "file": "shallow-back.jpg",
+          "bytes": 61155,
+          "time": "00:19 / 22:00",
+          "rate": "1×",
+          "paused": true,
+          "exterior": true,
+          "orders": [
+            72,
+            9,
+            38
+          ],
+          "actual": [
+            "072°",
+            "9 kn",
+            "38 m"
+          ],
+          "underKeel": "Under keel 65 m",
+          "track": "Ground 064° · 9.1 kn",
+          "mode": "Sable · Manual helm",
+          "angle": "312°",
+          "fov": 46,
+          "distanceM": 90.023
+        }
+      ],
+      "location": "Norwegian Sea · 1987 · Area chart"
+    },
+    {
+      "region": 1,
+      "name": "deep",
+      "frames": [
+        {
+          "file": "deep-beam.jpg",
+          "bytes": 61459,
+          "time": "00:00 / 22:00",
+          "rate": "1×",
+          "paused": true,
+          "exterior": true,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "actual": [
+            "036°",
+            "9 kn",
+            "38 m"
+          ],
+          "underKeel": "Under keel 2156 m",
+          "track": "Ground 030° · 9.7 kn",
+          "mode": "Sable · Manual helm",
+          "angle": "310°",
+          "fov": 46,
+          "distanceM": 90.304
+        },
+        {
+          "file": "deep-turn.jpg",
+          "bytes": 59051,
+          "time": "00:06 / 22:00",
+          "rate": "1×",
+          "paused": false,
+          "exterior": true,
+          "orders": [
+            72,
+            9,
+            38
+          ],
+          "actual": [
+            "048°",
+            "9 kn",
+            "38 m"
+          ],
+          "underKeel": "Under keel 2148 m",
+          "track": "Ground 041° · 9.5 kn",
+          "mode": "Sable · Manual helm",
+          "angle": "319°",
+          "fov": 46,
+          "distanceM": 90.154
+        },
+        {
+          "file": "deep-quarter.jpg",
+          "bytes": 58795,
+          "time": "00:12 / 22:00",
+          "rate": "1×",
+          "paused": false,
+          "exterior": true,
+          "orders": [
+            72,
+            9,
+            38
+          ],
+          "actual": [
+            "060°",
+            "9 kn",
+            "38 m"
+          ],
+          "underKeel": "Under keel 2142 m",
+          "track": "Ground 053° · 9.3 kn",
+          "mode": "Sable · Manual helm",
+          "angle": "296°",
+          "fov": 46,
+          "distanceM": 89.949
+        },
+        {
+          "file": "deep-settled.jpg",
+          "bytes": 61557,
+          "time": "00:19 / 22:00",
+          "rate": "1×",
+          "paused": true,
+          "exterior": true,
+          "orders": [
+            72,
+            9,
+            38
+          ],
+          "actual": [
+            "072°",
+            "9 kn",
+            "38 m"
+          ],
+          "underKeel": "Under keel 2136 m",
+          "track": "Ground 064° · 9.1 kn",
+          "mode": "Sable · Manual helm",
+          "angle": "312°",
+          "fov": 46,
+          "distanceM": 90.023
+        },
+        {
+          "file": "deep-chart.jpg",
+          "bytes": 117517,
+          "time": "00:19 / 22:00",
+          "rate": "1×",
+          "paused": true,
+          "exterior": false,
+          "orders": [
+            72,
+            9,
+            38
+          ],
+          "actual": [
+            "072°",
+            "9 kn",
+            "38 m"
+          ],
+          "underKeel": "Under keel 2136 m",
+          "track": "Ground 064° · 9.1 kn",
+          "mode": "Sable · Manual helm"
+        },
+        {
+          "file": "deep-back.jpg",
+          "bytes": 61557,
+          "time": "00:19 / 22:00",
+          "rate": "1×",
+          "paused": true,
+          "exterior": true,
+          "orders": [
+            72,
+            9,
+            38
+          ],
+          "actual": [
+            "072°",
+            "9 kn",
+            "38 m"
+          ],
+          "underKeel": "Under keel 2136 m",
+          "track": "Ground 064° · 9.1 kn",
+          "mode": "Sable · Manual helm",
+          "angle": "312°",
+          "fov": 46,
+          "distanceM": 90.023
+        }
+      ],
+      "location": "Western Pacific · 1987 · Area chart"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
