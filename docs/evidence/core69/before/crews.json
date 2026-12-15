@@ -1,0 +1,163 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "cafb6919b6ec0b2960a1735b913e18b0e4307d1df52873b0352d7d803d7559b6",
+  "steps": [
+    {
+      "name": "Stand by",
+      "file": "stand-by.png",
+      "clock": "01:15",
+      "projection": "CREW ORDERS\nCOST\nWATER AT 02:15\nCurrent orders\nMain · Crew ready\n10% rising · Helm leaking\nSupport\nStand by\nWorkshop · 45s\nQuarters · 15s\nStores · 30s\n60s available\nSelect a job to compare paired orders\nSupport only\nKeep main orders\nSame as current orders\nStart pumps\n4 kn max · no kit\n0% holding · Helm leaking\nPatch Helm\n30s · 4 kn · 1 kit · only patch\n0% dry · sealed\nPeak 5% at 01:45\nRepair Helm\n60s stopped · 1 kit\n0% dry · sealed\n\nPaused. Estimates exclude new damage. One patch per battle. 18s to choose after resuming.",
+      "controls": [
+        {
+          "label": "pairSupport",
+          "disabled": false,
+          "y": 433.96875,
+          "visible": true
+        },
+        {
+          "label": "Support only",
+          "disabled": true,
+          "y": 474.46875,
+          "visible": true
+        },
+        {
+          "label": "Start pumps",
+          "disabled": false,
+          "y": 516.46875,
+          "visible": true
+        },
+        {
+          "label": "Patch Helm",
+          "disabled": false,
+          "y": 558.46875,
+          "visible": true
+        },
+        {
+          "label": "Repair Helm",
+          "disabled": false,
+          "y": 600.46875,
+          "visible": true
+        }
+      ],
+      "overflow": 0
+    },
+    {
+      "name": "Workshop",
+      "file": "workshop.png",
+      "clock": "01:15",
+      "projection": "CREW ORDERS\nCOST\nWATER AT 02:15\nCurrent orders\nMain · Crew ready\n10% rising · Helm leaking\nSupport\nStand by\nWorkshop · 45s\nQuarters · 15s\nStores · 30s\n15s left after work · No time for Stores\nNext order also assigns Workshop · +1 kit\nAssign Workshop only\nKeep main orders\n10% rising · Helm leaking · 3 kits\nStart pumps\n4 kn max · no kit\n0% holding · Helm leaking · 3 kits\nPatch Helm\n30s · 4 kn · 1 kit · only patch\n0% dry · sealed · 2 kits\nPeak 5% at 01:45\nRepair Helm\n60s stopped · 1 kit\n0% dry · sealed · 2 kits\n\nPaused. Estimates exclude new damage. One patch per battle. 18s to choose after resuming.",
+      "controls": [
+        {
+          "label": "pairSupport",
+          "disabled": false,
+          "y": 433.96875,
+          "visible": true
+        },
+        {
+          "label": "Assign Workshop only",
+          "disabled": false,
+          "y": 474.46875,
+          "visible": true
+        },
+        {
+          "label": "Start pumps",
+          "disabled": false,
+          "y": 516.46875,
+          "visible": true
+        },
+        {
+          "label": "Patch Helm",
+          "disabled": false,
+          "y": 558.46875,
+          "visible": true
+        },
+        {
+          "label": "Repair Helm",
+          "disabled": false,
+          "y": 600.46875,
+          "visible": true
+        }
+      ],
+      "overflow": 0
+    },
+    {
+      "name": "Quarters",
+      "file": "quarters.png",
+      "clock": "01:15",
+      "projection": "CREW ORDERS\nCOST\nWATER AT 02:15\nCurrent orders\nMain · Crew ready\n10% rising · Helm leaking\nSupport\nStand by\nWorkshop · 45s\nQuarters · 15s\nStores · 30s\n45s left after work\nNext order also assigns Quarters · Drain wettest\nAssign Quarters only\nKeep main orders\n7% rising · Helm leaking · 2 kits\nStart pumps\n4 kn max · no kit\n0% holding · Helm leaking · 2 kits · No water to drain\nPatch Helm\n30s · 4 kn · 1 kit · only patch\n0% dry · sealed · 1 kit\nPeak 2% at 01:45\nRepair Helm\n60s stopped · 1 kit\n0% dry · sealed · 1 kit · No water to drain\n\nPaused. Estimates exclude new damage. One patch per battle. 18s to choose after resuming.",
+      "controls": [
+        {
+          "label": "pairSupport",
+          "disabled": false,
+          "y": 433.96875,
+          "visible": true
+        },
+        {
+          "label": "Assign Quarters only",
+          "disabled": false,
+          "y": 474.46875,
+          "visible": true
+        },
+        {
+          "label": "Start pumps",
+          "disabled": false,
+          "y": 516.46875,
+          "visible": true
+        },
+        {
+          "label": "Patch Helm",
+          "disabled": false,
+          "y": 558.46875,
+          "visible": true
+        },
+        {
+          "label": "Repair Helm",
+          "disabled": false,
+          "y": 600.46875,
+          "visible": true
+        }
+      ],
+      "overflow": 0
+    },
+    {
+      "name": "Stores",
+      "file": "stores.png",
+      "clock": "01:15",
+      "projection": "CREW ORDERS\nCOST\nWATER AT 02:15\nCurrent orders\nMain · Crew ready\n10% rising · Helm leaking\nSupport\nStand by\nWorkshop · 45s\nQuarters · 15s\nStores · 30s\n30s left after work · No time for Workshop\nNext order also assigns Stores · Drain all rooms\nAssign Stores only\nKeep main orders\n5% rising · Helm leaking · 2 kits\nStart pumps\n4 kn max · no kit\n0% holding · Helm leaking · 2 kits · No water to drain\nPatch Helm\n30s · 4 kn · 1 kit · only patch\n0% dry · sealed · 1 kit\nPeak 4% at 01:44\nRepair Helm\n60s stopped · 1 kit\n0% dry · sealed · 1 kit · No water to drain\n\nPaused. Estimates exclude new damage. One patch per battle. 18s to choose after resuming.",
+      "controls": [
+        {
+          "label": "pairSupport",
+          "disabled": false,
+          "y": 433.96875,
+          "visible": true
+        },
+        {
+          "label": "Assign Stores only",
+          "disabled": false,
+          "y": 474.46875,
+          "visible": true
+        },
+        {
+          "label": "Start pumps",
+          "disabled": false,
+          "y": 516.46875,
+          "visible": true
+        },
+        {
+          "label": "Patch Helm",
+          "disabled": false,
+          "y": 558.46875,
+          "visible": true
+        },
+        {
+          "label": "Repair Helm",
+          "disabled": false,
+          "y": 600.46875,
+          "visible": true
+        }
+      ],
+      "overflow": 0
+    }
+  ],
+  "errors": []
+}

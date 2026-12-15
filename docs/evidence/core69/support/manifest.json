@@ -1,0 +1,45 @@
+{
+  "sha256": "17f7dfed4bcf0d7bd5c85e8fe37b7982e6ce6392a824738e41dc80d29616cba2",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "samples": [
+    {
+      "file": "main-falling.png",
+      "deck": "main",
+      "header": "Sable · 06:45\nPumping\n2 kits left\nBoat water 2% · falling",
+      "forecast": "CREW ORDERS\nCOST\nFORECAST AT 07:45\nCurrent orders\nMain · Pumping\n0% holding · Helm leaking\nSupport\nStand by\nWorkshop · 45s\nQuarters · 15s\nStores · 30s\n60s available\nSelect a job to compare paired orders\nSupport only\nKeep main orders\nSame as current orders\nStop pumps\nResume speed order\n12% rising · Helm leaking\nRepair Helm\n60s stopped · 1 kit\n0% dry · sealed\n\nPaused. Estimates exclude new damage.",
+      "rooms": "DRIVE\nSound\nHELM\nSlow turns · 6% water\nTRIM\nSound",
+      "panelHeight": 582.640625,
+      "overflow": []
+    },
+    {
+      "file": "support-falling.png",
+      "deck": "support",
+      "header": "Sable · 06:45\nMain crew · Pumping\n2 kits left\nBoat water 2% · falling",
+      "forecast": "SUPPORT CREW · 60S LEFT\nWORK REMAINING\nAT 07:45 · NO NEW DAMAGE\nPause assignment\nStanding by\nCurrent plan · 0% holding · Helm leaking\nWorkshop · +1 kit\n45s · Kit ready 07:30\n0% water\nCrew · 60s now → 15s after · Next · Quarters · No time for Stores\nQuarters · Drain wettest\n15s · No water to drain\n0% water\nCrew · 60s now → 45s after · Next · Workshop or Stores\nStores · Drain all rooms\n30s · No water to drain\n0% water\nCrew · 60s now → 30s after · Next · Quarters · No time for Workshop\n\nPaused. Jobs share 60 seconds. Switching keeps progress. Work pauses at 50% in the paired main section. Only overflow shows here.",
+      "rooms": "WORKSHOP\nLinked to Drive 0% water · Open\nQUARTERS\nHelm leaking · 6% water · Open\nSTORES\nLinked to Trim 0% water · Open",
+      "panelHeight": 610.515625,
+      "overflow": []
+    },
+    {
+      "file": "support-holding.png",
+      "deck": "support",
+      "header": "Sable · 06:52\nMain crew · Pumping\n2 kits left\nBoat water 0% · holding",
+      "forecast": "SUPPORT CREW · 60S LEFT\nWORK REMAINING\nAT 07:52 · NO NEW DAMAGE\nPause assignment\nStanding by\nCurrent plan · 0% holding · Helm leaking\nWorkshop · +1 kit\n45s · Kit ready 07:37\n0% water\nCrew · 60s now → 15s after · Next · Quarters · No time for Stores\nQuarters · Drain wettest\n15s · No water to drain\n0% water\nCrew · 60s now → 45s after · Next · Workshop or Stores\nStores · Drain all rooms\n30s · No water to drain\n0% water\nCrew · 60s now → 30s after · Next · Quarters · No time for Workshop\n\nRunning at 1×. Jobs share 60 seconds. Switching keeps progress. Work pauses at 50% in the paired main section. Only overflow shows here.",
+      "rooms": "WORKSHOP\nLinked to Drive 0% water · Open\nQUARTERS\nHelm leaking · 0% water · Open\nSTORES\nLinked to Trim 0% water · Open",
+      "panelHeight": 610.515625,
+      "overflow": []
+    },
+    {
+      "file": "main-holding.png",
+      "deck": "main",
+      "header": "Sable · 06:52\nPumping\n2 kits left\nBoat water 0% · holding",
+      "forecast": "CREW ORDERS\nCOST\nFORECAST AT 07:52\nCurrent orders\nMain · Pumping\n0% holding · Helm leaking\nStop pumps\nResume speed order\n10% rising · Helm leaking\nRepair Helm\n60s stopped · 1 kit\n0% dry · sealed\n\nRunning at 1×. Estimates exclude new damage.",
+      "rooms": "DRIVE\nSound\nHELM\nSlow turns\nTRIM\nSound",
+      "panelHeight": 538.734375,
+      "overflow": []
+    }
+  ]
+}

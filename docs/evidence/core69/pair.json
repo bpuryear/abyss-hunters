@@ -1,0 +1,49 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "17f7dfed4bcf0d7bd5c85e8fe37b7982e6ce6392a824738e41dc80d29616cba2",
+  "steps": [
+    {
+      "name": "pair-draft",
+      "time": "01:15",
+      "headers": [
+        "Main · Ready",
+        "Support available",
+        "Crew 60s left"
+      ],
+      "sheet": "Sable · 01:15\nCrew ready\n2 kits left\nBoat water 0% · rising\nDRIVE\nSound\nHELM\nSlow turns\nTRIM\nSound\nMain deck\nSupport deck\nFull cutaway\nClick a room · Drag to turn\nRun 1×\nCREW ORDERS\nCOST\nFORECAST AT 02:15\nCurrent orders\nMain · Crew ready\n10% rising · Helm leaking\nSupport\nStand by\nWorkshop · 45s\nQuarters · 15s\nStores · 30s\nCrew · 60s now → 15s after\nNext · Quarters · No time for Stores\nNext order also assigns Workshop · +1 kit\nAssign Workshop only\nKeep main orders\n10% rising · Helm leaking · 3 kits · Kit ready 02:00\nStart pumps\n4 kn max · no kit\n0% holding · Helm leaking · 3 kits · Kit ready 02:00\nPatch Helm\n30s · 4 kn · 1 kit · only patch\n0% dry · sealed · 2 kits · Kit ready 02:00\nPeak 5% at 01:45\nRepair Helm\n60s stopped · 1 kit\n0% dry · sealed · 2 kits · Kit ready 02:00\n\nPaused. Estimates exclude new damage. One patch per battle. 18s to choose after resuming."
+    },
+    {
+      "name": "pair-assigned",
+      "time": "01:15",
+      "headers": [
+        "Main · Patch 30s",
+        "Support · Workshop",
+        "45s left · Crew 60s"
+      ],
+      "sheet": null
+    },
+    {
+      "name": "pair-result",
+      "time": "01:15",
+      "headers": [
+        "Main · Patch 30s",
+        "Support · Workshop",
+        "45s left · Crew 60s"
+      ],
+      "sheet": "Sable · 01:15\nPatching helm · 30s\n1 kit left\nBoat water 0% · rising\nPatch · Helm · 30s\nDRIVE\nSound\nHELM\nSlow turns\nTRIM\nSound\nMain deck\nSupport deck\nFull cutaway\nClick a room · Drag to turn\nRun 1×\nCREW ORDERS\nCOST\nFORECAST AT 02:15\nCurrent orders\nMain · Patching helm · 30s\nSupport · Workshop · 45s\n0% dry · sealed · 2 kits · Kit ready 02:00\nPeak 5% at 01:45\n\nPaused. Estimates exclude new damage. Emergency patch used.",
+      "current": "Current orders\nMain · Patching helm · 30s\nSupport · Workshop · 45s\n0% dry · sealed · 2 kits · Kit ready 02:00\nPeak 5% at 01:45"
+    },
+    {
+      "name": "pair-restored",
+      "time": "01:25",
+      "headers": [
+        "Main · Patch 20s",
+        "Support · Workshop",
+        "35s left · Crew 50s"
+      ],
+      "sheet": "Sable · 01:25\nPatching helm · 20s\n1 kit left\nBoat water 1% · rising\nPatch · Helm · 20s\nDRIVE\nSound\nHELM\nSlow turns · 5% water\nTRIM\nSound\nMain deck\nSupport deck\nFull cutaway\nClick a room · Drag to turn\nRun 1×\nCREW ORDERS\nCOST\nFORECAST AT 02:25\nCurrent orders\nMain · Patching helm · 20s\nSupport · Workshop · 35s\n0% dry · sealed · 2 kits · Kit ready 02:00\nPeak 5% at 01:45\n\nPaused. Estimates exclude new damage. Emergency patch used.",
+      "current": "Current orders\nMain · Patching helm · 20s\nSupport · Workshop · 35s\n0% dry · sealed · 2 kits · Kit ready 02:00\nPeak 5% at 01:45"
+    }
+  ],
+  "errors": []
+}

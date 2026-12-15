@@ -9,3 +9,21 @@ export function supportCost(s,i){
     j!==i&&remaining[j]>0&&remaining[j]<=budget&&remaining[j]>left)
   return {left,excluded}
 }
+
+// Earliest possible follow-up work. A room closure can delay the crew,
+// so these are time limits, never a reservation or a simulated order.
+export function nextJobs(s,i){
+  const {left,excluded}=supportCost(s,i)
+  const seconds=s.deadline-s.time-supportState(s,i).remaining
+  const budget=Math.min(left,seconds)
+  const fits=[]
+  let total=0
+  for(const [j,name] of workrooms.entries()){
+    if(j===i)continue
+    const {remaining}=supportState(s,j)
+    if(!remaining||remaining>budget)continue
+    total+=remaining
+    fits.push(name)
+  }
+  return {left,excluded,fits,together:total<=budget,seconds}
+}

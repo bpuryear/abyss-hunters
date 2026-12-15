@@ -730,3 +730,43 @@ node tools/legacy51.mjs
 ```
 
 Final 0.68 results on the same offline artifact include [four of four inset clicks](evidence/core68/inset.json) at 02:12 and 05:33 with Puffin on camera, [ten framing states](evidence/core68/frame.json) including a direct change from Bergen to Puffin, and [four stop states](evidence/core68/incident.json) covering the alert, report, return and explicit camera change. All three runs had zero recorded errors. All 397 tests and [33 save loads](evidence/core68/legacy.txt) passed. The earlier folded report and saved history scripts also passed on the candidate before the final inset caption fix.
+
+## 0.69 · Crew time
+
+[Before](evidence/core69/before/quarters.png) · [Quarters](evidence/core69/quarters.png) · [Workshop](evidence/core69/workshop.png) · [Committed](evidence/core69/pair-result.png) · [Restored](evidence/core69/pair-restored.png)
+
+The previous sheet named jobs priced out and dropped the kit forecast after commitment. We compared leaving the arithmetic to the player with listing the options still affordable. Both decks now state the current and remaining crew time, including saved progress. “Or” distinguishes alternatives from jobs that fit together. Times assume immediate assignment and uninterrupted access. A suspended job gets a warning. No jobs are queued. Forecasts omit future incidents.
+
+In Coastal drill at 01:15, pairing the patch with Workshop leaves one kit immediately and produces a replacement at 02:00. Choosing Quarters first and manually starting Workshop at 01:30 lowers peak water from 5% to 2% but delays delivery to 02:15. [Simulation tests](../pairing64.test.js) verify both schedules. One blinded agent identified the timing and choice correctly from anonymous matched screens. It preferred the new version and judged the earlier one less crowded.
+
+### How much does that first job matter?
+
+[4,608 scripted runs](evidence/core69/aftermath.json) cover Coastal drill, North passage, seeds 257–384, three budgets and twelve requested support plans. All patched the first breach and attempted repairs on later breaches. All lost the mission because no objective actions were taken. Afloat counts the boats that survived to 05:30. The table uses only assignments that completed on all 128 seeds.
+
+| Starting loadout | Support assignment | Afloat | Mean seconds with water aboard |
+|---|---|---:|---:|
+| Standard | None | 128 | 123.66 |
+| Standard | Workshop first | 128 | 44.52 |
+| Extra hands | None | 52 | 199.57 |
+| Extra hands | Stores first | 52 | 191.57 |
+| Extra hands | Workshop first | 128 | 123.66 |
+| Extra hands | Workshop second | 128 | 206.66 |
+| Extra stores | None | 128 | 44.52 |
+| Extra stores | Stores first | 128 | 36.52 |
+
+Early losses shorten water exposure. Compare that measure only across matched survivors. Workshop looks unusually strong for Extra hands under this policy. This study cannot establish overall mission balance. No tuning was applied.
+
+[1,408 previews](evidence/core69/forecasts.json) matched simulated kit counts, delivery ticks, water, peaks and support work, including 256 deliveries. [Save and reload](evidence/core69/pair.json) at 01:25 retained the 02:00 kit and 01:45 peak. [Both desktop sizes](evidence/core69/steady.json) showed zero selector movement. The [Support deck](evidence/core69/support/manifest.json) fit 1280×720 while pumping. No M2 or human test.
+
+After npm test, npm run build and npm run offline, reproduce with the following.
+
+```sh
+node tools/aftermath69.mjs
+node tools/forecast64.mjs
+STRICT=1 OUT=/tmp/orders69 node tools/crews69.mjs
+STRICT=1 OUT=/tmp/paired69 node tools/pair64.mjs
+OUT=/tmp/layout69 node tools/steady65.mjs
+OUT=/tmp/support69 node tools/support47.mjs
+node tools/standalone.js
+node tools/legacy51.mjs
+```

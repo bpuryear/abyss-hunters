@@ -21,6 +21,8 @@
 
 **Independent civilian inspection in 0.68** · [Convoy reports](../PLAYTESTS.md#068--convoy-reports) extend 0.56’s chart inspection to the inset. A player can now frame a ship with Sable on the chart and watch another in Exterior. Verify that new players discover the choice and can name the camera subject after framing.
 
+**Crew consequences in 0.69** · [Matched survival trials](../PLAYTESTS.md#069--crew-time) show that the value of a first job depends on starting supplies and later incidents. Test whether Workshop remains the obvious early choice on different routes with human players. Record completed goals, abandonment, water exposure and time spent inspecting forecasts separately.
+
 # Why the current game feels thin
 
 Open ocean gives away most of the situation at the start. The roster supplies the answers, the objective is usually settled early under the tested script, and much of the remaining trip is spent executing a return. The game has detailed controls for individual moments. It rarely asks the captain to reconsider an earlier commitment.

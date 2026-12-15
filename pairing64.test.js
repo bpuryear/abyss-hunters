@@ -96,3 +96,64 @@ test('Workshop produces a kit in addition to main orders and pumping can waste d
   order(s,'support',1)
   assert.match(damageSheet(s,false,'support'),/If assignment paused · 10% rising/)
 })
+
+test('kit delivery time and final stores survive commitment and advance with real work',()=>{
+  const s=startEncounter(1987,false,0,false)
+  while(s.time<75)step(s)
+  assert.equal(waterPreview(s,'patch',0).kitAt,120)
+  assert.ok(order(s,'support',0))
+  assert.ok(order(s,'patch'))
+  for(let i=0;i<45;i++){
+    assert.equal(s.repairs,1)
+    const forecast=waterPreview(s)
+    assert.equal(forecast.kitAt,120)
+    assert.equal(forecast.kits,2)
+    assert.match(damageSheet(s),/Current orders.*2 kits · Kit ready 02:00/)
+    step(s)
+  }
+  assert.equal(s.repairs,2)
+  assert.equal(waterPreview(s).kitAt,undefined)
+  assert.doesNotMatch(damageSheet(s),/Kit ready 02:00/)
+})
+
+test('a missed deadline never advertises a Workshop delivery',()=>{
+  const s=startEncounter(1987,false,0,false)
+  while(s.time<75)step(s)
+  s.deadline=s.time+44
+  assert.equal(waterPreview(s,'patch',0).kitAt,undefined)
+  assert.doesNotMatch(damageSheet(s,false,'main',0),/Kit ready/)
+  s.deadline++
+  assert.equal(waterPreview(s,'patch',0).kitAt,s.deadline)
+})
+
+test('time comparisons distinguish a suspended job and a closed follow-up',()=>{
+  const s=startEncounter(1987,false,0,false)
+  while(s.time<75)step(s)
+  order(s,'support',0)
+  s.battle.own.rooms=[100,0,0]
+  s.battle.own.water=100
+  assert.match(damageSheet(s),/Suspended · waiting for room to reopen/)
+  assert.match(damageSheet(s,false,'main',1),/Workshop if reopened or Stores/)
+})
+
+test('Quarters first can still fund a kit but delays delivery by fifteen seconds',()=>{
+  const s=startEncounter(1987,false,0,false)
+  while(s.time<75)step(s)
+  assert.match(damageSheet(s,false,'main',1),/Next · Workshop or Stores/)
+  assert.ok(order(s,'support',1))
+  assert.ok(order(s,'patch'))
+  while(s.time<90)step(s)
+  assert.equal(s.battle.support.left,45)
+  assert.equal(waterPreview(s,undefined,0).kitAt,135)
+  assert.ok(order(s,'support',0))
+  let peak=0
+  while(s.time<135){
+    assert.equal(s.repairs,1)
+    step(s)
+    peak=Math.max(peak,s.battle.own.water)
+  }
+  assert.equal(s.repairs,2)
+  assert.equal(s.battle.support.left,0)
+  assert.equal(Math.floor(peak/full*100),2)
+  assert.equal(s.battle.own.water,0)
+})

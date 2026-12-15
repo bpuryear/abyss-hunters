@@ -2,6 +2,8 @@
 
 **Plan battle → Passage trial** opens The Late Crossing, a turn-based design experiment separate from the real-time encounter. Read the [competitive study](docs/gap51/roadmap.md) and [test notes](docs/gap51/trial.md).
 
+**0.69 · Crew time** · At the Coastal drill breach, press **D** and compare Workshop with Quarters. The cost column shows crew time now and after the proposed job. “Or” means either job fits individually. “And” means both fit if the rooms stay open. You must assign each follow-up yourself. The forecast shows when a new kit arrives. The header shows the kits aboard now.
+
 **0.68 · Convoy reports** · In Open ocean, select Chart and press **I**. Pick Bergen and choose **Fit Sable + Bergen on chart**. Press **V** to see that the exterior camera still follows Sable. Another **V** returns to your paired chart. Patrol clears the chart choice. At the 02:12 stop, **Report [I]** opens Bergen directly. Use **Follow Bergen** to move the camera.
 
 **0.67 · Chart orders** · In Open ocean, choose Chart and pause. The right panel shows your active helm mode and ordered speed above the current forecast. Try Run to North passage. The order changes immediately to 16 kn, while the speed gauge still shows 9 kn until you resume. Open Watch log or click the hull diagram at the foot of the panel to inspect Sable.

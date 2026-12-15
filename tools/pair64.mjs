@@ -98,6 +98,11 @@ assert.equal(await time(),'01:15')
 await damage()
 await shot('pair-result')
 assert.match(await p.innerText('#damageSheet'),/1 kit left/i)
+if(process.env.STRICT==='1'){
+  const current=await p.locator('.detailRow').filter({hasText:'Current orders'}).first().innerText()
+  assert.match(current,/2 kits · Kit ready 02:00/)
+  summary.steps.at(-1).current=current
+}
 await key('Escape')
 await tick(80)
 await key('Space')
@@ -119,6 +124,11 @@ assert.deepEqual(await headers(),progress,'Reload changed crew progress')
 await damage()
 await shot('pair-restored')
 assert.match(await p.innerText('#damageSheet'),/1 kit left/i)
+if(process.env.STRICT==='1'){
+  const current=await p.locator('.detailRow').filter({hasText:'Current orders'}).first().innerText()
+  assert.match(current,/2 kits · Kit ready 02:00/)
+  summary.steps.at(-1).current=current
+}
 assert.deepEqual(summary.errors,[])
 }finally{
   await b.close()
