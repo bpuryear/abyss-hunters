@@ -1,7 +1,11 @@
 import * as T from 'three'
 
-export const decode=data=>Uint8Array.fromBase64?Uint8Array.fromBase64(data):
-  Uint8Array.from(atob(data),c=>c.charCodeAt(0))
+export function decode(data){
+  if(Uint8Array.fromBase64)return Uint8Array.fromBase64(data)
+  const raw=atob(data),bytes=new Uint8Array(raw.length)
+  for(let i=0;i<bytes.length;i++)bytes[i]=raw.charCodeAt(i)
+  return bytes
+}
 
 // One little-endian buffer per draw. See tools/pack-mesh.mjs.
 export function unpack({vertices,triangles},buffer){

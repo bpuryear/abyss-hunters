@@ -31,6 +31,7 @@ import {skyShader} from './atmosphere.js'
 import {escort} from './escort.js'
 import {outpost} from './outpost.js'
 import {leakBay,openBay} from './integrity.js'
+import {crossingModel,showCrossing} from './models/crossing.js'
 import {groupModel} from './group-models.js'
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
@@ -1105,7 +1106,7 @@ export function createOcean(canvas){
      az=a;el=e;rad=r;focusAngle=angle
      // A contact can disappear while the simulation clock is paused.
      const publicIds=s.contacts?.filter(publicTrack).map(c=>c.id).join(',')
-     const key=[bed?.id,publicIds,singleLock?.id,group?.x,group?.y,group?.radius,light,fraction,poseFraction,render.followBoat,render.bridgeInset,autoElevation,lowOrbit,bluewater,inWake,b?.wake?.run?.start,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
+     const key=[eco,bed?.id,publicIds,singleLock?.id,group?.x,group?.y,group?.radius,light,fraction,poseFraction,render.followBoat,render.bridgeInset,autoElevation,lowOrbit,bluewater,inWake,b?.wake?.run?.start,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
      if(!force&&cached===key)return
      cached=key
    }else cached=''
@@ -1274,16 +1275,18 @@ export function createOcean(canvas){
      // ships beyond the finite water grid could appear above its edge.
      const pivot=group||focus||s
      if(bluewater&&focus!==c&&!(group&&civilian)&&Math.hypot(c.x-pivot.x,c.y-pivot.y)>1900)continue
+     const detailed=civilian&&showCrossing(year,c.id,focus===c&&!group&&!inWake,eco)
      let m=contacts.get(c.id)
-     if(!m||m.userData.year!==year){
+     if(!m||m.userData.year!==year||m.userData.crossing!==detailed){
        const silhouette=c.id==='C02'?'ferry':c.id==='C03'?'tug':'cargo'
-       const key=(year??0)+':'+c.id
+       const key=(year??0)+':'+c.id+(detailed?':detail':'')
        if(!stock.has(key)){
-         const model=civilian?groupModel(c.id==='G2'?'bergen':c.kind):c.id==='C07'?outpost(year):region?periodModel(b.c,c.id):c.id==='C06'?escort():vessel(kind==='ship'?silhouette:c.id==='C04'?'gannet':false)
+         const model=detailed?crossingModel(c.id):civilian?groupModel(c.id==='G2'?'bergen':c.kind):c.id==='C07'?outpost(year):region?periodModel(b.c,c.id):c.id==='C06'?escort():vessel(kind==='ship'?silhouette:c.id==='C04'?'gannet':false)
          stock.set(key,model)
        }
        m=stock.get(key)
        m.userData.year=year
+       m.userData.crossing=detailed
        if(kind==='sub'&&!region&&!m.userData.level){
          m.userData.level={value:0}
          filteredLight(m,m.userData.level)
@@ -1372,7 +1375,7 @@ export function createOcean(canvas){
        }
        if(!model?.visible||!model.userData.setRiggingDetail)continue
        const distance=-eyePoint.copy(model.position).applyMatrix4(camera.matrixWorldInverse).z
-       const ppm=light&&distance>0?.5*height*camera.projectionMatrix.elements[5]/distance:Infinity
+       const ppm=(light||model.userData.crossing)&&distance>0?.5*height*camera.projectionMatrix.elements[5]/distance:Infinity
        model.userData.setRiggingDetail(ppm)
      }
    }
