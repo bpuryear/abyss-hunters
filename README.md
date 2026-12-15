@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.189 · [Submerged stern wash](docs/WASH189.md)** · Watch the water behind Sable while changing speed and turning in Open ocean. Scroll out to see more of the trail.
+
 **0.188 · [Underwater visibility](docs/WATER188.md)** · Suspended particles retain more consistent brightness across resolution changes. Seabed texture fades with distance.
 
 **0.187 · [Saved chart measurements](docs/CHARTSAVE187.md)** · Save battle keeps your last completed ruler line in regional Open ocean. Continue opens the chart paused with measurement mode off.

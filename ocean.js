@@ -1004,6 +1004,7 @@ export function createOcean(canvas){
  let spar
  const foam=departureFoam(scene)
  const trail=wakeTrail(scene,uniforms.front)
+ const hullLift=depth=>submergedLift(depth,boat.userData.bottom)
  const contacts=new Map()
  const eyePoint=new T.Vector3(),look=new T.Vector3()
  const zero=new T.Vector2()
@@ -1336,6 +1337,7 @@ export function createOcean(canvas){
    }
    disturb(s,submerged&&boat.visible&&!inWake?history?.silt:null,bed,camera.position,depth,fraction,light)
    rain(camera,t,s.storm,submerged,light)
+   trail.underwater(s,seaTime,submerged&&boat.visible&&!inWake&&camera.position.lengthSq()<400*400,height,bed&&region?hullLift:undefined)
    trail.draw(s,t,light,camera.position.y>depth)
    backdrop(renderer,camera,width,height,!force&&!frozen&&!render.nativeWater&&!eco)
    renderer.render(scene,camera)

@@ -2142,3 +2142,7 @@ In Chromium at 1440 × 900, the 0.186 baseline lost the completed 13.22 km line 
 ## 0.188 · Underwater depth cues
 
 The [1440 × 900 desktop run](evidence/core188/play/report.json) started paused at 274°, orbited to 316°, resumed for eight simulated seconds and paused again. The exit range fell from 7.76 to 7.72 km. Repeating the orbit returned to 315° without advancing time. No browser errors. Offline startup passed. The [rendering comparison](WATER188.md) records the loss of detail in the discarded floor shader, the split blind vote on the revision and the remaining low-resolution particle spread. All 961 automated tests passed.
+
+## 0.189 · Submerged stern wash
+
+The [close run](evidence/core189/play/report.json) and [wide run](evidence/core189/wide/play/report.json) used the same paused helm orders and eight seconds of subsequent movement as 0.188. Orbiting and returning preserved clock, range and orders. No script errors or external startup requests. Two reviewers independently preferred the corrected wash. The four reviewed wide captures matched the final build byte for byte after adding the near-camera fade. The close stern crop showed no visible change above the HUD, while the wide stern crop changed 5,365 pixels at a threshold of eight luma levels. [Limits and reproduction](WASH189.md). The full suite passed 967 tests before the near-camera adjustment. All 15 targeted wake, wash and playback tests passed again after it.

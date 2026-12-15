@@ -1,5 +1,7 @@
 # Open risks
 
+- 0.189 The underwater wash is an artistic effect for Sable only. It approximates turbulence from sampled poses. It has no current advection or fluid interaction with the bottom. Tight aft views can put the trail behind the helm. Only the Norwegian Sea departure was visually checked in this pass.
+
 - 0.188 Low-resolution particles still affect a larger screen area. Particle brightness increased at native resolution. The revised seabed retains faint parallel streaks and some reviewers preferred the earlier clearance cues. No M2 measurement.
 
 - 0.187 Only the primary checkpoint has optional chart details. Recovering the backup omits them. If storage blocks both replacing and clearing an existing annotation, an identical checkpoint can retain the older line. The save dialog warns when optional chart storage fails.

@@ -692,7 +692,10 @@ function start(state,restored=null){
   review=restored?.review??(state.single?[reviewFrame(state)]:[])
   visual.reset();poses.align();render?.reset()
   breaches=restored?.breaches??breachHistory()
-  if(!restored)breaches.sample(state)
+  if(!restored){
+    breaches.sample(state)
+    render?.sample(state)
+  }
   else{
     for(const pose of restored.course){
       if(render)render.sample(pose)

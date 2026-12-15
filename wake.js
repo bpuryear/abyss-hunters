@@ -1,3 +1,4 @@
+import {submergedWash} from './submerged-wash.js'
 import * as T from 'three'
 import {seaShader} from './float.js'
 import {vesselFor} from './regions.js'
@@ -75,8 +76,10 @@ export function wakeTrail(scene,front={value:new T.Vector2()}){
   mesh.name='Sable wake'
   mesh.frustumCulled=false
   scene.add(mesh)
+  const wash=submergedWash(scene,history)
   function reset(){
     history.length=0
+    wash.reset()
     mesh.visible=false
     geometry.setDrawRange(0,0)
   }
@@ -88,7 +91,7 @@ export function wakeTrail(scene,front={value:new T.Vector2()}){
       if(s.time!==last.time+1||Math.hypot(last.x-s.x,last.y-s.y)>32)reset()
     }
     // Keep only public scalar snapshots, independent of future edits to s.
-    history.push({time:s.time,x:s.x,y:s.y,angle:s.heading*rad,strength:power(s)})
+    history.push({time:s.time,x:s.x,y:s.y,angle:s.heading*rad,depth:s.depth,speed:s.speed,strength:power(s)})
     if(history.length>lifetime+1)history.shift()
   }
   function draw(s,t,eco=false,aboveWater=true){
@@ -151,5 +154,5 @@ export function wakeTrail(scene,front={value:new T.Vector2()}){
     geometry.setDrawRange(0,(rows-1)*(columns-1)*6)
     mesh.visible=true
   }
-  return {sample,draw,reset}
+  return {sample,draw,reset,underwater:wash.update}
 }
