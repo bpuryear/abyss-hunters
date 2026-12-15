@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.181 · [Underwater light](LIGHT181.md)** · Midwater color, wave reflections and Sable’s underwater highlight changed. No geometry or simulation change.
+
 **0.180 · [Corner instruments](BRIDGE180.md)** · Regional own-boat exterior has a saved layout preference and a camera direction scale.
 
 **0.179 · [Underwater departure](DEPARTURE179.md)** · The event shot and free orbit share a visual path. [Research](REFERENCE179.md) records the Steam access failure, 2017 manual evidence and a gap between selectable geography and available assignments.

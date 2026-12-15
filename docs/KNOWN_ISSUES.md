@@ -1,6 +1,8 @@
 # Open risks
 
-- 0.180 Special views and damage can switch the HUD abruptly. At 1152 px the seconds suffix may wrap. Test long orders and readability during live play.
+- 0.181 The lower hull still has little visible detail. A vertical orbit drag can lift the camera above water and obscure Sable. Check long play, different depths, light transitions and M2 performance.
+
+- 0.180 Special views and damage can switch the HUD abruptly. The opening order could wrap its seconds suffix until 0.181. Test long orders and readability during live play.
 
 - 0.179 The close-up is cinematic and hull-relative. The camera label overlaps part of the sail in the opening shot. Extreme terrain and simultaneous alerts need more review.
 

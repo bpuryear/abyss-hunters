@@ -2110,3 +2110,7 @@ A current could pin the boat after a shore stop. Rolling the whole pose back blo
 ## 0.180 · Corner instruments
 
 [Comparison and reproduction](BRIDGE180.md). The suite passed 943 tests. Linux Chromium passed 16 corner and 48 full toolbar cases, plus offline smoke. At 1152, 1440 and 1920, clicked heading changed the order from 036° to 037°. Orbit changed View from 274° to 316° while paused without changing that order. Conditions, Orders, Damage, Escape, chart round trip and saves of both layouts passed. The 1920 task panel fell from 236 to 110 px. Full HUD grows from 236 to 271 px there. No blinded player or Mac performance result.
+
+## 0.181 · Underwater light and exterior orders
+
+[Paired review](LIGHT181.md). Linux Chromium ran the final offline build without script errors or external requests. 943 tests passed. On the final artifact, a 120 px horizontal camera drag changed 274° to 316° while paused at 00:00. The [three-size interaction run](evidence/core181/controls/report.json) exercised the identical UI on the first shader trial, including the 036° to 037° helm order, panels, view changes and saved layouts. Only the renderer changed after that run. Keep this separate from the final two-angle result.

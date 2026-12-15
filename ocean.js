@@ -291,7 +291,10 @@ vec3 deep(vec3 d){
  vec3 rays=vec3(.175,.293,.322)*veils*scatter*(.23+.77*column);
  // A soft forward lobe keeps the midwater legible below the shafts.
  vec3 glow=vec3(.014,.061,.084)*scatter*column*(.54+.46*broad);
- return (base+diffuse+glow)*waterTint.rgb+rays*waterTint.a;
+ // Cool the bright upper water while preserving contrast against the keel.
+ float midwater=smoothstep(-.10,.18,d.y)*(1.-smoothstep(.24,.53,d.y));
+ vec3 grade=mix(vec3(1.),vec3(.78,.78,1.06),midwater);
+ return (base+diffuse+glow)*waterTint.rgb*grade+rays*waterTint.a;
 }
 ${skyShader}
 `
@@ -395,7 +398,7 @@ void main(){
    // Reuse the crest curvature and ripple field to break light into short
    // glints on the underside of the sea. Attenuate with the same water path.
    float glint=smoothstep(.74,1.04,detail+.74*h.w+.10*h.x);
-   c+=vec3(.28,.40,.43)*glint*sink*smoothstep(.02,.23,d.y);
+   c+=vec3(.34,.49,.54)*glint*sink*smoothstep(.02,.23,d.y);
    c=mix(haze,c,exp(-distance(pos,cameraPosition)*.009));
  #ifndef DEEP_VIEW
  }else{
@@ -929,8 +932,8 @@ export function createOcean(canvas){
          // the coating variation on the steel as the light pattern travels.
          float sheen=1.+.82*patina-.16*seam;
          float shoulder=smoothstep(.05,.55,yardNormal.y)*(1.-smoothstep(.72,.99,yardNormal.y));
-         outgoingLight+=vec3(.061,.204,.251)*immersed*sheen*(.69+.57*network+.32*band)
-           *((.27+.25*shoulder)*overhead+grazing*(.16+.68*overhead));
+         outgoingLight+=vec3(.056,.166,.237)*immersed*sheen*(.69+.57*network+.32*band)
+           *((.18+.32*shoulder)*overhead+grazing*(.16+.68*overhead));
 
          // Approximate local sky occlusion in model metres. Use distance
          // from the tapered footing, rather than a painted circular spot.

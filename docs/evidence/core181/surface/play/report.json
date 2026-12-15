@@ -1,0 +1,26 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "drag": {
+    "x": 120,
+    "y": 55
+  },
+  "sha256": "c0cafab4ff7e420fbc2d99c10d692371cc4116f850d013c0fad64d5d48652664",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "initial": {
+    "angle": "274°",
+    "clock": "00:00 / 22:00",
+    "paused": true,
+    "bytes": 88126
+  },
+  "orbit": {
+    "angle": "316°",
+    "clock": "00:00 / 22:00",
+    "paused": true,
+    "bytes": 102492
+  },
+  "passed": true
+}

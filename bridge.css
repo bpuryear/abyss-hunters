@@ -46,7 +46,7 @@
   & #stage #battle #moreDetails{color:#ffda92}
   & #conditions{font:500 13px/1.65 var(--mono);padding:8px;color:#ace4f1}
   & #battle:has(#conditions:not([hidden])) #liveLeg{display:none}
-  & #stage #battle #liveLeg p{margin:9px 4px;font:500 14px/1.4 var(--display);color:#e9f1f7}
+  & #stage #battle #liveLeg p{margin:9px 4px;font:500 14px/1.4 var(--display);color:#e9f1f7;text-wrap:balance}
   & #stage #battle #liveLeg button{background:#0e202d;color:#a6dace;font-size:13px}
   & #watchLine{
     position:absolute;right:10px;bottom:10px;width:var(--dock);height:46px;

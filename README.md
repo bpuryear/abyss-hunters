@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.181 · [Underwater light](docs/LIGHT181.md)** · Compare the water column and hull finish at two camera angles in Open ocean.
+
 **0.180 · [Corner instruments](docs/BRIDGE180.md)** · Start Open ocean. Shift+O switches between full and corner instruments. V switches between chart and exterior.
 
 **0.179 · [Underwater departure](docs/DEPARTURE179.md)** · Follow the underwater animation from Sable’s bow. O toggles event details. [Watch the capture](docs/evidence/core179/play/departure.mp4).

@@ -166,5 +166,5 @@ export function withdrawal(s){
 
 export function openingOrders(s){
   const assignment=roster[s.battle.index]
-  return assignment.task+'. Then stay in the '+s.goal.name+' for '+s.goal.hold+' s.'
+  return assignment.task+'. Then stay in the '+s.goal.name+' for '+s.goal.hold+'\u00a0s.'
 }

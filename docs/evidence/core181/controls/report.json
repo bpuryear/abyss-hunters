@@ -1,0 +1,2100 @@
+{
+  "baseline": false,
+  "sha256": "c0cafab4ff7e420fbc2d99c10d692371cc4116f850d013c0fad64d5d48652664",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1152,
+      "height": 720,
+      "states": [
+        {
+          "name": "initial",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "exterior": true,
+          "panel": {
+            "x": 787,
+            "y": 541.625,
+            "width": 355,
+            "height": 120.375
+          },
+          "controls": [
+            {
+              "id": "ordersTab",
+              "label": "Orders",
+              "box": {
+                "x": 795,
+                "y": 549.625,
+                "width": 71.90625,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "seaTab",
+              "label": "Conditions",
+              "box": {
+                "x": 868.90625,
+                "y": 549.625,
+                "width": 97.40625,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "bridgeDamage",
+              "label": "Damage",
+              "box": {
+                "x": 968.3125,
+                "y": 549.625,
+                "width": 80.640625,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "moreDetails",
+              "label": "Full HUD",
+              "box": {
+                "x": 1050.953125,
+                "y": 549.625,
+                "width": 83.046875,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "guide",
+              "label": "Auto helm to East exit · 16 kn",
+              "box": {
+                "x": 795,
+                "y": 624,
+                "width": 339,
+                "height": 30
+              },
+              "hit": true
+            }
+          ],
+          "expanded": "false"
+        },
+        {
+          "name": "full",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "exterior": true,
+          "panel": {
+            "x": 858,
+            "y": 62,
+            "width": 280,
+            "height": 247.78125
+          },
+          "controls": [
+            {
+              "id": "moreDetails",
+              "label": "Corner HUD",
+              "box": {
+                "x": 869,
+                "y": 70,
+                "width": 258,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "ownCam",
+              "label": "Sable",
+              "box": {
+                "x": 869,
+                "y": 105,
+                "width": 83.328125,
+                "height": 27
+              },
+              "hit": true
+            },
+            {
+              "id": "foeCam",
+              "label": "Contact",
+              "box": {
+                "x": 956.328125,
+                "y": 105,
+                "width": 83.34375,
+                "height": 27
+              },
+              "hit": true
+            },
+            {
+              "id": "convoy",
+              "label": "Convoy",
+              "box": {
+                "x": 1043.671875,
+                "y": 105,
+                "width": 83.328125,
+                "height": 27
+              },
+              "hit": true
+            },
+            {
+              "id": "guide",
+              "label": "Auto helm to East exit · 16 kn",
+              "box": {
+                "x": 869,
+                "y": 171.78125,
+                "width": 258,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "openReports",
+              "label": "Contact log",
+              "box": {
+                "x": 1039.421875,
+                "y": 209.78125,
+                "width": 87.578125,
+                "height": 26
+              },
+              "hit": true
+            },
+            {
+              "label": "Sonar",
+              "box": {
+                "x": 869,
+                "y": 239.78125,
+                "width": 58.65625,
+                "height": 26
+              },
+              "hit": true
+            },
+            {
+              "label": "Periscope",
+              "box": {
+                "x": 931.65625,
+                "y": 239.78125,
+                "width": 70.015625,
+                "height": 26
+              },
+              "hit": true
+            },
+            {
+              "label": "Visual",
+              "box": {
+                "x": 1005.671875,
+                "y": 239.78125,
+                "width": 58.671875,
+                "height": 26
+              },
+              "hit": true
+            },
+            {
+              "label": "Radar",
+              "box": {
+                "x": 1068.34375,
+                "y": 239.78125,
+                "width": 58.65625,
+                "height": 26
+              },
+              "hit": true
+            },
+            {
+              "id": "P8",
+              "label": "Traffic\nRoyal Viking Star\n8.44 km",
+              "box": {
+                "x": 869,
+                "y": 277.78125,
+                "width": 258,
+                "height": 22
+              },
+              "hit": true
+            }
+          ],
+          "expanded": "true"
+        },
+        {
+          "name": "closed",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "exterior": true,
+          "panel": {
+            "x": 787,
+            "y": 541.625,
+            "width": 355,
+            "height": 120.375
+          },
+          "controls": [
+            {
+              "id": "ordersTab",
+              "label": "Orders",
+              "box": {
+                "x": 795,
+                "y": 549.625,
+                "width": 71.90625,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "seaTab",
+              "label": "Conditions",
+              "box": {
+                "x": 868.90625,
+                "y": 549.625,
+                "width": 97.40625,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "bridgeDamage",
+              "label": "Damage",
+              "box": {
+                "x": 968.3125,
+                "y": 549.625,
+                "width": 80.640625,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "moreDetails",
+              "label": "Full HUD",
+              "box": {
+                "x": 1050.953125,
+                "y": 549.625,
+                "width": 83.046875,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "guide",
+              "label": "Auto helm to East exit · 16 kn",
+              "box": {
+                "x": 795,
+                "y": 624,
+                "width": 339,
+                "height": 30
+              },
+              "hit": true
+            }
+          ],
+          "expanded": "false"
+        },
+        {
+          "name": "chart",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "exterior": false,
+          "panel": {
+            "x": 861,
+            "y": 203.46875,
+            "width": 281,
+            "height": 107.625
+          },
+          "controls": [
+            {
+              "id": "openReports",
+              "label": "Contact log",
+              "box": {
+                "x": 1054.421875,
+                "y": 216.46875,
+                "width": 87.578125,
+                "height": 24
+              },
+              "hit": true
+            },
+            {
+              "label": "Sonar",
+              "box": {
+                "x": 861,
+                "y": 245.46875,
+                "width": 66.984375,
+                "height": 28
+              },
+              "hit": true
+            },
+            {
+              "label": "Periscope",
+              "box": {
+                "x": 931.984375,
+                "y": 245.46875,
+                "width": 68.015625,
+                "height": 28
+              },
+              "hit": true
+            },
+            {
+              "label": "Visual",
+              "box": {
+                "x": 1004,
+                "y": 245.46875,
+                "width": 67,
+                "height": 28
+              },
+              "hit": true
+            },
+            {
+              "label": "Radar",
+              "box": {
+                "x": 1075,
+                "y": 245.46875,
+                "width": 67,
+                "height": 28
+              },
+              "hit": true
+            },
+            {
+              "id": "P8",
+              "label": "Traffic\nRoyal Viking Star\n8.44 km",
+              "box": {
+                "x": 861,
+                "y": 288.65625,
+                "width": 281,
+                "height": 22.4375
+              },
+              "hit": true
+            }
+          ],
+          "expanded": "true"
+        },
+        {
+          "name": "returned",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "exterior": true,
+          "panel": {
+            "x": 858,
+            "y": 62,
+            "width": 280,
+            "height": 247.78125
+          },
+          "controls": [
+            {
+              "id": "moreDetails",
+              "label": "Corner HUD",
+              "box": {
+                "x": 869,
+                "y": 70,
+                "width": 258,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "ownCam",
+              "label": "Sable",
+              "box": {
+                "x": 869,
+                "y": 105,
+                "width": 83.328125,
+                "height": 27
+              },
+              "hit": true
+            },
+            {
+              "id": "foeCam",
+              "label": "Contact",
+              "box": {
+                "x": 956.328125,
+                "y": 105,
+                "width": 83.34375,
+                "height": 27
+              },
+              "hit": true
+            },
+            {
+              "id": "convoy",
+              "label": "Convoy",
+              "box": {
+                "x": 1043.671875,
+                "y": 105,
+                "width": 83.328125,
+                "height": 27
+              },
+              "hit": true
+            },
+            {
+              "id": "guide",
+              "label": "Auto helm to East exit · 16 kn",
+              "box": {
+                "x": 869,
+                "y": 171.78125,
+                "width": 258,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "openReports",
+              "label": "Contact log",
+              "box": {
+                "x": 1039.421875,
+                "y": 209.78125,
+                "width": 87.578125,
+                "height": 26
+              },
+              "hit": true
+            },
+            {
+              "label": "Sonar",
+              "box": {
+                "x": 869,
+                "y": 239.78125,
+                "width": 58.65625,
+                "height": 26
+              },
+              "hit": true
+            },
+            {
+              "label": "Periscope",
+              "box": {
+                "x": 931.65625,
+                "y": 239.78125,
+                "width": 70.015625,
+                "height": 26
+              },
+              "hit": true
+            },
+            {
+              "label": "Visual",
+              "box": {
+                "x": 1005.671875,
+                "y": 239.78125,
+                "width": 58.671875,
+                "height": 26
+              },
+              "hit": true
+            },
+            {
+              "label": "Radar",
+              "box": {
+                "x": 1068.34375,
+                "y": 239.78125,
+                "width": 58.65625,
+                "height": 26
+              },
+              "hit": true
+            },
+            {
+              "id": "P8",
+              "label": "Traffic\nRoyal Viking Star\n8.44 km",
+              "box": {
+                "x": 869,
+                "y": 277.78125,
+                "width": 258,
+                "height": 22
+              },
+              "hit": true
+            }
+          ],
+          "expanded": "true"
+        },
+        {
+          "name": "saved",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "exterior": true,
+          "panel": {
+            "x": 858,
+            "y": 62,
+            "width": 280,
+            "height": 247.78125
+          },
+          "controls": [
+            {
+              "id": "moreDetails",
+              "label": "Corner HUD",
+              "box": {
+                "x": 869,
+                "y": 70,
+                "width": 258,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "ownCam",
+              "label": "Sable",
+              "box": {
+                "x": 869,
+                "y": 105,
+                "width": 83.328125,
+                "height": 27
+              },
+              "hit": true
+            },
+            {
+              "id": "foeCam",
+              "label": "Contact",
+              "box": {
+                "x": 956.328125,
+                "y": 105,
+                "width": 83.34375,
+                "height": 27
+              },
+              "hit": true
+            },
+            {
+              "id": "convoy",
+              "label": "Convoy",
+              "box": {
+                "x": 1043.671875,
+                "y": 105,
+                "width": 83.328125,
+                "height": 27
+              },
+              "hit": true
+            },
+            {
+              "id": "guide",
+              "label": "Auto helm to East exit · 16 kn",
+              "box": {
+                "x": 869,
+                "y": 171.78125,
+                "width": 258,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "openReports",
+              "label": "Contact log",
+              "box": {
+                "x": 1039.421875,
+                "y": 209.78125,
+                "width": 87.578125,
+                "height": 26
+              },
+              "hit": true
+            },
+            {
+              "label": "Sonar",
+              "box": {
+                "x": 869,
+                "y": 239.78125,
+                "width": 58.65625,
+                "height": 26
+              },
+              "hit": true
+            },
+            {
+              "label": "Periscope",
+              "box": {
+                "x": 931.65625,
+                "y": 239.78125,
+                "width": 70.015625,
+                "height": 26
+              },
+              "hit": true
+            },
+            {
+              "label": "Visual",
+              "box": {
+                "x": 1005.671875,
+                "y": 239.78125,
+                "width": 58.671875,
+                "height": 26
+              },
+              "hit": true
+            },
+            {
+              "label": "Radar",
+              "box": {
+                "x": 1068.34375,
+                "y": 239.78125,
+                "width": 58.65625,
+                "height": 26
+              },
+              "hit": true
+            },
+            {
+              "id": "P8",
+              "label": "Traffic\nRoyal Viking Star\n8.44 km",
+              "box": {
+                "x": 869,
+                "y": 277.78125,
+                "width": 258,
+                "height": 22
+              },
+              "hit": true
+            }
+          ],
+          "expanded": "true"
+        },
+        {
+          "name": "reset",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "exterior": true,
+          "panel": {
+            "x": 787,
+            "y": 541.625,
+            "width": 355,
+            "height": 120.375
+          },
+          "controls": [
+            {
+              "id": "ordersTab",
+              "label": "Orders",
+              "box": {
+                "x": 795,
+                "y": 549.625,
+                "width": 71.90625,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "seaTab",
+              "label": "Conditions",
+              "box": {
+                "x": 868.90625,
+                "y": 549.625,
+                "width": 97.40625,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "bridgeDamage",
+              "label": "Damage",
+              "box": {
+                "x": 968.3125,
+                "y": 549.625,
+                "width": 80.640625,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "moreDetails",
+              "label": "Full HUD",
+              "box": {
+                "x": 1050.953125,
+                "y": 549.625,
+                "width": 83.046875,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "guide",
+              "label": "Auto helm to East exit · 16 kn",
+              "box": {
+                "x": 795,
+                "y": 624,
+                "width": 339,
+                "height": 30
+              },
+              "hit": true
+            }
+          ],
+          "expanded": "false"
+        }
+      ],
+      "controls": {
+        "initial": "36",
+        "changed": "37",
+        "conditions": "Gale · Current → 341° · 1.2 kn · Ground 030° · 9.7 kn",
+        "damage": true,
+        "before": "274°",
+        "after": "316°"
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "states": [
+        {
+          "name": "initial",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "exterior": true,
+          "panel": {
+            "x": 1041.203125,
+            "y": 712.8125,
+            "width": 388.796875,
+            "height": 129.1875
+          },
+          "controls": [
+            {
+              "id": "ordersTab",
+              "label": "Orders",
+              "box": {
+                "x": 1049.203125,
+                "y": 720.8125,
+                "width": 80.359375,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "seaTab",
+              "label": "Conditions",
+              "box": {
+                "x": 1131.5625,
+                "y": 720.8125,
+                "width": 105.859375,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "bridgeDamage",
+              "label": "Damage",
+              "box": {
+                "x": 1239.421875,
+                "y": 720.8125,
+                "width": 89.078125,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "moreDetails",
+              "label": "Full HUD",
+              "box": {
+                "x": 1330.5,
+                "y": 720.8125,
+                "width": 91.5,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "guide",
+              "label": "Auto helm to East exit · 16 kn",
+              "box": {
+                "x": 1049.203125,
+                "y": 804,
+                "width": 372.796875,
+                "height": 30
+              },
+              "hit": true
+            }
+          ],
+          "expanded": "false"
+        },
+        {
+          "name": "full",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "exterior": true,
+          "panel": {
+            "x": 1146,
+            "y": 62,
+            "width": 280,
+            "height": 271.375
+          },
+          "controls": [
+            {
+              "id": "moreDetails",
+              "label": "Corner HUD",
+              "box": {
+                "x": 1157,
+                "y": 70,
+                "width": 258,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "ownCam",
+              "label": "Sable",
+              "box": {
+                "x": 1157,
+                "y": 105,
+                "width": 83.328125,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "foeCam",
+              "label": "Contact",
+              "box": {
+                "x": 1244.328125,
+                "y": 105,
+                "width": 83.34375,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "convoy",
+              "label": "Convoy",
+              "box": {
+                "x": 1331.671875,
+                "y": 105,
+                "width": 83.328125,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "guide",
+              "label": "Auto helm to East exit · 16 kn",
+              "box": {
+                "x": 1157,
+                "y": 183.375,
+                "width": 258,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "openReports",
+              "label": "Contact log",
+              "box": {
+                "x": 1327.421875,
+                "y": 226.375,
+                "width": 87.578125,
+                "height": 24
+              },
+              "hit": true
+            },
+            {
+              "label": "Sonar",
+              "box": {
+                "x": 1157,
+                "y": 255.375,
+                "width": 58.65625,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "label": "Periscope",
+              "box": {
+                "x": 1219.65625,
+                "y": 255.375,
+                "width": 70.015625,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "label": "Visual",
+              "box": {
+                "x": 1293.671875,
+                "y": 255.375,
+                "width": 58.671875,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "label": "Radar",
+              "box": {
+                "x": 1356.34375,
+                "y": 255.375,
+                "width": 58.65625,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "P8",
+              "label": "Traffic\nRoyal Viking Star\n8.44 km",
+              "box": {
+                "x": 1157,
+                "y": 301.375,
+                "width": 258,
+                "height": 22
+              },
+              "hit": true
+            }
+          ],
+          "expanded": "true"
+        },
+        {
+          "name": "closed",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "exterior": true,
+          "panel": {
+            "x": 1041.203125,
+            "y": 712.8125,
+            "width": 388.796875,
+            "height": 129.1875
+          },
+          "controls": [
+            {
+              "id": "ordersTab",
+              "label": "Orders",
+              "box": {
+                "x": 1049.203125,
+                "y": 720.8125,
+                "width": 80.359375,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "seaTab",
+              "label": "Conditions",
+              "box": {
+                "x": 1131.5625,
+                "y": 720.8125,
+                "width": 105.859375,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "bridgeDamage",
+              "label": "Damage",
+              "box": {
+                "x": 1239.421875,
+                "y": 720.8125,
+                "width": 89.078125,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "moreDetails",
+              "label": "Full HUD",
+              "box": {
+                "x": 1330.5,
+                "y": 720.8125,
+                "width": 91.5,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "guide",
+              "label": "Auto helm to East exit · 16 kn",
+              "box": {
+                "x": 1049.203125,
+                "y": 804,
+                "width": 372.796875,
+                "height": 30
+              },
+              "hit": true
+            }
+          ],
+          "expanded": "false"
+        },
+        {
+          "name": "chart",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "exterior": false,
+          "panel": {
+            "x": 1124.8125,
+            "y": 264.109375,
+            "width": 302.1875,
+            "height": 118.8125
+          },
+          "controls": [
+            {
+              "id": "openReports",
+              "label": "Contact log",
+              "box": {
+                "x": 1339.421875,
+                "y": 277.109375,
+                "width": 87.578125,
+                "height": 24
+              },
+              "hit": true
+            },
+            {
+              "label": "Sonar",
+              "box": {
+                "x": 1124.8125,
+                "y": 306.109375,
+                "width": 72.546875,
+                "height": 28
+              },
+              "hit": true
+            },
+            {
+              "label": "Periscope",
+              "box": {
+                "x": 1201.359375,
+                "y": 306.109375,
+                "width": 72.546875,
+                "height": 28
+              },
+              "hit": true
+            },
+            {
+              "label": "Visual",
+              "box": {
+                "x": 1277.90625,
+                "y": 306.109375,
+                "width": 72.546875,
+                "height": 28
+              },
+              "hit": true
+            },
+            {
+              "label": "Radar",
+              "box": {
+                "x": 1354.453125,
+                "y": 306.109375,
+                "width": 72.546875,
+                "height": 28
+              },
+              "hit": true
+            },
+            {
+              "id": "P8",
+              "label": "Traffic\nRoyal Viking Star\n8.44 km",
+              "box": {
+                "x": 1124.8125,
+                "y": 355.703125,
+                "width": 302.1875,
+                "height": 27.21875
+              },
+              "hit": true
+            }
+          ],
+          "expanded": "true"
+        },
+        {
+          "name": "returned",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "exterior": true,
+          "panel": {
+            "x": 1146,
+            "y": 62,
+            "width": 280,
+            "height": 271.375
+          },
+          "controls": [
+            {
+              "id": "moreDetails",
+              "label": "Corner HUD",
+              "box": {
+                "x": 1157,
+                "y": 70,
+                "width": 258,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "ownCam",
+              "label": "Sable",
+              "box": {
+                "x": 1157,
+                "y": 105,
+                "width": 83.328125,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "foeCam",
+              "label": "Contact",
+              "box": {
+                "x": 1244.328125,
+                "y": 105,
+                "width": 83.34375,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "convoy",
+              "label": "Convoy",
+              "box": {
+                "x": 1331.671875,
+                "y": 105,
+                "width": 83.328125,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "guide",
+              "label": "Auto helm to East exit · 16 kn",
+              "box": {
+                "x": 1157,
+                "y": 183.375,
+                "width": 258,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "openReports",
+              "label": "Contact log",
+              "box": {
+                "x": 1327.421875,
+                "y": 226.375,
+                "width": 87.578125,
+                "height": 24
+              },
+              "hit": true
+            },
+            {
+              "label": "Sonar",
+              "box": {
+                "x": 1157,
+                "y": 255.375,
+                "width": 58.65625,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "label": "Periscope",
+              "box": {
+                "x": 1219.65625,
+                "y": 255.375,
+                "width": 70.015625,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "label": "Visual",
+              "box": {
+                "x": 1293.671875,
+                "y": 255.375,
+                "width": 58.671875,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "label": "Radar",
+              "box": {
+                "x": 1356.34375,
+                "y": 255.375,
+                "width": 58.65625,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "P8",
+              "label": "Traffic\nRoyal Viking Star\n8.44 km",
+              "box": {
+                "x": 1157,
+                "y": 301.375,
+                "width": 258,
+                "height": 22
+              },
+              "hit": true
+            }
+          ],
+          "expanded": "true"
+        },
+        {
+          "name": "saved",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "exterior": true,
+          "panel": {
+            "x": 1146,
+            "y": 62,
+            "width": 280,
+            "height": 271.375
+          },
+          "controls": [
+            {
+              "id": "moreDetails",
+              "label": "Corner HUD",
+              "box": {
+                "x": 1157,
+                "y": 70,
+                "width": 258,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "ownCam",
+              "label": "Sable",
+              "box": {
+                "x": 1157,
+                "y": 105,
+                "width": 83.328125,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "foeCam",
+              "label": "Contact",
+              "box": {
+                "x": 1244.328125,
+                "y": 105,
+                "width": 83.34375,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "convoy",
+              "label": "Convoy",
+              "box": {
+                "x": 1331.671875,
+                "y": 105,
+                "width": 83.328125,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "guide",
+              "label": "Auto helm to East exit · 16 kn",
+              "box": {
+                "x": 1157,
+                "y": 183.375,
+                "width": 258,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "openReports",
+              "label": "Contact log",
+              "box": {
+                "x": 1327.421875,
+                "y": 226.375,
+                "width": 87.578125,
+                "height": 24
+              },
+              "hit": true
+            },
+            {
+              "label": "Sonar",
+              "box": {
+                "x": 1157,
+                "y": 255.375,
+                "width": 58.65625,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "label": "Periscope",
+              "box": {
+                "x": 1219.65625,
+                "y": 255.375,
+                "width": 70.015625,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "label": "Visual",
+              "box": {
+                "x": 1293.671875,
+                "y": 255.375,
+                "width": 58.671875,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "label": "Radar",
+              "box": {
+                "x": 1356.34375,
+                "y": 255.375,
+                "width": 58.65625,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "P8",
+              "label": "Traffic\nRoyal Viking Star\n8.44 km",
+              "box": {
+                "x": 1157,
+                "y": 301.375,
+                "width": 258,
+                "height": 22
+              },
+              "hit": true
+            }
+          ],
+          "expanded": "true"
+        },
+        {
+          "name": "reset",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "exterior": true,
+          "panel": {
+            "x": 1041.203125,
+            "y": 712.8125,
+            "width": 388.796875,
+            "height": 129.1875
+          },
+          "controls": [
+            {
+              "id": "ordersTab",
+              "label": "Orders",
+              "box": {
+                "x": 1049.203125,
+                "y": 720.8125,
+                "width": 80.359375,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "seaTab",
+              "label": "Conditions",
+              "box": {
+                "x": 1131.5625,
+                "y": 720.8125,
+                "width": 105.859375,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "bridgeDamage",
+              "label": "Damage",
+              "box": {
+                "x": 1239.421875,
+                "y": 720.8125,
+                "width": 89.078125,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "moreDetails",
+              "label": "Full HUD",
+              "box": {
+                "x": 1330.5,
+                "y": 720.8125,
+                "width": 91.5,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "guide",
+              "label": "Auto helm to East exit · 16 kn",
+              "box": {
+                "x": 1049.203125,
+                "y": 804,
+                "width": 372.796875,
+                "height": 30
+              },
+              "hit": true
+            }
+          ],
+          "expanded": "false"
+        }
+      ],
+      "controls": {
+        "initial": "36",
+        "changed": "37",
+        "conditions": "Gale · Current → 341° · 1.2 kn · Ground 030° · 9.7 kn",
+        "damage": true,
+        "before": "274°",
+        "after": "316°"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "states": [
+        {
+          "name": "initial",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "exterior": true,
+          "panel": {
+            "x": 1445,
+            "y": 912.40625,
+            "width": 465,
+            "height": 109.59375
+          },
+          "controls": [
+            {
+              "id": "ordersTab",
+              "label": "Orders",
+              "box": {
+                "x": 1453,
+                "y": 920.40625,
+                "width": 99.40625,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "seaTab",
+              "label": "Conditions",
+              "box": {
+                "x": 1554.40625,
+                "y": 920.40625,
+                "width": 124.90625,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "bridgeDamage",
+              "label": "Damage",
+              "box": {
+                "x": 1681.3125,
+                "y": 920.40625,
+                "width": 108.140625,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "moreDetails",
+              "label": "Full HUD",
+              "box": {
+                "x": 1791.453125,
+                "y": 920.40625,
+                "width": 110.546875,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "guide",
+              "label": "Auto helm to East exit · 16 kn",
+              "box": {
+                "x": 1453,
+                "y": 984,
+                "width": 449,
+                "height": 30
+              },
+              "hit": true
+            }
+          ],
+          "expanded": "false"
+        },
+        {
+          "name": "full",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "exterior": true,
+          "panel": {
+            "x": 1626,
+            "y": 62,
+            "width": 280,
+            "height": 271.375
+          },
+          "controls": [
+            {
+              "id": "moreDetails",
+              "label": "Corner HUD",
+              "box": {
+                "x": 1637,
+                "y": 70,
+                "width": 258,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "ownCam",
+              "label": "Sable",
+              "box": {
+                "x": 1637,
+                "y": 105,
+                "width": 83.328125,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "foeCam",
+              "label": "Contact",
+              "box": {
+                "x": 1724.328125,
+                "y": 105,
+                "width": 83.34375,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "convoy",
+              "label": "Convoy",
+              "box": {
+                "x": 1811.671875,
+                "y": 105,
+                "width": 83.328125,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "guide",
+              "label": "Auto helm to East exit · 16 kn",
+              "box": {
+                "x": 1637,
+                "y": 183.375,
+                "width": 258,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "openReports",
+              "label": "Contact log",
+              "box": {
+                "x": 1807.421875,
+                "y": 226.375,
+                "width": 87.578125,
+                "height": 24
+              },
+              "hit": true
+            },
+            {
+              "label": "Sonar",
+              "box": {
+                "x": 1637,
+                "y": 255.375,
+                "width": 58.65625,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "label": "Periscope",
+              "box": {
+                "x": 1699.65625,
+                "y": 255.375,
+                "width": 70.015625,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "label": "Visual",
+              "box": {
+                "x": 1773.671875,
+                "y": 255.375,
+                "width": 58.671875,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "label": "Radar",
+              "box": {
+                "x": 1836.34375,
+                "y": 255.375,
+                "width": 58.65625,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "P8",
+              "label": "Traffic\nRoyal Viking Star\n8.44 km",
+              "box": {
+                "x": 1637,
+                "y": 301.375,
+                "width": 258,
+                "height": 22
+              },
+              "hit": true
+            }
+          ],
+          "expanded": "true"
+        },
+        {
+          "name": "closed",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "exterior": true,
+          "panel": {
+            "x": 1445,
+            "y": 912.40625,
+            "width": 465,
+            "height": 109.59375
+          },
+          "controls": [
+            {
+              "id": "ordersTab",
+              "label": "Orders",
+              "box": {
+                "x": 1453,
+                "y": 920.40625,
+                "width": 99.40625,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "seaTab",
+              "label": "Conditions",
+              "box": {
+                "x": 1554.40625,
+                "y": 920.40625,
+                "width": 124.90625,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "bridgeDamage",
+              "label": "Damage",
+              "box": {
+                "x": 1681.3125,
+                "y": 920.40625,
+                "width": 108.140625,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "moreDetails",
+              "label": "Full HUD",
+              "box": {
+                "x": 1791.453125,
+                "y": 920.40625,
+                "width": 110.546875,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "guide",
+              "label": "Auto helm to East exit · 16 kn",
+              "box": {
+                "x": 1453,
+                "y": 984,
+                "width": 449,
+                "height": 30
+              },
+              "hit": true
+            }
+          ],
+          "expanded": "false"
+        },
+        {
+          "name": "chart",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "exterior": false,
+          "panel": {
+            "x": 1546,
+            "y": 242.59375,
+            "width": 361,
+            "height": 118.8125
+          },
+          "controls": [
+            {
+              "id": "openReports",
+              "label": "Contact log",
+              "box": {
+                "x": 1819.421875,
+                "y": 255.59375,
+                "width": 87.578125,
+                "height": 24
+              },
+              "hit": true
+            },
+            {
+              "label": "Sonar",
+              "box": {
+                "x": 1546,
+                "y": 284.59375,
+                "width": 87.25,
+                "height": 28
+              },
+              "hit": true
+            },
+            {
+              "label": "Periscope",
+              "box": {
+                "x": 1637.25,
+                "y": 284.59375,
+                "width": 87.25,
+                "height": 28
+              },
+              "hit": true
+            },
+            {
+              "label": "Visual",
+              "box": {
+                "x": 1728.5,
+                "y": 284.59375,
+                "width": 87.25,
+                "height": 28
+              },
+              "hit": true
+            },
+            {
+              "label": "Radar",
+              "box": {
+                "x": 1819.75,
+                "y": 284.59375,
+                "width": 87.25,
+                "height": 28
+              },
+              "hit": true
+            },
+            {
+              "id": "P8",
+              "label": "Traffic\nRoyal Viking Star\n8.44 km",
+              "box": {
+                "x": 1546,
+                "y": 334.1875,
+                "width": 361,
+                "height": 27.21875
+              },
+              "hit": true
+            }
+          ],
+          "expanded": "true"
+        },
+        {
+          "name": "returned",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "exterior": true,
+          "panel": {
+            "x": 1626,
+            "y": 62,
+            "width": 280,
+            "height": 271.375
+          },
+          "controls": [
+            {
+              "id": "moreDetails",
+              "label": "Corner HUD",
+              "box": {
+                "x": 1637,
+                "y": 70,
+                "width": 258,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "ownCam",
+              "label": "Sable",
+              "box": {
+                "x": 1637,
+                "y": 105,
+                "width": 83.328125,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "foeCam",
+              "label": "Contact",
+              "box": {
+                "x": 1724.328125,
+                "y": 105,
+                "width": 83.34375,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "convoy",
+              "label": "Convoy",
+              "box": {
+                "x": 1811.671875,
+                "y": 105,
+                "width": 83.328125,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "guide",
+              "label": "Auto helm to East exit · 16 kn",
+              "box": {
+                "x": 1637,
+                "y": 183.375,
+                "width": 258,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "openReports",
+              "label": "Contact log",
+              "box": {
+                "x": 1807.421875,
+                "y": 226.375,
+                "width": 87.578125,
+                "height": 24
+              },
+              "hit": true
+            },
+            {
+              "label": "Sonar",
+              "box": {
+                "x": 1637,
+                "y": 255.375,
+                "width": 58.65625,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "label": "Periscope",
+              "box": {
+                "x": 1699.65625,
+                "y": 255.375,
+                "width": 70.015625,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "label": "Visual",
+              "box": {
+                "x": 1773.671875,
+                "y": 255.375,
+                "width": 58.671875,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "label": "Radar",
+              "box": {
+                "x": 1836.34375,
+                "y": 255.375,
+                "width": 58.65625,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "P8",
+              "label": "Traffic\nRoyal Viking Star\n8.44 km",
+              "box": {
+                "x": 1637,
+                "y": 301.375,
+                "width": 258,
+                "height": 22
+              },
+              "hit": true
+            }
+          ],
+          "expanded": "true"
+        },
+        {
+          "name": "saved",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "exterior": true,
+          "panel": {
+            "x": 1626,
+            "y": 62,
+            "width": 280,
+            "height": 271.375
+          },
+          "controls": [
+            {
+              "id": "moreDetails",
+              "label": "Corner HUD",
+              "box": {
+                "x": 1637,
+                "y": 70,
+                "width": 258,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "ownCam",
+              "label": "Sable",
+              "box": {
+                "x": 1637,
+                "y": 105,
+                "width": 83.328125,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "foeCam",
+              "label": "Contact",
+              "box": {
+                "x": 1724.328125,
+                "y": 105,
+                "width": 83.34375,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "convoy",
+              "label": "Convoy",
+              "box": {
+                "x": 1811.671875,
+                "y": 105,
+                "width": 83.328125,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "guide",
+              "label": "Auto helm to East exit · 16 kn",
+              "box": {
+                "x": 1637,
+                "y": 183.375,
+                "width": 258,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "openReports",
+              "label": "Contact log",
+              "box": {
+                "x": 1807.421875,
+                "y": 226.375,
+                "width": 87.578125,
+                "height": 24
+              },
+              "hit": true
+            },
+            {
+              "label": "Sonar",
+              "box": {
+                "x": 1637,
+                "y": 255.375,
+                "width": 58.65625,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "label": "Periscope",
+              "box": {
+                "x": 1699.65625,
+                "y": 255.375,
+                "width": 70.015625,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "label": "Visual",
+              "box": {
+                "x": 1773.671875,
+                "y": 255.375,
+                "width": 58.671875,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "label": "Radar",
+              "box": {
+                "x": 1836.34375,
+                "y": 255.375,
+                "width": 58.65625,
+                "height": 30
+              },
+              "hit": true
+            },
+            {
+              "id": "P8",
+              "label": "Traffic\nRoyal Viking Star\n8.44 km",
+              "box": {
+                "x": 1637,
+                "y": 301.375,
+                "width": 258,
+                "height": 22
+              },
+              "hit": true
+            }
+          ],
+          "expanded": "true"
+        },
+        {
+          "name": "reset",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "exterior": true,
+          "panel": {
+            "x": 1445,
+            "y": 912.40625,
+            "width": 465,
+            "height": 109.59375
+          },
+          "controls": [
+            {
+              "id": "ordersTab",
+              "label": "Orders",
+              "box": {
+                "x": 1453,
+                "y": 920.40625,
+                "width": 99.40625,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "seaTab",
+              "label": "Conditions",
+              "box": {
+                "x": 1554.40625,
+                "y": 920.40625,
+                "width": 124.90625,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "bridgeDamage",
+              "label": "Damage",
+              "box": {
+                "x": 1681.3125,
+                "y": 920.40625,
+                "width": 108.140625,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "moreDetails",
+              "label": "Full HUD",
+              "box": {
+                "x": 1791.453125,
+                "y": 920.40625,
+                "width": 110.546875,
+                "height": 32
+              },
+              "hit": true
+            },
+            {
+              "id": "guide",
+              "label": "Auto helm to East exit · 16 kn",
+              "box": {
+                "x": 1453,
+                "y": 984,
+                "width": 449,
+                "height": 30
+              },
+              "hit": true
+            }
+          ],
+          "expanded": "false"
+        }
+      ],
+      "controls": {
+        "initial": "36",
+        "changed": "37",
+        "conditions": "Gale · Current → 341° · 1.2 kn · Ground 030° · 9.7 kn",
+        "damage": true,
+        "before": "274°",
+        "after": "316°"
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
