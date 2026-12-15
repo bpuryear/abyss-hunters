@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.198 · [Civilian chart](SPLIT198.md)** · Independent ship labels on the patrol chart after a split. Arrival events select Fjord. No new journal format.
+
 **0.197 · [Independent traffic](PORT197.md)** · Regional Open ocean journals 39–42 enable berth delays. Versions 35–38 replay their prior schedules. Fjord may leave to meet the pilot while Puffin stays with Bergen.
 
 **0.196 · [Stationary view](FIXED196.md)** · Regional corner HUD adds a fixed viewpoint for Sable. Matched 1× samples improved perceived travel. Judging turn and weight in continuous play remains open.

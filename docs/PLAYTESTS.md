@@ -2182,3 +2182,7 @@ For [scale trial #3](https://github.com/bpuryear/abyss-hunters/issues/3), two st
 [Two-region port trial](PORT197.md) passed. Across both test seeds each civilian followed the same trip for 800 ticks when detached, with Sable stopped, with Sable moving and after reload. A third AI reader correctly distinguished the conditional faster East exit from the current faster West exit in the revision. They found the dimmed current times hard to compare. No human decision test.
 
 All 991 Node checks passed with concurrency four. Production, offline, standalone, 1152 × 720 chart and log, and 1440 × 900 save checks passed. Both revised browser runs used 33a6c851. Old regional journals 35–38 retained their original rules.
+
+## 0.198 · Split convoy chart
+
+[Chart comparisons](SPLIT198.md) at 1152 × 720 and 1440 × 900 passed on build 154f5790. All 12 labels opened the correct reports without changing time or helm orders. The independent AI reader preferred the brighter symbols and identified all three ships, but flagged faint marks around Iowa and a possible warning interpretation for amber. The separate checkpoint trial confirmed that the 12:59 arrival opens Fjord. Production, offline, standalone and all 993 Node checks passed with test concurrency four. No human or Mac trial.

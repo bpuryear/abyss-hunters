@@ -1,6 +1,8 @@
 # Open risks
 
-- 0.197 A berth closure has one fixed time window. Regions share a civilian route and the wide chart still groups separated ships into one symbol. Individual captain priorities, alternative destinations and human decision tests remain open.
+- 0.198 The small inset and regional overview retain a group symbol. At crowded zoom use individual labels on the full patrol chart. No human legibility or Mac frame-time result.
+
+- 0.197 A berth closure has one fixed time window. Regions share a civilian route. The wide chart grouping issue is addressed in 0.198. Individual captain priorities, alternative destinations and human decision tests remain open.
 
 - 0.196 A stationary view can lose Sable before the 500 m horizontal displacement limit. Press G to resume follow. Current evidence covers a zoomed-out ten-second submerged pass. Longer, near-surface and performance trials remain open.
 

@@ -82,18 +82,18 @@ export function paintLabels(c,items,blocks,w,h){
     const distance=Math.hypot(endX-x,endY-y)
     if(distance<=start+5)continue
     const dx=(endX-x)/distance,dy=(endY-y)/distance
-    const long=distance-start-3>=20
+    const outlined=item.outlineLeader||distance-start-3>=20
     c.beginPath()
     c.moveTo(x+dx*start,y+dy*start)
     c.lineTo(endX-dx*3,endY-dy*3)
     // Separate long runs from chart contours without outlining short ticks.
-    if(long){
+    if(outlined){
       c.lineWidth=3.5
       c.strokeStyle='#081619'
       c.stroke()
     }
-    c.lineWidth=long?1.5:1
-    c.strokeStyle=long?color:color+'cc'
+    c.lineWidth=outlined?1.5:1
+    c.strokeStyle=outlined?color:color+'cc'
     c.stroke()
   }
   c.lineJoin='round'

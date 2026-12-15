@@ -1,0 +1,131 @@
+{
+  "baseline": true,
+  "runs": [
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "location": "Norwegian Sea · 1987 · Area chart",
+      "seed": "5",
+      "initial": [
+        36,
+        9,
+        38
+      ],
+      "group": {
+        "time": 64,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "history": "Bergen · Berth closed. Slowing to a stop.",
+        "labels": [
+          {
+            "text": "CONVOY · 3",
+            "x": 339.0876145699193,
+            "y": 269.2955554116993
+          }
+        ]
+      },
+      "split": {
+        "time": 160,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "history": "Fjord leaves for pilot · Puffin stays with Bergen.",
+        "labels": [
+          {
+            "text": "CONVOY · SPLIT",
+            "x": 324.76127907987313,
+            "y": 265.0530292496924
+          }
+        ]
+      },
+      "released": {
+        "time": 192,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "history": "Bergen · Berth reopened. Under way.",
+        "labels": [
+          {
+            "text": "CONVOY · SPLIT",
+            "x": 325.3848072890748,
+            "y": 264.0769197434498
+          }
+        ]
+      }
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "location": "Norwegian Sea · 1987 · Area chart",
+      "seed": "5",
+      "initial": [
+        36,
+        9,
+        38
+      ],
+      "group": {
+        "time": 64,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "history": "Bergen · Berth closed. Slowing to a stop.\nPatrol started.",
+        "labels": [
+          {
+            "text": "CONVOY · 3",
+            "x": 600.4996982664002,
+            "y": 344.1358110531642
+          }
+        ]
+      },
+      "split": {
+        "time": 160,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "history": "Fjord leaves for pilot · Puffin stays with Bergen.\nBergen · Berth closed. Slowing to a stop.\nPatrol started.",
+        "labels": [
+          {
+            "text": "CONVOY · SPLIT",
+            "x": 620.8557409867557,
+            "y": 338.02949164608196
+          }
+        ]
+      },
+      "released": {
+        "time": 192,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "history": "Bergen · Berth reopened. Under way.\nFjord leaves for pilot · Puffin stays with Bergen.\nBergen · Berth closed. Slowing to a stop.\nPatrol started.",
+        "labels": [
+          {
+            "text": "CONVOY · SPLIT",
+            "x": 621.7528615848657,
+            "y": 336.62456538427506
+          }
+        ]
+      }
+    }
+  ],
+  "sha256": "33a6c851c413394eb0be3d02ec14efbf601bc498264dec1dc3079a8b539e27a6",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "passed": true
+}
