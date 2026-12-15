@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.215 · [Wildlife integration](WILDLIFE215.md)** · The art branch supplies the models and bakers. Geography follows the chart. Time follows patrol seconds. Check cold setup and swimming at higher compression on native hardware.
+
 **0.214 · [Leak status and hull cost](CONTAINMENT214.md)** · Player hulls now update only changing sections. Run the default geometry suite after art changes. The optional 0.213 digest check is for comparisons using the original meshes.
 
 **0.213 · [Grounding](GROUNDING213.md)** · The four player hulls now retain local wear through replay. Next compare motion and active versus sealed leaks at ordinary camera distance.

@@ -1,0 +1,113 @@
+{
+  "node": "v24.22.3",
+  "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+  "platform": "linux",
+  "sha256": {
+    "models/shoal.js": "adcbbd9935c13d539cde5d21aa83b49a764a0028cc33305346743557a6ee68b3",
+    "models/pod.js": "f0b7e506cca85552466d892e739513cc5564ab151c74a3004e3b82ffcbbb8eae"
+  },
+  "bed": "gebco26-2-0",
+  "frames": 7200,
+  "rate": 60,
+  "repeatTime": 90,
+  "scope": "Node wall ms per direct update, 1200 warmup calls per actor. Norwegian Sea regional grid, synthetic straight course at 9 kn heading 036° depth 38 m, low orbit, 46° vertical 16:9 camera. Travel lasts 120 seconds at 60 Hz. Identical calls reuse the 90-second view. Frozen settled ocean renders normally skip both updates. Excludes GPU, frame rate, rendering and pacing.",
+  "setup": "One construction per actor after module loading, excludes JSON import.",
+  "setupMs": {
+    "shoal": 4.754694,
+    "pod": 25.984133
+  },
+  "results": [
+    {
+      "mode": "travel",
+      "sumMs": {
+        "p50": 0.029705,
+        "p95": 0.119094,
+        "p99": 0.313834,
+        "max": 12.060535
+      },
+      "actors": [
+        {
+          "name": "shoal",
+          "ms": {
+            "p50": 0.027973,
+            "p95": 0.110968,
+            "p99": 0.293258,
+            "max": 9.841869
+          },
+          "visibleFrames": 7200,
+          "peak": 120,
+          "meanInstances": 74.087083,
+          "atCapacityFrames": 254,
+          "matrixVersionChanges": 7200,
+          "capacity": 120
+        },
+        {
+          "name": "pod",
+          "ms": {
+            "p50": 0.001689,
+            "p95": 0.004371,
+            "p99": 0.012911,
+            "max": 3.072798
+          },
+          "visibleFrames": 806,
+          "peak": 2,
+          "meanInstances": 0.198611,
+          "atCapacityFrames": 0,
+          "matrixVersionChanges": 806,
+          "capacity": 12
+        }
+      ]
+    },
+    {
+      "mode": "identical",
+      "sumMs": {
+        "p50": 0.030979,
+        "p95": 0.112483,
+        "p99": 0.270002,
+        "max": 1.171939
+      },
+      "actors": [
+        {
+          "name": "shoal",
+          "ms": {
+            "p50": 0.028751,
+            "p95": 0.103655,
+            "p99": 0.248075,
+            "max": 1.158993
+          },
+          "visibleFrames": 7200,
+          "peak": 93,
+          "meanInstances": 93,
+          "atCapacityFrames": 0,
+          "matrixVersionChanges": 7200,
+          "capacity": 120
+        },
+        {
+          "name": "pod",
+          "ms": {
+            "p50": 0.002233,
+            "p95": 0.004941,
+            "p99": 0.027455,
+            "max": 1.040405
+          },
+          "visibleFrames": 7200,
+          "peak": 2,
+          "meanInstances": 2,
+          "atCapacityFrames": 0,
+          "matrixVersionChanges": 7200,
+          "capacity": 12
+        }
+      ]
+    }
+  ],
+  "continuityMethod": "Separate travel pass. Count shoal instances with opacity ≥0.5 in the central 90% of the frustum without a next-frame neighbour within 0.5 m per axis. Proxy only, no occlusion or on-screen visibility test.",
+  "continuity": {
+    "missing": 5,
+    "missingAfterCap": 5,
+    "first": {
+      "frame": 2944,
+      "priorOpacity": 1,
+      "nextCount": 120
+    }
+  }
+}
