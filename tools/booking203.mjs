@@ -68,6 +68,13 @@ async function check(seed,busy=false){
     run[name]=await p.innerText('#panel')
     await p.screenshot({path:out+'/'+prefix+name+'.jpg',quality:66})
   }
+  async function briefing(){
+    await p.click('[data-act=brief]:visible')
+    const text=await p.innerText('#panel[open]')
+    await p.keyboard.press('Escape')
+    return text
+  }
+  if(!baseline)assert.match(await briefing(),busy?/Press Q to open Port waits/:/Press Q to compare exits/)
   await inspect('q','comparison')
   const book='[data-act=bookExit]'
   assert.equal(await p.isVisible(book),!baseline)
@@ -117,6 +124,13 @@ async function check(seed,busy=false){
       assert.ok(!await p.isVisible(book))
       await p.keyboard.press('Escape')
     }else{
+      assert.ok(await p.isDisabled('[data-act=changeLane]'))
+      await p.keyboard.press('q')
+      assert.ok(!await p.isVisible('#panel[open]'))
+      run.brief=await briefing()
+      assert.doesNotMatch(run.brief,/Press Q|Q lets you/)
+      assert.match(run.brief,/90\s*s/i)
+      assert.match(run.brief,/210\s*s/i)
       await p.screenshot({path:out+'/busy-restored.jpg',quality:66})
     }
     await inspect('i','convoy')

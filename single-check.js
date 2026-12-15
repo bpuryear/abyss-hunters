@@ -1,5 +1,5 @@
 import {bookingDue} from './permit104.js'
-// Single battle has a short, deterministic clock. Store player inputs only.
+// Single battle uses a bounded, deterministic clock. Store player inputs only.
 // Reconstruct through the simulation so saved strings never become UI markup.
 import {isWatch} from './ocean-choice.js'
 import {startEncounter,watches} from './planner.js'
@@ -12,11 +12,12 @@ import {positionOf,publicFrame} from './playback.js'
 const primary='abyss.single.1',backup=primary+'.backup'
 // Versions 3–5 keep their original crossing geometry. Updated orders
 // replay from the selected brief and elapsed time, never a saved status.
-const briefByVersion=new Map([[3,'crossing75'],[4,'crossing80'],[5,'crossing'],[6,'relief'],[7,'recall'],[8,'sealed'],[9,'berth'],[10,'queue'],[11,'slot'],[12,'exchange'],[13,'ocean110'],[14,'ocean111'],[15,'ocean112'],[16,'kelda145'],[17,'kelda147'],[18,'kelda151'],[19,'kelda155'],[20,'ocean158'],[21,'ocean159'],[22,'ocean160'],...[0,1,2,3].map(i=>[23+i,'ocean164-'+i]),...[0,1,2,3].map(i=>[27+i,'ocean165-'+i]),...[0,1,2,3].map(i=>[31+i,'ocean166-'+i]),...[0,1,2,3].map(i=>[35+i,'ocean172-'+i]),...[0,1,2,3].map(i=>[39+i,'ocean197-'+i]),...[0,1,2,3].map(i=>[43+i,'ocean199-'+i])])
+const briefByVersion=new Map([[3,'crossing75'],[4,'crossing80'],[5,'crossing'],[6,'relief'],[7,'recall'],[8,'sealed'],[9,'berth'],[10,'queue'],[11,'slot'],[12,'exchange'],[13,'ocean110'],[14,'ocean111'],[15,'ocean112'],[16,'kelda145'],[17,'kelda147'],[18,'kelda151'],[19,'kelda155'],[20,'ocean158'],[21,'ocean159'],[22,'ocean160'],...[0,1,2,3].map(i=>[23+i,'ocean164-'+i]),...[0,1,2,3].map(i=>[27+i,'ocean165-'+i]),...[0,1,2,3].map(i=>[31+i,'ocean166-'+i]),...[0,1,2,3].map(i=>[35+i,'ocean172-'+i]),...[0,1,2,3].map(i=>[39+i,'ocean197-'+i]),...[0,1,2,3].map(i=>[43+i,'ocean199-'+i]),...[0,1,2,3].map(i=>[47+i,'ocean204-'+i])])
 const departureVersion=new Map([...briefByVersion].filter(([version])=>version>=6).map(([version,brief])=>[brief,version]))
 const maxInputs=16384,maxBytes=768*1024
 // Journal versions 51–96 retain the original departure rules but omit
 // rhythm scoring. Keep the version in the checksum and across retries.
+// Extended patrols use only 97–100. Base ids 47–50 have no legacy form.
 const automaticOffset=50
 const dial=['heading','depth','speed']
 const simple=['guide','divert','fire','patch','declinePatch','repair','pump']
@@ -101,9 +102,12 @@ export function decodeBattle(raw){
     if(planned&&(!Array.isArray(first)||!(first.length===3||first.length===4&&['manual','auto'].includes(helm))||first[0]!==0||
         !Number.isInteger(code)||code<0||code>=2*watches.length))return null
     if(['slot','exchange'].includes(brief)&&(code%2||helm==='manual'))return null
-    const ordinary=version>=20&&version<=46
+    const patrol=version>=47
+    if(patrol&&(!automatic||helm!=='manual'||time>=7200))return null
+    const ordinary=version>=20
     if(ordinary&&isWatch(seed))return null
     const state=startEncounter(seed,!!(code%2),Math.floor(code/2),planned,offshore,helm)
+    if(patrol&&state.battle.patrol204!==true)return null
     if(automatic){
       if(!state.battle.wake)return null
       state.battle.wake.automatic=true
@@ -145,7 +149,7 @@ export function decodeBattle(raw){
 }
 
 function packetFor(s,time,inputs){
-  const version=s.battle.survey164?(s.battle.convoy?.priority?43:s.battle.convoy?.port197?39:s.battle.footprint172===true?35:s.battle.reports166?31:s.battle.coast165?27:23)+s.battle.relief164:s.battle.convoy?.flow?22:s.battle.strain?21:s.battle.current&&s.battle.pressure?20:s.battle.cargo?.revisions?19:s.battle.cargo?.ferry?18:s.battle.cargo?17:s.battle.kelda145?16:s.battle.ocean112?15:s.battle.ocean111?14:s.battle.ocean110?13:s.battle.duty?departureVersion.get(s.battle.duty.mode):
+  const version=s.battle.survey164?(s.battle.patrol204?47:s.battle.convoy?.priority?43:s.battle.convoy?.port197?39:s.battle.footprint172===true?35:s.battle.reports166?31:s.battle.coast165?27:23)+s.battle.relief164:s.battle.convoy?.flow?22:s.battle.strain?21:s.battle.current&&s.battle.pressure?20:s.battle.cargo?.revisions?19:s.battle.cargo?.ferry?18:s.battle.cargo?17:s.battle.kelda145?16:s.battle.ocean112?15:s.battle.ocean111?14:s.battle.ocean110?13:s.battle.duty?departureVersion.get(s.battle.duty.mode):
     s.battle.civilianCrossing?(s.battle.convoy.front!==undefined?5:s.battle.variableConvoy?4:3):s.battle.bluewater&&!s.battle.legacyOcean?2:1
   const storedVersion=s.battle.wake?.automatic===true&&!s.battle.wake.legacyStart?version+automaticOffset:version
   const packet=[storedVersion,s.battle.c.seed,time,inputs]

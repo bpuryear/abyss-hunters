@@ -1,5 +1,7 @@
 # Open risks
 
+- [0.204](LONG204.md) Long patrol has finite traffic and no scheduled damage. Late saves can pause the UI during replay. The two-hour game clock has only been tested to its limit in simulation.
+
 - 0.203 The optional booking has a local deadline. Overall battle time is still limited. Fixed waits are fictional and human understanding of the tradeoff is unverified.
 
 - 0.201 The three inventory entries currently share an outcome rule. Pending legacy events keep old scores without accepting new taps. Old reports can still mention those scores. The control convoy panel omits waits visible on the chart.

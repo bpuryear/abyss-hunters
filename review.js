@@ -39,13 +39,14 @@ export function reviewFrame(s){
     routeReset:b.holdResetAt===s.time-1,trafficClosed:!!blocked(s),
     ternClosed:escortAt(watchView(s),b.traffic.diverted?'alternate':'main'),
     ...(b.reports166?{alternateExit:b.traffic.alternate.name}:{}),
-    gate:g.name,hold:b.plan.seconds,required:g.hold,passage:returnState(s),secure:b.secured||0,
+    gate:g.name,hold:b.plan.seconds,required:g.hold,passage:returnState(b.patrol204?watchView(s):s),secure:b.secured||0,
     ...(pilotOffer(s)?{pilotBaseline:[pilotOutlook(s,false),pilotOutlook(s,true)]}:{}),
     ...(b.duty?.boarding?{boarding:b.duty.boarding}:{}),
     ...(b.cargo?.watchAt!=null?{watchAt:b.cargo.watchAt}:{}),
     ...(b.exitBooking?.time===s.time-1||b.cargo?.reservedLane&&b.cargo.watchAt===s.time-1?{booking:pilotReservation(b)+' · '+pilotTimes(b.traffic)}:{}),
     ...(b.cargo?.ferry?{ferry:b.cargo.ferry.state,priority:b.cargo.priority}:{}),
     ...(b.cargo?{cargo:b.cargo.state,cargoAt:b.cargo.at,filedAt:b.cargo.filedAt,supportLeft:b.support.left}:{}),
+    ...(b.expiredAt?{expiredAt:b.expiredAt,returned:!!b.returned}:{}),
     ...(b.withdrawnAt!=null?{withdrawnAt:b.withdrawnAt,returned:!!b.returned}:{}),
     ...(b.duty?.handedAt?{handedAt:b.duty.handedAt,returned:!!b.duty.returned}:{}),
     trend:water.trend,water:m.water&&!water.percent?'<1':water.percent,
@@ -130,6 +131,10 @@ export function passageWaits(frames){
 export function outcomeLine(s,frames){
   const last=frames.at(-1)
   const duty=s.battle.duty
+  if(last.expiredAt){
+    const missed='Assignment expired at '+clock(last.expiredAt)+'. '
+    return missed+(last.returned?'Sable returned via '+last.gate+' at '+clock(last.time)+'.':s.reason)
+  }
   if(last.withdrawnAt!=null){
     const choice=(last.watchAt!=null?'Arrival watch':'Kelda assignment')+' abandoned at '+clock(last.withdrawnAt)+'. '
     if(last.returned)return choice+'Sable returned via '+last.gate+' at '+clock(last.time)+' after a '+last.hold+' s hold.'
@@ -187,7 +192,7 @@ export function reviewMarkup(s,frames,departure=''){
     }
   }
   const best=frames.reduce((a,f)=>f.alternate===last.alternate&&f.hold>a.hold?f:a,last)
-  const assignment=last.withdrawnAt!=null?'Abandoned · '+clock(last.withdrawnAt):handed?'Surrendered · '+clock(handed):last.secure?'Complete · '+clock(last.secure):'Incomplete'
+  const assignment=last.expiredAt?'Expired · '+clock(last.expiredAt):last.withdrawnAt!=null?'Abandoned · '+clock(last.withdrawnAt):handed?'Surrendered · '+clock(handed):last.secure?'Complete · '+clock(last.secure):'Incomplete'
   const passage=won||last.returned||b.duty?.returned?'Clear · '+clock(last.time):!unlocked(b)?(b.reports166?'Unavailable':'Locked'):(b.reports166?'Best time inside · ':'Best hold · ')+best.hold+'/'+best.required+' s'
   return `<section id="review">
     <div class="reviewHead">${regions[b.relief164??2].name} &nbsp; / &nbsp; Sable &nbsp; / &nbsp; ${s.battle.c.seed}${b.cargo?' · Broken convoy':departure?' · '+departure:''}<span>${clock(s.time)} of ${clock(s.deadline)}</span></div>
@@ -270,6 +275,7 @@ export function bindReview(panel,frames,retry){
   frames.forEach((f,i)=>{
     const prev=frames[i-1],notes=[]
     if(!i)notes.push('Under way')
+    if(f.expiredAt===f.time)notes.push('Assignment expired · Return optional')
     if(f.incident)notes.push(f.incident)
     if(f.dispatch)notes.push(f.dispatch)
     else if(!f.handedAt&&f.secure===f.time&&i)notes.push('Objective complete')
