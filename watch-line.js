@@ -128,11 +128,12 @@ export function updateWatchLine(s,$,act,follow,projection,commandLine,reset){
     const bothLocked=s.battle.cargo?.revisions&&!unlocked(s.battle)
     const locked=chosen&&!unlocked(s.battle)&&!timing&&!via
     el.firstElementChild.textContent=(via?'W1 → ':chosen?'◆ ':'')+(via&&!eta?info.title.split(' ')[0]:info.title)+(locked&&!s.battle.reports166?' · Hold locked':timing)
-    if(s.battle.duty?.handedAt||s.battle.traffic.main.hold!==s.battle.traffic.alternate.hold){
+    const future=chosen&&!arrived&&s.battle.reports166&&!unlocked(s.battle)
+    if(future||s.battle.duty?.handedAt||s.battle.traffic.main.hold!==s.battle.traffic.alternate.hold){
       const name=info.title.split(' ')[0]
       const duration=s.battle.traffic[lane].hold
-      const tail=holding?' · '+s.battle.plan.seconds+'/'+duration+' s':duration+' s'+(projected&&eta?' · '+clock(s.time+eta):locked?' · Step 2':'')
-      if(!via)el.firstElementChild.textContent=(chosen?'◆ ':'')+name+(holding?'':' · ')+tail
+      const tail=holding?' · '+s.battle.plan.seconds+'/'+duration+' s':duration+' s'+(projected&&eta?' · '+clock(s.time+eta):locked&&!future?' · Step 2':'')
+      if(!via)el.firstElementChild.textContent=(future?'◆ Return · ':chosen?'◆ ':'')+name+(holding?'':' · ')+tail
     }
     const short=chosen&&budget&&budget.margin<0
     el.firstElementChild.id=short?'holdClock':''

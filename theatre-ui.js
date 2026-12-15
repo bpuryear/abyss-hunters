@@ -91,7 +91,9 @@ export function renderUnits(s,focusId,$,act){
   if(b.duty?.permit&&b.secured)task='Pilot booked · '+withdrawal(s)
   const keldaClock=b.kelda145&&holdClock(s)
   if(keldaClock?.margin<0)task=keldaClock.lane+' hold · '+(-keldaClock.margin)+' s short · Compare exits'
-  $('objective').textContent=task
+  // The chart already shows both exits in the strip. Keep the full
+  // assignment for the exterior view, including the return terms.
+  $('objective').textContent=b.reports166&&!b.waypoint?task.split('\n')[0]:task
   $('phase').textContent=b.expiredAt?'Free patrol':s.single?(unlocked(b)?'Step 2 of 2':'Step 1 of 2'):'Day '+b.c.turn+' / 5'
   $('liveLeg').querySelector('p').textContent=(s.single&&!b.duty&&(!b.reports166||b.expiredAt)?$('phase').textContent+' · ':'')+task
   $('progress').hidden=true

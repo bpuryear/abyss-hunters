@@ -129,7 +129,9 @@ export function mountHelm(container,command){
         root.style.setProperty('--speed-limit',100*limit.max/max+'%')
         input.setAttribute('aria-valuetext',s.battle?.repairResume?'Engines locked. 16 knots queued at '+clock(s.time+s.repairing):blocked?'Engines locked until '+clock(s.time+s.repairing):value+(value===1?' knot ordered':' knots ordered')+(limit.cause?', '+limit.cause+' maximum '+limit.max+' knots':''))
       }
-      requested.textContent=blocked?(key==='speed'&&s.battle?.repairResume?'16 kn queued':'Locked'):'Set '+display(d,value)+(key==='speed'&&limit.cause?'\n'+limit.cause+' Max '+limit.max:'')
+      const locked=key!=='speed'?'Locked':s.battle?.repairResume?'16 kn queued':
+        s.battle?.reports166?'Set '+display(d,value)+'\nRepair '+s.repairing+'s':'Locked'
+      requested.textContent=blocked?locked:'Set '+display(d,value)+(key==='speed'&&limit.cause?'\n'+limit.cause+' Max '+limit.max:'')
       root.style.setProperty('--reading',Math.min(100,s[key]/max*100)+'%')
       root.classList.toggle('pending',value!==Math.round(s[key])||blocked)
     }

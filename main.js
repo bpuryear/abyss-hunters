@@ -34,7 +34,7 @@ import {offerMarkup,bookingDue} from './slot-offer.js'
 import {dutyText,dutyEvent,pilotOffer} from './patrol-duty.js'
 import {formationGuide,fixedFormation,fitsFormation,resumeFormation} from './formation.js'
 import {yieldNearOuter,resumedOutlook} from './passage-window.js'
-import {bookingButton,portTerms,comparePassages,passageMarkup,needsPassageReview} from './passage-review.js'
+import {bookingButton,portTerms,comparePassages,passageMarkup,needsPassageReview,observeForecasts} from './passage-review.js'
 import {showMotion} from './motion-reading.js'
 import {civilianSpeed,civilianReport,recentActivity,activity,trafficNotice} from './civilian-report.js'
 import {heatDecision,heatMessage} from './drive.js'
@@ -776,7 +776,10 @@ function show(title,html,back='Close',paper=false){
   }
   if(!panel.open)panel.showModal()
   panel.scrollTop=0
-  if(heading)return heading.focus({preventScroll:true})
+  if(heading){
+    observeForecasts(panel)
+    return heading.focus({preventScroll:true})
+  }
   const neutral=back==='Cancel'||back==='Resume'||panel.querySelector('#seaBrief')?'close':'keepOrders'
   panel.querySelector('[data-act='+neutral+']')?.focus({preventScroll:true})
 }
@@ -1063,7 +1066,7 @@ function refresh(){
   if(s.rescued)instruction='Six aboard. Return to rendezvous. Keep 15–25 m across Black Ridge.'
   if(s.operation)instruction=gateOrders(s,remaining)
   $('objective').textContent=instruction
-  $('helmOrder').hidden=!s.single
+  $('helmOrder').hidden=!s.single||!!s.battle.reports166
   $('eta').textContent=remaining>0?'ETA '+arrival:'On station'
   $('rangeGoal').textContent=s.single&&s.battle.bluewater?s.goal.name+' · ':''
   const exitRange=manualOrders(s)
@@ -1177,7 +1180,10 @@ function refresh(){
     act('convoy').hidden=!b.convoy
     act('convoy').classList.toggle('active',!!observing)
     updateGroupWatch(b.convoy,!!observing&&external)
-    $('faults').textContent=(external&&(observing||b.reports166)?'Sable · ':'')+ownStatus
+    const docked=s.single&&b.reports166&&!external
+    const effect=docked&&ownStatus.startsWith(water.badge+' · ')?ownStatus.slice(water.badge.length+3):ownStatus
+    $('faults').textContent=(external&&(observing||b.reports166)?'Sable · ':'')+effect
+    $('hullDock').classList.toggle('healthy',!!docked&&ownStatus==='All clear'&&!list.some(m=>m.bad))
     $('relay').hidden=s.goal.level===undefined
     if(!$('relay').hidden)relayDepth()
     $('liveLeg').hidden=!b.plan||!external
