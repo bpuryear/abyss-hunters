@@ -1,0 +1,7 @@
+# Route comparison protocol
+
+Freeze before scoring. Use Convoy crossing on 257–512 for diagnosis, 513–768 for comparison and 310001–310256 for separate replication. The middle block appeared in older clearance testing, so it is held out only from this policy design. No tuning between blocks.
+
+Use the same parity42 standard crew and assistance on every run. Start both fixed routes guided at 16 kn. Adaptive begins on Outer and checks Compare routes once on the first live tick with Bergen within 1.8 km of the Outer circle. Stay on uncertainty, missing review, no North finish, predicted loss before or at the proposed finish, or a tie. Otherwise change to North only for an earlier projected finish or when Outer lacks a full window. Count reviews and revisions separately. This assumes the player checks the chart even if a simultaneous event masks the prompt.
+
+Count waiting once per second inside the selected circle after unlocking it while closed. Record forfeited hold credit separately. Best fixed means most wins, ties favor Outer. Require unique wins on each fixed route. At 90% or less require at least 26 additional wins per 256. Above 90% require no fewer wins and at least 15% lower median waiting on joint wins, including zeros. A zero baseline median cannot establish improvement. Totals and finish times are diagnostic. Report crew expenditure, remaining hull state, losses and changed outcomes. This experiment evaluates a single rule, not all possible player strategies.

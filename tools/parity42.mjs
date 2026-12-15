@@ -2,25 +2,7 @@
 // Repeat the routes41 policy unchanged for both routes and both layouts.
 // Each seed gets two independent games. No state is edited between ticks.
 import assert from 'node:assert/strict'
-import {startEncounter} from '../planner.js'
-import {step,order} from '../sim.js'
-import {assignWatch,respond} from '../combat-watch.js'
-
-function finishTime(mode,seed,outer){
-  const s=startEncounter(seed,outer,0,true,mode),b=s.battle
-  assert.ok(b.bluewater,mode+' missing open ocean geometry')
-  assert.equal(b.traffic.diverted,outer)
-  assert.ok(assignWatch(s,'patch'))
-  if(!b.guided)order(s,'guide')
-  assert.ok(order(s,'fire'))
-  while(!s.result){
-    step(s)
-    respond(s)
-    if(!b.pending&&b.ammo===5&&!s.result)assert.ok(order(s,'fire'))
-    assert.ok(s.time<=s.deadline)
-  }
-  return s.result==='win'?s.time:null
-}
+import {finishTime} from './parity-run.mjs'
 
 function compare(mode,first,last){
   const count=last-first+1
