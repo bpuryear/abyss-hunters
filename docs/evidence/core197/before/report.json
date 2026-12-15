@@ -1,0 +1,51 @@
+{
+  "baseline": true,
+  "runs": [
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "location": "Norwegian Sea · 1987 · Area chart",
+      "seed": "5",
+      "initial": [
+        36,
+        9,
+        38
+      ],
+      "closed": {
+        "time": 64,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "history": "Patrol started."
+      },
+      "convoy": {
+        "time": 160,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "history": "Patrol started.",
+        "sheet": "Convoy\n02:40 · Paused\n\nCamera · Sable\n\nFjord\nUnder way\nBergen\nUnder way\nPuffin\nUnder way\nFjord · Cargo liner\n5.67 km from Sable\nFjord’s pilot · 11:00 · With convoy\nWest exit · No convoy inside.\nThrough water\n038°\n9.0 kn\nOver ground\n035°\n9.5 kn\nCurrent to\n000°\n0.7 kn\nRecent activity\n00:00\nUnder way\nLive report · Fjord\nFit Sable + Fjord on chart\nBack\nFollow Fjord in exterior"
+      },
+      "reopened": {
+        "time": 192,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "history": "Patrol started."
+      },
+      "log": "Watch log\nMove left\nExpand\nSABLE　/　DEPTH RECORD\nPAUSED 03:12 · 38 M\n0 m\n15 m\n30 m\n45 m\n00:00\n01:00\n02:00\n03:12\nReview 03:12\nActual 38 m\nOrdered 38 m\n9.0 kn　·　036°　·　Water 0%\nLatest\nFirst sample 00:00\nReached 00:00\nREPORTS\nNEWEST FIRST · PATROL AND CONTACTS\nPatrol started.\nSelect a report to review depth. Orders appear one second later.\nClose · Stay paused"
+    }
+  ],
+  "sha256": "b5cafb576dfb7426dd1c8e14e2e2cd77457bdc87d4c934d4d4ac2c041a62b82a",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "passed": true
+}

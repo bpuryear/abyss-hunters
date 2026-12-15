@@ -1,5 +1,7 @@
 # Open risks
 
+- 0.197 A berth closure has one fixed time window. Regions share a civilian route and the wide chart still groups separated ships into one symbol. Individual captain priorities, alternative destinations and human decision tests remain open.
+
 - 0.196 A stationary view can lose Sable before the 500 m horizontal displacement limit. Press G to resume follow. Current evidence covers a zoomed-out ten-second submerged pass. Longer, near-surface and performance trials remain open.
 
 - 0.195 Full watch history retains the original selection wording. The [motion trial](MOTION195.md) distinguished depth but yielded weak apparent speed in sampled frames. Fixed-camera and continuous comparison remain open.

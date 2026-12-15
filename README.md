@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.197 · [Civilian delays](docs/PORT197.md)** · A berth closure can split a convoy and change the wait at each exit. On the regional chart, press I to inspect the convoy and K to review the watch log.
+
 **0.196 · [Fixed camera](docs/FIXED196.md)** · In regional Open ocean with corner instruments, press G or click Fix camera to watch Sable pass. Press G again or click Follow Sable to return. Zoom out first for a longer view.
 
 **0.195 · [Exit reports](docs/EVENT195.md)** · The live report names the exit you selected. Read the helm for current orders. The full watch log keeps the original entry.

@@ -80,3 +80,27 @@ test('transfer events give the previous and current hold for both exits exactly 
     assert.equal(reviewFrame(s).pilotChange,undefined)
   }
 })
+
+test('regional chart reports the actual separation and pilot change only when public',()=>{
+  const s=startEncounter(7,false,0,true,'ocean197-2','manual')
+  const advance=t=>{
+    while(s.time<t&&!s.result)step(s)
+    assert.equal(s.time,t)
+  }
+  advance(59)
+  assert.doesNotMatch(s.log.join(' '),/Berth|pilot/)
+  advance(60)
+  assert.match(s.log[0],/Bergen · Berth closed/)
+  advance(118)
+  assert.doesNotMatch(convoyImpact(s),/Fjord|pilot/i)
+  advance(119)
+  assert.equal(convoyImpact(s),'If Fjord reaches the pilot alone\nEast 12 s · West 210 s')
+  assert.doesNotMatch(s.log.join(' '),/reopened/)
+  advance(181)
+  assert.match(s.log[0],/Bergen · Berth reopened/)
+  advance(558)
+  assert.equal(s.battle.transfer,undefined)
+  advance(559)
+  assert.equal(convoyImpact(s),'Pilot moved · East 12 s · West 210 s')
+  assert.deepEqual([s.targetHeading,s.targetSpeed,s.targetDepth],[36,9,38])
+})
