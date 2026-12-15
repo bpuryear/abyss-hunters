@@ -1,7 +1,7 @@
 import {forecast,order} from './sim.js'
 import {clock} from './operations.js'
 import {inside} from './battle.js'
-import {laneReadout} from './watch-line.js'
+import {laneReadout,holdStatus} from './watch-line.js'
 import {transitConflict} from './traffic.js'
 
 function estimate(s){
@@ -13,7 +13,7 @@ function estimate(s){
   const remaining=s.goal.hold-s.battle.plan.seconds
   const late=!!eta&&(s.time+eta+remaining-1>s.deadline||
     !!conflict&&s.battle.traffic.opens+s.goal.hold-1>s.deadline)
-  return {projection,lane,late,conflict,entry:arrived?'On station':eta?clock(s.time+eta):'No entry'}
+  return {projection,lane,late,conflict,hold:holdStatus(s,lane),entry:arrived?'On station':eta?clock(s.time+eta):'No entry'}
 }
 
 export function comparePassages(s){
@@ -29,12 +29,14 @@ export function passageMarkup(s,{current,alternate,speed}){
   const compare=Number.isFinite(difference)&&!inside(s)&&alternate.entry!=='On station'
   const duration=Math.abs(difference)
   const delta=duration?(duration>=60?Math.floor(duration/60)+' min ':'')+duration%60+' s '+(difference>0?'later':'earlier'):'Same entry time'
-  const row=({lane,entry,late,conflict},label)=>`<section>
+  const row=({lane,entry,late,conflict,hold},label)=>`<section>
     <div>${label}</div>
-    <strong>${lane.title}<b>${entry}</b></strong>
-    <p class="${lane.closed?'late':''}">${lane.text}</p>
+    <strong>${lane.title}<b>${entry==='On station'?'Inside':entry==='No entry'?'No ETA':'ETA '+entry}</b></strong>
+    <p class="${lane.closed?'late':''}">${lane.text==='Open'?'Traffic clear now':lane.text}</p>
+    ${lane.detail?'<p>'+lane.detail+'</p>':''}
+    ${entry==='On station'?'<p>'+hold+'</p>':''}
     ${conflict?'<p class="late">'+conflict+'</p>':''}
-    ${entry==='No entry'?'<p class="late">No entry on this course by '+clock(s.deadline)+'.</p>':''}
+    ${entry==='No entry'?'<p class="late">Cannot reach on this course by '+clock(s.deadline)+'.</p>':''}
     ${late?'<p class="late">Too late for a full hold</p>':''}
   </section>`
   const cost=[s.battle.waypoint?'clears W1':'',s.battle.plan.seconds?'resets '+s.battle.plan.seconds+' s held':''].filter(Boolean)
@@ -44,7 +46,7 @@ export function passageMarkup(s,{current,alternate,speed}){
     ${row(alternate,'Proposed course')}
     ${compare?'<div class="arrivalDelta">Entry if switched <b>'+delta+'</b></div>':''}
     <p>Switching sets ${speed}&nbsp;kn${cost.length?' and '+cost.join(' and '):''}.</p>
-    <p>${s.battle.secured?'':'Complete the objective first. '}Stay inside for ${s.goal.hold}&nbsp;s while clear. Estimates exclude future delays.</p>
+    <p>${s.battle.secured?'':'Complete the objective first. '}Stay inside for ${s.goal.hold}&nbsp;s. Traffic resets the hold. Entry estimates exclude future delays.</p>
     <footer><button data-act="close">Keep course</button><button data-act="confirmPassage">Switch to ${alternate.lane.title.split(' ')[0]}</button></footer>
   </section>`
 }

@@ -2,10 +2,12 @@ import {chromium} from 'playwright-core'
 import assert from "node:assert/strict"
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
+import {resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 const file=n=>fileURLToPath(new URL(n,import.meta.url))
 const body=await readFile(file('../dist/Abyss.html'))
-await mkdir(file("../docs/evidence/core58/"),{recursive:true})
+const out=resolve(process.env.OUT||'results/core58')
+await mkdir(out,{recursive:true})
 const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 const summary={chromium:b.version(),sha256:createHash('sha256').update(body).digest('hex'),steps:[],errors:[]}
 try{
@@ -33,7 +35,7 @@ await tick(40)
 const ui=await p.evaluate(()=>({clock:document.querySelector('#clock').innerText,visibleButtons:[...document.querySelectorAll('button')].filter(x=>x.getClientRects().length&&!x.closest('[hidden]')&&(!document.querySelector('dialog[open]')||x.closest('dialog'))).map(x=>x.innerText||x.title)}))
 summary.steps.push({name,...ui})
 console.log(name,ui.clock,ui.visibleButtons.length)
-await p.screenshot({path:file("../docs/evidence/core58/"+name+'.png')})
+await p.screenshot({path:resolve(out,name+'.png')})
 }
 summary.seed=process.env.SEED||'145'
 await click('planner')
@@ -62,7 +64,7 @@ async function chart(name){
     clock:document.querySelector('#clock').innerText
   }))
   summary.steps.at(-1).chart=data
-  assert.match(data.lane,/Convoy/i)
+  assert.match(data.lane,/Convoy|Circle clear|Clear now|Tern/i)
   return data
 }
 async function inspect(name){
@@ -105,8 +107,8 @@ if(summary.seed==='145'){
     }
     const frame=await chart(name)
     assert.equal(await time(),expected)
-    assert.equal(/Bergen/i.test(frame.lane),name==='closed')
-    assert.match(frame.lane,/on station/i)
+    assert.match(frame.lane,name==='closed'?/Bergen in circle/i:/Clear now · Bergen moving away/i)
+    assert.match(frame.lane,/Inside · Hold locked/i)
     if(name==='closed'){
       await click('waypoint')
       const r=await p.locator('#map').boundingBox()
@@ -124,5 +126,5 @@ assert.deepEqual(summary.errors,[])
 console.log('PASS',summary.sha256,summary.seed,saved.clock,saved.lane)
 }finally{
 await b.close()
-await writeFile(file('../docs/evidence/core58/crossing.json'),JSON.stringify(summary,null,2)+'\n')
+await writeFile(resolve(out,'crossing.json'),JSON.stringify(summary,null,2)+'\n')
 }

@@ -2,6 +2,8 @@
 
 **Plan battle → Passage trial** opens The Late Crossing, a turn-based design experiment separate from the real-time encounter. Read the [competitive study](docs/gap51/roadmap.md) and [test notes](docs/gap51/trial.md).
 
+**0.71 · Passage traffic** · Choose **Plan battle → Convoy crossing → Calm #145 → Outer reach**. Press **V** for Chart. Use **N** to advance through events. At 09:03, open **Compare routes** to see how far Bergen is from the circle and when Sable could reach each passage. Escape keeps your orders. “Inside” describes Sable's position. “Clear now” describes traffic at the current time. The hold stays locked until step one is complete. Once eligible, stay inside for 12 consecutive clear seconds. An interruption resets progress.
+
 **0.70 · Departure orders** · Open **Plan battle**. North defaults to Manual at 9 kn and Outer to Auto at 16 kn. Choose a helm explicitly to keep it while changing passage or scenario. Mint shows up to six minutes of projected travel under the opening order. Gold shows the direct line. The button times assume a constant 16 kn. The forecast includes the initial turn and acceleration, and excludes later incidents and new orders. Reaching a circle does not complete the objective or the hold. Try Auto North in Open ocean with encounter 9, then 0, to see both kinds of closure warning. Saves with an explicit helm choice require 0.70 or later.
 
 **0.69 · Crew time** · At the Coastal drill breach, press **D** and compare Workshop with Quarters. The cost column shows crew time now and after the proposed job. “Or” means either job fits individually. “And” means both fit if the rooms stay open. You must assign each follow-up yourself. The forecast shows when a new kit arrives. The header shows the kits aboard now.

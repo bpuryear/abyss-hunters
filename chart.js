@@ -488,7 +488,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
     const original=s.battle?.traffic
     const traffic=draft?.goal?{...original,diverted:!original.diverted}:original
     const outerShip=s.battle?.civilianCrossing&&convoyAtOuter(s)
-    const outerClosure=!s.battle?.civilianCrossing?'':outerShip||escortAt(s,'alternate')?' · CLOSED':' · CLEAR'
+    const outerClosure=!s.battle?.civilianCrossing?'':outerShip||escortAt(s,'alternate')?' · CLOSED':' · CLEAR NOW'
     if(traffic){
       const alt=traffic.diverted?traffic.main:traffic.alternate
       const ax=X(alt.x),ay=Y(alt.y)

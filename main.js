@@ -283,7 +283,7 @@ function proposeDetour(point){
   const turn=proposed.waypointArrival?'Turn in '+clock(proposed.waypointArrival):'No turn before deadline'
   const verb=point?s.battle.waypoint?'Move W1':'Set W1':'Go direct'
   show('Review course',`<section id="detourPreview">
-    <div>${s.goal.name} · Held ${clock(s.time)}</div>
+    <div>${s.goal.name} · Paused at ${clock(s.time)}</div>
     <dl><dt>Current entry</dt><dd>${inside(s)?'On station':entryText(s,current)}</dd>
     <dt>${point?'Entry via W1':'Direct entry'}</dt><dd class="${proposed.arrival?'':'late'}">${entryText(s,proposed)}</dd></dl>
     <p>${point?turn+' · ':''}Speed order ${speed}&nbsp;kn</p>

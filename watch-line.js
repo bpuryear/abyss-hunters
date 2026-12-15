@@ -1,3 +1,4 @@
+import {sternAt} from './stern.js'
 import {inside} from './battle.js'
 import {entryText} from './detour-preview.js'
 import {clock} from './operations.js'
@@ -27,9 +28,18 @@ export function laneReadout(s,lane){
     if(member)return {title,text:'Convoy · '+member.name+(held?' + Tern':' in circle'),closed:true}
     if(held)return {title,text:'Tern · '+clock(sweep.clear-s.time)+' left · no convoy',closed:true}
     if(inbound)return {title,text:'Tern '+clock(sweep.enter)+'–'+clock(sweep.clear)+' · no convoy',inbound:true}
-    if(bergenNear(s))return {title,text:'Convoy · Bergen '+Math.ceil(bergenGap(s))+' m from edge'}
-    const locked=t.diverted&&!s.battle.secured
-    return {title,text:locked?'No convoy · hold locked':'Open · no convoy in circle'}
+    if(bergenNear(s)){
+      // Compare the last two public fixes. The direction is independent of
+      // whether the circle is occupied and makes no promise of future entry.
+      const ship=s.battle.convoy.members.find(v=>v.id==='G2')
+      const prior=sternAt(ship,1)
+      const gate=t.alternate,gap=bergenGap(s)
+      const change=gap+gate.radius-Math.hypot(prior.x-gate.x,prior.y-gate.y)
+      const motion=!s.time||Math.abs(change)<.01?'':change<0?' approaching':' moving away'
+      const distance=gap<1?'Less than 1 m':Math.ceil(gap)+' m'
+      return {title,text:'Clear now · Bergen'+(motion||' nearby'),detail:distance+' from the circle edge'}
+    }
+    return {title,text:'Circle clear now',clear:true}
   }
   if(lane==='main'&&(inbound||held)&&s.time<t.opens){
     const overlaps=sweep.enter<=t.opens&&sweep.clear>=t.closes
@@ -54,6 +64,13 @@ export function laneReadout(s,lane){
   return {title,text:'Open'}
 }
 
+export function holdStatus(s,lane){
+  if(!s.battle.secured)return 'Hold locked'
+  if(lane.closed)return 'Hold blocked'
+  if(!inside(s))return 'Hold starts inside'
+  return 'Hold '+s.battle.plan.seconds+'/'+s.goal.hold+' s'
+}
+
 export function updateWatchLine(s,$,act,follow,projection){
   const event=eventReadout(s)
   const eventButton=act('watchEvent')
@@ -72,11 +89,17 @@ export function updateWatchLine(s,$,act,follow,projection){
     const arrived=chosen&&s.battle.bluewater&&inside(s)
     const projected=!arrived&&(via||chosen&&s.battle.bluewater&&eta)
     const conflict=chosen&&s.battle.bluewater&&transitConflict(s,eta)
-    const timing=arrived?' · On station':projected?(eta?' · ETA '+clock(s.time+eta):' · '+entryText(s,projection)):''
+    const crossing=chosen&&s.battle.civilianCrossing
+    const timing=arrived?(crossing?' · Inside · '+holdStatus(s,info):' · On station'):projected?(eta?' · ETA '+clock(s.time+eta):' · '+entryText(s,projection)):''
     el.firstElementChild.textContent=(via?'W1 → ':chosen?'◆ ':'')+(via&&!eta?info.title.split(' ')[0]:info.title)+timing
     el.firstElementChild.title=projected?'Projected entry on the battle clock, excluding future incidents and closures':''
     const open=chosen&&!s.battle.secured?'Route open · Hold locked':info.title+' open'
-    el.lastElementChild.textContent=conflict&&!info.closed?conflict+' · '+clock(s.battle.traffic.opens):info.text==='Open'?open:info.text
+    let status=info.text
+    if(conflict&&!info.closed)status=conflict+' · '+clock(s.battle.traffic.opens)
+    else if(crossing&&!arrived&&info.clear)status='Circle clear · '+holdStatus(s,info)
+    else if(status==='Open')status=open
+    el.lastElementChild.textContent=status
+    el.lastElementChild.title=info.detail?'Bergen · '+info.detail+'. Direction reflects the last second of travel.':''
     el.classList.toggle('via',!!via)
     el.classList.toggle('closed',!!info.closed)
     el.classList.toggle('inbound',!!info.inbound||!!conflict)

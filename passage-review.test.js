@@ -63,7 +63,8 @@ test('118 · Bergen crosses the 1800 m warning at 08:46 while a switch still per
   assert.equal(bergenNear(s),true)
   assert.equal(convoyAtOuter(s),undefined)
   const {current,alternate}=review(s)
-  assert.match(current.lane.text,/Bergen 1800 m from edge/)
+  assert.match(current.lane.text,/Clear now · Bergen approaching/)
+  assert.equal(current.lane.detail,'1800 m from the circle edge')
   assert.ok(!current.lane.closed)
   assert.equal(alternate.entry,'18:41')
   assert.match(passageMarkup(s,comparePassages(s)),/2 min 55 s later/)
@@ -80,7 +81,7 @@ test('145 · when Bergen occupies Outer at 15:42, switching misses the limit',()
   assert.equal(current.late,false)
   assert.equal(alternate.projection.arrival,undefined)
   assert.equal(alternate.entry,'No entry')
-  assert.match(html,/No entry on this course by 22:00/)
+  assert.match(html,/Cannot reach on this course by 22:00/)
 })
 
 test('review unavailable outside Crossing, after result, or while repairing',()=>{
@@ -114,5 +115,46 @@ test('being on station with W1 active still counts the final eleven hold ticks',
   assert.equal(current.entry,'On station')
   assert.equal(current.late,false)
   for(let i=0;i<11;i++)step(s)
+  assert.equal(s.result,'win')
+})
+
+test('145 · separate traffic movement, occupancy and objective eligibility at both edges',()=>{
+  const s=crossing(145)
+  while(!s.result&&s.time<941)step(s)
+  const before=review(s).current
+  assert.match(before.lane.text,/Bergen approaching/)
+  assert.equal(before.lane.detail,'Less than 1 m from the circle edge')
+  assert.equal(before.hold,'Hold locked')
+  step(s)
+  const occupied=review(s).current
+  assert.equal(occupied.lane.closed,true)
+  assert.equal(occupied.hold,'Hold locked')
+  while(!s.result&&s.time<967)step(s)
+  const after=review(s).current
+  assert.match(after.lane.text,/Bergen moving away/)
+  assert.equal(after.lane.detail,before.lane.detail)
+  assert.equal(after.hold,'Hold locked')
+})
+
+test('eligible hold restarts after traffic leaves and counts exactly twelve clear ticks',()=>{
+  const s=crossing(145)
+  for(let i=0;i<938;i++)step(s)
+  // Isolate the hold rule with a synthetic completed first objective.
+  s.battle.secured=1
+  const unattended=structuredClone(s)
+  order(s,'pump')
+  while(!s.result&&s.time<941)step(s)
+  assert.equal(review(s).current.hold,'Hold 3/12 s')
+  step(s)
+  assert.equal(s.battle.plan.seconds,0)
+  assert.equal(review(s).current.hold,'Hold blocked')
+  while(!s.result&&s.time<967)step(s)
+  assert.equal(review(s).current.hold,'Hold 1/12 s')
+  for(let n=0;n<11;n++)step(s)
+  for(let i=0;i<40&&!unattended.result;i++)step(unattended)
+  assert.equal(unattended.time,975)
+  assert.equal(unattended.result,'loss')
+  assert.equal(unattended.battle.plan.seconds,8)
+  assert.equal(s.time,978)
   assert.equal(s.result,'win')
 })

@@ -2,10 +2,12 @@ import {chromium} from 'playwright-core'
 import assert from "node:assert/strict"
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
+import {resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 const file=n=>fileURLToPath(new URL(n,import.meta.url))
 const body=await readFile(file('../dist/Abyss.html'))
-await mkdir(file("../docs/evidence/core59/"),{recursive:true})
+const out=resolve(process.env.OUT||'results/core59')
+await mkdir(out,{recursive:true})
 const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 const summary={chromium:b.version(),sha256:createHash('sha256').update(body).digest('hex'),steps:[],errors:[]}
 try{
@@ -33,7 +35,7 @@ await tick(40)
 const ui=await p.evaluate(()=>({clock:document.querySelector('#clock').innerText,visibleButtons:[...document.querySelectorAll('button')].filter(x=>x.getClientRects().length&&!x.closest('[hidden]')&&(!document.querySelector('dialog[open]')||x.closest('dialog'))).map(x=>x.innerText||x.title)}))
 summary.steps.push({name,...ui})
 console.log(name,ui.clock,ui.visibleButtons.length)
-await p.screenshot({path:file("../docs/evidence/core59/"+name+'.png')})
+await p.screenshot({path:resolve(out,name+'.png')})
 }
 summary.seed='118'
 await click('planner')
@@ -118,5 +120,5 @@ assert.deepEqual(summary.errors,[])
 console.log('PASS',summary.sha256,summary.seed,saved.clock,saved.main)
 }finally{
 await b.close()
-await writeFile(file('../docs/evidence/core59/compare.json'),JSON.stringify(summary,null,2)+'\n')
+await writeFile(resolve(out,'compare.json'),JSON.stringify(summary,null,2)+'\n')
 }
