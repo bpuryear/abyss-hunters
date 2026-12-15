@@ -403,6 +403,7 @@ For the optional Glass Tide patrol, enter the gold circle, then set course to th
 - Run `npm run build` for the static site, then `npm run offline` for a self-contained dist/Abyss.html. Serve dist over HTTP if local pages or local storage are restricted. The standalone build inlines the library and font notices.
 - With the development server running, use `node tools/patrol.js` and `node tools/capture.js`. Override CHROME with an installed Chromium executable and URL with the exact test page. Results go to results/. On macOS a typical path is /Applications/Google Chrome.app/Contents/MacOS/Google Chrome.
 - [Current evidence](docs/PLAYTESTS.md) • [Known issues](docs/KNOWN_ISSUES.md) • [Project state](docs/PROJECT_STATE.md)
+- [Optional Pelagic survey and four animated Blender animals](docs/PELAGIC_SURVEY.md)
 
 Original procedural models and synthesis. Title illustration generated for this project with OpenAI image generation. Three.js (MIT), Lucide (ISC and MIT), Libre Franklin, Libre Baskerville and IBM Plex Mono (OFL). Review distribution licensing before commercial release.
 
