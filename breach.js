@@ -1,5 +1,6 @@
 // Visual history only. Keep eight seconds of public own-ship motion, even
 // while the chart is up or the exterior renderer hasn't loaded yet.
+import {repairPlan,waterFlow} from './integrity.js'
 import {patchSeconds} from './patch.js'
 import {positionOf} from './playback.js'
 import {groundingAt} from './pressure.js'
@@ -32,11 +33,15 @@ export function breachHistory(){
     emissions.copyWithin(shift*3,0)
     emissions.fill(0,0,shift*3)
     const job=s.battle.patch
+    const target=s.repairing&&repairPlan(m,s.battle.priority)?.key
+    // Attenuate newly released air only. A pump never seals the hole.
+    const held=(target||s.battle.pumping)&&waterFlow(m,s.repairing,s.battle.pumping)<=0
     for(const [i,key] of keys.entries()){
       if(m[key]){
         scars[i]=Math.max(scars[i],m[key])
-        const progress=job?.key===key&&job.remaining?1-job.remaining/patchSeconds:0
-        strength[i]=(m[key]===2?1.48:1.12)*(1-.5*progress)
+        const progress=target===key?1-s.repairing/60:
+          job?.key===key&&job.remaining?1-job.remaining/patchSeconds:0
+        strength[i]=(m[key]===2?1.48:1.12)*(held ? .66 : 1)*(1-(m[key]===1&&target===key ? .74 : .5)*progress)
         emissions[i]=strength[i]
         opened[i]??=path.length?s.time:s.time-8
         closed[i]=null

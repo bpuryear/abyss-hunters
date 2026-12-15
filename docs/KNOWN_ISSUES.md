@@ -1,5 +1,7 @@
 # Open risks
 
+- [0.214](CONTAINMENT214.md) A contained plume is hard to see in bright water. The full view repeats incident text. Geometry updates still upload full attributes.
+
 - [0.213](GROUNDING213.md) Three fixed contact sections limit dent placement. Fine scratches fade at distance. Only Norway has a full exterior comparison.
 
 - [0.212](TERMINAL212.md) Older shuttle saves may replay under new timings. Four regions still share the same civilian lane. At anchor can appear before actual check-in.

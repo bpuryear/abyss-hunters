@@ -37,7 +37,61 @@ export function installGrounding(model,unit){
   }
   material.needsUpdate=true
   const {position,normal}=geometry.attributes
-  let base,normals
+  // The hull is an unindexed triangle soup. Several corners share the
+  // same position and normal, but hard edges must remain distinct.
+  const pos=position.array,nor=normal.array
+  const patches=[]
+  function patch(bay){
+    const seen=new Map(),indices=[],rest=[],copies=[]
+    for(let i=0;i<pos.length;i+=3){
+      const y=pos[i+1]
+      if(y>=0)continue
+      const z=pos[i+2]/L-.019*pos[i]/R
+      if(Math.abs((z-(1-bay)*.27)/.105)>=1)continue
+      // The numeric key is only a lookup hint. Check every component
+      // before reusing a result, including the sign of zero in normals.
+      const key=pos[i]+y*7+pos[i+2]*53
+      const j=seen.get(key)
+      if(j!==undefined&&pos[i]===pos[j]&&y===pos[j+1]&&pos[i+2]===pos[j+2]&&
+        Object.is(nor[i],nor[j])&&Object.is(nor[i+1],nor[j+1])&&Object.is(nor[i+2],nor[j+2])){
+        copies.push(j,i)
+      }else{
+        seen.set(key,i)
+        indices.push(i)
+        rest.push(y,nor[i],nor[i+1],nor[i+2])
+      }
+    }
+    return {indices:new Uint32Array(indices),rest:new Float32Array(rest),copies:new Uint32Array(copies)}
+  }
+  function deform(bay,amount){
+    // The three intervals are disjoint and X/Z never change. A new
+    // interval can still read its rest pose after other bays have moved.
+    const {indices,rest,copies}=patches[bay]??=patch(bay)
+    for(let k=0;k<indices.length;k++){
+      const i=indices[k],j=4*k,y=rest[j]
+      if(!amount){
+        pos[i+1]=y
+        normal.setXYZ(i/3,rest[j+1],rest[j+2],rest[j+3])
+        continue
+      }
+      const z=pos[i+2]/L-.019*pos[i]/R
+      const t=(z-(1-bay)*.27)/.105
+      const h=Math.min(1,-y/R),w=h*h*(3-2*h),u=1-t*t
+      const lift=R*amount*u*u
+      pos[i+1]=y+lift*w
+      // Inverse transpose of the vertical displacement gradient.
+      const slope=-4*t*u*w*R*amount/.105
+      const ny=rest[j+2]/(1-lift*6*h*(1-h)/R)
+      const nx=rest[j+1]+ny*slope*.019/R,nz=rest[j+3]-ny*slope/L
+      const inv=1/Math.hypot(nx,ny,nz)
+      normal.setXYZ(i/3,nx*inv,ny*inv,nz*inv)
+    }
+    for(let k=0;k<copies.length;k+=2){
+      const j=copies[k],i=copies[k+1]
+      pos[i+1]=pos[j+1]
+      normal.setXYZ(i/3,nor[j],nor[j+1],nor[j+2])
+    }
+  }
   const dent=[0,0,0]
   return function update(records,now){
     marks.set(0,0,0)
@@ -52,33 +106,11 @@ export function installGrounding(model,unit){
       marks.setComponent(i,severity)
       const flex=.13*delta*(1-age)**2*Math.sin(Math.PI*age)
       const amount=Math.max(0,severity-.30)*.35+flex
-      if(dent[i]!==amount)changed=true
+      if(dent[i]===amount)continue
       dent[i]=amount
+      deform(i,amount)
+      changed=true
     }
-    if(!changed)return
-    // Always deform from rest, including after seeking or reusing the model.
-    base??=position.array.slice()
-    normals??=normal.array.slice()
-    position.array.set(base)
-    normal.array.set(normals)
-    for(let i=0;i<base.length;i+=3){
-      const y=base[i+1]
-      if(y>=0)continue
-      const z=base[i+2]/L-.019*base[i]/R
-      const bay=Math.round(1-z/.27)
-      if(!dent[bay])continue
-      const t=(z-(1-bay)*.27)/.105
-      if(Math.abs(t)>=1)continue
-      const h=Math.min(1,-y/R),w=h*h*(3-2*h),u=1-t*t
-      const lift=R*dent[bay]*u*u
-      position.array[i+1]+=lift*w
-      // Inverse transpose of the vertical displacement gradient.
-      const slope=-4*t*u*w*R*dent[bay]/.105
-      const ny=normals[i+1]/(1-lift*6*h*(1-h)/R)
-      const nx=normals[i]+ny*slope*.019/R,nz=normals[i+2]-ny*slope/L
-      const inv=1/Math.hypot(nx,ny,nz)
-      normal.setXYZ(i/3,nx*inv,ny*inv,nz*inv)
-    }
-    position.needsUpdate=normal.needsUpdate=true
+    if(changed)position.needsUpdate=normal.needsUpdate=true
   }
 }

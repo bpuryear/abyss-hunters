@@ -145,11 +145,12 @@ export function waterReadout(m,repairing=false,pumping=false){
   const flow=lost?0:waterFlow(m,repairing,pumping)
   const trend=lost?'Lost':flow>0?'Rising':flow<0?'Falling':leak?'Holding':'Dry'
   const badge=waterBadge(m)
+  const label=badge==='Leaking'&&trend==='Holding'?'Contained':badge
   const urgent=leak||m.water>=highWater
   const issues=keys.filter(k=>m[k]).map(k=>effects[k])
-  const summary=lost?'Boat lost':leak?[badge,...issues].join(' · '):
+  const summary=lost?'Boat lost':leak?[label,...issues].join(' · '):
     !m.water?'All clear':urgent?badge+' · draining':'Draining'
-  return {percent,level,trend,badge,leak,urgent,summary}
+  return {percent,level,trend,badge,label,leak,urgent,summary}
 }
 
 export function modules(m){
@@ -163,4 +164,25 @@ export function leakBay(m){
   if(!m)return -1
   const recent=keys.indexOf(m.latest)
   return recent>=0&&m[m.latest]?recent:keys.findIndex(k=>m[k]>0)
+}
+
+// Exterior watch. A held leak still limits the boat. Water level and the
+// number of open sections are independent of the crew's current task.
+export function leakWatch(s,water,closed=[]){
+  const {own,patch,priority}=s.battle
+  if(!water.leak){
+    if(water.urgent||s.damage||s.hull<50)return
+    const bay=closed.indexOf(Math.max(...closed.filter(Number.isFinite)))
+    if(bay<0||s.time-closed[bay]>=12)return
+    return bayNames[bay]+' sealed'+(own.water?' · Draining':'')+(s.hull<100?' · Hull damaged':'')
+  }
+  const open=keys.filter(k=>own[k])
+  const subject=open.length===1?names[open[0]]+' leak':open.length+' leaks'
+  const level=water.badge==='Leaking'?'':water.badge+' water · '
+  const state=water.trend==='Rising'?' · Water rising':
+    water.trend==='Holding'?' contained':' · Water falling'
+  const job=s.repairing?repairPlan(own,priority)?.key:patch?.remaining?patch.key:null
+  const work=job?' · '+(own[job]===2?'Stabilizing':'Sealing')+
+    (open.length>1?' '+names[job]:'')+' '+(s.repairing||patch.remaining)+'s':''
+  return level+subject+state+work+' · '+open.map(k=>effects[k]).join(' · ')
 }

@@ -214,7 +214,7 @@ export function mountHelm(container,command){
     const water=b&&waterReadout(b.own,s.repairing,b.pumping)
     const leak=water?.leak
     // Keep independent structural damage visible after a leak is sealed.
-    const status=s.hull&&water&&(water.urgent||s.hull===100&&b.own.water)?water.badge:hullState(s)
+    const status=s.hull&&water&&(water.urgent||s.hull===100&&b.own.water)?water.label:hullState(s)
     hull.textContent=status
     hull.style.color=status==='Sound'?'var(--mint)':'#ff9b78'
     bar.style.width=s.hull+'%'

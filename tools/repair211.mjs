@@ -89,7 +89,7 @@ async function check(viewport,fixture){
     if(view.corner){
       assert.equal(await p.innerText('#liveLeg p'),'Now · Hunt Petrel')
       assert.ok(await p.isHidden('#report'))
-      assert.match(await p.innerText('#watch strong'),/Leaking · speed limited/i)
+      assert.match(await p.innerText('#watch strong'),/Drive leak contained · Sealing 60s · speed limited/i)
       assert.match(await p.innerText('.selectedExit small'),/Return · East · 210 s/i)
     }
     assert.match(text,/06:55/)

@@ -1,0 +1,172 @@
+{
+  "node": "v24.22.3",
+  "platform": "linux",
+  "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+  "baseline": "802e3b832598e140510eec232a0875908fcff1deada56b0c86d3c9c1fe1661f0",
+  "candidate": "53894c59df23b67066c7aa9e947ee652203bdb9d374d708ec9ddba94670e5d5c",
+  "frames": 60,
+  "warmups": 3,
+  "runs": 10,
+  "hit": [
+    {
+      "time": 1,
+      "bay": 0,
+      "severity": 0.99
+    }
+  ],
+  "method": "Synchronous elapsed ms on a shared host. Matched pairs alternate order after three warmups. First contact uses ten fresh meshes per version, excluding construction. Flex and settled sample 600 updates each over ten repeated virtual seconds per phase at 60 Hz on warm meshes. Nearest-rank percentiles. No GPU or FPS measurement.",
+  "results": [
+    {
+      "name": "T class",
+      "year": 1943,
+      "before": {
+        "firstContact": {
+          "p50": 1.14482,
+          "p95": 8.639336,
+          "max": 8.639336
+        },
+        "flex": {
+          "p50": 0.311741,
+          "p95": 2.851267,
+          "max": 7.674382
+        },
+        "settled": {
+          "p50": 0.001097,
+          "p95": 0.002299,
+          "max": 0.903144
+        }
+      },
+      "after": {
+        "firstContact": {
+          "p50": 0.199131,
+          "p95": 1.39014,
+          "max": 1.39014
+        },
+        "flex": {
+          "p50": 0.019715,
+          "p95": 0.034445,
+          "max": 2.39872
+        },
+        "settled": {
+          "p50": 0.000316,
+          "p95": 0.00057,
+          "max": 0.874144
+        }
+      }
+    },
+    {
+      "name": "Gato class",
+      "year": 1944,
+      "before": {
+        "firstContact": {
+          "p50": 0.655104,
+          "p95": 3.959202,
+          "max": 3.959202
+        },
+        "flex": {
+          "p50": 0.273251,
+          "p95": 2.71608,
+          "max": 17.718483
+        },
+        "settled": {
+          "p50": 0.001111,
+          "p95": 0.002403,
+          "max": 0.66236
+        }
+      },
+      "after": {
+        "firstContact": {
+          "p50": 0.213527,
+          "p95": 4.587565,
+          "max": 4.587565
+        },
+        "flex": {
+          "p50": 0.019706,
+          "p95": 0.054685,
+          "max": 2.522265
+        },
+        "settled": {
+          "p50": 0.000315,
+          "p95": 0.000538,
+          "max": 0.001851
+        }
+      }
+    },
+    {
+      "name": "Trafalgar",
+      "year": 1987,
+      "before": {
+        "firstContact": {
+          "p50": 1.391772,
+          "p95": 7.584887,
+          "max": 7.584887
+        },
+        "flex": {
+          "p50": 0.672165,
+          "p95": 2.69933,
+          "max": 8.871554
+        },
+        "settled": {
+          "p50": 0.000274,
+          "p95": 0.001321,
+          "max": 0.018941
+        }
+      },
+      "after": {
+        "firstContact": {
+          "p50": 0.334987,
+          "p95": 2.539985,
+          "max": 2.539985
+        },
+        "flex": {
+          "p50": 0.038318,
+          "p95": 0.190888,
+          "max": 5.286537
+        },
+        "settled": {
+          "p50": 0.000148,
+          "p95": 0.00037,
+          "max": 0.239103
+        }
+      }
+    },
+    {
+      "name": "E class",
+      "year": 1917,
+      "before": {
+        "firstContact": {
+          "p50": 0.402111,
+          "p95": 0.663584,
+          "max": 0.663584
+        },
+        "flex": {
+          "p50": 0.306417,
+          "p95": 0.936753,
+          "max": 12.711671
+        },
+        "settled": {
+          "p50": 0.000271,
+          "p95": 0.000614,
+          "max": 0.033127
+        }
+      },
+      "after": {
+        "firstContact": {
+          "p50": 0.300046,
+          "p95": 0.464942,
+          "max": 0.464942
+        },
+        "flex": {
+          "p50": 0.029224,
+          "p95": 0.093691,
+          "max": 1.051556
+        },
+        "settled": {
+          "p50": 0.000235,
+          "p95": 0.000521,
+          "max": 0.020157
+        }
+      }
+    }
+  ]
+}

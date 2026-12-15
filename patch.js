@@ -35,6 +35,7 @@ export function advancePatch(b){
   if(m[p.key])m[p.key]--
   if(!m[p.key]&&m.latest===p.key)delete m.latest
   const status=condition(m)
-  if(!status.flooding)return 'Breach sealed.'
-  return (m[p.key]?'Leak reduced. ':'Breach sealed. ')+status.summary
+  const bay=p.key[0].toUpperCase()+p.key.slice(1)
+  const result=(m[p.key]?'Leak reduced in ':'Breach sealed in ')+bay+'.'
+  return status.flooding?result+' '+status.summary:result
 }
