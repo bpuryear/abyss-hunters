@@ -111,3 +111,24 @@ test('each release uses the rendered hull height at its own depth',()=>{
   near(live,0,3,42.5)
   near(old,0,4.5,50.5)
 })
+
+test('long sessions preserve the same fractional wash phase and local history',()=>{
+  function uniforms(epoch,offset){
+    const {trail,draw}=setup()
+    for(let j=-8;j<=2;j++)trail.sample(pose(j,{time:epoch+j}))
+    const now=epoch+offset
+    const wash=draw(pose(offset,{time:now}),now)
+    assert.ok(wash.visible)
+    const {clock,firstAge,duration}=wash.material.uniforms
+    return {phase:Math.fround(clock.value),firstAge:firstAge.value,duration:duration.value,
+      points:path(wash).map(p=>p.toArray())}
+  }
+  // Check both sides of the seed wrap, including a fractional frame too
+  // short to survive conversion of an absolute timestamp to float32.
+  for(const offset of [-1/1024,0,1/1024,.625]){
+    const short=uniforms(8,offset)
+    const late=uniforms(86400,offset)
+    assert.deepEqual(late,short)
+    assert.equal(late.phase,(8+offset)%8)
+  }
+})
