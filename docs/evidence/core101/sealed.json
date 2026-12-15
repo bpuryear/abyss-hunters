@@ -1,0 +1,2326 @@
+{
+  "recalls": 47,
+  "totals": [
+    {
+      "policy": "straight",
+      "check": 47,
+      "won": 47
+    },
+    {
+      "policy": "wait",
+      "check": 49,
+      "won": 48
+    },
+    {
+      "policy": "respond",
+      "check": 96,
+      "won": 96
+    }
+  ],
+  "rows": [
+    {
+      "seed": 1,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1451,
+        "check": true,
+        "won": true,
+        "time": 1037
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1451,
+        "check": true,
+        "won": true,
+        "time": 1037
+      }
+    },
+    {
+      "seed": 2,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1452,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1214
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 592,
+        "check": true,
+        "won": true,
+        "time": 1146
+      }
+    },
+    {
+      "seed": 3,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1452,
+        "check": true,
+        "won": true,
+        "time": 1037
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1452,
+        "check": true,
+        "won": true,
+        "time": 1037
+      }
+    },
+    {
+      "seed": 4,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1451,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1140
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 592,
+        "check": true,
+        "won": true,
+        "time": 1073
+      }
+    },
+    {
+      "seed": 5,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1451,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1150
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 592,
+        "check": true,
+        "won": true,
+        "time": 1082
+      }
+    },
+    {
+      "seed": 6,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1432,
+        "check": true,
+        "won": true,
+        "time": 1056
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1432,
+        "check": true,
+        "won": true,
+        "time": 1056
+      }
+    },
+    {
+      "seed": 7,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1432,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1152
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 576,
+        "check": true,
+        "won": true,
+        "time": 1086
+      }
+    },
+    {
+      "seed": 8,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1433,
+        "check": true,
+        "won": true,
+        "time": 992
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1433,
+        "check": true,
+        "won": true,
+        "time": 992
+      }
+    },
+    {
+      "seed": 9,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1433,
+        "check": true,
+        "won": true,
+        "time": 1001
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1433,
+        "check": true,
+        "won": true,
+        "time": 1001
+      }
+    },
+    {
+      "seed": 10,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1433,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1197
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 577,
+        "check": true,
+        "won": true,
+        "time": 1131
+      }
+    },
+    {
+      "seed": 11,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1451,
+        "check": true,
+        "won": true,
+        "time": 954
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1451,
+        "check": true,
+        "won": true,
+        "time": 954
+      }
+    },
+    {
+      "seed": 12,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1452,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1245
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 592,
+        "check": true,
+        "won": true,
+        "time": 1177
+      }
+    },
+    {
+      "seed": 13,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1452,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1255
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 592,
+        "check": true,
+        "won": true,
+        "time": 1188
+      }
+    },
+    {
+      "seed": 14,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1451,
+        "check": true,
+        "won": true,
+        "time": 984
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1451,
+        "check": true,
+        "won": true,
+        "time": 984
+      }
+    },
+    {
+      "seed": 15,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1452,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1203
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 592,
+        "check": true,
+        "won": true,
+        "time": 1136
+      }
+    },
+    {
+      "seed": 16,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1430,
+        "check": true,
+        "won": true,
+        "time": 920
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1430,
+        "check": true,
+        "won": true,
+        "time": 920
+      }
+    },
+    {
+      "seed": 17,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1431,
+        "check": true,
+        "won": true,
+        "time": 929
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1431,
+        "check": true,
+        "won": true,
+        "time": 929
+      }
+    },
+    {
+      "seed": 18,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1436,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1295
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 579,
+        "check": true,
+        "won": true,
+        "time": 1229
+      }
+    },
+    {
+      "seed": 19,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1436,
+        "check": true,
+        "won": true,
+        "time": 1119
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1436,
+        "check": true,
+        "won": true,
+        "time": 1119
+      }
+    },
+    {
+      "seed": 20,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1432,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1143
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 576,
+        "check": true,
+        "won": true,
+        "time": 1077
+      }
+    },
+    {
+      "seed": 21,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1451,
+        "check": true,
+        "won": true,
+        "time": 979
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1451,
+        "check": true,
+        "won": true,
+        "time": 979
+      }
+    },
+    {
+      "seed": 22,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1451,
+        "check": true,
+        "won": true,
+        "time": 1005
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1451,
+        "check": true,
+        "won": true,
+        "time": 1005
+      }
+    },
+    {
+      "seed": 23,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1451,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1116
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 592,
+        "check": true,
+        "won": true,
+        "time": 1048
+      }
+    },
+    {
+      "seed": 24,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1451,
+        "check": true,
+        "won": true,
+        "time": 942
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1451,
+        "check": true,
+        "won": true,
+        "time": 942
+      }
+    },
+    {
+      "seed": 25,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1451,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1140
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 592,
+        "check": true,
+        "won": true,
+        "time": 1073
+      }
+    },
+    {
+      "seed": 26,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1434,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1216
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 578,
+        "check": true,
+        "won": true,
+        "time": 1150
+      }
+    },
+    {
+      "seed": 27,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1434,
+        "check": true,
+        "won": true,
+        "time": 1039
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1434,
+        "check": true,
+        "won": true,
+        "time": 1039
+      }
+    },
+    {
+      "seed": 28,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1437,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": false,
+        "time": 1320
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 580,
+        "check": true,
+        "won": true,
+        "time": 1258
+      }
+    },
+    {
+      "seed": 29,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1435,
+        "check": true,
+        "won": true,
+        "time": 1080
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1435,
+        "check": true,
+        "won": true,
+        "time": 1080
+      }
+    },
+    {
+      "seed": 30,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1433,
+        "check": true,
+        "won": true,
+        "time": 1001
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1433,
+        "check": true,
+        "won": true,
+        "time": 1001
+      }
+    },
+    {
+      "seed": 31,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1452,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1224
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 592,
+        "check": true,
+        "won": true,
+        "time": 1157
+      }
+    },
+    {
+      "seed": 32,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1452,
+        "check": true,
+        "won": true,
+        "time": 1047
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1452,
+        "check": true,
+        "won": true,
+        "time": 1047
+      }
+    },
+    {
+      "seed": 33,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1451,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1143
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 592,
+        "check": true,
+        "won": true,
+        "time": 1076
+      }
+    },
+    {
+      "seed": 34,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1452,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1255
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 592,
+        "check": true,
+        "won": true,
+        "time": 1188
+      }
+    },
+    {
+      "seed": 35,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1452,
+        "check": true,
+        "won": true,
+        "time": 1078
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1452,
+        "check": true,
+        "won": true,
+        "time": 1078
+      }
+    },
+    {
+      "seed": 36,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1430,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1096
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 575,
+        "check": true,
+        "won": true,
+        "time": 1031
+      }
+    },
+    {
+      "seed": 37,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1430,
+        "check": true,
+        "won": true,
+        "time": 920
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1430,
+        "check": true,
+        "won": true,
+        "time": 920
+      }
+    },
+    {
+      "seed": 38,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1431,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1115
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 575,
+        "check": true,
+        "won": true,
+        "time": 1049
+      }
+    },
+    {
+      "seed": 39,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1431,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1124
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 575,
+        "check": true,
+        "won": true,
+        "time": 1058
+      }
+    },
+    {
+      "seed": 40,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1434,
+        "check": true,
+        "won": true,
+        "time": 1030
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1434,
+        "check": true,
+        "won": true,
+        "time": 1030
+      }
+    },
+    {
+      "seed": 41,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1451,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1160
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 592,
+        "check": true,
+        "won": true,
+        "time": 1093
+      }
+    },
+    {
+      "seed": 42,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1451,
+        "check": true,
+        "won": true,
+        "time": 983
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1451,
+        "check": true,
+        "won": true,
+        "time": 983
+      }
+    },
+    {
+      "seed": 43,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1451,
+        "check": true,
+        "won": true,
+        "time": 922
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1451,
+        "check": true,
+        "won": true,
+        "time": 922
+      }
+    },
+    {
+      "seed": 44,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1452,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1214
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 592,
+        "check": true,
+        "won": true,
+        "time": 1146
+      }
+    },
+    {
+      "seed": 45,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1452,
+        "check": true,
+        "won": true,
+        "time": 1037
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1452,
+        "check": true,
+        "won": true,
+        "time": 1037
+      }
+    },
+    {
+      "seed": 46,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1434,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1206
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 578,
+        "check": true,
+        "won": true,
+        "time": 1140
+      }
+    },
+    {
+      "seed": 47,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1436,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1305
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 580,
+        "check": true,
+        "won": true,
+        "time": 1239
+      }
+    },
+    {
+      "seed": 48,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1436,
+        "check": true,
+        "won": true,
+        "time": 1129
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1436,
+        "check": true,
+        "won": true,
+        "time": 1129
+      }
+    },
+    {
+      "seed": 49,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1432,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1152
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 576,
+        "check": true,
+        "won": true,
+        "time": 1086
+      }
+    },
+    {
+      "seed": 50,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1435,
+        "check": true,
+        "won": true,
+        "time": 1080
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1435,
+        "check": true,
+        "won": true,
+        "time": 1080
+      }
+    },
+    {
+      "seed": 51,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1452,
+        "check": true,
+        "won": true,
+        "time": 1058
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1452,
+        "check": true,
+        "won": true,
+        "time": 1058
+      }
+    },
+    {
+      "seed": 52,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1451,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1118
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 592,
+        "check": true,
+        "won": true,
+        "time": 1051
+      }
+    },
+    {
+      "seed": 53,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1451,
+        "check": true,
+        "won": true,
+        "time": 983
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1451,
+        "check": true,
+        "won": true,
+        "time": 983
+      }
+    },
+    {
+      "seed": 54,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1451,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1138
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 592,
+        "check": true,
+        "won": true,
+        "time": 1071
+      }
+    },
+    {
+      "seed": 55,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1451,
+        "check": true,
+        "won": true,
+        "time": 961
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1451,
+        "check": true,
+        "won": true,
+        "time": 961
+      }
+    },
+    {
+      "seed": 56,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1435,
+        "check": true,
+        "won": true,
+        "time": 1049
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1435,
+        "check": true,
+        "won": true,
+        "time": 1049
+      }
+    },
+    {
+      "seed": 57,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1433,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1178
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 577,
+        "check": true,
+        "won": true,
+        "time": 1112
+      }
+    },
+    {
+      "seed": 58,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1433,
+        "check": true,
+        "won": true,
+        "time": 1001
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1433,
+        "check": true,
+        "won": true,
+        "time": 1001
+      }
+    },
+    {
+      "seed": 59,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1433,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1197
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 577,
+        "check": true,
+        "won": true,
+        "time": 1131
+      }
+    },
+    {
+      "seed": 60,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1436,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1295
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 579,
+        "check": true,
+        "won": true,
+        "time": 1229
+      }
+    },
+    {
+      "seed": 61,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1452,
+        "check": true,
+        "won": true,
+        "time": 1057
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1452,
+        "check": true,
+        "won": true,
+        "time": 1057
+      }
+    },
+    {
+      "seed": 62,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1451,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1160
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 592,
+        "check": true,
+        "won": true,
+        "time": 1093
+      }
+    },
+    {
+      "seed": 63,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1452,
+        "check": true,
+        "won": true,
+        "time": 1078
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1452,
+        "check": true,
+        "won": true,
+        "time": 1078
+      }
+    },
+    {
+      "seed": 64,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1452,
+        "check": true,
+        "won": true,
+        "time": 1016
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1452,
+        "check": true,
+        "won": true,
+        "time": 1016
+      }
+    },
+    {
+      "seed": 65,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1451,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1106
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 592,
+        "check": true,
+        "won": true,
+        "time": 1038
+      }
+    },
+    {
+      "seed": 66,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1436,
+        "check": true,
+        "won": true,
+        "time": 1099
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1436,
+        "check": true,
+        "won": true,
+        "time": 1099
+      }
+    },
+    {
+      "seed": 67,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1436,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1295
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 579,
+        "check": true,
+        "won": true,
+        "time": 1229
+      }
+    },
+    {
+      "seed": 68,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1431,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1133
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 576,
+        "check": true,
+        "won": true,
+        "time": 1068
+      }
+    },
+    {
+      "seed": 69,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1432,
+        "check": true,
+        "won": true,
+        "time": 1028
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1432,
+        "check": true,
+        "won": true,
+        "time": 1028
+      }
+    },
+    {
+      "seed": 70,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1432,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1152
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 576,
+        "check": true,
+        "won": true,
+        "time": 1086
+      }
+    },
+    {
+      "seed": 71,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1430,
+        "check": true,
+        "won": true,
+        "time": 1025
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1430,
+        "check": true,
+        "won": true,
+        "time": 1025
+      }
+    },
+    {
+      "seed": 72,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1451,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1120
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 592,
+        "check": true,
+        "won": true,
+        "time": 1052
+      }
+    },
+    {
+      "seed": 73,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1451,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1130
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 592,
+        "check": true,
+        "won": true,
+        "time": 1062
+      }
+    },
+    {
+      "seed": 74,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1451,
+        "check": true,
+        "won": true,
+        "time": 953
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1451,
+        "check": true,
+        "won": true,
+        "time": 953
+      }
+    },
+    {
+      "seed": 75,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1451,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1150
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 592,
+        "check": true,
+        "won": true,
+        "time": 1083
+      }
+    },
+    {
+      "seed": 76,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1452,
+        "check": true,
+        "won": true,
+        "time": 1068
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1452,
+        "check": true,
+        "won": true,
+        "time": 1068
+      }
+    },
+    {
+      "seed": 77,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1437,
+        "check": true,
+        "won": true,
+        "time": 1138
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1437,
+        "check": true,
+        "won": true,
+        "time": 1138
+      }
+    },
+    {
+      "seed": 78,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1433,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1178
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 577,
+        "check": true,
+        "won": true,
+        "time": 1112
+      }
+    },
+    {
+      "seed": 79,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1433,
+        "check": true,
+        "won": true,
+        "time": 1001
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1433,
+        "check": true,
+        "won": true,
+        "time": 1001
+      }
+    },
+    {
+      "seed": 80,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1436,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1285
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 579,
+        "check": true,
+        "won": true,
+        "time": 1219
+      }
+    },
+    {
+      "seed": 81,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1431,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1124
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 575,
+        "check": true,
+        "won": true,
+        "time": 1058
+      }
+    },
+    {
+      "seed": 82,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1452,
+        "check": true,
+        "won": true,
+        "time": 1057
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1452,
+        "check": true,
+        "won": true,
+        "time": 1057
+      }
+    },
+    {
+      "seed": 83,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1452,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1255
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 592,
+        "check": true,
+        "won": true,
+        "time": 1188
+      }
+    },
+    {
+      "seed": 84,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1451,
+        "check": true,
+        "won": true,
+        "time": 1019
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1451,
+        "check": true,
+        "won": true,
+        "time": 1019
+      }
+    },
+    {
+      "seed": 85,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1451,
+        "check": true,
+        "won": true,
+        "time": 903
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1451,
+        "check": true,
+        "won": true,
+        "time": 903
+      }
+    },
+    {
+      "seed": 86,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1451,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1101
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 592,
+        "check": true,
+        "won": true,
+        "time": 1056
+      }
+    },
+    {
+      "seed": 87,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1431,
+        "check": true,
+        "won": true,
+        "time": 929
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1431,
+        "check": true,
+        "won": true,
+        "time": 929
+      }
+    },
+    {
+      "seed": 88,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1434,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1206
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 578,
+        "check": true,
+        "won": true,
+        "time": 1140
+      }
+    },
+    {
+      "seed": 89,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1434,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1216
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 578,
+        "check": true,
+        "won": true,
+        "time": 1150
+      }
+    },
+    {
+      "seed": 90,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1434,
+        "check": true,
+        "won": true,
+        "time": 1039
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1434,
+        "check": true,
+        "won": true,
+        "time": 1039
+      }
+    },
+    {
+      "seed": 91,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1435,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1235
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 578,
+        "check": true,
+        "won": true,
+        "time": 1169
+      }
+    },
+    {
+      "seed": 92,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1452,
+        "check": true,
+        "won": true,
+        "time": 1016
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1452,
+        "check": true,
+        "won": true,
+        "time": 1016
+      }
+    },
+    {
+      "seed": 93,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1452,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1214
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 592,
+        "check": true,
+        "won": true,
+        "time": 1146
+      }
+    },
+    {
+      "seed": 94,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1451,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1130
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 592,
+        "check": true,
+        "won": true,
+        "time": 1062
+      }
+    },
+    {
+      "seed": 95,
+      "straight": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1451,
+        "check": true,
+        "won": true,
+        "time": 1014
+      },
+      "wait": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 39,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "respond": {
+        "message": "Recall · Handover cancelled. Be beyond 900 m from start at 03:00.",
+        "distance": 1451,
+        "check": true,
+        "won": true,
+        "time": 1014
+      }
+    },
+    {
+      "seed": 96,
+      "straight": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 1452,
+        "check": false,
+        "won": false,
+        "time": 180
+      },
+      "wait": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 39,
+        "check": true,
+        "won": true,
+        "time": 1245
+      },
+      "respond": {
+        "message": "Relief confirmed · Be within 900 m of start at 03:00.",
+        "distance": 592,
+        "check": true,
+        "won": true,
+        "time": 1177
+      }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 // The two recorded return circles and Sable's starting fix share a metric grid.
-export function planChart(plan,outer){
+export function planChart(plan,outer,duty=false){
   const {main,alternate}=plan
   const ink='#122c31',ivory='#efe9d5',gold='#ffca76',mint='#a1d4c3'
   const escape=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
@@ -39,6 +39,13 @@ export function planChart(plan,outer){
     </g>`
   }
   const trail=plan.opening?.points.filter(p=>p.t<=Math.min(360,plan.opening.entry||Infinity))
+  const fix=duty&&trail?.find(p=>p.t===180)
+  const station=fix?`<g stroke="#b5e1ff" fill="none">
+    <circle cx="${ox}" cy="${oy}" r="${round(900*scale)}" stroke-width="1.6" stroke-dasharray="4 2"/>
+    <circle cx="${round(ox+fix.x*scale)}" cy="${round(oy-fix.y*scale)}" r="4" fill="${ink}" stroke-width="2"/>
+    <text x="15" y="198" font-size="13" stroke="none" fill="#b5e1ff">03:00 estimate</text>
+    <text x="15" y="216" font-size="13" stroke="none" fill="#b5e1ff">${Math.ceil(Math.hypot(fix.x,fix.y))} m from start</text>
+  </g>`:''
   const course=trail?.length?`<g fill="${mint}">
     <path d="M${ox} ${oy}${trail.map(p=>'L'+round(ox+p.x*scale)+' '+round(oy-p.y*scale)).join('')}" stroke="${mint}" fill="none" stroke-width="2.5"/>
     <circle cx="${round(ox+trail.at(-1).x*scale)}" cy="${round(oy-trail.at(-1).y*scale)}" r="3"/>
@@ -50,7 +57,7 @@ export function planChart(plan,outer){
     <rect width="364" height="295" fill="${ink}"/>
     <path d="${grid}" stroke="#416267" stroke-opacity=".52"/>
     <path d="${ticks}" stroke="#63868a" stroke-opacity=".7"/>
-    ${gate(alternate,true)}${gate(main,false)}${course}
+    ${gate(alternate,true)}${gate(main,false)}${course}${station}
     <g transform="translate(${ox} ${oy})" stroke="${mint}" fill="${mint}">
       <circle r="8" fill="${ink}" stroke-width="1.6"/><circle r="2.5"/>
       <path d="M-13 0h7M6 0h7M0 6v7"/>

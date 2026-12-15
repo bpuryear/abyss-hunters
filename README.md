@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.101 · Sealed orders** · Plan battle → Convoy crossing → Sealed orders. Choose Auto and Outer reach, then Begin patrol. Press N for the next event. Read the 01:00 dispatch before committing to the 03:00 position. [Play the comparison](docs/gap51/dispatch.md).
+
 **0.100 · Retry a decision** · In a single battle debrief, select an earlier event or drag the timeline and press **Retry from**. The chart opens paused before the orders you gave at that second. **H** changes helm size, **O** toggles the sidebar and **M** changes the exterior inset. Single battles remember those layout choices in this browser. [Current priorities](docs/gap51/priorities.md).
 
 **0.99 · Compare passages** · Choose **Switch passage** in Convoy crossing to preview the other course. Once the return is unlocked, compare the estimated finish and entry times. [See the route reversal and drive fault](docs/gap51/routing.md#which-passage-finishes-first).

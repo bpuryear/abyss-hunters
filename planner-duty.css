@@ -1,0 +1,23 @@
+#planner #planDuty:not([hidden]){
+  display:grid;grid-template-columns:400px 1fr;align-items:center;gap:16px;
+  padding-block:8px;border-bottom:1px solid #85877b;font:500 13px/1.32 var(--display)
+}
+#planner #planDuty button{font-size:13px;white-space:nowrap;width:auto;flex:1 0 auto;padding:6px}
+@media(max-height:760px){
+  dialog#panel.paper:has(#planner){max-height:calc(100vh - 12px);padding-block:9px}
+  dialog#panel:has(#planner)>h2{font-size:21px;margin-bottom:5px}
+  #panel #planner .planGrid{margin-block:8px}
+  #planner #planDuty:not([hidden]),#planner .planStamp{padding-block:5px}
+  #panel #planner .planFooter{padding-top:7px}
+  #panel #planner .planGrid button{padding-block:6px}
+  #planner .planGrid h3:not(:first-child),#planner .planEntry{margin-top:8px}
+}
+@media(max-height:675px){
+  #panel #planner .planGrid{margin-block:5px;grid-template-columns:300px 1fr;gap:18px}
+  #planner #returnChart{min-height:243px}
+  #panel #planner #sailingNote{font-size:13px;line-height:1.25;margin-top:6px}
+  #panel #planner #sailingNote strong{font-size:13px}
+  #panel #planner .planGrid h3{margin-bottom:4px}
+  #panel #planner .planGrid button,#panel #planner .planFooter button{padding-block:5px}
+  #panel #planner #crewScope{min-height:0;margin-top:4px}
+}

@@ -1,3 +1,4 @@
+import {updateDuty} from './patrol-duty.js'
 import {crossingTraffic} from './bluewater.js'
 import {moveConvoy,convoyEvent} from './convoy.js'
 import {beginWake,finishWake} from './resonance.js'
@@ -153,7 +154,11 @@ export function runTheatre(s,report,finish,random){
     const message=convoyEvent(b.convoy,s.time)
     if(message)log(s,report,message)
   }
-  if(b.pending&&s.time>=b.pending){
+  if(b.duty){
+    updateDuty(s,report,finish)
+    if(s.result)return
+  }
+  if(!b.duty&&b.pending&&s.time>=b.pending){
     const v=s.contacts.find(v=>v.id===b.committed)
     if(s.single)b.lastEvent=b.committed
     const stages=finishWake(s)
@@ -170,7 +175,7 @@ export function runTheatre(s,report,finish,random){
       log(s,report,v.name+' · '+status(v)+'.'+(b.secured===s.time?' Withdraw via '+s.goal.name+'.':''),'impact')
     }
   }
-  if(s.time>=b.enemyAt){
+  if(!b.duty&&s.time>=b.enemyAt){
     const threats=s.contacts.filter(v=>['C04','C06'].includes(v.id)&&v.loss<2)
     b.enemyAt=s.time+(threats.length===2?84:136)*(b.bluewater?5:1)
     if(threats.length){

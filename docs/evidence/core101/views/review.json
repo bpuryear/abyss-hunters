@@ -1,0 +1,31 @@
+{
+  "sha256": "0ea964c27b1e0b2382998c3d5e80f31b46a072e6ba48139f6525200441062cd9",
+  "chromium": "156.0.8078.79",
+  "views": [
+    {
+      "name": "initial",
+      "text": "Battle orders\nSealed orders · Norwegian Sea\n00:00 / 22:00\n\nHandover pending · Orders at 01:00 · 0 m from start\n\nBe within 900 m of the start at 03:00 for handover. Check for revised orders at 01:00.\n\nThen · Hold the gold circle at Outer reach for 12 seconds while open. You may change passage.\n\nAuto helm heads straight for the passage. Set speed to zero to wait. Restore speed to leave. N advances to the next report. V changes view.\n\nBack to helm · Paused",
+      "clock": "00:00 / 22:00",
+      "paused": true
+    },
+    {
+      "name": "revised",
+      "text": "Battle orders\nSealed orders · Norwegian Sea\n01:00 / 22:00\n\nRelief · Within 900 m at 03:00 · 454 m from start\n\nThe ring is centred on your departure position. Your position at exactly 03:00 decides the outcome.\n\nThen · Hold the gold circle at Outer reach for 12 seconds while open. You may change passage.\n\nAuto helm heads straight for the passage. Set speed to zero to wait. Restore speed to leave. N advances to the next report. V changes view.\n\nBack to helm · Paused",
+      "clock": "01:00 / 22:00",
+      "paused": true
+    },
+    {
+      "name": "exterior",
+      "text": "Relief · Within 900 m at 03:00 · 454 m from start",
+      "clock": "01:00 / 22:00",
+      "paused": true
+    },
+    {
+      "name": "chart",
+      "text": "Relief · Within 900 m at 03:00 · 454 m from start",
+      "clock": "01:00 / 22:00",
+      "paused": true
+    }
+  ],
+  "errors": []
+}

@@ -1,3 +1,4 @@
+import './planner-duty.css'
 import {openCrossing} from './late-crossing.js'
 import {parseEncounter,planFor,watches} from './planner.js'
 import {planChart} from './plan-chart.js'
@@ -5,7 +6,7 @@ import {clock} from './operations.js'
 
 const picks=[97,197,92]
 export function chooseEncounter(show,launch){
-  let outer=false,watch=0,size='ocean',helm
+  let outer=false,watch=0,size='ocean',helm,duty='crossing'
   show('Plan single battle',`<div id="planner">
     <div class="planStamp">Norwegian Sea　/　1987
       <span class="planScale" role="group" aria-label="Scenario">
@@ -13,6 +14,15 @@ export function chooseEncounter(show,launch){
         <button data-size="crossing">Convoy crossing</button>
         <button data-size="drill">Coastal drill</button>
       </span>
+    </div>
+    <div id="planDuty" hidden>
+      <div class="planOptions" role="group" aria-label="Assignment" aria-describedby="dutyNote">
+        <button data-duty="crossing">Standard</button>
+        <button data-duty="sealed">Sealed orders</button>
+        <button data-duty="relief">Watch relief</button>
+        <button data-duty="recall">Early recall</button>
+      </div>
+      <div id="dutyNote" aria-live="polite"></div>
     </div>
     <div class="planGrid">
       <section><div id="returnChart"></div>
@@ -46,6 +56,15 @@ export function chooseEncounter(show,launch){
   const get=q=>root.querySelector(q)
   const field=get('#encounterNumber'),go=get('[data-act=launchPlan]')
   function update(){
+    go.textContent=size==='crossing'&&duty!=='crossing'?'Begin patrol':'Begin battle'
+    get('#planDuty').hidden=size!=='crossing'
+    for(const el of root.querySelectorAll('[data-duty]'))el.setAttribute('aria-pressed',String(el.dataset.duty===duty))
+    get('#dutyNote').textContent={
+      crossing:'Complete the original assignment, then clear either passage.',
+      sealed:'Handover planned inside 900 m at 03:00. The 01:00 dispatch may cancel it. Then clear either passage.',
+      relief:'01:00 confirms handover. At 03:00 be within 900 m of departure. Then clear either passage.',
+      recall:'01:00 cancels handover. At 03:00 be beyond 900 m from departure. Then clear either passage.'
+    }[duty]
     for(const el of root.querySelectorAll('[data-size]'))el.setAttribute('aria-pressed',String(size===el.dataset.size))
     for(const el of root.querySelectorAll('[data-helm]'))el.setAttribute('aria-pressed',String(el.dataset.helm===(helm??(outer?'auto':'manual'))))
     get('#crewScope').textContent=[
@@ -74,7 +93,7 @@ export function chooseEncounter(show,launch){
     }
     const ocean=size!=='drill'
     const p=planFor(seed,size==='crossing'?'crossing':ocean,{outer,helm})
-    get('#returnChart').innerHTML=planChart(p,outer)
+    get('#returnChart').innerHTML=planChart(p,outer,size==='crossing'&&duty!=='crossing')
     for(const [route,g] of [['north',p.main],['outer',p.alternate]]){
       const label=document.createElement('small')
       const seconds=Math.ceil((Math.hypot(g.x,g.y)-g.radius)/(16*.514444))
@@ -91,6 +110,7 @@ export function chooseEncounter(show,launch){
       'After the objective, hold '+destination.name+' for '+destination.hold+' s.'+
       (size==='crossing'?'<br><b>Convoy traffic can reset an Outer reach hold.</b>':'')
   }
+  for(const el of root.querySelectorAll('[data-duty]'))el.onclick=()=>{duty=el.dataset.duty;update()}
   for(const el of root.querySelectorAll('[data-size]'))el.onclick=()=>{size=el.dataset.size;update()}
   for(const el of root.querySelectorAll('[data-helm]'))el.onclick=()=>{helm=el.dataset.helm;update()}
   get('#openCrossing').onclick=openCrossing
@@ -103,7 +123,7 @@ export function chooseEncounter(show,launch){
   go.onclick=e=>{
     e.stopPropagation()
     const seed=parseEncounter(field.value)
-    if(seed!==null)launch(seed,outer,watch,true,size==='drill'?true:size,helm)
+    if(seed!==null)launch(seed,outer,watch,true,size==='drill'?true:size==='crossing'?duty:size,helm)
   }
   update()
   field.focus()

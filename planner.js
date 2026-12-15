@@ -1,3 +1,4 @@
+import {setupDuty} from './patrol-duty.js'
 import {transitConflict} from './traffic.js'
 import {openOcean,enableCrossing} from './bluewater.js'
 import {spreadFleet} from './offshore.js'
@@ -18,6 +19,8 @@ export const watches=[
   {name:'Extra stores',kits:3,seconds:30}
 ]
 export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=false,helm){
+  const duty=['relief','recall','sealed'].includes(offshore)?offshore:null
+  if(duty)offshore='crossing'
   const s=prepareCrossing(sortie(newTheatre(seed,2),0))
   // Only planned encounters vary the opening. Existing journals and the
   // introductory scenario must retain their original event clock.
@@ -38,7 +41,7 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
         }
       }
     }
-    s.battle.wake=newWake()
+    if(!duty)s.battle.wake=newWake()
   }
   if(watch){
     s.repairs=watches[watch].kits
@@ -51,6 +54,11 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
     order(s,'heading',s.heading)
     order(s,'speed',s.speed)
   }else if(helm==='auto'&&!s.battle.guided)order(s,'guide')
+  if(duty){
+    setupDuty(s,duty)
+    s.battle.assigned=duty
+    s.battle.report='Handover · Within 900 m of start at 03:00. Orders at 01:00.'
+  }
   return s
 }
 

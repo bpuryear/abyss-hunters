@@ -1,3 +1,4 @@
+import {recalled} from './patrol-duty.js'
 import {sternAt} from './stern.js'
 import {inside} from './battle.js'
 import {entryText} from './detour-preview.js'
@@ -8,6 +9,11 @@ import {bergenGap,bergenNear,convoyAtOuter,occupied,transitConflict} from './tra
 // The event display follows the original commitment across camera changes.
 export function eventReadout(s){
   const b=s.battle
+  if(b.duty){
+    if(b.secured)return {title:'Return',text:s.goal.name}
+    const gap=Math.ceil(Math.hypot(s.x-b.duty.x,s.y-b.duty.y))
+    return {title:'Due 03:00 · '+(recalled(s)?'Outside':'Inside')+' 900 m',text:gap+' m from start'}
+  }
   const id=b.committed??b.lastEvent
   const v=s.contacts.find(v=>v.id===id)
   if(!v)return {title:'Torpedoes',text:b.ammo+' aboard'}

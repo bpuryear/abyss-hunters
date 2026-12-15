@@ -1,0 +1,3760 @@
+{
+  "seeds": [
+    1,
+    96
+  ],
+  "trials": 576,
+  "matched": "Initial positions, routes, weather and helm. Boat position and storm at 60 and 180 s for each policy.",
+  "inputs": "Outer reach, automatic helm. Straight keeps 16 kn. Wait orders zero at 0 s and 16 kn after the 180 s check if still active.",
+  "pass": "First assignment completed by the end of the run",
+  "win": "Final voyage won",
+  "totals": [
+    {
+      "policy": "straight",
+      "mode": "crossing",
+      "passed": 0,
+      "won": 0
+    },
+    {
+      "policy": "straight",
+      "mode": "relief",
+      "passed": 0,
+      "won": 0
+    },
+    {
+      "policy": "straight",
+      "mode": "recall",
+      "passed": 96,
+      "won": 96
+    },
+    {
+      "policy": "wait",
+      "mode": "crossing",
+      "passed": 0,
+      "won": 0
+    },
+    {
+      "policy": "wait",
+      "mode": "relief",
+      "passed": 96,
+      "won": 94
+    },
+    {
+      "policy": "wait",
+      "mode": "recall",
+      "passed": 0,
+      "won": 0
+    }
+  ],
+  "pairs": [
+    {
+      "policy": "straight",
+      "first": "crossing",
+      "second": "relief",
+      "pass": {
+        "firstOnly": 0,
+        "secondOnly": 0,
+        "both": 0,
+        "neither": 96
+      },
+      "win": {
+        "firstOnly": 0,
+        "secondOnly": 0,
+        "both": 0,
+        "neither": 96
+      }
+    },
+    {
+      "policy": "straight",
+      "first": "crossing",
+      "second": "recall",
+      "pass": {
+        "firstOnly": 0,
+        "secondOnly": 96,
+        "both": 0,
+        "neither": 0
+      },
+      "win": {
+        "firstOnly": 0,
+        "secondOnly": 96,
+        "both": 0,
+        "neither": 0
+      }
+    },
+    {
+      "policy": "straight",
+      "first": "relief",
+      "second": "recall",
+      "pass": {
+        "firstOnly": 0,
+        "secondOnly": 96,
+        "both": 0,
+        "neither": 0
+      },
+      "win": {
+        "firstOnly": 0,
+        "secondOnly": 96,
+        "both": 0,
+        "neither": 0
+      }
+    },
+    {
+      "policy": "wait",
+      "first": "crossing",
+      "second": "relief",
+      "pass": {
+        "firstOnly": 0,
+        "secondOnly": 96,
+        "both": 0,
+        "neither": 0
+      },
+      "win": {
+        "firstOnly": 0,
+        "secondOnly": 94,
+        "both": 0,
+        "neither": 2
+      }
+    },
+    {
+      "policy": "wait",
+      "first": "crossing",
+      "second": "recall",
+      "pass": {
+        "firstOnly": 0,
+        "secondOnly": 0,
+        "both": 0,
+        "neither": 96
+      },
+      "win": {
+        "firstOnly": 0,
+        "secondOnly": 0,
+        "both": 0,
+        "neither": 96
+      }
+    },
+    {
+      "policy": "wait",
+      "first": "relief",
+      "second": "recall",
+      "pass": {
+        "firstOnly": 96,
+        "secondOnly": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "win": {
+        "firstOnly": 94,
+        "secondOnly": 0,
+        "both": 0,
+        "neither": 2
+      }
+    }
+  ],
+  "byMode": [
+    {
+      "mode": "crossing",
+      "first": "straight",
+      "second": "wait",
+      "pass": {
+        "firstOnly": 0,
+        "secondOnly": 0,
+        "both": 0,
+        "neither": 96
+      },
+      "win": {
+        "firstOnly": 0,
+        "secondOnly": 0,
+        "both": 0,
+        "neither": 96
+      }
+    },
+    {
+      "mode": "relief",
+      "first": "straight",
+      "second": "wait",
+      "pass": {
+        "firstOnly": 0,
+        "secondOnly": 96,
+        "both": 0,
+        "neither": 0
+      },
+      "win": {
+        "firstOnly": 0,
+        "secondOnly": 94,
+        "both": 0,
+        "neither": 2
+      }
+    },
+    {
+      "mode": "recall",
+      "first": "straight",
+      "second": "wait",
+      "pass": {
+        "firstOnly": 96,
+        "secondOnly": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "win": {
+        "firstOnly": 96,
+        "secondOnly": 0,
+        "both": 0,
+        "neither": 0
+      }
+    }
+  ],
+  "rows": [
+    {
+      "seed": 1,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 945
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1037
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 945
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1110
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 910
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1027
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 910
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1214
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 925
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1037
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 925
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1224
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 890
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1013
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 890
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1140
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 5,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 905
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 962
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 905
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1150
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 6,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 870
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1056
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 870
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1143
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 7,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 885
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 966
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 885
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1152
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 8,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 850
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 992
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 850
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1178
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 9,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 865
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1001
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 865
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1187
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 10,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 830
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1011
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 830
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1197
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 11,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 845
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 954
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 845
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1142
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 12,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 810
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1061
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 810
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1245
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 13,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 825
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1068
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 825
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1255
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 14,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 790
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 984
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 790
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1171
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 15,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 805
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1026
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 805
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1203
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 16,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 770
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 920
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 770
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1106
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 785
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 929
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 785
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1115
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 18,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 750
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1109
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 750
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1295
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 19,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 765
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1119
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 765
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1305
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 20,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 975
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1000
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 975
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1143
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 21,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 745
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 979
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 745
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1166
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 22,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 955
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1005
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 955
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1106
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 23,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 970
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 936
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 970
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1116
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 24,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 935
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 942
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 935
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1130
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 25,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 950
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 953
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 950
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1140
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 26,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 915
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1030
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 915
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1216
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 27,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 930
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1039
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 930
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1225
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 28,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 895
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1138
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 895
+        },
+        "relief": {
+          "pass": true,
+          "win": false,
+          "end": 1320
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 910
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1080
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 910
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1266
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 30,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 875
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1001
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 875
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1187
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 31,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 890
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1037
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 890
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1224
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 32,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 855
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1047
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 855
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1235
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 33,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 870
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 994
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 870
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1143
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 34,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 835
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1068
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 835
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1255
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 35,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 850
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1078
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 850
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1265
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 36,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 815
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 911
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 815
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1096
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 37,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 830
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 920
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 830
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1106
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 38,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 795
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 974
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 795
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1115
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 39,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 810
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1031
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 810
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1124
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 40,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 775
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1030
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 775
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1216
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 41,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 790
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1001
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 790
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1160
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 755
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 983
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 755
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1171
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 770
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 922
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 770
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1110
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 735
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1026
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 735
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1214
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 45,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 750
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1037
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 750
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1224
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 46,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 960
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1020
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 960
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1206
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 47,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 975
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1119
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 975
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1305
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 48,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 940
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1129
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 940
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1315
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 49,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 955
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 966
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 955
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1152
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 50,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 920
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1080
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 920
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1266
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 51,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 935
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1058
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 935
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1214
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 52,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 900
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1046
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 900
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1118
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 53,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 915
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 983
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 915
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1128
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 54,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 880
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 951
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 880
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1138
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 55,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 895
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 961
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 895
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1148
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 56,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 860
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1049
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 860
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1235
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 57,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 875
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 992
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 875
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1178
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 58,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 840
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1001
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 840
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1187
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 59,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 855
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1011
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 855
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1197
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 60,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 820
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1109
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 820
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1295
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 61,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 835
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1057
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 835
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1245
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 62,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 800
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 973
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 800
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1160
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 63,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 815
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1078
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 815
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1265
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 64,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 780
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1016
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 780
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1203
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 65,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 795
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 918
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 795
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1106
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 66,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 760
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1099
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 760
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1285
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 67,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 775
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1109
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 775
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1295
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 68,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 740
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1022
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 740
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1133
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 69,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 755
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1028
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 755
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1143
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 70,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 965
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 966
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 965
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1152
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 71,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 735
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1025
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 735
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1096
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 72,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 945
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 992
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 945
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1120
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 73,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 960
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 995
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 960
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1130
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 74,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 925
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 953
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 925
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1140
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 75,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 940
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 963
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 940
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1150
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 76,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 905
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1068
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 905
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1255
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 77,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 920
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1138
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 920
+        },
+        "relief": {
+          "pass": true,
+          "win": false,
+          "end": 1320
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 78,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 885
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 992
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 885
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1178
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 79,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 900
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1001
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 900
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1187
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 80,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 865
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1099
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 865
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1285
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 81,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 880
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 938
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 880
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1124
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 82,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 845
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1057
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 845
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1245
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 83,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 860
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1068
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 860
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1255
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 84,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 825
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1019
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 825
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1151
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 85,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 840
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 903
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 840
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1091
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 86,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 805
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 913
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 805
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1101
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 87,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 820
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 929
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 820
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1115
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 88,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 785
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1020
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 785
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1206
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 89,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 800
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1030
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 800
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1216
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 90,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 765
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1039
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 765
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1225
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 91,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 780
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1051
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 780
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1235
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 92,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 745
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1016
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 745
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1203
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 93,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 760
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1027
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 760
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1214
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 94,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 970
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1028
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 970
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1130
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 95,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 740
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1014
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 740
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1140
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    },
+    {
+      "seed": 96,
+      "straight": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 950
+        },
+        "relief": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        },
+        "recall": {
+          "pass": true,
+          "win": true,
+          "end": 1057
+        }
+      },
+      "wait": {
+        "crossing": {
+          "pass": false,
+          "win": false,
+          "end": 950
+        },
+        "relief": {
+          "pass": true,
+          "win": true,
+          "end": 1245
+        },
+        "recall": {
+          "pass": false,
+          "win": false,
+          "end": 180
+        }
+      }
+    }
+  ]
+}

@@ -138,6 +138,7 @@ export function order(s,key,value) {
     }
     return
   }
+  if(s.battle?.duty&&key==='fire')return false
   if (s.battle && key==='fire')return fire(s,report)
   if (key==='divert') {
     const r=s.rescue

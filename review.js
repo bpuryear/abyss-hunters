@@ -1,3 +1,4 @@
+import {dutyEvent} from './patrol-duty.js'
 import {convoyEvent} from './convoy.js'
 import {supportState,workrooms} from './support.js'
 import {clock} from './operations.js'
@@ -29,6 +30,7 @@ export function reviewFrame(s){
     status:s.hull&&water.trend!=='Lost'?water.summary:'Lost',
     outerTraffic:convoyAtOuter(s)?.name,
     convoy:convoyEvent(b.convoy,s.time),
+    ...(b.duty?{dispatch:dutyEvent(s),stationRange:Math.ceil(Math.hypot(s.x-b.duty.x,s.y-b.duty.y))}:{}),
     incident:incident?incident[0].toUpperCase()+incident.slice(1)+' breach':''}
 }
 
@@ -79,6 +81,7 @@ export function outcomeLine(s,frames){
     if(last.incident&&last.water===100)return 'A '+last.incident+' overwhelmed Sable. Water was at '+frames.at(-2).water+'% at '+clock(frames.at(-2).time)+'.'
     return last.water===100?'Flooding overwhelmed Sable.':s.reason
   }
+  if(last.dispatch&&!last.secure)return last.dispatch+' Distance '+last.stationRange+' m.'
   if(!last.secure)return 'The '+s.battle.rival+' objective remained incomplete. Time in the return circle could not count.'
   if(last.passage==='Closed')return last.gate+' was closed when time ran out. A closure resets the hold.'
   if(last.passage.endsWith('outside'))return 'Sable finished '+last.passage+' the return circle.'
@@ -167,7 +170,8 @@ export function bindReview(panel,frames,retry){
     const prev=frames[i-1],notes=[]
     if(!i)notes.push('Under way')
     if(f.incident)notes.push(f.incident)
-    if(f.secure===f.time&&i)notes.push('Objective complete')
+    if(f.dispatch)notes.push(f.dispatch)
+    else if(f.secure===f.time&&i)notes.push('Objective complete')
     // The route is selected between this sample and the next one.
     const following=frames[i+1]
     const changed=following&&f.alternate!==following.alternate
@@ -210,7 +214,7 @@ export function bindReview(panel,frames,retry){
     get('reviewChart').innerHTML=coursePlot(frames,i)
     const loss=byIndex.get(i)
     const passage=loss?.route?loss.seconds+' s → 0 s':f.passage==='Locked'?'Hold locked':f.passage
-    const fields=['Selected · '+clock(f.time),f.depth+' m','Water '+f.water+'%'+(f.trend==='Dry'||f.trend==='Lost'?'':' · '+f.trend),f.status==='All clear'?'Hull clear':f.status,f.gate+' · '+passage]
+    const fields=['Selected · '+clock(f.time),f.depth+' m','Water '+f.water+'%'+(f.trend==='Dry'||f.trend==='Lost'?'':' · '+f.trend),f.status==='All clear'?'Hull clear':f.status,f.stationRange!=null&&f.time<=180?f.stationRange+' m from start':f.gate+' · '+passage]
     get('reviewReadout').replaceChildren(...fields.map(value=>{
       const field=document.createElement('span')
       field.textContent=value

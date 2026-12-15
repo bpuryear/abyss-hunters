@@ -7,15 +7,17 @@ export function coursePlot(samples,index=0){
   if(!samples.length)return svg('No course recorded')+'<text x="210" y="127" text-anchor="middle">No course recorded</text></svg>'
   const i=Math.min(samples.length-1,Math.max(0,Math.trunc(index)||0))
   const start=samples[0],end=samples.at(-1),pick=samples[i]
+  const station=start.stationRange!=null,stationOnly=station&&end.time<=180
   const gates=new Map()
   let west=Infinity,east=-Infinity,south=Infinity,north=-Infinity
   function include(x,y,r=0){
     west=Math.min(west,x-r);east=Math.max(east,x+r)
     south=Math.min(south,y-r);north=Math.max(north,y+r)
   }
+  if(station)include(start.x,start.y,900)
   for(const p of samples){
     include(p.x,p.y)
-    if(Number.isFinite(p.gx)&&Number.isFinite(p.gy)&&p.radius>0){
+    if(!stationOnly&&Number.isFinite(p.gx)&&Number.isFinite(p.gy)&&p.radius>0){
       gates.set(!!p.alternate,p)
       include(p.gx,p.gy,p.radius)
     }
@@ -33,7 +35,7 @@ export function coursePlot(samples,index=0){
     if(x(a)>7)grid+='M'+x(a)+' 7v202'
   for(let a=Math.ceil((south-220/k)/step)*step;y(a)>7;a+=step)
     if(y(a)<209)grid+='M7 '+y(a)+'h406'
-  let rings=''
+  let rings=station?`<circle cx="${x(start.x)}" cy="${y(start.y)}" r="${round(900*k)}" fill="${ink}" fill-opacity=".04" stroke="${ink}" stroke-width="1.5" stroke-dasharray="4 2"><title>900 m from start</title></circle>`:''
   for(const [alternate,p] of gates){
     const active=alternate===!!pick.alternate
     rings+=`<circle cx="${x(p.gx)}" cy="${y(p.gy)}" r="${round(p.radius*k)}" fill="${ink}" fill-opacity="${active?.07:0}" stroke="${ink}" stroke-width="1.5" stroke-dasharray="${active?'6 3':'2 4'}" opacity="${active?1:.6}"><title>${alternate?'Alternate':'Main'} return${active?' · selected':''}</title></circle>`
@@ -65,7 +67,7 @@ export function coursePlot(samples,index=0){
     ${last(77,228)}<text x="88" y="233">End</text>
     ${dot(130,228)}<text x="140" y="233">Selected</text>
     <circle cx="211" cy="228" r="7" stroke="${ink}" stroke-dasharray="4 2" fill="none"/>
-    <text x="223" y="233">Return</text>
+    <text x="223" y="233">${stationOnly?'900 m':station?'Zones':'Return'}</text>
     <g transform="translate(412 231)">
       <text x="${-bar-7}" y="2" text-anchor="end" font-family="IBM Plex Mono, monospace">${step>=1000?step/1000+' km':step+' m'}</text>
       <path d="M0 -9v10h-${bar}v-10M-${bar/2} -5v6" stroke="${ink}" stroke-width="1.5" fill="none"/>

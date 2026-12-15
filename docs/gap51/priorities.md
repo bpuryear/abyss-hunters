@@ -1,5 +1,7 @@
 # The map changes. The assignment stays the same.
 
+**0.100 baseline** · [0.101 introduced changing orders](dispatch.md) in the planner. The automatic-helm results expose the remaining limits.
+
 **Give the captain a different reason to leave port.** Across [192 scripted starts](../evidence/core100/briefs.json), Open ocean and Convoy crossing each produced 96 distinct layouts, three weather conditions, one assignment and one named convoy roster. We checked again after three minutes of simulation with no player input. The counts held. A different starting position can still affect a decision, but the briefing rarely requires a new plan.
 
 [Cold Waters](cold-waters.md) sets the stronger example for mission variety. The SUBSIM review describes departures where an encounter may never develop. [Sea Power](sea-power.md) sets the stronger example for following several things at once. The Stormbirds preview shows the chart and scene working together while groups carry on with their own tasks. Keep one boat under player control. Give the world around that boat reasons to change without waiting for a click.

@@ -1,3 +1,4 @@
+import {dutyText,dutyEvent} from './patrol-duty.js'
 import {formationGuide,fixedFormation,fitsFormation,resumeFormation} from './formation.js'
 import {yieldNearOuter,resumedOutlook} from './passage-window.js'
 import {comparePassages,passageMarkup,needsPassageReview} from './passage-review.js'
@@ -503,7 +504,9 @@ function start(state,restored=null){
   $('orderRoll').scrollTop=0
   $('trackBody').hidden=false
   $('home').hidden=true;$('game').hidden=false;panel.close()
-  map.setInset(false);map.adjust('reset',s);view(false);sound.cue('start');refresh()
+  map.setInset(false);map.adjust('reset',s)
+  if(s.battle?.duty&&s.time<180)map.adjust('duty',s)
+  view(false);sound.cue('start');refresh()
   // A restored chart stays paused through the initial webfont load.
   if(restored)document.fonts.ready.then(()=>{
     if(s===state&&paused&&!panel.open)refresh()
@@ -618,7 +621,7 @@ function refresh(){
   act('formation').setAttribute('aria-pressed',String(formation))
   act('formation').textContent=formation?'Return to '+subjectName(s,focusId):'View formation'
   $('weather').textContent=s.single?s.battle.weather:s.battle?.weather?(s.battle.weather==='Gale'?'Gale · outer return':s.battle.weather==='Calm'?'Calm · near return':'Settled seas'):s.storm>.7?'Heavy seas':'Moderate seas'
-  act('combat').hidden=!s.single
+  act('combat').hidden=!s.single||!!s.battle?.duty
   act('combat').setAttribute('aria-pressed',station)
   const job=s.battle?.watchJob
   act('combat').textContent=job&&job!=='hold'?'Combat · '+job:'Combat [C]'
@@ -765,6 +768,7 @@ function refresh(){
     $('count').textContent=b.rival+' · '+(b.sunk?'Sunk':condition(b.foe).flooding?'Flooding':b.race?.seconds?'On station':'Under way')
     $('progress').hidden=true
     act('course').textContent=inside(s)?'Battle orders':'Steer for '+s.goal.name
+    act('fire').hidden=!!b.duty
     act('fire').disabled=!!b.pending||!b.ammo||!!b.ended
     act('fire').textContent=b.ended?b.rival+' lost · '+b.ammo+' left':b.pending?'Torpedo in water':b.ammo?'Fire torpedo · '+b.ammo+' left':'No torpedoes left'
     act('foeCam').textContent=b.rival
@@ -979,7 +983,7 @@ function replay(){
   if(s.single){
     const offshore=s.battle.civilianCrossing?(s.battle.convoy.front!==undefined?'crossing':s.battle.variableConvoy?'crossing80':'crossing75'):s.battle.legacyOcean?'ocean41':s.battle.bluewater?'ocean':!!s.battle.offshore,planned=offshore||inputs[0]?.[1]==='plan'
     const code=planned?inputs[0][2]:0
-    return actions.single(s.battle.c.seed,!!(code%2),Math.floor(code/2),planned,offshore,planned?inputs[0][3]:undefined)
+    return actions.single(s.battle.c.seed,!!(code%2),Math.floor(code/2),planned,s.battle.duty?.mode||offshore,planned?inputs[0][3]:undefined)
   }
   start(s.battle?sortie(s.battle.c,s.battle.index):s.operation?nextPatrol({...s.operation.prior,result:'win'},s.operation.refit):create(s.seed))
 }
@@ -1002,12 +1006,13 @@ function departure(state=s,journal=inputs){
   const code=planned?journal[0][2]:0
   const prefix=!planned&&state.battle.c.seed!==1987?'Classic timing · ':''
   const helm=planned&&journal[0][3]
+  if(state.battle.duty)return state.battle.rival+' · '+(code%2?'Outer reach':'North passage')+' · '+watches[Math.floor(code/2)].name
   return prefix+(state.battle.civilianCrossing?(state.battle.variableConvoy?'Convoy crossing · ':'Convoy crossing (classic) · '):state.battle.bluewater?'Open ocean · ':'')+(code%2?'Outer reach':'North passage')+' · '+watches[Math.floor(code/2)].name+(helm?' · '+helm+' helm':'')
 }
 function summary(){
   const won=s.result==='win'
   if(s.single){
-    show(won?'Passage cleared':s.hull?'Time expired':'Sable lost',
+    show(won?'Passage cleared':s.battle.duty&&!s.battle.secured&&s.time===180?'Orders missed':s.hull?'Time expired':'Sable lost',
       reviewMarkup(s,review,departure())+'<div class="reviewActions">'+button('replay','Restart from 00:00')+'<button id="retryMoment" disabled title="Select an earlier second to resume before orders at that moment. Your save stays unchanged.">Retry from log</button>'+button('shuffleBattle','New conditions')+button('home','Title screen')+'</div>','')
     $('reason').textContent=outcomeLine(s,review)
     bindReview(panel,review,frame=>{
@@ -1193,8 +1198,11 @@ function capture(){
 }
 function singleOrders(){
   const hold='Hold the gold circle at '+s.goal.name+' for '+s.goal.hold+' seconds while open.'
-  const task=s.battle.secured?hold:'Complete the Petrel objective.'
+  const task=s.battle.duty?dutyText(s):s.battle.secured?hold:'Complete the Petrel objective.'
   const next=s.battle.secured?'Passage · '+returnState(s):'Then · '+hold
+  if(s.battle.duty)return `<div class="briefLead">${s.battle.rival} · Norwegian Sea <span>${clock(s.time)} / ${clock(s.deadline)}</span></div>
+    <p><strong>${task}</strong></p><p>${s.time<60?'Be within 900 m of the start at 03:00 for handover. Check for revised orders at 01:00.':s.battle.secured?'Station duty complete.':'The ring is centred on your departure position. Your position at exactly 03:00 decides the outcome.'}</p>
+    <p>${next} You may change passage.</p><p>Auto helm heads straight for the passage. Set speed to zero to wait. Restore speed to leave. N advances to the next report. V changes view.</p>`
   return `<div class="briefLead">Sable · Norwegian Sea · 1987 <span>Clock held · ${clock(s.time)} / ${clock(s.deadline)}</span></div>
 <p><strong>Now · ${task}</strong><br>${next}</p>
 ${s.battle.civilianCrossing?'<p>Convoy crossing · Outer reach needs 12 uninterrupted seconds. A civilian entering the circle resets your hold. Next event pauses when Bergen comes within 1.8 km of the circle and when a nearby traffic delay ends. Compare routes accounts for scheduled transit. A yielding convoy has no reliable crossing time. Compare routes previews a switch. Press I to check the convoy. Engine trouble varies by encounter. Retry repeats the same sailing.</p>':''}
@@ -1299,15 +1307,21 @@ const actions={
     actions.single(seed,true,0,true,'crossing',undefined,true)
   },
   ocean:()=>actions.single(1987,false,0,true,'ocean'),
-  shuffleBattle:()=>actions.single(crypto.getRandomValues(new Uint32Array(1))[0],false,0,true,s.battle.civilianCrossing?'crossing':s.battle.bluewater?'ocean':true),
+  shuffleBattle:()=>actions.single(crypto.getRandomValues(new Uint32Array(1))[0],false,0,true,s.battle.duty?.mode||(s.battle.civilianCrossing?'crossing':s.battle.bluewater?'ocean':true)),
   planner:()=>chooseEncounter(show,actions.single),
   single:(seed=1987,outer=false,watch=0,planned=true,offshore=true,helm,chartStart=false)=>{
     const state=startEncounter(seed,outer,watch,planned,offshore,helm)
     inset=true
     start(state)
-    if(offshore)inputs.push([0,state.battle.civilianCrossing?'crossing':state.battle.bluewater?'ocean':'offshore',watch*2+Number(outer)])
+    if(offshore)inputs.push([0,state.battle.duty?.mode||(state.battle.civilianCrossing?'crossing':state.battle.bluewater?'ocean':'offshore'),watch*2+Number(outer)])
     else if(planned&&(seed!==1987||outer||watch||helm))inputs.push([0,'plan',watch*2+Number(outer)])
     if(helm)inputs[0].push(helm)
+    if(state.battle.duty){
+      paused=true
+      stopReason=state.battle.rival+' · Within 900 m at 03:00 · Orders at 01:00'
+      refresh()
+      return
+    }
     if(chartStart){
       paused=true
       stopReason='Crossing #'+seed+' · Outer reach · Space to start'
@@ -1355,6 +1369,7 @@ const actions={
   pair:()=>{map.adjust('pair',s);refresh()},
   hulls:()=>{map.adjust('hulls',s);refresh()},
   combat:async()=>{
+    if(s?.battle?.duty)return
     if(!s?.single)return
     if(station){leaveStation();view(true);refresh();return}
     if(!external)await actions.external()
@@ -1911,6 +1926,12 @@ function tick(){
       stopReason=s.battle.lastOwn===s.time?'Sable hit · D for damage control':supportEvent?s.log[0]:'Main crew clear · '+waterReadout(s.battle.own).summary
     }
     if(prefs.assist&&s.battle.drive?.cooldown===60){paused=true;acc=0;stopReason='Drive overheated · cooling'}
+    if(s.battle.duty&&(s.time===60||s.time===180)){
+      cancelSeek()
+      stopReason=dutyEvent(s)
+      paused=true
+      acc=0
+    }
     if(station&&!photo)direct()
     const event=external&&!station&&prefs.followHits&&cameraEvent(s)
     if(event){

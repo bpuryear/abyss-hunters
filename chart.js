@@ -1,3 +1,4 @@
+import {recalled} from './patrol-duty.js'
 import {activity} from './civilian-report.js'
 import {escortAt} from './crossing.js'
 import {pairFrame,passageFrame} from './chart-frame.js'
@@ -57,6 +58,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       focus={x:-east*1000,y:-north*1000}
       return
     }
+    if(action==='duty'){follow='duty';zoom=2;return}
     if(action==='frame'){follow='pair';return}
     if(action==='pair'){
       if(follow==='pair')localView()
@@ -77,7 +79,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
     if(action==='reset'){zoom=1;follow=false;focus={x:4100,y:2900}}
     else if(action==='center') follow='own'
     else{
-      if(follow==='pair')follow=false
+      if(follow==='pair'||follow==='duty')follow=false
       zoom=Math.max(historical ? .07 : .5,Math.min(historical?48:8,zoom*(action==='in'?1.3:1/1.3)))
     }
   }
@@ -205,12 +207,13 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
     const sectorZoom=bluewater?.14:.46
     const members=s.battle?.convoy?.members
     const current=members?.find(v=>v.id===convoyFocus)
+    if(follow==='duty'&&s.time>=180)localView()
     if(follow==='pair'&&!current)follow='own'
     const paired=follow==='pair'&&bluewater&&!mini&&!!current
     if(!draft?.goal)onPair(paired)
     if(follow){
       // Only public convoy positions can replace Sable as the chart pivot.
-      const pivot=follow==='watched'&&!mini&&current?current:s
+      const pivot=follow==='duty'?s.battle.duty:follow==='watched'&&!mini&&current?current:s
       focus={x:pivot.x,y:pivot.y}
     }
     scale=(mini&&historical?1.62:zoom)*Math.min((w-(mini?14:36))/12400,(h-(mini?20:82))/10200)
@@ -303,6 +306,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
     const brake=mark?.stop===true
     canvas.classList.toggle('overview',overview)
     const layout=s.single&&!mini&&!overview
+    const duty=s.time<=180&&s.battle?.duty
     function drawConvoy(){
       if(!members?.length)return
       // Resolve individual hulls only when the group has room to spread.
@@ -448,6 +452,19 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       const half=physical?own.length*scale/2:15
       reserve(x,y,half+3)
       note(1,x,y,physical?'SABLE · '+own.length+' m':'SABLE',sans,mint,{required:paired||!!draft?.goal,vertical:half+16,start:half,gap:half+10})
+    }
+    if(duty){
+      const a=X(duty.x),b=Y(duty.y),r=900*scale
+      const recall=recalled(s)
+      const color=recall?'#ffb281':'#a7ddff'
+      c.save()
+      c.lineWidth=mini?1.5:2
+      circle(a,b,r,color,color+'16')
+      c.restore()
+      if(layout){
+        const title=s.time<60?'Pending · Inside 03:00':recall?'Recall · Outside 03:00':'Relief · Inside 03:00'
+        note(0,a,b,title,sans,color,{required:true,start:r,gap:Math.max(r+10,26),vertical:-r-18})
+      }
     }
     const bankLabels=[]
     for(const a of s.hazards){
@@ -841,7 +858,8 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       finishLabels()
       return
     }
-    circle(0,0,15,mint,'#122923')
+    // Keep the true 900 m ring visible behind an enlarged own-boat symbol.
+    circle(0,0,15,mint,duty?'#12292336':'#122923')
     c.beginPath();c.moveTo(0,-12);c.lineTo(7,9);c.lineTo(0,5);c.lineTo(-7,9);c.closePath();c.fillStyle=mint;c.fill()
     c.restore()
     if(!mini){

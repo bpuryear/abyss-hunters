@@ -1,3 +1,4 @@
+import {dutyText} from './patrol-duty.js'
 import {returnState} from './review.js'
 import {laneReadout} from './watch-line.js'
 import {sailingBoard} from './weather-board.js'
@@ -65,6 +66,7 @@ export function renderUnits(s,focusId,$,act){
     if(!inside&&$('eta').textContent==='No entry before deadline')$('eta').textContent='No entry in time'
     if(s.deadline-s.time<s.goal.hold-b.plan.seconds)task='Time remaining is too short for the '+s.goal.hold+' s hold.'
   }
+  if(b.duty&&!b.secured)task=dutyText(s)
   $('objective').textContent=task
   $('phase').textContent=s.single?(b.secured?'Step 2 of 2':'Step 1 of 2'):'Day '+b.c.turn+' / 5'
   $('liveLeg').querySelector('p').textContent=task

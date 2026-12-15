@@ -1671,3 +1671,27 @@ OUT=/tmp/retry100f node tools/retry100.mjs
 node tools/desktop-perf.mjs --smoke --out=/tmp/perf100f.json
 python3 tools/study52.py
 ```
+
+## 0.101 · Changes of orders
+
+Read [the assignment test](gap51/dispatch.md) for methods and results. The control remains in Plan battle → Convoy crossing → Standard. Early recall and Watch relief are navigation exercises. Sealed orders selects between those two by encounter number. The original assignment, a published movement order and an order held until 01:00 are deliberately separate choices. These trials establish that a changed instruction affects the voyage. A stationary departure circle and a single binary update are a long way from independent group behavior.
+
+The [first chart](evidence/core101/early/1280-sealed-chart.png) let Sable obscure the ring. The [first debrief](evidence/core101/early/1280-sealed-missed.png) omitted the position check. An independent agent flagged both. The revised chart starts closer, labels the 900 m requirement and returns to voyage scale at 03:00 unless the player changes framing. The [revised debrief](evidence/core101/1280-sealed-missed.png) shows the boundary and actual distance. After further review the planner gained the ring and a position estimate based on the initial helm orders. The live watch line separates the requirement from the current distance.
+
+[Browser trials](evidence/core101/review.json) cover three choices × two desktop sizes with Auto and Outer reach on encounter 1987. The runs follow orders through the check at 03:00. The fixed straight departure intentionally misses two handovers and clears the recall check at each size. [View continuity](evidence/core101/views/review.json) compares the briefing, exterior and chart at the same paused second. Simulation tests cover later outcomes, saves and retries. [Checks](evidence/core101/checks.txt). No direct human comparison, live reference play, two-hour soak or M2 verification.
+
+```sh
+npm test
+npm run build
+npm run offline
+node tools/standalone.js
+OUT=/tmp/patrol101h node tools/patrol101.mjs
+OUT=/tmp/dutyviews101h node tools/dutyviews101.mjs
+node tools/duty101.mjs >/tmp/matchedverify101.json
+node tools/sealed101.mjs >/tmp/sealedverify101.json
+node tools/sealed-check101.mjs >/tmp/checkverify101.json
+cmp /tmp/matchedverify101.json docs/evidence/core101/matched.json
+cmp /tmp/sealedverify101.json docs/evidence/core101/sealed.json
+cmp /tmp/checkverify101.json docs/evidence/core101/replication.json
+python3 tools/study52.py
+```

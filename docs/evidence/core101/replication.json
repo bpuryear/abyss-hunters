@@ -1,0 +1,264 @@
+{
+  "seeds": [
+    50001,
+    50096
+  ],
+  "runs": 1152,
+  "limitation": "Manual retains departure heading without steering corrections. These speed-only scripts cannot estimate skilled manual performance.",
+  "check": "03:00 assignment passed",
+  "won": "Full voyage won",
+  "groups": [
+    {
+      "route": "North",
+      "helm": "auto",
+      "rows": [
+        {
+          "policy": "straight",
+          "n": 96,
+          "check": 47,
+          "won": 47,
+          "recall": {
+            "n": 47,
+            "check": 47,
+            "won": 47
+          },
+          "relief": {
+            "n": 49,
+            "check": 0,
+            "won": 0
+          },
+          "initialOrderedKnots": [
+            16
+          ]
+        },
+        {
+          "policy": "wait",
+          "n": 96,
+          "check": 49,
+          "won": 49,
+          "recall": {
+            "n": 47,
+            "check": 0,
+            "won": 0
+          },
+          "relief": {
+            "n": 49,
+            "check": 49,
+            "won": 49
+          },
+          "initialOrderedKnots": [
+            16
+          ]
+        },
+        {
+          "policy": "respond",
+          "n": 96,
+          "check": 96,
+          "won": 96,
+          "recall": {
+            "n": 47,
+            "check": 47,
+            "won": 47
+          },
+          "relief": {
+            "n": 49,
+            "check": 49,
+            "won": 49
+          },
+          "initialOrderedKnots": [
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "route": "North",
+      "helm": "manual",
+      "rows": [
+        {
+          "policy": "straight",
+          "n": 96,
+          "check": 49,
+          "won": 0,
+          "recall": {
+            "n": 47,
+            "check": 0,
+            "won": 0
+          },
+          "relief": {
+            "n": 49,
+            "check": 49,
+            "won": 0
+          },
+          "initialOrderedKnots": [
+            9
+          ]
+        },
+        {
+          "policy": "wait",
+          "n": 96,
+          "check": 49,
+          "won": 14,
+          "recall": {
+            "n": 47,
+            "check": 0,
+            "won": 0
+          },
+          "relief": {
+            "n": 49,
+            "check": 49,
+            "won": 14
+          },
+          "initialOrderedKnots": [
+            9
+          ]
+        },
+        {
+          "policy": "respond",
+          "n": 96,
+          "check": 49,
+          "won": 14,
+          "recall": {
+            "n": 47,
+            "check": 0,
+            "won": 0
+          },
+          "relief": {
+            "n": 49,
+            "check": 49,
+            "won": 14
+          },
+          "initialOrderedKnots": [
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "route": "Outer",
+      "helm": "auto",
+      "rows": [
+        {
+          "policy": "straight",
+          "n": 96,
+          "check": 47,
+          "won": 47,
+          "recall": {
+            "n": 47,
+            "check": 47,
+            "won": 47
+          },
+          "relief": {
+            "n": 49,
+            "check": 0,
+            "won": 0
+          },
+          "initialOrderedKnots": [
+            16
+          ]
+        },
+        {
+          "policy": "wait",
+          "n": 96,
+          "check": 49,
+          "won": 47,
+          "recall": {
+            "n": 47,
+            "check": 0,
+            "won": 0
+          },
+          "relief": {
+            "n": 49,
+            "check": 49,
+            "won": 47
+          },
+          "initialOrderedKnots": [
+            16
+          ]
+        },
+        {
+          "policy": "respond",
+          "n": 96,
+          "check": 96,
+          "won": 96,
+          "recall": {
+            "n": 47,
+            "check": 47,
+            "won": 47
+          },
+          "relief": {
+            "n": 49,
+            "check": 49,
+            "won": 49
+          },
+          "initialOrderedKnots": [
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "route": "Outer",
+      "helm": "manual",
+      "rows": [
+        {
+          "policy": "straight",
+          "n": 96,
+          "check": 49,
+          "won": 0,
+          "recall": {
+            "n": 47,
+            "check": 0,
+            "won": 0
+          },
+          "relief": {
+            "n": 49,
+            "check": 49,
+            "won": 0
+          },
+          "initialOrderedKnots": [
+            9
+          ]
+        },
+        {
+          "policy": "wait",
+          "n": 96,
+          "check": 49,
+          "won": 0,
+          "recall": {
+            "n": 47,
+            "check": 0,
+            "won": 0
+          },
+          "relief": {
+            "n": 49,
+            "check": 49,
+            "won": 0
+          },
+          "initialOrderedKnots": [
+            9
+          ]
+        },
+        {
+          "policy": "respond",
+          "n": 96,
+          "check": 49,
+          "won": 0,
+          "recall": {
+            "n": 47,
+            "check": 0,
+            "won": 0
+          },
+          "relief": {
+            "n": 49,
+            "check": 49,
+            "won": 0
+          },
+          "initialOrderedKnots": [
+            9
+          ]
+        }
+      ]
+    }
+  ]
+}
