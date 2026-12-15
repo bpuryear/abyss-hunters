@@ -52,8 +52,8 @@ const leads=closed.map(r=>r.lead).sort((a,b)=>a-b)
 const n=leads.length
 const count=f=>paired.filter(f).length
 console.log(JSON.stringify({
-  setup:'Crossing, Outer reach, standard watch, seeds 0–255. No player input in the observed run.',
-  metric:'Elapsed seconds. First Bergen within 1800 m of the outer edge versus observed first closure. Independent North diversions forecast entry plus a continuous hold including entry, restarting after scheduled transit if needed. Assumes remaining in the gate and surviving until deadline.',
+  setup:'Crossing, West exit, standard watch, seeds 0–255. No player input in the observed run.',
+  metric:'Elapsed seconds. First Bergen within 1800 m of the outer edge versus observed first closure. Independent East diversions forecast entry plus a continuous hold including entry, restarting after scheduled transit if needed. Assumes remaining in the gate and surviving until deadline.',
   runs:rows.length,
   approached:rows.filter(r=>r.approach).length,
   approachFits:rows.filter(r=>r.approach?.fits).length,

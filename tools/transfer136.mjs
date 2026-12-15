@@ -68,7 +68,7 @@ try{
         await click('[data-act='+action+']')
         await tick(100)
         assert.equal(await paused(),true)
-        assert.match(await p.innerText('#chartReading'),/Fjord · 10:43.*Holds swapped.*North 210 s · Outer 12 s/s)
+        assert.match(await p.innerText('#chartReading'),/Fjord · 10:43.*Holds swapped.*East 210 s · West 12 s/s)
         if(!divert)await shot(watch)
         await p.keyboard.press('q')
         await tick(100)
@@ -102,7 +102,7 @@ try{
         assert.ok(await done())
         const won=watch==='A'?!divert:divert
         assert.ok(end.dialog.includes('#512345'+(watch==='A'?'145':'241')))
-        assert.equal(end.dialog.includes('Passage cleared'),won)
+        assert.equal(end.dialog.includes('Patrol complete'),won)
         assert.ok(end.time.startsWith(won?watch==='A'?'21:44':'21:57':'22:00'))
       }
     }

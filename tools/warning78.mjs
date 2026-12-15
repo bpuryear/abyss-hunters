@@ -100,8 +100,8 @@ async function compare(name,frame){
   }))
   summary.steps.at(-1).review=review
   console.log(name,review.text)
-  assert.match(review.text,/Outer reach/i)
-  assert.match(review.text,/North passage/i)
+  assert.match(review.text,process.env.BASELINE?/Outer reach/i:/West exit/i)
+  assert.match(review.text,process.env.BASELINE?/North passage/i:/East exit/i)
   assert.ok(!review.overflow&&review.buttons.every(v=>v.visible),'Clipped passage review')
   const keep=p.locator('#passageReview [data-act=close]')
   assert.match(await keep.innerText(),/Keep course/i)

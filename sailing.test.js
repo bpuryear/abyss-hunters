@@ -34,7 +34,7 @@ test('a classic 197 save preserves its original breakdown and new departures ski
   assert.deepEqual(restored,s)
 })
 
-test('no breakdown does not prevent a traffic yield or actual occupation of Outer reach',()=>{
+test('no breakdown does not prevent a traffic yield or actual occupation of West exit',()=>{
   const s=sail(3)
   let yielded=false
   while(!s.result&&s.time<910){

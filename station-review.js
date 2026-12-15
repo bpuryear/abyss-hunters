@@ -21,14 +21,14 @@ export function stationReview(s){
   if(pilotOffer(s)){
     const t=s.battle.traffic
     return {html:`<section id="stationReview" class="pilotTable">
-    <header>03:00 · Watch complete · ${t.diverted?'Outer':'North'} selected · Limit ${clock(s.deadline)}</header>
+    <header>03:00 · Watch complete · ${t.diverted?'West':'East'} selected · Limit ${clock(s.deadline)}</header>
     <h3>Take a relief pilot aboard?</h3>
-    <p>Leave now with North at ${t.main.hold}&nbsp;s and Outer at ${t.alternate.hold}&nbsp;s. If Fjord arrives alone by ${clock(s.battle.convoy.pilotAt)}, the holds swap. Board until <strong>05:15</strong> for 12&nbsp;s on either route.</p>
-    <table aria-label="Estimated finish by speed and passage">
-    <thead><tr><th>Est. finish</th><th colspan="2">North</th><th colspan="2">Outer</th></tr>
+    <p>Leave now with East at ${t.main.hold}&nbsp;s and West at ${t.alternate.hold}&nbsp;s. If Fjord arrives alone by ${clock(s.battle.convoy.pilotAt)}, the holds swap. Board until <strong>05:15</strong> for 12&nbsp;s on either route.</p>
+    <table aria-label="Estimated finish by speed and exit">
+    <thead><tr><th>Est. finish</th><th colspan="2">East</th><th colspan="2">West</th></tr>
     <tr><th>Order</th><th>Leave now</th><th>Board</th><th>Leave now</th><th>Board</th></tr></thead>
     <tbody>${[14,16,18,20,24,28].map(kn=>speedRow(s,kn)).join('')}</tbody></table>
-    <p>Direct Auto, clear passages, no new damage. Above 16 kn, drive cooling can slow the boat. Traffic can reset a hold.</p>
+    <p>Direct Auto, clear exits, no new damage. Above 16 kn, drive cooling can slow the boat. Traffic can reset a hold.</p>
     <p>Preview only. To depart, go back and set course and speed. To board, stay stopped and resume time. Moving cancels boarding.</p>
     <footer><button data-act="close">Back · stay stopped</button><button data-act="takePilot">Board pilot · 2:15</button></footer>
   </section>`}
@@ -50,9 +50,9 @@ export function stationReview(s){
     <tbody>${row('Keep '+s.targetSpeed+' kn',current)}${alternate?row(text,alternate):''}</tbody></table>
     <p>${s.repairing?'Repair ends at '+clock(s.time+s.repairing)+'. Set speed after work.':'Estimates keep the current helm and assume no further damage.'}</p>
     <footer class="${alternate?.passes?'viable':''}"><button data-act="close">Keep orders</button>${change?'<button data-act="stationSpeed">'+text+'</button>':''}</footer>
-    ${current.recall?'':'<p>Stopped at 03:00? Press W then to board a pilot. Wait 2:15 for 12 s holds at both passages.</p>'}
+    ${current.recall?'':'<p>Stopped at 03:00? Press W then to board a pilot. Wait 2:15 for 12 s holds at both exits.</p>'}
     <h3>Request shore relief</h3>
-    <p>Shore takes the watch immediately. You give up mission credit and can still bring Sable home. Both passages will require ${hold} seconds clear by ${clock(s.deadline)}. Helm orders stay in effect.</p>
+    <p>Shore takes the watch immediately. You give up mission credit and can still bring Sable home. Both exits will require ${hold} seconds clear by ${clock(s.deadline)}. Helm orders stay in effect.</p>
     <button data-act="handover">Forfeit assignment and withdraw</button>
   </section>`}
 }

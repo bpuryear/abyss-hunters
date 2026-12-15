@@ -34,7 +34,7 @@ try{
   const unchanged=async k=>{
     const before=await route()
     await key(k)
-    assert.deepEqual(await route(),before,k+' altered the passage or dialog state')
+    assert.deepEqual(await route(),before,k+' altered the exit or dialog state')
   }
   await key('ArrowRight')
   await key('Enter')
@@ -57,7 +57,7 @@ try{
   await page.click('[data-act=single]')
   await pause()
   result.drill=await route()
-  assert.match(result.drill.control,/Switch passage/)
+  assert.match(result.drill.control,baseline?/Switch passage/:/Switch exit/)
   await unchanged('q')
   console.log('Coastal drill retained route')
   await page.reload()
@@ -71,7 +71,7 @@ try{
   await key('Escape')
   result.opening=await route()
   assert.equal(result.opening.plotting,'false')
-  assert.match(result.opening.control,/Compare routes/i)
+  assert.match(result.opening.control,baseline?/Compare routes/i:/Compare exits/i)
   result.modifiers=['Shift+q','Alt+q','Control+q','Meta+q']
   for(const k of result.modifiers)await unchanged(k)
   await key('q')

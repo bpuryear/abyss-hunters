@@ -92,8 +92,8 @@ function recovery(seed,restart,cycle){
 }
 
 console.log(JSON.stringify({
-  close,method:'From one Auto North opening cloned at 60 seconds, book North at 16 kn, or book Outer and resume 16 kn on release (wait) or at 142 seconds (early). A win requires full passage by closing, inclusive. Negative seconds denote losses at that time. Columns are seed, North, Outer wait, Outer early.',
+  close,method:'From one Auto East opening cloned at 60 seconds, book East at 16 kn, or book West and resume 16 kn on release (wait) or at 142 seconds (early). A win requires full exit hold by closing, inclusive. Negative seconds denote losses at that time. Columns are seed, East, West wait, West early.',
   calibration:sample(1),exploratory:sample(50001),independent:sample(70001),
-  postHoc:{method:'Selected after examining exploratory losses. Book Outer, restart at 16 kn. With cycling, from release alternate 20 kn for 40 seconds then 16 kn for 80 seconds, stopping within 260 metres of the passage centre.',
+  postHoc:{method:'Selected after examining exploratory losses. Book West, restart at 16 kn. With cycling, from release alternate 20 kn for 40 seconds then 16 kn for 80 seconds, stopping within 260 metres of the exit centre.',
     cases:[recovery(50040,190,true),recovery(50090,190,true),recovery(50090,207,false)]}
 }))

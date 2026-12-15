@@ -22,16 +22,16 @@ export function bookPassage(s,key,order,report){
   s.deadline=close
   if(revised){
     duty.confirmed=true
-    b.report=(outer?'Outer booked':'North booked')+' · Shore retains watch. Auto 16 kn. Finish by '+clock(close)+'.'
+    b.report=(outer?'West booked':'East booked')+' · Shore retains watch. Auto 16 kn. Finish by '+clock(close)+'.'
     report(s,b.report)
     return true
   }
   if(!outer)b.secured=s.time
 
   b.report=(outer?
-    'Outer booked · North forfeited. Stop for Bergen.':
-    duty.mode==='exchange'?'North booked · Shore takes watch. Review at 02:00.':
-    'North booked · Outer forfeited. Shore takes watch. Auto 16 kn.')+
+    'West booked · East forfeited. Stop for Bergen.':
+    duty.mode==='exchange'?'East booked · Shore takes watch. Review at 02:00.':
+    'East booked · West forfeited. Shore takes watch. Auto 16 kn.')+
     ' Finish by '+clock(close)+'.'
   report(s,b.report)
   return true
@@ -52,6 +52,6 @@ export function applySchedule(s,earlyNorth){
   d.northClose=earlyNorth?885:1005
   d.outerClose=earlyNorth?1215:1095
   s.deadline=d.northClose
-  d.revision='Port recalls '+(earlyNorth?'North pilot · 16:45 → 14:45':'Outer pilot · 20:15 → 18:15')+'. Exchange available.'
+  d.revision='Port recalls '+(earlyNorth?'East pilot · 16:45 → 14:45':'West pilot · 20:15 → 18:15')+'. Exchange available.'
   s.battle.report=d.revision
 }

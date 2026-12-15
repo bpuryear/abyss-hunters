@@ -72,7 +72,7 @@ for(const [watch,budget] of watches.entries()){
   }
 }
 console.log(JSON.stringify({
-  setup:'Coastal drill, North passage, planned encounters, identical seeds across all arms.',
+  setup:'Coastal drill, East exit, planned encounters, identical seeds across all arms.',
   seeds:[seeds[0],seeds.at(-1)],runs:records.length*seeds.length,
   policy:'On each nonterminal incident, request the listed support job first if available. Null or omitted means no change. Patch on incident one, attempt a full repair at each later incident. No other inputs.',
   metrics:'Afloat means hull above zero at timeout. Wet seconds and peak sample each completed nonterminal tick, including draining. Earlier losses shorten exposure. Water capacity is '+full+'.',

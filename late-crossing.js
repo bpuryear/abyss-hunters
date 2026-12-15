@@ -1,9 +1,9 @@
 export function crossing(){
-const names=['Sable','Bergen','Fjord','Puffin'],routes=['North','Outer']
+const names=['Sable','Bergen','Fjord','Puffin'],routes=['North','South']
 const stories=[
- ['Back on schedule','Bergen caught up. The group clears North and takes the Outer crossing.',12,21],
+ ['Back on schedule','Bergen caught up. The group clears North and takes the South crossing.',12,21],
  ['Group holding','Fjord and Puffin wait for Bergen near the junction. Both routes lose time.',19,16],
- ['Group split','Fjord proceeds alone. Puffin stays with Bergen in North. Outer is clear.',22,11]
+ ['Group split','Fjord proceeds alone. Puffin stays with Bergen in North. South is clear.',22,11]
 ]
 function start(caseId,signal=-1){return {caseId,signal,reading:1,follow:-1,back:-1,route:-1,draft:-1,stage:0,delay:0}}
 function scenario(id){
@@ -43,19 +43,19 @@ function view(s){
  })
  const time=done?eta(s,s.route):known?3:0
  const forecast=['Bergen cannot catch up. The group may wait or split.','Fjord will keep moving, with or without Bergen.','The ships will stay together. Bergen may still catch up.'][s.signal]||'Bergen has fallen behind.'
- const note=known?f[0]+'. '+f[1]:forecast+' Update due at 00:03. Waiting costs 3 min. Changing passage later costs 7 min.'
+ const note=known?f[0]+'. '+f[1]:forecast+' Update due at 00:03. Waiting costs 3 min. Changing routes later costs 7 min.'
  const delay=s.delay===3?'Waited 3 min':s.delay===7?'Changed route · 7 min cost':'Departed immediately'
  const status=done?(time===18?'On time · no margin':time<18?'On time · '+(18-time)+' min spare':'Late by '+(time-18)+' min'):known?'Convoy update · 00:03':s.stage===1?'Order acknowledged':'Unconfirmed delay'
  const advice=s.draft>=0?'Preview · '+routes[s.draft]+' · '+times[s.draft]+(s.stage===2&&chosen?' including 7 min to change route':'') :
- done?delay+'. Immediate departure would have reached North at '+clock(f[2])+' or Outer at '+clock(f[3])+'.':
- s.stage===1?'Under way. Advance to the next report.':known?(chosen?'Keep the order or preview a change. Switching costs 7 min.':'Choose a passage. Both times include the wait.'):'Preview a passage before issuing an order.'
+ done?delay+'. Immediate departure would have reached North at '+clock(f[2])+' or South at '+clock(f[3])+'.':
+ s.stage===1?'Under way. Advance to the next report.':known?(chosen?'Keep the order or preview a change. Switching costs 7 min.':'Choose a route. Both times include the wait.'):'Preview a route before issuing an order.'
  const pos=[[134,185],[305,153],[398,95],[263,92]]
  if(known){
    pos[0]=done?[542,182]:chosen?[208,s.route?243:108]:pos[0]
    if(s.caseId===0){pos[1]=[394,222];pos[2]=[479,274];pos[3]=[315,271]}
    if(s.caseId===2){pos[2]=[491,83];pos[1]=[332,130];pos[3]=[257,75]}
  }
- const detail=[done?'At passage exit':chosen?'Ordered via '+routes[s.route]:'Awaiting orders',
+ const detail=[done?'At exit':chosen?'Ordered via '+routes[s.route]:'Awaiting orders',
  known?['Regained pace','Delayed at junction','Holding in North'][s.caseId]:'Behind schedule',
  known?['Leading the group','Waiting for Bergen','Continuing alone'][s.caseId]:'Group lead',
  known?['Following Bergen','Waiting at junction','Staying with Bergen'][s.caseId]:'Travelling with Bergen']
@@ -92,7 +92,7 @@ function plot(v){
  }).join('')
  const lines=tracks.map((d,i)=>'<path d="'+d+'" fill="none" stroke="'+(i===s.draft?'#ffd289':i===s.route?'#8be3c4':'#729698')+'" stroke-width="'+(i===s.draft||i===s.route?3:1.6)+'" stroke-dasharray="'+(i===s.route?'none':'7 6')+'"/>').join('')
  svg.innerHTML=grid+'<g transform="translate(330,164) scale('+zoom+') translate('+(-c[0])+','+(-c[1])+')">'+field+lines+
- label(317,31,'NORTH','#a8c8cb')+label(183,313,'OUTER','#a8c8cb')+
+ label(317,31,'NORTH','#a8c8cb')+label(183,313,'SOUTH','#a8c8cb')+
  '<circle cx="542" cy="182" r="25" stroke="#efc487" stroke-width="1.5" fill="none"/>'+label(565,143,'EXIT','#ffcd80')+ships+'</g>'
 }
 function render(){
@@ -151,9 +151,9 @@ return ()=>observer.disconnect()
 
 export const crossingMarkup=`<section id="abyss-cross" aria-label="The Late Crossing. Standalone interface trial">
 
-<header><div><h3>The Late Crossing</h3><small>ABYSS  /  PASSAGE TRIAL</small></div><time id="ac-time"></time><button id="exitCrossing">Back to plan</button></header>
+<header><div><h3>The Late Crossing</h3><small>ABYSS  /  ROUTE TRIAL</small></div><time id="ac-time"></time><button id="exitCrossing">Back to plan</button></header>
 <div class="rail"><span>Exit by <b>00:18</b></span><span>Command <b>Sable</b></span><span>Order <b id="ac-order"></b></span><span>View <b id="ac-view"></b></span></div>
-<div class="plot"><svg id="ac-svg" viewBox="0 0 660 328" role="img" aria-label="Fictional passage diagram. North and Outer meet the same exit. Inspect ships using the four buttons below."></svg></div>
+<div class="plot"><svg id="ac-svg" viewBox="0 0 660 328" role="img" aria-label="Fictional route diagram. North and South meet the same exit. Inspect ships using the four buttons below."></svg></div>
 <div class="picks" aria-label="Inspect vessel"><button data-action="i0">Sable</button><button data-action="i1">Bergen</button><button data-action="i2">Fjord</button><button data-action="i3">Puffin</button></div>
 <div class="row"><div class="info" id="ac-info" aria-live="polite"></div><button data-action="follow">Follow</button><button data-action="back">Previous view</button><button data-action="wide">Overview</button></div>
 <div class="log" aria-live="polite"><strong id="ac-status"></strong><p id="ac-report"></p></div>

@@ -41,8 +41,8 @@ export function openVoyage(c,panel,save,enter,cancel,leave,signal){
     const approaching=!v.route
     const remaining=(approaching?dispatch:info.arrival)-v.elapsed
     const message=get('#message'),keys=get('#voyageKeys')
-    const crossing=v.route?'Main passage · '+crossings[v.route]+' on patrol clock':
-      'Harbour office · Main passage closures below use the patrol clock. Blue marks show crossing traffic.'
+    const crossing=v.route?'Main exit · '+crossings[v.route]+' on patrol clock':
+      'Harbour office · Main exit closures below use the patrol clock. Blue marks show crossing traffic.'
     const bulletin=v.elapsed>=dispatch?crossing:v.elapsed>=Math.floor(dispatch/2)?'Fleet radio · '+news:
       watchReport(c)+' Dispatch at '+clock(dispatch)+'.'
     if(get('.wire').textContent!==bulletin)get('.wire').textContent=bulletin

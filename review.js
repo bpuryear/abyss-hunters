@@ -26,8 +26,8 @@ export function returnState(s){
 
 function pilotChange({main,alternate}){
   // A transfer swaps the two posted holds. Both directions matter on a diversion.
-  return 'Fjord arrived · Pilot moved · North '+alternate.hold+' → '+main.hold+
-    ' s · Outer '+main.hold+' → '+alternate.hold+' s'
+  return 'Fjord arrived · Pilot moved · East '+alternate.hold+' → '+main.hold+
+    ' s · West '+main.hold+' → '+alternate.hold+' s'
 }
 
 // Copy only own-boat readings and public mission events, once per simulation second.
@@ -73,8 +73,8 @@ export function holdLosses(frames){
     if(route)facts.push(prev.alternate===f.alternate?'Route changed and restored':'Route changed to '+f.gate)
     else{
       if(f.passage==='Closed'){
-        if(f.trafficClosed)facts.push(f.alternate&&f.outerTraffic?f.outerTraffic+' in '+(f.alternateExit||'passage'):'Transit traffic')
-        else facts.push(f.alternateExit?f.gate+' closed':'Passage closed')
+        if(f.trafficClosed)facts.push(f.alternate&&f.outerTraffic?f.outerTraffic+' in '+f.gate:'Transit traffic')
+        else facts.push(f.alternateExit?f.gate+' closed':'Exit closed')
       }
       const outside=Math.ceil(Math.hypot(f.gx-f.x,f.gy-f.y)-f.radius)
       if(outside>0)facts.push(outside+' m outside circle')
@@ -169,7 +169,7 @@ export function reviewMarkup(s,frames,departure=''){
   let detail='<div><span>Repair kits left</span><b>'+s.repairs+'</b></div>'
   const baseline=frames.find(f=>f.pilotBaseline)?.pilotBaseline[last.alternate?1:0]
   const estimate=time=>time?clock(time):'Late'
-  const comparison=baseline?'<div class="pilotEstimate"><span>03:00 est. · '+(last.alternate?'Outer':'North')+' · 16&nbsp;kn</span><b>Leave '+estimate(baseline.now)+' · Board '+estimate(baseline.later)+'</b></div>':''
+  const comparison=baseline?'<div class="pilotEstimate"><span>03:00 est. · '+(last.alternate?'West':'East')+' · 16&nbsp;kn</span><b>Leave '+estimate(baseline.now)+' · Board '+estimate(baseline.later)+'</b></div>':''
   if(last.cargo)detail='<div><span>Kelda cargo</span><b>'+last.cargo+' · '+clock(last.cargoAt)+'</b></div>'
   const handed=b.duty?.handedAt
   if(b.duty?.boarding==='aboard'){
@@ -202,7 +202,7 @@ export function reviewMarkup(s,frames,departure=''){
         ${detail}${comparison}
         </section>
         <section id="reviewCrew" hidden></section>
-        <h3>Watch log <button id="waitJump" hidden title="Jump to the longest wait inside a closed ${b.reports166?'exit':'passage'}"></button></h3>
+        <h3>Watch log <button id="waitJump" hidden title="Jump to the longest wait inside a closed exit"></button></h3>
         <div id="reviewLog"></div>
       </div>
     </div>
@@ -295,7 +295,7 @@ export function bindReview(panel,frames,retry){
     const changed=following&&f.alternate!==following.alternate
     if(changed)notes.push('You chose '+following.gate)
     if(prev)f.completed.forEach((done,j)=>{if(done&&!prev.completed[j])notes.push(workrooms[j]+' complete')})
-    const alternate=f.alternateExit||'Outer reach'
+    const alternate=f.alternateExit||'West exit'
     if(f.outerTraffic&&!prev?.outerTraffic)notes.push(f.outerTraffic+' entering '+alternate)
     if(!f.outerTraffic&&prev?.outerTraffic)notes.push(
       f.alternate&&f.passage==='Closed'&&!f.trafficClosed?

@@ -94,7 +94,7 @@ try{
     await close()
     await advance()
     await shot('returned')
-    assert.match(await panel(),/Passage cleared/i)
+    assert.match(await panel(),/Patrol complete/i)
     await restore()
   }
   await close()

@@ -96,7 +96,7 @@ async function run(width,duty){
   const end=await shot(duty==='recall'?'return':'missed')
   if(duty==='recall'){
     assert.ok(end.paused&&!end.review)
-    assert.match(end.objective,/Outer reach/i)
+    assert.match(end.objective,/West exit/i)
   }else{
     assert.ok(end.review)
     assert.match(end.dialog,/handover missed|missed handover/i)

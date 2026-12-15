@@ -5,7 +5,7 @@ import {pilotGate} from './weather.js'
 import {fleets} from './regions.js'
 
 export function primaryGate(i,seed,weather){
-  const goal={name:['North passage','West sound','South channel'][i],
+  const goal={name:['East exit','West sound','South channel'][i],
     x:[540,-1200,920][i],y:[1380,630,-960][i]+seed%220,radius:330,hold:12}
   return weather?pilotGate(goal,weather):goal
 }
@@ -31,7 +31,7 @@ export function setTraffic(s){
   const ship=fleets[b.c.region][plan.slot]
   // Keep each anchorage in a recognizable area but vary the leg by day.
   const tide=((s.seed%7)-3)*42
-  const alternate={name:['Outer reach','North road','East road'][b.index],
+  const alternate={name:['West exit','North road','East road'][b.index],
     x:[-375,-670,1670+tide][b.index],y:[1550+tide,1620+tide,-450][b.index],radius:290,hold:12}
   b.traffic={...plan,alternate:b.weather?pilotGate(alternate,b.weather):alternate,main:{...s.goal},diverted:false}
   b.version=b.weather?6:5

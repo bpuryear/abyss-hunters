@@ -4,7 +4,7 @@ import {startEncounter} from './planner.js'
 import {updateWatchLine} from './watch-line.js'
 import {step,order} from './sim.js'
 
-for(const outer of [false,true])test('Both holds require clearance, pilot stays at '+(outer?'Outer':'North'),()=>{
+for(const outer of [false,true])test('Both holds require clearance, pilot stays at '+(outer?'West':'East'),()=>{
   const s=startEncounter(8,outer,2,true,'kelda155','auto')
   while(s.time<210)step(s)
   const nodes={}

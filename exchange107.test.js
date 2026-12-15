@@ -80,7 +80,7 @@ for(const [seed,north,outer] of [[70019,885,1215],[70018,1005,1095]]){
   }
 }
 
-test('Outer at 01:00 keeps Bergen duty and v11 North stays signed through 02:00',()=>{
+test('West at 01:00 keeps Bergen duty and v11 East stays signed through 02:00',()=>{
   for(const [mode,key,version] of [['exchange','outerSlot',12],['slot','northSlot',11]]){
     const {s,inputs}=opening(70019,key,mode)
     sail(s,120)
@@ -114,7 +114,7 @@ test('Exchange journal rejects skipped, early, repeated or forged signatures',()
   assert.equal(decodeBattle(packet(121,[[0,'slot',0,'auto'],sign,swap],11)),null)
 })
 
-test('Two North departures require opposite choices at 16 kn and replay to the same decision after arrival',()=>{
+test('Two East departures require opposite choices at 16 kn and replay to the same decision after arrival',()=>{
   for(const [seed,choice,win,finish] of [
     [70019,'northSlot',false,885],[70019,'outerSlot',true,1142],
     [70018,'northSlot',true,970],[70018,'outerSlot',false,1095]

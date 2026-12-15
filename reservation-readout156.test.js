@@ -26,7 +26,7 @@ test('an unreserved Arrival watch still shows the upcoming pilot swap',()=>{
 })
 
 for(const outer of [false,true]){
-  const gate=outer?'Outer reach':'North passage'
+  const gate=outer?'West exit':'East exit'
   test('reservation stays at '+gate+' across a route change and review',t=>{
     const {s,frames}=start(outer,'bookWatch')
     const notice='Pilot fixed at '+gate
@@ -41,7 +41,7 @@ for(const outer of [false,true]){
       if(held===12)assert.ok(order(s,'divert'))
     }
     assert.equal(frames.filter(f=>f.booking).length,1)
-    assert.equal(frames[1].booking,notice+' · '+(outer?'North 210 s · Outer 12 s':'North 12 s · Outer 210 s'))
+    assert.equal(frames[1].booking,notice+' · '+(outer?'East 210 s · West 12 s':'East 12 s · West 210 s'))
     const element=()=>({setAttribute(){},replaceChildren(...children){this.children=children}})
     const original=globalThis.document
     t.after(()=>{if(original===undefined)delete globalThis.document;else globalThis.document=original})

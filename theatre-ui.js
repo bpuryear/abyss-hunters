@@ -15,13 +15,13 @@ export const theatreOrders=`<p>Breakwater lasts five days. Complete three assign
 <p>Select a named unit on the chart or the unit list. External follows the selected unit. Each order is a fictional timed event. Switching the view leaves an existing order unchanged.</p>
 <p>Complete the assigned objective and keep Sable inside the gold return circle for 12 seconds. A secondary assignment can be damaged, but only the assigned objective and the escort can be removed. The shore event is available on Dark Coast only.</p>
 <p>On patrols with a heat gauge, speeds above 16 kn build heat. Order 16 kn or less to cool down. Overheating forces a 60-second slowdown to 8 kn before the current order resumes.</p>
-<p>In historical theatres a ship marked Transit has right of way. Its crossing interrupts the 12-second hold on the main passage. Wait for it to clear or choose the dashed alternate. Calm seas bring both return circles 375 m closer. Gales move both 400 m farther out. Changing routes starts helm assistance and resets the hold. Transit is for observation only.</p>
+<p>In historical theatres a ship marked Transit has right of way. Its crossing interrupts the 12-second hold on the main exit. Wait for it to clear or choose the dashed alternate. Calm seas bring both return circles 375 m closer. Gales move both 400 m farther out. Changing routes starts helm assistance and resets the hold. Transit is for observation only.</p>
 <p>Units left damaged return damaged. A refit restores Sable, but Kelda also restores enemy survivors while afloat. If the return window closes, the assignment must be repeated.</p>`
 
 function sailing(c,i){
   const t=schedule(c,i)
   if(!t||c.result||c.fleet[i]===2)return ''
-  return '<small class="crossing">'+vesselFor(c,'P'+t.slot).name+' · passage closed '+clock(t.closes)+'–'+clock(t.opens)+'</small>'
+  return '<small class="crossing">'+vesselFor(c,'P'+t.slot).name+' · exit closed '+clock(t.closes)+'–'+clock(t.opens)+'</small>'
 }
 export function theatreSheet(c){
   const area=regions[c.region]
@@ -29,7 +29,7 @@ export function theatreSheet(c){
   const spare=6-c.turn-(3-complete)
   return `<div class="dispatch-line"><span>DAY ${c.turn} / 5  ·  ${complete} OF 3 COMPLETE</span><span>SABLE · ${hullState(c).toUpperCase()} · ${c.ammo} TORPEDOES · ${c.repairs} KITS</span></div>
   <p>${area?`<strong>${area.year} · ${area.name} · ${vesselFor(c,'Sable').name}</strong> &nbsp; `:''}${c.report}</p>
-  ${c.result?`<h3>Operation ${c.result==='win'?'complete':'lost'}</h3><p>${c.reason}</p>`:area?'<p>Quick start opens the patrol. Sail 8+ km for a choice of extra time or service. Each patrol or refit costs a day.</p>':'<p>Choose one assignment. Bring Sable back through the marked passage. Each patrol or refit costs a day.</p>'}
+  ${c.result?`<h3>Operation ${c.result==='win'?'complete':'lost'}</h3><p>${c.reason}</p>`:area?'<p>Quick start opens the patrol. Sail 8+ km for a choice of extra time or service. Each patrol or refit costs a day.</p>':'<p>Choose one assignment. Bring Sable back through the marked exit. Each patrol or refit costs a day.</p>'}
   ${c.journal.length?`<details class="daybook" ${c.result?'open':''}><summary>Patrol log · ${c.journal.length} ${c.journal.length===1?'day':'days'} recorded</summary>
     ${c.journal.map((e,i)=>`<div>Day ${i+1} · ${e.job===-1?'Refit':roster[e.job].title+' · '+clock(e.time)+' · '+(e.won?'Complete':'Failed')+(e.detour?' · Alternate':'')+(e.approach?' · '+e.approach+' passage '+clock(e.sailing):'')}</div>`).join('')}</details>`:''}
   ${area&&!c.result?sailingBoard(c,roster):`<section class="assignments">${roster.slice(0,3).map((v,i)=>`<button data-job="${i}" ${c.fleet[i]===2||c.result?'disabled':''}>
@@ -84,7 +84,7 @@ export function renderUnits(s,focusId,$,act){
   if(b.duty?.handedAt)task='Watch forfeited · '+withdrawal(s)
   if(b.duty?.permit&&b.secured)task='Pilot booked · '+withdrawal(s)
   const keldaClock=b.kelda145&&holdClock(s)
-  if(keldaClock?.margin<0)task=keldaClock.lane+' hold · '+(-keldaClock.margin)+' s short · Compare passages'
+  if(keldaClock?.margin<0)task=keldaClock.lane+' hold · '+(-keldaClock.margin)+' s short · Compare exits'
   $('objective').textContent=task
   $('phase').textContent=s.single?(unlocked(b)?'Step 2 of 2':'Step 1 of 2'):'Day '+b.c.turn+' / 5'
   $('liveLeg').querySelector('p').textContent=(s.single&&!b.duty?$('phase').textContent+' · ':'')+task
@@ -159,7 +159,5 @@ export function withdrawal(s){
 
 export function openingOrders(s){
   const assignment=roster[s.battle.index]
-  const order=assignment.task+(assignment.kind==='sub'?' ('+assignment.role.toLowerCase()+')':'')
-  if(s.battle.reports166)return assignment.task+'. Then stay in the '+s.goal.name+' for '+s.goal.hold+' s.'
-  return order+'. Then hold '+s.goal.name+' for '+s.goal.hold+'\u00a0s.'
+  return assignment.task+'. Then stay in the '+s.goal.name+' for '+s.goal.hold+' s.'
 }

@@ -83,7 +83,7 @@ try{
     await shot('filed')
     assert.equal(await advance(),'12:19')
     await shot('win')
-    assert.match(await panel(),/Passage cleared/i)
+    assert.match(await panel(),/Patrol complete/i)
     assert.match(await panel(),/Diverted · 06:35/)
     const row=p.locator('#reviewLog button').filter({hasText:'Diversion filed'})
     await row.scrollIntoViewIfNeeded()

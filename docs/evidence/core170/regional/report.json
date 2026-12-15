@@ -1,0 +1,42 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "3b45b6f1ab60af52f66a54e1c425ac8255a69d75ef7ac85482419d3449286f85",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "open",
+    "hover",
+    "ordered",
+    "underway",
+    "closed"
+  ],
+  "errors": [],
+  "baseline": false,
+  "open": {
+    "clock": "00:00 / 22:00",
+    "order": "38",
+    "depth": "38 m",
+    "profile": "Depth forecast\nCurrent orders\nLEAST CLEARANCE\n63 m · Now\n0 m\n50 m\n100 m\n150 m\n200 m\nNow\n+1:00\n+2:00\n+3:00\n+4:00\n+5:00\n+6:00\nNow · Depth 38 m\nKeel\n43 m\nSeabed\n106 m\nClearance\n63 m\nKeel limit\n170 m"
+  },
+  "hover": {
+    "clock": "00:00 / 22:00",
+    "order": "38",
+    "depth": "38 m",
+    "profile": "Depth forecast\nCurrent orders\nLEAST CLEARANCE\n63 m · Now\n0 m\n50 m\n100 m\n150 m\n200 m\nNow\n+1:00\n+2:00\n+3:00\n+4:00\n+5:00\n+6:00\n+3:33 · Depth 38 m\nKeel\n43 m\nSeabed\n135 m\nClearance\n92 m\nKeel limit\n170 m"
+  },
+  "ordered": {
+    "clock": "00:00 / 22:00",
+    "order": "220",
+    "depth": "38 m",
+    "profile": "Depth forecast\nLoss risk +3:56\nLEAST CLEARANCE\n0 m · +1:14\nGrounding · +1:14\n0 m\n50 m\n100 m\n150 m\n200 m\nNow\n+1:00\n+2:00\n+3:00\n+3:55\n+1:14 · Depth 111 m\nKeel\n116 m\nSeabed\n116 m\nClearance\n0 m\nKeel limit\n169 m"
+  },
+  "underway": {
+    "clock": "00:30 / 22:00",
+    "order": "220",
+    "depth": "68 m",
+    "profile": "Depth forecast\nLoss risk +3:26\nLEAST CLEARANCE\n0 m · +0:44\nGrounding · +0:44\n0 m\n50 m\n100 m\n150 m\n200 m\nNow\n+1:00\n+2:00\n+3:00\n+3:25\n+0:44 · Depth 111 m\nKeel\n116 m\nSeabed\n116 m\nClearance\n0 m\nKeel limit\n169 m"
+  },
+  "passed": true
+}

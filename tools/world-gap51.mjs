@@ -26,7 +26,7 @@ for(let seed=0;seed<128;seed++){
   for(const j of seen)jobs[j]=(jobs[j]??0)+1
 }
 console.log(JSON.stringify({
-  scenario:(crossing?'Convoy crossing':'Open ocean')+', '+(outer?'Outer reach':'main passage')+', standard crew, planned, no input',
+  scenario:(crossing?'Convoy crossing':'Open ocean')+', '+(outer?'West exit':'East exit')+', standard crew, planned, no input',
   seeds:[0,127],runs:endTimes.length,
   samples:'After every simulation step, including the terminal tick. No sample at time zero.',
   weather,runsWithJob:jobs,runsReachingDeadline:full,

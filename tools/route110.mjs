@@ -45,11 +45,11 @@ function reversal({routes}){
 }
 
 console.log(JSON.stringify({
-  scenario:'Open ocean 110, Outer reach, standard watch, auto helm, 1320 seconds, seeds 1–96. Seed 1987 excluded from counts.',
+  scenario:'Open ocean 110, West exit, standard watch, auto helm, 1320 seconds, seeds 1–96. Seed 1987 excluded from counts.',
   definitions:{
     appointments:'early 660 s, late 1020 s. The two arms share the same departure and differ only in convoy.pilotAt.',
     windows:'Occupied intervals in elapsed seconds, start inclusive, end exclusive.',
-    pass:'The boat can spend 12 consecutive unobstructed seconds inside Outer by the deadline. Finish is the twelfth such tick, null if unavailable.',
+    pass:'The boat can spend 12 consecutive unobstructed seconds inside West exit by the deadline. Finish is the twelfth such tick, null if unavailable.',
     reversal:'Two speeds both pass on both schedules. One finishes strictly sooner on early and strictly later on late. Ties are excluded.'
   },
   limitations:'Forecast uses civilian movement and scheduled traffic with future service known. Excludes other vessels, remaining objectives, survival and replanning. Measures physical opportunity, not mission success or what the player can know.',

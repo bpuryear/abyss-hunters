@@ -88,8 +88,8 @@ function sample(seeds,plans){
 
 const plans=['sail','stop','dispatch']
 const delayed=[0,109,159,207,208,269,367,369,418]
-console.log(JSON.stringify({route:'Outer reach',helm:'Auto',
-  method:'Matched departure, convoy, weather and passages. Stop at 60s (Late variants at 83s), resume at 16 kn at 180s. Dispatch plans stop only if Bergen under way and resume when released. Idle seconds sum all ticks ending at zero speed. Arrivals count Bergen reaching 500 m north by 180s. Reversals require opposite full wins for sail and stop.',
+console.log(JSON.stringify({route:'West exit',helm:'Auto',
+  method:'Matched departure, convoy, weather and exits. Stop at 60s (Late variants at 83s), resume at 16 kn at 180s. Dispatch plans stop only if Bergen under way and resume when released. Idle seconds sum all ticks ending at zero speed. Arrivals count Bergen reaching 500 m north by 180s. Reversals require opposite full wins for sail and stop.',
   main:{seeds:[1,96],...sample(Array.from({length:96},(_,i)=>i+1),plans)},
   stress:{seeds:delayed,selection:'Bergen behind the line at 180s among seeds 0–511. Late stopping chosen after inspection to test the 900 m boundary.',...sample(delayed,[...plans,'stopLate','dispatchLate'])}
 },null,2))

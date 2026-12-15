@@ -104,7 +104,7 @@ for(const [watch,budget] of watches.entries())for(const policy of strategies){
   }
 }
 console.log(JSON.stringify({
-  setup:'Planned Coastal drill, same seeds 257–384 on North passage and Outer reach. All three crew budgets.',
+  setup:'Planned Coastal drill, same seeds 257–384 on East exit and West exit. All three crew budgets.',
   runs:records.length*seeds.length,
   navigation:'Direct auto helm at 16 kn from departure. Resume 16 kn outside the circle after repairs. No rerouting.',
   orders:'Pump starts continuous pumping on first breach. Repair requests a repair at each breach. Patch then repair uses the emergency patch first and requests repairs at later breaches. Workshop is requested once before the main crew order on the specified nonterminal incident, if available. No retries.',

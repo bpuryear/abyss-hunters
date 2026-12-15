@@ -22,7 +22,7 @@ test('97 · a pre-arrival crossing allows a hold if eligible, and new reports up
   assert.equal(current.finish,957)
   assert.equal(alternate.finish,972)
   assert.equal(current.hold,'Hold locked')
-  assert.match(passageMarkup(s,result),/Hold locked until objective complete/)
+  assert.match(passageMarkup(s,result),/Finish the objective first/)
   while(s.time<760)step(s)
   assert.equal(comparePassages(s).current.lane.closed,true)
   while(s.time<878)step(s)
@@ -144,7 +144,7 @@ test('163 · review returns exactly once after the yield, and live passage times
     if(occupied)entry??=s.time
     else if(entry)clear??=s.time
   }
-  assert.deepEqual(stops,[[414,'Fjord finished yielding · Compare routes']])
+  assert.deepEqual(stops,[[414,'Fjord finished yielding · Compare exits']])
   assert.equal(s.time,871)
   assert.deepEqual(preview.windows,[{start:entry,end:clear,source:'Convoy'}])
 })

@@ -5,7 +5,7 @@ import {chartCanvas} from './test-support/chart-canvas.js'
 import {startEncounter} from './planner.js'
 import {order,step} from './sim.js'
 
-for(const outer of [false,true])test('booked pilot stays on the '+(outer?'Outer':'North')+' chart label',t=>{
+for(const outer of [false,true])test('booked pilot stays on the '+(outer?'West':'East')+' chart label',t=>{
   const s=startEncounter(1,outer,2,true,'kelda155','auto')
   while(s.time<180)step(s)
   const canvas=chartCanvas(t),labels=[]
@@ -15,7 +15,7 @@ for(const outer of [false,true])test('booked pilot stays on the '+(outer?'Outer'
   function captions(){
     labels.length=0
     map.draw(s,null,{points:[]})
-    return labels.filter(text=>/NORTH PASSAGE|OUTER REACH/.test(text))
+    return labels.filter(text=>/EAST EXIT|WEST EXIT/.test(text))
   }
   assert.ok(captions().every(line=>!line.includes('PILOT')))
   assert.ok(order(s,'bookWatch'))
@@ -24,7 +24,7 @@ for(const outer of [false,true])test('booked pilot stays on the '+(outer?'Outer'
     assert.equal(gates.length,2,JSON.stringify(labels))
     const booked=gates.filter(line=>line.includes('PILOT'))
     assert.equal(booked.length,1)
-    assert.match(booked[0],outer?/OUTER REACH · PILOT · (CLEAR NOW|CLOSED)/:/NORTH PASSAGE · PILOT · (CLEAR NOW|CLOSED)/)
+    assert.match(booked[0],outer?/WEST EXIT · PILOT · (CLEAR NOW|CLOSED)/:/EAST EXIT · PILOT · (CLEAR NOW|CLOSED)/)
   }
   verify()
   assert.ok(order(s,'divert'))

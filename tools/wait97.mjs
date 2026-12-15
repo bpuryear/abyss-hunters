@@ -58,9 +58,9 @@ try{
     await p.click('#waitJump')
     const wait=await capture('wait')
     assert.equal(wait.time,978)
-    assert.match(wait.text,/Outer reach · Closed/)
-    assert.match(wait.log,/16:18 +.*Inside closed Outer reach · 3m 07s/)
-    assert.match(wait.log,/18:00 +Convoy clear · Tern holds Outer reach/)
+    assert.match(wait.text,/West exit · Closed/)
+    assert.match(wait.log,/16:18 +.*Inside closed West exit · 3m 07s/)
+    assert.match(wait.log,/18:00 +Convoy clear · Tern holds West exit/)
     if(detail){
       assert.match(wait.detail,/Blocked by Bergen/)
       assert.match(wait.text,/Hull clear/)

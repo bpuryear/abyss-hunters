@@ -8,7 +8,7 @@ import {newCargo} from './cargo.js'
 import {isWatch} from './ocean-choice.js'
 import {postPilot} from './return-pilot.js'
 import {setupDuty} from './patrol-duty.js'
-import {transitConflict} from './traffic.js'
+import {switchRoute,transitConflict} from './traffic.js'
 import {openOcean,enableCrossing} from './bluewater.js'
 import {spreadFleet} from './offshore.js'
 import {newWake} from './resonance.js'
@@ -45,8 +45,8 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
     // Keep the assignment's traffic schedule and weather, not the port names.
     const b=s.battle
     b.kelda145=true
-    b.traffic.main.name='North passage'
-    b.traffic.alternate.name='Outer reach'
+    b.traffic.main.name='East exit'
+    b.traffic.alternate.name='West exit'
     b.report='Stop Kelda, the naval supply ship. Then clear '+(outer?b.traffic.alternate:b.traffic.main).name+'.'
     s.log[s.log.length-1]=b.report
   }
@@ -88,14 +88,7 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
     if(regional){
       s.hazards=[]
       if(!offshore.startsWith('ocean164-'))s.battle.coast165=true
-      if(offshore.startsWith('ocean166-')){
-        const b=s.battle
-        b.reports166=[]
-        b.traffic.main.name=s.goal.name=b.plan.stops[0].name='East exit'
-        b.traffic.alternate.name='West exit'
-        b.report='Patrol started.'
-        s.log[s.log.length-1]=b.report
-      }
+      if(offshore.startsWith('ocean166-'))s.battle.reports166=[]
       Object.assign(s.battle,{relief164:Number(offshore.at(-1)),survey164:true,seen164:{},selected:null})
     }
     if(surface){
@@ -111,7 +104,16 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
     s.repairs=watches[watch].kits
     s.battle.support.left=watches[watch].seconds
   }
-  if(outer)order(s,'divert')
+  // The departure choice is not a mid-patrol change of orders.
+  if(outer&&!offshore)order(s,'divert')
+  else if(outer){
+    switchRoute(s)
+    order(s,'guide')
+  }
+  if(offshore&&!kelda&&!duty){
+    s.battle.report='Patrol started.'
+    s.log[s.log.length-1]=s.battle.report
+  }
   // Old departures use route defaults. Explicit manual always holds the
   // starting heading and speed, even after selecting the other passage.
   if(helm==='manual'&&s.battle.guided){
@@ -121,7 +123,7 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
   if(duty){
     setupDuty(s,duty)
     s.battle.assigned=duty
-    s.battle.report=duty==='exchange'?'Pilot exchange · Book at 01:00. North review at 02:00.':duty==='slot'?'Pilot booking · Choose your passage at 01:00.':s.battle.duty.line!=null?'Bergen watch · Check sailing at 01:00.':'Handover · Within 900 m of start at 03:00. Orders at 01:00.'
+    s.battle.report=duty==='exchange'?'Pilot exchange · Book at 01:00. East review at 02:00.':duty==='slot'?'Pilot booking · Choose your exit at 01:00.':s.battle.duty.line!=null?'Bergen watch · Check sailing at 01:00.':'Handover · Within 900 m of start at 03:00. Orders at 01:00.'
     // The navigation brief replaces the generic opening assignment.
     s.log[s.log.length-1]=s.battle.report
   }

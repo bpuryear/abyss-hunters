@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.170 · [Exit names](docs/EXITS170.md)** · East exit and West exit now match the chart in older patrols. Press Q to compare routes, then choose an exit or press Esc to keep your orders.
+
 **0.169 · [Depth forecast](docs/DEPTH_AHEAD.md)** · In Open ocean, press Y to see how much water will remain under the keel. Change your orders while paused and watch the profile update.
 
 **0.168 · [Report timing](docs/REPORT_TIMING.md)** · Choose a watch station and press N to advance to the next event. Each contact shows its own time left. K reviews the sequence of deliveries and expiries.

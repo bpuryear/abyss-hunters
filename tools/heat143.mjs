@@ -133,7 +133,7 @@ try{
       const result=await read(burst?'burst':'fixed',true)
       assert.ok(await p.isVisible('#reviewTime'))
       assert.equal(result.time,burst?'21:55':'22:00')
-      assert.match(await p.innerText('#panel'),burst?/Passage cleared/i:/Time expired/i)
+      assert.match(await p.innerText('#panel'),burst?/Patrol complete/i:/Time expired/i)
       assert.equal(await p.evaluate(()=>localStorage.getItem('abyss.single.1')),close)
     }
   }

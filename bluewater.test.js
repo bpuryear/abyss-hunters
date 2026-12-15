@@ -58,7 +58,7 @@ test('later checkpoint restores ETA, traffic and both crew histories at the orig
   assert.equal(copy.time,980)
 })
 
-test('both approaches occur without reading the selected return passage',()=>{
+test('both approaches occur without reading the selected return exit',()=>{
   const seen=new Set()
   for(let seed=1;seed<=32;seed++){
     const a=start(seed),b=startEncounter(seed,true,0,true,'ocean')
@@ -73,7 +73,7 @@ test('both approaches occur without reading the selected return passage',()=>{
   assert.equal(seen.size,2)
 })
 
-test('the passage pair shifts together and the saved layout survives a retry',()=>{
+test('the exit pair shifts together and the saved layout survives a retry',()=>{
   for(const [seed,shift] of [[97,0],[197,2700],[92,2700]]){
     const original=startEncounter(seed,false,0,true,'ocean41')
     const fresh=start(seed)

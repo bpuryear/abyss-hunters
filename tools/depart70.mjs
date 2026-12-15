@@ -43,8 +43,8 @@ const shot=async suffix=>{
 }
 const chosen=async key=>p.locator('#planner [data-'+key+'][aria-pressed=true]').getAttribute('data-'+key)
 const action=name=>click('[data-act='+name+']')
-const route=id==='north'?/North passage/i:/Outer reach/i
-const target=helm==='auto'?/Auto helm.*North/i:/Manual helm/i
+const route=id==='north'?/East exit/i:/West exit/i
+const target=helm==='auto'?/Auto helm.*East/i:/Manual helm/i
 const plan={id,helm,speed,checks:[]}
 summary.steps.push(plan)
 await action('planner')

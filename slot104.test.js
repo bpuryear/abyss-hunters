@@ -35,7 +35,7 @@ function lockCheck(s){
   }
 }
 
-test('both port permits commit the passage and deadline across 96 crossings',()=>{
+test('both port permits commit the exit and deadline across 96 crossings',()=>{
   for(let seed=1;seed<=96;seed++){
     const s=startEncounter(seed,false,0,true,'slot','auto')
     advance(s,59)
@@ -119,9 +119,9 @@ test('booking preview uses the published schedule without signing or reading fut
     assert.deepEqual(slotEstimate(s,true),o)
     order(s,'outerSlot')
     assert.ok(!bookingDue(s))
-    const log=s.log.filter(x=>x.includes('Outer booked')).length
+    const log=s.log.filter(x=>x.includes('West booked')).length
     advance(s,61)
-    assert.equal(s.log.filter(x=>x.includes('Outer booked')).length,log)
-    assert.match(reviewFrame(s).dispatch,/Outer booked/)
+    assert.equal(s.log.filter(x=>x.includes('West booked')).length,log)
+    assert.match(reviewFrame(s).dispatch,/West booked/)
   }
 })

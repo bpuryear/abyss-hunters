@@ -48,13 +48,13 @@ export function dutyEvent(s){
   if(!duty||duty.handedAt)return ''
   if(duty.mode==='exchange'&&duty.revision){
     if(s.time===120)return duty.revision
-    if(s.time===121)return duty.permit==='outer'?'Switched to Outer reach.':'Kept North passage.'
+    if(s.time===121)return duty.permit==='outer'?'Switched to West exit.':'Kept East exit.'
   }
   if(duty.line!=null){
     if(s.battle.secured&&s.time>s.battle.secured&&!(isPilot(duty)&&s.time===61))return ''
     if(isPilot(duty)){
-      if(s.time===60)return duty.permit?s.battle.report:'Choose pilot slot · North or Outer'
-      if(s.time===61&&duty.permit)return duty.permit==='north'?'North booked · Shore took the watch.':'Outer booked · Waiting for Bergen.'
+      if(s.time===60)return duty.permit?s.battle.report:'Choose pilot slot · East or West'
+      if(s.time===61&&duty.permit)return duty.permit==='north'?'East booked · Shore took the watch.':'West booked · Waiting for Bergen.'
       if(duty.permit==='north')return ''
     }
     if(s.time===60)return recalled(s)?
@@ -133,7 +133,7 @@ export function dutyText(s){
   if(duty.boarding==='waiting')return 'Pilot boarding · Stay stopped until 05:15. Moving cancels.'
   if(pilotOffer(s))return 'Watch complete · W for pilot or depart now.'
   if(duty.handedAt)return 'Shore took the watch · Hold '+s.goal.name+' for '+s.goal.hold+' s.'
-  if(isPilot(duty)&&!duty.permit)return 'Pilot slots · Choose at 01:00 · North 16:45 or Outer 20:15'
+  if(isPilot(duty)&&!duty.permit)return 'Pilot slots · Choose at 01:00 · East 16:45 or West 20:15'
   if(s.battle.secured)return 'Return Sable to '+s.goal.name+' · Hold '+s.goal.hold+' s while open.'
   if(s.time>=180&&(!waiting(s)||s.result))return dutyEvent(s)
   // Ceiling keeps a fractional metre outside the circle visibly outside.

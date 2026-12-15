@@ -670,7 +670,7 @@ function show(title,html,back='Close',paper=false){
   panel.classList.toggle('war',title==='North Line'||title==='Breakwater')
   const passage=title==='Sound Passage'
   panel.classList.toggle('dispatch-book',passage)
-  panel.classList.toggle('paper',folio||paper||title==='Review heading'||title==='Review course'||title==='Compare exits'||title==='Compare passages'||title==='Plan single battle'||title==='North Line'||title==='Breakwater'||title==='Campaign seed'||title==='Battle orders'||passage||title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
+  panel.classList.toggle('paper',folio||paper||title==='Review heading'||title==='Review course'||title==='Compare exits'||title==='Plan single battle'||title==='North Line'||title==='Breakwater'||title==='Campaign seed'||title==='Battle orders'||passage||title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
   if(title==='Battle orders')html='<div class="briefBody">'+html+'</div>'
   panel.innerHTML='<h2>'+title+'</h2>'+html+(back?button('close',back):'')
   if(!panel.open)panel.showModal()
@@ -909,7 +909,7 @@ function refresh(){
   $('objective').textContent=instruction
   $('helmOrder').hidden=!s.single
   $('eta').textContent=remaining>0?'ETA '+arrival:'On station'
-  $('rangeGoal').textContent=s.single&&s.battle.bluewater?(s.battle.reports166?s.goal.name:(s.battle.traffic.diverted?'Outer':'North')+' centre')+' · ':''
+  $('rangeGoal').textContent=s.single&&s.battle.bluewater?s.goal.name+' · ':''
   $('range').textContent=(distance()/1000).toFixed(2)+' km'
   const stationStop=diverting&&remaining<=0&&s.targetSpeed>0
   act('course').textContent=buoyApproach()?'Set 10 kn · 20 m':stationStop?'Order stop':'Steer '+degrees(bearing(s.goal))+'  ·  '+s.goal.name
@@ -942,9 +942,7 @@ function refresh(){
     }
     $('objective').textContent=b.ended?'Secure the gold sector before time runs out.':
       'Contest '+s.goal.name+' and keep Sable afloat. Hold the sector when '+b.rival+' goes down.'
-    const initialOuter=b.bluewater&&b.traffic.diverted&&b.report==='Return route changed to '+s.goal.name+'.'&&
-      inputs[0]?.[2]%2===1&&!inputs.some(row=>row[1]==='divert')
-    $('report').textContent=initialOuter?(b.reports166?'West exit selected for return.':'Outer reach selected · Hold unlocks after step 1.'):incidentText(b.report)
+    $('report').textContent=incidentText(b.report)
     const line=$('race')
     line.hidden=!b.race||b.sunk
     if(!line.hidden){
@@ -1055,7 +1053,7 @@ function refresh(){
       $('hintText').textContent+=external?' · Orders to Sable':' · V to watch '+subjectName(s,focusId)
     }
   }
-  $('report').hidden=!!(s.battle?.reports166&&s.battle.report==='Patrol started.')||!!(s.single&&!external&&paused&&stopReason&&!plotting&&
+  $('report').hidden=!!(s.battle?.report==='Patrol started.')||!!(s.single&&!external&&paused&&stopReason&&!plotting&&
     $('report').textContent===incidentText(stopReason))
   const incident=!plotting&&convoyStop()
   act('incidentReport').hidden=!incident||external
@@ -1082,7 +1080,7 @@ function refresh(){
     updateWatchLine(watchView(s),$,act,prefs.followHits,projection,commandLine,recentHoldLoss(s,review))
     const routeButton=act('changeLane')
     const preview=needsPassageReview(s)&&!isPilot(s.battle.duty)
-    routeButton.textContent=s.battle.reports166?'Compare exits [Q]':preview?(plotting||s.repairing?'Compare routes':'Compare routes [Q]'):'Switch passage'
+    routeButton.textContent=preview?(plotting||s.repairing?'Compare exits':'Compare exits [Q]'):'Switch exit'
     routeButton.title=preview?'Pause to compare traffic and arrival times (Q)':'Switch return route and start helm assistance'
     routeButton.disabled=!!s.repairing
     if(preview&&!plotting&&!s.repairing)routeButton.setAttribute('aria-keyshortcuts','Q')
@@ -1093,7 +1091,7 @@ function refresh(){
         el.textContent=bookingDue(s)&&s.time===120?'Review pilot':s.battle.duty.permit?'Pilot booked':s.time===60?'Choose pilot':'Booking 01:00'
         el.disabled=!bookingDue(s)
         el.title=bookingDue(s)?'Review the port schedule':
-          s.battle.duty.mode==='exchange'&&s.battle.secured&&s.time<120?'Review North at 02:00':s.battle.duty.permit?'Passage fixed for this sailing':'Choose a passage at 01:00'
+          s.battle.duty.mode==='exchange'&&s.battle.secured&&s.time<120?'Review East at 02:00':s.battle.duty.permit?'Exit locked for this patrol':'Choose an exit at 01:00'
       }
     }
     if(!paused&&!seeking&&!s.damage&&s.followNotice&&rate===1&&s.time<s.followNotice.until)
@@ -1265,7 +1263,7 @@ function takePilotWatch(seed){
   start(lesson.state,lesson)
   pilotCase=seed
   $('readShip').value='G1'
-  stopReason='Auto stays on North · Compare routes [Q]'
+  stopReason='Auto stays on East exit · Compare exits [Q]'
   refresh()
 }
 function departureButtons(){
@@ -1298,15 +1296,15 @@ function departure(state=s,journal=inputs){
   const prefix=!planned&&state.battle.c.seed!==1987?'Classic timing · ':''
   const helm=planned&&journal[0][3]
   if(state.battle.reports166)return 'Open ocean · '+(code%2?'West exit':'East exit')+' · '+watches[Math.floor(code/2)].name+(helm?' · '+helm+' helm':'')
-  if(state.battle.duty)return (state.battle.ocean112?'Open ocean · ':'')+state.battle.rival+' · '+(code%2?'Outer reach':'North passage')+' · '+watches[Math.floor(code/2)].name
-  return prefix+(state.battle.kelda145?'Broken convoy · Kelda · ':state.battle.ocean110?'Open ocean · ':state.battle.civilianCrossing?(state.battle.variableConvoy?'Convoy crossing · ':'Convoy crossing (classic) · '):state.battle.bluewater?'Open ocean · ':'')+(code%2?'Outer reach':'North passage')+' · '+watches[Math.floor(code/2)].name+(helm?' · '+helm+' helm':'')
+  if(state.battle.duty)return (state.battle.ocean112?'Open ocean · ':'')+state.battle.rival+' · '+(code%2?'West exit':'East exit')+' · '+watches[Math.floor(code/2)].name
+  return prefix+(state.battle.kelda145?'Broken convoy · Kelda · ':state.battle.ocean110?'Open ocean · ':state.battle.civilianCrossing?(state.battle.variableConvoy?'Convoy crossing · ':'Convoy crossing (classic) · '):state.battle.bluewater?'Open ocean · ':'')+(code%2?'West exit':'East exit')+' · '+watches[Math.floor(code/2)].name+(helm?' · '+helm+' helm':'')
 }
 function summary(){
   const won=s.result==='win'
   if(s.single){
-    show(s.battle.returned||s.battle.duty?.returned?'Sable returned':won?(s.battle.reports166?'Patrol complete':'Passage cleared'):s.battle.duty&&!s.battle.secured&&s.time>=180?'Orders missed':s.hull?'Time expired':'Sable lost',
+    show(s.battle.returned||s.battle.duty?.returned?'Sable returned':won?'Patrol complete':s.battle.duty&&!s.battle.secured&&s.time>=180?'Orders missed':s.hull?'Time expired':'Sable lost',
       reviewMarkup(s,review,s.battle.reports166?'Open ocean · '+s.goal.name:departure())+
-      (pilotCase?'<p class="nextBrief">Pilot transfer · #'+pilotCase+' · Retry at 10:43 to test another order. The other watch begins with the same pilot message.</p>':s.battle.cargo?.revisions?'<p class="nextBrief">'+(s.battle.cargo.watchAt!=null?'Select '+clock(s.battle.cargo.watchAt)+' in the watch log to retry before accepting Arrival watch. Your save stays unchanged.':'Retry before 06:00 to reconsider the assignment. Arrival watch opens at 03:00.')+'</p>':s.battle.reports166?'<p class="nextBrief">New battle keeps your original exit, helm and crew settings.</p>':s.battle.ocean112?'<p class="nextBrief">Keep starting passage, helm and repair detail. Battle starts live. Watch starts paused. Orders at 01:00 set your 03:00 position.</p>':'')+
+      (pilotCase?'<p class="nextBrief">Pilot transfer · #'+pilotCase+' · Retry at 10:43 to test another order. The other watch begins with the same pilot message.</p>':s.battle.cargo?.revisions?'<p class="nextBrief">'+(s.battle.cargo.watchAt!=null?'Select '+clock(s.battle.cargo.watchAt)+' in the watch log to retry before accepting Arrival watch. Your save stays unchanged.':'Retry before 06:00 to reconsider the assignment. Arrival watch opens at 03:00.')+'</p>':s.battle.reports166?'<p class="nextBrief">New battle keeps your original exit, helm and crew settings.</p>':s.battle.ocean112?'<p class="nextBrief">Keep starting exit, helm and repair detail. Battle starts live. Watch starts paused. Orders at 01:00 set your 03:00 position.</p>':'')+
       '<div class="reviewActions">'+button('replay','Restart from 00:00')+'<button id="retryMoment" disabled title="Select an earlier second to resume before orders at that moment. Your save stays unchanged.">Retry from log</button>'+(pilotCase?button('retryPilot','Retry 10:43')+button('otherPilot','Other watch'):s.battle.ocean112?departureButtons():button('shuffleBattle','New conditions'))+button('home','Title screen')+'</div>','')
     $('reason').textContent=outcomeLine(s,review)
     bindReview(panel,review,frame=>{
@@ -1525,8 +1523,8 @@ function watchOffer(state){
   const issue=watchIssue(state),book=!bookingIssue(state)
   const offer=book?'Accept watch + pilot':'Accept watch'
   const holdChange=(now,after)=>now===after?after+' s fixed':now+' → '+after+' s'
-  const pilot=book?`<div class="crewForecast"><span>North hold <b>${holdChange(t.main.hold,t.diverted?210:12)}</b></span>
-    <span>Outer hold <b>${holdChange(t.alternate.hold,t.diverted?12:210)}</b></span></div>
+  const pilot=book?`<div class="crewForecast"><span>East hold <b>${holdChange(t.main.hold,t.diverted?210:12)}</b></span>
+    <span>West hold <b>${holdChange(t.alternate.hold,t.diverted?12:210)}</b></span></div>
     <small>Booking fixes the pilot at ${state.goal.name}. Otherwise Fjord’s solo arrival can swap holds. Traffic can still interrupt either hold.</small>`:''
 
   return `<section class="diversion">
@@ -1564,27 +1562,27 @@ function singleOrders(){
       <p>Home returns the camera to Sable. V changes view. Space pauses or resumes.</p>
       <small>Modern GEBCO 2026 terrain via Seafloor Atlas · Generalized for play</small>`
   }
-  const hold='Hold the gold circle at '+s.goal.name+' for '+s.goal.hold+' seconds while open.'
+  const hold='Stay inside the gold circle at '+s.goal.name+' for '+s.goal.hold+' seconds while open.'
   const c=s.battle.cargo
   const failedWatch=c?.watchAt!=null&&['Stopped','Diverted'].includes(c.state)
   const cargoTask=failedWatch?'Arrival watch failed. Withdraw to bring Sable home.':c?.watchAt!=null?'Arrival watch · Record Kelda’s delivery at East Quay by '+clock(closing)+'.':c?.state==='Diverted'?'Choose whether to claim mission credit.':c?.state==='Delivered'?'Delivery complete. Withdraw to bring Sable home.':c?'Prevent delivery to East Quay by '+clock(closing)+'.':null
   const task=s.battle.withdrawnAt!=null?'Kelda assignment abandoned. '+hold:s.battle.duty?dutyText(s):s.battle.secured?hold:cargoTask||'Complete the '+s.battle.rival+' objective.'
-  const next=unlocked(s.battle)?'Passage · '+returnState(s):'Then · '+hold
+  const next=unlocked(s.battle)?'Exit · '+returnState(s):'Then · '+hold
   if(s.battle.duty?.mode==='exchange'&&s.battle.secured){
     const d=s.battle.duty
-    const note=d.confirmed?'Booking final.':d.revision?'Review pilot before resuming.':'North booked. Check the new schedule at 02:00.'
+    const note=d.confirmed?'Booking final.':d.revision?'Review pilot before resuming.':'East booked. Check the new schedule at 02:00.'
     return `<div class="briefLead">Pilot exchange · Norwegian Sea <span>${clock(s.time)} / ${clock(s.deadline)}</span></div>
       <p><strong>${note}</strong> Shore keeps the watch. No stop for Bergen.</p>
       <p>${hold} Finish by ${clock(s.deadline)}.</p>`
   }
   if(isPilot(s.battle.duty))return `<div class="briefLead">${s.battle.rival} · Norwegian Sea <span>${clock(s.time)} / ${clock(s.deadline)}</span></div>
-    <p><strong>${task}</strong></p><p>At 01:00 choose one pilot. North gives shore relief immediately. Outer requires Sable within 900 m of the start at 03:00. If Bergen is late, remain there until she crosses or shore takes over at 04:00.</p>
-    <p>${s.battle.duty.mode==='exchange'?'North bookings receive a schedule revision at 02:00. Outer bookings are final.':'Booking sets direct Auto helm and gives up the other passage.'} Set speed to resume after relief. Complete the ${s.goal.hold} s hold by the booked time.</p>`
+    <p><strong>${task}</strong></p><p>At 01:00 choose one pilot. East gives shore relief immediately. West requires Sable within 900 m of the start at 03:00. If Bergen is late, remain there until she crosses or shore takes over at 04:00.</p>
+    <p>${s.battle.duty.mode==='exchange'?'East bookings receive a schedule revision at 02:00. West bookings are final.':'Booking sets direct Auto helm and gives up the other exit.'} Set speed to resume after relief. Complete the ${s.goal.hold} s hold by the booked time.</p>`
   if(s.battle.duty)return `<div class="briefLead">${s.battle.rival} · Norwegian Sea <span>${clock(s.time)} / ${clock(s.deadline)}</span></div>
     <p><strong>${task}</strong></p><p>${s.battle.duty.line!=null&&!s.battle.secured?'Remote watch. Bergen must cross the chart line 500 m north of her departure. If port holds her at 01:00, be beyond 900 m from your own start at 03:00. Otherwise be within 900 m then. If she runs late, stay inside until she crosses or shore relief arrives at 04:00.':s.battle.duty.handedAt?'Assignment forfeited. Shore covers the watch.':s.battle.ocean112&&!s.battle.secured?'At 01:00 the port sets your station order. Press W to review the 03:00 check or give up mission credit for shore relief.':s.time<60?'Be within 900 m of the start at 03:00 for handover. Check for revised orders at 01:00.':s.battle.secured?'Station duty complete.':'The ring is centred on your departure position. Your position at exactly 03:00 decides the outcome.'}</p>
-    <p>${next} You may change passage.</p>
-    ${s.battle.ocean112?'<p>Return holds · '+pilotTimes(s.battle.traffic)+'. '+(s.battle.duty.handedAt?'Shore duty prevents pilot transfers.':s.battle.transfer?'Fjord arrived alone. The pilot has moved.':s.battle.missedPilot?'Fjord missed the appointment. Holds unchanged.':s.battle.convoy.arrivedAt?'Pilot assignments final.':'Fjord must arrive alone by '+clock(s.battle.convoy.pilotAt)+' to swap holds. A hold in progress is protected.')+' Traffic resets a hold. Compare routes before switching.</p>':''}
-    <p>Auto helm heads straight for the passage. Set speed to zero to wait. Restore speed to leave. N advances to the next report. V changes view.</p>`
+    <p>${next} You may switch exits.</p>
+    ${s.battle.ocean112?'<p>Return holds · '+pilotTimes(s.battle.traffic)+'. '+(s.battle.duty.handedAt?'Shore duty prevents pilot transfers.':s.battle.transfer?'Fjord arrived alone. The pilot has moved.':s.battle.missedPilot?'Fjord missed the appointment. Holds unchanged.':s.battle.convoy.arrivedAt?'Pilot assignments final.':'Fjord must arrive alone by '+clock(s.battle.convoy.pilotAt)+' to swap holds. A hold in progress is protected.')+' Traffic resets a hold. Compare exits before switching.</p>':''}
+    <p>Auto helm heads straight for the exit. Set speed to zero to wait. Restore speed to leave. N advances to the next report. V changes view.</p>`
   return `<div class="briefLead">Sable · ${regions[s.battle.relief164??2].name} · 1987 <span>Clock held · ${clock(s.time)} / ${clock(s.deadline)}</span></div>
 <p><strong>Now · ${task}</strong><br>${next}</p>
 ${s.battle.survey164?'<p><strong>Sable · Watch</strong> Choose '+(s.battle.reports166?'Sonar, Radar, Periscope or Visual':'Sonar, Periscope or Visual')+' for a 12-second crew report. Each report adds one track for three game minutes. Home returns the camera to Sable. Civilian traffic stays public.</p><p>Modern GEBCO 2026 terrain via Seafloor Atlas · Generalized relief for play only.</p>':''}
@@ -1595,11 +1593,11 @@ ${cargoBrief(s)}
 ${canWithdraw(s)&&(failedWatch||c?.state!=='Diverted')?button('askWithdraw','Withdraw from Kelda…'):''}
 <p>You command Sable. Switching views keeps your orders. V changes view, Space pauses or resumes, O toggles the side panel, and H switches between compact and full helm controls.</p>
 <details><summary>Routes and timing</summary>
-${s.battle.civilianCrossing?'<p>'+(s.battle.ocean110?'Open ocean · Fjord may leave a delayed convoy to meet its pilot at '+clock(s.battle.convoy.pilotAt)+'. Bergen and Puffin then travel together. ':'Convoy crossing · ')+(s.battle.traffic.main.hold!==s.battle.traffic.alternate.hold?'Return holds · '+pilotTimes(s.battle.traffic)+'. '+(c?.reservedLane?'Your pilot stays at the booked passage. ':s.battle.transfer?'Fjord arrived alone. Sable’s pilot has changed passages. ':s.battle.convoy.arrivedAt?'Pilot assignments final. ':'If Fjord arrives alone, Sable’s pilot switches passages. A hold in progress is protected. '):'Outer reach needs 12 uninterrupted seconds. ')+'A civilian entering Outer reach resets your hold. Next event pauses when Bergen comes within 1.8 km of the circle and when a nearby traffic delay ends. Compare routes accounts for scheduled transit. A yielding convoy has no reliable crossing time. Compare routes previews a switch. Press I to check the convoy. Engine trouble varies by encounter. Retry repeats the same sailing.</p>':''}
-<p>During a hold, Compare routes pauses the clock. Keep course or Escape preserves your orders. Switching clears the hold, even if you switch straight back.</p>
+${s.battle.civilianCrossing?'<p>'+(s.battle.ocean110?'Open ocean · Fjord may leave a delayed convoy to meet its pilot at '+clock(s.battle.convoy.pilotAt)+'. Bergen and Puffin then travel together. ':'Convoy crossing · ')+(s.battle.traffic.main.hold!==s.battle.traffic.alternate.hold?'Return holds · '+pilotTimes(s.battle.traffic)+'. '+(c?.reservedLane?'Your pilot stays at the booked exit. ':s.battle.transfer?'Fjord arrived alone. Sable’s pilot has changed exits. ':s.battle.convoy.arrivedAt?'Pilot assignments final. ':'If Fjord arrives alone, Sable’s pilot switches exits. A hold in progress is protected. '):'West exit needs 12 uninterrupted seconds. ')+'Civilian traffic at West exit resets its timer. Next event pauses when Bergen comes within 1.8 km of the circle and when a nearby traffic delay ends. Press I for convoy updates. Crossing times are uncertain while the convoy waits.</p>':''}
+<p>Compare exits pauses the clock. Press Esc to keep your orders. Switching exits resets the timer.</p>
 <p>On the paused chart, click open water to preview a manual heading. Enter steers and Escape cancels. While running, a click steers immediately. The helm instruments always issue orders directly.</p>
-<p>On Chart, Add waypoint plots W1 before your return passage. In Open ocean, choose a speed row to preview the turn, passage hold and first cooldown. Confirm to order the route and speed together. Escape keeps your orders. New waypoints default to at least 16 kn. Choose Brake at W1 to release Auto helm and slow to rest on arrival or after passing wide. The preview shows your predicted stop time and distance from W1. Order speed again to resume. The helm turns for the passage when close to W1 or after a missed turn. W1 shows time until the turn. ETA gives projected circle entry on the battle clock under current conditions. Direct skips W1. Manual heading or switching passages clears it.</p>
-<p>Tern can move to hold one return circle. An amber ring marks its approach. A red cross resets your hold. Passage times use the battle clock. The diamond marks your selected route.</p>
+<p>On Chart, Add waypoint plots W1 before your return exit. In Open ocean, choose a speed row to preview the turn, exit timer and first cooldown. Confirm to order the route and speed together. Escape keeps your orders. New waypoints default to at least 16 kn. Choose Brake at W1 to release Auto helm and slow to rest on arrival or after passing wide. The preview shows your predicted stop time and distance from W1. Order speed again to resume. The helm turns for the exit when close to W1 or after a missed turn. W1 shows time until the turn. ETA gives projected circle entry on the battle clock under current conditions. Direct skips W1. Manual heading or switching exits clears it.</p>
+<p>Tern can move to hold one return circle. An amber ring marks its approach. A red cross resets your hold. Exit times use the battle clock. The diamond marks your selected route.</p>
 </details>
 <details><summary>Camera controls</summary>
 <p>W watches the current event. Auto camera switches the exterior view and slows time to 1×. Turn it off to keep your framing. In Convoy, choose a Report to read about a ship without moving the camera or pausing.</p>
@@ -1692,9 +1690,9 @@ const actions={
   foldGuide:guideOrder,
   pilotDesk:()=>show('Pilot transfer',`<section id="pilotDesk">
     <header>Norwegian Sea · Sable <span>10:43 / 22:00</span></header>
-    <p>Fjord arrived alone. The pilot moved to Outer reach. Sable is steering for North at 16 kn.</p>
-    <div><span>North passage <b>210 s</b></span><span>Outer reach <b>12 s</b></span></div>
-    <p>Stay on North or turn for Outer? Allow time to reach the passage and complete the full hold before 22:00.</p>
+    <p>Fjord arrived alone. The pilot moved to West exit. Sable is steering for East exit at 16 kn.</p>
+    <div><span>East exit <b>210 s</b></span><span>West exit <b>12 s</b></span></div>
+    <p>Keep East exit or switch to West exit? Allow time to reach the exit and complete the full hold before 22:00.</p>
     <p>Same transfer, different sailing conditions. Open either watch paused and press <b>Q</b> to compare routes. Try both watches.</p>
     <footer>${button('dispatchDrill','Back')}${button('pilotFirst','Watch A <small>#512345145</small>')}${button('pilotSecond','Watch B <small>#512345241</small>')}</footer>
   </section>`,'',true),
@@ -1780,7 +1778,7 @@ const actions={
     }
     if(chartStart){
       paused=true
-      stopReason='Crossing #'+seed+' · Outer reach · Space to start'
+      stopReason='Crossing #'+seed+' · Space to start'
       refresh()
       return
     }
@@ -1917,7 +1915,7 @@ const actions={
   menu:()=>show(s.single?'Single battle paused':'Patrol paused',(s.single?'<p>Encounter '+s.battle.c.seed+' · '+clock(s.time)+'<br>Departure · '+departure()+'</p>'+button('saveBattle','Save battle')+(canWithdraw(s)?button('askWithdraw','Withdraw from Kelda…'):'')+button('newBattle','New conditions'):button('save','Save patrol'))+button('settings','Settings')+button('restart',s.single?'Restart battle':'Restart patrol')+button('quit','Return to title'),'Resume'),
   close:()=>{if(settleSheet()&&!returnFromCrew())panel.close()},
   save:()=>{const ok=savePatrol(s);sound.cue('save');show(ok?'Patrol saved':'Storage unavailable',ok?'Continue from the title screen on this browser.':'The patrol is still running.','Back to patrol')},
-  newBattle:()=>s.battle.ocean112?show('Leave this patrol?', (s.battle.reports166?'<p>New battle keeps your original exit, helm and crew settings. Unsaved progress will be lost.</p>':'<p>Keep the starting passage, repair detail and helm settings. A new battle starts live. A sealed watch starts paused with orders at 01:00. Unsaved progress will be lost.</p>')+departureButtons(),'Cancel'):show('Change conditions?',button('shuffleBattle','Leave this battle and start another'),'Cancel'),
+  newBattle:()=>s.battle.ocean112?show('Leave this patrol?', (s.battle.reports166?'<p>New battle keeps your original exit, helm and crew settings. Unsaved progress will be lost.</p>':'<p>Keep the starting exit, repair detail and helm settings. A new battle starts live. A sealed watch starts paused with orders at 01:00. Unsaved progress will be lost.</p>')+departureButtons(),'Cancel'):show('Change conditions?',button('shuffleBattle','Leave this battle and start another'),'Cancel'),
   restart:()=>show(s.single?'Restart battle?':'Restart patrol?',button('replay','Discard current run and restart'),'Cancel'),
   quit:()=>show(s.single?'Leave battle?':'Leave patrol?',button('home','Leave without saving')+(s.single?button('leaveBattle','Save and leave'):button('saveHome','Save and leave')),'Cancel'),
   home,saveHome:()=>savePatrol(s)?home():actions.save(),
@@ -2206,7 +2204,7 @@ const actions={
     if(!needsPassageReview(s)){order(s,'divert');refresh();return}
     const comparison=comparePassages(s)
     if(!comparison)return
-    show(s.battle.reports166?'Compare exits':'Compare passages',passageMarkup(s,comparison,{paused,seeking,rate,reset:recentHoldLoss(s,review)}),'')
+    show('Compare exits',passageMarkup(s,comparison,{paused,seeking,rate,reset:recentHoldLoss(s,review)}),'')
     $('passageReview').draft={goal:comparison.goal,current:comparison.current.projection,waypoint:null,proposed:comparison.alternate.projection}
     refresh()
     const title=panel.querySelector('h2')
@@ -2644,7 +2642,7 @@ function tick(){
       else if(reopened)stopReason=workrooms[focus]+' reopened · Shift+D to assign crew'
       else if(rested)stopReason='Stopped · Set speed to resume'
       else if(crewReport&&!arrived&&!approach&&!resumed)stopReason=crewReport
-      else stopReason=arrived?'Arrived at '+s.goal.name:resumed||(s.battle.reports166?'Bergen near West exit · Compare exits':'Bergen within 1.8 km of Outer reach · Compare routes')
+      else stopReason=arrived?'Arrived at '+s.goal.name:resumed||(s.battle.reports166?'Bergen near West exit · Compare exits':'Bergen within 1.8 km of West exit · Compare exits')
       paused=true
       acc=0
     }

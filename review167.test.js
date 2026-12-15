@@ -29,11 +29,11 @@ for(const outer of [false,true])test('Regional review keeps convoy events at Wes
   assert.match(outcomeLine(s,[late]),new RegExp('54 m outside the '+s.goal.name))
 })
 
-test('Review distinguishes traffic interruption from a closed exit and preserves legacy labels',()=>{
+test('Review distinguishes traffic interruption from a closed exit and names the exit in legacy patrols',()=>{
   for(const version of [165,166]){
     const f=reviewFrame(startEncounter(1987,true,0,true,'ocean'+version+'-2','manual'))
     const detail=trafficClosed=>holdLosses([{...f,hold:2},{...f,time:1,passage:'Closed',trafficClosed,outerTraffic:'Bergen'}])[0].detail
-    assert.match(detail(true),version===166?/Bergen in West exit/:/Bergen in passage/)
-    assert.match(detail(false),version===166?/West exit closed/:/Passage closed/)
+    assert.match(detail(true),/Bergen in West exit/)
+    assert.match(detail(false),version===166?/West exit closed/:/Exit closed/)
   }
 })

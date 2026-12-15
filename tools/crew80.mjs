@@ -122,8 +122,8 @@ async function readReview(name){
   entry.crew=await point(crew)
   console.log(name,entry.rows,entry.focus)
   assert.ok(await sheet.isHidden())
-  assert.match(entry.review,/Outer reach/i)
-  assert.match(entry.review,/North passage/i)
+  assert.match(entry.review,/West exit/i)
+  assert.match(entry.review,/East exit/i)
   await checkTime()
   return entry
 }
@@ -167,7 +167,7 @@ summary.final=await chart('kept')
 assert.equal(await helmPump.getAttribute('aria-pressed'),'true')
 assert.match(await helmPump.innerText(),/Stop pump/i)
 assert.match(summary.final.helm,/Max 4/i)
-assert.match(summary.final.lane,/Outer reach/i)
+assert.match(summary.final.lane,/West exit/i)
 // After leaving the comparison, the normal damage panel still owns its clock.
 await key('d')
 await p.waitForSelector('#damageSheet[data-ready=true]')

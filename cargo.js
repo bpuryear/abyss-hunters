@@ -25,7 +25,7 @@ export function moveCargo(c,ship,group,time,withdrawn=false){
   const left=c.east-ship.x
   if(left<=0&&time<=closing){
     ship.speed=0
-    const result=c.watchAt==null?'Assignment missed.':withdrawn?'Watch abandoned.':'Arrival recorded. Return to passage.'
+    const result=c.watchAt==null?'Assignment missed.':withdrawn?'Watch abandoned.':'Arrival recorded. Return to the exit.'
     return change(c,'Delivered',time,'Kelda delivered to East Quay. '+result)
   }
   // The liner has priority while it occupies port services. Slow down in
@@ -82,7 +82,7 @@ export function bookingIssue(s){
   if(issue)return issue
   if(s.time>=bookingEnd)return 'Pilot reservations closed at 04:00.'
   const t=s.battle.traffic
-  if(t.main.hold===12&&t.alternate.hold===12)return 'Both passages already have pilots.'
+  if(t.main.hold===12&&t.alternate.hold===12)return 'Both exits already have pilots.'
   return ''
 }
 

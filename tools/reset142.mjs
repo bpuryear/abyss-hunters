@@ -78,8 +78,8 @@ try{
   for(let i=0;i<12&&!await p.isVisible('#reviewTime');i++)await tick(1000)
   assert.ok(await p.isVisible('#reviewTime'))
   const end=await shot('end',divert?'22:00':'21:35')
-  if(divert)assert.match(end.panel,/Withdrawal window closed|North passage/i)
-  else assert.match(end.panel,/Passage cleared/i)
+  if(divert)assert.match(end.panel,baseline?/Withdrawal window closed|North passage/i:/Withdrawal window closed|East exit/i)
+  else assert.match(end.panel,baseline?/Passage cleared/i:/Patrol complete/i)
   assert.ok(log.steps.every(step=>!step.overflow.length))
   assert.deepEqual(log.errors,[])
   log.passed=true

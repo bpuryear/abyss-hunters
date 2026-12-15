@@ -54,8 +54,8 @@ test('Bergen reports keep original timestamps through signing, reload and branch
   const before=structuredClone(s)
   assert.ok(order(s,'outerSlot'))
   record(journal,s,'outerSlot')
-  assert.match(s.log[0],/Outer booked/)
-  assert.match(s.log[1],/Outer reach/)
+  assert.match(s.log[0],/West booked/)
+  assert.match(s.log[1],/West exit/)
   assert.match(s.log[2],/Choose pilot/)
   assert.deepEqual(s.logTimes.slice(0,3),[60,60,60])
   advance(s,180)
@@ -70,9 +70,9 @@ test('Bergen reports keep original timestamps through signing, reload and branch
   const retry=retryAt(s,journal,frame)
   assert.deepEqual(retry.state,before)
   assert.ok(order(retry.state,'northSlot'))
-  assert.match(retry.state.log[0],/North booked/)
+  assert.match(retry.state.log[0],/East booked/)
   assert.equal(retry.state.logTimes[0],60)
-  assert.ok(!retry.state.log.some(line=>line.includes('Outer booked')))
+  assert.ok(!retry.state.log.some(line=>line.includes('West booked')))
 })
 
 test('legacy non-single reports keep their original string-only shape',()=>{

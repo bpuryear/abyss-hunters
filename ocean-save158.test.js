@@ -13,7 +13,7 @@ function advance(s,until){
   }
 }
 
-for(const outer of [false,true])test('Open ocean v20 restores depth changes and replays a branch on '+(outer?'Outer':'North'),()=>{
+for(const outer of [false,true])test('Open ocean v20 restores depth changes and replays a branch on '+(outer?'West':'East'),()=>{
   const s=startEncounter(197,outer,0,true,'ocean158','auto')
   const inputs=[[0,'ocean158',Number(outer),'auto']]
   assert.ok(s.battle.current&&s.battle.pressure)

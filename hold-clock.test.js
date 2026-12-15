@@ -6,10 +6,10 @@ import {damageSheet} from './damage-sheet.js'
 import {order,step} from './sim.js'
 import {updateWatchLine} from './watch-line.js'
 
-test('Outer #41 excludes unofficial time inside the circle and separates repair from clearance',()=>{
+test('West #41 excludes unofficial time inside the circle and separates repair from clearance',()=>{
   const {state:s}=fixture119()
   const before=structuredClone(s)
-  assert.deepEqual(holdClock(s),{lane:'Outer',needed:210,left:170,margin:-40,status:'locked'})
+  assert.deepEqual(holdClock(s),{lane:'West',needed:210,left:170,margin:-40,status:'locked'})
   assert.match(damageSheet(s),/locked until assignment complete.*40s short.*Repair would end 20:10/)
   assert.deepEqual(s,before)
   order(s,'repair')
@@ -42,7 +42,7 @@ test('deadline tick counts, progress is credited only after unlock and the alert
   assert.ok(order(s,'divert'))
   refresh()
   assert.equal(nodes.alternateLane.firstElementChild.id,'')
-  assert.equal(holdClock(s).lane,'North')
+  assert.equal(holdClock(s).lane,'East')
   assert.equal(holdClock(s).needed,12)
 })
 

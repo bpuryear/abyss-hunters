@@ -85,10 +85,10 @@ try{
     assert.match(await p.innerText('[data-route=outer]'),/290 m radius · 03:13/)
     await layout('outer')
     const checkPlan=async name=>{
-      assert.match(await p.innerText('#objective'),/Outer reach/i)
+      assert.match(await p.innerText('#objective'),/West exit/i)
       await capture(name)
       await click('menu')
-      assert.match(await p.innerText('#panel'),/Outer reach · Extra stores/)
+      assert.match(await p.innerText('#panel'),/West exit · Extra stores/)
       assert.match(await p.innerText('#panel'),/Encounter\s+#?92\b/i)
     }
     const enter=async key=>{
@@ -126,14 +126,14 @@ try{
     const classic=encodeBattle(startEncounter(92,false,0,false),[])
     await p.evaluate(raw=>localStorage.setItem('abyss.single.1',raw),classic)
     await click('saveBattle')
-    assert.match(await p.innerText('#panel'),/Classic timing · North passage · Standard.*Outer reach · Extra stores/)
+    assert.match(await p.innerText('#panel'),/Classic timing · East exit · Standard.*West exit · Extra stores/)
     await capture('replace')
     await p.reload()
     await click('continueBattle')
     await pausedChart('00:00')
     await click('menu')
-    assert.match(await p.innerText('#panel'),/Classic timing · North passage · Standard/)
-    console.log('Encounter 92, Outer reach, restored at',time,'and restarted at 00:00')
+    assert.match(await p.innerText('#panel'),/Classic timing · East exit · Standard/)
+    console.log('Encounter 92, West exit, restored at',time,'and restarted at 00:00')
   }
   await action('single').waitFor()
   await capture('title')

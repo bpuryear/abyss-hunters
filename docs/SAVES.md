@@ -68,3 +68,7 @@ Single battle saves keep their existing input packet. During reconstruction the 
 ## 0.58 · Convoy crossing
 
 The single battle slot uses packet version 3 only with an initial `[0,"crossing",code]` row. Code still identifies the repair detail and initial return passage. The civilian lane, stern samples, activity, occupancy and watch log rebuild from the clock and inputs. Versions 1 and 2 retain their earlier layout rules. Earlier releases cannot read a version 3 crossing. A browser opening a different local HTML file may use a separate storage origin.
+
+## Exit labels in 0.170
+
+Single battle journals record a route choice as a number. No journal version changed. In Breakwater fleet snapshots for assignment zero, the loader renames North passage to East exit and Outer reach to West exit in the current goal, first stop, both traffic entries, report and log. Route and schedule checks run on the updated snapshot. Storage changes only on a subsequent save. Run `node --test legacy-exits.test.js` to exercise both directions and invalid schedules.

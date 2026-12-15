@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 const out=resolve(process.env.OUT||'/tmp/quick96')
 await mkdir(out,{recursive:true})
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
-const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
+const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
 const width=Number(process.env.WIDTH||1280),height=Number(process.env.HEIGHT||720)
 const data={width,height,sha256:createHash('sha256').update(body).digest('hex'),chromium:browser.version(),cases:[],errors:[]}
 try{
@@ -62,9 +62,9 @@ try{
    data.cases.push(initial)
    assert.match(initial.time,/^00:00/)
    const seed=Number(initial.hint.match(/Crossing #(\d+)/)[1])
-   assert.match(initial.hint,/Outer reach/)
-   assert.match(await p.innerText('#rangeGoal'),/Outer centre/)
-   assert.match(await p.innerText('#report'),/Outer reach selected/)
+   assert.match(initial.hint,/Space to start/)
+   assert.match(await p.innerText('#rangeGoal'),/West exit/)
+   assert.equal(await p.isVisible('#report'),false)
    assert.ok(await p.locator('.slip .dist').evaluate(e=>e.clientWidth>=e.scrollWidth))
    await p.screenshot({path:out+'/chart.png'})
    await key('Space')

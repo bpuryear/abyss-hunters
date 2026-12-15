@@ -111,7 +111,7 @@ async function run(width,duty){
   }
   const end=await shot('return')
   assert.ok(end.paused&&!end.review)
-  assert.match(end.objective,/Outer reach/i)
+  assert.match(end.objective,/West exit/i)
   await p.close()
 }
 try{

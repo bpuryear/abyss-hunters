@@ -58,7 +58,7 @@ try{
   assert.equal(await p.evaluate(()=>localStorage.getItem('abyss.single.1')),null)
   const first=await shot('home')
   const orders=await p.textContent('#menuOrders')
-  assert.match(orders,/Petrel .*submarine.*North passage.*12/)
+  assert.match(orders,/Petrel .*submarine.*East exit.*12/)
   assert.match(await p.innerText('#menuConditions'),/Limit 22 min/)
   assert.equal(first.screen,'home')
   await key('Enter')

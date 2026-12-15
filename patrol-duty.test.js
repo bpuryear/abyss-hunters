@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {setupDuty,dutyText,dutyEvent,updateDuty} from './patrol-duty.js'
 
 function start(mode){
-  const s={time:0,x:-321,y:123,battle:{},goal:{name:'North passage',hold:12},log:[]}
+  const s={time:0,x:-321,y:123,battle:{},goal:{name:'East exit',hold:12},log:[]}
   setupDuty(s,mode)
   return s
 }
@@ -51,10 +51,10 @@ for(const mode of ['relief','recall']){
       assert.equal(s.log[0],s.battle.report)
       if((mode==='relief')===(offset<=900)){
         assert.equal(s.battle.secured,180)
-        assert.match(dutyText(s),/North passage · Hold 12 s/)
-        s.goal.name='Outer reach'
+        assert.match(dutyText(s),/East exit · Hold 12 s/)
+        s.goal.name='West exit'
         tick(s,181)
-        assert.match(dutyText(s),/Outer reach/)
+        assert.match(dutyText(s),/West exit/)
         assert.equal(s.log.length,1)
       }else{
         assert.equal(s.result,'loss')

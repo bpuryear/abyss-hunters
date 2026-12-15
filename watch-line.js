@@ -15,7 +15,7 @@ import {bergenGap,bergenNear,convoyAtOuter,occupied,transitConflict} from './tra
 export function eventReadout(s){
   const b=s.battle
   if(b.duty){
-    if(isPilot(b.duty)&&!b.duty.permit)return {title:'Pilot choice · 01:00',text:'North or Outer'}
+    if(isPilot(b.duty)&&!b.duty.permit)return {title:'Pilot choice · 01:00',text:'East or West'}
     if(b.secured)return {title:'Return',text:s.goal.name}
     const gap=Math.ceil(Math.hypot(s.x-b.duty.x,s.y-b.duty.y))
     if(b.ocean112&&s.time<60)return {title:'Orders at 01:00',text:gap+' m from start'}
@@ -143,7 +143,7 @@ export function updateWatchLine(s,$,act,follow,projection,commandLine,reset){
     if(conflict&&!info.closed&&!info.inbound)status='Clear · '+conflict.toLowerCase()
     else if(!bothLocked&&crossing&&!arrived&&info.clear)status='Circle clear · '+holdStatus(s,info)
     else if(status==='Open')status=open
-    if(s.battle.reports166&&!unlocked(s.battle)&&!info.closed&&!info.inbound&&!conflict){
+    if(!bothLocked&&!unlocked(s.battle)&&!info.closed&&!info.inbound&&!conflict){
       if(lane==='main'&&s.time<s.battle.traffic.closes)status='Traffic '+clock(s.battle.traffic.closes)+'–'+clock(s.battle.traffic.opens)
       else if(info.clear||info.text==='Open')status=chosen?'Finish objective first':'Alternate exit'
     }

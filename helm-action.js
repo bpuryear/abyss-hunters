@@ -12,7 +12,7 @@ export function sealedHelm(s){
 export function watchHelm(s){
   if(!sealedHelm(s)||s.result)return
   const b=s.battle
-  const lane=b.traffic.diverted?'Outer':'North'
+  const lane=b.traffic.diverted?'West':'East'
   if(s.repairing)return {text:'Repair · '+s.repairing+' s',detail:b.repairResume?'16 kn queued':'Engines locked'}
   let key='guide',value,text,detail
   if(inside(s)){
@@ -31,7 +31,7 @@ export function watchHelm(s){
     const mark=resume&&b.waypoint
     text=(resume?'Resume ':'Auto ')+(mark?'W1':lane)+' · '+speed+' kn'
     const limit=speedLimit(s)
-    detail=mark?(mark.stop?'Stop at W1':'Via W1 to '+lane):'Direct to passage'
+    detail=mark?(mark.stop?'Stop at W1':'Via W1 to '+lane):'Direct to exit'
     if(speed>limit.max)detail+=' · '+limit.max+' max'
   }
   let station

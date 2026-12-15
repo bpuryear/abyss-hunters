@@ -27,7 +27,7 @@ test('Sealed dispatch stays unknown until 01:00 and both pilot assignments get b
   assert.deepEqual(counts,[24,24,27,21])
 })
 
-test('Watch 15 can finish on North after a timely transfer without changing course',()=>{
+test('Watch 15 can finish on East after a timely transfer without changing course',()=>{
   const s=open(15)
   assert.equal(s.goal.hold,210)
   run(s,180)

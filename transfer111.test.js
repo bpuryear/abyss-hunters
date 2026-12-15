@@ -18,7 +18,7 @@ function advance(s,to){
 // Both departures reach the transfer at 10:11 under Auto helm.
 const transfer=611
 for(const [seed,outer] of [[1,false],[91,true]]){
-  const route=outer?'Outer reach':'North passage'
+  const route=outer?'West exit':'East exit'
   const label='v14 #'+seed+' Auto via '+route
   test(label+' retains the course and reconstructs pilot handover on either side',()=>{
     const s=startEncounter(seed,outer,0,true,'ocean111','auto')

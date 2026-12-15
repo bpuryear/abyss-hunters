@@ -28,8 +28,8 @@ function passive(seed){
 const runs=Array.from({length:256},(_,seed)=>passive(seed))
 const count=f=>runs.filter(f).length
 console.log(JSON.stringify({
-  setup:'Crossing, Outer reach, standard watch, seeds 0–255, no inputs after launch',
-  metric:'First observed civilian occupancy and clearance in elapsed seconds, including the final tick. Measures passage occupancy only.',
+  setup:'Crossing, West exit, standard watch, seeds 0–255, no inputs after launch',
+  metric:'First observed civilian occupancy and clearance in elapsed seconds, including the final tick. Measures exit occupancy only.',
   runs:runs.length,
   entered:count(r=>r.entry!==null),
   cleared:count(r=>r.clear!==null),

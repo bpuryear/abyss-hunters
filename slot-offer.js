@@ -23,27 +23,27 @@ export function offerMarkup(s){
     const {close,finish,noWindow,unknown}=slotEstimate(s,outer)
     const left=close-finish
     const margin=finish?Math.abs(left)+(left<0?' s late':' s spare'):noWindow?'Past 24:00':'Traffic uncertain'
-    return `<tr><th scope="row">${outer?'Outer reach':'North passage'}<small>${outer&&!revised?'Auto · stop':'Auto · 16 kn'}</small></th>
+    return `<tr><th scope="row">${outer?'West exit':'East exit'}<small>${outer&&!revised?'Auto · stop':'Auto · 16 kn'}</small></th>
       <td>${clock(close)}</td><td>${finish?clock(finish)+(unknown?'*':''):'—'}</td>
       <td class="${left<0||!finish?'tight':''}">${margin}</td>
-      <td><button data-act="${outer?'outer':'north'}Slot">${revised?(outer?'Switch to':'Keep'):'Book'} ${outer?'Outer':'North'}</button></td></tr>`
+      <td><button data-act="${outer?'outer':'north'}Slot">${revised?(outer?'Switch to':'Keep'):'Book'} ${outer?'West':'East'}</button></td></tr>`
   }
-  const table=`<table><thead><tr><th>Passage</th><th>Finish by</th><th>Est. finish</th><th>Margin</th><th></th></tr></thead>
+  const table=`<table><thead><tr><th>Exit</th><th>Finish by</th><th>Est. finish</th><th>Margin</th><th></th></tr></thead>
       <tbody>${row(false)}${row(true)}</tbody></table>`
   if(revised)return `<section id="slotOffer">
     <header>PORT CONTROL　 /　02:00 <span>Clock · min / sec</span></header>
     <p><b>${d.revision}</b></p>
-    <p>North is booked. Keep it or switch to Outer. This choice is final. Shore keeps the watch either way.</p>
+    <p>East is booked. Keep it or switch to West. This choice is final. Shore keeps the watch either way.</p>
     ${table}
     <p>Both choices clear your waypoint and set direct Auto helm at 16 kn. Missing the deadline ends the patrol.</p>
     <footer>Estimates include the ${s.goal.hold} s hold. * Unconfirmed traffic may delay your finish.</footer>
   </section>`
   return `<section id="slotOffer">
     <header>PORT CONTROL　 /　01:00 <span>Clock · min / sec</span></header>
-    <p>${d.mode==='exchange'?'North bookings get a schedule update and one chance to switch at 02:00. Outer bookings are final.':'One pilot per ship. Booking sets direct Auto helm and gives up the other passage.'}</p>
+    <p>${d.mode==='exchange'?'East bookings get a schedule update and one chance to switch at 02:00. West bookings are final.':'One pilot per ship. Booking sets direct Auto helm and gives up the other exit.'}</p>
     ${table}
-    <p><b>North</b>　Shore takes your watch. Auto sets 16 kn for immediate departure.</p>
-    <p><b>Outer</b>　Auto stops Sable. Be within 900 m of the start at 03:00. If Bergen is late, hold until she arrives or shore takes over at 04:00. <strong>After relief, set 16 kn manually.</strong></p>
-    <footer>Estimates include the ${s.goal.hold} s hold at destination and assume 16 kn, with Outer restarting at 03:00. * Outer traffic is unconfirmed and may delay your finish.</footer>
+    <p><b>East</b>　Shore takes your watch. Auto sets 16 kn for immediate departure.</p>
+    <p><b>West</b>　Auto stops Sable. Be within 900 m of the start at 03:00. If Bergen is late, hold until she arrives or shore takes over at 04:00. <strong>After relief, set 16 kn manually.</strong></p>
+    <footer>Estimates include the ${s.goal.hold} s hold at destination and assume 16 kn, with West restarting at 03:00. * West traffic is unconfirmed and may delay your finish.</footer>
   </section>`
 }

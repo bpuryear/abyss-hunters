@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.170 · [Exit names](EXITS170.md)** · Standalone patrols use the same exit names across journal versions. Replays keep the original numerical route identifiers. Breakwater snapshots migrate exact legacy names before validation.
+
 **0.169 · [Depth forecast](DEPTH_AHEAD.md)** · Y toggles a six-minute profile in the regional sandbox. The new controls are local to the view. Journals are unchanged.
 
 **0.168 · [Report timing](REPORT_TIMING.md)** · Next event now pauses for timed report deliveries and expiries in regional journals 31–34. Watch log entries are derived on open. No save format changes.

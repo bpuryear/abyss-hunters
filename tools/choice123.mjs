@@ -74,7 +74,7 @@ try{
   assert.equal(first.locked,'true')
   assert.deepEqual(first.helm,['36','9','38'])
   assert.equal(first.clock,'05:32 / 22:00')
-  assert.match(first.event,/North.*No entry by 22:00/i)
+  assert.match(first.event,process.env.BASELINE?/North.*No entry by 22:00/i:/East.*No entry by 22:00/i)
   assert.ok(await paused())
   const open=async()=>{
     await click(act('changeLane'))
@@ -130,7 +130,7 @@ try{
     assert.equal(after.watch,first.watch)
     assert.equal(after.locked,first.locked)
     assert.equal(after.helm[1],'16')
-    assert.match(after.event,/Sable.*Auto.*16 kn.*North.*20:56/is)
+    assert.match(after.event,/Sable.*Auto.*16 kn.*East.*20:56/is)
     await key('v')
     const done=()=>p.isVisible('#reviewTime')
     for(let i=0;i<12&&!await done();i++){
@@ -141,7 +141,7 @@ try{
     assert.ok(await done())
     summary.result=await p.innerText('#panel')
     await shot("result")
-    assert.match(summary.result,/Passage cleared/i)
+    assert.match(summary.result,/Patrol complete/i)
     assert.match(summary.result,/20:56 OF 22:00/i)
   }
   assert.deepEqual(summary.errors,[])

@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {coursePlot} from './course-plot.js'
 
-const base={x:0,y:0,time:0,alternate:true,gx:0,gy:8000,radius:290,gate:'Outer reach',passage:'Locked'}
+const base={x:0,y:0,time:0,alternate:true,gx:0,gy:8000,radius:290,gate:'West exit',passage:'Locked'}
 const wait={...base,y:7850,time:978,trafficClosed:true,outerTraffic:'Bergen',passage:'Closed'}
 const clear={...wait,y:7950,time:1165,passage:'1/12 s',trafficClosed:false}
 test('detail reflects only current occupants and selected passage when scrubbing',()=>{

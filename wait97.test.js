@@ -11,20 +11,20 @@ test('385 · ordinary closed-circle delay is visible even if no hold credit was 
   review.push(reviewFrame(state))
   assert.equal(state.result,'win')
   assert.deepEqual(holdLosses(review),[])
-  assert.deepEqual(passageWaits(review),[{start:978,end:1164,seconds:187,gate:'Outer reach'}])
+  assert.deepEqual(passageWaits(review),[{start:978,end:1164,seconds:187,gate:'West exit'}])
   assert.equal(review[1165].hold,1)
   assert.equal(review[1176].hold,12)
 })
 
 test('off-site closures, approach before unlocking, interrupted visits, route changes and final tick',()=>{
-  const closed={x:9,y:0,gx:0,gy:0,radius:9,passage:'Closed',gate:'North passage'}
-  const frames=[{}, {x:10},{passage:'Locked'},{},{},{x:10},{},{gate:'Outer reach'}]
+  const closed={x:9,y:0,gx:0,gy:0,radius:9,passage:'Closed',gate:'East exit'}
+  const frames=[{}, {x:10},{passage:'Locked'},{},{},{x:10},{},{gate:'West exit'}]
     .map((patch,time)=>({...closed,time,...patch}))
   const before=structuredClone(frames)
   assert.deepEqual(passageWaits(frames),[
-    {start:3,end:4,seconds:2,gate:'North passage'},
-    {start:6,end:6,seconds:1,gate:'North passage'},
-    {start:7,end:7,seconds:1,gate:'Outer reach'}
+    {start:3,end:4,seconds:2,gate:'East exit'},
+    {start:6,end:6,seconds:1,gate:'East exit'},
+    {start:7,end:7,seconds:1,gate:'West exit'}
   ])
   assert.deepEqual(frames,before)
   assert.deepEqual(passageWaits([]),[])

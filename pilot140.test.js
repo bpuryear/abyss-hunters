@@ -25,7 +25,7 @@ function relief(){
   advance(s,180)
   assert.equal(s.battle.secured,180)
   assert.equal(s.speed,0)
-  assert.equal(s.goal.name,'Outer reach')
+  assert.equal(s.goal.name,'West exit')
   return {s,inputs}
 }
 

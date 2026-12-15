@@ -64,7 +64,7 @@ export function chooseEncounter(show,launch){
         <div class="planEntry"><label for="encounterNumber">Encounter</label><input id="encounterNumber" inputmode="numeric" autocomplete="off" value="1" aria-describedby="planError"><button id="drawPlan">Random</button></div>
         <div id="planError" role="alert" hidden>Enter a number from 0 to 4294967295.</div>
         <h3>Return route <span>Direct at constant 16 kn</span></h3>
-        <div class="planOptions"><button data-route="north">North passage</button><button data-route="outer">Outer reach</button></div>
+        <div class="planOptions"><button data-route="north">East exit</button><button data-route="outer">West exit</button></div>
         <h3>Repair detail <span>1 kit per patch or repair</span></h3>
         <div class="planOptions">${watches.map((w,i)=>'<button data-watch="'+i+'">'+w.name+'<small>'+w.kits+(w.kits===1?' kit':' kits')+' · '+w.seconds+'s</small></button>').join('')}</div>
         <div class="planJobs">
@@ -76,7 +76,7 @@ export function chooseEncounter(show,launch){
         <div class="jobLimits">After the first breach, each job runs once at most. Work pauses when its room is half flooded.</div>
       </section>
     </div>
-    <div class="planFooter"><button data-act="close">Back</button><button data-act="dispatchDrill" title="Compare repair timing under two different orders">Dispatch</button><button data-act="crewDrill" title="Fixed incident at 03:03 · Workshop flooded. Resume work or reassign the crew.">Crew drill · 03:03</button><button data-act="stormDrill" title="North in a gale. Compare the time lost repairing with the speed you regain.">Gale · 04:00</button><button data-act="holdDrill" title="Storm damage on approach to North. Choose when to stop for repairs.">Repair run · 15:43</button><button id="openCrossing">Passage trial</button><button data-act="launchPlan">Begin battle</button></div>
+    <div class="planFooter"><button data-act="close">Back</button><button data-act="dispatchDrill" title="Compare repair timing under two different orders">Dispatch</button><button data-act="crewDrill" title="Fixed incident at 03:03 · Workshop flooded. Resume work or reassign the crew.">Crew drill · 03:03</button><button data-act="stormDrill" title="East in a gale. Compare the time lost repairing with the speed you regain.">Gale · 04:00</button><button data-act="holdDrill" title="Storm damage on approach to East. Choose when to stop for repairs.">Repair run · 15:43</button><button id="openCrossing">Route trial</button><button data-act="launchPlan">Begin battle</button></div>
   </div>`,'')
   const root=document.getElementById('planner')
   const get=q=>root.querySelector(q)
@@ -140,14 +140,14 @@ export function chooseEncounter(show,launch){
     get('#planDuty').hidden=size!=='crossing'
     for(const el of root.querySelectorAll('[data-duty]'))el.setAttribute('aria-pressed',String(el.dataset.duty===duty))
     get('#dutyNote').textContent={
-      crossing:'Complete the original assignment, then clear either passage.',
-      sealed:'Handover planned inside 900 m at 03:00. The 01:00 dispatch may cancel it. Then clear either passage.',
-      relief:'01:00 confirms handover. At 03:00 be within 900 m of departure. Then clear either passage.',
+      crossing:'Complete the objective, then return through either exit.',
+      sealed:'Handover planned inside 900 m at 03:00. The 01:00 dispatch may cancel it. Then clear either exit.',
+      relief:'01:00 confirms handover. At 03:00 be within 900 m of departure. Then clear either exit.',
       berth:'Within 900 m at 03:00. If Bergen is late, hold until she arrives or shore relief at 04:00.',
-      exchange:'Book at 01:00. North pilots receive a revised sailing schedule at 02:00 and may switch to Outer.',
-      slot:'Start on Auto heading north. At 01:00 take North with shore relief or wait for Bergen and use Outer reach.',
+      exchange:'Book at 01:00. East pilots receive a revised sailing schedule at 02:00 and may switch to West.',
+      slot:'Start on Auto toward East exit. At 01:00 take East with shore relief or wait for Bergen and use West exit.',
       queue:'At 01:00 Bergen is held. Be beyond 900 m at 03:00.',
-      recall:'01:00 cancels handover. At 03:00 be beyond 900 m from departure. Then clear either passage.'
+      recall:'01:00 cancels handover. At 03:00 be beyond 900 m from departure. Then clear either exit.'
     }[duty]
     for(const el of root.querySelectorAll('[data-size]'))el.setAttribute('aria-pressed',String(size===el.dataset.size))
     for(const el of root.querySelectorAll('[data-helm]'))el.setAttribute('aria-pressed',String(el.dataset.helm===(helm??(outer?'auto':'manual'))))
@@ -168,11 +168,9 @@ export function chooseEncounter(show,launch){
       el.setAttribute('aria-pressed',String(seed!==null&&el.dataset.brief===(kelda?'kelda':sealed?'watch':'battle')))
     }
     const regional=size==='ocean'&&!kelda&&!sealed
-    get('[data-route=north]').textContent=regional?'East exit':'North passage'
-    get('[data-route=outer]').textContent=regional?'West exit':'Outer reach'
     const objective=kelda?'Prevent Kelda’s delivery by 11:00':'Hunt Petrel'
     root.previousElementSibling.textContent=size==='ocean'&&seed!==null&&!sealed
-      ?objective+' · Return via '+(regional?(outer?'West exit':'East exit'):outer?'Outer reach':'North passage')
+      ?objective+' · Return via '+(outer?'West exit':'East exit')
       :'Plan single battle'
     const presets=size==='ocean'?(kelda?[8,1,4]:featuredOcean(sealed)):size==='crossing'?[145,197,92]:picks
     root.querySelectorAll('[data-preset]').forEach((el,i)=>{
@@ -217,9 +215,9 @@ export function chooseEncounter(show,launch){
       return
     }
     if(slot){
-      get('#sailingNote').innerHTML='<strong>Auto · 16 kn · North passage</strong>'+
-        p.weather+' · North closed '+clock(p.closes)+'–'+clock(p.opens)+'.<br>'+
-        'Choose one pilot slot at 01:00. Complete the passage hold before your slot closes.'
+      get('#sailingNote').innerHTML='<strong>Auto · 16 kn · East exit</strong>'+
+        p.weather+' · East closed '+clock(p.closes)+'–'+clock(p.opens)+'.<br>'+
+        'Choose one pilot slot at 01:00. Complete the exit hold before your slot closes.'
       return
     }
     if(regional){
@@ -230,11 +228,11 @@ export function chooseEncounter(show,launch){
       return
     }
     get('#sailingNote').innerHTML='<strong>'+(guided?'Auto':'Manual')+' · '+speed+' kn · '+arrival+'</strong>'+
-      p.weather+' · '+clock(p.deadline)+' limit · North closed '+clock(p.closes)+'–'+clock(p.opens)+'.<br>'+
+      p.weather+' · '+clock(p.deadline)+' limit · East closed '+clock(p.closes)+'–'+clock(p.opens)+'.<br>'+
       (size==='ocean'&&kelda?ferryNotice(seed)+(p.main.hold!==p.alternate.hold?'<br>03:00–04:00 · Watch with pilot · ':'<br>03:00 · Arrival watch · ')+recordCost+' s of crew time.<br>':'')+
       (warning?'<b>'+warning+'.</b><br>':'')+
       (p.main.hold!==p.alternate.hold?'Return holds · '+pilotTimes(p):'After the objective, hold '+destination.name+' for '+destination.hold+' s.')+
-      (p.main.hold!==p.alternate.hold?(kelda?'<br>Unreserved pilot moves if Fjord arrives alone · ':'<br>Fjord’s solo arrival swaps holds · Due ')+clock(p.pilotAt):size==='ocean'?'<br>Fjord · Pilot due '+clock(p.pilotAt)+'. Traffic can reset an Outer hold.':size==='crossing'?'<br><b>Convoy traffic can reset an Outer reach hold.</b>':'')
+      (p.main.hold!==p.alternate.hold?(kelda?'<br>Unreserved pilot moves if Fjord arrives alone · ':'<br>Fjord’s solo arrival swaps holds · Due ')+clock(p.pilotAt):size==='ocean'?'<br>Fjord · Pilot due '+clock(p.pilotAt)+'. Traffic can reset the West exit timer.':size==='crossing'?'<br><b>Convoy traffic can reset the West exit timer.</b>':'')
   }
   for(const el of root.querySelectorAll('[data-duty]'))el.onclick=()=>{duty=el.dataset.duty;update()}
   for(const el of root.querySelectorAll('[data-size]'))el.onclick=()=>{size=el.dataset.size;update()}

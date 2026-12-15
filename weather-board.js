@@ -20,7 +20,7 @@ export function sailingBoard(c,roster){
       <small>${job.effect}</small></th>
       ${cells}
       <td>${done?'Clear':`<button data-job="${i}" aria-label="Quick start · ${job.title}">Quick start</button><button data-voyage="${i}" aria-label="Sail approach · ${job.title}">Sail 8+ km</button>`}</td></tr>
-      ${done?'':`<tr class="shipping"><td colspan="7">Today’s main passage closure ${clock(crossing.closes)}–${clock(crossing.opens)} · ${ship.name} crossing</td></tr>`}`
+      ${done?'':`<tr class="shipping"><td colspan="7">Today’s main exit closure ${clock(crossing.closes)}–${clock(crossing.opens)} · ${ship.name} crossing</td></tr>`}`
   }).join('')
   return `<table class="met"><thead><tr><th scope="col">Five-day forecast</th>${headings}<th scope="col">Orders</th></tr></thead><tbody>${lines}</tbody></table>
     <p class="metKey">Both return circles move with the weather. <strong>Calm</strong> brings them ${-pilotShift.Calm} m closer. <strong>Gale</strong> moves them ${pilotShift.Gale} m farther out. Settled seas keep the usual distance.</p>`

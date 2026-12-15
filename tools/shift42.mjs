@@ -83,5 +83,5 @@ try{
   await click('changeLane')
   assert.equal(await p.innerText('#range'),'7.83 km')
   assert.deepEqual(errors,[])
-  console.log('PASS · seed 197 retains both passages through save, reload and replay')
+  console.log('PASS · seed 197 retains both exits through save, reload and replay')
 }finally{await browser.close()}

@@ -36,15 +36,15 @@ test('withdrawal is explicit, reversible only by retry, and never grants assignm
     assert.equal(s.battle.secured,undefined)
     assert.equal(s.time,656)
     const frames=[before,after,reviewFrame(s)]
-    assert.match(outcomeLine(s,frames),/Sable returned via North passage/)
+    assert.match(outcomeLine(s,frames),/Sable returned via East exit/)
     assert.match(reviewMarkup(s,frames),/Abandoned .*Clear · 10:56/s)
     assert.equal(retryAt(s,inputs,before).state.battle.withdrawnAt,undefined)
     assert.equal(retryAt(s,inputs,after).state.battle.withdrawnAt,at)
     assert.equal(order(s,'withdraw'),false)
   }
 })
-test('deadline, loss and safe Outer return have distinct records',()=>{
-  for(const [id,outer,match] of [[2,false,/Return window closed/],[11,false,/Sable was lost/],[1,true,/Sable returned via Outer reach/]]){
+test('deadline, loss and safe West return have distinct records',()=>{
+  for(const [id,outer,match] of [[2,false,/Return window closed/],[11,false,/Sable was lost/],[1,true,/Sable returned via West exit/]]){
     const s=open(id,outer)
     assert.ok(assignWatch(s,'patch'))
     assert.ok(order(s,'withdraw'))

@@ -64,7 +64,7 @@ test('booking requires idle crew, 30 available seconds and a current assignment'
   for(const version of ['kelda151','kelda147','kelda145','ocean112'])reject(open(7,180,false,version))
 })
 
-test('the pilot stays at the passage selected at booking, even after switching or withdrawing',()=>{
+test('the pilot stays at the exit selected at booking, even after switching or withdrawing',()=>{
   const s=open()
   assert.ok(order(s,'divert'))
   assert.ok(order(s,'bookWatch'))

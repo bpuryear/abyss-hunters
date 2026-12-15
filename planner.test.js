@@ -46,11 +46,11 @@ test('256 previews match independently generated Single battle starts',()=>{
   assert.deepEqual(counts,{Calm:84,Settled:87,Gale:85})
 })
 
-test('Outer reach starts as one tick-zero diversion and resumes with the same state',()=>{
+test('West exit starts as one tick-zero diversion and resumes with the same state',()=>{
   const seed=92,s=startEncounter(seed,true,0,false),expected=reference(seed)
   assert.ok(order(expected,'divert'))
   assert.deepEqual(s,expected)
-  assert.equal(s.goal.name,'Outer reach')
+  assert.equal(s.goal.name,'West exit')
   const tick=boat=>{step(boat);respond(boat)}
   for(let i=0;i<100;i++)tick(s)
   const inputs=[[0,'divert',null]]

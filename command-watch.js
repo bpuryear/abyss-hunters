@@ -32,7 +32,7 @@ export function commandWatch(s){
   const {projection,finish,eta,noWindow}=projectHold(s,schedule)
   if(pilotOffer(s))return {projection,title:'Relief pilot [W]',text:'Wait 2:15 or depart',station:true,tone:'normal'}
   if(b.duty.boarding==='waiting')return {projection,title:'Boarding · '+(boardingEnd-s.time)+' s',text:'Stay stopped to 05:15',tone:'normal'}
-  const lane=b.traffic.diverted?'Outer':'North'
+  const lane=b.traffic.diverted?'West':'East'
   const helm=b.guided?'Auto':'Manual'
   const limit=speedLimit(s)
   const speed=s.repairing?(b.repairResume?'16 kn at '+clock(s.time+s.repairing):'Repair · '+s.repairing+'s'):

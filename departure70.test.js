@@ -5,7 +5,7 @@ import {forecast,step} from './sim.js'
 import {decodeBattle,encodeBattle} from './single-check.js'
 import {occupied} from './traffic.js'
 
-test('departure forecast and saved orders match both passages and each crew',()=>{
+test('departure forecast and saved orders match both exits and each crew',()=>{
   for(const [key,size,chart] of [['offshore',true,false],['ocean','ocean',true],['crossing','crossing','crossing']]){
     for(const outer of [false,true])for(const helm of [undefined,'manual','auto'])for(const watch of [0,1,2]){
       const s=startEncounter(1987,outer,watch,true,size,helm)

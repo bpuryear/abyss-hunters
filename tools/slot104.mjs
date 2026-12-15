@@ -116,7 +116,7 @@ async function run(){
   if(side==='outer'){
     await reach('03:00')
     const watch=await shot('watch')
-    assert.match(watch.objective,/Outer reach|04:00/)
+    assert.match(watch.objective,/West exit|04:00/)
   }
   await p.close()
 }

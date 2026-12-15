@@ -9,7 +9,7 @@ export function holdClock(s){
   const needed=s.goal.hold-credited
   const left=s.deadline-s.time
   const margin=left-needed
-  const lane=b.reports166?s.goal.name:b.traffic.diverted?'Outer':'North'
+  const lane=b.reports166?s.goal.name:b.traffic.diverted?'West':'East'
   const status=!unlocked(b)?'locked':credited?credited+'s credited':'unlocked'
   return {lane,needed,left,margin,status}
 }

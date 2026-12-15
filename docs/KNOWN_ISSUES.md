@@ -1,5 +1,7 @@
 # Open risks
 
+- 0.170 The route audit covers return destinations. Older pilot and convoy briefings still use compact terms such as “hold” and “pilot”. Named operations and the separate trip to the patrol area retain some uses of “passage”.
+
 - 0.169 The profile samples the simulated boat at three positions each second. The model can still intersect steep slopes. In the Norway grounding check the static hull overlapped by about 10 cm. The graph assumes current orders and can end early on loss.
 
 - 0.168 Next event may stop on a patrol incident before the requested report. Coincident events can share a stop. The Watch log lists both. At normal speed reports still expire without an automatic pause.

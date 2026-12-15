@@ -41,13 +41,13 @@ try{
   await p.mouse.click(507,261)
   const lane=()=>p.innerText('#mainLane')
   const first=await lane()
-  assert.match(first,/W1.*North passage.*ETA 02:50/i)
+  assert.match(first,/W1.*East exit.*ETA 02:50/i)
   const eta=first.match(/ETA \d\d:\d\d/)[0]
   const heading=await p.inputValue('#heading')
   const check=async(name,external=false)=>{
     await capture(name)
     assert.equal(await lane(),first,name+' route changed')
-    assert.match(await p.innerText('#alternateLane strong'),/Outer reach open/i)
+    assert.match(await p.innerText('#alternateLane strong'),/West exit open/i)
     assert.match(await p.innerText('#clock'),/^01:37/)
     assert.ok(await p.isVisible('[data-act=pause].active'),name+' unpaused')
     assert.ok(!await p.isVisible('dialog[open]'),name+' unexpected dialog')

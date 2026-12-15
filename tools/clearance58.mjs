@@ -65,7 +65,7 @@ for(const key of Object.keys(overlapRuns)){
   m.seconds=Number(m.seconds.toFixed(3))
 }
 console.log(JSON.stringify({
-  setup:'Crossing, Outer reach, standard watch, seeds 0–2047, no input after launch, through loss',
+  setup:'Crossing, West exit, standard watch, seeds 0–2047, no input after launch, through loss',
   metric:'Minimum clearance of civilian pairs and civilians against non-transit ships and transit separately. Linear motion within each tick. All scheduled transits included regardless of vessel type. Player and submerged contacts excluded.',
   radii:'Liner 80 m, tug 25 m, other surface ships half the hull diagonal. Touching counts as overlap before rounding.',
   runs,ticks,segments,anyOverlap,overlapRuns,min

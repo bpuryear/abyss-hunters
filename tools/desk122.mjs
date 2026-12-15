@@ -90,7 +90,7 @@ try{
     assert.ok(!state.event.clipped&&state.event.clear,'Watch text clipped or obscured '+JSON.stringify(state.event))
     assert.ok(state.actions.every(([,hit])=>hit),JSON.stringify(state.actions))
     if(!process.env.BASELINE){
-      for(const pattern of [/Sable/i,/manual/i,/9\s*kn/i,/North/i,/no entry/i,/22:00/])assert.match(state.event.text,pattern)
+      for(const pattern of [/Sable/i,/manual/i,/9\s*kn/i,/East/i,/no entry/i,/22:00/])assert.match(state.event.text,pattern)
     }
     assert.ok(state.tags.every(t=>t.clear))
     if(!process.env.BASELINE)assert.ok(state.scroll<=1,'Panel scrolls '+state.scroll+'px')
@@ -119,7 +119,7 @@ try{
     await click(act(await p.isVisible('[data-act=watchHelm]')?'watchHelm':'foldGuide'))
     summary.guide=await p.innerText('[data-act=watchEvent]')
     console.log(summary.guide)
-    assert.match(summary.guide,/Sable.*Auto.*16 kn.*North.*20:56/is)
+    assert.match(summary.guide,process.env.BASELINE?/Sable.*Auto.*16 kn.*North.*20:56/is:/Sable.*Auto.*16 kn.*East.*20:56/is)
     assert.equal(await p.inputValue('#speed'),'16')
     assert.ok(await paused())
     assert.equal(await p.innerText('#clock'),first.orders.time)
@@ -136,7 +136,7 @@ try{
     assert.ok(await done())
     summary.result=await p.innerText('#panel')
     await p.screenshot({path:resolve(out,'result.jpg'),quality:88})
-    assert.match(summary.result,/Passage cleared/i)
+    assert.match(summary.result,process.env.BASELINE?/Passage cleared/i:/Patrol complete/i)
     assert.match(summary.result,/20:56 OF 22:00/i)
   }else{
     await key('o')

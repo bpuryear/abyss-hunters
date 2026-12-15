@@ -96,7 +96,7 @@ function crewTable(s,crew){
 
 export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,lossAt,crew},{paused=true,seeking=false,rate=1,reset}={}){
   const exits=s.battle.reports166
-  const pending=exits&&!unlocked(s.battle)
+  const pending=!unlocked(s.battle)
   const showHolds=s.battle.duty?.handedAt||current.required!==alternate.required
   const entryDelta=alternate.eta-current.eta
   const finishDelta=alternate.finish-current.finish
@@ -121,7 +121,7 @@ export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,loss
   }
   function autoOption(){
     if(!auto)return ''
-    const lane=auto.lane.title.split(' ')[0]
+    const lane=auto.lane.title
     const hazard=auto.projection.warning
     const finish=auto.finish
     const outlook=hazard&&(!finish||s.time+hazard.t<=finish)?'Check depth':
@@ -161,12 +161,14 @@ export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,loss
     }
     if(noWindow){
       if(!late&&entry!=='No entry')notes.push('No full hold on this course')
-    }else if(!unknown&&!pending){
+    }else if(!unknown){
       if(s.battle.civilianCrossing&&schedule.outer&&!convoy.length)notes.push('Convoy forecast · stays outside')
-      const margin=s.deadline-finish
       if(lossAt<=finish)notes.push('◆ Hold after hull loss · '+clock(finish))
-      else if(margin>=0&&margin<60)notes.push('◆ Hold ends '+clock(finish)+' · '+(margin?margin+' s spare':'at limit'))
-      else notes.push('◆ Possible finish '+clock(finish))
+      else if(!pending){
+        const margin=s.deadline-finish
+        if(margin>=0&&margin<60)notes.push('◆ Hold ends '+clock(finish)+' · '+(margin?margin+' s spare':'at limit'))
+        else notes.push('◆ Possible finish '+clock(finish))
+      }
     }
     return track+notes.map(line=>'<p class="'+(line==='Convoy at entry'||line==='Convoy during hold'||line.startsWith('◆ Hold after')?'late':'holdNote')+'">'+line+'</p>').join('')
   }
@@ -193,7 +195,7 @@ export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,loss
   const held=s.battle.plan.seconds
   const warning=held?'<p class="holdCost">Switching resets '+held+' s held. '+(s.goal.hold-held)+' s left if you stay inside while open.</p>':''
   const cap=limit.max<Math.max(s.targetSpeed,speed)?'<br><b class="late">'+limit.cause+' max '+limit.max+' kn</b>':''
-  const command=held?'Auto helm · '+String(heading).padStart(3,'0')+'° · Order '+speed+' kn':'Switch order '+speed+'&nbsp;kn'
+  const command=held?'Auto helm · '+String(heading).padStart(3,'0')+'° · Order '+speed+' kn':'Switching sets Auto helm to '+speed+'&nbsp;kn'
   const resume=paused?'Esc keeps paused':seeking?'Esc resumes Next event':'Esc resumes '+rate+'×'
   return `<section id="passageReview">
     <header>Paused ${clock(s.time)} → Limit ${clock(s.deadline)}${held?' · mm:ss':''}${cap}</header>
@@ -205,7 +207,7 @@ export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,loss
     ${warning}
     ${exits?`<p>Switching sets Auto helm to ${speed} kn${s.battle.waypoint?' and clears W1':''}.</p>
     <p>${unlocked(s.battle)?'Stay':'After the objective, stay'} inside the selected exit for ${s.goal.hold} s. Stripes mark traffic.</p>`:`<p>${command}${s.battle.waypoint?' · clears W1':''}.</p>
-    <p>${unlocked(s.battle)?'':'Hold locked until objective complete. '}${showHolds?'Holds include entry.':'Hold '+s.goal.hold+'&nbsp;s including entry.'} ${reservation?reservation+' even if you switch.':current.revised?(s.battle.ocean112&&s.battle.duty?'Fjord must arrive alone by '+clock(s.battle.convoy.pilotAt)+' to swap holds.':'Fjord’s solo arrival will swap holds unless yours has started.'):'Stripes show traffic. No new damage or delays assumed.'}</p>`}
-    <footer class="${alternate.noWindow?'miss':''}"><small>${resume}</small><button data-act="confirmPassage">Switch to ${exits?alternate.lane.title:alternate.lane.title.split(' ')[0]}</button><button data-act="close">Keep course</button></footer>
+    <p>${unlocked(s.battle)?'':'Finish the objective first. '}${showHolds?'Stay inside for the time shown.':'Stay inside for '+s.goal.hold+'&nbsp;s.'} ${reservation?reservation+' even if you switch.':current.revised?(s.battle.ocean112&&s.battle.duty?'Fjord must arrive alone by '+clock(s.battle.convoy.pilotAt)+' to swap holds.':'Fjord’s solo arrival will swap holds unless yours has started.'):'Stripes show traffic. No new damage or delays assumed.'}</p>`}
+    <footer class="${alternate.noWindow?'miss':''}"><small>${resume}</small><button data-act="confirmPassage">Switch to ${alternate.lane.title}</button><button data-act="close">Keep course</button></footer>
   </section>`
 }

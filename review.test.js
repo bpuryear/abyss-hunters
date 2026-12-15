@@ -72,7 +72,7 @@ test('a return circle has no credit before the primary objective, including at e
   assert.match(outcomeLine(s,[reviewFrame(s)]),/remained incomplete/)
 })
 
-test('review separates the chosen passage from earlier progress on another passage',()=>{
+test('review separates the chosen passage from earlier progress on another exit',()=>{
   const s=start(),b=s.battle
   b.secured=1
   s.time=9
@@ -89,7 +89,7 @@ test('review separates the chosen passage from earlier progress on another passa
   b.plan.seconds=12
   s.result='win'
   s.x=s.goal.x;s.y=s.goal.y
-  assert.match(outcomeLine(s,[reviewFrame(s)]),/Mission complete.*Outer reach.*12/)
+  assert.match(outcomeLine(s,[reviewFrame(s)]),/Mission complete.*West exit.*12/)
 })
 
 test('breach warning matches immediate flooding across all compartment states',()=>{

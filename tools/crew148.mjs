@@ -83,7 +83,7 @@ try{
     await act('confirmWithdraw')
     await finish()
     await shot('safe')
-    assert.match(await panel(),/Sable returned via North passage at 12:42/)
+    assert.match(await panel(),/Sable returned via East exit at 12:42/)
     assert.equal(await p.evaluate(()=>localStorage.getItem('abyss.single.1')),raw)
   }
   assert.deepEqual(log.errors,[])

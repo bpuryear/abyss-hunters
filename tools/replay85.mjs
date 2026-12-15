@@ -13,7 +13,7 @@ for(const suffix of ['', 'win']){
   while(!state.result){step(state);review.push(reviewFrame(state))}
   runs.push({
     frames:review,
-    html:reviewMarkup(state,review,'Open ocean · North passage · Standard'),
+    html:reviewMarkup(state,review,'Open ocean · East exit · Standard'),
     outcome:outcomeLine(state,review)
   })
 }
@@ -23,8 +23,8 @@ const {outputFiles}=await build({stdin:{contents:`
   const runs=JSON.parse(document.querySelector('#records').textContent)
   function show(index){
     const run=runs[index]
-    panel.innerHTML='<h2>'+(index?'Passage cleared':'Time expired')+'</h2>'+run.html+
-      '<div class="reviewActions"><button>Stay on Outer reach</button><button>Return to North passage</button></div>'
+    panel.innerHTML='<h2>'+(index?'Patrol complete':'Time expired')+'</h2>'+run.html+
+      '<div class="reviewActions"><button>Stay on West exit</button><button>Return to East exit</button></div>'
     panel.querySelector('#reason').textContent=run.outcome
     panel.querySelectorAll('.reviewActions button').forEach((button,i)=>{
       button.setAttribute('aria-pressed',String(index===i))
@@ -56,12 +56,12 @@ try{
   await p.setContent(page)
   await p.evaluate(()=>document.fonts.ready)
   await p.locator('#holdReplay').click()
-  await p.getByText('Return to North passage',{exact:true}).click()
+  await p.getByText('Return to East exit',{exact:true}).click()
   assert.match(await p.innerText('#reason'),/Mission complete/)
   await p.locator('#holdReplay').click()
   await p.waitForFunction(()=>document.querySelector('#reviewTime').value==='976')
   assert.match(await p.innerText('#reviewReadout'),/8 s → 0 s/)
-  await p.getByText('Stay on Outer reach',{exact:true}).click()
+  await p.getByText('Stay on West exit',{exact:true}).click()
   assert.equal(await p.inputValue('#reviewTime'),'1320')
   assert.deepEqual(errors,[])
   await writeFile(process.argv[2]||'../Abyss-0.85.0-replays.html',page)

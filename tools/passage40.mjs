@@ -50,7 +50,7 @@ try{
   await p.waitForSelector('dialog[open]')
   await capture('result')
   console.log(await p.innerText('#panel'))
-  assert.match(await p.innerText('#panel'),/Passage cleared/)
+  assert.match(await p.innerText('#panel'),/Patrol complete/)
   assert.deepEqual(errors,[])
   console.log('PASS',build,out)
 }finally{await browser.close()}

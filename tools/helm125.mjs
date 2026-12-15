@@ -79,8 +79,8 @@ try{
     assert.ok(button.usable&&button.overflow.every(n=>n<=1))
     if(baseline)assert.match(button.label,auto?/Release/i:/North.*16 kn/i)
     else{
-      assert.match(button.label,auto?/^Release Auto/i:/^Auto North · 16 kn/i)
-      assert.match(button.label,auto?/Keep 017° · 16 kn/i:/Direct to passage/i)
+      assert.match(button.label,auto?/^Release Auto/i:/^Auto East · 16 kn/i)
+      assert.match(button.label,auto?/Keep 017° · 16 kn/i:/Direct to exit/i)
       assert.deepEqual(button.rect,summary.steps[0].buttons[0].rect,"Helm control shifted")
     }
     assert.match(state.event,auto?/Auto.*16 kn.*19:13/is:/Manual/i)

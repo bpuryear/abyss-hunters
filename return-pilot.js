@@ -15,7 +15,7 @@ export function postPilot(s,seed){
 }
 
 export function pilotTimes(t){
-  return 'North '+t.main.hold+' s · Outer '+t.alternate.hold+' s'
+  return 'East '+t.main.hold+' s · West '+t.alternate.hold+' s'
 }
 
 // The reservation stays at the booked passage if Sable changes course.

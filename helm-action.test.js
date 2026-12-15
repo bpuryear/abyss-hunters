@@ -53,7 +53,7 @@ test('resume with W1 keeps the waypoint, release clears it and retains the actua
 test('manual engagement respects higher orders and repairs lock helm assistance',()=>{
   const s=watch(9,179)
   order(s,'speed',20)
-  assert.equal(watchHelm(s).text,'Auto North · 20 kn')
+  assert.equal(watchHelm(s).text,'Auto East · 20 kn')
   s.hull=80
   order(s,'repair')
   assert.equal(watchHelm(s).key,undefined)

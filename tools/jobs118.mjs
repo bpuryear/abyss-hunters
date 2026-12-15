@@ -64,7 +64,7 @@ for(const field of ['occupied','alive','both','spent','end','water','result']){
   changed[field]=runs.filter(r=>new Set(Object.keys(plans).map(name=>value(r[name]))).size>1).map(r=>r.seed)
 }
 console.log(JSON.stringify({
-  method:'Current Open ocean seeds 1–96 excluding 32 sealed watches. Standard crew. Auto toward initially short passage, no diversion or assignment orders. Request repair after each incident with kit and over 60 seconds left. The Reserve control stops after spending two kits. Resume 16 kn after work. Start support jobs in order as soon as each becomes available. No other support work.',
-  key:'starts, firstRepair, lastRepair and end in seconds. Repair times count accepted orders. complete counts finished jobs in sequence. spent counts repair kits. occupied records first uninterrupted clear passage hold independent of assignment, even if later lost. alive means positive hull at simulation end. both requires occupied and alive. changed lists seeds where plans differ, treating occupied as boolean. water is final flooding.',
+  method:'Current Open ocean seeds 1–96 excluding 32 sealed watches. Standard crew. Auto toward exit with the initially shorter hold, no diversion or assignment orders. Request repair after each incident with kit and over 60 seconds left. The Reserve control stops after spending two kits. Resume 16 kn after work. Start support jobs in order as soon as each becomes available. No other support work.',
+  key:'starts, firstRepair, lastRepair and end in seconds. Repair times count accepted orders. complete counts finished jobs in sequence. spent counts repair kits. occupied records first uninterrupted clear exit timer independent of assignment, even if later lost. alive means positive hull at simulation end. both requires occupied and alive. changed lists seeds where plans differ, treating occupied as boolean. water is final flooding.',
   departures:runs.length,totals,changed,runs
 }))

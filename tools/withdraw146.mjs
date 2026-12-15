@@ -67,7 +67,7 @@ try{
     await shot('active')
     await finish()
     await shot('returned')
-    assert.match(await panel(),/Sable returned via North passage at 10:56/)
+    assert.match(await panel(),/Sable returned via East exit at 10:56/)
     assert.match(await panel(),/Abandoned · 08:00/)
     const row=p.locator('#reviewLog button').filter({hasText:'Kelda assignment abandoned'})
     await row.scrollIntoViewIfNeeded()

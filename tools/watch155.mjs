@@ -85,7 +85,7 @@ try{
   await brief()
   await shot('restored')
   assert.ok((await panel()).includes('Arrival watch accepted at '+when+'. 0 s of support left'))
-  if(book)assert.match(await panel(),/Pilot reserved at North passage · North 12 s · Outer 210 s/)
+  if(book)assert.match(await panel(),/Pilot reserved at East exit · East 12 s · West 210 s/)
   await click('#panel [data-act=close]')
   if(await p.isVisible('[data-act=chart]:not(.active)'))await act('chart')
   for(let i=0;i<45&&!await p.isVisible('#panel');i++){
@@ -98,7 +98,7 @@ try{
   await shot('end')
   log.end=await panel()
   assert.match(log.end,/arrival recorded/i)
-  if(book)assert.match(log.end,/North 12 s · Outer 210 s/)
+  if(book)assert.match(log.end,/East 12 s · West 210 s/)
   assert.doesNotMatch(log.end,/Orders at 01:00/)
   await p.locator('#reviewLog button').filter({hasText:'Arrival watch accepted'}).click()
   await tick(125)

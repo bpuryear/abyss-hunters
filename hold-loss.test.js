@@ -15,7 +15,7 @@ for(const suffix of ['','win']){
       review.push(reviewFrame(state))
     }
     assert.equal(state.result,suffix?'win':'loss')
-    assert.deepEqual(holdLosses(review),[{index:976,seconds:8,gate:'North passage',route:true,detail:'Route changed to Outer reach'}])
+    assert.deepEqual(holdLosses(review),[{index:976,seconds:8,gate:'East exit',route:true,detail:'Route changed to West exit'}])
     assert.equal(review[976].hold,8)
     assert.equal(review[977].hold,0)
   })
@@ -40,17 +40,17 @@ test('returning to the original route before another tick still loses the entire
   assert.deepEqual(holdLosses([first,next]),[{index:0,seconds:1,gate:first.gate,route:true,detail:'Route changed and restored'}])
 })
 
-test('Outer reach traffic closes the gate at 15:01, after five seconds held',()=>{
+test('West exit traffic closes the gate at 15:01, after five seconds held',()=>{
   const s=startEncounter(562,true,0,true,'crossing')
   while(s.time<895)step(s)
   const copy=decodeBattle(encodeBattle(s,[[0,'crossing',1]])).state
   copy.battle.secured=895 // Isolate the return phase.
   const frames=[reviewFrame(copy)]
   while(copy.time<902){step(copy);frames.push(reviewFrame(copy))}
-  assert.deepEqual(holdLosses(frames),[{index:6,seconds:5,gate:'Outer reach',route:false,detail:'Bergen in passage'}])
+  assert.deepEqual(holdLosses(frames),[{index:6,seconds:5,gate:'West exit',route:false,detail:'Bergen in West exit'}])
 })
 
-test('a moving boat leaves North passage at 04:05 and loses six seconds',()=>{
+test('a moving boat leaves East exit at 04:05 and loses six seconds',()=>{
   const s=startEncounter(5,false)
   order(s,'heading',37)
   order(s,'speed',16)
@@ -63,12 +63,12 @@ test('a moving boat leaves North passage at 04:05 and loses six seconds',()=>{
   assert.equal(loss.seconds,6)
   assert.equal(loss.detail,'1 m outside circle')
   const before=frames[loss.index-1],after=frames[loss.index]
-  assert.equal(holdLosses([before,{...after,passage:'Closed',outerTraffic:'Bergen'}])[0].detail,'Passage closed · 1 m outside circle')
+  assert.equal(holdLosses([before,{...after,passage:'Closed',outerTraffic:'Bergen'}])[0].detail,'Exit closed · 1 m outside circle')
   assert.equal(holdLosses([before,{...after,passage:'Closed',trafficClosed:true,outerTraffic:'Bergen'}])[0].detail,'Transit traffic · 1 m outside circle')
 })
 
 test('no event for a continuing hold, no invented cause for incomplete samples',()=>{
-  const held={hold:4,gate:'Outer reach'}
+  const held={hold:4,gate:'West exit'}
   assert.deepEqual(holdLosses([held,{...held,hold:5}]),[])
   assert.equal(holdLosses([held,{...held,hold:0}])[0].detail,'Hold reset')
 })

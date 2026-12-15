@@ -1,0 +1,73 @@
+{
+  "width": 1280,
+  "height": 720,
+  "sha256": "3b45b6f1ab60af52f66a54e1c425ac8255a69d75ef7ac85482419d3449286f85",
+  "chromium": "156.0.8078.79",
+  "cases": [
+    {
+      "label": "title",
+      "top": 44.265625,
+      "end": 372.8125,
+      "footer": 662.234375,
+      "active": "ocean"
+    },
+    {
+      "label": "selected",
+      "top": 44.265625,
+      "end": 341.484375,
+      "footer": 662.234375,
+      "active": "quickCrossing"
+    },
+    {
+      "time": "00:00 / 22:00",
+      "mode": "Auto · West exit",
+      "order": "16",
+      "actual": "9 kn",
+      "range": "7.51 km",
+      "eta": "ETA 14:42",
+      "lane": "EAST EXIT\nTraffic 13:53–15:05",
+      "hint": "PAUSED · Crossing #554968 · Space to start"
+    },
+    {
+      "label": "saved",
+      "top": 54.96875,
+      "end": 383.515625,
+      "footer": 662.234375,
+      "active": "ocean"
+    },
+    {
+      "time": "00:01 / 22:00",
+      "mode": "Auto · West exit",
+      "order": "16",
+      "actual": "9.5 kn",
+      "range": "7.51 km",
+      "eta": "ETA 14:42",
+      "lane": "EAST EXIT\nTraffic 13:53–15:05",
+      "hint": "PAUSED · Battle restored"
+    },
+    {
+      "time": "06:05 / 22:00",
+      "mode": "Auto · West exit",
+      "order": "16",
+      "actual": "16 kn",
+      "range": "4.54 km",
+      "eta": "ETA 14:42",
+      "lane": "EAST EXIT\nTraffic 13:53–15:05",
+      "hint": "PAUSED · Sable hit. Trim damaged · depth locked."
+    }
+  ],
+  "errors": [],
+  "packet": [
+    4,
+    554968,
+    1,
+    [
+      [
+        0,
+        "crossing",
+        1
+      ]
+    ],
+    2028534272
+  ]
+}

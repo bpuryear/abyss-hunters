@@ -23,7 +23,7 @@ test('quick start wide inset retains current passage and leaves the scale unobst
   const labels=[]
   c.fillText=text=>labels.push(text)
   map.draw(s,null,{points:[]})
-  assert.ok(labels.some(v=>v.includes('NORTH PASSAGE')),labels.join(' / '))
+  assert.ok(labels.some(v=>v.includes('EAST EXIT')),labels.join(' / '))
   assert.ok(!labels.some(v=>v.includes('KELDA')),labels.join(' / '))
   assert.ok(labels.some(v=>v.includes('SYMBOLS ENLARGED')))
 })

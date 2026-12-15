@@ -42,7 +42,7 @@ function tick(s){
   respond(s)
 }
 
-test('1987 live crossing closes Outer at physical entry and survives a mid-closure reload',()=>{
+test('1987 live crossing closes West at physical entry and survives a mid-closure reload',()=>{
   const s=departure(),gate=s.goal
   let restored,entry
   while(!s.result){
@@ -69,7 +69,7 @@ test('1987 live crossing closes Outer at physical entry and survives a mid-closu
   assert.equal(convoyAtOuter(s),undefined)
 })
 
-test('Outer hold resets on live civilian entry and requires an entire fresh hold after reopening',()=>{
+test('West hold resets on live civilian entry and requires an entire fresh hold after reopening',()=>{
   // Find the first occupied tick independently of a fixed arrival timestamp.
   const probe=departure()
   while(!probe.result&&!convoyAtOuter(probe))tick(probe)

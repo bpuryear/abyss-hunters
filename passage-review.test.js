@@ -73,7 +73,7 @@ test('118 · Bergen crosses the 1800 m warning at 08:46 while a switch still per
   assert.equal(alternate.late,false)
 })
 
-test('145 · when Bergen occupies Outer at 15:42, switching misses the limit',()=>{
+test('145 · when Bergen occupies West at 15:42, switching misses the limit',()=>{
   const s=crossing(145)
   for(let i=0;i<942;i++)step(s)
   assert.equal(convoyAtOuter(s)?.name,'Bergen')
@@ -96,7 +96,7 @@ test('ordinary zero-hold changes skip review, results and repairs block review',
   assert.equal(comparePassages(s),undefined)
 })
 
-test('a manual course missing North does not imply insufficient time',()=>{
+test('a manual course missing East does not imply insufficient time',()=>{
   const {current,html}=review(crossing(1987,false))
   assert.equal(current.entry,'No entry')
   assert.match(html,/Manual course/)
@@ -194,7 +194,7 @@ test('coastal drill compares both directions only during a single battle hold',(
   }
 })
 
-test('manual Sealed return can preview Auto without changing the passage or committing the helm',()=>{
+test('manual Sealed return can preview Auto without changing the exit or committing the helm',()=>{
   const s=startEncounter(63,false,0,true,'ocean112')
   assert.equal(comparePassages(s)?.auto,undefined)
   while(s.time<332)step(s)
@@ -204,7 +204,7 @@ test('manual Sealed return can preview Auto without changing the passage or comm
   assert.equal(auto.speed,16)
   assert.equal(auto.revised.hold,210)
   assert.equal(auto.revised.finish,undefined)
-  assert.match(html,/Auto to North · 16 kn/)
+  assert.match(html,/Auto to East exit · 16 kn/)
   assert.match(html,/If ordered · Hold ends 20:56/)
   assert.match(html,/If transferred · no full hold/)
   order(s,'guide')

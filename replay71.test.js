@@ -6,7 +6,7 @@ import {respond} from './combat-watch.js'
 import {blocked,convoyAtOuter} from './traffic.js'
 import {saveBattle,loadBattle} from './single-check.js'
 
-test('145 · Outer reach reloads across Bergen entering at 15:42 and clearing at 16:07',()=>{
+test('145 · West exit reloads across Bergen entering at 15:42 and clearing at 16:07',()=>{
   const slots=new Map()
   const storage={
     getItem:key=>slots.get(key)??null,
@@ -26,7 +26,7 @@ test('145 · Outer reach reloads across Bergen entering at 15:42 and clearing at
       assert.equal(s.result,null)
       if(t<entry-1)continue
       const closed=t>=entry&&t<clear
-      assert.equal(blocked(s),closed,'Outer reach at '+t)
+      assert.equal(blocked(s),closed,'West exit at '+t)
       assert.equal(convoyAtOuter(s)?.name,closed?'Bergen':undefined)
     }
     if(resumed)assert.deepEqual(resumed,original)

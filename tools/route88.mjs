@@ -20,7 +20,7 @@ try{
    const c=document.getElementById('map').getContext('2d'),fill=c.fillText
    window.labels=[]
    c.fillText=function(t,...rest){
-     if(/NORTH PASSAGE|North passage|^Goal$|^Later$/.test(t))window.labels.push(t)
+     if(/EAST EXIT|East exit|^Goal$|^Later$/.test(t))window.labels.push(t)
      return fill.call(this,t,...rest)
    }
  })
@@ -42,7 +42,7 @@ try{
    assert.equal(state.labels.some(t=>/^later/i.test(t)),early)
    assert.ok(await button.isEnabled())
    assert.match(state.mode,early?/Manual/:/Auto/)
-   assert.match(state.task,/Then hold North passage/)
+   assert.match(state.task,/Then stay in the East exit/)
    if(name==='compact'||name==='released'){
      assert.equal(await p.locator('#dispatch strong').textContent(),early?'Manual helm':'Auto helm')
      assert.ok(await p.locator('#dispatch span').evaluate(el=>el.scrollWidth<=el.clientWidth))

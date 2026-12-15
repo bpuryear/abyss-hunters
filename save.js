@@ -110,6 +110,22 @@ function valid(s) {
     && zone(s.goal) && (s.battle!=null || validWorld(s.world))
 }
 
+// Breakwater snapshots embed the exit in several independent copies. Rename
+// only the two historical labels, then validate every field as usual.
+function migrateExits(s) {
+  const b = s?.battle
+  if (b?.index !== 0 || !Array.isArray(b.c?.fleet)) return
+  for (const gate of [s.goal, b.plan?.stops?.[0], b.traffic?.main, b.traffic?.alternate]) {
+    if (gate?.name === 'North passage') gate.name = 'East exit'
+    if (gate?.name === 'Outer reach') gate.name = 'West exit'
+  }
+  const rename = text => typeof text === 'string'
+    ? text.replace(/\bNorth passage\b/g, 'East exit').replace(/\bOuter reach\b/g, 'West exit')
+    : text
+  if (Array.isArray(s.log)) s.log = s.log.map(rename)
+  if (typeof b.report === 'string') b.report = rename(b.report)
+}
+
 function decode(raw) {
   if (typeof raw !== 'string' || raw.length > 65536) return null
   try {
@@ -119,6 +135,7 @@ function decode(raw) {
         throw new Error('Invalid save text')
       return value
     })
+    migrateExits(state)
     return valid(state) ? state : null
   } catch {
     return null

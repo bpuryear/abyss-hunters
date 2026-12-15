@@ -18,7 +18,7 @@ export function yieldNearOuter(s){
 
 export function resumedOutlook(s,previous){
   if(!previous||!bergenNear(s)||s.battle.convoy.members.some(interrupted))return
-  return previous+' finished yielding · Compare routes'
+  return previous+' finished yielding · Compare exits'
 }
 
 // Continue the charted lanes and normal station keeping from public poses.

@@ -83,7 +83,7 @@ try{
   assert.ok(await done())
   summary.result=await p.innerText('#panel')
   await p.screenshot({path:resolve(out,'result.jpg'),quality:88})
-  assert.match(summary.result,/Passage cleared/i)
+  assert.match(summary.result,/Patrol complete/i)
   assert.match(summary.result,/20:02 OF 22:00/i)
   assert.deepEqual(summary.errors,[])
   summary.passed=true

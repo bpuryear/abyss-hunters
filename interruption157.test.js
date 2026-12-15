@@ -16,7 +16,7 @@ function advance(s,ticks){
 }
 
 for(const outer of [false,true]){
-  const booked=outer?'Outer reach':'North passage',other=outer?'North passage':'Outer reach'
+  const booked=outer?'West exit':'East exit',other=outer?'East exit':'West exit'
   test('Aster interrupts after leaving '+booked+' · save and retry keep the pilot at the original gate',()=>{
     const s=startEncounter(16,outer,0,true,'kelda155','auto')
     const inputs=[[0,'kelda155',Number(outer),'auto']]

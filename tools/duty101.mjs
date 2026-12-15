@@ -74,5 +74,5 @@ for(const policy of policies){
 const byMode=modes.map(mode=>({mode,first:'straight',second:'wait',...compare(r=>r.straight[mode],r=>r.wait[mode])}))
 console.log(JSON.stringify({seeds:[1,96],trials:seeds.length*modes.length*policies.length,
   matched:'Initial positions, routes, weather and helm. Boat position and storm at 60 and 180 s for each policy.',
-  inputs:'Outer reach, automatic helm. Straight keeps 16 kn. Wait orders zero at 0 s and 16 kn after the 180 s check if still active.',
+  inputs:'West exit, automatic helm. Straight keeps 16 kn. Wait orders zero at 0 s and 16 kn after the 180 s check if still active.',
   pass:'First assignment completed by the end of the run',win:'Final voyage won',totals,pairs,byMode,rows},null,2))

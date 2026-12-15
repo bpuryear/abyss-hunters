@@ -145,7 +145,7 @@ try{
   await verifyParents(false)
   await click('log')
   assert.ok(await p.isVisible('#panel[open] #allLog'))
-  assert.match(await p.innerText('#allLog'),/hold North passage for 12 s/i)
+  assert.match(await p.innerText('#allLog'),/hold East exit for 12 s/i)
   await shot('log')
   await p.keyboard.press('Escape')
   await tick()

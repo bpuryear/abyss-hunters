@@ -44,9 +44,9 @@ try{
     assert.deepEqual(errors,[])
     assert.equal(overflow,0)
     if(!old){
-      assert.match(event,/North 210 → 12 s · Outer 12 → 210 s/)
-      assert.match(mission,change?/North passage · 210 → 12 s/:/Outer reach · 12 → 210 s/)
-      if(change)assert.match(event,/Pilot moved.*You chose North passage/s)
+      assert.match(event,/East 210 → 12 s · West 12 → 210 s/)
+      assert.match(mission,change?/East exit · 210 → 12 s/:/West exit · 12 → 210 s/)
+      if(change)assert.match(event,/Pilot moved.*You chose East exit/s)
     }
     await p.close()
   }

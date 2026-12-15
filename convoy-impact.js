@@ -19,7 +19,7 @@ export function convoyImpact(s){
     if(b.plan.seconds&&t.diverted)return 'A convoy entering '+exit+' restarts the timer.'
     return exit+' · No convoy inside.'
   }
-  const blocked=occupant&&t.diverted?occupant.name+' in Outer · Hold blocked.':''
+  const blocked=occupant&&t.diverted?occupant.name+' in West · Hold blocked.':''
   if(b.cargo?.reservedLane){
     const terms=pilotReservation(b)+'.\n'+pilotTimes(t)
     return blocked?blocked+'\n'+terms:terms
@@ -27,8 +27,8 @@ export function convoyImpact(s){
   if(blocked)return blocked
   if(!b.ocean111||t.main.hold===t.alternate.hold){
     const pace=g.splitAt?'Bergen now sets the pace. ':''
-    if(!t.diverted)return pace+'Alternate · '+(occupant?occupant.name+' in Outer.':'No convoy in Outer.')
-    return pace+(b.plan.seconds?'Convoy entry resets your Outer hold.':'Outer selected · No convoy in circle.')
+    if(!t.diverted)return pace+'Alternate · '+(occupant?occupant.name+' in West.':'No convoy in West.')
+    return pace+(b.plan.seconds?'Convoy entry resets your West hold.':'West selected · No convoy in circle.')
   }
   const times=pilotTimes(t)
   if(b.transfer)return 'Fjord arrived solo. Holds swapped.\n'+times
@@ -36,5 +36,5 @@ export function convoyImpact(s){
   if(g.arrivedAt)return 'Pilot stayed. Holds unchanged.\n'+times
   if(b.plan.seconds)return 'Active hold protected from pilot swaps.\n'+times
   const due=b.ocean112&&b.duty?' by '+clock(g.pilotAt):''
-  return 'Fjord solo at pilot'+due+' swaps holds.\nNorth '+t.main.hold+' → '+t.alternate.hold+' s · Outer '+t.alternate.hold+' → '+t.main.hold+' s'+(due?'\nLate or together · holds unchanged.':'')
+  return 'Fjord solo at pilot'+due+' swaps holds.\nEast '+t.main.hold+' → '+t.alternate.hold+' s · West '+t.alternate.hold+' → '+t.main.hold+' s'+(due?'\nLate or together · holds unchanged.':'')
 }

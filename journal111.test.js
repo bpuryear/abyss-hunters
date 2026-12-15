@@ -18,14 +18,14 @@ function checkRoute(s,outer,northHold,outerHold){
   assert.equal(main.hold,northHold)
   assert.equal(alternate.hold,outerHold)
   assert.equal(!!diverted,outer)
-  assert.equal(s.goal.name,outer?'Outer reach':'North passage')
+  assert.equal(s.goal.name,outer?'West exit':'East exit')
   assert.equal(s.goal.hold,outer?outerHold:northHold)
   assert.equal(s.battle.plan.stops[0].hold,s.goal.hold)
 }
 
 // Saved in 0.110 with a passage switch at 01:00, on seeds that now
 // require a longer hold on the destination passage.
-test('v13 still uses 12 seconds on both passages after switching and retrying',()=>{
+test('v13 still uses 12 seconds on both exits after switching and retrying',()=>{
   for(const raw of [
     '[13,1,120,[[0,"ocean110",2,"auto"],[60,"divert",null]],653290935]',
     '[13,2,120,[[0,"ocean110",3,"auto"],[60,"divert",null]],3133420215]'
@@ -47,7 +47,7 @@ test('v13 still uses 12 seconds on both passages after switching and retrying',(
 
 for(const [seed,northHold,outerHold] of [[1987,12,12],[1,12,210],[2,210,12]]){
   for(const outer of [false,true]){
-    test('v14 #'+seed+' from '+(outer?'Outer':'North')+' keeps both holds across replay and retry',()=>{
+    test('v14 #'+seed+' from '+(outer?'West':'East')+' keeps both holds across replay and retry',()=>{
       const s=startEncounter(seed,outer,1,true,'ocean111','auto')
       const opening=[0,'ocean111',2+Number(outer),'auto']
       const inputs=[opening,[60,'divert',null]]

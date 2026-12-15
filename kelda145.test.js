@@ -20,7 +20,7 @@ test('Broken convoy previews match both routes and preserve typed watch numbers'
       assert.equal(s.battle.guided,!outer)
       assert.deepEqual(s.goal,outer?p.alternate:p.main)
       assert.ok(s.log.at(-1).includes('Kelda')&&s.log.at(-1).includes(s.goal.name))
-      assert.equal(s.goal.name,outer?'Outer reach':'North passage')
+      assert.equal(s.goal.name,outer?'West exit':'East exit')
     }
   }
   assert.ok(startEncounter(15,false,0,true,'ocean112').battle.duty)
