@@ -1,0 +1,26 @@
+{
+  "before": {
+    "0": {
+      "meanAbsChange": 0.30094427823485415,
+      "aboveTenPerFrame": 35.5,
+      "oneSecondChange": 0.9943505360259287
+    },
+    "9": {
+      "meanAbsChange": 0.3025274245823984,
+      "aboveTenPerFrame": 30.625,
+      "oneSecondChange": 0.98465719272002
+    }
+  },
+  "after": {
+    "0": {
+      "meanAbsChange": 0.23995886312640238,
+      "aboveTenPerFrame": 68.125,
+      "oneSecondChange": 0.7160890883403972
+    },
+    "9": {
+      "meanAbsChange": 0.3368767140363999,
+      "aboveTenPerFrame": 52.5,
+      "oneSecondChange": 1.0696750602509766
+    }
+  }
+}

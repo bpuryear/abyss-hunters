@@ -2,6 +2,22 @@ import {roughWater} from './rough-water.js'
 import {crewCue} from './crew-audio.js'
 // All voices are synthesized locally. Schedule against audio time so a fast
 // simulation clock cannot accelerate the mix or queue bursts of alerts.
+// The simulation advances in seconds, while the mix updates every display
+// frame. Hold the last observed direction until another tick or a pause.
+export function depthMotion(){
+  let boat,time,depth,direction=0
+  return (s,paused)=>{
+    if(!s||s!==boat||s.time<time||paused||s.result)direction=0
+    else if(s.time>time)direction=Math.sign(s.depth-depth)
+    if(s!==boat||s?.time!==time){
+      boat=s
+      time=s?.time
+      depth=s?.depth
+    }
+    return direction
+  }
+}
+
 export function createSound() {
   const Audio = window.AudioContext || window.webkitAudioContext
   if (!Audio) return {update() {}, cue() {}}
@@ -91,6 +107,11 @@ export function createSound() {
   pulse(stroke.gain,2.35,.36)
   osc(stroke,86,'triangle').start()
   hiss(gain(stroke,4),510,2,1.4)
+  const motion=depthMotion()
+  const trim=gain(bed)
+  const valve=hiss(trim,510,2.1,4.25)
+  const whirr=osc(gain(trim,.064),148,'triangle')
+  whirr.start()
   const drive = gain(bed)
   const motor = gain(drive, .78)
   // Modulate audible motor harmonics instead of sending a subsonic tone to the speakers.
@@ -207,6 +228,12 @@ export function createSound() {
     fade(bed.gain, paused ? .17 : 1, .14)
     fade(events.gain, paused ? 0 : 1, .04)
     fade(pump.gain,s?.battle?.pumping&&!paused ? .094 : 0,.13)
+    const vertical=motion(s,paused)
+    fade(trim.gain,vertical ? .19 : 0,vertical ? .24 : .085)
+    if(vertical){
+      fade(valve.frequency,vertical>0?390:770,.32)
+      fade(whirr.frequency,vertical>0?123:182,.38)
+    }
     const b=s?.single&&!s.result&&!paused?s.battle:null
     for(const {key,level} of leaks){
       const severity=b?.own?.[key]||0
@@ -240,7 +267,7 @@ export function createSound() {
       for (const delay of [.16, .47]) note(events, 349, .09, delay, .32, 294)
     }
     if (t >= nextCreak) {
-      const moving = previous && previous.depth !== s.depth
+      const moving = vertical!==0
       nextCreak = t + (moving ? 4 : 17) + Math.random() * 12
       const hull = pan(events, Math.random() * 1.5 - .75)
       const hz = 140 + Math.random() * 100

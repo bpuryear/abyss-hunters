@@ -19,15 +19,22 @@ export function marineSnow(uniforms){
         vec3 eye=vec3(world*cameraPosition.xz+seaFrame.xy,cameraPosition.y-water);
         float scale=fract(position.x*317.);
         vec3 drift=vec3(.085,.037,-.028-.036*scale)*t;
-        vec3 delta=mod(position*180.+drift-eye,180.)-90.;
+        // A smaller cell gives nearby motes visible motion against the distant
+        // haze. Both populations share chart coordinates and a single draw.
+        bool closeField=gl_VertexID<824;
+        float span=closeField?52.:180.;
+        vec3 delta=mod(position*span+drift-eye,span)-.5*span;
         vec2 plane=delta.xy*world;
         vec3 offset=vec3(plane.x,delta.z,plane.y);
         vec4 view=viewMatrix*vec4(cameraPosition+offset,1.);
         gl_Position=projectionMatrix*view;
         float dist=length(delta);
-        visibility=smoothstep(1.,6.,dist)*(1.-smoothstep(38.,89.,dist))
-          *smoothstep(0.,1.8,-eye.z-delta.z)*(.24+.46*scale)*sink;
-        gl_PointSize=clamp(viewportH*(.062+.1*scale)/max(1.,-view.z),1.45,8.);
+        // Fade completely before the nearest cell face, including on a turn.
+        float falloff=closeField?1.-smoothstep(16.,25.,dist):1.-smoothstep(38.,89.,dist);
+        visibility=smoothstep(1.5,6.,dist)*falloff*smoothstep(0.,1.8,-eye.z-delta.z)
+          *(closeField?.20+.36*scale:.24+.46*scale)*sink;
+        float diameter=closeField?.047+.055*scale:.062+.1*scale;
+        gl_PointSize=clamp(viewportH*diameter/max(1.,-view.z),1.45,closeField?5.:8.);
       }`,
     fragmentShader:`
       varying float visibility;

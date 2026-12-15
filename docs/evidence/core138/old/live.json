@@ -1,0 +1,155 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "35cde8398035f471e65adb03022f963d7e28eb39c10440f52c43c2752d218674",
+  "steps": [
+    {
+      "name": "opening",
+      "clock": "00:00 / 22:00",
+      "angle": null,
+      "paused": true,
+      "buffer": [
+        1280,
+        510
+      ],
+      "hash": "2a34ba3ef88ed3f417b1503a6920df589c157cb72b2042576ba1a3ed1b4254e5"
+    },
+    {
+      "name": "photo",
+      "clock": "00:00 / 22:00",
+      "angle": "free",
+      "paused": true,
+      "buffer": [
+        1280,
+        720
+      ],
+      "hash": "762d4e0385e23c4784edb2fa1398cc984e34eaa805a5ece34b79c81d66f7b375"
+    },
+    {
+      "name": "quarter",
+      "clock": "00:00 / 22:00",
+      "angle": "quarter",
+      "paused": true,
+      "buffer": [
+        1280,
+        720
+      ],
+      "hash": "550960c0e3786c893900820a0f0faa6aef81b6dab2dfda50492b105831d440d3"
+    },
+    {
+      "name": "beam",
+      "clock": "00:00 / 22:00",
+      "angle": "beam",
+      "paused": true,
+      "buffer": [
+        1280,
+        720
+      ],
+      "hash": "6cc7c20063dc4dc85fecbb5f9d78f28929be20a71cacd6a813ad1e055d076087"
+    },
+    {
+      "name": "sail04",
+      "clock": "00:01 / 22:00",
+      "angle": null,
+      "paused": false,
+      "buffer": [
+        1280,
+        510
+      ],
+      "hash": "3c38ea155cf0e4aa803b002cc4ac77786db910bce8ba4fdafb0bdc1f5a883ebe"
+    },
+    {
+      "name": "sail05",
+      "clock": "00:01 / 22:00",
+      "angle": null,
+      "paused": false,
+      "buffer": [
+        1280,
+        510
+      ],
+      "hash": "f968e104ded97d61f7e3971a823a4172f635d168915ceef073f6c0bf8fbe7b29"
+    },
+    {
+      "name": "sail06",
+      "clock": "00:01 / 22:00",
+      "angle": null,
+      "paused": false,
+      "buffer": [
+        1280,
+        510
+      ],
+      "hash": "6f158694a8fc3807214e048541d8add60f5610c9c7e42e2d4692f9c91591ba24"
+    },
+    {
+      "name": "sail07",
+      "clock": "00:01 / 22:00",
+      "angle": null,
+      "paused": false,
+      "buffer": [
+        1280,
+        510
+      ],
+      "hash": "654b39710823772856eaa04af441093fdc7ac53ba348c8efebb7363d0ce091a5"
+    },
+    {
+      "name": "sail08",
+      "clock": "00:02 / 22:00",
+      "angle": null,
+      "paused": false,
+      "buffer": [
+        1280,
+        510
+      ],
+      "hash": "bbe24dbd18e6a183503348322684db428e6bd95bb0bebe2339ecac1e00f38259"
+    },
+    {
+      "name": "sail09",
+      "clock": "00:02 / 22:00",
+      "angle": null,
+      "paused": false,
+      "buffer": [
+        1280,
+        510
+      ],
+      "hash": "8a401328a976178b9d2268d0fb60d69dd84c4476434288a089103e0231eec6de"
+    },
+    {
+      "name": "sail10",
+      "clock": "00:02 / 22:00",
+      "angle": null,
+      "paused": false,
+      "buffer": [
+        1280,
+        510
+      ],
+      "hash": "10da30baffc2495d71a1106e68aeeff88dc719f7be70dbaf470c42468a6a95df"
+    },
+    {
+      "name": "sail11",
+      "clock": "00:02 / 22:00",
+      "angle": null,
+      "paused": false,
+      "buffer": [
+        1280,
+        510
+      ],
+      "hash": "be62ffea35614f10ad27266d3651711b7f1dd7730bf4d719b28a0735fbf65602"
+    },
+    {
+      "name": "sail12",
+      "clock": "00:03 / 22:00",
+      "angle": null,
+      "paused": false,
+      "buffer": [
+        1280,
+        510
+      ],
+      "hash": "561f3a70922e3caa2c7fed70d99cd766a943996c4892627390190af0c0a203a2"
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "pass": true
+}

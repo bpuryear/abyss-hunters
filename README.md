@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.138 · Underwater movement** · Try Open ocean at nine knots. Order a different depth and listen while Sable dives, levels off and rises. [Water study](docs/gap51/drift.md) · [Stopped and moving](docs/evidence/core138/motion.mp4) · [Audio sample](docs/evidence/core138/audio/depth.wav).
+
 **0.137 · Fresh watches** · Plan battle → Open ocean → Sealed watch → Roll watch. A second draw favors busier civilian schedules. Press Q after Fjord leaves the convoy to compare both possible hold lengths. [Outcomes and limitations](docs/gap51/fresh-watches.md).
 
 **0.136 · Pilot transfer** · Plan battle → Dispatch → Other drill · Pilot transfer. Try two departures with the same orders and a different choice at 10:43. [Playtest and evidence](docs/gap51/pilot-choice.md).

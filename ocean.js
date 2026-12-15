@@ -256,7 +256,7 @@ float fb(vec2 v){
  v=turn*v*2.09;
  return a+.13*n(v)+.06*n(turn*v*2.07);
 }
-uniform vec2 lightAxis;
+uniform vec2 lightAxis,shaftOrigin;
 uniform vec4 waterTint;
 vec3 deep(vec3 d){
  // Project the sky onto the plane perpendicular to the refracted light.
@@ -267,9 +267,13 @@ vec3 deep(vec3 d){
  float v=.83*facing-.56*d.y;
  float scatter=smoothstep(-.83,1.,.56*facing+.83*d.y);
  vec2 uv=vec2(u,v)/(1.21-.59*d.y);
- float broad=n(uv*vec2(6.,2.8)+t*vec2(.034,-.018));
- float fine=n(uv*vec2(31.,4.)+vec2(t*.064,1.9));
- float threads=n(uv*vec2(83.,6.)-vec2(t*.096,.41));
+ // Slide the light pattern past the observer in metres. Its broadest
+ // shapes sit farther away than the broken strands in the foreground.
+ vec2 eye=shaftOrigin+vec2(dot(side,cameraPosition.xz),
+   .83*dot(lightAxis,cameraPosition.xz)-.56*(cameraPosition.y-water));
+ float broad=n((uv+eye/420.)*vec2(6.,2.8)+t*vec2(.034,-.018));
+ float fine=n((uv+eye/260.)*vec2(24.,4.)+vec2(t*.064,1.9));
+ float threads=n((uv+eye/185.)*vec2(64.,6.)-vec2(t*.096,.41));
  // Direct light loses contrast faster than diffuse skylight with depth.
 
  float gap=smoothstep(.22,.82,broad);
@@ -795,6 +799,7 @@ export function createOcean(canvas){
  uniforms.extent={value:2002}
  uniforms.viewportH={value:720}
  uniforms.lightAxis={value:new T.Vector2()}
+ uniforms.shaftOrigin={value:new T.Vector2()}
  uniforms.front={value:new T.Vector2()}
  uniforms.seaFrame={value:new T.Vector4(0,0,1,0)}
  uniforms.wakeProfile={value:Array.from({length:3},()=>new T.Vector3())}
@@ -1095,6 +1100,9 @@ export function createOcean(canvas){
    }
    snow.visible=submerged
    uniforms.viewportH.value=height
+   // Chart north is -Z. Project the origin into the same light-space
+   // basis as the rotated camera offset in deep().
+   uniforms.shaftOrigin.value.set(.6*(s.x??0)-.8*(s.y??0),-.83*(.8*(s.x??0)+.6*(s.y??0)))
    uniforms.lightAxis.value.set(-.8,.6).rotateAround(zero,-heading)
    if(submerged)sun.position.set(8*uniforms.lightAxis.value.x,12,8*uniforms.lightAxis.value.y)
    else sun.position.set(-8,10,-5)
