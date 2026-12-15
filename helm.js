@@ -36,7 +36,7 @@ function panel(d) {
   return `<section class="instrument">
     <div class="dial-head"><label for="${d.key}">${d.title}</label>
       <span class="actual" id="${d.key}Val"></span><span class="ordered"><span></span></span></div>
-    <div class="control-line">
+    <div class="control-line" id="${d.key}Controls">
       <button aria-label="Decrease ${d.key}">−</button>
       <div class="tape">
         <div class="increments" aria-hidden="true">${ticks}<span class="index"></span></div>
@@ -44,6 +44,7 @@ function panel(d) {
       </div>
       <button aria-label="Increase ${d.key}">+</button>
     </div>
+    ${d.key==='heading'?'<div class="helm-tools"><span id="helmMode"></span><button data-act="helmSize" aria-controls="headingControls speedControls depthControls" aria-expanded="true" aria-keyshortcuts="H">Compact · H</button></div>':''}
     ${d.key==='speed'?'<div class="thermal" hidden title="Over 16 kn builds heat. Order 16 kn to cool down. At 100%, the drive drops to 8 kn for 60 simulation seconds, then resumes your order."><span></span><button>16 kn cruise</button></div>':''}
   </section>`
 }
@@ -58,6 +59,7 @@ export function mountHelm(container,command){
       <div class="damage-actions"><button data-act="pump" aria-pressed="false" hidden></button><button data-act="repair"></button></div>
     </section>`
   const find=q=>container.querySelector(q)
+  const mode=find('#helmMode')
   const compass=find('.gyro')
   const steer=e=>{
     const r=compass.getBoundingClientRect()
@@ -107,6 +109,7 @@ export function mountHelm(container,command){
     needle.setAttribute('transform','rotate('+s.heading+')')
     bug.setAttribute('transform','rotate('+s.targetHeading+')')
     const b=s.battle
+    if(s.single)mode.textContent=b.guided?'Auto helm · '+(b.waypoint?'W1':s.goal.name.split(' ')[0]):'Manual helm'
     const water=b&&waterReadout(b.own,s.repairing,b.pumping)
     const leak=water?.leak
     // Keep independent structural damage visible after a leak is sealed.

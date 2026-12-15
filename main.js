@@ -306,8 +306,8 @@ const pairButton=act('pair')
 const map=chart($('map'),steer,chartSelection,()=>plotting,paired=>{
   if(pairButton.getAttribute('aria-pressed')!==String(paired))pairButton.setAttribute('aria-pressed',String(paired))
 })
-function view(useSea){
-  plotting=false
+function view(useSea,keepPlot=false){
+  if(!keepPlot)plotting=false
   if(!useSea)leaveStation()
   external=useSea
   map.setInset(useSea)
@@ -371,6 +371,7 @@ function start(state,restored=null){
     stopReason=restored.recovered?'Recovered earlier battle save':'Battle restored'
   }
   $("game").classList.remove("folded","wide")
+  setCompactHelm(false)
   $('game').classList.toggle('single',!!state.single)
   focusId=null;selectedId=state.battle?.selected??null;s=state;paused=!!restored;rate=1;acc=0;meter.reset();adaptive.reset();last=performance.now()
   $('mission').textContent=s.single?'Norwegian Sea':missionName(s)
@@ -561,6 +562,7 @@ function refresh(){
     $('battle').classList.toggle('clearSea',!!b.bluewater&&list[3].status==='Dry')
     $('battle').classList.toggle('leaking',water.urgent)
     const ownStatus=water.summary
+    $('faults').classList.toggle('sound',ownStatus==='All clear')
     const nextRepair=repairPlan(b.own,b.priority)
     const prompt=s.single?updateCrew(s,projection,$,act):null
     const repeated=prompt&&prompt.key===nextRepair?.key&&prompt.benefit===nextRepair.effect
@@ -699,7 +701,7 @@ function routeOrders(b,projection){
   const text=s.repairing?'Repairing · '+s.repairing+' s':
     onStation?stopped?(offDepth?'Holding position':'On station'):'Order stop':
     b.guided&&!stopped?'Release helm assistance':'Run to '+g.name+' · '+(b.drive?.cooldown?'Cooling':Math.max(s.targetSpeed,16)+' kn')
-  for(const button of [act('course'),act('guide')]){
+  for(const button of [act('course'),act('guide'),act('foldGuide')]){
     button.classList.toggle('nextLeg',next)
     button.textContent=text
     button.disabled=!!s.repairing||onStation&&stopped
@@ -951,7 +953,7 @@ function singleOrders(){
   return `<div class="briefLead">Sable · Norwegian Sea · 1987 <span>Clock held · ${clock(s.time)} / ${clock(s.deadline)}</span></div>
 <p><strong>Now · ${task}</strong><br>${next}</p>
 ${s.battle.civilianCrossing?'<p>Convoy crossing · Outer reach needs 12 uninterrupted seconds. A civilian entering the circle resets your hold. Next event pauses when Bergen comes within 1.8 km of the circle. Compare routes previews a switch. Press I to check the convoy.</p>':''}
-<p>You command Sable. Switching views keeps your orders. V changes view, Space pauses or resumes, and O toggles the side panel.</p>
+<p>You command Sable. Switching views keeps your orders. V changes view, Space pauses or resumes, O toggles the side panel, and H switches between compact and full helm controls.</p>
 <details><summary>Routes and timing</summary>
 <p>On Chart, Add waypoint plots W1 before your return passage. In Open ocean, review the projected entry time before confirming. Escape keeps the current course. The helm orders at least 16 kn. Adjust speed as needed. The helm turns for the passage when close to W1 or after a missed turn. W1 shows time until the turn. ETA gives projected circle entry on the battle clock under current conditions. Direct skips W1. Manual heading or switching passages clears it.</p>
 <p>Tern can move to hold one return circle. An amber ring marks its approach. A red cross resets your hold. Passage times use the battle clock. The diamond marks your selected route.</p>
@@ -993,7 +995,20 @@ async function finishBattleSave(leave,expected){
   if(leave)return home()
   show('Battle saved','<p>Encounter '+s.battle.c.seed+' · '+clock(s.time)+'. Choose Continue single battle on the title screen to resume paused.</p>','Resume')
 }
+function setCompactHelm(compact){
+  $('helm').classList.toggle('compact',compact)
+  const toggle=act('helmSize')
+  toggle.setAttribute('aria-expanded',String(!compact))
+  toggle.textContent=compact?'Full helm · H':'Compact · H'
+}
 const actions={
+  helmSize:()=>{
+    if(!s?.single||!act('helmSize').getClientRects().length)return
+    setCompactHelm(!$('helm').classList.contains('compact'))
+    act('helmSize').focus({preventScroll:true})
+    refresh()
+  },
+  foldGuide:guideOrder,
   continueBattle:()=>{
     const slot=loadBattle()
     if(!slot.state)return show('Battle save unavailable','<p>No readable battle checkpoint found in this browser.</p>')
@@ -1089,7 +1104,7 @@ const actions={
     if(station)leaveStation()
     if(!s.battle?.assigned)return
     $('game').classList.toggle('folded')
-    view(external);refresh()
+    view(external,true);refresh()
   },
   wide:()=>{
     if(!external)return
@@ -1431,6 +1446,12 @@ document.onkeydown=e=>{
     if(['Escape','KeyP'].includes(e.code)){e.preventDefault();setPhoto(false)}
     return
   }
+  if(e.code==='KeyH'&&s.single&&!e.metaKey&&!e.ctrlKey&&!e.altKey){
+    e.preventDefault()
+    actions.helmSize()
+    return
+  }
+  if(e.code==='KeyO'&&(e.metaKey||e.ctrlKey||e.altKey))return
   if(e.code==='KeyF'&&s.battle?.wake?.run&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();actions.beat();return}
   if(e.code==='KeyI'&&!external&&!plotting&&s.single&&s.battle.convoy&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
     e.preventDefault()

@@ -988,3 +988,10 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 #passageReview strong b{font:600 16px var(--mono)}
 #passageReview .arrivalDelta{font-size:14px;padding:10px 0;border-bottom:1px solid #878a80}
 #passageReview .arrivalDelta b{font:600 14px var(--mono)}
+
+#game.single:not(.exterior) #battle #faults.sound{color:#285749}
+#game:not(.single) [data-act=foldGuide]{display:none}
+#dispatch [data-act=foldGuide]{font:600 13px var(--display);height:27px;padding:2px 12px;white-space:nowrap}
+#game.single #dispatch{font-size:13px;gap:12px}
+#game.single #dispatch span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#game.single #dispatch b{white-space:nowrap}

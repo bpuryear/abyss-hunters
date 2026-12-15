@@ -824,8 +824,9 @@ export function createOcean(canvas){
  scene.fog=new T.FogExp2(0x116276,.004)
  const snow=marineSnow(uniforms)
  scene.add(snow)
- let sharedOrbit=false,autoElevation=false
- let a=2.18,e=.105,r=105,az=a,el=e,rad=r,last,drag
+ const poses={low:[2.18,.105,105],quarter:[2.18,.205,105],beam:[Math.PI/2,.04,122],bow:[2.82,-.11,95],overhead:[1.57,1.28,145]}
+ let sharedOrbit=false,autoElevation=false,lowOrbit=true
+ let [a,e,r]=poses.low,az=a,el=e,rad=r,last,drag
  canvas.style.touchAction='none'
  canvas.addEventListener('pointerdown',ev=>{canvas.setPointerCapture(ev.pointerId);drag=ev})
  canvas.addEventListener('lostpointercapture',()=>drag=null)
@@ -910,14 +911,15 @@ export function createOcean(canvas){
      transit===(focus?1:0)&&Math.abs(Math.sin((angle-focusAngle)/2))<.00001
    if(frozen&&settled){
      az=a;el=e;rad=r;focusAngle=angle
-     const key=[light,fraction,poseFraction,autoElevation,bluewater,inWake,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
+     const key=[light,fraction,poseFraction,autoElevation,lowOrbit,bluewater,inWake,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
      if(!force&&cached===key)return
      cached=key
    }else cached=''
    const unit=vesselFor(b?.c,focus?.id??'Sable')
-   // The same lens and metres per zoom step apply to Sable and every
-   // bluewater subject. Only the closest orbit needs a hull clearance floor.
-   const orbit=bluewater&&!sharedOrbit?Math.max(rad*1.49,(unit?.length??105)*.5+12):
+   // Bring the opening camera closer to Sable without resizing the hull.
+   // Match scale still uses one shared orbit for every subject.
+   const distanceFactor=lowOrbit&&!focus?1.10:1.49
+   const orbit=bluewater&&!sharedOrbit?Math.max(rad*distanceFactor,(unit?.length??105)*.5+12):
      b?.offshore&&focus&&focus.kind!=='site'&&!sharedOrbit?Math.max(125,rad*1.6):
      orbitDistance(unit?.length??105,focus?.kind==='site',sharedOrbit,rad)
    const elevation=autoElevation&&depth-origin.y>8?-.055:el
@@ -1124,8 +1126,8 @@ export function createOcean(canvas){
    cached=''
  }
  render.preset=pose=>{
-   const poses={low:[2.18,.105,105],quarter:[2.18,.205,105],beam:[Math.PI/2,.04,122],bow:[2.82,-.11,95],overhead:[1.57,1.28,145]}
    if(!Object.hasOwn(poses,pose))return
+   lowOrbit=pose==='low'
    lastMotion=null
    autoElevation=false
    ;[a,e,r]=poses[pose]

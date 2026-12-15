@@ -119,3 +119,32 @@
   #game.single #helm.helm-bank{height:max(114px,calc(90px + 1.65rem))}
   #game.single #helm #hull{line-height:1.35}
 }
+
+.helm-tools{display:none}
+@media(min-width:1100px){
+  .single #helm .helm-tools{
+    display:flex;align-items:center;justify-content:space-between;
+    color:#e0eadf;font:500 12px var(--mono);gap:6px;white-space:nowrap
+  }
+  .single #helm .helm-tools button{
+    font:600 12px var(--display);padding:0 8px;height:22px;width:auto
+  }
+  #game.single #helm.helm-bank.compact{
+    height:72px;grid-template-columns:1fr 1.12fr 1fr minmax(355px,1.45fr);
+    background:linear-gradient(#263430,#16211f)
+  }
+  #game.single #helm.compact :is(.control-line,.compass,.integrity,#bilge .level){display:none}
+  #game.single #helm.compact .instrument{gap:3px;padding:0 12px;align-content:center}
+  #game.single #helm.compact .instrument:nth-child(4){align-content:start;padding-top:7px}
+  #game.single #helm.compact .dial-head{gap:7px;font-size:12px}
+  #game.single #helm.compact .actual{font-size:19px}
+  #game.single #helm.compact .ordered{font-size:13px}
+  #game.single #helm.compact .damage-panel{
+    display:grid;grid-template-columns:1fr 135px;grid-template-rows:auto auto;
+    gap:4px 12px;align-items:center;padding:0 10px
+  }
+  #game.single #helm.compact .damage-actions{
+    grid-column:2;grid-row:1/3;display:grid;gap:3px
+  }
+  #game.single #helm.compact .damage-actions button{height:28px}
+}

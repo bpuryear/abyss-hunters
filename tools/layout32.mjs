@@ -27,6 +27,10 @@ try{
     await p.waitForSelector('[data-act=pause].active')
   }
   await p.waitForSelector('#crewCall:visible')
+  if(process.env.COMPACT){
+    await p.keyboard.press('h')
+    assert.equal(await p.getAttribute('[data-act=helmSize]','aria-expanded'),'false')
+  }
   const results=[]
   for(const scale of [100,120,90,110]){
     if(scale!==100){
@@ -118,7 +122,7 @@ try{
           header:row('#top','button,#clock,#weather,.nameplate'),
           crew:row('#crewCall',':scope > *'),
           watch:row('#watchLine',':scope > *'),
-          helm:row('#helm','button,input,.actual,.dial-head > span:first-child,.ordered,#bilge,.thermal > span'),
+          helm:row('#helm','button,input,#helmMode,.actual,.dial-head > span:first-child,.ordered,#bilge,.thermal > span'),
           text:['#hullState','#faults','#bilge span','#crewETA'].flatMap(clippedText),
           pageOverflow:[q('#game').scrollWidth-innerWidth,q('#game').scrollHeight-innerHeight]
         }

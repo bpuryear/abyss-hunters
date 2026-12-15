@@ -1,0 +1,242 @@
+[
+  {
+    "name": "breach-1280x720-100",
+    "font": 16,
+    "diagram": {
+      "height": 60,
+      "visible": 60,
+      "pct": 100,
+      "belowFold": 0,
+      "asideScroll": 0
+    },
+    "header": [],
+    "crew": [],
+    "watch": [],
+    "helm": [],
+    "text": [],
+    "pageOverflow": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "breach-1366x768-100",
+    "font": 16,
+    "diagram": {
+      "height": 60,
+      "visible": 60,
+      "pct": 100,
+      "belowFold": 0,
+      "asideScroll": 0
+    },
+    "header": [],
+    "crew": [],
+    "watch": [],
+    "helm": [],
+    "text": [],
+    "pageOverflow": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "breach-1920x1080-100",
+    "font": 16,
+    "diagram": {
+      "height": 74,
+      "visible": 74,
+      "pct": 100,
+      "belowFold": 0,
+      "asideScroll": 0
+    },
+    "header": [],
+    "crew": [],
+    "watch": [],
+    "helm": [],
+    "text": [],
+    "pageOverflow": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "breach-1280x720-120",
+    "font": 19.2,
+    "diagram": {
+      "height": 60,
+      "visible": 60,
+      "pct": 100,
+      "belowFold": 0,
+      "asideScroll": 0
+    },
+    "header": [],
+    "crew": [],
+    "watch": [],
+    "helm": [],
+    "text": [],
+    "pageOverflow": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "breach-1366x768-120",
+    "font": 19.2,
+    "diagram": {
+      "height": 60,
+      "visible": 60,
+      "pct": 100,
+      "belowFold": 0,
+      "asideScroll": 0
+    },
+    "header": [],
+    "crew": [],
+    "watch": [],
+    "helm": [],
+    "text": [],
+    "pageOverflow": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "breach-1920x1080-120",
+    "font": 19.2,
+    "diagram": {
+      "height": 74,
+      "visible": 74,
+      "pct": 100,
+      "belowFold": 0,
+      "asideScroll": 0
+    },
+    "header": [],
+    "crew": [],
+    "watch": [],
+    "helm": [],
+    "text": [],
+    "pageOverflow": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "breach-1280x720-90",
+    "font": 14.4,
+    "diagram": {
+      "height": 60,
+      "visible": 60,
+      "pct": 100,
+      "belowFold": 0,
+      "asideScroll": 0
+    },
+    "header": [],
+    "crew": [],
+    "watch": [],
+    "helm": [],
+    "text": [],
+    "pageOverflow": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "breach-1366x768-90",
+    "font": 14.4,
+    "diagram": {
+      "height": 60,
+      "visible": 60,
+      "pct": 100,
+      "belowFold": 0,
+      "asideScroll": 0
+    },
+    "header": [],
+    "crew": [],
+    "watch": [],
+    "helm": [],
+    "text": [],
+    "pageOverflow": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "breach-1920x1080-90",
+    "font": 14.4,
+    "diagram": {
+      "height": 74,
+      "visible": 74,
+      "pct": 100,
+      "belowFold": 0,
+      "asideScroll": 0
+    },
+    "header": [],
+    "crew": [],
+    "watch": [],
+    "helm": [],
+    "text": [],
+    "pageOverflow": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "breach-1280x720-110",
+    "font": 17.6,
+    "diagram": {
+      "height": 60,
+      "visible": 60,
+      "pct": 100,
+      "belowFold": 0,
+      "asideScroll": 0
+    },
+    "header": [],
+    "crew": [],
+    "watch": [],
+    "helm": [],
+    "text": [],
+    "pageOverflow": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "breach-1366x768-110",
+    "font": 17.6,
+    "diagram": {
+      "height": 60,
+      "visible": 60,
+      "pct": 100,
+      "belowFold": 0,
+      "asideScroll": 0
+    },
+    "header": [],
+    "crew": [],
+    "watch": [],
+    "helm": [],
+    "text": [],
+    "pageOverflow": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "breach-1920x1080-110",
+    "font": 17.6,
+    "diagram": {
+      "height": 74,
+      "visible": 74,
+      "pct": 100,
+      "belowFold": 0,
+      "asideScroll": 0
+    },
+    "header": [],
+    "crew": [],
+    "watch": [],
+    "helm": [],
+    "text": [],
+    "pageOverflow": [
+      0,
+      0
+    ]
+  }
+]
