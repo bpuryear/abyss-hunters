@@ -27,7 +27,7 @@ export function marineSnow(uniforms){
         float dist=length(delta);
         visibility=smoothstep(1.,6.,dist)*(1.-smoothstep(38.,89.,dist))
           *smoothstep(0.,1.8,-eye.z-delta.z)*(.24+.46*scale)*sink;
-        gl_PointSize=clamp(viewportH*(.054+.086*scale)/max(1.,-view.z),1.1,8.);
+        gl_PointSize=clamp(viewportH*(.062+.1*scale)/max(1.,-view.z),1.45,8.);
       }`,
     fragmentShader:`
       varying float visibility;

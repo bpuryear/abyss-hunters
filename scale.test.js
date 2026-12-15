@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {orbitDistance,gridSpacing} from './scale.js'
+import {orbitDistance,gridSpacing,submergedOrbit} from './scale.js'
 import {fleets,regions} from './regions.js'
 import {historical} from './historical.js'
 
@@ -29,5 +29,20 @@ test('grid stays legible from theatre to individual vessels',()=>{
   for(const px of [2,4,9,12,28,52,76,120,450,1100,2899,2900,4000,5799,5800,10385,12000]){
     const spacing=gridSpacing(px)*px/1000
     assert(spacing>=58&&spacing<=200)
+  }
+})
+
+test('submerged orbit preserves zoom stops, wheel direction and waterline distance',()=>{
+  for(const depth of [0,8,9,16,20,28,30,38,130]){
+    for(const radius of [64,224])assert.equal(submergedOrbit(radius,depth),radius*1.1)
+    for(let r=65;r<=224;r++){
+      assert.ok(submergedOrbit(r,depth)>submergedOrbit(r-1,depth))
+      if(depth<=8)assert.equal(submergedOrbit(r,depth),r*1.1)
+    }
+  }
+  assert.ok(Math.abs(submergedOrbit(105,38)-88.5)<.001)
+  for(let d=1;d<=38;d++){
+    const delta=submergedOrbit(105,d-1)-submergedOrbit(105,d)
+    assert.ok(delta>=0&&delta<2)
   }
 })

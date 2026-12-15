@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.129 · Underwater exterior** · Enter Open ocean for the revised low orbit. Match scale keeps its common distance. [Matched views and review](docs/gap51/framing.md).
+
 **0.128 · Compare routes** · Press Q when shown. Escape keeps the existing course and restores the previous clock state. [A five-second gap](docs/gap51/inspect-routes.md).
 
 **0.127 · Passage timing** · The chart and exterior now separate current traffic from scheduled closures. Hover over an arrival warning for the transit window. [Four restored frames](docs/gap51/traffic-time.md).

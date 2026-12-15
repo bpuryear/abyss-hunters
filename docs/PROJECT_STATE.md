@@ -1,5 +1,7 @@
 # Handoff · 14 December 2026
 
+0.129 brings the low orbit closer underwater, strengthens the shoulder reflection and makes suspended particles easier to see. Hull dimensions and simulation are unchanged. [The comparison](gap51/framing.md) records the rejected shafts and remaining silhouette problems.
+
 0.128 adds a guarded Q preview and warns about a convoy forecast during the hold. The simulation and save format are unchanged. See [review evidence](gap51/inspect-routes.md).
 
 0.127 distinguishes traffic closures from step two eligibility. See [clock boundary tests](gap51/traffic-time.md). No changes to the clock, journal or simulation. Next test view changes at 4× and how players find a second warning.

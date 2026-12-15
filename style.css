@@ -1356,3 +1356,9 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 #panel #passageReview footer [data-act=close]{color:white;background:#263735}
 #panel #passageReview footer [data-act=confirmPassage]{color:#2e4037;background:transparent;border-color:#657468}
 #panel #passageReview footer button:focus{outline:2px solid #28534b;outline-offset:1px}
+
+@media(max-width:1120px){
+  #game.single:not(.photo,.sealedHelm) #watchLine{gap:8px;padding-inline:8px}
+  #game.single:not(.sealedHelm) #watchLine>div{padding-left:8px}
+  #game.single:not(.sealedHelm) #watchLine small{letter-spacing:.045em}
+}

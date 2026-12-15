@@ -1868,3 +1868,7 @@ At 1280 × 720 the [revised view](evidence/core127/view/new/live.json) preserved
 ## 0.128 · Clock and route review
 
 [The paired review](gap51/inspect-routes.md) records a missed warning in scenario 15, where the convoy arrives five seconds into a 12-second hold. Two readers understood the gap. Only the new reader could predict the clock after Escape. Scenarios 7 and 10 resumed at 4× after Q. Buttons remained reachable at 1024 × 600 and 1280 × 720. The longer 1280 × 720 review covers part of the inactive strip. All 633 Node tests and the offline smoke passed. Linux Chromium results leave human preference and target hardware performance open.
+
+## 0.129 · Sable underwater
+
+[Exterior study](gap51/framing.md). Three masked AI reviewers preferred the closer opening. Two preferred softer light shafts in the fixed beam view. The final build restored those shafts. Checked the opening at three sizes, plus photo angles and running frames at 1280 × 720. Node passed 634 tests. Offline smoke and all six pairs in the comparison viewer passed. The High software-rendered smoke averaged 3.74 callbacks per second. No target hardware validation.

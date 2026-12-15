@@ -6,7 +6,7 @@ import {sinkingDepth} from './playback.js'
 import {waterBackdrop} from './water-backdrop.js'
 import {marineSnow} from './marine-snow.js'
 import {plumeOffsets} from './breach.js'
-import {orbitDistance} from './scale.js'
+import {orbitDistance,submergedOrbit} from './scale.js'
 import {wakeTrail} from './wake.js'
 import {frontNorth,roughWater,extraSea} from './rough-water.js'
 import {floatPose,seaShader as swell} from './float.js'
@@ -875,8 +875,8 @@ export function createOcean(canvas){
          vec3 reflected=inverseTransformDirection(reflect(-eyeDir,normal),viewMatrix);
          float grazing=pow(1.-clamp(dot(normal,eyeDir),0.,1.),3.);
          float overhead=smoothstep(.0,.9,reflected.y);
-         outgoingLight+=vec3(.035,.136,.17)*immersed*(.62+.26*network+.24*mottling)
-           *(.16*overhead+grazing*(.13+.65*overhead));
+         outgoingLight+=vec3(.046,.175,.21)*immersed*(.64+.38*network+.24*mottling)
+           *(.27*overhead+grazing*(.16+.68*overhead));
        #endif
        #include <opaque_fragment>
      `)
@@ -1007,8 +1007,9 @@ export function createOcean(canvas){
    const unit=vesselFor(b?.c,focus?.id??'Sable')
    // Bring the opening camera closer to Sable without resizing the hull.
    // Match scale still uses one shared orbit for every subject.
-   const distanceFactor=lowOrbit&&!focus?1.10:1.49
-   const orbit=bluewater&&!sharedOrbit?Math.max(rad*distanceFactor,(unit?.length??105)*.5+12):
+   const ownLow=lowOrbit&&!focus&&bluewater&&!sharedOrbit
+   const distance=ownLow?submergedOrbit(rad,depth):rad*1.49
+   const orbit=bluewater&&!sharedOrbit?Math.max(distance,(unit?.length??105)*.5+12):
      b?.offshore&&focus&&focus.kind!=='site'&&!sharedOrbit?Math.max(125,rad*1.6):
      orbitDistance(unit?.length??105,focus?.kind==='site',sharedOrbit,rad)
    const elevation=autoElevation&&depth-origin.y>8?-.055:el

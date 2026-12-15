@@ -28,3 +28,11 @@ export function planform(c,unit,scale,ink,fill){
   c.fillStyle=ink
   c.fillRect(-b*.56,-a*.12,b*1.12,a*.25)
 }
+
+// In the low own-boat view, bring the middle of the wheel travel closer.
+// Keep both zoom stops and fade continuously back to the waterline framing.
+export function submergedOrbit(radius,depth){
+  const t=Math.min(1,Math.max(0,(depth-8)/22))
+  const weight=Math.min(1,Math.max(0,(radius-64)/41))
+  return 1.1*radius-27*weight*(1-Math.max(0,radius-105)/119)*t*t*(3-2*t)
+}

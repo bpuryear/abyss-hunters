@@ -1,5 +1,7 @@
 # Where Abyss loses the captain
 
+**[Sable at 38 m](../evidence/core129/new/photo.jpg)** fills more of the available view. [The camera and lighting study](framing.md) records one rejected treatment. Greater apparent size still leaves little independent evidence of physical scale. Test movement past a fixed reference and perceived speed before changing the camera again.
+
 **[Five seconds of clear water](../evidence/core128/convoy/new.jpg)** leave a 12-second hold unfinished. [The route review](inspect-routes.md) now exposes that interruption and the return clock. Both internal readers could already infer the gap. Test whether captains understand the lost progress before adding more warnings.
 
 **[North passage at 13:58](../evidence/core127/reopen/838.jpg)** is closed. [One second earlier](../evidence/core127/reopen/837.jpg) it was clear. The [latest test](traffic-time.md) separates traffic, future closures and eligibility to hold. Check whether this survives a switch of views at 4×. The next risk is that a second conflict can require hovering.
