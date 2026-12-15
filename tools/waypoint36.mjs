@@ -97,6 +97,8 @@ try{
     await capture('direct')
     assert.equal(await plot(first),original)
     await map.click({position:manual})
+    assert.equal(await heading(),original)
+    await click('confirmHeading')
     await checkClear()
     assert.notEqual(await heading(),original,'Manual chart order did not steer')
     await capture('manual')

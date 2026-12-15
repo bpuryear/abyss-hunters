@@ -1,0 +1,40 @@
+{
+  "width": 1280,
+  "height": 720,
+  "sha256": "2454f3d0335ce209c1af83e02fb8f67261b85e1e989ad28cbb3684aab3f0f330",
+  "chromium": "156.0.8078.79",
+  "cases": [
+    {
+      "name": "opening",
+      "clock": "00:00 / 22:00",
+      "mode": "Manual helm",
+      "heading": "36",
+      "speed": "9",
+      "waypoint": "Add waypoint",
+      "panel": "",
+      "overflow": 0,
+      "focus": "chart"
+    },
+    {
+      "name": "waypoint",
+      "clock": "00:00 / 22:00",
+      "mode": "Auto helm · W1",
+      "heading": "292",
+      "speed": "16",
+      "waypoint": "Move W1",
+      "panel": "",
+      "overflow": 0
+    },
+    {
+      "name": "preview",
+      "clock": "00:00 / 22:00",
+      "mode": "Manual helm",
+      "heading": "102",
+      "speed": "16",
+      "waypoint": "Add waypoint",
+      "panel": "",
+      "overflow": 0
+    }
+  ],
+  "errors": []
+}

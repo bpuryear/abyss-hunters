@@ -1,0 +1,84 @@
+{
+  "chromium": "156.0.8078.79",
+  "sources": {
+    "old.js": "5f53aa91b2f48f0a8569c1a0b86b263b549f53e5bea0536a7af49518ccf36332",
+    "sound.js": "32134b2a8c6532392753b7766540610148baa9204ae96a8c307e3d1f6dfd63cf",
+    "crew-audio.js": "61aa4c66d75c91a281441a68b89ddb6391d10851f7cc5b5c8c149de3c1031f54",
+    "rough-water.js": "92fb2d76b496cfb7b98ed42c2a12b105ba87bdf3a499ad68a5204c5072dd5f2d"
+  },
+  "sr": 48000,
+  "seconds": 60,
+  "pre": 8,
+  "clip": 6,
+  "method": "OfflineAudioContext, fixed 38 m, storm .35, volume .65, noise seed 22, one initial update, no cues. Master stereo power integrated at the expected modulation frequency and divided by total power. Clips use first six measured seconds with 20 ms fades.",
+  "rows": [
+    {
+      "speed": 0,
+      "hz": 1,
+      "baseline": {
+        "peak": 0.23099417984485626,
+        "rmsDb": -26.97187377709245,
+        "pulse": 0.042744268040012946,
+        "hash": "baee601784e748d9d8c0275d3173e1477bc67c202acfa0eb0202c0d09a2da055"
+      },
+      "candidate": {
+        "peak": 0.23099417984485626,
+        "rmsDb": -26.971873776844788,
+        "pulse": 0.04274426813632334,
+        "hash": "3bfaab3f896a6a20f81361be50e864dd85ec5b01b03456dee3ed0d2bf9ffe67d"
+      },
+      "deltaDb": 2.476632232628617e-10
+    },
+    {
+      "speed": 8,
+      "hz": 2.6,
+      "baseline": {
+        "peak": 0.2931758761405945,
+        "rmsDb": -25.08769931192441,
+        "pulse": 0.0030133390233639517,
+        "hash": "63a5acd4d91311157d04d13df1cfe1a8af368deadd1899626b6144efa084f6ae"
+      },
+      "candidate": {
+        "peak": 0.2947467863559723,
+        "rmsDb": -25.09999063996862,
+        "pulse": 0.07870871684148407,
+        "hash": "5326f67d099cdbf7b05bb17eb671390fb8ae89ece1f07b8f07aaf5fd80166898"
+      },
+      "deltaDb": -0.012291328044209848
+    },
+    {
+      "speed": 16,
+      "hz": 4.2,
+      "baseline": {
+        "peak": 0.33543407917022705,
+        "rmsDb": -22.949798766154114,
+        "pulse": 0.0047695614217423505,
+        "hash": "4e449c1634b69f02f429cdabd51e083ed05ac8cd90bde3a777e97b2d55f7c036"
+      },
+      "candidate": {
+        "peak": 0.3494214713573456,
+        "rmsDb": -22.967147084207046,
+        "pulse": 0.13373596949296698,
+        "hash": "8683b67db378d4214f2c0384f5413782bbd840fc1590895b97076621e5cb5f21"
+      },
+      "deltaDb": -0.01734831805293169
+    },
+    {
+      "speed": 24,
+      "hz": 5.8,
+      "baseline": {
+        "peak": 0.3773925304412842,
+        "rmsDb": -20.9627426497857,
+        "pulse": 0.002595273051010365,
+        "hash": "aa8ceab4d8b92abe5659477a69d5dd02f71c8de1bd58465b63628b99a04f94a1"
+      },
+      "candidate": {
+        "peak": 0.3809712529182434,
+        "rmsDb": -20.985438048035043,
+        "pulse": 0.14765693581515318,
+        "hash": "489cbd922f30818ac3a69ded22864016cd5e501a27ce04a5a502f1a1e82ccdd3"
+      },
+      "deltaDb": -0.022695398249343413
+    }
+  ]
+}

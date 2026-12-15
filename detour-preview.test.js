@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {startEncounter} from './planner.js'
 import {create,forecast,order,step} from './sim.js'
-import {previewDetour,entryText} from './detour-preview.js'
+import {previewDetour,previewHeading,entryText} from './detour-preview.js'
 
 const ocean=()=>startEncounter(1987,false,0,true,'ocean')
 
@@ -86,4 +86,29 @@ test('entry via W1 must come after the turn even if already on station',()=>{
   assert.ok(short.arrival>short.waypointArrival)
   const far=check(s,[s.x,s.y-17000]).proposed
   assert.equal(far.arrival,undefined)
+})
+
+test('a manual heading preview leaves auto helm, W1 and the live log untouched',()=>{
+  const s=ocean()
+  order(s,'waypoint',[500,600])
+  const before=structuredClone(s)
+  const preview=previewHeading(s,-72.8)
+  assert.deepEqual(s,before)
+  assert.equal(preview.heading,287)
+  order(s,'heading',preview.heading)
+  assert.equal(s.battle.guided,false)
+  assert.equal(s.battle.waypoint,undefined)
+  assert.equal(s.targetSpeed,before.targetSpeed)
+  assert.deepEqual(preview.proposed,forecast(s))
+})
+
+test('heading preview normalizes north, respects a stopped boat and rejects invalid drafts',()=>{
+  const s=ocean()
+  s.speed=s.targetSpeed=0
+  const preview=previewHeading(s,359.8)
+  assert.equal(preview.heading,0)
+  assert.ok(preview.proposed.points.every(p=>p.x===s.x&&p.y===s.y))
+  assert.equal(previewHeading(s,NaN),null)
+  assert.equal(previewHeading({...s,result:'loss'},14),null)
+  assert.equal(previewHeading(create(1987),14),null)
 })

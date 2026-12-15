@@ -15,3 +15,11 @@ export function entryText(s,projection){
   const end=s.battle?.bluewater?s.deadline:Math.min(s.time+360,s.deadline)
   return 'No entry by '+clock(end)
 }
+
+// Keep proposed manual turns out of the live helm and its input journal.
+export function previewHeading(s,bearing){
+  if(!s?.single||s.result||!Number.isFinite(bearing))return null
+  const clone={...s,battle:{...s.battle},log:[]}
+  order(clone,'heading',Math.round(bearing))
+  return {heading:clone.targetHeading,proposed:forecast(clone)}
+}

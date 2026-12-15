@@ -2,7 +2,7 @@ import {formationGuide,fixedFormation,fitsFormation,resumeFormation} from './for
 import {yieldNearOuter,resumedOutlook} from './passage-window.js'
 import {comparePassages,passageMarkup,needsPassageReview} from './passage-review.js'
 import {civilianReport,recentActivity,activity,trafficNotice} from './civilian-report.js'
-import {previewDetour,entryText} from './detour-preview.js'
+import {previewDetour,previewHeading,entryText} from './detour-preview.js'
 import {qualityFor} from './graphics.js'
 import {frameMeter} from './frame-meter.js'
 import {adaptiveScale} from './adaptive.js'
@@ -329,6 +329,37 @@ function proposeDetour(point){
   }
   return true
 }
+function reviewHeading(point){
+  const draft=previewHeading(s,bearing(point))
+  if(!draft)return
+  const degrees=value=>String(Math.round(value)%360).padStart(3,'0')+'°'
+  const next=degrees(draft.heading),b=s.battle
+  const cost=b.guided?'Steering to '+next+(b.waypoint?' clears W1 and':'')+' releases Auto helm.':b.waypoint?'Steering to '+next+' clears W1.':''
+  const warning=draft.proposed.warning
+  const notes=[cost,warning?warning.name+' depth warning in '+clock(warning.t)+'.':''].filter(Boolean)
+  show('Review heading',`<section id="detourPreview">
+    <div>Paused · ${clock(s.time)} · Sable</div>
+    <dl><dt>Current order</dt><dd>${degrees(s.targetHeading)}</dd>
+      <dt>Proposed heading</dt><dd>${next}</dd></dl>
+    <p>Speed order stays at ${s.targetSpeed} kn.</p>
+    ${notes.length?'<p class="late">'+notes.join(' ')+'</p>':''}
+    <p>Enter to steer. Esc keeps the current course.</p>
+    <footer>${button('close','Keep course')}${button('confirmHeading','Steer '+next)}</footer>
+  </section>`,'')
+  $('detourPreview').draft=draft
+  refresh()
+  const confirm=act('confirmHeading')
+  confirm.focus({preventScroll:true})
+  confirm.onclick=e=>{
+    e.stopPropagation()
+    if(!panel.open||!panel.contains(confirm)||confirm.disabled)return
+    confirm.disabled=true
+    order(s,'heading',draft.heading)
+    panel.close()
+    sound?.cue('crewAck')
+    refresh()
+  }
+}
 function steer(point){
   if(plotting){
     const x=Math.round(point.x),y=Math.round(point.y)
@@ -342,7 +373,8 @@ function steer(point){
       plotting=false
       sound?.cue('crewAck')
     }
-  }else order(s,'heading',bearing(point))
+  }else if(paused&&s.single)return reviewHeading(point)
+  else order(s,'heading',bearing(point))
   refresh()
 }
 const pairButton=act('pair')
@@ -442,7 +474,7 @@ function show(title,html,back='Close'){
   panel.classList.toggle('war',title==='North Line'||title==='Breakwater')
   const passage=title==='Sound Passage'
   panel.classList.toggle('dispatch-book',passage)
-  panel.classList.toggle('paper',folio||title==='Review course'||title==='Compare passages'||title==='Plan single battle'||title==='North Line'||title==='Breakwater'||title==='Campaign seed'||title==='Battle orders'||passage||title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
+  panel.classList.toggle('paper',folio||title==='Review heading'||title==='Review course'||title==='Compare passages'||title==='Plan single battle'||title==='North Line'||title==='Breakwater'||title==='Campaign seed'||title==='Battle orders'||passage||title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
   panel.innerHTML='<h2>'+title+'</h2>'+html+(back?button('close',back):'')
   if(!panel.open)panel.showModal()
   panel.scrollTop=0
@@ -733,6 +765,7 @@ function refresh(){
   rows($('history'),s.log,8)
   $('hintText').textContent=(paused?'PAUSED · Space to resume   ':'')+(s.damage||
     (paused?'':external?'Drag to orbit   ·   Scroll to zoom':'Click to steer   ·   Drag to pan   ·   Scroll to zoom'))
+  if(s.single&&paused&&!external&&!s.damage)$('hintText').textContent='PAUSED · Click open water to preview heading · Space resumes'
   if(external&&paused&&!s.damage)$('hintText').textContent=s.battle?'PAUSED · Space to resume':'PAUSED · '+instruction+'  [V] Chart'
   if(seeking)$('hintText').textContent=rate+'× · Running to next event · N to stop'
   if(paused&&stopReason)$('hintText').textContent='PAUSED · '+incidentText(stopReason)
@@ -821,7 +854,7 @@ function routeOrders(b,projection){
   $('progress').hidden=g.level!==undefined
   const text=s.repairing?'Repairing · '+s.repairing+' s':
     onStation?stopped?(offDepth?'Holding position':'On station'):'Order stop':
-    b.guided&&!stopped?'Release helm assistance':'Run to '+g.name+' · '+(b.drive?.cooldown?'Cooling':Math.max(s.targetSpeed,16)+' kn')
+    b.guided&&!stopped?'Release helm assistance':(s.single&&!b.secured?'Head early to ':'Run to ')+g.name+' · '+(b.drive?.cooldown?'Cooling':Math.max(s.targetSpeed,16)+' kn')
   for(const button of [act('course'),act('guide'),act('foldGuide')]){
     button.classList.toggle('nextLeg',next)
     button.textContent=text
@@ -1103,6 +1136,7 @@ ${s.battle.civilianCrossing?'<p>Convoy crossing · Outer reach needs 12 uninterr
 <p>You command Sable. Switching views keeps your orders. V changes view, Space pauses or resumes, O toggles the side panel, and H switches between compact and full helm controls.</p>
 <details><summary>Routes and timing</summary>
 <p>During a hold, Compare routes pauses the clock. Keep course or Escape preserves your orders. Switching clears the hold, even if you switch straight back.</p>
+<p>On the paused chart, click open water to preview a manual heading. Enter steers and Escape cancels. While running, a click steers immediately. The helm instruments always issue orders directly.</p>
 <p>On Chart, Add waypoint plots W1 before your return passage. In Open ocean, review the projected entry time before confirming. Escape keeps the current course. The helm orders at least 16 kn. Adjust speed as needed. The helm turns for the passage when close to W1 or after a missed turn. W1 shows time until the turn. ETA gives projected circle entry on the battle clock under current conditions. Direct skips W1. Manual heading or switching passages clears it.</p>
 <p>Tern can move to hold one return circle. An amber ring marks its approach. A red cross resets your hold. Passage times use the battle clock. The diamond marks your selected route.</p>
 </details>

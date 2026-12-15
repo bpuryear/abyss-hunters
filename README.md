@@ -2,6 +2,8 @@
 
 **Plan battle → Passage trial** opens The Late Crossing, a turn-based design experiment separate from the real-time encounter. Read the [competitive study](docs/gap51/roadmap.md) and [test notes](docs/gap51/trial.md).
 
+**0.87 · Review a turn** · In Single battle, pause and click open water on the chart to compare courses. Escape keeps the current order. Enter takes the helm and clears any waypoint. Under way, open-water clicks still steer immediately. [Navigation and ambient audio checks](docs/PLAYTESTS.md#087--manual-heading-preview)
+
 **0.86 · Protect an active hold** · In Single battle, Compare routes pauses during a return hold. Escape keeps the route and orders. Confirming a switch clears progress. To play the recorded decision immediately, run `node tools/offline.js --hold` and open `dist/Hold.html`. Reload to repeat. See [paired results](docs/PLAYTESTS.md#086--protect-an-active-hold).
 
 **0.85 · Interrupted holds** · When a return hold breaks, the debrief highlights the largest loss. Choose **Replay from** to watch the preceding five seconds on the chart. Pause, resume or select an event to take over. For two recorded outcomes, run `node tools/replay85.mjs` after building the offline game. See [replay checks](docs/PLAYTESTS.md#085--interrupted-holds).

@@ -94,9 +94,10 @@ export function updateWatchLine(s,$,act,follow,projection){
     const crossing=chosen&&s.battle.civilianCrossing
     const holding=chosen&&s.battle.plan.seconds>0
     const timing=holding?' · '+holdStatus(s,info):arrived?(crossing?' · Inside · '+holdStatus(s,info):' · On station'):projected?(eta?' · ETA '+clock(s.time+eta):' · '+entryText(s,projection)):''
-    el.firstElementChild.textContent=(via?'W1 → ':chosen?'◆ ':'')+(via&&!eta?info.title.split(' ')[0]:info.title)+timing
+    const locked=chosen&&!s.battle.secured&&!timing&&!via
+    el.firstElementChild.textContent=(via?'W1 → ':chosen?'◆ ':'')+(via&&!eta?info.title.split(' ')[0]:info.title)+(locked?' · Hold locked':timing)
     el.firstElementChild.title=projected?'Projected entry on the battle clock, excluding future incidents and closures':''
-    const open=chosen&&!s.battle.secured?'Route open · Hold locked':info.title+' open'
+    const open=chosen&&!s.battle.secured&&!locked?'Route open · Hold locked':info.title+' open'
     let status=info.text
     if(conflict&&!info.closed)status=conflict+' · '+clock(s.battle.traffic.opens)
     else if(crossing&&!arrived&&info.clear)status='Circle clear · '+holdStatus(s,info)

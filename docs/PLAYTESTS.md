@@ -1249,3 +1249,43 @@ OUT=/tmp/final86 node tools/hold86.mjs
 WIDTH=1024 HEIGHT=600 OUT=/tmp/narrow86 node tools/hold86.mjs
 OUT=/tmp/crew86 node tools/crew80.mjs
 ```
+
+## 0.87 · Manual heading preview
+
+An independent UI review found that inspecting water while paused could silently undo a waypoint. In Open ocean at 00:00, 1280×720, the same click in [0.86](evidence/core87/baseline/heading.json) changed 292° to 102°, removed W1 and released Auto helm. In [0.87](evidence/core87/heading.json) the [preview](evidence/core87/preview.png) keeps 292° and W1. Escape keeps both. Enter applies 102°, clears W1 and leaves the speed order at 16 kn. The clock stays at 00:00. The dotted route and gold proposal use an isolated forecast. The extra confirmation costs a keystroke while paused. Live steering, the dial and explicit waypoint placement retain their own controls.
+
+A first reviewer flagged ambiguity between North and North passage and mistook early return for an immediate requirement. The inset now spells out the destination and separates north, and the guide names early return. Another suggested folding the helm on entry. We kept the controls visible pending a first-use comparison. The [first preview](evidence/core87/early-dark.png) had a dark header. A separate agent reading the [revised small layout](evidence/core87/early-small.png) understood the two outcomes and speed order but wanted a clearer trigger for losing W1. The [final warning](evidence/core87/narrow/preview.png) names the proposed turn. At 1024×600 a wrapped clock also needed correction. A folded-chart test initially hit a symbol and was moved to clear water.
+
+Chromium checks cover both desktop sizes, cancel and confirm, folded controls, zero dialog overflow and live steering. Waypoint handoff paused at 00:50. Coastal navigation passed. Earlier in the iteration [37 journal records](evidence/core87/verify.txt) and [33 legacy cases](evidence/core87/legacy.txt) passed. These are internal checks, with no human comprehension score or competitive win.
+
+### Ambient mix
+
+The original low oscillator ran below audible pitch. Modulating only the motor left a weak speed cue after bass filtering ([first trial](evidence/core87/audio/motor-only.json)). Adding subtle modulation to water flow increased the periodic component of 180–1500 Hz band power as a percentage of mean power.
+
+| Speed in kn | Rhythm in Hz | Original | Revised |
+|---|---|---|---|
+|8|2.6|0.22%|4.62%|
+|16|4.2|0.35%|10.40%|
+|24|5.8|0.06%|13.89%|
+
+[Offline renders](evidence/core87/audio/audio.json) use identical noise, 38 m depth, storm 0.35, one initial update, 48 kHz stereo and 60 seconds after 8 seconds of preroll. Overall RMS changed by less than 0.015 dB. Compare the six-second samples at matching playheads, including the stationary control. This measures modulation only. Laptop audibility, transitions and fatigue over long sessions remain untested.
+
+### Reproduce
+
+Run from the repository root with Chromium installed. The baseline command needs the archived 0.86 game next to the checkout.
+
+```sh
+npm test
+npm run build
+npm run offline
+node tools/standalone.js
+node tools/legacy51.mjs
+node tools/verify76.mjs
+BUILD=../Abyss-0.86.0.html BASELINE=1 OUT=/tmp/base87 node tools/heading87.mjs
+OUT=/tmp/final87c node tools/heading87.mjs
+WIDTH=1024 HEIGHT=600 OUT=/tmp/small87c node tools/heading87.mjs
+OUT=/tmp/way87c node tools/waypoint36.mjs
+OUT=/tmp/coast87c node tools/coast41.mjs
+BASE=docs/evidence/core87/audio/baseline.txt OUT=/tmp/listen87b node tools/audio87.mjs
+node tools/listen87.mjs
+```

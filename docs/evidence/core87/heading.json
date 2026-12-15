@@ -1,0 +1,72 @@
+{
+  "width": 1280,
+  "height": 720,
+  "sha256": "000ceabee7081039b1a0710574232e06bd6cd14029693635f087601e63684b6a",
+  "chromium": "156.0.8078.79",
+  "cases": [
+    {
+      "name": "opening",
+      "clock": "00:00 / 22:00",
+      "mode": "Manual helm",
+      "heading": "36",
+      "speed": "9",
+      "waypoint": "Add waypoint",
+      "panel": "",
+      "overflow": 0,
+      "focus": "chart"
+    },
+    {
+      "name": "waypoint",
+      "clock": "00:00 / 22:00",
+      "mode": "Auto helm · W1",
+      "heading": "292",
+      "speed": "16",
+      "waypoint": "Move W1",
+      "panel": "",
+      "overflow": 0
+    },
+    {
+      "name": "preview",
+      "clock": "00:00 / 22:00",
+      "mode": "Auto helm · W1",
+      "heading": "292",
+      "speed": "16",
+      "waypoint": "Move W1",
+      "panel": "Review heading\nPaused · 00:00 · Sable\nCurrent order\n292°\nProposed heading\n102°\n\nSpeed order stays at 16 kn.\n\nSteering to 102° clears W1 and releases Auto helm.\n\nEnter to steer. Esc keeps the current course.\n\nKeep course\nSteer 102°",
+      "overflow": 0,
+      "focus": "confirmHeading"
+    },
+    {
+      "name": "cancel",
+      "clock": "00:00 / 22:00",
+      "mode": "Auto helm · W1",
+      "heading": "292",
+      "speed": "16",
+      "waypoint": "Move W1",
+      "panel": "",
+      "overflow": 0
+    },
+    {
+      "name": "applied",
+      "clock": "00:00 / 22:00",
+      "mode": "Manual helm",
+      "heading": "102",
+      "speed": "16",
+      "waypoint": "Add waypoint",
+      "panel": "",
+      "overflow": 0
+    },
+    {
+      "name": "folded",
+      "clock": "00:00 / 22:00",
+      "mode": "Manual helm",
+      "heading": "102",
+      "speed": "16",
+      "waypoint": "Add waypoint",
+      "panel": "Review heading\nPaused · 00:00 · Sable\nCurrent order\n102°\nProposed heading\n285°\n\nSpeed order stays at 16 kn.\n\nEnter to steer. Esc keeps the current course.\n\nKeep course\nSteer 285°",
+      "overflow": 0,
+      "focus": "confirmHeading"
+    }
+  ],
+  "errors": []
+}

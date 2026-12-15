@@ -1,0 +1,100 @@
+{
+  "chromium": "156.0.8078.79",
+  "sources": {
+    "old.js": "5f53aa91b2f48f0a8569c1a0b86b263b549f53e5bea0536a7af49518ccf36332",
+    "sound.js": "f06f88a5972829480b189c1552292d26986bfef4a886fca60e9bc28f502ae315",
+    "crew-audio.js": "61aa4c66d75c91a281441a68b89ddb6391d10851f7cc5b5c8c149de3c1031f54",
+    "rough-water.js": "92fb2d76b496cfb7b98ed42c2a12b105ba87bdf3a499ad68a5204c5072dd5f2d"
+  },
+  "sr": 48000,
+  "seconds": 60,
+  "pre": 8,
+  "clip": 6,
+  "method": "OfflineAudioContext, fixed 38 m, storm .35, volume .65, noise seed 22, one initial update, no cues. Master stereo power integrated at the expected modulation frequency and divided by total power. Midrange probe uses three cascaded 180 Hz high-pass and 1500 Hz low-pass pairs at Q .707. Clips use first six measured seconds with 20 ms fades.",
+  "rows": [
+    {
+      "speed": 0,
+      "hz": 1,
+      "baseline": {
+        "peak": 0.23099417984485626,
+        "rmsDb": -26.971873776844788,
+        "midPulse": 0.03680862294138031,
+        "midDb": -31.945907484008906,
+        "pulse": 0.04274426813632334,
+        "hash": "3bfaab3f896a6a20f81361be50e864dd85ec5b01b03456dee3ed0d2bf9ffe67d"
+      },
+      "candidate": {
+        "peak": 0.23099417984485626,
+        "rmsDb": -26.97187377695821,
+        "midPulse": 0.036808660204000775,
+        "midDb": -31.945907545372954,
+        "pulse": 0.042744268200134265,
+        "hash": "50d0dbf715dc73d775cfbcd8f1a7d9903a707f588eb5ebbb7610269a58e6a283"
+      },
+      "deltaDb": -1.1342038419570599e-10
+    },
+    {
+      "speed": 8,
+      "hz": 2.6,
+      "baseline": {
+        "peak": 0.2931758761405945,
+        "rmsDb": -25.087699311707222,
+        "midPulse": 0.002165453535565249,
+        "midDb": -30.31850634325845,
+        "pulse": 0.0030133392293986093,
+        "hash": "e80c7b1ad9e591526cf1a3d332218a6e232b354a1ed8cb3f4e757c0428386e70"
+      },
+      "candidate": {
+        "peak": 0.29517102241516113,
+        "rmsDb": -25.09788410874711,
+        "midPulse": 0.0462333392066327,
+        "midDb": -30.313578400215135,
+        "pulse": 0.09914544427195972,
+        "hash": "7a50cc410078cc3d572eab204f2e157101fe2c4cbeb620438a73ac0b38a8f165"
+      },
+      "deltaDb": -0.010184797039887172
+    },
+    {
+      "speed": 16,
+      "hz": 4.2,
+      "baseline": {
+        "peak": 0.3354341387748718,
+        "rmsDb": -22.94979876612491,
+        "midPulse": 0.003501954728981168,
+        "midDb": -28.031997132635208,
+        "pulse": 0.004769561286012241,
+        "hash": "98d90a827b402532ff89f51082d2c7c3a2f1e859b22938c9c919ac456c9048ed"
+      },
+      "candidate": {
+        "peak": 0.3515789806842804,
+        "rmsDb": -22.961664901136793,
+        "midPulse": 0.10404843894216878,
+        "midDb": -28.019571313521638,
+        "pulse": 0.18068872594561894,
+        "hash": "54f3cd714751701a12fef798a5c1a0e9ad5e6e558834104925f5bbe8599d2103"
+      },
+      "deltaDb": -0.01186613501188205
+    },
+    {
+      "speed": 24,
+      "hz": 5.8,
+      "baseline": {
+        "peak": 0.3773925304412842,
+        "rmsDb": -20.962742649171872,
+        "midPulse": 0.0006188688297744519,
+        "midDb": -26.103941353393317,
+        "pulse": 0.0025952732728743012,
+        "hash": "2c2e5e5e0145e5553e296d4584cd9d480631e60fc30f7739a676b2ce8a3771dc"
+      },
+      "candidate": {
+        "peak": 0.3934086859226227,
+        "rmsDb": -20.977329814530073,
+        "midPulse": 0.13894654325819214,
+        "midDb": -26.087165701565546,
+        "pulse": 0.21579299122725953,
+        "hash": "7db752f8a5dd3ead03a282f47b9d1e82526c2533e943b2005f68f90bec3aaac1"
+      },
+      "deltaDb": -0.014587165358200593
+    }
+  ]
+}

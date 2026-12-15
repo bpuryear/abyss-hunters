@@ -57,6 +57,8 @@
 
 [0.86 live comparison](../PLAYTESTS.md#086--protect-an-active-hold) · The same 16:16 choice is now playable from a paused comparison. Keeping course cleared the passage at 16:20. Switching twice at the same time finished at 16:28. Test transfer to an unfamiliar scenario where the current route is interrupted and switching could help.
 
+**0.87 · Separate inspection from commitment.** A paused open-water click now previews the turn and names any route that accepting it would discard. [Matched desktop checks](../PLAYTESTS.md#087--manual-heading-preview) cover cancellation, acceptance and uninterrupted live steering. Next, test whether a new player can distinguish the immediate task from optional early return with the guide open and closed. Count wrong first actions and time to first correct order before deciding whether to collapse the helm.
+
 # Why the current game feels thin
 
 Open ocean gives away most of the situation at the start. The roster supplies the answers, the objective is usually settled early under the tested script, and much of the remaining trip is spent executing a return. The game has detailed controls for individual moments. It rarely asks the captain to reconsider an earlier commitment.

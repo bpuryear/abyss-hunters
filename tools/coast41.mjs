@@ -59,6 +59,8 @@ try{
   assert.ok(await p.isHidden('[data-act=direct]'))
   await snap('returned')
   await map.click({position:{x:675,y:300}})
+  assert.equal(await p.inputValue('#heading'),heading)
+  await click('confirmHeading')
   const after=await p.inputValue('#heading')
   assert.notEqual(after,heading)
   assert.equal(await p.innerText('#clock'),stamp)

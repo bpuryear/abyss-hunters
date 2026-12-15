@@ -795,7 +795,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       hits.push({id:v.id,x:a,y:b,l,r:l+30,ly:b})
     }
     if(!mini)drawConvoy()
-    if(draft?.goal&&layout){
+    if((draft?.goal||draft?.heading!==undefined)&&layout){
       // Keep both routes readable even when civilian symbols overlap them.
       const trace=(path,ink,width,dashes)=>{
         c.beginPath()
@@ -844,7 +844,17 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       ruler()
     }else if(bluewater){
       c.textAlign='center'
-      if(Math.hypot(gx-x,gy-y)>32)label((traffic.diverted?'Outer':'North')+' · '+(Math.hypot(g.x-s.x,g.y-s.y)/1000).toFixed(1)+' km',gx,gy-12,gold,small)
+      if(gx>=0&&gx<=w&&gy>=0&&gy<=h&&Math.hypot(gx-x,gy-y)>32){
+        const title=g.name+' · '+(Math.hypot(g.x-s.x,g.y-s.y)/1000).toFixed(1)+' km'
+        c.font=small
+        const margin=c.measureText(title).width/2+6
+        label(title,Math.max(margin,Math.min(w-margin,gx)),gy-12,gold,small)
+      }
+      c.save()
+      label('N',16,18,cream,small)
+      c.beginPath();c.moveTo(16,22);c.lineTo(11,37);c.lineTo(16,34);c.lineTo(21,37);c.closePath()
+      c.fillStyle=cream;c.fill()
+      c.restore()
       const distance=km*10>w*.36?5:10
       const right=12+km*distance
       c.textAlign='left'
