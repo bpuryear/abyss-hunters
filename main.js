@@ -24,6 +24,7 @@ import {stationReview} from './station-review.js'
 import {commandWatch} from './command-watch.js'
 import {drawDeparture,isWatch} from './ocean-choice.js'
 import {convoyImpact} from './convoy-impact.js'
+import {shuttleNotice} from './shuttle-schedule.js'
 import {isPilot} from './permit104.js'
 import './watch-history.css'
 import {mountRecent,helmEvent} from './recent-watch.js'
@@ -172,7 +173,7 @@ const menu=$('home').querySelector('nav')
 const quickStart=[1987,false,0,true,'ocean199-2']
 // Restarts and checkpoints must preserve the departure rules of the original voyage.
 function regionalMode(b){
-  const version=b.patrol204?204:b.convoy?.priority?199:b.convoy?.port197?197:b.footprint172?172:b.reports166?166:b.coast165?165:164
+  const version=b.convoy?.shuttle207?207:b.patrol204?204:b.convoy?.priority?199:b.convoy?.port197?197:b.footprint172?172:b.reports166?166:b.coast165?165:164
   return 'ocean'+version+'-'+b.relief164
 }
 const opening=startEncounter(...quickStart)
@@ -343,6 +344,7 @@ function convoyStop(){
 }
 function incidentMember(){
   const group=s.battle?.convoy
+  if(group?.shuttle?.stamp===s.time)return 'G3'
   return group?.splitAt===s.time||group?.waitAt===s.time||group?.arrivedAt===s.time?'G1':'G2'
 }
 function pilotReport(group){
@@ -373,7 +375,8 @@ function inspectGroup(id){
     const report=reports.find(r=>r.id===key)
     for(const row of rows)row.setAttribute('aria-pressed',String(row.dataset.inspect===key))
     const details=$('memberReport')
-    details.firstElementChild.textContent=report.name+' · '+report.kind+(report.motion?'':' · '+report.speed)+'\n'+report.range+pilotReport(group)
+    const notice=key==='G3'?shuttleNotice(group):''
+    details.firstElementChild.textContent=report.name+' · '+report.kind+(report.motion?'':' · '+report.speed)+'\n'+report.range+(notice?'\n'+notice:pilotReport(group))
     showMotion(details.lastElementChild,report)
     const log=$('memberHistory').querySelector('ol')
     const entries=recentActivity(s,key)
@@ -1225,7 +1228,7 @@ function refresh(){
     $('report').textContent===incidentText(stopReason))
   const incident=!plotting&&convoyStop()
   act('incidentReport').hidden=!incident||external
-  if(incident)$('inspectConvoy').textContent=incidentMember()==='G1'?'Follow Fjord':'Follow Bergen'
+  if(incident)$('inspectConvoy').textContent='Follow '+b.convoy.members.find(v=>v.id===incidentMember()).name
   $('inspectConvoy').hidden=!incident||external&&focusId===incidentMember()
   act('compareCrews').hidden=!(paused&&!plotting&&!panel.open&&s.single&&
     s.battle.lastOwn===s.time&&!s.repairing&&!s.battle.patch?.remaining&&
@@ -1446,7 +1449,7 @@ function departureButtons(){
 }
 // Reroll the assignment while keeping the original departure orders, even
 // when the boat changed passages or reassigned crew during the last patrol.
-function newDeparture(sealed,mode=sealed?'ocean112':(s.battle.patrol204?'ocean204-':'ocean199-')+(s.battle.relief164??2)){
+function newDeparture(sealed,mode=sealed?'ocean112':(s.battle.patrol204?'ocean207-':'ocean199-')+(s.battle.relief164??2)){
   const [,,code,helm]=inputs[0]
   const seed=drawDeparture(sealed,s.battle.c.seed)
   actions.single(seed,!!(code%2),Math.floor(code/2),true,mode,helm)
@@ -1743,6 +1746,7 @@ function singleOrders(){
     return `<div class="briefLead">Sable · ${regions[b.relief164].name} · 1987 <span>${clock(s.time)} / ${clock(s.deadline)}</span></div>
       <p><strong>${b.expiredAt?'Assignment expired. Continue or return via '+s.goal.name+'.':unlocked(b)?'Return to the '+s.goal.name:openingOrders(s)}</strong></p>
       ${b.patrol204?'<p>Long patrol · Assignment ends at '+clock(b.assignmentDue)+'. After expiry either exit is available without assignment credit. Patrol ends at 120:00. No scheduled damage.</p>':''}
+      ${b.convoy?.shuttle207?'<p>After reaching the north berth, Puffin runs between berths. Open Convoy (I) and select Puffin for sailing times.</p>':''}
       <p>Choose a watch station to request a report. It takes 12 game seconds. The chart shows a contact for three minutes. The contact log keeps the original position and time.</p>
       <p>${b.patrol204?'To return after completion or expiry,':'After the objective,'} stay inside the gold circle for ${s.goal.hold} uninterrupted seconds. Traffic or switching exits restarts the timer.${shortcut?' Press Q to '+(shortcut==='Port waits'?'open Port waits.':'compare exits.'):''}</p>
       ${terms?'<p>'+terms+'</p>':''}
@@ -1970,7 +1974,7 @@ const actions={
   shuffleBattle:()=>s.battle.ocean112?newDeparture(false):actions.single(crypto.getRandomValues(new Uint32Array(1))[0],false,0,true,s.battle.ocean111?'ocean111':s.battle.ocean110?'ocean110':s.battle.duty?.mode||(s.battle.civilianCrossing?'crossing':s.battle.bluewater?'ocean':true)),
   planner:()=>chooseEncounter(show,actions.single),
   single:(seed=1987,outer=false,watch=0,planned=true,offshore=true,helm,chartStart=false)=>{
-    if(/^ocean(?:166|172|197|199|204)-/.test(offshore)||isWatch(seed)&&/^ocean(?:112|158|159|160|16[45]-[0-3])$/.test(offshore))helm='manual'
+    if(/^ocean(?:166|172|197|199|204|207)-/.test(offshore)||isWatch(seed)&&/^ocean(?:112|158|159|160|16[45]-[0-3])$/.test(offshore))helm='manual'
     const state=startEncounter(seed,outer,watch,planned,offshore,helm)
     if(state.battle.wake)state.battle.wake.automatic=true
     inset=true

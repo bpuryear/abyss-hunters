@@ -1,3 +1,4 @@
+import {shuttleOrder,shuttleEvent} from './shuttle-schedule.js'
 import {surfaceMotion} from './surface-motion.js'
 import {roughWater} from './rough-water.js'
 import {recordStern} from './stern.js'
@@ -42,6 +43,10 @@ const closeAt=60,reopenAt=181
 
 // A traffic hold may mask the current job. Report each incident boundary once.
 export function convoyEvent(group,time){
+  if(group?.shuttle207===true){
+    const notice=shuttleEvent(group,time)
+    if(notice)return notice
+  }
   if(group?.waitAt===time)return 'Fjord waits for Bergen. Pilot appointment at risk.'
   if(group?.splitAt===time)return 'Fjord leaves for pilot · Puffin stays with Bergen.'
   if(group?.port197&&group.arrivedAt===time)return 'Fjord reached the pilot station.'
@@ -63,7 +68,9 @@ export function moveConvoy(group,time,traffic=[]){
   // Read all three positions before moving anyone, so every decision
   // refers to the same tick. Slacken the pace when a member falls behind.
   const stations=group.members.map((v,i)=>v.y-(group.north??0)+astern[i])
-  const last=Math.min(...stations)
+  const order=group.shuttle207===true?shuttleOrder(group,time):null
+  // A detached tug no longer sets the pace for the two liners.
+  const last=order?Math.min(stations[0],stations[1]):Math.min(...stations)
   const service=time>=group.delay&&time<group.delay+group.service
   const held=group.berthHold&&time>=closeAt&&time<reopenAt
   // A pilot boards abeam of Outer reach. Keep a minute and a half
@@ -80,11 +87,19 @@ export function moveConvoy(group,time,traffic=[]){
     }
   }
   group.members.forEach((v,i)=>{
-    const ahead=group.splitAt?(i===0?0:stations[i]-Math.min(stations[1],stations[2])):stations[i]-last
+    const shuttle=i===2&&order
+    const destination=shuttle==='hold'?group.shuttle.destination:shuttle
+    const direction=destination==='south'?-1:1
+    const ahead=group.splitAt
+      ?(i===0||order?0:stations[i]-Math.min(stations[1],stations[2]))
+      :stations[i]-last
     const behind=stations[group.splitAt&&i>0?1:0]-stations[i]
     let speed=clamp(9+behind/95,5,12)
     v.job=group.splitAt&&i===0?'Independent':'Under way'
-    if(ahead>120){
+    if(shuttle){
+      speed=9
+      v.job=direction>0?'Northbound':'Southbound'
+    }else if(ahead>120){
       v.job='Waiting'
       speed=clamp(9-(ahead-120)/31,0,9)
     }else if(behind>120){
@@ -109,7 +124,7 @@ export function moveConvoy(group,time,traffic=[]){
     // Yield to a vessel occupying the next stretch, then rejoin the group.
     let clearance=Infinity
     for(const p of traffic){
-      const gap=p.y-v.y
+      const gap=(p.y-v.y)*direction
       if(gap>0&&gap<420&&Math.abs(p.x-lane(group,i,p.y))<240)
         clearance=Math.min(clearance,gap)
     }
@@ -121,22 +136,27 @@ export function moveConvoy(group,time,traffic=[]){
       v.job='Yielding'
       speed=0
     }
-    if(stations[i]>=4670){
+    // Reverse along the tug's own lane. At either end, brake through
+    // the boundary and then turn in place during the scheduled layover.
+    const reached=direction>0?stations[i]>=4670:v.y<=group.north-1750
+    if(shuttle==='hold'||reached){
       v.job='At anchor'
       speed=0
     }
+    const look=180*direction
+    const desired=Math.atan2(lane(group,i,v.y+look)-v.x,look)/rad
+    // A late obstruction can appear inside the normal slowdown distance.
+    // Cap this tick's travel and displayed speed together in that case.
+    v.speed=Math.min(v.speed+clamp(speed-v.speed,-.18,.09),Math.max(0,clearance-165)/.514444)
+    if(shuttle&&reached&&v.speed>0)v.job='Braking'
     // Record only the final public job after all overrides for this tick.
     const history=group.history[v.id]
     if(history.at(-1).job!==v.job){
       // A retained presentation frame must not acquire later activity.
       group.history={...group.history,[v.id]:[...history.slice(-7),{time,job:v.job}]}
     }
-    const desired=Math.atan2(lane(group,i,v.y+180)-v.x,180)/rad
-    // A late obstruction can appear inside the normal slowdown distance.
-    // Cap this tick's travel and displayed speed together in that case.
-    v.speed=Math.min(v.speed+clamp(speed-v.speed,-.18,.09),Math.max(0,clearance-165)/.514444)
     if(group.flow){
-      const hold=v.job==='At anchor'||v.job==='Port hold'||v.job==='Yielding'
+      const hold=v.job==='Braking'||v.job==='At anchor'||v.job==='Port hold'||v.job==='Yielding'
       surfaceMotion(v,group.flow,desired,hold,clearance-165)
     }else{
       const turn=(desired-v.heading+540)%360-180

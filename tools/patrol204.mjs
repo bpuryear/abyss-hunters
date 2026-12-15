@@ -64,9 +64,9 @@ async function check(viewport){
   assert.match(run.mode,/Manual/)
   run.start=await save()
   const [version,seed,,inputs]=JSON.parse(run.start)
-  assert.equal(version,baseline?95:99)
+  assert.equal(version,baseline?95:103)
   assert.equal(seed,7)
-  assert.equal(inputs[0][1],baseline?'ocean199-2':'ocean204-2')
+  assert.equal(inputs[0][1],baseline?'ocean199-2':'ocean207-2')
   if(baseline)return
   const {decodeBattle,encodeBattle,record}=await import('../single-check.js')
   const {step,order}=await import('../sim.js')
