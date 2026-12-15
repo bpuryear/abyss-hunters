@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.207 · [Puffin’s berth service](docs/SHUTTLE207.md)** · New long patrols keep the tug moving after the convoy arrives. Inspect Puffin in Convoy (I) to see how delayed cargo changes its schedule.
+
 **0.206 · [Keyboard control](docs/FOCUS206.md)** · Q opens the comparison without selecting a booking. The long patrol clock labels elapsed time and the limit. Free patrol shows an optional return after the assignment expires.
 
 **0.205 · [Long patrol saves](docs/REPLAY205.md)** · Continue opens the paused patrol without replaying the whole voyage again when the checkpoint is unchanged.

@@ -1,0 +1,1334 @@
+{
+  "node": "v24.22.3",
+  "helm": "manual",
+  "speedOrderKnots": 0,
+  "quietSeed": 10,
+  "sampling": "One-second ticks through 7199. Early includes 1–1320. Late includes 1321–7199. Quiet means no initial port closure or engine service.",
+  "metrics": "Puffin centre distances to the other convoy members and scheduled transit. Ground speed from actual displacement. Heading changes above 0.6 degrees per tick include coastline corrections. At anchor includes braking ticks with residual motion. Crossings list the start of each directional job in seconds. No claim of hull clearance.",
+  "pairs": [
+    {
+      "region": 0,
+      "seed": 7,
+      "sameEarly": true,
+      "old": {
+        "mode": "ocean204-0",
+        "seed": 7,
+        "firstMotionAfterCutoff": null,
+        "crossings": [],
+        "early": {
+          "metres": 5824.0928,
+          "movingSeconds": 1317,
+          "jobSeconds": {
+            "Under way": 777,
+            "Waiting": 490,
+            "At anchor": 53
+          },
+          "jobChanges": 3,
+          "brakingAtAnchorSeconds": 50,
+          "peakKnots": 9.0878,
+          "peakGroundKnots": 10.0186,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1015.5453,
+          "minTransitMetres": 2001.1502,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 530
+        },
+        "late": {
+          "metres": 0,
+          "movingSeconds": 0,
+          "jobSeconds": {
+            "At anchor": 5879
+          },
+          "jobChanges": 0,
+          "brakingAtAnchorSeconds": 0,
+          "peakKnots": 0,
+          "peakGroundKnots": 0,
+          "peakTurnDegrees": 0,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1151.0192,
+          "minTransitMetres": 7708.5647,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 1321
+        }
+      },
+      "current": {
+        "mode": "ocean207-0",
+        "seed": 7,
+        "firstMotionAfterCutoff": 1860,
+        "crossings": [
+          [
+            1860,
+            "Southbound"
+          ],
+          [
+            3780,
+            "Northbound"
+          ],
+          [
+            5400,
+            "Southbound"
+          ]
+        ],
+        "early": {
+          "metres": 5824.0928,
+          "movingSeconds": 1317,
+          "jobSeconds": {
+            "Under way": 777,
+            "Waiting": 490,
+            "At anchor": 53
+          },
+          "jobChanges": 3,
+          "brakingAtAnchorSeconds": 50,
+          "peakKnots": 9.0878,
+          "peakGroundKnots": 10.0186,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1015.5453,
+          "minTransitMetres": 2001.1502,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 530
+        },
+        "late": {
+          "metres": 17817.2566,
+          "movingSeconds": 4238,
+          "jobSeconds": {
+            "At anchor": 1638,
+            "Southbound": 2900,
+            "Braking": 150,
+            "Northbound": 1191
+          },
+          "jobChanges": 9,
+          "brakingAtAnchorSeconds": 0,
+          "peakKnots": 9,
+          "peakGroundKnots": 9.9315,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1150.6092,
+          "minTransitMetres": 7708.5647,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 1869
+        }
+      }
+    },
+    {
+      "region": 1,
+      "seed": 7,
+      "sameEarly": true,
+      "old": {
+        "mode": "ocean204-1",
+        "seed": 7,
+        "firstMotionAfterCutoff": null,
+        "crossings": [],
+        "early": {
+          "metres": 5824.0928,
+          "movingSeconds": 1317,
+          "jobSeconds": {
+            "Under way": 777,
+            "Waiting": 490,
+            "At anchor": 53
+          },
+          "jobChanges": 3,
+          "brakingAtAnchorSeconds": 50,
+          "peakKnots": 9.0878,
+          "peakGroundKnots": 10.0186,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1015.5453,
+          "minTransitMetres": 2001.1502,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 530
+        },
+        "late": {
+          "metres": 0,
+          "movingSeconds": 0,
+          "jobSeconds": {
+            "At anchor": 5879
+          },
+          "jobChanges": 0,
+          "brakingAtAnchorSeconds": 0,
+          "peakKnots": 0,
+          "peakGroundKnots": 0,
+          "peakTurnDegrees": 0,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1151.0192,
+          "minTransitMetres": 7708.5647,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 1321
+        }
+      },
+      "current": {
+        "mode": "ocean207-1",
+        "seed": 7,
+        "firstMotionAfterCutoff": 1860,
+        "crossings": [
+          [
+            1860,
+            "Southbound"
+          ],
+          [
+            3780,
+            "Northbound"
+          ],
+          [
+            5400,
+            "Southbound"
+          ]
+        ],
+        "early": {
+          "metres": 5824.0928,
+          "movingSeconds": 1317,
+          "jobSeconds": {
+            "Under way": 777,
+            "Waiting": 490,
+            "At anchor": 53
+          },
+          "jobChanges": 3,
+          "brakingAtAnchorSeconds": 50,
+          "peakKnots": 9.0878,
+          "peakGroundKnots": 10.0186,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1015.5453,
+          "minTransitMetres": 2001.1502,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 530
+        },
+        "late": {
+          "metres": 17817.2566,
+          "movingSeconds": 4238,
+          "jobSeconds": {
+            "At anchor": 1638,
+            "Southbound": 2900,
+            "Braking": 150,
+            "Northbound": 1191
+          },
+          "jobChanges": 9,
+          "brakingAtAnchorSeconds": 0,
+          "peakKnots": 9,
+          "peakGroundKnots": 9.9315,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1150.6092,
+          "minTransitMetres": 7708.5647,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 1869
+        }
+      }
+    },
+    {
+      "region": 2,
+      "seed": 7,
+      "sameEarly": true,
+      "old": {
+        "mode": "ocean204-2",
+        "seed": 7,
+        "firstMotionAfterCutoff": null,
+        "crossings": [],
+        "early": {
+          "metres": 5824.0928,
+          "movingSeconds": 1317,
+          "jobSeconds": {
+            "Under way": 777,
+            "Waiting": 490,
+            "At anchor": 53
+          },
+          "jobChanges": 3,
+          "brakingAtAnchorSeconds": 50,
+          "peakKnots": 9.0878,
+          "peakGroundKnots": 10.0186,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1015.5453,
+          "minTransitMetres": 2001.1502,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 530
+        },
+        "late": {
+          "metres": 0,
+          "movingSeconds": 0,
+          "jobSeconds": {
+            "At anchor": 5879
+          },
+          "jobChanges": 0,
+          "brakingAtAnchorSeconds": 0,
+          "peakKnots": 0,
+          "peakGroundKnots": 0,
+          "peakTurnDegrees": 0,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1151.0192,
+          "minTransitMetres": 7708.5647,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 1321
+        }
+      },
+      "current": {
+        "mode": "ocean207-2",
+        "seed": 7,
+        "firstMotionAfterCutoff": 1860,
+        "crossings": [
+          [
+            1860,
+            "Southbound"
+          ],
+          [
+            3780,
+            "Northbound"
+          ],
+          [
+            5400,
+            "Southbound"
+          ]
+        ],
+        "early": {
+          "metres": 5824.0928,
+          "movingSeconds": 1317,
+          "jobSeconds": {
+            "Under way": 777,
+            "Waiting": 490,
+            "At anchor": 53
+          },
+          "jobChanges": 3,
+          "brakingAtAnchorSeconds": 50,
+          "peakKnots": 9.0878,
+          "peakGroundKnots": 10.0186,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1015.5453,
+          "minTransitMetres": 2001.1502,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 530
+        },
+        "late": {
+          "metres": 17817.2566,
+          "movingSeconds": 4238,
+          "jobSeconds": {
+            "At anchor": 1638,
+            "Southbound": 2900,
+            "Braking": 150,
+            "Northbound": 1191
+          },
+          "jobChanges": 9,
+          "brakingAtAnchorSeconds": 0,
+          "peakKnots": 9,
+          "peakGroundKnots": 9.9315,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1150.6092,
+          "minTransitMetres": 7708.5647,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 1869
+        }
+      }
+    },
+    {
+      "region": 3,
+      "seed": 7,
+      "sameEarly": true,
+      "old": {
+        "mode": "ocean204-3",
+        "seed": 7,
+        "firstMotionAfterCutoff": null,
+        "crossings": [],
+        "early": {
+          "metres": 5824.0928,
+          "movingSeconds": 1317,
+          "jobSeconds": {
+            "Under way": 777,
+            "Waiting": 490,
+            "At anchor": 53
+          },
+          "jobChanges": 3,
+          "brakingAtAnchorSeconds": 50,
+          "peakKnots": 9.0878,
+          "peakGroundKnots": 10.0186,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1015.5453,
+          "minTransitMetres": 2001.1502,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 530
+        },
+        "late": {
+          "metres": 0,
+          "movingSeconds": 0,
+          "jobSeconds": {
+            "At anchor": 5879
+          },
+          "jobChanges": 0,
+          "brakingAtAnchorSeconds": 0,
+          "peakKnots": 0,
+          "peakGroundKnots": 0,
+          "peakTurnDegrees": 0,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1151.0192,
+          "minTransitMetres": 7708.5647,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 1321
+        }
+      },
+      "current": {
+        "mode": "ocean207-3",
+        "seed": 7,
+        "firstMotionAfterCutoff": 1860,
+        "crossings": [
+          [
+            1860,
+            "Southbound"
+          ],
+          [
+            3780,
+            "Northbound"
+          ],
+          [
+            5400,
+            "Southbound"
+          ]
+        ],
+        "early": {
+          "metres": 5824.0928,
+          "movingSeconds": 1317,
+          "jobSeconds": {
+            "Under way": 777,
+            "Waiting": 490,
+            "At anchor": 53
+          },
+          "jobChanges": 3,
+          "brakingAtAnchorSeconds": 50,
+          "peakKnots": 9.0878,
+          "peakGroundKnots": 10.0186,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1015.5453,
+          "minTransitMetres": 2001.1502,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 530
+        },
+        "late": {
+          "metres": 17817.2566,
+          "movingSeconds": 4238,
+          "jobSeconds": {
+            "At anchor": 1638,
+            "Southbound": 2900,
+            "Braking": 150,
+            "Northbound": 1191
+          },
+          "jobChanges": 9,
+          "brakingAtAnchorSeconds": 0,
+          "peakKnots": 9,
+          "peakGroundKnots": 9.9315,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1150.6092,
+          "minTransitMetres": 7708.5647,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 1869
+        }
+      }
+    },
+    {
+      "region": 0,
+      "seed": 28,
+      "sameEarly": true,
+      "old": {
+        "mode": "ocean204-0",
+        "seed": 28,
+        "firstMotionAfterCutoff": 1321,
+        "crossings": [],
+        "early": {
+          "metres": 5121.973,
+          "movingSeconds": 1320,
+          "jobSeconds": {
+            "Under way": 1042,
+            "Waiting": 240,
+            "Heavy seas": 38
+          },
+          "jobChanges": 4,
+          "brakingAtAnchorSeconds": 0,
+          "peakKnots": 9.7337,
+          "peakGroundKnots": 8.7284,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 983.0893,
+          "minTransitMetres": 1847.466,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 617
+        },
+        "late": {
+          "metres": 695.6174,
+          "movingSeconds": 196,
+          "jobSeconds": {
+            "Under way": 147,
+            "At anchor": 5732
+          },
+          "jobChanges": 1,
+          "brakingAtAnchorSeconds": 49,
+          "peakKnots": 9.1098,
+          "peakGroundKnots": 8.6729,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1151.9023,
+          "minTransitMetres": 8808.8263,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 1516
+        }
+      },
+      "current": {
+        "mode": "ocean207-0",
+        "seed": 28,
+        "firstMotionAfterCutoff": 1321,
+        "crossings": [
+          [
+            2100,
+            "Southbound"
+          ],
+          [
+            3720,
+            "Northbound"
+          ],
+          [
+            5640,
+            "Southbound"
+          ]
+        ],
+        "early": {
+          "metres": 5121.973,
+          "movingSeconds": 1320,
+          "jobSeconds": {
+            "Under way": 1042,
+            "Waiting": 240,
+            "Heavy seas": 38
+          },
+          "jobChanges": 4,
+          "brakingAtAnchorSeconds": 0,
+          "peakKnots": 9.7337,
+          "peakGroundKnots": 8.7284,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 983.0893,
+          "minTransitMetres": 1847.466,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 617
+        },
+        "late": {
+          "metres": 18503.5261,
+          "movingSeconds": 4175,
+          "jobSeconds": {
+            "Under way": 147,
+            "At anchor": 1750,
+            "Southbound": 2349,
+            "Braking": 150,
+            "Northbound": 1483
+          },
+          "jobChanges": 10,
+          "brakingAtAnchorSeconds": 49,
+          "peakKnots": 9.1098,
+          "peakGroundKnots": 10.2319,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1151.6305,
+          "minTransitMetres": 8808.8263,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 5251
+        }
+      }
+    },
+    {
+      "region": 1,
+      "seed": 28,
+      "sameEarly": true,
+      "old": {
+        "mode": "ocean204-1",
+        "seed": 28,
+        "firstMotionAfterCutoff": 1321,
+        "crossings": [],
+        "early": {
+          "metres": 5121.973,
+          "movingSeconds": 1320,
+          "jobSeconds": {
+            "Under way": 1042,
+            "Waiting": 240,
+            "Heavy seas": 38
+          },
+          "jobChanges": 4,
+          "brakingAtAnchorSeconds": 0,
+          "peakKnots": 9.7337,
+          "peakGroundKnots": 8.7284,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 983.0893,
+          "minTransitMetres": 1847.466,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 617
+        },
+        "late": {
+          "metres": 695.6174,
+          "movingSeconds": 196,
+          "jobSeconds": {
+            "Under way": 147,
+            "At anchor": 5732
+          },
+          "jobChanges": 1,
+          "brakingAtAnchorSeconds": 49,
+          "peakKnots": 9.1098,
+          "peakGroundKnots": 8.6729,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1151.9023,
+          "minTransitMetres": 8808.8263,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 1516
+        }
+      },
+      "current": {
+        "mode": "ocean207-1",
+        "seed": 28,
+        "firstMotionAfterCutoff": 1321,
+        "crossings": [
+          [
+            2100,
+            "Southbound"
+          ],
+          [
+            3720,
+            "Northbound"
+          ],
+          [
+            5640,
+            "Southbound"
+          ]
+        ],
+        "early": {
+          "metres": 5121.973,
+          "movingSeconds": 1320,
+          "jobSeconds": {
+            "Under way": 1042,
+            "Waiting": 240,
+            "Heavy seas": 38
+          },
+          "jobChanges": 4,
+          "brakingAtAnchorSeconds": 0,
+          "peakKnots": 9.7337,
+          "peakGroundKnots": 8.7284,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 983.0893,
+          "minTransitMetres": 1847.466,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 617
+        },
+        "late": {
+          "metres": 18503.5261,
+          "movingSeconds": 4175,
+          "jobSeconds": {
+            "Under way": 147,
+            "At anchor": 1750,
+            "Southbound": 2349,
+            "Braking": 150,
+            "Northbound": 1483
+          },
+          "jobChanges": 10,
+          "brakingAtAnchorSeconds": 49,
+          "peakKnots": 9.1098,
+          "peakGroundKnots": 10.2319,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1151.6305,
+          "minTransitMetres": 8808.8263,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 5251
+        }
+      }
+    },
+    {
+      "region": 2,
+      "seed": 28,
+      "sameEarly": true,
+      "old": {
+        "mode": "ocean204-2",
+        "seed": 28,
+        "firstMotionAfterCutoff": 1321,
+        "crossings": [],
+        "early": {
+          "metres": 5121.973,
+          "movingSeconds": 1320,
+          "jobSeconds": {
+            "Under way": 1042,
+            "Waiting": 240,
+            "Heavy seas": 38
+          },
+          "jobChanges": 4,
+          "brakingAtAnchorSeconds": 0,
+          "peakKnots": 9.7337,
+          "peakGroundKnots": 8.7284,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 983.0893,
+          "minTransitMetres": 1847.466,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 617
+        },
+        "late": {
+          "metres": 695.6174,
+          "movingSeconds": 196,
+          "jobSeconds": {
+            "Under way": 147,
+            "At anchor": 5732
+          },
+          "jobChanges": 1,
+          "brakingAtAnchorSeconds": 49,
+          "peakKnots": 9.1098,
+          "peakGroundKnots": 8.6729,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1151.9023,
+          "minTransitMetres": 8808.8263,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 1516
+        }
+      },
+      "current": {
+        "mode": "ocean207-2",
+        "seed": 28,
+        "firstMotionAfterCutoff": 1321,
+        "crossings": [
+          [
+            2100,
+            "Southbound"
+          ],
+          [
+            3720,
+            "Northbound"
+          ],
+          [
+            5640,
+            "Southbound"
+          ]
+        ],
+        "early": {
+          "metres": 5121.973,
+          "movingSeconds": 1320,
+          "jobSeconds": {
+            "Under way": 1042,
+            "Waiting": 240,
+            "Heavy seas": 38
+          },
+          "jobChanges": 4,
+          "brakingAtAnchorSeconds": 0,
+          "peakKnots": 9.7337,
+          "peakGroundKnots": 8.7284,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 983.0893,
+          "minTransitMetres": 1847.466,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 617
+        },
+        "late": {
+          "metres": 18503.5261,
+          "movingSeconds": 4175,
+          "jobSeconds": {
+            "Under way": 147,
+            "At anchor": 1750,
+            "Southbound": 2349,
+            "Braking": 150,
+            "Northbound": 1483
+          },
+          "jobChanges": 10,
+          "brakingAtAnchorSeconds": 49,
+          "peakKnots": 9.1098,
+          "peakGroundKnots": 10.2319,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1151.6305,
+          "minTransitMetres": 8808.8263,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 5251
+        }
+      }
+    },
+    {
+      "region": 3,
+      "seed": 28,
+      "sameEarly": true,
+      "old": {
+        "mode": "ocean204-3",
+        "seed": 28,
+        "firstMotionAfterCutoff": 1321,
+        "crossings": [],
+        "early": {
+          "metres": 5121.973,
+          "movingSeconds": 1320,
+          "jobSeconds": {
+            "Under way": 1042,
+            "Waiting": 240,
+            "Heavy seas": 38
+          },
+          "jobChanges": 4,
+          "brakingAtAnchorSeconds": 0,
+          "peakKnots": 9.7337,
+          "peakGroundKnots": 8.7284,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 983.0893,
+          "minTransitMetres": 1847.466,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 617
+        },
+        "late": {
+          "metres": 695.6174,
+          "movingSeconds": 196,
+          "jobSeconds": {
+            "Under way": 147,
+            "At anchor": 5732
+          },
+          "jobChanges": 1,
+          "brakingAtAnchorSeconds": 49,
+          "peakKnots": 9.1098,
+          "peakGroundKnots": 8.6729,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1151.9023,
+          "minTransitMetres": 8808.8263,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 1516
+        }
+      },
+      "current": {
+        "mode": "ocean207-3",
+        "seed": 28,
+        "firstMotionAfterCutoff": 1321,
+        "crossings": [
+          [
+            2100,
+            "Southbound"
+          ],
+          [
+            3720,
+            "Northbound"
+          ],
+          [
+            5640,
+            "Southbound"
+          ]
+        ],
+        "early": {
+          "metres": 5121.973,
+          "movingSeconds": 1320,
+          "jobSeconds": {
+            "Under way": 1042,
+            "Waiting": 240,
+            "Heavy seas": 38
+          },
+          "jobChanges": 4,
+          "brakingAtAnchorSeconds": 0,
+          "peakKnots": 9.7337,
+          "peakGroundKnots": 8.7284,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 983.0893,
+          "minTransitMetres": 1847.466,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 617
+        },
+        "late": {
+          "metres": 18503.5261,
+          "movingSeconds": 4175,
+          "jobSeconds": {
+            "Under way": 147,
+            "At anchor": 1750,
+            "Southbound": 2349,
+            "Braking": 150,
+            "Northbound": 1483
+          },
+          "jobChanges": 10,
+          "brakingAtAnchorSeconds": 49,
+          "peakKnots": 9.1098,
+          "peakGroundKnots": 10.2319,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1151.6305,
+          "minTransitMetres": 8808.8263,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 5251
+        }
+      }
+    },
+    {
+      "region": 0,
+      "seed": 10,
+      "sameEarly": true,
+      "old": {
+        "mode": "ocean204-0",
+        "seed": 10,
+        "firstMotionAfterCutoff": null,
+        "crossings": [],
+        "early": {
+          "metres": 5818.1205,
+          "movingSeconds": 1159,
+          "jobSeconds": {
+            "Under way": 1110,
+            "At anchor": 210
+          },
+          "jobChanges": 1,
+          "brakingAtAnchorSeconds": 49,
+          "peakKnots": 10.1166,
+          "peakGroundKnots": 10.8868,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 972.3807,
+          "minTransitMetres": 2124.2353,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 396
+        },
+        "late": {
+          "metres": 0,
+          "movingSeconds": 0,
+          "jobSeconds": {
+            "At anchor": 5879
+          },
+          "jobChanges": 0,
+          "brakingAtAnchorSeconds": 0,
+          "peakKnots": 0,
+          "peakGroundKnots": 0,
+          "peakTurnDegrees": 0,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1151.9427,
+          "minTransitMetres": 6846.1604,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 1321
+        }
+      },
+      "current": {
+        "mode": "ocean207-0",
+        "seed": 10,
+        "firstMotionAfterCutoff": 1560,
+        "crossings": [
+          [
+            1560,
+            "Southbound"
+          ],
+          [
+            3420,
+            "Northbound"
+          ],
+          [
+            5040,
+            "Southbound"
+          ],
+          [
+            6900,
+            "Northbound"
+          ]
+        ],
+        "early": {
+          "metres": 5818.1205,
+          "movingSeconds": 1159,
+          "jobSeconds": {
+            "Under way": 1110,
+            "At anchor": 210
+          },
+          "jobChanges": 1,
+          "brakingAtAnchorSeconds": 49,
+          "peakKnots": 10.1166,
+          "peakGroundKnots": 10.8868,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 972.3807,
+          "minTransitMetres": 2124.2353,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 396
+        },
+        "late": {
+          "metres": 19090.5949,
+          "movingSeconds": 4518,
+          "jobSeconds": {
+            "At anchor": 1358,
+            "Southbound": 2867,
+            "Braking": 150,
+            "Northbound": 1504
+          },
+          "jobChanges": 10,
+          "brakingAtAnchorSeconds": 0,
+          "peakKnots": 9,
+          "peakGroundKnots": 9.8965,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1149.9435,
+          "minTransitMetres": 6846.1604,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 5052
+        }
+      }
+    },
+    {
+      "region": 1,
+      "seed": 10,
+      "sameEarly": true,
+      "old": {
+        "mode": "ocean204-1",
+        "seed": 10,
+        "firstMotionAfterCutoff": null,
+        "crossings": [],
+        "early": {
+          "metres": 5818.1205,
+          "movingSeconds": 1159,
+          "jobSeconds": {
+            "Under way": 1110,
+            "At anchor": 210
+          },
+          "jobChanges": 1,
+          "brakingAtAnchorSeconds": 49,
+          "peakKnots": 10.1166,
+          "peakGroundKnots": 10.8868,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 972.3807,
+          "minTransitMetres": 2124.2353,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 396
+        },
+        "late": {
+          "metres": 0,
+          "movingSeconds": 0,
+          "jobSeconds": {
+            "At anchor": 5879
+          },
+          "jobChanges": 0,
+          "brakingAtAnchorSeconds": 0,
+          "peakKnots": 0,
+          "peakGroundKnots": 0,
+          "peakTurnDegrees": 0,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1151.9427,
+          "minTransitMetres": 6846.1604,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 1321
+        }
+      },
+      "current": {
+        "mode": "ocean207-1",
+        "seed": 10,
+        "firstMotionAfterCutoff": 1560,
+        "crossings": [
+          [
+            1560,
+            "Southbound"
+          ],
+          [
+            3420,
+            "Northbound"
+          ],
+          [
+            5040,
+            "Southbound"
+          ],
+          [
+            6900,
+            "Northbound"
+          ]
+        ],
+        "early": {
+          "metres": 5818.1205,
+          "movingSeconds": 1159,
+          "jobSeconds": {
+            "Under way": 1110,
+            "At anchor": 210
+          },
+          "jobChanges": 1,
+          "brakingAtAnchorSeconds": 49,
+          "peakKnots": 10.1166,
+          "peakGroundKnots": 10.8868,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 972.3807,
+          "minTransitMetres": 2124.2353,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 396
+        },
+        "late": {
+          "metres": 19090.5949,
+          "movingSeconds": 4518,
+          "jobSeconds": {
+            "At anchor": 1358,
+            "Southbound": 2867,
+            "Braking": 150,
+            "Northbound": 1504
+          },
+          "jobChanges": 10,
+          "brakingAtAnchorSeconds": 0,
+          "peakKnots": 9,
+          "peakGroundKnots": 9.8965,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1149.9435,
+          "minTransitMetres": 6846.1604,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 5052
+        }
+      }
+    },
+    {
+      "region": 2,
+      "seed": 10,
+      "sameEarly": true,
+      "old": {
+        "mode": "ocean204-2",
+        "seed": 10,
+        "firstMotionAfterCutoff": null,
+        "crossings": [],
+        "early": {
+          "metres": 5818.1205,
+          "movingSeconds": 1159,
+          "jobSeconds": {
+            "Under way": 1110,
+            "At anchor": 210
+          },
+          "jobChanges": 1,
+          "brakingAtAnchorSeconds": 49,
+          "peakKnots": 10.1166,
+          "peakGroundKnots": 10.8868,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 972.3807,
+          "minTransitMetres": 2124.2353,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 396
+        },
+        "late": {
+          "metres": 0,
+          "movingSeconds": 0,
+          "jobSeconds": {
+            "At anchor": 5879
+          },
+          "jobChanges": 0,
+          "brakingAtAnchorSeconds": 0,
+          "peakKnots": 0,
+          "peakGroundKnots": 0,
+          "peakTurnDegrees": 0,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1151.9427,
+          "minTransitMetres": 6846.1604,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 1321
+        }
+      },
+      "current": {
+        "mode": "ocean207-2",
+        "seed": 10,
+        "firstMotionAfterCutoff": 1560,
+        "crossings": [
+          [
+            1560,
+            "Southbound"
+          ],
+          [
+            3420,
+            "Northbound"
+          ],
+          [
+            5040,
+            "Southbound"
+          ],
+          [
+            6900,
+            "Northbound"
+          ]
+        ],
+        "early": {
+          "metres": 5818.1205,
+          "movingSeconds": 1159,
+          "jobSeconds": {
+            "Under way": 1110,
+            "At anchor": 210
+          },
+          "jobChanges": 1,
+          "brakingAtAnchorSeconds": 49,
+          "peakKnots": 10.1166,
+          "peakGroundKnots": 10.8868,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 972.3807,
+          "minTransitMetres": 2124.2353,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 396
+        },
+        "late": {
+          "metres": 19090.5949,
+          "movingSeconds": 4518,
+          "jobSeconds": {
+            "At anchor": 1358,
+            "Southbound": 2867,
+            "Braking": 150,
+            "Northbound": 1504
+          },
+          "jobChanges": 10,
+          "brakingAtAnchorSeconds": 0,
+          "peakKnots": 9,
+          "peakGroundKnots": 9.8965,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1149.9435,
+          "minTransitMetres": 6846.1604,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 5052
+        }
+      }
+    },
+    {
+      "region": 3,
+      "seed": 10,
+      "sameEarly": true,
+      "old": {
+        "mode": "ocean204-3",
+        "seed": 10,
+        "firstMotionAfterCutoff": null,
+        "crossings": [],
+        "early": {
+          "metres": 5818.1205,
+          "movingSeconds": 1159,
+          "jobSeconds": {
+            "Under way": 1110,
+            "At anchor": 210
+          },
+          "jobChanges": 1,
+          "brakingAtAnchorSeconds": 49,
+          "peakKnots": 10.1166,
+          "peakGroundKnots": 10.8868,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 972.3807,
+          "minTransitMetres": 2124.2353,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 396
+        },
+        "late": {
+          "metres": 0,
+          "movingSeconds": 0,
+          "jobSeconds": {
+            "At anchor": 5879
+          },
+          "jobChanges": 0,
+          "brakingAtAnchorSeconds": 0,
+          "peakKnots": 0,
+          "peakGroundKnots": 0,
+          "peakTurnDegrees": 0,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1151.9427,
+          "minTransitMetres": 6846.1604,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 1321
+        }
+      },
+      "current": {
+        "mode": "ocean207-3",
+        "seed": 10,
+        "firstMotionAfterCutoff": 1560,
+        "crossings": [
+          [
+            1560,
+            "Southbound"
+          ],
+          [
+            3420,
+            "Northbound"
+          ],
+          [
+            5040,
+            "Southbound"
+          ],
+          [
+            6900,
+            "Northbound"
+          ]
+        ],
+        "early": {
+          "metres": 5818.1205,
+          "movingSeconds": 1159,
+          "jobSeconds": {
+            "Under way": 1110,
+            "At anchor": 210
+          },
+          "jobChanges": 1,
+          "brakingAtAnchorSeconds": 49,
+          "peakKnots": 10.1166,
+          "peakGroundKnots": 10.8868,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 972.3807,
+          "minTransitMetres": 2124.2353,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 396
+        },
+        "late": {
+          "metres": 19090.5949,
+          "movingSeconds": 4518,
+          "jobSeconds": {
+            "At anchor": 1358,
+            "Southbound": 2867,
+            "Braking": 150,
+            "Northbound": 1504
+          },
+          "jobChanges": 10,
+          "brakingAtAnchorSeconds": 0,
+          "peakKnots": 9,
+          "peakGroundKnots": 9.8965,
+          "peakTurnDegrees": 0.6,
+          "turnsOverLimit": 0,
+          "minConvoyMetres": 1149.9435,
+          "minTransitMetres": 6846.1604,
+          "invalidCoastPoses": 0,
+          "nearest": "Bergen",
+          "closestAt": 5052
+        }
+      }
+    }
+  ]
+}

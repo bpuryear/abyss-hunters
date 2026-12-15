@@ -1,5 +1,7 @@
 # Test log · 14 December 2026
 
+**[0.207 · Puffin](SHUTTLE207.md)** · Compared 12 paired starts, a matched removal of pending cargo, independent movement, delayed departure, and restoration while under way.
+
 **[0.206 · Keyboard booking](FOCUS206.md)** · Reproduced accidental booking on 0.205 with both Enter and Space. Verified neutral focus in both dialogs and explicit booking after dismissal.
 
 **[0.205 · Late checkpoint](REPLAY205.md)** · Restored a patrol one second before the limit, changed a helm order, replaced the save and verified the new order and backup.

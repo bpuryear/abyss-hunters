@@ -35,6 +35,13 @@ export function civilianWindow(s){
   // The chart publishes the surface current. Project the same lane
   // correction and drift without sharing any mutable live motion state.
   if(convoy.flow)group.flow={x:convoy.flow.x,y:convoy.flow.y}
+  // The posted tug schedule is public. Keep the projection independent of
+  // both live job history and the original port closure draw.
+  if(convoy.shuttle207){
+    group.shuttle207=true
+    if(convoy.shuttle)group.shuttle={...convoy.shuttle}
+    if(convoy.cargoPending)group.cargoPending=true
+  }
   const windows=[]
   let active,delay
   for(let t=s.time;t<=s.deadline;t++){
@@ -52,6 +59,7 @@ export function civilianWindow(s){
       active=null
     }
     // A waiting ship can drift back across the edge on an adverse current.
+    if(group.shuttle207)continue
     if(group.flow?members.every(v=>v.job==='At anchor'&&!v.speed):
       members.every(v=>v.y>gate.y+gate.radius))break
   }

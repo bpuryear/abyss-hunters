@@ -32,7 +32,7 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
   const revisions=offshore==='kelda155'
   const ferry=revisions||offshore==='kelda151'
   const kelda=ferry||offshore==='kelda145'||offshore==='kelda147'
-  const regional=/^ocean(?:16[456]|172|197|199|204)-[0-3]$/.test(offshore)
+  const regional=/^ocean(?:16[456]|172|197|199|204|207)-[0-3]$/.test(offshore)
   const surface=regional||offshore==='ocean160'
   const strain=surface||offshore==='ocean159'
   const ordinary=strain||offshore==='ocean158'
@@ -89,7 +89,9 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
     if(regional){
       s.hazards=[]
       if(!offshore.startsWith('ocean164-'))s.battle.coast165=true
-      const patrol=offshore.startsWith('ocean204-')
+      const shuttle=offshore.startsWith('ocean207-')
+      if(shuttle)s.battle.convoy.shuttle207=true
+      const patrol=shuttle||offshore.startsWith('ocean204-')
       if(patrol){
         // The original limit now belongs to the assignment alone.
         Object.assign(s.battle,{patrol204:true,assignmentDue:s.deadline})

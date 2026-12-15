@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.207 · [Independent civilian service](SHUTTLE207.md)** · Puffin visits two berths, takes delayed cargo and publishes its revised departure. New long patrols use versions 101–104.
+
 **0.206 · [Review before booking](FOCUS206.md)** · First keyboard correction from #29. The study remains separate. Keep direct controls and preserve the busy repair shortcut rules.
 
 **0.205 · [Checkpoint performance](REPLAY205.md)** · Reuse the title replay once. Keep backup and annotation checks. No journal format change.
