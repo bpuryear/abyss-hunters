@@ -1,3 +1,5 @@
+import {newCurrent} from './current.js'
+import {newPressure} from './pressure.js'
 import {sailing} from './ferry.js'
 import {newCargo} from './cargo.js'
 import {isWatch} from './ocean-choice.js'
@@ -26,7 +28,8 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
   const revisions=offshore==='kelda155'
   const ferry=revisions||offshore==='kelda151'
   const kelda=ferry||offshore==='kelda145'||offshore==='kelda147'
-  const mixed=kelda||offshore==='ocean112'
+  const ordinary=offshore==='ocean158'
+  const mixed=kelda||ordinary||offshore==='ocean112'
   const duty=!kelda&&mixed&&isWatch(seed)?'sealed':['relief','recall','sealed','berth','queue','slot','exchange'].includes(offshore)?offshore:null
   if(duty==='slot'||duty==='exchange'){outer=false;helm='auto'}
   if(duty&&!mixed)offshore='crossing'
@@ -72,6 +75,10 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
   if(ferry||offshore==='kelda147')s.battle.cargo=newCargo(s.contacts.find(v=>v.id===s.battle.assigned))
   if(ferry)s.battle.cargo.ferry=sailing(seed)
   if(revisions)s.battle.cargo.revisions=true
+  if(ordinary&&!duty){
+    s.battle.current=newCurrent(seed,s.battle.weather)
+    s.battle.pressure=newPressure()
+  }
   if(watch){
     s.repairs=watches[watch].kits
     s.battle.support.left=watches[watch].seconds

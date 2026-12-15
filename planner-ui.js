@@ -11,7 +11,7 @@ import {recordCost} from './cargo.js'
 const picks=[97,197,92]
 export function chooseEncounter(show,launch){
   let sealed=false,kelda=false
-  const oceanMode=()=>kelda?'kelda155':'ocean112'
+  const oceanMode=()=>kelda?'kelda155':sealed?'ocean112':'ocean158'
   const remembered=[1,15,8]
   let chosenOuter=false,watch=0,size='ocean',chosenHelm,duty='crossing'
   const departure=()=>size==='crossing'&&['slot','exchange'].includes(duty)
@@ -140,7 +140,7 @@ export function chooseEncounter(show,launch){
     for(const [route,g] of [['north',p.main],['outer',p.alternate]]){
       const label=document.createElement('small')
       const seconds=Math.ceil((Math.hypot(g.x,g.y)-g.radius)/(16*.514444))
-      label.textContent=g.radius+' m radius · '+clock(seconds)
+      label.textContent=g.radius+' m radius · '+clock(seconds)+(size==='ocean'&&!sealed&&!kelda?' still water':'')
       get('[data-route='+route+']').append(label)
     }
     const {entry,guided,speed}=p.opening

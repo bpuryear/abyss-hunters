@@ -14,6 +14,7 @@ import {centers} from './centers.js'
 import {forecast,rendezvous,stationFor,tugClearance} from './sim.js'
 import {band} from './sector.js'
 import {terrain} from './terrain.js'
+import {floorAt} from './seabed.js'
 import {clock} from './operations.js'
 export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},report){
   let relief=terrain(),insetRelief
@@ -289,7 +290,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     // Panning may leave the live terrain sheet centred off screen. The
     // comparison uses its own cache to keep that exact sampling origin.
     const backdrop=draft?.goal?(reviewRelief??=terrain()):savedChart?(insetRelief??=terrain()):relief
-    backdrop(c,s.hazards,focus,w,h,scale,ratio)
+    const contours=backdrop(c,s.hazards,focus,w,h,scale,ratio,!!s.battle?.current)
     const region=s.battle?.c.region
     if(region!==undefined){
       const [east,north]=centers[region][s.battle.index]
@@ -340,7 +341,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       const y=Math.round(Y(i*step))+.5
       line(0,y,w,y,grid)
       for(let j=0;j<5;j++)line(0,y+j*unit/5,j?4:10,y+j*unit/5,ink)
-      if(y>142&&y<h-112&&i%Math.ceil(62/unit)===0){
+      if(y>142&&y<h-(contours?132:112)&&i%Math.ceil(62/unit)===0){
         c.textAlign='left'
         label(coordinate(i),14,y+4,ink,small)
         c.textAlign='center'
@@ -501,7 +502,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
         const {offsetWidth:width,offsetTop:top,offsetHeight:height}=report
         if(width)reserve(w/2,top+height/2,width/2+4,height/2+3)
       }
-      blocks.push({left:0,right:226,top:h-110,bottom:h,opaque:!!savedChart})
+      blocks.push({left:0,right:226,top:h-(contours?130:110),bottom:h,opaque:!!savedChart})
       if(step<1000)blocks.push({left:0,right:75,top:130,bottom:h-90})
       if(draft?.goal)blocks.push({left:0,right:128,top:0,bottom:132})
       if(!savedChart)blocks.push({left:w*.24,right:w*.76,top:h-90,bottom:h})
@@ -1005,7 +1006,9 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
           reserve(a,b,r+4)
           if(waypointSlot?.mark!==wp||waypointSlot.scale!==scale)waypointSlot={mark:wp,scale}
         }
-        note(hover?7:0,a,b,caption,mono,gold,{side:a<x?-1:1,start:r,slot:hover?null:waypointSlot})
+        const lines=[[caption,mono]]
+        if(contours)lines.push(['Bottom '+Math.floor(floorAt(wp.x,wp.y,s.hazards))+' m',small,ink])
+        note(hover?7:0,a,b,caption,mono,gold,{lines,side:a<x?-1:1,start:r,slot:hover?null:waypointSlot})
         c.restore()
         return
       }
@@ -1053,8 +1056,10 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       const distance=metres<1000?metres+' m':metres/1000+' km'
       c.fillStyle='#071618de'
       const key=layout&&!draft&&points.length>0
-      const extra=key?20:0
+      const soundings=contours&&!overview
+      const extra=(key?20:0)+(soundings?20:0)
       c.fillRect(14,baseline-38-extra,211,42+extra)
+      if(soundings)label('Depth contours · '+contours+' m',22,baseline-22-extra,ink,small)
       if(key){
         const row=baseline-47
         c.lineWidth=2

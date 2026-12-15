@@ -1,5 +1,9 @@
 # PROJECT ABYSS · Studio goal
 
+## Standing priority · Sandbox systems first
+
+Build reusable systems and gameplay mechanics that work across the sandbox. Do not optimize individual encounters, script special cases for a particular scenario or tune seed outcomes. Use encounters only as reproducible tests of shared rules. Defer campaign development until the sandbox supports deep, varied play. Priorities include vessel models, physical seabed terrain, underwater atmosphere, listening gameplay, depth pressure, handling, damage and independent groups.
+
 Autonomously develop PROJECT ABYSS into the definitive modern submarine warfare simulation and spiritual successor to Cold Waters, Silent Hunter, Silent Waters, and Sea Power.
 
 Pursue the 1000x quality mindset through persistent agent orchestration, competitive research, independent criticism, actual gameplay, and relentless evidence-driven iteration.

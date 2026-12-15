@@ -1,5 +1,11 @@
 # Handoff · 15 December 2026
 
+## Standing priority · Sandbox systems first
+
+Build reusable systems and gameplay mechanics that work across the sandbox. Do not optimize individual encounters, script special cases for a particular scenario or tune seed outcomes. Use encounters only as reproducible tests of shared rules. Defer campaign development until the sandbox supports deep, varied play. Priorities include vessel models, physical seabed terrain, underwater atmosphere, listening gameplay, depth pressure, handling, damage and independent groups.
+
+**0.158 · [Water column](gap51/water158.md)** · Start Open ocean and open Brief to compare currents. Read keel clearance, pressure limit and stress at the depth control. The same seabed shapes the chart, exterior view and grounding. [Sandbox roadmap](gap51/brief.md)
+
 **0.157 · [Keeping a pilot in sight](gap51/inspection157.md)** · The route diamond follows Sable’s orders. The pilot stays at the booked passage. Press V after Continue to return to the convoy ship you were watching.
 
 **0.156 · [Book a return pilot](gap51/booking156.md)** · Broken convoy → Auto → Extra stores. Open Brief at 03:30 or wait for the cargo report. [Competitive roadmap](gap51/brief.md)

@@ -2018,3 +2018,7 @@ A second simulation probe used 128 new Sealed starts. Among 62 eligible, the var
 ## 0.157 · Which passage has the pilot?
 
 [Inspection and recovery](gap51/inspection157.md). The old build restored Sable while inspecting Bergen. The revision restores the convoy subject with a matching primary journal. Independent readers mistook a clear passage for an available hold on the original and the first pass. The revised helm labels both locks. Full suite 728 passed. Chromium standalone ran without external requests or page errors. Human comprehension remains untested.
+
+## 0.158 · Sandbox water column
+
+[Evidence and limitations](gap51/water158.md). 752 tests passed, including 24 focused checks. Production and offline builds passed. Standalone Chromium made no external requests and reported no script errors. Automated desktop input changed depth from 38 to 150 m, restored at 03:12 and continued to 182 m with 5% stress. The first pressure run attributed the truncated route to speed. The corrected build showed Hull stress and passed the browser assertion. Independent internal still reviews covered the new seabed and helm. Hardware performance, moving seabed stability and human acceptance remain unverified.

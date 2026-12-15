@@ -1,3 +1,5 @@
+import {stepPressure,waterColumn} from './pressure.js'
+import {currentAt} from './current.js'
 import {fileDiversion,acceptWatch,bookWatch} from './cargo.js'
 import {canWithdraw} from './withdrawal.js'
 import {pilotOffer} from './patrol-duty.js'
@@ -370,6 +372,11 @@ function helm(s) {
   const b=s.battle,mark=b?.waypoint
   const before=mark&&range(s,mark)
   move(s,s.heading,s.speed*.514444)
+  if(b?.current){
+    const flow=currentAt(b.current,s.depth)
+    s.x+=flow.x
+    s.y+=flow.y
+  }
   if(mark&&s.speed>0){
     const after=range(s,mark)
     // Allow the initial turn away from a mark astern. Once closing, a
@@ -394,9 +401,10 @@ function helm(s) {
   }
 }
 function damage(s) {
-  const rock=s.hazards.find(h=>range(h,s)<h.radius && s.depth>h.limit)
+  const previous=s.hull
+  const rock=!s.battle?.pressure&&s.hazards.find(h=>range(h,s)<h.radius && s.depth>h.limit)
   const traffic=s.depth<15 && s.world.vessels.some(v=>v.kind==='ship' && range(s,v)<tugClearance)
-  let warning='',cost=0
+  let warning=stepPressure(s),cost=0
   if (rock) {
     warning=rock.name+' grounding. Rise to ' + rock.limit + ' m or shallower.'
     cost=1
@@ -409,7 +417,6 @@ function damage(s) {
   }
   if (warning!==s.damage) report(s,warning || 'Hull damage contained.')
   s.damage=warning
-  const previous=s.hull
   s.hull=Math.max(0,s.hull-cost)
   if (previous>=50 && s.hull<50) report(s,'Hull critical. Limited to 14 kn until repaired.')
 }
@@ -502,7 +509,8 @@ export function forecast(s,previewPatch=false,samplePosition,restartSpeed,resume
   const boat={x:s.x,y:s.y,heading:s.heading,depth:s.depth,speed:s.speed,
     targetHeading:s.targetHeading,targetDepth:s.targetDepth,targetSpeed:s.targetSpeed,
     hull:s.hull,repairing:s.repairing,goal:s.goal,log:[],
-    battle:b?{lastOwn:b.lastOwn,declined:b.declined,patch:b.patch&&{...b.patch},
+    hazards:s.hazards,
+    battle:b?{pressure:b.pressure&&{...b.pressure},current:b.current,lastOwn:b.lastOwn,declined:b.declined,patch:b.patch&&{...b.patch},
       pumping:b.pumping,drive:b.drive&&{...b.drive},own:{...b.own},
       priority:b.priority,guided:b.guided,repairResume:b.repairResume,
       waypoint:b.waypoint&&{...b.waypoint},waypointClosing:b.waypointClosing}:null}
@@ -517,6 +525,15 @@ export function forecast(s,previewPatch=false,samplePosition,restartSpeed,resume
     const working=!!boat.repairing
     if(resumeAt===s.time+t-1)boat.targetSpeed=16
     helm(boat)
+    if(boat.battle?.pressure){
+      const risk=stepPressure(boat)
+      if(risk&&!warning){
+        const grounded=boat.battle.pressure.grounded
+        warning={x:boat.x,y:boat.y,t,name:grounded?'Seabed':'Hull stress',
+          limit:grounded?Math.floor(boat.depth):waterColumn(boat).limit}
+      }
+      if(!boat.hull)break
+    }
     // A hypothetical follow-up order, only for the paused crew comparison.
     if(working&&!boat.repairing&&restartSpeed!==undefined)boat.targetSpeed=restartSpeed
     if(b?.waypoint&&!boat.battle.waypoint&&!waypointArrival){
@@ -534,7 +551,7 @@ export function forecast(s,previewPatch=false,samplePosition,restartSpeed,resume
     if(boat.battle?.patch?.remaining)advancePatch(boat.battle)
     if(working&&boat.battle)tickIntegrity(boat.battle.own,true,boat.battle.priority)
     if(boat.battle&&!boat.battle.waypoint&&!arrival&&range(boat,s.goal)<=s.goal.radius)arrival=t
-    if(!warning){
+    if(!warning&&!b?.pressure){
       const bank=s.hazards.find(h=>boat.depth>h.limit && range(boat,h)<h.radius)
       if(bank)warning={x:boat.x,y:boat.y,t,name:bank.name,limit:bank.limit}
     }

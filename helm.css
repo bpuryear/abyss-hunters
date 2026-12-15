@@ -155,3 +155,24 @@
   background:repeating-linear-gradient(-45deg,#fb8a664d 0 2px,transparent 2px 5px)
 }
 #helm.helm-bank .thermal button.heatChoice:enabled{background:#f0c581;color:#211c14;border-color:#ffe7b8}
+#helmCurrent{
+  align-self:center;white-space:nowrap;font:500 12px/22px var(--mono);
+  color:#aed7e1;cursor:help
+}
+.helm-bank .instrument:has(#helmColumn:not([hidden])){gap:2px}
+#helmColumn:not([hidden]){
+  display:flex;justify-content:space-between;white-space:nowrap;color:var(--mint);
+  font:500 12px/15px var(--mono);cursor:help
+}
+#helmColumn .warning{color:#ffad86}
+#helmCurrent:has(+ #helmColumn:not([hidden])){display:block;line-height:15px}
+.helm-bank .instrument:has(#helmColumn:not([hidden])) .increments:before{
+  content:'';position:absolute;inset:-7px 0 auto;height:6px;
+  background:
+    linear-gradient(to right,transparent var(--bottom),#ed8968 var(--bottom)),
+    repeating-linear-gradient(-45deg,#e9af5988 0 2px,transparent 2px 5px);
+  clip-path:inset(0 0 0 min(var(--rated),var(--bottom)))
+}
+@media(max-width:1199px){
+  #helmColumn:not([hidden]),#helmCurrent{font-size:11px}
+}

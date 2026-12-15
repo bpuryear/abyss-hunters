@@ -1,19 +1,7 @@
-// Relative relief only. Sounding depths exist solely at charted hazard limits.
-function sample(x,y) {
-  let h=Math.imul(x,3266489917)^Math.imul(y,668265263)
-  h=Math.imul(h^(h>>>15),2246822519)
-  return ((h^(h>>>13))>>>0)/4294967296-.5
-}
-function noise(x,y) {
-  const i=Math.floor(x),j=Math.floor(y)
-  x-=i;y-=j;x*=x*(3-2*x);y*=y*(3-2*y)
-  return ((1-x)*sample(i,j)+x*sample(i+1,j))*(1-y)
-    +((1-x)*sample(i,j+1)+x*sample(i+1,j+1))*y
-}
+import {floorAt,ridges} from './seabed.js'
+
 function relief(x,y,banks){
-  const u=x+.37*y+320*noise(x/920,y/1100), v=y-.37*x
-  let z=.63*noise(u/3500,v/5100)+.29*noise(u/1600,v/2500)
-    +.12*noise(u/710,v/1040)+.056*noise(u/310,v/510)+.022*noise(u/130,v/240)
+  let z=ridges(x,y)
   for(const b of banks){
     const d=((x-b.x)**2+(y-b.y)**2)/b.radius**2
     z+=.72/(1+d*.74)
@@ -24,11 +12,13 @@ export function terrain(){
   const sheet=document.createElement('canvas')
   const c=sheet.getContext('2d')
   let anchor,prev,sheetScale
-  return (ctx,banks,focus,w,h,scale,ratio)=>{
+  return (ctx,banks,focus,w,h,scale,ratio,physical=false)=>{
     const margin=128
     const width=w+margin*2,height=h+margin*2
-    const interval=scale<.022?.175:scale<.05?.1:scale>.2?.035:.0625
-    const key=[w,h,interval,ratio,JSON.stringify(banks)].join()
+    const interval=physical
+      ? (scale<.022?50:scale<.05?25:scale>.2?5:10)
+      : (scale<.022?.175:scale<.05?.1:scale>.2?.035:.0625)
+    const key=[w,h,physical,interval,ratio,JSON.stringify(banks)].join()
     // Moving pairs change the fit a little each tick. Transform the cached
     // relief in world coordinates while its margin still covers the viewport.
     let factor=scale/sheetScale
@@ -48,9 +38,11 @@ export function terrain(){
       const paths=[new Path2D(),new Path2D()]
       for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
         const k=i+j*cols
-        const z=relief(anchor.x+(i*step-width/2)/scale,anchor.y-(j*step-height/2)/scale,banks)
+        const x=anchor.x+(i*step-width/2)/scale,y=anchor.y-(j*step-height/2)/scale
+        const z=physical?floorAt(x,y,banks):relief(x,y,banks)
         field[k]=z
-        const t=Math.max(-7,Math.round(z*31)+Math.floor(z/interval)*.65)
+        const t=physical?Math.max(-8,Math.round((264-z)/11)):
+          Math.max(-7,Math.round(z*31)+Math.floor(z/interval)*.65)
         img.data.set([18+t*.83,35+t*1.35,38+t*1.22,255],k*4)
         if(!i||!j)continue
         const a=field[k-cols-1],b=field[k-cols],d=field[k-1]
@@ -58,7 +50,7 @@ export function terrain(){
         // for the rare saddle where four crossings share one cell.
         const end=Math.max(a,b,z,d)/interval
         for(let m=Math.ceil(Math.min(a,b,z,d)/interval);m<=end;m++){
-          const p=paths[+(m%4===0)],v=m*interval
+          const v=m*interval,p=paths[+(physical?v%100===0:m%4===0)]
           let pen=false
           function point(x,y){
             const X=(i-1+x)*step,Y=(j-1+y)*step
@@ -78,5 +70,6 @@ export function terrain(){
     }
     const x=w/2+dx-width*factor/2,y=h/2+dy-height*factor/2
     ctx.drawImage(sheet,x,y,sheet.width*factor/ratio,sheet.height*factor/ratio)
+    return physical?interval:null
   }
 }

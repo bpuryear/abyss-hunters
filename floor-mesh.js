@@ -1,0 +1,93 @@
+import * as T from 'three'
+import {floorAt} from './seabed.js'
+
+// A snapped, north-aligned patch follows the eye. The central 320 m always
+// lie inside the grid. Keep both geometry and sediment in world coordinates.
+export function floorMesh(scene,uniforms,common){
+  const geometry=new T.PlaneGeometry(768,768,96,96).rotateX(-Math.PI/2)
+  const vertices=geometry.attributes.position
+  const anchor=new T.Vector2()
+  const material=new T.ShaderMaterial({
+    uniforms:{...uniforms,anchor:{value:anchor}},
+    vertexShader:`
+      varying vec3 p,rock;
+      varying vec2 bed;
+      uniform vec2 anchor;
+      void main(){
+        bed=position.xz+anchor;
+        p=(modelMatrix*vec4(position,1.)).xyz;
+        rock=mat3(modelMatrix)*normal;
+        gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+      }`,
+    fragmentShader:common+`
+      varying vec2 bed;
+      varying vec3 rock;
+      void main(){
+        vec3 ray=p-cameraPosition;
+        float range=length(ray);
+        if(range>320.)discard;
+        vec2 q=mat2(.8,.6,-.6,.8)*bed;
+        float ridge=fb(q*vec2(.053,.018));
+        float grit=fb(q*.59);
+        float grain=texture2D(noiseField,q*.023).r;
+        float stone=smoothstep(.51,.69,ridge+.41*(grit-.5)+.12*(grain-.5));
+        // Low parallel sand ripples break up at rocky outcrops. Suppress
+        // unresolved crests when looking along the bed.
+        float drift=n(q*.084+46.);
+        float phase=q.x*8.+23.*ridge+17.*drift+2.*grit;
+        float stripe=sin(phase)*(1.-smoothstep(.5,3.,fwidth(phase)));
+        float height=.8*ridge+(.12+.57*stone)*grit+.033*grain+.033*stripe*smoothstep(.18,.72,drift);
+        vec3 dx=dFdx(p),dy=dFdy(p);
+        vec3 N=normalize(rock);
+        vec3 U=cross(dy,N),V=cross(N,dx);
+        vec3 bump=U*dFdx(height)+V*dFdy(height);
+        N=normalize(max(.000001,dot(dx,U))*N-bump);
+        vec3 light=normalize(vec3(lightAxis.x,.84,lightAxis.y));
+        float diffuse=max(0.,dot(light,N));
+        float fleck=.63+.55*grit+.24*(grain-.5);
+        vec3 sand=mix(vec3(.165,.348,.347),vec3(.042,.124,.147),stone);
+        vec3 colour=sand*fleck*(.40+.99*diffuse)*waterTint.rgb*(2.6-1.55*sink+.55*smoothstep(.03,.22,length(rock.xz)));
+        // A broad contact shadow under the boat disappears away from the floor.
+        vec2 offset=vec2(p.x,max(0.,abs(p.z)-35.));
+        float shade=exp(-dot(offset,offset)/210.+min(p.y,0.)*.032);
+        colour*=1.-.78*shade;
+        float visibility=exp(-range*.007)*(1.-smoothstep(200.,320.,range));
+        gl_FragColor=vec4(mix(deep(ray/range),colour,visibility),1.);
+      }`
+  })
+  const mesh=new T.Mesh(geometry,material)
+  mesh.frustumCulled=false
+  mesh.visible=false
+  scene.add(mesh)
+  const previous=new Float32Array(vertices.count)
+  const stride=geometry.parameters.widthSegments+1
+  const pitch=geometry.parameters.width/(stride-1)
+  let banks,ready=false
+  return (s,eye,heading,water)=>{
+    mesh.visible=!!s.battle?.current&&eye.y<water
+    if(!mesh.visible)return
+    const c=Math.cos(heading),d=Math.sin(heading)
+    const x=s.x+c*eye.x-d*eye.z,y=s.y-d*eye.x-c*eye.z
+    eye.y=Math.max(eye.y,s.depth-floorAt(x,y,s.hazards)+3)
+    const east=64*Math.round(x/64),north=64*Math.round(y/64)
+    const next=JSON.stringify(s.hazards)
+    if(!ready||next!==banks||east!==anchor.x||-north!==anchor.y){
+      // Only the newly exposed strips need depth samples after a grid shift.
+      const dx=(east-anchor.x)/pitch,dz=(-north-anchor.y)/pitch
+      const reuse=ready&&banks===next&&Math.abs(dx)<stride&&Math.abs(dz)<stride
+      if(reuse)for(let i=0;i<vertices.count;i++)previous[i]=vertices.getY(i)
+      anchor.set(east,-north)
+      for(let i=0;i<vertices.count;i++){
+        const x=i%stride+dx,j=i+dx+dz*stride
+        vertices.setY(i,reuse&&x>=0&&x<stride&&j>=0&&j<vertices.count
+          ?previous[j]:-floorAt(east+vertices.getX(i),north-vertices.getZ(i),s.hazards))
+      }
+      vertices.needsUpdate=true
+      geometry.computeVertexNormals()
+      banks=next
+      ready=true
+    }
+    mesh.rotation.y=heading
+    mesh.position.set(east-s.x,s.depth,s.y-north).applyQuaternion(mesh.quaternion)
+  }
+}

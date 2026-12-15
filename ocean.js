@@ -1,3 +1,4 @@
+import {floorMesh} from './floor-mesh.js'
 import {viewAngle} from './view-angle.js'
 import {seaRuler,formationFrame,formationPitch,formationExtent} from './formation.js'
 import {renderScale} from './graphics.js'
@@ -822,6 +823,7 @@ export function createOcean(canvas){
  const underwater=environment(dome,vertex,'#define DEEP_VIEW 1\n'+surface)
  underwater.renderOrder=2
  const backdrop=waterBackdrop(scene,underwater)
+ const floor=floorMesh(scene,uniforms,common)
  const sky=environment(dome,vertex,common+`
  void main(){
   vec3 d=normalize(p-cameraPosition);
@@ -1077,9 +1079,10 @@ export function createOcean(canvas){
    }
    sky.position.copy(origin)
    waterMesh.position.copy(origin)
+   const heading=(s.heading??0)*Math.PI/180
+   floor(s,camera.position,heading,depth)
    const below=depth-camera.position.y,submerged=below>0
    const sink=.23+.77*Math.exp(-Math.max(below,0)*.006)
-   const heading=(s.heading??0)*Math.PI/180
    uniforms.seaFrame.value.set(s.x??0,-(s.y??0),Math.cos(heading),Math.sin(heading))
    uniforms.water.value=depth
    uniforms.sink.value=sink

@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.158 · [Water column](docs/gap51/water158.md)** · Start Open ocean and open Brief to compare currents. Read keel clearance, pressure limit and stress at the depth control. The same seabed shapes the chart, exterior view and grounding. [Sandbox roadmap](docs/gap51/brief.md)
+
 **0.157 · [Keeping a pilot in sight](docs/gap51/inspection157.md)** · The route diamond follows Sable’s orders. The pilot stays at the booked passage. Press V after Continue to return to the convoy ship you were watching.
 
 **0.156 · [Book a return pilot](docs/gap51/booking156.md)** · Broken convoy → Auto → Extra stores. Open Brief at 03:30 or wait for the cargo report. [Competitive roadmap](docs/gap51/brief.md)

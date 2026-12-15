@@ -1,3 +1,5 @@
+import {waterColumn} from './pressure.js'
+import {drift} from './current.js'
 import {clock} from './operations.js'
 import {floodRisk} from './support.js'
 import {speedLimit} from './speed-limit.js'
@@ -49,6 +51,12 @@ function panel(d) {
       </div>
       <button aria-label="Increase ${d.key}">+</button>
     </div>
+    ${d.key==='depth'?`<div class="depth-info" hidden>
+      <span id="helmCurrent" hidden></span>
+      <div id="helmColumn" hidden>
+        <span></span><span title="Pressure limit at current hull condition. Amber hatching marks depths that build stress."></span><span title="Above 0% stress, return within the pressure limit to recover. At 100% the hull takes damage."></span>
+      </div>
+    </div>`:''}
     ${d.key==='heading'?'<div class="helm-tools"><span id="helmMode"></span><button data-act="helmSize" aria-controls="headingControls speedControls depthControls" aria-expanded="true" aria-keyshortcuts="H">Compact · H</button></div>':''}
     ${d.key==='speed'?'<div class="thermal" hidden title="Over 16 kn builds heat. Order 16 kn to cool down. At 100%, the drive drops to 8 kn for 60 simulation seconds, then resumes your order."><span></span><button>16 kn cruise</button></div>':''}
   </section>`
@@ -65,6 +73,11 @@ export function mountHelm(container,command){
     </section>`
   const find=q=>container.querySelector(q)
   const mode=find('#helmMode')
+  const current=find('#helmCurrent')
+  const column=find('#helmColumn'),depthPanel=column.closest('section')
+  const [gap,rating,stress]=column.children
+  const depthInput=find('#depth')
+  let lastProfile,lastDepth
   const compass=find('.gyro')
   const steer=e=>{
     const r=compass.getBoundingClientRect()
@@ -88,7 +101,7 @@ export function mountHelm(container,command){
       input.disabled=blocked
       down.disabled=blocked||(key!=='heading'&&value<=0)
       up.disabled=blocked||(key!=='heading'&&value>=max)
-      actual.textContent=display(d,s[key])
+      actual.textContent=display(d,key==='depth'?Math.round(s.depth):s[key])
       if(key==='speed'){
         root.classList.toggle('limited',!!limit.cause)
         root.style.setProperty('--speed-limit',100*limit.max/max+'%')
@@ -124,6 +137,34 @@ export function mountHelm(container,command){
     bug.setAttribute('transform','rotate('+s.targetHeading+')')
     const b=s.battle
     if(s.single)mode.textContent=helmMode(s)
+    const profile=b?.current
+    if(profile!==lastProfile){
+      lastProfile=profile
+      lastDepth=undefined
+      current.hidden=!profile
+      if(profile)current.title='Current flows toward the indicated bearing.\n38 m · '+drift(profile,38)+'\n150 m · '+drift(profile,150)
+    }
+    if(profile&&s.depth!==lastDepth){
+      lastDepth=s.depth
+      current.textContent='Current '+drift(profile,s.depth)
+    }
+    current.parentElement.hidden=!profile&&!b?.pressure
+    column.hidden=!b?.pressure
+    if(b?.pressure){
+      const {floor,clearance,limit,load}=waterColumn(s)
+      const bottom=s.depth+clearance
+      const toTape=m=>Math.min(100,100*m/depthInput.max)+'%'
+      depthPanel.style.setProperty('--rated',toTape(limit))
+      depthPanel.style.setProperty('--bottom',toTape(bottom))
+      gap.textContent=b.pressure.grounded?'Grounded':'Clear '+Math.floor(clearance)+'m'
+      gap.title='Seabed '+Math.floor(floor)+' m · '+Math.floor(clearance)+' m under keel. Red marks the bottom limit.'
+      gap.classList.toggle('warning',clearance<10)
+      rating.textContent='Limit '+Math.floor(limit)+'m'
+      rating.classList.toggle('warning',s.depth>limit||s.targetDepth>limit)
+      stress.textContent='Stress '+Math.floor(load*100)+'%'
+      stress.classList.toggle('warning',s.depth>limit||load>=.75)
+      depthInput.setAttribute('aria-describedby','helmCurrent helmColumn')
+    }else depthInput.removeAttribute('aria-describedby')
     const water=b&&waterReadout(b.own,s.repairing,b.pumping)
     const leak=water?.leak
     // Keep independent structural damage visible after a leak is sealed.

@@ -1,3 +1,4 @@
+import {seaBrief} from './sea-brief.js'
 import {rememberInspection,restoredInspection} from './inspection-save.js'
 import {showAngle} from './view-angle.js'
 import {ferryReport} from './ferry.js'
@@ -129,7 +130,7 @@ function options(){
 }
 function releaseModel(){cleanupModel?.();cleanupModel=null}
 const menu=$('home').querySelector('nav')
-const quickStart=[1987,false,0,true,'ocean112']
+const quickStart=[1987,false,0,true,'ocean158']
 function openingConditions(){
   const opening=startEncounter(...quickStart)
   $('menuOrders').textContent=openingOrders(opening)
@@ -632,7 +633,8 @@ function show(title,html,back='Close',paper=false){
   panel.innerHTML='<h2>'+title+'</h2>'+html+(back?button('close',back):'')
   if(!panel.open)panel.showModal()
   panel.scrollTop=0
-  panel.querySelector('[data-act=keepOrders]')?.focus({preventScroll:true})
+  const neutral=panel.querySelector('#seaBrief')?'close':'keepOrders'
+  panel.querySelector('[data-act='+neutral+']')?.focus({preventScroll:true})
 }
 const distance=()=>Math.hypot(s.goal.x-s.x,s.goal.y-s.y)
 function rescueOrders(){
@@ -850,7 +852,7 @@ function refresh(){
   $('helmOrder').hidden=!s.single
   $('eta').textContent=remaining>0?'ETA '+arrival:'On station'
   $('rangeGoal').textContent=s.single&&s.battle.bluewater?(s.battle.traffic.diverted?'Outer':'North')+' centre · ':''
-  $('range').textContent=(distance()/1000).toFixed(2)+' km'
+  $('range').textContent=(distance()/1000).toFixed(2)+' km'
   const stationStop=diverting&&remaining<=0&&s.targetSpeed>0
   act('course').textContent=buoyApproach()?'Set 10 kn · 20 m':stationStop?'Order stop':'Steer '+degrees(bearing(s.goal))+'  ·  '+s.goal.name
   $('progress').value=s.progress
@@ -981,7 +983,7 @@ function refresh(){
   registerPanel.hidden=!!s.battle?.assigned
   if(!registerPanel.hidden)updateContacts()
   rows($('history'),s.log,8)
-  $('hintText').textContent=(paused?'PAUSED · Space to resume   ':'')+(s.damage||
+  $('hintText').textContent=(paused?'PAUSED · Space to resume'+(s.damage?' · ':''):'')+(s.damage||
     (paused?'':external?'Drag to orbit   ·   Scroll to zoom':'Click to steer   ·   Drag to pan   ·   Scroll to zoom'))
   if(s.single&&paused&&!external&&!s.damage)$('hintText').textContent='PAUSED · Click open water to preview heading · Space resumes'
   if(external&&paused&&!s.damage)$('hintText').textContent=s.battle?'PAUSED · Space to resume':'PAUSED · '+instruction+'  [V] Chart'
@@ -1091,6 +1093,9 @@ function routeOrders(b,projection){
   $('objective').textContent=detail
   $('liveLeg').querySelector('p').textContent=detail
   $('eta').textContent=onStation?(offDepth?'Outside depth range':'On station'):!s.targetSpeed?(s.speed>0?'Slowing':'Stopped'):b.waypoint?.stop?(projection.stoppedAt?'At rest '+clock(s.time+projection.stoppedAt):'No stop by deadline'):projection.arrival?'ETA '+clock((s.single?s.time:0)+projection.arrival):b.bluewater?(b.guided?'Late at this speed':s.single?'No ETA':'Manual helm'):b.assigned?(s.deadline-s.time>360?'No entry in 6 min':b.guided?'Too late at current speed':'No entry before deadline'):s.deadline-s.time<=360?'No entry by relief':'No entry in 6 min'
+  if(b.pressure&&projection.warning&&!projection.arrival&&!onStation&&!projection.stoppedAt)
+    $('eta').textContent=projection.warning.name
+  if(b.current&&!s.speed&&!s.targetSpeed)$('eta').textContent=onStation?'Drifting inside':'Drifting'
   if(b.waypoint?.stop&&projection.stoppedAt&&!onStation){
     $('rangeGoal').textContent=''
     $('range').textContent=projection.stopDistance+' m '+projection.stopSide+' of W1'
@@ -1186,7 +1191,7 @@ function records(){
 // Replaying a leg preserves the operation seed and the cost of the departure choice.
 function replay(){
   if(s.single){
-    const offshore=s.battle.cargo?.revisions?'kelda155':s.battle.cargo?.ferry?'kelda151':s.battle.cargo?'kelda147':s.battle.kelda145?'kelda145':s.battle.ocean112?'ocean112':s.battle.ocean111?'ocean111':s.battle.ocean110?'ocean110':s.battle.civilianCrossing?(s.battle.convoy.front!==undefined?'crossing':s.battle.variableConvoy?'crossing80':'crossing75'):s.battle.legacyOcean?'ocean41':s.battle.bluewater?'ocean':!!s.battle.offshore,planned=offshore||inputs[0]?.[1]==='plan'
+    const offshore=s.battle.current?'ocean158':s.battle.cargo?.revisions?'kelda155':s.battle.cargo?.ferry?'kelda151':s.battle.cargo?'kelda147':s.battle.kelda145?'kelda145':s.battle.ocean112?'ocean112':s.battle.ocean111?'ocean111':s.battle.ocean110?'ocean110':s.battle.civilianCrossing?(s.battle.convoy.front!==undefined?'crossing':s.battle.variableConvoy?'crossing80':'crossing75'):s.battle.legacyOcean?'ocean41':s.battle.bluewater?'ocean':!!s.battle.offshore,planned=offshore||inputs[0]?.[1]==='plan'
     const code=planned?inputs[0][2]:0
     return actions.single(s.battle.c.seed,!!(code%2),Math.floor(code/2),planned,s.battle.ocean112?offshore:s.battle.duty?.mode||offshore,planned?inputs[0][3]:undefined)
   }
@@ -1207,7 +1212,7 @@ function departureButtons(){
 }
 // Reroll the assignment while keeping the original departure orders, even
 // when the boat changed passages or reassigned crew during the last patrol.
-function newDeparture(sealed,mode='ocean112'){
+function newDeparture(sealed,mode=sealed?'ocean112':'ocean158'){
   const [,,code,helm]=inputs[0]
   const seed=drawDeparture(sealed,s.battle.c.seed)
   actions.single(seed,!!(code%2),Math.floor(code/2),true,mode,helm)
@@ -1511,6 +1516,7 @@ function singleOrders(){
     <p>Auto helm heads straight for the passage. Set speed to zero to wait. Restore speed to leave. N advances to the next report. V changes view.</p>`
   return `<div class="briefLead">Sable · Norwegian Sea · 1987 <span>Clock held · ${clock(s.time)} / ${clock(s.deadline)}</span></div>
 <p><strong>Now · ${task}</strong><br>${next}</p>
+${seaBrief(s)}
 ${watchOffer(s)}
 ${c?.ferry?'<p><strong>'+(c.ferry.at?'Port · '+clock(c.ferry.at):'Timetable')+'</strong> '+ferryReport(c.ferry)+'</p>':''}
 ${cargoBrief(s)}
@@ -1690,7 +1696,7 @@ const actions={
     const state=startEncounter(seed,outer,watch,planned,offshore,helm)
     inset=true
     start(state)
-    if(offshore)inputs.push([0,state.battle.cargo?.revisions?'kelda155':state.battle.cargo?.ferry?'kelda151':state.battle.cargo?'kelda147':state.battle.kelda145?'kelda145':state.battle.ocean112?'ocean112':state.battle.ocean111?'ocean111':state.battle.ocean110?'ocean110':state.battle.duty?.mode||(state.battle.civilianCrossing?'crossing':state.battle.bluewater?'ocean':'offshore'),watch*2+Number(outer)])
+    if(offshore)inputs.push([0,state.battle.current?'ocean158':state.battle.cargo?.revisions?'kelda155':state.battle.cargo?.ferry?'kelda151':state.battle.cargo?'kelda147':state.battle.kelda145?'kelda145':state.battle.ocean112?'ocean112':state.battle.ocean111?'ocean111':state.battle.ocean110?'ocean110':state.battle.duty?.mode||(state.battle.civilianCrossing?'crossing':state.battle.bluewater?'ocean':'offshore'),watch*2+Number(outer)])
     else if(planned&&(seed!==1987||outer||watch||helm))inputs.push([0,'plan',watch*2+Number(outer)])
     if(helm)inputs[0].push(helm)
     if(state.battle.duty){
@@ -2052,6 +2058,19 @@ const actions={
     actions.brief()
     panel.querySelector('[data-act=close]').focus({preventScroll:true})
     panel.querySelector('.briefBody').scrollTop=0
+  },
+  shallowLayer:()=>actions.setLayer(38),
+  deepLayer:()=>actions.setLayer(150),
+  setLayer:depth=>{
+    if(!panel.open||!panel.querySelector('#seaBrief')||!s.battle?.current||s.battle.own.trim)return
+    order(s,'depth',depth)
+    cancelSeek()
+    paused=true
+    rate=1
+    acc=0
+    stopReason='Depth ordered · '+depth+' m · Space to resume'
+    panel.close()
+    refresh()
   },
   keepOrders:()=>actions.close(),
   arrivalWatch:()=>actions.commitWatch('arrivalWatch'),

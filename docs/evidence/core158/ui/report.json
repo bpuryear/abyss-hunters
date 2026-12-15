@@ -1,0 +1,43 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "e2e98fb518f54d64529fe7bbbc846a1168b36bd9ab1e6995edf69a69ba9b0c91",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "plan",
+    "chart",
+    "layers",
+    "deep",
+    "restored",
+    "pressure"
+  ],
+  "errors": [],
+  "start": "Current to N 341° · 1.2 kn",
+  "comparison": "Water column · Keel clearance 178 m\nHull limit 165 m\nStress 0%\n38 m · to N 341° · 1.2 kn\n178 m under keel\nOrdered · 38 m\n150 m · to S 161° · 0.9 kn\n66 m under keel\nOrder 150 m\nClearances apply here. Current reverses with depth and carries the boat even at rest. Ascend within the hull limit to relieve stress before damage begins at 100%.",
+  "time": "03:12 / 22:00",
+  "flow": "Current to S 161° · 0.9 kn",
+  "packet": [
+    20,
+    1987,
+    192,
+    [
+      [
+        0,
+        "ocean158",
+        0,
+        "auto"
+      ],
+      [
+        0,
+        "depth",
+        150
+      ]
+    ],
+    1160295852
+  ],
+  "stress": "Clear 32m\nLimit 165m\nStress 5%",
+  "eta": "Hull stress",
+  "passed": true
+}
