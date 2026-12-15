@@ -21,6 +21,7 @@ export function reviewFrame(s){
   const water=waterReadout(m,s.repairing,b.pumping)
   const incident=b.lastOwn===s.time&&m.latest
   return {time:s.time,x:s.x,y:s.y,gx:g.x,gy:g.y,radius:g.radius,alternate:!!b.traffic.diverted,
+    routeReset:b.holdResetAt===s.time-1,trafficClosed:!!blocked(s),
     gate:g.name,hold:b.plan.seconds,passage:returnState(s),secure:b.secured||0,
     trend:water.trend,water:m.water&&!water.percent?'<1':water.percent,
     patch:b.patch?.finished===s.time,repair:s.repairing,completed:b.support.progress.map((v,i)=>v>0&&supportState(s,i).done),depth:Math.round(s.depth),
@@ -28,6 +29,30 @@ export function reviewFrame(s){
     outerTraffic:convoyAtOuter(s)?.name,
     convoy:convoyEvent(b.convoy,s.time),
     incident:incident?incident[0].toUpperCase()+incident.slice(1)+' breach':''}
+}
+
+// A route order belongs to the sample just before it took effect. All
+// other interruptions belong to the first sample with the hold cleared.
+export function holdLosses(frames){
+  const losses=[]
+  for(let i=1;i<frames.length;i++){
+    const f=frames[i],prev=frames[i-1]
+    if(!prev.hold)continue
+    const route=f.routeReset||prev.alternate!==f.alternate
+    if(!route&&f.hold>=prev.hold)continue
+    const facts=[]
+    if(route)facts.push(prev.alternate===f.alternate?'Route changed and restored':'Route changed to '+f.gate)
+    else{
+      if(f.passage==='Closed'){
+        if(f.trafficClosed)facts.push(f.alternate&&f.outerTraffic?f.outerTraffic+' in passage':'Transit traffic')
+        else facts.push('Passage closed')
+      }
+      const outside=Math.ceil(Math.hypot(f.gx-f.x,f.gy-f.y)-f.radius)
+      if(outside>0)facts.push(outside+' m outside circle')
+    }
+    losses.push({index:route?i-1:i,seconds:prev.hold,gate:prev.gate,route,detail:facts.join(' · ')||'Hold reset'})
+  }
+  return losses
 }
 
 export function outcomeLine(s,frames){
@@ -60,6 +85,7 @@ export function reviewMarkup(s,frames,departure=''){
         <div id="reviewLog"></div>
       </div>
     </div>
+    <div id="holdLoss" hidden><strong></strong><span></span><button id="holdReplay"></button></div>
     <div id="reviewReadout" aria-live="polite"></div>
     <div class="reviewTransport"><button data-review="previous">‹ Previous event</button>
       <input id="reviewTime" type="range" aria-label="Review elapsed time" min="0" max="${frames.length-1}" value="${frames.length-1}">
@@ -69,20 +95,61 @@ export function reviewMarkup(s,frames,departure=''){
 
 export function bindReview(panel,frames){
   const get=id=>panel.querySelector('#'+id),slider=get('reviewTime')
-  const events=[]
+  const events=[],losses=holdLosses(frames)
+  const byIndex=new Map(losses.map(loss=>[loss.index,loss]))
+  const largest=losses.reduce((best,l)=>!best||l.seconds>best.seconds?l:best,null)
+  let timer,paused=false
+  const replay=get('holdReplay')
+  function stop(){
+    clearInterval(timer)
+    timer=undefined
+    paused=false
+    if(largest)replay.textContent='Replay from '+clock(frames[Math.max(0,largest.index-5)].time)
+  }
+  function select(index){
+    stop()
+    draw(index)
+  }
+  if(largest){
+    const bar=get('holdLoss'),end=largest.index
+    bar.hidden=false
+    bar.querySelector('strong').textContent=clock(frames[end].time)+' · '+largest.seconds+' s of hold lost'
+    bar.querySelector('span').textContent=largest.gate+' · '+largest.detail
+    stop()
+    replay.onclick=()=>{
+      if(timer!==undefined){
+        stop()
+        paused=true
+        replay.textContent='Resume'
+        return
+      }
+      if(!paused)draw(Math.max(0,end-5))
+      paused=false
+      replay.textContent='Pause'
+      timer=setInterval(()=>{
+        if(!slider.isConnected||!panel.open)return stop()
+        draw(+slider.value+1)
+        if(+slider.value>=end)stop()
+      },1000)
+    }
+  }
   frames.forEach((f,i)=>{
     const prev=frames[i-1],notes=[]
     if(!i)notes.push('Under way')
     if(f.incident)notes.push(f.incident)
     if(f.secure===f.time&&i)notes.push('Objective complete')
-    if(prev&&prev.alternate!==f.alternate)notes.push(f.gate)
+    // The route is selected between this sample and the next one.
+    const following=frames[i+1]
+    const changed=following&&f.alternate!==following.alternate
+    if(changed)notes.push('You chose '+following.gate)
     if(prev)f.completed.forEach((done,j)=>{if(done&&!prev.completed[j])notes.push(workrooms[j]+' complete')})
     if(f.convoy)notes.push(f.convoy)
     if(f.outerTraffic&&!prev?.outerTraffic)notes.push(f.outerTraffic+' entering Outer reach')
     if(!f.outerTraffic&&prev?.outerTraffic)notes.push('Convoy traffic clear of Outer reach')
     if(f.patch)notes.push('Patch complete')
     if(prev?.repair===1&&!f.repair&&f.status!=='Lost')notes.push('Repair complete')
-    if(prev?.hold&&f.hold<prev.hold)notes.push('Hold reset')
+    const loss=byIndex.get(i)
+    if(loss)notes.push((changed&&loss.route?'':loss.detail+' · ')+loss.seconds+' s lost')
     if(i===frames.length-1)notes.push(f.status==='Lost'?'Lost':'End')
     if(notes.length)events.push({index:i,text:notes.join(' · ')})
   })
@@ -90,7 +157,7 @@ export function bindReview(panel,frames){
   const rows=events.map(e=>{
     const row=document.createElement('button')
     row.textContent=clock(frames[e.index].time)+'   '+e.text
-    row.onclick=()=>draw(e.index)
+    row.onclick=()=>select(e.index)
     return row
   })
   get('reviewLog').replaceChildren(...rows)
@@ -99,7 +166,9 @@ export function bindReview(panel,frames){
     slider.value=i
     slider.setAttribute('aria-valuetext',clock(f.time))
     get('reviewChart').innerHTML=coursePlot(frames,i)
-    const fields=['Selected · '+clock(f.time),f.depth+' m','Water '+f.water+'%'+(f.trend==='Dry'||f.trend==='Lost'?'':' · '+f.trend),f.status,f.gate+' · '+(f.passage==='Locked'?'Hold locked':f.passage)]
+    const loss=byIndex.get(i)
+    const passage=loss?.route?loss.seconds+' s → 0 s':f.passage==='Locked'?'Hold locked':f.passage
+    const fields=['Selected · '+clock(f.time),f.depth+' m','Water '+f.water+'%'+(f.trend==='Dry'||f.trend==='Lost'?'':' · '+f.trend),f.status,f.gate+' · '+passage]
     get('reviewReadout').replaceChildren(...fields.map(value=>{
       const field=document.createElement('span')
       field.textContent=value
@@ -109,12 +178,12 @@ export function bindReview(panel,frames){
     for(const [n,row] of rows.entries())row.setAttribute('aria-current',events[n].index===i?'time':'false')
     const log=get('reviewLog'),row=rows[current]
     if(row.offsetTop<log.scrollTop||row.offsetTop+row.offsetHeight>log.scrollTop+log.clientHeight)
-      log.scrollTop=row.offsetTop-(log.clientHeight-row.offsetHeight)/2
+      log.scrollTop=rows[Math.max(0,current-1)].offsetTop
     previous.disabled=i===0
     next.disabled=i===frames.length-1
   }
-  slider.oninput=()=>draw(+slider.value)
-  previous.onclick=()=>draw(events.findLast(e=>e.index<+slider.value).index)
-  next.onclick=()=>draw(events.find(e=>e.index>+slider.value).index)
+  slider.oninput=()=>select(+slider.value)
+  previous.onclick=()=>select(events.findLast(e=>e.index<+slider.value).index)
+  next.onclick=()=>select(events.find(e=>e.index>+slider.value).index)
   draw(frames.length-1)
 }

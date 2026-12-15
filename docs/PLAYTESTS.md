@@ -1168,3 +1168,42 @@ OUT=/tmp/crewfinal node tools/crew80.mjs
 node tools/verify76.mjs
 node tools/legacy51.mjs
 ```
+
+## 0.85 · Interrupted holds
+
+A hold requires 12 consecutive seconds inside an open return circle. The [0.84 report](evidence/core85/baseline/win-final.png) recorded a generic reset on the first sample after an order. The player had to scrub backward to find the lost progress. A separate problem appeared when two orders reversed each other during pause. The same gate could remain selected and the next tick could show one second again, concealing the reset altogether.
+
+### Changes
+
+The simulation stamps a hold cleared by an accepted route change. Replaying the existing input journal reconstructs this stamp, including after loading an older save. A rejected change during repair leaves the hold alone. The debrief records the full prior hold, distinguishes leaving the circle from passage closure and reports both observations if they coincide. It names a civilian vessel only when that vessel occupies the selected passage. When evidence is insufficient the log says the hold reset. Losing progress and losing the mission are separate findings.
+
+The report highlights the largest interruption, choosing the earliest in a tie. Replay starts up to five seconds earlier, advances one recorded frame each second and stops on the event. Pause and Resume keep the position. Scrubbing or selecting another event cancels playback. The chart is a recording of Sable’s course. The two recorded outcomes in the portable comparison are fixed histories.
+
+### Comparison
+
+Both existing scenario 1987 journals resume five seconds before the end. Choosing Outer reach at 16:16 erased eight seconds at North passage. In [one run](evidence/core85/timeout-final.png) Sable stayed on that route and finished outside the circle at 22:00. In [the other](evidence/core85/win-final.png) the player chose North passage again at 16:17 and cleared it at 16:29. Both replays start at [16:11](evidence/core85/win-before.png) with three seconds held and end at [16:16](evidence/core85/win-reset.png) with eight seconds reset.
+
+Independent agent readers saw one screenshot each. At 1280 × 720 the baseline reader identified victory but read the reset at 16:17 and could not determine the amount lost. The [candidate reader](evidence/core85/early/win-final.png) identified eight seconds and 16:16. Another reader at 1024 × 600 agreed. Both questioned how a 12-second hold could finish 11 seconds after the apparent return. The final log now records both order times and identifies the player's choice. A separate reader found the [first replay label ambiguous and the log clipped](evidence/core85/early/timeout-before.png). The control now states the starting time and the log scrolls to a row boundary. This is a small internal readability check. The final wording has browser assertions but no human usability score.
+
+The isolated traffic test stages completion of the prerequisite objective in crossing 562. Bergen occupies Outer reach at 15:01 and five seconds are lost. A separate staged completion in scenario 5 produces a six-second loss at 04:05 when Sable moves one metre outside. These two tests exercise the actual movement and hold rules with synthetic prerequisites. Neither counts as an independent end-to-end playthrough.
+
+### Reproduction
+
+Run from the repository root with Chromium installed and the previous standalone adjacent to the checkout.
+
+```sh
+npm test
+npm run build
+npm run offline
+node tools/standalone.js
+node tools/deadline-check.mjs
+node tools/legacy51.mjs
+node tools/verify76.mjs
+OUT=/tmp/end85 node tools/debrief.js
+BASELINE=1 BUILD=../Abyss-0.84.0.html OUT=/tmp/base85 node tools/hold85.mjs
+OUT=/tmp/final85 node tools/hold85.mjs
+WIDTH=1024 HEIGHT=600 OUT=/tmp/small85 node tools/hold85.mjs
+node tools/replay85.mjs
+```
+
+The browser checks cover [1280 × 720](evidence/core85/review.json) and [1024 × 600](evidence/core85/narrow/review.json). The viewer also checks switching outcomes during playback and running through the loss without external requests. The 37 journal and 33 legacy checks preceded the last change to the watch log wording and timing. The Linux tests do not establish Mac performance or competitive parity.

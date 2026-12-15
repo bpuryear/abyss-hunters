@@ -1142,3 +1142,19 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
  #home nav button{line-height:1.78}
  #home nav:has([data-act=resume]:not([hidden]),[data-act=continueBattle]:not([hidden]),[data-act=dock]:not([hidden])){gap:0}
 }
+
+#holdLoss:not([hidden]){
+  display:flex;align-items:center;gap:14px;margin-top:10px;padding:6px 8px 6px 12px;
+  border-left:3px solid #903d2b;background:#d6d0bc;color:#273c39;font:14px var(--display)
+}
+#holdLoss strong{font:600 13px var(--mono);color:#762e1e;white-space:nowrap}
+#holdLoss #holdReplay{width:164px;flex:none;margin:0 0 0 auto;padding:7px;font:600 14px var(--display)}
+
+@media(max-height:680px){
+  #panel.paper:has(#review){padding-block:10px}
+  #panel:has(#review) h2{margin-bottom:4px;font-size:24px}
+  #review>p{margin:5px 0}
+  #reviewReadout{margin:5px 0;padding-block:6px}
+  #holdLoss:not([hidden]){margin-top:4px;padding-block:3px}
+  .reviewActions{margin-top:6px;padding-top:6px}
+}

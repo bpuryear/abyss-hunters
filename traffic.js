@@ -58,6 +58,8 @@ export function blocked(s){
 }
 export function switchRoute(s){
   const b=s.battle,t=b.traffic
+  // The order can clear a hold between two one-second review samples.
+  if(s.single&&b.plan.seconds)b.holdResetAt=s.time
   t.diverted=!t.diverted
   s.goal={...(t.diverted?t.alternate:t.main)}
   b.plan.stops=[{...s.goal}]

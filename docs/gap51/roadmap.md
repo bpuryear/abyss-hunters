@@ -53,6 +53,8 @@
 
 [0.84 helm limits](../PLAYTESTS.md#084--helm-limits) · The order and binding speed limit now agree with the simulation. An independent agent read the final instrument correctly. Test whether people can also explain how to recover. For the next gameplay pass, make the largest interrupted hold selectable in replay. Show lost seconds and recorded circumstances, distinguish simultaneous events from known causes and return the player to the preceding five seconds.
 
+[0.85 interrupted holds](../PLAYTESTS.md#085--interrupted-holds) · Reviewers could now identify an eight-second setback in a successful return. The comparison also exposed a one-second discrepancy between order time and the next sample, since corrected. Next test whether a player can anticipate a reset from the live chart before committing. Keep the debrief separate from any explanation of why the whole mission ended.
+
 # Why the current game feels thin
 
 Open ocean gives away most of the situation at the start. The roster supplies the answers, the objective is usually settled early under the tested script, and much of the remaining trip is spent executing a return. The game has detailed controls for individual moments. It rarely asks the captain to reconsider an earlier commitment.

@@ -5,7 +5,7 @@ import {prepareCrossing} from '../crossing.js'
 import {reviewFrame,outcomeLine,reviewMarkup,bindReview} from '../review.js'
 import {setWater} from '../integrity.js'
 import {switchRoute} from '../traffic.js'
-function element(){return {setAttribute(k,v){this[k]=v},replaceChildren(...nodes){this.children=nodes}}}
+function element(){return {querySelector:element,setAttribute(k,v){this[k]=v},replaceChildren(...nodes){this.children=nodes}}}
 global.document={createElement:element}
 for(const [scenario,expect,hold,copy] of [
  ['early','win',12,/consecutive seconds/],['deadline','win',12,/consecutive seconds/],
@@ -43,7 +43,11 @@ for(const [scenario,expect,hold,copy] of [
   const els={},panel={querySelector:q=>els[q]??=element()}
   bindReview(panel,frames)
   const readout=els['#reviewReadout'].children.map(el=>el.textContent).join(' / ')
-  if(['closed','outside','changed'].includes(scenario))assert.ok(els['#reviewLog'].children.some(el=>el.textContent.includes('Hold reset')))
+  const detail={closed:'Transit traffic',outside:'1 m outside circle',changed:'You chose Outer reach'}[scenario]
+  if(detail){
+    const stamp=scenario==='changed'?'05:29':'05:30'
+    assert.ok(els['#reviewLog'].children.some(el=>el.textContent===stamp+'   '+detail+' · 11 s lost'+(scenario==='changed'?'':' · End')))
+  }
   const prev=els['[data-review=previous]'],next=els['[data-review=next]']
   assert.ok(next.disabled)
   while(!prev.disabled)prev.onclick()
