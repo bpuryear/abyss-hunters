@@ -1,5 +1,7 @@
 # Handoff · 14 December 2026
 
+0.127 distinguishes traffic closures from step two eligibility. See [clock boundary tests](gap51/traffic-time.md). No changes to the clock, journal or simulation. Next test view changes at 4× and how players find a second warning.
+
 0.126 separates immediate departure from setup and groups the other routes into two columns. No simulation or save format changes. The [first departure study](gap51/launch.md) identifies conflicting timing cues on the exterior view.
 
 0.125 pins the Sealed helm control beside the active watch and labels the 03:00 position on the main chart. Event cuts remain in Options. No journal changes. [Evidence](gap51/steady-helm.md).

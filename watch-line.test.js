@@ -14,10 +14,10 @@ test('earlier transit is visible through closure and yields to later Tern on ope
   for(const mode of [true,'ocean']){
     const s=separateWindows(mode)
     s.time=99
-    assert.equal(laneReadout(s,'main').text,'Blocked · 01:40–02:30')
+    assert.equal(laneReadout(s,'main').text,'Clear · closes 01:40–02:30')
     assert.equal(laneReadout(s,'alternate').text,'Open')
     s.time=100
-    assert.equal(laneReadout(s,'main').text,'Transit · 00:50 left')
+    assert.equal(laneReadout(s,'main').text,'Closed · 00:50 left')
     s.time=150
     assert.equal(laneReadout(s,'main').text,'Tern inbound · 02:50–03:40')
   }
@@ -37,6 +37,24 @@ test('arrival conflict still overrides the schedule on the selected passage',()=
   const get=id=>nodes[id]??={firstElementChild:{},lastElementChild:{},classList:{toggle(){}},setAttribute(){}}
   for(const [arrival,label] of [[90,'Transit during hold'],[100,'Transit at entry']]){
     updateWatchLine(s,get,get,true,{arrival})
-    assert.equal(nodes.mainLane.lastElementChild.textContent,label+' · 02:30')
+    assert.equal(nodes.mainLane.lastElementChild.textContent,'Clear · '+label.toLowerCase())
+    assert.match(nodes.mainLane.lastElementChild.title,/Transit clears at 02:30/)
+
   }
+})
+
+test('an arrival warning never hides earlier traffic or recolors a current closure',()=>{
+  const s=separateWindows('ocean')
+  s.battle.sweep={lane:'main',enter:30,clear:60}
+  const nodes={},flags={}
+  const get=id=>nodes[id]??={firstElementChild:{},lastElementChild:{},classList:{toggle(k,v){flags[id+k]=v}},setAttribute(){}}
+  updateWatchLine(s,get,get,true,{arrival:100})
+  assert.match(nodes.mainLane.lastElementChild.textContent,/Tern inbound/)
+  assert.match(nodes.mainLane.lastElementChild.title,/Transit at entry/)
+  s.time=100
+  s.battle.sweep.done=true
+  updateWatchLine(s,get,get,true,{arrival:5})
+  assert.equal(flags.mainLaneclosed,true)
+  assert.equal(flags.mainLaneinbound,false)
+  assert.equal(nodes.mainLane.lastElementChild.title,'')
 })

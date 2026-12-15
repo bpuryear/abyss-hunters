@@ -1,0 +1,51 @@
+{
+  "frames": [
+    {
+      "start": {
+        "clock": "13:57 / 22:00",
+        "rate": "4",
+        "paused": true,
+        "status": "Clear · closes 13:58–15:28",
+        "closed": false
+      },
+      "running": {
+        "clock": "13:58 / 22:00",
+        "rate": "4",
+        "paused": false,
+        "status": "Closed · 01:30 left",
+        "closed": true
+      },
+      "chart": {
+        "clock": "13:59 / 22:00",
+        "rate": "4",
+        "paused": true,
+        "status": "Closed · 01:29 left",
+        "closed": true
+      }
+    },
+    {
+      "start": {
+        "clock": "15:27 / 22:00",
+        "rate": "4",
+        "paused": true,
+        "status": "Closed · 00:01 left",
+        "closed": true
+      },
+      "running": {
+        "clock": "15:28 / 22:00",
+        "rate": "4",
+        "paused": false,
+        "status": "North passage open",
+        "closed": false
+      },
+      "chart": {
+        "clock": "15:29 / 22:00",
+        "rate": "4",
+        "paused": true,
+        "status": "North passage open",
+        "closed": false
+      }
+    }
+  ],
+  "errors": []
+}

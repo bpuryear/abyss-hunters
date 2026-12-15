@@ -558,11 +558,13 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
     const original=s.battle?.traffic
     const traffic=draft?.goal?{...original,diverted:!original.diverted}:original
     const outerShip=s.battle?.civilianCrossing&&convoyAtOuter(s)
+    const northClosed=traffic&&(occupied(traffic,s.time)||escortAt(s,'main'))
+    const northClosure=!s.battle?.civilianCrossing?'':northClosed?' · CLOSED':' · CLEAR NOW'
     const outerClosure=!s.battle?.civilianCrossing?'':outerShip||escortAt(s,'alternate')?' · CLOSED':' · CLEAR NOW'
     if(traffic){
       const alt=traffic.diverted?traffic.main:traffic.alternate
       const ax=X(alt.x),ay=Y(alt.y)
-      const altLabel=alt.name.toUpperCase()+(draft?.goal?' · CURRENT':'')+(traffic.diverted?'':outerClosure)
+      const altLabel=alt.name.toUpperCase()+(draft?.goal?' · CURRENT':'')+(traffic.diverted?northClosure:outerClosure)
       c.setLineDash([4,4])
       circle(ax,ay,alt.radius*scale,mint,'#98f3bd0b')
       c.setLineDash([])
@@ -598,19 +600,14 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
         }
         c.restore()
       }
-      if(outerShip){
-        const gate=traffic.alternate,a=X(gate.x),b=Y(gate.y),r=Math.max(gate.radius*scale,mini?7:11)
+      for(const gate of [northClosed&&traffic.main,(outerShip||escortAt(s,'alternate'))&&traffic.alternate]){
+        if(!gate)continue
+        const a=X(gate.x),b=Y(gate.y),r=Math.max(gate.radius*scale,mini?7:11)
         c.save()
         c.lineWidth=2
         circle(a,b,r+3,rust,'#b44d3433')
         for(const k of [-1,1])line(a-r*.73,b+k*r*.73,a+r*.73,b-k*r*.73,rust)
         c.restore()
-      }
-      if(occupied(traffic,s.time)){
-        const cx=X(traffic.main.x),cy=Y(traffic.main.y),r=traffic.main.radius*scale
-        c.lineWidth=2
-        for(const k of [-1,1])line(cx-r*.73,cy+k*r*.73,cx+r*.73,cy-k*r*.73,rust)
-        c.lineWidth=1
       }
     }
     const radius=g.radius*scale
@@ -645,7 +642,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
     const goalY=gy-radius<54?gy+radius+22:gy-radius-13
     if(layout){
       reserve(gx,gy,Math.min(62,radius)+4)
-      note(0,gx,gy,(later?'LATER · ':'')+stationLabel(g)+(draft?.goal?' · PROPOSED':'')+(traffic?.diverted?outerClosure:''),sans,stationInk,{vertical:goalY-gy-5,gap:radius+12,start:radius,side:gx<x?-1:1})
+      note(0,gx,gy,(later?'STEP 2 · ':'')+stationLabel(g)+(draft?.goal?' · PROPOSED':'')+(traffic?.diverted?outerClosure:northClosure),sans,stationInk,{vertical:goalY-gy-5,gap:radius+12,start:radius,side:gx<x?-1:1})
     }else if(!mini&&traffic&&!s.battle.index){
       c.textAlign=traffic.diverted?'right':'left'
       label(stationLabel(g),gx,goalY+(goalY<gy?-19:0),gold,sans)
@@ -926,7 +923,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
     }else if(bluewater){
       c.textAlign='center'
       if(gx>=0&&gx<=w&&gy>=0&&gy<=h&&Math.hypot(gx-x,gy-y)>32){
-        const title=(later?'Later · ':'')+g.name+' · '+(Math.hypot(g.x-s.x,g.y-s.y)/1000).toFixed(1)+' km'
+        const title=(later?'Step 2 · ':'')+g.name+' · '+(Math.hypot(g.x-s.x,g.y-s.y)/1000).toFixed(1)+' km'
         c.font=small
         const margin=c.measureText(title).width/2+6
         label(title,Math.max(margin,Math.min(w-margin,gx)),gy-12,stationInk,small)
@@ -1031,7 +1028,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
         label('Forecast',52,row+5,mint,small)
         if(later){
           circle(142,row,5,gold,'#efad2c19')
-          label('Later',157,row+5,stationInk,small)
+          label('Step 2',157,row+5,stationInk,small)
         }else{
           c.setLineDash([7,5])
           line(128,row,156,row,gold)

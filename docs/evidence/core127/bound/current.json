@@ -1,0 +1,155 @@
+[
+  {
+    "seed": 1987,
+    "closes": 778,
+    "opens": 872,
+    "verifiedTo": 854,
+    "result": "loss",
+    "snapshots": [
+      {
+        "time": 0,
+        "title": "◆ North passage · Hold locked",
+        "status": "Clear · closes 12:58–14:32",
+        "closed": false,
+        "inbound": false
+      },
+      {
+        "time": 777,
+        "title": "◆ North passage · Hold locked",
+        "status": "Clear · closes 12:58–14:32",
+        "closed": false,
+        "inbound": false
+      },
+      {
+        "time": 778,
+        "title": "◆ North passage · Hold locked",
+        "status": "Closed · 01:34 left",
+        "closed": true,
+        "inbound": false
+      },
+      {
+        "time": 779,
+        "title": "◆ North passage · Hold locked",
+        "status": "Closed · 01:33 left",
+        "closed": true,
+        "inbound": false
+      }
+    ]
+  },
+  {
+    "seed": 1,
+    "closes": 838,
+    "opens": 928,
+    "verifiedTo": 929,
+    "result": null,
+    "snapshots": [
+      {
+        "time": 0,
+        "title": "◆ North · 12 s · Step 2",
+        "status": "Clear · closes 13:58–15:28",
+        "closed": false,
+        "inbound": false
+      },
+      {
+        "time": 837,
+        "title": "◆ North · 210 s · Step 2",
+        "status": "Clear · closes 13:58–15:28",
+        "closed": false,
+        "inbound": false
+      },
+      {
+        "time": 838,
+        "title": "◆ North · 210 s · Step 2",
+        "status": "Closed · 01:30 left",
+        "closed": true,
+        "inbound": false
+      },
+      {
+        "time": 839,
+        "title": "◆ North · 210 s · Step 2",
+        "status": "Closed · 01:29 left",
+        "closed": true,
+        "inbound": false
+      },
+      {
+        "time": 927,
+        "title": "◆ North · 210 s · Step 2",
+        "status": "Closed · 00:01 left",
+        "closed": true,
+        "inbound": false
+      },
+      {
+        "time": 928,
+        "title": "◆ North · 210 s · Step 2",
+        "status": "North passage open",
+        "closed": false,
+        "inbound": false
+      },
+      {
+        "time": 929,
+        "title": "◆ North · 210 s · Step 2",
+        "status": "North passage open",
+        "closed": false,
+        "inbound": false
+      }
+    ]
+  },
+  {
+    "seed": 6,
+    "closes": 879,
+    "opens": 969,
+    "verifiedTo": 970,
+    "result": null,
+    "snapshots": [
+      {
+        "time": 0,
+        "title": "◆ North · 12 s · Step 2",
+        "status": "Clear · closes 14:39–16:09",
+        "closed": false,
+        "inbound": false
+      },
+      {
+        "time": 878,
+        "title": "◆ North · 12 s",
+        "status": "Clear · closes 14:39–16:09",
+        "closed": false,
+        "inbound": false
+      },
+      {
+        "time": 879,
+        "title": "◆ North · 12 s",
+        "status": "Closed · 01:30 left",
+        "closed": true,
+        "inbound": false
+      },
+      {
+        "time": 880,
+        "title": "◆ North · 12 s",
+        "status": "Closed · 01:29 left",
+        "closed": true,
+        "inbound": false
+      },
+      {
+        "time": 968,
+        "title": "◆ North · 12 s",
+        "status": "Closed · 00:01 left",
+        "closed": true,
+        "inbound": false
+      },
+      {
+        "time": 969,
+        "title": "◆ North · 12 s",
+        "status": "North passage open",
+        "closed": false,
+        "inbound": false
+      },
+      {
+        "time": 970,
+        "title": "◆ North · 12 s",
+        "status": "North passage open",
+        "closed": false,
+        "inbound": false
+      }
+    ]
+  }
+]

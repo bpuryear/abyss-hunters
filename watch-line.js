@@ -67,12 +67,12 @@ export function laneReadout(s,lane){
   }
   if(held||crossing){
     const end=Math.max(held?sweep.clear:0,crossing?t.opens:0)
-    const reason=held&&crossing?'Tern + transit':held?'Tern holds':'Transit'
+    const reason=held&&crossing?'Tern + transit':held?'Tern holds':'Closed'
     return {title,text:reason+' · '+clock(end-s.time)+' left',closed:true}
   }
   // Disjoint future closures share one line. Announce the earlier one first.
   if(lane==='main'&&s.time<t.closes&&(!inbound||t.closes<sweep.enter))
-    return {title,text:'Blocked · '+clock(t.closes)+'–'+clock(t.opens)}
+    return {title,text:'Clear · closes '+clock(t.closes)+'–'+clock(t.opens)}
   if(inbound)return {title,text:'Tern inbound · '+clock(sweep.enter)+'–'+clock(sweep.clear),inbound:true}
   return {title,text:'Open'}
 }
@@ -126,13 +126,14 @@ export function updateWatchLine(s,$,act,follow,projection,commandLine){
     el.firstElementChild.title=short?budget.left+'s left under current terms. Hold '+budget.status+'. Excludes travel and closures.':projected?'Projected entry on the battle clock, excluding future incidents and closures':''
     const open=chosen&&!s.battle.secured&&!locked?'Route open · Hold locked':info.title+' open'
     let status=info.text
-    if(conflict&&!info.closed)status=conflict+' · '+clock(s.battle.traffic.opens)
+    if(conflict&&!info.closed&&!info.inbound)status='Clear · '+conflict.toLowerCase()
     else if(crossing&&!arrived&&info.clear)status='Circle clear · '+holdStatus(s,info)
     else if(status==='Open')status=open
     el.lastElementChild.textContent=status
-    el.lastElementChild.title=info.detail?'Bergen · '+info.detail+'. Direction reflects the last second of travel.':''
+    el.lastElementChild.title=conflict&&!info.closed?
+      info.text+'. '+conflict+'. Transit clears at '+clock(s.battle.traffic.opens)+'.':info.detail?'Bergen · '+info.detail+'. Direction reflects the last second of travel.':''
     el.classList.toggle('via',!!via)
     el.classList.toggle('closed',!!info.closed)
-    el.classList.toggle('inbound',!!info.inbound||!!conflict)
+    el.classList.toggle('inbound',!info.closed&&(!!info.inbound||!!conflict))
   }
 }

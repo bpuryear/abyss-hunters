@@ -1860,3 +1860,7 @@ The main Open ocean encounter retained its Event cuts toggle, camera lock and ch
 ## 0.126 · First departure
 
 The [launch comparison](gap51/launch.md) covers fresh Open ocean, paused chart changes and a return without saving at 1280 × 720. At 1440 × 900 the [populated title](evidence/core126/nav/saved.jpg) restored a paused 04:00 battle. The build hashes agree. The menu test exercised six desktop sizes with all entries visible, including 1024 × 600. The smallest measured footer gap was 27.5 px. The standalone smoke and save-leave tests passed, as did 630 Node tests. These are Chromium and Linux development checks. The game still needs first-time human players and M2 measurements.
+
+## 0.127 · Passage timing
+
+At 1280 × 720 the [revised view](evidence/core127/view/new/live.json) preserved all four lane lines between exterior, chart, save and restore. A [live 4× run](evidence/core127/reopen/rate.json) on scenario 1 entered and left the closure at 13:58 and 15:28. Manual pauses carried through both returns to chart. A separate [boundary test](evidence/core127/bound/current.json) checked 2,756 simulated seconds and 18 restored snapshots. The default loss at 14:15 survived the change. 631 Node tests and the offline game smoke passed. The [study](gap51/traffic-time.md) records the loss and the remaining keyboard limitation.

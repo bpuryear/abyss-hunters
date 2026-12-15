@@ -1,6 +1,6 @@
 {
   "name": "abyss-hunters",
-  "version": "0.126.0",
+  "version": "0.127.0",
   "description": "",
   "scripts": {
     "test": "node --test",

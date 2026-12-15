@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.127 · Passage timing** · The chart and exterior now separate current traffic from scheduled closures. Hover over an arrival warning for the transit window. [Four restored frames](docs/gap51/traffic-time.md).
+
 **0.126 · First departure** · Press Enter for live Open ocean or → then Enter for Scenario setup. Space pauses. V changes views. [Menu comparison and tests](docs/gap51/launch.md).
 
 **0.125 · Helm orders** · Sealed watch → Press A or click beside the watch to engage, resume or release Auto. Before 03:00 the button previews the check. [Matched scenarios](docs/gap51/steady-helm.md).

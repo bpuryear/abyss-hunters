@@ -1,0 +1,172 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "4ed62c2581dd690b61bfeeb5017d5ea18d5c8a0c69cde219288cf95f1b924f2d",
+  "steps": [
+    {
+      "name": "opening",
+      "clock": "00:00 / 22:00",
+      "view": "exterior",
+      "lines": [
+        {
+          "text": "◆ NORTH PASSAGE · HOLD LOCKED",
+          "clipped": false,
+          "width": 221,
+          "available": 316
+        },
+        {
+          "text": "Clear · closes 12:58–14:32",
+          "clipped": false,
+          "width": 203,
+          "available": 316
+        },
+        {
+          "text": "OUTER REACH",
+          "clipped": false,
+          "width": 91,
+          "available": 316
+        },
+        {
+          "text": "Circle clear now",
+          "clipped": false,
+          "width": 125,
+          "available": 316
+        }
+      ],
+      "closed": false
+    },
+    {
+      "name": "chart",
+      "clock": "00:00 / 22:00",
+      "view": "chart",
+      "lines": [
+        {
+          "text": "◆ NORTH PASSAGE · HOLD LOCKED",
+          "clipped": false,
+          "width": 221,
+          "available": 316
+        },
+        {
+          "text": "Clear · closes 12:58–14:32",
+          "clipped": false,
+          "width": 203,
+          "available": 316
+        },
+        {
+          "text": "OUTER REACH",
+          "clipped": false,
+          "width": 91,
+          "available": 316
+        },
+        {
+          "text": "Circle clear now",
+          "clipped": false,
+          "width": 125,
+          "available": 316
+        }
+      ],
+      "closed": false
+    },
+    {
+      "name": "before",
+      "clock": "00:01 / 22:00",
+      "view": "chart",
+      "lines": [
+        {
+          "text": "◆ NORTH PASSAGE · HOLD LOCKED",
+          "clipped": false,
+          "width": 221,
+          "available": 316
+        },
+        {
+          "text": "Clear · closes 12:58–14:32",
+          "clipped": false,
+          "width": 203,
+          "available": 316
+        },
+        {
+          "text": "OUTER REACH",
+          "clipped": false,
+          "width": 91,
+          "available": 316
+        },
+        {
+          "text": "Circle clear now",
+          "clipped": false,
+          "width": 125,
+          "available": 316
+        }
+      ],
+      "closed": false
+    },
+    {
+      "name": "restored",
+      "clock": "00:01 / 22:00",
+      "view": "chart",
+      "lines": [
+        {
+          "text": "◆ NORTH PASSAGE · HOLD LOCKED",
+          "clipped": false,
+          "width": 221,
+          "available": 316
+        },
+        {
+          "text": "Clear · closes 12:58–14:32",
+          "clipped": false,
+          "width": 203,
+          "available": 316
+        },
+        {
+          "text": "OUTER REACH",
+          "clipped": false,
+          "width": 91,
+          "available": 316
+        },
+        {
+          "text": "Circle clear now",
+          "clipped": false,
+          "width": 125,
+          "available": 316
+        }
+      ],
+      "closed": false
+    },
+    {
+      "name": "back",
+      "clock": "00:01 / 22:00",
+      "view": "exterior",
+      "lines": [
+        {
+          "text": "◆ NORTH PASSAGE · HOLD LOCKED",
+          "clipped": false,
+          "width": 221,
+          "available": 316
+        },
+        {
+          "text": "Clear · closes 12:58–14:32",
+          "clipped": false,
+          "width": 203,
+          "available": 316
+        },
+        {
+          "text": "OUTER REACH",
+          "clipped": false,
+          "width": 91,
+          "available": 316
+        },
+        {
+          "text": "Circle clear now",
+          "clipped": false,
+          "width": 125,
+          "available": 316
+        }
+      ],
+      "closed": false
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "passed": true
+}

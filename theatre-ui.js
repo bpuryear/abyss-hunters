@@ -2,7 +2,7 @@ import {dutyText} from './patrol-duty.js'
 import {returnState} from './review.js'
 import {laneReadout} from './watch-line.js'
 import {sailingBoard} from './weather-board.js'
-import {schedule,occupied,blocked} from './traffic.js'
+import {schedule,blocked} from './traffic.js'
 import {regions,vesselFor,periodOrder} from './regions.js'
 import {roster,status,available} from './breakwater.js'
 import {clock} from './operations.js'
@@ -46,10 +46,9 @@ export function renderUnits(s,focusId,$,act){
   if(t){
     if(b.report===assignment.task+'. Then clear '+t.main.name+'.')$('report').textContent=''
     const notice=$('traffic')
-    const outer=b.civilianCrossing&&t.diverted&&laneReadout(s,'alternate')
-    const closed=outer?!!outer.closed:occupied(t,s.time)
-    notice.classList.toggle('occupied',closed)
-    notice.firstElementChild.textContent=outer?outer.title+' · '+outer.text:t.main.name+(closed?' closed · '+clock(t.opens-s.time)+' left':s.time<t.closes?' shuts '+clock(t.closes)+'–'+clock(t.opens):' open · traffic clear')
+    const lane=laneReadout(s,t.diverted?'alternate':'main')
+    notice.classList.toggle('occupied',!!lane.closed)
+    notice.firstElementChild.textContent=lane.title+' · '+lane.text
     const to=t.diverted?t.main:t.alternate
     const change=act('switchLane')
     change.disabled=!!s.repairing
@@ -71,7 +70,7 @@ export function renderUnits(s,focusId,$,act){
   if(b.duty?.permit&&b.secured)task='Pilot booked · '+withdrawal(s)
   $('objective').textContent=task
   $('phase').textContent=s.single?(b.secured?'Step 2 of 2':'Step 1 of 2'):'Day '+b.c.turn+' / 5'
-  $('liveLeg').querySelector('p').textContent=task
+  $('liveLeg').querySelector('p').textContent=(s.single&&!b.duty?$('phase').textContent+' · ':'')+task
   $('progress').hidden=true
   $('count').textContent=b.secured?'Return ordered':b.rival+' assigned'
   const box=$('unitList')
@@ -112,7 +111,7 @@ export function withdrawal(s){
   const {goal:g,battle:b}=s
   if(s.single){
     const state=laneReadout(s,b.traffic.diverted?'alternate':'main')
-    if(state.closed)return state.title+' closed · '+state.text
+    if(state.closed)return state.title+(state.text.startsWith('Closed')?'':' closed')+' · '+state.text
   }
   if(blocked(s))return g.name+' closed · traffic clears in '+clock(b.traffic.opens-s.time)+' · alternate '+b.traffic.alternate.name
   const gap=Math.hypot(s.x-g.x,s.y-g.y)-g.radius

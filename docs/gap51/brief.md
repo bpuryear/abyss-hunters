@@ -1,5 +1,7 @@
 # Where Abyss loses the captain
 
+**[North passage at 13:58](../evidence/core127/reopen/838.jpg)** is closed. [One second earlier](../evidence/core127/reopen/837.jpg) it was clear. The [latest test](traffic-time.md) separates traffic, future closures and eligibility to hold. Check whether this survives a switch of views at 4×. The next risk is that a second conflict can require hovering.
+
 **Start at the [new title screen](../evidence/core126/play/home.jpg).** Open ocean tells you what starts running. The [first departure study](launch.md) follows Enter into the [exterior view](../evidence/core126/play/first.jpg). At 00:00 the game already says Blocked for a closure nearly 13 minutes away. Fix that ambiguity across both views before expanding the menu again.
 
 **One control now stays visible while inspecting another ship.** Compare [the old report](../evidence/core125/seaOld/open.jpg) and [the new one](../evidence/core125/sea/open.jpg). In [96 Sealed watches](steady-helm.md), Auto at 01:00 saved 45 checks and cost 51. Its effect depends entirely on the dispatch in this sample. Test the main encounter separately before drawing conclusions about the rest of the game.
