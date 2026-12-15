@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
+const audit=process.env.AUDIT==='1',baseline=process.env.BUILD?.endsWith('0.172.0.html')
 const exterior=process.env.EXTERIOR==='1'
 const out=process.env.OUT||'docs/evidence/core172/'+(exterior?'exterior':'play')
 await mkdir(out,{recursive:true})
@@ -54,7 +55,8 @@ try{
     const text=sel=>document.querySelector(sel).innerText
     const clock=text('#clock').slice(0,5)
     const [minute,second]=clock.split(':').map(Number)
-    return {clock,t:60*minute+second,depth:text('#depthVal'),helm:text('#helmColumn'),
+    const warning=document.querySelector('#clearance')
+    return {warning:warning.hidden?'':warning.innerText,hint:text('#hintText'),clock,t:60*minute+second,depth:text('#depthVal'),helm:text('#helmColumn'),
       alert:text('#aheadAlert'),cursor:text('#depthAhead div:last-child strong'),
       profile:[...document.querySelectorAll('#depthAhead output')].map(el=>el.innerText)}
   })
@@ -118,6 +120,27 @@ try{
         await shot('grounded')
       }
       log.checked++
+    }
+  }
+  if(audit){
+    if(!exterior){
+      await act('waypoint')
+      log.plot=await read()
+      assert.match(log.plot.hint,/preview W1/)
+      assert.equal(log.plot.t,due)
+      await shot('plot')
+    }
+    if(!baseline){
+      assert.match(log.approach.warning,/Grounding in 00:01/)
+      assert.match(log.grounded.warning,/Grounded/)
+      assert.doesNotMatch(log.grounded.hint,/scraping|Grounded/)
+      if(log.plot)assert.equal(log.plot.warning,log.grounded.warning)
+      const layout=await p.evaluate(()=>['#helmColumn','#depthAhead>div:last-child','#clearance'].map(sel=>{
+        const el=document.querySelector(sel)
+        return [sel,el.scrollWidth-el.clientWidth]
+      }))
+      log.overflow=layout
+      assert.ok(layout.every(([,n])=>n<=1),JSON.stringify(layout))
     }
   }
   assert.deepEqual(log.errors,[])

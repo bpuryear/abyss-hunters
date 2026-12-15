@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.173 · [Live warnings](WARNINGS173.md)** · Depth alerts have their own space above the chart. The profile states the keel offset. Regional traffic uses the vessel name on the chart, with Traffic as the roster label. No simulation or journal changes.
+
 **0.172 · [Hull clearance](CLEARANCE172.md)** · New regional departures use journal versions 35–38. The live boat, coast checks, pressure and forecasts share a 15-point hull footprint. The terrain mesh now follows regional grid boundaries.
 
 **0.171 · [Recent events](EVENTS171.md)** · The sidebar shares the Watch log timeline and links to the recorded depth at each event. Reports remain in their original journals.

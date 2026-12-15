@@ -699,7 +699,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     const goalY=gy-radius<54?gy+radius+22:gy-radius-13
     if(layout){
       reserve(gx,gy,Math.min(62,radius)+4)
-      note(0,gx,gy,(later?'STEP 2 · ':'')+stationLabel(g)+(draft?.goal?' · PROPOSED':'')+closure(traffic?.diverted),savedChart?small:sans,stationInk,{required:!!savedChart,vertical:goalY-gy-5,gap:radius+12,start:radius,side:gx<x?-1:1})
+      note(0,gx,gy,stationLabel(g)+(draft?.goal?' · PROPOSED':'')+closure(traffic?.diverted),savedChart?small:sans,stationInk,{required:!!savedChart,vertical:goalY-gy-5,gap:radius+12,start:radius,side:gx<x?-1:1})
     }else if(!mini&&traffic&&!s.battle.index){
       c.textAlign=traffic.diverted?'right':'left'
       label(stationLabel(g),gx,goalY+(goalY<gy?-19:0),gold,sans)
@@ -792,6 +792,8 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     const compact=historical&&!physical&&w<740
     const labels=[]
     for(const v of s.contacts){
+      const trafficName=s.battle?.reports166&&v.role==='Traffic'?vesselFor(s.battle.c,v.id)?.name:null
+      const callout=(trafficName??v.name).toUpperCase()
       let a=X(v.x)
       const b=Y(v.y),color=v.role==='Traffic'?mint:v.kind==='site'?'#f5c384':v.kind==='sub'?'#ffae96':'#bddeed'
       const selected=v.id===selectedId
@@ -816,7 +818,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       if(mini){
         if(bluewater&&selected){
           circle(a,b,7,cream)
-          const left=a>w/2,edge=a+(left?-10:10),text=v.name.toUpperCase()
+          const left=a>w/2,edge=a+(left?-10:10),text=callout
           let row=b
           if(trace.length){
             c.font=small
@@ -846,7 +848,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       }
       if(compact&&!layout){
         if(a<0||a>w||b<0||b>h)continue
-        const tag=v.name.toUpperCase()+(s.battle.withdrawnAt==null&&v.id===s.battle.assigned?' ◆':'')
+        const tag=callout+(s.battle.withdrawnAt==null&&v.id===s.battle.assigned?' ◆':'')
         const left=a<x
         const edge=left?Math.max(88,a-66):Math.min(w-88,a+66)
         const l=left?edge-78:edge
@@ -880,7 +882,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
         const dy=Math.abs(Math.cos(v.heading*Math.PI/180))*half+beam
         const hit={id:v.id,x:a,y:b,heading:v.heading,half,beam}
         const range=bluewater&&!compact&&!hull?' · '+(Math.hypot(v.x-s.x,v.y-s.y)/1000).toFixed(1)+' km':''
-        const tag=v.name.toUpperCase()+(hull?' · '+unit.length+' m':s.battle.withdrawnAt==null&&v.id===s.battle.assigned?' ◆':'')+range
+        const tag=callout+(hull?' · '+unit.length+' m':s.battle.withdrawnAt==null&&v.id===s.battle.assigned?' ◆':'')+range
         hits.push(hit)
         reserve(a,b,Math.max(19,dx),Math.max(19,dy))
         note(selected?2:4,a,b,tag,mono,selected?cream:color,{hit,side:a<x?-1:1,gap:Math.max(27,dx+10)})
@@ -893,7 +895,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
         const end=unit.length*scale/2
         const lx=a+Math.abs(Math.sin(v.heading*Math.PI/180))*end+unit.beam*scale/2+9
         c.textAlign='left'
-        const tag=v.name.toUpperCase()+' · '+unit.length+' m'
+        const tag=callout+' · '+unit.length+' m'
         label(tag,lx,b+4,color,small)
         hits.push({id:v.id,x:a,y:b,l:lx,r:lx+c.measureText(tag).width,ly:b,heading:v.heading,half:end,beam:unit.beam*scale/2})
         continue
@@ -924,7 +926,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       const left=v.role==='Traffic'&&a>105&&traffic&&a<X(traffic.main.x)+45||a>w-64||(a<x&&x-a<75&&Math.abs(b-y)<42)
       c.textAlign=left?'right':'left'
       const l=a+(left?-60:28)
-      const tag=s.battle?.assigned?v.name.toUpperCase()+(s.battle.withdrawnAt==null&&v.id===s.battle.assigned?' ◆':''):s.battle?s.battle.rival.toUpperCase():v.id
+      const tag=s.battle?.assigned?callout+(s.battle.withdrawnAt==null&&v.id===s.battle.assigned?' ◆':''):s.battle?s.battle.rival.toUpperCase():v.id
       if(!(s.operation?.leg===2&&v.id==='C02'))label(tag,left?l+30:l,b+5,selected?cream:color)
       hits.push({id:v.id,x:a,y:b,l,r:l+30,ly:b})
     }
@@ -981,7 +983,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       c.textAlign='center'
       if(convoyFocus&&s.battle.survey164)label('SABLE',x,y+24,mint,small)
       if(gx>=0&&gx<=w&&gy>=0&&gy<=h&&Math.hypot(gx-x,gy-y)>32){
-        const title=(later?'Step 2 · ':'')+g.name+' · '+(Math.hypot(g.x-s.x,g.y-s.y)/1000).toFixed(1)+' km'
+        const title=g.name+' · '+(Math.hypot(g.x-s.x,g.y-s.y)/1000).toFixed(1)+' km'
         c.font=small
         const margin=c.measureText(title).width/2+6
         label(title,Math.max(margin,Math.min(w-margin,gx)),gy-12,stationInk,small)
@@ -1095,7 +1097,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
         label('Forecast',52,row+5,mint,small)
         if(later){
           circle(142,row,5,gold,'#efad2c19')
-          label('Step 2',157,row+5,stationInk,small)
+          label('Exit',157,row+5,stationInk,small)
         }else{
           c.setLineDash([7,5])
           line(128,row,156,row,gold)

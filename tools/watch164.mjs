@@ -33,6 +33,14 @@ try{
   }
   const act=key=>click('[data-act='+key+']')
   await p.evaluate(()=>localStorage.setItem('options',JSON.stringify({assist:false})))
+  if(process.env.CHECK_LABELS)await p.addInitScript(()=>{
+    window.mapText=new Set()
+    const fill=CanvasRenderingContext2D.prototype.fillText
+    CanvasRenderingContext2D.prototype.fillText=function(label,...args){
+      if(this.canvas.id==='map')window.mapText.add(String(label))
+      return fill.call(this,label,...args)
+    }
+  })
   await p.reload()
   await act('ocean')
   await tick(250)
@@ -68,6 +76,28 @@ try{
   assert.equal(await count(),1)
   assert.match(await watch(),/your boat/i)
   await act('chart')
+  if(process.env.CHECK_LABELS){
+    await tick(300)
+    const name=await p.innerText('#unitList button span')
+    const labels=await p.evaluate(()=>Array.from(window.mapText))
+    log.labels={name,marks:labels.filter(x=>/VIKING|EXIT|STEP 2|TRANSIT/i.test(x))}
+    await shot('traffic')
+    assert.equal(await p.innerText('#unitList button strong'),'Traffic')
+    assert.ok(labels.some(x=>x.includes(name.toUpperCase())),name)
+    assert.ok(labels.every(x=>!/STEP 2|TRANSIT/i.test(x)))
+    assert.match(await p.innerText('[data-act=center]'),/Center on Sable/i)
+    await click('#unitList button')
+    await act('external')
+    await tick(500)
+    assert.match(await watch(),/your boat/i)
+    await act('foeCam')
+    await tick(300)
+    await shot('crossing')
+    log.trafficCamera=await watch()
+    assert.ok(log.trafficCamera.toLowerCase().includes(name.toLowerCase()))
+    await act('returnSable')
+    await act('chart')
+  }
   await click('#surveyStations [role=group] button:first-of-type')
   await tick(1000)
   assert.equal(await count(),1)

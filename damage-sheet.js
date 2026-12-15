@@ -285,7 +285,7 @@ function sheetHold(s){
       s.targetDepth>Math.min(limit,bottom)?'Unsafe depth order':''
     if(risk){
       const advice=s.battle.own.trim?'Trim locked · restore depth control':
-        bottom<=limit?'Ascend · local keel limit '+Math.floor(bottom)+' m':
+        bottom<=limit?'Max depth here '+Math.floor(bottom)+' m':
         'Ascend · current hull limit '+limit+' m'+(s.battle.pressure.load===1?' and falling':'')
       return `<div class="strainAlert"><strong>${risk} · ${advice}</strong>Forecasts include pressure and grounding at current orders.</div>`
     }

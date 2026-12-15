@@ -1,3 +1,4 @@
+import {depthNotice} from './depth-notice.js'
 import {reportEvent} from './report-events.js'
 import {watchView} from './watch-view.js'
 import {mountReports} from './report-desk166.js'
@@ -882,8 +883,10 @@ function refresh(){
   const commandLine=commandWatch(s)
   const projection=commandLine?.projection??forecast(s)
   const {warning}=projection
-  $('clearance').hidden=!warning||!!s.damage
-  if(warning)$('clearance').textContent=warning.name+' in '+clock(warning.t)+(s.battle?.strain?' · Max depth '+warning.limit+' m':' · Rise to '+warning.limit+' m or shallower')
+  const notice=depthNotice(s,warning,clock)
+  $('clearance').hidden=!notice
+  $('clearance').textContent=notice
+  const inlineDamage=notice?'':s.damage
   const remaining=distance()-s.goal.radius
   const eta=s.speed>0?Math.ceil(Math.max(0,remaining)/(s.speed*.514444)):null
   const arrival=eta==null?'—':clock(eta)
@@ -1019,7 +1022,7 @@ function refresh(){
     act('convoy').hidden=!b.convoy
     act('convoy').classList.toggle('active',!!observing)
     updateGroupWatch(b.convoy,!!observing&&external)
-    $('faults').textContent=(observing&&external?'SABLE / ':'')+ownStatus
+    $('faults').textContent=(external&&(observing||b.reports166)?'Sable · ':'')+ownStatus
     $('relay').hidden=s.goal.level===undefined
     if(!$('relay').hidden)relayDepth()
     $('liveLeg').hidden=!b.plan||!external
@@ -1044,10 +1047,10 @@ function refresh(){
   registerPanel.hidden=!!s.battle?.assigned
   if(!registerPanel.hidden)updateContacts()
   const recorded=updateRecent(s)
-  $('hintText').textContent=(paused?'PAUSED · Space to resume'+(s.damage?' · ':''):'')+(s.damage||
+  $('hintText').textContent=(paused?'PAUSED · Space to resume'+(inlineDamage?' · ':''):'')+(inlineDamage||
     (paused?'':external?'Drag to orbit   ·   Scroll to zoom':'Click to steer   ·   Drag to pan   ·   Scroll to zoom'))
-  if(s.single&&paused&&!external&&!s.damage)$('hintText').textContent='PAUSED · Click open water to preview heading · Space resumes'
-  if(external&&paused&&!s.damage)$('hintText').textContent=s.battle?'PAUSED · Space to resume':'PAUSED · '+instruction+'  [V] Chart'
+  if(s.single&&paused&&!external&&!inlineDamage)$('hintText').textContent='PAUSED · Click open water to preview heading · Space resumes'
+  if(external&&paused&&!inlineDamage)$('hintText').textContent=s.battle?'PAUSED · Space to resume':'PAUSED · '+instruction+'  [V] Chart'
   if(seeking)$('hintText').textContent=rate+'× · Running to next event · N to stop'
   if(paused&&stopReason){
     $('hintText').textContent=stopReason==='Drive heat'
@@ -1068,7 +1071,8 @@ function refresh(){
   act('compareCrews').hidden=!(paused&&!plotting&&!panel.open&&s.single&&
     s.battle.lastOwn===s.time&&!s.repairing&&!s.battle.patch?.remaining&&
     (support?.tone==='available'||support?.tone==='busy')&&condition(s.battle.own).flooding)
-  $('hint').classList.toggle('alarm',!!s.damage||paused)
+  $('hint').classList.toggle('alarm',!!inlineDamage||paused&&!!stopReason)
+  $('hint').classList.toggle('paused',paused)
   if(s.single){
     const via=!!s.battle.waypoint
     act('waypoint').textContent=plotting?'Cancel · Esc':via?'Move W1':'Add waypoint'
@@ -1159,7 +1163,7 @@ function routeOrders(b,projection){
   $('liveLeg').querySelector('p').textContent=detail
   $('eta').textContent=onStation?(offDepth?'Outside depth range':'On station'):!s.targetSpeed?(s.speed>0?'Slowing':'Stopped'):b.waypoint?.stop?(projection.stoppedAt?'At rest '+clock(s.time+projection.stoppedAt):'No stop by deadline'):projection.arrival?'ETA '+clock((s.single?s.time:0)+projection.arrival):projection.interruption??(b.bluewater?(b.guided?'Late at this speed':s.single?'No ETA':'Manual helm'):b.assigned?(s.deadline-s.time>360?'No entry in 6 min':b.guided?'Too late at current speed':'No entry before deadline'):s.deadline-s.time<=360?'No entry by relief':'No entry in 6 min')
   if(b.pressure&&projection.warning&&!projection.arrival&&!onStation&&!projection.stoppedAt)
-    $('eta').textContent=projection.warning.name
+    $('eta').textContent=b.pressure.grounded?'Grounded':projection.warning.name==='Seabed'?'Grounding risk':projection.warning.name
   if(b.current&&!s.speed&&!s.targetSpeed)$('eta').textContent=onStation?'Drifting inside':'Drifting'
   if(b.waypoint?.stop&&projection.stoppedAt&&!onStation){
     $('rangeGoal').textContent=''

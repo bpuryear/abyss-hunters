@@ -41,7 +41,13 @@ export function theatreSheet(c){
   <div class="ports">${area?'<button data-act="periods">Theatre chart</button>':''}${c.result?'':'<button data-act="refitTheatre">Refit · '+(spare?'1 day':'Defeat')+'</button>'}<button data-act="resetTheatre">New operation</button><button data-act="home">Title screen</button></div>`
 }
 export const currentUnit=s=>watchView(s).contacts.find(v=>v.id===s.battle.selected)
-export const subjectName=(s,id)=>s.battle?.convoy?.members.find(v=>v.id===id)?.name||watchView(s).contacts.find(v=>v.id===id)?.name.split(' · ').at(-1)||(s.battle?.survey164&&id&&id!=='Sable'?'Unknown contact':'Sable')
+export function subjectName(s,id){
+  const member=s.battle?.convoy?.members.find(v=>v.id===id)
+  if(member)return member.name
+  const contact=watchView(s).contacts.find(v=>v.id===id)
+  if(s.battle?.reports166&&contact?.role==='Traffic')return vesselFor(s.battle.c,id)?.name??'Traffic'
+  return contact?.name.split(' · ').at(-1)||(s.battle?.survey164&&id&&id!=='Sable'?'Unknown contact':'Sable')
+}
 export function renderUnits(s,focusId,$,act){
   s=watchView(s)
   const b=s.battle,selected=s.contacts.find(v=>v.id===b.selected)
@@ -101,11 +107,11 @@ export function renderUnits(s,focusId,$,act){
   }
   s.contacts.forEach((v,i)=>{
     const row=box.children[i]
-    const name=(b.withdrawnAt==null&&b.assigned===v.id?'◆ ':'')+v.name
+    const name=b.reports166&&v.role==='Traffic'?'Traffic':(b.withdrawnAt==null&&b.assigned===v.id?'◆ ':'')+v.name
     const role=vesselFor(b.c,v.id)?.name??v.role
     const distance=(Math.hypot(v.x-s.x,v.y-s.y)/1000).toFixed(2)+' km'
     const detail=b.offshore&&!v.loss?distance:status(v)
-    const title=b.offshore?v.name+' · '+status(v)+' · '+distance:''
+    const title=b.offshore?name+' · '+status(v)+' · '+distance:''
     const timer=row.children[2]
     const left=b.reportUntil?.[v.id]-s.time
     timer.hidden=!(left>0)
@@ -134,12 +140,12 @@ export function renderUnits(s,focusId,$,act){
     action.textContent=s.contacts.length?'Select a contact':'No contacts reported'
     return
   }
-  act('foeCam').textContent=selected.name
+  act('foeCam').textContent=b.reports166&&selected.role==='Traffic'?'Traffic':selected.name
   act('foeCam').classList.toggle('active',focusId===selected.id)
   const button=act('fire')
   button.disabled=!available(s,selected)
   button.textContent=b.pending?subjectName(s,b.committed)+' · '+clock(b.pending-s.time):
-    selected.role==='Traffic'?'Transit · observation only':
+    selected.role==='Traffic'?(b.reports166?'Traffic · observation only':'Transit · observation only'):
     selected.loss===2?selected.name+' · '+status(selected):
     selected.kind==='site'?(b.index===2?periodOrder(b.c)+' · Skeld':'Dark Coast only'):
     !b.ammo?'Torpedoes depleted':button.disabled?'Secondary objective disabled':'Fire torpedo · '+selected.name+' · '+b.ammo+' left'

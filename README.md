@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.173 · [Depth warnings and chart labels](docs/WARNINGS173.md)** · Grounding warnings stay visible while you plot. The chart names the crossing vessel. Home centers the chart on Sable.
+
 **0.172 · [Hull clearance](docs/CLEARANCE172.md)** · New Open ocean patrols check the whole width of Sable against the bottom. Press Y to inspect the forecast and change orders while paused.
 
 **0.171 · [Recent events](docs/EVENTS171.md)** · Click a timestamped event in the chart sidebar to review depth at that second. K opens the latest entry.

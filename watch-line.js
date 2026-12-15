@@ -125,7 +125,7 @@ export function updateWatchLine(s,$,act,follow,projection,commandLine,reset){
     const booked=s.battle.cargo?.reservedLane===lane
     const bothLocked=s.battle.cargo?.revisions&&!unlocked(s.battle)
     const locked=chosen&&!unlocked(s.battle)&&!timing&&!via
-    el.firstElementChild.textContent=(via?'W1 → ':chosen?'◆ ':'')+(via&&!eta?info.title.split(' ')[0]:info.title)+(locked?(s.battle.reports166?' · Step 2':' · Hold locked'):timing)
+    el.firstElementChild.textContent=(via?'W1 → ':chosen?'◆ ':'')+(via&&!eta?info.title.split(' ')[0]:info.title)+(locked&&!s.battle.reports166?' · Hold locked':timing)
     if(s.battle.duty?.handedAt||s.battle.traffic.main.hold!==s.battle.traffic.alternate.hold){
       const name=info.title.split(' ')[0]
       const duration=s.battle.traffic[lane].hold

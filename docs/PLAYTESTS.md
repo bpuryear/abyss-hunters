@@ -2078,3 +2078,7 @@ A current could pin the boat after a shore stop. Rolling the whole pose back blo
 ## 0.172 · Hull clearance and status
 
 [Reproduction, comparison and measurements](CLEARANCE172.md). The 1280 × 720 Norway dive advanced one second at a time. Forecast and first grounding agreed at 01:13. The independent exterior run exposed a false “All clear” when a dry hull was damaged. The revised test checks the exterior status after grounding. Both panels now agree with the helm. Independent review still found the actual point of contact hard to see. The 15-point check costs more time and can report contact early on slopes. All 905 tests passed, including legacy save replay and shoreline turn recovery.
+
+## 0.173 · Chart language and active warnings
+
+[Evidence and reproduction](WARNINGS173.md). The same Norway dive lost its grounding instruction in waypoint mode in 0.172. In 0.173 the instruction stayed visible while plotting. Independent readers found no warning collisions and no navigation label clipping. One noted that “resumes” wraps alone in the 1152 px pause prompt. The lower edge of the exterior contact button can still clip with the depth profile open. The first camera test expected chart selection to change the exterior view immediately. It remained on Sable by design. The revised test checked that behavior and used the explicit Traffic camera control before returning to Sable. The watch ran to 04:12. All 908 tests passed, and the offline smoke test reported no external requests or script errors. No new external video or M2 benchmark was available.

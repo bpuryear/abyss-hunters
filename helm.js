@@ -171,10 +171,10 @@ export function mountHelm(container,command){
       depthPanel.style.setProperty('--rated',toTape(limit))
       depthPanel.style.setProperty('--bottom',toTape(bottom))
       const gapLabel=clearance>0&&clearance<1?'<1':Math.floor(clearance)
-      gap.textContent=b.pressure.grounded?'Grounded':'Clear '+gapLabel+'m'
+      gap.textContent=b.pressure.grounded?'Grounded':'Under keel '+gapLabel+' m'
       gap.title='Seabed '+Math.round(floor)+' m · '+gapLabel+' m under keel. Red marks the bottom limit.'
       gap.classList.toggle('warning',clearance<10)
-      rating.textContent='Limit '+Math.floor(limit)+'m'
+      rating.textContent='Limit '+Math.floor(limit)+' m'
       rating.classList.toggle('warning',s.depth>limit||s.targetDepth>limit)
       stress.textContent='Stress '+Math.floor(load*100)+'%'
       stress.classList.toggle('warning',s.depth>limit||load>=.75)

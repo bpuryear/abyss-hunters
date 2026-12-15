@@ -21,7 +21,7 @@ export function mountOwnership(watch,center){
     const chartMode=!battle?'':remote?'observer':'own'
     if(center.dataset.mode!==chartMode){
       center.dataset.mode=chartMode
-      caption.textContent=!battle?'':remote?'Sable [Home]':'Your boat · Sable'
+      caption.textContent=!battle?'':remote?'Sable [Home]':'Center on Sable'
       const hint=battle?'Follow your boat, Sable (Home). Orders always go to Sable.':title
       center.title=hint
       center.setAttribute('aria-label',hint)

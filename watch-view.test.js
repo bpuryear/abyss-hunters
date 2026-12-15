@@ -44,3 +44,11 @@ test('an undisclosed roster clears stale rows, camera and detail labels',()=>{
   assert.equal(el('foeCam').textContent,'No contact selected')
   assert.equal(el('fire').textContent,'No contacts reported')
 })
+
+test('a public crossing vessel uses the same name on camera as in the fleet list',()=>{
+  const s=startEncounter(1987,false,0,true,'ocean172-2','manual')
+  const ship=s.contacts.find(v=>v.role==='Traffic')
+  assert.equal(subjectName(s,ship.id),'Royal Viking Star')
+  assert.equal(ship.name,'Transit')
+  assert.equal(subjectName(s,s.battle.assigned),'Unknown contact')
+})

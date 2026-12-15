@@ -11,8 +11,8 @@ export function mountAhead(panel,toggle,refresh){
   panel.innerHTML=`<div><strong>Depth forecast</strong><span id="aheadEnd"></span>
     <small>Least clearance</small><b></b><span id="aheadAlert"></span></div>
     <div id="aheadGraph" tabindex="0" role="slider" aria-label="Time ahead" aria-valuemin="0"></div>
-    <div><strong></strong><span>Keel <output></output></span><span>Seabed <output></output></span>
-    <span>Clearance <output></output></span><span title="Maximum keel depth before hull stress builds">Keel limit <output></output></span></div>`
+    <div><strong></strong><span>Keel (+${keel} m) <output></output></span><span>Seabed <output></output></span>
+    <span>Clearance <output></output></span><span title="Hull stress starts below this helm depth. The dashed line shows the corresponding keel depth.">Hull limit <output></output></span></div>`
   const graph=panel.querySelector('#aheadGraph'),minimum=panel.querySelector('b')
   const stamp=panel.querySelector('div:last-child strong'),alert=panel.querySelector('#aheadAlert')
   const fields=panel.querySelectorAll('output')
@@ -20,7 +20,7 @@ export function mountAhead(panel,toggle,refresh){
   function select(i){
     index=i
     const p=points[i]
-    const values=[metres(p.depth+keel),metres(p.floor),gap(p.clearance),metres(p.limit+keel)]
+    const values=[metres(p.depth+keel),metres(p.floor),gap(p.clearance),metres(p.limit)]
     stamp.textContent=time(p.t)+' · Depth '+metres(p.depth)
     fields.forEach((el,j)=>el.textContent=values[j])
     graph.setAttribute('aria-valuenow',p.t)

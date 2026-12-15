@@ -1,0 +1,78 @@
+{
+  "viewport": {
+    "width": 1152,
+    "height": 720
+  },
+  "sha256": "c5099e9f0174572e9e112fd011cf21b313f0811f60e16e0622dbe6902106ad96",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "approach",
+    "grounded"
+  ],
+  "errors": [],
+  "ordered": {
+    "warning": "Grounding in 01:13 · Max depth 110 m",
+    "hint": "PAUSED · Click open water to preview heading · Space resumes",
+    "clock": "00:00",
+    "t": 0,
+    "depth": "38 m",
+    "helm": "Under keel 62 m\nLimit 165 m\nStress 0%",
+    "alert": "Grounding · +1:13",
+    "cursor": "+1:13 · Depth 111 m",
+    "profile": [
+      "116 m",
+      "116 m",
+      "0 m",
+      "164 m"
+    ]
+  },
+  "predicted": 73,
+  "approach": {
+    "warning": "Grounding in 00:01 · Max depth 110 m",
+    "hint": "PAUSED · Space to resume",
+    "clock": "01:12",
+    "t": 72,
+    "depth": "110 m",
+    "helm": "Under keel <1 m\nLimit 165 m\nStress 0%",
+    "alert": "Grounding · +0:01",
+    "cursor": "+0:01 · Depth 111 m",
+    "profile": [
+      "116 m",
+      "116 m",
+      "0 m",
+      "164 m"
+    ]
+  },
+  "grounded": {
+    "warning": "Grounded · Order a shallower depth",
+    "hint": "PAUSED · Space to resume",
+    "clock": "01:13",
+    "t": 73,
+    "depth": "111 m",
+    "helm": "Grounded\nLimit 164 m\nStress 0%",
+    "alert": "Grounding · Now",
+    "cursor": "Now · Depth 111 m",
+    "profile": [
+      "116 m",
+      "116 m",
+      "0 m",
+      "164 m"
+    ]
+  },
+  "status": "YOUR BOAT · SABLEVIEW 273° W\nDamaged · Length 85 m",
+  "overflow": [
+    [
+      "#helmColumn",
+      0
+    ],
+    [
+      "#depthAhead>div:last-child",
+      0
+    ],
+    [
+      "#clearance",
+      0
+    ]
+  ],
+  "passed": true
+}
