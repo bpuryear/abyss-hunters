@@ -67,3 +67,21 @@ Run `/usr/bin/python3 -B tools/geography/test_signed_grid.py` for synthetic cove
 ```
 
 The output retains negative depths, land heights, true zeros and missing cells separately. Nearest-neighbour sampling preserves input values but can miss features smaller than a cell. The 500 m spacing controls output dimensions only. A validation run on the legacy 20 arcminute sample produced 360 × 260 cells ranging from −2,687.438 to +768.312 m. Its unknown edition and vertical datum preclude gameplay use. No grid is included or activated in this build.
+
+## Depth practice · 0.163
+
+From **Scenario setup → Area chart → Depth practice**, run the boat across a synthetic terrain section. Choose a depth of 20 m before the central ridge or leave the original 80 m order in place to see how grounding changes the crossing. For a pressure comparison, reset, stop and order 195 m. Select Northern gap to try a route with incomplete coverage. The reset and section controls restart the practice boat. Return to plan or Escape discards practice and preserves the original setup.
+
+The [previous chart](evidence/core163/baseline/area.jpg) offered only broad regional depth bands. The [new chart](evidence/core163/area.jpg) opens a separate [practice view](evidence/core163/start.jpg). Coarse bands cannot answer whether a boat will clear a ridge. The practice view uses a signed synthetic grid at 50 m spacing, with a 70 m hull interval and 5 m keel offset. The plot exaggerates vertical distance by two. Orders stay in effect after bottom contact, so a continuing dive can keep damaging the hull. The boat changes depth by up to 2 m per simulated second in this exercise. Speed changes are immediate. These are simplified controls for a fixed east–west crossing.
+
+The sampler checks both tips and every grid centre line under the hull. Along an east–west cut, bilinear elevation is linear between those lines. A high point between bow and stern therefore cannot disappear between probes. At 12 kn the hull moves about 6.2 m per second, so consecutive hull intervals overlap. Missing coverage, land or water too shallow for a surfaced hull stop movement. The selected direction must change before the boat can move clear. This method applies to an axis-aligned section. General free steering, imported production charts and save migration remain open.
+
+The procedural patrol still uses its existing depth shortcut. The practice path feeds a checked water column to the same pressure and hull-loss calculation and bypasses that shortcut. Practice has no crew damage ledger, patrol persistence, audio or 3D renderer. The independent review found that a distance heading clipped the shore and restarting from zero speed erased the boundary warning. The revised view moves the heading, retains the warning through stationary ticks and pauses on a hidden document.
+
+### Offline grid checks
+
+Use `/usr/bin/python3 tools/geography/pack_grid.py /tmp/norway.tif /tmp/norway.json` on an independently verified regional tile from the importer. The packer checks projection, frame, units, registration, metadata and source hash format, and caps output at 2,340,000 cells. Review edition, datum, rights and the source digest independently. The game does not load arbitrary files. The test path uses JSON null for missing cells and restores them to NaN before interpolation. Run `/usr/bin/python3 -B -m unittest discover -s tools/geography` for a synthetic GeoTIFF through projection, packing and the JS sampler, plus rejection tests.
+
+### Browser controls
+
+Run `npm run offline`, then `node tools/shelf163.mjs` for [the trace](evidence/core163/report.json). Regenerate the comparison with `BASELINE=1 BUILD=../Abyss-0.162.0.html node tools/shelf163.mjs`. The controlled browser clock exercises pause, single step, speed, ordering depth, reversing after a stop and launching the original plan. Compare [grounding](evidence/core163/scrape.jpg), [pressure](evidence/core163/stress.jpg), [missing data](evidence/core163/gap.jpg) and [the shallow boundary](evidence/core163/coast.jpg). These are scripted runs, with human comprehension and target hardware performance still unverified.

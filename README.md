@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.163 · [Depth practice](docs/GEOGRAPHY.md#depth-practice--0163)** · Scenario setup → Area chart → Depth practice. Change speed and depth while crossing a synthetic bank. Compare pressure stress with keel clearance. Escape restores the plan.
+
 **0.162 · [Regional depth atlas](docs/GEOGRAPHY.md)** · Scenario setup → Norwegian Sea · 1987 · Area chart. Compare four regional charts. Escape restores the plan. Modern Natural Earth bands provide context only. Local depths remain simulated.
 
 **0.161 · [Boat sounds](docs/gap51/listening161.md)** · In Open ocean press U to emphasize the hull, machinery or water. Watch stress, leaks and pumping while keeping the helm. The arrow switches sides. Escape closes the monitor and restores the mix.

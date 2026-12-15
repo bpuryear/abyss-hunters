@@ -6,7 +6,7 @@ export function newPressure(){
   return {load:0,grounded:false}
 }
 
-const hullLimit=s=>125+Math.floor(.4*s.hull)
+export const hullLimit=s=>125+Math.floor(.4*s.hull)
 const sections=['drive','helm','trim']
 export const wearLimit=10
 
@@ -49,10 +49,16 @@ export function stepPressure(s){
   if(!p)return ''
   // Outside banks, the minimum possible floor is 264 - 115 - 4 m.
   // Avoid three noise evaluations per forecast tick in clear shallow water.
-  const limit=hullLimit(s)
   const nearBed=s.depth>145-keel||s.hazards?.some(b=>
     s.depth>b.limit&&(s.x-b.x)**2+(s.y-b.y)**2<=(b.radius+Math.max(600,b.radius)+35)**2)
-  const column=nearBed?waterColumn(s):null
+  return applyPressure(s,nearBed?waterColumn(s):null)
+}
+
+// Signed terrain supplies its own checked column. Only the procedural
+// caller above may infer clear water from the minimum open-ocean depth.
+export function applyPressure(s,column){
+  const p=s.battle.pressure
+  const limit=hullLimit(s)
   const clearance=column?.clearance??Infinity
   p.grounded=clearance<0
   let cost=0

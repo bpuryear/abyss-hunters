@@ -1,0 +1,39 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "9c3519c4997de1687eab117e627772e15eb99eb8da6b44bcc7b60974867132f0",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "area",
+    "start",
+    "scrape",
+    "stress",
+    "gap",
+    "coast",
+    "underway"
+  ],
+  "errors": [],
+  "start": {
+    "stats": "Time\n0 s\nDepth\n80.0 m\nKeel clear\n129.0 m\nStress\n0%\nHull\nSound",
+    "message": "Gold shows the boat. White shows ordered depth. Rise before the bank."
+  },
+  "scrape": {
+    "stats": "Time\n82 s\nDepth\n30.5 m\nKeel clear\n0.0 m\nStress\n0%\nHull\nStrained",
+    "message": "Keel scraping bottom. Order a shallower depth."
+  },
+  "stress": {
+    "stats": "Time\n121 s\nDepth\n195.0 m\nKeel clear\n14.0 m\nStress\n79%\nHull\nSound",
+    "message": "Beyond hull limit. Pressure stress rising."
+  },
+  "gap": {
+    "stats": "Time\n112 s\nDepth\n10.0 m\nKeel clear\n74.2 m\nStress\n0%\nHull\nSound",
+    "message": "Unknown coverage · Select Astern to move clear."
+  },
+  "coast": {
+    "stats": "Time\n195 s\nDepth\n0.0 m\nKeel clear\n0.3 m\nStress\n0%\nHull\nSound",
+    "message": "Too shallow · Select Astern to move clear."
+  },
+  "passed": true
+}

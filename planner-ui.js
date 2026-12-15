@@ -1,3 +1,4 @@
+import {depthPractice} from './shelf-ui.js'
 import {regionalChart} from './regional-chart.js'
 import {drawDeparture,featuredOcean,isWatch} from './ocean-choice.js'
 import './planner-duty.css'
@@ -20,6 +21,7 @@ export function chooseEncounter(show,launch){
     :{slot:false,outer:chosenOuter,helm:chosenHelm}
   show('Plan single battle',`<div id="planner">
     <div class="planStamp"><button id="areaMap" aria-expanded="false" aria-controls="areaSheet">Norwegian Sea · 1987 · Area chart</button>
+      <button id="practiceDepth" hidden>Depth practice</button>
       <span class="planScale" role="group" aria-label="Scenario">
         <span>Scenario</span>
         <button data-size="ocean">Open ocean</button>
@@ -78,10 +80,28 @@ export function chooseEncounter(show,launch){
   const get=q=>root.querySelector(q)
   const field=get('#encounterNumber'),go=get('[data-act=launchPlan]')
   const map=get('#areaMap'),sheet=get('#areaSheet')
+  const practice=get('#practiceDepth')
+  let endPractice
+  function leavePractice(){
+    endPractice?.()
+    endPractice=null
+  }
+  practice.onclick=()=>{
+    const open=!get('#shelf')
+    practice.textContent=open?'Area chart':'Depth practice'
+    root.previousElementSibling.textContent=open?'Depth practice':'Regional depth atlas'
+    if(open)endPractice=depthPractice(sheet)
+    else{
+      leavePractice()
+      regionalChart(sheet,size==='ocean'&&kelda?1:0)
+    }
+  }
   let planTitle
   map.onclick=()=>{
     const opening=sheet.hidden
     sheet.hidden=!opening
+    practice.hidden=!opening
+    practice.textContent='Depth practice'
     map.setAttribute('aria-expanded',String(opening))
     map.textContent=opening?'← Return to plan':'Norwegian Sea · 1987 · Area chart'
     if(opening){
@@ -89,6 +109,7 @@ export function chooseEncounter(show,launch){
       root.previousElementSibling.textContent='Regional depth atlas'
       regionalChart(sheet,size==='ocean'&&kelda?1:0)
     }else{
+      leavePractice()
       root.previousElementSibling.textContent=planTitle
       sheet.replaceChildren()
     }

@@ -1,5 +1,7 @@
 # Open risks
 
+- 0.163 depth practice is a synthetic east–west profile. Practice resets on leaving and shares only pressure and hull loss with patrols. It does not enable signed terrain in free-steering play.
+
 - 0.162 uses generalized modern depth bands on regional maps only. The departure stays in Norway when browsing other sheets. Local seabeds remain fictional. Imported signed grids need verified provenance, coverage and shallow-water collision handling before gameplay use.
 
 - 0.161 monitors Sable only in pressure-enabled Open ocean sessions. Captions describe current conditions. Brief events between frames at high compression may be missed. The panel can obscure chart symbols on either side. Use the arrow or U. Audio recognition and comfort on real speakers remain unverified.

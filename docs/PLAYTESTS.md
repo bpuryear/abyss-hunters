@@ -2038,3 +2038,7 @@ A second simulation probe used 128 new Sealed starts. Among 62 eligible, the var
 ## 0.162 · Regional depth atlas
 
 [Chart study and limitations](GEOGRAPHY.md). All 795 Node cases and three GDAL importer tests passed. Production build and standalone succeeded with zero external requests or script errors in the standalone check. Browser runs at [1280 × 720](evidence/core162/report.json) and [1440 × 900](evidence/core162/wide.json) exercised region tabs, exact band counts, both departure markers, heading and option restoration, historical registers and launching a patrol. Independent review caught the year and heading regression. A pixel count check led to trimming unused legend entries. No performance or real-world depth accuracy claim.
+
+## 0.163 · Depth practice
+
+[Terrain study](GEOGRAPHY.md#depth-practice--0163). All 805 Node cases and seven geography tests passed, including a GeoTIFF through the JavaScript sampler. Production build and standalone succeeded with zero external requests or script errors in the standalone check. [1280 × 720](evidence/core163/report.json) and [1152 × 720](evidence/core163/narrow.json) browser runs observed zero clearance and zero stress on the bank, then 14 m clearance with 79% stress in the separate stationary dive. Both halted before missing cells and shallow shoreline, backed away from the gap and launched after returning to the plan. The revised heading clears the hill. Time compression is tested with a controlled browser clock. No free-steering terrain or M2 performance claim.
