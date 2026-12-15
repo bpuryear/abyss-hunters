@@ -1241,3 +1241,5 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
   #damageSheet[data-deck=support] .detailRow button{padding-block:4px}
   #damageSheet[data-deck=support] .pumpPanel{margin-block:1px;padding-block:3px}
 }
+#review #waitJump{float:right;width:auto;margin:-5px 0 0;padding:3px 6px;border:1px solid #74644f;background:transparent;color:#74351e;box-shadow:none;font:600 13px/1.15 var(--display)}
+#review #waitJump:is(:hover,:focus-visible){background:#74351e;color:white}

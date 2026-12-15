@@ -1590,3 +1590,23 @@ node tools/world-gap51.mjs --crossing --outer
 node tools/decision-gap51.mjs
 python3 tools/study52.py
 ```
+
+## 0.97 · Closed passage waits
+
+The [results](gap51/routing.md) cover 2,304 automated runs. Both median waits were zero in every comparison, so the promised reduction was unproven. No route tuning. A reviewer mistook the [first duration](evidence/core97/early/1280-wait.png) for clock time. Compare the [previous debrief](evidence/core97/before/1024-final.png) with the [revised log](evidence/core97/1024-wait.png). It names the remaining closure after the convoy leaves. Nearby chart markers can still overlap.
+
+A reconstructed end save for encounter 385 exercises the last second and review controls at 1024×600 and 1280×720. [Browser results](evidence/core97/review.json), [hold resets](evidence/core97/hold.json) and [checks](evidence/core97/checks.txt). Human usability and M2 performance remain unverified. Baseline capture requires the previous standalone file.
+
+```sh
+for block in diagnosis comparison replication; do node tools/routes97.mjs "$block" >"/tmp/$block.json"; done
+node tools/parity42.mjs >/tmp/par97
+cmp /tmp/par97 docs/evidence/core42/parity.json
+npm test
+npm run build
+npm run offline
+node tools/standalone.js
+BASELINE=1 BUILD=../Abyss-0.96.0.html OUT=/tmp/base97 node tools/wait97.mjs
+OUT=/tmp/wait97f node tools/wait97.mjs
+OUT=/tmp/hold97 node tools/hold85.mjs
+python3 tools/study52.py
+```

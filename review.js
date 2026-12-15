@@ -55,6 +55,22 @@ export function holdLosses(frames){
   return losses
 }
 
+// Review frames sample the end of each second, including the final tick.
+// A closed passage on the other side of the map is not time spent waiting.
+export function passageWaits(frames){
+  const waits=[]
+  for(let i=1;i<frames.length;i++){
+    const f=frames[i]
+    if(f.passage!=='Closed'||!(Math.hypot(f.x-f.gx,f.y-f.gy)<=f.radius))continue
+    const prior=waits.at(-1)
+    if(prior?.end===i-1&&prior.gate===f.gate&&f.time===frames[i-1].time+1){
+      prior.end=i
+      prior.seconds++
+    }else waits.push({start:i,end:i,gate:f.gate,seconds:1})
+  }
+  return waits
+}
+
 export function outcomeLine(s,frames){
   const last=frames.at(-1)
   if(s.result==='win')return 'Mission complete. Sable cleared '+last.gate+' after '+last.hold+' consecutive seconds.'
@@ -81,7 +97,7 @@ export function reviewMarkup(s,frames,departure=''){
         <div><span>01 &nbsp; ${s.battle.rival}</span><b>${last.secure?'Complete · '+clock(last.secure):'Incomplete'}</b></div>
         <div><span>02 &nbsp; ${last.gate}</span><b>${won?'Clear · '+clock(last.time):!last.secure?'Locked':'Best hold · '+best+'/'+s.goal.hold+' s'}</b></div>
         <div><span>Repair kits left</span><b>${s.repairs}</b></div>
-        <h3>Watch log</h3>
+        <h3>Watch log <button id="waitJump" hidden title="Jump to the longest wait inside a closed passage"></button></h3>
         <div id="reviewLog"></div>
       </div>
     </div>
@@ -92,6 +108,8 @@ export function reviewMarkup(s,frames,departure=''){
       <button data-review="next">Next event ›</button></div>
   </section>`
 }
+
+const waitDuration=seconds=>seconds<60?seconds+'s':Math.floor(seconds/60)+'m '+String(seconds%60).padStart(2,'0')+'s'
 
 export function bindReview(panel,frames){
   const get=id=>panel.querySelector('#'+id),slider=get('reviewTime')
@@ -133,6 +151,17 @@ export function bindReview(panel,frames){
       },1000)
     }
   }
+  const waits=passageWaits(frames)
+  const starts=new Map(waits.map(w=>[w.start,w]))
+  const exits=new Map(waits.map(w=>[w.end+1,w]))
+  if(waits.length){
+    const longest=waits.reduce((a,b)=>a.seconds>=b.seconds?a:b)
+    const jump=get('waitJump')
+    jump.hidden=false
+    jump.textContent=waits.length===1?'Review '+waitDuration(longest.seconds)+' wait ›':
+      'Total wait '+waitDuration(waits.reduce((sum,w)=>sum+w.seconds,0))+' · Longest ›'
+    jump.onclick=()=>select(longest.start)
+  }
   frames.forEach((f,i)=>{
     const prev=frames[i-1],notes=[]
     if(!i)notes.push('Under way')
@@ -145,7 +174,14 @@ export function bindReview(panel,frames){
     if(prev)f.completed.forEach((done,j)=>{if(done&&!prev.completed[j])notes.push(workrooms[j]+' complete')})
     if(f.convoy)notes.push(f.convoy)
     if(f.outerTraffic&&!prev?.outerTraffic)notes.push(f.outerTraffic+' entering Outer reach')
-    if(!f.outerTraffic&&prev?.outerTraffic)notes.push('Convoy traffic clear of Outer reach')
+    if(!f.outerTraffic&&prev?.outerTraffic)notes.push(
+      f.alternate&&f.passage==='Closed'&&!f.trafficClosed?'Convoy clear · Tern holds Outer reach':'Convoy traffic clear of Outer reach')
+    const exit=exits.get(i),wait=starts.get(i)
+    if(exit){
+      const left=exit.gate!==f.gate||Math.hypot(f.x-f.gx,f.y-f.gy)>f.radius
+      notes.push(left?'Left '+exit.gate:exit.gate+' reopened')
+    }
+    if(wait)notes.push('Inside closed '+wait.gate+' · '+waitDuration(wait.seconds))
     if(f.patch)notes.push('Patch complete')
     if(prev?.repair===1&&!f.repair&&f.status!=='Lost')notes.push('Repair complete')
     const loss=byIndex.get(i)

@@ -1,5 +1,7 @@
 # The next decision for Project Abyss
 
+**0.96 findings** · The [0.97 comparison](routing.md) now covers the scripted portion of the first priority below. The waiting criterion failed. Human evaluation remains open.
+
 **Test whether the player changes course for a reason they can explain.** Forty-five version increments after our first study, Abyss gives the captain more control over a journey. The original automated crew still gets exactly the same results in Open ocean. The next investment should go into how an encounter unfolds.
 
 The [Cold Waters study](cold-waters.md) makes the case for varied assignments and consequential decisions. The [Sea Power study](sea-power.md) shows why the chart and the scene need to agree while a player inspects a changing situation. For Abyss the common test is one boat, one journey and one credible reason to revise a plan. Fleet command and more campaign content can wait.

@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.97 · Watch log** · After a crossing, select **Review wait** with the displayed duration to jump to the longest stretch spent inside a closed passage. Read the [matched route trials](docs/gap51/routing.md).
+
 **0.96 · Convoy crossing** · Press **↓**, then **Enter** from the default title selection for a random crossing. Start paused with standard crew and Outer reach selected. **Space** runs the clock and **N** advances to the next event. Read the [updated competitive findings](docs/gap51/current.md) and [verification](docs/PLAYTESTS.md#096--random-crossing).
 
 **Plan battle → Passage trial** opens The Late Crossing, a turn-based design experiment separate from the real-time encounter. Read the [competitive study](docs/gap51/roadmap.md) and [test notes](docs/gap51/trial.md).

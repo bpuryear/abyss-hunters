@@ -1,0 +1,85 @@
+{
+  "sha256": "8a3fcd19f8e3e1244f9546977ba56279dd77eb92d27afe5b2d03155220f7a5b0",
+  "chromium": "156.0.8078.79",
+  "cases": [
+    {
+      "name": "timeout",
+      "key": "final",
+      "width": 1280,
+      "height": 720,
+      "selected": "Selected · 22:00\n38 m\nWater 44% · Rising\nHigh · depth locked\nOuter reach · 2543 m outside",
+      "reason": "Sable finished 2543 m outside the return circle.",
+      "index": 1320,
+      "overflow": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "timeout",
+      "key": "before",
+      "width": 1280,
+      "height": 720,
+      "selected": "Selected · 16:11\n38 m\nWater 0%\nAll clear\nNorth passage · 3/12 s",
+      "reason": "Sable finished 2543 m outside the return circle.",
+      "index": 971,
+      "overflow": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "timeout",
+      "key": "reset",
+      "width": 1280,
+      "height": 720,
+      "selected": "Selected · 16:16\n38 m\nWater 0%\nAll clear\nNorth passage · 8 s → 0 s",
+      "reason": "Sable finished 2543 m outside the return circle.",
+      "index": 976,
+      "overflow": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "win",
+      "key": "final",
+      "width": 1280,
+      "height": 720,
+      "selected": "Selected · 16:29\n38 m\nWater 0%\nAll clear\nNorth passage · 12/12 s",
+      "reason": "Mission complete. Sable cleared North passage after 12 consecutive seconds.",
+      "index": 989,
+      "overflow": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "win",
+      "key": "before",
+      "width": 1280,
+      "height": 720,
+      "selected": "Selected · 16:11\n38 m\nWater 0%\nAll clear\nNorth passage · 3/12 s",
+      "reason": "Mission complete. Sable cleared North passage after 12 consecutive seconds.",
+      "index": 971,
+      "overflow": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "win",
+      "key": "reset",
+      "width": 1280,
+      "height": 720,
+      "selected": "Selected · 16:16\n38 m\nWater 0%\nAll clear\nNorth passage · 8 s → 0 s",
+      "reason": "Mission complete. Sable cleared North passage after 12 consecutive seconds.",
+      "index": 976,
+      "overflow": [
+        0,
+        0
+      ]
+    }
+  ],
+  "errors": []
+}

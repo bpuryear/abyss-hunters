@@ -3,7 +3,7 @@ from pathlib import Path
 import base64, re, subprocess, html
 
 source = Path("docs/gap51")
-chapters = dict(current="Findings",roadmap="Roadmap", **{"cold-waters":"Cold Waters","sea-power":"Sea Power"},
+chapters = dict(routing="Route test",current="Findings",roadmap="Roadmap", **{"cold-waters":"Cold Waters","sea-power":"Sea Power"},
                 interface="Interface", playthrough="Walkthrough", decisions="Decisions",
                 world="World", trial="Passage trial")
 images = {}
@@ -14,9 +14,10 @@ def link(match):
         return match.group()
     if path.endswith(".md") and path[:-3] in chapters:
         return f"[{name}](#{path[:-3]})"
-    if path.startswith("../evidence/core96/") and path.endswith(".json"):
+    if path == "../evidence/core97/protocol.md" or (path.startswith(("../evidence/core96/", "../evidence/core97/")) and path.endswith(".json")):
         data=base64.b64encode((source/path).read_bytes()).decode()
-        return f'<a download="{Path(path).name}" href="data:application/json;base64,{data}">{html.escape(name)}</a>'
+        mime="text/plain" if path.endswith(".md") else "application/json"
+        return f'<a download="{Path(path).name}" href="data:{mime};base64,{data}">{html.escape(name)}</a>'
     if path.endswith(".png"):
         images.setdefault(path, "frame"+str(len(images)))
         return f"[{name}](#{images[path]})"
@@ -52,5 +53,5 @@ output.append("</main></html>")
 page = ''.join(output)
 for target in re.findall('href="#([^"]+)"',page):
     assert f'id="{target}"' in page, target
-Path('../Abyss-Study-0.96.html').write_text(page)
+Path('../Abyss-Study-0.97.html').write_text(page)
 print(len(chapters),"chapters",len(images),"captures")
