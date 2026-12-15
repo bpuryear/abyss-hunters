@@ -624,6 +624,9 @@ function refresh(){
   if(seeking)$('hintText').textContent=rate+'× · Running to next event · N to stop'
   if(paused&&stopReason)$('hintText').textContent='PAUSED · '+incidentText(stopReason)
   $('inspectConvoy').hidden=!(paused&&!plotting&&!(external&&focusId==='G2')&&stopReason&&stopReason===convoyEvent(s.battle?.convoy,s.time))
+  act('compareCrews').hidden=!(paused&&!plotting&&!panel.open&&s.single&&
+    s.battle.lastOwn===s.time&&!s.repairing&&!s.battle.patch?.remaining&&
+    (support?.tone==='available'||support?.tone==='busy')&&condition(s.battle.own).flooding)
   $('hint').classList.toggle('alarm',!!s.damage||paused)
   if(s.single){
     const via=!!s.battle.waypoint
@@ -1225,6 +1228,7 @@ const actions={
     refreshSheet(sheet,s,!paused)
     refresh()
   },
+  compareCrews:()=>actions.damage(),
   inspectHullDamage:()=>actions.damage(),
   supportDeck:()=>actions.damage('support'),
   damage:(deck='main')=>{
@@ -1243,7 +1247,7 @@ const actions={
     })
   },
   patch:()=>{if(order(s,'patch')){stopReason='';sound.cue('crewStart');processCrew()}refresh()},
-  declinePatch:()=>{if(order(s,'declinePatch'))stopReason='';refresh()},
+  declinePatch:()=>{if(order(s,'declinePatch'))stopReason='Patch saved for a later breach';refresh()},
   pump:()=>{order(s,'pump');refresh()},
   repair:()=>{
     if(s.battle&&floodRisk(s)){
@@ -1533,7 +1537,7 @@ function tick(){
       // Preserve the entire decision window after manually compressed play.
       if(s.battle.lastOwn===s.time){cancelSeek();rate=1}
       paused=true;acc=0
-      stopReason=s.battle.lastOwn===s.time?'Sable hit · D for damage control':supportEvent?s.log[0]:'Crew clear · '+waterReadout(s.battle.own).summary
+      stopReason=s.battle.lastOwn===s.time?'Sable hit · D for damage control':supportEvent?s.log[0]:'Main crew clear · '+waterReadout(s.battle.own).summary
     }
     if(prefs.assist&&s.battle.drive?.cooldown===60){paused=true;acc=0;stopReason='Drive overheated · cooling'}
     if(station&&!photo)direct()

@@ -45,12 +45,12 @@ try{
    await click('nextEvent')
    await p.waitForSelector('[data-act=pause].active')
    console.log(await p.innerText('#clock'),await p.innerText('#crewCall'))
-   for(let i=0;i<3&&!(await p.innerText('#crewTask')).includes('Crew clear');i++){
+   for(let i=0;i<3&&!(await p.innerText('#crewTask')).includes('Main crew clear');i++){
      await click('nextEvent')
      await p.waitForSelector('[data-act=pause].active')
      console.log(await p.innerText('#clock'),await p.innerText('#crewCall'))
    }
-   assert.match(await p.innerText('#crewTask'),/Crew clear/)
+   assert.match(await p.innerText('#crewTask'),/Main crew clear/)
    assert.equal(await p.inputValue('#speed'),speed)
    await click('menu')
    await click('restart')

@@ -13,6 +13,8 @@
 
 **Crew decision in 0.64** · [Paired orders](../PLAYTESTS.md#064--paired-crew-orders) let the player compare support work against each main order. In the scripted first-breach sweep, 384 of 768 drainage jobs found nothing to drain on completion. Test whether a new player preserves that time and can explain which later jobs a choice rules out. The effect on win rate and long-term strategy remains open.
 
+**First attempts in 0.65** · [Three agents tried the 0.64 drill](../PLAYTESTS.md#065--first-breach) without a walkthrough. They completed their assigned tasks. They also found transient flooding hidden behind dry forecasts and controls that moved during selection. Repeat with human players who choose their own priorities. A scripted alternative and a requested task do not demonstrate a spontaneous change of plan.
+
 # Why the current game feels thin
 
 Open ocean gives away most of the situation at the start. The roster supplies the answers, the objective is usually settled early under the tested script, and much of the remaining trip is spent executing a return. The game has detailed controls for individual moments. It rarely asks the captain to reconsider an earlier commitment.

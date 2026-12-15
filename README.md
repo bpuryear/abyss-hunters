@@ -2,6 +2,8 @@
 
 **Plan battle → Passage trial** opens The Late Crossing, a turn-based design experiment separate from the real-time encounter. Read the [competitive study](docs/gap51/roadmap.md) and [test notes](docs/gap51/trial.md).
 
+**0.65 · First breach** · When the game pauses at a breach and both crews can take orders, select **Compare crew orders [D]**. The amber Peak line shows temporary flooding that will subside before the forecast ends. Choose **Skip this breach** to keep your emergency patch for later. A warning marks jobs that would run past the deadline. You can still order them.
+
 **0.64 · Paired crew orders** · In Coastal drill at the first breach, press **D**. On the paused Main deck, select Workshop under Support. Compare the one-minute results for each main order, including kits left and water. Choose a main order to send both crews together, or **Assign Workshop only**. Closing, changing decks or starting the clock discards a preview. The Support deck still issues orders directly. Its “If paused” forecast describes pausing the assignment.
 
 **0.63 · Photo mode** · Press **P** in the exterior. Try Bow, Quarter and Broadside in Open ocean. **Return**, **Escape** or **P** takes you back to the subject and orbit you started with. **Keep angle** carries the chosen subject and angle into play. The returning instruments change the available space, so the crop can change.

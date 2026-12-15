@@ -27,7 +27,7 @@ export function waterPreview(s,action,assignment){
   if(assignment!==undefined)chooseSupport(copy,assignment)
   const pumping=action==='pump'?!b.pumping:!repair&&action!=='patch'&&b.pumping
   const priority=repair?action:b.priority
-  let stall,drained
+  let stall,drained,peak=own.water,peakAt=0
   let working=repair?60:s.repairing
   const horizon=Math.min(60,s.deadline-s.time)
   for(let i=1;i<=horizon;i++){
@@ -41,9 +41,11 @@ export function waterPreview(s,action,assignment){
       const prior=own.water
       if(tickSupport(copy))drained=prior-own.water
     }
+    // Sample what the player will actually see after both crews have worked.
+    if(own.water>peak){peak=own.water;peakAt=i}
   }
   const kits=copy.repairs-Number(repair||action==='patch')
-  return {own,stall,drained,kits,support:copy.battle.support,...reading(own,working,pumping)}
+  return {own,stall,drained,kits,peak,peakAt,support:copy.battle.support,...reading(own,working,pumping)}
 }
 // A support draft is local to the paused sheet. Use the ordinary order
 // validation on a copy, including when checking an emergency patch.
@@ -58,29 +60,34 @@ function crewBudget(s,i){
 }
 function pairing(s,plan){
   const active=plan.battle.support.active,changed=s!==plan
+  const timeLeft=s.deadline-s.time
   const options=workrooms.map((room,i)=>{
     const job=supportState(s,i)
     if(i!==s.battle.support.active&&!job.available)return ''
-    return `<option value="${i}" ${active===i?'selected':''}>${room} · ${job.remaining}s</option>`
+    return `<option value="${i}" ${active===i?'selected':''}>${room} · ${job.remaining}s${job.remaining>timeLeft?' · past deadline':''}</option>`
   }).join('')
   if(!options)return ''
-  const instruction=active<0?'Next order also pauses support':
+  const late=active>=0&&supportState(s,active).remaining>timeLeft
+  const instruction=late?'Support cannot finish · '+timeLeft+'s to deadline':active<0?'Next order also pauses support':
     'Next order also assigns '+workrooms[active]+' · '+tasks[active]
   return `<div class="detailRow pairPlan" data-draft="${changed}">
     <label>Support <select id="pairSupport"><option value="-1">Stand by</option>${options}</select></label>
     <span>${active<0?s.battle.support.left+'s available':crewBudget(s,active)}</span>
-    <span>${changed?instruction:'Select a job to compare paired orders'}</span>
-  </div>`
+    <span>${changed||late?instruction:'Select a job to compare paired orders'}</span>
+  </div>
+  <div class="detailRow standaloneJob"><button data-detail="only" ${changed?'':'disabled'}>${!changed?'Support only':active<0?'Pause support only':'Assign '+workrooms[active]+' only'}</button><span>Keep main orders</span><span>${changed?outcome(plan,undefined,true):'Same as current orders'}</span></div>`
 }
 function outcome(s,action,paired=false){
-  const {own,lost,level,trend,kits,drained,support}=waterPreview(s,action)
+  const {own,lost,level,trend,kits,drained,support,peak,peakAt}=waterPreview(s,action)
   if(lost)return '<b>Flooded at +'+clock(lost)+'</b>'
   const left=bays(own).map(b=>b.name)
   const water=htmlLevel(level)+' '+trend+' · '+(left.length?left.join(' + ')+' leaking':'sealed')
-  if(!paired)return water
+  const high=peak>own.water&&peakAt>0?
+    '<small class="peak">Peak '+htmlLevel(waterReadout({...own,water:peak}).level)+' at '+clock(s.time+peakAt)+'</small>':''
+  if(!paired)return water+high
   const warning=support.active>=0?' · Work unfinished':
     drained===0&&s.battle.support.active>0?' · No water to drain':''
-  return water+' · '+kits+(kits===1?' kit':' kits')+warning
+  return water+' · '+kits+(kits===1?' kit':' kits')+warning+high
 }
 const tasks=['+1 kit','Drain wettest','Drain all rooms']
 const benefits=['Makes a repair kit','Up to 7.5% of boat capacity','Up to 22% of boat capacity']
@@ -100,7 +107,7 @@ function supportForecast(s,live){
       forecast.lost?'Flooded at +'+clock(forecast.lost):
       (forecast.support.active===i?(forecast.stall?'Suspends in '+forecast.stall+'s · ':'Unfinished · '):'')+htmlLevel(forecast.level)+' water'
     const spent=canStart&&!blocked&&!forecast.lost&&forecast.support.active!==i?crewBudget(s,i):''
-    const effect=i>0&&forecast?.drained!==undefined?
+    const effect=remaining>s.deadline-s.time?'Past deadline':i>0&&forecast?.drained!==undefined?
       (forecast.drained?'Drains '+(forecast.drained/full*100).toFixed(1)+'% of capacity':'No water to drain'):benefits[i]
     return `<div class="detailRow" data-bay="${i}">
       <button data-support="${i}" aria-pressed="${on}" ${!canStart||on?'disabled':''}>${workrooms[i]} · ${name}</button>
@@ -108,7 +115,7 @@ function supportForecast(s,live){
   })
   return `<div class="detailRow headings"><span>Support crew · ${a.left}s left</span><span>Work remaining</span><span>At ${clock(Math.min(s.deadline,s.time+60))} · no new damage</span></div>
     <div class="detailRow"><button data-support="-1" ${a.active<0?'disabled':''}>Pause assignment</button>
-    <span>${supportSummary(s)||'Standing by'}</span><span>${a.active<0?'Current plan · '+outcome(s):'If paused · '+outcome(withSupport(s,-1))}</span></div>
+    <span>${supportSummary(s)||'Standing by'}</span><span>${a.active<0?'Current plan · '+outcome(s):'If assignment paused · '+outcome(withSupport(s,-1))}</span></div>
     ${rows.join('')}
     <p>${live?'Running at 1×.':'Paused.'} ${!live&&a.active>=0&&!suspended(s)?'Resume to continue. ':''}Jobs share ${a.left+a.progress.reduce((n,v)=>n+v,0)} seconds. Switching keeps progress. Work pauses at 50% in the paired main section. Only overflow shows here.</p>`
 }
@@ -148,13 +155,14 @@ export function damageSheet(s,live=false,deck='main',job){
   const state=s.repairing?(plan?.name??'Hull')+' repair · '+s.repairing+'s':
     p?.remaining?'Patching '+p.key+' · '+p.remaining+'s':b.pumping?'Pumping':'Crew ready'
   const row=(key,label,cost,blocked=false)=>'<div class="detailRow" data-bay="'+(key==='patch'?['drive','helm','trim'].indexOf(offer.key):key)+'"><button data-detail="'+key+'"'+(blocked?' disabled':'')+'>'+label+'</button><span>'+cost+'</span><span>'+(blocked?'Unavailable':outcome(orders,key,s!==orders))+'</span></div>'
+  const timeLeft=s.deadline-s.time
   const choices=[]
   if(!support&&!busy&&bays(m).length){
     choices.push(row('pump',b.pumping?'Stop pumps':'Start pumps',b.pumping?'Resume speed order':pumpLimit+' kn max · no kit'))
-    if(offer)choices.push(row('patch','Patch '+offer.key[0].toUpperCase()+offer.key.slice(1),patchSeconds+'s · '+patchSpeed+' kn · 1 kit · only patch',offer.unsafe))
+    if(offer)choices.push(row('patch','Patch '+offer.key[0].toUpperCase()+offer.key.slice(1),timeLeft<patchSeconds?'Past deadline · 1 kit':patchSeconds+'s · '+patchSpeed+' kn · 1 kit · only patch',offer.unsafe))
     for(let i=0;i<3;i++){
       const bay=modules(m)[i]
-      if(bay.bad)choices.push(row(i,(bay.status==='Failed'?'Stabilize ':'Repair ')+bay.name,'60s stopped · 1 kit',!s.repairs))
+      if(bay.bad)choices.push(row(i,(bay.status==='Failed'?'Stabilize ':'Repair ')+bay.name,timeLeft<60?'Past deadline · stopped · 1 kit':'60s stopped · 1 kit',!s.repairs))
     }
   }
   return `<section id="damageSheet" data-deck="${deck}" data-live="${live}">
@@ -171,9 +179,8 @@ export function damageSheet(s,live=false,deck='main',job){
     ${support?supportForecast(s,live):`<div class="detailRow headings"><span>Crew orders</span><span>Cost</span><span>Water at ${clock(Math.min(s.deadline,s.time+60))}</span></div>
     <div class="detailRow"><strong>Current orders</strong><span>Main · ${state}${supportSummary(s)?'<br>Support · '+supportSummary(s):''}</span><span>${outcome(s)}</span></div>
     ${choices.length&&!live&&b.support?pairing(s,orders):''}
-    ${orders!==s?`<div class="detailRow"><button data-detail="only">${orders.battle.support.active<0?'Pause support only':'Assign '+workrooms[orders.battle.support.active]+' only'}</button><span>Keep main orders</span><span>${outcome(orders,undefined,true)}</span></div>`:''}
     ${choices.join('')}
-    <p>${live?'Running at 1×.':'Paused.'} Estimates exclude new damage. ${offer?'One patch per battle. '+offer.left+(live?'s to choose.':'s to choose after resuming.'):p?'Emergency patch used.':''} ${busy&&m[p?.remaining?p.key:plan?.key]===2?'Stabilization only. A leak will remain.':''}</p>`} </div>
+    <p>${live?'Running at 1×.':'Paused.'} Estimates exclude new damage. ${offer?'One patch per battle. '+Math.min(timeLeft,offer.left)+(live?'s to choose.':'s to choose after resuming.'):p?'Emergency patch used.':b.declined===b.lastOwn&&b.lastOwn>=0?'Patch saved for a later breach.':''} ${busy&&m[p?.remaining?p.key:plan?.key]===2?'Stabilization only. A leak will remain.':''}</p>`} </div>
   </section>`
 }
 

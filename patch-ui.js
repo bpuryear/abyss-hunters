@@ -24,7 +24,7 @@ export function updateCrew(s,projection,$,act){
   const name=key[0].toUpperCase()+key.slice(1)
   act('patch').hidden=act('declinePatch').hidden=!offer
   act('patch').disabled=!!offer?.unsafe
-  $('crewTask').textContent=name+(offer?' · Decide in '+Math.min(offer.left,Math.max(0,s.deadline-s.time))+'s':p.remaining?' patch · '+p.remaining+'s':' · Crew clear')
+  $('crewTask').textContent=name+(offer?' · Decide in '+Math.min(offer.left,Math.max(0,s.deadline-s.time))+'s':p.remaining?' patch · '+p.remaining+'s':' · Main crew clear')
   const cost=patchSpeed+' kn limit · pumps off'
   const benefit=s.deadline-s.time<patchSeconds?'past deadline':offer?.benefit
   $('crewCost').textContent=offer?'Patch takes '+patchSeconds+'s · '+cost+' · '+benefit:

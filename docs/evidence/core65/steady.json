@@ -1,0 +1,114 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "24e8efa6f40373086d67f23b3134abe3162414c078e3fb929540af01f58bfa9b",
+  "steps": [
+    {
+      "width": 1280,
+      "height": 720,
+      "samples": [
+        {
+          "name": "before",
+          "box": {
+            "x": 205.46875,
+            "y": 433.96875,
+            "width": 159.65625,
+            "height": 30
+          },
+          "shift": 0,
+          "projection": "CREW ORDERS\nCOST\nWATER AT 02:15\nCurrent orders\nMain · Crew ready\n10% rising · Helm leaking\nSupport\nStand by\nWorkshop · 45s\nQuarters · 15s\nStores · 30s\n60s available\nSelect a job to compare paired orders\nSupport only\nKeep main orders\nSame as current orders\nStart pumps\n4 kn max · no kit\n0% holding · Helm leaking\nPatch Helm\n30s · 4 kn · 1 kit · only patch\n0% dry · sealed\nPeak 5% at 01:45\nRepair Helm\n60s stopped · 1 kit\n0% dry · sealed\n\nPaused. Estimates exclude new damage. One patch per battle. 18s to choose after resuming."
+        },
+        {
+          "name": "workshop",
+          "box": {
+            "x": 205.46875,
+            "y": 433.96875,
+            "width": 159.65625,
+            "height": 30
+          },
+          "shift": 0,
+          "projection": "CREW ORDERS\nCOST\nWATER AT 02:15\nCurrent orders\nMain · Crew ready\n10% rising · Helm leaking\nSupport\nStand by\nWorkshop · 45s\nQuarters · 15s\nStores · 30s\n15s left after work · No time for Stores\nNext order also assigns Workshop · +1 kit\nAssign Workshop only\nKeep main orders\n10% rising · Helm leaking · 3 kits\nStart pumps\n4 kn max · no kit\n0% holding · Helm leaking · 3 kits\nPatch Helm\n30s · 4 kn · 1 kit · only patch\n0% dry · sealed · 2 kits\nPeak 5% at 01:45\nRepair Helm\n60s stopped · 1 kit\n0% dry · sealed · 2 kits\n\nPaused. Estimates exclude new damage. One patch per battle. 18s to choose after resuming."
+        },
+        {
+          "name": "quarters",
+          "box": {
+            "x": 205.46875,
+            "y": 433.96875,
+            "width": 159.65625,
+            "height": 30
+          },
+          "shift": 0,
+          "projection": "CREW ORDERS\nCOST\nWATER AT 02:15\nCurrent orders\nMain · Crew ready\n10% rising · Helm leaking\nSupport\nStand by\nWorkshop · 45s\nQuarters · 15s\nStores · 30s\n45s left after work\nNext order also assigns Quarters · Drain wettest\nAssign Quarters only\nKeep main orders\n7% rising · Helm leaking · 2 kits\nStart pumps\n4 kn max · no kit\n0% holding · Helm leaking · 2 kits · No water to drain\nPatch Helm\n30s · 4 kn · 1 kit · only patch\n0% dry · sealed · 1 kit\nPeak 2% at 01:45\nRepair Helm\n60s stopped · 1 kit\n0% dry · sealed · 1 kit · No water to drain\n\nPaused. Estimates exclude new damage. One patch per battle. 18s to choose after resuming."
+        },
+        {
+          "name": "standby",
+          "box": {
+            "x": 205.46875,
+            "y": 433.96875,
+            "width": 159.65625,
+            "height": 30
+          },
+          "shift": 0,
+          "projection": "CREW ORDERS\nCOST\nWATER AT 02:15\nCurrent orders\nMain · Crew ready\n10% rising · Helm leaking\nSupport\nStand by\nWorkshop · 45s\nQuarters · 15s\nStores · 30s\n60s available\nSelect a job to compare paired orders\nSupport only\nKeep main orders\nSame as current orders\nStart pumps\n4 kn max · no kit\n0% holding · Helm leaking\nPatch Helm\n30s · 4 kn · 1 kit · only patch\n0% dry · sealed\nPeak 5% at 01:45\nRepair Helm\n60s stopped · 1 kit\n0% dry · sealed\n\nPaused. Estimates exclude new damage. One patch per battle. 18s to choose after resuming."
+        }
+      ],
+      "maxShift": 0,
+      "skipped": "Sable · 01:15\nCrew ready\n2 kits left\nBoat water 0% · rising\nDRIVE\nSound\nHELM\nSlow turns\nTRIM\nSound\nMain deck\nSupport deck\nFull cutaway\nClick a room · Drag to turn\nRun 1×\nCREW ORDERS\nCOST\nWATER AT 02:15\nCurrent orders\nMain · Crew ready\n10% rising · Helm leaking\nSupport\nStand by\nWorkshop · 45s\nQuarters · 15s\nStores · 30s\n60s available\nSelect a job to compare paired orders\nSupport only\nKeep main orders\nSame as current orders\nStart pumps\n4 kn max · no kit\n0% holding · Helm leaking\nRepair Helm\n60s stopped · 1 kit\n0% dry · sealed\n\nPaused. Estimates exclude new damage. Patch saved for a later breach.",
+      "patchSaved": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "samples": [
+        {
+          "name": "before",
+          "box": {
+            "x": 285.46875,
+            "y": 550.078125,
+            "width": 159.65625,
+            "height": 30
+          },
+          "shift": 0,
+          "projection": "CREW ORDERS\nCOST\nWATER AT 02:15\nCurrent orders\nMain · Crew ready\n10% rising · Helm leaking\nSupport\nStand by\nWorkshop · 45s\nQuarters · 15s\nStores · 30s\n60s available\nSelect a job to compare paired orders\nSupport only\nKeep main orders\nSame as current orders\nStart pumps\n4 kn max · no kit\n0% holding · Helm leaking\nPatch Helm\n30s · 4 kn · 1 kit · only patch\n0% dry · sealed\nPeak 5% at 01:45\nRepair Helm\n60s stopped · 1 kit\n0% dry · sealed\n\nPaused. Estimates exclude new damage. One patch per battle. 18s to choose after resuming."
+        },
+        {
+          "name": "workshop",
+          "box": {
+            "x": 285.46875,
+            "y": 550.078125,
+            "width": 159.65625,
+            "height": 30
+          },
+          "shift": 0,
+          "projection": "CREW ORDERS\nCOST\nWATER AT 02:15\nCurrent orders\nMain · Crew ready\n10% rising · Helm leaking\nSupport\nStand by\nWorkshop · 45s\nQuarters · 15s\nStores · 30s\n15s left after work · No time for Stores\nNext order also assigns Workshop · +1 kit\nAssign Workshop only\nKeep main orders\n10% rising · Helm leaking · 3 kits\nStart pumps\n4 kn max · no kit\n0% holding · Helm leaking · 3 kits\nPatch Helm\n30s · 4 kn · 1 kit · only patch\n0% dry · sealed · 2 kits\nPeak 5% at 01:45\nRepair Helm\n60s stopped · 1 kit\n0% dry · sealed · 2 kits\n\nPaused. Estimates exclude new damage. One patch per battle. 18s to choose after resuming."
+        },
+        {
+          "name": "quarters",
+          "box": {
+            "x": 285.46875,
+            "y": 550.078125,
+            "width": 159.65625,
+            "height": 30
+          },
+          "shift": 0,
+          "projection": "CREW ORDERS\nCOST\nWATER AT 02:15\nCurrent orders\nMain · Crew ready\n10% rising · Helm leaking\nSupport\nStand by\nWorkshop · 45s\nQuarters · 15s\nStores · 30s\n45s left after work\nNext order also assigns Quarters · Drain wettest\nAssign Quarters only\nKeep main orders\n7% rising · Helm leaking · 2 kits\nStart pumps\n4 kn max · no kit\n0% holding · Helm leaking · 2 kits · No water to drain\nPatch Helm\n30s · 4 kn · 1 kit · only patch\n0% dry · sealed · 1 kit\nPeak 2% at 01:45\nRepair Helm\n60s stopped · 1 kit\n0% dry · sealed · 1 kit · No water to drain\n\nPaused. Estimates exclude new damage. One patch per battle. 18s to choose after resuming."
+        },
+        {
+          "name": "standby",
+          "box": {
+            "x": 285.46875,
+            "y": 550.078125,
+            "width": 159.65625,
+            "height": 30
+          },
+          "shift": 0,
+          "projection": "CREW ORDERS\nCOST\nWATER AT 02:15\nCurrent orders\nMain · Crew ready\n10% rising · Helm leaking\nSupport\nStand by\nWorkshop · 45s\nQuarters · 15s\nStores · 30s\n60s available\nSelect a job to compare paired orders\nSupport only\nKeep main orders\nSame as current orders\nStart pumps\n4 kn max · no kit\n0% holding · Helm leaking\nPatch Helm\n30s · 4 kn · 1 kit · only patch\n0% dry · sealed\nPeak 5% at 01:45\nRepair Helm\n60s stopped · 1 kit\n0% dry · sealed\n\nPaused. Estimates exclude new damage. One patch per battle. 18s to choose after resuming."
+        }
+      ],
+      "maxShift": 0,
+      "skipped": "Sable · 01:15\nCrew ready\n2 kits left\nBoat water 0% · rising\nDRIVE\nSound\nHELM\nSlow turns\nTRIM\nSound\nMain deck\nSupport deck\nFull cutaway\nClick a room · Drag to turn\nRun 1×\nCREW ORDERS\nCOST\nWATER AT 02:15\nCurrent orders\nMain · Crew ready\n10% rising · Helm leaking\nSupport\nStand by\nWorkshop · 45s\nQuarters · 15s\nStores · 30s\n60s available\nSelect a job to compare paired orders\nSupport only\nKeep main orders\nSame as current orders\nStart pumps\n4 kn max · no kit\n0% holding · Helm leaking\nRepair Helm\n60s stopped · 1 kit\n0% dry · sealed\n\nPaused. Estimates exclude new damage. Patch saved for a later breach.",
+      "patchSaved": true
+    }
+  ],
+  "errors": [],
+  "baseline": false
+}

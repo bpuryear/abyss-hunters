@@ -653,3 +653,19 @@ The [32-seed sweep](evidence/core64/forecasts.json) checked 1,408 first-breach c
 The [browser run](evidence/core64/pair.json) discarded a draft, then committed Patch and Workshop at 01:15. Save and reload at 01:25 preserved 20 seconds of patch work, 35 seconds of Workshop work, 50 support seconds and one kit. The patch reservation, damage progression and timing rules are unchanged. No external competitive win or hardware result is implied.
 
 Reproduce with `npm test`, `npm run build`, `npm run offline`, `node tools/forecast64.mjs`, `OUT=results/pair64 node tools/pair64.mjs`, `node tools/crew39.mjs`, `node tools/support47.mjs`, `node tools/support.js`, `node tools/damage.js`, `node tools/standalone.js` and `node tools/legacy51.mjs`.
+
+## 0.65 · First breach
+
+[Previous crisis](evidence/core65/before/breach-1280.png) · [New shortcut](evidence/core65/breach-1280.png) · [Paired forecast](evidence/core65/steady-1280-workshop.png) · [Peak](evidence/core65/resolution-0145.png) · [Dry](evidence/core65/resolution-0153.png) · [Kit added](evidence/core65/resolution-0200.png)
+
+Three independent agents used Chromium and the 0.64 standalone build through a local route. Each received a different task in Coastal drill and no walkthrough. They reported first-attempt success. Their tasks and evidence were as follows.
+
+* [1280 × 720](evidence/core65/first-a/14.jpg) · Keep the patch in reserve, keep moving and replenish supplies. The tester skipped the offer, assigned Workshop and ran pumps. At 02:00 they reported three kits, 4 kn and water held at zero. They could not tell whether skipping preserved the patch. They also questioned the entry estimate and the automatic panel close.
+* [1440 × 900](evidence/core65/first-b/6.jpg) · Seal the breach while moving and replenish supplies. The tester used the paused comparison and confirmed both crews' results. They found the comparison hard to discover and saw the controls jump.
+* [1366 × 768](evidence/core65/first-c) · Compare without spending crew time and check the value of draining alongside pumps. The tester identified wasted drainage, chose Patch and Workshop, and reported surprise when flooding rose despite the dry forecast. They also saw the layout jump.
+
+[Before](evidence/core65/before/steady.json) and [after](evidence/core65/steady.json) browser measurements show selection moving 42.6 and 48 px at the two tested sizes in 0.64, then zero at both in 0.65. Reserving the assignment row exposed [overflow at the second incident](evidence/core65/overflow.png). Tighter spacing restored [the two-room view](evidence/core65/two-rooms.png) without scrolling. A fresh reviewer identified both orders, peak time and kit count from the new stills. The wording “only patch” can still sound like an exclusive order. The time at which the boat drains fully is absent from the estimate.
+
+The [simulation comparison](evidence/core65/forecasts.json) matched the maximum displayed water and its first tick across 1,408 plans. In 352, water rose but ended dry. The peak is measured after both crews act. The [browser replay](evidence/core65/resolution.json) restored both assignments from a save, recorded 5% at 01:45, dry at 01:53, and the second kit at 02:00. Late orders carry warnings and remain available under the previous rules. Human usability, spontaneous strategy changes, cross-game performance and M2 frame rates remain open.
+
+Run `npm test`, `npm run build`, `npm run offline`, `node tools/forecast64.mjs`, `OUT=results/steady65 node tools/steady65.mjs`, `OUT=results/resolution65 node tools/resolution65.mjs`, `node tools/damage.js`, `node tools/crew.js`, `node tools/layout32.mjs`, `node tools/standalone.js` and `node tools/legacy51.mjs`. For baseline movement use `BASELINE=1 BUILD=../Abyss-0.64.0.html OUT=results/steady64 node tools/steady65.mjs`.

@@ -1,0 +1,42 @@
+{
+  "seeds": [
+    1,
+    32
+  ],
+  "seconds": 60,
+  "records": [
+    {
+      "crew": "Standard",
+      "plans": 512,
+      "interrupted": 0,
+      "checked": 512,
+      "peaksChecked": 512,
+      "peakAboveEnd": 128,
+      "dryAfterPeak": 128,
+      "drainJobs": 256,
+      "dryOnCompletion": 128
+    },
+    {
+      "crew": "Extra hands",
+      "plans": 512,
+      "interrupted": 0,
+      "checked": 512,
+      "peaksChecked": 512,
+      "peakAboveEnd": 128,
+      "dryAfterPeak": 128,
+      "drainJobs": 256,
+      "dryOnCompletion": 128
+    },
+    {
+      "crew": "Extra stores",
+      "plans": 384,
+      "interrupted": 0,
+      "checked": 384,
+      "peaksChecked": 384,
+      "peakAboveEnd": 96,
+      "dryAfterPeak": 96,
+      "drainJobs": 256,
+      "dryOnCompletion": 128
+    }
+  ]
+}

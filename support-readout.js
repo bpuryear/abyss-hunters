@@ -13,7 +13,7 @@ export function supportReadout(s,review=[]){
   // Completion flags persist. Show only the newest transition for six ticks.
   for(let j=review.length-1;j>0&&review[j].time>s.time-6;j--){
     const i=review[j].completed.findIndex((done,k)=>done&&!review[j-1].completed[k])
-    if(i>=0)return {title:'Support · '+workrooms[i],detail:'Done · '+budget+' left',tone:'completed'}
+    if(i>=0)return {title:i===0?'Workshop · +1 kit':'Support · '+workrooms[i],detail:'Done · '+budget+' left',tone:'completed'}
   }
   const ready=workrooms.some((_,i)=>supportState(s,i).available)
   return {title:ready?'Support available':'Support unavailable',

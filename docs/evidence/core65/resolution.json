@@ -1,0 +1,191 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "24e8efa6f40373086d67f23b3134abe3162414c078e3fb929540af01f58bfa9b",
+  "steps": [
+    {
+      "name": "resolution-draft",
+      "time": "01:15",
+      "headers": [
+        "Main · Ready",
+        "Support available",
+        "Crew 60s left"
+      ],
+      "sheet": "Sable · 01:15\nCrew ready\n2 kits left\nBoat water 0% · rising\nDRIVE\nSound\nHELM\nSlow turns\nTRIM\nSound\nMain deck\nSupport deck\nFull cutaway\nClick a room · Drag to turn\nRun 1×\nCREW ORDERS\nCOST\nWATER AT 02:15\nCurrent orders\nMain · Crew ready\n10% rising · Helm leaking\nSupport\nStand by\nWorkshop · 45s\nQuarters · 15s\nStores · 30s\n15s left after work · No time for Stores\nNext order also assigns Workshop · +1 kit\nAssign Workshop only\nKeep main orders\n10% rising · Helm leaking · 3 kits\nStart pumps\n4 kn max · no kit\n0% holding · Helm leaking · 3 kits\nPatch Helm\n30s · 4 kn · 1 kit · only patch\n0% dry · sealed · 2 kits\nPeak 5% at 01:45\nRepair Helm\n60s stopped · 1 kit\n0% dry · sealed · 2 kits\n\nPaused. Estimates exclude new damage. One patch per battle. 18s to choose after resuming."
+    },
+    {
+      "name": "resolution-assigned",
+      "time": "01:15",
+      "headers": [
+        "Main · Patch 30s",
+        "Support · Workshop",
+        "45s left · Crew 60s"
+      ],
+      "sheet": null
+    },
+    {
+      "name": "resolution-result",
+      "time": "01:15",
+      "headers": [
+        "Main · Patch 30s",
+        "Support · Workshop",
+        "45s left · Crew 60s"
+      ],
+      "sheet": "Sable · 01:15\nPatching helm · 30s\n1 kit left\nBoat water 0% · rising\nPatch · Helm · 30s\nDRIVE\nSound\nHELM\nSlow turns\nTRIM\nSound\nMain deck\nSupport deck\nFull cutaway\nClick a room · Drag to turn\nRun 1×\nCREW ORDERS\nCOST\nWATER AT 02:15\nCurrent orders\nMain · Patching helm · 30s\nSupport · Workshop · 45s\n0% dry · sealed\nPeak 5% at 01:45\n\nPaused. Estimates exclude new damage. Emergency patch used."
+    },
+    {
+      "name": "resolution-restored",
+      "time": "01:25",
+      "headers": [
+        "Main · Patch 20s",
+        "Support · Workshop",
+        "35s left · Crew 50s"
+      ],
+      "sheet": "Sable · 01:25\nPatching helm · 20s\n1 kit left\nBoat water 1% · rising\nPatch · Helm · 20s\nDRIVE\nSound\nHELM\nSlow turns · 5% water\nTRIM\nSound\nMain deck\nSupport deck\nFull cutaway\nClick a room · Drag to turn\nRun 1×\nCREW ORDERS\nCOST\nWATER AT 02:25\nCurrent orders\nMain · Patching helm · 20s\nSupport · Workshop · 35s\n0% dry · sealed\nPeak 5% at 01:45\n\nPaused. Estimates exclude new damage. Emergency patch used."
+    },
+    {
+      "name": "resolution-0144",
+      "time": "01:44",
+      "headers": [
+        "Main · Patch 1s",
+        "Support · Workshop",
+        "16s left · Crew 31s"
+      ],
+      "crew": "Helm patch · 1s\n4 kn limit · pumps off · ordered 9 kn\nNo entry forecast",
+      "support": "Support · Workshop\n16s left · Crew 31s",
+      "visible": true,
+      "water": "Water 4% · Rising",
+      "speed": "4 kn",
+      "order": "Set 9 · Max 4",
+      "kits": "Crew busy"
+    },
+    {
+      "name": "resolution-0145",
+      "time": "01:45",
+      "headers": [
+        "Main · Ready",
+        "Support · Workshop",
+        "15s left · Crew 30s"
+      ],
+      "crew": "Helm · Main crew clear\nBreach sealed.\nNo entry forecast",
+      "support": "Support · Workshop\n15s left · Crew 30s",
+      "visible": true,
+      "water": "Water 5% · Falling",
+      "speed": "4 kn",
+      "order": "Set 9 kn",
+      "kits": "Repair · 1 left"
+    },
+    {
+      "name": "resolution-0150",
+      "time": "01:50",
+      "headers": [
+        "Main · Ready",
+        "Support · Workshop",
+        "10s left · Crew 25s"
+      ],
+      "crew": "Helm · Main crew clear\nBreach sealed.\nNo entry forecast",
+      "support": "Support · Workshop\n10s left · Crew 25s",
+      "visible": true,
+      "water": "Water 1% · Falling",
+      "speed": "6.5 kn",
+      "order": "Set 9 kn",
+      "kits": "Repair · 1 left"
+    },
+    {
+      "name": "resolution-0151",
+      "time": "01:51",
+      "headers": [
+        "Main · Ready",
+        "Support · Workshop",
+        "9s left · Crew 24s"
+      ],
+      "crew": null,
+      "support": "Support · Workshop\n9s left · Crew 24s",
+      "visible": true,
+      "water": "Water 1% · Falling",
+      "speed": "7 kn",
+      "order": "Set 9 kn",
+      "kits": "Repair · 1 left"
+    },
+    {
+      "name": "resolution-0153",
+      "time": "01:53",
+      "headers": [
+        "Main · Ready",
+        "Support · Workshop",
+        "7s left · Crew 22s"
+      ],
+      "crew": null,
+      "support": "Support · Workshop\n7s left · Crew 22s",
+      "visible": true,
+      "water": "Water 0% · Dry",
+      "speed": "8 kn",
+      "order": "Set 9 kn",
+      "kits": "Repair · 1 left"
+    },
+    {
+      "name": "resolution-0159",
+      "time": "01:59",
+      "headers": [
+        "Main · Ready",
+        "Support · Workshop",
+        "1s left · Crew 16s"
+      ],
+      "crew": null,
+      "support": "Support · Workshop\n1s left · Crew 16s",
+      "visible": true,
+      "water": "Water 0% · Dry",
+      "speed": "9 kn",
+      "order": "Set 9 kn",
+      "kits": "Repair · 1 left"
+    },
+    {
+      "name": "resolution-0200",
+      "time": "02:00",
+      "headers": [
+        "Main · Ready",
+        "Workshop · +1 kit",
+        "Done · Crew 15s left"
+      ],
+      "crew": null,
+      "support": "Workshop · +1 kit\nDone · Crew 15s left",
+      "visible": true,
+      "water": "Water 0% · Dry",
+      "speed": "9 kn",
+      "order": "Set 9 kn",
+      "kits": "Repair · 2 left"
+    },
+    {
+      "name": "resolution-0205",
+      "time": "02:05",
+      "headers": [
+        "Main · Ready",
+        "Workshop · +1 kit",
+        "Done · Crew 15s left"
+      ],
+      "crew": null,
+      "support": "Workshop · +1 kit\nDone · Crew 15s left",
+      "visible": true,
+      "water": "Water 0% · Dry",
+      "speed": "9 kn",
+      "order": "Set 9 kn",
+      "kits": "Repair · 2 left"
+    },
+    {
+      "name": "resolution-0206",
+      "time": "02:06",
+      "headers": [
+        "Main · Ready",
+        "Support available",
+        "Crew 15s left"
+      ],
+      "crew": null,
+      "support": "Support available\nCrew 15s left",
+      "visible": true,
+      "water": "Water 0% · Dry",
+      "speed": "9 kn",
+      "order": "Set 9 kn",
+      "kits": "Repair · 2 left"
+    }
+  ],
+  "errors": []
+}

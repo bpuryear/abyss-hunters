@@ -94,5 +94,5 @@ test('Workshop produces a kit in addition to main orders and pumping can waste d
   assert.match(damageSheet(s,false,'main',2),/Start pumps.*No water to drain/)
   assert.deepEqual(s,before)
   order(s,'support',1)
-  assert.match(damageSheet(s,false,'support'),/If paused · 10% rising/)
+  assert.match(damageSheet(s,false,'support'),/If assignment paused · 10% rising/)
 })

@@ -801,8 +801,8 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
 #groupWatch small{font-size:11px}
 #battle:has(#groupWatch:not([hidden])) :is(#unitList,[data-act=fire],#liveLeg button){display:none}
 #stage:has(#map.overview:not([hidden])):has([data-act=waypoint][aria-pressed=true]) #hint{display:none}
-#inspectConvoy{pointer-events:auto;margin-left:.8em;padding:.35em .7em;color:#ffe4a9;border:1px solid #ab945f;background:#233331}
-#inspectConvoy:hover{background:#455446}
+#inspectConvoy,[data-act=compareCrews]{pointer-events:auto;margin-left:.8em;padding:.35em .7em;color:#ffe4a9;border:1px solid #ab945f;background:#233331}
+#inspectConvoy:hover,[data-act=compareCrews]:hover{background:#455446}
 #reviewLog{position:relative;max-height:112px;overflow-y:auto;scrollbar-color:#65756b #c1bfae}
 #reviewLog button{width:100%;line-height:18px;font-size:13px}
 /* Keep own-boat status separate from the observed civilian's condition. */
@@ -1002,4 +1002,8 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 #damageSheet .pairPlan[data-draft=true]{box-shadow:inset 3px 0 #d7b470;color:#f7d091}
 #damageSheet .detailRow small{display:block;font:500 12px var(--display);color:#afc7c2}
 #damageSheet .detailRow b{color:#f0bd80}
-#damageSheet:has(.pairPlan[data-draft=true]) .cutawayScene{height:clamp(188px,29vh,290px)}
+#damageSheet:has(.pairPlan) .cutawayScene{height:clamp(188px,29vh,290px)}
+#damageSheet:has(.pairPlan) .detailRow:not(.headings){min-height:42px;padding-block:3px}
+#damageSheet:has(.pairPlan) p{margin-block:6px 8px}
+#damageSheet .detailRow .peak{font:500 12px var(--mono);color:#f0c886}
+#damageSheet .standaloneJob:has(button:disabled){color:#a5b6b3}
