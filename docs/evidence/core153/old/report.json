@@ -1,0 +1,58 @@
+{
+  "baseline": true,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "69583706b65f689d6b246be6373e171564751f5a2dae06337747cd130be76c7e",
+  "frames": [
+    {
+      "name": "opening",
+      "clock": "00:00 / 22:00",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "photo": false,
+      "render": [
+        1280,
+        510
+      ],
+      "sha256": "153f57ff4e46858497ac14870a58f8086c5f2a6f1d2c5d528631749f771d005f"
+    },
+    {
+      "name": "beam",
+      "clock": "00:00 / 22:00",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "photo": true,
+      "render": [
+        1280,
+        720
+      ],
+      "sha256": "d44db4571d0b4f4bc6fa5b1ebf143635ffca588e80e045de62e8d7582c49c3da"
+    },
+    {
+      "name": "stern",
+      "clock": "00:00 / 22:00",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "photo": true,
+      "render": [
+        1280,
+        720
+      ],
+      "sha256": "469826de0ec42e3cf6e00758630d6b7a6140915f325f41347a7b51bd7c21abd3"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

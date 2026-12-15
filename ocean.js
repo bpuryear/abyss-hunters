@@ -845,6 +845,7 @@ export function createOcean(canvas){
  function filteredLight(model,level){
   for(const mesh of model.children){
    mesh.material.onBeforeCompile=shader=>{
+     if(model.userData.sailBase)shader.uniforms.sailBase={value:model.userData.sailBase}
      shader.uniforms.abyssClock=uniforms.t
      shader.uniforms.surfaceLevel=level
      shader.uniforms.rippleField=uniforms.noiseField
@@ -856,6 +857,9 @@ export function createOcean(canvas){
        uniform float abyssClock,surfaceLevel;
        uniform sampler2D rippleField;
        uniform vec4 hullFrame;
+       #ifdef ABYSS_SABLE_FINISH
+         uniform vec4 sailBase;
+       #endif
      `+shader.fragmentShader.replace('#include <color_fragment>',`
        #include <color_fragment>
        float column=surfaceLevel-localHull.y;
@@ -871,7 +875,8 @@ export function createOcean(canvas){
      `).replace('#include <normal_fragment_begin>',`
        #ifdef ABYSS_SABLE_FINISH
          float immersed=smoothstep(0.,8.,surfaceLevel-cameraPosition.y)*light*(1.-charred);
-         roughnessFactor-=.14*immersed*(.6+.4*coating);
+         float patina=(mottling-.5)*.64+nearPlates*((coating-.5)*.3+(runoff-.5)*.22);
+         roughnessFactor=clamp(roughnessFactor-immersed*(.19+.25*patina),.28,1.);
        #endif
        #include <normal_fragment_begin>
      `).replace('#include <opaque_fragment>',`
@@ -881,8 +886,27 @@ export function createOcean(canvas){
          vec3 reflected=inverseTransformDirection(reflect(-eyeDir,normal),viewMatrix);
          float grazing=pow(1.-clamp(dot(normal,eyeDir),0.,1.),3.);
          float overhead=smoothstep(.0,.9,reflected.y);
-         outgoingLight+=vec3(.046,.175,.21)*immersed*(.64+.38*network+.24*mottling)
-           *(.27*overhead+grazing*(.16+.68*overhead));
+         // Overhead light catches the shoulder in broken patches. Keep
+         // the coating variation on the steel as the light pattern travels.
+         float sheen=1.+.82*patina-.16*seam;
+         float shoulder=smoothstep(.05,.55,yardNormal.y)*(1.-smoothstep(.72,.99,yardNormal.y));
+         outgoingLight+=vec3(.061,.204,.251)*immersed*sheen*(.69+.57*network+.32*band)
+           *((.27+.25*shoulder)*overhead+grazing*(.16+.68*overhead));
+
+         // Approximate local sky occlusion in model metres. Use distance
+         // from the tapered footing, rather than a painted circular spot.
+         vec2 foot=abs(yardPos.xz-vec2(0.,sailBase.z))-sailBase.xw;
+         float joint=max(max(foot.x,foot.y),.7071*(foot.x+foot.y+1.6));
+         float dy=yardPos.y-sailBase.y;
+         float base=(1.-smoothstep(.0,1.75,joint))*(1.-smoothstep(.14,1.8,abs(dy)));
+         float deck=(1.-smoothstep(.0,.79,abs(abs(yardPos.x)-1.7)))
+           *(1.-smoothstep(24.,25.5,abs(yardPos.z+.074*yardLength)))
+           *(1.-smoothstep(.24,.7,abs(dy)));
+         vec2 radial=abs(yardPos.xy);
+         float root=(1.-smoothstep(.16,1.18,min(radial.x,radial.y)))
+           *(1.-smoothstep(2.3,3.9,abs(yardPos.z-34.8)))
+           *(1.-smoothstep(3.1,5.2,max(radial.x,radial.y)));
+         outgoingLight*=1.-(1.-charred)*max(.5*base,max(.37*deck,.45*root));
        #endif
        #include <opaque_fragment>
      `)
@@ -899,7 +923,7 @@ export function createOcean(canvas){
      const unit=vesselFor(c,id)
      const year=regions[c.region].year,sable=id==='Sable'&&year===1987
      const m=historical(unit,year,sable)
-     if(sable)for(const {material} of m.children)
+     if(m.userData.sailBase)for(const {material} of m.children)
        material.defines={...material.defines,ABYSS_SABLE_FINISH:1}
      if(unit.kind==='sub'){
        m.userData.level=id==='Sable'?uniforms.water:{value:0}

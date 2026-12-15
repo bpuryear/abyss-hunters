@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.153 · [Sable in low light](gap51/finish153.md)** · Revised 1987 hull reflections and joint shadows. Three matched angles, two rounds of blinded art review.
+
 **0.152 · [Chart and camera continuity](gap51/views152.md)** · V switches views without replacing a framed ship. The exterior shows the camera direction beside the subject. M changes the inset size.
 
 **0.151 · [Aster at East Quay](gap51/ferry151.md)** · Try Broken convoy 13 with Auto. Open Brief at 05:23 to see why Kelda is waiting. On 128 fresh starts the ferry changed 33 cargo outcomes. Queues remain too common.

@@ -57,6 +57,7 @@ export function historical(unit,year,playerHull=false){
   }
   // The skin is unindexed for panel colours. Store smooth normals only for
   // its lathed surface so fittings and plate edges keep their sharp creases.
+  let sailBase
   const smooth=[]
   if(shape==='sub'){
     const skinColor=old?0x465456:0x242e33
@@ -114,6 +115,8 @@ export function historical(unit,year,playerHull=false){
     if(old&&!steam)block(iron,0,y+h+.18,L*tower,.37*B,.72,.095*L,.18*B)
     for(let i=0;i<(steam?1:3);i++)pole(i===1?iron:grey,[0,y+h,L*tower+i*.54],[0,y+h+2.1+i*.45,L*tower+i*.54],.095)
     if(detailed){
+      // Contact shading uses the same dimensions as the stepped footing below.
+      sailBase=new T.Vector4(.1845*B,y,L*tower,.0755*L)
       // Sable's four swept fins share a rounded leading edge and a short
       // contrasting tip. Rotate the same cross section about the long axis.
       for(let k=0;k<4;k++){
@@ -415,6 +418,7 @@ export function historical(unit,year,playerHull=false){
   geo.computeVertexNormals()
   const root=new T.Group()
   for(const [i,v] of smooth.entries())geo.attributes.normal.setXYZ(i,v.x,v.y,v.z)
+  if(sailBase)root.userData.sailBase=sailBase
   root.userData.subFinish=shape==='sub'
   root.add(new T.Mesh(geo,new T.MeshStandardMaterial({vertexColors:true,roughness:.74})))
   return root

@@ -1998,3 +1998,7 @@ A second simulation probe used 128 new Sealed starts. Among 62 eligible, the var
 ## 0.152 · Chart and camera continuity
 
 [Browser captures, comparison and limits](gap51/views152.md). The exterior readout turned from 274° to 004° as the camera orbited. Sable stayed at 036°, 9 kn and 38 m. Switching to the chart from the large inset and back recovered keyboard focus. The old build lost Bergen at pair and hull scale. In the new build each view retained its label coordinates. The first iteration omitted the scene rotation and showed 238° on departure. Fixed and covered with a regression.
+
+## 0.153 · Sable material
+
+[Matched captures, blind review and performance limits](gap51/finish153.md). All three final readers preferred the revised opening and beam. Two preferred the revised stern. Verified the offline game and both comparison sliders. All 695 tests passed. High quality SwiftShader averaged 2.94 callbacks per second for eight seconds. M2 still unmeasured.

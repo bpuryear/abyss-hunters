@@ -31,7 +31,13 @@ const paint=`
   float pixel=max(.001,max(length(dFdx(metal)),length(dFdy(metal))));
   float nearPlates=1.-smoothstep(.09,.72,pixel);
   float nearSpecks=1.-smoothstep(.012,.09,pixel);
-  metal+=vec2(yardLength*.411+sign(yardPos.x)*upright*step(yn.z,yn.x)*4.,.51);
+  #ifdef ABYSS_SABLE_FINISH
+    // A normal-dependent longitudinal offset shears vertical joints as
+    // the flank rolls into the crown. Keep stations fixed along the hull.
+    metal+=vec2(yardLength*.411,.51);
+  #else
+    metal+=vec2(yardLength*.411+sign(yardPos.x)*upright*step(yn.z,yn.x)*4.,.51);
+  #endif
   float mottling=yardNoise(metal*.61);
   float coating=yardNoise(metal*2.8);
   float flecks=yardNoise(metal*27.);
