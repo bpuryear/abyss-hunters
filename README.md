@@ -2,7 +2,9 @@
 
 **Plan battle → Passage trial** opens The Late Crossing, a turn-based design experiment separate from the real-time encounter. Read the [competitive study](docs/gap51/roadmap.md) and [test notes](docs/gap51/trial.md).
 
-**0.58 · Plan battle → Convoy crossing** adds a real-time scenario. Try Calm № 145 → Outer reach → Begin battle. Press **V** for the chart and **N** to advance from event to event. Bergen enters the circle at 15:42 and clears at 16:07 in an untouched run. A civilian in the circle interrupts the 12-second hold. Entry time alone cannot tell you when the passage will be clear. Some voyages pass outside the circle. The initial objective still applies.
+**0.59 · Compare routes** is available in Convoy crossing. Enter 118 and choose Outer reach. On the chart press **N** at each stop until 08:46, when Bergen comes within 1.8 km of the circle. Select **Compare routes**. The gold track previews the alternative, and the dotted track shows the current course. Each entry estimate uses the battle clock. Escape keeps your course. Confirming clears W1 and any partial hold, then changes the helm order. A ship near the passage can pass outside the circle.
+
+**Plan battle → Convoy crossing** adds a real-time scenario. Try Calm № 145 → Outer reach → Begin battle. Press **V** for the chart and **N** to advance from event to event. Bergen enters the circle at 15:42 and clears at 16:07 in an untouched run. A civilian in the circle interrupts the 12-second hold. Entry time alone cannot tell you when the passage will be clear. Some voyages pass outside the circle. The initial objective still applies.
 
 **Open ocean** is the default new encounter. The chart fits a 40 × 26 km area and the mission clock allows 22 minutes. Choose **Coastal drill** for the earlier short scenario. **Plan battle** offers all three scenarios. The green track projects six minutes, while the passage ETA in Open ocean looks through the deadline. **Next event** advances at 32× and pauses when the log changes or you arrive.
 

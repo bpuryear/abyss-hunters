@@ -9,6 +9,8 @@
 
 **Real-time follow-up in 0.58** · [Convoy crossing](../PLAYTESTS.md#058--convoy-crossing-in-real-time) brings a variable civilian delay into the return decision. Test whether players notice the changed circumstances and can explain a revised plan. The hands-off control records a closure in 50 of 256 runs. The independent player gate remains open.
 
+**Route decision in 0.59** · [Lead-time comparison](../evidence/core59/lead.json) found that a switch at closure came too late in every observed case. [The new review](../evidence/core59/review.png) gives both estimates before a switch. Next measure whether players can tell a possible interruption from a confirmed closure and independently choose a course.
+
 # Why the current game feels thin
 
 Open ocean gives away most of the situation at the start. The roster supplies the answers, the objective is usually settled early under the tested script, and much of the remaining trip is spent executing a return. The game has detailed controls for individual moments. It rarely asks the captain to reconsider an earlier commitment.

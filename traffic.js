@@ -89,3 +89,12 @@ export function transitConflict(s,arrival){
   const remaining=s.goal.hold-(plan.seconds||0)
   if(entry+remaining>t.closes)return 'Transit during hold'
 }
+
+// Track the ship that reported engine trouble. Proximity never implies closure.
+export function bergenGap(s){
+  if(!s.battle?.civilianCrossing)return Infinity
+  const gate=s.battle.traffic.alternate
+  const ship=s.battle.convoy.members.find(v=>v.id==='G2')
+  return Math.hypot(ship.x-gate.x,ship.y-gate.y)-gate.radius
+}
+export const bergenNear=s=>bergenGap(s)<=1800

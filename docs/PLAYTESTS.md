@@ -574,3 +574,15 @@ Reviewers flagged an easily missed rule, a symbol obscured by Sable, and the amb
 [First clearance check](evidence/core58/clearance-first.json) found a 5.892 m overlap of conservative circles at seed 413 with 60 seconds of scheduled traffic reserved. A 120-second reservation gave [zero overlaps](evidence/core58/clearance.json) across 2,048 passive encounters including 1,536 additional seeds. Smallest margin 94.827 m. The screen tests straight segments between ticks through the passive loss, excludes the player and submerged contacts, and does not test mesh intersections or all possible orders.
 
 Run `npm test`, `npm run build`, `npm run offline`, then `node tools/crossing58.mjs`, `node tools/standalone.js`, `node tools/planner35.mjs`, `node tools/occupancy58.mjs` and `node tools/clearance58.mjs`. [Historical replay](evidence/core58/legacy.txt) requires `node tools/legacy51.mjs` in a checkout containing the five pinned revisions.
+
+## 0.59 · How early must a player see a possible crossing?
+
+The 0.58 watch line named the ship when Outer reach closed. A new comparison forks the real route change on a copy of the current state. It previews the changed helm, course, entry time and switching costs. It leaves the objective and crew orders alone. Dismissing the panel writes no order. Next event stops on the inward threshold crossing without changing simulation history.
+
+[Timing study](evidence/core59/lead.json) · [Control log](evidence/core59/compare.json) · [Approach](evidence/core59/approach.png) · [Comparison](evidence/core59/review.png) · [Restored](evidence/core59/restored.png)
+
+Seeds 0–255 start at Outer reach with standard crew and no subsequent inputs. 50 runs lasted until a civilian entered Outer. Among those 50, the number whose alternate North entry plus a 12-second hold fit the clock was 34 at 1,800 m from the edge, 18 at 1,200 m, zero at 600 m, zero at 180 m and zero at closure. Median lead at 1,800 m was 355 simulated seconds. All 256 saw that threshold, so the text reports proximity only. The remaining 206 ended without an observed closure. These passive runs cannot estimate false alarm frequency for survivors. The forecast assumes survival, continued presence and no future disruptions beyond scheduled transit. No benefit to win rate has been demonstrated.
+
+Reviewers caught a [gold marker on the wrong destination](evidence/core59/first.png). The [revision at the same clock and viewport](evidence/core59/revised.png) names the current and proposed circles and draws both course traces over civilian symbols. A manual course that misses the passage now states that it has no projected entry. A staged on-station test with a waypoint and one tick held completes on the final tick. These are internal checks. A blinded player comparison is outstanding.
+
+Reproduce with `npm test`, `npm run build`, `npm run offline`, `node tools/compare59.mjs`, `node tools/standalone.js`, `node tools/lead59.mjs` and `node tools/legacy51.mjs`. Historical checks require six pinned Git revisions, including 0.58 saves immediately before and at the new alert and at physical closure.

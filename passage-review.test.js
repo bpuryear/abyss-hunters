@@ -1,0 +1,117 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {startEncounter} from './planner.js'
+import {forecast,order,step} from './sim.js'
+import {bergenGap,bergenNear,convoyAtOuter} from './traffic.js'
+import {comparePassages,passageMarkup} from './passage-review.js'
+
+const crossing=(seed,outer=true)=>startEncounter(seed,outer,0,true,'crossing')
+
+// Discarding the review is Keep course. Only the independent fork accepts.
+function review(s){
+  const before=structuredClone(s)
+  const comparison=comparePassages(s)
+  const html=passageMarkup(s,comparison)
+  assert.deepEqual(s,before)
+  const accepted=structuredClone(before)
+  assert.equal(order(accepted,'divert'),true)
+  assert.deepEqual(comparison.current.projection,forecast(before))
+  assert.deepEqual(comparison.alternate.projection,forecast(accepted))
+  assert.equal(comparison.alternate.lane.title,accepted.goal.name)
+  assert.equal(comparison.speed,accepted.targetSpeed)
+  return {...comparison,accepted,html}
+}
+
+test('Keep course preserves W1 and manual speed while accepting clears W1 and sets auto helm',()=>{
+  const s=crossing(118,false)
+  assert.ok(order(s,'waypoint',[200,350]))
+  order(s,'speed',9)
+  const {accepted,html,speed}=review(s)
+  assert.match(html,/clears W1/)
+  assert.ok(s.battle.waypoint)
+  assert.equal(s.targetSpeed,9)
+  assert.ok(!accepted.battle.waypoint)
+  assert.ok(accepted.battle.guided)
+  assert.equal(speed,16)
+})
+
+test('Keep course preserves a partial hold that switching would reset',()=>{
+  const s=crossing(118)
+  s.battle.secured=1
+  s.x=s.goal.x
+  s.y=s.goal.y
+  s.speed=s.targetSpeed=0
+  for(let i=0;i<4;i++)step(s)
+  const {accepted,html,current}=review(s)
+  assert.equal(current.entry,'On station')
+  assert.equal(s.battle.plan.seconds,4)
+  assert.match(html,/resets 4 s held/)
+  assert.equal(accepted.battle.plan.seconds,0)
+})
+
+test('118 · Bergen crosses the 1800 m warning at 08:46 while a switch still permits entry at 18:41',()=>{
+  const s=crossing(118)
+  for(let i=0;i<525;i++)step(s)
+  assert.ok(bergenGap(s)>1800)
+  assert.equal(bergenNear(s),false)
+  assert.doesNotMatch(comparePassages(s).current.lane.text,/Bergen/)
+  step(s)
+  assert.equal(s.time,526)
+  const v=s.battle.convoy.members.find(v=>v.name==='Bergen')
+  const gap=Math.hypot(v.x-s.goal.x,v.y-s.goal.y)-s.goal.radius
+  assert.equal(bergenGap(s),gap)
+  assert.equal(bergenNear(s),true)
+  assert.equal(convoyAtOuter(s),undefined)
+  const {current,alternate}=review(s)
+  assert.match(current.lane.text,/Bergen 1800 m from edge/)
+  assert.ok(!current.lane.closed)
+  assert.equal(alternate.entry,'18:41')
+  assert.equal(alternate.late,false)
+})
+
+test('145 · when Bergen occupies Outer at 15:42, switching misses the limit',()=>{
+  const s=crossing(145)
+  for(let i=0;i<942;i++)step(s)
+  assert.equal(convoyAtOuter(s)?.name,'Bergen')
+  const {current,alternate,html}=review(s)
+  assert.equal(current.entry,'On station')
+  assert.ok(current.lane.closed)
+  assert.equal(current.late,false)
+  assert.equal(alternate.projection.arrival,undefined)
+  assert.equal(alternate.entry,'No entry')
+  assert.match(html,/No entry on this course by 22:00/)
+})
+
+test('review unavailable outside Crossing, after result, or while repairing',()=>{
+  assert.equal(comparePassages(startEncounter(118,true,0,true,'ocean')),undefined)
+  const s=crossing(118)
+  s.repairing=true
+  assert.equal(comparePassages(s),undefined)
+  s.repairing=false
+  s.result='loss'
+  assert.equal(comparePassages(s),undefined)
+})
+
+test('a manual course missing North does not imply insufficient time',()=>{
+  const {current,html}=review(crossing(1987,false))
+  assert.equal(current.entry,'No entry')
+  assert.match(html,/Manual · Entry/)
+  assert.doesNotMatch(html,/Too late/)
+})
+
+test('being on station with W1 active still counts the final eleven hold ticks',()=>{
+  const s=crossing(118)
+  s.time=1309
+  s.battle.secured=1
+  s.battle.plan.seconds=1
+  s.x=s.goal.x
+  s.y=s.goal.y
+  s.speed=s.targetSpeed=0
+  order(s,'waypoint',[0,0])
+  assert.ok(s.battle.waypoint)
+  const {current}=review(s)
+  assert.equal(current.entry,'On station')
+  assert.equal(current.late,false)
+  for(let i=0;i<11;i++)step(s)
+  assert.equal(s.result,'win')
+})

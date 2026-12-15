@@ -2,7 +2,7 @@ import {inside} from './battle.js'
 import {entryText} from './detour-preview.js'
 import {clock} from './operations.js'
 import {escortAt} from './crossing.js'
-import {convoyAtOuter,occupied,transitConflict} from './traffic.js'
+import {bergenGap,bergenNear,convoyAtOuter,occupied,transitConflict} from './traffic.js'
 
 // The event display follows the original commitment across camera changes.
 export function eventReadout(s){
@@ -27,6 +27,7 @@ export function laneReadout(s,lane){
     if(member)return {title,text:'Convoy · '+member.name+(held?' + Tern':' in circle'),closed:true}
     if(held)return {title,text:'Tern · '+clock(sweep.clear-s.time)+' left · no convoy',closed:true}
     if(inbound)return {title,text:'Tern '+clock(sweep.enter)+'–'+clock(sweep.clear)+' · no convoy',inbound:true}
+    if(bergenNear(s))return {title,text:'Convoy · Bergen '+Math.ceil(bergenGap(s))+' m from edge'}
     const locked=t.diverted&&!s.battle.secured
     return {title,text:locked?'No convoy · hold locked':'Open · no convoy in circle'}
   }

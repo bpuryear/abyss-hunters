@@ -261,7 +261,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
     }
     rose()
     }
-    const x=X(s.x),y=Y(s.y),g=s.goal,gx=X(g.x),gy=Y(g.y)
+    const x=X(s.x),y=Y(s.y),g=draft?.goal??s.goal,gx=X(g.x),gy=Y(g.y)
     const own=vesselFor(s.battle?.c,'Sable')
     const physical=!mini&&own&&scale*own.length>=36
     overview=historical&&!mini&&!paired&&zoom<sectorZoom
@@ -438,13 +438,14 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
         line(a-6,b,a-1,b+5,tint);line(a-1,b+5,a+8,b-5,tint)
       }
     }
-    const traffic=s.battle?.traffic
+    const original=s.battle?.traffic
+    const traffic=draft?.goal?{...original,diverted:!original.diverted}:original
     const outerShip=s.battle?.civilianCrossing&&convoyAtOuter(s)
     const outerClosure=!s.battle?.civilianCrossing?'':outerShip||escortAt(s,'alternate')?' · CLOSED':' · CLEAR'
     if(traffic){
       const alt=traffic.diverted?traffic.main:traffic.alternate
       const ax=X(alt.x),ay=Y(alt.y)
-      const altLabel=alt.name.toUpperCase()+(traffic.diverted?'':outerClosure)
+      const altLabel=alt.name.toUpperCase()+(draft?.goal?' · CURRENT':'')+(traffic.diverted?'':outerClosure)
       c.setLineDash([4,4])
       circle(ax,ay,alt.radius*scale,mint,'#98f3bd0b')
       c.setLineDash([])
@@ -516,7 +517,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
     const goalY=gy-radius<54?gy+radius+22:gy-radius-13
     if(layout){
       reserve(gx,gy,Math.min(62,radius)+4)
-      note(0,gx,gy,stationLabel(g)+(traffic?.diverted?outerClosure:''),sans,gold,{vertical:goalY-gy-5,gap:radius+12,start:radius,side:gx<x?-1:1})
+      note(0,gx,gy,stationLabel(g)+(draft?.goal?' · PROPOSED':'')+(traffic?.diverted?outerClosure:''),sans,gold,{vertical:goalY-gy-5,gap:radius+12,start:radius,side:gx<x?-1:1})
     }else if(!mini&&traffic&&!s.battle.index){
       c.textAlign=traffic.diverted?'right':'left'
       label(stationLabel(g),gx,goalY+(goalY<gy?-19:0),gold,sans)
@@ -530,7 +531,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       const station=stationFor(s.rescue)
       circle(X(station.x),Y(station.y),tugClearance*scale,rust,'#ff552240')
     }
-    if(draft){
+    if(draft&&!draft.goal){
       // The live track remains a reference while the helm is unchanged.
       c.save()
       c.lineWidth=2
@@ -542,7 +543,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       c.stroke()
       c.restore()
     }
-    const {points,warning,waypointArrival}=hover?{points:[]}:draft?.proposed??projection??forecast(s)
+    const {points,warning,waypointArrival}=hover&&!draft?{points:[]}:draft?.proposed??projection??forecast(s)
     let last={x,y}
     c.textAlign='left'
     for(const point of points){
@@ -731,6 +732,26 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       hits.push({id:v.id,x:a,y:b,l,r:l+30,ly:b})
     }
     if(!mini)drawConvoy()
+    if(draft?.goal&&layout){
+      // Keep both routes readable even when civilian symbols overlap them.
+      const trace=(path,ink,width,dashes)=>{
+        c.beginPath()
+        c.moveTo(x,y)
+        for(const point of path)c.lineTo(X(point.x),Y(point.y))
+        c.setLineDash(dashes)
+        c.lineWidth=width+2
+        c.strokeStyle='#102326'
+        c.stroke()
+        c.lineWidth=width
+        c.strokeStyle=ink
+        c.stroke()
+      }
+      c.save()
+      c.lineJoin=c.lineCap='round'
+      trace(projection.points,'#b8eeed',2,[1,5])
+      trace(points.filter(p=>!warning||p.t<warning.t),gold,2.5,[])
+      c.restore()
+    }
     c.save();c.translate(x,y);c.rotate(s.heading*Math.PI/180)
     if(mini)c.scale(.55,.55)
     else if(bluewater&&km<30)c.scale(.8,.8)

@@ -9,6 +9,7 @@ import {decodeBattle,encodeBattle} from '../single-check.js'
 const base=new URL('../',import.meta.url)
 const cwd=fileURLToPath(base)
 const revisions=[
+  ['0.58','6926ecb5e950f222c9587d114d29a5724ad75c38'],
   ['0.57','a13d20a6c26fcc4590cc7b96e89e8e087fe3da8d'],
   ['0.56','7ec0d2c9f9c3f4f2936ad06d47d25a457e20b41d'],
   ['0.49','19aef71a39ab51e0b1729b34f938af985dd5d69f'],
@@ -46,6 +47,18 @@ for(const [version,rev] of revisions){
     const {startEncounter}=await import('../planner.js'+suffix)
     const old=await import('../single-check.js'+suffix)
     const {order,step}=await import('../sim.js'+suffix)
+    if(version==='0.58'){
+      const crossing=startEncounter(118,true,0,true,'crossing')
+      for(const time of [525,526,880]){
+        while(crossing.time<time&&!crossing.result)step(crossing)
+        assert.equal(crossing.time,time)
+        const raw=old.encodeBattle(crossing,[[0,'crossing',1]])
+        const {state,inputs}=decodeBattle(raw)
+        assert.equal(encodeBattle(state,inputs),raw)
+        console.log('PASS historical crossing',version,time)
+        passed++
+      }
+    }
     if(version==='0.56'||version==='0.57'){
       const sailing=startEncounter(1987,false,0,true,'ocean')
       for(const time of [131,132,333]){

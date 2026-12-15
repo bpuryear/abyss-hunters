@@ -1,3 +1,4 @@
+import {comparePassages,passageMarkup} from './passage-review.js'
 import {civilianReport,recentActivity} from './civilian-report.js'
 import {previewDetour,entryText} from './detour-preview.js'
 import {qualityFor} from './graphics.js'
@@ -18,7 +19,7 @@ function order(state,key,value){
   return accepted
 }
 import {returnState,outcomeLine,reviewFrame,reviewMarkup,bindReview} from './review.js'
-import {transitConflict} from './traffic.js'
+import {bergenNear,transitConflict} from './traffic.js'
 import {suspended,floodRisk} from './support.js'
 import {assignWatch,respond,renderWatch,shotAt,shotElapsed} from './combat-watch.js'
 import {cinematicMotion} from './cinematic-motion.js'
@@ -389,7 +390,7 @@ function show(title,html,back='Close'){
   panel.classList.toggle('war',title==='North Line'||title==='Breakwater')
   const passage=title==='Sound Passage'
   panel.classList.toggle('dispatch-book',passage)
-  panel.classList.toggle('paper',folio||title==='Review course'||title==='Plan single battle'||title==='North Line'||title==='Breakwater'||title==='Campaign seed'||title==='Battle orders'||passage||title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
+  panel.classList.toggle('paper',folio||title==='Review course'||title==='Compare passages'||title==='Plan single battle'||title==='North Line'||title==='Breakwater'||title==='Campaign seed'||title==='Battle orders'||passage||title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
   panel.innerHTML='<h2>'+title+'</h2>'+html+(back?button('close',back):'')
   if(!panel.open)panel.showModal()
   panel.scrollTop=0
@@ -632,6 +633,8 @@ function refresh(){
     $('plotNotice').textContent=warnings.join(' / ')
     if(plotting)$('hintText').textContent=plotError||(s.battle.bluewater?'Click to preview W1':'Click to set W1')+' · Drag to pan · Esc cancels'
     updateWatchLine(s,$,act,prefs.followHits,projection)
+    act('changeLane').textContent=s.battle.civilianCrossing?'Compare routes':'Switch passage'
+    act('changeLane').title=s.battle.civilianCrossing?'Compare entry estimates before switching':'Switch return route and start helm assistance'
     act('changeLane').disabled=!!s.repairing
     if(!paused&&!seeking&&!s.damage&&s.followNotice&&rate===1&&s.time<s.followNotice.until)
       $('hintText').textContent='1× · '+s.followNotice.text
@@ -639,7 +642,7 @@ function refresh(){
   updateWake(s,$,act,paused,inWake())
   updateHelm(s,projection)
   if(!$('map').hidden){
-    const draft=panel.open&&$('detourPreview')?.draft
+    const draft=panel.open&&($('detourPreview')||$('passageReview'))?.draft
     if(draft){
       $('hintText').textContent='PREVIEW · Gold proposal · Dotted current track'
       $('plotNotice').hidden=true
@@ -849,7 +852,7 @@ function summary(){
 panel.addEventListener('close',()=>{
   if(panel.open)return
   releaseModel()
-  const review=$('detourPreview')
+  const review=$('detourPreview')||$('passageReview')
   if(review?.draft){
     delete review.draft
     if(s)refresh()
@@ -943,7 +946,7 @@ function singleOrders(){
   const next=s.battle.secured?'Passage · '+returnState(s):'Then · '+hold
   return `<div class="briefLead">Sable · Norwegian Sea · 1987 <span>Clock held · ${clock(s.time)} / ${clock(s.deadline)}</span></div>
 <p><strong>Now · ${task}</strong><br>${next}</p>
-${s.battle.civilianCrossing?'<p>Convoy crossing · Outer reach needs 12 uninterrupted seconds. A civilian entering the circle resets your hold. Press I to check the convoy.</p>':''}
+${s.battle.civilianCrossing?'<p>Convoy crossing · Outer reach needs 12 uninterrupted seconds. A civilian entering the circle resets your hold. Next event pauses when Bergen comes within 1.8 km of the circle. Compare routes previews a switch. Press I to check the convoy.</p>':''}
 <p>You command Sable. Switching views keeps your orders. V changes view, Space pauses or resumes, and O toggles the side panel.</p>
 <details><summary>Routes and timing</summary>
 <p>On Chart, Add waypoint plots W1 before your return passage. In Open ocean, review the projected entry time before confirming. Escape keeps the current course. The helm orders at least 16 kn. Adjust speed as needed. The helm turns for the passage when close to W1 or after a missed turn. W1 shows time until the turn. ETA gives projected circle entry on the battle clock under current conditions. Direct skips W1. Manual heading or switching passages clears it.</p>
@@ -1241,7 +1244,24 @@ const actions={
     if(!external)await actions.external()
     render?.cut();refresh()
   },
-  switchLane:()=>{order(s,'divert');refresh()},
+  switchLane:()=>{
+    if(!s.battle.civilianCrossing){order(s,'divert');refresh();return}
+    const comparison=comparePassages(s)
+    if(!comparison)return
+    show('Compare passages',passageMarkup(s,comparison),'')
+    $('passageReview').draft={goal:comparison.goal,waypoint:null,proposed:comparison.alternate.projection}
+    refresh()
+    const confirm=act('confirmPassage')
+    confirm.onclick=e=>{
+      e.stopPropagation()
+      if(!panel.open||!panel.contains(confirm)||confirm.disabled)return
+      confirm.disabled=true
+      cancelSeek()
+      order(s,'divert')
+      panel.close()
+      refresh()
+    }
+  },
   guide:guideOrder,
   course:()=>{
     if(s.battle?.plan)return guideOrder()
@@ -1422,6 +1442,7 @@ document.onkeydown=e=>{
 window.onresize=()=>{if(s)refresh()}
 document.onvisibilitychange=()=>{meter.reset();adaptive.sample(performance.now(),false);if(document.hidden&&s&&!s.result){if(panel.open)drill?.hold();cancelSeek();if(photo)wasPaused=true;paused=true;refresh()}}
 function tick(){
+  const outside=seeking&&!bergenNear(s)
   const phase=s.phase,danger=s.damage,d=distance(),entry=s.log[0]
   const held=suspended(s)
   const priorJob=s.battle?.support?.active
@@ -1455,9 +1476,11 @@ function tick(){
   if(s.battle){
     const latest=s.log[0]
     const report=!prefs.convoyStops&&latest===convoyEvent(s.battle.convoy,s.time)?s.log[1]:latest
-    if(seeking&&(entry!==report||d>s.goal.radius&&inside(s))){
+    const approach=outside&&bergenNear(s)
+    const arrived=d>s.goal.radius&&inside(s)
+    if(seeking&&(entry!==report||arrived||approach)){
       cancelSeek()
-      stopReason=entry!==report?report:'Arrived at '+s.goal.name
+      stopReason=entry!==report?report:arrived?'Arrived at '+s.goal.name:'Bergen within 1.8 km of Outer reach · Compare routes'
       paused=true
       acc=0
     }
