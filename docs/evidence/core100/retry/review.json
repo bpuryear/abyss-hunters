@@ -1,0 +1,63 @@
+{
+  "sha256": "81cf34172bf9631958f0c5b81549baa27c8d58ff49b3e4668e90ffba972be867",
+  "chromium": "156.0.8078.79",
+  "cases": [
+    {
+      "width": 1280,
+      "label": "retry",
+      "pair": "true",
+      "clock": "16:18 / 22:00",
+      "hint": "PAUSED · Retry from 16:18 · Space to resume",
+      "paused": true,
+      "chart": true,
+      "saveUnchanged": true,
+      "selection": {
+        "label": "Retry from 16:18",
+        "visible": true,
+        "overflow": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "width": 1280,
+      "label": "next",
+      "pair": "true",
+      "clock": "16:20 / 22:00",
+      "hint": "PAUSED · Sable hit. Drive damaged · speed limited.",
+      "paused": true,
+      "chart": true,
+      "saveUnchanged": true
+    },
+    {
+      "width": 1024,
+      "label": "retry",
+      "pair": "true",
+      "clock": "16:18 / 22:00",
+      "hint": "PAUSED · Retry from 16:18 · Space to resume",
+      "paused": true,
+      "chart": true,
+      "saveUnchanged": true,
+      "selection": {
+        "label": "Retry from 16:18",
+        "visible": true,
+        "overflow": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "width": 1024,
+      "label": "next",
+      "pair": "true",
+      "clock": "16:20 / 22:00",
+      "hint": "PAUSED · Sable hit. Drive damaged · speed limited.",
+      "paused": true,
+      "chart": true,
+      "saveUnchanged": true
+    }
+  ],
+  "errors": []
+}

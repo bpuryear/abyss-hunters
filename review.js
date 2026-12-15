@@ -112,7 +112,7 @@ export function reviewMarkup(s,frames,departure=''){
 
 const waitDuration=seconds=>seconds<60?seconds+'s':Math.floor(seconds/60)+'m '+String(seconds%60).padStart(2,'0')+'s'
 
-export function bindReview(panel,frames){
+export function bindReview(panel,frames,retry){
   const get=id=>panel.querySelector('#'+id),slider=get('reviewTime')
   const events=[],losses=holdLosses(frames)
   const byIndex=new Map(losses.map(loss=>[loss.index,loss]))
@@ -200,6 +200,11 @@ export function bindReview(panel,frames){
   get('reviewLog').replaceChildren(...rows)
   function draw(i){
     const f=frames[i]
+    if(retry){
+      const button=get('retryMoment')
+      button.disabled=i===frames.length-1
+      button.textContent=button.disabled?'Retry from log':'Retry from '+clock(f.time)
+    }
     slider.value=i
     slider.setAttribute('aria-valuetext',clock(f.time))
     get('reviewChart').innerHTML=coursePlot(frames,i)
@@ -218,6 +223,10 @@ export function bindReview(panel,frames){
       log.scrollTop=rows[Math.max(0,current-1)].offsetTop
     previous.disabled=i===0
     next.disabled=i===frames.length-1
+  }
+  if(retry)get('retryMoment').onclick=()=>{
+    stop()
+    retry(frames[+slider.value])
   }
   slider.oninput=()=>select(+slider.value)
   previous.onclick=()=>select(events.findLast(e=>e.index<+slider.value).index)

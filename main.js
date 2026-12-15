@@ -13,7 +13,7 @@ import {practiceConsole,practicePanel} from './practice-ui.js'
 let drill
 import {wakePanel,updateWake} from './wake-ui.js'
 import {guardedSave} from './save-lock.js'
-import {record,saveBattle,loadBattle} from './single-check.js'
+import {record,saveBattle,loadBattle,retryAt} from './single-check.js'
 let inputs=[],replacement=null
 function order(state,key,value){
   const accepted=simulateOrder(state,key,value)
@@ -492,8 +492,9 @@ function start(state,restored=null){
     }
     stopReason=restored.recovered?'Recovered earlier battle save':'Battle restored'
   }
-  $("game").classList.remove("folded","wide")
-  setCompactHelm(false)
+  $('game').classList.toggle('folded',!!state.single&&!!state.battle?.assigned&&prefs.foldedSidebar===true)
+  $('game').classList.toggle('wide',!!state.single&&prefs.wideInset===true)
+  setCompactHelm(!!state.single&&compactWidth.matches&&prefs.compactHelm===true)
   $('game').classList.toggle('single',!!state.single)
   chartMember=null;focusId=null;selectedId=state.battle?.selected??null;s=state;paused=!!restored;rate=1;acc=0;meter.reset();adaptive.reset();last=performance.now()
   $('mission').textContent=s.single?'Norwegian Sea':missionName(s)
@@ -1007,9 +1008,23 @@ function summary(){
   const won=s.result==='win'
   if(s.single){
     show(won?'Passage cleared':s.hull?'Time expired':'Sable lost',
-      reviewMarkup(s,review,departure())+'<div class="reviewActions">'+button('replay','Retry same conditions')+button('shuffleBattle','New conditions')+button('home','Title screen')+'</div>','')
+      reviewMarkup(s,review,departure())+'<div class="reviewActions">'+button('replay','Restart from 00:00')+'<button id="retryMoment" disabled title="Select an earlier second to resume before orders at that moment. Your save stays unchanged.">Retry from log</button>'+button('shuffleBattle','New conditions')+button('home','Title screen')+'</div>','')
     $('reason').textContent=outcomeLine(s,review)
-    bindReview(panel,review)
+    bindReview(panel,review,frame=>{
+      const restored=retryAt(s,inputs,frame)
+      if(!restored){
+        $('reason').textContent='Could not reconstruct this moment. Select another time or retry from the start.'
+        return
+      }
+      start(restored.state,restored)
+      // Reuse the civilian pair view when retrying a closed crossing.
+      if(frame.alternate&&frame.trafficClosed&&frame.outerTraffic){
+        chartMember=s.battle.convoy.members.find(v=>v.name===frame.outerTraffic)?.id
+        if(chartMember)map.adjust('frame',s)
+      }
+      stopReason='Retry from '+clock(frame.time)+' · Space to resume'
+      refresh()
+    })
     return
   }
   const history=read('history')
@@ -1227,6 +1242,19 @@ async function finishBattleSave(leave,expected){
   if(leave)return home()
   show('Battle saved','<p>Encounter '+s.battle.c.seed+' · '+clock(s.time)+'. Choose Continue single battle on the title screen to resume paused.</p>','Resume')
 }
+// Mirror helm.css without replacing the player's choice at narrow widths.
+const compactWidth=matchMedia('(min-width:1100px)')
+compactWidth.addEventListener('change',()=>{
+  if(!s?.single)return
+  setCompactHelm(compactWidth.matches&&prefs.compactHelm===true)
+  refresh()
+})
+// Only explicit layout commands persist. Station changes temporarily reveal the sidebar.
+function rememberLayout(key,value){
+  if(!s?.single)return
+  prefs[key]=value
+  write('options',prefs)
+}
 function setCompactHelm(compact){
   $('helm').classList.toggle('compact',compact)
   const toggle=act('helmSize')
@@ -1236,7 +1264,9 @@ function setCompactHelm(compact){
 const actions={
   helmSize:()=>{
     if(!s?.single||!act('helmSize').getClientRects().length)return
-    setCompactHelm(!$('helm').classList.contains('compact'))
+    const compact=!$('helm').classList.contains('compact')
+    setCompactHelm(compact)
+    rememberLayout('compactHelm',compact)
     act('helmSize').focus({preventScroll:true})
     refresh()
   },
@@ -1347,12 +1377,12 @@ const actions={
   fold:()=>{
     if(station)leaveStation()
     if(!s.battle?.assigned)return
-    $('game').classList.toggle('folded')
+    rememberLayout('foldedSidebar',$('game').classList.toggle('folded'))
     view(external,true);refresh()
   },
   wide:()=>{
     if(!external)return
-    if(inset)$('game').classList.toggle('wide')
+    if(inset)rememberLayout('wideInset',$('game').classList.toggle('wide'))
     inset=true;view(true);refresh()
   },
   inset:()=>{inset=!inset;view(true);refresh()},

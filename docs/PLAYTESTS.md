@@ -1648,3 +1648,26 @@ BASELINE=1 BUILD=../Abyss-0.98.0.html OUT=/tmp/old99 node tools/outlook99.mjs
 OUT=/tmp/final99 node tools/outlook99.mjs
 python3 tools/study52.py
 ```
+
+## 0.100 · Retry a decision
+
+[Current priorities](gap51/priorities.md) supersede the earlier release order. [The opening audit](evidence/core100/briefs.json) checks two modes with 96 seeds each. Mission diversity is still the largest unresolved design problem.
+
+Restarting from zero makes it costly to test a late choice. Retry rebuilds the journal up to the selected second, including departure setup but excluding that second's player inputs. It checks the reconstructed review frame before leaving the debrief. A mismatched frame, overlong journal or terminal sample cannot start a retry. Branches leave the original save untouched. The previous debrief is no longer available after leaving it. Branches do not form a persistent tree.
+
+[Early retry](evidence/core100/early/1280-retry.png) restored 16:18 but compressed the crossing into a wide chart. The reviewer found the two restart labels ambiguous. The revision labels the full restart 00:00 and uses the existing civilian pair framing on a blocked outer crossing. [Final browser checks](evidence/core100/retry/review.json) resume at 16:18 from encounter 385, preserve the exact save string and advance to 16:20 at both desktop sizes. The Node branch test also reproduces the 09:12 checkpoint exactly, changes the outcome and verifies a new speed order can be saved and loaded.
+
+Compare [0.99](evidence/core100/baseline/review.json) with [persistent layout](evidence/core100/layout/review.json). H, O and M control helm size, sidebar visibility and exterior inset width. The script checks default and customized controls, a narrow viewport, returning to full size, reloading the page, continuing a saved voyage, exterior framing and resetting the choices. Explicit layout changes use browser preferences independent of the input journal. Older saves and their orders stay unchanged. [Build checks](evidence/core100/checks.txt) and [performance limitations](PERFORMANCE.md) accompany the captures. These were automated exercises with agent criticism. No human preference or parity claim follows.
+
+```sh
+node tools/briefs100.mjs
+npm test
+npm run build
+npm run offline
+node tools/standalone.js
+BASELINE=1 BUILD=../Abyss-0.99.0.html OUT=/tmp/base-layout100 node tools/layout100.mjs
+OUT=/tmp/layout100-final node tools/layout100.mjs
+OUT=/tmp/retry100f node tools/retry100.mjs
+node tools/desktop-perf.mjs --smoke --out=/tmp/perf100f.json
+python3 tools/study52.py
+```

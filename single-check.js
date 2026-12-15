@@ -94,12 +94,27 @@ export function decodeBattle(raw){
   }catch{return null}
 }
 
+function packetFor(s,time,inputs){
+  const version=s.battle.civilianCrossing?(s.battle.convoy.front!==undefined?5:s.battle.variableConvoy?4:3):s.battle.bluewater&&!s.battle.legacyOcean?2:1
+  const packet=[version,s.battle.c.seed,time,inputs]
+  packet.push(checksum(JSON.stringify(packet)))
+  return JSON.stringify(packet)
+}
+
+// Review samples come after the simulation tick and before that second's
+// player inputs. A planner row is setup, even when returning to second zero.
+export function retryAt(s,inputs,frame){
+  if(!s.single||!s.result||!frame||frame.time>=s.time)return null
+  const prior=inputs.filter(([time,key],i)=>time<frame.time||
+    (i===0&&time===0&&['plan','offshore','ocean','crossing'].includes(key)))
+  const restored=decodeBattle(packetFor(s,frame.time,prior))
+  if(!restored||JSON.stringify(restored.review.at(-1))!==JSON.stringify(frame))return null
+  return restored
+}
+
 export function encodeBattle(s,inputs){
   if(!s.single||s.result)throw Error('No ongoing single battle')
-  const version=s.battle.civilianCrossing?(s.battle.convoy.front!==undefined?5:s.battle.variableConvoy?4:3):s.battle.bluewater&&!s.battle.legacyOcean?2:1
-  const packet=[version,s.battle.c.seed,s.time,inputs]
-  packet.push(checksum(JSON.stringify(packet)))
-  const raw=JSON.stringify(packet)
+  const raw=packetFor(s,s.time,inputs)
   const replay=decodeBattle(raw)
   // A cinematic banner expires on its own and is not part of the simulation.
   const live={...s}

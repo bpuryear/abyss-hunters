@@ -125,3 +125,18 @@ The baseline used build `9231469b`. Candidate screenshots used `55b066ec` and ti
 ## 0.90 · Timing controls
 
 For underwater motion use [the 0.90 procedure](PLAYTESTS.md#090--moving-water). At 960×540 the Balanced backdrop now has 480×216 samples. High bypasses that texture. In the benchmark BATCH=4 renders four successive simulated views before one synchronous WebGL readback. CONTROL=1 loads the baseline source into both slots with different JS global names. REVERSE=1 swaps canvases and which participant draws first. Keep other expensive jobs idle. The benchmark reports synchronized render cost. It does not measure frame pacing, input latency, GPU-only time or interactive FPS.
+
+## 0.100 · Open ocean desktop harness
+
+The earlier frames script launched Glass Tide. The [new harness](../tools/desktop-perf.mjs) starts Open ocean at high quality, records browser callback intervals and clock changes, and checks WebGL, view, pause state and renderer. [Linux chart smoke](evidence/core100/smoke.json) used Chromium with SwiftShader. In a two-second sample with no warmup, 48 callbacks averaged 23.8 per second. The slowest complete rolling second contained 22 callbacks. Two intervals exceeded 33.3 ms and one took 633.4 ms. Shared cloud CPU and startup work confound this result. Treat it only as a harness check.
+
+Run the commands from the repository root after building the offline file. Hardware mode rejects reported software renderers. Target mode also checks the machine profile documented above. Use a fresh browser for each trial. Record thermals, power and Instruments data separately. The two automated views cover only part of the full target protocol. There is no M2 pass.
+
+```sh
+node tools/desktop-perf.mjs --smoke --out=/tmp/smoke.json
+for view in chart external; do
+  for trial in 1 2 3; do
+    node tools/desktop-perf.mjs --target --view="$view" --out="m2-$view-$trial.json"
+  done
+done
+```

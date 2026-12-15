@@ -1,0 +1,176 @@
+{
+  "baseline": true,
+  "sha256": "11d32584b59f222a7f27b05815810cd9e2b857fae3ba5c14e3d6f902f530d6eb",
+  "chromium": "156.0.8078.79",
+  "cases": [
+    {
+      "name": "initial",
+      "viewport": 1280,
+      "compact": false,
+      "folded": false,
+      "wide": false,
+      "exterior": false,
+      "expanded": "true",
+      "panel": "true",
+      "inset": "false",
+      "height": 116,
+      "width": 976,
+      "controls": true,
+      "sidebar": true,
+      "orders": [
+        "09:12 / 22:00",
+        "338",
+        "16",
+        "38"
+      ]
+    },
+    {
+      "name": "custom",
+      "viewport": 1280,
+      "compact": true,
+      "folded": true,
+      "wide": false,
+      "exterior": false,
+      "expanded": "false",
+      "panel": "false",
+      "inset": "false",
+      "height": 72,
+      "width": 1280,
+      "controls": false,
+      "sidebar": false,
+      "orders": [
+        "09:12 / 22:00",
+        "338",
+        "16",
+        "38"
+      ]
+    },
+    {
+      "name": "narrow",
+      "viewport": 1024,
+      "compact": true,
+      "folded": true,
+      "wide": false,
+      "exterior": false,
+      "expanded": "false",
+      "panel": "false",
+      "inset": "false",
+      "height": 116,
+      "width": 1024,
+      "controls": true,
+      "sidebar": false,
+      "orders": [
+        "09:12 / 22:00",
+        "338",
+        "16",
+        "38"
+      ]
+    },
+    {
+      "name": "returned",
+      "viewport": 1280,
+      "compact": true,
+      "folded": true,
+      "wide": false,
+      "exterior": false,
+      "expanded": "false",
+      "panel": "false",
+      "inset": "false",
+      "height": 72,
+      "width": 1280,
+      "controls": false,
+      "sidebar": false,
+      "orders": [
+        "09:12 / 22:00",
+        "338",
+        "16",
+        "38"
+      ]
+    },
+    {
+      "name": "small",
+      "viewport": 1280,
+      "compact": true,
+      "folded": true,
+      "wide": false,
+      "exterior": true,
+      "expanded": "false",
+      "panel": "false",
+      "inset": "false",
+      "height": 72,
+      "width": 333,
+      "controls": false,
+      "sidebar": false,
+      "orders": [
+        "09:12 / 22:00",
+        "338",
+        "16",
+        "38"
+      ]
+    },
+    {
+      "name": "large",
+      "viewport": 1280,
+      "compact": true,
+      "folded": true,
+      "wide": true,
+      "exterior": true,
+      "expanded": "false",
+      "panel": "false",
+      "inset": "true",
+      "height": 72,
+      "width": 512,
+      "controls": false,
+      "sidebar": false,
+      "orders": [
+        "09:12 / 22:00",
+        "338",
+        "16",
+        "38"
+      ]
+    },
+    {
+      "name": "reload",
+      "viewport": 1280,
+      "compact": false,
+      "folded": false,
+      "wide": false,
+      "exterior": false,
+      "expanded": "true",
+      "panel": "true",
+      "inset": "false",
+      "height": 116,
+      "width": 976,
+      "controls": true,
+      "sidebar": true,
+      "orders": [
+        "09:12 / 22:00",
+        "338",
+        "16",
+        "38"
+      ]
+    },
+    {
+      "name": "exterior",
+      "viewport": 1280,
+      "compact": false,
+      "folded": false,
+      "wide": false,
+      "exterior": true,
+      "expanded": "true",
+      "panel": "true",
+      "inset": "false",
+      "height": 116,
+      "width": 333,
+      "controls": true,
+      "sidebar": false,
+      "orders": [
+        "09:12 / 22:00",
+        "338",
+        "16",
+        "38"
+      ]
+    }
+  ],
+  "errors": []
+}

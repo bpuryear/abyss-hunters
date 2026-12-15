@@ -1,0 +1,42 @@
+[
+  {
+    "mode": "ocean",
+    "second": 0,
+    "runs": 96,
+    "ended": 0,
+    "assignments": 1,
+    "convoyRosters": 1,
+    "layouts": 96,
+    "weather": 3
+  },
+  {
+    "mode": "ocean",
+    "second": 180,
+    "runs": 96,
+    "ended": 0,
+    "assignments": 1,
+    "convoyRosters": 1,
+    "layouts": 96,
+    "weather": 3
+  },
+  {
+    "mode": "crossing",
+    "second": 0,
+    "runs": 96,
+    "ended": 0,
+    "assignments": 1,
+    "convoyRosters": 1,
+    "layouts": 96,
+    "weather": 3
+  },
+  {
+    "mode": "crossing",
+    "second": 180,
+    "runs": 96,
+    "ended": 0,
+    "assignments": 1,
+    "convoyRosters": 1,
+    "layouts": 96,
+    "weather": 3
+  }
+]

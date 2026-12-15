@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.100 · Retry a decision** · In a single battle debrief, select an earlier event or drag the timeline and press **Retry from**. The chart opens paused before the orders you gave at that second. **H** changes helm size, **O** toggles the sidebar and **M** changes the exterior inset. Single battles remember those layout choices in this browser. [Current priorities](docs/gap51/priorities.md).
+
 **0.99 · Compare passages** · Choose **Switch passage** in Convoy crossing to preview the other course. Once the return is unlocked, compare the estimated finish and entry times. [See the route reversal and drive fault](docs/gap51/routing.md#which-passage-finishes-first).
 
 **0.98 · Passage close-up** · In a debrief, select a wait or drag the time slider. On long voyages, a close-up shows Sable inside the return circle when there is room beside the course. Read the [walkthrough](docs/gap51/routing.md#read-the-passage-at-the-selected-second).

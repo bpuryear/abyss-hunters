@@ -1,5 +1,7 @@
 # Project Abyss competitive study and gameplay roadmap
 
+**0.100 · [Current priorities](priorities.md)**. Both main modes repeated one assignment in 96 starts each. Test changing orders on fixed geography before further tuning the passage estimates. Older entries below preserve the evidence and proposed tests at the time.
+
 **0.99 update** · [Earlier entry can mean later completion](routing.md). We found 42 reversals in 675 comparable forecasts. The comparison now leads with completion when both estimates are usable. The next test should measure whether players notice a changed constraint and can explain why their plan stopped working.
 
 **0.97 update** · The [matched route trials](routing.md) found unique successes for each passage. The one-change rule failed the waiting test. Keep both choices, review closures in the watch log and test whether players can explain forecast errors before adding more routes.
