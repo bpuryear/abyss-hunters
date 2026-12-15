@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.177 · [Title and resume](START177.md)** · The title updates single-battle saves from other tabs. Replacement checks both original storage values. Keep the region visible when comparing saves. No journal migration.
+
 **0.176 · [Patrol audio](AUDIO176.md)** · Track the pressure record across successive public views. Live contact and continuing friction have separate cues. Visibility changes request silence without waiting for another frame. No journal or simulation changes.
 
 **0.175 · [Seabed contact](SEDIMENT175.md)** · Regional journals 35–38 reconstruct the last eight seconds of grounding positions during replay. The effect uses the regional grid and the hull footprint. Save format and physics stay unchanged.

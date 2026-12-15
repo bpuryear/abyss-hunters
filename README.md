@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.177 · [Starting and resuming a battle](docs/START177.md)** · Preview the boat, location and time remaining in Continue battle. Find the scenario ID in setup or the pause menu.
+
 **0.176 · [Patrol audio](docs/AUDIO176.md)** · Regional dives and ascents now retain their sound cues. Press U to monitor Sable. Hiding the tab silences playback.
 
 **0.175 · [Seabed contact](docs/SEDIMENT175.md)** · In a new Open ocean patrol, grounding stirs up a short-lived trail on the seabed. Watch it settle as the boat rises.

@@ -2094,3 +2094,7 @@ A current could pin the boat after a shore stop. Rolling the whole pose back blo
 ## 0.176 · Regional audio
 
 [Clip, measurements and reproduction](AUDIO176.md). Fresh watch views initially failed all 11 projection checks, including nested cases. The corrected depth and structure trackers now match stable game states at 30, 60 and 120 updates per second. The old standalone kept playing at full level when the visibility test stopped browser frames. The revised build measured zero peak in the hidden and muted windows. Returning to the tab restored quiet ambience while the game remained paused. The monitor showed less than a metre before grounding and Grounded at 01:13. All 929 tests passed. The offline smoke test recorded no external requests or script errors. The blind waveform review informed the second impact revision. No human preference or target hardware claim is made.
+
+## 0.177 · Title, save and return
+
+[Matched first minute](START177.md) with mouse and keyboard, paused chart restore, discard, navigation and second-tab storage changes. The first candidate dropped focus on deletion. Retest passed after capturing selection before hiding the button. 932 Node tests passed. The standalone smoke check ran without external requests.

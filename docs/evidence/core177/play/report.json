@@ -1,0 +1,70 @@
+{
+  "sha256": "4e4d207b5014f83460a7716a41865ba1efb2af8d97d78ab609a390d9c888400b",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1152,
+      "height": 720,
+      "start": "Enter",
+      "resume": "click",
+      "home": {
+        "preferred": "ocean",
+        "clipped": [],
+        "menu": "Open ocean\nScenario setup\n\nSable · Norwegian Sea\n\nHunt Petrel. Then stay in the East exit for 12 s.\n\nManual helm · Gale · 9 kn · 38 m · Limit 22 min\n\nStarts live in exterior view. Space pauses. V opens the chart.\n\nSINGLE BATTLES\nConvoy crossing\nCoastal drill\nCAMPAIGNS\nNorth Line\nBreakwater\nPATROLS\nGlass Tide\nGlass Tide orders\nREFERENCE & SETTINGS\nTheatres and ships\nService record\nSettings"
+      },
+      "before": [
+        "00:01 / 22:00",
+        "Norwegian Sea",
+        "36",
+        "9",
+        "38"
+      ],
+      "leaveFocus": "Cancel",
+      "preview": {
+        "preferred": "continueBattle",
+        "clipped": [],
+        "menu": "Open ocean\nScenario setup\n\nSable · Norwegian Sea\n\n00:01 elapsed · 21:59 remaining\n\nManual helm · Gale · 9 kn · 38 m\n\nOpens on the paused chart. Space resumes play.\n\nSINGLE BATTLES\nContinue battle · 00:01\nConvoy crossing\nCoastal drill\nCAMPAIGNS\nNorth Line\nBreakwater\nPATROLS\nGlass Tide\nGlass Tide orders\nREFERENCE & SETTINGS\nTheatres and ships\nService record\nSettings"
+      },
+      "after": [
+        "00:01 / 22:00",
+        "Norwegian Sea",
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "start": "click",
+      "resume": "arrows + Enter",
+      "home": {
+        "preferred": "ocean",
+        "clipped": [],
+        "menu": "Open ocean\nScenario setup\n\nSable · Norwegian Sea\n\nHunt Petrel. Then stay in the East exit for 12 s.\n\nManual helm · Gale · 9 kn · 38 m · Limit 22 min\n\nStarts live in exterior view. Space pauses. V opens the chart.\n\nSINGLE BATTLES\nConvoy crossing\nCoastal drill\nCAMPAIGNS\nNorth Line\nBreakwater\nPATROLS\nGlass Tide\nGlass Tide orders\nREFERENCE & SETTINGS\nTheatres and ships\nService record\nSettings"
+      },
+      "before": [
+        "00:01 / 22:00",
+        "Norwegian Sea",
+        "36",
+        "9",
+        "38"
+      ],
+      "leaveFocus": "Cancel",
+      "preview": {
+        "preferred": "continueBattle",
+        "clipped": [],
+        "menu": "Open ocean\nScenario setup\n\nSable · Norwegian Sea\n\n00:01 elapsed · 21:59 remaining\n\nManual helm · Gale · 9 kn · 38 m\n\nOpens on the paused chart. Space resumes play.\n\nSINGLE BATTLES\nContinue battle · 00:01\nConvoy crossing\nCoastal drill\nCAMPAIGNS\nNorth Line\nBreakwater\nPATROLS\nGlass Tide\nGlass Tide orders\nREFERENCE & SETTINGS\nTheatres and ships\nService record\nSettings"
+      },
+      "after": [
+        "00:01 / 22:00",
+        "Norwegian Sea",
+        "36",
+        "9",
+        "38"
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

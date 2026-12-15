@@ -10,18 +10,18 @@
 <section class="title">
 <div class="project">PROJECT</div><h1>ABYSS</h1>
 <nav aria-label="Main menu">
-<div class="singleRow"><button data-act="ocean" data-hint="Enter starts live in exterior view. Space pauses. V opens the chart.">Open ocean</button><button data-act="planner" data-hint="Standard battle and Broken convoy start live. Sealed watch starts paused.">Scenario setup</button></div>
+<div class="singleRow"><button data-act="ocean" data-hint="Starts live in exterior view. Space pauses. V opens the chart.">Open ocean</button><button data-act="planner" data-hint="Choose a scenario, starting speed, exit and repair crew.">Scenario setup</button></div>
 <div class="menuBrief" aria-live="polite"><p id="menuLocation"></p><p id="menuOrders"></p><p id="menuConditions"></p><p id="menuHint"></p></div>
 <div class="menuColumns">
 <div>
 <div class="menuGroup"><h2>Single battles</h2>
-<button data-act="quickCrossing" data-hint="New conditions each start. Convoy traffic can interrupt your return through West exit. Start on the paused chart.">Convoy crossing</button>
+<button data-act="continueBattle" data-hint="Return to your saved battle on the paused chart." hidden>Continue battle</button>
+<button data-act="quickCrossing" data-hint="Start on the paused chart. Press Space to begin. Traffic can reset the West exit timer.">Convoy crossing</button>
 <button data-act="single" data-hint="Start a live coastal exercise. Press Space to pause.">Coastal drill</button>
-<button data-act="continueBattle" data-hint="Return to your saved battle on the paused chart." hidden>Continue single battle</button>
 </div>
 <div class="menuGroup"><h2>Campaigns</h2>
 <button data-act="campaign" data-hint="Choose a sector and compete for control of the North Line.">North Line</button>
-<button data-act="resume" data-hint="Return to your saved patrol." hidden>Continue patrol</button>
+<button data-act="resume" data-hint="Resume on the chart with the clock running." hidden>Continue patrol</button>
 <button data-act="theatre" data-hint="Review the operations board and choose your next deployment.">Breakwater</button>
 </div>
 </div>
@@ -31,10 +31,10 @@
 <button data-act="brief" data-hint="Read the Glass Tide objectives and controls before leaving port.">Glass Tide orders</button>
 <button data-act="dock" data-hint="Review the next patrol in Sound Passage." hidden>Sound Passage</button>
 </div>
-<div class="menuGroup"><h2>Headquarters</h2>
-<button data-act="periods" data-hint="Browse historical settings and inspect the ships of each era.">Historical theatres</button>
+<div class="menuGroup"><h2>Reference &amp; settings</h2>
+<button data-act="periods" data-hint="Browse historical settings and inspect the ships of each era.">Theatres and ships</button>
 <button data-act="records" data-hint="Review completed patrols and previous results.">Service record</button>
-<button data-act="settings" data-hint="Adjust sound, graphics and display preferences.">Options</button>
+<button data-act="settings" data-hint="Adjust sound, graphics and display preferences.">Settings</button>
 </div>
 </div>
 </div>

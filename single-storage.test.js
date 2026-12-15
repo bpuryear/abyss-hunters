@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {newTheatre} from './breakwater.js'
 import {prepareCrossing} from './crossing.js'
 import {sortie} from './sim.js'
-import {loadBattle,saveBattle,encodeBattle} from './single-check.js'
+import {battleSnapshot,loadBattle,saveBattle,encodeBattle} from './single-check.js'
 
 const primary='abyss.single.1', backup=primary+'.backup'
 const battle=seed=>prepareCrossing(sortie(newTheatre(seed,2),0))
@@ -65,7 +65,7 @@ test('Single distinguishes an empty slot from corruption and prioritizes a valid
   const db=memory()
   db.setItem(backup,'not JSON')
   assert.deepEqual(loadBattle(db),{invalid:true})
-  const first=save(db,7)
+  const first=save(db,7,battleSnapshot(db).expected)
   assert.equal(loadBattle(db).raw,first)
   db.setItem(primary,'[]')
   assert.deepEqual(loadBattle(db),{invalid:true})
@@ -110,4 +110,44 @@ test('Single reports denied reads and failed readback without claiming success',
   const ignored={...db,setItem(key,value){if(key!==primary)db.setItem(key,value)}}
   assert.equal(saveBattle(battle(2),[],first,ignored),false)
   assert.equal(loadBattle(db).raw,first)
+})
+
+test('a new unreadable journal blocks an unconfirmed save into a previously empty slot',()=>{
+  for(const key of [primary,backup]){
+    const db=memory(),blank=battleSnapshot(db)
+    db.setItem(key,'')
+    assert.equal(saveBattle(battle(1),[],blank.expected,db),false)
+    assert.equal(saveBattle(battle(1),[],undefined,db),false)
+    assert.equal(db.getItem(key),'')
+  }
+})
+
+test('replacing unreadable data requires confirmation of both original strings',()=>{
+  for(const key of [primary,backup]){
+    const db=memory()
+    db.setItem(primary,'[')
+    db.setItem(backup,'broken')
+    const {slot,expected}=battleSnapshot(db)
+    assert.equal(slot.invalid,true)
+    db.setItem(key,'changed')
+    let writes=0
+    assert.equal(saveBattle(battle(2),[],expected,{...db,setItem(){writes++}}),false)
+    assert.equal(writes,0)
+    save(db,2,battleSnapshot(db).expected)
+  }
+})
+
+test('a stale confirmation cannot replace a changed primary or backup behind the same decoded slot',()=>{
+  for(const recovered of [true,false]){
+    const db=memory(),first=save(db,1)
+    save(db,2,first)
+    if(recovered)db.setItem(primary,'bad')
+    const {slot,expected}=battleSnapshot(db)
+    assert.equal(slot.recovered,recovered)
+    db.setItem(recovered?primary:backup,'changed')
+    assert.equal(loadBattle(db).raw,slot.raw)
+    assert.equal(saveBattle(battle(3),[],expected,db),false)
+    save(db,3,battleSnapshot(db).expected)
+    assert.equal(db.getItem(backup),slot.raw)
+  }
 })

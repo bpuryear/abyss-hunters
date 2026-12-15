@@ -45,7 +45,7 @@ import {practiceConsole,practicePanel} from './practice-ui.js'
 let drill
 import {wakePanel,updateWake} from './wake-ui.js'
 import {guardedSave} from './save-lock.js'
-import {record,saveBattle,loadBattle,retryAt,pilotDrill,holdDrill,stormDrill,crewDrill} from './single-check.js'
+import {record,saveBattle,loadBattle,battleSnapshot,retryAt,pilotDrill,holdDrill,stormDrill,crewDrill} from './single-check.js'
 let inputs=[],replacement=null
 function order(state,key,value){
   const accepted=simulateOrder(state,key,value)
@@ -165,19 +165,23 @@ function options(){
 function releaseModel(){cleanupModel?.();cleanupModel=null}
 const menu=$('home').querySelector('nav')
 const quickStart=[1987,false,0,true,'ocean172-2']
-function openingConditions(){
-  const opening=startEncounter(...quickStart)
-  $('menuOrders').textContent=openingOrders(opening)
-  return `${opening.battle.guided?'Auto':'Manual'} helm · ${opening.battle.weather} · ${opening.speed} kn · ${opening.depth} m · Limit ${opening.deadline/60} min`
-}
-$('menuConditions').textContent=openingConditions()
+const opening=startEncounter(...quickStart)
+let titleSlot
+const boatLocation=state=>'Sable · '+regions[state.battle.relief164??2].name
 function describeMode(button){
   if(!button?.dataset.hint)return
   menu.querySelector('.preferred')?.classList.remove('preferred')
   button.classList.add('preferred')
-  $('menuLocation').textContent=button===act('ocean')?`Sable · Norwegian Sea · Scenario ID ${quickStart[0]}`:
-    button===act('planner')?'Weather, route and crew':button.textContent
-  $('menuOrders').hidden=$('menuConditions').hidden=button!==act('ocean')
+  const state=button===act('ocean')?opening:button===act('continueBattle')?titleSlot.state:null
+  $('menuLocation').textContent=state?boatLocation(state):button.textContent
+  $('menuOrders').hidden=$('menuConditions').hidden=!state
+  if(state){
+    const {battle,speed,depth,time,deadline}=state
+    $('menuOrders').textContent=state===opening?openingOrders(state):
+      clock(time)+' elapsed · '+clock(Math.max(0,deadline-time))+' remaining'
+    const limit=state===opening?' · Limit '+deadline/60+' min':''
+    $('menuConditions').textContent=(battle.guided?'Auto':'Manual')+' helm · '+battle.weather+' · '+Math.round(speed)+' kn · '+Math.round(depth)+' m'+limit
+  }
   $('menuHint').textContent=button.dataset.hint
 }
 menu.addEventListener('focusin',e=>describeMode(e.target))
@@ -191,17 +195,30 @@ function restoreHint(){
 }
 menu.addEventListener('pointerleave',restoreHint)
 menu.addEventListener('focusout',e=>{if(!menu.contains(e.relatedTarget))describeMode(act('ocean'))})
+function refreshBattleSlot(slot=loadBattle()){
+  titleSlot=slot
+  const resume=act('continueBattle')
+  const selected=resume.classList.contains('preferred')
+  resume.hidden=!slot.state&&!slot.invalid
+  resume.textContent=slot.state?(slot.recovered?'Recover battle':'Continue battle')+' · '+clock(slot.state.time):'Battle save unavailable'
+  resume.dataset.hint=slot.state?'Opens on the paused chart. Space resumes play.':'Review the problem with your saved battle.'
+  if(selected){
+    if(resume.hidden)act('ocean').focus()
+    else describeMode(resume)
+  }
+}
+window.addEventListener('storage',e=>{
+  if(!$('home').hidden&&(e.key===null||e.key==='abyss.single.1'||e.key==='abyss.single.1.backup'))refreshBattleSlot()
+})
 function home(){
   seaRequest=null
   releaseModel()
   s=null;listening=false;listenFocus='mix';panel.close();$('game').hidden=true;$('home').hidden=false
-  const slot=loadBattle(),resume=act('continueBattle')
-  resume.hidden=!slot.state&&!slot.invalid
-  resume.textContent=slot.state?(slot.recovered?'Recover battle':'Continue battle')+' · '+clock(slot.state.time):'Battle save unavailable'
-  resume.dataset.hint=slot.state?'Return to your saved battle on the paused chart.':'Review the problem with your saved battle.'
+  refreshBattleSlot()
   const saved=loadPatrol().state
   act('resume').hidden=!saved
   const older=saved?.battle&&olderThanBoard(saved.battle)
+  act('resume').dataset.hint=older?'Review the earlier save before resuming.':'Resume on the chart with the clock running.'
   act('resume').textContent=older?'Earlier patrol checkpoint':'Continue patrol'
   if(older)act('campaign').after(act('resume'))
   else act('campaign').before(act('resume'))
@@ -672,7 +689,7 @@ const button=(a,t)=>`<button data-act="${a}">${t}</button>`
 function show(title,html,back='Close',paper=false){
   drill=null
   panel.classList.toggle('battleBrief',title==='Battle orders')
-  const folio=title==='Historical theatres'
+  const folio=title==='Theatres and ships'
   panel.classList.toggle('folioPage',folio)
   panel.classList.toggle('war',title==='North Line'||title==='Breakwater')
   const passage=title==='Sound Passage'
@@ -682,7 +699,7 @@ function show(title,html,back='Close',paper=false){
   panel.innerHTML='<h2>'+title+'</h2>'+html+(back?button('close',back):'')
   if(!panel.open)panel.showModal()
   panel.scrollTop=0
-  const neutral=panel.querySelector('#seaBrief')?'close':'keepOrders'
+  const neutral=back==='Cancel'||panel.querySelector('#seaBrief')?'close':'keepOrders'
   panel.querySelector('[data-act='+neutral+']')?.focus({preventScroll:true})
 }
 const distance=()=>Math.hypot(s.goal.x-s.x,s.goal.y-s.y)
@@ -1281,7 +1298,7 @@ function takePilotWatch(seed){
   refresh()
 }
 function departureButtons(){
-  return button('shuffleBattle','New battle')+button('newKelda','Broken convoy')+button('nextWatch','Sealed watch')
+  return button('shuffleBattle','Standard battle')+button('newKelda','Broken convoy')+button('nextWatch','Sealed watch')
 }
 // Reroll the assignment while keeping the original departure orders, even
 // when the boat changed passages or reassigned crew during the last patrol.
@@ -1397,7 +1414,7 @@ panel.addEventListener('close',()=>{
 })
 function periods(){
   home()
-  show('Historical theatres',registerSheet(period,slot,board(period),regions.map((_,i)=>!!board(i).voyage)),'')
+  show('Theatres and ships',registerSheet(period,slot,board(period),regions.map((_,i)=>!!board(i).voyage)),'')
 }
 async function inspectHull(){
   const host=$('plateView')
@@ -1630,12 +1647,14 @@ ${s.battle.civilianCrossing?'<p>'+(s.battle.ocean110?'Open ocean · Fjord may le
 }
 function requestBattleSave(leave){
   if(!s?.single||s.result)return
-  const current=loadBattle()
-  if(!current.state&&!current.invalid)return finishBattleSave(leave,undefined)
-  replacement={leave,expected:current.raw}
+  const {slot:current,expected}=battleSnapshot()
+  if(current.unavailable)return show('Battle not saved','<p>Browser storage is unavailable. Your battle is still open.</p>','Resume')
+  if(!current.state&&!current.invalid)return finishBattleSave(leave,expected)
+  replacement={leave,expected}
   const old=current.state
-  const label=old?'Encounter '+old.battle.c.seed+' at '+clock(old.time)+' ('+departure(old,current.inputs)+')':'An unreadable battle save'
-  show('Replace battle save?','<p>'+label+' will be replaced by encounter '+s.battle.c.seed+' at '+clock(s.time)+' ('+departure()+').</p>'+button('replaceBattle','Replace save'),'Cancel')
+  const summary=(state,journal)=>boatLocation(state)+' · '+clock(state.time)+' elapsed<br>Scenario ID '+state.battle.c.seed+' · '+departure(state,journal)
+  const label=old?summary(old,current.inputs):'Unreadable battle save'
+  show('Replace battle save?','<p><strong>Saved battle</strong><br>'+label+'</p><p><strong>Current battle</strong><br>'+summary(s,inputs)+'</p>'+button('replaceBattle','Replace save'),'Cancel')
   panel.querySelector('[data-act=close]').focus()
 }
 let saving=false
@@ -1653,7 +1672,7 @@ async function finishBattleSave(leave,expected){
   if(!ok)return show('Battle not saved','<p>Keep this tab open. Another tab may be saving, the checkpoint may have changed, or storage could not be verified. Check the existing save before trying again.</p>','Resume')
   sound.cue('save')
   if(leave)return home()
-  show('Battle saved','<p>Encounter '+s.battle.c.seed+' · '+clock(s.time)+'. Choose Continue single battle on the title screen to resume paused.</p>','Resume')
+  show('Battle saved','<p>'+boatLocation(s)+' · '+clock(s.time)+'. Choose Continue battle on the title screen to open the paused chart.</p>','Resume')
 }
 // Mirror helm.css without replacing the player's choice at narrow widths.
 const compactWidth=matchMedia('(min-width:1100px)')
@@ -1741,6 +1760,10 @@ const actions={
   },
   continueBattle:()=>{
     const slot=loadBattle()
+    if(slot.raw!==titleSlot.raw||slot.recovered!==titleSlot.recovered){
+      refreshBattleSlot(slot)
+      return show('Battle save changed','<p>Review the updated title screen before continuing.</p>')
+    }
     if(!slot.state)return show('Battle save unavailable','<p>No readable battle checkpoint found in this browser.</p>')
     inset=true
     const member=restoredInspection(slot)
@@ -1930,10 +1953,10 @@ const actions={
     $('scale').value=prefs.scale;$('scale').onchange=e=>{prefs.scale=+e.target.value;options()}
     $('volume').oninput=e=>{prefs.volume=e.target.value/100;options()}
   },
-  menu:()=>show(s.single?'Single battle paused':'Patrol paused',(s.single?'<p>Encounter '+s.battle.c.seed+' · '+clock(s.time)+'<br>Departure · '+departure()+'</p>'+button('saveBattle','Save battle')+(canWithdraw(s)?button('askWithdraw','Withdraw from Kelda…'):'')+button('newBattle','New conditions'):button('save','Save patrol'))+button('settings','Settings')+button('restart',s.single?'Restart battle':'Restart patrol')+button('quit','Return to title'),'Resume'),
+  menu:()=>show(s.single?'Single battle paused':'Patrol paused',(s.single?'<p>'+boatLocation(s)+' · '+clock(s.time)+' elapsed<br>Scenario ID '+s.battle.c.seed+' · '+departure()+'</p>'+button('saveBattle','Save battle')+(canWithdraw(s)?button('askWithdraw','Withdraw from Kelda…'):'')+button('newBattle','New battle…'):button('save','Save patrol'))+button('settings','Settings')+button('restart',s.single?'Restart battle':'Restart patrol')+button('quit','Return to title'),'Resume'),
   close:()=>{if(settleSheet()&&!returnFromCrew())panel.close()},
   save:()=>{const ok=savePatrol(s);sound.cue('save');show(ok?'Patrol saved':'Storage unavailable',ok?'Continue from the title screen on this browser.':'The patrol is still running.','Back to patrol')},
-  newBattle:()=>s.battle.ocean112?show('Leave this patrol?', (s.battle.reports166?'<p>New battle keeps your original exit, helm and crew settings. Unsaved progress will be lost.</p>':'<p>Keep the starting exit, repair detail and helm settings. A new battle starts live. A sealed watch starts paused with orders at 01:00. Unsaved progress will be lost.</p>')+departureButtons(),'Cancel'):show('Change conditions?',button('shuffleBattle','Leave this battle and start another'),'Cancel'),
+  newBattle:()=>s.battle.ocean112?show('Leave this battle?', (s.battle.reports166?'<p>New battle keeps your original exit, helm and crew settings. Unsaved progress will be lost.</p>':'<p>Keep the starting exit, repair detail and helm settings. A new battle starts live. A sealed watch starts paused with orders at 01:00. Unsaved progress will be lost.</p>')+departureButtons(),'Cancel'):show('Change conditions?',button('shuffleBattle','Leave this battle and start another'),'Cancel'),
   restart:()=>show(s.single?'Restart battle?':'Restart patrol?',button('replay','Discard current run and restart'),'Cancel'),
   quit:()=>show(s.single?'Leave battle?':'Leave patrol?',button('home','Leave without saving')+(s.single?button('leaveBattle','Save and leave'):button('saveHome','Save and leave')),'Cancel'),
   home,saveHome:()=>savePatrol(s)?home():actions.save(),

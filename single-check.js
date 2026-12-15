@@ -186,27 +186,36 @@ export function encodeBattle(s,inputs){
   return raw
 }
 
-export function loadBattle(storage){
+// Keep both original strings for the confirmation dialog. A decoded backup
+// can stay identical even when a different damaged primary arrives.
+export function battleSnapshot(storage){
   try{
     storage??=globalThis.localStorage
     const current=storage.getItem(primary),prior=storage.getItem(backup)
+    const expected={current,prior}
     const live=decodeBattle(current)
-    if(live)return {...live,raw:current,recovered:false}
+    if(live)return {slot:{...live,raw:current,recovered:false},expected}
     const old=decodeBattle(prior)
-    if(old)return {...old,raw:prior,recovered:true}
-    return {invalid:current!==null||prior!==null}
-  }catch{return {unavailable:true}}
+    if(old)return {slot:{...old,raw:prior,recovered:true},expected}
+    return {slot:{invalid:current!==null||prior!==null},expected}
+  }catch{return {slot:{unavailable:true}}}
+}
+
+export function loadBattle(storage){
+  return battleSnapshot(storage).slot
 }
 
 export function saveBattle(s,inputs,expected,storage){
   try{
     storage??=globalThis.localStorage
     const raw=encodeBattle(s,inputs)
-    const slot=loadBattle(storage)
+    const {slot,expected:actual}=battleSnapshot(storage)
     if(slot.unavailable)return false
-    if(slot.raw!==expected)return false
+    if(expected&&typeof expected==='object'){
+      if(actual.current!==expected.current||actual.prior!==expected.prior)return false
+    }else if(slot.invalid||slot.raw!==expected)return false
     const rotate=slot.raw&&slot.raw!==raw&&!slot.recovered
-    const prior=rotate?storage.getItem(backup):null
+    const prior=actual.prior
     if(rotate){
       storage.setItem(backup,slot.raw)
       if(storage.getItem(backup)!==slot.raw)return false

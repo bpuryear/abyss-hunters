@@ -1,5 +1,7 @@
 # Open risks
 
+- 0.177 Enter activates the highlighted title item but is no longer advertised in the opening hint. Cross-tab refresh covers the single-battle slot. Other menu saves still refresh on returning home.
+
 - 0.176 Measurements use Chromium on Linux and simulated visibility. Physical speakers, headphones, Safari and the target Mac are unverified. A compressed frame can still skip a very short grounding between audio updates.
 
 - 0.175 First contact is subtle from the beam. The trailing cloud can resemble prop wash. Silt currently appears on both sand and rock, without a lasting mark. Legacy departures using centreline clearance do not emit it.

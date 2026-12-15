@@ -1,0 +1,452 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "4e4d207b5014f83460a7716a41865ba1efb2af8d97d78ab609a390d9c888400b",
+  "steps": [
+    {
+      "name": "home",
+      "screen": "home",
+      "buttons": [
+        {
+          "id": "ocean",
+          "label": "Open ocean",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "planner",
+          "label": "Scenario setup",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "quickCrossing",
+          "label": "Convoy crossing",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "single",
+          "label": "Coastal drill",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "campaign",
+          "label": "North Line",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "theatre",
+          "label": "Breakwater",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "start",
+          "label": "Glass Tide",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "brief",
+          "label": "Glass Tide orders",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "periods",
+          "label": "Theatres and ships",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "records",
+          "label": "Service record",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "settings",
+          "label": "Settings",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "mute",
+          "label": "",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "full",
+          "label": "",
+          "hit": true,
+          "inside": true
+        }
+      ],
+      "clock": "",
+      "paused": false,
+      "view": "home",
+      "hint": "Starts live in exterior view. Space pauses. V opens the chart."
+    },
+    {
+      "name": "first",
+      "screen": "top",
+      "buttons": [
+        {
+          "id": "menu",
+          "label": "",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "chart",
+          "label": "Chart",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "external",
+          "label": "External",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "fold",
+          "label": "Panel",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "combat",
+          "label": "Combat [C]",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "damage",
+          "label": "Damage [D]",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "listen",
+          "label": "Listen [U]",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "brief",
+          "label": "Brief",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "watchHistory",
+          "label": "Log [K]",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "pause",
+          "label": "",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "nextEvent",
+          "label": "Next event",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "1",
+          "label": "1×",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "2",
+          "label": "2×",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "4",
+          "label": "4×",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "8",
+          "label": "8×",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "16",
+          "label": "16×",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "32",
+          "label": "32×",
+          "hit": true,
+          "inside": true
+        }
+      ],
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "view": "exterior",
+      "hint": "PAUSED · Space to resume"
+    },
+    {
+      "name": "chart",
+      "screen": "top",
+      "buttons": [
+        {
+          "id": "menu",
+          "label": "",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "chart",
+          "label": "Chart",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "external",
+          "label": "External",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "fold",
+          "label": "Panel",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "combat",
+          "label": "Combat [C]",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "damage",
+          "label": "Damage [D]",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "listen",
+          "label": "Listen [U]",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "brief",
+          "label": "Brief",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "pause",
+          "label": "",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "nextEvent",
+          "label": "Next event",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "1",
+          "label": "1×",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "2",
+          "label": "2×",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "4",
+          "label": "4×",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "8",
+          "label": "8×",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "16",
+          "label": "16×",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "32",
+          "label": "32×",
+          "hit": true,
+          "inside": true
+        }
+      ],
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "view": "chart",
+      "hint": "Paused · Click to preview heading · Space to resume"
+    },
+    {
+      "name": "paused",
+      "screen": "panel",
+      "buttons": [
+        {
+          "id": "saveBattle",
+          "label": "Save battle",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "newBattle",
+          "label": "New battle…",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "settings",
+          "label": "Settings",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "restart",
+          "label": "Restart battle",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "quit",
+          "label": "Return to title",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "close",
+          "label": "Resume",
+          "hit": true,
+          "inside": true
+        }
+      ],
+      "clock": "00:01 / 22:00",
+      "paused": true,
+      "view": "chart",
+      "hint": "Single battle paused\n\nSable · Norwegian Sea · 00:01 elapsed\nScenario ID 1987 · Open ocean · East exit · Standard\n\nSave battleNew battle…SettingsRestart battleReturn to titleResume"
+    },
+    {
+      "name": "returned",
+      "screen": "home",
+      "buttons": [
+        {
+          "id": "ocean",
+          "label": "Open ocean",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "planner",
+          "label": "Scenario setup",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "quickCrossing",
+          "label": "Convoy crossing",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "single",
+          "label": "Coastal drill",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "campaign",
+          "label": "North Line",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "theatre",
+          "label": "Breakwater",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "start",
+          "label": "Glass Tide",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "brief",
+          "label": "Glass Tide orders",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "periods",
+          "label": "Theatres and ships",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "records",
+          "label": "Service record",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "settings",
+          "label": "Settings",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "mute",
+          "label": "",
+          "hit": true,
+          "inside": true
+        },
+        {
+          "id": "full",
+          "label": "",
+          "hit": true,
+          "inside": true
+        }
+      ],
+      "clock": "00:01 / 22:00",
+      "paused": true,
+      "view": "home",
+      "hint": "Starts live in exterior view. Space pauses. V opens the chart."
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "startedPaused": false
+}

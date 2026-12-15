@@ -61,7 +61,7 @@ export function chooseEncounter(show,launch){
         </div>
         <h3 id="featuredHeading">Featured encounters</h3>
         <div class="planOptions">${picks.map(seed=>'<button data-preset="'+seed+'">'+planFor(seed).weather+'<small>#'+seed+'</small></button>').join('')}</div>
-        <div class="planEntry"><label for="encounterNumber">Encounter</label><input id="encounterNumber" inputmode="numeric" autocomplete="off" value="1" aria-describedby="planError"><button id="drawPlan">Random</button></div>
+        <div class="planEntry"><label for="encounterNumber">Scenario ID</label><input id="encounterNumber" inputmode="numeric" autocomplete="off" value="1" aria-describedby="planError"><button id="drawPlan">Random</button></div>
         <div id="planError" role="alert" hidden>Enter a number from 0 to 4294967295.</div>
         <h3>Return route <span>Direct at constant 16 kn</span></h3>
         <div class="planOptions"><button data-route="north">East exit</button><button data-route="outer">West exit</button></div>
@@ -136,7 +136,7 @@ export function chooseEncounter(show,launch){
     const {slot,outer,helm}=departure()
     get('[data-helm=manual]').disabled=slot
     get('[data-route=outer]').disabled=slot
-    go.textContent=size==='crossing'&&duty!=='crossing'?'Begin patrol':'Begin battle'
+    go.textContent=size==='crossing'&&duty!=='crossing'?'Start paused':'Begin battle'
     get('#planDuty').hidden=size!=='crossing'
     for(const el of root.querySelectorAll('[data-duty]'))el.setAttribute('aria-pressed',String(el.dataset.duty===duty))
     get('#dutyNote').textContent={
@@ -177,7 +177,6 @@ export function chooseEncounter(show,launch){
       el.dataset.preset=String(presets[i])
       el.querySelector('small').textContent='#'+presets[i]
     })
-    get('#drawPlan').textContent=size==='ocean'?(sealed?'Roll watch':'Roll battle'):'Random'
     get('#drawPlan').title=size==='ocean'?'Another '+(sealed?'sealed watch':kelda?'Broken convoy battle':'standard battle'):'Random encounter'
     go.disabled=seed===null
     field.setAttribute('aria-invalid',String(go.disabled))
@@ -207,7 +206,7 @@ export function chooseEncounter(show,launch){
     const arrival=entry?'Reach circle ~'+clock(entry):'No arrival by deadline'
     const warning=p.opening.conflict==='Transit during hold'?'Closure interrupts hold':p.opening.conflict?'Hold blocked until '+clock(p.opens):''
     if(p.watch){
-      go.textContent='Begin patrol'
+      go.textContent='Start paused'
       get('#sailingNote').innerHTML='<strong>Sealed watch · Orders at 01:00</strong>'+
         'At 03:00 be inside or outside the 900 m ring as ordered.<br>'+
         pilotTimes(p)+' · Limit '+clock(p.deadline)+'<br>'+

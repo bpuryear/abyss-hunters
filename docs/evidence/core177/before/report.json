@@ -1,0 +1,68 @@
+{
+  "sha256": "11e663d2b853940a92ac8aee241b36408e469f4b494a9912758e3f49667adb0f",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1152,
+      "height": 720,
+      "start": "Enter",
+      "resume": "click",
+      "home": {
+        "preferred": "ocean",
+        "clipped": [],
+        "menu": "Open ocean\nScenario setup\n\nSable · Norwegian Sea · Scenario ID 1987\n\nHunt Petrel. Then stay in the East exit for 12 s.\n\nManual helm · Gale · 9 kn · 38 m · Limit 22 min\n\nEnter starts live in exterior view. Space pauses. V opens the chart.\n\nSINGLE BATTLES\nConvoy crossing\nCoastal drill\nCAMPAIGNS\nNorth Line\nBreakwater\nPATROLS\nGlass Tide\nGlass Tide orders\nHEADQUARTERS\nHistorical theatres\nService record\nOptions"
+      },
+      "before": [
+        "00:01 / 22:00",
+        "Norwegian Sea",
+        "36",
+        "9",
+        "38"
+      ],
+      "preview": {
+        "preferred": "continueBattle",
+        "clipped": [],
+        "menu": "Open ocean\nScenario setup\n\nContinue battle · 00:01\n\nReturn to your saved battle on the paused chart.\n\nSINGLE BATTLES\nConvoy crossing\nCoastal drill\nContinue battle · 00:01\nCAMPAIGNS\nNorth Line\nBreakwater\nPATROLS\nGlass Tide\nGlass Tide orders\nHEADQUARTERS\nHistorical theatres\nService record\nOptions"
+      },
+      "after": [
+        "00:01 / 22:00",
+        "Norwegian Sea",
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "start": "click",
+      "resume": "arrows + Enter",
+      "home": {
+        "preferred": "ocean",
+        "clipped": [],
+        "menu": "Open ocean\nScenario setup\n\nSable · Norwegian Sea · Scenario ID 1987\n\nHunt Petrel. Then stay in the East exit for 12 s.\n\nManual helm · Gale · 9 kn · 38 m · Limit 22 min\n\nEnter starts live in exterior view. Space pauses. V opens the chart.\n\nSINGLE BATTLES\nConvoy crossing\nCoastal drill\nCAMPAIGNS\nNorth Line\nBreakwater\nPATROLS\nGlass Tide\nGlass Tide orders\nHEADQUARTERS\nHistorical theatres\nService record\nOptions"
+      },
+      "before": [
+        "00:01 / 22:00",
+        "Norwegian Sea",
+        "36",
+        "9",
+        "38"
+      ],
+      "preview": {
+        "preferred": "continueBattle",
+        "clipped": [],
+        "menu": "Open ocean\nScenario setup\n\nContinue battle · 00:01\n\nReturn to your saved battle on the paused chart.\n\nSINGLE BATTLES\nConvoy crossing\nCoastal drill\nContinue battle · 00:01\nCAMPAIGNS\nNorth Line\nBreakwater\nPATROLS\nGlass Tide\nGlass Tide orders\nHEADQUARTERS\nHistorical theatres\nService record\nOptions"
+      },
+      "after": [
+        "00:01 / 22:00",
+        "Norwegian Sea",
+        "36",
+        "9",
+        "38"
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

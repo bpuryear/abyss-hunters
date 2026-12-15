@@ -49,7 +49,7 @@ try{
     for(const [keyName,expected] of [
       ['ArrowDown','start'],['ArrowUp','planner'],['ArrowUp','settings'],['ArrowDown','planner'],
       ['ArrowLeft','ocean'],['ArrowUp','theatre'],['ArrowDown','ocean'],
-      ['ArrowDown','quickCrossing'],['ArrowRight','start'],['ArrowDown','brief'],['ArrowLeft','single']
+      ['ArrowDown',name==='saved'?'continueBattle':'quickCrossing'],['ArrowRight','start'],['ArrowDown','brief'],['ArrowLeft',name==='saved'?'quickCrossing':'single']
     ]){
       await key(keyName)
       const actual=await focus()
@@ -98,9 +98,9 @@ try{
     await checkColumns('saved')
     await route('continueBattle').focus()
     await key('ArrowRight')
-    assert.equal(log.saveRight=await focus(),'dock')
+    assert.equal(log.saveRight=await focus(),'start')
     await key('ArrowLeft')
-    assert.equal(log.dockLeft=await focus(),'continueBattle')
+    assert.equal(log.startLeft=await focus(),'continueBattle')
   }
   await route('continueBattle').click()
   await p.waitForSelector('#clock:visible')
