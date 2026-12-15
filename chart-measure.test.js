@@ -64,3 +64,43 @@ test('replacement segments round to metres and switch units at a kilometre',()=>
     assert.equal(tool.label,label)
   }
 })
+
+test('only a completed pair survives a save during a replacement',()=>{
+  const tool=measureTool()
+  tool.start()
+  tool.place(a)
+  assert.deepEqual(tool.completed,[])
+  assert.ok(Object.isFrozen(tool.completed))
+  tool.place(b)
+  tool.start()
+  tool.place(b)
+  const saved=JSON.parse(JSON.stringify(tool.completed))
+  assert.deepEqual(saved,[a,b])
+  tool.restore(saved)
+  saved[0].x=0
+  assert.equal(tool.active,false)
+  assert.equal(tool.label,'210 m')
+  assert.deepEqual(tool.completed,[a,b])
+  assert.equal(tool.points,tool.completed)
+  assert.ok(Object.isFrozen(tool.completed)&&tool.completed.every(Object.isFrozen))
+  tool.clear()
+  assert.deepEqual(tool.completed,[])
+  assert.ok(Object.isFrozen(tool.completed))
+})
+
+test('restoring invalid or incomplete marks clears both the old line and draft',()=>{
+  const tool=measureTool()
+  const limits=[{x:1e8,y:-1e8},{x:-1e8,y:1e8}]
+  for(const input of [undefined,null,{},[],[a],[a,b,a],[a,{...a}],[null,b],[a,{}],
+    [a,{x:'2',y:2}],[a,{x:NaN,y:1}],[{x:1,y:Infinity},b],[a,{x:1e8+1,y:0}],
+    [{x:1,y:-1e8-1},b],[a,{...b,id:1}],[a,Object.create(b)],[a,[1,2]]]){
+    tool.restore(limits)
+    assert.deepEqual(tool.completed,limits)
+    tool.start()
+    tool.place(a)
+    tool.restore(input)
+    assert.equal(tool.active,false)
+    assert.deepEqual(tool.completed,[])
+    assert.equal(tool.label,'')
+  }
+})

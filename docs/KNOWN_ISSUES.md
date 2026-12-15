@@ -1,6 +1,8 @@
 # Open risks
 
-- 0.186 The chart ruler keeps one straight segment. It is local to the current game session and does not persist through reloading a save. The midpoint caption can move or disappear on a crowded chart. The distance remains in the toolbar.
+- 0.187 Only the primary checkpoint has optional chart details. Recovering the backup omits them. If storage blocks both replacing and clearing an existing annotation, an identical checkpoint can retain the older line. The save dialog warns when optional chart storage fails.
+
+- 0.186 The chart ruler keeps one straight segment. The midpoint caption can move or disappear on a crowded chart. The distance remains in the toolbar.
 
 - 0.185 Legacy scenarios still have assisted controls. Old saves can resume with automatic steering active. Set a heading to take control.
 
