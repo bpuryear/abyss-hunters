@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.151 · [Aster at East Quay](gap51/ferry151.md)** · Try Broken convoy 13 with Auto. Open Brief at 05:23 to see why Kelda is waiting. On 128 fresh starts the ferry changed 33 cargo outcomes. Queues remain too common.
+
 **0.150 · [Return comparison and benchmark correction](gap51/return150.md)** · Keeping the boat stopped inside the return circle raised active repair wins from 120 to 137 of 146. The earlier restart order confounded the test. Withdrawal now shows both hold budgets and cancellation restores the previous screen.
 
 **0.149 · [Next breach](gap51/deck149.md)** · Press D to queue one crew response. Active repairs erased the survival advantage of withdrawal in 146 paired diversions.

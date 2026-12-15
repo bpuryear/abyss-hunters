@@ -37,6 +37,7 @@ export function reviewFrame(s){
     gate:g.name,hold:b.plan.seconds,required:g.hold,passage:returnState(s),secure:b.secured||0,
     ...(pilotOffer(s)?{pilotBaseline:[pilotOutlook(s,false),pilotOutlook(s,true)]}:{}),
     ...(b.duty?.boarding?{boarding:b.duty.boarding}:{}),
+    ...(b.cargo?.ferry?{ferry:b.cargo.ferry.state,priority:b.cargo.priority}:{}),
     ...(b.cargo?{cargo:b.cargo.state,cargoAt:b.cargo.at,filedAt:b.cargo.filedAt,supportLeft:b.support.left}:{}),
     ...(b.withdrawnAt!=null?{withdrawnAt:b.withdrawnAt,returned:!!b.returned}:{}),
     ...(b.duty?.handedAt?{handedAt:b.duty.handedAt,returned:!!b.duty.returned}:{}),
@@ -261,7 +262,8 @@ export function bindReview(panel,frames,retry){
     // Orders are issued after sampling. Jump to the pre-order frame so
     // retrying the surrender still lets the captain keep the watch.
     const following=frames[i+1]
-    if(f.cargo&&f.cargo!==prev?.cargo)notes.push('Kelda cargo · '+f.cargo)
+    if(f.ferry&&f.ferry!==prev?.ferry)notes.push('Aster · '+f.ferry)
+    if(f.cargo&&(f.cargo!==prev?.cargo||f.priority!==prev?.priority))notes.push('Kelda cargo · '+f.cargo+(f.cargo==='Waiting'&&f.priority?' for '+f.priority:''))
     const filing=following?.filedAt===f.time
     const jobs=crewNotes(prev,f,following)
     if(filing&&f.crew?.active>=0)notes.push(...jobs)

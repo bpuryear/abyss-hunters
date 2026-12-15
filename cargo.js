@@ -1,10 +1,12 @@
 // Broken convoy v17. The freighter sees its own progress and public port
 // reports only. East Quay accepts deliveries through 11:00 inclusive.
+import {portBusy} from './ferry.js'
 export const closing=660
 export const recordCost=30
 export const newCargo=ship=>({state:'Inbound',at:0,east:ship.x+2360,message:'Kelda bound for East Quay.'})
 
 function change(c,state,time,message){
+  if(state!=='Waiting'&&c.priority)delete c.priority
   c.state=state
   c.at=time
   c.message=message
@@ -25,13 +27,24 @@ export function moveCargo(c,ship,group,time){
   }
   // The liner has priority while it occupies port services. Slow down in
   // the queue. Release the reservation when even full pace cannot make it.
-  const busy=group.members.some(v=>v.job==='Engine trouble')
+  const ferry=c.ferry?.state==='Berthed'
+  const busy=ferry||portBusy(group)
   const queued=left<=1310&&busy
   const pace=ship.loss?ship.speed:8
   if(left>(closing-time)*pace*.514444*Math.sin(ship.heading*Math.PI/180)){
     return change(c,'Diverted',time,'Kelda diverted to South Harbour. East Quay out of reach.')
   }
   if(!ship.loss)ship.speed=queued?Math.max(2,ship.speed-.12):Math.min(8,ship.speed+.12)
+  if(c.ferry&&queued){
+    const cause=ferry?'Aster':'Bergen'
+    if(c.priority!==cause){
+      c.priority=cause
+      return change(c,'Waiting',time,'Kelda waiting. '+cause+' has port priority.')
+    }
+  }
+  if(c.ferry&&!queued&&c.state==='Waiting'){
+    return change(c,'Resumed',time,'Port open. Kelda resumed for East Quay.')
+  }
   if(queued&&c.state!=='Waiting')return change(c,'Waiting',time,'Kelda waiting. Bergen has port priority.')
   if(!queued&&c.state==='Waiting')return change(c,'Resumed',time,'Bergen cleared. Kelda resumed for East Quay.')
 }

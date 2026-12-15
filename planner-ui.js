@@ -5,11 +5,13 @@ import {openCrossing} from './late-crossing.js'
 import {parseEncounter,planFor,watches} from './planner.js'
 import {planChart} from './plan-chart.js'
 import {clock} from './operations.js'
+import {ferryNotice} from './ferry.js'
+import {recordCost} from './cargo.js'
 
 const picks=[97,197,92]
 export function chooseEncounter(show,launch){
   let sealed=false,kelda=false
-  const oceanMode=()=>kelda?'kelda147':'ocean112'
+  const oceanMode=()=>kelda?'kelda151':'ocean112'
   const remembered=[1,15,8]
   let chosenOuter=false,watch=0,size='ocean',chosenHelm,duty='crossing'
   const departure=()=>size==='crossing'&&['slot','exchange'].includes(duty)
@@ -161,6 +163,7 @@ export function chooseEncounter(show,launch){
     }
     get('#sailingNote').innerHTML='<strong>'+(guided?'Auto':'Manual')+' · '+speed+' kn · '+arrival+'</strong>'+
       p.weather+' · '+clock(p.deadline)+' limit · North closed '+clock(p.closes)+'–'+clock(p.opens)+'.<br>'+
+      (size==='ocean'&&kelda?ferryNotice(seed)+'<br>Filing a diversion costs '+recordCost+' s of crew time.<br>':'')+
       (warning?'<b>'+warning+'.</b><br>':'')+
       (p.main.hold!==p.alternate.hold?'Return holds · '+pilotTimes(p):'After the objective, hold '+destination.name+' for '+destination.hold+' s.')+
       (p.main.hold!==p.alternate.hold?'<br>Fjord’s solo arrival swaps holds · Due '+clock(p.pilotAt):size==='ocean'?'<br>Fjord · Pilot due '+clock(p.pilotAt)+'. Traffic can reset an Outer hold.':size==='crossing'?'<br><b>Convoy traffic can reset an Outer reach hold.</b>':'')

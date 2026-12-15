@@ -1,4 +1,5 @@
 import {moveCargo} from './cargo.js'
+import {advanceFerry} from './ferry.js'
 import {unlocked} from './withdrawal.js'
 import {transferPilot} from './return-pilot.js'
 import {updateDuty} from './patrol-duty.js'
@@ -179,6 +180,8 @@ export function runTheatre(s,report,finish,random){
     }
   }
   if(b.cargo){
+    const notice=b.cargo.ferry&&advanceFerry(b.cargo.ferry,b.convoy,s.time)
+    if(notice)log(s,report,notice)
     const message=moveCargo(b.cargo,s.contacts.find(v=>v.id===b.assigned),b.convoy,s.time)
     if(message)log(s,report,message)
   }

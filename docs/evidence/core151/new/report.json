@@ -1,0 +1,52 @@
+{
+  "baseline": false,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "a27147c59523503a61e617d9f274e52debf324785b808e7b5e9faab408be56c8",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "opening",
+    {
+      "name": "opening",
+      "notice": "Aster ferry due 05:23 · 150 s berth"
+    },
+    "orders",
+    {
+      "name": "orders",
+      "notice": "Timetable Aster ferry due 05:23 · 150 s at East Quay. Will wait up to 45 s for Bergen."
+    },
+    {
+      "time": "05:23 / 22:00",
+      "hint": "PAUSED · Kelda waiting. Aster has port priority. Open Brief."
+    },
+    "event",
+    "live",
+    {
+      "name": "live",
+      "notice": "Port · 05:23 Aster at East Quay until 07:53. Kelda must yield on approach."
+    },
+    "restored",
+    {
+      "name": "restored",
+      "notice": "Port · 05:23 Aster at East Quay until 07:53. Kelda must yield on approach."
+    }
+  ],
+  "errors": [],
+  "packet": [
+    18,
+    13,
+    323,
+    [
+      [
+        0,
+        "kelda151",
+        0,
+        "auto"
+      ]
+    ],
+    2250503837
+  ],
+  "passed": true
+}

@@ -1990,3 +1990,7 @@ A second simulation probe used 128 new Sealed starts. Among 62 eligible, the var
 ## 0.150 · Return check
 
 [Method and captures](gap51/return150.md). Corrected active crew benchmark won 137/146. Across 35 fresh diversions North alone succeeded 18 times, Outer alone once. Cancellation and Escape restored focus and filing eligibility. North legacy and active Stores browser regressions passed. 683 tests passed. No M2 measurement.
+
+## 0.151 · Aster at East Quay
+
+[Matched departures and crew choices](gap51/ferry151.md). Seed 13 saved and restored during an Aster delay. Seed 6 completed and retried. 686 tests passed. All 44 holdout reroutes preserved the original cargo time and result. The new timetable still created 121 queues in 128 holdout starts.

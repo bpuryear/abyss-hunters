@@ -59,7 +59,7 @@ try{
     const save=()=>p.evaluate(()=>localStorage.getItem('abyss.single.1'))
     const raw=await save()
     log.packet=JSON.parse(raw)
-    assert.deepEqual(log.packet[3][0],[0,'kelda147',1,'manual'])
+    assert.deepEqual(log.packet[3][0],[0,'kelda151',1,'manual'])
     assert.equal(decodeBattle(raw).state.battle.rival,'Kelda')
     await p.reload()
     await act('continueBattle')
