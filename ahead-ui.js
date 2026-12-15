@@ -1,6 +1,6 @@
 import './ahead.css'
 import {depthAhead} from './depth-ahead.js'
-import {aheadGraph,aheadIndex,scrubAhead} from './ahead-graph.js'
+import {aheadGraph,aheadIndex,scrubAhead,firstHazard} from './ahead-graph.js'
 import {keel} from './seabed.js'
 
 const time=t=>t?'+'+Math.floor(t/60)+':'+String(t%60).padStart(2,'0'):'Now'
@@ -9,14 +9,20 @@ const gap=v=>(v>0&&v<1?'<1':Math.floor(v))+' m'
 
 export function mountAhead(panel,toggle,refresh){
   panel.innerHTML=`<div><strong>Depth forecast</strong><span id="aheadEnd"></span>
-    <small>Least clearance</small><b></b><span id="aheadAlert"></span></div>
+    <small title="Clearance is rounded down to whole metres.">Least clearance</small><b></b><button type="button" id="aheadJump" title="Inspect the first forecast hazard" hidden><span id="aheadAlert"></span></button><button type="button" id="closeAhead" aria-label="Close depth forecast">Close · Y</button></div>
     <div id="aheadGraph" tabindex="0" role="slider" aria-label="Time ahead" aria-valuemin="0"></div>
     <div><strong></strong><span>Keel (+${keel} m) <output></output></span><span>Seabed <output></output></span>
-    <span>Clearance <output></output></span><span title="Hull stress starts below this helm depth. The dashed line shows the corresponding keel depth.">Hull limit <output></output></span></div>`
+    <span title="Clearance is rounded down to whole metres.">Clearance <output></output></span><span title="Hull stress starts below this helm depth. The dashed line shows the corresponding keel depth.">Hull limit <output></output></span></div>`
   const graph=panel.querySelector('#aheadGraph'),minimum=panel.querySelector('b')
   const stamp=panel.querySelector('div:last-child strong'),alert=panel.querySelector('#aheadAlert')
   const fields=panel.querySelectorAll('output')
-  let open=false,session,points,index,least
+  let open=false,session,points,index,least,riskIndex
+  const jump=panel.querySelector('#aheadJump')
+  jump.onclick=()=>{
+    if(riskIndex<0||panel.hidden)return
+    select(riskIndex)
+    graph.focus({preventScroll:true})
+  }
   function select(i){
     index=i
     const p=points[i]
@@ -27,8 +33,10 @@ export function mountAhead(panel,toggle,refresh){
     graph.setAttribute('aria-valuetext',p.t+' seconds ahead, '+values[2]+' under keel')
     scrubAhead(graph.firstElementChild,points,i)
   }
+  const close=panel.querySelector('#closeAhead')
+  close.onclick=()=>toggle.click()
   toggle.onclick=()=>{
-    if(open&&document.activeElement===graph)toggle.focus({preventScroll:true})
+    if(open&&panel.contains(document.activeElement))toggle.focus({preventScroll:true})
     open=!open
     refresh()
   }
@@ -57,13 +65,16 @@ export function mountAhead(panel,toggle,refresh){
     least=points.reduce((i,p,j)=>p.clearance<points[i].clearance?j:i,0)
     const low=points[least]
     minimum.textContent=gap(low.clearance)+' · '+time(low.t)
-    const risk=points.find(p=>p.grounded||p.coastStop||p.depth>p.limit)
+    riskIndex=firstHazard(points)
+    const risk=points[riskIndex]
+    if(!risk&&document.activeElement===jump)graph.focus({preventScroll:true})
+    jump.hidden=!risk
     const last=points.at(-1).t
     const early=last<Math.min(360,s.deadline-s.time)
     panel.querySelector('#aheadEnd').textContent=early?'Loss risk '+time(last+1):'Current orders'
     alert.textContent=risk?(risk.coastStop?'Shore stop':risk.grounded?'Grounding':'Hull stress')+' · '+time(risk.t):''
     index=inspecting?Math.min(index,points.length-1):least
-    graph.innerHTML=aheadGraph(points,index)
+    graph.innerHTML=aheadGraph(points,index,riskIndex)
     graph.setAttribute('aria-valuemax',points.at(-1).t)
     select(index)
   }

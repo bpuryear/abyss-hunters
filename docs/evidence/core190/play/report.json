@@ -1,0 +1,96 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "broadsideDrag": {
+    "x": 120,
+    "y": 110
+  },
+  "drag": {
+    "x": 155,
+    "y": 35
+  },
+  "sha256": "1cc06da1a117ce848c456ff52c618540935d1765c3301a191056304e4a7b6189",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "broadside": {
+    "angle": "315°",
+    "clock": "00:08 / 22:00",
+    "paused": true,
+    "range": "7.72 km",
+    "helm": {
+      "heading": "36",
+      "speed": "9",
+      "depth": "38",
+      "actual": [
+        "036°",
+        "9 kn",
+        "38 m"
+      ]
+    },
+    "bytes": 114957
+  },
+  "order": {
+    "heading": "72",
+    "speed": "16",
+    "depth": "38",
+    "actual": [
+      "036°",
+      "9 kn",
+      "38 m"
+    ]
+  },
+  "turn": {
+    "angle": "332°",
+    "clock": "00:16 / 22:00",
+    "paused": true,
+    "range": "7.68 km",
+    "helm": {
+      "heading": "72",
+      "speed": "16",
+      "depth": "38",
+      "actual": [
+        "052°",
+        "13 kn",
+        "38 m"
+      ]
+    },
+    "bytes": 114205
+  },
+  "stern": {
+    "angle": "023°",
+    "clock": "00:16 / 22:00",
+    "paused": true,
+    "range": "7.68 km",
+    "helm": {
+      "heading": "72",
+      "speed": "16",
+      "depth": "38",
+      "actual": [
+        "052°",
+        "13 kn",
+        "38 m"
+      ]
+    },
+    "bytes": 119469
+  },
+  "returned": {
+    "angle": "332°",
+    "clock": "00:16 / 22:00",
+    "paused": true,
+    "range": "7.68 km",
+    "helm": {
+      "heading": "72",
+      "speed": "16",
+      "depth": "38",
+      "actual": [
+        "052°",
+        "13 kn",
+        "38 m"
+      ]
+    },
+    "bytes": 114174
+  },
+  "passed": true
+}

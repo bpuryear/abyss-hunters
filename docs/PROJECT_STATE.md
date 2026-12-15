@@ -1,5 +1,21 @@
 # Handoff · 15 December 2026
 
+**0.190 · [Exterior framing](FRAME190.md)** · Low own-boat orbit accounts for the corner HUD. Keep the camera angle and helm orders independent of the instrument layout.
+
+**0.189 · [Submerged stern wash](WASH189.md)** · The underwater pass shares the sampled course with the surface wake. It uses the interpolated boat clock and each release’s hull height.
+
+**0.188 · [Underwater rendering](WATER188.md)** · Reduced resolution-dependent particle brightness. Rejected the first seabed trial. The revised seabed split the internal blind comparison.
+
+**0.187 · [Chart saves](CHARTSAVE187.md)** · The primary checkpoint can now restore a completed line. A replacement confirmation covers chart changes as well as the battle journal.
+
+**0.186 · [Chart ruler](MEASURE186.md)** · The full local chart supports one session-only distance line. The ruler owns chart clicks until Done or Escape.
+
+**0.185 · [Manual helm](MANUAL185.md)** · Regional Open ocean now separates exit selection from helm orders. Keep this separation in future controls.
+
+**0.184 · [Forecast hazards](HAZARD184.md)** · Fixed first-hazard marker, time jump and corrected grounding message.
+
+**0.183 · [Depth forecast](PROFILE183.md)** · Corner instruments remain in place when previewing depth orders. Shift+O still opens the full layout.
+
 **0.182 · [Camera continuity](ORBIT182.md)** · The low regional follow view eases upward orbit under the surface. Photo mode starts from the displayed elevation.
 
 **0.181 · [Underwater light](LIGHT181.md)** · Midwater color, wave reflections and Sable’s underwater highlight changed. No geometry or simulation change.

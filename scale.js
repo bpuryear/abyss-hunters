@@ -50,3 +50,18 @@ export function followPitch(angle,radius,waterAbovePivot){
   const t=Math.min(1,(waterAbovePivot-8)/6)
   return angle+(limited-angle)*t*t*(3-2*t)
 }
+
+// CSS pixels. Read the unshifted lens scale so a previous frame's offset
+// never feeds back into the next one. Reserve a little water aft of the hull.
+export function bridgeRise(camera,height,inset,length,beam,lift){
+  if(!inset)return 0
+  const m=camera.matrixWorldInverse.elements
+  const y=lift-beam*.5
+  const bottom=z=>{
+    const distance=-(m[6]*y+m[10]*z+m[14])
+    if(distance<=0)return 0
+    return height*.5*(1-(m[5]*y+m[9]*z+m[13])*camera.projectionMatrix.elements[5]/distance)
+  }
+  const overlap=Math.max(bottom(-length*.5),bottom(length*.5+beam))-height+inset+12
+  return Math.max(0,Math.min(overlap,height*.2,inset*.75))
+}

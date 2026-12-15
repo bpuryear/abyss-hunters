@@ -27,26 +27,33 @@ export function floorMesh(scene,uniforms,common){
         float range=length(ray);
         if(range>320.)discard;
         vec2 q=mat2(.8,.6,-.6,.8)*bed;
-        float ridge=fb(q*vec2(.053,.018));
+        // Break up the long stripes using the same chart-locked drift field
+        // as the sand ripples. Keep the fine grains sharp in the foreground.
+        float drift=n(q*.084+46.);
+        float ridge=fb(q*vec2(.053,.018)+vec2(.32,-.19)*(drift-.5));
         float grit=fb(q*.59);
         float grain=texture2D(noiseField,q*.023).r;
-        float stone=smoothstep(.51,.69,ridge+.41*(grit-.5)+.12*(grain-.5));
+        // Fine sediment loses contrast sooner than the underlying slopes.
+        float detail=1.-.38*smoothstep(115.,265.,range);
+        float stone=smoothstep(.51,.69,ridge+detail*(.41*(grit-.5)+.12*(grain-.5)));
         // Low parallel sand ripples break up at rocky outcrops. Suppress
         // unresolved crests when looking along the bed.
-        float drift=n(q*.084+46.);
         float phase=q.x*8.+23.*ridge+17.*drift+2.*grit;
         float stripe=sin(phase)*(1.-smoothstep(.5,3.,fwidth(phase)));
         float height=.8*ridge+(.12+.57*stone)*grit+.033*grain+.033*stripe*smoothstep(.18,.72,drift);
         vec3 dx=dFdx(p),dy=dFdy(p);
         vec3 N=normalize(rock);
+        float aspect=dot(N.xz,lightAxis);
         vec3 U=cross(dy,N),V=cross(N,dx);
         vec3 bump=U*dFdx(height)+V*dFdy(height);
-        N=normalize(max(.000001,dot(dx,U))*N-bump);
+        N=normalize(max(.000001,dot(dx,U))*N-bump*(.18+.82*detail));
         vec3 light=normalize(vec3(lightAxis.x,.84,lightAxis.y));
         float diffuse=max(0.,dot(light,N));
-        float fleck=.63+.55*grit+.24*(grain-.5);
+        float fleck=.905+detail*(.55*(grit-.5)+.24*(grain-.5));
         vec3 sand=mix(vec3(.165,.348,.347),vec3(.042,.124,.147),stone);
         vec3 colour=sand*fleck*(.40+.99*diffuse)*waterTint.rgb*(2.6-1.55*sink+.55*smoothstep(.03,.22,length(rock.xz)));
+        // Use the mesh normal alone for broad directional relief.
+        colour*=1.+.24*clamp(4.*aspect,-1.,1.);
         // A broad contact shadow under the boat disappears away from the floor.
         vec2 offset=vec2(p.x,max(0.,abs(p.z)-35.));
         float shade=exp(-dot(offset,offset)/210.+min(p.y,0.)*.032);
@@ -54,7 +61,7 @@ export function floorMesh(scene,uniforms,common){
         float gap=max(0.,-p.y-2.7);
         float core=exp(-dot(offset,offset)/31.-gap*.48);
         colour*=(1.-.72*shade)*(1.-.82*core);
-        float visibility=exp(-range*.007)*(1.-smoothstep(200.,320.,range));
+        float visibility=exp(-range*(.0061+.0019*smoothstep(175.,280.,range)))*(1.-smoothstep(200.,320.,range));
         gl_FragColor=vec4(mix(deep(ray/range),colour,visibility),1.);
       }`
   })

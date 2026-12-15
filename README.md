@@ -1,5 +1,21 @@
 # Project Abyss
 
+**0.190 · [Exterior framing](docs/FRAME190.md)** · Orbit behind Sable with the corner HUD open to see the stern and wash above the controls.
+
+**0.189 · [Submerged stern wash](docs/WASH189.md)** · Watch the water behind Sable while changing speed and turning in Open ocean. Scroll out to see more of the trail.
+
+**0.188 · [Underwater visibility](docs/WATER188.md)** · Suspended particles retain more consistent brightness across resolution changes. Seabed texture fades with distance.
+
+**0.187 · [Saved chart measurements](docs/CHARTSAVE187.md)** · Save battle keeps your last completed ruler line in regional Open ocean. Continue opens the chart paused with measurement mode off.
+
+**0.186 · [Chart ruler](docs/MEASURE186.md)** · In regional Open ocean, open Chart and select Measure. Click two points, then choose Done to return to normal chart controls.
+
+**0.185 · [Manual helm](docs/MANUAL185.md)** · Choose either exit in regional Open ocean. Use the helm to set heading, speed and depth independently.
+
+**0.184 · [Inspect forecast hazards](docs/HAZARD184.md)** · Press Y in Open ocean. Click the first hazard to inspect that second, then use the arrow keys to step through the forecast.
+
+**0.183 · [Depth forecast at the helm](docs/PROFILE183.md)** · In Open ocean press Y to preview depth changes alongside the helm. Close the graph with Y.
+
 **0.182 · [Low follow camera](docs/ORBIT182.md)** · In Open ocean, drag to look down on the submerged boat. P opens a free camera. Escape returns.
 
 **0.181 · [Underwater light](docs/LIGHT181.md)** · Compare the water column and hull finish at two camera angles in Open ocean.

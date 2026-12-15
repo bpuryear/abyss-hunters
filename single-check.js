@@ -27,6 +27,7 @@ export function record(inputs,s,key,value=null){
 }
 
 function apply(s,key,value){
+  if(key==='selectExit')return value===null&&order(s,key)
   if(key==='bookWatch'||key==='arrivalWatch'||key==='fileDiversion'||key==='withdraw'||key==='takePilot'||key==='handover'||key==='repairResume'||key==='cancelResume')return value===null&&order(s,key)
   if(key==='northSlot'||key==='outerSlot')return value===null&&order(s,key)
   if(key==='divert'&&s.battle?.duty?.permit)return false

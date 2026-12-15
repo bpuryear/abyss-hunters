@@ -1,0 +1,93 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "baseline": false,
+  "sha256": "263c6b9be359c5667436284ca4719bc46f054da44587c92b0a504b179493491c",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "initial": {
+    "exterior": true,
+    "bridge": true,
+    "paused": true,
+    "clock": "00:00 / 22:00",
+    "visible": [],
+    "mode": "Sable · Manual helm",
+    "orders": {
+      "heading": "36",
+      "depth": "38",
+      "speed": "9"
+    }
+  },
+  "full": {
+    "exterior": true,
+    "bridge": false,
+    "paused": true,
+    "clock": "00:00 / 22:00",
+    "visible": [],
+    "mode": "Sable · Manual helm",
+    "orders": {
+      "heading": "36",
+      "depth": "38",
+      "speed": "9"
+    }
+  },
+  "chart": {
+    "exterior": false,
+    "bridge": false,
+    "paused": true,
+    "clock": "00:00 / 22:00",
+    "visible": [],
+    "mode": "Sable · Manual helm",
+    "orders": {
+      "heading": "36",
+      "depth": "38",
+      "speed": "9"
+    }
+  },
+  "dialog": {
+    "text": "Paused 00:00 → Limit 22:00\nMANUAL COURSE\nEast exit\nNo ETA\n\nTraffic 12:58–14:32\n\nNo entry by 22:00 on current orders.\n\nOTHER EXIT\nWest exit\nNo ETA\n\nNo traffic\n\nNo entry by 22:00 on current orders.\n\nConvoy timing uncertain\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nAfter the objective, stay inside the selected exit for 12 s. Stripes mark traffic.\n\nEsc keeps paused\nSelect West exit\nKeep East exit",
+    "visible": []
+  },
+  "confirmed": {
+    "exterior": false,
+    "bridge": false,
+    "paused": true,
+    "clock": "00:00 / 22:00",
+    "visible": [],
+    "mode": "Sable · Manual helm",
+    "orders": {
+      "heading": "36",
+      "depth": "38",
+      "speed": "9"
+    }
+  },
+  "returnFull": {
+    "exterior": true,
+    "bridge": false,
+    "paused": true,
+    "clock": "00:00 / 22:00",
+    "visible": [],
+    "mode": "Sable · Manual helm",
+    "orders": {
+      "heading": "36",
+      "depth": "38",
+      "speed": "9"
+    }
+  },
+  "returned": {
+    "exterior": true,
+    "bridge": true,
+    "paused": true,
+    "clock": "00:00 / 22:00",
+    "visible": [],
+    "mode": "Sable · Manual helm",
+    "orders": {
+      "heading": "36",
+      "depth": "38",
+      "speed": "9"
+    }
+  },
+  "passed": true
+}

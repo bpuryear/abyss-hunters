@@ -1,5 +1,21 @@
 # Open risks
 
+- 0.190 The close stern view loses some surface texture. The clearance estimate spans the whole screen and can move the boat higher than necessary between the controls. Extreme zoom can still crop the hull.
+
+- 0.189 The underwater wash is an artistic effect for Sable only. It approximates turbulence from sampled poses. It has no current advection or fluid interaction with the bottom. Tight aft views can put the trail behind the helm. Only the Norwegian Sea departure was visually checked in this pass.
+
+- 0.188 Low-resolution particles still affect a larger screen area. Particle brightness increased at native resolution. The revised seabed retains faint parallel streaks and some reviewers preferred the earlier clearance cues. No M2 measurement.
+
+- 0.187 Only the primary checkpoint has optional chart details. Recovering the backup omits them. If storage blocks both replacing and clearing an existing annotation, an identical checkpoint can retain the older line. The save dialog warns when optional chart storage fails.
+
+- 0.186 The chart ruler keeps one straight segment. The midpoint caption can move or disappear on a crowded chart. The distance remains in the toolbar.
+
+- 0.185 Legacy scenarios still have assisted controls. In Sealed watch, both Compare exits and the watch helm can activate automatic steering. Next event changes the clock without issuing helm orders. Old saves can resume with automatic steering active. Set a heading to take control.
+
+- 0.184 The keel and seabed lines overlap after grounding. The final plotted point is the last surviving sample, one second before a forecast loss.
+
+- 0.183 The corner forecast has finer lines than the full graph. Its final sample precedes a predicted loss by one second. The grounding warning incorrectly labeled the projected depth as a maximum until 0.184.
+
 - 0.182 Near the surface the camera can still cross into air. At steep elevations, low follow responds slowly to further upward movement. Test shallows, rapid zoom and kept photo poses during extended play.
 
 - 0.181 The lower hull still has little visible detail. A vertical orbit drag can lift the camera above water and obscure Sable. Check long play, different depths, light transitions and M2 performance.

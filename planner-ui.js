@@ -15,12 +15,13 @@ const picks=[97,197,92]
 export function chooseEncounter(show,launch){
   let region=2
   let sealed=false,kelda=false
+  const manualOnly=()=>size==='ocean'&&!sealed&&!kelda
   const oceanMode=()=>kelda?'kelda155':sealed?'ocean112':'ocean172-'+region
   const remembered=[1,15,8]
   let chosenOuter=false,watch=0,size='ocean',chosenHelm,duty='crossing'
   const departure=()=>size==='crossing'&&['slot','exchange'].includes(duty)
     ?{slot:true,outer:false,helm:'auto'}
-    :{slot:false,outer:chosenOuter,helm:chosenHelm}
+    :{slot:false,outer:chosenOuter,helm:manualOnly()?'manual':chosenHelm}
   show('Plan single battle',`<div id="planner">
     <div class="planStamp"><button id="areaMap" aria-expanded="false" aria-controls="areaSheet">Norwegian Sea · 1987 · Area chart</button>
       <button id="practiceDepth" hidden>Depth practice</button>
@@ -134,6 +135,7 @@ export function chooseEncounter(show,launch){
   }
   function update(commit=true){
     const {slot,outer,helm}=departure()
+    get('.helmPick').hidden=manualOnly()
     get('[data-helm=manual]').disabled=slot
     get('[data-route=outer]').disabled=slot
     go.textContent=size==='crossing'&&duty!=='crossing'?'Start paused':'Begin battle'

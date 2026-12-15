@@ -1,0 +1,132 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "sha256": "48d85a0efa7d878cae1523f452c70a4b27e4f02e860578ea685e3518b776d7e8",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "initial": {
+    "paused": true,
+    "clock": "00:00 / 22:00",
+    "mode": "Sable · Manual helm",
+    "orders": {
+      "heading": "36",
+      "depth": "38",
+      "speed": "9"
+    },
+    "review": false,
+    "length": "",
+    "button": "Measure",
+    "active": "false",
+    "clear": false
+  },
+  "first": {
+    "paused": true,
+    "clock": "00:00 / 22:00",
+    "mode": "Sable · Manual helm",
+    "orders": {
+      "heading": "36",
+      "depth": "38",
+      "speed": "9"
+    },
+    "review": false,
+    "length": "Choose end",
+    "button": "Done",
+    "active": "true",
+    "clear": true
+  },
+  "completed": {
+    "paused": true,
+    "clock": "00:00 / 22:00",
+    "mode": "Sable · Manual helm",
+    "orders": {
+      "heading": "36",
+      "depth": "38",
+      "speed": "9"
+    },
+    "review": false,
+    "length": "13.22 km",
+    "button": "Done",
+    "active": "true",
+    "clear": true,
+    "chartHash": "ee4301deb72e880096b7eea4669e863a924e621cdf2c73d40e4265aa665a4890"
+  },
+  "zoom": {
+    "paused": true,
+    "clock": "00:00 / 22:00",
+    "mode": "Sable · Manual helm",
+    "orders": {
+      "heading": "36",
+      "depth": "38",
+      "speed": "9"
+    },
+    "review": false,
+    "length": "13.22 km",
+    "button": "Done",
+    "active": "true",
+    "clear": true,
+    "chartHash": "0fa6fae0b4bb3cfd67673fa2528c72145cd10109c285b2d491b970400b123305"
+  },
+  "replacement": {
+    "paused": true,
+    "clock": "00:00 / 22:00",
+    "mode": "Sable · Manual helm",
+    "orders": {
+      "heading": "36",
+      "depth": "38",
+      "speed": "9"
+    },
+    "review": false,
+    "length": "Choose end",
+    "button": "Done",
+    "active": "true",
+    "clear": true
+  },
+  "cancelled": {
+    "paused": true,
+    "clock": "00:00 / 22:00",
+    "mode": "Sable · Manual helm",
+    "orders": {
+      "heading": "36",
+      "depth": "38",
+      "speed": "9"
+    },
+    "review": false,
+    "length": "13.22 km",
+    "button": "Measure",
+    "active": "false",
+    "clear": true
+  },
+  "released": {
+    "paused": true,
+    "clock": "00:00 / 22:00",
+    "mode": "Sable · Manual helm",
+    "orders": {
+      "heading": "36",
+      "depth": "38",
+      "speed": "9"
+    },
+    "review": false,
+    "length": "13.22 km",
+    "button": "Measure",
+    "active": "false",
+    "clear": true
+  },
+  "cleared": {
+    "paused": true,
+    "clock": "00:00 / 22:00",
+    "mode": "Sable · Manual helm",
+    "orders": {
+      "heading": "36",
+      "depth": "38",
+      "speed": "9"
+    },
+    "review": false,
+    "length": "",
+    "button": "Measure",
+    "active": "false",
+    "clear": false
+  },
+  "passed": true
+}

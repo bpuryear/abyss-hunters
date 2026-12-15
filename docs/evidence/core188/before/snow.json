@@ -1,0 +1,143 @@
+{
+  "sha256": "f8d65703d8d13eecd4093a69b3f29a6ae5ef4cb5b90cc8500c5b79d70bd788a3",
+  "chromium": "156.0.8078.79",
+  "errors": [],
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "three": "180",
+  "passes": [
+    {
+      "width": 480,
+      "height": 270,
+      "background": [
+        16,
+        53,
+        71
+      ],
+      "frames": [
+        {
+          "time": 0,
+          "z": 0,
+          "brightness": 142.2227074509805,
+          "area": 2928
+        },
+        {
+          "time": 1,
+          "z": -8,
+          "brightness": 139.89175215686276,
+          "area": 2896
+        },
+        {
+          "time": 2,
+          "z": -16,
+          "brightness": 122.63514352941185,
+          "area": 2496
+        },
+        {
+          "time": 3,
+          "z": -24,
+          "brightness": 161.33416156862765,
+          "area": 3088
+        },
+        {
+          "time": 4,
+          "z": -32,
+          "brightness": 187.60997647058835,
+          "area": 3136
+        },
+        {
+          "time": 5,
+          "z": -40,
+          "brightness": 151.49546666666674,
+          "area": 2752
+        },
+        {
+          "time": 6,
+          "z": -48,
+          "brightness": 157.65953254901973,
+          "area": 2784
+        },
+        {
+          "time": 7,
+          "z": -56,
+          "brightness": 167.75794196078434,
+          "area": 2688
+        }
+      ],
+      "brightness": 153.82583529411775,
+      "area": 2846,
+      "frozenChanges": 0,
+      "driftChanges": 306,
+      "motionChanges": 360,
+      "calls": 1,
+      "points": 3500
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "background": [
+        16,
+        53,
+        71
+      ],
+      "frames": [
+        {
+          "time": 0,
+          "z": 0,
+          "brightness": 60.99809411764715,
+          "area": 872
+        },
+        {
+          "time": 1,
+          "z": -8,
+          "brightness": 46.15368705882359,
+          "area": 708
+        },
+        {
+          "time": 2,
+          "z": -16,
+          "brightness": 41.60722039215685,
+          "area": 673
+        },
+        {
+          "time": 3,
+          "z": -24,
+          "brightness": 47.18043607843139,
+          "area": 697
+        },
+        {
+          "time": 4,
+          "z": -32,
+          "brightness": 51.05058901960794,
+          "area": 763
+        },
+        {
+          "time": 5,
+          "z": -40,
+          "brightness": 57.2834541176471,
+          "area": 762
+        },
+        {
+          "time": 6,
+          "z": -48,
+          "brightness": 70.63761960784323,
+          "area": 896
+        },
+        {
+          "time": 7,
+          "z": -56,
+          "brightness": 67.65139294117652,
+          "area": 862
+        }
+      ],
+      "brightness": 55.320311666666726,
+      "area": 779.125,
+      "frozenChanges": 0,
+      "driftChanges": 1728,
+      "motionChanges": 1603,
+      "calls": 1,
+      "points": 3500
+    }
+  ],
+  "brightnessRatio": 2.7806393467375488,
+  "areaRatio": 3.6528156585913685
+}

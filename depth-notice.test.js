@@ -8,7 +8,7 @@ const boat=()=>({battle:{pressure:{grounded:false},strain:true,own:{}}})
 test('depth warning distinguishes a forecast from a live grounding',()=>{
   const s=boat()
   assert.equal(depthNotice(s,null,clock),'')
-  assert.equal(depthNotice(s,forecast,clock),'Grounding in 01:13 · Max depth 110 m')
+  assert.equal(depthNotice(s,forecast,clock),'Grounding in 01:13 · Order a shallower depth')
   s.damage='Keel scraping bottom. Order a shallower depth.'
   s.battle.pressure.grounded=true
   assert.equal(depthNotice(s,forecast,clock),'Grounded · Order a shallower depth')

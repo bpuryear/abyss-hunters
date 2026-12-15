@@ -1,5 +1,9 @@
 # North Line
 
+## Direct controls
+
+Each button does the single thing it names. Players choose their own orders. Selecting an objective must leave heading, speed and depth alone. Show consequences in forecasts without steering, starting a sequence or choosing a recommended solution. Keyboard shortcuts invoke the same direct controls.
+
 ## Standing priority · Sandbox systems first
 
 Build reusable systems and gameplay mechanics that work across the sandbox. Do not optimize individual encounters, script special cases for a particular scenario or tune seed outcomes. Use encounters only as reproducible tests of shared rules. Defer campaign development until the sandbox supports deep, varied play. Priorities include vessel models, physical seabed terrain, underwater atmosphere, listening gameplay, depth pressure, handling, damage and independent groups.

@@ -35,7 +35,11 @@ export function aheadIndex(xFraction,points){
   return lo && t-points[lo-1].t<points[lo].t-t ? lo-1 : lo
 }
 
-export function aheadGraph(points,cursor=0){
+export function firstHazard(points){
+  return points.findIndex(p=>p.grounded||p.coastStop||p.depth>p.limit)
+}
+
+export function aheadGraph(points,cursor=0,risk=firstHazard(points)){
   if(!points.length)return ''
   const end=points.at(-1).t
   const pick=selected(points,cursor)
@@ -79,6 +83,8 @@ export function aheadGraph(points,cursor=0){
   }
   const crop=deepest>max?'↓ Seabed beyond '+max+' m':''
   const u=x(pick.t),v=y(pick.depth+keel)
+  // The first hazard stays pinned as the player inspects other times.
+  const hazard=risk<0?'':`<path data-hazard="${points[risk].t}" transform="translate(${xs[risk]} ${y(points[risk].depth+keel)})" d="M0 -10L10 0L0 10L-10 0Z" fill="#48251c" stroke="#ffb180" stroke-width="2"/>`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 124" width="100%" style="display:block" role="img" aria-label="Projected keel and seabed over ${end} seconds. ${crop}">
     <rect width="760" height="124" fill="#152325"/>
     <rect x="${left}" y="${top}" width="${right-left}" height="${bottom-top}" fill="#183337"/>
@@ -86,9 +92,10 @@ export function aheadGraph(points,cursor=0){
     <path d="${path(p=>p.floor+step*.28)}${path(p=>p.floor+step*.7)}" stroke="#bd9958" stroke-opacity=".32" fill="none"/>
     <path d="${minor}" stroke="#9bb6ab" stroke-opacity=".1" fill="none"/>
     <path d="${grid}" stroke="#a4c0b8" stroke-opacity=".25" fill="none"/>
-    <path d="${edge}" stroke="#edbf74" stroke-width="2" fill="none"/>
-    <path d="${path(p=>p.limit+keel)}" stroke="#f18d79" stroke-dasharray="6 4" stroke-width="1.5" fill="none"/>
-    <path d="${path(p=>p.depth+keel)}" stroke="#94efce" stroke-width="2.5" stroke-linejoin="round" fill="none"/>
+    <path d="${edge}" stroke="#edbf74" stroke-width="2.5" vector-effect="non-scaling-stroke" fill="none"/>
+    <path d="${path(p=>p.limit+keel)}" stroke="#ff9583" stroke-dasharray="6 4" stroke-width="2" vector-effect="non-scaling-stroke" fill="none"/>
+    <path d="${path(p=>p.depth+keel)}" stroke="#94efce" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" fill="none"/>
+    ${hazard}
     <path data-ahead-max="${max}" d="${cursorLine(u)}" stroke="#eff5e9" stroke-opacity=".85"/>
     <circle cx="${u}" cy="${v}" r="4" fill="#94efce" stroke="#0c2021" stroke-width="1.5"/>
     <g fill="#c4d5d0" style="font:500 12px var(--mono,monospace)">${labels}

@@ -21,7 +21,7 @@ import {clock} from './operations.js'
 // historical roster selection independent of chart geography.
 const chartRegion=s=>s.battle?.relief164??s.battle?.c.region
 
-export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},report,monitor){
+export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},report,monitor,measure){
   let relief=terrain(),insetRelief
   let reviewRelief
   let hits=[],occupiedText,waypointSlot
@@ -138,7 +138,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     preview()
     canvas.setPointerCapture(e.pointerId)
     // Keep the intended label if the boat moves before pointer release.
-    drag={id:e.pointerId,x:e.offsetX,y:e.offsetY,start:focus,hit:hits.find(v=>over(v,e))}
+    drag={measuring:measure?.active,id:e.pointerId,x:e.offsetX,y:e.offsetY,start:focus,hit:hits.find(v=>over(v,e))}
   }
   function over(v,e){
     const x=e.offsetX-v.x,y=e.offsetY-v.y
@@ -151,7 +151,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     if(!drag){
       const plot=plotting()&&!overview
       preview(plot?{x:e.offsetX,y:e.offsetY}:null)
-      canvas.style.cursor=!plot&&hits.some(v=>over(v,e))?'pointer':'crosshair'
+      canvas.style.cursor=!measure?.active&&!plot&&hits.some(v=>over(v,e))?'pointer':'crosshair'
       return
     }
     if(e.pointerId!==drag.id)return
@@ -168,12 +168,16 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
   }
   canvas.onpointerup=e=>{
     if(!drag||e.pointerId!==drag.id)return
-    const {hit,moved,x,y}=drag
+    const {hit,moved,x,y,measuring}=drag
     drag=null
     if((e.button??0)!==0)return
     // A layout change can precede the next draw, or a fast pan can
     // finish without the browser dispatching an intermediate move.
     if(moved||Math.hypot(e.offsetX-x,e.offsetY-y)>5||canvas.clientWidth!==w||canvas.clientHeight!==h)return
+    if(measuring||measure?.active){
+      if(measuring&&measure.active&&!overview)measure.place(world({x:e.offsetX,y:e.offsetY}))
+      return
+    }
     if(overview&&(!hit||plotting())){localView();repaint?.()}
     else if(hit&&select&&!plotting())select(hit.id,hit.incident,hit.grouped)
     else steer(world({x:e.offsetX,y:e.offsetY}))
@@ -366,6 +370,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     const brake=mark?.stop===true
     canvas.classList.toggle('overview',overview)
     const layout=s.single&&!mini&&!overview
+    const marks=!draft&&measure?.display(layout&&!savedChart)
     function drawConvoy(){
       if(!members?.length)return
       // Resolve individual hulls only when the group has room to spread.
@@ -512,6 +517,23 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     }
     function finishLabels(){
       if(layout)paintLabels(c,notes.sort((a,b)=>a.priority-b.priority),blocks,w,h)
+    }
+    if(marks?.length){
+      const [a,b]=marks,ink='#dfc5ff'
+      c.save()
+      c.lineWidth=2
+      if(b){
+        c.setLineDash([6,4])
+        line(X(a.x),Y(a.y),X(b.x),Y(b.y),ink)
+        c.setLineDash([])
+        note(3,(X(a.x)+X(b.x))/2,(Y(a.y)+Y(b.y))/2,measure.label,mono,ink,{vertical:-19,start:0})
+      }
+      for(const p of marks){
+        reserve(X(p.x),Y(p.y),7)
+        circle(X(p.x),Y(p.y),6,ink,'#11252a')
+        circle(X(p.x),Y(p.y),1,ink)
+      }
+      c.restore()
     }
     if(layout){
       if(!savedChart&&monitor&&!monitor.hidden){
@@ -731,7 +753,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     c.textAlign='left'
     for(const point of points){
       const a=X(point.x),b=Y(point.y)
-      const color=warning&&point.t>=warning.t?'#ff7853':draft?gold:mint
+      const color=warning&&point.t>=warning.t?'#ff7853':draft&&!draft.sameCourse?gold:mint
       c.lineWidth=1.7;line(last.x,last.y,a,b,color);c.lineWidth=1
       if(!mini&&point.t%60===0 && Math.hypot(a-x,b-y)>22){
         circle(a,b,2,color,'#172b29')
@@ -956,8 +978,8 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       }
       c.save()
       c.lineJoin=c.lineCap='round'
-      trace(projection.points,'#b8eeed',2,[1,5])
-      trace(points.filter(p=>!warning||p.t<warning.t),gold,2.5,[])
+      if(!draft.sameCourse)trace(projection.points,'#b8eeed',2,[1,5])
+      trace(points.filter(p=>!warning||p.t<warning.t),draft.sameCourse?mint:gold,2.5,[])
       c.restore()
     }
     c.save();c.translate(x,y);c.rotate(s.heading*Math.PI/180)

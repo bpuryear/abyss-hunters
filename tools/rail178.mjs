@@ -41,6 +41,7 @@ function inspect(){
     ?['menu','chart','brief','pause','nextEvent','clock','rate','ordersTab','seaTab','bridgeDamage','moreDetails',
       'guide','changeLane','wide','inset','photo','heading','speed','depth','helmSize','toggleAhead']
     :['chart','external','fold','brief','pause','nextEvent','clock']
+  if(bridge&&game.classList.contains('manualOrders'))required.splice(required.indexOf('guide'),1)
   const missing=required.filter(id=>!visible.some(e=>name(e)===id))
   if(!bridge&&!visible.some(e=>e.dataset.rate||e.dataset.act==='rate'))missing.push('rate')
   return {width:innerWidth,scale:Math.round(parseFloat(getComputedStyle(document.documentElement).fontSize)*100/16),

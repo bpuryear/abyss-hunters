@@ -2118,3 +2118,35 @@ A current could pin the boat after a shore stop. Rolling the whole pose back blo
 ## 0.182 · Following the boat
 
 [Camera comparison](ORBIT182.md). Linux Chromium returned 274° → 316° → 274° with a paused Photo mode round trip on both standalone versions. The 0.181 middle frame lost the boat. In 0.182 Sable remains visible. The suite passed 944 tests including 14,094 pitch samples across radii and depths. Standalone smoke passed. Match scale takeover was reviewed in code only. No sustained M2 measurement.
+
+## 0.183 · Depth preview
+
+[Matched captures](PROFILE183.md). 944 tests passed. The [exterior run](evidence/core183/play/report.json) verified stationary sea, helm and inset rectangles at 1152×720 and 1920×1080, keyboard scrubbing, a 38 to 39 m order, grounding preview at 220 m and warning cancellation at 0 m. Both HUD modes and focus restoration passed. The [chart test](evidence/core183/chart/report.json) advanced 30 seconds to a measured 68 m depth. Offline smoke passed in Linux Chromium. M2 performance and long sessions remain unverified.
+
+## 0.184 · Inspecting hazards
+
+[Results](HAZARD184.md). 945 tests passed. Linux Chromium checked the 73-second grounding jump, order recovery, chart controls and 30 seconds of simulated motion. Standalone smoke passed. No M2 result.
+
+## 0.185 · Player control in regional Open ocean
+
+In Chromium at 1440 × 900 the old West selection changed 036° and 9 kn to 341° and 16 kn. The revised selection kept 036°, 9 kn, 38 m and the paused clock. A separate West departure from the planner accepted individual changes to 037°, 8 kn and 39 m and kept those orders after resume. No script errors. Independent review flagged a misleading gold course overlay. The final [capture](evidence/core185/play/exit.jpg) shows the single unchanged track. [Test procedure and limits](MANUAL185.md). All 950 automated tests passed. The offline smoke test made no external requests. No M2 performance claim.
+
+## 0.186 · Chart ruler
+
+The [paused run](evidence/core186/play/report.json) at 1440 × 900 kept a 13.22 km reading through zoom, replacement cancellation and Escape during pointer capture. In the [live run](evidence/core186/play/running.jpg) at 1152 × 720 the clock advanced from 00:04 to 00:05 between clicks. The 24.69 km distance survived an exterior round trip. The overview hid the ruler, the local chart restored it and Clear removed it. Heading, speed and depth remained 036°, 9 kn and 38 m. No browser errors or measured toolbar overlaps. The first pass had a misleading heading hint and weak distinction from the exit symbol. [Review and comparison](MEASURE186.md). All 954 tests passed and the standalone build launched without external requests. Linux Chromium only.
+
+## 0.187 · Save and resume
+
+In Chromium at 1440 × 900, the 0.186 baseline lost the completed 13.22 km line on reload. The [new build](evidence/core187/play/report.json) restored it without the incomplete next line. Clearing and saving removed it. A separate upgrade test opened a real 0.186 checkpoint and restarted with no annotation, leaving the stored battle unchanged. A second tab replaced 11.62 km with 24.47 km. The first tab’s stale 16.24 km confirmation was refused and Continue restored 24.47 km. An injected quota failure produced a [separate chart warning](evidence/core187/play/quota.jpg) with Resume and Leave available. All 961 tests passed. The standalone artifact launched offline. [Reproduction and tradeoffs](CHARTSAVE187.md).
+
+## 0.188 · Underwater depth cues
+
+The [1440 × 900 desktop run](evidence/core188/play/report.json) started paused at 274°, orbited to 316°, resumed for eight simulated seconds and paused again. The exit range fell from 7.76 to 7.72 km. Repeating the orbit returned to 315° without advancing time. No browser errors. Offline startup passed. The [rendering comparison](WATER188.md) records the loss of detail in the discarded floor shader, the split blind vote on the revision and the remaining low-resolution particle spread. All 961 automated tests passed.
+
+## 0.189 · Submerged stern wash
+
+The [close run](evidence/core189/play/report.json) and [wide run](evidence/core189/wide/play/report.json) used the same paused helm orders and eight seconds of subsequent movement as 0.188. Orbiting and returning preserved clock, range and orders. No script errors or external startup requests. Two reviewers independently preferred the corrected wash. The four reviewed wide captures matched the final build byte for byte after adding the near-camera fade. The close stern crop showed no visible change above the HUD, while the wide stern crop changed 5,365 pixels at a threshold of eight luma levels. [Limits and reproduction](WASH189.md). The full suite passed 967 tests before the near-camera adjustment. All 15 targeted wake, wash and playback tests passed again after it.
+
+## 0.190 · Exterior framing
+
+[Matched stern views and test commands](FRAME190.md). The manual turn ran at 1440 × 900 and 1152 × 720. Both showed the previously obscured stern. All four wide views matched 0.189 byte for byte. The independent comparison favored the clearer silhouette but flagged the lost surface texture. 968 tests passed on Linux.

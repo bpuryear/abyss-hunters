@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {aheadGraph,aheadIndex} from './ahead-graph.js'
+import {aheadGraph,aheadIndex,firstHazard} from './ahead-graph.js'
 
 const point=t=>({t,depth:40,limit:150,floor:190})
 
@@ -29,4 +29,24 @@ test('Deep water retains the keel scale and marks the off-scale seabed',()=>{
   assert.match(svg,/\+6:00/)
   assert.match(svg,/<circle cx="733" cy="23.05"/)
   assert.doesNotMatch(svg,/NaN|Infinity|undefined/)
+})
+
+test('first hazard stays pinned independently of the inspection cursor',()=>{
+  const points=[0,10,20,30].map(point)
+  assert.equal(firstHazard(points),-1)
+  assert.doesNotMatch(aheadGraph(points),/data-hazard/)
+  points[2].grounded=true
+  points[3].coastStop=true
+  assert.equal(firstHazard(points),2)
+  for(const cursor of [0,2,3]){
+    const svg=aheadGraph(points,cursor)
+    assert.match(svg,/data-hazard="20" transform="translate\(506.33 /)
+    assert.equal(svg.match(/non-scaling-stroke/g).length,3)
+  }
+  points[1].depth=points[1].limit
+  assert.equal(firstHazard(points),2)
+  points[1].depth++
+  assert.equal(firstHazard(points),1)
+  points[0].coastStop=true
+  assert.equal(firstHazard(points),0)
 })

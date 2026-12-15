@@ -1,5 +1,9 @@
 # PROJECT ABYSS · Studio goal
 
+## Standing UI rule · Player agency
+
+Give players direct controls for each order. Never add a guide button that chooses a solution, performs a sequence or takes over the boat. Keep previews and comparisons free of orders.
+
 ## Standing priority · Sandbox systems first
 
 Build reusable systems and gameplay mechanics that work across the sandbox. Do not optimize individual encounters, script special cases for a particular scenario or tune seed outcomes. Use encounters only as reproducible tests of shared rules. Defer campaign development until the sandbox supports deep, varied play. Priorities include vessel models, physical seabed terrain, underwater atmosphere, listening gameplay, depth pressure, handling, damage and independent groups.

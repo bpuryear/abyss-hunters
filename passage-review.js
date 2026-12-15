@@ -39,7 +39,7 @@ export function needsPassageReview(s){
 export function comparePassages(s){
   if(!needsPassageReview(s)||s.result||s.repairing)return
   const proposed=structuredClone(s)
-  if(!order(proposed,'divert'))return
+  if(!order(proposed,s.battle.reports166?'selectExit':'divert'))return
   const current=estimate(s,s)
   const crew=[]
   function preview(boat,label,route){
@@ -67,7 +67,7 @@ export function comparePassages(s){
   // separately so the captain can compare both passages on equal terms.
   let auto
   const b=s.battle
-  if(s.single&&b.ocean112&&b.duty?.mode==='sealed'&&b.secured&&!b.guided&&!inside(s)){
+  if(!b.reports166&&s.single&&b.ocean112&&b.duty?.mode==='sealed'&&b.secured&&!b.guided&&!inside(s)){
     const guided=structuredClone(s)
     order(guided,'guide')
     auto={...estimate(guided,s,current.schedule),speed:guided.targetSpeed,max:speedLimit(guided).max}
@@ -184,7 +184,7 @@ export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,loss
     ${lane.detail?'<p>'+lane.detail+'</p>':''}
     ${entry==='On station'?'<p>'+hold+'</p>':''}
     ${conflict?'<p class="late">'+conflict+'</p>':''}
-    ${entry==='No entry'?'<p class="late">No entry by '+clock(s.deadline)+(route===current?' on current orders.':held?' at the proposed speed.':' if switched.')+'</p>':''}
+    ${entry==='No entry'?'<p class="late">No entry by '+clock(s.deadline)+(route===current||exits&&!s.battle.guided?' on current orders.':held?' at the proposed speed.':' if switched.')+'</p>':''}
     ${late?'<p class="late">'+miss+'</p>':''}
     ${timing(route)}
     ${route.revised?'<p class="'+revisedTone+'">After transfer · '+route.revised.hold+' s · '+afterTransfer(route)+'</p>':''}
@@ -202,12 +202,12 @@ export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,loss
     ${reset?`<p class="holdCost">${clock(reset.time)} · ${reset.gate} · ${reset.seconds} s lost<br>${reset.detail}. ${reset.route||s.goal.name!==reset.gate?'':'Stay inside for '+s.goal.hold+' uninterrupted seconds once clear.'}</p>`:''}
     ${lossAt?'<p class="late">Flooding · loss at '+clock(lossAt)+' on current orders.</p>':''}
     ${row(current,s.battle.guided?'Current course':'Manual course')}
-    ${row(alternate,'Proposed course')}
+    ${row(alternate,exits?'Other exit':'Proposed course')}
     ${comparison}
     ${warning}
-    ${exits?`<p>Switching sets Auto helm to ${speed} kn${s.battle.waypoint?' and clears W1':''}.</p>
+    ${exits?`<p>Selecting an exit keeps your heading, speed and depth orders${s.battle.waypoint?' and clears W1':''}.</p>
     <p>${unlocked(s.battle)?'Stay':'After the objective, stay'} inside the selected exit for ${s.goal.hold} s. Stripes mark traffic.</p>`:`<p>${command}${s.battle.waypoint?' · clears W1':''}.</p>
     <p>${unlocked(s.battle)?'':'Finish the objective first. '}${showHolds?'Stay inside for the time shown.':'Stay inside for '+s.goal.hold+'&nbsp;s.'} ${reservation?reservation+' even if you switch.':current.revised?(s.battle.ocean112&&s.battle.duty?'Fjord must arrive alone by '+clock(s.battle.convoy.pilotAt)+' to swap holds.':'Fjord’s solo arrival will swap holds unless yours has started.'):'Stripes show traffic. No new damage or delays assumed.'}</p>`}
-    <footer class="${alternate.noWindow?'miss':''}"><small>${resume}</small><button data-act="confirmPassage">Switch to ${alternate.lane.title}</button><button data-act="close">Keep course</button></footer>
+    <footer class="${alternate.noWindow?'miss':''}"><small>${resume}</small><button data-act="confirmPassage">${exits?'Select':'Switch to'} ${alternate.lane.title}</button><button data-act="close">Keep ${exits?current.lane.title:'course'}</button></footer>
   </section>`
 }

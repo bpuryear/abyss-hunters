@@ -740,6 +740,8 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
 #plotTools button{padding:7px 11px;font:600 13px var(--display)}
 #plotTools [aria-pressed=true]{color:#ffcf8c;border-color:#cca568;background:#302e21}
 #plotTools:not([hidden])~#hint{bottom:52px}
+#measureLength{align-self:stretch;display:grid;place-items:center;padding:0 8px;background:#0c1f25ed;color:#dfc5ff;font:600 13px var(--mono)}
+#plotTools:has([data-act=measure]:not([hidden])){max-width:55%;flex-wrap:wrap}
 #plotNotice{align-self:center;padding:6px 8px;background:#121e20ed;color:#ffd089;font:500 12px var(--mono)}
 #watchLine>div.via{border-left-color:#ffcf8c}
 #watchLine .via small{color:#ffcf8c}
