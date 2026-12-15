@@ -34,7 +34,7 @@ export function previewDetour(s,point){
 
 export function entryText(s,projection){
   if(Number.isFinite(projection?.arrival))return clock(s.time+projection.arrival)
-  const end=s.battle?.bluewater?s.deadline:Math.min(s.time+360,s.deadline)
+  const end=projection?.until??(s.battle?.bluewater?s.deadline:Math.min(s.time+360,s.deadline))
   return 'No entry by '+clock(end)
 }
 

@@ -1,5 +1,7 @@
 # Test log · 14 December 2026
 
+**[0.204 · Long patrol](LONG204.md)** · Browser checks cover setup, assignment expiry, save and restore, and the busy booking hint reported on #27.
+
 ## Initial patrol
 
 Ran the ten Node cases, production build and scripted Chromium inputs. The [initial chart](evidence/before.png) at 1440×900 required players to infer how long it would take to reach the 35 s survey. A separate agent played to approach at 32× and flagged misleading early deceleration, hidden pause controls, labels crossing East Bank and a clipped narrow layout. No human blind trial occurred.

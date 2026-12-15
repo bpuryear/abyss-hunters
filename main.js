@@ -1,5 +1,6 @@
 import {resumeBrief} from './resume-brief.js'
 import {measureTool,travelTime} from './chart-measure.js'
+import {liveForecast} from './live-forecast.js'
 import {arrivalStatus,exitDistance} from './arrival-status.js'
 import {depthNotice} from './depth-notice.js'
 import {reportEvent} from './report-events.js'
@@ -171,7 +172,7 @@ const menu=$('home').querySelector('nav')
 const quickStart=[1987,false,0,true,'ocean199-2']
 // Restarts and checkpoints must preserve the departure rules of the original voyage.
 function regionalMode(b){
-  const version=b.convoy?.priority?199:b.convoy?.port197?197:b.footprint172?172:b.reports166?166:b.coast165?165:164
+  const version=b.patrol204?204:b.convoy?.priority?199:b.convoy?.port197?197:b.footprint172?172:b.reports166?166:b.coast165?165:164
   return 'ocean'+version+'-'+b.relief164
 }
 const opening=startEncounter(...quickStart)
@@ -1011,7 +1012,7 @@ function refresh(){
   $('phase').textContent=diverting?'rescue':s.phase
   rescueOrders()
   const commandLine=commandWatch(s)
-  const projection=commandLine?.projection??forecast(s)
+  const projection=commandLine?.projection??liveForecast(s)
   const {warning}=projection
   const notice=depthNotice(s,warning,clock)
   $('clearance').hidden=!notice
@@ -1171,7 +1172,7 @@ function refresh(){
         order.lastElementChild.textContent=b.repairResume?'16 kn queued':s.targetSpeed+' kn set'
       }
       const strip=$('dispatch')
-      strip.firstElementChild.textContent=b.withdrawnAt!=null?'Withdrawal':b.secured?'Return':s.single?(b.guided?'Auto helm':'Manual helm'):'Day '+b.c.turn+' / 5'
+      strip.firstElementChild.textContent=b.expiredAt?'Free patrol':b.withdrawnAt!=null?'Withdrawal':b.secured?'Return':s.single?(b.guided?'Auto helm':'Manual helm'):'Day '+b.c.turn+' / 5'
       strip.children[1].textContent=$('objective').textContent
       strip.lastElementChild.textContent='Sable · '+ownStatus
       strip.classList.toggle('urgent',list.some(m=>m.bad))
@@ -1231,15 +1232,16 @@ function refresh(){
     const routeButton=act('changeLane')
     const preview=needsPassageReview(s)&&!isPilot(s.battle.duty)
     routeButton.textContent=preview?(plotting||s.repairing?'Compare exits':'Compare exits [Q]'):'Switch exit'
-    routeButton.title=preview?'Pause to compare traffic and arrival times (Q)':'Switch return route and start helm assistance'
+    routeButton.title=preview?s.repairing?'Comparison unavailable during repair':'Pause to compare traffic and arrival times':'Switch return route and start helm assistance'
     routeButton.disabled=!!s.repairing
-    if(preview&&!plotting&&!s.repairing)routeButton.setAttribute('aria-keyshortcuts','Q')
+    const shortcut=exitShortcut()
+    if(shortcut)routeButton.setAttribute('aria-keyshortcuts','Q')
     else routeButton.removeAttribute('aria-keyshortcuts')
     if(s.repairing&&exitOffer(s)){
       routeButton.disabled=false
-      routeButton.textContent='Port waits [Q]'
+      routeButton.textContent=shortcut?'Port waits [Q]':'Port waits'
       routeButton.title='Review fixed waits during repair'
-      if(!plotting)routeButton.setAttribute('aria-keyshortcuts','Q')
+
     }
     if(isPilot(s.battle.duty)){
       for(const id of ['changeLane','switchLane']){
@@ -1423,11 +1425,11 @@ function takePilotWatch(seed){
   refresh()
 }
 function departureButtons(){
-  return button('shuffleBattle','Standard battle')+button('newKelda','Broken convoy')+button('nextWatch','Sealed watch')
+  return button('shuffleBattle',s.battle.patrol204?'New long patrol':'Standard battle')+button('newKelda','Broken convoy')+button('nextWatch','Sealed watch')
 }
 // Reroll the assignment while keeping the original departure orders, even
 // when the boat changed passages or reassigned crew during the last patrol.
-function newDeparture(sealed,mode=sealed?'ocean112':'ocean199-'+(s.battle.relief164??2)){
+function newDeparture(sealed,mode=sealed?'ocean112':(s.battle.patrol204?'ocean204-':'ocean199-')+(s.battle.relief164??2)){
   const [,,code,helm]=inputs[0]
   const seed=drawDeparture(sealed,s.battle.c.seed)
   actions.single(seed,!!(code%2),Math.floor(code/2),true,mode,helm)
@@ -1459,7 +1461,7 @@ function summary(){
   const won=s.result==='win'
   if(s.single){
     show(s.battle.returned||s.battle.duty?.returned?'Sable returned':won?'Patrol complete':s.battle.duty&&!s.battle.secured&&s.time>=180?'Orders missed':s.hull?'Time expired':'Sable lost',
-      reviewMarkup(s,review,s.battle.reports166?'Open ocean · '+s.goal.name:departure())+
+      reviewMarkup(s,review,s.battle.reports166?(s.battle.patrol204?'Long patrol · ':'Open ocean · ')+s.goal.name:departure())+
       (pilotCase?'<p class="nextBrief">Pilot transfer · #'+pilotCase+' · Retry at 10:43 to test another order. The other watch begins with the same pilot message.</p>':s.battle.cargo?.revisions?'<p class="nextBrief">'+(s.battle.cargo.watchAt!=null?'Select '+clock(s.battle.cargo.watchAt)+' in the watch log to retry before accepting Arrival watch. Your save stays unchanged.':'Retry before 06:00 to reconsider the assignment. Arrival watch opens at 03:00.')+'</p>':s.battle.reports166?'<p class="nextBrief">New battle keeps your original exit, helm and crew settings.</p>':s.battle.ocean112?'<p class="nextBrief">Keep starting exit, helm and repair detail. Battle starts live. Watch starts paused. Orders at 01:00 set your 03:00 position.</p>':'')+
       '<div class="reviewActions">'+button('replay','Restart from 00:00')+'<button id="retryMoment" disabled title="Select an earlier second to resume before orders at that moment. Your save stays unchanged.">Retry from log</button>'+(pilotCase?button('retryPilot','Retry 10:43')+button('otherPilot','Other watch'):s.battle.ocean112?departureButtons():button('shuffleBattle','New conditions'))+button('home','Title screen')+'</div>','')
     $('reason').textContent=outcomeLine(s,review)
@@ -1712,15 +1714,20 @@ function cargoBrief(state){
   if(c.reservedLane)detail+=' Pilot reserved at '+b.traffic[c.reservedLane].name+' · '+pilotTimes(b.traffic)+'.'
   return '<p><strong>'+clock(c.at)+' · '+c.message+'</strong> '+detail+'</p>'
 }
+function exitShortcut(){
+  if(plotting||!needsPassageReview(s)||isPilot(s.battle.duty))return ''
+  return !s.repairing?'Compare exits':exitOffer(s)?'Port waits':''
+}
 function singleOrders(){
   if(s.battle.reports166){
-    const b=s.battle,offer=exitOffer(s)
+    const b=s.battle,offer=exitOffer(s),shortcut=exitShortcut()
     const terms=b.exitBooking?b.traffic[b.exitBooking.lane].name+' booked · '+pilotTimes(b.traffic)+'.':
-      offer?'Before '+clock(offer.until)+' or Fjord’s arrival, whichever comes first, Q lets you book the selected exit. This fixes its hold at 90 s and the other at 210 s for this patrol.':''
+      offer?'Before '+clock(offer.until)+' or Fjord’s arrival, whichever comes first, you can book the selected exit. This fixes its hold at 90 s and the other at 210 s. Arrival time can still change.':''
     return `<div class="briefLead">Sable · ${regions[b.relief164].name} · 1987 <span>${clock(s.time)} / ${clock(s.deadline)}</span></div>
-      <p><strong>${unlocked(b)?'Return to the '+s.goal.name:openingOrders(s)}</strong></p>
+      <p><strong>${b.expiredAt?'Assignment expired. Continue or return via '+s.goal.name+'.':unlocked(b)?'Return to the '+s.goal.name:openingOrders(s)}</strong></p>
+      ${b.patrol204?'<p>Long patrol · Assignment ends at '+clock(b.assignmentDue)+'. After expiry either exit is available without assignment credit. Patrol ends at 120:00. No scheduled damage.</p>':''}
       <p>Choose a watch station to request a report. It takes 12 game seconds. The chart shows a contact for three minutes. The contact log keeps the original position and time.</p>
-      <p>After the objective, stay inside the gold circle for ${s.goal.hold} uninterrupted seconds. Traffic or switching exits restarts the timer. Press Q to compare exits.</p>
+      <p>${b.patrol204?'To return after completion or expiry,':'After the objective,'} stay inside the gold circle for ${s.goal.hold} uninterrupted seconds. Traffic or switching exits restarts the timer.${shortcut?' Press Q to '+(shortcut==='Port waits'?'open Port waits.':'compare exits.'):''}</p>
       ${terms?'<p>'+terms+'</p>':''}
       <p>Home returns the camera to Sable. V changes view. Space pauses or resumes.</p>
       <small>Modern GEBCO 2026 terrain via Seafloor Atlas · Generalized for play</small>`
@@ -1944,7 +1951,7 @@ const actions={
   shuffleBattle:()=>s.battle.ocean112?newDeparture(false):actions.single(crypto.getRandomValues(new Uint32Array(1))[0],false,0,true,s.battle.ocean111?'ocean111':s.battle.ocean110?'ocean110':s.battle.duty?.mode||(s.battle.civilianCrossing?'crossing':s.battle.bluewater?'ocean':true)),
   planner:()=>chooseEncounter(show,actions.single),
   single:(seed=1987,outer=false,watch=0,planned=true,offshore=true,helm,chartStart=false)=>{
-    if(/^ocean(?:166|172|197|199)-/.test(offshore)||isWatch(seed)&&/^ocean(?:112|158|159|160|16[45]-[0-3])$/.test(offshore))helm='manual'
+    if(/^ocean(?:166|172|197|199|204)-/.test(offshore)||isWatch(seed)&&/^ocean(?:112|158|159|160|16[45]-[0-3])$/.test(offshore))helm='manual'
     const state=startEncounter(seed,outer,watch,planned,offshore,helm)
     if(state.battle.wake)state.battle.wake.automatic=true
     inset=true
@@ -2703,8 +2710,7 @@ document.onkeydown=e=>{
     return
   }
   // Never let a read-only shortcut fall through to an immediate divert or booking.
-  if(e.code==='KeyQ'&&!e.shiftKey&&s.single&&!plotting&&(!s.repairing||exitOffer(s))&&
-    needsPassageReview(s)&&!isPilot(s.battle.duty)&&!e.target.closest('select,textarea,input,[contenteditable]')){
+  if(e.code==='KeyQ'&&!e.shiftKey&&s.single&&exitShortcut()&&!e.target.closest('select,textarea,input,[contenteditable]')){
     e.preventDefault()
     actions.switchLane()
     return
@@ -2858,7 +2864,7 @@ function tick(){
       acc=0
     }
     // Let dispatches and incident stops keep their own explanation.
-    if(!paused&&heatDecision(heatBefore,s.battle.drive,rate,prefs.assist,seeking)&&forecast(s).trip){
+    if(!paused&&heatDecision(heatBefore,s.battle.drive,rate,prefs.assist,seeking)&&liveForecast(s).trip){
       cancelSeek()
       paused=true
       rate=1

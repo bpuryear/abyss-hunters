@@ -92,10 +92,10 @@ export function renderUnits(s,focusId,$,act){
   const keldaClock=b.kelda145&&holdClock(s)
   if(keldaClock?.margin<0)task=keldaClock.lane+' hold · '+(-keldaClock.margin)+' s short · Compare exits'
   $('objective').textContent=task
-  $('phase').textContent=s.single?(unlocked(b)?'Step 2 of 2':'Step 1 of 2'):'Day '+b.c.turn+' / 5'
+  $('phase').textContent=b.expiredAt?'Free patrol':s.single?(unlocked(b)?'Step 2 of 2':'Step 1 of 2'):'Day '+b.c.turn+' / 5'
   $('liveLeg').querySelector('p').textContent=(s.single&&!b.duty&&!b.reports166?$('phase').textContent+' · ':'')+task
   $('progress').hidden=true
-  $('count').textContent=unlocked(b)?'Return ordered':b.rival+' assigned'
+  $('count').textContent=b.expiredAt?'Assignment expired':unlocked(b)?'Return ordered':b.rival+' assigned'
   const box=$('unitList')
   if(box.children.length!==s.contacts.length||s.contacts.some((v,i)=>box.children[i].dataset.unit!==v.id)){
     box.replaceChildren(...s.contacts.map(v=>{
@@ -172,6 +172,8 @@ export function openingOrders(s){
 // Keep the same priorities in the chart, folded strip and exterior.
 // A deadline warning or a locked exit takes precedence over routine text.
 export function patrolOrders(s){
+  if(s.battle.expiredAt)return 'Assignment expired · '+withdrawal(s)
+  if(s.battle.patrol204&&!unlocked(s.battle))return roster[s.battle.index].task+' by '+clock(s.battle.assignmentDue)+'\nThen · '+s.goal.name+' · Hold '+s.goal.hold+' s'
   if(unlocked(s.battle))return 'Now · '+withdrawal(s)
   return 'Now · '+roster[s.battle.index].task+'\nReturn · '+s.goal.name+' · Hold '+s.goal.hold+' s'
 }

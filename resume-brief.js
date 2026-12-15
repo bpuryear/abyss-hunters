@@ -30,7 +30,7 @@ export function resumeBrief(s){
   const heading=String(Math.round(s.targetHeading)%360).padStart(3,'0')
   return {
     orders:'Orders · '+heading+'° · Speed '+s.targetSpeed+' kn · Depth '+s.targetDepth+' m'+(b.wake?.run?' · Result pending':''),
-    status:jobs.map(job=>job.text).join(' · ')||s.goal.name+' selected · '+b.weather,
+    status:jobs.map(job=>job.text).join(' · ')||(b.patrol204?(b.expiredAt?'Assignment expired':b.secured?'Assignment complete':'Assignment due '+clock(b.assignmentDue))+' · '+s.goal.name:s.goal.name+' selected · '+b.weather),
     window:b.exitBooking?t[b.exitBooking.lane].name+' booked · '+east+' · Space to resume':
       east+' · Chart paused · Space to resume'
   }

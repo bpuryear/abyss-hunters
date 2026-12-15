@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.204 · [Long patrol](LONG204.md)** · Optional in all four regional Open ocean starts. Assignment expiry leaves the player at the helm. Timed starts and older journals retain their rules.
+
 **0.203 · [Port reservations](PORT203.md)** · Eligible regional patrols can lock waits independently of crew jobs and civilian schedules. Existing saves without a booking retain their outcomes.
 
 **0.202 · [Busy watch](CREW202.md)** · All three concurrent jobs survive a return at 06:15. The recap labels elapsed and remaining time.

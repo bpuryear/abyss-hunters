@@ -1,7 +1,7 @@
 import {moveCargo} from './cargo.js'
 import {advanceFerry} from './ferry.js'
 import {unlocked} from './withdrawal.js'
-import {transferPilot} from './return-pilot.js'
+import {exitOffer,transferPilot} from './return-pilot.js'
 import {updateDuty} from './patrol-duty.js'
 import {crossingTraffic} from './bluewater.js'
 import {moveConvoy,convoyEvent} from './convoy.js'
@@ -148,6 +148,7 @@ export function runTheatre(s,report,finish,random){
     v.y+=Math.cos(a)*v.speed*.514444
   }
   if(b.convoy){
+    const priorOffer=b.patrol204&&exitOffer({single:s.single,battle:b,time:s.time-1})
     const before=convoyAtOuter(s)
     moveConvoy(b.convoy,s.time,b.civilianCrossing?crossingTraffic(s):s.contacts.filter(v=>v.kind==='ship'&&v.loss!==2))
     const after=convoyAtOuter(s)
@@ -156,6 +157,7 @@ export function runTheatre(s,report,finish,random){
       log(s,report,after.name+' entering '+b.traffic.alternate.name+'.'+reset)
     }
     if(before&&!after)log(s,report,'Convoy traffic clear of '+b.traffic.alternate.name+'.')
+    if(priorOffer&&!exitOffer(s))log(s,report,'Port booking closed. No fixed waits reserved.')
     const message=transferPilot(s)||convoyEvent(b.convoy,s.time)
     if(message)log(s,report,message)
   }
@@ -176,7 +178,7 @@ export function runTheatre(s,report,finish,random){
       v.loss=v.kind==='site'?2:Math.min(2,v.loss+stages)
       const endurance=vesselFor(b.c,v.id)?.resilience??2
       v.speed=v.loss===2?0:v.speed*(.2+.15*endurance)
-      if(!b.secured&&b.withdrawnAt==null&&b.cargo?.watchAt==null&&v.id===b.assigned&&v.loss===2&&!['Delivered','Diverted'].includes(b.cargo?.state))b.secured=s.time
+      if(!unlocked(b)&&b.cargo?.watchAt==null&&v.id===b.assigned&&v.loss===2&&!['Delivered','Diverted'].includes(b.cargo?.state))b.secured=s.time
       log(s,report,v.name+' · '+status(v)+'.'+(b.secured===s.time?' Withdraw via '+s.goal.name+'.':''),'impact')
     }
   }
@@ -187,7 +189,7 @@ export function runTheatre(s,report,finish,random){
     if(message&&b.cargo.state==='Delivered'&&b.cargo.watchAt!=null&&!unlocked(b))b.secured=s.time
     if(message)log(s,report,message)
   }
-  if(!b.duty&&s.time>=b.enemyAt){
+  if(!b.patrol204&&!b.duty&&s.time>=b.enemyAt){
     const threats=s.contacts.filter(v=>['C04','C06'].includes(v.id)&&v.loss<2)
     b.enemyAt=s.time+(threats.length===2?84:136)*(b.bluewater?5:1)
     if(threats.length){
@@ -204,10 +206,19 @@ export function runTheatre(s,report,finish,random){
       report(s,b.wake?.automatic?message:b.report)
     }
   }
+  // Honor a result on the last second. Expiry does not issue helm orders.
+  if(b.patrol204&&s.time===b.assignmentDue&&!unlocked(b)){
+    b.expiredAt=s.time
+    log(s,report,'Assignment expired. Return via either exit or continue patrol.')
+  }
   const g=s.goal
   const contested=s.single&&escortAt(s,b.traffic.diverted?'alternate':'main')
   b.plan.seconds=unlocked(b)&&!contested&&!blocked(s)&&Math.hypot(g.x-s.x,g.y-s.y)<=g.radius?b.plan.seconds+1:0
   s.progress=unlocked(b) ? .5+.5*b.plan.seconds/g.hold : 0
+  if(b.plan.seconds===g.hold&&b.expiredAt!=null){
+    b.returned=true
+    return finish(s,'loss','Sable cleared '+g.name+'. Assignment missed.')
+  }
   if(b.plan.seconds===g.hold&&b.withdrawnAt!=null){
     b.returned=true
     return finish(s,'loss','Sable cleared '+g.name+'. Kelda assignment abandoned.')
@@ -217,6 +228,7 @@ export function runTheatre(s,report,finish,random){
     return finish(s,'loss','Sable cleared '+g.name+'. Shore covered the watch. Assignment forfeited.')
   }
   if(b.plan.seconds===g.hold)return finish(s,'win',(b.cargo?.watchAt!=null?'Arrival watch complete.':b.rival+' objective complete.')+' Sable cleared '+g.name+'.')
+  if(b.patrol204&&s.time>=s.deadline)return finish(s,'loss','Two-hour patrol limit reached.')
   if(s.time>=s.deadline)return finish(s,'loss',unlocked(b)?'Withdrawal window closed.':'Assignment expired.')
 }
 export function nextDay(c,s){

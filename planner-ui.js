@@ -14,9 +14,9 @@ import {recordCost} from './cargo.js'
 const picks=[97,197,92]
 export function chooseEncounter(show,launch){
   let region=2
-  let sealed=false,kelda=false
+  let sealed=false,kelda=false,long=false
   const manualOnly=()=>size==='ocean'&&!kelda
-  const oceanMode=()=>kelda?'kelda155':sealed?'ocean112':'ocean199-'+region
+  const oceanMode=()=>kelda?'kelda155':sealed?'ocean112':(long?'ocean204-':'ocean199-')+region
   const remembered=[1,15,8]
   let chosenOuter=false,watch=0,size='ocean',chosenHelm,duty='crossing'
   const departure=()=>size==='crossing'&&['slot','exchange'].includes(duty)
@@ -51,6 +51,10 @@ export function chooseEncounter(show,launch){
         <div class="planOptions helmPick" role="group" aria-label="Departure helm">
           <button data-helm="manual">Manual · 9 kn</button>
           <button data-helm="auto">Auto · 16 kn</button>
+        </div>
+        <div id="patrolLength" class="planOptions" role="group" aria-label="Patrol duration" hidden>
+          <button id="timedPatrol">Timed · 22 min</button>
+          <button id="longPatrol">Long patrol · 2 h</button>
         </div>
         <div id="sailingNote" aria-live="polite"></div>
       </section>
@@ -169,7 +173,11 @@ export function chooseEncounter(show,launch){
     for(const el of root.querySelectorAll('[data-brief]')){
       el.setAttribute('aria-pressed',String(seed!==null&&el.dataset.brief===(kelda?'kelda':sealed?'watch':'battle')))
     }
-    const regional=size==='ocean'&&!kelda&&!sealed
+    const regional=standard()
+    get('#patrolLength').hidden=!regional||seed===null
+    get('#timedPatrol').setAttribute('aria-pressed',String(!long))
+    get('#longPatrol').setAttribute('aria-pressed',String(long))
+    if(regional&&long)go.textContent='Begin patrol'
     const objective=kelda?'Prevent Kelda’s delivery by 11:00':'Hunt Petrel'
     root.previousElementSibling.textContent=size==='ocean'&&seed!==null&&!sealed
       ?objective+' · Return via '+(outer?'West exit':'East exit')
@@ -205,7 +213,7 @@ export function chooseEncounter(show,launch){
     }
     const {entry,guided,speed}=p.opening
     const destination=outer?p.alternate:p.main
-    const arrival=entry?'Reach circle ~'+clock(entry):'No arrival by deadline'
+    const arrival=entry?'Reach circle ~'+clock(entry):regional&&long?'No arrival by '+clock(p.deadline):'No arrival by deadline'
     const warning=p.opening.conflict==='Transit during hold'?'Closure interrupts hold':p.opening.conflict?'Hold blocked until '+clock(p.opens):''
     if(p.watch){
       go.textContent='Start paused'
@@ -223,8 +231,9 @@ export function chooseEncounter(show,launch){
     }
     if(regional){
       get('#sailingNote').innerHTML='<strong>'+(guided?'Auto':'Manual')+' · '+speed+' kn · '+arrival+'</strong>'+
-        p.weather+' · '+clock(p.deadline)+' limit · East exit closed '+clock(p.closes)+'–'+clock(p.opens)+
-        '.<br>After the objective, stay inside the '+destination.name+' for '+destination.hold+' s. Traffic restarts the timer.'+
+        p.weather+' · '+(long?'':clock(p.deadline)+' limit · ')+'East exit closed '+clock(p.closes)+'–'+clock(p.opens)+
+        (long?'.<br>Assignment expires at 22 min. Stay out up to 2 game hours. No scheduled damage.<br>Return after completion or expiry · '+destination.name+' · Hold '+destination.hold+' s.':
+          '.<br>After the objective, stay inside the '+destination.name+' for '+destination.hold+' s. Traffic restarts the timer.')+
         (warning?'<br><b>'+warning+'</b>':'')
       return
     }
@@ -235,6 +244,8 @@ export function chooseEncounter(show,launch){
       (p.main.hold!==p.alternate.hold?'Return holds · '+pilotTimes(p):'After the objective, hold '+destination.name+' for '+destination.hold+' s.')+
       (p.main.hold!==p.alternate.hold?(kelda?'<br>Unreserved pilot moves if Fjord arrives alone · ':'<br>Fjord’s solo arrival swaps holds · Due ')+clock(p.pilotAt):size==='ocean'?'<br>Fjord · Pilot due '+clock(p.pilotAt)+'. Traffic can reset the West exit timer.':size==='crossing'?'<br><b>Convoy traffic can reset the West exit timer.</b>':'')
   }
+  get('#timedPatrol').onclick=()=>{long=false;update()}
+  get('#longPatrol').onclick=()=>{long=true;update()}
   for(const el of root.querySelectorAll('[data-duty]'))el.onclick=()=>{duty=el.dataset.duty;update()}
   for(const el of root.querySelectorAll('[data-size]'))el.onclick=()=>{size=el.dataset.size;update()}
   for(const el of root.querySelectorAll('[data-helm]'))el.onclick=()=>{if(!departure().slot)chosenHelm=el.dataset.helm;update()}
