@@ -167,7 +167,7 @@ def finish(id):
     for (name,mat),items in buffers.items():
         mesh_object(name+' • '+mat,items,mats[mat])
         batch[mat].extend(items)
-    for area in bpy.context.screen.areas:
+    for area in getattr(bpy.context.screen, 'areas', ()):
         if area.type=='VIEW_3D':
             area.spaces.active.shading.color_type='VERTEX'
             area.spaces.active.region_3d.view_distance={'beacon':34,'lantern':8,'ternholm':68}[id]

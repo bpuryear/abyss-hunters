@@ -485,7 +485,7 @@ def export():
     for f in ob.animation_data.action.fcurves:
         for pt in f.keyframe_points:pt.interpolation='LINEAR'
     scene.frame_set(0)
-    for a in bpy.context.screen.areas:
+    for a in getattr(bpy.context.screen, 'areas', ()):
         if a.type=='VIEW_3D':
             a.spaces.active.shading.color_type='VERTEX'
             a.spaces.active.region_3d.view_distance=68

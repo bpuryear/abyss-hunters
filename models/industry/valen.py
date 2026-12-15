@@ -344,7 +344,7 @@ def export():
     print('Triangle count',faces)
     assert faces<28000
     action(pieces[(spin,'Enamel')])
-    for a in bpy.context.screen.areas:
+    for a in getattr(bpy.context.screen, 'areas', ()):
         if a.type=='VIEW_3D':
             sp=a.spaces.active
             sp.shading.color_type='VERTEX'

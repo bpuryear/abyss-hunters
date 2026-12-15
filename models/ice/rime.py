@@ -517,7 +517,7 @@ def write():
         for curve in obj.animation_data.action.fcurves:
             for point in curve.keyframe_points:point.interpolation='LINEAR'
     scene.frame_set(0)
-    for area in bpy.context.screen.areas:
+    for area in getattr(bpy.context.screen, 'areas', ()):
         if area.type=='VIEW_3D':
             view=area.spaces.active
             view.shading.color_type='VERTEX'

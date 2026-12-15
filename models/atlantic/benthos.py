@@ -444,7 +444,7 @@ def write(generator):
     assert min(p.z for layer in layers for p in layer.points) == 0, name
     print('STUDY',name,tris,'triangles')
     aim,span=bounds()
-    for area in bpy.context.screen.areas:
+    for area in getattr(bpy.context.screen, 'areas', ()):
         if area.type=='VIEW_3D':
             area.spaces.active.shading.color_type='VERTEX'
             viewport=area.spaces.active.region_3d

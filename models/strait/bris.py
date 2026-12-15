@@ -1007,7 +1007,7 @@ def finish():
             items
         )
     scene.frame_set(0)
-    for area in bpy.context.screen.areas:
+    for area in getattr(bpy.context.screen, 'areas', ()):
         if area.type == "VIEW_3D":
             area.spaces.active.shading.color_type = "VERTEX"
             area.spaces.active.region_3d.view_distance = 48

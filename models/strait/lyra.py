@@ -568,7 +568,7 @@ def export():
             for pt in curve.keyframe_points:
                 pt.interpolation = "LINEAR"
     scene.frame_set(0)
-    for area in bpy.context.screen.areas:
+    for area in getattr(bpy.context.screen, 'areas', ()):
         if area.type == "VIEW_3D":
             sp = area.spaces.active
             sp.shading.color_type = "VERTEX"
