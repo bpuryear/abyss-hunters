@@ -17,6 +17,12 @@ export function returnState(s){
   return b.plan.seconds+'/'+g.hold+' s'
 }
 
+function pilotChange({main,alternate}){
+  // A transfer swaps the two posted holds. Both directions matter on a diversion.
+  return 'Fjord arrived · Pilot moved · North '+alternate.hold+' → '+main.hold+
+    ' s · Outer '+main.hold+' → '+alternate.hold+' s'
+}
+
 // Copy only own-boat readings and public mission events, once per simulation second.
 export function reviewFrame(s){
   const b=s.battle,m=b.own,g=s.goal
@@ -33,6 +39,7 @@ export function reviewFrame(s){
     depth:Math.round(s.depth),orderedDepth:s.targetDepth,
     status:s.hull&&water.trend!=='Lost'?water.summary:'Lost',
     outerTraffic:convoyAtOuter(s)?.name,
+    ...(b.transfer?.time===s.time?{pilotChange:pilotChange(b.traffic)}:{}),
     convoy:b.missedPilot?.time===s.time?b.missedPilot.message:b.transfer?.time===s.time?b.transfer.message:convoyEvent(b.convoy,s.time),
     ...(b.duty?{dispatch:b.duty.handedAt?'':dutyEvent(s),stationRange:Math.ceil(Math.hypot(s.x-b.duty.x,s.y-b.duty.y))}:{}),
     incident:incident?incident[0].toUpperCase()+incident.slice(1)+' breach':''}
@@ -109,9 +116,9 @@ export function reviewMarkup(s,frames,departure=''){
   }else if(b.ocean112&&b.duty){
     if(b.transfer){
       const prior=b.traffic[last.alternate?'main':'alternate'].hold
-      detail='<div><span>Fjord solo · '+clock(b.transfer.time)+'</span><b>Hold '+prior+' → '+last.required+' s</b></div>'
+      detail='<div><span>Fjord solo · '+clock(b.transfer.time)+'</span><b>'+last.gate+' · '+prior+' → '+last.required+' s</b></div>'
     }else if(b.missedPilot){
-      detail='<div><span>Fjord missed pilot</span><b>Hold stayed '+last.required+' s</b></div>'
+      detail='<div><span>Fjord missed pilot</span><b>'+last.gate+' · Still '+last.required+' s</b></div>'
     }
   }
   const best=frames.reduce((a,f)=>f.alternate===last.alternate&&f.hold>a.hold?f:a,last)
@@ -206,10 +213,10 @@ export function bindReview(panel,frames,retry){
     const following=frames[i+1]
     if(following?.handedAt===f.time)notes.push('Watch surrendered to shore pilot · Both holds 210 s')
     notes.push(...crewNotes(prev,f,following))
+    if(f.convoy)notes.push(f.pilotChange??f.convoy)
     const changed=following&&f.alternate!==following.alternate
     if(changed)notes.push('You chose '+following.gate)
     if(prev)f.completed.forEach((done,j)=>{if(done&&!prev.completed[j])notes.push(workrooms[j]+' complete')})
-    if(f.convoy)notes.push(f.convoy)
     if(f.outerTraffic&&!prev?.outerTraffic)notes.push(f.outerTraffic+' entering Outer reach')
     if(!f.outerTraffic&&prev?.outerTraffic)notes.push(
       f.alternate&&f.passage==='Closed'&&!f.trafficClosed?'Convoy clear · Tern holds Outer reach':'Convoy traffic clear of Outer reach')

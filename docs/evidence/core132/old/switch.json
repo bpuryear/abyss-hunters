@@ -1,0 +1,8 @@
+{
+  "raw": "[15,512345115,1276,[[0,\"ocean112\",0,\"auto\"],[0,\"divert\",null],[0,\"speed\",16],[60,\"speed\",0],[180,\"speed\",16],[643,\"divert\",null],[643,\"speed\",16]],804025221]",
+  "event": "10:43   You chose North passage · Fjord arrived · Pilot moved · North 12 s · Outer 210 s",
+  "mission": "01   Sealed orders\nComplete · 03:00\n02   North passage\nClear · 21:17\nFjord solo · 10:43\nHold 210 → 12 s",
+  "errors": [],
+  "overflow": 0,
+  "sha256": "a043a480fcbd205524a0bda12e073bcd8e8974c9e538807e6bd5f30446c682dc"
+}

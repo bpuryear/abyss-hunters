@@ -1,0 +1,8 @@
+{
+  "raw": "[15,512345115,1319,[[0,\"ocean112\",0,\"auto\"],[0,\"divert\",null],[0,\"speed\",16],[60,\"speed\",0],[180,\"speed\",16]],3153224446]",
+  "event": "10:43   Fjord arrived · Pilot moved · North 210 → 12 s · Outer 12 → 210 s",
+  "mission": "01   Sealed orders\nComplete · 03:00\n02   Outer reach\nBest hold · 122/210 s\nFjord solo · 10:43\nOuter reach · 12 → 210 s",
+  "errors": [],
+  "overflow": 0,
+  "sha256": "82c471eeb14b8711339e5056612218cc553caf405cb57547a01ac00a8ec778d6"
+}

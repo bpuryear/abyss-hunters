@@ -8,9 +8,11 @@ export function convoyImpact(s){
   if(!b?.civilianCrossing)return ''
   const g=b.convoy,t=b.traffic
   const occupant=convoyAtOuter(s)
-  if(occupant)return occupant.name+' in Outer · Outer hold resets.'
+  if(occupant&&t.diverted)return occupant.name+' in Outer · Hold blocked.'
   if(!b.ocean111||t.main.hold===t.alternate.hold){
-    return (g.splitAt?'Bergen now sets the pace. ':'')+'A ship entering Outer resets your Outer hold.'
+    const pace=g.splitAt?'Bergen now sets the pace. ':''
+    if(!t.diverted)return pace+'Alternate · '+(occupant?occupant.name+' in Outer.':'No convoy in Outer.')
+    return pace+(b.plan.seconds?'Convoy entry resets your Outer hold.':'Outer selected · No convoy in circle.')
   }
   const times=pilotTimes(t)
   if(b.transfer)return 'Fjord arrived solo. Holds swapped.\n'+times

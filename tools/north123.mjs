@@ -1,4 +1,5 @@
 // node tools/north123.mjs > docs/evidence/core123/north.json
+import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
 import {startEncounter} from '../planner.js'
 import {step,order} from '../sim.js'
@@ -50,8 +51,15 @@ function trial(seed){
   return {seed,initial,recall,north,outer,follow,review}
 }
 
-const first=process.argv.includes('--holdout')?412345002:300123000
-const rows=Array.from({length:96},(_,i)=>trial(first+3*i))
+export {select,staffed,finish,trial,summary}
+function run(){
+  const first=process.argv.includes('--holdout')?412345002:300123000
+  const rows=Array.from({length:96},(_,i)=>trial(first+3*i))
+  console.log(JSON.stringify({
+    method:'96 consecutive Sealed watch seeds from '+first+', standard Auto to the posted 12-second lane. On relief stop at 60 s, on recall continue. Clone at 180 s after assignment. Order 16 kn Auto to North or Outer until end. Stay picks the initially posted lane, follow begins there and switches on a public pilot transfer. Review switches on transfer only if the current route lacks a full hold and the alternate gives a finite finish. No additional crew orders. All times in simulation seconds.',
+    all:summary(rows),northStart:summary(rows.filter(r=>r.initial==='north')),outerStart:summary(rows.filter(r=>r.initial==='outer')),rows
+  }))
+}
 function summary(list){
   const count=f=>list.filter(f).length
   const wins=v=>v.result==='win'
@@ -61,7 +69,5 @@ function summary(list){
     both:count(r=>wins(r.north)&&wins(r.outer)),neither:count(r=>!wins(r.north)&&!wins(r.outer)),
     switched:count(r=>r.follow.switched!==null),rescued:count(r=>wins(r.follow)&&!wins(r[r.initial])),cost:count(r=>!wins(r.follow)&&wins(r[r.initial]))}
 }
-console.log(JSON.stringify({
-  method:'96 consecutive Sealed watch seeds from '+first+', standard Auto to the posted 12-second lane. On relief stop at 60 s, on recall continue. Clone at 180 s after assignment. Order 16 kn Auto to North or Outer until end. Stay picks the initially posted lane, follow begins there and switches on a public pilot transfer. Review switches on transfer only if the current route lacks a full hold and the alternate gives a finite finish. No additional crew orders. All times in simulation seconds.',
-  all:summary(rows),northStart:summary(rows.filter(r=>r.initial==='north')),outerStart:summary(rows.filter(r=>r.initial==='outer')),rows
-}))
+
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)run()

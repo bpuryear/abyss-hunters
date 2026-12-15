@@ -1884,3 +1884,11 @@ Open ocean, Economy, event cuts off, fixed convoy formation. The [1280](evidence
 An independent agent saw only [the returned view](evidence/core131/1280/returned.jpg). It identified Puffin, the fixed formation and Sable correctly. The View Fjord button competed with the selected name. The report also explains Outer while the assignment names North. Recheck relevance before carrying that line onto Chart. One agent reading a still cannot establish a human usability win.
 
 The [renderer study](gap51/cost.md) includes the isolated improvement and both live regressions. No rendering experiments shipped.
+
+## 0.132 · Transfer and diversion
+
+[Matched appointment study](gap51/appointment.md). The original 192 rows matched the earlier north123 runs. The new 96 natural rows matched an independent invocation with the seed changed. A conditional diversion saved two cases. Fixed early and late appointments reversed the unique winning route in four pairs. No rule changes. The next comparison should start before the initial assignment is complete.
+
+An independent agent preferred the first debrief change but misread Outer. A second agent saw both changes in the follow-up version and questioned the reason for moving the pilot. The live sidebar no longer warns about resetting an Outer hold while North is selected on the title departure. For both comparisons use the default 1280 × 720 desktop. Run the two review132 commands in the study, then `INSPECT=1 OUT=docs/evidence/core132/report node tools/report114.mjs` for the live sidebar. The prior [report](evidence/core131/1280/returned.jpg) and [new report](evidence/core132/report/returned.jpg) use the same view and clock.
+
+Two v14 replay tests caught a mismatch when longer presentation text replaced the original transfer message. Retained the original event and added a separate detail field used by the log. No journal schema change.

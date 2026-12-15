@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.132 · Watch log** · See how each passage changed before a diversion. The live convoy report distinguishes the alternate passage from the current one. [Matched playthroughs](docs/gap51/appointment.md) · [Roadmap](docs/gap51/brief.md).
+
 **0.131 · Live reports** · In the exterior Convoy view with the sidebar open, press I, select a ship and choose Live report to keep the current camera. [Competitive roadmap](docs/gap51/brief.md) · [Performance experiments](docs/gap51/cost.md).
 
 **0.130 · Sable** · Revised player hull in the 1987 setting. See the [stern, bow and matched captures](docs/gap51/sable.md).
