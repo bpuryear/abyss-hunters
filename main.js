@@ -24,7 +24,7 @@ import {drawDeparture,isWatch} from './ocean-choice.js'
 import {convoyImpact} from './convoy-impact.js'
 import {isPilot} from './permit104.js'
 import './watch-history.css'
-import {mountRecent} from './recent-watch.js'
+import {mountRecent,helmEvent} from './recent-watch.js'
 import {watchHistory} from './watch-history.js'
 import './slot-offer.css'
 import {offerMarkup,bookingDue} from './slot-offer.js'
@@ -781,7 +781,7 @@ function rows(el,lines,limit=lines.length,times=lines===s.log?s.logTimes:null){
     const line=el.children[i]??el.appendChild(document.createElement('div'))
     // Keep archived log data intact when showing the original return order.
     const gate=s.single&&s.battle.traffic?.main
-    const message=lines[i]
+    const message=el===$('history')?helmEvent(lines[i]):lines[i]
     if(s.single&&times){
       const stamp=clock(times[i])
       if(line.dataset.stamp!==stamp)line.dataset.stamp=stamp
@@ -873,9 +873,9 @@ function updateGroupWatch(convoy,visible){
   }
 }
 // The incident log keeps its original message for replay. The live badge
-// and gauge carry the current state even after this report ages.
+// and helm carry the current state even after this report ages.
 function incidentText(text){
-  return text?.replace(/^(Sable hit\..*\.) Flooding\.$/,'$1')
+  return helmEvent(text)?.replace(/^(Sable hit\..*\.) Flooding\.$/,'$1')
 }
 document.addEventListener('openReports',()=>{
   if(!s?.battle?.reports166||panel.open)return

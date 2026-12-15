@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.195 · [Exit reports](EVENT195.md)** · Live selection reports no longer describe later orders. Includes a last-second restart regression and a [matched scale study](MOTION195.md) of the previous build.
+
 **0.194 · [Travel time](TRAVEL194.md)** · [Scale #3](https://github.com/bpuryear/abyss-hunters/issues/3) pairs the ruler with speed over ground. Duration changes with motion. Only the endpoints are saved.
 
 **0.193 · [Patrol UI #2](https://github.com/bpuryear/abyss-hunters/issues/2)** · [Matched exit checks](ORDERS193.md). The corner display follows the selected lane. Independent reviewers split on phrasing. Human comprehension remains open.

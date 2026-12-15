@@ -68,3 +68,9 @@ export function mountRecent(history,rows,open){
     return s.log.includes(s.battle.report)
   }
 }
+
+// Keep the event in the live feed without implying older orders still apply.
+// The full watch log and replay retain the message recorded at selection.
+export function helmEvent(text){
+  return text?.replace(/\. (?:Manual helm\. Heading, speed and depth orders|Helm orders|Helm) unchanged\.$/,'.')
+}
