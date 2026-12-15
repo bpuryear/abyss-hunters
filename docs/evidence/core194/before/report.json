@@ -1,0 +1,259 @@
+{
+  "baseline": true,
+  "runs": [
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "initial": {
+        "actual": "9 kn",
+        "time": "",
+        "paused": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "9"
+        },
+        "review": false,
+        "length": "",
+        "button": "Measure",
+        "active": "false",
+        "clear": false
+      },
+      "first": {
+        "actual": "9 kn",
+        "time": "",
+        "paused": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "9"
+        },
+        "review": false,
+        "length": "Choose end",
+        "button": "Done",
+        "active": "true",
+        "clear": true
+      },
+      "completed": {
+        "actual": "9 kn",
+        "time": "",
+        "paused": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "9"
+        },
+        "review": false,
+        "length": "12.08 km",
+        "button": "Done",
+        "active": "true",
+        "clear": true
+      },
+      "ordered": {
+        "actual": "9 kn",
+        "time": "",
+        "paused": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "16"
+        },
+        "review": false,
+        "length": "12.08 km",
+        "button": "Done",
+        "active": "true",
+        "clear": true
+      },
+      "advanced": {
+        "actual": "13 kn",
+        "time": "",
+        "paused": true,
+        "clock": "00:08 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "16"
+        },
+        "review": false,
+        "length": "12.08 km",
+        "button": "Done",
+        "active": "true",
+        "clear": true
+      },
+      "done": {
+        "actual": "13 kn",
+        "time": "",
+        "paused": true,
+        "clock": "00:08 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "16"
+        },
+        "review": false,
+        "length": "12.08 km",
+        "button": "Measure",
+        "active": "false",
+        "clear": true
+      },
+      "cleared": {
+        "actual": "13 kn",
+        "time": "",
+        "paused": true,
+        "clock": "00:08 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "16"
+        },
+        "review": false,
+        "length": "",
+        "button": "Measure",
+        "active": "false",
+        "clear": false
+      }
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "initial": {
+        "actual": "9 kn",
+        "time": "",
+        "paused": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "9"
+        },
+        "review": false,
+        "length": "",
+        "button": "Measure",
+        "active": "false",
+        "clear": false
+      },
+      "first": {
+        "actual": "9 kn",
+        "time": "",
+        "paused": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "9"
+        },
+        "review": false,
+        "length": "Choose end",
+        "button": "Done",
+        "active": "true",
+        "clear": true
+      },
+      "completed": {
+        "actual": "9 kn",
+        "time": "",
+        "paused": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "9"
+        },
+        "review": false,
+        "length": "11.05 km",
+        "button": "Done",
+        "active": "true",
+        "clear": true
+      },
+      "ordered": {
+        "actual": "9 kn",
+        "time": "",
+        "paused": true,
+        "clock": "00:00 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "16"
+        },
+        "review": false,
+        "length": "11.05 km",
+        "button": "Done",
+        "active": "true",
+        "clear": true
+      },
+      "advanced": {
+        "actual": "13 kn",
+        "time": "",
+        "paused": true,
+        "clock": "00:08 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "16"
+        },
+        "review": false,
+        "length": "11.05 km",
+        "button": "Done",
+        "active": "true",
+        "clear": true
+      },
+      "done": {
+        "actual": "13 kn",
+        "time": "",
+        "paused": true,
+        "clock": "00:08 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "16"
+        },
+        "review": false,
+        "length": "11.05 km",
+        "button": "Measure",
+        "active": "false",
+        "clear": true
+      },
+      "cleared": {
+        "actual": "13 kn",
+        "time": "",
+        "paused": true,
+        "clock": "00:08 / 22:00",
+        "mode": "Sable · Manual helm",
+        "orders": {
+          "heading": "36",
+          "depth": "38",
+          "speed": "16"
+        },
+        "review": false,
+        "length": "",
+        "button": "Measure",
+        "active": "false",
+        "clear": false
+      }
+    }
+  ],
+  "sha256": "f8f97bb4a1a82db0e0783221f25c78cec9a42d622a28520b494e37d2e2a674fa",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "passed": true
+}

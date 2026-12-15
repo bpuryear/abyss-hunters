@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.194 · [Chart travel time](docs/TRAVEL194.md)** · Use Measure on the regional chart to see how long a distance takes at Sable’s present speed over ground. The line never changes your orders.
+
 **0.193 · [Selected return](docs/ORDERS193.md)** · The corner display now follows your selected exit. Orders separate the immediate task from the return. Press Q to compare both exits.
 
 **0.192 · [Manual restart](docs/REPAIR192.md)** · Repair hull leaves the engines stopped. Set a new speed at the helm when ready.

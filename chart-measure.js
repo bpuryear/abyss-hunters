@@ -35,12 +35,28 @@ export function measureTool(){
     get active(){return draft!==null},
     get points(){return draft??segment},
     get completed(){return segment},
+    get metres(){
+      if(draft||!segment.length)return 0
+      const [a,b]=segment
+      return Math.hypot(b.x-a.x,b.y-a.y)
+    },
     get label(){
       if(draft)return draft.length?'Choose end':'Choose start'
       if(!segment.length)return ''
-      const [a,b]=segment
-      const metres=Math.hypot(b.x-a.x,b.y-a.y)
-      return metres<1000?Math.round(metres)+' m':(metres/1000).toFixed(2)+' km'
+      const metres=this.metres
+      return Math.round(metres)<1000?Math.round(metres)+' m':(metres/1000).toFixed(2)+' km'
     }
   }
+}
+
+// This is a scale reference for any segment, independent of its orientation.
+// Use the same metres per second per knot as the simulation, before rounding.
+export function travelTime(metres,knots){
+  if(!(metres>0))return ''
+  if(!(knots>0))return 'Stopped'
+  if(knots<.05)return '<0.1 kn over ground'
+  const seconds=Math.ceil(metres/(knots*.514444))
+  const mins=Math.floor(seconds/60)
+  const duration=mins>=60?Math.floor(mins/60)+'h '+mins%60+'m':mins+'m '+seconds%60+'s'
+  return '≈ '+duration+'\n'+knots.toFixed(1)+' kn over ground'
 }

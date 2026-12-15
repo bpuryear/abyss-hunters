@@ -24,12 +24,17 @@ function display(d,value) {
 
 // A shore stop suppresses current while pivoting and during the first
 // braced steps away from shore. The current gauge still describes the water.
-export function helmTrack(s){
+export function helmMotion(s){
   const {coast165,coastStop,current}=s.battle
   const braced=coast165&&coastStop
-  if(braced&&!s.speed)return {text:'Shore stop',course:null}
   const motion={heading:s.heading,speed:s.speed}
   initGroundTrack(motion,braced?{x:0,y:0}:currentAt(current,s.depth))
+  return motion
+}
+
+export function helmTrack(s){
+  const motion=helmMotion(s)
+  if(!motion.groundSpeed&&s.battle.coast165&&s.battle.coastStop)return {text:'Shore stop',course:null}
   const course=motion.groundSpeed?motion.course:null
   const bearing=course===null?'—':display(instruments[0],course)
   return {text:'Ground '+bearing+' · '+civilianSpeed(motion.groundSpeed),course}

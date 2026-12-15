@@ -1449,3 +1449,15 @@ dialog:has(.returnCheck) [data-act=close]:focus{outline:2px solid #a8d5bf;outlin
 #game.single.exterior.film:not(:has([data-act=pause].active)) #hint:not(.alarm):not(:has(button:not([hidden]))){display:none}
 #game.single.exterior #watch strong:empty{display:none}
 #game.single.exterior.film #watchLine :is(#mainLane,#alternateLane,[data-act=changeLane]){visibility:hidden}
+
+#measureTime{
+  width:130px;align-self:stretch;padding:2px 7px;margin-left:-3px;text-align:right;
+  white-space:pre;background:#0c1f25ed;color:#afc6ce;font:500 12px/15px var(--display);
+  border-left:1px solid #455666;
+}
+#measureTime::first-line{color:#efdcff;font:600 13px/15px var(--mono)}
+#plotTools:has(#measureTime:not([hidden])) button{padding-inline:7px}
+
+@media(max-width:1279px){
+  #plotTools:has(#measureTime:not([hidden])) ~ #zoom button[data-act]{padding-inline:4px}
+}

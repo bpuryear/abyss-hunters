@@ -1,5 +1,7 @@
 # Open risks
 
+- 0.194 The ruler compares a distance with current speed. It ignores route direction, obstacles and later speed changes. Chart labels may disappear in crowded water. The toolbar retains the estimate.
+
 - 0.193 The two-line orders summary still assumes the player understands when a task is complete. Larger text, novice play and a live return transition need further checks.
 
 - 0.192 A saved restart order can still run. Cancel it on the Main deck in Damage. Older scenario bookings and combined support orders remain separate review items.

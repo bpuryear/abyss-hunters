@@ -2162,3 +2162,9 @@ The [close run](evidence/core189/play/report.json) and [wide run](evidence/core1
 ## 0.193 · Regional return display
 
 [Selected exit comparison](ORDERS193.md) for [#2](https://github.com/bpuryear/abyss-hunters/issues/2). At both desktop sizes the old corner display showed East after selecting West. The revised build shows West in the corner and both exits on the chart. Two independent readers disagreed on preferred phrasing. The startup script initially rejected a nonbreaking space in the original menu. It now accepts that spacing and checks the exact revised task text. The rerun progressed through the chart, clock advance and return to title. 971 automated tests passed.
+
+## 0.194 · Distance and travel time
+
+For [scale trial #3](https://github.com/bpuryear/abyss-hunters/issues/3), two steady 1 km runs crossed at 200 and 244 game seconds, matching the ruler to one tick. Paired 0.193 and 0.194 Chromium runs at 1152 × 720 and 1440 × 900 checked the toolbar and manual controls. At 1152 px the 12.08 km estimate held at 40m 10s through a paused speed order and changed to 28m 31s after eight game seconds. Done and Clear preserved orders. The revised buttons have 40 px between Convoy and Coast. [Measurements and captures](TRAVEL194.md) include the initial overlap and AI critique.
+
+975 Node tests passed with concurrency four. Production, offline, standalone and browser save checks passed. No human trial or M2 measurement.
