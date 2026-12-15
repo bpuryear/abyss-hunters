@@ -86,6 +86,30 @@ async function check(seed,busy=false){
   if(busy)assert.equal(await p.locator('[data-act=confirmPassage]').count(),0)
   else run.footer=await bounds('#passageReview footer')
   if(!baseline){
+    // Q is a comparison, never implicit consent. Test each key immediately
+    // after opening, before any action that would deliberately move focus.
+    run.neutral=[]
+    for(const key of ['Enter','Space']){
+      const heading=await p.locator('#panel[open] h2:focus').count()===1
+      await p.keyboard.press(key)
+      const kept=await p.isVisible('#panel[open]')&&await p.isVisible(book)&&await p.innerText('#panel')===run.comparison
+      run.neutral.push({key,heading,kept})
+      if(kept){
+        await p.keyboard.press('Escape')
+        assert.ok(!await p.isVisible('#panel[open]'))
+        assert.ok(await p.isVisible('[data-act=pause].active'))
+        assert.deepEqual(await helm(),run.helm)
+        assert.match(await p.innerText('#clock'),clock)
+      }else{
+        // Recover only to collect failures for both keys and both dialogs.
+        await p.reload()
+        await p.click('[data-act=continueBattle]')
+        await p.waitForSelector('#map:visible')
+      }
+      await p.keyboard.press('q')
+      await p.waitForSelector('#panel[open]')
+      assert.equal(await p.innerText('#panel'),run.comparison)
+    }
     if(busy)await p.keyboard.press('Escape')
     else await p.click('#passageReview footer [data-act=close]')
     assert.ok(!await p.isVisible('#panel[open]'))
@@ -105,6 +129,7 @@ async function check(seed,busy=false){
     await p.click('[data-act=replaceBattle]')
     await p.locator('#panel[open] h2').filter({hasText:'Battle saved'}).waitFor()
     run.saved=await p.evaluate(()=>localStorage.getItem('abyss.single.1'))
+    assert.deepEqual(JSON.parse(run.saved)[3].slice(0,-1),inputs)
     const restored=decodeBattle(run.saved).state
     assert.deepEqual(holds(restored.battle),[90,210])
     assert.equal(restored.time,time)
@@ -145,6 +170,9 @@ async function check(seed,busy=false){
 try{
   await check(7)
   if(!baseline)await check(28,true)
+  if(!baseline)for(const {seed,neutral} of log.runs){
+    assert.deepEqual(neutral,['Enter','Space'].map(key=>({key,heading:true,kept:true})),'Q must focus the heading and keep the offer open for seed '+seed)
+  }
   assert.deepEqual(log.errors,[])
   log.passed=true
 }finally{

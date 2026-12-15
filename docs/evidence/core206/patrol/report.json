@@ -1,0 +1,32 @@
+{
+  "baseline": false,
+  "runs": [
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "setup": "Norwegian Sea · 1987 · Area chart\nSCENARIO\nOpen ocean\nConvoy crossing\nCoastal drill\nWest exit\n8.10 km\nEast exit\n6.72 km\nCourse · 360 s\nDirect route\nSABLE\nN\n2 km\nTimed · 22 min\nLong patrol · 2 h\nManual · 9 kn · No arrival by 120:00\nCalm · East exit closed 13:30–15:04.\nAssignment expires at 22 min. Stay out up to 2 game hours. No scheduled damage.\nReturn after completion or expiry · East exit · Hold 210 s.\nStandard battle\nBroken convoy\nSealed watch\nCalm\n#1\nSettled\n#197\nGale\n#92\nScenario ID\nRandom\nRETURN ROUTE\nDirect at constant 16 kn\nEast exit\n330 m radius · 12:57 still water\nWest exit\n290 m radius · 15:49 still water\nREPAIR DETAIL\n1 kit per patch or repair\nStandard\n2 kits · 60s\nExtra hands\n1 kit · 90s\nExtra stores\n3 kits · 30s\nWorkshop\n45s\nBuild one kit\nQuarters\n15s\nPump wettest room\nStores\n30s\nPump across rooms\n\n60s shared. Quarters fits with either Workshop or Stores.\n\nAfter the first breach, each job runs once at most. Work pauses when its room is half flooded.\nBack\nDispatch\nCrew drill · 03:03\nGale · 04:00\nRepair run · 15:43\nRoute trial\nBegin patrol",
+      "opening": "00:00 / 120:00",
+      "mode": "Sable · Manual helm",
+      "start": "[99,7,0,[[0,\"ocean204-2\",0,\"manual\"]],847703655]",
+      "fixture": "[99,7,1319,[[0,\"ocean204-2\",0,\"manual\"],[0,\"speed\",0]],2603848674]",
+      "before": "21:59 / 120:00",
+      "after": "22:03 / 120:00",
+      "log": "Watch log\nMove left\nExpand\nSABLE　/　DEPTH RECORD\nPAUSED 22:03 · 38 M\n0 m\n15 m\n30 m\n45 m\n00:00\n05:00\n10:00\n15:00\n22:03\nReview 22:03\nActual 38 m\nOrdered 38 m\n0.0 kn　·　036°　·　Water 0%\nLatest\nFirst sample 00:00\nReached 00:00\nREPORTS\nNEWEST FIRST · PATROL AND CONTACTS\nAssignment expired. Return via either exit or continue patrol.\nConvoy traffic clear of West exit.\nEast exit · transit clear.\nBergen entering West exit.\nEast exit closed for traffic.\nFjord arrived · Pilot moved · East 12 s · West 210 s\nHeavy seas building. Stay at least 15 m below.\nPort booking closed. No fixed waits reserved.\nBergen · Berth reopened. Under way.\nFjord leaves for pilot · Puffin stays with Bergen.\nBergen · Berth closed. Slowing to a stop.\nPatrol started.\nSelect a report to review depth. Orders appear one second later.\nClose · Stay paused",
+      "saved": "[99,7,1323,[[0,\"ocean204-2\",0,\"manual\"],[0,\"speed\",0]],1477325177]",
+      "restored": "22:03 / 120:00",
+      "phase": "FREE PATROL",
+      "task": "Optional return · East exit · 5742 m to circle · hold inside for 12 s",
+      "labels": {
+        "caption": "\"ELAPSED     LIMIT\"",
+        "text": "Elapsed 22:03, patrol limit 120:00",
+        "fits": true
+      }
+    }
+  ],
+  "sha256": "6ebe577e59d03fd759b2ab1583201537d3fca7feb20ae3342a08954f7b3aa72a",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "passed": true
+}

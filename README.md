@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.206 · [Keyboard control](docs/FOCUS206.md)** · Q opens the comparison without selecting a booking. The long patrol clock labels elapsed time and the limit. Free patrol shows an optional return after the assignment expires.
+
 **0.205 · [Long patrol saves](docs/REPLAY205.md)** · Continue opens the paused patrol without replaying the whole voyage again when the checkpoint is unchanged.
 
 **0.204 · [Long patrol](docs/LONG204.md)** · Choose Long patrol in regional Open ocean to keep sailing after the 22-minute assignment expires. Return through either exit or stay out for up to two game hours.

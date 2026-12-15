@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.206 · [Review before booking](FOCUS206.md)** · First keyboard correction from #29. The study remains separate. Keep direct controls and preserve the busy repair shortcut rules.
+
 **0.205 · [Checkpoint performance](REPLAY205.md)** · Reuse the title replay once. Keep backup and annotation checks. No journal format change.
 
 **0.204 · [Long patrol](LONG204.md)** · Optional in all four regional Open ocean starts. Assignment expiry leaves the player at the helm. Timed starts and older journals retain their rules.

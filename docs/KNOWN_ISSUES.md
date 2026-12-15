@@ -1,5 +1,7 @@
 # Open risks
 
+- [0.206](FOCUS206.md) Neutral focus addresses accidental booking. The comparison footer can still obscure explanatory text until scrolled. The chart remains dense.
+
 - [0.205](REPLAY205.md) Cold title loads and changed saves still perform synchronous replay. Browser timings cover one late journal on Linux.
 
 - [0.204](LONG204.md) Long patrol has finite traffic and no scheduled damage. Late saves can pause the UI during replay. The two-hour game clock has only been tested to its limit in simulation.
