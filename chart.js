@@ -1,5 +1,5 @@
 import {escortAt} from './crossing.js'
-import {pairFrame} from './chart-frame.js'
+import {pairFrame,passageFrame} from './chart-frame.js'
 import {breadcrumbs} from './breadcrumbs.js'
 import {paintLabels} from './chart-labels.js'
 import {gridSpacing,planform} from './scale.js'
@@ -13,6 +13,7 @@ import {terrain} from './terrain.js'
 import {clock} from './operations.js'
 export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
   const relief=terrain()
+  let reviewRelief
   let hits=[],occupiedText,waypointSlot
   const c=canvas.getContext('2d')
   let zoom=1,follow=false,focus={x:4100,y:2900},scale,w,h,drag
@@ -171,6 +172,19 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
     c.restore()
   }
   function draw(s,selectedId,projection,convoyFocus=s.battle?.convoy?.focus??selectedId,draft){
+    if(!draft?.goal)return paint(s,selectedId,projection,convoyFocus,draft)
+    // The modal borrows the chart. Keep manual framing and follow modes intact.
+    const previous={focus,zoom,follow,scale,overview,hover,hits,waypointSlot}
+    try{
+      follow=false
+      hover=null
+      zoom=.32
+      paint(s,selectedId,projection,convoyFocus,draft)
+    }finally{
+      ;({focus,zoom,follow,scale,overview,hover,hits,waypointSlot}=previous)
+    }
+  }
+  function paint(s,selectedId,projection,convoyFocus,draft){
     occupiedText=null
     if(!plotting()||canvas.hidden)hover=null
     w=canvas.clientWidth;h=canvas.clientHeight
@@ -184,12 +198,14 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)
     }
     c.setTransform(ratio,0,0,ratio,0,0)
+    c.lineJoin='round'
+    c.lineWidth=1
     const sectorZoom=bluewater?.14:.46
     const members=s.battle?.convoy?.members
     const current=members?.find(v=>v.id===convoyFocus)
     if(follow==='pair'&&!current)follow='own'
     const paired=follow==='pair'&&bluewater&&!mini&&!!current
-    onPair(paired)
+    if(!draft?.goal)onPair(paired)
     if(follow){
       // Only public convoy positions can replace Sable as the chart pivot.
       const pivot=follow==='watched'&&!mini&&current?current:s
@@ -200,7 +216,11 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
     // portrait inset and widescreen chart aspect ratios.
     if(bluewater){
       const fit=Math.min((w-(mini?30:80))/40000,(h-(mini?50:100))/26000)
-      if(paired&&fit>0){
+      if(draft?.goal){
+        const frame=passageFrame(s,draft,w,h)
+        focus={x:frame.x,y:frame.y}
+        scale=frame.scale
+      }else if(paired&&fit>0){
         const frame=pairFrame(s,current,w,h)
         focus={x:frame.x,y:frame.y}
         scale=frame.scale
@@ -209,7 +229,10 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       }else scale=fit*(mini?1:zoom/.32)
     }
     if(scale<=0)return
-    relief(c,s.hazards,focus,w,h,scale,ratio)
+    // Panning may leave the live terrain sheet centred off screen. The
+    // comparison uses its own cache to keep that exact sampling origin.
+    const backdrop=draft?.goal?(reviewRelief??=terrain()):relief
+    backdrop(c,s.hazards,focus,w,h,scale,ratio)
     const region=s.battle?.c.region
     if(region!==undefined){
       const [east,north]=centers[region][s.battle.index]
@@ -275,7 +298,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       const grouped=mini||overview||!physical&&(km<32||members.some((v,i)=>
         members.slice(i+1).some(u=>Math.hypot(u.x-v.x,u.y-v.y)*scale<42)))
       const tint='#7ed8df'
-      if(grouped&&!paired){
+      if(grouped&&!paired&&!draft?.goal){
         const center=members.reduce((p,v)=>({x:p.x+v.x/members.length,y:p.y+v.y/members.length}),{x:0,y:0})
         const a=X(center.x),b=Y(center.y)
         const color=current?cream:tint
@@ -322,6 +345,11 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
           }
           continue
         }
+        if(draft?.goal&&grouped&&v.id!=='G2'){
+          circle(a,b,4,tint,'#24464b')
+          reserve(a,b,6)
+          continue
+        }
         const unit=v.kind==='liner'?{length:148,beam:22}:{length:42,beam:11}
         const size=physical?scale:Math.max(scale,(v.kind==='liner'?25:16)/unit.length)
         const half=size*unit.length/2,beam=size*unit.beam/2,angle=v.heading*Math.PI/180
@@ -334,6 +362,12 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
         else hits.push(hit)
         reserve(a,b,Math.max(16,dx),Math.max(16,dy))
         let text=v.name.toUpperCase()+' · '+(v.job==='Waiting'?'Pacing':v.job)
+        if(draft?.goal&&v.job==='Under way')text=v.name.toUpperCase()
+        if(draft?.goal&&v.id==='G2'){
+          circle(a,b,Math.max(11,half+4),tint)
+          note(2,a,b,text,mono,tint,{required:true,side:-1,gap:Math.max(24,dx+9)})
+          continue
+        }
         if(paired&&v===current){
           const range=(Math.hypot(v.x-s.x,v.y-s.y)/1000).toFixed(2)
           const detail=(physical?unit.length+' m · ':'')+range+' km from Sable'
@@ -388,11 +422,12 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       if(layout)paintLabels(c,notes.sort((a,b)=>a.priority-b.priority),blocks,w,h)
     }
     if(layout){
-      if(paired)blocks.push({left:0,right:226,top:h-89,bottom:h})
+      if(paired||draft?.goal)blocks.push({left:0,right:226,top:h-89,bottom:h})
+      if(draft?.goal)blocks.push({left:0,right:128,top:0,bottom:132})
       blocks.push({left:w*.24,right:w*.76,top:h-90,bottom:h})
       const half=physical?own.length*scale/2:15
       reserve(x,y,half+3)
-      note(1,x,y,physical?'SABLE · '+own.length+' m':'SABLE',sans,mint,{required:paired,vertical:half+16,start:half,gap:half+10})
+      note(1,x,y,physical?'SABLE · '+own.length+' m':'SABLE',sans,mint,{required:paired||!!draft?.goal,vertical:half+16,start:half,gap:half+10})
     }
     const bankLabels=[]
     for(const a of s.hazards){
@@ -503,7 +538,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       c.setLineDash(mini?[2,3]:[4,5])
       line(X(wp.x),Y(wp.y),gx,gy,'#ffce77ce')
       c.setLineDash([])
-    }else{
+    }else if(!draft?.goal){
       c.setLineDash([7,5]);line(x,y,gx,gy,'#ffce77aa');c.setLineDash([])
     }
     c.lineWidth=1.6
@@ -552,7 +587,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       c.lineWidth=1.7;line(last.x,last.y,a,b,color);c.lineWidth=1
       if(!mini&&point.t%60===0 && Math.hypot(a-x,b-y)>22){
         circle(a,b,2,color,'#172b29')
-        if(point.t===360&&km>=30&&Math.hypot(a-x,b-y)>64){
+        if(!draft?.goal&&point.t===360&&km>=30&&Math.hypot(a-x,b-y)>64){
           const width=54
           for(const [dx,dy] of [[9,14],[9,-9],[-62,-9],[-62,14]]){
             const cx=a+dx+width/2,cy=b+dy-5
@@ -737,7 +772,15 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       const trace=(path,ink,width,dashes)=>{
         c.beginPath()
         c.moveTo(x,y)
-        for(const point of path)c.lineTo(X(point.x),Y(point.y))
+        let previous={x,y}
+        for(const point of path){
+          const a=X(point.x),b=Y(point.y)
+          c.lineTo(a,b)
+          if(Math.hypot(a-previous.x,b-previous.y)>=8){
+            reserve(a,b,6)
+            previous={x:a,y:b}
+          }
+        }
         c.setLineDash(dashes)
         c.lineWidth=width+2
         c.strokeStyle='#102326'
@@ -847,7 +890,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       c.textAlign='left'
       const bar=unit*(unit>140?.5:1)
       const baseline=h-48
-      label((bar/km<.999?Math.round(bar/scale)+' m':Number((bar/km).toFixed(2))+' km')+(physical?' · HULL SCALE':paired?' · SYMBOLS ENLARGED':''),22,baseline-11,ink)
+      label((bar/km<.999?Math.round(bar/scale)+' m':Number((bar/km).toFixed(2))+' km')+(physical?' · HULL SCALE':paired||draft?.goal?' · SYMBOLS ENLARGED':''),22,baseline-11,ink)
       c.strokeStyle=ink;c.strokeRect(22,baseline-5,bar,5)
       for(let j=0;j<4;j+=2)c.fillRect(22+j*bar/4,baseline-5,bar/4,5)
     }

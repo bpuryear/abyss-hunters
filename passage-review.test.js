@@ -66,6 +66,7 @@ test('118 · Bergen crosses the 1800 m warning at 08:46 while a switch still per
   assert.match(current.lane.text,/Bergen 1800 m from edge/)
   assert.ok(!current.lane.closed)
   assert.equal(alternate.entry,'18:41')
+  assert.match(passageMarkup(s,comparePassages(s)),/2 min 55 s later/)
   assert.equal(alternate.late,false)
 })
 
@@ -95,7 +96,7 @@ test('review unavailable outside Crossing, after result, or while repairing',()=
 test('a manual course missing North does not imply insufficient time',()=>{
   const {current,html}=review(crossing(1987,false))
   assert.equal(current.entry,'No entry')
-  assert.match(html,/Manual · Entry/)
+  assert.match(html,/Manual course/)
   assert.doesNotMatch(html,/Too late/)
 })
 

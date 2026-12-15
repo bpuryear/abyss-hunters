@@ -586,3 +586,18 @@ Seeds 0–255 start at Outer reach with standard crew and no subsequent inputs. 
 Reviewers caught a [gold marker on the wrong destination](evidence/core59/first.png). The [revision at the same clock and viewport](evidence/core59/revised.png) names the current and proposed circles and draws both course traces over civilian symbols. A manual course that misses the passage now states that it has no projected entry. A staged on-station test with a waypoint and one tick held completes on the final tick. These are internal checks. A blinded player comparison is outstanding.
 
 Reproduce with `npm test`, `npm run build`, `npm run offline`, `node tools/compare59.mjs`, `node tools/standalone.js`, `node tools/lead59.mjs` and `node tools/legacy51.mjs`. Historical checks require six pinned Git revisions, including 0.58 saves immediately before and at the new alert and at physical closure.
+
+## 0.60 · Reading a comparison at desktop scale
+
+At 08:46 in encounter 118, Sable, a transit, three civilians and both passages fit into roughly 100 × 70 pixels of patrol view. Folding the sidebar allowed the review to cover the rightmost 304 or 390 pixels. A closer temporary frame preserves the player's ordinary view on cancellation. It fits Sable, the gate circles, six minutes of both tracks and civilian ships within 3 km of Outer centre. Manual navigation and the exterior inset retain their own frames. A small ring locates Bergen. The new comparison uses the difference between projected entries, excluding future interruptions.
+
+| View | 0.59 | 0.60 | Folded 0.60 |
+| --- | --- | --- | --- |
+| 1280 × 720 | [Before](evidence/core60/1280-before.png) | [After](evidence/core60/1280-default-review.png) | [Folded](evidence/core60/1280-folded-review.png) |
+| 1920 × 1080 | [Before](evidence/core60/1920-before.png) | [After](evidence/core60/1920-default-review.png) | [Folded](evidence/core60/1920-folded-review.png) |
+
+Two independent agents reviewed unlabelled pairs of screenshots, with the revision first at 1280 and second at 1920. Each preferred the closer frame and explicit entry difference. The [small candidate](evidence/core60/A.png) had a long leader for Bergen. The [large candidate](evidence/core60/D.png) lost regional context and had a +6 min marker that could be confused with the entry difference. The final pass shortened routine labels, marked Bergen and moved the time horizon into the legend. Regional context remains visible only after closing the review. Neither agent tested the final change or compared this revision directly against a reference game.
+
+The [first pass](evidence/core60/first.json) produced mismatched pixel hashes after cancellation. The live terrain cache and review cache now have independent origins. A restored paused chart redraws when fonts are ready. For repeatable comparisons, the [0.59 baseline](evidence/core60/before.json) and [final test](evidence/core60/frame.json) both use software 2D canvas and await fonts. Across two sizes, default, zoomed and panned, and folded views each opened twice. All 12 final returns restored identical chart bitmap hashes and helm text. Each reopened review matched its prior canvas. The test checks button hit areas and sidebar boundaries. Accelerated canvas parity and M2 performance remain open.
+
+Run `npm test`, `npm run build`, `npm run offline`, `STRICT=1 node tools/frame60.mjs` and `node tools/standalone.js`. For the historical comparison pass `BUILD=../Abyss-0.59.0.html OUT=results/frame59` to the frame script without strict assertions. The archive lacks pinned Git objects for the [legacy save check](evidence/core60/legacy.txt).

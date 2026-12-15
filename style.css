@@ -966,9 +966,25 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 
 #passageReview header,#passageReview section div{font:500 13px var(--mono);color:#40504c}
 #passageReview section{padding:12px 0;border-bottom:1px solid #878a80}
-#passageReview section div{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+#passageReview section div{display:flex;align-items:center;margin-bottom:4px;text-transform:uppercase;letter-spacing:.08em;font-size:12px;font-weight:600}
 #passageReview section b{color:#182e2a;font-size:14px}
 #panel #passageReview section p{margin:2px 0 0}
 #passageReview .late{color:#873619;font-weight:600}
 #passageReview footer{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #passageReview footer button{font-size:14px}
+@media(min-width:1152px){
+  body:has(#panel[open] #passageReview) #game.folded:not(.exterior) #stage{
+    width:calc(100% - clamp(19rem,23vw,390px))
+  }
+}
+#passageReview section div::before{
+  content:'';display:inline-block;width:24px;border-bottom:3px dotted #235b57;margin-right:8px
+}
+#passageReview section:nth-of-type(2) div::before{border-bottom:3px solid #995609}
+#passageReview strong,#passageReview .arrivalDelta{
+  display:flex;justify-content:space-between;align-items:baseline;gap:4px
+}
+#passageReview section strong{font-size:16px}
+#passageReview strong b{font:600 16px var(--mono)}
+#passageReview .arrivalDelta{font-size:14px;padding:10px 0;border-bottom:1px solid #878a80}
+#passageReview .arrivalDelta b{font:600 14px var(--mono)}

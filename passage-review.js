@@ -25,9 +25,13 @@ export function comparePassages(s){
 }
 
 export function passageMarkup(s,{current,alternate,speed}){
+  const difference=alternate.projection.arrival-current.projection.arrival
+  const compare=Number.isFinite(difference)&&!inside(s)&&alternate.entry!=='On station'
+  const duration=Math.abs(difference)
+  const delta=duration?(duration>=60?Math.floor(duration/60)+' min ':'')+duration%60+' s '+(difference>0?'later':'earlier'):'Same entry time'
   const row=({lane,entry,late,conflict},label)=>`<section>
-    <div>${label}<b>${entry}</b></div>
-    <strong>${lane.title}</strong>
+    <div>${label}</div>
+    <strong>${lane.title}<b>${entry}</b></strong>
     <p class="${lane.closed?'late':''}">${lane.text}</p>
     ${conflict?'<p class="late">'+conflict+'</p>':''}
     ${entry==='No entry'?'<p class="late">No entry on this course by '+clock(s.deadline)+'.</p>':''}
@@ -36,9 +40,10 @@ export function passageMarkup(s,{current,alternate,speed}){
   const cost=[s.battle.waypoint?'clears W1':'',s.battle.plan.seconds?'resets '+s.battle.plan.seconds+' s held':''].filter(Boolean)
   return `<section id="passageReview">
     <header>Paused ${clock(s.time)} · Limit ${clock(s.deadline)}</header>
-    ${row(current,s.battle.guided?'Current · Entry':'Manual · Entry')}
-    ${row(alternate,'If switched · Entry')}
-    <p>Switching orders ${speed}&nbsp;kn${cost.length?' and '+cost.join(' and '):''}.</p>
+    ${row(current,s.battle.guided?'Current course':'Manual course')}
+    ${row(alternate,'Proposed course')}
+    ${compare?'<div class="arrivalDelta">Entry if switched <b>'+delta+'</b></div>':''}
+    <p>Switching sets ${speed}&nbsp;kn${cost.length?' and '+cost.join(' and '):''}.</p>
     <p>${s.battle.secured?'':'Complete the objective first. '}Stay inside for ${s.goal.hold}&nbsp;s while clear. Estimates exclude future delays.</p>
     <footer><button data-act="close">Keep course</button><button data-act="confirmPassage">Switch to ${alternate.lane.title.split(' ')[0]}</button></footer>
   </section>`

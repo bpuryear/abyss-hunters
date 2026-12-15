@@ -380,6 +380,10 @@ function start(state,restored=null){
   $('trackBody').hidden=false
   $('home').hidden=true;$('game').hidden=false;panel.close()
   map.setInset(false);map.adjust('reset',s);view(false);sound.cue('start');refresh()
+  // A restored chart stays paused through the initial webfont load.
+  if(restored)document.fonts.ready.then(()=>{
+    if(s===state&&paused&&!panel.open)refresh()
+  })
 }
 const button=(a,t)=>`<button data-act="${a}">${t}</button>`
 function show(title,html,back='Close'){
@@ -643,11 +647,11 @@ function refresh(){
   updateHelm(s,projection)
   if(!$('map').hidden){
     const draft=panel.open&&($('detourPreview')||$('passageReview'))?.draft
-    if(draft){
-      $('hintText').textContent='PREVIEW · Gold proposal · Dotted current track'
+    if(draft&&!(external&&draft.goal)){
+      $('hintText').textContent=draft.goal?'Next 6 min · Gold proposed · Dotted current':'PREVIEW · Gold proposal · Dotted current track'
       $('plotNotice').hidden=true
     }
-    map.draw(s,selectedId,projection,focusId,draft)
+    map.draw(s,selectedId,projection,focusId,external&&draft?.goal?null:draft)
   }
 }
 function relayDepth(){
@@ -1249,7 +1253,7 @@ const actions={
     const comparison=comparePassages(s)
     if(!comparison)return
     show('Compare passages',passageMarkup(s,comparison),'')
-    $('passageReview').draft={goal:comparison.goal,waypoint:null,proposed:comparison.alternate.projection}
+    $('passageReview').draft={goal:comparison.goal,current:comparison.current.projection,waypoint:null,proposed:comparison.alternate.projection}
     refresh()
     const confirm=act('confirmPassage')
     confirm.onclick=e=>{
