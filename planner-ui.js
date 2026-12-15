@@ -8,8 +8,9 @@ import {clock} from './operations.js'
 
 const picks=[97,197,92]
 export function chooseEncounter(show,launch){
-  let sealed=false
-  const remembered=[1,15]
+  let sealed=false,kelda=false
+  const oceanMode=()=>kelda?'kelda145':'ocean112'
+  const remembered=[1,15,8]
   let chosenOuter=false,watch=0,size='ocean',chosenHelm,duty='crossing'
   const departure=()=>size==='crossing'&&['slot','exchange'].includes(duty)
     ?{slot:true,outer:false,helm:'auto'}
@@ -46,8 +47,8 @@ export function chooseEncounter(show,launch){
       </section>
       <section>
         <div id="assignment" role="group" aria-label="Open ocean assignment">
-          <span>Assignment</span>
           <button data-brief="battle">Standard battle</button>
+          <button data-brief="kelda">Broken convoy</button>
           <button data-brief="watch">Sealed watch</button>
         </div>
         <h3 id="featuredHeading">Featured encounters</h3>
@@ -100,19 +101,23 @@ export function chooseEncounter(show,launch){
     get('#assignment').hidden=size!=='ocean'
     get('#featuredHeading').hidden=size==='ocean'
     if(size==='ocean'&&seed!==null){
-      sealed=isWatch(seed)
-      if(commit)remembered[Number(sealed)]=seed
+      sealed=!kelda&&isWatch(seed)
+      if(commit)remembered[kelda?2:Number(sealed)]=seed
     }
     for(const el of root.querySelectorAll('[data-brief]')){
-      el.setAttribute('aria-pressed',String(seed!==null&&sealed===(el.dataset.brief==='watch')))
+      el.setAttribute('aria-pressed',String(seed!==null&&el.dataset.brief===(kelda?'kelda':sealed?'watch':'battle')))
     }
-    const presets=size==='ocean'?featuredOcean(sealed):size==='crossing'?[145,197,92]:picks
+    const objective=kelda?'Stop the supply ship Kelda':'Hunt Petrel'
+    root.previousElementSibling.textContent=size==='ocean'&&seed!==null&&!sealed
+      ?objective+' · Return via '+(outer?'Outer reach':'North passage')
+      :'Plan single battle'
+    const presets=size==='ocean'?(kelda?[8,1,4]:featuredOcean(sealed)):size==='crossing'?[145,197,92]:picks
     root.querySelectorAll('[data-preset]').forEach((el,i)=>{
       el.dataset.preset=String(presets[i])
       el.querySelector('small').textContent='#'+presets[i]
     })
     get('#drawPlan').textContent=size==='ocean'?(sealed?'Roll watch':'Roll battle'):'Random'
-    get('#drawPlan').title=size==='ocean'?'Another '+(sealed?'sealed watch':'standard battle'):'Random encounter'
+    get('#drawPlan').title=size==='ocean'?'Another '+(sealed?'sealed watch':kelda?'Broken convoy battle':'standard battle'):'Random encounter'
     go.disabled=seed===null
     field.setAttribute('aria-invalid',String(go.disabled))
     get('#planError').hidden=!go.disabled
@@ -128,7 +133,7 @@ export function chooseEncounter(show,launch){
       return
     }
     const ocean=size!=='drill'
-    const p=planFor(seed,size==='crossing'?'crossing':ocean&&'ocean112',{outer,helm})
+    const p=planFor(seed,size==='crossing'?'crossing':ocean&&oceanMode(),{outer,helm})
     get('#returnChart').innerHTML=planChart(p,outer,p.watch||size==='crossing'&&duty!=='crossing')
     for(const [route,g] of [['north',p.main],['outer',p.alternate]]){
       const label=document.createElement('small')
@@ -169,7 +174,8 @@ export function chooseEncounter(show,launch){
   field.onchange=()=>update()
   field.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go.click()}}
   for(const el of root.querySelectorAll('[data-brief]'))el.onclick=()=>{
-    field.value=remembered[Number(el.dataset.brief==='watch')]
+    kelda=el.dataset.brief==='kelda'
+    field.value=remembered[kelda?2:Number(el.dataset.brief==='watch')]
     update()
   }
   get('#drawPlan').onclick=()=>{
@@ -183,7 +189,7 @@ export function chooseEncounter(show,launch){
     e.stopPropagation()
     const seed=parseEncounter(field.value)
     const {outer,helm}=departure()
-    if(seed!==null)launch(seed,outer,watch,true,size==='drill'?true:size==='crossing'?duty:'ocean112',helm)
+    if(seed!==null)launch(seed,outer,watch,true,size==='drill'?true:size==='crossing'?duty:oceanMode(),helm)
   }
   update()
   field.focus()

@@ -1966,3 +1966,7 @@ A second simulation probe used 128 new Sealed starts. Among 62 eligible, the var
 ## 0.143 · Assisted acceleration
 
 [Chromium replays and matched speed policies](gap51/heat.md). The warning preserved a winning choice on watch 3235947510. Repeated speed changes still outperform cruise. Human discovery and M2 performance remain untested.
+
+## 0.145 · Broken convoy
+
+[Selector, replay and paired opening checks](gap51/kelda.md) passed. The reviewer recognized the revised objective. Arrival forecast wording remains ambiguous. No full winning run verified.

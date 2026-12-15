@@ -1,0 +1,32 @@
+{
+  "baseline": false,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "93a2e997981545f4f7fa01c710122725eace255d4e2895793212341000765795",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "setup",
+    "kelda",
+    "restored",
+    "restart",
+    "switch to watch",
+    "unchanged save"
+  ],
+  "errors": [],
+  "packet": [
+    16,
+    15,
+    1,
+    [
+      [
+        0,
+        "kelda145",
+        1,
+        "manual"
+      ]
+    ],
+    1235403683
+  ]
+}

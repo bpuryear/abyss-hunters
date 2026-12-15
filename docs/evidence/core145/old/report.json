@@ -1,0 +1,13 @@
+{
+  "baseline": true,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "676b402babb3ebd657758adf2ba9c864908454770a4ebc3e0e8a27835c597852",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "setup"
+  ],
+  "errors": []
+}

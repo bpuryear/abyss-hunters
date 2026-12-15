@@ -1,0 +1,9 @@
+{
+  "pairedIds": 128,
+  "jobs": {
+    "Petrel": 128,
+    "Kelda": 128
+  },
+  "weatherChanges": 128,
+  "scheduleChanges": 128
+}

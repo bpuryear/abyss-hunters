@@ -1,5 +1,7 @@
 # The same battle in 128 different seas
 
+**0.145 · [Broken convoy](kelda.md)** · Scenario setup → Open ocean → Broken convoy opens the Kelda assignment. The original quick start still opens Petrel. Independent group decisions remain the next test.
+
 **Project Abyss · Desktop design review · Build 0.143 · Audit 144**
 
 Make one submarine encounter worth playing twice. Freeze new pilot services, heat tuning, hull variants and campaign expansion until a different decision about the opposing group can change how an ordinary battle ends. Keep the passage game as a separate challenge and regression control.

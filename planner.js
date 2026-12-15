@@ -21,11 +21,22 @@ export const watches=[
   {name:'Extra stores',kits:3,seconds:30}
 ]
 export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=false,helm){
-  const mixed=offshore==='ocean112'
-  const duty=mixed&&isWatch(seed)?'sealed':['relief','recall','sealed','berth','queue','slot','exchange'].includes(offshore)?offshore:null
+  const kelda=offshore==='kelda145'
+  const mixed=kelda||offshore==='ocean112'
+  const duty=!kelda&&mixed&&isWatch(seed)?'sealed':['relief','recall','sealed','berth','queue','slot','exchange'].includes(offshore)?offshore:null
   if(duty==='slot'||duty==='exchange'){outer=false;helm='auto'}
   if(duty&&!mixed)offshore='crossing'
-  const s=prepareCrossing(sortie(newTheatre(seed,2),0))
+  const s=prepareCrossing(sortie(newTheatre(seed,2),kelda?1:0))
+  if(kelda){
+    // The standalone chart places both return passages north of departure.
+    // Keep the assignment's traffic schedule and weather, not the port names.
+    const b=s.battle
+    b.kelda145=true
+    b.traffic.main.name='North passage'
+    b.traffic.alternate.name='Outer reach'
+    b.report='Stop Kelda, the naval supply ship. Then clear '+(outer?b.traffic.alternate:b.traffic.main).name+'.'
+    s.log[s.log.length-1]=b.report
+  }
   // Only planned encounters vary the opening. Existing journals and the
   // introductory scenario must retain their original event clock.
   if(planned&&seed!==1987){
