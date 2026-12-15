@@ -1,0 +1,17 @@
+ℹ tests 481
+ℹ suites 0
+ℹ pass 481
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11751.97246
+{ width: 1280, height: 720, top: 41.4765625, gap: 26.9296875 }
+{ width: 1440, height: 900, top: 68.4765625, gap: 55.7109375 }
+{ width: 1920, height: 1080, top: 64.3984375, gap: 52.2109375 }
+{ width: 1024, height: 600, top: 23.75, gap: 19.984375 }
+{ width: 1366, height: 768, top: 44.8046875, gap: 30.7421875 }
+{ width: 2560, height: 1080, top: 64.3984375, gap: 52.2109375 }
+Standalone artifact ran with zero external requests and no script errors.
+ddff51e491573b8592dc6e454a47d95679c347b861316dc7e33bca80f022ebb0  dist/Abyss.html
+a48e81da4a0fc263244101d637264dc649f8a3415da55ceec99748436a166934  ../Abyss-Study-0.96.html

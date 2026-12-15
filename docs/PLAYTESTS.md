@@ -1561,3 +1561,32 @@ OUT=/tmp/angle95f node tools/angle95.mjs
 OUT=/tmp/rooms95f node tools/rooms94.mjs
 OUT=/tmp/fall95b node tools/fallback94.mjs
 ```
+
+## 0.96 · Random crossing
+
+The [0.95 title](evidence/core96/before/title.png) put the variable crossing behind the planner. Across 128 passive starts in each mode the original Open ocean convoy displayed engine trouble every time. Convoy crossing did so 59 times. See the [reassessment](gap51/current.md). We retained the original default to preserve the repeatable start and exposed an alternative [one-step launch](evidence/core96/selected.png) for the already playable variation. Choosing Outer reach and automatic helm gives the civilian crossing a direct connection to the player's return. The clock starts paused. No changes to simulation or journal format.
+
+A reviewer understood the opening goal and timer but mistook the [early route message](evidence/core96/early/chart.png) for a change they had made. The [revised chart](evidence/core96/chart.png) names the initial route and labels distance to its centre separately from the roster. ETA is the earliest forecast circle entry. The numerical distance itself is unchanged.
+
+[Keyboard at 1280×720](evidence/core96/report.json) drew encounter 124129 and paused for damage at 05:50. [Pointer at 1024×600](evidence/core96/narrow/report.json) drew 540941 and paused for a convoy update at 06:06. Both began paused, ran one second, saved, reloaded with the same helm and route, and used Next event. A new seed is drawn on each start. Exact times vary. These runs and the separate save-and-leave check precede the final CSS rule for two or more optional save rows.
+
+The old keyboard tests expected Coastal drill directly below Open ocean. We updated the expected order and retained the continuation and campaign checks. A six-size menu test exposed a 1.71 px overlap with all optional rows visible at 1280×720. Reduced line height only in the multi-save state gave 26.93 px clearance there and at least 19.98 px across the six desktops. [Final checks](evidence/core96/checks.txt). No paired retail trial, human preference result or target Mac performance claim.
+
+The same passive sample reached a minimum chart separation of 26.81 m from Puffin in Crossing Outer seed 17 at 12:46 and 38 m depth. Three of 128 runs went below 100 m horizontally. Vertical displacement is excluded from these distances. Review motion and scale before drawing any collision conclusion.
+
+```sh
+npm test
+npm run build
+npm run offline
+node tools/menu84.mjs
+node tools/standalone.js
+node tools/save-leave.mjs
+BASELINE=1 BUILD=../Abyss-0.95.0.html OUT=/tmp/base96 node tools/quick96.mjs
+OUT=/tmp/quick96f node tools/quick96.mjs
+WIDTH=1024 HEIGHT=600 OUT=/tmp/nquick96f node tools/quick96.mjs
+node tools/world-gap51.mjs
+node tools/world-gap51.mjs --crossing
+node tools/world-gap51.mjs --crossing --outer
+node tools/decision-gap51.mjs
+python3 tools/study52.py
+```

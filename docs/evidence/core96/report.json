@@ -1,0 +1,73 @@
+{
+  "width": 1280,
+  "height": 720,
+  "sha256": "78ce1d17faa01c68e2f63d94af2553f2ec5782be6417a3d0dbd5a23c2b9031c6",
+  "chromium": "156.0.8078.79",
+  "cases": [
+    {
+      "label": "title",
+      "top": 37.09375,
+      "end": 639.6875,
+      "footer": 662.234375,
+      "active": "ocean"
+    },
+    {
+      "label": "selected",
+      "top": 37.09375,
+      "end": 639.6875,
+      "footer": 662.234375,
+      "active": "quickCrossing"
+    },
+    {
+      "time": "00:00 / 22:00",
+      "mode": "Auto helm · Outer",
+      "order": "16",
+      "actual": "9 kn",
+      "range": "8.62 km",
+      "eta": "ETA 16:59",
+      "lane": "NORTH PASSAGE\nTransit · 14:38–16:13",
+      "hint": "PAUSED · Crossing #124129 · Outer reach · Space to start"
+    },
+    {
+      "label": "saved",
+      "top": 45.5078125,
+      "end": 631.2734375,
+      "footer": 662.234375,
+      "active": "ocean"
+    },
+    {
+      "time": "00:01 / 22:00",
+      "mode": "Auto helm · Outer",
+      "order": "16",
+      "actual": "9.5 kn",
+      "range": "8.62 km",
+      "eta": "ETA 16:59",
+      "lane": "NORTH PASSAGE\nTransit · 14:38–16:13",
+      "hint": "PAUSED · Battle restored"
+    },
+    {
+      "time": "05:50 / 22:00",
+      "mode": "Auto helm · Outer",
+      "order": "16",
+      "actual": "16 kn",
+      "range": "5.79 km",
+      "eta": "ETA 16:59",
+      "lane": "NORTH PASSAGE\nTransit · 14:38–16:13",
+      "hint": "PAUSED · Sable hit. Trim damaged · depth locked."
+    }
+  ],
+  "errors": [],
+  "packet": [
+    4,
+    124129,
+    1,
+    [
+      [
+        0,
+        "crossing",
+        1
+      ]
+    ],
+    3574618902
+  ]
+}

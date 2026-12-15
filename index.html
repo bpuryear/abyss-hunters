@@ -12,6 +12,7 @@
 <nav aria-label="Main menu">
 <button data-act="resume" data-hint="Return to your saved patrol." hidden>Continue patrol</button>
 <div class="singleRow"><button data-act="ocean" data-hint="Enter starts now. Space pauses. Press → then Enter to plan a battle.">Single battle · Open ocean</button><button data-act="planner" data-hint="Press Enter to choose a scenario and review conditions before departure.">Plan battle</button></div>
+<button data-act="quickCrossing" data-hint="New conditions each start. Convoy traffic can interrupt your return through Outer reach. Start on the paused chart.">Convoy crossing · Random</button>
 <button data-act="single" data-hint="Start a live coastal exercise. Press Space to pause.">Coastal drill</button>
 <button data-act="continueBattle" data-hint="Return to your saved battle on the paused chart." hidden>Continue single battle</button>
 <button data-act="campaign" data-hint="Choose a sector and compete for control of the North Line.">North Line campaign</button>
@@ -81,7 +82,7 @@
 <div id="schedule" hidden></div>
 <progress max="1" id="progress"></progress>
 <div id="helmOrder" hidden><span></span><span></span></div>
-<div class="dist"><span id="range"></span><span id="eta"></span></div>
+<div class="dist"><span><span id="rangeGoal"></span><span id="range"></span></span><span id="eta"></span></div>
 <button data-act="course">Set course</button>
 <div id="damageMount"><section id="battle" hidden>
 <div id="combatDesk">

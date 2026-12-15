@@ -1,0 +1,73 @@
+{
+  "width": 1024,
+  "height": 600,
+  "sha256": "78ce1d17faa01c68e2f63d94af2553f2ec5782be6417a3d0dbd5a23c2b9031c6",
+  "chromium": "156.0.8078.79",
+  "cases": [
+    {
+      "label": "title",
+      "top": 20.109375,
+      "end": 531.890625,
+      "footer": 548.234375,
+      "active": "ocean"
+    },
+    {
+      "label": "selected",
+      "top": 20.109375,
+      "end": 531.890625,
+      "footer": 548.234375,
+      "active": "quickCrossing"
+    },
+    {
+      "time": "00:00 / 22:00",
+      "mode": "Auto helm · Outer",
+      "order": "16",
+      "actual": "9 kn",
+      "range": "8.39 km",
+      "eta": "ETA 16:30",
+      "lane": "NORTH PASSAGE\nTransit · 14:42–16:12",
+      "hint": "PAUSED · Crossing #540941 · Outer reach · Space to start"
+    },
+    {
+      "label": "saved",
+      "top": 27.1015625,
+      "end": 524.8984375,
+      "footer": 548.234375,
+      "active": "ocean"
+    },
+    {
+      "time": "00:01 / 22:00",
+      "mode": "Auto helm · Outer",
+      "order": "16",
+      "actual": "9.5 kn",
+      "range": "8.38 km",
+      "eta": "ETA 16:30",
+      "lane": "NORTH PASSAGE\nTransit · 14:42–16:12",
+      "hint": "PAUSED · Battle restored"
+    },
+    {
+      "time": "06:06 / 22:00",
+      "mode": "Auto helm · Outer",
+      "order": "16",
+      "actual": "16 kn",
+      "range": "5.43 km",
+      "eta": "ETA 16:30",
+      "lane": "NORTH PASSAGE\nTransit · 14:42–16:12",
+      "hint": "PAUSED · Bergen within 1.8 km of Outer reach · Compare routes"
+    }
+  ],
+  "errors": [],
+  "packet": [
+    4,
+    540941,
+    1,
+    [
+      [
+        0,
+        "crossing",
+        1
+      ]
+    ],
+    2249350954
+  ]
+}

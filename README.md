@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.96 · Convoy crossing** · Press **↓**, then **Enter** from the default title selection for a random crossing. Start paused with standard crew and Outer reach selected. **Space** runs the clock and **N** advances to the next event. Read the [updated competitive findings](docs/gap51/current.md) and [verification](docs/PLAYTESTS.md#096--random-crossing).
+
 **Plan battle → Passage trial** opens The Late Crossing, a turn-based design experiment separate from the real-time encounter. Read the [competitive study](docs/gap51/roadmap.md) and [test notes](docs/gap51/trial.md).
 
 **0.95 · Compare pump choices** · Press **B** after a breach, then **Shift+D** to see support access. Each closed room’s pump button previews its opening time. The forecast underneath describes the current priority. The first line of each room label shows local overflow. The second shows water in the linked main compartment. [Comparison and tests](docs/PLAYTESTS.md#095--compare-pump-choices)

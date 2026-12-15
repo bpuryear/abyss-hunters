@@ -23,6 +23,8 @@ try{
  await page.keyboard.press('ArrowLeft')
  assert.equal(await page.evaluate(()=>document.activeElement.dataset.act),'ocean')
  await page.keyboard.press('ArrowDown')
+ assert.equal(await page.evaluate(()=>document.activeElement.dataset.act),'quickCrossing')
+ await page.keyboard.press('ArrowDown')
  assert.equal(await page.evaluate(()=>document.activeElement.dataset.act),'single')
  await page.keyboard.press('ArrowDown')
  assert.equal(await page.evaluate(()=>document.activeElement.dataset.act),'campaign')

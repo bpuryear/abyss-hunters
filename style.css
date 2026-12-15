@@ -1141,6 +1141,7 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
  #home nav{font-size:clamp(15px,min(1.55vw,2.55vh),30px);margin-top:min(4vh,48px)}
  #home nav button{line-height:1.78}
  #home nav:has([data-act=resume]:not([hidden]),[data-act=continueBattle]:not([hidden]),[data-act=dock]:not([hidden])){gap:0}
+ #home nav:has(:is([data-act=resume],[data-act=continueBattle],[data-act=dock]):not([hidden]) ~ :is([data-act=resume],[data-act=continueBattle],[data-act=dock]):not([hidden])) button{line-height:1.54}
 }
 
 #holdLoss:not([hidden]){

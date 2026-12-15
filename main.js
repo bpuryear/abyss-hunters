@@ -682,6 +682,7 @@ function refresh(){
   $('objective').textContent=instruction
   $('helmOrder').hidden=!s.single
   $('eta').textContent=remaining>0?'ETA '+arrival:'On station'
+  $('rangeGoal').textContent=s.single&&s.battle.bluewater?(s.battle.traffic.diverted?'Outer':'North')+' centre · ':''
   $('range').textContent=(distance()/1000).toFixed(2)+' km'
   const stationStop=diverting&&remaining<=0&&s.targetSpeed>0
   act('course').textContent=buoyApproach()?'Set 10 kn · 20 m':stationStop?'Order stop':'Steer '+degrees(bearing(s.goal))+'  ·  '+s.goal.name
@@ -713,7 +714,9 @@ function refresh(){
     }
     $('objective').textContent=b.ended?'Secure the gold sector before time runs out.':
       'Contest '+s.goal.name+' and keep Sable afloat. Hold the sector when '+b.rival+' goes down.'
-    $('report').textContent=incidentText(b.report)
+    const initialOuter=b.bluewater&&b.traffic.diverted&&b.report==='Return route changed to '+s.goal.name+'.'&&
+      inputs[0]?.[2]%2===1&&!inputs.some(row=>row[1]==='divert')
+    $('report').textContent=initialOuter?'Outer reach selected · Hold unlocks after step 1.':incidentText(b.report)
     const line=$('race')
     line.hidden=!b.race||b.sunk
     if(!line.hidden){
@@ -894,8 +897,10 @@ function routeOrders(b,projection){
   $('objective').textContent=detail
   $('liveLeg').querySelector('p').textContent=detail
   $('eta').textContent=onStation?(offDepth?'Outside depth range':'On station'):!s.targetSpeed?(s.speed>0?'Slowing':'Stopped'):b.waypoint?.stop?(projection.stoppedAt?'At rest '+clock(s.time+projection.stoppedAt):'No stop by deadline'):projection.arrival?'ETA '+clock((s.single?s.time:0)+projection.arrival):b.bluewater?(b.guided?'Late at this speed':s.single?'No ETA':'Manual helm'):b.assigned?(s.deadline-s.time>360?'No entry in 6 min':b.guided?'Too late at current speed':'No entry before deadline'):s.deadline-s.time<=360?'No entry by relief':'No entry in 6 min'
-  if(b.waypoint?.stop&&projection.stoppedAt&&!onStation)
+  if(b.waypoint?.stop&&projection.stoppedAt&&!onStation){
+    $('rangeGoal').textContent=''
     $('range').textContent=projection.stopDistance+' m '+projection.stopSide+' of W1'
+  }
   $('progress').hidden=g.level!==undefined
   const text=s.repairing?'Repairing · '+s.repairing+' s':
     onStation?stopped?(offDepth?'Holding position':'On station'):'Order stop':
@@ -1259,16 +1264,26 @@ const actions={
     refresh()
   },
   campaign,returnLine:campaign,periods,inspectHull,
+  quickCrossing:()=>{
+    const seed=crypto.getRandomValues(new Uint32Array(1))[0]%1000000
+    actions.single(seed,true,0,true,'crossing',undefined,true)
+  },
   ocean:()=>actions.single(1987,false,0,true,'ocean'),
   shuffleBattle:()=>actions.single(crypto.getRandomValues(new Uint32Array(1))[0],false,0,true,s.battle.civilianCrossing?'crossing':s.battle.bluewater?'ocean':true),
   planner:()=>chooseEncounter(show,actions.single),
-  single:(seed=1987,outer=false,watch=0,planned=true,offshore=true,helm)=>{
+  single:(seed=1987,outer=false,watch=0,planned=true,offshore=true,helm,chartStart=false)=>{
     const state=startEncounter(seed,outer,watch,planned,offshore,helm)
     inset=true
     start(state)
     if(offshore)inputs.push([0,state.battle.civilianCrossing?'crossing':state.battle.bluewater?'ocean':'offshore',watch*2+Number(outer)])
     else if(planned&&(seed!==1987||outer||watch||helm))inputs.push([0,'plan',watch*2+Number(outer)])
     if(helm)inputs[0].push(helm)
+    if(chartStart){
+      paused=true
+      stopReason='Crossing #'+seed+' · Outer reach · Space to start'
+      refresh()
+      return
+    }
     return actions.external()
   },
   enterPeriod:()=>{theatre=board(period);showTheatre()},
