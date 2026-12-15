@@ -1,5 +1,7 @@
 # Open risks
 
+- [0.208](COMPARE208.md) The comparison uses more chart width. Long patrol projections add synchronous cost when opening Q. Player comprehension still needs testing.
+
 - [0.207](SHUTTLE207.md) One recurring service uses common timings across regions. General vessel separation remains unverified. The original approach can show At anchor before the boat stops.
 
 - [0.206](FOCUS206.md) Neutral focus addresses accidental booking. The comparison footer can still obscure explanatory text until scrolled. The chart remains dense.

@@ -1,5 +1,7 @@
 # Test log · 14 December 2026
 
+**[0.208 · Exit comparison](COMPARE208.md)** · Matched desktop captures cover a normal offer and an active repair. Checked heading focus, keyboard dismissal, explicit booking and reload.
+
 **[0.207 · Puffin](SHUTTLE207.md)** · Compared 12 paired starts, a matched removal of pending cargo, independent movement, delayed departure, and restoration while under way.
 
 **[0.206 · Keyboard booking](FOCUS206.md)** · Reproduced accidental booking on 0.205 with both Enter and Space. Verified neutral focus in both dialogs and explicit booking after dismissal.
