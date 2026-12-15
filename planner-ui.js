@@ -1,3 +1,4 @@
+import {regionalChart} from './regional-chart.js'
 import {drawDeparture,featuredOcean,isWatch} from './ocean-choice.js'
 import './planner-duty.css'
 import {pilotTimes} from './return-pilot.js'
@@ -18,7 +19,7 @@ export function chooseEncounter(show,launch){
     ?{slot:true,outer:false,helm:'auto'}
     :{slot:false,outer:chosenOuter,helm:chosenHelm}
   show('Plan single battle',`<div id="planner">
-    <div class="planStamp">Norwegian Sea　/　1987
+    <div class="planStamp"><button id="areaMap" aria-expanded="false" aria-controls="areaSheet">Norwegian Sea · 1987 · Area chart</button>
       <span class="planScale" role="group" aria-label="Scenario">
         <span>Scenario</span>
         <button data-size="ocean">Open ocean</button>
@@ -26,6 +27,7 @@ export function chooseEncounter(show,launch){
         <button data-size="drill">Coastal drill</button>
       </span>
     </div>
+    <div id="areaSheet" hidden></div>
     <div id="planDuty" hidden>
       <div class="planOptions" role="group" aria-label="Assignment" aria-describedby="dutyNote">
         <button data-duty="crossing">Standard</button>
@@ -75,6 +77,29 @@ export function chooseEncounter(show,launch){
   const root=document.getElementById('planner')
   const get=q=>root.querySelector(q)
   const field=get('#encounterNumber'),go=get('[data-act=launchPlan]')
+  const map=get('#areaMap'),sheet=get('#areaSheet')
+  let planTitle
+  map.onclick=()=>{
+    const opening=sheet.hidden
+    sheet.hidden=!opening
+    map.setAttribute('aria-expanded',String(opening))
+    map.textContent=opening?'← Return to plan':'Norwegian Sea · 1987 · Area chart'
+    if(opening){
+      planTitle=root.previousElementSibling.textContent
+      root.previousElementSibling.textContent='Regional depth atlas'
+      regionalChart(sheet,size==='ocean'&&kelda?1:0)
+    }else{
+      root.previousElementSibling.textContent=planTitle
+      sheet.replaceChildren()
+    }
+    map.focus()
+  }
+  root.onkeydown=e=>{
+    if(e.key==='Escape'&&!sheet.hidden){
+      e.preventDefault()
+      map.click()
+    }
+  }
   function update(commit=true){
     const {slot,outer,helm}=departure()
     get('[data-helm=manual]').disabled=slot

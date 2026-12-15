@@ -1,0 +1,22 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "be2bf98490da763c73816244ecd56d92cb1acc840ab7c342b5b46c892b6b3a60",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "planner",
+    "sheet-2",
+    "sheet-0",
+    "sheet-1",
+    "sheet-3",
+    "kelda",
+    "region-0",
+    "region-1",
+    "region-2",
+    "region-3",
+    "underway"
+  ],
+  "errors": []
+}

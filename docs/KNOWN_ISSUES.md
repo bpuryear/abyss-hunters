@@ -1,5 +1,7 @@
 # Open risks
 
+- 0.162 uses generalized modern depth bands on regional maps only. The departure stays in Norway when browsing other sheets. Local seabeds remain fictional. Imported signed grids need verified provenance, coverage and shallow-water collision handling before gameplay use.
+
 - 0.161 monitors Sable only in pressure-enabled Open ocean sessions. Captions describe current conditions. Brief events between frames at high compression may be missed. The panel can obscure chart symbols on either side. Use the arrow or U. Audio recognition and comfort on real speakers remain unverified.
 
 - 0.160 adds surface flow to the three civilian convoy members in ordinary Open ocean starts. Anchoring, port and traffic holds cancel drift during braking. Currents are spatially uniform. Other ships still have their previous movement rules. The ground marker is an instantaneous reading, not a route prediction.

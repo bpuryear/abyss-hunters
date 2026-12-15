@@ -1,3 +1,4 @@
+import {depthBands} from './depth-bands.js'
 // 180 × 130 km local charts. The outer screen bounds are crop lines, not coasts.
 const fmt=n=>Math.round(n*100)/100
 const xy=([x,y])=>fmt(270+x*3)+' '+fmt(195-y*3)
@@ -56,14 +57,12 @@ function rose(lat){
   </g>`
 }
 
-export function atlas(rings,region){
+export function atlas(rings,region,index){
   const {lat,lon}=region
   const id='atlas'+Math.round(lat*1000)+'x'+Math.round(lon*1000)
   const {solid,line}=shore(rings)
   const name=safe(region.name)
   const year=safe(region.year)
-  const contours=[[50,'#294e50'],[37,'#30585a'],[26,'#375e5c'],[17,'#426967'],[10,'#547874'],[5,'#8b9f90']]
-    .map(([width,color])=>`<use href="#${id}shore" stroke-width="${width}" stroke="${color}"/>`).join('')
   return `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${name} · ${year}" viewBox="0 0 540 390" style="display:block;width:100%;height:auto;max-width:none" font-family="'IBM Plex Mono',monospace">
   <defs>
     <path id="${id}land" d="${solid}"/>
@@ -77,8 +76,8 @@ export function atlas(rings,region){
       <feColorMatrix type="saturate" values="0"/>
     </filter>
   </defs>
-  <rect width="540" height="390" fill="#203f44"/>
-  ${contours}
+  <rect width="540" height="390" fill="#787879"/>
+  <image href="${depthBands[index]}" width="540" height="390"/>
   <use href="#${id}land" fill="#dfd4ae"/>
   <g clip-path="url(#${id}clip)">
     <use href="#${id}shore" stroke="#b39b70" stroke-width="32" opacity=".27"/>

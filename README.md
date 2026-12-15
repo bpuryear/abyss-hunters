@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.162 · [Regional depth atlas](docs/GEOGRAPHY.md)** · Scenario setup → Norwegian Sea · 1987 · Area chart. Compare four regional charts. Escape restores the plan. Modern Natural Earth bands provide context only. Local depths remain simulated.
+
 **0.161 · [Boat sounds](docs/gap51/listening161.md)** · In Open ocean press U to emphasize the hull, machinery or water. Watch stress, leaks and pumping while keeping the helm. The arrow switches sides. Escape closes the monitor and restores the mix.
 
 **0.160 · [Civilian motion](docs/gap51/surface160.md)** · Start Open ocean. Press V for the chart and I for the convoy. Select a ship to compare heading, track and current. Live report follows its motion without moving the camera. Sable’s blue compass diamond marks course over ground.

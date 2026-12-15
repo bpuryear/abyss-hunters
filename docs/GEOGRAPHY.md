@@ -13,9 +13,9 @@ For each 180 × 130 km frame, GDAL rasterizes the marine polygons in ascending d
 | Frame | Cells in disagreement out of 374,400 | Deepest band present |
 |---|---:|---|
 | Reykjanes | 202 | 200–1,000 m |
-| Mindanao | 464 | 6,000–7,000 m |
-| Norway | 1,425 | 3,000–4,000 m |
-| Sicily | 250 | 4,000–5,000 m |
+| Mindanao | 464 | 5,000–6,000 m |
+| Norway | 1,425 | 2,000–3,000 m |
+| Sicily | 250 | 3,000–4,000 m |
 
 The lowest band covers an entire 0–200 m interval. Picking a midpoint would assign the same depth to a beach and much of the shelf. Use these polygons for orientation only.
 
@@ -46,3 +46,24 @@ node tools/geography/check.mjs /tmp/atlas.html
 ```
 
 The browser test loads the HTML contents offline, switches all four regions, verifies centre and cursor changes, checks for gross mask errors and confirms that highlighting changes canvas pixels. Direct file navigation was blocked by managed Chromium. No hardware benchmark or hydrographic accuracy claim.
+
+## In-game regional atlas · 0.162
+
+Open **Scenario setup → Norwegian Sea · 1987 · Area chart**. The planner keeps the local route sheet as its default. Browse the four regions and return with Escape or Return to plan. Only Norway has a departure here. A gold dot marks its position. Viewing another chart leaves the starting area and current orders unchanged.
+
+The [previous register](evidence/core162/baseline/region-2.jpg) shaded the sea using parallel strokes around land. The [updated register](evidence/core162/region-2.jpg) uses generalized bands beneath the existing shoreline. Separate [Norway](evidence/core162/sheet-2.jpg), [Iceland](evidence/core162/sheet-0.jpg), [Philippines](evidence/core162/sheet-1.jpg) and [Italy](evidence/core162/sheet-3.jpg) sheets give an explicit key. Grey is missing coverage. Depth bands are modern even when the chart shows a historical game year.
+
+[Upstream metadata](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/10m_physical/ne_10m_bathymetry_all/ne_10m_bathymetry_K_200.README.html) identifies SRTM Plus, deliberate buffering of the 200 m band and generalization on steep slopes. These bands have no role in local terrain, pressure, grounding or saved games. Rendered colour data reuses the original compressed grayscale rows with a palette and transparent index zero. Run `node tools/geography/depth-bands.mjs` from the project root with Node 22.2+ to regenerate from the offline atlas.
+
+Review found the planner year missing and a Norwegian mission title above foreign reference maps. The revision restores the year and separates the atlas heading. Comparing exact pixel counts exposed one unused deeper category on the Philippines, Norway and Italy keys. The table above and keys now match the raster. Run `npm run offline` and `node tools/area162.mjs` for the [browser trace](evidence/core162/report.json). It checks the palette histogram, heading restoration, departure changes, retained selections and a launch through the controls.
+
+### Signed grid import
+
+Run `/usr/bin/python3 -B tools/geography/test_signed_grid.py` for synthetic coverage. The [importer](../tools/geography/signed_grid.py) accepts one self-contained GeoTIFF with a two-dimensional horizontal CRS and unscaled positive-up metres. Supply the verified edition and vertical datum explicitly. It records them without converting heights or verifying the labels. Explicit NoData is required unless the caller has verified all cells and passes `--all-valid`.
+
+```sh
+/usr/bin/python3 tools/geography/signed_grid.py "$SOURCE" /tmp/norway.tif norway \
+  --edition "$EDITION" --datum "$DATUM" --spacing 500
+```
+
+The output retains negative depths, land heights, true zeros and missing cells separately. Nearest-neighbour sampling preserves input values but can miss features smaller than a cell. The 500 m spacing controls output dimensions only. A validation run on the legacy 20 arcminute sample produced 360 × 260 cells ranging from −2,687.438 to +768.312 m. Its unknown edition and vertical datum preclude gameplay use. No grid is included or activated in this build.

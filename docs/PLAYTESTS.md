@@ -2034,3 +2034,7 @@ A second simulation probe used 128 new Sealed starts. Among 62 eligible, the var
 ## 0.161 · Listening to the boat
 
 [Sound and control evidence](gap51/listening161.md). All 795 tests passed. Production build and standalone passed with zero external requests and no script errors in the standalone check. Chromium compared 0.160 against 0.161 at [1152 × 720](evidence/core161/ui/narrow.json), [1280 × 720](evidence/core161/ui/report.json) and [1440 × 900](evidence/core161/ui/wide.json). Clock, depth, clearance, limit and stress matched at all four checkpoints. The narrow toolbar initially overflowed by 39 pixels. All three widths passed after adjustment. Dialog visibility, docking, mix selection, leak and pump captions passed. Human listening and M2 performance remain unverified.
+
+## 0.162 · Regional depth atlas
+
+[Chart study and limitations](GEOGRAPHY.md). All 795 Node cases and three GDAL importer tests passed. Production build and standalone succeeded with zero external requests or script errors in the standalone check. Browser runs at [1280 × 720](evidence/core162/report.json) and [1440 × 900](evidence/core162/wide.json) exercised region tabs, exact band counts, both departure markers, heading and option restoration, historical registers and launching a patrol. Independent review caught the year and heading regression. A pixel count check led to trimming unused legend entries. No performance or real-world depth accuracy claim.
