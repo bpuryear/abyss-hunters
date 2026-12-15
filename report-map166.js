@@ -7,15 +7,18 @@ const papers={
 }
 
 // This chart reads only the crew's written snapshots and Sable's own position.
-// Keep a shared scale for the station tabs, even when one page is empty.
-export function drawReportMap(canvas,s,station,selectedId){
+// Scale once against the whole written log, independent of station or cursor.
+export function drawReportMap(canvas,s,station,selectedId,atTime=s.time){
   const c=canvas.getContext('2d'),w=canvas.width,h=canvas.height
   const cx=w/2,cy=h/2
   const [edge,centre,ink]=papers[station]??papers.all
-  const span=(s.battle.reports166??[]).reduce((v,r)=>Math.max(v,
+  const reports=s.battle.reports166??[]
+  const earlier=atTime<s.time
+  const view={time:atTime,battle:{reports166:reports.filter(r=>r.time<=atTime)}}
+  const span=reports.reduce((v,r)=>Math.max(v,
     Math.abs(r.x-s.x)/(cx-30),Math.abs(r.y-s.y)/(cy-50)),100)
   const metres=Math.ceil(span/25)*25
-  const points=reportRows(s,station).map(r=>({
+  const points=reportRows(view,station).map(r=>({
     id:r.id,x:Math.round(cx+(r.x-s.x)/metres),y:Math.round(cy-(r.y-s.y)/metres),r
   }))
   c.save()
@@ -67,20 +70,21 @@ export function drawReportMap(canvas,s,station,selectedId){
   c.beginPath()
   c.arc(cx,cy,8,0,Math.PI*2)
   c.stroke()
-  c.fillText('SABLE',cx,cy+21)
+  const own=earlier?'SABLE NOW':'SABLE'
+  c.fillText(own,cx,cy+21)
   if(!points.length){
     c.fillStyle='#daebe7'
     c.fillText('No reports yet',cx,cy+67)
   }
 
   // Reserve symbols before placing labels. Give the selected entry first pick.
-  const blocks=[[cx,cy+8,26,21],...points.map(p=>[p.x,p.y,11,11])]
+  const blocks=[[cx,cy+8,c.measureText(own).width/2+7,21],...points.map(p=>[p.x,p.y,11,11])]
   const ordered=points.slice().sort((a,b)=>Number(b.id===selectedId)-Number(a.id===selectedId))
   const labels=[]
   for(const {id,x,y,r} of ordered){
     const text=r.name.toUpperCase()+(r.expired?' · EXPIRED':'')
     const half=Math.ceil(c.measureText(text).width/2)+5
-    const color=id===selectedId?'#ffd28b':r.expired?'#aebfc0':ink
+    const color=r.expired?'#aebfc0':id===selectedId?'#ffd28b':ink
     for(const dy of [0,-25,25,-50,50,-75,75]){
       const top=y+dy
       if(top<43||top>h-43)continue
@@ -101,8 +105,11 @@ export function drawReportMap(canvas,s,station,selectedId){
   }
   for(const {id,x,y,r} of ordered.slice().reverse()){
     const active=id===selectedId
-    c.strokeStyle=active?'#ffd28b':r.expired?'#aebfc0':ink
-    if(active)c.strokeRect(x-10.5,y-10.5,21,21)
+    if(active){
+      c.strokeStyle='#ffd28b'
+      c.strokeRect(x-10.5,y-10.5,21,21)
+    }
+    c.strokeStyle=r.expired?'#aebfc0':active?'#ffd28b':ink
     c.beginPath()
     c.moveTo(x,y-7)
     c.lineTo(x+7,y)

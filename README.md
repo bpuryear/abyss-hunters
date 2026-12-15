@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.167 · [Contact history](docs/HISTORY167.md)** · Open Contact log and select a report time, or drag the slider. Now returns to current reports. The patrol clock stays paused during review.
+
 **0.166 · [Contact log](docs/CONTACT_LOG.md)** · In a new Open ocean patrol, choose a watch station, run for 12 game seconds and open Contact log. Q compares East exit and West exit. Home restores Sable’s camera.
 
 **0.164 · [Regional sandbox](docs/REGIONAL_SANDBOX.md)** · Open ocean starts off Norway. In Scenario setup choose Standard battle → Area chart → a region → Use. Command Sable and press Home to return from observing a ship. Choose a watch station for a 12-second report. Tracks expire after three game minutes.

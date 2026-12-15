@@ -1,0 +1,43 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "bd767b9f0d0a05dd2b63ba4d58c544815a82cbd605abf665a5965e3cc46cb1f0",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "departure",
+    "first",
+    "radar",
+    "expired",
+    "combined",
+    "sonar"
+  ],
+  "errors": [],
+  "first": {
+    "clock": "00:12 / 22:00",
+    "row": "Petrel\n00:12\nRadar · Just in\n03:00 left",
+    "desk": "All\nSonar\nRadar\nPeriscope\nVisual\nSABLE   /   00:12   ·   PAUSED\nReturn to patrol\nPetrel\n00:12\nRadar · Just in\n03:00 left\nPetrel · Report history\n00:12 Radar\nChoose a station to request a report."
+  },
+  "radar": {
+    "clock": "00:12 / 22:00",
+    "row": "Petrel\n00:12\nRadar · Just in\n03:00 left",
+    "desk": "All\nSonar\nRadar\nPeriscope\nVisual\nSABLE   /   00:12   ·   PAUSED\nReturn to patrol\nPetrel\n00:12\nRadar · Just in\n03:00 left\nPetrel · Report history\n00:12 Radar\nRequest Radar · 12 s"
+  },
+  "expired": {
+    "clock": "03:24 / 22:00",
+    "row": "Petrel\n00:12\nRadar · 03:12 ago\nExpired",
+    "desk": "All\nSonar\nRadar\nPeriscope\nVisual\nSABLE   /   03:24   ·   PAUSED\nReturn to patrol\nNow · 03:24\nEarlier\nLater\nNow\nPetrel\n00:12\nRadar · 03:12 ago\nExpired\nPetrel · Report history\n00:12 Radar\nChoose a station to request a report."
+  },
+  "combined": {
+    "clock": "03:36 / 22:00",
+    "row": "Kelda\n03:36\nSonar · Just in\n03:00 left / Petrel\n00:12\nRadar · 03:24 ago\nExpired",
+    "desk": "All\nSonar\nRadar\nPeriscope\nVisual\nSABLE   /   03:36   ·   PAUSED\nReturn to patrol\nNow · 03:36\nEarlier\nLater\nNow\nKelda\n03:36\nSonar · Just in\n03:00 left\nPetrel\n00:12\nRadar · 03:24 ago\nExpired\nKelda · Report history\n03:36 Sonar\nChoose a station to request a report."
+  },
+  "sonar": {
+    "clock": "03:36 / 22:00",
+    "row": "Kelda\n03:36\nSonar · Just in\n03:00 left",
+    "desk": "All\nSonar\nRadar\nPeriscope\nVisual\nSABLE   /   03:36   ·   PAUSED\nReturn to patrol\nNow · 03:36\nEarlier\nLater\nNow\nKelda\n03:36\nSonar · Just in\n03:00 left\nKelda · Report history\n03:36 Sonar\nRequest Sonar · 12 s"
+  },
+  "passed": true
+}

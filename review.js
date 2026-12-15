@@ -38,6 +38,7 @@ export function reviewFrame(s){
   return {time:s.time,speed:s.speed,heading:Math.round(s.heading)%360,x:s.x,y:s.y,gx:g.x,gy:g.y,radius:g.radius,alternate:!!b.traffic.diverted,
     routeReset:b.holdResetAt===s.time-1,trafficClosed:!!blocked(s),
     ternClosed:escortAt(watchView(s),b.traffic.diverted?'alternate':'main'),
+    ...(b.reports166?{alternateExit:b.traffic.alternate.name}:{}),
     gate:g.name,hold:b.plan.seconds,required:g.hold,passage:returnState(s),secure:b.secured||0,
     ...(pilotOffer(s)?{pilotBaseline:[pilotOutlook(s,false),pilotOutlook(s,true)]}:{}),
     ...(b.duty?.boarding?{boarding:b.duty.boarding}:{}),
@@ -72,8 +73,8 @@ export function holdLosses(frames){
     if(route)facts.push(prev.alternate===f.alternate?'Route changed and restored':'Route changed to '+f.gate)
     else{
       if(f.passage==='Closed'){
-        if(f.trafficClosed)facts.push(f.alternate&&f.outerTraffic?f.outerTraffic+' in passage':'Transit traffic')
-        else facts.push('Passage closed')
+        if(f.trafficClosed)facts.push(f.alternate&&f.outerTraffic?f.outerTraffic+' in '+(f.alternateExit||'passage'):'Transit traffic')
+        else facts.push(f.alternateExit?f.gate+' closed':'Passage closed')
       }
       const outside=Math.ceil(Math.hypot(f.gx-f.x,f.gy-f.y)-f.radius)
       if(outside>0)facts.push(outside+' m outside circle')
@@ -150,6 +151,12 @@ export function outcomeLine(s,frames){
   if(!last.secure&&last.watchAt!=null)return 'Arrival watch failed. Kelda did not deliver to East Quay. No withdrawal was ordered.'
   if(!last.secure&&last.cargo==='Delivered')return 'Kelda delivered to East Quay. No withdrawal was ordered.'
   if(!last.secure&&last.cargo==='Diverted')return 'Kelda diverted. No report was filed and Sable did not return.'
+  if(s.battle.reports166){
+    if(!last.secure)return 'Time ran out before the '+s.battle.rival+' objective was complete. Sable could not exit.'
+    if(last.passage==='Closed')return last.gate+' was closed when time ran out. The exit timer reset.'
+    if(last.passage.endsWith('outside'))return 'Sable finished '+last.passage+' the '+last.gate+'.'
+    return 'Sable stayed in the '+last.gate+' for '+last.hold+' of the required '+last.required+' seconds.'
+  }
   if(!last.secure)return 'The '+s.battle.rival+' objective remained incomplete. Time in the return circle could not count.'
   if(last.passage==='Closed')return last.gate+' was closed when time ran out. A closure resets the hold.'
   if(last.passage.endsWith('outside'))return 'Sable finished '+last.passage+' the return circle.'
@@ -181,7 +188,7 @@ export function reviewMarkup(s,frames,departure=''){
   }
   const best=frames.reduce((a,f)=>f.alternate===last.alternate&&f.hold>a.hold?f:a,last)
   const assignment=last.withdrawnAt!=null?'Abandoned · '+clock(last.withdrawnAt):handed?'Surrendered · '+clock(handed):last.secure?'Complete · '+clock(last.secure):'Incomplete'
-  const passage=won||last.returned||b.duty?.returned?'Clear · '+clock(last.time):!unlocked(b)?'Locked':'Best hold · '+best.hold+'/'+best.required+' s'
+  const passage=won||last.returned||b.duty?.returned?'Clear · '+clock(last.time):!unlocked(b)?(b.reports166?'Unavailable':'Locked'):(b.reports166?'Best time inside · ':'Best hold · ')+best.hold+'/'+best.required+' s'
   return `<section id="review">
     <div class="reviewHead">${regions[b.relief164??2].name} &nbsp; / &nbsp; Sable &nbsp; / &nbsp; ${s.battle.c.seed}${b.cargo?' · Broken convoy':departure?' · '+departure:''}<span>${clock(s.time)} of ${clock(s.deadline)}</span></div>
     <p><strong>Final · ${clock(last.time)}</strong> <span id="reason"></span></p>
@@ -195,7 +202,7 @@ export function reviewMarkup(s,frames,departure=''){
         ${detail}${comparison}
         </section>
         <section id="reviewCrew" hidden></section>
-        <h3>Watch log <button id="waitJump" hidden title="Jump to the longest wait inside a closed passage"></button></h3>
+        <h3>Watch log <button id="waitJump" hidden title="Jump to the longest wait inside a closed ${b.reports166?'exit':'passage'}"></button></h3>
         <div id="reviewLog"></div>
       </div>
     </div>
@@ -288,9 +295,12 @@ export function bindReview(panel,frames,retry){
     const changed=following&&f.alternate!==following.alternate
     if(changed)notes.push('You chose '+following.gate)
     if(prev)f.completed.forEach((done,j)=>{if(done&&!prev.completed[j])notes.push(workrooms[j]+' complete')})
-    if(f.outerTraffic&&!prev?.outerTraffic)notes.push(f.outerTraffic+' entering Outer reach')
+    const alternate=f.alternateExit||'Outer reach'
+    if(f.outerTraffic&&!prev?.outerTraffic)notes.push(f.outerTraffic+' entering '+alternate)
     if(!f.outerTraffic&&prev?.outerTraffic)notes.push(
-      f.alternate&&f.passage==='Closed'&&!f.trafficClosed?(f.ternClosed?'Convoy clear · Tern holds Outer reach':'Convoy clear · Outer reach closed'):'Convoy traffic clear of Outer reach')
+      f.alternate&&f.passage==='Closed'&&!f.trafficClosed?
+        'Convoy clear · '+(f.ternClosed?'Tern holds '+alternate:alternate+' closed'):
+        'Convoy traffic clear of '+alternate)
     const exit=exits.get(i),wait=starts.get(i)
     if(exit){
       const left=exit.gate!==f.gate||Math.hypot(f.x-f.gx,f.y-f.gy)>f.radius
@@ -352,7 +362,7 @@ export function bindReview(panel,frames,retry){
     slider.setAttribute('aria-valuetext',clock(f.time))
     get('reviewChart').innerHTML=coursePlot(frames,i)
     const loss=byIndex.get(i)
-    const passage=loss?.route?loss.seconds+' s → 0 s':f.passage==='Locked'?'Hold locked':f.passage
+    const passage=loss?.route?loss.seconds+' s → 0 s':f.passage==='Locked'?(f.alternateExit?'Objective incomplete':'Hold locked'):f.passage
     const fields=[(beforeOrders?'Before orders · ':f.cargo||f.withdrawnAt!=null?'Recorded · ':'Selected · ')+clock(f.time),f.depth+' m','Water '+f.water+'%'+(f.trend==='Dry'||f.trend==='Lost'?'':' · '+f.trend),f.status==='All clear'?'Hull clear':f.status,f.stationRange!=null&&(!f.secure||f.time<=f.secure)?f.stationRange+' m from start':f.gate+' · '+passage]
     get('reviewReadout').replaceChildren(...fields.map(value=>{
       const field=document.createElement('span')

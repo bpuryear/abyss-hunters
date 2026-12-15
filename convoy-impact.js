@@ -13,6 +13,12 @@ export function convoyImpact(s){
   if(!b?.civilianCrossing)return ''
   const g=b.convoy,t=b.traffic
   const occupant=convoyAtOuter(s)
+  if(b.reports166){
+    const exit=t.alternate.name
+    if(occupant)return occupant.name+' in '+exit+(t.diverted?' · Exit closed.':'.')
+    if(b.plan.seconds&&t.diverted)return 'A convoy entering '+exit+' restarts the timer.'
+    return exit+' · No convoy inside.'
+  }
   const blocked=occupant&&t.diverted?occupant.name+' in Outer · Hold blocked.':''
   if(b.cargo?.reservedLane){
     const terms=pilotReservation(b)+'.\n'+pilotTimes(t)

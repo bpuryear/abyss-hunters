@@ -1,0 +1,27 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "bd767b9f0d0a05dd2b63ba4d58c544815a82cbd605abf665a5965e3cc46cb1f0",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "mid",
+    "late",
+    "end"
+  ],
+  "errors": [],
+  "mid": {
+    "clock": "07:28 / 22:00",
+    "text": "Chart\nExternal\nPanel\nCombat [C]\nDamage [D]\nMain · Ready\nSupport available\nCrew 60s left\nListen [U]\nBrief\n07:28 / 22:00\nNext event\n1×\n2×\n4×\n8×\n16×\n32×\nAdd waypoint\nConvoy [I]\nCoast\nPatrol\nHull scale\n+\n−\nYour boat · Sable\nClick to steer · Drag to pan · Scroll to zoom\nPATROL ORDERS\nSTEP 1 OF 2\nNorwegian Sea\n\nHunt Petrel. Then stay in the West exit for 12 s.\n\nSable · Auto helm · West\n16 kn set\nWest exit · 5.52 km\nFlooding risk\nRelease helm assistance\nSable · Watch\n12 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nChoose a station for a report\nTransit\nRoyal Viking Star\n4.11 km\nSable hit. Helm damaged · slow turns.\nSelect a contact\nSable hit. Helm damaged · slow turns. Flooding.\nWATCH LOG\n＋\nSABLE · HULL\nLEAKING\nLeaking · slow turns\nDrive\nHelm !\nTrim\nWater !\nHelm · restore normal turns\nPump · 4 kn max\n0% water in 60s\nRepair · 60s stop\nSealed · 0% water\nAMMO · 6\nDrift × 3\nTORPEDOES\n6 aboard\nEvent cuts · Off\nEAST EXIT\nTraffic 12:58–14:32\n◆ WEST EXIT · STEP 2\nFinish objective first\nCompare exits [Q]\nN\nE\nS\nW\nHEADING\n341°\nSet 341°\n−\nN\nE\nS\nW\nN\n+\nSable · Auto helm · West\nGround 341° · 17.2 kn\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nCurrent to N 341° · 1.2 kn\nClear 93m\nLimit 165m\nStress 0%\nSABLE · HULL\nLeaking\nWater 12% · Rising\nPump · 4 kn\nRepair · 2 left"
+  },
+  "late": {
+    "clock": "13:52 / 22:00",
+    "text": "Chart\nExternal\nPanel\nCombat [C]\nDamage [D]\nMain · Ready\nSupport unavailable\nCrew 60s left\nListen [U]\nBrief\n13:52 / 22:00\nNext event\n1×\n2×\n4×\n8×\n16×\n32×\nAdd waypoint\nConvoy [I]\nCoast\nPatrol\nHull scale\n+\n−\nYour boat · Sable\nClick to steer · Drag to pan · Scroll to zoom\nPATROL ORDERS\nSTEP 1 OF 2\nNorwegian Sea\n\nHunt Petrel. Then stay in the West exit for 12 s.\n\nSable · Auto helm · West\n16 kn set\nWest exit · 2.13 km\nFlooding risk\nRelease helm assistance\nSable · Watch\n12 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nChoose a station for a report\nTransit\nRoyal Viking Star\n4.82 km\nSable hit. Trim damaged · depth locked.\nSelect a contact\nSable hit. Trim damaged · depth locked. Flooding.\nWATCH LOG\n＋\nSABLE · HULL\nCRITICAL\nCritical · slow turns · depth locked\nDrive\nHelm !\nTrim !\nWater !\nHelm · restore normal turns\nRepair priority\nCrew choice\nDrive\nHelm\nTrim\nPump · 4 kn max\n88% water in 60s\nRepair · 60s stop\n68% water in 60s\nAMMO · 6\nDrift × 3\nTORPEDOES\n6 aboard\nEvent cuts · Off\nEAST EXIT\nClosed · 00:40 left\n◆ WEST EXIT · STEP 2\nClear now · Bergen approaching\nCompare exits [Q]\nN\nE\nS\nW\nHEADING\n341°\nSet 341°\n−\nN\nE\nS\nW\nN\n+\nSable · Auto helm · West\nGround 341° · 17.2 kn\nCompact · H\nSPEED\n16 kn\nSet 16 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nLocked\n−\n0\n50\n100\n150\n200\n+\nCurrent to N 341° · 1.2 kn\nClear 106m\nLimit 165m\nStress 0%\nSABLE · HULL\nCritical\nWater 88% Rising · Breach fatal\nPump · 4 kn\nRepair · 2 left"
+  },
+  "end": {
+    "clock": "14:15 / 22:00",
+    "text": "Sable lost\nNORWEGIAN SEA   /   SABLE   /   1987 · OPEN OCEAN · WEST EXIT\n14:15 OF 22:00\n\nFINAL · 14:15 Flooding overwhelmed Sable.\n\nN\nStart\nEnd\nSelected\nReturn\n2 km\nMISSION RECORD\nCrew record\n01   Petrel\nIncomplete\n02   West exit\nUnavailable\nRepair kits left\n2\nWATCH LOG\n00:00   Under way · You chose West exit\n02:12   Bergen reports engine trouble.\n03:33   Fjord leaves for pilot · Puffin stays with Bergen.\n05:33   Bergen reports engine trouble cleared.\n06:15   Helm breach\n13:15   Trim breach\n14:15   Lost\nSelected · 14:15\n38 m\nWater 100%\nLost\nWest exit · Objective incomplete\n‹ Previous event\nNext event ›\n\nNew battle keeps your original exit, helm and crew settings.\n\nRestart from 00:00\nRetry from log\nNew battle\nBroken convoy\nSealed watch\nTitle screen"
+  },
+  "passed": true
+}

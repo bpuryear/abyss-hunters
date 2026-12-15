@@ -18,3 +18,16 @@
 #reportDesk footer button{flex:none}
 #game #battle #surveyStations #openReports{flex:0 0 auto;color:#ade7dd;padding:3px 7px;margin:0}
 #game #battle #surveyStations button[hidden],#reportDesk button[hidden]{display:none}
+#reportTime:not([hidden]){display:flex;align-items:center;gap:8px;margin-top:10px}
+#reportTime output{font:600 13px var(--mono);min-width:134px;color:#a9f1de}
+#reportTime input{flex:1;accent-color:#8bdac6;cursor:pointer}
+#reportDesk.past #reportTime input{accent-color:#efbd79}
+#reportDesk.past #reportTime output{color:#efbd79}
+#reportTime button{font-size:13px;padding:5px 10px}
+#reportTime button:disabled{opacity:.46}
+#reportTime #latestReport:enabled{color:#ffdb97;border-color:#ad9059}
+#reportDesk footer>div{min-width:0}
+#reportDesk #reportHistory{display:flex;overflow:auto;gap:4px}
+#reportHistory button{font:12px var(--mono);white-space:nowrap;padding:4px 7px}
+#reportDesk #requestHint{color:#b7caca;font-size:13px;flex:none}
+#reportRows button.expired strong{color:#b9c9ca}

@@ -81,6 +81,7 @@ function crewTable(s,crew){
   const repair=!s.repairs?'No kits.':span<60?'Repair exceeds limit.':
     'Repair uses 1 kit. '+(s.targetSpeed?'Assumes you reset '+s.targetSpeed+' kn at '+clock(s.time+60)+'.':'Speed stays at zero.')
   const rows=crew.map(({label,water,lossAt,entry,finish,unknown})=>{
+    if(s.battle.reports166&&!unlocked(s.battle))finish=undefined
     const fails=lossAt!==undefined&&(!finish||lossAt<=finish)
     const cells=fails?'<td colspan="2" class="late">Loss '+clock(lossAt)+'</td>':
       '<td>'+(entry==='No entry'?'—':entry==='On station'?'Inside':entry)+'</td><td>'+(finish?clock(finish):unknown?'?':'—')+'</td>'
@@ -94,6 +95,8 @@ function crewTable(s,crew){
 }
 
 export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,lossAt,crew},{paused=true,seeking=false,rate=1,reset}={}){
+  const exits=s.battle.reports166
+  const pending=exits&&!unlocked(s.battle)
   const showHolds=s.battle.duty?.handedAt||current.required!==alternate.required
   const entryDelta=alternate.eta-current.eta
   const finishDelta=alternate.finish-current.finish
@@ -137,7 +140,7 @@ export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,loss
     const {windows,unknown,delay}=schedule
     const pct=time=>100*Math.max(0,Math.min(1,(time-s.time)/Math.max(1,s.deadline-s.time)))
     const bars=windows.map(w=>'<i style="left:'+pct(w.start)+'%;width:'+(pct(w.end)-pct(w.start))+'%"></i>').join('')
-    const pin=finish?'<b style="left:'+pct(finish)+'%"></b>':''
+    const pin=!pending&&finish?'<b style="left:'+pct(finish)+'%"></b>':''
     const track='<span class="holdTrack" aria-hidden="true">'+bars+pin+'</span>'
     const convoy=windows.filter(w=>w.source==='Convoy')
     const notes=convoy.map(w=>'Convoy est. '+(w.start===s.time?'now':clock(w.start))+'–'+(w.end>s.deadline?'limit':clock(w.end)))
@@ -158,7 +161,7 @@ export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,loss
     }
     if(noWindow){
       if(!late&&entry!=='No entry')notes.push('No full hold on this course')
-    }else if(!unknown){
+    }else if(!unknown&&!pending){
       if(s.battle.civilianCrossing&&schedule.outer&&!convoy.length)notes.push('Convoy forecast · stays outside')
       const margin=s.deadline-finish
       if(lossAt<=finish)notes.push('◆ Hold after hull loss · '+clock(finish))
@@ -191,7 +194,6 @@ export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,loss
   const warning=held?'<p class="holdCost">Switching resets '+held+' s held. '+(s.goal.hold-held)+' s left if you stay inside while open.</p>':''
   const cap=limit.max<Math.max(s.targetSpeed,speed)?'<br><b class="late">'+limit.cause+' max '+limit.max+' kn</b>':''
   const command=held?'Auto helm · '+String(heading).padStart(3,'0')+'° · Order '+speed+' kn':'Switch order '+speed+'&nbsp;kn'
-  const exits=s.battle.reports166
   const resume=paused?'Esc keeps paused':seeking?'Esc resumes Next event':'Esc resumes '+rate+'×'
   return `<section id="passageReview">
     <header>Paused ${clock(s.time)} → Limit ${clock(s.deadline)}${held?' · mm:ss':''}${cap}</header>

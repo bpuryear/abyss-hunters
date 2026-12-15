@@ -595,7 +595,7 @@ export function forecast(s,previewPatch=false,samplePosition,restartSpeed,resume
     beginPatch({...boat,single:s.single,repairs:s.repairs,time:s.time,deadline:s.deadline,result:s.result})
   }
   const points=[]
-  let warning,arrival,trip,waypointArrival,wideBy,stop
+  let warning,arrival,trip,waypointArrival,wideBy,stop,interruption
   const horizon=b?.bluewater?s.deadline-s.time:b?Math.min(360,s.deadline-s.time):360
   for(let t=1;t<=horizon;t++){
     if(b?.strain)boat.time=s.time+t
@@ -608,11 +608,11 @@ export function forecast(s,previewPatch=false,samplePosition,restartSpeed,resume
         warning={x:boat.x,y:boat.y,t,name:grounded?'Seabed':'Hull stress',
           limit:grounded?Math.floor(boat.depth):waterColumn(boat).limit}
       }
-      if(!boat.hull)break
+      if(!boat.hull){interruption='Hull failure';break}
       if(b.strain){
         const team=boat.battle
         tickIntegrity(team.own,working,team.priority,team.pumping,team.pumpFocus)
-        if(team.own.water>=full)break
+        if(team.own.water>=full){interruption='Flooding risk';break}
         if(working&&!boat.repairing)delete team.priority
         if(team.patch?.remaining)advancePatch(team)
         if(team.support?.active>=0)tickSupport(boat)
@@ -643,5 +643,6 @@ export function forecast(s,previewPatch=false,samplePosition,restartSpeed,resume
     samplePosition?.(t,boat.x,boat.y)
     if(t<=360&&(t%5===0||t===horizon))points.push({x:boat.x,y:boat.y,t})
   }
-  return {points,warning,arrival,trip,waypointArrival,wideBy,...stop}
+  return {points,warning,arrival,trip,waypointArrival,wideBy,...stop,
+    ...(b?.reports166&&interruption&&!arrival?{interruption}:{})}
 }

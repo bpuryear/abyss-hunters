@@ -2054,3 +2054,7 @@ A current could pin the boat after a shore stop. Rolling the whole pose back blo
 ## 0.166 · Report history and exit labels
 
 [Interface review and reproduction](CONTACT_LOG.md). 855 Node tests passed. The production build and offline artifact ran. Scripted Chromium play verified the [Radar and Sonar tabs](evidence/core166/log/report.json), [camera ownership](evidence/core166/watch/report.json), [four regional launches](evidence/core166/regions/report.json) and [opening vocabulary](evidence/core166/words/report.json). Reviewed the [sampled playthrough](evidence/core166/patrol.mp4) on an accelerated clock. An early canvas obscured the roster. The corrected test checks corners for overlap. The first draft of the log made a selected expired contact look current. The revised marker is hollow and labelled EXPIRED, though the selection frame stays amber. The All tab could better explain how to request a new report. No competitor video or target hardware measurement.
+
+## 0.167 · Contact history and return review
+
+[Paired captures and replay checks](HISTORY167.md). 863 Node tests passed. The offline build ran without external requests. Four browser flows passed on the same artifact. The capacity fixture and replay sweep passed separately. The no-intervention patrol still ended in flooding at 14:15. The UI now reports the correct exit and interruption.

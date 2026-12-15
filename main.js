@@ -1149,7 +1149,7 @@ function routeOrders(b,projection){
   }
   $('objective').textContent=detail
   $('liveLeg').querySelector('p').textContent=detail
-  $('eta').textContent=onStation?(offDepth?'Outside depth range':'On station'):!s.targetSpeed?(s.speed>0?'Slowing':'Stopped'):b.waypoint?.stop?(projection.stoppedAt?'At rest '+clock(s.time+projection.stoppedAt):'No stop by deadline'):projection.arrival?'ETA '+clock((s.single?s.time:0)+projection.arrival):b.bluewater?(b.guided?'Late at this speed':s.single?'No ETA':'Manual helm'):b.assigned?(s.deadline-s.time>360?'No entry in 6 min':b.guided?'Too late at current speed':'No entry before deadline'):s.deadline-s.time<=360?'No entry by relief':'No entry in 6 min'
+  $('eta').textContent=onStation?(offDepth?'Outside depth range':'On station'):!s.targetSpeed?(s.speed>0?'Slowing':'Stopped'):b.waypoint?.stop?(projection.stoppedAt?'At rest '+clock(s.time+projection.stoppedAt):'No stop by deadline'):projection.arrival?'ETA '+clock((s.single?s.time:0)+projection.arrival):projection.interruption??(b.bluewater?(b.guided?'Late at this speed':s.single?'No ETA':'Manual helm'):b.assigned?(s.deadline-s.time>360?'No entry in 6 min':b.guided?'Too late at current speed':'No entry before deadline'):s.deadline-s.time<=360?'No entry by relief':'No entry in 6 min')
   if(b.pressure&&projection.warning&&!projection.arrival&&!onStation&&!projection.stoppedAt)
     $('eta').textContent=projection.warning.name
   if(b.current&&!s.speed&&!s.targetSpeed)$('eta').textContent=onStation?'Drifting inside':'Drifting'
@@ -1293,15 +1293,16 @@ function departure(state=s,journal=inputs){
   const code=planned?journal[0][2]:0
   const prefix=!planned&&state.battle.c.seed!==1987?'Classic timing · ':''
   const helm=planned&&journal[0][3]
-  if(state.battle.duty)return (state.battle.ocean112?'Open ocean · ':'')+state.battle.rival+' · '+(state.battle.reports166?(code%2?'West exit':'East exit'):code%2?'Outer reach':'North passage')+' · '+watches[Math.floor(code/2)].name
-  return prefix+(state.battle.kelda145?'Broken convoy · Kelda · ':state.battle.ocean110?'Open ocean · ':state.battle.civilianCrossing?(state.battle.variableConvoy?'Convoy crossing · ':'Convoy crossing (classic) · '):state.battle.bluewater?'Open ocean · ':'')+(state.battle.reports166?(code%2?'West exit':'East exit'):code%2?'Outer reach':'North passage')+' · '+watches[Math.floor(code/2)].name+(helm?' · '+helm+' helm':'')
+  if(state.battle.reports166)return 'Open ocean · '+(code%2?'West exit':'East exit')+' · '+watches[Math.floor(code/2)].name+(helm?' · '+helm+' helm':'')
+  if(state.battle.duty)return (state.battle.ocean112?'Open ocean · ':'')+state.battle.rival+' · '+(code%2?'Outer reach':'North passage')+' · '+watches[Math.floor(code/2)].name
+  return prefix+(state.battle.kelda145?'Broken convoy · Kelda · ':state.battle.ocean110?'Open ocean · ':state.battle.civilianCrossing?(state.battle.variableConvoy?'Convoy crossing · ':'Convoy crossing (classic) · '):state.battle.bluewater?'Open ocean · ':'')+(code%2?'Outer reach':'North passage')+' · '+watches[Math.floor(code/2)].name+(helm?' · '+helm+' helm':'')
 }
 function summary(){
   const won=s.result==='win'
   if(s.single){
-    show(s.battle.returned||s.battle.duty?.returned?'Sable returned':won?'Passage cleared':s.battle.duty&&!s.battle.secured&&s.time>=180?'Orders missed':s.hull?'Time expired':'Sable lost',
-      reviewMarkup(s,review,departure())+
-      (pilotCase?'<p class="nextBrief">Pilot transfer · #'+pilotCase+' · Retry at 10:43 to test another order. The other watch begins with the same pilot message.</p>':s.battle.cargo?.revisions?'<p class="nextBrief">'+(s.battle.cargo.watchAt!=null?'Select '+clock(s.battle.cargo.watchAt)+' in the watch log to retry before accepting Arrival watch. Your save stays unchanged.':'Retry before 06:00 to reconsider the assignment. Arrival watch opens at 03:00.')+'</p>':s.battle.ocean112?'<p class="nextBrief">Keep starting passage, helm and repair detail. Battle starts live. Watch starts paused. Orders at 01:00 set your 03:00 position.</p>':'')+
+    show(s.battle.returned||s.battle.duty?.returned?'Sable returned':won?(s.battle.reports166?'Patrol complete':'Passage cleared'):s.battle.duty&&!s.battle.secured&&s.time>=180?'Orders missed':s.hull?'Time expired':'Sable lost',
+      reviewMarkup(s,review,s.battle.reports166?'Open ocean · '+s.goal.name:departure())+
+      (pilotCase?'<p class="nextBrief">Pilot transfer · #'+pilotCase+' · Retry at 10:43 to test another order. The other watch begins with the same pilot message.</p>':s.battle.cargo?.revisions?'<p class="nextBrief">'+(s.battle.cargo.watchAt!=null?'Select '+clock(s.battle.cargo.watchAt)+' in the watch log to retry before accepting Arrival watch. Your save stays unchanged.':'Retry before 06:00 to reconsider the assignment. Arrival watch opens at 03:00.')+'</p>':s.battle.reports166?'<p class="nextBrief">New battle keeps your original exit, helm and crew settings.</p>':s.battle.ocean112?'<p class="nextBrief">Keep starting passage, helm and repair detail. Battle starts live. Watch starts paused. Orders at 01:00 set your 03:00 position.</p>':'')+
       '<div class="reviewActions">'+button('replay','Restart from 00:00')+'<button id="retryMoment" disabled title="Select an earlier second to resume before orders at that moment. Your save stays unchanged.">Retry from log</button>'+(pilotCase?button('retryPilot','Retry 10:43')+button('otherPilot','Other watch'):s.battle.ocean112?departureButtons():button('shuffleBattle','New conditions'))+button('home','Title screen')+'</div>','')
     $('reason').textContent=outcomeLine(s,review)
     bindReview(panel,review,frame=>{
@@ -1912,7 +1913,7 @@ const actions={
   menu:()=>show(s.single?'Single battle paused':'Patrol paused',(s.single?'<p>Encounter '+s.battle.c.seed+' · '+clock(s.time)+'<br>Departure · '+departure()+'</p>'+button('saveBattle','Save battle')+(canWithdraw(s)?button('askWithdraw','Withdraw from Kelda…'):'')+button('newBattle','New conditions'):button('save','Save patrol'))+button('settings','Settings')+button('restart',s.single?'Restart battle':'Restart patrol')+button('quit','Return to title'),'Resume'),
   close:()=>{if(settleSheet()&&!returnFromCrew())panel.close()},
   save:()=>{const ok=savePatrol(s);sound.cue('save');show(ok?'Patrol saved':'Storage unavailable',ok?'Continue from the title screen on this browser.':'The patrol is still running.','Back to patrol')},
-  newBattle:()=>s.battle.ocean112?show('Leave this patrol?', '<p>Keep the starting passage, repair detail and helm settings. A new battle starts live. A sealed watch starts paused with orders at 01:00. Unsaved progress will be lost.</p>'+departureButtons(),'Cancel'):show('Change conditions?',button('shuffleBattle','Leave this battle and start another'),'Cancel'),
+  newBattle:()=>s.battle.ocean112?show('Leave this patrol?', (s.battle.reports166?'<p>New battle keeps your original exit, helm and crew settings. Unsaved progress will be lost.</p>':'<p>Keep the starting passage, repair detail and helm settings. A new battle starts live. A sealed watch starts paused with orders at 01:00. Unsaved progress will be lost.</p>')+departureButtons(),'Cancel'):show('Change conditions?',button('shuffleBattle','Leave this battle and start another'),'Cancel'),
   restart:()=>show(s.single?'Restart battle?':'Restart patrol?',button('replay','Discard current run and restart'),'Cancel'),
   quit:()=>show(s.single?'Leave battle?':'Leave patrol?',button('home','Leave without saving')+(s.single?button('leaveBattle','Save and leave'):button('saveHome','Save and leave')),'Cancel'),
   home,saveHome:()=>savePatrol(s)?home():actions.save(),

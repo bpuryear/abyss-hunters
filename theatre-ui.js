@@ -65,9 +65,9 @@ export function renderUnits(s,focusId,$,act){
     const inside=Math.hypot(s.x-s.goal.x,s.y-s.goal.y)<=s.goal.radius
     if(!unlocked(b)&&inside)task=assignment.task+(b.reports166?'. Finish this first to use the exit.':'. Return hold locked until complete.')
     if(['Locked','Closed'].includes(passage)&&inside)
-      $('eta').textContent='Hold '+passage.toLowerCase()
+      $('eta').textContent=b.reports166?(passage==='Closed'?'Exit closed':'Step 1 active'):'Hold '+passage.toLowerCase()
     if(!inside&&$('eta').textContent==='No entry before deadline')$('eta').textContent='No entry in time'
-    if(s.deadline-s.time<s.goal.hold-b.plan.seconds)task='Time remaining is too short for the '+s.goal.hold+' s hold.'
+    if(s.deadline-s.time<s.goal.hold-b.plan.seconds)task=b.reports166?'Too little time left to complete the exit.':'Time remaining is too short for the '+s.goal.hold+' s hold.'
   }
   if(b.cargo&&!unlocked(b)){
     const state=b.cargo.state

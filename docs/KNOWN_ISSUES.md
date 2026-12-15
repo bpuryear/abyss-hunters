@@ -1,5 +1,7 @@
 # Open risks
 
+- 0.167 reviews crew reports only. Sable stays at its present position. Earlier is global across stations, so a filtered chart may be empty. Station cards remain fictional. A single uninterrupted multi-hour graphical run and target Mac performance remain unverified.
+
 - 0.166 station charts are fictional card reports. Plot symbols can overlap. The latest report per contact is plotted and earlier report times are listed. Expired selection still uses amber. Some older tasks and late events retain the previous exit names.
 
 - 0.164 uses generalized modern GEBCO relief for new standard Open ocean sessions. Historical charts, special assignments and old saves keep their earlier geography. The overview and live shoreline can disagree. The watch is a timed card system, with perfect live tracks until expiry and public civilian traffic. Surface glare, simplified coast slopes and occasional fixed-route vessel stops remain concerns.

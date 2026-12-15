@@ -38,7 +38,7 @@ export function coursePlot(samples,index=0){
   let rings=station?`<circle cx="${x(start.x)}" cy="${y(start.y)}" r="${round(900*k)}" fill="${ink}" fill-opacity=".04" stroke="${ink}" stroke-width="1.5" stroke-dasharray="4 2"><title>900 m from start</title></circle>`:''
   for(const [alternate,p] of gates){
     const active=alternate===!!pick.alternate
-    rings+=`<circle cx="${x(p.gx)}" cy="${y(p.gy)}" r="${round(p.radius*k)}" fill="${ink}" fill-opacity="${active?.07:0}" stroke="${ink}" stroke-width="1.5" stroke-dasharray="${active?'6 3':'2 4'}" opacity="${active?1:.6}"><title>${alternate?'Alternate':'Main'} return${active?' · selected':''}</title></circle>`
+    rings+=`<circle cx="${x(p.gx)}" cy="${y(p.gy)}" r="${round(p.radius*k)}" fill="${ink}" fill-opacity="${active?.07:0}" stroke="${ink}" stroke-width="1.5" stroke-dasharray="${active?'6 3':'2 4'}" opacity="${active?1:.6}"><title>${p.alternateExit?escapeLabel(p.gate):(alternate?'Alternate':'Main')+' return'}${active?' · selected':''}</title></circle>`
   }
   const path=points=>points.map(p=>x(p.x)+','+y(p.y)).join(' ')
   const dot=(u,v)=>`<circle cx="${u}" cy="${v}" r="3.9" fill="${rust}" stroke="${paper}" stroke-width="1.4"/>`
@@ -47,7 +47,7 @@ export function coursePlot(samples,index=0){
   const detail=passageDetail(samples,pick,end,x,y,k,ink,paper,rust,dot,last)
   const line=path(samples)
   return svg('Sable course, north up. Selected position at '+Math.floor(pick.time)+' seconds. '+
-    (gates.has(!!pick.alternate)?(pick.alternate?'Alternate':'Main')+' return selected. ':'')+passageLabel(pick))+`
+    (gates.has(!!pick.alternate)?(pick.alternateExit?escapeLabel(pick.gate):(pick.alternate?'Alternate':'Main')+' return')+' selected. ':'')+passageLabel(pick))+`
     <path d="${grid}" fill="none" stroke="${ink}" stroke-opacity=".16"/>
     <rect x="7" y="7" width="406" height="202" fill="none" stroke="${ink}" stroke-opacity=".55"/>
     <g transform="translate(24 27)">
@@ -104,6 +104,7 @@ function escapeLabel(t){
   return String(t??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 }
 function passageLabel(p){
+  if(p.alternateExit&&p.passage==='Locked')return 'Step 1 incomplete'
   if(p.passage!=='Closed')return escapeLabel(p.passage)
   const traffic=p.alternate?(p.outerTraffic||'convoy'):'traffic'
   if(p.trafficClosed&&p.ternClosed)return 'Held by '+escapeLabel(traffic)+' + Tern'

@@ -90,7 +90,7 @@ export function laneReadout(s,lane){
 }
 
 export function holdStatus(s,lane){
-  if(!unlocked(s.battle))return 'Hold locked'
+  if(!unlocked(s.battle))return s.battle.reports166?'Finish objective first':'Hold locked'
   if(lane.closed)return 'Hold blocked'
   if(!inside(s))return 'Hold starts inside'
   return 'Hold '+s.battle.plan.seconds+'/'+s.goal.hold+' s'
@@ -121,7 +121,7 @@ export function updateWatchLine(s,$,act,follow,projection,commandLine,reset){
     const conflict=chosen&&s.battle.bluewater&&transitConflict(s,eta)
     const crossing=chosen&&s.battle.civilianCrossing
     const holding=chosen&&s.battle.plan.seconds>0
-    const timing=holding?' · '+holdStatus(s,info):arrived?(crossing?' · Inside · '+holdStatus(s,info):' · On station'):projected?(eta?' · ETA '+clock(s.time+eta):' · '+entryText(s,projection)):''
+    const timing=s.battle.reports166&&arrived&&!unlocked(s.battle)?' · Inside':holding?' · '+holdStatus(s,info):arrived?(crossing?' · Inside · '+holdStatus(s,info):' · On station'):projected?(eta?' · ETA '+clock(s.time+eta):' · '+entryText(s,projection)):''
     const booked=s.battle.cargo?.reservedLane===lane
     const bothLocked=s.battle.cargo?.revisions&&!unlocked(s.battle)
     const locked=chosen&&!unlocked(s.battle)&&!timing&&!via
@@ -145,7 +145,7 @@ export function updateWatchLine(s,$,act,follow,projection,commandLine,reset){
     else if(status==='Open')status=open
     if(s.battle.reports166&&!unlocked(s.battle)&&!info.closed&&!info.inbound&&!conflict){
       if(lane==='main'&&s.time<s.battle.traffic.closes)status='Traffic '+clock(s.battle.traffic.closes)+'–'+clock(s.battle.traffic.opens)
-      else if(info.clear||info.text==='Open')status=chosen?'Stay inside for '+s.goal.hold+' s':'Alternate exit'
+      else if(info.clear||info.text==='Open')status=chosen?'Finish objective first':'Alternate exit'
     }
     el.lastElementChild.textContent=status
     el.lastElementChild.title=conflict&&!info.closed?
