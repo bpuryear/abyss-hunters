@@ -24,13 +24,15 @@ export function deckShade(beam,scale){
 }
 
 const header=yardHeader+`
+#ifndef BAKED_SHADE
 uniform sampler2D deckHeight;
 uniform vec2 deckUV;
-varying float finish;
 float shelter(vec2 offset){
   float top=texture2D(deckHeight,.5+(yardPos.xz+offset)*deckUV).r*42.5;
   return smoothstep(.12,.45+length(offset)*.75,top-yardPos.y);
 }
+#endif
+varying float finish;
 `
 const paint=`
   vec3 axes=abs(yardNormal);
@@ -66,19 +68,25 @@ const paint=`
     diffuseColor.rgb*=.65+.45*grain;
   }else{
     diffuseColor.rgb*=.92+.23*(grain-.5)+.2*(cloud-.5);
+    #ifndef BAKED_SHADE
     if(upFace>.0){
       float ao=.34*shelter(vec2(0.))+.165*(shelter(vec2(.92,.3))+
          shelter(vec2(-.92,-.3))+shelter(vec2(.3,-.92))+shelter(vec2(-.3,.92)));
       diffuseColor.rgb*=1.-.76*upFace*ao;
     }
+    #endif
   }
 `
 
 export function merchantPaint(shade){
   const mat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.64})
+  // Blender hulls already carry occlusion in their vertex colours.
+  if(!shade)mat.defines.BAKED_SHADE=1
   mat.onBeforeCompile=shader=>{
-    shader.uniforms.deckHeight={value:shade.map}
-    shader.uniforms.deckUV={value:shade.uv}
+    if(shade){
+      shader.uniforms.deckHeight={value:shade.map}
+      shader.uniforms.deckUV={value:shade.uv}
+    }
     shader.vertexShader='attribute float coatingType; varying float finish; varying vec3 yardPos; varying vec3 yardNormal;\n'+
       shader.vertexShader.replace('#include <begin_vertex>',
         '#include <begin_vertex>\nfinish=coatingType;yardPos=position;yardNormal=normal;')
@@ -87,6 +95,6 @@ export function merchantPaint(shade){
       .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
         roughnessFactor=finish<.5?.58-.28*wet:finish<1.5?.18:finish<2.5?.92:.51+.21*grain;`)
   }
-  mat.addEventListener('dispose',()=>shade.map.dispose())
+  if(shade)mat.addEventListener('dispose',()=>shade.map.dispose())
   return mat
 }

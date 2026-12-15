@@ -1,0 +1,258 @@
+{
+  "scenario": "Convoy crossing",
+  "seed": 97,
+  "route": "West",
+  "browser": "156.0.8078.79",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "memberPanel": {
+    "left": 1146,
+    "right": 1424,
+    "top": 62,
+    "bottom": 325
+  },
+  "builds": {
+    "before": "07b6dd7035cfad88b3a586450e323f53df189096c1438c0d68ea6e5742e83e3b",
+    "final": "b1be4a976297fdeed63da89eb4b0f1db51c9049f9650c60e7056849ecd910824"
+  },
+  "stats": [
+    {
+      "file": "balanced-fjord-beam.png",
+      "clock": "00:00 / 22:00",
+      "watch": "OBSERVING AI · FJORD · 6.28 KM FROM SABLEVIEW 307° NW\nReturn to Sable [Home]\nUnder way · Cargo liner",
+      "change": {
+        "pixels": 98519,
+        "peak": 221,
+        "outsidePanel": 98519
+      },
+      "identical": false
+    },
+    {
+      "file": "balanced-bergen-beam.png",
+      "clock": "00:00 / 22:00",
+      "watch": "OBSERVING AI · BERGEN · 6.35 KM FROM SABLEVIEW 296° NW\nReturn to Sable [Home]\nUnder way · Cargo liner",
+      "change": {
+        "pixels": 78247,
+        "peak": 226,
+        "outsidePanel": 78247
+      },
+      "identical": false
+    },
+    {
+      "file": "balanced-puffin-beam.png",
+      "clock": "00:00 / 22:00",
+      "watch": "OBSERVING AI · PUFFIN · 5.36 KM FROM SABLEVIEW 291° W\nReturn to Sable [Home]\nUnder way · Tug",
+      "change": {
+        "pixels": 24169,
+        "peak": 210,
+        "outsidePanel": 24169
+      },
+      "identical": false
+    },
+    {
+      "file": "balanced-fjord-quarter.png",
+      "clock": "00:00 / 22:00",
+      "watch": "OBSERVING AI · FJORD · 6.28 KM FROM SABLEVIEW 272° W\nReturn to Sable [Home]\nUnder way · Cargo liner",
+      "change": {
+        "pixels": 108751,
+        "peak": 238,
+        "outsidePanel": 108749
+      },
+      "identical": false
+    },
+    {
+      "file": "balanced-bergen-quarter.png",
+      "clock": "00:00 / 22:00",
+      "watch": "OBSERVING AI · BERGEN · 6.35 KM FROM SABLEVIEW 261° W\nReturn to Sable [Home]\nUnder way · Cargo liner",
+      "change": {
+        "pixels": 93341,
+        "peak": 217,
+        "outsidePanel": 93336
+      },
+      "identical": false
+    },
+    {
+      "file": "balanced-puffin-quarter.png",
+      "clock": "00:00 / 22:00",
+      "watch": "OBSERVING AI · PUFFIN · 5.36 KM FROM SABLEVIEW 256° W\nReturn to Sable [Home]\nUnder way · Tug",
+      "change": {
+        "pixels": 25689,
+        "peak": 230,
+        "outsidePanel": 25688
+      },
+      "identical": false
+    },
+    {
+      "file": "balanced-fjord-motion.png",
+      "clock": "00:04 / 22:00",
+      "watch": "OBSERVING AI · FJORD · 6.28 KM FROM SABLEVIEW 271° W\nReturn to Sable [Home]\nUnder way · Cargo liner",
+      "change": {
+        "pixels": 110411,
+        "peak": 237,
+        "outsidePanel": 110411
+      },
+      "identical": false
+    },
+    {
+      "file": "balanced-bergen-motion.png",
+      "clock": "00:04 / 22:00",
+      "watch": "OBSERVING AI · BERGEN · 6.36 KM FROM SABLEVIEW 260° W\nReturn to Sable [Home]\nUnder way · Cargo liner",
+      "change": {
+        "pixels": 97710,
+        "peak": 230,
+        "outsidePanel": 97710
+      },
+      "identical": false
+    },
+    {
+      "file": "balanced-puffin-motion.png",
+      "clock": "00:04 / 22:00",
+      "watch": "OBSERVING AI · PUFFIN · 5.36 KM FROM SABLEVIEW 255° W\nReturn to Sable [Home]\nUnder way · Tug",
+      "change": {
+        "pixels": 23092,
+        "peak": 229,
+        "outsidePanel": 23092
+      },
+      "identical": false
+    },
+    {
+      "file": "economy-fjord-beam.png",
+      "clock": "00:00 / 22:00",
+      "watch": "OBSERVING AI · FJORD · 6.28 KM FROM SABLEVIEW 307° NW\nReturn to Sable [Home]\nUnder way · Cargo liner",
+      "change": {
+        "pixels": 4,
+        "peak": 8,
+        "outsidePanel": 0
+      },
+      "identical": false
+    },
+    {
+      "file": "economy-bergen-beam.png",
+      "clock": "00:00 / 22:00",
+      "watch": "OBSERVING AI · BERGEN · 6.35 KM FROM SABLEVIEW 296° NW\nReturn to Sable [Home]\nUnder way · Cargo liner",
+      "change": {
+        "pixels": 3,
+        "peak": 32,
+        "outsidePanel": 0
+      },
+      "identical": false
+    },
+    {
+      "file": "economy-puffin-beam.png",
+      "clock": "00:00 / 22:00",
+      "watch": "OBSERVING AI · PUFFIN · 5.36 KM FROM SABLEVIEW 291° W\nReturn to Sable [Home]\nUnder way · Tug",
+      "change": {
+        "pixels": 1,
+        "peak": 16,
+        "outsidePanel": 0
+      },
+      "identical": false
+    },
+    {
+      "file": "economy-fjord-quarter.png",
+      "clock": "00:00 / 22:00",
+      "watch": "OBSERVING AI · FJORD · 6.28 KM FROM SABLEVIEW 272° W\nReturn to Sable [Home]\nUnder way · Cargo liner",
+      "change": {
+        "pixels": 1,
+        "peak": 17,
+        "outsidePanel": 0
+      },
+      "identical": false
+    },
+    {
+      "file": "economy-bergen-quarter.png",
+      "clock": "00:00 / 22:00",
+      "watch": "OBSERVING AI · BERGEN · 6.35 KM FROM SABLEVIEW 261° W\nReturn to Sable [Home]\nUnder way · Cargo liner",
+      "change": {
+        "pixels": 1,
+        "peak": 43,
+        "outsidePanel": 0
+      },
+      "identical": false
+    },
+    {
+      "file": "economy-puffin-quarter.png",
+      "clock": "00:00 / 22:00",
+      "watch": "OBSERVING AI · PUFFIN · 5.36 KM FROM SABLEVIEW 256° W\nReturn to Sable [Home]\nUnder way · Tug",
+      "change": {
+        "pixels": 1,
+        "peak": 44,
+        "outsidePanel": 0
+      },
+      "identical": false
+    },
+    {
+      "file": "economy-fjord-motion.png",
+      "clock": "00:04 / 22:00",
+      "watch": "OBSERVING AI · FJORD · 6.28 KM FROM SABLEVIEW 271° W\nReturn to Sable [Home]\nUnder way · Cargo liner",
+      "change": {
+        "pixels": 4,
+        "peak": 8,
+        "outsidePanel": 0
+      },
+      "identical": false
+    },
+    {
+      "file": "economy-bergen-motion.png",
+      "clock": "00:04 / 22:00",
+      "watch": "OBSERVING AI · BERGEN · 6.36 KM FROM SABLEVIEW 260° W\nReturn to Sable [Home]\nUnder way · Cargo liner",
+      "change": {
+        "pixels": 0,
+        "peak": 0,
+        "outsidePanel": 0
+      },
+      "identical": true
+    },
+    {
+      "file": "economy-puffin-motion.png",
+      "clock": "00:04 / 22:00",
+      "watch": "OBSERVING AI · PUFFIN · 5.36 KM FROM SABLEVIEW 255° W\nReturn to Sable [Home]\nUnder way · Tug",
+      "change": {
+        "pixels": 0,
+        "peak": 0,
+        "outsidePanel": 0
+      },
+      "identical": true
+    }
+  ],
+  "costs": {
+    "Fjord": [
+      {
+        "triangles": 12862,
+        "solid": 12526,
+        "bytes": 938828
+      },
+      {
+        "triangles": 26398,
+        "solid": 25790,
+        "bytes": 1406413
+      }
+    ],
+    "Bergen": [
+      {
+        "triangles": 11052,
+        "solid": 10940,
+        "bytes": 797728
+      },
+      {
+        "triangles": 31068,
+        "solid": 23100,
+        "bytes": 1639733
+      }
+    ],
+    "Puffin": [
+      {
+        "triangles": 9324,
+        "solid": 9324,
+        "bytes": 526140
+      },
+      {
+        "triangles": 22712,
+        "solid": 19928,
+        "bytes": 883347
+      }
+    ]
+  }
+}
