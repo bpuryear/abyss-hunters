@@ -1,0 +1,86 @@
+{
+  "checks": {
+    "before": {
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "chart": true,
+      "ammo": "Ammo · 6Drift × 3",
+      "kits": "Repair · 2 left"
+    },
+    "stock": [
+      {
+        "text": "Drift\n+5 s support per beat\n× 3",
+        "selected": "true",
+        "disabled": false
+      },
+      {
+        "text": "Echo\n2 pulses hold contact · 3 double the effect\n× 2",
+        "selected": "false",
+        "disabled": false
+      },
+      {
+        "text": "Tide\nDrain up to 10% water per beat\n× 1",
+        "selected": "false",
+        "disabled": false
+      }
+    ],
+    "expiredMarker": 0.8329776982378855,
+    "resultMarker": 0.8329776982378855,
+    "after": {
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "chart": true,
+      "ammo": "Ammo · 6Drift × 3",
+      "kits": "Repair · 2 left"
+    },
+    "identicalSave": true
+  },
+  "samples": [
+    {
+      "name": "loadout",
+      "text": "Torpedo loadout\n\nEcho needs two sonar pulses to stay on track. Fewer means a miss. A perfect run takes an intact vessel straight to Lost. Drift and Tide always connect and give crew bonuses.\n\nDrift\n+5 s support per beat\n× 3\nEcho\n2 pulses hold contact · 3 double the effect\n× 2\nTide\nDrain up to 10% water per beat\n× 1\n\nPress F once per sweep while the cursor is in the bright band. Early, late and repeated presses are ignored. Press W for the underwater view.\n\nPulse practice · Try without spending ammoBack",
+      "covered": []
+    },
+    {
+      "name": "intro",
+      "text": "Pulse practice\nFirst exercise · 6 s per sweep\nBattle on hold\n0/3\n\nPress F or click Pulse while the white line crosses each striped band. In Echo, two beats hold contact and three earn full lock. Practice uses no supplies.\n\n01\nReady\n02\nNext\n03\nNext\nStart when ready.\nStart\nBack to loadout\nHalf speed",
+      "covered": []
+    },
+    {
+      "name": "ready",
+      "text": "Pulse practice\nFirst exercise · 6 s per sweep\nBattle on hold\n0/3\n\nPress F or click Pulse while the white line crosses each striped band. In Echo, two beats hold contact and three earn full lock. Practice uses no supplies.\n\n01\nPulse now\n02\nNext\n03\nNext\nPulse now · press F\nPulse · F\nBack to loadout\nHalf speed\nPause",
+      "covered": []
+    },
+    {
+      "name": "expired",
+      "text": "Pulse practice\nFirst exercise · 6 s per sweep\nBattle on hold\n1/3\n\nPress F or click Pulse while the white line crosses each striped band. In Echo, two beats hold contact and three earn full lock. Practice uses no supplies.\n\n01\n✓ Counted\n02\nLate\n03\nNext\nLate press · watch the next sweep.\nPulse · F\nBack to loadout\nHalf speed\nPause",
+      "covered": []
+    },
+    {
+      "name": "result",
+      "text": "Pulse practice\nFirst exercise · 6 s per sweep\nBattle on hold\n2/3\n\nPress F or click Pulse while the white line crosses each striped band. In Echo, two beats hold contact and three earn full lock. Practice uses no supplies.\n\n01\n✓ Counted\n02\nLate\n03\n✓ Counted\nEcho · Contact held · Try again at half speed.\nRetry same\nBack to loadout\nHalf speed\nNew pattern",
+      "covered": []
+    },
+    {
+      "name": "half",
+      "text": "Pulse practice\nFirst exercise · 12 s per sweep\nBattle on hold\n0/3\n\nPress F or click Pulse while the white line crosses each striped band. In Echo, two beats hold contact and three earn full lock. Practice uses no supplies.\n\n01\nPulse now\n02\nNext\n03\nNext\nPulse now · press F\nPulse · F\nBack to loadout\nHalf speed on\nPause",
+      "covered": []
+    },
+    {
+      "name": "perfect",
+      "text": "Pulse practice\nFirst exercise · 12 s per sweep\nBattle on hold\n3/3\n\nPress F or click Pulse while the white line crosses each striped band. In Echo, two beats hold contact and three earn full lock. Practice uses no supplies.\n\n01\n✓ Counted\n02\n✓ Counted\n03\n✓ Counted\nEcho · Full lock · All three beats counted.\nRetry same\nBack to loadout\nHalf speed on\nNew pattern",
+      "covered": []
+    },
+    {
+      "name": "new",
+      "text": "Pulse practice\nPattern 1 · 12 s per sweep\nBattle on hold\n0/3\n\nPress F or click Pulse while the white line crosses each striped band. In Echo, two beats hold contact and three earn full lock. Practice uses no supplies.\n\n01\nWait\n02\nNext\n03\nNext\nWait for the striped band.\nPulse · F\nBack to loadout\nHalf speed on\nPause",
+      "covered": []
+    },
+    {
+      "name": "returned",
+      "text": "Torpedo loadout\n\nEcho needs two sonar pulses to stay on track. Fewer means a miss. A perfect run takes an intact vessel straight to Lost. Drift and Tide always connect and give crew bonuses.\n\nDrift\n+5 s support per beat\n× 3\nEcho\n2 pulses hold contact · 3 double the effect\n× 2\nTide\nDrain up to 10% water per beat\n× 1\n\nPress F once per sweep while the cursor is in the bright band. Early, late and repeated presses are ignored. Press W for the underwater view.\n\nPulse practice · Try without spending ammoBack",
+      "covered": []
+    }
+  ],
+  "errors": []
+}

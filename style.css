@@ -833,3 +833,35 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
 #game.folded:not(.exterior) #stage:has(> #wakeRun:not([hidden])) :is(#clearance,#stats){top:66px}
 #game.exterior #stage:has(> #wakeRun:not([hidden])) #clearance{top:128px}
 #game.exterior #stage:has(#wakeResult:not([hidden])) #clearance{top:69px}
+
+/* The rehearsal strip uses the same amber timing bands as the live console. */
+#panel:has(#practice){width:min(92vw,710px);background:#182224;border-top:3px solid #c6a36a}
+#panel:has(#practice) h2{font:400 24px var(--book);margin:0 0 18px}
+#practice header,#practice footer,#practice .coach{display:flex;align-items:center;gap:12px}
+#practice header{border-block:1px solid #516361;padding:8px 0;font:500 13px var(--mono);color:#b7c9c5}
+#practice header span:nth-child(2){margin-left:auto}
+#practiceScore{font-size:20px;color:#ffd08b}
+#practice p{font:400 15px/1.6 var(--display);color:#d1ded9}
+#practice kbd{color:#ffda98;font:600 15px var(--mono)}
+#practice .sweeps{background:#0d1719;border:1px solid #435453}
+.sweep{display:grid;grid-template-columns:26px 1fr 96px;gap:17px;padding:17px 18px;align-items:center;color:#a7bcb7;font:500 14px var(--mono)}
+.sweep+.sweep{border-top:1px solid #263a3e}
+.sweep[data-state=current]{background:#203032;color:#ffd08b}
+.sweep[data-state=counted]{color:#93dac4}
+.sweep[data-state=missed]{color:#ffb698}
+.sweep .tape{position:relative;height:24px;border-right:1px solid #71807d;background:repeating-linear-gradient(to right,#71807d 0 1px,transparent 1px var(--tick)),#243438}
+.sweep .tape i{position:absolute;left:var(--start);width:var(--width);height:100%;background:repeating-linear-gradient(120deg,#d2ac72 0 4px,#735c3b 4px 7px)}
+.sweep[data-state=current] i{background:repeating-linear-gradient(120deg,#ffd08b 0 4px,#aa7535 4px 7px)}
+.sweep .tape u{position:absolute;left:var(--cursor);width:3px;top:-5px;bottom:-5px;transform:translateX(-50%);background:white;box-shadow:0 0 0 1px #02090a}
+.sweep[data-state=next] u{display:none}
+.sweep[data-state=counted] i{background:#397363}
+.sweep[data-state=missed] i{background:#784537}
+#practice button{width:auto;margin:0;padding:.8em 1em}
+#practice .coach{justify-content:space-between;padding:16px 0;border-bottom:1px solid #516361}
+#practice .coach button{min-width:140px;font-size:16px}
+#practice .ready,#practice [data-drill=start]{color:#142023;background:#ffd08b}
+#practice [aria-pressed=true]{border-color:#ffd08b;color:#ffd08b;background:#11191c}
+#practice footer{margin-top:18px;flex-wrap:wrap}
+#practice footer button:first-child{margin-right:auto}
+.sweep[data-empty=true] u{display:none}
+.sweep:is([data-state=missed],[data-state=counted]) u:before{content:'';position:absolute;top:-2px;left:50%;transform:translateX(-50%);border-inline:5px solid transparent;border-top:6px solid currentColor}

@@ -3,9 +3,10 @@ import {cards,pulse} from './resonance.js'
 
 export function wakePanel(w){
   return `<div id="wakePanel"><p>Echo needs two sonar pulses to stay on track. Fewer means a miss. A perfect run takes an intact vessel straight to Lost. Drift and Tide always connect and give crew bonuses.</p>
-    ${cards.map(({name,benefit,color},i)=>`<button data-card="${i}" style="--signal:${color}" aria-pressed="${w.card===i}" ${w.stock[i]?'':'disabled'}>
+    ${cards.map(({name,benefit,color},i)=>`<button data-card="${i}" style="--signal:${color}" aria-pressed="${w.card===i&&w.stock[i]>0}" ${w.stock[i]?'':'disabled'}>
       <b>${name}</b><span>${benefit}</span><strong>× ${w.stock[i]}</strong></button>`).join('')}
-    <p>Press F once per sweep while the cursor is in the bright band. Early, late and repeated presses are ignored. Press W for the underwater view.</p></div>`
+    <p>Press F once per sweep while the cursor is in the bright band. Early, late and repeated presses are ignored. Press W for the underwater view.</p></div>
+    <button data-act="practice">Pulse practice · ${w.lastPattern?'Replay last pattern':'Try without spending ammo'}</button>`
 }
 
 export function updateWake(s,$,act,paused,following){
@@ -27,9 +28,9 @@ export function updateWake(s,$,act,paused,following){
   const event=act('watchEvent')
   event.title='Watch this event in External (W)'
   if(!run){
-    load.disabled=!b.ammo
-    load.title='Choose ammo'
-    load.innerHTML='<small>Ammo · '+b.ammo+'</small><strong>'+(b.ammo?type.name+' × '+w.stock[w.card]:'Empty')+'</strong>'
+    load.disabled=false
+    load.title='Choose ammo or practice'
+    load.innerHTML='<small>Ammo · '+b.ammo+'</small><strong>'+(b.ammo?type.name+' × '+w.stock[w.card]:'Practice')+'</strong>'
     if(w.last){
       event.firstElementChild.textContent=w.last
       event.title='Last run · '+w.last

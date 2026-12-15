@@ -71,6 +71,28 @@ test('open-water journal preserves card stock, missed and caught beats, and earn
   }
 })
 
+test('the journal rebuilds only the last completed rhythm as a detached snapshot',()=>{
+  const s=startEncounter(1987,false,0,true,'ocean'),w=s.battle.wake
+  const inputs=[[0,'ocean',0]]
+  for(let i=0;i<2;i++){
+    if(i)step(s) // Shift the next pattern by one clock tick.
+    const previous=w.lastPattern
+    assert.ok(order(s,'fire',null))
+    inputs.push([s.time,'fire',null])
+    const {span,windows}=w.run
+    assert.equal(w.lastPattern,previous)
+    assert.deepEqual(decodeBattle(encodeBattle(s,inputs)).state.battle.wake.lastPattern,previous)
+    for(let tick=0;tick<3*span;tick++)step(s)
+    assert.equal(w.run,null)
+    assert.notDeepEqual(w.lastPattern,previous)
+    assert.notEqual(w.lastPattern.windows,windows)
+    assert.deepEqual(w.lastPattern,{span,windows})
+    const restored=decodeBattle(encodeBattle(s,inputs))
+    assert.deepEqual(restored.state,s)
+    assert.deepEqual(restored.inputs,inputs)
+  }
+})
+
 import {eventReadout} from './watch-line.js'
 import {shotAt} from './combat-watch.js'
 

@@ -1,0 +1,32 @@
+{
+  "samples": [
+    {
+      "name": "blur",
+      "time": "00:00 / 22:00",
+      "paused": true,
+      "rate": "32",
+      "stock": "AMMO · 6\nDrift × 3",
+      "text": "Pulse practice\nFirst exercise · 6 s per sweep\nBattle on hold\n0/3\n\nPress F or click Pulse while the white line crosses each striped band. In Echo, two beats hold contact and three earn full lock. Practice uses no supplies.\n\n01\nPaused\n02\nNext\n03\nNext\nPractice paused.\nPulse · F\nBack to loadout\nHalf speed\nResume",
+      "focus": "pause"
+    },
+    {
+      "name": "resumed",
+      "time": "00:00 / 22:00",
+      "paused": true,
+      "rate": "32",
+      "stock": "AMMO · 6\nDrift × 3",
+      "text": "Pulse practice\nFirst exercise · 6 s per sweep\nBattle on hold\n0/3\n\nPress F or click Pulse while the white line crosses each striped band. In Echo, two beats hold contact and three earn full lock. Practice uses no supplies.\n\n01\nEarly only\n02\nNext\n03\nNext\nWindow closed · watch the next sweep.\nPulse · F\nBack to loadout\nHalf speed\nPause",
+      "focus": "hit"
+    },
+    {
+      "name": "back-to-loadout",
+      "time": "00:00 / 22:00",
+      "paused": true,
+      "rate": "32",
+      "stock": "AMMO · 6\nDrift × 3",
+      "text": "Torpedo loadout\n\nEcho needs two sonar pulses to stay on track. Fewer means a miss. A perfect run takes an intact vessel straight to Lost. Drift and Tide always connect and give crew bonuses.\n\nDrift\n+5 s support per beat\n× 3\nEcho\n2 pulses hold contact · 3 double the effect\n× 2\nTide\nDrain up to 10% water per beat\n× 1\n\nPress F once per sweep while the cursor is in the bright band. Early, late and repeated presses are ignored. Press W for the underwater view.\n\nPulse practice · Try without spending ammoBack",
+      "focus": "practice"
+    }
+  ],
+  "errors": []
+}

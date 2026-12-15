@@ -1,0 +1,781 @@
+{
+  "checks": {
+    "start": {
+      "seconds": 0,
+      "rate": "4",
+      "paused": false,
+      "chart": true
+    },
+    "held": {
+      "seconds": 4,
+      "rate": "4",
+      "paused": false,
+      "chart": true
+    },
+    "observations": 300,
+    "nodes": {
+      "page": 639,
+      "practice": 35
+    },
+    "resumed": {
+      "seconds": 8,
+      "rate": "4",
+      "paused": false,
+      "chart": true
+    },
+    "pass": true
+  },
+  "samples": [
+    {
+      "round": 1,
+      "bands": [
+        2,
+        3,
+        4
+      ],
+      "plan": "sss",
+      "hits": 0,
+      "marks": [
+        "No pulse",
+        "No pulse",
+        "No pulse"
+      ]
+    },
+    {
+      "round": 2,
+      "bands": [
+        3,
+        2,
+        2
+      ],
+      "plan": "eee",
+      "hits": 0,
+      "marks": [
+        "Early only",
+        "Early only",
+        "Early only"
+      ]
+    },
+    {
+      "round": 3,
+      "bands": [
+        4,
+        4,
+        3
+      ],
+      "plan": "hhh",
+      "hits": 3,
+      "marks": [
+        "✓ Counted",
+        "✓ Counted",
+        "✓ Counted"
+      ]
+    },
+    {
+      "round": 4,
+      "bands": [
+        2,
+        2,
+        4
+      ],
+      "plan": "esh",
+      "hits": 1,
+      "marks": [
+        "Early only",
+        "No pulse",
+        "✓ Counted"
+      ]
+    },
+    {
+      "round": 5,
+      "bands": [
+        3,
+        3,
+        3
+      ],
+      "plan": "hsh",
+      "hits": 2,
+      "marks": [
+        "✓ Counted",
+        "No pulse",
+        "✓ Counted"
+      ]
+    },
+    {
+      "round": 6,
+      "bands": [
+        2,
+        4,
+        4
+      ],
+      "plan": "sss",
+      "hits": 0,
+      "marks": [
+        "No pulse",
+        "No pulse",
+        "No pulse"
+      ]
+    },
+    {
+      "round": 7,
+      "bands": [
+        3,
+        3,
+        2
+      ],
+      "plan": "eee",
+      "hits": 0,
+      "marks": [
+        "Early only",
+        "Early only",
+        "Early only"
+      ]
+    },
+    {
+      "round": 8,
+      "bands": [
+        2,
+        2,
+        3
+      ],
+      "plan": "hhh",
+      "hits": 3,
+      "marks": [
+        "✓ Counted",
+        "✓ Counted",
+        "✓ Counted"
+      ]
+    },
+    {
+      "round": 9,
+      "bands": [
+        4,
+        3,
+        2
+      ],
+      "plan": "esh",
+      "hits": 1,
+      "marks": [
+        "Early only",
+        "No pulse",
+        "✓ Counted"
+      ]
+    },
+    {
+      "round": 10,
+      "bands": [
+        2,
+        2,
+        3
+      ],
+      "plan": "hsh",
+      "hits": 2,
+      "marks": [
+        "✓ Counted",
+        "No pulse",
+        "✓ Counted"
+      ]
+    },
+    {
+      "round": 11,
+      "bands": [
+        3,
+        3,
+        2
+      ],
+      "plan": "sss",
+      "hits": 0,
+      "marks": [
+        "No pulse",
+        "No pulse",
+        "No pulse"
+      ]
+    },
+    {
+      "round": 12,
+      "bands": [
+        2,
+        2,
+        4
+      ],
+      "plan": "eee",
+      "hits": 0,
+      "marks": [
+        "Early only",
+        "Early only",
+        "Early only"
+      ]
+    },
+    {
+      "round": 13,
+      "bands": [
+        3,
+        3,
+        3
+      ],
+      "plan": "hhh",
+      "hits": 3,
+      "marks": [
+        "✓ Counted",
+        "✓ Counted",
+        "✓ Counted"
+      ]
+    },
+    {
+      "round": 14,
+      "bands": [
+        2,
+        2,
+        2
+      ],
+      "plan": "esh",
+      "hits": 1,
+      "marks": [
+        "Early only",
+        "No pulse",
+        "✓ Counted"
+      ]
+    },
+    {
+      "round": 15,
+      "bands": [
+        3,
+        3,
+        4
+      ],
+      "plan": "hsh",
+      "hits": 2,
+      "marks": [
+        "✓ Counted",
+        "No pulse",
+        "✓ Counted"
+      ]
+    },
+    {
+      "round": 16,
+      "bands": [
+        2,
+        4,
+        2
+      ],
+      "plan": "sss",
+      "hits": 0,
+      "marks": [
+        "No pulse",
+        "No pulse",
+        "No pulse"
+      ]
+    },
+    {
+      "round": 17,
+      "bands": [
+        4,
+        3,
+        3
+      ],
+      "plan": "eee",
+      "hits": 0,
+      "marks": [
+        "Early only",
+        "Early only",
+        "Early only"
+      ]
+    },
+    {
+      "round": 18,
+      "bands": [
+        3,
+        2,
+        2
+      ],
+      "plan": "hhh",
+      "hits": 3,
+      "marks": [
+        "✓ Counted",
+        "✓ Counted",
+        "✓ Counted"
+      ]
+    },
+    {
+      "round": 19,
+      "bands": [
+        4,
+        4,
+        3
+      ],
+      "plan": "esh",
+      "hits": 1,
+      "marks": [
+        "Early only",
+        "No pulse",
+        "✓ Counted"
+      ]
+    },
+    {
+      "round": 20,
+      "bands": [
+        3,
+        3,
+        2
+      ],
+      "plan": "hsh",
+      "hits": 2,
+      "marks": [
+        "✓ Counted",
+        "No pulse",
+        "✓ Counted"
+      ]
+    },
+    {
+      "round": 21,
+      "bands": [
+        4,
+        4,
+        4
+      ],
+      "plan": "sss",
+      "hits": 0,
+      "marks": [
+        "No pulse",
+        "No pulse",
+        "No pulse"
+      ]
+    },
+    {
+      "round": 22,
+      "bands": [
+        2,
+        3,
+        2
+      ],
+      "plan": "eee",
+      "hits": 0,
+      "marks": [
+        "Early only",
+        "Early only",
+        "Early only"
+      ]
+    },
+    {
+      "round": 23,
+      "bands": [
+        3,
+        2,
+        3
+      ],
+      "plan": "hhh",
+      "hits": 3,
+      "marks": [
+        "✓ Counted",
+        "✓ Counted",
+        "✓ Counted"
+      ]
+    },
+    {
+      "round": 24,
+      "bands": [
+        4,
+        4,
+        2
+      ],
+      "plan": "esh",
+      "hits": 1,
+      "marks": [
+        "Early only",
+        "No pulse",
+        "✓ Counted"
+      ]
+    },
+    {
+      "round": 25,
+      "bands": [
+        3,
+        2,
+        4
+      ],
+      "plan": "hsh",
+      "hits": 2,
+      "marks": [
+        "✓ Counted",
+        "No pulse",
+        "✓ Counted"
+      ]
+    },
+    {
+      "round": 26,
+      "bands": [
+        4,
+        3,
+        2
+      ],
+      "plan": "sss",
+      "hits": 0,
+      "marks": [
+        "No pulse",
+        "No pulse",
+        "No pulse"
+      ]
+    },
+    {
+      "round": 27,
+      "bands": [
+        2,
+        2,
+        3
+      ],
+      "plan": "eee",
+      "hits": 0,
+      "marks": [
+        "Early only",
+        "Early only",
+        "Early only"
+      ]
+    },
+    {
+      "round": 28,
+      "bands": [
+        4,
+        3,
+        2
+      ],
+      "plan": "hhh",
+      "hits": 3,
+      "marks": [
+        "✓ Counted",
+        "✓ Counted",
+        "✓ Counted"
+      ]
+    },
+    {
+      "round": 29,
+      "bands": [
+        2,
+        2,
+        3
+      ],
+      "plan": "esh",
+      "hits": 1,
+      "marks": [
+        "Early only",
+        "No pulse",
+        "✓ Counted"
+      ]
+    },
+    {
+      "round": 30,
+      "bands": [
+        4,
+        4,
+        2
+      ],
+      "plan": "hsh",
+      "hits": 2,
+      "marks": [
+        "✓ Counted",
+        "No pulse",
+        "✓ Counted"
+      ]
+    },
+    {
+      "round": 31,
+      "bands": [
+        2,
+        3,
+        3
+      ],
+      "plan": "sss",
+      "hits": 0,
+      "marks": [
+        "No pulse",
+        "No pulse",
+        "No pulse"
+      ]
+    },
+    {
+      "round": 32,
+      "bands": [
+        3,
+        2,
+        2
+      ],
+      "plan": "eee",
+      "hits": 0,
+      "marks": [
+        "Early only",
+        "Early only",
+        "Early only"
+      ]
+    },
+    {
+      "round": 33,
+      "bands": [
+        4,
+        3,
+        3
+      ],
+      "plan": "hhh",
+      "hits": 3,
+      "marks": [
+        "✓ Counted",
+        "✓ Counted",
+        "✓ Counted"
+      ]
+    },
+    {
+      "round": 34,
+      "bands": [
+        2,
+        4,
+        2
+      ],
+      "plan": "esh",
+      "hits": 1,
+      "marks": [
+        "Early only",
+        "No pulse",
+        "✓ Counted"
+      ]
+    },
+    {
+      "round": 35,
+      "bands": [
+        3,
+        3,
+        4
+      ],
+      "plan": "hsh",
+      "hits": 2,
+      "marks": [
+        "✓ Counted",
+        "No pulse",
+        "✓ Counted"
+      ]
+    },
+    {
+      "round": 36,
+      "bands": [
+        4,
+        2,
+        3
+      ],
+      "plan": "sss",
+      "hits": 0,
+      "marks": [
+        "No pulse",
+        "No pulse",
+        "No pulse"
+      ]
+    },
+    {
+      "round": 37,
+      "bands": [
+        2,
+        4,
+        4
+      ],
+      "plan": "eee",
+      "hits": 0,
+      "marks": [
+        "Early only",
+        "Early only",
+        "Early only"
+      ]
+    },
+    {
+      "round": 38,
+      "bands": [
+        4,
+        2,
+        2
+      ],
+      "plan": "hhh",
+      "hits": 3,
+      "marks": [
+        "✓ Counted",
+        "✓ Counted",
+        "✓ Counted"
+      ]
+    },
+    {
+      "round": 39,
+      "bands": [
+        3,
+        4,
+        4
+      ],
+      "plan": "esh",
+      "hits": 1,
+      "marks": [
+        "Early only",
+        "No pulse",
+        "✓ Counted"
+      ]
+    },
+    {
+      "round": 40,
+      "bands": [
+        4,
+        2,
+        3
+      ],
+      "plan": "hsh",
+      "hits": 2,
+      "marks": [
+        "✓ Counted",
+        "No pulse",
+        "✓ Counted"
+      ]
+    },
+    {
+      "round": 41,
+      "bands": [
+        3,
+        3,
+        4
+      ],
+      "plan": "sss",
+      "hits": 0,
+      "marks": [
+        "No pulse",
+        "No pulse",
+        "No pulse"
+      ]
+    },
+    {
+      "round": 42,
+      "bands": [
+        4,
+        4,
+        2
+      ],
+      "plan": "eee",
+      "hits": 0,
+      "marks": [
+        "Early only",
+        "Early only",
+        "Early only"
+      ]
+    },
+    {
+      "round": 43,
+      "bands": [
+        2,
+        3,
+        3
+      ],
+      "plan": "hhh",
+      "hits": 3,
+      "marks": [
+        "✓ Counted",
+        "✓ Counted",
+        "✓ Counted"
+      ]
+    },
+    {
+      "round": 44,
+      "bands": [
+        3,
+        2,
+        4
+      ],
+      "plan": "esh",
+      "hits": 1,
+      "marks": [
+        "Early only",
+        "No pulse",
+        "✓ Counted"
+      ]
+    },
+    {
+      "round": 45,
+      "bands": [
+        2,
+        4,
+        2
+      ],
+      "plan": "hsh",
+      "hits": 2,
+      "marks": [
+        "✓ Counted",
+        "No pulse",
+        "✓ Counted"
+      ]
+    },
+    {
+      "round": 46,
+      "bands": [
+        3,
+        3,
+        3
+      ],
+      "plan": "sss",
+      "hits": 0,
+      "marks": [
+        "No pulse",
+        "No pulse",
+        "No pulse"
+      ]
+    },
+    {
+      "round": 47,
+      "bands": [
+        4,
+        4,
+        2
+      ],
+      "plan": "eee",
+      "hits": 0,
+      "marks": [
+        "Early only",
+        "Early only",
+        "Early only"
+      ]
+    },
+    {
+      "round": 48,
+      "bands": [
+        3,
+        3,
+        3
+      ],
+      "plan": "hhh",
+      "hits": 3,
+      "marks": [
+        "✓ Counted",
+        "✓ Counted",
+        "✓ Counted"
+      ]
+    },
+    {
+      "round": 49,
+      "bands": [
+        4,
+        2,
+        4
+      ],
+      "plan": "esh",
+      "hits": 1,
+      "marks": [
+        "Early only",
+        "No pulse",
+        "✓ Counted"
+      ]
+    },
+    {
+      "round": 50,
+      "bands": [
+        2,
+        3,
+        3
+      ],
+      "plan": "hsh",
+      "hits": 2,
+      "marks": [
+        "✓ Counted",
+        "No pulse",
+        "✓ Counted"
+      ]
+    }
+  ],
+  "errors": []
+}

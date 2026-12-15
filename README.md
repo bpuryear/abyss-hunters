@@ -1,6 +1,6 @@
 # Project Abyss
 
-**0.49 · Open ocean** is the default new encounter. The chart fits a 40 × 26 km area and the mission clock allows 22 minutes. Choose **Coastal drill** for the earlier short scenario. **Plan battle** offers both layouts. The green track projects six minutes, while the passage ETA in Open ocean looks through the deadline. **Next event** advances at 32× and pauses when the log changes or you arrive.
+**0.50 · Open ocean** is the default new encounter. The chart fits a 40 × 26 km area and the mission clock allows 22 minutes. Choose **Coastal drill** for the earlier short scenario. **Plan battle** offers both layouts. The green track projects six minutes, while the passage ETA in Open ocean looks through the deadline. **Next event** advances at 32× and pauses when the log changes or you arrive.
 
 Only in Open ocean, **Convoy** in External switches the camera to three civilian ships. Pick a name to follow it. On the chart, click the convoy or zoom to inspect individual ships. In encounter 1987, check near 03:20 to see Bergen struggling, Puffin matching its pace and Fjord slowing down. Click the grouped incident alert to pause at 1×. Click **Sable** to return. Camera changes leave your orders intact.
 
@@ -11,6 +11,12 @@ Try **Next event** at departure in encounter 1987. At 02:12, **View Bergen** ope
 Compare encounters 97 and 197 in **Plan battle**. The nearer passage changes between them. Open ocean saves from 0.41 retain their original layout. Version 0.42 creates new Open ocean saves that require 0.42 or later.
 
 **Damage control** now pins the crew assignment and remaining time to the compartment. A separate color marks the room being inspected. Both crews are listed on Main when both have orders.
+
+### Pulse practice
+
+From **Ammo → Pulse practice**, choose **Start**, then press **F** or click **Pulse** as the white line crosses each striped band. A counted tap stays marked. An early press can be corrected while the band is open. Try **Half speed** to double the time available, or pause and resume. At the end, **Retry same** repeats the exercise and **New pattern** moves all three bands. Escape returns to the loadout.
+
+Before any completed run, practice lasts 18 seconds at normal speed. After that it copies the latest completed run, which lasts 18 to 36 seconds. A practice score stays separate from the encounter. Practice holds the battle clock without spending supplies. Switching away from the window pauses practice and requires a manual resume.
 
 ### Contact challenge
 

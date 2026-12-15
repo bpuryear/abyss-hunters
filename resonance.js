@@ -66,6 +66,8 @@ export function finishWake(s){
   }
   w.last=cards[card].name+' · '+n+'/3 · '+reward
   w.lastAt=s.time
+  // Practice reuses only the completed rhythm, without live notes or chart data.
+  w.lastPattern={span:w.run.span,windows:w.run.windows.slice()}
   w.run=null
   s.log.unshift(w.last)
   s.log.length=Math.min(32,s.log.length)

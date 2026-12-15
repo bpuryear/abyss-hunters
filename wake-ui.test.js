@@ -149,3 +149,28 @@ test('later banners report miss or damage without repeating objective completion
     assert.equal(draw(23).wakeResult.hidden,true)
   }
 })
+
+test('empty stock keeps practice available without selecting a disabled card',()=>{
+  const {s,draw}=play(0)
+  const wake={card:0,stock:[0,0,0],run:null,lastPattern:{span:6,windows:[1,2,3]}}
+  s.battle={wake,ammo:0,pending:0}
+  const {loadout}=draw(0,true)
+  assert.equal(loadout.hidden,false)
+  assert.equal(loadout.disabled,false)
+  assert.match(loadout.innerHTML,/Ammo · 0.*<strong>Practice<\/strong>/)
+  const panel=wakePanel(wake)
+  const cards=panel.match(/<button data-card="\d+"[^>]*>/g)
+  assert.equal(cards.length,3)
+  for(const card of cards){
+    assert.match(card,/\bdisabled\b/)
+    assert.match(card,/aria-pressed="false"/)
+  }
+  assert.match(panel,/<button data-act="practice">Pulse practice · Replay last pattern<\/button>/)
+})
+
+test('practice offers a first pattern before any completed run',()=>{
+  const panel=wakePanel({card:1,stock:[3,2,1]})
+  assert.match(panel,/<button data-card="1"[^>]*aria-pressed="true"/)
+  assert.match(panel,/<button data-act="practice">Pulse practice · Try without spending ammo<\/button>/)
+  assert.doesNotMatch(panel,/Replay last pattern/)
+})

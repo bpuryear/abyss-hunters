@@ -482,3 +482,20 @@ Chromium on Linux ran the offline build at 1280 × 720 using scripted player inp
 The [audio test](evidence/core49/audio.json) checked scheduled Web Audio voices. This leaves listening quality and human response time open. The earlier candidate restored the paused challenge at 00:03 in tools/wake38.mjs. The journal tests compare a resumed run against uninterrupted play. See [graphics evidence](PERFORMANCE.md) and [independent model review](MODEL_REVIEW.md) for the parallel rendering work.
 
 The [folded chart](evidence/core49/folded.png) reserves a separate row above the map. A [main deck](evidence/core49/held-main.png) or [support deck](evidence/core49/held-support.png) visit holds the game at 00:02, then returns to the same prompt. The [fold checks](evidence/core49/fold.json) include live clock recovery after the scene. The final CSS pass moved the clearance warning clear of the timing panel. A synthetic warning verified vertical separation in the folded chart and exterior. The three outcome captures precede this CSS-only adjustment.
+
+## 0.50 · Pulse practice
+
+The live panel in 0.49 could show a missed beat but offered no way to retry the same pattern independently of the encounter. The [review](SUBGAME_REVIEW.md) motivated a rehearsal clock isolated from the battle journal. The first pass obscured the timing of late taps and replayed a bell on resume. Retaining the tap position and preserving the last running phase corrected both issues. See the [scorecard](QUALITY_SCORECARD.md) for the internal comparison.
+
+Run `npm test`, `npm run build` and `npm run offline`, then each script below separately with Chromium. Tests use 1280 × 720, a controlled browser clock and the single-file build. Node timing checks compare all 1,224 legal patterns against live timing on each whole second and separately check fractional boundaries.
+
+| Script | Observation |
+|---|---|
+| `node tools/practice50.mjs` | [Nine states](evidence/core50/practice.json) cover keyboard and pointer inputs. Scored 2/3 then 3/3 at half speed. The re-encoded battle save matched the original bytes. |
+| `node tools/practice-repeat50.mjs` | [Replay](evidence/core50/repeat.txt) matched both active seconds of each of three windows. The 0/3 live result remained unchanged after a 3/3 practice run. |
+| `node tools/practice-focus50.mjs` | [Synthetic blur](evidence/core50/blur.png) froze the exercise until explicit resume. [Focus checks](evidence/core50/focus.json) covered held Enter and both return paths with the battle paused at 32×. |
+| `node tools/practice-soak50.mjs` | [50 rounds](evidence/core50/soak.json) yielded 300 observations with 639 page elements including 35 inside practice. The chart held at 00:04 throughout and advanced to 00:08 one second after returning to 4×. |
+
+The stress test covers attached DOM counts. It cannot establish heap stability or extended real-time performance. The focus, replay and stress checks used the release candidate before the final coaching and marker changes. Unit tests cover the post-result pace toggle and removal of the cursor on unanswered sweeps. Human learning and preference against other games remain unmeasured.
+
+The [release screen](evidence/core50/release.png) distinguishes an attempted late press from silence. The final practice script and offline standalone checks both passed.

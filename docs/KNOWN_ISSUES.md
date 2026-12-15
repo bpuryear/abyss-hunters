@@ -62,3 +62,5 @@
 0.48 · Frame both sacrifices the wider mission view. Patrol restores it. The small inset groups convoy members and ignores wheel zoom until expanded. The range caption stays small at larger interface sizes. The terrain sheet can soften slightly as the chart zooms within the reuse window.
 
 - The cyan chart estimate in 0.49 interpolates the scene timer between its opening public positions. It will diverge from moving symbols. No continuous 3D path is sampled. Inset labels may still overlap if both alternate rows are occupied. Manually accelerating after the automatic 1× reset can skip input windows. Scheduled sound events have been checked in Chromium. Human listening and muted first-time use remain untested.
+
+- Practice gives timing feedback only. A score has no bearing on the live result and the generated practice rhythm is temporary. A synthetic window blur tested the focus guard. Native desktop tab switching and human comprehension at slow speed still need trials.

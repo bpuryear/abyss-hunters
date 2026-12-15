@@ -3,6 +3,8 @@ import {frameMeter} from './frame-meter.js'
 import {adaptiveScale} from './adaptive.js'
 import {convoyEvent} from './convoy.js'
 import {pulse} from './resonance.js'
+import {practiceConsole,practicePanel} from './practice-ui.js'
+let drill
 import {wakePanel,updateWake} from './wake-ui.js'
 import {record,saveBattle,loadBattle} from './single-check.js'
 let inputs=[],replacement=null
@@ -274,6 +276,7 @@ function start(state,restored=null){
 }
 const button=(a,t)=>`<button data-act="${a}">${t}</button>`
 function show(title,html,back='Close'){
+  drill=null
   const folio=title==='Historical theatres'
   panel.classList.toggle('folioPage',folio)
   panel.classList.toggle('war',title==='North Line'||title==='Breakwater')
@@ -1005,6 +1008,16 @@ const actions={
   convoy:()=>observeMember(s.battle.convoy.members.find(v=>v.id===focusId)?.id??s.battle.convoy.members[0].id),
   ownCam:()=>{manualCamera();focusId=null;render?.cut();refresh()},
   foeCam:()=>{manualCamera();focusId=s.battle.selected||'C04';render?.cut();refresh()},
+  practice:()=>{
+    const wake=s.battle?.wake
+    if(!wake||wake.run)return
+    show('Pulse practice',practicePanel(),'')
+    drill=practiceConsole($('practice'),wake.lastPattern,name=>sound.cue(name))
+  },
+  practiceBack:()=>{
+    actions.loadout()
+    panel.querySelector('[data-act=practice]').focus()
+  },
   loadout:()=>{
     if(s.battle.wake&&!s.battle.pending)show('Torpedo loadout',wakePanel(s.battle.wake),'Back')
   },
@@ -1136,6 +1149,7 @@ function settleSheet(action){
 }
 document.onclick=e=>{
   const target=e.target.closest('button')
+  if(target?.dataset.drill&&panel.open)return drill?.input(target.dataset.drill)
   if(target?.dataset.member){sound?.cue('click');return selectTrack(target.dataset.member)}
   if(target?.dataset.card!==undefined&&panel.open&&$('wakePanel')){
     if(order(s,'card',Number(target.dataset.card))){panel.close();refresh()}
@@ -1198,8 +1212,20 @@ document.onclick=e=>{
   sound??=createSound();sound.cue('click')
   if(Object.hasOwn(actions,a))actions[a]();else{map.adjust(a);refresh()}
 }
-panel.oncancel=e=>{if(s?.result||!settleSheet())e.preventDefault()}
+window.addEventListener('blur',()=>{if(panel.open)drill?.hold()})
+panel.oncancel=e=>{
+  if(drill){e.preventDefault();actions.practiceBack()}
+  else if(s?.result||!settleSheet())e.preventDefault()
+}
 document.onkeydown=e=>{
+  if(panel.open&&drill){
+    if(e.repeat&&e.key==='Enter')e.preventDefault()
+    if(e.code==='KeyF'&&!e.metaKey&&!e.altKey&&!e.ctrlKey){
+      e.preventDefault()
+      if(!e.repeat)drill.input('hit')
+    }
+    return
+  }
   if(s?.single&&e.code==='KeyD'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
     const sheet=panel.open&&$('damageSheet')
     if(sheet){
@@ -1240,7 +1266,7 @@ document.onkeydown=e=>{
   if(a){e.preventDefault();actions[a]()}
 }
 window.onresize=()=>{if(s)refresh()}
-document.onvisibilitychange=()=>{meter.reset();adaptive.sample(performance.now(),false);if(document.hidden&&s&&!s.result){cancelSeek();if(photo)wasPaused=true;paused=true;refresh()}}
+document.onvisibilitychange=()=>{meter.reset();adaptive.sample(performance.now(),false);if(document.hidden&&s&&!s.result){if(panel.open)drill?.hold();cancelSeek();if(photo)wasPaused=true;paused=true;refresh()}}
 function tick(){
   const phase=s.phase,danger=s.damage,d=distance(),entry=s.log[0]
   const held=suspended(s)
@@ -1336,6 +1362,7 @@ function frame(now){
   const sheet=panel.open&&$('damageSheet')
   const live=sheet&&sheet.dataset.live==='true'
   const held=panel.open&&!live
+  if(held&&drill)document.hidden?drill.hold():drill.advance(now)
   sound?.update(s,!s||paused||held,prefs.muted?0:prefs.volume)
   if(s){
     if(!paused&&!held&&advanceClock(dt,live)){
