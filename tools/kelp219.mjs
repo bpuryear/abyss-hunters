@@ -1,4 +1,6 @@
-// node tools/kelp219.mjs --before renders pinned 0.218. Without --before use working sources.
+// --before renders pinned 0.218 or the BASE ref. Without --before use working sources.
+// OUT=results/kelp/close CLOSE=1 node tools/kelp219.mjs for three planted foreground views.
+// Add FILM=1 to sample the last close orbit for five seconds at 16 fps.
 import {build} from 'esbuild'
 import {chromium} from 'playwright-core'
 import {execFileSync} from 'node:child_process'
@@ -6,10 +8,13 @@ import {mkdir,writeFile,readFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 import {relative} from 'node:path'
 import assert from 'node:assert/strict'
-const baseline='5039d7ebac81a21a01ae69ea77b5db1e0384a3b1'
+const baseline=process.env.BASE||'5039d7ebac81a21a01ae69ea77b5db1e0384a3b1'
 const before=process.argv.includes('--before')
-const out='docs/evidence/core219/'+(before?'before':'play')
-const viewport={width:1280,height:720}
+const close=process.env.CLOSE==='1'
+const film=process.env.FILM==='1'
+if(film)assert.ok(close,'FILM=1 requires CLOSE=1')
+const out=process.env.OUT||(close?'results/kelp/close':'docs/evidence/core219/'+(before?'before':'play'))
+const viewport=close?{width:1440,height:900}:{width:1280,height:720}
 const hash=b=>createHash('sha256').update(b).digest('hex')
 await mkdir(out,{recursive:true})
 const probe=`
@@ -28,7 +33,7 @@ if(!(hullFloor>=s.depth+keel&&hullFloor<=25&&hullFloor>=15&&bed.id==='gebco26-2-
 window.fixture={pose,hullFloor,bed:bed.id}
 const canvas=document.createElement('canvas')
 document.body.style.margin='0'
-canvas.style.cssText='width:1280px;height:720px;display:block'
+canvas.style.cssText='width:${viewport.width}px;height:${viewport.height}px;display:block'
 document.body.replaceChildren(canvas)
 const draw=createOcean(canvas)
 draw.followBoat=true
@@ -45,8 +50,8 @@ window.renderFrame=t=>{
 window.renderFrame(0)
 `
 const {outputFiles:[bundle]}=await build({stdin:{contents:probe,resolveDir:process.cwd()},bundle:true,format:'iife',write:false,minify:true,
- plugins:before?[{name:'baseline',setup(b){b.onLoad({filter:/\.js$/},({path})=>{
-   if(!path.includes('/node_modules/'))return {contents:execFileSync('git',['show',baseline+':'+relative(process.cwd(),path)],{maxBuffer:32*1024*1024})}
+ plugins:before?[{name:'baseline',setup(b){b.onLoad({filter:/\.js(?:on)?$/},({path})=>{
+   if(!path.includes('/node_modules/'))return {loader:path.endsWith('.json')?'json':'js',contents:execFileSync('git',['show',baseline+':'+relative(process.cwd(),path)],{maxBuffer:32*1024*1024})}
  })}}]:[]})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 const log={viewport,browser:browser.version(),source:before?baseline:'working tree',bundle:hash(bundle.contents),frames:[],errors:[]}
@@ -56,7 +61,12 @@ try{
  page.on('console',m=>{if(m.type()==='error')log.errors.push(m.text())})
  await page.addScriptTag({content:bundle.text})
  log.fixture=await page.evaluate(()=>window.fixture)
- for(const [name,dx,dy,t] of [['quarter',0,-48,0],['beam',102,0,0],['beam2',0,0,2],['beam4',0,0,4],['stern',261,0,0]]){
+ // Drag the standard low orbit around the same fixed hull. The lower
+ // edge cuts through nearby clumps where the camera clears the floor by 3 m.
+ const views=close?
+   [['canopy',-165,-48,0],['fronds',118,0,0],['roots',83,0,0]]:
+   [['quarter',0,-48,0],['beam',102,0,0],['beam2',0,0,2],['beam4',0,0,4],['stern',261,0,0]]
+ for(const [name,dx,dy,t] of views){
    if(dx||dy){
      await page.mouse.move(400,320)
      await page.mouse.down()
@@ -69,8 +79,26 @@ try{
    log.frames.push({name,...readout,sha256})
    assert.ok(!readout.glError&&readout.depth>0&&readout.bedDepth>15&&readout.bedDepth<25)
  }
- assert.equal(new Set(log.frames.map(f=>f.sha256)).size,5)
- if(!before){
+ assert.equal(new Set(log.frames.map(f=>f.sha256)).size,views.length)
+ if(film){
+   const fps=16,seconds=5,frames=[]
+   log.film={view:'roots',fps,seconds,quality:94,frames}
+   for(let i=0;i<fps*seconds;i++){
+     const result=await page.evaluate(t=>{
+       const sample=window.renderFrame(t)
+       if(document.querySelector('canvas').getContext('webgl2').isContextLost())throw Error('Lost WebGL context')
+       return sample
+     },i/fps)
+     assert.equal(result.glError,0)
+     assert.ok(result.depth>0&&result.depth<result.bedDepth)
+     const file='frame-'+String(i).padStart(3,'0')+'.jpg'
+     const sha256=hash(await page.screenshot({path:out+'/'+file,quality:log.film.quality}))
+     frames.push({file,...result,sha256})
+     if((i+1)%fps===0)console.log(file,result.t)
+   }
+   assert.equal(new Set(frames.map(f=>f.sha256)).size,fps*seconds)
+ }
+ if(!before&&!close){
    const prior=JSON.parse(await readFile('docs/evidence/core219/before/report.json','utf8'))
    assert.deepEqual(log.fixture,prior.fixture)
    const poses=r=>r.frames.map(({sha256,...pose})=>pose)

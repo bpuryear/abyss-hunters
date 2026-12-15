@@ -1,5 +1,6 @@
-"""Rebuild four original benthic studies. Run at the repository root:
+"""Rebuild the original benthic studies. Run at the repository root:
 blender -t 2 -b --python models/atlantic/benthos.py
+Set BED=kelp,kelp_fan,kelp_spire to export only the three animated stands.
 Set BENTHOS_PROOF=1 for two shaded proofs of each model in /tmp.
 Local Z is up, metres. The tiled UVs follow the axes of tubes and blades.
 """
@@ -207,7 +208,13 @@ def basalt():
         barnacles(tree,shell,[(R.gauss(x,.083),R.gauss(y,.059)) for i in range(14)],.038)
     scatter(rock,1.43,55,1.54)
 
-def kelp():
+def kelp_fan():
+    kelp('fan')
+
+def kelp_spire():
+    kelp('spire')
+
+def kelp(form='original'):
     R.seed(121)
     rock=Surface('Mooring stone',.87,True)
     root=Surface('Holdfast and stipes',.61)
@@ -233,10 +240,31 @@ def kelp():
             root.tube([(base+Z*.031,.007,color('655128')),(mid,.004,color('a98b46')),
                        (anchor-Z*.009,.002,color('715123'))],4)
         def spine(t):
-            return base+Z*length*(t-.20*t**4)+reach*length*tilt*t**1.42+X*.35*length*t*t+flow*.048*sin(9*t)*t
+            center=base+Z*length*(t-.20*t**4)+reach*length*tilt*t**1.42+X*.35*length*t*t+flow*.048*sin(9*t)*t
+            # Shape only the free blade. Each form shares the same
+            # stone, holdfasts and first 15 percent of every stalk.
+            u=max(0,(t-.15)/.85)
+            if form=='fan':
+                # Scoured outer ribbons reach across the bed, then fold down
+                # as the unsupported tip hangs past the arch.
+                arch=.31+.32*index/8+.065*sin(2*phi)
+                center+=length*(reach*(.55-.49*index/8)*u**1.7-Z*arch*u**2-X*.14*u*u)
+                center+=Z*.055*sin(7*u+phi)*u*u
+            if form=='spire':
+                # The tall inner fronds twist through a narrower crown.
+                center+=length*((.105-.72*tilt)*reach-X*.30)*u**1.6
+                center+=Z*length*(.074+.077*sin(phi))*u**1.54
+                center+=flow*.042*sin(7*u+phi)*u**1.5
+            return center
         root.tube([(spine(j*.03),.009-.0006*j,color('8b7234')) for j in range(6)],6)
         phase=rand(0,tau)
         twist=rand(-1.7,2.1)
+        if form=='fan':
+            width*=1.32
+            twist*=.66
+        if form=='spire':
+            width*=.73
+            twist+=2.32 if twist>0 else -2.32
         midcolor=color(R.choice(['6c7132','776b2c','877031','61713d','5e6225']))
         last=None
         for i in range(51):
@@ -254,6 +282,11 @@ def kelp():
                 # Undulate each edge independently while keeping the stipe steady.
                 rr=t*63+sin(20*t)+phase+2.25*q
                 curl=.21*sin(rr)*abs(q)**2+.24*q*q+.055*sin(6*q+18*t)
+                if form=='fan':
+                    # Broad scalloped edges, legible on the reduced grid.
+                    curl+=.24*sin(27*t+.9*sin(7*t)+phase+q*2.7)*q*q
+                if form=='spire':
+                    curl+=.15*cos(12*t+phase)*q*q
                 pos=center+right*(q*half*(1+.1*q*q*sin(rr)))+other*(half*curl)
                 c=midcolor.lerp(color('cfa84e'),.55*abs(q)**3+.23*t)
                 c*=.68+.15*cos(q*14+sin(32*t))+.28*sin(t*pi)+.12*sin(rr)+rand(-.07,.07)
@@ -416,7 +449,7 @@ def proof(name):
     for view,angle in enumerate([(.43,-1,.32),(-.91,-.48,.86)]):
         camera.location=aim+V(angle)*span*2
         camera.rotation_euler=(aim-camera.location).to_track_quat('-Z','Y').to_euler()
-        if name=='kelp':scene.frame_set(view*45)
+        if name.startswith('kelp'):scene.frame_set(view*45)
         # Frame each projection from deformed geometry, including the full swell.
         deps=bpy.context.evaluated_depsgraph_get()
         basis=camera.rotation_euler.to_matrix()
@@ -453,10 +486,10 @@ def write(generator):
             viewport.view_distance=span*1.65
     bpy.ops.wm.save_as_mainfile(filepath=str(out/(name+'.blend')),compress=True)
     bpy.ops.export_scene.gltf(filepath=str(out/(name+'.glb')),export_format='GLB',
-        export_vertex_color='MATERIAL',export_yup=True,export_animations=name=='kelp',
+        export_vertex_color='MATERIAL',export_yup=True,export_animations=name.startswith('kelp'),
         export_morph=True,export_morph_normal=True,export_frame_range=True)
     if os.getenv('BENTHOS_PROOF'):proof(name)
 
-for generator in (kelp,anemone,basalt,fan):
+for generator in (kelp,kelp_fan,kelp_spire,anemone,basalt,fan):
     if not os.getenv('BED') or generator.__name__ in os.getenv('BED').split(','):
         write(generator)

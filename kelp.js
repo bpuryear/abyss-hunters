@@ -32,7 +32,8 @@ export function kelpSites(bed,east,north){
       if(!(y<=-5&&y>=-32))continue
       const size=hash(i-211*k,j+48)
       const scale=(.54+.96*size)*(1-.38*Math.max(0,(-y-20)/12))
-      sites.push({x,y,z,scale,angle:hash(i+199,j-153*k)*Math.PI*2})
+      const form=hash(i+564+23*k,j-911)
+      sites.push({x,y,z,scale,form,angle:hash(i+199,j-153*k)*Math.PI*2})
     }
   }
   return sites

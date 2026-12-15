@@ -43,12 +43,13 @@ function norway(){
     // World-space reference independent of the local culling transform.
     const clip=new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
     const frustum=new T.Frustum().setFromProjectionMatrix(clip)
-    const roots=[[],[]]
+    const roots=[[],[]],forms=[[],[]]
     for(const p of sites){
       const point=new T.Vector3(p.x-s.x,p.y+water,p.z+s.y).applyAxisAngle(new T.Vector3(0,1,0),heading)
       if(camera.position.distanceTo(point)>84||!frustum.intersectsSphere(new T.Sphere(point,1.9*p.scale)))continue
       const tier=Number(camera.position.distanceTo(point)>25)
       point.y-=.068*p.scale
+      forms[tier].push(Math.fround(p.form))
       roots[tier].push(new T.Matrix4().makeRotationY(heading+p.angle)
         .scale(new T.Vector3().setScalar(p.scale)).setPosition(point))
     }
@@ -61,6 +62,10 @@ function norway(){
       if(!mesh.visible)return null
       assert.ok(mesh.count<=mesh.instanceMatrix.count)
       assert.deepEqual(mesh.instanceMatrix.updateRanges,[{start:0,count:mesh.count*16}])
+      const habit=mesh.geometry.attributes.habit
+      assert.ok(habit.isInstancedBufferAttribute)
+      assert.deepEqual(habit.updateRanges,[{start:0,count:mesh.count}])
+      assert.deepEqual(Array.from(habit.array.subarray(0,mesh.count)),forms[tier])
       const m=new T.Matrix4()
       for(const [i,root] of expected.entries()){
         mesh.getMatrixAt(i,m)
@@ -121,5 +126,33 @@ test('kelp follows replay time through pause, wrap and rewind without reseeding'
   const start=frame({time:4.75})
   for(const time of [4.75,5,5.125,134.75,0,4.75]){
     assert.deepEqual(frame({time}).poses,start.poses)
+  }
+})
+
+test('each growth form survives a 25 m detail switch at the same root',()=>{
+  const ground=new T.Object3D(),camera=new T.PerspectiveCamera(46,16/9,.25,400)
+  const bed={id:'gebco26-2-0',elevation:()=>-15}
+  const update=kelpBed({},'')
+  ground.material={uniforms:{anchor:{value:new T.Vector2()},hasKelp:{value:false},rootShade:{value:null}}}
+  const sites=kelpSites(bed,0,0)
+  for(const form of [0,1,2]){
+    const p=sites.find(p=>Math.hypot(p.x,p.z)<50&&Math.floor(3*p.form)===form)
+    assert.ok(p)
+    const root=new T.Vector3(p.x,p.y,p.z)
+    for(const range of [24.99,25.01,24.99]){
+      camera.position.copy(root).add(new T.Vector3(0,3,Math.sqrt(range*range-9)))
+      camera.lookAt(root)
+      update(ground,bed,camera,1.25,false)
+      const matches=[]
+      for(const [tier,mesh] of ground.children.entries()){
+        const m=new T.Matrix4()
+        for(let i=0;i<mesh.count;i++){
+          mesh.getMatrixAt(i,m)
+          if(Math.hypot(m.elements[12]-p.x,m.elements[14]-p.z)<.00001)
+            matches.push([tier,mesh.geometry.attributes.habit.getX(i)])
+        }
+      }
+      assert.deepEqual(matches,[[Number(range>25),Math.fround(p.form)]])
+    }
   }
 })

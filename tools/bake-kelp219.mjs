@@ -1,4 +1,4 @@
-// BED=kelp blender -t 2 -b --python-exit-code 1 -P models/atlantic/benthos.py
+// BED=kelp,kelp_fan,kelp_spire blender -t 2 -b --python-exit-code 1 -P models/atlantic/benthos.py
 // node tools/bake-kelp219.mjs
 import assert from 'node:assert/strict'
 import {readFile,writeFile} from 'node:fs/promises'
@@ -75,6 +75,8 @@ for(let i=0;i<9;i++){
 
 // Preserve both edges and the tip of every ribbon. Sample the original
 // 51 x 11 grid at 18 x 4 stations and check the exporter's row order.
+const bladeStart=values.position.length/3
+const selected=[]
 const {vertex,uv}=source('Saccharina_laminae',9000)
 for(let i=0;i<9;i++){
   let prev,outer
@@ -83,6 +85,8 @@ for(let i=0;i<9;i++){
     const ring=[0,3,7,10].map(col=>{
       const k=(i*51+row)*11+col
       assert.ok(Math.abs(uv.getX(k)-col/10)<1e-6&&Math.abs(uv.getY(k)-(1-row/50))<1e-6)
+      selected.push(k)
+      assert.equal(vertex(k),bladeStart+selected.length-1)
       return vertex(k)
     })
     if(prev)for(let c=0;c<3;c++)indices.push(prev[c],prev[c+1],ring[c+1],prev[c],ring[c+1],ring[c])
@@ -101,7 +105,35 @@ assert.equal(triangles,2082)
 ranges.push({name:'Plant',vertices:vertices-stoneVertices,triangles:triangles-stoneTriangles})
 assert.equal(distant.length,210*3)
 assert.ok(distant.every(i=>Number.isInteger(i)&&i>=0&&i<vertices))
-const output={vertices,triangles,ranges,distant,data:gzipSync(binary,{level:9}).toString('base64')}
+// Stalks, stone, pigments and ribbon grids are shared. Only the blade
+// positions and normals vary. Signed shorts give <0.04 mm per-axis error.
+async function blades(name){
+  const bytes=await readFile(new URL('../results/atlantic/'+name+'.glb',import.meta.url))
+  const variant=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length),'')
+  variant.scene.updateMatrixWorld(true)
+  for(const part of ['Mooring_stone','Holdfast_and_stipes','Saccharina_laminae']){
+    const model=variant.scene.getObjectByName(part)
+    const a=model.geometry.attributes,b=scene.getObjectByName(part).geometry.attributes
+    assert.ok(model.matrixWorld.equals(new T.Matrix4()))
+    for(const key of part==='Saccharina_laminae'?['uv','color']:['position','normal','uv','color']){
+      assert.deepEqual(a[key].array,b[key].array,name+' '+part+' '+key)
+    }
+  }
+  const g=variant.scene.getObjectByName('Saccharina_laminae').geometry
+  const buffer=new Int16Array(selected.length*6)
+  for(const [j,key] of ['position','normal'].entries()){
+    const attr=g.attributes[key]
+    const scale=j===0?2:1
+    for(const [i,k] of selected.entries())for(let c=0;c<3;c++){
+      const value=attr.getComponent(k,c)/scale
+      assert.ok(Math.abs(value)<=1.00001)
+      buffer[(j*selected.length+i)*3+c]=Math.round(value*32767)
+    }
+  }
+  return gzipSync(buffer,{level:9}).toString('base64')
+}
+const forms={bladeStart,fan:await blades('kelp_fan'),spire:await blades('kelp_spire')}
+const output={vertices,triangles,ranges,distant,forms,data:gzipSync(binary,{level:9}).toString('base64')}
 const raw=gunzipSync(decode(output.data))
 const g=unpack(output,raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.length))
 for(let i=0;i<g.index.count;i++)assert.equal(g.index.getX(i)<stoneVertices,i<stoneTriangles*3)

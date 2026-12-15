@@ -14,6 +14,7 @@ test('northern kelp follows signed survey elevations at absolute chart coordinat
     const sites=kelpSites(bed,east,north)
     assert.ok(nearby(sites,east,north).length>0,bed.id)
     assert.equal(new Set(sites.map(p=>[p.x,p.z].join())).size,sites.length)
+    assert.deepEqual(new Set(sites.map(p=>Math.floor(p.form*3))),new Set([0,1,2]))
     for(const {x,y,z,scale,angle} of sites){
       assert.ok([x,y,z,scale,angle].every(Number.isFinite))
       assert.ok(scale>0)

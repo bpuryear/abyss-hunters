@@ -8,15 +8,38 @@ import data from './kelp.json' with {type:'json'}
 // in local Y-up coordinates. Stipes and holdfasts below 38 cm stay fixed.
 function stand(uniforms,common){
   const geometry=unpack(data,gunzipSync(decode(data.data)).buffer)
+  // Both LODs can pick a silhouette per plant without adding batches.
+  const {bladeStart}=data.forms
+  for(const name of ['fan','spire']){
+    const bytes=gunzipSync(decode(data.forms[name]))
+    const poses=new Int16Array(bytes.buffer,bytes.byteOffset,bytes.byteLength/2)
+    const stride=(data.vertices-bladeStart)*3
+    for(const [i,attr] of ['Position','Normal'].entries()){
+      const values=new Int16Array(data.vertices*3)
+      values.set(poses.subarray(i*stride,(i+1)*stride),bladeStart*3)
+      geometry.setAttribute(name+attr,new T.BufferAttribute(values,3,true))
+    }
+  }
   const material=new T.ShaderMaterial({
     side:T.DoubleSide,vertexColors:true,uniforms:{...uniforms,swellTime:{value:0}},
     vertexShader:`
       uniform float swellTime;
+      attribute vec3 fanPosition,fanNormal,spirePosition,spireNormal;
+      attribute float habit;
       varying vec3 p,normalSea,albedo;
       void main(){
         mat4 basis=modelMatrix*instanceMatrix;
         vec3 root=basis[3].xyz;
-        vec3 blade=position;
+        vec3 blade=position,n=normal;
+        if(gl_VertexID>=${bladeStart}){
+          if(habit<.333333){
+            blade=2.*fanPosition;
+            n=fanNormal;
+          }else if(habit<.666667){
+            blade=2.*spirePosition;
+            n=spireNormal;
+          }
+        }
         float h=max(0.,blade.y-.38);
         float phase=1.25663706*swellTime-3.4*h+.88*blade.x-.49*blade.z+instanceMatrix[0].x*3.;
         blade+=h*vec3(.134*sin(phase),-.041*sin(phase),-.059*cos(phase));
@@ -25,12 +48,14 @@ function stand(uniforms,common){
         // Compress under the keel during a grounding.
         float keelGap=length(vec3(root.x,min(0.,root.y+5.),max(0.,abs(root.z)-43.)));
         blade.y*=mix(.09,1.,smoothstep(.4,2.6,keelGap));
-        blade.y-=1.45*smoothstep(54.,84.,range);
+        // Sink the pale bases into the shelf. Keep the stalks connected.
+        blade.y-=.058+1.45*smoothstep(54.,84.,range);
         p=(basis*vec4(blade,1.)).xyz;
         // A shared current gives the differently rotated plants a common lean.
-        p.xz+=mat2(modelMatrix[0].xz,modelMatrix[2].xz)*vec2(.32,-.14)*h*h;
-        normalSea=normalize(mat3(basis)*normal);
-        albedo=color;
+        p.xz+=mat2(modelMatrix[0].xz,modelMatrix[2].xz)*vec2(.32,-.14)*h*h*length(instanceMatrix[0].xyz);
+        normalSea=normalize(mat3(basis)*n);
+        vec3 olive=mix(vec3(.77,1.05,.91),vec3(1.10,.94,.74),habit);
+        albedo=color*(gl_VertexID<${data.ranges[0].vertices}?vec3(.26,.30,.29):olive);
         gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
       }`,
     fragmentShader:common+`
@@ -52,6 +77,8 @@ function stand(uniforms,common){
   // fits five cells per axis, the complete patch fits fifteen.
   return [geometry,distant].map((g,i)=>{
     const mesh=new T.InstancedMesh(g,material,(i?15:5)**2*8)
+    g.setAttribute('habit',new T.InstancedBufferAttribute(new Float32Array(mesh.instanceMatrix.count),1)
+      .setUsage(T.DynamicDrawUsage))
     mesh.count=0
     mesh.frustumCulled=false
     mesh.instanceMatrix.setUsage(T.DynamicDrawUsage)
@@ -120,14 +147,17 @@ export function kelpBed(uniforms,common){
       const mesh=meshes[d2<=25*25?0:1]
       matrix.makeRotationY(site.angle).scale(scale.setScalar(site.scale))
       matrix.setPosition(site.x-u,site.y-.068*site.scale,site.z-v)
+      mesh.geometry.attributes.habit.setX(mesh.count,site.form)
       mesh.setMatrixAt(mesh.count++,matrix)
     }
     for(const mesh of meshes){
       if(!mesh.count)continue
       mesh.material.uniforms.swellTime.value=seconds%5
-      mesh.instanceMatrix.clearUpdateRanges()
-      mesh.instanceMatrix.addUpdateRange(0,mesh.count*16)
-      mesh.instanceMatrix.needsUpdate=true
+      for(const attr of [mesh.instanceMatrix,mesh.geometry.attributes.habit]){
+        attr.clearUpdateRanges()
+        attr.addUpdateRange(0,mesh.count*attr.itemSize)
+        attr.needsUpdate=true
+      }
       floor.material.uniforms.hasKelp.value=true
       mesh.visible=true
     }
