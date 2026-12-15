@@ -3,27 +3,21 @@ from pathlib import Path
 import base64, re, subprocess, html
 
 source = Path("docs/gap51")
-chapters = dict(bergen="Bergen",next="Next decision",water="Water",dispatch="Orders",priorities="Priorities",routing="Route test",current="Findings",roadmap="Roadmap", **{"cold-waters":"Cold Waters","sea-power":"Sea Power"},
+chapters = dict(slots="Pilot slots",bergen="Bergen",next="Next decision",water="Water",dispatch="Orders",priorities="Priorities",routing="Route test",current="Findings",roadmap="Roadmap", **{"cold-waters":"Cold Waters","sea-power":"Sea Power"},
                 interface="Interface", playthrough="Walkthrough", decisions="Decisions",
                 world="World", trial="Passage trial")
 images = {}
-# Preserve the previous edition's frame numbers for its historical plates.
-historical = {}
-
 def link(match):
     name, path = match.groups()
     if path.startswith("https://"):
         return match.group()
     if path.endswith(".md") and path[:-3] in chapters:
         return f"[{name}](#{path[:-3]})"
-    if path == "../evidence/core97/protocol.md" or (path.startswith(("../evidence/core96/", "../evidence/core97/", "../evidence/core99/", "../evidence/core100/", "../evidence/core101/", "../evidence/core102/", "../evidence/core103/")) and path.endswith(".json")):
+    if path == "../evidence/core97/protocol.md" or (path.startswith(("../evidence/core96/", "../evidence/core97/", "../evidence/core99/", "../evidence/core100/", "../evidence/core101/", "../evidence/core102/", "../evidence/core103/", "../evidence/core104/")) and path.endswith(".json")):
         data=base64.b64encode((source/path).read_bytes()).decode()
         mime="text/plain" if path.endswith(".md") else "application/json"
         return f'<a download="{Path(path).name}" href="data:{mime};base64,{data}">{html.escape(name)}</a>'
     if path.endswith((".png",".jpg")):
-        if not path.startswith("../evidence/core103/"):
-            historical.setdefault(path, "frame"+str(len(historical)))
-            return f"[{name}](Abyss-Study-0.102.html#{historical[path]})"
         images.setdefault(path, "frame"+str(len(images)))
         return f"[{name}](#{images[path]})"
     return name+" ("+"\x60"+path+"\x60"+")"
@@ -59,5 +53,5 @@ output.append("</main></html>")
 page = ''.join(output)
 for target in re.findall('href="#([^"]+)"',page):
     assert f'id="{target}"' in page, target
-Path('../Abyss-Study-0.103.html').write_text(page)
+Path('../Abyss-Study-0.104.html').write_text(page)
 print(len(chapters),"chapters",len(images),"captures")

@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.104 · Pilot slots** · Choose Plan battle → Convoy crossing → Pilot slots. Compare 70001 and 70019 using the [booking guide and trial results](docs/gap51/slots.md).
+
 **0.103 · Bergen watch** · Plan battle → Convoy crossing → Bergen → Auto → Outer reach. Enter 159 and follow the [late watch](docs/gap51/bergen.md).
 
 **0.102 · Formation view** · [Current roadmap](docs/gap51/next.md) · [Compare the water](docs/gap51/water.md). Try Convoy crossing 371. In the fixed formation view compare the three ships from 03:06 to 03:16.

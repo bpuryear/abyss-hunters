@@ -6,7 +6,10 @@ import {clock} from './operations.js'
 
 const picks=[97,197,92]
 export function chooseEncounter(show,launch){
-  let outer=false,watch=0,size='ocean',helm,duty='crossing'
+  let chosenOuter=false,watch=0,size='ocean',chosenHelm,duty='crossing'
+  const departure=()=>size==='crossing'&&duty==='slot'
+    ?{slot:true,outer:false,helm:'auto'}
+    :{slot:false,outer:chosenOuter,helm:chosenHelm}
   show('Plan single battle',`<div id="planner">
     <div class="planStamp">Norwegian Sea　/　1987
       <span class="planScale" role="group" aria-label="Scenario">
@@ -23,6 +26,7 @@ export function chooseEncounter(show,launch){
         <button data-duty="recall">Early recall</button>
         <button data-duty="berth">Bergen</button>
         <button data-duty="queue">Bergen held</button>
+        <button data-duty="slot">Pilot slots</button>
       </div>
       <div id="dutyNote" aria-live="polite"></div>
     </div>
@@ -58,6 +62,9 @@ export function chooseEncounter(show,launch){
   const get=q=>root.querySelector(q)
   const field=get('#encounterNumber'),go=get('[data-act=launchPlan]')
   function update(){
+    const {slot,outer,helm}=departure()
+    get('[data-helm=manual]').disabled=slot
+    get('[data-route=outer]').disabled=slot
     go.textContent=size==='crossing'&&duty!=='crossing'?'Begin patrol':'Begin battle'
     get('#planDuty').hidden=size!=='crossing'
     for(const el of root.querySelectorAll('[data-duty]'))el.setAttribute('aria-pressed',String(el.dataset.duty===duty))
@@ -66,6 +73,7 @@ export function chooseEncounter(show,launch){
       sealed:'Handover planned inside 900 m at 03:00. The 01:00 dispatch may cancel it. Then clear either passage.',
       relief:'01:00 confirms handover. At 03:00 be within 900 m of departure. Then clear either passage.',
       berth:'Within 900 m at 03:00. If Bergen is late, hold until she arrives or shore relief at 04:00.',
+      slot:'Start on Auto heading north. At 01:00 take North with shore relief or wait for Bergen and use Outer reach.',
       queue:'At 01:00 Bergen is held. Be beyond 900 m at 03:00.',
       recall:'01:00 cancels handover. At 03:00 be beyond 900 m from departure. Then clear either passage.'
     }[duty]
@@ -108,6 +116,12 @@ export function chooseEncounter(show,launch){
     const destination=outer?p.alternate:p.main
     const arrival=entry?'Reach circle ~'+clock(entry):'No arrival by deadline'
     const warning=p.opening.conflict==='Transit during hold'?'Closure interrupts hold':p.opening.conflict?'Hold blocked until '+clock(p.opens):''
+    if(slot){
+      get('#sailingNote').innerHTML='<strong>Auto · 16 kn · North passage</strong>'+
+        p.weather+' · North closed '+clock(p.closes)+'–'+clock(p.opens)+'.<br>'+
+        'Choose one pilot slot at 01:00. Complete the passage hold before your slot closes.'
+      return
+    }
     get('#sailingNote').innerHTML='<strong>'+(guided?'Auto':'Manual')+' · '+speed+' kn · '+arrival+'</strong>'+
       p.weather+' · '+clock(p.deadline)+' limit · North closed '+clock(p.closes)+'–'+clock(p.opens)+'.<br>'+
       (warning?'<b>'+warning+'.</b><br>':'')+
@@ -116,17 +130,18 @@ export function chooseEncounter(show,launch){
   }
   for(const el of root.querySelectorAll('[data-duty]'))el.onclick=()=>{duty=el.dataset.duty;update()}
   for(const el of root.querySelectorAll('[data-size]'))el.onclick=()=>{size=el.dataset.size;update()}
-  for(const el of root.querySelectorAll('[data-helm]'))el.onclick=()=>{helm=el.dataset.helm;update()}
+  for(const el of root.querySelectorAll('[data-helm]'))el.onclick=()=>{if(!departure().slot)chosenHelm=el.dataset.helm;update()}
   get('#openCrossing').onclick=openCrossing
   field.oninput=update
   field.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go.click()}}
   get('#drawPlan').onclick=()=>{field.value=crypto.getRandomValues(new Uint32Array(1))[0];update()}
   for(const el of root.querySelectorAll('[data-preset]'))el.onclick=()=>{field.value=el.dataset.preset;update()}
-  for(const el of root.querySelectorAll('[data-route]'))el.onclick=()=>{outer=el.dataset.route==='outer';update()}
+  for(const el of root.querySelectorAll('[data-route]'))el.onclick=()=>{if(!departure().slot)chosenOuter=el.dataset.route==='outer';update()}
   for(const el of root.querySelectorAll('[data-watch]'))el.onclick=()=>{watch=Number(el.dataset.watch);update()}
   go.onclick=e=>{
     e.stopPropagation()
     const seed=parseEncounter(field.value)
+    const {outer,helm}=departure()
     if(seed!==null)launch(seed,outer,watch,true,size==='drill'?true:size==='crossing'?duty:size,helm)
   }
   update()

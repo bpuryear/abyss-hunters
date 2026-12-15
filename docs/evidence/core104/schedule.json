@@ -1,0 +1,33 @@
+{
+  "seed": 70001,
+  "results": [
+    {
+      "northClose": 1005,
+      "outerClose": 1215,
+      "side": "north",
+      "time": 1005,
+      "result": "loss"
+    },
+    {
+      "northClose": 1005,
+      "outerClose": 1215,
+      "side": "outer",
+      "time": 1147,
+      "result": "win"
+    },
+    {
+      "northClose": 1125,
+      "outerClose": 1095,
+      "side": "north",
+      "time": 1106,
+      "result": "win"
+    },
+    {
+      "northClose": 1125,
+      "outerClose": 1095,
+      "side": "outer",
+      "time": 1095,
+      "result": "loss"
+    }
+  ]
+}

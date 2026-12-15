@@ -1,0 +1,41 @@
+{
+  "calibration": {
+    "wins": 96,
+    "northChosen": 35,
+    "outerChosen": 61,
+    "northErrors": 0,
+    "outerErrors": 0,
+    "misses": []
+  },
+  "exploratory": {
+    "wins": 94,
+    "northChosen": 39,
+    "outerChosen": 57,
+    "northErrors": 0,
+    "outerErrors": 1,
+    "misses": [
+      {
+        "seed": 50040,
+        "north": -1005,
+        "outer": -1215,
+        "northEstimate": 1012,
+        "outerEstimate": 1239
+      },
+      {
+        "seed": 50090,
+        "north": -1005,
+        "outer": -1215,
+        "northEstimate": 1129,
+        "outerEstimate": 1188
+      }
+    ]
+  },
+  "independent": {
+    "wins": 96,
+    "northChosen": 39,
+    "outerChosen": 57,
+    "northErrors": 0,
+    "outerErrors": 2,
+    "misses": []
+  }
+}

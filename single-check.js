@@ -10,7 +10,7 @@ import {positionOf,publicFrame} from './playback.js'
 const primary='abyss.single.1',backup=primary+'.backup'
 // Versions 3–5 keep their original crossing geometry. Updated orders
 // replay from the selected brief and elapsed time, never a saved status.
-const briefByVersion=new Map([[3,'crossing75'],[4,'crossing80'],[5,'crossing'],[6,'relief'],[7,'recall'],[8,'sealed'],[9,'berth'],[10,'queue']])
+const briefByVersion=new Map([[3,'crossing75'],[4,'crossing80'],[5,'crossing'],[6,'relief'],[7,'recall'],[8,'sealed'],[9,'berth'],[10,'queue'],[11,'slot']])
 const dutyVersion=new Map([...briefByVersion].filter(([version])=>version>=6).map(([version,brief])=>[brief,version]))
 const maxInputs=16384,maxBytes=768*1024
 const dial=['heading','depth','speed']
@@ -25,6 +25,8 @@ export function record(inputs,s,key,value=null){
 }
 
 function apply(s,key,value){
+  if(key==='northSlot'||key==='outerSlot')return value===null&&order(s,key)
+  if(key==='divert'&&s.battle?.duty?.permit)return false
   if(['waypoint','card','beat','pumpFocus'].includes(key))return order(s,key,value)
   if(key==='select'){
     if(!s.contacts.some(c=>c.id===value))return false
@@ -73,6 +75,7 @@ export function decodeBattle(raw){
     const helm=planned?first[3]:undefined
     if(planned&&(!Array.isArray(first)||!(first.length===3||first.length===4&&['manual','auto'].includes(helm))||first[0]!==0||
         !Number.isInteger(code)||code<0||code>=2*watches.length))return null
+    if(brief==='slot'&&(code%2||helm==='manual'))return null
     const state=startEncounter(seed,!!(code%2),Math.floor(code/2),planned,offshore,helm)
     if(version>=6&&state.battle.duty?.mode!==brief)return null
     if(version===5&&state.battle.convoy.front===undefined)return null
@@ -94,6 +97,7 @@ export function decodeBattle(raw){
       }
       if(state.time===time)return {state,review,breaches,course,inputs,previousPose}
       if(state.time===time-1)previousPose=publicFrame(state)
+      if(brief==='slot'&&state.time===60&&!state.battle.duty.permit)return null
       step(state)
       if(state.result)return null
       respond(state)

@@ -67,6 +67,7 @@ export function renderUnits(s,focusId,$,act){
     if(s.deadline-s.time<s.goal.hold-b.plan.seconds)task='Time remaining is too short for the '+s.goal.hold+' s hold.'
   }
   if(b.duty&&!b.secured)task=dutyText(s)
+  if(b.duty?.permit&&b.secured)task='Pilot booked · '+withdrawal(s)
   $('objective').textContent=task
   $('phase').textContent=s.single?(b.secured?'Step 2 of 2':'Step 1 of 2'):'Day '+b.c.turn+' / 5'
   $('liveLeg').querySelector('p').textContent=task

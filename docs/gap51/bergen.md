@@ -30,5 +30,3 @@ Take the [Cold Waters](cold-waters.md) lesson about varied obligations and the [
 Test the stopped helm action too. The [late chart](../evidence/core103/late/1280-berth-delayed.jpg) offers “Head early” beside an order to stay. Ask players whether they understand the risk before they press it. Inspect view switches and real-time interruptions with fresh players before adding further assignments.
 
 The [paired Chromium runs](../evidence/core103/paired/review.json) cover both variants to 03:00 at 1280 × 720 and 1920 × 1080 on the first candidate. After a missing-duty guard, planner copy and review distance correction, the [release check](../evidence/core103/late/review.json) covers encounter 159 to 04:00 at 1280 × 720. Full voyages above used the simulation directly. No human or external competitive test took place.
-
-The new captures are embedded in this edition. For older screenshots, keep Abyss-Study-0.102.html in the same directory.

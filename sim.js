@@ -1,3 +1,4 @@
+import {bookPassage} from './permit104.js'
 import {speedLimit} from './speed-limit.js'
 import {wakeOrder} from './resonance.js'
 import {chooseSupport} from './support.js'
@@ -100,6 +101,11 @@ function offerRescue(s) {
 }
 
 export function order(s,key,value) {
+  if(key==='northSlot'||key==='outerSlot')return bookPassage(s,key,order,report)
+  if(s.battle?.duty?.mode==='slot'){
+    if(key==='divert'&&s.battle.duty.permit)return false
+    if(!s.battle.duty.permit&&key==='repair')return false
+  }
   if(key==='card'||key==='beat')return wakeOrder(s,key,value)
   if(key==='support')return chooseSupport(s,value)
   if (s.result) return
@@ -394,6 +400,8 @@ function mission(s) {
 
 export function step(s) {
   if (s.result) return
+  if(s.battle?.duty?.mode==='slot'&&s.time===60&&!s.battle.duty.permit)
+    return finish(s,'loss','No pilot booked at 01:00.')
   // Upgrade older snapshot fields without changing its helm orders.
   s.rescued ??= 0
   s.rescue ??= null
@@ -424,7 +432,7 @@ export function step(s) {
 }
 
 // Project current orders without evolving the world or observing hidden actors.
-export function forecast(s,previewPatch=false,samplePosition,restartSpeed){
+export function forecast(s,previewPatch=false,samplePosition,restartSpeed,resumeAt){
   const b=s.battle
   const boat={x:s.x,y:s.y,heading:s.heading,depth:s.depth,speed:s.speed,
     targetHeading:s.targetHeading,targetDepth:s.targetDepth,targetSpeed:s.targetSpeed,
@@ -442,6 +450,7 @@ export function forecast(s,previewPatch=false,samplePosition,restartSpeed){
   const horizon=b?.bluewater?s.deadline-s.time:b?Math.min(360,s.deadline-s.time):360
   for(let t=1;t<=horizon;t++){
     const working=!!boat.repairing
+    if(resumeAt===s.time+t-1)boat.targetSpeed=16
     helm(boat)
     // A hypothetical follow-up order, only for the paused crew comparison.
     if(working&&!boat.repairing&&restartSpeed!==undefined)boat.targetSpeed=restartSpeed

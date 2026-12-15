@@ -207,9 +207,9 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
     const sectorZoom=bluewater?.14:.46
     const members=s.battle?.convoy?.members
     const current=members?.find(v=>v.id===convoyFocus)
-    const duty=(s.time<=180||!s.battle?.secured)&&s.battle?.duty
+    const duty=!s.battle?.secured&&s.battle?.duty
     const reliefShip=!s.battle?.secured&&Number.isFinite(duty?.line)&&members?.[1]
-    if(follow==='duty'&&s.time>=180&&!reliefShip)localView()
+    if(follow==='duty'&&!duty)localView()
     if(follow==='pair'&&!current)follow='own'
     const paired=follow==='pair'&&bluewater&&!mini&&!!current
     if(!draft?.goal)onPair(paired)
@@ -484,7 +484,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
           const status=crossed?'Crossed':Math.ceil(duty.line-reliefShip.y)+' m to go'
           note(1,u,v,'Bergen line · '+status,small,tint,{required:true,side:-1,gap:half+6,start:half})
         }
-        const title=reliefShip&&s.time>=180?'Hold until relief':s.time<60?'Pending · Inside 03:00':recall?'Recall · Outside 03:00':'Relief · Inside 03:00'
+        const title=duty.mode==='slot'&&!duty.permit?'Pilot choice · 01:00':reliefShip&&s.time>=180?'Hold until relief':s.time<60?'Pending · Inside 03:00':recall?'Recall · Outside 03:00':'Relief · Inside 03:00'
         note(0,a,b,title,sans,color,{required:true,start:r,gap:Math.max(r+10,26),vertical:-r-18})
       }
     }

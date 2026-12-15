@@ -73,11 +73,11 @@ export function holdWindow(s,visits,{windows}){
   }
 }
 
-export function projectHold(s,schedule,restartSpeed){
+export function projectHold(s,schedule,restartSpeed,resumeAt){
   const visits=new Uint8Array(s.deadline-s.time+1)
   const projection=forecast(s,false,(t,x,y)=>{
     visits[t]=Math.hypot(x-s.goal.x,y-s.goal.y)<=s.goal.radius
-  },restartSpeed)
+  },restartSpeed,resumeAt)
   const possible=holdWindow(s,visits,schedule)
   const finish=schedule.unknown?undefined:possible
   const noWindow=possible===undefined

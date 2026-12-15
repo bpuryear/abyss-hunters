@@ -1,3 +1,5 @@
+import './slot-offer.css'
+import {offerMarkup,bookingDue} from './slot-offer.js'
 import {dutyText,dutyEvent} from './patrol-duty.js'
 import {formationGuide,fixedFormation,fitsFormation,resumeFormation} from './formation.js'
 import {yieldNearOuter,resumedOutlook} from './passage-window.js'
@@ -18,7 +20,7 @@ import {record,saveBattle,loadBattle,retryAt} from './single-check.js'
 let inputs=[],replacement=null
 function order(state,key,value){
   const accepted=simulateOrder(state,key,value)
-  if(state?.single&&(!['card','beat','waypoint','pumpFocus'].includes(key)||accepted))record(inputs,state,key,value)
+  if(state?.single&&(!['card','beat','waypoint','pumpFocus','northSlot','outerSlot'].includes(key)||accepted))record(inputs,state,key,value)
   if(['guide','heading','divert'].includes(key))plotting=false
   return accepted
 }
@@ -521,7 +523,7 @@ function show(title,html,back='Close'){
   panel.classList.toggle('war',title==='North Line'||title==='Breakwater')
   const passage=title==='Sound Passage'
   panel.classList.toggle('dispatch-book',passage)
-  panel.classList.toggle('paper',folio||title==='Review heading'||title==='Review course'||title==='Compare passages'||title==='Plan single battle'||title==='North Line'||title==='Breakwater'||title==='Campaign seed'||title==='Battle orders'||passage||title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
+  panel.classList.toggle('paper',folio||title==='Pilot booking'||title==='Review heading'||title==='Review course'||title==='Compare passages'||title==='Plan single battle'||title==='North Line'||title==='Breakwater'||title==='Campaign seed'||title==='Battle orders'||passage||title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
   panel.innerHTML='<h2>'+title+'</h2>'+html+(back?button('close',back):'')
   if(!panel.open)panel.showModal()
   panel.scrollTop=0
@@ -847,6 +849,14 @@ function refresh(){
     act('changeLane').textContent=needsPassageReview(s)?'Compare routes':'Switch passage'
     act('changeLane').title=needsPassageReview(s)?'Compare entry estimates before switching':'Switch return route and start helm assistance'
     act('changeLane').disabled=!!s.repairing
+    if(s.battle.duty?.mode==='slot'){
+      for(const id of ['changeLane','switchLane']){
+        const el=act(id)
+        el.textContent=s.battle.duty.permit?'Pilot booked':s.time===60?'Choose pilot':'Booking 01:00'
+        el.disabled=!bookingDue(s)
+        el.title=s.battle.duty.permit?'Passage fixed for this sailing':'Choose a passage at 01:00'
+      }
+    }
     if(!paused&&!seeking&&!s.damage&&s.followNotice&&rate===1&&s.time<s.followNotice.until)
       $('hintText').textContent='1× · '+s.followNotice.text
   }
@@ -909,6 +919,8 @@ function routeOrders(b,projection){
   $('progress').hidden=g.level!==undefined
   const text=s.repairing?'Repairing · '+s.repairing+' s':
     onStation?stopped?(offDepth?'Holding position':'On station'):'Order stop':
+    stopped&&!b.secured&&(b.duty?.mode==='berth'||b.duty?.permit==='outer')&&s.time>=60?
+      (b.guided?'Resume':'Auto')+' 16 kn · Watch at risk':
     b.guided&&!stopped?'Release helm assistance':(s.single&&!b.secured?'Head early to ':'Run to ')+g.name+' · '+(b.drive?.cooldown?'Cooling':Math.max(s.targetSpeed,16)+' kn')
   for(const button of [act('course'),act('guide'),act('foldGuide')]){
     button.classList.toggle('nextLeg',next)
@@ -1200,6 +1212,9 @@ function singleOrders(){
   const hold='Hold the gold circle at '+s.goal.name+' for '+s.goal.hold+' seconds while open.'
   const task=s.battle.duty?dutyText(s):s.battle.secured?hold:'Complete the Petrel objective.'
   const next=s.battle.secured?'Passage · '+returnState(s):'Then · '+hold
+  if(s.battle.duty?.mode==='slot')return `<div class="briefLead">Pilot slots · Norwegian Sea <span>${clock(s.time)} / ${clock(s.deadline)}</span></div>
+    <p><strong>${task}</strong></p><p>At 01:00 choose one pilot. North gives shore relief immediately. Outer requires Sable within 900 m of the start at 03:00. If Bergen is late, remain there until she crosses or shore takes over at 04:00.</p>
+    <p>Booking sets direct Auto helm and gives up the other passage. Set speed to resume after relief. Complete the ${s.goal.hold} s hold by the booked time.</p>`
   if(s.battle.duty)return `<div class="briefLead">${s.battle.rival} · Norwegian Sea <span>${clock(s.time)} / ${clock(s.deadline)}</span></div>
     <p><strong>${task}</strong></p><p>${s.battle.duty.line!=null&&!s.battle.secured?'Remote watch. Bergen must cross the chart line 500 m north of her departure. If port holds her at 01:00, be beyond 900 m from your own start at 03:00. Otherwise be within 900 m then. If she runs late, stay inside until she crosses or shore relief arrives at 04:00.':s.time<60?'Be within 900 m of the start at 03:00 for handover. Check for revised orders at 01:00.':s.battle.secured?'Station duty complete.':'The ring is centred on your departure position. Your position at exactly 03:00 decides the outcome.'}</p>
     <p>${next} You may change passage.</p><p>Auto helm heads straight for the passage. Set speed to zero to wait. Restore speed to leave. N advances to the next report. V changes view.</p>`
@@ -1269,7 +1284,24 @@ function setCompactHelm(compact){
   toggle.setAttribute('aria-expanded',String(!compact))
   toggle.textContent=compact?'Full helm · H':'Compact · H'
 }
+function offerPilot(){
+  cancelSeek()
+  paused=true
+  acc=0
+  stopReason='Choose pilot · Book before resuming'
+  show('Pilot booking',offerMarkup(s),'Review orders')
+  panel.querySelector('[data-act=close]').focus({preventScroll:true})
+}
+function acceptPilot(key){
+  if(!bookingDue(s)||!order(s,key))return
+  plotting=false
+  stopReason=s.battle.report
+  panel.close()
+  refresh()
+}
 const actions={
+  northSlot:()=>acceptPilot('northSlot'),
+  outerSlot:()=>acceptPilot('outerSlot'),
   helmSize:()=>{
     if(!s?.single||!act('helmSize').getClientRects().length)return
     const compact=!$('helm').classList.contains('compact')
@@ -1607,6 +1639,7 @@ const actions={
     render?.cut();refresh()
   },
   switchLane:()=>{
+    if(bookingDue(s))return offerPilot()
     if(!needsPassageReview(s)){order(s,'divert');refresh();return}
     const comparison=comparePassages(s)
     if(!comparison)return
@@ -1861,6 +1894,7 @@ document.onkeydown=e=>{
 window.onresize=()=>{if(s)refresh()}
 document.onvisibilitychange=()=>{meter.reset();adaptive.sample(performance.now(),false);if(document.hidden&&s&&!s.result){if(panel.open)drill?.hold();cancelSeek();if(photo)wasPaused=true;paused=true;refresh()}}
 function tick(){
+  if(bookingDue(s))return offerPilot()
   const coasting=seeking&&s.battle?.bluewater&&!s.battle.guided&&!s.repairing&&!s.targetSpeed&&s.speed>0
   const brakeMark=seeking&&s.battle?.waypoint?.stop&&s.battle.waypoint
   const outside=seeking&&!bergenNear(s)
@@ -1926,7 +1960,8 @@ function tick(){
       stopReason=s.battle.lastOwn===s.time?'Sable hit · D for damage control':supportEvent?s.log[0]:'Main crew clear · '+waterReadout(s.battle.own).summary
     }
     if(prefs.assist&&s.battle.drive?.cooldown===60){paused=true;acc=0;stopReason='Drive overheated · cooling'}
-    if(s.battle.duty&&(s.time===60||s.time===180||s.time>180&&s.battle.secured===s.time)){
+    if(bookingDue(s))offerPilot()
+    else if(s.battle.duty&&(s.time===60||s.time===180&&s.battle.duty.permit!=='north'||s.time>180&&s.battle.secured===s.time)){
       cancelSeek()
       stopReason=dutyEvent(s)
       paused=true

@@ -1,0 +1,12 @@
+#panel:has(#slotOffer){width:min(820px,95vw)}
+#slotOffer{font:500 16px/1.45 var(--display);color:#233638}
+#slotOffer header,#slotOffer thead{font:600 13px/1.4 var(--mono,monospace);text-transform:uppercase;letter-spacing:.07em}
+#slotOffer header{border-block:1px solid #737d72;padding:8px 0}
+#slotOffer header span{float:right}
+#slotOffer table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+#slotOffer thead{color:#edf1df;background:#253f41}
+#slotOffer th,#slotOffer td{padding:9px 10px;border-bottom:1px solid #8b9183}
+#slotOffer td:last-child{text-align:right}
+#slotOffer small{display:block;font-weight:500}
+#slotOffer .tight{color:#913825;font-weight:bold}
+#slotOffer footer{color:#4c5b55;border-top:1px solid #919686;padding:10px 0 15px;font-size:14px}
