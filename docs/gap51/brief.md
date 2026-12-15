@@ -1,5 +1,7 @@
 # Project Abyss · Sandbox systems
 
+> **Updated direction · [#22](https://github.com/bpuryear/abyss-hunters/issues/22).** The owner has retired rhythm prompts from the design. Any suggestion below to retain optional pulse practice or an arcade mode is historical. See the [patrol event studies](../PATROL_EVENT_STUDIES.md).
+
 **Desktop roadmap · 0.161** · [Cold Waters study](cold-waters.md) · [Sea Power study](sea-power.md) · [Performance results](load154.md)
 
 Build rules that still work after changing the map, vessel, weather and starting position. Use encounters as regression fixtures only. Defer campaign work. A useful improvement gives the player a decision and makes the consequence observable across many starting states.

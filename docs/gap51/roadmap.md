@@ -1,5 +1,7 @@
 # Evidence archive and original roadmap
 
+> **Updated direction · [#22](https://github.com/bpuryear/abyss-hunters/issues/22).** The owner has retired rhythm prompts from the design. Any suggestion below to retain optional pulse practice or an arcade mode is historical. See the [patrol event studies](../PATROL_EVENT_STUDIES.md).
+
 Read the [current decision page](brief.md) first. The entries below are historical proposals, in reverse release order. The original 0.51 assessment follows them.
 
 **0.134 · [Crew time](crew-window.md)**. Test whether a later order turns the extra kit into an assignment saved.
