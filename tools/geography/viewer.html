@@ -1,0 +1,78 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>ABYSS · Regional depth atlas</title>
+<style>
+*{box-sizing:border-box}body{background:#0b191d;color:#ebefe6;font:16px system-ui;margin:3vh auto;width:1020px}
+header,main,nav{display:flex;align-items:center;justify-content:space-between}
+h1{font:normal 31px Georgia;margin:12px 0}nav{gap:6px}
+button{font:inherit;color:inherit;background:#162d33;border:1px solid #395051;padding:8px 15px;cursor:pointer}
+button[aria-pressed=true]{background:#e1ce97;color:#172125}
+main{align-items:start;border-block:1px solid #42616a;padding:18px 0;margin:12px 0}
+canvas{cursor:crosshair}aside{width:274px}small,label,footer{font-size:14px;color:#b1c9c8}
+strong,output{display:block;font:16px/1.65 monospace;color:#eed6a4}
+output{height:68px;margin:8px 0}i{display:inline-block;width:30px;height:13px;margin-right:12px}
+#legend{font:14px/23px monospace;margin:10px 0}label{display:block;margin:8px 0}
+footer{line-height:1.7}a{color:#c7dcd2}
+</style>
+<header><h1>ABYSS &nbsp; / &nbsp; Regional depth atlas</h1><nav></nav></header>
+<main>
+<canvas width="720" height="520" aria-label="Regional marine depth bands, north up"></canvas>
+<aside>
+<small>180 × 130 km &nbsp; · &nbsp; North up</small>
+<output></output>
+<small>DEPTH BAND &nbsp; / &nbsp; METRES</small>
+<div id="legend"></div>
+<label><input type="checkbox" checked> Current game coastline</label>
+<label><input type="checkbox"> Highlight mask differences</label>
+</aside></main>
+<footer>Move across the chart to sample a band. Coral marks disagreement between the game land mask and marine coverage.<br>
+Made with <a href="https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2">Natural Earth</a> at 1:10 million and the game's <a href="https://github.com/topojson/world-atlas/tree/v2.0.2">World Atlas</a> outlines. Generalized planning data only. Unsuitable for navigation or keel clearance.</footer>
+<script>
+/*DATA*/
+const $=s=>document.querySelector(s),canvas=$('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true})
+const [line,diff]=document.querySelectorAll('input')
+const colors=['#a9a28a','#76bebc','#439ea6','#287e90','#20637c','#164c66','#113952','#102d46','#10233b','#111c30','#0c172b','#0a1223','#070d19']
+const labels=['No marine band',...levels.map((d,i)=>levels[i+1]?d+'–'+levels[i+1]:'≥ '+d)]
+let index,field,mask,shore
+function read(x,y){
+ const [,lat,lon]=regions[index],degree=6371.0088*Math.PI/180
+ const a=lat+(259.5-y)*.25/degree,b=lon+(x-359.5)*.25/(degree*Math.cos(lat*Math.PI/180))
+ const band=field[(x+720*y)*4]
+ $('output').innerText=a.toFixed(2)+'° N   '+Math.abs(b).toFixed(2)+'° '+(b<0?'W':'E')+'\n'+labels[band]+(band?' m':'')
+}
+function draw(){
+ const img=ctx.createImageData(720,520)
+ let mismatch=0
+ for(let k=0;k<field.length;k+=4){
+   const conflict=Boolean(field[k])===(mask[k+3]>=128)
+   if(conflict)mismatch++
+   const c=conflict&&diff.checked?0xff7359:parseInt(colors[field[k]].slice(1),16)
+   img.data[k]=c>>16;img.data[k+1]=(c>>8)&255;img.data[k+2]=c&255;img.data[k+3]=255
+ }
+ ctx.putImageData(img,0,0)
+ if(line.checked){ctx.strokeStyle='#fff2c4';ctx.lineWidth=1.4;ctx.stroke(shore)}
+ ctx.fillStyle='#fff';ctx.fillRect(20,492,80,3);ctx.font='bold 14px system-ui';ctx.shadowColor='#000';ctx.shadowBlur=4;ctx.fillText('20 km',20,483);ctx.shadowBlur=0
+ canvas.dataset.conflicts=mismatch
+}
+const tiles=images.map(src=>{const img=new Image();img.src='data:image/png;base64,'+src;return img})
+function select(i){
+ index=i
+ document.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ ctx.drawImage(tiles[i],0,0);field=ctx.getImageData(0,0,720,520).data
+ ctx.clearRect(0,0,720,520)
+ shore=new Path2D()
+ for(const ring of coasts[i]){
+   ring.forEach(([x,y],j)=>shore[j?'lineTo':'moveTo'](360+x*4,260-y*4))
+   shore.closePath()
+ }
+ ctx.fill(shore,'evenodd');mask=ctx.getImageData(0,0,720,520).data
+ draw();read(360,260)
+}
+Promise.all(tiles.map(t=>t.decode())).then(()=>{
+ regions.forEach(([name],i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>select(i);$('nav').append(b)})
+ $('#legend').innerHTML=labels.map((s,i)=>'<div><i style="background:'+colors[i]+'"></i>'+s+'</div>').join('')
+ line.onchange=diff.onchange=draw
+ canvas.onmousemove=e=>read(Math.min(719,Math.floor(e.offsetX)),Math.min(519,Math.floor(e.offsetY)))
+ select(0)
+})
+</script>

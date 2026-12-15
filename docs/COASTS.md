@@ -1,5 +1,7 @@
 # Planning chart land
 
+See the [regional depth atlas and source audit](GEOGRAPHY.md) for the comparison against marine coverage.
+
 Made with Natural Earth. [Land at 1:10 million](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/) is [public domain](https://www.naturalearthdata.com/about/terms-of-use/). The original download endpoint returned 403 in this environment. The generator uses the [World Atlas 2.0.2 redistribution](https://github.com/topojson/world-atlas/tree/v2.0.2) of Natural Earth v4.1.0. It checks the SHA-256 of land-10m.json from [the npm archive](https://registry.npmjs.org/world-atlas/-/world-atlas-2.0.2.tgz).
 
 From the repository root, install generation dependencies in an isolated directory and regenerate.
