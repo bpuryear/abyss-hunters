@@ -1,3 +1,4 @@
+import {previewDetour,entryText} from './detour-preview.js'
 import {qualityFor} from './graphics.js'
 import {frameMeter} from './frame-meter.js'
 import {adaptiveScale} from './adaptive.js'
@@ -184,10 +185,53 @@ function selectTrack(id,incident=false){
   refresh()
 }
 let plotting=false,plotError=''
+function proposeDetour(point){
+  const preview=previewDetour(s,point)
+  if(!preview)return false
+  plotting=false
+  plotError=''
+  refresh()
+  const {current,proposed,speed}=preview
+  const conflict=transitConflict(s,proposed.arrival)
+  const alerts=[]
+  if(proposed.wideBy)alerts.push('Turn passes '+proposed.wideBy+' m from W1.')
+  if(conflict)alerts.push(conflict+' · clears at '+clock(s.battle.traffic.opens)+'.')
+  if(proposed.warning)alerts.push(proposed.warning.name+' depth warning in '+clock(proposed.warning.t)+'.')
+  const late=!proposed.arrival||s.time+proposed.arrival+s.goal.hold-s.battle.plan.seconds>s.deadline
+  if(!proposed.arrival)alerts.push('At this speed, Sable will miss the deadline.')
+  else if(late)
+    alerts.push('Too little time remains after entry to complete the hold.')
+  const turn=proposed.waypointArrival?'Turn in '+clock(proposed.waypointArrival):'No turn before deadline'
+  const verb=point?s.battle.waypoint?'Move W1':'Set W1':'Go direct'
+  show('Review course',`<section id="detourPreview">
+    <div>${s.goal.name} · Clock held at ${clock(s.time)}</div>
+    <dl><dt>Current entry</dt><dd>${entryText(s,current)}</dd>
+    <dt>${point?'Entry via W1':'Direct entry'}</dt><dd class="${proposed.arrival?'':'late'}">${entryText(s,proposed)}</dd></dl>
+    <p>${point?turn+' · ':''}Ordered speed ${speed} kn</p>
+    ${alerts.length?'<p class="late">'+alerts.join('<br>')+'</p>':''}
+    <p>Entry times exclude future incidents and the ${s.goal.hold} s hold. ${paused?'The clock will stay paused.':'The clock resumes when you close this review.'}</p>
+    <footer class="${late?'miss':''}">${button('close','Keep course')}${button('confirmDetour',late?verb+' anyway':verb)}</footer>
+  </section>`,'')
+  // The draft lives only on this dialog. Dismissal never writes an order.
+  const confirm=act('confirmDetour')
+  confirm.onclick=e=>{
+    e.stopPropagation()
+    if(!panel.open||!panel.contains(confirm)||confirm.disabled)return
+    confirm.disabled=true
+    if(order(s,'waypoint',point))sound?.cue('crewAck')
+    panel.close()
+    refresh()
+  }
+  return true
+}
 function steer(point){
   if(plotting){
     const x=Math.round(point.x),y=Math.round(point.y)
     if(Math.hypot(s.x-x,s.y-y)<=60)plotError='Choose a point more than 60 m away'
+    else if(s.battle.bluewater){
+      if(proposeDetour([x,y]))return
+      plotError='Outside chart limits · Choose a closer point'
+    }
     else if(!order(s,'waypoint',[x,y]))plotError='Outside chart limits · Choose a closer point'
     else{
       plotting=false
@@ -284,7 +328,7 @@ function show(title,html,back='Close'){
   panel.classList.toggle('war',title==='North Line'||title==='Breakwater')
   const passage=title==='Sound Passage'
   panel.classList.toggle('dispatch-book',passage)
-  panel.classList.toggle('paper',folio||title==='Plan single battle'||title==='North Line'||title==='Breakwater'||title==='Campaign seed'||title==='Battle orders'||passage||title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
+  panel.classList.toggle('paper',folio||title==='Review course'||title==='Plan single battle'||title==='North Line'||title==='Breakwater'||title==='Campaign seed'||title==='Battle orders'||passage||title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
   panel.innerHTML='<h2>'+title+'</h2>'+html+(back?button('close',back):'')
   if(!panel.open)panel.showModal()
   panel.scrollTop=0
@@ -525,7 +569,7 @@ function refresh(){
     if(closure)warnings.push(closure+' · clears '+clock(t.opens))
     $('plotNotice').hidden=plotting||(!via&&!s.battle.bluewater)||!warnings.length
     $('plotNotice').textContent=warnings.join(' / ')
-    if(plotting)$('hintText').textContent=plotError||'Click to set W1 · Drag to pan · Esc cancels'
+    if(plotting)$('hintText').textContent=plotError||(s.battle.bluewater?'Click to preview W1':'Click to set W1')+' · Drag to pan · Esc cancels'
     updateWatchLine(s,$,act,prefs.followHits,projection)
     act('changeLane').disabled=!!s.repairing
     if(!paused&&!seeking&&!s.damage&&s.followNotice&&rate===1&&s.time<s.followNotice.until)
@@ -825,7 +869,7 @@ function singleOrders(){
 <p><strong>Now · ${task}</strong><br>${next}</p>
 <p>You command Sable. Switching views keeps your orders. V changes view, Space pauses or resumes, and O toggles the side panel.</p>
 <details><summary>Routes and timing</summary>
-<p>On Chart, Add waypoint plots W1 before your return passage. The helm orders at least 16 kn. Adjust speed as needed. The helm turns for the passage when close to W1 or after a missed turn. W1 shows time until the turn. ETA gives projected circle entry on the battle clock under current conditions. Direct skips W1. Manual heading or switching passages clears it.</p>
+<p>On Chart, Add waypoint plots W1 before your return passage. In Open ocean, review the projected entry time before confirming. Escape keeps the current course. The helm orders at least 16 kn. Adjust speed as needed. The helm turns for the passage when close to W1 or after a missed turn. W1 shows time until the turn. ETA gives projected circle entry on the battle clock under current conditions. Direct skips W1. Manual heading or switching passages clears it.</p>
 <p>Tern can move to hold one return circle. An amber ring marks its approach. A red cross resets your hold. Passage times use the battle clock. The diamond marks your selected route.</p>
 </details>
 <details><summary>Camera controls</summary>
@@ -1143,7 +1187,7 @@ const actions={
     plotError=''
     refresh()
   },
-  direct:()=>{order(s,'waypoint',null);refresh()},
+  direct:()=>{if(s.battle.bluewater)return proposeDetour(null);order(s,'waypoint',null);refresh()},
   chart:()=>{view(false);refresh()},
   external:async()=>{
     leaveStation()

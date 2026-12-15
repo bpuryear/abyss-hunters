@@ -1,3 +1,4 @@
+import {entryText} from './detour-preview.js'
 import {clock} from './operations.js'
 import {escortAt} from './crossing.js'
 import {occupied,transitConflict} from './traffic.js'
@@ -59,8 +60,8 @@ export function updateWatchLine(s,$,act,follow,projection){
     const eta=projection?.arrival
     const projected=via||chosen&&s.battle.bluewater&&eta
     const conflict=chosen&&s.battle.bluewater&&transitConflict(s,eta)
-    const timing=projected?(eta?' · ETA '+clock(s.time+eta):' · No ETA'):''
-    el.firstElementChild.textContent=(via?'W1 → ':chosen?'◆ ':'')+info.title+timing
+    const timing=projected?(eta?' · ETA '+clock(s.time+eta):' · '+entryText(s,projection)):''
+    el.firstElementChild.textContent=(via?'W1 → ':chosen?'◆ ':'')+(via&&!eta?info.title.split(' ')[0]:info.title)+timing
     el.firstElementChild.title=projected?'Projected entry on the battle clock, excluding future incidents and closures':''
     const open=chosen&&!s.battle.secured?'Route open · Hold locked':info.title+' open'
     el.lastElementChild.textContent=conflict&&!info.closed?conflict+' · '+clock(s.battle.traffic.opens):info.text==='Open'?open:info.text

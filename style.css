@@ -875,3 +875,11 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
 #panel.battleBrief summary{cursor:pointer;padding:10px 2px;font-weight:600}
 #panel.battleBrief summary:hover{background:#ffffff42}
 #panel.battleBrief summary:focus-visible{outline:2px solid #296159}
+#detourPreview>div{font:500 14px var(--mono);color:#40504c}
+#detourPreview dl{display:grid;grid-template-columns:1fr auto;gap:12px;padding:16px 0;border-block:1px solid #878a80}
+#detourPreview dd{margin:0;text-align:right;font:600 1rem var(--mono)}
+#detourPreview .late{color:#873619;font-weight:600}
+#detourPreview footer{display:flex;gap:10px}
+#detourPreview .miss [data-act=close]{background:#263735;color:#fff}
+#detourPreview .miss [data-act=confirmDetour]{background:transparent;color:#732b15;border-color:#873619}
+#detourPreview .miss button:hover{box-shadow:inset 0 0 0 2px currentColor}
