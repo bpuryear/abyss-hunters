@@ -15,7 +15,7 @@ const picks=[97,197,92]
 export function chooseEncounter(show,launch){
   let region=2
   let sealed=false,kelda=false
-  const manualOnly=()=>size==='ocean'&&!sealed&&!kelda
+  const manualOnly=()=>size==='ocean'&&!kelda
   const oceanMode=()=>kelda?'kelda155':sealed?'ocean112':'ocean172-'+region
   const remembered=[1,15,8]
   let chosenOuter=false,watch=0,size='ocean',chosenHelm,duty='crossing'
@@ -134,6 +134,11 @@ export function chooseEncounter(show,launch){
     }
   }
   function update(commit=true){
+    const seed=parseEncounter(field.value)
+    if(size==='ocean'&&seed!==null){
+      sealed=!kelda&&isWatch(seed)
+      if(commit)remembered[kelda?2:Number(sealed)]=seed
+    }
     const {slot,outer,helm}=departure()
     get('.helmPick').hidden=manualOnly()
     get('[data-helm=manual]').disabled=slot
@@ -158,13 +163,8 @@ export function chooseEncounter(show,launch){
       '90s shared. Budget covers all three jobs. One kit aboard.',
       '30s shared. Choose Stores or Quarters. Workshop needs 15s more.'
     ][watch]
-    const seed=parseEncounter(field.value)
     get('#assignment').hidden=size!=='ocean'
     get('#featuredHeading').hidden=size==='ocean'
-    if(size==='ocean'&&seed!==null){
-      sealed=!kelda&&isWatch(seed)
-      if(commit)remembered[kelda?2:Number(sealed)]=seed
-    }
     if(sheet.hidden)map.textContent=location()
     for(const el of root.querySelectorAll('[data-brief]')){
       el.setAttribute('aria-pressed',String(seed!==null&&el.dataset.brief===(kelda?'kelda':sealed?'watch':'battle')))
@@ -209,8 +209,8 @@ export function chooseEncounter(show,launch){
     const warning=p.opening.conflict==='Transit during hold'?'Closure interrupts hold':p.opening.conflict?'Hold blocked until '+clock(p.opens):''
     if(p.watch){
       go.textContent='Start paused'
-      get('#sailingNote').innerHTML='<strong>Sealed watch · Orders at 01:00</strong>'+
-        'At 03:00 be inside or outside the 900 m ring as ordered.<br>'+
+      get('#sailingNote').innerHTML='<strong>Sealed watch · Manual · '+speed+' kn</strong>'+
+        'Orders at 01:00 tell you which side of the 900 m ring to be on at 03:00.<br>'+
         pilotTimes(p)+' · Limit '+clock(p.deadline)+'<br>'+
         'Holds swap if Fjord arrives alone by '+clock(p.pilotAt)+'.'
       return

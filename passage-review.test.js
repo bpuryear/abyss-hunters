@@ -1,3 +1,4 @@
+import {manualOrders} from './helm-action.js'
 import {decodeBattle} from './single-check.js'
 import {readFileSync} from 'node:fs'
 import test from 'node:test'
@@ -16,7 +17,7 @@ function review(s){
   const html=passageMarkup(s,comparison)
   assert.deepEqual(s,before)
   const accepted=structuredClone(before)
-  assert.equal(order(accepted,'divert'),true)
+  assert.equal(order(accepted,manualOrders(s)?'selectExit':'divert'),true)
   assert.deepEqual(comparison.current.projection,forecast(before))
   assert.deepEqual(comparison.alternate.projection,forecast(accepted))
   assert.equal(comparison.alternate.lane.title,accepted.goal.name)
@@ -194,37 +195,22 @@ test('coastal drill compares both directions only during a single battle hold',(
   }
 })
 
-test('manual Sealed return can preview Auto without changing the exit or committing the helm',()=>{
-  const s=startEncounter(63,false,0,true,'ocean112')
-  assert.equal(comparePassages(s)?.auto,undefined)
-  while(s.time<332)step(s)
-  const {current,alternate,auto,html}=review(s)
-  assert.ok(current.noWindow&&alternate.noWindow)
-  assert.equal(auto.finish,1256)
-  assert.equal(auto.speed,16)
-  assert.equal(auto.revised.hold,210)
-  assert.equal(auto.revised.finish,undefined)
-  assert.match(html,/Auto to East exit · 16 kn/)
-  assert.match(html,/If ordered · Hold ends 20:56/)
-  assert.match(html,/If transferred · no full hold/)
-  order(s,'guide')
-  assert.deepEqual(auto.projection,forecast(s))
-  assert.equal(auto.lane.title,s.goal.name)
-  assert.equal(comparePassages(s).auto,undefined)
-})
-
-test('same-lane Auto preserves faster speed orders and distinguishes entry from a full hold',()=>{
-  const s=startEncounter(12,false,0,true,'ocean112')
-  while(s.time<332)step(s)
-  const {auto,html}=review(s)
-  assert.ok(auto.eta&&auto.noWindow)
-  assert.match(html,/If ordered · No full hold/)
-  order(s,'speed',19)
-  const next=review(s).auto
-  assert.equal(next.speed,19)
-  order(s,'guide')
-  assert.deepEqual(next.projection,forecast(s))
-})
+for(const seed of [63,12]){
+  test('Sealed watch '+seed+' compares both exits along the manual course after the watch',()=>{
+    const s=startEncounter(seed,false,0,true,'ocean112','manual')
+    while(s.time<332&&!s.result)step(s)
+    assert.ok(s.battle.secured)
+    order(s,'speed',seed===63?0:19)
+    const {current,alternate,accepted,html}=review(s)
+    assert.equal(accepted.battle.guided,false)
+    assert.equal(accepted.targetSpeed,s.targetSpeed)
+    assert.equal(accepted.targetHeading,s.targetHeading)
+    assert.deepEqual(current.projection.points,alternate.projection.points)
+    assert.doesNotMatch(html,/autoPassage|Auto helm|Auto to/)
+    assert.match(html,/Select West exit/)
+    assert.match(html,/keeps your heading, speed and depth/)
+  })
+}
 
 test('route sheet exposes the second closure without hover and describes the return clock',()=>{
   const s=startEncounter(0,false,0,true,'ocean112','auto')

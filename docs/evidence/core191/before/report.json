@@ -1,0 +1,58 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "baseline": true,
+  "sha256": "1cc06da1a117ce848c456ff52c618540935d1765c3301a191056304e4a7b6189",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "departure": "Single battle paused\n\nSable · Norwegian Sea · 00:00 elapsed\nScenario ID 15 · Open ocean · Sealed orders · East exit · Standard\n\nSave battleNew battle…SettingsRestart battleReturn to titleResume",
+  "initial": {
+    "clock": "00:00 / 22:00",
+    "paused": true,
+    "mode": "Manual helm",
+    "exit": [
+      "◆ East · 210 s · Step 2",
+      "West · 12 s"
+    ],
+    "shortcut": true,
+    "orders": {
+      "heading": "36",
+      "depth": "38",
+      "speed": "9"
+    }
+  },
+  "dialog": "Paused 00:00 → Limit 22:00\nMANUAL COURSE · HOLD 210 S\nEast exit\nNo ETA\n\nClear · closes 12:54–14:40\n\nNo entry by 22:00 on current orders.\n\nPROPOSED COURSE · HOLD 12 S\nWest exit\nETA 16:45\n\nCircle clear now\n\nConvoy timing uncertain\n\nSwitching sets Auto helm to 16 kn.\n\nFinish the objective first. Stay inside for the time shown. Stripes show traffic. No new damage or delays assumed.\n\nEsc keeps paused\nSwitch to West exit\nKeep course",
+  "cancelled": {
+    "clock": "00:00 / 22:00",
+    "paused": true,
+    "mode": "Manual helm",
+    "exit": [
+      "◆ East · 210 s · Step 2",
+      "West · 12 s"
+    ],
+    "shortcut": true,
+    "orders": {
+      "heading": "36",
+      "depth": "38",
+      "speed": "9"
+    }
+  },
+  "confirmed": {
+    "clock": "00:00 / 22:00",
+    "paused": true,
+    "mode": "Auto · West exit",
+    "exit": [
+      "East · 210 s",
+      "◆ West · 12 s · 16:45"
+    ],
+    "shortcut": true,
+    "orders": {
+      "heading": "358",
+      "depth": "38",
+      "speed": "16"
+    }
+  },
+  "passed": true
+}
