@@ -1,9 +1,9 @@
-# Sequence and gates
+# Gameplay priorities
 
-0. Repeatable build and evidence collection exist. Expand the limited research corpus with verified play footage and interviews.
-1. Preserve the fixed-tick patrol and capture tools as reference cases. Add recorded input playback and editable benchmark camera paths.
-2. Current focus is North Line. Test whether the next deployment changes how people play and whether damage creates meaningful decisions during the next patrol. Make terrain and movement matter after entering the sector.
-3. Measure the ocean on M2. Investigate waterline continuity, weather audio and vessel motion together. Require equivalent captures before and after.
-4. Diversify rival behavior, crew consequences and strategic events. Measure whether players can tell opponents apart without labels.
-5. Extend the seeded front beyond the initial control contest. Test storage migration, backups and long campaigns.
-6. Continue blind evaluation throughout. Require extended sessions, platform verification, legal review and installation tests before distribution.
+[Read the comparative roadmap](gap51/roadmap.md) for the evidence, specific experiments, owners, release checks and reasons to reverse a decision. The [0.51 scripted walkthrough](gap51/playthrough.md) records the starting point.
+
+1. Preserve a reference encounter. Compare the same conditions with and without timed input and matched resources. Record which decisions change.
+2. Keep one commanded boat. Make following a ship, inspecting it and changing an order separate actions across views. Show the cost of a change before accepting it. Keep a named briefing entry and visible return.
+3. Make one civilian group change the player's plan. Unify what the chart, roster, camera, crew and log tell the player. Test the [passage trial](gap51/trial.md) before taking it into the real-time encounter.
+4. Compare fixed and adaptive decisions. Include opportunity costs, damage and partial success. Require players to explain the outcome and choose to replay before expanding the campaign.
+5. In parallel, benchmark motion, distant visibility, water, audio and camera continuity on matched scenes. Keep M2 performance, long sessions, saves, independent novice play and blinded external evaluation as open gates.

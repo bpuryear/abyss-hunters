@@ -1,0 +1,35 @@
+{
+  "mode": "Open ocean, planned, standard supplies, no player input",
+  "seeds": [
+    1,
+    96
+  ],
+  "samples": [
+    {
+      "t": 0,
+      "finished": 0,
+      "layouts": 96,
+      "weather": 3,
+      "jobs": 1,
+      "convoys": 1,
+      "casts": [
+        "Petrel_sub,Kelda_ship,Skeld_site,Tern_ship,Transit_ship",
+        "Petrel_sub,Kelda_ship,Skeld_site,Tern_ship,Transit_sub"
+      ],
+      "full": 96
+    },
+    {
+      "t": 180,
+      "finished": 0,
+      "layouts": 96,
+      "weather": 3,
+      "jobs": 1,
+      "convoys": 1,
+      "casts": [
+        "Petrel_sub,Kelda_ship,Skeld_site,Tern_ship,Transit_ship",
+        "Petrel_sub,Kelda_ship,Skeld_site,Tern_ship,Transit_sub"
+      ],
+      "full": 96
+    }
+  ]
+}

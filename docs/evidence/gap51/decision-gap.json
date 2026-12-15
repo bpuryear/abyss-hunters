@@ -1,0 +1,79 @@
+{
+  "firstSeed": 257,
+  "lastSeed": 512,
+  "policy": "parity42 with no beat inputs, both routes, six crew arms",
+  "arms": [
+    {
+      "watch": "Standard",
+      "automatic": true,
+      "runs": 512,
+      "secured": 512,
+      "wins": 498,
+      "both": 242,
+      "neither": 0,
+      "medianWinSecuredSeconds": 72,
+      "medianWinFinishSeconds": 1022,
+      "medianWinSecuredFraction": 0.07045036764705882
+    },
+    {
+      "watch": "Standard",
+      "automatic": false,
+      "runs": 512,
+      "secured": 512,
+      "wins": 145,
+      "both": 42,
+      "neither": 153,
+      "medianWinSecuredSeconds": 72,
+      "medianWinFinishSeconds": 933,
+      "medianWinSecuredFraction": 0.07717041800643087
+    },
+    {
+      "watch": "Extra hands",
+      "automatic": true,
+      "runs": 512,
+      "secured": 512,
+      "wins": 498,
+      "both": 242,
+      "neither": 0,
+      "medianWinSecuredSeconds": 72,
+      "medianWinFinishSeconds": 1022,
+      "medianWinSecuredFraction": 0.07045036764705882
+    },
+    {
+      "watch": "Extra hands",
+      "automatic": false,
+      "runs": 512,
+      "secured": 512,
+      "wins": 145,
+      "both": 42,
+      "neither": 153,
+      "medianWinSecuredSeconds": 72,
+      "medianWinFinishSeconds": 933,
+      "medianWinSecuredFraction": 0.07717041800643087
+    },
+    {
+      "watch": "Extra stores",
+      "automatic": true,
+      "runs": 512,
+      "secured": 512,
+      "wins": 498,
+      "both": 242,
+      "neither": 0,
+      "medianWinSecuredSeconds": 72,
+      "medianWinFinishSeconds": 1022,
+      "medianWinSecuredFraction": 0.07045036764705882
+    },
+    {
+      "watch": "Extra stores",
+      "automatic": false,
+      "runs": 512,
+      "secured": 512,
+      "wins": 145,
+      "both": 42,
+      "neither": 153,
+      "medianWinSecuredSeconds": 72,
+      "medianWinFinishSeconds": 933,
+      "medianWinSecuredFraction": 0.07717041800643087
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+# Project Abyss competitive study and gameplay roadmap
+
+**Make the player responsible for one submarine in a changing sea.** Use Cold Waters as the reference for what a captain has to decide and Sea Power for how the surrounding world explains itself. The next build should make a player change a plan for a reason they can explain afterward. Stop expanding the campaign, fleet catalogue and timing game until one encounter passes that test.
+
+**Read the studies** · [Cold Waters](cold-waters.md) · [Sea Power](sea-power.md) · [Desktop interface](interface.md) · [Scripted walkthrough](playthrough.md) · [Player decisions](decisions.md) · [World and scale](world.md)
+
+**Playable experiment in 0.52** · [The Late Crossing](trial.md) tests the proposed interaction with three scripted cases. The measurements below describe the original real-time encounter.
+
+
+# Why the current game feels thin
+
+Open ocean gives away most of the situation at the start. The roster supplies the answers, the objective is usually settled early under the tested script, and much of the remaining trip is spent executing a return. The game has detailed controls for individual moments. It rarely asks the captain to reconsider an earlier commitment.
+
+## What the current build actually did
+
+All three Node probes reproduced the archived summaries byte for byte in the 0.51 working tree. They measure specific scripted behaviors and cannot estimate human win rates. The experiments and acceptance thresholds below are proposals.
+
+| Probe | Observation | What to challenge |
+|---|---|---|
+| Openings, seeds 1–96, no input | 96 layouts, three weather labels, one assigned objective, one named convoy cast. Every contact had full confidence at 0 and 180 seconds in every run. | Random placement alone produces little uncertainty. Can two runs demand different interpretations of the same opening? |
+| Both passages, seeds 257–512, standard crew | A fixed policy with automatic patching won 498 of 512 encounters, or 97.3%, without a pulse input. It won both passages on 242 of 256 seeds. | A player can largely bypass the feature we just spent time polishing. The route choice rarely changes the binary result under this policy. |
+| Same policy without automatic patching | 145 of 512 wins, or 28.3%. No manual intervention replaced the automatic response. | A single crew response carries enormous weight. Compare two competent crew strategies before changing difficulty. The 68.9 percentage point difference does not establish that manual play is weak. |
+| Successful runs in the first policy | Median first objective at 72 seconds (01:12), median finish at 1,022 seconds (17:02). The median per-run share of time through the first objective was 7.05%. | Look at the remaining 93% of simulated time. Which intervals create tension and which are safe to skip? Measure wall time separately. |
+| Civilian movement, 128 passive starts | All observed groups went through engine trouble, matching pace, waiting and regrouping. None yielded in these samples. Runs ended at 735–975 seconds, before the 1,320-second deadline. | A group can move convincingly and still repeat a fixed story. Make passage availability depend on where the ships actually are. |
+
+Across all three crew allocations, both passages and both assistance settings, the script reached the initial objective in 3,072 of 3,072 runs. Win counts were identical across crew allocations for each assistance setting. The script leaves several resources unused, so these numbers cannot distinguish their value under attentive play.
+
+The [0.51 walkthrough](playthrough.md) found a problem before that first objective. The prominent route command appears to begin the second step immediately. The Orders button folds a panel, the briefing uses an unlabeled icon and its return control starts below the visible area. After switching from [watching Fjord](../evidence/gap51/pilot/convoy.png) to the [chart](../evidence/gap51/pilot/chart.png), the player sees Petrel in the roster without a visible reminder of Fjord. Fix these orientation problems before measuring whether players understand the deeper scenario.
+
+A useful control is to compare early and late decisions with the same seeds, permissions and crew effort. An easier difficulty can have a high win rate and still offer meaningful choices. Measure costs, recovery options and whether the player has a reason to change course. Do not lower success rates by simply increasing incoming damage.
+
+# What to borrow and what to leave behind
+
+## Cold Waters
+
+Neal Stevens describes repeat attempts with different conditions, an active campaign map and an approachable route into play in the [SUBSIM review](https://www.subsim.com/subsim-review-cold-waters/), supplied text lines 41–45. Lines 47–56 value chart and camera comprehension, question helm micromanagement and welcome selected abstractions. Lines 58–85 describe local damage, recurring interruptions, fine visual detail and restrained sound. These are the impressions of one reviewer writing in 2017.
+
+The [Basalt On Fire review](https://medium.com/@BasaltOnFire/how-great-is-cold-waters-5e8062f1367c), supplied PDF pages 4–7 and 9, connects strategic updates to the voyage and describes frustration with delayed exits. The crop on page 7 shows a compact tabbed station under a horizon. It cannot establish the proportions of the entire desktop. Borrow a readable command rhythm and a world that moves during travel. Avoid repetitive interruptions and unexplained waiting.
+
+**Implication for Abyss.** Give one explicit assignment, let the crew execute standing orders, bring the captain back when the facts change, and show why the encounter can or cannot end. Keep precise helm controls available on demand. Allow withdrawal with a consequence and a legible reason instead of making every departure feel like standing on a marker.
+
+## Sea Power
+
+The [Stormbirds hands-on](https://stormbirds.blog/2024/11/09/hands-on-with-sea-power-naval-combat-in-the-missile-age/) is a November 2024 preview. Page 4 shows a substantial inset and contextual controls. Page 9 shows a smaller chart beside reference material. Pages 5–9 emphasize imperfect knowledge, pacing and a rising learning curve. Pages 10–13 show sequences of visual consequences and discuss useful, occasionally repetitive voice reports.
+
+**Implication for Abyss.** Preserve a continuous sea, a chart and the object the player is inspecting. Let the chart change size according to the question being asked. Borrow selection, grouping, report history and linked reference material. A full fleet command hierarchy would compete with the single-boat role. Let nearby groups make independent commitments and expose only the reports available to the captain.
+
+## Design tensions
+
+| Design tension | Abyss decision | Evidence that would change it |
+|---|---|---|
+| Fleet control or single captain | One commanded boat. Other groups own their actions. The player can inspect reported activity and request updates. | If players cannot anticipate any group behavior even with clear reports, test limited coordination before adding direct control. |
+| Continuous external view or uncertainty | The operational camera respects player knowledge. Reserve a freely explorable reconstruction for a clearly marked post-encounter review. | If players lose orientation, add a persistent own-boat locator and last reported place before exposing unknown activity. |
+| More controls or delegation | Keep heading, speed, depth, crew priorities and time directly accessible. Put detailed work in the selected station. | If experienced players repeatedly open the same inspector during time-sensitive choices, promote that control. |
+| Real scale or accessible pace | Preserve distances. Advance quiet time under an explicit stop rule and retain an exact pause. | If experienced players still spend long stretches with no decision after compression, change encounter geometry or event dependencies. |
+| Cinematic action or accountability | A camera cut is optional. Every consequential event must still make sense with the camera and sound off. | If a player needs a replay to explain a loss, the live report failed. |
+
+# The missing systems
+
+The following are design proposals for Abyss. Where the reference sources do not establish a specific mechanic, the proposal is an original experiment.
+
+| Area | Current weakness | Next playable change | Acceptance test |
+|---|---|---|---|
+| Briefing and onboarding | Multiple modes and named campaigns compete with the recommended start. The first objective gives little context for why a choice matters. | One recommended encounter, Continue, and a scenario library. A short brief states the job, known facts, uncertainties, time budget and conditions for leaving. | A new player starts, pauses, names the job and identifies a fallback unaided. |
+| Information and trust | Full-confidence named roster. Selection, external camera and reports can each supply a different interpretation. | One public record per contact with stable identity, last report time, status, uncertainty and source. Preserve earlier revisions. Use the same record in labels, voice, camera, save restoration and review. | Two hidden worlds with identical public reports produce identical player-facing information until a revision. |
+| Station work | The pulse exercise teaches timed input. A successful script skips it. | Keep practice as an optional exercise. Test an encounter where a crew member can reconcile conflicting reports, manage damage or maintain the existing watch. Every assignment has an opportunity cost. | Players can name what they gave up. Repeating a reflex input cannot dominate mission performance. |
+| Encounter consequences | A timed animation, a straight chart estimate and a result can feel like separate games. | Build a single fictional event history from commitment through interruption, resolution and aftermath. Show elapsed progress only when the player has a report. Label uncertainty explicitly. | Chart, exterior, audio, log and restored game agree on subject, timing and result. An interrupted event never reports a completed result. |
+| Opposing behavior | Sparse scripted decisions and repeated incident timing limit surprise. | Give each fictional group a purpose, a schedule, a reason to revise it and a fallback. Restrict decisions to its own game information. Record why its plan changed for internal review. | Swapping hidden player state alone cannot change a group's order. Changing a report available to it can. |
+| Convoy and traffic | Group movement exists, but a separate timetable controls passage occupancy. | Derive closure and reopening from actual crossing, with a forecast and a correction. Try a delay that clears, a group that waits, and a group that splits. | A controlled delay changes both observed traffic and the passage decision. Identical delays replay after saving. |
+| Damage and crew | Six rooms, local flooding and a support deck exist. The automatic patch dominates one scripted comparison. | Distinguish an immediate crew task from a slower recovery plan. Show current condition, trend, crew occupancy, next consequence and time to reassess. Let a surviving impairment affect the return. | Two credible recovery plans each preserve something the other sacrifices. Independent players explain the outcome. |
+| Command and navigation | Precise helm and a waypoint exist. High-level intentions and their cancellation are weak. | Preview a route with a stop condition, a fallback, and an estimated arrival range. Make delegated orders visibly pending, accepted, interrupted or finished. | Cancel or override with one action. No old order restarts silently after inspection or reload. |
+| Time | Faster travel can skip important moments. Repeated low-value interruptions erode trust. | Offer advance until a named condition. Stop when a commitment becomes invalid or a decision deadline arrives. Batch routine updates. | Replay at 1× and accelerated time reaches the same tick with the full response window. Count false stops and missed decisions separately. |
+| Scale and camera | The chart can show Bergen 12.76 km away while exterior code excludes vessels beyond about 1.9 km from the camera subject. Changing focus can feel like jumping between separate sets. | Keep the 40 × 26 km map for now. Test distant, low-detail silhouettes for known visible ships, coherent haze, horizon, shoreline and wake scale. Preserve bearing context through cuts. | Matched near, middle and far views show no abrupt disappearance at the old boundary. Unknown subjects stay protected. Test depth, weather and occlusion. |
+| Hulls and air activity | Existing ship geometry can read well in silhouette while paint, water contact and behavior remain generic. Air activity lacks a verified end-to-end comparison. | Finish one working group with visibly different roles and persistent condition. Prototype one aircraft with a schedule, visible arrival, departure and continuity before building a catalogue. | Review every changed model in two angles and motion against comparable imagery. Remove the model if the role makes no difference in play. |
+| Ocean and weather | Wave size, repeating highlights and weak hull contact undermine scale. Weather affects several systems but convoy movement receives no weather input. | Couple one weather transition to civilian travel, changing arrival reports, motion, light and sound. Test local water contact against the existing version. | A calm and rough run diverge consistently. Blind viewers identify the larger ship and rougher sea without labels. |
+| Audio and crew voice | Distinct tones exist. Scheduling tests cannot prove players recognize them. | A short crew acknowledgement names the changed fact. Provide synchronized text, priority, deduplication and a quiet interval. Keep ambience continuous across views. | Sound-on and muted players identify the same event and urgency. No duplicate calls on pause or restoration. |
+| Mission design | A recurring assigned objective followed by a timed exit makes different maps play similarly. | Author three jobs on the same sea state with different success conditions, including partial completion and voluntary withdrawal. | Players change a decision when the job changes even with identical geometry. Every exit states what was achieved and what remains. |
+| Debrief and replay | A track and log exist but a chronology alone cannot explain a decision. | Pair the order, what the player knew then, the revised report, the consequence and a retry from the same branch. Keep later knowledge separate. | A player can explain a loss and retry one choice. Saving and resuming reproduces the original public timeline. |
+| Campaign and eras | Strategic modes already exist. Expanding them now multiplies unresolved encounter problems. | After the encounter gates, connect three deployments through damage, crew availability, shipping schedules and changed orders. Choose one era first. | The first outcome changes a later opportunity in a way the player notices. Different strategies remain viable across held-out seeds. |
+| Performance and reliability | A short Economy run on Linux SwiftShader averaged about 4.8 callbacks/s. No M2 benchmark exists here. | Instrument the actual desktop build, including busy sea, chart, cutaway, transitions, saves and long sessions. Preserve old journals and test two-tab saves. | On the target M2, require stable High at 30 FPS, aim for 60, and report frame-time tails, stalls, memory and failures separately. |
+
+# Rebuild the command screen
+
+In the paired 1280 × 720 capture, the chart occupies 976 × 510 pixels, about 54% of the screen before overlays. A folded challenge view from a different phase occupies roughly 59%. The comparison reveals a space budget, not a measured improvement. The [breach screen](../evidence/core47/final/breach.png) repeats incident information while its deadline sits away from the clock. The largest problem is that inspecting something can change the camera or the player's station.
+
+## Desktop layout to prototype
+
+| Region | Default | When a decision arrives |
+|---|---|---|
+| Top watch strip | Objective, next commitment, clock, speed and pause. Show who the player commands at all times. | One persistent incident beside the clock. Example “Helm leak · Paused · 18 s to decide after resume.” |
+| Main view | Chart or exterior, with a resizable inset. Reserve at least 65% of the idle desktop for unobstructed chart content. | Keep the last chart center, zoom and selected subject. Show what changed at its reported position only when known. |
+| Right inspector | Collapsible. One subject, report age, previous status, current order and contextual actions. Crew, log and reference are tabs in this space. | Show the consequence of waiting, available crew and two alternatives. Keep critical alerts visible when folded. |
+| Bottom helm | Compact current and ordered values, trend, arrival range and cancel. Expand detailed tapes on request. | Separate the accepted order from the proposed change. Show its expected effect before commitment. |
+| Optional detail | Cutaway, full log, reference library and cinematic review. | Closing returns to exactly the prior display. Never restart time silently. |
+
+**Interaction rules.** Click a symbol to inspect. Use a separate Follow action to move the camera. An explicit order mode previews a change and Escape cancels it. V changes the view while preserving context. O folds the inspector without leaving Combat. A camera cut cannot change the selected subject or issue a helm order. A player should always be able to distinguish “I command Sable,” “I am reading Bergen's report” and “the camera follows Fjord.”
+
+**Visual direction.** Use the current typefaces for the first layout test to isolate the information architecture. Reserve the book face and ivory stock for dispatches, the sans face for commands and the mono face for aligned changing numbers. Use tabular digits and readable units. Reduce contour contrast before reducing label size. Use a single accent for the selected subject and a separate warning treatment with icon and text. Remove empty log space and duplicate dry indicators. Keep a visible focus outline independent of selection.
+
+**Test the redesign.** Compare the same quiet chart, incident and recovery at 1280 × 720, 1440 × 900 and 1920 × 1080, at 100% and 120% UI scale. In each of two groups of ten, new and experienced players, require nine to identify commanded boat, inspected subject, camera subject, time state and remaining objective in ten seconds. Require zero unintended orders, camera jumps or clock changes. Test with sound muted too.
+
+# First playable revision
+
+## One encounter called The Late Crossing
+
+Use Sable, Fjord, Bergen and Puffin on the current Open ocean chart. Retain the existing contested assignment. The captain has to satisfy the assignment and return through a changing shipping situation. This is a test of independent actors and credible commitments. It does not add a rescue objective.
+
+1. **Brief.** Give a return deadline, two feasible passages and a report that Bergen is due through one of them. The chart shows the report's age. The captain chooses an initial plan and what should interrupt accelerated travel.
+2. **Commit.** The crew acknowledges the order and shows its cost. A single inspector carries the same order into exterior view. The ship continues through quiet time without extra clicks.
+3. **Revise.** Change one hidden civilian condition between matched runs. Bergen recovers, the group waits, or the group separates. Group movement changes the predicted crossing. The player sees the correction when a report arrives. The first visible sign must have an intelligible source.
+4. **Decide.** The captain may keep the plan, wait for an update or switch passages. Waiting consumes time. Switching gives up progress. Crew attention spent on the new report delays another task. No choice should win under every branch.
+5. **Live with the result.** If the group is still in the passage, a clock reaching its former scheduled opening cannot clear it. A damaged boat, busy crew and prior orders survive changes of view. Leaving early has a documented partial outcome.
+6. **Review.** Show the original estimate, its revision, the order in effect, the result and one decision worth retrying. Retry the same conditions or a fresh branch. Keep the original timed exercise selectable in the comparison build.
+
+## Why this is the first test
+
+It reuses existing ships, the chart, route choices, crew allocation, time controls and journal. It exposes whether those systems can tell one consistent story. If the best policy is always to wait for the warning and click the highlighted option, the scenario fails even if all its animations look convincing.
+
+# Delivery order
+
+The following proposals are ordered by dependency. Each stage should leave a playable build and preserve the current encounter as a comparison fixture.
+
+| Sequence and owner | Deliverable | Exit gate or reason to stop |
+|---|---|---|
+| 0 · QA and design | Pin a reference build and seeds. Record the existing task flow, ship visibility, clock stops and scripted outcomes. Keep the three reproduced summaries and retain per-run data for future variants. | Explain any mismatch before balancing against the numbers. Keep graphics and input settings fixed for comparisons. |
+| 0A · Early gameplay comparison | On the same seeds compare live rhythm against a version with timed input removed, its rewards disabled and practice still available. Hold camera, crew automation, clock and geometry constant. | Log effects on time, crew use and choices. If one branch simply loses resources, repeat with matched resources to isolate the input task. Preserve both versions until player tests. |
+| 1 · UI and input | Give the briefing a named entry and pinned return. Distinguish optional advance positioning from the active objective. Split inspect, follow and order. Consolidate incident and clock. Test a compact helm and optional inspector against the old chart. | Pass the identity and accidental-input tests. If comprehension falls, restore the old control arrangement and keep the input separation. |
+| 2 · Simulation and presentation | Introduce the shared report record for one civilian group. Migrate chart, list, camera, ETA, log, voice and save reconstruction together. | Identical public histories yield identical displays. No hidden facts leak. Old saves restore using their original rules. |
+| 3 · World and AI | Build the three Late Crossing branches. Replace the chosen crossing's schedule-only gate with observed occupancy. Add a single condition-based time stop. | Compare two fixed choices and one adaptive policy across fresh seeds. Each fixed choice must earn unique successes. If the better fixed policy wins at most 90%, target a ten percentage point improvement at comparable cost. Above 90%, require comparable wins and a predeclared cost reduction such as 15% less median waiting on paired wins. Record crew use and failures separately. |
+| 4 · Gameplay and crew | Compare current timing challenge, optional practice only and delegated crew priority. Keep the same conditions and view controls. | In a counterbalanced desktop test with 12 people, at least nine explain their tradeoff and eight voluntarily replay. Record preference separately. Keep an interaction in the core only if it changes a decision players value. |
+| 5 · Outcomes and mission variety | Add a causal debrief and partial outcomes. Try three jobs with different constraints on the same geography. | At least eight of ten players explain what changed, why the result occurred and what they would try differently. No job should be solved by one unchanged script. |
+| Parallel · Rendering and audio | Test one distant group, one rough sea, one linked effect and one crew report. Establish M2 baseline before scaling content. | Compare matched motion clips and input latency. Reject a visual gain that introduces disappearance, a hidden-information leak or a major frame-time regression. |
+| Later · Campaign and content | Connect three deployments and only then widen era, platform and scenario coverage. | Two independent repeated campaign runs show different recoverable consequences. Do not unlock this work by merely completing the UI checklist. |
+
+## First five changes in the repository
+
+1. Keep a baseline scenario and record the time of first decision, first objective, crew intervention, route revision, exit and total active player time. Save the reason for every automatic stop.
+2. In main.js, split selected record, followed camera and controlled boat. Remove mode changes from ordinary inspection. Add browser assertions for V, O, click, Escape and return from damage control.
+3. In chart.js and style.css, build the inspector and one incident strip. Compare a quiet frame and the same busy frame before changing typefaces.
+4. In breakwater.js, convoy.js and traffic.js, add a versioned public report for one group and move the experimental passage to actual occupancy. Do not change every scenario at once.
+5. In the journal and review, retain the version, public report revisions and decisions needed to reconstruct the branch. Include a save from before the correction and another after it. Keep the original version readable.
+
+# How to judge progress
+
+**Simulation.** Use the original 257–512 seeds for diagnosis. Freeze policies and game rules before using 513–768 as a held-out set. For each route record outcome, time, retained capability, manual interventions, and whether information changed a decision. Compare competent alternatives with the same assistance settings. Inspect individual counterexamples even if the averages pass.
+
+**Presentation.** Match viewport, object fraction, weather, lighting, camera motion and duration. Use three clips per build covering surface, submerged and a busy incident. Randomize order and allow ties. Score scale, materials, water contact, orientation, sound and readable consequences separately. Hide branding where feasible, ask whether the participant recognized the game and report that bias. Do not claim a blind preference from identified reference screenshots.
+
+**Reference play.** Acquire current playable versions and record build, DLC, mods and settings. In Cold Waters measure time to understand the assignment, first meaningful revision, time spent waiting and ability to explain departure. In Sea Power measure time to identify a selected group's status, inspect context, restore orientation and explain a changed plan. Compare only overlapping tasks. Use separate runs for natural play and equal-duration clips. Record input count, wrong actions, recovery time, volunteered replay and written reasons.
+
+**Hardware and stability.** On a named M2 MacBook Pro record GPU, RAM, OS, browser, resolution, power setting and quality. Measure sustained High in the same scenes, median and p95/p99 frame times, longest stall and memory growth. Budget 33.3 ms per frame for 30 FPS and 16.7 ms for 60. Repeat cold and warm starts, a two-hour session, interrupted saves and reloads. A corrupt save, unintended command, information leak or major frame collapse blocks release independently of preference scores.
+
+# Evidence and limits
+
+The comparison combines the supplied reviews, earlier [manual](../COLD_VISUALS.md) and [image](../SEA_VISUALS.md) studies, [0.51 scripted desktop walkthrough](playthrough.md), earlier 0.47–0.50 captures, current code and reproducible simulation probes. The Sea Power article covers a 2024 preview and the SUBSIM account covers an early Cold Waters release. Neither reference game was run here. No claim of current patch parity, human comprehension or competitive preference follows from this work.
+
+| Measured question | Run from the repository root | Archived summary |
+|---|---|---|
+| How different are the openings? | [node tools/opening-gap51.mjs](../../tools/opening-gap51.mjs) | [96 seeds at 0 and 180 seconds](../evidence/gap51/opening-gap.json) |
+| Which choices affect the outcome? | [node tools/decision-gap51.mjs](../../tools/decision-gap51.mjs) | [Six policy arms](../evidence/gap51/decision-gap.json) |
+| Which civilian behaviors occur without input? | [node tools/world-gap51.mjs](../../tools/world-gap51.mjs) | [128 passive starts](../evidence/gap51/world-gap.json) |
+| What happened during the opening walkthrough? | [node docs/evidence/gap51/pilot/play.mjs](../evidence/gap51/pilot/play.mjs) with BUILD pointing to the 0.51 package | [Browser run and build hash](../evidence/gap51/pilot/run.json) |
+
+The [paired chart](../evidence/core48/paired/states.json) and [renderer](../../ocean.js#L1021) establish different limits on chart context and exterior rendering. The 1.9 km cutoff does not describe visibility in every condition. The [performance evidence](../PERFORMANCE.md) is specific to the tested configuration. The [rhythm study](../SUBGAME_REVIEW.md) and [practice screen](../evidence/core50/release.png) document feedback quality separately from the question of whether timed input deserves a place in the main game.
