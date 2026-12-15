@@ -188,7 +188,7 @@ function describeMode(button){
   $('menuRecap').hidden=!recap
   $('menuOrders').hidden=!state||!!recap
   if(recap){
-    $('menuLocation').textContent+=' · '+clock(state.deadline-state.time)+' left'
+    $('menuLocation').textContent+=' · '+clock(state.time)+' elapsed · '+clock(state.deadline-state.time)+' left'
     $('menuRecap').textContent=recap.orders
     $('menuConditions').textContent=recap.status
     $('menuHint').textContent=recap.window
@@ -1190,6 +1190,9 @@ function refresh(){
     $('hintText').textContent=stopReason==='Drive heat'
       ?'AUTO-PAUSED · '+rate+'× · '+heatMessage(s,projection.trip)
       :'PAUSED · '+incidentText(stopReason)
+    if((stopReason==='Battle restored'||stopReason==='Recovered earlier battle save')&&s.battle?.observation){
+      $('hintText').textContent+=' · Report in '+(s.battle.observation.until-s.time)+'s · Space to resume'
+    }
     if(stopReason==='Battle restored'&&s.single&&s.battle.convoy?.members.some(v=>v.id===focusId)){
       $('hintText').textContent+=external?' · Orders to Sable':' · V to watch '+subjectName(s,focusId)
     }
