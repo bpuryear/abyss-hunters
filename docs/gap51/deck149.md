@@ -1,5 +1,7 @@
 # When does a crew order matter?
 
+**0.150 · [Return comparison and benchmark correction](return150.md)** · Keeping the boat stopped inside the return circle raised active repair wins from 120 to 137 of 146. The earlier restart order confounded the test. Withdrawal now shows both hold budgets and cancellation restores the previous screen.
+
 **0.149 · Damage control** · [Competitive roadmap](brief.md) · [Previous crew study](crew148.md)
 
 The strongest challenge to our roadmap is how easily a routine can erase a decision. In Broken convoy, filing a diversion costs crew time and keeps mission credit possible. With active repairs, **withdrawal never brought home a boat that filing lost** across 146 matched decisions. The earlier survival reversal depended on leaving repairs idle.

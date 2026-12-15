@@ -1,5 +1,7 @@
 # The same battle in 128 different seas
 
+**0.150 · [Return comparison and benchmark correction](return150.md)** · Keeping the boat stopped inside the return circle raised active repair wins from 120 to 137 of 146. The earlier restart order confounded the test. Withdrawal now shows both hold budgets and cancellation restores the previous screen.
+
 **0.149 · [Next breach](deck149.md)** · Press D to queue one crew response. Active repairs erased the survival advantage of withdrawal in 146 paired diversions.
 
 **0.148 · [Crew choice in Brief](crew148.md)** · Compare the next minute of flooding, check which jobs remain affordable and assign or pause Stores during a diversion. Try Broken convoy 1278452648 with Auto and Extra stores.

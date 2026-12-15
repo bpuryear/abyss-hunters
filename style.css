@@ -1417,3 +1417,10 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 #damageSheet .breachOrder button[aria-pressed=true]{background:#b4daca;color:#112820;border-color:#c9f4e1;box-shadow:none}
 #damageSheet .breachOrder button:focus-visible{outline:2px dashed #f4ce92;outline-offset:2px}
 .breachOrder span{margin-left:auto;color:#f8d295;font:500 13px var(--mono)}
+.returnCheck{width:100%;border-collapse:collapse;font: .8rem var(--mono);font-variant-numeric:tabular-nums}
+.returnCheck caption{text-align:left;color:#f4dbab;padding:.5rem 0}
+.returnCheck :is(th,td){text-align:right;font-weight:400;border-bottom:1px solid #ffffff24;padding:.55rem 0}
+.returnCheck th:first-child{text-align:left}
+.returnCheck thead,.returnCheck tbody tr+tr{color:#b7c7c0}
+.returnCheck strong{color:#ffad83}
+dialog:has(.returnCheck) [data-act=close]:focus{outline:2px solid #a8d5bf;outline-offset:1px}

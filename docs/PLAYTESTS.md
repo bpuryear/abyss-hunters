@@ -1986,3 +1986,7 @@ A second simulation probe used 128 new Sealed starts. Among 62 eligible, the var
 ## 0.149 · Next breach
 
 [Browser captures, paired decisions and limits](gap51/deck149.md). Broken convoy 218109765 from 06:42 at two desktop sizes. Queued Patch returned at 20:47, manual with no orders lost at 16:00. Verified the 08:00 current leak distinction separately. 681 tests passed. Offline smoke passed. The 1,168 simulated endings reproduced byte for byte. Withdrawal gained no unique returns with active repairs.
+
+## 0.150 · Return check
+
+[Method and captures](gap51/return150.md). Corrected active crew benchmark won 137/146. Across 35 fresh diversions North alone succeeded 18 times, Outer alone once. Cancellation and Escape restored focus and filing eligibility. North legacy and active Stores browser regressions passed. 683 tests passed. No M2 measurement.

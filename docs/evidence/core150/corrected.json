@@ -1,0 +1,35 @@
+{
+  "control": {
+    "pairs": {
+      "lost/lost": 131,
+      "credit/home": 14,
+      "lost/home": 1
+    },
+    "orders": 431
+  },
+  "next": {
+    "pairs": {
+      "credit/home": 56,
+      "lost/lost": 85,
+      "timeout/timeout": 4,
+      "lost/home": 1
+    },
+    "orders": 723
+  },
+  "manual": {
+    "pairs": {
+      "credit/home": 61,
+      "lost/lost": 80,
+      "timeout/timeout": 4,
+      "lost/home": 1
+    },
+    "orders": 705
+  },
+  "repair": {
+    "pairs": {
+      "credit/home": 137,
+      "timeout/timeout": 9
+    },
+    "orders": 1318
+  }
+}

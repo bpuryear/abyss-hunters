@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.150 · [Return comparison and benchmark correction](docs/gap51/return150.md)** · Keeping the boat stopped inside the return circle raised active repair wins from 120 to 137 of 146. The earlier restart order confounded the test. Withdrawal now shows both hold budgets and cancellation restores the previous screen.
+
 **0.149 · [Next breach](docs/gap51/deck149.md)** · Press D to queue one crew response. Active repairs erased the survival advantage of withdrawal in 146 paired diversions.
 
 **0.148 · [Crew choice in Brief](docs/gap51/crew148.md)** · Compare the next minute of flooding, check which jobs remain affordable and assign or pause Stores during a diversion. Try Broken convoy 1278452648 with Auto and Extra stores.

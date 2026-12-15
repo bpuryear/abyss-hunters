@@ -23,7 +23,7 @@ function play(base,file,mode){
   while(!s.result&&s.time<s.deadline){
     if(b.own.water>0&&b.support.active<0&&supportState(s,2).available)issue('support',2)
     if(restart&&!s.repairing){
-      issue('speed',16)
+      if(!process.env.HOLD_INSIDE||Math.hypot(s.goal.x-s.x,s.goal.y-s.y)>s.goal.radius)issue('speed',16)
       restart=false
     }
     if((mode==='manual'||mode==='repair')&&s.time-b.lastOwn>=5&&!s.repairing&&!b.patch?.remaining){

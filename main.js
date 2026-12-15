@@ -1,3 +1,4 @@
+import {returnCheck} from './return-check.js'
 import {canAssignStores,diversionBrief} from './diversion-brief.js'
 import {closing,recordCost} from './cargo.js'
 import {unlocked,canWithdraw} from './withdrawal.js'
@@ -957,7 +958,7 @@ function refresh(){
         order.lastElementChild.textContent=b.repairResume?'16 kn queued':s.targetSpeed+' kn set'
       }
       const strip=$('dispatch')
-      strip.firstElementChild.textContent=unlocked(b)?'Withdrawal':s.single?(b.guided?'Auto helm':'Manual helm'):'Day '+b.c.turn+' / 5'
+      strip.firstElementChild.textContent=b.withdrawnAt!=null?'Withdrawal':b.secured?'Return':s.single?(b.guided?'Auto helm':'Manual helm'):'Day '+b.c.turn+' / 5'
       strip.children[1].textContent=$('objective').textContent
       strip.lastElementChild.textContent='Sable · '+ownStatus
       strip.classList.toggle('urgent',list.some(m=>m.bad))
@@ -2006,7 +2007,12 @@ const actions={
   },
   askWithdraw:()=>{
     if(!canWithdraw(s))return
-    show('Abandon the Kelda assignment?', '<p>Mission credit will be lost. Bring Sable home by '+clock(s.deadline)+'. Hold '+s.goal.name+' for '+s.goal.hold+' s while open. Your helm orders will stay unchanged.</p>'+button('confirmWithdraw','Abandon assignment'),'Keep assignment')
+    const origin=panel.classList.contains('battleBrief')?'brief':'menu'
+    show('Abandon the Kelda assignment?',returnCheck(s)+button('confirmWithdraw','Abandon assignment'),'Keep assignment')
+    panel.querySelector('[data-act=confirmWithdraw]').backToOrders=()=>{
+      actions[origin]()
+      panel.querySelector('[data-act=askWithdraw]')?.focus()
+    }
     panel.querySelector('[data-act=close]').focus()
   },
   confirmWithdraw:()=>{
@@ -2143,7 +2149,7 @@ function settleSheet(action){
 // Keep nested navigation on the current dialog content. Replacing the
 // sheet also drops its return path, including when a repair is accepted.
 function returnFromCrew(){
-  const back=$('damageSheet')?.backToRoutes||panel.querySelector('[data-confirm-bay]')?.backToCrew
+  const back=panel.querySelector('[data-act=confirmWithdraw]')?.backToOrders||$('damageSheet')?.backToRoutes||panel.querySelector('[data-confirm-bay]')?.backToCrew
   if(!back)return false
   back()
   return true

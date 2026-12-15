@@ -53,9 +53,9 @@ export function diversionBrief(s){
     <small>Next ${window} s assuming no new damage. Each job below is a separate option.${!(b.lastOwn>=0)?' Jobs unlock after a breach.':''}</small>
     <div class="crewChoices">
       <div><b>Mission credit · Costs ${recordCost} s</b>
-        ${issue?'<span>'+issueText+'</span>':'<span>'+options(s,left)+'</span><button data-act="fileDiversion">File diversion · '+left+' s left</button>'}</div>
+        ${issue?'<span>'+issueText+'</span>':'<span>'+options(s,left)+'</span><button data-act="fileDiversion">File diversion · '+left+' s crew left</button>'}</div>
       <div><b>Forfeit mission credit</b>
-        <span>${active?pending+' s committed to '+workrooms[team.active]:options(s,team.left)}</span><button data-act="askWithdraw">Withdraw · ${free} s free…</button></div>
+        <span>${active?pending+' s committed to '+workrooms[team.active]:options(s,team.left)}</span><button data-act="askWithdraw">Withdraw · ${free} s crew free…</button></div>
     </div>
     ${available?'<div class="storesOrder"><span>'+(loss?'Filing leaves too little time for Stores. ':'')+'Drain water across rooms. Work starts on resume.</span><button data-act="briefStores">Assign Stores · '+job.remaining+' s</button></div>':''}
     ${active?'<div class="storesOrder"><span>Pausing keeps completed work. No crew time is refunded.</span><button data-act="briefPauseCrew">Pause '+workrooms[team.active]+'</button></div>':''}

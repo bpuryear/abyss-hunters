@@ -1,3 +1,4 @@
+import {holdClock} from './hold-clock.js'
 import {unlocked} from './withdrawal.js'
 import {dutyText} from './patrol-duty.js'
 import {returnState} from './review.js'
@@ -74,6 +75,8 @@ export function renderUnits(s,focusId,$,act){
   if(b.duty&&!b.secured)task=dutyText(s)
   if(b.duty?.handedAt)task='Watch forfeited · '+withdrawal(s)
   if(b.duty?.permit&&b.secured)task='Pilot booked · '+withdrawal(s)
+  const keldaClock=b.kelda145&&holdClock(s)
+  if(keldaClock?.margin<0)task=keldaClock.lane+' hold · '+(-keldaClock.margin)+' s short · Compare passages'
   $('objective').textContent=task
   $('phase').textContent=s.single?(unlocked(b)?'Step 2 of 2':'Step 1 of 2'):'Day '+b.c.turn+' / 5'
   $('liveLeg').querySelector('p').textContent=(s.single&&!b.duty?$('phase').textContent+' · ':'')+task

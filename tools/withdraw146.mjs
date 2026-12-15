@@ -59,6 +59,7 @@ try{
     await shot('confirm')
     assert.equal(await p.evaluate(()=>document.activeElement.innerText),'Keep assignment')
     await click('#panel [data-act=close]')
+    if(await p.isVisible('#panel.battleBrief'))await click('#panel [data-act=close]')
     await act('menu')
     await act('askWithdraw')
     await act('confirmWithdraw')

@@ -51,7 +51,7 @@ try{
     const start=(await p.innerText('#clock')).slice(0,5)
     if(baseline)continue
     const text=await panel()
-    assert.match(text,id===6?/File diversion · 30 s left/:/File diversion · 0 s left/)
+    assert.match(text,id===6?/File diversion · 30 s crew left/:/File diversion · 0 s crew left/)
     assert.match(text,id===6?/5% water/:/14% water/)
     if(id===6)continue
     const finish=async()=>{
@@ -73,7 +73,7 @@ try{
     await act('briefStores')
     assert.match(await panel(),/One second of work rules out filing/)
     await act('briefPauseCrew')
-    assert.match(await panel(),/File diversion · 0 s left/)
+    assert.match(await panel(),/File diversion · 0 s crew left/)
     await act('briefStores')
     await shot('assigned')
     assert.match(await panel(),/Stores assigned/)

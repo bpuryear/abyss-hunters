@@ -18,7 +18,7 @@ test('brief shows remaining jobs after filing and matches the next minute on bot
     const s=incident(seed,crew),before=structuredClone(s)
     const html=diversionBrief(s)
     assert.deepEqual(s,before)
-    assert.match(html,new RegExp('File diversion · '+left+' s left'))
+    assert.match(html,new RegExp('File diversion · '+left+' s crew left'))
     assert.equal(html.includes('Filing leaves too little'),!left)
     assert.ok(html.includes('Current orders <b>'+idle+'% water'))
     assert.ok(html.includes('With Stores <b>'+stores+'% water'))
