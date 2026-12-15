@@ -2,6 +2,8 @@
 
 Read the [current decision page](brief.md) first. The entries below are historical proposals, in reverse release order. The original 0.51 assessment follows them.
 
+**0.121 · [Gale](gale.md)**. The repair benefit survived a separate set of departures. Lighter damage reversed the choice. Test whether the full patrol asks for decisions beyond the speed threshold.
+
 **0.120 · [Repair run](repair.md)**. Test full returns with and without repair. A plain stop reproduces the same difference, so the trial demonstrates a helm decision. Crew value remains open.
 
 **0.119 · [Passage clock](brief.md)**. A post-repair speed order caused the #41 departure. Discard the earlier repair tradeoff claim. Compare official holds only after completing the assignment.

@@ -1,5 +1,7 @@
 # Handoff · 14 December 2026
 
+0.121 adds a v15 Gale journal, optional restart and cancellation during hull work on completed Sealed watches. Earlier journals retain manual restart. Older builds cannot read the new order names. [Evidence and limits](gap51/gale.md).
+
 0.120 adds the #60 approach from the v15 journal, hull work in Damage and Step +1s after Sealed watch clearance. [Results](gap51/repair.md). Time inside a clear circle can count during work. No save or simulation change.
 
 0.119 shows hold timing on Damage and flags impossible posted holds on the selected passage. The [replay correction](gap51/brief.md) supersedes 0.118’s interpretation of #41. No simulation or save changes.

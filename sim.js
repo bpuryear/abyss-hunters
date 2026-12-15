@@ -106,6 +106,22 @@ export function order(s,key,value) {
   }
   if(key==='card'||key==='beat')return wakeOrder(s,key,value)
   if(key==='support')return chooseSupport(s,value)
+  if(key==='repairResume'||key==='cancelResume'){
+    const b=s.battle
+    if(s.result||!s.single||!b?.ocean112||b.duty?.mode!=='sealed'||!b.secured)return false
+    if(key==='cancelResume'){
+      if(!s.repairing||!b.repairResume)return false
+      delete b.repairResume
+      report(s,'Restart cancelled. Engines stay stopped after repair.')
+      return true
+    }
+    if(s.repairing||s.deadline-s.time<60||!s.repairs||s.hull>=100||b.patch?.remaining||condition(b.own).flooding)return false
+    order(s,'repair')
+    if(!s.repairing)return false
+    b.repairResume=true
+    report(s,'Hull repair · 16 kn ordered on completion.')
+    return true
+  }
   if (s.result) return
   if(key==='waypoint'){
     const b=s.battle
@@ -334,7 +350,11 @@ function helm(s) {
   }
   if (s.repairing && !--s.repairing) {
     s.hull=Math.min(100,s.hull+25)
-    report(s,'Repairs complete. Set speed to resume.')
+    if(b?.repairResume){
+      delete b.repairResume
+      s.targetSpeed=16
+      report(s,'Repairs complete. Resuming 16 kn order.')
+    }else report(s,'Repairs complete. Set speed to resume.')
   }
 }
 function damage(s) {
@@ -437,7 +457,7 @@ export function forecast(s,previewPatch=false,samplePosition,restartSpeed,resume
     hull:s.hull,repairing:s.repairing,goal:s.goal,log:[],
     battle:b?{lastOwn:b.lastOwn,declined:b.declined,patch:b.patch&&{...b.patch},
       pumping:b.pumping,drive:b.drive&&{...b.drive},own:{...b.own},
-      priority:b.priority,guided:b.guided,
+      priority:b.priority,guided:b.guided,repairResume:b.repairResume,
       waypoint:b.waypoint&&{...b.waypoint},waypointClosing:b.waypointClosing}:null}
   if(previewPatch&&b){
     boat.battle.support=b.support

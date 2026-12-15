@@ -1,0 +1,20 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "566e74511391e01d10c9042f38b6edfcb26a6dde5e5357d540ff27020a2b7168",
+  "seed": 45,
+  "time": 240,
+  "raw": "[15,45,240,[[0,\"ocean112\",0,\"auto\"],[0,\"depth\",0],[60,\"speed\",0],[180,\"speed\",16],[225,\"depth\",38]],1708600831]",
+  "baseline": true,
+  "steps": [
+    {
+      "name": "before",
+      "sheet": "Sable · 04:00\nCrew ready\n2 kits left\nHull 46% · Boat water 0% · dry\nDRIVE\nSound\nHELM\nSound\nTRIM\nSound\nMain deck\nSupport deck\nFull cutaway\nClick a room · Drag to turn\nStep +1s\nRun 1×\nNorth hold · outside circle\n12s needed · 1080s left\n1068s before travel or delays\nRepair would end 05:00\nRepairs count while inside a clear circle.\nEstimated stop · 7949 m outside circle · Set speed after work\nCREW ORDERS\nCOST\nFORECAST AT 05:00\nCurrent orders\nMain · Crew ready\n0% dry · sealed\nRepair hull\n60s · engines off · 1 kit\nHull 71% · set speed to move\n\nPaused. Estimates exclude new damage."
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "passed": true
+}

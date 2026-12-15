@@ -1,0 +1,85 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "c3dd8594060cffbca493f483efba9046120d2f277d8f29bce2b06ba3fb3c16b2",
+  "steps": [
+    {
+      "name": "planner",
+      "clipped": [],
+      "lens": [],
+      "open": true,
+      "overflow": [
+        0,
+        0
+      ],
+      "drill": "Gale · 04:00"
+    },
+    {
+      "name": "damage",
+      "clipped": [],
+      "lens": [
+        {
+          "name": "Main deck",
+          "clickable": true,
+          "overlapsStep": false
+        },
+        {
+          "name": "Support deck",
+          "clickable": true,
+          "overlapsStep": false
+        },
+        {
+          "name": "Full cutaway",
+          "clickable": true,
+          "overlapsStep": false
+        }
+      ],
+      "open": true,
+      "overflow": [
+        0,
+        0
+      ],
+      "live": "false",
+      "crew": "Sable · 04:00\nCrew ready\n2 kits left\nHull 46% · Boat water 0% · dry",
+      "hold": "North hold · outside circle\n12s needed · 1080s left\n1068s before travel or delays\nRepair would end 05:00\nRepairs count while inside a clear circle.\nEstimated stop · 7949 m outside circle · Set speed to move",
+      "choices": "ORDER\nENGINE PLAN\nHULL\nPOSTED · 12S\nSWAP · 210S\nKeep orders\n16 kn ordered · Hull limit 14 kn\n46%\nNo finish\nNo finish\nRepair hull\n60s · 1 kit · stay stopped\n71%\nNo finish\nNo finish\nRepair + 16 kn\n60s · 1 kit · then restart\n71%\n21:33\nNo finish\n\nEstimated hold finish by 22:00. If Fjord arrives alone by 11:00 before your hold starts, use the last column. Excludes new damage and delays."
+    },
+    {
+      "name": "queued",
+      "clipped": [],
+      "lens": [
+        {
+          "name": "Main deck",
+          "clickable": true,
+          "overlapsStep": false
+        },
+        {
+          "name": "Support deck",
+          "clickable": true,
+          "overlapsStep": false
+        },
+        {
+          "name": "Full cutaway",
+          "clickable": true,
+          "overlapsStep": false
+        }
+      ],
+      "open": true,
+      "overflow": [
+        0,
+        0
+      ],
+      "live": "false",
+      "crew": "Sable · 04:00\nHull repair · 60s\n1 kit left\nHull 46% · Boat water 0% · dry",
+      "hold": "North hold · outside circle\n12s needed · 1080s left\n1068s before travel or delays\nRepair ends 05:00\nRepairs count while inside a clear circle.\n16 kn restart queued · Cancel on Main deck",
+      "choices": "ORDER\nENGINE PLAN\nHULL\nPOSTED · 12S\nSWAP · 210S\nRestart queued\n16 kn at 05:00\n71%\n21:33\nNo finish\nCancel restart\nFinish repair · stay stopped\n71%\nNo finish\nNo finish\n\nEstimated hold finish by 22:00. If Fjord arrives alone by 11:00 before your hold starts, use the last column. Excludes new damage and delays.",
+      "cancel": "Cancel restart"
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "result": "Passage cleared\nNORWEGIAN SEA   /   SABLE   /   45 · OPEN OCEAN · SEALED ORDERS · NORTH PASSAGE · STANDARD\n21:33 OF 22:00\n\nFINAL · 21:33 Mission complete. Sable cleared North passage after 12 consecutive seconds.\n\nN\nNorth passage\n12/12 s\nRadius 330 m\nStart\nEnd\nSelected\nZones\n2 km\nMISSION RECORD\n01   Sealed orders\nComplete · 03:00\n02   North passage\nClear · 21:33\nRepair kits left\n1\nWATCH LOG\n00:00   Under way\n01:00   Relief confirmed · Be within 900 m of start at 03:00.\n03:00   Watch handed over · Return via North passage.\n05:00   Repair complete\n13:13   Bergen entering Outer reach\n15:11   Convoy traffic clear of Outer reach\n21:33   End\nSelected · 21:33\n38 m\nWater 0%\nHull clear\nNorth passage · 12/12 s\n‹ Previous event\nNext event ›\n\nKeep starting passage, helm and repair detail. Battle starts live. Watch starts paused. Orders at 01:00 set your 03:00 position.\n\nRestart from 00:00\nRetry from log\nNew battle\nSealed watch\nTitle screen",
+  "passed": true
+}

@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.121 · Gale** · Choose patrol → Gale · 04:00. Compare staying stopped with restarting at 16 knots after a repair. Press D during work to cancel the restart. [Matched patrols](docs/gap51/gale.md).
+
 **0.120 · Repair run** · Choose patrol → Repair run · 15:43. Check where Sable will stop, try Step +1s and decide whether to spend a kit. [Results](docs/gap51/repair.md).
 
 **0.119 · Passage deadline** · Open ocean → Damage [D]. Check the hold requirement, time left and repair completion before committing a kit. [Corrected comparison](docs/gap51/brief.md).

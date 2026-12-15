@@ -26,6 +26,7 @@ export function record(inputs,s,key,value=null){
 }
 
 function apply(s,key,value){
+  if(key==='repairResume'||key==='cancelResume')return value===null&&order(s,key)
   if(key==='northSlot'||key==='outerSlot')return value===null&&order(s,key)
   if(key==='divert'&&s.battle?.duty?.permit)return false
   if(['waypoint','card','beat','pumpFocus'].includes(key))return order(s,key,value)
@@ -127,6 +128,11 @@ export function retryAt(s,inputs,frame){
 
 // Reconstruct a real incident with the ordinary journal and its history.
 // This entry point never reads or writes the player's save slots.
+export function stormDrill(){
+  const packet=[15,45,240,[[0,'ocean112',0,'auto'],[0,'depth',0],[60,'speed',0],[180,'speed',16],[225,'depth',38]]]
+  return decodeBattle(JSON.stringify([...packet,checksum(JSON.stringify(packet))]))
+}
+
 export function holdDrill(){
   const packet=[15,60,943,[[0,'ocean112',0,'auto'],[0,'depth',0],[60,'depth',38],[180,'speed',16]]]
   return decodeBattle(JSON.stringify([...packet,checksum(JSON.stringify(packet))]))

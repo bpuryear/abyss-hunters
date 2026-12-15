@@ -1,5 +1,7 @@
 # Where Abyss loses the captain
 
+**Start with [Gale at 04:00](gale.md).** A minute of repair regained enough speed to save seven of 44 deliberately damaged patrols. With lighter damage the same minute cost six wins. The [new decision table](../evidence/core121/verified/damage.jpg) compares posted and revised holds without revealing the port decision. The remaining risk is that a single hull threshold explains too much. Measure voluntary changes of plan across less scripted departures next.
+
 **Play the [repair decision](repair.md) before extending the crew system.** In Sealed watch #60, the crew can finish a repair while earning official passage credit. The [stopping estimate](../evidence/core120/play/outside.jpg) explains why two orders one second apart produce different outcomes. Keeping the helm on Auto also wins without spending a kit. This leaves a harder question. When is repairing worth the cost?
 
 **The captain needs to know when an order has become impossible.** At 19:10 in Open ocean #41 the boat is already inside Outer. The passage looks clear. The hold is locked, and the clock has 170 seconds left for a 210-second requirement. That is a loss of opportunity even if the boat stays dry.

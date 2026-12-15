@@ -1280,5 +1280,10 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 .sheetHold strong{color:#edf4ee}
 .holdRule{flex-basis:100%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;color:#aec5c1;font:500 13px var(--display)}
 .repairStop{color:#efce93}
-#damageSheet .sheetStep{grid-row:2;position:absolute;top:6px;right:108px;padding:4px 12px;font:600 12px var(--display)}
+#damageSheet .sheetStep{width:90px;grid-row:2;position:absolute;top:6px;right:108px;padding:4px 12px;font:600 12px var(--display)}
 #damageSheet[data-live=true] .sheetStep{display:none}
+#damageSheet .repairChoices .detailRow{grid-template-columns:22% 35% 12% 1fr}
+#damageSheet .repairChoices[data-swap=true] .detailRow{grid-template-columns:21% 31% 9% 1fr 1fr}
+.repairChoices .detailRow>:nth-child(n+3){text-align:right}
+.repairChoices .detailRow .finish,.repairChoices .detailRow .late{font:600 14px var(--mono);color:#abdfc6}
+.repairChoices .detailRow .late{color:#ffb293}

@@ -1,3 +1,4 @@
+import {repairChoices} from './repair-return.js'
 import {forecast} from './sim.js'
 import {inside} from './battle.js'
 import {blocked} from './traffic.js'
@@ -223,7 +224,7 @@ function sheetHold(s){
   const end=s.time+(s.repairing||60)
   const gap=job&&repairStop(s)
   const metres=Math.abs(gap)<1?'&lt;1':Math.round(Math.abs(gap))
-  const stop=Number.isFinite(gap)?`<span class="repairStop">Estimated stop · ${metres} m ${gap>0?'outside':'inside'} circle · ${gap>0?'Set speed after work':'Engines stay stopped'}</span>`:''
+  const stop=b.repairResume?'<span class="repairStop">16 kn restart queued · Cancel on Main deck</span>':Number.isFinite(gap)?`<span class="repairStop">Repair stop · ${metres} m ${gap>0?'outside':'inside'} circle${s.repairing?' · Set speed after work':''}</span>`:''
   const rule=b.secured?'Repairs count while inside a clear circle.':'No credit before unlock. Repairs can overlap the hold.'
   return `<div class="sheetHold"><strong>${h.lane} hold · ${status}</strong><span>${h.needed}s needed · ${h.left}s left</span><span class="${h.margin<0?'short':''}">${timing}</span>${job?'<span>'+job+clock(end)+(end>s.deadline?' · late':'')+'</span>':''}
     <div class="holdRule"><span>${rule}</span>${stop}</div></div>`
@@ -262,6 +263,7 @@ export function damageSheet(s,live=false,deck='main',job){
     }
   }
   const hullOnly=b.ocean112&&!support&&!busy&&s.hull<100&&!bays(m).length
+  const comparison=!support&&!bays(m).length&&repairChoices(s)
   const hullRow=hullOnly?`<div class="detailRow"><button data-detail="hull" ${s.repairs?'':'disabled'}>Repair hull</button><span>60s · engines off · 1 kit</span><span>${!s.repairs?'No kits left':timeLeft<60?'Past deadline':'Hull '+Math.floor(Math.min(100,s.hull+25))+'% · set speed to move'}</span></div>`:''
   return `<section id="damageSheet" data-deck="${deck}" data-live="${live}">
     <div class="sheetLine"><strong>Sable · ${clock(s.time)}</strong><span>${support?'Main crew · '+(state==='Crew ready'?'Ready':state):state}</span><span>${s.repairs} kit${s.repairs===1?'':'s'} left</span><span>${b.ocean112?'Hull '+Math.floor(s.hull)+'% · ':''}Boat water ${htmlLevel(current.level)} · ${current.trend}</span></div>
@@ -277,7 +279,7 @@ export function damageSheet(s,live=false,deck='main',job){
     ${s.battle?.wake?.run?'<small>Pulse challenge paused · Back to helm to continue</small>':''}
     <div class="sheetForecast">
     ${sheetHold(s)}
-    ${support?supportForecast(s,live):`<div class="detailRow headings"><span>Crew orders</span><span>Cost</span><span>Forecast at ${clock(Math.min(s.deadline,s.time+60))}</span></div>
+    ${support?supportForecast(s,live):comparison||`<div class="detailRow headings"><span>Crew orders</span><span>Cost</span><span>Forecast at ${clock(Math.min(s.deadline,s.time+60))}</span></div>
     <div class="detailRow"><strong>Current orders</strong><span>Main · ${state}${supportSummary(s)?'<br>Support · '+supportSummary(s):''}</span><span>${outcome(s)}</span></div>
     ${choices.length&&!live&&b.support?pairing(s,orders):''}
     ${hullRow}${choices.join('')}

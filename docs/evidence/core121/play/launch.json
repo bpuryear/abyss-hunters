@@ -1,0 +1,50 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "1b60916b708dd711f6ccb27c50b61666b4565a3a7112b51cb56fa939f27e01b3",
+  "steps": [
+    {
+      "name": "planner",
+      "clipped": [],
+      "open": true,
+      "overflow": [
+        0,
+        0
+      ],
+      "drill": "Gale · 04:00"
+    },
+    {
+      "name": "damage",
+      "clipped": [],
+      "open": true,
+      "overflow": [
+        0,
+        0
+      ],
+      "live": "false",
+      "crew": "Sable · 04:00\nCrew ready\n2 kits left\nHull 46% · Boat water 0% · dry",
+      "hold": "North hold · outside circle\n12s needed · 1080s left\n1068s before travel or delays\nRepair would end 05:00\nRepairs count while inside a clear circle.\nEstimated stop · 7949 m outside circle · Set speed after work",
+      "choices": "ORDER\nENGINE PLAN\nHULL AFTER WORK\nHOLD FINISH BY 22:00\nKeep orders\n16 kn ordered · Hull limit 14 kn\n46%\nNo finish\nRepair hull\n60s · 1 kit · stay stopped\n71%\nNo finish\nRepair + 16 kn\n60s · 1 kit · then restart\n71%\n21:33\n\nEstimates use the current route and posted hold. New damage, delays or a pilot change can alter the result."
+    },
+    {
+      "name": "queued",
+      "clipped": [],
+      "open": true,
+      "overflow": [
+        0,
+        0
+      ],
+      "live": "false",
+      "crew": "Sable · 04:00\nHull repair · 60s\n1 kit left\nHull 46% · Boat water 0% · dry",
+      "hold": "North hold · outside circle\n12s needed · 1080s left\n1068s before travel or delays\nRepair ends 05:00\nRepairs count while inside a clear circle.\n16 kn restart queued · Cancel on Main deck",
+      "choices": "ORDER\nENGINE PLAN\nHULL AFTER WORK\nHOLD FINISH BY 22:00\nRestart queued\n16 kn at 05:00\n71%\n21:33\nCancel restart\nFinish repair · stay stopped\n71%\nNo finish\n\nEstimates use the current route and posted hold. New damage, delays or a pilot change can alter the result.",
+      "cancel": "Cancel restart"
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "result": "Passage cleared\nNORWEGIAN SEA   /   SABLE   /   45 · OPEN OCEAN · SEALED ORDERS · NORTH PASSAGE · STANDARD\n21:33 OF 22:00\n\nFINAL · 21:33 Mission complete. Sable cleared North passage after 12 consecutive seconds.\n\nN\nNorth passage\n12/12 s\nRadius 330 m\nStart\nEnd\nSelected\nZones\n2 km\nMISSION RECORD\n01   Sealed orders\nComplete · 03:00\n02   North passage\nClear · 21:33\nRepair kits left\n1\nWATCH LOG\n00:00   Under way\n01:00   Relief confirmed · Be within 900 m of start at 03:00.\n03:00   Watch handed over · Return via North passage.\n05:00   Repair complete\n13:13   Bergen entering Outer reach\n15:11   Convoy traffic clear of Outer reach\n21:33   End\nSelected · 21:33\n38 m\nWater 0%\nHull clear\nNorth passage · 12/12 s\n‹ Previous event\nNext event ›\n\nKeep starting passage, helm and repair detail. Battle starts live. Watch starts paused. Orders at 01:00 set your 03:00 position.\n\nRestart from 00:00\nRetry from log\nNew battle\nSealed watch\nTitle screen",
+  "passed": true
+}

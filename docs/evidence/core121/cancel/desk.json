@@ -1,0 +1,24 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "c3dd8594060cffbca493f483efba9046120d2f277d8f29bce2b06ba3fb3c16b2",
+  "seed": 45,
+  "time": 240,
+  "raw": "[15,45,240,[[0,\"ocean112\",0,\"auto\"],[0,\"depth\",0],[60,\"speed\",0],[180,\"speed\",16],[225,\"depth\",38]],1708600831]",
+  "baseline": false,
+  "steps": [
+    {
+      "name": "before",
+      "sheet": "Sable · 04:00\nCrew ready\n2 kits left\nHull 46% · Boat water 0% · dry\nDRIVE\nSound\nHELM\nSound\nTRIM\nSound\nMain deck\nSupport deck\nFull cutaway\nClick a room · Drag to turn\nStep +1s\nRun 1×\nNorth hold · outside circle\n12s needed · 1080s left\n1068s before travel or delays\nRepair would end 05:00\nRepairs count while inside a clear circle.\nEstimated stop · 7949 m outside circle · Set speed to move\nORDER\nENGINE PLAN\nHULL\nPOSTED · 12S\nSWAP · 210S\nKeep orders\n16 kn ordered · Hull limit 14 kn\n46%\nNo finish\nNo finish\nRepair hull\n60s · 1 kit · stay stopped\n71%\nNo finish\nNo finish\nRepair + 16 kn\n60s · 1 kit · then restart\n71%\n21:33\nNo finish\n\nEstimated hold finish by 22:00. If Fjord arrives alone by 11:00 before your hold starts, use the last column. Excludes new damage and delays."
+    },
+    {
+      "name": "cancelled",
+      "sheet": "Sable · 04:00\nHull repair · 60s\n1 kit left\nHull 46% · Boat water 0% · dry\nDRIVE\nSound\nHELM\nSound\nTRIM\nSound\nMain deck\nSupport deck\nFull cutaway\nClick a room · Drag to turn\nStep +1s\nRun 1×\nNorth hold · outside circle\n12s needed · 1080s left\n1068s before travel or delays\nRepair ends 05:00\nRepairs count while inside a clear circle.\nEstimated stop · 7949 m outside circle · Set speed to move\nORDER\nENGINE PLAN\nHULL\nPOSTED · 12S\nSWAP · 210S\nStay stopped\nWork ends 05:00\n71%\nNo finish\nNo finish\n\nEstimated hold finish by 22:00. If Fjord arrives alone by 11:00 before your hold starts, use the last column. Excludes new damage and delays."
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "passed": true
+}

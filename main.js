@@ -22,11 +22,11 @@ import {practiceConsole,practicePanel} from './practice-ui.js'
 let drill
 import {wakePanel,updateWake} from './wake-ui.js'
 import {guardedSave} from './save-lock.js'
-import {record,saveBattle,loadBattle,retryAt,holdDrill,crewDrill} from './single-check.js'
+import {record,saveBattle,loadBattle,retryAt,holdDrill,stormDrill,crewDrill} from './single-check.js'
 let inputs=[],replacement=null
 function order(state,key,value){
   const accepted=simulateOrder(state,key,value)
-  if(state?.single&&(!['card','beat','waypoint','pumpFocus','northSlot','outerSlot'].includes(key)||accepted))record(inputs,state,key,value)
+  if(state?.single&&(!['card','beat','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume'].includes(key)||accepted))record(inputs,state,key,value)
   if(['guide','heading','divert'].includes(key))plotting=false
   return accepted
 }
@@ -714,7 +714,7 @@ function refresh(){
   act('supportDeck').hidden=$('mainStatus').hidden=!support
   if(support){
     const patch=s.battle.patch?.remaining
-    const task=s.repairing?'Repair '+s.repairing+'s':patch?'Patch '+patch+'s':s.battle.pumping?'Pump · '+(['Drive','Helm','Trim'][s.battle.pumpFocus]??'Auto'):'Ready'
+    const task=s.repairing?'Repair '+s.repairing+'s'+(s.battle.repairResume?' → 16 kn':''):patch?'Patch '+patch+'s':s.battle.pumping?'Pump · '+(['Drive','Helm','Trim'][s.battle.pumpFocus]??'Auto'):'Ready'
     $('mainStatus').textContent='Main · '+task
     $('supportTitle').textContent=support.title
     $('supportStatus').textContent=support.detail
@@ -1440,8 +1440,9 @@ const actions={
     refresh()
   },
   foldGuide:guideOrder,
-  holdDrill:()=>{
-    const lesson=holdDrill()
+  stormDrill:()=>actions.holdDrill(true),
+  holdDrill:(storm=false)=>{
+    const lesson=storm?stormDrill():holdDrill()
     if(!lesson)return show('Repair run unavailable','<p>The approach could not be reconstructed.</p>')
     inset=true
     start(lesson.state,lesson)
@@ -1936,6 +1937,21 @@ document.onclick=e=>{
     const key=target.dataset.detail
     if(!settleSheet(key))return
     if(key==='hull')return actions.repair()
+    if(key==='resume'){
+      if(order(s,'repairResume')){
+        sound.cue('crewStart')
+        panel.close()
+        refresh()
+      }
+      return
+    }
+    if(key==='cancelResume'){
+      if(order(s,'cancelResume')){
+        refreshSheet($('damageSheet'),s,!paused&&$('damageSheet').dataset.live==='true')
+        refresh()
+      }
+      return
+    }
     const job=$('pairSupport')?Number($('pairSupport').value):undefined
     const plan=withSupport(s,job)
     const paired=plan!==s
