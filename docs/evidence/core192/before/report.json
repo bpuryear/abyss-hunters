@@ -1,0 +1,79 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "raw": "[15,45,240,[[0,\"ocean112\",0,\"auto\"],[0,\"depth\",0],[60,\"speed\",0],[180,\"speed\",16],[225,\"depth\",38]],1708600831]",
+  "baseline": true,
+  "sha256": "42e777718f527778813226f34f10dd16d4fae1dda7bd99db4b4100ff3824f6d0",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "initial": {
+    "clock": "04:00 / 22:00",
+    "paused": true,
+    "hull": "Critical",
+    "repair": "Repair · 2 left",
+    "speed": "14 kn",
+    "order": "16",
+    "locked": false,
+    "spoken": "16 knots ordered, Hull maximum 14 knots"
+  },
+  "dialog": {
+    "choices": [
+      "Repair hull",
+      "Repair + 16 kn"
+    ],
+    "combined": true
+  },
+  "working": {
+    "clock": "04:00 / 22:00",
+    "paused": true,
+    "hull": "Critical",
+    "repair": "Repairing 60 s",
+    "speed": "14 kn",
+    "order": "0",
+    "locked": true,
+    "spoken": "0 knots ordered, Hull maximum 14 knots"
+  },
+  "finished": {
+    "clock": "05:00 / 22:00",
+    "paused": true,
+    "hull": "Damaged",
+    "repair": "Repair · 1 left",
+    "speed": "0 kn",
+    "order": "0",
+    "locked": false,
+    "spoken": "0 knots ordered"
+  },
+  "stopped": {
+    "clock": "05:04 / 22:00",
+    "paused": true,
+    "hull": "Damaged",
+    "repair": "Repair · 1 left",
+    "speed": "0 kn",
+    "order": "0",
+    "locked": false,
+    "spoken": "0 knots ordered"
+  },
+  "ordered": {
+    "clock": "05:04 / 22:00",
+    "paused": true,
+    "hull": "Damaged",
+    "repair": "Repair · 1 left",
+    "speed": "0 kn",
+    "order": "1",
+    "locked": false,
+    "spoken": "1 knots ordered"
+  },
+  "moving": {
+    "clock": "05:08 / 22:00",
+    "paused": true,
+    "hull": "Damaged",
+    "repair": "Repair · 1 left",
+    "speed": "1 kn",
+    "order": "1",
+    "locked": false,
+    "spoken": "1 knots ordered"
+  },
+  "passed": true
+}
