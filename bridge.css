@@ -63,3 +63,39 @@
   content:"VIEW";position:absolute;right:calc(50% + 25px);
   color:#d4eef9;font:600 11px/16px var(--display);letter-spacing:.08em;
 }
+
+/* Keep the chart, helm and camera stationary while comparing depth orders. */
+#closeAhead{display:none}
+#game.bridge.single.exterior:has(> #depthAhead:not([hidden])){
+  & #stage #battle{display:none}
+  & #depthAhead{
+    position:absolute;right:10px;bottom:58px;z-index:3;
+    width:clamp(560px,48vw,760px);padding:6px 8px;
+    grid-template-columns:1fr;gap:4px;
+    color:#d4e8ef;background:#0b1926f5;border:1px solid var(--edge);
+    box-shadow:0 3px 12px #06101799;
+    font:500 12px/1.4 var(--mono);
+  }
+  & #depthAhead>div:not(#aheadGraph){
+    width:100%;display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;
+    justify-content:space-between;padding:0;
+  }
+  & #depthAhead strong{font:600 14px/20px var(--display)}
+  & #depthAhead small{margin:0;font:500 12px var(--display);letter-spacing:0;text-transform:none}
+  & #depthAhead b{font-size:13px;color:#a3f3d7}
+  & #depthAhead output{float:none;display:block}
+  & #depthAhead>div:last-child span{font:500 12px var(--display);color:#adc2d4}
+  & #depthAhead>div:last-child output{font:500 14px var(--mono)}
+  & #depthAhead>div:last-child strong{max-width:125px}
+  & #depthAhead span{white-space:nowrap}
+  & #aheadAlert:empty{display:none}
+  & #aheadAlert:not(:empty){order:1;width:100%;color:#ffb180}
+  & #closeAhead{
+    display:block;background:var(--key);color:#e3edf4;border:1px solid var(--edge);
+    border-radius:1px;font:600 12px var(--display);padding:4px 8px;
+  }
+  & #aheadGraph svg g{font-size:15px!important}
+  & #aheadGraph svg rect:first-child{fill:#0b1926}
+  & #aheadGraph svg rect:nth-child(2){fill:#122e40}
+  @media (min-width:1700px){& #depthAhead{bottom:94px}}
+}

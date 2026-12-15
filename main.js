@@ -850,7 +850,8 @@ $('moreDetails').onclick=()=>{
   rememberLayout('fullExterior',!prefs.fullExterior)
   conditions=false
   refresh()
-  $('moreDetails').focus({preventScroll:true})
+  const nextFocus=$('moreDetails').getClientRects().length?$('moreDetails'):$('toggleAhead')
+  nextFocus.focus({preventScroll:true})
 }
 $('seaTab').onclick=()=>{conditions=true;refresh()}
 $('ordersTab').onclick=()=>{conditions=false;refresh()}
@@ -860,7 +861,7 @@ function bridgeLayout(){
   const available=external&&s.single&&s.battle?.reports166&&bridgeSize.matches&&
     !photo&&!station&&!focusId&&!formation&&!s.result&&!listening&&!s.battle.pending&&
     !game.classList.contains('folded')&&!$('helm').classList.contains('compact')&&
-    !(inset&&game.classList.contains('wide'))&&$('depthAhead').hidden&&$('crewCall').hidden&&
+    !(inset&&game.classList.contains('wide'))&&$('crewCall').hidden&&
     !$('battle').classList.contains('leaking')&&!s.repairing&&!s.damage
   const active=!!available&&!prefs.fullExterior
   const prior=document.activeElement
@@ -878,7 +879,7 @@ function bridgeLayout(){
     if($('hintText').textContent==='Drag to orbit   ·   Scroll to zoom')$('hintText').textContent=''
   }
   if(prior?.matches('button,select,input')&&!prior.getClientRects().length&&!panel.open&&!photo)
-    (available?$('moreDetails'):act(external?'external':'chart')).focus({preventScroll:true})
+    (active&&!$('depthAhead').hidden?$('toggleAhead'):available?$('moreDetails'):act(external?'external':'chart')).focus({preventScroll:true})
 }
 function refresh(){
   if(s?.battle?.survey164)selectedId=s.battle.selected

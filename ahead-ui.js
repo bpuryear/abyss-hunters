@@ -9,10 +9,10 @@ const gap=v=>(v>0&&v<1?'<1':Math.floor(v))+' m'
 
 export function mountAhead(panel,toggle,refresh){
   panel.innerHTML=`<div><strong>Depth forecast</strong><span id="aheadEnd"></span>
-    <small>Least clearance</small><b></b><span id="aheadAlert"></span></div>
+    <small title="Clearance is rounded down to whole metres.">Least clearance</small><b></b><span id="aheadAlert" title="First predicted hazard"></span><button type="button" id="closeAhead" aria-label="Close depth forecast">Close · Y</button></div>
     <div id="aheadGraph" tabindex="0" role="slider" aria-label="Time ahead" aria-valuemin="0"></div>
     <div><strong></strong><span>Keel (+${keel} m) <output></output></span><span>Seabed <output></output></span>
-    <span>Clearance <output></output></span><span title="Hull stress starts below this helm depth. The dashed line shows the corresponding keel depth.">Hull limit <output></output></span></div>`
+    <span title="Clearance is rounded down to whole metres.">Clearance <output></output></span><span title="Hull stress starts below this helm depth. The dashed line shows the corresponding keel depth.">Hull limit <output></output></span></div>`
   const graph=panel.querySelector('#aheadGraph'),minimum=panel.querySelector('b')
   const stamp=panel.querySelector('div:last-child strong'),alert=panel.querySelector('#aheadAlert')
   const fields=panel.querySelectorAll('output')
@@ -27,8 +27,10 @@ export function mountAhead(panel,toggle,refresh){
     graph.setAttribute('aria-valuetext',p.t+' seconds ahead, '+values[2]+' under keel')
     scrubAhead(graph.firstElementChild,points,i)
   }
+  const close=panel.querySelector('#closeAhead')
+  close.onclick=()=>toggle.click()
   toggle.onclick=()=>{
-    if(open&&document.activeElement===graph)toggle.focus({preventScroll:true})
+    if(open&&panel.contains(document.activeElement))toggle.focus({preventScroll:true})
     open=!open
     refresh()
   }
