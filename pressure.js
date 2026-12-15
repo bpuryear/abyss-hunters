@@ -1,3 +1,4 @@
+import {hullBed} from './footprint.js'
 import {regionalBed} from './regional-bed.js'
 import {floorAt,keel} from './seabed.js'
 
@@ -30,6 +31,10 @@ function charge(b,bay,amount){
 
 export function waterColumn(s){
   const bed=regionalBed(s)
+  if(bed&&s.battle.footprint172){
+    const {floor,bay}=hullBed(s,bed)
+    return {floor,bay,clearance:floor-keel-s.depth,limit:hullLimit(s),load:s.battle.pressure?.load??0}
+  }
   // Check the bow and stern as well as the centre on rising ground.
   let floor=floorAt(s.x,s.y,s.hazards,bed),bay=1
   if(Number.isFinite(s.heading)){

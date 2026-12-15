@@ -31,7 +31,7 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
   const revisions=offshore==='kelda155'
   const ferry=revisions||offshore==='kelda151'
   const kelda=ferry||offshore==='kelda145'||offshore==='kelda147'
-  const regional=/^ocean16[456]-[0-3]$/.test(offshore)
+  const regional=/^ocean(?:16[456]|172)-[0-3]$/.test(offshore)
   const surface=regional||offshore==='ocean160'
   const strain=surface||offshore==='ocean159'
   const ordinary=strain||offshore==='ocean158'
@@ -88,7 +88,8 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
     if(regional){
       s.hazards=[]
       if(!offshore.startsWith('ocean164-'))s.battle.coast165=true
-      if(offshore.startsWith('ocean166-'))s.battle.reports166=[]
+      if(offshore.startsWith('ocean172-'))s.battle.footprint172=true
+      if(s.battle.footprint172||offshore.startsWith('ocean166-'))s.battle.reports166=[]
       Object.assign(s.battle,{relief164:Number(offshore.at(-1)),survey164:true,seen164:{},selected:null})
     }
     if(surface){

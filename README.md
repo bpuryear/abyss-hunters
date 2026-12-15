@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.172 · [Hull clearance](docs/CLEARANCE172.md)** · New Open ocean patrols check the whole width of Sable against the bottom. Press Y to inspect the forecast and change orders while paused.
+
 **0.171 · [Recent events](docs/EVENTS171.md)** · Click a timestamped event in the chart sidebar to review depth at that second. K opens the latest entry.
 
 **0.170 · [Exit names](docs/EXITS170.md)** · East exit and West exit now match the chart in older patrols. Press Q to compare routes, then choose an exit or press Esc to keep your orders.

@@ -1,5 +1,7 @@
 # Open risks
 
+- 0.172 The hull check samples a rectangular envelope. It can report contact before the tapered ends touch the bottom. The largest gap in the static 1,000-pose test was 2.42 m. Wave tilt, heave, sub-cell terrain and contact between ticks can still differ from this estimate. Older journals retain their original rules.
+
 - 0.171 Sidebar history uses the available order panel space. At 720p only the latest row is shown, and it can require scrolling with the depth profile open. Keyboard focus stays on the row position as new events arrive. The pause banner can repeat the reason for a stop.
 
 - 0.170 The route audit covers return destinations. Older pilot and convoy briefings still use compact terms such as “hold” and “pilot”. Named operations and the separate trip to the patrol area retain some uses of “passage”.

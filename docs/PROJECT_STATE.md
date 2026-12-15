@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.172 · [Hull clearance](CLEARANCE172.md)** · New regional departures use journal versions 35–38. The live boat, coast checks, pressure and forecasts share a 15-point hull footprint. The terrain mesh now follows regional grid boundaries.
+
 **0.171 · [Recent events](EVENTS171.md)** · The sidebar shares the Watch log timeline and links to the recorded depth at each event. Reports remain in their original journals.
 
 **0.170 · [Exit names](EXITS170.md)** · Standalone patrols use the same exit names across journal versions. Replays keep the original numerical route identifiers. Breakwater snapshots migrate exact legacy names before validation.

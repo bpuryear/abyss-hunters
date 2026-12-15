@@ -2074,3 +2074,7 @@ A current could pin the boat after a shore stop. Rolling the whole pose back blo
 ## 0.171 · Recent event review
 
 [Evidence and reproduction](EVENTS171.md). The 0.170 test captured two chart confirmations for one exit change. The revised chart showed one timestamped notice, and K retained a single copy. The same log kept incident 02:12 below report expirations 03:12 and 03:24. At 03:24 the newest event replaced the stale amber notice. The sidebar and archive matched on all six entries. A separate 03:00 watch verified selection of the 02:12 sample without moving the patrol clock. The first run of that older script assumed the planner would default to seed 1987. The updated test explicitly enters the seed. Independent review confirmed the duplicate is gone and flagged shared highlighting on same-second reports. A selected second still highlights all events at that second.
+
+## 0.172 · Hull clearance and status
+
+[Reproduction, comparison and measurements](CLEARANCE172.md). The 1280 × 720 Norway dive advanced one second at a time. Forecast and first grounding agreed at 01:13. The independent exterior run exposed a false “All clear” when a dry hull was damaged. The revised test checks the exterior status after grounding. Both panels now agree with the helm. Independent review still found the actual point of contact hard to see. The 15-point check costs more time and can report contact early on slopes. All 905 tests passed, including legacy save replay and shoreline turn recovery.

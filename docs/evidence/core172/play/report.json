@@ -1,0 +1,59 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "ad4f87a0f7a7d14d270084f75bf7904560d6b1ddecc6f7801bfe5259c181acdf",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "ordered",
+    "approach",
+    "grounded"
+  ],
+  "errors": [],
+  "ordered": {
+    "clock": "00:00",
+    "t": 0,
+    "depth": "38 m",
+    "helm": "Clear 62m\nLimit 165m\nStress 0%",
+    "alert": "Grounding · +1:13",
+    "cursor": "+1:13 · Depth 111 m",
+    "profile": [
+      "116 m",
+      "116 m",
+      "0 m",
+      "169 m"
+    ]
+  },
+  "predicted": 73,
+  "checked": 73,
+  "approach": {
+    "clock": "01:12",
+    "t": 72,
+    "depth": "110 m",
+    "helm": "Clear <1m\nLimit 165m\nStress 0%",
+    "alert": "Grounding · +0:01",
+    "cursor": "+0:01 · Depth 111 m",
+    "profile": [
+      "116 m",
+      "116 m",
+      "0 m",
+      "169 m"
+    ]
+  },
+  "grounded": {
+    "clock": "01:13",
+    "t": 73,
+    "depth": "111 m",
+    "helm": "Grounded\nLimit 164m\nStress 0%",
+    "alert": "Grounding · Now",
+    "cursor": "Now · Depth 111 m",
+    "profile": [
+      "116 m",
+      "116 m",
+      "0 m",
+      "169 m"
+    ]
+  },
+  "passed": true
+}

@@ -7,9 +7,10 @@ import {record,retryAt,decodeBattle,encodeBattle} from '../single-check.js'
 import {reviewFrame} from '../review.js'
 import {respond} from '../combat-watch.js'
 import {step,order} from '../sim.js'
+const out=process.env.OUT||'docs/evidence/core167'
 const runs=[]
 for(let region=0;region<4;region++)for(const seed of [1,2,4,5,7,1987]){
-  const mode='ocean166-'+region
+  const mode=(process.env.FOOTPRINT?'ocean172-':'ocean166-')+region
   const inputs=[[0,mode,0,'manual']]
   const s=startEncounter(seed,false,0,true,mode,'manual')
   const frames=[]
@@ -44,5 +45,5 @@ for(let region=0;region<4;region++)for(const seed of [1,2,4,5,7,1987]){
 }
 const summary={runs:runs.length,seconds:runs.reduce((n,r)=>n+r.seconds,0),checks:runs.reduce((n,r)=>n+r.checks,0)}
 console.log(summary)
-await mkdir('docs/evidence/core167',{recursive:true})
-await writeFile('docs/evidence/core167/replay.json',JSON.stringify({summary,runs},null,2))
+await mkdir(out,{recursive:true})
+await writeFile(out+'/replay.json',JSON.stringify({summary,runs},null,2))

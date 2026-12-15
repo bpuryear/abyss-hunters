@@ -1,3 +1,4 @@
+import {hullBed,halfLength,halfBeam} from './footprint.js'
 import {protectFleet} from './coast-motion.js'
 import {regionalBed,navigable} from './regional-bed.js'
 import {keel} from './seabed.js'
@@ -362,16 +363,22 @@ function guide(s){
     s.battle.guided=false
   }
 }
+function roomForHull(s,bed,x,y){
+  return s.battle.footprint172?hullBed(s,bed,x,y).floor>=keel:navigable(bed,x,y,s.heading,keel)
+}
+
 // After a forced stop, let the player turn against the shore. Prefer a
 // fixed centre. If a tip would cross dry ground, pivot about that tip.
-// Each pivot moves the centre by at most 1.23 m at the normal 2° turn rate.
+// Each pivot moves the centre by at most 1.51 m at the normal 2° turn rate.
 function coastTurn(s,bed,oldHeading){
-  if(navigable(bed,s.x,s.y,s.heading,keel))return
+  if(roomForHull(s,bed,s.x,s.y))return
   const a=oldHeading*Math.PI/180,b=s.heading*Math.PI/180
-  const dx=35*(Math.sin(a)-Math.sin(b)),dy=35*(Math.cos(a)-Math.cos(b))
-  for(const sign of [1,-1]){
-    const x=s.x+sign*dx,y=s.y+sign*dy
-    if(navigable(bed,x,y,s.heading,keel)){
+  const ds=Math.sin(a)-Math.sin(b),dc=Math.cos(a)-Math.cos(b)
+  const arm=s.battle.footprint172?halfLength:35
+  const sides=s.battle.footprint172?[0,halfBeam,-halfBeam]:[0]
+  for(const side of sides)for(const sign of [1,-1]){
+    const x=s.x+sign*arm*ds+side*dc,y=s.y+sign*arm*dc-side*ds
+    if(roomForHull(s,bed,x,y)){
       s.x=x;s.y=y
       return
     }
@@ -404,13 +411,13 @@ function helm(s) {
     // A shoreward current can overwhelm the first half-knot of restart.
     // Reject only a blocked drift while easing off, never the hull check.
     braced=b.coast165&&b.coastStop&&s.speed<2&&
-      !navigable(bed,s.x+flow.x,s.y+flow.y,s.heading,keel)
+      !roomForHull(s,bed,s.x+flow.x,s.y+flow.y)
     if(!braced){
       s.x+=flow.x
       s.y+=flow.y
     }
   }
-  if(!held&&bed&&!navigable(bed,s.x,s.y,s.heading,keel)){
+  if(!held&&bed&&!roomForHull(s,bed,s.x,s.y)){
     s.x=oldX;s.y=oldY;s.heading=oldHeading
     s.speed=s.targetSpeed=0
     b.guided=false
@@ -575,6 +582,7 @@ export function projectedBoat(s){
       priority:b.priority,guided:b.guided,repairResume:b.repairResume,
       waypoint:b.waypoint&&{...b.waypoint},waypointClosing:b.waypointClosing}:null}
   if(b?.relief164!==undefined)Object.assign(boat.battle,{relief164:b.relief164,index:b.index})
+  if(b?.footprint172)boat.battle.footprint172=true
   if(b?.coast165)Object.assign(boat.battle,{coast165:true,coastStop:b.coastStop})
   if(b?.strain){
     Object.assign(boat,{single:s.single,repairs:s.repairs,deadline:s.deadline,time:s.time,logTimes:[]})

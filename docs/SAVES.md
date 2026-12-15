@@ -72,3 +72,7 @@ The single battle slot uses packet version 3 only with an initial `[0,"crossing"
 ## Exit labels in 0.170
 
 Single battle journals record a route choice as a number. No journal version changed. In Breakwater fleet snapshots for assignment zero, the loader renames North passage to East exit and Outer reach to West exit in the current goal, first stop, both traffic entries, report and log. Route and schedule checks run on the updated snapshot. Storage changes only on a subsequent save. Run `node --test legacy-exits.test.js` to exercise both directions and invalid schedules.
+
+## Regional hull clearance in 0.172
+
+New regional departures use versions 35–38 with modes ocean172-0 through ocean172-3. Replay and restart retain the saved movement model, including the three-point checks in versions 31–34. New battle starts with the current model. Shared world coordinates, steering orders and report records retain their existing units. No hull samples are written to the journal.

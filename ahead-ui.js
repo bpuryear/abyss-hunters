@@ -4,7 +4,8 @@ import {aheadGraph,aheadIndex,scrubAhead} from './ahead-graph.js'
 import {keel} from './seabed.js'
 
 const time=t=>t?'+'+Math.floor(t/60)+':'+String(t%60).padStart(2,'0'):'Now'
-const metres=v=>Math.floor(v)+' m'
+const metres=v=>Math.round(v)+' m'
+const gap=v=>(v>0&&v<1?'<1':Math.floor(v))+' m'
 
 export function mountAhead(panel,toggle,refresh){
   panel.innerHTML=`<div><strong>Depth forecast</strong><span id="aheadEnd"></span>
@@ -19,7 +20,7 @@ export function mountAhead(panel,toggle,refresh){
   function select(i){
     index=i
     const p=points[i]
-    const values=[p.depth+keel,p.floor,p.clearance,p.limit+keel].map(metres)
+    const values=[metres(p.depth+keel),metres(p.floor),gap(p.clearance),metres(p.limit+keel)]
     stamp.textContent=time(p.t)+' · Depth '+metres(p.depth)
     fields.forEach((el,j)=>el.textContent=values[j])
     graph.setAttribute('aria-valuenow',p.t)
@@ -51,7 +52,7 @@ export function mountAhead(panel,toggle,refresh){
     points=depthAhead(s)
     least=points.reduce((i,p,j)=>p.clearance<points[i].clearance?j:i,0)
     const low=points[least]
-    minimum.textContent=metres(low.clearance)+' · '+time(low.t)
+    minimum.textContent=gap(low.clearance)+' · '+time(low.t)
     const risk=points.find(p=>p.grounded||p.coastStop||p.depth>p.limit)
     const last=points.at(-1).t
     const early=last<Math.min(360,s.deadline-s.time)

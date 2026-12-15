@@ -1,0 +1,19 @@
+{
+  "node": "v24.22.3",
+  "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+  "seed": 1987,
+  "batch": 5,
+  "batches": 50,
+  "results": [
+    {
+      "version": 166,
+      "medianMs": 3.2808052000000316,
+      "p95Ms": 7.656017800000063
+    },
+    {
+      "version": 172,
+      "medianMs": 4.578841400000011,
+      "p95Ms": 14.520532599999934
+    }
+  ]
+}

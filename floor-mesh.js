@@ -61,7 +61,6 @@ export function floorMesh(scene,uniforms,common){
   scene.add(mesh)
   const previous=new Float32Array(vertices.count)
   const stride=geometry.parameters.widthSegments+1
-  const pitch=geometry.parameters.width/(stride-1)
   let banks,ready=false
   return (s,eye,heading,water,bed=null)=>{
     mesh.visible=!!(s.battle?.current||bed)&&eye.y<water
@@ -77,7 +76,18 @@ export function floorMesh(scene,uniforms,common){
     const base=bed?water:s.depth
     eye.y=Math.max(eye.y,base+heightAt(x,y)+3)
     if(!mesh.visible||bed&&eye.y>=water){mesh.visible=false;return}
-    const east=64*Math.round(x/64),north=64*Math.round(y/64)
+    // Regional grid breaks lie at 250 + 500k metres. Place vertices on
+    // every break so triangles never bridge a change in terrain slope.
+    const span=bed?750:768,pitch=span/(stride-1),snap=8*pitch
+    if(geometry.parameters.width!==span){
+      geometry.parameters.width=geometry.parameters.height=span
+      for(let i=0;i<vertices.count;i++){
+        vertices.setX(i,(i%stride)*pitch-span/2)
+        vertices.setZ(i,Math.floor(i/stride)*pitch-span/2)
+      }
+      ready=false
+    }
+    const east=snap*Math.round(x/snap),north=snap*Math.round(y/snap)
     const next=JSON.stringify([bed?.id,s.hazards])
     if(!ready||next!==banks||east!==anchor.x||-north!==anchor.y){
       // Only the newly exposed strips need depth samples after a grid shift.
@@ -91,6 +101,7 @@ export function floorMesh(scene,uniforms,common){
           ?previous[j]:heightAt(east+vertices.getX(i),north-vertices.getZ(i)))
       }
       vertices.needsUpdate=true
+      geometry.boundingSphere=geometry.boundingBox=null
       geometry.computeVertexNormals()
       banks=next
       ready=true
