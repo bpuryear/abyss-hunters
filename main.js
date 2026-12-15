@@ -46,7 +46,7 @@ import {exitOffer,pilotTimes} from './return-pilot.js'
 import {convoyEvent} from './convoy.js'
 import {wakePanel,updateWake} from './wake-ui.js'
 import {guardedSave} from './save-lock.js'
-import {continueCrew,record,saveBattle,loadBattle,battleSnapshot,retryAt,pilotDrill,holdDrill,stormDrill,crewDrill} from './single-check.js'
+import {continueCrew,record,saveBattle,unchangedBattle,battleSnapshot,retryAt,pilotDrill,holdDrill,stormDrill,crewDrill} from './single-check.js'
 let inputs=[],replacement=null
 function order(state,key,value){
   if(key==='fire'&&state?.single)continueCrew(state,inputs)
@@ -176,7 +176,7 @@ function regionalMode(b){
   return 'ocean'+version+'-'+b.relief164
 }
 const opening=startEncounter(...quickStart)
-let titleSlot
+let titleSlot,titleExpected
 const boatLocation=state=>'Sable · '+regions[state.battle.relief164??2].name
 function describeMode(button){
   if(!button?.dataset.hint)return
@@ -215,7 +215,8 @@ function restoreHint(){
 }
 menu.addEventListener('pointerleave',restoreHint)
 menu.addEventListener('focusout',e=>{if(!menu.contains(e.relatedTarget))describeMode(act('ocean'))})
-function refreshBattleSlot(slot=loadBattle()){
+function refreshBattleSlot({slot,expected}=battleSnapshot()){
+  titleExpected=expected
   titleSlot=slot
   const resume=act('continueBattle')
   const selected=resume.classList.contains('preferred')
@@ -1786,7 +1787,7 @@ ${s.battle.reports166?'<p>On the local chart, Measure shows the distance between
 }
 function requestBattleSave(leave){
   if(!s?.single||s.result)return
-  const {slot:current,expected}=battleSnapshot()
+  const {slot:current,expected}=battleSnapshot(undefined,true)
   if(current.unavailable)return show('Battle not saved','<p>Browser storage is unavailable. Your battle is still open.</p>','Resume')
   expected.inspection=inspectionSnapshot()
   if(!current.state&&!current.invalid)return finishBattleSave(leave,expected)
@@ -1909,13 +1910,15 @@ const actions={
     actions.supportDeck()
   },
   continueBattle:()=>{
-    const slot=loadBattle()
+    const snapshot=unchangedBattle(titleExpected)?{slot:titleSlot}:battleSnapshot()
+    const slot=snapshot.slot
     if(slot.raw!==titleSlot.raw||slot.recovered!==titleSlot.recovered){
-      refreshBattleSlot(slot)
+      refreshBattleSlot(snapshot)
       return show('Battle save changed','<p>Review the updated title screen before continuing.</p>')
     }
     if(!slot.state)return show('Battle save unavailable','<p>No readable battle checkpoint found in this browser.</p>')
     inset=true
+    titleExpected=null
     const {id:member,points}=restoredChart(slot,inspectionSnapshot())
     start(slot.state,{...slot,chartPoints:points})
     if(member){

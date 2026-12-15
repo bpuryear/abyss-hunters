@@ -1,0 +1,9 @@
+{
+  sha256: '1961c7852b22cc0d4560e250e92441139792118b3a9f5ec8ecb41acc0098287f',
+  original: '11.62 km',
+  stale: '16.24 km',
+  newest: '24.47 km',
+  result: 'Battle not saved',
+  restored: '24.47 km',
+  errors: []
+}

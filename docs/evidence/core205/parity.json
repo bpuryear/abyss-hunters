@@ -1,0 +1,15 @@
+{
+  "revision": "80edee502d963cb3ca70c28c8933a469d0e7f4ef",
+  "cases": [
+    {
+      "version": 95,
+      "frames": 376,
+      "sha256": "0b08b10de92cfa4f6a8ee2afca7eee3248c4044a4fbbfe4116a87e2d637a121c"
+    },
+    {
+      "version": 99,
+      "frames": 7200,
+      "sha256": "9d7a31c44ff07a73b2f4bda0b29abdf4dbd81b73f7ae9ad485ce08b464f0987d"
+    }
+  ]
+}
