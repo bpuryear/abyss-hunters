@@ -1,3 +1,4 @@
+import {regionalBed} from './regional-bed.js'
 import {floorAt,keel} from './seabed.js'
 
 // Fictional hull fatigue. Each whole simulation second accumulates excess
@@ -28,13 +29,14 @@ function charge(b,bay,amount){
 }
 
 export function waterColumn(s){
+  const bed=regionalBed(s)
   // Check the bow and stern as well as the centre on rising ground.
-  let floor=floorAt(s.x,s.y,s.hazards),bay=1
+  let floor=floorAt(s.x,s.y,s.hazards,bed),bay=1
   if(Number.isFinite(s.heading)){
     const angle=s.heading*Math.PI/180
     const dx=35*Math.sin(angle),dy=35*Math.cos(angle)
-    const bow=floorAt(s.x+dx,s.y+dy,s.hazards)
-    const stern=floorAt(s.x-dx,s.y-dy,s.hazards)
+    const bow=floorAt(s.x+dx,s.y+dy,s.hazards,bed)
+    const stern=floorAt(s.x-dx,s.y-dy,s.hazards,bed)
     if(bow<floor){floor=bow;bay=2}
     if(stern<floor){floor=stern;bay=0}
   }
@@ -49,7 +51,7 @@ export function stepPressure(s){
   if(!p)return ''
   // Outside banks, the minimum possible floor is 264 - 115 - 4 m.
   // Avoid three noise evaluations per forecast tick in clear shallow water.
-  const nearBed=s.depth>145-keel||s.hazards?.some(b=>
+  const nearBed=!!regionalBed(s)||s.depth>145-keel||s.hazards?.some(b=>
     s.depth>b.limit&&(s.x-b.x)**2+(s.y-b.y)**2<=(b.radius+Math.max(600,b.radius)+35)**2)
   return applyPressure(s,nearBed?waterColumn(s):null)
 }

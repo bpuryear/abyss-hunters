@@ -1,3 +1,5 @@
+import {watchView} from './watch-view.js'
+import {mountOwnership} from './ownership.js'
 import {mountListening} from './listening.js'
 import {seaBrief} from './sea-brief.js'
 import {rememberInspection,restoredInspection} from './inspection-save.js'
@@ -43,7 +45,7 @@ import {record,saveBattle,loadBattle,retryAt,pilotDrill,holdDrill,stormDrill,cre
 let inputs=[],replacement=null
 function order(state,key,value){
   const accepted=simulateOrder(state,key,value)
-  if(state?.single&&(!['card','beat','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
+  if(state?.single&&(!['survey','card','beat','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
   if(['guide','heading','divert'].includes(key))plotting=false
   return accepted
 }
@@ -118,6 +120,7 @@ let port,pending
 try{port=decodeDock(localStorage.getItem(dockKey))}catch{port=null}
 let prefs={volume:.65,muted:false,assist:true,convoyStops:true,followHits:true,scale:100,stats:false,...read('options')}
 let listening=false,listenFocus='mix'
+const updateOwnership=mountOwnership($('watch'),act('center'))
 const listenButton=act('listen')
 const showListening=mountListening($('stage'),focus=>{
   listenFocus=focus
@@ -153,7 +156,7 @@ function options(){
 }
 function releaseModel(){cleanupModel?.();cleanupModel=null}
 const menu=$('home').querySelector('nav')
-const quickStart=[1987,false,0,true,'ocean160']
+const quickStart=[1987,false,0,true,'ocean164-2']
 function openingConditions(){
   const opening=startEncounter(...quickStart)
   $('menuOrders').textContent=openingOrders(opening)
@@ -221,7 +224,7 @@ function leaveStation(){
   $('game').classList.toggle('folded',previousFold)
 }
 function direct(){
-  const next=station&&director?shotAt(s):null
+  const next=station&&director?shotAt(watchView(s)):null
   if(next&&(next.stamp!==shot?.stamp||next.title!==shot?.title)){
     if(!seeking&&rate>1){rate=1;acc=0}
     focusId=next.id
@@ -260,6 +263,15 @@ function stand(job){
 let chartMember=null,chartOrigin,formationOrigin
 function chartSubject(){
   return external?focusId:map.subject(chartMember??focusId)
+}
+function returnToSable(){
+  if(!s?.battle||photo)return
+  chartMember=chartOrigin=formationOrigin=null
+  focusId=null
+  manualCamera()
+  if(!external)map.adjust('center')
+  render?.cut()
+  refresh()
 }
 function frameMember(key){
   // A second inspection must still return to the original chart.
@@ -391,7 +403,7 @@ function selectTrack(id,incident=false){
   if(incident){cancelSeek();paused=true;rate=1;acc=0;poses.align()}
   if(s.battle?.convoy?.members.some(v=>v.id===id))return observeMember(id)
   if(s.battle?.assigned){
-    if(!s.contacts.some(v=>v.id===id))return
+    if(!watchView(s).contacts.some(v=>v.id===id))return
     record(inputs,s,'select',id)
     s.battle.selected=id
     selectedId=id
@@ -444,7 +456,7 @@ function proposeDetour(point,brake=!!(point&&s.battle.waypoint?.stop),speedChoic
     const conflict=transitConflict(s,eta)
     const alerts=[]
     if(!brake&&s.battle.civilianCrossing&&s.battle.traffic.diverted){
-      const lane=laneReadout(s,'alternate')
+      const lane=laneReadout(watchView(s),'alternate')
       if(lane.closed)alerts.push('Closed now · '+lane.text+'.')
     }
     if(proposed.wideBy)alerts.push((brake?'Braking starts ':'Turn passes ')+proposed.wideBy+' m from W1.')
@@ -631,7 +643,7 @@ function start(state,restored=null){
   $('readShip').value=''
   $('chartReading').hidden=true
   chartMember=null;focusId=null;selectedId=state.battle?.selected??null;s=state;paused=!!restored;rate=1;acc=0;meter.reset();adaptive.reset();last=performance.now()
-  $('mission').textContent=s.single?'Norwegian Sea':missionName(s)
+  $('mission').textContent=s.single?regions[s.battle.relief164??2].name:missionName(s)
   document.title='Project Abyss — '+missionName(s)
   document.querySelector('aside').scrollTo(0,0)
   $('orderRoll').scrollTop=0
@@ -784,7 +796,15 @@ function updateGroupWatch(convoy,visible){
 function incidentText(text){
   return text?.replace(/^(Sable hit\..*\.) Flooding\.$/,'$1')
 }
+document.addEventListener('surveyStation',e=>{
+  if(s?.battle?.survey164&&!panel.open&&order(s,'survey',e.detail))refresh()
+})
+function canObserve(id){
+  return !id||!s?.battle?.survey164||watchView(s).contacts.some(v=>v.id===id)||s.battle.convoy?.members.some(v=>v.id===id)
+}
 function refresh(){
+  if(s?.battle?.survey164)selectedId=s.battle.selected
+  if(!canObserve(focusId)){focusId=null;render?.cut()}
   if(formation&&(station||photo||inWake()||!s.battle?.convoy?.members.some(v=>v.id===focusId)))formation=false
   // drawSea revalidates both fixed views against the current viewport on return.
   if(!formation)fixedFrame=undefined
@@ -814,7 +834,7 @@ function refresh(){
   act('combat').textContent=job&&job!=='hold'?'Combat · '+job:'Combat [C]'
   if(station&&!photo){
     direct()
-    renderWatch(s,$,act,director,focusId)
+    renderWatch(watchView(s),$,act,director,focusId)
   }
   updateListening()
   act('watchHistory').hidden=!s.single||!(external||$('game').classList.contains('folded'))
@@ -899,13 +919,13 @@ function refresh(){
       const member=b.convoy?.members.find(v=>v.id===focusId)
       const watchState=member?activity(member.job,true)+' · '+(member.kind==='liner'?'Cargo liner':'Tug'):focusId&&b.assigned?status(s.contacts.find(v=>v.id===focusId)):focusId?(b.sunk?'Sinking':condition(b.foe).flooding?'Flooding':b.foe.water?'Draining':'Under way'):water.summary
       const range=member?' · '+(Math.hypot(member.x-s.x,member.y-s.y)/1000).toFixed(2)+' km from Sable':''
-      watching.firstElementChild.textContent='Watching '+subjectName(s,focusId)+range
+      watching.firstElementChild.textContent=focusId?'Observing AI · '+subjectName(s,focusId)+range:'Your boat · Sable'
       const unit=vesselFor(b.c,focusId??'Sable')
       watching.lastElementChild.textContent=watchState+(unit&&unit.kind!=='site'?' · Length '+unit.length+' m':'')
       if(closeFrame)watching.lastElementChild.textContent="Camera fixed · North →"
       if(formation){
         const {pair,span,direction}=formationGuide(b.convoy.members,s,fixedFrame)
-        watching.firstElementChild.textContent='Convoy formation · '+pair+' '+(span/1000).toFixed(2)+' km'
+        watching.firstElementChild.textContent='Observing AI · Convoy formation · '+pair+' '+(span/1000).toFixed(2)+' km'
         const mode=fixedFrame?'Camera fixed':resumeNotice?'Tracking resumed · edge':shipLabels?'Ranges to Sable':'Labels off'
         watching.lastElementChild.textContent='North → · Sable '+direction+' · '+mode
       }
@@ -967,6 +987,7 @@ function refresh(){
     act('fire').hidden=!!b.duty
     act('fire').disabled=!!b.pending||!b.ammo||!!b.ended
     act('fire').textContent=b.ended?b.rival+' lost · '+b.ammo+' left':b.pending?'Torpedo in water':b.ammo?'Fire torpedo · '+b.ammo+' left':'No torpedoes left'
+    act('foeCam').disabled=false
     act('foeCam').textContent=b.rival
     act('foeCam').classList.toggle('active',!!focusId)
     act('ownCam').classList.toggle('active',!focusId)
@@ -1049,7 +1070,7 @@ function refresh(){
     act('convoyReport').hidden=!s.battle.convoy||plotting||incident||!$('plotNotice').hidden
     $('plotNotice').textContent=warnings.join(' / ')
     if(plotting)$('hintText').textContent=plotError||(s.battle.bluewater?'Click to preview W1':'Click to set W1')+' · Drag to pan · Esc cancels'
-    updateWatchLine(s,$,act,prefs.followHits,projection,commandLine,recentHoldLoss(s,review))
+    updateWatchLine(watchView(s),$,act,prefs.followHits,projection,commandLine,recentHoldLoss(s,review))
     const routeButton=act('changeLane')
     const preview=needsPassageReview(s)&&!isPilot(s.battle.duty)
     routeButton.textContent=preview?(plotting||s.repairing?'Compare routes':'Compare routes [Q]'):'Switch passage'
@@ -1070,6 +1091,7 @@ function refresh(){
       $('hintText').textContent='1× · '+s.followNotice.text
   }
   updateWake(s,$,act,paused,inWake())
+  updateOwnership(!!s.battle,external,!!s.battle&&(!!chartSubject()||inWake()||formation),inWake(),s)
   updateHelm(s,projection)
   if(!$('map').hidden){
     const draft=panel.open&&($('detourPreview')||$('passageReview'))?.draft
@@ -1078,7 +1100,7 @@ function refresh(){
       $('plotNotice').hidden=true
     }
     const chartProjection=commandLine?.station?{...projection,check:commandLine.fix}:projection
-    map.draw(s,selectedId,chartProjection,chartSubject(),external&&draft?.goal?null:draft,!external&&(!!chartMember||chartSubject()!==focusId))
+    map.draw(watchView(s),selectedId,chartProjection,chartSubject(),external&&draft?.goal?null:draft,!external&&(!!chartMember||chartSubject()!==focusId))
   }
 }
 function relayDepth(){
@@ -1220,7 +1242,7 @@ function records(){
 // Replaying a leg preserves the operation seed and the cost of the departure choice.
 function replay(){
   if(s.single){
-    const offshore=s.battle.convoy?.flow?'ocean160':s.battle.strain?'ocean159':s.battle.current?'ocean158':s.battle.cargo?.revisions?'kelda155':s.battle.cargo?.ferry?'kelda151':s.battle.cargo?'kelda147':s.battle.kelda145?'kelda145':s.battle.ocean112?'ocean112':s.battle.ocean111?'ocean111':s.battle.ocean110?'ocean110':s.battle.civilianCrossing?(s.battle.convoy.front!==undefined?'crossing':s.battle.variableConvoy?'crossing80':'crossing75'):s.battle.legacyOcean?'ocean41':s.battle.bluewater?'ocean':!!s.battle.offshore,planned=offshore||inputs[0]?.[1]==='plan'
+    const offshore=s.battle.survey164?'ocean164-'+s.battle.relief164:s.battle.convoy?.flow?'ocean160':s.battle.strain?'ocean159':s.battle.current?'ocean158':s.battle.cargo?.revisions?'kelda155':s.battle.cargo?.ferry?'kelda151':s.battle.cargo?'kelda147':s.battle.kelda145?'kelda145':s.battle.ocean112?'ocean112':s.battle.ocean111?'ocean111':s.battle.ocean110?'ocean110':s.battle.civilianCrossing?(s.battle.convoy.front!==undefined?'crossing':s.battle.variableConvoy?'crossing80':'crossing75'):s.battle.legacyOcean?'ocean41':s.battle.bluewater?'ocean':!!s.battle.offshore,planned=offshore||inputs[0]?.[1]==='plan'
     const code=planned?inputs[0][2]:0
     return actions.single(s.battle.c.seed,!!(code%2),Math.floor(code/2),planned,s.battle.ocean112?offshore:s.battle.duty?.mode||offshore,planned?inputs[0][3]:undefined)
   }
@@ -1241,7 +1263,7 @@ function departureButtons(){
 }
 // Reroll the assignment while keeping the original departure orders, even
 // when the boat changed passages or reassigned crew during the last patrol.
-function newDeparture(sealed,mode=sealed?'ocean112':'ocean160'){
+function newDeparture(sealed,mode=sealed?'ocean112':'ocean164-'+(s.battle.relief164??2)){
   const [,,code,helm]=inputs[0]
   const seed=drawDeparture(sealed,s.battle.c.seed)
   actions.single(seed,!!(code%2),Math.floor(code/2),true,mode,helm)
@@ -1468,7 +1490,7 @@ function drawSea(wall,force=false){
     render.fixedFrame=resumeFormation(rejoining.frame,pose.battle.convoy.members,free,height,wall-rejoining.wall)
     if(!render.fixedFrame)rejoining=undefined
   }
-  render(pose,visual.time,prefs.quality==='economy'&&!photo,focusId,sidebar,wall,force,paused,chart,breaches,acc,cinematicMotion(photo?null:shot?.title,shotElapsed(s,shot,acc)),inWake(),poseFraction)
+  render(watchView(pose),visual.time,prefs.quality==='economy'&&!photo,focusId,sidebar,wall,force,paused,chart,breaches,acc,cinematicMotion(photo?null:shot?.title,shotElapsed(s,shot,acc)),inWake(),poseFraction)
   showAngle($('lookDirection'),station||photo||formation||closeFrame?null:render.viewAngle)
 }
 function capture(){
@@ -1543,8 +1565,9 @@ function singleOrders(){
     <p>${next} You may change passage.</p>
     ${s.battle.ocean112?'<p>Return holds · '+pilotTimes(s.battle.traffic)+'. '+(s.battle.duty.handedAt?'Shore duty prevents pilot transfers.':s.battle.transfer?'Fjord arrived alone. The pilot has moved.':s.battle.missedPilot?'Fjord missed the appointment. Holds unchanged.':s.battle.convoy.arrivedAt?'Pilot assignments final.':'Fjord must arrive alone by '+clock(s.battle.convoy.pilotAt)+' to swap holds. A hold in progress is protected.')+' Traffic resets a hold. Compare routes before switching.</p>':''}
     <p>Auto helm heads straight for the passage. Set speed to zero to wait. Restore speed to leave. N advances to the next report. V changes view.</p>`
-  return `<div class="briefLead">Sable · Norwegian Sea · 1987 <span>Clock held · ${clock(s.time)} / ${clock(s.deadline)}</span></div>
+  return `<div class="briefLead">Sable · ${regions[s.battle.relief164??2].name} · 1987 <span>Clock held · ${clock(s.time)} / ${clock(s.deadline)}</span></div>
 <p><strong>Now · ${task}</strong><br>${next}</p>
+${s.battle.survey164?'<p><strong>Sable · Watch</strong> Choose Sonar, Periscope or Visual for a 12-second crew report. Each report adds one track for three game minutes. Home returns the camera to Sable. Civilian traffic stays public.</p><p>Modern GEBCO 2026 terrain via Seafloor Atlas · Generalized relief for play only.</p>':''}
 ${seaBrief(s)}
 ${watchOffer(s)}
 ${c?.ferry?'<p><strong>'+(c.ferry.at?'Port · '+clock(c.ferry.at):'Timetable')+'</strong> '+ferryReport(c.ferry)+'</p>':''}
@@ -1706,7 +1729,7 @@ const actions={
   },
   photo:()=>setPhoto(true),leavePhoto:()=>setPhoto(false),keepPhoto:()=>setPhoto(false,true),capture,
   switchBoat:()=>{
-    const subjects=[null,...s.contacts.map(v=>v.id),...(s.battle.convoy?.members.map(v=>v.id)??[])]
+    const subjects=[null,...watchView(s).contacts.map(v=>v.id),...(s.battle.convoy?.members.map(v=>v.id)??[])]
     focusId=subjects[(subjects.indexOf(focusId)+1)%subjects.length]
     $('subject').textContent=subjectName(s,focusId)
     photoAngle()
@@ -1726,7 +1749,7 @@ const actions={
     const state=startEncounter(seed,outer,watch,planned,offshore,helm)
     inset=true
     start(state)
-    if(offshore)inputs.push([0,state.battle.convoy?.flow?'ocean160':state.battle.strain?'ocean159':state.battle.current?'ocean158':state.battle.cargo?.revisions?'kelda155':state.battle.cargo?.ferry?'kelda151':state.battle.cargo?'kelda147':state.battle.kelda145?'kelda145':state.battle.ocean112?'ocean112':state.battle.ocean111?'ocean111':state.battle.ocean110?'ocean110':state.battle.duty?.mode||(state.battle.civilianCrossing?'crossing':state.battle.bluewater?'ocean':'offshore'),watch*2+Number(outer)])
+    if(offshore)inputs.push([0,state.battle.survey164?'ocean164-'+state.battle.relief164:state.battle.convoy?.flow?'ocean160':state.battle.strain?'ocean159':state.battle.current?'ocean158':state.battle.cargo?.revisions?'kelda155':state.battle.cargo?.ferry?'kelda151':state.battle.cargo?'kelda147':state.battle.kelda145?'kelda145':state.battle.ocean112?'ocean112':state.battle.ocean111?'ocean111':state.battle.ocean110?'ocean110':state.battle.duty?.mode||(state.battle.civilianCrossing?'crossing':state.battle.bluewater?'ocean':'offshore'),watch*2+Number(outer)])
     else if(planned&&(seed!==1987||outer||watch||helm))inputs.push([0,'plan',watch*2+Number(outer)])
     if(helm)inputs[0].push(helm)
     if(state.battle.duty){
@@ -1930,8 +1953,10 @@ const actions={
     refresh()
   },
   convoy:()=>observeMember(s.battle.convoy.members.find(v=>v.id===focusId)?.id??s.battle.convoy.members[0].id),
-  ownCam:()=>{manualCamera();focusId=null;render?.cut();refresh()},
-  foeCam:()=>{manualCamera();focusId=s.battle.selected||'C04';render?.cut();refresh()},
+  returnSable:returnToSable,
+  center:()=>{if(s.battle)returnToSable();else{map.adjust('center');refresh()}},
+  ownCam:returnToSable,
+  foeCam:()=>{if(!canObserve(s.battle.selected||'C04'))return;manualCamera();focusId=s.battle.selected||'C04';render?.cut();refresh()},
   practice:()=>{
     const wake=s.battle?.wake
     if(!wake||wake.run)return
@@ -2057,7 +2082,7 @@ const actions={
     }
     if(eventReadout(s).cargo)return actions.brief()
     const id=eventReadout(s).id
-    if(!id)return
+    if(!id||!canObserve(id))return
     manualCamera()
     wakeCamera=!!s.battle.wake?.run
     focusId=id
@@ -2471,6 +2496,11 @@ document.onkeydown=e=>{
     if(['Escape','KeyP'].includes(e.code)){e.preventDefault();setPhoto(false)}
     return
   }
+  if(e.code==='Home'&&s.battle&&!e.shiftKey&&!e.target.closest('select,input,textarea,[contenteditable]')){
+    e.preventDefault()
+    returnToSable()
+    return
+  }
   if((e.code==='KeyU'&&!listenButton.hidden)||(listening&&e.code==='Escape')){
     e.preventDefault()
     actions.listen()
@@ -2631,7 +2661,7 @@ function tick(){
     }
     if(station&&!photo)direct()
     const event=external&&!station&&prefs.followHits&&cameraEvent(s)
-    if(event){
+    if(event&&canObserve(event.id)){
       if(s.single){
         const text=event.preview?'Following '+subjectName(s,event.id):event.id?'Impact · '+subjectName(s,event.id):'Sable hit'
         s.followNotice={text,until:s.time+4}
@@ -2678,7 +2708,7 @@ function frame(now){
   const live=sheet&&sheet.dataset.live==='true'
   const held=panel.open&&!live
   if(held&&drill)document.hidden?drill.hold():drill.advance(now)
-  sound?.update(s,!s||paused||held||!!seaRequest?.opening,prefs.muted?0:prefs.volume,listening&&!panel.open?listenFocus:'mix')
+  sound?.update(watchView(s),!s||paused||held||!!seaRequest?.opening,prefs.muted?0:prefs.volume,listening&&!panel.open?listenFocus:'mix')
   if(s){
     if(!paused&&!held&&advanceClock(dt,live)){
       refresh()

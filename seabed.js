@@ -21,7 +21,8 @@ export function ridges(x,y){
     +.12*noise(u/710,v/1040)+.056*noise(u/310,v/510)+.022*noise(u/130,v/240)
 }
 
-export function floorAt(x,y,banks=[]){
+export function floorAt(x,y,banks=[],bed=null){
+  if(bed)return Math.max(0,-(bed.elevation(x,y)??0))
   // Broad basins with folded ridgelines and fine relief. Offset the noise
   // octaves together so their shared lattice corner is away from the origin.
   const relief=ridges(x+28319,y-61421)

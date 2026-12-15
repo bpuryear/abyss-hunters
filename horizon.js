@@ -9,12 +9,12 @@ const size=radius*2+1
 
 // The shader uses unmodified positions. Bound only indexed land cells,
 // keeping both triangles and all four corners together at block seams.
-function coastVisibility(mesh){
+function coastVisibility(mesh,stride){
   const {index,attributes:{position}}=mesh.geometry
   const blocks=new Map(),point=new T.Vector3()
   for(let i=0;i<index.count;i+=6){
     const first=index.getX(i)
-    const key=Math.floor(first/size/16)*size+Math.floor((first%size)/16)
+    const key=Math.floor(first/stride/16)*stride+Math.floor((first%stride)/16)
     if(!blocks.has(key))blocks.set(key,new T.Box3())
     const box=blocks.get(key)
     for(let j=i;j<i+6;j++)box.expandByPoint(point.fromBufferAttribute(position,index.getX(j)))
@@ -89,37 +89,59 @@ const palettes=[
   [0x30383f,0x626b69,0xe2e4df,215], // sharp ridges and snow
   [0x634d3f,0xb19a6e,0x736761,116]  // limestone and dry slopes
 ]
-export function coastRange(index,job){
+// Signed grids keep metres on all three axes. Legacy charts retain their
+// scenic silhouette and compression. All vertices share the chart origin.
+export function coastRange(index,job,bed=null){
   const group=new T.Group()
   const [x0,y0]=centers[index][job]
-  const field=landField(coasts[index],x0,y0)
+  const fallback=landField(coasts[index],x0,y0)
+  // Every other sample hits a 500 m chart-cell centre exactly. Keep
+  // partial cells at the survey boundary out of the shoreline.
+  const half=bed?178:radius
+  const spacing=bed?0.25:step
+  const stride=half*2+1
+  const land=new Uint8Array(stride*stride)
   const [rock,grass,summit,scale]=palettes[index]
   const stone=new T.Color(rock),soil=new T.Color(grass),high=new T.Color(summit)
   const tint=new T.Color()
-  const pos=[],color=[],faces=[]
-  for(let j=0;j<size;j++)for(let i=0;i<size;i++){
-    const u=(i-radius)*step,v=(j-radius)*step,x=x0+u,y=y0+v,k=j*size+i
-    const d=field[k]*step
-    const a=noise(x*.074,y*.103)
-    const ridge=1-Math.abs(noise((x+y*.36)*.21,y*.119)*2-1)
-    const crag=noise(x*.66,y*.52)
+  const pos=new Float32Array(land.length*3)
+  const color=new Float32Array(land.length*3)
+  const faces=[]
+  const units=bed?1000:factor
+  for(let j=0;j<stride;j++)for(let i=0;i<stride;i++){
+    const u=(i-half)*spacing,v=(j-half)*spacing,x=x0+u,y=y0+v,k=j*stride+i
+    const d=fallback[Math.round(radius+v/step)*size+Math.round(radius+u/step)]*step
+    const sampled=bed?.elevation(u*1000,v*1000)
+    // 2 indicates an uncharted vertex. Do not create a false cliff
+    // or connect indexed triangles to placeholder coordinates.
+    if(bed&&!Number.isFinite(sampled))land[k]=2
+    else land[k]=bed?Number(sampled>=0):Number(d>0)
+    let height=sampled
+    if(!Number.isFinite(height)){
+      height=-7
+      if(d){
+        const a=noise(x*.074,y*.103)
+        const ridge=1-Math.abs(noise((x+y*.36)*.21,y*.119)*2-1)
+        const slope=1-Math.exp(-d/(index===2?2.2:3.8))
+        const rough=index===2?.51:.245
+        height=5+scale*((.15+.55*a+.39*ridge)*slope+
+          rough*(noise(x*.66,y*.52)-.44)+.066*hash(i,j))
+      }
+    }
+    pos[k*3]=u*units
+    pos[k*3+1]=height
+    pos[k*3+2]=-v*units
     const grit=hash(i,j)
-    const slope=1-Math.exp(-d/(index===2?2.2:3.8))
-    const rough=index===2?.51:.245
-    const height=d?5+scale*((.15+.55*a+.39*ridge)*slope+
-      rough*(crag-.44)+.066*grit):-7
-    pos.push(u*factor,height,-v*factor)
-    const vegetation=T.MathUtils.smoothstep(d,.35,2.1)*(.36+.62*crag)
-    const snow=T.MathUtils.smoothstep(height/scale+.145*grit,.61,.88)
-    tint.copy(stone).lerp(soil,vegetation).lerp(high,snow).multiplyScalar(.39+.47*grit)
-    color.push(tint.r,tint.g,tint.b)
-    if(i&&j&&(d||field[k-1]||field[k-size]||field[k-size-1])){
-      faces.push(k-size-1,k-size,k-1,k-1,k-size,k)
+    const vegetation=d?T.MathUtils.smoothstep(d,.35,2.1)*(.36+.62*noise(x*.66,y*.52)):0
+    const snow=T.MathUtils.smoothstep(height/(bed?700:scale)+.145*grit,.61,.88)
+    tint.copy(stone).lerp(soil,vegetation).lerp(high,snow).multiplyScalar(.39+.47*grit).toArray(color,k*3)
+    if(i&&j&&(land[k]|land[k-1]|land[k-stride]|land[k-stride-1])===1){
+      faces.push(k-stride-1,k-stride,k-1,k-1,k-stride,k)
     }
   }
   const geometry=new T.BufferGeometry()
-  geometry.setAttribute('position',new T.Float32BufferAttribute(pos,3))
-  geometry.setAttribute('color',new T.Float32BufferAttribute(color,3))
+  geometry.setAttribute('position',new T.BufferAttribute(pos,3))
+  geometry.setAttribute('color',new T.BufferAttribute(color,3))
   geometry.setIndex(faces)
   geometry.computeVertexNormals()
   // Preserve directional sunlight, fading distant slopes into the same haze
@@ -127,6 +149,7 @@ export function coastRange(index,job){
   const material=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})
   // Fractured strata break up the interpolated facets. Use a local position
   // so the pattern remains attached to the rock through camera rotations.
+  material.customProgramCacheKey=()=>bed?'regional-coast':'scenic-coast'
   material.onBeforeCompile=shader=>{
     shader.vertexShader='varying vec3 stonePos;\n'+shader.vertexShader.replace('#include <begin_vertex>',
       '#include <begin_vertex>\n stonePos=position;')
@@ -137,13 +160,17 @@ export function coastRange(index,job){
       float grit=fract(sin(dot(floor(q*2.),vec3(13.,53.,27.)))*34567.);
       diffuseColor.rgb*=.79+.18*ledge+.43*grit;
     `).replace('#include <fog_fragment>',`
-      #include <fog_fragment>
+      ${bed?`// Same angular haze as the scenic backdrop, with real depth testing.
+      #ifdef USE_FOG
+        float haze=vFogDepth*fogDensity*.052;
+        gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,1.-exp(-haze*haze));
+      #endif`:'#include <fog_fragment>'}
       float foot=exp(-max(stonePos.y,0.)*.057);
       gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.72,.56,.48),foot*.44);
     `)
   }
   const ridge=new T.Mesh(geometry,material)
-  ridge.userData.inView=coastVisibility(ridge)
+  ridge.userData.inView=coastVisibility(ridge,stride)
   group.add(ridge)
   return group
 }

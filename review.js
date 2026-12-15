@@ -1,3 +1,4 @@
+import {regions} from './regions.js'
 import {pilotReservation} from './convoy-impact.js'
 import {pilotTimes} from './return-pilot.js'
 import {recordCost} from './cargo.js'
@@ -181,7 +182,7 @@ export function reviewMarkup(s,frames,departure=''){
   const assignment=last.withdrawnAt!=null?'Abandoned · '+clock(last.withdrawnAt):handed?'Surrendered · '+clock(handed):last.secure?'Complete · '+clock(last.secure):'Incomplete'
   const passage=won||last.returned||b.duty?.returned?'Clear · '+clock(last.time):!unlocked(b)?'Locked':'Best hold · '+best.hold+'/'+best.required+' s'
   return `<section id="review">
-    <div class="reviewHead">Norwegian Sea &nbsp; / &nbsp; Sable &nbsp; / &nbsp; ${s.battle.c.seed}${b.cargo?' · Broken convoy':departure?' · '+departure:''}<span>${clock(s.time)} of ${clock(s.deadline)}</span></div>
+    <div class="reviewHead">${regions[b.relief164??2].name} &nbsp; / &nbsp; Sable &nbsp; / &nbsp; ${s.battle.c.seed}${b.cargo?' · Broken convoy':departure?' · '+departure:''}<span>${clock(s.time)} of ${clock(s.deadline)}</span></div>
     <p><strong>Final · ${clock(last.time)}</strong> <span id="reason"></span></p>
     <div class="reviewGrid">
       <div id="reviewChart"></div>

@@ -76,18 +76,19 @@ export function updateCrossing(s){
   const pass=b.sweep
   if(pass.done)return
   const gate=b.traffic[pass.lane]
+  const name=b.survey164&&!b.seen164?.[v.id]?'Unidentified vessel':'Tern'
   if(v.loss||s.time>=pass.clear){
     pass.done=true
-    return 'Tern off station · '+gate.name+'.'
+    return name+' off station · '+gate.name+'.'
   }
   if(inside(v,gate)){
     if(!pass.holding){
       pass.holding=true
       const interrupted=b.plan.seconds&&pass.lane===(b.traffic.diverted?'alternate':'main')
-      return 'Tern holds '+gate.name+'.'+(interrupted?' Hold reset.':'')
+      return name+' holds '+gate.name+'.'+(interrupted?' Hold reset.':'')
     }
   }else if(!pass.announced){
     pass.announced=true
-    return 'Tern inbound · '+gate.name+'.'
+    return name+' inbound · '+gate.name+'.'
   }
 }

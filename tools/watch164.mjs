@@ -1,0 +1,108 @@
+// Test the current standalone. Override BUILD, OUT, WIDTH, HEIGHT or CHROME.
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+import {mkdir,readFile,writeFile} from 'node:fs/promises'
+import {chromium} from 'playwright-core'
+const body=await readFile(process.env.BUILD||'dist/Abyss.html')
+const out=process.env.OUT||'docs/evidence/core164/watch'
+await mkdir(out,{recursive:true})
+const viewport={width:Number(process.env.WIDTH||1152),height:Number(process.env.HEIGHT||720)}
+const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
+const log={viewport,sha256:createHash('sha256').update(body).digest('hex'),browser:b.version(),steps:[],errors:[]}
+try{
+  const p=await b.newPage({viewport})
+  p.on('pageerror',e=>log.errors.push(e.message))
+  p.on('console',m=>{if(m.type()==='error'){console.log(m.text());log.errors.push(m.text())}});await p.route('**/*',r=>r.request().url()==='http://localhost/play'?r.fulfill({body,contentType:'text/html'}):r.abort())
+  const now=new Date('2026-01-01')
+  await p.clock.install({time:now})
+  await p.goto('http://localhost/play')
+  await p.clock.pauseAt(new Date(+now+60000))
+  const tick=ms=>p.clock.fastForward(ms)
+  async function click(selector){
+    const el=p.locator(selector+':visible')
+    const r=await el.boundingBox()
+    assert.ok(r&&r.x>=0&&r.y>=0&&r.x+r.width<=viewport.width+1&&r.y+r.height<=viewport.height+1,selector)
+    await p.mouse.click(r.x+r.width/2,r.y+r.height/2)
+    await p.mouse.move(2,2)
+    await tick(125)
+  }
+  const shot=async name=>{
+    await p.evaluate(()=>document.fonts.ready.then(()=>true))
+    await p.screenshot({path:out+'/'+name+'.jpg',quality:78})
+    log.steps.push(name)
+  }
+  const act=key=>click('[data-act='+key+']')
+  await p.evaluate(()=>localStorage.setItem('options',JSON.stringify({assist:false})))
+  await p.reload()
+  await act('ocean')
+  await tick(250)
+  const paused=()=>p.isVisible('[data-act=pause].active')
+  const pause=async()=>{if(!await paused())await p.keyboard.press('Space')}
+  const setRate=async rate=>{
+    const selector='[data-rate="'+rate+'"]'
+    if(await p.isVisible(selector))return click(selector)
+    for(let i=0;i<6;i++){
+      if(await p.innerText('[data-act=rate]')===rate+'×')return
+      await act('rate')
+    }
+    assert.fail('Time control did not reach '+rate+'×')
+  }
+  const advance=async(rate,n,until)=>{
+    await pause()
+    await setRate(rate)
+    for(let i=0;i<n;i++){
+      if(await paused())await p.keyboard.press('Space')
+      await tick(1000)
+      if(until&&await until())break
+    }
+    await pause()
+  }
+  await pause()
+  const count=()=>p.locator('#unitList button').count()
+  const watch=()=>p.innerText('#watch')
+  const capture=async name=>{
+    log[name]={watch:await watch(),units:await p.innerText('#unitList'),reports:await p.innerText('#surveyStations'),clock:await p.innerText('#clock')}
+    await shot(name)
+  }
+  await capture('start')
+  assert.equal(await count(),1)
+  assert.match(await watch(),/your boat/i)
+  await act('chart')
+  await click('#surveyStations button:first-of-type')
+  await tick(1000)
+  assert.equal(await count(),1)
+  assert.equal(await p.locator('#surveyStations button:disabled').count(),3)
+  await advance(4,3)
+  await capture('contact')
+  assert.equal(await count(),2)
+  await act('external')
+  await click('#unitList button:first-child')
+  await capture('observer')
+  assert.match(await watch(),/observing ai/i)
+  await p.keyboard.press('Home')
+  assert.match(await watch(),/your boat/i)
+  await click('#unitList button:first-child')
+  await act('returnSable')
+  assert.match(await watch(),/your boat/i)
+  await click('#unitList button:first-child')
+  await act('chart')
+  await advance(32,6)
+  await capture('expired')
+  assert.equal(await count(),1)
+  await act('external')
+  assert.match(await watch(),/your boat/i)
+  await act('chart')
+  for(const n of [2,3,1,2]){
+    const before=await count()
+    await click('#surveyStations button:nth-child('+n+')')
+    await advance(4,3)
+    assert.equal(await count(),before+1)
+  }
+  await capture('complete')
+  assert.equal(await p.locator('#surveyStations button:disabled').count(),3)
+  assert.deepEqual(log.errors,[])
+  log.passed=true
+}finally{
+  await writeFile(out+'/report.json',JSON.stringify(log,null,2))
+  await b.close()
+}

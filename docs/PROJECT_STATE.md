@@ -4,6 +4,8 @@
 
 Build reusable systems and gameplay mechanics that work across the sandbox. Do not optimize individual encounters, script special cases for a particular scenario or tune seed outcomes. Use encounters only as reproducible tests of shared rules. Defer campaign development until the sandbox supports deep, varied play. Priorities include vessel models, physical seabed terrain, underwater atmosphere, listening gameplay, depth pressure, handling, damage and independent groups.
 
+**0.164 · [Regional sandbox](REGIONAL_SANDBOX.md)** · Open ocean starts off Norway. In Scenario setup choose Standard battle → Area chart → a region → Use. Command Sable and press Home to return from observing a ship. Choose a watch station for a 12-second report. Tracks expire after three game minutes.
+
 **0.163 · [Depth practice](GEOGRAPHY.md#depth-practice--0163)** · Scenario setup → Area chart → Depth practice. Change speed and depth while crossing a synthetic bank. Compare pressure stress with keel clearance. Escape restores the plan.
 
 **0.162 · [Regional depth atlas](GEOGRAPHY.md)** · Scenario setup → Norwegian Sea · 1987 · Area chart. Compare four regional charts. Escape restores the plan. Modern Natural Earth bands provide context only. Local depths remain simulated.

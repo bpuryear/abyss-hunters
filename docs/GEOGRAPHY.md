@@ -1,5 +1,7 @@
 # Real shorelines and seafloor data for ABYSS
 
+**0.164 · [Regional sandbox](REGIONAL_SANDBOX.md)** · Open ocean starts off Norway. In Scenario setup choose Standard battle → Area chart → a region → Use. Command Sable and press Home to return from observing a ship. Choose a watch station for a 12-second report. Tracks expire after three game minutes.
+
 **Use a signed relief grid as the common source for land and sea.** Pilot a single regional grid in Norway first. It had the largest measured disagreement between the two overview masks. Keep the current terrain available for earlier saves. This is a sandbox data study and changes no gameplay.
 
 ## Working comparison

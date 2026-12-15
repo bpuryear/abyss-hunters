@@ -12,7 +12,7 @@ import {positionOf,publicFrame} from './playback.js'
 const primary='abyss.single.1',backup=primary+'.backup'
 // Versions 3–5 keep their original crossing geometry. Updated orders
 // replay from the selected brief and elapsed time, never a saved status.
-const briefByVersion=new Map([[3,'crossing75'],[4,'crossing80'],[5,'crossing'],[6,'relief'],[7,'recall'],[8,'sealed'],[9,'berth'],[10,'queue'],[11,'slot'],[12,'exchange'],[13,'ocean110'],[14,'ocean111'],[15,'ocean112'],[16,'kelda145'],[17,'kelda147'],[18,'kelda151'],[19,'kelda155'],[20,'ocean158'],[21,'ocean159'],[22,'ocean160']])
+const briefByVersion=new Map([[3,'crossing75'],[4,'crossing80'],[5,'crossing'],[6,'relief'],[7,'recall'],[8,'sealed'],[9,'berth'],[10,'queue'],[11,'slot'],[12,'exchange'],[13,'ocean110'],[14,'ocean111'],[15,'ocean112'],[16,'kelda145'],[17,'kelda147'],[18,'kelda151'],[19,'kelda155'],[20,'ocean158'],[21,'ocean159'],[22,'ocean160'],...[0,1,2,3].map(i=>[23+i,'ocean164-'+i])])
 const departureVersion=new Map([...briefByVersion].filter(([version])=>version>=6).map(([version,brief])=>[brief,version]))
 const maxInputs=16384,maxBytes=768*1024
 const dial=['heading','depth','speed']
@@ -31,7 +31,9 @@ function apply(s,key,value){
   if(key==='northSlot'||key==='outerSlot')return value===null&&order(s,key)
   if(key==='divert'&&s.battle?.duty?.permit)return false
   if(['waypoint','card','beat','pumpFocus'].includes(key))return order(s,key,value)
+  if(key==='survey')return order(s,key,value)
   if(key==='select'){
+    if(s.battle.survey164&&!s.contacts.some(v=>v.id===value&&(v.role==='Traffic'||s.battle.seen164[value]===true)))return false
     if(!s.contacts.some(c=>c.id===value))return false
     s.battle.selected=value
   }else if(key==='watch'){
@@ -79,12 +81,12 @@ export function decodeBattle(raw){
     if(planned&&(!Array.isArray(first)||!(first.length===3||first.length===4&&['manual','auto'].includes(helm))||first[0]!==0||
         !Number.isInteger(code)||code<0||code>=2*watches.length))return null
     if(['slot','exchange'].includes(brief)&&(code%2||helm==='manual'))return null
-    const ordinary=version>=20&&version<=22
+    const ordinary=version>=20&&version<=26
     if(ordinary&&isWatch(seed))return null
     const state=startEncounter(seed,!!(code%2),Math.floor(code/2),planned,offshore,helm)
     if(ordinary&&(!state.battle.current||!state.battle.pressure||state.battle.duty))return null
     if(ordinary&&version>=21&&!state.battle.strain)return null
-    if(version===22&&!state.battle.convoy?.flow)return null
+    if(version>=22&&!state.battle.convoy?.flow)return null
     if((version===18||version===19)&&!state.battle.cargo?.ferry)return null
     if(version===19&&!state.battle.cargo.revisions)return null
     if(version>=6&&version<13&&state.battle.duty?.mode!==brief)return null
@@ -116,7 +118,7 @@ export function decodeBattle(raw){
 }
 
 function packetFor(s,time,inputs){
-  const version=s.battle.convoy?.flow?22:s.battle.strain?21:s.battle.current&&s.battle.pressure?20:s.battle.cargo?.revisions?19:s.battle.cargo?.ferry?18:s.battle.cargo?17:s.battle.kelda145?16:s.battle.ocean112?15:s.battle.ocean111?14:s.battle.ocean110?13:s.battle.duty?departureVersion.get(s.battle.duty.mode):
+  const version=s.battle.survey164?23+s.battle.relief164:s.battle.convoy?.flow?22:s.battle.strain?21:s.battle.current&&s.battle.pressure?20:s.battle.cargo?.revisions?19:s.battle.cargo?.ferry?18:s.battle.cargo?17:s.battle.kelda145?16:s.battle.ocean112?15:s.battle.ocean111?14:s.battle.ocean110?13:s.battle.duty?departureVersion.get(s.battle.duty.mode):
     s.battle.civilianCrossing?(s.battle.convoy.front!==undefined?5:s.battle.variableConvoy?4:3):s.battle.bluewater&&!s.battle.legacyOcean?2:1
   const packet=[version,s.battle.c.seed,time,inputs]
   packet.push(checksum(JSON.stringify(packet)))

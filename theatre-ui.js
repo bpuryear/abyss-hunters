@@ -1,3 +1,4 @@
+import {watchView} from './watch-view.js'
 import {holdClock} from './hold-clock.js'
 import {unlocked} from './withdrawal.js'
 import {dutyText} from './patrol-duty.js'
@@ -39,10 +40,11 @@ export function theatreSheet(c){
   ${c.result?'':`<p>${area?'<strong>'+spare+' spare '+(spare===1?'day':'days')+'</strong> · ':''}${c.fleet[1]===2?'Only Sable benefits from refitting.':'Refitting also lets Kelda restore damaged enemy ships.'}</p>`}
   <div class="ports">${area?'<button data-act="periods">Theatre chart</button>':''}${c.result?'':'<button data-act="refitTheatre">Refit · '+(spare?'1 day':'Defeat')+'</button>'}<button data-act="resetTheatre">New operation</button><button data-act="home">Title screen</button></div>`
 }
-export const currentUnit=s=>s.contacts.find(v=>v.id===s.battle.selected)
-export const subjectName=(s,id)=>s.battle?.convoy?.members.find(v=>v.id===id)?.name||s.contacts.find(v=>v.id===id)?.name.split(' · ').at(-1)||'Sable'
+export const currentUnit=s=>watchView(s).contacts.find(v=>v.id===s.battle.selected)
+export const subjectName=(s,id)=>s.battle?.convoy?.members.find(v=>v.id===id)?.name||watchView(s).contacts.find(v=>v.id===id)?.name.split(' · ').at(-1)||(s.battle?.survey164&&id&&id!=='Sable'?'Unknown contact':'Sable')
 export function renderUnits(s,focusId,$,act){
-  const b=s.battle,selected=currentUnit(s)
+  s=watchView(s)
+  const b=s.battle,selected=s.contacts.find(v=>v.id===b.selected)
   const assignment=roster[b.index]
   const t=b.traffic
   if(t){
@@ -111,6 +113,15 @@ export function renderUnits(s,focusId,$,act){
     if(row.title!==title)row.title=title
     if(row.getAttribute('aria-pressed')!==pressed)row.setAttribute('aria-pressed',pressed)
   })
+  act('foeCam').disabled=!selected
+  if(!selected){
+    act('foeCam').textContent='No contact selected'
+    act('foeCam').classList.toggle('active',false)
+    const action=act('fire')
+    action.disabled=true
+    action.textContent=s.contacts.length?'Select a contact':'No contacts reported'
+    return
+  }
   act('foeCam').textContent=selected.name
   act('foeCam').classList.toggle('active',focusId===selected.id)
   const button=act('fire')

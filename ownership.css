@@ -1,0 +1,28 @@
+#game #stage #watch[data-mode=own]:not(.urgent){border-left-color:#91ead1}
+#game #stage #watch:is([data-mode=observer],[data-mode=event]):not(.urgent){border-left-color:#f2bc71}
+#game #stage #watch[data-mode=observer] span{color:#ffda97}
+#game #stage #watch [data-act=returnSable]{
+  pointer-events:auto;position:absolute;top:100%;left:-2px;
+  white-space:pre;font:600 13px var(--display);color:#ffe4b4;
+  background:#182526f5;border:1px solid #d7ab70;padding:6px 10px
+}
+#game #stage #watch [data-act=returnSable]:hover{background:#3c4948}
+#game #zoom [data-act=center][data-mode]:not([data-mode=""]){
+  padding-inline:7px;display:inline-flex;align-items:center;gap:6px;
+  font:600 12px var(--display);white-space:nowrap;color:#a9eed8
+}
+#game #zoom [data-act=center][data-mode=observer]:not([data-mode=""]){color:#ffe0a6;border-color:#d7ab70}
+#game #battle #surveyStations{
+  margin:6px 0 3px;padding:6px 0 4px;
+  border-block:1px solid #637779;font:13px/1.2 var(--display);
+}
+#surveyStations>div{display:flex;justify-content:space-between;align-items:center;gap:4px}
+#surveyStations small{font:12px var(--mono)}
+#game #battle #surveyStations button{
+  width:auto;flex:1;margin:5px 0 4px;padding:5px 2px;
+  font:600 13px var(--display);color:#d1e1e1;border:1px solid #536662;background:#192a2f;
+}
+#game #battle #surveyStations button:is(:hover,:focus-visible){border-color:#aecdc8}
+#game #battle #surveyStations button[aria-pressed=true]{color:#14292c;background:#9bd8c6;border-color:#9bd8c6}
+#surveyStations output{display:block;font-size:13px}
+#game #battle #surveyStations button[aria-pressed=true]:disabled{opacity:1}

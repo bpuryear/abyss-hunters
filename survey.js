@@ -1,0 +1,54 @@
+// Three fictional decks. An ID and patrol seed assign each card a colour.
+// The chosen station draws its colour first and can finish the other decks.
+// No position, visibility, vessel properties or random stream enters the draw.
+const stations=['Sonar','Periscope','Visual']
+
+function nextCard(s,station){
+  const seen=s.battle.seen164??{}
+  const colour=stations.indexOf(station)
+  let best,rank=Infinity
+  for(const card of s.contacts){
+    if(card.role==='Traffic'||(Object.hasOwn(seen,card.id)&&seen[card.id]===true))continue
+    let key=s.seed>>>0
+    for(const ch of card.id)key=(key*31+ch.charCodeAt(0))>>>0
+    const score=(key+stations.length-colour)%stations.length
+    if(score<rank||score===rank&&card.id<best.id){
+      best=card
+      rank=score
+    }
+  }
+  return best
+}
+
+export function beginSurvey(s,station){
+  const b=s?.battle
+  if(!b?.survey164||s.result||b.observation||!stations.includes(station)||!nextCard(s,station))return false
+  b.observation={station,until:s.time+12}
+  return true
+}
+
+export function tickSurvey(s){
+  const b=s?.battle,job=b?.observation
+  if(!b?.survey164||s.result)return false
+  if(b.reportUntil)for(const id of Object.keys(b.reportUntil)){
+    if(s.time<b.reportUntil[id])continue
+    delete b.reportUntil[id]
+    delete b.seen164[id]
+    if(b.selected===id)b.selected=null
+    const unit=s.contacts.find(v=>v.id===id)
+    b.discovery=(unit?.name??'Track')+' · report expired'
+  }
+  if(!job||s.time<job.until)return false
+  b.observation=null
+  const card=nextCard(s,job.station)
+  if(!card){
+    b.discovery='All reports received'
+    return false
+  }
+  b.seen164??={}
+  b.seen164[card.id]=true
+  b.reportUntil??={}
+  b.reportUntil[card.id]=s.time+180
+  b.discovery=job.station+' · '+card.name+' reported'
+  return true
+}

@@ -2042,3 +2042,7 @@ A second simulation probe used 128 new Sealed starts. Among 62 eligible, the var
 ## 0.163 · Depth practice
 
 [Terrain study](GEOGRAPHY.md#depth-practice--0163). All 805 Node cases and seven geography tests passed, including a GeoTIFF through the JavaScript sampler. Production build and standalone succeeded with zero external requests or script errors in the standalone check. [1280 × 720](evidence/core163/report.json) and [1152 × 720](evidence/core163/narrow.json) browser runs observed zero clearance and zero stress on the bank, then 14 m clearance with 79% stress in the separate stationary dive. Both halted before missing cells and shallow shoreline, backed away from the gap and launched after returning to the plan. The revised heading clears the hill. Time compression is tested with a controlled browser clock. No free-steering terrain or M2 performance claim.
+
+## 0.164 · Regional Open ocean
+
+[Evidence and limitations](REGIONAL_SANDBOX.md). The Node suite, production build and standalone build passed. Chromium launched all four GEBCO regions at 1280 × 720 and verified the watch roster, report expiry and camera return at 1152 × 720. Repeated the 0.163 Norway surface and underwater checks. Corrected the water gap, covered chart marker and regional captions. No target Mac or blind benchmark.

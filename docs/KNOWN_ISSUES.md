@@ -1,5 +1,7 @@
 # Open risks
 
+- 0.164 uses generalized modern GEBCO relief for new standard Open ocean sessions. Historical charts, special assignments and old saves keep their earlier geography. The overview and live shoreline can disagree. The watch is a timed card system, with perfect live tracks until expiry and public civilian traffic. Surface glare, simplified coast slopes and occasional fixed-route vessel stops remain concerns.
+
 - 0.163 depth practice is a synthetic east–west profile. Practice resets on leaving and shares only pressure and hull loss with patrols. It does not enable signed terrain in free-steering play.
 
 - 0.162 uses generalized modern depth bands on regional maps only. The departure stays in Norway when browsing other sheets. Local seabeds remain fictional. Imported signed grids need verified provenance, coverage and shallow-water collision handling before gameplay use.

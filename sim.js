@@ -1,3 +1,7 @@
+import {protectFleet} from './coast-motion.js'
+import {regionalBed,navigable} from './regional-bed.js'
+import {keel} from './seabed.js'
+import {beginSurvey,tickSurvey} from './survey.js'
 import {stepPressure,waterColumn} from './pressure.js'
 import {currentAt} from './current.js'
 import {fileDiversion,acceptWatch,bookWatch} from './cargo.js'
@@ -104,6 +108,7 @@ function offerRescue(s) {
 }
 
 export function order(s,key,value) {
+  if(key==='survey')return beginSurvey(s,value)
   if(key==='takePilot'){
     if(!pilotOffer(s))return false
     s.battle.duty.boarding='waiting'
@@ -358,6 +363,7 @@ function guide(s){
   }
 }
 function helm(s) {
+  const bed=regionalBed(s),oldX=s.x,oldY=s.y,oldHeading=s.heading
   if(s.battle?.guided)guide(s)
   const delta=(s.targetHeading-s.heading+540)%360-180
   const faults=s.battle?condition(s.battle.own):null
@@ -378,6 +384,13 @@ function helm(s) {
     s.x+=flow.x
     s.y+=flow.y
   }
+  if(bed&&!navigable(bed,s.x,s.y,s.heading,keel)){
+    s.x=oldX;s.y=oldY;s.heading=oldHeading
+    s.speed=s.targetSpeed=0
+    b.guided=false
+    if(!b.coastStop&&s.single)report(s,'Coast ahead. Movement stopped at shallow water.')
+    b.coastStop=true
+  }else if(bed)b.coastStop=false
   if(mark&&s.speed>0){
     const after=range(s,mark)
     // Allow the initial turn away from a mark astern. Once closing, a
@@ -487,6 +500,7 @@ export function step(s) {
   s.rescue ??= null
   if (s.phase==='escape' && !s.rescue) offerRescue(s)
   s.time++
+  if(s.battle?.survey164)tickSurvey(s)
   const weather=regions[s.battle?.c.region]?.weather
   s.storm=weather!==undefined?weatherAt(s.battle.c,s.battle.weather,s.time):s.operation ? .8+.16*Math.sin(s.time/155) : .35+.6*Math.sin(s.time/570)**2
   if (!s.operation && s.time===450) report(s,'Heavy seas building. Stay at least 15 m below.')
@@ -495,6 +509,7 @@ export function step(s) {
   if(s.battle){
     damage(s)
     contest(s,report,finish,random,working)
+    if(s.battle.relief164!==undefined)protectFleet(s)
     return
   }
   if (s.operation) passage.sail(s,move)
@@ -533,6 +548,7 @@ export function projectedBoat(s){
       pumping:b.pumping,drive:b.drive&&{...b.drive},own:{...b.own},
       priority:b.priority,guided:b.guided,repairResume:b.repairResume,
       waypoint:b.waypoint&&{...b.waypoint},waypointClosing:b.waypointClosing}:null}
+  if(b?.relief164!==undefined)Object.assign(boat.battle,{relief164:b.relief164,index:b.index})
   if(b?.strain){
     Object.assign(boat,{single:s.single,repairs:s.repairs,deadline:s.deadline,time:s.time,logTimes:[]})
     Object.assign(boat.battle,{strain:b.strain,support:b.support,pumpFocus:b.pumpFocus,watchJob:b.watchJob})

@@ -63,14 +63,22 @@ export function floorMesh(scene,uniforms,common){
   const stride=geometry.parameters.widthSegments+1
   const pitch=geometry.parameters.width/(stride-1)
   let banks,ready=false
-  return (s,eye,heading,water)=>{
-    mesh.visible=!!s.battle?.current&&eye.y<water
-    if(!mesh.visible)return
+  return (s,eye,heading,water,bed=null)=>{
+    mesh.visible=!!(s.battle?.current||bed)&&eye.y<water
+    if(!mesh.visible&&!bed)return
     const c=Math.cos(heading),d=Math.sin(heading)
     const x=s.x+c*eye.x-d*eye.z,y=s.y-d*eye.x-c*eye.z
-    eye.y=Math.max(eye.y,s.depth-floorAt(x,y,s.hazards)+3)
+    // Signed land continues above sea level. Keep surface orbits out
+    // of the hillside even when the underwater patch is inactive.
+    function heightAt(x,y){
+      const land=bed?.elevation(x,y)
+      return Number.isFinite(land)&&land>=0?land:-floorAt(x,y,s.hazards,bed)
+    }
+    const base=bed?water:s.depth
+    eye.y=Math.max(eye.y,base+heightAt(x,y)+3)
+    if(!mesh.visible||bed&&eye.y>=water){mesh.visible=false;return}
     const east=64*Math.round(x/64),north=64*Math.round(y/64)
-    const next=JSON.stringify(s.hazards)
+    const next=JSON.stringify([bed?.id,s.hazards])
     if(!ready||next!==banks||east!==anchor.x||-north!==anchor.y){
       // Only the newly exposed strips need depth samples after a grid shift.
       const dx=(east-anchor.x)/pitch,dz=(-north-anchor.y)/pitch
@@ -80,7 +88,7 @@ export function floorMesh(scene,uniforms,common){
       for(let i=0;i<vertices.count;i++){
         const x=i%stride+dx,j=i+dx+dz*stride
         vertices.setY(i,reuse&&x>=0&&x<stride&&j>=0&&j<vertices.count
-          ?previous[j]:-floorAt(east+vertices.getX(i),north-vertices.getZ(i),s.hazards))
+          ?previous[j]:heightAt(east+vertices.getX(i),north-vertices.getZ(i)))
       }
       vertices.needsUpdate=true
       geometry.computeVertexNormals()
@@ -88,6 +96,6 @@ export function floorMesh(scene,uniforms,common){
       ready=true
     }
     mesh.rotation.y=heading
-    mesh.position.set(east-s.x,s.depth,s.y-north).applyQuaternion(mesh.quaternion)
+    mesh.position.set(east-s.x,base,s.y-north).applyQuaternion(mesh.quaternion)
   }
 }

@@ -1,3 +1,4 @@
+import {regionalBed} from './regional-bed.js'
 import {floorMesh} from './floor-mesh.js'
 import {viewAngle} from './view-angle.js'
 import {seaRuler,formationFrame,formationPitch,formationExtent} from './formation.js'
@@ -243,6 +244,7 @@ function vessel(ship = false) {
 
 const common = `
 uniform float t, storm, speed, water, sink, aerial, extent;
+uniform bool regionalSea;
 varying vec3 p;
 uniform sampler2D noiseField;
 float n(vec2 v){
@@ -500,7 +502,10 @@ void main(){
      }
      c+=vec3(.24,.32,.34)*min(1.,foam);
    }
-   c=mix(c,horizon,smoothstep(190.,1900.,distance(cameraPosition,pos)/aerial));
+   float range=distance(cameraPosition,pos)/aerial;
+   // Separate hazy open water from sky below the distant skyline.
+   if(regionalSea&&aerial<=1.)horizon=mix(mix(vec3(.16,.22,.26),horizon,.56),horizon,smoothstep(2000.,40000.,range));
+   c=mix(c,horizon,smoothstep(190.,1900.,range));
  }
  #endif
  gl_FragColor=vec4(c,1.);
@@ -801,6 +806,7 @@ export function createOcean(canvas){
  uniforms.noiseField={value:noise}
  uniforms.waterTint={value:new T.Vector4()}
  uniforms.fastWater={value:false}
+ uniforms.regionalSea={value:false}
  uniforms.aerial={value:1}
  uniforms.extent={value:2002}
  uniforms.viewportH={value:720}
@@ -836,9 +842,13 @@ export function createOcean(canvas){
  void main(){
  vec2 v=position.xy;
  vec2 x=(aerial>1.?v*extent:v*(102.+1900.*pow(abs(v),vec2(7.))))+modelMatrix[3].xz;
+ // Let the outer row extend beneath the true-distance coast. Retain
+ // the dense near-water grid and flatten only the far boundary.
+ bool rim=regionalSea&&aerial<=1.&&max(abs(v.x),abs(v.y))>.999;
+ if(rim)x+=step(vec2(.999),abs(v))*v*74000.;
  // In formation the vertex spacing can exceed a wavelength. Resolve
  // these waves in fragment shading instead of aliasing the hull waterline.
- p=vec3(x.x,water+(aerial>1.?0.:sea(x).x),x.y);
+ p=vec3(x.x,water+(aerial>1.||rim?0.:sea(x).x),x.y);
  gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
  }`,surface)
  waterMesh.renderOrder=1
@@ -995,12 +1005,12 @@ export function createOcean(canvas){
    const k=1-Math.exp(-10*dt)
    last=wall
    az+=(a-az)*k;el+=(e-el)*k;rad+=(r-rad)*k
-   const depth=s.depth+2.3,b=s.battle
+   const depth=s.depth+2.3,b=s.battle,bed=regionalBed(s)
    const region=regions[b?.c.region], year=region?.year
    boat.visible=false
    boat=region?periodModel(b.c,'Sable'):baseBoat
    boat.userData.setDamage?.(Math.min(2,b.own.drive+b.own.helm+b.own.trim),s.single?history?.scars:null)
-   const publicTrack=c=>c.confidence>=.85 &&
+   const publicTrack=c=>s.contacts?.includes(c)&&c.confidence>=.85 &&
      (Math.hypot(c.x-s.x,c.y-s.y)<=2400||(b&&(b.assigned||c.id==='C04')))
    const traffic=b?.convoy?.members
    const focus=focusId&&(traffic?.find(v=>v.id===focusId)??s.contacts?.find(c=>c.id===focusId&&publicTrack(c)))
@@ -1036,7 +1046,9 @@ export function createOcean(canvas){
      transit===(focus?1:0)&&Math.abs(Math.sin((angle-focusAngle)/2))<.00001
    if(frozen&&settled){
      az=a;el=e;rad=r;focusAngle=angle
-     const key=[singleLock?.id,group?.x,group?.y,group?.radius,light,fraction,poseFraction,autoElevation,lowOrbit,bluewater,inWake,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
+     // A contact can disappear while the simulation clock is paused.
+     const publicIds=s.contacts?.filter(publicTrack).map(c=>c.id).join(',')
+     const key=[bed?.id,publicIds,singleLock?.id,group?.x,group?.y,group?.radius,light,fraction,poseFraction,autoElevation,lowOrbit,bluewater,inWake,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
      if(!force&&cached===key)return
      cached=key
    }else cached=''
@@ -1067,10 +1079,12 @@ export function createOcean(canvas){
    // A formation spans kilometres. Increase the water coverage and far
    // plane for this downward view only, keeping all hulls at world scale.
    const aerial=group?Math.max(2,group.radius/480):1
+   uniforms.regionalSea.value=!!bed
    uniforms.aerial.value=aerial
    if(group)uniforms.extent.value=formationExtent(group.radius,w,h,offset,camera.fov)
-   if(camera.far!==6000*aerial){
-     camera.far=6000*aerial
+   const far=bed?Math.max(90000,6000*aerial):6000*aerial
+   if(camera.far!==far){
+     camera.far=far
      camera.updateProjectionMatrix()
    }
    if(group){
@@ -1080,7 +1094,7 @@ export function createOcean(canvas){
    sky.position.copy(origin)
    waterMesh.position.copy(origin)
    const heading=(s.heading??0)*Math.PI/180
-   floor(s,camera.position,heading,depth)
+   floor(s,camera.position,heading,depth,bed)
    const below=depth-camera.position.y,submerged=below>0
    const sink=.23+.77*Math.exp(-Math.max(below,0)*.006)
    uniforms.seaFrame.value.set(s.x??0,-(s.y??0),Math.cos(heading),Math.sin(heading))
@@ -1100,35 +1114,43 @@ export function createOcean(canvas){
    if(group)sky.visible=false
    if(coast)coast.visible=false
    sky.renderOrder=2
-   if(region&&!underwater.visible&&!group){
-     const key=b.c.region+':'+b.index
+   if(region&&!underwater.visible&&(!group||bed)){
+     // Free sailing changes geography without changing the period fleet.
+     const area=bed?b.relief164:b.c.region
+     const key=area+':'+b.index+':'+(bed?.id??'scenic')
      if(coastKey!==key){
        if(coast){
          scene.remove(coast)
          coast.traverse(m=>{m.geometry?.dispose();m.material?.dispose()})
        }
-       coast=coastRange(b.c.region,b.index)
+       coast=coastRange(area,b.index??0,bed)
        // The compressed relief is scenery. Preserve depth within the ridge
        // mesh, then let the real-scale sea and vessels cover it at any range.
        const ridge=coast.children[0]
        ridge.renderOrder=-1
-       ridge.onAfterRender=renderer=>renderer.clearDepth()
+       if(!bed)ridge.onAfterRender=renderer=>renderer.clearDepth()
        scene.add(coast)
        coastKey=key
      }
      sky.renderOrder=-2
      coast.visible=true
      coast.rotation.y=s.heading*Math.PI/180
-     // Match the coast's 52 units per chart kilometre in camera space.
-     // Orbiting or changing subjects must not move the eye through a ridge.
-     coast.position.set(-s.x*.052,depth,s.y*.052).applyAxisAngle(up,coast.rotation.y)
-     coast.position.x+=.948*camera.position.x
-     coast.position.z+=.948*camera.position.z
-     // The scenic mesh stores horizontal kilometres as 52 units, heights
-     // as metres. Match its vertical projection about the eye in bluewater,
-     // retaining the original exaggerated relief for coastal scenarios.
-     coast.scale.y=bluewater?.052:1
-     if(bluewater)coast.position.y=camera.position.y+.052*(depth-camera.position.y)
+     if(bed){
+       // Place signed chart geometry in the same metric frame as the
+       // hulls and water. The sky dome must not occlude distant land.
+       coast.position.set(-s.x,depth,s.y).applyAxisAngle(up,coast.rotation.y)
+     }else{
+       // Match the coast's 52 units per chart kilometre in camera space.
+       // Orbiting or changing subjects must not move the eye through a ridge.
+       coast.position.set(-s.x*.052,depth,s.y*.052).applyAxisAngle(up,coast.rotation.y)
+       coast.position.x+=.948*camera.position.x
+       coast.position.z+=.948*camera.position.z
+       // The scenic mesh stores horizontal kilometres as 52 units, heights
+       // as metres. Match its vertical projection about the eye in bluewater,
+       // retaining the original exaggerated relief for coastal scenarios.
+       coast.scale.y=bluewater?.052:1
+       if(bluewater)coast.position.y=camera.position.y+.052*(depth-camera.position.y)
+     }
    }
    snow.visible=submerged
    uniforms.viewportH.value=height
@@ -1259,6 +1281,7 @@ export function createOcean(canvas){
      coast.visible=false
      sky.renderOrder=2
    }
+   sky.material.depthWrite=!(bed&&coast?.visible)
    if(traffic){
      for(const ship of traffic){
        const model=contacts.get(ship.id)

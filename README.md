@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.164 · [Regional sandbox](docs/REGIONAL_SANDBOX.md)** · Open ocean starts off Norway. In Scenario setup choose Standard battle → Area chart → a region → Use. Command Sable and press Home to return from observing a ship. Choose a watch station for a 12-second report. Tracks expire after three game minutes.
+
 **0.163 · [Depth practice](docs/GEOGRAPHY.md#depth-practice--0163)** · Scenario setup → Area chart → Depth practice. Change speed and depth while crossing a synthetic bank. Compare pressure stress with keel clearance. Escape restores the plan.
 
 **0.162 · [Regional depth atlas](docs/GEOGRAPHY.md)** · Scenario setup → Norwegian Sea · 1987 · Area chart. Compare four regional charts. Escape restores the plan. Modern Natural Earth bands provide context only. Local depths remain simulated.

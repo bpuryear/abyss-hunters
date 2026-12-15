@@ -1,3 +1,4 @@
+import {placeFleet} from './coast-motion.js'
 import {startStern} from './stern.js'
 import {initGroundTrack} from './surface-motion.js'
 import {newCurrent} from './current.js'
@@ -30,7 +31,8 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
   const revisions=offshore==='kelda155'
   const ferry=revisions||offshore==='kelda151'
   const kelda=ferry||offshore==='kelda145'||offshore==='kelda147'
-  const surface=offshore==='ocean160'
+  const regional=/^ocean164-[0-3]$/.test(offshore)
+  const surface=regional||offshore==='ocean160'
   const strain=surface||offshore==='ocean159'
   const ordinary=strain||offshore==='ocean158'
   const mixed=kelda||ordinary||offshore==='ocean112'
@@ -83,6 +85,10 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
     s.battle.current=newCurrent(seed,s.battle.weather)
     s.battle.pressure=newPressure()
     if(strain)s.battle.strain={wear:[0,0,0]}
+    if(regional){
+      s.hazards=[]
+      Object.assign(s.battle,{relief164:Number(offshore.at(-1)),survey164:true,seen164:{},selected:null})
+    }
     if(surface){
       const group=s.battle.convoy
       group.flow={...s.battle.current.shallow}
@@ -110,7 +116,7 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
     // The navigation brief replaces the generic opening assignment.
     s.log[s.log.length-1]=s.battle.report
   }
-  return s
+  return placeFleet(s)
 }
 
 export function planFor(seed,ocean=false,departure){

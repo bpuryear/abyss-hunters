@@ -1,3 +1,4 @@
+import {regions} from './regions.js'
 import {depthPractice} from './shelf-ui.js'
 import {regionalChart} from './regional-chart.js'
 import {drawDeparture,featuredOcean,isWatch} from './ocean-choice.js'
@@ -12,8 +13,9 @@ import {recordCost} from './cargo.js'
 
 const picks=[97,197,92]
 export function chooseEncounter(show,launch){
+  let region=2
   let sealed=false,kelda=false
-  const oceanMode=()=>kelda?'kelda155':sealed?'ocean112':'ocean160'
+  const oceanMode=()=>kelda?'kelda155':sealed?'ocean112':'ocean164-'+region
   const remembered=[1,15,8]
   let chosenOuter=false,watch=0,size='ocean',chosenHelm,duty='crossing'
   const departure=()=>size==='crossing'&&['slot','exchange'].includes(duty)
@@ -93,8 +95,17 @@ export function chooseEncounter(show,launch){
     if(open)endPractice=depthPractice(sheet)
     else{
       leavePractice()
-      regionalChart(sheet,size==='ocean'&&kelda?1:0)
+      showArea()
     }
+  }
+  const standard=()=>size==='ocean'&&!kelda&&!sealed
+  const location=()=>regions[standard()?region:2].name+' · 1987 · Area chart'
+  function showArea(){
+    regionalChart(sheet,size==='ocean'&&kelda?1:0,standard()?region:2,standard()?i=>{
+      region=i
+      map.click()
+      update()
+    }:null)
   }
   let planTitle
   map.onclick=()=>{
@@ -103,11 +114,11 @@ export function chooseEncounter(show,launch){
     practice.hidden=!opening
     practice.textContent='Depth practice'
     map.setAttribute('aria-expanded',String(opening))
-    map.textContent=opening?'← Return to plan':'Norwegian Sea · 1987 · Area chart'
+    map.textContent=opening?'← Return to plan':location()
     if(opening){
       planTitle=root.previousElementSibling.textContent
       root.previousElementSibling.textContent='Regional depth atlas'
-      regionalChart(sheet,size==='ocean'&&kelda?1:0)
+      showArea()
     }else{
       leavePractice()
       root.previousElementSibling.textContent=planTitle
@@ -152,6 +163,7 @@ export function chooseEncounter(show,launch){
       sealed=!kelda&&isWatch(seed)
       if(commit)remembered[kelda?2:Number(sealed)]=seed
     }
+    if(sheet.hidden)map.textContent=location()
     for(const el of root.querySelectorAll('[data-brief]')){
       el.setAttribute('aria-pressed',String(seed!==null&&el.dataset.brief===(kelda?'kelda':sealed?'watch':'battle')))
     }

@@ -15,7 +15,12 @@ import {forecast,rendezvous,stationFor,tugClearance} from './sim.js'
 import {band} from './sector.js'
 import {terrain} from './terrain.js'
 import {floorAt} from './seabed.js'
+import {regionalBed} from './regional-bed.js'
 import {clock} from './operations.js'
+// The sandbox moves the same fleet between relief sheets. Keep the
+// historical roster selection independent of chart geography.
+const chartRegion=s=>s.battle?.relief164??s.battle?.c.region
+
 export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},report,monitor){
   let relief=terrain(),insetRelief
   let reviewRelief
@@ -88,7 +93,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     waypointSlot=null
     if(action==='coast'){
       follow=false;zoom=.078
-      const [east,north]=centers[state.battle.c.region][state.battle.index]
+      const [east,north]=centers[chartRegion(state)][state.battle.index??0]
       focus={x:-east*1000,y:-north*1000}
       return
     }
@@ -238,7 +243,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     if(!w||!h)return
     const mini=(h<300||w<315)&&(!bluewater||!!savedChart)
     smallInset=mini
-    historical=s.battle?.c.region!==undefined
+    historical=chartRegion(s)!==undefined
     repaint=()=>draw(s,selectedId,projection,convoyFocus,draft,independent)
     const ratio=Math.min(devicePixelRatio,2)
     if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){
@@ -290,10 +295,11 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     // Panning may leave the live terrain sheet centred off screen. The
     // comparison uses its own cache to keep that exact sampling origin.
     const backdrop=draft?.goal?(reviewRelief??=terrain()):savedChart?(insetRelief??=terrain()):relief
-    const contours=backdrop(c,s.hazards,focus,w,h,scale,ratio,!!s.battle?.current)
-    const region=s.battle?.c.region
-    if(region!==undefined){
-      const [east,north]=centers[region][s.battle.index]
+    const bed=regionalBed(s),banks=s.hazards??[]
+    const contours=backdrop(c,banks,focus,w,h,scale,ratio,!!s.battle?.current||!!bed,bed)
+    const region=chartRegion(s)
+    if(region!==undefined&&!bed){
+      const [east,north]=centers[region][s.battle.index??0]
       c.save()
       c.fillStyle='#655f46'
       c.strokeStyle='#c8ba82'
@@ -461,14 +467,14 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     if(overview){
       if(members?.length)occupiedText=[]
       hits=[]
-      const [east,north]=centers[region][s.battle.index]
+      const [east,north]=centers[region][s.battle.index??0]
       const area=regions[region]
       c.textAlign='left'
       label(area.coast.toUpperCase(),22,h-119,cream,sans)
       label('KM FROM PATROL ORIGIN  ·  CLICK TO RETURN',22,h-99,ink,small)
       for(const [i,[ex,ny]] of centers[region].entries()){
         const a=X((ex-east)*1000),b=Y((ny-north)*1000)
-        const active=i===s.battle.index
+        const active=i===(s.battle.index??0)
         const tint=active?gold:cream
         circle(a,b,active?18:11,tint,'#112427')
         if(active){
@@ -486,6 +492,15 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       return
     }
     const vessels=[s,...s.contacts]
+    // Move the whole legend and its label exclusion box together.
+    // Test only the units disclosed to this chart.
+    let lift=0
+    if(layout&&bed){
+      const obstacles=[...vessels,...(members??[]),g,...(wp?[wp]:[])]
+        .map(v=>({x:X(v.x),y:Y(v.y)})).filter(v=>v.x>=0&&v.x<245)
+      const occupied=delta=>obstacles.some(v=>v.y>=h-146-delta&&v.y<=h-24-delta)
+      if(occupied(0))lift=[110,220,330].find(d=>h-d>260&&!occupied(d))??0
+    }
     if((wp||members?.length)&&!layout)occupiedText=[]
     const notes=[],blocks=[]
     function reserve(x,y,rx,ry=rx){
@@ -506,7 +521,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
         const {offsetWidth:width,offsetTop:top,offsetHeight:height}=report
         if(width)reserve(w/2,top+height/2,width/2+4,height/2+3)
       }
-      blocks.push({left:0,right:226,top:h-(contours?130:110),bottom:h,opaque:!!savedChart})
+      blocks.push({left:0,right:226,top:h-(contours?130:110)-lift,bottom:h-lift,opaque:!!savedChart||!!lift})
       if(step<1000)blocks.push({left:0,right:75,top:130,bottom:h-90})
       if(draft?.goal)blocks.push({left:0,right:128,top:0,bottom:132})
       if(!savedChart)blocks.push({left:w*.24,right:w*.76,top:h-90,bottom:h})
@@ -541,7 +556,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       }
     }
     const bankLabels=[]
-    for(const a of s.hazards){
+    for(const a of banks){
       const cx=X(a.x),cy=Y(a.y),r=a.radius*scale
       circle(cx,cy,r,rust,bluewater?'#c764394d':'#bd573422')
       c.save();c.clip()
@@ -587,9 +602,13 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     const original=s.battle?.traffic
     const traffic=draft?.goal?{...original,diverted:!original.diverted}:original
     const outerShip=s.battle?.civilianCrossing&&convoyAtOuter(s)
-    const northClosed=traffic&&(occupied(traffic,s.time)||escortAt(s,'main'))
+    // A filtered chart may have a sweep event but no published escort.
+    // Do not infer its position from a route line or gate decorations.
+    const ship=s.battle?.sweep&&s.contacts.find(v=>v.id==='C06')
+    const northClosed=traffic&&(occupied(traffic,s.time)||ship&&escortAt(s,'main'))
+    const outerClosed=outerShip||ship&&escortAt(s,'alternate')
     const northClosure=!s.battle?.civilianCrossing?'':northClosed?' · CLOSED':' · CLEAR NOW'
-    const outerClosure=!s.battle?.civilianCrossing?'':outerShip||escortAt(s,'alternate')?' · CLOSED':' · CLEAR NOW'
+    const outerClosure=!s.battle?.civilianCrossing?'':outerClosed?' · CLOSED':' · CLEAR NOW'
     // The watch strip already reports both passages. Prioritize their names
     // in the inset, retaining the warning only when a passage closes.
     // Keep the booking on the physical passage, even when comparing
@@ -624,9 +643,8 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
         c.textAlign='center'
       }
       const pass=s.battle.sweep
-      if(pass&&!pass.done){
+      if(ship&&!pass.done){
         const gate=traffic[pass.lane],a=X(gate.x),b=Y(gate.y),r=gate.radius*scale
-        const ship=s.contacts.find(v=>v.id==='C06')
         c.save()
         c.lineWidth=2
         if(!pass.holding){
@@ -639,7 +657,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
         }
         c.restore()
       }
-      for(const gate of [northClosed&&traffic.main,(outerShip||escortAt(s,'alternate'))&&traffic.alternate]){
+      for(const gate of [northClosed&&traffic.main,outerClosed&&traffic.alternate]){
         if(!gate)continue
         const a=X(gate.x),b=Y(gate.y),r=Math.max(gate.radius*scale,mini?7:11)
         c.save()
@@ -721,7 +739,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
           for(const [dx,dy] of [[9,14],[9,-9],[-62,-9],[-62,14]]){
             const cx=a+dx+width/2,cy=b+dy-5
             if(cx+width/2>w||cx<width/2||cy<30||cy>h-50)continue
-            if([...s.hazards,...vessels,g].some(v=>Math.abs(X(v.x)-cx)<74&&Math.abs(Y(v.y)-cy)<28))continue
+            if([...banks,...vessels,g].some(v=>Math.abs(X(v.x)-cx)<74&&Math.abs(Y(v.y)-cy)<28))continue
             label('+6 min',a+dx,b+dy,color)
             break
           }
@@ -1011,7 +1029,12 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
           if(waypointSlot?.mark!==wp||waypointSlot.scale!==scale)waypointSlot={mark:wp,scale}
         }
         const lines=[[caption,mono]]
-        if(contours)lines.push(['Bottom '+Math.floor(floorAt(wp.x,wp.y,s.hazards))+' m',small,ink])
+        if(contours){
+          const height=bed?.elevation(wp.x,wp.y)
+          const sounding=bed&&!Number.isFinite(height)?'No coverage':height>=0?'Land':
+            'Bottom '+Math.floor(floorAt(wp.x,wp.y,banks,bed))+' m'
+          lines.push([sounding,small,ink])
+        }
         note(hover?7:0,a,b,caption,mono,gold,{lines,side:a<x?-1:1,start:r,slot:hover?null:waypointSlot})
         c.restore()
         return
@@ -1047,7 +1070,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     }
     function ruler(){
       c.textAlign='left'
-      const baseline=h-48
+      const baseline=h-48-(overview?0:lift)
       const span=w/scale
       const across=(span<1000?Math.round(span)+' m':Number((span/1000).toFixed(1))+' km')+' wide'
       c.save()
@@ -1063,7 +1086,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       const soundings=contours&&!overview
       const extra=(key?20:0)+(soundings?20:0)
       c.fillRect(14,baseline-38-extra,211,42+extra)
-      if(soundings)label('Depth contours · '+contours+' m',22,baseline-22-extra,ink,small)
+      if(soundings)label((bed?'Regional contours · ':'Depth contours · ')+contours+' m',22,baseline-22-extra,ink,small)
       if(key){
         const row=baseline-47
         c.lineWidth=2
