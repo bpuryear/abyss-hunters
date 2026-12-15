@@ -1,0 +1,80 @@
+[
+  {
+    "mode": "missing-chunk",
+    "chromium": "156.0.8078.79",
+    "errors": [],
+    "blocked": [
+      "/assets/interior-C14v5FIa.js"
+    ],
+    "steps": [
+      {
+        "deck": "support",
+        "stamp": "Sable · 05:54",
+        "names": [
+          "Workshop",
+          "Quarters",
+          "Stores",
+          "Water !"
+        ]
+      },
+      {
+        "deck": "main",
+        "stamp": "Sable · 05:54",
+        "names": [
+          "Drive !",
+          "Helm",
+          "Trim",
+          "Water !"
+        ]
+      },
+      {
+        "deck": "support",
+        "stamp": "Sable · 05:55",
+        "names": [
+          "Workshop !",
+          "Quarters",
+          "Stores",
+          "Water !"
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "no-webgl",
+    "chromium": "156.0.8078.79",
+    "errors": [],
+    "blocked": [],
+    "steps": [
+      {
+        "deck": "support",
+        "stamp": "Sable · 05:54",
+        "names": [
+          "Workshop",
+          "Quarters",
+          "Stores",
+          "Water !"
+        ]
+      },
+      {
+        "deck": "main",
+        "stamp": "Sable · 05:54",
+        "names": [
+          "Drive !",
+          "Helm",
+          "Trim",
+          "Water !"
+        ]
+      },
+      {
+        "deck": "support",
+        "stamp": "Sable · 05:55",
+        "names": [
+          "Workshop !",
+          "Quarters",
+          "Stores",
+          "Water !"
+        ]
+      }
+    ]
+  }
+]

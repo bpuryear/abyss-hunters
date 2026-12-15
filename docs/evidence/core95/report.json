@@ -1,0 +1,69 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "ff5530d22a5b3478980839127366695eb01877cb6507ed75d16352ec2910e027",
+  "steps": [
+    {
+      "label": "flooded",
+      "time": "13:45 / 22:00",
+      "hint": "PAUSED · Battle restored",
+      "deck": "main",
+      "rooms": [
+        "DRIVE\nSealed · 77% water",
+        "HELM\nSlow turns · 100% water",
+        "TRIM\nSealed · 77% water"
+      ]
+    },
+    {
+      "label": "support",
+      "time": "13:45 / 22:00",
+      "hint": "PAUSED · Battle restored",
+      "deck": "support",
+      "rooms": [
+        "WORKSHOP · 55% overflow\nDrive sealed · 77% water · Closed",
+        "QUARTERS · 100% overflow\nHelm leaking · 100% water · Closed",
+        "STORES · 55% overflow\nTrim sealed · 77% water · Closed"
+      ]
+    },
+    {
+      "label": "reopened",
+      "time": "14:13 / 22:00",
+      "hint": "PAUSED · Stores reopened · Shift+D to assign crew",
+      "deck": null,
+      "rooms": []
+    },
+    {
+      "label": "drained",
+      "time": "14:13 / 22:00",
+      "hint": "PAUSED · Stores reopened · Shift+D to assign crew",
+      "deck": "support",
+      "rooms": [
+        "WORKSHOP · 55% overflow\nDrive sealed · 77% water · Closed",
+        "QUARTERS · 100% overflow\nHelm leaking · 100% water · Closed",
+        "STORES · Dry\nTrim sealed · 49% water · Open"
+      ]
+    },
+    {
+      "label": "stores",
+      "time": "14:13 / 22:00",
+      "hint": "PAUSED · Stores reopened · Shift+D to assign crew",
+      "deck": "support",
+      "rooms": [
+        "WORKSHOP · 55% overflow\nDrive sealed · 77% water · Closed",
+        "QUARTERS · 100% overflow\nHelm leaking · 100% water · Closed",
+        "STORES · Dry\nTrim sealed · 49% water · Open"
+      ]
+    },
+    {
+      "label": "plan",
+      "time": "14:13 / 22:00",
+      "hint": "PAUSED · Stores reopened · Shift+D to assign crew",
+      "deck": "support",
+      "rooms": [
+        "WORKSHOP · 55% overflow\nDrive sealed · 77% water · Closed",
+        "QUARTERS · 100% overflow\nHelm leaking · 100% water · Closed",
+        "STORES · Dry\nTrim sealed · 49% water · Assigned"
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -1,4 +1,4 @@
-import {closedAt,workrooms,suspended,chooseSupport,tickSupport,supportState} from './support.js'
+import {overflowPercent,closedAt,workrooms,suspended,chooseSupport,tickSupport,supportState} from './support.js'
 import {nextJobs} from './support-cost.js'
 import {diagram} from './diagram.js'
 import {full,waterLevel,waterReadout,modules,repairPlan,tickIntegrity,pumpLimit} from './integrity.js'
@@ -174,14 +174,21 @@ export function pumpAccess(s,focus){
 function pumpPanel(s){
   const b=s.battle
   if(!b.pumping||!b.own.rooms)return ''
-  const buttons=['Auto','Drive','Helm','Trim'].map((name,j)=>{
+  const focus=b.pumpFocus??-1
+  const {access,seconds,lost}=pumpAccess(s,focus)
+  const names=['Auto','Drive','Helm','Trim']
+  const buttons=names.map((name,j)=>{
     const i=j-1
-    return '<button data-focus-pump="'+i+'" aria-pressed="'+((b.pumpFocus??-1)===i)+'">'+name+'</button>'
+    let label=name
+    if(i>=0&&b.own.rooms[i]>=closedAt){
+      const opens=i===focus?access[i]:pumpAccess(s,i).access[i]
+      label+=' → '+workrooms[i]+(opens?' in '+opens+'s':' closed')
+    }
+    return '<button data-focus-pump="'+i+'" aria-pressed="'+(focus===i)+'">'+label+'</button>'
   })
-  const {access,seconds,lost}=pumpAccess(s,b.pumpFocus??-1)
   const times=workrooms.map((room,i)=>room+' '+(access[i]===0?'open':access[i]?'+'+access[i]+'s':'closed'))
-  return '<div><strong>Drain first</strong>'+buttons.join('')+'<span>Auto drains fullest · same total flow</span></div>'+
-    '<div>Support access · '+(lost?'loss in '+lost+'s':'next '+seconds+'s')+'<b>'+times.join(' · ')+'</b></div>'
+  return '<div><strong>Drain first</strong>'+buttons.join('')+'</div>'+
+    '<div>'+names[focus+1]+' forecast · '+(lost?'loss in '+lost+'s':'next '+seconds+'s')+'<b>'+times.join(' · ')+'</b></div>'
 }
 export function damageSheet(s,live=false,deck='main',job){
   const orders=live||deck!=='main'?s:withSupport(s,job)
@@ -196,9 +203,10 @@ export function damageSheet(s,live=false,deck='main',job){
       short>0?short+'s short':available?'Open':'Standby'
     const wet=m.rooms[i]
     const level=wet===1?'&lt;1':Math.floor(wet/2)
-    const link=bay.bad?bay.name+' leaking ·':'Linked to '+bay.name
+    const link=bay.name+(bay.bad?' leaking ·':' sealed ·')
+    const overflow=overflowPercent(wet)
     return {name:workrooms[i],bad:blocked,assigned,leak:bay.bad,
-      label:link+' '+level+'% water · '+status}
+      local:overflow?overflow+'% overflow':'Dry',label:link+' '+level+'% water · '+status}
   })
   const plan=repairPlan(m,b.priority)
   const state=s.repairing?(plan?.name??'Hull')+' repair · '+s.repairing+'s':
@@ -219,7 +227,7 @@ export function damageSheet(s,live=false,deck='main',job){
     <div class="cutawayScene">${diagram(modules(m),waterLevel(m)).replaceAll('watch-','sheet-')}</div>
     <div class="crewRail">${crewMarker(s,support,plan)}</div>
     <div class="roomBar">
-      ${rooms.map((bay,i)=>'<button disabled data-room="'+i+'" class="'+(bay.bad?'hurt':bay.assigned?'assigned':'')+(bay.leak?' linkedLeak':'')+'"><strong>'+bay.name+'</strong><span>'+bay.label+'</span></button>').join('')}
+      ${rooms.map((bay,i)=>'<button disabled data-room="'+i+'" class="'+(bay.bad?'hurt':bay.assigned?'assigned':'')+(bay.leak?' linkedLeak':'')+'"><strong>'+bay.name+(bay.local?'<em> · '+bay.local+'</em>':'')+'</strong><span>'+bay.label+'</span></button>').join('')}
     </div>
     <div class="pumpPanel">${pumpPanel(s)}</div>
     <div class="lens"><button disabled data-deck="main">Main deck</button><button disabled data-deck="support">Support deck</button><button disabled data-room="-1">Full cutaway</button><span class="inspectHint">Compartment plan</span></div>
@@ -244,8 +252,11 @@ export function refreshSheet(sheet,s,live,job){
   if(area.children.length!==fresh.children.length)area.replaceChildren(...fresh.childNodes)
   else if(area.children.length){
     area.lastElementChild.innerHTML=fresh.lastElementChild.innerHTML
-    for(const button of area.querySelectorAll('button'))
-      button.setAttribute('aria-pressed',String(Number(button.dataset.focusPump)===(s.battle.pumpFocus??-1)))
+    for(const button of area.querySelectorAll('button')){
+      const nextButton=fresh.querySelector('[data-focus-pump="'+button.dataset.focusPump+'"]')
+      button.setAttribute('aria-pressed',nextButton.getAttribute('aria-pressed'))
+      if(button.textContent!==nextButton.textContent)button.textContent=nextButton.textContent
+    }
   }
   for(const part of ['.sheetLine','.sheetForecast','.crewRail']){
     const area=sheet.querySelector(part),fresh=next.content.querySelector(part)
@@ -254,7 +265,7 @@ export function refreshSheet(sheet,s,live,job){
   for(const bay of sheet.querySelectorAll('.roomBar button')){
     const fresh=next.content.querySelector('[data-room="'+bay.dataset.room+'"]')
     bay.className=fresh.className
-    bay.firstChild.textContent=fresh.firstChild.textContent
+    if(bay.firstChild.innerHTML!==fresh.firstChild.innerHTML)bay.firstChild.replaceChildren(...fresh.firstChild.childNodes)
     bay.lastChild.textContent=fresh.lastChild.textContent
   }
 }

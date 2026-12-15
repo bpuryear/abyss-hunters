@@ -7,6 +7,7 @@ export function suspended(s){
 }
 
 export const closedAt=100
+export const overflowPercent=water=>Math.max(0,water-closedAt)
 const seconds=[45,15,30] // Workshop, quarters, stores
 export function newSupport(){
   return {active:-1,left:60,progress:[0,0,0]}

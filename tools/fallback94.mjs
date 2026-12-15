@@ -68,7 +68,7 @@ for(const mode of ['missing-chunk','no-webgl']){
     await p.clock.fastForward(1500)
     await verify('support','05:55')
     assert.equal(data.steps.at(-1).names[0],'Workshop !')
-    await p.screenshot({path:out+'/'+mode+'.png'})
+    await p.screenshot({timeout:90000,path:out+'/'+mode+'.png'})
     assert.deepEqual(data.errors,[])
     console.log('PASS',mode)
   }catch(e){

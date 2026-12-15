@@ -4,7 +4,8 @@ import * as T from 'three'
 import {createInterior,updateOccupants} from './interior-model.js'
 import {createFlooding} from './interior-water.js'
 import {bindDecks,planView} from './interior-plan.js'
-import {closedAt} from './support.js'
+import {overflowPercent} from './support.js'
+import {interiorFrame} from './interior-frame.js'
 
 let inspection
 function createInspection(){
@@ -37,12 +38,11 @@ function createInspection(){
     const scale=Math.min(2,devicePixelRatio||1,2200/w)
     const width=Math.round(w*scale),height=Math.round(h*scale)
     if(canvas.width!==width||canvas.height!==height)renderer.setSize(width,height,false)
-    const target=focus<0?0:(focus-1)*6.4
-    const half=Math.max(focus<0?16.1:6.5,(focus<0?3.65:2.9)*w/h)
+    const {half,x,y}=interiorFrame(w,h,focus,yaw,pitch)
     camera.left=-half;camera.right=half
     camera.top=half*h/w;camera.bottom=-camera.top
-    camera.position.set(target+34*Math.sin(yaw),34*Math.sin(pitch),34*Math.cos(yaw))
-    camera.lookAt(target,0,0)
+    camera.position.set(x+34*Math.sin(yaw),y+34*Math.sin(pitch),34*Math.cos(yaw))
+    camera.lookAt(x,y,0)
     camera.updateProjectionMatrix()
     renderer.render(scene,camera)
     const view=[w,h,focus,yaw,pitch].join(',')
@@ -83,7 +83,7 @@ function createInspection(){
       updateOccupants(decks[sheet.dataset.deck],own,decks.support.visible)
       if(decks.main.visible)return water.update(own,time)
       // A visual continuation of the paired room, never a second leak.
-      for(let i=0;i<3;i++)overflow.rooms[i]=Math.max(0,((own.rooms?.[i]??0)-closedAt)*2)
+      for(let i=0;i<3;i++)overflow.rooms[i]=overflowPercent(own.rooms?.[i]??0)*2
       water.update(overflow,time)
     }
     function select(index,resetView=true){

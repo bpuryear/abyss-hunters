@@ -1535,3 +1535,29 @@ node tools/standalone.js
 node tools/rooms94.mjs
 node tools/fallback94.mjs
 ```
+
+## 0.95 · Compare pump choices
+
+The earlier pump panel required issuing orders to see when another priority would reopen a room. It also reported a linked compartment's water beside a dry room. The new panel previews the time for each closed room on its own button. The line below shows all three estimates for the active order. These assume current conditions over at most 120 seconds. A priority changes which room drains first and leaves the total pumping rate unchanged.
+
+In [Open ocean 1987 at 13:45](evidence/core95/narrow/workshop.png), Auto gives Workshop in 105 seconds. Prioritizing Drive gives Workshop in 28 seconds. The visible 55% overflow corresponds to 155 units of water in Drive, displayed as 77% after rounding down. Support closes at exactly 100 units, before visible overflow begins. At [14:13](evidence/core95/stores.png) Stores reads Dry and Open while Trim reads 49%. The [browser run](evidence/core95/report.json) then assigns the crew and forces loss of the WebGL context. The [2D plan](evidence/core95/plan.png) retains the order.
+
+### Camera and desktop review
+
+Compare the [previous Stores view](evidence/core94/stores.png) and [current view](evidence/core95/stores.png) at 1280×720 and 14:13. The contiguous right margin of background RGB (8,18,22), measured from x=1168 at y=175, 200, 220 and 240, shrank from 155 to 13 pixels at every sample. The camera now considers aspect ratio and the projected end wall at the current angle. No meshes or lighting changed. The first numeric test required a narrow margin even when the full set fit with room to spare. The revised check calculates the expected unavoidable margin at each size and angle.
+
+A reviewer found the [first 1024×600 layout](evidence/core95/early/stores.png) cut off the selected job and threshold. Reduced spacing kept the actions visible in the [revision](evidence/core95/narrow/stores.png). An independent reviewer could follow focus through both [Workshop](evidence/core95/narrow/workshop-drag.png) and [Stores](evidence/core95/narrow/stores-drag.png) drags. All four [narrow captures](evidence/core95/narrow/report.json) passed text boundary and panel overflow checks. Clicking the projected room centre cleared focus in both cases. The opposite end can clip while turning, and the camera hint can be faint over bright water.
+
+### Checks
+
+[481 tests passed](evidence/core95/checks.txt). The [fallback test](evidence/core95/fallback/report.json) exercises a failed module download and disabled WebGL. A 30-second screenshot timeout occurred during parallel software rendering after deck assertions. The repeat allows 90 seconds for capture. The browser checks cover scripted interactions. Human comprehension, M2 frame rates and comparative wins remain unverified.
+
+```sh
+npm test
+npm run build
+npm run offline
+node tools/standalone.js
+OUT=/tmp/angle95f node tools/angle95.mjs
+OUT=/tmp/rooms95f node tools/rooms94.mjs
+OUT=/tmp/fall95b node tools/fallback94.mjs
+```

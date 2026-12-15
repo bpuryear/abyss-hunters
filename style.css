@@ -1223,3 +1223,20 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 #damageSheet .pumpPanel button{width:auto;flex:1;padding:3px 10px;font:600 14px var(--display)}
 #damageSheet .pumpPanel button[aria-pressed=true]{background:#a0dcd4;color:#10252a}
 .pumpPanel b{color:#e8f3ef}
+.roomBar strong em{font:500 12px var(--mono);letter-spacing:0;text-transform:none;color:#c6dcdb}
+#damageSheet .pumpPanel button:first-of-type{flex:0 0 92px}
+#damageSheet .pumpPanel button{font-variant-numeric:tabular-nums}
+@media(max-height:740px){
+  #panel:has(#damageSheet){max-height:calc(100vh - 12px)}
+  #damageSheet[data-deck=support] .roomBar{margin-bottom:2px}
+  #damageSheet[data-deck=support] .roomBar button{padding-block:5px}
+  #damageSheet[data-deck=support] .detailRow{padding-block:2px}
+  #damageSheet[data-deck=support] .detailRow button{padding-block:5px}
+  #damageSheet[data-deck=support] p{margin-block:5px}
+}
+@media(max-height:650px){
+  #damageSheet[data-deck=support] .cutawayScene{height:clamp(180px,32vh,208px)}
+  #damageSheet[data-deck=support] .detailRow{font-size:13px;gap:10px}
+  #damageSheet[data-deck=support] .detailRow button{padding-block:4px}
+  #damageSheet[data-deck=support] .pumpPanel{margin-block:1px;padding-block:3px}
+}

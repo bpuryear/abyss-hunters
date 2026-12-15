@@ -25,7 +25,7 @@ export function planView(sheet,s){
   function draw(){
     const own=s.battle.own,items=modules(own)
     rooms.forEach((button,i)=>{
-      items[i]={name:button.firstChild.textContent,status:button.lastChild.textContent,bad:button.classList.contains('hurt')}
+      items[i]={name:button.firstChild.firstChild.textContent,status:(button.querySelector("em")?.textContent??"")+" "+button.lastChild.textContent,bad:button.classList.contains('hurt')}
     })
     mount.innerHTML=diagram(items,waterLevel(own)).replaceAll('watch-','sheet-')
     if(sheet.dataset.deck==='support'){

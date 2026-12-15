@@ -1,0 +1,125 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "ff5530d22a5b3478980839127366695eb01877cb6507ed75d16352ec2910e027",
+  "steps": [
+    {
+      "label": "workshop",
+      "rooms": [
+        {
+          "text": "WORKSHOP · 55% overflow\nDrive sealed · 77% water · Closed",
+          "outside": [],
+          "visible": true
+        },
+        {
+          "text": "QUARTERS · 100% overflow\nHelm leaking · 100% water · Closed",
+          "outside": [],
+          "visible": true
+        },
+        {
+          "text": "STORES · 55% overflow\nTrim sealed · 77% water · Closed",
+          "outside": [],
+          "visible": true
+        }
+      ],
+      "pos": 18.256844522587823,
+      "overflow": 0,
+      "pumpLines": [
+        23,
+        23,
+        23,
+        23
+      ],
+      "time": "13:45 / 22:00"
+    },
+    {
+      "label": "workshop-drag",
+      "rooms": [
+        {
+          "text": "WORKSHOP · 55% overflow\nDrive sealed · 77% water · Closed",
+          "outside": [],
+          "visible": true
+        },
+        {
+          "text": "QUARTERS · 100% overflow\nHelm leaking · 100% water · Closed",
+          "outside": [],
+          "visible": true
+        },
+        {
+          "text": "STORES · 55% overflow\nTrim sealed · 77% water · Closed",
+          "outside": [],
+          "visible": true
+        }
+      ],
+      "pos": 20.250804736161896,
+      "overflow": 0,
+      "pumpLines": [
+        23,
+        23,
+        23,
+        23
+      ],
+      "time": "13:45 / 22:00",
+      "cleared": true
+    },
+    {
+      "label": "stores",
+      "rooms": [
+        {
+          "text": "WORKSHOP · 55% overflow\nDrive sealed · 77% water · Closed",
+          "outside": [],
+          "visible": true
+        },
+        {
+          "text": "QUARTERS · 100% overflow\nHelm leaking · 100% water · Closed",
+          "outside": [],
+          "visible": true
+        },
+        {
+          "text": "STORES · 55% overflow\nTrim sealed · 77% water · Closed",
+          "outside": [],
+          "visible": true
+        }
+      ],
+      "pos": 81.74315547741217,
+      "overflow": 0,
+      "pumpLines": [
+        23,
+        23,
+        23,
+        23
+      ],
+      "time": "13:45 / 22:00"
+    },
+    {
+      "label": "stores-drag",
+      "rooms": [
+        {
+          "text": "WORKSHOP · 55% overflow\nDrive sealed · 77% water · Closed",
+          "outside": [],
+          "visible": true
+        },
+        {
+          "text": "QUARTERS · 100% overflow\nHelm leaking · 100% water · Closed",
+          "outside": [],
+          "visible": true
+        },
+        {
+          "text": "STORES · 55% overflow\nTrim sealed · 77% water · Closed",
+          "outside": [],
+          "visible": true
+        }
+      ],
+      "pos": 79.74919518908246,
+      "overflow": 0,
+      "pumpLines": [
+        23,
+        23,
+        23,
+        23
+      ],
+      "time": "13:45 / 22:00",
+      "cleared": true
+    }
+  ],
+  "errors": []
+}

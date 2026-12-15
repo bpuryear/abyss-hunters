@@ -1,0 +1,10 @@
+ℹ tests 481
+ℹ suites 0
+ℹ pass 481
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32795.175971
+Standalone artifact ran with zero external requests and no script errors.
+ff5530d22a5b3478980839127366695eb01877cb6507ed75d16352ec2910e027  dist/Abyss.html

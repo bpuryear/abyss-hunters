@@ -2,6 +2,8 @@
 
 **Plan battle → Passage trial** opens The Late Crossing, a turn-based design experiment separate from the real-time encounter. Read the [competitive study](docs/gap51/roadmap.md) and [test notes](docs/gap51/trial.md).
 
+**0.95 · Compare pump choices** · Press **B** after a breach, then **Shift+D** to see support access. Each closed room’s pump button previews its opening time. The forecast underneath describes the current priority. The first line of each room label shows local overflow. The second shows water in the linked main compartment. [Comparison and tests](docs/PLAYTESTS.md#095--compare-pump-choices)
+
 **0.94 · Workroom reopening** · While pumping, open Damage with **D**, choose a compartment linked to a closed workroom and return to the helm. **N** pauses at the next event, including when that room reopens for an idle support crew with enough time for the job. Other events can interrupt first. Press **Shift+D** to assign the crew. [Playtest](docs/PLAYTESTS.md#094--workroom-reopening)
 
 **0.93 · Pump priority** · After a breach press **B** to start pumping. Press **D** and choose which compartment drains first. On the Support deck, compare when each room reopens. Auto drains the fullest compartment. A specific priority stays active until you change it or stop pumping. [Decision and test results](docs/PLAYTESTS.md#093--pump-priority)
