@@ -92,7 +92,8 @@ export function updateWatchLine(s,$,act,follow,projection){
     const projected=!arrived&&(via||chosen&&s.battle.bluewater&&eta)
     const conflict=chosen&&s.battle.bluewater&&transitConflict(s,eta)
     const crossing=chosen&&s.battle.civilianCrossing
-    const timing=arrived?(crossing?' · Inside · '+holdStatus(s,info):' · On station'):projected?(eta?' · ETA '+clock(s.time+eta):' · '+entryText(s,projection)):''
+    const holding=chosen&&s.battle.plan.seconds>0
+    const timing=holding?' · '+holdStatus(s,info):arrived?(crossing?' · Inside · '+holdStatus(s,info):' · On station'):projected?(eta?' · ETA '+clock(s.time+eta):' · '+entryText(s,projection)):''
     el.firstElementChild.textContent=(via?'W1 → ':chosen?'◆ ':'')+(via&&!eta?info.title.split(' ')[0]:info.title)+timing
     el.firstElementChild.title=projected?'Projected entry on the battle clock, excluding future incidents and closures':''
     const open=chosen&&!s.battle.secured?'Route open · Hold locked':info.title+' open'

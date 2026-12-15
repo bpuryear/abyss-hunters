@@ -55,6 +55,8 @@
 
 [0.85 interrupted holds](../PLAYTESTS.md#085--interrupted-holds) · Reviewers could now identify an eight-second setback in a successful return. The comparison also exposed a one-second discrepancy between order time and the next sample, since corrected. Next test whether a player can anticipate a reset from the live chart before committing. Keep the debrief separate from any explanation of why the whole mission ended.
 
+[0.86 live comparison](../PLAYTESTS.md#086--protect-an-active-hold) · The same 16:16 choice is now playable from a paused comparison. Keeping course cleared the passage at 16:20. Switching twice at the same time finished at 16:28. Test transfer to an unfamiliar scenario where the current route is interrupted and switching could help.
+
 # Why the current game feels thin
 
 Open ocean gives away most of the situation at the start. The roster supplies the answers, the objective is usually settled early under the tested script, and much of the remaining trip is spent executing a return. The game has detailed controls for individual moments. It rarely asks the captain to reconsider an earlier commitment.

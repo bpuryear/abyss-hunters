@@ -53,12 +53,12 @@ export function civilianWindow(s){
 export function passageWindows(s){
   const {traffic:t,sweep}=s.battle
   const outer=t.diverted
-  const estimate=outer?civilianWindow(s):undefined
+  const estimate=outer&&s.battle.civilianCrossing?civilianWindow(s):undefined
   const windows=estimate?.windows??[]
   if(!outer&&t.opens>s.time)windows.push({start:t.closes,end:t.opens,source:'Transit'})
   if(sweep&&!sweep.done&&sweep.clear>s.time&&sweep.lane===(outer?'alternate':'main'))
     windows.push({start:sweep.enter,end:sweep.clear,source:'Tern'})
-  return {windows,outer,delay:estimate?.delay,unknown:outer&&!estimate?.windows}
+  return {windows,outer,delay:estimate?.delay,unknown:outer&&!!s.battle.civilianCrossing&&!estimate?.windows}
 }
 
 // Count the same post-helm ticks as the passage rule. This tests physical

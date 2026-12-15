@@ -1,3 +1,4 @@
+import {speedLimit} from './speed-limit.js'
 import {forecast,order} from './sim.js'
 import {waterPreview} from './damage-sheet.js'
 import {clock} from './operations.js'
@@ -28,8 +29,12 @@ function estimate(s,live,schedule=passageWindows(s),restartSpeed){
   return {projection,lane,eta,late,conflict,schedule,finish,noWindow,hold:holdStatus(s,lane),entry:arrived?'On station':eta?clock(s.time+eta):'No entry'}
 }
 
+export function needsPassageReview(s){
+  return !!s?.battle?.civilianCrossing||!!(s?.single&&s.battle?.traffic&&s.battle.plan.seconds>0)
+}
+
 export function comparePassages(s){
-  if(!s?.battle?.civilianCrossing||s.result||s.repairing)return
+  if(!needsPassageReview(s)||s.result||s.repairing)return
   const proposed=structuredClone(s)
   if(!order(proposed,'divert'))return
   const current=estimate(s,s)
@@ -55,7 +60,7 @@ export function comparePassages(s){
     const lost=waterPreview(s,undefined,undefined,s.deadline-s.time).lost
     if(lost)lossAt=s.time+lost
   }
-  return {lossAt,crew,goal:proposed.goal,current,alternate:estimate(proposed,s),speed:proposed.targetSpeed}
+  return {lossAt,crew,goal:proposed.goal,current,alternate:estimate(proposed,s),speed:proposed.targetSpeed,heading:Math.round(proposed.targetHeading)%360,limit:speedLimit(proposed)}
 }
 
 function crewTable(s,crew){
@@ -76,7 +81,7 @@ function crewTable(s,crew){
     Pump cap ${pumpLimit} kn. ${repair}</figure>`
 }
 
-export function passageMarkup(s,{current,alternate,speed,lossAt,crew}){
+export function passageMarkup(s,{current,alternate,speed,heading,limit,lossAt,crew}){
   const difference=alternate.eta-current.eta
   const compare=Number.isFinite(difference)&&!inside(s)&&alternate.entry!=='On station'
   const duration=Math.abs(difference)
@@ -96,7 +101,7 @@ export function passageMarkup(s,{current,alternate,speed,lossAt,crew}){
     if(noWindow){
       if(!late&&entry!=='No entry')notes.push('No full hold on this course')
     }else if(!unknown){
-      if(schedule.outer&&!convoy.length)notes.push('No convoy crossing expected')
+      if(s.battle.civilianCrossing&&schedule.outer&&!convoy.length)notes.push('No convoy crossing expected')
       notes.push((lossAt<=finish?'◆ Hold after hull loss · ':'◆ Possible finish ')+clock(finish))
     }
     return track+notes.map(line=>'<p class="'+(line==='Convoy at entry'||line.startsWith('◆ Hold after')?'late':'holdNote')+'">'+line+'</p>').join('')
@@ -105,25 +110,29 @@ export function passageMarkup(s,{current,alternate,speed,lossAt,crew}){
     const {lane,entry,late,conflict,hold}=route
     return `<section>
     <div>${label}${route===current&&crew.length?'<button data-act="reviewCrew" aria-keyshortcuts="D">Review crew · D</button>':''}</div>
-    <strong>${lane.title}<b>${entry==='On station'?'Inside':entry==='No entry'?'No ETA':'ETA '+entry}</b></strong>
+    <strong>${lane.title}<b>${entry==='On station'?'Inside':entry==='No entry'?'No entry':'ETA '+entry}</b></strong>
     <p class="${lane.closed?'late':''}">${lane.text==='Open'?'Traffic clear now':lane.text}</p>
     ${lane.detail?'<p>'+lane.detail+'</p>':''}
     ${entry==='On station'?'<p>'+hold+'</p>':''}
     ${conflict?'<p class="late">'+conflict+'</p>':''}
-    ${entry==='No entry'?'<p class="late">No entry by '+clock(s.deadline)+(route===current?' on current orders.':' if switched.')+'</p>':''}
+    ${entry==='No entry'?'<p class="late">No entry by '+clock(s.deadline)+(route===current?' on current orders.':held?' at the proposed speed.':' if switched.')+'</p>':''}
     ${late?'<p class="late">Too late for a full hold</p>':''}
     ${timing(route)}
     ${route===current?crewTable(s,crew):''}
   </section>`
   }
-  const cost=[s.battle.waypoint?'clears W1':'',s.battle.plan.seconds?'resets '+s.battle.plan.seconds+' s held':''].filter(Boolean)
+  const held=s.battle.plan.seconds
+  const warning=held?'<p class="holdCost">Switching resets '+held+' s held. '+(s.goal.hold-held)+' s left if you stay inside while open.</p>':''
+  const cap=limit.max<speed?' · '+limit.cause+' max '+limit.max+' kn':''
+  const command=held?'Auto helm · '+String(heading).padStart(3,'0')+'° · Order '+speed+' kn'+cap:'Switching sets '+speed+'&nbsp;kn'
   return `<section id="passageReview">
-    <header>Paused ${clock(s.time)} → Limit ${clock(s.deadline)}</header>
+    <header>Paused ${clock(s.time)} → Limit ${clock(s.deadline)}${held?' · mm:ss':''}</header>
     ${lossAt?'<p class="late">Flooding · loss at '+clock(lossAt)+' on current orders.</p>':''}
     ${row(current,s.battle.guided?'Current course':'Manual course')}
     ${row(alternate,'Proposed course')}
     ${compare?'<div class="arrivalDelta">Entry if switched <b>'+delta+'</b></div>':''}
-    <p>Switching sets ${speed}&nbsp;kn${cost.length?' and '+cost.join(' and '):''}.</p>
+    ${warning}
+    <p>${command}${s.battle.waypoint?' · clears W1':''}.</p>
     <p>${s.battle.secured?'':'Hold locked until objective complete. '}Hold ${s.goal.hold}&nbsp;s including entry. Stripes show traffic. No new damage or delays assumed.</p>
     <footer class="${alternate.noWindow?'miss':''}"><button data-act="close">Keep course</button><button data-act="confirmPassage">Switch to ${alternate.lane.title.split(' ')[0]}</button></footer>
   </section>`

@@ -1,0 +1,32 @@
+{
+  "width": 1280,
+  "height": 720,
+  "sha256": "caaf82706e28134e3cecd35f7fbcaf0dca924183928a26628b32dfea10ecae73",
+  "chromium": "156.0.8078.79",
+  "cases": [
+    {
+      "name": "before",
+      "clock": "16:16 / 22:00",
+      "main": "◆ NORTH PASSAGE · ON STATION\nNorth passage open",
+      "outer": "OUTER REACH\nTern inbound · 19:11–21:37",
+      "speed": "0",
+      "heading": "17",
+      "paused": true,
+      "dialog": "",
+      "overflow": 0
+    },
+    {
+      "name": "selected",
+      "clock": "16:16 / 22:00",
+      "main": "NORTH PASSAGE\nNorth passage open",
+      "outer": "◆ OUTER REACH\nTern inbound · 19:11–21:37",
+      "speed": "16",
+      "heading": "286",
+      "paused": true,
+      "dialog": "",
+      "focus": "changeLane",
+      "overflow": 0
+    }
+  ],
+  "errors": []
+}

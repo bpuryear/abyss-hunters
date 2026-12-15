@@ -1,6 +1,6 @@
 import {formationGuide,fixedFormation,fitsFormation,resumeFormation} from './formation.js'
 import {yieldNearOuter,resumedOutlook} from './passage-window.js'
-import {comparePassages,passageMarkup} from './passage-review.js'
+import {comparePassages,passageMarkup,needsPassageReview} from './passage-review.js'
 import {civilianReport,recentActivity,activity,trafficNotice} from './civilian-report.js'
 import {previewDetour,entryText} from './detour-preview.js'
 import {qualityFor} from './graphics.js'
@@ -760,8 +760,8 @@ function refresh(){
     $('plotNotice').textContent=warnings.join(' / ')
     if(plotting)$('hintText').textContent=plotError||(s.battle.bluewater?'Click to preview W1':'Click to set W1')+' · Drag to pan · Esc cancels'
     updateWatchLine(s,$,act,prefs.followHits,projection)
-    act('changeLane').textContent=s.battle.civilianCrossing?'Compare routes':'Switch passage'
-    act('changeLane').title=s.battle.civilianCrossing?'Compare entry estimates before switching':'Switch return route and start helm assistance'
+    act('changeLane').textContent=needsPassageReview(s)?'Compare routes':'Switch passage'
+    act('changeLane').title=needsPassageReview(s)?'Compare entry estimates before switching':'Switch return route and start helm assistance'
     act('changeLane').disabled=!!s.repairing
     if(!paused&&!seeking&&!s.damage&&s.followNotice&&rate===1&&s.time<s.followNotice.until)
       $('hintText').textContent='1× · '+s.followNotice.text
@@ -1102,6 +1102,7 @@ function singleOrders(){
 ${s.battle.civilianCrossing?'<p>Convoy crossing · Outer reach needs 12 uninterrupted seconds. A civilian entering the circle resets your hold. Next event pauses when Bergen comes within 1.8 km of the circle and when a nearby traffic delay ends. Compare routes accounts for scheduled transit. A yielding convoy has no reliable crossing time. Compare routes previews a switch. Press I to check the convoy. Engine trouble varies by encounter. Retry repeats the same sailing.</p>':''}
 <p>You command Sable. Switching views keeps your orders. V changes view, Space pauses or resumes, O toggles the side panel, and H switches between compact and full helm controls.</p>
 <details><summary>Routes and timing</summary>
+<p>During a hold, Compare routes pauses the clock. Keep course or Escape preserves your orders. Switching clears the hold, even if you switch straight back.</p>
 <p>On Chart, Add waypoint plots W1 before your return passage. In Open ocean, review the projected entry time before confirming. Escape keeps the current course. The helm orders at least 16 kn. Adjust speed as needed. The helm turns for the passage when close to W1 or after a missed turn. W1 shows time until the turn. ETA gives projected circle entry on the battle clock under current conditions. Direct skips W1. Manual heading or switching passages clears it.</p>
 <p>Tern can move to hold one return circle. An amber ring marks its approach. A red cross resets your hold. Passage times use the battle clock. The diamond marks your selected route.</p>
 </details>
@@ -1388,7 +1389,7 @@ const actions={
     refresh()
   },
   reviewCrew:(deck='main')=>{
-    if(!panel.open||!$('passageReview')||!s?.battle?.civilianCrossing)return
+    if(!panel.open||!$('passageReview')||!needsPassageReview(s))return
     const scroll=panel.scrollTop
     const back=()=>{
       actions.switchLane()
@@ -1467,7 +1468,7 @@ const actions={
     render?.cut();refresh()
   },
   switchLane:()=>{
-    if(!s.battle.civilianCrossing){order(s,'divert');refresh();return}
+    if(!needsPassageReview(s)){order(s,'divert');refresh();return}
     const comparison=comparePassages(s)
     if(!comparison)return
     show('Compare passages',passageMarkup(s,comparison),'')

@@ -1,3 +1,5 @@
+import {decodeBattle} from './single-check.js'
+import {readFileSync} from 'node:fs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {startEncounter} from './planner.js'
@@ -84,7 +86,7 @@ test('145 · when Bergen occupies Outer at 15:42, switching misses the limit',()
   assert.match(html,/No entry by 22:00 if switched/)
 })
 
-test('review unavailable outside Crossing, after result, or while repairing',()=>{
+test('ordinary zero-hold changes skip review, results and repairs block review',()=>{
   assert.equal(comparePassages(startEncounter(118,true,0,true,'ocean')),undefined)
   const s=crossing(118)
   s.repairing=true
@@ -157,4 +159,37 @@ test('eligible hold restarts after traffic leaves and counts exactly twelve clea
   assert.equal(unattended.battle.plan.seconds,8)
   assert.equal(s.time,978)
   assert.equal(s.result,'win')
+})
+
+test('an active open-ocean hold compares the real next four ticks without changing orders',()=>{
+  const {state:s}=decodeBattle(readFileSync(new URL('./docs/evidence/core86/hold.txt',import.meta.url),'utf8'))
+  const {accepted,current,alternate,html}=review(s)
+  assert.equal(current.finish,980)
+  assert.equal(accepted.battle.plan.seconds,0)
+  assert.equal(accepted.targetSpeed,16)
+  assert.equal(Math.round(accepted.targetHeading),286)
+  assert.equal(alternate.schedule.unknown,false)
+  assert.equal(alternate.noWindow,true)
+  assert.doesNotMatch(html,/convoy/i)
+  assert.match(html,/resets 8 s held.*4 s left/)
+  assert.match(html,/286°.*16 kn/)
+  assert.equal(comparePassages(accepted),undefined)
+  while(!s.result)step(s)
+  assert.equal(s.time,current.finish)
+  assert.equal(s.result,'win')
+})
+
+test('coastal drill compares both directions only during a single battle hold',()=>{
+  for(const outer of [true,false]){
+    const s=startEncounter(1987,outer)
+    s.battle.secured=1
+    s.x=s.goal.x;s.y=s.goal.y;s.speed=s.targetSpeed=0
+    for(let i=0;i<3;i++)step(s)
+    const {html,current,alternate}=review(s)
+    assert.equal(current.finish,12)
+    assert.equal(alternate.schedule.unknown,false)
+    assert.doesNotMatch(html,/convoy/i)
+    s.single=false
+    assert.equal(comparePassages(s),undefined)
+  }
 })

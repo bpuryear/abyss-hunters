@@ -1,7 +1,21 @@
 // Bundle the same application as a single local file for offline play.
 import { build } from 'esbuild'
 import { readFile,writeFile,mkdir } from 'node:fs/promises'
-const {outputFiles}=await build({entryPoints:['main.js'],bundle:true,format:'iife',outdir:'dist',write:false,minify:true,
+// Optional playable checkpoint. Restore in memory without replacing a browser save.
+const hold=process.argv.includes('--hold')
+let entry={entryPoints:['main.js']}
+if(hold){
+  const raw=await readFile('docs/evidence/core86/hold.txt','utf8')
+  const source=await readFile('main.js','utf8')
+  entry={stdin:{sourcefile:'main.js',resolveDir:process.cwd(),contents:source+`
+    import {decodeBattle} from './single-check.js'
+    const drillSlot=decodeBattle(${JSON.stringify(raw)})
+    sound??=createSound()
+    start(drillSlot.state,drillSlot)
+    actions.switchLane()
+  `}}
+}
+const {outputFiles}=await build({...entry,bundle:true,format:'iife',outdir:'dist',write:false,minify:true,
   loader:{'.woff':'dataurl','.woff2':'dataurl'},external:['/atlantic.png']})
 const file=ext=>outputFiles.find(f=>f.path.endsWith(ext)).text
 const art=await readFile('public/atlantic.png','base64')
@@ -14,4 +28,4 @@ const html=(await readFile('index.html','utf8')).replace('</head>',()=>'<style>'
   .replace('<script type="module" src="/main.js"></script>',()=>'<script>'+js+'</script>')
   .replace('</body>',()=>'<pre hidden>'+licenses.join('\n').replaceAll('&','&amp;').replaceAll('<','&lt;')+'</pre></body>')
 await mkdir('dist',{recursive:true})
-await writeFile('dist/Abyss.html',html)
+await writeFile(hold?'dist/Hold.html':'dist/Abyss.html',html)

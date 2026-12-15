@@ -1207,3 +1207,45 @@ node tools/replay85.mjs
 ```
 
 The browser checks cover [1280 × 720](evidence/core85/review.json) and [1024 × 600](evidence/core85/narrow/review.json). The viewer also checks switching outcomes during playback and running through the loss without external requests. The 37 journal and 33 legacy checks preceded the last change to the watch log wording and timing. The Linux tests do not establish Mac performance or competitive parity.
+
+## 0.86 · Protect an active hold
+
+In the [previous version](evidence/core86/baseline/before.png), choosing Switch passage at 16:16 immediately [erased eight seconds](evidence/core86/baseline/selected.png), changed the heading order from 017° to 286° and changed speed ordered from zero to 16 kn. The watch strip said On station. The previous debrief explained the setback only after the encounter.
+
+### Change
+
+During a Single battle hold, the [watch strip](evidence/core86/before.png) now shows held and required seconds. [Compare routes](evidence/core86/selected.png) uses the existing route projections on a copy of the boat. A confirmation alone would have concealed the time cost of the alternate course. The comparison shows when the current hold could finish, how much progress switching clears, and the proposed helm orders. Only the civilian crossing scenario models uncertain civilian occupancy at Outer reach. Its comparison remains available throughout the encounter. Ordinary route changes at zero progress still work with one click.
+
+An independent agent reviewing the [early panel](evidence/core86/early.png) identified the loss and time to finish. The reviewer questioned the time units and whether No ETA meant all speeds would fail. The final panel specifies minutes and seconds and limits the statement to the proposed speed. A second agent saw both watch strips and found that the new one better distinguished reviewing from changing course. These are internal judgments. The comparison still models one proposed order and assumes no new damage or delays.
+
+### Results
+
+The [checkpoint](evidence/core86/hold.txt) reproduces the previous pair of journals just before their first route change. In the separate exercise build, the decoded checkpoint opens in memory. It leaves an existing browser save untouched on load. Reloading returns to the decision. The first exercise build failed because bypassing the menu skipped sound initialization. The corrected build creates its audio context before restoring the boat. Audible output on Mac remains unverified.
+
+| Choice at 16:16 | Observed result |
+|---|---|
+| Escape or Enter on Keep course | Paused chart returned with the same clock, lanes, 017° heading order and zero speed order |
+| Open while running at 1× or 32× | [Five seconds of simulated browser time](evidence/core86/exercise/live.json) left the clock and eight seconds held unchanged. Escape retained the rate and running state |
+| Continue on North passage | [Cleared at 16:20](evidence/core86/exercise/clear.png), matching the projection |
+| Switch to Outer and immediately back | [Cleared at 16:28](evidence/core86/end.png), with the eight-second reset recorded |
+
+The [1280 × 720](evidence/core86/report.json) and [1024 × 600](evidence/core86/narrow/report.json) runs covered cancellation, confirmation, same-tick reversal and the final debrief. The [crew regression](evidence/core86/crew.json) checked returning from damage control in a crossing. 456 automated tests, 37 journal checks and 33 legacy saves passed. The standalone smoke test recorded zero script errors or external requests. These runs used Linux Chromium.
+
+### Reproduction
+
+Run from the repository root with Chromium and the previous standalone alongside the checkout.
+
+```sh
+npm test
+npm run build
+npm run offline
+node tools/offline.js --hold
+node tools/live86.mjs
+node tools/standalone.js
+node tools/verify76.mjs
+node tools/legacy51.mjs
+BASELINE=1 BUILD=../Abyss-0.85.0.html OUT=/tmp/base86 node tools/hold86.mjs
+OUT=/tmp/final86 node tools/hold86.mjs
+WIDTH=1024 HEIGHT=600 OUT=/tmp/narrow86 node tools/hold86.mjs
+OUT=/tmp/crew86 node tools/crew80.mjs
+```

@@ -1,0 +1,16 @@
+{
+  "sha256": "b64cf3caf1c2888e3ce1c4d011607e524a451de541489d134f338d2a6bcba62f",
+  "errors": [],
+  "checks": [
+    {
+      "rate": 1,
+      "pausedDuringComparison": true,
+      "retainedHold": 8
+    },
+    {
+      "rate": 32,
+      "pausedDuringComparison": true,
+      "retainedHold": 8
+    }
+  ]
+}
