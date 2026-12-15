@@ -1,5 +1,7 @@
 # Can you tell which ship stopped?
 
+**Follow-up.** The [0.117 comparison](scale.md) repeats #371 with labeled speeds and a perspective ruler. The motion study below remains a useful control with the instruments hidden.
+
 Open [03:06](../evidence/core102/revision/sea-0.png) and [03:16](../evidence/core102/revision/sea-10.png) before reading the answer. Which ship stopped, which is creeping forward and which is making steady progress? Compare with the same [first](../evidence/core102/baseline/sea-0.png) and [last](../evidence/core102/baseline/sea-10.png) frames in 0.101. The camera is fixed. The ten seconds are simulation time.
 
 ## What the witnesses missed

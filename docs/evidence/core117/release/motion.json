@@ -1,0 +1,289 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "db1e7cdf49c9ee6564bfac347ed3150dcf801d66589bafd56780f17c70942866",
+  "seed": 371,
+  "time": 186,
+  "steps": [
+    {
+      "ruler": {
+        "width": 140.546875,
+        "y": 34,
+        "label": "1 km · N →"
+      },
+      "collisions": [],
+      "clock": "03:06",
+      "rate": "1",
+      "locked": "true",
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.51 KM\nNorth → · Sable lower left · Camera fixed",
+      "map": {
+        "x": 14,
+        "y": 244.8125,
+        "width": 332.796875,
+        "height": 268.796875,
+        "top": 244.8125,
+        "right": 346.796875,
+        "bottom": 513.609375,
+        "left": 14
+      },
+      "panel": {
+        "x": 986,
+        "y": 62,
+        "width": 280,
+        "height": 288.046875,
+        "top": 62,
+        "right": 1266,
+        "bottom": 350.046875,
+        "left": 986
+      },
+      "tags": [
+        {
+          "id": "G1",
+          "text": "FJORD\n9.0 kn\n6.44 km",
+          "x": 824,
+          "y": 464.5,
+          "box": {
+            "x": 784,
+            "y": 437,
+            "width": 80,
+            "height": 55,
+            "top": 437,
+            "right": 864,
+            "bottom": 492,
+            "left": 784
+          },
+          "leader": "0px",
+          "hit": true,
+          "world": {
+            "x": -3329.177797101673,
+            "y": 7164.986986735104,
+            "speed": 9,
+            "job": "Under way"
+          },
+          "dx": 0,
+          "dy": 0,
+          "metres": 0,
+          "range": "6.44",
+          "projected": {
+            "x": 824,
+            "y": 365
+          }
+        },
+        {
+          "id": "G2",
+          "text": "BERGEN\n1.0 kn\n6.32 km",
+          "x": 599,
+          "y": 273.5,
+          "box": {
+            "x": 559,
+            "y": 246,
+            "width": 80,
+            "height": 55,
+            "top": 246,
+            "right": 639,
+            "bottom": 301,
+            "left": 559
+          },
+          "leader": "0px",
+          "hit": true,
+          "world": {
+            "x": -4512.384965172408,
+            "y": 6226.103256741053,
+            "speed": 1,
+            "job": "Engine trouble"
+          },
+          "dx": 0,
+          "dy": 0,
+          "metres": 0,
+          "range": "6.32",
+          "projected": {
+            "x": 599,
+            "y": 174
+          }
+        },
+        {
+          "id": "G3",
+          "text": "PUFFIN\nStopped\n5.50 km",
+          "x": 516,
+          "y": 429.5,
+          "box": {
+            "x": 476,
+            "y": 402,
+            "width": 80,
+            "height": 55,
+            "top": 402,
+            "right": 556,
+            "bottom": 457,
+            "left": 476
+          },
+          "leader": "0px",
+          "hit": true,
+          "world": {
+            "x": -3498.8529314389853,
+            "y": 5977.128150464539,
+            "speed": 0,
+            "job": "Matching pace"
+          },
+          "dx": 0,
+          "dy": 0,
+          "metres": 0,
+          "range": "5.50",
+          "projected": {
+            "x": 516,
+            "y": 330
+          }
+        }
+      ],
+      "elapsed": 0,
+      "sea": {
+        "x": 0,
+        "y": 48,
+        "width": 1280,
+        "height": 509.609375
+      }
+    },
+    {
+      "ruler": {
+        "width": 140.546875,
+        "y": 34,
+        "label": "1 km · N →"
+      },
+      "collisions": [],
+      "clock": "03:16",
+      "rate": "1",
+      "locked": "true",
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.55 KM\nNorth → · Sable lower left · Camera fixed",
+      "map": {
+        "x": 14,
+        "y": 244.8125,
+        "width": 332.796875,
+        "height": 268.796875,
+        "top": 244.8125,
+        "right": 346.796875,
+        "bottom": 513.609375,
+        "left": 14
+      },
+      "panel": {
+        "x": 986,
+        "y": 62,
+        "width": 280,
+        "height": 288.046875,
+        "top": 62,
+        "right": 1266,
+        "bottom": 350.046875,
+        "left": 986
+      },
+      "tags": [
+        {
+          "id": "G1",
+          "text": "FJORD\n9.0 kn\n6.38 km",
+          "x": 834,
+          "y": 470.5,
+          "box": {
+            "x": 794,
+            "y": 443,
+            "width": 80,
+            "height": 55,
+            "top": 443,
+            "right": 874,
+            "bottom": 498,
+            "left": 794
+          },
+          "leader": "0px",
+          "hit": true,
+          "world": {
+            "x": -3302.29701947494,
+            "y": 7202.684597885112,
+            "speed": 9,
+            "job": "Under way"
+          },
+          "dx": 10,
+          "dy": 6,
+          "metres": 46.299957799495715,
+          "range": "6.38",
+          "projected": {
+            "x": 834,
+            "y": 371
+          }
+        },
+        {
+          "id": "G2",
+          "text": "BERGEN\n1.0 kn\n6.24 km",
+          "x": 600,
+          "y": 274.5,
+          "box": {
+            "x": 560,
+            "y": 247,
+            "width": 80,
+            "height": 55,
+            "top": 247,
+            "right": 640,
+            "bottom": 302,
+            "left": 560
+          },
+          "leader": "0px",
+          "hit": true,
+          "world": {
+            "x": -4509.776870653172,
+            "y": 6230.537566627621,
+            "speed": 1,
+            "job": "Engine trouble"
+          },
+          "dx": 1,
+          "dy": 1,
+          "metres": 5.14443983261374,
+          "range": "6.24",
+          "projected": {
+            "x": 600,
+            "y": 175
+          }
+        },
+        {
+          "id": "G3",
+          "text": "PUFFIN\nStopped\n5.42 km",
+          "x": 516,
+          "y": 429.5,
+          "box": {
+            "x": 476,
+            "y": 402,
+            "width": 80,
+            "height": 55,
+            "top": 402,
+            "right": 556,
+            "bottom": 457,
+            "left": 476
+          },
+          "leader": "0px",
+          "hit": true,
+          "world": {
+            "x": -3498.8529314389853,
+            "y": 5977.128150464539,
+            "speed": 0,
+            "job": "Matching pace"
+          },
+          "dx": 0,
+          "dy": 0,
+          "metres": 0,
+          "range": "5.42",
+          "projected": {
+            "x": 516,
+            "y": 330
+          }
+        }
+      ],
+      "elapsed": 10,
+      "sea": {
+        "x": 0,
+        "y": 48,
+        "width": 1280,
+        "height": 509.609375
+      }
+    }
+  ],
+  "issues": [],
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "baseline": false
+}

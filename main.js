@@ -9,7 +9,7 @@ import {dutyText,dutyEvent} from './patrol-duty.js'
 import {formationGuide,fixedFormation,fitsFormation,resumeFormation} from './formation.js'
 import {yieldNearOuter,resumedOutlook} from './passage-window.js'
 import {comparePassages,passageMarkup,needsPassageReview} from './passage-review.js'
-import {civilianReport,recentActivity,activity,trafficNotice} from './civilian-report.js'
+import {civilianSpeed,civilianReport,recentActivity,activity,trafficNotice} from './civilian-report.js'
 import {speedLimit} from './speed-limit.js'
 import {detourOptions,commitDetour,previewHeading,entryText} from './detour-preview.js'
 import {qualityFor} from './graphics.js'
@@ -607,11 +607,19 @@ function rows(el,lines,limit=lines.length){
   }
 }
 const groupWatch=$('groupWatch')
-const tags=new Map([...$('formationLabels').children].map(el=>[el.dataset.ship,el]))
+const tags=new Map([...$('formationLabels').querySelectorAll('[data-ship]')].map(el=>[el.dataset.ship,el]))
+function placeRuler(scale){
+  const el=$('seaRuler')
+  el.hidden=!scale
+  if(!scale)return
+  el.style.transform='translate('+scale.x+'px,'+scale.y+'px) translateX(-50%)'
+  el.lastElementChild.style.width=scale.pixels+'px'
+  updateCell(el.firstElementChild,(scale.metres>=1000?scale.metres/1000+' km':scale.metres+' m')+' · N →')
+}
 function placeShip(ship,x,y,left,right,height){
   const tag=tags.get(ship.id)
   const cx=Math.max(left+44,Math.min(right-44,Math.round(x)))
-  const above=y+70>height
+  const above=y+86>height
   tag.classList.toggle('above',above)
   tag.style.setProperty('--leader',Math.round(x)-cx+'px')
   tag.style.transform='translate('+cx+'px,'+Math.round(y+(above?-24:24))+'px) translate(-50%,'+(above?'-100%':'0')+')'
@@ -650,13 +658,14 @@ function updateGroupWatch(convoy,visible){
     if(formation){
       const tag=tags.get(member.id)
       updateCell(tag.firstElementChild,member.name)
+      updateCell(tag.children[1],civilianSpeed(member.speed,'Stopped'))
       updateCell(tag.lastElementChild,(Math.hypot(member.x-s.x,member.y-s.y)/1000).toFixed(2)+' km')
       const title='Follow '+member.name+' · '+tag.lastElementChild.textContent+' from Sable'
       if(tag.title!==title)tag.title=title
     }
     updateCell(row.children[0],member.name)
     updateCell(row.children[1],activity(member.job))
-    updateCell(row.children[2],member.speed.toFixed(1)+' kn')
+    updateCell(row.children[2],civilianSpeed(member.speed))
   }
 }
 // The incident log keeps its original message for replay. The live badge
@@ -1269,6 +1278,7 @@ function seaViewport(){
 function drawSea(wall,force=false){
   const {sidebar,chart,free,height}=seaViewport()
   render.formation=formation?placeShip:null
+  render.seaRuler=placeRuler
   render.nativeWater=prefs.quality==='high'
   render.motionWidth=prefs.quality==='adaptive'&&!photo?adaptive.width:Infinity
   const {pose,poseFraction}=poses.read(s,acc)
@@ -1331,7 +1341,7 @@ ${s.battle.civilianCrossing?'<p>'+(s.battle.ocean110?'Open ocean · Fjord may le
 </details>
 <details><summary>Camera controls</summary>
 <p>W watches the current event. Event cuts switch the exterior view and slow time to 1×. Turn them off to keep your framing. In Convoy, choose a Report to read about a ship without moving the camera or pausing.</p>
-<p>In Open ocean, click a civilian convoy on the chart or inset, or press I for reports. Select the traffic notice to review a ship’s delay. Its timer includes time spent slowing down. Frame places both ships on the chart. Press R to restore your previous chart after inspection. Patrol clears that choice. Follow changes the exterior camera. Choose View formation to see the entire convoy. The banner names the widest pair and points toward Sable from the center. Each ship shows its distance to Sable. G widens the view once and fixes the camera. Press G again to resume tracking. Tracking also resumes when a ship nears the edge, a panel leaves too little room or you leave the view. L hides or restores ship labels. Click a ship label or roster row to inspect its orbit. From a fixed formation, R returns to the saved view if the ships still fit. Drag to orbit, scroll to zoom. V switches to the chart. Space pauses. O toggles the side panel.</p>
+<p>In Open ocean, click a civilian convoy on the chart or inset, or press I for reports. Select the traffic notice to review a ship’s delay. Its timer includes time spent slowing down. Frame places both ships on the chart. Press R to restore your previous chart after inspection. Patrol clears that choice. Follow changes the exterior camera. Choose View formation to see the entire convoy. The horizontal ruler measures the sea at its own row. Labels show speed and distance from Sable. L hides the labels and ruler. The banner names the widest pair and points toward Sable from the center. Each ship shows its distance to Sable. G widens the view once and fixes the camera. Press G again to resume tracking. Tracking also resumes when a ship nears the edge, a panel leaves too little room or you leave the view. L hides or restores ship labels. Click a ship label or roster row to inspect its orbit. From a fixed formation, R returns to the saved view if the ships still fit. Drag to orbit, scroll to zoom. V switches to the chart. Space pauses. O toggles the side panel.</p>
 </details>
 <details><summary>Crew and damage</summary>
 <p>Press C for Combat watch. Choose Manual, Pumps or Patch for the next breach. The order applies once and remains queued outside the station. Drag the camera to take over, or turn Cinematic back on.</p>

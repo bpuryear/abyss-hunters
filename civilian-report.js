@@ -1,3 +1,9 @@
+// A decimal speed of zero must mean the vessel has actually stopped.
+export function civilianSpeed(knots,zero='0.0 kn'){
+  if(knots===0)return zero
+  return knots<.05?'<0.1 kn':knots.toFixed(1)+' kn'
+}
+
 // Copy only the current public readings. A report carries no live references.
 export function civilianReport(s,id){
   const member=s?.battle?.convoy?.members?.find(v=>v.id===id)
@@ -7,7 +13,7 @@ export function civilianReport(s,id){
     id:member.id,name,
     kind:kind==='liner'?'Cargo liner':'Tug',
     job:activity(job,true),
-    speed:speed.toFixed(1)+' kn',
+    speed:civilianSpeed(speed),
     range:(Math.hypot(x-s.x,y-s.y)/1000).toFixed(2)+' km from Sable'
   }
 }

@@ -9,7 +9,7 @@ const errors=[]
 p.on('pageerror',e=>errors.push(e.message))
 p.on('request',r=>{if(/^https?:/.test(r.url()))errors.push('Unexpected external request')})
 try{
-  await p.setContent(await readFile(resolve(process.argv[2]||'../Abyss-Study-0.116.html'),'utf8'),{timeout:120000})
+  await p.setContent(await readFile(resolve(process.argv[2]||'../Abyss-Study-0.117.html'),'utf8'),{timeout:120000})
   const summary=await p.evaluate(()=>({
     chapters:document.querySelectorAll('article').length,
     captures:document.querySelectorAll('figure').length,
@@ -26,10 +26,18 @@ try{
   await p.waitForFunction(()=>document.querySelector('dialog[open] img')?.naturalWidth>0)
   await p.keyboard.press('Escape')
   await p.locator('dialog').waitFor({state:'hidden'})
-  for(const id of ['cold-waters','sea-power','choice','consequence','inspection','watch','return','sailing','after','brief']){
+  for(const id of ['cold-waters','sea-power','scale','choice','consequence','inspection','watch','return','sailing','after','brief']){
     await p.click('nav a[href="#'+id+'"]')
     await p.waitForFunction(key=>document.querySelector('nav a[aria-current]')?.hash==='#'+key,id)
   }
+  await p.click('nav a[href="#scale"]')
+  for(const version of ['old','desktop'])for(const second of ['0','10']){
+    await p.selectOption('#edition',version)
+    await p.selectOption('#second',second)
+    await p.locator('#comparison img').evaluate(e=>e.decode())
+    assert.ok(await p.locator('#comparison img').evaluate((e,path)=>e.naturalWidth>0&&e.src===document.querySelector('figure img[alt="'+path+'"]').src,'../evidence/core117/'+version+'/view-'+second+'.jpg'))
+  }
+  await p.click('nav a[href="#brief"]')
   const download=p.waitForEvent('download')
   await p.click('#brief [download="openings.json"]')
   assert.equal((await download).suggestedFilename(),'openings.json')

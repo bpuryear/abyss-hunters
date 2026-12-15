@@ -1,0 +1,93 @@
+{
+  "sample": "Open ocean 1–96, 60 s intervals through 600 s or game end, no input. Fresh tracking and fixed framing at each sample. Mean sea hull centres.",
+  "views": [
+    {
+      "width": 1024,
+      "height": 390,
+      "left": 300,
+      "right": 290,
+      "mode": "formationFrame",
+      "samples": 952,
+      "oldOverlap": 0,
+      "newOverlap": 0,
+      "rulerOverlap": 0,
+      "distances": {
+        "1000": 952
+      }
+    },
+    {
+      "width": 1024,
+      "height": 390,
+      "left": 300,
+      "right": 290,
+      "mode": "fixedFormation",
+      "samples": 952,
+      "oldOverlap": 0,
+      "newOverlap": 0,
+      "rulerOverlap": 0,
+      "distances": {
+        "1000": 901,
+        "2000": 51
+      }
+    },
+    {
+      "width": 1280,
+      "height": 510,
+      "left": 344,
+      "right": 290,
+      "mode": "formationFrame",
+      "samples": 952,
+      "oldOverlap": 0,
+      "newOverlap": 0,
+      "rulerOverlap": 0,
+      "distances": {
+        "500": 786,
+        "1000": 166
+      }
+    },
+    {
+      "width": 1280,
+      "height": 510,
+      "left": 344,
+      "right": 290,
+      "mode": "fixedFormation",
+      "samples": 952,
+      "oldOverlap": 0,
+      "newOverlap": 0,
+      "rulerOverlap": 0,
+      "distances": {
+        "500": 22,
+        "1000": 930
+      }
+    },
+    {
+      "width": 1920,
+      "height": 860,
+      "left": 400,
+      "right": 290,
+      "mode": "formationFrame",
+      "samples": 952,
+      "oldOverlap": 0,
+      "newOverlap": 0,
+      "rulerOverlap": 0,
+      "distances": {
+        "200": 31,
+        "500": 921
+      }
+    },
+    {
+      "width": 1920,
+      "height": 860,
+      "left": 400,
+      "right": 290,
+      "mode": "fixedFormation",
+      "samples": 952,
+      "oldOverlap": 0,
+      "newOverlap": 0,
+      "rulerOverlap": 0,
+      "distances": {
+        "500": 952
+      }
+    }
+  ]
+}

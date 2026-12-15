@@ -1,4 +1,4 @@
-import {formationFrame,formationPitch,formationExtent} from './formation.js'
+import {seaRuler,formationFrame,formationPitch,formationExtent} from './formation.js'
 import {renderScale} from './graphics.js'
 import {writeSternPath} from './stern.js'
 import {createCurrentTrail} from './current-trail.js'
@@ -1211,6 +1211,7 @@ export function createOcean(canvas){
      origin.y+(focus?.kind==='site'?9:3)+shake*Math.sin(t*61),origin.z-6*Math.cos(focusAngle))
    if(inWake||group)camera.lookAt(origin)
    if(coast?.visible||traffic)camera.updateMatrixWorld()
+   if(group)render.seaRuler?.(seaRuler(camera,depth,w,h,chartWidth,sidebar))
    if(coast?.visible&&!coast.children[0].userData.inView(camera)){
      coast.visible=false
      sky.renderOrder=2

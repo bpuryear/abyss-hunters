@@ -6,7 +6,7 @@ source = Path("docs/gap51")
 chapters = {
     'brief':'Current roadmap','cold-waters':'Cold Waters','sea-power':'Sea Power',
     'interface':'Desktop interface','world':'World and scale','decisions':'Decisions',
-    'choice':'0.116 · Choose patrol','consequence':'0.115 · Consequences','inspection':'0.114 · Live reports','watch':'0.112 · Sealed watch','return':'0.111 · Return pilot','sailing':'0.110 · Open ocean','after':'0.109 · Debrief','crew':'0.108 · Crew drill','exchange':'0.107 · Pilot exchange',
+    'scale':'0.117 · Scale','choice':'0.116 · Choose patrol','consequence':'0.115 · Consequences','inspection':'0.114 · Live reports','watch':'0.112 · Sealed watch','return':'0.111 · Return pilot','sailing':'0.110 · Open ocean','after':'0.109 · Debrief','crew':'0.108 · Crew drill','exchange':'0.107 · Pilot exchange',
     'depth':'0.106 · Depth orders','history':'0.105 · Watch history','slots':'0.104 · Pilot slots',
     'bergen':'0.103 · Bergen','next':'0.102 · Relief','water':'0.102 · Water',
     'dispatch':'0.101 · Orders','priorities':'0.100 · Openings','routing':'0.99 · Routes',
@@ -60,11 +60,15 @@ dialog{background:#102d30;color:white;width:96vw;max-width:1520px;max-height:96v
 dialog::backdrop{background:#061011dd}dialog img{max-height:83vh;object-fit:contain;margin:8px auto 0}
 dialog button{background:#f8f2df;color:#102d30;padding:7px 15px;border:0;margin-right:14px;font:600 14px system-ui;cursor:pointer}
 dialog span{font:14px monospace}
+#comparison{background:#102d30;color:#e4f4f0;max-width:690px;margin:20px 0;padding:14px}
+#comparison label{margin-right:20px;font:15px system-ui}
+#comparison select{font:600 14px system-ui;padding:5px 8px;margin-left:6px}
+#comparison img{margin:12px 0 0;max-width:640px}
 @media print{main{margin:0}dialog{display:none}}
 </style><nav aria-label="Study chapters"><strong>Project Abyss</strong>''']
 for n,(k,v) in enumerate(chapters.items()):
-    if n in (0,6,25):
-        output.append('<small>'+{0:'STUDY · 0.116',6:'PLAYTESTS',25:'EARLIER WORK'}[n]+'</small>')
+    if n in (0,6,26):
+        output.append('<small>'+{0:'STUDY · 0.117',6:'PLAYTESTS',26:'EARLIER WORK'}[n]+'</small>')
     output.append(f'<a href="#{k}">{v}</a>')
 output.append('<a href="#captures">Captures</a></nav><main>')
 for n, (key,title) in enumerate(chapters.items(),1):
@@ -72,17 +76,34 @@ for n, (key,title) in enumerate(chapters.items(),1):
     md = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', link, md)
     rendered = subprocess.check_output(["pandoc","-f","gfm","-t","html5","--id-prefix",key+"-"],input=md,text=True)
     rendered = rendered.replace('href="#'+key+'-', 'href="#')
+    if key=='scale':
+        controls="""<section id="comparison" aria-label="Compare still frames">
+        <label>Labels<select id="edition"><option value="old">0.116</option><option value="desktop">0.117</option></select></label>
+        <label>Clock<select id="second"><option value="0">03:06</option><option value="10">03:16</option></select></label>
+        <img loading="lazy" alt="Formation comparison"></section>"""
+        rendered=rendered.replace('</h1>','</h1>'+controls,1)
     output.append(f'<article id="{key}"><small>ABYSS &nbsp; / &nbsp; {n:02} &nbsp; / &nbsp; {title.upper()}</small>{rendered}</article>')
 output.append('<h1 id="captures">Abyss captures</h1>')
 for path, anchor in images.items():
     data = base64.b64encode((source/path).read_bytes()).decode()
     kind='jpeg' if path.endswith('.jpg') else 'png'
     url=f'data:image/{kind};base64,{data}'
-    if '--linked' in sys.argv and 'core116/' not in path:
+    if '--linked' in sys.argv and 'core117/' not in path:
         url=html.escape(str((source/path).resolve().relative_to(Path.cwd().parent)))
     output.append(f'<figure id="{anchor}"><figcaption>{html.escape(path)} · <a href="#{sources[path]}">{chapters[sources[path]]}</a></figcaption><img loading="lazy" alt="{html.escape(path)}" src="{url}"></figure>')
 output.append('''</main><dialog aria-label="Capture"><button>Close · Esc</button><span></span><img alt="Game capture"></dialog>
 <script>
+const comparison=document.getElementById('comparison')
+function compare(){
+ const version=document.getElementById('edition')
+ const clock=document.getElementById('second')
+ const path='../evidence/core117/'+version.value+'/view-'+clock.value+'.jpg'
+ const image=comparison.querySelector('img')
+ image.src=document.querySelector('figure img[alt="'+path+'"]').src
+ image.alt='Convoy #371 · '+version.selectedOptions[0].text+' at '+clock.selectedOptions[0].text
+}
+comparison.onchange=compare
+compare()
 const viewer=document.querySelector('dialog')
 viewer.querySelector('button').onclick=()=>viewer.close()
 document.querySelectorAll('article a[href^="#frame"]').forEach(link=>{
@@ -114,5 +135,5 @@ highlight()
 page = ''.join(output)
 for target in re.findall('href="#([^"]+)"',page):
     assert f'id="{target}"' in page, target
-Path('../Abyss-Study-0.116.html').write_text(page)
+Path('../Abyss-Study-0.117.html').write_text(page)
 print(len(chapters),"chapters",len(images),"captures")

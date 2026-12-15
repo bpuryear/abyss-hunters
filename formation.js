@@ -77,3 +77,21 @@ export function formationExtent(radius,width,height,offset,fov){
   const far=(radius*sin+12)/(sin-t*cos)
   return 120+Math.hypot(far*(cos+sin*t)-radius*cos,far*t*(width+2*Math.abs(offset))/height)
 }
+
+// North projects horizontally in the convoy view. Intersect a camera ray
+// through the ruler's row with mean sea level. The same projection depth
+// applies to both ends of the ruler, even with a horizontal view offset.
+export function seaRuler(camera,seaLevel,width,height,left,right,row=34){
+  const start=Math.max(width*.46+24,left+8)
+  const available=width-right-8-start
+  if(available<106||height<=row)return null
+  const m=camera.matrixWorld.elements
+  const focal=height*camera.projectionMatrix.elements[5]/2
+  const down=m[9]-(height/2-row)*m[5]/focal
+  const metresPerPixel=(camera.position.y-seaLevel)/(down*focal)
+  if(!(metresPerPixel>0&&Number.isFinite(metresPerPixel)))return null
+  const max=Math.min(160,available-20)*metresPerPixel
+  const unit=10**Math.floor(Math.log10(max))
+  const metres=unit*(max>=5*unit?5:max>=2*unit?2:1)
+  return {x:start+available/2,y:row,pixels:metres/metresPerPixel,metres}
+}
