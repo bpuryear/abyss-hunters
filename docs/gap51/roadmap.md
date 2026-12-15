@@ -2,6 +2,8 @@
 
 Read the [current decision page](brief.md) first. The entries below are historical proposals, in reverse release order. The original 0.51 assessment follows them.
 
+**0.124 · [Shore relief](shore.md)**. The captain can forfeit the assignment and still attempt a return. Test whether players value that outcome. Two different timing rules still won 190 of 192 standard returns.
+
 **0.123 · [The missing choice](helm-choice.md)**. A simple transfer check won 94 of 96 departures. Prioritize a consequential early commitment over more navigation controls.
 
 **0.122 · [Helm](command.md)**. A 16-knot speed order still missed North. An automatic return cleared it. Test whether captains can distinguish traffic closures from their own arrival and whether the automatic order dominates across departures.

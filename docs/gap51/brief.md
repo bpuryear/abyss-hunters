@@ -1,5 +1,7 @@
 # Where Abyss loses the captain
 
+**Test whether saving the boat matters.** In [the new station decision](shore.md), giving up assignment credit sends the short-clearance pilot to cover the watch. An immediate retry may still appeal more. Count voluntary recoveries and replays before extending the campaign. The [repair comparison](../evidence/core124/damage/watch-3.jpg) also shows when stopping would cost the watch.
+
 **The return is too easy to solve with one check.** [A simple rule won 94 of 96 watches and all 96 in a second sample](helm-choice.md). In the [updated comparison](../evidence/core123/choice/compare.jpg), the captain can keep the passage and change the helm. Pause further route expansion. Test decisions before the pilot moves, then try a voluntary handover that trades assignment credit against the safety of the boat.
 
 **Can you tell who has the helm?** Try [the same watch before and after](command.md). The boat misses North even at 16 knots on manual. The [revised warning](../evidence/core122/desk/folded.jpg) made that risk visible. Next, separate traffic time from arrival time and measure whether independent events actually make captains revise their plans.

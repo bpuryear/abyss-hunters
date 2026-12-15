@@ -1,3 +1,4 @@
+import {stationReview} from './station-review.js'
 import {commandWatch} from './command-watch.js'
 import {drawOcean} from './ocean-choice.js'
 import {convoyImpact} from './convoy-impact.js'
@@ -27,7 +28,7 @@ import {record,saveBattle,loadBattle,retryAt,holdDrill,stormDrill,crewDrill} fro
 let inputs=[],replacement=null
 function order(state,key,value){
   const accepted=simulateOrder(state,key,value)
-  if(state?.single&&(!['card','beat','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume'].includes(key)||accepted))record(inputs,state,key,value)
+  if(state?.single&&(!['card','beat','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','handover'].includes(key)||accepted))record(inputs,state,key,value)
   if(['guide','heading','divert'].includes(key))plotting=false
   return accepted
 }
@@ -1121,7 +1122,7 @@ function departure(state=s,journal=inputs){
 function summary(){
   const won=s.result==='win'
   if(s.single){
-    show(won?'Passage cleared':s.battle.duty&&!s.battle.secured&&s.time>=180?'Orders missed':s.hull?'Time expired':'Sable lost',
+    show(s.battle.duty?.returned?'Sable returned':won?'Passage cleared':s.battle.duty&&!s.battle.secured&&s.time>=180?'Orders missed':s.hull?'Time expired':'Sable lost',
       reviewMarkup(s,review,departure())+
       (s.battle.ocean112?'<p class="nextBrief">Keep starting passage, helm and repair detail. Battle starts live. Watch starts paused. Orders at 01:00 set your 03:00 position.</p>':'')+
       '<div class="reviewActions">'+button('replay','Restart from 00:00')+'<button id="retryMoment" disabled title="Select an earlier second to resume before orders at that moment. Your save stays unchanged.">Retry from log</button>'+(s.battle.ocean112?departureButtons():button('shuffleBattle','New conditions'))+button('home','Title screen')+'</div>','')
@@ -1347,9 +1348,9 @@ function singleOrders(){
     <p><strong>${task}</strong></p><p>At 01:00 choose one pilot. North gives shore relief immediately. Outer requires Sable within 900 m of the start at 03:00. If Bergen is late, remain there until she crosses or shore takes over at 04:00.</p>
     <p>${s.battle.duty.mode==='exchange'?'North bookings receive a schedule revision at 02:00. Outer bookings are final.':'Booking sets direct Auto helm and gives up the other passage.'} Set speed to resume after relief. Complete the ${s.goal.hold} s hold by the booked time.</p>`
   if(s.battle.duty)return `<div class="briefLead">${s.battle.rival} · Norwegian Sea <span>${clock(s.time)} / ${clock(s.deadline)}</span></div>
-    <p><strong>${task}</strong></p><p>${s.battle.duty.line!=null&&!s.battle.secured?'Remote watch. Bergen must cross the chart line 500 m north of her departure. If port holds her at 01:00, be beyond 900 m from your own start at 03:00. Otherwise be within 900 m then. If she runs late, stay inside until she crosses or shore relief arrives at 04:00.':s.time<60?'Be within 900 m of the start at 03:00 for handover. Check for revised orders at 01:00.':s.battle.secured?'Station duty complete.':'The ring is centred on your departure position. Your position at exactly 03:00 decides the outcome.'}</p>
+    <p><strong>${task}</strong></p><p>${s.battle.duty.line!=null&&!s.battle.secured?'Remote watch. Bergen must cross the chart line 500 m north of her departure. If port holds her at 01:00, be beyond 900 m from your own start at 03:00. Otherwise be within 900 m then. If she runs late, stay inside until she crosses or shore relief arrives at 04:00.':s.battle.duty.handedAt?'Assignment forfeited. Shore covers the watch.':s.battle.ocean112&&!s.battle.secured?'At 01:00 the port sets your station order. Press W to review the 03:00 check or give up mission credit for shore relief.':s.time<60?'Be within 900 m of the start at 03:00 for handover. Check for revised orders at 01:00.':s.battle.secured?'Station duty complete.':'The ring is centred on your departure position. Your position at exactly 03:00 decides the outcome.'}</p>
     <p>${next} You may change passage.</p>
-    ${s.battle.ocean112?'<p>Return holds · '+pilotTimes(s.battle.traffic)+'. '+(s.battle.transfer?'Fjord arrived alone. The pilot has moved.':s.battle.missedPilot?'Fjord missed the appointment. Holds unchanged.':s.battle.convoy.arrivedAt?'Pilot assignments final.':'Fjord must arrive alone by '+clock(s.battle.convoy.pilotAt)+' to swap holds. A hold in progress is protected.')+' Traffic resets a hold. Compare routes before switching.</p>':''}
+    ${s.battle.ocean112?'<p>Return holds · '+pilotTimes(s.battle.traffic)+'. '+(s.battle.duty.handedAt?'Shore duty prevents pilot transfers.':s.battle.transfer?'Fjord arrived alone. The pilot has moved.':s.battle.missedPilot?'Fjord missed the appointment. Holds unchanged.':s.battle.convoy.arrivedAt?'Pilot assignments final.':'Fjord must arrive alone by '+clock(s.battle.convoy.pilotAt)+' to swap holds. A hold in progress is protected.')+' Traffic resets a hold. Compare routes before switching.</p>':''}
     <p>Auto helm heads straight for the passage. Set speed to zero to wait. Restore speed to leave. N advances to the next report. V changes view.</p>`
   return `<div class="briefLead">Sable · Norwegian Sea · 1987 <span>Clock held · ${clock(s.time)} / ${clock(s.deadline)}</span></div>
 <p><strong>Now · ${task}</strong><br>${next}</p>
@@ -1503,7 +1504,7 @@ const actions={
     if(helm)inputs[0].push(helm)
     if(state.battle.duty){
       paused=true
-      stopReason=state.battle.duty.line!=null?state.battle.report:state.battle.rival+' · Within 900 m at 03:00 · Orders at 01:00'
+      stopReason=state.battle.ocean112?dutyText(state):state.battle.duty.line!=null?state.battle.report:state.battle.rival+' · Within 900 m at 03:00 · Orders at 01:00'
       refresh()
       return
     }
@@ -1821,6 +1822,12 @@ const actions={
   cuts:()=>{prefs.followHits=!prefs.followHits;wakeCamera=prefs.followHits&&!!s.battle.wake?.run;options();refresh()},
   watchEvent:async()=>{
     if(!s?.single)return
+    const review=stationReview(s)
+    if(review){
+      show('Station orders',review.html,'',true)
+      panel.querySelector('[data-act=close]').focus()
+      return
+    }
     const id=eventReadout(s).id
     if(!id)return
     manualCamera()
@@ -1828,6 +1835,24 @@ const actions={
     focusId=id
     if(!external)await actions.external()
     render?.cut();refresh()
+  },
+  stationSpeed:()=>{
+    if(!panel.open||!$('stationReview'))return
+    const review=stationReview(s)
+    if(!review?.change)return
+    cancelSeek()
+    order(s,'speed',review.speed)
+    panel.close()
+    refresh()
+  },
+  handover:()=>{
+    if(!panel.open||!$('stationReview')||!order(s,'handover'))return
+    cancelSeek()
+    paused=true
+    acc=0
+    stopReason=s.battle.report
+    panel.close()
+    refresh()
   },
   switchLane:()=>{
     if(bookingDue(s))return offerPilot()

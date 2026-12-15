@@ -1,0 +1,46 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "d78ca3c985d01ce252ab8aea46a736b034107a3bdb8ce85fe0d6d94633e0a433",
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "first": {
+    "clock": "01:00 / 22:00",
+    "rate": "1",
+    "helm": [
+      "36",
+      "9",
+      "38"
+    ],
+    "event": "RECALL · BEYOND 900 M [W]\n03:00 · 834 m · Miss",
+    "enabled": true,
+    "strip": "RECALL · BEYOND 900 M [W]\n03:00 · 834 m · Miss\nEvent cuts · On\n◆ NORTH · 12 S · STEP 2\nBlocked · 13:22–14:57\nOUTER · 210 S\nCircle clear now\nCompare routes"
+  },
+  "review": "Paused 01:00 · 120 s to check\n\nRecall · Be more than 900 m from the start at 03:00. Missing the check ends the patrol.\n\nEngine order\tEst. 03:00\tCheck\nKeep 9 kn\t834 m\tMiss\nSet 16 kn\t1243 m\tPass\n\nEstimates keep the current helm and assume no further damage.\n\nKeep orders\nSet 16 kn\nRequest shore relief\n\nShore takes the watch immediately. You give up mission credit and can still bring Sable home. Both passages will require 210 seconds clear by 22:00. Helm orders stay in effect.\n\nForfeit assignment and withdraw",
+  "after": {
+    "clock": "01:00 / 22:00",
+    "rate": "1",
+    "helm": [
+      "36",
+      "16",
+      "38"
+    ],
+    "event": "RECALL · BEYOND 900 M [W]\n03:00 · 1243 m · Pass",
+    "enabled": true,
+    "strip": "RECALL · BEYOND 900 M [W]\n03:00 · 1243 m · Pass\nEvent cuts · On\n◆ NORTH · 12 S · STEP 2\nBlocked · 13:22–14:57\nOUTER · 210 S\nCircle clear now\nCompare routes"
+  },
+  "check": {
+    "clock": "03:00 / 22:00",
+    "rate": "32",
+    "helm": [
+      "36",
+      "16",
+      "38"
+    ],
+    "event": "SABLE · MANUAL · 16 KN SET\nNorth · No entry by 22:00",
+    "enabled": false,
+    "strip": "SABLE · MANUAL · 16 KN SET\nNorth · No entry by 22:00\nEvent cuts · On\n◆ NORTH · 12 S\nBlocked · 13:22–14:57\nOUTER · 210 S\nCircle clear now\nCompare routes"
+  }
+}

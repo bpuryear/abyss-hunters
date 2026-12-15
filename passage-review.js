@@ -88,6 +88,7 @@ function crewTable(s,crew){
 }
 
 export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,lossAt,crew}){
+  const showHolds=s.battle.duty?.handedAt||current.required!==alternate.required
   const entryDelta=alternate.eta-current.eta
   const finishDelta=alternate.finish-current.finish
   const compareEntry=Number.isFinite(entryDelta)&&!inside(s)&&alternate.entry!=='On station'
@@ -143,7 +144,7 @@ export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,loss
   const row=(route,label)=>{
     const {lane,entry,late,conflict,hold}=route
     return `<section>
-    <div>${label}${current.required!==alternate.required?' · Hold '+route.required+' s':''}${route===current&&crew.length?'<button data-act="reviewCrew" aria-keyshortcuts="D">Review crew · D</button>':''}</div>
+    <div>${label}${showHolds?' · Hold '+route.required+' s':''}${route===current&&crew.length?'<button data-act="reviewCrew" aria-keyshortcuts="D">Review crew · D</button>':''}</div>
     <strong>${lane.title}<b>${entry==='On station'?'Inside':entry==='No entry'?'No entry':'ETA '+entry}</b></strong>
     <p class="${lane.closed?'late':''}">${lane.text==='Open'?'Traffic clear now':lane.text.replace(' · no convoy',' · no convoy now')}</p>
     ${lane.detail?'<p>'+lane.detail+'</p>':''}
@@ -168,7 +169,7 @@ export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,loss
     ${comparison}
     ${warning}
     <p>${command}${s.battle.waypoint?' · clears W1':''}.</p>
-    <p>${s.battle.secured?'':'Hold locked until objective complete. '}${current.required!==alternate.required?'Holds include entry.':'Hold '+s.goal.hold+'&nbsp;s including entry.'} ${current.revised?(s.battle.ocean112&&s.battle.duty?'Fjord must arrive alone by '+clock(s.battle.convoy.pilotAt)+' to swap holds.':'Fjord’s solo arrival will swap holds unless yours has started.'):'Stripes show traffic. No new damage or delays assumed.'}</p>
+    <p>${s.battle.secured?'':'Hold locked until objective complete. '}${showHolds?'Holds include entry.':'Hold '+s.goal.hold+'&nbsp;s including entry.'} ${current.revised?(s.battle.ocean112&&s.battle.duty?'Fjord must arrive alone by '+clock(s.battle.convoy.pilotAt)+' to swap holds.':'Fjord’s solo arrival will swap holds unless yours has started.'):'Stripes show traffic. No new damage or delays assumed.'}</p>
     <footer class="${alternate.noWindow?'miss':''}"><button data-act="confirmPassage">Switch to ${alternate.lane.title.split(' ')[0]}</button><button data-act="close">Keep course</button></footer>
   </section>`
 }

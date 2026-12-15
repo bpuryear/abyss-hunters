@@ -1,0 +1,34 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "d78ca3c985d01ce252ab8aea46a736b034107a3bdb8ce85fe0d6d94633e0a433",
+  "errors": [],
+  "cases": [
+    {
+      "seed": 3,
+      "clipped": [],
+      "blocked": [],
+      "overflow": [
+        0,
+        0
+      ],
+      "hold": "Recall · beyond 900 m from start at 03:00\nRepair would end 02:15\nNo restart assumed\nCurrent orders · 1459 m · meets order\nRepair now · 722 m · misses order",
+      "crew": "Sable · 01:15\nCrew ready\n2 kits left\nHull 87% · Boat water 0% · dry"
+    },
+    {
+      "seed": 12,
+      "clipped": [],
+      "blocked": [],
+      "overflow": [
+        0,
+        0
+      ],
+      "hold": "Relief · within 900 m from start at 03:00\nRepair would end 02:15\nNo restart assumed\nCurrent orders · 1459 m · misses order\nRepair now · 722 m · meets order",
+      "crew": "Sable · 01:15\nCrew ready\n2 kits left\nHull 87% · Boat water 0% · dry"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "passed": true
+}

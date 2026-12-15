@@ -1,0 +1,81 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "d78ca3c985d01ce252ab8aea46a736b034107a3bdb8ce85fe0d6d94633e0a433",
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "first": {
+    "clock": "02:59 / 22:00",
+    "rate": "1",
+    "helm": [
+      "36",
+      "9",
+      "38"
+    ],
+    "event": "RECALL · BEYOND 900 M [W]\n03:00 · 834 m · Miss",
+    "enabled": true,
+    "strip": "RECALL · BEYOND 900 M [W]\n03:00 · 834 m · Miss\nEvent cuts · On\n◆ NORTH · 12 S · STEP 2\nBlocked · 13:22–14:57\nOUTER · 210 S\nCircle clear now\nCompare routes"
+  },
+  "review": {
+    "focus": "close",
+    "text": "Station orders\nPaused 02:59 · 1 s to check\n\nRecall · Be more than 900 m from the start at 03:00. Missing the check ends the patrol.\n\nEngine order\tEst. 03:00\tCheck\nKeep 9 kn\t834 m\tMiss\nSet 16 kn\t834 m\tMiss\n\nEstimates keep the current helm and assume no further damage.\n\nKeep orders\nSet 16 kn\nRequest shore relief\n\nShore takes the watch immediately. You give up mission credit and can still bring Sable home. Both passages will require 210 seconds clear by 22:00. Helm orders stay in effect.\n\nForfeit assignment and withdraw",
+    "overflow": [
+      0,
+      0
+    ]
+  },
+  "cancelUnchanged": true,
+  "reopened": true,
+  "handover": {
+    "clock": "02:59 / 22:00",
+    "rate": "1",
+    "helm": [
+      "36",
+      "9",
+      "38"
+    ],
+    "event": "SABLE · MANUAL · 9 KN SET\nNorth · No entry by 22:00",
+    "enabled": false,
+    "strip": "SABLE · MANUAL · 9 KN SET\nNorth · No entry by 22:00\nEvent cuts · On\n◆ NORTH · 210 S\nBlocked · 13:22–14:57\nOUTER · 210 S\nCircle clear now\nCompare routes"
+  },
+  "passage": "Paused 02:59 → Limit 22:00\nMANUAL COURSE · HOLD 210 S\nNorth passage\nNo entry\n\nBlocked · 13:22–14:57\n\nNo entry by 22:00 on current orders.\n\nAuto to North · 16 kn\nIf ordered · Hold ends 19:13\nPROPOSED COURSE · HOLD 210 S\nOuter reach\nETA 18:39\n\nCircle clear now\n\nToo late for a full hold\n\nConvoy timing uncertain\n\nSwitch order 16 kn.\n\nHolds include entry. Stripes show traffic. No new damage or delays assumed.\n\nSwitch to Outer\nKeep course",
+  "guide": {
+    "clock": "02:59 / 22:00",
+    "rate": "1",
+    "helm": [
+      "17",
+      "16",
+      "38"
+    ],
+    "event": "SABLE · AUTO · 16 KN SET\nNorth · Est. hold end 19:13",
+    "enabled": false,
+    "strip": "SABLE · AUTO · 16 KN SET\nNorth · Est. hold end 19:13\nEvent cuts · On\n◆ NORTH · 210 S · 15:44\nBlocked · 13:22–14:57\nOUTER · 210 S\nCircle clear now\nCompare routes"
+  },
+  "pastDue": {
+    "clock": "03:01 / 22:00",
+    "rate": "1",
+    "helm": [
+      "17",
+      "16",
+      "38"
+    ],
+    "event": "SABLE · AUTO · 16 KN SET\nNorth · Est. hold end 19:13",
+    "enabled": false,
+    "strip": "SABLE · AUTO · 16 KN SET\nNorth · Est. hold end 19:13\nEvent cuts · On\n◆ NORTH · 210 S · 15:44\nBlocked · 13:22–14:57\nOUTER · 210 S\nCircle clear now\nCompare routes"
+  },
+  "result": "Sable returned\nNORWEGIAN SEA   /   SABLE   /   9 · OPEN OCEAN · SEALED ORDERS · NORTH PASSAGE · STANDARD\n19:13 OF 22:00\n\nFINAL · 19:13 Watch surrendered at 02:59. Sable returned via North passage at 19:13 after a 210 s hold.\n\nN\nNorth passage\n210/210 s\nRadius 330 m\nStart\nEnd\nSelected\nZones\n2 km\nMISSION RECORD\n01   Sealed orders\nSurrendered · 02:59\n02   North passage\nClear · 19:13\nShore pilot on watch\nBoth holds · 210 s\nWATCH LOG\n00:00   Under way\n01:00   Recall · Handover cancelled. Be beyond 900 m from start at 03:00.\n02:59   Watch surrendered to shore pilot · Both holds 210 s\n12:38   Bergen entering Outer reach\n14:35   Convoy traffic clear of Outer reach\n19:13   Sable returned\nSelected · 19:13\n38 m\nWater 0%\nHull clear\nNorth passage · 210/210 s\n‹ Previous event\nNext event ›\n\nKeep starting passage, helm and repair detail. Battle starts live. Watch starts paused. Orders at 01:00 set your 03:00 position.\n\nRestart from 00:00\nRetry from log\nNew battle\nSealed watch\nTitle screen",
+  "retry": {
+    "clock": "02:59 / 22:00",
+    "rate": "1",
+    "helm": [
+      "36",
+      "9",
+      "38"
+    ],
+    "event": "RECALL · BEYOND 900 M [W]\n03:00 · 834 m · Miss",
+    "enabled": true,
+    "strip": "RECALL · BEYOND 900 M [W]\n03:00 · 834 m · Miss\nEvent cuts · On\n◆ NORTH · 12 S · STEP 2\nBlocked · 13:22–14:57\nOUTER · 210 S\nCircle clear now\nCompare routes"
+  }
+}

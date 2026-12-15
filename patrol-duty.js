@@ -45,7 +45,7 @@ function waiting(s){
 
 export function dutyEvent(s){
   const duty=s.battle?.duty
-  if(!duty)return ''
+  if(!duty||duty.handedAt)return ''
   if(duty.mode==='exchange'&&duty.revision){
     if(s.time===120)return duty.revision
     if(s.time===121)return duty.permit==='outer'?'Switched to Outer reach.':'Kept North passage.'
@@ -110,6 +110,7 @@ export function updateDuty(s,report,finish){
 export function dutyText(s){
   const duty=s.battle?.duty
   if(!duty)return ''
+  if(duty.handedAt)return 'Shore took the watch · Hold '+s.goal.name+' for '+s.goal.hold+' s.'
   if(isPilot(duty)&&!duty.permit)return 'Pilot slots · Choose at 01:00 · North 16:45 or Outer 20:15'
   if(s.battle.secured)return 'Return Sable to '+s.goal.name+' · Hold '+s.goal.hold+' s while open.'
   if(s.time>=180&&(!waiting(s)||s.result))return dutyEvent(s)

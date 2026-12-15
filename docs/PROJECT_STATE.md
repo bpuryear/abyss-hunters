@@ -1,5 +1,7 @@
 # Handoff · 14 December 2026
 
+0.124 adds voluntary shore relief in Sealed watch at 01:00–02:59. The v15 journal now accepts handover with a null payload. Older builds reject journals containing this order. In this branch secured means cleared to return. duty.handedAt records forfeiture. duty.returned means Sable made it back despite an assignment loss. [Evidence](gap51/shore.md).
+
 0.123 adds the same-lane Auto action to manual Sealed returns. [Testing](gap51/helm-choice.md) found a simple rule won 94 of 96. Try earlier decisions and voluntary handover next. No simulation or journal changes.
 
 0.122 reuses the Sealed return strip for current orders and a conditional passage forecast. No journal migration. [Command study](gap51/command.md).

@@ -87,8 +87,8 @@ export function holdStatus(s,lane){
 export function updateWatchLine(s,$,act,follow,projection,commandLine){
   const event=commandLine??eventReadout(s)
   const eventButton=act('watchEvent')
-  eventButton.disabled=!event.id
-  eventButton.title=commandLine?'Sable’s current orders and posted hold. Estimates exclude new delays, changes of pilot and damage.':'Watch this event in External (W)'
+  eventButton.disabled=!event.id&&!event.station
+  eventButton.title=event.station?'Review station orders and shore relief (W)':commandLine?'Sable’s current orders and posted hold. Estimates exclude new delays, changes of pilot and damage.':'Watch this event in External (W)'
   for(const tone of ['normal','warning','uncertain','tight']){
     eventButton.classList.toggle('command-'+tone,commandLine?.tone===tone)
   }
@@ -112,7 +112,7 @@ export function updateWatchLine(s,$,act,follow,projection,commandLine){
     const timing=holding?' · '+holdStatus(s,info):arrived?(crossing?' · Inside · '+holdStatus(s,info):' · On station'):projected?(eta?' · ETA '+clock(s.time+eta):' · '+entryText(s,projection)):''
     const locked=chosen&&!s.battle.secured&&!timing&&!via
     el.firstElementChild.textContent=(via?'W1 → ':chosen?'◆ ':'')+(via&&!eta?info.title.split(' ')[0]:info.title)+(locked?' · Hold locked':timing)
-    if(s.battle.traffic.main.hold!==s.battle.traffic.alternate.hold){
+    if(s.battle.duty?.handedAt||s.battle.traffic.main.hold!==s.battle.traffic.alternate.hold){
       const name=info.title.split(' ')[0]
       const duration=s.battle.traffic[lane].hold
       const tail=holding?' · '+s.battle.plan.seconds+'/'+duration+' s':duration+' s'+(projected&&eta?' · '+clock(s.time+eta):locked?' · Step 2':'')

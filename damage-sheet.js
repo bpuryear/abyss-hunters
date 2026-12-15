@@ -1,5 +1,6 @@
 import {repairChoices} from './repair-return.js'
-import {forecast} from './sim.js'
+import {forecast,order} from './sim.js'
+import {stationWatch} from './command-watch.js'
 import {inside} from './battle.js'
 import {blocked} from './traffic.js'
 import {escortAt} from './crossing.js'
@@ -210,9 +211,32 @@ export function repairStop(s){
   return gap
 }
 
+// During the first assignment, repairs change the position checked at
+// 03:00. Simulate the real order without spending a kit or writing the log.
+function stationRepair(s,current){
+  let repair
+  if(!s.repairing&&s.repairs&&(s.hull<100||bays(s.battle.own).length)){
+    const trial=structuredClone(s)
+    order(trial,'repair')
+    if(trial.repairing)repair=stationWatch(trial)
+  }
+  const rule=current.recall?'Recall · beyond 900 m':'Relief · within 900 m'
+  const timing=s.repairing?'Repair ends '+clock(s.time+s.repairing):
+    repair?'Repair would end '+clock(s.time+60):''
+  function position(label,{gap,passes}){
+    const metres=Math.ceil(gap)
+    return `<span class="${passes?'':'short'}">${label} · ${metres} m · ${passes?'meets order':'misses order'}</span>`
+  }
+  const note=s.repairing?'Set speed after repair':repair?'No restart assumed':''
+  return `<div class="sheetHold"><strong>${rule} from start at 03:00</strong><span>${timing}</span><span>${note}</span>
+    <div class="holdRule">${position('Current orders',current)}${repair?position('Repair now',repair):''}</div></div>`
+}
+
 function sheetHold(s){
   const h=holdClock(s)
   if(!h)return ''
+  const station=stationWatch(s)
+  if(station)return stationRepair(s,station)
   const b=s.battle
   const occupied=blocked(s)
   const transit=!b.traffic.diverted&&occupied

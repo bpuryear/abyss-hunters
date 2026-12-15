@@ -1302,3 +1302,18 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 }
 #panel #passageReview .autoRoute button{margin:0;min-height:34px;padding:5px 8px;font-size:14px}
 #passageReview .autoRoute small{grid-column:1/-1;font-size:13px;font-weight:400}
+
+#panel.paper:has(#stationReview){width:480px;padding:20px 24px}
+#stationReview header{font:600 14px var(--mono);color:#475851}
+#panel #stationReview p{margin:12px 0;font-size:16px;line-height:1.35}
+#stationReview table{width:100%;border-collapse:collapse;font:500 15px var(--mono)}
+#stationReview :is(td,th){text-align:right;padding:7px;border-bottom:1px solid #858c80}
+#stationReview th:first-child{text-align:left}
+#stationReview tbody{background:#d9e0d5}
+#stationReview .miss{color:#8f3116;font-weight:700}
+#stationReview footer{display:flex;gap:8px}
+#panel #stationReview button{margin:0;padding:9px;font-size:15px;flex:1}
+#stationReview h3{border-top:1px solid #808579;padding-top:12px;margin:16px 0 0}
+#panel #stationReview [data-act=handover]{background:transparent;color:#762e17;border:1px solid #934427;width:100%}
+#panel #stationReview [data-act=handover]:is(:hover,:focus-visible){background:#762e17;color:white}
+#panel #stationReview footer:not(.viable) [data-act=stationSpeed]:not(:hover,:focus-visible){background:transparent;color:#38463e;border:1px solid #788177}

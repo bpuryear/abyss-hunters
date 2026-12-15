@@ -1,10 +1,30 @@
 import {clock} from './operations.js'
 import {projectHold,passageWindows} from './passage-window.js'
 import {speedLimit} from './speed-limit.js'
+import {forecast} from './sim.js'
+import {recalled} from './patrol-duty.js'
+
+// The duty check uses the position after movement at exactly 03:00.
+// The chart's five-second samples can miss that tick as the clock advances.
+export function stationWatch(s){
+  const b=s.battle
+  if(!s.single||!b?.ocean112||b.duty?.mode!=='sealed'||b.secured||s.result||s.time<60||s.time>=180)return
+  const recall=recalled(s)
+  let gap
+  const projection=forecast(s,false,(t,x,y)=>{
+    if(s.time+t===180)gap=Math.hypot(x-b.duty.x,y-b.duty.y)
+  })
+  const passes=(gap<=900)!==recall
+  const title=(recall?'Recall · Beyond':'Relief · Within')+' 900 m [W]'
+  const text='03:00 · '+Math.ceil(gap)+' m · '+(passes?'Pass':'Miss')
+  return {projection,title,text,tone:passes?'normal':'warning',gap,recall,passes,station:true}
+}
 
 // During a return the camera, report and helm can have three different
 // subjects. This line always follows the controlled boat and current orders.
 export function commandWatch(s){
+  const station=stationWatch(s)
+  if(station)return station
   const b=s.battle
   if(!s.single||!b?.ocean112||b.duty?.mode!=='sealed'||!b.secured||s.result)return
   const schedule=passageWindows(s)

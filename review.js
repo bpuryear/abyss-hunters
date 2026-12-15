@@ -26,6 +26,7 @@ export function reviewFrame(s){
     routeReset:b.holdResetAt===s.time-1,trafficClosed:!!blocked(s),
     ternClosed:escortAt(s,b.traffic.diverted?'alternate':'main'),
     gate:g.name,hold:b.plan.seconds,required:g.hold,passage:returnState(s),secure:b.secured||0,
+    ...(b.duty?.handedAt?{handedAt:b.duty.handedAt,returned:!!b.duty.returned}:{}),
     trend:water.trend,water:m.water&&!water.percent?'<1':water.percent,
     ...(b.lastOwn>=0&&m.rooms?{crew:{active:b.support.active,left:b.support.left,progress:b.support.progress.slice(),rooms:m.rooms.slice()}}:{}),
     patch:b.patch?.finished===s.time,repair:s.repairing,completed:b.support.progress.map((v,i)=>v>0&&supportState(s,i).done),
@@ -33,7 +34,7 @@ export function reviewFrame(s){
     status:s.hull&&water.trend!=='Lost'?water.summary:'Lost',
     outerTraffic:convoyAtOuter(s)?.name,
     convoy:b.missedPilot?.time===s.time?b.missedPilot.message:b.transfer?.time===s.time?b.transfer.message:convoyEvent(b.convoy,s.time),
-    ...(b.duty?{dispatch:dutyEvent(s),stationRange:Math.ceil(Math.hypot(s.x-b.duty.x,s.y-b.duty.y))}:{}),
+    ...(b.duty?{dispatch:b.duty.handedAt?'':dutyEvent(s),stationRange:Math.ceil(Math.hypot(s.x-b.duty.x,s.y-b.duty.y))}:{}),
     incident:incident?incident[0].toUpperCase()+incident.slice(1)+' breach':''}
 }
 
@@ -79,6 +80,13 @@ export function passageWaits(frames){
 
 export function outcomeLine(s,frames){
   const last=frames.at(-1)
+  const duty=s.battle.duty
+  if(duty?.handedAt){
+    const assignment='Watch surrendered at '+clock(duty.handedAt)+'. '
+    if(duty.returned)return assignment+'Sable returned via '+last.gate+' at '+clock(last.time)+' after a '+last.hold+' s hold.'
+    if(!s.hull)return assignment+(last.water===100?'Flooding overwhelmed Sable.':'Sable was lost before returning.')
+    return assignment+'Return failed. '+last.gate+' · '+(last.passage==='Closed'?'closed':last.passage)+'.'
+  }
   if(s.result==='win')return 'Mission complete. Sable cleared '+last.gate+' after '+last.hold+' consecutive seconds.'
   if(!s.hull){
     if(last.incident&&last.water===100)return 'A '+last.incident+' overwhelmed Sable. Water was at '+frames.at(-2).water+'% at '+clock(frames.at(-2).time)+'.'
@@ -95,7 +103,10 @@ export function reviewMarkup(s,frames,departure=''){
   const last=frames.at(-1),won=s.result==='win'
   const b=s.battle
   let detail='<div><span>Repair kits left</span><b>'+s.repairs+'</b></div>'
-  if(b.ocean112&&b.duty){
+  const handed=b.duty?.handedAt
+  if(handed){
+    detail='<div><span>Shore pilot on watch</span><b>Both holds · 210 s</b></div>'
+  }else if(b.ocean112&&b.duty){
     if(b.transfer){
       const prior=b.traffic[last.alternate?'main':'alternate'].hold
       detail='<div><span>Fjord solo · '+clock(b.transfer.time)+'</span><b>Hold '+prior+' → '+last.required+' s</b></div>'
@@ -104,6 +115,8 @@ export function reviewMarkup(s,frames,departure=''){
     }
   }
   const best=frames.reduce((a,f)=>f.alternate===last.alternate&&f.hold>a.hold?f:a,last)
+  const assignment=handed?'Surrendered · '+clock(handed):last.secure?'Complete · '+clock(last.secure):'Incomplete'
+  const passage=won||b.duty?.returned?'Clear · '+clock(last.time):!last.secure?'Locked':'Best hold · '+best.hold+'/'+best.required+' s'
   return `<section id="review">
     <div class="reviewHead">Norwegian Sea &nbsp; / &nbsp; Sable &nbsp; / &nbsp; ${s.battle.c.seed}${departure?' · '+departure:''}<span>${clock(s.time)} of ${clock(s.deadline)}</span></div>
     <p><strong>Final · ${clock(last.time)}</strong> <span id="reason"></span></p>
@@ -112,8 +125,8 @@ export function reviewMarkup(s,frames,departure=''){
       <div class="reviewNotes">
         <h3><span id="recordTitle">Mission record</span><button id="toggleRecord" hidden>Crew record</button></h3>
         <section id="reviewMission">
-        <div><span>01 &nbsp; ${s.battle.rival}</span><b>${last.secure?'Complete · '+clock(last.secure):'Incomplete'}</b></div>
-        <div><span>02 &nbsp; ${last.gate}</span><b>${won?'Clear · '+clock(last.time):!last.secure?'Locked':'Best hold · '+best.hold+'/'+best.required+' s'}</b></div>
+        <div><span>01 &nbsp; ${s.battle.rival}</span><b>${assignment}</b></div>
+        <div><span>02 &nbsp; ${last.gate}</span><b>${passage}</b></div>
         ${detail}
         </section>
         <section id="reviewCrew" hidden></section>
@@ -187,9 +200,11 @@ export function bindReview(panel,frames,retry){
     if(!i)notes.push('Under way')
     if(f.incident)notes.push(f.incident)
     if(f.dispatch)notes.push(f.dispatch)
-    else if(f.secure===f.time&&i)notes.push('Objective complete')
-    // The route is selected between this sample and the next one.
+    else if(!f.handedAt&&f.secure===f.time&&i)notes.push('Objective complete')
+    // Orders are issued after sampling. Jump to the pre-order frame so
+    // retrying the surrender still lets the captain keep the watch.
     const following=frames[i+1]
+    if(following?.handedAt===f.time)notes.push('Watch surrendered to shore pilot · Both holds 210 s')
     notes.push(...crewNotes(prev,f,following))
     const changed=following&&f.alternate!==following.alternate
     if(changed)notes.push('You chose '+following.gate)
@@ -208,7 +223,7 @@ export function bindReview(panel,frames,retry){
     if(prev?.repair===1&&!f.repair&&f.status!=='Lost')notes.push('Repair complete')
     const loss=byIndex.get(i)
     if(loss)notes.push((changed&&loss.route?'':loss.detail+' · ')+loss.seconds+' s lost')
-    if(i===frames.length-1)notes.push(f.status==='Lost'?'Lost':'End')
+    if(i===frames.length-1)notes.push(f.status==='Lost'?'Lost':f.returned?'Sable returned':f.handedAt?'Return failed':'End')
     if(notes.length)events.push({index:i,text:notes.join(' · ')})
   })
   const previous=panel.querySelector('[data-review=previous]'),next=panel.querySelector('[data-review=next]')
@@ -228,7 +243,7 @@ export function bindReview(panel,frames,retry){
   }
   const toggle=get('toggleRecord'),crew=get('reviewCrew'),mission=get('reviewMission')
   const hasCrew=frames.some(f=>f.crew)
-  let showJobs=frames.some(f=>f.crew?.active>=0||f.crew?.progress.some(Boolean))
+  let showJobs=!frames.at(-1).handedAt&&frames.some(f=>f.crew?.active>=0||f.crew?.progress.some(Boolean))
   function recordAt(f){
     if(!hasCrew)return
     toggle.hidden=false
@@ -251,7 +266,7 @@ export function bindReview(panel,frames,retry){
       const button=get('retryMoment')
       button.disabled=i===frames.length-1
       const job=crewOrder(f.crew,frames[i+1]?.crew)
-      button.textContent=button.disabled?'Retry from log':job>=0?'Retry before '+workrooms[job]:'Retry from '+clock(f.time)
+      button.textContent=button.disabled?'Retry from log':frames[i+1]?.handedAt===f.time?'Retry before surrender':job>=0?'Retry before '+workrooms[job]:'Retry from '+clock(f.time)
     }
     slider.value=i
     slider.setAttribute('aria-valuetext',clock(f.time))

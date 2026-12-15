@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.124 · Station orders** · Open ocean → Sealed watch. After dispatch press W to compare engine orders or give the watch to shore. D compares repairing now against continuing. [Results and limits](docs/gap51/shore.md).
+
 **0.123 · Compare routes** · After Sealed orders on manual helm, compare engaging Auto on your passage against changing passages. [Trials and screenshots](docs/gap51/helm-choice.md).
 
 **0.122 · Helm** · After Sealed orders, check the current helm and projected hold while watching another ship. [Four returns from the same position](docs/gap51/command.md).

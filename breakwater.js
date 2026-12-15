@@ -196,6 +196,10 @@ export function runTheatre(s,report,finish,random){
   const contested=s.single&&escortAt(s,b.traffic.diverted?'alternate':'main')
   b.plan.seconds=b.secured&&!contested&&!blocked(s)&&Math.hypot(g.x-s.x,g.y-s.y)<=g.radius?b.plan.seconds+1:0
   s.progress=b.secured ? .5+.5*b.plan.seconds/g.hold : 0
+  if(b.plan.seconds===g.hold&&b.duty?.handedAt){
+    b.duty.returned=true
+    return finish(s,'loss','Sable cleared '+g.name+'. Shore covered the watch. Assignment forfeited.')
+  }
   if(b.plan.seconds===g.hold)return finish(s,'win',b.rival+' objective complete. Sable cleared '+g.name+'.')
   if(s.time>=s.deadline)return finish(s,'loss',b.secured?'Withdrawal window closed.':'Assignment expired.')
 }

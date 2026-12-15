@@ -1846,3 +1846,7 @@ A code reviewer reproduced a below-rounding speed on Puffin at 03:03 in Open oce
 ## 0.123 · Compare routes
 
 [Paired departures, holdout, desktop evidence and limitations](gap51/helm-choice.md). 618 Node tests passed. Production build and offline standalone passed. At 1280 × 720, the first comparison placed Switch under the pointer. On revision a second click at the opener kept the original helm. Reopening and choosing Auto left the Fjord report, fixed camera, pause and 4× setting intact. Chart playback at 32× cleared at 20:56. The initial 94/96 policy was chosen after examining the data. With only the departure range changed it cleared 96/96. The short-hold approach and first minute were scripted. No human trials or M2 measurements.
+
+## 0.124 · Assignment and return
+
+[Sealed watch trials](gap51/shore.md). All 627 Node tests passed. Production build and offline smoke passed. At 1280 × 720, an early engine order met #9 Recall. A separate late run forfeited at 02:59, engaged Auto through Compare routes, cleared at 19:13 and retried successfully before the handover. The guide button was hidden in this chart layout. The initial attempt to use it stalled under the frozen browser clock. Both hold durations now remain visible after forfeiture. The matched #3 and #12 Damage tests verified both projections, clicking Repair and reopening the job. Linux Chromium with a controlled clock. No competitive gameplay or Mac timings.

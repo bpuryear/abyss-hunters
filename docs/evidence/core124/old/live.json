@@ -1,0 +1,22 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "788fd753b346415213c3a2322c9cca77c1c287786a7895eefd671fc5748139de",
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "first": {
+    "clock": "02:59 / 22:00",
+    "rate": "1",
+    "helm": [
+      "36",
+      "9",
+      "38"
+    ],
+    "event": "DUE 03:00 · OUTSIDE 900 M\n829 m from start",
+    "enabled": false,
+    "strip": "DUE 03:00 · OUTSIDE 900 M\n829 m from start\nEvent cuts · On\n◆ NORTH · 12 S · STEP 2\nBlocked · 13:22–14:57\nOUTER · 210 S\nCircle clear now\nCompare routes"
+  },
+  "result": "Orders missed\nNORWEGIAN SEA   /   SABLE   /   9 · OPEN OCEAN · SEALED ORDERS · NORTH PASSAGE · STANDARD\n03:00 OF 22:00\n\nFINAL · 03:00 Recall missed. Sable was still within 900 m of start at 03:00. Distance 834 m.\n\nN\nStart\nEnd\nSelected\n900 m\n500 m\nMISSION RECORD\n01   Sealed orders\nIncomplete\n02   North passage\nLocked\nRepair kits left\n2\nWATCH LOG\n00:00   Under way\n01:00   Recall · Handover cancelled. Be beyond 900 m from start at 03:00.\n03:00   Recall missed. Sable was still within 900 m of start at 03:00. · End\nSelected · 03:00\n38 m\nWater 0%\nHull clear\n834 m from start\n‹ Previous event\nNext event ›\n\nKeep starting passage, helm and repair detail. Battle starts live. Watch starts paused. Orders at 01:00 set your 03:00 position.\n\nRestart from 00:00\nRetry from log\nNew battle\nSealed watch\nTitle screen"
+}

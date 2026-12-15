@@ -98,6 +98,18 @@ function offerRescue(s) {
 }
 
 export function order(s,key,value) {
+  if(key==='handover'){
+    const b=s.battle
+    if(s.result||!s.single||!b?.ocean112||b.duty?.mode!=='sealed'||b.secured||s.time<60||s.time>=180)return false
+    // Release the boat for withdrawal. The short-clearance team takes
+    // the watch instead. Neither lane can regain that team from Fjord.
+    b.duty.handedAt=b.secured=s.time
+    const hold=Math.max(b.traffic.main.hold,b.traffic.alternate.hold)
+    b.traffic.main.hold=b.traffic.alternate.hold=b.plan.stops[0].hold=s.goal.hold=hold
+    b.report='Shore took the watch. Assignment forfeited. Both holds '+hold+' s.'
+    report(s,b.report)
+    return true
+  }
   if(key==='northSlot'||key==='outerSlot')return bookPassage(s,key,order,report)
   if(isPilot(s.battle?.duty)){
     if(key==='divert'&&s.battle.duty.permit)return false
