@@ -1,0 +1,289 @@
+{
+  "source": "Sealed drawDeparture xorshift32 0x142c0ffe",
+  "draws": 128,
+  "excludedRecalls": 66,
+  "method": "Auto 16 kn to posted short lane, stop on relief at 01:00. At 03:00 choose earlier 16 kn estimate per departure time, North on ties. Leave now or take pilot and sail at 05:15. Same lane in both speed trials. Fixed orders 16 kn once. Variable starts at 20 kn and checks displayed heat every five seconds while Auto is active. Drop to 16 kn at 80% or above and restore 20 kn at 15% or below. Commands count explicit speed orders from departure, including the first. Positive seconds saved favor variable.",
+  "limitations": "Scripted relief only. No later route changes. Repeated speed orders assume prompt responses. Both arms use the same departure seeds. No player workload or preference measurement.",
+  "leave": {
+    "count": 62,
+    "fixed": {
+      "wins": 47,
+      "trips": 0,
+      "commands": 62,
+      "maxCommands": 1
+    },
+    "variable": {
+      "wins": 57,
+      "trips": 0,
+      "commands": 1128,
+      "maxCommands": 21
+    },
+    "both": 47,
+    "neither": 5,
+    "variableOnly": [
+      {
+        "seed": 663057795,
+        "lane": "north",
+        "fixed": {
+          "win": false,
+          "time": 1320,
+          "commands": 1,
+          "trips": 0
+        },
+        "variable": {
+          "win": true,
+          "time": 1249,
+          "commands": 19,
+          "trips": 0
+        }
+      },
+      {
+        "seed": 2042847309,
+        "lane": "north",
+        "fixed": {
+          "win": false,
+          "time": 1320,
+          "commands": 1,
+          "trips": 0
+        },
+        "variable": {
+          "win": true,
+          "time": 1266,
+          "commands": 19,
+          "trips": 0
+        }
+      },
+      {
+        "seed": 1501171707,
+        "lane": "north",
+        "fixed": {
+          "win": false,
+          "time": 1320,
+          "commands": 1,
+          "trips": 0
+        },
+        "variable": {
+          "win": true,
+          "time": 1303,
+          "commands": 20,
+          "trips": 0
+        }
+      },
+      {
+        "seed": 2848131129,
+        "lane": "north",
+        "fixed": {
+          "win": false,
+          "time": 1320,
+          "commands": 1,
+          "trips": 0
+        },
+        "variable": {
+          "win": true,
+          "time": 1249,
+          "commands": 19,
+          "trips": 0
+        }
+      },
+      {
+        "seed": 1755520431,
+        "lane": "north",
+        "fixed": {
+          "win": false,
+          "time": 1320,
+          "commands": 1,
+          "trips": 0
+        },
+        "variable": {
+          "win": true,
+          "time": 1249,
+          "commands": 19,
+          "trips": 0
+        }
+      },
+      {
+        "seed": 1040124609,
+        "lane": "north",
+        "fixed": {
+          "win": false,
+          "time": 1320,
+          "commands": 1,
+          "trips": 0
+        },
+        "variable": {
+          "win": true,
+          "time": 1249,
+          "commands": 19,
+          "trips": 0
+        }
+      },
+      {
+        "seed": 1857263301,
+        "lane": "outer",
+        "fixed": {
+          "win": false,
+          "time": 1320,
+          "commands": 1,
+          "trips": 0
+        },
+        "variable": {
+          "win": true,
+          "time": 1281,
+          "commands": 19,
+          "trips": 0
+        }
+      },
+      {
+        "seed": 1279058829,
+        "lane": "outer",
+        "fixed": {
+          "win": false,
+          "time": 1320,
+          "commands": 1,
+          "trips": 0
+        },
+        "variable": {
+          "win": true,
+          "time": 1284,
+          "commands": 20,
+          "trips": 0
+        }
+      },
+      {
+        "seed": 3094516437,
+        "lane": "north",
+        "fixed": {
+          "win": false,
+          "time": 1320,
+          "commands": 1,
+          "trips": 0
+        },
+        "variable": {
+          "win": true,
+          "time": 1305,
+          "commands": 20,
+          "trips": 0
+        }
+      },
+      {
+        "seed": 2080609491,
+        "lane": "north",
+        "fixed": {
+          "win": false,
+          "time": 1320,
+          "commands": 1,
+          "trips": 0
+        },
+        "variable": {
+          "win": true,
+          "time": 1308,
+          "commands": 20,
+          "trips": 0
+        }
+      }
+    ],
+    "fixedOnly": [],
+    "secondsSavedOnJointWins": 3195
+  },
+  "board": {
+    "count": 62,
+    "fixed": {
+      "wins": 57,
+      "trips": 0,
+      "commands": 62,
+      "maxCommands": 1
+    },
+    "variable": {
+      "wins": 62,
+      "trips": 0,
+      "commands": 1058,
+      "maxCommands": 21
+    },
+    "both": 57,
+    "neither": 0,
+    "variableOnly": [
+      {
+        "seed": 1501171707,
+        "lane": "north",
+        "fixed": {
+          "win": false,
+          "time": 1320,
+          "commands": 1,
+          "trips": 0
+        },
+        "variable": {
+          "win": true,
+          "time": 1240,
+          "commands": 20,
+          "trips": 0
+        }
+      },
+      {
+        "seed": 2060025492,
+        "lane": "north",
+        "fixed": {
+          "win": false,
+          "time": 1320,
+          "commands": 1,
+          "trips": 0
+        },
+        "variable": {
+          "win": true,
+          "time": 1261,
+          "commands": 21,
+          "trips": 0
+        }
+      },
+      {
+        "seed": 1279058829,
+        "lane": "outer",
+        "fixed": {
+          "win": false,
+          "time": 1320,
+          "commands": 1,
+          "trips": 0
+        },
+        "variable": {
+          "win": true,
+          "time": 1221,
+          "commands": 20,
+          "trips": 0
+        }
+      },
+      {
+        "seed": 2759857869,
+        "lane": "north",
+        "fixed": {
+          "win": false,
+          "time": 1320,
+          "commands": 1,
+          "trips": 0
+        },
+        "variable": {
+          "win": true,
+          "time": 1271,
+          "commands": 21,
+          "trips": 0
+        }
+      },
+      {
+        "seed": 3094516437,
+        "lane": "outer",
+        "fixed": {
+          "win": false,
+          "time": 1320,
+          "commands": 1,
+          "trips": 0
+        },
+        "variable": {
+          "win": true,
+          "time": 1224,
+          "commands": 20,
+          "trips": 0
+        }
+      }
+    ],
+    "fixedOnly": [],
+    "secondsSavedOnJointWins": 4828
+  }
+}

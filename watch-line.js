@@ -84,7 +84,7 @@ export function holdStatus(s,lane){
   return 'Hold '+s.battle.plan.seconds+'/'+s.goal.hold+' s'
 }
 
-export function updateWatchLine(s,$,act,follow,projection,commandLine){
+export function updateWatchLine(s,$,act,follow,projection,commandLine,reset){
   const event=commandLine??eventReadout(s)
   const eventButton=act('watchEvent')
   eventButton.disabled=!event.id&&!event.station
@@ -132,6 +132,17 @@ export function updateWatchLine(s,$,act,follow,projection,commandLine){
     el.lastElementChild.textContent=status
     el.lastElementChild.title=conflict&&!info.closed?
       info.text+'. '+conflict+'. Transit clears at '+clock(s.battle.traffic.opens)+'.':info.detail?'Bergen · '+info.detail+'. Direction reflects the last second of travel.':''
+    const lost=reset?.lane===lane&&!short
+    el.classList.toggle('holdReset',lost)
+    if(lost){
+      const name=info.title.split(' ')[0]
+      const need=s.battle.traffic[lane].hold
+      el.firstElementChild.textContent=(chosen?'◆ ':'')+name+' · '+reset.seconds+' s lost · '+(reset.route?'Route change':'Need '+need+' s')
+      if(chosen&&!reset.route&&!info.closed&&!conflict&&!info.inbound&&!inside(s)){
+        el.lastElementChild.textContent='Left circle · Return to restart'
+      }
+      el.firstElementChild.title=clock(reset.time)+' · '+reset.detail+'. Hold '+name+' for '+need+' uninterrupted seconds.'
+    }
     el.classList.toggle('via',!!via)
     el.classList.toggle('closed',!!info.closed)
     el.classList.toggle('inbound',!info.closed&&(!!info.inbound||!!conflict))

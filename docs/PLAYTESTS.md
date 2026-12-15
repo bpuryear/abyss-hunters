@@ -1956,3 +1956,9 @@ Chromium restored a stopped 03:00 relief watch, opened W, accepted the pilot, pa
 ## 0.141 · Forecast versus finish
 
 [Evidence and criticisms](gap51/speed.md). Corrected premature course changes in the delayed forecast. All 1,392 physical entry checks matched, including no-entry outcomes. Cooling occurred in all 928 above-cruise trials. 661 Node tests passed. The standalone ran without external requests. Closing and reopening the estimate preserved stopped orders at 1280 and 1920. The 1280 run checked North’s original 22:51 and 21:48 estimates against a 21:48 finish with the pilot. Linux software rendering gives no M2 performance result.
+
+## 0.142 · A hold interrupted
+
+[Study, raw runs and limitations](gap51/reset.md). The 0.141 title showed the requirement alone. The new strip preserved five lost seconds through the Bergen closure and returned to 1/210 at 18:06. Kept Outer to 21:35 on both desktop sizes. Switching to North on the 1280 run left Sable 2,706 m outside at the deadline. No reported overflow. The first retry test incorrectly requested retry during play. Re-ran after finishing, which verified that retry removes the same-second diversion and keeps the prior five seconds. 664 tests passed. Standalone passed offline. Internal readers correctly interpreted the new quantity. Human transfer across encounters remains open.
+
+A second simulation probe used 128 new Sealed starts. Among 62 eligible, the variable-speed policy won all boarding cases at a cost of 1,058 orders. Immediate departure won 57 with the same policy family. Test a limited number of changes against the repetitive policy before changing drive rules.

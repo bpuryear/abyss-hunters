@@ -1,0 +1,46 @@
+{
+  "baseline": true,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "raw": "[15,15,1009,[[0,\"ocean112\",1,\"auto\"],[0,\"speed\",16],[180,\"speed\",16]],2718136194]",
+  "sha256": "82bf60d9b1da61ef5df9e35e803888de4616927dfe17ce23f93c351438bcc021",
+  "browser": "156.0.8078.79",
+  "steps": [
+    {
+      "name": "before",
+      "clock": "16:49 / 22:00",
+      "lane": "◆ OUTER · 5/210 S\nClear now · Bergen approaching",
+      "overflow": []
+    },
+    {
+      "name": "reset",
+      "clock": "16:50 / 22:00",
+      "lane": "◆ OUTER · 210 S\nConvoy · Bergen in circle",
+      "overflow": []
+    },
+    {
+      "name": "routes",
+      "clock": "16:50 / 22:00",
+      "lane": "◆ OUTER · 210 S\nConvoy · Bergen in circle",
+      "panel": "Compare passages\nPaused 16:50 → Limit 22:00\nMANUAL COURSE · HOLD 210 S\nOuter reach\nInside\n\nConvoy · Bergen in circle\n\nHold blocked\n\nConvoy est. now–18:06\n\n◆ Hold ends 21:35 · 25 s spare\n\nPROPOSED COURSE · HOLD 12 S\nNorth passage\nNo ETA\n\nTraffic clear now\n\nNo entry by 22:00 if switched.\n\nSwitch order 16 kn.\n\nHolds include entry. Stripes show traffic. No new damage or delays assumed.\n\nEsc keeps paused\nSwitch to North\nKeep course",
+      "overflow": []
+    },
+    {
+      "name": "resumed",
+      "clock": "18:06 / 22:00",
+      "lane": "◆ OUTER · 1/210 S\nClear now · Bergen moving away",
+      "overflow": []
+    },
+    {
+      "name": "end",
+      "clock": "21:35 / 22:00",
+      "lane": "◆ OUTER · 210/210 S\nClear now · Bergen moving away",
+      "panel": "Passage cleared\nNORWEGIAN SEA   /   SABLE   /   15 · OPEN OCEAN · SEALED ORDERS · OUTER REACH · STANDARD\n21:35 OF 22:00\n\nFINAL · 21:35 Mission complete. Sable cleared Outer reach after 210 consecutive seconds.\n\nN\nOuter reach\n210/210 s\nRadius 290 m\nStart\nEnd\nSelected\nZones\n2 km\nMISSION RECORD\n01   Sealed orders\nComplete · 03:00\n02   Outer reach\nClear · 21:35\nFjord solo · 10:43\nOuter reach · 12 → 210 s\nWATCH LOG\nReview 1m 16s wait ›\n00:00   Under way\n01:00   Recall · Handover cancelled. Be beyond 900 m from start at 03:00.\n03:00   Recall acknowledged · Return via Outer reach.\n03:20   Bergen reports engine trouble.\n04:21   Fjord leaves for pilot · Puffin stays with Bergen.\n06:24   Bergen reports engine trouble cleared.\n10:43   Fjord arrived · Pilot moved · North 210 → 12 s · Outer 12 → 210 s\n16:50   Bergen entering Outer reach · Inside closed Outer reach · 1m 16s · Bergen in passage · 5 s lost\n18:06   Convoy traffic clear of Outer reach · Outer reach reopened\n21:35   End\n16:50 · 5 s of hold lost\nOuter reach · Bergen in passage\nReplay from 16:45\nSelected · 21:35\n38 m\nWater 0%\nHull clear\nOuter reach · 210/210 s\n‹ Previous event\nNext event ›\n\nKeep starting passage, helm and repair detail. Battle starts live. Watch starts paused. Orders at 01:00 set your 03:00 position.\n\nRestart from 00:00\nRetry from log\nNew battle\nSealed watch\nTitle screen",
+      "overflow": []
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

@@ -9,7 +9,7 @@ const errors=[]
 p.on('pageerror',e=>errors.push(e.message))
 p.on('request',r=>{if(/^https?:/.test(r.url()))errors.push('Unexpected external request')})
 try{
-  await p.setContent(await readFile(resolve(process.argv[2]||'../Abyss-Study-0.139.html'),'utf8'),{timeout:120000})
+  await p.setContent(await readFile(resolve(process.argv[2]||'../Abyss-Study-0.142.html'),'utf8'),{timeout:120000})
   const summary=await p.evaluate(()=>({
     chapters:document.querySelectorAll('article').length,
     captures:document.querySelectorAll('figure').length,
@@ -27,7 +27,7 @@ try{
   await p.waitForFunction(()=>document.querySelector('dialog[open] img')?.naturalWidth>0)
   await p.keyboard.press('Escape')
   await p.locator('dialog').waitFor({state:'hidden'})
-  for(const id of ['cold-waters','sea-power','launch-menu','drift','fresh-watches','pilot-choice','crew-window','gale-dispatch','appointment','cost','prior','sable','framing','inspect-routes','traffic-time','launch','steady-helm','shore','helm-choice','command','gale','repair','scale','choice','consequence','inspection','watch','return','sailing','after','brief']){
+  for(const id of ['cold-waters','sea-power','reset','speed','boarding','launch-menu','drift','fresh-watches','pilot-choice','crew-window','gale-dispatch','appointment','cost','prior','sable','framing','inspect-routes','traffic-time','launch','steady-helm','shore','helm-choice','command','gale','repair','scale','choice','consequence','inspection','watch','return','sailing','after','brief']){
     await p.click('nav a[href="#'+id+'"]')
     await p.waitForFunction(key=>document.querySelector('nav a[aria-current]')?.hash==='#'+key,id)
   }

@@ -6,6 +6,7 @@ source = Path("docs/gap51")
 chapters = {
     'brief':'Current roadmap','cold-waters':'Cold Waters','sea-power':'Sea Power',
     'interface':'Desktop interface','world':'World and scale','decisions':'Decisions',
+    'reset':'0.142 · Lost hold time','speed':'0.141 · Speed orders','boarding':'0.140 · Relief pilot',
     'launch-menu':'0.139 · Opening orders','drift':'0.138 · Underwater','fresh-watches':'0.137 · Fresh watches','pilot-choice':'0.136 · Pilot transfer','inspection':'0.135 · Live reports',
     'crew-window':'0.134 · Crew time','gale-dispatch':'0.133 · Gale dispatch','appointment':'0.132 · A different appointment','cost':'0.131 · Frame cost','sable':'0.130 · Sable','framing':'0.129 · Underwater framing','inspect-routes':'0.128 · Inspect routes','traffic-time':'0.127 · Passage timing','launch':'0.126 · First departure','steady-helm':'0.125 · Helm orders','shore':'0.124 · Shore relief','helm-choice':'0.123 · Compare routes','command':'0.122 · Helm','gale':'0.121 · Gale','repair':'0.120 · Repair run','scale':'0.118 · Scale','choice':'0.116 · Choose patrol','consequence':'0.115 · Consequences','watch':'0.112 · Sealed watch','return':'0.111 · Return pilot','sailing':'0.110 · Open ocean','after':'0.109 · Debrief','crew':'0.108 · Crew drill','exchange':'0.107 · Pilot exchange',
     'depth':'0.106 · Depth orders','history':'0.105 · Watch history','slots':'0.104 · Pilot slots',
@@ -68,8 +69,8 @@ dialog span{font:14px monospace}
 @media print{main{margin:0}dialog{display:none}}
 </style><nav aria-label="Study chapters"><strong>Project Abyss</strong>''']
 for n,(k,v) in enumerate(chapters.items()):
-    if n in (0,6,45):
-        output.append('<small>'+{0:'STUDY · 0.139',6:'PLAYTESTS',45:'EARLIER WORK'}[n]+'</small>')
+    if n in (0,6,48):
+        output.append('<small>'+{0:'STUDY · 0.142',6:'PLAYTESTS',48:'EARLIER WORK'}[n]+'</small>')
     output.append(f'<a href="#{k}">{v}</a>')
 output.append('<a href="#captures">Captures</a></nav><main>')
 for n, (key,title) in enumerate(chapters.items(),1):
@@ -92,11 +93,13 @@ for n, (key,title) in enumerate(chapters.items(),1):
     output.append(f'<article id="{key}"><small>ABYSS &nbsp; / &nbsp; {n:02} &nbsp; / &nbsp; {title.upper()}</small>{rendered}</article>')
 output.append('<h1 id="captures">Abyss captures</h1>')
 for path, anchor in images.items():
-    data = base64.b64encode((source/path).read_bytes()).decode()
-    kind='jpeg' if path.endswith('.jpg') else 'png'
-    url=f'data:image/{kind};base64,{data}'
-    if '--linked' in sys.argv and 'core138/' not in path and 'core139/' not in path and 'core117/' not in path and 'core118/' not in path:
+    embed=any(f'core{n}/' in path for n in (117,118,138,139,140,141,142))
+    if '--linked' in sys.argv and not embed:
         url=html.escape(str((source/path).resolve().relative_to(Path.cwd().parent)))
+    else:
+        data=base64.b64encode((source/path).read_bytes()).decode()
+        kind='jpeg' if path.endswith('.jpg') else 'png'
+        url=f'data:image/{kind};base64,{data}'
     output.append(f'<figure id="{anchor}"><figcaption>{html.escape(path)} · <a href="#{sources[path]}">{chapters[sources[path]]}</a></figcaption><img loading="lazy" alt="{html.escape(path)}" src="{url}"></figure>')
 output.append('''</main><dialog aria-label="Capture"><button>Close · Esc</button><span></span><img alt="Game capture"></dialog>
 <script>
@@ -143,5 +146,5 @@ highlight()
 page = ''.join(output)
 for target in re.findall('href="#([^"]+)"',page):
     assert f'id="{target}"' in page, target
-Path('../Abyss-Study-0.139.html').write_text(page)
+Path('../Abyss-Study-0.142.html').write_text(page)
 print(len(chapters),"chapters",len(images),"captures")

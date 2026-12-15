@@ -36,7 +36,7 @@ function order(state,key,value){
   if(['guide','heading','divert'].includes(key))plotting=false
   return accepted
 }
-import {returnState,outcomeLine,reviewFrame,reviewMarkup,bindReview} from './review.js'
+import {recentHoldLoss,returnState,outcomeLine,reviewFrame,reviewMarkup,bindReview} from './review.js'
 import {bergenNear,transitConflict} from './traffic.js'
 import {planView} from './interior-plan.js'
 import {suspended,floodRisk,supportState,workrooms} from './support.js'
@@ -987,7 +987,7 @@ function refresh(){
     act('convoyReport').hidden=!s.battle.convoy||plotting||incident||!$('plotNotice').hidden
     $('plotNotice').textContent=warnings.join(' / ')
     if(plotting)$('hintText').textContent=plotError||(s.battle.bluewater?'Click to preview W1':'Click to set W1')+' · Drag to pan · Esc cancels'
-    updateWatchLine(s,$,act,prefs.followHits,projection,commandLine)
+    updateWatchLine(s,$,act,prefs.followHits,projection,commandLine,recentHoldLoss(s,review))
     const routeButton=act('changeLane')
     const preview=needsPassageReview(s)&&!isPilot(s.battle.duty)
     routeButton.textContent=preview?(plotting||s.repairing?'Compare routes':'Compare routes [Q]'):'Switch passage'
@@ -1963,7 +1963,7 @@ const actions={
     if(!needsPassageReview(s)){order(s,'divert');refresh();return}
     const comparison=comparePassages(s)
     if(!comparison)return
-    show('Compare passages',passageMarkup(s,comparison,{paused,seeking,rate}),'')
+    show('Compare passages',passageMarkup(s,comparison,{paused,seeking,rate,reset:recentHoldLoss(s,review)}),'')
     $('passageReview').draft={goal:comparison.goal,current:comparison.current.projection,waypoint:null,proposed:comparison.alternate.projection}
     refresh()
     const title=panel.querySelector('h2')

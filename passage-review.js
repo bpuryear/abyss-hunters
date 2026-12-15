@@ -91,7 +91,7 @@ function crewTable(s,crew){
     Pump cap ${pumpLimit} kn. <b>${repair}</b></figure>`
 }
 
-export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,lossAt,crew},{paused=true,seeking=false,rate=1}={}){
+export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,lossAt,crew},{paused=true,seeking=false,rate=1,reset}={}){
   const showHolds=s.battle.duty?.handedAt||current.required!==alternate.required
   const entryDelta=alternate.eta-current.eta
   const finishDelta=alternate.finish-current.finish
@@ -191,6 +191,7 @@ export function passageMarkup(s,{current,alternate,auto,speed,heading,limit,loss
   const resume=paused?'Esc keeps paused':seeking?'Esc resumes Next event':'Esc resumes '+rate+'×'
   return `<section id="passageReview">
     <header>Paused ${clock(s.time)} → Limit ${clock(s.deadline)}${held?' · mm:ss':''}${cap}</header>
+    ${reset?`<p class="holdCost">${clock(reset.time)} · ${reset.gate} · ${reset.seconds} s lost<br>${reset.detail}. ${reset.route||s.goal.name!==reset.gate?'':'Stay inside for '+s.goal.hold+' uninterrupted seconds once clear.'}</p>`:''}
     ${lossAt?'<p class="late">Flooding · loss at '+clock(lossAt)+' on current orders.</p>':''}
     ${row(current,s.battle.guided?'Current course':'Manual course')}
     ${row(alternate,'Proposed course')}

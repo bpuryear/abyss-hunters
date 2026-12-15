@@ -72,6 +72,33 @@ export function holdLosses(frames){
   return losses
 }
 
+// Commands at the current timestamp follow its saved sample. Include a
+// temporary endpoint so a paused diversion is visible before the next tick.
+export function recentHoldLoss(s,frames){
+  const b=s.battle,last=frames.at(-1)
+  if(!last||s.result||!b?.secured||b.plan.seconds)return
+  const pending=b.holdResetAt===s.time&&last.hold
+  let prev=last,now
+  if(pending){
+    now={...last,routeReset:true,alternate:!!b.traffic.diverted,gate:s.goal.name,hold:0}
+  }else{
+    // Compressed play and restores may skip every intermediate render.
+    let i=frames.length-2
+    while(i>=0&&!frames[i].hold)i--
+    if(i<0)return
+    prev=frames[i]
+    now=frames[i+1]
+  }
+  const loss=holdLosses([prev,now])[0]
+  if(!loss)return
+  const time=loss.route?prev.time:now.time
+  const lane=prev.alternate?'alternate':'main'
+  // Keep a closure visible while waiting. A route change or departure
+  // from the circle should not displace navigation cues indefinitely.
+  if(s.time-time>30&&(loss.route||s.goal.name!==loss.gate||now.passage!=='Closed'||last.passage!=='Closed'))return
+  return {time,lane,detail:loss.detail,seconds:loss.seconds,gate:loss.gate,route:loss.route}
+}
+
 // Review frames sample the end of each second, including the final tick.
 // A closed passage on the other side of the map is not time spent waiting.
 export function passageWaits(frames){

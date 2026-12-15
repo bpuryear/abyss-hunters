@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+0.142 explains lost progress in the live passage strip and Q. [Outcomes](gap51/reset.md). Heat-based cycling with the pilot won all 62 eligible fresh trials. Test a few deliberate speed orders, compare total input burden and check new players’ ability to recover after an interruption.
+
 0.141 adds comparative station speed estimates and a 16 kn debrief reference. [Speed sweep](gap51/speed.md). Next test changing speed and early reassessment on new departures. No direct competitive play or hardware timing result.
 
 0.140 adds an optional pilot at 03:00 for stopped Sealed relief watches. [Comparison](gap51/boarding.md). Opt-in only, v15 replay tests. Estimates separate both choices but a simple rule still wins 56 of 58 checks. Test other speeds and comprehension before broadening.

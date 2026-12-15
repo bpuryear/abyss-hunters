@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.142 · Lost hold time** · In Sealed watch 15 keep Outer at 16 kn. At 16:50 press Q to compare routes. [Browser results and variable speed study](docs/gap51/reset.md).
+
 **0.141 · Station estimates** · W at 03:00 on a stopped Sealed relief watch shows six speeds on two passages. [Try the comparison](docs/gap51/speed.md).
 
 **0.140 · Relief pilot** · Scenario setup → Open ocean → Sealed watch → 652733259 → Outer reach. Auto 16 kn, stop at 01:00, W at 03:00. [Two choices and outcomes](docs/gap51/boarding.md).
