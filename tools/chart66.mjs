@@ -65,7 +65,7 @@ async function shot(name,target){
   const digest=createHash('sha256').update(png).digest('hex')
   summary.steps.push({width,height,name,time:target,map:await p.locator('#map').boundingBox(),...details,digest})
   console.log(width,name,details.labels.length,details.labels.map(d=>d.text).filter(t=>/^SABLE/i.test(t)),details.controls.filter(c=>!c.visible))
-  assert.ok(details.controls.some(c=>c.action==='hulls'&&c.visible&&/Hull scale/i.test(c.label)))
+  assert.ok(details.controls.some(c=>c.action==='hulls'&&c.visible&&/Close-up/i.test(c.label)))
   assert.ok(details.labels.length,'No map text')
   return details
 }

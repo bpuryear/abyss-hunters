@@ -588,7 +588,7 @@ export function moveProjection(boat){
   if(boat.battle?.pressure)return applyPressure(boat)
 }
 
-export function forecast(s,previewPatch=false,samplePosition,restartSpeed,resumeAt){
+export function forecast(s,previewPatch=false,samplePosition,restartSpeed,resumeAt,sampleBoat,maxSeconds=Infinity){
   const b=s.battle,boat=projectedBoat(s)
   if(previewPatch&&b){
     boat.battle.support=b.support
@@ -596,7 +596,7 @@ export function forecast(s,previewPatch=false,samplePosition,restartSpeed,resume
   }
   const points=[]
   let warning,arrival,trip,waypointArrival,wideBy,stop,interruption
-  const horizon=b?.bluewater?s.deadline-s.time:b?Math.min(360,s.deadline-s.time):360
+  const horizon=Math.min(maxSeconds,b?.bluewater?s.deadline-s.time:b?Math.min(360,s.deadline-s.time):360)
   for(let t=1;t<=horizon;t++){
     if(b?.strain)boat.time=s.time+t
     const working=!!boat.repairing
@@ -641,6 +641,7 @@ export function forecast(s,previewPatch=false,samplePosition,restartSpeed,resume
       if(bank)warning={x:boat.x,y:boat.y,t,name:bank.name,limit:bank.limit}
     }
     samplePosition?.(t,boat.x,boat.y)
+    sampleBoat?.(t,boat)
     if(t<=360&&(t%5===0||t===horizon))points.push({x:boat.x,y:boat.y,t})
   }
   return {points,warning,arrival,trip,waypointArrival,wideBy,...stop,

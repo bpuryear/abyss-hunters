@@ -87,6 +87,7 @@ import '@fontsource/libre-franklin/latin-600.css'
 import '@fontsource/ibm-plex-mono/latin-500.css'
 import './style.css'
 import './helm.css'
+import {mountAhead} from './ahead-ui.js'
 import {mountHelm,helmMode} from './helm.js'
 import {createIcons,FileText,Maximize,Menu,LocateFixed,Play,Volume2,VolumeX,Pause} from 'lucide'
 import {savePatrol,loadPatrol,decodeDock} from './save.js'
@@ -212,6 +213,7 @@ let closeFrame,priorCloseFrame
 let fixedFrame,priorFixedFrame,resumeNotice,rejoining
 let selectedId=null, inset=true,focusId=null,register=''
 const updateHelm=mountHelm($('helm'),(key,value)=>{order(s,key,value);refresh()})
+const updateAhead=mountAhead($('depthAhead'),$('toggleAhead'),refresh)
 const bearing=point=>Math.atan2(point.x-s.x,point.y-s.y)*180/Math.PI
 const degrees=value=>String((Math.round(value)+360)%360).padStart(3,'0')+'°'
 let wakeCamera=false
@@ -879,7 +881,7 @@ function refresh(){
   const projection=commandLine?.projection??forecast(s)
   const {warning}=projection
   $('clearance').hidden=!warning||!!s.damage
-  if(warning)$('clearance').textContent=warning.name+' in '+clock(warning.t)+(s.battle?.strain?' · Predicted limit '+warning.limit+' m':' · Rise to '+warning.limit+' m or shallower')
+  if(warning)$('clearance').textContent=warning.name+' in '+clock(warning.t)+(s.battle?.strain?' · Max depth '+warning.limit+' m':' · Rise to '+warning.limit+' m or shallower')
   const remaining=distance()-s.goal.radius
   const eta=s.speed>0?Math.ceil(Math.max(0,remaining)/(s.speed*.514444)):null
   const arrival=eta==null?'—':clock(eta)
@@ -1010,7 +1012,7 @@ function refresh(){
         pairButton.textContent=chartOrigin?'Back to chart [R] · '+watched.name:'Frame Sable + '+watched.name
       }
     }
-    const hullTitle='Follow '+(watched?.name??'Sable')+' at hull scale'
+    const hullTitle='Follow '+(watched?.name??'Sable')+' at close range'
     if(act('hulls').title!==hullTitle)act('hulls').title=hullTitle
     act('convoy').hidden=!b.convoy
     act('convoy').classList.toggle('active',!!observing)
@@ -1100,6 +1102,7 @@ function refresh(){
   updateWake(s,$,act,paused,inWake())
   updateOwnership(!!s.battle,external,!!s.battle&&(!!chartSubject()||inWake()||formation),inWake(),s)
   updateHelm(s,projection)
+  updateAhead(s,photo)
   if(!$('map').hidden){
     const draft=panel.open&&($('detourPreview')||$('passageReview'))?.draft
     if(draft&&!(external&&draft.goal)){
@@ -1599,7 +1602,7 @@ ${s.battle.civilianCrossing?'<p>'+(s.battle.ocean110?'Open ocean · Fjord may le
 <p>Tern can move to hold one return circle. An amber ring marks its approach. A red cross resets your hold. Passage times use the battle clock. The diamond marks your selected route.</p>
 </details>
 <details><summary>Camera controls</summary>
-<p>W watches the current event. Event cuts switch the exterior view and slow time to 1×. Turn them off to keep your framing. In Convoy, choose a Report to read about a ship without moving the camera or pausing.</p>
+<p>W watches the current event. Auto camera switches the exterior view and slows time to 1×. Turn it off to keep your framing. In Convoy, choose a Report to read about a ship without moving the camera or pausing.</p>
 <p>In Open ocean, click a civilian convoy on the chart or inset, or press I for reports. Select the traffic notice to review a ship’s delay. Its timer includes time spent slowing down. Frame places both ships on the chart. Press R to restore your previous chart after inspection. Patrol clears that choice. Follow changes the exterior camera. Choose View formation to see the entire convoy. The horizontal ruler measures the sea at its own row. Labels show speed and distance from Sable. L hides the labels and ruler. The banner names the widest pair and points toward Sable from the center. Each ship shows its distance to Sable. G widens the view once and fixes the camera. Press G again to resume tracking. Tracking also resumes when a ship nears the edge, a panel leaves too little room or you leave the view. Click a ship label or roster row to inspect its orbit. Press G there to hold a close overhead view as the ship moves through it. Press G again to orbit. From a fixed formation, R returns to the saved view if the ships still fit. Drag to orbit, scroll to zoom. V switches to the chart. Space pauses. O toggles the side panel.</p>
 </details>
 <details><summary>Crew and damage</summary>
@@ -1886,7 +1889,7 @@ const actions={
   settings:()=>{
     show('Settings',`<label>Volume<input id="volume" type="range" min="0" max="100" value="${prefs.volume*100}"></label>
     <label>Mute<input id="muted" type="checkbox"></label>
-    <label>Exterior · Event cuts at 1×<input id="followHits" type="checkbox"></label>
+    <label>Exterior · Auto camera at 1×<input id="followHits" type="checkbox"></label>
     <label>Pause on events<input id="assist" type="checkbox"></label>
     <label>Next event · Stop for convoy reports<input id="convoyStops" type="checkbox"></label>
     <label>FPS and frame time<input id="statsOn" type="checkbox"></label>
@@ -2511,6 +2514,11 @@ document.onkeydown=e=>{
   if(!s||panel.open||e.repeat||s.result)return
   if(photo){
     if(['Escape','KeyP'].includes(e.code)){e.preventDefault();setPhoto(false)}
+    return
+  }
+  if(e.code==='KeyY'&&!$('toggleAhead').hidden&&!e.target.closest('input,textarea,select,[contenteditable]')){
+    e.preventDefault()
+    $('toggleAhead').click()
     return
   }
   if(e.code==='Home'&&s.battle&&!e.shiftKey&&!e.target.closest('select,input,textarea,[contenteditable]')){

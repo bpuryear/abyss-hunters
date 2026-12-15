@@ -55,6 +55,7 @@ function panel(d) {
       <button aria-label="Increase ${d.key}">+</button>
     </div>
     ${d.key==='depth'?`<div class="depth-info" hidden>
+      <button id="toggleAhead" hidden aria-controls="depthAhead" aria-expanded="false" aria-keyshortcuts="Y" title="Show depth forecast (Y)">Profile · Y</button>
       <span id="helmCurrent" hidden></span>
       <div id="helmColumn" hidden>
         <span></span><span title="Pressure limit at current hull condition. Amber hatching marks depths that build stress."></span><span title="Above 0% stress, return within the pressure limit to recover. At 100% the hull takes damage."></span>
@@ -158,7 +159,8 @@ export function mountHelm(container,command){
     }
     if(profile&&s.depth!==lastDepth){
       lastDepth=s.depth
-      current.textContent='Current '+drift(profile,s.depth)
+      const flow=drift(profile,s.depth)
+      current.textContent='Current '+(b?.relief164===undefined?flow:flow.replace(/^to [NSEW]+ /,'→ '))
     }
     current.parentElement.hidden=!profile&&!b?.pressure
     column.hidden=!b?.pressure

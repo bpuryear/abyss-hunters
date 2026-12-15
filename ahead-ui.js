@@ -1,0 +1,65 @@
+import './ahead.css'
+import {depthAhead} from './depth-ahead.js'
+import {aheadGraph,aheadIndex,scrubAhead} from './ahead-graph.js'
+import {keel} from './seabed.js'
+
+const time=t=>t?'+'+Math.floor(t/60)+':'+String(t%60).padStart(2,'0'):'Now'
+const metres=v=>Math.floor(v)+' m'
+
+export function mountAhead(panel,toggle,refresh){
+  panel.innerHTML=`<div><strong>Depth forecast</strong><span id="aheadEnd"></span>
+    <small>Least clearance</small><b></b><span id="aheadAlert"></span></div>
+    <div id="aheadGraph" tabindex="0" role="slider" aria-label="Time ahead" aria-valuemin="0"></div>
+    <div><strong></strong><span>Keel <output></output></span><span>Seabed <output></output></span>
+    <span>Clearance <output></output></span><span title="Maximum keel depth before hull stress builds">Keel limit <output></output></span></div>`
+  const graph=panel.querySelector('#aheadGraph'),minimum=panel.querySelector('b')
+  const stamp=panel.querySelector('div:last-child strong'),alert=panel.querySelector('#aheadAlert')
+  const fields=panel.querySelectorAll('output')
+  let open=false,session,points,index,least
+  function select(i){
+    index=i
+    const p=points[i]
+    const values=[p.depth+keel,p.floor,p.clearance,p.limit+keel].map(metres)
+    stamp.textContent=time(p.t)+' · Depth '+metres(p.depth)
+    fields.forEach((el,j)=>el.textContent=values[j])
+    graph.setAttribute('aria-valuenow',p.t)
+    graph.setAttribute('aria-valuetext',p.t+' seconds ahead, '+values[2]+' under keel')
+    scrubAhead(graph.firstElementChild,points,i)
+  }
+  toggle.onclick=()=>{open=!open;refresh()}
+  graph.onpointermove=e=>{
+    const rect=graph.getBoundingClientRect()
+    const i=aheadIndex((e.clientX-rect.left)/rect.width,points)
+    if(i!==index)select(i)
+  }
+  graph.onpointerleave=()=>{if(document.activeElement!==graph)select(least)}
+  graph.onkeydown=e=>{
+    const to={ArrowRight:index+1,ArrowLeft:index-1,Home:0,End:points.length-1}[e.key]
+    if(to===undefined)return
+    e.preventDefault()
+    e.stopPropagation()
+    select(Math.max(0,Math.min(points.length-1,to)))
+  }
+  return (s,photo)=>{
+    if(session!==s){session=s;open=false}
+    toggle.hidden=photo||!!s.result||s.battle?.relief164===undefined
+    panel.hidden=toggle.hidden||!open
+    toggle.setAttribute('aria-expanded',!panel.hidden)
+    toggle.title=(open?'Hide':'Show')+' depth forecast (Y)'
+    if(panel.hidden)return
+    const inspecting=graph.matches(':hover,:focus')&&points
+    points=depthAhead(s)
+    least=points.reduce((i,p,j)=>p.clearance<points[i].clearance?j:i,0)
+    const low=points[least]
+    minimum.textContent=metres(low.clearance)+' · '+time(low.t)
+    const risk=points.find(p=>p.grounded||p.coastStop||p.depth>p.limit)
+    const last=points.at(-1).t
+    const early=last<Math.min(360,s.deadline-s.time)
+    panel.querySelector('#aheadEnd').textContent=early?'Loss risk '+time(last+1):'Current orders'
+    alert.textContent=risk?(risk.coastStop?'Shore stop':risk.grounded?'Grounding':'Hull stress')+' · '+time(risk.t):''
+    index=inspecting?Math.min(index,points.length-1):least
+    graph.innerHTML=aheadGraph(points,index)
+    graph.setAttribute('aria-valuemax',points.at(-1).t)
+    select(index)
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "27ae2b1e03fb66fcb08dba31dd42f961fd915a94f2b23d1218494a5a6840ea8e",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "exterior",
+    "open",
+    "chart",
+    "now",
+    "scrub",
+    "closed",
+    "back",
+    "advanced",
+    "final"
+  ],
+  "errors": [],
+  "exterior": {
+    "view": "single exterior",
+    "toggle": "false",
+    "cursor": null,
+    "svg": "e3b0c442",
+    "clock": "00:00 / 22:00",
+    "focus": ""
+  },
+  "open": {
+    "view": "single exterior",
+    "profile": "Depth forecast\nCurrent orders\nLEAST CLEARANCE\n63 m · Now\n0 m\n50 m\n100 m\n150 m\n200 m\nNow\n+1:00\n+2:00\n+3:00\n+4:00\n+5:00\n+6:00\nNow · Depth 38 m\nKeel\n43 m\nSeabed\n106 m\nClearance\n63 m\nKeel limit\n170 m",
+    "toggle": "true",
+    "cursor": "0",
+    "svg": "4b7dc099",
+    "clock": "00:00 / 22:00",
+    "focus": ""
+  },
+  "chart": {
+    "view": "single",
+    "profile": "Depth forecast\nCurrent orders\nLEAST CLEARANCE\n63 m · Now\n0 m\n50 m\n100 m\n150 m\n200 m\nNow\n+1:00\n+2:00\n+3:00\n+4:00\n+5:00\n+6:00\nNow · Depth 38 m\nKeel\n43 m\nSeabed\n106 m\nClearance\n63 m\nKeel limit\n170 m",
+    "toggle": "true",
+    "cursor": "0",
+    "svg": "4b7dc099",
+    "clock": "00:00 / 22:00",
+    "focus": ""
+  },
+  "now": {
+    "view": "single",
+    "profile": "Depth forecast\nCurrent orders\nLEAST CLEARANCE\n63 m · Now\n0 m\n50 m\n100 m\n150 m\n200 m\nNow\n+1:00\n+2:00\n+3:00\n+4:00\n+5:00\n+6:00\nNow · Depth 38 m\nKeel\n43 m\nSeabed\n106 m\nClearance\n63 m\nKeel limit\n170 m",
+    "toggle": "true",
+    "cursor": "0",
+    "svg": "4b7dc099",
+    "clock": "00:00 / 22:00",
+    "focus": "aheadGraph"
+  },
+  "scrub": {
+    "view": "single",
+    "profile": "Depth forecast\nCurrent orders\nLEAST CLEARANCE\n63 m · Now\n0 m\n50 m\n100 m\n150 m\n200 m\nNow\n+1:00\n+2:00\n+3:00\n+4:00\n+5:00\n+6:00\n+0:01 · Depth 38 m\nKeel\n43 m\nSeabed\n106 m\nClearance\n63 m\nKeel limit\n170 m",
+    "toggle": "true",
+    "cursor": "1",
+    "svg": "dfc4d2b5",
+    "clock": "00:00 / 22:00",
+    "focus": "aheadGraph"
+  },
+  "closed": {
+    "view": "single",
+    "toggle": "false",
+    "cursor": "1",
+    "svg": "dfc4d2b5",
+    "clock": "00:00 / 22:00",
+    "focus": ""
+  },
+  "back": {
+    "view": "single exterior",
+    "profile": "Depth forecast\nCurrent orders\nLEAST CLEARANCE\n63 m · Now\n0 m\n50 m\n100 m\n150 m\n200 m\nNow\n+1:00\n+2:00\n+3:00\n+4:00\n+5:00\n+6:00\nNow · Depth 38 m\nKeel\n43 m\nSeabed\n106 m\nClearance\n63 m\nKeel limit\n170 m",
+    "toggle": "true",
+    "cursor": "0",
+    "svg": "4b7dc099",
+    "clock": "00:00 / 22:00",
+    "focus": ""
+  },
+  "advanced": {
+    "view": "single exterior",
+    "profile": "Depth forecast\nCurrent orders\nLEAST CLEARANCE\n67 m · Now\n0 m\n50 m\n100 m\n150 m\n200 m\nNow\n+1:00\n+2:00\n+3:00\n+4:00\n+5:00\n+6:00\nNow · Depth 38 m\nKeel\n43 m\nSeabed\n110 m\nClearance\n67 m\nKeel limit\n170 m",
+    "toggle": "true",
+    "cursor": "0",
+    "svg": "84f44dc9",
+    "clock": "00:30 / 22:00",
+    "focus": ""
+  },
+  "final": {
+    "view": "single exterior",
+    "toggle": "false",
+    "cursor": "0",
+    "svg": "84f44dc9",
+    "clock": "00:30 / 22:00",
+    "focus": ""
+  },
+  "capture": "open.jpg",
+  "captureSha256": "cc0b26476f1729a8be39a3c5b4c6662754f13dcf745be0233eaa1c1dd4cb8863",
+  "passed": true
+}

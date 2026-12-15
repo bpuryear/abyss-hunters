@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.169 · [Depth forecast](DEPTH_AHEAD.md)** · Y toggles a six-minute profile in the regional sandbox. The new controls are local to the view. Journals are unchanged.
+
 **0.168 · [Report timing](REPORT_TIMING.md)** · Next event now pauses for timed report deliveries and expiries in regional journals 31–34. Watch log entries are derived on open. No save format changes.
 
 **0.167 · [History and return review](HISTORY167.md)** · Journals 31–34 retain their formats. Historical views show written reports at a selected time and Sable at its present location. Regression checks cover a complete failed return and journal restoration in four regions.

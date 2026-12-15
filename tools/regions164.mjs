@@ -52,6 +52,7 @@ try{
     await act('launchPlan')
     await act('chart')
     await tick(1000)
+    if(process.env.PROFILE){await click('#toggleAhead');assert.ok(await p.isVisible('#aheadGraph svg'))}
     await shot('chart')
     const depth=await p.innerText('#depthVal')
     const helm=await p.innerText('#helmColumn')

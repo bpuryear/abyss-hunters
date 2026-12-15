@@ -1,0 +1,94 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "27ae2b1e03fb66fcb08dba31dd42f961fd915a94f2b23d1218494a5a6840ea8e",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "departure",
+    "Radar",
+    "Sonar",
+    "RadarExpired",
+    "SonarExpired",
+    "watchLog"
+  ],
+  "errors": [],
+  "departure": {
+    "clock": "00:00 / 22:00",
+    "stations": "Sable · Watch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nChoose a station for a report",
+    "units": "Transit\nRoyal Viking Star\n8.44 km",
+    "hint": "PAUSED · Click open water to preview heading · Space resumes",
+    "paused": true
+  },
+  "Radar": {
+    "clock": "00:12 / 22:00",
+    "stations": "Sable · Watch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nRadar · Petrel reported",
+    "units": "◆ Petrel\nVictor III\n03:00\n13.12 km\nTransit\nRoyal Viking Star\n8.37 km",
+    "hint": "PAUSED · Radar · Petrel reported",
+    "paused": true
+  },
+  "Sonar": {
+    "clock": "00:24 / 22:00",
+    "stations": "Sable · Watch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nSonar · Kelda reported",
+    "units": "◆ Petrel\nVictor III\n02:48\n13.06 km\nKelda\nBoris Chilikin\n03:00\n18.11 km\nTransit\nRoyal Viking Star\n8.30 km",
+    "hint": "PAUSED · Sonar · Kelda reported",
+    "paused": true
+  },
+  "stops": [
+    {
+      "stop": "02:12",
+      "hint": "PAUSED · Bergen reports engine trouble."
+    },
+    {
+      "stop": "03:12",
+      "hint": "PAUSED · Petrel · Report expired"
+    },
+    {
+      "stop": "03:24",
+      "hint": "PAUSED · Kelda · Report expired"
+    }
+  ],
+  "RadarExpired": {
+    "clock": "03:12 / 22:00",
+    "stations": "Sable · Watch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nPetrel · report expired",
+    "units": "Kelda\nBoris Chilikin\n00:12\n18.18 km\nTransit\nRoyal Viking Star\n7.35 km",
+    "hint": "PAUSED · Petrel · Report expired",
+    "paused": true
+  },
+  "SonarExpired": {
+    "clock": "03:24 / 22:00",
+    "stations": "Sable · Watch\n12 s/report\nContact log\nSonar\nPeriscope\nVisual\nRadar\nKelda · report expired",
+    "units": "Transit\nRoyal Viking Star\n7.28 km",
+    "hint": "PAUSED · Kelda · Report expired",
+    "paused": true
+  },
+  "entries": [
+    {
+      "time": 204,
+      "text": "Kelda · report expired"
+    },
+    {
+      "time": 192,
+      "text": "Petrel · report expired"
+    },
+    {
+      "time": 132,
+      "text": "Bergen reports engine trouble."
+    },
+    {
+      "time": 24,
+      "text": "Sonar · Kelda reported"
+    },
+    {
+      "time": 12,
+      "text": "Radar · Petrel reported"
+    },
+    {
+      "time": 0,
+      "text": "Patrol started."
+    }
+  ],
+  "baseline": false,
+  "passed": true
+}

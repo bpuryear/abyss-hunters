@@ -1,0 +1,24 @@
+#helm #toggleAhead{
+ position:relative;float:right;width:auto;height:15px;padding:0 5px;font:600 11px/13px var(--mono);color:#b4ebdb
+}
+#helm #toggleAhead[aria-expanded=true]{background:#badbcb;color:#132824}
+#game:has(> #depthAhead:not([hidden])){--stageMin:0px}
+#game.exterior:has(> #depthAhead:not([hidden])) #map{max-height:calc(100% - 120px)}
+#depthAhead:not([hidden]){
+ grid-column:1/-1;background:#152325;color:#b8cfc8;display:grid;align-items:center;
+ grid-template-columns:minmax(185px,1fr) minmax(0,820px) minmax(185px,1fr);
+ border-top:1px solid #5a706a;font:13px/1.55 var(--mono)
+}
+#depthAhead>div:not(#aheadGraph){width:183px;padding:0 6px;justify-self:center;display:grid}
+#depthAhead strong{color:#eff5e9;font:600 17px/24px var(--display)}
+#depthAhead small{margin-top:6px;text-transform:uppercase;letter-spacing:1px}
+#depthAhead b{color:white;font-size:16px}
+#depthAhead output{float:right}
+#aheadGraph{cursor:crosshair}
+#depthAhead span:nth-child(2) output{color:#94efce}
+#depthAhead span:nth-child(3) output{color:#edbf74}
+#depthAhead span:last-child output,#aheadAlert{color:#f18d79}
+#helmColumn{clear:both}
+@media(max-height:820px){
+ #game:has(> #depthAhead:not([hidden])) #hullDock #cutaway{display:none}
+}

@@ -107,7 +107,7 @@ export function updateWatchLine(s,$,act,follow,projection,commandLine,reset){
   eventButton.firstElementChild.textContent=event.title
   eventButton.lastElementChild.textContent=event.text
   eventButton.classList.toggle('live',!!s.battle.pending)
-  act('cuts').textContent=follow?'Event cuts · On':'Event cuts · Off'
+  act('cuts').textContent=follow?'Auto camera · On':'Auto camera · Off'
   act('cuts').setAttribute('aria-pressed',follow)
   const budget=holdClock(s)
   for(const lane of ['main','alternate']){

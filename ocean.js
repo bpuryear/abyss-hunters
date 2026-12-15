@@ -1,4 +1,5 @@
 import {regionalBed} from './regional-bed.js'
+import {keel} from './seabed.js'
 import {floorMesh} from './floor-mesh.js'
 import {viewAngle} from './view-angle.js'
 import {seaRuler,formationFrame,formationPitch,formationExtent} from './formation.js'
@@ -788,6 +789,13 @@ function surveySpar(scene){
  }
 }
 
+// Surface models use a fixed waterline. Once submerged, align the lowest
+// fitting with the same keel datum as waterColumn, regardless of hull era.
+const surfaceLine=2.3
+export function submergedLift(depth,bottom){
+ return (surfaceLine-keel-bottom)*T.MathUtils.smoothstep(depth,0,16)
+}
+
 export function createOcean(canvas){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false})
  const scene=new T.Scene(), camera=new T.PerspectiveCamera(46,1,.25,6000)
@@ -939,6 +947,7 @@ export function createOcean(canvas){
      const unit=vesselFor(c,id)
      const year=regions[c.region].year,sable=id==='Sable'&&year===1987
      const m=historical(unit,year,sable)
+     if(id==='Sable')m.userData.bottom=new T.Box3().setFromObject(m,true).min.y
      if(m.userData.sailBase)for(const {material} of m.children)
        material.defines={...material.defines,ABYSS_SABLE_FINISH:1}
      if(unit.kind==='sub'){
@@ -1005,7 +1014,7 @@ export function createOcean(canvas){
    const k=1-Math.exp(-10*dt)
    last=wall
    az+=(a-az)*k;el+=(e-el)*k;rad+=(r-rad)*k
-   const depth=s.depth+2.3,b=s.battle,bed=regionalBed(s)
+   const depth=s.depth+surfaceLine,b=s.battle,bed=regionalBed(s)
    const region=regions[b?.c.region], year=region?.year
    boat.visible=false
    boat=region?periodModel(b.c,'Sable'):baseBoat
@@ -1189,6 +1198,7 @@ export function createOcean(canvas){
    boat.rotation.z=float.roll*buoyancy
    boat.rotation.x=float.pitch*buoyancy
    boat.position.y=float.heave*buoyancy
+   if(bed&&region)boat.position.y+=submergedLift(s.depth,boat.userData.bottom)
    contacts.forEach(m=>m.visible=false)
    for(const update of fires.values())update(null,null,t,height,depth,s.time)
    uniforms.hullCount.value=0
