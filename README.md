@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.107 · Pilot exchange** · Plan battle → Convoy crossing → Exchange. Book North at 01:00 and review both passages at 02:00. Try encounters 70018 and 70019. [Trial and roadmap](docs/gap51/exchange.md).
+
 **0.106 · Depth orders** · Press K during a single battle. Compare the gold order with the green depth trace. Click Reached to see when Sable got there. [Study and next priorities](docs/gap51/depth.md).
 
 **0.105 · Watch history** · In a single battle press K. Click a report or the depth trace to inspect Sable at an earlier second. Latest returns to now. [Desktop comparison](docs/gap51/history.md).

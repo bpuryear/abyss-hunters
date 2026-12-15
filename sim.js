@@ -1,5 +1,5 @@
 import {addReport as report} from './watch-stamps.js'
-import {bookPassage} from './permit104.js'
+import {bookPassage,bookingDue,isPilot} from './permit104.js'
 import {speedLimit} from './speed-limit.js'
 import {wakeOrder} from './resonance.js'
 import {chooseSupport} from './support.js'
@@ -99,9 +99,10 @@ function offerRescue(s) {
 
 export function order(s,key,value) {
   if(key==='northSlot'||key==='outerSlot')return bookPassage(s,key,order,report)
-  if(s.battle?.duty?.mode==='slot'){
+  if(isPilot(s.battle?.duty)){
     if(key==='divert'&&s.battle.duty.permit)return false
-    if(!s.battle.duty.permit&&key==='repair')return false
+    const d=s.battle.duty
+    if(key==='repair'&&(!d.permit||d.mode==='exchange'&&d.permit==='north'&&!d.confirmed))return false
   }
   if(key==='card'||key==='beat')return wakeOrder(s,key,value)
   if(key==='support')return chooseSupport(s,value)
@@ -397,8 +398,8 @@ function mission(s) {
 
 export function step(s) {
   if (s.result) return
-  if(s.battle?.duty?.mode==='slot'&&s.time===60&&!s.battle.duty.permit)
-    return finish(s,'loss','No pilot booked at 01:00.')
+  if(bookingDue(s))
+    return finish(s,'loss',s.time===60?'No pilot booked at 01:00.':'Pilot exchange unanswered at 02:00.')
   // Upgrade older snapshot fields without changing its helm orders.
   s.rescued ??= 0
   s.rescue ??= null

@@ -1,0 +1,796 @@
+{
+  "departures": 96,
+  "initialOuter": 80,
+  "initialNorthStay": 31,
+  "initialNorthSwitch": 86,
+  "initialNorthReview": 95,
+  "followBothDisplays": 96,
+  "best": 96,
+  "changesAfterLeadingNorth": [
+    90015,
+    90025,
+    90031,
+    90041,
+    90042,
+    90044,
+    90062,
+    90073,
+    90075,
+    90076,
+    90083,
+    90092,
+    90093,
+    90094
+  ],
+  "losses": [],
+  "rows": [
+    {
+      "seed": 90001,
+      "schedule": "outerEarly",
+      "lead": "outer",
+      "earlyOuter": 1055,
+      "north": 891,
+      "outer": 956
+    },
+    {
+      "seed": 90002,
+      "schedule": "northEarly",
+      "lead": "north",
+      "earlyOuter": 1064,
+      "north": 794,
+      "outer": 1024
+    },
+    {
+      "seed": 90003,
+      "schedule": "outerEarly",
+      "lead": "north",
+      "earlyOuter": -1215,
+      "north": 961,
+      "outer": -1095
+    },
+    {
+      "seed": 90004,
+      "schedule": "outerEarly",
+      "lead": "north",
+      "earlyOuter": 1162,
+      "north": 945,
+      "outer": 1058
+    },
+    {
+      "seed": 90005,
+      "schedule": "northEarly",
+      "lead": "outer",
+      "earlyOuter": 1092,
+      "north": -885,
+      "outer": 991
+    },
+    {
+      "seed": 90006,
+      "schedule": "outerEarly",
+      "lead": "outer",
+      "earlyOuter": 1123,
+      "north": -1005,
+      "outer": 1006
+    },
+    {
+      "seed": 90007,
+      "schedule": "northEarly",
+      "lead": "outer",
+      "earlyOuter": 1050,
+      "north": -885,
+      "outer": 946
+    },
+    {
+      "seed": 90008,
+      "schedule": "northEarly",
+      "lead": "outer",
+      "earlyOuter": 1066,
+      "north": -885,
+      "outer": 1049
+    },
+    {
+      "seed": 90009,
+      "schedule": "outerEarly",
+      "lead": "outer",
+      "earlyOuter": 1076,
+      "north": -1005,
+      "outer": 971
+    },
+    {
+      "seed": 90010,
+      "schedule": "northEarly",
+      "lead": "outer",
+      "earlyOuter": 1086,
+      "north": -885,
+      "outer": 982
+    },
+    {
+      "seed": 90011,
+      "schedule": "outerEarly",
+      "lead": "outer",
+      "earlyOuter": 1162,
+      "north": 973,
+      "outer": 1058
+    },
+    {
+      "seed": 90012,
+      "schedule": "outerEarly",
+      "lead": "north",
+      "earlyOuter": -1215,
+      "north": 963,
+      "outer": -1095
+    },
+    {
+      "seed": 90013,
+      "schedule": "outerEarly",
+      "lead": "north",
+      "earlyOuter": -1215,
+      "north": 964,
+      "outer": -1095
+    },
+    {
+      "seed": 90014,
+      "schedule": "outerEarly",
+      "lead": "north",
+      "earlyOuter": 1210,
+      "north": 964,
+      "outer": -1095
+    },
+    {
+      "seed": 90015,
+      "schedule": "northEarly",
+      "lead": "north",
+      "earlyOuter": -1215,
+      "north": -885,
+      "outer": 1114
+    },
+    {
+      "seed": 90016,
+      "schedule": "northEarly",
+      "lead": "outer",
+      "earlyOuter": 1068,
+      "north": -885,
+      "outer": 964
+    },
+    {
+      "seed": 90017,
+      "schedule": "northEarly",
+      "lead": "outer",
+      "earlyOuter": 1078,
+      "north": -885,
+      "outer": 974
+    },
+    {
+      "seed": 90018,
+      "schedule": "northEarly",
+      "lead": "outer",
+      "earlyOuter": 1088,
+      "north": -885,
+      "outer": 984
+    },
+    {
+      "seed": 90019,
+      "schedule": "outerEarly",
+      "lead": "outer",
+      "earlyOuter": 1207,
+      "north": -1005,
+      "outer": 1092
+    },
+    {
+      "seed": 90020,
+      "schedule": "outerEarly",
+      "lead": "outer",
+      "earlyOuter": 1116,
+      "north": -1005,
+      "outer": 1012
+    },
+    {
+      "seed": 90021,
+      "schedule": "outerEarly",
+      "lead": "north",
+      "earlyOuter": 1046,
+      "north": 798,
+      "outer": 947
+    },
+    {
+      "seed": 90022,
+      "schedule": "outerEarly",
+      "lead": "north",
+      "earlyOuter": 1055,
+      "north": 799,
+      "outer": 1005
+    },
+    {
+      "seed": 90023,
+      "schedule": "northEarly",
+      "lead": "north",
+      "earlyOuter": 1064,
+      "north": 799,
+      "outer": 1043
+    },
+    {
+      "seed": 90024,
+      "schedule": "northEarly",
+      "lead": "outer",
+      "earlyOuter": 1153,
+      "north": -885,
+      "outer": 1049
+    },
+    {
+      "seed": 90025,
+      "schedule": "northEarly",
+      "lead": "north",
+      "earlyOuter": 1162,
+      "north": -885,
+      "outer": 1058
+    },
+    {
+      "seed": 90026,
+      "schedule": "northEarly",
+      "lead": "outer",
+      "earlyOuter": 1106,
+      "north": -885,
+      "outer": 1038
+    },
+    {
+      "seed": 90027,
+      "schedule": "outerEarly",
+      "lead": "outer",
+      "earlyOuter": 1116,
+      "north": -1005,
+      "outer": 1012
+    },
+    {
+      "seed": 90028,
+      "schedule": "northEarly",
+      "lead": "outer",
+      "earlyOuter": 1147,
+      "north": -885,
+      "outer": 1040
+    },
+    {
+      "seed": 90029,
+      "schedule": "outerEarly",
+      "lead": "outer",
+      "earlyOuter": 1157,
+      "north": -1005,
+      "outer": 1051
+    },
+    {
+      "seed": 90030,
+      "schedule": "outerEarly",
+      "lead": "outer",
+      "earlyOuter": 1168,
+      "north": -1005,
+      "outer": 1061
+    },
+    {
+      "seed": 90031,
+      "schedule": "northEarly",
+      "lead": "north",
+      "earlyOuter": -1215,
+      "north": -885,
+      "outer": 1133
+    },
+    {
+      "seed": 90032,
+      "schedule": "outerEarly",
+      "lead": "north",
+      "earlyOuter": 1082,
+      "north": 801,
+      "outer": 1036
+    },
+    {
+      "seed": 90033,
+      "schedule": "northEarly",
+      "lead": "north",
+      "earlyOuter": 1092,
+      "north": 855,
+      "outer": 991
+    },
+    {
+      "seed": 90034,
+      "schedule": "northEarly",
+      "lead": "north",
+      "earlyOuter": 1101,
+      "north": 801,
+      "outer": 1038
+    },
+    {
+      "seed": 90035,
+      "schedule": "outerEarly",
+      "lead": "outer",
+      "earlyOuter": 1210,
+      "north": -1005,
+      "outer": -1095
+    },
+    {
+      "seed": 90036,
+      "schedule": "northEarly",
+      "lead": "outer",
+      "earlyOuter": 1065,
+      "north": -885,
+      "outer": 961
+    },
+    {
+      "seed": 90037,
+      "schedule": "outerEarly",
+      "lead": "outer",
+      "earlyOuter": 1063,
+      "north": -1005,
+      "outer": 999
+    },
+    {
+      "seed": 90038,
+      "schedule": "outerEarly",
+      "lead": "outer",
+      "earlyOuter": 1073,
+      "north": -1005,
+      "outer": 969
+    },
+    {
+      "seed": 90039,
+      "schedule": "northEarly",
+      "lead": "outer",
+      "earlyOuter": 1083,
+      "north": -885,
+      "outer": 1035
+    },
+    {
+      "seed": 90040,
+      "schedule": "outerEarly",
+      "lead": "outer",
+      "earlyOuter": 1106,
+      "north": -1005,
+      "outer": 1001
+    },
+    {
+      "seed": 90041,
+      "schedule": "northEarly",
+      "lead": "north",
+      "earlyOuter": 1181,
+      "north": -885,
+      "outer": 1077
+    },
+    {
+      "seed": 90042,
+      "schedule": "northEarly",
+      "lead": "north",
+      "earlyOuter": 1124,
+      "north": -885,
+      "outer": 1021
+    },
+    {
+      "seed": 90043,
+      "schedule": "outerEarly",
+      "lead": "outer",
+      "earlyOuter": 1134,
+      "north": 937,
+      "outer": 1031
+    },
+    {
+      "seed": 90044,
+      "schedule": "northEarly",
+      "lead": "north",
+      "earlyOuter": -1215,
+      "north": -885,
+      "outer": 1123
+    },
+    {
+      "seed": 90045,
+      "schedule": "outerEarly",
+      "lead": "north",
+      "earlyOuter": -1215,
+      "north": 971,
+      "outer": -1095
+    },
+    {
+      "seed": 90046,
+      "schedule": "outerEarly",
+      "lead": "north",
+      "earlyOuter": -1215,
+      "north": 972,
+      "outer": -1095
+    },
+    {
+      "seed": 90047,
+      "schedule": "outerEarly",
+      "lead": "outer",
+      "earlyOuter": 1199,
+      "north": -1005,
+      "outer": 1092
+    },
+    {
+      "seed": 90048,
+      "schedule": "outerEarly",
+      "lead": "outer",
+      "earlyOuter": 1101,
+      "north": -1005,
+      "outer": 1047
+    },
+    {
+      "seed": 90049,
+      "schedule": "northEarly",
+      "lead": "outer",
+      "earlyOuter": 1040,
+      "north": -885,
+      "outer": 936
+    },
+    {
+      "seed": 90050,
+      "schedule": "northEarly",
+      "lead": "outer",
+      "earlyOuter": 1157,
+      "north": -885,
+      "outer": 1050
+    },
+    {
+      "seed": 90051,
+      "schedule": "northEarly",
+      "lead": "outer",
+      "earlyOuter": 1168,
+      "north": -885,
+      "outer": 1061
+    },
+    {
+      "seed": 90052,
+      "schedule": "northEarly",
+      "lead": "outer",
+      "earlyOuter": 1153,
+      "north": -885,
+      "outer": 1049
+    },
+    {
+      "seed": 90053,
+      "schedule": "outerEarly",
+      "lead": "north",
+      "earlyOuter": 1082,
+      "north": 805,
+      "outer": 982
+    },
+    {
+      "seed": 90054,
+      "schedule": "outerEarly",
+      "lead": "north",
+      "earlyOuter": 1091,
+      "north": 806,
+      "outer": 991
+    },
+    {
+      "seed": 90055,
+      "schedule": "outerEarly",
+      "lead": "outer",
+      "earlyOuter": 1100,
+      "north": 919,
+      "outer": 1000
+    },
+    {
+      "seed": 90056,
+      "schedule": "outerEarly",
+      "lead": "outer",
+      "earlyOuter": 1124,
+      "north": 960,
+      "outer": 1021
+    },
+    {
+      "seed": 90057,
+      "schedule": "northEarly",
+      "lead": "outer",
+      "earlyOuter": 1065,
+      "north": -885,
+      "outer": 961
+    },
+    {
+      "seed": 90058,
+      "schedule": "northEarly",
+      "lead": "outer",
+      "earlyOuter": 1075,
+      "north": -885,
+      "outer": 971
+    },
+    {
+      "seed": 90059,
+      "schedule": "northEarly",
+      "lead": "outer",
+      "earlyOuter": 1086,
+      "north": -885,
+      "outer": 981
+    },
+    {
+      "seed": 90060,
+      "schedule": "northEarly",
+      "lead": "outer",
+      "earlyOuter": 1188,
+      "north": -885,
+      "outer": 1081
+    },
+    {
+      "seed": 90061,
+      "schedule": "outerEarly",
+      "lead": "outer",
+      "earlyOuter": 1199,
+      "north": -1005,
+      "outer": 1091
+    },
+    {
+      "seed": 90062,
+      "schedule": "northEarly",
+      "lead": "north",
+      "earlyOuter": -1215,
+      "north": -885,
+      "outer": 1161
+    },
+    {
+      "seed": 90063,
+      "schedule": "outerEarly",
+      "lead": "north",
+      "earlyOuter": 1210,
+      "north": 976,
+      "outer": -1095
+    },
+    {
+      "seed": 90064,
+      "schedule": "outerEarly",
+      "lead": "north",
+      "earlyOuter": 1055,
+      "north": 808,
+      "outer": 955
+    },
+    {
+      "seed": 90065,
+      "schedule": "northEarly",
+      "lead": "north",
+      "earlyOuter": 1064,
+      "north": 808,
+      "outer": 964
+    },
+    {
+      "seed": 90066,
+      "schedule": "outerEarly",
+      "lead": "north",
+      "earlyOuter": -1215,
+      "north": 977,
+      "outer": -1095
+    },
+    {
+      "seed": 90067,
+      "schedule": "northEarly",
+      "lead": "outer",
+      "earlyOuter": 1188,
+      "north": -885,
+      "outer": 1081
+    },
+    {
+      "seed": 90068,
+      "schedule": "northEarly",
+      "lead": "outer",
+      "earlyOuter": 1106,
+      "north": -885,
+      "outer": 1021
+    },
+    {
+      "seed": 90069,
+      "schedule": "outerEarly",
+      "lead": "outer",
+      "earlyOuter": 1096,
+      "north": -1005,
+      "outer": 1034
+    },
+    {
+      "seed": 90070,
+      "schedule": "northEarly",
+      "lead": "outer",
+      "earlyOuter": 1035,
+      "north": -885,
+      "outer": 931
+    },
+    {
+      "seed": 90071,
+      "schedule": "outerEarly",
+      "lead": "outer",
+      "earlyOuter": 1045,
+      "north": -1005,
+      "outer": 941
+    },
+    {
+      "seed": 90072,
+      "schedule": "outerEarly",
+      "lead": "north",
+      "earlyOuter": 1143,
+      "north": 892,
+      "outer": 1040
+    },
+    {
+      "seed": 90073,
+      "schedule": "northEarly",
+      "lead": "north",
+      "earlyOuter": 1152,
+      "north": -885,
+      "outer": 1049
+    },
+    {
+      "seed": 90074,
+      "schedule": "outerEarly",
+      "lead": "north",
+      "earlyOuter": 1162,
+      "north": 891,
+      "outer": 1058
+    },
+    {
+      "seed": 90075,
+      "schedule": "northEarly",
+      "lead": "north",
+      "earlyOuter": 1171,
+      "north": -885,
+      "outer": 1067
+    },
+    {
+      "seed": 90076,
+      "schedule": "northEarly",
+      "lead": "north",
+      "earlyOuter": -1215,
+      "north": -885,
+      "outer": 1161
+    },
+    {
+      "seed": 90077,
+      "schedule": "outerEarly",
+      "lead": "outer",
+      "earlyOuter": 1147,
+      "north": -1005,
+      "outer": 1040
+    },
+    {
+      "seed": 90078,
+      "schedule": "northEarly",
+      "lead": "outer",
+      "earlyOuter": 1157,
+      "north": -885,
+      "outer": 1050
+    },
+    {
+      "seed": 90079,
+      "schedule": "outerEarly",
+      "lead": "outer",
+      "earlyOuter": 1167,
+      "north": -1005,
+      "outer": 1060
+    },
+    {
+      "seed": 90080,
+      "schedule": "outerEarly",
+      "lead": "outer",
+      "earlyOuter": 1063,
+      "north": -1005,
+      "outer": 959
+    },
+    {
+      "seed": 90081,
+      "schedule": "northEarly",
+      "lead": "outer",
+      "earlyOuter": 1073,
+      "north": -885,
+      "outer": 969
+    },
+    {
+      "seed": 90082,
+      "schedule": "outerEarly",
+      "lead": "north",
+      "earlyOuter": -1215,
+      "north": 980,
+      "outer": -1095
+    },
+    {
+      "seed": 90083,
+      "schedule": "northEarly",
+      "lead": "north",
+      "earlyOuter": -1215,
+      "north": -885,
+      "outer": 1161
+    },
+    {
+      "seed": 90084,
+      "schedule": "northEarly",
+      "lead": "outer",
+      "earlyOuter": 1124,
+      "north": -885,
+      "outer": 1032
+    },
+    {
+      "seed": 90085,
+      "schedule": "northEarly",
+      "lead": "outer",
+      "earlyOuter": 1055,
+      "north": -885,
+      "outer": 955
+    },
+    {
+      "seed": 90086,
+      "schedule": "northEarly",
+      "lead": "north",
+      "earlyOuter": 1064,
+      "north": 813,
+      "outer": 1012
+    },
+    {
+      "seed": 90087,
+      "schedule": "outerEarly",
+      "lead": "outer",
+      "earlyOuter": 1062,
+      "north": -1005,
+      "outer": 958
+    },
+    {
+      "seed": 90088,
+      "schedule": "outerEarly",
+      "lead": "outer",
+      "earlyOuter": 1096,
+      "north": -1005,
+      "outer": 1001
+    },
+    {
+      "seed": 90089,
+      "schedule": "outerEarly",
+      "lead": "outer",
+      "earlyOuter": 1106,
+      "north": -1005,
+      "outer": 1001
+    },
+    {
+      "seed": 90090,
+      "schedule": "outerEarly",
+      "lead": "outer",
+      "earlyOuter": 1116,
+      "north": -1005,
+      "outer": 1011
+    },
+    {
+      "seed": 90091,
+      "schedule": "northEarly",
+      "lead": "outer",
+      "earlyOuter": 1055,
+      "north": -885,
+      "outer": 1031
+    },
+    {
+      "seed": 90092,
+      "schedule": "northEarly",
+      "lead": "north",
+      "earlyOuter": -1215,
+      "north": -885,
+      "outer": 1113
+    },
+    {
+      "seed": 90093,
+      "schedule": "northEarly",
+      "lead": "north",
+      "earlyOuter": -1215,
+      "north": -885,
+      "outer": 1123
+    },
+    {
+      "seed": 90094,
+      "schedule": "northEarly",
+      "lead": "north",
+      "earlyOuter": -1215,
+      "north": -885,
+      "outer": 1132
+    },
+    {
+      "seed": 90095,
+      "schedule": "outerEarly",
+      "lead": "outer",
+      "earlyOuter": 1162,
+      "north": 991,
+      "outer": 1058
+    },
+    {
+      "seed": 90096,
+      "schedule": "outerEarly",
+      "lead": "outer",
+      "earlyOuter": 1091,
+      "north": 906,
+      "outer": 1044
+    }
+  ]
+}

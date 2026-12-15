@@ -1,3 +1,4 @@
+import {isPilot} from './permit104.js'
 import './watch-history.css'
 import {watchHistory} from './watch-history.js'
 import './slot-offer.css'
@@ -517,7 +518,7 @@ function start(state,restored=null){
   })
 }
 const button=(a,t)=>`<button data-act="${a}">${t}</button>`
-function show(title,html,back='Close'){
+function show(title,html,back='Close',paper=false){
   drill=null
   panel.classList.toggle('battleBrief',title==='Battle orders')
   const folio=title==='Historical theatres'
@@ -525,7 +526,7 @@ function show(title,html,back='Close'){
   panel.classList.toggle('war',title==='North Line'||title==='Breakwater')
   const passage=title==='Sound Passage'
   panel.classList.toggle('dispatch-book',passage)
-  panel.classList.toggle('paper',folio||title==='Pilot booking'||title==='Review heading'||title==='Review course'||title==='Compare passages'||title==='Plan single battle'||title==='North Line'||title==='Breakwater'||title==='Campaign seed'||title==='Battle orders'||passage||title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
+  panel.classList.toggle('paper',folio||paper||title==='Review heading'||title==='Review course'||title==='Compare passages'||title==='Plan single battle'||title==='North Line'||title==='Breakwater'||title==='Campaign seed'||title==='Battle orders'||passage||title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
   panel.innerHTML='<h2>'+title+'</h2>'+html+(back?button('close',back):'')
   if(!panel.open)panel.showModal()
   panel.scrollTop=0
@@ -856,12 +857,13 @@ function refresh(){
     act('changeLane').textContent=needsPassageReview(s)?'Compare routes':'Switch passage'
     act('changeLane').title=needsPassageReview(s)?'Compare entry estimates before switching':'Switch return route and start helm assistance'
     act('changeLane').disabled=!!s.repairing
-    if(s.battle.duty?.mode==='slot'){
+    if(isPilot(s.battle.duty)){
       for(const id of ['changeLane','switchLane']){
         const el=act(id)
-        el.textContent=s.battle.duty.permit?'Pilot booked':s.time===60?'Choose pilot':'Booking 01:00'
+        el.textContent=bookingDue(s)&&s.time===120?'Review pilot':s.battle.duty.permit?'Pilot booked':s.time===60?'Choose pilot':'Booking 01:00'
         el.disabled=!bookingDue(s)
-        el.title=s.battle.duty.permit?'Passage fixed for this sailing':'Choose a passage at 01:00'
+        el.title=bookingDue(s)?'Review the port schedule':
+          s.battle.duty.mode==='exchange'&&s.battle.secured&&s.time<120?'Review North at 02:00':s.battle.duty.permit?'Passage fixed for this sailing':'Choose a passage at 01:00'
       }
     }
     if(!paused&&!seeking&&!s.damage&&s.followNotice&&rate===1&&s.time<s.followNotice.until)
@@ -1219,9 +1221,16 @@ function singleOrders(){
   const hold='Hold the gold circle at '+s.goal.name+' for '+s.goal.hold+' seconds while open.'
   const task=s.battle.duty?dutyText(s):s.battle.secured?hold:'Complete the Petrel objective.'
   const next=s.battle.secured?'Passage · '+returnState(s):'Then · '+hold
-  if(s.battle.duty?.mode==='slot')return `<div class="briefLead">Pilot slots · Norwegian Sea <span>${clock(s.time)} / ${clock(s.deadline)}</span></div>
+  if(s.battle.duty?.mode==='exchange'&&s.battle.secured){
+    const d=s.battle.duty
+    const note=d.confirmed?'Booking final.':d.revision?'Review pilot before resuming.':'North booked. Check the new schedule at 02:00.'
+    return `<div class="briefLead">Pilot exchange · Norwegian Sea <span>${clock(s.time)} / ${clock(s.deadline)}</span></div>
+      <p><strong>${note}</strong> Shore keeps the watch. No stop for Bergen.</p>
+      <p>${hold} Finish by ${clock(s.deadline)}.</p>`
+  }
+  if(isPilot(s.battle.duty))return `<div class="briefLead">${s.battle.rival} · Norwegian Sea <span>${clock(s.time)} / ${clock(s.deadline)}</span></div>
     <p><strong>${task}</strong></p><p>At 01:00 choose one pilot. North gives shore relief immediately. Outer requires Sable within 900 m of the start at 03:00. If Bergen is late, remain there until she crosses or shore takes over at 04:00.</p>
-    <p>Booking sets direct Auto helm and gives up the other passage. Set speed to resume after relief. Complete the ${s.goal.hold} s hold by the booked time.</p>`
+    <p>${s.battle.duty.mode==='exchange'?'North bookings receive a schedule revision at 02:00. Outer bookings are final.':'Booking sets direct Auto helm and gives up the other passage.'} Set speed to resume after relief. Complete the ${s.goal.hold} s hold by the booked time.</p>`
   if(s.battle.duty)return `<div class="briefLead">${s.battle.rival} · Norwegian Sea <span>${clock(s.time)} / ${clock(s.deadline)}</span></div>
     <p><strong>${task}</strong></p><p>${s.battle.duty.line!=null&&!s.battle.secured?'Remote watch. Bergen must cross the chart line 500 m north of her departure. If port holds her at 01:00, be beyond 900 m from your own start at 03:00. Otherwise be within 900 m then. If she runs late, stay inside until she crosses or shore relief arrives at 04:00.':s.time<60?'Be within 900 m of the start at 03:00 for handover. Check for revised orders at 01:00.':s.battle.secured?'Station duty complete.':'The ring is centred on your departure position. Your position at exactly 03:00 decides the outcome.'}</p>
     <p>${next} You may change passage.</p><p>Auto helm heads straight for the passage. Set speed to zero to wait. Restore speed to leave. N advances to the next report. V changes view.</p>`
@@ -1296,7 +1305,7 @@ function offerPilot(){
   paused=true
   acc=0
   stopReason='Choose pilot · Book before resuming'
-  show('Pilot booking',offerMarkup(s),'Review orders')
+  show(s.time===120?'Revised sailing times':'Pilot booking',offerMarkup(s),'Inspect scene · Reopen before resuming',true)
   panel.querySelector('[data-act=close]').focus({preventScroll:true})
 }
 function acceptPilot(key){
@@ -1976,7 +1985,7 @@ function tick(){
     }
     if(prefs.assist&&s.battle.drive?.cooldown===60){paused=true;acc=0;stopReason='Drive overheated · cooling'}
     if(bookingDue(s))offerPilot()
-    else if(s.battle.duty&&(s.time===60||s.time===180&&s.battle.duty.permit!=='north'||s.time>180&&s.battle.secured===s.time)){
+    else if(s.battle.duty&&(s.time===60||s.time===180&&(!s.battle.secured||s.battle.secured===180)||s.time>180&&s.battle.secured===s.time)){
       cancelSeek()
       stopReason=dutyEvent(s)
       paused=true

@@ -1,0 +1,128 @@
+{
+  "sha256": "0b8877c74a5f2259c08441265bd012cf767d4053255e011fcde107ecdcbc5065",
+  "chromium": "156.0.8078.79",
+  "seed": 70018,
+  "side": "north",
+  "cases": [
+    {
+      "width": 1280,
+      "height": 720,
+      "duty": "exchange",
+      "events": [
+        [
+          "01:00",
+          "PAUSED · Choose pilot · Book before resuming"
+        ],
+        [
+          "02:00",
+          "PAUSED · Choose pilot · Book before resuming"
+        ]
+      ],
+      "captures": [
+        {
+          "name": "plan",
+          "clipped": [],
+          "deadline": "",
+          "clock": "",
+          "paused": false,
+          "chart": false,
+          "speed": "14",
+          "objective": "",
+          "report": "",
+          "hint": "",
+          "dialog": "Plan single battle\nNORWEGIAN SEA　/　1987\nOpen ocean\nConvoy crossing\nCoastal drill\nStandard\nSealed orders\nWatch relief\nEarly recall\nBergen\nBergen held\nPilot slots\nExchange\nBook at 01:00. North pilots receive a revised sailing schedule at 02:00 and may switch to Outer.\nOuter reach\n9.28 km\nNorth passage\n8.19 km\nCourse · 360 s\nDirect route\n03:00 estimate\n1458 m from start\nSABLE\nN\n2 km\nManual · 9 kn\nAuto · 16 kn\nAuto · 16 kn · North passage\nGale · North closed 14:45–15:57.\nChoose one pilot slot at 01:00. Complete the passage hold before your slot closes.\nFEATURED ENCOUNTERS\nCalm\n#145\nSettled\n#197\nGale\n#92\nEncounter\nRandom\nRETURN PASSAGE\nDirect at constant 16 kn\nNorth passage\n330 m radius · 15:56\nOuter reach\n290 m radius · 18:12\nREPAIR DETAIL\n1 kit per patch or repair\nStandard\n2 kits · 60s\nExtra hands\n1 kit · 90s\nExtra stores\n3 kits · 30s\nWorkshop\n45s\nBuild one kit\nQuarters\n15s\nPump wettest room\nStores\n30s\nPump across rooms\n\n60s shared. Quarters fits with either Workshop or Stores.\n\nAfter the first breach, each job runs once at most. Work pauses when its room is half flooded.\nBack\nPassage trial\nBegin patrol",
+          "review": false,
+          "overflow": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "offer",
+          "clipped": [],
+          "deadline": "22:00",
+          "clock": "01:00",
+          "paused": true,
+          "chart": true,
+          "speed": "16",
+          "objective": "Pilot slots · Choose at 01:00 · North 16:45 or Outer 20:15",
+          "report": "Choose pilot slot · North or Outer",
+          "hint": "PAUSED · Choose pilot · Book before resuming",
+          "dialog": "Pilot booking\nPORT CONTROL　 /　01:00\nCLOCK · MIN / SEC\n\nNorth bookings get a schedule update and one chance to switch at 02:00. Outer bookings are final.\n\nPASSAGE\tFINISH BY\tEST. FINISH\tMARGIN\t\nNorth passage\nAuto · 16 kn\n\t16:45\t16:10\t35 s spare\tBook North\nOuter reach\nAuto · stop\n\t20:15\t20:39*\t24 s late\tBook Outer\n\nNorth　Shore takes your watch. Auto sets 16 kn for immediate departure.\n\nOuter　Auto stops Sable. Be within 900 m of the start at 03:00. If Bergen is late, hold until she arrives or shore takes over at 04:00. After relief, set 16 kn manually.\n\nEstimates include the 12 s hold at destination and assume 16 kn, with Outer restarting at 03:00. * Outer traffic is unconfirmed and may delay your finish.\nInspect scene · Reopen before resuming",
+          "review": false,
+          "overflow": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "exchange",
+          "clipped": [],
+          "deadline": "16:45",
+          "clock": "02:00",
+          "paused": true,
+          "chart": true,
+          "speed": "16",
+          "objective": "Pilot booked · North passage · 6900 m to circle · hold inside for 12 s",
+          "report": "Port recalls Outer pilot · 20:15 → 18:15. Exchange available.",
+          "hint": "PAUSED · Choose pilot · Book before resuming",
+          "dialog": "Revised sailing times\nPORT CONTROL　 /　02:00\nCLOCK · MIN / SEC\n\nPort recalls Outer pilot · 20:15 → 18:15. Exchange available.\n\nNorth is booked. Keep it or switch to Outer. This choice is final. Shore keeps the watch either way.\n\nPASSAGE\tFINISH BY\tEST. FINISH\tMARGIN\t\nNorth passage\nAuto · 16 kn\n\t16:45\t16:10\t35 s spare\tKeep North\nOuter reach\nAuto · 16 kn\n\t18:15\t18:53*\t38 s late\tSwitch to Outer\n\nBoth choices clear your waypoint and set direct Auto helm at 16 kn. Missing the deadline ends the patrol.\n\nEstimates include the 12 s hold. * Unconfirmed traffic may delay your finish.\nInspect scene · Reopen before resuming",
+          "review": false,
+          "overflow": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "chart",
+          "clipped": [],
+          "deadline": "16:45",
+          "clock": "02:00",
+          "paused": true,
+          "chart": true,
+          "speed": "16",
+          "objective": "Pilot booked · North passage · 6900 m to circle · hold inside for 12 s",
+          "report": "North booked · Shore retains watch. Auto 16 kn. Finish by 16:45.",
+          "hint": "PAUSED · North booked · Shore retains watch. Auto 16 kn. Finish by 16:45.",
+          "dialog": "",
+          "review": false,
+          "overflow": null
+        },
+        {
+          "name": "log",
+          "clipped": [],
+          "deadline": "16:45",
+          "clock": "02:00",
+          "paused": true,
+          "chart": true,
+          "speed": "16",
+          "objective": "Pilot booked · North passage · 6900 m to circle · hold inside for 12 s",
+          "report": "North booked · Shore retains watch. Auto 16 kn. Finish by 16:45.",
+          "hint": "PAUSED · North booked · Shore retains watch. Auto 16 kn. Finish by 16:45.",
+          "dialog": "Watch log\nMove left\nExpand\nSABLE　/　DEPTH RECORD\nSCENE HELD 02:00 · 38 M\n0 m\n15 m\n30 m\n45 m\n00:00\n00:30\n01:00\n01:30\n02:00\nReview 02:00\nActual 38 m\nOrdered 38 m\n16.0 kn　·　017°　·　Water 0%\nLatest\nFirst sample 00:00\nReached 00:00\nREPORTS\nNEWEST FIRST · KEEPS LAST 32\nNorth booked · Shore retains watch. Auto 16 kn. Finish by 16:45.\nDirect to North passage.\nPort recalls Outer pilot · 20:15 → 18:15. Exchange available.\nNorth booked · Shore takes watch. Review at 02:00. Finish by 16:45.\nDirect to North passage.\nChoose pilot slot · North or Outer\nPilot exchange · Book at 01:00. North review at 02:00.\nOnly the log moves. Orders appear at the next second. Depth readings use whole metres.\nClose · Stay paused",
+          "review": false,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      ],
+      "signed": {
+        "clipped": [],
+        "deadline": "16:45",
+        "clock": "01:00",
+        "paused": true,
+        "chart": true,
+        "speed": "16",
+        "objective": "Pilot booked · North passage · 7394 m to circle · hold inside for 12 s",
+        "report": "North booked · Shore takes watch. Review at 02:00. Finish by 16:45.",
+        "hint": "PAUSED · North booked · Shore takes watch. Review at 02:00. Finish by 16:45.",
+        "dialog": "",
+        "review": false,
+        "overflow": null
+      },
+      "brief": "Battle orders\nPilot exchange · Norwegian Sea\n02:00 / 16:45\n\nBooking final. Shore keeps the watch. No stop for Bergen.\n\nHold the gold circle at North passage for 12 seconds while open. Finish by 16:45.\n\nBack to helm · Paused"
+    }
+  ],
+  "errors": []
+}

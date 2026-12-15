@@ -19,8 +19,8 @@ export const watches=[
   {name:'Extra stores',kits:3,seconds:30}
 ]
 export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=false,helm){
-  const duty=['relief','recall','sealed','berth','queue','slot'].includes(offshore)?offshore:null
-  if(duty==='slot'){outer=false;helm='auto'}
+  const duty=['relief','recall','sealed','berth','queue','slot','exchange'].includes(offshore)?offshore:null
+  if(duty==='slot'||duty==='exchange'){outer=false;helm='auto'}
   if(duty)offshore='crossing'
   const s=prepareCrossing(sortie(newTheatre(seed,2),0))
   // Only planned encounters vary the opening. Existing journals and the
@@ -58,7 +58,7 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
   if(duty){
     setupDuty(s,duty)
     s.battle.assigned=duty
-    s.battle.report=duty==='slot'?'Pilot booking · Choose your passage at 01:00.':s.battle.duty.line!=null?'Bergen watch · Check sailing at 01:00.':'Handover · Within 900 m of start at 03:00. Orders at 01:00.'
+    s.battle.report=duty==='exchange'?'Pilot exchange · Book at 01:00. North review at 02:00.':duty==='slot'?'Pilot booking · Choose your passage at 01:00.':s.battle.duty.line!=null?'Bergen watch · Check sailing at 01:00.':'Handover · Within 900 m of start at 03:00. Orders at 01:00.'
     // The navigation brief replaces the generic opening assignment.
     s.log[s.log.length-1]=s.battle.report
   }

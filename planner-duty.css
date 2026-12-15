@@ -4,7 +4,6 @@
 }
 #planner #dutyNote{text-wrap:balance}
 #planner #planDuty .planOptions{display:grid;grid-template-columns:repeat(4,1fr)}
-#planner #planDuty [data-duty=slot]{grid-column:span 2}
 #planner [data-route]:disabled,#planner [data-helm]:disabled{opacity:.56;cursor:not-allowed;border-style:dashed}
 #planner #planDuty button{font-size:13px;white-space:nowrap;width:auto;padding:5px}
 @media(max-height:834px){

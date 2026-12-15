@@ -1,3 +1,4 @@
+import {applySchedule,isPilot} from './permit104.js'
 // Orders are derived from the departure and simulation clock. No extra
 // timers need to be saved when a player retries on a dispatch boundary.
 const radius=900
@@ -15,13 +16,13 @@ export function recalled(s){
 const met=s=>(distance(s)<=radius)!==recalled(s)
 
 export function setupDuty(s,mode){
-  if(mode==='berth'||mode==='queue'||mode==='slot'){
+  if(mode==='berth'||mode==='queue'||mode==='slot'||mode==='exchange'){
     const group=s.battle.convoy
     group.berthHold=mode==='queue'
     s.battle.duty={mode,x:s.x,y:s.y,line:group.members[1].y+500}
-    if(mode==='slot'){
+    if(isPilot(s.battle.duty)){
       Object.assign(s.battle.duty,{northClose:1005,outerClose:1215})
-      s.battle.rival='Pilot slots'
+      s.battle.rival=mode==='exchange'?'Pilot exchange':'Pilot slots'
     }else s.battle.rival='Bergen watch'
     return
   }
@@ -31,15 +32,19 @@ export function setupDuty(s,mode){
 }
 
 function waiting(s){
-  return ['berth','slot'].includes(s.battle.duty.mode)&&!s.battle.duty.arrived&&s.time<240
+  return ['berth','slot','exchange'].includes(s.battle.duty.mode)&&!s.battle.duty.arrived&&s.time<240
 }
 
 export function dutyEvent(s){
   const duty=s.battle?.duty
   if(!duty)return ''
+  if(duty.mode==='exchange'&&duty.revision){
+    if(s.time===120)return duty.revision
+    if(s.time===121)return duty.permit==='outer'?'Switched to Outer reach.':'Kept North passage.'
+  }
   if(duty.line!=null){
-    if(s.battle.secured&&s.time>s.battle.secured&&!(duty.mode==='slot'&&s.time===61))return ''
-    if(duty.mode==='slot'){
+    if(s.battle.secured&&s.time>s.battle.secured&&!(isPilot(duty)&&s.time===61))return ''
+    if(isPilot(duty)){
       if(s.time===60)return duty.permit?s.battle.report:'Choose pilot slot · North or Outer'
       if(s.time===61&&duty.permit)return duty.permit==='north'?'North booked · Shore took the watch.':'Outer booked · Waiting for Bergen.'
       if(duty.permit==='north')return ''
@@ -69,8 +74,16 @@ export function dutyEvent(s){
 }
 
 export function updateDuty(s,report,finish){
-  if(s.result||!s.battle?.duty||s.battle.secured)return
+  if(s.result||!s.battle?.duty)return
   const duty=s.battle.duty
+  if(s.battle.secured){
+    if(duty.mode==='exchange'&&duty.permit==='north'&&s.time===120){
+      const seed=s.battle.c.seed
+      applySchedule(s,Math.imul(seed^(seed>>>16),0x9e3779b1)<0)
+      report(s,duty.revision)
+    }
+    return
+  }
   if(duty.line!=null&&!duty.arrived&&s.battle.convoy.members[1].y>=duty.line)duty.arrived=s.time
   // The ledger replays the signing at the next sample. The live log
   // already received it when the captain chose a pilot.
@@ -89,7 +102,7 @@ export function updateDuty(s,report,finish){
 export function dutyText(s){
   const duty=s.battle?.duty
   if(!duty)return ''
-  if(duty.mode==='slot'&&!duty.permit)return 'Pilot slots · Choose at 01:00 · North 16:45 or Outer 20:15'
+  if(isPilot(duty)&&!duty.permit)return 'Pilot slots · Choose at 01:00 · North 16:45 or Outer 20:15'
   if(s.battle.secured)return 'Return Sable to '+s.goal.name+' · Hold '+s.goal.hold+' s while open.'
   if(s.time>=180&&(!waiting(s)||s.result))return dutyEvent(s)
   // Ceiling keeps a fractional metre outside the circle visibly outside.

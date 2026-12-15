@@ -1,3 +1,4 @@
+import {isPilot} from './permit104.js'
 import {recalled} from './patrol-duty.js'
 import {sternAt} from './stern.js'
 import {inside} from './battle.js'
@@ -10,7 +11,7 @@ import {bergenGap,bergenNear,convoyAtOuter,occupied,transitConflict} from './tra
 export function eventReadout(s){
   const b=s.battle
   if(b.duty){
-    if(b.duty.mode==='slot'&&!b.duty.permit)return {title:'Pilot choice · 01:00',text:'North or Outer'}
+    if(isPilot(b.duty)&&!b.duty.permit)return {title:'Pilot choice · 01:00',text:'North or Outer'}
     if(b.secured)return {title:'Return',text:s.goal.name}
     const gap=Math.ceil(Math.hypot(s.x-b.duty.x,s.y-b.duty.y))
     if(b.duty.line!=null&&s.time>=180)return {title:'Hold to relief · 04:00',text:gap+' m from start'}

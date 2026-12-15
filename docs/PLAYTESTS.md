@@ -1725,3 +1725,17 @@ Run npm test, npm run build, npm run offline and node tools/standalone.js. Then 
 Run npm run build, npm run offline, npm test and node tools/standalone.js. All 535 tests passed, including a prior v9 journal. Standalone Chromium reported no external requests or script errors. See [checks](evidence/core106/checks.txt).
 
 Run BASE=1 BUILD=../Abyss-0.105.0.html node tools/scene106.mjs with the archived build. Run node tools/scene106.mjs for the current one, WIDTH=1920 OUT=/tmp/wide106 node tools/log105.mjs for desktop controls and node tools/trace106.mjs for SVG generation. The [study](gap51/depth.md) documents the scenario, two blinded internal readings, occlusion, performance scope and remaining overlap. No human competitive test or M2 benchmark.
+
+## 0.107 · Pilot exchange
+
+See the [protocol, scores and criticisms](gap51/exchange.md) and [checks](evidence/core107/checks.txt). Run npm test, npm run build, npm run offline and node tools/standalone.js. Confirm the previous control with node tools/slots104.mjs and compare with docs/evidence/core104/slots.json. Run these commands from the project root.
+
+```sh
+node tools/exchange107.mjs > /tmp/pairs107.json
+FAST=1 node tools/exchange107.mjs > /tmp/fast107.json
+node tools/opening107.mjs /tmp/pairs107.json
+SEED=70018 SIDE=north OUT=/tmp/keep107 node tools/desk107.mjs
+SEED=70019 SIDE=outer OUT=/tmp/change107 node tools/desk107.mjs
+```
+
+The two Chromium runs cover departure, signing, reopening, confirmation, brief and watch log. Node checks full outcomes, v11 compatibility, v12 replay, retry at adjacent seconds and forged orders. No new 3D models. No target hardware or human preference claims.

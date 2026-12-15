@@ -7,7 +7,7 @@ import {clock} from './operations.js'
 const picks=[97,197,92]
 export function chooseEncounter(show,launch){
   let chosenOuter=false,watch=0,size='ocean',chosenHelm,duty='crossing'
-  const departure=()=>size==='crossing'&&duty==='slot'
+  const departure=()=>size==='crossing'&&['slot','exchange'].includes(duty)
     ?{slot:true,outer:false,helm:'auto'}
     :{slot:false,outer:chosenOuter,helm:chosenHelm}
   show('Plan single battle',`<div id="planner">
@@ -27,6 +27,7 @@ export function chooseEncounter(show,launch){
         <button data-duty="berth">Bergen</button>
         <button data-duty="queue">Bergen held</button>
         <button data-duty="slot">Pilot slots</button>
+        <button data-duty="exchange">Exchange</button>
       </div>
       <div id="dutyNote" aria-live="polite"></div>
     </div>
@@ -73,6 +74,7 @@ export function chooseEncounter(show,launch){
       sealed:'Handover planned inside 900 m at 03:00. The 01:00 dispatch may cancel it. Then clear either passage.',
       relief:'01:00 confirms handover. At 03:00 be within 900 m of departure. Then clear either passage.',
       berth:'Within 900 m at 03:00. If Bergen is late, hold until she arrives or shore relief at 04:00.',
+      exchange:'Book at 01:00. North pilots receive a revised sailing schedule at 02:00 and may switch to Outer.',
       slot:'Start on Auto heading north. At 01:00 take North with shore relief or wait for Bergen and use Outer reach.',
       queue:'At 01:00 Bergen is held. Be beyond 900 m at 03:00.',
       recall:'01:00 cancels handover. At 03:00 be beyond 900 m from departure. Then clear either passage.'
