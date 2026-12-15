@@ -34,7 +34,7 @@ import {offerMarkup,bookingDue} from './slot-offer.js'
 import {dutyText,dutyEvent,pilotOffer} from './patrol-duty.js'
 import {formationGuide,fixedFormation,fitsFormation,resumeFormation} from './formation.js'
 import {yieldNearOuter,resumedOutlook} from './passage-window.js'
-import {portTerms,comparePassages,passageMarkup,needsPassageReview} from './passage-review.js'
+import {bookingButton,portTerms,comparePassages,passageMarkup,needsPassageReview} from './passage-review.js'
 import {showMotion} from './motion-reading.js'
 import {civilianSpeed,civilianReport,recentActivity,activity,trafficNotice} from './civilian-report.js'
 import {heatDecision,heatMessage} from './drive.js'
@@ -2414,10 +2414,12 @@ const actions={
     if(bookingDue(s))return offerPilot()
     if(s.repairing&&exitOffer(s)){
       show('Port waits',`<section id="passageReview">
-        <header>${clock(s.time)} · Repair ${s.repairing}s</header>
-        <p>Current waits · ${pilotTimes(s.battle.traffic)}</p>
-        <p>Exit changes resume after repair. Booking leaves your orders unchanged.</p>
-        <footer>${portTerms(s)}<button data-act="close">Keep waits</button></footer>
+        <div class="routeReadings">
+          <header>Paused ${clock(s.time)} · Repair ${s.repairing} s</header>
+          ${portTerms(s)}
+          <p>Booking leaves helm orders unchanged.</p>
+        </div>
+        <footer><button data-act="close">Keep waits</button>${bookingButton(s)}</footer>
       </section>`,'')
       return
     }
