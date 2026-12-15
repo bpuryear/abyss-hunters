@@ -26,3 +26,6 @@
 #game #battle #surveyStations button[aria-pressed=true]{color:#14292c;background:#9bd8c6;border-color:#9bd8c6}
 #surveyStations output{display:block;font-size:13px}
 #game #battle #surveyStations button[aria-pressed=true]:disabled{opacity:1}
+#game.single #battle #cameras button.active:not([data-act=ownCam]){
+  color:#ffda97!important;border-bottom:2px solid #efb567!important;background:#493c2c
+}

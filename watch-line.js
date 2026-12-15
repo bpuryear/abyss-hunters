@@ -1,3 +1,4 @@
+import {watchView} from './watch-view.js'
 import {watchStart,watchEnd,bookingEnd,bookingIssue} from './cargo.js'
 import {unlocked} from './withdrawal.js'
 import {holdClock} from './hold-clock.js'
@@ -38,6 +39,7 @@ export function eventReadout(s){
 }
 
 export function laneReadout(s,lane){
+  s=watchView(s)
   const {sweep,traffic:t}=s.battle
   const crossing=lane==='main'&&occupied(t,s.time)
   const held=escortAt(s,lane)

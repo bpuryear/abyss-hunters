@@ -1,3 +1,4 @@
+import {watchView} from './watch-view.js'
 import {unlocked} from './withdrawal.js'
 import {forecast} from './sim.js'
 import {scheduledTraffic} from './bluewater.js'
@@ -58,7 +59,7 @@ export function civilianWindow(s){
 }
 
 export function passageWindows(s){
-  const {traffic:t,sweep}=s.battle
+  const {traffic:t,sweep}=watchView(s).battle
   const outer=t.diverted
   const estimate=outer&&s.battle.civilianCrossing?civilianWindow(s):undefined
   const windows=estimate?.windows??[]

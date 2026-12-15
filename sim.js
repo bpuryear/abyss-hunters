@@ -362,6 +362,23 @@ function guide(s){
     s.battle.guided=false
   }
 }
+// After a forced stop, let the player turn against the shore. Prefer a
+// fixed centre. If a tip would cross dry ground, pivot about that tip.
+// Each pivot moves the centre by at most 1.23 m at the normal 2° turn rate.
+function coastTurn(s,bed,oldHeading){
+  if(navigable(bed,s.x,s.y,s.heading,keel))return
+  const a=oldHeading*Math.PI/180,b=s.heading*Math.PI/180
+  const dx=35*(Math.sin(a)-Math.sin(b)),dy=35*(Math.cos(a)-Math.cos(b))
+  for(const sign of [1,-1]){
+    const x=s.x+sign*dx,y=s.y+sign*dy
+    if(navigable(bed,x,y,s.heading,keel)){
+      s.x=x;s.y=y
+      return
+    }
+  }
+  s.heading=oldHeading
+}
+
 function helm(s) {
   const bed=regionalBed(s),oldX=s.x,oldY=s.y,oldHeading=s.heading
   if(s.battle?.guided)guide(s)
@@ -378,19 +395,28 @@ function helm(s) {
   }
   const b=s.battle,mark=b?.waypoint
   const before=mark&&range(s,mark)
-  move(s,s.heading,s.speed*.514444)
-  if(b?.current){
+  const held=b?.coast165&&b.coastStop&&!s.speed
+  if(held)coastTurn(s,bed,oldHeading)
+  else move(s,s.heading,s.speed*.514444)
+  let braced=false
+  if(b?.current&&!held){
     const flow=currentAt(b.current,s.depth)
-    s.x+=flow.x
-    s.y+=flow.y
+    // A shoreward current can overwhelm the first half-knot of restart.
+    // Reject only a blocked drift while easing off, never the hull check.
+    braced=b.coast165&&b.coastStop&&s.speed<2&&
+      !navigable(bed,s.x+flow.x,s.y+flow.y,s.heading,keel)
+    if(!braced){
+      s.x+=flow.x
+      s.y+=flow.y
+    }
   }
-  if(bed&&!navigable(bed,s.x,s.y,s.heading,keel)){
+  if(!held&&bed&&!navigable(bed,s.x,s.y,s.heading,keel)){
     s.x=oldX;s.y=oldY;s.heading=oldHeading
     s.speed=s.targetSpeed=0
     b.guided=false
-    if(!b.coastStop&&s.single)report(s,'Coast ahead. Movement stopped at shallow water.')
+    if(!b.coastStop&&s.single)report(s,b.coast165?'Shallow water · stopped. Turn toward open water, then set speed.':'Coast ahead. Movement stopped at shallow water.')
     b.coastStop=true
-  }else if(bed)b.coastStop=false
+  }else if(bed&&!held&&!braced)b.coastStop=false
   if(mark&&s.speed>0){
     const after=range(s,mark)
     // Allow the initial turn away from a mark astern. Once closing, a
@@ -549,6 +575,7 @@ export function projectedBoat(s){
       priority:b.priority,guided:b.guided,repairResume:b.repairResume,
       waypoint:b.waypoint&&{...b.waypoint},waypointClosing:b.waypointClosing}:null}
   if(b?.relief164!==undefined)Object.assign(boat.battle,{relief164:b.relief164,index:b.index})
+  if(b?.coast165)Object.assign(boat.battle,{coast165:true,coastStop:b.coastStop})
   if(b?.strain){
     Object.assign(boat,{single:s.single,repairs:s.repairs,deadline:s.deadline,time:s.time,logTimes:[]})
     Object.assign(boat.battle,{strain:b.strain,support:b.support,pumpFocus:b.pumpFocus,watchJob:b.watchJob})

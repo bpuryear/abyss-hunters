@@ -78,6 +78,15 @@ try{
   await act('external')
   await click('#unitList button:first-child')
   await capture('observer')
+  if(process.env.CHECK_HELM){
+    const cam=p.locator('#cameras .active')
+    const helm=await p.innerText('#helmMode')
+    const accent=await cam.evaluate(el=>getComputedStyle(el).borderBottomColor)
+    assert.match(helm,/Sable · Manual helm/i)
+    assert.equal(accent,'rgb(239, 181, 103)')
+    assert.equal(await p.innerText('[data-act=returnSable]'),'Return to Sable [Home]')
+    Object.assign(log.observer,{helm,accent})
+  }
   assert.match(await watch(),/observing ai/i)
   await p.keyboard.press('Home')
   assert.match(await watch(),/your boat/i)

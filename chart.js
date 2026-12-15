@@ -979,6 +979,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       ruler()
     }else if(bluewater){
       c.textAlign='center'
+      if(convoyFocus&&s.battle.survey164)label('SABLE',x,y+24,mint,small)
       if(gx>=0&&gx<=w&&gy>=0&&gy<=h&&Math.hypot(gx-x,gy-y)>32){
         const title=(later?'Step 2 · ':'')+g.name+' · '+(Math.hypot(g.x-s.x,g.y-s.y)/1000).toFixed(1)+' km'
         c.font=small

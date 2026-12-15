@@ -6,7 +6,7 @@ export function mountOwnership(watch,center){
   const back=document.createElement('button')
   back.dataset.act='returnSable'
   back.setAttribute('aria-keyshortcuts','Home')
-  back.textContent='Orders to Sable · Return [Home]'
+  back.textContent='Return to Sable [Home]'
   back.hidden=true
   watch.lastElementChild.before(back)
   const caption=document.createElement('span')

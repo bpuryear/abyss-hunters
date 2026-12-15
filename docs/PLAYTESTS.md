@@ -2046,3 +2046,7 @@ A second simulation probe used 128 new Sealed starts. Among 62 eligible, the var
 ## 0.164 · Regional Open ocean
 
 [Evidence and limitations](REGIONAL_SANDBOX.md). The Node suite, production build and standalone build passed. Chromium launched all four GEBCO regions at 1280 × 720 and verified the watch roster, report expiry and camera return at 1152 × 720. Repeated the 0.163 Norway surface and underwater checks. Corrected the water gap, covered chart marker and regional captions. No target Mac or blind benchmark.
+
+## 0.165 · Shore recovery and chart privacy
+
+A current could pin the boat after a shore stop. Rolling the whole pose back blocked steering. New regional journals 27–30 allow a checked stationary turn or tip pivot. At restart below 2 kn a blocked drift can be rejected while retaining the legal powered move. Two repeat stops in the first trial dropped to zero in 1,482 seeded turns across four regions (node tools/coast165.mjs). Historical journals keep their earlier motion. 839 Node tests passed. [Camera and helm](evidence/core165/watch/report.json) and [region checks](evidence/core165/regions/report.json) passed in Chromium. Compared with 0.164, the AI camera tab, inset Sable marker and helm label distinguish ownership, and Compare passages no longer names an undisclosed visitor. No M2 or blind benchmark.

@@ -1,0 +1,49 @@
+{
+  "viewport": {
+    "width": 1152,
+    "height": 720
+  },
+  "sha256": "fd9cdaa9188d8a4d2dc258bffd3c9a685284a6cd50c20dbb7d30beba7d6caced",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "start",
+    "contact",
+    "observer",
+    "expired",
+    "complete"
+  ],
+  "errors": [],
+  "start": {
+    "watch": "YOUR BOAT · SABLEVIEW 273° W\nAll clear · Length 85 m",
+    "units": "Transit\nRoyal Viking Star\n8.44 km",
+    "reports": "Sable · Watch\nChoose station\nSonar\nPeriscope\nVisual\nChoose a station for a 12 s report",
+    "clock": "00:00 / 22:00"
+  },
+  "contact": {
+    "watch": "Your boat · SableView 273° WReturn to Sable [Home]All clear · Length 85 m",
+    "units": "Kelda\nBoris Chilikin\n18.10 km\nTransit\nRoyal Viking Star\n8.37 km",
+    "reports": "Sable · Watch\nChoose station\nSonar\nPeriscope\nVisual\nSonar · Kelda reported · Next expiry 180 s",
+    "clock": "00:12 / 22:00"
+  },
+  "observer": {
+    "watch": "OBSERVING AI · KELDAVIEW 329° NW\nReturn to Sable [Home]\nUnder way · Length 162 m",
+    "units": "Kelda\nBoris Chilikin\n18.10 km\nTransit\nRoyal Viking Star\n8.37 km",
+    "reports": "Sable · Watch\nChoose station\nSonar\nPeriscope\nVisual\nSonar · Kelda reported · Next expiry 180 s",
+    "clock": "00:12 / 22:00",
+    "helm": "Sable · Manual helm",
+    "accent": "rgb(239, 181, 103)"
+  },
+  "expired": {
+    "watch": "Observing AI · KeldaView 329° NWReturn to Sable [Home]Under way · Length 162 m",
+    "units": "Transit\nRoyal Viking Star\n7.28 km",
+    "reports": "Sable · Watch\nChoose station\nSonar\nPeriscope\nVisual\nKelda · report expired",
+    "clock": "03:24 / 22:00"
+  },
+  "complete": {
+    "watch": "Your boat · SableView 272° WReturn to Sable [Home]All clear · Length 85 m",
+    "units": "◆ Petrel\nVictor III\n12.22 km\nKelda\nBoris Chilikin\n18.21 km\nSkeld\nKola wharf\n15.02 km\nTern\nKrivak I\n15.19 km\nTransit\nRoyal Viking Star\n7.01 km",
+    "reports": "Sable · Watch\nAll reported\nSonar\nPeriscope\nVisual\nPeriscope · Skeld reported · Next expiry 144 s",
+    "clock": "04:12 / 22:00"
+  },
+  "passed": true
+}

@@ -1,3 +1,4 @@
+import {watchView} from './watch-view.js'
 import {regions} from './regions.js'
 import {pilotReservation} from './convoy-impact.js'
 import {pilotTimes} from './return-pilot.js'
@@ -36,7 +37,7 @@ export function reviewFrame(s){
   const incident=b.lastOwn===s.time&&m.latest
   return {time:s.time,speed:s.speed,heading:Math.round(s.heading)%360,x:s.x,y:s.y,gx:g.x,gy:g.y,radius:g.radius,alternate:!!b.traffic.diverted,
     routeReset:b.holdResetAt===s.time-1,trafficClosed:!!blocked(s),
-    ternClosed:escortAt(s,b.traffic.diverted?'alternate':'main'),
+    ternClosed:escortAt(watchView(s),b.traffic.diverted?'alternate':'main'),
     gate:g.name,hold:b.plan.seconds,required:g.hold,passage:returnState(s),secure:b.secured||0,
     ...(pilotOffer(s)?{pilotBaseline:[pilotOutlook(s,false),pilotOutlook(s,true)]}:{}),
     ...(b.duty?.boarding?{boarding:b.duty.boarding}:{}),
@@ -289,7 +290,7 @@ export function bindReview(panel,frames,retry){
     if(prev)f.completed.forEach((done,j)=>{if(done&&!prev.completed[j])notes.push(workrooms[j]+' complete')})
     if(f.outerTraffic&&!prev?.outerTraffic)notes.push(f.outerTraffic+' entering Outer reach')
     if(!f.outerTraffic&&prev?.outerTraffic)notes.push(
-      f.alternate&&f.passage==='Closed'&&!f.trafficClosed?'Convoy clear · Tern holds Outer reach':'Convoy traffic clear of Outer reach')
+      f.alternate&&f.passage==='Closed'&&!f.trafficClosed?(f.ternClosed?'Convoy clear · Tern holds Outer reach':'Convoy clear · Outer reach closed'):'Convoy traffic clear of Outer reach')
     const exit=exits.get(i),wait=starts.get(i)
     if(exit){
       const left=exit.gate!==f.gate||Math.hypot(f.x-f.gx,f.y-f.gy)>f.radius
