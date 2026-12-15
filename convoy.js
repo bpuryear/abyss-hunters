@@ -42,6 +42,7 @@ const closeAt=60,reopenAt=181
 
 // A traffic hold may mask the current job. Report each incident boundary once.
 export function convoyEvent(group,time){
+  if(group?.waitAt===time)return 'Fjord waits for Bergen. Pilot appointment at risk.'
   if(group?.splitAt===time)return 'Fjord leaves for pilot · Puffin stays with Bergen.'
   if(group?.port197&&group.arrivedAt===time)return 'Fjord reached the pilot station.'
   if(group?.port197&&group.berthHold){
@@ -68,10 +69,15 @@ export function moveConvoy(group,time,traffic=[]){
   // A pilot boards abeam of Outer reach. Keep a minute and a half
   // in hand for the bend. Only a real separation during a delay can
   // break the group, and the tug always stays with the delayed liner.
-  if(group.pilotAt&&!group.splitAt&&(service||group.port197&&held)&&stations[0]-stations[1]>120){
+  if(group.pilotAt&&!group.splitAt&&!group.waitAt&&(service||group.port197&&held)&&stations[0]-stations[1]>120){
     const lead=group.members[0],line=group.north+1950
     const remaining=Math.hypot(lane(group,0,line)-lead.x,line-lead.y)
-    if(time+remaining/(9*.514444)+90>=group.pilotAt)group.splitAt=time
+    if(time+remaining/(9*.514444)+90>=group.pilotAt){
+      // Commit once. Staying with Bergen keeps normal station keeping active
+      // through the delay and recovery. Older journeys keep the solo departure.
+      if(group.priority==='company')group.waitAt=time
+      else group.splitAt=time
+    }
   }
   group.members.forEach((v,i)=>{
     const ahead=group.splitAt?(i===0?0:stations[i]-Math.min(stations[1],stations[2])):stations[i]-last

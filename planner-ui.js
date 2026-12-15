@@ -16,7 +16,7 @@ export function chooseEncounter(show,launch){
   let region=2
   let sealed=false,kelda=false
   const manualOnly=()=>size==='ocean'&&!kelda
-  const oceanMode=()=>kelda?'kelda155':sealed?'ocean112':'ocean197-'+region
+  const oceanMode=()=>kelda?'kelda155':sealed?'ocean112':'ocean199-'+region
   const remembered=[1,15,8]
   let chosenOuter=false,watch=0,size='ocean',chosenHelm,duty='crossing'
   const departure=()=>size==='crossing'&&['slot','exchange'].includes(duty)

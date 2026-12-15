@@ -1,0 +1,618 @@
+[
+  {
+    "key": "ocean199-1",
+    "seed": 5,
+    "incident": "berth",
+    "naturalPriority": "company",
+    "pilotDue": 660,
+    "decision": 120,
+    "initialEastWestSeconds": [
+      210,
+      12
+    ],
+    "trials": [
+      {
+        "priority": "schedule",
+        "samples": [
+          {
+            "time": 119,
+            "job": "Under way",
+            "speedKn": 9,
+            "groundKn": 9.54,
+            "northM": 6107.43,
+            "eastM": -454.69,
+            "bergenJob": "Port hold",
+            "toBergenM": 1586.13
+          },
+          {
+            "time": 120,
+            "job": "Independent",
+            "speedKn": 9,
+            "groundKn": 9.54,
+            "northM": 6111.42,
+            "eastM": -451.84,
+            "bergenJob": "Port hold",
+            "toBergenM": 1590.89
+          },
+          {
+            "time": 170,
+            "job": "Independent",
+            "speedKn": 9,
+            "groundKn": 9.54,
+            "northM": 6311.19,
+            "eastM": -309.32,
+            "bergenJob": "Port hold",
+            "toBergenM": 1829.64
+          },
+          {
+            "time": 800,
+            "job": "Independent",
+            "speedKn": 9,
+            "groundKn": 9.68,
+            "northM": 9198.25,
+            "eastM": 687.83,
+            "bergenJob": "Under way",
+            "toBergenM": 1928.84
+          }
+        ],
+        "arrival": 574,
+        "transfer": 574,
+        "eastWestSeconds": [
+          12,
+          210
+        ]
+      },
+      {
+        "priority": "company",
+        "samples": [
+          {
+            "time": 119,
+            "job": "Under way",
+            "speedKn": 9,
+            "groundKn": 9.54,
+            "northM": 6107.43,
+            "eastM": -454.69,
+            "bergenJob": "Port hold",
+            "toBergenM": 1586.13
+          },
+          {
+            "time": 120,
+            "job": "Waiting",
+            "speedKn": 8.94,
+            "groundKn": 9.48,
+            "northM": 6111.4,
+            "eastM": -451.85,
+            "bergenJob": "Port hold",
+            "toBergenM": 1590.86
+          },
+          {
+            "time": 170,
+            "job": "Waiting",
+            "speedKn": 4.27,
+            "groundKn": 4.8,
+            "northM": 6254.4,
+            "eastM": -349.67,
+            "bergenJob": "Port hold",
+            "toBergenM": 1761.71
+          },
+          {
+            "time": 800,
+            "job": "Under way",
+            "speedKn": 9,
+            "groundKn": 9.68,
+            "northM": 8755.09,
+            "eastM": 665.39,
+            "bergenJob": "Under way",
+            "toBergenM": 1231.26
+          }
+        ],
+        "arrival": 664,
+        "transfer": null,
+        "eastWestSeconds": [
+          210,
+          12
+        ]
+      }
+    ]
+  },
+  {
+    "key": "ocean199-1",
+    "seed": 61,
+    "incident": "engine",
+    "naturalPriority": "schedule",
+    "pilotDue": 660,
+    "decision": 215,
+    "initialEastWestSeconds": [
+      12,
+      210
+    ],
+    "trials": [
+      {
+        "priority": "schedule",
+        "samples": [
+          {
+            "time": 214,
+            "job": "Under way",
+            "speedKn": 9,
+            "groundKn": 9.95,
+            "northM": 7188.99,
+            "eastM": -489.82,
+            "bergenJob": "Engine trouble",
+            "toBergenM": 1623.82
+          },
+          {
+            "time": 215,
+            "job": "Independent",
+            "speedKn": 9,
+            "groundKn": 9.95,
+            "northM": 7193.18,
+            "eastM": -486.88,
+            "bergenJob": "Engine trouble",
+            "toBergenM": 1627.83
+          },
+          {
+            "time": 310,
+            "job": "Independent",
+            "speedKn": 9,
+            "groundKn": 9.98,
+            "northM": 7597.75,
+            "eastM": -216.34,
+            "bergenJob": "Engine trouble",
+            "toBergenM": 2009.27
+          },
+          {
+            "time": 800,
+            "job": "Independent",
+            "speedKn": 9,
+            "groundKn": 10.13,
+            "northM": 10013.37,
+            "eastM": 441.44,
+            "bergenJob": "Under way",
+            "toBergenM": 2069.75
+          }
+        ],
+        "arrival": 578,
+        "transfer": 578,
+        "eastWestSeconds": [
+          210,
+          12
+        ]
+      },
+      {
+        "priority": "company",
+        "samples": [
+          {
+            "time": 214,
+            "job": "Under way",
+            "speedKn": 9,
+            "groundKn": 9.95,
+            "northM": 7188.99,
+            "eastM": -489.82,
+            "bergenJob": "Engine trouble",
+            "toBergenM": 1623.82
+          },
+          {
+            "time": 215,
+            "job": "Waiting",
+            "speedKn": 8.93,
+            "groundKn": 9.88,
+            "northM": 7193.16,
+            "eastM": -486.91,
+            "bergenJob": "Engine trouble",
+            "toBergenM": 1627.79
+          },
+          {
+            "time": 310,
+            "job": "Waiting",
+            "speedKn": 3.25,
+            "groundKn": 4.18,
+            "northM": 7452.12,
+            "eastM": -310.32,
+            "bergenJob": "Engine trouble",
+            "toBergenM": 1842.52
+          },
+          {
+            "time": 800,
+            "job": "Waiting",
+            "speedKn": 8.8,
+            "groundKn": 9.93,
+            "northM": 9387.44,
+            "eastM": 406.06,
+            "bergenJob": "Under way",
+            "toBergenM": 1255.55
+          }
+        ],
+        "arrival": 695,
+        "transfer": null,
+        "eastWestSeconds": [
+          12,
+          210
+        ]
+      }
+    ]
+  },
+  {
+    "key": "ocean199-1",
+    "seed": 28,
+    "incident": "berth",
+    "naturalPriority": "schedule",
+    "pilotDue": 1020,
+    "decision": null,
+    "initialEastWestSeconds": [
+      210,
+      12
+    ],
+    "trials": [
+      {
+        "priority": "schedule",
+        "samples": [
+          {
+            "time": 170,
+            "job": "Waiting",
+            "speedKn": 8.42,
+            "groundKn": 7.51,
+            "northM": 7032.75,
+            "eastM": -3254.5,
+            "bergenJob": "Port hold",
+            "toBergenM": 1603.63
+          },
+          {
+            "time": 800,
+            "job": "Under way",
+            "speedKn": 9,
+            "groundKn": 7.81,
+            "northM": 9115.39,
+            "eastM": -2186.86,
+            "bergenJob": "Under way",
+            "toBergenM": 1319.41
+          }
+        ],
+        "arrival": 779,
+        "transfer": null,
+        "eastWestSeconds": [
+          210,
+          12
+        ]
+      },
+      {
+        "priority": "company",
+        "samples": [
+          {
+            "time": 170,
+            "job": "Waiting",
+            "speedKn": 8.42,
+            "groundKn": 7.51,
+            "northM": 7032.75,
+            "eastM": -3254.5,
+            "bergenJob": "Port hold",
+            "toBergenM": 1603.63
+          },
+          {
+            "time": 800,
+            "job": "Under way",
+            "speedKn": 9,
+            "groundKn": 7.81,
+            "northM": 9115.39,
+            "eastM": -2186.86,
+            "bergenJob": "Under way",
+            "toBergenM": 1319.41
+          }
+        ],
+        "arrival": 779,
+        "transfer": null,
+        "eastWestSeconds": [
+          210,
+          12
+        ]
+      }
+    ]
+  },
+  {
+    "key": "ocean199-2",
+    "seed": 5,
+    "incident": "berth",
+    "naturalPriority": "company",
+    "pilotDue": 660,
+    "decision": 120,
+    "initialEastWestSeconds": [
+      210,
+      12
+    ],
+    "trials": [
+      {
+        "priority": "schedule",
+        "samples": [
+          {
+            "time": 119,
+            "job": "Under way",
+            "speedKn": 9,
+            "groundKn": 9.54,
+            "northM": 6107.43,
+            "eastM": -454.69,
+            "bergenJob": "Port hold",
+            "toBergenM": 1586.13
+          },
+          {
+            "time": 120,
+            "job": "Independent",
+            "speedKn": 9,
+            "groundKn": 9.54,
+            "northM": 6111.42,
+            "eastM": -451.84,
+            "bergenJob": "Port hold",
+            "toBergenM": 1590.89
+          },
+          {
+            "time": 170,
+            "job": "Independent",
+            "speedKn": 9,
+            "groundKn": 9.54,
+            "northM": 6311.19,
+            "eastM": -309.32,
+            "bergenJob": "Port hold",
+            "toBergenM": 1829.64
+          },
+          {
+            "time": 800,
+            "job": "Independent",
+            "speedKn": 9,
+            "groundKn": 9.68,
+            "northM": 9198.25,
+            "eastM": 687.83,
+            "bergenJob": "Under way",
+            "toBergenM": 1928.84
+          }
+        ],
+        "arrival": 574,
+        "transfer": 574,
+        "eastWestSeconds": [
+          12,
+          210
+        ]
+      },
+      {
+        "priority": "company",
+        "samples": [
+          {
+            "time": 119,
+            "job": "Under way",
+            "speedKn": 9,
+            "groundKn": 9.54,
+            "northM": 6107.43,
+            "eastM": -454.69,
+            "bergenJob": "Port hold",
+            "toBergenM": 1586.13
+          },
+          {
+            "time": 120,
+            "job": "Waiting",
+            "speedKn": 8.94,
+            "groundKn": 9.48,
+            "northM": 6111.4,
+            "eastM": -451.85,
+            "bergenJob": "Port hold",
+            "toBergenM": 1590.86
+          },
+          {
+            "time": 170,
+            "job": "Waiting",
+            "speedKn": 4.27,
+            "groundKn": 4.8,
+            "northM": 6254.4,
+            "eastM": -349.67,
+            "bergenJob": "Port hold",
+            "toBergenM": 1761.71
+          },
+          {
+            "time": 800,
+            "job": "Under way",
+            "speedKn": 9,
+            "groundKn": 9.68,
+            "northM": 8755.09,
+            "eastM": 665.39,
+            "bergenJob": "Under way",
+            "toBergenM": 1231.26
+          }
+        ],
+        "arrival": 664,
+        "transfer": null,
+        "eastWestSeconds": [
+          210,
+          12
+        ]
+      }
+    ]
+  },
+  {
+    "key": "ocean199-2",
+    "seed": 61,
+    "incident": "engine",
+    "naturalPriority": "schedule",
+    "pilotDue": 660,
+    "decision": 215,
+    "initialEastWestSeconds": [
+      12,
+      210
+    ],
+    "trials": [
+      {
+        "priority": "schedule",
+        "samples": [
+          {
+            "time": 214,
+            "job": "Under way",
+            "speedKn": 9,
+            "groundKn": 9.95,
+            "northM": 7188.99,
+            "eastM": -489.82,
+            "bergenJob": "Engine trouble",
+            "toBergenM": 1623.82
+          },
+          {
+            "time": 215,
+            "job": "Independent",
+            "speedKn": 9,
+            "groundKn": 9.95,
+            "northM": 7193.18,
+            "eastM": -486.88,
+            "bergenJob": "Engine trouble",
+            "toBergenM": 1627.83
+          },
+          {
+            "time": 310,
+            "job": "Independent",
+            "speedKn": 9,
+            "groundKn": 9.98,
+            "northM": 7597.75,
+            "eastM": -216.34,
+            "bergenJob": "Engine trouble",
+            "toBergenM": 2009.27
+          },
+          {
+            "time": 800,
+            "job": "Independent",
+            "speedKn": 9,
+            "groundKn": 10.13,
+            "northM": 10013.37,
+            "eastM": 441.44,
+            "bergenJob": "Under way",
+            "toBergenM": 2069.75
+          }
+        ],
+        "arrival": 578,
+        "transfer": 578,
+        "eastWestSeconds": [
+          210,
+          12
+        ]
+      },
+      {
+        "priority": "company",
+        "samples": [
+          {
+            "time": 214,
+            "job": "Under way",
+            "speedKn": 9,
+            "groundKn": 9.95,
+            "northM": 7188.99,
+            "eastM": -489.82,
+            "bergenJob": "Engine trouble",
+            "toBergenM": 1623.82
+          },
+          {
+            "time": 215,
+            "job": "Waiting",
+            "speedKn": 8.93,
+            "groundKn": 9.88,
+            "northM": 7193.16,
+            "eastM": -486.91,
+            "bergenJob": "Engine trouble",
+            "toBergenM": 1627.79
+          },
+          {
+            "time": 310,
+            "job": "Waiting",
+            "speedKn": 3.25,
+            "groundKn": 4.18,
+            "northM": 7452.12,
+            "eastM": -310.32,
+            "bergenJob": "Engine trouble",
+            "toBergenM": 1842.52
+          },
+          {
+            "time": 800,
+            "job": "Waiting",
+            "speedKn": 8.8,
+            "groundKn": 9.93,
+            "northM": 9387.44,
+            "eastM": 406.06,
+            "bergenJob": "Under way",
+            "toBergenM": 1255.55
+          }
+        ],
+        "arrival": 695,
+        "transfer": null,
+        "eastWestSeconds": [
+          12,
+          210
+        ]
+      }
+    ]
+  },
+  {
+    "key": "ocean199-2",
+    "seed": 28,
+    "incident": "berth",
+    "naturalPriority": "schedule",
+    "pilotDue": 1020,
+    "decision": null,
+    "initialEastWestSeconds": [
+      210,
+      12
+    ],
+    "trials": [
+      {
+        "priority": "schedule",
+        "samples": [
+          {
+            "time": 170,
+            "job": "Waiting",
+            "speedKn": 8.42,
+            "groundKn": 7.51,
+            "northM": 7032.75,
+            "eastM": -3254.5,
+            "bergenJob": "Port hold",
+            "toBergenM": 1603.63
+          },
+          {
+            "time": 800,
+            "job": "Under way",
+            "speedKn": 9,
+            "groundKn": 7.81,
+            "northM": 9115.39,
+            "eastM": -2186.86,
+            "bergenJob": "Under way",
+            "toBergenM": 1319.41
+          }
+        ],
+        "arrival": 779,
+        "transfer": null,
+        "eastWestSeconds": [
+          210,
+          12
+        ]
+      },
+      {
+        "priority": "company",
+        "samples": [
+          {
+            "time": 170,
+            "job": "Waiting",
+            "speedKn": 8.42,
+            "groundKn": 7.51,
+            "northM": 7032.75,
+            "eastM": -3254.5,
+            "bergenJob": "Port hold",
+            "toBergenM": 1603.63
+          },
+          {
+            "time": 800,
+            "job": "Under way",
+            "speedKn": 9,
+            "groundKn": 7.81,
+            "northM": 9115.39,
+            "eastM": -2186.86,
+            "bergenJob": "Under way",
+            "toBergenM": 1319.41
+          }
+        ],
+        "arrival": 779,
+        "transfer": null,
+        "eastWestSeconds": [
+          210,
+          12
+        ]
+      }
+    ]
+  }
+]

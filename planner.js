@@ -32,7 +32,7 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
   const revisions=offshore==='kelda155'
   const ferry=revisions||offshore==='kelda151'
   const kelda=ferry||offshore==='kelda145'||offshore==='kelda147'
-  const regional=/^ocean(?:16[456]|172|197)-[0-3]$/.test(offshore)
+  const regional=/^ocean(?:16[456]|172|197|199)-[0-3]$/.test(offshore)
   const surface=regional||offshore==='ocean160'
   const strain=surface||offshore==='ocean159'
   const ordinary=strain||offshore==='ocean158'
@@ -89,7 +89,9 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
     if(regional){
       s.hazards=[]
       if(!offshore.startsWith('ocean164-'))s.battle.coast165=true
-      const port=offshore.startsWith('ocean197-')
+      const captain=offshore.startsWith('ocean199-')
+      const port=captain||offshore.startsWith('ocean197-')
+      if(captain)s.battle.convoy.priority=Math.imul(seed,0x27d4eb2d)<0?'company':'schedule'
       if(port)Object.assign(s.battle.convoy,{port197:true,berthHold:portClosure(seed)})
       if(port||offshore.startsWith('ocean172-'))s.battle.footprint172=true
       if(s.battle.footprint172||offshore.startsWith('ocean166-'))s.battle.reports166=[]

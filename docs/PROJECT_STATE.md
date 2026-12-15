@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.199 · [Civilian captains](CAPTAINS199.md)** · Regional departure versions 43–46 preserve the lead captain’s priority across reloads. Prior voyages retain their earlier rules.
+
 **0.198 · [Civilian chart](SPLIT198.md)** · Independent ship labels on the patrol chart after a split. Arrival events select Fjord. No new journal format.
 
 **0.197 · [Independent traffic](PORT197.md)** · Regional Open ocean journals 39–42 enable berth delays. Versions 35–38 replay their prior schedules. Fjord may leave to meet the pilot while Puffin stays with Bergen.

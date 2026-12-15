@@ -2186,3 +2186,7 @@ All 991 Node checks passed with concurrency four. Production, offline, standalon
 ## 0.198 · Split convoy chart
 
 [Chart comparisons](SPLIT198.md) at 1152 × 720 and 1440 × 900 passed on build 154f5790. All 12 labels opened the correct reports without changing time or helm orders. The independent AI reader preferred the brighter symbols and identified all three ships, but flagged faint marks around Iowa and a possible warning interpretation for amber. The separate checkpoint trial confirmed that the 12:59 arrival opens Fjord. Production, offline, standalone and all 993 Node checks passed with test concurrency four. No human or Mac trial.
+
+## 0.199 · Civilian priorities
+
+[Matched voyages](CAPTAINS199.md) passed. Two reviewers inferred the tradeoff from paired captures. A third AI reader correctly interpreted [both sets of waits](evidence/core199/solo/detail.jpg) after revision and noted that sailing solo does not imply arrival. Both regional browser checks, save restoration, standalone smoke test, production build, offline build and all 1,007 tests passed on the final revision. The browser reports match 60107b30. Node test concurrency was four. No human or M2 trial.
