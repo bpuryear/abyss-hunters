@@ -1,0 +1,137 @@
+{
+  "browser": "156.0.8078.79",
+  "baseline": "b11c37d5bc9540af203471a48feb1a82c3150a13",
+  "errors": [],
+  "before": {
+    "source": "f94c73fdc42c238d38ae77e873243eeff3e800d14b1d91a2fa212973dc3395b2",
+    "fixture": {
+      "state": {
+        "battle": {
+          "relief164": 2,
+          "index": 0
+        },
+        "hazards": [],
+        "depth": 9,
+        "heading": 0,
+        "x": -11125.281307362902,
+        "y": -27734.34650608724
+      },
+      "water": 11.3,
+      "hullFloor": 18.70684714131524,
+      "floorGap": 3,
+      "viewport": [
+        640,
+        360
+      ],
+      "nearClip": 0.25,
+      "farClip": 90000
+    },
+    "near": {
+      "camera": [
+        0.2813073629021355,
+        2.3625000000000007,
+        140.65349391276007
+      ],
+      "floorVisible": true,
+      "visible": true,
+      "center": 256,
+      "count": 67568,
+      "glError": 0,
+      "sha256": "b8d1e3c432841106d765980614d56c573cef814d7525ad61ba08d5eedd1b2484"
+    },
+    "full": {
+      "camera": [
+        0.2813073629021355,
+        2.3625000000000007,
+        140.65349391276007
+      ],
+      "floorVisible": true,
+      "visible": true,
+      "center": 256,
+      "count": 67610,
+      "glError": 0,
+      "sha256": "cbce541d04fa2b35c4ec935ad9668f3a1d27a8edb14eb9146f826d2aeafa427f"
+    },
+    "surface": {
+      "camera": [
+        0.2813073629021355,
+        33.3,
+        -1059.34650608724
+      ],
+      "floorVisible": true,
+      "visible": true,
+      "center": 256,
+      "count": 19305,
+      "glError": 0,
+      "sha256": "22c670540fc1ecb6976295459fe4eba2716dd296b04d615e5c2b3d10d8c6523a"
+    },
+    "exterior": "36207f0abf131353c2b170912f0d77852af495454cae9c4237625796373b9382"
+  },
+  "after": {
+    "source": "85e64467a4a516b043f4e09eee58c5bac6a59cb9c62abda241512fbff222eaf5",
+    "fixture": {
+      "state": {
+        "battle": {
+          "relief164": 2,
+          "index": 0
+        },
+        "hazards": [],
+        "depth": 9,
+        "heading": 0,
+        "x": -11125.281307362902,
+        "y": -27734.34650608724
+      },
+      "water": 11.3,
+      "hullFloor": 18.70684714131524,
+      "floorGap": 3,
+      "viewport": [
+        640,
+        360
+      ],
+      "nearClip": 0.25,
+      "farClip": 90000
+    },
+    "near": {
+      "camera": [
+        0.2813073629021355,
+        2.3625000000000007,
+        140.65349391276007
+      ],
+      "floorVisible": true,
+      "visible": true,
+      "center": 0,
+      "count": 0,
+      "glError": 0,
+      "sha256": "f5a6f05b7180cf1dbf72d342d1ce4da540f21bc72e73117b8df5482fc87a33d6"
+    },
+    "full": {
+      "camera": [
+        0.2813073629021355,
+        2.3625000000000007,
+        140.65349391276007
+      ],
+      "floorVisible": true,
+      "visible": true,
+      "center": 0,
+      "count": 24,
+      "glError": 0,
+      "sha256": "071beff805340858766008c7107f4ae0377d5f6e23639bdb81e52eca96f74596"
+    },
+    "surface": {
+      "camera": [
+        0.2813073629021355,
+        33.3,
+        -1059.34650608724
+      ],
+      "floorVisible": true,
+      "visible": true,
+      "center": 256,
+      "count": 19305,
+      "glError": 0,
+      "sha256": "22c670540fc1ecb6976295459fe4eba2716dd296b04d615e5c2b3d10d8c6523a"
+    },
+    "exterior": "88e4defe67b66190b0e2f232a9b4bb9c7a17f8dd9e7d812bf6f80c18258b380e"
+  },
+  "passed": true,
+  "comparison": true
+}

@@ -2,6 +2,8 @@ import * as T from 'three'
 import {shingle} from './shingle.js'
 import {floorAt} from './seabed.js'
 
+export const floorRange=320
+
 // A snapped, north-aligned patch follows the eye. The central 320 m always
 // lie inside the grid. Keep both geometry and sediment in world coordinates.
 export function floorMesh(scene,uniforms,common){
@@ -28,7 +30,7 @@ export function floorMesh(scene,uniforms,common){
       void main(){
         vec3 ray=p-cameraPosition;
         float range=length(ray);
-        if(range>320.)discard;
+        if(range>${floorRange}.)discard;
         vec2 q=mat2(.8,.6,-.6,.8)*bed;
         // Break up the long stripes using the same chart-locked drift field
         // as the sand ripples. Keep the fine grains sharp in the foreground.
@@ -92,7 +94,7 @@ export function floorMesh(scene,uniforms,common){
         float gap=max(0.,-p.y-2.7);
         float core=exp(-dot(offset,offset)/31.-gap*.48);
         colour*=(1.-.72*shade)*(1.-.82*core);
-        float visibility=exp(-range*(.0061+.0019*smoothstep(175.,280.,range)))*(1.-smoothstep(200.,320.,range));
+        float visibility=exp(-range*(.0061+.0019*smoothstep(175.,280.,range)))*(1.-smoothstep(200.,${floorRange}.,range));
         gl_FragColor=vec4(mix(deep(ray/range),colour,visibility),1.);
       }`
   })

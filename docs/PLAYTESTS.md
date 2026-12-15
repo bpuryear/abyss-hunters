@@ -1,5 +1,7 @@
 # Test log · 14 December 2026
 
+**[0.218 · Coast](COAST218.md)** · Compared the full exterior at a reproducible shallow Norwegian camera position. Tested a near clip volume, distant shore and a separate above-water camera.
+
 **[0.217 · Shelf](SHELF217.md)** · Compared two revisions against the same three paused Norwegian Sea camera views. The first revision lost five of six votes. Both reviewers preferred the second in all three views.
 
 **[0.216 · Convoy](CONVOY216.md)** · Compare three civilian Follow views at 1440 × 900 against 0.215, then return to live play and check orders.
