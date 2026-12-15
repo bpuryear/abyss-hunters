@@ -12,7 +12,7 @@ import {sinkingDepth} from './playback.js'
 import {waterBackdrop} from './water-backdrop.js'
 import {marineSnow} from './marine-snow.js'
 import {plumeOffsets} from './breach.js'
-import {orbitDistance,followPitch,submergedOrbit} from './scale.js'
+import {bridgeRise,orbitDistance,followPitch,submergedOrbit} from './scale.js'
 import {wakeTrail} from './wake.js'
 import {frontNorth,roughWater,extraSea} from './rough-water.js'
 import {floatPose,seaShader as swell} from './float.js'
@@ -1077,7 +1077,7 @@ export function createOcean(canvas){
      az=a;el=e;rad=r;focusAngle=angle
      // A contact can disappear while the simulation clock is paused.
      const publicIds=s.contacts?.filter(publicTrack).map(c=>c.id).join(',')
-     const key=[bed?.id,publicIds,singleLock?.id,group?.x,group?.y,group?.radius,light,fraction,poseFraction,render.followBoat,autoElevation,lowOrbit,bluewater,inWake,b?.wake?.run?.start,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
+     const key=[bed?.id,publicIds,singleLock?.id,group?.x,group?.y,group?.radius,light,fraction,poseFraction,render.followBoat,render.bridgeInset,autoElevation,lowOrbit,bluewater,inWake,b?.wake?.run?.start,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
      if(!force&&cached===key)return
      cached=key
    }else cached=''
@@ -1314,6 +1314,10 @@ export function createOcean(canvas){
    camera.lookAt(origin.x-6*Math.sin(focusAngle)+shake*Math.cos(t*53),
      origin.y+(focus?.kind==='site'?9:3)+shake*Math.sin(t*61),origin.z-6*Math.cos(focusAngle))
    if(inWake||group)camera.lookAt(origin)
+   const inset=ownLow&&!transit&&render.followBoat?render.bridgeInset:0
+   if(inset)camera.updateMatrixWorld()
+   const rise=bridgeRise(camera,h,inset,own?.length??105,own?.beam??10,boat.position.y)
+   if(camera.view.offsetY!==rise)camera.setViewOffset(w,h,offset,rise,w,h)
    render.viewAngle=inWake||group?null:viewAngle(camera.getWorldDirection(look),s.heading)
    if(coast?.visible||traffic)camera.updateMatrixWorld()
    if(group&&!singleLock)render.seaRuler?.(seaRuler(camera,depth,w,h,chartWidth,sidebar))

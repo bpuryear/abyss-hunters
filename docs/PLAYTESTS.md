@@ -2146,3 +2146,7 @@ The [1440 × 900 desktop run](evidence/core188/play/report.json) started paused 
 ## 0.189 · Submerged stern wash
 
 The [close run](evidence/core189/play/report.json) and [wide run](evidence/core189/wide/play/report.json) used the same paused helm orders and eight seconds of subsequent movement as 0.188. Orbiting and returning preserved clock, range and orders. No script errors or external startup requests. Two reviewers independently preferred the corrected wash. The four reviewed wide captures matched the final build byte for byte after adding the near-camera fade. The close stern crop showed no visible change above the HUD, while the wide stern crop changed 5,365 pixels at a threshold of eight luma levels. [Limits and reproduction](WASH189.md). The full suite passed 967 tests before the near-camera adjustment. All 15 targeted wake, wash and playback tests passed again after it.
+
+## 0.190 · Exterior framing
+
+[Matched stern views and test commands](FRAME190.md). The manual turn ran at 1440 × 900 and 1152 × 720. Both showed the previously obscured stern. All four wide views matched 0.189 byte for byte. The independent comparison favored the clearer silhouette but flagged the lost surface texture. 968 tests passed on Linux.

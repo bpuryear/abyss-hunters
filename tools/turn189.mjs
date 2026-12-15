@@ -9,7 +9,7 @@ const wide=process.env.WIDE==='1'
 const out=process.env.OUT||'docs/evidence/core189/'+(wide?'wide/':'')+(process.env.BUILD?'before':'play')
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
-const viewport={width:1440,height:900},broadside={x:120,y:wide?28:110},drag={x:155,y:wide?15:35}
+const viewport={width:Number(process.env.WIDTH||1440),height:Number(process.env.HEIGHT||900)},broadside={x:120,y:wide?28:110},drag={x:155,y:wide?15:35}
 const log={viewport,broadsideDrag:broadside,drag,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),errors:[]}
 try{
   const p=await browser.newPage({viewport})
@@ -95,6 +95,17 @@ try{
   await orbit(drag)
   await capture('stern')
   assert.notEqual(log.stern.angle,log.turn.angle)
+  if(process.env.PHOTO==='1'){
+    await p.keyboard.press('p')
+    await tick(350)
+    assert.ok(await p.isVisible('#photoTools'))
+    await p.screenshot({path:out+'/photo.jpg',quality:84})
+    await p.keyboard.press('Escape')
+    await capture('restored')
+    assert.deepEqual(log.restored.helm,log.stern.helm)
+    assert.equal(log.restored.angle,log.stern.angle)
+    assert.equal(log.restored.clock,log.stern.clock)
+  }
   await orbit(drag,true)
   await capture('returned')
   for(const state of [log.stern,log.returned]){

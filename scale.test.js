@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {orbitDistance,gridSpacing,followPitch,submergedOrbit} from './scale.js'
+import {bridgeRise,orbitDistance,gridSpacing,followPitch,submergedOrbit} from './scale.js'
 import {fleets,regions} from './regions.js'
 import {historical} from './historical.js'
 
@@ -63,4 +63,27 @@ test('low follow orbit keeps a submerged subject in view across zoom and aspect 
   assert.equal(followPitch(-.3,105,30),-.3)
   assert.equal(followPitch(1,105,8),1)
   assert.equal(followPitch(.8,89,112),.8)
+})
+
+import {PerspectiveCamera,Vector3} from 'three'
+test('bridge clearance changes only framing and cannot accumulate',()=>{
+  const c=new PerspectiveCamera(48,1.6,.1,10000)
+  c.position.set(-65,34,65)
+  c.lookAt(0,3,-6)
+  c.updateMatrixWorld()
+  const rise=()=>bridgeRise(c,900,256,105,10,0)
+  const delta=rise()
+  assert.ok(delta>0&&delta<=180)
+  const point=new Vector3(0,-5,62.5)
+  const before=point.clone().project(c)
+  c.setViewOffset(1440,900,0,delta,1440,900)
+  const after=point.project(c)
+  assert.equal(before.x,after.x)
+  assert.ok(Math.abs((after.y-before.y)*450-delta)<1e-8)
+  assert.ok(Math.abs(rise()-delta)<1e-8)
+  assert.equal(bridgeRise(c,900,0,105,10,0),0)
+  c.position.set(200,10,0)
+  c.lookAt(0,3,-6)
+  c.updateMatrixWorld()
+  assert.equal(rise(),0)
 })

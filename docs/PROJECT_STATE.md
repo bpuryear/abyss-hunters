@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.190 · [Exterior framing](FRAME190.md)** · Low own-boat orbit accounts for the corner HUD. Keep the camera angle and helm orders independent of the instrument layout.
+
 **0.189 · [Submerged stern wash](WASH189.md)** · The underwater pass shares the sampled course with the surface wake. It uses the interpolated boat clock and each release’s hull height.
 
 **0.188 · [Underwater rendering](WATER188.md)** · Reduced resolution-dependent particle brightness. Rejected the first seabed trial. The revised seabed split the internal blind comparison.

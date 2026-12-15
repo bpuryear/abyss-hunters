@@ -1634,6 +1634,7 @@ function drawSea(wall,force=false){
   }
   render.closeFrame=closeFrame
   render.followBoat=external&&!photo&&!shot&&!formation&&!closeFrame&&!inWake()
+  render.bridgeInset=render.followBoat&&$('game').classList.contains('bridge')?Math.max($('helm').offsetHeight,$('map').offsetHeight)+10:0
   render.fixedFrame=fixedFrame
   if(rejoining){
     render.fixedFrame=resumeFormation(rejoining.frame,pose.battle.convoy.members,free,height,wall-rejoining.wall)

@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.190 · [Exterior framing](docs/FRAME190.md)** · Orbit behind Sable with the corner HUD open to see the stern and wash above the controls.
+
 **0.189 · [Submerged stern wash](docs/WASH189.md)** · Watch the water behind Sable while changing speed and turning in Open ocean. Scroll out to see more of the trail.
 
 **0.188 · [Underwater visibility](docs/WATER188.md)** · Suspended particles retain more consistent brightness across resolution changes. Seabed texture fades with distance.
