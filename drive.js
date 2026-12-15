@@ -20,3 +20,15 @@ export function tickDrive(d,speed){
     }
   }
 }
+
+// A rising edge gives one decision per heating cycle, including at 32×.
+// Next event is an explicit request for a stop regardless of assistance.
+export function heatDecision(before,drive,rate,assist,seeking){
+  return !!(drive&&!drive.cooldown&&before<80&&drive.heat>=80&&
+    (seeking||(assist&&rate>1)))
+}
+export function heatMessage(s,trip){
+  const heat=Math.floor(s.battle.drive.heat)
+  const effect=trip?'8 kn limit in '+trip+' s · 16 kn avoids it':s.targetSpeed<=16?s.targetSpeed+' kn set · Cooling on resume':'No limit projected'
+  return 'Drive heat '+heat+'% · '+effect
+}

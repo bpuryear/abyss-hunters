@@ -1386,3 +1386,7 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 #stationReview.pilotTable h3{margin-top:9px;padding-top:8px}
 #reviewMission .pilotEstimate{font-size:13px;white-space:nowrap;gap:6px}
 #watchLine .holdReset small{color:#ffcf8c;letter-spacing:.035em}
+
+/* Keep the active clock distinct from keyboard focus after an automatic stop. */
+#top .rates button.active{background:#bad3c5;color:#132d29;border-color:#d3e7da;box-shadow:none;font-weight:600}
+#top .rates button:focus-visible{outline:1px dashed #fff;outline-offset:1px}

@@ -154,3 +154,4 @@
   left:var(--speed-limit);border-color:#ff996f;
   background:repeating-linear-gradient(-45deg,#fb8a664d 0 2px,transparent 2px 5px)
 }
+#helm.helm-bank .thermal button.heatChoice:enabled{background:#f0c581;color:#211c14;border-color:#ffe7b8}

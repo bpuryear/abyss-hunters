@@ -1,0 +1,68 @@
+{
+  "baseline": false,
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "raw": "[15,15,331,[[0,\"ocean112\",1,\"auto\"],[0,\"speed\",16],[300,\"speed\",20]],1013007050]",
+  "sha256": "676b402babb3ebd657758adf2ba9c864908454770a4ebc3e0e8a27835c597852",
+  "browser": "156.0.8078.79",
+  "steps": [
+    {
+      "name": "start",
+      "time": "05:31",
+      "order": 20,
+      "thermal": "Heat 55% · Limit in 23s",
+      "paused": true,
+      "rate": 1,
+      "hint": "PAUSED · Battle restored"
+    },
+    {
+      "name": "assist",
+      "time": "05:44",
+      "order": 20,
+      "thermal": "Heat 81% · Limit in 10s",
+      "paused": true,
+      "rate": 1,
+      "hint": "AUTO-PAUSED · 1× · Drive heat 81% · 8 kn limit in 10 s · 16 kn avoids it"
+    },
+    {
+      "name": "ordered",
+      "time": "05:44",
+      "order": 16,
+      "thermal": "Heat 81%",
+      "paused": true,
+      "rate": 1,
+      "hint": "AUTO-PAUSED · 1× · Drive heat 81% · 16 kn set · Cooling on resume"
+    },
+    {
+      "name": "cooled",
+      "time": "05:56",
+      "order": 16,
+      "thermal": "Heat 63%",
+      "paused": false,
+      "rate": 1,
+      "hint": "Click to steer · Drag to pan · Scroll to zoom"
+    },
+    {
+      "name": "next",
+      "time": "05:44",
+      "order": 20,
+      "thermal": "Heat 81% · Limit in 10s",
+      "paused": true,
+      "rate": 1,
+      "hint": "AUTO-PAUSED · 1× · Drive heat 81% · 8 kn limit in 10 s · 16 kn avoids it"
+    },
+    {
+      "name": "manual",
+      "time": "06:03",
+      "order": 20,
+      "thermal": "Cooling · 51s",
+      "paused": false,
+      "rate": 32,
+      "hint": "Click to steer · Drag to pan · Scroll to zoom"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

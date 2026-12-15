@@ -1,6 +1,8 @@
 # Where Abyss loses the captain
 
-**[Compare a closure and two endings](reset.md).** In watch 15 the [current HUD](../evidence/core142/new/reset.jpg) explains five seconds lost. Q shows why waiting wins and diverting loses. The larger weakness is how often one policy succeeds. Boarding a pilot and changing speed repeatedly won 62 of 62 fresh eligible departures. Compare that strategy with a limited number of deliberate changes before adjusting drive rules.
+**[A five-second finish](heat.md).** Assisted time now stops before forced cooling. One burst after boarding won 63 of 64 fresh relief watches. Repeating took 994 additional orders to win one more. Test whether steady cruise can preserve the decision without rewarding repetition.
+
+**[Compare a closure and two endings](reset.md).** In watch 15 the [current HUD](../evidence/core142/new/reset.jpg) explains five seconds lost. Q shows why waiting wins and diverting loses. The larger weakness is how often one policy succeeds. Boarding a pilot and changing speed repeatedly won 62 of 62 fresh eligible departures. The [follow-up](heat.md) limits speed changes.
 
 **[Compare six speed orders](speed.md).** At 16 kn leaving immediately had a winning lane in every sampled relief watch. Following the earlier estimate won 50 of 58. The pilot mainly protects against schedule changes. The variable trial above extends that fixed-speed comparison.
 

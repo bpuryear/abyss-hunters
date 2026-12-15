@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+0.143 gives the captain a decision before forced cooling. [Paired tests](gap51/heat.md) found one burst after boarding won 63 of 64. Test sustained cruise across Standard and Sealed starts and check human recovery after interruptions.
+
 0.142 explains lost progress in the live passage strip and Q. [Outcomes](gap51/reset.md). Heat-based cycling with the pilot won all 62 eligible fresh trials. Test a few deliberate speed orders, compare total input burden and check new players’ ability to recover after an interruption.
 
 0.141 adds comparative station speed estimates and a 16 kn debrief reference. [Speed sweep](gap51/speed.md). Next test changing speed and early reassessment on new departures. No direct competitive play or hardware timing result.

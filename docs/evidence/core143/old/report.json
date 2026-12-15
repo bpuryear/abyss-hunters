@@ -1,0 +1,50 @@
+{
+  "baseline": true,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "raw": "[15,15,331,[[0,\"ocean112\",1,\"auto\"],[0,\"speed\",16],[300,\"speed\",20]],1013007050]",
+  "sha256": "215c63b042cb82da7024e17a4a6f0e854d4c4bc347fafa939b22adb914b3542a",
+  "browser": "156.0.8078.79",
+  "steps": [
+    {
+      "name": "start",
+      "time": "05:31",
+      "order": 20,
+      "thermal": "Heat 55% · Limit in 23s",
+      "paused": true,
+      "rate": 1,
+      "hint": "PAUSED · Battle restored"
+    },
+    {
+      "name": "assist",
+      "time": "05:54",
+      "order": 20,
+      "thermal": "Cooling · 60s",
+      "paused": true,
+      "rate": 32,
+      "hint": "PAUSED · Drive overheated · cooling"
+    },
+    {
+      "name": "next",
+      "time": "05:54",
+      "order": 20,
+      "thermal": "Cooling · 60s",
+      "paused": true,
+      "rate": 1,
+      "hint": "PAUSED · 354 s · Drive overheated. Limited to 8 kn for 60 s."
+    },
+    {
+      "name": "manual",
+      "time": "06:03",
+      "order": 20,
+      "thermal": "Cooling · 51s",
+      "paused": false,
+      "rate": 32,
+      "hint": "Click to steer · Drag to pan · Scroll to zoom"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

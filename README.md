@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.143 · Drive heat** · Assisted fast-forward pauses before forced cooling. Choose 16 kn cruise or keep the current order and press Play. [Paired replay and balance results](docs/gap51/heat.md).
+
 **0.142 · Lost hold time** · In Sealed watch 15 keep Outer at 16 kn. At 16:50 press Q to compare routes. [Browser results and variable speed study](docs/gap51/reset.md).
 
 **0.141 · Station estimates** · W at 03:00 on a stopped Sealed relief watch shows six speeds on two passages. [Try the comparison](docs/gap51/speed.md).

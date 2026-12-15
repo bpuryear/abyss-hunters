@@ -16,6 +16,7 @@ import {formationGuide,fixedFormation,fitsFormation,resumeFormation} from './for
 import {yieldNearOuter,resumedOutlook} from './passage-window.js'
 import {comparePassages,passageMarkup,needsPassageReview} from './passage-review.js'
 import {civilianSpeed,civilianReport,recentActivity,activity,trafficNotice} from './civilian-report.js'
+import {heatDecision,heatMessage} from './drive.js'
 import {speedLimit} from './speed-limit.js'
 import {detourOptions,commitDetour,previewHeading,entryText} from './detour-preview.js'
 import {qualityFor} from './graphics.js'
@@ -788,7 +789,11 @@ function refresh(){
   act('nextEvent').textContent=seeking?'Stop run':'Next event'
   act('nextEvent').classList.toggle('active',seeking)
   act('rate').textContent=rate+'×'
-  for(const key of document.querySelectorAll('[data-rate]'))key.classList.toggle('active',+key.dataset.rate===rate)
+  for(const key of document.querySelectorAll('[data-rate]')){
+    const active=+key.dataset.rate===rate
+    key.classList.toggle('active',active)
+    if(key.getAttribute('aria-pressed')!==String(active))key.setAttribute('aria-pressed',String(active))
+  }
   act('pause').classList.toggle('active',paused)
   const diverting=s.rescue?.active
   $('phase').textContent=diverting?'rescue':s.phase
@@ -962,7 +967,11 @@ function refresh(){
   if(s.single&&paused&&!external&&!s.damage)$('hintText').textContent='PAUSED · Click open water to preview heading · Space resumes'
   if(external&&paused&&!s.damage)$('hintText').textContent=s.battle?'PAUSED · Space to resume':'PAUSED · '+instruction+'  [V] Chart'
   if(seeking)$('hintText').textContent=rate+'× · Running to next event · N to stop'
-  if(paused&&stopReason)$('hintText').textContent='PAUSED · '+incidentText(stopReason)
+  if(paused&&stopReason){
+    $('hintText').textContent=stopReason==='Drive heat'
+      ?'AUTO-PAUSED · '+rate+'× · '+heatMessage(s,projection.trip)
+      :'PAUSED · '+incidentText(stopReason)
+  }
   $('report').hidden=!!(s.single&&!external&&paused&&stopReason&&!plotting&&
     $('report').textContent===incidentText(stopReason))
   const incident=!plotting&&convoyStop()
@@ -2314,6 +2323,7 @@ window.onresize=()=>{if(s)refresh()}
 document.onvisibilitychange=()=>{meter.reset();adaptive.sample(performance.now(),false);if(document.hidden&&s&&!s.result){if(panel.open)drill?.hold();cancelSeek();if(photo)wasPaused=true;paused=true;refresh()}}
 function tick(){
   if(bookingDue(s))return offerPilot()
+  const heatBefore=s.battle?.drive?.heat
   const coasting=seeking&&s.battle?.bluewater&&!s.battle.guided&&!s.repairing&&!s.targetSpeed&&s.speed>0
   const brakeMark=seeking&&s.battle?.waypoint?.stop&&s.battle.waypoint
   const outside=seeking&&!bergenNear(s)
@@ -2396,6 +2406,14 @@ function tick(){
       stopReason=pilotOffer(s)?dutyText(s):dutyEvent(s)
       paused=true
       acc=0
+    }
+    // Let dispatches and incident stops keep their own explanation.
+    if(!paused&&heatDecision(heatBefore,s.battle.drive,rate,prefs.assist,seeking)&&forecast(s).trip){
+      cancelSeek()
+      paused=true
+      rate=1
+      acc=0
+      stopReason='Drive heat'
     }
     if(station&&!photo)direct()
     const event=external&&!station&&prefs.followHits&&cameraEvent(s)

@@ -110,6 +110,8 @@ export function mountHelm(container,command){
     thermal.hidden=!d
     if(d){
       cruise.disabled=!!s.repairing
+      cruise.classList.toggle('heatChoice',!!projection.trip&&!d.cooldown&&d.heat>=80)
+      cruise.title='Order 16 kn to cool the drive. Keeps the current pause state.'
       cruise.textContent=limit.cause?'Set 16 kn':'16 kn cruise'
       readout.textContent=d.cooldown?
         'Cooling · '+d.cooldown+'s':

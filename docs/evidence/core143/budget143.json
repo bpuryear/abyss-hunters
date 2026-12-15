@@ -1,0 +1,206 @@
+{
+  "source": "Sealed drawDeparture xorshift32 0x143c0ffe",
+  "draws": 128,
+  "excludedRecalls": 64,
+  "method": "Auto 16 kn to posted short lane, stop on relief at 01:00. At 03:00 choose earlier 16 kn estimate per departure time, North on ties. Leave now or take pilot and sail at 05:15. Same lane for all four policies in each arm. Fixed orders 16 kn once. Variable starts at 20 kn and checks displayed heat every five seconds while Auto is active. Drop to 16 kn at 80% or above and restore 20 kn at 15% or below. Commands count explicit speed orders from departure, including the first. One and two bursts stop issuing orders at 2 and 4 commands respectively. Unlimited cycles until Auto disengages. Prior compares each policy against the preceding one in this sequence. Finishes are seconds, null for losses.",
+  "limitations": "Scripted relief only. No later route changes. Repeated speed orders assume prompt responses. Both arms use the same departure seeds. No player workload or preference measurement.",
+  "leave": {
+    "count": 64,
+    "totals": {
+      "fixed": {
+        "wins": 53,
+        "trips": 0,
+        "commands": 64,
+        "maxCommands": 1,
+        "gainsVsFixed": [],
+        "lossesVsFixed": [],
+        "gainsVsPrior": [],
+        "lossesVsPrior": []
+      },
+      "oneBurst": {
+        "wins": 53,
+        "trips": 0,
+        "commands": 128,
+        "maxCommands": 2,
+        "gainsVsFixed": [],
+        "lossesVsFixed": [],
+        "gainsVsPrior": [],
+        "lossesVsPrior": []
+      },
+      "twoBursts": {
+        "wins": 53,
+        "trips": 0,
+        "commands": 256,
+        "maxCommands": 4,
+        "gainsVsFixed": [],
+        "lossesVsFixed": [],
+        "gainsVsPrior": [],
+        "lossesVsPrior": []
+      },
+      "unlimited": {
+        "wins": 59,
+        "trips": 0,
+        "commands": 1177,
+        "maxCommands": 21,
+        "gainsVsFixed": [
+          831064749,
+          2982224367,
+          1837896669,
+          2848480041,
+          3457236255,
+          1561367841
+        ],
+        "lossesVsFixed": [],
+        "gainsVsPrior": [
+          831064749,
+          2982224367,
+          1837896669,
+          2848480041,
+          3457236255,
+          1561367841
+        ],
+        "lossesVsPrior": []
+      }
+    },
+    "changed": [
+      {
+        "seed": 831064749,
+        "lane": "outer",
+        "finishes": {
+          "fixed": null,
+          "oneBurst": null,
+          "twoBursts": null,
+          "unlimited": 1315
+        }
+      },
+      {
+        "seed": 2982224367,
+        "lane": "north",
+        "finishes": {
+          "fixed": null,
+          "oneBurst": null,
+          "twoBursts": null,
+          "unlimited": 1249
+        }
+      },
+      {
+        "seed": 1837896669,
+        "lane": "north",
+        "finishes": {
+          "fixed": null,
+          "oneBurst": null,
+          "twoBursts": null,
+          "unlimited": 1249
+        }
+      },
+      {
+        "seed": 2848480041,
+        "lane": "north",
+        "finishes": {
+          "fixed": null,
+          "oneBurst": null,
+          "twoBursts": null,
+          "unlimited": 1265
+        }
+      },
+      {
+        "seed": 3457236255,
+        "lane": "north",
+        "finishes": {
+          "fixed": null,
+          "oneBurst": null,
+          "twoBursts": null,
+          "unlimited": 1255
+        }
+      },
+      {
+        "seed": 1561367841,
+        "lane": "north",
+        "finishes": {
+          "fixed": null,
+          "oneBurst": null,
+          "twoBursts": null,
+          "unlimited": 1249
+        }
+      }
+    ]
+  },
+  "board": {
+    "count": 64,
+    "totals": {
+      "fixed": {
+        "wins": 62,
+        "trips": 0,
+        "commands": 64,
+        "maxCommands": 1,
+        "gainsVsFixed": [],
+        "lossesVsFixed": [],
+        "gainsVsPrior": [],
+        "lossesVsPrior": []
+      },
+      "oneBurst": {
+        "wins": 63,
+        "trips": 0,
+        "commands": 128,
+        "maxCommands": 2,
+        "gainsVsFixed": [
+          3235947510
+        ],
+        "lossesVsFixed": [],
+        "gainsVsPrior": [
+          3235947510
+        ],
+        "lossesVsPrior": []
+      },
+      "twoBursts": {
+        "wins": 63,
+        "trips": 0,
+        "commands": 256,
+        "maxCommands": 4,
+        "gainsVsFixed": [
+          3235947510
+        ],
+        "lossesVsFixed": [],
+        "gainsVsPrior": [],
+        "lossesVsPrior": []
+      },
+      "unlimited": {
+        "wins": 64,
+        "trips": 0,
+        "commands": 1122,
+        "maxCommands": 21,
+        "gainsVsFixed": [
+          3235947510,
+          308282919
+        ],
+        "lossesVsFixed": [],
+        "gainsVsPrior": [
+          308282919
+        ],
+        "lossesVsPrior": []
+      }
+    },
+    "changed": [
+      {
+        "seed": 3235947510,
+        "lane": "outer",
+        "finishes": {
+          "fixed": null,
+          "oneBurst": 1314,
+          "twoBursts": 1304,
+          "unlimited": 1224
+        }
+      },
+      {
+        "seed": 308282919,
+        "lane": "north",
+        "finishes": {
+          "fixed": null,
+          "oneBurst": null,
+          "twoBursts": null,
+          "unlimited": 1262
+        }
+      }
+    ]
+  }
+}
