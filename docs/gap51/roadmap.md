@@ -33,6 +33,8 @@
 
 **Orientation in 0.74** · In a [masked internal screenshot comparison](../PLAYTESTS.md#074--orientation) one independent reviewer could now rank ships and identify the widest pair. Check the loss of the persistent follow instruction with new players. Then test whether viewers can explain why Fjord resumes movement while Bergen still reports engine trouble in Crossing 63. The group's activity history already records job changes. Try clearer language for the existing reports before changing the simulation.
 
+**Concurrent delays in 0.75** · [Crossing 63](../PLAYTESTS.md#075--convoy-delays) shows two delays at once and preserves their different end times. Next compare a sailing without an engine interruption to the existing one, holding the route and weather constant. Record changes to passage occupancy, choices and outcomes. Check that players can distinguish a ship ending its own delay from permission to enter the passage.
+
 # Why the current game feels thin
 
 Open ocean gives away most of the situation at the start. The roster supplies the answers, the objective is usually settled early under the tested script, and much of the remaining trip is spent executing a return. The game has detailed controls for individual moments. It rarely asks the captain to reconsider an earlier commitment.

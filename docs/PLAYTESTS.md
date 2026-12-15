@@ -861,3 +861,28 @@ OUT=/tmp/late74 node tools/edge74.mjs
 ```
 
 [Live readings](evidence/core74/live/ranges.json) · 21/21 matches on opening, five one-second steps and pause. The same harness flagged all 21 missing readings in the previous build. [Late crossing](evidence/core74/edge/edge.json) · At 16:07 on a 1152 × 720 desktop Puffin cleared the expanded chart by 6.2 px. Clicking its tag retained pause and the chart size. [Overview](evidence/core74/edge/overview.png) · [After click](evidence/core74/edge/puffin.png). [Normal](evidence/core74/formation.json) and [narrow](evidence/core74/narrow/formation.json) checks cover switching cameras and returning from chart and photo. No M2 measurement or new model assets.
+
+## 0.75 · Convoy delays
+
+The [Sea Power study](gap51/sea-power.md) prompted a question about reporting changes as they happen. On Crossing 63 Outer the grouped chart displayed only the first delayed ship. In the [old exterior](evidence/core75/baseline/before-roster.png), Fjord was “Yielding”, Puffin was “Matching pace” and the log mentioned only Bergen. The [old history](evidence/core75/baseline/after-inspector.png) required subtracting two timestamps to recover the duration.
+
+**Replay** · Bergen reports engine trouble at 03:20. Fjord yields at 03:30 while still moving at 8.8 kn. It reaches zero speed at 04:19. In the [05:32 full chart](evidence/core75/restore.png), both delays appear. In the [exterior](evidence/core75/before-roster.png), the timer measures 02:02 of yielding including deceleration. At 05:33 Fjord accelerates while Bergen remains delayed until 06:46. The [05:34 roster](evidence/core75/after-roster.png) and [activity](evidence/core75/after-inspector.png) show the release and the 02:03 duration. The ship’s release does not imply the passage is open.
+
+The live button uses public activity history, shows one ship at a time and favors ongoing delays over releases. I opens the convoy inspector independently. Grouped chart labels list concurrent delays on different ships. The inset retains compact labels. If two issues affect one ship, its current recorded job still takes priority. The 30-second release reminder can pass quickly at high time compression. History retains up to eight changes per ship. No new time stops, vessel assets, simulation or save changes.
+
+**Independent comparison** · An agent given N (0.74) and W ([candidate roster](evidence/core75/candidate/after-roster.png) and [inspector](evidence/core75/candidate/after-inspector.png)) identified the two causes and preferred W for the visible duration and release time. The extra notice occupied more space. “With Bergen” lost the action and “Traffic delay” omitted yielding. The final build uses “Pacing Bergen” in the roster and records yielding in the activity list. No human or commercial-game comparison.
+
+**Checks** · npm test passed 419 tests including a chart text probe and replay at the boundary, timer expiration and simultaneous notices. npm run build and npm run offline passed. node tools/standalone.js reported zero external requests and script errors. node tools/legacy51.mjs passed [33 legacy checks](evidence/core75/legacy.txt). Chromium replay restored a checkpoint at 05:32, clicked the notice, returned to the same paused camera, advanced two seconds at 1× and inspected again. [1280 × 720](evidence/core75/traffic.json) · [1152 × 720](evidence/core75/narrow/traffic.json) · [incident check](evidence/core75/incident.json).
+
+```
+BASELINE=1 BUILD=../Abyss-0.74.0.html OUT=/tmp/old75 node tools/traffic75.mjs
+OUT=/tmp/normal75 node tools/traffic75.mjs
+WIDTH=1152 OUT=/tmp/narrow75 node tools/traffic75.mjs
+OUT=/tmp/incident75 node tools/incident68.mjs
+OUT=/tmp/history75 node tools/history57.mjs
+OUT=/tmp/jobs75 node tools/jobs41.mjs
+```
+
+[History regression](evidence/core75/history.json) passed restore, recovery, enlarged text and folded UI. The [roster regression](evidence/core75/jobs.txt) exercised compressed time, chart zoom, selection and pause.
+
+**Next experiment** · An independent Node probe reported a scheduled Bergen incident in all 128 Crossing Outer runs. Setting service duration to zero in memory still produced the report in all 128 because convoyEvent checks the start independently. In that probe 21 runs still yielded before 750 seconds or earlier session end. These are exploratory findings. Reproduce with a checked-in fixture before changing simulation rules and preserve the original journals.

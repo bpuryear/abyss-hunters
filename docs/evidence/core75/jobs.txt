@@ -1,0 +1,32 @@
+03:20
+Group label {
+  text: 'CONVOY · 3',
+  x: 98.50210373327485,
+  y: 297.8456048046245,
+  watch: { x: 98.50210373327485, y: 315.8456048046245 },
+  status: {
+    text: 'Bergen · Engine trouble',
+    x: 98.50210373327485,
+    y: 333.8456048046245,
+    width: 179.4000701904297
+  }
+}
+CIVILIAN CONVOY
+SPEED
+Fjord
+Holding back
+8.9 kn
+Bergen
+Engine trouble
+1.0 kn
+Puffin
+Pacing Bergen
+0.6 kn
+View formation
+{
+  BERGEN: { x: 263.54779354744784, y: 302.59394807060005 },
+  FJORD: { x: 337.0352472437862, y: 266.45537290562635 },
+  PUFFIN: { x: 319.80060508838693, y: 346.369693365477 }
+}
+Bergen inspection paused at 1× from compressed pause and live play
+PASS

@@ -6,16 +6,48 @@ export function civilianReport(s,id){
   return {
     id:member.id,name,
     kind:kind==='liner'?'Cargo liner':'Tug',
-    job:activity(job),
+    job:activity(job,true),
     speed:speed.toFixed(1)+' kn',
     range:(Math.hypot(x-s.x,y-s.y)/1000).toFixed(2)+' km from Sable'
   }
 }
 
-const activity=job=>job==='Waiting'?'Pacing':job
+// Keep simulation jobs stable across saves. Compact labels share the chart
+// and roster, while reports have room to explain the reason for a change.
+export function activity(job,detail=false){
+  switch(job){
+    case 'Waiting':return detail?'Holding back for convoy':'Holding back'
+    case 'Matching pace':return detail?'Matching Bergen’s pace':'Pacing Bergen'
+    case 'Yielding':return detail?'Yielding to traffic':'Traffic delay'
+    case 'Regrouping':return detail?'Regrouping with convoy':'Regrouping'
+    default:return job
+  }
+}
+
+// Prefer an ongoing delay. Show its end for 30 simulation seconds unless
+// another ship needs to yield. History contains only public job changes.
+export function trafficNotice(group,now){
+  let last=null
+  for(const {id,name} of group.members){
+    const history=group.history[id]
+    for(let i=history.length-1;i>=0;i--){
+      const start=history[i].time
+      if(start>now||history[i].job!=='Yielding')continue
+      const end=history[i+1]?.time
+      if(end===undefined||end>now)return {id,name,start,end:null}
+      if(now-end<30&&(!last||end>last.end))last={id,name,start,end}
+      break
+    }
+  }
+  return last
+}
 export function recentActivity(s,id){
   const entries=s?.battle?.convoy?.history?.[id]
   if(!Array.isArray(entries))return []
   return entries.filter(entry=>entry.time<=s.time).reverse()
-    .map(({time,job})=>({time,job:activity(job)}))
+    .map(({time,job},i,rows)=>{
+      if(job!=='Yielding')return {time,job:activity(job,true)}
+      const until=i===0?s.time:rows[i-1].time
+      return {time,job:i===0?'Yielding to traffic':'Yielded to traffic',duration:until-time}
+    })
 }

@@ -1,0 +1,57 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "f42e59574a2058439c700f2fe0d3602a02139e38671851bc02785caa7eae135e",
+  "steps": [
+    {
+      "name": "alert",
+      "clock": "02:12 / 22:00",
+      "alert": "PAUSED · Bergen reports engine trouble.\nReport [I]Follow Bergen",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "watch": "Watching SableAll clear · Length 85 m",
+      "exterior": false
+    },
+    {
+      "name": "report",
+      "clock": "02:12 / 22:00",
+      "alert": "",
+      "sheet": "02:12 · Paused\n\nCamera · Sable\n\nFjord\nUnder way\nBergen\nEngine trouble\nPuffin\nMatching Bergen’s pace\n\nBergen · Cargo liner · 8.5 kn\n12.84 km from Sable\n\nRecent activity\n02:12\nEngine trouble\n00:00\nUnder way\nFit Sable + Bergen on chart\nBack\nFollow Bergen in exterior",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "watch": "Watching SableAll clear · Length 85 m",
+      "exterior": false
+    },
+    {
+      "name": "back",
+      "clock": "02:12 / 22:00",
+      "alert": "PAUSED · Bergen reports engine trouble.\nReport [I]Follow Bergen",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "watch": "Watching SableAll clear · Length 85 m",
+      "exterior": false
+    },
+    {
+      "name": "follow",
+      "clock": "02:12 / 22:00",
+      "alert": "PAUSED · Bergen reports engine trouble.",
+      "helm": [
+        "36",
+        "9",
+        "38"
+      ],
+      "watch": "WATCHING BERGEN · 12.84 KM FROM SABLE\nEngine trouble · Cargo liner",
+      "exterior": true
+    }
+  ],
+  "errors": [],
+  "baseline": false
+}

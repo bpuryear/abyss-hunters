@@ -1096,3 +1096,8 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 #formationLabels button::before{content:"";position:absolute;left:calc(50% + var(--leader));top:-11px;height:10px;border-left:1px solid #b1ece9}
 #formationLabels button.above::before{top:100%}
 #formationLabels button:hover{border-color:#b1ece9}
+#game.single.exterior #stage #groupWatch #trafficNotice{
+  display:block;margin-top:4px;padding:6px 8px;font:500 12px var(--mono);
+  color:#ffda96;background:#392f21;border-left:2px solid currentColor
+}
+#game.single.exterior #stage #groupWatch #trafficNotice.cleared{background:#1d3933;color:#aeebd9}

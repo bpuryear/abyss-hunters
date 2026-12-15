@@ -5,7 +5,8 @@ import {createHash} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
 const file=n=>fileURLToPath(new URL(n,import.meta.url))
 const body=await readFile(file('../dist/Abyss.html'))
-await mkdir(file("../docs/evidence/core57/"),{recursive:true})
+const out=process.env.OUT||file('../docs/evidence/core57')
+await mkdir(out,{recursive:true})
 const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 const summary={chromium:b.version(),sha256:createHash('sha256').update(body).digest('hex'),steps:[],errors:[]}
 try{
@@ -33,7 +34,7 @@ await tick(40)
 const ui=await p.evaluate(()=>({clock:document.querySelector('#clock').innerText,visibleButtons:[...document.querySelectorAll('button')].filter(x=>x.getClientRects().length&&!x.closest('[hidden]')&&(!document.querySelector('dialog[open]')||x.closest('dialog'))).map(x=>x.innerText||x.title)}))
 summary.steps.push({name,...ui})
 console.log(name,ui.clock,ui.visibleButtons.length)
-await p.screenshot({path:file("../docs/evidence/core57/"+name+'.png')})
+await p.screenshot({path:out+'/'+name+'.png'})
 }
 await click('ocean')
 await key('Space')
@@ -108,5 +109,5 @@ assert.deepEqual(summary.errors,[])
 console.log('PASS',summary.sha256,summary.resumed)
 }finally{
 await b.close()
-await writeFile(file('../docs/evidence/core57/history.json'),JSON.stringify(summary,null,2)+'\n')
+await writeFile(out+'/history.json',JSON.stringify(summary,null,2)+'\n')
 }

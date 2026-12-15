@@ -1,6 +1,6 @@
 import {formationGuide} from './formation.js'
 import {comparePassages,passageMarkup} from './passage-review.js'
-import {civilianReport,recentActivity} from './civilian-report.js'
+import {civilianReport,recentActivity,activity,trafficNotice} from './civilian-report.js'
 import {previewDetour,entryText} from './detour-preview.js'
 import {qualityFor} from './graphics.js'
 import {frameMeter} from './frame-meter.js'
@@ -196,11 +196,12 @@ function inspectGroup(id){
     for(const row of rows)row.setAttribute('aria-pressed',String(row.dataset.inspect===key))
     $('memberReport').textContent=report.name+' · '+report.kind+' · '+report.speed+'\n'+report.range
     const log=$('memberHistory').querySelector('ol')
-    log.replaceChildren(...recentActivity(s,key).map(({time,job})=>{
+    const entries=recentActivity(s,key)
+    log.replaceChildren(...entries.map(({time,job,duration})=>{
       const row=document.createElement('li')
       const stamp=document.createElement('time'),label=document.createElement('span')
       stamp.textContent=clock(time)
-      label.textContent=job
+      label.textContent=duration===undefined?job:job+' · '+clock(duration)
       row.append(stamp,label)
       return row
     }))
@@ -472,6 +473,14 @@ function placeShip(ship,x,y,left,right,height){
 const memberRows=groupWatch.querySelectorAll('[data-member]')
 function updateGroupWatch(convoy,visible){
   if(groupWatch.hidden===visible)groupWatch.hidden=!visible
+  const notice=visible&&trafficNotice(convoy,s.time)
+  const traffic=$('trafficNotice')
+  traffic.hidden=!notice
+  if(notice){
+    traffic.dataset.report=notice.id
+    traffic.classList.toggle('cleared',notice.end!==null)
+    updateCell(traffic,notice.name+(notice.end===null?' · Yielding for '+clock(s.time-notice.start):' · Delay ended at '+clock(notice.end))+'  ›')
+  }
   for(const row of memberRows){
     const active=!formation&&row.dataset.member===focusId
     row.classList.toggle('active',active)
@@ -487,7 +496,7 @@ function updateGroupWatch(convoy,visible){
       if(tag.title!==title)tag.title=title
     }
     updateCell(row.children[0],member.name)
-    updateCell(row.children[1],member.job==='Waiting'?'Pacing':member.job)
+    updateCell(row.children[1],activity(member.job))
     updateCell(row.children[2],member.speed.toFixed(1)+' kn')
   }
 }
@@ -583,7 +592,7 @@ function refresh(){
     if(external){
       const watching=$('watch')
       const member=b.convoy?.members.find(v=>v.id===focusId)
-      const watchState=member?(member.job==='Waiting'?'Pacing':member.job)+' · '+(member.kind==='liner'?'Cargo liner':'Tug'):focusId&&b.assigned?status(s.contacts.find(v=>v.id===focusId)):focusId?(b.sunk?'Sinking':condition(b.foe).flooding?'Flooding':b.foe.water?'Draining':'Under way'):water.summary
+      const watchState=member?activity(member.job,true)+' · '+(member.kind==='liner'?'Cargo liner':'Tug'):focusId&&b.assigned?status(s.contacts.find(v=>v.id===focusId)):focusId?(b.sunk?'Sinking':condition(b.foe).flooding?'Flooding':b.foe.water?'Draining':'Under way'):water.summary
       const range=member?' · '+(Math.hypot(member.x-s.x,member.y-s.y)/1000).toFixed(2)+' km from Sable':''
       watching.firstElementChild.textContent='Watching '+subjectName(s,focusId)+range
       const unit=vesselFor(b.c,focusId??'Sable')
@@ -1047,7 +1056,7 @@ ${s.battle.civilianCrossing?'<p>Convoy crossing · Outer reach needs 12 uninterr
 </details>
 <details><summary>Camera controls</summary>
 <p>W watches the current event. Auto camera slows to 1× two seconds before impact in External. Choose Manual camera to keep your own framing.</p>
-<p>In Open ocean, click a civilian convoy on the chart or inset, or press I for reports. Frame places both ships on the chart. Patrol clears that choice. Follow changes the exterior camera. Choose View formation to see the entire convoy. The banner names the widest pair and points toward Sable from the center. Each ship shows its distance to Sable. Click a ship label to return to its orbit. Drag to orbit, scroll to zoom. V switches to the chart. Space pauses. O toggles the side panel.</p>
+<p>In Open ocean, click a civilian convoy on the chart or inset, or press I for reports. Select the traffic notice to review a ship’s delay. Its timer includes time spent slowing down. Frame places both ships on the chart. Patrol clears that choice. Follow changes the exterior camera. Choose View formation to see the entire convoy. The banner names the widest pair and points toward Sable from the center. Each ship shows its distance to Sable. Click a ship label to return to its orbit. Drag to orbit, scroll to zoom. V switches to the chart. Space pauses. O toggles the side panel.</p>
 </details>
 <details><summary>Crew and damage</summary>
 <p>Press C for Combat watch. Choose Manual, Pumps or Patch for the next breach. The order applies once and remains queued outside the station. Drag the camera to take over, or turn Cinematic back on.</p>
@@ -1444,6 +1453,7 @@ function settleSheet(action){
 document.onclick=e=>{
   const target=e.target.closest('button')
   if(target?.dataset.drill&&panel.open)return drill?.input(target.dataset.drill)
+  if(target?.dataset.report)return inspectGroup(target.dataset.report)
   if(target?.dataset.ship)return observeMember(target.dataset.ship)
   if(target?.dataset.member){sound?.cue('click');return selectTrack(target.dataset.member)}
   if(target?.dataset.card!==undefined&&panel.open&&$('wakePanel')){

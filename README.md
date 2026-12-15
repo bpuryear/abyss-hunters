@@ -2,6 +2,8 @@
 
 **Plan battle → Passage trial** opens The Late Crossing, a turn-based design experiment separate from the real-time encounter. Read the [competitive study](docs/gap51/roadmap.md) and [test notes](docs/gap51/trial.md).
 
+**0.75 · Convoy delays** · Open Convoy in the exterior view. When a ship yields, select the amber timer to inspect the delay. The timer includes deceleration. The green notice gives the time that ship finished yielding and stays for 30 seconds of game time unless another ship needs to yield. Press I to review recent activity later. Check the separate passage indicator to see whether the route is clear.
+
 **0.74 · Convoy formation** · In Open ocean choose Convoy → View formation. Each name shows the distance from that ship to Sable. The banner names the two ships farthest apart and gives their center-to-center distance. Its Sable arrow points from the middle of the view toward your boat. North points right in the camera and up on the chart. Click a floating name or a roster row to follow that ship, or use Return to resume the previous view. Dragging or zooming leaves the overview. V opens the chart and V again returns. I opens the report. Photo mode temporarily follows an individual vessel.
 
 **0.72 · Flooding decisions** · Open Chart when a compartment leaks. With a free main crew and a kit, the hull panel compares continuous pumping with a full repair. Each forecast uses the current leaks and assigned support for up to 60 seconds, excluding future incidents. The pump limit is 4 kn. A repair stops pumps and engines for 60 seconds and consumes one kit. Set speed again afterward. Changing **Repair priority** updates the expected benefit without committing a repair. **Crew choice** picks the worst damage at completion.

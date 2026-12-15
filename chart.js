@@ -1,3 +1,4 @@
+import {activity} from './civilian-report.js'
 import {escortAt} from './crossing.js'
 import {pairFrame,passageFrame} from './chart-frame.js'
 import {breadcrumbs} from './breadcrumbs.js'
@@ -326,16 +327,21 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
         const text='CONVOY · '+members.length
         if(layout){
           reserve(a,b,16)
-          const delayed=members.find(v=>v.job==='Engine trouble'||v.job==='Yielding')
-          if(delayed){hit.id=delayed.id;hit.incident=true}
-          const status=delayed?(w<740&&!current?'':delayed.name+' · ')+delayed.job:
-            members.some(v=>v.job==='Regrouping')?'Regrouping':''
+          const delayed=members.filter(v=>v.job==='Engine trouble'||v.job==='Yielding')
+          if(delayed.length){hit.id=delayed[0].id;hit.incident=true}
+          const regrouping=!delayed.length&&members.some(v=>v.job==='Regrouping')
           const lines=[[text,mono]]
           // The exterior already names the camera subject and reports
           // incidents. Keep the inset label small enough to remain clickable.
           if(current&&!savedChart)lines.push([(independent?'Chart · ':'Watching ')+current.name,small,cream])
-          if(status&&!savedChart)lines.push([status,small,gold])
-          note(current?2:status?2.5:4,a,b,text,mono,color,{hit,lines,required:true})
+          if(!savedChart){
+            for(const ship of delayed){
+              const prefix=w<740&&!current&&delayed.length===1?'':ship.name+' · '
+              lines.push([prefix+activity(ship.job),small,gold])
+            }
+            if(regrouping)lines.push(['Regrouping',small,gold])
+          }
+          note(current?2:delayed.length||regrouping?2.5:4,a,b,text,mono,color,{hit,lines,required:true})
         }else{
           const blocked=[{left:x-13,right:x+13,top:y-13,bottom:y+13},
             ...hits.map(m=>({left:m.x-10,right:m.x+10,top:m.y-10,bottom:m.y+10})),
@@ -372,7 +378,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
         if(paired&&v===current)hits.unshift(hit)
         else hits.push(hit)
         reserve(a,b,Math.max(16,dx),Math.max(16,dy))
-        let text=v.name.toUpperCase()+' · '+(v.job==='Waiting'?'Pacing':v.job)
+        let text=v.name.toUpperCase()+' · '+activity(v.job)
         if(draft?.goal&&v.job==='Under way')text=v.name.toUpperCase()
         if(draft?.goal&&v.id==='G2'){
           circle(a,b,Math.max(11,half+4),tint)

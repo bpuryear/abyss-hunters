@@ -1,0 +1,128 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "f42e59574a2058439c700f2fe0d3602a02139e38671851bc02785caa7eae135e",
+  "steps": [
+    {
+      "name": "incident",
+      "clock": "02:12 / 22:00",
+      "visibleButtons": [
+        "Patrol menu (Esc)",
+        "Chart",
+        "External",
+        "Panel",
+        "Combat [C]",
+        "Damage [D]",
+        "Brief",
+        "Pause or resume (Space)",
+        "Next event",
+        "1×",
+        "2×",
+        "4×",
+        "8×",
+        "16×",
+        "32×",
+        "Add waypoint",
+        "Coast",
+        "Patrol",
+        "Hull scale",
+        "+",
+        "−",
+        "Follow Sable",
+        "Report [I]",
+        "Follow Bergen",
+        "Run to North passage · 16 kn",
+        "◆ Petrel\nVictor III\n12.54 km",
+        "Kelda\nBoris Chilikin\n18.14 km",
+        "Skeld\nKola wharf\n18.67 km",
+        "Tern\nKrivak I\n15.89 km",
+        "Transit\nRoyal Viking Star\n7.77 km",
+        "Fire torpedo · Petrel · 6 left",
+        "WATCH LOG\n＋",
+        "SABLE · HULL\nDRY\nAll clear\nDrive\nHelm\nTrim\nWater",
+        "AMMO · 6\nDrift × 3",
+        "TORPEDOES\n6 aboard",
+        "Camera · Auto",
+        "Switch passage",
+        "−",
+        "+",
+        "Compact · H",
+        "−",
+        "+",
+        "16 kn cruise",
+        "−",
+        "+",
+        "Pump · 4 kn",
+        "Repair · 2 left"
+      ]
+    },
+    {
+      "name": "history",
+      "clock": "02:12 / 22:00",
+      "visibleButtons": [
+        "Fjord\nUnder way",
+        "Bergen\nEngine trouble",
+        "Puffin\nMatching Bergen’s pace",
+        "Fit Sable + Bergen on chart",
+        "Back",
+        "Follow Bergen in exterior"
+      ],
+      "history": "Recent activity\n02:12\nEngine trouble\n00:00\nUnder way"
+    },
+    {
+      "name": "restored",
+      "clock": "02:12 / 22:00",
+      "visibleButtons": [
+        "Fjord\nUnder way",
+        "Bergen\nEngine trouble",
+        "Puffin\nMatching Bergen’s pace",
+        "Fit Sable + Bergen on chart",
+        "Back",
+        "Follow Bergen in exterior"
+      ],
+      "history": "Recent activity\n02:12\nEngine trouble\n00:00\nUnder way"
+    },
+    {
+      "name": "recovery",
+      "clock": "05:33 / 22:00",
+      "visibleButtons": [
+        "Fjord\nHolding back for convoy",
+        "Bergen\nRegrouping with convoy",
+        "Puffin\nRegrouping with convoy",
+        "Fit Sable + Bergen on chart",
+        "Back",
+        "Follow Bergen in exterior"
+      ],
+      "history": "Recent activity\n05:33\nRegrouping with convoy\n02:12\nEngine trouble\n00:00\nUnder way"
+    },
+    {
+      "name": "large",
+      "clock": "05:33 / 22:00",
+      "visibleButtons": [
+        "Fjord\nHolding back for convoy",
+        "Bergen\nRegrouping with convoy",
+        "Puffin\nRegrouping with convoy",
+        "Fit Sable + Bergen on chart",
+        "Back",
+        "Follow Bergen in exterior"
+      ],
+      "history": "Recent activity\n05:33\nRegrouping with convoy\n02:12\nEngine trouble\n00:00\nUnder way"
+    },
+    {
+      "name": "folded",
+      "clock": "05:33 / 22:00",
+      "visibleButtons": [
+        "Fjord\nHolding back for convoy",
+        "Bergen\nRegrouping with convoy",
+        "Puffin\nRegrouping with convoy",
+        "Fit Sable + Bergen on chart",
+        "Back",
+        "Follow Bergen in exterior"
+      ],
+      "history": "Recent activity\n05:33\nRegrouping with convoy\n02:12\nEngine trouble\n00:00\nUnder way"
+    }
+  ],
+  "errors": [],
+  "resumed": [
+    "05:33"
+  ]
+}
