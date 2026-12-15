@@ -1982,3 +1982,7 @@ A second simulation probe used 128 new Sealed starts. Among 62 eligible, the var
 ## 0.148 · The last crew shift
 
 [Matched choices and water forecasts](gap51/crew148.md). Verified a lost boat and safe return from the same decision at two resolutions. The UI change leaves the underlying balance unchanged.
+
+## 0.149 · Next breach
+
+[Browser captures, paired decisions and limits](gap51/deck149.md). Broken convoy 218109765 from 06:42 at two desktop sizes. Queued Patch returned at 20:47, manual with no orders lost at 16:00. Verified the 08:00 current leak distinction separately. 681 tests passed. Offline smoke passed. The 1,168 simulated endings reproduced byte for byte. Withdrawal gained no unique returns with active repairs.

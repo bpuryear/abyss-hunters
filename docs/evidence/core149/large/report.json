@@ -1,0 +1,22 @@
+{
+  "baseline": false,
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "sha256": "2cbcce87e6db6ba3a32cbfe2c433778038b34edc34e5a219ad4fcad3824cd5b3",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "late",
+    "before",
+    "queued",
+    "working",
+    "Diversion filed at 06:42. Sable cleared North passage after 210 consecutive seconds.",
+    "returned",
+    "Flooding overwhelmed Sable.",
+    "lost"
+  ],
+  "errors": [],
+  "raw": "[17,218109765,402,[[0,\"kelda147\",4,\"auto\"],[402,\"fileDiversion\",null]],2103952292]",
+  "passed": true
+}

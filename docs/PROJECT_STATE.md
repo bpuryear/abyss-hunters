@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.149 · [Next breach](gap51/deck149.md)** · Press D to queue one crew response. Active repairs erased the survival advantage of withdrawal in 146 paired diversions.
+
 **0.148 · [Crew choice in Brief](gap51/crew148.md)** · Compare the next minute of flooding, check which jobs remain affordable and assign or pause Stores during a diversion. Try Broken convoy 1278452648 with Auto and Extra stores.
 
 **0.147 · [Kelda’s delivery](gap51/cargo.md)** · Scenario setup → Broken convoy → 6 → Auto. A delayed freighter can now divert. Compare filing a report against preserving crew time. One of 146 fresh diversions reversed survival under the tested orders.

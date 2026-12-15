@@ -222,8 +222,9 @@ function processCrew(){
   if(cue)sound?.cue(cue)
 }
 function stand(job){
+  if(!assignWatch(s,job))return
   record(inputs,s,"watch",job)
-  if(assignWatch(s,job))sound.cue(job==='hold'?'crewCancel':'crewAck')
+  sound.cue(job==='hold'?'crewCancel':'crewAck')
   refresh()
 }
 // An explicit chart frame survives trips to the exterior. The inset always
@@ -2149,6 +2150,15 @@ function returnFromCrew(){
 }
 document.onclick=e=>{
   const target=e.target.closest('button')
+  if(target?.dataset.nextBreach&&panel.open&&s?.single){
+    const sheet=$('damageSheet'),incident=s.battle.lastOwn
+    if(!sheet||!sheet.contains(target)||!settleSheet()||incident!==s.battle.lastOwn)return
+    if(target.disabled||target.getAttribute('aria-pressed')==='true')return
+    const draft=sheet.querySelector('#pairSupport')?.value
+    stand(target.dataset.nextBreach)
+    refreshSheet(sheet,s,sheet.dataset.live==='true',draft==null?undefined:Number(draft))
+    return
+  }
   if(target?.dataset.focusPump!==undefined&&panel.open&&s?.single){
     const sheet=$('damageSheet')
     if(!sheet||!settleSheet()||!order(s,'pumpFocus',Number(target.dataset.focusPump)))return

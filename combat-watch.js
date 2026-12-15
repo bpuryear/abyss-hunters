@@ -7,11 +7,16 @@ import {clock} from './operations.js'
 
 // Single battle. One explicit, one-shot assignment for the next casualty.
 // It cannot interrupt work, spend a second kit or retry on a later tick.
-export function assignWatch(s,job){
+export function canAssignWatch(s,job){
   const b=s.battle
   if(!s.single||s.result||!['hold','pump','patch'].includes(job))return false
   if(job!=='hold'&&(b.patch?.remaining||s.repairing))return false
   if(job==='patch'&&(b.patch||!s.repairs))return false
+  return true
+}
+export function assignWatch(s,job){
+  if(!canAssignWatch(s,job))return false
+  const b=s.battle
   b.watchJob=job
   delete b.watchNote
   return true
@@ -72,7 +77,7 @@ export function renderWatch(s,$,act,auto,focusId){
   for(const key of ['hold','pump','patch']){
     const button=act('stand'+key)
     button.setAttribute('aria-pressed',job===key)
-    button.disabled=key!=='hold'&&(busy||key==='patch'&&(!!b.patch||!s.repairs))
+    button.disabled=!canAssignWatch(s,key)
   }
   $('watchPlan').textContent=job==='pump'?'Next breach · pump at 4 kn max':job==='patch'?'Next breach · 1 kit, 30s at 4 kn max':
     busy?'Crew occupied · no order queued':b.pumping?'Pumps on · no order queued':'Manual response to next breach'
@@ -89,4 +94,23 @@ export function shotElapsed(s,shot,fraction){
   const offset={Sable:-12,Contact:-7,Aftermath:5,Return:10}
   const start=shot.title==='Departure'?s.battle.departure:shot.stamp+(offset[shot.title]??0)
   return Math.max(0,s.time+fraction-start)
+}
+
+// The same one-shot main-crew order is available on both stations.
+export function damageWatch(s){
+  const b=s.battle
+  if(!s.single||b.duty)return ''
+  const current=b.watchJob??'hold'
+  const note=current==='patch'?'Patch queued once · 1 kit · 30 s at 4 kn max':
+    current==='pump'?'Pumps queued once · 4 kn max until pumps stop':
+    b.patch?.remaining?'Patching now · '+b.patch.remaining+' s left · Next breach manual':
+    s.repairing?'Crew repairing · No order queued':
+    b.patch?'Patch used · No order queued':
+    !s.repairs?'No kits left · Pumps available':
+    b.pumping?'Pumps running · No order queued':
+    'Manual · No order queued'
+  const pending=!!patchOffer(s)
+  const buttons=[['hold','Manual'],['pump','Pumps'],['patch','Patch']].map(([key,label])=>
+    '<button data-next-breach="'+key+'" aria-pressed="'+(current===key)+'"'+(canAssignWatch(s,key)?'':' disabled')+'>'+label+'</button>').join('')
+  return '<div class="breachOrder" role="group" aria-label="Main crew response to next breach"><strong>Next breach</strong>'+buttons+'<span aria-live="polite">'+(pending&&current!=='hold'?'Future only · ':'')+note+'</span></div>'
 }

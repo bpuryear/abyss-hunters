@@ -1409,3 +1409,11 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 #panel .diversion button[data-act=askWithdraw]:hover{background:#334b411c}
 #panel .diversion button:focus-visible{outline:2px solid #96572a;outline-offset:2px}
 #panel .diversion .storesOrder button{width:auto;flex-shrink:0}
+
+#damageSheet .sheetWatch:empty,#damageSheet[data-deck=support] .sheetWatch{display:none}
+#damageSheet .breachOrder{display:flex;align-items:center;gap:6px;margin:0 20px 6px;padding:6px 0;border-block:1px solid #465856}
+.breachOrder strong{margin:0 16px 0 10px;text-transform:uppercase;letter-spacing:.06em;font:600 13px var(--display);color:#b7d3cb}
+#damageSheet .breachOrder button{width:auto;min-width:80px;padding:6px 13px;font:600 14px var(--display)}
+#damageSheet .breachOrder button[aria-pressed=true]{background:#b4daca;color:#112820;border-color:#c9f4e1;box-shadow:none}
+#damageSheet .breachOrder button:focus-visible{outline:2px dashed #f4ce92;outline-offset:2px}
+.breachOrder span{margin-left:auto;color:#f8d295;font:500 13px var(--mono)}

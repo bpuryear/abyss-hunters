@@ -1,5 +1,7 @@
 # The same battle in 128 different seas
 
+**0.149 · [Next breach](deck149.md)** · Press D to queue one crew response. Active repairs erased the survival advantage of withdrawal in 146 paired diversions.
+
 **0.148 · [Crew choice in Brief](crew148.md)** · Compare the next minute of flooding, check which jobs remain affordable and assign or pause Stores during a diversion. Try Broken convoy 1278452648 with Auto and Extra stores.
 
 **0.147 · [Kelda’s delivery](cargo.md)** · Scenario setup → Broken convoy → 6 → Auto. A delayed freighter can now divert. Compare filing a report against preserving crew time. One of 146 fresh diversions reversed survival under the tested orders.

@@ -1,3 +1,4 @@
+import {damageWatch} from './combat-watch.js'
 import {unlocked} from './withdrawal.js'
 import {repairChoices} from './repair-return.js'
 import {forecast,order} from './sim.js'
@@ -329,6 +330,7 @@ export function damageSheet(s,live=false,deck='main',job){
     ${b.ocean112&&b.duty&&unlocked(b)?'<button class="sheetStep" data-act="sheetStep" title="Advance the watch one second and stay paused">Step +1s</button>':''}
     <button class="sheetClock" data-act="sheetClock" disabled ${s.battle?.wake?.run?'hidden':''}>Run 1×</button>
     ${s.battle?.wake?.run?'<small>Pulse challenge paused · Back to helm to continue</small>':''}
+    <div class="sheetWatch">${damageWatch(s)}</div>
     <div class="sheetForecast">
     ${sheetHold(s)}
     ${support?supportForecast(s,live):comparison||`<div class="detailRow headings"><span>Crew orders</span><span>Cost</span><span>Forecast at ${clock(Math.min(s.deadline,s.time+60))}</span></div>
@@ -362,6 +364,15 @@ export function refreshSheet(sheet,s,live,job){
       if(button.textContent!==nextButton.textContent)button.textContent=nextButton.textContent
     }
   }
+  // Keep keyboard focus on the chosen response through live clock updates.
+  const watch=sheet.querySelector('.sheetWatch'),updated=next.content.querySelector('.sheetWatch')
+  for(const button of watch.querySelectorAll('[data-next-breach]')){
+    const fresh=updated.querySelector('[data-next-breach="'+button.dataset.nextBreach+'"]')
+    button.disabled=fresh.disabled
+    button.setAttribute('aria-pressed',fresh.getAttribute('aria-pressed'))
+  }
+  const note=watch.querySelector('span')
+  if(note&&note.textContent!==updated.querySelector('span').textContent)note.textContent=updated.querySelector('span').textContent
   for(const part of ['.sheetLine','.sheetForecast','.crewRail']){
     const area=sheet.querySelector(part),fresh=next.content.querySelector(part)
     if(area.innerHTML!==fresh.innerHTML)area.replaceChildren(...fresh.childNodes)
