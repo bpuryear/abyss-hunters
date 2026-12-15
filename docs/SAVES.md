@@ -64,3 +64,7 @@ Build with `npm run build` and `npm run offline`. Run each browser test separate
 ## 0.57 · Civilian activity
 
 Single battle saves keep their existing input packet. During reconstruction the convoy records each ship’s initial public activity and any subsequent changes up to the saved second. Retain at most eight entries per ship. The inspector renders these observations independently of radio messages in the Watch log. A traffic hold can mask another job, so a change timestamp may differ from a radio announcement. Never prefill the inspector from future schedule data.
+
+## 0.58 · Convoy crossing
+
+The single battle slot uses packet version 3 only with an initial `[0,"crossing",code]` row. Code still identifies the repair detail and initial return passage. The civilian lane, stern samples, activity, occupancy and watch log rebuild from the clock and inputs. Versions 1 and 2 retain their earlier layout rules. Earlier releases cannot read a version 3 crossing. A browser opening a different local HTML file may use a separate storage origin.

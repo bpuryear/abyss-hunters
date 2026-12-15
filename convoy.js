@@ -6,7 +6,10 @@ const rad=Math.PI/180
 const offsets=[0,-550,600]
 const astern=[0,900,1250]
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n))
-const lane=(g,i,y)=>g.west+offsets[i]+.38*(y+1800)+320*Math.sin(y/940)
+const lane=(g,i,y)=>{
+  const local=y-(g.north??0)
+  return g.west+offsets[i]+.38*(local+1800)+320*Math.sin(local/940)
+}
 
 export function newConvoy(seed){
   const roll=Math.imul(seed^(seed>>>16),2654435761)>>>0
@@ -32,7 +35,7 @@ export function convoyEvent(group,time){
 export function moveConvoy(group,time,traffic=[]){
   // Read all three positions before moving anyone, so every decision
   // refers to the same tick. Slacken the pace when a member falls behind.
-  const stations=group.members.map((v,i)=>v.y+astern[i])
+  const stations=group.members.map((v,i)=>v.y-(group.north??0)+astern[i])
   const last=Math.min(...stations)
   const service=time>=group.delay&&time<group.delay+group.service
   group.members.forEach((v,i)=>{

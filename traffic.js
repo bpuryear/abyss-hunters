@@ -1,6 +1,6 @@
 import {voyageInfo} from './voyage.js'
 import {pilotGate} from './weather.js'
-// Public harbour schedule. Only the main lane has right-of-way traffic.
+// Only the main lane has a published traffic schedule.
 import {fleets} from './regions.js'
 
 export function primaryGate(i,seed,weather){
@@ -46,7 +46,16 @@ export function moveTransit(v,t,now){
   v.y=t.main.y-(v.heading===180?offset:0)
 }
 export const occupied=(t,time)=>!!t&&time>=t.closes&&time<t.opens
-export const blocked=s=>occupied(s.battle?.traffic,s.time)&&!s.battle.traffic.diverted
+export function convoyAtOuter(s){
+  const b=s.battle
+  if(!b?.civilianCrossing)return
+  const gate=b.traffic.alternate
+  return b.convoy.members.find(v=>Math.hypot(v.x-gate.x,v.y-gate.y)<=gate.radius)
+}
+export function blocked(s){
+  const t=s.battle?.traffic
+  return t?.diverted?!!convoyAtOuter(s):occupied(t,s.time)
+}
 export function switchRoute(s){
   const b=s.battle,t=b.traffic
   t.diverted=!t.diverted

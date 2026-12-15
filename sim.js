@@ -425,7 +425,7 @@ export function forecast(s,previewPatch=false){
     if(!trip&&boat.battle?.drive?.trips>s.battle?.drive?.trips)trip=t
     if(boat.battle?.patch?.remaining)advancePatch(boat.battle)
     if(working&&boat.battle)tickIntegrity(boat.battle.own,true,boat.battle.priority)
-    if(boat.battle&&!arrival&&range(boat,s.goal)<=s.goal.radius)arrival=t
+    if(boat.battle&&!boat.battle.waypoint&&!arrival&&range(boat,s.goal)<=s.goal.radius)arrival=t
     if(!warning){
       const bank=s.hazards.find(h=>boat.depth>h.limit && range(boat,h)<h.radius)
       if(bank)warning={x:boat.x,y:boat.y,t,name:bank.name,limit:bank.limit}

@@ -1,9 +1,10 @@
+import {escortAt} from './crossing.js'
 import {pairFrame} from './chart-frame.js'
 import {breadcrumbs} from './breadcrumbs.js'
 import {paintLabels} from './chart-labels.js'
 import {gridSpacing,planform} from './scale.js'
 import {vesselFor,regions} from './regions.js'
-import {occupied} from './traffic.js'
+import {convoyAtOuter,occupied} from './traffic.js'
 import {coasts} from './coasts.js'
 import {centers} from './centers.js'
 import {forecast,rendezvous,stationFor,tugClearance} from './sim.js'
@@ -438,16 +439,19 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
       }
     }
     const traffic=s.battle?.traffic
+    const outerShip=s.battle?.civilianCrossing&&convoyAtOuter(s)
+    const outerClosure=!s.battle?.civilianCrossing?'':outerShip||escortAt(s,'alternate')?' · CLOSED':' · CLEAR'
     if(traffic){
       const alt=traffic.diverted?traffic.main:traffic.alternate
       const ax=X(alt.x),ay=Y(alt.y)
+      const altLabel=alt.name.toUpperCase()+(traffic.diverted?'':outerClosure)
       c.setLineDash([4,4])
       circle(ax,ay,alt.radius*scale,mint,'#98f3bd0b')
       c.setLineDash([])
       if(layout){
         const size=alt.radius*scale
         reserve(ax,ay,Math.min(60,size)+3)
-        note(3,ax,ay,alt.name.toUpperCase(),small,mint,{vertical:-size-16,gap:size+10,start:size,side:ax<gx?-1:1})
+        note(3,ax,ay,altLabel,small,outerShip&&!traffic.diverted?rust:mint,{vertical:-size-16,gap:size+10,start:size,side:ax<gx?-1:1})
       }else if(!mini){
         if(!s.battle.index){
           c.textAlign=traffic.diverted?'left':'right'
@@ -474,6 +478,14 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
           circle(a,b,r+3,rust,'#b44d3433')
           for(const k of [-1,1])line(a-r*.73,b+k*r*.73,a+r*.73,b-k*r*.73,rust)
         }
+        c.restore()
+      }
+      if(outerShip){
+        const gate=traffic.alternate,a=X(gate.x),b=Y(gate.y),r=Math.max(gate.radius*scale,mini?7:11)
+        c.save()
+        c.lineWidth=2
+        circle(a,b,r+3,rust,'#b44d3433')
+        for(const k of [-1,1])line(a-r*.73,b+k*r*.73,a+r*.73,b-k*r*.73,rust)
         c.restore()
       }
       if(occupied(traffic,s.time)){
@@ -504,7 +516,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{}){
     const goalY=gy-radius<54?gy+radius+22:gy-radius-13
     if(layout){
       reserve(gx,gy,Math.min(62,radius)+4)
-      note(0,gx,gy,stationLabel(g),sans,gold,{vertical:goalY-gy-5,gap:radius+12,start:radius,side:gx<x?-1:1})
+      note(0,gx,gy,stationLabel(g)+(traffic?.diverted?outerClosure:''),sans,gold,{vertical:goalY-gy-5,gap:radius+12,start:radius,side:gx<x?-1:1})
     }else if(!mini&&traffic&&!s.battle.index){
       c.textAlign=traffic.diverted?'right':'left'
       label(stationLabel(g),gx,goalY+(goalY<gy?-19:0),gold,sans)

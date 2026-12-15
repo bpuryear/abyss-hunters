@@ -1,7 +1,8 @@
+import {inside} from './battle.js'
 import {entryText} from './detour-preview.js'
 import {clock} from './operations.js'
 import {escortAt} from './crossing.js'
-import {occupied,transitConflict} from './traffic.js'
+import {convoyAtOuter,occupied,transitConflict} from './traffic.js'
 
 // The event display follows the original commitment across camera changes.
 export function eventReadout(s){
@@ -20,6 +21,15 @@ export function laneReadout(s,lane){
   const held=escortAt(s,lane)
   const inbound=sweep?.lane===lane&&!sweep.done&&!held
   const title=t[lane].name
+  if(lane==='alternate'&&s.battle.civilianCrossing){
+    const member=convoyAtOuter(s)
+    // A scheduled departure for Tern says nothing about when civilians clear.
+    if(member)return {title,text:'Convoy · '+member.name+(held?' + Tern':' in circle'),closed:true}
+    if(held)return {title,text:'Tern · '+clock(sweep.clear-s.time)+' left · no convoy',closed:true}
+    if(inbound)return {title,text:'Tern '+clock(sweep.enter)+'–'+clock(sweep.clear)+' · no convoy',inbound:true}
+    const locked=t.diverted&&!s.battle.secured
+    return {title,text:locked?'No convoy · hold locked':'Open · no convoy in circle'}
+  }
   if(lane==='main'&&(inbound||held)&&s.time<t.opens){
     const overlaps=sweep.enter<=t.opens&&sweep.clear>=t.closes
     if(overlaps){
@@ -58,9 +68,10 @@ export function updateWatchLine(s,$,act,follow,projection){
     const el=$(lane+'Lane')
     const via=chosen&&s.battle.waypoint
     const eta=projection?.arrival
-    const projected=via||chosen&&s.battle.bluewater&&eta
+    const arrived=chosen&&s.battle.bluewater&&inside(s)
+    const projected=!arrived&&(via||chosen&&s.battle.bluewater&&eta)
     const conflict=chosen&&s.battle.bluewater&&transitConflict(s,eta)
-    const timing=projected?(eta?' · ETA '+clock(s.time+eta):' · '+entryText(s,projection)):''
+    const timing=arrived?' · On station':projected?(eta?' · ETA '+clock(s.time+eta):' · '+entryText(s,projection)):''
     el.firstElementChild.textContent=(via?'W1 → ':chosen?'◆ ':'')+(via&&!eta?info.title.split(' ')[0]:info.title)+timing
     el.firstElementChild.title=projected?'Projected entry on the battle clock, excluding future incidents and closures':''
     const open=chosen&&!s.battle.secured?'Route open · Hold locked':info.title+' open'

@@ -1,0 +1,47 @@
+{
+  "setup": "Crossing, Outer reach, standard watch, seeds 0–255, no inputs after launch",
+  "metric": "First observed civilian occupancy and clearance in elapsed seconds, including the final tick. Measures passage occupancy only.",
+  "runs": 256,
+  "entered": 50,
+  "cleared": 1,
+  "yielded": 38,
+  "yieldedAndEntered": 5,
+  "bothPassagesOccupied": 34,
+  "reachedDeadline": 0,
+  "losses": 256,
+  "examples": [
+    {
+      "seed": 48,
+      "entry": 895,
+      "ship": "Bergen",
+      "clear": null,
+      "firstYield": 279,
+      "bothOccupiedSeconds": 0,
+      "end": 940,
+      "result": "loss",
+      "reachedDeadline": false
+    },
+    {
+      "seed": 118,
+      "entry": 880,
+      "ship": "Bergen",
+      "clear": null,
+      "firstYield": null,
+      "bothOccupiedSeconds": 72,
+      "end": 975,
+      "result": "loss",
+      "reachedDeadline": false
+    },
+    {
+      "seed": 145,
+      "entry": 942,
+      "ship": "Bergen",
+      "clear": 967,
+      "firstYield": null,
+      "bothOccupiedSeconds": 0,
+      "end": 975,
+      "result": "loss",
+      "reachedDeadline": false
+    }
+  ]
+}

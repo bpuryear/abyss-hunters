@@ -5,9 +5,15 @@ import {clock} from './operations.js'
 
 const picks=[97,197,92]
 export function chooseEncounter(show,launch){
-  let outer=false,watch=0,ocean=true
+  let outer=false,watch=0,size='ocean'
   show('Plan single battle',`<div id="planner">
-    <div class="planStamp">Norwegian Sea　/　1987 <span class="planScale"><button data-size="ocean">Open ocean</button><button data-size="drill">Coastal drill</button></span></div>
+    <div class="planStamp">Norwegian Sea　/　1987
+      <span class="planScale" role="group" aria-label="Scenario">
+        <button data-size="ocean">Open ocean</button>
+        <button data-size="crossing">Convoy crossing</button>
+        <button data-size="drill">Coastal drill</button>
+      </span>
+    </div>
     <div class="planGrid">
       <section><div id="returnChart"></div>
         <div id="sailingNote" aria-live="polite"></div>
@@ -30,7 +36,11 @@ export function chooseEncounter(show,launch){
   const get=q=>root.querySelector(q)
   const field=get('#encounterNumber'),go=get('[data-act=launchPlan]')
   function update(){
-    for(const el of root.querySelectorAll('[data-size]'))el.setAttribute('aria-pressed',String(ocean===(el.dataset.size==='ocean')))
+    for(const el of root.querySelectorAll('[data-size]'))el.setAttribute('aria-pressed',String(size===el.dataset.size))
+    const calm=get('[data-preset]')
+    const pick=size==='crossing'?145:picks[0]
+    calm.dataset.preset=String(pick)
+    calm.querySelector('small').textContent='№ '+pick
     const seed=parseEncounter(field.value)
     go.disabled=seed===null
     field.setAttribute('aria-invalid',String(go.disabled))
@@ -46,6 +56,7 @@ export function chooseEncounter(show,launch){
       get('#sailingNote').textContent='No encounter selected'
       return
     }
+    const ocean=size!=='drill'
     const p=planFor(seed,ocean)
     get('#returnChart').innerHTML=planChart(p,outer)
     for(const [route,g] of [['north',p.main],['outer',p.alternate]]){
@@ -60,9 +71,10 @@ export function chooseEncounter(show,launch){
     get('#sailingNote').innerHTML='<strong>'+p.weather+' · '+clock(p.deadline)+' limit</strong>'+
       'Finish the objective, then hold the circle for 12 s.<br>'+
       'North passage closed '+clock(p.closes)+'–'+clock(p.opens)+'.<br>'+
+      (size==='crossing'?'<b>A convoy may reset your hold at Outer reach.</b><br>':'')+
       (ocean?shorter+' is nearer. ':'')+'Times assume 16 kn.<br>'+helm
   }
-  for(const el of root.querySelectorAll('[data-size]'))el.onclick=()=>{ocean=el.dataset.size==='ocean';update()}
+  for(const el of root.querySelectorAll('[data-size]'))el.onclick=()=>{size=el.dataset.size;update()}
   get('#openCrossing').onclick=openCrossing
   field.oninput=update
   field.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go.click()}}
@@ -73,7 +85,7 @@ export function chooseEncounter(show,launch){
   go.onclick=e=>{
     e.stopPropagation()
     const seed=parseEncounter(field.value)
-    if(seed!==null)launch(seed,outer,watch,true,ocean?'ocean':true)
+    if(seed!==null)launch(seed,outer,watch,true,size==='drill'?true:size)
   }
   update()
   field.focus()

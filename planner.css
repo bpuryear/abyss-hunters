@@ -26,8 +26,14 @@
 #planner p{margin:9px 0 0;font-size:14px;line-height:1.35}
 .planFooter{border-top:1px solid #58635b;padding-top:13px;display:grid;grid-template-columns:1fr 2fr;gap:10px}
 #planner [data-act=launchPlan]{background:#23423f;color:#fff1d2}
-.planStamp{align-items:center}
-#planner .planScale button{width:auto;padding:4px 12px;font-size:13px}
+.planStamp{align-items:center;gap:8px;flex-wrap:wrap}
+#planner .planScale{display:flex;gap:5px;flex-wrap:wrap}
+#planner .planScale button{width:auto;padding:6px 12px;font-size:13px;white-space:nowrap}
+@media(max-height:760px){
+  #panel.paper:has(#planner){padding-block:14px}
+  #planner .planGrid{margin-block:12px}
+  #planner #sailingNote{line-height:1.35}
+}
 
 .planFooter{grid-template-columns:1fr 1.5fr 2fr}
 #crossTrial{width:min(910px,94vw);max-height:96vh;padding:0;border:1px solid #516769;background:#102c32}

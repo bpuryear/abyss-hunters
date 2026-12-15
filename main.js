@@ -29,7 +29,7 @@ import {updateCrew} from './patch-ui.js'
 import {startEncounter,watches} from './planner.js'
 import {chooseEncounter} from './planner-ui.js'
 import './planner.css'
-import {eventReadout,updateWatchLine} from './watch-line.js'
+import {eventReadout,laneReadout,updateWatchLine} from './watch-line.js'
 import {watchReport} from './voyage.js'
 import {openVoyage} from './voyage-ui.js'
 import {registerSheet} from './region-ui.js'
@@ -249,6 +249,10 @@ function proposeDetour(point){
   const {current,proposed,speed}=preview
   const conflict=transitConflict(s,proposed.arrival)
   const alerts=[]
+  if(s.battle.civilianCrossing&&s.battle.traffic.diverted){
+    const lane=laneReadout(s,'alternate')
+    if(lane.closed)alerts.push('Closed now · '+lane.text+'.')
+  }
   if(proposed.wideBy)alerts.push('Turn passes '+proposed.wideBy+' m from W1.')
   if(conflict)alerts.push(conflict+' · clears at '+clock(s.battle.traffic.opens)+'.')
   if(proposed.warning)alerts.push(proposed.warning.name+' depth warning in '+clock(proposed.warning.t)+'.')
@@ -259,11 +263,11 @@ function proposeDetour(point){
   const verb=point?s.battle.waypoint?'Move W1':'Set W1':'Go direct'
   show('Review course',`<section id="detourPreview">
     <div>${s.goal.name} · Held ${clock(s.time)}</div>
-    <dl><dt>Current entry</dt><dd>${entryText(s,current)}</dd>
+    <dl><dt>Current entry</dt><dd>${inside(s)?'On station':entryText(s,current)}</dd>
     <dt>${point?'Entry via W1':'Direct entry'}</dt><dd class="${proposed.arrival?'':'late'}">${entryText(s,proposed)}</dd></dl>
-    <p>${point?turn+' · ':''}Speed order ${speed} kn</p>
+    <p>${point?turn+' · ':''}Speed order ${speed}&nbsp;kn</p>
     ${alerts.length?'<p class="late">'+alerts.join('<br>')+'</p>':''}
-    <p>Excludes future incidents and the ${s.goal.hold} s hold.</p>
+    <p>Excludes ${s.battle.civilianCrossing&&s.battle.traffic.diverted?'convoy delays, ':''}future incidents and the ${s.goal.hold} s hold.</p>
     <footer class="${late?'miss':''}">${button('close','Keep course')}${button('confirmDetour',late?verb+' anyway':verb)}</footer>
   </section>`,'')
   // The draft lives only on this dialog. Dismissal never writes an order.
@@ -759,7 +763,7 @@ function records(){
 // Replaying a leg preserves the operation seed and the cost of the departure choice.
 function replay(){
   if(s.single){
-    const offshore=s.battle.legacyOcean?'ocean41':s.battle.bluewater?'ocean':!!s.battle.offshore,planned=offshore||inputs[0]?.[1]==='plan'
+    const offshore=s.battle.civilianCrossing?'crossing':s.battle.legacyOcean?'ocean41':s.battle.bluewater?'ocean':!!s.battle.offshore,planned=offshore||inputs[0]?.[1]==='plan'
     const code=planned?inputs[0][2]:0
     return actions.single(s.battle.c.seed,!!(code%2),Math.floor(code/2),planned,offshore)
   }
@@ -783,7 +787,7 @@ function departure(state=s,journal=inputs){
   const planned=state.battle.offshore||journal[0]?.[1]==='plan'
   const code=planned?journal[0][2]:0
   const prefix=!planned&&state.battle.c.seed!==1987?'Classic timing · ':''
-  return prefix+(state.battle.bluewater?'Open ocean · ':'')+(code%2?'Outer reach':'North passage')+' · '+watches[Math.floor(code/2)].name
+  return prefix+(state.battle.civilianCrossing?'Convoy crossing · ':state.battle.bluewater?'Open ocean · ':'')+(code%2?'Outer reach':'North passage')+' · '+watches[Math.floor(code/2)].name
 }
 function summary(){
   const won=s.result==='win'
@@ -939,6 +943,7 @@ function singleOrders(){
   const next=s.battle.secured?'Passage · '+returnState(s):'Then · '+hold
   return `<div class="briefLead">Sable · Norwegian Sea · 1987 <span>Clock held · ${clock(s.time)} / ${clock(s.deadline)}</span></div>
 <p><strong>Now · ${task}</strong><br>${next}</p>
+${s.battle.civilianCrossing?'<p>Convoy crossing · Outer reach needs 12 uninterrupted seconds. A civilian entering the circle resets your hold. Press I to check the convoy.</p>':''}
 <p>You command Sable. Switching views keeps your orders. V changes view, Space pauses or resumes, and O toggles the side panel.</p>
 <details><summary>Routes and timing</summary>
 <p>On Chart, Add waypoint plots W1 before your return passage. In Open ocean, review the projected entry time before confirming. Escape keeps the current course. The helm orders at least 16 kn. Adjust speed as needed. The helm turns for the passage when close to W1 or after a missed turn. W1 shows time until the turn. ETA gives projected circle entry on the battle clock under current conditions. Direct skips W1. Manual heading or switching passages clears it.</p>
@@ -1005,13 +1010,13 @@ const actions={
   },
   campaign,returnLine:campaign,periods,inspectHull,
   ocean:()=>actions.single(1987,false,0,true,'ocean'),
-  shuffleBattle:()=>actions.single(crypto.getRandomValues(new Uint32Array(1))[0],false,0,true,s.battle.bluewater?'ocean':true),
+  shuffleBattle:()=>actions.single(crypto.getRandomValues(new Uint32Array(1))[0],false,0,true,s.battle.civilianCrossing?'crossing':s.battle.bluewater?'ocean':true),
   planner:()=>chooseEncounter(show,actions.single),
   single:(seed=1987,outer=false,watch=0,planned=true,offshore=true)=>{
     const state=startEncounter(seed,outer,watch,planned,offshore)
     inset=true
     start(state)
-    if(offshore)inputs.push([0,state.battle.bluewater?'ocean':'offshore',watch*2+Number(outer)])
+    if(offshore)inputs.push([0,state.battle.civilianCrossing?'crossing':state.battle.bluewater?'ocean':'offshore',watch*2+Number(outer)])
     else if(planned&&(seed!==1987||outer||watch))inputs.push([0,'plan',watch*2+Number(outer)])
     return actions.external()
   },
@@ -1107,7 +1112,7 @@ const actions={
     <label>Mute<input id="muted" type="checkbox"></label>
     <label>Exterior · Follow damage at 1×<input id="followHits" type="checkbox"></label>
     <label>Pause on events<input id="assist" type="checkbox"></label>
-    <label>Next event · Include convoy reports<input id="convoyStops" type="checkbox"></label>
+    <label>Next event · Stop for engine reports<input id="convoyStops" type="checkbox"></label>
     <label>FPS and frame time<input id="statsOn" type="checkbox"></label>
     <label>Exterior graphics<select id="quality" aria-describedby="qualityNote">
       <option value="balanced">Balanced</option><option value="high">High</option>

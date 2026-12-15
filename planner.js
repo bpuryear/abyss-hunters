@@ -1,4 +1,4 @@
-import {openOcean} from './bluewater.js'
+import {openOcean,enableCrossing} from './bluewater.js'
 import {spreadFleet} from './offshore.js'
 import {newWake} from './resonance.js'
 import {newTheatre} from './breakwater.js'
@@ -26,7 +26,10 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
   }
   if(offshore){
     spreadFleet(s)
-    if(offshore==='ocean'||offshore==='ocean41')openOcean(s,offshore==='ocean41')
+    if(offshore==='ocean'||offshore==='ocean41'||offshore==='crossing'){
+      openOcean(s,offshore==='ocean41')
+      if(offshore==='crossing')enableCrossing(s)
+    }
     s.battle.wake=newWake()
   }
   if(watch){

@@ -77,3 +77,13 @@ test('invalid previews do not erase a planned leg or alter other modes',()=>{
   s.result='loss'
   assert.equal(previewDetour(s,null),null)
 })
+
+test('entry via W1 must come after the turn even if already on station',()=>{
+  const s=startEncounter(145,true,0,true,'crossing')
+  s.x=s.goal.x
+  s.y=s.goal.y
+  const short=check(s,[s.x,s.y+700]).proposed
+  assert.ok(short.arrival>short.waypointArrival)
+  const far=check(s,[s.x,s.y-17000]).proposed
+  assert.equal(far.arrival,undefined)
+})

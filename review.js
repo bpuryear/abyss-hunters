@@ -2,7 +2,7 @@ import {convoyEvent} from './convoy.js'
 import {supportState,workrooms} from './support.js'
 import {clock} from './operations.js'
 import {waterReadout} from './integrity.js'
-import {blocked} from './traffic.js'
+import {blocked,convoyAtOuter} from './traffic.js'
 import {escortAt} from './crossing.js'
 import {coursePlot} from './course-plot.js'
 
@@ -25,6 +25,7 @@ export function reviewFrame(s){
     trend:water.trend,water:m.water&&!water.percent?'<1':water.percent,
     patch:b.patch?.finished===s.time,repair:s.repairing,completed:b.support.progress.map((v,i)=>v>0&&supportState(s,i).done),depth:Math.round(s.depth),
     status:s.hull&&water.trend!=='Lost'?water.summary:'Lost',
+    outerTraffic:convoyAtOuter(s)?.name,
     convoy:convoyEvent(b.convoy,s.time),
     incident:incident?incident[0].toUpperCase()+incident.slice(1)+' breach':''}
 }
@@ -77,6 +78,8 @@ export function bindReview(panel,frames){
     if(prev&&prev.alternate!==f.alternate)notes.push(f.gate)
     if(prev)f.completed.forEach((done,j)=>{if(done&&!prev.completed[j])notes.push(workrooms[j]+' complete')})
     if(f.convoy)notes.push(f.convoy)
+    if(f.outerTraffic&&!prev?.outerTraffic)notes.push(f.outerTraffic+' entering Outer reach')
+    if(!f.outerTraffic&&prev?.outerTraffic)notes.push('Convoy traffic clear of Outer reach')
     if(f.patch)notes.push('Patch complete')
     if(prev?.repair===1&&!f.repair&&f.status!=='Lost')notes.push('Repair complete')
     if(prev?.hold&&f.hold<prev.hold)notes.push('Hold reset')

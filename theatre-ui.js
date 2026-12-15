@@ -45,9 +45,10 @@ export function renderUnits(s,focusId,$,act){
   if(t){
     if(b.report===assignment.task+'. Then clear '+t.main.name+'.')$('report').textContent=''
     const notice=$('traffic')
-    const closed=occupied(t,s.time)
+    const outer=b.civilianCrossing&&t.diverted&&laneReadout(s,'alternate')
+    const closed=outer?!!outer.closed:occupied(t,s.time)
     notice.classList.toggle('occupied',closed)
-    notice.firstElementChild.textContent=t.main.name+(closed?' closed · '+clock(t.opens-s.time)+' left':s.time<t.closes?' shuts '+clock(t.closes)+'–'+clock(t.opens):' open · traffic clear')
+    notice.firstElementChild.textContent=outer?outer.title+' · '+outer.text:t.main.name+(closed?' closed · '+clock(t.opens-s.time)+' left':s.time<t.closes?' shuts '+clock(t.closes)+'–'+clock(t.opens):' open · traffic clear')
     const to=t.diverted?t.main:t.alternate
     const change=act('switchLane')
     change.disabled=!!s.repairing

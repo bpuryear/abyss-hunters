@@ -1,10 +1,11 @@
+import {crossingTraffic} from './bluewater.js'
 import {moveConvoy,convoyEvent} from './convoy.js'
 import {beginWake,finishWake} from './resonance.js'
 import {moveEscort,updateCrossing,escortAt} from './crossing.js'
 import {validVoyage,voyageInfo,arrived} from './voyage.js'
 import {newDrive,validDrive} from './drive.js'
 import {seaState,weatherAt} from './weather.js'
-import {primaryGate,setTraffic,moveTransit,blocked,switchRoute} from './traffic.js'
+import {primaryGate,setTraffic,moveTransit,convoyAtOuter,blocked,switchRoute} from './traffic.js'
 import {periodOrder,regions,vesselFor} from './regions.js'
 // A separate fictional campaign. Every unit in the sector is public.
 // Outcomes use authored story beats, with no physical weapon model.
@@ -141,7 +142,14 @@ export function runTheatre(s,report,finish,random){
     v.y+=Math.cos(a)*v.speed*.514444
   }
   if(b.convoy){
-    moveConvoy(b.convoy,s.time,s.contacts.filter(v=>v.kind==='ship'&&v.loss!==2))
+    const before=convoyAtOuter(s)
+    moveConvoy(b.convoy,s.time,b.civilianCrossing?crossingTraffic(s):s.contacts.filter(v=>v.kind==='ship'&&v.loss!==2))
+    const after=convoyAtOuter(s)
+    if(!before&&after){
+      const reset=b.traffic.diverted&&b.plan.seconds?' Hold reset.':''
+      log(s,report,after.name+' entering Outer reach.'+reset)
+    }
+    if(before&&!after)log(s,report,'Convoy traffic clear of Outer reach.')
     const message=convoyEvent(b.convoy,s.time)
     if(message)log(s,report,message)
   }

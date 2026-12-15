@@ -7,6 +7,8 @@
 **Playable experiment in 0.52** · [The Late Crossing](trial.md) tests the proposed interaction with three scripted cases. The measurements below describe the original real-time encounter.
 
 
+**Real-time follow-up in 0.58** · [Convoy crossing](../PLAYTESTS.md#058--convoy-crossing-in-real-time) brings a variable civilian delay into the return decision. Test whether players notice the changed circumstances and can explain a revised plan. The hands-off control records a closure in 50 of 256 runs. The independent player gate remains open.
+
 # Why the current game feels thin
 
 Open ocean gives away most of the situation at the start. The roster supplies the answers, the objective is usually settled early under the tested script, and much of the remaining trip is spent executing a return. The game has detailed controls for individual moments. It rarely asks the captain to reconsider an earlier commitment.

@@ -1,5 +1,33 @@
 import {newConvoy} from './convoy.js'
+import {recordStern} from './stern.js'
 import {moveTransit} from './traffic.js'
+
+// Called at encounter creation, before the first tick. Start fresh stern
+// tracks so the original departure point never appears in the wakes.
+export function enableCrossing(s){
+  const b=s.battle
+  if(b.civilianCrossing)return
+  const group=b.convoy,gate=b.traffic.alternate
+  const dx=gate.x+10800,dy=gate.y-1950
+  group.west+=dx
+  group.north=dy
+  group.members=group.members.map(v=>({...v,x:v.x+dx,y:v.y+dy}))
+  group.members.forEach(recordStern)
+  b.civilianCrossing=true
+}
+
+export function crossingTraffic(s){
+  const traffic=s.contacts.filter(v=>v.loss!==2&&(v.kind==='ship'||v.role==='Traffic'))
+  const transit=traffic.find(v=>v.role==='Traffic')
+  // Reserve the scheduled crossing and its southern approach for two minutes.
+  if(transit)for(let dt=5;dt<=120;dt+=5){
+    const p={heading:transit.heading}
+    moveTransit(p,s.battle.traffic,s.time+dt)
+    p.y-=55
+    traffic.push(p)
+  }
+  return traffic
+}
 
 // Separate scene layout, in metres. Leave hull dimensions, helm rates,
 // passage radii and the clock's seconds unchanged.
