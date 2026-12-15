@@ -1,5 +1,7 @@
 # Project Abyss competitive study and gameplay roadmap
 
+**0.108 · [Crew drill](crew.md)**. A third kit and a dry boat are competing outcomes in a playable incident. Both crews survived the sampled minute. Measure later consequences and unprompted choices before adding more roles.
+
 **0.107 · [Pilot exchange](exchange.md)**. A good initial booking can now fail after a schedule change. A simple rule still matches the strongest tested outcome. The next test moves to overlapping crew demands in the existing game.
 
 **0.106 · [Depth orders](depth.md)**. Players can now distinguish an order from the response. The next priority is a voyage where new information changes the best choice after departure.

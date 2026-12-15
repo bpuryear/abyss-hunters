@@ -1,0 +1,68 @@
+{
+  "baseline": true,
+  "raw": "[2,0,359,[[0,\"ocean\",0],[352,\"support\",0],[359,\"pump\",null]],4097739365]",
+  "width": 1280,
+  "height": 720,
+  "sha256": "0b8877c74a5f2259c08441265bd012cf767d4053255e011fcde107ecdcbc5065",
+  "chromium": "156.0.8078.79",
+  "captures": [
+    {
+      "name": "held",
+      "time": "05:59",
+      "title": "Support · Workshop",
+      "detail": "Held 43s · Crew 58s",
+      "main": "Main · Pump · Auto",
+      "paused": true,
+      "log": null,
+      "crew": null,
+      "cursor": null,
+      "clipped": []
+    },
+    {
+      "name": "held-log",
+      "time": "05:59",
+      "title": "Support · Workshop",
+      "detail": "Held 43s · Crew 58s",
+      "main": "Main · Pump · Auto",
+      "paused": true,
+      "log": "Watch log\nMove left\nExpand\nSABLE　/　DEPTH RECORD\nSCENE HELD 05:59 · 38 M\n0 m\n15 m\n30 m\n45 m\n00:00\n01:30\n03:00\n04:30\n05:59\nReview 05:59\nActual 38 m\nOrdered 38 m\n5.0 kn　·　036°　·　Water 17%\nLatest\nFirst sample 00:00\nReached 00:00\nREPORTS\nNEWEST FIRST · KEEPS LAST 32\nPumps running. Limited to 4 kn. Leaks remain.\nWorkshop suspended by flooding.\nBergen reports engine trouble cleared.\nSable hit. Drive damaged · speed limited. Flooding.\nBergen reports engine trouble.\nHunt Petrel. Then hold North passage for 12 s.\nOnly the log moves. Orders appear at the next second. Depth readings use whole metres.\nClose · Stay paused",
+      "cursor": 359,
+      "clipped": []
+    },
+    {
+      "name": "resumed",
+      "time": "06:02",
+      "title": "Support · Workshop",
+      "detail": "42s left · Crew 57s",
+      "main": "Main · Pump · Auto",
+      "paused": true,
+      "log": null,
+      "crew": null,
+      "cursor": null,
+      "clipped": []
+    },
+    {
+      "name": "resumed-log",
+      "time": "06:02",
+      "title": "Support · Workshop",
+      "detail": "42s left · Crew 57s",
+      "main": "Main · Pump · Auto",
+      "paused": true,
+      "log": "Watch log\nMove left\nExpand\nSABLE　/　DEPTH RECORD\nSCENE HELD 06:02 · 38 M\n0 m\n15 m\n30 m\n45 m\n00:00\n01:30\n03:00\n04:30\n06:02\nReview 06:02\nActual 38 m\nOrdered 38 m\n4.0 kn　·　036°　·　Water 16%\nLatest\nFirst sample 00:00\nReached 00:00\nREPORTS\nNEWEST FIRST · KEEPS LAST 32\nWorkshop resumed.\nPumps running. Limited to 4 kn. Leaks remain.\nWorkshop suspended by flooding.\nBergen reports engine trouble cleared.\nSable hit. Drive damaged · speed limited. Flooding.\nBergen reports engine trouble.\nHunt Petrel. Then hold North passage for 12 s.\nOnly the log moves. Orders appear at the next second. Depth readings use whole metres.\nClose · Stay paused",
+      "cursor": 362,
+      "clipped": []
+    },
+    {
+      "name": "inspect",
+      "time": "06:02",
+      "title": "Support · Workshop",
+      "detail": "42s left · Crew 57s",
+      "main": "Main · Pump · Auto",
+      "paused": true,
+      "log": "Watch log\nMove left\nExpand\nSABLE　/　DEPTH RECORD\nSCENE HELD 06:02 · 38 M\n0 m\n15 m\n30 m\n45 m\n00:00\n01:30\n03:00\n04:30\n06:02\nReview 05:55\nActual 38 m\nOrdered 38 m\n5.0 kn　·　036°　·　Water 16%\nLatest\nFirst sample 00:00\nReached 00:00\nREPORTS\nNEWEST FIRST · KEEPS LAST 32\nWorkshop resumed.\nPumps running. Limited to 4 kn. Leaks remain.\nWorkshop suspended by flooding.\nBergen reports engine trouble cleared.\nSable hit. Drive damaged · speed limited. Flooding.\nBergen reports engine trouble.\nHunt Petrel. Then hold North passage for 12 s.\nOnly the log moves. Orders appear at the next second. Depth readings use whole metres.\nClose · Stay paused",
+      "cursor": 355,
+      "clipped": []
+    }
+  ],
+  "errors": []
+}

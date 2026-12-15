@@ -1,9 +1,11 @@
+import {crewChanges,crewRows} from './crew-history.js'
 import {depthInterval} from './depth-interval.js'
 import {depthStrip} from './depth-strip.js'
 import {clock} from './operations.js'
 
 export function watchHistory(show,rows,state,frames,paused,rate,seeking){
   const last=frames.length-1
+  const changes=crewChanges(frames)
   const resume=seeking?'Resume to next event':'Resume at '+rate+'×'
   let compact=true,right=true
   show('Watch log',`<section id="watchHistory" data-side="right">
@@ -16,9 +18,14 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking){
       <div class="logDetails"><span></span><button type="button">Latest</button></div>
     </div>
     <div class="logMarks"><button data-first></button><button data-end></button></div>
+    ${changes.length?`<section id="crewRecord">
+      <div><b></b><button data-prev-crew aria-label="Previous crew change"></button><button data-next-crew aria-label="Next crew change"></button></div>
+      <table><thead><tr><th>Support</th><th>Flooding</th><th>Spent</th><th>Left</th><th>State</th></tr></thead><tbody></tbody></table>
+      <small>50% water holds work. Switching keeps time spent.</small>
+    </section>`:''}
     <h3>Reports <span>Newest first · Keeps last 32</span></h3>
     <div id="allLog"></div>
-    <footer>Only the log moves. Orders appear at the next second. Depth readings use whole metres.</footer>
+    <footer>↑ Later report. Orders appear one second later. Depth rounds to whole metres.</footer>
     </section>`,paused?'Close · Stay paused':'Close · '+resume)
   const root=document.getElementById('watchHistory')
   const range=root.querySelector('input')
@@ -33,8 +40,22 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking){
   const end=root.querySelector('[data-end]')
   const details=root.querySelector('.logDetails span')
   rows(list,state.log)
+  const crewPanel=root.querySelector('#crewRecord')
+  function showCrew(f){
+    const c=f.crew
+    crewPanel.querySelector('b').textContent=c?'Crew '+clock(f.time)+' · '+c.left+' s left':'Before first breach'
+    crewPanel.querySelector('tbody').innerHTML=c?crewRows(c):'<tr><td colspan="5">No support assignment yet</td></tr>'
+    const prev=changes.findLast(t=>t<f.time)
+    const next=changes.find(t=>t>f.time)
+    for(const [button,time,label] of [[crewPanel.querySelector('[data-prev-crew]'),prev,'‹ Prev'],[crewPanel.querySelector('[data-next-crew]'),next,'Next ›']]){
+      button.disabled=time==null
+      button.textContent=label+(time==null?'':' '+clock(time))
+      button.onclick=()=>select(time)
+    }
+  }
   function select(time){
     const f=frames[time]
+    if(crewPanel)showCrew(f)
     range.value=time
     range.setAttribute('aria-valuetext',clock(time))
     graph.innerHTML=depthStrip(frames,time,compact)
@@ -49,7 +70,11 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking){
     end.disabled=reached==null&&changed==null
     end.onclick=()=>select(reached??changed)
     latest.disabled=time===last
-    for(const row of list.children)row.setAttribute('aria-pressed',String(Number(row.dataset.time)===time))
+    for(const row of list.children){
+      const stamp=Number(row.dataset.time)
+      row.setAttribute('aria-pressed',String(stamp===time))
+      row.classList.toggle('laterReport',stamp>time)
+    }
   }
   for(const [i,row] of Array.from(list.children).entries()){
     const time=state.logTimes[i]

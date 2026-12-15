@@ -132,7 +132,7 @@ function supportForecast(s,live){
     const {remaining,done,available,blocked}=supportState(s,i),on=a.active===i
     const canStart=available||on
     const forecast=canStart?waterPreview(s,undefined,i):null
-    const status=done?'Completed':blocked?(on?'Suspended · '+modules(b.own)[i].name+' must drain below 50%':'Closed · paired section flooded'):b.lastOwn<0?'After first breach':remaining>a.left?'Need '+(remaining-a.left)+'s more crew time':!available?'Unavailable':
+    const status=done?'Completed':blocked?(on?'Suspended · '+modules(b.own)[i].name+' must drain below 50%':remaining>a.left?'Closed · '+(remaining-a.left)+'s short':'Closed · paired section flooded'):b.lastOwn<0?'After first breach':remaining>a.left?'Need '+(remaining-a.left)+'s more crew time':!available?'Unavailable':
       forecast.lost?'Flooded at +'+clock(forecast.lost):
       (forecast.support.active===i?(forecast.stall?'Suspends in '+forecast.stall+'s · ':'Unfinished · '):'')+htmlLevel(forecast.level)+' water'
     const spent=canStart&&!blocked&&!forecast.lost&&forecast.support.active!==i?crewBudget(s,i,true):''
@@ -140,7 +140,7 @@ function supportForecast(s,live){
       (forecast.drained?'Drains '+(forecast.drained/full*100).toFixed(1)+'% of capacity':'No water to drain'):forecast?.kitAt?'Kit ready '+clock(forecast.kitAt):benefits[i]
     return `<div class="detailRow" data-bay="${i}">
       <button data-support="${i}" aria-pressed="${on}" ${!canStart||on?'disabled':''}>${workrooms[i]} · ${name}</button>
-      <span>${done?'Used':remaining+'s · '+effect}</span><span>${status}${spent?'<small>'+spent+'</small>':''}</span></div>`
+      <span>${done?'Used':remaining+'s · '+(a.progress[i]&&!on&&!available&&remaining<=s.deadline-s.time?a.progress[i]+'s saved':effect)}</span><span>${status}${spent?'<small>'+spent+'</small>':''}</span></div>`
   })
   return `<div class="detailRow headings"><span>Support crew · ${a.left}s left</span><span>Work remaining</span><span>At ${clock(Math.min(s.deadline,s.time+60))} · no new damage</span></div>
     <div class="detailRow"><button data-support="-1" ${a.active<0?'disabled':''}>Pause assignment</button>
@@ -199,7 +199,7 @@ export function damageSheet(s,live=false,deck='main',job){
     if(!support)return {...bay,label:roomStatus(m,bay,i)}
     const {blocked,done,remaining,available}=supportState(s,i)
     const assigned=b.support.active===i,short=remaining-b.support.left
-    const status=done?'Done':blocked?(assigned?'Held':'Closed'):assigned?(live?'Working':'Assigned'):
+    const status=done?'Done':blocked?(assigned?'Held':short>0?'Closed · '+short+'s short':'Closed'):assigned?(live?'Working':'Assigned'):
       short>0?short+'s short':available?'Open':'Standby'
     const wet=m.rooms[i]
     const level=wet===1?'&lt;1':Math.floor(wet/2)

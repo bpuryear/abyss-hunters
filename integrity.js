@@ -1,6 +1,7 @@
 // Abstract compartment board. Each damage mark accelerates the flood clock.
 const names={drive:'Drive',helm:'Helm',trim:'Trim'}
 const keys=Object.keys(names)
+export const bayNames=keys.map(k=>names[k])
 const effects={drive:'speed limited',helm:'slow turns',trim:'depth locked'}
 export const full=600
 export const waterLevel=m=>m.water/full

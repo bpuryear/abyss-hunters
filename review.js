@@ -26,6 +26,7 @@ export function reviewFrame(s){
     ternClosed:escortAt(s,b.traffic.diverted?'alternate':'main'),
     gate:g.name,hold:b.plan.seconds,passage:returnState(s),secure:b.secured||0,
     trend:water.trend,water:m.water&&!water.percent?'<1':water.percent,
+    ...(b.lastOwn>=0&&m.rooms?{crew:{active:b.support.active,left:b.support.left,progress:b.support.progress.slice(),rooms:m.rooms.slice()}}:{}),
     patch:b.patch?.finished===s.time,repair:s.repairing,completed:b.support.progress.map((v,i)=>v>0&&supportState(s,i).done),
     depth:Math.round(s.depth),orderedDepth:s.targetDepth,
     status:s.hull&&water.trend!=='Lost'?water.summary:'Lost',

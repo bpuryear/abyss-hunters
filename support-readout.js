@@ -7,7 +7,7 @@ export function supportReadout(s,review=[]){
   const budget='Crew '+left+'s'
   if(active>=0){
     const {remaining,blocked}=supportState(s,active)
-    return {title:'Support · '+workrooms[active],
+    return {title:blocked?workrooms[active]+' · Water hold':'Support · '+workrooms[active],
       detail:(blocked?'Held '+remaining+'s':remaining+'s left')+' · '+budget,tone:blocked?'held':'busy'}
   }
   // Completion flags persist. Show only the newest transition for six ticks.

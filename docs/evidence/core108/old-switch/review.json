@@ -1,0 +1,42 @@
+{
+  "base": true,
+  "width": 1280,
+  "height": 720,
+  "sha256": "0b8877c74a5f2259c08441265bd012cf767d4053255e011fcde107ecdcbc5065",
+  "chromium": "156.0.8078.79",
+  "errors": [],
+  "steps": [
+    {
+      "label": "reassigned",
+      "clock": "04:20",
+      "dialog": "Damage control\nSable · 04:20\nMain crew · Ready\n2 kits left\nBoat water <1% · rising\nSupport · Quarters · 15s\nWORKSHOP · Dry\nDrive leaking · 2% water · Open\nQUARTERS · Dry\nHelm sealed · 0% water · Assigned\nSTORES · Dry\nTrim sealed · 0% water · Open\nMain deck\nSupport deck\nFull cutaway\nClick a room · Drag to turn\nRun 1×\nSUPPORT CREW · 55S LEFT\nWORK REMAINING\nAT 05:20 · NO NEW DAMAGE\nPause assignment\nQuarters · 15s\nIf assignment paused · 10% rising · Drive leaking\nWorkshop · +1 kit\n40s · Kit ready 05:00\n10% water\nCrew · 55s now → 15s after · Next · Quarters · No time for Stores\nQuarters · Drain wettest\n15s · Drains 3.3% of capacity\n7% water\nCrew · 55s now → 40s after · Next · Workshop or Stores\nStores · Drain all rooms\n30s · Drains 5.8% of capacity\n5% water\nCrew · 55s now → 25s after · Next · Quarters · No time for Workshop\n\nPaused. Resume to continue. Jobs share 60 seconds. Switching keeps progress. Work pauses at 50% in the paired main section. Only overflow shows here.\n\nBack to helm",
+      "overflow": [
+        0,
+        0
+      ],
+      "clipped": []
+    },
+    {
+      "label": "done",
+      "clock": "04:35",
+      "review": "275",
+      "dialog": "Watch log\nMove left\nExpand\nSABLE　/　DEPTH RECORD\nSCENE HELD 04:35 · 38 M\n0 m\n15 m\n30 m\n45 m\n00:00\n01:00\n02:00\n03:00\n04:35\nReview 04:35\nActual 38 m\nOrdered 38 m\n5.0 kn　·　036°　·　Water 0%\nLatest\nFirst sample 00:00\nReached 00:00\nREPORTS\nNEWEST FIRST · KEEPS LAST 32\nQuarters crew cleared water from the fullest section.\nBergen reports engine trouble cleared.\nSable hit. Drive damaged · speed limited. Flooding.\nBergen reports engine trouble.\nHunt Petrel. Then hold North passage for 12 s.\nOnly the log moves. Orders appear at the next second. Depth readings use whole metres.\nClose · Stay paused",
+      "overflow": [
+        0,
+        0
+      ],
+      "clipped": []
+    },
+    {
+      "label": "switch",
+      "clock": "04:35",
+      "review": "261",
+      "dialog": "Watch log\nMove left\nExpand\nSABLE　/　DEPTH RECORD\nSCENE HELD 04:35 · 38 M\n0 m\n15 m\n30 m\n45 m\n00:00\n01:00\n02:00\n03:00\n04:35\nReview 04:21\nActual 38 m\nOrdered 38 m\n6.0 kn　·　036°　·　Water 1%\nLatest\nFirst sample 00:00\nReached 00:00\nREPORTS\nNEWEST FIRST · KEEPS LAST 32\nQuarters crew cleared water from the fullest section.\nBergen reports engine trouble cleared.\nSable hit. Drive damaged · speed limited. Flooding.\nBergen reports engine trouble.\nHunt Petrel. Then hold North passage for 12 s.\nOnly the log moves. Orders appear at the next second. Depth readings use whole metres.\nClose · Stay paused",
+      "overflow": [
+        0,
+        0
+      ],
+      "clipped": []
+    }
+  ]
+}

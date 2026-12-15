@@ -1,0 +1,565 @@
+{
+  "seed": 1,
+  "raw": "[1,1,183,[[0,\"plan\",0],[179,\"support\",0]],1894228932]",
+  "initial": {
+    "time": 183,
+    "water": 102,
+    "rooms": [
+      102,
+      0,
+      0
+    ],
+    "kits": 2,
+    "active": 0,
+    "held": true,
+    "progress": [
+      3,
+      0,
+      0
+    ],
+    "crewLeft": 57,
+    "pumping": false,
+    "lost": false
+  },
+  "roomOrder": [
+    "Drive",
+    "Helm",
+    "Trim"
+  ],
+  "workOrder": [
+    "Workshop",
+    "Quarters",
+    "Stores"
+  ],
+  "units": "Time, progress and crew left in seconds. Water out of 600, each room out of 200. Active -1 means idle.",
+  "trials": [
+    {
+      "action": "keep",
+      "pump": false,
+      "samples": [
+        {
+          "time": 199,
+          "water": 150,
+          "rooms": [
+            150,
+            0,
+            0
+          ],
+          "kits": 2,
+          "active": 0,
+          "held": true,
+          "progress": [
+            3,
+            0,
+            0
+          ],
+          "crewLeft": 57,
+          "pumping": false,
+          "lost": false
+        },
+        {
+          "time": 213,
+          "water": 192,
+          "rooms": [
+            192,
+            0,
+            0
+          ],
+          "kits": 2,
+          "active": 0,
+          "held": true,
+          "progress": [
+            3,
+            0,
+            0
+          ],
+          "crewLeft": 57,
+          "pumping": false,
+          "lost": false
+        },
+        {
+          "time": 243,
+          "water": 282,
+          "rooms": [
+            200,
+            41,
+            41
+          ],
+          "kits": 2,
+          "active": 0,
+          "held": true,
+          "progress": [
+            3,
+            0,
+            0
+          ],
+          "crewLeft": 57,
+          "pumping": false,
+          "lost": false
+        }
+      ]
+    },
+    {
+      "action": "Quarters",
+      "pump": false,
+      "samples": [
+        {
+          "time": 199,
+          "water": 105,
+          "rooms": [
+            105,
+            0,
+            0
+          ],
+          "kits": 2,
+          "active": -1,
+          "held": false,
+          "progress": [
+            3,
+            15,
+            0
+          ],
+          "crewLeft": 42,
+          "pumping": false,
+          "lost": false
+        },
+        {
+          "time": 213,
+          "water": 147,
+          "rooms": [
+            147,
+            0,
+            0
+          ],
+          "kits": 2,
+          "active": -1,
+          "held": false,
+          "progress": [
+            3,
+            15,
+            0
+          ],
+          "crewLeft": 42,
+          "pumping": false,
+          "lost": false
+        },
+        {
+          "time": 243,
+          "water": 237,
+          "rooms": [
+            200,
+            19,
+            18
+          ],
+          "kits": 2,
+          "active": -1,
+          "held": false,
+          "progress": [
+            3,
+            15,
+            0
+          ],
+          "crewLeft": 42,
+          "pumping": false,
+          "lost": false
+        }
+      ]
+    },
+    {
+      "action": "Stores",
+      "pump": false,
+      "samples": [
+        {
+          "time": 199,
+          "water": 150,
+          "rooms": [
+            150,
+            0,
+            0
+          ],
+          "kits": 2,
+          "active": 2,
+          "held": false,
+          "progress": [
+            3,
+            0,
+            16
+          ],
+          "crewLeft": 41,
+          "pumping": false,
+          "lost": false
+        },
+        {
+          "time": 213,
+          "water": 62,
+          "rooms": [
+            62,
+            0,
+            0
+          ],
+          "kits": 2,
+          "active": -1,
+          "held": false,
+          "progress": [
+            3,
+            0,
+            30
+          ],
+          "crewLeft": 27,
+          "pumping": false,
+          "lost": false
+        },
+        {
+          "time": 243,
+          "water": 152,
+          "rooms": [
+            152,
+            0,
+            0
+          ],
+          "kits": 2,
+          "active": -1,
+          "held": false,
+          "progress": [
+            3,
+            0,
+            30
+          ],
+          "crewLeft": 27,
+          "pumping": false,
+          "lost": false
+        }
+      ]
+    },
+    {
+      "action": "pause",
+      "pump": false,
+      "samples": [
+        {
+          "time": 199,
+          "water": 150,
+          "rooms": [
+            150,
+            0,
+            0
+          ],
+          "kits": 2,
+          "active": -1,
+          "held": false,
+          "progress": [
+            3,
+            0,
+            0
+          ],
+          "crewLeft": 57,
+          "pumping": false,
+          "lost": false
+        },
+        {
+          "time": 213,
+          "water": 192,
+          "rooms": [
+            192,
+            0,
+            0
+          ],
+          "kits": 2,
+          "active": -1,
+          "held": false,
+          "progress": [
+            3,
+            0,
+            0
+          ],
+          "crewLeft": 57,
+          "pumping": false,
+          "lost": false
+        },
+        {
+          "time": 243,
+          "water": 282,
+          "rooms": [
+            200,
+            41,
+            41
+          ],
+          "kits": 2,
+          "active": -1,
+          "held": false,
+          "progress": [
+            3,
+            0,
+            0
+          ],
+          "crewLeft": 57,
+          "pumping": false,
+          "lost": false
+        }
+      ]
+    },
+    {
+      "action": "keep",
+      "pump": true,
+      "samples": [
+        {
+          "time": 199,
+          "water": 102,
+          "rooms": [
+            102,
+            0,
+            0
+          ],
+          "kits": 2,
+          "active": 0,
+          "held": true,
+          "progress": [
+            3,
+            0,
+            0
+          ],
+          "crewLeft": 57,
+          "pumping": true,
+          "lost": false
+        },
+        {
+          "time": 213,
+          "water": 102,
+          "rooms": [
+            102,
+            0,
+            0
+          ],
+          "kits": 2,
+          "active": 0,
+          "held": true,
+          "progress": [
+            3,
+            0,
+            0
+          ],
+          "crewLeft": 57,
+          "pumping": true,
+          "lost": false
+        },
+        {
+          "time": 243,
+          "water": 102,
+          "rooms": [
+            102,
+            0,
+            0
+          ],
+          "kits": 2,
+          "active": 0,
+          "held": true,
+          "progress": [
+            3,
+            0,
+            0
+          ],
+          "crewLeft": 57,
+          "pumping": true,
+          "lost": false
+        }
+      ]
+    },
+    {
+      "action": "Quarters",
+      "pump": true,
+      "samples": [
+        {
+          "time": 199,
+          "water": 57,
+          "rooms": [
+            57,
+            0,
+            0
+          ],
+          "kits": 2,
+          "active": -1,
+          "held": false,
+          "progress": [
+            3,
+            15,
+            0
+          ],
+          "crewLeft": 42,
+          "pumping": true,
+          "lost": false
+        },
+        {
+          "time": 213,
+          "water": 57,
+          "rooms": [
+            57,
+            0,
+            0
+          ],
+          "kits": 2,
+          "active": -1,
+          "held": false,
+          "progress": [
+            3,
+            15,
+            0
+          ],
+          "crewLeft": 42,
+          "pumping": true,
+          "lost": false
+        },
+        {
+          "time": 243,
+          "water": 57,
+          "rooms": [
+            57,
+            0,
+            0
+          ],
+          "kits": 2,
+          "active": -1,
+          "held": false,
+          "progress": [
+            3,
+            15,
+            0
+          ],
+          "crewLeft": 42,
+          "pumping": true,
+          "lost": false
+        }
+      ]
+    },
+    {
+      "action": "Stores",
+      "pump": true,
+      "samples": [
+        {
+          "time": 199,
+          "water": 102,
+          "rooms": [
+            102,
+            0,
+            0
+          ],
+          "kits": 2,
+          "active": 2,
+          "held": false,
+          "progress": [
+            3,
+            0,
+            16
+          ],
+          "crewLeft": 41,
+          "pumping": true,
+          "lost": false
+        },
+        {
+          "time": 213,
+          "water": 0,
+          "rooms": [
+            0,
+            0,
+            0
+          ],
+          "kits": 2,
+          "active": -1,
+          "held": false,
+          "progress": [
+            3,
+            0,
+            30
+          ],
+          "crewLeft": 27,
+          "pumping": true,
+          "lost": false
+        },
+        {
+          "time": 243,
+          "water": 0,
+          "rooms": [
+            0,
+            0,
+            0
+          ],
+          "kits": 2,
+          "active": -1,
+          "held": false,
+          "progress": [
+            3,
+            0,
+            30
+          ],
+          "crewLeft": 27,
+          "pumping": true,
+          "lost": false
+        }
+      ]
+    },
+    {
+      "action": "pause",
+      "pump": true,
+      "samples": [
+        {
+          "time": 199,
+          "water": 102,
+          "rooms": [
+            102,
+            0,
+            0
+          ],
+          "kits": 2,
+          "active": -1,
+          "held": false,
+          "progress": [
+            3,
+            0,
+            0
+          ],
+          "crewLeft": 57,
+          "pumping": true,
+          "lost": false
+        },
+        {
+          "time": 213,
+          "water": 102,
+          "rooms": [
+            102,
+            0,
+            0
+          ],
+          "kits": 2,
+          "active": -1,
+          "held": false,
+          "progress": [
+            3,
+            0,
+            0
+          ],
+          "crewLeft": 57,
+          "pumping": true,
+          "lost": false
+        },
+        {
+          "time": 243,
+          "water": 102,
+          "rooms": [
+            102,
+            0,
+            0
+          ],
+          "kits": 2,
+          "active": -1,
+          "held": false,
+          "progress": [
+            3,
+            0,
+            0
+          ],
+          "crewLeft": 57,
+          "pumping": true,
+          "lost": false
+        }
+      ]
+    }
+  ]
+}

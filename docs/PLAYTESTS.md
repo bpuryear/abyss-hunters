@@ -1739,3 +1739,20 @@ SEED=70019 SIDE=outer OUT=/tmp/change107 node tools/desk107.mjs
 ```
 
 The two Chromium runs cover departure, signing, reopening, confirmation, brief and watch log. Node checks full outcomes, v11 compatibility, v12 replay, retry at adjacent seconds and forged orders. No new 3D models. No target hardware or human preference claims.
+
+## 0.108 · Crew drill
+
+[Study and screenshots](gap51/crew.md) · [Checks](evidence/core108/checks.txt). Run npm run build, npm run offline, npm test and node tools/standalone.js. The captures use 1280 × 720 Chromium with a controlled clock. Each review file includes the build hash. The two drill branches enter through the planner. The remaining flows restore replay fixtures.
+
+```sh
+OUT=/tmp/drill108 node tools/drill108.mjs
+KIT=1 OUT=/tmp/kit108 node tools/drill108.mjs
+OUT=/tmp/held108 node tools/crewdesk108.mjs
+OUT=/tmp/short108 node tools/short108.mjs
+OUT=/tmp/switch108 node tools/reassign108.mjs
+node tools/actual108.mjs
+node tools/crew108.mjs
+HORIZON=240 node tools/crew108.mjs
+```
+
+For the last three browser flows repeat with BASE=1 BUILD=../Abyss-0.107.0.html and a different OUT directory. The historical packet tests cover both v1 and v2. The new crew fields are reconstructed on replay. No models changed. Mac performance, human comparisons and campaign consequences remain untested.

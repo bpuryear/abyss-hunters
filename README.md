@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.108 · Crew drill** · Plan battle → Crew drill · 03:03. Compare Stores with Quarters, then press K to inspect held work, flooding and the remaining crew time. [Play both paths](docs/gap51/crew.md).
+
 **0.107 · Pilot exchange** · Plan battle → Convoy crossing → Exchange. Book North at 01:00 and review both passages at 02:00. Try encounters 70018 and 70019. [Trial and roadmap](docs/gap51/exchange.md).
 
 **0.106 · Depth orders** · Press K during a single battle. Compare the gold order with the green depth trace. Click Reached to see when Sable got there. [Study and next priorities](docs/gap51/depth.md).

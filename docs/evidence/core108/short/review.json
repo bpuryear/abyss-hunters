@@ -1,0 +1,33 @@
+{
+  "baseline": false,
+  "raw": "[1,1,199,[[0,\"plan\",0],[179,\"support\",0],[183,\"support\",2]],3697618298]",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "1822f0559b771342a0970c06ee0b23a3415cef0ef789ef35ea4e18efd5b06acf",
+  "chromium": "156.0.8078.79",
+  "captures": [
+    {
+      "name": "support",
+      "time": "03:19",
+      "text": "Sable · 03:19\nMain crew · Ready\n2 kits left\nBoat water 25% · rising\nSupport · Stores · 14s\nWORKSHOP · 50% overflow\nDrive leaking · 75% water · Closed · 1s short\nQUARTERS · Dry\nHelm sealed · 0% water · Open\nSTORES · Dry\nTrim sealed · 0% water · Assigned\nMain deck\nSupport deck\nFull cutaway\nClick a room · Drag to turn\nRun 1×\nSUPPORT CREW · 41S LEFT\nWORK REMAINING\nAT 04:19 · NO NEW DAMAGE\nPause assignment\nStores · 14s\nIf assignment paused · 55% rising · Drive leaking\nWorkshop · +1 kit\n42s · 3s saved\nClosed · 1s short\nQuarters · Drain wettest\n15s · Drains 7.5% of capacity\n47% water\nCrew · 41s now → 26s after · Next · Stores\nStores · Drain all rooms\n14s · Drains 21.7% of capacity\n33% water\nCrew · 41s now → 27s after · Next · Quarters\n\nPaused. Resume to continue. Jobs share 60 seconds. Switching keeps progress. Work pauses at 50% in the paired main section. Only overflow shows here.",
+      "dialog": "Damage control\nSable · 03:19\nMain crew · Ready\n2 kits left\nBoat water 25% · rising\nSupport · Stores · 14s\nWORKSHOP · 50% overflow\nDrive leaking · 75% water · Closed · 1s short\nQUARTERS · Dry\nHelm sealed · 0% water · Open\nSTORES · Dry\nTrim sealed · 0% water · Assigned\nMain deck\nSupport deck\nFull cutaway\nClick a room · Drag to turn\nRun 1×\nSUPPORT CREW · 41S LEFT\nWORK REMAINING\nAT 04:19 · NO NEW DAMAGE\nPause assignment\nStores · 14s\nIf assignment paused · 55% rising · Drive leaking\nWorkshop · +1 kit\n42s · 3s saved\nClosed · 1s short\nQuarters · Drain wettest\n15s · Drains 7.5% of capacity\n47% water\nCrew · 41s now → 26s after · Next · Stores\nStores · Drain all rooms\n14s · Drains 21.7% of capacity\n33% water\nCrew · 41s now → 27s after · Next · Quarters\n\nPaused. Resume to continue. Jobs share 60 seconds. Switching keeps progress. Work pauses at 50% in the paired main section. Only overflow shows here.\n\nBack to helm",
+      "overflow": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "log",
+      "time": "03:19",
+      "text": "Crew 03:19 · 41 s left\n‹ Prev 03:04\nNext ›\nSupport\tFlooding\tSpent\tLeft\tState\nWorkshop\tDrive 75%\t3s\t42s\tClosed · 1s short\nQuarters\tHelm 0%\t0s\t15s\tReady\nStores\tTrim 0%\t16s\t14s\tWorking\n50% water holds work. Switching keeps time spent.",
+      "dialog": "Watch log\nMove left\nExpand\nSABLE　/　DEPTH RECORD\nSCENE HELD 03:19 · 38 M\n0 m\n15 m\n30 m\n45 m\n00:00\n01:00\n02:00\n03:19\nReview 03:19\nActual 38 m\nOrdered 38 m\n5.0 kn　·　036°　·　Water 25%\nLatest\nFirst sample 00:00\nReached 00:00\nCrew 03:19 · 41 s left\n‹ Prev 03:04\nNext ›\nSupport\tFlooding\tSpent\tLeft\tState\nWorkshop\tDrive 75%\t3s\t42s\tClosed · 1s short\nQuarters\tHelm 0%\t0s\t15s\tReady\nStores\tTrim 0%\t16s\t14s\tWorking\n50% water holds work. Switching keeps time spent.\nREPORTS\nNEWEST FIRST · KEEPS LAST 32\nWorkshop suspended by flooding.\nSable hit. Drive failed · speed limited. Flooding.\nNorth passage closed for traffic.\nSable hit. Drive damaged · speed limited. Flooding.\nHunt Petrel. Then hold North passage for 12 s.\n↑ Later report. Orders appear one second later. Depth rounds to whole metres.\nClose · Stay paused",
+      "overflow": [
+        0,
+        0
+      ]
+    }
+  ],
+  "errors": []
+}

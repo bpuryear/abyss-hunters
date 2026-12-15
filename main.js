@@ -19,7 +19,7 @@ import {practiceConsole,practicePanel} from './practice-ui.js'
 let drill
 import {wakePanel,updateWake} from './wake-ui.js'
 import {guardedSave} from './save-lock.js'
-import {record,saveBattle,loadBattle,retryAt} from './single-check.js'
+import {record,saveBattle,loadBattle,retryAt,crewDrill} from './single-check.js'
 let inputs=[],replacement=null
 function order(state,key,value){
   const accepted=simulateOrder(state,key,value)
@@ -1327,6 +1327,15 @@ const actions={
     refresh()
   },
   foldGuide:guideOrder,
+  crewDrill:()=>{
+    const lesson=crewDrill()
+    if(!lesson)return show('Crew drill unavailable','<p>The incident could not be reconstructed.</p>')
+    inset=true
+    start(lesson.state,lesson)
+    stopReason='Drive flooding · Reopen Workshop or reassign support'
+    refresh()
+    actions.supportDeck()
+  },
   continueBattle:()=>{
     const slot=loadBattle()
     if(!slot.state)return show('Battle save unavailable','<p>No readable battle checkpoint found in this browser.</p>')
