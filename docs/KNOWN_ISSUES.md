@@ -1,5 +1,7 @@
 # Open risks
 
+- 0.195 Full watch history retains the original selection wording. The [motion trial](MOTION195.md) distinguished depth but yielded weak apparent speed in sampled frames. Fixed-camera and continuous comparison remain open.
+
 - 0.194 The ruler compares a distance with current speed. It ignores route direction, obstacles and later speed changes. Chart labels may disappear in crowded water. The toolbar retains the estimate.
 
 - 0.193 The two-line orders summary still assumes the player understands when a task is complete. Larger text, novice play and a live return transition need further checks.

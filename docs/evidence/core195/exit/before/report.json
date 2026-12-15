@@ -1,0 +1,1681 @@
+{
+  "baseline": true,
+  "sha256": "af95ffac0dede17af3964e9f9977e26d548792aaaaf7bbd00a3449f44ac4f09c",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "scale": 100,
+      "initial": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "◆ East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "West exit",
+            "status": "Alternate exit"
+          }
+        ],
+        "visible": [
+          "mainLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · East exit · Hold 12 s"
+      },
+      "headingSelected": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "heading": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "37",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "headingChart": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "mainLane",
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "37",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": false,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "headingReturned": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "37",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "headingReset": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "◆ East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "West exit",
+            "status": "Alternate exit"
+          }
+        ],
+        "visible": [
+          "mainLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · East exit · Hold 12 s"
+      },
+      "speedSelected": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "speed": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "10",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "speedChart": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "mainLane",
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "10",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": false,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "speedReturned": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "10",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "speedReset": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "◆ East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "West exit",
+            "status": "Alternate exit"
+          }
+        ],
+        "visible": [
+          "mainLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · East exit · Hold 12 s"
+      },
+      "depthSelected": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "depth": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "39"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "depthChart": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "mainLane",
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "39"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": false,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "depthReturned": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "39"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "depthReset": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "◆ East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "West exit",
+            "status": "Alternate exit"
+          }
+        ],
+        "visible": [
+          "mainLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · East exit · Hold 12 s"
+      }
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 100,
+      "initial": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "◆ East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "West exit",
+            "status": "Alternate exit"
+          }
+        ],
+        "visible": [
+          "mainLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · East exit · Hold 12 s"
+      },
+      "headingSelected": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "heading": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "37",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "headingChart": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "mainLane",
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "37",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": false,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged.\nPatrol started."
+      },
+      "headingReturned": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "37",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "headingReset": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "◆ East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "West exit",
+            "status": "Alternate exit"
+          }
+        ],
+        "visible": [
+          "mainLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · East exit · Hold 12 s"
+      },
+      "speedSelected": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "speed": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "10",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "speedChart": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "mainLane",
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "10",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": false,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged.\nEast exit selected. Manual helm. Heading, speed and depth orders unchanged.\nWest exit selected. Manual helm. Heading, speed and depth orders unchanged.\nPatrol started."
+      },
+      "speedReturned": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "10",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "speedReset": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "◆ East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "West exit",
+            "status": "Alternate exit"
+          }
+        ],
+        "visible": [
+          "mainLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · East exit · Hold 12 s"
+      },
+      "depthSelected": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "depth": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "39"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "depthChart": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "mainLane",
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "39"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": false,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged.\nEast exit selected. Manual helm. Heading, speed and depth orders unchanged.\nWest exit selected. Manual helm. Heading, speed and depth orders unchanged.\nEast exit selected. Manual helm. Heading, speed and depth orders unchanged.\nWest exit selected. Manual helm. Heading, speed and depth orders unchanged.\nPatrol started."
+      },
+      "depthReturned": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "39"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "depthReset": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "◆ East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "West exit",
+            "status": "Alternate exit"
+          }
+        ],
+        "visible": [
+          "mainLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · East exit · Hold 12 s"
+      }
+    },
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "scale": 120,
+      "initial": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "◆ East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "West exit",
+            "status": "Alternate exit"
+          }
+        ],
+        "visible": [
+          "mainLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · East exit · Hold 12 s"
+      },
+      "headingSelected": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "heading": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "37",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "headingChart": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "mainLane",
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "37",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": false,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "headingReturned": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "37",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "headingReset": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "◆ East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "West exit",
+            "status": "Alternate exit"
+          }
+        ],
+        "visible": [
+          "mainLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · East exit · Hold 12 s"
+      },
+      "speedSelected": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "speed": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "10",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "speedChart": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "mainLane",
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "10",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": false,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "speedReturned": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "10",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "speedReset": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "◆ East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "West exit",
+            "status": "Alternate exit"
+          }
+        ],
+        "visible": [
+          "mainLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · East exit · Hold 12 s"
+      },
+      "depthSelected": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "depth": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "39"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "depthChart": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "mainLane",
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "39"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": false,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "depthReturned": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "39"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "depthReset": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "◆ East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "West exit",
+            "status": "Alternate exit"
+          }
+        ],
+        "visible": [
+          "mainLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · East exit · Hold 12 s"
+      }
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "initial": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "◆ East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "West exit",
+            "status": "Alternate exit"
+          }
+        ],
+        "visible": [
+          "mainLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · East exit · Hold 12 s"
+      },
+      "headingSelected": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "heading": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "37",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "headingChart": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "mainLane",
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "37",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": false,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged.\nPatrol started."
+      },
+      "headingReturned": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "37",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "headingReset": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "◆ East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "West exit",
+            "status": "Alternate exit"
+          }
+        ],
+        "visible": [
+          "mainLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · East exit · Hold 12 s"
+      },
+      "speedSelected": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "speed": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "10",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "speedChart": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "mainLane",
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "10",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": false,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged.\nEast exit selected. Manual helm. Heading, speed and depth orders unchanged.\nWest exit selected. Manual helm. Heading, speed and depth orders unchanged.\nPatrol started."
+      },
+      "speedReturned": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "10",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "speedReset": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "◆ East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "West exit",
+            "status": "Alternate exit"
+          }
+        ],
+        "visible": [
+          "mainLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · East exit · Hold 12 s"
+      },
+      "depthSelected": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "depth": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "39"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "depthChart": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "mainLane",
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "39"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": false,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged.\nEast exit selected. Manual helm. Heading, speed and depth orders unchanged.\nWest exit selected. Manual helm. Heading, speed and depth orders unchanged.\nEast exit selected. Manual helm. Heading, speed and depth orders unchanged.\nWest exit selected. Manual helm. Heading, speed and depth orders unchanged.\nPatrol started."
+      },
+      "depthReturned": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "39"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · West exit · Hold 12 s",
+        "reportVisible": true,
+        "report": "West exit selected. Manual helm. Heading, speed and depth orders unchanged."
+      },
+      "depthReset": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "◆ East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "West exit",
+            "status": "Alternate exit"
+          }
+        ],
+        "visible": [
+          "mainLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Now · Hunt Petrel\nReturn · East exit · Hold 12 s"
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

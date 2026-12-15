@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {recentWatch} from './recent-watch.js'
+import {recentWatch,helmEvent} from './recent-watch.js'
 import {watchEntries} from './watch-history.js'
 import {addReport} from './watch-stamps.js'
 import {appendReport} from './ledger166.js'
@@ -28,4 +28,16 @@ test('A same-second event invalidates both capped lists and keeps repeated messa
   assert.equal(recent(s).lines.length,96)
   assert.deepEqual(recent(s).lines.slice(0,32),Array(32).fill('Repeated'))
   assert.equal(recent(s).lines[32],'Visual · Card 66 reported')
+})
+
+test('the live feed reports past decisions without asserting present helm state',()=>{
+  const event='West exit selected. Manual helm. Heading, speed and depth orders unchanged.'
+  const state={...start(),log:[event]}
+  const lines=recentWatch()(state).lines
+  assert.deepEqual(lines.map(helmEvent),['West exit selected.'])
+  assert.deepEqual(state.log,[event])
+  assert.equal(helmEvent('Diversion filed. Return via East exit. Helm unchanged.'),'Diversion filed. Return via East exit.')
+  assert.equal(helmEvent('Kelda assignment abandoned. Return via West exit. Helm orders unchanged.'),'Kelda assignment abandoned. Return via West exit.')
+  assert.equal(helmEvent('Pilot missed. Holds unchanged.'),'Pilot missed. Holds unchanged.')
+  assert.equal(helmEvent(undefined),undefined)
 })

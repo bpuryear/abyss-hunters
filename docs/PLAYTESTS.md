@@ -2168,3 +2168,7 @@ The [close run](evidence/core189/play/report.json) and [wide run](evidence/core1
 For [scale trial #3](https://github.com/bpuryear/abyss-hunters/issues/3), two steady 1 km runs crossed at 200 and 244 game seconds, matching the ruler to one tick. Paired 0.193 and 0.194 Chromium runs at 1152 × 720 and 1440 × 900 checked the toolbar and manual controls. At 1152 px the 12.08 km estimate held at 40m 10s through a paused speed order and changed to 28m 31s after eight game seconds. Done and Clear preserved orders. The revised buttons have 40 px between Convoy and Coast. [Measurements and captures](TRAVEL194.md) include the initial overlap and AI critique.
 
 975 Node tests passed with concurrency four. Production, offline, standalone and browser save checks passed. No human trial or M2 measurement.
+
+## 0.195 · Review follow-up
+
+[Paired exit checks](EVENT195.md) passed in Chromium at two desktop sizes and both text settings after correcting a stale message on the chart. All 982 Node tests passed with concurrency four, including legacy restart cancellation and [turn timing](MOTION195.md). Production and offline builds passed. The standalone smoke test reported zero external requests and no script errors. No human or M2 trial.
