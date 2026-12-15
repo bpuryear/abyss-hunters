@@ -21,7 +21,7 @@ export function record(inputs,s,key,value=null){
 }
 
 function apply(s,key,value){
-  if(['waypoint','card','beat'].includes(key))return order(s,key,value)
+  if(['waypoint','card','beat','pumpFocus'].includes(key))return order(s,key,value)
   if(key==='select'){
     if(!s.contacts.some(c=>c.id===value))return false
     s.battle.selected=value

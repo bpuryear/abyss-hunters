@@ -171,9 +171,19 @@ export function order(s,key,value) {
     else if(openBay(s.battle.own,value))s.battle.priority=value
     return
   }
+  if(key==='pumpFocus'){
+    const b=s.battle
+    if(!s.single||!b?.pumping||!b.own.rooms||s.repairing||b.patch?.remaining||
+      !Number.isInteger(value)||value< -1||value>2)return false
+    if(value===-1)delete b.pumpFocus
+    else b.pumpFocus=value
+    report(s,value===-1?'Pumps automatic.':'Pumps · '+['Drive','Helm','Trim'][value]+' first.')
+    return true
+  }
   if(key==='pump'){
     const b=s.battle
     if(!b||s.repairing||!condition(b.own).flooding)return false
+    delete b.pumpFocus
     if(b.pumping)delete b.pumping
     else b.pumping=true
     b.report=b.pumping?'Pumps running. Limited to '+pumpLimit+' kn. Leaks remain.':'Pumps stopped. Speed order resumes.'
@@ -182,7 +192,7 @@ export function order(s,key,value) {
   }
   if (key==='repair') {
     if (s.repairing || !s.repairs || (s.hull>=100&&!condition(s.battle?.own??{}).flooding)) return
-    if(s.battle?.pumping){delete s.battle.pumping;s.battle.report='Pumps stopped. Crew repairing.'}
+    if(s.battle?.pumping){delete s.battle.pumping;delete s.battle.pumpFocus;s.battle.report='Pumps stopped. Crew repairing.'}
     s.repairs--
     s.repairing=60
     s.targetSpeed=0

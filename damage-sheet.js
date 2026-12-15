@@ -1,4 +1,4 @@
-import {workrooms,suspended,chooseSupport,tickSupport,supportState} from './support.js'
+import {closedAt,workrooms,suspended,chooseSupport,tickSupport,supportState} from './support.js'
 import {nextJobs} from './support-cost.js'
 import {diagram} from './diagram.js'
 import {full,waterLevel,waterReadout,modules,repairPlan,tickIntegrity,pumpLimit} from './integrity.js'
@@ -20,7 +20,7 @@ function reading(m,work,pumps){
 
 // Forecast the currently visible leak and crew work only. No world step,
 // hidden events, or random draws. A numeric action fixes a repair bay.
-export function waterPreview(s,action,assignment,seconds=60){
+export function waterPreview(s,action,assignment,seconds=60,access){
   const b=s.battle,own={...b.own},repair=typeof action==='number'
   const job={own,patch:action==='patch'?{key:own.latest,remaining:patchSeconds}:b.patch&&{...b.patch}}
   const copy={single:s.single,repairs:s.repairs,time:s.time,battle:{...job,lastOwn:b.lastOwn,support:b.support}}
@@ -32,7 +32,7 @@ export function waterPreview(s,action,assignment,seconds=60){
   const horizon=Math.min(seconds,s.deadline-s.time)
   for(let i=1;i<=horizon;i++){
     copy.time++
-    tickIntegrity(own,!!working,priority,pumping)
+    tickIntegrity(own,!!working,priority,pumping,b.pumpFocus)
     if(own.water>=full)return {lost:i}
     if(working)working--
     advancePatch(job)
@@ -44,6 +44,7 @@ export function waterPreview(s,action,assignment,seconds=60){
         if(copy.repairs>s.repairs)kitAt=copy.time
       }
     }
+    if(access)own.rooms.forEach((water,j)=>{if(water<closedAt)access[j]??=i})
     // Sample what the player will actually see after both crews have worked.
     if(own.water>peak){peak=own.water;peakAt=i}
   }
@@ -162,6 +163,26 @@ function crewMarker(s,support,plan){
   return `<span class="crewTag${held?' held':''}" data-station="${i}" style="--progress:${100*(total-left)/total}%">
     <svg aria-hidden="true" viewBox="0 0 24 24">${glyph}</svg>${action} · ${room} · ${left}s</span>`
 }
+// Compare access with current orders, independent of any uncommitted support draft.
+export function pumpAccess(s,focus){
+  const access=s.battle.own.rooms.map(w=>w<closedAt?0:null)
+  const seconds=Math.min(120,s.deadline-s.time)
+  const plan={...s,battle:{...s.battle,pumpFocus:focus}}
+  const {lost}=waterPreview(plan,undefined,undefined,seconds,access)
+  return {access,seconds,lost}
+}
+function pumpPanel(s){
+  const b=s.battle
+  if(!b.pumping||!b.own.rooms)return ''
+  const buttons=['Auto','Drive','Helm','Trim'].map((name,j)=>{
+    const i=j-1
+    return '<button data-focus-pump="'+i+'" aria-pressed="'+((b.pumpFocus??-1)===i)+'">'+name+'</button>'
+  })
+  const {access,seconds,lost}=pumpAccess(s,b.pumpFocus??-1)
+  const times=workrooms.map((room,i)=>room+' '+(access[i]===0?'open':access[i]?'+'+access[i]+'s':'closed'))
+  return '<div><strong>Drain first</strong>'+buttons.join('')+'<span>Auto drains fullest · same total flow</span></div>'+
+    '<div>Support access · '+(lost?'loss in '+lost+'s':'next '+seconds+'s')+'<b>'+times.join(' · ')+'</b></div>'
+}
 export function damageSheet(s,live=false,deck='main',job){
   const orders=live||deck!=='main'?s:withSupport(s,job)
   const b=s.battle,m=b.own,p=b.patch,offer=patchOffer(orders),busy=s.repairing||p?.remaining
@@ -181,7 +202,7 @@ export function damageSheet(s,live=false,deck='main',job){
   })
   const plan=repairPlan(m,b.priority)
   const state=s.repairing?(plan?.name??'Hull')+' repair · '+s.repairing+'s':
-    p?.remaining?'Patching '+p.key+' · '+p.remaining+'s':b.pumping?'Pumping':'Crew ready'
+    p?.remaining?'Patching '+p.key+' · '+p.remaining+'s':b.pumping?'Pumping · '+(b.pumpFocus==null?'Auto':modules(m)[b.pumpFocus].name+' first'):'Crew ready'
   const row=(key,label,cost,blocked=false)=>'<div class="detailRow" data-bay="'+(key==='patch'?['drive','helm','trim'].indexOf(offer.key):key)+'"><button data-detail="'+key+'"'+(blocked?' disabled':'')+'>'+label+'</button><span>'+cost+'</span><span>'+(blocked?'Unavailable':outcome(orders,key,s!==orders))+'</span></div>'
   const timeLeft=s.deadline-s.time
   const choices=[]
@@ -200,6 +221,7 @@ export function damageSheet(s,live=false,deck='main',job){
     <div class="roomBar">
       ${rooms.map((bay,i)=>'<button disabled data-room="'+i+'" class="'+(bay.bad?'hurt':bay.assigned?'assigned':'')+(bay.leak?' linkedLeak':'')+'"><strong>'+bay.name+'</strong><span>'+bay.label+'</span></button>').join('')}
     </div>
+    <div class="pumpPanel">${pumpPanel(s)}</div>
     <div class="lens"><button disabled data-deck="main">Main deck</button><button disabled data-deck="support">Support deck</button><button disabled data-room="-1">Full cutaway</button><span class="inspectHint">Compartment plan</span></div>
     <button class="sheetClock" data-act="sheetClock" disabled ${s.battle?.wake?.run?'hidden':''}>Run 1×</button>
     ${s.battle?.wake?.run?'<small>Pulse challenge paused · Back to helm to continue</small>':''}
@@ -218,6 +240,13 @@ export function refreshSheet(sheet,s,live,job){
   sheet.querySelector('.sheetClock').textContent=live?'Pause':'Run 1×'
   const next=document.createElement('template')
   next.innerHTML=damageSheet(s,live,sheet.dataset.deck,job)
+  const area=sheet.querySelector('.pumpPanel'),fresh=next.content.querySelector('.pumpPanel')
+  if(area.children.length!==fresh.children.length)area.replaceChildren(...fresh.childNodes)
+  else if(area.children.length){
+    area.lastElementChild.innerHTML=fresh.lastElementChild.innerHTML
+    for(const button of area.querySelectorAll('button'))
+      button.setAttribute('aria-pressed',String(Number(button.dataset.focusPump)===(s.battle.pumpFocus??-1)))
+  }
   for(const part of ['.sheetLine','.sheetForecast','.crewRail']){
     const area=sheet.querySelector(part),fresh=next.content.querySelector(part)
     if(area.innerHTML!==fresh.innerHTML)area.replaceChildren(...fresh.childNodes)

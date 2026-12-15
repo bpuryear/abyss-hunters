@@ -6,6 +6,7 @@ export function suspended(s){
   return i>=0&&supportState(s,i).blocked
 }
 
+export const closedAt=100
 const seconds=[45,15,30] // Workshop, quarters, stores
 export function newSupport(){
   return {active:-1,left:60,progress:[0,0,0]}
@@ -17,7 +18,7 @@ export function supportState(s,i){
     return {remaining:0,blocked:false,done:false,available:false}
   const remaining=seconds[i]-team.progress[i]
   const done=remaining===0
-  const blocked=b.own.rooms[i]>=100
+  const blocked=b.own.rooms[i]>=closedAt
   const available=!!s.single&&!s.result&&b.lastOwn>=0&&b.own.water<full&&
     !done&&!blocked&&team.left>=remaining
   return {remaining,blocked,done,available}

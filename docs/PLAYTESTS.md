@@ -1469,3 +1469,40 @@ OUT=/tmp/way92 node tools/waypoint36.mjs
 WIDTH=1024 HEIGHT=600 OUT=/tmp/nstop92e node tools/brake92.mjs
 LONG=1 OUT=/tmp/stop92f node tools/brake92.mjs
 ```
+
+## 0.93 · Pump priority
+
+In the [previous build](evidence/core93/before/1280-auto.png), the player could see local water but could only run shared pumps on automatic. An independent crew reviewer proposed choosing which workroom to free first. We kept the same total flow, with Auto as the default, and added Drive, Helm and Trim priorities on both damage decks. Priority lasts until changed or pumping stops. An empty priority room redirects drainage to the fullest room. Support access tracks water below 50% in the linked compartment. A room can be open without enough crew time for its job.
+
+### Paired run
+
+Open ocean 1987, patch at 13:15 and start pumping at 13:45. The initial 85% water distribution is 155, 200 and 155 out of 200 per compartment. The following times are observed seconds to first access over 120 simulation ticks. Each matches the in-game estimate. A dash means still closed after two minutes.
+
+| Order | Workshop | Quarters | Stores |
+|---|---:|---:|---:|
+| Auto | 105 | 107 | 106 |
+| Drive | 28 | — | — |
+| Helm | — | 51 | — |
+| Trim | — | — | 28 |
+
+With no further orders all four runs drain at the same rate. In a second test, choosing Trim and assigning Stores as soon as it reopens leaves 264/600 water at 14:43. Auto alone leaves 394/600. The Stores assignment consumes 30 of 60 crew seconds. At 15:43 both runs have access to Workshop, but only the automatic run retains the 45 seconds required to make a kit. This comparison combines pumping with a follow-up assignment. The forecast assumes current orders and excludes future incidents.
+
+### Desktop review
+
+Compare [Auto](evidence/core93/1280-auto.png), [Trim](evidence/core93/1280-trim.png) and [Support](evidence/core93/1280-support.png). A reviewer read the time difference correctly but flagged the [early wrapping](evidence/core93/early/1280-trim.png). The note now fits on a single line even at [1024×600](evidence/core93/1024-auto.png). The order status names the selected priority. The cutaway still shows stationary crew in flooded rooms. The original browser script waited for a save without acknowledging replacement of its fixture. The corrected [browser run](evidence/core93/report.json) selects Trim on both decks, restores Auto, saves Trim, reloads and verifies the live countdown. Simulation tests cover actual reopening, assignment, replay and loss of access to later jobs. No human usability or M2 result.
+
+Two reviewers reproduced modified keyboard events changing the time rate in 0.92. The menu, helm and drydock viewer now leave modified, composing and already handled keys alone. The priority selector keeps native typeahead. Modified shortcut tests dispatch synthetic DOM events and cannot establish OS interception behavior.
+
+[Historical inputs](evidence/core93/legacy.txt) and [backup checks](evidence/core93/verify.txt) passed. Older versions cannot read a journal containing pumpFocus. Run the legacy comparison in a Git checkout with the pinned revisions.
+
+```sh
+npm test
+npm run build
+npm run offline
+node tools/standalone.js
+node tools/legacy51.mjs
+node tools/verify76.mjs
+node tools/bind93.mjs
+BASELINE=1 BUILD=../Abyss-0.92.0.html OUT=/tmp/base93 node tools/pump93.mjs
+OUT=/tmp/pump93f node tools/pump93.mjs
+```

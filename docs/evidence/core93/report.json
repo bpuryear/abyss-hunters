@@ -1,0 +1,77 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "be77a5a6aef88bef2b0af8791d45be7c1016d7f50ee6283e9d4ffbf379814abd",
+  "steps": [
+    {
+      "width": 1280,
+      "label": "auto",
+      "line": [
+        "Drain first\nAuto\nDrive\nHelm\nTrim\nAuto drains fullest · same total flow\nSupport access · next 120s\nWorkshop +105s · Quarters +107s · Stores +106s"
+      ]
+    },
+    {
+      "width": 1280,
+      "label": "trim",
+      "line": [
+        "Drain first\nAuto\nDrive\nHelm\nTrim\nAuto drains fullest · same total flow\nSupport access · next 120s\nWorkshop closed · Quarters closed · Stores +28s"
+      ]
+    },
+    {
+      "width": 1280,
+      "label": "support",
+      "line": [
+        "Drain first\nAuto\nDrive\nHelm\nTrim\nAuto drains fullest · same total flow\nSupport access · next 120s\nWorkshop closed · Quarters closed · Stores +28s"
+      ]
+    },
+    {
+      "width": 1280,
+      "label": "reload",
+      "line": [
+        "Drain first\nAuto\nDrive\nHelm\nTrim\nAuto drains fullest · same total flow\nSupport access · next 120s\nWorkshop closed · Quarters closed · Stores +28s"
+      ]
+    },
+    {
+      "width": 1280,
+      "label": "live",
+      "line": [
+        "Drain first\nAuto\nDrive\nHelm\nTrim\nAuto drains fullest · same total flow\nSupport access · next 120s\nWorkshop closed · Quarters closed · Stores +27s"
+      ]
+    },
+    {
+      "width": 1024,
+      "label": "auto",
+      "line": [
+        "Drain first\nAuto\nDrive\nHelm\nTrim\nAuto drains fullest · same total flow\nSupport access · next 120s\nWorkshop +105s · Quarters +107s · Stores +106s"
+      ]
+    },
+    {
+      "width": 1024,
+      "label": "trim",
+      "line": [
+        "Drain first\nAuto\nDrive\nHelm\nTrim\nAuto drains fullest · same total flow\nSupport access · next 120s\nWorkshop closed · Quarters closed · Stores +28s"
+      ]
+    },
+    {
+      "width": 1024,
+      "label": "support",
+      "line": [
+        "Drain first\nAuto\nDrive\nHelm\nTrim\nAuto drains fullest · same total flow\nSupport access · next 120s\nWorkshop closed · Quarters closed · Stores +28s"
+      ]
+    },
+    {
+      "width": 1024,
+      "label": "reload",
+      "line": [
+        "Drain first\nAuto\nDrive\nHelm\nTrim\nAuto drains fullest · same total flow\nSupport access · next 120s\nWorkshop closed · Quarters closed · Stores +28s"
+      ]
+    },
+    {
+      "width": 1024,
+      "label": "live",
+      "line": [
+        "Drain first\nAuto\nDrive\nHelm\nTrim\nAuto drains fullest · same total flow\nSupport access · next 120s\nWorkshop closed · Quarters closed · Stores +27s"
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -1218,3 +1218,8 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 #routeSpeeds:has(#handoff button:last-child[aria-pressed=true]) :is(header,[data-kn]){
   grid-template-columns:.8fr 1fr 1.3fr
 }
+.pumpPanel:not(:empty){margin:4px 20px;padding:5px 10px;background:#11282b;border-left:2px solid #83c8c3;font:500 13px var(--display);color:#c2d7d5}
+.pumpPanel>div{display:flex;align-items:center;gap:10px;min-height:22px}
+#damageSheet .pumpPanel button{width:auto;flex:1;padding:3px 10px;font:600 14px var(--display)}
+#damageSheet .pumpPanel button[aria-pressed=true]{background:#a0dcd4;color:#10252a}
+.pumpPanel b{color:#e8f3ef}

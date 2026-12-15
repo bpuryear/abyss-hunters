@@ -1,0 +1,11 @@
+ℹ tests 475
+ℹ suites 0
+ℹ pass 475
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 34482.585875
+PASS 156.0.8078.79 menu, viewer, battle, native select and deck shortcuts
+Standalone artifact ran with zero external requests and no script errors.
+be77a5a6aef88bef2b0af8791d45be7c1016d7f50ee6283e9d4ffbf379814abd  dist/Abyss.html

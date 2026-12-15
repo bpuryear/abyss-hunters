@@ -21,6 +21,7 @@ export function beginPatch(s){
   const b=s.battle
   s.repairs--
   delete b.pumping
+  delete b.pumpFocus
   delete b.priority
   b.patch={key:offer.key,remaining:patchSeconds}
   return true

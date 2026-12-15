@@ -102,13 +102,13 @@ export function waterFlow(m,repairing,pumping){
 export function unsafeRepair(m){
   return m.water+60*waterFlow(m,true,false)>=full
 }
-export function tickIntegrity(m,repairing,priority,pumping=false){
+export function tickIntegrity(m,repairing,priority,pumping=false,focus=-1){
   if(m.water>=full)return ''
   const prior=stage(m)
   const n=marks(m)
   // A crew at work slows the clock but cannot hold back a major flood.
   const flow=waterFlow(m,repairing,pumping)
-  setWater(m,m.water+flow)
+  setWater(m,m.water+flow,pumping&&!repairing?focus:-1)
   if(m.water===full)return 'Flooding overwhelmed the boat.'
   m.work=repairing?m.work+1:0
   if(m.work===60){

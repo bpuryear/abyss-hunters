@@ -2,6 +2,8 @@
 
 **Plan battle → Passage trial** opens The Late Crossing, a turn-based design experiment separate from the real-time encounter. Read the [competitive study](docs/gap51/roadmap.md) and [test notes](docs/gap51/trial.md).
 
+**0.93 · Pump priority** · After a breach press **B** to start pumping. Press **D** and choose which compartment drains first. On the Support deck, compare when each room reopens. Auto drains the fullest compartment. A specific priority stays active until you change it or stop pumping. [Decision and test results](docs/PLAYTESTS.md#093--pump-priority)
+
 **0.92 · Brake at W1** · In Open ocean, choose Chart → Add waypoint and click a point. Choose **Brake at W1** and compare projected stop times and offsets across speeds. The boat slows on its current heading once it reaches or passes W1. Use Next event to watch the handoff and the stop. Other events can pause the clock first. Set speed to move again. [Evidence and save compatibility](docs/PLAYTESTS.md#092--brake-at-w1)
 
 **0.91 · Route speeds** · Open ocean → Chart → Add waypoint. Click the chart, then compare the speed rows. The table shows projected hold completion and the first cooldown on the encounter clock. Confirm to apply the selected speed with W1. Escape discards both. [Playtest and assumptions](docs/PLAYTESTS.md#091--route-speeds)

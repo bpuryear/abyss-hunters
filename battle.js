@@ -57,7 +57,7 @@ export function contest(s,report,finish,random,working){
   const held=suspended(s)
   const hadLeak=working&&condition(b.own).flooding
   const priorWater=b.own.water
-  const ownUpdate=tickIntegrity(b.own,working,b.priority,b.pumping)
+  const ownUpdate=tickIntegrity(b.own,working,b.priority,b.pumping,b.pumpFocus)
   if(working&&!s.repairing)delete b.priority
   const damage=condition(b.own)
   if(ownUpdate){

@@ -17,7 +17,7 @@ import {record,saveBattle,loadBattle} from './single-check.js'
 let inputs=[],replacement=null
 function order(state,key,value){
   const accepted=simulateOrder(state,key,value)
-  if(state?.single&&(!['card','beat','waypoint'].includes(key)||accepted))record(inputs,state,key,value)
+  if(state?.single&&(!['card','beat','waypoint','pumpFocus'].includes(key)||accepted))record(inputs,state,key,value)
   if(['guide','heading','divert'].includes(key))plotting=false
   return accepted
 }
@@ -629,7 +629,7 @@ function refresh(){
   act('supportDeck').hidden=$('mainStatus').hidden=!support
   if(support){
     const patch=s.battle.patch?.remaining
-    const task=s.repairing?'Repair '+s.repairing+'s':patch?'Patch '+patch+'s':s.battle.pumping?'Pumping':'Ready'
+    const task=s.repairing?'Repair '+s.repairing+'s':patch?'Patch '+patch+'s':s.battle.pumping?'Pump · '+(['Drive','Helm','Trim'][s.battle.pumpFocus]??'Auto'):'Ready'
     $('mainStatus').textContent='Main · '+task
     $('supportTitle').textContent=support.title
     $('supportStatus').textContent=support.detail
@@ -1192,7 +1192,7 @@ ${s.battle.civilianCrossing?'<p>Convoy crossing · Outer reach needs 12 uninterr
 <p>Press C for Combat watch. Choose Manual, Pumps or Patch for the next breach. The order applies once and remains queued outside the station. Drag the camera to take over, or turn Cinematic back on.</p>
 <p>D opens Damage control. Press D again to switch decks, or Shift+D to open Support directly. After the first breach, the support crew can work for the time allotted at departure. A section at 50% water suspends its support job. The main crew can work at the same time.</p>
 <p>Compare water levels and assign a repair to a specific compartment. Once per battle, press J within 18 seconds of a breach to patch one level of damage for one kit. The crew needs 30 seconds at reduced speed with pumps off. Skip this breach closes the offer and keeps the kit for a later breach. Entry times use the encounter clock and exclude future events.</p>
-<p>Press B to run the pumps after a breach. They limit speed to 4 kn and leave the leak open. Repair stops the pumps and engines for one minute and uses one kit. Set speed again afterwards.</p>
+<p>Press B to run the pumps after a breach. Open Damage (D) while pumping to choose which compartment drains first. Auto draws from the fullest. Support rooms reopen below 50% water. Stopping resets the choice. They limit speed to 4 kn and leave the leak open. Repair stops the pumps and engines for one minute and uses one kit. Set speed again afterwards.</p>
 </details>
 <details><summary>Saving and returning</summary>
 <p>Press Esc to save this battle separately from patrols and campaigns. Continue from the title to resume paused on the chart.</p>
@@ -1626,6 +1626,14 @@ function returnFromCrew(){
 }
 document.onclick=e=>{
   const target=e.target.closest('button')
+  if(target?.dataset.focusPump!==undefined&&panel.open&&s?.single){
+    const sheet=$('damageSheet')
+    if(!sheet||!settleSheet()||!order(s,'pumpFocus',Number(target.dataset.focusPump)))return
+    const job=$('pairSupport')?.value
+    refreshSheet(sheet,s,sheet.dataset.live==='true',job==null?undefined:Number(job))
+    refresh()
+    return
+  }
   if(target?.dataset.drill&&panel.open)return drill?.input(target.dataset.drill)
   if(target?.dataset.report)return inspectGroup(target.dataset.report)
   if(target?.dataset.ship)return observeMember(target.dataset.ship)
@@ -1718,15 +1726,18 @@ panel.oncancel=e=>{
   else if(s?.result||!settleSheet()||returnFromCrew())e.preventDefault()
 }
 document.onkeydown=e=>{
+  if(e.defaultPrevented||e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return
+  // Native typeahead includes D (Drive), H (Helm) and T (Trim).
+  if(e.target===$('priority')&&e.code!=='Escape')return
   if(panel.open&&drill){
     if(e.repeat&&e.key==='Enter')e.preventDefault()
-    if(e.code==='KeyF'&&!e.metaKey&&!e.altKey&&!e.ctrlKey){
+    if(e.code==='KeyF'){
       e.preventDefault()
       if(!e.repeat)drill.input('hit')
     }
     return
   }
-  if(s?.single&&e.code==='KeyD'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+  if(s?.single&&e.code==='KeyD'&&!e.repeat){
     if(panel.open&&$('passageReview')&&act('reviewCrew')){
       e.preventDefault()
       actions.reviewCrew(e.shiftKey?'support':'main')
@@ -1760,25 +1771,23 @@ document.onkeydown=e=>{
     return
   }
   if(!s||panel.open||e.repeat||s.result)return
-  if(e.target===$('priority')&&['Space','ArrowDown','ArrowUp','Enter'].includes(e.code))return
   if(photo){
     if(['Escape','KeyP'].includes(e.code)){e.preventDefault();setPhoto(false)}
     return
   }
-  if((e.code==='KeyL'||e.code==='KeyG')&&external&&formation&&!e.metaKey&&!e.ctrlKey&&!e.altKey){
+  if((e.code==='KeyL'||e.code==='KeyG')&&external&&formation){
     e.preventDefault()
     if(e.code==='KeyG')actions.lockFrame()
     else actions.shipLabels()
     return
   }
-  if(e.code==='KeyH'&&s.single&&!e.metaKey&&!e.ctrlKey&&!e.altKey){
+  if(e.code==='KeyH'&&s.single){
     e.preventDefault()
     actions.helmSize()
     return
   }
-  if(e.code==='KeyO'&&(e.metaKey||e.ctrlKey||e.altKey))return
-  if(e.code==='KeyF'&&s.battle?.wake?.run&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();actions.beat();return}
-  if(e.code==='KeyI'&&!plotting&&s.single&&s.battle.convoy&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+  if(e.code==='KeyF'&&s.battle?.wake?.run){e.preventDefault();actions.beat();return}
+  if(e.code==='KeyI'&&!plotting&&s.single&&s.battle.convoy){
     e.preventDefault()
     actions.convoyReport()
     return

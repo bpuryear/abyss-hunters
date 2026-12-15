@@ -1,0 +1,17 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "54568019cc0267da064ab061d463c40738a1fdb4ebeaf5da42e3aa09451da1ad",
+  "steps": [
+    {
+      "width": 1280,
+      "label": "auto",
+      "line": []
+    },
+    {
+      "width": 1024,
+      "label": "auto",
+      "line": []
+    }
+  ],
+  "errors": []
+}

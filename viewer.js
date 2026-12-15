@@ -174,6 +174,7 @@ export function drydock(host,unit,year){
     on('lostpointercapture',()=>{drag=null})
     on('wheel',e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*(e.deltaMode ? .05 : .0012)));draw()})
     on('keydown',e=>{
+      if(e.defaultPrevented||e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return
       const {key}=e
       if(key==='ArrowLeft')yaw-=.15
       else if(key==='ArrowRight')yaw+=.15
