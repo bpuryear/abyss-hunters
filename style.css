@@ -1278,3 +1278,7 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 #watchLine #holdClock,.sheetHold .short{color:#ffad87}
 .sheetHold{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin:0 20px;padding:6px 0;border-bottom:1px solid #526666;color:#cee0db;font:500 13px var(--mono)}
 .sheetHold strong{color:#edf4ee}
+.holdRule{flex-basis:100%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;color:#aec5c1;font:500 13px var(--display)}
+.repairStop{color:#efce93}
+#damageSheet .sheetStep{grid-row:2;position:absolute;top:6px;right:108px;padding:4px 12px;font:600 12px var(--display)}
+#damageSheet[data-live=true] .sheetStep{display:none}

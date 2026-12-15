@@ -22,7 +22,7 @@ import {practiceConsole,practicePanel} from './practice-ui.js'
 let drill
 import {wakePanel,updateWake} from './wake-ui.js'
 import {guardedSave} from './save-lock.js'
-import {record,saveBattle,loadBattle,retryAt,crewDrill} from './single-check.js'
+import {record,saveBattle,loadBattle,retryAt,holdDrill,crewDrill} from './single-check.js'
 let inputs=[],replacement=null
 function order(state,key,value){
   const accepted=simulateOrder(state,key,value)
@@ -1440,6 +1440,15 @@ const actions={
     refresh()
   },
   foldGuide:guideOrder,
+  holdDrill:()=>{
+    const lesson=holdDrill()
+    if(!lesson)return show('Repair run unavailable','<p>The approach could not be reconstructed.</p>')
+    inset=true
+    start(lesson.state,lesson)
+    stopReason='Storm damage · Choose when to stop for repairs'
+    refresh()
+    actions.damage()
+  },
   crewDrill:()=>{
     const lesson=crewDrill()
     if(!lesson)return show('Crew drill unavailable','<p>The incident could not be reconstructed.</p>')
@@ -1733,6 +1742,21 @@ const actions={
     actions.damage(deck,back)
     refresh()
   },
+  sheetStep:()=>{
+    const sheet=$('damageSheet')
+    if(!sheet?.querySelector('.sheetStep')||sheet.backToRoutes||sheet.dataset.live==='true'||s.result)return
+    cancelSeek()
+    paused=true
+    rate=1
+    acc=0
+    visual.advance(1000,false)
+    tick()
+    poses.align()
+    if(s.result||!sheet.isConnected)return
+    refreshSheet(sheet,s,false)
+    sheet.animateWater?.(s.time)
+    refresh()
+  },
   sheetClock:()=>{
     const sheet=$('damageSheet')
     if(!sheet?.animateWater||sheet.backToRoutes||s.battle?.wake?.run)return
@@ -1756,6 +1780,7 @@ const actions={
     if(backToRoutes){
       sheet.backToRoutes=backToRoutes
       sheet.querySelector('.sheetClock').hidden=true
+      sheet.querySelector('.sheetStep')?.remove()
     }
     sheet.onchange=e=>{
       if(e.target.id!=='pairSupport')return
@@ -1910,6 +1935,7 @@ document.onclick=e=>{
   if(target?.dataset.detail!==undefined&&s?.single&&panel.open){
     const key=target.dataset.detail
     if(!settleSheet(key))return
+    if(key==='hull')return actions.repair()
     const job=$('pairSupport')?Number($('pairSupport').value):undefined
     const plan=withSupport(s,job)
     const paired=plan!==s

@@ -1,5 +1,7 @@
 # Where Abyss loses the captain
 
+**Play the [repair decision](repair.md) before extending the crew system.** In Sealed watch #60, the crew can finish a repair while earning official passage credit. The [stopping estimate](../evidence/core120/play/outside.jpg) explains why two orders one second apart produce different outcomes. Keeping the helm on Auto also wins without spending a kit. This leaves a harder question. When is repairing worth the cost?
+
 **The captain needs to know when an order has become impossible.** At 19:10 in Open ocean #41 the boat is already inside Outer. The passage looks clear. The hold is locked, and the clock has 170 seconds left for a 210-second requirement. That is a loss of opportunity even if the boat stays dry.
 
 **Correction to 0.118.** I attributed the only difference in [256 trials](../evidence/core118/jobs.json) to a third repair. The [321-run check](../evidence/core119/control.json) isolates a separate speed order and separates time in the circle from official credit. No run earned a second of credit. The earlier conclusion about the cost of the repair is withdrawn.

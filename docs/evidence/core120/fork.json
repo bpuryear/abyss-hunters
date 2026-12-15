@@ -1,0 +1,358 @@
+{
+  "method": "Sealed watch #60. Recreate fixture120 via its input journal. Verify saves before each fork and after the 60-second interval, including any restart order. Keep gives no orders. Stop requests 0 kn. Repair spends a kit. RepairRestart also requests 16 kn at completion. No other intervention.",
+  "key": "Seconds from departure. Gap is metres outside the North circle, negative inside. After60 precedes any restart order. Hold is actual credit. FirstCredit is the first credited tick observed after the fork, including when credit already existed at start. Reset marks loss of all progress.",
+  "limitation": "One fixed storm exposure and route. The two consecutive approach samples were selected around a known braking boundary. A speed order alone reproduces the same win/loss split. This experiment cannot show a survival advantage for repair or generalize to other departures.",
+  "rows": [
+    {
+      "before": {
+        "time": 943,
+        "speed": 16,
+        "ordered": 16,
+        "guide": true,
+        "gap": 129.471,
+        "hold": 0,
+        "hull": 87.25,
+        "kits": 2
+      },
+      "raw": "[15,60,943,[[0,\"ocean112\",0,\"auto\"],[0,\"depth\",0],[60,\"depth\",38],[180,\"speed\",16]],622603918]",
+      "keep": {
+        "after60": {
+          "time": 1003,
+          "speed": 0,
+          "ordered": 0,
+          "guide": false,
+          "gap": -129.809,
+          "hold": 11,
+          "hull": 87.25,
+          "kits": 2
+        },
+        "maxCredit": 210,
+        "firstCredit": 993,
+        "reset": null,
+        "end": {
+          "time": 1202,
+          "speed": 0,
+          "ordered": 0,
+          "guide": false,
+          "gap": -129.809,
+          "hold": 210,
+          "hull": 87.25,
+          "kits": 2
+        },
+        "result": "win"
+      },
+      "stop": {
+        "after60": {
+          "time": 1003,
+          "speed": 0,
+          "ordered": 0,
+          "guide": true,
+          "gap": 1.889,
+          "hold": 0,
+          "hull": 87.25,
+          "kits": 2
+        },
+        "maxCredit": 0,
+        "firstCredit": null,
+        "reset": null,
+        "end": {
+          "time": 1320,
+          "speed": 0,
+          "ordered": 0,
+          "guide": true,
+          "gap": 1.889,
+          "hold": 0,
+          "hull": 87.25,
+          "kits": 2
+        },
+        "result": "loss"
+      },
+      "repair": {
+        "after60": {
+          "time": 1003,
+          "speed": 0,
+          "ordered": 0,
+          "guide": true,
+          "gap": 1.889,
+          "hold": 0,
+          "hull": 100,
+          "kits": 1
+        },
+        "maxCredit": 0,
+        "firstCredit": null,
+        "reset": null,
+        "end": {
+          "time": 1320,
+          "speed": 0,
+          "ordered": 0,
+          "guide": true,
+          "gap": 1.889,
+          "hold": 0,
+          "hull": 100,
+          "kits": 1
+        },
+        "result": "loss"
+      },
+      "repairRestart": {
+        "after60": {
+          "time": 1003,
+          "speed": 0,
+          "ordered": 0,
+          "guide": true,
+          "gap": 1.889,
+          "hold": 0,
+          "hull": 100,
+          "kits": 1
+        },
+        "maxCredit": 210,
+        "firstCredit": 1007,
+        "reset": null,
+        "end": {
+          "time": 1216,
+          "speed": 0,
+          "ordered": 0,
+          "guide": false,
+          "gap": -2.227,
+          "hold": 210,
+          "hull": 100,
+          "kits": 1
+        },
+        "result": "win"
+      }
+    },
+    {
+      "before": {
+        "time": 944,
+        "speed": 16,
+        "ordered": 16,
+        "guide": true,
+        "gap": 121.24,
+        "hold": 0,
+        "hull": 87.25,
+        "kits": 2
+      },
+      "raw": "[15,60,944,[[0,\"ocean112\",0,\"auto\"],[0,\"depth\",0],[60,\"depth\",38],[180,\"speed\",16]],2534678279]",
+      "keep": {
+        "after60": {
+          "time": 1004,
+          "speed": 0,
+          "ordered": 0,
+          "guide": false,
+          "gap": -129.809,
+          "hold": 12,
+          "hull": 87.25,
+          "kits": 2
+        },
+        "maxCredit": 210,
+        "firstCredit": 993,
+        "reset": null,
+        "end": {
+          "time": 1202,
+          "speed": 0,
+          "ordered": 0,
+          "guide": false,
+          "gap": -129.809,
+          "hold": 210,
+          "hull": 87.25,
+          "kits": 2
+        },
+        "result": "win"
+      },
+      "stop": {
+        "after60": {
+          "time": 1004,
+          "speed": 0,
+          "ordered": 0,
+          "guide": false,
+          "gap": -6.342,
+          "hold": 12,
+          "hull": 87.25,
+          "kits": 2
+        },
+        "maxCredit": 210,
+        "firstCredit": 993,
+        "reset": null,
+        "end": {
+          "time": 1202,
+          "speed": 0,
+          "ordered": 0,
+          "guide": false,
+          "gap": -6.342,
+          "hold": 210,
+          "hull": 87.25,
+          "kits": 2
+        },
+        "result": "win"
+      },
+      "repair": {
+        "after60": {
+          "time": 1004,
+          "speed": 0,
+          "ordered": 0,
+          "guide": false,
+          "gap": -6.342,
+          "hold": 12,
+          "hull": 100,
+          "kits": 1
+        },
+        "maxCredit": 210,
+        "firstCredit": 993,
+        "reset": null,
+        "end": {
+          "time": 1202,
+          "speed": 0,
+          "ordered": 0,
+          "guide": false,
+          "gap": -6.342,
+          "hold": 210,
+          "hull": 100,
+          "kits": 1
+        },
+        "result": "win"
+      },
+      "repairRestart": {
+        "after60": {
+          "time": 1004,
+          "speed": 0,
+          "ordered": 0,
+          "guide": false,
+          "gap": -6.342,
+          "hold": 12,
+          "hull": 100,
+          "kits": 1
+        },
+        "maxCredit": 106,
+        "firstCredit": 993,
+        "reset": 1099,
+        "end": {
+          "time": 1320,
+          "speed": 16,
+          "ordered": 16,
+          "guide": false,
+          "gap": 1819.789,
+          "hold": 0,
+          "hull": 100,
+          "kits": 1
+        },
+        "result": "loss"
+      }
+    },
+    {
+      "before": {
+        "time": 997,
+        "speed": 0,
+        "ordered": 0,
+        "guide": false,
+        "gap": -129.809,
+        "hold": 5,
+        "hull": 87.25,
+        "kits": 2
+      },
+      "raw": "[15,60,997,[[0,\"ocean112\",0,\"auto\"],[0,\"depth\",0],[60,\"depth\",38],[180,\"speed\",16]],1830605563]",
+      "keep": {
+        "after60": {
+          "time": 1057,
+          "speed": 0,
+          "ordered": 0,
+          "guide": false,
+          "gap": -129.809,
+          "hold": 65,
+          "hull": 87.25,
+          "kits": 2
+        },
+        "maxCredit": 210,
+        "firstCredit": 998,
+        "reset": null,
+        "end": {
+          "time": 1202,
+          "speed": 0,
+          "ordered": 0,
+          "guide": false,
+          "gap": -129.809,
+          "hold": 210,
+          "hull": 87.25,
+          "kits": 2
+        },
+        "result": "win"
+      },
+      "stop": {
+        "after60": {
+          "time": 1057,
+          "speed": 0,
+          "ordered": 0,
+          "guide": false,
+          "gap": -129.809,
+          "hold": 65,
+          "hull": 87.25,
+          "kits": 2
+        },
+        "maxCredit": 210,
+        "firstCredit": 998,
+        "reset": null,
+        "end": {
+          "time": 1202,
+          "speed": 0,
+          "ordered": 0,
+          "guide": false,
+          "gap": -129.809,
+          "hold": 210,
+          "hull": 87.25,
+          "kits": 2
+        },
+        "result": "win"
+      },
+      "repair": {
+        "after60": {
+          "time": 1057,
+          "speed": 0,
+          "ordered": 0,
+          "guide": false,
+          "gap": -129.809,
+          "hold": 65,
+          "hull": 100,
+          "kits": 1
+        },
+        "maxCredit": 210,
+        "firstCredit": 998,
+        "reset": null,
+        "end": {
+          "time": 1202,
+          "speed": 0,
+          "ordered": 0,
+          "guide": false,
+          "gap": -129.809,
+          "hold": 210,
+          "hull": 100,
+          "kits": 1
+        },
+        "result": "win"
+      },
+      "repairRestart": {
+        "after60": {
+          "time": 1057,
+          "speed": 0,
+          "ordered": 0,
+          "guide": false,
+          "gap": -129.809,
+          "hold": 65,
+          "hull": 100,
+          "kits": 1
+        },
+        "maxCredit": 144,
+        "firstCredit": 998,
+        "reset": 1137,
+        "end": {
+          "time": 1320,
+          "speed": 16,
+          "ordered": 16,
+          "guide": false,
+          "gap": 1507.007,
+          "hold": 0,
+          "hull": 100,
+          "kits": 1
+        },
+        "result": "loss"
+      }
+    }
+  ]
+}

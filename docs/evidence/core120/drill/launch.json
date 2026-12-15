@@ -1,0 +1,48 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "03a32fdee394d48286ce0db302c29724121fb58a964103eebf461f76b41d9ab0",
+  "steps": [
+    {
+      "name": "planner",
+      "clipped": [],
+      "open": true,
+      "overflow": [
+        0,
+        0
+      ],
+      "drill": "Repair run · 15:43"
+    },
+    {
+      "name": "outside",
+      "clipped": [],
+      "open": true,
+      "overflow": [
+        0,
+        0
+      ],
+      "live": "false",
+      "crew": "Sable · 15:43\nCrew ready\n2 kits left\nHull 87% · Boat water 0% · dry",
+      "hold": "North hold · transit until 16:33\n210s needed · 377s left\n167s before travel or delays\nRepair would end 16:43\nRepairs count while inside a clear circle.\nEstimated stop · 2 m outside circle · Set speed after work",
+      "stop": "Estimated stop · 2 m outside circle · Set speed after work"
+    },
+    {
+      "name": "inside",
+      "clipped": [],
+      "open": true,
+      "overflow": [
+        0,
+        0
+      ],
+      "live": "false",
+      "crew": "Sable · 15:44\nCrew ready\n2 kits left\nHull 87% · Boat water 0% · dry",
+      "hold": "North hold · transit until 16:33\n210s needed · 376s left\n166s before travel or delays\nRepair would end 16:44\nRepairs count while inside a clear circle.\nEstimated stop · 6 m inside circle · Engines stay stopped",
+      "stop": "Estimated stop · 6 m inside circle · Engines stay stopped"
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "passed": true
+}

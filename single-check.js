@@ -127,6 +127,11 @@ export function retryAt(s,inputs,frame){
 
 // Reconstruct a real incident with the ordinary journal and its history.
 // This entry point never reads or writes the player's save slots.
+export function holdDrill(){
+  const packet=[15,60,943,[[0,'ocean112',0,'auto'],[0,'depth',0],[60,'depth',38],[180,'speed',16]]]
+  return decodeBattle(JSON.stringify([...packet,checksum(JSON.stringify(packet))]))
+}
+
 export function crewDrill(){
   const packet=[1,1,183,[[0,'plan',0],[179,'support',0]]]
   return decodeBattle(JSON.stringify([...packet,checksum(JSON.stringify(packet))]))

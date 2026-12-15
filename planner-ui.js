@@ -67,7 +67,7 @@ export function chooseEncounter(show,launch){
         <div class="jobLimits">After the first breach, each job runs once at most. Work pauses when its room is half flooded.</div>
       </section>
     </div>
-    <div class="planFooter"><button data-act="close">Back</button><button data-act="crewDrill" title="Fixed incident at 03:03 · Workshop flooded. Resume work or reassign the crew.">Crew drill · 03:03</button><button id="openCrossing">Passage trial</button><button data-act="launchPlan">Begin battle</button></div>
+    <div class="planFooter"><button data-act="close">Back</button><button data-act="crewDrill" title="Fixed incident at 03:03 · Workshop flooded. Resume work or reassign the crew.">Crew drill · 03:03</button><button data-act="holdDrill" title="Storm damage on approach to North. Choose when to stop for repairs.">Repair run · 15:43</button><button id="openCrossing">Passage trial</button><button data-act="launchPlan">Begin battle</button></div>
   </div>`,'')
   const root=document.getElementById('planner')
   const get=q=>root.querySelector(q)

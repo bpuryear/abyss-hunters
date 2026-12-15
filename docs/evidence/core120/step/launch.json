@@ -1,0 +1,49 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "477188a9929f3ccbd20207a62a8678b6f82dc22d9a44f2dbfedf1f192e87070c",
+  "steps": [
+    {
+      "name": "planner",
+      "clipped": [],
+      "open": true,
+      "overflow": [
+        0,
+        0
+      ],
+      "drill": "Repair run · 15:43"
+    },
+    {
+      "name": "outside",
+      "clipped": [],
+      "open": true,
+      "overflow": [
+        0,
+        0
+      ],
+      "live": "false",
+      "crew": "Sable · 15:43\nCrew ready\n2 kits left\nHull 87% · Boat water 0% · dry",
+      "hold": "North hold · transit until 16:33\n210s needed · 377s left\n167s before travel or delays\nRepair would end 16:43\nRepairs count while inside a clear circle.\nEstimated stop · 2 m outside circle · Set speed after work",
+      "stop": "Estimated stop · 2 m outside circle · Set speed after work"
+    },
+    {
+      "name": "inside",
+      "clipped": [],
+      "open": true,
+      "overflow": [
+        0,
+        0
+      ],
+      "live": "false",
+      "crew": "Sable · 15:44\nCrew ready\n2 kits left\nHull 87% · Boat water 0% · dry",
+      "hold": "North hold · transit until 16:33\n210s needed · 376s left\n166s before travel or delays\nRepair would end 16:44\nRepairs count while inside a clear circle.\nEstimated stop · 6 m inside circle · Engines stay stopped",
+      "stop": "Estimated stop · 6 m inside circle · Engines stay stopped"
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "result": "Passage cleared\nNORWEGIAN SEA   /   SABLE   /   60 · OPEN OCEAN · SEALED ORDERS · NORTH PASSAGE · STANDARD\n20:02 OF 22:00\n\nFINAL · 20:02 Mission complete. Sable cleared North passage after 210 consecutive seconds.\n\nN\nNorth passage\n210/210 s\nRadius 330 m\nStart\nEnd\nSelected\nZones\n2 km\nMISSION RECORD\n01   Sealed orders\nComplete · 03:00\n02   North passage\nClear · 20:02\nRepair kits left\n1\nWATCH LOG\nReview 24s wait ›\n00:00   Under way\n01:00   Recall · Handover cancelled. Be beyond 900 m from start at 03:00.\n03:00   Recall acknowledged · Return via North passage.\n13:11   Bergen entering Outer reach\n15:09   Convoy traffic clear of Outer reach\n16:09   Inside closed North passage · 24s\n16:33   North passage reopened\n16:44   Repair complete\n20:02   End\nSelected · 20:02\n38 m\nWater 0%\nHull clear\nNorth passage · 210/210 s\n‹ Previous event\nNext event ›\n\nKeep starting passage, helm and repair detail. Battle starts live. Watch starts paused. Orders at 01:00 set your 03:00 position.\n\nRestart from 00:00\nRetry from log\nNew battle\nSealed watch\nTitle screen",
+  "passed": true
+}

@@ -1,3 +1,7 @@
+import {forecast} from './sim.js'
+import {inside} from './battle.js'
+import {blocked} from './traffic.js'
+import {escortAt} from './crossing.js'
 import {holdClock} from './hold-clock.js'
 import {overflowPercent,closedAt,workrooms,suspended,chooseSupport,tickSupport,supportState} from './support.js'
 import {nextJobs} from './support-cost.js'
@@ -191,14 +195,38 @@ function pumpPanel(s){
   return '<div><strong>Drain first</strong>'+buttons.join('')+'</div>'+
     '<div>'+names[focus+1]+' forecast · '+(lost?'loss in '+lost+'s':'next '+seconds+'s')+'<b>'+times.join(' · ')+'</b></div>'
 }
+// Reuse the helm forecast. Bound the copy to the job, omit future events,
+// and leave crew assignments, speed orders and the live log untouched.
+export function repairStop(s){
+  const seconds=s.repairing||60
+  if(s.time+seconds>s.deadline)return
+  const preview={...s,deadline:s.time+seconds,repairing:seconds,targetSpeed:0,
+    battle:{...s.battle,pumping:false}}
+  let gap
+  forecast(preview,false,(t,x,y)=>{
+    if(t===seconds)gap=Math.hypot(x-s.goal.x,y-s.goal.y)-s.goal.radius
+  })
+  return gap
+}
+
 function sheetHold(s){
   const h=holdClock(s)
   if(!h)return ''
-  const status=s.battle.secured?h.status:'locked until assignment complete'
+  const b=s.battle
+  const occupied=blocked(s)
+  const transit=!b.traffic.diverted&&occupied
+  const closed=occupied||escortAt(s,b.traffic.diverted?'alternate':'main')
+  const status=!b.secured?'locked until assignment complete':transit?'traffic blocks hold until '+clock(b.traffic.opens):closed?'occupied · hold resets':
+    !inside(s)?'outside circle':h.status
   const timing=h.margin<0?(-h.margin)+'s short':h.margin+'s before travel or delays'
-  const job=s.repairing?'Repair ends ':s.repairs&&bays(s.battle.own).length&&!s.battle.patch?.remaining?'Repair would end ':''
+  const job=s.repairing?'Repair ends ':s.repairs&&(s.hull<100||bays(b.own).length)&&!b.patch?.remaining?'Repair would end ':''
   const end=s.time+(s.repairing||60)
-  return `<div class="sheetHold"><strong>${h.lane} hold · ${status}</strong><span>${h.needed}s needed · ${h.left}s left</span><span class="${h.margin<0?'short':''}">${timing}</span>${job?'<span>'+job+clock(end)+(end>s.deadline?' · late':'')+'</span>':''}</div>`
+  const gap=job&&repairStop(s)
+  const metres=Math.abs(gap)<1?'&lt;1':Math.round(Math.abs(gap))
+  const stop=Number.isFinite(gap)?`<span class="repairStop">Estimated stop · ${metres} m ${gap>0?'outside':'inside'} circle · ${gap>0?'Set speed after work':'Engines stay stopped'}</span>`:''
+  const rule=b.secured?'Repairs count while inside a clear circle.':'No credit before unlock. Repairs can overlap the hold.'
+  return `<div class="sheetHold"><strong>${h.lane} hold · ${status}</strong><span>${h.needed}s needed · ${h.left}s left</span><span class="${h.margin<0?'short':''}">${timing}</span>${job?'<span>'+job+clock(end)+(end>s.deadline?' · late':'')+'</span>':''}
+    <div class="holdRule"><span>${rule}</span>${stop}</div></div>`
 }
 
 export function damageSheet(s,live=false,deck='main',job){
@@ -233,8 +261,10 @@ export function damageSheet(s,live=false,deck='main',job){
       if(bay.bad)choices.push(row(i,(bay.status==='Failed'?'Stabilize ':'Repair ')+bay.name,timeLeft<60?'Past deadline · stopped · 1 kit':'60s stopped · 1 kit',!s.repairs))
     }
   }
+  const hullOnly=b.ocean112&&!support&&!busy&&s.hull<100&&!bays(m).length
+  const hullRow=hullOnly?`<div class="detailRow"><button data-detail="hull" ${s.repairs?'':'disabled'}>Repair hull</button><span>60s · engines off · 1 kit</span><span>${!s.repairs?'No kits left':timeLeft<60?'Past deadline':'Hull '+Math.floor(Math.min(100,s.hull+25))+'% · set speed to move'}</span></div>`:''
   return `<section id="damageSheet" data-deck="${deck}" data-live="${live}">
-    <div class="sheetLine"><strong>Sable · ${clock(s.time)}</strong><span>${support?'Main crew · '+(state==='Crew ready'?'Ready':state):state}</span><span>${s.repairs} kit${s.repairs===1?'':'s'} left</span><span>Boat water ${htmlLevel(current.level)} · ${current.trend}</span></div>
+    <div class="sheetLine"><strong>Sable · ${clock(s.time)}</strong><span>${support?'Main crew · '+(state==='Crew ready'?'Ready':state):state}</span><span>${s.repairs} kit${s.repairs===1?'':'s'} left</span><span>${b.ocean112?'Hull '+Math.floor(s.hull)+'% · ':''}Boat water ${htmlLevel(current.level)} · ${current.trend}</span></div>
     <div class="cutawayScene">${diagram(modules(m),waterLevel(m)).replaceAll('watch-','sheet-')}</div>
     <div class="crewRail">${crewMarker(s,support,plan)}</div>
     <div class="roomBar">
@@ -242,6 +272,7 @@ export function damageSheet(s,live=false,deck='main',job){
     </div>
     <div class="pumpPanel">${pumpPanel(s)}</div>
     <div class="lens"><button disabled data-deck="main">Main deck</button><button disabled data-deck="support">Support deck</button><button disabled data-room="-1">Full cutaway</button><span class="inspectHint">Compartment plan</span></div>
+    ${b.ocean112&&b.duty&&b.secured?'<button class="sheetStep" data-act="sheetStep" title="Advance the watch one second and stay paused">Step +1s</button>':''}
     <button class="sheetClock" data-act="sheetClock" disabled ${s.battle?.wake?.run?'hidden':''}>Run 1×</button>
     ${s.battle?.wake?.run?'<small>Pulse challenge paused · Back to helm to continue</small>':''}
     <div class="sheetForecast">
@@ -249,7 +280,7 @@ export function damageSheet(s,live=false,deck='main',job){
     ${support?supportForecast(s,live):`<div class="detailRow headings"><span>Crew orders</span><span>Cost</span><span>Forecast at ${clock(Math.min(s.deadline,s.time+60))}</span></div>
     <div class="detailRow"><strong>Current orders</strong><span>Main · ${state}${supportSummary(s)?'<br>Support · '+supportSummary(s):''}</span><span>${outcome(s)}</span></div>
     ${choices.length&&!live&&b.support?pairing(s,orders):''}
-    ${choices.join('')}
+    ${hullRow}${choices.join('')}
     <p>${live?'Running at 1×.':'Paused.'} Estimates exclude new damage. ${offer?'One patch per battle. '+Math.min(timeLeft,offer.left)+(live?'s to choose.':'s to choose after resuming.'):p?'Emergency patch used.':b.declined===b.lastOwn&&b.lastOwn>=0?'Patch saved for a later breach.':''} ${busy&&m[p?.remaining?p.key:plan?.key]===2?'Stabilization only. A leak will remain.':''}</p>`} </div>
   </section>`
 }
