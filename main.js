@@ -96,6 +96,7 @@ import './helm.css'
 import './bridge.css'
 import './bridge-helm.css'
 import {mountRibbon} from './view-ribbon.js'
+import {profileLink} from './profile-link.js'
 import {mountAhead} from './ahead-ui.js'
 import {mountHelm,helmMode,helmMotion,stableRepair,repairNotice} from './helm.js'
 import {createIcons,FileText,Maximize,Menu,LocateFixed,Play,Volume2,VolumeX,Pause} from 'lucide'
@@ -258,7 +259,8 @@ let closeFrame,priorCloseFrame
 let fixedFrame,priorFixedFrame,resumeNotice,rejoining
 let selectedId=null, inset=true,focusId=null,register=''
 const updateHelm=mountHelm($('helm'),(key,value)=>{order(s,key,value);refresh()})
-const updateAhead=mountAhead($('depthAhead'),$('toggleAhead'),refresh)
+const link=profileLink($('map'),$('profileMark'))
+const updateAhead=mountAhead($('depthAhead'),$('toggleAhead'),refresh,link)
 const bearing=point=>Math.atan2(point.x-s.x,point.y-s.y)*180/Math.PI
 const degrees=value=>String((Math.round(value)+360)%360).padStart(3,'0')+'°'
 let wakeCamera=false,filmDetails=false
@@ -638,7 +640,7 @@ const chartMeasure={
 const pairButton=act('pair')
 const map=chart($('map'),steer,chartSelection,()=>plotting,paired=>{
   if(pairButton.getAttribute('aria-pressed')!==String(paired))pairButton.setAttribute('aria-pressed',String(paired))
-},$('chartReading'),$('listening'),chartMeasure)
+},$('chartReading'),$('listening'),chartMeasure,link)
 function view(useSea,keepPlot=false){
   const prior=document.activeElement
   const switching=external!==useSea
@@ -1317,7 +1319,7 @@ function refresh(){
     }
     const chartProjection=commandLine?.station?{...projection,check:commandLine.fix}:projection
     map.draw(watchView(s),selectedId,chartProjection,chartSubject(),external&&draft?.goal?null:draft,!external&&(!!chartMember||chartSubject()!==focusId))
-  }
+  }else link.frame(null)
 }
 function relayDepth(){
   const g=s.goal,ok=inBand(g,s.depth),locked=!!s.battle.own.trim
@@ -1804,6 +1806,7 @@ ${canWithdraw(s)&&(failedWatch||c?.state!=='Diverted')?button('askWithdraw','Wit
 <details><summary>Routes and timing</summary>
 ${s.battle.civilianCrossing?'<p>'+(s.battle.ocean110?'Open ocean · Fjord may leave a delayed convoy to meet its pilot at '+clock(s.battle.convoy.pilotAt)+'. Bergen and Puffin then travel together. ':'Convoy crossing · ')+(s.battle.traffic.main.hold!==s.battle.traffic.alternate.hold?'Return holds · '+pilotTimes(s.battle.traffic)+'. '+(c?.reservedLane?'Your pilot stays at the booked exit. ':s.battle.transfer?'Fjord arrived alone. Sable’s pilot has changed exits. ':s.battle.convoy.arrivedAt?'Pilot assignments final. ':'If Fjord arrives alone, Sable’s pilot switches exits. A hold in progress is protected. '):'West exit needs 12 uninterrupted seconds. ')+'Civilian traffic at West exit resets its timer. Next event pauses when Bergen comes within 1.8 km of the circle and when a nearby traffic delay ends. Press I for convoy updates. Crossing times are uncertain while the convoy waits.</p>':''}
 <p>Compare exits pauses the clock. Press Esc to keep your orders. Switching exits resets the timer.</p>
+${s.battle.relief164===undefined?'':'<p>Press Y for the depth forecast. Hover along the profile to see the matching position on the chart. Hover over the forecast line to read the depth and clearance there. The arrow keys step one second when the profile has focus.</p>'}
 <p>Click an empty spot on the local chart to steer. While paused, the click previews a heading. Enter confirms it and Escape cancels. Click the regional overview to return to the local chart. The helm instruments always issue orders directly.</p>
 ${s.battle.reports166?'<p>On the local chart, Measure shows the distance between two points and how long that distance takes at your current speed over ground. The estimate ignores turns and obstacles. Click again to start a new line. Done or Esc returns to steering and keeps the last complete line. Clear removes it. Save battle keeps the last completed line.</p><p>Selecting an exit changes the objective. Heading, speed and depth stay as ordered.</p>':'<p>On Chart, Add waypoint plots W1 before your return exit. In Open ocean, choose a speed row to preview the turn, exit timer and first cooldown. Confirm to order the route and speed together. Escape keeps your orders. New waypoints default to at least 16 kn. Choose Brake at W1 to release Auto helm and slow to rest on arrival or after passing wide. The preview shows your predicted stop time and distance from W1. Order speed again to resume. The helm turns for the exit when close to W1 or after a missed turn. W1 shows time until the turn. ETA gives projected circle entry on the battle clock under current conditions. Direct skips W1. Manual heading or switching exits clears it.</p>'}
 <p>Tern can move to hold one return circle. An amber ring marks its approach. A red cross resets your hold. Exit times use the battle clock. The diamond marks your selected route.</p>

@@ -87,7 +87,7 @@
   & #depthAhead output{float:none;display:block}
   & #depthAhead>div:last-child span{font:500 12px var(--display);color:#adc2d4}
   & #depthAhead>div:last-child output{font:500 14px var(--mono)}
-  & #depthAhead>div:last-child strong{max-width:125px}
+  & #depthAhead>div:last-child strong{white-space:nowrap}
   & #depthAhead span{white-space:nowrap}
   & #aheadJump{order:1;width:100%}
   & #closeAhead{
