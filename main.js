@@ -211,7 +211,7 @@ function pilotReport(group){
   const plan='Fjord’s pilot · '+clock(group.pilotAt)
   const choice=group.splitAt?'Left group at '+clock(group.splitAt):'With convoy'
   const result=group.arrivedAt?' · '+(group.arrivedAt<=group.pilotAt?'On time':'Late')+' at '+clock(group.arrivedAt):''
-  const impact=group.splitAt?'Bergen now sets the pace. Traffic can reset your Outer hold.':''
+  const impact=group.splitAt&&s.battle.ocean112&&s.battle.duty&&!group.arrivedAt?(s.battle.missedPilot?'Pilot stayed. Holds unchanged.':'On time swaps holds. Late keeps them. Compare routes.'):group.splitAt?'Bergen now sets the pace. Traffic can reset your Outer hold.':''
   return '\n'+plan+' · '+choice+result+(impact?'\n'+impact:'')
 }
 function inspectGroup(id){
@@ -1015,9 +1015,9 @@ function records(){
 // Replaying a leg preserves the operation seed and the cost of the departure choice.
 function replay(){
   if(s.single){
-    const offshore=s.battle.ocean111?'ocean111':s.battle.ocean110?'ocean110':s.battle.civilianCrossing?(s.battle.convoy.front!==undefined?'crossing':s.battle.variableConvoy?'crossing80':'crossing75'):s.battle.legacyOcean?'ocean41':s.battle.bluewater?'ocean':!!s.battle.offshore,planned=offshore||inputs[0]?.[1]==='plan'
+    const offshore=s.battle.ocean112?'ocean112':s.battle.ocean111?'ocean111':s.battle.ocean110?'ocean110':s.battle.civilianCrossing?(s.battle.convoy.front!==undefined?'crossing':s.battle.variableConvoy?'crossing80':'crossing75'):s.battle.legacyOcean?'ocean41':s.battle.bluewater?'ocean':!!s.battle.offshore,planned=offshore||inputs[0]?.[1]==='plan'
     const code=planned?inputs[0][2]:0
-    return actions.single(s.battle.c.seed,!!(code%2),Math.floor(code/2),planned,s.battle.duty?.mode||offshore,planned?inputs[0][3]:undefined)
+    return actions.single(s.battle.c.seed,!!(code%2),Math.floor(code/2),planned,s.battle.ocean112?offshore:s.battle.duty?.mode||offshore,planned?inputs[0][3]:undefined)
   }
   start(s.battle?sortie(s.battle.c,s.battle.index):s.operation?nextPatrol({...s.operation.prior,result:'win'},s.operation.refit):create(s.seed))
 }
@@ -1040,7 +1040,7 @@ function departure(state=s,journal=inputs){
   const code=planned?journal[0][2]:0
   const prefix=!planned&&state.battle.c.seed!==1987?'Classic timing · ':''
   const helm=planned&&journal[0][3]
-  if(state.battle.duty)return state.battle.rival+' · '+(code%2?'Outer reach':'North passage')+' · '+watches[Math.floor(code/2)].name
+  if(state.battle.duty)return (state.battle.ocean112?'Open ocean · ':'')+state.battle.rival+' · '+(code%2?'Outer reach':'North passage')+' · '+watches[Math.floor(code/2)].name
   return prefix+(state.battle.ocean110?'Open ocean · ':state.battle.civilianCrossing?(state.battle.variableConvoy?'Convoy crossing · ':'Convoy crossing (classic) · '):state.battle.bluewater?'Open ocean · ':'')+(code%2?'Outer reach':'North passage')+' · '+watches[Math.floor(code/2)].name+(helm?' · '+helm+' helm':'')
 }
 function summary(){
@@ -1246,7 +1246,9 @@ function singleOrders(){
     <p>${s.battle.duty.mode==='exchange'?'North bookings receive a schedule revision at 02:00. Outer bookings are final.':'Booking sets direct Auto helm and gives up the other passage.'} Set speed to resume after relief. Complete the ${s.goal.hold} s hold by the booked time.</p>`
   if(s.battle.duty)return `<div class="briefLead">${s.battle.rival} · Norwegian Sea <span>${clock(s.time)} / ${clock(s.deadline)}</span></div>
     <p><strong>${task}</strong></p><p>${s.battle.duty.line!=null&&!s.battle.secured?'Remote watch. Bergen must cross the chart line 500 m north of her departure. If port holds her at 01:00, be beyond 900 m from your own start at 03:00. Otherwise be within 900 m then. If she runs late, stay inside until she crosses or shore relief arrives at 04:00.':s.time<60?'Be within 900 m of the start at 03:00 for handover. Check for revised orders at 01:00.':s.battle.secured?'Station duty complete.':'The ring is centred on your departure position. Your position at exactly 03:00 decides the outcome.'}</p>
-    <p>${next} You may change passage.</p><p>Auto helm heads straight for the passage. Set speed to zero to wait. Restore speed to leave. N advances to the next report. V changes view.</p>`
+    <p>${next} You may change passage.</p>
+    ${s.battle.ocean112?'<p>Return holds · '+pilotTimes(s.battle.traffic)+'. '+(s.battle.transfer?'Fjord arrived alone. The pilot has moved.':s.battle.missedPilot?'Fjord missed the appointment. Holds unchanged.':s.battle.convoy.arrivedAt?'Pilot assignments final.':'Fjord must arrive alone by '+clock(s.battle.convoy.pilotAt)+' to swap holds. A hold in progress is protected.')+' Traffic resets a hold. Compare routes before switching.</p>':''}
+    <p>Auto helm heads straight for the passage. Set speed to zero to wait. Restore speed to leave. N advances to the next report. V changes view.</p>`
   return `<div class="briefLead">Sable · Norwegian Sea · 1987 <span>Clock held · ${clock(s.time)} / ${clock(s.deadline)}</span></div>
 <p><strong>Now · ${task}</strong><br>${next}</p>
 ${s.battle.civilianCrossing?'<p>'+(s.battle.ocean110?'Open ocean · Fjord may leave a delayed convoy to meet its pilot at '+clock(s.battle.convoy.pilotAt)+'. Bergen and Puffin then travel together. ':'Convoy crossing · ')+(s.battle.traffic.main.hold!==s.battle.traffic.alternate.hold?'Return holds · '+pilotTimes(s.battle.traffic)+'. '+(s.battle.transfer?'Fjord arrived alone. Sable’s pilot has changed passages. ':s.battle.convoy.arrivedAt?'Pilot assignments final. ':'If Fjord arrives alone, Sable’s pilot switches passages. A hold in progress is protected. '):'Outer reach needs 12 uninterrupted seconds. ')+'A civilian entering Outer reach resets your hold. Next event pauses when Bergen comes within 1.8 km of the circle and when a nearby traffic delay ends. Compare routes accounts for scheduled transit. A yielding convoy has no reliable crossing time. Compare routes previews a switch. Press I to check the convoy. Engine trouble varies by encounter. Retry repeats the same sailing.</p>':''}
@@ -1376,14 +1378,14 @@ const actions={
     const seed=crypto.getRandomValues(new Uint32Array(1))[0]%1000000
     actions.single(seed,true,0,true,'crossing',undefined,true)
   },
-  ocean:()=>actions.single(1987,false,0,true,'ocean111'),
-  shuffleBattle:()=>actions.single(crypto.getRandomValues(new Uint32Array(1))[0],false,0,true,s.battle.ocean111?'ocean111':s.battle.ocean110?'ocean110':s.battle.duty?.mode||(s.battle.civilianCrossing?'crossing':s.battle.bluewater?'ocean':true)),
+  ocean:()=>actions.single(1987,false,0,true,'ocean112'),
+  shuffleBattle:()=>actions.single(crypto.getRandomValues(new Uint32Array(1))[0],false,0,true,s.battle.ocean112?'ocean112':s.battle.ocean111?'ocean111':s.battle.ocean110?'ocean110':s.battle.duty?.mode||(s.battle.civilianCrossing?'crossing':s.battle.bluewater?'ocean':true)),
   planner:()=>chooseEncounter(show,actions.single),
   single:(seed=1987,outer=false,watch=0,planned=true,offshore=true,helm,chartStart=false)=>{
     const state=startEncounter(seed,outer,watch,planned,offshore,helm)
     inset=true
     start(state)
-    if(offshore)inputs.push([0,state.battle.ocean111?'ocean111':state.battle.ocean110?'ocean110':state.battle.duty?.mode||(state.battle.civilianCrossing?'crossing':state.battle.bluewater?'ocean':'offshore'),watch*2+Number(outer)])
+    if(offshore)inputs.push([0,state.battle.ocean112?'ocean112':state.battle.ocean111?'ocean111':state.battle.ocean110?'ocean110':state.battle.duty?.mode||(state.battle.civilianCrossing?'crossing':state.battle.bluewater?'ocean':'offshore'),watch*2+Number(outer)])
     else if(planned&&(seed!==1987||outer||watch||helm))inputs.push([0,'plan',watch*2+Number(outer)])
     if(helm)inputs[0].push(helm)
     if(state.battle.duty){

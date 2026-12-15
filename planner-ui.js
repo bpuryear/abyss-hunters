@@ -91,6 +91,9 @@ export function chooseEncounter(show,launch){
     const pick=size==='crossing'?145:size==='ocean'?1:picks[0]
     calm.dataset.preset=String(pick)
     calm.querySelector('small').textContent='#'+pick
+    const gale=root.querySelectorAll('[data-preset]')[2]
+    gale.dataset.preset=size==='ocean'?'15':String(picks[2])
+    gale.querySelector('small').textContent=size==='ocean'?'Watch #15':'#'+picks[2]
     const seed=parseEncounter(field.value)
     go.disabled=seed===null
     field.setAttribute('aria-invalid',String(go.disabled))
@@ -107,8 +110,8 @@ export function chooseEncounter(show,launch){
       return
     }
     const ocean=size!=='drill'
-    const p=planFor(seed,size==='crossing'?'crossing':ocean&&'ocean111',{outer,helm})
-    get('#returnChart').innerHTML=planChart(p,outer,size==='crossing'&&duty!=='crossing')
+    const p=planFor(seed,size==='crossing'?'crossing':ocean&&'ocean112',{outer,helm})
+    get('#returnChart').innerHTML=planChart(p,outer,p.watch||size==='crossing'&&duty!=='crossing')
     for(const [route,g] of [['north',p.main],['outer',p.alternate]]){
       const label=document.createElement('small')
       const seconds=Math.ceil((Math.hypot(g.x,g.y)-g.radius)/(16*.514444))
@@ -119,6 +122,14 @@ export function chooseEncounter(show,launch){
     const destination=outer?p.alternate:p.main
     const arrival=entry?'Reach circle ~'+clock(entry):'No arrival by deadline'
     const warning=p.opening.conflict==='Transit during hold'?'Closure interrupts hold':p.opening.conflict?'Hold blocked until '+clock(p.opens):''
+    if(p.watch){
+      go.textContent='Begin patrol'
+      get('#sailingNote').innerHTML='<strong>Sealed watch · Orders at 01:00</strong>'+
+        'At 03:00 be inside or outside the 900 m ring as ordered.<br>'+
+        pilotTimes(p)+' · Limit '+clock(p.deadline)+'<br>'+
+        'Holds swap if Fjord arrives alone by '+clock(p.pilotAt)+'.'
+      return
+    }
     if(slot){
       get('#sailingNote').innerHTML='<strong>Auto · 16 kn · North passage</strong>'+
         p.weather+' · North closed '+clock(p.closes)+'–'+clock(p.opens)+'.<br>'+
@@ -145,7 +156,7 @@ export function chooseEncounter(show,launch){
     e.stopPropagation()
     const seed=parseEncounter(field.value)
     const {outer,helm}=departure()
-    if(seed!==null)launch(seed,outer,watch,true,size==='drill'?true:size==='crossing'?duty:'ocean111',helm)
+    if(seed!==null)launch(seed,outer,watch,true,size==='drill'?true:size==='crossing'?duty:'ocean112',helm)
   }
   update()
   field.focus()

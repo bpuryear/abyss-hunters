@@ -1,0 +1,2008 @@
+{
+  "method": "Open ocean 112, seeds 3, 6, …, 288. Sealed duty only, standard watch, Auto toward the initially staffed passage. At 60 s stop for relief or continue on recall. At 180 s continue under Auto at 16 kn. Compare staying with switching at convoy split or pilot transfer, otherwise retain the same route. Actual end results. Quiet means no scheduled convoy breakdown. No crew or other orders.",
+  "skipped": 0,
+  "all": {
+    "starts": 96,
+    "northRecall": 21,
+    "northRelief": 27,
+    "outerRecall": 24,
+    "outerRelief": 24,
+    "secured": 96,
+    "stayWins": 91,
+    "stayLosses": 5,
+    "changeOnTransferWins": 83,
+    "changeOnTransferLosses": 13,
+    "changeOnSplitWins": 96,
+    "changeOnSplitLosses": 0,
+    "recoveredByEarlySwitch": 3,
+    "paired": {
+      "transfers": 27,
+      "stayOnly": 10,
+      "changeOnly": 2,
+      "neither": 3,
+      "both": 12,
+      "stayFaster": 5,
+      "changeFaster": 7,
+      "tied": 0
+    }
+  },
+  "quiet": {
+    "starts": 43,
+    "northRecall": 9,
+    "northRelief": 12,
+    "outerRecall": 12,
+    "outerRelief": 10,
+    "secured": 43,
+    "stayWins": 43,
+    "stayLosses": 0,
+    "changeOnTransferWins": 43,
+    "changeOnTransferLosses": 0,
+    "changeOnSplitWins": 43,
+    "changeOnSplitLosses": 0,
+    "recoveredByEarlySwitch": 0,
+    "paired": {
+      "transfers": 0,
+      "stayOnly": 0,
+      "changeOnly": 0,
+      "neither": 0,
+      "both": 0,
+      "stayFaster": 0,
+      "changeFaster": 0,
+      "tied": 0
+    }
+  },
+  "recall": {
+    "starts": 45,
+    "northRecall": 21,
+    "northRelief": 0,
+    "outerRecall": 24,
+    "outerRelief": 0,
+    "secured": 45,
+    "stayWins": 45,
+    "stayLosses": 0,
+    "changeOnTransferWins": 41,
+    "changeOnTransferLosses": 4,
+    "changeOnSplitWins": 45,
+    "changeOnSplitLosses": 0,
+    "recoveredByEarlySwitch": 0,
+    "paired": {
+      "transfers": 12,
+      "stayOnly": 4,
+      "changeOnly": 0,
+      "neither": 0,
+      "both": 8,
+      "stayFaster": 3,
+      "changeFaster": 5,
+      "tied": 0
+    }
+  },
+  "relief": {
+    "starts": 51,
+    "northRecall": 0,
+    "northRelief": 27,
+    "outerRecall": 0,
+    "outerRelief": 24,
+    "secured": 51,
+    "stayWins": 46,
+    "stayLosses": 5,
+    "changeOnTransferWins": 42,
+    "changeOnTransferLosses": 9,
+    "changeOnSplitWins": 51,
+    "changeOnSplitLosses": 0,
+    "recoveredByEarlySwitch": 3,
+    "paired": {
+      "transfers": 15,
+      "stayOnly": 6,
+      "changeOnly": 2,
+      "neither": 3,
+      "both": 4,
+      "stayFaster": 2,
+      "changeFaster": 2,
+      "tied": 0
+    }
+  },
+  "rows": [
+    {
+      "seed": 3,
+      "initial": "north",
+      "quiet": true,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1098,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 6,
+      "initial": "north",
+      "quiet": false,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 980,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 9,
+      "initial": "north",
+      "quiet": true,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 908,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 12,
+      "initial": "outer",
+      "quiet": false,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1177,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 15,
+      "initial": "outer",
+      "quiet": false,
+      "recall": true,
+      "secured": true,
+      "splitAt": 261,
+      "early": {
+        "result": "win",
+        "time": 1161,
+        "gate": "north",
+        "hold": 12
+      },
+      "transfer": 643,
+      "stay": {
+        "result": "win",
+        "time": 1295,
+        "gate": "outer",
+        "hold": 210
+      },
+      "change": {
+        "result": "loss",
+        "time": 1320,
+        "gate": "north",
+        "hold": 12
+      }
+    },
+    {
+      "seed": 18,
+      "initial": "outer",
+      "quiet": false,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1229,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 21,
+      "initial": "north",
+      "quiet": false,
+      "recall": false,
+      "secured": true,
+      "splitAt": 304,
+      "early": {
+        "result": "win",
+        "time": 1146,
+        "gate": "outer",
+        "hold": 12
+      },
+      "transfer": 692,
+      "stay": {
+        "result": "loss",
+        "time": 1320,
+        "gate": "north",
+        "hold": 210
+      },
+      "change": {
+        "result": "loss",
+        "time": 1320,
+        "gate": "outer",
+        "hold": 12
+      }
+    },
+    {
+      "seed": 24,
+      "initial": "north",
+      "quiet": false,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1028,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 27,
+      "initial": "north",
+      "quiet": false,
+      "recall": false,
+      "secured": true,
+      "splitAt": 324,
+      "early": {
+        "result": "win",
+        "time": 1213,
+        "gate": "outer",
+        "hold": 12
+      },
+      "transfer": 611,
+      "stay": {
+        "result": "win",
+        "time": 1194,
+        "gate": "north",
+        "hold": 210
+      },
+      "change": {
+        "result": "loss",
+        "time": 1320,
+        "gate": "outer",
+        "hold": 12
+      }
+    },
+    {
+      "seed": 30,
+      "initial": "north",
+      "quiet": true,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 996,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 33,
+      "initial": "outer",
+      "quiet": false,
+      "recall": false,
+      "secured": true,
+      "splitAt": 236,
+      "early": {
+        "result": "win",
+        "time": 1173,
+        "gate": "north",
+        "hold": 12
+      },
+      "transfer": 716,
+      "stay": {
+        "result": "win",
+        "time": 1274,
+        "gate": "outer",
+        "hold": 210
+      },
+      "change": {
+        "result": "loss",
+        "time": 1320,
+        "gate": "north",
+        "hold": 12
+      }
+    },
+    {
+      "seed": 36,
+      "initial": "outer",
+      "quiet": false,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1031,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 39,
+      "initial": "outer",
+      "quiet": false,
+      "recall": false,
+      "secured": true,
+      "splitAt": 330,
+      "early": {
+        "result": "win",
+        "time": 987,
+        "gate": "north",
+        "hold": 12
+      },
+      "transfer": 611,
+      "stay": {
+        "result": "win",
+        "time": 1291,
+        "gate": "outer",
+        "hold": 210
+      },
+      "change": {
+        "result": "win",
+        "time": 1163,
+        "gate": "north",
+        "hold": 12
+      }
+    },
+    {
+      "seed": 42,
+      "initial": "north",
+      "quiet": false,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1151,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 45,
+      "initial": "north",
+      "quiet": true,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1227,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 48,
+      "initial": "north",
+      "quiet": true,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1087,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 51,
+      "initial": "north",
+      "quiet": false,
+      "recall": true,
+      "secured": true,
+      "splitAt": 211,
+      "early": {
+        "result": "win",
+        "time": 1133,
+        "gate": "outer",
+        "hold": 12
+      },
+      "transfer": 643,
+      "stay": {
+        "result": "win",
+        "time": 1306,
+        "gate": "north",
+        "hold": 210
+      },
+      "change": {
+        "result": "win",
+        "time": 1267,
+        "gate": "outer",
+        "hold": 12
+      }
+    },
+    {
+      "seed": 54,
+      "initial": "outer",
+      "quiet": true,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 951,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 57,
+      "initial": "outer",
+      "quiet": true,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1112,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 60,
+      "initial": "outer",
+      "quiet": true,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1109,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 63,
+      "initial": "north",
+      "quiet": false,
+      "recall": false,
+      "secured": true,
+      "splitAt": 271,
+      "early": {
+        "result": "win",
+        "time": 1229,
+        "gate": "outer",
+        "hold": 12
+      },
+      "transfer": 760,
+      "stay": {
+        "result": "loss",
+        "time": 1320,
+        "gate": "north",
+        "hold": 210
+      },
+      "change": {
+        "result": "loss",
+        "time": 1320,
+        "gate": "outer",
+        "hold": 12
+      }
+    },
+    {
+      "seed": 66,
+      "initial": "north",
+      "quiet": false,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1092,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 69,
+      "initial": "north",
+      "quiet": false,
+      "recall": true,
+      "secured": true,
+      "splitAt": 176,
+      "early": {
+        "result": "win",
+        "time": 1104,
+        "gate": "outer",
+        "hold": 12
+      },
+      "transfer": 611,
+      "stay": {
+        "result": "win",
+        "time": 1090,
+        "gate": "north",
+        "hold": 210
+      },
+      "change": {
+        "result": "win",
+        "time": 1267,
+        "gate": "outer",
+        "hold": 12
+      }
+    },
+    {
+      "seed": 72,
+      "initial": "outer",
+      "quiet": false,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 992,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 75,
+      "initial": "outer",
+      "quiet": false,
+      "recall": true,
+      "secured": true,
+      "splitAt": 273,
+      "early": {
+        "result": "win",
+        "time": 1111,
+        "gate": "north",
+        "hold": 12
+      },
+      "transfer": 611,
+      "stay": {
+        "result": "win",
+        "time": 1161,
+        "gate": "outer",
+        "hold": 210
+      },
+      "change": {
+        "result": "win",
+        "time": 1281,
+        "gate": "north",
+        "hold": 12
+      }
+    },
+    {
+      "seed": 78,
+      "initial": "outer",
+      "quiet": true,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1112,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 81,
+      "initial": "outer",
+      "quiet": true,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1058,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 84,
+      "initial": "north",
+      "quiet": false,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1146,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 87,
+      "initial": "north",
+      "quiet": true,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 937,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 90,
+      "initial": "north",
+      "quiet": true,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 998,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 93,
+      "initial": "outer",
+      "quiet": false,
+      "recall": true,
+      "secured": true,
+      "splitAt": 234,
+      "early": {
+        "result": "win",
+        "time": 1168,
+        "gate": "north",
+        "hold": 12
+      },
+      "transfer": 643,
+      "stay": {
+        "result": "win",
+        "time": 1297,
+        "gate": "outer",
+        "hold": 210
+      },
+      "change": {
+        "result": "loss",
+        "time": 1320,
+        "gate": "north",
+        "hold": 12
+      }
+    },
+    {
+      "seed": 96,
+      "initial": "outer",
+      "quiet": false,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1057,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 99,
+      "initial": "outer",
+      "quiet": false,
+      "recall": false,
+      "secured": true,
+      "splitAt": 337,
+      "early": {
+        "result": "win",
+        "time": 1149,
+        "gate": "north",
+        "hold": 12
+      },
+      "transfer": 643,
+      "stay": {
+        "result": "loss",
+        "time": 1320,
+        "gate": "outer",
+        "hold": 210
+      },
+      "change": {
+        "result": "win",
+        "time": 1279,
+        "gate": "north",
+        "hold": 12
+      }
+    },
+    {
+      "seed": 102,
+      "initial": "outer",
+      "quiet": true,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 930,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 105,
+      "initial": "north",
+      "quiet": true,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1164,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 108,
+      "initial": "north",
+      "quiet": true,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 982,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 111,
+      "initial": "north",
+      "quiet": false,
+      "recall": false,
+      "secured": true,
+      "splitAt": 213,
+      "early": {
+        "result": "win",
+        "time": 1180,
+        "gate": "outer",
+        "hold": 12
+      },
+      "transfer": 611,
+      "stay": {
+        "result": "win",
+        "time": 1213,
+        "gate": "north",
+        "hold": 210
+      },
+      "change": {
+        "result": "loss",
+        "time": 1320,
+        "gate": "outer",
+        "hold": 12
+      }
+    },
+    {
+      "seed": 114,
+      "initial": "outer",
+      "quiet": true,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1026,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 117,
+      "initial": "outer",
+      "quiet": true,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1068,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 120,
+      "initial": "outer",
+      "quiet": false,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1112,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 123,
+      "initial": "outer",
+      "quiet": false,
+      "recall": false,
+      "secured": true,
+      "splitAt": 221,
+      "early": {
+        "result": "win",
+        "time": 1189,
+        "gate": "north",
+        "hold": 12
+      },
+      "transfer": 611,
+      "stay": {
+        "result": "win",
+        "time": 1280,
+        "gate": "outer",
+        "hold": 210
+      },
+      "change": {
+        "result": "loss",
+        "time": 1320,
+        "gate": "north",
+        "hold": 12
+      }
+    },
+    {
+      "seed": 126,
+      "initial": "north",
+      "quiet": false,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1048,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 129,
+      "initial": "north",
+      "quiet": true,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 876,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 132,
+      "initial": "north",
+      "quiet": false,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1049,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 135,
+      "initial": "outer",
+      "quiet": false,
+      "recall": true,
+      "secured": true,
+      "splitAt": 280,
+      "early": {
+        "result": "win",
+        "time": 1105,
+        "gate": "north",
+        "hold": 12
+      },
+      "transfer": 611,
+      "stay": {
+        "result": "win",
+        "time": 1294,
+        "gate": "outer",
+        "hold": 210
+      },
+      "change": {
+        "result": "win",
+        "time": 1278,
+        "gate": "north",
+        "hold": 12
+      }
+    },
+    {
+      "seed": 138,
+      "initial": "outer",
+      "quiet": false,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1150,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 141,
+      "initial": "outer",
+      "quiet": false,
+      "recall": true,
+      "secured": true,
+      "splitAt": 210,
+      "early": {
+        "result": "win",
+        "time": 1036,
+        "gate": "north",
+        "hold": 12
+      },
+      "transfer": 643,
+      "stay": {
+        "result": "win",
+        "time": 1290,
+        "gate": "outer",
+        "hold": 210
+      },
+      "change": {
+        "result": "win",
+        "time": 1245,
+        "gate": "north",
+        "hold": 12
+      }
+    },
+    {
+      "seed": 144,
+      "initial": "north",
+      "quiet": false,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1026,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 147,
+      "initial": "north",
+      "quiet": true,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1026,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 150,
+      "initial": "north",
+      "quiet": true,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 982,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 153,
+      "initial": "north",
+      "quiet": true,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1173,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 156,
+      "initial": "outer",
+      "quiet": true,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1026,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 159,
+      "initial": "outer",
+      "quiet": false,
+      "recall": true,
+      "secured": true,
+      "splitAt": 189,
+      "early": {
+        "result": "win",
+        "time": 1033,
+        "gate": "north",
+        "hold": 12
+      },
+      "transfer": 643,
+      "stay": {
+        "result": "win",
+        "time": 1317,
+        "gate": "outer",
+        "hold": 210
+      },
+      "change": {
+        "result": "win",
+        "time": 1240,
+        "gate": "north",
+        "hold": 12
+      }
+    },
+    {
+      "seed": 162,
+      "initial": "outer",
+      "quiet": true,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1080,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 165,
+      "initial": "north",
+      "quiet": false,
+      "recall": false,
+      "secured": true,
+      "splitAt": 309,
+      "early": {
+        "result": "win",
+        "time": 1119,
+        "gate": "outer",
+        "hold": 12
+      },
+      "transfer": 611,
+      "stay": {
+        "result": "loss",
+        "time": 1320,
+        "gate": "north",
+        "hold": 210
+      },
+      "change": {
+        "result": "win",
+        "time": 1247,
+        "gate": "outer",
+        "hold": 12
+      }
+    },
+    {
+      "seed": 168,
+      "initial": "north",
+      "quiet": false,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 868,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 171,
+      "initial": "north",
+      "quiet": false,
+      "recall": false,
+      "secured": true,
+      "splitAt": 221,
+      "early": {
+        "result": "win",
+        "time": 1155,
+        "gate": "outer",
+        "hold": 12
+      },
+      "transfer": 611,
+      "stay": {
+        "result": "win",
+        "time": 1176,
+        "gate": "north",
+        "hold": 210
+      },
+      "change": {
+        "result": "win",
+        "time": 1320,
+        "gate": "outer",
+        "hold": 12
+      }
+    },
+    {
+      "seed": 174,
+      "initial": "north",
+      "quiet": false,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1208,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 177,
+      "initial": "outer",
+      "quiet": true,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 944,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 180,
+      "initial": "outer",
+      "quiet": true,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 948,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 183,
+      "initial": "outer",
+      "quiet": true,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 932,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 186,
+      "initial": "north",
+      "quiet": true,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1146,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 189,
+      "initial": "north",
+      "quiet": true,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1068,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 192,
+      "initial": "north",
+      "quiet": true,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 908,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 195,
+      "initial": "north",
+      "quiet": false,
+      "recall": true,
+      "secured": true,
+      "splitAt": 286,
+      "early": {
+        "result": "win",
+        "time": 1148,
+        "gate": "outer",
+        "hold": 12
+      },
+      "transfer": 643,
+      "stay": {
+        "result": "win",
+        "time": 1290,
+        "gate": "north",
+        "hold": 210
+      },
+      "change": {
+        "result": "win",
+        "time": 1305,
+        "gate": "outer",
+        "hold": 12
+      }
+    },
+    {
+      "seed": 198,
+      "initial": "outer",
+      "quiet": true,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 920,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 201,
+      "initial": "outer",
+      "quiet": true,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1030,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 204,
+      "initial": "outer",
+      "quiet": true,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1136,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 207,
+      "initial": "north",
+      "quiet": false,
+      "recall": true,
+      "secured": true,
+      "splitAt": 189,
+      "early": {
+        "result": "win",
+        "time": 1089,
+        "gate": "outer",
+        "hold": 12
+      },
+      "transfer": 643,
+      "stay": {
+        "result": "win",
+        "time": 1293,
+        "gate": "north",
+        "hold": 210
+      },
+      "change": {
+        "result": "win",
+        "time": 1288,
+        "gate": "outer",
+        "hold": 12
+      }
+    },
+    {
+      "seed": 210,
+      "initial": "north",
+      "quiet": true,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1074,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 213,
+      "initial": "north",
+      "quiet": true,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 868,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 216,
+      "initial": "outer",
+      "quiet": false,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1098,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 219,
+      "initial": "outer",
+      "quiet": true,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1121,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 222,
+      "initial": "outer",
+      "quiet": false,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1030,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 225,
+      "initial": "outer",
+      "quiet": false,
+      "recall": false,
+      "secured": true,
+      "splitAt": 265,
+      "early": {
+        "result": "win",
+        "time": 1181,
+        "gate": "north",
+        "hold": 12
+      },
+      "transfer": 611,
+      "stay": {
+        "result": "win",
+        "time": 1240,
+        "gate": "outer",
+        "hold": 210
+      },
+      "change": {
+        "result": "loss",
+        "time": 1320,
+        "gate": "north",
+        "hold": 12
+      }
+    },
+    {
+      "seed": 228,
+      "initial": "north",
+      "quiet": false,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1026,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 231,
+      "initial": "north",
+      "quiet": false,
+      "recall": false,
+      "secured": true,
+      "splitAt": 229,
+      "early": {
+        "result": "win",
+        "time": 1117,
+        "gate": "outer",
+        "hold": 12
+      },
+      "transfer": 612,
+      "stay": {
+        "result": "win",
+        "time": 1117,
+        "gate": "north",
+        "hold": 210
+      },
+      "change": {
+        "result": "win",
+        "time": 1303,
+        "gate": "outer",
+        "hold": 12
+      }
+    },
+    {
+      "seed": 234,
+      "initial": "north",
+      "quiet": true,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1026,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 237,
+      "initial": "outer",
+      "quiet": false,
+      "recall": true,
+      "secured": true,
+      "splitAt": 323,
+      "early": {
+        "result": "win",
+        "time": 1180,
+        "gate": "north",
+        "hold": 12
+      },
+      "transfer": 643,
+      "stay": {
+        "result": "win",
+        "time": 1320,
+        "gate": "outer",
+        "hold": 210
+      },
+      "change": {
+        "result": "loss",
+        "time": 1320,
+        "gate": "north",
+        "hold": 12
+      }
+    },
+    {
+      "seed": 240,
+      "initial": "outer",
+      "quiet": true,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 920,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 243,
+      "initial": "outer",
+      "quiet": false,
+      "recall": true,
+      "secured": true,
+      "splitAt": 226,
+      "early": {
+        "result": "win",
+        "time": 1013,
+        "gate": "north",
+        "hold": 12
+      },
+      "transfer": 811,
+      "stay": {
+        "result": "win",
+        "time": 1317,
+        "gate": "outer",
+        "hold": 210
+      },
+      "change": {
+        "result": "loss",
+        "time": 1320,
+        "gate": "north",
+        "hold": 12
+      }
+    },
+    {
+      "seed": 246,
+      "initial": "outer",
+      "quiet": true,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1037,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 249,
+      "initial": "north",
+      "quiet": true,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 970,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 252,
+      "initial": "north",
+      "quiet": false,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1083,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 255,
+      "initial": "north",
+      "quiet": true,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1225,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 258,
+      "initial": "outer",
+      "quiet": true,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1188,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 261,
+      "initial": "outer",
+      "quiet": true,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1040,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 264,
+      "initial": "outer",
+      "quiet": false,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 963,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 267,
+      "initial": "outer",
+      "quiet": false,
+      "recall": false,
+      "secured": true,
+      "splitAt": 300,
+      "early": {
+        "result": "win",
+        "time": 1191,
+        "gate": "north",
+        "hold": 12
+      },
+      "transfer": 611,
+      "stay": {
+        "result": "win",
+        "time": 1289,
+        "gate": "outer",
+        "hold": 210
+      },
+      "change": {
+        "result": "loss",
+        "time": 1320,
+        "gate": "north",
+        "hold": 12
+      }
+    },
+    {
+      "seed": 270,
+      "initial": "north",
+      "quiet": false,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1001,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 273,
+      "initial": "north",
+      "quiet": false,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 969,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 276,
+      "initial": "north",
+      "quiet": false,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1146,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 279,
+      "initial": "outer",
+      "quiet": false,
+      "recall": false,
+      "secured": true,
+      "splitAt": 174,
+      "early": {
+        "result": "win",
+        "time": 960,
+        "gate": "north",
+        "hold": 12
+      },
+      "transfer": 611,
+      "stay": {
+        "result": "win",
+        "time": 1288,
+        "gate": "outer",
+        "hold": 210
+      },
+      "change": {
+        "result": "win",
+        "time": 1162,
+        "gate": "north",
+        "hold": 12
+      }
+    },
+    {
+      "seed": 282,
+      "initial": "outer",
+      "quiet": true,
+      "recall": false,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1040,
+        "gate": "outer",
+        "hold": 12
+      },
+      "change": null
+    },
+    {
+      "seed": 285,
+      "initial": "outer",
+      "quiet": false,
+      "recall": false,
+      "secured": true,
+      "splitAt": 269,
+      "early": {
+        "result": "win",
+        "time": 1261,
+        "gate": "north",
+        "hold": 12
+      },
+      "transfer": 643,
+      "stay": {
+        "result": "loss",
+        "time": 1320,
+        "gate": "outer",
+        "hold": 210
+      },
+      "change": {
+        "result": "loss",
+        "time": 1320,
+        "gate": "north",
+        "hold": 12
+      }
+    },
+    {
+      "seed": 288,
+      "initial": "north",
+      "quiet": false,
+      "recall": true,
+      "secured": true,
+      "splitAt": null,
+      "early": null,
+      "transfer": null,
+      "stay": {
+        "result": "win",
+        "time": 1112,
+        "gate": "north",
+        "hold": 12
+      },
+      "change": null
+    }
+  ]
+}

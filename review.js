@@ -32,7 +32,7 @@ export function reviewFrame(s){
     depth:Math.round(s.depth),orderedDepth:s.targetDepth,
     status:s.hull&&water.trend!=='Lost'?water.summary:'Lost',
     outerTraffic:convoyAtOuter(s)?.name,
-    convoy:b.transfer?.time===s.time?b.transfer.message:convoyEvent(b.convoy,s.time),
+    convoy:b.missedPilot?.time===s.time?b.missedPilot.message:b.transfer?.time===s.time?b.transfer.message:convoyEvent(b.convoy,s.time),
     ...(b.duty?{dispatch:dutyEvent(s),stationRange:Math.ceil(Math.hypot(s.x-b.duty.x,s.y-b.duty.y))}:{}),
     incident:incident?incident[0].toUpperCase()+incident.slice(1)+' breach':''}
 }
@@ -93,6 +93,16 @@ export function outcomeLine(s,frames){
 
 export function reviewMarkup(s,frames,departure=''){
   const last=frames.at(-1),won=s.result==='win'
+  const b=s.battle
+  let detail='<div><span>Repair kits left</span><b>'+s.repairs+'</b></div>'
+  if(b.ocean112&&b.duty){
+    if(b.transfer){
+      const prior=b.traffic[last.alternate?'main':'alternate'].hold
+      detail='<div><span>Fjord solo · '+clock(b.transfer.time)+'</span><b>Hold '+prior+' → '+last.required+' s</b></div>'
+    }else if(b.missedPilot){
+      detail='<div><span>Fjord missed pilot</span><b>Hold stayed '+last.required+' s</b></div>'
+    }
+  }
   const best=frames.reduce((a,f)=>f.alternate===last.alternate&&f.hold>a.hold?f:a,last)
   return `<section id="review">
     <div class="reviewHead">Norwegian Sea &nbsp; / &nbsp; Sable &nbsp; / &nbsp; ${s.battle.c.seed}${departure?' · '+departure:''}<span>${clock(s.time)} of ${clock(s.deadline)}</span></div>
@@ -104,7 +114,7 @@ export function reviewMarkup(s,frames,departure=''){
         <section id="reviewMission">
         <div><span>01 &nbsp; ${s.battle.rival}</span><b>${last.secure?'Complete · '+clock(last.secure):'Incomplete'}</b></div>
         <div><span>02 &nbsp; ${last.gate}</span><b>${won?'Clear · '+clock(last.time):!last.secure?'Locked':'Best hold · '+best.hold+'/'+best.required+' s'}</b></div>
-        <div><span>Repair kits left</span><b>${s.repairs}</b></div>
+        ${detail}
         </section>
         <section id="reviewCrew" hidden></section>
         <h3>Watch log <button id="waitJump" hidden title="Jump to the longest wait inside a closed passage"></button></h3>
@@ -209,6 +219,13 @@ export function bindReview(panel,frames,retry){
     return row
   })
   get('reviewLog').replaceChildren(...rows)
+  // Leave enough room below the final row to align the first visible
+  // entry on a complete line, even if the previous entry wrapped.
+  const list=get('reviewLog')
+  if(rows.length>1&&list.scrollHeight>list.clientHeight){
+    const top=rows.find(row=>row.offsetTop>=list.scrollHeight-list.clientHeight)
+    if(top)rows.at(-1).style.marginBottom=(top.offsetTop+list.clientHeight-list.scrollHeight)+'px'
+  }
   const toggle=get('toggleRecord'),crew=get('reviewCrew'),mission=get('reviewMission')
   const hasCrew=frames.some(f=>f.crew)
   let showJobs=frames.some(f=>f.crew?.active>=0||f.crew?.progress.some(Boolean))

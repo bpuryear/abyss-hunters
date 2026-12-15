@@ -1,0 +1,18 @@
+{
+  "departure": "ocean112",
+  "mode": "Open ocean, manual start, no input",
+  "seeds": [
+    1,
+    96
+  ],
+  "openings": {
+    "Petrel": {
+      "starts": 64,
+      "ongoingAt180": 64
+    },
+    "sealed": {
+      "starts": 32,
+      "ongoingAt180": 19
+    }
+  }
+}

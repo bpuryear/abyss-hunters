@@ -11,6 +11,14 @@ export function recalled(s){
   if(mode==='queue')return !s.battle.duty.arrived
   if(mode!=='sealed')return mode==='recall'
   const seed=s.battle.c.seed
+  // An independent draw prevents the public pilot allocation revealing
+  // the dispatch. Retain the old order stream for earlier journals.
+  if(s.battle.ocean112){
+    let x=seed^0x57415443
+    x=Math.imul(x^(x>>>16),0x7feb352d)
+    x=Math.imul(x^(x>>>15),0x846ca68b)
+    return (x^(x>>>16))<0
+  }
   return Math.imul(seed^(seed>>>16),0x9e3779b1)<0
 }
 const met=s=>(distance(s)<=radius)!==recalled(s)

@@ -1782,3 +1782,7 @@ The cloud browser blocked direct file URL navigation. The study check used the c
 ## 0.111 · Pilot reassignment
 
 The [matched runs](gap51/return.md) record the civilian forecast, unattended losses and managed returns. The original 240-second backup experiment allowed always choosing the staffed lane. A reader of the pending and transfer frames understood the changed requirement but interpreted Locked as preventing diversion. Changed that label to Step 2 and stated what triggers transfer. The reader has not evaluated the revision. A legacy gate comparison initially failed after changing the planner default. Kept the older boolean plan query on v13 and made the departure screen request v14 explicitly. Regression coverage includes 96 planned gate pairs and timed journal replay.
+
+## 0.112 · Sealed watch
+
+579 tests passed. Production build, offline package and standalone Chromium passed. [Release playthrough and paired policies](gap51/watch.md) cover a complete Gale #15 watch at 1280 × 720, 96 tuning departures and 384 additional watch departures. An independent reader missed the reason the required hold changed. Added the pilot transfer beside the passage result, then replayed the whole patrol. No follow-up human comprehension measurement. To bundle the study with the project folder run `python3 tools/study52.py --linked`. Omit the flag for an embedded copy.

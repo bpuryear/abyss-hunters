@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.112 · Sealed watch** · Plan battle → Gale · Watch #15 → North → Auto. Press N for orders. [Complete patrol](docs/gap51/watch.md) · [Competitive roadmap](docs/gap51/brief.md).
+
 **0.111 · Return pilot** · Plan battle → #1 → Auto. Compare routes when Fjord leaves and when the pilot moves. [Test results](docs/gap51/return.md) · [Roadmap](docs/gap51/brief.md).
 
 **0.110 · Open ocean** · Chart → Next event. Inspect Bergen at 02:12 and Fjord at 03:30 with I. [Roadmap](docs/gap51/brief.md) · [Convoy results](docs/gap51/sailing.md).

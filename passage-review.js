@@ -12,7 +12,7 @@ function estimate(s,live,schedule=passageWindows(s),restartSpeed){
   const {projection,finish,noWindow,eta}=projectHold(s,schedule,restartSpeed)
   const {traffic,convoy}=s.battle
   let revised
-  if(s.battle.ocean111&&convoy.splitAt&&!convoy.arrivedAt&&traffic.main.hold!==traffic.alternate.hold&&!s.battle.plan.seconds){
+  if(s.battle.ocean111&&!s.battle.missedPilot&&convoy.splitAt&&!convoy.arrivedAt&&traffic.main.hold!==traffic.alternate.hold&&!s.battle.plan.seconds){
     const hold=traffic.diverted?traffic.main.hold:traffic.alternate.hold
     const changed={...s,goal:{...s.goal,hold}}
     revised={hold,finish:projectHold(changed,schedule,restartSpeed).finish}
@@ -142,7 +142,7 @@ export function passageMarkup(s,{current,alternate,speed,heading,limit,lossAt,cr
     ${comparison}
     ${warning}
     <p>${command}${s.battle.waypoint?' · clears W1':''}.</p>
-    <p>${s.battle.secured?'':'Hold locked until objective complete. '}${current.required!==alternate.required?'Holds include entry.':'Hold '+s.goal.hold+'&nbsp;s including entry.'} ${current.revised?'Fjord’s solo arrival will swap holds unless yours has started.':'Stripes show traffic. No new damage or delays assumed.'}</p>
+    <p>${s.battle.secured?'':'Hold locked until objective complete. '}${current.required!==alternate.required?'Holds include entry.':'Hold '+s.goal.hold+'&nbsp;s including entry.'} ${current.revised?(s.battle.ocean112&&s.battle.duty?'Fjord must arrive alone by '+clock(s.battle.convoy.pilotAt)+' to swap holds.':'Fjord’s solo arrival will swap holds unless yours has started.'):'Stripes show traffic. No new damage or delays assumed.'}</p>
     <footer class="${alternate.noWindow?'miss':''}"><button data-act="close">Keep course</button><button data-act="confirmPassage">Switch to ${alternate.lane.title.split(' ')[0]}</button></footer>
   </section>`
 }

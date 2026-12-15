@@ -14,6 +14,7 @@ export function eventReadout(s){
     if(isPilot(b.duty)&&!b.duty.permit)return {title:'Pilot choice · 01:00',text:'North or Outer'}
     if(b.secured)return {title:'Return',text:s.goal.name}
     const gap=Math.ceil(Math.hypot(s.x-b.duty.x,s.y-b.duty.y))
+    if(b.ocean112&&s.time<60)return {title:'Orders at 01:00',text:gap+' m from start'}
     if(b.duty.line!=null&&s.time>=180)return {title:'Hold to relief · 04:00',text:gap+' m from start'}
     return {title:'Due 03:00 · '+(recalled(s)?'Outside':'Inside')+' 900 m',text:gap+' m from start'}
   }

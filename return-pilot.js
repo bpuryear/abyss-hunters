@@ -20,7 +20,12 @@ export function pilotTimes(t){
 
 export function transferPilot(s){
   const b=s.battle,t=b.traffic,g=b.convoy
-  if(!b.ocean111||!g.splitAt||g.arrivedAt!==s.time||b.transfer||t.main.hold===t.alternate.hold)return ''
+  if(!b.ocean111||!g.splitAt||b.transfer||b.missedPilot||t.main.hold===t.alternate.hold)return ''
+  if(b.ocean112&&b.duty&&s.time>g.pilotAt&&(!g.arrivedAt||g.arrivedAt>g.pilotAt)){
+    b.missedPilot={time:s.time,message:'Fjord late · Pilot stays · '+pilotTimes(t)}
+    return b.missedPilot.message
+  }
+  if(g.arrivedAt!==s.time)return ''
   // Honor a clearance already in progress on arrival.
   if(b.plan.seconds)return ''
   assign(s,t.main.hold!==12)

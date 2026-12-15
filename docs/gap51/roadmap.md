@@ -2,6 +2,8 @@
 
 Read the [current decision page](brief.md) first. The entries below are historical proposals, in reverse release order. The original 0.51 assessment follows them.
 
+**0.112 · [Sealed watch](watch.md)**. Full patrols confirm a second assignment. The early switch dominates fresh departures. Keep separate results for battles.
+
 **0.111 · [Return pilot](return.md)**. Which passage remains within reach depends on the crew and route. Neither route worked in seven of 21 managed cases.
 
 **0.110 · [Open ocean convoy](sailing.md)**. Independent schedules change arrival times. The seven-speed forecast found no strict ranking reversal. Test a competing commitment next.

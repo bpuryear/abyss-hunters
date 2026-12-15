@@ -1,10 +1,10 @@
 # Where Abyss loses the captain
 
-**Rebuild the default patrol around a decision that changes halfway through.** A new player can run the same assignment repeatedly without seeing the strongest parts of Abyss. The [new pilot transfer](return.md) gave six departures where only staying worked and four where only switching worked under a scripted repair policy. Seven left both routes out of reach. These were navigation checks. A full mission win still needs separate proof.
+**The hardest gap is still replayability.** [Sealed watch](watch.md) adds another assignment to the main planner. A short rule won 380 of 384 fresh watch departures. Score the standard battle separately. Earlier [repair trials](return.md) measured which passages remained physically accessible during a battle, without finishing its main assignment.
 
 ## Three findings that change the plan
 
-1. **The opening repeats.** The title button starts Open ocean 1987. Even when the planner varies the seed, [96 of 96 fresh starts](../evidence/core111/openings.json) named Petrel. The [earlier automated comparison](current.md) found median times of 01:12 to the first objective and 17:02 to finish among successful assisted runs. Those are simulated times. Measure real waiting at the keyboard separately.
+1. **One new obligation leaves the main battle repetitive.** [64 of 96 planner starts](../evidence/core112/openings.json) still named Petrel. The other 32 used a watch assignment. The title shortcut starts the same #1987 battle every time. Test whether a new player finds the alternative and voluntarily starts another patrol.
 2. **A repeatable answer can masquerade as depth.** Port schedules reversed the only successful standard route in [18 of 96 paired departures](exchange.md). Yet taking the larger displayed margin won all 96 playable departures. Further changes to the countdown have low priority.
 3. **A crew choice changes the boat. Its effect on success remains open.** A dry boat and a third kit were competing outcomes in [Crew drill](crew.md). In [five full follow-ups](after.md), three crews kept the boat afloat to the deadline. All five failed the assignment. None spent the extra kit.
 
@@ -12,7 +12,7 @@
 
 | Priority | Reference and current gap | Next playable change | Proposed acceptance test |
 |---|---|---|---|
-| 1 · Default patrol | [Cold Waters](cold-waters.md) reviews describe variation in obligations, conditions and cast. Abyss changes positions more readily than objectives. | Vary the primary obligation. Keep the new pilot transfer and measure how often players can still act on it after finishing the assignment. Preserve #1987 as a repeatable control. | On 96 matched departures, require at least ten unique successes for each of two competing commitments. Measure completion and safe return together. Record automation and idle time. |
+| 1 · Default patrol | [Cold Waters](cold-waters.md) reviews describe variation in obligations, conditions and cast. Abyss changes positions more readily than objectives. | Vary the primary obligation within the battle itself. Count complete returns after the player has met it. Preserve #1987 as a repeatable control and keep watch patrols in their own results table. | On 96 matched departures, require at least ten unique successes for each of two competing commitments. Measure completion and safe return together. Record automation and idle time. |
 | 2 · World and crew | [Sea Power](sea-power.md) places autonomous activity beside player orders. The port now responds to a civilian arrival. Damage can remove both choices before the pilot moves. | Fjord can now cause a pilot transfer. A damaged drive erased both routes in the recorded playthrough. Give an early warning when delaying crew work will cost the return passage. | Change one obligation with initial positions and weather fixed. Show different arrival and passage occupancy times. Reject a single displayed-number rule that still solves every case. |
 | 3 · Command screen | [Sea Power’s map and context views](interface.md) preserve orientation. In Abyss, reading K stops time and leaving the fixed formation view discards framing. | Make inspection temporary. Return to the previous camera, scale, selected ship and time rate. Give each interruption a reason and one return action. | On 1280 × 720 and 1920 × 1080, restore the camera anchor within two pixels where visible, with unchanged orders. Ask ten new players to explain the change. Require eight correct answers unaided. |
 | 4 · Scale, water and sound | [Six internal readers](water.md) mistook a one-knot ship for a stopped ship. The [world study](world.md) explains why long chart distances still look short outside. | Compare the fixed view with a reversible closer look. Make hull contact, machinery tone and relative motion agree. Give the same information to players with audio off. | Require eight of ten first-time players to distinguish stopped, slow and moving traffic within 15 seconds. Record frame times on the target Mac before increasing scene detail. |
@@ -25,6 +25,8 @@ Keep one boat under the player's command, a measured chart, the visible ocean, p
 Combat feel and encounter variety remain central unresolved gaps. A polished log cannot establish the quality of a complete battle. Compare whether players understand what happened, feel responsible for their decisions and voluntarily start another patrol. Track each failure separately.
 
 ## Try the evidence
+
+- **Plan battle → Gale · Watch #15 → North → Auto.** Compare the [initial plan](../evidence/core112/plan.jpg) with the [final mission record](../evidence/core112/result.jpg). Explain why the required hold changed.
 
 - **Plan battle → #1 → Auto.** Compare the [conditional forecast](../evidence/core111/pending.jpg) and the [actual transfer](../evidence/core111/event.jpg). Check whether either passage is still reachable.
 

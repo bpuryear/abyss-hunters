@@ -5,7 +5,7 @@ const mode=process.argv[2]||'ocean'
 const openings={}
 for(let seed=1;seed<=96;seed++){
   const s=startEncounter(seed,false,0,true,mode)
-  const name=s.contacts.find(v=>v.id===s.battle.assigned)?.name??'Unknown'
+  const name=s.battle.duty?.mode??s.contacts.find(v=>v.id===s.battle.assigned)?.name??'Unknown'
   const group=openings[name]??={starts:0,ongoingAt180:0}
   group.starts++
   while(!s.result&&s.time<180)step(s)

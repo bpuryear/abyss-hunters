@@ -20,9 +20,10 @@ export const watches=[
   {name:'Extra stores',kits:3,seconds:30}
 ]
 export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=false,helm){
-  const duty=['relief','recall','sealed','berth','queue','slot','exchange'].includes(offshore)?offshore:null
+  const mixed=offshore==='ocean112'
+  const duty=mixed&&seed%3===0?'sealed':['relief','recall','sealed','berth','queue','slot','exchange'].includes(offshore)?offshore:null
   if(duty==='slot'||duty==='exchange'){outer=false;helm='auto'}
-  if(duty)offshore='crossing'
+  if(duty&&!mixed)offshore='crossing'
   const s=prepareCrossing(sortie(newTheatre(seed,2),0))
   // Only planned encounters vary the opening. Existing journals and the
   // introductory scenario must retain their original event clock.
@@ -32,14 +33,15 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
   }
   if(offshore){
     spreadFleet(s)
-    const open=offshore==='ocean111'||offshore==='ocean110'
+    if(mixed)s.battle.ocean112=true
+    const open=mixed||offshore==='ocean111'||offshore==='ocean110'
     const crossing=open||['crossing','crossing80','crossing75'].includes(offshore)
     if(offshore==='ocean'||offshore==='ocean41'||crossing){
       openOcean(s,offshore==='ocean41')
       if(crossing){
         enableCrossing(s,offshore==='crossing75')
         if(open){
-          if(offshore==='ocean111')postPilot(s,seed)
+          if(mixed||offshore==='ocean111')postPilot(s,seed)
           s.battle.ocean110=true
           s.battle.convoy.pilotAt=seed%2?660:1020
         }
@@ -77,5 +79,5 @@ export function planFor(seed,ocean=false,departure){
   const route=departure&&forecast(s)
   const opening=departure?{guided:s.battle.guided,speed:s.targetSpeed,entry:route.arrival,conflict:transitConflict(s,route.arrival),points:route.points}:undefined
   const {main,alternate,closes,opens}=s.battle.traffic
-  return {seed,opening,pilotAt:s.battle.convoy?.pilotAt,weather:s.battle.weather,main,alternate,closes,opens,deadline:s.deadline}
+  return {seed,opening,...(s.battle.ocean112&&s.battle.duty?{watch:true}:{}),pilotAt:s.battle.convoy?.pilotAt,weather:s.battle.weather,main,alternate,closes,opens,deadline:s.deadline}
 }
