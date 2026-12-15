@@ -1,0 +1,78 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "cd685a1c8061469f62462aaf6d6f41c7f80c3da421acd2d51fe584b66b3ddbd3",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "initial",
+    "stress",
+    "left",
+    "leak",
+    "pumps",
+    "live"
+  ],
+  "errors": [],
+  "initial": {
+    "clock": "00:00 / 22:00",
+    "depth": "38 m",
+    "stress": "Clear 178m\nLimit 165m\nStress 0%",
+    "reading": "BOAT SOUNDS\nPaused\n←\n×\nMix\nHull\nDrive\nWater\nHull\nQuiet · 0% stress\nLeaks\nNone\nMachinery\n9 kn · Pumps off\nWater\n38 m deep · 178 m clear",
+    "topOverflow": 0,
+    "bounds": [
+      666,
+      252.609375,
+      318,
+      294.390625,
+      0,
+      0
+    ]
+  },
+  "stress": {
+    "clock": "03:12 / 22:00",
+    "depth": "195 m",
+    "stress": "Clear 22m\nLimit 165m\nStress 56%",
+    "reading": "BOAT SOUNDS\nPaused\n←\n×\nMix\nHull\nDrive\nWater\nHull\nCreaking · 56% stress\nLeaks\nNone\nMachinery\nStopped · Pumps off\nWater\n195 m deep · 22 m clear",
+    "topOverflow": 0,
+    "bounds": [
+      666,
+      252.609375,
+      318,
+      294.390625,
+      0,
+      0
+    ]
+  },
+  "leak": {
+    "clock": "04:24 / 22:00",
+    "depth": "195 m",
+    "stress": "Clear 24m\nLimit 160m\nStress 100%",
+    "reading": "BOAT SOUNDS\nPaused\n←\n×\nMix\nHull\nDrive\nWater\nHull\nStraining · 100% stress\nLeaks\nHelm\nMachinery\nStopped · Pumps off\nWater\n195 m deep · 24 m clear",
+    "topOverflow": 0,
+    "bounds": [
+      666,
+      206.609375,
+      318,
+      340.390625,
+      0,
+      0
+    ]
+  },
+  "pumps": {
+    "clock": "05:28 / 22:00",
+    "depth": "131 m",
+    "stress": "Clear 88m\nLimit 158m\nStress 43%",
+    "reading": "BOAT SOUNDS\nPaused\n←\n×\nMix\nHull\nDrive\nWater\nHull\nCreaking · 43% stress\nLeaks\nHelm\nMachinery\nStopped · Pumps on\nWater\n131 m deep · 88 m clear",
+    "topOverflow": 0,
+    "bounds": [
+      666,
+      252.609375,
+      318,
+      294.390625,
+      0,
+      0
+    ]
+  },
+  "passed": true
+}

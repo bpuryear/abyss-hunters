@@ -1,3 +1,4 @@
+import {mountListening} from './listening.js'
 import {seaBrief} from './sea-brief.js'
 import {rememberInspection,restoredInspection} from './inspection-save.js'
 import {showAngle} from './view-angle.js'
@@ -116,6 +117,26 @@ let front=checkpoint.front??newFront()
 let port,pending
 try{port=decodeDock(localStorage.getItem(dockKey))}catch{port=null}
 let prefs={volume:.65,muted:false,assist:true,convoyStops:true,followHits:true,scale:100,stats:false,...read('options')}
+let listening=false,listenFocus='mix'
+const listenButton=act('listen')
+const showListening=mountListening($('stage'),focus=>{
+  listenFocus=focus
+  updateListening()
+},()=>toggleListening(false),()=>refresh())
+function updateListening(){
+  const available=!!s?.battle?.pressure&&!s.result&&!station&&!inWake()&&!photo
+  if(!available){listening=false;listenFocus='mix'}
+  listenButton.hidden=!available
+  listenButton.setAttribute('aria-expanded',String(listening))
+  showListening(s,listening,listenFocus,paused,prefs.muted||!prefs.volume)
+}
+function toggleListening(open){
+  listening=open
+  if(!open)listenFocus='mix'
+  refresh()
+  if(listening)$('listening').querySelector('[data-listen='+listenFocus+']').focus({preventScroll:true})
+  else listenButton.focus({preventScroll:true})
+}
 let seaRequest
 let s,paused=false,rate=1,sound,render,external=false,acc=0,last=performance.now()
 prefs.quality=qualityFor(prefs)
@@ -123,6 +144,7 @@ delete prefs.eco
 delete prefs.nativeWater
 const meter=frameMeter(),adaptive=adaptiveScale()
 function options(){
+  if(listening)updateListening()
   meter.reset()
   document.documentElement.style.fontSize=16*prefs.scale/100+'px'
   act('mute').innerHTML='<i data-lucide="'+(prefs.muted?'volume-x':'volume-2')+'"></i>'
@@ -161,7 +183,7 @@ menu.addEventListener('focusout',e=>{if(!menu.contains(e.relatedTarget))describe
 function home(){
   seaRequest=null
   releaseModel()
-  s=null;panel.close();$('game').hidden=true;$('home').hidden=false
+  s=null;listening=false;listenFocus='mix';panel.close();$('game').hidden=true;$('home').hidden=false
   const slot=loadBattle(),resume=act('continueBattle')
   resume.hidden=!slot.state&&!slot.invalid
   resume.textContent=slot.state?(slot.recovered?'Recover battle':'Continue battle')+' · '+clock(slot.state.time):'Battle save unavailable'
@@ -515,7 +537,7 @@ function steer(point){
 const pairButton=act('pair')
 const map=chart($('map'),steer,chartSelection,()=>plotting,paired=>{
   if(pairButton.getAttribute('aria-pressed')!==String(paired))pairButton.setAttribute('aria-pressed',String(paired))
-},$('chartReading'))
+},$('chartReading'),$('listening'))
 function view(useSea,keepPlot=false){
   const prior=document.activeElement
   const switching=external!==useSea
@@ -574,6 +596,7 @@ function cancelSeek(){
 const recentCourse=[]
 let review=[],pilotCase=null
 function start(state,restored=null){
+  listening=false;listenFocus='mix'
   pilotCase=null
   formation=false
   chartOrigin=formationOrigin=null
@@ -793,6 +816,7 @@ function refresh(){
     direct()
     renderWatch(s,$,act,director,focusId)
   }
+  updateListening()
   act('watchHistory').hidden=!s.single||!(external||$('game').classList.contains('folded'))
   act('damage').hidden=!s.single
   const support=s.single&&supportReadout(s,review)
@@ -1611,6 +1635,7 @@ function acceptPilot(key){
   refresh()
 }
 const actions={
+  listen:()=>toggleListening(!listening),
   northSlot:()=>acceptPilot('northSlot'),
   outerSlot:()=>acceptPilot('outerSlot'),
   helmSize:()=>{
@@ -2446,6 +2471,11 @@ document.onkeydown=e=>{
     if(['Escape','KeyP'].includes(e.code)){e.preventDefault();setPhoto(false)}
     return
   }
+  if((e.code==='KeyU'&&!listenButton.hidden)||(listening&&e.code==='Escape')){
+    e.preventDefault()
+    actions.listen()
+    return
+  }
   // Never let a read-only shortcut fall through to an immediate divert or booking.
   if(e.code==='KeyQ'&&!e.shiftKey&&s.single&&!plotting&&!s.repairing&&
     needsPassageReview(s)&&!isPilot(s.battle.duty)&&!e.target.closest('select,textarea,input,[contenteditable]')){
@@ -2530,6 +2560,7 @@ function tick(){
   if(s.battle?.cue)sound.cue(s.battle.cue)
   if(s.single&&s.battle.secured===s.time)sound.cue('secured')
   if(s.result){
+    updateListening()
     sound.cue(s.result)
     summary()
     return
@@ -2647,7 +2678,7 @@ function frame(now){
   const live=sheet&&sheet.dataset.live==='true'
   const held=panel.open&&!live
   if(held&&drill)document.hidden?drill.hold():drill.advance(now)
-  sound?.update(s,!s||paused||held||!!seaRequest?.opening,prefs.muted?0:prefs.volume)
+  sound?.update(s,!s||paused||held||!!seaRequest?.opening,prefs.muted?0:prefs.volume,listening&&!panel.open?listenFocus:'mix')
   if(s){
     if(!paused&&!held&&advanceClock(dt,live)){
       refresh()

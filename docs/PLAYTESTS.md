@@ -2030,3 +2030,7 @@ A second simulation probe used 128 new Sealed starts. Among 62 eligible, the var
 ## 0.160 · Civilian motion in current
 
 [Movement and desktop evidence](gap51/surface160.md). 792 tests passed including 15 focused checks. Production and offline builds succeeded. Chromium restored exact ship readings at [1280 × 720](evidence/core160/ui/report.json) and [1440 × 900](evidence/core160/wide/report.json). Both passed overflow checks after two layout revisions. Standalone ran with no external requests or script errors. All 144 revised synthetic movement trials finished inside the lateral tolerance. Minimum pair separation decreased in yield trials. No target Mac or human blind evaluation.
+
+## 0.161 · Listening to the boat
+
+[Sound and control evidence](gap51/listening161.md). All 795 tests passed. Production build and standalone passed with zero external requests and no script errors in the standalone check. Chromium compared 0.160 against 0.161 at [1152 × 720](evidence/core161/ui/narrow.json), [1280 × 720](evidence/core161/ui/report.json) and [1440 × 900](evidence/core161/ui/wide.json). Clock, depth, clearance, limit and stress matched at all four checkpoints. The narrow toolbar initially overflowed by 39 pixels. All three widths passed after adjustment. Dialog visibility, docking, mix selection, leak and pump captions passed. Human listening and M2 performance remain unverified.

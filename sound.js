@@ -1,3 +1,4 @@
+import {hullAudio} from './hull-audio.js'
 import {roughWater} from './rough-water.js'
 import {crewCue} from './crew-audio.js'
 // All voices are synthesized locally. Schedule against audio time so a fast
@@ -38,6 +39,14 @@ export function createSound() {
   }
   const bed = gain(master)
   const events = gain(master)
+  // Monitoring changes the boat ambience only. Radio, crew and alerts
+  // bypass these channels. Unity needs no automation in the normal mix.
+  const machinery = gain(bed,1)
+  const outside = gain(bed,1)
+  const interior = gain(bed,1)
+  const hullEvents = gain(events,1)
+  let monitor='mix'
+
   function pan(out, position) {
     const node = ctx.createStereoPanner()
     node.pan.value = position
@@ -74,8 +83,8 @@ export function createSound() {
   }
 
   // Independent swell on each side, narrower and darker below the surface.
-  const weather = gain(bed)
-  const water = gain(bed)
+  const weather = gain(outside)
+  const water = gain(outside)
   for (const side of [-1, 1]) {
     const wash = gain(pan(weather, side * .82), .7)
     pulse(wash.gain, side > 0 ? .105 : .13, .28)
@@ -90,7 +99,7 @@ export function createSound() {
   // The stereo field follows the cutaway's left-to-right room order.
   // Keep each loop running out of phase so reopening never restarts a sample.
   const leaks = ['drive','helm','trim'].map((key,i)=>{
-    const inlet = gain(pan(bed,(i-1)*.62))
+    const inlet = gain(pan(interior,(i-1)*.62))
     const spray = gain(inlet,.8)
     pulse(spray.gain,.61+i*.22,.16)
     pulse(spray.gain,3.8+i*.63,.085)
@@ -102,17 +111,17 @@ export function createSound() {
     return {key,level:inlet.gain}
   })
 
-  const pump = gain(bed)
+  const pump = gain(interior)
   const stroke = gain(pan(pump,-.28),.6)
   pulse(stroke.gain,2.35,.36)
   osc(stroke,86,'triangle').start()
   hiss(gain(stroke,4),510,2,1.4)
   const motion=depthMotion()
-  const trim=gain(bed)
+  const trim=gain(interior)
   const valve=hiss(trim,510,2.1,4.25)
   const whirr=osc(gain(trim,.064),148,'triangle')
   whirr.start()
-  const drive = gain(bed)
+  const drive = gain(machinery)
   const motor = gain(drive, .78)
   // Modulate audible motor harmonics instead of sending a subsonic tone to the speakers.
   const rotor = osc(gain(motor.gain, .18), 1)
@@ -125,7 +134,7 @@ export function createSound() {
   const flow = gain(drive, 5)
   rotor.connect(gain(flow.gain, .55))
   const rush = hiss(flow, 340, 1.6, 2.54)
-  const fan = gain(bed, .013)
+  const fan = gain(machinery, .013)
   osc(fan, 99.6).start()
   osc(gain(fan, .46), 150.4).start()
   pulse(fan.gain, .23, .003)
@@ -219,12 +228,13 @@ export function createSound() {
     }
   }
 
+  const hullLayer=hullAudio({ctx,events,gain,pan,osc,hiss,note,burst})
   let previous, nextCreak = 6, nextDamage = 0, nextReport = 0
   const reported = new Set()
   // Only update() schedules these continuous gains. Their exponential
   // approach continues between frames. One-shot voices own separate ramps.
   const targets = new WeakMap()
-  function update(s, paused, volume = .65) {
+  function update(s, paused, volume = .65, focus = 'mix') {
     const t = ctx.currentTime
     function fade(param, value, tau = .45) {
       const last = targets.get(param)
@@ -238,6 +248,16 @@ export function createSound() {
     fade(master.gain, document.hidden ? 0 : volume, .035)
     fade(bed.gain, paused ? .17 : 1, .14)
     fade(events.gain, paused ? 0 : 1, .04)
+    const channel=focus==='drive'||focus==='water'||focus==='hull'?focus:'mix'
+    const hullLevel=channel==='mix'?1:channel==='hull'?1.2:.27
+    if(channel!==monitor){
+      monitor=channel
+      fade(interior.gain,hullLevel,.11)
+      fade(hullEvents.gain,hullLevel,.11)
+      fade(machinery.gain,channel==='mix'?1:channel==='drive'?1.2:.27,.11)
+      fade(outside.gain,channel==='mix'?1:channel==='water'?1.2:.27,.11)
+    }
+    hullLayer(s,paused,hullLevel)
     fade(pump.gain,s?.battle?.pumping&&!paused ? .094 : 0,.13)
     const vertical=motion(s,paused)
     fade(trim.gain,vertical ? .19 : 0,vertical ? .24 : .085)
@@ -271,7 +291,11 @@ export function createSound() {
       reported.clear()
       nextCreak = t + 6
     }
-    if (previous && s.hull < previous.hull && t >= nextDamage) {
+    // Pressure and keel contact have their own sounds. A compressed
+    // frame can span both a scrape and the subsequent release.
+    const pressure=s.battle?.pressure
+    const wear=pressure&&(pressure.grounded||pressure.load===1||s.depth>=15)
+    if (previous && !wear && s.hull < previous.hull && t >= nextDamage) {
       nextDamage = t + 3
       burst(events, 256, 2, 1.7)
       note(events, 132, .33, 0, 1.4, 38)
@@ -280,7 +304,7 @@ export function createSound() {
     if (t >= nextCreak) {
       const moving = vertical!==0
       nextCreak = t + (moving ? 4 : 17) + Math.random() * 12
-      const hull = pan(events, Math.random() * 1.5 - .75)
+      const hull = pan(hullEvents, Math.random() * 1.5 - .75)
       const hz = 140 + Math.random() * 100
       const strength = .015 + Math.min(.03, s.depth / 7000)
       burst(hull, 480, strength * 3, .32)

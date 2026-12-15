@@ -1,0 +1,36 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "7c5d29a1f3d0aef4a2bc73c44417eb167befabbcd4e9e368ab1bbdd9b6058caf",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "initial",
+    "stress",
+    "leak",
+    "pumps"
+  ],
+  "errors": [],
+  "initial": {
+    "clock": "00:00 / 22:00",
+    "depth": "38 m",
+    "stress": "Clear 178m\nLimit 165m\nStress 0%"
+  },
+  "stress": {
+    "clock": "03:12 / 22:00",
+    "depth": "195 m",
+    "stress": "Clear 22m\nLimit 165m\nStress 56%"
+  },
+  "leak": {
+    "clock": "04:24 / 22:00",
+    "depth": "195 m",
+    "stress": "Clear 24m\nLimit 160m\nStress 100%"
+  },
+  "pumps": {
+    "clock": "05:28 / 22:00",
+    "depth": "131 m",
+    "stress": "Clear 88m\nLimit 158m\nStress 43%"
+  },
+  "passed": true
+}

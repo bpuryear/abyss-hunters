@@ -1,5 +1,7 @@
 # Open risks
 
+- 0.161 monitors Sable only in pressure-enabled Open ocean sessions. Captions describe current conditions. Brief events between frames at high compression may be missed. The panel can obscure chart symbols on either side. Use the arrow or U. Audio recognition and comfort on real speakers remain unverified.
+
 - 0.160 adds surface flow to the three civilian convoy members in ordinary Open ocean starts. Anchoring, port and traffic holds cancel drift during braking. Currents are spatially uniform. Other ships still have their previous movement rules. The ground marker is an instantaneous reading, not a route prediction.
 
 - 0.159 local strain uses three functional bays on Sable. The pressure load concentrates on Helm for this fictional hull. Damage forecasts assume current orders and exclude new external incidents. Repairs leave residual strain. No verification of sustained target-hardware frame rates.

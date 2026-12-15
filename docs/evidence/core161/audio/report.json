@@ -1,0 +1,570 @@
+{
+  "reference": "fdac9f4",
+  "browser": "156.0.8078.79",
+  "sr": 44100,
+  "duration": 16,
+  "seed": 161,
+  "sequence": "0–2 s calm, 2–8 s pressure building to damage, 8–12 s grounding, 12–14 s paused, 14–16 s muted. Constant thrust and depth to isolate hull response. Instantaneous synthetic state changes.",
+  "units": "Linear full-scale samples. RMS and absolute peak over both channels. Tail is final 250 ms of a window.",
+  "sources": {
+    "previous": "2314084230bad7fdbdaed32bc701af6f5a1c5d6e6fd49920c248268f88537fd5",
+    "current": "3900aaeff989563999f774c44cbde138cbb6caccd416d7adfa6af2478a308fb6"
+  },
+  "runs": [
+    {
+      "fps": 30,
+      "rows": {
+        "mix": {
+          "calm": {
+            "rms": 0.050097,
+            "left": 0.05014261,
+            "right": 0.05005135,
+            "peak": 0.23783861,
+            "previous": 0.050097,
+            "deltaPrevious": 0,
+            "deltaCalm": 0,
+            "deltaMix": 0,
+            "tail": 0.06384596
+          },
+          "pressure": {
+            "rms": 0.06571751,
+            "left": 0.06514814,
+            "right": 0.06628198,
+            "peak": 0.27418363,
+            "previous": 0.06383493,
+            "deltaPrevious": 0.01466316,
+            "deltaCalm": 0.01466316,
+            "deltaMix": 0,
+            "tail": 0.06212154
+          },
+          "damage": {
+            "rms": 0.06708172,
+            "left": 0.06910184,
+            "right": 0.06499885,
+            "peak": 0.28367987,
+            "previous": 0.08222884,
+            "deltaPrevious": 0.05823435,
+            "deltaCalm": 0.02380126,
+            "deltaMix": 0,
+            "tail": 0.0705993
+          },
+          "grounding": {
+            "rms": 0.06176396,
+            "left": 0.06373134,
+            "right": 0.05973182,
+            "peak": 0.40123329,
+            "previous": 0.06738136,
+            "deltaPrevious": 0.04405998,
+            "deltaCalm": 0.02371924,
+            "deltaMix": 0,
+            "tail": 0.06321315
+          },
+          "pause": {
+            "rms": 0.01426253,
+            "left": 0.01427951,
+            "right": 0.01424553,
+            "peak": 0.13740636,
+            "previous": 0.01406302,
+            "deltaPrevious": 0.00246527,
+            "deltaCalm": 0.00246527,
+            "deltaMix": 0,
+            "tail": 0.00937408
+          },
+          "mute": {
+            "rms": 0.0018447,
+            "left": 0.0016842,
+            "right": 0.00199232,
+            "peak": 0.03568568,
+            "previous": 0.00815033,
+            "deltaPrevious": 0.00817632,
+            "deltaCalm": 0.00118634,
+            "deltaMix": 0,
+            "tail": 0
+          }
+        },
+        "hull": {
+          "calm": {
+            "rms": 0.01370029,
+            "left": 0.01371062,
+            "right": 0.01368995,
+            "peak": 0.06421643,
+            "previous": 0.050097,
+            "deltaPrevious": 0.03642634,
+            "deltaCalm": 0.03642634,
+            "deltaMix": 0.03642634,
+            "tail": 0.01723841
+          },
+          "pressure": {
+            "rms": 0.02481996,
+            "left": 0.02323126,
+            "right": 0.02631291,
+            "peak": 0.23871586,
+            "previous": 0.06383493,
+            "deltaPrevious": 0.04955626,
+            "deltaCalm": 0.04955626,
+            "deltaMix": 0.04664651,
+            "tail": 0.01818985
+          },
+          "damage": {
+            "rms": 0.03266362,
+            "left": 0.03615827,
+            "right": 0.02874723,
+            "peak": 0.22225799,
+            "previous": 0.08222884,
+            "deltaPrevious": 0.07549192,
+            "deltaCalm": 0.05361585,
+            "deltaMix": 0.04595783,
+            "tail": 0.03874928
+          },
+          "grounding": {
+            "rms": 0.03263637,
+            "left": 0.03310185,
+            "right": 0.03216415,
+            "peak": 0.35302463,
+            "previous": 0.06738136,
+            "deltaPrevious": 0.06177481,
+            "deltaCalm": 0.04942466,
+            "deltaMix": 0.04131821,
+            "tail": 0.03370409
+          },
+          "pause": {
+            "rms": 0.00479905,
+            "left": 0.00502017,
+            "right": 0.00456723,
+            "peak": 0.09282474,
+            "previous": 0.01406302,
+            "deltaPrevious": 0.01070122,
+            "deltaCalm": 0.01070122,
+            "deltaMix": 0.01028087,
+            "tail": 0.002531
+          },
+          "mute": {
+            "rms": 0.00145935,
+            "left": 0.00111741,
+            "right": 0.00173517,
+            "peak": 0.03859432,
+            "previous": 0.00815033,
+            "deltaPrevious": 0.00838079,
+            "deltaCalm": 0.00182431,
+            "deltaMix": 0.00111104,
+            "tail": 0
+          }
+        },
+        "drive": {
+          "calm": {
+            "rms": 0.0358565,
+            "left": 0.03571317,
+            "right": 0.03599926,
+            "peak": 0.16783296,
+            "previous": 0.050097,
+            "deltaPrevious": 0.03005113,
+            "deltaCalm": 0.03005113,
+            "deltaMix": 0.03005113,
+            "tail": 0.0456612
+          },
+          "pressure": {
+            "rms": 0.04275284,
+            "left": 0.04271332,
+            "right": 0.04279233,
+            "peak": 0.16982315,
+            "previous": 0.06383493,
+            "deltaPrevious": 0.04061189,
+            "deltaCalm": 0.04061189,
+            "deltaMix": 0.04220626,
+            "tail": 0.04100662
+          },
+          "damage": {
+            "rms": 0.04313279,
+            "left": 0.04330852,
+            "right": 0.04295634,
+            "peak": 0.18293092,
+            "previous": 0.08222884,
+            "deltaPrevious": 0.06651145,
+            "deltaCalm": 0.04032474,
+            "deltaMix": 0.04300088,
+            "tail": 0.04470647
+          },
+          "grounding": {
+            "rms": 0.04276838,
+            "left": 0.04294406,
+            "right": 0.04259196,
+            "peak": 0.17640573,
+            "previous": 0.06738136,
+            "deltaPrevious": 0.05039975,
+            "deltaCalm": 0.03401457,
+            "deltaMix": 0.03807402,
+            "tail": 0.04461069
+          },
+          "pause": {
+            "rms": 0.01103096,
+            "left": 0.01100277,
+            "right": 0.01105908,
+            "peak": 0.0879939,
+            "previous": 0.01406302,
+            "deltaPrevious": 0.00832804,
+            "deltaCalm": 0.00832804,
+            "deltaMix": 0.00846125,
+            "tail": 0.00738369
+          },
+          "mute": {
+            "rms": 0.00113436,
+            "left": 0.00113184,
+            "right": 0.00113687,
+            "peak": 0.01942841,
+            "previous": 0.00815033,
+            "deltaPrevious": 0.00805998,
+            "deltaCalm": 0.00086362,
+            "deltaMix": 0.00126298,
+            "tail": 0
+          }
+        },
+        "water": {
+          "calm": {
+            "rms": 0.04965789,
+            "left": 0.05019109,
+            "right": 0.0491189,
+            "peak": 0.24525478,
+            "previous": 0.050097,
+            "deltaPrevious": 0.02187082,
+            "deltaCalm": 0.02187082,
+            "deltaMix": 0.02187082,
+            "tail": 0.06219565
+          },
+          "pressure": {
+            "rms": 0.06637781,
+            "left": 0.06614577,
+            "right": 0.06660904,
+            "peak": 0.28067237,
+            "previous": 0.06383493,
+            "deltaPrevious": 0.02717519,
+            "deltaCalm": 0.02717519,
+            "deltaMix": 0.02862804,
+            "tail": 0.06485276
+          },
+          "damage": {
+            "rms": 0.0647367,
+            "left": 0.06608728,
+            "right": 0.06335733,
+            "peak": 0.2997663,
+            "previous": 0.08222884,
+            "deltaPrevious": 0.05988163,
+            "deltaCalm": 0.02795981,
+            "deltaMix": 0.0315755,
+            "tail": 0.06325661
+          },
+          "grounding": {
+            "rms": 0.05545388,
+            "left": 0.0586576,
+            "right": 0.05205335,
+            "peak": 0.25980201,
+            "previous": 0.06738136,
+            "deltaPrevious": 0.04554065,
+            "deltaCalm": 0.02680929,
+            "deltaMix": 0.03132851,
+            "tail": 0.05209708
+          },
+          "pause": {
+            "rms": 0.0134533,
+            "left": 0.0135123,
+            "right": 0.01339404,
+            "peak": 0.13097075,
+            "previous": 0.01406302,
+            "deltaPrevious": 0.00690253,
+            "deltaCalm": 0.00690253,
+            "deltaMix": 0.00712557,
+            "tail": 0.00909355
+          },
+          "mute": {
+            "rms": 0.00143289,
+            "left": 0.00141558,
+            "right": 0.00144999,
+            "peak": 0.0291457,
+            "previous": 0.00815033,
+            "deltaPrevious": 0.00802307,
+            "deltaCalm": 0.00080668,
+            "deltaMix": 0.00100335,
+            "tail": 0
+          }
+        }
+      }
+    },
+    {
+      "fps": 60,
+      "rows": {
+        "mix": {
+          "calm": {
+            "rms": 0.05009698,
+            "left": 0.0501426,
+            "right": 0.05005132,
+            "peak": 0.2378412,
+            "previous": 0.05009698,
+            "deltaPrevious": 0,
+            "deltaCalm": 0,
+            "deltaMix": 0,
+            "tail": 0.06384589
+          },
+          "pressure": {
+            "rms": 0.06564024,
+            "left": 0.0651623,
+            "right": 0.06611472,
+            "peak": 0.2694506,
+            "previous": 0.0638349,
+            "deltaPrevious": 0.01466338,
+            "deltaCalm": 0.01466338,
+            "deltaMix": 0,
+            "tail": 0.06210459
+          },
+          "damage": {
+            "rms": 0.06711824,
+            "left": 0.06899761,
+            "right": 0.06518471,
+            "peak": 0.2769435,
+            "previous": 0.08222885,
+            "deltaPrevious": 0.05793709,
+            "deltaCalm": 0.02379801,
+            "deltaMix": 0,
+            "tail": 0.06864519
+          },
+          "grounding": {
+            "rms": 0.0615997,
+            "left": 0.06344999,
+            "right": 0.05969209,
+            "peak": 0.3611826,
+            "previous": 0.06738134,
+            "deltaPrevious": 0.04367239,
+            "deltaCalm": 0.02389762,
+            "deltaMix": 0,
+            "tail": 0.06174827
+          },
+          "pause": {
+            "rms": 0.01407118,
+            "left": 0.01405759,
+            "right": 0.01408475,
+            "peak": 0.13391364,
+            "previous": 0.01406301,
+            "deltaPrevious": 0.00041283,
+            "deltaCalm": 0.00041283,
+            "deltaMix": 0,
+            "tail": 0.00937405
+          },
+          "mute": {
+            "rms": 0.00184471,
+            "left": 0.0016842,
+            "right": 0.00199232,
+            "peak": 0.03568575,
+            "previous": 0.00815033,
+            "deltaPrevious": 0.00817632,
+            "deltaCalm": 0.00118634,
+            "deltaMix": 0,
+            "tail": 0
+          }
+        },
+        "hull": {
+          "calm": {
+            "rms": 0.01370028,
+            "left": 0.01371061,
+            "right": 0.01368994,
+            "peak": 0.06421713,
+            "previous": 0.05009698,
+            "deltaPrevious": 0.03642633,
+            "deltaCalm": 0.03642633,
+            "deltaMix": 0.03642633,
+            "tail": 0.01723839
+          },
+          "pressure": {
+            "rms": 0.02475379,
+            "left": 0.02324417,
+            "right": 0.02617648,
+            "peak": 0.23409696,
+            "previous": 0.0638349,
+            "deltaPrevious": 0.04964598,
+            "deltaCalm": 0.04964598,
+            "deltaMix": 0.04666237,
+            "tail": 0.0178923
+          },
+          "damage": {
+            "rms": 0.0326848,
+            "left": 0.03609179,
+            "right": 0.02887864,
+            "peak": 0.25214726,
+            "previous": 0.08222885,
+            "deltaPrevious": 0.07518706,
+            "deltaCalm": 0.05357215,
+            "deltaMix": 0.04594967,
+            "tail": 0.03541278
+          },
+          "grounding": {
+            "rms": 0.03268099,
+            "left": 0.033091,
+            "right": 0.03226576,
+            "peak": 0.32911402,
+            "previous": 0.06738134,
+            "deltaPrevious": 0.06166481,
+            "deltaCalm": 0.04980176,
+            "deltaMix": 0.04137307,
+            "tail": 0.03449417
+          },
+          "pause": {
+            "rms": 0.00383171,
+            "left": 0.00383885,
+            "right": 0.00382455,
+            "peak": 0.03599902,
+            "previous": 0.01406301,
+            "deltaPrevious": 0.01027541,
+            "deltaCalm": 0.01027541,
+            "deltaMix": 0.0102659,
+            "tail": 0.00253099
+          },
+          "mute": {
+            "rms": 0.00145936,
+            "left": 0.00111742,
+            "right": 0.00173517,
+            "peak": 0.03859434,
+            "previous": 0.00815033,
+            "deltaPrevious": 0.00838079,
+            "deltaCalm": 0.00182431,
+            "deltaMix": 0.00111104,
+            "tail": 0
+          }
+        },
+        "drive": {
+          "calm": {
+            "rms": 0.03585649,
+            "left": 0.03571317,
+            "right": 0.03599925,
+            "peak": 0.1678317,
+            "previous": 0.05009698,
+            "deltaPrevious": 0.03005113,
+            "deltaCalm": 0.03005113,
+            "deltaMix": 0.03005113,
+            "tail": 0.04566114
+          },
+          "pressure": {
+            "rms": 0.04276033,
+            "left": 0.0427239,
+            "right": 0.04279673,
+            "peak": 0.16982111,
+            "previous": 0.0638349,
+            "deltaPrevious": 0.04065353,
+            "deltaCalm": 0.04065353,
+            "deltaMix": 0.0420978,
+            "tail": 0.04101057
+          },
+          "damage": {
+            "rms": 0.04313064,
+            "left": 0.0432695,
+            "right": 0.04299133,
+            "peak": 0.18493576,
+            "previous": 0.08222885,
+            "deltaPrevious": 0.06642996,
+            "deltaCalm": 0.04030549,
+            "deltaMix": 0.04304834,
+            "tail": 0.04448311
+          },
+          "grounding": {
+            "rms": 0.0426926,
+            "left": 0.0428447,
+            "right": 0.04253996,
+            "peak": 0.17096265,
+            "previous": 0.06738134,
+            "deltaPrevious": 0.05029861,
+            "deltaCalm": 0.03403353,
+            "deltaMix": 0.03810964,
+            "tail": 0.04400678
+          },
+          "pause": {
+            "rms": 0.01100649,
+            "left": 0.01097943,
+            "right": 0.01103348,
+            "peak": 0.0865588,
+            "previous": 0.01406301,
+            "deltaPrevious": 0.00828771,
+            "deltaCalm": 0.00828771,
+            "deltaMix": 0.00831217,
+            "tail": 0.00738365
+          },
+          "mute": {
+            "rms": 0.00113436,
+            "left": 0.00113184,
+            "right": 0.00113687,
+            "peak": 0.01942856,
+            "previous": 0.00815033,
+            "deltaPrevious": 0.00805998,
+            "deltaCalm": 0.00086362,
+            "deltaMix": 0.00126299,
+            "tail": 0
+          }
+        },
+        "water": {
+          "calm": {
+            "rms": 0.04965788,
+            "left": 0.05019109,
+            "right": 0.04911889,
+            "peak": 0.24525547,
+            "previous": 0.05009698,
+            "deltaPrevious": 0.02187082,
+            "deltaCalm": 0.02187082,
+            "deltaMix": 0.02187082,
+            "tail": 0.06219563
+          },
+          "pressure": {
+            "rms": 0.0663426,
+            "left": 0.06614446,
+            "right": 0.06654016,
+            "peak": 0.28067195,
+            "previous": 0.0638349,
+            "deltaPrevious": 0.02713966,
+            "deltaCalm": 0.02713966,
+            "deltaMix": 0.02871911,
+            "tail": 0.06486122
+          },
+          "damage": {
+            "rms": 0.06475352,
+            "left": 0.06606987,
+            "right": 0.06340984,
+            "peak": 0.29975531,
+            "previous": 0.08222885,
+            "deltaPrevious": 0.0598109,
+            "deltaCalm": 0.02797437,
+            "deltaMix": 0.03153891,
+            "tail": 0.06284241
+          },
+          "grounding": {
+            "rms": 0.0554205,
+            "left": 0.0585883,
+            "right": 0.0520603,
+            "peak": 0.25968927,
+            "previous": 0.06738134,
+            "deltaPrevious": 0.0454592,
+            "deltaCalm": 0.02688496,
+            "deltaMix": 0.03125203,
+            "tail": 0.05166728
+          },
+          "pause": {
+            "rms": 0.01344848,
+            "left": 0.01350909,
+            "right": 0.0133876,
+            "peak": 0.13613363,
+            "previous": 0.01406301,
+            "deltaPrevious": 0.0068836,
+            "deltaCalm": 0.0068836,
+            "deltaMix": 0.00686777,
+            "tail": 0.00909354
+          },
+          "mute": {
+            "rms": 0.00143289,
+            "left": 0.00141559,
+            "right": 0.00144999,
+            "peak": 0.02914557,
+            "previous": 0.00815033,
+            "deltaPrevious": 0.00802307,
+            "deltaCalm": 0.00080668,
+            "deltaMix": 0.00100336,
+            "tail": 0
+          }
+        }
+      }
+    }
+  ],
+  "wavSha256": "2e771e1383a4913dbde9e955796ad9aa0e4ea8ce6b21547ddfa101fac6842e04"
+}

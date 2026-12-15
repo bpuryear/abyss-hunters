@@ -16,7 +16,7 @@ import {band} from './sector.js'
 import {terrain} from './terrain.js'
 import {floorAt} from './seabed.js'
 import {clock} from './operations.js'
-export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},report){
+export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},report,monitor){
   let relief=terrain(),insetRelief
   let reviewRelief
   let hits=[],occupiedText,waypointSlot
@@ -498,6 +498,10 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       if(layout)paintLabels(c,notes.sort((a,b)=>a.priority-b.priority),blocks,w,h)
     }
     if(layout){
+      if(!savedChart&&monitor&&!monitor.hidden){
+        const {offsetLeft:left,offsetTop:top,offsetWidth:width,offsetHeight:height}=monitor
+        if(width)blocks.push({left:left-4,right:left+width+4,top:top-3,bottom:top+height+3,opaque:true})
+      }
       if(!savedChart&&report&&!report.hidden){
         const {offsetWidth:width,offsetTop:top,offsetHeight:height}=report
         if(width)reserve(w/2,top+height/2,width/2+4,height/2+3)

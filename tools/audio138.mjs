@@ -10,7 +10,7 @@ const cache=process.env.CACHE==='1'
 const dir=process.env.OUT||(cache?'/tmp/audio154':'/tmp/audio138')
 await mkdir(dir,{recursive:true})
 const sources={'old.js':process.env.BASE?await readFile(process.env.BASE):execFileSync('git',['show',cache?'dc1e182:sound.js':'451db3c:sound.js'])}
-for(const f of ['sound.js','crew-audio.js','rough-water.js'])sources[f]=await readFile(f)
+for(const f of ['sound.js','hull-audio.js','crew-audio.js','rough-water.js'])sources[f]=await readFile(f)
 const sr=48000,length=12
 const browser=await chromium.launch({executablePath:'/usr/bin/chromium'})
 try{

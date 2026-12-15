@@ -1,0 +1,91 @@
+{
+  "chromium": "156.0.8078.79",
+  "sampleRate": 48000,
+  "channels": 2,
+  "metrics": [
+    {
+      "volume": 0,
+      "cues": [
+        {
+          "name": "crewAck",
+          "peak": 0,
+          "rms": 0,
+          "tail": 0
+        },
+        {
+          "name": "crewCancel",
+          "peak": 0,
+          "rms": 0,
+          "tail": 0
+        },
+        {
+          "name": "crewStart",
+          "peak": 0,
+          "rms": 0,
+          "tail": 0
+        }
+      ],
+      "peak": 0,
+      "playing": 0,
+      "paused": 0,
+      "resumed": 0,
+      "muted": 0
+    },
+    {
+      "volume": 0.25,
+      "cues": [
+        {
+          "name": "crewAck",
+          "peak": 0.026165880728513002,
+          "rms": 0.0031138056159595224,
+          "tail": 0
+        },
+        {
+          "name": "crewCancel",
+          "peak": 0.02673151344060898,
+          "rms": 0.004195359034058084,
+          "tail": 0
+        },
+        {
+          "name": "crewStart",
+          "peak": 0.028903845231980085,
+          "rms": 0.005257021539756127,
+          "tail": 0
+        }
+      ],
+      "peak": 0.08315464109182358,
+      "playing": 0.01824739563583018,
+      "paused": 0.0039399340653023555,
+      "resumed": 0.022833484350540546,
+      "muted": 0
+    },
+    {
+      "volume": 1,
+      "cues": [
+        {
+          "name": "crewAck",
+          "peak": 0.0949228573590517,
+          "rms": 0.0121357525853677,
+          "tail": 0
+        },
+        {
+          "name": "crewCancel",
+          "peak": 0.10691610723733902,
+          "rms": 0.01618254023607044,
+          "tail": 0
+        },
+        {
+          "name": "crewStart",
+          "peak": 0.11561538092792034,
+          "rms": 0.021028086158376393,
+          "tail": 0
+        }
+      ],
+      "peak": 0.3326185643672943,
+      "playing": 0.07298958254332072,
+      "paused": 0.015759736261209422,
+      "resumed": 0.09133393740216218,
+      "muted": 0
+    }
+  ]
+}

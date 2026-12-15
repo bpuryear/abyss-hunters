@@ -9,7 +9,7 @@ import {resolve} from 'node:path'
 const out=resolve(process.env.OUT||'/tmp/listen87b')
 await mkdir(out,{recursive:true})
 const sources={'old.js':process.env.BASE?await readFile(process.env.BASE):execFileSync('git',['show','2a05521:sound.js'])}
-for(const f of ['sound.js','crew-audio.js','rough-water.js'])sources[f]=await readFile(f)
+for(const f of ['sound.js','hull-audio.js','crew-audio.js','rough-water.js'])sources[f]=await readFile(f)
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex')
 const sr=48000,pre=8,seconds=60,clip=6
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium'})

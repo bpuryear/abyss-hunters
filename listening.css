@@ -1,0 +1,41 @@
+#listening{
+  position:absolute;right:14px;bottom:132px;width:296px;
+  background:#0f2023f7;color:#e3e9e4;border:1px solid #697f7e;
+  box-shadow:0 4px 12px #0007;font:500 13px var(--display);
+}
+#listening header{
+  display:flex;align-items:center;gap:5px;background:#233538;
+  padding:3px 5px 3px 10px;border-bottom:1px solid #456367;
+}
+#listening header strong{font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+#listening header span{margin-left:auto;font:500 12px var(--mono);color:#a1dac8}
+#game #listening header button{width:27px;height:25px;padding:0;font-size:18px}
+#listening [role=group]{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:8px 9px 5px}
+#game #listening [data-listen]{font:600 13px var(--display);height:28px;padding:0}
+#game #listening [aria-pressed=true]{background:#a8d6c7;color:#0f2726;border-color:#dbece7;box-shadow:none}
+#listening dl{display:grid;grid-template-columns:auto 1fr;margin:0 10px 7px;line-height:22px}
+#listening dt{color:#a2b9b6}
+#listening dd{margin:0;text-align:right;font:500 13px/22px var(--mono);white-space:nowrap}
+#listening :is(dt,dd):nth-child(n+3){border-top:1px solid #304348}
+#listening[data-focus=hull] dt:nth-child(-n+3),
+#listening[data-focus=drive] dt:nth-child(5),
+#listening[data-focus=water] dt:nth-child(7){color:#b7f3dc}
+#listening .attention,#listening header .attention{color:#ffc087}
+#game.exterior #listening{bottom:76px}
+#game.exterior:not(.folded) #stage:has(#battle:not([hidden])) #listening{right:330px}
+#game.photo #listening{display:none}
+
+#game #listening.port{left:14px;right:auto}
+#game #listening [data-dock]{font-size:16px}
+#game #listening header span{font-size:11px}
+#top [data-act=listen][aria-expanded=true]{color:#a8d6c7;border-bottom:2px solid currentColor}
+body:has(#panel[open]) #listening{visibility:hidden}
+
+@media(max-width:1240px){
+  #game.single #top:has([data-act=listen]:not([hidden])){
+    gap:5px;padding-inline:8px;
+    & .stations button:not([data-act=damage],[data-act=supportDeck]){padding-inline:5px}
+    & .rates button{min-width:30px}
+    & #clock{white-space:nowrap;padding-inline:5px;margin-right:2px}
+  }
+}

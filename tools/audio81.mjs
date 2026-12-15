@@ -8,7 +8,7 @@ const {chromium}=createRequire(resolve('package.json'))('playwright-core')
 const {startEncounter}=await import(resolve('planner.js'))
 const {step}=await import(resolve('sim.js'))
 const {roughWater,frontNorth}=await import(resolve('rough-water.js'))
-const files=['sound.js','rough-water.js','crew-audio.js']
+const files=['sound.js','hull-audio.js','rough-water.js','crew-audio.js']
 const src=Object.fromEntries(await Promise.all(files.map(async f=>[f,await readFile(f,'utf8')])))
 const hashes=Object.fromEntries(files.map(k=>[k,createHash('sha256').update(src[k]).digest('hex')]))
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium'})

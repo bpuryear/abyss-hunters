@@ -10,7 +10,7 @@ try {
   await page.route('**/*',route=>{
     const path=new URL(route.request().url()).pathname
     if(path==='/')return route.fulfill({contentType:'text/html',body:'<!doctype html>'})
-    if(!['/sound.js','/crew-audio.js'].includes(path))return route.abort()
+    if(!['/sound.js','/hull-audio.js','/rough-water.js','/crew-audio.js'].includes(path))return route.abort()
     return route.fulfill({path:fileURLToPath(new URL('..'+path,import.meta.url)),contentType:'text/javascript'})
   })
   await page.goto('http://localhost/')
