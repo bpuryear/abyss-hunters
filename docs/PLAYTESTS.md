@@ -2058,3 +2058,7 @@ A current could pin the boat after a shore stop. Rolling the whole pose back blo
 ## 0.167 · Contact history and return review
 
 [Paired captures and replay checks](HISTORY167.md). 863 Node tests passed. The offline build ran without external requests. Four browser flows passed on the same artifact. The capacity fixture and replay sweep passed separately. The no-intervention patrol still ended in flooding at 14:15. The UI now reports the correct exit and interruption.
+
+## 0.168 · Timed reports and watch log
+
+[Timing comparison and reproduction](REPORT_TIMING.md). The 0.167 Next event baseline skipped a 00:12 delivery and stopped at 02:12. The new scripted run caught 00:12, 00:24, the 02:12 patrol event and both expiries at 03:12 and 03:24. Enter on the first delivery selected 00:12 in the depth record without advancing the boat. The Node suite passed 869 tests, including simultaneous delivery and expiry. Independent review flagged the unlabeled countdown. An intermediate header sat over the distance column, so the final roster puts “left” beside each timer. The screen reader status no longer changes every simulation second. No hardware performance or screen reader listening test.

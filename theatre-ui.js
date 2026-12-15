@@ -95,7 +95,7 @@ export function renderUnits(s,focusId,$,act){
     box.replaceChildren(...s.contacts.map(v=>{
       const row=box.ownerDocument.createElement('button')
       row.dataset.unit=v.id
-      row.innerHTML='<strong></strong><span></span><small></small>'
+      row.innerHTML='<strong></strong><span></span><time hidden aria-live="off"></time><small></small>'
       return row
     }))
   }
@@ -106,6 +106,18 @@ export function renderUnits(s,focusId,$,act){
     const distance=(Math.hypot(v.x-s.x,v.y-s.y)/1000).toFixed(2)+' km'
     const detail=b.offshore&&!v.loss?distance:status(v)
     const title=b.offshore?v.name+' · '+status(v)+' · '+distance:''
+    const timer=row.children[2]
+    const left=b.reportUntil?.[v.id]-s.time
+    timer.hidden=!(left>0)
+    if(!timer.hidden){
+      const value=clock(left)
+      if(timer.textContent!==value){
+        timer.textContent=value
+        timer.setAttribute('aria-label',left+' seconds until report expires')
+        timer.title='Report expires at '+clock(b.reportUntil[v.id])
+        timer.classList.toggle('ending',left<=30)
+      }
+    }
     const pressed=String(v.id===b.selected)
     if(row.firstElementChild.textContent!==name)row.firstElementChild.textContent=name
     if(row.children[1].textContent!==role)row.children[1].textContent=role

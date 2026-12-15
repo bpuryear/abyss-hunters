@@ -1,3 +1,4 @@
+import {reportEvent} from './report-events.js'
 import {watchView} from './watch-view.js'
 import {mountReports} from './report-desk166.js'
 import {mountOwnership} from './ownership.js'
@@ -695,7 +696,7 @@ function updateCell(cell,value){
   if(!text)cell.textContent=value
   else if(text.data!==value)text.data=value
 }
-function rows(el,lines,limit=lines.length){
+function rows(el,lines,limit=lines.length,times=lines===s.log?s.logTimes:null){
   const count=Math.min(lines.length,limit)
   while(el.childElementCount>count)el.lastElementChild.remove()
   for(let i=0;i<count;i++){
@@ -703,8 +704,8 @@ function rows(el,lines,limit=lines.length){
     // Keep archived log data intact when showing the original return order.
     const gate=s.single&&s.battle.traffic?.main
     const message=lines[i]
-    if(s.single&&lines===s.log){
-      const stamp=clock(s.logTimes[i])
+    if(s.single&&times){
+      const stamp=clock(times[i])
       if(line.dataset.stamp!==stamp)line.dataset.stamp=stamp
     }else if(line.dataset.stamp)delete line.dataset.stamp
     updateCell(line,gate&&message.endsWith('. Then clear '+gate.name+'.')
@@ -2623,7 +2624,8 @@ function tick(){
     const margin=budgetBefore!==undefined&&(s.battle.support.left<budgetBefore||s.deadline-s.time<=budgetBefore)&&
       s.battle.support.active===priorJob?crewMargin(s,priorJob):null
     const lastChance=margin?.spare===0
-    if(seeking&&(lastChance||braking||rested||reopened||entry!==report||arrived||approach||resumed)){
+    const crewReport=seeking&&reportEvent(s)
+    if(seeking&&(lastChance||braking||rested||reopened||entry!==report||arrived||approach||resumed||crewReport)){
       cancelSeek()
       if(braking){
         const wide=Math.hypot(s.x-brakeMark.x,s.y-brakeMark.y)>waypointRadius
@@ -2633,6 +2635,7 @@ function tick(){
         ' · Last chance before deadline · Shift+D':' · Pause support to reserve crew time · Shift+D')
       else if(reopened)stopReason=workrooms[focus]+' reopened · Shift+D to assign crew'
       else if(rested)stopReason='Stopped · Set speed to resume'
+      else if(crewReport&&!arrived&&!approach&&!resumed)stopReason=crewReport
       else stopReason=arrived?'Arrived at '+s.goal.name:resumed||(s.battle.reports166?'Bergen near West exit · Compare exits':'Bergen within 1.8 km of Outer reach · Compare routes')
       paused=true
       acc=0

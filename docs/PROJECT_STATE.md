@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.168 · [Report timing](REPORT_TIMING.md)** · Next event now pauses for timed report deliveries and expiries in regional journals 31–34. Watch log entries are derived on open. No save format changes.
+
 **0.167 · [History and return review](HISTORY167.md)** · Journals 31–34 retain their formats. Historical views show written reports at a selected time and Sable at its present location. Regression checks cover a complete failed return and journal restoration in four regions.
 
 **0.166 · [Contact log and exit wording](CONTACT_LOG.md)** · New regional patrols use journal versions 31–34 and preserve the checked coastal turns from 0.165. Crew report cards leave dated snapshots on separate station charts.

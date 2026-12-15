@@ -64,11 +64,10 @@ function mountSurvey(){
     const observation=b.observation
     const remaining=observation?Math.max(0,Math.ceil(observation.until-s.time)):0
     const complete=s.contacts.every(c=>c.role==='Traffic'||b.seen164?.[c.id]===true)
-    const label=remaining?observation.station+' · '+remaining+' s':complete?(b.reports166?'Ready':'All reported'):b.reports166?'12 s':'Choose station'
+    const label=remaining?remaining+' s':complete?(b.reports166?'All current':'All reported'):b.reports166?'12 s/report':'Choose station'
     if(progress.textContent!==label)progress.textContent=label
-    const expiry=Math.min(...Object.values(b.reportUntil??{}))-s.time
-    const countdown=Number.isFinite(expiry)?' · Next expiry '+expiry+' s':''
-    const message=(b.discovery||(b.reports166?'Choose a station for a report':'Choose a station for a 12 s report'))+countdown
+    const message=remaining?observation.station+(b.reports166?' · N to advance':' · In progress'):
+      b.discovery||(b.reports166?'Choose a station for a report':'Choose a station for a 12 s report')
     if(report.textContent!==message)report.textContent=message
     for(const button of buttons){
       const disabled=!!observation||complete||!!s.result

@@ -108,6 +108,15 @@ try{
     assert.equal(await count(),before+1)
   }
   await capture('complete')
+  if(process.env.CHECK_TIMERS){
+    log.countdowns=await p.locator('#unitList time:visible').allInnerTexts()
+    assert.deepEqual(log.countdowns.slice().sort(),['02:24','02:36','02:48','03:00'])
+    const overflow=await p.locator('#unitList button').evaluateAll(rows=>rows.filter(r=>
+      r.scrollWidth>r.clientWidth+1||Array.from(r.children).some(cell=>cell.scrollWidth>cell.clientWidth+1)
+    ).map(r=>r.innerText))
+    assert.deepEqual(overflow,[])
+    assert.match(log.complete.reports,/All current/)
+  }
   assert.equal(await p.locator('#surveyStations button:disabled').count(),4)
   assert.deepEqual(log.errors,[])
   log.passed=true

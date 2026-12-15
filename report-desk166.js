@@ -31,8 +31,10 @@ export function mountReports(root,s){
   time.max=s.time
   time.value=s.time
   function seek(t){
+    const source=document.activeElement
     time.value=t
     render()
+    if(source?.disabled||!source?.isConnected)time.focus()
   }
   time.oninput=()=>render()
   older.onclick=()=>{

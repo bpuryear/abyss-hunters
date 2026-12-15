@@ -3,14 +3,30 @@ import {depthInterval} from './depth-interval.js'
 import {depthStrip} from './depth-strip.js'
 import {clock} from './operations.js'
 
+// Build once per open. Never insert contact events into the saved patrol log.
+export function watchEntries(state,last){
+  const reports=state.battle?.reports166
+  if(!reports)return {lines:state.log,times:state.logTimes}
+  const entries=state.log.map((line,i)=>({line,time:state.logTimes[i]}))
+  for(const r of reports){
+    // Reports are newest first. A same-tick renewal therefore sorts above
+    // its predecessor's expiry, matching the order the crew saw them.
+    entries.push({time:r.time,line:r.station+' · '+r.name+' reported'})
+    entries.push({time:r.time+180,line:r.name+' · report expired'})
+  }
+  const visible=entries.filter(e=>e.time<=last).sort((a,b)=>b.time-a.time)
+  return {lines:visible.map(e=>e.line),times:visible.map(e=>e.time)}
+}
+
 export function watchHistory(show,rows,state,frames,paused,rate,seeking){
   const last=frames.length-1
+  const {lines,times}=watchEntries(state,last)
   const changes=crewChanges(frames)
   const resume=seeking?'Resume to next event':'Resume at '+rate+'×'
   let compact=true,right=true
   show('Watch log',`<section id="watchHistory" data-side="right">
     <div class="logTools"><button data-log-edge>Move left</button><button data-log-size>Expand</button></div>
-    <header><b>SABLE</b>　/　Depth record <span>Scene held ${clock(last)} · ${frames[last].depth} m</span></header>
+    <header><b>SABLE</b>　/　Depth record <span>Paused ${clock(last)} · ${frames[last].depth} m</span></header>
     <div id="depthRecord"></div>
     <input id="logClock" type="range" min="0" max="${last}" value="${last}" step="1" aria-label="Review elapsed time">
     <div id="watchReading">
@@ -23,9 +39,9 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking){
       <table><thead><tr><th>Support</th><th>Flooding</th><th>Spent</th><th>Left</th><th>State</th></tr></thead><tbody></tbody></table>
       <small>50% water holds work. Switching keeps time spent.</small>
     </section>`:''}
-    <h3>Reports <span>Newest first · Keeps last 32</span></h3>
+    <h3>Reports <span>Newest first · ${state.battle?.reports166?'Patrol and contacts':'Keeps last 32'}</span></h3>
     <div id="allLog"></div>
-    <footer>↑ Later report. Orders appear one second later. Depth rounds to whole metres.</footer>
+    <footer>Select a report to review depth. Orders appear one second later.</footer>
     </section>`,paused?'Close · Stay paused':'Close · '+resume)
   const root=document.getElementById('watchHistory')
   const range=root.querySelector('input')
@@ -39,7 +55,7 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking){
   const first=root.querySelector('[data-first]')
   const end=root.querySelector('[data-end]')
   const details=root.querySelector('.logDetails span')
-  rows(list,state.log)
+  rows(list,lines,lines.length,times)
   const crewPanel=root.querySelector('#crewRecord')
   function showCrew(f){
     const c=f.crew
@@ -77,7 +93,7 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking){
     }
   }
   for(const [i,row] of Array.from(list.children).entries()){
-    const time=state.logTimes[i]
+    const time=times[i]
     row.dataset.time=time
     row.tabIndex=0
     row.setAttribute('role','button')

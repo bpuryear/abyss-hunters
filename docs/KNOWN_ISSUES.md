@@ -1,5 +1,7 @@
 # Open risks
 
+- 0.168 Next event may stop on a patrol incident before the requested report. Coincident events can share a stop. The Watch log lists both. At normal speed reports still expire without an automatic pause.
+
 - 0.167 reviews crew reports only. Sable stays at its present position. Earlier is global across stations, so a filtered chart may be empty. Station cards remain fictional. A single uninterrupted multi-hour graphical run and target Mac performance remain unverified.
 
 - 0.166 station charts are fictional card reports. Plot symbols can overlap. The latest report per contact is plotted and earlier report times are listed. Expired selection still uses amber. Some older tasks and late events retain the previous exit names.
