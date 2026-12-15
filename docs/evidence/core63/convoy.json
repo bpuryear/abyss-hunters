@@ -1,0 +1,68 @@
+{
+  "build": "537c9cba1bc426e5b290d942b9033b1a5b2a4c4efedcd3ca20ae02ce33c27aab",
+  "chromium": "156.0.8078.79",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "quality": "economy",
+  "samples": [
+    {
+      "file": "G1-beam.png",
+      "clock": "00:00 / 22:00",
+      "photo": true,
+      "paused": true,
+      "width": 1280,
+      "height": 720,
+      "sha256": "65ca38e741892d286a708f9ed1832b04363513a56930dc3bb6afeebfa412c3ff",
+      "reference": "65ca38e741892d286a708f9ed1832b04363513a56930dc3bb6afeebfa412c3ff"
+    },
+    {
+      "file": "G1-beam-economy.png",
+      "clock": "00:00 / 22:00",
+      "photo": false,
+      "paused": true,
+      "width": 480,
+      "height": 192,
+      "sha256": "2e089bbb452c9baf1608fd83c358e47ccb032f8c69fcdbbec1e6c39f48ea34db"
+    },
+    {
+      "file": "G1-quarter-economy.png",
+      "clock": "00:00 / 22:00",
+      "photo": false,
+      "paused": true,
+      "width": 480,
+      "height": 192,
+      "sha256": "af388605fed941d5916f1e322c31094c5072aabb9807b59799e44f0db30f2fda"
+    },
+    {
+      "file": "G2-beam.png",
+      "clock": "00:00 / 22:00",
+      "photo": true,
+      "paused": true,
+      "width": 1280,
+      "height": 720,
+      "sha256": "b89742a8120e54a2e8399edc0c9357d64cd5fd866c3fa229f5a5d152b6737615",
+      "reference": "b89742a8120e54a2e8399edc0c9357d64cd5fd866c3fa229f5a5d152b6737615"
+    },
+    {
+      "file": "G2-beam-economy.png",
+      "clock": "00:00 / 22:00",
+      "photo": false,
+      "paused": true,
+      "width": 480,
+      "height": 192,
+      "sha256": "73be0767002a2cd3c7b5594c4b080e83aa9b2a801b18983908e4256171f09414"
+    },
+    {
+      "file": "G2-quarter-economy.png",
+      "clock": "00:00 / 22:00",
+      "photo": false,
+      "paused": true,
+      "width": 480,
+      "height": 192,
+      "sha256": "a45bf35f7b7a336ddf99997f54a53bd49ce0f27f3ad6e04df9e122598cfaf223"
+    }
+  ],
+  "errors": []
+}

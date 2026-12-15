@@ -1,0 +1,92 @@
+{
+  "chromium": "156.0.8078.79",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "537c9cba1bc426e5b290d942b9033b1a5b2a4c4efedcd3ca20ae02ce33c27aab",
+  "steps": [
+    {
+      "name": "normal-before",
+      "photo": false,
+      "clock": "00:00 / 22:00",
+      "subject": "Watching Sable",
+      "paused": true,
+      "matched": "false",
+      "orbit": null,
+      "sea": "21d250b53259bbe28e1b38af6a3fd58cb9c690dd15fe2910a8c828433599664d"
+    },
+    {
+      "name": "normal-overhead",
+      "photo": true,
+      "clock": "00:00 / 22:00",
+      "subject": "Sable",
+      "paused": true,
+      "matched": "false",
+      "orbit": "overhead",
+      "sea": "ad472c0e4887810b9a3722f45dfab20d32e13247f46c448ddd2c212d3e5b05cb"
+    },
+    {
+      "name": "normal-switched",
+      "photo": true,
+      "clock": "00:00 / 22:00",
+      "subject": "Petrel",
+      "paused": true,
+      "matched": "false",
+      "orbit": "overhead",
+      "sea": "3332916b9752ffd5354eeb93ed174ed7094dbe93b8717917926d9a39f68107e1"
+    },
+    {
+      "name": "normal-after",
+      "photo": false,
+      "clock": "00:00 / 22:00",
+      "subject": "Watching Sable",
+      "paused": true,
+      "matched": "false",
+      "orbit": null,
+      "sea": "21d250b53259bbe28e1b38af6a3fd58cb9c690dd15fe2910a8c828433599664d"
+    },
+    {
+      "name": "matched-before",
+      "photo": false,
+      "clock": "00:00 / 22:00",
+      "subject": "Watching Sable",
+      "paused": true,
+      "matched": "true",
+      "orbit": null,
+      "sea": "e3db08347e875c47d255bfae1b4c45d0ae9c6275c91b915c0877201c83a1528e"
+    },
+    {
+      "name": "matched-overhead",
+      "photo": true,
+      "clock": "00:00 / 22:00",
+      "subject": "Sable",
+      "paused": true,
+      "matched": "true",
+      "orbit": "overhead",
+      "sea": "83e79e6a3f118b09b92d11456c2d2fc25e3f72efa723a216e792adbd16fbf916"
+    },
+    {
+      "name": "matched-switched",
+      "photo": true,
+      "clock": "00:00 / 22:00",
+      "subject": "Petrel",
+      "paused": true,
+      "matched": "true",
+      "orbit": "overhead",
+      "sea": "dbb50b4c85cbaf5f8ce3eb2acbcff0ff6f31dad4abf2dd92088c839fe22e5a25"
+    },
+    {
+      "name": "matched-after",
+      "photo": false,
+      "clock": "00:00 / 22:00",
+      "subject": "Watching Sable",
+      "paused": true,
+      "matched": "true",
+      "orbit": null,
+      "sea": "e3db08347e875c47d255bfae1b4c45d0ae9c6275c91b915c0877201c83a1528e"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

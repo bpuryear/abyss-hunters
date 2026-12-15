@@ -1,0 +1,53 @@
+{
+  "chromium": "156.0.8078.79",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "6bf8ca279ea08e6db9d41f65d348488e5673b67380d71de8e3c54887e5c56d95",
+  "steps": [
+    {
+      "name": "normal-before",
+      "photo": false,
+      "clock": "00:00 / 22:00",
+      "subject": "Watching Sable",
+      "paused": true,
+      "matched": "false",
+      "orbit": null,
+      "sea": "21d250b53259bbe28e1b38af6a3fd58cb9c690dd15fe2910a8c828433599664d"
+    },
+    {
+      "name": "normal-overhead",
+      "photo": true,
+      "clock": "00:00 / 22:00",
+      "subject": "Sable",
+      "paused": true,
+      "matched": "false",
+      "orbit": "overhead",
+      "sea": "ad472c0e4887810b9a3722f45dfab20d32e13247f46c448ddd2c212d3e5b05cb"
+    },
+    {
+      "name": "normal-switched",
+      "photo": true,
+      "clock": "00:00 / 22:00",
+      "subject": "Petrel",
+      "paused": true,
+      "matched": "false",
+      "orbit": "overhead",
+      "sea": "3332916b9752ffd5354eeb93ed174ed7094dbe93b8717917926d9a39f68107e1"
+    },
+    {
+      "name": "normal-after",
+      "photo": false,
+      "clock": "00:00 / 22:00",
+      "subject": "Watching Petrel",
+      "paused": true,
+      "matched": "false",
+      "orbit": null,
+      "sea": "20468d336f3e23054c158bf1be58d9ccabf769f95f8a728891f0e4833ccc7af4"
+    }
+  ],
+  "errors": [],
+  "passed": false,
+  "failure": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'Watching Petrel'\n- 'Watching Sable'\n            ^\n"
+}

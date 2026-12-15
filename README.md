@@ -2,6 +2,8 @@
 
 **Plan battle → Passage trial** opens The Late Crossing, a turn-based design experiment separate from the real-time encounter. Read the [competitive study](docs/gap51/roadmap.md) and [test notes](docs/gap51/trial.md).
 
+**0.63 · Photo mode** · Press **P** in the exterior. Try Bow, Quarter and Broadside in Open ocean. **Return**, **Escape** or **P** takes you back to the subject and orbit you started with. **Keep angle** carries the chosen subject and angle into play. The returning instruments change the available space, so the crop can change.
+
 **0.62 · Sable** · Choose Open ocean in 1987 and press **P** for Photo mode. Select Quarter or Broadside to inspect the curved bow and the reflected light on the upper hull. The camera distance and vessel dimensions are unchanged from 0.61.
 
 **0.61 · Helm** · In a single battle, press **H** to switch between the full controls and a compact readout. Full controls are the default at departure. The compact view keeps orders, actual readings, heat and flooding visible. Use **O** to fold the panel and keep the route assistance button beside the objective. **V** switches between chart and exterior without changing the helm layout. The opening camera is closer to Sable in Open ocean and Convoy crossing. Use **Match scale** for a common viewing distance across ships.
@@ -131,7 +133,7 @@ Run `node tools/rival.js` on the development server for the two Rime outcomes an
 
 ## Exterior photography
 
-Press V for the exterior, then P for photo mode. Drag and scroll to compose the shot or choose a preset. In North Line, Switch boat changes the subject. Save PNG exports the viewport at full CSS resolution without instruments, even in Economy. P or Escape returns to the previous pause state. Switching tabs keeps the patrol paused.
+Press V for the exterior, then P for photo mode. Drag and scroll to compose the shot or choose a preset. In North Line, Switch boat changes the subject. Save PNG exports the viewport at full CSS resolution without instruments, even in Economy. Exiting restores the previous pause state. Match scale retains the common camera distance. With Match scale off, Sable has closer presets in Open ocean and Convoy crossing at depths of 30 m or more. Overhead can show the surface above a submerged subject. Switching tabs keeps the patrol paused.
 
 After building the standalone file, run `node tools/photo.js` for the surface pause, camera, download and clock checks. With the dev server running, `SEA=1 node tools/north.js` exercises the campaign exterior and compares two exports during flooding.
 

@@ -9,7 +9,8 @@ try{
  p.setDefaultTimeout(45000)
  const errors=[]
  p.on('pageerror',e=>{console.error(e.message);errors.push(e.message)})
- await p.route('**/*',r=>r.request().url()==='http://localhost/standalone'?r.fulfill({path:resolve('dist/Abyss.html'),contentType:'text/html'}):r.abort())
+ const body=await readFile(resolve('dist/Abyss.html'))
+ await p.route('**/*',r=>r.request().url()==='http://localhost/standalone'?r.fulfill({body,contentType:'text/html'}):r.abort())
  await p.goto('http://localhost/standalone')
  const click=k=>p.click('[data-act='+k+']:visible')
  const screen=name=>p.locator('#sea').screenshot({path:'results/'+name+'.png'})

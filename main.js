@@ -121,7 +121,7 @@ function home(){
 options();home()
 const visual=sceneClock(),poses=poseBuffer()
 let breaches=breachHistory()
-let photo=false,wasPaused=false
+let photo=false,wasPaused=false,priorSubject=null
 let selectedId=null, inset=true,focusId=null,register=''
 const updateHelm=mountHelm($('helm'),(key,value)=>{order(s,key,value);refresh()})
 const bearing=point=>Math.atan2(point.x-s.x,point.y-s.y)*180/Math.PI
@@ -901,13 +901,15 @@ function campaign(){
   show('North Line',command(front,writeFront(front),checkpoint.recovered),'')
   checkpoint.recovered=false
 }
-function setPhoto(on){
+function setPhoto(on,keep=false){
   if(on===photo||!external)return
   if(on&&shot)render.adoptMotion()
   if(!on&&station&&director)shot=null
+  if(keep)manualCamera()
+  render.photo(on,keep)
   photo=on
-  if(on){wasPaused=paused;paused=true}
-  else paused=wasPaused
+  if(on){priorSubject=focusId;wasPaused=paused;paused=true}
+  else{if(!keep)focusId=priorSubject;paused=wasPaused}
   $('game').classList.toggle('photo',on)
   $('photoTools').hidden=!on
   $('viewTools').hidden=on
@@ -920,7 +922,10 @@ function setPhoto(on){
   refresh()
 }
 $('priority').onchange=e=>{order(s,'priority',Number(e.target.value));refresh()}
-$('orbit').onchange=e=>render.preset(e.target.value)
+function photoAngle(){
+  render.preset($('orbit').value,!focusId&&s.battle?.bluewater&&s.depth>=30)
+}
+$('orbit').onchange=photoAngle
 for(const event of ['pointermove','wheel'])$('sea').addEventListener(event,e=>{
   if(!photo&&(event==='wheel'||e.buttons))manualCamera()
   if(photo&&(event==='wheel'||e.buttons))$('orbit').value='free'
@@ -1023,11 +1028,12 @@ const actions={
     replacement=null
     finishBattleSave(leave,expected)
   },
-  photo:()=>setPhoto(true),leavePhoto:()=>setPhoto(false),capture,
+  photo:()=>setPhoto(true),leavePhoto:()=>setPhoto(false),keepPhoto:()=>setPhoto(false,true),capture,
   switchBoat:()=>{
     const subjects=[null,...s.contacts.map(v=>v.id),...(s.battle.convoy?.members.map(v=>v.id)??[])]
     focusId=subjects[(subjects.indexOf(focusId)+1)%subjects.length]
     $('subject').textContent=subjectName(s,focusId)
+    photoAngle()
     refresh()
   },
   campaign,returnLine:campaign,periods,inspectHull,

@@ -68,7 +68,7 @@ try{
     await p.locator('[data-member='+id+']:visible').evaluate(b=>b.click())
     await p.clock.fastForward(32)
     for(const pose of ['beam','quarter']){
-      // The photo preset persists on return to the normal paused Economy view.
+      // Explicitly retain the preset when the build offers the choice.
       await click('photo')
       assert.equal(await p.textContent('#subject'),name)
       await p.selectOption('#orbit',pose)
@@ -80,7 +80,7 @@ try{
         assert.equal(await download.failure(),null)
         await record(file,await readFile(resolve(out,file)),true)
       }
-      await click('leavePhoto')
+      await click(await p.isVisible('[data-act=keepPhoto]')?'keepPhoto':'leavePhoto')
       await p.clock.fastForward(32)
       assert.ok((await p.innerText('#watch')).toLowerCase().includes('watching '+name.toLowerCase()))
       const file=id+'-'+pose+'-economy.png'

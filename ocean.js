@@ -1145,12 +1145,27 @@ export function createOcean(canvas){
    rad*=zoom;r*=zoom
    cached=''
  }
- render.preset=pose=>{
+ // A photo can use a different subject, camera angle and zoom. On return
+ // restore the game orbit before the side panels resize the viewport.
+ let savedOrbit
+ render.photo=(on,keep)=>{
+   if(on)savedOrbit={a,e,r,az,el,rad,autoElevation,lowOrbit}
+   else if(keep)savedOrbit=null
+   else if(savedOrbit){
+     ;({a,e,r,az,el,rad,autoElevation,lowOrbit}=savedOrbit)
+     savedOrbit=null
+     lastMotion=null
+     cut=true
+     cached=''
+   }
+ }
+ const submergedPhotos={bow:[2.66,-.16,76],quarter:[2.34,.145,80],beam:[Math.PI/2,.04,85]}
+ render.preset=(pose,submerged=false)=>{
    if(!Object.hasOwn(poses,pose))return
    lowOrbit=pose==='low'
    lastMotion=null
    autoElevation=false
-   ;[a,e,r]=poses[pose]
+   ;[a,e,r]=(submerged&&!sharedOrbit&&submergedPhotos[pose])||poses[pose]
    az=a;el=e;rad=r
    cached=''
  }
@@ -1162,6 +1177,7 @@ export function createOcean(canvas){
  }
  render.sample=trail.sample
  render.reset=()=>{
+   savedOrbit=null
    sharedOrbit=false
    trail.reset()
    cut=false
