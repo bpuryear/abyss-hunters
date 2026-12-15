@@ -10,19 +10,20 @@
 <section class="title">
 <div class="project">PROJECT</div><h1>ABYSS</h1>
 <nav aria-label="Main menu">
-<button data-act="resume" hidden>Continue patrol</button>
-<div class="singleRow"><button data-act="ocean">Single battle · Open ocean</button><button data-act="planner">Plan battle</button></div>
-<button data-act="single">Coastal drill</button>
-<button data-act="continueBattle" hidden>Continue single battle</button>
-<button data-act="campaign">North Line campaign</button>
-<button data-act="periods">Historical theatres</button>
-<button data-act="theatre">Breakwater campaign</button>
-<button data-act="dock" hidden>Sound Passage</button>
-<button data-act="start">Glass Tide</button>
-<button data-act="brief">Glass Tide orders</button>
-<button data-act="records">Service record</button>
-<button data-act="settings">Options</button>
-</nav></section>
+<button data-act="resume" data-hint="Return to your saved patrol." hidden>Continue patrol</button>
+<div class="singleRow"><button data-act="ocean" data-hint="Enter starts now. Space pauses. Press → then Enter to plan a battle.">Single battle · Open ocean</button><button data-act="planner" data-hint="Press Enter to choose a scenario and review conditions before departure.">Plan battle</button></div>
+<button data-act="single" data-hint="Start a live coastal exercise. Press Space to pause.">Coastal drill</button>
+<button data-act="continueBattle" data-hint="Return to your saved battle on the paused chart." hidden>Continue single battle</button>
+<button data-act="campaign" data-hint="Choose a sector and compete for control of the North Line.">North Line campaign</button>
+<button data-act="periods" data-hint="Browse historical settings and inspect the ships of each era.">Historical theatres</button>
+<button data-act="theatre" data-hint="Review the operations board and choose your next deployment.">Breakwater campaign</button>
+<button data-act="dock" data-hint="Review the next patrol in Sound Passage." hidden>Sound Passage</button>
+<button data-act="start" data-hint="Begin the Glass Tide patrol immediately. Space pauses the clock.">Glass Tide</button>
+<button data-act="brief" data-hint="Read the Glass Tide objectives and controls before leaving port.">Glass Tide orders</button>
+<button data-act="records" data-hint="Review completed patrols and previous results.">Service record</button>
+<button data-act="settings" data-hint="Adjust sound, graphics and display preferences.">Options</button>
+</nav>
+<p id="menuHint" aria-live="polite"></p></section>
 <footer><span>1917 – 1987 &nbsp; / &nbsp; Atlantic · Pacific · Mediterranean</span><span class="tools"><button data-act="mute" title="Toggle audio" aria-label="Toggle audio"></button><button data-act="full" title="Toggle fullscreen" aria-label="Toggle fullscreen"><i data-lucide="maximize"></i></button></span></footer>
 </main>
 <main id="game" hidden>

@@ -1123,3 +1123,48 @@ LABELS=1 LOCK=1 OUT=/tmp/form83f node tools/formation73.mjs
 # Build the paired viewer from the committed evidence
 node tools/compare83.mjs
 ```
+
+## 0.84 · Helm limits
+
+An independent review of the last ten commits found eight concentrated on convoy behavior or presentation. We returned to the study's primary command screen question. Can the captain tell an accepted order from what the boat can do?
+
+### Crossing 6 at 06:52
+
+The [0.83 helm](evidence/core84/baseline/drive.png) showed 5 kn and Set 16 kn indefinitely. A duplicated UI rule handled some restrictions and omitted drive and hull damage. The simulation and helm now use the same lowest active speed limit. Orders below the limit remain valid. A full repair still stops the boat and requires a fresh order afterward.
+
+| Paused input at 1280 × 720 | Actual | Order | Displayed constraint |
+|---|---:|---:|---|
+| [Resume checkpoint](evidence/core84/drive.png) | 5 kn | 16 kn | Drive 5 kn |
+| [Compact helm](evidence/core84/compact.png) | 5 kn | 16 kn | Drive 5 kn |
+| [Start pumps](evidence/core84/pump.png) | 5 kn | 16 kn | Pump 4 kn |
+| [Stop pumps and expand](evidence/core84/restored.png) | 5 kn | 16 kn | Drive 5 kn |
+
+The clock is stopped throughout. The pump changes the permitted maximum immediately. Actual motion changes after resuming. At [1024 × 720](evidence/core84/narrow/helm.json) the full helm measured the hatched boundary within 0.01 kn of both limits. Compact mode is available from 1100 px. A separate simulation test repaired the drive and regained 16 kn at 08:24. The hull-only test uses injected damage. The [cooldown run](evidence/core84/drive-limit.png) paused at 60 seconds remaining, survived save and reload, and [recovered](evidence/core84/drive-resume.png).
+
+An independent agent read the [first version](evidence/core84/early.png) but flagged that the 16 kn stripe and cruise suggestion contradicted the new limit. The [revised dial](evidence/core84/indicator.png) moves the stripe to the effective limit and identifies the damage. A fresh reviewer given just this crop read all three values and the cause correctly. The limit still shares units with the adjacent readings. No human comprehension or competitor win is claimed.
+
+### Entry and crew
+
+The [old menu](evidence/core84/baseline/home.png) highlighted Open ocean while ignoring Right on first load. The [new menu](evidence/core84/home84.png) describes the current selection. A reviewer flagged ambiguous initial copy, so the prompt gives both keystrokes. Right selects Plan battle and Enter opens it. Down now moves from the highlighted entry to Coastal drill on a fresh start. Keyboard navigation, hover and [six desktop sizes](evidence/core84/menu.txt) with all optional rows forced visible passed.
+
+The [previous damage panel](evidence/core80/damage.png) obscured the trend at 06:54. A shared grid gives the return button its own space. [36 synthetic cases](evidence/core84/header.json) across two decks, three widths, three crew states and two return labels left at least 14 px of clearance. The [actual crossing 163 run](evidence/core84/crew.json) opened [damage control](evidence/core84/damage.png), returned to comparison, changed pump state and committed a repair.
+
+### Reproduction
+
+448 tests, 37 journal records and 33 legacy saves passed. Linux Chromium offline smoke passed without external requests or script errors. Safari and M2 performance remain unverified. Run from the repository root with the preceding offline build alongside the checkout.
+
+```sh
+npm test
+npm run build
+npm run offline
+node tools/standalone.js
+node tools/menu84.mjs
+node tools/header84.mjs
+BASELINE=1 BUILD=../Abyss-0.83.0.html OUT=/tmp/base84 node tools/helm84.mjs
+OUT=/tmp/helmfinal node tools/helm84.mjs
+WIDTH=1024 OUT=/tmp/helm1024 node tools/helm84.mjs
+node tools/drive.js
+OUT=/tmp/crewfinal node tools/crew80.mjs
+node tools/verify76.mjs
+node tools/legacy51.mjs
+```

@@ -1,6 +1,7 @@
+import {speedLimit} from './speed-limit.js'
 import {wakeOrder} from './resonance.js'
 import {chooseSupport} from './support.js'
-import {beginPatch,advancePatch,patchSpeed,patchOffer} from './patch.js'
+import {beginPatch,advancePatch,patchOffer} from './patch.js'
 import {tickDrive} from './drive.js'
 import {weatherAt} from './weather.js'
 import {switchRoute} from './traffic.js'
@@ -284,7 +285,7 @@ function helm(s) {
   s.heading=(s.heading+clamp(delta,-turn,turn)+360)%360
   if(!faults?.depthLocked)s.depth=approach(s.depth,s.targetDepth,1)
   const drive=s.battle?.drive
-  s.speed=approach(s.speed,Math.min(s.targetSpeed,s.battle?.patch?.remaining?patchSpeed:28,s.battle?.pumping?pumpLimit:28,drive?.cooldown?8:28,faults?.speedLimited?5:s.hull<50?14:28),drive?.cooldown&&s.speed>8?1.5:.5)
+  s.speed=approach(s.speed,Math.min(s.targetSpeed,speedLimit(s).max),drive?.cooldown&&s.speed>8?1.5:.5)
   if(drive){
     const notice=tickDrive(drive,Math.min(s.speed,s.targetSpeed))
     if(notice)report(s,s.time+' s · '+notice)

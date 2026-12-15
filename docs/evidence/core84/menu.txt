@@ -1,0 +1,6 @@
+{ width: 1280, height: 720, top: 29.171875, gap: 14.625 }
+{ width: 1440, height: 900, top: 53.59375, gap: 40.828125 }
+{ width: 1920, height: 1080, top: 45.953125, gap: 33.765625 }
+{ width: 1024, height: 600, top: 13.4921875, gap: 9.7265625 }
+{ width: 1366, height: 768, top: 31.65625, gap: 17.59375 }
+{ width: 2560, height: 1080, top: 45.953125, gap: 33.765625 }

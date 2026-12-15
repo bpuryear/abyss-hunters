@@ -51,6 +51,8 @@
 
 [0.83 paired trial](../PLAYTESTS.md#083--fixed-camera) · An optional steady frame made a stopped tug easier to distinguish in one crossing. Ships appear smaller. Test range comprehension before changing the default.
 
+[0.84 helm limits](../PLAYTESTS.md#084--helm-limits) · The order and binding speed limit now agree with the simulation. An independent agent read the final instrument correctly. Test whether people can also explain how to recover. For the next gameplay pass, make the largest interrupted hold selectable in replay. Show lost seconds and recorded circumstances, distinguish simultaneous events from known causes and return the player to the preceding five seconds.
+
 # Why the current game feels thin
 
 Open ocean gives away most of the situation at the start. The roster supplies the answers, the objective is usually settled early under the tested script, and much of the remaining trip is spent executing a return. The game has detailed controls for individual moments. It rarely asks the captain to reconsider an earlier commitment.

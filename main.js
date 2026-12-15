@@ -102,12 +102,31 @@ function options(){
   write('options',prefs);icons()
 }
 function releaseModel(){cleanupModel?.();cleanupModel=null}
+const menu=$('home').querySelector('nav')
+function describeMode(button){
+  if(!button?.dataset.hint)return
+  menu.querySelector('.preferred')?.classList.remove('preferred')
+  button.classList.add('preferred')
+  $('menuHint').textContent=button.dataset.hint
+}
+menu.addEventListener('focusin',e=>describeMode(e.target))
+menu.addEventListener('pointerover',e=>{
+  if(!e.target.dataset.hint)return
+  if(menu.contains(document.activeElement))e.target.focus({preventScroll:true})
+  else describeMode(e.target)
+})
+function restoreHint(){
+  describeMode(menu.contains(document.activeElement)?document.activeElement:act('ocean'))
+}
+menu.addEventListener('pointerleave',restoreHint)
+menu.addEventListener('focusout',e=>{if(!menu.contains(e.relatedTarget))describeMode(act('ocean'))})
 function home(){
   releaseModel()
   s=null;panel.close();$('game').hidden=true;$('home').hidden=false
   const slot=loadBattle(),resume=act('continueBattle')
   resume.hidden=!slot.state&&!slot.invalid
   resume.textContent=slot.state?(slot.recovered?'Recover battle':'Continue single battle')+' · '+clock(slot.state.time):'Battle save unavailable'
+  resume.dataset.hint=slot.state?'Return to your saved battle on the paused chart.':'Review the problem with your saved battle.'
   const saved=loadPatrol().state
   act('resume').hidden=!saved
   const older=saved?.battle&&olderThanBoard(saved.battle)
@@ -115,9 +134,7 @@ function home(){
   if(older)act('campaign').after(act('resume'))
   else act('campaign').before(act('resume'))
   act('dock').hidden=!port
-  const visible=document.querySelectorAll('nav button:not([hidden])')
-  document.querySelectorAll('nav .preferred').forEach(b=>b.classList.remove('preferred'))
-  visible[0].classList.add('preferred')
+  restoreHint()
   document.title='Project Abyss'
 }
 options();home()
@@ -1647,15 +1664,16 @@ document.onkeydown=e=>{
   }
   if(!s&&!panel.open&&['ArrowRight','ArrowLeft'].includes(e.code)){
     const pair=[act('ocean'),act('planner')]
-    const i=pair.indexOf(document.activeElement)
+    const i=pair.indexOf(document.activeElement===document.body?menu.querySelector('.preferred'):document.activeElement)
     if(i>=0){e.preventDefault();pair[1-i].focus()}
     return
   }
   if(!s&&!panel.open&&['ArrowDown','ArrowUp','Enter'].includes(e.code)){
     const items=[...document.querySelectorAll('nav button:not([hidden],[data-act=planner])')]
-    const i=items.indexOf(document.activeElement===act('planner')?act('ocean'):document.activeElement)
+    const current=document.activeElement===document.body?menu.querySelector('.preferred'):document.activeElement
+    const i=items.indexOf(current===act('planner')?act('ocean'):current)
     if(e.code==='Enter'){
-      if(document.activeElement===document.body){e.preventDefault();items[0].click()}
+      if(document.activeElement===document.body){e.preventDefault();current.click()}
     }else{
       e.preventDefault()
       items[(i<0?0:(i+(e.code==='ArrowDown'?1:-1)+items.length)%items.length)].focus()

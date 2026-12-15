@@ -1,5 +1,5 @@
 import {floodRisk} from './support.js'
-import {patchSpeed} from './patch.js'
+import {speedLimit} from './speed-limit.js'
 import {hullState} from './campaign.js'
 import {breachRisk,waterReadout,pumpLimit} from './integrity.js'
 export function helmMode(s){
@@ -80,7 +80,7 @@ export function mountHelm(container,command){
     input.oninput=()=>command(key,+input.value)
     down.onclick=()=>command(key,+input.value-1)
     up.onclick=()=>command(key,+input.value+1)
-    return s=>{
+    return (s,limit)=>{
       const value=key==='heading'?Math.round(s[target])%360:s[target]
       input.value=value
       const blocked=key==='speed'&&!!s.repairing||key==='depth'&&!!s.battle?.own.trim
@@ -88,8 +88,12 @@ export function mountHelm(container,command){
       down.disabled=blocked||(key!=='heading'&&value<=0)
       up.disabled=blocked||(key!=='heading'&&value>=max)
       actual.textContent=display(d,s[key])
-      const cooling=key==='speed'&&s.battle?.drive?.cooldown
-      requested.textContent=blocked?'Locked':key==='speed'&&s.battle?.patch?.remaining?'Set '+value+' · Max '+patchSpeed:key==='speed'&&s.battle?.pumping?'Set '+value+' · Max '+pumpLimit:cooling?'→ '+Math.min(value,s.battle.own.drive?5:8)+' kn':'Set '+display(d,value)
+      if(key==='speed'){
+        root.classList.toggle('limited',!!limit.cause)
+        root.style.setProperty('--speed-limit',100*limit.max/max+'%')
+        input.setAttribute('aria-valuetext',value+' knots ordered'+(limit.cause?', '+limit.cause+' maximum '+limit.max+' knots':''))
+      }
+      requested.textContent=blocked?'Locked':'Set '+display(d,value)+(key==='speed'&&limit.cause?'\n'+limit.cause+' Max '+limit.max:'')
       root.style.setProperty('--reading',Math.min(100,s[key]/max*100)+'%')
       root.classList.toggle('pending',value!==Math.round(s[key])||blocked)
     }
@@ -100,16 +104,19 @@ export function mountHelm(container,command){
   const thermal=find('.thermal'),readout=thermal.firstChild,cruise=thermal.lastChild
   cruise.onclick=()=>command('speed',16)
   return (s,projection)=>{
+    const limit=speedLimit(s)
     const d=s.battle?.drive
     thermal.hidden=!d
     if(d){
       cruise.disabled=!!s.repairing
+      cruise.textContent=limit.cause?'Set 16 kn':'16 kn cruise'
       readout.textContent=d.cooldown?
-        s.targetSpeed+' kn set · Cool '+d.cooldown+'s':
-        'Heat '+Math.floor(d.heat)+'%'+(projection.trip?' · Limit in '+projection.trip+'s':d.heat===0?' · Cool ≤16 kn':'')
+        'Cooling · '+d.cooldown+'s':
+        limit.cause==='Drive'&&!d.heat?'Drive damaged':
+        'Heat '+Math.floor(d.heat)+'%'+(projection.trip?' · Limit in '+projection.trip+'s':d.heat===0&&!limit.cause?' · Cool ≤16 kn':'')
       thermal.classList.toggle('alert',!!d.cooldown||!!projection.trip||d.heat>=55)
     }
-    panels.forEach(update=>update(s))
+    panels.forEach(update=>update(s,limit))
     needle.setAttribute('transform','rotate('+s.heading+')')
     bug.setAttribute('transform','rotate('+s.targetHeading+')')
     const b=s.battle

@@ -25,8 +25,8 @@ nav{display:grid;margin-top:clamp(32px,7vh,102px);justify-items:start;gap:.3em;f
 #home button{position:relative;box-shadow:none;background:none;border:0;padding:0;text-shadow:0 2px 6px #03070c}
 nav button{font:400 1em/2.05 var(--display);letter-spacing:.035em;color:#c9d0d5}
 nav button:before{content:'';position:absolute;width:.47em;height:.47em;left:-1.24em;top:50%;transform:translateY(-50%) rotate(45deg);background:currentColor;visibility:hidden}
-nav:not(:has(:hover,:focus)) .preferred,nav button:hover,nav button:focus{color:#f5d496}
-nav:not(:has(:hover,:focus)) .preferred:before,nav button:hover:before,nav button:focus:before{visibility:visible}
+nav .preferred{color:#f5d496}
+nav .preferred:before{visibility:visible}
 #home nav button:focus-visible{outline:none}
 #home footer{position:absolute;bottom:5%;left:var(--edge);right:4vw;display:flex;align-items:center;justify-content:space-between;color:#bdc5c9;text-shadow:0 1px 5px #000;font:400 clamp(12px,1.02vw,19px) var(--book)}
 .tools{display:flex;gap:1.5rem}
@@ -481,10 +481,14 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
 
 #top [data-act=damage].leaking{color:#ffcd92;border-bottom:2px solid #df9468}
 #panel:has(#damageSheet){width:min(94vw,1060px);padding:0;background:#172022;border:1px solid #738080;box-shadow:0 15px 55px #000c}
-#panel:has(#damageSheet) h2{margin:0;padding:14px 20px 10px;font:400 21px var(--book)}
-#panel:has(#damageSheet)>[data-act=close]{position:absolute;top:10px;right:14px;width:auto;margin:0;padding:6px 14px}
-#damageSheet{position:relative;font:500 14px/1.35 var(--mono)}
-#damageSheet .sheetLine{position:absolute;right:158px;top:-37px;display:flex;gap:20px;color:#bed5cc;font-size:13px}
+/* Share the header with the sheet so either return label reserves its actual width. */
+#panel[open]:has(#damageSheet){display:grid;grid-template-columns:auto minmax(0,1fr) auto}
+#panel:has(#damageSheet) h2{grid-area:1/1;z-index:1;margin:0;padding:14px 20px 10px;font:400 21px var(--book)}
+#panel:has(#damageSheet)>[data-act=close]{grid-area:1/3;align-self:center;z-index:1;width:auto;margin:0 14px;padding:6px 14px}
+#damageSheet{position:relative;grid-area:1/1/3/-1;display:grid;grid-template-columns:subgrid;font:500 14px/1.35 var(--mono)}
+#damageSheet>*{grid-column:1/-1}
+#damageSheet :is(.lens,.sheetClock){grid-row:2}
+#damageSheet .sheetLine{grid-area:1/2;min-height:50px;display:flex;flex-wrap:wrap;justify-content:flex-end;align-content:center;gap:2px 16px;color:#bed5cc;font-size:13px}
 #damageSheet .sheetLine strong{color:#f6d192}
 .cutawayScene{position:relative;height:clamp(206px,35vh,315px);background:#081216;display:grid;place-items:center;overflow:hidden}
 .cutawayScene svg{max-height:100%;background:var(--stock);max-width:560px}
@@ -1130,3 +1134,11 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
   border:1px solid #667a71;background:transparent;color:#163e37;font:600 13px/1.2 system-ui
 }
 #panel #passageReview button[data-act=reviewCrew]:is(:hover,:focus-visible){background:#1a413a;color:#fff}
+
+#menuHint{margin-top:1.3em;width:38em;max-width:70vw;min-height:2.9em;font:400 clamp(14px,1.08vw,20px)/1.45 var(--display);color:#ebdfc6;text-shadow:0 1px 4px #000}
+@media(min-width:980px){
+ #home h1{font-size:min(7.6vw,13vh,170px)}
+ #home nav{font-size:clamp(15px,min(1.55vw,2.55vh),30px);margin-top:min(4vh,48px)}
+ #home nav button{line-height:1.78}
+ #home nav:has([data-act=resume]:not([hidden]),[data-act=continueBattle]:not([hidden]),[data-act=dock]:not([hidden])){gap:0}
+}

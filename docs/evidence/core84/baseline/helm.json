@@ -1,0 +1,46 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "a4f051648ca5ade133131c6315a6a021ba489ea71e50353872c51a71b137ecce",
+  "seed": 6,
+  "time": 412,
+  "steps": [
+    {
+      "name": "drive",
+      "clock": "06:52 / 22:00",
+      "actual": "5 kn",
+      "label": "Set 16 kn",
+      "compact": false,
+      "fits": true
+    },
+    {
+      "name": "compact",
+      "clock": "06:52 / 22:00",
+      "actual": "5 kn",
+      "label": "Set 16 kn",
+      "compact": true,
+      "fits": true
+    },
+    {
+      "name": "pump",
+      "clock": "06:52 / 22:00",
+      "actual": "5 kn",
+      "label": "Set 16 · Max 4",
+      "compact": true,
+      "fits": true
+    },
+    {
+      "name": "restored",
+      "clock": "06:52 / 22:00",
+      "actual": "5 kn",
+      "label": "Set 16 kn",
+      "compact": false,
+      "fits": true
+    }
+  ],
+  "issues": [],
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}

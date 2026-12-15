@@ -1,0 +1,431 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "6946c035716c93e6735d1d35b079513c003896e9bd7f5726c48ab157633bb74a",
+  "steps": [
+    {
+      "name": "plan",
+      "clock": "",
+      "visibleButtons": [
+        "Open ocean",
+        "Convoy crossing",
+        "Coastal drill",
+        "Manual · 9 kn",
+        "Auto · 16 kn",
+        "Calm\n#145",
+        "Settled\n#197",
+        "Gale\n#92",
+        "Random",
+        "North passage\n330 m radius · 16:53",
+        "Outer reach\n290 m radius · 14:40",
+        "Standard\n2 kits · 60s",
+        "Extra hands\n1 kit · 90s",
+        "Extra stores\n3 kits · 30s",
+        "Back",
+        "Passage trial",
+        "Begin battle"
+      ]
+    },
+    {
+      "name": "warning",
+      "clock": "06:06 / 22:00",
+      "visibleButtons": [
+        "Patrol menu (Esc)",
+        "Chart",
+        "External",
+        "Panel",
+        "Combat [C]",
+        "Damage [D]\nMain · Ready",
+        "Support available\nCrew 60s left",
+        "Brief",
+        "Pause or resume (Space)",
+        "Next event",
+        "1×",
+        "2×",
+        "4×",
+        "8×",
+        "16×",
+        "32×",
+        "Add waypoint",
+        "Convoy [I]",
+        "Coast",
+        "Patrol",
+        "Hull scale",
+        "+",
+        "−",
+        "Follow Sable",
+        "Release helm assistance",
+        "◆ Petrel\nVictor III\n15.80 km",
+        "Kelda\nBoris Chilikin\n16.87 km",
+        "Skeld\nKola wharf\n18.96 km",
+        "Tern\nKrivak I\n13.96 km",
+        "Transit\nOberon\n4.26 km",
+        "Fire torpedo · Petrel · 6 left",
+        "WATCH LOG\n＋",
+        "SABLE · HULL\nLEAKING\nLeaking · speed limited\nDrive !\nHelm\nTrim\nWater !",
+        "AMMO · 6\nDrift × 3",
+        "TORPEDOES\n6 aboard",
+        "Camera · Auto",
+        "Compare routes",
+        "−",
+        "+",
+        "Compact · H",
+        "−",
+        "+",
+        "Set 16 kn",
+        "−",
+        "+",
+        "Pump · 4 kn",
+        "Repair · 2 left"
+      ],
+      "chart": {
+        "lane": "◆ OUTER REACH\nClear now · Bergen approaching",
+        "helm": "N\nE\nS\nW\nHEADING\n357°\nSet 357°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n5 kn\nSet 16 kn\nDrive Max 5\n−\n0\n6\n12\n18\n24\n28\n+\nDrive damaged\nSet 16 kn\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 8% · Rising\nPump · 4 kn\nRepair · 2 left",
+        "clock": "06:06 / 22:00"
+      },
+      "alert": "PAUSED · Bergen within 1.8 km of Outer reach · Compare routes"
+    },
+    {
+      "name": "ready",
+      "clock": "06:54 / 22:00",
+      "visibleButtons": [
+        "Patrol menu (Esc)",
+        "Chart",
+        "External",
+        "Panel",
+        "Combat [C]",
+        "Damage [D]\nMain · Ready",
+        "Support available\nCrew 60s left",
+        "Brief",
+        "Pause or resume (Space)",
+        "Next event",
+        "1×",
+        "2×",
+        "4×",
+        "8×",
+        "16×",
+        "32×",
+        "Add waypoint",
+        "Convoy [I]",
+        "Coast",
+        "Patrol",
+        "Hull scale",
+        "+",
+        "−",
+        "Follow Sable",
+        "Release helm assistance",
+        "◆ Petrel\nVictor III\n15.91 km",
+        "Kelda\nBoris Chilikin\n16.76 km",
+        "Skeld\nKola wharf\n18.90 km",
+        "Tern\nKrivak I\n13.69 km",
+        "Transit\nOberon\n4.18 km",
+        "Fire torpedo · Petrel · 6 left",
+        "WATCH LOG\n＋",
+        "SABLE · HULL\nLEAKING\nLeaking · speed limited\nDrive !\nHelm\nTrim\nWater !",
+        "AMMO · 6\nDrift × 3",
+        "TORPEDOES\n6 aboard",
+        "Camera · Auto",
+        "Compare routes",
+        "−",
+        "+",
+        "Compact · H",
+        "−",
+        "+",
+        "Set 16 kn",
+        "−",
+        "+",
+        "Pump · 4 kn",
+        "Repair · 2 left"
+      ],
+      "chart": {
+        "lane": "◆ OUTER REACH\nClear now · Bergen approaching",
+        "helm": "N\nE\nS\nW\nHEADING\n357°\nSet 357°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n5 kn\nSet 16 kn\nDrive Max 5\n−\n0\n6\n12\n18\n24\n28\n+\nDrive damaged\nSet 16 kn\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 16% · Rising\nPump · 4 kn\nRepair · 2 left",
+        "clock": "06:54 / 22:00"
+      },
+      "alert": "PAUSED · Fjord finished yielding · Compare routes"
+    },
+    {
+      "name": "comparison",
+      "clock": "06:54 / 22:00",
+      "visibleButtons": [
+        "Review crew · D",
+        "Keep course",
+        "Switch to North"
+      ],
+      "focus": "close",
+      "review": "Paused 06:54 → Limit 22:00\n\nFlooding · loss at 15:15 on current orders.\n\nCURRENT COURSE\nReview crew · D\nOuter reach\nNo ETA\n\nClear now · Bergen approaching\n\n1586 m from the circle edge\n\nNo entry by 22:00 on current orders.\n\nConvoy est. 13:24–14:30\n\nPreview\tWater +60s\tEntry\tHold end\nKeep\t26%\tLoss 15:15\nPump\t0%\t—\t—\nRepair\t0%\t16:59\t17:10\nPump cap 4 kn. Repair uses 1 kit. Assumes you reset 16 kn at 07:54.\nPROPOSED COURSE\nNorth passage\nNo ETA\n\nTransit · 14:30–15:42\n\nNo entry by 22:00 if switched.\n\nSwitching sets 16 kn.\n\nHold locked until objective complete. Hold 12 s including entry. Stripes show traffic. No new damage or delays assumed.\n\nKeep course\nSwitch to North",
+      "rows": [
+        [
+          "Keep",
+          "26%",
+          "Loss 15:15"
+        ],
+        [
+          "Pump",
+          "0%",
+          "—",
+          "—"
+        ],
+        [
+          "Repair",
+          "0%",
+          "16:59",
+          "17:10"
+        ]
+      ],
+      "crew": {
+        "text": "Review crew · D",
+        "x": 1207.8671875,
+        "y": 162.890625,
+        "hit": true,
+        "focused": false
+      }
+    },
+    {
+      "name": "damage",
+      "clock": "06:54 / 22:00",
+      "visibleButtons": [
+        "DRIVE\nSpeed limited · 49% water",
+        "HELM\nSound",
+        "TRIM\nSound",
+        "Main deck",
+        "Support deck",
+        "Full cutaway",
+        "Support only",
+        "Start pumps",
+        "Repair Drive",
+        "Back to comparison"
+      ],
+      "sheet": "Sable · 06:54\nCrew ready\n2 kits left\nBoat water 16% · rising\nDRIVE\nSpeed limited · 49% water\nHELM\nSound\nTRIM\nSound\nMain deck\nSupport deck\nFull cutaway\nClick a room · Drag to turn\nCREW ORDERS\nCOST\nFORECAST AT 07:54\nCurrent orders\nMain · Crew ready\n26% rising · Drive leaking\nSupport\nStand by\nWorkshop · 45s\nQuarters · 15s\nStores · 30s\n60s available\nSelect a job to compare paired orders\nSupport only\nKeep main orders\nSame as current orders\nStart pumps\n4 kn max · no kit\n0% holding · Drive leaking\nRepair Drive\n60s stopped · 1 kit\n0% dry · sealed\n\nPaused. Estimates exclude new damage.",
+      "pump": {
+        "text": "Start pumps",
+        "x": 248.0625,
+        "y": 553.96875,
+        "hit": true,
+        "focused": false
+      }
+    },
+    {
+      "name": "escape",
+      "clock": "06:54 / 22:00",
+      "visibleButtons": [
+        "Review crew · D",
+        "Keep course",
+        "Switch to North"
+      ],
+      "focus": "reviewCrew",
+      "review": "Paused 06:54 → Limit 22:00\n\nFlooding · loss at 15:15 on current orders.\n\nCURRENT COURSE\nReview crew · D\nOuter reach\nNo ETA\n\nClear now · Bergen approaching\n\n1586 m from the circle edge\n\nNo entry by 22:00 on current orders.\n\nConvoy est. 13:24–14:30\n\nPreview\tWater +60s\tEntry\tHold end\nKeep\t26%\tLoss 15:15\nPump\t0%\t—\t—\nRepair\t0%\t16:59\t17:10\nPump cap 4 kn. Repair uses 1 kit. Assumes you reset 16 kn at 07:54.\nPROPOSED COURSE\nNorth passage\nNo ETA\n\nTransit · 14:30–15:42\n\nNo entry by 22:00 if switched.\n\nSwitching sets 16 kn.\n\nHold locked until objective complete. Hold 12 s including entry. Stripes show traffic. No new damage or delays assumed.\n\nKeep course\nSwitch to North",
+      "rows": [
+        [
+          "Keep",
+          "26%",
+          "Loss 15:15"
+        ],
+        [
+          "Pump",
+          "0%",
+          "—",
+          "—"
+        ],
+        [
+          "Repair",
+          "0%",
+          "16:59",
+          "17:10"
+        ]
+      ],
+      "crew": {
+        "text": "Review crew · D",
+        "x": 1207.8671875,
+        "y": 162.890625,
+        "hit": true,
+        "focused": true
+      }
+    },
+    {
+      "name": "damage-again",
+      "clock": "06:54 / 22:00",
+      "visibleButtons": [
+        "DRIVE\nSpeed limited · 49% water",
+        "HELM\nSound",
+        "TRIM\nSound",
+        "Main deck",
+        "Support deck",
+        "Full cutaway",
+        "Support only",
+        "Start pumps",
+        "Repair Drive",
+        "Back to comparison"
+      ],
+      "sheet": "Sable · 06:54\nCrew ready\n2 kits left\nBoat water 16% · rising\nDRIVE\nSpeed limited · 49% water\nHELM\nSound\nTRIM\nSound\nMain deck\nSupport deck\nFull cutaway\nClick a room · Drag to turn\nCREW ORDERS\nCOST\nFORECAST AT 07:54\nCurrent orders\nMain · Crew ready\n26% rising · Drive leaking\nSupport\nStand by\nWorkshop · 45s\nQuarters · 15s\nStores · 30s\n60s available\nSelect a job to compare paired orders\nSupport only\nKeep main orders\nSame as current orders\nStart pumps\n4 kn max · no kit\n0% holding · Drive leaking\nRepair Drive\n60s stopped · 1 kit\n0% dry · sealed\n\nPaused. Estimates exclude new damage.",
+      "pump": {
+        "text": "Start pumps",
+        "x": 248.0625,
+        "y": 553.96875,
+        "hit": true,
+        "focused": false
+      }
+    },
+    {
+      "name": "updated",
+      "clock": "06:54 / 22:00",
+      "visibleButtons": [
+        "Review crew · D",
+        "Keep course",
+        "Switch to North"
+      ],
+      "focus": "reviewCrew",
+      "review": "Paused 06:54 → Limit 22:00\nCURRENT COURSE\nReview crew · D\nOuter reach\nNo ETA\n\nClear now · Bergen approaching\n\n1586 m from the circle edge\n\nNo entry by 22:00 on current orders.\n\nConvoy est. 13:24–14:30\n\nPreview\tWater +60s\tEntry\tHold end\nPumping\t0%\t—\t—\nPumps off\t26%\tLoss 15:15\nRepair\t0%\t16:59\t17:10\nPump cap 4 kn. Repair uses 1 kit. Assumes you reset 16 kn at 07:54.\nPROPOSED COURSE\nNorth passage\nNo ETA\n\nTransit · 14:30–15:42\n\nNo entry by 22:00 if switched.\n\nSwitching sets 16 kn.\n\nHold locked until objective complete. Hold 12 s including entry. Stripes show traffic. No new damage or delays assumed.\n\nKeep course\nSwitch to North",
+      "rows": [
+        [
+          "Pumping",
+          "0%",
+          "—",
+          "—"
+        ],
+        [
+          "Pumps off",
+          "26%",
+          "Loss 15:15"
+        ],
+        [
+          "Repair",
+          "0%",
+          "16:59",
+          "17:10"
+        ]
+      ],
+      "crew": {
+        "text": "Review crew · D",
+        "x": 1207.8671875,
+        "y": 134,
+        "hit": true,
+        "focused": true
+      }
+    },
+    {
+      "name": "kept",
+      "clock": "06:54 / 22:00",
+      "visibleButtons": [
+        "Patrol menu (Esc)",
+        "Chart",
+        "External",
+        "Panel",
+        "Combat [C]",
+        "Damage [D]\nMain · Pumping",
+        "Support available\nCrew 60s left",
+        "Brief",
+        "Pause or resume (Space)",
+        "Next event",
+        "1×",
+        "2×",
+        "4×",
+        "8×",
+        "16×",
+        "32×",
+        "Add waypoint",
+        "Convoy [I]",
+        "Coast",
+        "Patrol",
+        "Hull scale",
+        "+",
+        "−",
+        "Follow Sable",
+        "Release helm assistance",
+        "◆ Petrel\nVictor III\n15.91 km",
+        "Kelda\nBoris Chilikin\n16.76 km",
+        "Skeld\nKola wharf\n18.90 km",
+        "Tern\nKrivak I\n13.69 km",
+        "Transit\nOberon\n4.18 km",
+        "Fire torpedo · Petrel · 6 left",
+        "WATCH LOG\n＋",
+        "SABLE · HULL\nLEAKING\nLeaking · speed limited\nDrive !\nHelm\nTrim\nWater !",
+        "AMMO · 6\nDrift × 3",
+        "TORPEDOES\n6 aboard",
+        "Camera · Auto",
+        "Compare routes",
+        "−",
+        "+",
+        "Compact · H",
+        "−",
+        "+",
+        "Set 16 kn",
+        "−",
+        "+",
+        "Stop pump",
+        "Repair · 2 left"
+      ],
+      "chart": {
+        "lane": "◆ OUTER REACH\nClear now · Bergen approaching",
+        "helm": "N\nE\nS\nW\nHEADING\n357°\nSet 357°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n5 kn\nSet 16 kn\nPump Max 4\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0%\nSet 16 kn\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 16% · Falling\nStop pump\nRepair · 2 left",
+        "clock": "06:54 / 22:00"
+      },
+      "alert": "PAUSED · Fjord finished yielding · Compare routes"
+    },
+    {
+      "name": "repair",
+      "clock": "06:54 / 22:00",
+      "visibleButtons": [
+        "Patrol menu (Esc)",
+        "Chart",
+        "External",
+        "Panel",
+        "Combat [C]",
+        "Damage [D]\nMain · Repair 60s",
+        "Support available\nCrew 60s left",
+        "Brief",
+        "Pause or resume (Space)",
+        "Next event",
+        "1×",
+        "2×",
+        "4×",
+        "8×",
+        "16×",
+        "32×",
+        "Add waypoint",
+        "Convoy [I]",
+        "Coast",
+        "Patrol",
+        "Hull scale",
+        "+",
+        "−",
+        "Follow Sable",
+        "Repairing · 60 s",
+        "◆ Petrel\nVictor III\n15.91 km",
+        "Kelda\nBoris Chilikin\n16.76 km",
+        "Skeld\nKola wharf\n18.90 km",
+        "Tern\nKrivak I\n13.69 km",
+        "Transit\nOberon\n4.18 km",
+        "Fire torpedo · Petrel · 6 left",
+        "WATCH LOG\n＋",
+        "SABLE · HULL\nLEAKING\nLeaking · speed limited\nDrive !\nHelm\nTrim\nWater !",
+        "AMMO · 6\nDrift × 3",
+        "TORPEDOES\n6 aboard",
+        "Camera · Auto",
+        "Compare routes",
+        "−",
+        "+",
+        "Compact · H",
+        "−",
+        "+",
+        "Set 16 kn",
+        "−",
+        "+",
+        "Pump · 4 kn",
+        "Repairing 60 s"
+      ]
+    }
+  ],
+  "errors": [],
+  "seed": 163,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "plan": "Auto · 16 kn · Reach circle ~14:44\nCalm · 22:00 limit · North closed 14:30–15:42.\nAfter the objective, hold Outer reach for 12 s.\nConvoy traffic can reset an Outer reach hold.",
+  "final": {
+    "lane": "◆ OUTER REACH\nClear now · Bergen approaching",
+    "helm": "N\nE\nS\nW\nHEADING\n357°\nSet 357°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n5 kn\nSet 16 kn\nPump Max 4\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0%\nSet 16 kn\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 16% · Falling\nStop pump\nRepair · 2 left",
+    "clock": "06:54 / 22:00"
+  },
+  "repair": "N\nE\nS\nW\nHEADING\n357°\nSet 357°\n−\nN\nE\nS\nW\nN\n+\nAuto helm · Outer\nCompact · H\nSPEED\n5 kn\nLocked\n−\n0\n6\n12\n18\n24\n28\n+\nDrive damaged\nSet 16 kn\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nSABLE · HULL\nLeaking\nWater 16% · Falling\nPump · 4 kn\nRepairing 60 s"
+}
