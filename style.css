@@ -1424,3 +1424,5 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 .returnCheck thead,.returnCheck tbody tr+tr{color:#b7c7c0}
 .returnCheck strong{color:#ffad83}
 dialog:has(.returnCheck) [data-act=close]:focus{outline:2px solid #a8d5bf;outline-offset:1px}
+#lookDirection:not(:empty){display:inline-flex;align-items:center;gap:.42rem;margin-left:.85rem;padding-left:.78rem;border-left:1px solid #d1e5de65;font:500 .78rem var(--mono);letter-spacing:.03em;text-transform:uppercase;color:#a9e5df}
+#lookDirection:not(:empty)::before{content:"";width:12px;height:14px;background:currentColor;clip-path:polygon(50% 0,100% 95%,50% 72%,0 95%);transform:rotate(var(--direction))}

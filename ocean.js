@@ -1,3 +1,4 @@
+import {viewAngle} from './view-angle.js'
 import {seaRuler,formationFrame,formationPitch,formationExtent} from './formation.js'
 import {renderScale} from './graphics.js'
 import {writeSternPath} from './stern.js'
@@ -936,7 +937,7 @@ export function createOcean(canvas){
  const foam=departureFoam(scene)
  const trail=wakeTrail(scene,uniforms.front)
  const contacts=new Map()
- const eyePoint=new T.Vector3()
+ const eyePoint=new T.Vector3(),look=new T.Vector3()
  const zero=new T.Vector2()
  const insert=new T.Group()
  scene.add(insert)
@@ -1220,6 +1221,7 @@ export function createOcean(canvas){
    camera.lookAt(origin.x-6*Math.sin(focusAngle)+shake*Math.cos(t*53),
      origin.y+(focus?.kind==='site'?9:3)+shake*Math.sin(t*61),origin.z-6*Math.cos(focusAngle))
    if(inWake||group)camera.lookAt(origin)
+   render.viewAngle=inWake||group?null:viewAngle(camera.getWorldDirection(look),s.heading)
    if(coast?.visible||traffic)camera.updateMatrixWorld()
    if(group&&!singleLock)render.seaRuler?.(seaRuler(camera,depth,w,h,chartWidth,sidebar))
    if(coast?.visible&&!coast.children[0].userData.inView(camera)){

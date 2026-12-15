@@ -1,3 +1,4 @@
+import {showAngle} from './view-angle.js'
 import {ferryReport} from './ferry.js'
 import {returnCheck} from './return-check.js'
 import {canAssignStores,diversionBrief} from './diversion-brief.js'
@@ -232,6 +233,9 @@ function stand(job){
 // An explicit chart frame survives trips to the exterior. The inset always
 // uses the camera subject. Neither choice belongs in the simulation log.
 let chartMember=null,chartOrigin,formationOrigin
+function chartSubject(){
+  return external?focusId:map.subject(chartMember??focusId)
+}
 function frameMember(key){
   // A second inspection must still return to the original chart.
   chartOrigin??={member:chartMember,camera:focusId,restore:map.bookmark()}
@@ -508,6 +512,8 @@ const map=chart($('map'),steer,chartSelection,()=>plotting,paired=>{
   if(pairButton.getAttribute('aria-pressed')!==String(paired))pairButton.setAttribute('aria-pressed',String(paired))
 },$('chartReading'))
 function view(useSea,keepPlot=false){
+  const prior=document.activeElement
+  const switching=external!==useSea
   if(!keepPlot)plotting=false
   if(!useSea){
     if(seaRequest?.opening)last=performance.now()
@@ -549,6 +555,10 @@ function view(useSea,keepPlot=false){
   act('inset').textContent=inset?'Hide chart':'Show chart'
   act('chart').classList.toggle('active',!external)
   act('external').classList.toggle('active',external)
+  act('chart').setAttribute('aria-pressed',String(!external))
+  act('external').setAttribute('aria-pressed',String(external))
+  if(switching&&prior?.tagName==='BUTTON'&&!prior.getClientRects().length&&!panel.open)
+    act(external?'external':'chart').focus({preventScroll:true})
 }
 let seeking=false,stopReason=''
 function cancelSeek(){
@@ -927,7 +937,7 @@ function refresh(){
     act('foeCam').textContent=b.rival
     act('foeCam').classList.toggle('active',!!focusId)
     act('ownCam').classList.toggle('active',!focusId)
-    const watched=b.convoy?.members.find(v=>v.id===(external?focusId:chartMember??focusId))
+    const watched=b.convoy?.members.find(v=>v.id===chartSubject())
     const observing=!!watched
     pairButton.hidden=!watched||!b.bluewater
     if(watched){
@@ -1032,7 +1042,7 @@ function refresh(){
       $('plotNotice').hidden=true
     }
     const chartProjection=commandLine?.station?{...projection,check:commandLine.fix}:projection
-    map.draw(s,selectedId,chartProjection,external?focusId:chartMember??focusId,external&&draft?.goal?null:draft,!external&&!!chartMember)
+    map.draw(s,selectedId,chartProjection,chartSubject(),external&&draft?.goal?null:draft,!external&&(!!chartMember||chartSubject()!==focusId))
   }
 }
 function relayDepth(){
@@ -1420,6 +1430,7 @@ function drawSea(wall,force=false){
     if(!render.fixedFrame)rejoining=undefined
   }
   render(pose,visual.time,prefs.quality==='economy'&&!photo,focusId,sidebar,wall,force,paused,chart,breaches,acc,cinematicMotion(photo?null:shot?.title,shotElapsed(s,shot,acc)),inWake(),poseFraction)
+  showAngle($('lookDirection'),station||photo||formation||closeFrame?null:render.viewAngle)
 }
 function capture(){
   const name=$('subject').textContent+'-'+s.time+'s.png'
@@ -1697,10 +1708,10 @@ const actions={
       chartMember=member
       if(!member&&camera!==focusId&&(follow==='pair'||follow==='watched')&&s.battle.convoy.members.some(v=>v.id===camera))chartMember=camera
       chartOrigin=null
-    }else map.adjust('pair',s)
+    }else map.adjust('pair',s,chartSubject())
     refresh()
   },
-  hulls:()=>{map.adjust('hulls',s);refresh()},
+  hulls:()=>{map.adjust('hulls',s,chartSubject());refresh()},
   combat:async()=>{
     if(s?.battle?.duty)return
     if(!s?.single)return
@@ -1797,7 +1808,7 @@ const actions={
   rate:()=>{cancelSeek();rate=rate===32?1:rate*2;refresh()},
   convoyReport:()=>{
     const members=s.battle.convoy.members
-    const subject=external?focusId:chartMember??focusId
+    const subject=chartSubject()
     inspectGroup(convoyStop()?incidentMember():(members.find(v=>v.id===subject)??members[0]).id)
   },
   incidentReport:()=>inspectGroup(incidentMember()),
@@ -2102,7 +2113,7 @@ const actions={
   chart:()=>{view(false);refresh()},
   external:async(opening=false)=>{
     leaveStation()
-    const request=seaRequest={opening:opening||seaRequest?.opening}
+    const request=seaRequest={opening:opening||!render||seaRequest?.opening}
     try{
       if(!render){
         const ocean=await import('./ocean.js')

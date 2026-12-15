@@ -6,6 +6,8 @@ export function placeLabels(items,blocks,w,h){
   for(const item of items){
     const {x,y,width,height=20,gap=27,side=1}=item
     if(x<0||y<0||x>w||y>h)continue
+    // Never draw a leader from a symbol concealed by the inset ruler.
+    if(!item.required&&blocks.some(b=>b.opaque&&x>=b.left&&x<=b.right&&y>=b.top&&y<=b.bottom))continue
     const half=height/2
     let best,score=Infinity
     function tryAt(left,cy,cost){

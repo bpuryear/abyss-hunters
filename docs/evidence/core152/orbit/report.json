@@ -1,0 +1,81 @@
+{
+  "baseline": false,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "69583706b65f689d6b246be6373e171564751f5a2dae06337747cd130be76c7e",
+  "frames": [
+    {
+      "name": "start",
+      "clock": "00:00 / 22:00",
+      "values": [
+        "36",
+        "9",
+        "38"
+      ],
+      "direction": "VIEW 274° W",
+      "chart": "false",
+      "external": "true",
+      "visible": true
+    },
+    {
+      "name": "orbit",
+      "clock": "00:00 / 22:00",
+      "values": [
+        "36",
+        "9",
+        "38"
+      ],
+      "direction": "VIEW 004° N",
+      "chart": "false",
+      "external": "true",
+      "visible": true
+    },
+    {
+      "name": "wide",
+      "clock": "00:00 / 22:00",
+      "values": [
+        "36",
+        "9",
+        "38"
+      ],
+      "direction": "VIEW 003° N",
+      "chart": "false",
+      "external": "true",
+      "focused": "wide",
+      "visible": true
+    },
+    {
+      "name": "chart",
+      "clock": "00:00 / 22:00",
+      "values": [
+        "36",
+        "9",
+        "38"
+      ],
+      "direction": "View 003° N",
+      "chart": "true",
+      "external": "false",
+      "focused": "chart",
+      "visible": false
+    },
+    {
+      "name": "back",
+      "clock": "00:00 / 22:00",
+      "values": [
+        "36",
+        "9",
+        "38"
+      ],
+      "direction": "VIEW 003° N",
+      "chart": "false",
+      "external": "true",
+      "focused": "external",
+      "visible": true
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

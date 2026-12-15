@@ -1994,3 +1994,7 @@ A second simulation probe used 128 new Sealed starts. Among 62 eligible, the var
 ## 0.151 · Aster at East Quay
 
 [Matched departures and crew choices](gap51/ferry151.md). Seed 13 saved and restored during an Aster delay. Seed 6 completed and retried. 686 tests passed. All 44 holdout reroutes preserved the original cargo time and result. The new timetable still created 121 queues in 128 holdout starts.
+
+## 0.152 · Chart and camera continuity
+
+[Browser captures, comparison and limits](gap51/views152.md). The exterior readout turned from 274° to 004° as the camera orbited. Sable stayed at 036°, 9 kn and 38 m. Switching to the chart from the large inset and back recovered keyboard focus. The old build lost Bergen at pair and hull scale. In the new build each view retained its label coordinates. The first iteration omitted the scene rotation and showed 238° on departure. Fixed and covered with a regression.

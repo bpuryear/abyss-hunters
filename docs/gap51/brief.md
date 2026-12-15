@@ -1,5 +1,7 @@
 # The same battle in 128 different seas
 
+**0.152 · [Chart and camera continuity](views152.md)** · V switches views without replacing a framed ship. The exterior shows the camera direction beside the subject. M changes the inset size.
+
 **0.151 · [Aster at East Quay](ferry151.md)** · Try Broken convoy 13 with Auto. Open Brief at 05:23 to see why Kelda is waiting. On 128 fresh starts the ferry changed 33 cargo outcomes. Queues remain too common.
 
 **0.150 · [Return comparison and benchmark correction](return150.md)** · Keeping the boat stopped inside the return circle raised active repair wins from 120 to 137 of 146. The earlier restart order confounded the test. Withdrawal now shows both hold budgets and cancellation restores the previous screen.
