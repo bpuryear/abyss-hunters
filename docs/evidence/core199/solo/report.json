@@ -1,0 +1,67 @@
+{
+  "runs": [
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "location": "Norwegian Sea · 1987 · Area chart",
+      "seed": "7",
+      "initial": [
+        36,
+        9,
+        38
+      ],
+      "time": 160,
+      "detail": "Fjord · Cargo liner\n6.21 km from Sable\nFjord’s pilot · 11:00 · Left group at 01:59\nCurrent waits · East 210 s · West 12 s\nIf Fjord reaches the pilot alone\nEast 12 s · West 210 s",
+      "bounds": [
+        {
+          "left": 863,
+          "right": 976.375,
+          "top": 265.15625,
+          "bottom": 282.15625,
+          "visible": true
+        },
+        {
+          "left": 863,
+          "right": 987.71875,
+          "top": 284.046875,
+          "bottom": 301.046875,
+          "visible": true
+        },
+        {
+          "left": 863,
+          "right": 1115.3125,
+          "top": 302.9375,
+          "bottom": 319.9375,
+          "visible": true
+        },
+        {
+          "left": 863,
+          "right": 1097.125,
+          "top": 321.828125,
+          "bottom": 338.828125,
+          "visible": true
+        },
+        {
+          "left": 863,
+          "right": 1059.234375,
+          "top": 340.71875,
+          "bottom": 357.71875,
+          "visible": true
+        },
+        {
+          "left": 863,
+          "right": 1000.671875,
+          "top": 359.609375,
+          "bottom": 376.609375,
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "sha256": "60107b3034f3a04ee9b16a625de6a64730884a50d45fe3b771c4699a8ad3d978",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "passed": true
+}

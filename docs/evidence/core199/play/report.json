@@ -1,0 +1,55 @@
+{
+  "baseline": false,
+  "runs": [
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "location": "Norwegian Sea · 1987 · Area chart",
+      "seed": "5",
+      "initial": [
+        36,
+        9,
+        38
+      ],
+      "closed": {
+        "time": 64,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "history": "Bergen · Berth closed. Slowing to a stop.",
+        "stamp": "01:00",
+        "sheet": "Convoy\n01:04 · Paused\n\nCamera · Sable\n\nFjord\nUnder way\nBergen\nPort hold\nPuffin\nUnder way\nFjord · Cargo liner\n5.68 km from Sable\nFjord’s pilot · 11:00 · With convoy\nWest exit · No convoy inside.\nThrough water\n038°\n9.0 kn\nOver ground\n035°\n9.5 kn\nCurrent to\n000°\n0.7 kn\nRecent activity\n00:00\nUnder way\nLive report · Fjord\nFit Sable + Fjord on chart\nBack\nFollow Fjord in exterior"
+      },
+      "convoy": {
+        "time": 160,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "history": "Fjord waits for Bergen. Pilot appointment at risk.",
+        "stamp": "02:00",
+        "sheet": "Convoy\n02:40 · Paused\n\nCamera · Sable\n\nFjord\nHolding back for convoy\nBergen\nPort hold\nPuffin\nHolding back for convoy\nFjord · Cargo liner\n5.63 km from Sable\nFjord’s pilot · 11:00 · Stayed with Bergen at 02:00\nCurrent waits · East 210 s · West 12 s\nThrough water\n040°\n5.0 kn\nOver ground\n035°\n5.5 kn\nCurrent to\n000°\n0.7 kn\nRecent activity\n02:00\nHolding back for convoy\n00:00\nUnder way\nLive report · Fjord\nFit Sable + Fjord on chart\nBack\nFollow Fjord in exterior"
+      },
+      "reopened": {
+        "time": 192,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "history": "Bergen · Berth reopened. Under way.",
+        "stamp": "03:01"
+      },
+      "log": "Watch log\nMove left\nExpand\nSABLE　/　DEPTH RECORD\nPAUSED 03:12 · 38 M\n0 m\n15 m\n30 m\n45 m\n00:00\n01:00\n02:00\n03:12\nReview 03:12\nActual 38 m\nOrdered 38 m\n9.0 kn　·　036°　·　Water 0%\nLatest\nFirst sample 00:00\nReached 00:00\nREPORTS\nNEWEST FIRST · PATROL AND CONTACTS\nBergen · Berth reopened. Under way.\nFjord waits for Bergen. Pilot appointment at risk.\nBergen · Berth closed. Slowing to a stop.\nPatrol started.\nSelect a report to review depth. Orders appear one second later.\nClose · Stay paused"
+    }
+  ],
+  "sha256": "60107b3034f3a04ee9b16a625de6a64730884a50d45fe3b771c4699a8ad3d978",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "passed": true
+}
