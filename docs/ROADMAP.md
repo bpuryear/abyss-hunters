@@ -1,5 +1,7 @@
 # Gameplay priorities
 
+[Patrol UI plan](PATROL_UI_PLAN.md) · Start with safe decision dialogs and a quieter chart. The plan includes six measured views, a clickable layout study, a delivery sequence and playtest checks for #2.
+
 [Read the comparative roadmap](gap51/roadmap.md) for the evidence, specific experiments, owners, release checks and reasons to reverse a decision. The [0.51 scripted walkthrough](gap51/playthrough.md) records the starting point.
 
 1. Preserve a reference encounter. Compare the same conditions with and without timed input and matched resources. Record which decisions change.
