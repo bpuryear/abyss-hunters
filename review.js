@@ -21,7 +21,7 @@ export function reviewFrame(s){
   const b=s.battle,m=b.own,g=s.goal
   const water=waterReadout(m,s.repairing,b.pumping)
   const incident=b.lastOwn===s.time&&m.latest
-  return {time:s.time,x:s.x,y:s.y,gx:g.x,gy:g.y,radius:g.radius,alternate:!!b.traffic.diverted,
+  return {time:s.time,speed:s.speed,heading:Math.round(s.heading)%360,x:s.x,y:s.y,gx:g.x,gy:g.y,radius:g.radius,alternate:!!b.traffic.diverted,
     routeReset:b.holdResetAt===s.time-1,trafficClosed:!!blocked(s),
     ternClosed:escortAt(s,b.traffic.diverted?'alternate':'main'),
     gate:g.name,hold:b.plan.seconds,passage:returnState(s),secure:b.secured||0,

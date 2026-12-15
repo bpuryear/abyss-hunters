@@ -1,0 +1,69 @@
+{
+  "sha256": "60bb966fba092301badd593760ccc333fda79d9415d36cc9ccd94ac7821247c8",
+  "chromium": "156.0.8078.79",
+  "seed": 1987,
+  "baseline": true,
+  "cases": [
+    {
+      "width": 1280,
+      "height": 720,
+      "duty": "berth",
+      "events": [
+        [
+          "01:00",
+          "PAUSED · Bergen under way · Stay within 900 m of start at 03:00."
+        ],
+        [
+          "02:12",
+          "PAUSED · Bergen reports engine trouble."
+        ],
+        [
+          "02:14",
+          "PAUSED · Bergen crossed the line · Stay within 900 m at 03:00."
+        ],
+        [
+          "03:00",
+          "PAUSED · Watch transferred to Bergen · Return via Outer reach."
+        ]
+      ],
+      "captures": [
+        {
+          "name": "chart",
+          "clipped": [],
+          "clock": "03:00",
+          "paused": true,
+          "chart": true,
+          "speed": "0",
+          "depth": "25",
+          "actual": "25 m",
+          "objective": "Bergen watch complete · Outer reach · 8574 m to circle · hold inside for 12 s",
+          "report": "Watch transferred to Bergen · Return via Outer reach.",
+          "hint": "PAUSED · Watch transferred to Bergen · Return via Outer reach.",
+          "dialog": "",
+          "review": false,
+          "overflow": null
+        },
+        {
+          "name": "log",
+          "clipped": [],
+          "clock": "03:00",
+          "paused": true,
+          "chart": true,
+          "speed": "0",
+          "depth": "25",
+          "actual": "25 m",
+          "objective": "Bergen watch complete · Outer reach · 8574 m to circle · hold inside for 12 s",
+          "report": "Watch transferred to Bergen · Return via Outer reach.",
+          "hint": "PAUSED · Watch transferred to Bergen · Return via Outer reach.",
+          "dialog": "Watch log\nWatch transferred to Bergen · Return via Outer reach.\nBergen crossed the line · Stay within 900 m at 03:00.\nBergen reports engine trouble.\nBergen under way · Stay within 900 m of start at 03:00.\nReturn route changed to Outer reach.\nHunt Petrel. Then hold North passage for 12 s.\nClose",
+          "review": false,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

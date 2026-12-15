@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.105 · Watch history** · In a single battle press K. Click a report or the depth trace to inspect Sable at an earlier second. Latest returns to now. [Desktop comparison](docs/gap51/history.md).
+
 **0.104 · Pilot slots** · Choose Plan battle → Convoy crossing → Pilot slots. Compare 70001 and 70019 using the [booking guide and trial results](docs/gap51/slots.md).
 
 **0.103 · Bergen watch** · Plan battle → Convoy crossing → Bergen → Auto → Outer reach. Enter 159 and follow the [late watch](docs/gap51/bergen.md).

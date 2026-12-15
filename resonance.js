@@ -1,3 +1,4 @@
+import {addReport} from './watch-stamps.js'
 import {setWater} from './integrity.js'
 
 // Echo resolves as a three-note arcade challenge on the crew clock.
@@ -69,7 +70,6 @@ export function finishWake(s){
   // Practice reuses only the completed rhythm, without live notes or chart data.
   w.lastPattern={span:w.run.span,windows:w.run.windows.slice()}
   w.run=null
-  s.log.unshift(w.last)
-  s.log.length=Math.min(32,s.log.length)
+  addReport(s,w.last)
   return stages
 }

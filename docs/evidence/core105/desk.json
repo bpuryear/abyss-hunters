@@ -1,0 +1,633 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "07cd5977fafc592022b03e23be68124860ead95152b5b6f638fb3368e5e48940",
+  "steps": [
+    {
+      "name": "chart",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 509.609375,
+        "scrollTop": 0,
+        "scrollHeight": 510
+      },
+      "sidebar": {
+        "x": 976,
+        "y": 48,
+        "width": 304,
+        "height": 509.609375,
+        "scrollTop": 0,
+        "scrollHeight": 510
+      },
+      "roll": {
+        "x": 979,
+        "y": 48,
+        "width": 301,
+        "height": 404.015625,
+        "scrollTop": 0,
+        "scrollHeight": 404
+      },
+      "helm": {
+        "x": 0,
+        "y": 603.609375,
+        "width": 1280,
+        "height": 116.390625,
+        "scrollTop": 0,
+        "scrollHeight": 115
+      },
+      "panel": null,
+      "order": "Manual helm9 kn set",
+      "log": {
+        "x": 1178,
+        "y": 453.015625,
+        "width": 102,
+        "height": 28,
+        "scrollTop": 0,
+        "scrollHeight": 27
+      },
+      "hull": {
+        "x": 979,
+        "y": 452.015625,
+        "width": 301,
+        "height": 105.59375,
+        "scrollTop": 0,
+        "scrollHeight": 105
+      },
+      "mode": "Manual helm",
+      "speed": "9",
+      "clock": "00:00 / 22:00"
+    },
+    {
+      "name": "folded",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1280,
+        "height": 477.609375,
+        "scrollTop": 0,
+        "scrollHeight": 478
+      },
+      "sidebar": null,
+      "roll": null,
+      "helm": {
+        "x": 0,
+        "y": 603.609375,
+        "width": 1280,
+        "height": 116.390625,
+        "scrollTop": 0,
+        "scrollHeight": 115
+      },
+      "panel": null,
+      "order": "Manual helm9 kn set",
+      "log": null,
+      "hull": null,
+      "mode": "Manual helm",
+      "speed": "9",
+      "clock": "00:00 / 22:00"
+    },
+    {
+      "view": "folded",
+      "before": "00:00 / 22:00",
+      "access": "button and K",
+      "held": true
+    },
+    {
+      "name": "unfolded",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 509.609375,
+        "scrollTop": 0,
+        "scrollHeight": 510
+      },
+      "sidebar": {
+        "x": 976,
+        "y": 48,
+        "width": 304,
+        "height": 509.609375,
+        "scrollTop": 0,
+        "scrollHeight": 510
+      },
+      "roll": {
+        "x": 979,
+        "y": 48,
+        "width": 301,
+        "height": 404.015625,
+        "scrollTop": 0,
+        "scrollHeight": 404
+      },
+      "helm": {
+        "x": 0,
+        "y": 603.609375,
+        "width": 1280,
+        "height": 116.390625,
+        "scrollTop": 0,
+        "scrollHeight": 115
+      },
+      "panel": null,
+      "order": "Manual helm9 kn set",
+      "log": {
+        "x": 1178,
+        "y": 453.015625,
+        "width": 102,
+        "height": 28,
+        "scrollTop": 0,
+        "scrollHeight": 27
+      },
+      "hull": {
+        "x": 979,
+        "y": 452.015625,
+        "width": 301,
+        "height": 105.59375,
+        "scrollTop": 0,
+        "scrollHeight": 105
+      },
+      "mode": "Manual helm",
+      "speed": "9",
+      "clock": "00:00 / 22:00"
+    },
+    {
+      "exterior": false,
+      "checks": [
+        {
+          "key": "#faults",
+          "parent": "#hullDock [data-act=inspectHullDamage]",
+          "correct": true
+        },
+        {
+          "key": "#cutaway",
+          "parent": "#hullDock [data-act=inspectHullDamage]",
+          "correct": true
+        },
+        {
+          "key": "[data-act=log]",
+          "parent": "#hullDock",
+          "correct": true
+        },
+        {
+          "key": "#repairEffect",
+          "parent": "#hullDock",
+          "correct": true
+        },
+        {
+          "key": "#detailOrder",
+          "parent": "#hullDock",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "exterior": true,
+      "checks": [
+        {
+          "key": "#faults",
+          "parent": "#stage #battle",
+          "correct": true
+        },
+        {
+          "key": "#cutaway",
+          "parent": "#stage #battle",
+          "correct": true
+        },
+        {
+          "key": "[data-act=log]",
+          "parent": "article.log",
+          "correct": true
+        },
+        {
+          "key": "#repairEffect",
+          "parent": "#stage #battle",
+          "correct": true
+        },
+        {
+          "key": "#detailOrder",
+          "parent": "#stage #battle",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "view": "external",
+      "before": "00:00 / 22:00",
+      "access": "button and K",
+      "held": true
+    },
+    {
+      "exterior": false,
+      "checks": [
+        {
+          "key": "#faults",
+          "parent": "#hullDock [data-act=inspectHullDamage]",
+          "correct": true
+        },
+        {
+          "key": "#cutaway",
+          "parent": "#hullDock [data-act=inspectHullDamage]",
+          "correct": true
+        },
+        {
+          "key": "[data-act=log]",
+          "parent": "#hullDock",
+          "correct": true
+        },
+        {
+          "key": "#repairEffect",
+          "parent": "#hullDock",
+          "correct": true
+        },
+        {
+          "key": "#detailOrder",
+          "parent": "#hullDock",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "name": "returned",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 509.609375,
+        "scrollTop": 0,
+        "scrollHeight": 510
+      },
+      "sidebar": {
+        "x": 976,
+        "y": 48,
+        "width": 304,
+        "height": 509.609375,
+        "scrollTop": 0,
+        "scrollHeight": 510
+      },
+      "roll": {
+        "x": 979,
+        "y": 48,
+        "width": 301,
+        "height": 404.015625,
+        "scrollTop": 0,
+        "scrollHeight": 404
+      },
+      "helm": {
+        "x": 0,
+        "y": 603.609375,
+        "width": 1280,
+        "height": 116.390625,
+        "scrollTop": 0,
+        "scrollHeight": 115
+      },
+      "panel": null,
+      "order": "Manual helm9 kn set",
+      "log": {
+        "x": 1178,
+        "y": 453.015625,
+        "width": 102,
+        "height": 28,
+        "scrollTop": 0,
+        "scrollHeight": 27
+      },
+      "hull": {
+        "x": 979,
+        "y": 452.015625,
+        "width": 301,
+        "height": 105.59375,
+        "scrollTop": 0,
+        "scrollHeight": 105
+      },
+      "mode": "Manual helm",
+      "speed": "9",
+      "clock": "00:00 / 22:00"
+    },
+    {
+      "name": "inspected",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 509.609375,
+        "scrollTop": 0,
+        "scrollHeight": 510
+      },
+      "sidebar": {
+        "x": 976,
+        "y": 48,
+        "width": 304,
+        "height": 509.609375,
+        "scrollTop": 0,
+        "scrollHeight": 510
+      },
+      "roll": {
+        "x": 979,
+        "y": 48,
+        "width": 301,
+        "height": 404.015625,
+        "scrollTop": 0,
+        "scrollHeight": 404
+      },
+      "helm": {
+        "x": 0,
+        "y": 603.609375,
+        "width": 1280,
+        "height": 116.390625,
+        "scrollTop": 0,
+        "scrollHeight": 115
+      },
+      "panel": {
+        "x": 110,
+        "y": 132.625,
+        "width": 1060,
+        "height": 454.734375,
+        "scrollTop": 0,
+        "scrollHeight": 453
+      },
+      "order": "Manual helm9 kn set",
+      "log": {
+        "x": 1178,
+        "y": 453.015625,
+        "width": 102,
+        "height": 28,
+        "scrollTop": 0,
+        "scrollHeight": 27
+      },
+      "hull": {
+        "x": 979,
+        "y": 452.015625,
+        "width": 301,
+        "height": 105.59375,
+        "scrollTop": 0,
+        "scrollHeight": 105
+      },
+      "mode": "Manual helm",
+      "speed": "9",
+      "clock": "00:00 / 22:00"
+    },
+    {
+      "exterior": false,
+      "checks": [
+        {
+          "key": "#faults",
+          "parent": "#hullDock [data-act=inspectHullDamage]",
+          "correct": true
+        },
+        {
+          "key": "#cutaway",
+          "parent": "#hullDock [data-act=inspectHullDamage]",
+          "correct": true
+        },
+        {
+          "key": "[data-act=log]",
+          "parent": "#hullDock",
+          "correct": true
+        },
+        {
+          "key": "#repairEffect",
+          "parent": "#hullDock",
+          "correct": true
+        },
+        {
+          "key": "#detailOrder",
+          "parent": "#hullDock",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "name": "log",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 509.609375,
+        "scrollTop": 0,
+        "scrollHeight": 510
+      },
+      "sidebar": {
+        "x": 976,
+        "y": 48,
+        "width": 304,
+        "height": 509.609375,
+        "scrollTop": 0,
+        "scrollHeight": 510
+      },
+      "roll": {
+        "x": 979,
+        "y": 48,
+        "width": 301,
+        "height": 404.015625,
+        "scrollTop": 0,
+        "scrollHeight": 404
+      },
+      "helm": {
+        "x": 0,
+        "y": 603.609375,
+        "width": 1280,
+        "height": 116.390625,
+        "scrollTop": 0,
+        "scrollHeight": 115
+      },
+      "panel": {
+        "x": 243,
+        "y": 123.046875,
+        "width": 794,
+        "height": 473.890625,
+        "scrollTop": 0,
+        "scrollHeight": 472
+      },
+      "order": "Manual helm9 kn set",
+      "log": {
+        "x": 1178,
+        "y": 453.015625,
+        "width": 102,
+        "height": 28,
+        "scrollTop": 0,
+        "scrollHeight": 27
+      },
+      "hull": {
+        "x": 979,
+        "y": 452.015625,
+        "width": 301,
+        "height": 105.59375,
+        "scrollTop": 0,
+        "scrollHeight": 105
+      },
+      "mode": "Manual helm",
+      "speed": "9",
+      "clock": "00:00 / 22:00"
+    },
+    {
+      "name": "closed",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 509.609375,
+        "scrollTop": 0,
+        "scrollHeight": 510
+      },
+      "sidebar": {
+        "x": 976,
+        "y": 48,
+        "width": 304,
+        "height": 509.609375,
+        "scrollTop": 0,
+        "scrollHeight": 510
+      },
+      "roll": {
+        "x": 979,
+        "y": 48,
+        "width": 301,
+        "height": 404.015625,
+        "scrollTop": 0,
+        "scrollHeight": 404
+      },
+      "helm": {
+        "x": 0,
+        "y": 603.609375,
+        "width": 1280,
+        "height": 116.390625,
+        "scrollTop": 0,
+        "scrollHeight": 115
+      },
+      "panel": null,
+      "order": "Manual helm9 kn set",
+      "log": {
+        "x": 1178,
+        "y": 453.015625,
+        "width": 102,
+        "height": 28,
+        "scrollTop": 0,
+        "scrollHeight": 27
+      },
+      "hull": {
+        "x": 979,
+        "y": 452.015625,
+        "width": 301,
+        "height": 105.59375,
+        "scrollTop": 0,
+        "scrollHeight": 105
+      },
+      "mode": "Manual helm",
+      "speed": "9",
+      "clock": "00:00 / 22:00"
+    },
+    {
+      "name": "ordered",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 509.609375,
+        "scrollTop": 0,
+        "scrollHeight": 510
+      },
+      "sidebar": {
+        "x": 976,
+        "y": 48,
+        "width": 304,
+        "height": 509.609375,
+        "scrollTop": 0,
+        "scrollHeight": 510
+      },
+      "roll": {
+        "x": 979,
+        "y": 48,
+        "width": 301,
+        "height": 404.015625,
+        "scrollTop": 0,
+        "scrollHeight": 404
+      },
+      "helm": {
+        "x": 0,
+        "y": 603.609375,
+        "width": 1280,
+        "height": 116.390625,
+        "scrollTop": 0,
+        "scrollHeight": 115
+      },
+      "panel": null,
+      "order": "Auto helm · North16 kn set",
+      "log": {
+        "x": 1178,
+        "y": 453.015625,
+        "width": 102,
+        "height": 28,
+        "scrollTop": 0,
+        "scrollHeight": 27
+      },
+      "hull": {
+        "x": 979,
+        "y": 452.015625,
+        "width": 301,
+        "height": 105.59375,
+        "scrollTop": 0,
+        "scrollHeight": 105
+      },
+      "mode": "Auto helm · North",
+      "speed": "16",
+      "clock": "00:00 / 22:00"
+    },
+    {
+      "name": "ordered-folded",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1280,
+        "height": 477.609375,
+        "scrollTop": 0,
+        "scrollHeight": 478
+      },
+      "sidebar": null,
+      "roll": null,
+      "helm": {
+        "x": 0,
+        "y": 603.609375,
+        "width": 1280,
+        "height": 116.390625,
+        "scrollTop": 0,
+        "scrollHeight": 115
+      },
+      "panel": null,
+      "order": "Auto helm · North16 kn set",
+      "log": null,
+      "hull": null,
+      "mode": "Auto helm · North",
+      "speed": "16",
+      "clock": "00:00 / 22:00"
+    },
+    {
+      "name": "released",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 1280,
+        "height": 477.609375,
+        "scrollTop": 0,
+        "scrollHeight": 478
+      },
+      "sidebar": null,
+      "roll": null,
+      "helm": {
+        "x": 0,
+        "y": 603.609375,
+        "width": 1280,
+        "height": 116.390625,
+        "scrollTop": 0,
+        "scrollHeight": 115
+      },
+      "panel": null,
+      "order": "Manual helm16 kn set",
+      "log": null,
+      "hull": null,
+      "mode": "Manual helm",
+      "speed": "16",
+      "clock": "00:00 / 22:00"
+    },
+    {
+      "held": "00:01 / 22:00",
+      "resumed": "00:02 / 22:00"
+    }
+  ],
+  "errors": []
+}

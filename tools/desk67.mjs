@@ -80,6 +80,23 @@ try{
     }
     return state
   }
+  async function checkLogAccess(view){
+    if(!process.env.HISTORY)return
+    assert.ok(await act('watchHistory').isVisible())
+    const before=await p.innerText('#clock')
+    await click('watchHistory')
+    assert.equal(await p.inputValue('#logClock'),'0')
+    await p.clock.fastForward(2500)
+    assert.equal(await p.innerText('#clock'),before)
+    await p.keyboard.press('Escape')
+    await tick()
+    assert.ok(await p.isHidden('#panel'))
+    await p.keyboard.press('k')
+    assert.ok(await p.isVisible('#logClock'))
+    await p.keyboard.press('Escape')
+    await tick()
+    summary.steps.push({view,before,access:'button and K',held:true})
+  }
   await click('ocean')
   await p.keyboard.press('Space')
   await p.waitForSelector('#sea:visible')
@@ -89,6 +106,7 @@ try{
   await click('fold')
   const folded=await shot('folded',true)
   assert.ok(folded.map.width>initial.map.width)
+  await checkLogAccess('folded')
   await click('fold')
   const open=await shot('unfolded')
   assert.equal(open.map.width,initial.map.width)
@@ -109,6 +127,7 @@ try{
   await verifyParents(false)
   await click('external')
   await verifyParents(true)
+  await checkLogAccess('external')
   await p.screenshot({path:resolve(out,'external.png')})
   await p.keyboard.press('v')
   await tick()
@@ -140,6 +159,19 @@ try{
   assert.equal((await shot('ordered-folded',true)).mode,ordered.mode)
   await click('foldGuide')
   assert.match((await shot('released',true)).mode,/manual/i)
+  if(process.env.HISTORY){
+    await p.keyboard.press('Space')
+    await p.clock.fastForward(1100)
+    await p.keyboard.press('k')
+    const held=await p.innerText('#clock')
+    await p.clock.fastForward(5000)
+    assert.equal(await p.innerText('#clock'),held)
+    await p.keyboard.press('Escape')
+    await p.clock.fastForward(1200)
+    const resumed=await p.innerText('#clock')
+    assert.notEqual(resumed,held)
+    summary.steps.push({held,resumed})
+  }
   assert.deepEqual(summary.errors,[])
 }finally{
   await b.close()

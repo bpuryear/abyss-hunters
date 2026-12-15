@@ -59,6 +59,8 @@ export function startEncounter(seed,outer=false,watch=0,planned=true,offshore=fa
     setupDuty(s,duty)
     s.battle.assigned=duty
     s.battle.report=duty==='slot'?'Pilot booking · Choose your passage at 01:00.':s.battle.duty.line!=null?'Bergen watch · Check sailing at 01:00.':'Handover · Within 900 m of start at 03:00. Orders at 01:00.'
+    // The navigation brief replaces the generic opening assignment.
+    s.log[s.log.length-1]=s.battle.report
   }
   return s
 }

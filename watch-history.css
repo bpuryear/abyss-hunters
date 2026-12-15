@@ -1,0 +1,25 @@
+#panel:has(#watchHistory){width:min(94vw,794px);padding:20px 28px;max-height:96vh;color:#e1e7db;background:#192323;border:1px solid #75847c}
+#panel:has(#watchHistory)>h2{font:normal 29px/1.1 Georgia,serif;color:#f6ecd8;margin:0 0 13px}
+#watchHistory header,#watchHistory h3{font:500 13px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.055em;padding:8px 0;margin:0;color:#d8e3da;border-block:1px solid #50625e}
+#watchHistory :is(header,h3) span{float:right;letter-spacing:0;color:#b6cdc5}
+#watchHistory header b{color:#9de4cd}
+#depthRecord svg{display:block;width:100%;height:auto;cursor:crosshair}
+#logClock{display:block;width:90%;margin:0 0 0 6.7%;height:20px;cursor:ew-resize;accent-color:#f2bc68}
+#watchReading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0 13px}
+#watchReading output{font:500 15px var(--mono);color:#f1c481;white-space:nowrap}
+#watchReading button{width:auto;font:600 14px var(--display);margin:0;padding:5px 18px}
+#watchHistory #allLog{padding:0;max-height:clamp(96px,calc(100vh - 480px),325px);overflow:auto;scrollbar-color:#657c73 #142020;overscroll-behavior:contain}
+#watchHistory #allLog div,#game.single #history div[data-stamp]{display:grid;grid-template-columns:6ch minmax(0,1fr);gap:12px}
+#watchHistory #allLog div{padding:8px 10px;cursor:pointer;font:500 15px/1.36 var(--display)}
+#allLog div[data-stamp]::before,#game.single #history div[data-stamp]::before{content:attr(data-stamp);color:#98cbbc;font:500 13px/1.6 var(--mono)}
+#watchHistory #allLog div:hover{background:#2a3a39}
+#watchHistory #allLog div[aria-pressed=true]{background:#30433e;color:#f4e8cf;box-shadow:inset 3px 0 #edb55e}
+#watchHistory #allLog div[aria-pressed=true]::before{color:#f5c77b}
+#watchHistory #allLog div:focus-visible{outline:2px solid #ecc485;outline-offset:-2px}
+#watchHistory footer{display:block;font:500 13px/1.35 var(--display);margin-top:11px;color:#b2c4bd}
+#panel:has(#watchHistory)>button{padding:8px 12px;margin-top:12px}
+@media(max-height:800px) and (min-height:700px){
+  #game.single:not(.exterior) aside #orderRoll #history{display:block;padding:6px 10px}
+  #game.single:not(.exterior) aside #history div[data-stamp]{font:500 13px/1.4 var(--display);padding:5px 0;gap:6px}
+  #game.single:not(.exterior) aside #history div[data-stamp]:not(:first-child){display:none}
+}

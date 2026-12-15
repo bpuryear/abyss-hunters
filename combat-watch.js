@@ -1,3 +1,4 @@
+import {addReport} from './watch-stamps.js'
 import {order} from './sim.js'
 import {patchOffer} from './patch.js'
 import {condition,repairPlan} from './integrity.js'
@@ -36,8 +37,7 @@ export function respond(s){
     }else note=offer?.unsafe?'Patch unsafe · review flooding':'Patch unavailable'
   }
   b.watchNote=note
-  s.log.unshift(note)
-  s.log.length=Math.min(32,s.log.length)
+  addReport(s,note)
   return cue
 }
 export function crewReadout(s){

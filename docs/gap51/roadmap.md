@@ -1,5 +1,7 @@
 # Project Abyss competitive study and gameplay roadmap
 
+**0.105 · [Watch history](history.md)**. Match a report to Sable’s readings during a single battle. Test how much of the scene should remain visible while reading.
+
 **0.104 · [Pilot slots](slots.md)**. Immediate relief and waiting now produce different winners. The larger displayed margin still wins every held-out case.
 
 **0.103 · [Bergen watch](bergen.md)**. A late relief ship now extends the watch. The same response rule still wins every main case.

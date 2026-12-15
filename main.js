@@ -1,3 +1,5 @@
+import './watch-history.css'
+import {watchHistory} from './watch-history.js'
 import './slot-offer.css'
 import {offerMarkup,bookingDue} from './slot-offer.js'
 import {dutyText,dutyEvent} from './patrol-duty.js'
@@ -556,6 +558,10 @@ function rows(el,lines,limit=lines.length){
     // Keep archived log data intact when showing the original return order.
     const gate=s.single&&s.battle.traffic?.main
     const message=lines[i]
+    if(s.single&&lines===s.log){
+      const stamp=clock(s.logTimes[i])
+      if(line.dataset.stamp!==stamp)line.dataset.stamp=stamp
+    }else if(line.dataset.stamp)delete line.dataset.stamp
     updateCell(line,gate&&message.endsWith('. Then clear '+gate.name+'.')
       ?message.replace('. Then clear '+gate.name+'.','. Then hold '+gate.name+' for '+gate.hold+' s.')
       :message)
@@ -631,6 +637,7 @@ function refresh(){
     direct()
     renderWatch(s,$,act,director,focusId)
   }
+  act('watchHistory').hidden=!s.single||!(external||$('game').classList.contains('folded'))
   act('damage').hidden=!s.single
   const support=s.single&&supportReadout(s,review)
   act('supportDeck').hidden=$('mainStatus').hidden=!support
@@ -1387,7 +1394,10 @@ const actions={
     if(input.reportValidity())start(create(input.valueAsNumber))
   },
   records,
-  log:()=>{show('Watch log','<div id="allLog"></div>');rows($('allLog'),s.log)},
+  watchHistory:()=>actions.log(),
+  log:()=>{
+    if(s.single)return watchHistory(show,rows,s,review,paused,rate,seeking)
+    show('Watch log','<div id="allLog"></div>');rows($('allLog'),s.log)},
   roster:()=>{$('trackBody').hidden=!$('trackBody').hidden},
   common:()=>{
     const on=act('common').getAttribute('aria-pressed')!=='true'
@@ -1873,6 +1883,11 @@ document.onkeydown=e=>{
     e.preventDefault()
     if(e.code==='KeyG')actions.lockFrame()
     else actions.shipLabels()
+    return
+  }
+  if(e.code==='KeyK'&&s.single){
+    e.preventDefault()
+    actions.log()
     return
   }
   if(e.code==='KeyH'&&s.single){

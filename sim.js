@@ -1,3 +1,4 @@
+import {addReport as report} from './watch-stamps.js'
 import {bookPassage} from './permit104.js'
 import {speedLimit} from './speed-limit.js'
 import {wakeOrder} from './resonance.js'
@@ -24,10 +25,6 @@ const approach = (v,t,rate) => v + clamp(t-v,-rate,rate)
 function random(s) {
   s.rng = (Math.imul(s.rng,1664525)+1013904223) >>> 0
   return s.rng / 4294967296
-}
-function report(s,message) {
-  s.log.unshift(message)
-  s.log.length = Math.min(s.log.length,32)
 }
 function finish(s,result,reason) {
   s.result=result
