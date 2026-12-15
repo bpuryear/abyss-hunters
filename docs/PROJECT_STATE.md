@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.193 · [Patrol UI #2](https://github.com/bpuryear/abyss-hunters/issues/2)** · [Matched exit checks](ORDERS193.md). The corner display follows the selected lane. Independent reviewers split on phrasing. Human comprehension remains open.
+
 **0.192 · [Manual restart](REPAIR192.md)** · [Patrol UI #2](https://github.com/bpuryear/abyss-hunters/issues/2) keeps repair and speed orders separate. Review [roadmap PR #12](https://github.com/bpuryear/abyss-hunters/pull/12) and current open work before choosing the next change.
 
 **0.191 · [Manual Sealed watch](MANUAL191.md)** · The player chooses an exit independently of helm orders. Preserve old journal semantics.

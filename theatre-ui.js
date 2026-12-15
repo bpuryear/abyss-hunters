@@ -67,7 +67,7 @@ export function renderUnits(s,focusId,$,act){
   let task=b.secured?withdrawal(s):assignment.task+'. Return via '+s.goal.name+'.'
   if(s.single){
     const passage=returnState(s)
-    task=b.secured?b.rival+' complete · '+withdrawal(s):openingOrders(s)
+    task=b.reports166?patrolOrders(s):b.secured?b.rival+' complete · '+withdrawal(s):openingOrders(s)
     const inside=Math.hypot(s.x-s.goal.x,s.y-s.goal.y)<=s.goal.radius
     if(!unlocked(b)&&inside)task=assignment.task+(b.reports166?'. Finish this first to use the exit.':'. Return hold locked until complete.')
     if(['Locked','Closed'].includes(passage)&&inside)
@@ -93,7 +93,7 @@ export function renderUnits(s,focusId,$,act){
   if(keldaClock?.margin<0)task=keldaClock.lane+' hold · '+(-keldaClock.margin)+' s short · Compare exits'
   $('objective').textContent=task
   $('phase').textContent=s.single?(unlocked(b)?'Step 2 of 2':'Step 1 of 2'):'Day '+b.c.turn+' / 5'
-  $('liveLeg').querySelector('p').textContent=(s.single&&!b.duty?$('phase').textContent+' · ':'')+task
+  $('liveLeg').querySelector('p').textContent=(s.single&&!b.duty&&!b.reports166?$('phase').textContent+' · ':'')+task
   $('progress').hidden=true
   $('count').textContent=unlocked(b)?'Return ordered':b.rival+' assigned'
   const box=$('unitList')
@@ -167,4 +167,11 @@ export function withdrawal(s){
 export function openingOrders(s){
   const assignment=roster[s.battle.index]
   return assignment.task+'. Then stay in the '+s.goal.name+' for '+s.goal.hold+'\u00a0s.'
+}
+
+// Keep the same priorities in the chart, folded strip and exterior.
+// A deadline warning or a locked exit takes precedence over routine text.
+export function patrolOrders(s){
+  if(unlocked(s.battle))return 'Now · '+withdrawal(s)
+  return 'Now · '+roster[s.battle.index].task+'\nReturn · '+s.goal.name+' · Hold '+s.goal.hold+' s'
 }

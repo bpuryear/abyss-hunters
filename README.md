@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.193 · [Selected return](docs/ORDERS193.md)** · The corner display now follows your selected exit. Orders separate the immediate task from the return. Press Q to compare both exits.
+
 **0.192 · [Manual restart](docs/REPAIR192.md)** · Repair hull leaves the engines stopped. Set a new speed at the helm when ready.
 
 **0.191 · [Manual Sealed watch](docs/MANUAL191.md)** · Press Q to compare exits. Changing exits leaves heading, speed and depth in your hands. The A shortcut and automatic helm controls in older Sealed watch notes are retired.

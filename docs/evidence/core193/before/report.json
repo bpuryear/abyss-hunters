@@ -1,0 +1,407 @@
+{
+  "baseline": true,
+  "sha256": "03a0d59dd46968929c34a492391de0d584c48240e5e0c6e3b1a93e76d392612f",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "initial": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "◆ East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "West exit",
+            "status": "Alternate exit"
+          }
+        ],
+        "visible": [
+          "mainLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Step 1 of 2 · Hunt Petrel. Then stay in the East exit for 12 s."
+      },
+      "kept": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "◆ East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "West exit",
+            "status": "Alternate exit"
+          }
+        ],
+        "visible": [
+          "mainLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Step 1 of 2 · Hunt Petrel. Then stay in the East exit for 12 s."
+      },
+      "west": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "mainLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Step 1 of 2 · Hunt Petrel. Then stay in the West exit for 12 s."
+      },
+      "cancelled": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "mainLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Step 1 of 2 · Hunt Petrel. Then stay in the West exit for 12 s."
+      },
+      "chart": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "mainLane",
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Hunt Petrel. Then stay in the West exit for 12 s."
+      },
+      "returned": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "mainLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Step 1 of 2 · Hunt Petrel. Then stay in the West exit for 12 s."
+      },
+      "adjusted": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "mainLane"
+        ],
+        "orders": {
+          "heading": "37",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Step 1 of 2 · Hunt Petrel. Then stay in the West exit for 12 s."
+      },
+      "east": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "◆ East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "West exit",
+            "status": "Alternate exit"
+          }
+        ],
+        "visible": [
+          "mainLane"
+        ],
+        "orders": {
+          "heading": "37",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Step 1 of 2 · Hunt Petrel. Then stay in the East exit for 12 s."
+      }
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "initial": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "◆ East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "West exit",
+            "status": "Alternate exit"
+          }
+        ],
+        "visible": [
+          "mainLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Step 1 of 2 · Hunt Petrel. Then stay in the East exit for 12 s."
+      },
+      "kept": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "◆ East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "West exit",
+            "status": "Alternate exit"
+          }
+        ],
+        "visible": [
+          "mainLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Step 1 of 2 · Hunt Petrel. Then stay in the East exit for 12 s."
+      },
+      "west": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "mainLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Step 1 of 2 · Hunt Petrel. Then stay in the West exit for 12 s."
+      },
+      "cancelled": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "mainLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Step 1 of 2 · Hunt Petrel. Then stay in the West exit for 12 s."
+      },
+      "chart": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "mainLane",
+          "alternateLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Hunt Petrel. Then stay in the West exit for 12 s."
+      },
+      "returned": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "mainLane"
+        ],
+        "orders": {
+          "heading": "36",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Step 1 of 2 · Hunt Petrel. Then stay in the West exit for 12 s."
+      },
+      "adjusted": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "◆ West exit",
+            "status": "Finish objective first"
+          }
+        ],
+        "visible": [
+          "mainLane"
+        ],
+        "orders": {
+          "heading": "37",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Step 1 of 2 · Hunt Petrel. Then stay in the West exit for 12 s."
+      },
+      "east": {
+        "lanes": [
+          {
+            "id": "mainLane",
+            "heading": "◆ East exit",
+            "status": "Traffic 12:58–14:32"
+          },
+          {
+            "id": "alternateLane",
+            "heading": "West exit",
+            "status": "Alternate exit"
+          }
+        ],
+        "visible": [
+          "mainLane"
+        ],
+        "orders": {
+          "heading": "37",
+          "speed": "9",
+          "depth": "38"
+        },
+        "clock": "00:00 / 22:00",
+        "objective": "Step 1 of 2 · Hunt Petrel. Then stay in the East exit for 12 s."
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
