@@ -1,5 +1,7 @@
 # Handoff · 15 December 2026
 
+**0.166 · [Contact log and exit wording](CONTACT_LOG.md)** · New regional patrols use journal versions 31–34 and preserve the checked coastal turns from 0.165. Crew report cards leave dated snapshots on separate station charts.
+
 ## Standing priority · Sandbox systems first
 
 Build reusable systems and gameplay mechanics that work across the sandbox. Do not optimize individual encounters, script special cases for a particular scenario or tune seed outcomes. Use encounters only as reproducible tests of shared rules. Defer campaign development until the sandbox supports deep, varied play. Priorities include vessel models, physical seabed terrain, underwater atmosphere, listening gameplay, depth pressure, handling, damage and independent groups.

@@ -1,10 +1,15 @@
-// Three fictional decks. An ID and patrol seed assign each card a colour.
+import {appendReport} from './ledger166.js'
+
+// Fictional decks. An ID and patrol seed assign each card a colour.
 // The chosen station draws its colour first and can finish the other decks.
 // No position, visibility, vessel properties or random stream enters the draw.
-const stations=['Sonar','Periscope','Visual']
+const original=['Sonar','Periscope','Visual']
+const extended=[...original,'Radar']
+const deck=s=>s.battle.reports166?extended:original
 
 function nextCard(s,station){
   const seen=s.battle.seen164??{}
+  const stations=deck(s)
   const colour=stations.indexOf(station)
   let best,rank=Infinity
   for(const card of s.contacts){
@@ -22,7 +27,7 @@ function nextCard(s,station){
 
 export function beginSurvey(s,station){
   const b=s?.battle
-  if(!b?.survey164||s.result||b.observation||!stations.includes(station)||!nextCard(s,station))return false
+  if(!b?.survey164||s.result||b.observation||!deck(s).includes(station)||!nextCard(s,station))return false
   b.observation={station,until:s.time+12}
   return true
 }
@@ -45,6 +50,7 @@ export function tickSurvey(s){
     b.discovery='All reports received'
     return false
   }
+  if(b.reports166)appendReport(s,job.station,card)
   b.seen164??={}
   b.seen164[card.id]=true
   b.reportUntil??={}

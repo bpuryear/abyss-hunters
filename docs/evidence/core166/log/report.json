@@ -1,0 +1,43 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "3289e7797ed6905546a0585c0d5d8bc5710b0a07b40944ee34e1cd1ef9c8982a",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "departure",
+    "first",
+    "radar",
+    "expired",
+    "combined",
+    "sonar"
+  ],
+  "errors": [],
+  "first": {
+    "clock": "00:12 / 22:00",
+    "row": "Petrel\n00:12\nRadar · Just in\n03:00 left",
+    "desk": "All\nSonar\nRadar\nPeriscope\nVisual\nSABLE   /   00:12   ·   PAUSED\nReturn to patrol\nPetrel\n00:12\nRadar · Just in\n03:00 left\nPetrel · Report history\n00:12 Radar"
+  },
+  "radar": {
+    "clock": "00:12 / 22:00",
+    "row": "Petrel\n00:12\nRadar · Just in\n03:00 left",
+    "desk": "All\nSonar\nRadar\nPeriscope\nVisual\nSABLE   /   00:12   ·   PAUSED\nReturn to patrol\nPetrel\n00:12\nRadar · Just in\n03:00 left\nPetrel · Report history\n00:12 Radar\nRequest Radar · 12 s"
+  },
+  "expired": {
+    "clock": "03:24 / 22:00",
+    "row": "Petrel\n00:12\nRadar · 03:12 ago\nExpired",
+    "desk": "All\nSonar\nRadar\nPeriscope\nVisual\nSABLE   /   03:24   ·   PAUSED\nReturn to patrol\nPetrel\n00:12\nRadar · 03:12 ago\nExpired\nPetrel · Report history\n00:12 Radar"
+  },
+  "combined": {
+    "clock": "03:36 / 22:00",
+    "row": "Kelda\n03:36\nSonar · Just in\n03:00 left / Petrel\n00:12\nRadar · 03:24 ago\nExpired",
+    "desk": "All\nSonar\nRadar\nPeriscope\nVisual\nSABLE   /   03:36   ·   PAUSED\nReturn to patrol\nKelda\n03:36\nSonar · Just in\n03:00 left\nPetrel\n00:12\nRadar · 03:24 ago\nExpired\nKelda · Report history\n03:36 Sonar"
+  },
+  "sonar": {
+    "clock": "03:36 / 22:00",
+    "row": "Kelda\n03:36\nSonar · Just in\n03:00 left",
+    "desk": "All\nSonar\nRadar\nPeriscope\nVisual\nSABLE   /   03:36   ·   PAUSED\nReturn to patrol\nKelda\n03:36\nSonar · Just in\n03:00 left\nKelda · Report history\n03:36 Sonar\nRequest Sonar · 12 s"
+  },
+  "passed": true
+}

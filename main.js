@@ -1,4 +1,5 @@
 import {watchView} from './watch-view.js'
+import {mountReports} from './report-desk166.js'
 import {mountOwnership} from './ownership.js'
 import {mountListening} from './listening.js'
 import {seaBrief} from './sea-brief.js'
@@ -156,7 +157,7 @@ function options(){
 }
 function releaseModel(){cleanupModel?.();cleanupModel=null}
 const menu=$('home').querySelector('nav')
-const quickStart=[1987,false,0,true,'ocean165-2']
+const quickStart=[1987,false,0,true,'ocean166-2']
 function openingConditions(){
   const opening=startEncounter(...quickStart)
   $('menuOrders').textContent=openingOrders(opening)
@@ -666,7 +667,7 @@ function show(title,html,back='Close',paper=false){
   panel.classList.toggle('war',title==='North Line'||title==='Breakwater')
   const passage=title==='Sound Passage'
   panel.classList.toggle('dispatch-book',passage)
-  panel.classList.toggle('paper',folio||paper||title==='Review heading'||title==='Review course'||title==='Compare passages'||title==='Plan single battle'||title==='North Line'||title==='Breakwater'||title==='Campaign seed'||title==='Battle orders'||passage||title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
+  panel.classList.toggle('paper',folio||paper||title==='Review heading'||title==='Review course'||title==='Compare exits'||title==='Compare passages'||title==='Plan single battle'||title==='North Line'||title==='Breakwater'||title==='Campaign seed'||title==='Battle orders'||passage||title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
   if(title==='Battle orders')html='<div class="briefBody">'+html+'</div>'
   panel.innerHTML='<h2>'+title+'</h2>'+html+(back?button('close',back):'')
   if(!panel.open)panel.showModal()
@@ -796,6 +797,11 @@ function updateGroupWatch(convoy,visible){
 function incidentText(text){
   return text?.replace(/^(Sable hit\..*\.) Flooding\.$/,'$1')
 }
+document.addEventListener('openReports',()=>{
+  if(!s?.battle?.reports166||panel.open)return
+  show('Contact log','<section id="reportDesk"></section>','')
+  mountReports($('reportDesk'),s)
+})
 document.addEventListener('surveyStation',e=>{
   if(s?.battle?.survey164&&!panel.open&&order(s,'survey',e.detail))refresh()
 })
@@ -900,7 +906,7 @@ function refresh(){
   $('objective').textContent=instruction
   $('helmOrder').hidden=!s.single
   $('eta').textContent=remaining>0?'ETA '+arrival:'On station'
-  $('rangeGoal').textContent=s.single&&s.battle.bluewater?(s.battle.traffic.diverted?'Outer':'North')+' centre · ':''
+  $('rangeGoal').textContent=s.single&&s.battle.bluewater?(s.battle.reports166?s.goal.name:(s.battle.traffic.diverted?'Outer':'North')+' centre')+' · ':''
   $('range').textContent=(distance()/1000).toFixed(2)+' km'
   const stationStop=diverting&&remaining<=0&&s.targetSpeed>0
   act('course').textContent=buoyApproach()?'Set 10 kn · 20 m':stationStop?'Order stop':'Steer '+degrees(bearing(s.goal))+'  ·  '+s.goal.name
@@ -935,7 +941,7 @@ function refresh(){
       'Contest '+s.goal.name+' and keep Sable afloat. Hold the sector when '+b.rival+' goes down.'
     const initialOuter=b.bluewater&&b.traffic.diverted&&b.report==='Return route changed to '+s.goal.name+'.'&&
       inputs[0]?.[2]%2===1&&!inputs.some(row=>row[1]==='divert')
-    $('report').textContent=initialOuter?'Outer reach selected · Hold unlocks after step 1.':incidentText(b.report)
+    $('report').textContent=initialOuter?(b.reports166?'West exit selected for return.':'Outer reach selected · Hold unlocks after step 1.'):incidentText(b.report)
     const line=$('race')
     line.hidden=!b.race||b.sunk
     if(!line.hidden){
@@ -1046,7 +1052,7 @@ function refresh(){
       $('hintText').textContent+=external?' · Orders to Sable':' · V to watch '+subjectName(s,focusId)
     }
   }
-  $('report').hidden=!!(s.single&&!external&&paused&&stopReason&&!plotting&&
+  $('report').hidden=!!(s.battle?.reports166&&s.battle.report==='Patrol started.')||!!(s.single&&!external&&paused&&stopReason&&!plotting&&
     $('report').textContent===incidentText(stopReason))
   const incident=!plotting&&convoyStop()
   act('incidentReport').hidden=!incident||external
@@ -1073,7 +1079,7 @@ function refresh(){
     updateWatchLine(watchView(s),$,act,prefs.followHits,projection,commandLine,recentHoldLoss(s,review))
     const routeButton=act('changeLane')
     const preview=needsPassageReview(s)&&!isPilot(s.battle.duty)
-    routeButton.textContent=preview?(plotting||s.repairing?'Compare routes':'Compare routes [Q]'):'Switch passage'
+    routeButton.textContent=s.battle.reports166?'Compare exits [Q]':preview?(plotting||s.repairing?'Compare routes':'Compare routes [Q]'):'Switch passage'
     routeButton.title=preview?'Pause to compare traffic and arrival times (Q)':'Switch return route and start helm assistance'
     routeButton.disabled=!!s.repairing
     if(preview&&!plotting&&!s.repairing)routeButton.setAttribute('aria-keyshortcuts','Q')
@@ -1156,7 +1162,7 @@ function routeOrders(b,projection){
     onStation?stopped?(offDepth?'Holding position':'On station'):'Order stop':
     stopped&&!b.secured&&(b.duty?.mode==='berth'||b.duty?.permit==='outer')&&s.time>=60?
       (b.guided?'Resume':'Auto')+' 16 kn · Watch at risk':
-    b.guided&&!stopped?'Release helm assistance':(s.single&&!unlocked(b)?'Head early to ':'Run to ')+g.name+' · '+(b.drive?.cooldown?'Cooling':Math.max(s.targetSpeed,16)+' kn')
+    b.guided&&!stopped?'Release helm assistance':(b.reports166?'Auto helm to ':s.single&&!unlocked(b)?'Head early to ':'Run to ')+g.name+' · '+(b.drive?.cooldown?'Cooling':Math.max(s.targetSpeed,16)+' kn')
   if(sealedHelm(s)){
     const action=watchHelm(s)
     const button=act('watchHelm')
@@ -1242,7 +1248,7 @@ function records(){
 // Replaying a leg preserves the operation seed and the cost of the departure choice.
 function replay(){
   if(s.single){
-    const offshore=s.battle.survey164?(s.battle.coast165?'ocean165-':'ocean164-')+s.battle.relief164:s.battle.convoy?.flow?'ocean160':s.battle.strain?'ocean159':s.battle.current?'ocean158':s.battle.cargo?.revisions?'kelda155':s.battle.cargo?.ferry?'kelda151':s.battle.cargo?'kelda147':s.battle.kelda145?'kelda145':s.battle.ocean112?'ocean112':s.battle.ocean111?'ocean111':s.battle.ocean110?'ocean110':s.battle.civilianCrossing?(s.battle.convoy.front!==undefined?'crossing':s.battle.variableConvoy?'crossing80':'crossing75'):s.battle.legacyOcean?'ocean41':s.battle.bluewater?'ocean':!!s.battle.offshore,planned=offshore||inputs[0]?.[1]==='plan'
+    const offshore=s.battle.survey164?(s.battle.reports166?'ocean166-':s.battle.coast165?'ocean165-':'ocean164-')+s.battle.relief164:s.battle.convoy?.flow?'ocean160':s.battle.strain?'ocean159':s.battle.current?'ocean158':s.battle.cargo?.revisions?'kelda155':s.battle.cargo?.ferry?'kelda151':s.battle.cargo?'kelda147':s.battle.kelda145?'kelda145':s.battle.ocean112?'ocean112':s.battle.ocean111?'ocean111':s.battle.ocean110?'ocean110':s.battle.civilianCrossing?(s.battle.convoy.front!==undefined?'crossing':s.battle.variableConvoy?'crossing80':'crossing75'):s.battle.legacyOcean?'ocean41':s.battle.bluewater?'ocean':!!s.battle.offshore,planned=offshore||inputs[0]?.[1]==='plan'
     const code=planned?inputs[0][2]:0
     return actions.single(s.battle.c.seed,!!(code%2),Math.floor(code/2),planned,s.battle.ocean112?offshore:s.battle.duty?.mode||offshore,planned?inputs[0][3]:undefined)
   }
@@ -1263,7 +1269,7 @@ function departureButtons(){
 }
 // Reroll the assignment while keeping the original departure orders, even
 // when the boat changed passages or reassigned crew during the last patrol.
-function newDeparture(sealed,mode=sealed?'ocean112':'ocean165-'+(s.battle.relief164??2)){
+function newDeparture(sealed,mode=sealed?'ocean112':'ocean166-'+(s.battle.relief164??2)){
   const [,,code,helm]=inputs[0]
   const seed=drawDeparture(sealed,s.battle.c.seed)
   actions.single(seed,!!(code%2),Math.floor(code/2),true,mode,helm)
@@ -1287,8 +1293,8 @@ function departure(state=s,journal=inputs){
   const code=planned?journal[0][2]:0
   const prefix=!planned&&state.battle.c.seed!==1987?'Classic timing · ':''
   const helm=planned&&journal[0][3]
-  if(state.battle.duty)return (state.battle.ocean112?'Open ocean · ':'')+state.battle.rival+' · '+(code%2?'Outer reach':'North passage')+' · '+watches[Math.floor(code/2)].name
-  return prefix+(state.battle.kelda145?'Broken convoy · Kelda · ':state.battle.ocean110?'Open ocean · ':state.battle.civilianCrossing?(state.battle.variableConvoy?'Convoy crossing · ':'Convoy crossing (classic) · '):state.battle.bluewater?'Open ocean · ':'')+(code%2?'Outer reach':'North passage')+' · '+watches[Math.floor(code/2)].name+(helm?' · '+helm+' helm':'')
+  if(state.battle.duty)return (state.battle.ocean112?'Open ocean · ':'')+state.battle.rival+' · '+(state.battle.reports166?(code%2?'West exit':'East exit'):code%2?'Outer reach':'North passage')+' · '+watches[Math.floor(code/2)].name
+  return prefix+(state.battle.kelda145?'Broken convoy · Kelda · ':state.battle.ocean110?'Open ocean · ':state.battle.civilianCrossing?(state.battle.variableConvoy?'Convoy crossing · ':'Convoy crossing (classic) · '):state.battle.bluewater?'Open ocean · ':'')+(state.battle.reports166?(code%2?'West exit':'East exit'):code%2?'Outer reach':'North passage')+' · '+watches[Math.floor(code/2)].name+(helm?' · '+helm+' helm':'')
 }
 function summary(){
   const won=s.result==='win'
@@ -1544,6 +1550,15 @@ function cargoBrief(state){
   return '<p><strong>'+clock(c.at)+' · '+c.message+'</strong> '+detail+'</p>'
 }
 function singleOrders(){
+  if(s.battle.reports166){
+    const b=s.battle
+    return `<div class="briefLead">Sable · ${regions[b.relief164].name} · 1987 <span>${clock(s.time)} / ${clock(s.deadline)}</span></div>
+      <p><strong>${unlocked(b)?'Return to the '+s.goal.name:openingOrders(s)}</strong></p>
+      <p>Choose a watch station to request a report. It takes 12 game seconds. The chart shows a contact for three minutes. The contact log keeps the original position and time.</p>
+      <p>After the objective, stay inside the gold circle for ${s.goal.hold} uninterrupted seconds. Traffic or switching exits restarts the timer. Press Q to compare exits.</p>
+      <p>Home returns the camera to Sable. V changes view. Space pauses or resumes.</p>
+      <small>Modern GEBCO 2026 terrain via Seafloor Atlas · Generalized for play</small>`
+  }
   const hold='Hold the gold circle at '+s.goal.name+' for '+s.goal.hold+' seconds while open.'
   const c=s.battle.cargo
   const failedWatch=c?.watchAt!=null&&['Stopped','Diverted'].includes(c.state)
@@ -1567,7 +1582,7 @@ function singleOrders(){
     <p>Auto helm heads straight for the passage. Set speed to zero to wait. Restore speed to leave. N advances to the next report. V changes view.</p>`
   return `<div class="briefLead">Sable · ${regions[s.battle.relief164??2].name} · 1987 <span>Clock held · ${clock(s.time)} / ${clock(s.deadline)}</span></div>
 <p><strong>Now · ${task}</strong><br>${next}</p>
-${s.battle.survey164?'<p><strong>Sable · Watch</strong> Choose Sonar, Periscope or Visual for a 12-second crew report. Each report adds one track for three game minutes. Home returns the camera to Sable. Civilian traffic stays public.</p><p>Modern GEBCO 2026 terrain via Seafloor Atlas · Generalized relief for play only.</p>':''}
+${s.battle.survey164?'<p><strong>Sable · Watch</strong> Choose '+(s.battle.reports166?'Sonar, Radar, Periscope or Visual':'Sonar, Periscope or Visual')+' for a 12-second crew report. Each report adds one track for three game minutes. Home returns the camera to Sable. Civilian traffic stays public.</p><p>Modern GEBCO 2026 terrain via Seafloor Atlas · Generalized relief for play only.</p>':''}
 ${seaBrief(s)}
 ${watchOffer(s)}
 ${c?.ferry?'<p><strong>'+(c.ferry.at?'Port · '+clock(c.ferry.at):'Timetable')+'</strong> '+ferryReport(c.ferry)+'</p>':''}
@@ -1749,7 +1764,7 @@ const actions={
     const state=startEncounter(seed,outer,watch,planned,offshore,helm)
     inset=true
     start(state)
-    if(offshore)inputs.push([0,state.battle.survey164?(state.battle.coast165?'ocean165-':'ocean164-')+state.battle.relief164:state.battle.convoy?.flow?'ocean160':state.battle.strain?'ocean159':state.battle.current?'ocean158':state.battle.cargo?.revisions?'kelda155':state.battle.cargo?.ferry?'kelda151':state.battle.cargo?'kelda147':state.battle.kelda145?'kelda145':state.battle.ocean112?'ocean112':state.battle.ocean111?'ocean111':state.battle.ocean110?'ocean110':state.battle.duty?.mode||(state.battle.civilianCrossing?'crossing':state.battle.bluewater?'ocean':'offshore'),watch*2+Number(outer)])
+    if(offshore)inputs.push([0,state.battle.survey164?(state.battle.reports166?'ocean166-':state.battle.coast165?'ocean165-':'ocean164-')+state.battle.relief164:state.battle.convoy?.flow?'ocean160':state.battle.strain?'ocean159':state.battle.current?'ocean158':state.battle.cargo?.revisions?'kelda155':state.battle.cargo?.ferry?'kelda151':state.battle.cargo?'kelda147':state.battle.kelda145?'kelda145':state.battle.ocean112?'ocean112':state.battle.ocean111?'ocean111':state.battle.ocean110?'ocean110':state.battle.duty?.mode||(state.battle.civilianCrossing?'crossing':state.battle.bluewater?'ocean':'offshore'),watch*2+Number(outer)])
     else if(planned&&(seed!==1987||outer||watch||helm))inputs.push([0,'plan',watch*2+Number(outer)])
     if(helm)inputs[0].push(helm)
     if(state.battle.duty){
@@ -2186,7 +2201,7 @@ const actions={
     if(!needsPassageReview(s)){order(s,'divert');refresh();return}
     const comparison=comparePassages(s)
     if(!comparison)return
-    show('Compare passages',passageMarkup(s,comparison,{paused,seeking,rate,reset:recentHoldLoss(s,review)}),'')
+    show(s.battle.reports166?'Compare exits':'Compare passages',passageMarkup(s,comparison,{paused,seeking,rate,reset:recentHoldLoss(s,review)}),'')
     $('passageReview').draft={goal:comparison.goal,current:comparison.current.projection,waypoint:null,proposed:comparison.alternate.projection}
     refresh()
     const title=panel.querySelector('h2')
@@ -2617,7 +2632,7 @@ function tick(){
         ' · Last chance before deadline · Shift+D':' · Pause support to reserve crew time · Shift+D')
       else if(reopened)stopReason=workrooms[focus]+' reopened · Shift+D to assign crew'
       else if(rested)stopReason='Stopped · Set speed to resume'
-      else stopReason=arrived?'Arrived at '+s.goal.name:resumed||'Bergen within 1.8 km of Outer reach · Compare routes'
+      else stopReason=arrived?'Arrived at '+s.goal.name:resumed||(s.battle.reports166?'Bergen near West exit · Compare exits':'Bergen within 1.8 km of Outer reach · Compare routes')
       paused=true
       acc=0
     }

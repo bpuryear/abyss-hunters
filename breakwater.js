@@ -152,9 +152,9 @@ export function runTheatre(s,report,finish,random){
     const after=convoyAtOuter(s)
     if(!before&&after){
       const reset=b.traffic.diverted&&b.plan.seconds?' Hold reset.':''
-      log(s,report,after.name+' entering Outer reach.'+reset)
+      log(s,report,after.name+' entering '+b.traffic.alternate.name+'.'+reset)
     }
-    if(before&&!after)log(s,report,'Convoy traffic clear of Outer reach.')
+    if(before&&!after)log(s,report,'Convoy traffic clear of '+b.traffic.alternate.name+'.')
     const message=transferPilot(s)||convoyEvent(b.convoy,s.time)
     if(message)log(s,report,message)
   }

@@ -1,0 +1,43 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "3289e7797ed6905546a0585c0d5d8bc5710b0a07b40944ee34e1cd1ef9c8982a",
+  "browser": "156.0.8078.79",
+  "regions": [
+    {
+      "i": 2,
+      "coast": "VESTERÅLEN · NORWAY",
+      "selection": "Norwegian Sea · 1987 · Area chart",
+      "depth": "38 m",
+      "helm": "Clear 63m\nLimit 165m\nStress 0%",
+      "matched": true
+    },
+    {
+      "i": 0,
+      "coast": "REYKJANES · ICELAND",
+      "selection": "North Atlantic · 1987 · Area chart",
+      "depth": "38 m",
+      "helm": "Clear 45m\nLimit 165m\nStress 0%",
+      "matched": true
+    },
+    {
+      "i": 1,
+      "coast": "MINDANAO · PHILIPPINES",
+      "selection": "Western Pacific · 1987 · Area chart",
+      "depth": "38 m",
+      "helm": "Clear 2157m\nLimit 165m\nStress 0%",
+      "matched": true
+    },
+    {
+      "i": 3,
+      "coast": "EASTERN SICILY · ITALY",
+      "selection": "Mediterranean · 1987 · Area chart",
+      "depth": "38 m",
+      "helm": "Clear 1758m\nLimit 165m\nStress 0%",
+      "matched": true
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,80 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "3289e7797ed6905546a0585c0d5d8bc5710b0a07b40944ee34e1cd1ef9c8982a",
+  "browser": "156.0.8078.79",
+  "steps": [
+    {
+      "name": "departure",
+      "text": "Chart\nExternal\nPanel\nCombat [C]\nDamage [D]\nListen [U]\nBrief\nLog [K]\nGale\n00:00 / 22:00\nNext event\n1×\n2×\n4×\n8×\n16×\n32×\nPAUSED · Space to resume\nYOUR BOAT · SABLEVIEW 274° W\nAll clear · Length 85 m\nMatch scale\nLarge chart\nHide chart\nPhoto mode\nSable\nNo contact selected\nConvoy\n\nStep 1 of 2 · Hunt Petrel. Then stay in the East exit for 12 s.\n\nAuto helm to East exit · 16 kn\nSable · Watch\n12 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nChoose a station for a report\nTransit\nRoyal Viking Star\n8.44 km\nAll clear\nSelect a contact\nAMMO · 6\nDrift × 3\nTORPEDOES\n6 aboard\nEvent cuts · On\n◆ EAST EXIT · STEP 2\nTraffic 12:58–14:32\nWEST EXIT\nAlternate exit\nCompare exits [Q]\nN\nE\nS\nW\nHEADING\n036°\nSet 036°\n−\nN\nE\nS\nW\nN\n+\nSable · Manual helm\nGround 030° · 9.7 kn\nCompact · H\nSPEED\n9 kn\nSet 9 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nCurrent to N 341° · 1.2 kn\nClear 63m\nLimit 165m\nStress 0%\nSABLE · HULL\nSound\nWater 0% · Dry\nPump · 4 kn\nRepair · 2 left",
+      "chart": [
+        "Step 2 · East exit · 8.1 km",
+        "N",
+        "10 km · SYMBOLS ENLARGED",
+        "CONVOY · 3"
+      ]
+    },
+    {
+      "name": "chart",
+      "text": "Chart\nExternal\nPanel\nCombat [C]\nDamage [D]\nListen [U]\nBrief\nGale\n00:00 / 22:00\nNext event\n1×\n2×\n4×\n8×\n16×\n32×\nAdd waypoint\nConvoy [I]\nCoast\nPatrol\nHull scale\n+\n−\nYour boat · Sable\nPAUSED · Click open water to preview heading · Space resumes\nPATROL ORDERS\nSTEP 1 OF 2\nNorwegian Sea\n\nHunt Petrel. Then stay in the East exit for 12 s.\n\nSable · Manual helm\n9 kn set\nEast exit · 8.09 km\nNo ETA\nAuto helm to East exit · 16 kn\nSable · Watch\n12 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nChoose a station for a report\nTransit\nRoyal Viking Star\n8.44 km\nSelect a contact\nPatrol started.\nWATCH LOG\n＋\nSABLE · HULL\nDRY\nAll clear\nDrive\nHelm\nTrim\nWater\nAMMO · 6\nDrift × 3\nTORPEDOES\n6 aboard\nEvent cuts · On\n◆ EAST EXIT · STEP 2\nTraffic 12:58–14:32\nWEST EXIT\nAlternate exit\nCompare exits [Q]\nN\nE\nS\nW\nHEADING\n036°\nSet 036°\n−\nN\nE\nS\nW\nN\n+\nSable · Manual helm\nGround 030° · 9.7 kn\nCompact · H\nSPEED\n9 kn\nSet 9 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nCurrent to N 341° · 1.2 kn\nClear 63m\nLimit 165m\nStress 0%\nSABLE · HULL\nSound\nWater 0% · Dry\nPump · 4 kn\nRepair · 2 left",
+      "chart": [
+        "-20",
+        "-10",
+        "0",
+        "10",
+        "20",
+        "30",
+        "5",
+        "N",
+        "Regional contours · 50 m",
+        "Forecast",
+        "Step 2",
+        "5 km · SYMBOLS ENLARGED",
+        "61.9 km wide",
+        "STEP 2 · EAST EXIT",
+        "SABLE",
+        "WEST EXIT",
+        "TRANSIT · 8.4 km",
+        "CONVOY · 3"
+      ]
+    },
+    {
+      "name": "brief",
+      "text": "Battle orders\nSable · Norwegian Sea · 1987\n00:00 / 22:00\n\nHunt Petrel. Then stay in the East exit for 12 s.\n\nChoose a watch station to request a report. It takes 12 game seconds. The chart shows a contact for three minutes. The contact log keeps the original position and time.\n\nAfter the objective, stay inside the gold circle for 12 uninterrupted seconds. Traffic or switching exits restarts the timer. Press Q to compare exits.\n\nHome returns the camera to Sable. V changes view. Space pauses or resumes.\n\nModern GEBCO 2026 terrain via Seafloor Atlas · Generalized for play\nBack to helm · Paused",
+      "chart": []
+    },
+    {
+      "name": "routes",
+      "text": "Compare exits\nPaused 00:00 → Limit 22:00\nMANUAL COURSE\nEast exit\nNo ETA\n\nTraffic 12:58–14:32\n\nNo entry by 22:00 on current orders.\n\nPROPOSED COURSE\nWest exit\nETA 17:20\n\nNo traffic\n\nConvoy timing uncertain\n\nSwitching sets Auto helm to 16 kn.\n\nAfter the objective, stay inside the selected exit for 12 s. Stripes mark traffic.\n\nEsc keeps paused\nSwitch to West exit\nKeep course",
+      "chart": []
+    },
+    {
+      "name": "return",
+      "text": "Chart\nExternal\nPanel\nCombat [C]\nDamage [D]\nListen [U]\nBrief\nGale\n00:00 / 22:00\nNext event\n1×\n2×\n4×\n8×\n16×\n32×\nAdd waypoint\nConvoy [I]\nCoast\nPatrol\nHull scale\n+\n−\nYour boat · Sable\nPAUSED · Click open water to preview heading · Space resumes\nPATROL ORDERS\nSTEP 1 OF 2\nNorwegian Sea\n\nHunt Petrel. Then stay in the East exit for 12 s.\n\nSable · Manual helm\n9 kn set\nEast exit · 8.09 km\nNo ETA\nAuto helm to East exit · 16 kn\nSable · Watch\n12 s\nContact log\nSonar\nPeriscope\nVisual\nRadar\nChoose a station for a report\nTransit\nRoyal Viking Star\n8.44 km\nSelect a contact\nPatrol started.\nWATCH LOG\n＋\nSABLE · HULL\nDRY\nAll clear\nDrive\nHelm\nTrim\nWater\nAMMO · 6\nDrift × 3\nTORPEDOES\n6 aboard\nEvent cuts · On\n◆ EAST EXIT · STEP 2\nTraffic 12:58–14:32\nWEST EXIT\nAlternate exit\nCompare exits [Q]\nN\nE\nS\nW\nHEADING\n036°\nSet 036°\n−\nN\nE\nS\nW\nN\n+\nSable · Manual helm\nGround 030° · 9.7 kn\nCompact · H\nSPEED\n9 kn\nSet 9 kn\n−\n0\n6\n12\n18\n24\n28\n+\nHeat 0% · Cool ≤16 kn\n16 kn cruise\nDEPTH\n38 m\nSet 38 m\n−\n0\n50\n100\n150\n200\n+\nCurrent to N 341° · 1.2 kn\nClear 63m\nLimit 165m\nStress 0%\nSABLE · HULL\nSound\nWater 0% · Dry\nPump · 4 kn\nRepair · 2 left",
+      "chart": [
+        "-20",
+        "-10",
+        "0",
+        "10",
+        "20",
+        "30",
+        "5",
+        "N",
+        "Regional contours · 50 m",
+        "Forecast",
+        "Step 2",
+        "5 km · SYMBOLS ENLARGED",
+        "61.9 km wide",
+        "STEP 2 · EAST EXIT",
+        "SABLE",
+        "WEST EXIT",
+        "TRANSIT · 8.4 km",
+        "CONVOY · 3"
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

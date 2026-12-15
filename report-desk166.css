@@ -1,0 +1,20 @@
+#panel:has(#reportDesk){width:min(94vw,914px);padding:20px;background:#101d21;color:#e2edeb;border:1px solid #667d7e}
+#panel:has(#reportDesk)>h2{margin:0 0 10px;font:600 24px var(--display)}
+#reportDesk{font:14px var(--display)}
+#reportDesk :is(header,footer,nav){display:flex;align-items:center;justify-content:space-between;gap:6px}
+#reportDesk button{width:auto;margin:0;padding:8px 12px;background:#1e3035;color:#e0e9e5;font:600 14px var(--display);border:1px solid #476064}
+#reportDesk button[aria-pressed=true]{color:#a9f1de;border-color:#81c5b5;background:#213d3d}
+#reportDesk button:is(:hover,:focus-visible){outline:1px solid #eee2ba}
+#reportDesk header span,#reportHistory{font:13px var(--mono);color:#aac4c2}
+#reportDesk .reportGrid{display:grid;grid-template-columns:560px 1fr;border-block:1px solid #526667;margin:12px 0}
+#reportDesk canvas{cursor:crosshair;display:block;position:static;width:560px;height:354px}
+#reportRows{background:#152427;height:354px;overflow:auto;padding:8px;color:#bed3d2}
+#reportRows button{display:grid;grid-template-columns:1fr auto;text-align:left;width:100%;gap:5px;margin-bottom:4px}
+#reportRows button[aria-pressed=true]{box-shadow:inset 3px 0 #e6b878;color:#ffe0a2;border-color:#957949}
+#reportRows button :is(time,span){text-align:right;font:13px var(--mono)}
+#reportRows button small{font:13px var(--display);color:#bed3d2}
+#reportRows button.expired span{color:#ffbf83}
+#reportHistory{margin-top:5px;max-height:48px;overflow:auto}
+#reportDesk footer button{flex:none}
+#game #battle #surveyStations #openReports{flex:0 0 auto;color:#ade7dd;padding:3px 7px;margin:0}
+#game #battle #surveyStations button[hidden],#reportDesk button[hidden]{display:none}

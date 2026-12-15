@@ -15,7 +15,7 @@ const picks=[97,197,92]
 export function chooseEncounter(show,launch){
   let region=2
   let sealed=false,kelda=false
-  const oceanMode=()=>kelda?'kelda155':sealed?'ocean112':'ocean165-'+region
+  const oceanMode=()=>kelda?'kelda155':sealed?'ocean112':'ocean166-'+region
   const remembered=[1,15,8]
   let chosenOuter=false,watch=0,size='ocean',chosenHelm,duty='crossing'
   const departure=()=>size==='crossing'&&['slot','exchange'].includes(duty)
@@ -63,7 +63,7 @@ export function chooseEncounter(show,launch){
         <div class="planOptions">${picks.map(seed=>'<button data-preset="'+seed+'">'+planFor(seed).weather+'<small>#'+seed+'</small></button>').join('')}</div>
         <div class="planEntry"><label for="encounterNumber">Encounter</label><input id="encounterNumber" inputmode="numeric" autocomplete="off" value="1" aria-describedby="planError"><button id="drawPlan">Random</button></div>
         <div id="planError" role="alert" hidden>Enter a number from 0 to 4294967295.</div>
-        <h3>Return passage <span>Direct at constant 16 kn</span></h3>
+        <h3>Return route <span>Direct at constant 16 kn</span></h3>
         <div class="planOptions"><button data-route="north">North passage</button><button data-route="outer">Outer reach</button></div>
         <h3>Repair detail <span>1 kit per patch or repair</span></h3>
         <div class="planOptions">${watches.map((w,i)=>'<button data-watch="'+i+'">'+w.name+'<small>'+w.kits+(w.kits===1?' kit':' kits')+' · '+w.seconds+'s</small></button>').join('')}</div>
@@ -167,9 +167,12 @@ export function chooseEncounter(show,launch){
     for(const el of root.querySelectorAll('[data-brief]')){
       el.setAttribute('aria-pressed',String(seed!==null&&el.dataset.brief===(kelda?'kelda':sealed?'watch':'battle')))
     }
+    const regional=size==='ocean'&&!kelda&&!sealed
+    get('[data-route=north]').textContent=regional?'East exit':'North passage'
+    get('[data-route=outer]').textContent=regional?'West exit':'Outer reach'
     const objective=kelda?'Prevent Kelda’s delivery by 11:00':'Hunt Petrel'
     root.previousElementSibling.textContent=size==='ocean'&&seed!==null&&!sealed
-      ?objective+' · Return via '+(outer?'Outer reach':'North passage')
+      ?objective+' · Return via '+(regional?(outer?'West exit':'East exit'):outer?'Outer reach':'North passage')
       :'Plan single battle'
     const presets=size==='ocean'?(kelda?[8,1,4]:featuredOcean(sealed)):size==='crossing'?[145,197,92]:picks
     root.querySelectorAll('[data-preset]').forEach((el,i)=>{
@@ -217,6 +220,13 @@ export function chooseEncounter(show,launch){
       get('#sailingNote').innerHTML='<strong>Auto · 16 kn · North passage</strong>'+
         p.weather+' · North closed '+clock(p.closes)+'–'+clock(p.opens)+'.<br>'+
         'Choose one pilot slot at 01:00. Complete the passage hold before your slot closes.'
+      return
+    }
+    if(regional){
+      get('#sailingNote').innerHTML='<strong>'+(guided?'Auto':'Manual')+' · '+speed+' kn · '+arrival+'</strong>'+
+        p.weather+' · '+clock(p.deadline)+' limit · East exit closed '+clock(p.closes)+'–'+clock(p.opens)+
+        '.<br>After the objective, stay inside the '+destination.name+' for '+destination.hold+' s. Traffic restarts the timer.'+
+        (warning?'<br><b>'+warning+'</b>':'')
       return
     }
     get('#sailingNote').innerHTML='<strong>'+(guided?'Auto':'Manual')+' · '+speed+' kn · '+arrival+'</strong>'+

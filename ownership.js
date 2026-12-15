@@ -41,10 +41,17 @@ function mountSurvey(){
       <button type="button">Sonar</button>
       <button type="button">Periscope</button>
       <button type="button">Visual</button>
+      <button type="button" hidden>Radar</button>
     </div>
     <output role="status"></output>`
   document.getElementById('unitList').before(panel)
   const buttons=panel.querySelectorAll('button')
+  const open=document.createElement('button')
+  open.type='button'
+  open.id='openReports'
+  open.textContent='Contact log'
+  open.onclick=()=>document.dispatchEvent(new Event('openReports'))
+  panel.firstElementChild.append(open)
   const progress=panel.querySelector('small'),report=panel.querySelector('output')
   for(const button of buttons)button.onclick=()=>{
     document.dispatchEvent(new CustomEvent('surveyStation',{detail:button.textContent}))
@@ -53,14 +60,15 @@ function mountSurvey(){
     const b=s?.battle
     panel.hidden=!b?.survey164
     if(panel.hidden)return
+    buttons[3].hidden=open.hidden=!b.reports166
     const observation=b.observation
     const remaining=observation?Math.max(0,Math.ceil(observation.until-s.time)):0
     const complete=s.contacts.every(c=>c.role==='Traffic'||b.seen164?.[c.id]===true)
-    const label=remaining?observation.station+' · '+remaining+' s':complete?'All reported':'Choose station'
+    const label=remaining?observation.station+' · '+remaining+' s':complete?(b.reports166?'Ready':'All reported'):b.reports166?'12 s':'Choose station'
     if(progress.textContent!==label)progress.textContent=label
     const expiry=Math.min(...Object.values(b.reportUntil??{}))-s.time
     const countdown=Number.isFinite(expiry)?' · Next expiry '+expiry+' s':''
-    const message=(b.discovery||'Choose a station for a 12 s report')+countdown
+    const message=(b.discovery||(b.reports166?'Choose a station for a report':'Choose a station for a 12 s report'))+countdown
     if(report.textContent!==message)report.textContent=message
     for(const button of buttons){
       const disabled=!!observation||complete||!!s.result

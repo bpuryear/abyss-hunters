@@ -68,10 +68,10 @@ try{
   assert.equal(await count(),1)
   assert.match(await watch(),/your boat/i)
   await act('chart')
-  await click('#surveyStations button:first-of-type')
+  await click('#surveyStations [role=group] button:first-of-type')
   await tick(1000)
   assert.equal(await count(),1)
-  assert.equal(await p.locator('#surveyStations button:disabled').count(),3)
+  assert.equal(await p.locator('#surveyStations button:disabled').count(),4)
   await advance(4,3)
   await capture('contact')
   assert.equal(await count(),2)
@@ -103,12 +103,12 @@ try{
   await act('chart')
   for(const n of [2,3,1,2]){
     const before=await count()
-    await click('#surveyStations button:nth-child('+n+')')
+    await click('#surveyStations [role=group] button:nth-child('+n+')')
     await advance(4,3)
     assert.equal(await count(),before+1)
   }
   await capture('complete')
-  assert.equal(await p.locator('#surveyStations button:disabled').count(),3)
+  assert.equal(await p.locator('#surveyStations button:disabled').count(),4)
   assert.deepEqual(log.errors,[])
   log.passed=true
 }finally{

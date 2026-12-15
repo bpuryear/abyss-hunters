@@ -63,7 +63,7 @@ export function renderUnits(s,focusId,$,act){
     const passage=returnState(s)
     task=b.secured?b.rival+' complete · '+withdrawal(s):openingOrders(s)
     const inside=Math.hypot(s.x-s.goal.x,s.y-s.goal.y)<=s.goal.radius
-    if(!unlocked(b)&&inside)task=assignment.task+'. Return hold locked until complete.'
+    if(!unlocked(b)&&inside)task=assignment.task+(b.reports166?'. Finish this first to use the exit.':'. Return hold locked until complete.')
     if(['Locked','Closed'].includes(passage)&&inside)
       $('eta').textContent='Hold '+passage.toLowerCase()
     if(!inside&&$('eta').textContent==='No entry before deadline')$('eta').textContent='No entry in time'
@@ -148,5 +148,6 @@ export function withdrawal(s){
 export function openingOrders(s){
   const assignment=roster[s.battle.index]
   const order=assignment.task+(assignment.kind==='sub'?' ('+assignment.role.toLowerCase()+')':'')
+  if(s.battle.reports166)return assignment.task+'. Then stay in the '+s.goal.name+' for '+s.goal.hold+' s.'
   return order+'. Then hold '+s.goal.name+' for '+s.goal.hold+'\u00a0s.'
 }

@@ -64,7 +64,7 @@ export function laneReadout(s,lane){
       const distance=gap<1?'Less than 1 m':Math.ceil(gap)+' m'
       return {title,text:'Clear now · Bergen'+(motion||' nearby'),detail:distance+' from the circle edge'}
     }
-    return {title,text:'Circle clear now',clear:true}
+    return {title,text:s.battle.reports166?'No traffic':'Circle clear now',clear:true}
   }
   if(lane==='main'&&(inbound||held)&&s.time<t.opens){
     const overlaps=sweep.enter<=t.opens&&sweep.clear>=t.closes
@@ -84,7 +84,7 @@ export function laneReadout(s,lane){
   }
   // Disjoint future closures share one line. Announce the earlier one first.
   if(lane==='main'&&s.time<t.closes&&(!inbound||t.closes<sweep.enter))
-    return {title,text:'Clear · closes '+clock(t.closes)+'–'+clock(t.opens)}
+    return {title,text:(s.battle.reports166?'Traffic ':'Clear · closes ')+clock(t.closes)+'–'+clock(t.opens)}
   if(inbound)return {title,text:'Tern inbound · '+clock(sweep.enter)+'–'+clock(sweep.clear),inbound:true}
   return {title,text:'Open'}
 }
@@ -125,7 +125,7 @@ export function updateWatchLine(s,$,act,follow,projection,commandLine,reset){
     const booked=s.battle.cargo?.reservedLane===lane
     const bothLocked=s.battle.cargo?.revisions&&!unlocked(s.battle)
     const locked=chosen&&!unlocked(s.battle)&&!timing&&!via
-    el.firstElementChild.textContent=(via?'W1 → ':chosen?'◆ ':'')+(via&&!eta?info.title.split(' ')[0]:info.title)+(locked?' · Hold locked':timing)
+    el.firstElementChild.textContent=(via?'W1 → ':chosen?'◆ ':'')+(via&&!eta?info.title.split(' ')[0]:info.title)+(locked?(s.battle.reports166?' · Step 2':' · Hold locked'):timing)
     if(s.battle.duty?.handedAt||s.battle.traffic.main.hold!==s.battle.traffic.alternate.hold){
       const name=info.title.split(' ')[0]
       const duration=s.battle.traffic[lane].hold
@@ -143,6 +143,10 @@ export function updateWatchLine(s,$,act,follow,projection,commandLine,reset){
     if(conflict&&!info.closed&&!info.inbound)status='Clear · '+conflict.toLowerCase()
     else if(!bothLocked&&crossing&&!arrived&&info.clear)status='Circle clear · '+holdStatus(s,info)
     else if(status==='Open')status=open
+    if(s.battle.reports166&&!unlocked(s.battle)&&!info.closed&&!info.inbound&&!conflict){
+      if(lane==='main'&&s.time<s.battle.traffic.closes)status='Traffic '+clock(s.battle.traffic.closes)+'–'+clock(s.battle.traffic.opens)
+      else if(info.clear||info.text==='Open')status=chosen?'Stay inside for '+s.goal.hold+' s':'Alternate exit'
+    }
     el.lastElementChild.textContent=status
     el.lastElementChild.title=conflict&&!info.closed?
       info.text+'. '+conflict+'. Transit clears at '+clock(s.battle.traffic.opens)+'.':info.detail?'Bergen · '+info.detail+'. Direction reflects the last second of travel.':''
