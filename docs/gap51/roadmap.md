@@ -2,6 +2,8 @@
 
 Read the [current decision page](brief.md) first. The entries below are historical proposals, in reverse release order. The original 0.51 assessment follows them.
 
+**0.122 · [Helm](command.md)**. A 16-knot speed order still missed North. An automatic return cleared it. Test whether captains can distinguish traffic closures from their own arrival and whether the automatic order dominates across departures.
+
 **0.121 · [Gale](gale.md)**. The repair benefit survived a separate set of departures. Lighter damage reversed the choice. Test whether the full patrol asks for decisions beyond the speed threshold.
 
 **0.120 · [Repair run](repair.md)**. Test full returns with and without repair. A plain stop reproduces the same difference, so the trial demonstrates a helm decision. Crew value remains open.

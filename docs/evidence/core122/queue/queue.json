@@ -1,0 +1,70 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "d588745e68a6328448b68964f04b3447ce6f1575677baf4e33a43cc4b2e035eb",
+  "seed": 45,
+  "time": 299,
+  "raw": "[15,45,299,[[0,\"ocean112\",0,\"auto\"],[0,\"depth\",0],[60,\"speed\",0],[180,\"speed\",16],[225,\"depth\",38],[240,\"repairResume\",null]],1683977092]",
+  "baseline": false,
+  "steps": [
+    {
+      "name": "open",
+      "clock": "04:59",
+      "camera": "WATCHING BERGEN · 5.91 KM FROM SABLE\nUnder way · Cargo liner",
+      "status": "SABLE · AUTO · 16 KN AT 05:00\nNorth · Est. hold end 21:33",
+      "actual": "0 kn",
+      "ordered": "16 kn queued",
+      "value": "0",
+      "spoken": "Engines locked. 16 knots queued at 05:00",
+      "repair": "Restart at 16 kn at 05:00. Open Damage (D) to cancel restart.",
+      "folded": false,
+      "compact": false,
+      "visible": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "folded",
+      "clock": "04:59",
+      "camera": "WATCHING BERGEN · 5.91 KM FROM SABLE\nUnder way · Cargo liner",
+      "status": "SABLE · AUTO · 16 KN AT 05:00\nNorth · Est. hold end 21:33",
+      "actual": "0 kn",
+      "ordered": "16 kn queued",
+      "value": "0",
+      "spoken": "Engines locked. 16 knots queued at 05:00",
+      "repair": "Restart at 16 kn at 05:00. Open Damage (D) to cancel restart.",
+      "folded": true,
+      "compact": true,
+      "visible": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "complete",
+      "clock": "05:00",
+      "camera": "WATCHING BERGEN · 5.91 KM FROM SABLE\nUnder way · Cargo liner",
+      "status": "SABLE · AUTO · 16 KN SET\nNorth · Est. hold end 21:33",
+      "actual": "0 kn",
+      "ordered": "Set 16 kn",
+      "value": "16",
+      "spoken": "16 knots ordered",
+      "repair": "Use one kit to stop engines for 60 s. Set speed again after repair.",
+      "folded": true,
+      "compact": true,
+      "visible": [
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "passed": true
+}

@@ -1,3 +1,4 @@
+import {commandWatch} from './command-watch.js'
 import {drawOcean} from './ocean-choice.js'
 import {convoyImpact} from './convoy-impact.js'
 import {isPilot} from './permit104.js'
@@ -698,7 +699,7 @@ function refresh(){
   act('formation').setAttribute('aria-pressed',String(formation))
   if(formationOrigin)act('formation').setAttribute('aria-keyshortcuts','R')
   else act('formation').removeAttribute('aria-keyshortcuts')
-  act('formation').textContent=formationOrigin?'Back to fixed view [R]':formation?'Return to '+subjectName(s,focusId):'View formation'
+  act('formation').textContent=formationOrigin?'Back to fixed view [R]':formation?'View '+subjectName(s,focusId):'View formation'
   $('weather').textContent=s.single?s.battle.weather:s.battle?.weather?(s.battle.weather==='Gale'?'Gale · outer return':s.battle.weather==='Calm'?'Calm · near return':'Settled seas'):s.storm>.7?'Heavy seas':'Moderate seas'
   act('combat').hidden=!s.single||!!s.battle?.duty
   act('combat').setAttribute('aria-pressed',station)
@@ -735,7 +736,8 @@ function refresh(){
   const diverting=s.rescue?.active
   $('phase').textContent=diverting?'rescue':s.phase
   rescueOrders()
-  const projection=forecast(s)
+  const commandLine=commandWatch(s)
+  const projection=commandLine?.projection??forecast(s)
   const {warning}=projection
   $('clearance').hidden=!warning||!!s.damage
   if(warning)$('clearance').textContent=warning.name+' in '+clock(warning.t)+' · Rise to '+warning.limit+' m or shallower'
@@ -822,7 +824,8 @@ function refresh(){
     }
     $('battle').classList.toggle('clearSea',!!b.bluewater&&list[3].status==='Dry')
     $('battle').classList.toggle('leaking',water.urgent)
-    const ownStatus=water.summary
+    const ownStatus=commandLine&&!water.urgent&&s.repairing?
+      'Repair '+s.repairing+'s · '+(b.repairResume?'16 kn queued':'Stay stopped'):water.summary
     $('faults').classList.toggle('sound',ownStatus==='All clear')
     const nextRepair=repairPlan(b.own,b.priority)
     const prompt=s.single?updateCrew(s,projection,$,act):null
@@ -884,7 +887,7 @@ function refresh(){
       if(s.single){
         const order=$('helmOrder')
         order.firstElementChild.textContent=helmMode(s)
-        order.lastElementChild.textContent=s.targetSpeed+' kn set'
+        order.lastElementChild.textContent=b.repairResume?'16 kn queued':s.targetSpeed+' kn set'
       }
       const strip=$('dispatch')
       strip.firstElementChild.textContent=b.secured?'Withdrawal':s.single?(b.guided?'Auto helm':'Manual helm'):'Day '+b.c.turn+' / 5'
@@ -927,7 +930,7 @@ function refresh(){
     act('convoyReport').hidden=!s.battle.convoy||plotting||incident||!$('plotNotice').hidden
     $('plotNotice').textContent=warnings.join(' / ')
     if(plotting)$('hintText').textContent=plotError||(s.battle.bluewater?'Click to preview W1':'Click to set W1')+' · Drag to pan · Esc cancels'
-    updateWatchLine(s,$,act,prefs.followHits,projection)
+    updateWatchLine(s,$,act,prefs.followHits,projection,commandLine)
     act('changeLane').textContent=needsPassageReview(s)?'Compare routes':'Switch passage'
     act('changeLane').title=needsPassageReview(s)?'Compare entry estimates before switching':'Switch return route and start helm assistance'
     act('changeLane').disabled=!!s.repairing

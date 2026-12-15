@@ -84,10 +84,14 @@ export function holdStatus(s,lane){
   return 'Hold '+s.battle.plan.seconds+'/'+s.goal.hold+' s'
 }
 
-export function updateWatchLine(s,$,act,follow,projection){
-  const event=eventReadout(s)
+export function updateWatchLine(s,$,act,follow,projection,commandLine){
+  const event=commandLine??eventReadout(s)
   const eventButton=act('watchEvent')
   eventButton.disabled=!event.id
+  eventButton.title=commandLine?'Sable’s current orders and posted hold. Estimates exclude new delays, changes of pilot and damage.':'Watch this event in External (W)'
+  for(const tone of ['normal','warning','uncertain','tight']){
+    eventButton.classList.toggle('command-'+tone,commandLine?.tone===tone)
+  }
   eventButton.firstElementChild.textContent=event.title
   eventButton.lastElementChild.textContent=event.text
   eventButton.classList.toggle('live',!!s.battle.pending)

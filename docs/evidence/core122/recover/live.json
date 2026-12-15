@@ -1,0 +1,151 @@
+{
+  "chromium": "156.0.8078.79",
+  "sha256": "d588745e68a6328448b68964f04b3447ce6f1575677baf4e33a43cc4b2e035eb",
+  "steps": [
+    {
+      "name": "delay",
+      "event": {
+        "text": "SABLE · MANUAL · 9 KN SET\nNorth · No entry by 22:00",
+        "clear": true,
+        "clipped": false
+      },
+      "actions": [
+        [
+          "cuts",
+          true
+        ],
+        [
+          "changeLane",
+          true
+        ],
+        [
+          "fold",
+          true
+        ]
+      ],
+      "folded": false,
+      "read": "G1",
+      "orders": {
+        "time": "05:32 / 22:00",
+        "rate": "4",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "guide": "Run to North passage · 16 kn"
+      },
+      "scroll": 0,
+      "bottom": 370.25,
+      "reportOverflow": 0,
+      "notice": "Fjord · Yielding for 01:31 ›",
+      "report": "Fjord · 05:32 · Paused\n\nCargo liner · 6.30 km from Sable\n\nYielding to traffic since 04:01\n\nFjord solo at pilot by 11:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged.",
+      "cuts": "Event cuts · On",
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.61 KM\nNorth → · Sable left · Camera fixed",
+      "tags": [
+        {
+          "ship": "G1",
+          "x": 838,
+          "y": 466.5,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G2",
+          "x": 605,
+          "y": 273.5,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G3",
+          "x": 509,
+          "y": 406.5,
+          "leader": 0,
+          "clear": true
+        }
+      ],
+      "inset": 332.796875,
+      "button": "View Fjord",
+      "overflow": 0,
+      "formation": true,
+      "locked": true
+    },
+    {
+      "name": "folded",
+      "event": {
+        "text": "SABLE · MANUAL · 9 KN SET\nNorth · No entry by 22:00",
+        "clear": true,
+        "clipped": false
+      },
+      "actions": [
+        [
+          "cuts",
+          true
+        ],
+        [
+          "changeLane",
+          true
+        ],
+        [
+          "fold",
+          true
+        ]
+      ],
+      "folded": true,
+      "read": "G1",
+      "orders": {
+        "time": "05:32 / 22:00",
+        "rate": "4",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "guide": "Run to North passage · 16 kn"
+      },
+      "scroll": 0,
+      "bottom": 0,
+      "reportOverflow": 0,
+      "notice": "Fjord · Yielding for 01:31  ›",
+      "report": "Fjord · 05:32 · PausedCargo liner · 6.30 km from SableYielding to traffic since 04:01Fjord solo at pilot by 11:00 swaps holds.\nNorth 12 → 210 s · Outer 210 → 12 s\nLate or together · holds unchanged.",
+      "cuts": "Event cuts · On",
+      "watch": "CONVOY FORMATION · FJORD–BERGEN 1.61 KM\nNorth → · Sable left · Camera fixed",
+      "tags": [
+        {
+          "ship": "G1",
+          "x": 974,
+          "y": 443.5,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G2",
+          "x": 756,
+          "y": 262.5,
+          "leader": 0,
+          "clear": true
+        },
+        {
+          "ship": "G3",
+          "x": 666,
+          "y": 387.5,
+          "leader": 0,
+          "clear": true
+        }
+      ],
+      "inset": 332.796875,
+      "button": "View Fjord",
+      "overflow": 0,
+      "formation": true,
+      "locked": true
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "guide": "SABLE · AUTO · 16 KN SET\nNorth · Est. hold end 20:56",
+  "result": "Passage cleared\nNORWEGIAN SEA   /   SABLE   /   63 · OPEN OCEAN · SEALED ORDERS · NORTH PASSAGE · STANDARD\n20:56 OF 22:00\n\nFINAL · 20:56 Mission complete. Sable cleared North passage after 12 consecutive seconds.\n\nN\nNorth passage\n12/12 s\nRadius 330 m\nStart\nEnd\nSelected\nZones\n2 km\nMISSION RECORD\n01   Sealed orders\nComplete · 03:00\n02   North passage\nClear · 20:56\nFjord missed pilot\nHold stayed 12 s\nWATCH LOG\n00:00   Under way\n01:00   Relief confirmed · Be within 900 m of start at 03:00.\n03:00   Watch handed over · Return via North passage.\n03:20   Bergen reports engine trouble.\n04:31   Fjord leaves for pilot · Puffin stays with Bergen.\n06:46   Bergen reports engine trouble cleared.\n11:01   Fjord late · Pilot stays · North 12 s · Outer 210 s\n20:56   End\nSelected · 20:56\n38 m\nWater 0%\nHull clear\nNorth passage · 12/12 s\n‹ Previous event\nNext event ›\n\nKeep starting passage, helm and repair detail. Battle starts live. Watch starts paused. Orders at 01:00 set your 03:00 position.\n\nRestart from 00:00\nRetry from log\nNew battle\nSealed watch\nTitle screen"
+}

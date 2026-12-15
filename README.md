@@ -1,5 +1,7 @@
 # Project Abyss
 
+**0.122 · Helm** · After Sealed orders, check the current helm and projected hold while watching another ship. [Four returns from the same position](docs/gap51/command.md).
+
 **0.121 · Gale** · Choose patrol → Gale · 04:00. Compare staying stopped with restarting at 16 knots after a repair. Press D during work to cancel the restart. [Matched patrols](docs/gap51/gale.md).
 
 **0.120 · Repair run** · Choose patrol → Repair run · 15:43. Check where Sable will stop, try Step +1s and decide whether to spend a kit. [Results](docs/gap51/repair.md).

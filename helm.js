@@ -1,3 +1,4 @@
+import {clock} from './operations.js'
 import {floodRisk} from './support.js'
 import {speedLimit} from './speed-limit.js'
 import {hullState} from './campaign.js'
@@ -91,9 +92,9 @@ export function mountHelm(container,command){
       if(key==='speed'){
         root.classList.toggle('limited',!!limit.cause)
         root.style.setProperty('--speed-limit',100*limit.max/max+'%')
-        input.setAttribute('aria-valuetext',value+' knots ordered'+(limit.cause?', '+limit.cause+' maximum '+limit.max+' knots':''))
+        input.setAttribute('aria-valuetext',s.battle?.repairResume?'Engines locked. 16 knots queued at '+clock(s.time+s.repairing):value+' knots ordered'+(limit.cause?', '+limit.cause+' maximum '+limit.max+' knots':''))
       }
-      requested.textContent=blocked?'Locked':'Set '+display(d,value)+(key==='speed'&&limit.cause?'\n'+limit.cause+' Max '+limit.max:'')
+      requested.textContent=blocked?(key==='speed'&&s.battle?.repairResume?'16 kn queued':'Locked'):'Set '+display(d,value)+(key==='speed'&&limit.cause?'\n'+limit.cause+' Max '+limit.max:'')
       root.style.setProperty('--reading',Math.min(100,s[key]/max*100)+'%')
       root.classList.toggle('pending',value!==Math.round(s[key])||blocked)
     }
@@ -144,7 +145,7 @@ export function mountHelm(container,command){
       pump.textContent=b.pumping?'Stop pump':'Pump · '+pumpLimit+' kn'
       pump.title=b.pumping?'Stop pumps and resume the ordered speed (B)':'Slow flooding at up to '+pumpLimit+' kn. Leaks remain until repaired (B)'
     }
-    repair.title='Use one kit to '+(b?.pumping?'stop pumps and engines':'stop engines')+' for 60 s. Set speed again after repair.'
+    repair.title=b?.repairResume?'Restart at 16 kn at '+clock(s.time+s.repairing)+'. Open Damage (D) to cancel restart.':'Use one kit to '+(b?.pumping?'stop pumps and engines':'stop engines')+' for 60 s. Set speed again after repair.'
     repair.disabled=!!b?.patch?.remaining||!!s.repairing||!s.repairs||s.hull===100&&!leak
     repair.textContent=b?.patch?.remaining?'Crew busy':s.repairing?'Repairing '+s.repairing+' s':
       !s.repairs?'No kits':b&&floodRisk(s)?'Repair risk':'Repair · '+s.repairs+' left'

@@ -1287,3 +1287,11 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 .repairChoices .detailRow>:nth-child(n+3){text-align:right}
 .repairChoices .detailRow .finish,.repairChoices .detailRow .late{font:600 14px var(--mono);color:#abdfc6}
 .repairChoices .detailRow .late{color:#ffb293}
+
+/* Keep the active boat legible beside the two public lane schedules. */
+#watchLine #eventStrip [data-act=watchEvent][class*="command-"]{
+  width:100%;min-width:0;border-left-color:#78bca8;padding-left:10px
+}
+#watchLine #eventStrip [data-act=watchEvent].command-warning{border-left-color:#ff996c;background:#342823}
+#watchLine #eventStrip .command-warning strong{color:#ffb190}
+#watchLine #eventStrip :is(.command-tight,.command-uncertain) strong{color:#ffce86}
