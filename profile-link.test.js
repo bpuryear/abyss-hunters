@@ -153,3 +153,15 @@ test('offscreen picks stay hidden and draft frames suspend both directions',()=>
   link.hover(points[3],1)
   assert.deepEqual(visits,[3,-1,-1,3])
 })
+
+test('a near timestamp needs room for the own-boat name and leader',()=>{
+  const {link,marker,view,classes}=overlay()
+  const points=[{t:0,x:0,y:0},{t:60,x:2,y:6}]
+  link.select(points,1)
+  link.frame(view)
+  assert.ok(classes.has('near'))
+  assert.equal(marker.hidden,false)
+  assert.equal(marker.textContent,'')
+  link.frame({...view,w:380})
+  assert.equal(marker.textContent,'+1:00')
+})

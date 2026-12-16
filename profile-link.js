@@ -31,7 +31,7 @@ export function profileLink(canvas,marker){
     marker.classList.toggle('risk',pick.grounded||pick.coastStop||pick.depth>pick.limit)
     marker.style.transform='translate('+Math.round(left+a)+'px,'+Math.round(top+b)+'px)'
     marker.classList.toggle('below',mini||near)
-    const fits=a+64<=w&&(mini||near?b+30<=h:b>=26)
+    const fits=near?a+100<=w:a+64<=w&&(mini?b+30<=h:b>=26)
     marker.textContent=!pick.t||!fits?'':'+'+Math.floor(pick.t/60)+':'+String(pick.t%60).padStart(2,'0')
   }
   return {
