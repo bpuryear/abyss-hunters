@@ -1,0 +1,928 @@
+{
+  "baseline": false,
+  "sha256": "651582449959b317ab060cab5b3c29d65f4e9506333191d4c9459a000ec244c5",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 960,
+      "height": 600,
+      "scale": 120,
+      "watch": "A",
+      "chart": {
+        "reportButtons": [
+          "openReading",
+          "dismissReading"
+        ],
+        "reading": "Report · Fjord · 10:43 · PausedSailing independently since 03:37\nFjord arrived solo. Holds swapped. · East 210 s · West 12 s\n×",
+        "clock": {
+          "text": "10:43",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            684.453125,
+            24.59375,
+            750.828125,
+            53.59375
+          ]
+        },
+        "task": {
+          "text": "Return via East exit\n210 s hold · Patrol ends 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            145,
+            25,
+            373.9375,
+            73.03125
+          ]
+        },
+        "next": {
+          "text": "East · Est. hold end 21:44",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            740.59375,
+            67,
+            932,
+            87
+          ]
+        },
+        "hint": "PAUSED · Pilot moved to West · Compare exits [Q]",
+        "paused": true,
+        "shell": true,
+        "exterior": false,
+        "orders": [
+          "17",
+          "16",
+          "38"
+        ]
+      },
+      "compare": "Paused 10:43 → Limit 22:00\n\n10:43 · Fjord arrived alone. Exit waits swapped.\n\nCURRENT COURSE · HOLD 210 S\nEast exit\nETA 18:15\n\nClear · closes 13:36–15:22\n\n◆ Hold ends 21:44 · 16 s spare\n\nOTHER EXIT · HOLD 12 S\nWest exit\n6.02 km\n\nClear now · Bergen approaching\n\n1514 m from the circle edge\n\nNo entry by 22:00 if switched.\n\nConvoy est. 17:11–17:40\n\nSelecting an exit keeps your heading, speed and depth orders and releases Auto helm.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEsc keeps paused\nSelect West exit\nKeep East exit",
+      "mouseCompared": true,
+      "exterior": {
+        "reportButtons": [],
+        "reading": "\nReport · Fjord · 10:43 · PausedSailing independently since 03:37Fjord arrived solo. Holds swapped. · East 210 s · West 12 s\n×\n",
+        "clock": {
+          "text": "10:43",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            684.453125,
+            24.59375,
+            750.828125,
+            53.59375
+          ]
+        },
+        "task": {
+          "text": "Return via East exit\n210 s hold · Patrol ends 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            33,
+            25,
+            261.9375,
+            73.03125
+          ]
+        },
+        "next": {
+          "text": "East · Est. hold end 21:44",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            740.59375,
+            67,
+            932,
+            87
+          ]
+        },
+        "hint": "PAUSED · Pilot moved to West · Compare exits [Q]",
+        "paused": true,
+        "shell": true,
+        "exterior": true,
+        "orders": [
+          "17",
+          "16",
+          "38"
+        ]
+      },
+      "return": {
+        "reportButtons": [
+          "openReading",
+          "dismissReading"
+        ],
+        "reading": "Report · Fjord · 10:43 · PausedSailing independently since 03:37\nFjord arrived solo. Holds swapped. · East 210 s · West 12 s\n×",
+        "clock": {
+          "text": "10:43",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            684.453125,
+            24.59375,
+            750.828125,
+            53.59375
+          ]
+        },
+        "task": {
+          "text": "Return via East exit\n210 s hold · Patrol ends 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            145,
+            25,
+            373.9375,
+            73.03125
+          ]
+        },
+        "next": {
+          "text": "East · Est. hold end 21:44",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            740.59375,
+            67,
+            932,
+            87
+          ]
+        },
+        "hint": "PAUSED · Pilot moved to West · Compare exits [Q]",
+        "paused": true,
+        "shell": true,
+        "exterior": false,
+        "orders": [
+          "17",
+          "16",
+          "38"
+        ]
+      },
+      "storageUnchanged": true
+    },
+    {
+      "width": 960,
+      "height": 600,
+      "scale": 120,
+      "watch": "B",
+      "chart": {
+        "reportButtons": [
+          "openReading",
+          "dismissReading"
+        ],
+        "reading": "Report · Fjord · 10:43 · PausedSailing independently since 03:36\nFjord arrived solo. Holds swapped. · East 210 s · West 12 s\n×",
+        "clock": {
+          "text": "10:43",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            684.453125,
+            24.59375,
+            750.828125,
+            53.59375
+          ]
+        },
+        "task": {
+          "text": "Return via East exit\n210 s hold · Patrol ends 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            145,
+            25,
+            373.9375,
+            73.03125
+          ]
+        },
+        "next": {
+          "text": "East · No hold by 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            753.96875,
+            67,
+            932,
+            87
+          ]
+        },
+        "hint": "PAUSED · Pilot moved to West · Compare exits [Q]",
+        "paused": true,
+        "shell": true,
+        "exterior": false,
+        "orders": [
+          "33",
+          "16",
+          "38"
+        ]
+      },
+      "compare": "Paused 10:43 → Limit 22:00\n\n10:43 · Fjord arrived alone. Exit waits swapped.\n\nCURRENT COURSE · HOLD 210 S\nEast exit\nETA 20:07\n\nClear · closes 14:52–16:22\n\nHold at least 96 s late\n\nOTHER EXIT · HOLD 12 S\nWest exit\n5.41 km\n\nClear now · Bergen approaching\n\n1506 m from the circle edge\n\nNo entry by 22:00 if switched.\n\nSelecting an exit keeps your heading, speed and depth orders and releases Auto helm.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEsc keeps paused\nSelect West exit\nKeep East exit",
+      "mouseCompared": true,
+      "exterior": {
+        "reportButtons": [],
+        "reading": "\nReport · Fjord · 10:43 · PausedSailing independently since 03:36Fjord arrived solo. Holds swapped. · East 210 s · West 12 s\n×\n",
+        "clock": {
+          "text": "10:43",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            684.453125,
+            24.59375,
+            750.828125,
+            53.59375
+          ]
+        },
+        "task": {
+          "text": "Return via East exit\n210 s hold · Patrol ends 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            33,
+            25,
+            261.9375,
+            73.03125
+          ]
+        },
+        "next": {
+          "text": "East · No hold by 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            753.96875,
+            67,
+            932,
+            87
+          ]
+        },
+        "hint": "PAUSED · Pilot moved to West · Compare exits [Q]",
+        "paused": true,
+        "shell": true,
+        "exterior": true,
+        "orders": [
+          "33",
+          "16",
+          "38"
+        ]
+      },
+      "return": {
+        "reportButtons": [
+          "openReading",
+          "dismissReading"
+        ],
+        "reading": "Report · Fjord · 10:43 · PausedSailing independently since 03:36\nFjord arrived solo. Holds swapped. · East 210 s · West 12 s\n×",
+        "clock": {
+          "text": "10:43",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            684.453125,
+            24.59375,
+            750.828125,
+            53.59375
+          ]
+        },
+        "task": {
+          "text": "Return via East exit\n210 s hold · Patrol ends 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            145,
+            25,
+            373.9375,
+            73.03125
+          ]
+        },
+        "next": {
+          "text": "East · No hold by 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            753.96875,
+            67,
+            932,
+            87
+          ]
+        },
+        "hint": "PAUSED · Pilot moved to West · Compare exits [Q]",
+        "paused": true,
+        "shell": true,
+        "exterior": false,
+        "orders": [
+          "33",
+          "16",
+          "38"
+        ]
+      },
+      "storageUnchanged": true
+    },
+    {
+      "width": 1152,
+      "height": 720,
+      "scale": 100,
+      "watch": "A",
+      "chart": {
+        "reportButtons": [
+          "openReading",
+          "dismissReading"
+        ],
+        "reading": "Report · Fjord · 10:43 · PausedSailing independently since 03:37\nFjord arrived solo. Holds swapped. · East 210 s · West 12 s\n×",
+        "clock": {
+          "text": "10:43",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            906.65625,
+            28,
+            961.96875,
+            52
+          ]
+        },
+        "task": {
+          "text": "Return via East exit\n210 s hold · Patrol ends 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            145,
+            26,
+            335.8125,
+            65.1875
+          ]
+        },
+        "next": {
+          "text": "East · Est. hold end 21:44",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            964.46875,
+            66,
+            1124,
+            83
+          ]
+        },
+        "hint": "PAUSED · Pilot moved to West · Compare exits [Q]",
+        "paused": true,
+        "shell": true,
+        "exterior": false,
+        "orders": [
+          "17",
+          "16",
+          "38"
+        ]
+      },
+      "compare": "Paused 10:43 → Limit 22:00\n\n10:43 · Fjord arrived alone. Exit waits swapped.\n\nCURRENT COURSE · HOLD 210 S\nEast exit\nETA 18:15\n\nClear · closes 13:36–15:22\n\n◆ Hold ends 21:44 · 16 s spare\n\nOTHER EXIT · HOLD 12 S\nWest exit\n6.02 km\n\nClear now · Bergen approaching\n\n1514 m from the circle edge\n\nNo entry by 22:00 if switched.\n\nConvoy est. 17:11–17:40\n\nSelecting an exit keeps your heading, speed and depth orders and releases Auto helm.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEsc keeps paused\nSelect West exit\nKeep East exit",
+      "mouseCompared": true,
+      "exterior": {
+        "reportButtons": [],
+        "reading": "\nReport · Fjord · 10:43 · PausedSailing independently since 03:37Fjord arrived solo. Holds swapped. · East 210 s · West 12 s\n×\n",
+        "clock": {
+          "text": "10:43",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            906.65625,
+            28,
+            961.96875,
+            52
+          ]
+        },
+        "task": {
+          "text": "Return via East exit\n210 s hold · Patrol ends 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            33,
+            26,
+            223.8125,
+            65.1875
+          ]
+        },
+        "next": {
+          "text": "East · Est. hold end 21:44",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            964.46875,
+            66,
+            1124,
+            83
+          ]
+        },
+        "hint": "PAUSED · Pilot moved to West · Compare exits [Q]",
+        "paused": true,
+        "shell": true,
+        "exterior": true,
+        "orders": [
+          "17",
+          "16",
+          "38"
+        ]
+      },
+      "return": {
+        "reportButtons": [
+          "openReading",
+          "dismissReading"
+        ],
+        "reading": "Report · Fjord · 10:43 · PausedSailing independently since 03:37\nFjord arrived solo. Holds swapped. · East 210 s · West 12 s\n×",
+        "clock": {
+          "text": "10:43",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            906.65625,
+            28,
+            961.96875,
+            52
+          ]
+        },
+        "task": {
+          "text": "Return via East exit\n210 s hold · Patrol ends 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            145,
+            26,
+            335.8125,
+            65.1875
+          ]
+        },
+        "next": {
+          "text": "East · Est. hold end 21:44",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            964.46875,
+            66,
+            1124,
+            83
+          ]
+        },
+        "hint": "PAUSED · Pilot moved to West · Compare exits [Q]",
+        "paused": true,
+        "shell": true,
+        "exterior": false,
+        "orders": [
+          "17",
+          "16",
+          "38"
+        ]
+      },
+      "storageUnchanged": true
+    },
+    {
+      "width": 1152,
+      "height": 720,
+      "scale": 100,
+      "watch": "B",
+      "chart": {
+        "reportButtons": [
+          "openReading",
+          "dismissReading"
+        ],
+        "reading": "Report · Fjord · 10:43 · PausedSailing independently since 03:36\nFjord arrived solo. Holds swapped. · East 210 s · West 12 s\n×",
+        "clock": {
+          "text": "10:43",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            906.65625,
+            28,
+            961.96875,
+            52
+          ]
+        },
+        "task": {
+          "text": "Return via East exit\n210 s hold · Patrol ends 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            145,
+            26,
+            335.8125,
+            65.1875
+          ]
+        },
+        "next": {
+          "text": "East · No hold by 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            975.609375,
+            66,
+            1124,
+            83
+          ]
+        },
+        "hint": "PAUSED · Pilot moved to West · Compare exits [Q]",
+        "paused": true,
+        "shell": true,
+        "exterior": false,
+        "orders": [
+          "33",
+          "16",
+          "38"
+        ]
+      },
+      "compare": "Paused 10:43 → Limit 22:00\n\n10:43 · Fjord arrived alone. Exit waits swapped.\n\nCURRENT COURSE · HOLD 210 S\nEast exit\nETA 20:07\n\nClear · closes 14:52–16:22\n\nHold at least 96 s late\n\nOTHER EXIT · HOLD 12 S\nWest exit\n5.41 km\n\nClear now · Bergen approaching\n\n1506 m from the circle edge\n\nNo entry by 22:00 if switched.\n\nSelecting an exit keeps your heading, speed and depth orders and releases Auto helm.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEsc keeps paused\nSelect West exit\nKeep East exit",
+      "mouseCompared": true,
+      "exterior": {
+        "reportButtons": [],
+        "reading": "\nReport · Fjord · 10:43 · PausedSailing independently since 03:36Fjord arrived solo. Holds swapped. · East 210 s · West 12 s\n×\n",
+        "clock": {
+          "text": "10:43",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            906.65625,
+            28,
+            961.96875,
+            52
+          ]
+        },
+        "task": {
+          "text": "Return via East exit\n210 s hold · Patrol ends 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            33,
+            26,
+            223.8125,
+            65.1875
+          ]
+        },
+        "next": {
+          "text": "East · No hold by 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            975.609375,
+            66,
+            1124,
+            83
+          ]
+        },
+        "hint": "PAUSED · Pilot moved to West · Compare exits [Q]",
+        "paused": true,
+        "shell": true,
+        "exterior": true,
+        "orders": [
+          "33",
+          "16",
+          "38"
+        ]
+      },
+      "return": {
+        "reportButtons": [
+          "openReading",
+          "dismissReading"
+        ],
+        "reading": "Report · Fjord · 10:43 · PausedSailing independently since 03:36\nFjord arrived solo. Holds swapped. · East 210 s · West 12 s\n×",
+        "clock": {
+          "text": "10:43",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            906.65625,
+            28,
+            961.96875,
+            52
+          ]
+        },
+        "task": {
+          "text": "Return via East exit\n210 s hold · Patrol ends 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            145,
+            26,
+            335.8125,
+            65.1875
+          ]
+        },
+        "next": {
+          "text": "East · No hold by 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            975.609375,
+            66,
+            1124,
+            83
+          ]
+        },
+        "hint": "PAUSED · Pilot moved to West · Compare exits [Q]",
+        "paused": true,
+        "shell": true,
+        "exterior": false,
+        "orders": [
+          "33",
+          "16",
+          "38"
+        ]
+      },
+      "storageUnchanged": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "watch": "A",
+      "chart": {
+        "reportButtons": [
+          "openReading",
+          "dismissReading"
+        ],
+        "reading": "Report · Fjord · 10:43 · PausedSailing independently since 03:37\nFjord arrived solo. Holds swapped. · East 210 s · West 12 s\n×",
+        "clock": {
+          "text": "10:43",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            1034.65625,
+            28,
+            1089.96875,
+            52
+          ]
+        },
+        "task": {
+          "text": "Return via East exit\n210 s hold · Patrol ends 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            145,
+            26,
+            335.8125,
+            65.1875
+          ]
+        },
+        "next": {
+          "text": "East · Est. hold end 21:44",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            1092.46875,
+            66,
+            1252,
+            83
+          ]
+        },
+        "hint": "PAUSED · Pilot moved to West · Compare exits [Q]",
+        "paused": true,
+        "shell": true,
+        "exterior": false,
+        "orders": [
+          "17",
+          "16",
+          "38"
+        ]
+      },
+      "compare": "Paused 10:43 → Limit 22:00\n\n10:43 · Fjord arrived alone. Exit waits swapped.\n\nCURRENT COURSE · HOLD 210 S\nEast exit\nETA 18:15\n\nClear · closes 13:36–15:22\n\n◆ Hold ends 21:44 · 16 s spare\n\nOTHER EXIT · HOLD 12 S\nWest exit\n6.02 km\n\nClear now · Bergen approaching\n\n1514 m from the circle edge\n\nNo entry by 22:00 if switched.\n\nConvoy est. 17:11–17:40\n\nSelecting an exit keeps your heading, speed and depth orders and releases Auto helm.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEsc keeps paused\nSelect West exit\nKeep East exit",
+      "mouseCompared": true,
+      "exterior": {
+        "reportButtons": [],
+        "reading": "\nReport · Fjord · 10:43 · PausedSailing independently since 03:37Fjord arrived solo. Holds swapped. · East 210 s · West 12 s\n×\n",
+        "clock": {
+          "text": "10:43",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            1034.65625,
+            28,
+            1089.96875,
+            52
+          ]
+        },
+        "task": {
+          "text": "Return via East exit\n210 s hold · Patrol ends 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            33,
+            26,
+            223.8125,
+            65.1875
+          ]
+        },
+        "next": {
+          "text": "East · Est. hold end 21:44",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            1092.46875,
+            66,
+            1252,
+            83
+          ]
+        },
+        "hint": "PAUSED · Pilot moved to West · Compare exits [Q]",
+        "paused": true,
+        "shell": true,
+        "exterior": true,
+        "orders": [
+          "17",
+          "16",
+          "38"
+        ]
+      },
+      "return": {
+        "reportButtons": [
+          "openReading",
+          "dismissReading"
+        ],
+        "reading": "Report · Fjord · 10:43 · PausedSailing independently since 03:37\nFjord arrived solo. Holds swapped. · East 210 s · West 12 s\n×",
+        "clock": {
+          "text": "10:43",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            1034.65625,
+            28,
+            1089.96875,
+            52
+          ]
+        },
+        "task": {
+          "text": "Return via East exit\n210 s hold · Patrol ends 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            145,
+            26,
+            335.8125,
+            65.1875
+          ]
+        },
+        "next": {
+          "text": "East · Est. hold end 21:44",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            1092.46875,
+            66,
+            1252,
+            83
+          ]
+        },
+        "hint": "PAUSED · Pilot moved to West · Compare exits [Q]",
+        "paused": true,
+        "shell": true,
+        "exterior": false,
+        "orders": [
+          "17",
+          "16",
+          "38"
+        ]
+      },
+      "storageUnchanged": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "watch": "B",
+      "chart": {
+        "reportButtons": [
+          "openReading",
+          "dismissReading"
+        ],
+        "reading": "Report · Fjord · 10:43 · PausedSailing independently since 03:36\nFjord arrived solo. Holds swapped. · East 210 s · West 12 s\n×",
+        "clock": {
+          "text": "10:43",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            1034.65625,
+            28,
+            1089.96875,
+            52
+          ]
+        },
+        "task": {
+          "text": "Return via East exit\n210 s hold · Patrol ends 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            145,
+            26,
+            335.8125,
+            65.1875
+          ]
+        },
+        "next": {
+          "text": "East · No hold by 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            1103.609375,
+            66,
+            1252,
+            83
+          ]
+        },
+        "hint": "PAUSED · Pilot moved to West · Compare exits [Q]",
+        "paused": true,
+        "shell": true,
+        "exterior": false,
+        "orders": [
+          "33",
+          "16",
+          "38"
+        ]
+      },
+      "compare": "Paused 10:43 → Limit 22:00\n\n10:43 · Fjord arrived alone. Exit waits swapped.\n\nCURRENT COURSE · HOLD 210 S\nEast exit\nETA 20:07\n\nClear · closes 14:52–16:22\n\nHold at least 96 s late\n\nOTHER EXIT · HOLD 12 S\nWest exit\n5.41 km\n\nClear now · Bergen approaching\n\n1506 m from the circle edge\n\nNo entry by 22:00 if switched.\n\nSelecting an exit keeps your heading, speed and depth orders and releases Auto helm.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEsc keeps paused\nSelect West exit\nKeep East exit",
+      "mouseCompared": true,
+      "exterior": {
+        "reportButtons": [],
+        "reading": "\nReport · Fjord · 10:43 · PausedSailing independently since 03:36Fjord arrived solo. Holds swapped. · East 210 s · West 12 s\n×\n",
+        "clock": {
+          "text": "10:43",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            1034.65625,
+            28,
+            1089.96875,
+            52
+          ]
+        },
+        "task": {
+          "text": "Return via East exit\n210 s hold · Patrol ends 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            33,
+            26,
+            223.8125,
+            65.1875
+          ]
+        },
+        "next": {
+          "text": "East · No hold by 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            1103.609375,
+            66,
+            1252,
+            83
+          ]
+        },
+        "hint": "PAUSED · Pilot moved to West · Compare exits [Q]",
+        "paused": true,
+        "shell": true,
+        "exterior": true,
+        "orders": [
+          "33",
+          "16",
+          "38"
+        ]
+      },
+      "return": {
+        "reportButtons": [
+          "openReading",
+          "dismissReading"
+        ],
+        "reading": "Report · Fjord · 10:43 · PausedSailing independently since 03:36\nFjord arrived solo. Holds swapped. · East 210 s · West 12 s\n×",
+        "clock": {
+          "text": "10:43",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            1034.65625,
+            28,
+            1089.96875,
+            52
+          ]
+        },
+        "task": {
+          "text": "Return via East exit\n210 s hold · Patrol ends 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            145,
+            26,
+            335.8125,
+            65.1875
+          ]
+        },
+        "next": {
+          "text": "East · No hold by 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            1103.609375,
+            66,
+            1252,
+            83
+          ]
+        },
+        "hint": "PAUSED · Pilot moved to West · Compare exits [Q]",
+        "paused": true,
+        "shell": true,
+        "exterior": false,
+        "orders": [
+          "33",
+          "16",
+          "38"
+        ]
+      },
+      "storageUnchanged": true
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "passed": true
+}

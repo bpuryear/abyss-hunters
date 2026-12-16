@@ -1,0 +1,262 @@
+{
+  "baseline": true,
+  "viewport": {
+    "width": 960,
+    "height": 600
+  },
+  "sha256": "afb2cce697e3fcba228a5b907f979b0c6a5eaebefc8a709c64ce33f16eabba64",
+  "browser": "156.0.8078.79",
+  "method": "Custom Sealed watch at 120%. Stop at dispatch. Save and reload at 01:00 and on both sides of the 03:00 pilot choice.",
+  "stages": {
+    "opening": {
+      "clock": "00:00 / 22:00",
+      "paused": true,
+      "orders": [
+        36,
+        9,
+        38
+      ],
+      "focus": "BODY",
+      "ring": false,
+      "scale": 19.2,
+      "shell": false,
+      "task": "",
+      "watchHit": true,
+      "actions": {}
+    },
+    "dispatch-orders": {
+      "clock": "01:00 / 22:00",
+      "paused": true,
+      "orders": [
+        36,
+        9,
+        38
+      ],
+      "focus": "BODY",
+      "ring": false,
+      "scale": 19.2,
+      "shell": false,
+      "task": "",
+      "watchHit": true,
+      "actions": {}
+    },
+    "dispatch-dialog": {
+      "clock": "01:00 / 22:00",
+      "paused": true,
+      "orders": [
+        36,
+        9,
+        38
+      ],
+      "focus": "close",
+      "ring": false,
+      "scale": 19.2,
+      "shell": false,
+      "task": "",
+      "panel": "Station orders\nPaused 01:00 · 120 s to check\n\nRelief · Stay within 900 m of the start at 03:00. Missing the check ends the patrol.\n\nEngine order\tEst. 03:00\tCheck\nKeep 9 kn\t834 m\tPass\nStop engines\t318 m\tPass\n\nEstimates keep the current helm and assume no further damage.\n\nKeep orders\nStop engines\n\nStopped at 03:00? Press W then to board a pilot. Wait 2:15 for 12 s holds at both exits.\n\nRequest shore relief\n\nShore takes the watch immediately. You give up mission credit and can still bring Sable home. Both exits will require 210 seconds clear by 22:00. Helm orders stay in effect.\n\nForfeit assignment and withdraw",
+      "watchHit": false,
+      "actions": {
+        "close": true,
+        "stationSpeed": true,
+        "handover": false
+      }
+    },
+    "station": {
+      "clock": "01:00 / 22:00",
+      "paused": true,
+      "orders": [
+        36,
+        9,
+        38
+      ],
+      "focus": "close",
+      "ring": true,
+      "scale": 19.2,
+      "shell": false,
+      "task": "",
+      "panel": "Station orders\nPaused 01:00 · 120 s to check\n\nRelief · Stay within 900 m of the start at 03:00. Missing the check ends the patrol.\n\nEngine order\tEst. 03:00\tCheck\nKeep 9 kn\t834 m\tPass\nStop engines\t318 m\tPass\n\nEstimates keep the current helm and assume no further damage.\n\nKeep orders\nStop engines\n\nStopped at 03:00? Press W then to board a pilot. Wait 2:15 for 12 s holds at both exits.\n\nRequest shore relief\n\nShore takes the watch immediately. You give up mission credit and can still bring Sable home. Both exits will require 210 seconds clear by 22:00. Helm orders stay in effect.\n\nForfeit assignment and withdraw",
+      "watchHit": false,
+      "actions": {
+        "close": true,
+        "stationSpeed": true,
+        "handover": false
+      }
+    },
+    "one-reloaded": {
+      "clock": "01:00 / 22:00",
+      "paused": true,
+      "orders": [
+        36,
+        0,
+        38
+      ],
+      "focus": "chart",
+      "ring": true,
+      "scale": 19.2,
+      "shell": false,
+      "task": "",
+      "watchHit": true,
+      "actions": {}
+    },
+    "station-return": {
+      "clock": "01:00 / 22:00",
+      "paused": true,
+      "orders": [
+        36,
+        0,
+        38
+      ],
+      "focus": "close",
+      "ring": true,
+      "scale": 19.2,
+      "shell": false,
+      "task": "",
+      "panel": "Station orders\nPaused 01:00 · 120 s to check\n\nRelief · Stay within 900 m of the start at 03:00. Missing the check ends the patrol.\n\nEngine order\tEst. 03:00\tCheck\nKeep 0 kn\t318 m\tPass\n\nEstimates keep the current helm and assume no further damage.\n\nKeep orders\n\nStopped at 03:00? Press W then to board a pilot. Wait 2:15 for 12 s holds at both exits.\n\nRequest shore relief\n\nShore takes the watch immediately. You give up mission credit and can still bring Sable home. Both exits will require 210 seconds clear by 22:00. Helm orders stay in effect.\n\nForfeit assignment and withdraw",
+      "watchHit": false,
+      "actions": {
+        "close": true,
+        "handover": false
+      }
+    },
+    "pilot-orders": {
+      "clock": "03:00 / 22:00",
+      "paused": true,
+      "orders": [
+        36,
+        0,
+        38
+      ],
+      "focus": "chart",
+      "ring": true,
+      "scale": 19.2,
+      "shell": false,
+      "task": "",
+      "watchHit": true,
+      "actions": {}
+    },
+    "pilot-dialog": {
+      "clock": "03:00 / 22:00",
+      "paused": true,
+      "orders": [
+        36,
+        0,
+        38
+      ],
+      "focus": "close",
+      "ring": false,
+      "scale": 19.2,
+      "shell": false,
+      "task": "",
+      "panel": "Station orders\n03:00 · Watch complete · East selected · Limit 22:00\nTake a relief pilot aboard?\n\nLeave now with East at 12 s and West at 210 s. If Fjord arrives alone by 11:00, the holds swap. Board until 05:15 for 12 s on either route.\n\nEst. finish\tEast\tWest\nOrder\tLeave now\tBoard\tLeave now\tBoard\n14 kn\t21:14\tLate\tLate\tLate\n16 kn\t19:02\t21:17\t24:36\tLate\n18 kn\t20:34\tLate\tLate\tLate\n20 kn\t21:25\tLate\tLate\tLate\n24 kn\t21:42\tLate\tLate\tLate\n28 kn\t21:11\tLate\tLate\tLate\n\nDirect Auto, clear exits, no new damage. Above 16 kn, drive cooling can slow the boat. Traffic can reset a hold.\n\nPreview only. To depart, go back and set course and speed. To board, stay stopped and resume time. Moving cancels boarding.\n\nBack · stay stopped\nBoard pilot · 2:15",
+      "watchHit": false,
+      "actions": {
+        "close": false,
+        "takePilot": false
+      }
+    },
+    "choice": {
+      "clock": "03:00 / 22:00",
+      "paused": true,
+      "orders": [
+        36,
+        0,
+        38
+      ],
+      "focus": "close",
+      "ring": true,
+      "scale": 19.2,
+      "shell": false,
+      "task": "",
+      "panel": "Station orders\n03:00 · Watch complete · East selected · Limit 22:00\nTake a relief pilot aboard?\n\nLeave now with East at 12 s and West at 210 s. If Fjord arrives alone by 11:00, the holds swap. Board until 05:15 for 12 s on either route.\n\nEst. finish\tEast\tWest\nOrder\tLeave now\tBoard\tLeave now\tBoard\n14 kn\t21:14\tLate\tLate\tLate\n16 kn\t19:02\t21:17\t24:36\tLate\n18 kn\t20:34\tLate\tLate\tLate\n20 kn\t21:25\tLate\tLate\tLate\n24 kn\t21:42\tLate\tLate\tLate\n28 kn\t21:11\tLate\tLate\tLate\n\nDirect Auto, clear exits, no new damage. Above 16 kn, drive cooling can slow the boat. Traffic can reset a hold.\n\nPreview only. To depart, go back and set course and speed. To board, stay stopped and resume time. Moving cancels boarding.\n\nBack · stay stopped\nBoard pilot · 2:15",
+      "watchHit": false,
+      "actions": {
+        "close": false,
+        "takePilot": false
+      }
+    },
+    "three-reloaded": {
+      "clock": "03:00 / 22:00",
+      "paused": true,
+      "orders": [
+        36,
+        0,
+        38
+      ],
+      "focus": "chart",
+      "ring": true,
+      "scale": 19.2,
+      "shell": false,
+      "task": "",
+      "watchHit": true,
+      "actions": {}
+    },
+    "pilot-return": {
+      "clock": "03:00 / 22:00",
+      "paused": true,
+      "orders": [
+        36,
+        0,
+        38
+      ],
+      "focus": "close",
+      "ring": true,
+      "scale": 19.2,
+      "shell": false,
+      "task": "",
+      "panel": "Station orders\n03:00 · Watch complete · East selected · Limit 22:00\nTake a relief pilot aboard?\n\nLeave now with East at 12 s and West at 210 s. If Fjord arrives alone by 11:00, the holds swap. Board until 05:15 for 12 s on either route.\n\nEst. finish\tEast\tWest\nOrder\tLeave now\tBoard\tLeave now\tBoard\n14 kn\t21:14\tLate\tLate\tLate\n16 kn\t19:02\t21:17\t24:36\tLate\n18 kn\t20:34\tLate\tLate\tLate\n20 kn\t21:25\tLate\tLate\tLate\n24 kn\t21:42\tLate\tLate\tLate\n28 kn\t21:11\tLate\tLate\tLate\n\nDirect Auto, clear exits, no new damage. Above 16 kn, drive cooling can slow the boat. Traffic can reset a hold.\n\nPreview only. To depart, go back and set course and speed. To board, stay stopped and resume time. Moving cancels boarding.\n\nBack · stay stopped\nBoard pilot · 2:15",
+      "watchHit": false,
+      "actions": {
+        "close": false,
+        "takePilot": false
+      }
+    },
+    "take-focus": {
+      "clock": "03:00 / 22:00",
+      "paused": true,
+      "orders": [
+        36,
+        0,
+        38
+      ],
+      "focus": "takePilot",
+      "ring": true,
+      "scale": 19.2,
+      "shell": false,
+      "task": "",
+      "panel": "Station orders\n03:00 · Watch complete · East selected · Limit 22:00\nTake a relief pilot aboard?\n\nLeave now with East at 12 s and West at 210 s. If Fjord arrives alone by 11:00, the holds swap. Board until 05:15 for 12 s on either route.\n\nEst. finish\tEast\tWest\nOrder\tLeave now\tBoard\tLeave now\tBoard\n14 kn\t21:14\tLate\tLate\tLate\n16 kn\t19:02\t21:17\t24:36\tLate\n18 kn\t20:34\tLate\tLate\tLate\n20 kn\t21:25\tLate\tLate\tLate\n24 kn\t21:42\tLate\tLate\tLate\n28 kn\t21:11\tLate\tLate\tLate\n\nDirect Auto, clear exits, no new damage. Above 16 kn, drive cooling can slow the boat. Traffic can reset a hold.\n\nPreview only. To depart, go back and set course and speed. To board, stay stopped and resume time. Moving cancels boarding.\n\nBack · stay stopped\nBoard pilot · 2:15",
+      "watchHit": false,
+      "actions": {
+        "close": true,
+        "takePilot": true
+      }
+    },
+    "boarding-reloaded": {
+      "clock": "03:00 / 22:00",
+      "paused": true,
+      "orders": [
+        36,
+        0,
+        38
+      ],
+      "focus": "chart",
+      "ring": true,
+      "scale": 19.2,
+      "shell": false,
+      "task": "",
+      "watchHit": true,
+      "actions": {}
+    }
+  },
+  "journals": {
+    "one": "[15,512345145,60,[[0,\"ocean112\",0,\"manual\"],[60,\"speed\",0]],2922407532]",
+    "three": "[15,512345145,180,[[0,\"ocean112\",0,\"manual\"],[60,\"speed\",0]],2220894121]",
+    "boarding": "[15,512345145,180,[[0,\"ocean112\",0,\"manual\"],[60,\"speed\",0],[180,\"takePilot\",null]],3614821926]"
+  },
+  "errors": [],
+  "losses": [
+    "pilot-dialog boarding actions outside view",
+    "choice boarding actions outside view",
+    "pilot-return boarding actions outside view"
+  ],
+  "passed": false
+}

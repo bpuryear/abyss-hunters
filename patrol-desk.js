@@ -38,7 +38,9 @@ export function mountDesk(game,$,act,onOrders){
     $('deskTitle').textContent=name
     if(opener!==$('map'))opener.setAttribute('aria-expanded','true')
     const outside=game.classList.contains('exterior')
-    for(const key of groups[name]){
+    const controls=name==='Orders'&&game.classList.contains('sealedHelm')
+      ?['watchEvent','changeLane','#orderDetails','brief']:groups[name]
+    for(const key of controls){
       if(key.startsWith('@')){
         if(key==='@Camera'&&!outside)continue
         const row=document.createElement('button')

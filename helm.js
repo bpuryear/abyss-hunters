@@ -2,6 +2,7 @@ import {waterColumn,groundingAt} from './pressure.js'
 import {drift,currentAt} from './current.js'
 import {initGroundTrack} from './surface-motion.js'
 import {civilianSpeed} from './civilian-report.js'
+import {sealedHelm} from './helm-action.js'
 import {clock} from './operations.js'
 import {floodRisk} from './support.js'
 import {speedLimit,pumpRelease} from './speed-limit.js'
@@ -193,7 +194,7 @@ export function mountHelm(container,command){
       const order=display(d,value)
       edgeOrder.textContent=order===actual.textContent?'':'Order '+order
       let alert=''
-      if(key==='heading'&&s.battle?.guided)alert='Auto helm'
+      if(key==='heading')alert=s.battle?.guided?'Auto helm':sealedHelm(s)?'Manual helm':''
       if(key==='speed'){
         if(blocked)alert=s.battle?.repairResume?'16 kn queued':''
         else if(limit.cause)alert=limit.cause+' max '+limit.max+' kn'

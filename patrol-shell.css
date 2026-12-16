@@ -145,3 +145,8 @@
   font:500 .81rem var(--display);background:var(--key);border:1px solid var(--edge)
 }
 #game.patrolShell:has(#patrolDesk:not([hidden])) #stage #hint:has(#quickHint:not([hidden])){display:none}
+#game.single.patrolShell.sealedHelm.folded:not(.photo){
+  & #chartReading{top:132px;left:16px;transform:none;max-width:min(340px,36%)}
+  & #patrolDesk[data-page=Orders]{bottom:144px;max-height:calc(100% - 256px)}
+  & #deskBody [data-act=watchEvent]:disabled{display:none}
+}

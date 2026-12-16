@@ -1,0 +1,527 @@
+{
+  "baseline": true,
+  "sha256": "afb2cce697e3fcba228a5b907f979b0c6a5eaebefc8a709c64ce33f16eabba64",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 960,
+      "height": 600,
+      "scale": 120,
+      "watch": "A",
+      "chart": {
+        "clock": {
+          "text": "10:43 / 22:00",
+          "visible": false,
+          "hidden": "10:4322:00",
+          "bounds": [
+            509.984375,
+            -21,
+            564.703125,
+            67
+          ]
+        },
+        "task": {
+          "text": "",
+          "visible": false
+        },
+        "paused": true,
+        "shell": false,
+        "exterior": false,
+        "orders": [
+          "17",
+          "16",
+          "38"
+        ]
+      },
+      "compare": "Paused 10:43 → Limit 22:00\n\n10:43 · Fjord arrived alone. Exit waits swapped.\n\nCURRENT COURSE · HOLD 210 S\nEast exit\nETA 18:15\n\nClear · closes 13:36–15:22\n\n◆ Hold ends 21:44 · 16 s spare\n\nOTHER EXIT · HOLD 12 S\nWest exit\n6.02 km\n\nClear now · Bergen approaching\n\n1514 m from the circle edge\n\nNo entry by 22:00 if switched.\n\nConvoy est. 17:11–17:40\n\nSelecting an exit keeps your heading, speed and depth orders and releases Auto helm.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEsc keeps paused\nSelect West exit\nKeep East exit",
+      "exterior": {
+        "clock": {
+          "text": "10:43 / 22:00",
+          "visible": false,
+          "hidden": "10:4322:00",
+          "bounds": [
+            590.53125,
+            -21,
+            645.25,
+            67
+          ]
+        },
+        "task": {
+          "text": "",
+          "visible": false
+        },
+        "paused": true,
+        "shell": false,
+        "exterior": true,
+        "orders": [
+          "17",
+          "16",
+          "38"
+        ]
+      },
+      "return": {
+        "clock": {
+          "text": "10:43 / 22:00",
+          "visible": false,
+          "hidden": "10:4322:00",
+          "bounds": [
+            509.984375,
+            -21,
+            564.703125,
+            67
+          ]
+        },
+        "task": {
+          "text": "",
+          "visible": false
+        },
+        "paused": true,
+        "shell": false,
+        "exterior": false,
+        "orders": [
+          "17",
+          "16",
+          "38"
+        ]
+      },
+      "storageUnchanged": true
+    },
+    {
+      "width": 960,
+      "height": 600,
+      "scale": 120,
+      "watch": "B",
+      "chart": {
+        "clock": {
+          "text": "10:43 / 22:00",
+          "visible": false,
+          "hidden": "10:4322:00",
+          "bounds": [
+            509.984375,
+            -21,
+            564.703125,
+            67
+          ]
+        },
+        "task": {
+          "text": "",
+          "visible": false
+        },
+        "paused": true,
+        "shell": false,
+        "exterior": false,
+        "orders": [
+          "33",
+          "16",
+          "38"
+        ]
+      },
+      "compare": "Paused 10:43 → Limit 22:00\n\n10:43 · Fjord arrived alone. Exit waits swapped.\n\nCURRENT COURSE · HOLD 210 S\nEast exit\nETA 20:07\n\nClear · closes 14:52–16:22\n\nHold at least 96 s late\n\nOTHER EXIT · HOLD 12 S\nWest exit\n5.41 km\n\nClear now · Bergen approaching\n\n1506 m from the circle edge\n\nNo entry by 22:00 if switched.\n\nSelecting an exit keeps your heading, speed and depth orders and releases Auto helm.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEsc keeps paused\nSelect West exit\nKeep East exit",
+      "exterior": {
+        "clock": {
+          "text": "10:43 / 22:00",
+          "visible": false,
+          "hidden": "10:4322:00",
+          "bounds": [
+            590.53125,
+            -21,
+            645.25,
+            67
+          ]
+        },
+        "task": {
+          "text": "",
+          "visible": false
+        },
+        "paused": true,
+        "shell": false,
+        "exterior": true,
+        "orders": [
+          "33",
+          "16",
+          "38"
+        ]
+      },
+      "return": {
+        "clock": {
+          "text": "10:43 / 22:00",
+          "visible": false,
+          "hidden": "10:4322:00",
+          "bounds": [
+            509.984375,
+            -21,
+            564.703125,
+            67
+          ]
+        },
+        "task": {
+          "text": "",
+          "visible": false
+        },
+        "paused": true,
+        "shell": false,
+        "exterior": false,
+        "orders": [
+          "33",
+          "16",
+          "38"
+        ]
+      },
+      "storageUnchanged": true
+    },
+    {
+      "width": 1152,
+      "height": 720,
+      "scale": 100,
+      "watch": "A",
+      "chart": {
+        "clock": {
+          "text": "10:43 / 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            619.25,
+            13,
+            737.71875,
+            33
+          ]
+        },
+        "task": {
+          "text": "",
+          "visible": false
+        },
+        "paused": true,
+        "shell": false,
+        "exterior": false,
+        "orders": [
+          "17",
+          "16",
+          "38"
+        ]
+      },
+      "compare": "Paused 10:43 → Limit 22:00\n\n10:43 · Fjord arrived alone. Exit waits swapped.\n\nCURRENT COURSE · HOLD 210 S\nEast exit\nETA 18:15\n\nClear · closes 13:36–15:22\n\n◆ Hold ends 21:44 · 16 s spare\n\nOTHER EXIT · HOLD 12 S\nWest exit\n6.02 km\n\nClear now · Bergen approaching\n\n1514 m from the circle edge\n\nNo entry by 22:00 if switched.\n\nConvoy est. 17:11–17:40\n\nSelecting an exit keeps your heading, speed and depth orders and releases Auto helm.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEsc keeps paused\nSelect West exit\nKeep East exit",
+      "exterior": {
+        "clock": {
+          "text": "10:43 / 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            619.25,
+            13,
+            737.71875,
+            33
+          ]
+        },
+        "task": {
+          "text": "",
+          "visible": false
+        },
+        "paused": true,
+        "shell": false,
+        "exterior": true,
+        "orders": [
+          "17",
+          "16",
+          "38"
+        ]
+      },
+      "return": {
+        "clock": {
+          "text": "10:43 / 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            619.25,
+            13,
+            737.71875,
+            33
+          ]
+        },
+        "task": {
+          "text": "",
+          "visible": false
+        },
+        "paused": true,
+        "shell": false,
+        "exterior": false,
+        "orders": [
+          "17",
+          "16",
+          "38"
+        ]
+      },
+      "storageUnchanged": true
+    },
+    {
+      "width": 1152,
+      "height": 720,
+      "scale": 100,
+      "watch": "B",
+      "chart": {
+        "clock": {
+          "text": "10:43 / 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            619.25,
+            13,
+            737.71875,
+            33
+          ]
+        },
+        "task": {
+          "text": "",
+          "visible": false
+        },
+        "paused": true,
+        "shell": false,
+        "exterior": false,
+        "orders": [
+          "33",
+          "16",
+          "38"
+        ]
+      },
+      "compare": "Paused 10:43 → Limit 22:00\n\n10:43 · Fjord arrived alone. Exit waits swapped.\n\nCURRENT COURSE · HOLD 210 S\nEast exit\nETA 20:07\n\nClear · closes 14:52–16:22\n\nHold at least 96 s late\n\nOTHER EXIT · HOLD 12 S\nWest exit\n5.41 km\n\nClear now · Bergen approaching\n\n1506 m from the circle edge\n\nNo entry by 22:00 if switched.\n\nSelecting an exit keeps your heading, speed and depth orders and releases Auto helm.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEsc keeps paused\nSelect West exit\nKeep East exit",
+      "exterior": {
+        "clock": {
+          "text": "10:43 / 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            619.25,
+            13,
+            737.71875,
+            33
+          ]
+        },
+        "task": {
+          "text": "",
+          "visible": false
+        },
+        "paused": true,
+        "shell": false,
+        "exterior": true,
+        "orders": [
+          "33",
+          "16",
+          "38"
+        ]
+      },
+      "return": {
+        "clock": {
+          "text": "10:43 / 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            619.25,
+            13,
+            737.71875,
+            33
+          ]
+        },
+        "task": {
+          "text": "",
+          "visible": false
+        },
+        "paused": true,
+        "shell": false,
+        "exterior": false,
+        "orders": [
+          "33",
+          "16",
+          "38"
+        ]
+      },
+      "storageUnchanged": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "watch": "A",
+      "chart": {
+        "clock": {
+          "text": "10:43 / 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            784.296875,
+            13,
+            902.765625,
+            33
+          ]
+        },
+        "task": {
+          "text": "",
+          "visible": false
+        },
+        "paused": true,
+        "shell": false,
+        "exterior": false,
+        "orders": [
+          "17",
+          "16",
+          "38"
+        ]
+      },
+      "compare": "Paused 10:43 → Limit 22:00\n\n10:43 · Fjord arrived alone. Exit waits swapped.\n\nCURRENT COURSE · HOLD 210 S\nEast exit\nETA 18:15\n\nClear · closes 13:36–15:22\n\n◆ Hold ends 21:44 · 16 s spare\n\nOTHER EXIT · HOLD 12 S\nWest exit\n6.02 km\n\nClear now · Bergen approaching\n\n1514 m from the circle edge\n\nNo entry by 22:00 if switched.\n\nConvoy est. 17:11–17:40\n\nSelecting an exit keeps your heading, speed and depth orders and releases Auto helm.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEsc keeps paused\nSelect West exit\nKeep East exit",
+      "exterior": {
+        "clock": {
+          "text": "10:43 / 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            784.296875,
+            13,
+            902.765625,
+            33
+          ]
+        },
+        "task": {
+          "text": "",
+          "visible": false
+        },
+        "paused": true,
+        "shell": false,
+        "exterior": true,
+        "orders": [
+          "17",
+          "16",
+          "38"
+        ]
+      },
+      "return": {
+        "clock": {
+          "text": "10:43 / 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            784.296875,
+            13,
+            902.765625,
+            33
+          ]
+        },
+        "task": {
+          "text": "",
+          "visible": false
+        },
+        "paused": true,
+        "shell": false,
+        "exterior": false,
+        "orders": [
+          "17",
+          "16",
+          "38"
+        ]
+      },
+      "storageUnchanged": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "watch": "B",
+      "chart": {
+        "clock": {
+          "text": "10:43 / 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            784.296875,
+            13,
+            902.765625,
+            33
+          ]
+        },
+        "task": {
+          "text": "",
+          "visible": false
+        },
+        "paused": true,
+        "shell": false,
+        "exterior": false,
+        "orders": [
+          "33",
+          "16",
+          "38"
+        ]
+      },
+      "compare": "Paused 10:43 → Limit 22:00\n\n10:43 · Fjord arrived alone. Exit waits swapped.\n\nCURRENT COURSE · HOLD 210 S\nEast exit\nETA 20:07\n\nClear · closes 14:52–16:22\n\nHold at least 96 s late\n\nOTHER EXIT · HOLD 12 S\nWest exit\n5.41 km\n\nClear now · Bergen approaching\n\n1506 m from the circle edge\n\nNo entry by 22:00 if switched.\n\nSelecting an exit keeps your heading, speed and depth orders and releases Auto helm.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEsc keeps paused\nSelect West exit\nKeep East exit",
+      "exterior": {
+        "clock": {
+          "text": "10:43 / 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            784.296875,
+            13,
+            902.765625,
+            33
+          ]
+        },
+        "task": {
+          "text": "",
+          "visible": false
+        },
+        "paused": true,
+        "shell": false,
+        "exterior": true,
+        "orders": [
+          "33",
+          "16",
+          "38"
+        ]
+      },
+      "return": {
+        "clock": {
+          "text": "10:43 / 22:00",
+          "visible": true,
+          "hidden": "",
+          "bounds": [
+            784.296875,
+            13,
+            902.765625,
+            33
+          ]
+        },
+        "task": {
+          "text": "",
+          "visible": false
+        },
+        "paused": true,
+        "shell": false,
+        "exterior": false,
+        "orders": [
+          "33",
+          "16",
+          "38"
+        ]
+      },
+      "storageUnchanged": true
+    }
+  ],
+  "errors": [],
+  "losses": [
+    "960-A chart: clock or deadline missing or clipped",
+    "960-A exterior: clock or deadline missing or clipped",
+    "960-A return: clock or deadline missing or clipped",
+    "960-B chart: clock or deadline missing or clipped",
+    "960-B exterior: clock or deadline missing or clipped",
+    "960-B return: clock or deadline missing or clipped",
+    "1152-A chart: clock or deadline missing or clipped",
+    "1152-A exterior: clock or deadline missing or clipped",
+    "1152-A return: clock or deadline missing or clipped",
+    "1152-B chart: clock or deadline missing or clipped",
+    "1152-B exterior: clock or deadline missing or clipped",
+    "1152-B return: clock or deadline missing or clipped",
+    "1280-A chart: clock or deadline missing or clipped",
+    "1280-A exterior: clock or deadline missing or clipped",
+    "1280-A return: clock or deadline missing or clipped",
+    "1280-B chart: clock or deadline missing or clipped",
+    "1280-B exterior: clock or deadline missing or clipped",
+    "1280-B return: clock or deadline missing or clipped"
+  ],
+  "passed": false
+}

@@ -864,11 +864,11 @@ function start(state,restored=null){
     stopReason=restored.recovered?'Recovered earlier battle save':'Battle restored'
   }
   desk.close(false)
-  const regional=state.single&&state.battle?.reports166&&patrolWidth.matches
-  if(regional)inset=false
-  $('game').classList.toggle('folded',!!state.single&&!!state.battle?.assigned&&(regional||prefs.foldedSidebar===true))
+  const shell=state.single&&manualOrders(state)&&patrolWidth.matches
+  if(shell)inset=false
+  $('game').classList.toggle('folded',!!state.single&&!!state.battle?.assigned&&(shell||prefs.foldedSidebar===true))
   $('game').classList.toggle('wide',!!state.single&&prefs.wideInset===true)
-  setCompactHelm(!!state.single&&(regional||compactWidth.matches&&prefs.compactHelm===true))
+  setCompactHelm(!!state.single&&(shell||compactWidth.matches&&prefs.compactHelm===true))
   $('game').classList.toggle('single',!!state.single)
   const sealed=sealedHelm(state)
   const manual=manualOrders(state)
@@ -888,7 +888,7 @@ function start(state,restored=null){
   map.setInset(false);map.adjust('reset',s)
   if(s.battle?.duty&&!s.battle.secured)map.adjust('duty',s)
   view(false);sound.cue('start');refresh()
-  if(restored&&s.single)act(regional?'external':'chart').focus({preventScroll:true})
+  if(restored&&s.single)act(shell?'external':'chart').focus({preventScroll:true})
   // A restored chart stays paused through the initial webfont load.
   if(restored)document.fonts.ready.then(()=>{
     if(s===state&&paused&&!panel.open)refresh()
@@ -930,7 +930,7 @@ function show(title,html,back='Close',paper=false,screen='message'){
   stylePanel(screen,paper)
   if(screen==='battleOrders'){
     const controls=$('game').classList.contains('patrolShell')
-      ?'<p><b>Controls</b> · Select a helm reading to edit it. Arrow keys step the order. Escape closes the editor. Tab to the chart. Use arrows to pan, + and − to zoom, and Home to return to Sable. Press Enter on the chart to browse names with the up and down arrows. Enter selects and Escape returns. In Measure, Enter marks the center and Shift+arrows pan in smaller steps. Stations holds contacts and chart tools. Select the task for Orders. O and H layout shortcuts have retired.</p>':''
+      ?'<p><b>Controls</b> · Select a helm reading to edit it. Arrow keys step the order. Escape closes the editor. Tab to the chart. Use arrows to pan, + and − to zoom, and Home to return to Sable. Press Enter on the chart to browse names with the up and down arrows. Enter selects and Escape returns.'+(s.battle?.reports166?' In Measure, Enter marks the center and Shift+arrows pan in smaller steps.':'')+' Stations holds contacts and chart tools. Select the task for Orders. O and H layout shortcuts have retired.</p>':''
     html='<div class="briefBody">'+controls+html+'</div>'
   }
   panel.innerHTML='<h2 id="panelTitle"></h2>'+html+(back?button('close',back.label??back):'')
@@ -1122,7 +1122,7 @@ $('dismissTips').onclick=()=>{
   tips.dismiss()
   showQuickHint()
 }
-function patrolShell(active,objective,inlineDamage){
+function patrolShell(active,objective,inlineDamage,commandLine){
   const game=$('game')
   game.classList.toggle('patrolShell',active)
   if(!active){
@@ -1133,7 +1133,7 @@ function patrolShell(active,objective,inlineDamage){
   $('clock').textContent=clock(s.time)
   $('clock').setAttribute('aria-label','Elapsed '+clock(s.time))
   act('rate').title='Time controls ('+keys.rate+' cycles rate)'
-  const values=patrolTask(s,objective)
+  const values=patrolTask(s,objective,commandLine)
   updateCell($('patrolTaskNow').firstElementChild,values.task)
   updateCell($('patrolTaskNow').lastElementChild,values.deadline)
   updateCell($('orderDetails'),values.orders)
@@ -1147,7 +1147,7 @@ function patrolShell(active,objective,inlineDamage){
   }
 }
 function canHoldView(){
-  return external&&s.single&&s.battle?.reports166&&!station&&!photo&&!s.result&&!focusId&&!formation&&!shot&&!inWake()
+  return external&&s.single&&manualOrders(s)&&!station&&!photo&&!s.result&&!focusId&&!formation&&!shot&&!inWake()
 }
 function cameraControls(){
   const available=canHoldView()
@@ -1267,7 +1267,7 @@ function refresh(){
   if(s.rescued)instruction='Six aboard. Return to rendezvous. Keep 15–25 m across Black Ridge.'
   if(s.operation)instruction=gateOrders(s,remaining)
   const film=inWake()&&!station
-  const shell=patrolWidth.matches&&$('game').matches('.single.regionalOrders.folded')&&
+  const shell=patrolWidth.matches&&$('game').matches('.single.manualOrders.folded')&&
     !film&&!photo&&!station&&!s.result
   let objective=instruction
   if(!shell)$('objective').textContent=instruction
@@ -1507,7 +1507,7 @@ function refresh(){
   updateOwnership(!!s.battle,external,!!s.battle&&(!!chartSubject()||inWake()||formation),inWake(),s,inSidebar)
   updateHelm(s,projection)
   updateAhead(s,photo)
-  patrolShell(shell,objective,inlineDamage)
+  patrolShell(shell,objective,inlineDamage,commandLine)
   showQuickHint()
   cameraControls()
   if(!$('map').hidden&&(!film||filmDetails)){
@@ -1660,7 +1660,7 @@ function takePilotWatch(seed){
   start(lesson.state,lesson)
   pilotCase=seed
   $('readShip').value='G1'
-  stopReason='Auto stays on East exit · Compare exits [Q]'
+  stopReason='Pilot moved to West · Compare exits [Q]'
   refresh()
 }
 function departureButtons(){
@@ -2275,12 +2275,12 @@ async function finishBattleSave(leave,expected){
 const compactWidth=matchMedia('(min-width:1100px)')
 const patrolWidth=matchMedia('(min-width:960px)')
 compactWidth.addEventListener('change',()=>{
-  if(!s?.single||s.battle?.reports166)return
+  if(!s?.single||manualOrders(s))return
   setCompactHelm(compactWidth.matches&&prefs.compactHelm===true)
   refresh()
 })
 patrolWidth.addEventListener('change',()=>{
-  if(!s?.single||!s.battle?.reports166)return
+  if(!s?.single||!manualOrders(s))return
   const prior=document.activeElement
   if(station)previousFold=patrolWidth.matches
   else{
@@ -2788,8 +2788,8 @@ const actions={
     if(!s?.single)return
     const review=stationReview(s)
     if(review){
-      show('Station orders',review.html,'',true)
-      panel.querySelector('[data-act=close]').focus()
+      show('Station orders',review.html,'',true,'stationOrders')
+      focusBoard()
       return
     }
     if(eventReadout(s).cargo)return actions.brief()
