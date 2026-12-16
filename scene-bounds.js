@@ -33,20 +33,37 @@ export function observeScene(game,repaint){
   ].join(','))]
   const review=document.getElementById('panel')
   panels.push(review)
-  let dirty=true,cached,frame
+  const hint=game.querySelector('#hint'),desk=game.querySelector('#patrolDesk')
+  let dirty=true,cached,frame,messageHeight
   function invalidate(){
     dirty=true
     if(!frame)frame=requestAnimationFrame(()=>{
       frame=0
+      // Resize the observed desk outside the observer delivery cycle.
+      if(messageHeight!==undefined){
+        desk.style.setProperty('--message-height',messageHeight+'px')
+        messageHeight=undefined
+        dirty=true
+      }
       if(!game.hidden&&!map.hidden)repaint()
     })
   }
-  const resize=new ResizeObserver(invalidate)
-  for(const el of [sea,...panels])resize.observe(el)
+  const resize=new ResizeObserver(entries=>{
+    for(const entry of entries){
+      if(entry.target===hint){
+        messageHeight=entry.borderBoxSize?.[0]?.blockSize??hint.getBoundingClientRect().height
+      }
+      if(entry.target===desk&&desk.contains(document.activeElement)){
+        document.activeElement.scrollIntoView({block:'nearest',inline:'nearest'})
+      }
+    }
+    invalidate()
+  })
+  for(const el of [sea,...panels])resize.observe(el,el===hint?{box:'border-box'}:undefined)
   // Position can change without a change in size, e.g. a different desk page.
   const changes=new MutationObserver(invalidate)
   changes.observe(game,{attributeFilter:['class']})
-  changes.observe(game.querySelector('#patrolDesk'),{attributeFilter:['data-page']})
+  changes.observe(desk,{attributeFilter:['data-page']})
   document.fonts.addEventListener('loadingdone',invalidate)
   function resolution(){
     matchMedia('(resolution: '+devicePixelRatio+'dppx)').addEventListener('change',()=>{

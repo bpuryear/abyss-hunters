@@ -1,0 +1,1227 @@
+{
+  "baseline": true,
+  "sha256": "d53c2c3e8506d3e7186573e12cdf1ac3505e6de2f89f686aec2e36f2c34abdff",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "id": "Orders-900-600-100",
+      "ring": true,
+      "page": "Orders",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 78.390625,
+      "bottom": 170,
+      "gap": 19.609375,
+      "topGap": 56.265625,
+      "focus": "brief",
+      "close": true
+    },
+    {
+      "id": "Orders-959-600-100",
+      "ring": true,
+      "page": "Orders",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 78.390625,
+      "bottom": 170,
+      "gap": 19.609375,
+      "topGap": 56.265625,
+      "focus": "brief",
+      "close": true
+    },
+    {
+      "id": "Orders-960-600-100",
+      "ring": true,
+      "page": "Orders",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 78.390625,
+      "bottom": 144,
+      "gap": -6.390625,
+      "topGap": 82.265625,
+      "focus": "brief",
+      "close": true
+    },
+    {
+      "id": "Orders-1150-720-100",
+      "ring": true,
+      "page": "Orders",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 78.390625,
+      "bottom": 144,
+      "gap": -6.390625,
+      "topGap": 202.265625,
+      "focus": "brief",
+      "close": true
+    },
+    {
+      "id": "Orders-1151-720-100",
+      "ring": true,
+      "page": "Orders",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 78.390625,
+      "bottom": 144,
+      "gap": -6.390625,
+      "topGap": 202.265625,
+      "focus": "brief",
+      "close": true
+    },
+    {
+      "id": "Orders-1152-720-100",
+      "ring": true,
+      "page": "Orders",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 78.390625,
+      "bottom": 144,
+      "gap": -6.390625,
+      "topGap": 202.265625,
+      "focus": "brief",
+      "close": true
+    },
+    {
+      "id": "Orders-1280-720-100",
+      "ring": true,
+      "page": "Orders",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 78.390625,
+      "bottom": 144,
+      "gap": -6.390625,
+      "topGap": 202.265625,
+      "focus": "brief",
+      "close": true
+    },
+    {
+      "id": "Orders-1440-720-100",
+      "ring": true,
+      "page": "Orders",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 78.390625,
+      "bottom": 144,
+      "gap": -6.390625,
+      "topGap": 202.265625,
+      "focus": "brief",
+      "close": true
+    },
+    {
+      "id": "Orders-1920-720-100",
+      "ring": true,
+      "page": "Orders",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 78.390625,
+      "bottom": 144,
+      "gap": -6.390625,
+      "topGap": 202.265625,
+      "focus": "brief",
+      "close": true
+    },
+    {
+      "id": "Orders-960-480-100",
+      "ring": true,
+      "page": "Orders",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 78.390625,
+      "bottom": 144,
+      "gap": -6.390625,
+      "topGap": 21.203125,
+      "focus": "brief",
+      "close": true
+    },
+    {
+      "id": "Stations-900-600-100",
+      "ring": true,
+      "page": "Stations",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 78.390625,
+      "bottom": 132,
+      "gap": -18.390625,
+      "topGap": 84.125,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Stations-959-600-100",
+      "ring": true,
+      "page": "Stations",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 78.390625,
+      "bottom": 132,
+      "gap": -18.390625,
+      "topGap": 84.125,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Stations-960-600-100",
+      "ring": true,
+      "page": "Stations",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 78.390625,
+      "bottom": 132,
+      "gap": -18.390625,
+      "topGap": 84.125,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Stations-1150-720-100",
+      "ring": true,
+      "page": "Stations",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 78.390625,
+      "bottom": 132,
+      "gap": -18.390625,
+      "topGap": 204.125,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Stations-1151-720-100",
+      "ring": true,
+      "page": "Stations",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 78.390625,
+      "bottom": 132,
+      "gap": -18.390625,
+      "topGap": 204.125,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Stations-1152-720-100",
+      "ring": true,
+      "page": "Stations",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 78.390625,
+      "bottom": 132,
+      "gap": -18.390625,
+      "topGap": 204.125,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Stations-1280-720-100",
+      "ring": true,
+      "page": "Stations",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 78.390625,
+      "bottom": 132,
+      "gap": -18.390625,
+      "topGap": 204.125,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Stations-1440-720-100",
+      "ring": true,
+      "page": "Stations",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 78.390625,
+      "bottom": 132,
+      "gap": -18.390625,
+      "topGap": 204.125,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Stations-1920-720-100",
+      "ring": true,
+      "page": "Stations",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 78.390625,
+      "bottom": 132,
+      "gap": -18.390625,
+      "topGap": 204.125,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Stations-960-480-100",
+      "ring": true,
+      "page": "Stations",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 78.390625,
+      "bottom": 132,
+      "gap": -18.390625,
+      "topGap": 21.203125,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Time-900-600-100",
+      "ring": true,
+      "page": "Time",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 78.390625,
+      "bottom": 332,
+      "gap": 181.609375,
+      "topGap": 21.203125,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Time-959-600-100",
+      "ring": true,
+      "page": "Time",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 78.390625,
+      "bottom": 332,
+      "gap": 181.609375,
+      "topGap": 21.203125,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Time-960-600-100",
+      "ring": true,
+      "page": "Time",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 78.390625,
+      "bottom": 332,
+      "gap": 181.609375,
+      "topGap": 21.203125,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Time-1150-720-100",
+      "ring": true,
+      "page": "Time",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 78.390625,
+      "bottom": 452,
+      "gap": 301.609375,
+      "topGap": 21.203125,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Time-1151-720-100",
+      "ring": true,
+      "page": "Time",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 78.390625,
+      "bottom": 452,
+      "gap": 301.609375,
+      "topGap": 21.203125,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Time-1152-720-100",
+      "ring": true,
+      "page": "Time",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 78.390625,
+      "bottom": 452,
+      "gap": 301.609375,
+      "topGap": 21.203125,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Time-1280-720-100",
+      "ring": true,
+      "page": "Time",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 78.390625,
+      "bottom": 452,
+      "gap": 301.609375,
+      "topGap": 21.203125,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Time-1440-720-100",
+      "ring": true,
+      "page": "Time",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 78.390625,
+      "bottom": 452,
+      "gap": 301.609375,
+      "topGap": 21.203125,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Time-1920-720-100",
+      "ring": true,
+      "page": "Time",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 78.390625,
+      "bottom": 452,
+      "gap": 301.609375,
+      "topGap": 21.203125,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Time-960-480-100",
+      "ring": true,
+      "page": "Time",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 78.390625,
+      "bottom": 212,
+      "gap": 61.609375,
+      "topGap": 21.203125,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "cleared-100",
+      "ring": true,
+      "page": "Orders",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "",
+      "height": 0,
+      "bottom": 144,
+      "gap": null,
+      "topGap": 82.265625,
+      "focus": "pause",
+      "close": true
+    },
+    {
+      "id": "Orders-900-600-120",
+      "ring": true,
+      "page": "Orders",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 90.859375,
+      "bottom": 170,
+      "gap": 7.140625,
+      "topGap": 17.84375,
+      "focus": "brief",
+      "close": true
+    },
+    {
+      "id": "Orders-959-600-120",
+      "ring": true,
+      "page": "Orders",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 90.859375,
+      "bottom": 170,
+      "gap": 7.140625,
+      "topGap": 17.84375,
+      "focus": "brief",
+      "close": true
+    },
+    {
+      "id": "Orders-960-600-120",
+      "ring": true,
+      "page": "Orders",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 90.859375,
+      "bottom": 144,
+      "gap": -18.859375,
+      "topGap": 30.640625,
+      "focus": "brief",
+      "close": true
+    },
+    {
+      "id": "Orders-1150-720-120",
+      "ring": true,
+      "page": "Orders",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 90.859375,
+      "bottom": 144,
+      "gap": -18.859375,
+      "topGap": 150.640625,
+      "focus": "brief",
+      "close": true
+    },
+    {
+      "id": "Orders-1151-720-120",
+      "ring": true,
+      "page": "Orders",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 90.859375,
+      "bottom": 144,
+      "gap": -18.859375,
+      "topGap": 150.640625,
+      "focus": "brief",
+      "close": true
+    },
+    {
+      "id": "Orders-1152-720-120",
+      "ring": true,
+      "page": "Orders",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 90.859375,
+      "bottom": 144,
+      "gap": -18.859375,
+      "topGap": 150.640625,
+      "focus": "brief",
+      "close": true
+    },
+    {
+      "id": "Orders-1280-720-120",
+      "ring": true,
+      "page": "Orders",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 90.859375,
+      "bottom": 144,
+      "gap": -18.859375,
+      "topGap": 150.640625,
+      "focus": "brief",
+      "close": true
+    },
+    {
+      "id": "Orders-1440-720-120",
+      "ring": true,
+      "page": "Orders",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 90.859375,
+      "bottom": 144,
+      "gap": -18.859375,
+      "topGap": 150.640625,
+      "focus": "brief",
+      "close": true
+    },
+    {
+      "id": "Orders-1920-720-120",
+      "ring": true,
+      "page": "Orders",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 90.859375,
+      "bottom": 144,
+      "gap": -18.859375,
+      "topGap": 150.640625,
+      "focus": "brief",
+      "close": true
+    },
+    {
+      "id": "Orders-960-480-120",
+      "ring": true,
+      "page": "Orders",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 90.859375,
+      "bottom": 144,
+      "gap": -18.859375,
+      "topGap": 17.84375,
+      "focus": "brief",
+      "close": true
+    },
+    {
+      "id": "Stations-900-600-120",
+      "ring": true,
+      "page": "Stations",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 90.859375,
+      "bottom": 132,
+      "gap": -30.859375,
+      "topGap": 72.65625,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Stations-959-600-120",
+      "ring": true,
+      "page": "Stations",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 90.859375,
+      "bottom": 132,
+      "gap": -30.859375,
+      "topGap": 72.65625,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Stations-960-600-120",
+      "ring": true,
+      "page": "Stations",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 90.859375,
+      "bottom": 132,
+      "gap": -30.859375,
+      "topGap": 72.65625,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Stations-1150-720-120",
+      "ring": true,
+      "page": "Stations",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 90.859375,
+      "bottom": 132,
+      "gap": -30.859375,
+      "topGap": 192.65625,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Stations-1151-720-120",
+      "ring": true,
+      "page": "Stations",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 90.859375,
+      "bottom": 132,
+      "gap": -30.859375,
+      "topGap": 192.65625,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Stations-1152-720-120",
+      "ring": true,
+      "page": "Stations",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 90.859375,
+      "bottom": 132,
+      "gap": -30.859375,
+      "topGap": 192.65625,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Stations-1280-720-120",
+      "ring": true,
+      "page": "Stations",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 90.859375,
+      "bottom": 132,
+      "gap": -30.859375,
+      "topGap": 192.65625,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Stations-1440-720-120",
+      "ring": true,
+      "page": "Stations",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 90.859375,
+      "bottom": 132,
+      "gap": -30.859375,
+      "topGap": 192.65625,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Stations-1920-720-120",
+      "ring": true,
+      "page": "Stations",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 90.859375,
+      "bottom": 132,
+      "gap": -30.859375,
+      "topGap": 192.65625,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Stations-960-480-120",
+      "ring": true,
+      "page": "Stations",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 90.859375,
+      "bottom": 132,
+      "gap": -30.859375,
+      "topGap": 17.84375,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Time-900-600-120",
+      "ring": true,
+      "page": "Time",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 90.859375,
+      "bottom": 291.34375,
+      "gap": 128.484375,
+      "topGap": 17.84375,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Time-959-600-120",
+      "ring": true,
+      "page": "Time",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 90.859375,
+      "bottom": 291.34375,
+      "gap": 128.484375,
+      "topGap": 17.84375,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Time-960-600-120",
+      "ring": true,
+      "page": "Time",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 90.859375,
+      "bottom": 291.34375,
+      "gap": 128.484375,
+      "topGap": 17.84375,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Time-1150-720-120",
+      "ring": true,
+      "page": "Time",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 90.859375,
+      "bottom": 411.34375,
+      "gap": 248.484375,
+      "topGap": 17.84375,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Time-1151-720-120",
+      "ring": true,
+      "page": "Time",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 90.859375,
+      "bottom": 411.34375,
+      "gap": 248.484375,
+      "topGap": 17.84375,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Time-1152-720-120",
+      "ring": true,
+      "page": "Time",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 90.859375,
+      "bottom": 411.34375,
+      "gap": 248.484375,
+      "topGap": 17.84375,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Time-1280-720-120",
+      "ring": true,
+      "page": "Time",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 90.859375,
+      "bottom": 411.34375,
+      "gap": 248.484375,
+      "topGap": 17.84375,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Time-1440-720-120",
+      "ring": true,
+      "page": "Time",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 90.859375,
+      "bottom": 411.34375,
+      "gap": 248.484375,
+      "topGap": 17.84375,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Time-1920-720-120",
+      "ring": true,
+      "page": "Time",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 90.859375,
+      "bottom": 411.34375,
+      "gap": 248.484375,
+      "topGap": 17.84375,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "Time-960-480-120",
+      "ring": true,
+      "page": "Time",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+      "height": 90.859375,
+      "bottom": 171.34375,
+      "gap": 8.484375,
+      "topGap": 17.84375,
+      "focus": "deskClose",
+      "close": true
+    },
+    {
+      "id": "cleared-120",
+      "ring": true,
+      "page": "Orders",
+      "clock": "03:30",
+      "paused": true,
+      "orders": [
+        "25",
+        "16",
+        "38"
+      ],
+      "message": "",
+      "height": 0,
+      "bottom": 144,
+      "gap": null,
+      "topGap": 30.640625,
+      "focus": "pause",
+      "close": true
+    }
+  ],
+  "errors": [],
+  "losses": [
+    "Orders-960-600-100",
+    "Orders-1150-720-100",
+    "Orders-1151-720-100",
+    "Orders-1152-720-100",
+    "Orders-1280-720-100",
+    "Orders-1440-720-100",
+    "Orders-1920-720-100",
+    "Orders-960-480-100",
+    "Stations-900-600-100",
+    "Stations-959-600-100",
+    "Stations-960-600-100",
+    "Stations-1150-720-100",
+    "Stations-1151-720-100",
+    "Stations-1152-720-100",
+    "Stations-1280-720-100",
+    "Stations-1440-720-100",
+    "Stations-1920-720-100",
+    "Stations-960-480-100",
+    "Orders-900-600-120",
+    "Orders-959-600-120",
+    "Orders-960-600-120",
+    "Orders-1150-720-120",
+    "Orders-1151-720-120",
+    "Orders-1152-720-120",
+    "Orders-1280-720-120",
+    "Orders-1440-720-120",
+    "Orders-1920-720-120",
+    "Orders-960-480-120",
+    "Stations-900-600-120",
+    "Stations-959-600-120",
+    "Stations-960-600-120",
+    "Stations-1150-720-120",
+    "Stations-1151-720-120",
+    "Stations-1152-720-120",
+    "Stations-1280-720-120",
+    "Stations-1440-720-120",
+    "Stations-1920-720-120",
+    "Stations-960-480-120"
+  ],
+  "passed": false
+}
