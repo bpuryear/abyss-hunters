@@ -36,6 +36,7 @@ const angles={
   iwojima:1.59,narvik:-1.25,kortenaer:0.86,bremen:1.59,tromp:1.59,
   suffren:0.51,iroquois:0.86,annapolis:-0.51,stlaurent:-1.25,restigouche:-0.86,
   skram:0.51,juel:-1.25,wielingen:-1.25,hamburg:-2.6,
+  jeanne:1.25,tourville:1.59,leygues:-1.25,
 }
 const portraits=new Map()
 function frame(site,yaw){

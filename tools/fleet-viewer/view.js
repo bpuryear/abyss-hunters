@@ -20,7 +20,8 @@ const mountYaw={
  forrestal:.65,kittyhawk:.65,kiev:.65,kashin:3.14,spruance:1.56,brooke:-1.04,
  knox:-2.6,kresta1:-1.04,bremen:1.05,bristol:1.05,kynda:-.52,longbeach:.52
 }
-const detailSize={daphne:2.75,agosta:2.35,rubis:1.7,redoutable:3.4,
+const detailSize={jeanne:11.4,tourville:6.5,leygues:4.7,durance:8.8,
+ daphne:2.75,agosta:2.35,rubis:1.7,redoutable:3.4,
  restigouche:3.9,protecteur:6.4,zwaardvis:6.35,
  skram:5.1,juel:4.55,wielingen:4.05,hamburg:6.4,zuiderkruis:8.25}
 const mountHeight={longbeach:1375,leander:1375,type21:1375,type42:1375,casablanca:1375,hamburg:990}
@@ -257,7 +258,7 @@ function render(){
  if(closeUp()){
    const {center}=model.userData[pose]
    model.rotation.y=center.x<0?Math.PI:0
-   if(pose==='detail'&&['kortenaer','stlaurent'].includes(fleet[id].model))model.rotation.y+=1.43
+   if(pose==='detail'&&['kortenaer','stlaurent','leygues'].includes(fleet[id].model))model.rotation.y+=1.43
    if(pose==='detail'&&fleet[id].model==='redoutable')model.rotation.y+=.97
    if(pose==='detail'&&fleet[id].model==='rubis')model.rotation.y+=.48
    if(pose==='lamp')model.rotation.y+=lampYaw[fleet[id].model]??0

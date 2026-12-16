@@ -32,12 +32,14 @@ const closeViews={
   kobben:6.55,type206:9.8,zwaardvis:13.5,
   iroquois:18,annapolis:19,stlaurent:14,restigouche:11.5,protecteur:15.8,
   skram:11.7,juel:10.4,wielingen:10,hamburg:16,zuiderkruis:21.3,
-  daphne:8.1,agosta:6.9,rubis:4.95,redoutable:9.5
+  daphne:8.1,agosta:6.9,rubis:4.95,redoutable:9.5,
+  jeanne:27,tourville:16,leygues:13.6,durance:22
 }
 // Relative to the deck preset. Face the workshop doors from astern and
 // look past the foreground upright on the replenishment ship.
 const detailYaw={stlaurent:-1.64,protecteur:.33,skram:-.38,juel:.37,wielingen:.19,hamburg:-.42,zuiderkruis:-.48,
-  daphne:.08,agosta:.3,rubis:-.43,redoutable:-1.12}
+  daphne:.08,agosta:.3,rubis:-.43,redoutable:-1.12,
+  jeanne:.1,tourville:.12,leygues:-1.24,durance:-.55}
 export function deckYaw(unit,mode){
   if(mode==='mount')return mountView(unit)?.yaw??0
   return mode==='detail'?(detailYaw[unit.model]??scheduledSite(unit)?.yaw??0):0
@@ -63,8 +65,8 @@ export function navalModel(unit){
   const rig=asset.deck??refit[unit.model]
   const deck=workingDeck(rig)
   material.defines={...material.defines,ABYSS_GALLERY:1}
-  // The small rail trolley has a narrower contact patch than deck trucks.
-  if(unit.model!=='agosta'&&rig.tracks.some(t=>t.radius)){
+  // Model-specific load shadows include narrow rollers and tandem tow rigs.
+  if(!['agosta','tourville','jeanne'].includes(unit.model)&&rig.tracks.some(t=>t.radius)){
     // Bind directly to the animated chassis. Parked positions are exported
     // from the same stations that place the static Blender vehicles.
     const vehicles=deck.mesh.skeleton.bones.filter((_,i)=>!rig.tracks[i].radius&&rig.tracks[i+1]?.radius)

@@ -30,12 +30,12 @@ function movingBounds(root){
 // platforms with spare space around the existing base. Phase and cadence
 // use the class ID to stay stable when the roster changes.
 const families={
-  orca:'nimitz forrestal kittyhawk tarawa iwojima longbeach virginia kidd',
+  orca:'jeanne nimitz forrestal kittyhawk tarawa iwojima longbeach virginia kidd',
   puffin:'type42 type22 leander type21 tromp bremen',
   bison:'spruance ticonderoga belknap leahy california adams',
   petrel:'udaloy kiev kirov kresta1 kresta2 kynda',
-  loon:'iroquois annapolis stlaurent restigouche',
-  auk:'perry sovremenny bristol kashin knox garcia brooke narvik kortenaer suffren skram juel wielingen hamburg'
+  loon:'tourville iroquois annapolis stlaurent restigouche',
+  auk:'leygues perry sovremenny bristol kashin knox garcia brooke narvik kortenaer suffren skram juel wielingen hamburg'
 }
 
 function locate(unit){
@@ -60,9 +60,12 @@ function locate(unit){
   }
   // Largest horizontal plane on carriers is the flight deck.
   const flight=unit.role==='Carrier'?[...floors].sort((a,b)=>b[1].area-a[1].area)[0][0]:0
+  // The dark recessed floors inside these funnels also pass the flatness
+  // check. Limit the search to the bridge roof and lower platforms.
+  const roof={jeanne:24,tourville:17,leygues:16}[unit.model]??Infinity
   const sites=[]
   for(const [y,{faces,area}] of floors){
-    if(y<flight+1||y>height*.68||area<Math.min(21,unit.beam*.65))continue
+    if(y<flight+1||y>Math.min(height*.68,roof)||area<Math.min(21,unit.beam*.65))continue
     for(const face of faces){
       if(face.getArea()<.6)continue
       const box=new Box3().setFromPoints([face.a,face.b,face.c])
@@ -108,7 +111,7 @@ function locate(unit){
   const modern=['perry','spruance','type42','type22','udaloy','sovremenny','nimitz',
     'kiev','kirov','ticonderoga','virginia','california','kidd','tarawa','whidbey',
     'narvik','nordkapp','kortenaer','bremen','suffren','iroquois','protecteur',
-    'juel','wielingen','zuiderkruis'].includes(unit.model)
+    'juel','wielingen','zuiderkruis','jeanne','tourville','leygues','durance'].includes(unit.model)
   const lightMesh=unit.year===1917?'brass_lamp':unit.year<1950?'hood_lamp':modern?'box_lamp':undefined
   if(!mount)return {lamp,lightMesh}
   if(unit.year!==1987)return {lamp,mount,lightMesh,coverMesh:'canvas_pod'}
