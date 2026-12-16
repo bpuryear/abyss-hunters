@@ -129,7 +129,7 @@
 #captainReview #lossBack,#captainReview #portBack{margin-top:1rem}
 #panel[data-screen=captain]:has(#campaignTimeline){width:min(94vw,65rem)}
 .reviewActions,.eventControls,#eventFrame{display:grid;gap:.7rem;align-items:center}
-.reviewActions{grid-template-columns:1fr 1fr}
+.reviewActions{grid-template-columns:repeat(3,1fr)}
 #eventFrame{grid-template-columns:58% 1fr;background:#101a1a}
 #eventFrame section{padding:1rem}
 #eventFrame svg{display:block;background:#10242b;width:100%;font:17px var(--display);fill:#e3f4e9}
@@ -151,3 +151,13 @@
 
 #freeArea:not([hidden]){display:flex;gap:.5rem;margin-top:.5rem}
 #patrolBoard #freeArea button{flex:1;font-size:.92rem;padding:.42rem}
+
+#panel[data-screen=captain]:has(#finalNews){width:min(94vw,60rem)}
+#finalNews header{display:flex;justify-content:space-between;gap:1rem;color:#c8d9cf}
+#finalNews>div{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:1rem 0;background:#887f6d;border-block:4px double #887f6d}
+#finalNews section{display:grid;grid-template-rows:auto 1fr 1fr;background:var(--stock);color:#192e2c;padding:.9rem}
+#finalNews h3{font:600 .88rem var(--mono);letter-spacing:.04em;text-transform:uppercase;margin:0 .5rem .5rem}
+#panel #finalNews button[data-story]{display:block;white-space:normal;text-align:left;line-height:1.36;font-size:.95rem;font-weight:400;background:transparent;color:inherit;box-shadow:none;border:0;border-top:1px solid #887f6d;padding:.8rem .5rem}
+#finalNews button span{display:block;color:#495852;font:600 .82rem var(--mono)}
+#finalNews button strong{display:block;font:700 1.42rem/1.15 var(--book);margin:.4rem 0}
+#panel #finalNews button[data-story]:is(:hover,:focus-visible){outline:2px solid #34514d;outline-offset:-2px;background:#fff4d6}

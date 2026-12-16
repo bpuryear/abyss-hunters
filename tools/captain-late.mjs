@@ -1,5 +1,5 @@
 // Optional SEA=/tmp/late-sea.json starts the last case one second before returning.
-// FIXTURES=/tmp/late-fixtures.json BUILD=dist/Abyss.html OUT=results/captain-late node tools/captain-late.mjs
+// BUILD=dist/Abyss.html OUT=results/captain-late node tools/captain-late.mjs
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
@@ -7,7 +7,8 @@ import {chromium} from 'playwright-core'
 import {captainKey,loadCaptain} from '../captain-save.js'
 
 const out=process.env.OUT||'results/captain-late',body=await readFile(process.env.BUILD||'dist/Abyss.html')
-const fixtures=JSON.parse(await readFile(process.env.FIXTURES||'/tmp/late-fixtures.json','utf8'))
+const fixtures=process.env.FIXTURES?JSON.parse(await readFile(process.env.FIXTURES,'utf8')):
+  JSON.parse(await readFile(new URL('../docs/evidence/late-return/report.json',import.meta.url))).fixtures
 const sea=process.env.SEA?JSON.parse(await readFile(process.env.SEA,'utf8')):null
 const url='http://localhost/play',departure=86400,accord=89100
 const decode=raw=>loadCaptain({getItem:k=>k===captainKey?raw:null})
@@ -137,6 +138,7 @@ async function play(width,height,scale,time){
     }
     assert.equal(await p.innerText('#panelTitle'),'Ceasefire')
     run.ending=await service()
+    assert.ok(run.ending.includes(time>accord?'At sea at ceasefire':'In Faslane at ceasefire'))
     await shot('ending')
     const final=await slot()
     assert.deepEqual(decode(final).career.portReport,portReport)

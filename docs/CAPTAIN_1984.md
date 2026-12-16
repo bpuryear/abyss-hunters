@@ -334,3 +334,17 @@ After `npm run build && npm run offline`, run these from the repository root.
 - `node tools/dialog-reference.mjs` checks keyboard access, dialog naming, focus restoration and unchanged storage at 1440×900. [Reference checks](evidence/loss-record/reference.json)
 
 The eight read-only runs made 120 storage comparisons. A separate live rerun initially timed out on Chromium navigation at five seconds while the suite was running. The harness now permits 30 seconds for navigation while retaining the five-second action timeout. These controlled-clock checks do not measure real-time performance.
+
+## Final headlines
+
+[Career review #9](https://github.com/bpuryear/abyss-hunters/issues/9) · On the [ceasefire screen](evidence/accord-headlines/1440-sent-review.jpg), choose **Final headlines**. Open any story to see its dated map event, then use Back to return to that story. The ending date and duration describe the 1984 scenario. A captain who returned after the accord can have a longer time in command. The review now shows where Sable was when the ceasefire took effect, even if the last save was in port.
+
+Compare the two right-hand stories across these endings.
+
+- [Lark covered the ferry](evidence/accord-headlines/1440-A-headlines.jpg). Sable later [delivered pier supplies](evidence/accord-headlines/1440-A-outcome.jpg). The record establishes delivery to Faslane. How much of the cancelled supply run it replaced is unknown.
+- [Sable took the passengers](evidence/accord-headlines/1920-B-headlines.jpg). Lark kept the mail run. Sable collected the mail but was still carrying it when the accord took effect.
+- From one seed 8 return, compare [sending the weather report](evidence/accord-headlines/1440-sent-headlines.jpg) with [missing the window](evidence/accord-headlines/1440-missed-headlines.jpg). The ferry’s crew sailed only after the report. The storm and the Reykjavík accord occurred in both histories.
+
+A blind Astra reader of the first version identified Lark’s cancellation and the independent ceasefire, but could not identify the player decision or the replacement pickup outcome. After the revision, a fresh reader identified the optional transfer, Lark’s diversion, the delivery and the independent ceasefire. These were separate readings of still images.
+
+Run `node --test captain-headlines.test.js` for the dated links, discarded futures and late returns. After `npm run build && npm run offline`, run `node tools/captain-headlines.mjs` for the [headline comparisons](evidence/accord-headlines/report.json) and `node tools/captain-late.mjs` for [returns around the morning departure and after the accord](evidence/accord-headlines/late.json). The browser comparisons start from recorded saves. Both use 1440×900 at 120% and 1920×1080 at 100%.
