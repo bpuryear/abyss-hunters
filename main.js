@@ -854,7 +854,7 @@ function show(title,html,back='Close',paper=false){
   panel.classList.toggle('war',title==='North Line'||title==='Breakwater')
   const passage=title==='Sound Passage'
   panel.classList.toggle('dispatch-book',passage)
-  panel.classList.toggle('paper',folio||paper||title==='Review heading'||title==='Review course'||title==='Compare exits'||title==='Port waits'||title==='Plan single battle'||title==='North Line'||title==='Breakwater'||title==='Campaign seed'||title==='Battle orders'||passage||title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
+  panel.classList.toggle('paper',folio||paper||title==='Review heading'||title==='Review course'||title==='Compare exits'||title==='Port waits'||title==='North Line'||title==='Breakwater'||title==='Campaign seed'||title==='Battle orders'||passage||title==='Operation Glass Tide'||title==='Service record'||!!s?.result)
   if(title==='Battle orders'){
     const controls=$('game').classList.contains('patrolShell')
       ?'<p><b>Controls</b> · Select a helm reading to edit it. Arrow keys step the order. Escape closes the editor. Tab to the chart. Use arrows to pan, + and − to zoom, and Home to return to Sable. Press Enter on the chart to browse names with the up and down arrows. Enter selects and Escape returns. In Measure, Enter marks the center and Shift+arrows pan in smaller steps. Stations holds contacts and chart tools. Select the task for Orders. O and H layout shortcuts have retired.</p>':''
