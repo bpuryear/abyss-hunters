@@ -123,7 +123,7 @@ async function play(location,rate){
       return
     }
     if(location==='port'){
-      assert.match(await p.innerText('#panelTitle'),/Patrol 2 · Returned to port/)
+      assert.match(await p.innerText('#panelTitle'),/HMS Sable · Patrol 2/)
       await shot('port')
       await enter('#waitAccord')
       const waiting=await slot()

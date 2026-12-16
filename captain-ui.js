@@ -87,11 +87,12 @@ export function secondBoard(show,career,sail,back){
   const {responder,reliefAvailable}=career.portReport
   const onward=responder==='Sable'&&reliefAvailable
   const onlyFree=responder==='none'&&reliefAvailable
-  const relief=onlyFree?'Morrow’s request went unanswered. No pickup is assigned.':onward?'Sable helped Morrow. Lark is due to sail with the island mail.':
-    responder==='Lark'?'Lark covered Morrow instead of sailing. Supplies remain at West Pier.':
-    'Lark is unavailable. Supplies remain at West Pier.'
+  const yesterday=responder==='Lark'?'Lark covered the ferry, cancelling its supply run.':
+    responder==='Sable'?'Sable brought Morrow’s passengers home.':'Morrow’s request remains open.'
+  const today=onlyFree?'No pickup assigned.':onward?'Meet Lark for the island mail.':
+    (reliefAvailable?'':'Lark unavailable. ')+'Collect supplies at West Pier.'
   departureBoard(show,career.name,sail,back,onlyFree?'explore':onward?'onward':'replacement',
-    `<p><b>18 June 06:20</b> · Storm closed North Haven through Thursday.</p><p><b>19 June 06:00</b> · ${relief}</p>`)
+    `<p><b>18 June</b> · ${yesterday}</p><p><b>18 June 06:20</b> · Storm closed North Haven through Thursday.</p><p><b>19 June 06:00</b> · ${today}</p>`)
 }
 
 const previews={
@@ -125,7 +126,7 @@ function departureBoard(show,name,onSail,onBack,mission,reports){
             <button data-patrol="${free}">Free patrol</button>
           </div>
           <div id="patrolBrief" aria-live="polite" aria-atomic="true"></div>
-          <p>${first?'If you miss the transfer, relief vessel Lark may cover it and miss its next sailing.':
+          <p>${first?'If Sable stays away, Lark may cover the ferry and cancel its supply run.':
             mission==='onward'?'Lark’s route runs 2.5 km north of departure, from 0.5 km to 1.4 km east.':
             mission==='replacement'?'West Pier lies 1 km west and 2.5 km north of departure.':
             'No scheduled pickup is available today.'}</p>

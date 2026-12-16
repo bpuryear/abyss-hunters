@@ -5,22 +5,29 @@ function stamp(seconds){
   return elapsed>=86400?'19 June '+time:time
 }
 
+export function firstDuty({mission}){
+  return mission==='ferry'?'Ferry request accepted':'Free patrol · Transfer optional'
+}
+
+// An accepted request determines duty. The transfer itself determines credit.
+export function ferryCredit({mission,responder}){
+  const assigned=mission==='ferry'
+  if(responder==='Sable')return (assigned?'Ferry request complete. ':'')+'You brought Morrow’s passengers home.'
+  if(responder==='Lark')return (assigned?'Transfer missed. ':'')+'Lark took Morrow’s passengers.'
+  return 'Morrow’s request remains open.'
+}
+
 function firstPatrol(report){
-  const {mission,responder,at,time,reliefAvailable}=report
-  let transfer
-  if(responder==='Sable'){
-    transfer=`${stamp(at)} · Sable took Morrow’s passengers aboard. They landed on return.`
-    if(reliefAvailable)transfer+=' Lark kept her mail sailing.'
-  }else if(responder==='Lark'){
-    transfer=`${stamp(at)} · Lark took Morrow’s passengers when Sable missed the transfer. Lark’s mail sailing was cancelled.`
-  }else{
-    transfer=at===null?'Sable returned before the ferry deadline. No transfer recorded.':
-      '06:15 · Sable missed Morrow. No relief vessel was available.'
-  }
+  const {responder,at,time,reliefAvailable}=report
+  const transfer=ferryCredit(report)
+  const pickup=responder==='Sable'||responder==='Lark'?' · '+stamp(at)+' '+responder+' transfer':''
+  const consequence=!reliefAvailable?'Lark was unavailable.':
+    responder==='Sable'?'Lark kept her mail sailing.':
+    responder==='Lark'?'Lark cancelled her supply run.':'Sable returned before the ferry deadline.'
   return `<section>
-    <h3>18 June · ${mission==='ferry'?'Ferry request':'Free patrol'}</h3>
-    <p class="reviewTimes">06:00 departure · ${stamp(time)} return</p>
-    <p>${transfer}</p>
+    <h3>18 June · ${firstDuty(report)}</h3>
+    <p class="reviewTimes">06:00 departure${pickup} · ${stamp(time)} return</p>
+    <p>${transfer} ${consequence}</p>
   </section>`
 }
 

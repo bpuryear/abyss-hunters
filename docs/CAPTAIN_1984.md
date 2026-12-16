@@ -16,6 +16,37 @@ Previewing orders leaves the campaign untouched. Sailing saves the departure and
 
 Run `npm test`, `npm run build`, `npm run offline`, `node tools/captain-first.mjs` and `node tools/captain-transfer.mjs`. The browser tests used software Chromium on Linux with controlled time.
 
+## Who handled the transfer?
+
+For the [Roadmap comparison](https://github.com/bpuryear/abyss-hunters/issues/223#issuecomment-7777789219), show each reader one port screen, then its preview. Ask which vessel they commanded, whether the transfer was assigned, who handled it and what changed between the two dates. Keep the report and other pairs hidden until after the reading.
+
+| Pair | Return | Orders | Final record |
+| --- | --- | --- | --- |
+| A | [Port](evidence/captain-credit/A-port.jpg) | [Preview](evidence/captain-credit/A-preview.jpg) | [Ceasefire](evidence/captain-credit/A-ending.jpg) |
+| B | [Port](evidence/captain-credit/B-port.jpg) | [Preview](evidence/captain-credit/B-preview.jpg) | [Ceasefire](evidence/captain-credit/B-ending.jpg) |
+| C | [Port](evidence/captain-credit/C-port.jpg) | [Preview](evidence/captain-credit/C-preview.jpg) | [Ceasefire](evidence/captain-credit/C-ending.jpg) |
+| D | [Port](evidence/captain-credit/D-port.jpg) | [Preview](evidence/captain-credit/D-preview.jpg) | [Ceasefire](evidence/captain-credit/D-ending.jpg) |
+
+<details>
+<summary>Outcomes and test method</summary>
+
+| Patrol | Who took the passengers | Credit | Available alongside Free patrol |
+| --- | --- | --- | --- |
+| Free patrol | Lark | No duty missed | Pier supplies |
+| Ferry request | Sable | Request completed | Island mail |
+| Free patrol | Sable | Voluntary transfer | Island mail |
+| Ferry request | Lark | Transfer missed | Pier supplies |
+
+[Replay report](evidence/captain-credit/report.json) includes two controls with Lark unavailable. In one [the request remains open](evidence/captain-credit/E-ending.jpg). In the other [Sable still helps](evidence/captain-credit/F-ending.jpg). Neither produces a Lark sailing. The original choice stays on the record. The responder and available vessel determine the next offer.
+
+Run `npm run build`, `npm run offline` and `node tools/captain-credit.mjs`. The runner simulates the first return in Node, restores the slot in Chromium at 1440×900, checks the service record and launches the next assignment in the game. It drives the restored second patrol through the simulation in Node, reloads at port, waits for the accord in Chromium and reopens the ending. This comparison uses seeded checkpoints and a controlled clock. The earlier all-browser helm runs below are separate evidence.
+
+In the first blind reading, all four Astra readers identified Sable. The readers of the voluntary pickup and missed assignment could not tell for sure whether the transfer was owed. Both island mail readers noticed the westbound line competing with the East exit instruction. The chart has been left for the separate #5 and #102 comparison.
+
+After adding “Ferry request accepted” and “Free patrol · Transfer optional”, four fresh Astra readers saw one pair each, port first. All four identified the vessel, duty and responder and distinguished yesterday’s event from today’s pickup. This is a reading check on still images, with one reader per case. Human play and route choice remain untested.
+
+</details>
+
 ## Returning to Faslane
 
 A safe return replaces the at-sea replay with a dated port report in the same campaign slot. **Continue campaign** opens that report. **Service record** identifies the responder. **Review orders** previews the 19 June departure. Only sailing changes the save. After the second return, Continue opens the final report and service record.
