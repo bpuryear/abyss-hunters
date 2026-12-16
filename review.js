@@ -1,3 +1,4 @@
+import {patchOffer,patchWindow} from './patch.js'
 import {watchView} from './watch-view.js'
 import {regions} from './regions.js'
 import {pilotReservation} from './convoy-impact.js'
@@ -30,8 +31,21 @@ function pilotChange({main,alternate}){
     ' s · West '+main.hold+' → '+alternate.hold+' s'
 }
 
+// Sample after this second's inputs, before the next tick can replace the
+// incident. An accepted or declined choice no longer has an open window.
+export function closingPatch(s){
+  if(!s.single||s.time+1!==s.battle.lastOwn+patchWindow)return
+  const key=patchOffer(s)?.key
+  if(key)return key[0].toUpperCase()+key.slice(1)+' patch window closed'
+}
+
+export function recentPatchExpiry(s,frames){
+  const time=s.battle.lastOwn+patchWindow
+  if(s.time>=time&&s.time<time+6)return frames[time]?.patchExpiry
+}
+
 // Copy only own-boat readings and public mission events, once per simulation second.
-export function reviewFrame(s){
+export function reviewFrame(s,patchExpiry){
   const b=s.battle,m=b.own,g=s.goal
   const water=waterReadout(m,s.repairing,b.pumping)
   const incident=b.lastOwn===s.time&&m.latest
@@ -58,6 +72,7 @@ export function reviewFrame(s){
     hull:s.hull,hullDamage:b.hullDamage,
     trend:water.trend,water:m.water&&!water.percent?'<1':water.percent,
     ...(b.lastOwn>=0&&m.rooms?{crew:{active:b.support.active,left:b.support.left,progress:b.support.progress.slice(),rooms:m.rooms.slice()}}:{}),
+    ...(patchExpiry?{patchExpiry}:{}),
     patch:b.patch?.finished===s.time,repair:s.repairing,completed:b.support.progress.map((v,i)=>v>0&&supportState(s,i).done),
     depth:Math.round(s.depth),orderedDepth:s.targetDepth,
     status:s.hull&&water.trend!=='Lost'?water.summary:'Lost',

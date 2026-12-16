@@ -1,0 +1,302 @@
+{
+  "baseline": false,
+  "sha256": "34cbcc67a91966b51d7a9ede9f3affd8a99abc50e26bae2dfcc3114f4e6694a5",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "view": "chart",
+      "width": 960,
+      "height": 600,
+      "scale": 120,
+      "start": {
+        "time": "03:03",
+        "paused": true,
+        "exterior": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "message": "Drive · Decide in 12s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "task": "Drive · Decide in 12s",
+        "buttons": [
+          "patch",
+          "declinePatch"
+        ],
+        "warning": "PAUSED · Drive flooding · Reopen Workshop or reassign support"
+      },
+      "last": {
+        "time": "03:14",
+        "paused": false,
+        "exterior": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "message": "Drive · Decide in 1s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "task": "Drive · Decide in 1s",
+        "buttons": [
+          "patch",
+          "declinePatch"
+        ],
+        "warning": "Water 22% rising · Breach fatal"
+      },
+      "expired": {
+        "time": "03:15",
+        "paused": false,
+        "exterior": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "message": "Drive patch window closed",
+        "task": "Drive patch window closed",
+        "buttons": [],
+        "warning": "Water 23% rising · Breach fatal"
+      },
+      "receipt": {
+        "time": "03:20",
+        "paused": false,
+        "exterior": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "message": "Drive patch window closed",
+        "task": "Drive patch window closed",
+        "buttons": [],
+        "warning": "Water 25% rising · Breach fatal"
+      },
+      "clear": {
+        "time": "03:21",
+        "paused": false,
+        "exterior": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "message": "",
+        "task": "",
+        "buttons": [],
+        "warning": "Water 26% rising · Breach fatal"
+      },
+      "matches": [
+        {
+          "time": 195,
+          "text": "Drive patch window closed"
+        },
+        {
+          "time": 111,
+          "text": "Drive patch window closed"
+        }
+      ],
+      "hit": [
+        712,
+        445.59375
+      ],
+      "layout": {
+        "row": [
+          426.671875,
+          464.515625
+        ],
+        "list": [
+          426.671875,
+          504.75
+        ],
+        "back": [
+          540,
+          578
+        ]
+      },
+      "reading": "Review 03:15",
+      "context": {
+        "top": 65,
+        "scroll": 103,
+        "age": {
+          "text": "00:06 EARLIER",
+          "bounds": [
+            73,
+            88
+          ],
+          "visible": true
+        },
+        "time": {
+          "text": "Review 03:15",
+          "bounds": [
+            146.015625,
+            164.015625
+          ],
+          "visible": true
+        }
+      },
+      "live": {
+        "time": "03:22",
+        "paused": false,
+        "exterior": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "message": "",
+        "task": "",
+        "buttons": [],
+        "warning": "Water 26% rising · Breach fatal"
+      },
+      "storageUnchanged": true
+    },
+    {
+      "view": "exterior",
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "start": {
+        "time": "03:03",
+        "paused": true,
+        "exterior": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "message": "Drive · Decide in 12s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "task": "Drive · Decide in 12s",
+        "buttons": [
+          "patch",
+          "declinePatch"
+        ],
+        "warning": "PAUSED · Drive flooding · Reopen Workshop or reassign support"
+      },
+      "last": {
+        "time": "03:14",
+        "paused": false,
+        "exterior": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "message": "Drive · Decide in 1s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "task": "Drive · Decide in 1s",
+        "buttons": [
+          "patch",
+          "declinePatch"
+        ],
+        "warning": "Water 22% rising · Breach fatal"
+      },
+      "expired": {
+        "time": "03:15",
+        "paused": false,
+        "exterior": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "message": "Drive patch window closed",
+        "task": "Drive patch window closed",
+        "buttons": [],
+        "warning": "Water 23% rising · Breach fatal"
+      },
+      "receipt": {
+        "time": "03:20",
+        "paused": false,
+        "exterior": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "message": "Drive patch window closed",
+        "task": "Drive patch window closed",
+        "buttons": [],
+        "warning": "Water 25% rising · Breach fatal"
+      },
+      "clear": {
+        "time": "03:21",
+        "paused": false,
+        "exterior": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "message": "",
+        "task": "",
+        "buttons": [],
+        "warning": "Water 26% rising · Breach fatal"
+      },
+      "matches": [
+        {
+          "time": 195,
+          "text": "Drive patch window closed"
+        },
+        {
+          "time": 111,
+          "text": "Drive patch window closed"
+        }
+      ],
+      "hit": [
+        1032,
+        553.9765625
+      ],
+      "layout": {
+        "row": [
+          536.078125,
+          571.875
+        ],
+        "list": [
+          536.078125,
+          618.078125
+        ],
+        "back": [
+          652.96875,
+          687.96875
+        ]
+      },
+      "reading": "Review 03:15",
+      "context": {
+        "top": 75.015625,
+        "scroll": 0,
+        "age": {
+          "text": "00:06 EARLIER",
+          "bounds": [
+            83.015625,
+            98.015625
+          ],
+          "visible": true
+        },
+        "time": {
+          "text": "Review 03:15",
+          "bounds": [
+            259.03125,
+            277.03125
+          ],
+          "visible": true
+        }
+      },
+      "live": {
+        "time": "03:22",
+        "paused": false,
+        "exterior": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "message": "",
+        "task": "",
+        "buttons": [],
+        "warning": "Water 26% rising · Breach fatal"
+      },
+      "storageUnchanged": true
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "passed": true
+}

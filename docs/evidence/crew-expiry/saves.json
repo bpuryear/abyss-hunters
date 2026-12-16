@@ -1,0 +1,139 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "34cbcc67a91966b51d7a9ede9f3affd8a99abc50e26bae2dfcc3114f4e6694a5",
+  "viewport": {
+    "width": 960,
+    "height": 600
+  },
+  "scale": 120,
+  "runs": [
+    {
+      "choice": "timeout",
+      "paused": {
+        "time": "03:16",
+        "paused": true,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "crew": "Drive patch window closed",
+        "chart": "Hunt Petrel\nPatrol ends 05:30\nStations\nExterior\nWatch [K]\n03:16\nEast exit · ETA 05:10\n1×\nWater 23% rising · Breach fatal\nDrive patch window closed\nHeading\n036°\nManual helm\nSpeed\n5 kn\nOrder 9 kn\nDrive max 5 kn\nDepth\n38 m"
+      },
+      "raw": "[1,1,196,[[0,\"plan\",0],[179,\"support\",0]],1195179062]",
+      "restored": {
+        "time": "03:16",
+        "paused": true,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "crew": "Drive patch window closed",
+        "chart": "Hunt Petrel\nPatrol ends 05:30\nStations\nExterior\nWatch [K]\n03:16\nEast exit · ETA 05:10\n1×\nWater 23% rising · Breach fatal\nDrive patch window closed\nHeading\n036°\nManual helm\nSpeed\n5 kn\nOrder 9 kn\nDrive max 5 kn\nDepth\n38 m"
+      },
+      "count": "2 of 7",
+      "rows": [
+        {
+          "time": 195,
+          "text": "Drive patch window closed"
+        },
+        {
+          "time": 111,
+          "text": "Drive patch window closed"
+        }
+      ],
+      "visible": [
+        {
+          "stamp": "03:15",
+          "hit": true
+        },
+        {
+          "stamp": "01:51",
+          "hit": true
+        }
+      ]
+    },
+    {
+      "choice": "declinePatch",
+      "paused": {
+        "time": "03:16",
+        "paused": true,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "crew": null,
+        "chart": "Hunt Petrel\nPatrol ends 05:30\nStations\nExterior\nWatch [K]\n03:16\nEast exit · ETA 05:10\n1×\nWater 23% rising · Breach fatal\nHeading\n036°\nManual helm\nSpeed\n5 kn\nOrder 9 kn\nDrive max 5 kn\nDepth\n38 m"
+      },
+      "raw": "[1,1,196,[[0,\"plan\",0],[179,\"support\",0],[183,\"declinePatch\",null]],3940249105]",
+      "restored": {
+        "time": "03:16",
+        "paused": true,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "crew": null,
+        "chart": "Hunt Petrel\nPatrol ends 05:30\nStations\nExterior\nWatch [K]\n03:16\nEast exit · ETA 05:10\n1×\nWater 23% rising · Breach fatal\nHeading\n036°\nManual helm\nSpeed\n5 kn\nOrder 9 kn\nDrive max 5 kn\nDepth\n38 m"
+      },
+      "count": "1 of 6",
+      "rows": [
+        {
+          "time": 111,
+          "text": "Drive patch window closed"
+        }
+      ],
+      "visible": [
+        {
+          "stamp": "01:51",
+          "hit": true
+        }
+      ]
+    },
+    {
+      "choice": "patch",
+      "paused": {
+        "time": "03:16",
+        "paused": true,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "crew": "Drive patch · 17s\n4 kn limit · pumps off · ordered 9 kn\nEntry 05:16",
+        "chart": "Hunt Petrel\nPatrol ends 05:30\nStations\nExterior\nWatch [K]\n03:16\nEast exit · ETA 05:16\n1×\nWater 23% rising · Breach fatal\nDrive patch · 17s\n4 kn limit · pumps off · ordered 9 kn\nEntry 05:16\nHeading\n036°\nManual helm\nSpeed\n4 kn\nOrder 9 kn\nPatch max 4 kn\nDepth\n38 m"
+      },
+      "raw": "[1,1,196,[[0,\"plan\",0],[179,\"support\",0],[183,\"patch\",null]],946271793]",
+      "restored": {
+        "time": "03:16",
+        "paused": true,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "crew": "Drive patch · 17s\n4 kn limit · pumps off · ordered 9 kn\nEntry 05:16",
+        "chart": "Hunt Petrel\nPatrol ends 05:30\nStations\nExterior\nWatch [K]\n03:16\nEast exit · ETA 05:16\n1×\nWater 23% rising · Breach fatal\nDrive patch · 17s\n4 kn limit · pumps off · ordered 9 kn\nEntry 05:16\nHeading\n036°\nManual helm\nSpeed\n4 kn\nOrder 9 kn\nPatch max 4 kn\nDepth\n38 m"
+      },
+      "count": "1 of 7",
+      "rows": [
+        {
+          "time": 111,
+          "text": "Drive patch window closed"
+        }
+      ],
+      "visible": [
+        {
+          "stamp": "01:51",
+          "hit": true
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

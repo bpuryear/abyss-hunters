@@ -4,11 +4,15 @@ import {depthStrip} from './depth-strip.js'
 import {clock} from './operations.js'
 
 // Shared by the sidebar and the full log. Never insert contact events into the saved patrol log.
-export function watchEntries(state,last){
+export function watchEntries(state,last,frames){
   const reports=state.battle?.reports166
-  if(!reports)return {lines:state.log,times:state.logTimes}
+  // Full Watch can reconstruct missed decisions from the replay. The live
+  // sidebar has no frame history and keeps its bounded log.
+  const expired=frames?.filter(f=>f.patchExpiry)
+  if(!reports&&!expired?.length)return {lines:state.log,times:state.logTimes}
   const entries=state.log.map((line,i)=>({line,time:state.logTimes[i]}))
-  for(const r of reports){
+  for(const f of expired??[])entries.push({time:f.time,line:f.patchExpiry})
+  for(const r of reports??[]){
     // Reports are newest first. A same-tick renewal therefore sorts above
     // its predecessor's expiry, matching the order the crew saw them.
     entries.push({time:r.time,line:r.station+' · '+r.name+' reported'})
@@ -42,7 +46,7 @@ export function reportFilter(query){
 
 export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialTime){
   const last=frames.length-1
-  const {lines,times}=watchEntries(state,last)
+  const {lines,times}=watchEntries(state,last,frames)
   const changes=crewChanges(frames)
   const resume=paused?'Stay paused':seeking?'Resume to next event':'Resume at '+rate+'×'
   let compact=true,right=true
@@ -178,6 +182,8 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
     markReports(Number(range.value))
     list.scrollTop=0
   }
+  // When the crew table fills the panel, bring the matches into view too.
+  if(crewPanel)search.onfocus=()=>{root.scrollTop=root.scrollHeight}
   search.oninput=filter
   root.onkeydown=e=>{
     if(e.isComposing||e.ctrlKey||e.altKey||e.metaKey)return

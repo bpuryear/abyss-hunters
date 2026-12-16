@@ -6,7 +6,7 @@ import {startEncounter,watches} from './planner.js'
 import {step,order} from './sim.js'
 import {assignWatch,respond} from './combat-watch.js'
 import {breachHistory} from './breach.js'
-import {reviewFrame} from './review.js'
+import {closingPatch,reviewFrame} from './review.js'
 import {positionOf,publicFrame} from './playback.js'
 
 const primary='abyss.single.1',backup=primary+'.backup'
@@ -148,9 +148,9 @@ export function decodeBattle(raw){
     if(version===5&&state.battle.convoy.front===undefined)return null
     if(time>=state.deadline)return null
     const review=[],course=[],breaches=breachHistory()
-    let index=planned?1:0,previousPose=null
+    let index=planned?1:0,previousPose=null,patchExpiry
     for(;;){
-      review.push(reviewFrame(state))
+      review.push(reviewFrame(state,patchExpiry))
       breaches.sample(state)
       if(state.time>=time-37)course.push({...positionOf(state),time:state.time})
       while(index<inputs.length){
@@ -164,6 +164,7 @@ export function decodeBattle(raw){
       if(state.time===time)return {state,review,breaches,course,inputs,previousPose}
       if(state.time===time-1)previousPose=publicFrame(state)
       if(bookingDue(state))return null
+      patchExpiry=closingPatch(state)
       step(state)
       if(state.result)return null
       respond(state)

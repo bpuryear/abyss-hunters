@@ -71,7 +71,12 @@
 #crewRecord .limited td:last-child{color:#ffbe8b}
 #crewRecord :is(.working,.finished) td:last-child{color:#96dfba}
 #crewRecord tr>:last-child{text-align:right}
-#watchHistory:has(#crewRecord) #allLog{max-height:clamp(66px,calc(100vh - 644px),350px)}
+/* Keep Back outside the scrolling crew history on short screens. */
+#watchHistory:has(#crewRecord){overflow:auto;overscroll-behavior:contain;scroll-padding-top:34px}
+#watchHistory:has(#crewRecord) header{position:sticky;top:0;z-index:1;background-color:#192323}
+#watchHistory:has(#crewRecord) #allLog{
+  min-height:calc(2.4rem + 32px);max-height:clamp(82px,calc(100vh - 644px),350px)
+}
 #watchHistory #allLog .laterReport:not(:hover,:focus-visible){color:#9dafa9}
 #watchHistory #allLog .laterReport::before{content:attr(data-stamp) " ↑";color:#9dafa9;white-space:nowrap}
 #watchHistory #allLog .laterReport{grid-template-columns:7ch minmax(0,1fr)}
@@ -106,4 +111,4 @@
 
 #watchAge{color:#a4e1d0;font-weight:500}
 #watchHistory[data-past] :is(#watchAge,#watchReading output b){color:#ffce81}
-#watchHistory[data-past] header{background:linear-gradient(90deg,#42311d,transparent);border-left:3px solid #edb863;padding-left:7px}
+#watchHistory[data-past] header{background-image:linear-gradient(90deg,#42311d,transparent);border-left:3px solid #edb863;padding-left:7px}

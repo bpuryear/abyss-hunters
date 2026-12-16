@@ -4,7 +4,7 @@ import {newTheatre} from './breakwater.js'
 import {prepareCrossing} from './crossing.js'
 import {order,sortie,step} from './sim.js'
 import {assignWatch,respond} from './combat-watch.js'
-import {reviewFrame} from './review.js'
+import {closingPatch,reviewFrame} from './review.js'
 import {breachHistory} from './breach.js'
 import {record,encodeBattle,decodeBattle} from './single-check.js'
 
@@ -27,9 +27,10 @@ function input({state:s,inputs},key,value){
 function until({state:s,review,breaches},time){
   while(s.time<time){
     assert.ok(!s.result)
+    const expiry=closingPatch(s)
     step(s)
     respond(s)
-    review.push(reviewFrame(s))
+    review.push(reviewFrame(s,expiry))
     breaches.sample(s)
   }
 }
