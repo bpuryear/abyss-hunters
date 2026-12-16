@@ -1,4 +1,4 @@
-import {canVolunteer,surveyWindowOpen,surveyBlocker,surveySite,volunteerUntil,diversionAt,reopenAt,westStart,westEnd} from './captain-calendar.js'
+import {campaignStamp,morningTime,utc,trafficUTC,canVolunteer,surveyWindowOpen,surveyBlocker,surveySite,volunteerUntil,diversionAt,reopenAt,westStart,westEnd} from './captain-calendar.js'
 import {careerTask} from './captain-watch.js'
 import {watchStart,watchEnd,bookingEnd,bookingIssue,watchIssue,closing} from './cargo.js'
 import {arrivalStatus} from './arrival-status.js'
@@ -65,7 +65,8 @@ export function patrolTask(s,objective='',command,projection){
   const reserved=b.exitBooking?.lane??b.cargo?.reservedLane
   const booked=t?.[reserved]
   const booking=booked?booked.name.replace(/ exit$/,'')+' booked · '+booked.hold+' s':''
-  const lanes=t&&{main:laneReadout(s,'main'),alternate:laneReadout(s,'alternate')}
+  const span=b.career?trafficUTC:undefined
+  const lanes=t&&{main:laneReadout(s,'main',span),alternate:laneReadout(s,'alternate',span)}
   const lane=lanes?.[selected]
   const hold=b.plan?.seconds??0
   const short=left<s.goal.hold-hold
@@ -140,20 +141,21 @@ export function patrolTask(s,objective='',command,projection){
   const summary=choosing?join([task,decision]):dispatch?join([dutyText(s),leg]):
     drill?join([task,leg]):[objective||task,leg].filter(Boolean).join('\n')
   const optional=canVolunteer(s)
+  const morning=career&&morningTime(s)
   const orders=[
+    career&&campaignStamp(s),
     summary,
     command&&join([command.title,command.text]),
     optional?'Linden Roads · '+Math.ceil(Math.hypot(surveySite.x-s.x,surveySite.y-s.y))+' m away':career?career.deadline:join([assignment,patrol]), drill?join(restrictions):restrictions.join('\n'),
     b.career?.ferry&&(!b.career.ferry.responder?'Morrow · 06:15 UTC':b.career.ferry.responder==='Lark'?'Lark missed her sailing.':''),
     !optional&&surveyWindowOpen(s)&&surveyBlocker(s),
     optional&&(s.time===volunteerUntil?'Start now.':'Start by 06:19 UTC ('+clock(volunteerUntil-s.time)+' left).')+' Stay within 500 m at 4 kn or less for 60 s. Automatic report due by 06:20. Morrow then sails and reserves West 06:37–06:39 UTC. Your helm and exit stay unchanged.',
-    career&&'Elapsed from 06:00 UTC',
-    career&&!b.career.ferry&&!b.career.legacy&&s.time<reopenAt&&
-      'East closed '+clock(diversionAt)+'–'+clock(reopenAt),
+    career&&!b.career.legacy&&morning>=0&&morning<reopenAt&&
+      'East closed '+utc(diversionAt)+'–'+utc(reopenAt)+' UTC',
     b.career?.morrowWindow&&b.career.survey?.at&&s.time<westEnd&&
-      'West closed '+clock(westStart)+'–'+clock(westEnd)+' · Morrow',
+      'West closed '+utc(westStart)+'–'+utc(westEnd)+' UTC · Morrow',
     career&&'Traffic resets exit holds.',
-    ...routes, offer&&(career?'Optional 90 s exit booking by ':'Booking closes ')+clock(offer.until),
+    ...routes, offer&&(career?'Optional 90 s exit booking by '+utc(offer.until,offer.until%60!==0)+' UTC':'Booking closes '+clock(offer.until)),
     s.repairing&&(b.repairResume?'16 kn queued':'Stay stopped after repair'),
     expired&&'Returning via either exit gives no assignment credit.',
     support?.blocked&&workrooms[i]+' blocked', ...work.map(job=>job.text)

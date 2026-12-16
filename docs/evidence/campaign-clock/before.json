@@ -1,0 +1,104 @@
+{
+  "baseline": true,
+  "browser": "156.0.8078.79",
+  "sha256": "5ef67cb84e394b43c143bcc17260a6e6c5ee86c2c3af344ccad1bf7ad9f78d34",
+  "saveSha256": "8ef21219ba82d07a969a8d8e1f171d9e88c321e9e29a94e42c72b58698ef55bc",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "before": {
+        "clock": "19:00",
+        "caption": "none",
+        "captionVisible": false,
+        "size": [
+          88,
+          88,
+          29,
+          29
+        ],
+        "fits": true,
+        "paused": true,
+        "task": "Free patrol · West Sound\nOptional survey · Open Orders",
+        "helm": [
+          22,
+          0,
+          38
+        ]
+      },
+      "orders": "Orders\nClose\nFree patrol · West Sound\nLinden Roads · 333 m away\nStart now. Stay within 500 m at 4 kn or less for 60 s. Automatic report due by 06:20. Morrow then sails and reserves West 06:37–06:39 UTC. Your helm and exit stay unchanged.\nElapsed from 06:00 UTC\nEast closed 30:00–35:00\nTraffic resets exit holds.\nSelected · West exit · Hold 210 s · Clear now · Bergen moving away\nAlternate · East exit · Hold 12 s · Open\nVolunteer for weather survey\nCompare exits [Q]\nBriefing",
+      "after": {
+        "clock": "19:01",
+        "caption": "none",
+        "captionVisible": false,
+        "size": [
+          88,
+          88,
+          29,
+          29
+        ],
+        "fits": true,
+        "paused": false,
+        "task": "Free patrol · West Sound\nReturn via West exit · 210 s",
+        "helm": [
+          22,
+          0,
+          38
+        ]
+      },
+      "updated": "Orders\nClose\nFree patrol · West Sound\nReturn via West exit · 210 s\nElapsed from 06:00 UTC\nEast closed 30:00–35:00\nTraffic resets exit holds.\nSelected · West exit · Hold 210 s · Clear now · Bergen moving away\nAlternate · East exit · Hold 12 s · Open\nCompare exits [Q]\nBriefing",
+      "focus": "deskClose",
+      "unchangedSave": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "before": {
+        "clock": "19:00",
+        "caption": "none",
+        "captionVisible": false,
+        "size": [
+          76,
+          76,
+          24,
+          24
+        ],
+        "fits": true,
+        "paused": true,
+        "task": "Free patrol · West Sound\nOptional survey · Open Orders",
+        "helm": [
+          22,
+          0,
+          38
+        ]
+      },
+      "orders": "Orders\nClose\nFree patrol · West Sound\nLinden Roads · 333 m away\nStart now. Stay within 500 m at 4 kn or less for 60 s. Automatic report due by 06:20. Morrow then sails and reserves West 06:37–06:39 UTC. Your helm and exit stay unchanged.\nElapsed from 06:00 UTC\nEast closed 30:00–35:00\nTraffic resets exit holds.\nSelected · West exit · Hold 210 s · Clear now · Bergen moving away\nAlternate · East exit · Hold 12 s · Open\nVolunteer for weather survey\nCompare exits [Q]\nBriefing",
+      "after": {
+        "clock": "19:01",
+        "caption": "none",
+        "captionVisible": false,
+        "size": [
+          76,
+          76,
+          24,
+          24
+        ],
+        "fits": true,
+        "paused": false,
+        "task": "Free patrol · West Sound\nReturn via West exit · 210 s",
+        "helm": [
+          22,
+          0,
+          38
+        ]
+      },
+      "updated": "Orders\nClose\nFree patrol · West Sound\nReturn via West exit · 210 s\nElapsed from 06:00 UTC\nEast closed 30:00–35:00\nTraffic resets exit holds.\nSelected · West exit · Hold 210 s · Clear now · Bergen moving away\nAlternate · East exit · Hold 12 s · Open\nCompare exits [Q]\nBriefing",
+      "focus": "deskClose",
+      "unchangedSave": true
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

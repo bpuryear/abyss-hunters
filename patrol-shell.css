@@ -44,6 +44,9 @@
     min-width:calc(3em + 16px);text-align:center
   }
   & #clock::before{display:none}
+  & #clock.campaignElapsed::after{
+    content:'Elapsed';display:block;padding-bottom:2px;font:500 .78rem/1.1 var(--display);color:var(--mint)
+  }
   & #top .timer [data-act=pause]{display:flex;align-items:center;gap:6px;color:var(--mint)}
   & #top .timer [data-act=pause]::after{content:'Running'}
   & #top .timer [data-act=pause].active{color:#ffcf88}

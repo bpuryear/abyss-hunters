@@ -39,7 +39,7 @@ export function eventReadout(s){
   return {title:'Impact · '+clock(v.hit),text:v.name+' · '+(v.loss===2?'Lost':'Damaged'),id}
 }
 
-export function laneReadout(s,lane){
+export function laneReadout(s,lane,span=(start,end)=>clock(start)+'–'+clock(end)){
   s=watchView(s)
   const {sweep,traffic:t}=s.battle
   const crossing=lane==='main'&&occupied(t,s.time)
@@ -53,7 +53,7 @@ export function laneReadout(s,lane){
     // A scheduled departure for Tern says nothing about when civilians clear.
     if(member)return {title,text:'Convoy · '+member.name+(held?' + Tern':' in circle'),closed:true}
     if(held)return {title,text:'Tern · '+clock(sweep.clear-s.time)+' left · no convoy',closed:true}
-    if(inbound)return {title,text:'Tern '+clock(sweep.enter)+'–'+clock(sweep.clear)+' · no convoy',inbound:true}
+    if(inbound)return {title,text:'Tern '+span(sweep.enter,sweep.clear)+' · no convoy',inbound:true}
     if(bergenNear(s)){
       // Compare the last two public fixes. The direction is independent of
       // whether the circle is occupied and makes no promise of future entry.
@@ -77,7 +77,7 @@ export function laneReadout(s,lane){
         const reason=held&&crossing?'Tern + transit':held?'Tern then transit':'Transit then Tern'
         return {title,text:reason+' · '+clock(end-s.time)+' left',closed:true}
       }
-      return {title,text:'Tern + transit · '+clock(start)+'–'+clock(end),inbound:true}
+      return {title,text:'Tern + transit · '+span(start,end),inbound:true}
     }
   }
   if(held||crossing){
@@ -87,8 +87,8 @@ export function laneReadout(s,lane){
   }
   // Disjoint future closures share one line. Announce the earlier one first.
   if(lane==='main'&&s.time<t.closes&&(!inbound||t.closes<sweep.enter))
-    return {title,text:(s.battle.reports166?'Traffic ':'Clear · closes ')+clock(t.closes)+'–'+clock(t.opens)}
-  if(inbound)return {title,text:'Tern inbound · '+clock(sweep.enter)+'–'+clock(sweep.clear),inbound:true}
+    return {title,text:(s.battle.reports166?'Traffic ':'Clear · closes ')+span(t.closes,t.opens)}
+  if(inbound)return {title,text:'Tern inbound · '+span(sweep.enter,sweep.clear),inbound:true}
   return {title,text:'Open'}
 }
 

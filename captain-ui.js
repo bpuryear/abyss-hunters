@@ -1,8 +1,7 @@
 import {currentAt} from './current.js'
 import {startCareerPatrol} from './captain-patrol.js'
-import {campaignSeeds,diversionAt,reliefScheduled,reopenAt,surveySite,surveyOffered,surveySeconds,westStart,westEnd} from './captain-calendar.js'
+import {utc,campaignSeeds,diversionAt,reliefScheduled,reopenAt,surveySite,surveyOffered,surveySeconds,westStart,westEnd} from './captain-calendar.js'
 
-const utc=seconds=>new Date((21600+seconds)*1000).toISOString().slice(11,16)
 const date='18 June 1984 · 06:00 UTC'
 const theatre='Norwegian Sea · Fictional conflict'
 
