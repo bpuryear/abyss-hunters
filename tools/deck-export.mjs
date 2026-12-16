@@ -12,7 +12,8 @@ import {historical} from '../historical.js'
 import {vesselFor} from '../regions.js'
 
 const out=resolve(process.argv[2]||'/tmp/deck-assets')
-const ids=['C06','P5']
+const ids=process.argv.length>3?process.argv.slice(3):['C06','P5','P6'].filter(id=>
+  historical(vesselFor({region:2},id),1987).userData.flyPennant)
 const fps=24,last=48,clothCorners=144
 
 function sample(id){
