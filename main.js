@@ -101,6 +101,7 @@ import {settingsPage,bindSettings} from './settings.js'
 import './settings.css'
 import './settings-access.css'
 import {patrolTask} from './patrol-task.js'
+import {quickHints} from './quick-hints.js'
 import {mountDesk} from './patrol-desk.js'
 import {profileLink} from './profile-link.js'
 import {mountAhead} from './ahead-ui.js'
@@ -824,6 +825,7 @@ function cancelSeek(){
 const recentCourse=[]
 let review=[],pilotCase=null
 function start(state,restored=null){
+  quickPatrol=false
   clearCaption()
   restoreChartFocus=false
   endMeasure()
@@ -1068,7 +1070,28 @@ function holdView(on){
   button.textContent=on?'Release view':'Hold view'
   button.title=on?'Turn with Sable again (Shift+G)':'Follow Sable without turning the view. Drag to change direction (Shift+G)'
 }
-const desk=mountDesk($('game'),$,act)
+let quickPatrol=false
+const tips=quickHints(read('quickHints'),value=>write('quickHints',value))
+const desk=mountDesk($('game'),$,act,()=>{
+  if(quickPatrol){
+    tips.complete('orders')
+    showQuickHint()
+  }
+})
+function showQuickHint(){
+  const box=$('quickHint'),dismiss=$('dismissTips')
+  if(!quickPatrol&&box.hidden)return
+  const free=quickPatrol&&!listening&&$('game').classList.contains('patrolShell')&&!$('hintText').textContent&&
+    act('compareCrews').hidden&&act('incidentReport').hidden&&$('inspectConvoy').hidden
+  const tip=free?tips.prompt({paused,external,task:$('patrolTaskNow').firstElementChild.textContent},keys):''
+  if(!tip&&document.activeElement===dismiss)act('pause').focus({preventScroll:true})
+  if(box.hidden!==!tip)box.hidden=dismiss.hidden=!tip
+  updateCell($('quickTip'),tip)
+}
+$('dismissTips').onclick=()=>{
+  tips.dismiss()
+  showQuickHint()
+}
 function patrolShell(active,objective,inlineDamage){
   const game=$('game')
   game.classList.toggle('patrolShell',active)
@@ -1455,6 +1478,7 @@ function refresh(){
   updateHelm(s,projection)
   updateAhead(s,photo)
   patrolShell(shell,objective,inlineDamage)
+  showQuickHint()
   cameraControls()
   if(!$('map').hidden&&(!film||filmDetails)){
     const draft=panel.open&&($('detourPreview')||$('passageReview'))?.draft
@@ -2255,7 +2279,12 @@ const actions={
     const seed=crypto.getRandomValues(new Uint32Array(1))[0]%1000000
     actions.single(seed,true,0,true,'crossing',undefined,true)
   },
-  ocean:()=>actions.single(...quickStart),
+  ocean:()=>{
+    const opening=actions.single(...quickStart)
+    quickPatrol=true
+    if(external)showQuickHint()
+    return opening
+  },
   nextWatch:()=>newDeparture(true),
   newKelda:()=>newDeparture(false,'kelda155'),
   shuffleBattle:()=>s.battle.ocean112?newDeparture(false):actions.single(crypto.getRandomValues(new Uint32Array(1))[0],false,0,true,s.battle.ocean111?'ocean111':s.battle.ocean110?'ocean110':s.battle.duty?.mode||(s.battle.civilianCrossing?'crossing':s.battle.bluewater?'ocean':true)),
@@ -2401,6 +2430,13 @@ const actions={
       else restoreHint()
       return write('options',prefs)
     })
+    $('replayTips').onclick=()=>{
+      const saved=tips.replay()
+      if(s&&quickPatrol)showQuickHint()
+      $('tipStatus').textContent=(s&&quickPatrol?'Tips will resume in this patrol.':'Tips will appear on your next Quick patrol.')+
+        (saved?'':' Browser storage unavailable. This tab only.')
+      $('tipStatus').scrollIntoView({block:'nearest'})
+    }
   },
   menu:()=>{
     const fromSettings=panel.open&&panel.querySelector('#volume')
@@ -2426,7 +2462,12 @@ const actions={
     // Seeking changes speed, not the portion of the current tick already seen.
     refresh()
   },
-  pause:()=>{cancelSeek();paused=!paused;refresh()},
+  pause:()=>{
+    cancelSeek()
+    paused=!paused
+    if(quickPatrol)tips.complete('pause')
+    refresh()
+  },
   rate:()=>{cancelSeek();rate=rate===32?1:rate*2;refresh()},
   convoyReport:()=>{
     const members=s.battle.convoy.members
@@ -2788,7 +2829,11 @@ const actions={
     refresh()
   },
   direct:()=>{if(manualOrders(s))return;if(s.battle.bluewater)return proposeDetour(null);order(s,'waypoint',null);refresh()},
-  chart:()=>{view(false);refresh()},
+  chart:()=>{
+    if(quickPatrol)tips.complete('chart')
+    view(false)
+    refresh()
+  },
   external:async(opening=false)=>{
     leaveStation()
     const request=seaRequest={opening:opening||!render||seaRequest?.opening}
@@ -3052,7 +3097,7 @@ document.onkeydown=e=>{
     }
     if(e.code==='Escape'&&!$('patrolDesk').hidden){e.preventDefault();desk.close();return}
     if(e.code==='KeyH'||e.code==='KeyO'){e.preventDefault();return}
-    if(e.code==='Space'&&e.target.closest('#patrolDesk, #helm button, #helm input'))return
+    if(e.code==='Space'&&e.target.closest('#dismissTips, #patrolDesk, #helm button, #helm input'))return
   }
   if(measuring&&e.code==='Escape'){e.preventDefault();endMeasure();refresh();return}
   if(e.code==='KeyY'&&!$('toggleAhead').hidden&&!e.target.closest('input,textarea,select,[contenteditable]')){

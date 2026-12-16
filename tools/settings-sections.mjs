@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
 const fixture='[103,7,204,[[0,"ocean207-2",0,"manual"],[0,"speed",0],[0,"survey","Visual"],[60,"survey","Visual"],[84,"survey","Visual"],[108,"survey","Visual"],[192,"survey","Visual"]],232933716]'
-// --baseline covers both the original dialog and the five-section menu before rebinding.
+// --baseline covers the original dialog and both five-section menus before Quick tips.
 const baseline=process.argv.includes('--baseline')
 const out=process.env.OUT||'results/settings-sections'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
@@ -85,7 +85,8 @@ try{
   const sectioned=!baseline||initial.links.length>0
   if(sectioned){
     assert.deepEqual(initial.links,sections)
-    if(!baseline)assert.deepEqual(Object.keys(initial.values.shortcuts),bindings)
+    const hasKeys=!baseline||Object.keys(initial.values.shortcuts).length>0
+    if(hasKeys)assert.deepEqual(Object.keys(initial.values.shortcuts),bindings)
     report.tabOrder=[]
     async function focusAt(id){
       const state=await p.evaluate(()=>{
@@ -99,15 +100,17 @@ try{
       assert.ok(state.ring,id+' keyboard focus')
       if(state.section)assert.equal(state.current,state.section,id)
       if(bindings.includes(id))assert.equal(state.tag,'SELECT')
-      if(sections.includes(id)||id==='resetKeys'||id==='close')assert.equal(state.tag,'BUTTON')
+      if(sections.includes(id)||['resetKeys','replayTips','close'].includes(id))assert.equal(state.tag,'BUTTON')
+      if(id==='replayTips')assert.equal(state.section,'settings-help')
     }
     for(const id of sections){
       if(id!==sections[0])await press('Tab')
       await focusAt(id)
     }
     await jump('title','controls')
-    const keys=baseline?[]:[...bindings,'resetKeys']
-    for(const id of [...keys,'assist','convoyStops','quality','followHits','statsOn','volume','muted','scale','highContrast','reduceMotion','captions','close']){
+    const keys=hasKeys?[...bindings,'resetKeys']:[]
+    const help=baseline?[]:['replayTips']
+    for(const id of [...keys,'assist','convoyStops','quality','followHits','statsOn','volume','muted','scale','highContrast','reduceMotion','captions',...help,'close']){
       await press('Tab')
       await focusAt(id)
     }

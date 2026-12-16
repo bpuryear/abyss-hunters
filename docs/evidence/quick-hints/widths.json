@@ -1,0 +1,260 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "1d3890a264c5d0cb33a0a4322b6ab42466cc61a02d5752778a76fa6cbc5b76bd",
+  "runs": [
+    {
+      "width": 800,
+      "height": 720,
+      "scale": 100,
+      "count": 22,
+      "conflict": true,
+      "clip": []
+    },
+    {
+      "width": 800,
+      "height": 720,
+      "scale": 120,
+      "count": 22,
+      "conflict": true,
+      "clip": []
+    },
+    {
+      "width": 800,
+      "height": 480,
+      "scale": 100,
+      "count": 22,
+      "conflict": true,
+      "clip": []
+    },
+    {
+      "width": 800,
+      "height": 480,
+      "scale": 120,
+      "count": 22,
+      "conflict": true,
+      "clip": []
+    },
+    {
+      "width": 960,
+      "height": 720,
+      "scale": 100,
+      "count": 22,
+      "conflict": true,
+      "clip": []
+    },
+    {
+      "width": 960,
+      "height": 720,
+      "scale": 120,
+      "count": 22,
+      "conflict": true,
+      "clip": []
+    },
+    {
+      "width": 960,
+      "height": 600,
+      "scale": 100,
+      "count": 22,
+      "conflict": true,
+      "clip": []
+    },
+    {
+      "width": 960,
+      "height": 600,
+      "scale": 120,
+      "count": 22,
+      "conflict": true,
+      "clip": []
+    },
+    {
+      "width": 1150,
+      "height": 720,
+      "scale": 100,
+      "count": 22,
+      "conflict": true,
+      "clip": []
+    },
+    {
+      "width": 1150,
+      "height": 720,
+      "scale": 120,
+      "count": 22,
+      "conflict": true,
+      "clip": []
+    },
+    {
+      "width": 1150,
+      "height": 719,
+      "scale": 100,
+      "count": 22,
+      "conflict": true,
+      "clip": []
+    },
+    {
+      "width": 1150,
+      "height": 719,
+      "scale": 120,
+      "count": 22,
+      "conflict": true,
+      "clip": []
+    },
+    {
+      "width": 1151,
+      "height": 720,
+      "scale": 100,
+      "count": 22,
+      "conflict": true,
+      "clip": []
+    },
+    {
+      "width": 1151,
+      "height": 720,
+      "scale": 120,
+      "count": 22,
+      "conflict": true,
+      "clip": []
+    },
+    {
+      "width": 1151,
+      "height": 719,
+      "scale": 100,
+      "count": 22,
+      "conflict": true,
+      "clip": []
+    },
+    {
+      "width": 1151,
+      "height": 719,
+      "scale": 120,
+      "count": 22,
+      "conflict": true,
+      "clip": []
+    },
+    {
+      "width": 1152,
+      "height": 720,
+      "scale": 100,
+      "count": 22,
+      "conflict": true,
+      "clip": []
+    },
+    {
+      "width": 1152,
+      "height": 720,
+      "scale": 120,
+      "count": 22,
+      "conflict": true,
+      "clip": []
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "count": 22,
+      "conflict": true,
+      "clip": []
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 120,
+      "count": 22,
+      "conflict": true,
+      "clip": []
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "scale": 100,
+      "count": 22,
+      "conflict": true,
+      "clip": []
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "scale": 120,
+      "count": 22,
+      "conflict": true,
+      "clip": []
+    },
+    {
+      "width": 1440,
+      "height": 720,
+      "scale": 100,
+      "count": 22,
+      "conflict": true,
+      "clip": []
+    },
+    {
+      "width": 1440,
+      "height": 720,
+      "scale": 120,
+      "count": 22,
+      "conflict": true,
+      "clip": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 100,
+      "count": 22,
+      "conflict": true,
+      "clip": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "count": 22,
+      "conflict": true,
+      "clip": []
+    },
+    {
+      "width": 1920,
+      "height": 720,
+      "scale": 100,
+      "count": 22,
+      "conflict": true,
+      "clip": []
+    },
+    {
+      "width": 1920,
+      "height": 720,
+      "scale": 120,
+      "count": 22,
+      "conflict": true,
+      "clip": []
+    },
+    {
+      "width": 1920,
+      "height": 1200,
+      "scale": 100,
+      "count": 22,
+      "conflict": true,
+      "clip": []
+    },
+    {
+      "width": 1920,
+      "height": 1200,
+      "scale": 120,
+      "count": 22,
+      "conflict": true,
+      "clip": []
+    }
+  ],
+  "errors": [],
+  "controls": [
+    "bind-pause",
+    "bind-view",
+    "bind-log",
+    "bind-rate",
+    "resetKeys",
+    "assist",
+    "convoyStops"
+  ],
+  "help": [
+    "replayTips"
+  ]
+}

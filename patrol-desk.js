@@ -1,6 +1,6 @@
 // Lend the active station its live controls. The home markers preserve
 // keyboard order when leaving a patrol for a different game mode.
-export function mountDesk(game,$,act){
+export function mountDesk(game,$,act,onOrders){
   const desk=$('patrolDesk'),body=$('deskBody'),stations=$('stationsToggle'),task=$('patrolTaskNow')
   const homes=new Map()
   let opener,filter
@@ -34,6 +34,7 @@ export function mountDesk(game,$,act){
     close(false)
     opener=button
     desk.dataset.page=name
+    if(name==='Orders')onOrders?.()
     $('deskTitle').textContent=name
     if(opener!==$('map'))opener.setAttribute('aria-expanded','true')
     const outside=game.classList.contains('exterior')
