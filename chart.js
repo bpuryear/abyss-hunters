@@ -1050,7 +1050,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
         const dx=Math.abs(Math.sin(v.heading*Math.PI/180))*half+beam
         const dy=Math.abs(Math.cos(v.heading*Math.PI/180))*half+beam
         const hit={id:v.id,x:a,y:b,heading:v.heading,half,beam}
-        const range=bluewater&&!compact&&!hull?' · '+(Math.hypot(v.x-s.x,v.y-s.y)/1000).toFixed(1)+' km':''
+        const range=selected&&bluewater&&!compact&&!hull?' · '+(Math.hypot(v.x-s.x,v.y-s.y)/1000).toFixed(1)+' km':''
         const tag=callout+(hull?' · '+unit.length+' m':s.battle.withdrawnAt==null&&v.id===s.battle.assigned?' ◆':'')+range
         hits.push(hit)
         reserve(a,b,Math.max(19,dx),Math.max(19,dy))
