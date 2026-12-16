@@ -13,7 +13,7 @@ const browser=await chromium.launch({headless:!speech,executablePath:process.env
   args:['--force-renderer-accessibility=complete','--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
 const report={baseline,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[],losses:[]}
 try{
-  for(const [width,height,scale] of speech?[[1152,720,100]]:[[960,540,120],[1280,720,100]]){
+  for(const [width,height,scale] of speech?[[1440,900,100]]:[[1280,720,120],[1440,900,100]]){
     const p=await browser.newPage({viewport:{width,height},storageState:{cookies:[],origins:[
       {origin:new URL(url).origin,localStorage:[{name:'abyss.single.1',value:raw},{name:'options',value:JSON.stringify({scale})}]}
     ]}})
