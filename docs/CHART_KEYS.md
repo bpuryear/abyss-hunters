@@ -82,3 +82,23 @@ Independent review distinguished the gold focus outline from the mint selection 
 Both [03:24 runs](evidence/chart-keys/names-after.json) selected Petrel, cancelled a change, selected Royal Viking Star and kept the selection after switching views with the list open. Closing Puffin’s report returned focus to the map. Pressing the mouse on open water, holding Enter through a repeat, cancelling and releasing the mouse left all orders unchanged. The clock stayed paused at 1×.
 
 The [running checks](evidence/chart-keys/names-live.json) used Open ocean → V and a resumed 00:00 journal from the opening patrol fixture. Tab to the map, hold Enter, press Up and wait two seconds. Both lists contained only Royal Viking Star and the three civilian reports. Focus stayed on Puffin as the clock advanced. Escape returned to the map. Enter, Tab, Enter opened Fjord’s report. This checks a fixed public roster. Focus behavior when a report expires during navigation and screen reader output remain unverified.
+
+## Keeping focus when reports change
+
+[Issue #102](https://github.com/bpuryear/abyss-hunters/issues/102) requires keyboard controls to keep focus through live updates. On e259947 the roster replaced every button when one public report expired. At 04:12, focus fell to the document body whether the player had highlighted Petrel, whose row expired, or Kelda, whose row remained. Down no longer moved to a name.
+
+The roster now matches rows by public ID. A retained button stays connected. When the focused row disappears, focus moves to Close in the station so a subsequent Enter cannot choose another contact. Outside the station, focus goes to the chart or its view switch. The latter two fallbacks have unit coverage only.
+
+[Before expiry fix](evidence/chart-keys/expiry-before.jpg) · [Kelda retains focus](evidence/chart-keys/expiry-kept.jpg) · [Close after Petrel expires](evidence/chart-keys/expiry-close.jpg)
+
+Run the [live replay](../tools/roster-focus.mjs) from a 04:06 save at 1×. The baseline uses the offline build from e259947 and records the lost focus as a failed check.
+
+```sh
+npm run build && npm run offline
+BUILD=/tmp/roster-before.html OUT=/tmp/roster-old node tools/roster-focus.mjs --baseline
+OUT=/tmp/roster-new node tools/roster-focus.mjs
+OUT=/tmp/roster-contacts node tools/roster-focus.mjs --contacts
+node --test theatre-ui-mutations.test.js watch-view.test.js
+```
+
+The [old build](evidence/chart-keys/expiry-before.json) failed both keyboard routes. In [Chart names](evidence/chart-keys/expiry-names.json), Down from Close reached Kelda. Down from the retained Kelda row reached Skeld. Escape returned to the chart. In [Stations → Contacts](evidence/chart-keys/expiry-contacts.json), the [Traffic row](evidence/chart-keys/expiry-traffic.jpg) stayed connected and focused, and the expired focus went to Close. Escape returned to Stations. All four runs checked the focus outline against the scrolling bounds, the center against the visible element, and the running clock, rate and orders. The Contacts panel still crowds adjacent text at 120% scale. Reappearance and reorder have unit coverage only.
