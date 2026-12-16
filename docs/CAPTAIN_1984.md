@@ -189,6 +189,25 @@ The schematic reuses the departure coastline. Gold marks the subject of the even
 
 Run `node --test captain-timeline.test.js`, then `npm run build`, `npm run offline` and `node tools/captain-timeline.mjs`. The [browser report](evidence/campaign-timeline/report.json) uses five saved outcomes at 1440×900 with 120% UI and 1920×1080 with 100% UI. It checks event times against the campaign packets, checks the visible and accessible dates, steps backward, seeks by keyboard, restores the review and loads the earlier return. The test uses offline Chromium with simulated saves. It does not measure human comprehension or target hardware performance.
 
+## Returning after the next departure
+
+[Roadmap’s seed 7 reproduction](https://github.com/bpuryear/abyss-hunters/pull/227#issuecomment-7779583112) failed on 3d71c53. At 86,400 seconds the first patrol was active but could no longer save. The game reached a successful return at 90,948 seconds and refused to record it. Continue still pointed to the original 18 June departure.
+
+The departure on 19 June remains available to a boat that returns at [06:00:00 UTC](evidence/late-return/1440-86400-board.jpg). At [06:00:01](evidence/late-return/1440-86401-arrival.jpg) it has passed. Wait in Faslane for the accord if it is still pending. A boat still on its first patrol hears the diversion and ceasefire at sea and can finish its return. The record uses the later of the actual return and the accord. It gives no credit for the missed departure.
+
+The seed 7 simulation starts at rest on the ferry assignment after an immediate stop order. At 24 hours, select 16 kn and adjust heading toward the selected exit every 300 simulated seconds. Lark handles the passengers. In the [timeline](evidence/late-return/1440-90948-accord.jpg), Sable is at sea at 06:45. The [service record](evidence/late-return/1440-90948-ending.jpg) shows one patrol, one return at 07:15:48, zero completed assignments and zero assists.
+
+Reproduce with the project dependencies and Chromium installed.
+
+```sh
+LATE_FIXTURES=/tmp/late-fixtures.json LATE_SEA=/tmp/late-sea.json node --test captain-late.test.js
+npm run build
+npm run offline
+FIXTURES=/tmp/late-fixtures.json SEA=/tmp/late-sea.json node tools/captain-late.mjs
+```
+
+The test restores the full simulation at 86,399, 86,400 and 86,401 seconds. A simulated quota failure leaves the previous checkpoint intact. Repeating settlement with the old checkpoint fails. The exact port boundary cases use controlled return times. The 90,948-second case runs the simulation to a win. The [browser comparison](evidence/late-return/report.json) uses a controlled clock at 1440×900 with 120% UI and 1920×1080 with 100% UI. The long case resumes [one second before arrival](evidence/late-return/1440-90948-at-sea.jpg) and compares the game’s saved result byte for byte with the simulation. This measures simulated time. A real-time endurance test remains open.
+
 ## Remaining campaign work
 
-The current conflict allows one or two patrols and has one fixed diplomatic outcome. The next departure uses a fixed overnight interval and resets the boat. North Haven itself has no selectable harbor route. The diversion uses a timed restriction without new ship models. Morrow and Lark use chart symbols only. More services, repair and supply accounting, longer campaigns, command progression, other war outcomes and loss handling remain open. A failed voyage still offers the last checkpoint. Each patrol supports saves for less than 24 simulated hours. Simultaneous cross-tab writes, recovery from a damaged slot, a real two-hour soak and target Mac performance remain unverified.
+The current conflict allows one or two patrols and has one fixed diplomatic outcome. The next departure uses a fixed overnight interval and resets the boat. North Haven itself has no selectable harbor route. The diversion uses a timed restriction without new ship models. Morrow and Lark use chart symbols only. More services, repair and supply accounting, longer campaigns, command progression, other war outcomes and loss handling remain open. A failed voyage still offers the last checkpoint. At-sea journal replay is bounded to less than 48 simulated hours on the first patrol and 24 on the second. A first return commits without replay, including after the journal limit. Simultaneous cross-tab writes, recovery from a damaged slot, a real two-hour soak and target Mac performance remain unverified.

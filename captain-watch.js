@@ -1,20 +1,23 @@
-import {diversionAt,reopenAt,eastReserved,surveySeconds,morrowSchedule,westReserved,westEnd} from './captain-calendar.js'
+import {diversionAt,reopenAt,morningTime,ceasefireAt,eastReserved,surveySeconds,morrowSchedule,westReserved,westEnd} from './captain-calendar.js'
 import {clock} from './operations.js'
 
 // A captain can help on a free patrol. The responder depends on who
 // actually reached the passenger transfer, independent of the brief.
 export function advanceCareer(s){
   const c=s.battle.career,f=c.ferry
+  const t=morningTime(s)
+  if(f&&t===1)return '19 June · 06:00 UTC. Sable is still on first patrol. The next departure has passed.'
+  if(f&&t===ceasefireAt)return 'Reykjavík accord ratified. Return to Faslane to record your patrol.'
+  if(!c.legacy){
+    if(t===diversionAt-120)return 'North Haven diversion. East exit closes 06:30–06:35 UTC. West remains available.'
+    if(t===diversionAt)return 'Diverted traffic closed East exit. Wait until 06:35 UTC or use West.'
+    if(t===reopenAt)return 'North Haven traffic clear. East exit reopened.'
+    if(t===2400)return 'Reykjavík talks resume. Joint statement expected at 06:45 UTC.'
+  }
   if(!f){
     if(c.morrowWindow){
       const event=morrowSchedule(c.survey?.at).find(e=>e.second===s.time)
       if(event)return event.title+'. '+event.detail
-    }
-    if(!c.legacy){
-      if(s.time===diversionAt-120)return 'North Haven diversion. East exit closes 06:30–06:35 UTC. West remains available.'
-      if(s.time===diversionAt)return 'Diverted traffic closed East exit. Wait until 06:35 UTC or use West.'
-      if(s.time===reopenAt)return 'North Haven traffic clear. East exit reopened.'
-      if(s.time===2400)return 'Reykjavík talks resume. Joint statement expected at 06:45 UTC.'
     }
     if(c.survey){
       const site=c.survey
@@ -59,7 +62,7 @@ export function advanceCareer(s){
 export function careerTask(s){
   const b=s.battle,c=b.career,f=c.ferry
   if(westReserved(s)&&b.traffic.diverted)return {task:'West exit closed',deadline:'Morrow · '+clock(westEnd-s.time)+' left'}
-  if(eastReserved(s)&&!b.traffic.diverted)return {task:'East exit closed',deadline:'Use West or wait '+clock(reopenAt-s.time)}
+  if(eastReserved(s)&&!b.traffic.diverted)return {task:'East exit closed',deadline:'Use West or wait '+clock(reopenAt-morningTime(s))}
   if(b.plan.seconds)return {task:'Returning via '+s.goal.name,deadline:'Hold '+b.plan.seconds+' / '+s.goal.hold+' s'}
   if(!f){
     if(c.survey){

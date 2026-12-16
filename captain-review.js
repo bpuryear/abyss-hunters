@@ -1,11 +1,11 @@
-import {ferryUpdate} from './captain-calendar.js'
+import {ferryUpdate,missedDeparture} from './captain-calendar.js'
 import {showTimeline} from './captain-timeline.js'
 
 // Both patrols depart at 06:00 UTC. A first return can fall on the next day.
 function stamp(seconds,day=18){
-  const elapsed=21600+seconds
-  const time=new Date(elapsed*1000).toISOString().slice(11,19)
-  return elapsed>=86400?(day+1)+' June '+time:time
+  const date=new Date(Date.UTC(1984,5,day,6,0,seconds))
+  const time=date.toISOString().slice(11,19)
+  return seconds>=64800?date.getUTCDate()+' '+date.toLocaleString('en-GB',{month:'long',timeZone:'UTC'})+' '+time:time
 }
 
 export function firstDuty({mission}){
@@ -141,6 +141,7 @@ export function retrospective(show,career,home){
         <p>Both delegations ratified the Reykjavík accord, ending the conflict independently of Sable’s patrols.</p>
       </section>
       ${recordBody(career)}
+      ${missedDeparture(career)?'<p class="portStay">19 June · Sable was still at sea for the 06:00 departure. No second patrol.</p>':''}
       ${career.stayed?`<p class="portStay"><b>19 June · Faslane</b> · Sable remained in port. ${portUpdate(career)}</p>`:''}
       <section class="reviewStorm">
         <h3>Elsewhere · North Haven</h3>

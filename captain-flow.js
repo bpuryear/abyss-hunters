@@ -1,4 +1,4 @@
-import {ceasefireAt,surveyOffered,morrowWindow,ferryUpdate} from './captain-calendar.js'
+import {ceasefireAt,missedDeparture,surveyOffered,morrowWindow,ferryUpdate} from './captain-calendar.js'
 import {ferryCredit,firstDuty,portUpdate,retrospective,serviceRecord} from './captain-review.js'
 import {newCaptain,loadCaptain,saveCaptain,captainKey,settleCaptain,nextCaptain,endCaptain,stayCaptain,waitCaptain} from './captain-save.js'
 import {captainForm,patrolBoard,secondBoard} from './captain-ui.js'
@@ -124,7 +124,7 @@ export function captainFlow(show,launch,button,home){
     fast.onclick=()=>listen(32)
   }
   function wait(){
-    const saved=captain.secondReport?waitCaptain(captain,expected):stayCaptain(captain,expected)
+    const saved=captain.secondReport||missedDeparture(captain)?waitCaptain(captain,expected):stayCaptain(captain,expected)
     if(!saved.ok)return portError(saved.reason)
     captain=saved.career
     expected=saved.raw
@@ -132,6 +132,7 @@ export function captainFlow(show,launch,button,home){
   }
   function port(){
     const first=captain.portReport,second=captain.secondReport
+    const late=missedDeparture(captain)
     const archived=second&&second.time>=ceasefireAt
     const passengers=ferryCredit(first)
     const sailing=!first.reliefAvailable?'Lark unavailable from departure. Supplies at West Pier on 19 June at 06:00 UTC.'+
@@ -144,11 +145,11 @@ export function captainFlow(show,launch,button,home){
     show('HMS Sable · Patrol '+(second?2:1),
       '<p>'+(second?assignment(captain):'At departure · '+firstDuty(first))+'<br>Faslane · '+date(captain,(second??first).time)+'</p><p><b>'+(delivery||passengers)+'</b></p><p>'+
       (ferryUpdate(captain)?ferryUpdate(captain)+'</p><p>':'')+
-      (second?(archived?'Archived patrol · This return predates the accord update.':'Reykjavík talks continue. A joint statement is due at 06:45 UTC.'):sailing)+'</p><p>'+storm+'</p>'+
-      (second?(archived?'':'<button id="waitAccord">Wait for the 06:45 report</button>'):'<button id="reviewOrders">Review orders</button>')+
+      (late?'Still at sea for the 19 June 06:00 departure. No further sailing before the accord.':second?(archived?'Archived patrol · This return predates the accord update.':'Reykjavík talks continue. A joint statement is due at 06:45 UTC.'):sailing)+'</p><p>'+storm+'</p>'+
+      (second||late?(archived?'':'<button id="waitAccord">Wait for the 06:45 report</button>'):'<button id="reviewOrders">Review orders</button>')+
       '<button id="serviceRecord">Service record</button>'+button('home','Title screen'),'')
-    if(second&&!archived)document.getElementById('waitAccord').onclick=wait
-    if(!second)document.getElementById('reviewOrders').onclick=()=>secondBoard(show,captain,sailAgain,port,wait)
+    if((second||late)&&!archived)document.getElementById('waitAccord').onclick=wait
+    if(!second&&!late)document.getElementById('reviewOrders').onclick=()=>secondBoard(show,captain,sailAgain,port,wait)
     document.getElementById('serviceRecord').onclick=()=>serviceRecord(show,captain,port)
   }
   function result(s){
@@ -158,6 +159,7 @@ export function captainFlow(show,launch,button,home){
     if(!saved.ok)return portError(saved.reason)
     captain=saved.career
     expected=saved.raw
+    if(captain.ending)return retrospective(show,captain,home)
     port()
   }
   return {create,resume,refresh,pause,save,result,record}

@@ -1,7 +1,6 @@
-import {ceasefireAt,diversionAt,reopenAt,morrowWindow,morrowSchedule,westStart,westEnd} from './captain-calendar.js'
+import {ceasefireAt,nextMorning as tomorrow,diversionAt,reopenAt,morrowWindow,morrowSchedule,westStart,westEnd} from './captain-calendar.js'
 import {campaignExits,chartCoast} from './captain-ui.js'
 
-const tomorrow=86400
 const storm=1200
 
 // Seconds since 18 June at 06:00. Reports preserve outcomes but no track or return exit.
@@ -37,7 +36,10 @@ export function campaignHistory({ending,portReport:first,secondReport:second,mis
   const mail=events.includes('lark-sailing'),pier=events.includes('west-pier-replacement')
   if(mail)add(tomorrow,'Lark','Island mail sailed','Lark left with the island mail.','Lark')
   if(pier)add(tomorrow,'West Pier','Supplies ready','The pier offered a replacement pickup until 06:20 UTC.','West Pier')
-  if(stayed){
+  const late=first.time>tomorrow
+  if(late){
+    add(tomorrow,ship,'Still on first patrol','Sable was still at sea. The 06:00 departure passed.','West Sound')
+  }else if(stayed){
     add(tomorrow,ship,'Stayed at Faslane','You remained in port for the morning report.','Faslane')
   }else if(mission==='survey'){
     add(tomorrow,ship,'Second departure','Morrow needed local weather after the storm. You accepted the Linden survey.','Linden Roads')
@@ -58,11 +60,11 @@ export function campaignHistory({ending,portReport:first,secondReport:second,mis
       second.collectedAt===null?'You returned without the '+cargo+'.':'You delivered the '+cargo+'.','Faslane')
   }
   if(service)for(const e of morrowSchedule(ending.reportedAt))add(tomorrow+e.second,'Morrow',e.title,e.detail,e.place)
-  const atClosure=stayed||second?.time<=diversionAt?'Sable was in Faslane.':'Sable was at sea.'
+  const atClosure=stayed||second?.time<=diversionAt||late&&first.time<=tomorrow+diversionAt?'Sable was in Faslane.':'Sable was at sea.'
   add(tomorrow+diversionAt,world,'East exit closed',
     'Diverted traffic from North Haven closed East for five minutes. West kept its usual traffic rules. '+atClosure,'East')
   add(tomorrow+reopenAt,world,'East exit reopened','The diversion ended. Normal traffic rules resumed at East.','East')
-  add(tomorrow+ceasefireAt,world,'Reykjavík accord','Both delegations ratified the ceasefire. '+(ending.location==='port'?
+  add(tomorrow+ceasefireAt,world,'Reykjavík accord','Both delegations ratified the ceasefire. '+(ending.location==='port'&&first.time<=tomorrow+ceasefireAt?
     'Sable was in Faslane.':ending.collectedAt!=null?'Sable was at sea with undelivered cargo.':'Sable was still at sea.'))
   return history.sort((a,b)=>a.second-b.second)
 }

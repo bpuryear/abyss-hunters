@@ -1,0 +1,384 @@
+{
+  "browser": "156.0.8078.79",
+  "sha256": "2a97d3be8daa813b35c98e6197edb61f3fad81f64e40865c2daea7798d8a32b0",
+  "fixtures": {
+    "86399": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"ferry\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-19T05:59:59Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"Lark\",\"at\":900,\"time\":86399,\"reliefAvailable\":true}},\"journal\":null,\"check\":3207901018}",
+    "86400": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"ferry\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-19T06:00:00Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"Lark\",\"at\":900,\"time\":86400,\"reliefAvailable\":true}},\"journal\":null,\"check\":2518949378}",
+    "86401": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"ferry\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-19T06:00:01Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"west-pier-replacement\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"Lark\",\"at\":900,\"time\":86401,\"reliefAvailable\":true}},\"journal\":null,\"check\":959990590}",
+    "89099": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"ferry\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-19T06:44:59Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"west-pier-replacement\",\"north-haven-closed\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"Lark\",\"at\":900,\"time\":89099,\"reliefAvailable\":true}},\"journal\":null,\"check\":253743503}",
+    "89100": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"ferry\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-19T06:45:00Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"west-pier-replacement\",\"north-haven-closed\",\"north-haven-diversion\",\"ceasefire\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"Lark\",\"at\":900,\"time\":89100,\"reliefAvailable\":true},\"ending\":{\"location\":\"port\",\"collectedAt\":null}},\"journal\":null,\"check\":2343749022}",
+    "89101": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"ferry\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-19T06:45:01Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"west-pier-replacement\",\"north-haven-closed\",\"north-haven-diversion\",\"ceasefire\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"Lark\",\"at\":900,\"time\":89101,\"reliefAvailable\":true},\"ending\":{\"location\":\"port\",\"collectedAt\":null}},\"journal\":null,\"check\":1784994262}",
+    "90948": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"ferry\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-19T07:15:48Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"west-pier-replacement\",\"north-haven-closed\",\"north-haven-diversion\",\"ceasefire\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"Lark\",\"at\":900,\"time\":90948,\"reliefAvailable\":true},\"ending\":{\"location\":\"port\",\"collectedAt\":null}},\"journal\":null,\"check\":803215316}",
+    "172801": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"ferry\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-20T06:00:01Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\",\"west-pier-replacement\",\"north-haven-closed\",\"north-haven-diversion\",\"ceasefire\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"Lark\",\"at\":900,\"time\":172801,\"reliefAvailable\":true},\"ending\":{\"location\":\"port\",\"collectedAt\":null}},\"journal\":null,\"check\":3535796049}"
+  },
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "time": 86400,
+      "arrival": "HMS Sable · Patrol 1\n\nAt departure · Ferry request accepted\nFaslane · 19 June 1984 at 06:00:00 UTC\n\nTransfer missed. Lark took Morrow’s passengers.\n\nLark cancelled its supply run to cover the ferry. Cargo awaits pickup at West Pier.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nReview ordersService recordTitle screen",
+      "service": "Commander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n24 h in command\n\n1 patrol · 1 return\n\nAssignments completed\n0 of 1\nFree patrol assists\n0\nTime at sea\n24 h\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:15:00 passengers boarded Lark · 19 June 06:00:00 return\n\nTransfer missed. Lark took Morrow’s passengers. Lark cancelled her supply run.\n\nAssignment incomplete · 24 h at sea\n\nBack to port",
+      "board": "Commander Sam Reid\nRoyal Navy · HMS Sable\nReturn to report\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nWest Pier · Pickup\nHMS Sable\nNorth Haven\nCLOSED\nN\nSCHEMATIC · NOT TO SCALE\n19 June 1984 · 06:00 UTC\n\n18 June · Lark covered the ferry, cancelling its supply run.\n\n18 June 06:20 · Storm closed North Haven through Thursday.\n\n19 June 06:00 · Supplies await pickup at West Pier.\n\nPREVIEW ORDERS\nPier supplies\nFree patrol\nCollect by 06:20 UTC\nCome within 400 m of West Pier to collect stranded supplies. Return via either exit to deliver them. West selected. Hold 12 s at the selected exit.\n\nWest Pier lies 1 km west and 2.5 km north of your starting point.\n\nTotal patrol · 15–35 min · East exit 6.7 km, West 8.1 km. Start paused. Q compares exits. Esc to save.\n\nEast exit closed · 06:30–06:35 UTC\nNorth Haven traffic diverts through East. Wait or use West.\n\nAccept pier supplies and sail\nStay in port",
+      "radio": "Faslane · Radio watch\n\n19 June 1984 · 06:44:55 UTC\n\nHMS Sable remained in port. The West Pier pickup window closed at 06:20.\n\nNorth Haven traffic cleared East at 06:35. Both delegations will report from Reykjavík at 06:45.\n\nListen at 1×Listen at 32×Title screen",
+      "ending": "Norwegian Sea · 19 June 1984 · 06:45 UTC\n\nBoth delegations ratified the Reykjavík accord, ending the conflict independently of Sable’s patrols.\n\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n24 h 45 min in command\n\n1 patrol · 1 return\n\nAssignments completed\n0 of 1\nFree patrol assists\n0\nTime at sea\n24 h\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:15:00 passengers boarded Lark · 19 June 06:00:00 return\n\nTransfer missed. Lark took Morrow’s passengers. Lark cancelled her supply run.\n\nAssignment incomplete · 24 h at sea\n\n19 June · Faslane · Sable remained in port. The West Pier pickup window closed at 06:20.\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nTitle screen",
+      "events": [
+        {
+          "second": 0,
+          "title": "First departure",
+          "text": "North Haven\nWest exit\nEast · Normal\nMorrow\n↓ Faslane\nSCHEMATIC · FOCUS Morrow\n1 / 9 · HMS Sable\n18 June · 06:00:00 UTC\nFirst departure\n\nYou accepted Morrow’s request to take passengers home."
+        },
+        {
+          "second": 900,
+          "title": "Lark covered the ferry",
+          "text": "North Haven\nWest exit\nEast · Normal\nMorrow\n↓ Faslane\nSCHEMATIC · FOCUS Morrow\n2 / 9 · Lark\n18 June · 06:15:00 UTC\nLark covered the ferry\n\nLark took Morrow’s passengers and cancelled her supply run."
+        },
+        {
+          "second": 1200,
+          "title": "Storm at North Haven",
+          "text": "North Haven closed\nWest exit\nEast · Normal\n↓ Faslane\nSCHEMATIC · FOCUS North Haven\n3 / 9 · Elsewhere\n18 June · 06:20:00 UTC\nStorm at North Haven\n\nThe storm closed the harbor. Traffic would have to divert."
+        },
+        {
+          "second": 86400,
+          "title": "Return to Faslane",
+          "text": "North Haven closed\nWest exit\nEast · Normal\n↓ Faslane\nSCHEMATIC · FOCUS Faslane\n4 / 9 · HMS Sable\n19 June · 06:00:00 UTC\nReturn to Faslane\n\nSable returned without passengers. Lark handled the transfer."
+        },
+        {
+          "second": 86400,
+          "title": "Supplies ready",
+          "text": "North Haven closed\nWest exit\nEast · Normal\nWest Pier\n↓ Faslane\nSCHEMATIC · FOCUS West Pier\n5 / 9 · West Pier\n19 June · 06:00:00 UTC\nSupplies ready\n\nThe pier offered a replacement pickup until 06:20 UTC."
+        },
+        {
+          "second": 86400,
+          "title": "Stayed at Faslane",
+          "text": "North Haven closed\nWest exit\nEast · Normal\n↓ Faslane\nSCHEMATIC · FOCUS Faslane\n6 / 9 · HMS Sable\n19 June · 06:00:00 UTC\nStayed at Faslane\n\nYou remained in port for the morning report."
+        },
+        {
+          "second": 88200,
+          "title": "East exit closed",
+          "text": "North Haven closed\nWest exit\nEast · Closed\n↓ Faslane\nSCHEMATIC · FOCUS East exit\n7 / 9 · Elsewhere\n19 June · 06:30:00 UTC\nEast exit closed\n\nDiverted traffic from North Haven closed East for five minutes. West kept its usual traffic rules. Sable was in Faslane."
+        },
+        {
+          "second": 88500,
+          "title": "East exit reopened",
+          "text": "North Haven closed\nWest exit\nEast · Normal\n↓ Faslane\nSCHEMATIC · FOCUS East exit\n8 / 9 · Elsewhere\n19 June · 06:35:00 UTC\nEast exit reopened\n\nThe diversion ended. Normal traffic rules resumed at East."
+        },
+        {
+          "second": 89100,
+          "title": "Reykjavík accord",
+          "text": "North Haven closed\nWest exit\nEast · Normal\n↓ Faslane\nSCHEMATIC · REGIONAL EVENT\n9 / 9 · Elsewhere\n19 June · 06:45:00 UTC\nReykjavík accord\n\nBoth delegations ratified the ceasefire. Sable was in Faslane."
+        }
+      ],
+      "reload": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "time": 86401,
+      "arrival": "HMS Sable · Patrol 1\n\nAt departure · Ferry request accepted\nFaslane · 19 June 1984 at 06:00:01 UTC\n\nTransfer missed. Lark took Morrow’s passengers.\n\nStill at sea for the 19 June 06:00 departure. No further sailing before the accord.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nWait for the 06:45 reportService recordTitle screen",
+      "service": "Commander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n24 h 1 s in command\n\n1 patrol · 1 return\n\nAssignments completed\n0 of 1\nFree patrol assists\n0\nTime at sea\n24 h 1 s\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:15:00 passengers boarded Lark · 19 June 06:00:01 return\n\nTransfer missed. Lark took Morrow’s passengers. Lark cancelled her supply run.\n\nAssignment incomplete · 24 h 1 s at sea\n\nBack to port",
+      "radio": "Faslane · Radio watch\n\n19 June 1984 · 06:44:55 UTC\n\nNorth Haven traffic cleared East at 06:35. Both delegations will report from Reykjavík at 06:45.\n\nListen at 1×Listen at 32×Title screen",
+      "ending": "Norwegian Sea · 19 June 1984 · 06:45 UTC\n\nBoth delegations ratified the Reykjavík accord, ending the conflict independently of Sable’s patrols.\n\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n24 h 45 min in command\n\n1 patrol · 1 return\n\nAssignments completed\n0 of 1\nFree patrol assists\n0\nTime at sea\n24 h 1 s\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:15:00 passengers boarded Lark · 19 June 06:00:01 return\n\nTransfer missed. Lark took Morrow’s passengers. Lark cancelled her supply run.\n\nAssignment incomplete · 24 h 1 s at sea\n\n19 June · Sable was still at sea for the 06:00 departure. No second patrol.\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nTitle screen",
+      "events": [
+        {
+          "second": 0,
+          "title": "First departure",
+          "text": "North Haven\nWest exit\nEast · Normal\nMorrow\n↓ Faslane\nSCHEMATIC · FOCUS Morrow\n1 / 9 · HMS Sable\n18 June · 06:00:00 UTC\nFirst departure\n\nYou accepted Morrow’s request to take passengers home."
+        },
+        {
+          "second": 900,
+          "title": "Lark covered the ferry",
+          "text": "North Haven\nWest exit\nEast · Normal\nMorrow\n↓ Faslane\nSCHEMATIC · FOCUS Morrow\n2 / 9 · Lark\n18 June · 06:15:00 UTC\nLark covered the ferry\n\nLark took Morrow’s passengers and cancelled her supply run."
+        },
+        {
+          "second": 1200,
+          "title": "Storm at North Haven",
+          "text": "North Haven closed\nWest exit\nEast · Normal\n↓ Faslane\nSCHEMATIC · FOCUS North Haven\n3 / 9 · Elsewhere\n18 June · 06:20:00 UTC\nStorm at North Haven\n\nThe storm closed the harbor. Traffic would have to divert."
+        },
+        {
+          "second": 86400,
+          "title": "Supplies ready",
+          "text": "North Haven closed\nWest exit\nEast · Normal\nWest Pier\n↓ Faslane\nSCHEMATIC · FOCUS West Pier\n4 / 9 · West Pier\n19 June · 06:00:00 UTC\nSupplies ready\n\nThe pier offered a replacement pickup until 06:20 UTC."
+        },
+        {
+          "second": 86400,
+          "title": "Still on first patrol",
+          "text": "North Haven closed\nWest exit\nEast · Normal\nWest Sound\n↓ Faslane\nSCHEMATIC · FOCUS West Sound\n5 / 9 · HMS Sable\n19 June · 06:00:00 UTC\nStill on first patrol\n\nSable was still at sea. The 06:00 departure passed."
+        },
+        {
+          "second": 86401,
+          "title": "Return to Faslane",
+          "text": "North Haven closed\nWest exit\nEast · Normal\n↓ Faslane\nSCHEMATIC · FOCUS Faslane\n6 / 9 · HMS Sable\n19 June · 06:00:01 UTC\nReturn to Faslane\n\nSable returned without passengers. Lark handled the transfer."
+        },
+        {
+          "second": 88200,
+          "title": "East exit closed",
+          "text": "North Haven closed\nWest exit\nEast · Closed\n↓ Faslane\nSCHEMATIC · FOCUS East exit\n7 / 9 · Elsewhere\n19 June · 06:30:00 UTC\nEast exit closed\n\nDiverted traffic from North Haven closed East for five minutes. West kept its usual traffic rules. Sable was in Faslane."
+        },
+        {
+          "second": 88500,
+          "title": "East exit reopened",
+          "text": "North Haven closed\nWest exit\nEast · Normal\n↓ Faslane\nSCHEMATIC · FOCUS East exit\n8 / 9 · Elsewhere\n19 June · 06:35:00 UTC\nEast exit reopened\n\nThe diversion ended. Normal traffic rules resumed at East."
+        },
+        {
+          "second": 89100,
+          "title": "Reykjavík accord",
+          "text": "North Haven closed\nWest exit\nEast · Normal\n↓ Faslane\nSCHEMATIC · REGIONAL EVENT\n9 / 9 · Elsewhere\n19 June · 06:45:00 UTC\nReykjavík accord\n\nBoth delegations ratified the ceasefire. Sable was in Faslane."
+        }
+      ],
+      "reload": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "time": 90948,
+      "atSea": {
+        "clock": "1515:47",
+        "helm": [
+          186,
+          16,
+          38
+        ],
+        "task": "Returning via East exit\nHold 11 / 12 s"
+      },
+      "liveReturn": true,
+      "arrival": "Ceasefire\nNorwegian Sea · 19 June 1984 · 06:45 UTC\n\nBoth delegations ratified the Reykjavík accord, ending the conflict independently of Sable’s patrols.\n\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n25 h 15 min 48 s in command\n\n1 patrol · 1 return\n\nAssignments completed\n0 of 1\nFree patrol assists\n0\nTime at sea\n25 h 15 min 48 s\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:15:00 passengers boarded Lark · 19 June 07:15:48 return\n\nTransfer missed. Lark took Morrow’s passengers. Lark cancelled her supply run.\n\nAssignment incomplete · 25 h 15 min 48 s at sea\n\n19 June · Sable was still at sea for the 06:00 departure. No second patrol.\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nTitle screen",
+      "ending": "Norwegian Sea · 19 June 1984 · 06:45 UTC\n\nBoth delegations ratified the Reykjavík accord, ending the conflict independently of Sable’s patrols.\n\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n25 h 15 min 48 s in command\n\n1 patrol · 1 return\n\nAssignments completed\n0 of 1\nFree patrol assists\n0\nTime at sea\n25 h 15 min 48 s\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:15:00 passengers boarded Lark · 19 June 07:15:48 return\n\nTransfer missed. Lark took Morrow’s passengers. Lark cancelled her supply run.\n\nAssignment incomplete · 25 h 15 min 48 s at sea\n\n19 June · Sable was still at sea for the 06:00 departure. No second patrol.\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nTitle screen",
+      "events": [
+        {
+          "second": 0,
+          "title": "First departure",
+          "text": "North Haven\nWest exit\nEast · Normal\nMorrow\n↓ Faslane\nSCHEMATIC · FOCUS Morrow\n1 / 9 · HMS Sable\n18 June · 06:00:00 UTC\nFirst departure\n\nYou accepted Morrow’s request to take passengers home."
+        },
+        {
+          "second": 900,
+          "title": "Lark covered the ferry",
+          "text": "North Haven\nWest exit\nEast · Normal\nMorrow\n↓ Faslane\nSCHEMATIC · FOCUS Morrow\n2 / 9 · Lark\n18 June · 06:15:00 UTC\nLark covered the ferry\n\nLark took Morrow’s passengers and cancelled her supply run."
+        },
+        {
+          "second": 1200,
+          "title": "Storm at North Haven",
+          "text": "North Haven closed\nWest exit\nEast · Normal\n↓ Faslane\nSCHEMATIC · FOCUS North Haven\n3 / 9 · Elsewhere\n18 June · 06:20:00 UTC\nStorm at North Haven\n\nThe storm closed the harbor. Traffic would have to divert."
+        },
+        {
+          "second": 86400,
+          "title": "Supplies ready",
+          "text": "North Haven closed\nWest exit\nEast · Normal\nWest Pier\n↓ Faslane\nSCHEMATIC · FOCUS West Pier\n4 / 9 · West Pier\n19 June · 06:00:00 UTC\nSupplies ready\n\nThe pier offered a replacement pickup until 06:20 UTC."
+        },
+        {
+          "second": 86400,
+          "title": "Still on first patrol",
+          "text": "North Haven closed\nWest exit\nEast · Normal\nWest Sound\n↓ Faslane\nSCHEMATIC · FOCUS West Sound\n5 / 9 · HMS Sable\n19 June · 06:00:00 UTC\nStill on first patrol\n\nSable was still at sea. The 06:00 departure passed."
+        },
+        {
+          "second": 88200,
+          "title": "East exit closed",
+          "text": "North Haven closed\nWest exit\nEast · Closed\n↓ Faslane\nSCHEMATIC · FOCUS East exit\n6 / 9 · Elsewhere\n19 June · 06:30:00 UTC\nEast exit closed\n\nDiverted traffic from North Haven closed East for five minutes. West kept its usual traffic rules. Sable was at sea."
+        },
+        {
+          "second": 88500,
+          "title": "East exit reopened",
+          "text": "North Haven closed\nWest exit\nEast · Normal\n↓ Faslane\nSCHEMATIC · FOCUS East exit\n7 / 9 · Elsewhere\n19 June · 06:35:00 UTC\nEast exit reopened\n\nThe diversion ended. Normal traffic rules resumed at East."
+        },
+        {
+          "second": 89100,
+          "title": "Reykjavík accord",
+          "text": "North Haven closed\nWest exit\nEast · Normal\n↓ Faslane\nSCHEMATIC · REGIONAL EVENT\n8 / 9 · Elsewhere\n19 June · 06:45:00 UTC\nReykjavík accord\n\nBoth delegations ratified the ceasefire. Sable was still at sea."
+        },
+        {
+          "second": 90948,
+          "title": "Return to Faslane",
+          "text": "North Haven closed\nWest exit\nEast · Normal\n↓ Faslane\nSCHEMATIC · FOCUS Faslane\n9 / 9 · HMS Sable\n19 June · 07:15:48 UTC\nReturn to Faslane\n\nSable returned without passengers. Lark handled the transfer."
+        }
+      ],
+      "reload": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "time": 86400,
+      "arrival": "HMS Sable · Patrol 1\n\nAt departure · Ferry request accepted\nFaslane · 19 June 1984 at 06:00:00 UTC\n\nTransfer missed. Lark took Morrow’s passengers.\n\nLark cancelled its supply run to cover the ferry. Cargo awaits pickup at West Pier.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nReview ordersService recordTitle screen",
+      "service": "Commander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n24 h in command\n\n1 patrol · 1 return\n\nAssignments completed\n0 of 1\nFree patrol assists\n0\nTime at sea\n24 h\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:15:00 passengers boarded Lark · 19 June 06:00:00 return\n\nTransfer missed. Lark took Morrow’s passengers. Lark cancelled her supply run.\n\nAssignment incomplete · 24 h at sea\n\nBack to port",
+      "board": "Commander Sam Reid\nRoyal Navy · HMS Sable\nReturn to report\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nWest Pier · Pickup\nHMS Sable\nNorth Haven\nCLOSED\nN\nSCHEMATIC · NOT TO SCALE\n19 June 1984 · 06:00 UTC\n\n18 June · Lark covered the ferry, cancelling its supply run.\n\n18 June 06:20 · Storm closed North Haven through Thursday.\n\n19 June 06:00 · Supplies await pickup at West Pier.\n\nPREVIEW ORDERS\nPier supplies\nFree patrol\nCollect by 06:20 UTC\nCome within 400 m of West Pier to collect stranded supplies. Return via either exit to deliver them. West selected. Hold 12 s at the selected exit.\n\nWest Pier lies 1 km west and 2.5 km north of your starting point.\n\nTotal patrol · 15–35 min · East exit 6.7 km, West 8.1 km. Start paused. Q compares exits. Esc to save.\n\nEast exit closed · 06:30–06:35 UTC\nNorth Haven traffic diverts through East. Wait or use West.\n\nAccept pier supplies and sail\nStay in port",
+      "radio": "Faslane · Radio watch\n\n19 June 1984 · 06:44:55 UTC\n\nHMS Sable remained in port. The West Pier pickup window closed at 06:20.\n\nNorth Haven traffic cleared East at 06:35. Both delegations will report from Reykjavík at 06:45.\n\nListen at 1×Listen at 32×Title screen",
+      "ending": "Norwegian Sea · 19 June 1984 · 06:45 UTC\n\nBoth delegations ratified the Reykjavík accord, ending the conflict independently of Sable’s patrols.\n\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n24 h 45 min in command\n\n1 patrol · 1 return\n\nAssignments completed\n0 of 1\nFree patrol assists\n0\nTime at sea\n24 h\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:15:00 passengers boarded Lark · 19 June 06:00:00 return\n\nTransfer missed. Lark took Morrow’s passengers. Lark cancelled her supply run.\n\nAssignment incomplete · 24 h at sea\n\n19 June · Faslane · Sable remained in port. The West Pier pickup window closed at 06:20.\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nTitle screen",
+      "events": [
+        {
+          "second": 0,
+          "title": "First departure",
+          "text": "North Haven\nWest exit\nEast · Normal\nMorrow\n↓ Faslane\nSCHEMATIC · FOCUS Morrow\n1 / 9 · HMS Sable\n18 June · 06:00:00 UTC\nFirst departure\n\nYou accepted Morrow’s request to take passengers home."
+        },
+        {
+          "second": 900,
+          "title": "Lark covered the ferry",
+          "text": "North Haven\nWest exit\nEast · Normal\nMorrow\n↓ Faslane\nSCHEMATIC · FOCUS Morrow\n2 / 9 · Lark\n18 June · 06:15:00 UTC\nLark covered the ferry\n\nLark took Morrow’s passengers and cancelled her supply run."
+        },
+        {
+          "second": 1200,
+          "title": "Storm at North Haven",
+          "text": "North Haven closed\nWest exit\nEast · Normal\n↓ Faslane\nSCHEMATIC · FOCUS North Haven\n3 / 9 · Elsewhere\n18 June · 06:20:00 UTC\nStorm at North Haven\n\nThe storm closed the harbor. Traffic would have to divert."
+        },
+        {
+          "second": 86400,
+          "title": "Return to Faslane",
+          "text": "North Haven closed\nWest exit\nEast · Normal\n↓ Faslane\nSCHEMATIC · FOCUS Faslane\n4 / 9 · HMS Sable\n19 June · 06:00:00 UTC\nReturn to Faslane\n\nSable returned without passengers. Lark handled the transfer."
+        },
+        {
+          "second": 86400,
+          "title": "Supplies ready",
+          "text": "North Haven closed\nWest exit\nEast · Normal\nWest Pier\n↓ Faslane\nSCHEMATIC · FOCUS West Pier\n5 / 9 · West Pier\n19 June · 06:00:00 UTC\nSupplies ready\n\nThe pier offered a replacement pickup until 06:20 UTC."
+        },
+        {
+          "second": 86400,
+          "title": "Stayed at Faslane",
+          "text": "North Haven closed\nWest exit\nEast · Normal\n↓ Faslane\nSCHEMATIC · FOCUS Faslane\n6 / 9 · HMS Sable\n19 June · 06:00:00 UTC\nStayed at Faslane\n\nYou remained in port for the morning report."
+        },
+        {
+          "second": 88200,
+          "title": "East exit closed",
+          "text": "North Haven closed\nWest exit\nEast · Closed\n↓ Faslane\nSCHEMATIC · FOCUS East exit\n7 / 9 · Elsewhere\n19 June · 06:30:00 UTC\nEast exit closed\n\nDiverted traffic from North Haven closed East for five minutes. West kept its usual traffic rules. Sable was in Faslane."
+        },
+        {
+          "second": 88500,
+          "title": "East exit reopened",
+          "text": "North Haven closed\nWest exit\nEast · Normal\n↓ Faslane\nSCHEMATIC · FOCUS East exit\n8 / 9 · Elsewhere\n19 June · 06:35:00 UTC\nEast exit reopened\n\nThe diversion ended. Normal traffic rules resumed at East."
+        },
+        {
+          "second": 89100,
+          "title": "Reykjavík accord",
+          "text": "North Haven closed\nWest exit\nEast · Normal\n↓ Faslane\nSCHEMATIC · REGIONAL EVENT\n9 / 9 · Elsewhere\n19 June · 06:45:00 UTC\nReykjavík accord\n\nBoth delegations ratified the ceasefire. Sable was in Faslane."
+        }
+      ],
+      "reload": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "time": 86401,
+      "arrival": "HMS Sable · Patrol 1\n\nAt departure · Ferry request accepted\nFaslane · 19 June 1984 at 06:00:01 UTC\n\nTransfer missed. Lark took Morrow’s passengers.\n\nStill at sea for the 19 June 06:00 departure. No further sailing before the accord.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nWait for the 06:45 reportService recordTitle screen",
+      "service": "Commander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n24 h 1 s in command\n\n1 patrol · 1 return\n\nAssignments completed\n0 of 1\nFree patrol assists\n0\nTime at sea\n24 h 1 s\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:15:00 passengers boarded Lark · 19 June 06:00:01 return\n\nTransfer missed. Lark took Morrow’s passengers. Lark cancelled her supply run.\n\nAssignment incomplete · 24 h 1 s at sea\n\nBack to port",
+      "radio": "Faslane · Radio watch\n\n19 June 1984 · 06:44:55 UTC\n\nNorth Haven traffic cleared East at 06:35. Both delegations will report from Reykjavík at 06:45.\n\nListen at 1×Listen at 32×Title screen",
+      "ending": "Norwegian Sea · 19 June 1984 · 06:45 UTC\n\nBoth delegations ratified the Reykjavík accord, ending the conflict independently of Sable’s patrols.\n\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n24 h 45 min in command\n\n1 patrol · 1 return\n\nAssignments completed\n0 of 1\nFree patrol assists\n0\nTime at sea\n24 h 1 s\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:15:00 passengers boarded Lark · 19 June 06:00:01 return\n\nTransfer missed. Lark took Morrow’s passengers. Lark cancelled her supply run.\n\nAssignment incomplete · 24 h 1 s at sea\n\n19 June · Sable was still at sea for the 06:00 departure. No second patrol.\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nTitle screen",
+      "events": [
+        {
+          "second": 0,
+          "title": "First departure",
+          "text": "North Haven\nWest exit\nEast · Normal\nMorrow\n↓ Faslane\nSCHEMATIC · FOCUS Morrow\n1 / 9 · HMS Sable\n18 June · 06:00:00 UTC\nFirst departure\n\nYou accepted Morrow’s request to take passengers home."
+        },
+        {
+          "second": 900,
+          "title": "Lark covered the ferry",
+          "text": "North Haven\nWest exit\nEast · Normal\nMorrow\n↓ Faslane\nSCHEMATIC · FOCUS Morrow\n2 / 9 · Lark\n18 June · 06:15:00 UTC\nLark covered the ferry\n\nLark took Morrow’s passengers and cancelled her supply run."
+        },
+        {
+          "second": 1200,
+          "title": "Storm at North Haven",
+          "text": "North Haven closed\nWest exit\nEast · Normal\n↓ Faslane\nSCHEMATIC · FOCUS North Haven\n3 / 9 · Elsewhere\n18 June · 06:20:00 UTC\nStorm at North Haven\n\nThe storm closed the harbor. Traffic would have to divert."
+        },
+        {
+          "second": 86400,
+          "title": "Supplies ready",
+          "text": "North Haven closed\nWest exit\nEast · Normal\nWest Pier\n↓ Faslane\nSCHEMATIC · FOCUS West Pier\n4 / 9 · West Pier\n19 June · 06:00:00 UTC\nSupplies ready\n\nThe pier offered a replacement pickup until 06:20 UTC."
+        },
+        {
+          "second": 86400,
+          "title": "Still on first patrol",
+          "text": "North Haven closed\nWest exit\nEast · Normal\nWest Sound\n↓ Faslane\nSCHEMATIC · FOCUS West Sound\n5 / 9 · HMS Sable\n19 June · 06:00:00 UTC\nStill on first patrol\n\nSable was still at sea. The 06:00 departure passed."
+        },
+        {
+          "second": 86401,
+          "title": "Return to Faslane",
+          "text": "North Haven closed\nWest exit\nEast · Normal\n↓ Faslane\nSCHEMATIC · FOCUS Faslane\n6 / 9 · HMS Sable\n19 June · 06:00:01 UTC\nReturn to Faslane\n\nSable returned without passengers. Lark handled the transfer."
+        },
+        {
+          "second": 88200,
+          "title": "East exit closed",
+          "text": "North Haven closed\nWest exit\nEast · Closed\n↓ Faslane\nSCHEMATIC · FOCUS East exit\n7 / 9 · Elsewhere\n19 June · 06:30:00 UTC\nEast exit closed\n\nDiverted traffic from North Haven closed East for five minutes. West kept its usual traffic rules. Sable was in Faslane."
+        },
+        {
+          "second": 88500,
+          "title": "East exit reopened",
+          "text": "North Haven closed\nWest exit\nEast · Normal\n↓ Faslane\nSCHEMATIC · FOCUS East exit\n8 / 9 · Elsewhere\n19 June · 06:35:00 UTC\nEast exit reopened\n\nThe diversion ended. Normal traffic rules resumed at East."
+        },
+        {
+          "second": 89100,
+          "title": "Reykjavík accord",
+          "text": "North Haven closed\nWest exit\nEast · Normal\n↓ Faslane\nSCHEMATIC · REGIONAL EVENT\n9 / 9 · Elsewhere\n19 June · 06:45:00 UTC\nReykjavík accord\n\nBoth delegations ratified the ceasefire. Sable was in Faslane."
+        }
+      ],
+      "reload": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "time": 90948,
+      "atSea": {
+        "clock": "1515:47",
+        "helm": [
+          186,
+          16,
+          38
+        ],
+        "task": "Returning via East exit\nHold 11 / 12 s"
+      },
+      "liveReturn": true,
+      "arrival": "Ceasefire\nNorwegian Sea · 19 June 1984 · 06:45 UTC\n\nBoth delegations ratified the Reykjavík accord, ending the conflict independently of Sable’s patrols.\n\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n25 h 15 min 48 s in command\n\n1 patrol · 1 return\n\nAssignments completed\n0 of 1\nFree patrol assists\n0\nTime at sea\n25 h 15 min 48 s\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:15:00 passengers boarded Lark · 19 June 07:15:48 return\n\nTransfer missed. Lark took Morrow’s passengers. Lark cancelled her supply run.\n\nAssignment incomplete · 25 h 15 min 48 s at sea\n\n19 June · Sable was still at sea for the 06:00 departure. No second patrol.\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nTitle screen",
+      "ending": "Norwegian Sea · 19 June 1984 · 06:45 UTC\n\nBoth delegations ratified the Reykjavík accord, ending the conflict independently of Sable’s patrols.\n\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n25 h 15 min 48 s in command\n\n1 patrol · 1 return\n\nAssignments completed\n0 of 1\nFree patrol assists\n0\nTime at sea\n25 h 15 min 48 s\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:15:00 passengers boarded Lark · 19 June 07:15:48 return\n\nTransfer missed. Lark took Morrow’s passengers. Lark cancelled her supply run.\n\nAssignment incomplete · 25 h 15 min 48 s at sea\n\n19 June · Sable was still at sea for the 06:00 departure. No second patrol.\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nTitle screen",
+      "events": [
+        {
+          "second": 0,
+          "title": "First departure",
+          "text": "North Haven\nWest exit\nEast · Normal\nMorrow\n↓ Faslane\nSCHEMATIC · FOCUS Morrow\n1 / 9 · HMS Sable\n18 June · 06:00:00 UTC\nFirst departure\n\nYou accepted Morrow’s request to take passengers home."
+        },
+        {
+          "second": 900,
+          "title": "Lark covered the ferry",
+          "text": "North Haven\nWest exit\nEast · Normal\nMorrow\n↓ Faslane\nSCHEMATIC · FOCUS Morrow\n2 / 9 · Lark\n18 June · 06:15:00 UTC\nLark covered the ferry\n\nLark took Morrow’s passengers and cancelled her supply run."
+        },
+        {
+          "second": 1200,
+          "title": "Storm at North Haven",
+          "text": "North Haven closed\nWest exit\nEast · Normal\n↓ Faslane\nSCHEMATIC · FOCUS North Haven\n3 / 9 · Elsewhere\n18 June · 06:20:00 UTC\nStorm at North Haven\n\nThe storm closed the harbor. Traffic would have to divert."
+        },
+        {
+          "second": 86400,
+          "title": "Supplies ready",
+          "text": "North Haven closed\nWest exit\nEast · Normal\nWest Pier\n↓ Faslane\nSCHEMATIC · FOCUS West Pier\n4 / 9 · West Pier\n19 June · 06:00:00 UTC\nSupplies ready\n\nThe pier offered a replacement pickup until 06:20 UTC."
+        },
+        {
+          "second": 86400,
+          "title": "Still on first patrol",
+          "text": "North Haven closed\nWest exit\nEast · Normal\nWest Sound\n↓ Faslane\nSCHEMATIC · FOCUS West Sound\n5 / 9 · HMS Sable\n19 June · 06:00:00 UTC\nStill on first patrol\n\nSable was still at sea. The 06:00 departure passed."
+        },
+        {
+          "second": 88200,
+          "title": "East exit closed",
+          "text": "North Haven closed\nWest exit\nEast · Closed\n↓ Faslane\nSCHEMATIC · FOCUS East exit\n6 / 9 · Elsewhere\n19 June · 06:30:00 UTC\nEast exit closed\n\nDiverted traffic from North Haven closed East for five minutes. West kept its usual traffic rules. Sable was at sea."
+        },
+        {
+          "second": 88500,
+          "title": "East exit reopened",
+          "text": "North Haven closed\nWest exit\nEast · Normal\n↓ Faslane\nSCHEMATIC · FOCUS East exit\n7 / 9 · Elsewhere\n19 June · 06:35:00 UTC\nEast exit reopened\n\nThe diversion ended. Normal traffic rules resumed at East."
+        },
+        {
+          "second": 89100,
+          "title": "Reykjavík accord",
+          "text": "North Haven closed\nWest exit\nEast · Normal\n↓ Faslane\nSCHEMATIC · REGIONAL EVENT\n8 / 9 · Elsewhere\n19 June · 06:45:00 UTC\nReykjavík accord\n\nBoth delegations ratified the ceasefire. Sable was still at sea."
+        },
+        {
+          "second": 90948,
+          "title": "Return to Faslane",
+          "text": "North Haven closed\nWest exit\nEast · Normal\n↓ Faslane\nSCHEMATIC · FOCUS Faslane\n9 / 9 · HMS Sable\n19 June · 07:15:48 UTC\nReturn to Faslane\n\nSable returned without passengers. Lark handled the transfer."
+        }
+      ],
+      "reload": true
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

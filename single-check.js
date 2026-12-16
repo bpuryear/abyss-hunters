@@ -1,4 +1,4 @@
-import {campaignSeeds,ceasefireAt} from './captain-calendar.js'
+import {campaignSeeds,ceasefireAt,replayLimit} from './captain-calendar.js'
 import {startCareerPatrol} from './captain-patrol.js'
 import {crossingHull} from './naval-register.js'
 import {bookingDue} from './permit104.js'
@@ -130,7 +130,7 @@ export function decodeBattle(raw,mission,larkSailing=false,morrowWindow=false){
     if(['slot','exchange'].includes(brief)&&(code%2||helm==='manual'))return null
     const patrol=version>=47
     if(mission!==undefined){
-      if(!['ferry','free','onward','replacement','survey','explore'].includes(mission)||storedVersion!==103||!campaignSeeds.includes(seed)||code!==0||helm!=='manual'||time>=86400)return null
+      if(!['ferry','free','onward','replacement','survey','explore'].includes(mission)||storedVersion!==103||!campaignSeeds.includes(seed)||code!==0||helm!=='manual'||time>=replayLimit(mission))return null
     }else if(patrol&&(!automatic||helm!=='manual'||time>=7200))return null
     const ordinary=version>=20
     if(ordinary&&isWatch(seed))return null
@@ -156,7 +156,7 @@ export function decodeBattle(raw,mission,larkSailing=false,morrowWindow=false){
     if(version===19&&!state.battle.cargo.revisions)return null
     if(version>=6&&version<13&&state.battle.duty?.mode!==brief)return null
     if(version===5&&state.battle.convoy.front===undefined)return null
-    if(time>=state.deadline)return null
+    if(!mission&&time>=state.deadline)return null
     const review=[],course=[],breaches=breachHistory()
     let index=planned?1:0,previousPose=null,patchExpiry
     for(;;){

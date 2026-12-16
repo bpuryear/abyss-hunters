@@ -1,4 +1,9 @@
 // Elapsed seconds from the second departure, 19 June 1984 at 06:00 UTC.
+export const nextMorning=86400
+export const missedDeparture=career=>career.portReport?.time>nextMorning
+// Journal reconstruction is bounded. A completed return needs no journal.
+export const replayLimit=mission=>mission==='free'||mission==='ferry'?2*nextMorning:nextMorning
+export const morningTime=s=>s.time-(s.battle?.career?.ferry?nextMorning:0)
 export const diversionAt=1800
 export const reopenAt=2100
 export const ceasefireAt=2700
@@ -6,7 +11,8 @@ export const accord='Both delegations ratified the Reykjavík accord.'
 
 export function eastReserved(s){
   const c=s.battle?.career
-  return !!c&&!c.ferry&&!c.legacy&&s.time>=diversionAt&&s.time<reopenAt
+  const t=morningTime(s)
+  return !!c&&!c.legacy&&t>=diversionAt&&t<reopenAt
 }
 
 // Only departures verified for this campaign. Other ocean seeds may load a training watch.
