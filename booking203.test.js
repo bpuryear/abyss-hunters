@@ -178,6 +178,7 @@ test('booking removes both transfer forecasts while preserving the exit closure 
   assert.doesNotMatch(markup,/bookExit|After transfer|If Fjord/)
   assert.ok(resumeBrief(s).window.includes(before))
   issue(trip,'selectExit')
+  assert.match(resumeBrief(s).status,/^West exit selected/)
   assert.match(resumeBrief(s).window,/East exit booked/)
 })
 

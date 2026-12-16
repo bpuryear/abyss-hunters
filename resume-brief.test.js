@@ -25,7 +25,7 @@ test('saved orders reflect live work and exclude rejected speed changes',()=>{
   assert.match(resumeBrief(s).orders,/Speed 12 kn/)
   assert.notEqual(s.speed,12)
   order(s,'survey','Visual')
-  assert.equal(resumeBrief(s).status,'Report in 12s')
+  assert.equal(resumeBrief(s).status,'East exit selected · Report in 12s')
   s.hull=90
   order(s,'repair')
   order(s,'speed',17)
@@ -33,4 +33,22 @@ test('saved orders reflect live work and exclude rejected speed changes',()=>{
   assert.match(resumeBrief(s).status,/Stay stopped/)
   s.battle.repairResume=true
   assert.match(resumeBrief(s).status,/16 kn queued/)
+})
+
+test('pending work keeps the accepted exit visible after a rejected change',()=>{
+  const s=startEncounter(7,false,0,true,'ocean204-2','manual')
+  for(const exit of ['East','West']){
+    if(exit==='West')order(s,'selectExit')
+    assert.equal(resumeBrief(s).status,exit+' exit selected · Assignment due 22:00')
+  }
+  order(s,'survey','Visual')
+  assert.equal(resumeBrief(s).status,'West exit selected · Report in 12s')
+  s.hull=90
+  order(s,'repair')
+  assert.equal(order(s,'selectExit'),false)
+  const before=structuredClone(s)
+  const brief=resumeBrief(s)
+  assert.match(brief.status,/^West exit selected · Report in 12s · Repair/)
+  assert.match(brief.window,/^East closes in 13:30 · Chart paused/)
+  assert.deepEqual(s,before)
 })
