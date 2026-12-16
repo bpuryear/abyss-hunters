@@ -1,6 +1,6 @@
 # Evidence archive and original roadmap
 
-Read the [current decision page](brief.md) first. The entries below are historical proposals, in reverse release order. The original 0.51 assessment follows them.
+Start with the [current roadmap](../ROADMAP.md). The [0.161 decision page](brief.md) summarizes earlier sandbox work. The entries below are historical proposals, in reverse release order. The original 0.51 assessment follows them.
 
 **0.134 · [Crew time](crew-window.md)**. Test whether a later order turns the extra kit into an assignment saved.
 
