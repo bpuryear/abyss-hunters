@@ -205,7 +205,7 @@ function describeMode(button){
     $('menuLocation').textContent+=' · '+clock(state.time)+' elapsed · '+clock(state.deadline-state.time)+' left'
     $('menuRecap').textContent=recap.orders
     $('menuConditions').textContent=recap.status
-    $('menuHint').textContent=button===act('resumeTab')?button.dataset.hint:recap.window
+    $('menuHint').textContent=recap.window
     return
   }
   if(state){

@@ -11,12 +11,12 @@
 <div class="project">PROJECT</div><h1>ABYSS</h1>
 <nav aria-label="Main menu">
 <div class="singleRow"><button data-act="ocean" data-hint="Starts live in exterior view. Space pauses. V opens the chart.">Open ocean</button><button data-act="planner" data-hint="Choose a scenario, starting speed, exit and repair crew.">Scenario setup</button></div>
-<div class="menuBrief" aria-live="polite"><p id="menuLocation"></p><p id="menuOrders"></p><p id="menuRecap" hidden></p><p id="menuConditions"></p><p id="menuHint"></p></div>
+<div class="menuBrief" aria-live="polite"><p id="menuLocation"></p><p id="menuOrders"></p><p id="menuRecap" hidden></p><p id="menuConditions"></p><p id="menuHint"></p><p id="tabNotice">This tab only · Manual save unchanged</p></div>
 <div class="menuColumns">
 <div>
 <div class="menuGroup"><h2>Single battles</h2>
 <button data-act="continueBattle" data-hint="Return to your saved battle on the paused chart." hidden>Continue battle</button>
-<button data-act="resumeTab" data-hint="Latest interruption in this tab only · Manual save unchanged" hidden>Resume tab</button>
+<button data-act="resumeTab" aria-describedby="tabNotice" data-hint="Latest interruption in this tab only · Manual save unchanged" hidden>Resume tab</button>
 <button data-act="quickCrossing" data-hint="Start on the paused chart. Press Space to begin. Traffic can reset the West exit timer.">Convoy crossing</button>
 <button data-act="single" data-hint="Start a live coastal exercise. Press Space to pause.">Coastal drill</button>
 </div>
