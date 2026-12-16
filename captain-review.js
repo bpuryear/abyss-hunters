@@ -1,8 +1,8 @@
 // Both patrols depart at 06:00 UTC. A first return can fall on the next day.
-function stamp(seconds){
+function stamp(seconds,day=18){
   const elapsed=21600+seconds
   const time=new Date(elapsed*1000).toISOString().slice(11,19)
-  return elapsed>=86400?'19 June '+time:time
+  return elapsed>=86400?(day+1)+' June '+time:time
 }
 
 export function firstDuty({mission}){
@@ -17,22 +17,55 @@ export function ferryCredit({mission,responder}){
   return 'Morrow’s request remains open.'
 }
 
-function firstPatrol(report){
+function duration(seconds){
+  const hours=Math.floor(seconds/3600),minutes=Math.floor(seconds/60)%60
+  return [hours&&hours+' h',minutes&&minutes+' min',seconds%60&&seconds%60+' s'].filter(Boolean).join(' ')||'0 min'
+}
+
+// Rebuild credit from this checkpoint. Nothing carries across an earlier load.
+export function serviceLedger(career){
+  const {portReport:first,secondReport:second,ending,mission}=career
+  const entries=[{assigned:first.mission==='ferry',helped:first.responder==='Sable',seconds:first.time}]
+  const away=ending?.location==='sea'
+  const commandSeconds=(Date.parse(career.calendar)-Date.parse('1984-06-18T06:00:00Z'))/1000
+  if(second||away)entries.push({
+    assigned:mission==='onward'||mission==='replacement',
+    helped:!!second&&second.collectedAt!=null,
+    seconds:second?.time??(Date.parse(career.calendar)-Date.parse(career.departure))/1000
+  })
+  return {
+    entries,commandSeconds,
+    seaSeconds:entries.reduce((sum,entry)=>sum+entry.seconds,0),
+    returns:entries.length-Number(away),
+    assigned:entries.filter(e=>e.assigned).length,
+    completed:entries.filter(e=>e.assigned&&e.helped).length,
+    assisted:entries.filter(e=>!e.assigned&&e.helped).length
+  }
+}
+
+function creditLine(entry){
+  const label=entry.assigned?(entry.helped?'Assignment completed':'Assignment incomplete'):
+    entry.helped?'Free patrol assistance':'Free patrol'
+  return `<p class="creditLine">${label} · ${duration(entry.seconds)} at sea</p>`
+}
+
+function firstPatrol(report,entry){
   const {responder,at,time,reliefAvailable}=report
   const transfer=ferryCredit(report)
-  const pickup=responder==='Sable'||responder==='Lark'?' · '+stamp(at)+' '+responder+' transfer':''
+  const pickup=responder==='Sable'||responder==='Lark'?' · '+stamp(at)+' passengers boarded '+responder:''
   const consequence=!reliefAvailable?'Lark was unavailable.':
-    responder==='Sable'?'Lark kept her mail sailing.':
+    responder==='Sable'?'That freed Lark for the 19 June mail run.':
     responder==='Lark'?'Lark cancelled her supply run.':'Sable returned before the ferry deadline.'
   return `<section>
-    <h3>18 June · ${firstDuty(report)}</h3>
+    <h3>Patrol 1 · 18 June · ${firstDuty(report)}</h3>
     <p class="reviewTimes">06:00 departure${pickup} · ${stamp(time)} return</p>
     <p>${transfer} ${consequence}</p>
+    ${creditLine(entry)}
   </section>`
 }
 
-function secondPatrol({mission,ending,secondReport}){
-  const returned=ending.location==='port'
+function secondPatrol({mission,ending,secondReport},entry){
+  const returned=!!secondReport
   const collected=returned?secondReport.collectedAt:ending.collectedAt
   const title=mission==='onward'?'Island mail':mission==='replacement'?'Pier supplies':'Free patrol'
   let outcome
@@ -42,12 +75,13 @@ function secondPatrol({mission,ending,secondReport}){
     outcome=mission==='onward'?'Sable missed the mail pickup from Lark.':'Sable missed the supply pickup at West Pier.'
   }else{
     outcome=`${stamp(collected)} · Sable collected ${mission==='onward'?'island mail from Lark':'supplies from West Pier'}.`
-    outcome+=returned?' Cargo delivered to port on return.':' Cargo still aboard at the ceasefire. No delivery credited.'
+    outcome+=returned?' Cargo delivered to port on return.':' Cargo still aboard at the ceasefire. No delivery credited without a return via either exit.'
   }
   return `<section>
-    <h3>19 June · ${title}</h3>
-    <p class="reviewTimes">06:00 departure · ${returned?stamp(secondReport.time)+' return':'06:45 at sea'}</p>
+    <h3>Patrol 2 · 19 June · ${title}</h3>
+    <p class="reviewTimes">06:00 departure · ${returned?stamp(secondReport.time,19)+' return':'06:45 at sea'}</p>
     <p>${outcome}</p>
+    ${creditLine(entry)}
   </section>`
 }
 
@@ -57,28 +91,48 @@ export function portUpdate(career){
   return 'No pickup was scheduled.'
 }
 
+function recordBody(career){
+  const {entries,commandSeconds,seaSeconds,returns,assigned,completed,assisted}=serviceLedger(career)
+  const assignments=assigned?completed+' of '+assigned:'None assigned'
+  return `
+    <section class="reviewCommand">
+      <div>
+        <h3>Commander <bdi id="reviewName"></bdi></h3>
+        <p>Royal Navy · HMS Sable · ${career.ending?.location==='sea'?'At sea':'In port at Faslane'}</p>
+      </div>
+      <div>
+        <strong>${duration(commandSeconds)} in command</strong>
+        <p>${entries.length===1?'1 patrol':'2 patrols'} · ${returns===1?'1 return':'2 returns'}</p>
+      </div>
+    </section>
+    <dl id="reviewTotals" data-assigned="${assigned}" data-completed="${completed}" data-assisted="${assisted}">
+      <div><dt>Assignments completed</dt><dd>${assignments}</dd></div>
+      <div><dt>Free patrol assists</dt><dd>${assisted}</dd></div>
+      <div><dt>Time at sea</dt><dd>${duration(seaSeconds)}</dd></div>
+    </dl>
+    <div class="reviewLedger">
+      ${firstPatrol(career.portReport,entries[0])}
+      ${entries[1]?secondPatrol(career,entries[1]):''}
+    </div>`
+}
+
+export function serviceRecord(show,career,back){
+  show('Service record',`<div id="captainReview">${recordBody(career)}
+    <button id="portBack">Back to port</button></div>`,'',false,'captain')
+  document.getElementById('reviewName').textContent=career.name
+  const button=document.getElementById('portBack')
+  button.onclick=back
+  button.focus()
+}
+
 export function retrospective(show,career,home){
-  const returned=career.ending.location==='port'
   show('Ceasefire',`
     <div id="captainReview">
       <section class="reviewAccord">
         <h3>Norwegian Sea · 19 June 1984 · 06:45 UTC</h3>
         <p>Both delegations ratified the Reykjavík accord, ending the conflict independently of Sable’s patrols.</p>
       </section>
-      <section class="reviewCommand">
-        <div>
-          <h3>Commander <bdi id="reviewName"></bdi></h3>
-          <p>Royal Navy · HMS Sable · ${returned?'In port at Faslane':'At sea'}</p>
-        </div>
-        <div>
-          <strong>24 h 45 min in command</strong>
-          <p>${career.stayed?'1 patrol · 1 return':returned?'2 patrols · 2 returns':'2 patrols · 1 return'}</p>
-        </div>
-      </section>
-      <div class="reviewLedger">
-        ${firstPatrol(career.portReport)}
-        ${career.stayed?'':secondPatrol(career)}
-      </div>
+      ${recordBody(career)}
       ${career.stayed?`<p class="portStay"><b>19 June · Faslane</b> · Sable remained in port. ${portUpdate(career)}</p>`:''}
       <section class="reviewStorm">
         <h3>Elsewhere · North Haven</h3>

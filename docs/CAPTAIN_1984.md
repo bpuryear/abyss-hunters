@@ -101,6 +101,22 @@ The fictional Reykjavík accord takes effect at 06:45 UTC on 19 June. Both deleg
 
 [Browser evidence](evidence/captain-1984/ending.json) uses simulated checkpoints loaded into the offline game at 1440×900. Run `node tools/captain-ending.mjs` after building the offline file. The at-sea branch left the second helm untouched. The port branch collected and delivered mail. Each branch restores before the event at 1× and 32×, compares the resulting records across speeds and reopens the ending through reload and the title screen. The save tests separately cover mail still aboard and a legacy checkpoint at 06:45:01.
 
+## Service record and patrol credit
+
+Open **Service record** in Faslane. Each patrol shows the duty accepted at departure, what happened, and the time at sea. The same entries carry into the ceasefire review. The command clock includes time in port. Sea time stops on return or at the accord for a boat still out. The record is calculated from the loaded campaign and adds no saved fields.
+
+| Offline case | Completed assignments | Free patrol assists | What counted |
+| --- | --- | --- | --- |
+| A | 1 of 1 | 0 | Lark took the passengers. Sable delivered pier supplies. |
+| [B](evidence/service-ledger/1440-B-ending.jpg) | 1 of 2 | 0 | Sable brought the passengers home. Mail remained aboard at the accord. |
+| [C](evidence/service-ledger/1440-C-ending.jpg) | None assigned | 1 | Sable volunteered for the transfer and stayed in port the next day. |
+| D | 0 of 2 | 0 | Lark covered the accepted request. Sable missed the supplies. |
+| [Long](evidence/service-ledger/1920-Long-second.jpg) | 2 of 2 | 0 | Both deliveries reached port. The captain has a 40-character name. |
+
+Run `node --test captain-ledger.test.js` for six recorded returns and the undelivered cargo case. After `npm run build` and `npm run offline`, run `node tools/captain-ledger.mjs`. The [Chromium report](evidence/service-ledger/report.json) records each case at 1440×900 with 120% UI and 1920×1080 with 100% UI. It uses simulated saves, opens the records with the keyboard, checks displayed times and totals, then replaces the slot with the earlier checkpoint in the same tab. The restored first record must match its original text, dates, focus and totals. A scheduled sailing can be known in advance. Later departures, deliveries and the accord must disappear.
+
+An initial Astra reader could not distinguish two possible mail sailings. After dating the run, two fresh Astra readers each saw one ending (B or C). Both identified Commander Reid, the effect on Lark, the correct credit and the independent accord. They asked how the transfer freed Lark and where delivery counted. The final copy links the transfer to Lark’s availability and explains the return via either exit. These were screen readings. Human comprehension, longer careers and command changes remain untested.
+
 ## Remaining campaign work
 
 The current conflict allows one or two patrols and has one fixed diplomatic outcome. The next departure uses a fixed overnight interval and resets the boat. North Haven itself has no selectable harbor route. The diversion uses a timed restriction without new ship models. Morrow and Lark use chart symbols only. More services, repair and supply accounting, longer campaigns, command progression, other war outcomes and loss handling remain open. A failed voyage still offers the last checkpoint. Each patrol supports saves for less than 24 simulated hours. Simultaneous cross-tab writes, recovery from a damaged slot, a real two-hour soak and target Mac performance remain unverified.
