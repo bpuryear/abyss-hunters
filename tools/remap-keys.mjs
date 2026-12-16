@@ -16,7 +16,7 @@ const report={baseline,browser:browser.version(),sha256:createHash('sha256').upd
   method:'Keyboard remapping in title and pause Settings. Real chart and Watch input after reload.',
   stages:{},losses:[],errors:[]}
 
-const p=await browser.newPage({viewport:{width:960,height:600},storageState:{cookies:[],origins:[
+const p=await browser.newPage({viewport:{width:1440,height:900},storageState:{cookies:[],origins:[
   {origin:new URL(url).origin,localStorage:[{name:key,value:fixture}]}
 ]}})
 p.on('pageerror',e=>report.errors.push(e.message))
@@ -74,7 +74,9 @@ async function verify(keys,prefix,rate){
       assert.ok(hint.title.includes('('+label),hint.title)
     }
     const watch=chart.hints.watchHistory
-    assert.ok(watch.visible&&watch.text.includes('['+keys.log.slice(3)+']'))
+    assert.ok(watch.visible&&watch.text.includes(keys.log.slice(3)))
+    assert.equal(await p.innerText("[data-act=watchHistory] kbd"),keys.log.slice(3))
+    assert.equal(await p.innerText("[data-act=external] kbd"),keys.view.slice(3))
   }
   await press(letter(keys.log))
   await p.waitForSelector('#panel[open] #watchHistory')
