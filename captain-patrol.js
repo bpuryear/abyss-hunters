@@ -1,8 +1,8 @@
-import {campaignSeeds,pickupDue,reliefScheduled,surveySite} from './captain-calendar.js'
+import {campaignSeeds,patrolArea,pickupDue,reliefScheduled,surveySite} from './captain-calendar.js'
 import {startEncounter} from './planner.js'
 import {switchRoute} from './traffic.js'
 
-export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=false){
+export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=false,linden=false){
   if(!campaignSeeds.includes(seed))throw Error('Unknown campaign seed')
   if(!['ferry','free','onward','replacement','survey','explore'].includes(mission))throw Error('Unknown patrol')
   const s=startEncounter(seed,false,0,true,'ocean207-2','manual')
@@ -10,7 +10,8 @@ export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=
   b.wake.automatic=true
   b.assigned='patrol'
   s.deadline=86400
-  if(['free','replacement','explore'].includes(mission))switchRoute(s)
+  if(linden&&!['free','explore'].includes(mission))throw Error('Area requires free patrol')
+  if(!linden&&['free','replacement','explore'].includes(mission))switchRoute(s)
   const service=morrowWindow?{morrowWindow:true}:{}
   if(mission==='survey'){
     if(seed!==8)throw Error('No survey request')
@@ -20,8 +21,9 @@ export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=
     return s
   }
   if(mission==='explore'){
-    b.rival='West Sound'
     b.career={mission,...service,larkSailing}
+    if(linden)b.career.linden=true
+    b.rival=patrolArea(b.career)
     b.assignmentDue=s.deadline
     return s
   }
@@ -35,6 +37,7 @@ export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=
   }
   b.rival='Morrow'
   b.career={mission,ferry:{x:1000,y:2500,radius:400,due:900},reliefAvailable:reliefScheduled(seed)}
+  if(linden)b.career.linden=true
   b.assignmentDue=b.career.ferry.due
   return s
 }

@@ -1,6 +1,6 @@
 import {currentAt} from './current.js'
 import {startCareerPatrol} from './captain-patrol.js'
-import {campaignSeeds,diversionAt,reliefScheduled,reopenAt,surveyOffered,surveySeconds,westStart,westEnd} from './captain-calendar.js'
+import {campaignSeeds,diversionAt,reliefScheduled,reopenAt,surveySite,surveyOffered,surveySeconds,westStart,westEnd} from './captain-calendar.js'
 
 const utc=seconds=>new Date((21600+seconds)*1000).toISOString().slice(11,16)
 const date='18 June 1984 · 06:00 UTC'
@@ -61,9 +61,9 @@ export function campaignExits(seed){
 
 // Straight legs at departure speed, via the initial task position. The exit
 // hold begins at the near edge. A closure interrupts and resets that hold.
-export function patrolEstimate(choice,seed){
-  const s=startCareerPatrol(choice,false,seed),{traffic,career}=s.battle
-  const task=career.survey??career.pickup??(choice==='ferry'?career.ferry:s)
+export function patrolEstimate(choice,seed,linden=false){
+  const s=startCareerPatrol(choice,false,seed,false,linden),{traffic,career}=s.battle
+  const task=career.survey??career.pickup??(choice==='ferry'?career.ferry:linden?surveySite:s)
   const first=choice==='free'||choice==='ferry'
   const flow=currentAt(s.battle.current,s.depth)
   function leg(from,to,radius=0){
@@ -85,24 +85,24 @@ export function patrolEstimate(choice,seed){
     west:route(traffic.alternate,career.survey?westStart:Infinity,westEnd)}
 }
 
-function estimateText(choice,seed){
-  const {east,west,speed}=patrolEstimate(choice,seed)
+function estimateText(choice,seed,linden){
+  const {east,west,speed}=patrolEstimate(choice,seed,linden)
   const line=(label,r)=>`<span${r.selected?' class="chosenExit"':''}>${label} · ${r.low}–${r.high} min${r.delayed?' · May wait':''}</span>`
-  const via=choice==='free'||choice==='explore'?'Direct return':choice==='survey'?'Via survey':'Via pickup'
+  const via=linden?'Via Linden':choice==='free'||choice==='explore'?'Direct return':choice==='survey'?'Via survey':'Via pickup'
   return `<b>${via} at ${speed} kn · Est. time away incl. holds</b><div>${line('East',east)}${line('West',west)}</div>`
 }
 
-function chart(mission,choice,exits){
+function chart(mission,choice,exits,linden){
   const survey=choice==='survey'
   const first=mission==='ferry',pier=mission==='replacement'&&!survey
   const free=choice==='free'||choice==='explore'
-  const west=free||pier
+  const west=free?!linden:pier
   // Same north-up offsets as the departure chart, 21 SVG units per km.
   const x=pier?249:first||survey?291:280.5,y=170.5
   const waypoint=survey?'Linden Roads':first?'Morrow':pier?'West Pier':'Lark'
   const pending=!free
   const visible=pending||first||mission==='onward'
-  const description=survey?'Survey at Linden Roads.':pending?'Pickup at '+waypoint+' first.':first?'Morrow is optional.':'Free patrol.'
+  const description=linden?'Linden Roads · Free patrol.':survey?'Survey at Linden Roads.':pending?'Pickup at '+waypoint+' first.':first?'Morrow is optional.':'Free patrol.'
   const exit=(name,x,y,selected,side)=>{
     const ink=selected?(pending?'#f3ebd3':'#ffce77'):'#a6efca'
     return `<g fill="${ink}">
@@ -114,7 +114,7 @@ function chart(mission,choice,exits){
   return `
 <svg class="departureChart" viewBox="0 0 540 288" role="img" aria-label="Norwegian Sea. ${description} ${west?'West':'East'} exit selected for return. ${first?'':'North Haven closed.'}">
 ${chartCoast}
-  <path d="M270 223L${pending?x:exits.west.x} ${pending?y:exits.west.y}" fill="none" stroke="#ffce77" stroke-width="3" stroke-dasharray="6 5"/>
+  <path d="M270 223L${pending?x:linden?exits.east.x:exits.west.x} ${pending?y:linden?exits.east.y:exits.west.y}" fill="none" stroke="#ffce77" stroke-width="3" stroke-dasharray="6 5"/>
   ${exit('West',exits.west.x,exits.west.y,west,1)}
   ${exit('East',exits.east.x,exits.east.y,!west,-1)}
   ${visible?`<g fill="currentColor" color="${pending?'#ffce77':'#a6efca'}">
@@ -123,7 +123,8 @@ ${chartCoast}
     ${mission==='onward'?'<path d="M292 170h18l-6 -5v10l6 -5" stroke="currentColor" stroke-width="2"/>':''}
     <text x="${pier?x-16:x+18}" y="${pier?y+5:y-13}" text-anchor="${pier?'end':'start'}" font-weight="700">${waypoint}${survey?' · Survey':pending?' · Pickup':''}</text>
   </g>`:''}
-  ${free?'<text x="104" y="158" fill="#ffce77">West Sound</text>':''}
+  ${linden&&!visible?'<circle cx="291" cy="170.5" r="9" fill="none" stroke="#a6efca" stroke-width="2"/>':''}
+  ${linden?'<text x="325" y="190" fill="#ffce77">Linden Roads</text>':free?'<text x="104" y="158" fill="#ffce77">West Sound</text>':''}
   <circle cx="270" cy="223" r="7" fill="#fff"/>
   <text x="270" y="250" text-anchor="middle" font-weight="700">HMS Sable</text>
   <text x="280" y="21" text-anchor="middle">North Haven</text>
@@ -139,7 +140,7 @@ export function patrolBoard(show,name,onSail,onBack,seed=7){
     '<p><b>06:00</b> · Ferry Morrow requests a passenger transfer at Linden Roads.</p><p><b>06:20</b> · Storm forecast for North Haven.</p>',undefined,'ferry',seed)
 }
 
-export function secondBoard(show,career,sail,back,stay,selection){
+export function secondBoard(show,career,sail,back,stay,selection,linden=false){
   const {responder,reliefAvailable}=career.portReport
   const onward=responder==='Sable'&&reliefAvailable
   const onlyFree=responder==='none'&&reliefAvailable
@@ -149,7 +150,7 @@ export function secondBoard(show,career,sail,back,stay,selection){
   const today=onlyFree?'No pickup assigned.':onward?'Lark sails with the island mail.':
     reliefAvailable?'Supplies await pickup at West Pier.':'Lark unavailable from departure · Supplies at West Pier.'
   const request=survey?'<p>Passengers still waiting · Weather report requested.</p>':''
-  function confirm(choice){
+  function confirm(choice,area){
     const cost=survey?'Both windows will close. Morrow will stay at Linden Roads without a report.':onlyFree?'Free patrol will no longer be available.':onward?
       'Lark will sail without meeting Sable. The island mail pickup will expire.':
       'The West Pier pickup window will close while Sable is in port.'
@@ -159,24 +160,24 @@ export function secondBoard(show,career,sail,back,stay,selection){
       <button id="keepOrdersAtPort" data-keep-board>Back to orders</button>
       <button id="confirmStay">Stay and advance time</button>`,'')
     const cancel=document.getElementById('keepOrdersAtPort')
-    cancel.onclick=()=>secondBoard(show,career,sail,back,stay,choice)
+    cancel.onclick=()=>secondBoard(show,career,sail,back,stay,choice,area)
     cancel.focus()
     document.getElementById('confirmStay').onclick=stay
   }
   departureBoard(show,career.name,sail,back,onlyFree?'explore':onward?'onward':'replacement',
-    `<p><b>18 June</b> · ${yesterday}</p><p><b>18 June 06:20</b> · Storm closed North Haven through Thursday.</p><p><b>19 June 06:00</b> · ${today}</p>${request}`,confirm,selection,career.seed,survey)
+    `<p><b>18 June</b> · ${yesterday}</p><p><b>18 June 06:20</b> · Storm closed North Haven through Thursday.</p><p><b>19 June 06:00</b> · ${today}</p>${request}`,confirm,selection,career.seed,survey,linden)
 }
 
 const previews={
   ferry:['Ferry request','Arrive by 06:15 UTC','Come within 400 m of Morrow for the transfer, 1 km east and 2.5 km north of departure. East exit selected.'],
-  free:['Free patrol','West Sound · No deadline','Explore at your discretion. West exit selected. You can still help Morrow by 06:15 UTC.'],
+  free:['Free patrol','West Sound · No deadline','Manual helm · 338° ordered. West exit selected. You can still help Morrow by 06:15 UTC.'],
   onward:['Island mail','Meet Lark · 06:00–06:15 UTC','Come within 400 m of Lark to collect island mail. Return via either exit to deliver it. East selected.'],
   replacement:['Pier supplies','Collect by 06:20 UTC','Come within 400 m of West Pier to collect stranded supplies. Return via either exit to deliver them. West selected.'],
   survey:['Weather survey','Send by 06:20 UTC','Stay within 500 m of Linden Roads at 4 kn or less for 60 continuous seconds. The report goes out automatically. East selected.'],
-  explore:['Free patrol','West Sound · No deadline','Explore at your discretion. No pickup. West exit selected.']
+  explore:['Free patrol','West Sound · No deadline','Manual helm · 338° ordered. No pickup. West exit selected.']
 }
 
-function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selection=mission,seed=7,survey=false){
+function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selection=mission,seed=7,survey=false,linden=false){
   const first=mission==='ferry',free=first?'free':'explore'
   const exits=campaignExits(seed)
   show(first?'First patrol':'Second patrol',`
@@ -201,6 +202,10 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
             ${survey?'<button data-patrol="survey">Weather survey</button>':''}
             <button data-patrol="${free}">Free patrol</button>
           </div>
+          <div id="freeArea" role="group" aria-label="Free patrol area" hidden>
+            <button id="areaWest">West Sound</button>
+            <button id="areaLinden">Linden Roads</button>
+          </div>
           <div id="patrolBrief" aria-live="polite" aria-atomic="true"></div>
           <p id="patrolContext"></p>
           <p>East exit ${exits.east.km} km, West ${exits.west.km} km. Start paused. Esc to save.</p>
@@ -217,10 +222,18 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
   document.getElementById(first?'editCaptain':'backToPort').onclick=()=>onBack()
   const options=board.querySelectorAll('[data-patrol]')
   const sail=document.getElementById('sailPatrol')
+  const areas=document.getElementById('freeArea')
+  const west=document.getElementById('areaWest'),east=document.getElementById('areaLinden')
+  west.onclick=()=>{linden=false;preview(free)}
+  east.onclick=()=>{linden=true;preview(free)}
   function preview(choice){
+    const visiting=choice===free&&linden
+    areas.hidden=choice!==free
+    west.setAttribute('aria-pressed',!linden)
+    east.setAttribute('aria-pressed',linden)
     board.dataset.preview=choice
-    document.getElementById('returnEstimate').innerHTML=estimateText(choice,seed)
-    document.getElementById('patrolMap').innerHTML=chart(mission,choice,exits)
+    document.getElementById('returnEstimate').innerHTML=estimateText(choice,seed,visiting)
+    document.getElementById('patrolMap').innerHTML=chart(mission,choice,exits,visiting)
     for(const option of options)option.setAttribute('aria-pressed',option.dataset.patrol===choice)
     document.getElementById('patrolContext').textContent=first?
       (reliefScheduled(seed)?'If Sable stays away, Lark may cover the ferry and cancel its supply run.':
@@ -231,14 +244,17 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
       choice==='explore'?'You choose where to go. The gold line marks the selected return exit.':
       choice==='onward'?'Lark sails east, 2.5 km north of your starting point.':
       'West Pier lies 1 km west and 2.5 km north of your starting point.'
-    const [label,heading,detail]=previews[choice]
-    const exit=choice===free||choice==='replacement'?exits.west:exits.east
-    document.getElementById('patrolBrief').innerHTML=`<strong>${heading}</strong>${detail} Hold ${exit.hold} s at the selected exit. Q shows updated holds if the port pilot switches exits.`
+    const [label,heading,detail]=visiting?['Free patrol','Linden Roads · No deadline',
+      'Manual helm · 022° ordered. East exit selected. '+(first?
+      'Passing within 400 m of Morrow by 06:15 UTC takes passengers aboard. Turn away to skip.':
+      'No pickup assigned.')]:previews[choice]
+    const exit=(choice===free&&!visiting)||choice==='replacement'?exits.west:exits.east
+    document.getElementById('patrolBrief').innerHTML=`<strong>${heading}</strong>${detail} Hold ${exit.hold} s at the selected exit. ${choice===free?'No auto-stop. Q to compare or switch exits.':'Q shows updated holds if the port pilot switches exits.'}`
     sail.textContent=choice===free?'Sail on free patrol':'Accept '+label.toLowerCase()+' and sail'
-    sail.onclick=()=>onSail(choice)
+    sail.onclick=()=>onSail(choice,visiting)
   }
   for(const option of options)option.onclick=()=>preview(option.dataset.patrol)
-  if(!first)document.getElementById('stayPort').onclick=()=>confirm(board.dataset.preview)
+  if(!first)document.getElementById('stayPort').onclick=()=>confirm(board.dataset.preview,linden)
   preview(selection)
   board.querySelector('[data-patrol][aria-pressed=true]').focus()
 }

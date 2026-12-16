@@ -1,5 +1,5 @@
 import {encodeBattle,decodeBattle} from './single-check.js'
-import {campaignSeeds,inYardAtDeparture,pickupDue,ceasefireAt,missedDeparture,nextMorning,replayLimit,morrowWindow,reliefScheduled,surveyOffered,surveySeconds,surveySite,volunteerFrom,volunteerUntil} from './captain-calendar.js'
+import {atLinden,lindenFirst,lindenSecond,campaignSeeds,inYardAtDeparture,pickupDue,ceasefireAt,missedDeparture,nextMorning,replayLimit,morrowWindow,reliefScheduled,surveyOffered,surveySeconds,surveySite,volunteerFrom,volunteerUntil} from './captain-calendar.js'
 
 export const captainKey='abyss.captain.1'
 const departure='1984-06-18T06:00:00Z'
@@ -7,14 +7,15 @@ const secondDeparture='1984-06-19T06:00:00Z'
 const opening=[0,'ocean207-2',0,'manual']
 const maxLength=2*1024*1024
 
-export function newCaptain(name,mission,seed=7){
+export function newCaptain(name,mission,seed=7,linden=false){
+  if(linden&&mission!=='free')return null
   if(!campaignSeeds.includes(seed))return null
   if(typeof name!=='string'||!['ferry','free'].includes(mission))return null
   name=name.trim()
   if(!name||name.length>40||/[<>\p{Cc}\p{Cf}]/u.test(name))return null
   return {version:1,name,mission,service:'Royal Navy',rank:'Commander',boat:'HMS Sable',
     port:'Faslane',departure,calendar:departure,seed,
-    events:['ferry-request',reliefScheduled(seed)?'relief-sailing':'relief-unavailable','north-haven-forecast']}
+    events:['ferry-request',reliefScheduled(seed)?'relief-sailing':'relief-unavailable','north-haven-forecast',...(linden?[lindenFirst]:[])]}
 }
 
 function calendar(date,time){
@@ -91,7 +92,7 @@ const inPort=c=>c.departure===departure?!!c.portReport:!!c.secondReport
 // Existing first-day saves have neither report and retain their original format.
 function validCareer(c){
   const first=c?.portReport,second=c?.secondReport
-  const canonical=newCaptain(c?.name,first?.mission??c?.mission,c?.seed)
+  const canonical=newCaptain(c?.name,first?.mission??c?.mission,c?.seed,c?.events?.includes(lindenFirst))
   if(!canonical)return false
   if(first){
     if(!validReport(first))return false
@@ -117,6 +118,7 @@ function validCareer(c){
       canonical.mission=c.mission
       canonical.departure=secondDeparture
       canonical.events=secondEvents(canonical,scheduled)
+      if(c.mission==='explore'&&c.events.includes(lindenSecond))canonical.events.push(lindenSecond)
       if(second){
         const {time}=second
         if(!returnTime(time)||time>nextMorning||!validOutcome(c.mission,time,second,scheduled))return false
@@ -151,14 +153,16 @@ function validCareer(c){
     JSON.stringify(c.events)===JSON.stringify(canonical.events):c[k]===canonical[k])
 }
 
-export function nextCaptain(career,mission){
+export function nextCaptain(career,mission,linden=false){
+  if(linden&&mission!=='explore')return null
   if(!validCareer(career)||!inPort(career)||missedDeparture(career)||career.stayed||career.secondReport||inYardAtDeparture(career.portReport)||!available(career.portReport,mission,career.seed))return null
   return {...career,mission,departure:secondDeparture,calendar:secondDeparture,
-    portReport:{...career.portReport},events:secondEvents(career)}
+    portReport:{...career.portReport},events:[...secondEvents(career),...(linden?[lindenSecond]:[])]}
 }
 
 function samePatrol(c,state){
   return state.battle.career?.mission===c.mission&&
+    !!state.battle.career.linden===atLinden(c)&&
     !!state.battle.career.morrowWindow===c.events.includes(morrowWindow)&&
     (c.mission!=='explore'||state.battle.career.larkSailing===c.events.includes('lark-sailing'))&&state.battle.c.seed===c.seed&&
     state.battle.wake?.automatic===true
@@ -308,7 +312,7 @@ export function loadCaptain(storage){
     if(career.ending)return journal===null?{raw,career,ended:true}:{raw,error:true}
     if(inPort(career))return journal===null?{raw,career,inPort:true}:{raw,error:true}
     if(typeof journal!=='string')return {raw,error:true}
-    const replay=decodeBattle(journal,career.mission,career.events.includes('lark-sailing'),career.events.includes(morrowWindow))
+    const replay=decodeBattle(journal,career.mission,career.events.includes('lark-sailing'),career.events.includes(morrowWindow),atLinden(career))
     if(!replay||!matches(career,replay.state,replay.inputs)||career.calendar!==calendar(career.departure,replay.state.time))
       return {raw,error:true}
     return loss?{career,loss,raw}:{career,replay,raw}

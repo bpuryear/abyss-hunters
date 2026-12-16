@@ -1,4 +1,4 @@
-import {inYardAtDeparture,readyAt,ferryUpdate,missedDeparture,missedPickup,pickupDue} from './captain-calendar.js'
+import {lindenSecond,inYardAtDeparture,readyAt,ferryUpdate,missedDeparture,missedPickup,pickupDue} from './captain-calendar.js'
 import {showTimeline} from './captain-timeline.js'
 
 // Both patrols depart at 06:00 UTC. A first return can fall on the next day.
@@ -93,7 +93,7 @@ function secondPatrol(career,entry){
       sent?stamp(sent)+' · Sable sent Morrow the weather report. Survey credited on transmission.':'No weather report sent to Morrow.'
   }else if(mission==='explore'){
     event='departure'
-    outcome='West Sound · No pickup assigned.'
+    outcome=(career.events.includes(lindenSecond)?'Linden Roads':'West Sound')+' · No pickup assigned.'
   }else if(collected===null){
     const pickup=mission==='onward'?'mail pickup from Lark':'supply pickup at West Pier'
     if(missedPickup(career)){

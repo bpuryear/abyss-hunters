@@ -19,7 +19,8 @@ for(const {id,ending,first} of cases){
     assert.equal(history.at(-1).second,89100)
     assert.deepEqual(history.filter(e=>e.source==='Elsewhere').map(e=>e.second),[1200,88200,88500,89100])
     assert.equal(history.filter(e=>e.title==='Return to Faslane').length,c.secondReport?2:1)
-    assert.equal(history.filter(e=>e.place==='Morrow').length,2)
+    assert.equal(history[0].place,c.portReport.mission==='free'?'West Sound':'Morrow')
+    assert.equal(history.slice(1).filter(e=>e.place==='Morrow').length,1)
     for(const event of history){
       assert.equal(event.east,event.second>=88200&&event.second<88500?'closed':'normal')
       assert.equal(event.haven,event.second>=1200?'closed':'normal')

@@ -1,4 +1,4 @@
-import {readyAt,inYardAtDeparture,missedPickup,pickupDue,ceasefireAt,nextMorning as tomorrow,diversionAt,reopenAt,morrowWindow,morrowSchedule,westStart,westEnd} from './captain-calendar.js'
+import {lindenFirst,lindenSecond,readyAt,inYardAtDeparture,missedPickup,pickupDue,ceasefireAt,nextMorning as tomorrow,diversionAt,reopenAt,morrowWindow,morrowSchedule,westStart,westEnd} from './captain-calendar.js'
 import {campaignExits,chartCoast} from './captain-ui.js'
 
 const storm=1200
@@ -18,6 +18,8 @@ export function serviceHistory(career){
   const through=ending?Infinity:second?tomorrow+second.time:first.time
   const history=[]
   const service=events.includes(morrowWindow)
+  const firstArea=events.includes(lindenFirst)?'Linden Roads':'West Sound'
+  const secondArea=events.includes(lindenSecond)?'Linden Roads':'West Sound'
   function add(second,source,title,detail,place,patrol){
     if(second>through)return
     history.push({second,source,title,detail,place,patrol,
@@ -28,7 +30,7 @@ export function serviceHistory(career){
   const ship='HMS Sable',world='Elsewhere'
   add(0,ship,'First departure',first.mission==='ferry'?
     'You accepted Morrow’s request to take passengers home.':
-    'You chose free patrol. Taking Morrow’s passengers was optional.','Morrow')
+    'You chose free patrol in '+firstArea+'. Taking Morrow’s passengers was optional.',first.mission==='ferry'?'Morrow':firstArea)
   if(first.responder==='Sable'){
     add(first.at,ship,'Passengers aboard',first.reliefAvailable?
       'You took Morrow’s passengers, freeing Lark for the mail run.':
@@ -64,13 +66,13 @@ export function serviceHistory(career){
     add(tomorrow+due,site,mail?'Mail pickup closed':'Pier pickup closed',detail,site,missed?2:undefined)
   }
   if(late){
-    add(tomorrow,ship,'Still on first patrol','Sable was still at sea. The 06:00 departure passed.','West Sound')
+    add(tomorrow,ship,'Still on first patrol','Sable was still at sea. The 06:00 departure passed.')
   }else if(stayed){
     if(yard)add(tomorrow,'Faslane','Sable still in the yard','The departure passed before Sable was ready. No second patrol.','Faslane')
     else add(tomorrow,ship,'Stayed at Faslane','You remained in port for the morning report.','Faslane')
   }else if(mission==='survey'||outcome.volunteeredAt){
     if(outcome.volunteeredAt){
-      add(tomorrow,ship,'Second departure','You chose free patrol in West Sound.','West Sound')
+      add(tomorrow,ship,'Second departure','You chose free patrol in '+secondArea+'.',secondArea)
       add(tomorrow+outcome.volunteeredAt,ship,'Volunteered for the survey',
         'You answered Morrow’s request while on free patrol. Sending a report would count as assistance.','Linden Roads')
     }else add(tomorrow,ship,'Second departure','Morrow needed local weather after the storm. You accepted the Linden survey.','Linden Roads')
@@ -84,8 +86,8 @@ export function serviceHistory(career){
     const onward=mission==='onward',free=mission==='explore'
     const cargo=onward?'island mail':'pier supplies'
     const place=onward?'Lark':'West Pier'
-    add(tomorrow,ship,'Second departure',free?'You chose free patrol in West Sound.':
-      'You accepted the '+cargo+' assignment.',free?'West Sound':place,free?2:undefined)
+    add(tomorrow,ship,'Second departure',free?'You chose free patrol in '+secondArea+'.':
+      'You accepted the '+cargo+' assignment.',free?secondArea:place,free?2:undefined)
     if(outcome.collectedAt!==null)
       add(tomorrow+outcome.collectedAt,ship,'Cargo aboard','You collected the '+cargo+'. Delivery required a return to port.',place)
     if(second)add(tomorrow+second.time,ship,'Return to Faslane',free?'Free patrol ended in port.':
