@@ -1651,14 +1651,14 @@ dialog:has(.returnCheck) [data-act=close]:focus{outline:2px solid #a8d5bf;outlin
   &::first-line{font-weight:650;color:#a6e5ef}
 }
 
-/* Glass Tide and Sound Passage share a result sheet and a bounded watch log. */
-#panel[data-screen=passageResult]{width:min(94vw,920px);padding:0;max-height:96dvh;--pad:clamp(14px,2vw,24px)}
-#panel[data-screen=passageResult][open]{display:grid;grid-template-columns:1fr auto}
-#panel[data-screen=passageResult]>*{grid-column:1/-1;margin:0 var(--pad)}
-#panel[data-screen=passageResult] :is(h2,.resultMeta){grid-column:auto;margin:0;padding:.82rem var(--pad);background:#18383c;color:#fff1cf;display:flex;align-items:center}
-#panel[data-screen=passageResult] h2:focus{outline:none}
-#panel[data-screen=passageResult] .resultMeta{font:.85rem var(--mono);color:#c0d5ce}
-#panel[data-screen=passageResult] #reason{font:1.28rem/1.35 var(--book);padding:1rem 0}
+/* Patrol results share a summary and a bounded watch log. */
+#panel:is([data-screen=passageResult],[data-screen=campaignResult]){width:min(94vw,920px);padding:0;max-height:96dvh;--pad:clamp(14px,2vw,24px)}
+#panel:is([data-screen=passageResult],[data-screen=campaignResult])[open]{display:grid;grid-template-columns:1fr auto}
+#panel:is([data-screen=passageResult],[data-screen=campaignResult])>*{grid-column:1/-1;margin:0 var(--pad)}
+#panel:is([data-screen=passageResult],[data-screen=campaignResult]) :is(h2,.resultMeta){grid-column:auto;margin:0;padding:.82rem var(--pad);background:#18383c;color:#fff1cf;display:flex;align-items:center}
+#panel:is([data-screen=passageResult],[data-screen=campaignResult]) h2:focus{outline:none}
+#panel:is([data-screen=passageResult],[data-screen=campaignResult]) .resultMeta{font:.85rem var(--mono);color:#c0d5ce}
+#panel:is([data-screen=passageResult],[data-screen=campaignResult]) #reason{font:1.28rem/1.35 var(--book);padding:1rem 0}
 .passageColumns{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
 .passageColumns h3{margin:0;padding-bottom:.42rem;border-bottom:2px solid #54716a;font:600 .84rem var(--mono);text-transform:uppercase;letter-spacing:.08em}
 .passageColumns dl{margin:0}
@@ -1670,12 +1670,22 @@ dialog:has(.returnCheck) [data-act=close]:focus{outline:2px solid #a8d5bf;outlin
 .resultActions button{margin:0;flex:auto;width:auto;background:none;box-shadow:none;color:#1a3b36;border:1px solid #63786e;padding:.68rem}
 .resultActions button:first-child{background:#194442;color:#fff3ca}
 .resultActions button:enabled:hover{background:#295954;color:white}
-#panel[data-screen=passageResult] :is(button,summary):focus-visible{outline:3px solid #843718;outline-offset:2px}
-#panel[data-screen=passageResult] details{border-top:1px solid #53655b;padding-bottom:.4rem}
-#panel[data-screen=passageResult] summary{padding:.8rem 0;cursor:pointer;color:#193d38;font-weight:600}
-#panel[data-screen=passageResult] details p{margin:0;font-size:.85rem;color:#47574f}
-#passageLog div{border-top:1px solid #8c988c;padding:.52rem 0;font-size:.94rem;overflow-wrap:anywhere}
+#panel:is([data-screen=passageResult],[data-screen=campaignResult]) :is(button,summary):focus-visible{outline:3px solid #843718;outline-offset:2px}
+#panel:is([data-screen=passageResult],[data-screen=campaignResult]) details{border-top:1px solid #53655b;padding-bottom:.4rem}
+#panel:is([data-screen=passageResult],[data-screen=campaignResult]) summary{padding:.8rem 0;cursor:pointer;color:#193d38;font-weight:600}
+#panel:is([data-screen=passageResult],[data-screen=campaignResult]) details p{margin:0;font-size:.85rem;color:#47574f}
+#passageLog div,#patrolNotes div{border-top:1px solid #8c988c;padding:.52rem 0;font-size:.94rem;overflow-wrap:anywhere}
 @media(max-width:760px){
-  #panel[data-screen=passageResult][open],.passageColumns{grid-template-columns:1fr}
-  #panel[data-screen=passageResult] .resultMeta{padding-top:0}
+  #panel:is([data-screen=passageResult],[data-screen=campaignResult])[open],.passageColumns{grid-template-columns:1fr}
+  #panel:is([data-screen=passageResult],[data-screen=campaignResult]) .resultMeta{padding-top:0}
+}
+
+#panel[data-screen=campaignResult] .campaignEffect{margin-top:.65rem;font-weight:600;color:#264a43}
+#panel[data-screen=campaignResult] details p{margin:.5rem 0;font-weight:600}
+@media(max-height:660px){
+  #panel[data-screen=campaignResult] :is(h2,.resultMeta){padding-block:.48rem}
+  #panel[data-screen=campaignResult] #reason{padding:.56rem 0;font-size:1.09rem}
+  #panel[data-screen=campaignResult] .passageColumns dl div{padding:.29rem 0;font-size:.86rem}
+  #panel[data-screen=campaignResult] .resultActions{padding:.58rem 0}
+  #panel[data-screen=campaignResult] summary{padding:.51rem 0}
 }

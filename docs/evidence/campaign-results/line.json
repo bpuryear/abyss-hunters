@@ -1,0 +1,148 @@
+{
+  "baseline": false,
+  "sha256": "4af11a459281b77ee98d41bd20635f80860a57e961ce4b89fedf9d666f02e340",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "opening-win",
+      "seed": 1987,
+      "time": "02:31",
+      "result": null,
+      "report": "Rime gained +2. Rime push blocked.",
+      "dialog": {
+        "screen": "campaignResult",
+        "title": "Patrol successful",
+        "focus": "panelTitle",
+        "reason": "Station held. Sable holds Rime.",
+        "confirmed": "CONFIRMED\nRime\n0 → +2\nPush\nBlocked\nBalance\n-2 → 0\nNext turn\n2 / 12",
+        "summary": "Review · Patrol record",
+        "action": "Next deployment",
+        "inline": false,
+        "fits": true
+      },
+      "board": {
+        "front": [
+          2,
+          -1,
+          1,
+          0,
+          -2
+        ],
+        "turn": 2,
+        "previousPreserved": true
+      },
+      "times": [
+        "Station",
+        "02:31",
+        "—"
+      ]
+    },
+    {
+      "name": "opening-loss",
+      "seed": 1987,
+      "time": "04:03",
+      "result": null,
+      "report": "Rime patrol failed. Rime lost one step.",
+      "dialog": {
+        "screen": "campaignResult",
+        "title": "Patrol failed",
+        "focus": "panelTitle",
+        "reason": "Gannet completed the route first.",
+        "confirmed": "CONFIRMED\nRime\n0 → -1\nPush\nLost one step\nBalance\n-2 → -3\nNext turn\n2 / 12",
+        "summary": "Review · Patrol record",
+        "action": "Next deployment",
+        "inline": false,
+        "fits": true
+      },
+      "board": {
+        "front": [
+          -1,
+          -1,
+          1,
+          0,
+          -2
+        ],
+        "turn": 2,
+        "previousPreserved": true
+      },
+      "times": [
+        "Station",
+        "—",
+        "04:03"
+      ]
+    },
+    {
+      "name": "final-win",
+      "seed": 1987,
+      "time": "02:26",
+      "result": "win",
+      "report": "Rime gained +2. Rime push blocked.",
+      "dialog": {
+        "screen": "campaignResult",
+        "title": "Patrol successful",
+        "focus": "panelTitle",
+        "reason": "Station held. Sable holds Rime.",
+        "confirmed": "CONFIRMED\nRime\n0 → +2\nPush\nBlocked\nBalance\n0 → +2\nCampaign\nWon",
+        "summary": "Review · Patrol record",
+        "action": "Campaign result",
+        "inline": false,
+        "fits": true
+      },
+      "board": {
+        "front": [
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "turn": 12,
+        "previousPreserved": true
+      },
+      "times": [
+        "Station",
+        "02:26",
+        "—"
+      ],
+      "cancelledRestart": true
+    },
+    {
+      "name": "final-loss",
+      "seed": 1987,
+      "time": "03:53",
+      "result": "loss",
+      "report": "Rime patrol failed. Rime lost one step.",
+      "dialog": {
+        "screen": "campaignResult",
+        "title": "Patrol failed",
+        "focus": "panelTitle",
+        "reason": "Gannet completed the route first.",
+        "confirmed": "CONFIRMED\nRime\n0 → -1\nPush\nLost one step\nBalance\n0 → -1\nCampaign\nLost",
+        "summary": "Review · Patrol record",
+        "action": "Campaign result",
+        "inline": false,
+        "fits": true
+      },
+      "board": {
+        "front": [
+          -1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "turn": 12,
+        "previousPreserved": true
+      },
+      "times": [
+        "Station",
+        "—",
+        "03:53"
+      ],
+      "cancelledRestart": true
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "passed": true
+}

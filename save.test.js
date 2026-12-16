@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {create,step,nextPatrol} from './sim.js'
+import {create,step,nextPatrol,sortie} from './sim.js'
+import {newFront} from './front.js'
 import {savePatrol,loadPatrol,decodeDock,patrolSnapshot,unchangedPatrol} from './save.js'
 
 function storage() {
@@ -166,4 +167,24 @@ test('patrol preview checks both original slots even when recovering a backup',(
   const denied={getItem(){throw new Error('denied')}}
   assert.ok(patrolSnapshot(denied).unavailable)
   assert.equal(unchangedPatrol(reviewed,denied),false)
+})
+
+test('North Line accepts cross-engine rounding but keeps each saved goal exact',()=>{
+  const s=sortie(newFront(),0),db=storage()
+  const stop=s.battle.plan.stops[0]
+  // Rime, series 1987, turn one. Node and Chromium differ by one ULP.
+  stop.x-=2**-45
+  s.goal.x=stop.x
+  assert.ok(savePatrol(s,db))
+  assert.deepEqual(loadPatrol(db).state,s)
+  s.goal.x+=2**-45
+  assert.equal(savePatrol(s,db),false)
+  s.goal.x=stop.x
+  stop.hold++
+  assert.equal(savePatrol(s,db),false)
+  stop.hold--
+  stop.y+=0.001
+  s.goal.y=stop.y
+  assert.equal(savePatrol(s,db),false)
+  assert.equal(loadPatrol(db).state.goal.x,stop.x)
 })
