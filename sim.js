@@ -10,7 +10,7 @@ import {fileDiversion,acceptWatch,bookWatch} from './cargo.js'
 import {canWithdraw} from './withdrawal.js'
 import {bookExit} from './return-pilot.js'
 import {pilotOffer} from './patrol-duty.js'
-import {canTakeSupplies,canTakeMail,mailSite,canVolunteer,surveyWindowOpen,surveySite} from './captain-calendar.js'
+import {pierSite,canTakeSupplies,canTakeMail,mailSite,canVolunteer,surveyWindowOpen,surveySite} from './captain-calendar.js'
 import {addReport as report} from './watch-stamps.js'
 import {bookPassage,bookingDue,isPilot} from './permit104.js'
 import {speedLimit} from './speed-limit.js'
@@ -123,6 +123,11 @@ export function replaySurveyOrder(s){
 export function order(s,key,value) {
   if(key==='takeSupplies'){
     if(value!=null||!canTakeSupplies(s))return false
+    if(s.battle.career.freePier){
+      s.battle.career.pickup={...pierSite,at:s.time}
+      report(s,'Supplies aboard from West Pier. Return to Faslane for delivery.')
+      return true
+    }
     s.battle.career.suppliesAt=s.time
     report(s,'Supplies aboard from West Pier. Return to port to deliver both cargoes.')
     return true

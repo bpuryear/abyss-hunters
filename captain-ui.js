@@ -1,6 +1,6 @@
 import {currentAt} from './current.js'
 import {startCareerPatrol,approachCourses} from './captain-patrol.js'
-import {afterFerryDeadline,utc,campaignSeeds,diversionAt,pierSite,recorderSite,recoveryOffered,reliefScheduled,reopenAt,surveySite,surveyOffered,surveySeconds,westStart,westEnd} from './captain-calendar.js'
+import {offersFreePier,afterFerryDeadline,utc,campaignSeeds,diversionAt,pierSite,recorderSite,recoveryOffered,reliefScheduled,reopenAt,surveySite,surveyOffered,surveySeconds,westStart,westEnd} from './captain-calendar.js'
 
 const date='18 June 1984 · 06:00 UTC'
 const theatre='Norwegian Sea · Fictional conflict'
@@ -107,7 +107,7 @@ function estimateText(choice,linden,{east,west,speed,pier}){
   return `<b>${via} at ${speed} kn · Est. time away incl. holds</b><div>${line('East',east)}${line('West',west)}</div>`
 }
 
-function chart(mission,choice,exits,linden){
+function chart(mission,choice,exits,linden,freePier){
   const survey=choice==='survey',recovery=choice==='recovery'
   const first=mission==='ferry',pier=mission==='replacement'&&!survey
   const free=choice==='free'||choice==='explore'
@@ -117,9 +117,9 @@ function chart(mission,choice,exits,linden){
   const y=recovery?223-recorderSite.y*.021:170.5
   const waypoint=recovery?recorderSite.name:survey?'Linden Roads':first?'Morrow':pier?'West Pier':'Lark'
   const pending=!free
-  const visible=pending||first||mission==='onward'
+  const visible=pending||first||mission==='onward'||freePier
   const pierX=270+pierSite.x*.021,pierY=223-pierSite.y*.021
-  const description=recovery?'Recover the recorder first. West Pier is optional, 600 m east of the recorder.':linden?'Linden Roads · Free patrol.':survey?'Survey at Linden Roads.':pending?'Pickup at '+waypoint+' first.':first?'Morrow is optional.':'Free patrol.'
+  const description=freePier?'Free patrol. West Pier supplies are optional.':recovery?'Recover the recorder first. West Pier is optional, 600 m east of the recorder.':linden?'Linden Roads · Free patrol.':survey?'Survey at Linden Roads.':pending?'Pickup at '+waypoint+' first.':first?'Morrow is optional.':'Free patrol.'
   const exit=(name,x,y,selected,side)=>{
     const ink=selected?(pending?'#f3ebd3':'#ffce77'):'#a6efca'
     return `<g fill="${ink}">
@@ -142,7 +142,7 @@ ${chartCoast}
     <circle cx="${x}" cy="${y}" r="${recovery?7:10}" fill="none" stroke="currentColor" stroke-width="2"/>
     <circle cx="${x}" cy="${y}" r="4"/>
     ${mission==='onward'?'<path d="M292 170h18l-6 -5v10l6 -5" stroke="currentColor" stroke-width="2"/>':''}
-    <text x="${pier?x-16:x+18}" y="${pier?y+5:y-13}" text-anchor="${pier?'end':'start'}" font-weight="700">${waypoint}${survey?' · Survey':pending?' · Pickup':''}</text>
+    <text x="${pier?x-16:x+18}" y="${pier?y+5:y-13}" text-anchor="${pier?'end':'start'}" font-weight="700">${waypoint}${freePier?' · Optional':survey?' · Survey':pending?' · Pickup':''}</text>
   </g>`:''}
   ${recovery?`<g fill="#a6efca">
     <circle cx="${pierX}" cy="${pierY}" r="3.5"/>
@@ -283,7 +283,8 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
   }
   function preview(choice){
     const visiting=choice===free&&linden
-    document.getElementById('patrolMap').innerHTML=chart(mission,choice,exits,visiting)
+    const freePier=choice==='explore'&&offersFreePier(seed,mission==='replacement')
+    document.getElementById('patrolMap').innerHTML=chart(mission,choice,exits,visiting,freePier)
     areas.hidden=choice!==free
     course.hidden=choice===free
     if(!course.hidden){
@@ -308,6 +309,7 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
       choice==='recovery'?`After recovery, West Pier is ${pierSite.x-recorderSite.x} m east. Allow ${estimate.pier.minutes} min at ${estimate.speed} kn plus turning and acceleration. Take supplies by ${utc(pierSite.due)} UTC. Deliver for one West Pier assist.`:
       recovery&&choice==='replacement'?'Taking supplies leaves the recorder at sea when its signal cuts out.':
       recovery?'On free patrol you skip both pickups. The gold line marks the selected return exit.':
+      freePier?'Optional supplies · Within 400 m of West Pier, use Orders by 06:20 UTC. Deliver to Faslane for one free patrol assist.':
       choice==='explore'&&mission==='onward'?'Optional mail · Within 400 m of Lark, use Orders by 06:15 UTC or sail on.':
       choice==='explore'?'You choose where to go. The gold line marks the selected return exit.':
       choice==='onward'?'Lark sails east, 2.5 km north of your starting point.':

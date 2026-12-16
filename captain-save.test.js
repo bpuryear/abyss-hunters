@@ -175,8 +175,10 @@ for(const [first,heading,responder,mission,nextHeading,at] of [
   assert.equal(c.departure,'1984-06-19T06:00:00Z')
   assert.equal(c.calendar,c.departure)
   assert.deepEqual(c.portReport,port.career.portReport)
-  assert.deepEqual(c.events,[...port.career.events,responder==='Sable'?'lark-sailing':'west-pier-replacement','north-haven-closed'])
-  const s=startCareerPatrol(mission,c.events.includes('lark-sailing')),inputs=journal()
+  const volunteer=mission==='explore'&&responder==='Lark'
+  assert.deepEqual(c.events,[...port.career.events,responder==='Sable'?'lark-sailing':'west-pier-replacement',
+    'north-haven-closed',...(volunteer?['west-pier-volunteer']:[])])
+  const s=startCareerPatrol(mission,c.events.includes('lark-sailing'),c.seed,false,false,volunteer),inputs=journal()
   if(mission==='explore')assert.equal(s.battle.career.larkSailing,responder==='Sable')
   const launched=saveCaptain(c,s,inputs,port.raw,storage)
   assert.ok(launched.ok,launched.reason)

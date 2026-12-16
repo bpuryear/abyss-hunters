@@ -92,6 +92,10 @@ export function careerTask(s){
     const pier=optionalSupplies(s)
     if(pier){
       const near=canTakeSupplies(s),meters=Math.ceil(Math.hypot(s.x-pier.x,s.y-pier.y))
+      if(c.freePier){
+        if(near)return {task:'West Pier · Optional supplies',deadline:'Orders while within 400 m',pierOffer:'In range'}
+        return {task:'Free patrol · '+patrolArea(c),deadline:'Return via '+s.goal.name+' · '+s.goal.hold+' s',pierOffer:meters+' m away'}
+      }
       return {task:'Weather recorder aboard',pierOffer:near?'In range':meters+' m away',
         deadline:near?'Pier in range · By 06:20 UTC':'Optional pier · '+meters+' m'}
     }

@@ -103,7 +103,7 @@ function checksum(text){
   return n>>>0
 }
 
-export function decodeBattle(raw,mission,larkSailing=false,morrowWindow=false,linden=false){
+export function decodeBattle(raw,mission,larkSailing=false,morrowWindow=false,linden=false,freePier=false){
   if(typeof raw!=='string'||raw.length>maxBytes)return null
   try{
     const packet=JSON.parse(raw)
@@ -135,10 +135,10 @@ export function decodeBattle(raw,mission,larkSailing=false,morrowWindow=false,li
     }else if(patrol&&(!automatic||helm!=='manual'||time>=7200))return null
     const ordinary=version>=20
     if(ordinary&&isWatch(seed))return null
-    const state=mission?startCareerPatrol(mission,larkSailing,seed,morrowWindow,linden):startEncounter(seed,!!(code%2),Math.floor(code/2),planned,offshore,helm)
+    const state=mission?startCareerPatrol(mission,larkSailing,seed,morrowWindow,linden,freePier):startEncounter(seed,!!(code%2),Math.floor(code/2),planned,offshore,helm)
     // A pre-accord journal already beyond the ending keeps the old return rules.
     if(mission&&!state.battle.career.ferry&&time>=ceasefireAt){
-      if(mission==='survey'||mission==='recovery')return null
+      if(mission==='survey'||mission==='recovery'||freePier)return null
       state.battle.career.legacy=true
     }
     if(patrol&&state.battle.patrol204!==true)return null
@@ -267,7 +267,7 @@ function checkpoint(raw,summary){
 export function encodeBattle(s,inputs){
   if(!s.single||s.result)throw Error('No ongoing single battle')
   const raw=packetFor(s,s.time,inputs)
-  const replay=s.battle.career?decodeBattle(raw,s.battle.career.mission,s.battle.career.larkSailing,s.battle.career.morrowWindow,s.battle.career.linden):verified?.raw===raw?verified:decodeBattle(raw)
+  const replay=s.battle.career?decodeBattle(raw,s.battle.career.mission,s.battle.career.larkSailing,s.battle.career.morrowWindow,s.battle.career.linden,s.battle.career.freePier):verified?.raw===raw?verified:decodeBattle(raw)
   // A cinematic banner expires on its own and is not part of the simulation.
   const live={...s}
   delete live.followNotice
