@@ -1,0 +1,255 @@
+{
+  "baseline": false,
+  "scale": 100,
+  "sha256": "8bfbd311666b03d3654fa67b5402e8378629a3fc4a0b115486659cc89021ab31",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "resize",
+      "focused": {
+        "width": 1280,
+        "height": 720,
+        "shell": true,
+        "time": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "focus": "declinePatch",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "offer": "Drive · Decide in 12s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "buttons": [
+          "patch",
+          "declinePatch"
+        ],
+        "hint": "PAUSED · Drive flooding · Reopen Workshop or reassign support"
+      },
+      "narrow": {
+        "width": 959,
+        "height": 720,
+        "shell": false,
+        "time": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "focus": "declinePatch",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "offer": "Drive · Decide in 12s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "buttons": [
+          "patch",
+          "declinePatch"
+        ],
+        "hint": "PAUSED · Drive flooding · Reopen Workshop or reassign support"
+      },
+      "after": {
+        "width": 959,
+        "height": 720,
+        "shell": false,
+        "time": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "focus": "pause",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "offer": "",
+        "buttons": [],
+        "hint": "PAUSED · Patch saved for a later breach"
+      },
+      "storageUnchanged": true,
+      "live": {
+        "width": 959,
+        "height": 720,
+        "shell": false,
+        "time": "03:04",
+        "paused": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "focus": "pause",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "offer": "",
+        "buttons": [],
+        "hint": "Click to steer · Drag to pan · Scroll to zoom"
+      },
+      "paused": {
+        "width": 959,
+        "height": 720,
+        "shell": false,
+        "time": "03:04",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "focus": "pause",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "offer": "",
+        "buttons": [],
+        "hint": "Paused · Click to preview heading · Space to resume"
+      }
+    },
+    {
+      "name": "fresh",
+      "focused": {
+        "width": 900,
+        "height": 720,
+        "shell": false,
+        "time": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "focus": "declinePatch",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "offer": "Drive · Decide in 12s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "buttons": [
+          "patch",
+          "declinePatch"
+        ],
+        "hint": "PAUSED · Drive flooding · Reopen Workshop or reassign support"
+      },
+      "after": {
+        "width": 900,
+        "height": 720,
+        "shell": false,
+        "time": "03:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "focus": "pause",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "offer": "",
+        "buttons": [],
+        "hint": "PAUSED · Patch saved for a later breach"
+      },
+      "storageUnchanged": true,
+      "live": {
+        "width": 900,
+        "height": 720,
+        "shell": false,
+        "time": "03:04",
+        "paused": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "focus": "pause",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "offer": "",
+        "buttons": [],
+        "hint": "Click to steer · Drag to pan · Scroll to zoom"
+      },
+      "paused": {
+        "width": 900,
+        "height": 720,
+        "shell": false,
+        "time": "03:04",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "focus": "pause",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "offer": "",
+        "buttons": [],
+        "hint": "Paused · Click to preview heading · Space to resume"
+      }
+    },
+    {
+      "name": "expiry",
+      "focused": {
+        "width": 900,
+        "height": 720,
+        "shell": false,
+        "time": "03:03",
+        "paused": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "focus": "declinePatch",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "offer": "Drive · Decide in 12s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "buttons": [
+          "patch",
+          "declinePatch"
+        ],
+        "hint": "Click to steer · Drag to pan · Scroll to zoom"
+      },
+      "last": {
+        "width": 900,
+        "height": 720,
+        "shell": false,
+        "time": "03:14",
+        "paused": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "focus": "declinePatch",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "offer": "Drive · Decide in 1s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "buttons": [
+          "patch",
+          "declinePatch"
+        ],
+        "hint": "Click to steer · Drag to pan · Scroll to zoom"
+      },
+      "after": {
+        "width": 900,
+        "height": 720,
+        "shell": false,
+        "time": "03:15",
+        "paused": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "focus": "pause",
+        "outline": "rgb(234, 188, 112) solid 2px",
+        "ring": true,
+        "offer": "",
+        "buttons": [],
+        "hint": "Click to steer · Drag to pan · Scroll to zoom"
+      },
+      "storageUnchanged": true,
+      "expiryReceipt": false
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "passed": true
+}
