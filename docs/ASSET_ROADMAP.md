@@ -4,7 +4,7 @@ The immediate goal is to let the player judge size, distance and the condition o
 
 ## Delivery order
 
-The first three steps have working code. The remainder is a proposed sequence, with no delivery dates or promise to ship every study. Player boat and water work can proceed alongside scenery.
+Rows with linked patrol evidence have working code. The remaining steps are proposals, with no delivery dates or promise to ship every study. Player boat and water work can proceed alongside scenery.
 
 | Stage | Models and art | What changes in the sandbox | Decision before proceeding |
 | --- | --- | --- | --- |
@@ -14,6 +14,7 @@ The first three steps have working code. The remainder is a proposed sequence, w
 | Next · Norwegian shelf and coast | Basalt, ledges, shingle, anemones, sea fans, the Mistral wreck, Lyra lighthouse, beacon and buoy | Give the seabed a readable slope and the coast recognizable landmarks. Start with a rock shelf and one navigation light. | Anchor placements to the same terrain as the chart. Check waterline, slope, parallax and clearance from multiple depths. Keep large obstacles out until collision, chart and exterior agree. |
 | In parallel · Player boats and water | New exterior passes on Trafalgar, T class, Gato and E class. Revisit the sail, deck fittings, plating, wake and underwater shadows. | Make the player's own boat the visual benchmark. Connect local wear and escaping air to the existing damage history and compartment view. | Compare intact, scraped, leaking, contained and repaired states at normal zoom. Test camera handoff, pressure changes, pause and reload. |
 | Working sea | Varda and Eider, Skerry coaster, Lofn and Sundby ferries, Ternholm, Nordlys, Havlys platform, Atlas and Heimdal | Different traffic roles should change where ships go, how long they stay, who queues for a berth and how a delayed departure propagates. | Give each moving vessel a job, dimensions, turning room and believable water interaction. Verify independent routes on multiple charts and a restored patrol. |
+| [In review · Atlantic surface wildlife](GANNETS.md) | Northern gannet with a seven-bone flight study and two instanced levels of detail | Occasional flybys give the sky depth above the player boat. | Check foreground distraction, thin wings at reduced resolution and visible ship clearance. |
 | Air and regional life | Kittiwake helicopter, Puffin floatplane, orca, cod, seal, skate, dogfish, wolffish and smaller seabed life | Add overhead movement, depth cues and region-specific life without cluttering the chart. | Review motion in flight and near water. Check that aircraft shadows, rotors and floats agree with height and movement. Keep ambient species tied to suitable waters. |
 | Ice margin | Berg, Rime, Fjell, Floe and Snowcap | Add moving ice and submerged ice profiles to suitable waters, with visible clearance and a reason to change course. | Test grounding, drift, underwater visibility and chart consistency in the shared sandbox before proposing a dedicated ice patrol. |
 
