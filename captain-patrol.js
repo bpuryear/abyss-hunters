@@ -1,4 +1,4 @@
-import {campaignSeeds,patrolArea,pickupDue,reliefScheduled,surveySite} from './captain-calendar.js'
+import {ferryDue,campaignSeeds,patrolArea,pickupDue,reliefScheduled,surveySite} from './captain-calendar.js'
 import {startEncounter} from './planner.js'
 import {switchRoute} from './traffic.js'
 
@@ -36,7 +36,7 @@ export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=
     return s
   }
   b.rival='Morrow'
-  b.career={mission,ferry:{x:1000,y:2500,radius:400,due:900},reliefAvailable:reliefScheduled(seed)}
+  b.career={mission,ferry:{x:1000,y:2500,radius:400,due:ferryDue},reliefAvailable:reliefScheduled(seed)}
   if(linden)b.career.linden=true
   b.assignmentDue=b.career.ferry.due
   return s

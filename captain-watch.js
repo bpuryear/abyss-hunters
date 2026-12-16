@@ -1,4 +1,4 @@
-import {patrolArea,diversionAt,reopenAt,morningTime,ceasefireAt,canVolunteer,surveyWindowOpen,volunteerFrom,eastReserved,surveySeconds,morrowSchedule,westReserved,westEnd} from './captain-calendar.js'
+import {reliefResponder,patrolArea,diversionAt,reopenAt,morningTime,ceasefireAt,canVolunteer,surveyWindowOpen,volunteerFrom,eastReserved,surveySeconds,morrowSchedule,westReserved,westEnd} from './captain-calendar.js'
 import {clock} from './operations.js'
 
 // A captain can help on a free patrol. The responder depends on who
@@ -51,7 +51,7 @@ export function advanceCareer(s){
     return 'Morrow passengers transferred to Sable. '+(c.reliefAvailable?'Lark keeps her sailing.':'Lark remains unavailable.')
   }
   if(!f.responder&&s.time===f.due){
-    f.responder=c.reliefAvailable?'Lark':'none'
+    f.responder=reliefResponder(c.reliefAvailable)
     f.at=s.time
     return c.reliefAvailable?'Lark took Morrow’s passengers. Her next sailing is cancelled.':'Morrow still needs assistance. No relief vessel available.'
   }

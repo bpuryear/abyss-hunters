@@ -1,6 +1,6 @@
 import {currentAt} from './current.js'
 import {startCareerPatrol} from './captain-patrol.js'
-import {utc,campaignSeeds,diversionAt,reliefScheduled,reopenAt,surveySite,surveyOffered,surveySeconds,westStart,westEnd} from './captain-calendar.js'
+import {afterFerryDeadline,utc,campaignSeeds,diversionAt,reliefScheduled,reopenAt,surveySite,surveyOffered,surveySeconds,westStart,westEnd} from './captain-calendar.js'
 
 const date='18 June 1984 · 06:00 UTC'
 const theatre='Norwegian Sea · Fictional conflict'
@@ -140,17 +140,18 @@ export function patrolBoard(show,name,onSail,onBack,seed=7){
 }
 
 export function secondBoard(show,career,sail,back,stay,selection,linden=false){
-  const {responder,reliefAvailable}=career.portReport
+  const {responder,reliefAvailable}=afterFerryDeadline(career.portReport)
   const onward=responder==='Sable'&&reliefAvailable
-  const onlyFree=responder==='none'&&reliefAvailable
-  const yesterday=responder==='Lark'?'Lark covered the ferry, cancelling its supply run.':
+  const yesterday=career.portReport.at===null&&reliefAvailable?'06:15 UTC · Lark will cover the ferry and cancel its supply run.':
+    responder==='Lark'?'Lark covered the ferry, cancelling its supply run.':
     responder==='Sable'?'Sable brought Morrow’s passengers home.':'Morrow’s request remains open.'
   const survey=surveyOffered(career)
-  const today=onlyFree?'No pickup assigned.':onward?'Lark sails with the island mail.':
+  const storm=career.portReport.time<1200?'Storm forecast for North Haven.':'Storm closed North Haven through Thursday.'
+  const today=onward?'Lark sails with the island mail.':
     reliefAvailable?'Supplies await pickup at West Pier.':'Lark unavailable from departure · Supplies at West Pier.'
   const request=survey?'<p>Passengers still waiting · Weather report requested.</p>':''
   function confirm(choice,area){
-    const cost=survey?'Both windows will close. Morrow will stay at Linden Roads without a report.':onlyFree?'Free patrol will no longer be available.':onward?
+    const cost=survey?'Both windows will close. Morrow will stay at Linden Roads without a report.':onward?
       'Lark will sail without meeting Sable. The island mail pickup will expire.':
       'The West Pier pickup window will close while Sable is in port.'
     show('Stay in Faslane?',`
@@ -163,8 +164,8 @@ export function secondBoard(show,career,sail,back,stay,selection,linden=false){
     cancel.focus()
     document.getElementById('confirmStay').onclick=stay
   }
-  departureBoard(show,career.name,sail,back,onlyFree?'explore':onward?'onward':'replacement',
-    `<p><b>18 June</b> · ${yesterday}</p><p><b>18 June 06:20</b> · Storm closed North Haven through Thursday.</p><p><b>19 June 06:00</b> · ${today}</p>${request}`,confirm,selection,career.seed,survey,linden)
+  departureBoard(show,career.name,sail,back,onward?'onward':'replacement',
+    `<p><b>18 June</b> · ${yesterday}</p><p><b>18 June 06:20</b> · ${storm}</p><p><b>19 June 06:00</b> · ${today}</p>${request}`,confirm,selection,career.seed,survey,linden)
 }
 
 const previews={

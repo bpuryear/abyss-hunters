@@ -1,4 +1,4 @@
-import {atLinden,lindenSecond,inYardAtDeparture,ceasefireAt,missedDeparture,surveyOffered,morrowWindow,ferryUpdate} from './captain-calendar.js'
+import {reliefNews,atLinden,lindenSecond,inYardAtDeparture,ceasefireAt,missedDeparture,surveyOffered,morrowWindow,ferryUpdate} from './captain-calendar.js'
 import {yardSummary,ferryCredit,firstDuty,portUpdate,retrospective,serviceRecord,lossRecord} from './captain-review.js'
 import {loseCommand,restoreEarlier,newCaptain,loadCaptain,saveCaptain,settleCaptain,nextCaptain,endCaptain,stayCaptain,waitCaptain} from './captain-save.js'
 import {captainForm,patrolBoard,secondBoard} from './captain-ui.js'
@@ -101,7 +101,7 @@ export function captainFlow(show,launch,button,home){
     launch(slot.replay.state,slot.replay.inputs,slot.replay)
   }
   function record(s){
-    return '<p>Commander '+escapeName(captain.name)+' · Royal Navy<br>HMS Sable · Faslane<br>'+date(captain,s.time)+' · '+assignment(captain)+'</p>'
+    return '<p>Commander '+escapeName(captain.name)+' · Royal Navy<br>HMS Sable · Faslane<br>'+date(captain,s.time)+' · '+assignment(captain)+'</p>'+(reliefNews(captain)?'<p>'+reliefNews(captain)+'</p>':'')
   }
   function pause(s){
     show('Patrol paused',record(s)+button('close','Resume')+button('saveCaptain','Save patrol')+button('settings','Settings')+button('leaveCareer','Leave'),'')
@@ -142,6 +142,7 @@ export function captainFlow(show,launch,button,home){
     const start=Date.parse(captain.calendar.slice(0,10)+'T06:00:00Z')
     const elapsed=(Date.parse(captain.calendar)-start)/1000
     show('Faslane · Radio watch','<p>19 June 1984 · <span id="radioTime"></span> UTC</p>'+
+      (reliefNews(captain)?'<p>'+reliefNews(captain)+'</p>':'')+
       (captain.stayed?'<p>HMS Sable remained in port. '+portUpdate(captain)+'</p>':'')+
       (ferryUpdate(captain)?'<p>'+ferryUpdate(captain)+'</p>':'')+
       '<p>North Haven traffic cleared East at 06:35. Both delegations will report from Reykjavík at 06:45.</p>'+
@@ -184,7 +185,7 @@ export function captainFlow(show,launch,button,home){
     const sailing=!first.reliefAvailable?'Lark unavailable from departure. Supplies at West Pier on 19 June at 06:00 UTC.'+
       (surveyOffered(captain)?'<br>Passengers still waiting. Morrow requests a weather report.':''):
       first.responder==='Sable'?'Your transfer freed Lark to carry the mail on 19 June at 06:00 UTC.':
-      first.responder==='Lark'?'Lark cancelled its supply run to cover the ferry. Cargo awaits pickup at West Pier.':'No island assignment confirmed.'
+      first.responder==='Lark'?'Lark cancelled its supply run to cover the ferry. Cargo awaits pickup at West Pier.':'Lark is due to cover Morrow at 06:15 UTC. West Pier will need a replacement pickup.'
     const delivery=second&&(second.volunteeredAt?
       (second.reportedAt?'Free patrol assist · Weather report sent to Morrow.':'Free patrol · No weather report sent.'):
       captain.mission==='survey'?(second.reportedAt?'Weather report sent to Morrow.':'No weather report sent.'):
@@ -194,6 +195,7 @@ export function captainFlow(show,launch,button,home){
       '<p>'+(second?assignment(captain):first.yard?firstDuty(first):'At departure · '+firstDuty(first))+
       (yardPlan?'<br>Returned to Faslane · ':'<br>Faslane · ')+date(captain,(second??first).time)+'</p><p><b>'+(delivery||passengers)+'</b></p><p>'+
       yardPlan+
+      (reliefNews(captain)?reliefNews(captain)+'</p><p>':'')+
       (ferryUpdate(captain)?ferryUpdate(captain)+'</p><p>':'')+
       (late?'Still at sea for the 19 June 06:00 departure. No further sailing before the accord.':second?(archived?'Archived patrol · This return predates the accord update.':'Reykjavík talks continue. A joint statement is due at 06:45 UTC.'):sailing)+'</p><p>'+storm+'</p>'+
       (waitOnly?(archived?'':'<button id="waitAccord">Wait for the '+(yard?'19 June ':'')+'06:45 report</button>'):'<button id="reviewOrders">Review orders</button>')+

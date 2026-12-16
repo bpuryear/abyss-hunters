@@ -1,4 +1,4 @@
-import {ceasefireAt,nextMorning,lindenSecond,inYardAtDeparture,readyAt,ferryUpdate,missedDeparture,missedPickup,pickupDue} from './captain-calendar.js'
+import {reliefNews,ceasefireAt,nextMorning,lindenSecond,inYardAtDeparture,readyAt,ferryUpdate,missedDeparture,missedPickup,pickupDue} from './captain-calendar.js'
 import {showTimeline,showHeadlines} from './captain-timeline.js'
 
 // Both patrols depart at 06:00 UTC. A first return can fall on the next day.
@@ -65,11 +65,12 @@ export function yardSummary(report){
 
 function firstPatrol(report,entry,hasFollowUp,interactive=true){
   const {responder,at,time,reliefAvailable}=report
-  const transfer=hasFollowUp?'Morrow’s passengers were still waiting when Sable returned.':ferryCredit(report)
+  const transfer=hasFollowUp||at===null?'Morrow’s passengers were still waiting when Sable returned.':ferryCredit(report)
   const pickup=responder==='Sable'||responder==='Lark'?' · '+stamp(at)+' passengers boarded '+responder:''
-  const consequence=!reliefAvailable?'Lark was unavailable.':
+  const consequence=at===null&&reliefAvailable?'Sable returned before the ferry deadline.':
+    !reliefAvailable?'Lark was unavailable.':
     responder==='Sable'?'That freed Lark for the 19 June mail run.':
-    responder==='Lark'?'Lark cancelled her supply run.':'Sable returned before the ferry deadline.'
+    'Lark cancelled her supply run.'
   return `<section>
     <h3>Patrol 1 · 18 June · ${firstDuty(report)}</h3>
     <p class="reviewTimes">06:00 departure${pickup} · ${stamp(time)} return</p>
@@ -182,6 +183,7 @@ function recordBody(career){
     <button id="commandReview">Command review</button>
     </div>
     ${patrolRows(career,entries,true)}
+    ${reliefNews(career)?`<p class="portStay">${reliefNews(career)}</p>`:''}
     ${ferry?`<p class="portStay">${ferry}</p>`:''}`
 }
 
