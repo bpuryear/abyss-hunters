@@ -18,7 +18,7 @@ Open **Y** and move over the profile or hover over the projected path. With the 
 - [0.219](evidence/core220/before/ahead.jpg) and [0.220](evidence/core220/play/ahead.jpg) at +35 seconds. Six matched 1280 × 720 poses retained 036°, 9 kn and 38 m. Hovering picked the same second. An arrow then selected +36 seconds and leaving the chart preserved it. [Report](evidence/core220/play/report.json)
 - Reviewers found the [first inset](evidence/core220/inset-first.jpg) ambiguous. The [revised inset](evidence/core220/play/inset.jpg) labels +6:00 where space permits and keeps the depth unit on one line.
 - [Live test](evidence/core220/live/report.json) ordered a dive, inspected [first grounding](evidence/core220/live/ordered.jpg), advanced 12 seconds, zoomed, panned and measured. A focused selection stays at [the chosen offset](evidence/core220/live/focused.jpg). Selecting grounding again moves it from +1:13 to [the current +1:01](evidence/core220/live/later.jpg). The two amber marks can crowd each other. No unrequested helm changes or browser errors.
-- At crossings equal distances favor the earlier sample. Near the boat or at coarse scales use the graph. The plotted line samples every five seconds and can end a few seconds short of the final one-second forecast sample. Clearance covers the hull. The ring marks its reference point.
+- At crossings equal distances favor the earlier sample. Near the boat or at coarse scales use the graph. The plotted line samples every five seconds and includes a shorter final segment when needed. Clearance covers the hull. The ring marks its reference point.
 
 Run npm test, npm run build and npm run offline. With the prior artifact beside the checkout run the following.
 
@@ -30,3 +30,15 @@ node tools/standalone.js
 ```
 
 All 1,123 tests passed. Standalone ran with zero external requests and no script errors. Internal desktop checks leave native M2 performance and blinded comparisons open.
+
+## Keeping the chart warning visible
+
+When a fixed inspection time moves past the first grounding, two overlapping rings can obscure the warning. Moving the cursor would give a false position. Instead the ring widens within 25 chart pixels and leaves the warning visible through a gap in its outline. The timestamp can switch sides. At the chart edge read the selected time on the graph.
+
+Run `node tools/profile-live220.mjs` against the offline build. Compare the warning at +1:01 with the manual cursor at +1:02, then advance five seconds. The warning should still be readable at +0:56, the cursor should hold +1:02 and orders should stay at 036°, 9 kn and 220 m.
+
+[Before](evidence/patrol-check/previous.jpg) and [after](evidence/patrol-check/offset.jpg) on the same 1280 × 720 chart. One blinded AI reader slightly preferred the wider ring and could still mistake +1:02 for the warning time. The graph lists both readings. At the inset edge the wider ring hides if it cannot fit. The time label also hides if its leader would cross the warning.
+
+[Surfacing during the gale](evidence/patrol-check/storm.jpg) replaces grounding with storm damage. The ring previously showed a safe colour. The [browser test](evidence/patrol-check/report.json) now checks storm tracking at +0:41 and releases it after ordering 38 m. The previous test incorrectly expected surfacing to clear all hazards.
+
+The chart and ruler now include the same final surviving second as the depth graph. In the gale replay the old ruler stopped at +40 s. The forecast now includes +42 s, verified against actual movement before the loss at +43 s. Run `node --test ruler-track.test.js profile-link.test.js` to check the endpoint and cursor geometry.
