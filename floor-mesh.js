@@ -39,16 +39,16 @@ export function floorMesh(scene,uniforms,common){
         float drift=n(q*.084+46.);
         float ridge=fb(q*vec2(.053,.018)+vec2(.32,-.19)*(drift-.5));
         float grit=fb(q*.59);
-        float grain=texture2D(noiseField,q*.023).r;
+        // Smooth the slope between grains. Bilinear height alone leaves
+        // rectangular highlights where loose shingle meets the sand.
+        float grain=fastWater?texture2D(noiseField,q*.023).r:n(q*11.776+vec2(2.3,-1.2)*(grit-.5)-.5);
         // Fine sediment loses contrast sooner than the underlying slopes.
         float detail=1.-.38*smoothstep(115.,265.,range);
-        // Low parallel sand ripples break up at rocky outcrops. Suppress
-        // unresolved crests when looking along the bed.
-        float phase=q.x*8.+23.*ridge+17.*drift+2.*grit;
-        float stripe=sin(phase)*(1.-smoothstep(.5,3.,fwidth(phase)));
         float height;
         vec3 sand;
         if(fastWater){
+          float phase=q.x*8.+23.*ridge+17.*drift+2.*grit;
+          float stripe=sin(phase)*(1.-smoothstep(.5,3.,fwidth(phase)));
           float stone=smoothstep(.51,.69,ridge+detail*(.41*(grit-.5)+.12*(grain-.5)));
           height=.8*ridge+(.12+.57*stone)*grit+.033*grain+.033*stripe*smoothstep(.18,.72,drift);
           sand=mix(vec3(.165,.348,.347),vec3(.042,.124,.147),stone);
@@ -62,7 +62,7 @@ export function floorMesh(scene,uniforms,common){
           float nearRock=1.-smoothstep(.10,.37,footprint);
           float gravel=1.-smoothstep(.04,.25,footprint);
           float slope=smoothstep(.006,.055,length(rock.xz));
-          float exposure=ridge+.055*slope+detail*(.31*(grit-.5)+.08*(grain-.5));
+          float exposure=ridge+.055*slope+detail*(.31*(grit-.5)+.045*(grain-.5));
           float stone=smoothstep(.53,.66,exposure+.09*nearRock*(slab.g-.5));
           float margin=gravel*smoothstep(.46,.59,exposure)*(1.-.45*stone);
           // Sediment fills most cracks. Leave occasional chipped edges where
@@ -70,8 +70,16 @@ export function floorMesh(scene,uniforms,common){
           float seam=nearRock*stone*smoothstep(.43,.73,grit+.24*(chips.g-.5));
           float bevel=seam*smoothstep(.0,.36,slab.r);
           float pebble=margin*smoothstep(.09,.78,chips.r)*smoothstep(.14,.78,chips.g);
-          height=.8*ridge+(.12+.29*stone)*grit+.018*grain
-            +.023*stripe*smoothstep(.26,.69,drift)*(1.-stone)
+          // Two local wave trains share the chart's drift field. The
+          // shorter crests split off in patches and fade first at distance.
+          float run=dot(q,vec2(6.6,.85))+39.*drift+16.*ridge+2.1*grit;
+          float fork=dot(q,vec2(9.2,-1.6))+19.*drift+35.*ridge-1.6*grit;
+          float cover=smoothstep(.18,.61,drift+.28*(grit-.5))*(1.-stone);
+          float lobe=smoothstep(.26,.68,grit+.42*(ridge-.5));
+          float ripple=mix(sin(run)*(1.-smoothstep(.10,.39,footprint)),
+                           sin(fork)*(1.-smoothstep(.08,.28,footprint)),lobe);
+          height=.8*ridge+(.12+.29*stone)*grit+.011*grain
+            +.034*ripple*cover
             +.085*(bevel-seam)+.077*pebble;
           sand=mix(vec3(.176,.355,.341),vec3(.078,.186,.208),stone);
           sand*=1.+nearRock*stone*.39*(slab.g-.5)+.37*(bevel-seam);

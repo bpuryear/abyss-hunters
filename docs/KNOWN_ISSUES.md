@@ -6,7 +6,7 @@
 
 - [0.218](COAST218.md) The shallow Norwegian orbit obstruction is fixed in the test case. Check the 320 m transition on grazing views and as the eye crosses the surface.
 
-- [0.217](SHELF217.md) The revised material still has regular ripples and needs native frame timings.
+- [0.217](SHELF217.md) The [revised ripples](SAND_RIPPLES.md) still show some parallel runs and soft gravel at low angles. Native frame timings remain open.
 
 - [0.216](CONVOY216.md) Detailed ships increase offline size and retained memory. Check first focus on native hardware, rail aliasing and bow foam.
 

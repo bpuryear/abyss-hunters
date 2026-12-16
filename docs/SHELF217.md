@@ -25,7 +25,7 @@ npm run offline
 node tools/standalone.js
 BUILD=../Abyss-0.216.0.html node tools/shelf217.mjs
 node tools/shelf217.mjs
-node tools/floor-cost217.mjs
+BASELINE=5f8fde3 node tools/floor-cost217.mjs
 ```
 
 Both reviewers preferred the revision in all three views. The cost is less visible texture in the hull shadow. Foreground grit can still look pixelated and the sand ripples remain too regular. The final Economy branch left all three reviewed Balanced JPEG hashes unchanged.
@@ -33,3 +33,5 @@ Both reviewers preferred the revision in all three views. The cost is less visib
 The [isolated floor draw](evidence/core217/cost.json) on Chromium SwiftShader at 640 × 360 took 51.8 → 64.1 ms median near the bottom and 92.65 → 113.7 ms at a grazing angle with the test suite idle. These include synchronous readback. This is a rendering cost regression. See also the [busy run](evidence/core217/busy.json), [initial pass](evidence/core217/first-cost.json) and [revision before Economy fallback](evidence/core217/review-cost.json). Economy and small buffers take the original shading branch. At both test angles zero pixels differed from 0.216 by three or more RGB levels in that branch. The shared shader still allocates the texture. No native M2 frame times were measured.
 
 1,106 tests passed. Production and standalone builds passed. Chromium ran offline with no external requests or script errors.
+
+See the [sand ripple follow-up](SAND_RIPPLES.md) for matched patrol views, moving samples and the revised Economy check.

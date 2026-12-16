@@ -1,0 +1,44 @@
+--- a/floor-mesh.js
++++ b/floor-mesh.js
+@@ -39,7 +39,9 @@
+         float drift=n(q*.084+46.);
+         float ridge=fb(q*vec2(.053,.018)+vec2(.32,-.19)*(drift-.5));
+         float grit=fb(q*.59);
+-        float grain=texture2D(noiseField,q*.023).r;
++        // Smooth the slope between grains. Bilinear height alone leaves
++        // rectangular highlights where loose shingle meets the sand.
++        float grain=fastWater?texture2D(noiseField,q*.023).r:n(q*11.776+vec2(2.3,-1.2)*(grit-.5)-.5);
+         // Fine sediment loses contrast sooner than the underlying slopes.
+         float detail=1.-.38*smoothstep(115.,265.,range);
+         float height;
+@@ -60,7 +62,7 @@
+           float nearRock=1.-smoothstep(.10,.37,footprint);
+           float gravel=1.-smoothstep(.04,.25,footprint);
+           float slope=smoothstep(.006,.055,length(rock.xz));
+-          float exposure=ridge+.055*slope+detail*(.31*(grit-.5)+.08*(grain-.5));
++          float exposure=ridge+.055*slope+detail*(.31*(grit-.5)+.045*(grain-.5));
+           float stone=smoothstep(.53,.66,exposure+.09*nearRock*(slab.g-.5));
+           float margin=gravel*smoothstep(.46,.59,exposure)*(1.-.45*stone);
+           // Sediment fills most cracks. Leave occasional chipped edges where
+@@ -70,14 +72,14 @@
+           float pebble=margin*smoothstep(.09,.78,chips.r)*smoothstep(.14,.78,chips.g);
+           // Two local wave trains share the chart's drift field. The
+           // shorter crests split off in patches and fade first at distance.
+-          float run=dot(q,vec2(6.8,1.3))+29.*drift+16.*ridge+1.6*grit;
+-          float fork=dot(q,vec2(9.7,-2.4))+15.*drift+28.*ridge-1.1*grit;
++          float run=dot(q,vec2(6.6,.85))+39.*drift+16.*ridge+2.1*grit;
++          float fork=dot(q,vec2(9.2,-1.6))+19.*drift+35.*ridge-1.6*grit;
+           float cover=smoothstep(.18,.61,drift+.28*(grit-.5))*(1.-stone);
+-          float lobe=smoothstep(.20,.75,grit+.42*(ridge-.5));
+-          float ripple=mix(sin(run)*(1.-smoothstep(.05,.31,footprint)),
+-                           sin(fork)*(1.-smoothstep(.04,.21,footprint)),lobe);
+-          height=.8*ridge+(.12+.29*stone)*grit+.018*grain
+-            +.030*ripple*cover
++          float lobe=smoothstep(.26,.68,grit+.42*(ridge-.5));
++          float ripple=mix(sin(run)*(1.-smoothstep(.10,.39,footprint)),
++                           sin(fork)*(1.-smoothstep(.08,.28,footprint)),lobe);
++          height=.8*ridge+(.12+.29*stone)*grit+.011*grain
++            +.034*ripple*cover
+             +.085*(bevel-seam)+.077*pebble;
+           sand=mix(vec3(.176,.355,.341),vec3(.078,.186,.208),stone);
+           sand*=1.+nearRock*stone*.39*(slab.g-.5)+.37*(bevel-seam);
