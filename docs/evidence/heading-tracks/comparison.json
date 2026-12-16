@@ -1,0 +1,139 @@
+{
+  "old": "bce8a5b927f34a6cca73dc458da951b63ce40f4c33f08b3168d3c7ba82d40545",
+  "revised": "701820e389a5b690697079d3b2f3efc817df41ac3b77c4663e481c3a712a615b",
+  "browser": "156.0.8078.79",
+  "matchedRuns": [
+    {
+      "mission": "survey",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "legend": "Gold proposal\nDotted current track",
+      "covered": false,
+      "overflow": 0,
+      "panelHeight": 136.6875,
+      "proposed": "021",
+      "initialFocus": "confirmHeading",
+      "afterOutside": "confirmHeading",
+      "confirmed": true,
+      "runningHeading": "65"
+    },
+    {
+      "mission": "recovery",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "legend": "Gold proposal\nDotted current track",
+      "covered": false,
+      "overflow": 0,
+      "panelHeight": 136.6875,
+      "proposed": "328",
+      "initialFocus": "confirmHeading",
+      "afterOutside": "confirmHeading",
+      "confirmed": true,
+      "runningHeading": "65"
+    },
+    {
+      "mission": "survey",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "legend": "Gold proposal\nDotted current track",
+      "covered": false,
+      "overflow": 0,
+      "panelHeight": 121.5625,
+      "proposed": "023",
+      "initialFocus": "confirmHeading",
+      "afterOutside": "confirmHeading",
+      "confirmed": true,
+      "runningHeading": "67"
+    },
+    {
+      "mission": "recovery",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "legend": "Gold proposal\nDotted current track",
+      "covered": false,
+      "overflow": 0,
+      "panelHeight": 121.5625,
+      "proposed": "326",
+      "initialFocus": "confirmHeading",
+      "afterOutside": "confirmHeading",
+      "confirmed": true,
+      "runningHeading": "67"
+    },
+    {
+      "mission": "survey",
+      "width": 1536,
+      "height": 960,
+      "scale": 110,
+      "legend": "Gold proposal\nDotted current track",
+      "covered": false,
+      "overflow": 0,
+      "panelHeight": 131.1875,
+      "proposed": "021",
+      "initialFocus": "confirmHeading",
+      "afterOutside": "confirmHeading",
+      "confirmed": true,
+      "runningHeading": "65"
+    },
+    {
+      "mission": "recovery",
+      "width": 1536,
+      "height": 960,
+      "scale": 110,
+      "legend": "Gold proposal\nDotted current track",
+      "covered": false,
+      "overflow": 0,
+      "panelHeight": 131.1875,
+      "proposed": "328",
+      "initialFocus": "confirmHeading",
+      "afterOutside": "confirmHeading",
+      "confirmed": true,
+      "runningHeading": "65"
+    }
+  ],
+  "snapshots": {
+    "1440-120-recovery.jpg": [
+      "0cc509721223c1f43303535d66d59d5a1cc47dd7543531697ba1c1382a92a22d",
+      "0379182cde1e034d34734c520d8bcb792ae3ef0e6e484500c59ddc6787e04dd9"
+    ],
+    "1440-120-survey.jpg": [
+      "d7564603607e1c427575746423e7bfe74542437fc4c1cd440688fd8be4e8987a",
+      "4e84e8cbb7e015672ee910607bd64b6191f500e67919a9dc7ecb5eada3424fac"
+    ],
+    "1536-110-recovery.jpg": [
+      "081ef50c594acb331422fc6055c2e240655fb938c2fafea1e1ee070d8aa5745c",
+      "73d6452d5196b15f11f3aafadf135789a955cb2347c2a5328f87a98b84438fd7"
+    ],
+    "1536-110-survey.jpg": [
+      "83c7e4522ed86a055f5ea5b09595340e401c71eebc65de0e8feca3e2a202b937",
+      "aeeeb67cbb10a943230da11fecaae2a2f9c0aa37949e92218f91ce296d145699"
+    ],
+    "1920-100-recovery.jpg": [
+      "e9ee79a2083c1ed16e73ae444a5667685c84d11451aa230410e0ec902795f820",
+      "8f8e7b1640364088273d667b2f7c92c5aac04b86d1486c794369bcf2af376ab2"
+    ],
+    "1920-100-survey.jpg": [
+      "f24033abb18a4bd6d56c83f28d76ab0e26ae051451a33b5df1bcf2fa42c9e260",
+      "dd93b329fe1b75aca88af09889b9d19ce321e3272f7ee6544745e0ba05c5ac16"
+    ],
+    "recovery-away.jpg": [
+      "d2532da8a4e5137a4916e584e6c60320f379b0253df65964a9e0802cedc3142e",
+      "4ea4b17f3c86a2f9ac9f90e248258a0d21156678abf149f2a6b118c9f2c8f788"
+    ],
+    "recovery-cancel.jpg": [
+      "4b083661f5bc0324e60f7ebb9fa9cb91d7e46ab6fd64a71fe1200741379ea4cb",
+      "4b083661f5bc0324e60f7ebb9fa9cb91d7e46ab6fd64a71fe1200741379ea4cb"
+    ],
+    "survey-away.jpg": [
+      "a8278ae33ffd239d0cb95552be7f9bdda60aa37b63173ea153bba9e587054e1f",
+      "4e1e5b06f7fc0b5a3f1e18d1a17d5661f26b1be0d5223086ea04027e7d5ef104"
+    ],
+    "survey-cancel.jpg": [
+      "beaeb3a2e11a87da0e53c41caf0f19e91dc571d15388f849b0d04e562bb14707",
+      "beaeb3a2e11a87da0e53c41caf0f19e91dc571d15388f849b0d04e562bb14707"
+    ]
+  }
+}
