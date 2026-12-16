@@ -119,3 +119,15 @@
 #captainReview .reviewLedger section{display:flex;flex-direction:column}
 #captainReview .creditLine{margin-top:auto;padding-top:.55rem;color:#a6efca;font-size:.89rem}
 #captainReview #portBack{margin-top:1rem}
+#panel[data-screen=captain]:has(#campaignTimeline){width:min(94vw,65rem)}
+.reviewActions,.eventControls,#eventFrame{display:grid;gap:.7rem;align-items:center}
+.reviewActions{grid-template-columns:1fr 1fr}
+#eventFrame{grid-template-columns:58% 1fr;background:#101a1a}
+#eventFrame section{padding:1rem}
+#eventFrame svg{display:block;background:#10242b;width:100%;font:17px var(--display);fill:#e3f4e9}
+#eventFrame .captainStamp{color:#a6efca}
+#eventFrame h3{font:700 1.45rem var(--book);margin:1rem 0 .5rem}
+#eventFrame p{margin:0}
+.eventControls{grid-template-columns:12rem 1fr 12rem;margin:1rem 0}
+#eventSeek{width:100%;margin:0;accent-color:var(--hot);cursor:pointer}
+.eventControls button:disabled{opacity:.5;cursor:default}
