@@ -1,0 +1,4355 @@
+{
+  "smoke": false,
+  "uninterrupted": true,
+  "width": 1440,
+  "height": 900,
+  "scale": 120,
+  "browser": "156.0.8078.79",
+  "sha256": "7ada315405b6dbfafb2872d347c0708cc49718fbcbab25081cdf955941ace545",
+  "started": "2026-12-16T18:43:45.687Z",
+  "activeMs": 7201326.411452,
+  "samples": [
+    {
+      "activeMs": 30216,
+      "time": 30,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2641 m\nWithin 400 m · 14:30 left",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1692,
+      "p50": 16.69999999999891,
+      "p95": 16.799999999999272,
+      "max": 199.90000000000146,
+      "heapBytes": 26206610,
+      "visible": true
+    },
+    {
+      "activeMs": 60242,
+      "time": 60,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2627 m\nWithin 400 m · 14:00 left",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1749,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999995634,
+      "max": 216.60000000000582,
+      "heapBytes": 25848838,
+      "visible": true
+    },
+    {
+      "activeMs": 90261,
+      "time": 90,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2613 m\nWithin 400 m · 13:30 left",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1708,
+      "p50": 16.69999999999709,
+      "p95": 16.80000000000291,
+      "max": 250,
+      "heapBytes": 26055482,
+      "visible": true
+    },
+    {
+      "activeMs": 120274,
+      "time": 120,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2599 m\nWithin 400 m · 13:00 left",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1668,
+      "p50": 16.69999999999709,
+      "p95": 16.80000000000291,
+      "max": 400,
+      "heapBytes": 16055763,
+      "visible": true
+    },
+    {
+      "activeMs": 150296,
+      "time": 150,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2586 m\nWithin 400 m · 12:30 left",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1689,
+      "p50": 16.699999999982538,
+      "p95": 16.800000000017462,
+      "max": 149.89999999999418,
+      "heapBytes": 16440011,
+      "visible": true
+    },
+    {
+      "activeMs": 180437,
+      "time": 180,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2572 m\nWithin 400 m · 12:00 left",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1598,
+      "p50": 16.699999999982538,
+      "p95": 33.20000000001164,
+      "max": 316.69999999998254,
+      "heapBytes": 16557595,
+      "visible": true
+    },
+    {
+      "activeMs": 210473,
+      "time": 210,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2558 m\nWithin 400 m · 11:30 left",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1505,
+      "p50": 16.699999999982538,
+      "p95": 33.29999999998836,
+      "max": 466.5999999999767,
+      "heapBytes": 15804166,
+      "visible": true
+    },
+    {
+      "activeMs": 240492,
+      "time": 240,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2544 m\nWithin 400 m · 11:00 left",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1732,
+      "p50": 16.699999999982538,
+      "p95": 16.79999999998836,
+      "max": 150,
+      "heapBytes": 16817811,
+      "visible": true
+    },
+    {
+      "activeMs": 270526,
+      "time": 270,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2530 m\nWithin 400 m · 10:30 left",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1733,
+      "p50": 16.699999999982538,
+      "p95": 16.79999999998836,
+      "max": 383.29999999998836,
+      "heapBytes": 16382537,
+      "visible": true
+    },
+    {
+      "activeMs": 300561,
+      "time": 300,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2516 m\nWithin 400 m · 10:00 left",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1775,
+      "p50": 16.70000000001164,
+      "p95": 16.79999999998836,
+      "max": 100,
+      "heapBytes": 16270289,
+      "visible": true
+    },
+    {
+      "activeMs": 330604,
+      "time": 330,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2503 m\nWithin 400 m · 09:30 left",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1748,
+      "p50": 16.70000000001164,
+      "p95": 16.79999999998836,
+      "max": 200,
+      "heapBytes": 15892860,
+      "visible": true
+    },
+    {
+      "activeMs": 360626,
+      "time": 360,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2489 m\nWithin 400 m · 09:00 left",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1782,
+      "p50": 16.70000000001164,
+      "p95": 16.79999999998836,
+      "max": 99.89999999996508,
+      "heapBytes": 15973031,
+      "visible": true
+    },
+    {
+      "activeMs": 390639,
+      "time": 390,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2475 m\nWithin 400 m · 08:30 left",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1786,
+      "p50": 16.70000000001164,
+      "p95": 16.79999999998836,
+      "max": 133.30000000004657,
+      "heapBytes": 16635843,
+      "visible": true
+    },
+    {
+      "activeMs": 420674,
+      "time": 420,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2461 m\nWithin 400 m · 08:00 left",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1778,
+      "p50": 16.70000000001164,
+      "p95": 16.79999999998836,
+      "max": 100.09999999997672,
+      "heapBytes": 15790702,
+      "visible": true
+    },
+    {
+      "activeMs": 450716,
+      "time": 450,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2447 m\nWithin 400 m · 07:30 left",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1783,
+      "p50": 16.70000000001164,
+      "p95": 16.79999999998836,
+      "max": 83.40000000002328,
+      "heapBytes": 15900022,
+      "visible": true
+    },
+    {
+      "activeMs": 480751,
+      "time": 480,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2434 m\nWithin 400 m · 07:00 left",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1782,
+      "p50": 16.70000000001164,
+      "p95": 16.79999999998836,
+      "max": 83.40000000002328,
+      "heapBytes": 16013327,
+      "visible": true
+    },
+    {
+      "activeMs": 510763,
+      "time": 510,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2420 m\nWithin 400 m · 06:30 left",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1797,
+      "p50": 16.699999999953434,
+      "p95": 16.70000000001164,
+      "max": 66.70000000001164,
+      "heapBytes": 16336196,
+      "visible": true
+    },
+    {
+      "activeMs": 540787,
+      "time": 540,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2406 m\nWithin 400 m · 06:00 left",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1774,
+      "p50": 16.699999999953434,
+      "p95": 16.79999999993015,
+      "max": 83.40000000002328,
+      "heapBytes": 16050128,
+      "visible": true
+    },
+    {
+      "activeMs": 570832,
+      "time": 570,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2392 m\nWithin 400 m · 05:30 left",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1789,
+      "p50": 16.699999999953434,
+      "p95": 16.79999999993015,
+      "max": 116.59999999997672,
+      "heapBytes": 16307192,
+      "visible": true
+    },
+    {
+      "activeMs": 600876,
+      "time": 600,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2379 m\nWithin 400 m · 05:00 left",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1791,
+      "p50": 16.699999999953434,
+      "p95": 16.79999999993015,
+      "max": 66.70000000006985,
+      "heapBytes": 15819288,
+      "visible": true
+    },
+    {
+      "activeMs": 630924,
+      "time": 630,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2365 m\nWithin 400 m · 04:30 left",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1786,
+      "p50": 16.699999999953434,
+      "p95": 16.79999999993015,
+      "max": 100,
+      "heapBytes": 16247522,
+      "visible": true
+    },
+    {
+      "activeMs": 660961,
+      "time": 661,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2351 m\nWithin 400 m · 03:59 left",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1791,
+      "p50": 16.699999999953434,
+      "p95": 16.70000000006985,
+      "max": 116.70000000006985,
+      "heapBytes": 16396958,
+      "visible": true
+    },
+    {
+      "activeMs": 690999,
+      "time": 691,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2337 m\nWithin 400 m · 03:29 left",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1782,
+      "p50": 16.699999999953434,
+      "p95": 16.70000000006985,
+      "max": 83.40000000002328,
+      "heapBytes": 15946768,
+      "visible": true
+    },
+    {
+      "activeMs": 721035,
+      "time": 721,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2323 m\nWithin 400 m · 02:59 left",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1790,
+      "p50": 16.699999999953434,
+      "p95": 16.70000000006985,
+      "max": 100,
+      "heapBytes": 15989611,
+      "visible": true
+    },
+    {
+      "activeMs": 751073,
+      "time": 751,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2309 m\nWithin 400 m · 02:29 left",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1795,
+      "p50": 16.699999999953434,
+      "p95": 16.79999999993015,
+      "max": 83.29999999993015,
+      "heapBytes": 16126769,
+      "visible": true
+    },
+    {
+      "activeMs": 781089,
+      "time": 781,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2296 m\nWithin 400 m · 01:59 left",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1791,
+      "p50": 16.699999999953434,
+      "p95": 16.70000000006985,
+      "max": 66.70000000006985,
+      "heapBytes": 16473969,
+      "visible": true
+    },
+    {
+      "activeMs": 811124,
+      "time": 811,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2282 m\nWithin 400 m · 01:29 left",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1784,
+      "p50": 16.699999999953434,
+      "p95": 16.79999999993015,
+      "max": 83.40000000002328,
+      "heapBytes": 16182892,
+      "visible": true
+    },
+    {
+      "activeMs": 841163,
+      "time": 841,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2268 m\nWithin 400 m · 00:59 left",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1788,
+      "p50": 16.699999999953434,
+      "p95": 16.70000000006985,
+      "max": 99.90000000002328,
+      "heapBytes": 15982425,
+      "visible": true
+    },
+    {
+      "activeMs": 871201,
+      "time": 871,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2255 m\nWithin 400 m · 00:29 left",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1791,
+      "p50": 16.699999999953434,
+      "p95": 16.70000000006985,
+      "max": 83.40000000002328,
+      "heapBytes": 16382132,
+      "visible": true
+    },
+    {
+      "activeMs": 901234,
+      "time": 901,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1786,
+      "p50": 16.699999999953434,
+      "p95": 16.79999999993015,
+      "max": 66.70000000006985,
+      "heapBytes": 16401962,
+      "visible": true
+    },
+    {
+      "activeMs": 931267,
+      "time": 931,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1790,
+      "p50": 16.699999999953434,
+      "p95": 16.70000000006985,
+      "max": 116.69999999995343,
+      "heapBytes": 16833226,
+      "visible": true
+    },
+    {
+      "activeMs": 961305,
+      "time": 961,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1798,
+      "p50": 16.699999999953434,
+      "p95": 16.70000000006985,
+      "max": 50,
+      "heapBytes": 16788379,
+      "visible": true
+    },
+    {
+      "activeMs": 991323,
+      "time": 991,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1782,
+      "p50": 16.699999999953434,
+      "p95": 16.70000000006985,
+      "max": 83.40000000002328,
+      "heapBytes": 16564691,
+      "visible": true
+    },
+    {
+      "activeMs": 1021362,
+      "time": 1021,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1772,
+      "p50": 16.699999999953434,
+      "p95": 16.70000000006985,
+      "max": 100,
+      "heapBytes": 17105888,
+      "visible": true
+    },
+    {
+      "activeMs": 1051395,
+      "time": 1051,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1784,
+      "p50": 16.699999999953434,
+      "p95": 16.700000000186265,
+      "max": 83.30000000004657,
+      "heapBytes": 16407495,
+      "visible": true
+    },
+    {
+      "activeMs": 1081437,
+      "time": 1081,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1782,
+      "p50": 16.699999999953434,
+      "p95": 16.700000000186265,
+      "max": 100,
+      "heapBytes": 16527323,
+      "visible": true
+    },
+    {
+      "activeMs": 1111460,
+      "time": 1111,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1776,
+      "p50": 16.699999999953434,
+      "p95": 16.799999999813735,
+      "max": 116.5999999998603,
+      "heapBytes": 16534376,
+      "visible": true
+    },
+    {
+      "activeMs": 1141498,
+      "time": 1141,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1779,
+      "p50": 16.699999999953434,
+      "p95": 16.799999999813735,
+      "max": 66.69999999995343,
+      "heapBytes": 16833759,
+      "visible": true
+    },
+    {
+      "activeMs": 1171534,
+      "time": 1171,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1788,
+      "p50": 16.699999999953434,
+      "p95": 16.799999999813735,
+      "max": 83.4000000001397,
+      "heapBytes": 16925087,
+      "visible": true
+    },
+    {
+      "activeMs": 1201549,
+      "time": 1201,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1784,
+      "p50": 16.699999999953434,
+      "p95": 16.700000000186265,
+      "max": 83.5,
+      "heapBytes": 16580299,
+      "visible": true
+    },
+    {
+      "activeMs": 1231584,
+      "time": 1231,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1797,
+      "p50": 16.699999999953434,
+      "p95": 16.799999999813735,
+      "max": 66.70000000018626,
+      "heapBytes": 16742789,
+      "visible": true
+    },
+    {
+      "activeMs": 1261602,
+      "time": 1261,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1784,
+      "p50": 16.699999999953434,
+      "p95": 16.700000000186265,
+      "max": 100,
+      "heapBytes": 16303941,
+      "visible": true
+    },
+    {
+      "activeMs": 1291636,
+      "time": 1291,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1790,
+      "p50": 16.699999999953434,
+      "p95": 16.799999999813735,
+      "max": 83.30000000004657,
+      "heapBytes": 16966421,
+      "visible": true
+    },
+    {
+      "activeMs": 1321673,
+      "time": 1321,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1781,
+      "p50": 16.699999999953434,
+      "p95": 16.799999999813735,
+      "max": 100,
+      "heapBytes": 16593722,
+      "visible": true
+    },
+    {
+      "activeMs": 1351705,
+      "time": 1351,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1791,
+      "p50": 16.699999999953434,
+      "p95": 16.700000000186265,
+      "max": 83.30000000004657,
+      "heapBytes": 16578781,
+      "visible": true
+    },
+    {
+      "activeMs": 1381721,
+      "time": 1381,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1791,
+      "p50": 16.699999999953434,
+      "p95": 16.700000000186265,
+      "max": 66.60000000009313,
+      "heapBytes": 16724501,
+      "visible": true
+    },
+    {
+      "activeMs": 1411751,
+      "time": 1411,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1747,
+      "p50": 16.699999999953434,
+      "p95": 16.799999999813735,
+      "max": 183.39999999990687,
+      "heapBytes": 16677790,
+      "visible": true
+    },
+    {
+      "activeMs": 1441791,
+      "time": 1441,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1692,
+      "p50": 16.699999999953434,
+      "p95": 16.800000000046566,
+      "max": 150,
+      "heapBytes": 17224717,
+      "visible": true
+    },
+    {
+      "activeMs": 1471828,
+      "time": 1471,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1780,
+      "p50": 16.699999999953434,
+      "p95": 16.700000000186265,
+      "max": 100,
+      "heapBytes": 16656081,
+      "visible": true
+    },
+    {
+      "activeMs": 1501863,
+      "time": 1501,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1784,
+      "p50": 16.699999999953434,
+      "p95": 16.799999999813735,
+      "max": 100.0999999998603,
+      "heapBytes": 16757510,
+      "visible": true
+    },
+    {
+      "activeMs": 1531896,
+      "time": 1531,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1776,
+      "p50": 16.699999999953434,
+      "p95": 16.700000000186265,
+      "max": 100,
+      "heapBytes": 16879793,
+      "visible": true
+    },
+    {
+      "activeMs": 1561936,
+      "time": 1561,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1784,
+      "p50": 16.699999999953434,
+      "p95": 16.799999999813735,
+      "max": 83.30000000004657,
+      "heapBytes": 16473845,
+      "visible": true
+    },
+    {
+      "activeMs": 1591993,
+      "time": 1592,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1774,
+      "p50": 16.699999999953434,
+      "p95": 16.799999999813735,
+      "max": 100,
+      "heapBytes": 17215238,
+      "visible": true
+    },
+    {
+      "activeMs": 1622034,
+      "time": 1622,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1793,
+      "p50": 16.699999999953434,
+      "p95": 16.799999999813735,
+      "max": 83.4000000001397,
+      "heapBytes": 17050185,
+      "visible": true
+    },
+    {
+      "activeMs": 1652074,
+      "time": 1652,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1779,
+      "p50": 16.699999999953434,
+      "p95": 16.799999999813735,
+      "max": 100,
+      "heapBytes": 17311947,
+      "visible": true
+    },
+    {
+      "activeMs": 1682116,
+      "time": 1682,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1764,
+      "p50": 16.699999999953434,
+      "p95": 16.799999999813735,
+      "max": 100,
+      "heapBytes": 17287475,
+      "visible": true
+    },
+    {
+      "activeMs": 1712150,
+      "time": 1712,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1794,
+      "p50": 16.699999999953434,
+      "p95": 16.799999999813735,
+      "max": 66.69999999995343,
+      "heapBytes": 17496912,
+      "visible": true
+    },
+    {
+      "activeMs": 1742184,
+      "time": 1742,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1786,
+      "p50": 16.699999999953434,
+      "p95": 16.799999999813735,
+      "max": 116.69999999995343,
+      "heapBytes": 17304847,
+      "visible": true
+    },
+    {
+      "activeMs": 1772216,
+      "time": 1772,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1795,
+      "p50": 16.699999999953434,
+      "p95": 16.800000000046566,
+      "max": 50,
+      "heapBytes": 16942625,
+      "visible": true
+    },
+    {
+      "activeMs": 1802253,
+      "time": 1802,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1782,
+      "p50": 16.699999999953434,
+      "p95": 16.799999999813735,
+      "max": 99.9000000001397,
+      "heapBytes": 16823484,
+      "visible": true
+    },
+    {
+      "activeMs": 1832281,
+      "time": 1832,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1794,
+      "p50": 16.699999999953434,
+      "p95": 16.799999999813735,
+      "max": 66.69999999995343,
+      "heapBytes": 17411329,
+      "visible": true
+    },
+    {
+      "activeMs": 1862317,
+      "time": 1862,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1783,
+      "p50": 16.699999999953434,
+      "p95": 16.700000000186265,
+      "max": 116.70000000018626,
+      "heapBytes": 16739941,
+      "visible": true
+    },
+    {
+      "activeMs": 1892352,
+      "time": 1892,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1797,
+      "p50": 16.699999999953434,
+      "p95": 16.799999999813735,
+      "max": 83.30000000004657,
+      "heapBytes": 17626272,
+      "visible": true
+    },
+    {
+      "activeMs": 1922387,
+      "time": 1922,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1788,
+      "p50": 16.699999999953434,
+      "p95": 16.799999999813735,
+      "max": 83.30000000004657,
+      "heapBytes": 16912945,
+      "visible": true
+    },
+    {
+      "activeMs": 1952421,
+      "time": 1952,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1786,
+      "p50": 16.699999999953434,
+      "p95": 16.799999999813735,
+      "max": 83.4000000001397,
+      "heapBytes": 17555614,
+      "visible": true
+    },
+    {
+      "activeMs": 1982460,
+      "time": 1982,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1786,
+      "p50": 16.699999999953434,
+      "p95": 16.799999999813735,
+      "max": 83.30000000004657,
+      "heapBytes": 17052463,
+      "visible": true
+    },
+    {
+      "activeMs": 2012491,
+      "time": 2012,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1787,
+      "p50": 16.699999999953434,
+      "p95": 16.799999999813735,
+      "max": 100,
+      "heapBytes": 17109964,
+      "visible": true
+    },
+    {
+      "activeMs": 2042528,
+      "time": 2042,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1787,
+      "p50": 16.699999999953434,
+      "p95": 16.799999999813735,
+      "max": 99.89999999990687,
+      "heapBytes": 16983340,
+      "visible": true
+    },
+    {
+      "activeMs": 2072563,
+      "time": 2072,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1787,
+      "p50": 16.699999999953434,
+      "p95": 16.799999999813735,
+      "max": 66.69999999995343,
+      "heapBytes": 16836016,
+      "visible": true
+    },
+    {
+      "activeMs": 2102582,
+      "time": 2102,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1783,
+      "p50": 16.699999999953434,
+      "p95": 16.799999999813735,
+      "max": 133.29999999981374,
+      "heapBytes": 17001119,
+      "visible": true
+    },
+    {
+      "activeMs": 2132637,
+      "time": 2132,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1792,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 83.29999999981374,
+      "heapBytes": 16948432,
+      "visible": true
+    },
+    {
+      "activeMs": 2162672,
+      "time": 2162,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1785,
+      "p50": 16.699999999720603,
+      "p95": 16.700000000186265,
+      "max": 100,
+      "heapBytes": 17528920,
+      "visible": true
+    },
+    {
+      "activeMs": 2192699,
+      "time": 2192,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1792,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 83.29999999981374,
+      "heapBytes": 16943047,
+      "visible": true
+    },
+    {
+      "activeMs": 2222731,
+      "time": 2222,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1794,
+      "p50": 16.699999999720603,
+      "p95": 16.700000000186265,
+      "max": 83.29999999981374,
+      "heapBytes": 17460788,
+      "visible": true
+    },
+    {
+      "activeMs": 2252762,
+      "time": 2252,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1790,
+      "p50": 16.699999999720603,
+      "p95": 16.700000000186265,
+      "max": 116.6999999997206,
+      "heapBytes": 16930460,
+      "visible": true
+    },
+    {
+      "activeMs": 2282797,
+      "time": 2282,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1791,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 99.90000000037253,
+      "heapBytes": 17178201,
+      "visible": true
+    },
+    {
+      "activeMs": 2312834,
+      "time": 2312,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1789,
+      "p50": 16.699999999720603,
+      "p95": 16.700000000186265,
+      "max": 83.29999999981374,
+      "heapBytes": 17089644,
+      "visible": true
+    },
+    {
+      "activeMs": 2342867,
+      "time": 2342,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1784,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 83.39999999990687,
+      "heapBytes": 17719968,
+      "visible": true
+    },
+    {
+      "activeMs": 2372904,
+      "time": 2372,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1780,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 66.6999999997206,
+      "heapBytes": 17118191,
+      "visible": true
+    },
+    {
+      "activeMs": 2402964,
+      "time": 2403,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1793,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 66.60000000009313,
+      "heapBytes": 17666475,
+      "visible": true
+    },
+    {
+      "activeMs": 2433009,
+      "time": 2433,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1795,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 50.10000000009313,
+      "heapBytes": 17115460,
+      "visible": true
+    },
+    {
+      "activeMs": 2463050,
+      "time": 2463,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1795,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 66.60000000009313,
+      "heapBytes": 16961326,
+      "visible": true
+    },
+    {
+      "activeMs": 2493085,
+      "time": 2493,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1798,
+      "p50": 16.699999999720603,
+      "p95": 16.700000000186265,
+      "max": 66.70000000018626,
+      "heapBytes": 17163935,
+      "visible": true
+    },
+    {
+      "activeMs": 2523117,
+      "time": 2523,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1797,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 66.70000000018626,
+      "heapBytes": 17353502,
+      "visible": true
+    },
+    {
+      "activeMs": 2553152,
+      "time": 2553,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1786,
+      "p50": 16.699999999720603,
+      "p95": 16.700000000186265,
+      "max": 100.10000000009313,
+      "heapBytes": 17596134,
+      "visible": true
+    },
+    {
+      "activeMs": 2583183,
+      "time": 2583,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1788,
+      "p50": 16.699999999720603,
+      "p95": 16.700000000186265,
+      "max": 83.3000000002794,
+      "heapBytes": 17736797,
+      "visible": true
+    },
+    {
+      "activeMs": 2613232,
+      "time": 2613,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1778,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 83.39999999990687,
+      "heapBytes": 17828158,
+      "visible": true
+    },
+    {
+      "activeMs": 2643273,
+      "time": 2643,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1797,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 83.39999999990687,
+      "heapBytes": 17453594,
+      "visible": true
+    },
+    {
+      "activeMs": 2673309,
+      "time": 2673,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1797,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 83.3000000002794,
+      "heapBytes": 17193337,
+      "visible": true
+    },
+    {
+      "activeMs": 2703353,
+      "time": 2703,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1790,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 83.39999999990687,
+      "heapBytes": 16995462,
+      "visible": true
+    },
+    {
+      "activeMs": 2733411,
+      "time": 2733,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1794,
+      "p50": 16.699999999720603,
+      "p95": 16.700000000186265,
+      "max": 66.70000000018626,
+      "heapBytes": 17152854,
+      "visible": true
+    },
+    {
+      "activeMs": 2763448,
+      "time": 2763,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1796,
+      "p50": 16.699999999720603,
+      "p95": 16.700000000186265,
+      "max": 100,
+      "heapBytes": 17941913,
+      "visible": true
+    },
+    {
+      "activeMs": 2793492,
+      "time": 2793,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1797,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 50,
+      "heapBytes": 17410596,
+      "visible": true
+    },
+    {
+      "activeMs": 2823524,
+      "time": 2823,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1788,
+      "p50": 16.699999999720603,
+      "p95": 16.700000000186265,
+      "max": 116.70000000018626,
+      "heapBytes": 17589268,
+      "visible": true
+    },
+    {
+      "activeMs": 2853538,
+      "time": 2853,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1772,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 133.40000000037253,
+      "heapBytes": 17989511,
+      "visible": true
+    },
+    {
+      "activeMs": 2883585,
+      "time": 2883,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1795,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 83.29999999981374,
+      "heapBytes": 18012610,
+      "visible": true
+    },
+    {
+      "activeMs": 2913623,
+      "time": 2913,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1794,
+      "p50": 16.699999999720603,
+      "p95": 16.700000000186265,
+      "max": 83.39999999990687,
+      "heapBytes": 17229366,
+      "visible": true
+    },
+    {
+      "activeMs": 2943652,
+      "time": 2943,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1782,
+      "p50": 16.699999999720603,
+      "p95": 16.700000000186265,
+      "max": 99.90000000037253,
+      "heapBytes": 17213936,
+      "visible": true
+    },
+    {
+      "activeMs": 2973663,
+      "time": 2973,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1797,
+      "p50": 16.699999999720603,
+      "p95": 16.700000000186265,
+      "max": 50,
+      "heapBytes": 17398829,
+      "visible": true
+    },
+    {
+      "activeMs": 3003700,
+      "time": 3003,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1794,
+      "p50": 16.699999999720603,
+      "p95": 16.700000000186265,
+      "max": 83.3000000002794,
+      "heapBytes": 18010367,
+      "visible": true
+    },
+    {
+      "activeMs": 3033718,
+      "time": 3033,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1782,
+      "p50": 16.699999999720603,
+      "p95": 16.700000000186265,
+      "max": 83.39999999990687,
+      "heapBytes": 17924256,
+      "visible": true
+    },
+    {
+      "activeMs": 3063755,
+      "time": 3063,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1778,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 83.29999999981374,
+      "heapBytes": 17755149,
+      "visible": true
+    },
+    {
+      "activeMs": 3093784,
+      "time": 3093,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1796,
+      "p50": 16.699999999720603,
+      "p95": 16.700000000186265,
+      "max": 100,
+      "heapBytes": 17458466,
+      "visible": true
+    },
+    {
+      "activeMs": 3123861,
+      "time": 3123,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1630,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 200,
+      "heapBytes": 17907216,
+      "visible": true
+    },
+    {
+      "activeMs": 3153919,
+      "time": 3153,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1532,
+      "p50": 16.699999999720603,
+      "p95": 33.299999999813735,
+      "max": 166.70000000018626,
+      "heapBytes": 17567621,
+      "visible": true
+    },
+    {
+      "activeMs": 3183957,
+      "time": 3184,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1779,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 83.20000000018626,
+      "heapBytes": 17980960,
+      "visible": true
+    },
+    {
+      "activeMs": 3213990,
+      "time": 3214,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1788,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 83.29999999981374,
+      "heapBytes": 17886588,
+      "visible": true
+    },
+    {
+      "activeMs": 3244022,
+      "time": 3244,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1792,
+      "p50": 16.699999999720603,
+      "p95": 16.700000000186265,
+      "max": 100,
+      "heapBytes": 17626209,
+      "visible": true
+    },
+    {
+      "activeMs": 3274038,
+      "time": 3274,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1783,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 83.39999999990687,
+      "heapBytes": 17346106,
+      "visible": true
+    },
+    {
+      "activeMs": 3304079,
+      "time": 3304,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1699,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 183.3000000002794,
+      "heapBytes": 17465186,
+      "visible": true
+    },
+    {
+      "activeMs": 3334117,
+      "time": 3334,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1773,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 116.70000000018626,
+      "heapBytes": 17989811,
+      "visible": true
+    },
+    {
+      "activeMs": 3364152,
+      "time": 3364,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1786,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 100,
+      "heapBytes": 18115290,
+      "visible": true
+    },
+    {
+      "activeMs": 3394185,
+      "time": 3394,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1775,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 133.39999999990687,
+      "heapBytes": 17338318,
+      "visible": true
+    },
+    {
+      "activeMs": 3424223,
+      "time": 3424,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1794,
+      "p50": 16.699999999720603,
+      "p95": 16.700000000186265,
+      "max": 66.70000000018626,
+      "heapBytes": 17883214,
+      "visible": true
+    },
+    {
+      "activeMs": 3454262,
+      "time": 3454,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1797,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 83.20000000018626,
+      "heapBytes": 18087814,
+      "visible": true
+    },
+    {
+      "activeMs": 3484298,
+      "time": 3484,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1763,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 316.60000000009313,
+      "heapBytes": 17490775,
+      "visible": true
+    },
+    {
+      "activeMs": 3514334,
+      "time": 3514,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1784,
+      "p50": 16.699999999720603,
+      "p95": 16.700000000186265,
+      "max": 100,
+      "heapBytes": 17371729,
+      "visible": true
+    },
+    {
+      "activeMs": 3544382,
+      "time": 3544,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1782,
+      "p50": 16.699999999720603,
+      "p95": 16.700000000186265,
+      "max": 133.3000000002794,
+      "heapBytes": 18162642,
+      "visible": true
+    },
+    {
+      "activeMs": 3574421,
+      "time": 3574,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1795,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 66.59999999962747,
+      "heapBytes": 17807837,
+      "visible": true
+    },
+    {
+      "activeMs": 3604461,
+      "time": 3604,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1786,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 83.39999999990687,
+      "heapBytes": 17837558,
+      "visible": true
+    },
+    {
+      "activeMs": 3634497,
+      "time": 3634,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1793,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 100.10000000009313,
+      "heapBytes": 17454995,
+      "visible": true
+    },
+    {
+      "activeMs": 3664532,
+      "time": 3664,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1788,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 66.70000000018626,
+      "heapBytes": 18253017,
+      "visible": true
+    },
+    {
+      "activeMs": 3694572,
+      "time": 3694,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1779,
+      "p50": 16.699999999720603,
+      "p95": 16.700000000186265,
+      "max": 100,
+      "heapBytes": 18133199,
+      "visible": true
+    },
+    {
+      "activeMs": 3724612,
+      "time": 3724,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1781,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 116.6999999997206,
+      "heapBytes": 17907328,
+      "visible": true
+    },
+    {
+      "activeMs": 3754642,
+      "time": 3754,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1791,
+      "p50": 16.699999999720603,
+      "p95": 16.700000000186265,
+      "max": 83.3000000002794,
+      "heapBytes": 17733485,
+      "visible": true
+    },
+    {
+      "activeMs": 3784672,
+      "time": 3784,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1775,
+      "p50": 16.699999999720603,
+      "p95": 16.700000000186265,
+      "max": 100,
+      "heapBytes": 17667401,
+      "visible": true
+    },
+    {
+      "activeMs": 3814702,
+      "time": 3814,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1791,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 100,
+      "heapBytes": 17551870,
+      "visible": true
+    },
+    {
+      "activeMs": 3844737,
+      "time": 3844,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1769,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 183.39999999990687,
+      "heapBytes": 17670207,
+      "visible": true
+    },
+    {
+      "activeMs": 3874772,
+      "time": 3874,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1792,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 83.29999999981374,
+      "heapBytes": 17567233,
+      "visible": true
+    },
+    {
+      "activeMs": 3904804,
+      "time": 3904,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1790,
+      "p50": 16.699999999720603,
+      "p95": 16.700000000186265,
+      "max": 83.39999999990687,
+      "heapBytes": 18222373,
+      "visible": true
+    },
+    {
+      "activeMs": 3934820,
+      "time": 3934,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1796,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 66.70000000018626,
+      "heapBytes": 17673550,
+      "visible": true
+    },
+    {
+      "activeMs": 3964854,
+      "time": 3964,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1785,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 116.60000000009313,
+      "heapBytes": 17713177,
+      "visible": true
+    },
+    {
+      "activeMs": 3994892,
+      "time": 3994,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1792,
+      "p50": 16.699999999720603,
+      "p95": 16.700000000186265,
+      "max": 83.40000000037253,
+      "heapBytes": 17593911,
+      "visible": true
+    },
+    {
+      "activeMs": 4024924,
+      "time": 4024,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1798,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 83.39999999990687,
+      "heapBytes": 17827020,
+      "visible": true
+    },
+    {
+      "activeMs": 4054955,
+      "time": 4055,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1798,
+      "p50": 16.699999999720603,
+      "p95": 16.700000000186265,
+      "max": 33.40000000037253,
+      "heapBytes": 18197013,
+      "visible": true
+    },
+    {
+      "activeMs": 4084988,
+      "time": 4085,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1795,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 66.6999999997206,
+      "heapBytes": 17589101,
+      "visible": true
+    },
+    {
+      "activeMs": 4115023,
+      "time": 4115,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1783,
+      "p50": 16.699999999720603,
+      "p95": 16.700000000186265,
+      "max": 133.39999999990687,
+      "heapBytes": 18316894,
+      "visible": true
+    },
+    {
+      "activeMs": 4145055,
+      "time": 4145,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1795,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 50.09999999962747,
+      "heapBytes": 17724665,
+      "visible": true
+    },
+    {
+      "activeMs": 4175090,
+      "time": 4175,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1766,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 116.70000000018626,
+      "heapBytes": 17699437,
+      "visible": true
+    },
+    {
+      "activeMs": 4205125,
+      "time": 4205,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1796,
+      "p50": 16.699999999720603,
+      "p95": 16.799999999813735,
+      "max": 66.60000000009313,
+      "heapBytes": 17748674,
+      "visible": true
+    },
+    {
+      "activeMs": 4235141,
+      "time": 4235,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1795,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 66.69999999925494,
+      "heapBytes": 18436929,
+      "visible": true
+    },
+    {
+      "activeMs": 4265178,
+      "time": 4265,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1790,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 66.70000000018626,
+      "heapBytes": 18383271,
+      "visible": true
+    },
+    {
+      "activeMs": 4295263,
+      "time": 4295,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1791,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 83.40000000037253,
+      "heapBytes": 17795427,
+      "visible": true
+    },
+    {
+      "activeMs": 4325273,
+      "time": 4325,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1800,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 33.40000000037253,
+      "heapBytes": 17765884,
+      "visible": true
+    },
+    {
+      "activeMs": 4355312,
+      "time": 4355,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1788,
+      "p50": 16.699999999254942,
+      "p95": 16.799999999813735,
+      "max": 83.29999999981374,
+      "heapBytes": 18386853,
+      "visible": true
+    },
+    {
+      "activeMs": 4385342,
+      "time": 4385,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1797,
+      "p50": 16.699999999254942,
+      "p95": 16.799999999813735,
+      "max": 66.59999999962747,
+      "heapBytes": 17810165,
+      "visible": true
+    },
+    {
+      "activeMs": 4415374,
+      "time": 4415,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1790,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 150,
+      "heapBytes": 17720160,
+      "visible": true
+    },
+    {
+      "activeMs": 4445390,
+      "time": 4445,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1790,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 99.90000000037253,
+      "heapBytes": 17765777,
+      "visible": true
+    },
+    {
+      "activeMs": 4475420,
+      "time": 4475,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1797,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 33.30000000074506,
+      "heapBytes": 18493055,
+      "visible": true
+    },
+    {
+      "activeMs": 4505455,
+      "time": 4505,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1790,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 100,
+      "heapBytes": 18218528,
+      "visible": true
+    },
+    {
+      "activeMs": 4535469,
+      "time": 4535,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1789,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 100,
+      "heapBytes": 18029549,
+      "visible": true
+    },
+    {
+      "activeMs": 4565503,
+      "time": 4565,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1779,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 83.40000000037253,
+      "heapBytes": 17867825,
+      "visible": true
+    },
+    {
+      "activeMs": 4595542,
+      "time": 4595,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1795,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 50,
+      "heapBytes": 17855660,
+      "visible": true
+    },
+    {
+      "activeMs": 4625572,
+      "time": 4625,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1797,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 66.70000000018626,
+      "heapBytes": 18045109,
+      "visible": true
+    },
+    {
+      "activeMs": 4655603,
+      "time": 4655,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1794,
+      "p50": 16.699999999254942,
+      "p95": 16.799999999813735,
+      "max": 66.70000000018626,
+      "heapBytes": 17891227,
+      "visible": true
+    },
+    {
+      "activeMs": 4685634,
+      "time": 4685,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1791,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 83.40000000037253,
+      "heapBytes": 17757627,
+      "visible": true
+    },
+    {
+      "activeMs": 4715646,
+      "time": 4715,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1792,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 66.59999999962747,
+      "heapBytes": 17957046,
+      "visible": true
+    },
+    {
+      "activeMs": 4745678,
+      "time": 4745,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1791,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 66.70000000018626,
+      "heapBytes": 18544855,
+      "visible": true
+    },
+    {
+      "activeMs": 4775712,
+      "time": 4775,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1713,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 216.6000000005588,
+      "heapBytes": 18224685,
+      "visible": true
+    },
+    {
+      "activeMs": 4805729,
+      "time": 4805,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1777,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 100,
+      "heapBytes": 18336569,
+      "visible": true
+    },
+    {
+      "activeMs": 4835762,
+      "time": 4835,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1795,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 66.59999999962747,
+      "heapBytes": 18219815,
+      "visible": true
+    },
+    {
+      "activeMs": 4865770,
+      "time": 4865,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1793,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 66.70000000018626,
+      "heapBytes": 18330527,
+      "visible": true
+    },
+    {
+      "activeMs": 4895802,
+      "time": 4895,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1795,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 83.40000000037253,
+      "heapBytes": 18042522,
+      "visible": true
+    },
+    {
+      "activeMs": 4925835,
+      "time": 4925,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1792,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 83.29999999981374,
+      "heapBytes": 18621255,
+      "visible": true
+    },
+    {
+      "activeMs": 4955850,
+      "time": 4955,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1789,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 166.6000000005588,
+      "heapBytes": 18171655,
+      "visible": true
+    },
+    {
+      "activeMs": 4985885,
+      "time": 4985,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1789,
+      "p50": 16.699999999254942,
+      "p95": 16.700000000186265,
+      "max": 100.09999999962747,
+      "heapBytes": 18561687,
+      "visible": true
+    },
+    {
+      "activeMs": 5015942,
+      "time": 5015,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1739,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 150,
+      "heapBytes": 18560540,
+      "visible": true
+    },
+    {
+      "activeMs": 5045999,
+      "time": 5046,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1793,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 100,
+      "heapBytes": 18658691,
+      "visible": true
+    },
+    {
+      "activeMs": 5076015,
+      "time": 5076,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1791,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 83.30000000074506,
+      "heapBytes": 18222867,
+      "visible": true
+    },
+    {
+      "activeMs": 5106047,
+      "time": 5106,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1783,
+      "p50": 16.699999999254942,
+      "p95": 16.799999999813735,
+      "max": 100,
+      "heapBytes": 18540983,
+      "visible": true
+    },
+    {
+      "activeMs": 5136062,
+      "time": 5136,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1794,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 116.70000000018626,
+      "heapBytes": 18727860,
+      "visible": true
+    },
+    {
+      "activeMs": 5166096,
+      "time": 5166,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1791,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 99.8999999994412,
+      "heapBytes": 18587516,
+      "visible": true
+    },
+    {
+      "activeMs": 5196138,
+      "time": 5196,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1792,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 66.70000000018626,
+      "heapBytes": 18618265,
+      "visible": true
+    },
+    {
+      "activeMs": 5226176,
+      "time": 5226,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1788,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 83.29999999981374,
+      "heapBytes": 18754316,
+      "visible": true
+    },
+    {
+      "activeMs": 5256213,
+      "time": 5256,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1793,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 66.70000000018626,
+      "heapBytes": 18336700,
+      "visible": true
+    },
+    {
+      "activeMs": 5286248,
+      "time": 5286,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1790,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 100,
+      "heapBytes": 18108613,
+      "visible": true
+    },
+    {
+      "activeMs": 5316282,
+      "time": 5316,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1792,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 83.29999999981374,
+      "heapBytes": 18733580,
+      "visible": true
+    },
+    {
+      "activeMs": 5346316,
+      "time": 5346,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1795,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 50.10000000055879,
+      "heapBytes": 18697528,
+      "visible": true
+    },
+    {
+      "activeMs": 5376334,
+      "time": 5376,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1796,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 100,
+      "heapBytes": 18861025,
+      "visible": true
+    },
+    {
+      "activeMs": 5406352,
+      "time": 5406,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1783,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 116.5,
+      "heapBytes": 18451603,
+      "visible": true
+    },
+    {
+      "activeMs": 5436362,
+      "time": 5436,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1796,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 50,
+      "heapBytes": 18716124,
+      "visible": true
+    },
+    {
+      "activeMs": 5466396,
+      "time": 5466,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1793,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 83.29999999981374,
+      "heapBytes": 18118964,
+      "visible": true
+    },
+    {
+      "activeMs": 5496430,
+      "time": 5496,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1798,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 50,
+      "heapBytes": 18161717,
+      "visible": true
+    },
+    {
+      "activeMs": 5526464,
+      "time": 5526,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1793,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 83.29999999981374,
+      "heapBytes": 18738017,
+      "visible": true
+    },
+    {
+      "activeMs": 5556498,
+      "time": 5556,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1799,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 66.70000000018626,
+      "heapBytes": 18399301,
+      "visible": true
+    },
+    {
+      "activeMs": 5586534,
+      "time": 5586,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1796,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 49.89999999944121,
+      "heapBytes": 18766778,
+      "visible": true
+    },
+    {
+      "activeMs": 5616569,
+      "time": 5616,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1779,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 116.70000000018626,
+      "heapBytes": 18833797,
+      "visible": true
+    },
+    {
+      "activeMs": 5646604,
+      "time": 5646,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1790,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 83.29999999981374,
+      "heapBytes": 18326237,
+      "visible": true
+    },
+    {
+      "activeMs": 5676640,
+      "time": 5676,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1800,
+      "p50": 16.699999999254942,
+      "p95": 16.700000000186265,
+      "max": 66.69999999925494,
+      "heapBytes": 18317642,
+      "visible": true
+    },
+    {
+      "activeMs": 5706673,
+      "time": 5706,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1797,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 83.29999999981374,
+      "heapBytes": 18315167,
+      "visible": true
+    },
+    {
+      "activeMs": 5736712,
+      "time": 5736,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1783,
+      "p50": 16.699999999254942,
+      "p95": 16.799999999813735,
+      "max": 83.30000000074506,
+      "heapBytes": 18073345,
+      "visible": true
+    },
+    {
+      "activeMs": 5766736,
+      "time": 5766,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1795,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 83.29999999981374,
+      "heapBytes": 18939210,
+      "visible": true
+    },
+    {
+      "activeMs": 5796771,
+      "time": 5796,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1792,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 100,
+      "heapBytes": 18964999,
+      "visible": true
+    },
+    {
+      "activeMs": 5826802,
+      "time": 5826,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1787,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 100.09999999962747,
+      "heapBytes": 18336173,
+      "visible": true
+    },
+    {
+      "activeMs": 5856817,
+      "time": 5856,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1794,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 66.70000000018626,
+      "heapBytes": 18391574,
+      "visible": true
+    },
+    {
+      "activeMs": 5886852,
+      "time": 5886,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1794,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 83.29999999981374,
+      "heapBytes": 18563795,
+      "visible": true
+    },
+    {
+      "activeMs": 5916892,
+      "time": 5916,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1792,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 83.40000000037253,
+      "heapBytes": 18386941,
+      "visible": true
+    },
+    {
+      "activeMs": 5946943,
+      "time": 5946,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1792,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 66.69999999925494,
+      "heapBytes": 18278323,
+      "visible": true
+    },
+    {
+      "activeMs": 5977016,
+      "time": 5977,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1795,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 100,
+      "heapBytes": 19026180,
+      "visible": true
+    },
+    {
+      "activeMs": 6007047,
+      "time": 6007,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1786,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 100,
+      "heapBytes": 18357373,
+      "visible": true
+    },
+    {
+      "activeMs": 6037093,
+      "time": 6037,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1792,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 83.40000000037253,
+      "heapBytes": 18216317,
+      "visible": true
+    },
+    {
+      "activeMs": 6067133,
+      "time": 6067,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1793,
+      "p50": 16.699999999254942,
+      "p95": 16.799999999813735,
+      "max": 133.29999999981374,
+      "heapBytes": 19062997,
+      "visible": true
+    },
+    {
+      "activeMs": 6097159,
+      "time": 6097,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1797,
+      "p50": 16.699999999254942,
+      "p95": 16.799999999813735,
+      "max": 83.29999999981374,
+      "heapBytes": 19133817,
+      "visible": true
+    },
+    {
+      "activeMs": 6127196,
+      "time": 6127,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1794,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 100,
+      "heapBytes": 19137817,
+      "visible": true
+    },
+    {
+      "activeMs": 6157221,
+      "time": 6157,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1794,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 83.40000000037253,
+      "heapBytes": 18462607,
+      "visible": true
+    },
+    {
+      "activeMs": 6187260,
+      "time": 6187,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1795,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 50,
+      "heapBytes": 18365971,
+      "visible": true
+    },
+    {
+      "activeMs": 6217293,
+      "time": 6217,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1796,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 50,
+      "heapBytes": 19113683,
+      "visible": true
+    },
+    {
+      "activeMs": 6247332,
+      "time": 6247,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1801,
+      "p50": 16.699999999254942,
+      "p95": 16.799999999813735,
+      "max": 33.299999999813735,
+      "heapBytes": 18455165,
+      "visible": true
+    },
+    {
+      "activeMs": 6277362,
+      "time": 6277,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1788,
+      "p50": 16.699999999254942,
+      "p95": 16.799999999813735,
+      "max": 83.40000000037253,
+      "heapBytes": 18451113,
+      "visible": true
+    },
+    {
+      "activeMs": 6307398,
+      "time": 6307,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1789,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 133.40000000037253,
+      "heapBytes": 18375857,
+      "visible": true
+    },
+    {
+      "activeMs": 6337434,
+      "time": 6337,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1792,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 100,
+      "heapBytes": 18627107,
+      "visible": true
+    },
+    {
+      "activeMs": 6367469,
+      "time": 6367,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1765,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 116.59999999962747,
+      "heapBytes": 19229633,
+      "visible": true
+    },
+    {
+      "activeMs": 6397492,
+      "time": 6397,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1759,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 150,
+      "heapBytes": 18496053,
+      "visible": true
+    },
+    {
+      "activeMs": 6427529,
+      "time": 6427,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1798,
+      "p50": 16.699999999254942,
+      "p95": 16.799999999813735,
+      "max": 66.6000000005588,
+      "heapBytes": 18511525,
+      "visible": true
+    },
+    {
+      "activeMs": 6457563,
+      "time": 6457,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1790,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 66.59999999962747,
+      "heapBytes": 18622269,
+      "visible": true
+    },
+    {
+      "activeMs": 6487603,
+      "time": 6487,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1801,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 50,
+      "heapBytes": 18590917,
+      "visible": true
+    },
+    {
+      "activeMs": 6517641,
+      "time": 6517,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1795,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 50,
+      "heapBytes": 18639881,
+      "visible": true
+    },
+    {
+      "activeMs": 6547657,
+      "time": 6547,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1792,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 66.70000000018626,
+      "heapBytes": 18619569,
+      "visible": true
+    },
+    {
+      "activeMs": 6577689,
+      "time": 6577,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1789,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 83.30000000074506,
+      "heapBytes": 18768971,
+      "visible": true
+    },
+    {
+      "activeMs": 6607725,
+      "time": 6607,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1791,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 83.29999999981374,
+      "heapBytes": 18595033,
+      "visible": true
+    },
+    {
+      "activeMs": 6637759,
+      "time": 6637,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1798,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 66.70000000018626,
+      "heapBytes": 18712699,
+      "visible": true
+    },
+    {
+      "activeMs": 6667792,
+      "time": 6667,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1798,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 50,
+      "heapBytes": 18674993,
+      "visible": true
+    },
+    {
+      "activeMs": 6697822,
+      "time": 6697,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1795,
+      "p50": 16.699999999254942,
+      "p95": 16.700000000186265,
+      "max": 100,
+      "heapBytes": 19080323,
+      "visible": true
+    },
+    {
+      "activeMs": 6727839,
+      "time": 6727,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1779,
+      "p50": 16.699999999254942,
+      "p95": 16.799999999813735,
+      "max": 100,
+      "heapBytes": 18739621,
+      "visible": true
+    },
+    {
+      "activeMs": 6757874,
+      "time": 6757,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1796,
+      "p50": 16.699999999254942,
+      "p95": 16.799999999813735,
+      "max": 33.39999999944121,
+      "heapBytes": 18781641,
+      "visible": true
+    },
+    {
+      "activeMs": 6787885,
+      "time": 6787,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1792,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 83.20000000018626,
+      "heapBytes": 18641801,
+      "visible": true
+    },
+    {
+      "activeMs": 6817920,
+      "time": 6817,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1790,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 83.29999999981374,
+      "heapBytes": 18906479,
+      "visible": true
+    },
+    {
+      "activeMs": 6847959,
+      "time": 6848,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1794,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 100,
+      "heapBytes": 19239807,
+      "visible": true
+    },
+    {
+      "activeMs": 6878002,
+      "time": 6878,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1794,
+      "p50": 16.699999999254942,
+      "p95": 16.799999999813735,
+      "max": 66.6000000005588,
+      "heapBytes": 19396953,
+      "visible": true
+    },
+    {
+      "activeMs": 6908026,
+      "time": 6908,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1796,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 66.70000000018626,
+      "heapBytes": 18757111,
+      "visible": true
+    },
+    {
+      "activeMs": 6938062,
+      "time": 6938,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1798,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 49.89999999944121,
+      "heapBytes": 19351819,
+      "visible": true
+    },
+    {
+      "activeMs": 6968092,
+      "time": 6968,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1794,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 100,
+      "heapBytes": 19427770,
+      "visible": true
+    },
+    {
+      "activeMs": 6998122,
+      "time": 6998,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1788,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 116.59999999962747,
+      "heapBytes": 18592631,
+      "visible": true
+    },
+    {
+      "activeMs": 7028155,
+      "time": 7028,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1798,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 50,
+      "heapBytes": 19097685,
+      "visible": true
+    },
+    {
+      "activeMs": 7058187,
+      "time": 7058,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1801,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 33.299999999813735,
+      "heapBytes": 18717547,
+      "visible": true
+    },
+    {
+      "activeMs": 7088219,
+      "time": 7088,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1795,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 50,
+      "heapBytes": 18705703,
+      "visible": true
+    },
+    {
+      "activeMs": 7118250,
+      "time": 7118,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1791,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 99.90000000037253,
+      "heapBytes": 18716339,
+      "visible": true
+    },
+    {
+      "activeMs": 7148265,
+      "time": 7148,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1798,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 33.40000000037253,
+      "heapBytes": 18834303,
+      "visible": true
+    },
+    {
+      "activeMs": 7178299,
+      "time": 7178,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1799,
+      "p50": 16.700000000186265,
+      "p95": 16.799999999813735,
+      "max": 50,
+      "heapBytes": 19533243,
+      "visible": true
+    },
+    {
+      "activeMs": 7201326,
+      "time": 7201,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ],
+      "frames": 1378,
+      "p50": 16.700000000186265,
+      "p95": 16.700000000186265,
+      "max": 83.20000000018626,
+      "heapBytes": 18756347,
+      "visible": true
+    }
+  ],
+  "saves": [
+    {
+      "before": {
+        "time": 7201,
+        "paused": true,
+        "rate": 1,
+        "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+        "helm": [
+          36,
+          0,
+          38
+        ]
+      },
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Jamie Ellis\",\"mission\":\"ferry\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-18T08:00:01Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\"]},\"journal\":\"[103,7,7201,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"speed\\\",0]],1646811565]\",\"check\":3243521314}",
+      "hint": "Commander Jamie Ellis · HMS Sable · Ferry request · 18 June 1984 at 08:00:01 UTC · East exit selected · Lark covered Morrow · Chart paused",
+      "bytes": 391,
+      "reloadAndContinueMs": 2803.9255139995366
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "finished": "2026-12-16T20:43:56.772Z"
+}
