@@ -10,13 +10,11 @@ const loads={
 
 // Shade the receiving surface in model space. No shadow map or extra mesh.
 // The source is a rigid bone in the game and a glTF node in the viewer.
-export function loadShadow(id,hull,parts,shared=false){
+export function loadShadow(id,hull,parts){
   if(!Object.hasOwn(loads,id))return
   const [label,height,w,h,dark,z]=loads[id]
   const source=parts.find(o=>(o.userData.fitting??o.name)===label)
   if(!source)throw Error(id+' missing deck animation '+label)
-  // GLB paint can be shared with the load. Isolate the receiver.
-  if(shared)hull.material=hull.material.clone()
   const material=hull.material
   const patch=new Vector4(height,w,h,dark)
   const pose=new Vector4()

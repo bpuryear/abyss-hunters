@@ -1,4 +1,5 @@
 import {weatherHull} from './weathering.js'
+import {ShaderLib,Vector3} from 'three'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {navalRegister} from './naval-register.js'
@@ -28,8 +29,8 @@ test('Exterior fittings follow the art clock, cull together and release with the
         o.material.addEventListener('dispose',()=>releases++)
       })
       assert.equal(meshes.length,2)
-      assert.equal(meshes[0].geometry.index.count/3,outfit.lamp.triangles+
-        (pod?outfit.pod.triangles+outfit.plinth.triangles:0))
+      assert.equal(meshes[0].geometry.index.count/3,outfit[site.lightMesh??'lamp'].triangles+
+        (pod?outfit[site.coverMesh??'pod'].triangles+outfit.plinth.triangles:0))
       assert.equal(meshes[1].geometry.index.count/3,34)
       const pose=()=>[head.rotation.y,pod?.rotation.y]
       const rest=pose()
@@ -103,4 +104,44 @@ test('Hull condition drives glass, shaft and deck poses through LOD and rewind',
     assert.equal(level.value,1)
     root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
   }
+})
+
+test('deck light spill follows the lens on the correct receiver through power changes and zoom',()=>{
+  const lights=new Set(),covers=new Set()
+  for(const unit of navalRegister.filter(v=>v.kind==='ship')){
+    const root=weatherHull(navalModel(unit))
+    const {animate,setDamage,detail}=root.userData
+    const site=sites[unit.model]
+    const group=root.getObjectByName('Deck lighting')
+    const head=group.getObjectByName('lamp')
+    const shaft=head.children.find(o=>o.isMesh)
+    const shader={...ShaderLib.standard,uniforms:{}}
+    root.children[0].material.onBeforeCompile(shader)
+    const {lampSite,lampSweep,lampPower}=shader.uniforms
+    assert.deepEqual(lampSite.value.toArray(),site.lamp)
+    assert.equal(lampPower,shaft.material.uniforms.lampPower)
+    assert.match(shader.fragmentShader,/lampPower\*glow/)
+    if(['tromp','suffren'].includes(unit.model))assert.ok(shader.uniforms.loadPose)
+    lights.add(site.lightMesh??'lamp')
+    if(site.mount)covers.add(site.coverMesh??'pod')
+    for(const t of [1,5,9,12,1]){
+      animate(t)
+      const axis=new Vector3(0,0,-1).applyQuaternion(head.quaternion)
+      assert.ok(Math.hypot(lampSweep.value.x-axis.x,lampSweep.value.y-axis.z)<1e-6)
+    }
+    detail(false)
+    setDamage(2)
+    animate(6)
+    assert.equal(lampSweep.value.z,0)
+    assert.equal(lampPower.value,0)
+    detail(true)
+    animate(6)
+    assert.equal(lampSweep.value.z,1)
+    assert.equal(lampPower.value,0)
+    setDamage(1)
+    assert.equal(lampPower.value,.24)
+    root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
+  }
+  assert.deepEqual(lights,new Set(['brass_lamp','hood_lamp','box_lamp','lamp']))
+  assert.deepEqual(covers,new Set(['canvas_pod','enamel','pod']))
 })

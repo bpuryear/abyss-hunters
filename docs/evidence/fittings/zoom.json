@@ -1,0 +1,286 @@
+[
+  {
+    "id": "cavour",
+    "tag": "near",
+    "frame": 5,
+    "geometry": 979,
+    "length": 176.17529296875,
+    "deckTriangles": 1968,
+    "distance": 489.07736249516273,
+    "start": 0,
+    "count": 74004,
+    "total": 74004
+  },
+  {
+    "id": "cavour",
+    "tag": "far",
+    "frame": 6,
+    "geometry": 979,
+    "length": 176.17529296875,
+    "deckTriangles": 1248,
+    "distance": 897.839608803864,
+    "start": 0,
+    "count": 52098,
+    "total": 74004
+  },
+  {
+    "id": "cavour",
+    "tag": "return",
+    "frame": 7,
+    "geometry": 979,
+    "length": 176.17529296875,
+    "deckTriangles": 1968,
+    "distance": 489.07736249516273,
+    "start": 0,
+    "count": 74004,
+    "total": 74004
+  },
+  {
+    "id": "cavour",
+    "tag": "full",
+    "shown": true,
+    "level": 1,
+    "beam": true,
+    "head": -1.508128033965219
+  },
+  {
+    "id": "cavour",
+    "tag": "dim",
+    "shown": true,
+    "level": 0.24,
+    "beam": true,
+    "head": -1.5557559365157738
+  },
+  {
+    "id": "cavour",
+    "tag": "off",
+    "shown": true,
+    "level": 0,
+    "beam": false,
+    "head": -1.5707963267948966
+  },
+  {
+    "id": "cavour",
+    "tag": "restored",
+    "shown": true,
+    "level": 1,
+    "beam": true,
+    "head": -1.508128033965219
+  },
+  {
+    "id": "enterprise",
+    "tag": "near",
+    "frame": 5,
+    "geometry": 973,
+    "length": 251.43181610107422,
+    "deckTriangles": 1614,
+    "distance": 523.6355934903098,
+    "start": 0,
+    "count": 86916,
+    "total": 86916
+  },
+  {
+    "id": "enterprise",
+    "tag": "far",
+    "frame": 6,
+    "geometry": 973,
+    "length": 251.43181610107422,
+    "deckTriangles": 1614,
+    "distance": 961.2979807696548,
+    "start": 0,
+    "count": 67710,
+    "total": 86916
+  },
+  {
+    "id": "enterprise",
+    "tag": "return",
+    "frame": 7,
+    "geometry": 973,
+    "length": 251.43181610107422,
+    "deckTriangles": 1614,
+    "distance": 523.6355934903098,
+    "start": 0,
+    "count": 86916,
+    "total": 86916
+  },
+  {
+    "id": "enterprise",
+    "tag": "full",
+    "shown": true,
+    "level": 1,
+    "beam": true,
+    "head": -2.080425685275384,
+    "pod": -0.8252108369259936
+  },
+  {
+    "id": "enterprise",
+    "tag": "dim",
+    "shown": true,
+    "level": 0.24,
+    "beam": true,
+    "head": -1.6931073728302135,
+    "pod": -1.0340506008622385
+  },
+  {
+    "id": "enterprise",
+    "tag": "off",
+    "shown": true,
+    "level": 0,
+    "beam": false,
+    "head": -1.5707963267948966,
+    "pod": -1.1
+  },
+  {
+    "id": "enterprise",
+    "tag": "restored",
+    "shown": true,
+    "level": 1,
+    "beam": true,
+    "head": -2.080425685275384,
+    "pod": -0.8252108369259936
+  },
+  {
+    "id": "bremen",
+    "tag": "near",
+    "frame": 5,
+    "geometry": 975,
+    "length": 130.57058715820312,
+    "deckTriangles": 1144,
+    "distance": 477.7758636166163,
+    "start": 0,
+    "count": 82998,
+    "total": 82998
+  },
+  {
+    "id": "bremen",
+    "tag": "far",
+    "frame": 6,
+    "geometry": 975,
+    "length": 130.57058715820312,
+    "deckTriangles": 732,
+    "distance": 877.1005132510344,
+    "start": 0,
+    "count": 42678,
+    "total": 82998
+  },
+  {
+    "id": "bremen",
+    "tag": "return",
+    "frame": 7,
+    "geometry": 975,
+    "length": 130.57058715820312,
+    "deckTriangles": 1144,
+    "distance": 477.7758636166163,
+    "start": 0,
+    "count": 82998,
+    "total": 82998
+  },
+  {
+    "id": "bremen",
+    "tag": "full",
+    "shown": true,
+    "level": 1,
+    "beam": true,
+    "head": -1.2505183190369544,
+    "pod": -0.5137685916358836
+  },
+  {
+    "id": "bremen",
+    "tag": "dim",
+    "shown": true,
+    "level": 0.24,
+    "beam": true,
+    "head": -1.4939296049329904,
+    "pod": -0.9593044619926121
+  },
+  {
+    "id": "bremen",
+    "tag": "off",
+    "shown": true,
+    "level": 0,
+    "beam": false,
+    "head": -1.5707963267948966,
+    "pod": -1.1
+  },
+  {
+    "id": "bremen",
+    "tag": "restored",
+    "shown": true,
+    "level": 1,
+    "beam": true,
+    "head": -1.2505183190369544,
+    "pod": -0.5137685916358836
+  },
+  {
+    "id": "tromp",
+    "tag": "near",
+    "frame": 5,
+    "geometry": 975,
+    "length": 138.17422485351562,
+    "deckTriangles": 3512,
+    "distance": 477.77981934791705,
+    "start": 0,
+    "count": 73962,
+    "total": 73962
+  },
+  {
+    "id": "tromp",
+    "tag": "far",
+    "frame": 6,
+    "geometry": 975,
+    "length": 138.17422485351562,
+    "deckTriangles": 2920,
+    "distance": 877.1041976262179,
+    "start": 0,
+    "count": 34941,
+    "total": 73962
+  },
+  {
+    "id": "tromp",
+    "tag": "return",
+    "frame": 7,
+    "geometry": 975,
+    "length": 138.17422485351562,
+    "deckTriangles": 3512,
+    "distance": 477.779819347917,
+    "start": 0,
+    "count": 73962,
+    "total": 73962
+  },
+  {
+    "id": "tromp",
+    "tag": "full",
+    "shown": true,
+    "level": 1,
+    "beam": true,
+    "head": 1.5724010412575995,
+    "pod": -0.48877418589370325
+  },
+  {
+    "id": "tromp",
+    "tag": "dim",
+    "shown": true,
+    "level": 0.24,
+    "beam": true,
+    "head": 1.5711814582659451,
+    "pod": -0.9533058046144889
+  },
+  {
+    "id": "tromp",
+    "tag": "off",
+    "shown": true,
+    "level": 0,
+    "beam": false,
+    "head": 1.5707963267948966,
+    "pod": -1.1
+  },
+  {
+    "id": "tromp",
+    "tag": "restored",
+    "shown": true,
+    "level": 1,
+    "beam": true,
+    "head": 1.5724010412575995,
+    "pod": -0.48877418589370325
+  }
+]

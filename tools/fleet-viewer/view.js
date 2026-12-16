@@ -8,7 +8,8 @@ const $=s=>document.querySelector(s), stage=$('#stage'),canvas=$('canvas'),nav=$
 const closeUp=()=>['mount','lamp','detail','pennant'].includes(pose)
 const orientations={mount:[1000,365,-245],lamp:[630,460,-860],quarter:[900,390,-390],pennant:[940,190,-285],detail:[850,590,-360],side:[1000,0,0],top:[.001,1000,0]}
 // Frame the close-up past foreground lamps and flagpoles, and above railings.
-const mountYaw={nimitz:-1.22,forrestal:.65,kittyhawk:.65,kiev:.65,kashin:-1.22}
+const lampYaw={bremen:-.35,fletcher:1.24,adams:1.9,nordkapp:-.35,suffren:-1.12}
+const mountYaw={enterprise:.35,suffren:1.24,kortenaer:1.24,nimitz:-1.22,forrestal:.65,kittyhawk:.65,kiev:.65,kashin:-1.22}
 const raisedMountView=new Set(['longbeach','leander','type21','type42','casablanca'])
 let primary=0,secondary=1,pair=false,pose='quarter',renderer,controls,w,h,token=0
 const scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.1,5000),loader=new GLTFLoader()
@@ -35,9 +36,11 @@ async function load(v){
  const {scene:m,animations}=await loader.parseAsync(await new Response(stream).arrayBuffer(),'')
  const box=new T.Box3().setFromObject(m,true)
  const hull=m.getObjectByName(v.model)
- const shadow=loadShadow(v.model,hull,m.children,true)
+ // glTF may reuse hull paint on moving parts. Only the deck receives local shading.
+ if(v.kind==='ship')hull.material=hull.material.clone()
+ const shadow=loadShadow(v.model,hull,m.children)
  const smoke=installFunnels(m,v.model)
- const lamps=installLamps(m,v.model)
+ const lamps=installLamps(m,v.model,hull)
  const root=new T.Group()
  root.add(m)
  m.position.sub(box.getCenter(new T.Vector3()))
@@ -52,9 +55,9 @@ async function load(v){
  root.userData={mixer,lamps,smoke,shadow,detail:{size,center}}
  if(lamps){
    const center=m.localToWorld(new T.Vector3(...lamps.focus))
-   center.x+=Math.sign(center.x)*1.8
-   root.userData.lamp={size:18/3.5,center}
-   if(lamps.mountFocus)root.userData.mount={size:12/3.5,center:m.localToWorld(new T.Vector3(...lamps.mountFocus))}
+   center.x+=Math.sign(center.x)*1.05
+   root.userData.lamp={size:9.6/3.5,center}
+   if(lamps.mountFocus)root.userData.mount={size:7.5/3.5,center:m.localToWorld(new T.Vector3(...lamps.mountFocus))}
  }
  if(v.pennant){
    let flag
@@ -228,6 +231,7 @@ function render(){
    const {center}=model.userData[pose]
    model.rotation.y=center.x<0?Math.PI:0
    if(pose==='detail'&&fleet[id].model==='kortenaer')model.rotation.y+=1.43
+   if(pose==='lamp')model.rotation.y+=lampYaw[fleet[id].model]??0
    if(pose==='mount')model.rotation.y+=mountYaw[fleet[id].model]??0
    model.position.copy(center).negate().applyEuler(model.rotation)
  }else{

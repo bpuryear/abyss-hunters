@@ -118,8 +118,13 @@ def pair(name):
     return [ob,*ob.children]
 anchors=json.loads((base.parents[1]/'models/anchors.json').read_text())
 assert set(anchors)<=set(register)
+def asset_name(site,kind):
+    if kind=='lamp': return site.get('lightMesh',kind)
+    if kind=='pod': return site.get('coverMesh',kind)
+    return kind
+
 props={}
-for kind in ('lamp','plinth','pod'):
+for kind in sorted({asset_name(site,kind) for site in anchors.values() for kind in ('lamp','plinth','pod')}):
     with b.data.libraries.load(str(assets/'props'/(kind+'.blend')),link=False) as (src,dst):
         dst.meshes=src.meshes
     props[kind],=dst.meshes
@@ -163,9 +168,10 @@ for name,v in register.items():
         ob.parent=hull
         stats[name]['parts'][ob.name]=geometry(ob.data)
     for kind,(x,y,z) in fittings_for(anchors.get(name)).items():
-        prop=add(parent,title+' | '+kind.title(),(x,-z,y),props[kind])
+        prop=add(parent,title+' | '+kind.title(),(x,-z,y),props[asset_name(anchors[name],kind)])
         prop.parent=hull
         prop['fitting']=kind
+        prop['finish']=asset_name(anchors[name],kind)
         if kind!='plinth':
             for frame in range(289):
                 prop.rotation_euler.z=sweep(anchors[name],kind,frame)
@@ -263,12 +269,17 @@ assert sum(bool(o.data.shape_keys) for o in b.data.collections["01  |  Fleet"].a
 for kind in ('lamp','plinth','pod'):
     fittings=[o for o in sc.objects if o.get('fitting')==kind]
     assert len(fittings)==sum(kind in fittings_for(site) for site in anchors.values())
-    assert len({o.data for o in fittings})==1
+    finishes={o['finish'] for o in fittings}
+    assert len({o.data for o in fittings})==len(finishes)
+    for key in finishes:
+        assert len({o.data for o in fittings if o['finish']==key})==1
     for name,site in anchors.items():
+        key=asset_name(site,kind)
         site=fittings_for(site)
         if kind not in site: continue
         x,y,z=site[kind]
         ob,=[o for o in vessel(name).children if o.get('fitting')==kind]
+        assert ob['finish']==key
         assert (ob.location-Vector((x,-z,y))).length<1e-4
         if kind=='plinth':
             assert not ob.animation_data and abs(ob.rotation_euler.z)<1e-5
