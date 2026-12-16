@@ -1,3 +1,4 @@
+import {deckShading} from '../../models/deck-shading.js'
 import {installLamps} from '../../models/lamps.js'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
@@ -17,6 +18,13 @@ for(const [p,c,v] of [[[5,7,-4],0xffe2bb,2.35],[[-3,3,4],0xcce9ff,2.05],[[1,-2,-
  scene.add(light)
 }
 const studio=scene.children.map(light=>({light,color:light.color.clone(),power:light.intensity}))
+let shaded=true
+const shading=$('#shading')
+shading.onclick=()=>{
+ shaded=!shaded
+ pressed(shading,shaded)
+ render()
+}
 const dusk=$('#dusk')
 dusk.onclick=()=>{
  const night=document.body.classList.toggle('dusk')
@@ -28,11 +36,25 @@ dusk.onclick=()=>{
  })
  render()
 }
+// Only the stationary hull receives deck shading. Blender shares its
+// material with the moving parts, which use their own local coordinates.
+function studioShading(hull){
+ const mat=hull.material=hull.material.clone()
+ mat.onBeforeCompile=shader=>{
+   const varyings='varying vec3 yardPos; varying vec3 yardNormal;\n'
+   shader.vertexShader=varyings+shader.vertexShader.replace('#include <begin_vertex>',
+     '#include <begin_vertex>\nyardPos=position;yardNormal=normal;')
+   shader.fragmentShader=varyings+shader.fragmentShader.replace('#include <color_fragment>',
+     '#include <color_fragment>\nfloat pixel=max(length(dFdx(yardPos.xz)),length(dFdy(yardPos.xz)));')
+ }
+ return deckShading(hull)
+}
 async function load(v){
  const stream=new Blob([Uint8Array.from(atob(v.data),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))
  const {scene:m,animations}=await loader.parseAsync(await new Response(stream).arrayBuffer(),'')
  const box=new T.Box3().setFromObject(m,true)
  const lamps=installLamps(m,v.model)
+ const shade=lamps?studioShading(m.getObjectByName(v.model)):null
  const root=new T.Group()
  root.add(m)
  m.position.sub(box.getCenter(new T.Vector3()))
@@ -44,7 +66,7 @@ async function load(v){
  root.updateMatrixWorld()
  const size=v.kind==='sub'?Math.max(3.5,v.beam*.62):Math.max(5.5,v.beam*.53)
  const center=m.localToWorld(new T.Vector3(...v.focus))
- root.userData={mixer,lamps,detail:{size,center}}
+ root.userData={mixer,lamps,shade,detail:{size,center}}
  if(lamps){
    const center=m.localToWorld(new T.Vector3(...lamps.focus))
    center.x+=Math.sign(center.x)*1.8
@@ -129,6 +151,7 @@ function syncPreview(){
 function refresh(){
  if(primary===secondary||year&&fleet[secondary].year!==year)secondary=fleet.findIndex((x,i)=>i!==primary&&(!year||x.year===year))
  const ids=selected()
+ shading.hidden=!ids.some(i=>fleet[i].kind==='ship')
  $('#lamp').hidden=!ids.every(i=>fleet[i].kind==='ship')
  if($('#lamp').hidden&&pose==='lamp')pose='detail'
  $('#pennant').hidden=!ids.every(i=>fleet[i].pennant)
@@ -204,6 +227,7 @@ function render(){
  const y=stage.clientHeight-(i+1)*h
  renderer.setViewport(0,y,w,h)
  renderer.setScissor(0,y,w,h)
+ model.userData.shade?.(shaded)
  model.userData.mixer?.setTime(elapsed)
  model.userData.lamps?.sample(elapsed,pose==='mount'?manual:undefined)
  if(closeUp()){
