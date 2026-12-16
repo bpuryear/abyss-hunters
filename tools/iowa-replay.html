@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Abyss · Iowa in motion</title>
+<style>
+*{box-sizing:border-box}
+body{--gold:#ffcc87;--line:#36515c;background:#071c26;color:#e7f2f2;margin:0;display:grid;
+  grid-template-rows:auto minmax(218px,1fr) auto;min-height:100dvh;height:100dvh;
+  font:15px system-ui;--pad:clamp(12px,3vw,64px)}
+header,nav,section,aside,div{display:flex;align-items:center;gap:10px}
+header,section{justify-content:space-between}
+header{padding:14px var(--pad)}
+small,output,b{font:600 12px ui-monospace,monospace;letter-spacing:1.6px;text-transform:uppercase}
+b,output{color:var(--gold)}
+header svg{width:46px;color:var(--gold)}
+button,select{font:600 14px system-ui;color:inherit;background:#0d2936;border:1px solid var(--line);
+  border-radius:5px;min-height:42px;cursor:pointer;padding:0 15px}
+button:hover,select:hover{border-color:#8fb5c7}
+button[aria-pressed=true],#play{background:var(--gold);color:#14242e;border-color:transparent}
+:focus-visible{outline:3px solid #86dcff;outline-offset:2px}
+main{position:relative;isolation:isolate;overflow:hidden;touch-action:none;cursor:grab}
+main:active{cursor:grabbing}
+canvas,article{position:absolute;width:100%;height:100%;pointer-events:none}
+article{background:linear-gradient(transparent 70%,#031421bb);display:flex;align-items:end;
+  padding:0 var(--pad) 22px;justify-content:space-between;text-shadow:0 1px 8px #051525}
+h1{font:normal clamp(28px,4vw,62px)/1.1 Georgia,serif;margin:6px 0 0}
+#status[hidden]{display:none}#status{padding:var(--pad);position:absolute;font-size:17px}
+footer{padding:18px var(--pad) 22px;border-top:1px solid var(--line)}
+output{font-size:18px;letter-spacing:1px}
+aside{justify-content:space-between}
+#log{color:#cfe2e5;font-size:15px}
+input{width:100%;margin:4px 0;height:32px;accent-color:var(--gold);cursor:pointer}
+#play{min-width:90px}
+.step{min-width:42px;font-size:20px;padding:0}
+@media(max-width:800px){
+header{padding-block:10px}header svg{width:31px}
+section{flex-direction:column;gap:8px}
+section nav,section div{width:100%}
+section button{flex:1}
+#play{min-width:70px}
+button,select{padding:0 10px;font-size:13px}
+nav,div{gap:6px}small,b{font-size:11px;letter-spacing:1px}
+header small,article small{display:none}
+footer{padding-block:12px}
+#log{font-size:13px}output{font-size:14px;white-space:nowrap}
+article{padding-bottom:14px}
+}
+@media(max-height:560px){
+body{grid-template-rows:auto minmax(120px,1fr) auto}
+button,select{min-height:34px;padding-inline:6px;font-size:12px}
+.step{min-width:34px}
+#play{min-width:58px}
+section{gap:6px}
+header{padding-block:4px}footer{padding-block:6px}
+article{padding-bottom:8px}article small, article b{display:none}
+h1{font-size:26px}
+footer section{flex-direction:row}section nav,section div{width:auto}
+input{height:19px}
+}
+@media(max-height:560px) and (max-width:620px){
+footer section{flex-direction:column}
+}
+@media(max-width:380px){header svg{display:none}button,select{padding-inline:7px}}
+</style>
+<header>
+  <div><svg viewBox="0 0 50 32" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+    <path d="M1 9L13 3L25 9L37 3L49 9M1 18L13 12L25 18L37 12L49 18M1 27L13 21L25 27L37 21L49 27"/></svg>
+    <b>Project Abyss</b><small> / Fleet clash</small></div>
+  <nav aria-label="Replay"><button id="one" aria-pressed="true">01 · Sable</button>
+    <button id="two" aria-pressed="false">02 · Tern</button></nav>
+</header>
+<main tabindex="0" aria-label="Drag to orbit Iowa. Use arrow keys to rotate and plus or minus to zoom.">
+  <canvas></canvas>
+  <article><section style="display:block"><b>Norwegian Sea · 1987</b><h1>Iowa</h1></section><small>Drag to orbit · Scroll to zoom</small></article>
+  <div id="status" role="status">Loading the 3D replay…</div>
+</main>
+<footer>
+  <aside><output id="stamp" for="time"></output><span id="log"></span></aside>
+  <input type="range" id="time" min="0" max="10000" step="1" value="4128" aria-label="Replay time">
+  <section>
+    <div>
+      <button id="play">Play</button>
+      <select id="rate" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5" selected>½×</option><option value="1">1×</option></select>
+      <button id="start">Start</button><button id="peak">Flash</button><button id="end">Result</button>
+    </div>
+    <nav aria-label="Camera">
+      <button id="home">Reset view</button><button id="flip">Other side</button>
+      <button class="step" id="out" aria-label="Zoom out">−</button><button class="step" id="in" aria-label="Zoom in">+</button>
+    </nav>
+  </section>
+</footer>
+<!-- licenses -->
+<!-- replay -->
+</html>

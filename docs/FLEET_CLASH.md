@@ -89,3 +89,27 @@ ffmpeg -framerate 20 -i /tmp/flash-film/%03d.jpg -c:v libx264 -pix_fmt yuv420p -
 ### Integration check
 
 The [second event in the running game](evidence/fleet-clash/lighting/drill.jpg) shows how much of the light the superstructure covers. The [eight-frame replay](evidence/fleet-clash/lighting/replay.json) combines #123, #100, #107, #112, #117 and #122 on 41c4fe3. The earlier combined build used f245b19. Only the samples at 00:12, 00:13 and 00:47 changed. The two reports still show Sable with a drive leak at 00:15 and Tern damaged at 00:50. The focused branch passed 1,325 tests, production and offline builds and the standalone smoke check. A second run of the isolated study reproduced all eight final image hashes.
+
+## Inspect both turns in 3D
+
+The offline replay shows the two sides of Iowa at the same point in the deck animation. The regular game camera can hide the far-side flashes behind the ship. The separate replay opens on the near side of each event, and **Other side** shows the occluded view without advancing the clock. The tool adds nothing to the game bundle or patrol controls.
+
+```sh
+node tools/iowa-replay.mjs /tmp/Iowa.html
+node tools/check-iowa-replay.mjs /tmp/Iowa.html /tmp/iowa-check
+```
+
+Open the generated file in a WebGL 2 browser. Select **Start** and **Play** for the whole movement. **Flash** and **Result** pause at fixed times. To compare turns, pick **Sable** or **Tern**. Switching keeps the same time within the clip and resets the camera to the corresponding side. Use the slider to rewind during the smoke. Drag the scene or focus it and press the arrow keys. The wheel and the two zoom buttons change distance.
+
+Each opening runs the unmodified Coastal drill 5 in memory. The tool saves a snapshot every second from 00:08 to 00:18 and 00:43 to 00:53. It reads the public event report and samples the game's ocean renderer between those states, including its deck pose, cloth and particles. It never opens a player save. Playback is silent. At less than ten frames per second the player advances more slowly to keep the brief animation visible. During a pause only a camera, time or viewport change requests a new view.
+
+The first design used the patrol orbit, which cropped an end of the ship at both widths. Increasing distance by a fixed amount would depend on which patrol framing changes were installed. The revised view starts from the game's match-scale beam preset and adjusts for wide canvases. The check compares the image inside the canvas after switching sides and after rewinding. It also checks the event text, desktop and phone layout and external requests. The snapshots are specific to this drill and the renderer still needs a native GPU timing check.
+
+| Turn | Whole hull and composition | Flash visibility |
+| --- | --- | --- |
+| [Sable at 00:12.128](evidence/fleet-clash/replay/sable.jpg) | Revised frame. Both ends fit. The bow still has less room than the stern. | Earlier frame. The larger highlights and sky contrast were clearer. |
+| [Tern at 00:47.128](evidence/fleet-clash/replay/tern.jpg) | Revised frame. The stern fits. The mast still blends into the mountains. | Revised frame. The forward flashes separate. |
+
+One independent internal reviewer compared the two shuffled pairs at 1440 × 900. These judgments apply to the stills. Use **+** to inspect a closer crop. The review did not score animation timing or compare against a commercial build.
+
+The final offline check passed at 1440 × 900, 390 × 844 and 667 × 375 without a network request outside the intercepted document. The desktop return image matched the opening exactly after visiting the second turn. On the portrait viewport, rotating and zooming each changed the canvas at 00:47.128 and Reset view restored the original pixels. The branch passed 1,325 tests plus production, offline and standalone checks. These are Chromium software renders and emulated screen sizes.
