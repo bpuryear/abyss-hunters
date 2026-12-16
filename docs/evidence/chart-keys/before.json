@@ -1,0 +1,480 @@
+{
+  "baseline": true,
+  "browser": "156.0.8078.79",
+  "sha256": "9712e7961943a4c611e11f5f10bea2d8d62cf635dd70891a31c27f619ef3dc13",
+  "method": "Observe Sable’s drawn 15 px ring and chart width legend. Positions are CSS pixels relative to the map, not backing pixels.",
+  "runs": [
+    {
+      "width": 1280,
+      "scale": 100,
+      "dpr": 1,
+      "stages": {
+        "start": {
+          "focus": "heading",
+          "ring": true,
+          "width": "53.7 km wide",
+          "positions": [
+            [
+              640.8131103515625,
+              428.46282958984375
+            ]
+          ],
+          "center": [
+            640,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "right": {
+          "focus": "heading",
+          "ring": true,
+          "width": "53.7 km wide",
+          "positions": [
+            [
+              640.8131103515625,
+              428.46282958984375
+            ]
+          ],
+          "center": [
+            640,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "pan": {
+          "focus": "heading",
+          "ring": true,
+          "width": "53.7 km wide",
+          "positions": [
+            [
+              640.8131103515625,
+              428.46282958984375
+            ]
+          ],
+          "center": [
+            640,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "zoom": {
+          "focus": "heading",
+          "ring": true,
+          "width": "53.7 km wide",
+          "positions": [
+            [
+              640.8131103515625,
+              428.46282958984375
+            ]
+          ],
+          "center": [
+            640,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "exterior": {
+          "focus": "heading",
+          "ring": true,
+          "width": "53.7 km wide",
+          "positions": [
+            [
+              0,
+              0
+            ]
+          ],
+          "center": [
+            0,
+            0
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "back": {
+          "focus": "heading",
+          "ring": true,
+          "width": "53.7 km wide",
+          "positions": [
+            [
+              640.8131103515625,
+              428.46282958984375
+            ]
+          ],
+          "center": [
+            640,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "minus": {
+          "focus": "heading",
+          "ring": true,
+          "width": "53.7 km wide",
+          "positions": [
+            [
+              640.8131103515625,
+              428.46282958984375
+            ]
+          ],
+          "center": [
+            640,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "home": {
+          "focus": "heading",
+          "ring": true,
+          "width": "53.7 km wide",
+          "positions": [
+            [
+              640,
+              360
+            ]
+          ],
+          "center": [
+            640,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        }
+      }
+    },
+    {
+      "width": 1152,
+      "scale": 120,
+      "dpr": 2,
+      "stages": {
+        "start": {
+          "focus": "heading",
+          "ring": true,
+          "width": "48.3 km wide",
+          "positions": [
+            [
+              576.8131103515625,
+              428.46282958984375
+            ]
+          ],
+          "center": [
+            576,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "right": {
+          "focus": "heading",
+          "ring": true,
+          "width": "48.3 km wide",
+          "positions": [
+            [
+              576.8131103515625,
+              428.46282958984375
+            ]
+          ],
+          "center": [
+            576,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "pan": {
+          "focus": "heading",
+          "ring": true,
+          "width": "48.3 km wide",
+          "positions": [
+            [
+              576.8131103515625,
+              428.46282958984375
+            ]
+          ],
+          "center": [
+            576,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "zoom": {
+          "focus": "heading",
+          "ring": true,
+          "width": "48.3 km wide",
+          "positions": [
+            [
+              576.8131103515625,
+              428.46282958984375
+            ]
+          ],
+          "center": [
+            576,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "exterior": {
+          "focus": "heading",
+          "ring": true,
+          "width": "48.3 km wide",
+          "positions": [
+            [
+              0,
+              0
+            ]
+          ],
+          "center": [
+            0,
+            0
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "back": {
+          "focus": "heading",
+          "ring": true,
+          "width": "48.3 km wide",
+          "positions": [
+            [
+              576.8131103515625,
+              428.46282958984375
+            ]
+          ],
+          "center": [
+            576,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "minus": {
+          "focus": "heading",
+          "ring": true,
+          "width": "48.3 km wide",
+          "positions": [
+            [
+              576.8131103515625,
+              428.46282958984375
+            ]
+          ],
+          "center": [
+            576,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "home": {
+          "focus": "heading",
+          "ring": true,
+          "width": "48.3 km wide",
+          "positions": [
+            [
+              576,
+              360
+            ]
+          ],
+          "center": [
+            576,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "losses": [
+    "1280 start map focus",
+    "1280 right map focus",
+    "1280 Right pan",
+    "1280 pan map focus",
+    "1280 Down pan",
+    "1280 zoom map focus",
+    "1280 Plus zoom",
+    "1280 Chart button focus",
+    "1280 back map focus",
+    "1280 minus map focus",
+    "1280 home map focus",
+    "1152 start map focus",
+    "1152 right map focus",
+    "1152 Right pan",
+    "1152 pan map focus",
+    "1152 Down pan",
+    "1152 zoom map focus",
+    "1152 Plus zoom",
+    "1152 Chart button focus",
+    "1152 back map focus",
+    "1152 minus map focus",
+    "1152 home map focus"
+  ],
+  "passed": true
+}
