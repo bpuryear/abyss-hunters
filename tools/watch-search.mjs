@@ -9,6 +9,7 @@ import {chromium} from 'playwright-core'
 const fixture='[103,7,204,[[0,"ocean207-2",0,"manual"],[0,"speed",0],[0,"survey","Visual"],[60,"survey","Visual"],[84,"survey","Visual"],[108,"survey","Visual"],[192,"survey","Visual"]],232933716]'
 const baseline=process.argv.includes('--baseline')
 const fixed=process.argv.includes('--fixed-type')
+const prior=baseline||fixed||process.argv.includes('--before-return')
 const out=process.env.OUT||'results/watch-search'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const url='http://localhost/play',key='abyss.single.1'
@@ -45,7 +46,11 @@ try{
     async function capture(stage,time,expected){
       const state=await p.evaluate(()=>{
         const q=sel=>document.querySelector(sel),f=document.activeElement
-        return {focus:f.id||f.getAttribute('aria-label')||f.tagName,
+        const close=q('#panel>[data-act=close]'),box=close.getBoundingClientRect()
+        return {age:q('#watchAge')?.textContent,reading:q('#watchReading output b').textContent,
+          cursor:q('#logClock').getAttribute('aria-valuetext'),back:close.innerText,
+          backVisible:box.bottom<=innerHeight&&close.contains(document.elementFromPoint(box.x+box.width/2,box.y+box.height/2)),
+          focus:f.id||f.getAttribute('aria-label')||f.tagName,
           query:q('#reportSearch')?.value,time:Number(q('#logClock').value),
           height:q('#allLog').clientHeight,scroll:q('#allLog').scrollTop,
           metrics:['#reportSearch','#searchCount','#allLog [data-time]:not([hidden])'].map(sel=>{
@@ -65,6 +70,13 @@ try{
       await p.screenshot({path:out+'/'+viewport.width+'-'+scale+'-'+stage+'.jpg',quality:88})
       assert.equal(state.time,time,stage)
       assert.deepEqual(state.rows,expected,stage)
+      if(!prior){
+        assert.equal(state.back,'Back to 03:24 · Stay paused')
+        assert.ok(state.backVisible)
+        assert.equal(state.reading,time===204?'Now 03:24':'Review 00:12')
+        assert.equal(state.age,time===204?'Current depth':'03:12 earlier')
+        assert.equal(state.cursor,time===204?'03:24, current':'00:12, 03:12 earlier, patrol held at 03:24')
+      }
       if(!baseline){
         const [input,count]=state.metrics
         assert.ok(input.fits&&count.fits,stage+' '+JSON.stringify(state.metrics))

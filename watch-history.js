@@ -44,11 +44,11 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
   const last=frames.length-1
   const {lines,times}=watchEntries(state,last)
   const changes=crewChanges(frames)
-  const resume=seeking?'Resume to next event':'Resume at '+rate+'×'
+  const resume=paused?'Stay paused':seeking?'Resume to next event':'Resume at '+rate+'×'
   let compact=true,right=true
   show('Watch log',`<section id="watchHistory" data-side="right">
     <div class="logTools"><button data-log-edge>Move left</button><button data-log-size>Expand</button></div>
-    <header><b>SABLE</b>　/　Depth record <span>Paused ${clock(last)} · ${frames[last].depth} m</span></header>
+    <header><b>SABLE</b>　/　<strong id="watchAge"></strong> <span>Paused ${clock(last)} · ${frames[last].depth} m</span></header>
     <div id="depthRecord"></div>
     <input id="logClock" type="range" min="0" max="${last}" value="${last}" step="1" aria-label="Review elapsed time">
     <div id="watchReading">
@@ -68,9 +68,10 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
     </div>
     <div id="allLog" role="group" aria-label="Reports, newest first"></div>
     <footer>Select a report to review depth. Orders appear one second later.</footer>
-    </section>`,paused?'Close · Stay paused':'Close · '+resume)
+    </section>`,'Back to '+clock(last)+' · '+resume)
   const root=document.getElementById('watchHistory')
   const range=root.querySelector('#logClock')
+  const age=root.querySelector('#watchAge')
   const graph=root.querySelector('#depthRecord')
   const readout=root.querySelector('output')
   const list=root.querySelector('#allLog')
@@ -106,9 +107,12 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
     const f=frames[time]
     if(crewPanel)showCrew(f)
     range.value=time
-    range.setAttribute('aria-valuetext',clock(time))
+    const past=time!==last
+    root.toggleAttribute('data-past',past)
+    age.textContent=past?clock(last-time)+' earlier':'Current depth'
+    range.setAttribute('aria-valuetext',clock(time)+(past?', '+age.textContent+', patrol held at '+clock(last):', current'))
     graph.innerHTML=depthStrip(frames,time,compact)
-    position.textContent='Review '+clock(time)
+    position.textContent=(past?'Review ':'Now ')+clock(time)
     actual.textContent='Actual '+f.depth+' m'
     ordered.textContent='Ordered '+Number(f.orderedDepth.toFixed(1))+' m'
     details.textContent=[f.speed.toFixed(1)+' kn',String(f.heading).padStart(3,'0')+'°','Water '+f.water+'%'].join('　·　')
