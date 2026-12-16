@@ -510,3 +510,49 @@ for id in l n m; do
   REPLAY="$trace" OUT="/tmp/after-$id" node tools/captain-first-use.mjs --helm || exit 1
 done
 ```
+
+## Second patrol choices
+
+[#223 varied missions](https://github.com/bpuryear/abyss-hunters/issues/223) · [#5 campaign](https://github.com/bpuryear/abyss-hunters/issues/5) · [#8 playtests](https://github.com/bpuryear/abyss-hunters/issues/8)
+
+Three fresh Astra 6.3 players continued the [first patrol saves](#independent-free-patrol-runs) on 0ddfbc3. Each had a specified assignment, screenshots and browser inputs, with no control hints. The clock waited between decisions. A different player handled each leg of a career. This tests the handoff across a save, not retention by one player or a human session.
+
+| Captain and input trace | Assignment | Result on 19 June UTC | Service record |
+| --- | --- | --- | --- |
+| [Loch](evidence/second-patrol/l.json) | Pier supplies | [Collected 06:07:50, delivered 06:30:09](evidence/second-patrol/l-015.jpg) | 2 returns, 1 assignment completed, 0 assists |
+| [Mackenzie](evidence/second-patrol/m.json) | Island mail | [Collected 06:07:50, delivered 06:21:26](evidence/second-patrol/m-011.jpg) | 2 returns, 1 assignment completed, 1 assist |
+| [Nash](evidence/second-patrol/n.json) | Weather survey | [Sent 06:09:09, returned 06:25:14](evidence/second-patrol/n-015.jpg) | 2 returns, 1 assignment completed, 0 assists |
+
+All three distinguished their own contribution from the delegations' 06:45 accord. Nash identified the resulting ferry passage. Morrow sailed at 06:25 and cleared West at 06:39 after Sable returned. Only Mackenzie earned the earlier free patrol assist. All 44 captures replayed with byte-identical JSON reports, including intermediate and final saves. Images are visual evidence only.
+
+First mistakes and recovery as reported by players
+
+- Loch expected Enter to confirm a running course and opened Chart names. Used Q, slowed and turned to stay inside West for 210 seconds. [The distance below Bergen](evidence/second-patrol/l-012.jpg) looked like Sable's distance despite an active hold.
+- Mackenzie kept the initial heading for 5 minutes 20 seconds and thought the approach would miss. Reported [overlap near Lark](evidence/second-patrol/m-005.jpg), clicked ahead and collected the mail. Q explained why the East hold fell from 210 seconds to 12.
+- Nash tried to open Time during [heading preview](evidence/second-patrol/n-006.jpg). Clicking Steer resolved the confusion after Enter. Booked East but questioned the benefit of a fixed 90 seconds over a provisional 12. These reports need independent reproduction.
+
+### How often did the next choice change?
+
+The [39 scripted branches](evidence/second-patrol/choices.json) use nine first-return saves. Each seed compares an assigned transfer, a free patrol transfer and a free patrol away from Morrow. Every voyage restored at 598 seconds and used manual orders. Each assigned departure had a completion attempt and a deliberate miss at sea. Each port also tested staying, ignoring requests on free patrol and volunteering when offered.
+
+| Seed | Assigned or free transfer | No transfer |
+| --- | --- | --- |
+| 7 | Island mail | Lark covered, Pier supplies |
+| 8 | Pier supplies | No relief, Pier supplies and Weather survey |
+| 10 | Island mail | Lark covered, Pier supplies |
+
+- Every row also allowed Free patrol. Changing the actual response changed offers on 3 of 3 seeds. Changing only the assignment label changed them on 0 of 3. Only three distinct menus occurred in nine saves. Seeds 7 and 10 repeated the same offers despite different voyage times.
+- All ten assigned windows admitted a successful route. All ten deliberate misses reached the accord at sea without second-patrol credit. None of nine stays or nine free patrols ignoring requests earned second-patrol credit.
+- Only the seed 8 save without relief unlocked volunteering. A volunteer and an assigned surveyor each sent the report at 599 seconds. Both enabled Morrow's crossing. Delivering pier supplies instead left Morrow waiting. The independent storm, East closure and accord had the same dates in all 39 branches. One fixed ending and repeated choices still limit replayability.
+
+Use the offline bundle from 0ddfbc3. Its SHA-256 and Chromium version are recorded in the player traces. To start a fresh interactive session, use FROM with a first-use trace instead of REPLAY. The harness copies only its last saved campaign.
+
+```sh
+node tools/captain-choices.mjs > /tmp/choices.json
+cmp /tmp/choices.json docs/evidence/second-patrol/choices.json
+for id in l m n; do
+  trace="docs/evidence/second-patrol/$id.json"
+  REPLAY="$trace" OUT="/tmp/second-check-$id" node tools/captain-first-use.mjs || exit 1
+  cmp "$trace" "/tmp/second-check-$id/report.json" || exit 1
+done
+```
