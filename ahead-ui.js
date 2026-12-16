@@ -59,14 +59,21 @@ export function mountAhead(panel,toggle,refresh,link){
     link.select(points,i,inspect)
   }
   const close=panel.querySelector('#closeAhead')
+  let opener
   close.onclick=()=>toggle.click()
   toggle.onclick=()=>{
-    if(open&&panel.contains(document.activeElement)){
-      const target=toggle.getClientRects().length?toggle:document.getElementById('stationsToggle')
+    const shell=panel.closest('.patrolShell')
+    const active=document.activeElement
+    if(!open){
+      opener=shell&&active!==document.body&&!active.closest('#patrolDesk')?active:null
+    }else if(panel.contains(active)){
+      const fallback=shell?document.getElementById('stationsToggle'):toggle
+      const target=opener?.getClientRects().length&&!opener.disabled?opener:fallback
       target.focus({preventScroll:true})
     }
     open=!open
     refresh()
+    if(open&&shell)graph.focus({preventScroll:true})
   }
   let lastX,lastY
   graph.onpointermove=e=>{

@@ -1,0 +1,1395 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "050ceece42fb44fe5eceac2e155d6d66028b1ca95cb43c1426e5d6760d4f5a61",
+  "runs": [
+    {
+      "width": 960,
+      "height": 540,
+      "scale": 120,
+      "steps": {
+        "pan": {
+          "boatGap": null,
+          "scaleGap": null,
+          "leftGap": 12,
+          "rightGap": 12,
+          "tracking": "false",
+          "focus": "map",
+          "ring": true,
+          "ahead": null,
+          "frame": {
+            "rings": [
+              [
+                400.3282165527344,
+                320.0561828613281
+              ]
+            ],
+            "width": "56.7 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "open": {
+          "boatGap": 55.306182861328125,
+          "scaleGap": 95.25,
+          "leftGap": 12,
+          "rightGap": 12,
+          "tracking": "false",
+          "focus": "aheadGraph",
+          "ring": true,
+          "ahead": 46,
+          "frame": {
+            "rings": [
+              [
+                400.3282165527344,
+                320.0561828613281
+              ]
+            ],
+            "width": "56.7 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "home": {
+          "boatGap": 55.306182861328125,
+          "scaleGap": 95.25,
+          "leftGap": 12,
+          "rightGap": 12,
+          "tracking": "false",
+          "focus": "aheadGraph",
+          "ring": true,
+          "ahead": 0,
+          "frame": {
+            "rings": [
+              [
+                400.3282165527344,
+                320.0561828613281
+              ]
+            ],
+            "width": "56.7 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "right": {
+          "boatGap": 55.306182861328125,
+          "scaleGap": 95.25,
+          "leftGap": 12,
+          "rightGap": 12,
+          "tracking": "false",
+          "focus": "aheadGraph",
+          "ring": true,
+          "ahead": 1,
+          "frame": {
+            "rings": [
+              [
+                400.3282165527344,
+                320.0561828613281
+              ]
+            ],
+            "width": "56.7 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "back": {
+          "boatGap": null,
+          "scaleGap": null,
+          "leftGap": 12,
+          "rightGap": 12,
+          "tracking": "false",
+          "focus": "map",
+          "ring": true,
+          "ahead": null,
+          "frame": {
+            "rings": [
+              [
+                400.3282165527344,
+                320.0561828613281
+              ]
+            ],
+            "width": "56.7 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "tools": {
+          "boatGap": 55.306182861328125,
+          "scaleGap": 95.25,
+          "leftGap": 12,
+          "rightGap": 12,
+          "tracking": "false",
+          "focus": "aheadGraph",
+          "ring": true,
+          "ahead": 46,
+          "frame": {
+            "rings": [
+              [
+                400.3282165527344,
+                320.0561828613281
+              ]
+            ],
+            "width": "56.7 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "jump": {
+          "boatGap": 55.306182861328125,
+          "scaleGap": 95.25,
+          "leftGap": 12,
+          "rightGap": 12,
+          "tracking": "true",
+          "focus": "aheadGraph",
+          "ring": true,
+          "ahead": 46,
+          "frame": {
+            "rings": [
+              [
+                400.3282165527344,
+                320.0561828613281
+              ]
+            ],
+            "width": "56.7 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "space": {
+          "boatGap": null,
+          "scaleGap": null,
+          "leftGap": 12,
+          "rightGap": 12,
+          "tracking": "false",
+          "focus": "stationsToggle",
+          "ring": true,
+          "ahead": null,
+          "frame": {
+            "rings": [
+              [
+                400.3282165527344,
+                320.0561828613281
+              ]
+            ],
+            "width": "56.7 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "escape": {
+          "boatGap": null,
+          "scaleGap": null,
+          "leftGap": 12,
+          "rightGap": 12,
+          "tracking": "false",
+          "focus": "stationsToggle",
+          "ring": true,
+          "ahead": null,
+          "frame": {
+            "rings": [
+              [
+                400.3282165527344,
+                320.0561828613281
+              ]
+            ],
+            "width": "56.7 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "pointer": {
+          "boatGap": null,
+          "scaleGap": null,
+          "leftGap": 12,
+          "rightGap": 12,
+          "tracking": "false",
+          "focus": "stationsToggle",
+          "ring": false,
+          "ahead": null,
+          "frame": {
+            "rings": [
+              [
+                400.3282165527344,
+                320.0561828613281
+              ]
+            ],
+            "width": "56.7 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        }
+      }
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "steps": {
+        "pan": {
+          "boatGap": null,
+          "scaleGap": null,
+          "leftGap": 215.734375,
+          "rightGap": 215.734375,
+          "tracking": "false",
+          "focus": "map",
+          "ring": true,
+          "ahead": null,
+          "frame": {
+            "rings": [
+              [
+                560.4625244140625,
+                430.53369140625
+              ]
+            ],
+            "width": "53.7 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "open": {
+          "boatGap": 169.81494140625,
+          "scaleGap": 279.28125,
+          "leftGap": 215.734375,
+          "rightGap": 215.734375,
+          "tracking": "false",
+          "focus": "aheadGraph",
+          "ring": true,
+          "ahead": 46,
+          "frame": {
+            "rings": [
+              [
+                560.4625244140625,
+                430.53369140625
+              ]
+            ],
+            "width": "53.7 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "home": {
+          "boatGap": 169.81494140625,
+          "scaleGap": 279.28125,
+          "leftGap": 215.734375,
+          "rightGap": 215.734375,
+          "tracking": "false",
+          "focus": "aheadGraph",
+          "ring": true,
+          "ahead": 0,
+          "frame": {
+            "rings": [
+              [
+                560.4625244140625,
+                430.53369140625
+              ]
+            ],
+            "width": "53.7 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "right": {
+          "boatGap": 169.81494140625,
+          "scaleGap": 279.28125,
+          "leftGap": 215.734375,
+          "rightGap": 215.734375,
+          "tracking": "false",
+          "focus": "aheadGraph",
+          "ring": true,
+          "ahead": 1,
+          "frame": {
+            "rings": [
+              [
+                560.4625244140625,
+                430.53369140625
+              ]
+            ],
+            "width": "53.7 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "back": {
+          "boatGap": null,
+          "scaleGap": null,
+          "leftGap": 215.734375,
+          "rightGap": 215.734375,
+          "tracking": "false",
+          "focus": "map",
+          "ring": true,
+          "ahead": null,
+          "frame": {
+            "rings": [
+              [
+                560.4625244140625,
+                430.53369140625
+              ]
+            ],
+            "width": "53.7 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "tools": {
+          "boatGap": 169.81494140625,
+          "scaleGap": 279.28125,
+          "leftGap": 215.734375,
+          "rightGap": 215.734375,
+          "tracking": "false",
+          "focus": "aheadGraph",
+          "ring": true,
+          "ahead": 46,
+          "frame": {
+            "rings": [
+              [
+                560.4625244140625,
+                430.53369140625
+              ]
+            ],
+            "width": "53.7 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "jump": {
+          "boatGap": 169.81494140625,
+          "scaleGap": 279.28125,
+          "leftGap": 215.734375,
+          "rightGap": 215.734375,
+          "tracking": "true",
+          "focus": "aheadGraph",
+          "ring": true,
+          "ahead": 46,
+          "frame": {
+            "rings": [
+              [
+                560.4625244140625,
+                430.53369140625
+              ]
+            ],
+            "width": "53.7 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "space": {
+          "boatGap": null,
+          "scaleGap": null,
+          "leftGap": 215.734375,
+          "rightGap": 215.734375,
+          "tracking": "false",
+          "focus": "stationsToggle",
+          "ring": true,
+          "ahead": null,
+          "frame": {
+            "rings": [
+              [
+                560.4625244140625,
+                430.53369140625
+              ]
+            ],
+            "width": "53.7 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "escape": {
+          "boatGap": null,
+          "scaleGap": null,
+          "leftGap": 215.734375,
+          "rightGap": 215.734375,
+          "tracking": "false",
+          "focus": "stationsToggle",
+          "ring": true,
+          "ahead": null,
+          "frame": {
+            "rings": [
+              [
+                560.4625244140625,
+                430.53369140625
+              ]
+            ],
+            "width": "53.7 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "pointer": {
+          "boatGap": null,
+          "scaleGap": null,
+          "leftGap": 215.734375,
+          "rightGap": 215.734375,
+          "tracking": "false",
+          "focus": "stationsToggle",
+          "ring": false,
+          "ahead": null,
+          "frame": {
+            "rings": [
+              [
+                560.4625244140625,
+                430.53369140625
+              ]
+            ],
+            "width": "53.7 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        }
+      }
+    },
+    {
+      "width": 900,
+      "height": 600,
+      "scale": 120,
+      "steps": {
+        "pan": {
+          "boatGap": null,
+          "scaleGap": null,
+          "leftGap": 12,
+          "rightGap": 12,
+          "tracking": "false",
+          "focus": "map",
+          "ring": true,
+          "ahead": null,
+          "frame": {
+            "rings": [
+              [
+                370.37298583984375,
+                356.88201904296875
+              ]
+            ],
+            "width": "46.8 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "open": {
+          "boatGap": 92.13201904296875,
+          "scaleGap": 155.25,
+          "leftGap": 12,
+          "rightGap": 12,
+          "tracking": "false",
+          "focus": "aheadGraph",
+          "ring": true,
+          "ahead": 46,
+          "frame": {
+            "rings": [
+              [
+                370.37298583984375,
+                356.88201904296875
+              ]
+            ],
+            "width": "46.8 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "home": {
+          "boatGap": 92.13201904296875,
+          "scaleGap": 155.25,
+          "leftGap": 12,
+          "rightGap": 12,
+          "tracking": "false",
+          "focus": "aheadGraph",
+          "ring": true,
+          "ahead": 0,
+          "frame": {
+            "rings": [
+              [
+                370.37298583984375,
+                356.88201904296875
+              ]
+            ],
+            "width": "46.8 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "right": {
+          "boatGap": 92.13201904296875,
+          "scaleGap": 155.25,
+          "leftGap": 12,
+          "rightGap": 12,
+          "tracking": "false",
+          "focus": "aheadGraph",
+          "ring": true,
+          "ahead": 1,
+          "frame": {
+            "rings": [
+              [
+                370.37298583984375,
+                356.88201904296875
+              ]
+            ],
+            "width": "46.8 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "back": {
+          "boatGap": null,
+          "scaleGap": null,
+          "leftGap": 12,
+          "rightGap": 12,
+          "tracking": "false",
+          "focus": "map",
+          "ring": true,
+          "ahead": null,
+          "frame": {
+            "rings": [
+              [
+                370.37298583984375,
+                356.88201904296875
+              ]
+            ],
+            "width": "46.8 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "tools": {
+          "boatGap": 92.13201904296875,
+          "scaleGap": 155.25,
+          "leftGap": 12,
+          "rightGap": 12,
+          "tracking": "false",
+          "focus": "aheadGraph",
+          "ring": true,
+          "ahead": 46,
+          "frame": {
+            "rings": [
+              [
+                370.37298583984375,
+                356.88201904296875
+              ]
+            ],
+            "width": "46.8 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "jump": {
+          "boatGap": 92.13201904296875,
+          "scaleGap": 155.25,
+          "leftGap": 12,
+          "rightGap": 12,
+          "tracking": "true",
+          "focus": "aheadGraph",
+          "ring": true,
+          "ahead": 46,
+          "frame": {
+            "rings": [
+              [
+                370.37298583984375,
+                356.88201904296875
+              ]
+            ],
+            "width": "46.8 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "space": {
+          "boatGap": null,
+          "scaleGap": null,
+          "leftGap": 12,
+          "rightGap": 12,
+          "tracking": "false",
+          "focus": "stationsToggle",
+          "ring": true,
+          "ahead": null,
+          "frame": {
+            "rings": [
+              [
+                370.37298583984375,
+                356.88201904296875
+              ]
+            ],
+            "width": "46.8 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "escape": {
+          "boatGap": null,
+          "scaleGap": null,
+          "leftGap": 12,
+          "rightGap": 12,
+          "tracking": "false",
+          "focus": "stationsToggle",
+          "ring": true,
+          "ahead": null,
+          "frame": {
+            "rings": [
+              [
+                370.37298583984375,
+                356.88201904296875
+              ]
+            ],
+            "width": "46.8 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "pointer": {
+          "boatGap": null,
+          "scaleGap": null,
+          "leftGap": 12,
+          "rightGap": 12,
+          "tracking": "false",
+          "focus": "stationsToggle",
+          "ring": false,
+          "ahead": null,
+          "frame": {
+            "rings": [
+              [
+                370.37298583984375,
+                356.88201904296875
+              ]
+            ],
+            "width": "46.8 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        }
+      }
+    },
+    {
+      "width": 1152,
+      "height": 720,
+      "scale": 120,
+      "steps": {
+        "pan": {
+          "boatGap": null,
+          "scaleGap": null,
+          "leftGap": 93.375,
+          "rightGap": 93.390625,
+          "tracking": "false",
+          "focus": "map",
+          "ring": true,
+          "ahead": null,
+          "frame": {
+            "rings": [
+              [
+                496.4624938964844,
+                430.53369140625
+              ]
+            ],
+            "width": "48.3 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "open": {
+          "boatGap": 165.78369140625,
+          "scaleGap": 275.25,
+          "leftGap": 93.375,
+          "rightGap": 93.390625,
+          "tracking": "false",
+          "focus": "aheadGraph",
+          "ring": true,
+          "ahead": 46,
+          "frame": {
+            "rings": [
+              [
+                496.4624938964844,
+                430.53369140625
+              ]
+            ],
+            "width": "48.3 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "home": {
+          "boatGap": 165.78369140625,
+          "scaleGap": 275.25,
+          "leftGap": 93.375,
+          "rightGap": 93.390625,
+          "tracking": "false",
+          "focus": "aheadGraph",
+          "ring": true,
+          "ahead": 0,
+          "frame": {
+            "rings": [
+              [
+                496.4624938964844,
+                430.53369140625
+              ]
+            ],
+            "width": "48.3 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "right": {
+          "boatGap": 165.78369140625,
+          "scaleGap": 275.25,
+          "leftGap": 93.375,
+          "rightGap": 93.390625,
+          "tracking": "false",
+          "focus": "aheadGraph",
+          "ring": true,
+          "ahead": 1,
+          "frame": {
+            "rings": [
+              [
+                496.4624938964844,
+                430.53369140625
+              ]
+            ],
+            "width": "48.3 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "back": {
+          "boatGap": null,
+          "scaleGap": null,
+          "leftGap": 93.375,
+          "rightGap": 93.390625,
+          "tracking": "false",
+          "focus": "map",
+          "ring": true,
+          "ahead": null,
+          "frame": {
+            "rings": [
+              [
+                496.4624938964844,
+                430.53369140625
+              ]
+            ],
+            "width": "48.3 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "tools": {
+          "boatGap": 165.78369140625,
+          "scaleGap": 275.25,
+          "leftGap": 93.375,
+          "rightGap": 93.390625,
+          "tracking": "false",
+          "focus": "aheadGraph",
+          "ring": true,
+          "ahead": 46,
+          "frame": {
+            "rings": [
+              [
+                496.4624938964844,
+                430.53369140625
+              ]
+            ],
+            "width": "48.3 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "jump": {
+          "boatGap": 165.78369140625,
+          "scaleGap": 275.25,
+          "leftGap": 93.375,
+          "rightGap": 93.390625,
+          "tracking": "true",
+          "focus": "aheadGraph",
+          "ring": true,
+          "ahead": 46,
+          "frame": {
+            "rings": [
+              [
+                496.4624938964844,
+                430.53369140625
+              ]
+            ],
+            "width": "48.3 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "space": {
+          "boatGap": null,
+          "scaleGap": null,
+          "leftGap": 93.375,
+          "rightGap": 93.390625,
+          "tracking": "false",
+          "focus": "stationsToggle",
+          "ring": true,
+          "ahead": null,
+          "frame": {
+            "rings": [
+              [
+                496.4624938964844,
+                430.53369140625
+              ]
+            ],
+            "width": "48.3 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "escape": {
+          "boatGap": null,
+          "scaleGap": null,
+          "leftGap": 93.375,
+          "rightGap": 93.390625,
+          "tracking": "false",
+          "focus": "stationsToggle",
+          "ring": true,
+          "ahead": null,
+          "frame": {
+            "rings": [
+              [
+                496.4624938964844,
+                430.53369140625
+              ]
+            ],
+            "width": "48.3 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "pointer": {
+          "boatGap": null,
+          "scaleGap": null,
+          "leftGap": 93.375,
+          "rightGap": 93.390625,
+          "tracking": "false",
+          "focus": "stationsToggle",
+          "ring": false,
+          "ahead": null,
+          "frame": {
+            "rings": [
+              [
+                496.4624938964844,
+                430.53369140625
+              ]
+            ],
+            "width": "48.3 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "steps": {
+        "pan": {
+          "boatGap": null,
+          "scaleGap": null,
+          "leftGap": 237.375,
+          "rightGap": 237.390625,
+          "tracking": "false",
+          "focus": "map",
+          "ring": true,
+          "ahead": null,
+          "frame": {
+            "rings": [
+              [
+                640.5968017578125,
+                541.01123046875
+              ]
+            ],
+            "width": "46.8 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "open": {
+          "boatGap": 30.23876953125,
+          "scaleGap": 10,
+          "leftGap": 237.375,
+          "rightGap": 237.390625,
+          "tracking": "false",
+          "focus": "aheadGraph",
+          "ring": true,
+          "ahead": 46,
+          "frame": {
+            "rings": [
+              [
+                640.5968017578125,
+                541.01123046875
+              ]
+            ],
+            "width": "46.8 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "home": {
+          "boatGap": 30.23876953125,
+          "scaleGap": 10,
+          "leftGap": 237.375,
+          "rightGap": 237.390625,
+          "tracking": "false",
+          "focus": "aheadGraph",
+          "ring": true,
+          "ahead": 0,
+          "frame": {
+            "rings": [
+              [
+                640.5968017578125,
+                541.01123046875
+              ]
+            ],
+            "width": "46.8 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "right": {
+          "boatGap": 30.23876953125,
+          "scaleGap": 10,
+          "leftGap": 237.375,
+          "rightGap": 237.390625,
+          "tracking": "false",
+          "focus": "aheadGraph",
+          "ring": true,
+          "ahead": 1,
+          "frame": {
+            "rings": [
+              [
+                640.5968017578125,
+                541.01123046875
+              ]
+            ],
+            "width": "46.8 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "back": {
+          "boatGap": null,
+          "scaleGap": null,
+          "leftGap": 237.375,
+          "rightGap": 237.390625,
+          "tracking": "false",
+          "focus": "map",
+          "ring": true,
+          "ahead": null,
+          "frame": {
+            "rings": [
+              [
+                640.5968017578125,
+                541.01123046875
+              ]
+            ],
+            "width": "46.8 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "tools": {
+          "boatGap": 30.23876953125,
+          "scaleGap": 10,
+          "leftGap": 237.375,
+          "rightGap": 237.390625,
+          "tracking": "false",
+          "focus": "aheadGraph",
+          "ring": true,
+          "ahead": 46,
+          "frame": {
+            "rings": [
+              [
+                640.5968017578125,
+                541.01123046875
+              ]
+            ],
+            "width": "46.8 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "jump": {
+          "boatGap": 30.23876953125,
+          "scaleGap": 10,
+          "leftGap": 237.375,
+          "rightGap": 237.390625,
+          "tracking": "true",
+          "focus": "aheadGraph",
+          "ring": true,
+          "ahead": 46,
+          "frame": {
+            "rings": [
+              [
+                640.5968017578125,
+                541.01123046875
+              ]
+            ],
+            "width": "46.8 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "space": {
+          "boatGap": null,
+          "scaleGap": null,
+          "leftGap": 237.375,
+          "rightGap": 237.390625,
+          "tracking": "false",
+          "focus": "stationsToggle",
+          "ring": true,
+          "ahead": null,
+          "frame": {
+            "rings": [
+              [
+                640.5968017578125,
+                541.01123046875
+              ]
+            ],
+            "width": "46.8 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "escape": {
+          "boatGap": null,
+          "scaleGap": null,
+          "leftGap": 237.375,
+          "rightGap": 237.390625,
+          "tracking": "false",
+          "focus": "stationsToggle",
+          "ring": true,
+          "ahead": null,
+          "frame": {
+            "rings": [
+              [
+                640.5968017578125,
+                541.01123046875
+              ]
+            ],
+            "width": "46.8 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        },
+        "pointer": {
+          "boatGap": null,
+          "scaleGap": null,
+          "leftGap": 237.375,
+          "rightGap": 237.390625,
+          "tracking": "false",
+          "focus": "stationsToggle",
+          "ring": false,
+          "ahead": null,
+          "frame": {
+            "rings": [
+              [
+                640.5968017578125,
+                541.01123046875
+              ]
+            ],
+            "width": "46.8 km wide"
+          },
+          "paused": true,
+          "clock": "00:18",
+          "orders": [
+            36,
+            0,
+            220
+          ],
+          "modal": false
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "passed": true
+}

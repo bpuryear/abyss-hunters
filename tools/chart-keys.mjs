@@ -1,5 +1,6 @@
 // BUILD=/tmp/keys-before.html OUT=/tmp/chart-keys-before node tools/chart-keys.mjs --baseline
 // OUT=results/chart-keys node tools/chart-keys.mjs
+import {observe} from './chart-ink.mjs'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
@@ -15,27 +16,6 @@ const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bi
 const report={baseline,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),
   method:'Observe Sable’s drawn 15 px ring and chart width legend. Positions are CSS pixels relative to the map, not backing pixels.',
   runs:[],errors:[],losses:[]}
-
-// Observe the public chart drawing commands without reading the simulation.
-function observe(){
-  const proto=CanvasRenderingContext2D.prototype
-  const {setTransform,arc,fillText}=proto
-  proto.setTransform=function(...args){
-    if(this.canvas.id==='map')window.chartInk={rings:[]}
-    return setTransform.apply(this,args)
-  }
-  proto.arc=function(x,y,r,start,end,...args){
-    if(this.canvas.id==='map'&&r===15&&end-start>=Math.PI*2){
-      const t=this.getTransform().transformPoint({x,y})
-      window.chartInk.rings.push([t.x,t.y])
-    }
-    return arc.call(this,x,y,r,start,end,...args)
-  }
-  proto.fillText=function(text,...args){
-    if(this.canvas.id==='map'&&/^(?:[\d.]+) (?:km|m) wide$/.test(text))window.chartInk.width=text
-    return fillText.call(this,text,...args)
-  }
-}
 
 try{
   for(const [width,scale,dpr] of [[1280,100,1],[1152,120,2]]){

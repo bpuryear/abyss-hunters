@@ -3346,7 +3346,12 @@ document.onkeydown=e=>{
     }
     if(e.code==='Escape'&&!$('patrolDesk').hidden){e.preventDefault();desk.close();return}
     if(e.code==='KeyH'||e.code==='KeyO'){e.preventDefault();return}
-    if(e.code==='Space'&&e.target.closest('#dismissTips, #patrolDesk, #helm button, #helm input'))return
+    if(e.code==='Escape'&&e.target.closest('#depthAhead')){
+      e.preventDefault()
+      $('toggleAhead').click()
+      return
+    }
+    if(e.code==='Space'&&e.target.closest('#dismissTips, #patrolDesk, #helm button, #helm input, #depthAhead button'))return
   }
   if(measuring&&e.code==='Escape'){e.preventDefault();endMeasure();refresh();return}
   if(e.code==='KeyY'&&!$('toggleAhead').hidden&&!e.target.closest('input,textarea,select,[contenteditable]')){

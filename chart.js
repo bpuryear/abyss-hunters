@@ -628,8 +628,10 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     if(layout&&(bed||edge&&waypointControls(s))){
       const obstacles=[...vessels,...(members??[]),g,...(wp?[wp]:[])]
         .map(v=>({x:X(v.x),y:Y(v.y)})).filter(v=>v.x>=0&&v.x<245)
+      // Never lift the scale into the forecast docked above the boat.
+      const upperProfile=hud.find(b=>b.panel==='depthAhead'&&b.bottom<=base)
       const occupied=delta=>obstacles.some(v=>v.y>=(edge?base-50:h-146)-delta&&v.y<=(edge?base+16:h-24)-delta)
-      if(occupied(0))lift=[110,220,330].find(d=>h-d>260&&!occupied(d))??0
+      if(occupied(0))lift=[110,220,330].find(d=>h-d>260&&(!upperProfile||base-d-42>upperProfile.bottom)&&!occupied(d))??0
     }
     if((wp||members?.length)&&!layout)occupiedText=[]
     const notes=[],blocks=hud.slice()
