@@ -23,6 +23,9 @@ export function eastReserved(s){
   return !!c&&!c.legacy&&t>=diversionAt&&t<reopenAt
 }
 
+export const lindenFirst='linden-first',lindenSecond='linden-second'
+export const atLinden=career=>career.events.includes(career.portReport?lindenSecond:lindenFirst)
+export const patrolArea=patrol=>patrol.linden?'Linden Roads':'West Sound'
 // Only departures verified for this campaign. Other ocean seeds may load a training watch.
 export const campaignSeeds=[7,8,10]
 export const reliefScheduled=seed=>seed!==8

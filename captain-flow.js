@@ -1,4 +1,4 @@
-import {inYardAtDeparture,ceasefireAt,missedDeparture,surveyOffered,morrowWindow,ferryUpdate} from './captain-calendar.js'
+import {atLinden,lindenSecond,inYardAtDeparture,ceasefireAt,missedDeparture,surveyOffered,morrowWindow,ferryUpdate} from './captain-calendar.js'
 import {yardSummary,ferryCredit,firstDuty,portUpdate,retrospective,serviceRecord} from './captain-review.js'
 import {loseCommand,restoreEarlier,newCaptain,loadCaptain,saveCaptain,captainKey,settleCaptain,nextCaptain,endCaptain,stayCaptain,waitCaptain} from './captain-save.js'
 import {captainForm,patrolBoard,secondBoard} from './captain-ui.js'
@@ -9,6 +9,19 @@ const date=(c,elapsed)=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'lo
   hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'UTC'}).format(Date.parse(c.departure)+1000*elapsed).replace(',',' ·')+' UTC'
 function escapeName(name){
   return name.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+}
+
+// Keep the original West departure pose for old journals. New patrols
+// carry an explicit manual heading order that can be edited before unpausing.
+export function prepareDeparture(c){
+  const {mission,events,seed}=c
+  const state=startCareerPatrol(mission,events.includes('lark-sailing'),seed,events.includes(morrowWindow),atLinden(c))
+  const inputs=[[0,'ocean207-2',0,'manual']]
+  if(mission==='free'||mission==='explore'){
+    state.targetHeading=atLinden(c)?22:338
+    inputs.push([0,'heading',state.targetHeading])
+  }
+  return {state,inputs}
 }
 
 export function captainFlow(show,launch,button,home){
@@ -27,11 +40,10 @@ export function captainFlow(show,launch,button,home){
       if(!newCaptain(entered,'free',seed))return create('',priorSeed,back)
       function choices(){
         const prior=loadCaptain()
-        patrolBoard(show,entered,mission=>{
+        patrolBoard(show,entered,(mission,linden)=>{
           const sail=()=>{
-            const appointment=newCaptain(entered,mission,seed)
-            const state=startCareerPatrol(mission,false,seed)
-            const inputs=[[0,'ocean207-2',0,'manual']]
+            const appointment=newCaptain(entered,mission,seed,linden)
+            const {state,inputs}=prepareDeparture(appointment)
             const result=saveCaptain(appointment,state,inputs,prior.raw)
             if(!result.ok)return failed(result.reason,false)
             captain=appointment
@@ -85,10 +97,10 @@ export function captainFlow(show,launch,button,home){
     if(leave)return home()
     show('Patrol saved',record(s)+button('close','Resume')+button('home','Title screen'),'')
   }
-  function sailAgain(mission){
-    const next=nextCaptain(captain,mission)
+  function sailAgain(mission,linden){
+    const next=nextCaptain(captain,mission,linden)
     if(!next)return port()
-    const state=startCareerPatrol(mission,next.events.includes('lark-sailing'),next.seed,next.events.includes(morrowWindow)),inputs=[[0,'ocean207-2',0,'manual']]
+    const {state,inputs}=prepareDeparture(next)
     const saved=saveCaptain(next,state,inputs,expected)
     if(!saved.ok)return portError(saved.reason)
     captain=next
@@ -156,7 +168,7 @@ export function captainFlow(show,launch,button,home){
     const delivery=second&&(second.volunteeredAt?
       (second.reportedAt?'Free patrol assist · Weather report sent to Morrow.':'Free patrol · No weather report sent.'):
       captain.mission==='survey'?(second.reportedAt?'Weather report sent to Morrow.':'No weather report sent.'):
-      second.collectedAt?assignment(captain)+' delivered.':captain.mission==='explore'?'West Sound patrol complete.':'Returned without cargo.')
+      second.collectedAt?assignment(captain)+' delivered.':captain.mission==='explore'?(captain.events.includes(lindenSecond)?'Linden Roads':'West Sound')+' patrol complete.':'Returned without cargo.')
     const storm=first.time>=1200||second?'18 June · 06:20 UTC · Storm closed North Haven through Thursday.':'Storm forecast for North Haven at 06:20 UTC.'
     show('HMS Sable · Patrol '+(second?2:1),
       '<p>'+(second?assignment(captain):first.yard?firstDuty(first):'At departure · '+firstDuty(first))+

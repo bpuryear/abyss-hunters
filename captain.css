@@ -145,3 +145,6 @@
 #returnEstimate{border-top:1px solid #54706e;margin-top:.7rem;padding-top:.55rem;font-size:.93rem}
 #returnEstimate div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.25em;margin-top:.3rem}
 #returnEstimate .chosenExit{color:var(--hot);font-weight:700}
+
+#freeArea:not([hidden]){display:flex;gap:.5rem;margin-top:.5rem}
+#patrolBoard #freeArea button{flex:1;font-size:.92rem;padding:.42rem}
