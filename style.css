@@ -1277,6 +1277,7 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 #menuLocation{font:500 1em/1.5 var(--mono);color:#ffe1a6}
 #menuRecap,#menuOrders{font-weight:500;color:white}
 #menuConditions,#menuHint{margin-top:.2em}
+#home nav:has(#continueCareer.preferred) #menuHint{white-space:pre-line}
 #tabNotice,#backupNotice{display:none;color:#ffe1a6}
 #home nav:has([data-act=continueBattle].preferred) #backupNotice:not(:empty){display:block}
 #home nav:has([data-act=resumeTab].preferred) #tabNotice{display:block}

@@ -1,7 +1,8 @@
 import {atLinden,lindenSecond,inYardAtDeparture,ceasefireAt,missedDeparture,surveyOffered,morrowWindow,ferryUpdate} from './captain-calendar.js'
 import {yardSummary,ferryCredit,firstDuty,portUpdate,retrospective,serviceRecord,lossRecord} from './captain-review.js'
-import {loseCommand,restoreEarlier,newCaptain,loadCaptain,saveCaptain,captainKey,settleCaptain,nextCaptain,endCaptain,stayCaptain,waitCaptain} from './captain-save.js'
+import {loseCommand,restoreEarlier,newCaptain,loadCaptain,saveCaptain,settleCaptain,nextCaptain,endCaptain,stayCaptain,waitCaptain} from './captain-save.js'
 import {captainForm,patrolBoard,secondBoard} from './captain-ui.js'
+import {careerTask} from './captain-watch.js'
 import {startCareerPatrol} from './captain-patrol.js'
 
 const assignment=c=>({ferry:'Ferry request',onward:'Island mail',replacement:'Pier supplies',survey:'Weather survey'})[c.mission]??'Free patrol'
@@ -24,17 +25,30 @@ export function prepareDeparture(c){
   return {state,inputs}
 }
 
+export function campaignHint({career,loss,ended,inPort,replay}){
+  if(!career)return 'Campaign checkpoint unreadable.'
+  const elapsed=loss?.time??(Date.parse(career.calendar)-Date.parse(career.departure))/1000
+  const status=loss?'Command lost':ended?'Ceasefire':inPort?'In port · Faslane':assignment(career)
+  const summary=['Commander '+career.name,career.boat,status,date(career,elapsed)]
+  if(!replay)return summary.join(' · ')
+  const {state}=replay
+  const {task,deadline}=careerTask(state)
+  const watch=[state.goal.name+' selected']
+  if(task.startsWith(status+' · '))summary[2]=task
+  else if(task!==status)watch.push(task)
+  if(!deadline.startsWith('Return via '))watch.push(deadline)
+  watch.push('Chart paused')
+  return summary.join(' · ')+'\n'+watch.join(' · ')
+}
+
 export function captainFlow(show,launch,button,home){
   let captain,expected
   function refresh(){
-    const {career,raw,error,inPort,ended,loss}=loadCaptain()
+    const slot=loadCaptain()
     const resume=document.getElementById('continueCareer')
-    resume.hidden=!career&&!(error&&raw)
-    resume.dataset.hint=career?'Commander '+career.name+' · '+career.boat+' · '+(loss?'Command lost':ended?'Ceasefire':inPort?'In port · Faslane':assignment(career))+' · '+date(career,loss?.time??(Date.parse(career.calendar)-Date.parse(career.departure))/1000):'Campaign checkpoint unreadable.'
+    resume.hidden=!slot.career&&!(slot.error&&slot.raw)
+    resume.dataset.hint=campaignHint(slot)
   }
-  window.addEventListener('storage',e=>{
-    if(!document.getElementById('home').hidden&&(!e.key||e.key===captainKey))refresh()
-  })
   function create(name='',priorSeed=7,back){
     captainForm(show,(entered,seed)=>{
       if(!newCaptain(entered,'free',seed))return create('',priorSeed,back)
