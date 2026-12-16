@@ -1,0 +1,22 @@
+{
+  "sha256": "fc46887e051761d2561e10001c694e1e9ea80a10a9083ec0fc4d84b654ba005c",
+  "browser": "156.0.8078.79",
+  "viewport": {
+    "width": 1152,
+    "height": 720
+  },
+  "original": {
+    "clock": "119:59 / 120:00",
+    "speed": "0"
+  },
+  "ordered": {
+    "clock": "119:59 / 120:00",
+    "speed": "1"
+  },
+  "restored": {
+    "clock": "119:59 / 120:00",
+    "speed": "1"
+  },
+  "errors": [],
+  "passed": true
+}

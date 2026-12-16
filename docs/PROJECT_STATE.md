@@ -1,4 +1,5 @@
 # Handoff · 15 December 2026
+[Same-tab recovery](TAB_RECOVERY.md) · Reload an interrupted Long patrol without rotating the manual save.
 [Inspection time](PROFILE220.md#distinguishing-two-nearby-times) · The chart identifies the cursor time beside a warning for a different second.
 [Chart warnings](PROFILE220.md#keeping-the-chart-warning-visible) · Grounding and storm warnings, final chart position and ruler.
 [Comparing checkpoints](PATROL_CONTEXT.md#comparing-checkpoints) · Current exits, active orders and the latest Watch sample.

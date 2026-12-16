@@ -306,3 +306,45 @@ export function saveBattle(s,inputs,expected,storage){
     return false
   }catch{return false}
 }
+
+// Page exit has no time for a multi-hour replay. Store only the journal
+// and a fingerprint, then verify both before showing recovery on reload.
+const tabKey='abyss.long.tab.1'
+function tabFingerprint(s){
+  const {followNotice,...live}=s
+  return checksum(JSON.stringify(live))
+}
+export function checkpointTab(s,inputs,storage){
+  if(!s?.single||!s.battle?.patrol204||s.result||inputs.length>maxInputs)return false
+  try{
+    storage??=globalThis.sessionStorage
+    const raw=packetFor(s,s.time,inputs)
+    if(raw.length>maxBytes)return false
+    // Reloading a manual checkpoint without playing must not displace
+    // unsaved work from another patrol in this tab.
+    try{if(globalThis.localStorage?.getItem(primary)===raw)return false}catch{}
+    storage.setItem(tabKey,tabFingerprint(s)+'|'+raw)
+    return true
+  }catch{return false}
+}
+export function readTab(storage){
+  try{
+    storage??=globalThis.sessionStorage
+    const value=storage.getItem(tabKey)
+    if(!value||value.length>maxBytes+11)return null
+    const split=value.indexOf('|')
+    if(split<1||split>10)return null
+    const replay=decodeBattle(value.slice(split+1))
+    if(!replay?.state.battle.patrol204||String(tabFingerprint(replay.state))!==value.slice(0,split))return null
+    return {value,replay}
+  }catch{return null}
+}
+export function consumeTab(slot,storage){
+  if(!slot)return false
+  try{
+    storage??=globalThis.sessionStorage
+    if(storage.getItem(tabKey)!==slot.value)return false
+    storage.removeItem(tabKey)
+    return true
+  }catch{return false}
+}
