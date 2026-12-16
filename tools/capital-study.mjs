@@ -1,3 +1,4 @@
+// POSE=1 OUT=/tmp/cloth-pose node tools/capital-study.mjs
 // BASE=6e6fa74 OUT=/tmp/capital-old node tools/capital-study.mjs --before
 // PAIR=/tmp/capital-old OUT=/tmp/capital-shots node tools/capital-study.mjs
 // DECK=1 BEFORE_DECK=fab9a14 OUT=/tmp/p6-former node tools/capital-study.mjs
@@ -29,7 +30,7 @@ import {newTheatre} from './breakwater.js'
 import {sortie} from './sim.js'
 import {regions,vesselFor} from './regions.js'
 
-let n=1234,stats
+let n=1234,stats,displayed
 Math.random=()=>((n=Math.imul(n,1664525)+1013904223>>>0)/4294967296)
 const s=sortie(newTheatre(1943,regions.findIndex(r=>r.year===1987)),0)
 const id='P6',unit=vesselFor(s.battle.c,id)
@@ -53,13 +54,14 @@ T.Scene.prototype.onBeforeRender=function(renderer,scene,camera){
 }
 T.Scene.prototype.onAfterRender=function(renderer,scene,camera){
   if(!camera.isPerspectiveCamera)return
+  displayed=scene.children.find(c=>c.visible&&c.userData.flyPennant)
   const eye=camera.position.clone().sub(pivot)
   const {calls,triangles,points,lines}=renderer.info.render
   stats={eye:eye.toArray(),distance:eye.length(),rotation:camera.quaternion.toArray(),fov:camera.fov,
     calls,triangles,points,lines}
 }
 const render=createOcean(canvas)
-window.shoot=({yaw=0,pitch=0,t,range,detail,pose,measure})=>{
+window.shoot=({yaw=0,pitch=0,t,range,detail,pose,measure,phase,live})=>{
   focus=detail
   s.time=Math.floor(t)
   const radius=range||unit.length*1.04
@@ -78,7 +80,11 @@ window.shoot=({yaw=0,pitch=0,t,range,detail,pose,measure})=>{
   render.preset('beam')
   render.cut()
   stats=null
-  render(s,t,false,id,0,t,true,true,0,undefined,t-s.time,motion)
+  render(s,t,false,id,0,t,true,true,0,undefined,live??t-s.time,motion,false,phase)
+  if(phase!==undefined){
+    const attr=displayed.children[0].geometry.attributes
+    return [...attr.position.array.slice(-432),...attr.normal.array.slice(-432)]
+  }
   if(canvas.width!==1440||canvas.height!==900||!stats)throw Error('missing desktop camera')
   stats.ppm=450/Math.tan(stats.fov*rad/2)/stats.distance
   if(measure){
@@ -108,7 +114,15 @@ try{
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
   await page.setContent('<style>*{margin:0}canvas{width:100vw;height:100vh}</style><canvas></canvas>')
   await page.addScriptTag({content:bundle.outputFiles[0].text})
-  const views=deckViews?[
+  if(process.env.POSE){
+    const sample=(live,phase)=>page.evaluate(arg=>window.shoot(arg),{t:3,pose:'ordinary',live,phase})
+    const held=await sample(.1,1),resumed=await sample(.72,1),moving=await sample(.72,.72)
+    assert.ok(held.length===864&&held.every(Number.isFinite))
+    assert.equal(hash(JSON.stringify(held)),hash(JSON.stringify(resumed)),'cloth moved while pose held')
+    assert.notEqual(hash(JSON.stringify(held)),hash(JSON.stringify(moving)),'cloth stuck after resume')
+    console.log('Held pose matches across live fractions. Cloth resumes with the displayed pose.')
+  }
+  const views=process.env.POSE?[]:deckViews?[
     ['fore',132,26,74,[0,13,-80]],['aft',-54,25,68,[0,12,66]],
     ['low-bow',153,4,178,[0,12,-48]],['low-beam',90,3,234,[0,11,0]],
     ['head-on',-172,10,152,[0,14,-66]],['astern',9,11,162,[0,14,61]],

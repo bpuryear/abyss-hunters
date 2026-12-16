@@ -79,3 +79,7 @@ node tools/deck-export.mjs /tmp/capital-art P6
 ```
 
 The shared pennant and ocean hook also appear in [#100](https://github.com/bpuryear/abyss-hunters/pull/100) and [#107](https://github.com/bpuryear/abyss-hunters/pull/107). The deck shader and export tool match #107. A local compatibility build at 570e651 with the three art patches and [#112](https://github.com/bpuryear/abyss-hunters/pull/112) passed all 17 naval model tests. Its four Coastal drill JPEGs matched the standalone branch byte for byte. The branch passed all 1,312 tests, production and offline builds, standalone load, sea camera replay, both Breakwater routes and the historical register and Pacific patrol checks. No gameplay route depends on the other art branches.
+
+## Review follow-up · Held poses
+
+With the camera showing an aligned pose, the live frame accumulator could change the cloth even when the ship stayed fixed. The renderer now passes the same displayed fraction used for the ship pose. Run `POSE=1 OUT=/tmp/cloth-pose node tools/capital-study.mjs` to compare all 144 cloth positions and normals at live fractions 0.10 and 0.72 with the displayed fraction held at 1. The check failed on d48984c. The new output matches at the held pose, then changes when the displayed fraction returns to 0.72.
