@@ -394,6 +394,10 @@ export function historical(unit,year,playerHull=false,flexible=false){
     }
   }else{
     const y=Math.max(3.2,B*(carrier?.36:trade?.33:.28)),beam=carrier?B*.73:B
+    if(unit.studio?.launch)unit.studio.launch({block,pole,quad,tri})
+    else surface(y,beam)
+  }
+  function surface(y,beam){
     const stations=[[-.5,.005,1],[-.46,.48,.65],[-.4,.77,.28],[-.31,.94,.04],[-.22,1,0],[.21,1,0],[.37,.93,0],[.465,.76,.06],[.5,.48,.1]]
     const outline=[...stations,...stations.slice().reverse().map(([z,r,h])=>[z,-r,h])]
     const layer=(height,w,l,rise)=>outline.map(([z,r,h])=>[r*beam*.5*w,height+h*rise,z*L*l])

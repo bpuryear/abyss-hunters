@@ -9,12 +9,14 @@ import assert from 'node:assert/strict'
 
 const out=process.env.OUT
 assert.ok(out,'Set OUT to a capture directory')
-const base=process.argv.includes('--before')?execFileSync('git',['rev-parse','--verify',process.env.BASE||'4ce2227'],{encoding:'utf8'}).trim():null
-const pair=process.env.PAIR?JSON.parse(await readFile(process.env.PAIR+'/report.json','utf8')):null
-const mesh=base?execFileSync('git',['show',base+':historical.js']):await readFile('historical.js')
-const hash=data=>createHash('sha256').update(data).digest('hex')
 const studio=process.env.UNITS==='Haldor'
-assert.ok(!studio||(!base&&!pair),'Studio study has no baseline')
+const launch=studio&&process.env.LAUNCH==='1'
+const base=process.argv.includes('--before')?execFileSync('git',['rev-parse','--verify',process.env.BASE||(launch?'5bacca0':'4ce2227')],{encoding:'utf8'}).trim():null
+const pair=process.env.PAIR?JSON.parse(await readFile(process.env.PAIR+'/report.json','utf8')):null
+const source=launch?'models/haldor.js':'historical.js'
+const mesh=base?execFileSync('git',['show',base+':'+source]):await readFile(source)
+const hash=data=>createHash('sha256').update(data).digest('hex')
+assert.ok(!studio||launch||(!base&&!pair),'Studio study has no baseline')
 const probe=`
 import * as T from 'three'
 import {createOcean} from './ocean.js'
@@ -37,6 +39,17 @@ const track={id,kind:unit.kind,heading:s.heading,depth:sub?65:0,speed:11,confide
 s.contacts=[track]
 s.storm=.3
 const pivot=new T.Vector3()
+// Follow the launch on the rolled tender while retaining the beam camera offset.
+let detail
+T.Scene.prototype.onBeforeRender=function(renderer,scene,camera){
+  if(!detail||!camera.isPerspectiveCamera)return
+  const tender=scene.children.find(c=>c.visible&&c.userData.year===1987)
+  camera.position.sub(pivot)
+  tender.localToWorld(pivot.set(-11.8,14.6,-9.5))
+  camera.position.add(pivot)
+  camera.lookAt(pivot)
+  camera.updateMatrixWorld()
+}
 T.Scene.prototype.onAfterRender=function(renderer,scene,camera){
   if(!camera.isPerspectiveCamera)return
   const eye=camera.position.clone().sub(pivot)
@@ -45,9 +58,10 @@ T.Scene.prototype.onAfterRender=function(renderer,scene,camera){
     calls,triangles,points,lines}
 }
 const render=createOcean(canvas)
-window.shoot=({yaw,pitch,t})=>{
+window.shoot=({yaw,pitch,t,range})=>{
+  detail=!!range
   s.time=Math.floor(t)
-  const radius=unit.length*1.04
+  const radius=range||unit.length*1.04
   const offset=500+t*track.speed*.514444
   track.x=s.x+offset*Math.sin(s.heading*rad)
   track.y=s.y+offset*Math.cos(s.heading*rad)
@@ -66,18 +80,18 @@ window.shoot=({yaw,pitch,t})=>{
   render(s,t,false,id,0,t,true,true,0,undefined,t-s.time,motion)
   if(canvas.width!==1440||canvas.height!==900||!stats)throw Error('missing desktop camera')
   const data=canvas.toDataURL('image/jpeg',.96)
-  return {data,...stats,name:unit.name,length:unit.length,beam:unit.beam,depth:track.depth,
+  return {data,...stats,...(detail?{target:pivot.toArray()}:{}),name:unit.name,length:unit.length,beam:unit.beam,depth:track.depth,
     speed:track.speed,heading:track.heading,glError:canvas.getContext('webgl2').getError()}
 }
 `
 const bundle=await build({stdin:{contents:probe,resolveDir:process.cwd()},write:false,bundle:true,
-  plugins:[{name:'atlantic-source',setup(b){b.onLoad({filter:/\/historical\.js$/},()=>({contents:mesh}))}}]})
+  plugins:[{name:'atlantic-source',setup(b){b.onLoad({filter:launch?/\/models\/haldor\.js$/:/\/historical\.js$/},()=>({contents:mesh}))}}]})
 const viewport={width:1440,height:900}
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 try{
   await mkdir(out,{recursive:true})
-  const report={viewport,base,browser:browser.version(),historical:hash(mesh),frames:[]},errors=[]
+  const report={viewport,base,browser:browser.version(),[launch?'haldor':'historical']:hash(mesh),frames:[]},errors=[]
   for(const id of (studio?['Haldor']:['C04','C05','P7','P9'])){
     if(process.env.UNITS&&!process.env.UNITS.split(',').includes(id))continue
     const page=await browser.newPage({viewport})
@@ -86,27 +100,29 @@ try{
     await page.setContent('<style>*{margin:0}canvas{width:100vw;height:100vh}</style><canvas></canvas>')
     await page.evaluate(value=>window.subject=value,studio?'C05':id)
     await page.addScriptTag({content:bundle.outputFiles[0].text})
-    const views=[['beam',90,6],['quarter',132,11],['raised',55,26]]
-    if(studio||id==='C05'||id==='P7')views.push(['motion',132,11,6])
+    const views=launch?[
+      ['port',-90,6],['gallery',-116,10,3,15],['aft',-48,24,3,14],['bow',-167,8,3,13.5]
+    ]:[['beam',90,6],['quarter',132,11],['raised',55,26]]
+    if(!launch&&(studio||id==='C05'||id==='P7'))views.push(['motion',132,11,6])
     if(process.env.FILM){
       views.length=0
       for(let i=0;i<72;i++)views.push([i,55+i,24-i*.24,3+i/24])
     }
-    for(const [pose,yaw,pitch,t=3] of views){
-      const {data,...frame}=await page.evaluate(args=>window.shoot(args),{yaw,pitch,t})
+    for(const [pose,yaw,pitch,t=3,range] of views){
+      const {data,...frame}=await page.evaluate(args=>window.shoot(args),{yaw,pitch,t,range})
       assert.equal(frame.glError,0)
       assert.ok(frame.calls>0)
       const {eye,distance,length}=frame,deg=180/Math.PI
       assert.ok(Math.abs(Math.asin(eye[1]/distance)*deg-pitch)<1e-6)
       assert.ok(Math.abs(Math.atan2(eye[0],eye[2])*deg-yaw)<1e-6)
-      assert.ok(Math.abs(distance-length*1.04)<1e-6)
+      assert.ok(Math.abs(distance-(range||length*1.04))<1e-6)
       const file=process.env.FILM?'frame-'+String(report.frames.length).padStart(3,'0')+'.jpg':id+'-'+pose+'.jpg'
       const bytes=Buffer.from(data.split(',')[1],'base64')
       if(pair){
         const previous=pair.frames.find(f=>f.file===file)
         assert.ok(previous,'Missing paired frame '+file)
         assert.deepEqual(pair.viewport,viewport)
-        const camera={yaw,pitch,t,eye,rotation:frame.rotation,distance,fov:frame.fov,heading:frame.heading,
+        const camera={calls:frame.calls,target:frame.target,yaw,pitch,t,eye,rotation:frame.rotation,distance,fov:frame.fov,heading:frame.heading,
           speed:frame.speed,depth:frame.depth,length,beam:frame.beam}
         for(const [key,value] of Object.entries(camera))assert.deepEqual(value,previous[key],file+' '+key)
       }

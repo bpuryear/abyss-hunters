@@ -1,7 +1,7 @@
 // From the checkout: node tools/atlas1987.mjs /tmp/fleet-assets
 // Requires Blender 4.3 with bundled glTF exporter on PATH. One metre per unit.
 // Game and GLB: bow -Z, up +Y. Blender: bow +Y, up +Z. Both: starboard +X.
-import {tender} from '../models/atlantic-studio.js'
+import {launch,tender} from '../models/atlantic-studio.js'
 import {historical} from '../historical.js'
 import {vesselFor} from '../regions.js'
 import {mkdirSync,mkdtempSync,writeFileSync,rmSync} from 'node:fs'
@@ -14,10 +14,10 @@ import assert from 'node:assert/strict'
 const out=resolve(process.argv[2]||'/tmp/fleet-assets')
 mkdirSync(out,{recursive:true})
 const scratch=mkdtempSync(join(tmpdir(),'atlas1987-'))
-const ids=['C04','C05','P7','P9','Haldor']
+const ids=['C04','C05','P7','P9','Haldor','Kestrel']
 try{
   for(const id of ids){
-    const unit=id==='Haldor'?tender:vesselFor({region:2},id)
+    const unit=id==='Haldor'?tender:id==='Kestrel'?launch:vesselFor({region:2},id)
     const root=historical(unit,1987)
     const {geometry,material}=root.children[0]
     assert(!geometry.index && material.vertexColors)

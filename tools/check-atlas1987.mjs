@@ -5,11 +5,11 @@ import {AnimationMixer,Box3,Vector3} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {historical} from '../historical.js'
 import {vesselFor} from '../regions.js'
-import {tender} from '../models/atlantic-studio.js'
+import {launch,tender} from '../models/atlantic-studio.js'
 
 const dir=process.argv[2]||'/tmp/fleet-assets'
-for(const id of ['C04','C05','P7','P9','Haldor']){
-  const unit=id==='Haldor'?tender:vesselFor({region:2},id)
+for(const id of ['C04','C05','P7','P9','Haldor','Kestrel']){
+  const unit=id==='Haldor'?tender:id==='Kestrel'?launch:vesselFor({region:2},id)
   const model=historical(unit,1987),fly=model.userData.flyPennant
   const g=model.children[0].geometry,attr=g.attributes
   const triangles=attr.position.count/3

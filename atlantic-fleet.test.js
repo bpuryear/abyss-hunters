@@ -3,7 +3,9 @@ import assert from 'node:assert/strict'
 import {historical} from './historical.js'
 import {weatherHull} from './weathering.js'
 import {fleets,vesselFor} from './regions.js'
-import {tender} from './models/atlantic-studio.js'
+import {Box3,Color,Raycaster,Vector3} from 'three'
+import {berth,eyes} from './models/kestrel.js'
+import {launch,tender} from './models/atlantic-studio.js'
 
 const units=['C04','P9','C05','P7'].map(id=>vesselFor({region:2},id)).concat(tender)
 for(const unit of units)test(unit.name+' has one finite exterior and preserves the hull envelope',()=>{
@@ -74,6 +76,56 @@ test('Haldor exports the entire hanging assembly including both lines',()=>{
           ring.add(p.getX(i)+','+p.getZ(i))
       }
       assert.equal(ring.size,6,'complete end ring on each line')
+    }
+  }
+})
+
+function sample(model,origin,direction){
+  const [hit]=new Raycaster(new Vector3(...origin),new Vector3(...direction)).intersectObject(model)
+  assert.ok(hit,'missing exterior from '+origin)
+  const paint=new Color().fromBufferAttribute(hit.object.geometry.attributes.color,hit.face.a)
+  return {point:hit.point,color:paint.getHex()}
+}
+
+test('Kestrel has a raked stem, three glazed faces and a clear central well',()=>{
+  const model=historical(launch,1987)
+  assert.equal(model.children.length,1)
+  const g=model.children[0].geometry
+  assert.ok(g.attributes.position.count/3<2100)
+  for(const a of Object.values(g.attributes))assert.ok(a.array.every(Number.isFinite))
+  const {min,max}=new Box3().setFromObject(model)
+  assert.ok(min.distanceTo(new Vector3(-launch.beam/2,-.85,-launch.length/2))<.001)
+  assert.ok(max.distanceTo(new Vector3(launch.beam/2,3.68,launch.length/2))<.001)
+  const stem=sample(model,[0,0,-9],[0,0,1])
+  assert.ok(stem.point.z>min.z+.5&&stem.point.z<min.z+.7)
+  assert.equal(sample(model,[0,2.66,-9],[0,0,1]).color,0x19455b)
+  for(const side of [-1,1])
+    assert.equal(sample(model,[5*side,2.67,-.59],[-side,0,0]).color,0x19455b)
+  for(const z of [1.6,2,3.2,4.1])
+    assert.ok(Math.abs(sample(model,[0,5,z],[0,-1,0]).point.y-1.08)<.001)
+  assert.ok(!fleets.flat().some(u=>u.name===launch.name||u.studio))
+})
+
+test('the hanging launch retains both pairs of falls and seats above the gallery at both ranges',()=>{
+  const ship=historical(tender,1987),boat=historical(launch,1987)
+  const x=berth.x,y=tender.beam*.33+berth.y
+  const {min,max}=new Box3().setFromObject(boat)
+  assert.ok(x+max.x< -9.745-.3,'launch touches the davit posts')
+  assert.ok(y+min.y>tender.beam*.33+.82,'launch clips the tender rail')
+  for(const ppm of [1,3]){
+    ship.userData.flyPennant(0,0,0,ppm)
+    assert.ok(Math.abs(new Box3().setFromObject(ship).min.x-(x+min.x))<.001)
+    for(const [station] of eyes){
+      const z=station+berth.z
+      const seat=y+sample(boat,[0,5,station],[0,-1,0]).point.y
+      assert.equal(sample(ship,[x-.4,seat+.04,z],[1,0,0]).color,0xaa6127)
+      for(const side of [-1,1]){
+        for(const h of [seat+.3,seat+2,18.15]){
+          const fall=sample(ship,[x-.4,h,z+side*.1],[1,0,0])
+          assert.equal(fall.color,0x212d32)
+          assert.ok(Math.abs(fall.point.x-x+.023)<.001)
+        }
+      }
     }
   }
 })

@@ -11,6 +11,9 @@ The dedicated art asset thread owns all 3D asset creation and edits, including p
 Art request · [Live periscope station #73](https://github.com/bpuryear/abyss-hunters/issues/73). Please supply a movable mast and a named lens anchor for each playable submarine on the art branch. Document the local forward and up axes, stowed and raised transforms and scale in game metres. Provide matched side and waterline views at both limits so gameplay can attach the camera without guessing offsets. Keep the simulation footprint unchanged.
 
 Art handoff · Two open #52 findings remain after #56 in models/kelp-bed.js. Check the shadow footprint at 512 texels per 250 m against the intended world radius. Compare fully compressed blades with upright ones during grounding for sideways motion away from the anchor. Please address both on the art branch.
+
+Art · [#3](https://github.com/bpuryear/abyss-hunters/issues/3) on `art/atlantic-fleet` owns the Haldor tender and its 1987 naval utility launch. Compare the port gallery, suspended boat and occupied deck in the isolated ocean renderer. Recheck the four observer views through the Coastal drill roster. Build owns encounter slots and state.
+
 Art handoff · The 1944 Gato bridge shipped in #63 and the 1943 T class bridge in #69. Keep the same camera distance for future silhouette comparisons and preserve the simulation footprint.
 
 

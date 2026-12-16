@@ -2,7 +2,46 @@
 
 [Roadmap and handoff](ASSET_ROADMAP.md) · [Sandbox issue](https://github.com/bpuryear/abyss-hunters/issues/3) · [Reference study](COLD_VISUALS.md)
 
-Four contacts now have distinct exterior art in the existing roster. A fifth ship, Haldor, is a fictional repair tender for studio review. Fort Grange remains a stores ship. These are original period impressions at the game's dimensions. The models do not establish historical accuracy.
+Four contacts now have distinct exterior art in the existing roster. Haldor and Kestrel are fictional naval studies for studio review. Fort Grange remains a stores ship. These are original period impressions at the game's dimensions. The models do not establish historical accuracy.
+
+## Kestrel utility launch
+
+Kestrel is a fictional 12.46 × 3.44 m naval launch for the 1987 Norwegian Sea study. The same hull, cabin and working deck appear as a standalone model and as part of Haldor. Both remain outside the roster. The hull has a raked stem, tapered transom, projecting rubber rail and a dark waterline. The cabin sits between the rising bow rail and an open well with paired slatted seats, a striped life ring and a locker. The roof carries the fictional number 12.
+
+![Kestrel underway with Haldor astern in a separate Three.js presentation](evidence/atlantic-fleet/launch/harbor.jpg)
+
+The harbour scene uses the Blender GLBs, a tracking camera, procedural mountains, wave motion, a reflected view and a wake. The two hulls move on authored curves. This scene uses its own lighting and water. The tender's swinging block and pennant are separate export clips, held still in the harbour framing. The small boat stays fixed in the davits on the tender mesh.
+
+### Gallery review
+
+[Old launch above, Kestrel below](evidence/atlantic-fleet/launch/design.jpg) · [First treatment left, revised support and shading right](evidence/atlantic-fleet/launch/falls.jpg)
+
+Seven stacked shapes used to fill the port gallery. A blind reviewer preferred the new shape in all four 1440 × 900 game-renderer pairs. The sheer line and rubber rail defined the bow at broadside. Seats and framed glass helped establish human scale at close range. Two thick black falls looked like rigid posts. A second pass replaced each with two thinner lines, an upper pulley block and a lower fitting, and darkened the deck beneath the seats and cabin. A second blind reviewer preferred those changes in all three close views, with a tie on broadside. An oversized title in the separate harbour viewer obscured the tender. A smaller title now sits below the launch.
+
+The [prior](evidence/atlantic-fleet/launch/prior.json), [first](evidence/atlantic-fleet/launch/first.json) and [final](evidence/atlantic-fleet/launch/final.json) views use the same public ship track on a private render page. The checks hold time, orientation, target, distance, lens and viewport fixed. Scene draw counts remained four on port, gallery and aft, five on bow. The three inspection views aim at a local point on the rolled tender. The [Cold Waters study](COLD_VISUALS.md) and [existing Fort Grange observer](evidence/atlantic-fleet/patrol/fort-grange.jpg) supplied composition context. Both votes are internal comparisons.
+
+| Model | Near triangles | Distant triangles | Attribute bytes |
+| --- | ---: | ---: | ---: |
+| Haldor at 5bacca0 | 8,358 | 5,750 | 902,664 |
+| Haldor first revision | 10,070 | 7,102 | 1,087,560 |
+| Haldor final | 10,322 | 7,354 | 1,114,776 |
+| Kestrel alone | 1,928 | 1,928 | 208,224 |
+
+The four patrol GLBs matched their previous exports byte for byte. The standalone HTML grew by 129 bytes. The standalone launch has no distance reduction. The extra tender cost and possible shimmer in the fine lines need a moving hardware check. The port gunwale reaches 13.52 m from the tender centreline, 3.02 m beyond its nominal hull. The launch is 0.335 m clear of the nearest davit post using the widest section. Its keel clears the gallery rail vertically. The static checks do not establish clearance for a second ship alongside or a lowering animation.
+
+### Reproduce the study
+
+Run from the checkout with Chromium, Blender and FFmpeg on PATH. Use CHROME for a custom Chromium executable. The [export checks](evidence/atlantic-fleet/launch/export.jsonl) compare every corner of each mesh and verify the existing animation samples. Game and GLB use +X starboard, +Y up and −Z forward. The Blender files use +X starboard, +Z up and +Y forward. The origin is at the waterline for standalone Kestrel. UVs tile every four metres and overlap.
+
+```sh
+node --test atlantic-fleet.test.js
+UNITS=Haldor LAUNCH=1 OUT=/tmp/gallery-old node tools/atlantic-units.mjs --before
+UNITS=Haldor LAUNCH=1 PAIR=/tmp/gallery-old OUT=/tmp/gallery-new node tools/atlantic-units.mjs
+node tools/atlas1987.mjs /tmp/atlas
+node tools/check-atlas1987.mjs /tmp/atlas
+OUT=/tmp/harbor node tools/harbor-study.mjs /tmp/atlas
+ffmpeg -framerate 24 -i /tmp/harbor/%03d.jpg -vf format=yuv420p -c:v libx264 -crf 16 -movflags +faststart Harbor.mp4
+```
 
 ## What the player sees
 
@@ -16,7 +55,7 @@ The original submarine pair shared one profile. Changing the paint alone left ne
 | Fort Grange · 185 × 24 m | [Before](evidence/atlantic-fleet/prior/P7-beam.jpg) | [After](evidence/atlantic-fleet/final/P7-beam.jpg) | [Raised](evidence/atlantic-fleet/final/P7-raised.jpg) | [Transit](evidence/atlantic-fleet/patrol/fort-grange.jpg) |
 | Haldor · 142 × 21 m hull | New study | [Beam](evidence/atlantic-fleet/tender/Haldor-beam.jpg) | [Working deck](evidence/atlantic-fleet/tender/Haldor-raised.jpg) | [Studio rig](evidence/atlantic-fleet/rig.jpg) |
 
-The tender borrows a ship track only inside the isolated rendering tool. No roster or simulation changes ship with it. Its launch projects beyond the nominal beam. An alongside check is still needed. No new weapon mechanics, sensor behavior or damage states.
+The tender borrows a ship track only inside the isolated rendering tool. No roster or simulation changes ship with it. The newer launch and support clearances are documented above. An alongside check is still needed. No new weapon mechanics, sensor behavior or damage states.
 
 ## Review record
 
@@ -32,7 +71,7 @@ Two independent reviewers saw anonymous A/B labels with the candidate side varie
 
 A reviewer sampled the four-ship orbit twice per second. Surface profiles held up against sunset. Dark underwater edges remain the priority. The continuous white waterline, repeated hull seams, shared Transit heading, and possible fine-line shimmer at the distance transition remain open. The initial test run caught a detail-flag regression on the two submarine variants. Removing the player flag from the selection of those profiles fixed it without changing the existing assertion.
 
-## Cost and animation
+## Original cost and animation
 
 | Mesh | Earlier triangles | Near | Distant | Position, normal and color bytes |
 | --- | ---: | ---: | ---: | ---: |

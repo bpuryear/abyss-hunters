@@ -1,5 +1,8 @@
+import {berth,eyes,kestrel} from './kestrel.js'
+
 // Haldor, North Atlantic repair tender. Metres above the main deck, bow at -Z.
-export function haldor({block,pole,quad,hanging},L,B,y){
+export function haldor(tools,L,B,y){
+  const {block,pole,quad,hanging}=tools
   const cream=0xdadac9, grey=0x99aba9, shadow=0x475d61, black=0x212d32
   const teal=0x226368, glass=0x173540, red=0xca5032, amber=0xe4a139
   const ochre=0xaa6127, timber=0x846c54, white=0xf1ead7, sides=[-1,1]
@@ -106,18 +109,23 @@ export function haldor({block,pole,quad,hanging},L,B,y){
     end(glass,s*7.2,1.52,14.1,.8,.78)
   }
   // Port-side utility launch suspended outboard of the workshop gallery.
-  for(const z of [-14,-5]){
+  for(const [station,h] of eyes){
+    const z=berth.z+station
     box(teal,-9.44,0,z,.61,10.9,.72)
-    bar(cream,-9.44,10.7,z,-11.81,11.8,z,.24)
-    bar(black,-11.56,11.68,z,-11.56,6.8,z,.071)
+    bar(cream,-9.44,10.7,z,berth.x,11.8,z,.24)
+    // Two fine falls and a sheave. Keep the attachment visible even after
+    // the general rigging fades by using narrow solid sections here.
+    const bottom=berth.y+h+.32
+    bar(black,berth.x-.14,11.48,z,berth.x+.14,11.48,z,.23)
+    for(const s of sides){
+      const x=berth.x+s*.15
+      box(ochre,x,11.27,z,.065,.56,.39)
+      bar(cream,x,11.48,z,x+s*.071,11.48,z,.11)
+      box(black,berth.x,bottom+.1,z+s*.1,.046,11.44-bottom-.1,.046)
+    }
+    box(ochre,berth.x,bottom,z,.14,.23,.32,.05)
   }
-  box(black,-11.56,5.21,-9.5,2.76,.73,11.7,1.33)
-  box(red,-11.56,5.94,-9.5,3.37,1.09,12.4,1.6)
-  box(cream,-11.56,7.03,-9.5,3.44,.19,12.46,1.61)
-  box(teal,-11.56,7.22,-9.5,2.76,.11,11.38,1.25)
-  box(cream,-11.56,7.33,-10.6,2.4,.87,4.1,.45)
-  box(glass,-11.56,8.2,-10.6,2.4,.84,4.1,.45)
-  box(red,-11.56,9.04,-10.6,2.68,.21,4.38,.49)
+  kestrel(tools,berth.x,y+berth.y,berth.z)
   box(cream,0,6.4,-23.5,9.2,3.12,7.6,.85)
 
   // Timber working floor, marked through lane and tie-down points.
