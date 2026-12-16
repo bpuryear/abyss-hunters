@@ -1,0 +1,68 @@
+{
+  "viewport": {
+    "width": 1600,
+    "height": 900
+  },
+  "build": "0701ebcd0487b8b562566614465acea86092a374408fcec6cc62436f5459d6db",
+  "browser": "156.0.8078.79",
+  "shots": [
+    {
+      "file": "patrol.jpg",
+      "clock": "00:00 / 05:30",
+      "heading": "036°",
+      "depth": "38 m",
+      "paused": true,
+      "buffer": [
+        1600,
+        738
+      ],
+      "sha256": "2709d02314c36d2486f87523f14c3e665428cce8f7e0cb75d1be001d9c8b924d"
+    },
+    {
+      "file": "beam.jpg",
+      "clock": "00:00 / 05:30",
+      "heading": "036°",
+      "depth": "38 m",
+      "paused": true,
+      "buffer": [
+        1600,
+        900
+      ],
+      "sha256": "68257107d96f08cfd34a6605350fe10ab1550e543a4aec6528e421b2e6060aa9"
+    },
+    {
+      "file": "low.jpg",
+      "clock": "00:00 / 05:30",
+      "heading": "036°",
+      "depth": "38 m",
+      "paused": true,
+      "buffer": [
+        1600,
+        900
+      ],
+      "sha256": "d4ca21e59266dd8cf260b0705a9d9bb698cf48afdbc1d0102723a9afdac8e386"
+    },
+    {
+      "file": "turn.jpg",
+      "clock": "00:04 / 05:30",
+      "heading": "044°",
+      "depth": "38 m",
+      "paused": true,
+      "buffer": [
+        1600,
+        738
+      ],
+      "sha256": "df739116c685f8f12cc2a103cd4ac343ab9ad4bc471c4958aa9eac286db88b87"
+    }
+  ],
+  "errors": [],
+  "theatre": "1943 · North Atlantic · T class",
+  "initial": {
+    "clock": "00:00 / 05:30",
+    "heading": "036°",
+    "depth": "38 m",
+    "paused": true
+  },
+  "subject": "SABLE",
+  "passed": true
+}
