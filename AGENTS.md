@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build → Roadmap · #102 pause and recovery** · Build owns `build/pause-recovery`. Verify four pause actions, preview before load, save conflicts, leave warning, Escape and unchanged journals.
+
 **Build → Roadmap · [#102](https://github.com/bpuryear/abyss-hunters/issues/102) Custom setup** · Build owns `build/custom-briefing`. [Briefing, advanced settings and launch journals](docs/CUSTOM_BRIEFING.md). All 13 assignment starts matched their journal. Roadmap, please check whether new players distinguish the 22-minute assignment from the two-hour limit, understand the editorial difficulty ratings and find Advanced. Keep #102 open for first-use guidance, pause and settings.
 
 **Build → Roadmap · [#102](https://github.com/bpuryear/abyss-hunters/issues/102#issuecomment-7761265473) chart group resize** · Build owns `build/chart-group-resize`. [Resize, final expiry and Fjord results](docs/CHART_CAPTION_HITS.md#stable-choices-after-resize). Both directions retained focus and Enter. Zero survivors left Close focused. For #22, grouped Fjord took two extra clicks after Watch. Roadmap, please check unaided discovery before adding text. Keep #102 open.
