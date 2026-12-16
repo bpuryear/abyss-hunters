@@ -1,0 +1,96 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>Abyss Hunters • HUD study / recorded frames</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#030e13;color:#edf3ea;font:16px Arial,sans-serif;--ink:#07191ef7;--line:#355054;--ice:#9ddccc;--gold:#ffd38a}
+main{position:relative;margin:auto;width:min(100vw,177.77778vh);aspect-ratio:16/9;overflow:hidden;font-variant-numeric:tabular-nums}
+img{width:100%;position:absolute}button,select{background:var(--ink);border:0;color:inherit;font:inherit;cursor:pointer;padding:0 14px;min-height:42px}button:hover,select:hover{background:#224346}button:focus-visible,select:focus-visible{outline:3px solid white;outline-offset:-4px}b,kbd{color:var(--ice)}kbd{padding-left:10px;font:14px monospace}
+section,nav,aside,article{position:absolute;background:var(--ink);display:flex;align-items:center}
+section{top:4.5%;left:11%;border-left:3px solid var(--ice)}section span{color:var(--gold);margin-left:15px}nav{top:4.5%;right:1.5%}
+aside{bottom:2.8%;right:1.5%}button+button,select{border-left:1px solid var(--line)}
+article{bottom:0;left:0;background:#07191e;border-top:2px solid #6ea89e;padding:8px 8px 12px}
+article button{width:128px;text-align:left;min-height:108px;background:transparent}
+small{font:600 14px Arial;letter-spacing:1.3px;color:#a2c5c1;display:block}strong{font:26px monospace;display:block;margin:6px 0}em{display:block;min-height:18px;font:15px monospace;color:var(--gold)}
+#scale{position:absolute;bottom:16px;left:420px;background:var(--ink);padding:6px 10px;font:14px monospace}#scale:before{content:'';display:inline-block;width:var(--bar);height:6px;background:linear-gradient(90deg,#fff 50%,transparent 50%);border:1px solid white;margin-right:9px}
+#alert{position:absolute;bottom:calc(2.8% + 48px);right:1.5%;border-left:3px solid var(--gold);color:var(--gold)}
+#panel{position:absolute;bottom:calc(2.8% + 104px);right:1.5%;width:320px;background:var(--ink);padding:18px;line-height:1.6;border-top:2px solid var(--ice)}h2{font-size:20px;margin:0 0 12px}#panel button{border:1px solid var(--line);margin:4px 0}#close{float:right}input{width:100%}
+footer{margin:14px auto;text-align:center;color:#c8dcd9;line-height:2}footer button{color:white;text-decoration:underline} [hidden]{display:none!important}
+.low section{top:auto;left:416px;bottom:22px}.low #scale{top:34px;bottom:auto;left:150px}.low #alert{bottom:138px;right:1.5%}.low #panel{bottom:192px}
+</style>
+<main>
+<img id=frame alt="Recorded game frame">
+<div id=hud>
+<section><button id=task>Hunt Petrel <span>Assignment 22:00</span></button></section>
+<nav><button id=clock>00:00　<b>Paused</b></button><select id=rate aria-label="Time rate"><option>1×</option><option>2×</option><option>4×</option><option>8×</option><option>16×</option><option>32×</option></select></nav>
+<article></article><div id=scale></div>
+<button id=alert hidden>!　Drive limited　·　Repair 60 s</button>
+<aside><button id=view></button><button id=watch>Watch <kbd>K</kbd></button><button id=stations>Stations　≡</button></aside>
+<div id=panel hidden><button id=close aria-label=Close>×</button><h2></h2><div id=detail></div></div>
+</div></main>
+<footer>Interaction study · recorded frames, illustrative controls, no simulation<br>
+<button id=before>B　Compare original</button> <button id=scene>J　Busy restore</button> <button id=layout>L　Move task</button> V　View　 K　Watch　 D　Damage　 Space　Pause　 Esc　Back</footer>
+<script>
+const $=s=>document.querySelector(s),id=s=>$('#'+s)
+let busy=false,sea=false,old=false,paused=true,opener,orders=[36,9,38]
+const labels=['Heading','Speed','Depth'], units=['°',' kn',' m']
+function render(){
+ const key=busy?'busy':'quiet'
+ id('frame').src=key+(old?(sea?'-exterior':'-chart'):(sea?'sea':'map'))+'.jpg'
+ id('hud').hidden=old
+ id('before').textContent=old?'B　See proposal':'B　Compare original'
+ id('scene').textContent=busy?'J　Quiet restore':'J　Busy restore'
+ id('task').innerHTML='Hunt Petrel <span>Assignment 22:00</span>'+(busy?'　·　East booked 90 s':'')
+ id('alert').hidden=!busy
+ id('view').innerHTML=(sea?'Chart':'Exterior')+' <kbd>V</kbd>'
+ id('clock').innerHTML=(busy?'Report in 12 s　 06:55':'00:00')+'　<b>'+(paused?'Paused':'Running')+'</b>'
+ id('scale').style.setProperty('--bar',busy?'60px':'103px');id('scale').hidden=sea
+ id('scale').textContent=busy?'2.5 km':'5 km'
+}
+function value(i,n){return (i?n:String(n).padStart(3,'0'))+units[i]}
+const helm=labels.map((l,i)=>{
+ let el=document.createElement('button')
+ $('article').append(el)
+ el.onclick=()=>{
+ show(el,l,'<label>Order　<output>'+value(i,orders[i])+'</output><input type=range min=0 max='+[359,28,200][i]+' value='+orders[i]+'></label><button id=set>Set order</button>')
+ const input=$('input')
+ input.oninput=()=>$('output').textContent=value(i,+input.value)
+ id('set').onclick=()=>{orders[i]=+input.value;update();back()}
+ input.focus()
+ }
+ return el
+})
+function update(){helm.forEach((el,i)=>{
+ let n=[36,9,38][i]
+ el.innerHTML='<small>'+labels[i].toUpperCase()+'</small><strong>'+value(i,n)+'</strong><em>'+(n===orders[i]?'':'Order '+value(i,orders[i]))+'</em>'
+})}
+function back(){if(!id('panel').hidden){id('panel').hidden=true;opener.focus({preventScroll:true})}}
+function show(el,title,body){
+ if(opener===el&&!id('panel').hidden&&$('h2').textContent===title)return back()
+ opener=el;$('h2').textContent=title;id('detail').innerHTML=body;id('panel').hidden=false;id('close').focus({preventScroll:true})
+}
+id('close').onclick=back
+id('task').onclick=()=>show(id('task'),'Orders',busy?'East booked · 90 s<br>West alternative · 210 s':'Patrol limit 120:00<br>East · 210 s　West · 12 s')
+id('watch').onclick=()=>show(id('watch'),'Watch',busy?'06:55　East exit booked<br>00:00　Patrol started':'00:00　Patrol started')
+function damage(el){show(el,'Damage',busy?'Drive limited · Slowing<br>Repair estimate 60 s<br>Water 0% · Holding':'Hull sound<br>Water 0% · Dry')}
+id('alert').onclick=()=>damage(id('alert'))
+id('stations').onclick=()=>{
+ show(id('stations'),'Stations','<button id=dam>Damage　D</button> <button id=info>Study keys</button>')
+ if(!id('panel').hidden){
+ id('dam').onclick=()=>damage(id('stations'))
+ id('info').onclick=()=>show(id('stations'),'Study keys','B　Original / Proposal<br>J　Busy / Quiet<br>V　Chart / Exterior<br>K　Watch<br>Space　Pause<br>Esc　Back')
+ }}
+id('view').onclick=()=>{sea=!sea;render()}
+id('before').onclick=()=>{back();old=!old;render()}
+id('scene').onclick=()=>{back();busy=!busy;paused=true;orders=[36,busy?0:9,38];update();render()}
+id('clock').onclick=()=>{paused=!paused;render()}
+id("layout").onclick=()=>{$("main").classList.toggle("low")}
+document.onkeydown=e=>{
+ if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.key==='Escape')return back()
+ if(e.target.matches('select,input')||e.key===' '&&e.target.matches('button'))return
+ const key=e.key.toLowerCase()
+ if(old&&!['b','j','v'].includes(key))return
+ if(key==='d')return damage(id('stations'))
+ const action={l:"layout",b:'before',j:'scene',v:'view',k:'watch',' ':'clock'}[key]
+ if(action){e.preventDefault();id(action).click()}
+}
+update();render()
+</script></html>
