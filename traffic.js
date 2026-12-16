@@ -2,7 +2,7 @@ import {unlocked} from './withdrawal.js'
 import {voyageInfo} from './voyage.js'
 import {pilotGate} from './weather.js'
 // Only the main lane has a published traffic schedule.
-import {fleets} from './regions.js'
+import {vesselFor} from './regions.js'
 
 export function primaryGate(i,seed,weather){
   const goal={name:['East exit','West sound','South channel'][i],
@@ -15,7 +15,7 @@ export function schedule(c,index,route=c.voyage?.route){
   if(c.region===undefined)return
   const next=route==='tender'
   const slot=5+(c.seed+c.turn+index*2+Number(next))%5
-  const ship=fleets[c.region][slot]
+  const ship=vesselFor(c,'P'+slot)
   const roll=Math.imul(c.seed+97*c.turn+index*139,2654435761)>>>0
   let closes=85+roll%126
   if(next){
@@ -28,7 +28,7 @@ export function schedule(c,index,route=c.voyage?.route){
 export function setTraffic(s){
   const b=s.battle,plan=schedule(b.c,b.index)
   if(!plan)return
-  const ship=fleets[b.c.region][plan.slot]
+  const ship=vesselFor(b.c,'P'+plan.slot)
   // Keep each anchorage in a recognizable area but vary the leg by day.
   const tide=((s.seed%7)-3)*42
   const alternate={name:['West exit','North road','East road'][b.index],

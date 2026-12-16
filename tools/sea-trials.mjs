@@ -1,0 +1,68 @@
+import {chromium} from 'playwright-core'
+import {mkdir,readFile} from 'node:fs/promises'
+import assert from 'node:assert/strict'
+import {navalRegister} from '../naval-register.js'
+
+const body=await readFile(process.env.BUILD||'dist/Abyss.html')
+const out=process.env.OUT||'results/sea-trials'
+await mkdir(out,{recursive:true})
+const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
+ args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
+try{
+ for(const ship of navalRegister){
+  const id=ship.model
+  if(process.argv.length>2&&!process.argv.slice(2).includes(id))continue
+  const page=await browser.newPage({viewport:{width:1440,height:900},offline:true})
+  page.setDefaultTimeout(90000)
+  const errors=[]
+  page.on('pageerror',e=>{console.error(e.message);errors.push(e.message)})
+  page.on('console',m=>{if(m.type()==='error'){console.error(m.text());errors.push(m.text())}})
+  const url='http://localhost/Abyss.html'
+  await page.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
+  const now=new Date('2026-01-01')
+  await page.clock.install({time:now})
+  await page.goto(url)
+  await page.clock.pauseAt(new Date(+now+20000))
+  const click=text=>page.getByText(text,{exact:true}).last().click()
+  await page.click('#newPatrol')
+  await page.click('[data-act=planner]')
+  await page.click('[data-mission=drill]')
+  await page.selectOption('#transitHull','transit-'+id)
+  await page.click('#advancedPlan')
+  await page.fill('#encounterNumber','5')
+  await page.click('#advancedPlan')
+  const shot=async tag=>{
+   await page.mouse.move(2,2)
+   await page.clock.fastForward(1200)
+   await page.screenshot({path:out+'/'+id+'-'+tag+'.jpg',quality:90})
+  }
+  if(id==='losangeles')await shot('setup')
+  await page.click('[data-act=launchPlan]')
+  await page.locator('[data-act=pause]:visible').click()
+  await page.clock.fastForward(100)
+  await page.click('#stationsToggle')
+  await click('Contacts')
+  const row=page.locator('#unitList [data-unit=P6]')
+  assert.ok((await row.innerText()).toLowerCase().includes(ship.name.toLowerCase()))
+  await row.click()
+  if(await page.isVisible('#patrolDesk'))await page.click('#deskClose')
+  await shot('start')
+  console.log(id,await page.textContent('#watch'))
+  assert.ok((await page.textContent('#watch')).includes('Length '+ship.length+' m'))
+  await page.locator('[data-act=pause]:visible').click()
+  await page.clock.fastForward(1000)
+  await shot('moving')
+  assert.doesNotMatch(await page.innerText('#clock'),/^00:00/)
+  await page.locator('[data-act=pause]:visible').click()
+  await page.keyboard.press('p')
+  await page.selectOption('#orbit','beam')
+  await shot('beam')
+  await page.selectOption('#orbit','quarter')
+  await shot('quarter')
+  await page.keyboard.press('Escape')
+  await page.keyboard.press('v')
+  await page.locator('#map:visible').waitFor()
+  assert.deepEqual(errors,[])
+  await page.close()
+ }
+}finally{await browser.close()}

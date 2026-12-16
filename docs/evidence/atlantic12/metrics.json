@@ -1,0 +1,113 @@
+{
+  "pixelsPerMetre": 2.4,
+  "rows": [
+    {
+      "id": "losangeles",
+      "triangles": 15168,
+      "distant": 11628,
+      "reductionPct": 23.3386076,
+      "side": 0.9969895,
+      "top": 1,
+      "sha256": "b3323b03db9047cb0f798dcdf86d3a29b2b4b0cc55fe682b59a44bf5137b35f4"
+    },
+    {
+      "id": "sturgeon",
+      "triangles": 16632,
+      "distant": 12168,
+      "reductionPct": 26.8398268,
+      "side": 0.9993758,
+      "top": 1,
+      "sha256": "0621308df0f110b6aceef7cdb7ebfed9f1c6be3738a0eb7d2247f507ec760fc6"
+    },
+    {
+      "id": "swiftsure",
+      "triangles": 15604,
+      "distant": 11884,
+      "reductionPct": 23.840041,
+      "side": 0.9980375,
+      "top": 1,
+      "sha256": "c8552ab504d73ee3de1ee45fcb7bbfd7cf83adb4f71c594fbaa03f250c41a6fe"
+    },
+    {
+      "id": "foxtrot",
+      "triangles": 12716,
+      "distant": 6696,
+      "reductionPct": 47.3419314,
+      "side": 0.9935196,
+      "top": 0.9968088,
+      "sha256": "941ca0fcd6e0de0fa65629a146ef003d17504892d075b7a7b6fd8d499f86fd68"
+    },
+    {
+      "id": "tango",
+      "triangles": 11064,
+      "distant": 5876,
+      "reductionPct": 46.8908171,
+      "side": 0.994168,
+      "top": 0.997364,
+      "sha256": "4bfa6987f0786364691740231802c916cb4640eb706ff470b0f034fe510bec84"
+    },
+    {
+      "id": "oscar",
+      "triangles": 12232,
+      "distant": 8364,
+      "reductionPct": 31.6219751,
+      "side": 0.9980575,
+      "top": 0.9998489,
+      "sha256": "972f11e28db55e966bde66286a253c2e76ab76f2b80dc16776f8cf2fc85576a2"
+    },
+    {
+      "id": "perry",
+      "triangles": 14716,
+      "distant": 9236,
+      "reductionPct": 37.23838,
+      "side": 0.9971182,
+      "top": 0.9987645,
+      "sha256": "b61a29beb71530364a4927e23e4f07a9a71aa9456ae531b7aea22b534c4f43e1"
+    },
+    {
+      "id": "spruance",
+      "triangles": 19572,
+      "distant": 12596,
+      "reductionPct": 35.642755,
+      "side": 0.9983737,
+      "top": 0.9993879,
+      "sha256": "20b4eab1f3e4d2b9402479e07dc3001664f3bf6785ec323382ea8818aeb8d745"
+    },
+    {
+      "id": "type42",
+      "triangles": 18672,
+      "distant": 10995,
+      "reductionPct": 41.1150386,
+      "side": 0.9965072,
+      "top": 1,
+      "sha256": "b522a25b6ad505b087d4ca9abdc4cee51aa5a425bd84d67f37c095098c388e33"
+    },
+    {
+      "id": "type22",
+      "triangles": 18932,
+      "distant": 11555,
+      "reductionPct": 38.9657722,
+      "side": 0.9968847,
+      "top": 0.9997943,
+      "sha256": "d9685b8eb99d2a5bab99948d45b6c96fb06eae671aa91e7baa98ac2e329aef60"
+    },
+    {
+      "id": "udaloy",
+      "triangles": 14312,
+      "distant": 10017,
+      "reductionPct": 30.009782,
+      "side": 0.99864,
+      "top": 0.9999325,
+      "sha256": "1a59bb57a0da4045fe8dd2874c92e80094247a038ee465574866d155b7b358ef"
+    },
+    {
+      "id": "sovremenny",
+      "triangles": 13744,
+      "distant": 9309,
+      "reductionPct": 32.2686263,
+      "side": 0.9991667,
+      "top": 0.9999309,
+      "sha256": "b3ac003ea0ad06a2c13e101a561efe3770d143685b80b4167164b9f47b13db34"
+    }
+  ]
+}

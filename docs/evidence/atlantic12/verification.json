@@ -1,0 +1,154 @@
+{
+  "blender": "4.3.2",
+  "file": "fleet.blend",
+  "bytes": 3183367,
+  "models": {
+    "spruance": {
+      "objects": [
+        "spruance"
+      ],
+      "mesh": {
+        "vertices": 38188,
+        "faces": 9308,
+        "paint": "Paint",
+        "paint_sha256": "b75c17a074ab3a396f4777d50d15826dc73ab23104cc20679944c56a61659c06",
+        "keys": 0
+      }
+    },
+    "perry": {
+      "objects": [
+        "perry"
+      ],
+      "mesh": {
+        "vertices": 28840,
+        "faces": 7062,
+        "paint": "Paint",
+        "paint_sha256": "dede2fd5a6e853c238bfac0f662d9899dcb2f5b0c0f3a9d1b0a43e6aa64d4f50",
+        "keys": 0
+      }
+    },
+    "type22": {
+      "objects": [
+        "type22"
+      ],
+      "mesh": {
+        "vertices": 35884,
+        "faces": 8476,
+        "paint": "Paint",
+        "paint_sha256": "5bd1f2fae6b9c43541969e97cacbd51316e37879f09091376e64b0bcd51b28dc",
+        "keys": 0
+      }
+    },
+    "type42": {
+      "objects": [
+        "type42"
+      ],
+      "mesh": {
+        "vertices": 35316,
+        "faces": 8322,
+        "paint": "Paint",
+        "paint_sha256": "4bc51c9ba6f7b976ba1f9ccec9cca1e9340a971d3ca60e32afbefb5df9357c13",
+        "keys": 0
+      }
+    },
+    "udaloy": {
+      "objects": [
+        "udaloy"
+      ],
+      "mesh": {
+        "vertices": 9626,
+        "faces": 6242,
+        "paint": "Paint",
+        "paint_sha256": "78a5fc180a2ec40b9d61643bd6ff69a43e7183720d1b8550c7212c374847afa5",
+        "keys": 0
+      }
+    },
+    "sovremenny": {
+      "objects": [
+        "sovremenny"
+      ],
+      "mesh": {
+        "vertices": 9312,
+        "faces": 5952,
+        "paint": "Paint",
+        "paint_sha256": "481b534b09c0f438a03e064e78aa76d50fc443ef7efc8bae9c560b4766fe3f91",
+        "keys": 0
+      }
+    },
+    "oscar": {
+      "objects": [
+        "oscar"
+      ],
+      "mesh": {
+        "vertices": 7110,
+        "faces": 5294,
+        "paint": "Paint",
+        "paint_sha256": "36b0cc641b211d78b9204ea5b9a94efbf00e89b8963e0c2158add9270c24b3d4",
+        "keys": 0
+      }
+    },
+    "losangeles": {
+      "objects": [
+        "losangeles"
+      ],
+      "mesh": {
+        "vertices": 8190,
+        "faces": 6902,
+        "paint": "Paint",
+        "paint_sha256": "7e502a203d7dc1b9fc10819483ae2deeeee40dc388730c58dc60d09020eecb87",
+        "keys": 0
+      }
+    },
+    "foxtrot": {
+      "objects": [
+        "foxtrot"
+      ],
+      "mesh": {
+        "vertices": 7300,
+        "faces": 5564,
+        "paint": "Paint",
+        "paint_sha256": "6edc56d13e82984d254eeff44f774b03004f60b0ada022bfbca504f0f5f2bece",
+        "keys": 0
+      }
+    },
+    "sturgeon": {
+      "objects": [
+        "sturgeon"
+      ],
+      "mesh": {
+        "vertices": 9060,
+        "faces": 7604,
+        "paint": "Paint",
+        "paint_sha256": "a2247f4e661acbc6785ead3fa051e97d9af05bb3691947aafb2bc2c5773e4827",
+        "keys": 0
+      }
+    },
+    "tango": {
+      "objects": [
+        "tango"
+      ],
+      "mesh": {
+        "vertices": 6332,
+        "faces": 4890,
+        "paint": "Paint",
+        "paint_sha256": "30d602364528ca0f3e5c4a2c1a7331b7b6ecbf1e652970a0fe8e358b1d6509c6",
+        "keys": 0
+      }
+    },
+    "swiftsure": {
+      "objects": [
+        "swiftsure"
+      ],
+      "mesh": {
+        "vertices": 8430,
+        "faces": 7096,
+        "paint": "Paint",
+        "paint_sha256": "b9dcfe7409fd694b86aa3e6ce63fe845f6cb0c3a0351bf5725c89885028cdc95",
+        "keys": 0
+      }
+    }
+  },
+  "action_channels": {},
+  "external_dependencies": [],
+  "checks": "Reopened, verified mesh counts, paint hashes, actions, hierarchy, unit scale, camera framing and separated model bounds at frame 0."
+}

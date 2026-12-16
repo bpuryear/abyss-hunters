@@ -1,8 +1,11 @@
 // All distances are metres. The common view keeps one orbit across subjects.
-export function orbitDistance(length,site,common,radius){
+export function orbitDistance(length,site,common,radius,coastalContact=false){
   if(common)return radius*2.4
   if(site)return radius*1.23
   const ratio=length/105
+  // At the starting radius (105), leave a full hull length for long
+  // coastal contacts. A quarter view brings the near end closer than a beam view.
+  if(coastalContact)return Math.max(125,radius*1.6,radius*ratio,length*.5+10)
   return Math.max(radius*Math.max(.72,ratio**.72,.87*ratio),length*.5+10)
 }
 export function gridSpacing(pxPerKm){

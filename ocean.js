@@ -31,6 +31,7 @@ import {floatPose,eyeWave,seaShader as swell} from './float.js'
 import {squall} from './squall.js'
 import {coastRange} from './horizon.js'
 import {regions,vesselFor} from './regions.js'
+import {navalModel,skySheen} from './models/naval.js'
 import {historical} from './historical.js'
 import {shipEffects} from './ship-effects.js'
 import {installGrounding} from './grounding-hull.js'
@@ -980,11 +981,11 @@ export function createOcean(canvas){
  const models=new Map(),fires=new Map(),stock=new Map()
  let coast,coastKey,fish,dolphins
  function periodModel(c,id){
-   const key=c.region+':'+id
+   const key=c.region+':'+id+':'+(vesselFor(c,id)?.model??'')
    if(!models.has(key)){
      const unit=vesselFor(c,id)
      const year=regions[c.region].year,player=id==='Sable'
-     const m=historical(unit,year,player,player)
+     const m=unit.model?navalModel(unit):historical(unit,year,player,player)
      if(id==='Sable')m.userData.bottom=new T.Box3().setFromObject(m,true).min.y
      if(m.userData.sailBase)for(const {material} of m.children)
        material.defines={...material.defines,ABYSS_SABLE_FINISH:1}
@@ -993,6 +994,7 @@ export function createOcean(canvas){
        filteredLight(m,m.userData.level)
      }
      weatherHull(m)
+     if(unit.model)skySheen(m)
      if(id==='Sable')m.userData.setGrounding=installGrounding(m,unit)
      scene.add(m)
      models.set(key,m)
@@ -1164,11 +1166,11 @@ export function createOcean(canvas){
    const unit=convoy??vesselFor(b?.c,focus?.id??'Sable')
    // Bring the opening camera closer to Sable without resizing the hull.
    // Match scale still uses one shared orbit for every subject.
+   displayed.surfacedTransit=!!(unit?.model&&unit.kind==='sub'&&focus?.depth===0)
    const ownLow=lowOrbit&&!focus&&bluewater&&!sharedOrbit
    const distance=ownLow?submergedOrbit(rad,depth):seaOrbit(rad,convoy)
    const orbit=bluewater&&!sharedOrbit?Math.max(distance,(unit?.length??105)*.5+12):
-     b?.offshore&&focus&&focus.kind!=='site'&&!sharedOrbit?Math.max(125,rad*1.6):
-     orbitDistance(unit?.length??105,focus?.kind==='site',sharedOrbit,rad)
+     orbitDistance(unit?.length??105,focus?.kind==='site',sharedOrbit,rad,b?.offshore&&!!focus)
    const elevation=autoElevation&&depth-origin.y>8?-.055:el
    baseElevation=elevation
    lastMotion=motion
@@ -1264,10 +1266,11 @@ export function createOcean(canvas){
      const pivot=group||focus||s
      if(bluewater&&focus!==c&&!(group&&civilian)&&Math.hypot(c.x-pivot.x,c.y-pivot.y)>1900)continue
      const detailed=civilian&&showCrossing(year,c.id,focus===c&&!group&&!inWake,eco)
+     const naval=vesselFor(b?.c,c.id)?.model
      let m=contacts.get(c.id)
-     if(!m||m.userData.year!==year||m.userData.crossing!==detailed){
+     if(!m||m.userData.year!==year||m.userData.crossing!==detailed||m.userData.naval!==naval){
        const silhouette=c.id==='C02'?'ferry':c.id==='C03'?'tug':'cargo'
-       const key=(year??0)+':'+c.id+(detailed?':detail':'')
+       const key=(year??0)+':'+c.id+':'+(naval??'')+(detailed?':detail':'')
        if(!stock.has(key)){
          const model=detailed?crossingModel(c.id):civilian?groupModel(c.id==='G2'?'bergen':c.kind):c.id==='C07'?outpost(year):region?periodModel(b.c,c.id):c.id==='C06'?escort():vessel(kind==='ship'?silhouette:c.id==='C04'?'gannet':false)
          stock.set(key,model)
@@ -1275,6 +1278,7 @@ export function createOcean(canvas){
        m=stock.get(key)
        m.userData.year=year
        m.userData.crossing=detailed
+       m.userData.naval=naval
        if(kind==='sub'&&!region&&!m.userData.level){
          m.userData.level={value:0}
          filteredLight(m,m.userData.level)
@@ -1297,14 +1301,15 @@ export function createOcean(canvas){
      }
      m.rotation.order='YXZ'
      m.rotation.y=(s.heading-c.heading)*Math.PI/180
-     if(kind==='ship'){
+     if(naval)m.userData.detail(!eco&&m.position.distanceTo(camera.position)<650)
+     if(kind==='ship'||naval&&kind==='sub'&&!c.depth){
        const index=uniforms.hullCount.value
        const unit=vesselFor(b?.c,c.id)
        const length=unit?.length??(civilian?(c.kind==='liner'?148:42):c.id==='C03'?37:c.id==='C02'?126:110)
        const beam=unit?.beam??(civilian?(c.kind==='liner'?22:11):length<40?11:length*.165)
        // The focused spray is independent of the three waterline slots.
        // Thin the painted rim only if this vessel actually has one.
-       const breaking=detailed&&!submerged&&!light&&!c.loss&&c.speed>0
+       const breaking=(detailed||naval&&kind==='ship'&&focus===c&&!eco)&&!submerged&&!light&&!c.loss&&c.speed>0
        if(breaking)breaker.show(m,length,beam,c.speed)
        if(index<3&&((group&&civilian)||m.position.distanceTo(origin)<800)&&descent(c)<5){
          if(breaking)uniforms.breakerIndex.value=index
@@ -1551,6 +1556,8 @@ export function createOcean(canvas){
    lastMotion=null
    autoElevation=false
    ;[a,e,r]=(submerged&&!sharedOrbit&&submergedPhotos[pose])||poses[pose]
+   // Keep the upper casing above foreground wave crests at broadside.
+   if(pose==='beam'&&displayed.surfacedTransit&&!sharedOrbit)e=.123
    az=a;el=e;rad=r
    cached=''
  }

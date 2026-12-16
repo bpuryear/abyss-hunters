@@ -1,0 +1,44 @@
+import * as T from 'three'
+import {gunzipSync} from 'three/addons/libs/fflate.module.js'
+import {decode,unpack} from './packed.js'
+import hulls from './naval.json' with {type:'json'}
+
+// Build only the crossing selected for this patrol. Use the same paint
+// and wear hooks as the other historical hulls in the ocean renderer.
+export function navalModel(unit){
+  const asset=hulls[unit.model]
+  const hull=unpack(asset,gunzipSync(decode(asset.data)).buffer)
+  const root=new T.Group()
+  const sub=unit.kind==='sub'
+  const material=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,
+    roughness:sub?.64:.78,metalness:sub?.1:.04})
+  root.add(new T.Mesh(hull,material))
+  root.userData.subFinish=sub
+  root.userData.detail=near=>hull.setDrawRange(0,(near?asset.triangles:asset.distant)*3)
+  return root
+}
+
+// Install after the shared hull shader. At a low viewing angle a wet shoulder
+// catches the bright sky, while downward faces stay in shadow.
+export function skySheen(root){
+  const mat=root.children[0].material
+  const previous=mat.onBeforeCompile
+  const key=mat.customProgramCacheKey()
+  mat.customProgramCacheKey=()=>key+'|transit-sky'
+  mat.onBeforeCompile=function(shader,renderer){
+    previous.call(this,shader,renderer)
+    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+      vec3 transitEye=normalize(vViewPosition);
+      vec3 transitRay=inverseTransformDirection(reflect(-transitEye,normal),viewMatrix);
+      float transitRim=pow(1.-clamp(dot(normal,transitEye),0.,1.),3.);
+      float wetSky=smoothstep(.01,.65,transitRay.y)*smoothstep(-.2,1.,yardPos.y);
+      float glint=wetSky*(.22+.78*transitRim)*(.64+.52*mottling)*(1.-charred);
+      #ifdef SUB_FINISH
+        outgoingLight+=vec3(.075,.093,.106)*glint;
+      #else
+        outgoingLight+=vec3(.14,.105,.075)*glint;
+      #endif
+      #include <opaque_fragment>
+    `)
+  }
+}

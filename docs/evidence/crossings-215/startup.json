@@ -1,0 +1,87 @@
+{
+  "routed": false,
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "platform": "linux",
+  "arch": "x64",
+  "quality": "high",
+  "builds": {
+    "before": {
+      "bytes": 8081529,
+      "sha256": "d32916cc50038c4a99c269600fe3b243a059af4a1d0725c6bd7c343d9c2e6c29"
+    },
+    "after": {
+      "bytes": 10861054,
+      "sha256": "6c917a5c0672eb184439dd9a2763a07f991ea0aab743223d87046fe9a7de19ac"
+    }
+  },
+  "runs": [
+    {
+      "key": "before",
+      "weather": "Calm",
+      "helmMs": 1652,
+      "responseEndMs": 338.3999999985099,
+      "usedJSHeapBytes": 9891228,
+      "retainedJSHeapBytes": 4705716
+    },
+    {
+      "key": "before",
+      "weather": "Gale",
+      "helmMs": 2126,
+      "responseEndMs": 898.7999999970198,
+      "usedJSHeapBytes": 10434088,
+      "retainedJSHeapBytes": 4714876
+    },
+    {
+      "key": "after",
+      "weather": "Gale",
+      "helmMs": 1148,
+      "responseEndMs": 379.09999999403954,
+      "usedJSHeapBytes": 13249300,
+      "retainedJSHeapBytes": 4717056
+    },
+    {
+      "key": "after",
+      "weather": "Calm",
+      "helmMs": 1155,
+      "responseEndMs": 365.6000000014901,
+      "usedJSHeapBytes": 12647488,
+      "retainedJSHeapBytes": 4713280
+    },
+    {
+      "key": "after",
+      "weather": "Calm",
+      "helmMs": 1246,
+      "responseEndMs": 464.79999999701977,
+      "usedJSHeapBytes": 13540296,
+      "retainedJSHeapBytes": 4713948
+    },
+    {
+      "key": "after",
+      "weather": "Gale",
+      "helmMs": 1130,
+      "responseEndMs": 453.5,
+      "usedJSHeapBytes": 13151516,
+      "retainedJSHeapBytes": 4716144
+    },
+    {
+      "key": "before",
+      "weather": "Gale",
+      "helmMs": 1295,
+      "responseEndMs": 219.10000000149012,
+      "usedJSHeapBytes": 10252808,
+      "retainedJSHeapBytes": 4713316
+    },
+    {
+      "key": "before",
+      "weather": "Calm",
+      "helmMs": 1361,
+      "responseEndMs": 380.6000000014901,
+      "usedJSHeapBytes": 9812904,
+      "retainedJSHeapBytes": 4705456
+    }
+  ],
+  "browser": "156.0.8078.79"
+}
