@@ -101,6 +101,7 @@ try{
     return now
   }
   await p.goto(url)
+  if(await p.isVisible('#newPatrol'))await p.click('#newPatrol')
   await p.click('[data-act=ocean]')
   await sea()
   await p.mouse.move(1,1)

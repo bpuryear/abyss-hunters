@@ -101,6 +101,7 @@ try{
     await tick()
     summary.steps.push({view,before,access:'button and K',held:true})
   }
+  if(await p.isVisible('#newPatrol'))await p.locator('#newPatrol').press('Enter')
   await click('ocean')
   await p.waitForSelector('#sea:visible')
   if(!await p.isVisible('[data-act=pause].active'))await p.keyboard.press('Space')

@@ -59,7 +59,7 @@ export function replacementBrief(s){
 // Compare only fields already visible in the paused regional recap.
 export function resumeLabels(slot,tab){
   const saved=slot.state
-  let manual=saved?(slot.recovered?'Recover battle':'Continue battle')+' · '+clock(saved.time):'Battle save unavailable'
+  let manual=saved?(slot.recovered?'Backup':'Manual save')+' · '+clock(saved.time):'Battle save unavailable'
   let interrupted=tab?'Resume tab · '+clock(tab.time):''
   if(saved?.battle?.survey164&&tab&&saved.time===tab.time){
     const fields=[
@@ -69,7 +69,6 @@ export function resumeLabels(slot,tab){
       s=>s.goal.name
     ]
     const difference=fields.find(value=>value(saved)!==value(tab))
-    manual=(slot.recovered?'Backup':'Manual save')+' · '+clock(saved.time)
     if(difference){
       manual+=' · '+difference(saved)
       interrupted+=' · '+difference(tab)

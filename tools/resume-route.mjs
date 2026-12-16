@@ -84,6 +84,7 @@ try{
     if(edge)await p.click('[data-helm-edit=speed]')
     await p.locator('#speed').press('ArrowRight')
     await p.reload()
+    if(await p.isVisible('#chooseSave'))await p.click('#chooseSave')
     await p.mouse.move(1,1)
     await act('resumeTab').focus()
     const title=await capture('resume')
@@ -143,6 +144,7 @@ try{
     }
     // A second reload checks the full replay journal for stray commands.
     await p.reload()
+    if(await p.isVisible('#chooseSave'))await p.click('#chooseSave')
     await act('resumeTab').waitFor()
     const restored=await p.evaluate(()=>sessionStorage.getItem('abyss.long.tab.1'))
     const replay=JSON.parse(restored.split('|')[1])

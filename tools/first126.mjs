@@ -56,6 +56,10 @@ try{
     return state
   }
   assert.equal(await p.evaluate(()=>localStorage.getItem('abyss.single.1')),null)
+  if(await p.isVisible('#newPatrol')){
+    await click(p.locator('#newPatrol'))
+    await act('ocean').focus()
+  }
   const first=await shot('home')
   const orders=await p.textContent('#menuOrders')
   assert.equal(orders.replaceAll('\u00a0',' '),'Hunt Petrel. Then stay in the East exit for 12 s.')

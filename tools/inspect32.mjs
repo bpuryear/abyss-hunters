@@ -40,12 +40,16 @@ try{
     await pausedChart(target)
   }
   await p.goto(url)
-  await action('single').waitFor()
   if(scale!==100){
     await click('settings')
     await p.selectOption('#scale',String(scale))
     await click('close')
   }
+  if(await p.isVisible('#newPatrol')){
+    await p.click('#newPatrol')
+    await p.click('#training')
+  }
+  await action('single').waitFor()
   await click('single')
   await p.waitForSelector('#sea:visible')
   await click('pause')

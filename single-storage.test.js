@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {newTheatre} from './breakwater.js'
 import {prepareCrossing} from './crossing.js'
 import {sortie} from './sim.js'
-import {battleSnapshot,loadBattle,saveBattle,encodeBattle} from './single-check.js'
+import {rejectedJournal,battleSnapshot,loadBattle,saveBattle,encodeBattle} from './single-check.js'
 
 const primary='abyss.single.1', backup=primary+'.backup'
 const battle=seed=>prepareCrossing(sortie(newTheatre(seed,2),0))
@@ -150,4 +150,13 @@ test('a stale confirmation cannot replace a changed primary or backup behind the
     save(db,3,battleSnapshot(db).expected)
     assert.equal(db.getItem(backup),slot.raw)
   }
+})
+
+test('rejected checkpoints explain recovery failures without echoing stored text',()=>{
+  assert.equal(rejectedJournal(null),'No checkpoint found.')
+  assert.equal(rejectedJournal('<script>'),'Checkpoint data is damaged.')
+  assert.equal(rejectedJournal('{}'),'Checkpoint format is unreadable.')
+  assert.equal(rejectedJournal('[500,1,0,[],1]'),'Unsupported checkpoint version.')
+  assert.equal(rejectedJournal('[103,1,0,[],1]'),'Checkpoint integrity check failed.')
+  assert.equal(rejectedJournal('x'.repeat(800000)),'Checkpoint exceeds the size limit.')
 })

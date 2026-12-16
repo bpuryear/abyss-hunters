@@ -1,0 +1,239 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "8d99a92f0f85fc32b2e06f1d291f7536aafbc2b9e193a6b9987ce8218c88c3cb",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "quiet",
+      "clock": "00:00",
+      "steps": [
+        {
+          "step": "resume",
+          "focus": "resumeTab",
+          "focusRing": false,
+          "text": "This tab · Sable · Norwegian Sea · Patrol 00:00 elapsed · 120:00 left\n\nOrders · 036° · Speed 10 kn · Depth 38 m\n\nEast exit selected · Assignment due 22:00\n\nEast closes in 13:30 · Chart paused · Space to resume\n\nThis tab only · Manual save unchanged"
+        },
+        {
+          "step": "chart",
+          "focus": "external",
+          "focusRing": true,
+          "text": "Hunt Petrel\nAssignment due 22:00\nStations\nExterior\nWatch [K]\n00:00\n1×\nHeading\n036°\nSpeed\n9 kn\nOrder 10 kn\nDepth\n38 m",
+          "clock": "00:00",
+          "rate": "1×",
+          "paused": true,
+          "orders": [
+            "36",
+            "10",
+            "38"
+          ],
+          "actual": [
+            "036°",
+            "9 kn",
+            "38 m"
+          ],
+          "exit": "East exit · 6.39 kmETA 23:01"
+        },
+        {
+          "step": "exterior",
+          "focus": "chart",
+          "focusRing": true,
+          "text": "Hunt Petrel\nAssignment due 22:00\nStations\nChart\nWatch [K]\n00:00\n1×\nHeading\n036°\nSpeed\n9 kn\nOrder 10 kn\nDepth\n38 m",
+          "clock": "00:00",
+          "rate": "1×",
+          "paused": true,
+          "orders": [
+            "36",
+            "10",
+            "38"
+          ],
+          "actual": [
+            "036°",
+            "9 kn",
+            "38 m"
+          ],
+          "exit": "East exit · 6.39 kmETA 23:01"
+        },
+        {
+          "step": "watch",
+          "focus": "logClock",
+          "focusRing": true,
+          "text": "Watch log\nMove left\nExpand\nSABLE　/　CURRENT DEPTH\nPAUSED 00:00 · 38 M\n0 m\n15 m\n30 m\n45 m\n00:00\nNow 00:00\nActual 38 m\nOrdered 38 m\n9.0 kn　·　036°　·　Water 0%\nLatest\nFirst sample 00:00\nReached 00:00\nREPORTS\nNewest first\nPatrol started.\nSelect a report to review depth. Orders appear one second later.\nBack to 00:00 · Stay paused",
+          "clock": "00:00",
+          "rate": "1×",
+          "paused": true,
+          "orders": [
+            "36",
+            "10",
+            "38"
+          ],
+          "actual": [
+            "036°",
+            "9 kn",
+            "38 m"
+          ],
+          "exit": "East exit · 6.39 kmETA 23:01"
+        },
+        {
+          "step": "closed",
+          "focus": "chart",
+          "focusRing": true,
+          "text": "Hunt Petrel\nAssignment due 22:00\nStations\nChart\nWatch [K]\n00:00\n1×\nHeading\n036°\nSpeed\n9 kn\nOrder 10 kn\nDepth\n38 m",
+          "clock": "00:00",
+          "rate": "1×",
+          "paused": true,
+          "orders": [
+            "36",
+            "10",
+            "38"
+          ],
+          "actual": [
+            "036°",
+            "9 kn",
+            "38 m"
+          ],
+          "exit": "East exit · 6.39 kmETA 23:01"
+        },
+        {
+          "step": "back",
+          "focus": "external",
+          "focusRing": true,
+          "text": "Hunt Petrel\nAssignment due 22:00\nStations\nExterior\nWatch [K]\n00:00\n1×\nHeading\n036°\nSpeed\n9 kn\nOrder 10 kn\nDepth\n38 m",
+          "clock": "00:00",
+          "rate": "1×",
+          "paused": true,
+          "orders": [
+            "36",
+            "10",
+            "38"
+          ],
+          "actual": [
+            "036°",
+            "9 kn",
+            "38 m"
+          ],
+          "exit": "East exit · 6.39 kmETA 23:01"
+        }
+      ],
+      "journalMatched": true
+    },
+    {
+      "name": "busy",
+      "clock": "21:59",
+      "steps": [
+        {
+          "step": "resume",
+          "focus": "resumeTab",
+          "focusRing": false,
+          "text": "This tab · Sable · Norwegian Sea · Patrol 21:59 elapsed · 98:01 left\n\nOrders · 036° · Speed 1 kn · Depth 38 m\n\nEast exit selected · Report in 12s\n\nEast open · Chart paused · Assignment due 22:00 · Space to resume\n\nThis tab only · Manual save unchanged"
+        },
+        {
+          "step": "chart",
+          "focus": "external",
+          "focusRing": true,
+          "text": "Hunt Petrel\nAssignment 0:01\nStations\nExterior\nWatch [K]\n21:59\nReport in 12 s\n1×\nHeading\n036°\nSpeed\nDrift 0.9 kn\n0 kn\nOrder 1 kn\nDepth\n38 m",
+          "clock": "21:59",
+          "rate": "1×",
+          "paused": true,
+          "orders": [
+            "36",
+            "1",
+            "38"
+          ],
+          "actual": [
+            "036°",
+            "0 kn",
+            "38 m"
+          ],
+          "exit": "East exit · 5.74 kmETA —"
+        },
+        {
+          "step": "exterior",
+          "focus": "chart",
+          "focusRing": true,
+          "text": "Hunt Petrel\nAssignment 0:01\nStations\nChart\nWatch [K]\n21:59\nReport in 12 s\n1×\nHeading\n036°\nSpeed\nDrift 0.9 kn\n0 kn\nOrder 1 kn\nDepth\n38 m",
+          "clock": "21:59",
+          "rate": "1×",
+          "paused": true,
+          "orders": [
+            "36",
+            "1",
+            "38"
+          ],
+          "actual": [
+            "036°",
+            "0 kn",
+            "38 m"
+          ],
+          "exit": "East exit · 5.74 kmETA —"
+        },
+        {
+          "step": "watch",
+          "focus": "logClock",
+          "focusRing": true,
+          "text": "Watch log\nMove left\nExpand\nSABLE　/　CURRENT DEPTH\nPAUSED 21:59 · 38 M\n0 m\n15 m\n30 m\n45 m\n00:00\n05:00\n10:00\n15:00\n21:59\nNow 21:59\nActual 38 m\nOrdered 38 m\n0.0 kn　·　036°　·　Water 0%\nLatest\nFirst sample 00:00\nReached 00:00\nREPORTS\nNewest first\nConvoy traffic clear of West exit.\nEast exit · transit clear.\nBergen entering West exit.\nEast exit closed for traffic.\nFjord arrived · Pilot moved · East 12 s · West 210 s\nHeavy seas building. Stay at least 15 m below.\nPort booking closed. No fixed waits reserved.\nBergen · Berth reopened. Under way.\nFjord leaves for pilot · Puffin stays with Bergen.\nBergen · Berth closed. Slowing to a stop.\nPatrol started.\nSelect a report to review depth. Orders appear one second later.\nBack to 21:59 · Stay paused",
+          "clock": "21:59",
+          "rate": "1×",
+          "paused": true,
+          "orders": [
+            "36",
+            "1",
+            "38"
+          ],
+          "actual": [
+            "036°",
+            "0 kn",
+            "38 m"
+          ],
+          "exit": "East exit · 5.74 kmETA —"
+        },
+        {
+          "step": "closed",
+          "focus": "chart",
+          "focusRing": true,
+          "text": "Hunt Petrel\nAssignment 0:01\nStations\nChart\nWatch [K]\n21:59\nReport in 12 s\n1×\nHeading\n036°\nSpeed\nDrift 0.9 kn\n0 kn\nOrder 1 kn\nDepth\n38 m",
+          "clock": "21:59",
+          "rate": "1×",
+          "paused": true,
+          "orders": [
+            "36",
+            "1",
+            "38"
+          ],
+          "actual": [
+            "036°",
+            "0 kn",
+            "38 m"
+          ],
+          "exit": "East exit · 5.74 kmETA —"
+        },
+        {
+          "step": "back",
+          "focus": "external",
+          "focusRing": true,
+          "text": "Hunt Petrel\nAssignment 0:01\nStations\nExterior\nWatch [K]\n21:59\nReport in 12 s\n1×\nHeading\n036°\nSpeed\nDrift 0.9 kn\n0 kn\nOrder 1 kn\nDepth\n38 m",
+          "clock": "21:59",
+          "rate": "1×",
+          "paused": true,
+          "orders": [
+            "36",
+            "1",
+            "38"
+          ],
+          "actual": [
+            "036°",
+            "0 kn",
+            "38 m"
+          ],
+          "exit": "East exit · 5.74 kmETA —"
+        }
+      ],
+      "journalMatched": true
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "passed": true
+}

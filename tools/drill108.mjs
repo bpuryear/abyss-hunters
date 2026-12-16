@@ -56,7 +56,10 @@ try{
     await p.screenshot({quality:87,path:resolve(out,name+'.jpg')})
     return data
   }
-  await click('[data-act=planner]')
+  if(await p.isVisible('#newPatrol')){
+    await click('#newPatrol')
+    await click('#training')
+  }else await click('[data-act=planner]')
   await shot('planner')
   await click('[data-act=crewDrill]')
   await p.waitForSelector('#damageSheet[data-deck=support][data-ready=true]')

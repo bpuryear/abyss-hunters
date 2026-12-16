@@ -68,6 +68,7 @@ async function liveKeyboard(){
      toggles:window.pauseChanges}
  })
  await p.goto(url)
+ if(await p.isVisible('#newPatrol'))await p.click('#newPatrol')
  await p.click('[data-act=ocean]')
  await p.waitForSelector('#game.exterior #sea:visible')
  const initial=await state()

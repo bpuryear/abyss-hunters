@@ -253,6 +253,20 @@ export function encodeBattle(s,inputs){
   return raw
 }
 
+// Describe only a rejected journal. Never display untrusted saved text.
+export function rejectedJournal(raw){
+  if(raw==null)return 'No checkpoint found.'
+  if(raw.length>maxBytes)return 'Checkpoint exceeds the size limit.'
+  let packet
+  try{packet=JSON.parse(raw)}catch{return 'Checkpoint data is damaged.'}
+  if(!Array.isArray(packet)||packet.length!==5||!Number.isInteger(packet[0]))
+    return 'Checkpoint format is unreadable.'
+  const version=packet[0]>automaticOffset?packet[0]-automaticOffset:packet[0]
+  if(version<1||version>2&&!briefByVersion.has(version))return 'Unsupported checkpoint version.'
+  if(checksum(JSON.stringify(packet.slice(0,4)))!==packet[4])return 'Checkpoint integrity check failed.'
+  return 'The recorded patrol could not be replayed.'
+}
+
 // Keep both original strings for the confirmation dialog. A decoded backup
 // can stay identical even when a different damaged primary arrives.
 export function battleSnapshot(storage,summary=false){

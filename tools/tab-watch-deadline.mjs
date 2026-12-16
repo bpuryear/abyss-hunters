@@ -99,6 +99,7 @@ try{
   assert.match(await page.innerText('#clock'),/^22:00/)
   await capture('review')
   await page.reload()
+  if(await page.isVisible('#chooseSave'))await page.click('#chooseSave')
   await unchanged()
   for(const [name,time,left,seconds,outcome] of [
     ['continueBattle','21:59','98:01',8,'Assignment due 22:00'],

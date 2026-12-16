@@ -45,6 +45,8 @@ async function check(name,fixture,label,action){
     await route(a).waitFor()
     await unchanged()
   }
+  const grouped=await page.isVisible('#chooseSave')
+  if(grouped)await page.click('#chooseSave')
   await route('continueBattle').waitFor()
   await page.evaluate(()=>document.fonts.ready.then(()=>true))
   await route('resume').focus()
@@ -52,8 +54,9 @@ async function check(name,fixture,label,action){
   report.layout=await page.locator('#home button:visible').evaluateAll(list=>{
     const rect=e=>e.getBoundingClientRect()
     const brief=document.querySelector('#home .menuBrief')
-    const top=rect(document.querySelector('#home .menuColumns')).top
-    const gap=top-Math.max(...[brief,...brief.querySelectorAll('*')].map(e=>rect(e).bottom))
+    const choices=document.querySelector('#home .titleChoices')
+    const gap=choices?rect(brief).top-rect(choices).bottom:
+      rect(document.querySelector('#home .menuColumns')).top-Math.max(...[brief,...brief.querySelectorAll('*')].map(e=>rect(e).bottom))
     const buttons=list.map(e=>{
       const r=rect(e)
       const clipped=r.left<0||r.top<0||r.right>innerWidth||r.bottom>innerHeight||e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+1
@@ -74,14 +77,25 @@ async function check(name,fixture,label,action){
   assert.deepEqual(overlaps,[],name+' overlapping menu elements')
   assert.deepEqual(buttons.filter(b=>b.clipped||!b.clear),[],name+' clipped or obscured buttons')
   const acts=buttons.map(b=>b.act)
-  for(const a of ['continueBattle','dock','resume','campaign'])assert.ok(acts.includes(a),a)
-  assert.equal(acts.indexOf('resume')<acts.indexOf('campaign'),fixture===slots)
+  for(const a of ['continueBattle','resume'])assert.ok(acts.includes(a),a)
+  if(grouped){
+    await page.click('#titleBack')
+    await page.click('#campaignMenu')
+    for(const a of ['campaign','dock'])await route(a).click({trial:true})
+    if(name==='recovered')await dialog('dock','Sound Passage')
+    await page.click('#titleBack')
+    await page.click('#chooseSave')
+    label=label.replace('Recover battle','Backup').replace('Continue battle','Manual save')
+  }else{
+    for(const a of ['dock','campaign'])assert.ok(acts.includes(a),a)
+    assert.equal(acts.indexOf('resume')<acts.indexOf('campaign'),fixture===slots)
+  }
   assert.equal(await route('resume').textContent(),fixture===slots?'Continue patrol':'Earlier patrol checkpoint')
   assert.equal(await route('continueBattle').textContent(),label)
   if(name==='unavailable')await dialog('continueBattle','Battle save unavailable')
   if(name==='recovered'){
     await dialog('resume','Older campaign')
-    await dialog('dock','Sound Passage')
+    if(!grouped)await dialog('dock','Sound Passage')
   }
   await route(action).click()
   if(name==='unavailable')await page.locator('#panel [data-act=restoreWar]').click()

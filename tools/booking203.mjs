@@ -105,6 +105,7 @@ async function check(seed,busy=false){
       }else{
         // Recover only to collect failures for both keys and both dialogs.
         await p.reload()
+        if(await p.isVisible('#chooseSave'))await p.click('#chooseSave')
         await p.click('[data-act=continueBattle]')
         await p.waitForSelector('#map:visible')
       }
@@ -142,6 +143,7 @@ async function check(seed,busy=false){
     assert.equal(restored.repairing,state.repairing)
     assert.deepEqual(restored.battle.support,b.support)
     await p.reload()
+    if(await p.isVisible('#chooseSave'))await p.click('#chooseSave')
     await p.click('[data-act=continueBattle]')
     await p.waitForSelector('#map:visible')
     assert.ok(await p.isVisible('[data-act=pause].active'))

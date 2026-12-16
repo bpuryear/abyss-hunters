@@ -1,0 +1,1280 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "8d99a92f0f85fc32b2e06f1d291f7536aafbc2b9e193a6b9987ce8218c88c3cb",
+  "method": "Offline title. Count visible nav buttons and measure brief and button bounds in CSS pixels.",
+  "runs": [
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "stages": {
+        "fresh": {
+          "count": 4,
+          "actions": [
+            {
+              "id": "newPatrol",
+              "label": "New patrol",
+              "left": 102.390625,
+              "right": 234.171875,
+              "top": 232.390625,
+              "bottom": 275.578125
+            },
+            {
+              "id": "campaignMenu",
+              "label": "Campaign",
+              "left": 102.390625,
+              "right": 226.421875,
+              "top": 275.578125,
+              "bottom": 318.765625
+            },
+            {
+              "id": "referenceMenu",
+              "label": "Reference",
+              "left": 102.390625,
+              "right": 228.90625,
+              "top": 318.765625,
+              "bottom": 361.953125
+            },
+            {
+              "id": "settings",
+              "label": "Settings",
+              "left": 102.390625,
+              "right": 209.046875,
+              "top": 361.953125,
+              "bottom": 405.140625
+            }
+          ],
+          "focus": "BODY",
+          "brief": "New patrol\n\nChoose open ocean, scenario setup or training.",
+          "rect": {
+            "left": 102.390625,
+            "right": 947.1875,
+            "top": 469.984375,
+            "bottom": 522.328125
+          },
+          "issues": []
+        },
+        "patrol": {
+          "count": 4,
+          "actions": [
+            {
+              "id": "ocean",
+              "label": "Quick",
+              "left": 102.390625,
+              "right": 182.171875,
+              "top": 232.390625,
+              "bottom": 275.578125
+            },
+            {
+              "id": "planner",
+              "label": "Custom",
+              "left": 102.390625,
+              "right": 203.140625,
+              "top": 275.578125,
+              "bottom": 318.765625
+            },
+            {
+              "id": "training",
+              "label": "Training",
+              "left": 102.390625,
+              "right": 205.390625,
+              "top": 318.765625,
+              "bottom": 361.953125
+            },
+            {
+              "id": "titleBack",
+              "label": "Back",
+              "left": 102.390625,
+              "right": 164.578125,
+              "top": 370.125,
+              "bottom": 406.84375
+            }
+          ],
+          "focus": "ocean",
+          "brief": "Sable · Norwegian Sea\n\nHunt Petrel. Then stay in the East exit for 12 s.\n\nManual helm · Gale · 9 kn · 38 m · Limit 22 min\n\nOpen ocean starts live in exterior view. Space pauses. V opens the chart.",
+          "rect": {
+            "left": 102.390625,
+            "right": 947.1875,
+            "top": 469.984375,
+            "bottom": 572.984375
+          },
+          "issues": []
+        },
+        "training": {
+          "count": 7,
+          "actions": [
+            {
+              "id": "single",
+              "label": "Coastal drill",
+              "left": 102.390625,
+              "right": 243.28125,
+              "top": 232.390625,
+              "bottom": 269.109375
+            },
+            {
+              "id": "quickCrossing",
+              "label": "Convoy crossing",
+              "left": 102.390625,
+              "right": 291.28125,
+              "top": 269.109375,
+              "bottom": 305.828125
+            },
+            {
+              "id": "dispatchDrill",
+              "label": "Dispatch",
+              "left": 102.390625,
+              "right": 213.203125,
+              "top": 305.828125,
+              "bottom": 342.546875
+            },
+            {
+              "id": "crewDrill",
+              "label": "Crew drill",
+              "left": 102.390625,
+              "right": 219.21875,
+              "top": 342.546875,
+              "bottom": 379.265625
+            },
+            {
+              "id": "stormDrill",
+              "label": "Gale",
+              "left": 102.390625,
+              "right": 169.5,
+              "top": 379.265625,
+              "bottom": 415.984375
+            },
+            {
+              "id": "holdDrill",
+              "label": "Repair run",
+              "left": 102.390625,
+              "right": 227.9375,
+              "top": 415.984375,
+              "bottom": 452.703125
+            },
+            {
+              "id": "titleBack",
+              "label": "Back",
+              "left": 102.390625,
+              "right": 164.578125,
+              "top": 460.875,
+              "bottom": 497.59375
+            }
+          ],
+          "focus": "single",
+          "brief": "Coastal drill\n\nPractice steering toward the East exit. Starts live. Space pauses.",
+          "rect": {
+            "left": 102.390625,
+            "right": 947.1875,
+            "top": 519.1875,
+            "bottom": 571.53125
+          },
+          "issues": []
+        },
+        "campaignMenu": {
+          "count": 5,
+          "actions": [
+            {
+              "id": "campaign",
+              "label": "North Line",
+              "left": 102.390625,
+              "right": 231.375,
+              "top": 232.390625,
+              "bottom": 269.109375
+            },
+            {
+              "id": "theatre",
+              "label": "Breakwater",
+              "left": 102.390625,
+              "right": 241.34375,
+              "top": 269.109375,
+              "bottom": 305.828125
+            },
+            {
+              "id": "start",
+              "label": "Glass Tide",
+              "left": 102.390625,
+              "right": 229.21875,
+              "top": 305.828125,
+              "bottom": 342.546875
+            },
+            {
+              "id": "brief",
+              "label": "Glass Tide orders",
+              "left": 102.390625,
+              "right": 300.453125,
+              "top": 342.546875,
+              "bottom": 379.265625
+            },
+            {
+              "id": "titleBack",
+              "label": "Back",
+              "left": 102.390625,
+              "right": 164.578125,
+              "top": 387.4375,
+              "bottom": 424.15625
+            }
+          ],
+          "focus": "campaign",
+          "brief": "North Line\n\nChoose a sector and compete for control of the North Line.",
+          "rect": {
+            "left": 102.390625,
+            "right": 947.1875,
+            "top": 469.984375,
+            "bottom": 522.328125
+          },
+          "issues": []
+        },
+        "referenceMenu": {
+          "count": 3,
+          "actions": [
+            {
+              "id": "periods",
+              "label": "Theatres and ships",
+              "left": 102.390625,
+              "right": 316.078125,
+              "top": 232.390625,
+              "bottom": 275.578125
+            },
+            {
+              "id": "records",
+              "label": "Service record",
+              "left": 102.390625,
+              "right": 271.84375,
+              "top": 275.578125,
+              "bottom": 318.765625
+            },
+            {
+              "id": "titleBack",
+              "label": "Back",
+              "left": 102.390625,
+              "right": 164.578125,
+              "top": 326.9375,
+              "bottom": 363.65625
+            }
+          ],
+          "focus": "periods",
+          "brief": "Theatres and ships\n\nBrowse historical settings and inspect the ships of each era.",
+          "rect": {
+            "left": 102.390625,
+            "right": 947.1875,
+            "top": 469.984375,
+            "bottom": 522.328125
+          },
+          "issues": []
+        },
+        "manual": {
+          "count": 5,
+          "actions": [
+            {
+              "id": "continueBattle",
+              "label": "Continue",
+              "left": 102.390625,
+              "right": 216.203125,
+              "top": 232.390625,
+              "bottom": 275.59375
+            },
+            {
+              "id": "newPatrol",
+              "label": "New patrol",
+              "left": 102.390625,
+              "right": 234.171875,
+              "top": 275.59375,
+              "bottom": 318.78125
+            },
+            {
+              "id": "campaignMenu",
+              "label": "Campaign",
+              "left": 102.390625,
+              "right": 226.421875,
+              "top": 318.78125,
+              "bottom": 361.96875
+            },
+            {
+              "id": "referenceMenu",
+              "label": "Reference",
+              "left": 102.390625,
+              "right": 228.90625,
+              "top": 361.96875,
+              "bottom": 405.15625
+            },
+            {
+              "id": "settings",
+              "label": "Settings",
+              "left": 102.390625,
+              "right": 209.046875,
+              "top": 405.15625,
+              "bottom": 448.34375
+            }
+          ],
+          "focus": "continueBattle",
+          "brief": "Manual save · Sable · Norwegian Sea · Patrol 03:24 elapsed · 116:36 left\n\nOrders · 036° · Speed 0 kn · Depth 38 m\n\nEast exit selected · Assignment due 22:00\n\nEast closes in 10:06 · Chart paused · Space to resume",
+          "rect": {
+            "left": 102.390625,
+            "right": 947.1875,
+            "top": 469.984375,
+            "bottom": 572.984375
+          },
+          "issues": []
+        },
+        "backup": {
+          "count": 5,
+          "actions": [
+            {
+              "id": "continueBattle",
+              "label": "Continue",
+              "left": 102.390625,
+              "right": 216.203125,
+              "top": 232.390625,
+              "bottom": 275.59375
+            },
+            {
+              "id": "newPatrol",
+              "label": "New patrol",
+              "left": 102.390625,
+              "right": 234.171875,
+              "top": 275.59375,
+              "bottom": 318.78125
+            },
+            {
+              "id": "campaignMenu",
+              "label": "Campaign",
+              "left": 102.390625,
+              "right": 226.421875,
+              "top": 318.78125,
+              "bottom": 361.96875
+            },
+            {
+              "id": "referenceMenu",
+              "label": "Reference",
+              "left": 102.390625,
+              "right": 228.90625,
+              "top": 361.96875,
+              "bottom": 405.15625
+            },
+            {
+              "id": "settings",
+              "label": "Settings",
+              "left": 102.390625,
+              "right": 209.046875,
+              "top": 405.15625,
+              "bottom": 448.34375
+            }
+          ],
+          "focus": "continueBattle",
+          "brief": "Backup · Sable · Norwegian Sea · Patrol 03:24 elapsed · 116:36 left\n\nOrders · 036° · Speed 0 kn · Depth 38 m\n\nEast exit selected · Assignment due 22:00\n\nEast closes in 10:06 · Chart paused · Space to resume",
+          "rect": {
+            "left": 102.390625,
+            "right": 947.1875,
+            "top": 469.984375,
+            "bottom": 572.984375
+          },
+          "issues": []
+        },
+        "corrupt": {
+          "count": 5,
+          "actions": [
+            {
+              "id": "continueBattle",
+              "label": "Battle save unavailable",
+              "left": 102.390625,
+              "right": 356.640625,
+              "top": 232.390625,
+              "bottom": 275.59375
+            },
+            {
+              "id": "newPatrol",
+              "label": "New patrol",
+              "left": 102.390625,
+              "right": 234.171875,
+              "top": 275.59375,
+              "bottom": 318.78125
+            },
+            {
+              "id": "campaignMenu",
+              "label": "Campaign",
+              "left": 102.390625,
+              "right": 226.421875,
+              "top": 318.78125,
+              "bottom": 361.96875
+            },
+            {
+              "id": "referenceMenu",
+              "label": "Reference",
+              "left": 102.390625,
+              "right": 228.90625,
+              "top": 361.96875,
+              "bottom": 405.15625
+            },
+            {
+              "id": "settings",
+              "label": "Settings",
+              "left": 102.390625,
+              "right": 209.046875,
+              "top": 405.15625,
+              "bottom": 448.34375
+            }
+          ],
+          "focus": "continueBattle",
+          "brief": "Battle save unavailable\n\nCheckpoint data is damaged. Review recovery details.",
+          "rect": {
+            "left": 102.390625,
+            "right": 947.1875,
+            "top": 469.984375,
+            "bottom": 522.328125
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "width": 960,
+      "height": 600,
+      "scale": 100,
+      "stages": {
+        "fresh": {
+          "count": 4,
+          "actions": [
+            {
+              "id": "newPatrol",
+              "label": "New patrol",
+              "left": 76.796875,
+              "right": 182.921875,
+              "top": 136.46875,
+              "bottom": 172.46875
+            },
+            {
+              "id": "campaignMenu",
+              "label": "Campaign",
+              "left": 76.796875,
+              "right": 176.671875,
+              "top": 172.46875,
+              "bottom": 208.46875
+            },
+            {
+              "id": "referenceMenu",
+              "label": "Reference",
+              "left": 76.796875,
+              "right": 178.6875,
+              "top": 208.46875,
+              "bottom": 244.46875
+            },
+            {
+              "id": "settings",
+              "label": "Settings",
+              "left": 76.796875,
+              "right": 162.6875,
+              "top": 244.46875,
+              "bottom": 280.46875
+            }
+          ],
+          "focus": "BODY",
+          "brief": "New patrol\n\nChoose open ocean, scenario setup or training.",
+          "rect": {
+            "left": 76.796875,
+            "right": 756.796875,
+            "top": 328.46875,
+            "bottom": 374.96875
+          },
+          "issues": []
+        },
+        "patrol": {
+          "count": 4,
+          "actions": [
+            {
+              "id": "ocean",
+              "label": "Quick",
+              "left": 76.796875,
+              "right": 141.046875,
+              "top": 136.46875,
+              "bottom": 172.46875
+            },
+            {
+              "id": "planner",
+              "label": "Custom",
+              "left": 76.796875,
+              "right": 157.921875,
+              "top": 172.46875,
+              "bottom": 208.46875
+            },
+            {
+              "id": "training",
+              "label": "Training",
+              "left": 76.796875,
+              "right": 159.75,
+              "top": 208.46875,
+              "bottom": 244.46875
+            },
+            {
+              "id": "titleBack",
+              "label": "Back",
+              "left": 76.796875,
+              "right": 126.84375,
+              "top": 251.046875,
+              "bottom": 285.046875
+            }
+          ],
+          "focus": "ocean",
+          "brief": "Sable · Norwegian Sea\n\nHunt Petrel. Then stay in the East exit for 12 s.\n\nManual helm · Gale · 9 kn · 38 m · Limit 22 min\n\nOpen ocean starts live in exterior view. Space pauses. V opens the chart.",
+          "rect": {
+            "left": 76.796875,
+            "right": 756.796875,
+            "top": 328.46875,
+            "bottom": 419.96875
+          },
+          "issues": []
+        },
+        "training": {
+          "count": 7,
+          "actions": [
+            {
+              "id": "single",
+              "label": "Coastal drill",
+              "left": 76.796875,
+              "right": 190.265625,
+              "top": 136.46875,
+              "bottom": 170.46875
+            },
+            {
+              "id": "quickCrossing",
+              "label": "Convoy crossing",
+              "left": 76.796875,
+              "right": 228.921875,
+              "top": 170.46875,
+              "bottom": 204.46875
+            },
+            {
+              "id": "dispatchDrill",
+              "label": "Dispatch",
+              "left": 76.796875,
+              "right": 166.03125,
+              "top": 204.46875,
+              "bottom": 238.46875
+            },
+            {
+              "id": "crewDrill",
+              "label": "Crew drill",
+              "left": 76.796875,
+              "right": 170.875,
+              "top": 238.46875,
+              "bottom": 272.46875
+            },
+            {
+              "id": "stormDrill",
+              "label": "Gale",
+              "left": 76.796875,
+              "right": 130.84375,
+              "top": 272.46875,
+              "bottom": 306.46875
+            },
+            {
+              "id": "holdDrill",
+              "label": "Repair run",
+              "left": 76.796875,
+              "right": 177.90625,
+              "top": 306.46875,
+              "bottom": 340.46875
+            },
+            {
+              "id": "titleBack",
+              "label": "Back",
+              "left": 76.796875,
+              "right": 126.84375,
+              "top": 347.046875,
+              "bottom": 381.046875
+            }
+          ],
+          "focus": "single",
+          "brief": "Coastal drill\n\nPractice steering toward the East exit. Starts live. Space pauses.",
+          "rect": {
+            "left": 76.796875,
+            "right": 756.796875,
+            "top": 393.046875,
+            "bottom": 439.546875
+          },
+          "issues": []
+        },
+        "campaignMenu": {
+          "count": 5,
+          "actions": [
+            {
+              "id": "campaign",
+              "label": "North Line",
+              "left": 76.796875,
+              "right": 180.671875,
+              "top": 136.46875,
+              "bottom": 170.46875
+            },
+            {
+              "id": "theatre",
+              "label": "Breakwater",
+              "left": 76.796875,
+              "right": 188.703125,
+              "top": 170.46875,
+              "bottom": 204.46875
+            },
+            {
+              "id": "start",
+              "label": "Glass Tide",
+              "left": 76.796875,
+              "right": 178.9375,
+              "top": 204.46875,
+              "bottom": 238.46875
+            },
+            {
+              "id": "brief",
+              "label": "Glass Tide orders",
+              "left": 76.796875,
+              "right": 236.296875,
+              "top": 238.46875,
+              "bottom": 272.46875
+            },
+            {
+              "id": "titleBack",
+              "label": "Back",
+              "left": 76.796875,
+              "right": 126.84375,
+              "top": 279.046875,
+              "bottom": 313.046875
+            }
+          ],
+          "focus": "campaign",
+          "brief": "North Line\n\nChoose a sector and compete for control of the North Line.",
+          "rect": {
+            "left": 76.796875,
+            "right": 756.796875,
+            "top": 328.46875,
+            "bottom": 374.96875
+          },
+          "issues": []
+        },
+        "referenceMenu": {
+          "count": 3,
+          "actions": [
+            {
+              "id": "periods",
+              "label": "Theatres and ships",
+              "left": 76.796875,
+              "right": 248.875,
+              "top": 136.46875,
+              "bottom": 172.46875
+            },
+            {
+              "id": "records",
+              "label": "Service record",
+              "left": 76.796875,
+              "right": 213.265625,
+              "top": 172.46875,
+              "bottom": 208.46875
+            },
+            {
+              "id": "titleBack",
+              "label": "Back",
+              "left": 76.796875,
+              "right": 126.84375,
+              "top": 215.046875,
+              "bottom": 249.046875
+            }
+          ],
+          "focus": "periods",
+          "brief": "Theatres and ships\n\nBrowse historical settings and inspect the ships of each era.",
+          "rect": {
+            "left": 76.796875,
+            "right": 756.796875,
+            "top": 328.46875,
+            "bottom": 374.96875
+          },
+          "issues": []
+        },
+        "manual": {
+          "count": 5,
+          "actions": [
+            {
+              "id": "continueBattle",
+              "label": "Continue",
+              "left": 76.796875,
+              "right": 168.453125,
+              "top": 136.46875,
+              "bottom": 172.46875
+            },
+            {
+              "id": "newPatrol",
+              "label": "New patrol",
+              "left": 76.796875,
+              "right": 182.921875,
+              "top": 172.46875,
+              "bottom": 208.46875
+            },
+            {
+              "id": "campaignMenu",
+              "label": "Campaign",
+              "left": 76.796875,
+              "right": 176.671875,
+              "top": 208.46875,
+              "bottom": 244.46875
+            },
+            {
+              "id": "referenceMenu",
+              "label": "Reference",
+              "left": 76.796875,
+              "right": 178.6875,
+              "top": 244.46875,
+              "bottom": 280.46875
+            },
+            {
+              "id": "settings",
+              "label": "Settings",
+              "left": 76.796875,
+              "right": 162.6875,
+              "top": 280.46875,
+              "bottom": 316.46875
+            }
+          ],
+          "focus": "continueBattle",
+          "brief": "Manual save · Sable · Norwegian Sea · Patrol 03:24 elapsed · 116:36 left\n\nOrders · 036° · Speed 0 kn · Depth 38 m\n\nEast exit selected · Assignment due 22:00\n\nEast closes in 10:06 · Chart paused · Space to resume",
+          "rect": {
+            "left": 76.796875,
+            "right": 756.796875,
+            "top": 328.46875,
+            "bottom": 419.96875
+          },
+          "issues": []
+        },
+        "backup": {
+          "count": 5,
+          "actions": [
+            {
+              "id": "continueBattle",
+              "label": "Continue",
+              "left": 76.796875,
+              "right": 168.453125,
+              "top": 136.46875,
+              "bottom": 172.46875
+            },
+            {
+              "id": "newPatrol",
+              "label": "New patrol",
+              "left": 76.796875,
+              "right": 182.921875,
+              "top": 172.46875,
+              "bottom": 208.46875
+            },
+            {
+              "id": "campaignMenu",
+              "label": "Campaign",
+              "left": 76.796875,
+              "right": 176.671875,
+              "top": 208.46875,
+              "bottom": 244.46875
+            },
+            {
+              "id": "referenceMenu",
+              "label": "Reference",
+              "left": 76.796875,
+              "right": 178.6875,
+              "top": 244.46875,
+              "bottom": 280.46875
+            },
+            {
+              "id": "settings",
+              "label": "Settings",
+              "left": 76.796875,
+              "right": 162.6875,
+              "top": 280.46875,
+              "bottom": 316.46875
+            }
+          ],
+          "focus": "continueBattle",
+          "brief": "Backup · Sable · Norwegian Sea · Patrol 03:24 elapsed · 116:36 left\n\nOrders · 036° · Speed 0 kn · Depth 38 m\n\nEast exit selected · Assignment due 22:00\n\nEast closes in 10:06 · Chart paused · Space to resume",
+          "rect": {
+            "left": 76.796875,
+            "right": 756.796875,
+            "top": 328.46875,
+            "bottom": 419.96875
+          },
+          "issues": []
+        },
+        "corrupt": {
+          "count": 5,
+          "actions": [
+            {
+              "id": "continueBattle",
+              "label": "Battle save unavailable",
+              "left": 76.796875,
+              "right": 281.546875,
+              "top": 136.46875,
+              "bottom": 172.46875
+            },
+            {
+              "id": "newPatrol",
+              "label": "New patrol",
+              "left": 76.796875,
+              "right": 182.921875,
+              "top": 172.46875,
+              "bottom": 208.46875
+            },
+            {
+              "id": "campaignMenu",
+              "label": "Campaign",
+              "left": 76.796875,
+              "right": 176.671875,
+              "top": 208.46875,
+              "bottom": 244.46875
+            },
+            {
+              "id": "referenceMenu",
+              "label": "Reference",
+              "left": 76.796875,
+              "right": 178.6875,
+              "top": 244.46875,
+              "bottom": 280.46875
+            },
+            {
+              "id": "settings",
+              "label": "Settings",
+              "left": 76.796875,
+              "right": 162.6875,
+              "top": 280.46875,
+              "bottom": 316.46875
+            }
+          ],
+          "focus": "continueBattle",
+          "brief": "Battle save unavailable\n\nCheckpoint data is damaged. Review recovery details.",
+          "rect": {
+            "left": 76.796875,
+            "right": 756.796875,
+            "top": 328.46875,
+            "bottom": 374.96875
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "width": 1152,
+      "height": 720,
+      "scale": 120,
+      "stages": {
+        "fresh": {
+          "count": 4,
+          "actions": [
+            {
+              "id": "newPatrol",
+              "label": "New patrol",
+              "left": 92.15625,
+              "right": 210.765625,
+              "top": 231.390625,
+              "bottom": 274.578125
+            },
+            {
+              "id": "campaignMenu",
+              "label": "Campaign",
+              "left": 92.15625,
+              "right": 203.796875,
+              "top": 274.578125,
+              "bottom": 317.765625
+            },
+            {
+              "id": "referenceMenu",
+              "label": "Reference",
+              "left": 92.15625,
+              "right": 206.03125,
+              "top": 317.765625,
+              "bottom": 360.953125
+            },
+            {
+              "id": "settings",
+              "label": "Settings",
+              "left": 92.15625,
+              "right": 188.15625,
+              "top": 360.953125,
+              "bottom": 404.140625
+            }
+          ],
+          "focus": "BODY",
+          "brief": "New patrol\n\nChoose open ocean, scenario setup or training.",
+          "rect": {
+            "left": 92.15625,
+            "right": 852.46875,
+            "top": 468.984375,
+            "bottom": 516.09375
+          },
+          "issues": []
+        },
+        "patrol": {
+          "count": 4,
+          "actions": [
+            {
+              "id": "ocean",
+              "label": "Quick",
+              "left": 92.15625,
+              "right": 163.96875,
+              "top": 231.390625,
+              "bottom": 274.578125
+            },
+            {
+              "id": "planner",
+              "label": "Custom",
+              "left": 92.15625,
+              "right": 182.828125,
+              "top": 274.578125,
+              "bottom": 317.765625
+            },
+            {
+              "id": "training",
+              "label": "Training",
+              "left": 92.15625,
+              "right": 184.859375,
+              "top": 317.765625,
+              "bottom": 360.953125
+            },
+            {
+              "id": "titleBack",
+              "label": "Back",
+              "left": 92.15625,
+              "right": 148.109375,
+              "top": 368.296875,
+              "bottom": 405.015625
+            }
+          ],
+          "focus": "ocean",
+          "brief": "Sable · Norwegian Sea\n\nHunt Petrel. Then stay in the East exit for 12 s.\n\nManual helm · Gale · 9 kn · 38 m · Limit 22 min\n\nOpen ocean starts live in exterior view. Space pauses. V opens the chart.",
+          "rect": {
+            "left": 92.15625,
+            "right": 852.46875,
+            "top": 468.984375,
+            "bottom": 561.6875
+          },
+          "issues": []
+        },
+        "training": {
+          "count": 7,
+          "actions": [
+            {
+              "id": "single",
+              "label": "Coastal drill",
+              "left": 92.15625,
+              "right": 218.96875,
+              "top": 231.390625,
+              "bottom": 268.109375
+            },
+            {
+              "id": "quickCrossing",
+              "label": "Convoy crossing",
+              "left": 92.15625,
+              "right": 262.171875,
+              "top": 268.109375,
+              "bottom": 304.828125
+            },
+            {
+              "id": "dispatchDrill",
+              "label": "Dispatch",
+              "left": 92.15625,
+              "right": 191.890625,
+              "top": 304.828125,
+              "bottom": 341.546875
+            },
+            {
+              "id": "crewDrill",
+              "label": "Crew drill",
+              "left": 92.15625,
+              "right": 197.3125,
+              "top": 341.546875,
+              "bottom": 378.265625
+            },
+            {
+              "id": "stormDrill",
+              "label": "Gale",
+              "left": 92.15625,
+              "right": 152.5625,
+              "top": 378.265625,
+              "bottom": 414.984375
+            },
+            {
+              "id": "holdDrill",
+              "label": "Repair run",
+              "left": 92.15625,
+              "right": 205.15625,
+              "top": 414.984375,
+              "bottom": 451.703125
+            },
+            {
+              "id": "titleBack",
+              "label": "Back",
+              "left": 92.15625,
+              "right": 148.109375,
+              "top": 459.046875,
+              "bottom": 495.765625
+            }
+          ],
+          "focus": "single",
+          "brief": "Coastal drill\n\nPractice steering toward the East exit. Starts live. Space pauses.",
+          "rect": {
+            "left": 92.15625,
+            "right": 852.46875,
+            "top": 517.359375,
+            "bottom": 564.46875
+          },
+          "issues": []
+        },
+        "campaignMenu": {
+          "count": 5,
+          "actions": [
+            {
+              "id": "campaign",
+              "label": "North Line",
+              "left": 92.15625,
+              "right": 208.25,
+              "top": 231.390625,
+              "bottom": 268.109375
+            },
+            {
+              "id": "theatre",
+              "label": "Breakwater",
+              "left": 92.15625,
+              "right": 217.21875,
+              "top": 268.109375,
+              "bottom": 304.828125
+            },
+            {
+              "id": "start",
+              "label": "Glass Tide",
+              "left": 92.15625,
+              "right": 206.3125,
+              "top": 304.828125,
+              "bottom": 341.546875
+            },
+            {
+              "id": "brief",
+              "label": "Glass Tide orders",
+              "left": 92.15625,
+              "right": 270.421875,
+              "top": 341.546875,
+              "bottom": 378.265625
+            },
+            {
+              "id": "titleBack",
+              "label": "Back",
+              "left": 92.15625,
+              "right": 148.109375,
+              "top": 385.609375,
+              "bottom": 422.328125
+            }
+          ],
+          "focus": "campaign",
+          "brief": "North Line\n\nChoose a sector and compete for control of the North Line.",
+          "rect": {
+            "left": 92.15625,
+            "right": 852.46875,
+            "top": 468.984375,
+            "bottom": 516.09375
+          },
+          "issues": []
+        },
+        "referenceMenu": {
+          "count": 3,
+          "actions": [
+            {
+              "id": "periods",
+              "label": "Theatres and ships",
+              "left": 92.15625,
+              "right": 284.484375,
+              "top": 231.390625,
+              "bottom": 274.578125
+            },
+            {
+              "id": "records",
+              "label": "Service record",
+              "left": 92.15625,
+              "right": 244.671875,
+              "top": 274.578125,
+              "bottom": 317.765625
+            },
+            {
+              "id": "titleBack",
+              "label": "Back",
+              "left": 92.15625,
+              "right": 148.109375,
+              "top": 325.109375,
+              "bottom": 361.828125
+            }
+          ],
+          "focus": "periods",
+          "brief": "Theatres and ships\n\nBrowse historical settings and inspect the ships of each era.",
+          "rect": {
+            "left": 92.15625,
+            "right": 852.46875,
+            "top": 468.984375,
+            "bottom": 516.09375
+          },
+          "issues": []
+        },
+        "manual": {
+          "count": 5,
+          "actions": [
+            {
+              "id": "continueBattle",
+              "label": "Continue",
+              "left": 92.15625,
+              "right": 194.59375,
+              "top": 231.390625,
+              "bottom": 274.59375
+            },
+            {
+              "id": "newPatrol",
+              "label": "New patrol",
+              "left": 92.15625,
+              "right": 210.765625,
+              "top": 274.59375,
+              "bottom": 317.78125
+            },
+            {
+              "id": "campaignMenu",
+              "label": "Campaign",
+              "left": 92.15625,
+              "right": 203.796875,
+              "top": 317.78125,
+              "bottom": 360.96875
+            },
+            {
+              "id": "referenceMenu",
+              "label": "Reference",
+              "left": 92.15625,
+              "right": 206.03125,
+              "top": 360.96875,
+              "bottom": 404.15625
+            },
+            {
+              "id": "settings",
+              "label": "Settings",
+              "left": 92.15625,
+              "right": 188.15625,
+              "top": 404.15625,
+              "bottom": 447.34375
+            }
+          ],
+          "focus": "continueBattle",
+          "brief": "Manual save · Sable · Norwegian Sea · Patrol 03:24 elapsed · 116:36 left\n\nOrders · 036° · Speed 0 kn · Depth 38 m\n\nEast exit selected · Assignment due 22:00\n\nEast closes in 10:06 · Chart paused · Space to resume",
+          "rect": {
+            "left": 92.15625,
+            "right": 852.46875,
+            "top": 468.984375,
+            "bottom": 561.6875
+          },
+          "issues": []
+        },
+        "backup": {
+          "count": 5,
+          "actions": [
+            {
+              "id": "continueBattle",
+              "label": "Continue",
+              "left": 92.15625,
+              "right": 194.59375,
+              "top": 231.390625,
+              "bottom": 274.59375
+            },
+            {
+              "id": "newPatrol",
+              "label": "New patrol",
+              "left": 92.15625,
+              "right": 210.765625,
+              "top": 274.59375,
+              "bottom": 317.78125
+            },
+            {
+              "id": "campaignMenu",
+              "label": "Campaign",
+              "left": 92.15625,
+              "right": 203.796875,
+              "top": 317.78125,
+              "bottom": 360.96875
+            },
+            {
+              "id": "referenceMenu",
+              "label": "Reference",
+              "left": 92.15625,
+              "right": 206.03125,
+              "top": 360.96875,
+              "bottom": 404.15625
+            },
+            {
+              "id": "settings",
+              "label": "Settings",
+              "left": 92.15625,
+              "right": 188.15625,
+              "top": 404.15625,
+              "bottom": 447.34375
+            }
+          ],
+          "focus": "continueBattle",
+          "brief": "Backup · Sable · Norwegian Sea · Patrol 03:24 elapsed · 116:36 left\n\nOrders · 036° · Speed 0 kn · Depth 38 m\n\nEast exit selected · Assignment due 22:00\n\nEast closes in 10:06 · Chart paused · Space to resume",
+          "rect": {
+            "left": 92.15625,
+            "right": 852.46875,
+            "top": 468.984375,
+            "bottom": 561.6875
+          },
+          "issues": []
+        },
+        "corrupt": {
+          "count": 5,
+          "actions": [
+            {
+              "id": "continueBattle",
+              "label": "Battle save unavailable",
+              "left": 92.15625,
+              "right": 321,
+              "top": 231.390625,
+              "bottom": 274.59375
+            },
+            {
+              "id": "newPatrol",
+              "label": "New patrol",
+              "left": 92.15625,
+              "right": 210.765625,
+              "top": 274.59375,
+              "bottom": 317.78125
+            },
+            {
+              "id": "campaignMenu",
+              "label": "Campaign",
+              "left": 92.15625,
+              "right": 203.796875,
+              "top": 317.78125,
+              "bottom": 360.96875
+            },
+            {
+              "id": "referenceMenu",
+              "label": "Reference",
+              "left": 92.15625,
+              "right": 206.03125,
+              "top": 360.96875,
+              "bottom": 404.15625
+            },
+            {
+              "id": "settings",
+              "label": "Settings",
+              "left": 92.15625,
+              "right": 188.15625,
+              "top": 404.15625,
+              "bottom": 447.34375
+            }
+          ],
+          "focus": "continueBattle",
+          "brief": "Battle save unavailable\n\nCheckpoint data is damaged. Review recovery details.",
+          "rect": {
+            "left": 92.15625,
+            "right": 852.46875,
+            "top": 468.984375,
+            "bottom": 516.09375
+          },
+          "issues": []
+        }
+      }
+    }
+  ],
+  "losses": [],
+  "errors": [],
+  "passed": true
+}
