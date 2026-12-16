@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {placeLabels,groupMarkers} from './chart-labels.js'
+import {placeLabels,groupMarkers,paintLabels} from './chart-labels.js'
 
 const box=(x,y)=>({left:x-18,right:x+18,top:y-18,bottom:y+18})
 const overlaps=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top
@@ -174,4 +174,26 @@ test('avoid a visible crossing but ignore the gap under a symbol',()=>{
     place(x,12,slot)
     assert.deepEqual(slot,{dx:51,dy:0})
   }
+})
+
+test('a crossing can use the top edge while a panel or heading tick blocks that route',()=>{
+  function draw(heading,obstacle){
+    const lines=[],items=[
+      {x:268,y:276,slot:{dx:27,dy:96}},
+      {x:301,y:246,slot:{dx:-254,dy:72}}
+    ]
+    for(const item of items)Object.assign(item,{hit:{},lines:[['name','14px monospace']]})
+    const blocks=items.map(({x,y})=>({...box(x,y),marker:{x,y,heading}}))
+    if(obstacle)blocks.push(obstacle)
+    const c={save(){},restore(){},strokeText(){},fillText(){},beginPath(){},stroke(){},moveTo(){},
+      measureText:()=>({width:227}),lineTo(x,y){lines.push([x,y])}}
+    paintLabels(c,items,blocks,760,460)
+    assert.deepEqual(items.map(i=>[i.hit.l,i.hit.ly]),[[295,372],[47,318]])
+    return lines[1]
+  }
+  const clear=draw()
+  assert.ok(clear[0]<200&&clear[1]===304)
+  const blocked=draw(undefined,{left:230,top:230,right:250,bottom:300,opaque:true})
+  assert.ok(blocked[0]>274)
+  assert.deepEqual(draw(0),blocked)
 })

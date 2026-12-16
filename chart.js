@@ -638,8 +638,8 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     }
     if((wp||members?.length)&&!layout)occupiedText=[]
     const notes=[],blocks=hud.slice()
-    function reserve(x,y,rx,ry=rx){
-      blocks.push({left:x-rx,right:x+rx,top:y-ry,bottom:y+ry})
+    function reserve(x,y,rx,ry=rx,marker){
+      blocks.push({left:x-rx,right:x+rx,top:y-ry,bottom:y+ry,marker})
     }
     function note(priority,x,y,text,font,color,options){
       notes.push({priority,x,y,color,lines:[[text,font]],...options})
@@ -1073,7 +1073,9 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
         const range=selected&&bluewater&&!compact&&!hull?' · '+(Math.hypot(v.x-s.x,v.y-s.y)/1000).toFixed(1)+' km':''
         const tag=callout+(hull?' · '+unit.length+' m':s.battle.withdrawnAt==null&&v.id===s.battle.assigned?' ◆':'')+range
         hits.push(hit)
-        reserve(a,b,Math.max(19,dx),Math.max(19,dy))
+        // Only ordinary glyphs have padding that a leader can pass through.
+        const marker=selected||hull?undefined:{x:a,y:b,heading:v.kind==='site'?undefined:v.heading}
+        reserve(a,b,Math.max(19,dx),Math.max(19,dy),marker)
         let slot
         if(!draft?.goal&&!savedChart&&!physical){
           slot=captionSlots.get(v)

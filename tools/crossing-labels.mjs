@@ -37,7 +37,7 @@ try{
       const faces=await document.fonts.load(font,'KITE')
       if(!faces.length)throw Error('IBM Plex Mono unavailable')
       const names=['KITE 7','GREY TERN','ELDER','NORTH SOUND','WEST STAR','JUNIPER','MARSH LIGHT','SKYLARK']
-      const summary={travel:0,moves:0,leaderFrames:0,crossings:{},worstLength:0,scale,messages,font,widths:{},missing:0,selectedMissing:0,markerMoves:0,
+      const summary={geometry:[],endTravel:0,endJump:0,rerouted:0,extraLength:0,maxExtra:0,travel:0,moves:0,leaderFrames:0,crossings:{},worstLength:0,scale,messages,font,widths:{},missing:0,selectedMissing:0,markerMoves:0,
         leaderPairs:0,leaderPairFrames:0,westStarPairs:0,leaderPairCounts:{},
         overlaps:0,inkOverlaps:0,hitOverlaps:0,sideFlips:0,selectedFlips:0,slotJumps:0,worstMissing:0,frames:[]}
       const overlap=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom
@@ -51,13 +51,26 @@ try{
         }
         return side(a,b,c)*side(a,b,d)<=0&&side(c,d,a)*side(c,d,b)<=0
       }
+      // Record the painted line once, ignoring the thicker outline.
+      const segments=[]
+      let a,b
+      for(const method of ['moveTo','lineTo','stroke']){
+        const draw=c[method].bind(c)
+        c[method]=(...args)=>{
+          if(method==='moveTo')a=args
+          if(method==='lineTo')b=args
+          if(method==='stroke'&&c.lineWidth<=1.5)segments.push({a,b})
+          return draw(...args)
+        }
+      }
+      const ends=new Map()
       const slots=names.map(()=>({}))
       let previous=new Map()
       for(let frame=0;frame<=60;frame++){
         const d=(frame-30)*4
         const marks=[[380+d,220+d/2],[380-d,220+d/2],[305,168],[451,167],[282,236],[474,240],[329,295],[433,296]]
         if(drift)marks[4]=[282+frame/3,236+frame/6]
-        const blocks=marks.map(([x,y])=>({left:x-19,right:x+19,top:y-19,bottom:y+19}))
+        const blocks=marks.map(([x,y],i)=>({marker:i?{x,y}:undefined,left:x-19,right:x+19,top:y-19,bottom:y+19}))
         const count=messages?Math.floor(frame/10):0
         for(let i=0;i<Math.min(5,count);i++)blocks.push({left:526,right:752,top:68+i*38,bottom:102+i*38,opaque:true})
         const items=marks.map(([x,y],id)=>({id,x,y,slot:slots[id],hit:{x,y},side:x<w/2?-1:1,
@@ -71,6 +84,7 @@ try{
           c.beginPath();c.arc(item.x,item.y,item.id?4:8,0,2*Math.PI);c.fill()
         }
         // As on the main chart, each contact keeps its slot at fixed zoom.
+        segments.length=0
         paintLabels(c,items,blocks,w,h)
         const row={frame,missing:[],flips:[],jumps:[],leaderPairs:[],overlaps:0,inkOverlaps:0,hitOverlaps:0}
         const current=new Map(),labels=[],ink=[],hits=[]
@@ -109,16 +123,31 @@ try{
           current.set(id,{dx,dy})
         }
         // Measure each visible segment independently of the placement score.
-        // The single-line painter starts 12 px from the marker and stops 3 px short.
+        summary.geometry.push([marks,labels,hits])
         const leaders=[]
         for(const [i,box] of labels.entries()){
-          const id=ink[i].id,[x,y]=marks[id]
-          const dx=Math.max(box.left,Math.min(box.right,x))-x
-          const dy=Math.max(box.top,Math.min(box.bottom,y))-y
-          const length=Math.hypot(dx,dy)
-          if(length<=17)continue
-          const point=t=>[x+t*dx/length,y+t*dy/length]
-          const leader={id,a:point(12),b:point(length-3)}
+          const id=ink[i].id,[mx,my]=marks[id]
+          const direct=Math.hypot(Math.max(box.left,Math.min(box.right,mx))-mx,
+            Math.max(box.top,Math.min(box.bottom,my))-my)-15
+          if(direct<=2)continue
+          const {a,b}=segments[leaders.length]
+          const [x,y]=a,dx=b[0]-x,dy=b[1]-y,length=Math.hypot(dx,dy)
+          if(Math.abs(Math.hypot(x-mx,y-my)-12)>.01)throw Error('Unexpected leader origin')
+          const last=ends.get(id)
+          if(last){
+            const jump=Math.hypot(b[0]-last[0],b[1]-last[1])
+            summary.endTravel+=jump
+            summary.endJump=Math.max(summary.endJump,jump)
+          }
+          ends.set(id,b)
+          if(Math.abs(length-direct)>.01){
+            summary.rerouted++
+            summary.extraLength+=length-direct
+            summary.maxExtra=Math.max(summary.maxExtra,length-direct)
+            row.routes??=[]
+            row.routes.push({name:names[id],a,b,extra:length-direct})
+          }
+          const leader={id,a,b}
           for(const previous of leaders){
             if(!intersects(previous,leader))continue
             const pair=[names[previous.id],names[id]].sort()
@@ -131,7 +160,7 @@ try{
           for(const b of ink){
             if(b.id===id)continue
             let inside=0
-            for(let t=12;t<length-3;t+=.25){
+            for(let t=0;t<length;t+=.25){
               const u=x+t*dx/length,v=y+t*dy/length
               if(u>b.left&&u<b.right&&v>b.top&&v<b.bottom)inside+=.25
             }
@@ -143,6 +172,7 @@ try{
             row.crossings.push([pair,inside])
           }
         }
+        if(segments.length!==leaders.length)throw Error('Leader count changed')
         if(row.crossings)summary.leaderFrames++
         summary.leaderPairs+=row.leaderPairs.length
         if(row.leaderPairs.length)summary.leaderPairFrames++
@@ -154,11 +184,14 @@ try{
         for(const key of ['overlaps','inkOverlaps','hitOverlaps'])summary[key]+=row[key]
         summary.frames.push(row)
         if(frame===57&&messages&&scale===1.25)summary.late=canvas.toDataURL()
+        if(frame===58&&messages&&scale===1.5)summary.west=canvas.toDataURL()
         if(frame===30)summary.crossing=canvas.toDataURL()
       }
       return summary
     },{scale,messages,drift})
-    const {crossing,late,frames,widths,...totals}=run
+    const {crossing,late,west,frames,widths,geometry,...totals}=run
+    totals.geometryHash=createHash('sha256').update(JSON.stringify(geometry)).digest('hex')
+    if(west)await writeFile(out+'/west.png',Buffer.from(west.split(',')[1],'base64'))
     if(late)await writeFile(out+'/messages-125-late.png',Buffer.from(late.split(',')[1],'base64'))
     await writeFile(out+'/'+(messages?'messages':'control')+'-'+scale*100+'.png',Buffer.from(crossing.split(',')[1],'base64'))
     report.runs.push({...totals,widths,frames})
@@ -173,6 +206,8 @@ try{
     for(const run of report.runs){
       const old=previous.runs.find(r=>r.scale===run.scale&&r.messages===run.messages)
       assert.equal(run.leaderFrames,0)
+      assert.equal(run.westStarPairs,0)
+      assert.ok(run.maxExtra<=125)
       const limit=limits.find(r=>r.scale===run.scale&&r.messages===run.messages)
       // Repeated small shifts never reach the 20px jump counter.
       for(const key of ['leaderPairs','westStarPairs','moves','sideFlips','slotJumps'])
