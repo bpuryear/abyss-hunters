@@ -1,5 +1,7 @@
 # Four eras at sea
 
+This records the first 38 vessels. [Wave 2](WAVE_TWO.md) adds 25 more crossings and a closer Photo view for those ships.
+
 [Scale #3](https://github.com/bpuryear/abyss-hunters/issues/3) · [comparisons #8](https://github.com/bpuryear/abyss-hunters/issues/8) · [register #199](https://github.com/bpuryear/abyss-hunters/pull/199) · [first twelve #203](https://github.com/bpuryear/abyss-hunters/pull/203)
 
 ![All 38 vessels at equal scale](evidence/eras/lineup.jpg)
