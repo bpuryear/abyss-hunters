@@ -215,8 +215,13 @@ export function paintLabels(c,items,blocks,w,h){
     const {color}=item
     const outlined=item.outlineLeader||line.outlined
     c.beginPath()
-    c.moveTo(line.x,line.y)
-    c.lineTo(line.endX,line.endY)
+    const dx=line.endX-line.x,dy=line.endY-line.y
+    const length=Math.hypot(dx,dy)
+    // Leave air at both ends of a fork without moving the caption or its hit
+    // area. Even a short tick retains at least three quarters of its length.
+    const trim=Math.min(.15,6/length),inset=Math.min(.1,2/length)
+    c.moveTo(line.x+dx*inset,line.y+dy*inset)
+    c.lineTo(line.endX-dx*trim,line.endY-dy*trim)
     if(outlined){
       c.lineWidth=3.5
       c.strokeStyle='#081619'

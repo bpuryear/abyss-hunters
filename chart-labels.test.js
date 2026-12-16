@@ -192,7 +192,9 @@ test('a crossing can use the top edge while a panel or heading tick blocks that 
     return lines[1]
   }
   const clear=draw()
-  assert.ok(clear[0]<200&&clear[1]===304)
+  // Extend the six-pixel paint gap to recover the original top-edge anchor.
+  const length=Math.hypot(clear[0]-301,clear[1]-246)
+  assert.ok(clear[0]<200&&Math.abs(clear[1]+6*(clear[1]-246)/length-304)<1e-6)
   const blocked=draw(undefined,{left:230,top:230,right:250,bottom:300,opaque:true})
   assert.ok(blocked[0]>274)
   assert.deepEqual(draw(0),blocked)

@@ -1,0 +1,3674 @@
+{
+  "prev": {
+    "fixed": {
+      "description": "Synthetic fixed zoom. Frames 0–60, selected vessel crosses the second at frame 30. Five message rectangles accumulate at frames 10–50. Control has none. No gameplay or human input.",
+      "westStar": "Fixed at (282,236)",
+      "leaderMethod": "Unordered pairs of trimmed leader centerlines per frame. Includes endpoint touches and collinear overlap. Nonintersecting gaps under 1 CSS px counted separately. Ignores stroke thickness.",
+      "viewport": {
+        "width": 760,
+        "height": 460
+      },
+      "browser": "156.0.8078.79",
+      "sha256": "38f959decf3b79c69a396cbd6c1aef1f8e62402bf53e88a405fa7809228f8fa9",
+      "runs": [
+        {
+          "nearPairs": 3,
+          "excursions": 0,
+          "endTravel": 881.8645804721288,
+          "endJump": 75.01417558787813,
+          "rerouted": 0,
+          "extraLength": 0,
+          "maxExtra": 0,
+          "travel": 714.1479525428564,
+          "moves": 61,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1,
+          "messages": false,
+          "font": "500 14px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 31,
+          "leaderPairFrames": 25,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 4,
+          "worstMissing": 0,
+          "geometryHash": "36da85b923ac0372d25bccfe46271d1af84b7149814c578cc6910e7b3d563f81"
+        },
+        {
+          "nearPairs": 3,
+          "excursions": 0,
+          "endTravel": 881.8645804721288,
+          "endJump": 75.01417558787813,
+          "rerouted": 0,
+          "extraLength": 0,
+          "maxExtra": 0,
+          "travel": 714.1479525428564,
+          "moves": 61,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1.25,
+          "messages": false,
+          "font": "500 17.5px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 31,
+          "leaderPairFrames": 25,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 4,
+          "worstMissing": 0,
+          "geometryHash": "79af55f8ddb4c5a5fd091e195d0f9122dcccf511644ff5f846ce1df117b6b003"
+        },
+        {
+          "nearPairs": 3,
+          "excursions": 0,
+          "endTravel": 927.4313923193098,
+          "endJump": 75.01417558787813,
+          "rerouted": 0,
+          "extraLength": 0,
+          "maxExtra": 0,
+          "travel": 750.1479525428564,
+          "moves": 64,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1.5,
+          "messages": false,
+          "font": "500 21px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 31,
+          "leaderPairFrames": 25,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 4,
+          "worstMissing": 0,
+          "geometryHash": "d1a429a2fd8fe901e8364fa500106f1c559a9747710e01148b279781c04fdce3"
+        },
+        {
+          "nearPairs": 3,
+          "excursions": 0,
+          "endTravel": 1438.3108742456443,
+          "endJump": 216.71484808969197,
+          "rerouted": 0,
+          "extraLength": 0,
+          "maxExtra": 0,
+          "travel": 1241.1818991535135,
+          "moves": 64,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1,
+          "messages": true,
+          "font": "500 14px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 22,
+          "leaderPairFrames": 17,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 10,
+          "worstMissing": 0,
+          "geometryHash": "e2d91376978d80c5abbc6361537d2102b151da49859732fabf3663610220b16e"
+        },
+        {
+          "nearPairs": 3,
+          "excursions": 0,
+          "endTravel": 1449.906075035343,
+          "endJump": 244.4175824781158,
+          "rerouted": 0,
+          "extraLength": 0,
+          "maxExtra": 0,
+          "travel": 1252.6066129175276,
+          "moves": 64,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1.25,
+          "messages": true,
+          "font": "500 17.5px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 22,
+          "leaderPairFrames": 17,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 9,
+          "worstMissing": 0,
+          "geometryHash": "571c9170a93984477cb46436ccb3b86af58e335ccd944fdeff58fa2e213d1693",
+          "trace": [
+            {
+              "frame": 45,
+              "marshGap": 16.34146778079525,
+              "previous": {
+                "id": 1,
+                "a": [
+                  323.5944572715395,
+                  261.44901205008875
+                ],
+                "b": [
+                  346.1013856821151,
+                  333.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  305,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 46,
+              "marshGap": 11.926054218842426,
+              "previous": {
+                "id": 1,
+                "a": [
+                  319.5944572715395,
+                  263.44901205008875
+                ],
+                "b": [
+                  342.1013856821151,
+                  335.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  305,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 47,
+              "marshGap": 7.510640656889603,
+              "previous": {
+                "id": 1,
+                "a": [
+                  315.5944572715395,
+                  265.44901205008875
+                ],
+                "b": [
+                  338.1013856821151,
+                  337.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  305,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 48,
+              "marshGap": 3.09522709493678,
+              "previous": {
+                "id": 1,
+                "a": [
+                  311.5944572715395,
+                  267.44901205008875
+                ],
+                "b": [
+                  334.1013856821151,
+                  339.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  305,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 49,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  307.5944572715395,
+                  269.44901205008875
+                ],
+                "b": [
+                  330.1013856821151,
+                  341.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  305,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 50,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  303.5944572715395,
+                  271.44901205008875
+                ],
+                "b": [
+                  326.1013856821151,
+                  343.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  305,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 51,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  299.5944572715395,
+                  273.44901205008875
+                ],
+                "b": [
+                  322.1013856821151,
+                  345.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  299,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 52,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  295.5944572715395,
+                  275.44901205008875
+                ],
+                "b": [
+                  318.1013856821151,
+                  347.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  293,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 53,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  291.5944572715395,
+                  277.44901205008875
+                ],
+                "b": [
+                  314.1013856821151,
+                  349.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  293,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 54,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  287.5944572715395,
+                  279.44901205008875
+                ],
+                "b": [
+                  310.1013856821151,
+                  351.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  287,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 55,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  283.5944572715395,
+                  281.44901205008875
+                ],
+                "b": [
+                  306.1013856821151,
+                  353.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  281,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 56,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  279.5944572715395,
+                  283.44901205008875
+                ],
+                "b": [
+                  302.1013856821151,
+                  355.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317.0092165912215,
+                  295.4702268003443
+                ],
+                "b": [
+                  280.9976958521946,
+                  296.8824432999139
+                ]
+              }
+            },
+            {
+              "frame": 57,
+              "marshGap": 0.004832848586434521,
+              "previous": {
+                "id": 1,
+                "a": [
+                  275.5944572715395,
+                  285.44901205008875
+                ],
+                "b": [
+                  298.1013856821151,
+                  357.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317.1449656833413,
+                  296.8596132261425
+                ],
+                "b": [
+                  280.9637585791647,
+                  302.53509669346437
+                ]
+              }
+            },
+            {
+              "frame": 58,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  271.5944572715395,
+                  287.44901205008875
+                ],
+                "b": [
+                  294.1013856821151,
+                  359.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317.11647227417785,
+                  296.66786354046627
+                ],
+                "b": [
+                  274.97088193145555,
+                  302.58303411488345
+                ]
+              }
+            },
+            {
+              "frame": 59,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  267.5944572715395,
+                  289.44901205008875
+                ],
+                "b": [
+                  290.1013856821151,
+                  361.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317.0955952493564,
+                  296.51167044452615
+                ],
+                "b": [
+                  268.9761011876609,
+                  302.6220823888685
+                ]
+              }
+            },
+            {
+              "frame": 60,
+              "marshGap": 0.026932121335127113,
+              "previous": {
+                "id": 1,
+                "a": [
+                  263.5944572715395,
+                  291.44901205008875
+                ],
+                "b": [
+                  286.1013856821151,
+                  363.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317.2857552777926,
+                  297.6031654938239
+                ],
+                "b": [
+                  268.92856118055187,
+                  308.34920862654405
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "nearPairs": 1,
+          "excursions": 0,
+          "endTravel": 1567.1989228072177,
+          "endJump": 238.921049907923,
+          "rerouted": 0,
+          "extraLength": 0,
+          "maxExtra": 0,
+          "travel": 1386.2142566221632,
+          "moves": 61,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1.5,
+          "messages": true,
+          "font": "500 21px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 20,
+          "leaderPairFrames": 17,
+          "westStarPairs": 1,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 9,
+          "worstMissing": 0,
+          "geometryHash": "075ed8fbcf5691f13213f39ff3cd126e411e9909187e17b0f8a086e124bcf399"
+        }
+      ]
+    },
+    "drift": {
+      "description": "Synthetic fixed zoom. Frames 0–60, selected vessel crosses the second at frame 30. Five message rectangles accumulate at frames 10–50. Control has none. No gameplay or human input.",
+      "westStar": "Moves from (282,236) to (302,246) over 60 intervals in CSS pixels",
+      "leaderMethod": "Unordered pairs of trimmed leader centerlines per frame. Includes endpoint touches and collinear overlap. Nonintersecting gaps under 1 CSS px counted separately. Ignores stroke thickness.",
+      "viewport": {
+        "width": 760,
+        "height": 460
+      },
+      "browser": "156.0.8078.79",
+      "sha256": "38f959decf3b79c69a396cbd6c1aef1f8e62402bf53e88a405fa7809228f8fa9",
+      "runs": [
+        {
+          "nearPairs": 1,
+          "excursions": 0,
+          "endTravel": 990.7281826371418,
+          "endJump": 111.1113540990662,
+          "rerouted": 0,
+          "extraLength": 0,
+          "maxExtra": 0,
+          "travel": 783.459177214615,
+          "moves": 68,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1,
+          "messages": false,
+          "font": "500 14px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 29,
+          "leaderPairFrames": 28,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 4,
+          "worstMissing": 0,
+          "geometryHash": "f4c80752fc6089e52f50c9c6e29322cc8c746c408201a03884e19046a6e9152d"
+        },
+        {
+          "nearPairs": 1,
+          "excursions": 0,
+          "endTravel": 990.7281826371418,
+          "endJump": 111.1113540990662,
+          "rerouted": 0,
+          "extraLength": 0,
+          "maxExtra": 0,
+          "travel": 783.459177214615,
+          "moves": 68,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1.25,
+          "messages": false,
+          "font": "500 17.5px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 29,
+          "leaderPairFrames": 28,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 4,
+          "worstMissing": 0,
+          "geometryHash": "eddd52beba84c8b0597aadbe66b9839160de7e08a81ccd5f87d32010f353279b"
+        },
+        {
+          "nearPairs": 2,
+          "excursions": 0,
+          "endTravel": 1269.6033530802092,
+          "endJump": 192.9766077877027,
+          "rerouted": 0,
+          "extraLength": 0,
+          "maxExtra": 0,
+          "travel": 1304.0497477308627,
+          "moves": 68,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1.5,
+          "messages": false,
+          "font": "500 21px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 33,
+          "leaderPairFrames": 28,
+          "westStarPairs": 4,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 1,
+          "selectedFlips": 0,
+          "slotJumps": 5,
+          "worstMissing": 0,
+          "geometryHash": "abf1926b0f22f3af15765a0453ac844b0325d7c61be49b369245a58924db7386"
+        },
+        {
+          "nearPairs": 1,
+          "excursions": 0,
+          "endTravel": 1648.6421127808019,
+          "endJump": 169.7034759443527,
+          "rerouted": 0,
+          "extraLength": 0,
+          "maxExtra": 0,
+          "travel": 1561.70116084028,
+          "moves": 74,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1,
+          "messages": true,
+          "font": "500 14px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 25,
+          "leaderPairFrames": 21,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 1,
+          "selectedFlips": 0,
+          "slotJumps": 11,
+          "worstMissing": 0,
+          "geometryHash": "47d1ab028ca7894760972297d4a8c67425a8aa21d630106992acaf5c6a0025f4"
+        },
+        {
+          "nearPairs": 3,
+          "excursions": 0,
+          "endTravel": 1170.2107512935456,
+          "endJump": 121.85666577399356,
+          "rerouted": 0,
+          "extraLength": 0,
+          "maxExtra": 0,
+          "travel": 960.3003975307898,
+          "moves": 68,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1.25,
+          "messages": true,
+          "font": "500 17.5px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 19,
+          "leaderPairFrames": 18,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 6,
+          "worstMissing": 0,
+          "geometryHash": "efc55166119b1e80b6d666b96976174d6717dbf8427d05d8675fc0da60a430c9",
+          "trace": [
+            {
+              "frame": 45,
+              "marshGap": 16.34146778079525,
+              "previous": {
+                "id": 1,
+                "a": [
+                  323.5944572715395,
+                  261.44901205008875
+                ],
+                "b": [
+                  346.1013856821151,
+                  333.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  305,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 46,
+              "marshGap": 11.926054218842426,
+              "previous": {
+                "id": 1,
+                "a": [
+                  319.5944572715395,
+                  263.44901205008875
+                ],
+                "b": [
+                  342.1013856821151,
+                  335.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  305,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 47,
+              "marshGap": 7.510640656889603,
+              "previous": {
+                "id": 1,
+                "a": [
+                  315.5944572715395,
+                  265.44901205008875
+                ],
+                "b": [
+                  338.1013856821151,
+                  337.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  305,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 48,
+              "marshGap": 3.09522709493678,
+              "previous": {
+                "id": 1,
+                "a": [
+                  311.5944572715395,
+                  267.44901205008875
+                ],
+                "b": [
+                  334.1013856821151,
+                  339.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  305,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 49,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  307.5944572715395,
+                  269.44901205008875
+                ],
+                "b": [
+                  330.1013856821151,
+                  341.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  305,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 50,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  303.5944572715395,
+                  271.44901205008875
+                ],
+                "b": [
+                  326.1013856821151,
+                  343.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  305,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 51,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  299.5944572715395,
+                  273.44901205008875
+                ],
+                "b": [
+                  322.1013856821151,
+                  345.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  305,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 52,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  295.5944572715395,
+                  275.44901205008875
+                ],
+                "b": [
+                  318.1013856821151,
+                  347.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  299,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 53,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  291.5944572715395,
+                  277.44901205008875
+                ],
+                "b": [
+                  314.1013856821151,
+                  349.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  293,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 54,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  287.5944572715395,
+                  279.44901205008875
+                ],
+                "b": [
+                  310.1013856821151,
+                  351.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  287,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 55,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  283.5944572715395,
+                  281.44901205008875
+                ],
+                "b": [
+                  306.1013856821151,
+                  353.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  281,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 56,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  279.5944572715395,
+                  283.44901205008875
+                ],
+                "b": [
+                  302.1013856821151,
+                  355.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317.0092165912215,
+                  295.4702268003443
+                ],
+                "b": [
+                  280.9976958521946,
+                  296.8824432999139
+                ]
+              }
+            },
+            {
+              "frame": 57,
+              "marshGap": 0.004832848586434521,
+              "previous": {
+                "id": 1,
+                "a": [
+                  275.5944572715395,
+                  285.44901205008875
+                ],
+                "b": [
+                  298.1013856821151,
+                  357.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317.1449656833413,
+                  296.8596132261425
+                ],
+                "b": [
+                  280.9637585791647,
+                  302.53509669346437
+                ]
+              }
+            },
+            {
+              "frame": 58,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  271.5944572715395,
+                  287.44901205008875
+                ],
+                "b": [
+                  294.1013856821151,
+                  359.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317.11647227417785,
+                  296.66786354046627
+                ],
+                "b": [
+                  274.97088193145555,
+                  302.58303411488345
+                ]
+              }
+            },
+            {
+              "frame": 59,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  267.5944572715395,
+                  289.44901205008875
+                ],
+                "b": [
+                  290.1013856821151,
+                  361.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317.0955952493564,
+                  296.51167044452615
+                ],
+                "b": [
+                  268.9761011876609,
+                  302.6220823888685
+                ]
+              }
+            },
+            {
+              "frame": 60,
+              "marshGap": 0.026932121335127113,
+              "previous": {
+                "id": 1,
+                "a": [
+                  263.5944572715395,
+                  291.44901205008875
+                ],
+                "b": [
+                  286.1013856821151,
+                  363.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317.2857552777926,
+                  297.6031654938239
+                ],
+                "b": [
+                  268.92856118055187,
+                  308.34920862654405
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "nearPairs": 1,
+          "excursions": 0,
+          "endTravel": 1233.4562059504508,
+          "endJump": 121.85666577399356,
+          "rerouted": 0,
+          "extraLength": 0,
+          "maxExtra": 0,
+          "travel": 1240.9028576259125,
+          "moves": 64,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1.5,
+          "messages": true,
+          "font": "500 21px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 23,
+          "leaderPairFrames": 20,
+          "westStarPairs": 5,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 1,
+          "selectedFlips": 0,
+          "slotJumps": 6,
+          "worstMissing": 0,
+          "geometryHash": "7183e910f80b2ccc41253f5d82fc94304bfaa6b068e802379f37cb0a01975087"
+        }
+      ]
+    }
+  },
+  "old": {
+    "fixed": {
+      "description": "Synthetic fixed zoom. Frames 0–60, selected vessel crosses the second at frame 30. Five message rectangles accumulate at frames 10–50. Control has none. No gameplay or human input.",
+      "westStar": "Fixed at (282,236)",
+      "leaderMethod": "Unordered pairs of trimmed leader centerlines per frame. Includes endpoint touches and collinear overlap. Nonintersecting gaps under 1 CSS px counted separately. Ignores stroke thickness.",
+      "viewport": {
+        "width": 760,
+        "height": 460
+      },
+      "browser": "156.0.8078.79",
+      "sha256": "467143fd718f5bd4d362c4f9bd549ccd5f633a4649c19e86274bed9bba9ee1cc",
+      "runs": [
+        {
+          "nearPairs": 3,
+          "excursions": 0,
+          "endTravel": 881.8645804721288,
+          "endJump": 75.01417558787813,
+          "rerouted": 0,
+          "extraLength": 0,
+          "maxExtra": 0,
+          "travel": 714.1479525428564,
+          "moves": 61,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1,
+          "messages": false,
+          "font": "500 14px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 31,
+          "leaderPairFrames": 25,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 4,
+          "worstMissing": 0,
+          "geometryHash": "36da85b923ac0372d25bccfe46271d1af84b7149814c578cc6910e7b3d563f81"
+        },
+        {
+          "nearPairs": 3,
+          "excursions": 0,
+          "endTravel": 881.8645804721288,
+          "endJump": 75.01417558787813,
+          "rerouted": 0,
+          "extraLength": 0,
+          "maxExtra": 0,
+          "travel": 714.1479525428564,
+          "moves": 61,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1.25,
+          "messages": false,
+          "font": "500 17.5px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 31,
+          "leaderPairFrames": 25,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 4,
+          "worstMissing": 0,
+          "geometryHash": "79af55f8ddb4c5a5fd091e195d0f9122dcccf511644ff5f846ce1df117b6b003"
+        },
+        {
+          "nearPairs": 3,
+          "excursions": 0,
+          "endTravel": 927.4313923193098,
+          "endJump": 75.01417558787813,
+          "rerouted": 0,
+          "extraLength": 0,
+          "maxExtra": 0,
+          "travel": 750.1479525428564,
+          "moves": 64,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1.5,
+          "messages": false,
+          "font": "500 21px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 31,
+          "leaderPairFrames": 25,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 4,
+          "worstMissing": 0,
+          "geometryHash": "d1a429a2fd8fe901e8364fa500106f1c559a9747710e01148b279781c04fdce3"
+        },
+        {
+          "nearPairs": 3,
+          "excursions": 0,
+          "endTravel": 1900.2806012298145,
+          "endJump": 216.71484808969197,
+          "rerouted": 7,
+          "extraLength": 435.177487319706,
+          "maxExtra": 95.36646448738595,
+          "travel": 1241.1818991535135,
+          "moves": 64,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1,
+          "messages": true,
+          "font": "500 14px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 14,
+          "leaderPairFrames": 13,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 10,
+          "worstMissing": 0,
+          "geometryHash": "e2d91376978d80c5abbc6361537d2102b151da49859732fabf3663610220b16e"
+        },
+        {
+          "nearPairs": 3,
+          "excursions": 0,
+          "endTravel": 1911.8758020195132,
+          "endJump": 244.4175824781158,
+          "rerouted": 7,
+          "extraLength": 435.177487319706,
+          "maxExtra": 95.36646448738595,
+          "travel": 1252.6066129175276,
+          "moves": 64,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1.25,
+          "messages": true,
+          "font": "500 17.5px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 14,
+          "leaderPairFrames": 13,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 9,
+          "worstMissing": 0,
+          "geometryHash": "571c9170a93984477cb46436ccb3b86af58e335ccd944fdeff58fa2e213d1693",
+          "trace": [
+            {
+              "frame": 45,
+              "marshGap": 16.34146778079525,
+              "previous": {
+                "id": 1,
+                "a": [
+                  323.5944572715395,
+                  261.44901205008875
+                ],
+                "b": [
+                  346.1013856821151,
+                  333.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  305,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 46,
+              "marshGap": 11.926054218842426,
+              "previous": {
+                "id": 1,
+                "a": [
+                  319.5944572715395,
+                  263.44901205008875
+                ],
+                "b": [
+                  342.1013856821151,
+                  335.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  305,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 47,
+              "marshGap": 7.510640656889603,
+              "previous": {
+                "id": 1,
+                "a": [
+                  315.5944572715395,
+                  265.44901205008875
+                ],
+                "b": [
+                  338.1013856821151,
+                  337.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  305,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 48,
+              "marshGap": 3.09522709493678,
+              "previous": {
+                "id": 1,
+                "a": [
+                  311.5944572715395,
+                  267.44901205008875
+                ],
+                "b": [
+                  334.1013856821151,
+                  339.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  305,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 49,
+              "marshGap": 22.873962437729574,
+              "previous": {
+                "id": 1,
+                "a": [
+                  313.8345378846749,
+                  264.8761809600166
+                ],
+                "b": [
+                  421.27906976744185,
+                  340
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  305,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 50,
+              "marshGap": 21.625456501584278,
+              "previous": {
+                "id": 1,
+                "a": [
+                  310.35767180798115,
+                  266.05959030943114
+                ],
+                "b": [
+                  440.16279069767444,
+                  342
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  305,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 51,
+              "marshGap": 20.046190213205954,
+              "previous": {
+                "id": 1,
+                "a": [
+                  306.7205583313783,
+                  267.3916258274768
+                ],
+                "b": [
+                  459.04651162790697,
+                  344
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  299,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 52,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  295.5944572715395,
+                  275.44901205008875
+                ],
+                "b": [
+                  318.1013856821151,
+                  347.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  293,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 53,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  291.5944572715395,
+                  277.44901205008875
+                ],
+                "b": [
+                  314.1013856821151,
+                  349.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  293,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 54,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  287.5944572715395,
+                  279.44901205008875
+                ],
+                "b": [
+                  310.1013856821151,
+                  351.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  287,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 55,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  283.5944572715395,
+                  281.44901205008875
+                ],
+                "b": [
+                  306.1013856821151,
+                  353.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  281,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 56,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  279.5944572715395,
+                  283.44901205008875
+                ],
+                "b": [
+                  302.1013856821151,
+                  355.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317.0092165912215,
+                  295.4702268003443
+                ],
+                "b": [
+                  280.9976958521946,
+                  296.8824432999139
+                ]
+              }
+            },
+            {
+              "frame": 57,
+              "marshGap": 0.004832848586434521,
+              "previous": {
+                "id": 1,
+                "a": [
+                  275.5944572715395,
+                  285.44901205008875
+                ],
+                "b": [
+                  298.1013856821151,
+                  357.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317.1449656833413,
+                  296.8596132261425
+                ],
+                "b": [
+                  280.9637585791647,
+                  302.53509669346437
+                ]
+              }
+            },
+            {
+              "frame": 58,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  271.5944572715395,
+                  287.44901205008875
+                ],
+                "b": [
+                  294.1013856821151,
+                  359.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317.11647227417785,
+                  296.66786354046627
+                ],
+                "b": [
+                  274.97088193145555,
+                  302.58303411488345
+                ]
+              }
+            },
+            {
+              "frame": 59,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  267.5944572715395,
+                  289.44901205008875
+                ],
+                "b": [
+                  290.1013856821151,
+                  361.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317.0955952493564,
+                  296.51167044452615
+                ],
+                "b": [
+                  268.9761011876609,
+                  302.6220823888685
+                ]
+              }
+            },
+            {
+              "frame": 60,
+              "marshGap": 0.026932121335127113,
+              "previous": {
+                "id": 1,
+                "a": [
+                  263.5944572715395,
+                  291.44901205008875
+                ],
+                "b": [
+                  286.1013856821151,
+                  363.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317.2857552777926,
+                  297.6031654938239
+                ],
+                "b": [
+                  268.92856118055187,
+                  308.34920862654405
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "nearPairs": 1,
+          "excursions": 0,
+          "endTravel": 2005.0542173520575,
+          "endJump": 238.921049907923,
+          "rerouted": 6,
+          "extraLength": 323.0843162892702,
+          "maxExtra": 95.36646448738595,
+          "travel": 1386.2142566221632,
+          "moves": 61,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1.5,
+          "messages": true,
+          "font": "500 21px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 14,
+          "leaderPairFrames": 14,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 9,
+          "worstMissing": 0,
+          "geometryHash": "075ed8fbcf5691f13213f39ff3cd126e411e9909187e17b0f8a086e124bcf399"
+        }
+      ]
+    },
+    "drift": {
+      "description": "Synthetic fixed zoom. Frames 0–60, selected vessel crosses the second at frame 30. Five message rectangles accumulate at frames 10–50. Control has none. No gameplay or human input.",
+      "westStar": "Moves from (282,236) to (302,246) over 60 intervals in CSS pixels",
+      "leaderMethod": "Unordered pairs of trimmed leader centerlines per frame. Includes endpoint touches and collinear overlap. Nonintersecting gaps under 1 CSS px counted separately. Ignores stroke thickness.",
+      "viewport": {
+        "width": 760,
+        "height": 460
+      },
+      "browser": "156.0.8078.79",
+      "sha256": "467143fd718f5bd4d362c4f9bd549ccd5f633a4649c19e86274bed9bba9ee1cc",
+      "runs": [
+        {
+          "nearPairs": 1,
+          "excursions": 0,
+          "endTravel": 1188.5337487028944,
+          "endJump": 115.75954674933604,
+          "rerouted": 3,
+          "extraLength": 193.50665002873154,
+          "maxExtra": 84.6231025143364,
+          "travel": 783.459177214615,
+          "moves": 68,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1,
+          "messages": false,
+          "font": "500 14px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 26,
+          "leaderPairFrames": 25,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 4,
+          "worstMissing": 0,
+          "geometryHash": "f4c80752fc6089e52f50c9c6e29322cc8c746c408201a03884e19046a6e9152d"
+        },
+        {
+          "nearPairs": 1,
+          "excursions": 0,
+          "endTravel": 1188.5337487028944,
+          "endJump": 115.75954674933604,
+          "rerouted": 3,
+          "extraLength": 193.50665002873154,
+          "maxExtra": 84.6231025143364,
+          "travel": 783.459177214615,
+          "moves": 68,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1.25,
+          "messages": false,
+          "font": "500 17.5px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 26,
+          "leaderPairFrames": 25,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 4,
+          "worstMissing": 0,
+          "geometryHash": "eddd52beba84c8b0597aadbe66b9839160de7e08a81ccd5f87d32010f353279b"
+        },
+        {
+          "nearPairs": 2,
+          "excursions": 0,
+          "endTravel": 1601.7021111617153,
+          "endJump": 192.9766077877027,
+          "rerouted": 7,
+          "extraLength": 570.9464958949609,
+          "maxExtra": 118.9125415877084,
+          "travel": 1304.0497477308627,
+          "moves": 68,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1.5,
+          "messages": false,
+          "font": "500 21px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 26,
+          "leaderPairFrames": 25,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 1,
+          "selectedFlips": 0,
+          "slotJumps": 5,
+          "worstMissing": 0,
+          "geometryHash": "abf1926b0f22f3af15765a0453ac844b0325d7c61be49b369245a58924db7386"
+        },
+        {
+          "nearPairs": 2,
+          "excursions": 0,
+          "endTravel": 1676.2617324060604,
+          "endJump": 169.7034759443527,
+          "rerouted": 1,
+          "extraLength": 15.00173870523534,
+          "maxExtra": 15.00173870523534,
+          "travel": 1561.70116084028,
+          "moves": 74,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1,
+          "messages": true,
+          "font": "500 14px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 24,
+          "leaderPairFrames": 21,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 1,
+          "selectedFlips": 0,
+          "slotJumps": 11,
+          "worstMissing": 0,
+          "geometryHash": "47d1ab028ca7894760972297d4a8c67425a8aa21d630106992acaf5c6a0025f4"
+        },
+        {
+          "nearPairs": 3,
+          "excursions": 0,
+          "endTravel": 1418.4628776120635,
+          "endJump": 140.98004817715363,
+          "rerouted": 3,
+          "extraLength": 226.57880775912975,
+          "maxExtra": 95.36646448738595,
+          "travel": 960.3003975307898,
+          "moves": 68,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1.25,
+          "messages": true,
+          "font": "500 17.5px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 16,
+          "leaderPairFrames": 15,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 6,
+          "worstMissing": 0,
+          "geometryHash": "efc55166119b1e80b6d666b96976174d6717dbf8427d05d8675fc0da60a430c9",
+          "trace": [
+            {
+              "frame": 45,
+              "marshGap": 16.34146778079525,
+              "previous": {
+                "id": 1,
+                "a": [
+                  323.5944572715395,
+                  261.44901205008875
+                ],
+                "b": [
+                  346.1013856821151,
+                  333.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  305,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 46,
+              "marshGap": 11.926054218842426,
+              "previous": {
+                "id": 1,
+                "a": [
+                  319.5944572715395,
+                  263.44901205008875
+                ],
+                "b": [
+                  342.1013856821151,
+                  335.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  305,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 47,
+              "marshGap": 7.510640656889603,
+              "previous": {
+                "id": 1,
+                "a": [
+                  315.5944572715395,
+                  265.44901205008875
+                ],
+                "b": [
+                  338.1013856821151,
+                  337.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  305,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 48,
+              "marshGap": 3.09522709493678,
+              "previous": {
+                "id": 1,
+                "a": [
+                  311.5944572715395,
+                  267.44901205008875
+                ],
+                "b": [
+                  334.1013856821151,
+                  339.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  305,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 49,
+              "marshGap": 22.873962437729574,
+              "previous": {
+                "id": 1,
+                "a": [
+                  313.8345378846749,
+                  264.8761809600166
+                ],
+                "b": [
+                  421.27906976744185,
+                  340
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  305,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 50,
+              "marshGap": 21.625456501584278,
+              "previous": {
+                "id": 1,
+                "a": [
+                  310.35767180798115,
+                  266.05959030943114
+                ],
+                "b": [
+                  440.16279069767444,
+                  342
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  305,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 51,
+              "marshGap": 20.046190213205954,
+              "previous": {
+                "id": 1,
+                "a": [
+                  306.7205583313783,
+                  267.3916258274768
+                ],
+                "b": [
+                  459.04651162790697,
+                  344
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  305,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 52,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  295.5944572715395,
+                  275.44901205008875
+                ],
+                "b": [
+                  318.1013856821151,
+                  347.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  299,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 53,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  291.5944572715395,
+                  277.44901205008875
+                ],
+                "b": [
+                  314.1013856821151,
+                  349.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  293,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 54,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  287.5944572715395,
+                  279.44901205008875
+                ],
+                "b": [
+                  310.1013856821151,
+                  351.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  287,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 55,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  283.5944572715395,
+                  281.44901205008875
+                ],
+                "b": [
+                  306.1013856821151,
+                  353.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317,
+                  295
+                ],
+                "b": [
+                  281,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 56,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  279.5944572715395,
+                  283.44901205008875
+                ],
+                "b": [
+                  302.1013856821151,
+                  355.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317.0092165912215,
+                  295.4702268003443
+                ],
+                "b": [
+                  280.9976958521946,
+                  296.8824432999139
+                ]
+              }
+            },
+            {
+              "frame": 57,
+              "marshGap": 0.004832848586434521,
+              "previous": {
+                "id": 1,
+                "a": [
+                  275.5944572715395,
+                  285.44901205008875
+                ],
+                "b": [
+                  298.1013856821151,
+                  357.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317.1449656833413,
+                  296.8596132261425
+                ],
+                "b": [
+                  280.9637585791647,
+                  302.53509669346437
+                ]
+              }
+            },
+            {
+              "frame": 58,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  271.5944572715395,
+                  287.44901205008875
+                ],
+                "b": [
+                  294.1013856821151,
+                  359.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317.11647227417785,
+                  296.66786354046627
+                ],
+                "b": [
+                  274.97088193145555,
+                  302.58303411488345
+                ]
+              }
+            },
+            {
+              "frame": 59,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  267.5944572715395,
+                  289.44901205008875
+                ],
+                "b": [
+                  290.1013856821151,
+                  361.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317.0955952493564,
+                  296.51167044452615
+                ],
+                "b": [
+                  268.9761011876609,
+                  302.6220823888685
+                ]
+              }
+            },
+            {
+              "frame": 60,
+              "marshGap": 0.026932121335127113,
+              "previous": {
+                "id": 1,
+                "a": [
+                  263.5944572715395,
+                  291.44901205008875
+                ],
+                "b": [
+                  286.1013856821151,
+                  363.13774698747784
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  317.2857552777926,
+                  297.6031654938239
+                ],
+                "b": [
+                  268.92856118055187,
+                  308.34920862654405
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "nearPairs": 1,
+          "excursions": 0,
+          "endTravel": 1616.0369844279128,
+          "endJump": 140.98004817715363,
+          "rerouted": 8,
+          "extraLength": 689.0945121109593,
+          "maxExtra": 122.08018363037807,
+          "travel": 1240.9028576259125,
+          "moves": 64,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1.5,
+          "messages": true,
+          "font": "500 21px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 15,
+          "leaderPairFrames": 14,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 1,
+          "selectedFlips": 0,
+          "slotJumps": 6,
+          "worstMissing": 0,
+          "geometryHash": "7183e910f80b2ccc41253f5d82fc94304bfaa6b068e802379f37cb0a01975087"
+        }
+      ]
+    }
+  },
+  "final": {
+    "fixed": {
+      "description": "Synthetic fixed zoom. Frames 0–60, selected vessel crosses the second at frame 30. Five message rectangles accumulate at frames 10–50. Control has none. No gameplay or human input.",
+      "westStar": "Fixed at (282,236)",
+      "leaderMethod": "Unordered pairs of trimmed leader centerlines per frame. Includes endpoint touches and collinear overlap. Nonintersecting gaps under 1 CSS px counted separately. Ignores stroke thickness.",
+      "viewport": {
+        "width": 760,
+        "height": 460
+      },
+      "browser": "156.0.8078.79",
+      "sha256": "b22210f8e219d751c74ca4345c93ea78bfe5cc76c3ebb77729b7421f5dfc5c71",
+      "runs": [
+        {
+          "nearPairs": 1,
+          "excursions": 0,
+          "endTravel": 847.8932195283027,
+          "endJump": 69.43619653248143,
+          "rerouted": 0,
+          "extraLength": 0,
+          "maxExtra": 0,
+          "travel": 714.1479525428564,
+          "moves": 61,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1,
+          "messages": false,
+          "font": "500 14px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 19,
+          "leaderPairFrames": 18,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 4,
+          "worstMissing": 0,
+          "geometryHash": "36da85b923ac0372d25bccfe46271d1af84b7149814c578cc6910e7b3d563f81"
+        },
+        {
+          "nearPairs": 1,
+          "excursions": 0,
+          "endTravel": 847.8932195283027,
+          "endJump": 69.43619653248143,
+          "rerouted": 0,
+          "extraLength": 0,
+          "maxExtra": 0,
+          "travel": 714.1479525428564,
+          "moves": 61,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1.25,
+          "messages": false,
+          "font": "500 17.5px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 19,
+          "leaderPairFrames": 18,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 4,
+          "worstMissing": 0,
+          "geometryHash": "79af55f8ddb4c5a5fd091e195d0f9122dcccf511644ff5f846ce1df117b6b003"
+        },
+        {
+          "nearPairs": 1,
+          "excursions": 0,
+          "endTravel": 889.219288317014,
+          "endJump": 69.43619653248143,
+          "rerouted": 0,
+          "extraLength": 0,
+          "maxExtra": 0,
+          "travel": 750.1479525428564,
+          "moves": 64,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1.5,
+          "messages": false,
+          "font": "500 21px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 19,
+          "leaderPairFrames": 18,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 4,
+          "worstMissing": 0,
+          "geometryHash": "d1a429a2fd8fe901e8364fa500106f1c559a9747710e01148b279781c04fdce3"
+        },
+        {
+          "nearPairs": 0,
+          "excursions": 0,
+          "endTravel": 1812.5855501639846,
+          "endJump": 207.5347353185142,
+          "rerouted": 7,
+          "extraLength": 435.17748731970596,
+          "maxExtra": 95.36646448738593,
+          "travel": 1241.1818991535135,
+          "moves": 64,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1,
+          "messages": true,
+          "font": "500 14px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 11,
+          "leaderPairFrames": 11,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 10,
+          "worstMissing": 0,
+          "geometryHash": "e2d91376978d80c5abbc6361537d2102b151da49859732fabf3663610220b16e"
+        },
+        {
+          "nearPairs": 0,
+          "excursions": 0,
+          "endTravel": 1823.870772996591,
+          "endJump": 233.44478432051307,
+          "rerouted": 7,
+          "extraLength": 435.17748731970596,
+          "maxExtra": 95.36646448738593,
+          "travel": 1252.6066129175276,
+          "moves": 64,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1.25,
+          "messages": true,
+          "font": "500 17.5px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 11,
+          "leaderPairFrames": 11,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 9,
+          "worstMissing": 0,
+          "geometryHash": "571c9170a93984477cb46436ccb3b86af58e335ccd944fdeff58fa2e213d1693",
+          "trace": [
+            {
+              "frame": 45,
+              "marshGap": 17.486368985804123,
+              "previous": {
+                "id": 1,
+                "a": [
+                  324.1935334834628,
+                  263.35718072510355
+                ],
+                "b": [
+                  344.3041570463454,
+                  327.41324096243346
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315.8,
+                  295
+                ],
+                "b": [
+                  306.8,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 46,
+              "marshGap": 13.0709554238513,
+              "previous": {
+                "id": 1,
+                "a": [
+                  320.1935334834628,
+                  265.35718072510355
+                ],
+                "b": [
+                  340.3041570463454,
+                  329.41324096243346
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315.8,
+                  295
+                ],
+                "b": [
+                  306.8,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 47,
+              "marshGap": 8.65554186189848,
+              "previous": {
+                "id": 1,
+                "a": [
+                  316.1935334834628,
+                  267.35718072510355
+                ],
+                "b": [
+                  336.3041570463454,
+                  331.41324096243346
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315.8,
+                  295
+                ],
+                "b": [
+                  306.8,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 48,
+              "marshGap": 4.240128299945654,
+              "previous": {
+                "id": 1,
+                "a": [
+                  312.1935334834628,
+                  269.35718072510355
+                ],
+                "b": [
+                  332.3041570463454,
+                  333.41324096243346
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315.8,
+                  295
+                ],
+                "b": [
+                  306.8,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 49,
+              "marshGap": 23.561580533731238,
+              "previous": {
+                "id": 1,
+                "a": [
+                  315.4736275321207,
+                  266.02221112001934
+                ],
+                "b": [
+                  416.3618008251044,
+                  336.56190951999173
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315.8,
+                  295
+                ],
+                "b": [
+                  306.8,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 50,
+              "marshGap": 22.23141553252738,
+              "previous": {
+                "id": 1,
+                "a": [
+                  312.08395044264466,
+                  267.0695220276697
+                ],
+                "b": [
+                  434.98395479368384,
+                  338.9702048452844
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315.8,
+                  295
+                ],
+                "b": [
+                  306.8,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 51,
+              "marshGap": 20.85493408732748,
+              "previous": {
+                "id": 1,
+                "a": [
+                  308.5073180532747,
+                  268.29023013205625
+                ],
+                "b": [
+                  453.6862324622178,
+                  341.3041870862616
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315.2,
+                  295
+                ],
+                "b": [
+                  301.7,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 52,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  296.1935334834628,
+                  277.35718072510355
+                ],
+                "b": [
+                  316.3041570463454,
+                  341.41324096243346
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315,
+                  295
+                ],
+                "b": [
+                  296.6,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 53,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  292.1935334834628,
+                  279.35718072510355
+                ],
+                "b": [
+                  312.3041570463454,
+                  343.41324096243346
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315,
+                  295
+                ],
+                "b": [
+                  296.6,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 54,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  288.1935334834628,
+                  281.35718072510355
+                ],
+                "b": [
+                  308.3041570463454,
+                  345.41324096243346
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315,
+                  295
+                ],
+                "b": [
+                  291.5,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 55,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  284.1935334834628,
+                  283.35718072510355
+                ],
+                "b": [
+                  304.3041570463454,
+                  347.41324096243346
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315,
+                  295
+                ],
+                "b": [
+                  286.4,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 56,
+              "marshGap": 2.5321394828133883,
+              "previous": {
+                "id": 1,
+                "a": [
+                  280.1935334834628,
+                  285.35718072510355
+                ],
+                "b": [
+                  300.3041570463454,
+                  349.41324096243346
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315.0107526897584,
+                  295.548597933735
+                ],
+                "b": [
+                  286.39942396304866,
+                  296.6706108249785
+                ]
+              }
+            },
+            {
+              "frame": 57,
+              "marshGap": 5.437824835350054,
+              "previous": {
+                "id": 1,
+                "a": [
+                  276.1935334834628,
+                  287.35718072510355
+                ],
+                "b": [
+                  296.3041570463454,
+                  351.41324096243346
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315.16912663056485,
+                  297.16954876383295
+                ],
+                "b": [
+                  286.39093964479116,
+                  301.6837741733661
+                ]
+              }
+            },
+            {
+              "frame": 58,
+              "marshGap": 4.606915761657303,
+              "previous": {
+                "id": 1,
+                "a": [
+                  272.1935334834628,
+                  289.35718072510355
+                ],
+                "b": [
+                  292.3041570463454,
+                  353.41324096243346
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315.13588431987415,
+                  296.9458407972106
+                ],
+                "b": [
+                  280.9126457943666,
+                  301.74910234465034
+                ]
+              }
+            },
+            {
+              "frame": 59,
+              "marshGap": 3.2776727922710824,
+              "previous": {
+                "id": 1,
+                "a": [
+                  268.1935334834628,
+                  291.35718072510355
+                ],
+                "b": [
+                  288.3041570463454,
+                  355.41324096243346
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315.1115277909158,
+                  296.76361551861385
+                ],
+                "b": [
+                  274.9283035629827,
+                  301.8662471666054
+                ]
+              }
+            },
+            {
+              "frame": 60,
+              "marshGap": 6.004994459690845,
+              "previous": {
+                "id": 1,
+                "a": [
+                  264.1935334834628,
+                  293.35718072510355
+                ],
+                "b": [
+                  284.3041570463454,
+                  357.41324096243346
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315.3333811574247,
+                  298.0370264094612
+                ],
+                "b": [
+                  274.7856835416556,
+                  307.0476258796321
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "nearPairs": 2,
+          "excursions": 0,
+          "endTravel": 1905.3847956498403,
+          "endJump": 227.4372810334271,
+          "rerouted": 6,
+          "extraLength": 323.08431628927013,
+          "maxExtra": 95.36646448738593,
+          "travel": 1386.2142566221632,
+          "moves": 61,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1.5,
+          "messages": true,
+          "font": "500 21px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 7,
+          "leaderPairFrames": 7,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 9,
+          "worstMissing": 0,
+          "geometryHash": "075ed8fbcf5691f13213f39ff3cd126e411e9909187e17b0f8a086e124bcf399"
+        }
+      ]
+    },
+    "drift": {
+      "description": "Synthetic fixed zoom. Frames 0–60, selected vessel crosses the second at frame 30. Five message rectangles accumulate at frames 10–50. Control has none. No gameplay or human input.",
+      "westStar": "Moves from (282,236) to (302,246) over 60 intervals in CSS pixels",
+      "leaderMethod": "Unordered pairs of trimmed leader centerlines per frame. Includes endpoint touches and collinear overlap. Nonintersecting gaps under 1 CSS px counted separately. Ignores stroke thickness.",
+      "viewport": {
+        "width": 760,
+        "height": 460
+      },
+      "browser": "156.0.8078.79",
+      "sha256": "b22210f8e219d751c74ca4345c93ea78bfe5cc76c3ebb77729b7421f5dfc5c71",
+      "runs": [
+        {
+          "nearPairs": 4,
+          "excursions": 0,
+          "endTravel": 1132.323269323299,
+          "endJump": 112.5811631047045,
+          "rerouted": 3,
+          "extraLength": 193.50665002873149,
+          "maxExtra": 84.6231025143364,
+          "travel": 783.459177214615,
+          "moves": 68,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1,
+          "messages": false,
+          "font": "500 14px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 18,
+          "leaderPairFrames": 17,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 4,
+          "worstMissing": 0,
+          "geometryHash": "f4c80752fc6089e52f50c9c6e29322cc8c746c408201a03884e19046a6e9152d"
+        },
+        {
+          "nearPairs": 4,
+          "excursions": 0,
+          "endTravel": 1132.323269323299,
+          "endJump": 112.5811631047045,
+          "rerouted": 3,
+          "extraLength": 193.50665002873149,
+          "maxExtra": 84.6231025143364,
+          "travel": 783.459177214615,
+          "moves": 68,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1.25,
+          "messages": false,
+          "font": "500 17.5px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 18,
+          "leaderPairFrames": 17,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 4,
+          "worstMissing": 0,
+          "geometryHash": "eddd52beba84c8b0597aadbe66b9839160de7e08a81ccd5f87d32010f353279b"
+        },
+        {
+          "nearPairs": 2,
+          "excursions": 0,
+          "endTravel": 1529.6532926796804,
+          "endJump": 182.38433553692647,
+          "rerouted": 7,
+          "extraLength": 570.9464958949608,
+          "maxExtra": 118.91254158770838,
+          "travel": 1304.0497477308627,
+          "moves": 68,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1.5,
+          "messages": false,
+          "font": "500 21px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 20,
+          "leaderPairFrames": 19,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 1,
+          "selectedFlips": 0,
+          "slotJumps": 5,
+          "worstMissing": 0,
+          "geometryHash": "abf1926b0f22f3af15765a0453ac844b0325d7c61be49b369245a58924db7386"
+        },
+        {
+          "nearPairs": 0,
+          "excursions": 0,
+          "endTravel": 1588.9220561666057,
+          "endJump": 159.21068797203833,
+          "rerouted": 1,
+          "extraLength": 15.00173870523534,
+          "maxExtra": 15.00173870523534,
+          "travel": 1561.70116084028,
+          "moves": 74,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1,
+          "messages": true,
+          "font": "500 14px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 23,
+          "leaderPairFrames": 20,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 1,
+          "selectedFlips": 0,
+          "slotJumps": 11,
+          "worstMissing": 0,
+          "geometryHash": "47d1ab028ca7894760972297d4a8c67425a8aa21d630106992acaf5c6a0025f4"
+        },
+        {
+          "nearPairs": 0,
+          "excursions": 0,
+          "endTravel": 1350.3151946141866,
+          "endJump": 137.38211869934295,
+          "rerouted": 3,
+          "extraLength": 226.5788077591297,
+          "maxExtra": 95.36646448738593,
+          "travel": 960.3003975307898,
+          "moves": 68,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1.25,
+          "messages": true,
+          "font": "500 17.5px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 13,
+          "leaderPairFrames": 12,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 0,
+          "selectedFlips": 0,
+          "slotJumps": 6,
+          "worstMissing": 0,
+          "geometryHash": "efc55166119b1e80b6d666b96976174d6717dbf8427d05d8675fc0da60a430c9",
+          "trace": [
+            {
+              "frame": 45,
+              "marshGap": 17.486368985804123,
+              "previous": {
+                "id": 1,
+                "a": [
+                  324.1935334834628,
+                  263.35718072510355
+                ],
+                "b": [
+                  344.3041570463454,
+                  327.41324096243346
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315.8,
+                  295
+                ],
+                "b": [
+                  306.8,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 46,
+              "marshGap": 13.0709554238513,
+              "previous": {
+                "id": 1,
+                "a": [
+                  320.1935334834628,
+                  265.35718072510355
+                ],
+                "b": [
+                  340.3041570463454,
+                  329.41324096243346
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315.8,
+                  295
+                ],
+                "b": [
+                  306.8,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 47,
+              "marshGap": 8.65554186189848,
+              "previous": {
+                "id": 1,
+                "a": [
+                  316.1935334834628,
+                  267.35718072510355
+                ],
+                "b": [
+                  336.3041570463454,
+                  331.41324096243346
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315.8,
+                  295
+                ],
+                "b": [
+                  306.8,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 48,
+              "marshGap": 4.240128299945654,
+              "previous": {
+                "id": 1,
+                "a": [
+                  312.1935334834628,
+                  269.35718072510355
+                ],
+                "b": [
+                  332.3041570463454,
+                  333.41324096243346
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315.8,
+                  295
+                ],
+                "b": [
+                  306.8,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 49,
+              "marshGap": 23.561580533731238,
+              "previous": {
+                "id": 1,
+                "a": [
+                  315.4736275321207,
+                  266.02221112001934
+                ],
+                "b": [
+                  416.3618008251044,
+                  336.56190951999173
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315.8,
+                  295
+                ],
+                "b": [
+                  306.8,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 50,
+              "marshGap": 22.23141553252738,
+              "previous": {
+                "id": 1,
+                "a": [
+                  312.08395044264466,
+                  267.0695220276697
+                ],
+                "b": [
+                  434.98395479368384,
+                  338.9702048452844
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315.8,
+                  295
+                ],
+                "b": [
+                  306.8,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 51,
+              "marshGap": 20.58535279595363,
+              "previous": {
+                "id": 1,
+                "a": [
+                  308.5073180532747,
+                  268.29023013205625
+                ],
+                "b": [
+                  453.6862324622178,
+                  341.3041870862616
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315.8,
+                  295
+                ],
+                "b": [
+                  306.8,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 52,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  296.1935334834628,
+                  277.35718072510355
+                ],
+                "b": [
+                  316.3041570463454,
+                  341.41324096243346
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315.2,
+                  295
+                ],
+                "b": [
+                  301.7,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 53,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  292.1935334834628,
+                  279.35718072510355
+                ],
+                "b": [
+                  312.3041570463454,
+                  343.41324096243346
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315,
+                  295
+                ],
+                "b": [
+                  296.6,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 54,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  288.1935334834628,
+                  281.35718072510355
+                ],
+                "b": [
+                  308.3041570463454,
+                  345.41324096243346
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315,
+                  295
+                ],
+                "b": [
+                  291.5,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 55,
+              "marshGap": 0,
+              "previous": {
+                "id": 1,
+                "a": [
+                  284.1935334834628,
+                  283.35718072510355
+                ],
+                "b": [
+                  304.3041570463454,
+                  347.41324096243346
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315,
+                  295
+                ],
+                "b": [
+                  286.4,
+                  295
+                ]
+              }
+            },
+            {
+              "frame": 56,
+              "marshGap": 2.5321394828133883,
+              "previous": {
+                "id": 1,
+                "a": [
+                  280.1935334834628,
+                  285.35718072510355
+                ],
+                "b": [
+                  300.3041570463454,
+                  349.41324096243346
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315.0107526897584,
+                  295.548597933735
+                ],
+                "b": [
+                  286.39942396304866,
+                  296.6706108249785
+                ]
+              }
+            },
+            {
+              "frame": 57,
+              "marshGap": 5.437824835350054,
+              "previous": {
+                "id": 1,
+                "a": [
+                  276.1935334834628,
+                  287.35718072510355
+                ],
+                "b": [
+                  296.3041570463454,
+                  351.41324096243346
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315.16912663056485,
+                  297.16954876383295
+                ],
+                "b": [
+                  286.39093964479116,
+                  301.6837741733661
+                ]
+              }
+            },
+            {
+              "frame": 58,
+              "marshGap": 4.606915761657303,
+              "previous": {
+                "id": 1,
+                "a": [
+                  272.1935334834628,
+                  289.35718072510355
+                ],
+                "b": [
+                  292.3041570463454,
+                  353.41324096243346
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315.13588431987415,
+                  296.9458407972106
+                ],
+                "b": [
+                  280.9126457943666,
+                  301.74910234465034
+                ]
+              }
+            },
+            {
+              "frame": 59,
+              "marshGap": 3.2776727922710824,
+              "previous": {
+                "id": 1,
+                "a": [
+                  268.1935334834628,
+                  291.35718072510355
+                ],
+                "b": [
+                  288.3041570463454,
+                  355.41324096243346
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315.1115277909158,
+                  296.76361551861385
+                ],
+                "b": [
+                  274.9283035629827,
+                  301.8662471666054
+                ]
+              }
+            },
+            {
+              "frame": 60,
+              "marshGap": 6.004994459690845,
+              "previous": {
+                "id": 1,
+                "a": [
+                  264.1935334834628,
+                  293.35718072510355
+                ],
+                "b": [
+                  284.3041570463454,
+                  357.41324096243346
+                ]
+              },
+              "leader": {
+                "id": 6,
+                "a": [
+                  315.3333811574247,
+                  298.0370264094612
+                ],
+                "b": [
+                  274.7856835416556,
+                  307.0476258796321
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "nearPairs": 0,
+          "excursions": 0,
+          "endTravel": 1542.6814198837162,
+          "endJump": 137.38211869934295,
+          "rerouted": 8,
+          "extraLength": 689.0945121109592,
+          "maxExtra": 122.08018363037807,
+          "travel": 1240.9028576259125,
+          "moves": 64,
+          "leaderFrames": 0,
+          "worstLength": 0,
+          "scale": 1.5,
+          "messages": true,
+          "font": "500 21px \"IBM Plex Mono\",monospace",
+          "missing": 0,
+          "selectedMissing": 0,
+          "markerMoves": 0,
+          "leaderPairs": 12,
+          "leaderPairFrames": 11,
+          "westStarPairs": 0,
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "sideFlips": 1,
+          "selectedFlips": 0,
+          "slotJumps": 6,
+          "worstMissing": 0,
+          "geometryHash": "7183e910f80b2ccc41253f5d82fc94304bfaa6b068e802379f37cb0a01975087"
+        }
+      ]
+    }
+  }
+}
