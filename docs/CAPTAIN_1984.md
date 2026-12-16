@@ -399,6 +399,14 @@ After building the offline game run `BUILD=dist/Abyss.html OUT=results/command-r
 
 All 34 paired views retained the same journals, totals, patrol entries, command time, initial focus and port text. All 34 revised reviews returned focus to Command review with unchanged records and no detected overflow. A second Astra reader saw the revised D screen alone and correctly explained both ineligibility and New campaign. They could not see the intervening Title screen control from that view. The browser test exercised Back to ceasefire, Title screen and New campaign.
 
+### Check the decision against the log
+
+In [Command review](evidence/command-evidence/1440-B-ending-command.jpg), select **View transfer** to check why the ferry assignment counted. **View accord** opens [the ceasefire entry](evidence/command-evidence/1440-B-ending-accord.jpg) explaining why the mail still aboard earned no delivery credit. **Back to command review** restores focus to the patrol link you used, even if you moved to a different event.
+
+An independent Astra reader saw only [the second return](evidence/command-evidence/1440-A-second-command.jpg). They correctly attributed the transfer to Lark and the delivery to Sable, explained eligibility and the lack of openings, and identified both links. They flagged “Transfer optional” as a possible pending decision. Human interpretation remains untested.
+
+After `npm run build && npm run offline`, run `node tools/captain-ledger.mjs`, `node tools/captain-evidence.mjs` and `node tools/captain-headlines.mjs --survey-pier`. At 1440×900 with 120% text and [1920×1080 with 100%](evidence/command-evidence/1920-D-ending-command.jpg), [34 command assessments](evidence/command-evidence/report.json) yielded 46 verified log visits with exact UTC times, restored focus and unchanged saves. The same offline build passed [32 service record jumps](evidence/command-evidence/record.json) and [20 headline jumps](evidence/command-evidence/headlines.json). These are restored checkpoints in Linux Chromium.
+
 ## Last minute at Linden Roads
 
 [#223](https://github.com/bpuryear/abyss-hunters/issues/223) asks whether a free patrol receives impossible requests. The survey requires 60 consecutive slow samples by 06:20 UTC. On 4fe5933, both boats could volunteer at 06:19 even though one was still more than two kilometres from the centre of the 500 m circle. Simply closing the offer a minute earlier would also discard a valid report.

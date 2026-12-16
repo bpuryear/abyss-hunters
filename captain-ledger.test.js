@@ -45,7 +45,8 @@ function review(id,stage){
   const html=commandReview(career)
   assert.deepEqual(career,before)
   assert.match(html,/No openings for another command/)
-  assert.doesNotMatch(html,/data-patrol-event/)
+  const links=[...html.matchAll(/data-patrol-event="(\d+)"/g)].map(m=>m[1])
+  assert.deepEqual(links,career.secondReport||career.ending?.location==='sea'?['1','2']:['1'])
   return html
 }
 
