@@ -55,7 +55,7 @@ export function reviewFrame(s,patchExpiry){
   const trip=b.convoy?.shuttle
   // Link only public notices for the same consignment, never a private schedule.
   const announced=trip?.stamp===s.time&&trip.message&&convoy?.includes(trip.message)
-  return {time:s.time,speed:s.speed,heading:Math.round(s.heading)%360,x:s.x,y:s.y,gx:g.x,gy:g.y,radius:g.radius,alternate:!!b.traffic.diverted,
+  return {time:s.time,speed:s.speed,orderedSpeed:s.targetSpeed,heading:Math.round(s.heading)%360,x:s.x,y:s.y,gx:g.x,gy:g.y,radius:g.radius,alternate:!!b.traffic.diverted,
     routeReset:b.holdResetAt===s.time-1,trafficClosed:!!blocked(s),
     ternClosed:escortAt(view,b.traffic.diverted?'alternate':'main'),
     ...(b.reports166?{alternateExit:b.traffic.alternate.name}:{}),
