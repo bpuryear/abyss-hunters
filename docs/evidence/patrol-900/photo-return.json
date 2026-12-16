@@ -1,0 +1,243 @@
+{
+  "baseline": false,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "2bdcad6faf376d256af1ccecbe5f024671a33c79937d2d7f5ed5a51124d2c51d",
+  "runs": [
+    {
+      "name": "escape",
+      "before": {
+        "focus": "watchHistory",
+        "desk": null,
+        "visible": true,
+        "ringFits": true,
+        "ring": true,
+        "held": true,
+        "angle": "View 274° W",
+        "indicator": true,
+        "controls": {
+          "clock": "00:00",
+          "paused": true,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "rate": "1"
+        }
+      },
+      "photo": {
+        "focus": "leavePhoto",
+        "desk": null,
+        "visible": true,
+        "ringFits": true,
+        "ring": true,
+        "held": true,
+        "angle": "",
+        "indicator": false,
+        "controls": {
+          "clock": "00:00",
+          "paused": true,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "rate": "1"
+        }
+      },
+      "after": {
+        "focus": "watchHistory",
+        "desk": null,
+        "visible": true,
+        "ringFits": true,
+        "ring": true,
+        "held": true,
+        "angle": "View 274° W",
+        "indicator": true,
+        "controls": {
+          "clock": "00:00",
+          "paused": true,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "rate": "1"
+        }
+      }
+    },
+    {
+      "name": "return",
+      "before": {
+        "focus": "photo",
+        "desk": "Camera",
+        "visible": true,
+        "ringFits": true,
+        "ring": true,
+        "held": true,
+        "angle": "View 274° W",
+        "indicator": true,
+        "controls": {
+          "clock": "00:00",
+          "paused": true,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "rate": "1"
+        }
+      },
+      "photo": {
+        "focus": "leavePhoto",
+        "desk": "Camera",
+        "visible": true,
+        "ringFits": true,
+        "ring": true,
+        "held": true,
+        "angle": "",
+        "indicator": false,
+        "controls": {
+          "clock": "00:00",
+          "paused": true,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "rate": "1"
+        }
+      },
+      "after": {
+        "focus": "photo",
+        "desk": "Camera",
+        "visible": true,
+        "ringFits": true,
+        "ring": true,
+        "held": true,
+        "angle": "View 274° W",
+        "indicator": true,
+        "controls": {
+          "clock": "00:00",
+          "paused": true,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "rate": "1"
+        }
+      }
+    },
+    {
+      "name": "keep",
+      "before": {
+        "focus": "watchHistory",
+        "desk": null,
+        "visible": true,
+        "ringFits": true,
+        "ring": true,
+        "held": true,
+        "angle": "View 274° W",
+        "indicator": true,
+        "controls": {
+          "clock": "00:00",
+          "paused": true,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "rate": "1"
+        }
+      },
+      "photo": {
+        "focus": "leavePhoto",
+        "desk": null,
+        "visible": true,
+        "ringFits": true,
+        "ring": true,
+        "held": true,
+        "angle": "",
+        "indicator": false,
+        "controls": {
+          "clock": "00:00",
+          "paused": true,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "rate": "1"
+        }
+      },
+      "after": {
+        "focus": "watchHistory",
+        "desk": null,
+        "visible": true,
+        "ringFits": true,
+        "ring": true,
+        "held": false,
+        "angle": "View 245° SW",
+        "indicator": false,
+        "controls": {
+          "clock": "00:00",
+          "paused": true,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "rate": "1"
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "short": {
+    "focus": "photo",
+    "desk": "Camera",
+    "visible": true,
+    "ringFits": true,
+    "ring": true,
+    "held": false,
+    "angle": "View 245° SW",
+    "indicator": false,
+    "controls": {
+      "clock": "00:00",
+      "paused": true,
+      "orders": [
+        36,
+        9,
+        38
+      ],
+      "rate": "1"
+    }
+  },
+  "narrow": {
+    "focus": "watchHistory",
+    "desk": null,
+    "visible": true,
+    "ringFits": true,
+    "ring": true,
+    "held": false,
+    "angle": "View 245° SW",
+    "indicator": true,
+    "controls": {
+      "clock": "00:00",
+      "paused": true,
+      "orders": [
+        36,
+        9,
+        38
+      ],
+      "rate": "1"
+    }
+  },
+  "passed": true
+}

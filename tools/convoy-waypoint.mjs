@@ -22,7 +22,7 @@ const out=process.env.OUT||(crossing?'results/crossing-waypoint':'results/convoy
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
-const viewport={width:960,height:600}
+const viewport={width:Number(process.env.WIDTH||960),height:600}
 const report={raw,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),viewport,scale:120,steps:[],errors:[]}
 try{
   const p=await browser.newPage({viewport})
@@ -59,7 +59,7 @@ try{
     await tools()
     await act('waypoint')
     // A deliberately long detour should warn before committing.
-    await p.mouse.click(255,250)
+    await p.mouse.click(viewport.width/2-225,250)
     await p.waitForSelector('#detourPreview')
     assert.match(await p.innerText('#routeAlert'),/No full hold/)
     assert.ok((await p.innerText('#detourPreview')).includes('Paused at '+start))
@@ -93,7 +93,7 @@ try{
   await tools()
   await shot('tools')
   await act('waypoint')
-  await p.mouse.move(255,250)
+  await p.mouse.move(viewport.width/2-225,250)
   await shot('plot')
   await escape()
   await shot('cancel-plot')
@@ -130,6 +130,8 @@ try{
     await act('brief')
     await act('bookWatch')
     await shot('booked')
+    const ordersBox=await p.locator('#patrolDesk').boundingBox(),receipt=await p.locator('#hint').boundingBox()
+    if(viewport.width<960)assert.ok(!ordersBox||ordersBox.y+ordersBox.height<=receipt.y,'Orders covers the booking receipt')
     assert.match(await p.innerText('#patrolTaskNow'),/Record Kelda/)
     const run=async()=>{
       await act('rate')

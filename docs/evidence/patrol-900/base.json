@@ -1,0 +1,104 @@
+{
+  "baseline": true,
+  "sha256": "8bfbd311666b03d3654fa67b5402e8378629a3fc4a0b115486659cc89021ab31",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "900-exterior-play",
+      "width": 900,
+      "height": 600,
+      "scale": 120,
+      "shell": false,
+      "blocked": [
+        "rate"
+      ],
+      "outside": [
+        "nextEvent",
+        "rate"
+      ],
+      "overlap": [],
+      "clock": "00:02 / 22:00",
+      "paused": true,
+      "task": "",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "helm": [],
+      "stations": false
+    },
+    {
+      "name": "900-chart-play",
+      "width": 900,
+      "height": 600,
+      "scale": 120,
+      "shell": false,
+      "blocked": [],
+      "outside": [],
+      "overlap": [],
+      "clock": "00:02 / 22:00",
+      "paused": true,
+      "task": "",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "helm": [],
+      "stations": false
+    },
+    {
+      "name": "959-exterior-play",
+      "width": 959,
+      "height": 720,
+      "scale": 100,
+      "shell": false,
+      "blocked": [
+        "32×"
+      ],
+      "outside": [
+        "32×"
+      ],
+      "overlap": [],
+      "clock": "00:02 / 22:00",
+      "paused": true,
+      "task": "",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "helm": [],
+      "stations": false
+    },
+    {
+      "name": "959-chart-play",
+      "width": 959,
+      "height": 720,
+      "scale": 100,
+      "shell": false,
+      "blocked": [],
+      "outside": [],
+      "overlap": [],
+      "clock": "00:02 / 22:00",
+      "paused": true,
+      "task": "",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "helm": [],
+      "stations": false
+    }
+  ],
+  "errors": [],
+  "losses": [
+    "900-exterior-play",
+    "900-chart-play",
+    "959-exterior-play",
+    "959-chart-play"
+  ],
+  "passed": false
+}

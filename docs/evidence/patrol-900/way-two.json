@@ -1,0 +1,144 @@
+{
+  "raw": "[19,8,210,[[0,\"kelda155\",4,\"auto\"]],1368948613]",
+  "sha256": "d53c2c3e8506d3e7186573e12cdf1ac3505e6de2f89f686aec2e36f2c34abdff",
+  "browser": "156.0.8078.79",
+  "viewport": {
+    "width": 900,
+    "height": 600
+  },
+  "scale": 120,
+  "steps": [
+    {
+      "name": "start",
+      "clock": "03:30",
+      "task": "Prevent Kelda’s delivery\nQuay closes 11:00 · Patrol ends 22:00",
+      "focus": "external",
+      "paused": true
+    },
+    {
+      "name": "orders",
+      "clock": "03:30",
+      "task": "Prevent Kelda’s delivery\nQuay closes 11:00 · Patrol ends 22:00",
+      "focus": "deskClose",
+      "paused": true
+    },
+    {
+      "name": "booking",
+      "clock": "03:30",
+      "task": "Prevent Kelda’s delivery\nQuay closes 11:00 · Patrol ends 22:00",
+      "focus": "panelTitle",
+      "panel": "Battle orders\nSable · Norwegian Sea · 1987\nClock held · 03:30 / 22:00\n\nNow · Prevent delivery to East Quay by 11:00.\nThen · Stay inside the gold circle at East exit for 12 seconds while open.\n\nPilot booking · 00:30 left\n30 s crew\nKelda · Inbound\nEast hold\n12 s fixed\nWest hold\n210 s fixed\nBooking fixes the pilot at East exit. Otherwise Fjord’s solo arrival can swap holds. Traffic can still interrupt either hold.\nOriginal assignment\nPrevent delivery. If Kelda diverts, file for 30 s of crew time. After booking closes at 04:00, you can still accept the watch until 06:00.\nWait for reports\nArrival watch\nFleet needs proof East Quay is operating. Record Kelda’s delivery instead. No credit for diversion. This change is final.\nAccept watch + pilot · 30 s now · 0 s left\n\nPort · 01:50 Aster at East Quay until 03:45. Kelda must yield on approach.\n\nYou command Sable. Switching views keeps your orders. V changes view. Space pauses or resumes.\n\nRoutes and timing\nCamera controls\nCrew and damage\nSaving and returning\nHelm and chart controls\nWithdraw from Kelda…\nBack to helm · Paused",
+      "paused": true
+    },
+    {
+      "name": "tools",
+      "clock": "03:30",
+      "task": "Prevent Kelda’s delivery\nQuay closes 11:00 · Patrol ends 22:00",
+      "focus": "deskClose",
+      "paused": true
+    },
+    {
+      "name": "plot",
+      "clock": "03:30",
+      "task": "Prevent Kelda’s delivery\nQuay closes 11:00 · Patrol ends 22:00",
+      "focus": "stationsToggle",
+      "paused": true
+    },
+    {
+      "name": "cancel-plot",
+      "clock": "03:30",
+      "task": "Prevent Kelda’s delivery\nQuay closes 11:00 · Patrol ends 22:00",
+      "focus": "stationsToggle",
+      "paused": true
+    },
+    {
+      "name": "preview",
+      "clock": "03:30",
+      "task": "Prevent Kelda’s delivery\nQuay closes 11:00 · Patrol ends 22:00",
+      "focus": "",
+      "panel": "Review course\nEast exit · Paused at 03:30\nNow · 16 kn\n10:45\nAfter W1\nNo entry by 22:00\nContinue\nBrake at W1\nOrder\nHold ends\nCool at\n12 kn\nNo hold\n—\n16 kn\nNo hold\n—\n22 kn\nNo hold\n04:09\n28 kn\nNo hold\n03:59\n\nNo turn before deadline · Proposed 16 kn\n\nNo full hold before the deadline.\n\nHold locked until objective complete. Entry counts as second 1 of 12. Assumes no new incidents.\n\nKeep course\nSet W1 · 16 kn anyway",
+      "paused": true
+    },
+    {
+      "name": "cancel-preview",
+      "clock": "03:30",
+      "task": "Prevent Kelda’s delivery\nQuay closes 11:00 · Patrol ends 22:00",
+      "focus": "map",
+      "paused": true
+    },
+    {
+      "name": "w1",
+      "clock": "03:30",
+      "task": "Prevent Kelda’s delivery\nQuay closes 11:00 · Patrol ends 22:00",
+      "focus": "map",
+      "paused": true
+    },
+    {
+      "name": "w1-orders",
+      "clock": "03:30",
+      "task": "Prevent Kelda’s delivery\nQuay closes 11:00 · Patrol ends 22:00",
+      "focus": "deskClose",
+      "paused": true
+    },
+    {
+      "name": "w1-tools",
+      "clock": "03:30",
+      "task": "Prevent Kelda’s delivery\nQuay closes 11:00 · Patrol ends 22:00",
+      "focus": "deskClose",
+      "paused": true
+    },
+    {
+      "name": "direct",
+      "clock": "03:30",
+      "task": "Prevent Kelda’s delivery\nQuay closes 11:00 · Patrol ends 22:00",
+      "focus": "",
+      "panel": "Review course\nEast exit · Paused at 03:30\nNow · 16 kn\nNo entry by 22:00\nDirect entry\n10:45\nOrder\nHold ends\nCool at\n12 kn\n13:20\n—\n16 kn\n10:56\n—\n22 kn\n11:55\n04:09\n28 kn\n11:43\n03:59\n\nProposed 16 kn\n\nHold locked until objective complete. Entry counts as second 1 of 12. Assumes no new incidents.\n\nKeep course\nGo direct · 16 kn",
+      "paused": true
+    },
+    {
+      "name": "after-direct",
+      "clock": "03:30",
+      "task": "Prevent Kelda’s delivery\nQuay closes 11:00 · Patrol ends 22:00",
+      "focus": "stationsToggle",
+      "paused": true
+    },
+    {
+      "name": "manual",
+      "clock": "03:30",
+      "task": "Prevent Kelda’s delivery\nQuay closes 11:00 · Patrol ends 22:00",
+      "focus": "patrolTaskNow",
+      "paused": true
+    },
+    {
+      "name": "auto",
+      "clock": "03:30",
+      "task": "Prevent Kelda’s delivery\nQuay closes 11:00 · Patrol ends 22:00",
+      "focus": "patrolTaskNow",
+      "paused": true
+    },
+    {
+      "name": "booked",
+      "clock": "03:30",
+      "task": "Record Kelda at East Quay\nQuay closes 11:00 · Patrol ends 22:00 · East booked · 12 s",
+      "focus": "brief",
+      "paused": true
+    },
+    {
+      "name": "damage",
+      "clock": "06:10",
+      "task": "Record Kelda at East Quay\nQuay closes 11:00 · Patrol ends 22:00 · East booked · 12 s",
+      "focus": "pause",
+      "paused": true
+    },
+    {
+      "name": "result",
+      "clock": "10:56 / 22:00",
+      "task": "Hold East exit · 11/12 sPatrol ends 22:00 · East booked · 12 s",
+      "focus": "panelTitle",
+      "panel": "Patrol complete\nNorwegian Sea · Sable · #8\n\nKelda’s arrival recorded at 09:35. Sable cleared East exit after 12 consecutive seconds.\n\nPATROL COST\nTime at sea\n10:56\nHull remaining\n100%\nRepair kits left\n3\nSupport left\n00:00\nCONFIRMED\nArrival watch\nComplete · 09:35\nEast exit\nClear · 10:56\nCampaign\nUnchanged\nRestart from 00:00\nStandard battle\nBroken convoy\nSealed watch\nTitle screen\n\nReview 03:30 to retry before accepting Arrival watch.\n\nReview · Chart, watch log and retry",
+      "paused": false
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

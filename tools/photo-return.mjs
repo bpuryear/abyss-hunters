@@ -238,7 +238,7 @@ async function standard(){
   await p.waitForSelector('#photoTools:visible')
   await press('v')
   await press('k')
-  await p.setViewportSize({width:959,height:720})
+  await p.setViewportSize({width:899,height:720})
   await p.waitForSelector('#game.photo:not(.folded)')
   await press('p')
   await p.waitForSelector('#game.exterior:not(.photo)')
