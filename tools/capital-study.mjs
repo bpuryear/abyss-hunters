@@ -5,6 +5,8 @@
 // DECK=1 PAIR=/tmp/p6-former OUT=/tmp/p6-current node tools/capital-study.mjs
 // BRIDGE=1 BEFORE_DECK=5aa6350 OUT=/tmp/glass-old node tools/capital-study.mjs
 // BRIDGE=1 PAIR=/tmp/glass-old OUT=/tmp/glass-new node tools/capital-study.mjs
+// BAYS=1 BASE=0aa9435 OUT=/tmp/boatbay/base node tools/capital-study.mjs --before
+// BAYS=1 PAIR=/tmp/boatbay/base OUT=/tmp/boatbay/current node tools/capital-study.mjs
 import {build} from 'esbuild'
 import {chromium} from 'playwright-core'
 import {execFileSync} from 'node:child_process'
@@ -16,15 +18,18 @@ const out=process.env.OUT
 assert.ok(out,'Set OUT to a capture directory')
 const deckViews=process.env.DECK==='1'
 const bridgeViews=process.env.BRIDGE==='1'
-const beforeDeck=process.env.BEFORE_DECK
-const revision=beforeDeck||(process.argv.includes('--before')?(process.env.BASE||'6e6fa74'):null)
+const bayViews=process.env.BAYS==='1'
+const beforeDeck=bayViews?null:process.env.BEFORE_DECK
+const revision=beforeDeck||(process.argv.includes('--before')?(process.env.BASE||(bayViews?'0aa9435':'6e6fa74')):null)
 const base=revision?execFileSync('git',['rev-parse','--verify','--end-of-options',revision+'^{commit}'],{encoding:'utf8'}).trim():null
 const pair=process.env.PAIR?JSON.parse(await readFile(process.env.PAIR+'/report.json','utf8')):null
 const deckFile='models/capital-deck.js'
 const deck=beforeDeck?execFileSync('git',['show',base+':'+deckFile]):await readFile(deckFile)
 const bridgeFile='models/capital-bridge.js'
 const bridge=beforeDeck?execFileSync('git',['show',base+':'+bridgeFile]):await readFile(bridgeFile)
-const mesh=base?execFileSync('git',['show',base+':historical.js']):await readFile('historical.js')
+const stacksFile='models/capital-stacks.js'
+const stacks=bayViews&&(base?execFileSync('git',['show',base+':'+stacksFile]):await readFile(stacksFile))
+const mesh=base&&!bayViews?execFileSync('git',['show',base+':historical.js']):await readFile('historical.js')
 const hash=data=>createHash('sha256').update(data).digest('hex')
 const probe=`
 import * as T from 'three'
@@ -104,6 +109,7 @@ window.shoot=({yaw=0,pitch=0,t,range,detail,pose,measure,phase,live})=>{
 `
 const bundle=await build({stdin:{contents:probe,resolveDir:process.cwd()},write:false,bundle:true,
   plugins:[{name:'capital-source',setup(b){
+    if(bayViews&&base)b.onLoad({filter:/\/models\/capital-stacks\.js$/},()=>({contents:stacks}))
     b.onLoad({filter:/\/historical\.js$/},()=>({contents:mesh}))
     b.onLoad({filter:/\/models\/capital-deck\.js$/},()=>({contents:deck}))
     b.onLoad({filter:/\/models\/capital-bridge\.js$/},()=>({contents:bridge}))
@@ -114,6 +120,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bi
 try{
   await mkdir(out,{recursive:true})
   const report={viewport,base,browser:browser.version(),historical:hash(mesh),deck:hash(deck),bridge:hash(bridge),frames:[]},errors=[]
+  if(bayViews)report.stacks=hash(stacks)
   const id='P6'
   const page=await browser.newPage({viewport})
   page.on('pageerror',e=>errors.push(e.message))
@@ -136,6 +143,9 @@ try{
   ]:bridgeViews?[
     ['ordinary'],['front',179.9,1,36,[0,25,-38]],['corner',128,7,34,[4,25,-35]],
     ['bridge',-132,16,65,[0,25,-31]],['quarter',132,11],['distant',90,6,935]
+  ]:bayViews?[
+    ['fore-starboard',85,35,12,[10.84,14,8]],['aft-port',-105,35,12,[-10.84,14,35]],
+    ['both-bays',64,31,35,[10.84,14,21.5]],['ordinary'],['distant',90,6,935]
   ]:[
     ['ordinary'],['beam',90,6],['quarter',132,11],['above',55,43],['port',-82,14],
     ['bridge',-132,16,65,[0,25,-31]],['launches',82,27,59,[6,17,10]],
@@ -161,7 +171,7 @@ try{
       const previous=pair.frames.find(f=>f.file===file)
       assert.ok(previous,'Missing paired frame '+file)
       assert.deepEqual(pair.viewport,viewport)
-      if(bridgeViews){
+      if(bridgeViews||bayViews){
         assert.equal(frame.calls,previous.calls)
         assert.ok(frame.triangles-previous.triangles<142)
       }

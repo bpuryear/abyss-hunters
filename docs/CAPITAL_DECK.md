@@ -2,6 +2,29 @@
 
 Art handoff for [surface scale #3](https://github.com/bpuryear/abyss-hunters/issues/3) and [the 1987 theatre #7](https://github.com/bpuryear/abyss-hunters/issues/7). The art team owns the ship. Build owns the orbit, HUD and state. The observation and performance questions in #3 remain open.
 
+## Open and covered launches
+
+Iowa previously carried four identical orange covers. The forward pair remain covered. The two aft launches now have a tapered bow, a shaded floor with timber boards, three benches and a warm rubbing strip. The local game model measures roughly 9.5 m by 2.8 m per boat. These are original scale cues. They stay aboard and have no separate crew, physics or patrol slot.
+
+[Original cover](evidence/capital-deck/launches/before.jpg) · [First open boat](evidence/capital-deck/launches/trial.jpg) · [Revised launch](evidence/capital-deck/launches/final.jpg) · [Both bays](evidence/capital-deck/launches/bays.jpg)
+
+One independent reviewer compared four shuffled pairs of 1440 × 900 game renders. The open boats won the two close views. At normal distance the reviewer valued the orange covers but attributed them to the wrong frame. Count that comparison as inconclusive. The distant pair tied. The reviewer flagged the squared bow and supports that looked detached. The original flat beam ended below the rising bow.
+
+The second pass tightened the shade below each boat, replaced the flat supports with paired sloping cheeks and tapered the bow of the open launch. The darker paint low inside the boat is fixed to its vertices. A second reviewer preferred the revision in three shuffled close comparisons, narrowly on the covered boat. The tops of the supports still read as square from some angles. Neither trial establishes how the details read in motion on a native display.
+
+The 270 m ship stays in one hull draw. Both ranges gained 100 triangles, reaching 19,982 near and 15,666 far. The added vertex buffers cost 10,800 bytes. Both boats retain their seats or canvas when the thin lines drop away. Paired cameras, clocks and scene draw counts match across all five views. The Blender export preserved positions and paint exactly and passed all 49 pennant samples.
+
+[Control](evidence/capital-deck/launches/before.json) · [First trial](evidence/capital-deck/launches/trial.json) · [Final measurements](evidence/capital-deck/launches/final.json) · [Export check](evidence/capital-deck/launches/export.json)
+
+The first three angles use a local camera pivot on the rolling ship. The ordinary and 935 m frames use the normal ship pivot. The control swaps only the boat and stack builder at 0aa9435. Ray checks cover both sides and detail ranges. Use the same display backend for both runs.
+
+```sh
+node --test capital-deck.test.js
+BAYS=1 BASE=0aa9435 OUT=/tmp/bays-before node tools/capital-study.mjs --before
+BAYS=1 PAIR=/tmp/bays-before OUT=/tmp/bays-after node tools/capital-study.mjs
+node tools/deck-export.mjs /tmp/bays-model P6
+```
+
 ## Bridge glazing
 
 The upper windows looked like a solid dark strip in the original 1987 exterior. The revised bridge has 56 recessed panes around two levels, including 11 lower and seven upper front panes. The sill, shaded top edge and posts follow the flared walls. A cool tint fades up into the shade of the overhang. This baked color remains fixed as the camera moves. The game and Blender use the same vertex colors. The 270 × 33 m hull, camera, motion and gameplay state stay unchanged.

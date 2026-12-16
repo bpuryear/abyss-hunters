@@ -1,5 +1,5 @@
 // Heights above the weather deck. Both boat bays open outboard.
-export function capitalStacks({block,pole,quad,tri},y){
+export function capitalStacks({block,pole,quad,tri,glazing},y){
   const steel=0x77858d, light=0xaab5b8, edge=0x94a2a8, slate=0x485862
   const trim=0x303d46, glass=0x213944, recess=0x17232a, sides=[-1,1]
   function join(col,a,b){
@@ -82,7 +82,7 @@ export function capitalStacks({block,pole,quad,tri},y){
     }
   }
 
-  function tender(s,z){
+  function tender(s,z,open){
     const x=s*10.84
     block(slate,s*10.52,y+3.72,z,5.33,.4,11.9,.76)
     panel(trim,s*5.73,4.24,z,2.88,8.75)
@@ -90,42 +90,87 @@ export function capitalStacks({block,pole,quad,tri},y){
     panel(recess,s*5.76,4.27,z,2.18,1.06)
     panel(steel,s*5.79,4.32,z,2.06,.9)
     panel(0xd8b876,s*5.82,5.32,z+.25,.085,.24)
-    // Full transom and pinched bow under a raised canvas cover.
-    const plan=[[.31,-1],[.87,-.69],[1,-.29],[.96,.68],[.66,.97],
-      [-.66,.97],[-.96,.68],[-1,-.29],[-.87,-.69],[-.31,-1]]
+    // Half-breadths from stem to transom. The open boat has a finer bow.
+    const side=open?[[.09,-1],[.75,-.76],[1,-.29],[.94,.68],[.62,.97]]:
+      [[.31,-1],[.87,-.69],[1,-.29],[.96,.68],[.66,.97]]
+    const plan=side.concat(side.slice().reverse().map(([u,v])=>[-u,v]))
     // Two tones of contact shade on the cradle deck. Follow the bow
     // taper but keep the shadow flat below the sheer of the hull.
     const shade=(w,l)=>plan.map(([u,v])=>[x+w*u,y+4.145,z+l*v])
-    const core=shade(1.27,4.38)
-    join(0x35454e,shade(1.7,4.95),core)
+    const core=shade(1.17,4.21)
+    join(0x35454e,shade(1.5,4.78),core)
     lid(0x22323b,core)
     function strake(h,w,l){
-      return plan.map(([u,v])=>[x+w*u,y+h+.29*Math.max(0,-v),z+l*v])
+      return plan.map(([u,v])=>{
+        const rise=open?(v<0?.44:.13)*v*v:.29*Math.max(0,-v)
+        return [x+w*u,y+h+rise,z+l*v]
+      })
     }
     const bottom=strake(4.63,.58,3.86), chine=strake(5.14,1.18,4.43)
     const rail=strake(5.86,1.39,4.8), gunwale=strake(6.05,1.4,4.82)
-    const canvas=strake(6.51,1.06,4.18)
     lid(trim,bottom.slice().reverse())
     join(trim,bottom,chine)
     join(0xd2d3c6,chine,rail)
-    join(slate,rail,gunwale)
-    join(0xb97638,gunwale,canvas)
-    lid(0xd19956,canvas)
+    join(open?0xa85e32:slate,rail,gunwale)
+    if(open){
+      // Leave the after launches uncovered. A narrow coaming leads down
+      // to a shaded footwell. The rim rises toward both ends.
+      const lip=strake(6.04,1.17,4.53)
+      const floor=plan.map(([u,v])=>[x+u*1.03,y+5.22,z+v*4.02])
+      join(0xd4c49e,gunwale,lip)
+      for(let i=0;i<lip.length;i++){
+        const j=(i+1)%lip.length
+        glazing(0x64787b,0x263943,lip[i],floor[i],floor[j],lip[j])
+      }
+      lid(0x273b42,floor)
+      const plank=(col,w,h,a,b)=>{
+        quad(col,[x-w,y+h,z+a],[x-w,y+h,z+b],[x+w,y+h,z+b],[x+w,y+h,z+a])
+      }
+      for(const offset of [-1.38,1.38]){
+        plank(0x725842,.76,5.24,offset-.84,offset+.84)
+        plank(0x947250,.51,5.25,offset-.84,offset+.84)
+      }
+      // Thwarts meet the curved lining at different widths. Bed the
+      // hanging falls at the end seats, leaving the middle seat clear.
+      for(const [dz,w] of [[-2.74,1.02],[0,1.15],[2.74,1.1]]){
+        const a=dz-.25,b=dz+.25
+        plank(0xba8755,w,5.83,a,b)
+        for(const v of [a,b]){
+          const u=Math.sign(v-dz)*w
+          quad(0x795236,[x-u,y+5.7,z+v],[x+u,y+5.7,z+v],
+            [x+u,y+5.83,z+v],[x-u,y+5.83,z+v])
+        }
+        if(dz)plank(trim,.83,5.84,dz-.13,dz+.13)
+      }
+    }else{
+      const canvas=strake(6.51,1.06,4.18)
+      join(0xb97638,gunwale,canvas)
+      lid(0xd19956,canvas)
+    }
     for(const dz of [-2.74,2.74]){
       const at=z+dz
-      block(trim,x,y+4.08,at,2.55,.64,.4)
+      // Two sloped cheeks support the chine instead of crossing the
+      // keel with a flat beam. The forward cradle follows the rising bow.
+      for(const sign of sides){
+        const face=v=>[[x,y+4.1,v],[x+sign*1.13,y+(dz<0?5.48:5.29),v],[x+sign*1.13,y+4.1,v]]
+        const [a,b,c]=face(at-sign*.2),[d,e,f]=face(at+sign*.2)
+        tri(slate,a,b,c)
+        tri(slate,d,f,e)
+        quad(trim,c,b,e,f)
+        quad(0x695344,a,d,e,b)
+      }
       const elbow=[s*8.56,y+7.95,at],head=[s*11.45,y+8.79,at]
       pole(edge,[s*7.75,y+4.1,at],elbow,.23)
       pole(light,elbow,head,.17)
       pole(steel,[s*8.29,y+6.59,at],head,.09)
-      pole(trim,head,[s*11.45,y+6.46,at],.054)
+      pole(trim,head,[s*11.45,y+(open?5.81:6.46),at],.054)
       pole(steel,[s*8.83,y+1.45,at],[s*12.75,y+3.75,at],.19)
     }
   }
   for(const [z,length] of [[8,15.9],[35,10.65]]){
     block(steel,0,y+4,z,11.4,3.26,length,.75)
     block(slate,0,y+7.2,z,13.4,.38,length+.16,.9)
-    for(const s of sides)tender(s,z)
+    for(const s of sides)tender(s,z,z===35)
   }
 
   // Raised skylights break up the long gallery roof in the overhead view.

@@ -77,6 +77,27 @@ test('all nine painted ends face outwards in both ranges',()=>{
   }
 })
 
+test('Iowa keeps the forward launches covered and the aft benches and footwells exposed in both ranges',()=>{
+  const model=build()
+  for(const ppm of [1,3]){
+    model.userData.flyPennant(.5,10,0,ppm)
+    for(const x of [-10.84,10.84]){
+      const surface=(z,y)=>{
+        const [hit]=new Raycaster(new Vector3(x,y,z),new Vector3(0,-1,0)).intersectObject(model)
+        assert.ok(hit&&hit.face.normal.y>.99,`expected an upward face at x=${x}, z=${z}, ppm=${ppm}`)
+        return hit.point.y
+      }
+      // The old canvas sits just above the lower ray origin.
+      assert.ok(surface(9,15.2)>14.9)
+      for(const [z,height] of [[35,5.83],[35.39,5.22],[36,5.25]]){
+        const top=surface(z,14.9)
+        assert.ok(Math.abs(top-(8.4+height))<.001,`unexpected height ${top} at x=${x}, z=${z}, ppm=${ppm}`)
+        assert.ok(Math.abs(surface(z,15.2)-top)<.001)
+      }
+    }
+  }
+})
+
 test('both bridge tiers show recessed panes, separate posts and a lit sill from outside',()=>{
   const model=build()
   const glass=(x,y)=>{
