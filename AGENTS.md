@@ -217,7 +217,7 @@ Issue coverage at handoff, in numerical order. Use the live issues for priority 
 
 | Issue | Existing work | Open check |
 | --- | --- | --- |
-| #1 | Sandbox first | Integrated patrol before campaign expansion |
+| #1 | Sandbox Campaign · #223 | One captain, two departures and a changed world |
 | #2 | Objective scale checks | Eight crossing names and five messages through 150% text |
 | #3 | Follow camera in #99 | Shallow and deep starts, turns and slowdowns at 1× |
 | #5 | Separate front and port state | Assigned and free departures through second voyage |
@@ -251,9 +251,9 @@ Art handoff · The 1944 Gato bridge shipped in #63 and the 1943 T class bridge i
 
 Art · [#73](https://github.com/bpuryear/abyss-hunters/issues/73) on `art/sable-mast` owns the playable boat mast geometry and lens transform, starting with 1987 Trafalgar. See [local transforms and paired side and waterline views](docs/MAST_ART.md) at both limits. Build owns station input and state.
 
-## Standing priority · Sandbox systems first
+## Standing priority · Sandbox Campaign
 
-Build reusable systems and gameplay mechanics that work across the sandbox. Do not optimize individual encounters, script special cases for a particular scenario or tune seed outcomes. Use encounters only as reproducible tests of shared rules. Defer campaign development until the sandbox supports deep, varied play. Priorities include vessel models, physical seabed terrain, underwater atmosphere, listening gameplay, depth pressure, handling, damage and independent groups.
+Build reusable systems and gameplay mechanics that work across the sandbox. Do not optimize individual encounters, script special cases for a particular scenario or tune seed outcomes. Use encounters only as reproducible tests of shared rules. The [Sandbox Campaign](https://github.com/bpuryear/abyss-hunters/issues/223) is the core game. Start with a named captain, a playable 1984 patrol and a second departure shaped by its consequences. Follow the [live build order](https://github.com/bpuryear/abyss-hunters/issues/1). Priorities include vessel models, physical seabed terrain, underwater atmosphere, listening gameplay, depth pressure, handling, damage and independent groups.
 
 Every specialist should read docs/STUDIO_GOAL.md for the shared project goal. Read docs/PROJECT_STATE.md, docs/KNOWN_ISSUES.md and docs/GAME_DESIGN.md first. Keep the patrol executable. Use isolated topic branches for concurrent owners. Agree the state contract before touching shared files. Keep hidden world data out of presentation. Use fictional parameter sets.
 

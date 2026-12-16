@@ -2,7 +2,13 @@
 
 Start with the [design direction](VISION.md) and the [live backlog](https://github.com/bpuryear/abyss-hunters/issues/1). Use [Project state](PROJECT_STATE.md) and [Known issues](KNOWN_ISSUES.md) to check what has shipped since this review. The links below pair a player question with a proposed test. They leave room for better solutions.
 
-## Now · Make a patrol worth continuing
+## Now · One captain through a changing war
+
+[Sandbox Campaign · #223](https://github.com/bpuryear/abyss-hunters/issues/223) is the core game. Choose the conflict and navy, name a captain, receive an initial command and choose a mission or free patrol. Bring the same boat and captain back into a changed world. Let the conflict escalate and resolve, then tell the story of the war and the career separately.
+
+Begin with the 1984 North Atlantic and Norwegian Sea. The first build should reach a playable patrol and resume it from a save. The next should let the captain sail again with a different choice because of what happened. Use the [live queue](https://github.com/bpuryear/abyss-hunters/issues/1) to coordinate work on shared files. The earlier patrol evidence below informs those builds.
+
+### Make a patrol worth continuing
 
 **Playtest question** — When something changes in the world, can the captain explain what happened, what they decided and why they stayed out or returned? Use the same underlying rules in different regions. Keep the existing timed modes playable.
 
@@ -42,9 +48,9 @@ See the [three-episode field notes](COLD_WATERS_FIELD_NOTES.md) for chart readab
 4. Compare fixed and adaptive decisions. Include opportunity costs, damage and partial success. Require players to explain the outcome and choose to replay before expanding the campaign.
 5. In parallel, benchmark motion, distant visibility, water, audio and camera continuity on matched scenes. Keep M2 performance, long sessions, saves, independent novice play and blinded external evaluation as open gates.
 
-## Later · Carry consequences between patrols
+## First campaign comparison · Two departures
 
-After repeated sandbox play demonstrates meaningful choices, connect [the strategic map and port · #5](https://github.com/bpuryear/abyss-hunters/issues/5) across two departures. Test whether a captain can distinguish a personal consequence from news elsewhere. Then check [career progression and the final retrospective · #9](https://github.com/bpuryear/abyss-hunters/issues/9) against the recorded history. Keep broader campaign expansion behind those sandbox priorities.
+Use the [strategic map and port · #5](https://github.com/bpuryear/abyss-hunters/issues/5) to compare accepting a ferry request with sailing elsewhere. Track who actually responded, time spent and the next scheduled trip. Require a different playable opportunity alongside an independent world event. Reload on both sides of the return and check for duplicate credit. A missed mission can coexist with a safe return. Verify the [career and retrospective · #9](https://github.com/bpuryear/abyss-hunters/issues/9) against that record.
 
 ## Handoff and research
 

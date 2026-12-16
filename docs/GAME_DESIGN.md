@@ -4,9 +4,9 @@
 
 Each button does the single thing it names. Players choose their own orders. Selecting an objective must leave heading, speed and depth alone. Show consequences in forecasts without steering, starting a sequence or choosing a recommended solution. Keyboard shortcuts invoke the same direct controls.
 
-## Standing priority · Sandbox systems first
+## Standing priority · Sandbox Campaign
 
-Build reusable systems and gameplay mechanics that work across the sandbox. Do not optimize individual encounters, script special cases for a particular scenario or tune seed outcomes. Use encounters only as reproducible tests of shared rules. Defer campaign development until the sandbox supports deep, varied play. Priorities include vessel models, physical seabed terrain, underwater atmosphere, listening gameplay, depth pressure, handling, damage and independent groups.
+Build reusable systems and gameplay mechanics that work across the sandbox. Do not optimize individual encounters, script special cases for a particular scenario or tune seed outcomes. Use encounters only as reproducible tests of shared rules. The [Sandbox Campaign](https://github.com/bpuryear/abyss-hunters/issues/223) is the core game. Start with a named captain, a playable 1984 patrol and a second departure shaped by its consequences. Follow the [live build order](https://github.com/bpuryear/abyss-hunters/issues/1). Priorities include vessel models, physical seabed terrain, underwater atmosphere, listening gameplay, depth pressure, handling, damage and independent groups.
 
 A seeded front spans Rime, Sula, Varg, Hest and Narvik. The red arrow forecasts an enemy push. Win there to cancel the push, or fight elsewhere and concede a step. Each successful patrol raises its sector by two steps up to +2. Three fully held sectors decide the war. At turn twelve the sum must be positive for Sable to win. Losing Sable ends the campaign immediately. Refit restores the boat and stores but costs a turn and leaves the push uncontested. Once per campaign, a covered refit spends the reserve to prevent the loss of a step. Both refits still advance the calendar.
 
