@@ -177,7 +177,7 @@ columns=[
  (344,[('1944','essex'),('1987    /    CARRIERS','nimitz forrestal kittyhawk kiev tarawa iwojima'),('1987    /    SUPPORT','algol regent tide')]),
  (252,[('1987    /    SUPPORT','sacramento wichita emory spear yellowstone olna ugra mars kilauea rover newport edenton hecla dubna amur')]),
  (264,[('1987    /    CRUISERS','kirov longbeach california virginia ticonderoga belknap leahy kresta2 kresta1 kynda'),('1987    /    ESCORTS','kidd spruance udaloy sovremenny bristol kashin')]),
- (184,[('1987    /    ESCORTS','perry knox adams garcia brooke type22 type42 type21 leander petya grisha'),('1987    /    SUBMARINES','typhoon delta3 oscar yankee resolution franklin')]),
+ (184,[('1987    /    ESCORTS','perry knox adams garcia brooke type22 type42 type21 leander petya grisha narvik nordkapp'),('1987    /    SUBMARINES','typhoon delta3 oscar yankee resolution franklin')]),
  (145,[('1987    /    SUBMARINES','lafayette madison echo2 losangeles november golf charlie foxtrot tango sturgeon porpoise valiant churchill juliett permit swiftsure alfa skipjack romeo whiskey kilo')])]
 left=-744.5
 placed=set()
@@ -207,7 +207,7 @@ for width,sections in columns:
     left+=25.8+width
 assert placed==set(register)
 label('F L E E T    /    1 9 1 7   -   1 9 8 7',-744.5,603,24)
-label('96  CLASSES     /     COMMON  SCALE',-312,602,13,mint)
+label(f'{len(register)}  CLASSES     /     COMMON  SCALE',-312,602,13,mint)
 stroke(644.5,599,100,0)
 for i in range(11):
     stroke(644.5+i*10,599,0,9 if i%5==0 else 4)
@@ -258,7 +258,7 @@ for name,record in stats.items():
     assert ob.location.z==0 and tuple(ob.scale)==(1,1,1)
     record['projected_m']=bounds(pair(name))
     check(name,record['projected_m'])
-assert len(stats)==96
+assert len(stats)==len(register)
 assert sum(bool(o.data.shape_keys) for o in b.data.collections["01  |  Fleet"].all_objects)==25
 for kind in ('lamp','plinth','pod'):
     fittings=[o for o in sc.objects if o.get('fitting')==kind]

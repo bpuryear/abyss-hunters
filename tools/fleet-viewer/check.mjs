@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs'
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
+import {navalRegister} from '../../naval-register.js'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
 const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
@@ -59,9 +60,9 @@ await p.setContent(readFileSync('Viewer.html','utf8'))
  assert.equal(await p.locator('nav>button:visible').first().evaluate(b=>b.offsetWidth),132)
  await p.click('#compare')
  await p.click('[data-year="0"]')
- assert.equal(await p.locator('nav>button:visible').count(),96)
+ assert.equal(await p.locator('nav>button:visible').count(),navalRegister.length)
  const mounts=[]
- for(let i=0;i<96;i++){
+ for(let i=0;i<navalRegister.length;i++){
  await p.evaluate(i=>document.querySelectorAll('nav>button')[i].click(),i)
  await ready()
  assert.equal(await p.getAttribute('#stage','data-loaded'),String(i))

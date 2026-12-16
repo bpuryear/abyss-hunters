@@ -1,0 +1,48 @@
+{
+  "pixelsPerMetre": 2.4,
+  "rows": [
+    {
+      "id": "narvik",
+      "triangles": 21336,
+      "distant": 5748,
+      "reductionPct": 73.0596175,
+      "side": 0.9957664,
+      "top": 1,
+      "sha256": "5176ac5cb374c244401d0eec310ed347032146dfb65503cf527e89770169a9dd"
+    },
+    {
+      "id": "nordkapp",
+      "triangles": 22532,
+      "distant": 11022,
+      "reductionPct": 51.0829043,
+      "side": 0.9950852,
+      "top": 1,
+      "sha256": "2ff93a9c1d46edeccdbec01b6117fb977e53c79c455a5963308757f4fd3732c5"
+    }
+  ],
+  "motion": [
+    {
+      "id": "narvik",
+      "tracks": [
+        "Norwegian ensign",
+        "Cutter port",
+        "Cutter starboard"
+      ],
+      "samples": 103,
+      "maximumErrorM": 4.667066165278427e-07,
+      "sha256": "554b35a8089e1d063b40183cb5155f159d4159d03fa3d1cc756452df69c166fb"
+    },
+    {
+      "id": "nordkapp",
+      "tracks": [
+        "Port rescue launch",
+        "Starboard rescue launch",
+        "Main rotor",
+        "Tail rotor"
+      ],
+      "samples": 103,
+      "maximumErrorM": 2.0808784646828327e-06,
+      "sha256": "b28b3892a8c65daa1891a20aafbdf80560d710a69268737a3c106423cbced435"
+    }
+  ]
+}

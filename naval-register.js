@@ -71,7 +71,11 @@ export const auxiliaryDecks=[
   hull('newport','Newport','US',159.11,21.34,'ship',1987,'Landing ship')
 ]
 // These exports package the hull and its working deck together.
-export const yardShips=[...waveThree,...waveFour,...auxiliaryDecks]
+export const norwegianPair=[
+  hull('narvik','Narvik','Norway',96.6,11,'ship',1987,'Frigate'),
+  hull('nordkapp','Nordkapp','Norway',105,14.6,'ship',1987,'Patrol')
+]
+export const yardShips=[...waveThree,...waveFour,...auxiliaryDecks,...norwegianPair]
 export const navalRegister=[
   hull('losangeles','Los Angeles','US',110,10,'sub'),
   hull('sturgeon','Sturgeon','US',89,9.7,'sub'),
