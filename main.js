@@ -2373,14 +2373,17 @@ const actions={
     refresh()
   },
   foldGuide:guideOrder,
-  pilotDesk:()=>show('Pilot transfer',`<section id="pilotDesk">
-    <header>Norwegian Sea · Sable <span>10:43 / 22:00</span></header>
-    <p>Fjord arrived alone. The pilot moved to West exit. Sable is steering for East exit at 16 kn.</p>
-    <div><span>East exit <b>210 s</b></span><span>West exit <b>12 s</b></span></div>
-    <p>Keep East exit or switch to West exit? Allow time to reach the exit and complete the full hold before 22:00.</p>
-    <p>Same transfer, different sailing conditions. Open either watch paused and press <b>Q</b> to compare routes. Try both watches.</p>
-    <footer>${button('dispatchDrill','Back')}${button('pilotFirst','Watch A <small>#512345145</small>')}${button('pilotSecond','Watch B <small>#512345241</small>')}</footer>
-  </section>`,'',true),
+  pilotDesk:()=>{
+    show('Pilot transfer',`<section id="pilotDesk">
+      <header>Norwegian Sea · Sable <span>10:43 / 22:00</span></header>
+      <p>Fjord arrived alone. The pilot moved to West exit. Sable is steering for East exit at 16 kn.</p>
+      <div><span>East exit <b>210 s</b></span><span>West exit <b>12 s</b></span></div>
+      <p>Keep East exit or switch to West exit? Allow time to reach the exit and complete the full hold before 22:00.</p>
+      <p>Same transfer, different sailing conditions. Open either watch paused and press <b>Q</b> to compare routes. Try both watches.</p>
+      <footer>${button('dispatchDrill','Back')}${button('pilotFirst','Watch A <small>#512345145</small>')}${button('pilotSecond','Watch B <small>#512345241</small>')}</footer>
+    </section>`,'',true)
+    $('pilotDesk').querySelector('[data-act=dispatchDrill]').focus()
+  },
   pilotFirst:()=>takePilotWatch(512345145),
   pilotSecond:()=>takePilotWatch(512345241),
   retryPilot:()=>takePilotWatch(pilotCase),

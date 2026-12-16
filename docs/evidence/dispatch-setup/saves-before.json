@@ -1,0 +1,274 @@
+{
+  "baseline": true,
+  "browser": "156.0.8078.79",
+  "sha256": "34cbcc67a91966b51d7a9ede9f3affd8a99abc50e26bae2dfcc3114f4e6694a5",
+  "method": "Manual save and reload in Chromium at 01:30. Advance a decoded copy of the stored journal to 03:00 in Node.",
+  "runs": [
+    {
+      "seed": 45,
+      "action": "keep",
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "scale": 120,
+      "expected": "[15,45,90,[[0,\"ocean112\",0,\"auto\"],[0,\"depth\",0],[60,\"depth\",38]],657064975]",
+      "estimate": {
+        "gap": 1459,
+        "kits": 2,
+        "hull": 87
+      },
+      "launch": {
+        "time": "01:30",
+        "paused": true,
+        "orders": [
+          33,
+          16,
+          38
+        ],
+        "helm": "Heading\n033°\nAuto helm\nSpeed\n16 kn\nDepth\n30 m\nOrder 38 m",
+        "task": "Relief · Within 900 m [W]\n03:00 · 1459 m · Miss · Patrol ends 22:00"
+      },
+      "saved": "[15,45,90,[[0,\"ocean112\",0,\"auto\"],[0,\"depth\",0],[60,\"depth\",38]],657064975]",
+      "restored": {
+        "time": "01:30",
+        "paused": true,
+        "orders": [
+          33,
+          16,
+          38
+        ],
+        "helm": "Heading\n033°\nAuto helm\nSpeed\n16 kn\nDepth\n30 m\nOrder 38 m",
+        "task": "Relief · Within 900 m [W]\n03:00 · 1459 m · Miss · Patrol ends 22:00"
+      },
+      "replay": {
+        "gap": 1459,
+        "kits": 2,
+        "hull": 87
+      },
+      "secured": false
+    },
+    {
+      "seed": 45,
+      "action": "stop",
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "scale": 120,
+      "expected": "[15,45,90,[[0,\"ocean112\",0,\"auto\"],[0,\"depth\",0],[60,\"depth\",38],[90,\"speed\",0]],2124355773]",
+      "estimate": {
+        "gap": 845,
+        "kits": 2,
+        "hull": 87
+      },
+      "launch": {
+        "time": "01:30",
+        "paused": true,
+        "orders": [
+          33,
+          0,
+          38
+        ],
+        "helm": "Heading\n033°\nAuto helm\nSpeed\n16 kn\nOrder 0 kn\nDepth\n30 m\nOrder 38 m",
+        "task": "Relief · Within 900 m [W]\n03:00 · 845 m · Pass · Patrol ends 22:00"
+      },
+      "saved": "[15,45,90,[[0,\"ocean112\",0,\"auto\"],[0,\"depth\",0],[60,\"depth\",38],[90,\"speed\",0]],2124355773]",
+      "restored": {
+        "time": "01:30",
+        "paused": true,
+        "orders": [
+          33,
+          0,
+          38
+        ],
+        "helm": "Heading\n033°\nAuto helm\nSpeed\n16 kn\nOrder 0 kn\nDepth\n30 m\nOrder 38 m",
+        "task": "Relief · Within 900 m [W]\n03:00 · 845 m · Pass · Patrol ends 22:00"
+      },
+      "replay": {
+        "gap": 845,
+        "kits": 2,
+        "hull": 87
+      },
+      "secured": true
+    },
+    {
+      "seed": 45,
+      "action": "repair",
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "scale": 120,
+      "expected": "[15,45,90,[[0,\"ocean112\",0,\"auto\"],[0,\"depth\",0],[60,\"depth\",38],[90,\"repair\",null]],2147851550]",
+      "estimate": {
+        "gap": 845,
+        "kits": 1,
+        "hull": 100
+      },
+      "launch": {
+        "time": "01:30",
+        "paused": true,
+        "orders": [
+          33,
+          0,
+          38
+        ],
+        "helm": "Heading\n033°\nAuto helm\nSpeed\n16 kn\nOrder 0 kn\nDepth\n30 m\nOrder 38 m",
+        "task": "Relief · Within 900 m [W]\n03:00 · 845 m · Pass · Patrol ends 22:00"
+      },
+      "saved": "[15,45,90,[[0,\"ocean112\",0,\"auto\"],[0,\"depth\",0],[60,\"depth\",38],[90,\"repair\",null]],2147851550]",
+      "restored": {
+        "time": "01:30",
+        "paused": true,
+        "orders": [
+          33,
+          0,
+          38
+        ],
+        "helm": "Heading\n033°\nAuto helm\nSpeed\n16 kn\nOrder 0 kn\nDepth\n30 m\nOrder 38 m",
+        "task": "Relief · Within 900 m [W]\n03:00 · 845 m · Pass · Patrol ends 22:00"
+      },
+      "replay": {
+        "gap": 845,
+        "kits": 1,
+        "hull": 100
+      },
+      "secured": true
+    },
+    {
+      "seed": 60,
+      "action": "keep",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "scale": 100,
+      "expected": "[15,60,90,[[0,\"ocean112\",0,\"auto\"],[0,\"depth\",0],[60,\"depth\",38]],1320554906]",
+      "estimate": {
+        "gap": 1458,
+        "kits": 2,
+        "hull": 87
+      },
+      "launch": {
+        "time": "01:30",
+        "paused": true,
+        "orders": [
+          17,
+          16,
+          38
+        ],
+        "helm": "Heading\n017°\nAuto helm\nSpeed\n16 kn\nDepth\n30 m\nOrder 38 m",
+        "task": "Recall · Beyond 900 m [W]\n03:00 · 1458 m · Pass · Patrol ends 22:00"
+      },
+      "saved": "[15,60,90,[[0,\"ocean112\",0,\"auto\"],[0,\"depth\",0],[60,\"depth\",38]],1320554906]",
+      "restored": {
+        "time": "01:30",
+        "paused": true,
+        "orders": [
+          17,
+          16,
+          38
+        ],
+        "helm": "Heading\n017°\nAuto helm\nSpeed\n16 kn\nDepth\n30 m\nOrder 38 m",
+        "task": "Recall · Beyond 900 m [W]\n03:00 · 1458 m · Pass · Patrol ends 22:00"
+      },
+      "replay": {
+        "gap": 1458,
+        "kits": 2,
+        "hull": 87
+      },
+      "secured": true
+    },
+    {
+      "seed": 60,
+      "action": "stop",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "scale": 100,
+      "expected": "[15,60,90,[[0,\"ocean112\",0,\"auto\"],[0,\"depth\",0],[60,\"depth\",38],[90,\"speed\",0]],1282351210]",
+      "estimate": {
+        "gap": 845,
+        "kits": 2,
+        "hull": 87
+      },
+      "launch": {
+        "time": "01:30",
+        "paused": true,
+        "orders": [
+          17,
+          0,
+          38
+        ],
+        "helm": "Heading\n017°\nAuto helm\nSpeed\n16 kn\nOrder 0 kn\nDepth\n30 m\nOrder 38 m",
+        "task": "Recall · Beyond 900 m [W]\n03:00 · 845 m · Miss · Patrol ends 22:00"
+      },
+      "saved": "[15,60,90,[[0,\"ocean112\",0,\"auto\"],[0,\"depth\",0],[60,\"depth\",38],[90,\"speed\",0]],1282351210]",
+      "restored": {
+        "time": "01:30",
+        "paused": true,
+        "orders": [
+          17,
+          0,
+          38
+        ],
+        "helm": "Heading\n017°\nAuto helm\nSpeed\n16 kn\nOrder 0 kn\nDepth\n30 m\nOrder 38 m",
+        "task": "Recall · Beyond 900 m [W]\n03:00 · 845 m · Miss · Patrol ends 22:00"
+      },
+      "replay": {
+        "gap": 845,
+        "kits": 2,
+        "hull": 87
+      },
+      "secured": false
+    },
+    {
+      "seed": 60,
+      "action": "repair",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "scale": 100,
+      "expected": "[15,60,90,[[0,\"ocean112\",0,\"auto\"],[0,\"depth\",0],[60,\"depth\",38],[90,\"repair\",null]],1929739329]",
+      "estimate": {
+        "gap": 845,
+        "kits": 1,
+        "hull": 100
+      },
+      "launch": {
+        "time": "01:30",
+        "paused": true,
+        "orders": [
+          17,
+          0,
+          38
+        ],
+        "helm": "Heading\n017°\nAuto helm\nSpeed\n16 kn\nOrder 0 kn\nDepth\n30 m\nOrder 38 m",
+        "task": "Recall · Beyond 900 m [W]\n03:00 · 845 m · Miss · Patrol ends 22:00"
+      },
+      "saved": "[15,60,90,[[0,\"ocean112\",0,\"auto\"],[0,\"depth\",0],[60,\"depth\",38],[90,\"repair\",null]],1929739329]",
+      "restored": {
+        "time": "01:30",
+        "paused": true,
+        "orders": [
+          17,
+          0,
+          38
+        ],
+        "helm": "Heading\n017°\nAuto helm\nSpeed\n16 kn\nOrder 0 kn\nDepth\n30 m\nOrder 38 m",
+        "task": "Recall · Beyond 900 m [W]\n03:00 · 845 m · Miss · Patrol ends 22:00"
+      },
+      "replay": {
+        "gap": 845,
+        "kits": 1,
+        "hull": 100
+      },
+      "secured": false
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

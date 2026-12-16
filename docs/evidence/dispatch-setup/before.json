@@ -1,0 +1,219 @@
+{
+  "baseline": true,
+  "sha256": "34cbcc67a91966b51d7a9ede9f3affd8a99abc50e26bae2dfcc3114f4e6694a5",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 960,
+      "height": 600,
+      "scale": 120,
+      "opening": {
+        "seedNumber": true,
+        "scaleGaps": [
+          128,
+          47
+        ],
+        "legendGaps": [
+          113,
+          260,
+          19
+        ],
+        "focus": "45",
+        "ring": true,
+        "clipped": [
+          "planner",
+          "pilotDesk"
+        ],
+        "overflow": [
+          0,
+          97
+        ],
+        "seed": "45",
+        "time": "90",
+        "selected": []
+      },
+      "pilot": {
+        "seedNumber": false,
+        "scaleGaps": [],
+        "legendGaps": [],
+        "focus": "BODY",
+        "ring": false,
+        "clipped": [],
+        "overflow": [
+          0,
+          0
+        ],
+        "selected": []
+      },
+      "returned": {
+        "seedNumber": true,
+        "scaleGaps": [
+          128,
+          47
+        ],
+        "legendGaps": [
+          113,
+          260,
+          19
+        ],
+        "focus": "BODY",
+        "ring": false,
+        "clipped": [
+          "planner",
+          "pilotDesk"
+        ],
+        "overflow": [
+          0,
+          97
+        ],
+        "seed": "45",
+        "time": "90",
+        "selected": []
+      },
+      "recall": {
+        "seedNumber": true,
+        "scaleGaps": [
+          128,
+          47
+        ],
+        "legendGaps": [
+          113,
+          260,
+          19
+        ],
+        "focus": "dispatchAt",
+        "ring": true,
+        "clipped": [
+          "planner",
+          "pilotDesk"
+        ],
+        "overflow": [
+          0,
+          97
+        ],
+        "seed": "60",
+        "time": "120",
+        "selected": []
+      },
+      "launch": {
+        "time": "02:00",
+        "task": "Recall · Beyond 900 m [W]\n03:00 · 1092 m · Pass · Patrol ends 22:00",
+        "speed": "0",
+        "focus": "external",
+        "exterior": false
+      },
+      "storageUnchanged": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "opening": {
+        "seedNumber": true,
+        "scaleGaps": [
+          128,
+          47
+        ],
+        "legendGaps": [
+          113,
+          260,
+          19
+        ],
+        "focus": "45",
+        "ring": true,
+        "clipped": [],
+        "overflow": [
+          0,
+          0
+        ],
+        "seed": "45",
+        "time": "90",
+        "selected": []
+      },
+      "pilot": {
+        "seedNumber": false,
+        "scaleGaps": [],
+        "legendGaps": [],
+        "focus": "BODY",
+        "ring": false,
+        "clipped": [],
+        "overflow": [
+          0,
+          0
+        ],
+        "selected": []
+      },
+      "returned": {
+        "seedNumber": true,
+        "scaleGaps": [
+          128,
+          47
+        ],
+        "legendGaps": [
+          113,
+          260,
+          19
+        ],
+        "focus": "BODY",
+        "ring": false,
+        "clipped": [],
+        "overflow": [
+          0,
+          0
+        ],
+        "seed": "45",
+        "time": "90",
+        "selected": []
+      },
+      "recall": {
+        "seedNumber": true,
+        "scaleGaps": [
+          128,
+          47
+        ],
+        "legendGaps": [
+          113,
+          260,
+          19
+        ],
+        "focus": "dispatchAt",
+        "ring": true,
+        "clipped": [],
+        "overflow": [
+          0,
+          0
+        ],
+        "seed": "60",
+        "time": "120",
+        "selected": []
+      },
+      "launch": {
+        "time": "02:00",
+        "task": "Recall · Beyond 900 m [W]\n03:00 · 1092 m · Pass · Patrol ends 22:00",
+        "speed": "0",
+        "focus": "external",
+        "exterior": false
+      },
+      "storageUnchanged": true
+    }
+  ],
+  "errors": [],
+  "losses": [
+    "960 opening visible seed number",
+    "960 opening overflow 0,97 clipped planner,pilotDesk",
+    "960 no disabled Start",
+    "960 no Close to Training",
+    "960 Pilot transfer Back missing focus",
+    "960 returned visible seed number",
+    "960 returned overflow 0,97 clipped planner,pilotDesk",
+    "960 recall visible seed number",
+    "960 recall overflow 0,97 clipped planner,pilotDesk",
+    "1280 opening visible seed number",
+    "1280 no disabled Start",
+    "1280 no Close to Training",
+    "1280 Pilot transfer Back missing focus",
+    "1280 returned visible seed number",
+    "1280 recall visible seed number"
+  ],
+  "passed": false
+}

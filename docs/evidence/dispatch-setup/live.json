@@ -1,0 +1,45 @@
+{
+  "width": 1280,
+  "height": 720,
+  "sha256": "64517ce107fb7c15d19ef8f8c10f88536bb3080089ab104bdb7a60c19edf43e8",
+  "chromium": "156.0.8078.79",
+  "captures": [
+    {
+      "name": "planner",
+      "clipped": [],
+      "dialog": null,
+      "time": ""
+    },
+    {
+      "name": "relief",
+      "clipped": [],
+      "dialog": "Gale dispatch\nNORWEGIAN SEA · 1987 · SABLE\nTRAINING · 20:30 LEFT\nWatch relief\nEarly recall\nBRIEFING AT 01:00\n\nStay within 900 m of the starting point at 03:00.\n\nA gale damaged Sable on the surface. Her orders are 38 m and 16 kn.\n\nRepairs cost one kit and take 60 seconds. Engines stop and stay stopped until you order speed.\n\nOrder time\n01:30\n01:00\nHull 87% · 718 m from start\n02:00\nOrder\n03:00 · From start\nHull\nKits\nKeep 16 kn\n1,459 m\n87%\n2\nStop engines\n845 m\n87%\n2\nRepair hull\n845 m\n100%\n1\n0\n900 m\n1,600 m\nSelect a row to check the 03:00 result before starting.\nBack to training\nPilot transfer →\nStart paused",
+      "time": ""
+    },
+    {
+      "name": "recall",
+      "clipped": [],
+      "dialog": "Gale dispatch\nNORWEGIAN SEA · 1987 · SABLE\nTRAINING · 20:30 LEFT\nWatch relief\nEarly recall\nBRIEFING AT 01:00\n\nBe more than 900 m from the starting point at 03:00.\n\nA gale damaged Sable on the surface. Her orders are 38 m and 16 kn.\n\nRepairs cost one kit and take 60 seconds. Engines stop and stay stopped until you order speed.\n\nOrder time\n01:30\n01:00\nHull 87% · 717 m from start\n02:00\nOrder\n03:00 · From start\nHull\nKits\nKeep 16 kn\n1,458 m\n87%\n2\nStop engines\n845 m\n87%\n2\nRepair hull\n845 m\n100%\n1\n0\n900 m\n1,600 m\nSelect a row to check the 03:00 result before starting.\nBack to training\nPilot transfer →\nStart paused",
+      "time": ""
+    },
+    {
+      "name": "later",
+      "clipped": [],
+      "dialog": "Gale dispatch\nNORWEGIAN SEA · 1987 · SABLE\nTRAINING · 20:00 LEFT\nWatch relief\nEarly recall\nBRIEFING AT 01:00\n\nBe more than 900 m from the starting point at 03:00.\n\nA gale damaged Sable on the surface. Her orders are 38 m and 16 kn.\n\nRepairs cost one kit and take 60 seconds. Engines stop and stay stopped until you order speed.\n\nOrder time\n02:00\n01:00\nHull 87% · 964 m from start\n02:00\nOrder\n03:00 · From start\nHull\nKits\nKeep 16 kn\n1,458 m\n87%\n2\nStop engines\n1,092 m\n87%\n2\nRepair hull\n1,092 m\n100%\n1\n0\n900 m\n1,600 m\nSelect a row to check the 03:00 result before starting.\nBack to training\nPilot transfer →\nStart paused",
+      "time": ""
+    },
+    {
+      "name": "orders",
+      "clipped": [],
+      "dialog": null,
+      "time": "01:30"
+    },
+    {
+      "name": "after",
+      "clipped": [],
+      "dialog": null,
+      "time": "03:00"
+    }
+  ],
+  "errors": []
+}
