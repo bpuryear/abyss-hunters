@@ -9,7 +9,7 @@ import assert from 'node:assert/strict'
 
 const out=process.env.OUT||'results/crossing-labels'
 await mkdir(out,{recursive:true})
-const source=await readFile('chart-labels.js')
+const source=await readFile(process.env.SOURCE||'chart-labels.js')
 const font=await readFile('node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2')
 const viewport={width:760,height:460}
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium'})
@@ -34,7 +34,7 @@ try{
       const faces=await document.fonts.load(font,'KITE')
       if(!faces.length)throw Error('IBM Plex Mono unavailable')
       const names=['KITE 7','GREY TERN','ELDER','NORTH SOUND','WEST STAR','JUNIPER','MARSH LIGHT','SKYLARK']
-      const summary={scale,messages,font,widths:{},missing:0,selectedMissing:0,markerMoves:0,
+      const summary={travel:0,moves:0,leaderFrames:0,crossings:{},worstLength:0,scale,messages,font,widths:{},missing:0,selectedMissing:0,markerMoves:0,
         overlaps:0,inkOverlaps:0,hitOverlaps:0,sideFlips:0,selectedFlips:0,slotJumps:0,worstMissing:0,frames:[]}
       const overlap=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom
       const slots=names.map(()=>({}))
@@ -79,17 +79,44 @@ try{
           row.overlaps+=[...blocks,...labels].filter(b=>overlap(box,b)).length
           row.inkOverlaps+=[...blocks,...ink].filter(b=>overlap(drawn,b)).length
           row.hitOverlaps+=hits.filter(b=>overlap(clickable,b)).length
-          labels.push(box);ink.push(drawn);hits.push(clickable)
+          labels.push(box);ink.push({...drawn,id});hits.push(clickable)
           const dx=(left+right)/2-x,dy=cy-y,last=previous.get(id)
           if(last){
             if(Math.sign(dx)!==Math.sign(last.dx)){
               row.flips.push(name)
               if(!id)summary.selectedFlips++
             }
-            if(Math.hypot(dx-last.dx,dy-last.dy)>=20)row.jumps.push(name)
+            const shift=Math.hypot(dx-last.dx,dy-last.dy)
+            summary.travel+=shift
+            if(shift>.01)summary.moves++
+            if(shift>=20)row.jumps.push(name)
           }
           current.set(id,{dx,dy})
         }
+        // Measure each visible segment independently of the placement score.
+        // The single-line painter starts 12 px from the marker and stops 3 px short.
+        for(const [i,box] of labels.entries()){
+          const id=ink[i].id,[x,y]=marks[id]
+          const dx=Math.max(box.left,Math.min(box.right,x))-x
+          const dy=Math.max(box.top,Math.min(box.bottom,y))-y
+          const length=Math.hypot(dx,dy)
+          if(length<=17)continue
+          for(const b of ink){
+            if(b.id===id)continue
+            let inside=0
+            for(let t=12;t<length-3;t+=.25){
+              const u=x+t*dx/length,v=y+t*dy/length
+              if(u>b.left&&u<b.right&&v>b.top&&v<b.bottom)inside+=.25
+            }
+            if(!inside)continue
+            const pair=names[id]+' → '+names[b.id]
+            summary.crossings[pair]=(summary.crossings[pair]||0)+1
+            summary.worstLength=Math.max(summary.worstLength,inside)
+            row.crossings??=[]
+            row.crossings.push([pair,inside])
+          }
+        }
+        if(row.crossings)summary.leaderFrames++
         previous=current
         summary.missing+=row.missing.length
         summary.worstMissing=Math.max(summary.worstMissing,row.missing.length)
@@ -107,5 +134,13 @@ try{
     console.log(totals)
   }
   await writeFile(out+'/report.json',JSON.stringify(report,null,2)+'\n')
+  if(!process.argv.includes('--baseline')){
+    const previous=JSON.parse(await readFile('docs/evidence/chart-caption-hits/report.json','utf8'))
+    for(const run of report.runs){
+      const old=previous.runs.find(r=>r.scale===run.scale&&r.messages===run.messages)
+      assert.equal(run.leaderFrames,0)
+      assert.ok(run.sideFlips<=old.sideFlips&&run.slotJumps<=old.slotJumps)
+    }
+  }
   assert.ok(report.runs.every(run=>!run.markerMoves&&!run.overlaps&&!run.inkOverlaps&&!run.hitOverlaps&&!run.missing&&!run.selectedFlips))
 }finally{await browser.close()}

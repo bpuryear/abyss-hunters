@@ -71,3 +71,14 @@ test('two vessels at the same point keep one origin and independently clickable 
     }
   }
 })
+
+test('a new caption moves off a retained vertical leader',()=>{
+  const first={x:350,y:160,width:100,slot:{dx:-50,dy:120}}
+  const next={x:180,y:220,width:180,slot:{dx:27,dy:0}}
+  const placed=placeLabels([first,next],[box(350,160),box(180,220)],700,440)
+  assert.equal(placed.length,2)
+  const [a,b]=placed
+  assert.equal(a.endX,350)
+  assert.equal(a.endY,270)
+  assert.ok(b.right<a.endX||b.left>a.endX||b.bottom<first.y||b.top>a.endY)
+})

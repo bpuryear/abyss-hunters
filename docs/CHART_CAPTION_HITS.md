@@ -29,3 +29,31 @@ After `npm run build && npm run offline`, run these from the repository root wit
 The five-name game replay and eight-name canvas stress test answer different questions. Combined live traffic and message trials, human timing and warning recognition are still open.
 
 The [1280×720 Resume route](evidence/chart-caption-hits/route.json) also retained both input journals, focus and clocks on this build.
+
+## Leader clearance after the #108 review
+
+The [roadmap measurement](https://github.com/bpuryear/abyss-hunters/pull/108#issuecomment-7758051285) reproduced on 0a83829. At simulated 150%, West Star crossed the outlined Marsh Light text rectangle in 53 of 61 frames with and without messages. Worst sampled length was 19.75 CSS pixels. The old score tested proximity to a label's centre and missed crossings near its ends. A later name could also cover an earlier line.
+
+The new placement score checks line segments against padded rectangles in both directions. A blocked caption tries nearby offsets before switching rows. If ordinary slots fail, an existing caption can move directly above or below its marker. The test independently samples every leader at 0.25 CSS pixel intervals, omitting the first 12 pixels and last three as in the painter. The table counts frames with **any** line entering other text, including pairs beyond West Star. Offset travel sums the distance captions moved relative to their own markers.
+
+| Messages | Text | Frames with crossings | Jumps ≥20 px | All offset changes | Travel in px |
+| --- | --- | --- | --- | --- | --- |
+| None | 100% | 11 → 0 | 24 → 4 | 29 → 61 | 965 → 714 |
+| None | 125% | 11 → 0 | 24 → 4 | 29 → 61 | 965 → 714 |
+| None | 150% | 61 → 0 | 24 → 5 | 29 → 61 | 1117 → 787 |
+| Five | 100% | 34 → 0 | 34 → 10 | 40 → 64 | 1564 → 1241 |
+| Five | 125% | 34 → 0 | 35 → 9 | 41 → 64 | 1605 → 1253 |
+| Five | 150% | 61 → 0 | 28 → 10 | 32 → 67 | 1697 → 1464 |
+
+[Before data](evidence/leader-clearance/before.json) · [After data](evidence/leader-clearance/after.json) · [Old frame 30](evidence/chart-caption-hits/messages-150.png) · [New frame 30](evidence/leader-clearance/messages-150.png)
+
+All six synthetic runs retained all names with zero side flips, marker displacements, text overlaps or hit overlaps. Smaller movements became more frequent. An independent Astra reader preferred X (new) to Y (old) for shorter Kite 7 and Grey Tern lines. West Star remains the weakest. Its line crosses Marsh Light's line in X, and the two central markers still coincide. Perceived jitter, live message traffic, human recognition and frame cost on the target Mac remain open.
+
+```sh
+git show 0a83829:chart-labels.js > /tmp/previous-labels.js
+SOURCE=/tmp/previous-labels.js OUT=results/before-leaders node tools/crossing-labels.mjs --baseline
+OUT=results/after-leaders node tools/crossing-labels.mjs
+node --test chart-labels.test.js
+```
+
+The offline build `724db874a1ef18206a30baed6768826bb5551d62b3eb6ae06b77c7cb1a169844` passed the separate [45-click test](evidence/leader-clearance/labels.json) with no misses or heading changes and the [linked forecast replay](evidence/leader-clearance/forecast.json). The six chart label tests include the coincident-marker control and a new regression for an existing vertical line.

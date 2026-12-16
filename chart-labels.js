@@ -1,3 +1,19 @@
+// A line can cross a long label near either end, far from its centre.
+function crosses(x,y,dx,dy,left,top,right,bottom){
+  let lo=0,hi=1
+  if(dx){
+    const a=(left-x)/dx,b=(right-x)/dx
+    lo=Math.max(lo,Math.min(a,b))
+    hi=Math.min(hi,Math.max(a,b))
+  }else if(x<left||x>right)return false
+  if(dy){
+    const a=(top-y)/dy,b=(bottom-y)/dy
+    lo=Math.max(lo,Math.min(a,b))
+    hi=Math.min(hi,Math.max(a,b))
+  }else if(y<top||y>bottom)return false
+  return lo<=hi
+}
+
 // Work entirely in CSS pixels. Each chart frame starts with symbols and
 // furniture reserved, then allocates captions in priority order.
 export function placeLabels(items,blocks,w,h){
@@ -26,8 +42,14 @@ export function placeLabels(items,blocks,w,h){
       }
       const endX=Math.max(left,Math.min(right,x)),endY=Math.max(top,Math.min(bottom,y))
       const dx=endX-x,dy=endY-y
-      // Discourage leaders which cross a different symbol or caption.
-      for(const b of used){
+      // Protect both directions, including an earlier line behind this new text.
+      // A blocked slot must lose its reuse bonus, but keep it as a last resort.
+      for(const b of placements){
+        if(crosses(x,y,dx,dy,b.left-2,b.top-3,b.right+2,b.bottom+3)||
+           crosses(b.item.x,b.item.y,b.endX-b.item.x,b.endY-b.item.y,left-2,top-3,right+2,bottom+3))cost+=2000
+      }
+      // Keep the lighter penalty for crossing a symbol.
+      for(const b of blocks){
         if(x>=b.left&&x<=b.right&&y>=b.top&&y<=b.bottom)continue
         const t=((b.left+b.right-2*x)*dx+(b.top+b.bottom-2*y)*dy)/(2*(dx*dx+dy*dy))
         if(t<=0||t>=1)continue
@@ -38,7 +60,17 @@ export function placeLabels(items,blocks,w,h){
       score=cost
       best={item,left,right,top,bottom,cy,endX,endY}
     }
-    if(item.slot?.dx!=null)tryAt(x+item.slot.dx,y+item.slot.dy,-100)
+    if(item.slot?.dx!=null){
+      const left=x+item.slot.dx,cy=y+item.slot.dy
+      tryAt(left,cy,-100)
+      // Try a fraction of the 24px row pitch before switching rows.
+      if(score>=0){
+        for(const delta of [-6,6,-12,12,-18,18]){
+          tryAt(left,cy+delta,0)
+          tryAt(left+delta,cy,0)
+        }
+      }
+    }
     if(item.vertical)tryAt(x-width/2,y+item.vertical,0)
     for(const extra of item.slot?[0,16,32,48,78,126,180]:[0,36,78,126,180]){
       if(extra>=score)break
@@ -51,6 +83,12 @@ export function placeLabels(items,blocks,w,h){
         }
       }
       if(best&&score<50)break
+    }
+    // Check directly above and below before dropping an existing name.
+    if(!best&&item.slot?.dx!=null){
+      for(const left of [x-width/2,x,x-width]){
+        for(let cy=32+half;cy<=h-47-half;cy+=6)tryAt(left,cy,Math.abs(cy-y))
+      }
     }
     // A two-line group report can fit between ordinary row candidates.
     // Only scan the gaps when the cheap placements have all failed.
