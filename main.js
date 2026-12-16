@@ -486,7 +486,7 @@ function proposeDetour(point,brake=!!(point&&s.battle.waypoint?.stop),speedChoic
       const {stoppedAt,stopDistance}=o.proposed
       const rest=stoppedAt?clock(s.time+stoppedAt):'—'
       const gap=stoppedAt?stopDistance+' m '+o.proposed.stopSide:'—'
-      return `<button type="button" data-kn="${o.speed}" aria-label="${o.speed} kn, stopped at ${rest}, distance from W1 ${gap}">
+      return `<button type="button" data-kn="${o.speed}" aria-label="${o.speed} kn, zero speed through water at ${rest}, distance from W1 ${gap}">
         <span>${o.speed} kn</span><span>${rest}</span><span>${gap}</span></button>`
     }
     const finish=o.noWindow?'No hold':o.uncertain?'Uncertain':clock(o.finish)
@@ -502,7 +502,7 @@ function proposeDetour(point,brake=!!(point&&s.battle.waypoint?.stop),speedChoic
     ${point?`<div id="handoff" role="group" aria-label="At W1">
       <button type="button" aria-pressed="${!brake}">Continue</button>
       <button type="button" aria-pressed="${brake}">Brake at W1</button></div>`:''}
-    <header><span>Order</span><span>${brake?'At rest':'Hold ends'}</span><span>${brake?'From W1':'Cool at'}</span></header>${rows}</section>
+    <header><span>Order</span><span>${brake?(s.battle.current?'0 kn at':'At rest'):'Hold ends'}</span><span>${brake?'From W1':'Cool at'}</span></header>${rows}</section>
     <p id="routeOrder" aria-live="polite"></p>
     <p id="routeAlert" class="late"></p>
     <p>${brake?'Auto helm releases at W1 or on a wide pass. Resume manually.':`${unlocked(s.battle)?'':'Hold locked until objective complete. '}Entry counts as second 1 of ${s.goal.hold}. Assumes no new incidents.`}</p>
@@ -2892,7 +2892,7 @@ function tick(){
       else if(lastChance)stopReason=margin.jobs.join(' or ')+(s.deadline-s.time<=s.battle.support.left?
         ' · Last chance before deadline · Shift+D':' · Pause support to reserve crew time · Shift+D')
       else if(reopened)stopReason=workrooms[focus]+' reopened · Shift+D to assign crew'
-      else if(rested)stopReason='Stopped · Set speed to resume'
+      else if(rested)stopReason=s.battle.current?'Engines stopped · Check ground speed':'Stopped · Set speed to resume'
       else if(crewReport&&!arrived&&!approach&&!resumed)stopReason=crewReport
       else stopReason=arrived?'Arrived at '+s.goal.name:resumed||(s.battle.reports166?'Bergen near West exit · Compare exits':'Bergen within 1.8 km of West exit · Compare exits')
       paused=true

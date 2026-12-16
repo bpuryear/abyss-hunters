@@ -9,15 +9,18 @@ export function exitDistance(remaining){
 
 export function arrivalStatus(s,projection,onStation,offDepth){
   const b=s.battle
+  // The hull can still be touching bottom on the tick an ascent is ordered.
+  if(b.pressure?.grounded)return 'Grounded'
+  const drifting=b.current&&!s.speed&&!s.targetSpeed
+  const {warning,arrival,stoppedAt}=projection
+  if(b.pressure&&warning&&(!arrival||warning.t<=arrival)&&(!stoppedAt||warning.t<=stoppedAt))
+    return warning.name==='Seabed'?'Grounding risk':warning.name
   if(b.coast165&&b.coastStop&&!s.speed)return 'Shore stop'
-  if(b.current&&!s.speed&&!s.targetSpeed)return onStation?'Drifting inside':'Drifting'
+  if(drifting&&!onStation&&arrival)return 'Drift ETA '+clock(s.time+arrival)
+  if(drifting)return onStation?'Drifting inside':'Drifting'
   if(onStation)return offDepth?'Outside depth range':'On station'
-  if(b.pressure&&projection.warning&&!projection.arrival&&!projection.stoppedAt){
-    if(b.pressure.grounded)return 'Grounded'
-    return projection.warning.name==='Seabed'?'Grounding risk':projection.warning.name
-  }
   if(!s.targetSpeed)return s.speed>0?'Slowing':'Stopped'
-  if(b.waypoint?.stop)return projection.stoppedAt?'At rest '+clock(s.time+projection.stoppedAt):projection.interruption??(projection.until?'No stop in 10 min':'No stop by deadline')
+  if(b.waypoint?.stop)return stoppedAt?(b.current?'0 kn at ':'At rest ')+clock(s.time+stoppedAt):projection.interruption??(projection.until?'No stop in 10 min':'No stop by deadline')
   if(projection.arrival)return 'ETA '+clock((s.single?s.time:0)+projection.arrival)
   if(projection.interruption)return projection.interruption
   if(b.bluewater){

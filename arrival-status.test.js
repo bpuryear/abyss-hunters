@@ -41,8 +41,27 @@ test('Arrival readout retains warnings, waypoint stops and interrupted forecasts
   assert.equal(arrivalStatus(s,{warning:{name:'Seabed'}},false,false),'Grounding risk')
   assert.equal(arrivalStatus(s,{interruption:'Flooding risk'},false,false),'Flooding risk')
   s.battle.waypoint={stop:true}
-  assert.equal(arrivalStatus(s,{stoppedAt:12},false,false),'At rest 00:12')
+  assert.equal(arrivalStatus(s,{stoppedAt:12},false,false),'0 kn at 00:12')
   assert.equal(arrivalStatus(s,{},false,false),'No stop by deadline')
   assert.equal(arrivalStatus(s,{interruption:'Flooding risk'},false,false),'Flooding risk')
-  assert.equal(arrivalStatus(s,{stoppedAt:12,interruption:'Flooding risk'},false,false),'At rest 00:12')
+  assert.equal(arrivalStatus(s,{stoppedAt:12,interruption:'Flooding risk'},false,false),'0 kn at 00:12')
+})
+
+test('drift predicts entry by the battle clock and prioritizes earlier hazards',()=>{
+  const s=opening()
+  s.speed=s.targetSpeed=0
+  s.time=91
+  const p={arrival:48,warning:{name:'Seabed',t:49}}
+  assert.equal(arrivalStatus(s,p,false,false),'Drift ETA 02:19')
+  p.warning.t=48
+  assert.equal(arrivalStatus(s,p,false,false),'Grounding risk')
+  s.battle.pressure.grounded=true
+  assert.equal(arrivalStatus(s,{},true,false),'Grounded')
+})
+
+test('a waypoint with no current still forecasts rest',()=>{
+  const s=opening()
+  delete s.battle.current
+  s.battle.waypoint={stop:true}
+  assert.equal(arrivalStatus(s,{stoppedAt:12},false,false),'At rest 00:12')
 })
