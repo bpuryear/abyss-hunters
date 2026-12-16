@@ -12,5 +12,6 @@ export function manualOrders(s){
 // own order flow even in journals that share the same crossing chart.
 export function waypointPatrol(s){
   const b=s?.battle
-  return !!(s?.single&&(b?.kelda145||b?.civilianCrossing&&!b.ocean110&&!b.duty))
+  if(!s?.single||!b?.traffic||b.duty)return false
+  return !!(b.kelda145||!b.bluewater||b.civilianCrossing&&!b.ocean110)
 }

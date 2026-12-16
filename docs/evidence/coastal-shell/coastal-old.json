@@ -1,0 +1,335 @@
+{
+  "baseline": true,
+  "sha256": "3798c0947ef641e89e9cd9ad2d82ff37647f911c19600cb9d8a2ca3d12a54528",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 960,
+      "height": 600,
+      "scale": 120,
+      "live": {
+        "time": "00:03 / 05:30",
+        "readable": false,
+        "paused": false,
+        "sea": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "task": "",
+        "next": ""
+      },
+      "paused": {
+        "time": "00:05 / 05:30",
+        "readable": false,
+        "paused": true,
+        "sea": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "task": "",
+        "next": ""
+      },
+      "chart": {
+        "time": "00:05 / 05:30",
+        "readable": false,
+        "paused": true,
+        "sea": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "task": "",
+        "next": ""
+      },
+      "cancel": {
+        "time": "00:05 / 05:30",
+        "readable": false,
+        "paused": true,
+        "sea": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "task": "",
+        "next": ""
+      },
+      "w1": {
+        "time": "00:05 / 05:30",
+        "readable": false,
+        "paused": true,
+        "sea": false,
+        "orders": [
+          "289",
+          "16",
+          "38"
+        ],
+        "mode": "Auto · W1",
+        "task": "",
+        "next": ""
+      },
+      "w1-sea": {
+        "time": "00:05 / 05:30",
+        "readable": false,
+        "paused": true,
+        "sea": true,
+        "orders": [
+          "289",
+          "16",
+          "38"
+        ],
+        "mode": "Auto · W1",
+        "task": "",
+        "next": ""
+      },
+      "directFocus": {
+        "desk": false,
+        "focus": "BODY",
+        "visible": false
+      },
+      "direct": {
+        "time": "00:05 / 05:30",
+        "readable": false,
+        "paused": true,
+        "sea": false,
+        "orders": [
+          "20",
+          "16",
+          "38"
+        ],
+        "mode": "Auto · East exit",
+        "task": "",
+        "next": ""
+      },
+      "Manual": {
+        "time": "00:05 / 05:30",
+        "readable": false,
+        "paused": true,
+        "sea": false,
+        "orders": [
+          "20",
+          "16",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "task": "",
+        "next": ""
+      },
+      "Auto": {
+        "time": "00:05 / 05:30",
+        "readable": false,
+        "paused": true,
+        "sea": false,
+        "orders": [
+          "20",
+          "16",
+          "38"
+        ],
+        "mode": "Auto · East exit",
+        "task": "",
+        "next": ""
+      },
+      "west": {
+        "time": "00:05 / 05:30",
+        "readable": false,
+        "paused": true,
+        "sea": false,
+        "orders": [
+          "347",
+          "16",
+          "38"
+        ],
+        "mode": "Auto · West exit",
+        "task": "",
+        "next": ""
+      },
+      "storageUnchanged": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "live": {
+        "time": "00:03 / 05:30",
+        "readable": true,
+        "paused": false,
+        "sea": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "task": "",
+        "next": ""
+      },
+      "paused": {
+        "time": "00:05 / 05:30",
+        "readable": true,
+        "paused": true,
+        "sea": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "task": "",
+        "next": ""
+      },
+      "chart": {
+        "time": "00:05 / 05:30",
+        "readable": true,
+        "paused": true,
+        "sea": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "task": "",
+        "next": ""
+      },
+      "cancel": {
+        "time": "00:05 / 05:30",
+        "readable": true,
+        "paused": true,
+        "sea": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "task": "",
+        "next": ""
+      },
+      "w1": {
+        "time": "00:05 / 05:30",
+        "readable": true,
+        "paused": true,
+        "sea": false,
+        "orders": [
+          "288",
+          "16",
+          "38"
+        ],
+        "mode": "Auto · W1",
+        "task": "",
+        "next": ""
+      },
+      "w1-sea": {
+        "time": "00:05 / 05:30",
+        "readable": true,
+        "paused": true,
+        "sea": true,
+        "orders": [
+          "288",
+          "16",
+          "38"
+        ],
+        "mode": "Auto · W1",
+        "task": "",
+        "next": ""
+      },
+      "directFocus": {
+        "desk": false,
+        "focus": "BODY",
+        "visible": false
+      },
+      "direct": {
+        "time": "00:05 / 05:30",
+        "readable": true,
+        "paused": true,
+        "sea": false,
+        "orders": [
+          "20",
+          "16",
+          "38"
+        ],
+        "mode": "Auto · East exit",
+        "task": "",
+        "next": ""
+      },
+      "Manual": {
+        "time": "00:05 / 05:30",
+        "readable": true,
+        "paused": true,
+        "sea": false,
+        "orders": [
+          "20",
+          "16",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "task": "",
+        "next": ""
+      },
+      "Auto": {
+        "time": "00:05 / 05:30",
+        "readable": true,
+        "paused": true,
+        "sea": false,
+        "orders": [
+          "20",
+          "16",
+          "38"
+        ],
+        "mode": "Auto · East exit",
+        "task": "",
+        "next": ""
+      },
+      "west": {
+        "time": "00:05 / 05:30",
+        "readable": true,
+        "paused": true,
+        "sea": false,
+        "orders": [
+          "347",
+          "16",
+          "38"
+        ],
+        "mode": "Auto · West exit",
+        "task": "",
+        "next": ""
+      },
+      "storageUnchanged": true
+    }
+  ],
+  "errors": [],
+  "losses": [
+    "960 live: unreadable clock or no task deadline",
+    "960 paused: unreadable clock or no task deadline",
+    "960 chart: unreadable clock or no task deadline",
+    "960 cancel: unreadable clock or no task deadline",
+    "960 w1: unreadable clock or no task deadline",
+    "960 w1-sea: unreadable clock or no task deadline",
+    "960 Direct lost keyboard focus",
+    "960 direct: unreadable clock or no task deadline",
+    "960 Manual: unreadable clock or no task deadline",
+    "960 Auto: unreadable clock or no task deadline",
+    "960 west: unreadable clock or no task deadline",
+    "1280 live: unreadable clock or no task deadline",
+    "1280 paused: unreadable clock or no task deadline",
+    "1280 chart: unreadable clock or no task deadline",
+    "1280 cancel: unreadable clock or no task deadline",
+    "1280 w1: unreadable clock or no task deadline",
+    "1280 w1-sea: unreadable clock or no task deadline",
+    "1280 Direct lost keyboard focus",
+    "1280 direct: unreadable clock or no task deadline",
+    "1280 Manual: unreadable clock or no task deadline",
+    "1280 Auto: unreadable clock or no task deadline",
+    "1280 west: unreadable clock or no task deadline"
+  ],
+  "passed": false
+}
