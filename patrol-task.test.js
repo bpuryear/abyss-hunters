@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {commandWatch} from './command-watch.js'
-import {manualOrders,waypointPatrol,waypointControls} from './helm-action.js'
+import {manualOrders,waypointControls} from './helm-action.js'
 import {startEncounter} from './planner.js'
 import {crewDrill,decodeBattle,encodeBattle,pilotDrill,record} from './single-check.js'
 import {forecast,order,step} from './sim.js'
@@ -109,15 +109,12 @@ test('a second-zero withdrawal retains Auto and shows the planned leg in Orders'
   }
 })
 
-test('crossing drill journals keep waypoint orders separate from dispatch duties',()=>{
+test('crossing drills and dispatches keep the original waypoint helm',()=>{
   const start=mode=>startEncounter(145,true,0,true,mode)
-  for(const mode of ['crossing75','crossing80','crossing','kelda155']){
+  for(const mode of ['crossing75','crossing80','crossing','kelda155','relief','recall','sealed','berth','queue','slot','exchange']){
     const s=start(mode)
-    assert.equal(waypointPatrol(s),true,mode)
+    assert.equal(waypointControls(s),true,mode)
     assert.equal(manualOrders(s),false,mode)
-  }
-  for(const mode of ['relief','recall','sealed','berth','queue','slot','exchange','ocean199-2']){
-    assert.equal(waypointPatrol(start(mode)),false,mode)
   }
 })
 
@@ -165,7 +162,7 @@ test('a closed West exit replaces the five-second hold with the traffic state',(
 test('Coastal drill updates W1, Direct and exit forecasts without spending paused time',()=>{
   const s=startEncounter(1987,false,0,true,true)
   const view=()=>patrolTask(s,'',undefined,forecast(s))
-  assert.equal(waypointPatrol(s),true)
+  assert.equal(waypointControls(s),true)
   assert.equal(manualOrders(s),false)
   assert.equal(view().next,'East exit · Current course misses deadline')
   assert.equal(order(s,'waypoint',[100,500]),true)
@@ -186,7 +183,7 @@ test('Crew drill keeps blocked work and both route states across a journal resto
   const {state,inputs}=crewDrill()
   const raw=encodeBattle(state,inputs)
   for(const s of [state,decodeBattle(raw).state]){
-    assert.equal(waypointPatrol(s),true)
+    assert.equal(waypointControls(s),true)
     assert.equal(manualOrders(s),false)
     const view=patrolTask(s,'',undefined,forecast(s))
     assert.equal(view.exception,'Water 17% rising · Drive max 5 kn')
@@ -220,7 +217,7 @@ test('original Open ocean keeps each chart version through W1, switching exits a
       const restored=decodeBattle(raw)
       assert.deepEqual(restored.state,s)
       assert.equal(encodeBattle(restored.state,restored.inputs),raw)
-      assert.equal(waypointPatrol(restored.state),true)
+      assert.equal(waypointControls(restored.state),true)
       assert.equal(manualOrders(restored.state),false)
       assert.equal(s.battle.guided,true)
       assert.equal(s.battle.waypoint?.stop,value?.[2]==='stop'?true:undefined)
@@ -228,8 +225,8 @@ test('original Open ocean keeps each chart version through W1, switching exits a
     }
     assert.equal(s.goal.name,'West exit')
   }
-  for(const mode of ['ocean110','ocean111','ocean112','ocean158','ocean160','ocean199-2'])
-    assert.equal(waypointPatrol(startEncounter(145,false,0,true,mode)),false,mode)
+  for(const mode of ['ocean166-0','ocean172-1','ocean197-2','ocean199-2','ocean204-1','ocean207-3'])
+    assert.equal(waypointControls(startEncounter(145,false,0,true,mode)),false,mode)
 })
 
 test('original Open ocean reports the Workshop hold before work resumes',()=>{
@@ -339,5 +336,41 @@ test('pilot journals restore pending choices, locked exits and revised times',()
       assert.doesNotMatch(final.orders,revision==='northSlot'?/West exit/:/East exit/)
       assert.doesNotMatch(final.next,/review|depart/i)
     }
+  }
+})
+
+test('archived ocean crossings preserve manual starts, W1, both hold times and crew settings',()=>{
+  const modes=['ocean110','ocean111','ocean112','ocean158','ocean159','ocean160',
+    ...[164,165].flatMap(year=>[0,1,2,3].map(region=>'ocean'+year+'-'+region))]
+  for(const [i,mode] of modes.entries())for(const automatic of [false,true]){
+    const version=i<3?13+i:17+i
+    const s=startEncounter(145,false,0,true,mode,'manual')
+    const inputs=[[0,mode,0,'manual']]
+    if(automatic)s.battle.wake.automatic=true
+    function restore(){
+      const raw=encodeBattle(s,inputs)
+      assert.equal(JSON.parse(raw)[0],version+(automatic?50:0),mode)
+      const {state}=decodeBattle(raw)
+      assert.deepEqual(state,s)
+      assert.ok(waypointControls(state))
+      assert.equal(manualOrders(state),false)
+      return patrolTask(state,'',null,forecast(state))
+    }
+    assert.equal(s.battle.guided,false)
+    const initial=restore()
+    assert.equal(initial.task,'Hunt Petrel')
+    assert.equal(initial.deadline,'Patrol ends 22:00')
+    assert.match(initial.orders,/Selected · East exit · Hold 12 s/)
+    assert.ok(initial.orders.includes('Alternate · West exit · Hold '+(version===13?12:210)+' s'))
+    const point=[200,350,'stop']
+    assert.ok(order(s,'waypoint',point))
+    record(inputs,s,'waypoint',point)
+    assert.match(restore().next,/Brake at W1/)
+    assert.ok(order(s,'divert'))
+    record(inputs,s,'divert')
+    assert.match(restore().orders,/Selected · West exit/)
+    assert.equal(s.battle.waypoint,undefined)
+    assert.equal(s.battle.guided,true)
+    assert.equal(s.time,0)
   }
 })
