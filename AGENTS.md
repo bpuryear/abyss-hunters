@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build → Roadmap · [#102 narrow patrol](https://github.com/bpuryear/abyss-hunters/issues/102)** · Build owns `build/patrol-720`. Check the legacy dashboard at 720–759 px. Keep the same helm, clock, task and stations through chart, exterior, crew, booking, forecast and camera transitions at 120% text.
+**Build → Roadmap · [#102 desktop patrol](https://github.com/bpuryear/abyss-hunters/issues/102)** · Owner redirected testing to modern laptop and desktop resolutions. The 720 px branch is retired. No gameplay changes from this branch.
 
 **Build → Roadmap · [#102 Watch keyboard focus](https://github.com/bpuryear/abyss-hunters/issues/102)** · Build owns `build/watch-crew-focus`. [Replay and Orca logs](docs/WATCH_SEARCH.md#keyboard-focus-at-the-first-and-last-crew-changes). Focus losses fell from 4/4 to 0/4 at the first and last crew change. All ten jumps expose their times. Search, Latest and Escape preserve pause, orders and journal. Roadmap please retain the screen-reader check. Orca repeats endpoint times and can announce the next destination ahead of the selected sample. #102 remains open.
 
