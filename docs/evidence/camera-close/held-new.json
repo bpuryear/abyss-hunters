@@ -1,0 +1,1069 @@
+{
+  "baseline": false,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "7cf85d26103552f4daba22d28bae8666d1b65940024bb3bdd015692b6781b812",
+  "runs": [
+    {
+      "id": "100",
+      "scale": 100,
+      "inset": false,
+      "large": {
+        "desk": {
+          "x": 924,
+          "y": 360,
+          "w": 340,
+          "h": 408,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "heading": {
+          "x": 937,
+          "y": 383.5,
+          "w": 59.734375,
+          "h": 19,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "close": {
+          "x": 1182.0625,
+          "y": 373,
+          "w": 68.9375,
+          "h": 40,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "photo": {
+          "x": 937,
+          "y": 719,
+          "w": 314,
+          "h": 36,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "focus": "photo",
+        "ring": true,
+        "held": "Held",
+        "angle": "View 274° W",
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "inset": false,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      },
+      "returned": {
+        "desk": {
+          "x": 604,
+          "y": 112,
+          "w": 340,
+          "h": 356,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "heading": {
+          "x": 617,
+          "y": 135.5,
+          "w": 59.734375,
+          "h": 19,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "close": {
+          "x": 862.0625,
+          "y": 125,
+          "w": 68.9375,
+          "h": 40,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "photo": {
+          "x": 617,
+          "y": 419,
+          "w": 314,
+          "h": 36,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "focus": "photo",
+        "ring": true,
+        "held": "Held",
+        "angle": "View 274° W",
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "inset": false,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      },
+      "reopened": {
+        "desk": {
+          "x": 604,
+          "y": 112,
+          "w": 340,
+          "h": 356,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "heading": {
+          "x": 617,
+          "y": 135.5,
+          "w": 59.734375,
+          "h": 19,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "close": {
+          "x": 862.0625,
+          "y": 125,
+          "w": 68.9375,
+          "h": 40,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "photo": {
+          "x": 617,
+          "y": 419,
+          "w": 314,
+          "h": 36,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "focus": "photo",
+        "ring": true,
+        "held": "Held",
+        "angle": "View 274° W",
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "inset": false,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      },
+      "tab": "heading",
+      "back": {
+        "desk": {
+          "x": 604,
+          "y": 112,
+          "w": 340,
+          "h": 356,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "heading": {
+          "x": 617,
+          "y": 135.5,
+          "w": 59.734375,
+          "h": 19,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "close": {
+          "x": 862.0625,
+          "y": 125,
+          "w": 68.9375,
+          "h": 40,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "photo": {
+          "x": 617,
+          "y": 419,
+          "w": 314,
+          "h": 36,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "focus": "photo",
+        "ring": true,
+        "held": "Held",
+        "angle": "View 274° W",
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "inset": false,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      },
+      "rows": [
+        {
+          "name": "cuts",
+          "top": 377,
+          "bottom": 413,
+          "headerEnd": 165,
+          "visible": true,
+          "ring": true
+        },
+        {
+          "name": "holdView",
+          "top": 335,
+          "bottom": 371,
+          "headerEnd": 165,
+          "visible": true,
+          "ring": true
+        },
+        {
+          "name": "pinCamera",
+          "top": 293,
+          "bottom": 329,
+          "headerEnd": 165,
+          "visible": true,
+          "ring": true
+        },
+        {
+          "name": "inset",
+          "top": 251,
+          "bottom": 287,
+          "headerEnd": 165,
+          "visible": true,
+          "ring": true
+        },
+        {
+          "name": "common",
+          "top": 209,
+          "bottom": 245,
+          "headerEnd": 165,
+          "visible": true,
+          "ring": true
+        },
+        {
+          "name": "resetView",
+          "top": 177,
+          "bottom": 213,
+          "headerEnd": 165,
+          "visible": true,
+          "ring": true
+        },
+        {
+          "name": "convoy",
+          "top": 177,
+          "bottom": 213,
+          "headerEnd": 165,
+          "visible": true,
+          "ring": true
+        },
+        {
+          "name": "ownCam",
+          "top": 177,
+          "bottom": 213,
+          "headerEnd": 165,
+          "visible": true,
+          "ring": true
+        },
+        {
+          "name": "deskClose",
+          "top": 125,
+          "bottom": 165,
+          "headerEnd": 165,
+          "visible": true,
+          "ring": true
+        }
+      ],
+      "resumed": "00:01"
+    },
+    {
+      "id": "120",
+      "scale": 120,
+      "inset": false,
+      "large": {
+        "desk": {
+          "x": 924,
+          "y": 358.34375,
+          "w": 340,
+          "h": 409.65625,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "heading": {
+          "x": 937,
+          "y": 379.34375,
+          "w": 71.640625,
+          "h": 24,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "close": {
+          "x": 1173.515625,
+          "y": 371.34375,
+          "w": 77.484375,
+          "h": 40,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "photo": {
+          "x": 937,
+          "y": 719,
+          "w": 314,
+          "h": 36,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "focus": "photo",
+        "ring": true,
+        "held": "Held",
+        "angle": "View 274° W",
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "inset": false,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      },
+      "returned": {
+        "desk": {
+          "x": 604,
+          "y": 112,
+          "w": 340,
+          "h": 356,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "heading": {
+          "x": 617,
+          "y": 133,
+          "w": 71.640625,
+          "h": 24,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "close": {
+          "x": 853.515625,
+          "y": 125,
+          "w": 77.484375,
+          "h": 40,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "photo": {
+          "x": 617,
+          "y": 418.65625,
+          "w": 314,
+          "h": 36,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "focus": "photo",
+        "ring": true,
+        "held": "Held",
+        "angle": "View 274° W",
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "inset": false,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      },
+      "reopened": {
+        "desk": {
+          "x": 604,
+          "y": 112,
+          "w": 340,
+          "h": 356,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "heading": {
+          "x": 617,
+          "y": 133,
+          "w": 71.640625,
+          "h": 24,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "close": {
+          "x": 853.515625,
+          "y": 125,
+          "w": 77.484375,
+          "h": 40,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "photo": {
+          "x": 617,
+          "y": 418.65625,
+          "w": 314,
+          "h": 36,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "focus": "photo",
+        "ring": true,
+        "held": "Held",
+        "angle": "View 274° W",
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "inset": false,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      },
+      "tab": "heading",
+      "back": {
+        "desk": {
+          "x": 604,
+          "y": 112,
+          "w": 340,
+          "h": 356,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "heading": {
+          "x": 617,
+          "y": 133,
+          "w": 71.640625,
+          "h": 24,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "close": {
+          "x": 853.515625,
+          "y": 125,
+          "w": 77.484375,
+          "h": 40,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "photo": {
+          "x": 617,
+          "y": 418.65625,
+          "w": 314,
+          "h": 36,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "focus": "photo",
+        "ring": true,
+        "held": "Held",
+        "angle": "View 274° W",
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "inset": false,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      },
+      "rows": [
+        {
+          "name": "cuts",
+          "top": 376.65625,
+          "bottom": 412.65625,
+          "headerEnd": 165,
+          "visible": true,
+          "ring": true
+        },
+        {
+          "name": "holdView",
+          "top": 334.65625,
+          "bottom": 370.65625,
+          "headerEnd": 165,
+          "visible": true,
+          "ring": true
+        },
+        {
+          "name": "pinCamera",
+          "top": 292.65625,
+          "bottom": 328.65625,
+          "headerEnd": 165,
+          "visible": true,
+          "ring": true
+        },
+        {
+          "name": "inset",
+          "top": 250.65625,
+          "bottom": 286.65625,
+          "headerEnd": 165,
+          "visible": true,
+          "ring": true
+        },
+        {
+          "name": "common",
+          "top": 208.65625,
+          "bottom": 244.65625,
+          "headerEnd": 165,
+          "visible": true,
+          "ring": true
+        },
+        {
+          "name": "resetView",
+          "top": 176.65625,
+          "bottom": 212.65625,
+          "headerEnd": 165,
+          "visible": true,
+          "ring": true
+        },
+        {
+          "name": "convoy",
+          "top": 177,
+          "bottom": 214.65625,
+          "headerEnd": 165,
+          "visible": true,
+          "ring": true
+        },
+        {
+          "name": "ownCam",
+          "top": 177,
+          "bottom": 214.65625,
+          "headerEnd": 165,
+          "visible": true,
+          "ring": true
+        },
+        {
+          "name": "deskClose",
+          "top": 125,
+          "bottom": 165,
+          "headerEnd": 165,
+          "visible": true,
+          "ring": true
+        }
+      ],
+      "resumed": "00:01"
+    },
+    {
+      "id": "120-inset",
+      "scale": 120,
+      "inset": true,
+      "large": {
+        "desk": {
+          "x": 924,
+          "y": 316.34375,
+          "w": 340,
+          "h": 451.65625,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "heading": {
+          "x": 937,
+          "y": 337.34375,
+          "w": 71.640625,
+          "h": 24,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "close": {
+          "x": 1173.515625,
+          "y": 329.34375,
+          "w": 77.484375,
+          "h": 40,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "photo": {
+          "x": 937,
+          "y": 719,
+          "w": 314,
+          "h": 36,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "focus": "photo",
+        "ring": true,
+        "held": "Held",
+        "angle": "View 274° W",
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "inset": true,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      },
+      "returned": {
+        "desk": {
+          "x": 604,
+          "y": 112,
+          "w": 340,
+          "h": 356,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "heading": {
+          "x": 617,
+          "y": 133,
+          "w": 71.640625,
+          "h": 24,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "close": {
+          "x": 853.515625,
+          "y": 125,
+          "w": 77.484375,
+          "h": 40,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "photo": {
+          "x": 617,
+          "y": 418.65625,
+          "w": 314,
+          "h": 36,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "focus": "photo",
+        "ring": true,
+        "held": "Held",
+        "angle": "View 274° W",
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "inset": true,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      },
+      "reopened": {
+        "desk": {
+          "x": 604,
+          "y": 112,
+          "w": 340,
+          "h": 356,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "heading": {
+          "x": 617,
+          "y": 133,
+          "w": 71.640625,
+          "h": 24,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "close": {
+          "x": 853.515625,
+          "y": 125,
+          "w": 77.484375,
+          "h": 40,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "photo": {
+          "x": 617,
+          "y": 418.65625,
+          "w": 314,
+          "h": 36,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "focus": "photo",
+        "ring": true,
+        "held": "Held",
+        "angle": "View 274° W",
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "inset": true,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      },
+      "tab": "heading",
+      "back": {
+        "desk": {
+          "x": 604,
+          "y": 112,
+          "w": 340,
+          "h": 356,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "heading": {
+          "x": 617,
+          "y": 133,
+          "w": 71.640625,
+          "h": 24,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "close": {
+          "x": 853.515625,
+          "y": 125,
+          "w": 77.484375,
+          "h": 40,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "photo": {
+          "x": 617,
+          "y": 418.65625,
+          "w": 314,
+          "h": 36,
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "focus": "photo",
+        "ring": true,
+        "held": "Held",
+        "angle": "View 274° W",
+        "clock": "00:00",
+        "paused": true,
+        "rate": "1",
+        "inset": true,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      },
+      "rows": [
+        {
+          "name": "cuts",
+          "top": 376.65625,
+          "bottom": 412.65625,
+          "headerEnd": 165,
+          "visible": true,
+          "ring": true
+        },
+        {
+          "name": "holdView",
+          "top": 334.65625,
+          "bottom": 370.65625,
+          "headerEnd": 165,
+          "visible": true,
+          "ring": true
+        },
+        {
+          "name": "pinCamera",
+          "top": 292.65625,
+          "bottom": 328.65625,
+          "headerEnd": 165,
+          "visible": true,
+          "ring": true
+        },
+        {
+          "name": "wide",
+          "top": 250.65625,
+          "bottom": 286.65625,
+          "headerEnd": 165,
+          "visible": true,
+          "ring": true
+        },
+        {
+          "name": "inset",
+          "top": 208.65625,
+          "bottom": 244.65625,
+          "headerEnd": 165,
+          "visible": true,
+          "ring": true
+        },
+        {
+          "name": "common",
+          "top": 176.65625,
+          "bottom": 212.65625,
+          "headerEnd": 165,
+          "visible": true,
+          "ring": true
+        },
+        {
+          "name": "resetView",
+          "top": 220.65625,
+          "bottom": 256.65625,
+          "headerEnd": 165,
+          "visible": true,
+          "ring": true
+        },
+        {
+          "name": "convoy",
+          "top": 177,
+          "bottom": 214.65625,
+          "headerEnd": 165,
+          "visible": true,
+          "ring": true
+        },
+        {
+          "name": "ownCam",
+          "top": 177,
+          "bottom": 214.65625,
+          "headerEnd": 165,
+          "visible": true,
+          "ring": true
+        },
+        {
+          "name": "deskClose",
+          "top": 125,
+          "bottom": 165,
+          "headerEnd": 165,
+          "visible": true,
+          "ring": true
+        }
+      ],
+      "resumed": "00:01"
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "passed": true
+}

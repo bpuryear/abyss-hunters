@@ -40,3 +40,39 @@ For a reference replay, set BUILD to the standalone HTML from f245b19 and append
 All 1,320 automated tests passed. The production and offline builds passed with the existing Vite chunk size warning. The legacy photo test verified PNG dimensions, repeat exports, pause and campaign subject switching. Against the development server, `SEA=1 node tools/north.js` returned two byte-identical campaign exports at 00:45. Both PNGs had SHA-256 `48e6d232e8f3dc86cc8207f6d1ad06c5cfc250dba06e8a294ab9128ce27ad228`.
 
 These are browser checks for specific routes. They leave controller navigation, human review, other station transitions and M2 performance open. They do not cover every photo subject, zoom level or camera preset.
+
+## Keeping Close visible on return
+
+[Roadmap replay for #102](https://github.com/bpuryear/abyss-hunters/issues/102#issuecomment-7760172297) against 203c7fc, Chromium 156. The earlier short-window case followed Keep angle, so the hold had already been released. The new cases keep the lock throughout. Only Camera changes. Its existing heading and Close button stay in place while the rows beneath scroll. Below 420 px viewport height the whole station can still scroll to leave room for a row.
+
+### Pointer comparison
+
+[Previous return](evidence/camera-close/pointer-old.jpg) · [Updated return](evidence/camera-close/pointer-new.jpg)
+
+At 120% text with the inset open, select Bow, resize from 1280 × 900 to 960 × 600 and click Return. The probe tests Close at the current scroll position before moving the pointer. It never scrolls Close into view automatically.
+
+| After Return | [Previous](evidence/camera-close/pointer-old.json) | [Updated](evidence/camera-close/pointer-new.json) |
+| --- | ---: | ---: |
+| Camera panel | 340 × 356 | 340 × 356 |
+| Close center on screen, CSS y | 56, clipped | 145, clickable |
+| Wheel actions to reach Close | 1 | 0 |
+| Scripted pointer path, CSS px | 450.54 | 426.16 |
+
+Both pointer runs set Hold from the Camera panel and retained 273° W. The keyboard route below sets Hold before opening the panel and retained 274° W. Each comparison checks continuity within its own route. These path lengths do not measure human search time.
+
+### Keyboard comparison
+
+[Previous measurements](evidence/camera-close/held-old.json) · [Updated measurements](evidence/camera-close/held-new.json)
+
+Use V → Shift+G → Stations → Camera → Photo → Bow. Resize as above, then Escape. Repeat at 100%, 120% and 120% with Show chart. The test checks the center and four inset corners of Photo, Camera and Close. Tab from Photo reaches Heading. Shift+Tab returns to Photo. The test walks the enabled controls back to Close and forward again, then checks Enter → Escape → Escape → Space. The station must stay closed as the clock advances.
+
+The heading or Close failed the hit checks in all nine short-window samples on 203c7fc. All nine passed with the fixed heading. Panel positions and sizes matched at every stage. The clock resumed at 00:01 on all three routes. The original Photo suite, production and standalone builds and all 1,322 unit tests passed. Vite retained its chunk size warning.
+
+An independent Astra reviewer compared two unlabeled 100% returns in [previous](evidence/camera-close/held-old.jpg) then [updated](evidence/camera-close/held-new.jpg) order. The fixed heading made dismissal clearer. The previous layout exposed the subject buttons, which now require scrolling up. This is a cost for players who want to switch subjects immediately. The hull remains small with both panels open. Camera position, artwork and the save format are unchanged.
+
+```sh
+OUT=/tmp/held-new node tools/photo-return.mjs --camera
+OUT=/tmp/pointer-new node tools/photo-pointer.mjs
+```
+
+To reproduce the old behavior, set BUILD to the 203c7fc standalone, change OUT and append --baseline.
