@@ -178,11 +178,50 @@ dialog.paper button[data-act=start]{padding:1em}
 .dispatch-line{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:500 .8rem var(--mono);border-block:1px solid #6c776d;padding:.42rem 0}
 .dispatch p{margin:.8rem 0;font-size:.94rem;line-height:1.44}
 .dispatch .route{max-width:500px;margin:0 auto}
-.departures{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin:.45rem 0 .25rem}
-.departure{display:grid;gap:5px;text-align:left;color:#faf7e8;font-size:.88rem;padding:.8rem .9rem;background:linear-gradient(#3a4d44,#25362e)}
-.departure strong{font:400 1rem var(--book);margin-bottom:.15rem}
-.departure span{font:500 .78rem var(--mono);color:#c5d8cb}
-.departure span:last-child{color:#efcb87}
+#panel.dispatch-book:has(.soundPort){width:min(96vw,1150px);max-height:96dvh;padding:0;--inset:1.2rem}
+#panel.dispatch-book[open]:has(.soundPort){display:grid;grid-template-columns:1fr auto}
+#panel:has(.soundPort) :is(h2,.dispatch-line){background:#18383c;color:#fff1cf;border:none;display:flex;align-items:center;gap:1rem;margin:0;padding:.58rem var(--inset)}
+#panel:has(.soundPort) .dispatch-line{color:#c0d5ce}
+#panel:has(.soundPort) .dispatch-line span{color:#ffe0a0}
+.soundPort .route-card text[font-size="14"]{font-size:17px}
+.soundPort .dispatch p:first-child{margin-top:0}
+#panel:has(.soundPort) h2:focus{outline:none}
+.soundPort{grid-column:1/-1;margin:var(--inset) var(--inset) 0;display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+.soundPort section{border-left:1px solid #657769;padding-left:1.6rem}
+.soundPort table{width:100%;border-collapse:collapse;font-size:.93rem}
+.soundPort caption{font:600 1.22rem var(--book);text-align:left;padding-bottom:.48rem}
+.soundPort th{text-align:left}
+.soundPort td,.soundPort th{padding:.46rem .24rem;border-bottom:1px solid #74857880}
+.soundPort td{text-align:center;font-variant-numeric:tabular-nums}
+.soundPort td:nth-child(2),.soundPort td:last-child{width:34%}
+.soundPort table:has([value=rush]:checked) tr>:nth-child(2),
+.soundPort table:has([value=yard]:checked) tr>:last-child{background:#e7bb6170}
+.soundPort table:has([value=rush]:checked) thead th:nth-child(2),
+.soundPort table:has([value=yard]:checked) thead th:last-child{background:#194442;color:#fff3ca}
+dialog.paper .soundPort label{display:flex;justify-content:center;gap:.35rem;font:600 .93rem var(--display);margin:0;border:none;padding:.25rem 0;cursor:pointer}
+.soundPort input{margin:0;accent-color:#8e3b20;width:1em;height:1em}
+.soundPort label:has(:focus-visible){outline:2px solid #ffd084}
+.soundPort p{font-size:.94rem;line-height:1.4;margin:.72rem 0}
+.soundPort .dispatch p:last-child{margin-bottom:0}
+#confirmService{margin:0;background:#194442;color:#fff2c1;font-weight:700}
+#panel:has(.soundPort) button:focus-visible{outline:3px solid #843718}
+#panel:has(.soundPort)>button{grid-column:1/-1;width:auto;margin:.55rem var(--inset) var(--inset) auto;padding:.45rem .85rem}
+@media(max-height:720px),(max-width:1080px){
+  #panel.dispatch-book:has(.soundPort){--inset:.75rem}
+  #panel:has(.soundPort) h2{font-size:1.4rem}
+  .soundPort #confirmService{padding:.55rem}
+  .soundPort{gap:1rem}
+  .soundPort section{padding-left:1rem}
+  .soundPort p,.soundPort table,dialog.paper .soundPort label{font-size:.84rem}
+  .soundPort p{margin:.55rem 0}
+  .soundPort td,.soundPort th{padding:.32rem .14rem}
+}
+@media(max-width:850px){
+  #panel.dispatch-book[open]:has(.soundPort){grid-template-columns:1fr}
+  #panel:has(.soundPort) .dispatch-line{padding-top:0}
+  .soundPort{grid-template-columns:1fr}
+  .soundPort section{border:none;padding:0}
+}
 .dispatch-book button[data-act=home]{background:transparent;color:#25362e;border-color:#677167}
 #schedule{font:500 .87rem var(--mono);color:#344536;margin-top:.6rem;border-left:3px solid #556b5c;padding:.18rem .55rem}
 #schedule.late{color:#862e15;border-color:#862e15}
@@ -194,10 +233,6 @@ dialog.paper button[data-act=start]{padding:1em}
 dialog.paper .seed label{border:none;margin:0}
 @media(max-width:525px){
  #panel.dispatch-book{padding:1.2rem}
- .departures{gap:.4rem}
- .departure{padding:.65rem .45rem}
- .departure span{font-size:.68rem}
- .departure strong{font-size:.85rem}
  .dispatch-line{font-size:.69rem}
  .title{bottom:10%}
  nav{font-size:16px;margin-top:2.5vh}
