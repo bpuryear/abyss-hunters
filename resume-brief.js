@@ -54,3 +54,26 @@ export function replacementBrief(s){
     orders:(s.battle.guided?'Auto helm':'Manual helm')+' · '+brief.orders
   }
 }
+
+// When clocks tie, put one distinguishing order directly on both buttons.
+// Compare only fields already visible in the paused regional recap.
+export function resumeLabels(slot,tab){
+  const saved=slot.state
+  let manual=saved?(slot.recovered?'Recover battle':'Continue battle')+' · '+clock(saved.time):'Battle save unavailable'
+  let interrupted=tab?'Resume tab · '+clock(tab.time):''
+  if(saved?.battle?.survey164&&tab&&saved.time===tab.time){
+    const fields=[
+      s=>s.targetSpeed+' kn',
+      s=>s.targetDepth+' m',
+      s=>String(Math.round(s.targetHeading)%360).padStart(3,'0')+'°',
+      s=>s.goal.name
+    ]
+    const difference=fields.find(value=>value(saved)!==value(tab))
+    manual=(slot.recovered?'Backup':'Manual save')+' · '+clock(saved.time)
+    if(difference){
+      manual+=' · '+difference(saved)
+      interrupted+=' · '+difference(tab)
+    }
+  }
+  return {manual,interrupted}
+}

@@ -314,7 +314,7 @@ function tabFingerprint(s){
   const {followNotice,...live}=s
   return checksum(JSON.stringify(live))
 }
-export function checkpointTab(s,inputs,storage,backupSource){
+export function checkpointTab(s,inputs,storage,{manualJournal,pending}={}){
   if(!s?.single||!s.battle?.patrol204||s.result||inputs.length>maxInputs)return false
   try{
     storage??=globalThis.sessionStorage
@@ -322,9 +322,9 @@ export function checkpointTab(s,inputs,storage,backupSource){
     if(raw.length>maxBytes)return false
     // Reloading a manual checkpoint without playing must not displace
     // unsaved work from another patrol in this tab.
-    // Only an unchanged recovery is safe to skip. A matching backup
-    // behind a healthy primary cannot be opened from the title screen.
-    if(backupSource?.prior===raw&&unchangedBattle(backupSource))return false
+    // Another tab can rotate either manual slot while this chart is open.
+    // Preserve pending work if the player only inspected a manual save.
+    if(raw===manualJournal&&pending&&storage.getItem(tabKey)===pending)return false
     try{if(globalThis.localStorage?.getItem(primary)===raw)return false}catch{}
     storage.setItem(tabKey,tabFingerprint(s)+'|'+raw)
     return true

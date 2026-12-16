@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {resumeLabels} from './resume-brief.js'
 import {checkpointTab,readTab,consumeTab,record,decodeBattle} from './single-check.js'
 import {startEncounter} from './planner.js'
 import {order,step} from './sim.js'
@@ -69,23 +70,36 @@ test('resume a long patrol at 119:59 with a pending order and finish the same fi
   assert.deepEqual(state,s)
 })
 
-test('only skip an unchanged, still accessible backup when preserving an interrupted patrol',t=>{
-  const local=memory(),tab=memory(),{state,inputs}=opening()
-  const source={current:'manual',prior:'[99,7,0,[[0,"ocean204-2",0,"manual"]],847703655]'}
-  local.setItem('abyss.single.1.backup',source.prior)
-  const descriptor=Object.getOwnPropertyDescriptor(globalThis,'localStorage')
-  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:local})
-  t.after(()=>{
-    if(descriptor)Object.defineProperty(globalThis,'localStorage',descriptor)
-    else delete globalThis.localStorage
-  })
+test('an unchanged manual chart cannot replace pending work even after save rotation',()=>{
+  const tab=memory(),{state,inputs}=opening()
+  const source='[99,7,0,[[0,"ocean204-2",0,"manual"]],847703655]'
   const changed=opening()
   order(changed.state,'speed',10)
   record(changed.inputs,changed.state,'speed',10)
-  assert.ok(checkpointTab(changed.state,changed.inputs,tab,source))
-  assert.equal(checkpointTab(state,inputs,tab,source),false)
+  assert.ok(checkpointTab(changed.state,changed.inputs,tab,{manualJournal:source}))
+  const pending=readTab(tab).value
+  assert.equal(checkpointTab(state,inputs,tab,{manualJournal:source,pending}),false)
   assert.equal(readTab(tab).replay.state.targetSpeed,10)
-  local.setItem('abyss.single.1','changed in another tab')
-  assert.ok(checkpointTab(state,inputs,tab,source))
+  // With no pending work a rotated-out chart can still be recovered.
+  tab.setItem('abyss.long.tab.1','corrupt')
+  assert.ok(checkpointTab(state,inputs,tab,{manualJournal:source,pending}))
   assert.equal(readTab(tab).replay.state.targetSpeed,9)
+})
+
+test('tied clocks distinguish one visible order on both choices and retain the source',()=>{
+  const {state}=opening()
+  const slot={state}
+  for(const [delta,before,after] of [
+    [{targetSpeed:10,targetDepth:60},'9 kn','10 kn'],
+    [{targetDepth:60},'38 m','60 m'],
+    [{targetHeading:359},'036°','359°'],
+    [{goal:{name:'West exit'}},'East exit','West exit']
+  ]){
+    assert.deepEqual(resumeLabels(slot,{...state,...delta}),{
+      manual:'Manual save · 00:00 · '+before,interrupted:'Resume tab · 00:00 · '+after
+    })
+  }
+  assert.equal(resumeLabels({...slot,recovered:true},state).manual,'Backup · 00:00')
+  assert.equal(resumeLabels(slot,{...state,time:1}).manual,'Continue battle · 00:00')
+  assert.equal(resumeLabels({},state).interrupted,'Resume tab · 00:00')
 })
