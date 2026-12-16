@@ -1,0 +1,128 @@
+{
+  "baseline": true,
+  "sha256": "12856d3579a792db1a9a66fc4fb12cb3c6e7c07a861543b0ad4453e1a70aa36b",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 900,
+      "height": 600,
+      "scale": 120,
+      "opening": {
+        "text": "Pilot transfer\nNorwegian Sea · Sable\n10:43 / 22:00\n\nFjord arrived alone. The pilot moved to West exit. Sable is steering for East exit at 16 kn.\n\nEast exit 210 s\nWest exit 12 s\n\nKeep East exit or switch to West exit? Allow time to reach the exit and complete the full hold before 22:00.\n\nSame transfer, different sailing conditions. Open either watch paused and press Q to compare routes. Try both watches.\n\nBack\nWatch A #512345145\nWatch B #512345241",
+        "focus": "dispatchDrill",
+        "ring": true,
+        "clipped": [],
+        "controls": [
+          "dispatchDrill",
+          "pilotFirst",
+          "pilotSecond"
+        ],
+        "selected": {
+          "pilotFirst": null,
+          "pilotSecond": null
+        },
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "launch": {
+        "clock": "10:43",
+        "forecast": "East · No hold by 22:00",
+        "orders": [
+          "33",
+          "16",
+          "38"
+        ]
+      },
+      "storageUnchanged": true
+    },
+    {
+      "width": 960,
+      "height": 540,
+      "scale": 120,
+      "opening": {
+        "text": "Pilot transfer\nNorwegian Sea · Sable\n10:43 / 22:00\n\nFjord arrived alone. The pilot moved to West exit. Sable is steering for East exit at 16 kn.\n\nEast exit 210 s\nWest exit 12 s\n\nKeep East exit or switch to West exit? Allow time to reach the exit and complete the full hold before 22:00.\n\nSame transfer, different sailing conditions. Open either watch paused and press Q to compare routes. Try both watches.\n\nBack\nWatch A #512345145\nWatch B #512345241",
+        "focus": "dispatchDrill",
+        "ring": true,
+        "clipped": [],
+        "controls": [
+          "dispatchDrill",
+          "pilotFirst",
+          "pilotSecond"
+        ],
+        "selected": {
+          "pilotFirst": null,
+          "pilotSecond": null
+        },
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "launch": {
+        "clock": "10:43",
+        "forecast": "East · Est. hold end 21:44",
+        "orders": [
+          "17",
+          "16",
+          "38"
+        ]
+      },
+      "storageUnchanged": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "opening": {
+        "text": "Pilot transfer\nNorwegian Sea · Sable\n10:43 / 22:00\n\nFjord arrived alone. The pilot moved to West exit. Sable is steering for East exit at 16 kn.\n\nEast exit 210 s\nWest exit 12 s\n\nKeep East exit or switch to West exit? Allow time to reach the exit and complete the full hold before 22:00.\n\nSame transfer, different sailing conditions. Open either watch paused and press Q to compare routes. Try both watches.\n\nBack\nWatch A #512345145\nWatch B #512345241",
+        "focus": "dispatchDrill",
+        "ring": true,
+        "clipped": [],
+        "controls": [
+          "dispatchDrill",
+          "pilotFirst",
+          "pilotSecond"
+        ],
+        "selected": {
+          "pilotFirst": null,
+          "pilotSecond": null
+        },
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "launch": {
+        "clock": "10:43",
+        "forecast": "East · Est. hold end 21:44",
+        "orders": [
+          "17",
+          "16",
+          "38"
+        ]
+      },
+      "storageUnchanged": true
+    }
+  ],
+  "errors": [],
+  "losses": [
+    "900 opening visible seed",
+    "900 opening Start state",
+    "900 opening pilotFirst pressed state",
+    "900 opening pilotSecond pressed state",
+    "900 launched on selection",
+    "960 opening visible seed",
+    "960 opening Start state",
+    "960 opening pilotFirst pressed state",
+    "960 opening pilotSecond pressed state",
+    "960 launched on selection",
+    "1280 opening visible seed",
+    "1280 opening Start state",
+    "1280 opening pilotFirst pressed state",
+    "1280 opening pilotSecond pressed state",
+    "1280 launched on selection"
+  ],
+  "passed": false
+}

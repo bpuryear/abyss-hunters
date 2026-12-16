@@ -71,6 +71,7 @@ try{
       for(const sel of ['#newPatrol','#training','[data-act=dispatchDrill]','[data-act=pilotDesk]',
         watch==='A'?'[data-act=pilotFirst]':'[data-act=pilotSecond]'])
         await p.locator(sel+':visible').press('Enter')
+      if(!baseline)await p.locator('#pilotStart').press('Enter')
       await p.waitForSelector('#game #clock:visible')
       async function check(stage){
         const data=run[stage]=await p.evaluate(inspect)

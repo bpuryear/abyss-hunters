@@ -18,7 +18,7 @@ import {canAssignStores,diversionBrief} from './diversion-brief.js'
 import {closing,recordCost,watchStart,watchEnd,watchIssue,bookingIssue,bookingEnd} from './cargo.js'
 import {unlocked,canWithdraw} from './withdrawal.js'
 import {crewMargin} from './support-cost.js'
-import {dispatchDesk} from './dispatch-desk.js'
+import {dispatchDesk,pilotDesk,pilotWatches,selectPilotWatch} from './dispatch-desk.js'
 import './dispatch-desk.css'
 import {sealedHelm,manualOrders,waypointPatrol} from './helm-action.js'
 import {stationReview} from './station-review.js'
@@ -1745,12 +1745,13 @@ function summary(){
     const next=pilotCase?button('retryPilot','Retry 10:43')+button('otherPilot','Other watch'):
       b.ocean112?departureButtons():button('shuffleBattle','New conditions')
     const choices=button('replay','Restart from 00:00')+next+button('home','Title screen')
-    const hint=pilotCase?'Pilot transfer · #'+pilotCase+' · The other watch begins with the same pilot message.':
+    const watch=pilotCase&&pilotWatches.find(w=>w.seed===pilotCase).name
+    const hint=watch?'The other watch begins with the same pilot message and a different heading.':
       b.cargo?.revisions?(b.cargo.watchAt!=null?'Review '+clock(b.cargo.watchAt)+' to retry before accepting Arrival watch.':'Retry before 06:00 to reconsider the assignment. Arrival watch opens at 03:00.'):
       b.reports166?'New battle keeps your original exit, helm and crew settings.':
       b.ocean112?'Keep starting exit, helm and repair detail. Battle starts live. Watch starts paused. Orders at 01:00 set your 03:00 position.':''
     const route=b.reports166?(b.patrol204?'Long patrol · ':'Open ocean · ')+s.goal.name:departure()
-    show(singleTitle(s),reviewMarkup(s,review,route,choices,hint),'',true,'singleResult')
+    show(singleTitle(s),reviewMarkup(s,review,route,choices,hint,watch),'',true,'singleResult')
     $('reason').textContent=outcomeLine(s,review)
     focusBoard()
     setupReview(panel,review,frame=>{
@@ -2377,21 +2378,11 @@ const actions={
     refresh()
   },
   foldGuide:guideOrder,
-  pilotDesk:()=>{
-    show('Pilot transfer',`<section id="pilotDesk">
-      <header>Norwegian Sea · Sable <span>10:43 / 22:00</span></header>
-      <p>Fjord arrived alone. The pilot moved to West exit. Sable is steering for East exit at 16 kn.</p>
-      <div><span>East exit <b>210 s</b></span><span>West exit <b>12 s</b></span></div>
-      <p>Keep East exit or switch to West exit? Allow time to reach the exit and complete the full hold before 22:00.</p>
-      <p>Same transfer, different sailing conditions. Open either watch paused and press <b>Q</b> to compare routes. Try both watches.</p>
-      <footer>${button('dispatchDrill','Back')}${button('pilotFirst','Watch A <small>#512345145</small>')}${button('pilotSecond','Watch B <small>#512345241</small>')}</footer>
-    </section>`,'',true)
-    $('pilotDesk').querySelector('[data-act=dispatchDrill]').focus()
-  },
-  pilotFirst:()=>takePilotWatch(512345145),
-  pilotSecond:()=>takePilotWatch(512345241),
+  pilotDesk:()=>pilotDesk(show),
+  pilotFirst:()=>selectPilotWatch(pilotWatches[0],takePilotWatch),
+  pilotSecond:()=>selectPilotWatch(pilotWatches[1],takePilotWatch),
   retryPilot:()=>takePilotWatch(pilotCase),
-  otherPilot:()=>takePilotWatch(pilotCase===512345145?512345241:512345145),
+  otherPilot:()=>takePilotWatch(pilotWatches.find(w=>w.seed!==pilotCase).seed),
   dispatchDrill:()=>dispatchDesk(show,lesson=>{
     inset=true
     start(lesson.state,lesson)

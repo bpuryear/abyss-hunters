@@ -1,0 +1,562 @@
+{
+  "baseline": false,
+  "sha256": "7566a5c91d7802d8e63e4df65325723c66aa8e2775500aff5031d069cb011fe3",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 900,
+      "height": 600,
+      "scale": 120,
+      "opening": {
+        "text": "Pilot transfer\nBack to Dispatch\nNORWEGIAN SEA · 1987 · SABLE\nTRAINING · 11:17 LEFT\n10:43 · FJORD REPORT\n\nFjord arrived alone. The pilot has moved to West exit. Sable is still steering for East exit.\n\nReach either exit and finish its hold by 22:00.\n\nEast exit\n210 s hold\nWest exit\n12 s hold\nWatch A\nHeading 017°\nWatch B\nHeading 033°\n\nChoose a watch. Both start paused at 10:43 with different sailing conditions.\n\nStart paused",
+        "focus": "dispatchDrill",
+        "ring": true,
+        "clipped": [],
+        "controls": [
+          "dispatchDrill",
+          "pilotFirst",
+          "pilotSecond",
+          "pilotStart"
+        ],
+        "disabled": true,
+        "selected": {
+          "pilotFirst": "false",
+          "pilotSecond": "false"
+        },
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "beforeBack": {
+        "text": "Pilot transfer\nBack to Dispatch\nNORWEGIAN SEA · 1987 · SABLE\nTRAINING · 11:17 LEFT\n10:43 · FJORD REPORT\n\nFjord arrived alone. The pilot has moved to West exit. Sable is still steering for East exit.\n\nReach either exit and finish its hold by 22:00.\n\nEast exit\n210 s hold\nWest exit\n12 s hold\nWatch A\nHeading 017°\nWatch B\nHeading 033°\n\nWatch A · Auto helm · 16 kn · 38 m. Press Q after starting to compare exits.\n\nStart paused",
+        "focus": "pilotFirst",
+        "ring": true,
+        "clipped": [],
+        "controls": [
+          "dispatchDrill",
+          "pilotFirst",
+          "pilotSecond",
+          "pilotStart"
+        ],
+        "disabled": false,
+        "selected": {
+          "pilotFirst": "true",
+          "pilotSecond": "false"
+        },
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reopened": {
+        "text": "Pilot transfer\nBack to Dispatch\nNORWEGIAN SEA · 1987 · SABLE\nTRAINING · 11:17 LEFT\n10:43 · FJORD REPORT\n\nFjord arrived alone. The pilot has moved to West exit. Sable is still steering for East exit.\n\nReach either exit and finish its hold by 22:00.\n\nEast exit\n210 s hold\nWest exit\n12 s hold\nWatch A\nHeading 017°\nWatch B\nHeading 033°\n\nChoose a watch. Both start paused at 10:43 with different sailing conditions.\n\nStart paused",
+        "focus": "dispatchDrill",
+        "ring": true,
+        "clipped": [],
+        "controls": [
+          "dispatchDrill",
+          "pilotFirst",
+          "pilotSecond",
+          "pilotStart"
+        ],
+        "disabled": true,
+        "selected": {
+          "pilotFirst": "false",
+          "pilotSecond": "false"
+        },
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "beforeEscape": {
+        "text": "Pilot transfer\nBack to Dispatch\nNORWEGIAN SEA · 1987 · SABLE\nTRAINING · 11:17 LEFT\n10:43 · FJORD REPORT\n\nFjord arrived alone. The pilot has moved to West exit. Sable is still steering for East exit.\n\nReach either exit and finish its hold by 22:00.\n\nEast exit\n210 s hold\nWest exit\n12 s hold\nWatch A\nHeading 017°\nWatch B\nHeading 033°\n\nWatch B · Auto helm · 16 kn · 38 m. Press Q after starting to compare exits.\n\nStart paused",
+        "focus": "pilotSecond",
+        "ring": true,
+        "clipped": [],
+        "controls": [
+          "dispatchDrill",
+          "pilotFirst",
+          "pilotSecond",
+          "pilotStart"
+        ],
+        "disabled": false,
+        "selected": {
+          "pilotFirst": "false",
+          "pilotSecond": "true"
+        },
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "afterEscape": {
+        "text": "Pilot transfer\nBack to Dispatch\nNORWEGIAN SEA · 1987 · SABLE\nTRAINING · 11:17 LEFT\n10:43 · FJORD REPORT\n\nFjord arrived alone. The pilot has moved to West exit. Sable is still steering for East exit.\n\nReach either exit and finish its hold by 22:00.\n\nEast exit\n210 s hold\nWest exit\n12 s hold\nWatch A\nHeading 017°\nWatch B\nHeading 033°\n\nChoose a watch. Both start paused at 10:43 with different sailing conditions.\n\nStart paused",
+        "focus": "dispatchDrill",
+        "ring": true,
+        "clipped": [],
+        "controls": [
+          "dispatchDrill",
+          "pilotFirst",
+          "pilotSecond",
+          "pilotStart"
+        ],
+        "disabled": true,
+        "selected": {
+          "pilotFirst": "false",
+          "pilotSecond": "false"
+        },
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "chosen": {
+        "text": "Pilot transfer\nBack to Dispatch\nNORWEGIAN SEA · 1987 · SABLE\nTRAINING · 11:17 LEFT\n10:43 · FJORD REPORT\n\nFjord arrived alone. The pilot has moved to West exit. Sable is still steering for East exit.\n\nReach either exit and finish its hold by 22:00.\n\nEast exit\n210 s hold\nWest exit\n12 s hold\nWatch A\nHeading 017°\nWatch B\nHeading 033°\n\nWatch A · Auto helm · 16 kn · 38 m. Press Q after starting to compare exits.\n\nStart paused",
+        "focus": "pilotFirst",
+        "ring": true,
+        "clipped": [],
+        "controls": [
+          "dispatchDrill",
+          "pilotFirst",
+          "pilotSecond",
+          "pilotStart"
+        ],
+        "disabled": false,
+        "selected": {
+          "pilotFirst": "true",
+          "pilotSecond": "false"
+        },
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "switched": {
+        "text": "Pilot transfer\nBack to Dispatch\nNORWEGIAN SEA · 1987 · SABLE\nTRAINING · 11:17 LEFT\n10:43 · FJORD REPORT\n\nFjord arrived alone. The pilot has moved to West exit. Sable is still steering for East exit.\n\nReach either exit and finish its hold by 22:00.\n\nEast exit\n210 s hold\nWest exit\n12 s hold\nWatch A\nHeading 017°\nWatch B\nHeading 033°\n\nWatch B · Auto helm · 16 kn · 38 m. Press Q after starting to compare exits.\n\nStart paused",
+        "focus": "pilotSecond",
+        "ring": true,
+        "clipped": [],
+        "controls": [
+          "dispatchDrill",
+          "pilotFirst",
+          "pilotSecond",
+          "pilotStart"
+        ],
+        "disabled": false,
+        "selected": {
+          "pilotFirst": "false",
+          "pilotSecond": "true"
+        },
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "tabsToStart": 1,
+      "ready": {
+        "text": "Pilot transfer\nBack to Dispatch\nNORWEGIAN SEA · 1987 · SABLE\nTRAINING · 11:17 LEFT\n10:43 · FJORD REPORT\n\nFjord arrived alone. The pilot has moved to West exit. Sable is still steering for East exit.\n\nReach either exit and finish its hold by 22:00.\n\nEast exit\n210 s hold\nWest exit\n12 s hold\nWatch A\nHeading 017°\nWatch B\nHeading 033°\n\nWatch B · Auto helm · 16 kn · 38 m. Press Q after starting to compare exits.\n\nStart paused",
+        "focus": "pilotStart",
+        "ring": true,
+        "clipped": [],
+        "controls": [
+          "dispatchDrill",
+          "pilotFirst",
+          "pilotSecond",
+          "pilotStart"
+        ],
+        "disabled": false,
+        "selected": {
+          "pilotFirst": "false",
+          "pilotSecond": "true"
+        },
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "launch": {
+        "clock": "10:43",
+        "forecast": "East · No hold by 22:00",
+        "orders": [
+          "33",
+          "16",
+          "38"
+        ]
+      },
+      "storageUnchanged": true
+    },
+    {
+      "width": 960,
+      "height": 540,
+      "scale": 120,
+      "opening": {
+        "text": "Pilot transfer\nBack to Dispatch\nNORWEGIAN SEA · 1987 · SABLE\nTRAINING · 11:17 LEFT\n10:43 · FJORD REPORT\n\nFjord arrived alone. The pilot has moved to West exit. Sable is still steering for East exit.\n\nReach either exit and finish its hold by 22:00.\n\nEast exit\n210 s hold\nWest exit\n12 s hold\nWatch A\nHeading 017°\nWatch B\nHeading 033°\n\nChoose a watch. Both start paused at 10:43 with different sailing conditions.\n\nStart paused",
+        "focus": "dispatchDrill",
+        "ring": true,
+        "clipped": [],
+        "controls": [
+          "dispatchDrill",
+          "pilotFirst",
+          "pilotSecond",
+          "pilotStart"
+        ],
+        "disabled": true,
+        "selected": {
+          "pilotFirst": "false",
+          "pilotSecond": "false"
+        },
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "beforeBack": {
+        "text": "Pilot transfer\nBack to Dispatch\nNORWEGIAN SEA · 1987 · SABLE\nTRAINING · 11:17 LEFT\n10:43 · FJORD REPORT\n\nFjord arrived alone. The pilot has moved to West exit. Sable is still steering for East exit.\n\nReach either exit and finish its hold by 22:00.\n\nEast exit\n210 s hold\nWest exit\n12 s hold\nWatch A\nHeading 017°\nWatch B\nHeading 033°\n\nWatch A · Auto helm · 16 kn · 38 m. Press Q after starting to compare exits.\n\nStart paused",
+        "focus": "pilotFirst",
+        "ring": true,
+        "clipped": [],
+        "controls": [
+          "dispatchDrill",
+          "pilotFirst",
+          "pilotSecond",
+          "pilotStart"
+        ],
+        "disabled": false,
+        "selected": {
+          "pilotFirst": "true",
+          "pilotSecond": "false"
+        },
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reopened": {
+        "text": "Pilot transfer\nBack to Dispatch\nNORWEGIAN SEA · 1987 · SABLE\nTRAINING · 11:17 LEFT\n10:43 · FJORD REPORT\n\nFjord arrived alone. The pilot has moved to West exit. Sable is still steering for East exit.\n\nReach either exit and finish its hold by 22:00.\n\nEast exit\n210 s hold\nWest exit\n12 s hold\nWatch A\nHeading 017°\nWatch B\nHeading 033°\n\nChoose a watch. Both start paused at 10:43 with different sailing conditions.\n\nStart paused",
+        "focus": "dispatchDrill",
+        "ring": true,
+        "clipped": [],
+        "controls": [
+          "dispatchDrill",
+          "pilotFirst",
+          "pilotSecond",
+          "pilotStart"
+        ],
+        "disabled": true,
+        "selected": {
+          "pilotFirst": "false",
+          "pilotSecond": "false"
+        },
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "beforeEscape": {
+        "text": "Pilot transfer\nBack to Dispatch\nNORWEGIAN SEA · 1987 · SABLE\nTRAINING · 11:17 LEFT\n10:43 · FJORD REPORT\n\nFjord arrived alone. The pilot has moved to West exit. Sable is still steering for East exit.\n\nReach either exit and finish its hold by 22:00.\n\nEast exit\n210 s hold\nWest exit\n12 s hold\nWatch A\nHeading 017°\nWatch B\nHeading 033°\n\nWatch B · Auto helm · 16 kn · 38 m. Press Q after starting to compare exits.\n\nStart paused",
+        "focus": "pilotSecond",
+        "ring": true,
+        "clipped": [],
+        "controls": [
+          "dispatchDrill",
+          "pilotFirst",
+          "pilotSecond",
+          "pilotStart"
+        ],
+        "disabled": false,
+        "selected": {
+          "pilotFirst": "false",
+          "pilotSecond": "true"
+        },
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "afterEscape": {
+        "text": "Pilot transfer\nBack to Dispatch\nNORWEGIAN SEA · 1987 · SABLE\nTRAINING · 11:17 LEFT\n10:43 · FJORD REPORT\n\nFjord arrived alone. The pilot has moved to West exit. Sable is still steering for East exit.\n\nReach either exit and finish its hold by 22:00.\n\nEast exit\n210 s hold\nWest exit\n12 s hold\nWatch A\nHeading 017°\nWatch B\nHeading 033°\n\nChoose a watch. Both start paused at 10:43 with different sailing conditions.\n\nStart paused",
+        "focus": "dispatchDrill",
+        "ring": true,
+        "clipped": [],
+        "controls": [
+          "dispatchDrill",
+          "pilotFirst",
+          "pilotSecond",
+          "pilotStart"
+        ],
+        "disabled": true,
+        "selected": {
+          "pilotFirst": "false",
+          "pilotSecond": "false"
+        },
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "chosen": {
+        "text": "Pilot transfer\nBack to Dispatch\nNORWEGIAN SEA · 1987 · SABLE\nTRAINING · 11:17 LEFT\n10:43 · FJORD REPORT\n\nFjord arrived alone. The pilot has moved to West exit. Sable is still steering for East exit.\n\nReach either exit and finish its hold by 22:00.\n\nEast exit\n210 s hold\nWest exit\n12 s hold\nWatch A\nHeading 017°\nWatch B\nHeading 033°\n\nWatch B · Auto helm · 16 kn · 38 m. Press Q after starting to compare exits.\n\nStart paused",
+        "focus": "pilotSecond",
+        "ring": true,
+        "clipped": [],
+        "controls": [
+          "dispatchDrill",
+          "pilotFirst",
+          "pilotSecond",
+          "pilotStart"
+        ],
+        "disabled": false,
+        "selected": {
+          "pilotFirst": "false",
+          "pilotSecond": "true"
+        },
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "switched": {
+        "text": "Pilot transfer\nBack to Dispatch\nNORWEGIAN SEA · 1987 · SABLE\nTRAINING · 11:17 LEFT\n10:43 · FJORD REPORT\n\nFjord arrived alone. The pilot has moved to West exit. Sable is still steering for East exit.\n\nReach either exit and finish its hold by 22:00.\n\nEast exit\n210 s hold\nWest exit\n12 s hold\nWatch A\nHeading 017°\nWatch B\nHeading 033°\n\nWatch A · Auto helm · 16 kn · 38 m. Press Q after starting to compare exits.\n\nStart paused",
+        "focus": "pilotFirst",
+        "ring": true,
+        "clipped": [],
+        "controls": [
+          "dispatchDrill",
+          "pilotFirst",
+          "pilotSecond",
+          "pilotStart"
+        ],
+        "disabled": false,
+        "selected": {
+          "pilotFirst": "true",
+          "pilotSecond": "false"
+        },
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "tabsToStart": 2,
+      "ready": {
+        "text": "Pilot transfer\nBack to Dispatch\nNORWEGIAN SEA · 1987 · SABLE\nTRAINING · 11:17 LEFT\n10:43 · FJORD REPORT\n\nFjord arrived alone. The pilot has moved to West exit. Sable is still steering for East exit.\n\nReach either exit and finish its hold by 22:00.\n\nEast exit\n210 s hold\nWest exit\n12 s hold\nWatch A\nHeading 017°\nWatch B\nHeading 033°\n\nWatch A · Auto helm · 16 kn · 38 m. Press Q after starting to compare exits.\n\nStart paused",
+        "focus": "pilotStart",
+        "ring": true,
+        "clipped": [],
+        "controls": [
+          "dispatchDrill",
+          "pilotFirst",
+          "pilotSecond",
+          "pilotStart"
+        ],
+        "disabled": false,
+        "selected": {
+          "pilotFirst": "true",
+          "pilotSecond": "false"
+        },
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "launch": {
+        "clock": "10:43",
+        "forecast": "East · Est. hold end 21:44",
+        "orders": [
+          "17",
+          "16",
+          "38"
+        ]
+      },
+      "storageUnchanged": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "opening": {
+        "text": "Pilot transfer\nBack to Dispatch\nNORWEGIAN SEA · 1987 · SABLE\nTRAINING · 11:17 LEFT\n10:43 · FJORD REPORT\n\nFjord arrived alone. The pilot has moved to West exit. Sable is still steering for East exit.\n\nReach either exit and finish its hold by 22:00.\n\nEast exit\n210 s hold\nWest exit\n12 s hold\nWatch A\nHeading 017°\nWatch B\nHeading 033°\n\nChoose a watch. Both start paused at 10:43 with different sailing conditions.\n\nStart paused",
+        "focus": "dispatchDrill",
+        "ring": true,
+        "clipped": [],
+        "controls": [
+          "dispatchDrill",
+          "pilotFirst",
+          "pilotSecond",
+          "pilotStart"
+        ],
+        "disabled": true,
+        "selected": {
+          "pilotFirst": "false",
+          "pilotSecond": "false"
+        },
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "beforeBack": {
+        "text": "Pilot transfer\nBack to Dispatch\nNORWEGIAN SEA · 1987 · SABLE\nTRAINING · 11:17 LEFT\n10:43 · FJORD REPORT\n\nFjord arrived alone. The pilot has moved to West exit. Sable is still steering for East exit.\n\nReach either exit and finish its hold by 22:00.\n\nEast exit\n210 s hold\nWest exit\n12 s hold\nWatch A\nHeading 017°\nWatch B\nHeading 033°\n\nWatch A · Auto helm · 16 kn · 38 m. Press Q after starting to compare exits.\n\nStart paused",
+        "focus": "pilotFirst",
+        "ring": true,
+        "clipped": [],
+        "controls": [
+          "dispatchDrill",
+          "pilotFirst",
+          "pilotSecond",
+          "pilotStart"
+        ],
+        "disabled": false,
+        "selected": {
+          "pilotFirst": "true",
+          "pilotSecond": "false"
+        },
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reopened": {
+        "text": "Pilot transfer\nBack to Dispatch\nNORWEGIAN SEA · 1987 · SABLE\nTRAINING · 11:17 LEFT\n10:43 · FJORD REPORT\n\nFjord arrived alone. The pilot has moved to West exit. Sable is still steering for East exit.\n\nReach either exit and finish its hold by 22:00.\n\nEast exit\n210 s hold\nWest exit\n12 s hold\nWatch A\nHeading 017°\nWatch B\nHeading 033°\n\nChoose a watch. Both start paused at 10:43 with different sailing conditions.\n\nStart paused",
+        "focus": "dispatchDrill",
+        "ring": true,
+        "clipped": [],
+        "controls": [
+          "dispatchDrill",
+          "pilotFirst",
+          "pilotSecond",
+          "pilotStart"
+        ],
+        "disabled": true,
+        "selected": {
+          "pilotFirst": "false",
+          "pilotSecond": "false"
+        },
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "beforeEscape": {
+        "text": "Pilot transfer\nBack to Dispatch\nNORWEGIAN SEA · 1987 · SABLE\nTRAINING · 11:17 LEFT\n10:43 · FJORD REPORT\n\nFjord arrived alone. The pilot has moved to West exit. Sable is still steering for East exit.\n\nReach either exit and finish its hold by 22:00.\n\nEast exit\n210 s hold\nWest exit\n12 s hold\nWatch A\nHeading 017°\nWatch B\nHeading 033°\n\nWatch B · Auto helm · 16 kn · 38 m. Press Q after starting to compare exits.\n\nStart paused",
+        "focus": "pilotSecond",
+        "ring": true,
+        "clipped": [],
+        "controls": [
+          "dispatchDrill",
+          "pilotFirst",
+          "pilotSecond",
+          "pilotStart"
+        ],
+        "disabled": false,
+        "selected": {
+          "pilotFirst": "false",
+          "pilotSecond": "true"
+        },
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "afterEscape": {
+        "text": "Pilot transfer\nBack to Dispatch\nNORWEGIAN SEA · 1987 · SABLE\nTRAINING · 11:17 LEFT\n10:43 · FJORD REPORT\n\nFjord arrived alone. The pilot has moved to West exit. Sable is still steering for East exit.\n\nReach either exit and finish its hold by 22:00.\n\nEast exit\n210 s hold\nWest exit\n12 s hold\nWatch A\nHeading 017°\nWatch B\nHeading 033°\n\nChoose a watch. Both start paused at 10:43 with different sailing conditions.\n\nStart paused",
+        "focus": "dispatchDrill",
+        "ring": true,
+        "clipped": [],
+        "controls": [
+          "dispatchDrill",
+          "pilotFirst",
+          "pilotSecond",
+          "pilotStart"
+        ],
+        "disabled": true,
+        "selected": {
+          "pilotFirst": "false",
+          "pilotSecond": "false"
+        },
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "chosen": {
+        "text": "Pilot transfer\nBack to Dispatch\nNORWEGIAN SEA · 1987 · SABLE\nTRAINING · 11:17 LEFT\n10:43 · FJORD REPORT\n\nFjord arrived alone. The pilot has moved to West exit. Sable is still steering for East exit.\n\nReach either exit and finish its hold by 22:00.\n\nEast exit\n210 s hold\nWest exit\n12 s hold\nWatch A\nHeading 017°\nWatch B\nHeading 033°\n\nWatch B · Auto helm · 16 kn · 38 m. Press Q after starting to compare exits.\n\nStart paused",
+        "focus": "pilotSecond",
+        "ring": true,
+        "clipped": [],
+        "controls": [
+          "dispatchDrill",
+          "pilotFirst",
+          "pilotSecond",
+          "pilotStart"
+        ],
+        "disabled": false,
+        "selected": {
+          "pilotFirst": "false",
+          "pilotSecond": "true"
+        },
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "switched": {
+        "text": "Pilot transfer\nBack to Dispatch\nNORWEGIAN SEA · 1987 · SABLE\nTRAINING · 11:17 LEFT\n10:43 · FJORD REPORT\n\nFjord arrived alone. The pilot has moved to West exit. Sable is still steering for East exit.\n\nReach either exit and finish its hold by 22:00.\n\nEast exit\n210 s hold\nWest exit\n12 s hold\nWatch A\nHeading 017°\nWatch B\nHeading 033°\n\nWatch A · Auto helm · 16 kn · 38 m. Press Q after starting to compare exits.\n\nStart paused",
+        "focus": "pilotFirst",
+        "ring": true,
+        "clipped": [],
+        "controls": [
+          "dispatchDrill",
+          "pilotFirst",
+          "pilotSecond",
+          "pilotStart"
+        ],
+        "disabled": false,
+        "selected": {
+          "pilotFirst": "true",
+          "pilotSecond": "false"
+        },
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "tabsToStart": 2,
+      "ready": {
+        "text": "Pilot transfer\nBack to Dispatch\nNORWEGIAN SEA · 1987 · SABLE\nTRAINING · 11:17 LEFT\n10:43 · FJORD REPORT\n\nFjord arrived alone. The pilot has moved to West exit. Sable is still steering for East exit.\n\nReach either exit and finish its hold by 22:00.\n\nEast exit\n210 s hold\nWest exit\n12 s hold\nWatch A\nHeading 017°\nWatch B\nHeading 033°\n\nWatch A · Auto helm · 16 kn · 38 m. Press Q after starting to compare exits.\n\nStart paused",
+        "focus": "pilotStart",
+        "ring": true,
+        "clipped": [],
+        "controls": [
+          "dispatchDrill",
+          "pilotFirst",
+          "pilotSecond",
+          "pilotStart"
+        ],
+        "disabled": false,
+        "selected": {
+          "pilotFirst": "true",
+          "pilotSecond": "false"
+        },
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "launch": {
+        "clock": "10:43",
+        "forecast": "East · Est. hold end 21:44",
+        "orders": [
+          "17",
+          "16",
+          "38"
+        ]
+      },
+      "storageUnchanged": true
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "passed": true
+}

@@ -1,0 +1,81 @@
+{
+  "width": 1280,
+  "height": 720,
+  "sha256": "7566a5c91d7802d8e63e4df65325723c66aa8e2775500aff5031d069cb011fe3",
+  "chromium": "156.0.8078.79",
+  "captures": [
+    {
+      "name": "desk",
+      "clipped": [],
+      "dialog": "Gale dispatch\nNORWEGIAN SEA · 1987 · SABLE\nTRAINING · 20:30 LEFT\nWatch relief\nEarly recall\nBRIEFING AT 01:00\n\nStay within 900 m of the starting point at 03:00.\n\nA gale damaged Sable on the surface. Her orders are 38 m and 16 kn.\n\nRepairs cost one kit and take 60 seconds. Engines stop and stay stopped until you order speed.\n\nOrder time\n01:30\n01:00\nHull 87% · 718 m from start\n02:00\nOrder\n03:00 · From start\nHull\nKits\nKeep 16 kn\n1,459 m\n87%\n2\nStop engines\n845 m\n87%\n2\nRepair hull\n845 m\n100%\n1\n0\n900 m\n1,600 m\nSelect a row to check the 03:00 result before starting.\nBack to training\nPilot transfer →\nStart paused",
+      "time": ""
+    },
+    {
+      "name": "pilot",
+      "clipped": [],
+      "dialog": "Pilot transfer\nBack to Dispatch\nNORWEGIAN SEA · 1987 · SABLE\nTRAINING · 11:17 LEFT\n10:43 · FJORD REPORT\n\nFjord arrived alone. The pilot has moved to West exit. Sable is still steering for East exit.\n\nReach either exit and finish its hold by 22:00.\n\nEast exit\n210 s hold\nWest exit\n12 s hold\nWatch A\nHeading 017°\nWatch B\nHeading 033°\n\nChoose a watch. Both start paused at 10:43 with different sailing conditions.\n\nStart paused",
+      "time": ""
+    },
+    {
+      "name": "A",
+      "clipped": [],
+      "dialog": null,
+      "time": "10:43"
+    },
+    {
+      "name": "A-routes",
+      "clipped": [],
+      "dialog": "Compare exits\nPaused 10:43 → Limit 22:00\n\n10:43 · Fjord arrived alone. Exit waits swapped.\n\nCURRENT COURSE · HOLD 210 S\nEast exit\nETA 18:15\n\nClear · closes 13:36–15:22\n\n◆ Hold ends 21:44 · 16 s spare\n\nOTHER EXIT · HOLD 12 S\nWest exit\n6.02 km\n\nClear now · Bergen approaching\n\n1514 m from the circle edge\n\nNo entry by 22:00 if switched.\n\nConvoy est. 17:11–17:40\n\nSelecting an exit keeps your heading, speed and depth orders and releases Auto helm.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEsc keeps paused\nSelect West exit\nKeep East exit",
+      "time": "10:43"
+    },
+    {
+      "name": "A-stay",
+      "clipped": [],
+      "dialog": "Patrol complete\nNorwegian Sea · Sable · Pilot transfer · Watch A\n\nMission complete. Sable cleared East exit after 210 consecutive seconds.\n\nPATROL COST\nTime at sea\n21:44\nHull remaining\n100%\nRepair kits left\n2\nSupport left\n01:00\nCONFIRMED\nSealed orders\nComplete · 03:00\nEast exit\nClear · 21:44\nCampaign\nUnchanged\nRestart from 00:00\nRetry 10:43\nOther watch\nTitle screen\n\nThe other watch begins with the same pilot message and a different heading.\n\nReview · Chart, watch log and retry",
+      "time": "21:44 / 22:00"
+    },
+    {
+      "name": "A-manual",
+      "clipped": [],
+      "dialog": null,
+      "time": "10:43"
+    },
+    {
+      "name": "A-divert",
+      "clipped": [],
+      "dialog": "Time expired\nNorwegian Sea · Sable · Pilot transfer · Watch A\n\nSable finished 500 m outside the return circle.\n\nPATROL COST\nTime at sea\n22:00\nHull remaining\n100%\nRepair kits left\n2\nSupport left\n01:00\nCONFIRMED\nSealed orders\nComplete · 03:00\nWest exit\nBest hold · 0/12 s\nCampaign\nUnchanged\nRestart from 00:00\nRetry 10:43\nOther watch\nTitle screen\n\nThe other watch begins with the same pilot message and a different heading.\n\nReview · Chart, watch log and retry",
+      "time": "22:00 / 22:00"
+    },
+    {
+      "name": "B",
+      "clipped": [],
+      "dialog": null,
+      "time": "10:43"
+    },
+    {
+      "name": "B-routes",
+      "clipped": [],
+      "dialog": "Compare exits\nPaused 10:43 → Limit 22:00\n\n10:43 · Fjord arrived alone. Exit waits swapped.\n\nCURRENT COURSE · HOLD 210 S\nEast exit\nETA 20:07\n\nClear · closes 14:52–16:22\n\nHold at least 96 s late\n\nOTHER EXIT · HOLD 12 S\nWest exit\n5.41 km\n\nClear now · Bergen approaching\n\n1506 m from the circle edge\n\nNo entry by 22:00 if switched.\n\nSelecting an exit keeps your heading, speed and depth orders and releases Auto helm.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEsc keeps paused\nSelect West exit\nKeep East exit",
+      "time": "10:43"
+    },
+    {
+      "name": "B-stay",
+      "clipped": [],
+      "dialog": "Time expired\nNorwegian Sea · Sable · Pilot transfer · Watch B\n\nSable held East exit for 114 of the required 210 consecutive seconds.\n\nPATROL COST\nTime at sea\n22:00\nHull remaining\n100%\nRepair kits left\n2\nSupport left\n01:00\nCONFIRMED\nSealed orders\nComplete · 03:00\nEast exit\nBest hold · 114/210 s\nCampaign\nUnchanged\nRestart from 00:00\nRetry 10:43\nOther watch\nTitle screen\n\nThe other watch begins with the same pilot message and a different heading.\n\nReview · Chart, watch log and retry",
+      "time": "22:00 / 22:00"
+    },
+    {
+      "name": "B-manual",
+      "clipped": [],
+      "dialog": null,
+      "time": "10:43"
+    },
+    {
+      "name": "B-divert",
+      "clipped": [],
+      "dialog": "Patrol complete\nNorwegian Sea · Sable · Pilot transfer · Watch B\n\nMission complete. Sable cleared West exit after 12 consecutive seconds.\n\nPATROL COST\nTime at sea\n21:59\nHull remaining\n100%\nRepair kits left\n2\nSupport left\n01:00\nCONFIRMED\nSealed orders\nComplete · 03:00\nWest exit\nClear · 21:59\nCampaign\nUnchanged\nRestart from 00:00\nRetry 10:43\nOther watch\nTitle screen\n\nThe other watch begins with the same pilot message and a different heading.\n\nReview · Chart, watch log and retry",
+      "time": "21:59 / 22:00"
+    }
+  ],
+  "errors": []
+}

@@ -70,11 +70,50 @@
   #dispatchDesk .exercise{grid-template-columns:1fr;gap:12px}
   #dispatchDesk footer{flex-wrap:wrap}
 }
-#pilotDesk header,#pilotDesk div,#pilotDesk footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
-#panel.paper:has(#pilotDesk){width:min(640px,94vw)}
-#pilotDesk header,#pilotDesk div{font:500 14px var(--mono);border-block:1px solid #647169;padding:10px 0;color:#284742}
-#pilotDesk div{background:#253e3b;color:#f2ecd8;padding:14px}
-#pilotDesk b{font-weight:700}
-#panel #pilotDesk p{font:16px/1.5 var(--display);margin:16px 0}
-#panel #pilotDesk footer button{margin:0;padding:10px;font-size:15px}
-#panel #pilotDesk footer button:first-child{background:transparent;color:#283c36;box-shadow:none;border:1px solid #757d71}
+
+#panel.paper:has(#pilotDesk){
+  width:min(780px,96vw);max-height:96dvh;padding:18px 24px;
+  background:linear-gradient(108deg,#e9e9df,#d2d9d0);color:#172f30
+}
+#panel:has(#pilotDesk)>h2{font:400 28px/1.2 var(--book);margin:0 0 16px;padding-right:200px}
+#pilotDesk{font:clamp(15px,.95rem,19px)/1.4 var(--display)}
+#pilotDesk header,#pilotDesk footer,#pilotDesk .watches{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap
+}
+#pilotDesk header,#pilotDesk h3{
+  font:600 clamp(13px,.8rem,17px)/1.35 var(--mono);color:#355955;
+  text-transform:uppercase;letter-spacing:.05em;margin:0
+}
+#pilotDesk header{border-block:1px solid #8a9b93;padding:8px 0}
+#pilotDesk .transfer{display:grid;grid-template-columns:1fr auto;align-items:center;gap:22px;margin:16px 0}
+#panel #pilotDesk p{font:inherit;margin:8px 0 0}
+#panel #pilotDesk dl{
+  display:grid;grid-template-columns:auto auto;gap:14px 18px;margin:0;padding:18px;
+  background:#112f32;color:#ecf5ed
+}
+#panel #pilotDesk :is(dt,dd){margin:0;font:inherit;color:inherit}
+#panel #pilotDesk dd{color:#ffda8d;text-align:right;font-family:var(--mono)}
+#panel #pilotDesk button{
+  background:transparent;color:#1d3937;box-shadow:none;border:1px solid #6c827d;
+  margin:0;padding:10px 18px;font:600 1em var(--display)
+}
+#panel #pilotDesk button:enabled:hover{background:#ffffff75}
+#panel #pilotDesk .watches button{flex:1;display:flex;align-items:center;gap:16px;text-align:left}
+#panel #pilotDesk .watches button[aria-pressed=true],#panel #pilotDesk #pilotStart{
+  background:#173e3d;color:#fff4cf
+}
+#panel #pilotDesk .watches button[aria-pressed=true]{box-shadow:inset 0 -3px #bd8847}
+#panel #pilotDesk svg{width:50px;height:50px}
+#panel #pilotDesk small{display:block;font:500 .9em var(--mono);margin-top:4px}
+#panel #pilotDesk [data-act=dispatchDrill]{position:absolute;right:24px;top:13px;width:auto}
+#pilotDesk footer{margin-top:14px;background:#ffffff75;padding:10px 12px}
+#panel #pilotDesk #pilotPreview{flex:1;min-width:240px;margin:0}
+#panel #pilotDesk #pilotStart{width:auto;min-height:46px}
+#panel #pilotDesk #pilotStart:enabled:hover{background:#245552}
+#pilotDesk button:focus-visible{outline:2px solid #99431b;outline-offset:2px}
+@media(max-width:650px){
+  #panel:has(#pilotDesk)>h2{padding-right:0}
+  #panel #pilotDesk [data-act=dispatchDrill]{position:static;margin-bottom:10px}
+  #pilotDesk .transfer{grid-template-columns:1fr;gap:12px}
+  #panel #pilotDesk .watches button{min-width:210px}
+}

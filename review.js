@@ -200,7 +200,7 @@ export function singleTitle(s){
   return s.battle.duty&&!s.battle.secured&&s.time>=180?'Orders missed':'Time expired'
 }
 
-export function reviewMarkup(s,frames,departure='',actions='',hint=''){
+export function reviewMarkup(s,frames,departure='',actions='',hint='',pilotWatch=''){
   const last=frames.at(-1),won=s.result==='win'
   const b=s.battle
   let detail='<div><span>Repair kits left</span><b>'+s.repairs+'</b></div>'
@@ -227,7 +227,8 @@ export function reviewMarkup(s,frames,departure='',actions='',hint=''){
   const assignment=last.expiredAt?'Expired · '+clock(last.expiredAt):last.withdrawnAt!=null?'Abandoned · '+clock(last.withdrawnAt):handed?'Surrendered · '+clock(handed):last.secure?'Complete · '+clock(last.secure):'Incomplete'
   const passage=won||last.returned||b.duty?.returned?'Clear · '+clock(last.time):!unlocked(b)?(b.reports166?'Unavailable':'Locked'):(b.reports166?'Best time inside · ':'Best hold · ')+best.hold+'/'+best.required+' s'
   const objective=last.watchAt!=null?'Arrival watch':b.rival
-  const sheet=resultSheet(regions[b.relief164??2].name+' · Sable · #'+b.c.seed,[
+  const exercise=pilotWatch?'Pilot transfer · '+pilotWatch:'#'+b.c.seed
+  const sheet=resultSheet(regions[b.relief164??2].name+' · Sable · '+exercise,[
     ['Time at sea',clock(last.time)],['Hull remaining',hullPercent(s.hull)],
     ['Repair kits left',s.repairs],['Support left',clock(b.support.left)]
   ],[
@@ -248,6 +249,7 @@ export function reviewMarkup(s,frames,departure='',actions='',hint=''){
         <div><span>01 &nbsp; ${objective}</span><b>${assignment}</b></div>
         <div><span>02 &nbsp; ${last.gate}</span><b>${passage}</b></div>
         ${detail}${comparison}
+        ${pilotWatch?'<div><span>Exercise seed</span><b>#'+b.c.seed+'</b></div>':''}
         </section>
         <section id="reviewCrew" hidden></section>
         <h3>Watch log <button id="waitJump" hidden title="Jump to the longest wait inside a closed exit"></button></h3>
