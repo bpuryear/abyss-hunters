@@ -1,0 +1,95 @@
+{
+  "baseline": false,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "450a5cff1e9b6b1c36d472ce98ecb02bbb3d25b1291c41639a39a51456ad09e8",
+  "runs": [
+    {
+      "name": "chart",
+      "before": {
+        "clock": "06:55",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "receipt": {
+        "text": "Hunt Petrel\nPatrol ends 22:00 · East booked · 90 s",
+        "focus": "patrolTaskNow",
+        "ring": true,
+        "closed": true,
+        "visible": true
+      },
+      "orders": "Now · Hunt Petrel\nPatrol 15:05 left\nLeak contained\nDrive limited · Repair 60 s\nSelected · East exit · Booked · Hold 90 s · Traffic 12:59–14:11\nAlternate · West exit · Hold 210 s · No traffic\nStay stopped after repair\nReport in 12 s\nWorkshop in 45 s",
+      "booking": [
+        {
+          "time": "06:55",
+          "text": "East exit booked · East 90 s · West 210 s."
+        }
+      ]
+    },
+    {
+      "name": "exterior",
+      "before": {
+        "clock": "06:55",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "receipt": {
+        "text": "Hunt Petrel\nPatrol ends 22:00 · East booked · 90 s",
+        "focus": "patrolTaskNow",
+        "ring": true,
+        "closed": true,
+        "visible": true
+      },
+      "orders": "Now · Hunt Petrel\nPatrol 15:05 left\nLeak contained\nDrive limited · Repair 60 s\nSelected · East exit · Booked · Hold 90 s · Traffic 12:59–14:11\nAlternate · West exit · Hold 210 s · No traffic\nStay stopped after repair\nReport in 12 s\nWorkshop in 45 s",
+      "booking": [
+        {
+          "time": "06:55",
+          "text": "East exit booked · East 90 s · West 210 s."
+        }
+      ]
+    },
+    {
+      "name": "shortcut",
+      "before": {
+        "clock": "06:55",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "receipt": {
+        "text": "Hunt Petrel\nPatrol ends 22:00 · East booked · 90 s",
+        "focus": "stationsToggle",
+        "ring": true,
+        "closed": true,
+        "visible": true
+      },
+      "orders": "Now · Hunt Petrel\nPatrol 15:05 left\nLeak contained\nDrive limited · Repair 60 s\nSelected · East exit · Booked · Hold 90 s · Traffic 12:59–14:11\nAlternate · West exit · Hold 210 s · No traffic\nStay stopped after repair\nReport in 12 s\nWorkshop in 45 s",
+      "booking": [
+        {
+          "time": "06:55",
+          "text": "East exit booked · East 90 s · West 210 s."
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "passed": true
+}

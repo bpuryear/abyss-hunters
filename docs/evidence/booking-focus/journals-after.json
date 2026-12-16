@@ -1,0 +1,92 @@
+{
+  "viewport": {
+    "width": 1152,
+    "height": 720
+  },
+  "runs": [
+    {
+      "seed": 7,
+      "baseline": false,
+      "raw": "[95,7,160,[[0,\"ocean199-2\",0,\"manual\"],[159,\"survey\",\"Visual\"]],2159886578]",
+      "current": [
+        210,
+        12
+      ],
+      "helm": [
+        "36",
+        "38",
+        "9"
+      ],
+      "comparison": "Compare exits\nPaused 02:40 → Limit 22:00\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:00 or Fjord’s arrival, whichever comes first.\nBoth waits become fixed. Arrival may vary. You can switch exits.\n\nCurrent orders reach neither exit by 22:00.\n\nEast exit\n5.60 km\n\nTraffic 13:30–15:04\n\nWest exit\n7.37 km\n\nNo traffic\n\nConvoy timing uncertain\n\nUnbooked waits swap if Fjord arrives alone before your wait begins.\n\nStripes mark traffic. After the objective, stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nEsc keeps paused\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "footer": {
+        "x": 819,
+        "y": 582.09375,
+        "width": 318,
+        "height": 78.59375
+      },
+      "neutral": [
+        {
+          "key": "Enter",
+          "heading": true,
+          "kept": true
+        },
+        {
+          "key": "Space",
+          "heading": true,
+          "kept": true
+        }
+      ],
+      "kept": true,
+      "booking": {
+        "x": 1036.328125,
+        "y": 608.09375,
+        "width": 100.65625,
+        "height": 49.59375
+      },
+      "saved": "[95,7,160,[[0,\"ocean199-2\",0,\"manual\"],[159,\"survey\",\"Visual\"],[160,\"bookExit\",null]],818753623]",
+      "restored": "Compare exits\nPaused 02:40 → Limit 22:00\nMANUAL COURSE · HOLD 90 S\nEast exit\n5.60 km\n\nTraffic 13:30–15:04\n\nNo entry by 22:00 on current orders.\n\nOTHER EXIT · HOLD 210 S\nWest exit\n7.37 km\n\nNo traffic\n\nNo entry by 22:00 on current orders.\n\nConvoy timing uncertain\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nAfter the objective, stay inside the selected exit for the time shown. Stripes mark traffic.\n\nEast exit booked at 02:40. Both holds fixed.\nEsc keeps paused\nSelect West exit\nKeep East exit",
+      "convoy": "Convoy\n02:40 · Paused\n\nCamera · Sable\n\nFjord\nSailing independently\nBergen\nPort hold\nPuffin\nHolding back for convoy\nFjord · Cargo liner\n6.21 km from Sable\nPilot · 11:00 (no cutoff) · Left group at 01:59\nEast exit booked\nCurrent waits · East 90 s · West 210 s\nThrough water\n038°\n9.0 kn\nOver ground\n035°\n9.8 kn\nCurrent to\n006°\n0.9 kn\nRecent activity\n01:59\nSailing independently\n00:00\nUnder way\nLive report · Fjord\nFit Sable + Fjord on chart\nBack\nFollow Fjord in exterior"
+    },
+    {
+      "seed": 28,
+      "baseline": false,
+      "raw": "[95,28,415,[[0,\"ocean199-2\",0,\"manual\"],[415,\"support\",0],[415,\"repair\",null],[415,\"survey\",\"Visual\"]],3684468380]",
+      "current": [
+        210,
+        12
+      ],
+      "helm": [
+        "36",
+        "38",
+        "0"
+      ],
+      "comparison": "Port waits\nPaused 06:55 · Repair 60 s\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 12:00 or Fjord’s arrival, whichever comes first.\nBoth waits become fixed. Arrival may vary. Switch exits after repair.\n\nBooking leaves helm orders unchanged.\n\nKeep waits\nBook East exit · 90 s",
+      "neutral": [
+        {
+          "key": "Enter",
+          "heading": true,
+          "kept": true
+        },
+        {
+          "key": "Space",
+          "heading": true,
+          "kept": true
+        }
+      ],
+      "kept": true,
+      "booking": {
+        "x": 982,
+        "y": 329.3125,
+        "width": 155,
+        "height": 42
+      },
+      "saved": "[95,28,415,[[0,\"ocean199-2\",0,\"manual\"],[415,\"support\",0],[415,\"repair\",null],[415,\"survey\",\"Visual\"],[415,\"bookExit\",null]],2231184264]",
+      "brief": "Battle orders\n\nControls · Select a helm reading to edit it. Arrow keys step the order. Escape closes the editor. Stations holds contacts and chart tools. Select the task for Orders. O and H layout shortcuts have retired.\n\nSable · Norwegian Sea · 1987\n06:55 / 22:00\n\nHunt Petrel. Then stay in the East exit for 90 s.\n\nChoose a watch station to request a report. It takes 12 game seconds. The chart shows a contact for three minutes. The contact log keeps the original position and time.\n\nAfter the objective, stay inside the gold circle for 90 uninterrupted seconds. Traffic or switching exits restarts the timer.\n\nEast exit booked · East 90 s · West 210 s.\n\nHome returns the camera to Sable. V changes view. Space pauses or resumes.\n\nModern GEBCO 2026 terrain via Seafloor Atlas · Generalized for play\nBack to helm · Paused",
+      "convoy": "Convoy\n06:55 · Paused\n\nCamera · Sable\n\nFjord\nUnder way\nBergen\nUnder way\nPuffin\nUnder way\nFjord · Cargo liner\n7.54 km from Sable\nPilot · 17:00 (no cutoff) · With convoy\nEast exit booked\nCurrent waits · East 90 s · West 210 s\nThrough water\n027°\n9.0 kn\nOver ground\n033°\n8.1 kn\nCurrent to\n168°\n1.3 kn\nRecent activity\n05:51\nUnder way\n02:45\nHolding back for convoy\n01:40\nUnder way\n00:38\nHeavy seas · speed limited\n00:00\nUnder way\nLive report · Fjord\nFit Sable + Fjord on chart\nBack\nFollow Fjord in exterior"
+    }
+  ],
+  "sha256": "450a5cff1e9b6b1c36d472ce98ecb02bbb3d25b1291c41639a39a51456ad09e8",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "passed": true
+}

@@ -39,3 +39,17 @@ node tools/patrol-shell.mjs
 WIDTHS=960,1099,1100,1150,1151,1152,1280,1440,1920 node tools/shell-input.mjs
 STRICT=1 OUT=results/patrol-sidebar node tools/dock72.mjs
 ```
+
+## Decision focus after #127
+
+[Issue #102](https://github.com/bpuryear/abyss-hunters/issues/102) requires a visible receipt when a decision disables its opener. On the 06:55 repair fixture, open the task, choose Port waits, Tab to Book East exit and press Enter. Orders closes and the task showing **East booked · 90 s** receives focus. Enter reopens Orders with both waits. Escape returns to the task. K opens the single timestamped booking in Watch.
+
+| Path | [d56fdeb](evidence/booking-focus/before.json) | [Candidate](evidence/booking-focus/after.json) |
+| --- | --- | --- |
+| Chart → Orders | [Page body, Orders open](evidence/booking-focus/before-chart.jpg) | [Task receipt](evidence/booking-focus/after-chart.jpg) |
+| Exterior → Orders | [Page body, Orders open](evidence/booking-focus/before-exterior.jpg) | [Task receipt](evidence/booking-focus/after-exterior.jpg) |
+| Q with Stations focused | Stations | Stations |
+
+All three runs stayed paused at 06:55 and preserved helm orders. The [before](evidence/booking-focus/journals-before.json) and [after](evidence/booking-focus/journals-after.json) save tests produced byte-identical journals at 02:40 and 06:55. An independent replay at 960 × 720 with 120% text confirmed the receipt ring, neutral preview, cancellation and search input. Briefing still needs a short scroll before booking at this size. Both booking choices fit. Screen-reader output remains unverified.
+
+Run `node tools/booking-focus.mjs`, `OUT=results/booking node tools/booking203.mjs` and `node tools/watch-search.mjs` against the offline build. Use BUILD and OUT with --baseline on booking-focus.mjs for the previous build.
