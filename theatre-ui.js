@@ -160,7 +160,8 @@ function updateUnitList(s,focusId,$,act,selected){
       }
       const row=box.ownerDocument.createElement('button')
       row.dataset.unit=v.id
-      row.innerHTML='<strong></strong><span></span><time hidden aria-live="off"></time><small></small>'
+      const note=v.role==='Traffic'?'<em>Observation only</em>':''
+      row.innerHTML='<strong></strong><span></span><time hidden aria-live="off"></time>'+note+'<small></small>'
       return row
     })
     for(const row of previous.values()){
@@ -208,6 +209,8 @@ function updateUnitList(s,focusId,$,act,selected){
     if(row.getAttribute('aria-pressed')!==pressed)row.setAttribute('aria-pressed',pressed)
   })
   keepVisible?.scrollIntoView({block:'nearest'})
+  // Contacts carries this explanation on the row. Keep other status text.
+  act('fire').classList.toggle('observationOnly',!b.pending&&selected?.role==='Traffic')
   act('foeCam').disabled=!selected
   if(!selected){
     act('foeCam').textContent=b.reports166?'Contact':'No contact selected'

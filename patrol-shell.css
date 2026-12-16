@@ -1,5 +1,5 @@
 #stationsToggle,#patrolTaskNow,#nextChange,#orderDetails{display:none}
-#game.photo #patrolDesk{display:none}
+#game.photo #patrolDesk,#unitList em{display:none}
 #game.single.patrolShell.folded:not(.photo){
   --hud:#091923;--edge:#60828b;--key:#132c37;--mint:#92e9cf;
   position:relative;display:block;color:#fff5e5;font-variant-numeric:tabular-nums;
@@ -114,12 +114,20 @@
       grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;
       font-variant-numeric:tabular-nums;overflow-wrap:anywhere
     }
-    & #unitList :is(span,time,small){font:500 .875rem/1.25 var(--display);font-variant-numeric:tabular-nums}
+    & #unitList :is(span,time,small,em){font:500 .875rem/1.25 var(--display);font-variant-numeric:tabular-nums}
     & #unitList span{grid-area:2/1;color:#bdd2da}
     & #unitList time{grid-area:1/2;text-align:right;color:var(--mint)}
     & #unitList time::after{content:' left'}
     & #unitList time.ending{color:#ffcf88;text-decoration:underline}
     & #unitList small{grid-area:2/2}
+    /* Let the vessel name use the space below the observation note. */
+    & #unitList button:has(time[hidden]+em){
+      grid-template-columns:auto 1fr auto;
+      & em{display:block;grid-area:1/2/2/4;text-align:right;color:#c5d6db}
+      & span{grid-column:1/3}
+      & small{grid-column:3}
+    }
+    & .observationOnly{display:none}
     & #surveyStations:not([hidden]){display:grid;gap:6px}
     & #deskBody #surveyStations [role=group]{display:grid;grid-template-columns:1fr 1fr;gap:6px}
     & #surveyStations output:empty{display:none}
