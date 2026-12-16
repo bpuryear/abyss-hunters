@@ -76,3 +76,27 @@ test('tug runs the same itinerary without player, alongside idle and moving patr
     assert.deepEqual(atRest.battle.convoy,snapshot)
   }
 })
+
+test('each ship reports braking until stopped and joins the terminal on the next tick',()=>{
+  const group=launch().battle.convoy
+  const stops=new Map()
+  for(let time=1;time<=1600;time++){
+    moveConvoy(group,time)
+    for(const v of group.members){
+      const call=group.terminal?.calls.find(c=>c.id===v.id)
+      if(v.job==='Braking'){
+        assert.ok(v.speed>0)
+        assert.equal(call,undefined)
+      }
+      if(v.job!=='At anchor')continue
+      assert.equal(v.speed,0)
+      assert.equal(v.groundSpeed,0)
+      if(!stops.has(v.id)){
+        assert.equal(group.history[v.id].at(-2).job,'Braking')
+        assert.equal(call,undefined)
+        stops.set(v.id,time)
+      }else assert.equal(call.at,stops.get(v.id)+1)
+    }
+  }
+  assert.equal(stops.size,3)
+})

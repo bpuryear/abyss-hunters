@@ -39,9 +39,13 @@ try{
   async function helm(){
     const state=await p.evaluate(()=>{
       const speed=document.querySelector('#speed')
+      // Count current warnings only. The time-stamped seal report stays in history.
+      const drainingCount=[...document.querySelectorAll('#hullDock,#helm')]
+        .filter(el=>el.getClientRects().length)
+        .reduce((n,el)=>n+(el.innerText.match(/\bdraining\b/gi)?.length??0),0)
       return {clock:document.querySelector('#clock').innerText,actual:document.querySelector('#speedVal').innerText,
         order:speed.value,aria:speed.getAttribute('aria-valuetext'),label:speed.closest('section').querySelector('.ordered').innerText,
-        water:document.querySelector('#bilge').innerText}
+        water:document.querySelector('#bilge').innerText,drainingCount}
     })
     console.log(state)
     assert.equal(state.order,'23')
@@ -74,6 +78,7 @@ try{
       assert.equal(report.draining.actual,before?'22.5 kn':'15 kn')
       assert.equal(report.draining.aria,'23 knots ordered'+(before?'':', Water maximum 16 knots'))
       await capture('draining')
+      if(!before)assert.equal(report.draining.drainingCount,1,'Show one live Draining warning')
     }
     if(await p.isVisible('[data-act=pause].active')){
       // The old build overheats and pauses before the compartments drain.
@@ -91,6 +96,11 @@ try{
   assert.equal(report.end.aria,'23 knots ordered'+(before?', Cooling maximum 8 knots':''))
   assert.equal(report.end.actual,before?'8 kn':'23 kn')
   assert.match(report.end.water,/Dry/i)
+  assert.equal(report.end.drainingCount,0)
+  await click('inspectHullDamage')
+  await p.waitForSelector('#damageSheet[data-deck=main][data-ready=true]')
+  assert.equal(await p.innerText('#clock'),report.end.clock)
+  assert.equal(await p.inputValue('#speed'),report.end.order)
   assert.deepEqual(report.errors,[])
   await writeFile(out+'/report.json',JSON.stringify(report,null,2)+'\n')
 }finally{await browser.close()}

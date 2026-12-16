@@ -38,3 +38,11 @@ OUT=/tmp/save199 node tools/save187.mjs
 ```
 
 [Earlier browser results](evidence/core199/before/report.json) · [Revised results](evidence/core199/play/report.json)
+
+## Reading the result in Convoy and Compare exits
+
+On the [earlier comparison](evidence/pilot-outcome/before.jpg), the player could see East 210 s and West 12 s without learning why the waits had reversed. In the Norwegian Sea test, Fjord sailed alone at 03:26 and arrived at 11:08 for an 11:00 appointment. On this patrol the pilot still moved. On a watch with a deadline, a late arrival leaves the waits unchanged. Applying the deadline to every patrol would have changed the simulation.
+
+The [Convoy report](evidence/pilot-outcome/1152-convoy.jpg) and [exit comparison](evidence/pilot-outcome/1152-compare.jpg) now share a dated explanation drawn from public events. An independent reader found the appointment time alone ambiguous, so Convoy now distinguishes a deadline from a scheduled time without a cutoff. The comparison uses extra vertical space. Booked exits retain their existing terms.
+
+Run tools/pilot-outcome.mjs with Node against the offline build. The [before](evidence/pilot-outcome/before.json) and [after](evidence/pilot-outcome/after.json) runs at 1152 × 720 and 1440 × 900 restore the same journal and check both dialogs, button access, clock and manual orders. [Simulation tests](../pilot-outcome.test.js) also cover a missed watch deadline, staying with Bergen, both booking cases and a synthetic wait already in progress. Those cases still need separate human playtests.

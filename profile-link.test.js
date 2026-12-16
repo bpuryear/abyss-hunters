@@ -141,13 +141,15 @@ test('offscreen picks stay hidden and draft frames suspend both directions',()=>
   }
   link.frame(view)
   assert.equal(marker.hidden,false)
-  // Chart passes a null frame while a draft or measurement is active.
+  // A measurement can begin without a pointerleave. End the preview immediately.
+  link.hover(points[3],1)
   link.frame(null)
+  assert.deepEqual(visits,[3,-1])
   assert.equal(marker.hidden,true)
   link.hover(points[3],1)
-  assert.deepEqual(visits,[-1])
+  assert.deepEqual(visits,[3,-1,-1])
   link.frame(view)
   assert.equal(marker.hidden,false)
   link.hover(points[3],1)
-  assert.deepEqual(visits,[-1,3])
+  assert.deepEqual(visits,[3,-1,-1,3])
 })

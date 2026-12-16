@@ -9,7 +9,7 @@ const gap=v=>(v>0&&v<1?'<1':Math.floor(v))+' m'
 
 export function mountAhead(panel,toggle,refresh,link){
   panel.innerHTML=`<div><strong>Depth forecast</strong><span id="aheadEnd"></span>
-    <small title="Clearance is rounded down to whole metres.">Least clearance</small><b></b><button type="button" id="aheadJump" title="Inspect the first forecast hazard" hidden><span id="aheadAlert"></span></button><button type="button" id="closeAhead" aria-label="Close depth forecast">Close · Y</button></div>
+    <small title="Clearance is rounded down to whole metres.">Least clearance</small><b></b><button type="button" id="aheadJump" aria-pressed="false" title="Track the first forecast hazard" hidden><span id="aheadAlert"></span></button><button type="button" id="closeAhead" aria-label="Close depth forecast">Close · Y</button></div>
     <div id="aheadGraph" tabindex="0" role="slider" aria-label="Time ahead" title="Hover over the profile or chart forecast to inspect depth. Chart clicks still control the helm. Arrow keys move one second." aria-valuemin="0"></div>
     <div><strong></strong><span>Keel (+${keel} m) <output></output></span><span title="Shallowest seabed under the projected hull">Seabed <output></output></span>
     <span title="Clearance is rounded down to whole metres.">Clearance <output></output></span><span title="Hull stress starts below this helm depth. The dashed line shows the corresponding keel depth.">Hull limit <output></output></span></div>`
@@ -17,21 +17,28 @@ export function mountAhead(panel,toggle,refresh,link){
   const stamp=panel.querySelector('div:last-child strong'),alert=panel.querySelector('#aheadAlert')
   const fields=panel.querySelectorAll('output')
   let open=false,session,points,index,least,riskIndex
-  let prior=null
+  let prior=null,tracking=false
+  const jump=panel.querySelector('#aheadJump')
+  function track(active){
+    if(active===tracking)return
+    tracking=active
+    jump.setAttribute('aria-pressed',String(active))
+    jump.title=active?'Stop tracking the first forecast hazard':'Track the first forecast hazard'
+  }
   function inspect(i){
     if(i>=0){
       prior??=index
       if(index!==i)select(i)
     }else if(prior!==null){
-      const restore=document.activeElement===graph?Math.min(prior,points.length-1):least
+      const restore=tracking?riskIndex:document.activeElement===graph?Math.min(prior,points.length-1):least
       prior=null
       select(restore)
     }
   }
-  const jump=panel.querySelector('#aheadJump')
   jump.onclick=()=>{
     if(riskIndex<0||panel.hidden)return
     prior=null
+    track(!tracking)
     select(riskIndex)
     graph.focus({preventScroll:true})
   }
@@ -57,13 +64,15 @@ export function mountAhead(panel,toggle,refresh,link){
     const rect=graph.getBoundingClientRect()
     const i=aheadIndex((e.clientX-rect.left)/rect.width,points)
     prior=null
+    track(false)
     if(i!==index)select(i)
   }
-  graph.onpointerleave=()=>{if(document.activeElement!==graph)select(least)}
+  graph.onpointerleave=()=>{if(!tracking&&document.activeElement!==graph)select(least)}
   graph.onkeydown=e=>{
     const to={ArrowRight:index+1,ArrowLeft:index-1,Home:0,End:points.length-1}[e.key]
     if(to===undefined)return
     prior=null
+    track(false)
     e.preventDefault()
     e.stopPropagation()
     select(Math.max(0,Math.min(points.length-1,to)))
@@ -74,7 +83,7 @@ export function mountAhead(panel,toggle,refresh,link){
     panel.hidden=toggle.hidden||!open
     toggle.setAttribute('aria-expanded',!panel.hidden)
     toggle.title=(open?'Hide':'Show')+' depth forecast (Y)'
-    if(panel.hidden){prior=null;link.select(null);return}
+    if(panel.hidden){track(false);prior=null;link.select(null);return}
     const inspecting=(prior!==null||graph.matches(':hover,:focus'))&&points
     points=depthAhead(s)
     least=points.reduce((i,p,j)=>p.clearance<points[i].clearance?j:i,0)
@@ -83,12 +92,15 @@ export function mountAhead(panel,toggle,refresh,link){
     riskIndex=firstHazard(points)
     const risk=points[riskIndex]
     if(!risk&&document.activeElement===jump)graph.focus({preventScroll:true})
+    if(!risk)track(false)
     jump.hidden=!risk
     const last=points.at(-1).t
     const early=last<Math.min(360,s.deadline-s.time)
     panel.querySelector('#aheadEnd').textContent=early?'Loss risk '+time(last+1):'Current orders'
     alert.textContent=risk?(risk.coastStop?'Shore stop':risk.grounded?'Grounding':'Hull stress')+' · '+time(risk.t):''
-    index=inspecting?Math.min(index,points.length-1):least
+    // Chart hover temporarily previews another second. Explicit graph
+    // input releases tracking and keeps the chosen offset instead.
+    index=tracking&&prior===null?riskIndex:inspecting?Math.min(index,points.length-1):least
     graph.innerHTML=aheadGraph(points,index,riskIndex)
     graph.setAttribute('aria-valuemax',points.at(-1).t)
     select(index)

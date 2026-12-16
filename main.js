@@ -23,9 +23,9 @@ import {sealedHelm,manualOrders} from './helm-action.js'
 import {stationReview} from './station-review.js'
 import {commandWatch} from './command-watch.js'
 import {drawDeparture,isWatch} from './ocean-choice.js'
-import {convoyImpact} from './convoy-impact.js'
+import {convoyImpact,pilotOutcome} from './convoy-impact.js'
 import {terminalNotice} from './terminal.js'
-import {shuttleNotice} from './shuttle-schedule.js'
+import {cargoNotice,shuttleNotice} from './shuttle-schedule.js'
 import {isPilot} from './permit104.js'
 import './watch-history.css'
 import {mountRecent,helmEvent} from './recent-watch.js'
@@ -82,7 +82,7 @@ import {band,inBand} from './sector.js'
 import {raceHold} from './rival.js'
 import {readFront,writeFront} from './checkpoint.js'
 import {diagram} from './diagram.js'
-import {waterLevel,waterReadout,leakWatch,modules,condition,repairPlan} from './integrity.js'
+import {chartFaults,waterLevel,waterReadout,leakWatch,modules,condition,repairPlan} from './integrity.js'
 import {newFront,advance,sectors} from './front.js'
 import {validFront,hullState,command,doctrine} from './campaign.js'
 import {inside} from './battle.js'
@@ -352,10 +352,12 @@ function incidentMember(){
 }
 function pilotReport(group){
   if(!group.pilotAt)return ''
-  const plan='Fjord’s pilot · '+clock(group.pilotAt)
+  const outcome=pilotOutcome(s.battle)
+  const due=clock(group.pilotAt)
+  const plan=s.battle.ocean112&&s.battle.duty?'Pilot deadline · '+due:'Pilot · '+due+' (no cutoff)'
   const choice=group.splitAt?'Left group at '+clock(group.splitAt):group.waitAt<=s.time?'Stayed with Bergen at '+clock(group.waitAt):'With convoy'
-  const result=group.arrivedAt?' · '+(group.arrivedAt<=group.pilotAt?'On time':'Late')+' at '+clock(group.arrivedAt):''
-  const impact=convoyImpact(s)
+  const result=group.arrivedAt&&(!outcome||s.battle.missedPilot)?' · '+(group.arrivedAt<=group.pilotAt?'On time':'Late')+' at '+clock(group.arrivedAt):''
+  const impact=convoyImpact(s,outcome)
   return '\n'+plan+' · '+choice+result+(impact?'\n'+impact:'')
 }
 function inspectGroup(id){
@@ -379,8 +381,11 @@ function inspectGroup(id){
     for(const row of rows)row.setAttribute('aria-pressed',String(row.dataset.inspect===key))
     const details=$('memberReport')
     const service=terminalNotice(group,key,s.time)
-    const notice=[service,key==='G3'?shuttleNotice(group):''].filter(Boolean).join('\n')
-    details.firstElementChild.textContent=report.name+' · '+report.kind+(report.motion?'':' · '+report.speed)+'\n'+report.range+(notice?'\n'+notice:'')+(key==='G1'||!notice?pilotReport(group):'')
+    const cargo=key==='G2'||key==='G3'?cargoNotice(group,s.time):''
+    const notice=[service,key==='G3'?shuttleNotice(group):'',cargo].filter(Boolean).join('\n')
+    const showPilot=key==='G1'||(key==='G2'?!service:!notice)
+    const vessel=report.name+' · '+report.kind+(report.motion?'':' · '+report.speed)
+    details.firstElementChild.textContent=[vessel,report.range,notice].filter(Boolean).join('\n')+(showPilot?pilotReport(group):'')
     showMotion(details.lastElementChild,report)
     const log=$('memberHistory').querySelector('ol')
     const entries=recentActivity(s,key)
@@ -1145,10 +1150,14 @@ function refresh(){
     const ownStatus=commandLine&&!water.urgent&&s.repairing?
       'Repair '+s.repairing+'s · '+(b.repairResume?'16 kn queued':'Stay stopped'):boatStatus
     $('faults').classList.toggle('sound',ownStatus==='All clear')
+    const docked=s.single&&b.reports166&&!external
     const nextRepair=repairPlan(b.own,b.priority)
     const prompt=s.single?updateCrew(s,projection,$,act):null
     const repeated=prompt&&prompt.key===nextRepair?.key&&prompt.benefit===nextRepair.effect
-    $('repairEffect').hidden=!!repeated||!!b.patch?.remaining||!nextRepair||(!s.repairs&&!s.repairing)
+    // Keep the outcome when priority matters or a repair can only stabilize.
+    const damagedCount=list.slice(0,3).filter(x=>x.bad).length
+    const singleFix=docked&&s.repairing&&nextRepair&&b.own[nextRepair.key]===1&&damagedCount===1
+    $('repairEffect').hidden=!!singleFix||!!repeated||!!b.patch?.remaining||!nextRepair||(!s.repairs&&!s.repairing)
     if(nextRepair)$('repairEffect').textContent=nextRepair.name+' · '+nextRepair.effect
     const outlook=$('repairOutlook')
     const estimate=s.single&&!external&&!$('game').classList.contains('folded')&&repairOutlook(s)
@@ -1161,7 +1170,7 @@ function refresh(){
       repair.classList.toggle('danger',estimate.repairLost||estimate.late)
     }
     const priority=$('priority')
-    $('detailOrder').hidden=!!b.patch?.remaining||(!s.repairs&&!s.repairing)||list.slice(0,3).filter(x=>x.bad).length<2
+    $('detailOrder').hidden=!!b.patch?.remaining||(!s.repairs&&!s.repairing)||damagedCount<2
     priority.disabled=!!s.repairing
     for(let i=0;i<3;i++)priority.options[i+1].disabled=!list[i].bad
     priority.value=String(b.priority??-1)
@@ -1194,10 +1203,8 @@ function refresh(){
     act('convoy').hidden=!b.convoy
     act('convoy').classList.toggle('active',!!observing)
     updateGroupWatch(b.convoy,!!observing&&external)
-    const docked=s.single&&b.reports166&&!external
-    const effect=docked&&ownStatus.startsWith(water.label+' · ')?ownStatus.slice(water.label.length+3):ownStatus
+    const effect=docked?chartFaults(b.own,s.hull):ownStatus
     $('faults').textContent=(external&&(observing||b.reports166)?'Sable · ':'')+effect
-    $('hullDock').classList.toggle('healthy',!!docked&&ownStatus==='All clear'&&!list.some(m=>m.bad))
     $('relay').hidden=s.goal.level===undefined
     if(!$('relay').hidden)relayDepth()
     $('liveLeg').hidden=!b.plan||!external

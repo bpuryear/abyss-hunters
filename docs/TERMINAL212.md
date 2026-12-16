@@ -2,6 +2,12 @@
 
 In long patrols with a convoy, open **Convoy (I)** and pick a ship to see who is ahead, when service starts and when Puffin will sail. The times follow the vessels even if Sable is elsewhere. **Watch (K)** records schedule changes. If the cargo delivery outlasts the cause in the 32-entry log, open **Earlier change** beneath the delivery.
 
+## Following a delayed consignment · [Independent groups #4](https://github.com/bpuryear/abyss-hunters/issues/4)
+
+At 24:30 Puffin’s [former report](evidence/civilian-handoff/before.jpg) showed the crew delay but lost the unmet cargo request when the first sailing was scheduled. A history entry alone would disappear from the short activity list. The [revised report](evidence/civilian-handoff/1152-restored.jpg) keeps the request visible on both ships. The change from 28:00 to 29:15 comes from the crew queue. When loading starts at 27:15, [Bergen](evidence/civilian-handoff/1152-bergen-loading.jpg) and [Puffin](evidence/civilian-handoff/1152-loading.jpg) both show the additional delay from 29:15 to 32:15. Puffin now reports braking at 21:08 and anchoring at 21:58. The same rule applies to both liners. No movement or service times changed.
+
+The [browser check](evidence/civilian-handoff/report.json) uses tools/terminal212.mjs at 1152 × 720 and 1440 × 900. It switches ships, reloads, advances time and checks orders and activity visibility. Review caught a stranded timestamp in the first narrow layout. The shorter text names the cargo. The [North Atlantic replay](../civilian-replay.test.js) compares uninterrupted and restored states from a split at 01:59 through delivery at 57:16 and the next northbound departure. The timestamp covers one consignment. The compact live overlay still omits the cargo details.
+
 ## What determines departure
 
 The liners and tug have separate moorings but share a crew. A vessel checks in on the tick after it comes to a full stop. The crew takes jobs in arrival order, with fleet order breaking exact ties. Each liner requires four minutes, Puffin two. A delayed consignment can transfer only if Bergen has finished by the start of Puffin’s turn. Loading occupies the crew for three additional minutes and can push back later jobs. A missed transfer waits for the next visit. These are fictional service times.
@@ -17,7 +23,7 @@ Scheduled layovers absorb work when possible. A fixed penalty on every stop woul
 
 ## Limits
 
-This is one shared terminal, with no service interruptions or second port authority. Crew check-in requires a complete stop, while the older activity history can say At anchor during braking. Older long-patrol saves replay under the revised rules and can produce different positions. In a reviewed 31:40 save, Puffin now waits at the berth where the previous build had it underway. Same-build saves are tested while queued and after loading starts. M2 performance and human evaluations remain open.
+This is one shared terminal, with no service interruptions or second port authority. Crew check-in requires a complete stop. Older long-patrol saves replay under the revised rules and can produce different positions. In a reviewed 31:40 save, Puffin now waits at the berth where the previous build had it underway. Same-build saves are tested while queued and after loading starts. M2 performance and human evaluations remain open.
 
 ## Reproduction
 

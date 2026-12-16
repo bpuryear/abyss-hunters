@@ -84,6 +84,22 @@ async function check(name,fixture){
       assert.ok(run[view].sections.helm.text.includes(label))
       assert.deepEqual(disabled,[true,true,true,true])
       assert.equal(await p.inputValue('#speed'),'0')
+      if(!baseline&&view==='chart'){
+        const inspect=p.locator('[data-act=inspectHullDamage]')
+        assert.match(await inspect.innerText(),/Drive damaged · speed limited/i)
+        assert.equal(await p.isVisible('#cutaway'),false)
+        assert.equal(await p.innerText('#hull'),'Contained')
+        assert.equal(await p.isVisible('#hullState'),false)
+        await p.keyboard.press('h')
+        assert.ok(await p.isVisible('#helm.compact #hull'))
+        assert.ok(await inspect.isVisible())
+        await p.keyboard.press('h')
+        await inspect.click()
+        await p.waitForSelector('#damageSheet[data-ready=true]')
+        await p.keyboard.press('Escape')
+        await p.waitForSelector('#panel[open]',{state:'hidden'})
+        assert.deepEqual(await readings(),run.start)
+      }
     }
   }
   await capture('chart')

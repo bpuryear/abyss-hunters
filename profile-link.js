@@ -37,6 +37,7 @@ export function profileLink(canvas,marker){
   return {
     get active(){return !!pick},
     frame(view){
+      if(!view&&frame)inspect?.(-1)
       frame=view&&pick&&{...view,left:canvas.offsetLeft+canvas.clientLeft,top:canvas.offsetTop+canvas.clientTop}
       place()
     },

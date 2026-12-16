@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {leakBay,integrity,breach,tickIntegrity,condition,modules,validIntegrity} from './integrity.js'
+import {chartFaults,leakBay,integrity,breach,tickIntegrity,condition,modules,validIntegrity} from './integrity.js'
 
 function run(m,seconds,repair=false){
   const events=[]
@@ -88,4 +88,18 @@ test('bubble source follows the latest open bay and clears after repair',()=>{
   run(copy,60,true)
   assert.equal(leakBay(copy),-1)
   assert(validIntegrity(copy))
+})
+
+test('chart keeps module penalties and drainage when the helm shows another warning',()=>{
+  const m=integrity()
+  assert.equal(chartFaults(m,100),'')
+  m.water=1
+  assert.equal(chartFaults(m,100),'')
+  assert.equal(chartFaults(m,80),'Draining')
+  m.water=300
+  assert.equal(chartFaults(m,100),'Draining')
+  Object.assign(m,{drive:1,helm:2,trim:1})
+  assert.equal(chartFaults(m,100),'Drive damaged · speed limited\nHelm failed · slow turns\nTrim damaged · depth locked')
+  m.water=600
+  assert.equal(chartFaults(m,100),'')
 })

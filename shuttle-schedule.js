@@ -24,6 +24,7 @@ export function shuttleOrder(group,time){
     const service=destination==='south'?berthCall(group,tug.id,time,120):null
     const departure=Math.max(due,service?.end??0)
     const delay=departure>due?'Crew busy. Southbound '+clock(departure)+' instead of '+clock(due):bound(destination)+' '+clock(due)
+    if(trip?.cargo)group.cargoDeliveredAt=time
     const delivery=trip?.cargo?{delivered:true,cargoAt:trip.cargoAt}:{}
     trip={destination,due,departure,alongside:time,sailing:false,...delivery,
       stamp:time,message:'Puffin · '+arrival+'. '+delay+'.'}
@@ -39,7 +40,7 @@ export function shuttleOrder(group,time){
       const loading=extendCall(group,slot,180)
       const departure=Math.max(trip.due,loading.end)
       const changed=departure!==trip.departure?' instead of '+clock(trip.departure):''
-      group.shuttle={...trip,cargo:true,cargoAt:time,departure,stamp:time,
+      group.shuttle={...trip,cargo:true,cargoAt:time,cargoReadyAt:loading.end,priorDeparture:trip.departure,departure,stamp:time,
         message:'Puffin takes Bergen’s delayed cargo. Southbound '+clock(departure)+changed+'.'}
       return 'hold'
     }
@@ -54,7 +55,21 @@ export function shuttleEvent(group,time){
 }
 export function shuttleNotice(group){
   const trip=group?.shuttle
-  if(!trip)return group?.cargoPending?'Bergen missed cargo cutoff · Awaiting collection':''
+  if(!trip)return ''
   const route=bound(trip.destination)+(trip.sailing?' since ':' ')+clock(trip.departure)
-  return (trip.cargo?'Bergen’s cargo · ':'')+route+(trip.departure>trip.due?' · Original '+clock(trip.due):'')
+  return route+(trip.departure>trip.due?' · Original '+clock(trip.due):'')
+}
+
+// The public handoff belongs to both ships and outlasts the tug's round trip.
+export function cargoNotice(group,time){
+  const trip=group.shuttle
+  const label='Bergen cargo → Puffin · '
+  if(group.cargoPending)return 'Bergen cargo waiting since '+clock(cargoCutoff)
+  if(group.cargoDeliveredAt!=null)return 'Bergen cargo · Delivered '+clock(group.cargoDeliveredAt)
+  if(!trip?.cargo)return ''
+  const loaded=trip.sailing||time>=trip.cargoReadyAt
+  const status=loaded?'Loaded '+clock(trip.cargoReadyAt):'Loading '+clock(trip.cargoAt)
+  const change=trip.departure>trip.priorDeparture?
+    '\nPuffin departure '+clock(trip.priorDeparture)+' → '+clock(trip.departure):''
+  return label+status+change
 }
