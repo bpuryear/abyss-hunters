@@ -46,38 +46,45 @@ export function crossingService(seed){
 export const portClosure=seed=>!crossingService(seed)&&Math.imul(seed,0x85ebca6b)<0
 const closeAt=60,reopenAt=181
 
-// A traffic hold may mask the current job. Report each incident boundary once.
-export function convoyEvent(group,time){
-  if(group?.shuttle207===true){
-    const notice=shuttleEvent(group,time)
-    if(notice)return notice
+// Inspection must follow the announced event even when several ships
+// reach schedule boundaries on the same tick.
+export function convoyIncident(group,time){
+  if(!group)return null
+  if(group.shuttle207===true){
+    const message=shuttleEvent(group,time)
+    if(message)return {id:'G3',message}
   }
-  if(group?.waitAt===time)return 'Fjord waits for Bergen. Pilot appointment at risk.'
-  if(group?.splitAt===time)return 'Fjord leaves for pilot · Puffin stays with Bergen.'
-  if(group?.port197&&group.arrivedAt===time)return 'Fjord reached the pilot station.'
-  if(group?.port197&&group.berthHold){
-    if(time===closeAt)return 'Bergen · Berth closed. Slowing to a stop.'
+  if(group.waitAt===time)return {id:'G1',message:'Fjord waits for Bergen. Pilot appointment at risk.'}
+  if(group.splitAt===time)return {id:'G1',message:'Fjord leaves for pilot · Puffin stays with Bergen.'}
+  if(group.port197&&group.arrivedAt===time)return {id:'G1',message:'Fjord reached the pilot station.'}
+  if(group.port197&&group.berthHold){
+    if(time===closeAt)return {id:'G2',message:'Bergen · Berth closed. Slowing to a stop.'}
     if(time===reopenAt){
       const ship=group.members[1]
       const moving=ship.job!=='Yielding'&&ship.job!=='At anchor'&&ship.speed>0
-      return 'Bergen · Berth reopened. '+(moving?'Under way.':'Hold lifted.')
+      return {id:'G2',message:'Bergen · Berth reopened. '+(moving?'Under way.':'Hold lifted.')}
     }
   }
-  if(!group||!group.service)return ''
-  if(time===group.delay)return 'Bergen reports engine trouble.'
-  if(time===group.delay+group.service)return 'Bergen reports engine trouble cleared.'
-  return ''
+  if(!group.service)return null
+  if(time===group.delay)return {id:'G2',message:'Bergen reports engine trouble.'}
+  if(time===group.delay+group.service)return {id:'G2',message:'Bergen reports engine trouble cleared.'}
+  return null
+}
+
+export function convoyEvent(group,time){
+  return convoyIncident(group,time)?.message??''
 }
 
 export function moveConvoy(group,time,traffic=[]){
   // Read all three positions before moving anyone, so every decision
   // refers to the same tick. Slacken the pace when a member falls behind.
   const stations=group.members.map((v,i)=>v.y-(group.north??0)+astern[i])
-  const order=group.shuttle207===true?shuttleOrder(group,time):null
+  // Yielding can mask Bergen’s port hold in the public job label.
+  const held=group.berthHold&&time>=closeAt&&time<reopenAt
+  const order=group.shuttle207===true?shuttleOrder(group,time,held):null
   // A detached tug no longer sets the pace for the two liners.
   const last=order?Math.min(stations[0],stations[1]):Math.min(...stations)
   const service=time>=group.delay&&time<group.delay+group.service
-  const held=group.berthHold&&time>=closeAt&&time<reopenAt
   // A pilot boards abeam of Outer reach. Keep a minute and a half
   // in hand for the bend. Only a real separation during a delay can
   // break the group, and the tug always stays with the delayed liner.

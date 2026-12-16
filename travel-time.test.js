@@ -36,7 +36,7 @@ test('shore stop, drift and long intervals are distinct',()=>{
   assert.match(travelTime(1000,helmMotion(s).groundSpeed),/over ground/)
   s.battle.coastStop=true
   assert.equal(travelTime(1000,helmMotion(s).groundSpeed),'Stopped')
-  assert.equal(travelTime(1000,.001),'<0.1 kn over ground')
+  assert.equal(travelTime(1000,.001),'<0.1 kn\nover ground')
   assert.equal(travelTime(0,9),'')
   assert.match(travelTime(20000,10),/^≈ 1h 4m/)
 })

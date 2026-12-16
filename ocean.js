@@ -17,7 +17,7 @@ import {convoyHull,seaOrbit,seaRuler,formationFrame,formationPitch,formationExte
 import {renderScale} from './graphics.js'
 import {writeSternPath} from './stern.js'
 import {createCurrentTrail} from './current-trail.js'
-import {sinkingDepth} from './playback.js'
+import {exteriorSubjects,sinkingDepth} from './playback.js'
 import {waterBackdrop} from './water-backdrop.js'
 import {marineSnow} from './marine-snow.js'
 import {plumeOffsets} from './breach.js'
@@ -41,6 +41,12 @@ import {crossingModel,showCrossing} from './models/crossing.js'
 import {groupModel} from './group-models.js'
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+
+// Wear eases over the tick stamped on the mark. An aligned pose has
+// finished that tick even when the frame accumulator has reset to zero.
+export function syncGrounding(boat,s,history,poseFraction){
+  boat.userData.setGrounding?.(s.single?history?.grounding:null,s.time+poseFraction)
+}
 
 // Work in metres, relative to own ship. Batching static fittings keeps draw calls low.
 function vessel(ship = false) {
@@ -1070,7 +1076,7 @@ export function createOcean(canvas){
    const region=regions[b?.c.region], year=region?.year
    boat.visible=false
    boat=region?periodModel(b.c,'Sable'):baseBoat
-   boat.userData.setGrounding?.(s.single?history?.grounding:null,s.time+fraction)
+   syncGrounding(boat,s,history,poseFraction)
    boat.userData.setDamage?.(Math.min(2,b.own.drive+b.own.helm+b.own.trim),s.single?history?.scars:null)
    const publicTrack=c=>s.contacts?.includes(c)&&c.confidence>=.85 &&
      (Math.hypot(c.x-s.x,c.y-s.y)<=2400||(b&&(b.assigned||c.id==='C04')))
@@ -1204,8 +1210,8 @@ export function createOcean(canvas){
    uniforms.hullCount.value=0
    uniforms.breakerIndex.value=-1
    breaker.begin()
-   const visible=traffic&&!underwater.visible?(group?traffic.concat(s.contacts):s.contacts.concat(traffic)):s.contacts
-   for(const c of visible??[]){
+   const visible=exteriorSubjects(s.contacts,underwater.visible?null:traffic,group)
+   for(const c of visible){
      const civilian=c.kind==='liner'||c.kind==='tug'
      if(!civilian&&!publicTrack(c))continue
      const kind=civilian?'ship':c.kind

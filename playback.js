@@ -46,6 +46,15 @@ export function exteriorPose(previous,current,fraction){
   return view
 }
 
+// Follow uses the convoy pose. Keep that same object when an interpolated
+// contact also names the vessel, so each hull gets one draw and wake slot.
+export function exteriorSubjects(contacts,members,formation){
+  if(!contacts?.length)return members??[]
+  if(!members?.length)return contacts
+  const others=contacts.filter(c=>!members.some(v=>v.id===c.id))
+  return formation?members.concat(others):others.concat(members)
+}
+
 // At an exact stop or restore, discard the old endpoint. Keep the current
 // pose through resume until the next tick supplies a new interpolation pair.
 export function poseBuffer(){

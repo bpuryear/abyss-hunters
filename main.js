@@ -45,15 +45,16 @@ import {qualityFor} from './graphics.js'
 import {frameMeter} from './frame-meter.js'
 import {adaptiveScale} from './adaptive.js'
 import {exitOffer,pilotTimes} from './return-pilot.js'
-import {convoyEvent} from './convoy.js'
+import {convoyEvent,convoyIncident} from './convoy.js'
 import {wakePanel,updateWake} from './wake-ui.js'
 import {guardedSave} from './save-lock.js'
-import {continueCrew,record,saveBattle,unchangedBattle,battleSnapshot,retryAt,pilotDrill,holdDrill,stormDrill,crewDrill} from './single-check.js'
+import {tryCrewAction,record,saveBattle,unchangedBattle,battleSnapshot,retryAt,pilotDrill,holdDrill,stormDrill,crewDrill} from './single-check.js'
 let inputs=[],replacement=null
 function order(state,key,value){
-  if(key==='fire'&&state?.single)continueCrew(state,inputs)
-  const accepted=simulateOrder(state,key,value)
-  if(state?.single&&(!['bookExit','survey','card','beat','selectExit','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
+  const accepted=key==='fire'&&state?.single
+    ?tryCrewAction(state,inputs,()=>simulateOrder(state,key,value))
+    :simulateOrder(state,key,value)
+  if(state?.single&&(!['fire','bookExit','survey','card','beat','selectExit','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
   if(['guide','heading','divert','selectExit'].includes(key))plotting=false
   return accepted
 }
@@ -346,9 +347,7 @@ function convoyStop(){
   return paused&&stopReason&&stopReason===convoyEvent(s.battle?.convoy,s.time)
 }
 function incidentMember(){
-  const group=s.battle?.convoy
-  if(group?.shuttle?.stamp===s.time)return 'G3'
-  return group?.splitAt===s.time||group?.waitAt===s.time||group?.arrivedAt===s.time?'G1':'G2'
+  return convoyIncident(s.battle?.convoy,s.time)?.id??'G2'
 }
 function pilotReport(group){
   if(!group.pilotAt)return ''

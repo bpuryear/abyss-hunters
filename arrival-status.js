@@ -13,7 +13,8 @@ export function arrivalStatus(s,projection,onStation,offDepth){
   if(b.pressure?.grounded)return 'Grounded'
   const drifting=b.current&&!s.speed&&!s.targetSpeed
   const {warning,arrival,stoppedAt}=projection
-  if(b.pressure&&warning&&(!arrival||warning.t<=arrival)&&(!stoppedAt||warning.t<=stoppedAt))
+  // Inside the circle, forecast arrival can just be another tick on station.
+  if(b.pressure&&warning&&(onStation||!arrival||warning.t<=arrival)&&(!stoppedAt||warning.t<=stoppedAt))
     return warning.name==='Seabed'?'Grounding risk':
       warning.name==='Storm damage'&&!s.damage?'Storm risk':warning.name
   if(b.coast165&&b.coastStop&&!s.speed)return 'Shore stop'

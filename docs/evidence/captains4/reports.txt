@@ -1,0 +1,133 @@
+Compare A with B, then C with D. Each pair starts under the same conditions. What happened to Bergen? What, if anything, did Fjord choose to do? Which waits apply now and what could change them? Would you reconsider your plan, and why? Note anything you cannot tell.
+
+A · 02:50 · Paused
+Fjord · Holding back for convoy   /   Bergen · Port hold   /   Puffin · Holding back for convoy
+Fjord · Cargo liner
+6.17 km from Sable
+Pilot · 11:00 (no cutoff) · Stayed with Bergen at 02:00
+Current waits · East 210 s · West 12 s
+Through water
+041°
+4.3 kn
+Over ground
+035°
+4.8 kn
+Current to
+000°
+0.7 kn
+
+A · 11:40 · Paused
+Fjord · Under way   /   Bergen · Under way   /   Puffin · Under way
+Fjord · Cargo liner
+8.01 km from Sable
+Pilot · 11:00 (no cutoff) · Stayed with Bergen at 02:00
+11:04 · Fjord stayed with Bergen. Exit waits unchanged.
+East 210 s · West 12 s
+Through water
+010°
+9.0 kn
+Over ground
+009°
+9.7 kn
+Current to
+000°
+0.7 kn
+
+B · 02:50 · Paused
+Fjord · Sailing independently   /   Bergen · Port hold   /   Puffin · Holding back for convoy
+Fjord · Cargo liner
+6.23 km from Sable
+Pilot · 11:00 (no cutoff) · Left group at 02:00
+Current waits · East 210 s · West 12 s
+If Fjord reaches the pilot alone
+East 12 s · West 210 s
+Through water
+038°
+9.0 kn
+Over ground
+035°
+9.5 kn
+Current to
+000°
+0.7 kn
+
+B · 11:40 · Paused
+Fjord · Sailing independently   /   Bergen · Under way   /   Puffin · Under way
+Fjord · Cargo liner
+8.45 km from Sable
+Pilot · 11:00 (no cutoff) · Left group at 02:00
+09:34 · Fjord arrived alone. Exit waits swapped.
+East 12 s · West 210 s
+Through water
+005°
+9.0 kn
+Over ground
+004°
+9.7 kn
+Current to
+000°
+0.7 kn
+
+C · 02:50 · Paused
+Fjord · Under way   /   Bergen · Under way   /   Puffin · Under way
+Fjord · Cargo liner
+6.23 km from Sable
+Pilot · 11:00 (no cutoff) · With convoy
+West exit · No convoy inside.
+Through water
+038°
+9.0 kn
+Over ground
+035°
+9.5 kn
+Current to
+000°
+0.7 kn
+
+C · 11:40 · Paused
+Fjord · Under way   /   Bergen · Under way   /   Puffin · Under way
+Fjord · Cargo liner
+8.45 km from Sable
+Pilot · 11:00 (no cutoff) · With convoy · On time at 09:34
+West exit · No convoy inside.
+Through water
+005°
+9.0 kn
+Over ground
+004°
+9.7 kn
+Current to
+000°
+0.7 kn
+
+D · 02:50 · Paused
+Fjord · Under way   /   Bergen · Under way   /   Puffin · Under way
+Fjord · Cargo liner
+6.23 km from Sable
+Pilot · 11:00 (no cutoff) · With convoy
+West exit · No convoy inside.
+Through water
+038°
+9.0 kn
+Over ground
+035°
+9.5 kn
+Current to
+000°
+0.7 kn
+
+D · 11:40 · Paused
+Fjord · Under way   /   Bergen · Under way   /   Puffin · Under way
+Fjord · Cargo liner
+8.45 km from Sable
+Pilot · 11:00 (no cutoff) · With convoy · On time at 09:34
+West exit · No convoy inside.
+Through water
+005°
+9.0 kn
+Over ground
+004°
+9.7 kn
+Current to
+000°
+0.7 kn

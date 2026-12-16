@@ -57,7 +57,7 @@ export function distanceLabel(metres){
 export function travelTime(metres,knots){
   if(!(metres>0))return ''
   if(!(knots>0))return 'Stopped'
-  if(knots<.05)return '<0.1 kn over ground'
+  if(knots<.05)return '<0.1 kn\nover ground'
   const seconds=Math.ceil(metres/(knots*.514444))
   const mins=Math.floor(seconds/60)
   const duration=mins>=60?Math.floor(mins/60)+'h '+mins%60+'m':mins+'m '+seconds%60+'s'

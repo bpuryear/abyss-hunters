@@ -5,12 +5,12 @@ import {clock} from './operations.js'
 // consignment behind if Bergen is still held at the cargo cutoff.
 const cargoCutoff=150
 const bound=direction=>direction==='south'?'Southbound':'Northbound'
-export function shuttleOrder(group,time){
+export function shuttleOrder(group,time,berthHeld){
   const [,liner,tug]=group.members
   checkInLiners(group,time)
   let trip=group.shuttle
   if(!trip){
-    if(time===cargoCutoff&&liner.job==='Port hold')group.cargoPending=true
+    if(time===cargoCutoff&&berthHeld)group.cargoPending=true
     if(tug.job!=='At anchor'||tug.speed!==0)return null
   }
   if(trip?.sailing){

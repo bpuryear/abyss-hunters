@@ -180,7 +180,7 @@ export function passageMarkup(s,{current,alternate,speed,heading,limit,lossAt,cr
     ${lane.detail?'<p>'+lane.detail+'</p>':''}
     ${entry==='On station'?'<p>'+hold+'</p>':''}
     ${conflict?'<p class="late">'+conflict+'</p>':''}
-    ${!neither&&entry==='No entry'?'<p class="late">No entry by '+clock(s.deadline)+(route===current||exits&&!s.battle.guided?' on current orders.':held?' at the proposed speed.':' if switched.')+'</p>':''}
+    ${!neither&&entry==='No entry'?'<p class="late">No entry by '+clock(s.deadline)+(route===current||exits&&!s.battle.guided?' on current orders.':held&&!exits?' at the proposed speed.':' if switched.')+'</p>':''}
     ${late?'<p class="late">'+miss+'</p>':''}
     ${timing(route)}
     ${route.revised&&!neither?'<p class="'+revisedTone+'">'+(s.battle.convoy?.priority?'If Fjord arrives solo':'After transfer')+' · '+route.revised.hold+' s'+' · '+afterTransfer(route)+'</p>':''}

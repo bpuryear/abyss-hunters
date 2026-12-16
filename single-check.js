@@ -33,13 +33,35 @@ export function record(inputs,s,key,value=null){
 
 // Preserve every historical input, including an event already in progress.
 // A dated transition only applies to subsequent events in the same journal.
-export function continueCrew(s,inputs){
+function canContinueCrew(s){
   const w=s.battle?.wake
-  if(!w||w.run||w.automatic||s.result)return false
+  return w&&!w.run&&!w.automatic&&!s.result
+}
+
+export function continueCrew(s,inputs){
+  if(!canContinueCrew(s))return false
+  const w=s.battle.wake
   if(inputs)record(inputs,s,'crew201')
   w.automatic=true
   w.legacyStart=true
   return true
+}
+
+// Stage the mode flags so an accepted action sees the same mode as replay.
+// Rejection must leave even absent legacy properties absent.
+export function tryCrewAction(s,inputs,attempt){
+  if(!canContinueCrew(s))return attempt()
+  const battle=s.battle,original=battle.wake
+  battle.wake={...original}
+  continueCrew(s)
+  let accepted=false
+  try{
+    accepted=attempt()
+    if(accepted)record(inputs,s,'crew201')
+    return accepted
+  }finally{
+    if(!accepted)battle.wake=original
+  }
 }
 
 function apply(s,key,value){

@@ -323,7 +323,7 @@ function strainStrip(s){
     return `<div class="${percent>=75?'high':''}"><b>${bay.name}</b><i style="--wear:${percent}%"></i>${label} · strain ${wear>0&&!percent?'&lt;1':percent}%</div>`
   })
   const max=waterMax(b),limit=speedLimit(s)
-  const note=max<28&&limit.max<max?limit.cause+' max '+limit.max+' kn · Water cap '+max+' kn':
+  const note=max<28&&limit.cause!=='Water'?limit.cause+' max '+limit.max+' kn · Water cap '+max+' kn':
     max<28?'Water limits speed to '+max+' kn. The limit eases as water drains.':'Full bars cause a leak, then failure. Residual strain survives repairs. Pressure strains Helm. Grounding strains the contact area.'
   return `<div class="strainStrip">${bars.join('')}
     <small>${note}</small></div>`

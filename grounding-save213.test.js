@@ -5,6 +5,8 @@ import {order,step} from './sim.js'
 import {respond} from './combat-watch.js'
 import {breachHistory} from './breach.js'
 import {record,saveBattle,loadBattle} from './single-check.js'
+import {poseBuffer} from './playback.js'
+import {syncGrounding} from './ocean.js'
 
 function dive(){
   const mode='ocean207-2'
@@ -132,4 +134,27 @@ test('sampling a paused or just-restored tick twice preserves the same visual hi
   assert.deepEqual(history.grounding,[])
   assert.deepEqual(history.silt,[])
   assert.deepEqual([...history.scars],[0,0,0])
+})
+
+test('grounding wear follows the hull through manual pause, automatic stop and reload',()=>{
+  const {state,history,advance,reload}=dive()
+  const poses=poseBuffer()
+  advance(73)
+  poses.sample(state)
+  advance(74)
+  assert.equal(history.grounding[0].changed,state.time)
+  function age(buffer,s,breaches,acc){
+    const {pose,poseFraction}=buffer.read(s,acc)
+    let elapsed
+    const boat={userData:{setGrounding(marks,now){elapsed=now-marks[0].changed}}}
+    syncGrounding(boat,pose,breaches,poseFraction)
+    return elapsed
+  }
+  assert.equal(age(poses,state,history,.25),.25)
+  poses.align()
+  assert.equal(age(poses,state,history,0),1)
+  const saved=reload()
+  const restored=poseBuffer()
+  assert.equal(age(restored,saved.state,saved.breaches,0),1)
+  assert.equal(age(restored,saved.state,saved.breaches,.5),1)
 })
