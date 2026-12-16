@@ -1149,8 +1149,7 @@ export function createOcean(canvas){
    const ownLow=lowOrbit&&!focus&&bluewater&&!sharedOrbit
    const distance=ownLow?submergedOrbit(rad,depth):seaOrbit(rad,convoy)
    const orbit=bluewater&&!sharedOrbit?Math.max(distance,(unit?.length??105)*.5+12):
-     b?.offshore&&focus&&focus.kind!=='site'&&!sharedOrbit?Math.max(125,rad*1.6):
-     orbitDistance(unit?.length??105,focus?.kind==='site',sharedOrbit,rad)
+     orbitDistance(unit?.length??105,focus?.kind==='site',sharedOrbit,rad,b?.offshore&&!!focus)
    const elevation=autoElevation&&depth-origin.y>8?-.055:el
    baseElevation=elevation
    lastMotion=motion

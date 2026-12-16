@@ -1,9 +1,12 @@
 // All distances are metres. The common view keeps one orbit across subjects.
-export function orbitDistance(length,site,common,radius){
+export function orbitDistance(length,site,common,radius,coastalContact=false){
   if(common)return radius*2.4
   if(site)return radius*1.23
   const ratio=length/105
-  return Math.max(radius*Math.max(.72,ratio**.72,.87*ratio),length*.5+10)
+  const orbit=Math.max(radius*Math.max(.72,ratio**.72,.87*ratio),length*.5+10)
+  // The coastal camera keeps small contacts at a distance. Long hulls
+  // still need their usual framing and clearance at the closest zoom.
+  return coastalContact?Math.max(125,radius*1.6,orbit):orbit
 }
 export function gridSpacing(pxPerKm){
   return [10,20,50,100,200,500,1000,2000,5000,10000,20000,50000].find(m=>m*pxPerKm>=58000)??50000
