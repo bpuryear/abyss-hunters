@@ -1,0 +1,67 @@
+/* Preview and saved preferences use the same two document classes. */
+:root.reduceMotion,
+:root.reduceMotion *{
+  &, &::before, &::after{
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important
+  }
+}
+
+:root.highContrast{
+  --highlight:#ffe878;
+  & #home::before{
+    background:linear-gradient(90deg,#000 0%,#000c 58%,#0004),linear-gradient(0deg,#000d,transparent 25%)
+  }
+  & #home :is(.title,.project,button,.menuBrief,footer){color:white}
+  & #home nav button.preferred,& #home :is(#menuLocation,#tabNotice){color:var(--highlight)}
+  & #home nav button:hover{text-decoration:underline}
+
+  & #panel:has(#settingsPage,#watchHistory,.checkpointPair,[data-act=menu],[data-act=saveLoad]){
+    --key:#101d22;--hot:var(--highlight);--rule:#bed5dd;
+    background:black;color:white;border-color:white;
+    & :is(button,select,#reportSearch){
+      color:white;background:var(--key);border-color:var(--rule);box-shadow:none
+    }
+    & button:disabled{opacity:1;color:#b8c6ce;border-color:#718187}
+    & button:enabled:hover{background:#204451}
+    & button:is([aria-selected=true],[aria-pressed=true],.active){
+      background:var(--highlight);color:black;border-color:var(--highlight)
+    }
+    & .checkpointPair p{background:#101d22;border-color:white}
+    & .checkpointPair strong{color:var(--highlight)}
+    & #settingsPage{
+      & :is(label,p,output){color:white}
+      & input[type=checkbox]:focus-visible{outline-offset:2px}
+      & :is(section,.keyGuide div){border-color:#718187}
+      & #settingsScroll{scrollbar-color:white black}
+      & #settingsPreview{background:var(--key);color:white;border-color:var(--rule)}
+      & :is(h3,#settingsPreview span:first-child){color:var(--highlight)}
+      & button{border-color:transparent}
+      & button[aria-current]{color:var(--highlight);border-color:currentColor;background:#12362e;text-decoration:underline}
+    }
+  }
+
+  & #watchHistory{
+    & :is(header,h3,footer,.logDetails,#searchCount,#allLog){color:white;border-color:#bed5dd}
+    & #allLog{scrollbar-color:white black}
+    & #allLog div{border-color:#718187}
+    & #allLog div.reviewTime{background:#12362e;color:white}
+    & #allLog .laterReport:not(:hover,:focus-visible),& #allLog .laterReport::before{color:#cbdce6}
+  }
+
+  /* Change the shell surfaces, leaving transparent dial hit areas and warning colors intact. */
+  & #game.single.patrolShell.folded:not(.photo){
+    --hud:black;--edge:#bed5dd;--key:#101d22;--mint:#9effdb;
+    color:white;
+    & #helm.helm-bank.compact{
+      background:var(--hud);
+      & .instrument+.instrument{border-color:var(--edge)}
+      & .dial-head label,& .actual{color:white}
+    }
+    & #top .timer #clock,& #patrolDesk #weather{color:white}
+  }
+  & :is(#home,#game.patrolShell,#panel:has(#settingsPage,#watchHistory,.checkpointPair,[data-act=menu],[data-act=saveLoad])) :focus-visible{
+    outline-color:var(--highlight)
+  }
+}

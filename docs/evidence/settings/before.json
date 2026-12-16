@@ -1,0 +1,122 @@
+{
+  "baseline": true,
+  "browser": "156.0.8078.79",
+  "sha256": "892d86aa235592511167a8b9db73eaa0c8c823615f1d416af496ac9d0ac4f16c",
+  "method": "Title and pause Settings at 960×600. Keyboard section navigation, preference persistence, unchanged patrol.",
+  "stages": {
+    "title": {
+      "focus": "volume",
+      "ring": true,
+      "links": [],
+      "sections": [],
+      "targetFocused": false,
+      "headingVisible": false,
+      "scroll": 0,
+      "overflow": 0,
+      "automaticDisabled": false,
+      "values": {
+        "quality": "balanced",
+        "volume": "65",
+        "scale": "100"
+      },
+      "root": "",
+      "font": 16,
+      "game": null
+    },
+    "changed": {
+      "focus": "volume",
+      "ring": true,
+      "links": [],
+      "sections": [],
+      "targetFocused": false,
+      "headingVisible": false,
+      "scroll": 0,
+      "overflow": 0,
+      "automaticDisabled": false,
+      "values": {
+        "quality": "economy",
+        "volume": "64",
+        "scale": "120"
+      },
+      "root": "",
+      "font": 19.2,
+      "game": null
+    },
+    "reloaded": {
+      "focus": "volume",
+      "ring": true,
+      "links": [],
+      "sections": [],
+      "targetFocused": false,
+      "headingVisible": false,
+      "scroll": 0,
+      "overflow": 0,
+      "automaticDisabled": false,
+      "values": {
+        "quality": "economy",
+        "volume": "64",
+        "scale": "120"
+      },
+      "root": "",
+      "font": 19.2,
+      "game": null
+    },
+    "pause": {
+      "focus": "volume",
+      "ring": true,
+      "links": [],
+      "sections": [],
+      "targetFocused": false,
+      "headingVisible": false,
+      "scroll": 0,
+      "overflow": 0,
+      "automaticDisabled": false,
+      "values": {
+        "quality": "economy",
+        "volume": "64",
+        "scale": "120"
+      },
+      "root": "",
+      "font": 19.2,
+      "game": {
+        "clock": "03:24",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          36,
+          0,
+          38
+        ]
+      }
+    },
+    "returned": {
+      "focus": "settings",
+      "ring": true,
+      "links": [],
+      "sections": [],
+      "targetFocused": false,
+      "headingVisible": false,
+      "scroll": 0,
+      "overflow": 0,
+      "values": {},
+      "root": "",
+      "font": 19.2,
+      "game": {
+        "clock": "03:24",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          36,
+          0,
+          38
+        ]
+      }
+    }
+  },
+  "losses": [
+    "Missing section navigation",
+    "Missing accessibility checkboxes or unexpected defaults"
+  ],
+  "errors": [],
+  "passed": false
+}

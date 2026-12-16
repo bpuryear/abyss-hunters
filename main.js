@@ -96,6 +96,9 @@ import './style.css'
 import './helm.css'
 import './patrol-shell.css'
 import './edge-helm.css'
+import {settingsPage,bindSettings} from './settings.js'
+import './settings.css'
+import './settings-access.css'
 import {patrolTask} from './patrol-task.js'
 import {mountDesk} from './patrol-desk.js'
 import {profileLink} from './profile-link.js'
@@ -164,11 +167,19 @@ delete prefs.nativeWater
 delete prefs.patrolLayout
 delete prefs.fullExterior
 const meter=frameMeter(),adaptive=adaptiveScale()
+let wakeCamera=false,filmDetails=false,caption='',captionTimer
+const autoCamera=()=>prefs.followHits&&!prefs.reduceMotion
 function options(){
+  document.documentElement.classList.toggle('highContrast',!!prefs.highContrast)
+  document.documentElement.classList.toggle('reduceMotion',!!prefs.reduceMotion)
+  if(prefs.reduceMotion)wakeCamera=false
+  if(!prefs.captions)clearCaption()
   if(listening)updateListening()
   meter.reset()
   document.documentElement.style.fontSize=16*prefs.scale/100+'px'
   const audioLabel=!prefs.volume?'Volume 0 · Open settings':prefs.muted?'Unmute':'Mute'
+  act('cuts').disabled=!!prefs.reduceMotion
+  act('cuts').title=prefs.reduceMotion?'Automatic camera disabled by Reduce camera motion':'Toggle automatic camera'
   act('mute').title=audioLabel
   act('mute').setAttribute('aria-label',audioLabel)
   act('mute').innerHTML='<i data-lucide="'+(prefs.muted||!prefs.volume?'volume-x':'volume-2')+'"></i>'
@@ -306,7 +317,6 @@ const link=profileLink($('map'),$('profileMark'))
 const updateAhead=mountAhead($('depthAhead'),$('toggleAhead'),refresh,link)
 const bearing=point=>Math.atan2(point.x-s.x,point.y-s.y)*180/Math.PI
 const degrees=value=>String((Math.round(value)+360)%360).padStart(3,'0')+'°'
-let wakeCamera=false,filmDetails=false
 const inWake=()=>!!(external&&!photo&&wakeCamera&&s?.battle?.wake?.run&&s.battle.pending-s.time>2)
 let station=false,director=false,shot,previousFold=false
 function leaveStation(){
@@ -341,15 +351,28 @@ function manualCamera(){
   director=false;shot=null
   refresh()
 }
+const crewCaptions={crewAck:'Order acknowledged',crewCancel:'Order cancelled',crewStart:'Work started'}
+function clearCaption(){
+  clearTimeout(captionTimer)
+  if(caption&&$('hintText').textContent===caption)$('hintText').textContent=''
+  caption=''
+}
+function crewSound(name){
+  sound?.cue(name)
+  if(!prefs.captions||!s?.battle?.reports166||!crewCaptions[name])return
+  clearCaption()
+  caption='Crew · '+crewCaptions[name]
+  captionTimer=setTimeout(clearCaption,3000)
+}
 function processCrew(){
   if(!s.single)return
   const cue=respond(s)
-  if(cue)sound?.cue(cue)
+  if(cue)crewSound(cue)
 }
 function stand(job){
   if(!assignWatch(s,job))return
   record(inputs,s,"watch",job)
-  sound.cue(job==='hold'?'crewCancel':'crewAck')
+  crewSound(job==='hold'?'crewCancel':'crewAck')
   refresh()
 }
 // An explicit chart frame survives trips to the exterior. The inset always
@@ -598,7 +621,7 @@ function proposeDetour(point,brake=!!(point&&s.battle.waypoint?.stop),speedChoic
     e.stopPropagation()
     if(!panel.open||!panel.contains(confirm)||confirm.disabled)return
     confirm.disabled=true
-    if(commitDetour(s,command,choice,order))sound?.cue('crewAck')
+    if(commitDetour(s,command,choice,order))crewSound('crewAck')
     panel.close()
     refresh()
   }
@@ -632,7 +655,7 @@ function reviewHeading(point){
     confirm.disabled=true
     order(s,'heading',draft.heading)
     panel.close()
-    sound?.cue('crewAck')
+    crewSound('crewAck')
     refresh()
   }
 }
@@ -647,7 +670,7 @@ function steer(point){
     else if(!order(s,'waypoint',[x,y]))plotError='Outside chart limits · Choose a closer point'
     else{
       plotting=false
-      sound?.cue('crewAck')
+      crewSound('crewAck')
     }
   }else if(paused&&s.single)return reviewHeading(point)
   else order(s,'heading',bearing(point))
@@ -782,6 +805,7 @@ function cancelSeek(){
 const recentCourse=[]
 let review=[],pilotCase=null
 function start(state,restored=null){
+  clearCaption()
   restoreChartFocus=false
   endMeasure()
   ruler.restore(restored?.chartPoints)
@@ -794,7 +818,7 @@ function start(state,restored=null){
   inputs=restored?.inputs??[]
   manualJournal=restored?.raw
   filmDetails=false
-  wakeCamera=prefs.followHits&&!!state.battle?.wake?.run
+  wakeCamera=autoCamera()&&!!state.battle?.wake?.run
   replacement=null
   leaveStation()
   act('common').setAttribute('aria-pressed','false')
@@ -1047,7 +1071,7 @@ function patrolShell(active,objective,inlineDamage){
     const lane=$(s.battle.traffic.diverted?'alternateLane':'mainLane')
     const route=lane.matches('.holdReset,.closed,.inbound')||lane.firstElementChild.id==='holdClock'||s.battle.plan?.seconds
       ?[lane.firstElementChild.textContent,lane.lastElementChild.textContent].join(' · '):''
-    hint.textContent=values.exception||route
+    hint.textContent=values.exception||route||caption
   }
 }
 function canHoldView(){
@@ -1370,7 +1394,7 @@ function refresh(){
     act('convoyReport').hidden=!s.battle.convoy||plotting||incident||!$('plotNotice').hidden
     $('plotNotice').textContent=warnings.join(' / ')
     if(plotting)$('hintText').textContent=plotError||(s.battle.bluewater?'Click to preview W1':'Click to set W1')+' · Drag to pan · Esc cancels'
-    updateWatchLine(watchView(s),$,act,prefs.followHits,projection,commandLine,recentHoldLoss(s,review))
+    updateWatchLine(watchView(s),$,act,autoCamera(),projection,commandLine,recentHoldLoss(s,review))
     const routeButton=act('changeLane')
     const preview=needsPassageReview(s)&&!isPilot(s.battle.duty)
     routeButton.textContent=preview?(plotting||s.repairing?'Compare exits':'Compare exits [Q]'):'Switch exit'
@@ -2350,38 +2374,9 @@ const actions={
   <p><strong>Controls.</strong> Space pauses for orders. T cycles time speed up to 32×. V switches views. Esc opens the patrol menu.</p>`+(s?'':'<p>Bring the recorder home to unlock the next patrol, Sound Passage.</p><div class="seed"><label for="series">Series</label><input id="series" type="number" min="0" max="4294967295" required value="1987">'+button('shuffle','Randomize')+'</div>'+button('launch','Begin patrol'))),
   settings:()=>{
     const fromPause=panel.open&&panel.querySelector('[data-act=saveLoad]')
-    show('Settings',`<label>Volume<input id="volume" type="range" min="0" max="100" value="${prefs.volume*100}"></label>
-    <label>Mute<input id="muted" type="checkbox"></label>
-    <label>Exterior · Auto camera at 1×<input id="followHits" type="checkbox"></label>
-    <label>Pause on events<input id="assist" type="checkbox"></label>
-    <label>Next event · Stop for convoy reports<input id="convoyStops" type="checkbox"></label>
-    <label>FPS and frame time<input id="statsOn" type="checkbox"></label>
-    <label>Exterior graphics<select id="quality" aria-describedby="qualityNote">
-      <option value="balanced">Balanced</option><option value="high">High</option>
-      <option value="adaptive">Adaptive · 30 FPS target</option><option value="economy">Economy</option>
-    </select></label>
-    <p id="qualityNote"></p>
-    <label>Interface size<select id="scale">${[90,100,110,120].map(x=>'<option value="'+x+'">'+x+'%</option>').join('')}</select></label>`)
-    if(fromPause){
-      const back=panel.querySelector('[data-act=close]')
-      back.dataset.act='menu'
-      back.textContent='Back to pause'
-      $('volume').focus()
-    }
-    for(const k of ['muted','assist','convoyStops','followHits','stats']){
-      const el=$(k==='stats'?'statsOn':k);el.checked=prefs[k];el.onchange=()=>{prefs[k]=el.checked;options()}
-    }
-    const describeQuality=()=>{$('qualityNote').textContent={
-      balanced:'Full detail on vessels. Moving deep water uses half width and 40–50% height.',
-      high:'Full resolution throughout the scene, including deep water.',
-      adaptive:'Adjusts the moving view up to 1,920 px wide to target 30 FPS. Pause for full detail.',
-      economy:'Simplified waves and a 480 px width limit. Photos keep full detail.'
-    }[prefs.quality]}
-    $('quality').value=prefs.quality
-    $('quality').onchange=e=>{prefs.quality=e.target.value;adaptive.reset();describeQuality();options()}
-    describeQuality()
-    $('scale').value=prefs.scale;$('scale').onchange=e=>{prefs.scale=+e.target.value;options()}
-    $('volume').oninput=e=>{prefs.volume=e.target.value/100;options()}
+    show('Settings',settingsPage(),fromPause?'Back to pause':'Close')
+    if(fromPause)panel.querySelector('[data-act=close]').dataset.act='menu'
+    bindSettings(panel,prefs,options,()=>adaptive.reset())
   },
   menu:()=>{
     const fromSettings=panel.open&&panel.querySelector('#volume')
@@ -2480,7 +2475,7 @@ const actions={
     if(order(s,'fire')){
       sound.cue('departure')
       if(s.battle.wake?.run){
-        wakeCamera=prefs.followHits||director
+        wakeCamera=autoCamera()||director
         cancelSeek()
       }
     }
@@ -2549,7 +2544,7 @@ const actions={
       if(sheet.isConnected&&sheet.closest('dialog[open]'))planView(sheet,s)
     })
   },
-  patch:()=>{if(order(s,'patch')){stopReason='';sound.cue('crewStart');processCrew()}refresh()},
+  patch:()=>{if(order(s,'patch')){stopReason='';crewSound('crewStart');processCrew()}refresh()},
   declinePatch:()=>{if(order(s,'declinePatch'))stopReason='Patch saved for a later breach';refresh()},
   pump:()=>{order(s,'pump');refresh()},
   repair:()=>{
@@ -2563,14 +2558,14 @@ const actions={
     const busy=s.repairing
     order(s,'repair')
     if(!busy&&s.repairing){
-      if(s.single)sound.cue('crewStart')
+      if(s.single)crewSound('crewStart')
       processCrew()
     }
     refresh()
   },
   level:()=>{if(s.goal.level!==undefined&&!s.battle.own.trim)order(s,'depth',s.goal.level);refresh()},
   changeLane:()=>actions.switchLane(),
-  cuts:()=>{prefs.followHits=!prefs.followHits;wakeCamera=prefs.followHits&&!!s.battle.wake?.run;options();refresh()},
+  cuts:()=>{prefs.followHits=!prefs.followHits;wakeCamera=autoCamera()&&!!s.battle.wake?.run;options();refresh()},
   watchEvent:async()=>{
     if(!s?.single)return
     const review=stationReview(s)
@@ -2863,7 +2858,7 @@ document.onclick=e=>{
     const sheet=$('damageSheet'),job=Number(target.dataset.support)
     if(!sheet||sheet.dataset.deck!=='support'||!settleSheet())return
     if(order(s,'support',job)){
-      sound?.cue(job<0?'crewCancel':'crewAck')
+      crewSound(job<0?'crewCancel':'crewAck')
       refreshSheet(sheet,s,sheet.dataset.live==='true')
       refresh()
     }
@@ -2898,7 +2893,7 @@ document.onclick=e=>{
       if(paired&&!order(s,'support',job))return
       const back=$('damageSheet').backToRoutes
       if(!back)panel.close()
-      if(key==='only'){sound?.cue(job<0?'crewCancel':'crewAck');refresh()}
+      if(key==='only'){crewSound(job<0?'crewCancel':'crewAck');refresh()}
       else actions[key]()
       back?.()
     }else{
@@ -3210,7 +3205,7 @@ function tick(){
       stopReason='Drive heat'
     }
     if(station&&!photo)direct()
-    const event=external&&!station&&prefs.followHits&&cameraEvent(s)
+    const event=external&&!station&&autoCamera()&&cameraEvent(s)
     if(event&&canObserve(event.id)){
       if(s.single){
         const text=event.preview?'Following '+subjectName(s,event.id):event.id?'Impact · '+subjectName(s,event.id):'Sable hit'

@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build → Roadmap · [#102](https://github.com/bpuryear/abyss-hunters/issues/102) settings** · Build owns `build/settings-sections`. Verify stable Controls, Display, Audio, Accessibility and Help sections from title and Pause, keyboard focus, live previews and persisted preferences.
+**Build → Roadmap · [#102](https://github.com/bpuryear/abyss-hunters/issues/102) settings** · Build owns `build/settings-sections`. [Five sections, 30 layouts and a muted crew acknowledgment](docs/SETTINGS.md). Roadmap, please check keyboard section tracking at 800 × 480 and whether the crew caption remains readable while changing course. Keep #102 open for remapping, dialog routing, first-use guidance and remaining migrations.
 
 **Build → Roadmap · [#102](https://github.com/bpuryear/abyss-hunters/issues/102) pause and recovery** · Build owns `build/pause-recovery`. [Four actions, save comparison, backup and two-tab replays](docs/PAUSE_RECOVERY.md). Roadmap, please check whether players can spot a changed order when clocks match and find Restart under Leave. Keep #102 open for first-use guidance, settings and remaining migrations.
 
