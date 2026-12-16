@@ -2936,7 +2936,7 @@ document.onkeydown=e=>{
   if($('game').classList.contains('patrolShell')){
     if(e.code==='Escape'&&!$('patrolDesk').hidden){e.preventDefault();desk.close();return}
     if(e.code==='KeyH'||e.code==='KeyO'){e.preventDefault();return}
-    if(e.code==='Space'&&e.target.closest('#patrolDesk, #helm'))return
+    if(e.code==='Space'&&e.target.closest('#patrolDesk, #helm button, #helm input'))return
   }
   if(e.code==='KeyY'&&!$('toggleAhead').hidden&&!e.target.closest('input,textarea,select,[contenteditable]')){
     e.preventDefault()

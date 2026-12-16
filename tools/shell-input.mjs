@@ -1,3 +1,4 @@
+// OUT=/tmp/helm-pause node tools/shell-input.mjs --keyboard-only
 // OUT=results/shell-input node tools/shell-input.mjs
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright-core'
@@ -5,6 +6,7 @@ import {readFile,mkdir,writeFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html'),out=process.env.OUT||'results/shell-input'
 await mkdir(out,{recursive:true})
+const keyboardOnly=process.argv.includes('--keyboard-only')
 const widths=(process.env.WIDTHS||'1150,1151,1152,1280,1440,1920').split(',').map(Number)
 const {saved}=JSON.parse(await readFile('docs/evidence/core203/play/report.json')).runs[1]
 const fixtures={opening:'[99,7,0,[[0,"ocean204-2",0,"manual"]],847703655]',repair:saved}
@@ -40,6 +42,119 @@ function inspect(){
    }
  }
  return {classes:g.className,missing,blocked,overflow,clip,focus:id(f),focusVisible:visible(f),clock:q('#clock').innerText,paused:q('[data-act=pause]').classList.contains('active'),rate:q('[data-rate].active').dataset.rate,helm:['heading','speed','depth'].map(k=>+q('#'+k).value),task:q('#patrolTaskNow').innerText}
+}
+// Shared by the restore matrix and the live keyboard path. Escape leaves
+// the reading focused without leaving a Space-activated button armed.
+function readingFocus(trigger){
+ const group=trigger.closest('.dial-head')
+ const style=getComputedStyle(group)
+ const labelled=group.getAttribute('aria-labelledby')?.split(/\s+/).some(id=>document.getElementById(id)?.textContent.trim())
+ return document.activeElement===group&&group.matches(':focus-visible')&&
+   group.getAttribute('role')==='group'&&group.getAttribute('tabindex')==='-1'&&
+   !!(group.getAttribute('aria-label')?.trim()||labelled)&&
+   (parseFloat(style.outlineWidth)>0||style.boxShadow!=='none')&&trigger.getAttribute('aria-expanded')==='false'
+}
+async function liveKeyboard(){
+ const p=await browser.newPage({viewport:{width:1280,height:720}})
+ p.on('pageerror',e=>report.errors.push(e.message))
+ await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
+ const press=k=>p.keyboard.press(k)
+ const pause=p.locator('[data-act=pause]:visible')
+ const state=()=>p.evaluate(()=>{
+   const q=s=>document.querySelector(s)
+   return {clock:q('#clock').innerText,paused:!!q('[data-act=pause].active'),rate:q('[data-rate].active').dataset.rate,
+     orders:['heading','speed','depth'].map(id=>+q('#'+id).value),
+     editor:q('#helm').dataset.editor||null,focus:document.activeElement.getAttribute('role')||document.activeElement.tagName,
+     toggles:window.pauseChanges}
+ })
+ await p.goto(url)
+ await p.click('[data-act=ocean]')
+ await p.waitForSelector('#game.exterior #sea:visible')
+ const initial=await state()
+ const expected=initial.orders.slice()
+ assert.equal(initial.paused,false)
+ await p.waitForFunction(clock=>document.querySelector('#clock').innerText!==clock,initial.clock)
+ await pause.evaluate(button=>{
+   window.pauseChanges=0
+   let paused=button.classList.contains('active')
+   new MutationObserver(records=>{
+     // Count transitions even when two handlers toggle in the same task.
+     for(const record of records){
+       const before=record.oldValue?.split(/\s+/).includes('active')??false
+       if(before!==paused)window.pauseChanges++
+       paused=before
+     }
+     const now=button.classList.contains('active')
+     if(now!==paused)window.pauseChanges++
+     paused=now
+   }).observe(button,{attributes:true,attributeFilter:['class'],attributeOldValue:true})
+ })
+ report.keyboard=[]
+ for(const view of ['exterior','chart']){
+   if(view==='chart'){await press('v');await p.waitForSelector('#game:not(.exterior) #map:visible')}
+   for(const key of ['heading','speed','depth']){
+     const row={view,key,issues:[]}
+     report.keyboard.push(row)
+     const check=(ok,msg)=>{if(!ok)row.issues.push(msg)}
+     const trigger=p.locator('[data-helm-edit='+key+']')
+     const range=p.locator('#'+key)
+     const editing=()=>range.evaluate(el=>document.activeElement===el&&!!el.getClientRects().length)
+     // Start running, pause via Escape → Space, then reverse from paused.
+     for(const running of [true,false]){
+       const name=running?'pause':'resume'
+       if((await state()).paused===running)await pause.click()
+       await trigger.click()
+       assert.ok(await editing())
+       const speedEdit=view==='exterior'&&key==='speed'&&running
+       if(speedEdit){
+         await press('ArrowRight')
+         expected[1]++
+         assert.deepEqual((await state()).orders,expected)
+       }
+       await press('Space')
+       const local=await state()
+       check(local.paused!==running&&await editing(),name+' Space escaped editor')
+       await press('Escape')
+       const returned=await trigger.evaluate(readingFocus)
+       const before=await state()
+       check(returned&&!before.editor,name+' Escape focus')
+       await press('Space')
+       const after=await state()
+       if(speedEdit)await p.screenshot({path:out+'/speed-escape-space.jpg',quality:90})
+       row[name]={returned,before,after}
+       check(String(after.orders)===String(expected),'orders changed on '+name)
+       check(after.paused===running&&after.toggles===before.toggles+1,name+' toggle count')
+       check(!after.editor&&!await range.isVisible(),name+' editor reopened')
+       if(after.editor)await press('Escape')
+       if(running&&after.paused){
+         await p.waitForTimeout(2000)
+         const held=await state()
+         row.held=held
+         check(held.clock===after.clock&&held.paused&&held.toggles===after.toggles,'clock advanced while paused')
+       }
+       if(!running&&!after.paused)await p.waitForFunction(clock=>document.querySelector('#clock').innerText!==clock,after.clock)
+     }
+     if(!(await state()).paused)await pause.click()
+     await trigger.click()
+     await press('Escape')
+     const paused=await state()
+     for(const activation of ['Enter','Space']){
+       await press('Tab')
+       const same=await trigger.evaluate(el=>el===document.activeElement)
+       check(same,'Tab before '+activation+' missed trigger')
+       if(!same)break
+       await press(activation)
+       check(await editing(),activation+' did not open '+key)
+       await press('Escape')
+       check(await trigger.evaluate(readingFocus),activation+' return focus')
+     }
+     row.end=await state()
+     check(row.end.paused&&row.end.clock===paused.clock&&row.end.toggles===paused.toggles,'deliberate activation changed clock')
+     check(row.end.rate===initial.rate&&String(row.end.orders)===String(expected),'rate or order changed')
+     console.log(view,key,row.issues)
+   }
+ }
+ await p.close()
 }
 async function replay(name,save,scale){
  const p=await browser.newPage({viewport:{width:widths[0],height:720},storageState:{cookies:[],origins:[{origin:new URL(url).origin,localStorage:[{name:'abyss.single.1',value:save}]}]}})
@@ -106,7 +221,7 @@ async function replay(name,save,scale){
        edit.restored=await values()
        check(String(edit.restored)===String(expected.helm),key+' reverse edit')
        await press('Escape')
-       edit.returned=await trigger.evaluate(el=>document.activeElement===el&&el.getAttribute('aria-expanded')==='false')
+       edit.returned=await trigger.evaluate(readingFocus)
        check(edit.returned&&!await p.isVisible('#'+key),key+' close or focus')
      }
      const back=await p.evaluate(inspect)
@@ -126,10 +241,13 @@ async function replay(name,save,scale){
  await p.close()
 }
 try{
- for(const scale of [100,120])for(const [name,save] of Object.entries(fixtures))try{await replay(name,save,scale)}catch(e){console.error(e);report.errors.push(String(e))}
+ await liveKeyboard()
+ if(!keyboardOnly)for(const scale of [100,120])for(const [name,save] of Object.entries(fixtures))try{await replay(name,save,scale)}catch(e){console.error(e);report.errors.push(String(e))}
 }finally{await browser.close();await writeFile(out+'/report.json',JSON.stringify(report,null,2))}
 assert.deepEqual(report.errors,[])
-assert.equal(report.runs.length,widths.length*8)
+assert.equal(report.keyboard.length,6)
+for(const {view,key,issues} of report.keyboard)assert.deepEqual(issues,[],view+' '+key)
+assert.equal(report.runs.length,keyboardOnly?0:widths.length*8)
 for(const {id,state,issues} of report.runs){
   for(const problems of [issues,state.missing,state.blocked,state.overflow,state.clip])
     assert.deepEqual(problems,[],id)

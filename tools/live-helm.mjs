@@ -75,7 +75,7 @@ function read(){
   const active=document.activeElement
   return {clock:q('#clock').innerText,paused:!!q('[data-act=pause].active'),rate:q('[data-rate].active').dataset.rate,
     readings,orders:readings.map(r=>r.value),editors:editor.map(el=>el.id),collisions,
-    focus:active.dataset.helmEdit||active.id||active.dataset.act||active.tagName,ring:active.matches(':focus-visible'),
+    focus:active.dataset.helmEdit||active.getAttribute('aria-label')||active.id||active.dataset.act||active.tagName,ring:active.matches(':focus-visible'),
     direction:q('#lookDirection').textContent,visible:shown(q('#lookDirection')),
     hold:q('[data-act=holdView]').getAttribute('aria-pressed'),inset:shown(q('#map')),ribbon:shown(q('#viewRibbon b'))}
 }
@@ -140,7 +140,11 @@ try{
     await press('Escape')
     const closed=await state(id+'-closed')
     assert.deepEqual(closed.editors,[])
-    assert.ok(await trigger.evaluate(el=>el===document.activeElement))
+    assert.ok(await trigger.evaluate((el,baseline)=>{
+      const reading=el.closest('.dial-head')
+      return baseline?el===document.activeElement:
+        reading===document.activeElement&&reading.role==='group'&&!!reading.ariaLabel
+    },baseline))
     expect(closed.ring,id+' lacks return focus ring')
   }
   await p.click('#stationsToggle')
