@@ -40,7 +40,11 @@ try{
   console.log(name,row)
   await p.screenshot({path:root+name+'.jpg',quality:85})
   }
-  const wait=t=>p.waitForFunction(t=>+document.querySelector('#clock').innerText.slice(3,5)>=t,t,{timeout:45000})
+  const seconds=time=>60*Number(time.slice(0,2))+Number(time.slice(3,5))
+  const wait=t=>p.waitForFunction(t=>{
+    const [m,s]=document.querySelector('#clock').innerText.slice(0,5).split(':').map(Number)
+    return m*60+s>=t
+  },t,{timeout:45000})
   async function view(exterior){
     await p.click(exterior?'[data-act=external]':'[data-act=chart]')
     await p.waitForSelector(exterior?'#game.exterior #sea:visible':'#game:not(.exterior) #map:visible')
@@ -60,12 +64,12 @@ try{
   await snap('turn')
   await view(false)
   await snap('chart')
-  const afterChart=Number((await p.innerText('#clock')).slice(3,5))
+  const afterChart=seconds(await p.innerText('#clock'))
   await wait(afterChart+2)
   await view(true)
   await snap('back')
-  const back=Number((await p.innerText('#clock')).slice(3,5))
-  await wait(back+3)
+  const back=seconds(await p.innerText('#clock'))
+  await wait(Math.max(15,back+3))
   await p.click('[data-act=pause]')
   await p.mouse.move(1,1)
   await snap('paused')
@@ -82,7 +86,7 @@ try{
   assert.ok(ticks.length>=9)
   assert.ok(rows.every(r=>r.speed==='9 kn'&&r.depth==='38 m'&&r.rate==='1×'))
   for(const [i,row] of ticks.entries()){
-    assert.equal(row.time,'00:'+String(i).padStart(2,'0'))
+    assert.equal(seconds(row.time),i)
     if(i)assert.ok(heading(row)>heading(ticks[i-1])&&heading(row)-heading(ticks[i-1])<=2.001&&row.turn==='Turning right',JSON.stringify(row))
   }
   assert.deepEqual(log.shots.map(r=>r.exterior),[true,true,false,true,true,true])
