@@ -1,0 +1,173 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "12135d4af93bc790990fa2d6fbbd35b2335ffc6a9d45a6b1aacbffa034743fe5",
+  "runs": [
+    {
+      "seed": 1987,
+      "terrain": "Norwegian Sea",
+      "hull": "1987 Trafalgar",
+      "level": "clean",
+      "journal": "[103,1987,160,[[0,\"ocean207-2\",0,\"manual\"],[0,\"depth\",220],[72,\"depth\",38]],31905979]",
+      "marks": [],
+      "chart": {
+        "clock": "02:40 / 120:00",
+        "depth": "38 m",
+        "helm": "Under keel 84 m\nLimit 165 m\nStress 0%",
+        "paused": true
+      }
+    },
+    {
+      "seed": 1987,
+      "terrain": "Norwegian Sea",
+      "hull": "1987 Trafalgar",
+      "level": "light",
+      "journal": "[103,1987,160,[[0,\"ocean207-2\",0,\"manual\"],[0,\"depth\",220],[74,\"depth\",38]],3584249961]",
+      "marks": [
+        {
+          "bay": 0,
+          "time": 73,
+          "severity": 0.29633973754276755,
+          "previous": 0.04886106303616795,
+          "changed": 74
+        }
+      ],
+      "chart": {
+        "clock": "02:40 / 120:00",
+        "depth": "38 m",
+        "helm": "Under keel 84 m\nLimit 164 m\nStress 0%",
+        "paused": true
+      }
+    },
+    {
+      "seed": 1987,
+      "terrain": "Norwegian Sea",
+      "hull": "1987 Trafalgar",
+      "level": "medium",
+      "journal": "[103,1987,160,[[0,\"ocean207-2\",0,\"manual\"],[0,\"depth\",220],[75,\"depth\",38]],3289542562]",
+      "marks": [
+        {
+          "bay": 0,
+          "time": 73,
+          "severity": 0.5438101209425431,
+          "previous": 0.29633973754276755,
+          "changed": 75
+        }
+      ],
+      "chart": {
+        "clock": "02:40 / 120:00",
+        "depth": "38 m",
+        "helm": "Under keel 84 m\nLimit 164 m\nStress 0%",
+        "paused": true
+      }
+    },
+    {
+      "seed": 1987,
+      "terrain": "Norwegian Sea",
+      "hull": "1987 Trafalgar",
+      "level": "heavy",
+      "journal": "[103,1987,160,[[0,\"ocean207-2\",0,\"manual\"],[0,\"depth\",220],[77,\"depth\",38]],4007365536]",
+      "marks": [
+        {
+          "bay": 0,
+          "time": 73,
+          "severity": 1,
+          "previous": 0.7912722122739761,
+          "changed": 77
+        }
+      ],
+      "chart": {
+        "clock": "02:40 / 120:00",
+        "depth": "38 m",
+        "helm": "Under keel 84 m\nLimit 163 m\nStress 0%",
+        "paused": true
+      }
+    },
+    {
+      "seed": 1943,
+      "terrain": "North Atlantic",
+      "hull": "1987 Trafalgar",
+      "level": "clean",
+      "journal": "[101,1943,160,[[0,\"ocean207-0\",0,\"manual\"],[0,\"depth\",220],[45,\"depth\",38]],358416301]",
+      "marks": [],
+      "chart": {
+        "clock": "02:40 / 120:00",
+        "depth": "38 m",
+        "helm": "Under keel 42 m\nLimit 165 m\nStress 0%",
+        "paused": true
+      }
+    },
+    {
+      "seed": 1943,
+      "terrain": "North Atlantic",
+      "hull": "1987 Trafalgar",
+      "level": "light",
+      "journal": "[101,1943,160,[[0,\"ocean207-0\",0,\"manual\"],[0,\"depth\",220],[46,\"depth\",38]],3735365044]",
+      "marks": [
+        {
+          "bay": 2,
+          "time": 46,
+          "severity": 0.28240463123865783,
+          "previous": 0,
+          "changed": 46
+        }
+      ],
+      "chart": {
+        "clock": "02:40 / 120:00",
+        "depth": "38 m",
+        "helm": "Under keel 42 m\nLimit 164 m\nStress 0%",
+        "paused": true
+      }
+    },
+    {
+      "seed": 1943,
+      "terrain": "North Atlantic",
+      "hull": "1987 Trafalgar",
+      "level": "medium",
+      "journal": "[101,1943,160,[[0,\"ocean207-0\",0,\"manual\"],[0,\"depth\",220],[47,\"depth\",38]],3700558235]",
+      "marks": [
+        {
+          "bay": 2,
+          "time": 46,
+          "severity": 0.5662147847744117,
+          "previous": 0.28240463123865783,
+          "changed": 47
+        }
+      ],
+      "chart": {
+        "clock": "02:40 / 120:00",
+        "depth": "38 m",
+        "helm": "Under keel 42 m\nLimit 164 m\nStress 0%",
+        "paused": true
+      }
+    },
+    {
+      "seed": 1943,
+      "terrain": "North Atlantic",
+      "hull": "1987 Trafalgar",
+      "level": "heavy",
+      "journal": "[101,1943,160,[[0,\"ocean207-0\",0,\"manual\"],[0,\"depth\",220],[49,\"depth\",38]],1366781345]",
+      "marks": [
+        {
+          "bay": 2,
+          "time": 46,
+          "severity": 1,
+          "previous": 0.8499989924720754,
+          "changed": 49
+        }
+      ],
+      "chart": {
+        "clock": "02:40 / 120:00",
+        "depth": "38 m",
+        "helm": "Under keel 42 m\nLimit 163 m\nStress 0%",
+        "paused": true
+      }
+    }
+  ],
+  "errors": [],
+  "bytes": 2129343,
+  "passed": true
+}

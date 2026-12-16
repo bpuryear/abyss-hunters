@@ -14,10 +14,21 @@ const wear=`
       float grain=yardNoise(st*vec2(.62,5.7)+.35*coating);
       float chips=yardNoise(st*vec2(.75,2.4));
       float worn=1.-smoothstep(.55,1.39,abs(arc-.12)+.34*(chips-.5));
+      // Keep a tapered scuff inside the silhouette. Long strokes survive
+      // at patrol distance, chipped edges show through in the close view.
+      float stroke=abs(arc)-.77-.055*p.x-.09*(chips-.5);
+      float width=.062+.18*strength;
+      float shoulder=1.-smoothstep(width,width+.085,abs(stroke));
+      float along=min(d.x,min(d.y,d.z));
+      float contact=smoothstep(0.,.08,strength)*
+        (1.-smoothstep(.018,.069,along-.11*strength));
       float cut=worn*pow(strength,.31)*(.38+.62*chips)+.49*grain+.12*flecks;
       float edge=smoothstep(.57,.73,cut)*smoothstep(0.,.11,worn*strength*3.);
       vec3 exposed=mix(vec3(.094,.048,.024),vec3(.48,.50,.47),smoothstep(.61,.91,cut));
-      diffuseColor.rgb=mix(diffuseColor.rgb,exposed,edge);
+      float ridge=shoulder*contact*smoothstep(.28,.66,grain+.26*chips);
+      vec3 scuff=mix(vec3(.18,.105,.063),vec3(.63,.66,.62),smoothstep(.24,.76,grain));
+      vec3 paint=mix(diffuseColor.rgb,exposed,edge);
+      diffuseColor.rgb=mix(paint,scuff,ridge*(.52+.42*strength));
     }
   }
 `
