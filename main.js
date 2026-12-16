@@ -2263,6 +2263,8 @@ function singleOrders(){
       canVolunteer(s)?'Morrow needs weather at Linden Roads. Volunteer in Orders or continue free patrol. Start by 06:19 UTC. Remain within 500 m at 4 kn or less for 60 continuous seconds. The report goes out automatically and earns one assist. Morrow then sails at 06:25 and West closes 06:37–06:39 UTC.':
       surveyWindowOpen(s)?surveyBlocker(s)+' Continue free patrol or return to port.':
       !f?(!p?'Explore '+(s.battle.career.linden?'Linden Roads':'West Sound')+'. North Haven remains closed by the storm.':
+      p.maxSpeed?(p.at?'Weather recorder aboard. Return to port for delivery.':s.time>=p.due?'Recorder signal lost. Continue patrol or return to port.':
+      'Recover the weather recorder by 06:18 UTC. Slow to 2 kn or less within 300 m of the marker, then return to port.'):
       p.at?p.cargo+' aboard. Return to port for delivery.':s.time>=p.due?'Transfer missed. Continue at sea or return to port.':
       (p.name==='Lark'?'Lark sailed on time. Meet her moving east for island mail by 06:15 UTC.':'Collect supplies at West Pier by 06:20 UTC.')+' Enter the marked 400 m circle.'):
       f.responder==='Sable'?'Passengers aboard.':f.responder==='Lark'?'Lark covered the ferry.':f.responder?'No relief available.':(s.battle.career.mission==='free'?'Optional · ':'')+'Morrow needs help at Linden Roads. Enter the marked 400 m circle by 06:15 UTC. '+(s.battle.career.reliefAvailable?'Otherwise Lark may cover the ferry.':'Lark is unavailable. No relief vessel can take over.')

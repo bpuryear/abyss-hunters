@@ -1,4 +1,4 @@
-import {eastReserved,westReserved,morrowPosition,canVolunteer,surveySite} from './captain-calendar.js'
+import {utc,eastReserved,westReserved,morrowPosition,canVolunteer,surveySite} from './captain-calendar.js'
 import {covered} from './scene-bounds.js'
 import {passLabel} from './chart-measure.js'
 import {manualOrders,waypointControls} from './helm-action.js'
@@ -915,7 +915,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       if(layout){
         reserve(u,v,Math.min(62,r)+4)
         const name=career?.survey?'LINDEN':pickup?pickup.name.toUpperCase():'MORROW'
-        const caption=optional?'LINDEN · OPTIONAL':name+(career?.survey?' · SURVEY':collecting?' · PICKUP':'')+(transfer.due===900?' · 06:15 UTC':' · 06:20 UTC')
+        const caption=optional?'LINDEN · OPTIONAL':name+(career?.survey?' · SURVEY':collecting?' · PICKUP':'')+' · '+utc(transfer.due)+' UTC'
         note(0,u,v,caption,small,color,{gap:r+10,start:r,required:optional||!!collecting})
       }
     }

@@ -1,18 +1,25 @@
-import {ferryDue,campaignSeeds,patrolArea,pickupDue,reliefScheduled,surveySite} from './captain-calendar.js'
+import {recorderSite,ferryDue,campaignSeeds,patrolArea,pickupDue,reliefScheduled,surveySite} from './captain-calendar.js'
 import {startEncounter} from './planner.js'
 import {switchRoute} from './traffic.js'
 
 export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=false,linden=false){
   if(!campaignSeeds.includes(seed))throw Error('Unknown campaign seed')
-  if(!['ferry','free','onward','replacement','survey','explore'].includes(mission))throw Error('Unknown patrol')
+  if(!['ferry','free','onward','replacement','survey','explore','recovery'].includes(mission))throw Error('Unknown patrol')
   const s=startEncounter(seed,false,0,true,'ocean207-2','manual')
   const b=s.battle
   b.wake.automatic=true
   b.assigned='patrol'
   s.deadline=86400
   if(linden&&!['free','explore'].includes(mission))throw Error('Area requires free patrol')
-  if(!linden&&['free','replacement','explore'].includes(mission))switchRoute(s)
+  if(!linden&&['free','replacement','explore','recovery'].includes(mission))switchRoute(s)
   const service=morrowWindow?{morrowWindow:true}:{}
+  if(mission==='recovery'){
+    if(seed!==10)throw Error('No recorder on this route')
+    b.rival=recorderSite.name
+    b.career={mission,pickup:{...recorderSite}}
+    b.assignmentDue=recorderSite.due
+    return s
+  }
   if(mission==='survey'){
     if(seed!==8)throw Error('No survey request')
     b.rival='Linden Roads'

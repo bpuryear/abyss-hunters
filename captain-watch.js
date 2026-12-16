@@ -38,10 +38,12 @@ export function advanceCareer(s){
     const p=c.pickup
     if(!p||p.at||s.time>p.due)return
     if(c.mission==='onward')p.x=500+s.time
-    if(Math.hypot(s.x-p.x,s.y-p.y)<=p.radius){
+    if(Math.hypot(s.x-p.x,s.y-p.y)<=p.radius&&(!p.maxSpeed||s.speed<=p.maxSpeed)){
       p.at=s.time
+      if(p.maxSpeed)return 'Weather recorder aboard. Return to port for delivery.'
       return p.cargo+' aboard from '+p.name+'. Return to port.'
     }
+    if(s.time===p.due&&p.maxSpeed)return 'Recorder signal lost. Continue at sea or return to port.'
     if(s.time===p.due)return p.name+' transfer window closed. Continue at sea or return to port.'
     return
   }
@@ -78,9 +80,14 @@ export function careerTask(s){
         deadline:'Within 500 m · ≤4 kn · '+clock(due-s.time)+' left'}
     }
     const p=c.pickup
+    if(p?.maxSpeed&&!p.at&&s.time<p.due){
+      const d=Math.ceil(Math.hypot(s.x-p.x,s.y-p.y))
+      return {task:d>p.radius?'Recorder · '+d+' m':'Slow to '+p.maxSpeed+' kn or less',
+        deadline:'Within '+p.radius+' m · ≤'+p.maxSpeed+' kn · '+clock(p.due-s.time)+' left'}
+    }
     if(p&&!p.at&&s.time<p.due)return {task:'Reach '+p.name+' · '+Math.ceil(Math.hypot(s.x-p.x,s.y-p.y))+' m',
       deadline:'Within 400 m · '+clock(p.due-s.time)+' left'}
-    return {task:p?(p.at?p.cargo+' aboard':'Transfer missed'):'Free patrol · '+patrolArea(c),
+    return {task:p?(p.at?p.cargo+' aboard':p.maxSpeed?'Recorder signal lost':'Transfer missed'):'Free patrol · '+patrolArea(c),
       deadline:'Return via '+s.goal.name+' · '+s.goal.hold+' s'}
   }
   const distance=Math.ceil(Math.hypot(s.x-f.x,s.y-f.y))

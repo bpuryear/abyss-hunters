@@ -5,7 +5,7 @@ import {captainForm,patrolBoard,secondBoard} from './captain-ui.js'
 import {careerTask} from './captain-watch.js'
 import {startCareerPatrol} from './captain-patrol.js'
 
-const assignment=c=>({ferry:'Ferry request',onward:'Island mail',replacement:'Pier supplies',survey:'Weather survey'})[c.mission]??'Free patrol'
+const assignment=c=>({ferry:'Ferry request',onward:'Island mail',replacement:'Pier supplies',recovery:'Recorder recovery',survey:'Weather survey'})[c.mission]??'Free patrol'
 const date=(c,elapsed)=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',
   hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'UTC'}).format(Date.parse(c.departure)+1000*elapsed).replace(',',' ·')+' UTC'
 function escapeName(name){
@@ -38,7 +38,7 @@ export function campaignHint({career,loss,ended,inPort,replay}){
   // with the assignment so the route warning never hides what is aboard.
   const {pickup}=state.battle.career
   const resolved=pickup&&(pickup.at!=null||state.time>=pickup.due)
-  if(resolved)summary[2]=status+(pickup.at!=null?' aboard':' · Transfer missed')
+  if(resolved)summary[2]=pickup.maxSpeed?(pickup.at?'Weather recorder aboard':'Recorder signal lost'):status+(pickup.at!=null?' aboard':' · Transfer missed')
   if(task===state.goal.name+' closed')watch.push('Closed')
   else if(task.startsWith(status+' · '))summary[2]=task
   else if(!resolved&&task!==status)watch.push(task)
@@ -189,6 +189,7 @@ export function captainFlow(show,launch,button,home){
     const delivery=second&&(second.volunteeredAt?
       (second.reportedAt?'Free patrol assist · Weather report sent to Morrow.':'Free patrol · No weather report sent.'):
       captain.mission==='survey'?(second.reportedAt?'Weather report sent to Morrow.':'No weather report sent.'):
+      captain.mission==='recovery'?(second.collectedAt?'Weather recorder delivered.':'Returned without the weather recorder.'):
       second.collectedAt?assignment(captain)+' delivered.':captain.mission==='explore'?(captain.events.includes(lindenSecond)?'Linden Roads':'West Sound')+' patrol complete.':'Returned without cargo.')
     const storm=first.time>=1200||second?'18 June · 06:20 UTC · Storm closed North Haven through Thursday.':'Storm forecast for North Haven at 06:20 UTC.'
     show('HMS Sable · Patrol '+(second?2:1),
