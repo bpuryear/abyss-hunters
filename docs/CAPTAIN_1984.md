@@ -384,3 +384,17 @@ Run `BUILD=dist/Abyss.html OUT=results/mail node tools/captain-preview.mjs --car
 Two independent Astra readers each saw one title capture at 06:30 without the other history. Both identified the pickup outcome and West. The reader with mail questioned the timer units and pause behavior. The other could not tell whether a missed transfer could be retried. Neither explicitly described the delivery credit on return. Roadmap still needs to test that inference with players.
 
 Eight of 16 baseline swaps left identical previews during closure. [Revised results](evidence/cargo-preview/after.json) distinguished all 16. Each preview fit two lines and retained keyboard focus. Raw saves and restored clock, pause, helm, exit, task and Briefing matched across both builds.
+
+## Command review
+
+[#9](https://github.com/bpuryear/abyss-hunters/issues/9) asks which patrols count toward consideration for another command. In port open **Service record → Command review**. At ceasefire use **Command review** directly. Back returns focus to the same button. A separate view keeps the patrol totals in place and lets the player check the decision against both dated entries.
+
+This is a provisional rule for the fictional 1984 campaign. One completed assignment or free patrol assist qualifies the captain for consideration. The review uses only credited entries in the loaded record. Picking up cargo without delivering it earns no delivery credit. The review shows the checkpoint's UTC date. No other Royal Navy player command is available anywhere in this campaign. There is no vacancy schedule, promotion or transfer yet.
+
+Compare [the free patrol assist](evidence/command-review/1440-C-ending-command.jpg) with [two missed assignments](evidence/command-review/1440-D-ending-command.jpg) at the same ceasefire. In [case B](evidence/command-review/1920-B-ending-command.jpg), the passenger assignment qualifies and the undelivered mail does not. Compare [case A after delivery](evidence/command-review/1440-A-second-command.jpg) with [the restored first return](evidence/command-review/1440-A-restored-command.jpg).
+
+An independent Astra reader correctly identified C's assist, D's missed assignments and the lack of openings in both. They read the initial “Not yet eligible” as a possible further chance. Final reviews now say when the campaign ended and how to sail again. The revised wording still needs independent player testing.
+
+After building the offline game run `BUILD=dist/Abyss.html OUT=results/command-review node tools/captain-ledger.mjs`. Use the same runner with the HTML from 3576173 and `--baseline` for comparison. [Baseline](evidence/command-review/before.json) and [revised](evidence/command-review/after.json) include the saved histories, interface text, focus and overflow checks at 1440×900 (120%) and 1920×1080 (100%).
+
+All 34 paired views retained the same journals, totals, patrol entries, command time, initial focus and port text. All 34 revised reviews returned focus to Command review with unchanged records and no detected overflow. A second Astra reader saw the revised D screen alone and correctly explained both ineligibility and New campaign. They could not see the intervening Title screen control from that view. The browser test exercised Back to ceasefire, Title screen and New campaign.
