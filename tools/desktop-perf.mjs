@@ -13,9 +13,11 @@ import {platform,release,arch,cpus,totalmem} from 'node:os'
 import {chromium} from 'playwright-core'
 
 const string={type:'string'},flag={type:'boolean'}
-const {values:opt}=parseArgs({options:{smoke:flag,hardware:flag,target:flag,view:string,quality:string,build:string,chrome:string,out:string,warmup:string,seconds:string}})
+const {values:opt}=parseArgs({options:{smoke:flag,hideHud:flag,capture:string,hardware:flag,target:flag,view:string,quality:string,build:string,chrome:string,out:string,warmup:string,seconds:string}})
 assert.equal([opt.smoke,opt.hardware,opt.target].filter(Boolean).length,1,'Choose exactly one of --smoke, --hardware or --target')
 const mode=opt.smoke?'smoke':opt.target?'target':'hardware'
+const hud=opt.hideHud?'hidden':'visible'
+assert.ok(!(opt.target&&opt.hideHud),'Target certification requires the visible HUD. Use --hardware for hidden comparisons.')
 const quality=opt.quality??'high'
 assert.ok(quality==='high'||(opt.smoke&&quality==='economy'),'Use high quality or economy for --smoke only')
 const view=opt.view??(opt.smoke?'chart':'external')
@@ -53,8 +55,9 @@ try{
   await page.selectOption('#quality',quality)
   assert.equal(await page.inputValue('#quality'),quality)
   await act('close').click()
+  await page.click('#newPatrol')
   const ocean=act('ocean')
-  assert.match(await ocean.innerText(),/Open ocean/i)
+  assert.match(await ocean.innerText(),/Quick/i)
   await ocean.evaluate(button=>{
     button.click()
     document.querySelector('[data-act=pause]').click()
@@ -70,8 +73,38 @@ try{
   if(!opt.smoke)assert.doesNotMatch(renderer,/swiftshader|llvmpipe|softpipe|software|basic render|lavapipe|warp/i,'Software renderer rejected')
   if(opt.target)assert.match(renderer,/Apple M2\b/)
   if(view==='chart')await act('chart').click()
-  await page.waitForSelector('[data-act='+view+'].active')
+  await page.waitForSelector('[data-act='+view+'].active',{state:'attached'})
+  const chart=view==='chart'
+  await page.waitForSelector(chart?'#map':'#sea',{state:'visible'})
+  await page.waitForSelector(chart?'#sea':'#map',{state:'hidden'})
+  await page.mouse.move(1,1)
+  await page.evaluate(()=>document.fonts.ready.then(()=>true))
   const loadMs=Date.now()-launch
+  // Suppress paint only. The shell, chart exclusions, event handlers and
+  // simulation continue to run. Photo mode would change the camera framing.
+  const snapshot=()=>page.evaluate(()=>{
+    const el=id=>document.getElementById(id)
+    const canvas=el('game').classList.contains('exterior')?el('sea'):el('map')
+    const r=canvas.getBoundingClientRect()
+    return {view:canvas.id,rect:[r.x,r.y,r.width,r.height],buffer:[canvas.width,canvas.height],
+      clock:el('clock').innerText,task:el('patrolTaskNow').innerText,
+      helm:['heading','speed','depth'].map(id=>el(id).value),
+      quality:JSON.parse(localStorage.getItem('options')).quality}
+  })
+  const startState=await snapshot()
+  assert.equal(startState.clock,'00:00')
+  assert.equal(startState.view,view==='chart'?'map':'sea')
+  assert.equal(startState.quality,quality)
+  assert.ok(startState.task)
+  if(opt.hideHud){
+    await page.addStyleTag({content:`
+      #game > :not(#stage), #game #top > *, #game #stage > :not(#map,#sea){
+        opacity:0!important
+      }`})
+  }
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))))
+  assert.deepEqual(await snapshot(),startState)
+  if(opt.capture)await page.screenshot({path:opt.capture,quality:88,type:'jpeg'})
   const trial=await page.evaluate(async ({warmup,seconds,view})=>{
     const canvas=document.querySelector('#sea'),gl=canvas.getContext('webgl2')
     const pause=document.querySelector('[data-act=pause]'),clock=document.querySelector('#clock')
@@ -118,11 +151,12 @@ try{
   const percentile=p=>sorted[Math.ceil(p*gaps.length)-1]
   const summary={callbacks:gaps.length,meanFPS:1000*gaps.length/elapsedMs,worstRollingFPS,worstStartMs,
     p50Ms:percentile(.5),p95Ms:percentile(.95),p99Ms:percentile(.99),worstMs:sorted.at(-1),
+    over50ms:gaps.filter(t=>t>50).length,over100ms:gaps.filter(t=>t>100).length,
     overBudget:gaps.filter(t=>t>1000/30).length}
-  const report={mode,view,scenario:'Open ocean',quality,viewport,warmupSeconds:warmup,sampleSeconds:seconds,
+  const report={mode,view,hud,startState,scenario:'Open ocean',quality,viewport,warmupSeconds:warmup,sampleSeconds:seconds,
     started:new Date(launch).toISOString(),loadMs,build,sha256:createHash('sha256').update(body).digest('hex'),
     machine,renderer,executablePath,args,browser:browser.version(),summary,...trial}
-  const path=opt.out??'desktop-'+mode+'-'+view+(quality==='high'?'':'-'+quality)+'.json'
+  const path=opt.out??'desktop-'+mode+'-'+view+(opt.hideHud?'-hidden':'')+(quality==='high'?'':'-'+quality)+'.json'
   await writeFile(path,JSON.stringify(report)+'\n')
   console.log(path,mode,view,quality,renderer,summary)
   if(opt.target)assert.ok(worstRollingFPS>=30,'Below 30 FPS in at least one rolling second')

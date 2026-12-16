@@ -1,0 +1,75 @@
+{
+  "samples": [
+    {
+      "over50ms": 20,
+      "over100ms": 20,
+      "p50": 516.6000000000058,
+      "p99": 1116.5999999999985,
+      "worstRollingFPS": 0,
+      "id": "visible1",
+      "callbacks": 22,
+      "wallSeconds": 12.349499999999995,
+      "simulationSeconds": 12,
+      "withinOneTick": true,
+      "mean": 1.7814486416454112,
+      "p95": 1033.4000000000015,
+      "worst": 1116.5999999999985
+    },
+    {
+      "over50ms": 18,
+      "over100ms": 18,
+      "p50": 666.6999999999971,
+      "p99": 1733.300000000003,
+      "worstRollingFPS": 0,
+      "id": "hidden1",
+      "callbacks": 19,
+      "wallSeconds": 12.616200000000005,
+      "simulationSeconds": 12,
+      "withinOneTick": true,
+      "mean": 1.5060002219368742,
+      "p95": 1733.300000000003,
+      "worst": 1733.300000000003
+    },
+    {
+      "over50ms": 24,
+      "over100ms": 24,
+      "p50": 499.90000000000146,
+      "p99": 1016.6000000000058,
+      "worstRollingFPS": 0,
+      "id": "hidden2",
+      "callbacks": 25,
+      "wallSeconds": 12.482799999999996,
+      "simulationSeconds": 13,
+      "withinOneTick": true,
+      "mean": 2.002755791969751,
+      "p95": 933.2999999999993,
+      "worst": 1016.6000000000058
+    },
+    {
+      "over50ms": 19,
+      "over100ms": 19,
+      "p50": 500,
+      "p99": 1050,
+      "worstRollingFPS": 0,
+      "id": "visible2",
+      "callbacks": 23,
+      "wallSeconds": 12.449599999999998,
+      "simulationSeconds": 13,
+      "withinOneTick": true,
+      "mean": 1.8474489140213342,
+      "p95": 999.9000000000015,
+      "worst": 1050
+    }
+  ],
+  "pairChanges": [
+    {
+      "callbackChangePct": -15.462046632684434,
+      "p95ChangeMs": 699.9000000000015
+    },
+    {
+      "excluded": "Different game clock windows"
+    }
+  ],
+  "withinOneTick": true,
+  "equalClockWindows": false
+}
