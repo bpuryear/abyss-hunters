@@ -196,3 +196,21 @@ test('desk labels the camera independently of roster selection',()=>{
   assert.equal(get('shotEvent').textContent,'View · Sable')
   assert.equal(s.battle.selected,'C05')
 })
+
+test('Incident, view and clock stay readable without automatic camera changes',()=>{
+  const s=single()
+  until(s,75)
+  const before=structuredClone(s)
+  const elements={}
+  const get=id=>elements[id]??={setAttribute(k,v){this[k]=String(v)}}
+  for(const [auto,reduced] of [[true,false],[true,true],[false,true],[false,false]]){
+    renderWatch(s,get,get,auto,null,reduced)
+    assert.equal(get('shotTitle').textContent,'Sable hit')
+    assert.equal(get('shotTime').textContent,'01:15')
+    assert.equal(get('shotEvent').textContent,'View · Sable')
+    assert.equal(get('director').disabled,reduced)
+    assert.equal(get('director')['aria-pressed'],String(auto&&!reduced))
+    if(reduced)assert.match(get('director').textContent,/Reduced motion/)
+  }
+  assert.deepEqual(s,before)
+})
