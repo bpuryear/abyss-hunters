@@ -1,5 +1,5 @@
 import {resumeBrief} from './resume-brief.js'
-import {measureTool,travelTime} from './chart-measure.js'
+import {distanceLabel,measureTool,travelTime} from './chart-measure.js'
 import {liveForecast} from './live-forecast.js'
 import {arrivalStatus,exitDistance} from './arrival-status.js'
 import {depthNotice} from './depth-notice.js'
@@ -614,32 +614,37 @@ function endMeasure(){
 }
 const chartMeasure={
   get active(){return measuring},
+  get picking(){return measuring&&ruler.active&&ruler.points.length===1},
   label:'',
   place(point){
     if(!ruler.active)ruler.start()
     ruler.place(point)
     refresh()
   },
-  display(local){
+  display(local,cursor){
     const allowed=local&&!external&&!!s?.battle?.reports166
     if(!allowed)endMeasure()
     const button=act('measure')
     const length=$('measureLength')
     const duration=$('measureTime')
-    const metres=allowed&&ruler.metres
+    const [start]=ruler.points
+    const preview=allowed&&this.picking&&cursor&&(start.x!==cursor.x||start.y!==cursor.y)
+    const points=preview?[start,cursor]:ruler.points
+    const metres=preview?Math.hypot(cursor.x-start.x,cursor.y-start.y):allowed&&ruler.metres
+    const reading=preview?distanceLabel(metres):ruler.label
     const pace=metres?travelTime(metres,helmMotion(s).groundSpeed):''
-    this.label=pace?ruler.label+' · '+pace.split('\n',1)[0]:ruler.label
+    this.label=pace?reading+' · '+pace.split('\n',1)[0]+(pace.startsWith('≈')?' at steady speed':''):reading
     if(duration.hidden!==!pace)duration.hidden=!pace
     if(duration.textContent!==pace)duration.textContent=pace
-    if(button.hidden===!allowed&&button.getAttribute('aria-pressed')===String(measuring)&&length.textContent===ruler.label)return allowed?ruler.points:null
+    if(button.hidden===!allowed&&button.getAttribute('aria-pressed')===String(measuring)&&length.textContent===reading)return allowed?points:null
     button.hidden=!allowed
     button.setAttribute('aria-pressed',String(measuring))
     button.textContent=measuring?'Done':'Measure'
     button.title=measuring?'End measurement mode (Esc)':'Measure between two chart points without steering'
     length.hidden=!allowed||!ruler.label
-    if(length.textContent!==ruler.label)length.textContent=ruler.label
+    if(length.textContent!==reading)length.textContent=reading
     act('clearMeasure').hidden=!allowed||!ruler.points.length
-    return allowed?ruler.points:null
+    return allowed?points:null
   }
 }
 const pairButton=act('pair')
@@ -1815,7 +1820,7 @@ ${s.battle.civilianCrossing?'<p>'+(s.battle.ocean110?'Open ocean · Fjord may le
 <p>Compare exits pauses the clock. Press Esc to keep your orders. Switching exits resets the timer.</p>
 ${s.battle.relief164===undefined?'':'<p>Press Y for the depth forecast. Hover along the profile to see the matching position on the chart. Hover over the forecast line to read the depth and clearance there. The arrow keys step one second when the profile has focus.</p>'}
 <p>Click an empty spot on the local chart to steer. While paused, the click previews a heading. Enter confirms it and Escape cancels. Click the regional overview to return to the local chart. The helm instruments always issue orders directly.</p>
-${s.battle.reports166?'<p>On the local chart, Measure shows the distance between two points and how long that distance takes at your current speed over ground. The estimate ignores turns and obstacles. Click again to start a new line. Done or Esc returns to steering and keeps the last complete line. Clear removes it. Save battle keeps the last completed line.</p><p>Selecting an exit changes the objective. Heading, speed and depth stay as ordered.</p>':'<p>On Chart, Add waypoint plots W1 before your return exit. In Open ocean, choose a speed row to preview the turn, exit timer and first cooldown. Confirm to order the route and speed together. Escape keeps your orders. New waypoints default to at least 16 kn. Choose Brake at W1 to release Auto helm and slow to rest on arrival or after passing wide. The preview shows your predicted stop time and distance from W1. Order speed again to resume. The helm turns for the exit when close to W1 or after a missed turn. W1 shows time until the turn. ETA gives projected circle entry on the battle clock under current conditions. Direct skips W1. Manual heading or switching exits clears it.</p>'}
+${s.battle.reports166?'<p>On the local chart, Measure shows the distance between two points and how long that distance takes at your current speed over ground. Click A and move the pointer to preview B. The steady speed estimate ignores turns and obstacles. The second line shows how close the forecast track brings Sable to B during the time shown. Click to fix B. Click again to start a new line. Done or Esc returns to steering and keeps the last complete line. Clear removes it. Save battle keeps the last completed line.</p><p>Selecting an exit changes the objective. Heading, speed and depth stay as ordered.</p>':'<p>On Chart, Add waypoint plots W1 before your return exit. In Open ocean, choose a speed row to preview the turn, exit timer and first cooldown. Confirm to order the route and speed together. Escape keeps your orders. New waypoints default to at least 16 kn. Choose Brake at W1 to release Auto helm and slow to rest on arrival or after passing wide. The preview shows your predicted stop time and distance from W1. Order speed again to resume. The helm turns for the exit when close to W1 or after a missed turn. W1 shows time until the turn. ETA gives projected circle entry on the battle clock under current conditions. Direct skips W1. Manual heading or switching exits clears it.</p>'}
 <p>Tern can move to hold one return circle. An amber ring marks its approach. A red cross resets your hold. Exit times use the battle clock. The diamond marks your selected route.</p>
 </details>
 <details><summary>Camera controls</summary>
