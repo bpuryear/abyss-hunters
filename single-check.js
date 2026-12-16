@@ -131,14 +131,14 @@ export function decodeBattle(raw,mission,larkSailing=false,morrowWindow=false,li
     if(['slot','exchange'].includes(brief)&&(code%2||helm==='manual'))return null
     const patrol=version>=47
     if(mission!==undefined){
-      if(!['ferry','free','onward','replacement','survey','explore'].includes(mission)||storedVersion!==103||!campaignSeeds.includes(seed)||code!==0||helm!=='manual'||time>=replayLimit(mission))return null
+      if(!['ferry','free','onward','replacement','survey','explore','recovery'].includes(mission)||storedVersion!==103||!campaignSeeds.includes(seed)||code!==0||helm!=='manual'||time>=replayLimit(mission))return null
     }else if(patrol&&(!automatic||helm!=='manual'||time>=7200))return null
     const ordinary=version>=20
     if(ordinary&&isWatch(seed))return null
     const state=mission?startCareerPatrol(mission,larkSailing,seed,morrowWindow,linden):startEncounter(seed,!!(code%2),Math.floor(code/2),planned,offshore,helm)
     // A pre-accord journal already beyond the ending keeps the old return rules.
     if(mission&&!state.battle.career.ferry&&time>=ceasefireAt){
-      if(mission==='survey')return null
+      if(mission==='survey'||mission==='recovery')return null
       state.battle.career.legacy=true
     }
     if(patrol&&state.battle.patrol204!==true)return null

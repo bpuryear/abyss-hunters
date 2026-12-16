@@ -1,5 +1,5 @@
 import {encodeBattle,decodeBattle} from './single-check.js'
-import {afterFerryDeadline,ferryInPort,ferryDue,reliefResponder,atLinden,lindenFirst,lindenSecond,campaignSeeds,inYardAtDeparture,pickupDue,ceasefireAt,missedDeparture,nextMorning,replayLimit,morrowWindow,reliefScheduled,surveyOffered,surveySeconds,surveySite,volunteerFrom,volunteerUntil} from './captain-calendar.js'
+import {recorderWindow,recoveryOffered,afterFerryDeadline,ferryInPort,ferryDue,reliefResponder,atLinden,lindenFirst,lindenSecond,campaignSeeds,inYardAtDeparture,pickupDue,ceasefireAt,missedDeparture,nextMorning,replayLimit,morrowWindow,reliefScheduled,surveyOffered,surveySeconds,surveySite,volunteerFrom,volunteerUntil} from './captain-calendar.js'
 
 export const captainKey='abyss.captain.1'
 const departure='1984-06-18T06:00:00Z'
@@ -35,25 +35,27 @@ function validReport(r){
   return r.responder==='Sable'||r.at===ferryDue&&r.responder===reliefResponder(r.reliefAvailable)
 }
 function available(r,mission,seed){
+  if(mission==='recovery')return recoveryOffered({portReport:r,seed})
   if(mission==='survey')return surveyOffered({portReport:r,seed})
   return mission==='explore'||mission==='onward'&&r.responder==='Sable'&&r.reliefAvailable||
     mission==='replacement'&&(r.responder==='Lark'||!r.reliefAvailable)
 }
 // A pre-window departure must replay under its original traffic rules.
-function secondEvents(career,scheduled=true,resolve=true){
+function secondEvents(career,{scheduled=true,resolve=true,recorder=true}={}){
   const {events,portReport}=career
   const report=resolve?afterFerryDeadline(portReport):portReport
   const extra=available(report,'onward')?['lark-sailing']:
     available(report,'replacement')?['west-pier-replacement']:[]
   if(resolve&&portReport.at===null)extra.unshift(ferryInPort)
+  if(recorder&&recoveryOffered(career))extra.push(recorderWindow)
   if(scheduled&&surveyOffered(career))extra.push(morrowWindow)
   return [...events,...extra,'north-haven-closed']
 }
 const waitStart=report=>Math.max(ceasefireAt-5,report?.time??0)
-function stayedAtFaslane(career,scheduled=true,resolve=true){
+function stayedAtFaslane(career,windows){
   // Advance the world clock without inventing another departure or assignment.
   return {...career,stayed:true,waiting:true,calendar:calendar(secondDeparture,waitStart()),
-    events:secondEvents(career,scheduled,resolve)}
+    events:secondEvents(career,windows)}
 }
 const endingEvents=['north-haven-diversion','ceasefire']
 
@@ -61,7 +63,7 @@ const endingEvents=['north-haven-diversion','ceasefire']
 // return even when the accord was announced before the boat reached port.
 function lateReturn(first,waiting=false,ended=false){
   const time=first.portReport.time
-  const saved={...first,events:secondEvents(first)}
+  const saved={...first,events:secondEvents(first,{recorder:false})}
   if(ended||time>=nextMorning+ceasefireAt){
     saved.ending={location:'port',collectedAt:null}
     saved.events.push(...endingEvents)
@@ -106,11 +108,14 @@ function validCareer(c){
       return Object.keys(c).length===Object.keys(late).length&&
         Object.keys(late).every(k=>JSON.stringify(c[k])===JSON.stringify(late[k]))
     }
+    const recorder=c.events?.includes(recorderWindow)
+    if(c.mission==='recovery'&&!recorder)return false
     const scheduled=c.events?.includes(morrowWindow)
     // Already committed older voyages retain their original offers.
     const resolve=c.events?.includes(ferryInPort)
+    if(recorder&&first.at===null&&!resolve)return false
     if(c.stayed===true){
-      Object.assign(canonical,stayedAtFaslane(canonical,scheduled,resolve))
+      Object.assign(canonical,stayedAtFaslane(canonical,{scheduled,resolve,recorder}))
       if(c.ending){
         if(c.ending.location!=='port'||c.ending.collectedAt!==null||Object.keys(c.ending).length!==2)return false
         delete canonical.waiting
@@ -121,7 +126,7 @@ function validCareer(c){
       if(inYardAtDeparture(first)||!available(resolve?afterFerryDeadline(first):first,c.mission,c.seed))return false
       canonical.mission=c.mission
       canonical.departure=secondDeparture
-      canonical.events=secondEvents(canonical,scheduled,resolve)
+      canonical.events=secondEvents(canonical,{scheduled,resolve,recorder})
       if(c.mission==='explore'&&c.events.includes(lindenSecond))canonical.events.push(lindenSecond)
       if(second){
         const {time}=second

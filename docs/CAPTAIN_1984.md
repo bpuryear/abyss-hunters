@@ -533,7 +533,7 @@ First mistakes and recovery as reported by players
 
 ### How often did the next choice change?
 
-The [39 scripted branches](evidence/second-patrol/choices.json) use nine first-return saves. Each seed compares an assigned transfer, a free patrol transfer and a free patrol away from Morrow. Every voyage restored at 598 seconds and used manual orders. Each assigned departure had a completion attempt and a deliberate miss at sea. Each port also tested staying, ignoring requests on free patrol and volunteering when offered.
+Before recorder recovery, the [39 scripted branches](evidence/second-patrol/choices.json) used nine first-return saves. Each seed compares an assigned transfer, a free patrol transfer and a free patrol away from Morrow. Every voyage restored at 598 seconds and used manual orders. Each assigned departure had a completion attempt and a deliberate miss at sea. Each port also tested staying, ignoring requests on free patrol and volunteering when offered.
 
 | Seed | Assigned or free transfer | No transfer |
 | --- | --- | --- |
@@ -545,7 +545,7 @@ The [39 scripted branches](evidence/second-patrol/choices.json) use nine first-r
 - All ten assigned windows admitted a successful route. All ten deliberate misses reached the accord at sea without second-patrol credit. None of nine stays or nine free patrols ignoring requests earned second-patrol credit.
 - Only the seed 8 save without relief unlocked volunteering. A volunteer and an assigned surveyor each sent the report at 599 seconds. Both enabled Morrow's crossing. Delivering pier supplies instead left Morrow waiting. The independent storm, East closure and accord had the same dates in all 39 branches. One fixed ending and repeated choices still limit replayability.
 
-Use the offline bundle from 0ddfbc3. Its SHA-256 and Chromium version are recorded in the player traces. To start a fresh interactive session, use FROM with a first-use trace instead of REPLAY. The harness copies only its last saved campaign.
+Use the offline bundle from 0ddfbc3 and the comparison tool from 806c761 for these historical results. Its SHA-256 and Chromium version are recorded in the player traces. To start a fresh interactive session, use FROM with a first-use trace instead of REPLAY. The harness copies only its last saved campaign.
 
 ```sh
 node tools/captain-choices.mjs > /tmp/choices.json
@@ -555,4 +555,31 @@ for id in l m n; do
   REPLAY="$trace" OUT="/tmp/second-check-$id" node tools/captain-first-use.mjs || exit 1
   cmp "$trace" "/tmp/second-check-$id/report.json" || exit 1
 done
+```
+
+## Recorder recovery
+
+[#223 varied missions](https://github.com/bpuryear/abyss-hunters/issues/223) · [#5 campaign](https://github.com/bpuryear/abyss-hunters/issues/5) · [#6 saves](https://github.com/bpuryear/abyss-hunters/issues/6) · [#9 record](https://github.com/bpuryear/abyss-hunters/issues/9)
+
+Choose seed 10 in Advanced. On 18 June leave the ferry to Lark and return. The storm breaks a weather recorder loose on this route. With Lark occupied, the [second departure](evidence/recorder-recovery/1440-preview.jpg) offers a choice. Collect supplies at West Pier by 06:20, recover the recorder before its signal dies, sail independently or stay in port. Only one pickup can be assigned. An early return presents storm damage as a forecast. Taking the passengers aboard Sable instead leaves Lark available and opens Island mail.
+
+[Recorder recovery](evidence/recorder-recovery/1440-chart.jpg) requires Sable to slow to 2 kn or less within 300 m by 06:18 UTC. The final second counts. Once aboard, the recorder needs a return via either exit for delivery credit. Staying at sea through the accord leaves it undelivered. [Final headlines](evidence/recorder-recovery/1440-headlines.jpg) link the missed supply run and [recorder delivery](evidence/recorder-recovery/1440-timeline.jpg) separately.
+
+### Checks
+
+- [Browser runs](evidence/recorder-recovery/report.json) used offline Chromium at 1440×900 with 120% text and 1920×1080 at 100%. Both cancelled Stay in port and retained the preview and original save. A [reload at 06:09:49](evidence/recorder-recovery/1440-approach-resumed.jpg) restored 2.5 kn inside the circle with no pickup. [One second later](evidence/recorder-recovery/1920-aboard-resumed.jpg) the recorder was aboard at 2 kn. Both reloaded again and [delivered at 06:27:55](evidence/recorder-recovery/1920-return.jpg), then opened the delivery from the five final headlines.
+- An independent Astra player started at the title with Reid's port save, a recovery goal and no control hints. In the [15-step run](evidence/recorder-recovery/reid.json) they recovered the recorder at 06:09:27 and delivered via West at 06:28:11. They identified Lark's role, the independent storm and accord, and the [missed supply pickup](evidence/recorder-recovery/reid-ending.jpg). Double-clicking 1× left the speed unchanged. A single click opened the menu. They reported a partially obscured heading preview and uncertainty about steering while running. Replay reproduced the complete JSON report. This single run does not measure human usability.
+- [Ten browser checks](evidence/recorder-recovery/seeds.json) compared five first patrols at each size. Seed 10 with Lark covering the ferry retained the Pier supplies departure alongside recovery. With Sable helping, Island mail remained available instead.
+- [41 scripted branches](evidence/recorder-recovery/choices.json) across nine first returns produced four distinct sets of orders, up from three. Seed 10 diverges from 7 only when Lark responds. All eleven offered assignment windows had a successful manual route. The paired misses reached the ceasefire at sea without second-patrol credit. The scripted comparison uses a different return course from the browser check.
+- A [previously committed Pier supplies save](evidence/recorder-recovery/legacy.json) from 806c761 reloads and saves byte for byte without adding the recorder. Tests reject invented recovery orders missing the ferry settlement or recorder event. A new departure from an older eligible first return can receive the offer.
+- An independent Astra reader of the initial preview and chart identified the choice, cost, cause, speed, radius and delivery rule. They found the chart labels small and needed the preview for exit restrictions. The campaign still has one fixed diplomatic ending.
+
+```sh
+npm run build && npm run offline
+node --test captain-recovery.test.js captain-recorder-review.test.js
+node tools/captain-choices.mjs > /tmp/choices-recovery.json
+cmp /tmp/choices-recovery.json docs/evidence/recorder-recovery/choices.json
+OUT=/tmp/recorder-run node tools/captain-recovery.mjs
+REPLAY=docs/evidence/recorder-recovery/reid.json OUT=/tmp/reid-run node tools/captain-first-use.mjs
+OUT=/tmp/recorder-seeds node tools/captain-seeds.mjs
 ```

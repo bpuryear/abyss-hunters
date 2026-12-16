@@ -25,12 +25,14 @@ function sail(c,store,plan){
   const survey=c.mission==='survey'||plan==='volunteer'
   const idle=plan==='miss'
   if(idle)set('speed',0)
+  else if(c.mission==='recovery')set('heading',325)
   else if(c.mission==='replacement')set('heading',335)
   else if(plan!=='ignore')set('heading',22)
   advance(180)
   if(plan==='volunteer')set('volunteerSurvey')
   advance(530)
   if(survey&&!idle)set('speed',0)
+  if(c.mission==='recovery'&&!idle){advance(576);set('speed',0)}
   advance(598)
   // Resume just before the survey report or well inside the transfer window.
   assert.ok(saveCaptain(c,s,inputs,store.getItem(),store).ok)
@@ -77,12 +79,14 @@ function finish(raw,mission,plan){
   assert.equal(credit,plan==='complete'||plan==='volunteer')
   const sent=ended.ending.reportedAt??null,aboard=ended.ending.collectedAt
   assert.equal(!!sent,mission==='survey'&&credit||plan==='volunteer')
-  assert.equal(!!aboard,['replacement','onward'].includes(mission)&&credit)
+  assert.equal(!!aboard,['replacement','onward','recovery'].includes(mission)&&credit)
   const mail=first.portReport.responder==='Sable'&&first.portReport.reliefAvailable
   const waiting=first.portReport.responder==='none'
   assert.deepEqual(times('Island mail sailed'),mail?[86400]:[])
   assert.deepEqual(times('Supplies ready'),mail?[]:[86400])
-  assert.deepEqual(times(mail?'Mail pickup closed':'Pier pickup closed'),aboard?[]:[86400+(mail?900:1200)])
+  assert.deepEqual(times(mail?'Mail pickup closed':'Pier pickup closed'),aboard&&mission!=='recovery'?[]:[86400+(mail?900:1200)])
+  const recorder=first.seed===10&&first.portReport.responder==='Lark'
+  assert.deepEqual(times('Recorder signal lost'),recorder&&!(mission==='recovery'&&aboard)?[86400+1080]:[])
   assert.deepEqual(times('Morrow stayed at Linden Roads'),waiting&&!sent?[86400+1500]:[])
   assert.deepEqual(times('Morrow sailed'),sent?[86400+1500]:[])
   assert.deepEqual(times('West reserved for Morrow'),sent?[86400+2220]:[])
@@ -98,8 +102,9 @@ for(const seed of campaignSeeds){
     const c=sail(newCaptain('Morgan',plan==='assigned'?'ferry':'free',seed,plan==='assist'),store,plan)
     const responder=c.portReport.responder
     assert.equal(responder,plan!=='ignore'?'Sable':seed===8?'none':'Lark')
-    const offers=['onward','replacement','survey','explore'].filter(m=>nextCaptain(c,m))
+    const offers=['onward','replacement','survey','recovery','explore'].filter(m=>nextCaptain(c,m))
     assert.deepEqual(offers,responder==='none'?['replacement','survey','explore']:
+      seed===10&&responder==='Lark'?['replacement','recovery','explore']:
       [responder==='Sable'&&seed!==8?'onward':'replacement','explore'])
     const raw=store.getItem(),results=[]
     for(const mission of offers){

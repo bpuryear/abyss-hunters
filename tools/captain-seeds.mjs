@@ -151,7 +151,8 @@ async function play(width,height,scale,seed,mission){
     if(seed===8)assert.match(orders,/Lark unavailable from departure · Supplies at West Pier/)
     assert.equal(orders.includes('Passengers still waiting · Weather report requested'),responder==='none')
     run.offers=await p.locator('[data-patrol]:visible').evaluateAll(rows=>rows.map(r=>r.dataset.patrol))
-    assert.deepEqual(run.offers,responder==='none'?[offer,'survey','explore']:[offer,'explore'])
+    assert.deepEqual(run.offers,responder==='none'?[offer,'survey','explore']:
+      seed===10&&responder==='Lark'?[offer,'recovery','explore']:[offer,'explore'])
     await enter('[data-patrol=explore]')
     await enter('[data-patrol='+offer+']')
     run.brief=await p.innerText('#patrolBrief')

@@ -1,4 +1,4 @@
-import {reliefNews,ceasefireAt,nextMorning,lindenSecond,inYardAtDeparture,readyAt,ferryUpdate,missedDeparture,missedPickup,pickupDue} from './captain-calendar.js'
+import {utc,recorderWindow,reliefNews,ceasefireAt,nextMorning,lindenSecond,inYardAtDeparture,readyAt,ferryUpdate,missedDeparture,missedPickup,pickupDue} from './captain-calendar.js'
 import {showTimeline,showHeadlines} from './captain-timeline.js'
 
 // Both patrols depart at 06:00 UTC. A first return can fall on the next day.
@@ -32,7 +32,7 @@ export function serviceLedger(career){
   const away=ending?.location==='sea'
   const commandSeconds=(Date.parse(career.calendar)-Date.parse('1984-06-18T06:00:00Z'))/1000
   if(second||away)entries.push({
-    assigned:mission==='survey'||mission==='onward'||mission==='replacement',
+    assigned:mission==='survey'||pickupDue(mission)>0,
     helped:mission==='survey'||mission==='explore'?(second??ending).reportedAt!=null:!!second&&second.collectedAt!=null,
     seconds:second?.time??(Date.parse(career.calendar)-Date.parse(career.departure))/1000
   })
@@ -84,7 +84,7 @@ function secondPatrol(career,entry,interactive=true){
   const {mission,ending,secondReport}=career
   const returned=!!secondReport
   const collected=returned?secondReport.collectedAt:ending.collectedAt
-  const title=mission==='survey'?'Weather survey':mission==='onward'?'Island mail':mission==='replacement'?'Pier supplies':'Free patrol'
+  const title=mission==='survey'?'Weather survey':mission==='onward'?'Island mail':mission==='replacement'?'Pier supplies':mission==='recovery'?'Recorder recovery':'Free patrol'
   let outcome,event
   const voluntary=(secondReport??ending).volunteeredAt
   if(mission==='survey'||voluntary){
@@ -95,6 +95,13 @@ function secondPatrol(career,entry,interactive=true){
   }else if(mission==='explore'){
     event='departure'
     outcome=(career.events.includes(lindenSecond)?'Linden Roads':'West Sound')+' · No pickup assigned.'
+  }else if(mission==='recovery'){
+    if(collected!=null){
+      outcome=stamp(collected)+' · Weather recorder aboard. '+(returned?'Delivered to Faslane on return.':'Still aboard at ceasefire. No delivery credited.')
+    }else if(missedPickup(career)){
+      event='deadline'
+      outcome=stamp(pickupDue(mission))+' · Recorder signal lost. Sable missed the recovery.'
+    }else outcome='Sable returned without the recorder before the signal deadline.'
   }else if(collected===null){
     const pickup=mission==='onward'?'mail pickup from Lark':'supply pickup at West Pier'
     if(missedPickup(career)){
@@ -104,6 +111,10 @@ function secondPatrol(career,entry,interactive=true){
   }else{
     outcome=`${stamp(collected)} · Sable collected ${mission==='onward'?'island mail from Lark':'supplies from West Pier'}.`
     outcome+=returned?' Cargo delivered to port on return.':' Cargo still aboard at the ceasefire. No delivery credited without a return via either exit.'
+  }
+  if(career.events.includes(recorderWindow)&&mission!=='recovery'){
+    outcome+=' Recorder recovery declined.'
+    if(ending||secondReport.time>=pickupDue('recovery'))outcome+=' Signal lost at '+utc(pickupDue('recovery'))+'.'
   }
   return `<section>
     <h3>Patrol 2 · 19 June · ${title}</h3>
@@ -115,6 +126,7 @@ function secondPatrol(career,entry,interactive=true){
 
 export function portUpdate(career){
   if(career.events.includes('lark-sailing'))return 'Lark sailed at 06:00 with the island mail.'
+  if(career.events.includes(recorderWindow))return 'Recorder signal lost at '+utc(pickupDue('recovery'))+'. West Pier pickup closed at 06:20.'
   if(career.events.includes('west-pier-replacement'))return 'The West Pier pickup window closed at 06:20.'
   return 'No pickup was scheduled.'
 }

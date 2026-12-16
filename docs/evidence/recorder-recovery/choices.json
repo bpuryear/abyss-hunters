@@ -1,0 +1,738 @@
+[
+  {
+    "seed": 7,
+    "plan": "assigned",
+    "responder": "Sable",
+    "offers": [
+      "onward",
+      "explore"
+    ],
+    "returned": 1255,
+    "results": [
+      {
+        "mission": "onward",
+        "plan": "complete",
+        "aboard": 447,
+        "sent": null,
+        "credit": true,
+        "returned": 1255,
+        "events": [
+          "Island mail sailed",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": "onward",
+        "plan": "miss",
+        "aboard": null,
+        "sent": null,
+        "credit": false,
+        "returned": null,
+        "events": [
+          "Island mail sailed",
+          "Mail pickup closed",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": "explore",
+        "plan": "ignore",
+        "aboard": null,
+        "sent": null,
+        "credit": false,
+        "returned": 1626,
+        "events": [
+          "Island mail sailed",
+          "Mail pickup closed",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": null,
+        "plan": "stay",
+        "aboard": null,
+        "sent": null,
+        "credit": false,
+        "returned": null,
+        "events": [
+          "Island mail sailed",
+          "Mail pickup closed",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 7,
+    "plan": "assist",
+    "responder": "Sable",
+    "offers": [
+      "onward",
+      "explore"
+    ],
+    "returned": 1255,
+    "results": [
+      {
+        "mission": "onward",
+        "plan": "complete",
+        "aboard": 447,
+        "sent": null,
+        "credit": true,
+        "returned": 1255,
+        "events": [
+          "Island mail sailed",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": "onward",
+        "plan": "miss",
+        "aboard": null,
+        "sent": null,
+        "credit": false,
+        "returned": null,
+        "events": [
+          "Island mail sailed",
+          "Mail pickup closed",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": "explore",
+        "plan": "ignore",
+        "aboard": null,
+        "sent": null,
+        "credit": false,
+        "returned": 1626,
+        "events": [
+          "Island mail sailed",
+          "Mail pickup closed",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": null,
+        "plan": "stay",
+        "aboard": null,
+        "sent": null,
+        "credit": false,
+        "returned": null,
+        "events": [
+          "Island mail sailed",
+          "Mail pickup closed",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 7,
+    "plan": "ignore",
+    "responder": "Lark",
+    "offers": [
+      "replacement",
+      "explore"
+    ],
+    "returned": 1626,
+    "results": [
+      {
+        "mission": "replacement",
+        "plan": "complete",
+        "aboard": 463,
+        "sent": null,
+        "credit": true,
+        "returned": 1621,
+        "events": [
+          "Supplies ready",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": "replacement",
+        "plan": "miss",
+        "aboard": null,
+        "sent": null,
+        "credit": false,
+        "returned": null,
+        "events": [
+          "Supplies ready",
+          "Pier pickup closed",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": "explore",
+        "plan": "ignore",
+        "aboard": null,
+        "sent": null,
+        "credit": false,
+        "returned": 1626,
+        "events": [
+          "Supplies ready",
+          "Pier pickup closed",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": null,
+        "plan": "stay",
+        "aboard": null,
+        "sent": null,
+        "credit": false,
+        "returned": null,
+        "events": [
+          "Supplies ready",
+          "Pier pickup closed",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 8,
+    "plan": "assigned",
+    "responder": "Sable",
+    "offers": [
+      "replacement",
+      "explore"
+    ],
+    "returned": 1311,
+    "results": [
+      {
+        "mission": "replacement",
+        "plan": "complete",
+        "aboard": 449,
+        "sent": null,
+        "credit": true,
+        "returned": 1622,
+        "events": [
+          "Supplies ready",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": "replacement",
+        "plan": "miss",
+        "aboard": null,
+        "sent": null,
+        "credit": false,
+        "returned": null,
+        "events": [
+          "Supplies ready",
+          "Pier pickup closed",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": "explore",
+        "plan": "ignore",
+        "aboard": null,
+        "sent": null,
+        "credit": false,
+        "returned": 1623,
+        "events": [
+          "Supplies ready",
+          "Pier pickup closed",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": null,
+        "plan": "stay",
+        "aboard": null,
+        "sent": null,
+        "credit": false,
+        "returned": null,
+        "events": [
+          "Supplies ready",
+          "Pier pickup closed",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 8,
+    "plan": "assist",
+    "responder": "Sable",
+    "offers": [
+      "replacement",
+      "explore"
+    ],
+    "returned": 1311,
+    "results": [
+      {
+        "mission": "replacement",
+        "plan": "complete",
+        "aboard": 449,
+        "sent": null,
+        "credit": true,
+        "returned": 1622,
+        "events": [
+          "Supplies ready",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": "replacement",
+        "plan": "miss",
+        "aboard": null,
+        "sent": null,
+        "credit": false,
+        "returned": null,
+        "events": [
+          "Supplies ready",
+          "Pier pickup closed",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": "explore",
+        "plan": "ignore",
+        "aboard": null,
+        "sent": null,
+        "credit": false,
+        "returned": 1623,
+        "events": [
+          "Supplies ready",
+          "Pier pickup closed",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": null,
+        "plan": "stay",
+        "aboard": null,
+        "sent": null,
+        "credit": false,
+        "returned": null,
+        "events": [
+          "Supplies ready",
+          "Pier pickup closed",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 8,
+    "plan": "ignore",
+    "responder": "none",
+    "offers": [
+      "replacement",
+      "survey",
+      "explore"
+    ],
+    "returned": 1623,
+    "results": [
+      {
+        "mission": "replacement",
+        "plan": "complete",
+        "aboard": 449,
+        "sent": null,
+        "credit": true,
+        "returned": 1622,
+        "events": [
+          "Supplies ready",
+          "Morrow stayed at Linden Roads",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": "replacement",
+        "plan": "miss",
+        "aboard": null,
+        "sent": null,
+        "credit": false,
+        "returned": null,
+        "events": [
+          "Supplies ready",
+          "Pier pickup closed",
+          "Morrow stayed at Linden Roads",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": "survey",
+        "plan": "complete",
+        "sent": 599,
+        "credit": true,
+        "returned": 1673,
+        "events": [
+          "Supplies ready",
+          "Pier pickup closed",
+          "Morrow sailed",
+          "East exit closed",
+          "East exit reopened",
+          "West reserved for Morrow",
+          "Morrow cleared West",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": "survey",
+        "plan": "miss",
+        "sent": null,
+        "credit": false,
+        "returned": null,
+        "events": [
+          "Supplies ready",
+          "Pier pickup closed",
+          "Survey window closed",
+          "Morrow stayed at Linden Roads",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": "explore",
+        "plan": "ignore",
+        "aboard": null,
+        "sent": null,
+        "credit": false,
+        "returned": 1623,
+        "events": [
+          "Supplies ready",
+          "Pier pickup closed",
+          "Morrow stayed at Linden Roads",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": "explore",
+        "plan": "volunteer",
+        "sent": 599,
+        "credit": true,
+        "returned": 2100,
+        "events": [
+          "Supplies ready",
+          "Pier pickup closed",
+          "Morrow sailed",
+          "East exit closed",
+          "East exit reopened",
+          "West reserved for Morrow",
+          "Morrow cleared West",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": null,
+        "plan": "stay",
+        "aboard": null,
+        "sent": null,
+        "credit": false,
+        "returned": null,
+        "events": [
+          "Supplies ready",
+          "Pier pickup closed",
+          "Morrow stayed at Linden Roads",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 10,
+    "plan": "assigned",
+    "responder": "Sable",
+    "offers": [
+      "onward",
+      "explore"
+    ],
+    "returned": 1544,
+    "results": [
+      {
+        "mission": "onward",
+        "plan": "complete",
+        "aboard": 452,
+        "sent": null,
+        "credit": true,
+        "returned": 1544,
+        "events": [
+          "Island mail sailed",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": "onward",
+        "plan": "miss",
+        "aboard": null,
+        "sent": null,
+        "credit": false,
+        "returned": null,
+        "events": [
+          "Island mail sailed",
+          "Mail pickup closed",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": "explore",
+        "plan": "ignore",
+        "aboard": null,
+        "sent": null,
+        "credit": false,
+        "returned": 1458,
+        "events": [
+          "Island mail sailed",
+          "Mail pickup closed",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": null,
+        "plan": "stay",
+        "aboard": null,
+        "sent": null,
+        "credit": false,
+        "returned": null,
+        "events": [
+          "Island mail sailed",
+          "Mail pickup closed",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 10,
+    "plan": "assist",
+    "responder": "Sable",
+    "offers": [
+      "onward",
+      "explore"
+    ],
+    "returned": 1544,
+    "results": [
+      {
+        "mission": "onward",
+        "plan": "complete",
+        "aboard": 452,
+        "sent": null,
+        "credit": true,
+        "returned": 1544,
+        "events": [
+          "Island mail sailed",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": "onward",
+        "plan": "miss",
+        "aboard": null,
+        "sent": null,
+        "credit": false,
+        "returned": null,
+        "events": [
+          "Island mail sailed",
+          "Mail pickup closed",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": "explore",
+        "plan": "ignore",
+        "aboard": null,
+        "sent": null,
+        "credit": false,
+        "returned": 1458,
+        "events": [
+          "Island mail sailed",
+          "Mail pickup closed",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": null,
+        "plan": "stay",
+        "aboard": null,
+        "sent": null,
+        "credit": false,
+        "returned": null,
+        "events": [
+          "Island mail sailed",
+          "Mail pickup closed",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 10,
+    "plan": "ignore",
+    "responder": "Lark",
+    "offers": [
+      "replacement",
+      "recovery",
+      "explore"
+    ],
+    "returned": 1458,
+    "results": [
+      {
+        "mission": "replacement",
+        "plan": "complete",
+        "aboard": 459,
+        "sent": null,
+        "credit": true,
+        "returned": 1460,
+        "events": [
+          "Supplies ready",
+          "Weather recorder adrift",
+          "Recorder signal lost",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": "replacement",
+        "plan": "miss",
+        "aboard": null,
+        "sent": null,
+        "credit": false,
+        "returned": null,
+        "events": [
+          "Supplies ready",
+          "Weather recorder adrift",
+          "Recorder signal lost",
+          "Pier pickup closed",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": "recovery",
+        "plan": "complete",
+        "aboard": 590,
+        "sent": null,
+        "credit": true,
+        "returned": 1815,
+        "events": [
+          "Supplies ready",
+          "Weather recorder adrift",
+          "Pier pickup closed",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": "recovery",
+        "plan": "miss",
+        "aboard": null,
+        "sent": null,
+        "credit": false,
+        "returned": null,
+        "events": [
+          "Supplies ready",
+          "Weather recorder adrift",
+          "Recorder signal lost",
+          "Pier pickup closed",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": "explore",
+        "plan": "ignore",
+        "aboard": null,
+        "sent": null,
+        "credit": false,
+        "returned": 1458,
+        "events": [
+          "Supplies ready",
+          "Weather recorder adrift",
+          "Recorder signal lost",
+          "Pier pickup closed",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      },
+      {
+        "mission": null,
+        "plan": "stay",
+        "aboard": null,
+        "sent": null,
+        "credit": false,
+        "returned": null,
+        "events": [
+          "Supplies ready",
+          "Weather recorder adrift",
+          "Recorder signal lost",
+          "Pier pickup closed",
+          "East exit closed",
+          "East exit reopened",
+          "Reykjavík accord"
+        ]
+      }
+    ]
+  }
+]

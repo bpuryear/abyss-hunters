@@ -1,6 +1,6 @@
 import {currentAt} from './current.js'
 import {startCareerPatrol} from './captain-patrol.js'
-import {afterFerryDeadline,utc,campaignSeeds,diversionAt,reliefScheduled,reopenAt,surveySite,surveyOffered,surveySeconds,westStart,westEnd} from './captain-calendar.js'
+import {afterFerryDeadline,utc,campaignSeeds,diversionAt,recorderSite,recoveryOffered,reliefScheduled,reopenAt,surveySite,surveyOffered,surveySeconds,westStart,westEnd} from './captain-calendar.js'
 
 const date='18 June 1984 · 06:00 UTC'
 const theatre='Norwegian Sea · Fictional conflict'
@@ -87,18 +87,20 @@ export function patrolEstimate(choice,seed,linden=false){
 function estimateText(choice,seed,linden){
   const {east,west,speed}=patrolEstimate(choice,seed,linden)
   const line=(label,r)=>`<span${r.selected?' class="chosenExit"':''}>${label} · ${r.low}–${r.high} min${r.delayed?' · May wait':''}</span>`
-  const via=linden?'Via Linden':choice==='free'||choice==='explore'?'Direct return':choice==='survey'?'Via survey':'Via pickup'
+  const via=choice==='recovery'?'Via recorder (excl. slowing)':
+    linden?'Via Linden':choice==='free'||choice==='explore'?'Direct return':choice==='survey'?'Via survey':'Via pickup'
   return `<b>${via} at ${speed} kn · Est. time away incl. holds</b><div>${line('East',east)}${line('West',west)}</div>`
 }
 
 function chart(mission,choice,exits,linden){
-  const survey=choice==='survey'
+  const survey=choice==='survey',recovery=choice==='recovery'
   const first=mission==='ferry',pier=mission==='replacement'&&!survey
   const free=choice==='free'||choice==='explore'
   const west=free?!linden:pier
   // Same north-up offsets as the departure chart, 21 SVG units per km.
-  const x=pier?249:first||survey?291:280.5,y=170.5
-  const waypoint=survey?'Linden Roads':first?'Morrow':pier?'West Pier':'Lark'
+  const x=recovery?270+recorderSite.x*.021:pier?249:first||survey?291:280.5
+  const y=recovery?223-recorderSite.y*.021:170.5
+  const waypoint=recovery?recorderSite.name:survey?'Linden Roads':first?'Morrow':pier?'West Pier':'Lark'
   const pending=!free
   const visible=pending||first||mission==='onward'
   const description=linden?'Linden Roads · Free patrol.':survey?'Survey at Linden Roads.':pending?'Pickup at '+waypoint+' first.':first?'Morrow is optional.':'Free patrol.'
@@ -145,13 +147,17 @@ export function secondBoard(show,career,sail,back,stay,selection,linden=false){
   const yesterday=career.portReport.at===null&&reliefAvailable?'06:15 UTC · Lark will cover the ferry and cancel its supply run.':
     responder==='Lark'?'Lark covered the ferry, cancelling its supply run.':
     responder==='Sable'?'Sable brought Morrow’s passengers home.':'Morrow’s request remains open.'
-  const survey=surveyOffered(career)
-  const storm=career.portReport.time<1200?'Storm forecast for North Haven.':'Storm closed North Haven through Thursday.'
+  const survey=surveyOffered(career),recovery=recoveryOffered(career)
+  const forecast=career.portReport.time<1200
+  const storm=forecast?'Storm forecast for North Haven.':'Storm closed North Haven through Thursday.'
   const today=onward?'Lark sails with the island mail.':
     reliefAvailable?'Supplies await pickup at West Pier.':'Lark unavailable from departure · Supplies at West Pier.'
-  const request=survey?'<p>Passengers still waiting · Weather report requested.</p>':''
+  const request=recovery?
+    `<p>${forecast?'Storm risk · Plan to recover the weather recorder if it breaks loose.':'The storm tore a weather recorder loose.'} Ferry duty leaves Lark unavailable. Signal ends after ${utc(recorderSite.due)} UTC.</p>`:
+    survey?'<p>Passengers still waiting · Weather report requested.</p>':''
   function confirm(choice,area){
-    const cost=survey?'Both windows will close. Morrow will stay at Linden Roads without a report.':onward?
+    const cost=recovery?'The recorder will go silent and the West Pier pickup window will close.':
+      survey?'Both windows will close. Morrow will stay at Linden Roads without a report.':onward?
       'Lark will sail without meeting Sable. The island mail pickup will expire.':
       'The West Pier pickup window will close while Sable is in port.'
     show('Stay in Faslane?',`
@@ -165,7 +171,7 @@ export function secondBoard(show,career,sail,back,stay,selection,linden=false){
     document.getElementById('confirmStay').onclick=stay
   }
   departureBoard(show,career.name,sail,back,onward?'onward':'replacement',
-    `<p><b>18 June</b> · ${yesterday}</p><p><b>18 June 06:20</b> · ${storm}</p><p><b>19 June 06:00</b> · ${today}</p>${request}`,confirm,selection,career.seed,survey,linden)
+    `<p><b>18 June</b> · ${yesterday}</p><p><b>18 June 06:20</b> · ${storm}</p><p><b>19 June 06:00</b> · ${today}</p>${request}`,confirm,selection,career.seed,survey?'survey':recovery?'recovery':null,linden)
 }
 
 const previews={
@@ -173,12 +179,15 @@ const previews={
   free:['Free patrol','West Sound · No deadline','Manual helm · 338° ordered. West exit selected. You can still help Morrow by 06:15 UTC.'],
   onward:['Island mail','Meet Lark · 06:00–06:15 UTC','Come within 400 m of Lark to collect island mail. Return via either exit to deliver it. East selected.'],
   replacement:['Pier supplies','Collect by 06:20 UTC','Come within 400 m of West Pier to collect stranded supplies. Return via either exit to deliver them. West selected.'],
+  recovery:['Recorder recovery',`Collect by ${utc(recorderSite.due)} UTC`,
+    `Come within ${recorderSite.radius} m of the weather recorder at ${recorderSite.maxSpeed} kn or less. Return via either exit to deliver it. West selected.`],
   survey:['Weather survey','Send by 06:20 UTC','Stay within 500 m of Linden Roads at 4 kn or less for 60 continuous seconds. The report goes out automatically. East selected.'],
   explore:['Free patrol','West Sound · No deadline','Manual helm · 338° ordered. No pickup. West exit selected.']
 }
 
-function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selection=mission,seed=7,survey=false,linden=false){
+function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selection=mission,seed=7,extra,linden=false){
   const first=mission==='ferry',free=first?'free':'explore'
+  const survey=extra==='survey',recovery=extra==='recovery'
   const exits=campaignExits(seed)
   show(first?'First patrol':'Second patrol',`
     <div id="patrolBoard">
@@ -199,7 +208,7 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
           <div class="captainStamp">Preview orders</div>
           <div class="patrolPair">
             ${mission===free?'':`<button data-patrol="${mission}">${previews[mission][0]}</button>`}
-            ${survey?'<button data-patrol="survey">Weather survey</button>':''}
+            ${extra?`<button data-patrol="${extra}">${previews[extra][0]}</button>`:''}
             <button data-patrol="${free}">Free patrol</button>
           </div>
           <div id="freeArea" role="group" aria-label="Free patrol area" hidden>
@@ -241,6 +250,9 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
       choice==='survey'?'Your report lets Morrow sail at 06:25. West closes for the ferry from 06:37 to 06:39 UTC.':
       survey&&choice==='explore'?'Morrow will call at 06:03 UTC. Volunteer in Orders or continue free patrol.':
       survey?'Without a weather report, Morrow will stay at Linden Roads.':
+      choice==='recovery'?`Recorder ${-recorderSite.x/1000} km west and ${recorderSite.y/1000} km north. Supplies stay at West Pier.`:
+      recovery&&choice==='replacement'?'Taking supplies leaves the recorder at sea when its signal cuts out.':
+      recovery?'On free patrol you skip both pickups. The gold line marks the selected return exit.':
       choice==='explore'?'You choose where to go. The gold line marks the selected return exit.':
       choice==='onward'?'Lark sails east, 2.5 km north of your starting point.':
       'West Pier lies 1 km west and 2.5 km north of your starting point.'
@@ -248,7 +260,7 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
       'Manual helm · 022° ordered. East exit selected. '+(first?
       'Passing within 400 m of Morrow by 06:15 UTC takes passengers aboard. Turn away to skip.':
       'No pickup assigned.')]:previews[choice]
-    const exit=(choice===free&&!visiting)||choice==='replacement'?exits.west:exits.east
+    const exit=(choice===free&&!visiting)||choice==='replacement'||choice==='recovery'?exits.west:exits.east
     document.getElementById('patrolBrief').innerHTML=`<strong>${heading}</strong>${detail} Hold ${exit.hold} s at the selected exit. ${choice===free?'No auto-stop. Q to compare or switch exits.':'Q shows updated holds if the port pilot switches exits.'}`
     sail.textContent=choice===free?'Sail on free patrol':'Accept '+label.toLowerCase()+' and sail'
     sail.onclick=()=>onSail(choice,visiting)

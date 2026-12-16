@@ -53,8 +53,12 @@ export function reliefNews(career){
     'Lark took Morrow’s passengers and cancelled her supply run.':'No relief vessel reached Morrow.')
 }
 
+export const recorderWindow='recorder-window'
+// On the outer route the storm tears a recorder loose. Lark normally retrieves it.
+export const recoveryOffered=({seed,portReport})=>seed===10&&!!portReport&&afterFerryDeadline(portReport).responder==='Lark'
+export const recorderSite={name:'Recorder',cargo:'Weather recorder',x:-1600,y:2500,radius:300,due:1080,maxSpeed:2}
 // Seconds after the second departure. Collection on the final tick counts.
-export const pickupDue=mission=>mission==='onward'?900:mission==='replacement'?1200:0
+export const pickupDue=mission=>mission==='onward'?900:mission==='replacement'?1200:mission==='recovery'?recorderSite.due:0
 export function missedPickup(career){
   const due=pickupDue(career.mission)
   const report=career.secondReport??career.ending
