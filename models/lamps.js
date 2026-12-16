@@ -81,7 +81,7 @@ function shaft(soft){
 
 // Local warm bounce on the deck under the head. The surface test clips the
 // glow at the rail. No light, depth pass or geometry is added to the scene.
-function deckBounce(material,site,power){
+function deckBounce(material,site,power,facing){
   const anchor=new T.Vector3(...site.lamp)
   const base=site.mount?new T.Vector4(...site.mount,site.figure?2:1):new T.Vector4(0,0,0,0)
   const sweep=new T.Vector3(0,0,1)
@@ -92,34 +92,46 @@ function deckBounce(material,site,power){
     previous.call(this,shader,renderer)
     shader.uniforms.lampSite={value:anchor}
     shader.uniforms.deckBase={value:base}
+    shader.uniforms.deckFacing={value:facing}
     shader.uniforms.lampSweep={value:sweep}
     shader.uniforms.lampPower=power
     const header='varying vec4 deckSurface;\n'
     shader.vertexShader=header+shader.vertexShader.replace('#include <begin_vertex>',
       '#include <begin_vertex>\ndeckSurface=vec4(position,normal.y);')
-    shader.fragmentShader=header+'uniform vec3 lampSite,lampSweep;uniform vec4 deckBase;uniform float lampPower;\n'+
+    shader.fragmentShader=yardNoise+header+'uniform vec2 deckFacing;uniform vec3 lampSite,lampSweep;uniform vec4 deckBase;uniform float lampPower;\n'+
       shader.fragmentShader.replace('#include <opaque_fragment>',`
+        // Compute the footprint before branching. Fade subpixel markings in
+        // both the unweathered glTF viewer and the game's painted hull.
+        float footprint=max(length(dFdx(deckSurface.xz)),length(dFdy(deckSurface.xz)));
+        float fine=1.-smoothstep(.013,.069,footprint);
+        #if !defined(ABYSS_GALLERY) && !defined(DECK_FINISH)
+          // The neutral studio has flat, clean decks. Keep the finish subtle.
+          fine*=.49;
+        #endif
         if(lampSweep.z>0. && deckSurface.w>.95){
           if(deckBase.w>0. && abs(deckSurface.y-deckBase.y)<.09){
             vec2 p=deckSurface.xz-deckBase.xz;
-            #ifdef DECK_FINISH
-              // Scuffed walkway and worn paint on the three close-up decks.
-              float radius=length(p);
-              float line=yardLine(abs(radius-1.68),.036,pixel)*nearSpecks;
-              outgoingLight=mix(outgoingLight,vec3(.57,.39,.135),line*(.025+.17*coating)*(1.-pit));
-              if(deckBase.w>1.5){
-                // Broken paint around the foot and a broader soft contact shadow.
-                float wear=nearSpecks*(1.-pit)*(.18+.53*coating);
-                vec2 stripe=abs(fract(p*1.9+.5)-.5);
-                float worn=yardLine(min(stripe.x,stripe.y),.09,pixel*1.9);
-                float edge=yardLine(abs(radius-1.83),.052,pixel);
-                outgoingLight=mix(outgoingLight,vec3(.65,.47,.19),wear*edge*worn);
-                outgoingLight*=1.-.26*nearPlates*(1.-smoothstep(1.,2.5,radius));
+            float radius=length(p);
+            if(radius<2.85){
+              // Soft occlusion under the moving overhang. The scuffs stay
+              // fixed to the deck when the fitting turns or loses power.
+              float reach=dot(p,deckFacing);
+              float under=dot(p,p)-.42*reach*reach;
+              outgoingLight*=1.-.31*(1.-smoothstep(1.,4.6,under));
+              if(fine>0.){
+                float grain=yardNoise(deckSurface.xz*32.);
+                float mottles=yardNoise(deckSurface.xz*4.);
+                float grit=.56*grain+.44*mottles;
+                float track=1.-smoothstep(.17,.55,abs(radius-1.63)+.19*(mottles-.5));
+                outgoingLight*=1.-fine*track*(.14+.22*(.5-grain));
+                // One narrow, chipped perimeter on even the smallest platform.
+                float line=1.-smoothstep(.013,.035+footprint,abs(radius-1.49));
+                float breaks=smoothstep(.35,.64,grit);
+                vec3 enamel=mix(vec3(.42,.24,.063),vec3(.57,.51,.34),step(.36,min(abs(p.x),abs(p.y))));
+                outgoingLight=mix(outgoingLight,enamel,line*fine*breaks*.62);
               }
-              outgoingLight*=.28+.72*smoothstep(1.19,1.94,radius+.09*(coating-.5));
-            #else
-              outgoingLight*=.55+.45*smoothstep(1.71,3.43,dot(p,p));
-            #endif
+              outgoingLight*=.31+.69*smoothstep(1.31,1.72,radius);
+            }
           }
           if(abs(deckSurface.y-lampSite.y)<.09){
             vec2 delta=deckSurface.xz-lampSite.xz;
@@ -128,20 +140,26 @@ function deckBounce(material,site,power){
               float along=dot(delta,lampSweep.xy);
               float across2=max(0.,r2-along*along);
               float glow=exp(-1.45*across2-.37*(along-.72)*(along-.72));
-              #ifdef DECK_FINISH
-                if(deckBase.w>1.5){
-                  // A rough non-slip patch and painted perimeter under the lamp.
-                  vec2 d=abs(delta)-vec2(.54,.64);
+              // In the flat studio lighting tiny painted corners read as
+              // isolated pixels. Leave just the soft shadow in that view.
+              #if defined(ABYSS_GALLERY) || defined(DECK_FINISH)
+                if(r2<1.65 && fine>0.){
+                  // Anti-slip mat and weathered corner strokes. The receiver
+                  // itself clips this patch at the platform edge.
+                  vec2 q=abs(delta);
+                  vec2 d=q-vec2(.42,.51);
                   float edge=length(max(d,0.))+min(max(d.x,d.y),0.);
-                  float tread=yardLine(edge,.07,pixel);
-                  outgoingLight*=1.-nearPlates*tread*(.45+.16*(flecks-.5));
-                  float trim=yardLine(abs(edge-.1),.029,pixel)*nearSpecks;
-                  outgoingLight=mix(outgoingLight,vec3(.67,.63,.51),trim*(.15+.38*coating)*(1.-pit));
+                  float grain=yardNoise(deckSurface.xz*36.);
+                  float mat=1.-smoothstep(.09,.14,edge);
+                  float grooves=abs(fract((q.x+q.y)*13.)-.5);
+                  float tread=(1.-smoothstep(.005,.024,footprint))*smoothstep(.27,.43,grooves);
+                  outgoingLight*=1.-fine*mat*(.2+.12*tread+.24*(.5-grain));
+                  float trim=1.-smoothstep(.012,.032+footprint,abs(edge-.075));
+                  float dash=smoothstep(.17,.24,min(q.x,q.y))*smoothstep(.22,.64,grain);
+                  outgoingLight=mix(outgoingLight,vec3(.56,.39,.13),trim*fine*dash*grain);
                 }
-                outgoingLight*=.25+.75*smoothstep(.06,.8,r2);
-              #else
-                outgoingLight*=.46+.54*smoothstep(.09,.61,r2);
               #endif
+              outgoingLight*=.22+.78*smoothstep(.055,.54,r2);
               outgoingLight+=vec3(.12,.078,.04)*lampPower*glow*smoothstep(-.22,.68,along);
             }
           }
@@ -218,7 +236,8 @@ export function installLamps(root,id,hull=root,site=anchors[id]){
   // Share the same dimmer across the glass, bloom and shaft. Keep a
   // blue-black reflection in unlit glass instead of a white painted disc.
   const power=beam.material.uniforms.lampPower
-  const sweep=deckBounce(hull.material,site,power)
+  const facing=new T.Vector2()
+  const sweep=deckBounce(hull.material,site,power,facing)
   function setDamage(loss){
     power.value=loss===2 ? 0 : loss===1 ? .24 : 1
     beam.visible=power.value>0
@@ -229,24 +248,23 @@ export function installLamps(root,id,hull=root,site=anchors[id]){
     shader.uniforms.lampPower=power
     // All four designs share a 32 cm glass radius. Use the rest position
     // before skinning so the glass follows both standalone and rigged heads.
-    const glass='varying vec2 glassUV;\n#ifdef DECK_WEAR\nvarying vec3 enamel;\n#endif\n'
+    const glass='varying vec2 glassUV;\n#ifdef DECK_WEAR\nvarying vec4 enamel;\n#endif\n'
     shader.vertexShader=glass+shader.vertexShader.replace('#include <begin_vertex>',`
       #include <begin_vertex>
       #ifdef DECK_WEAR
-        enamel=position;
+        // Restore height above the deck before measuring dirt at the feet.
+        // Keep the texture in the rest pose through both rotations.
+        enamel=vec4(position,abs(normal.y));
+        #ifdef USE_SKINNING
+          if(skinIndex.x>1.5)enamel.y+=.46;
+          if(skinIndex.x>2.5)enamel.y+=1.05;
+        #endif
       #endif
       glassUV=vec2(position.x,(position.y-1.55)/.984808)/.32;
     `)
     shader.fragmentShader=(site.weathered?yardNoise:'')+glass+'uniform float lampPower;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
       #ifdef DECK_WEAR
-        // Use rest coordinates so paint moves with each rotating part.
-        vec2 uvPaint=enamel.xz+enamel.y*vec2(.57,.81);
-        float grain=yardNoise(uvPaint*32.);
-        float salt=yardNoise(uvPaint*4.7);
-        float closePaint=1.-smoothstep(.012,.075,length(fwidth(uvPaint)));
-        float foot=1.-smoothstep(.0,.38,enamel.y);
-        outgoingLight*=1.-.32*foot+closePaint*(.23*(salt-.5)+.17*(grain-.5));
-        outgoingLight=mix(outgoingLight,vec3(.11,.082,.053),.37*smoothstep(.81,.95,grain)*closePaint);
+        float paintPixel=max(length(dFdx(enamel.xyz)),length(dFdy(enamel.xyz)));
       #endif
       if(vColor.r>.96 && vColor.g>.78 && vColor.b<.64){
         float r2=dot(glassUV,glassUV);
@@ -263,6 +281,29 @@ export function installLamps(root,id,hull=root,site=anchors[id]){
         #else
           outgoingLight=glass+(bulb+reflector)*lampPower;
         #endif
+      #ifdef DECK_WEAR
+      }else{
+        vec2 uvPaint=enamel.xz+enamel.y*vec2(.57,.81);
+        float grain=yardNoise(uvPaint*32.);
+        float salt=yardNoise(uvPaint*4.7);
+        float closePaint=1.-smoothstep(.012,.055,paintPixel);
+        float foot=1.-smoothstep(.04,.49,enamel.y);
+        // Fine dark joints on upright faces, with oxide collecting below.
+        float side=1.-smoothstep(.4,.86,enamel.w);
+        float joint=min(abs(enamel.y-.105),abs(enamel.y-.46));
+        float seam=side*(1.-smoothstep(.005,.014+paintPixel*.5,joint));
+        float runs=yardNoise(enamel.xz*17.+enamel.y*vec2(.8,1.4));
+        float oxide=foot*smoothstep(.48,.85,runs*.7+grain*.3);
+        float chips=smoothstep(.72,.91,grain+.21*(salt-.5));
+        outgoingLight*=1.-.44*foot+closePaint*(.23*(salt-.5)+.17*(grain-.5)-.39*seam);
+        outgoingLight=mix(outgoingLight,vec3(.103,.057,.031),closePaint*(.38*oxide+.32*chips));
+        // The same patches deepen as the existing condition changes.
+        float stain=smoothstep(.48,.85,salt+.28*(runs-.5)+.16*(grain-.5)*closePaint);
+        // Keep sky-facing paint legible. Concentrate darker marks on
+        // the lower sides when the condition reaches its last stage.
+        float wear=(1.-lampPower)*(1.-lampPower);
+        outgoingLight*=1.-wear*(.08+.41*stain)*(.34+.66*max(side,foot));
+      #endif
       }
       #include <opaque_fragment>
     `)
@@ -284,6 +325,7 @@ export function installLamps(root,id,hull=root,site=anchors[id]){
       const motion=a+(site.offset??0)
       const turn=Number.isFinite(pose?.turn)?T.MathUtils.clamp(pose.turn,-1,1):Math.sin(motion+1.4)
       pod.rotation.y=home+.62*turn*power.value
+      facing.set(-Math.sin(pod.rotation.y),-Math.cos(pod.rotation.y))
       if(crest){
         // Normalized art channels share the preview clock and power fade.
         // Each class has its own rhythm over the twelve-second loop.
