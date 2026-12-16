@@ -1,5 +1,7 @@
 import * as T from 'three'
 
+import {drawMast,installMast} from './models/mast.js'
+
 // Original period impressions. Metres, -Z forward, +Y up. Bake a single
 // coloured mesh per hull so the number of fittings doesn't cost draw calls.
 export function historical(unit,year,playerHull=false,flexible=false){
@@ -10,6 +12,10 @@ export function historical(unit,year,playerHull=false,flexible=false){
     p.push(...a,...b,...d)
     tint.setHex(col)
     for(let i=0;i<3;i++)c.push(tint.r,tint.g,tint.b)
+  }
+  let mastRig
+  function playerMast(z,foot,top){
+    mastRig=drawMast({p,c,quad,cap},year,z,foot,top)
   }
   function quad(col,a,b,d,e){tri(col,a,b,d);tri(col,a,d,e)}
   function skin(col,a,b){
@@ -193,7 +199,8 @@ export function historical(unit,year,playerHull=false,flexible=false){
       }
       band(shadow,oval(walk,.88,3.45,.62),oval(walk+.66,1.04,3.32,.55))
       for(const [d,height,r] of [[-1.72,1.36,.16],[-.74,1.82,.125]]){
-        pole(iron,[0,walk+.58,z+d],[0,crown+height,z+d],r)
+        if(d===-1.72)playerMast(z+d,crown+.48,crown+height)
+        else pole(iron,[0,walk+.58,z+d],[0,crown+height,z+d],r)
         pole(slate,[0,walk+.59,z+d],[0,crown+.39,z+d],r+.11)
         pole(foam,[0,crown+.39,z+d],[0,crown+.49,z+d],r+.14)
       }
@@ -228,14 +235,18 @@ export function historical(unit,year,playerHull=false,flexible=false){
         for(let i=0;i<3;i++)block(ink,sign*1.22,top-.59,z-1.86+i*.66,.06,.31,.45)
       }
       for(const [d,height] of [[-.31,2.74],[.63,3.28],[2.17,2.03]]){
-        pole(iron,[0,top+.14,z+d],[0,top+height,z+d],.105)
+        if(d===-.31)playerMast(z+d,top+height*.58-.01,top+height)
+        else pole(iron,[0,top+.14,z+d],[0,top+height,z+d],.105)
         pole(grey,[0,top+.14,z+d],[0,top+height*.58,z+d],.21)
       }
     }else{
       block(skinColor,0,y*.87,L*tower,.28*B,h+.13*y,.135*L,.135*B,old?0:.5)
       block(old?grey:iron,0,y+h,L*tower+(old?0:.5),.29*B,.19,.135*L,.135*B)
       if(old&&!steam)block(iron,0,y+h+.18,L*tower,.37*B,.72,.095*L,.18*B)
-      for(let i=0;i<(steam?1:3);i++)pole(i===1?iron:grey,[0,y+h,L*tower+i*.54],[0,y+h+2.1+i*.45,L*tower+i*.54],.095)
+      const animated=detailed||(playerHull&&year===1917&&unit.name==='E class')
+      if(animated)playerMast(L*tower,y+h+.18,y+h+2.1)
+      for(let i=animated?1:0;i<(steam?1:3);i++)
+        pole(i===1?iron:grey,[0,y+h,L*tower+i*.54],[0,y+h+2.1+i*.45,L*tower+i*.54],.095)
     }
     if(detailed){
       // Contact shading uses the same dimensions as the stepped footing below.
@@ -544,5 +555,6 @@ export function historical(unit,year,playerHull=false,flexible=false){
   if(sailBase)root.userData.sailBase=sailBase
   root.userData.subFinish=shape==='sub'
   root.add(new T.Mesh(geo,new T.MeshStandardMaterial({vertexColors:true,roughness:.74})))
+  if(mastRig)installMast(root,mastRig)
   return root
 }

@@ -44,6 +44,7 @@ Art request · [Live periscope station #73](https://github.com/bpuryear/abyss-hu
 Art handoff · Two open #52 findings remain after #56 in models/kelp-bed.js. Check the shadow footprint at 512 texels per 250 m against the intended world radius. Compare fully compressed blades with upright ones during grounding for sideways motion away from the anchor. Please address both on the art branch.
 Art handoff · The 1944 Gato bridge shipped in #63 and the 1943 T class bridge in #69. Keep the same camera distance for future silhouette comparisons and preserve the simulation footprint.
 
+Art · [#73](https://github.com/bpuryear/abyss-hunters/issues/73) on `art/sable-mast` owns the playable boat mast geometry and lens transform, starting with 1987 Trafalgar. Check paired side and waterline views at both limits. Build owns station input and state.
 
 ## Standing priority · Sandbox systems first
 
