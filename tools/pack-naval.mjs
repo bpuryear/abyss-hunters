@@ -1,3 +1,4 @@
+import {packDeck} from './wave3/pack.mjs'
 // node tools/pack-naval.mjs path/to/exported/models
 import {readFileSync,writeFileSync} from 'node:fs'
 import {gzipSync} from 'node:zlib'
@@ -5,11 +6,13 @@ import {join} from 'node:path'
 import assert from 'node:assert/strict'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Box3,Vector3} from 'three'
-import {navalRegister,waveTwo} from '../naval-register.js'
+import {navalRegister,waveTwo,waveThree} from '../naval-register.js'
 import {packMesh} from './pack-mesh.mjs'
 
+const yard=process.argv.includes('--yard')
 const entries={}
 for(const unit of navalRegister){
+  if(waveThree.includes(unit)!==yard)continue
   const path=join(process.argv[2],unit.model+'.glb')
   const bytes=readFileSync(path)
   const {scene}=await new GLTFLoader().parseAsync(Uint8Array.from(bytes).buffer,'')
@@ -22,6 +25,7 @@ for(const unit of navalRegister){
   const size=bounds.getSize(new Vector3())
   console.log(unit.model,size.toArray().map(n=>n.toFixed(2)),bounds.min.y.toFixed(1),mesh.geometry.attributes.position.count,mesh.geometry.index.count/3)
   assert(Math.abs(size.z-unit.length)<unit.length*.05&&bounds.min.y<0&&bounds.max.y>0)
+  if(yard)assert(bounds.min.y>-18,unit.model+' below expected hull envelope')
   // Drop only small, disconnected fittings. Removing individual triangles
   // from a curved hull opens visible holes along the waterline.
   const geo=mesh.geometry,idx=geo.index.array,p=geo.attributes.position
@@ -70,6 +74,7 @@ for(const unit of navalRegister){
     assert(gap<.35,unit.model+' unattached halyard '+gap)
     stats.pin=pin
   }
+  if(yard)stats.deck=await packDeck(process.argv[2],unit.model)
   entries[unit.model]={...stats,distant:large.length/3,data:gzipSync(binary,{level:9}).toString('base64')}
 }
-writeFileSync('models/naval.json',JSON.stringify(entries,null,1)+'\n')
+writeFileSync(yard?'models/yard.json':'models/naval.json',JSON.stringify(entries,null,1)+'\n')

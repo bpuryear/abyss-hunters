@@ -236,6 +236,8 @@ For every new or visually changed 3D model, obtain independent visual criticism 
 - Link open follow-ups from the feature issue so the next contributor can find them. For a direct push, link the commit there. Reuse existing threads. When addressing feedback, link the fix and test result, or explain why the evidence supports a different decision.
 - Keep durable working agreements here and changes in priority in [issue #1](https://github.com/bpuryear/abyss-hunters/issues/1). Keep individual findings in GitHub discussions. A review does not grant merge permission.
 
+Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3 and #8. Art owns `art/working-decks` on #221. Check the next 25 optional crossings and articulated deck fittings, screen size, pause and distant rendering. Build retains planner, encounter, camera and control ownership.
+
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3 and #8. Art owns `art/fleet-readability` on #218. [Fleet review and integration register](docs/FLEET_REFIT.md). Build retains planner and camera ownership. Compare the unmarked carrier plates, then check the return to Sable from Photo. Recheck Knox and Garcia at equal distance.
 
 Art · [#3](https://github.com/bpuryear/abyss-hunters/issues/3) and [#8](https://github.com/bpuryear/abyss-hunters/issues/8) · Art owns `art/wave-two` on #207. [25 new naval crossings, critiques and replay](docs/WAVE_TWO.md). Check Deck detail, Keep angle and Switch boat in Photo. Test carrier recognition at equal distance on native hardware. Both issues remain open.

@@ -1,15 +1,34 @@
+import {workingDeck} from './deck.js'
+import refit from './refit.json' with {type:'json'}
+import yard from './yard.json' with {type:'json'}
 import {pennant} from './pennant.js'
 import * as T from 'three'
 import {gunzipSync} from 'three/addons/libs/fflate.module.js'
 import {decode,unpack} from './packed.js'
 import hulls from './naval.json' with {type:'json'}
 
-export const pennantPin=unit=>hulls[unit?.model]?.pin
+export const deckFocus=(unit,mode)=>mode==='pennant'?hulls[unit?.model]?.pin:
+  (refit[unit?.model]??yard[unit?.model]?.deck)?.focus
+
+// Distance in metres at the default Photo zoom. Keep small motions readable
+// while leaving orbit control with the player.
+const closeViews={
+  swiftsure:7,tango:7,resolution:8,sturgeon:9,losangeles:11,oscar:10,
+  grisha:10,brooke:11,virginia:12,petya:12,kashin:14,kresta1:14,knox:13,belknap:14,leander:13,
+  kynda:15,leahy:16,adams:15,longbeach:19,bristol:18,type21:15,california:17,garcia:17,
+  huszar:9,novara:12,flower:10,river:10,tribal:11,z36:12,cimarron:9,lst:13,
+  eclass:9,u27:9,tclass:9,viic:9,gato:9,b1:10,
+  yellowstone:19,emory:20,ugra:20,edenton:18,spear:33,algol:31
+}
+export function deckDistance(unit,mode){
+  if(mode==='pennant')return 16.275
+  return closeViews[unit.model]??(unit.kind==='sub'?14.7:24.15)
+}
 
 // Build only the crossing selected for this patrol. Use the same paint
 // and wear hooks as the other historical hulls in the ocean renderer.
 export function navalModel(unit){
-  const asset=hulls[unit.model]
+  const asset=hulls[unit.model]??yard[unit.model]
   const hull=unpack(asset,gunzipSync(decode(asset.data)).buffer)
   const root=new T.Group()
   const sub=unit.kind==='sub'
@@ -18,14 +37,23 @@ export function navalModel(unit){
   root.add(new T.Mesh(hull,material))
   root.userData.subFinish=sub
   const cloth=asset.pin&&pennant(asset.pin)
-  if(cloth){
-    material.defines={...material.defines,ABYSS_GALLERY:1}
-    root.add(cloth.mesh)
-    root.userData.animate=cloth.sample
+  const rig=asset.deck??refit[unit.model]
+  const deck=workingDeck(rig)
+  material.defines={...material.defines,ABYSS_GALLERY:1}
+  if(cloth)root.add(cloth.mesh)
+  root.add(deck.mesh)
+  let moving=true
+  root.userData.animate=t=>{
+    if(!moving)return
+    cloth?.sample(t)
+    deck.sample(t)
   }
   root.userData.detail=near=>{
+    moving=near
     hull.setDrawRange(0,(near?asset.triangles:asset.distant)*3)
     if(cloth)cloth.mesh.visible=near
+    deck.mesh.visible=near||rig.distant>0
+    deck.mesh.geometry.setDrawRange(0,(near?rig.triangles:rig.distant)*3)
   }
   return root
 }
@@ -50,6 +78,9 @@ export function skySheen(root){
       #else
         outgoingLight+=vec3(.14,.105,.075)*glint;
       #endif
+      // Nearly black paint (010101) marks recessed wells in the Blender deck.
+      // Suppress specular sky reflections on these shadowed faces.
+      if(max(max(vColor.r,vColor.g),vColor.b)<.0005)outgoingLight*=.035;
       #include <opaque_fragment>
     `)
   }

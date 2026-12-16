@@ -18,4 +18,15 @@ blender -b --factory-startup -t 1 --python-exit-code 1 -P tools/wave2/animate.py
 cp "$out/animated/pennant.json" models/pennant.json
 node tools/pack-naval.mjs "$out"
 node tools/wave2/check.mjs "$out/animated"
+for script in american coastal north supply service
+do
+  blender -b --factory-startup -t 1 --python-exit-code 1 -P "tools/wave3/$script.py" -- "$out"
+done
+for script in sub_refit early_refit gallery_refit
+do
+  blender -b --factory-startup -t 1 --python-exit-code 1 -P "tools/wave3/$script.py" -- "$out" "$out"
+done
+node tools/wave3/pack-refit.mjs "$out"
+node tools/pack-naval.mjs "$out" --yard
+node tools/wave3/check.mjs "$out"
 node tools/check-naval.mjs "$out"

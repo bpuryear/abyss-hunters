@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs'
 import {join} from 'node:path'
 import assert from 'node:assert/strict'
 import {waveTwo} from '../../naval-register.js'
-import {navalModel,pennantPin} from '../../models/naval.js'
+import {navalModel,deckFocus} from '../../models/naval.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {AnimationMixer,Vector3} from 'three'
 
@@ -21,7 +21,7 @@ for(const unit of waveTwo){
   const game=navalModel(unit),flag=game.children[1]
   assert.ok(flag.position.distanceTo(cloth.position)<1e-4)
   assert.ok(flag.scale.distanceTo(cloth.scale)<1e-4)
-  assert.equal(pennantPin(unit)[3],flag.scale.x)
+  assert.equal(deckFocus(unit,'pennant')[3],flag.scale.x)
   const mixer=new AnimationMixer(scene)
   mixer.clipAction(animations[0]).play()
   const p=flag.geometry.attributes.position

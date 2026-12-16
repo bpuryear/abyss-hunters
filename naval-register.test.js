@@ -6,14 +6,14 @@ import {fleets,vesselFor,regions} from './regions.js'
 import {encodeBattle,decodeBattle,record} from './single-check.js'
 import {step} from './sim.js'
 import {respond} from './combat-watch.js'
-import {navalModel} from './models/naval.js'
+import {navalModel,deckFocus,deckDistance} from './models/naval.js'
 import {weatherHull} from './weathering.js'
 import {transitOrbit} from './scale.js'
 import {Vector3,Matrix4} from 'three'
 
 test('Coastal transit options do not replace the standard fleet',()=>{
-  assert.equal(new Set(navalRegister.map(v=>v.model)).size,63)
-  assert.deepEqual(regions.map(r=>navalRegister.filter(v=>v.year===r.year).length),[6,6,45,6])
+  assert.equal(new Set(navalRegister.map(v=>v.model)).size,88)
+  assert.deepEqual(regions.map(r=>navalRegister.filter(v=>v.year===r.year).length),[6,6,70,6])
   for(const key of ['','transit-constructor','transit-__proto__',null])assert.equal(crossingHull(key),undefined)
   const s=startEncounter(5,false,0,true,true)
   assert.equal(vesselFor(s.battle.c,'P6'),fleets[2][6])
@@ -46,9 +46,9 @@ for(const unit of navalRegister){
       assert.deepEqual(copy,s)
     }
   })
-  test(unit.name+' keeps waterline, paint and one distant draw',()=>{
+  test(unit.name+' keeps waterline, paint and distant hull detail',()=>{
     const m=weatherHull(navalModel(unit))
-    assert.equal(m.children.length,waveTwo.includes(unit)?2:1)
+    assert.equal(m.children.length,waveTwo.includes(unit)?3:2)
     const g=m.children[0].geometry
     assert.ok(g.boundingBox.min.y<0&&g.boundingBox.max.y>0)
     assert.ok(Math.abs(g.boundingBox.max.z-g.boundingBox.min.z-unit.length)<3)
@@ -158,3 +158,37 @@ test('pennant folds share normals at dye boundaries and leave the pose cache imm
   }
   for(const model of [a,b])model.children.forEach(o=>{o.material.dispose();o.geometry.dispose()})
 })
+
+for(const unit of navalRegister){
+  test(unit.name+' deck pose follows the clock, skips distant animation and survives a seek',()=>{
+    const root=navalModel(unit)
+    const deck=root.children.find(o=>o.userData.fitting)
+    const pose=()=>deck.skeleton.bones.map(b=>[...b.position,...b.quaternion])
+    const {animate,detail}=root.userData
+    assert.ok(deckFocus(unit).every(Number.isFinite))
+    assert.ok(deckDistance(unit,'detail')>0)
+    assert.equal(!!deckFocus(unit,'pennant'),waveTwo.includes(unit))
+    const initial=pose()
+    animate(1.375)
+    const action=pose()
+    assert.ok(action.filter((a,i)=>a.some((v,j)=>Math.abs(v-initial[i][j])>.0001)).length>=2)
+    animate(1.375)
+    assert.deepEqual(pose(),action)
+    detail(false)
+    assert.equal(deck.visible,deck.geometry.drawRange.count>0)
+    assert.ok(deck.geometry.drawRange.count<=deck.geometry.index.count)
+    animate(2)
+    assert.deepEqual(pose(),action)
+    detail(true)
+    assert.ok(deck.visible)
+    assert.equal(deck.geometry.drawRange.count,deck.geometry.index.count)
+    animate(12)
+    assert.deepEqual(pose(),initial)
+    animate(13.375)
+    assert.deepEqual(pose(),action)
+    let disposed=false
+    deck.skeleton.dispose=()=>{disposed=true}
+    root.children.forEach(o=>{o.material.dispose();o.geometry.dispose()})
+    assert.ok(disposed)
+  })
+}
