@@ -1,0 +1,187 @@
+{
+  "method": "Five fresh Node process pairs with alternating order, before first on even indices. Same procedure and assets as cpu-before and cpu-after. Each row records the detailed Puffin result.",
+  "before": [
+    {
+      "meshes": 1,
+      "vertices": 33597,
+      "triangles": 22712,
+      "geometryBytes": 976197,
+      "textureBytes": 65536,
+      "totalBytes": 1041733,
+      "wallMs": {
+        "first": 8.0702,
+        "median": 4.214,
+        "max": 7.039
+      },
+      "cpuMs": {
+        "first": 6.757,
+        "median": 4,
+        "max": 8.628
+      }
+    },
+    {
+      "meshes": 1,
+      "vertices": 33597,
+      "triangles": 22712,
+      "geometryBytes": 976197,
+      "textureBytes": 65536,
+      "totalBytes": 1041733,
+      "wallMs": {
+        "first": 14.1605,
+        "median": 5.2895,
+        "max": 12.517
+      },
+      "cpuMs": {
+        "first": 10.022,
+        "median": 4.015,
+        "max": 7.993
+      }
+    },
+    {
+      "meshes": 1,
+      "vertices": 33597,
+      "triangles": 22712,
+      "geometryBytes": 976197,
+      "textureBytes": 65536,
+      "totalBytes": 1041733,
+      "wallMs": {
+        "first": 8.5114,
+        "median": 4.6153,
+        "max": 22.0976
+      },
+      "cpuMs": {
+        "first": 4.784,
+        "median": 3.9915,
+        "max": 8
+      }
+    },
+    {
+      "meshes": 1,
+      "vertices": 33597,
+      "triangles": 22712,
+      "geometryBytes": 976197,
+      "textureBytes": 65536,
+      "totalBytes": 1041733,
+      "wallMs": {
+        "first": 13.4423,
+        "median": 4.711,
+        "max": 25.2019
+      },
+      "cpuMs": {
+        "first": 12.52,
+        "median": 4.0015,
+        "max": 8.001
+      }
+    },
+    {
+      "meshes": 1,
+      "vertices": 33597,
+      "triangles": 22712,
+      "geometryBytes": 976197,
+      "textureBytes": 65536,
+      "totalBytes": 1041733,
+      "wallMs": {
+        "first": 3.7795,
+        "median": 4.1136,
+        "max": 8.3193
+      },
+      "cpuMs": {
+        "first": 4.002,
+        "median": 4.003,
+        "max": 8.002
+      }
+    }
+  ],
+  "after": [
+    {
+      "meshes": 1,
+      "vertices": 36491,
+      "triangles": 24660,
+      "geometryBytes": 1060235,
+      "textureBytes": 65536,
+      "totalBytes": 1125771,
+      "wallMs": {
+        "first": 33.9949,
+        "median": 4.7465,
+        "max": 36.2651
+      },
+      "cpuMs": {
+        "first": 12.047,
+        "median": 4,
+        "max": 15.011
+      }
+    },
+    {
+      "meshes": 1,
+      "vertices": 36491,
+      "triangles": 24660,
+      "geometryBytes": 1060235,
+      "textureBytes": 65536,
+      "totalBytes": 1125771,
+      "wallMs": {
+        "first": 9.8257,
+        "median": 4.5052,
+        "max": 21.8004
+      },
+      "cpuMs": {
+        "first": 7.984,
+        "median": 4.0205,
+        "max": 7.998
+      }
+    },
+    {
+      "meshes": 1,
+      "vertices": 36491,
+      "triangles": 24660,
+      "geometryBytes": 1060235,
+      "textureBytes": 65536,
+      "totalBytes": 1125771,
+      "wallMs": {
+        "first": 9.387,
+        "median": 6.64,
+        "max": 55.1318
+      },
+      "cpuMs": {
+        "first": 10.998,
+        "median": 7.326,
+        "max": 42.702
+      }
+    },
+    {
+      "meshes": 1,
+      "vertices": 36491,
+      "triangles": 24660,
+      "geometryBytes": 1060235,
+      "textureBytes": 65536,
+      "totalBytes": 1125771,
+      "wallMs": {
+        "first": 15.4653,
+        "median": 5.1682,
+        "max": 8.352
+      },
+      "cpuMs": {
+        "first": 13.508,
+        "median": 4.0075,
+        "max": 8.01
+      }
+    },
+    {
+      "meshes": 1,
+      "vertices": 36491,
+      "triangles": 24660,
+      "geometryBytes": 1060235,
+      "textureBytes": 65536,
+      "totalBytes": 1125771,
+      "wallMs": {
+        "first": 8.1278,
+        "median": 4.7033,
+        "max": 18.8837
+      },
+      "cpuMs": {
+        "first": 7.926,
+        "median": 4.0095,
+        "max": 7.991
+      }
+    }
+  ]
+}

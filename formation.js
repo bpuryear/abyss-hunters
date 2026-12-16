@@ -1,3 +1,17 @@
+// Use the chart dimensions for individual convoy photography. Compress the
+// range difference so smaller hulls still occupy less of the frame.
+const liner={length:148,beam:22},tug={length:42,beam:11}
+export function convoyHull(kind){
+  return kind==='liner'?liner:kind==='tug'?tug:undefined
+}
+export function seaOrbit(radius,hull){
+  if(!hull)return 1.49*radius
+  const factor=Math.min(1,(hull.length/liner.length)**(2/3))
+  // Ease the final stretch of wheel travel to leave room for heave and roll.
+  const clearance=.25*Math.max(0,105-radius)*(1-factor)
+  return 1.49*(radius*factor+clearance)
+}
+
 // North is screen right. The eye looks west, down at the sea. Use the
 // nearest face of a conservative box around each ship for perspective fit.
 export const formationPitch=.78

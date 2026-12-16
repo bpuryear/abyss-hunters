@@ -26,8 +26,17 @@ export function crossingModel(id){
   }
   geometry.setAttribute('coatingType',new T.BufferAttribute(coating,1))
   const shade=deckShade(tug?5.5:11,tug?21:74)
+  // Broad blockers from puffin.py in local Y-up metres. Preserve the
+  // baked corner shading on small fittings and the open towing deck.
+  if(tug){
+    shade.box(0,4,-4,8,2.9,13)
+    shade.box(0,6.65,-5,6,2.3,8)
+    shade.box(0,9.25,-5.4,7.3,2.65,6)
+    shade.box(0,4.2,5.15,4,2.9,2.8)
+    shade.box(0,3.66,-14,2.1,1.5,1.5)
+  }
   const root=new T.Group()
-  root.add(new T.Mesh(geometry,merchantPaint(shade)))
+  root.add(new T.Mesh(geometry,merchantPaint(shade,tug)))
   const solid=geometry.index.count-packed.ranges.at(-1).triangles*3
   root.userData.setRiggingDetail=ppm=>geometry.setDrawRange(0,ppm*.08<.25?solid:Infinity)
   return root

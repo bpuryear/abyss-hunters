@@ -59,3 +59,7 @@ Both preferred the new geometry in eight views. Neither preferred the new Puffin
 - **Puffin** gains a rounded bow, working deck and supported fenders. At about 130 pixels wide the darker cabin merges with waves. One reviewer preferred the old ship and one tied. Keep the lighter model for general traffic and test brighter cabin paint at the same live framing before increasing detail further.
 
 All 1,104 tests passed. Production and offline builds passed. Standalone Chromium recorded zero external requests and zero script errors.
+
+## Follow-up
+
+[The Puffin refit](PUFFIN.md) revisits the live-view loss, with separate art and camera comparisons.

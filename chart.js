@@ -6,6 +6,7 @@ import {escortAt} from './crossing.js'
 import {pairFrame,passageFrame} from './chart-frame.js'
 import {breadcrumbs} from './breadcrumbs.js'
 import {paintLabels} from './chart-labels.js'
+import {convoyHull} from './formation.js'
 import {gridSpacing,planform} from './scale.js'
 import {vesselFor,regions} from './regions.js'
 import {convoyAtOuter,occupied} from './traffic.js'
@@ -465,7 +466,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
           reserve(a,b,6)
           continue
         }
-        const unit=v.kind==='liner'?{length:148,beam:22}:{length:42,beam:11}
+        const unit=convoyHull(v.kind)
         const size=physical?scale:Math.max(scale,(v.kind==='liner'?25:16)/unit.length)
         const half=size*unit.length/2,beam=size*unit.beam/2,angle=v.heading*Math.PI/180
         const dx=Math.abs(Math.sin(angle))*half+beam,dy=Math.abs(Math.cos(angle))*half+beam

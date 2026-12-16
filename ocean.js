@@ -9,7 +9,7 @@ import {regionalBed} from './regional-bed.js'
 import {keel} from './seabed.js'
 import {floorMesh} from './floor-mesh.js'
 import {viewAngle} from './view-angle.js'
-import {seaRuler,formationFrame,formationPitch,formationExtent} from './formation.js'
+import {convoyHull,seaOrbit,seaRuler,formationFrame,formationPitch,formationExtent} from './formation.js'
 import {renderScale} from './graphics.js'
 import {writeSternPath} from './stern.js'
 import {createCurrentTrail} from './current-trail.js'
@@ -1112,11 +1112,13 @@ export function createOcean(canvas){
      if(!force&&cached===key)return
      cached=key
    }else cached=''
-   const unit=vesselFor(b?.c,focus?.id??'Sable')
+   const convoy=bluewater&&!sharedOrbit&&!group&&!inWake&&focus&&traffic?.includes(focus)
+     ?convoyHull(focus.kind):null
+   const unit=convoy??vesselFor(b?.c,focus?.id??'Sable')
    // Bring the opening camera closer to Sable without resizing the hull.
    // Match scale still uses one shared orbit for every subject.
    const ownLow=lowOrbit&&!focus&&bluewater&&!sharedOrbit
-   const distance=ownLow?submergedOrbit(rad,depth):rad*1.49
+   const distance=ownLow?submergedOrbit(rad,depth):seaOrbit(rad,convoy)
    const orbit=bluewater&&!sharedOrbit?Math.max(distance,(unit?.length??105)*.5+12):
      b?.offshore&&focus&&focus.kind!=='site'&&!sharedOrbit?Math.max(125,rad*1.6):
      orbitDistance(unit?.length??105,focus?.kind==='site',sharedOrbit,rad)
