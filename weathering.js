@@ -48,6 +48,11 @@ const paint=`
   float seam=yardLine(min(edge.x,edge.y),.014,pixel*.66)*nearPlates;
   float stud=length(vec2(edge.x-.082,(fract(plate.y*8.)-.5)*.20875));
   float rivet=yardLine(stud,.026,pixel*.6)*nearSpecks;
+  #ifdef DECK_FINISH
+    // Keep the high-contrast joint grid off the glazing and pale paint.
+    seam*=.26+.34*coating;
+    rivet*=.55;
+  #endif
   float runoff=yardNoise(metal*vec2(5.2,.34));
   float rust=upright*smoothstep(.56,.9,runoff+.18*(coating-.5))*
              (.06+.24*mottling+.21*seam)*nearPlates;
@@ -113,6 +118,7 @@ export function weatherHull(model){
     scars.value=marks??clean
   }
   for(const mat of materials){
+    if(model.userData.deckFinish)mat.defines={...mat.defines,DECK_FINISH:1}
     if(model.userData.subFinish)mat.defines={...mat.defines,SUB_FINISH:1}
     const previous=mat.onBeforeCompile
     // Capture before wrapping. Three's default key is the hook source.

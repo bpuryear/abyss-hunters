@@ -1,6 +1,7 @@
 import * as T from 'three'
 
 import {drawMast,installMast} from './models/mast.js'
+import {capitalDeck} from './models/capital-deck.js'
 
 // Original period impressions. Metres, -Z forward, +Y up. Bake a single
 // coloured mesh per hull so the number of fittings doesn't cost draw calls.
@@ -13,7 +14,8 @@ export function historical(unit,year,playerHull=false,flexible=false){
     tint.setHex(col)
     for(let i=0;i<3;i++)c.push(tint.r,tint.g,tint.b)
   }
-  let mastRig
+  const capital=year===1987&&shape==='capital'&&unit.name==='Iowa'
+  let mastRig,capitalRig
   function playerMast(z,foot,top){
     mastRig=drawMast({p,c,quad,cap},year,z,foot,top)
   }
@@ -40,8 +42,9 @@ export function historical(unit,year,playerHull=false,flexible=false){
   const up=new T.Vector3(0,1,0)
   function pole(col,a,b,r=.055){
     const q=new T.Quaternion().setFromUnitVectors(up,new T.Vector3(...b).sub(new T.Vector3(...a)).normalize())
-    const ring=v=>Array.from({length:6},(_,i)=>{
-      const t=i*Math.PI/3
+    const sides=capital&&r<.1?4:6
+    const ring=v=>Array.from({length:sides},(_,i)=>{
+      const t=i*Math.PI/(sides/2)
       return new T.Vector3(r*Math.cos(t),0,r*Math.sin(t)).applyQuaternion(q).add(new T.Vector3(...v)).toArray()
     })
     const A=ring(a),D=ring(b)
@@ -65,7 +68,9 @@ export function historical(unit,year,playerHull=false,flexible=false){
   // its lathed surface so fittings and plate edges keep their sharp creases.
   let sailBase
   const smooth=[]
-  if(shape==='sub'){
+  if(capital){
+    capitalRig=capitalDeck({block,pole,quad,tri},()=>p.length/3)
+  }else if(shape==='sub'){
     const skinColor=old?0x465456:0x242e33
     const detailed=playerHull&&year===1987&&unit.name==='Trafalgar'
     const stations=detailed?sableProfile():old?[[-.5,.01],[-.486,.43],[-.45,.69],[-.36,.91],[-.21,1],[.23,1],[.39,.67],[.47,.35],[.5,.08]]:
@@ -556,5 +561,9 @@ export function historical(unit,year,playerHull=false,flexible=false){
   root.userData.subFinish=shape==='sub'
   root.add(new T.Mesh(geo,new T.MeshStandardMaterial({vertexColors:true,roughness:.74})))
   if(mastRig)installMast(root,mastRig)
+  if(capitalRig){
+    root.userData.flyPennant=capitalRig(geo)
+    root.userData.deckFinish=true
+  }
   return root
 }
