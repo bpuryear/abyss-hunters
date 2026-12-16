@@ -1,5 +1,5 @@
 import {encodeBattle,decodeBattle} from './single-check.js'
-import {campaignSeeds,ceasefireAt,missedDeparture,nextMorning,replayLimit,morrowWindow,reliefScheduled,surveyOffered,surveySeconds,surveySite,volunteerFrom,volunteerUntil} from './captain-calendar.js'
+import {campaignSeeds,pickupDue,ceasefireAt,missedDeparture,nextMorning,replayLimit,morrowWindow,reliefScheduled,surveyOffered,surveySeconds,surveySite,volunteerFrom,volunteerUntil} from './captain-calendar.js'
 
 export const captainKey='abyss.captain.1'
 const departure='1984-06-18T06:00:00Z'
@@ -78,7 +78,7 @@ function validOutcome(mission,time,result,scheduled){
     volunteeredAt<volunteerFrom||volunteeredAt>Math.min(time,volunteerUntil)))return false
   if(mission==='survey'||voluntary)return reportedAt===null||Number.isInteger(reportedAt)&&
     reportedAt>=(volunteeredAt??0)+surveySeconds&&reportedAt<=Math.min(time,surveySite.due)
-  const due=mission==='onward'?900:mission==='replacement'?1200:0
+  const due=pickupDue(mission)
   return collectedAt===null||returnTime(collectedAt)&&collectedAt<=Math.min(time,due)
 }
 const inPort=c=>c.departure===departure?!!c.portReport:!!c.secondReport

@@ -19,6 +19,14 @@ export function eastReserved(s){
 export const campaignSeeds=[7,8,10]
 export const reliefScheduled=seed=>seed!==8
 
+// Seconds after the second departure. Collection on the final tick counts.
+export const pickupDue=mission=>mission==='onward'?900:mission==='replacement'?1200:0
+export function missedPickup(career){
+  const due=pickupDue(career.mission)
+  const report=career.secondReport??career.ending
+  return !!due&&report?.collectedAt===null&&(career.secondReport?.time??ceasefireAt)>=due
+}
+
 export const surveySite={x:1000,y:2500,radius:500,due:1200}
 export const surveySeconds=60
 export const volunteerFrom=180

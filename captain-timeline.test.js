@@ -2,7 +2,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {campaignHistory,serviceHistory} from './captain-timeline.js'
-import {loadCaptain,stayCaptain,endCaptain} from './captain-save.js'
+import {loadCaptain,stayCaptain,endCaptain,nextCaptain,settleCaptain} from './captain-save.js'
+import {startCareerPatrol} from './captain-patrol.js'
+import {advanceCareer} from './captain-watch.js'
 
 const {cases}=JSON.parse(readFileSync(new URL('./docs/evidence/service-ledger/report.json',import.meta.url)))
 const career=raw=>loadCaptain({getItem:()=>raw}).career
@@ -112,9 +114,12 @@ test('Patrol links follow the responder, then delivery or the end of the voyage'
       assert.deepEqual(links(inPort)[1],job)
       assert.equal(serviceHistory(inPort).at(-1).second,job.second)
       assert.ok(!serviceHistory(inPort).some(e=>e.title==='Reykjavík accord'))
+    }else if(c.ending.collectedAt===null){
+      assert.equal(job.title,'Pier pickup closed')
+      assert.match(job.detail,/accepted the assignment/)
     }else{
       assert.equal(job.title,'Reykjavík accord')
-      assert.match(job.detail,c.ending.collectedAt?/undelivered/:/without collecting/)
+      assert.match(job.detail,/undelivered/)
     }
   }
 })
@@ -126,7 +131,7 @@ test('One morning can have multiple reports. Free patrol links to Sable’s deci
     assert.equal(first.title,'No relief vessel available')
     assert.equal(first.second,900)
     assert.equal(second?.title,({sent:'Weather report sent',missed:'Survey window closed',
-      replacement:'Reykjavík accord',explore:'Second departure'})[choice])
+      replacement:'Pier pickup closed',explore:'Second departure'})[choice])
     if(choice==='explore'){
       assert.equal(second.second,86400)
       assert.equal(second.source,'HMS Sable')
@@ -150,3 +155,74 @@ test('An early port record cannot reveal the next storm, sailing or missed surve
   survey.secondReport.time=1200
   assert.equal(links(survey)[1].title,'Survey window closed')
 })
+
+for(const [id,deadline,title] of [['B',900,'Mail pickup closed'],['D',1200,'Pier pickup closed']]){
+  test(title+' · link the first event that prevented delivery, never a future deadline',()=>{
+    const c=saved(id)
+    c.ending.collectedAt=null
+    const closure=()=>serviceHistory(c).filter(e=>e.title===title)
+    assert.equal(closure().length,1)
+    assert.equal(links(c)[1].second,86400+deadline)
+    assert.equal(links(c)[1].title,title)
+    delete c.ending
+    c.secondReport={time:deadline-1,collectedAt:null}
+    assert.deepEqual(closure(),[])
+    assert.equal(links(c)[1].title,'Return to Faslane')
+    c.ending={location:'port',collectedAt:null}
+    assert.equal(links(c)[1].title,'Return to Faslane')
+    assert.match(closure()[0].detail,/returned without cargo/)
+    delete c.ending
+    c.secondReport.time=deadline
+    assert.equal(links(c)[1].title,title)
+    assert.equal(closure().length,1)
+    c.secondReport.time+=500
+    c.secondReport.collectedAt=deadline
+    assert.deepEqual(closure(),[])
+    assert.match(links(c)[1].detail,/delivered/)
+    assert.equal(serviceHistory(c).find(e=>e.title==='Cargo aboard').second,86400+deadline)
+  })
+}
+
+test('Unaccepted work is a public event, never a missed assignment',()=>{
+  const stay=saved('C')
+  const mail=campaignHistory(stay).find(e=>e.title==='Mail pickup closed')
+  assert.equal(mail.second,87300)
+  assert.equal(mail.patrol,undefined)
+  assert.match(mail.detail,/remained in port/)
+  const {runs}=JSON.parse(readFileSync(new URL('./docs/evidence/morrow-passage/comparison.json',import.meta.url)))
+  for(const {choice,raw} of runs){
+    const history=campaignHistory(career(raw))
+    const atClose=history.filter(e=>e.second===87600)
+    const pier=atClose.find(e=>e.title==='Pier pickup closed')
+    assert.equal(pier.patrol,choice==='replacement'?2:undefined)
+    if(choice==='missed'){
+      assert.equal(atClose.length,2)
+      assert.deepEqual(atClose.filter(e=>e.patrol).map(e=>e.title),['Survey window closed'])
+    }
+  }
+})
+
+for(const [mission,due] of [['onward',900],['replacement',1200]]){
+  test(mission+' · last tick collection survives the port checkpoint and reload',()=>{
+    const fixture=cases.find(c=>c.id===(mission==='onward'?'B':'A'))
+    let raw=fixture.first
+    const store={getItem:()=>raw,setItem:(_,value)=>{raw=value}}
+    const next=nextCaptain(career(raw),mission)
+    const state=startCareerPatrol(mission,mission==='onward',next.seed)
+    const {pickup}=state.battle.career
+    assert.equal(pickup.due,due)
+    // Isolate the inclusive deadline with a controlled position and return.
+    state.time=due
+    state.x=mission==='onward'?500+due:pickup.x
+    state.y=pickup.y
+    advanceCareer(state)
+    assert.equal(pickup.at,due)
+    state.time+=600
+    state.result='win'
+    assert.ok(settleCaptain(next,state,raw,store).ok)
+    const restored=loadCaptain(store).career
+    assert.equal(restored.secondReport.collectedAt,due)
+    assert.match(links(restored)[1].detail,/delivered/)
+    assert.ok(!serviceHistory(restored).some(e=>e.title.endsWith('pickup closed')))
+  })
+}

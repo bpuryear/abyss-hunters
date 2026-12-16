@@ -1,4 +1,4 @@
-import {ceasefireAt,nextMorning as tomorrow,diversionAt,reopenAt,morrowWindow,morrowSchedule,westStart,westEnd} from './captain-calendar.js'
+import {missedPickup,pickupDue,ceasefireAt,nextMorning as tomorrow,diversionAt,reopenAt,morrowWindow,morrowSchedule,westStart,westEnd} from './captain-calendar.js'
 import {campaignExits,chartCoast} from './captain-ui.js'
 
 const storm=1200
@@ -10,7 +10,8 @@ export function campaignHistory(career){
 
 // A patrol link follows the event that determined credit. Time alone is
 // ambiguous when a return and a scheduled change share the same second.
-export function serviceHistory({ending,portReport:first,secondReport:second,mission,events,stayed}){
+export function serviceHistory(career){
+  const {ending,portReport:first,secondReport:second,mission,events,stayed}=career
   if(!first)return []
   const outcome=ending??second
   const reportedAt=outcome?.reportedAt
@@ -48,6 +49,16 @@ export function serviceHistory({ending,portReport:first,secondReport:second,miss
   if(mail)add(tomorrow,'Lark','Island mail sailed','Lark left with the island mail.','Lark')
   if(pier)add(tomorrow,'West Pier','Supplies ready','The pier offered a replacement pickup until 06:20 UTC.','West Pier')
   const late=first.time>tomorrow
+  const missed=missedPickup(career)
+  if((mail||pier)&&outcome?.collectedAt==null){
+    const due=pickupDue(mail?'onward':'replacement')
+    const site=mail?'Lark':'West Pier'
+    const detail=missed?'Sable accepted the assignment but did not collect the cargo in time.':
+      mission==='onward'||mission==='replacement'?'Sable returned without cargo before the pickup window closed.':
+      late?'Sable missed the departure while still on first patrol. No pickup assigned.':
+      stayed?'Sable remained in port. No pickup assigned.':'Sable did not take this assignment.'
+    add(tomorrow+due,site,mail?'Mail pickup closed':'Pier pickup closed',detail,site,missed?2:undefined)
+  }
   if(late){
     add(tomorrow,ship,'Still on first patrol','Sable was still at sea. The 06:00 departure passed.','West Sound')
   }else if(stayed){
@@ -73,7 +84,7 @@ export function serviceHistory({ending,portReport:first,secondReport:second,miss
     if(outcome.collectedAt!==null)
       add(tomorrow+outcome.collectedAt,ship,'Cargo aboard','You collected the '+cargo+'. Delivery required a return to port.',place)
     if(second)add(tomorrow+second.time,ship,'Return to Faslane',free?'Free patrol ended in port.':
-      second.collectedAt===null?'You returned without the '+cargo+'.':'You delivered the '+cargo+'.','Faslane',free?undefined:2)
+      second.collectedAt===null?'You returned without the '+cargo+'.':'You delivered the '+cargo+'.','Faslane',free||missed?undefined:2)
   }
   if(service)for(const e of morrowSchedule(reportedAt))add(tomorrow+e.second,'Morrow',e.title,e.detail,e.place)
   const atClosure=stayed||second?.time<=diversionAt||late&&first.time<=tomorrow+diversionAt?'Sable was in Faslane.':'Sable was at sea.'
@@ -87,7 +98,7 @@ export function serviceHistory({ending,portReport:first,secondReport:second,miss
       cargoAtSea?'Sable was at sea without collecting the '+(mission==='onward'?'island mail.':'pier supplies.'):
       'Sable was still at sea.'
     add(tomorrow+ceasefireAt,world,'Reykjavík accord','Both delegations ratified the ceasefire. '+status,
-      undefined,cargoAtSea?2:undefined)
+      undefined,cargoAtSea&&!missed?2:undefined)
   }
   return history.sort((a,b)=>a.second-b.second)
 }

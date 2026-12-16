@@ -205,7 +205,7 @@ From **Service record** in Faslane or the [ceasefire review](evidence/patrol-evi
 | --- | --- |
 | First patrol | The actual transfer by Sable or Lark, the no-relief notice or a return before the deadline |
 | Weather survey | The [transmission](evidence/patrol-evidence/1440-sent-event2.jpg) that earned credit, the expired window or an early return without a report |
-| Pier supplies or island mail | The [return](evidence/patrol-evidence/1440-interim-event2.jpg) that decides delivery, or the [accord at sea](evidence/patrol-evidence/1440-aboard-event2.jpg) if the patrol ended before delivery |
+| Pier supplies or island mail | The [expired pickup](#pickup-deadlines-in-the-record), the [return](evidence/patrol-evidence/1440-interim-event2.jpg) that decides delivery, or the [accord at sea](evidence/patrol-evidence/1440-aboard-event2.jpg) if the patrol ended before delivery |
 | Second free patrol | The voluntary report or expired survey if you volunteered. Otherwise the link opens Sable’s departure decision, including when another vessel sailed that same second. |
 | Stay in port or miss the sailing | Only the first patrol has a link |
 
@@ -262,3 +262,19 @@ An independent Astra simulation run found that West changed from a 12 s hold to 
 These are planning estimates. A moving pickup, time spent turning, a different depth or speed, unscheduled traffic and side trips can change the result. [Free patrol](evidence/patrol-estimates/1440-morrow-explore.jpg) shows a direct return before optional diversions. Guide sets a higher speed, so the comparison resets it to 9 kn.
 
 Run `node --test captain-estimates.test.js` for both voyages and the seed comparisons. Run `npm run build && npm run offline && node tools/captain-estimates.mjs` for the [browser checks](evidence/patrol-estimates/report.json). Across 18 previews the campaign save stayed byte-identical, the estimates and sail action were visible together, and all eight launches opened the selected mission at 00:00. The browser checks cover selection and departure. The timed returns use the simulation.
+
+## Pickup deadlines in the record
+
+On 19 June, **View deadline** now opens the event that ruled out delivery. The same public pickup can close while the captain is doing another job. The record counts only assignments the captain accepted.
+
+| What happened | What the player can review |
+| --- | --- |
+| No mail collected by 06:15 | [Lark’s pickup closed](evidence/pickup-history/sea-32x-deadline.jpg) |
+| No supplies collected by 06:20 | [Patrol 2](evidence/pickup-history/1440-replacement-review.jpg) links to [West Pier](evidence/pickup-history/1440-replacement-event2.jpg), even if the survey also expired at 06:20 |
+| Returned before the pickup expired | The return ends the assignment. The port record stops there. |
+| Collected cargo and remained at sea | [The accord](evidence/pickup-history/1920-aboard-event2.jpg) ended the chance to deliver. |
+| Stayed at Faslane | [The public window closed](evidence/pickup-history/1440-C-pickup.jpg) without creating an assignment or a second patrol. |
+
+A separate Astra reader saw the stay in port and correctly reported one assist and no failed job. The heading “Mail pickup closed” briefly suggested a missed duty before the reader checked the detail. A fresh Astra reader identified the accepted job, the 06:20 miss and the separate 06:45 accord. The reader could not tell where Sable was at 06:20 or why it missed the pickup. The saved summary contains neither fact. The marker locates the opportunity. It does not reconstruct Sable’s track.
+
+Run `node --test captain-timeline.test.js` for simultaneous events, early returns and controlled final-second pickups through save and reload. After `npm run build && npm run offline`, repeat the Chromium runs with `node tools/captain-evidence.mjs` for [service links](evidence/pickup-history/links.json), `node tools/captain-ending.mjs` for [1× and 32× endings](evidence/pickup-history/accord.json) and `node tools/captain-timeline.mjs` for [forward and reverse review](evidence/pickup-history/timeline.json).

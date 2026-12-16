@@ -86,6 +86,7 @@ async function play(width,height,scale){
         assert.equal(frame.text.includes('North Haven closed'),second>=1200)
         if(second===88200)assert.ok(frame.text.includes(career.stayed||career.secondReport?.time<=1800?'Sable was in Faslane.':'Sable was at sea.'))
         if(career.stayed)assert.doesNotMatch(frame.text,/patrol 2|second patrol|second departure|Sable (?:sailed|departed) again/i)
+        if(second===87300||second===87600)await shot(id+'-pickup')
         if([0,88200,88500,89100].includes(second)||id==='C'&&second===86400)await shot(id+'-'+second)
       }
       // Checkpoint times are measured from 18 June 06:00 UTC. Day two starts at +86400.
@@ -94,6 +95,14 @@ async function play(width,height,scale){
       assert.equal(times.at(-1),89100)
       const required=[0,career.portReport.at,1200,career.portReport.time,86400,86400,88200,88500,89100]
       if(career.ending.collectedAt)required.push(86400+career.ending.collectedAt)
+      else{
+        const mail=career.events.includes('lark-sailing')
+        const due=mail?87300:87600
+        required.push(due)
+        const frame=run.frames.find(f=>f.second===due)
+        assert.match(frame.text,mail?/Mail pickup closed/:/Pier pickup closed/)
+        assert.match(frame.text,career.stayed?/No pickup assigned/:/accepted the assignment/)
+      }
       if(career.secondReport)required.push(86400+career.secondReport.time)
       assert.deepEqual(times,required.sort((a,b)=>a-b))
       const morning=run.frames.filter(f=>f.second===86400)

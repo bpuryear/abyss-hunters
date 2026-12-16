@@ -168,6 +168,18 @@ async function play(location,rate){
     assert.equal(await slot(),settled)
     await resume(settled)
     assert.equal(await finish('restored'),text)
+    if(location==='sea'){
+      assert.equal(await p.innerText('#patrolEvent2'),'View deadline')
+      await enter('#patrolEvent2')
+      run.deadline=await p.innerText('#eventFrame')
+      assert.match(run.deadline,/19 June · 06:15:00 UTC/)
+      assert.match(run.deadline,/Mail pickup closed/)
+      assert.match(run.deadline,/accepted the assignment/)
+      await shot('deadline')
+      await enter('#backToReview')
+      assert.ok(await p.isVisible('#patrolEvent2:focus'))
+      assert.equal(await slot(),settled)
+    }
     await enter('#reviewHome')
     await enter('#continueCareer')
     assert.equal(await p.innerText('#panel[open]'),text)
