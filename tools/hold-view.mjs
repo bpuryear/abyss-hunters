@@ -113,10 +113,13 @@ try{
     await p.waitForSelector('#game:not(.exterior) #map:visible')
     await p.keyboard.press('v')
     await p.waitForSelector('#game.exterior #viewRibbon b:visible')
-    await modes(false,false)
+    await modes(true,false)
     const back=await snap('back')
     assert.ok(back.paused&&back.time===pinned.time)
     assert.deepEqual(back.orders,start.orders)
+    assert.ok(distance(rejoined.view,back.view)<=1)
+    await p.keyboard.press('Shift+g')
+    await modes(false,false)
   }
   assert.deepEqual(log.errors,[])
   log.passed=true

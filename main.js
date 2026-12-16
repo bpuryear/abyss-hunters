@@ -740,6 +740,7 @@ function start(state,restored=null){
   cancelSeek()
   recentCourse.length=0
   review=restored?.review??(state.single?[reviewFrame(state)]:[])
+  holdView(false)
   visual.reset();poses.align();render?.reset()
   breaches=restored?.breaches??breachHistory()
   if(!restored){
@@ -776,6 +777,7 @@ function start(state,restored=null){
   map.setInset(false);map.adjust('reset',s)
   if(s.battle?.duty&&!s.battle.secured)map.adjust('duty',s)
   view(false);sound.cue('start');refresh()
+  if(restored&&s.single)act('chart').focus({preventScroll:true})
   // A restored chart stays paused through the initial webfont load.
   if(restored)document.fonts.ready.then(()=>{
     if(s===state&&paused&&!panel.open)refresh()
@@ -979,7 +981,8 @@ function bridgeLayout(){
   act('pinCamera').hidden=!pin
   act('holdView').hidden=!pin
   if(!pin){
-    holdView(false)
+    // A chart visit keeps compass hold. A new patrol starts with a fresh camera.
+    if(external||station||s.result)holdView(false)
     render?.releasePin()
   }
   $('moreDetails').textContent=active?'Full HUD':'Corner HUD'
@@ -1001,8 +1004,13 @@ function bridgeLayout(){
     }
     if($('hintText').textContent==='Drag to orbit   ·   Scroll to zoom')$('hintText').textContent=''
   }
-  if(prior?.matches('button,select,input')&&!prior.getClientRects().length&&!panel.open&&!photo)
-    (active&&!$('depthAhead').hidden?$('toggleAhead'):available?$('moreDetails'):act(external?'external':'chart')).focus({preventScroll:true})
+  if(prior?.matches('button,select,input')&&!prior.getClientRects().length&&!panel.open&&!photo){
+    // The compact exterior replaces the active view button with the return action.
+    const next=active&&prior===act('external')?act('chart'):
+      active&&!$('depthAhead').hidden?$('toggleAhead'):
+      available?$('moreDetails'):act(external?'external':'chart')
+    next.focus({preventScroll:true})
+  }
 }
 function refresh(){
   if(s?.battle?.survey164)selectedId=s.battle.selected
