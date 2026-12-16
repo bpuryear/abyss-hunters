@@ -155,3 +155,38 @@ OUT=results/spacing/play node tools/kelp219.mjs
 DIR=results/spacing node tools/kelp-render-cost219.mjs
 OUT=results/spacing/helm BEFORE=docs/evidence/core219/patrol/report.json node tools/shelf217.mjs
 ```
+
+## Stone and sediment around the holdfast
+
+At the 3 m camera clearance the upright stems sometimes seemed suspended. The old game mesh spent 624 triangles on a single stone mostly below the seabed. On [the shelf task](https://github.com/bpuryear/abyss-hunters/issues/3) we tried showing nine chipped stones around a lower ledge, then varied how far the sediment covers each one. Placement uses the same regional seed as the plant, so returning gives the same pattern. Different sites can expose anything from a single central rock to a patch of gravel. A flat-bed check of 4,096 seeds found 342 distinct combinations of visible chips. That counts even a single exposed vertex. Fewer patterns will be distinguishable in play.
+
+![Fan, broad blades and spire. Top row shows 883e3d4, bottom row shows the revision.](evidence/holdfast/compare.jpg)
+
+These are native pixel crops of the production floor and kelp at 1440 × 900, at 4.35–4.77 m and the same 1.25 s pose. The hull and surface are omitted from this diagnostic view. See [previous poses](evidence/holdfast/before.json), [new poses](evidence/holdfast/after.json), [full scene orbit crops](evidence/holdfast/fronds.jpg) and [the bank in three revisions](evidence/holdfast/bank.jpg) from top to bottom.
+
+Two independent reviewers split on the first anonymous comparison. Both saw dark rings around the plants on the bright bank. They flagged mismatched framing of the fan, which was excluded and recaptured. The revision welds the chips' split corners, varies tint and burial by site and by chip, and shades stone with one-sided directional light. The same noise field as the sand breaks up the surface. Both reviewers narrowly preferred the revised bases on repeat inspection. In the full scene, fronds improved slightly while roots and canopy were effectively ties. The three growth forms retain their heights, moving blades and olive shading.
+
+| Form | Improvement | Remaining criticism |
+| --- | --- | --- |
+| Fan | Stronger contact in the centre | Two separated dark stones compete with a low blade. |
+| Original | The stem ends meet one outcrop. The dark wedge is gone. | The low ledge is smoother than the surrounding sand. |
+| Spire | Better attachment under the narrow, exposed stems | Pale slivers on the dark shelf look flat. Similar lean repeats across plants. |
+
+The [Blender check](evidence/holdfast/rig.json) now covers 8,277 vertices and 11,988 triangles per GLB, including UVs and all 121 poses. The game uses 192 triangles for the core plus 9 × 48 for chipped stones. The bake still omits the fine buried grit. Welding reduces the shared vertex count from 1,450 to 1,358, saving 4,508 bytes of vertex attributes. Packed JSON drops from 76,266 to 75,477 bytes. A ray test checks all nine stipe bases through five morph weights and both index buffers. The chips sink vertically at 12–20 m before any lateral collapse. The base settles another 3.4 cm at unit scale. Both meshes keep their original 2,082 and 210 triangles per plant and share two instanced draws at most.
+
+The [previous](evidence/holdfast/switch-before.json) and [revised](evidence/holdfast/switch-after.json) flat-floor probes cover three plants, three headings and three phases. At 24.999 → 25.001 m total changed pixels fell from 1,090 to 1,031 and summed absolute RGB change fell from 3,538 to 3,222. The worst quarter-metre step increased from 21,459 to 21,775 at 19.875 → 20.125 m on the fan. A separate motion reviewer saw no obvious root slide or abrupt switch at frames 38–39 of the [80-frame exterior pullback](evidence/holdfast/pullback.json). These checks can miss subpixel shimmer and exposed edges on steep slopes.
+
+[Three runs per version](evidence/holdfast/paired.json) alternate old/new, new/old, old/new with the same [eyes](evidence/holdfast/play.json). Pooled medians of 36 software draws per view in ms were 7.65 → 8.45 quarter, 4.20 → 4.40 beam and 5.30 → 4.25 stern. Quarter was slower in all three pairs. Counts held at 17,778, 8,820 and 8,172 triangles respectively. The stone shader adds work even though the mesh now uses less memory. These noisy SwiftShader readbacks at 640 × 360 do not establish native GPU performance.
+
+The topic branch passed 1,135 tests, the production and offline builds, the standalone network check and [a 105 m helm run](evidence/holdfast/helm.json). Reproduce the earlier Blender and bake commands above before capturing these views. Run the cost command in both revisions using the same play report.
+
+```sh
+node tools/holdfast-views.mjs --before
+node tools/holdfast-views.mjs
+BASE=883e3d4 CLOSE=1 OUT=results/holdfast/orbit-before node tools/kelp219.mjs --before
+CLOSE=1 FILM=1 PULLBACK=1 OUT=results/holdfast/orbit-after node tools/kelp219.mjs
+BASE=883e3d4 OUT=results/holdfast/switch-before node tools/kelp-switch.mjs --before
+OUT=results/holdfast/switch-after node tools/kelp-switch.mjs
+OUT=results/holdfast/play node tools/kelp219.mjs
+DIR=results/holdfast node tools/kelp-render-cost219.mjs
+```

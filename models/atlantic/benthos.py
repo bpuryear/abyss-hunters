@@ -222,6 +222,17 @@ def kelp(form='original'):
     stone(rock,0,0,.245,.198,.141,26,.82,2)
     scatter(rock,.49,11,.30)
     tree=bed(rock)
+    # A broken ledge on the seaward side, smaller chips on the lee edge.
+    # Keep the stipes rooted to the original stone and use independent
+    # seeds so changing the ledge cannot change a blade or its animation.
+    for i,(x,y,r,d,h) in enumerate([
+        (-.30, .02,.172,.098,.239),(-.35, .19,.091,.072,.196),
+        (-.25,-.19,.111,.074,.215),(-.11,-.25,.096,.058,.187),
+        (-.53,-.07,.083,.052,.192),( .25, .13,.121,.083,.218),
+        ( .39, .18,.074,.056,.185),( .23,-.15,.079,.060,.202),
+        ( .04, .32,.123,.075,.181)]):
+        stone(rock,x,y,r,d,h,8,.56+.07*(i%3),301+i)
+
     for index in range(9):
         phi=index*2.4
         reach=unit(phi)

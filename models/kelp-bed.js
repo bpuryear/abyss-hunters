@@ -55,7 +55,7 @@ function stand(uniforms,common){
       uniform highp sampler2D targets;
       attribute float habit,cover,collapse;
       varying vec3 p,normalSea,albedo;
-      varying float ambient;
+      varying float ambient,stone;
       varying vec3 ribbon;
       void main(){
         mat4 basis=modelMatrix*instanceMatrix;
@@ -77,17 +77,27 @@ function stand(uniforms,common){
         // extra vertices into retained corners before animating them.
         float dist=distance(root+vec3(0.,.068*instanceMatrix[1].y,0.),cameraPosition);
         float w=smoothstep(20.,24.9,dist);
+        stone=gl_VertexID<${data.ranges[0].vertices}?1.:0.;
+        if(stone>.5&&gl_VertexID>=${data.ranges[0].chipStart}){
+          // All corners of one chip share a buried destination. Use it as
+          // a stable seed and hide the chip vertically before morphing.
+          float wear=fract(37.4*habit+collapse*(.39+7.*habit));
+          float sand=fract(53.*habit);
+          blade.y-=.012+.14*wear*wear+.12*sand*sand+.14*smoothstep(12.,20.,dist);
+          pigment*=.75+.49*fract(21.6*habit+.618*collapse);
+        }
         if(collapse>0.&&w>0.){
           int x=int(collapse)-1;
           blade=mix(blade,texelFetch(targets,ivec2(x,row),0).xyz,w);
           n=mix(n,texelFetch(targets,ivec2(x,row+1),0).xyz,w);
-          pigment=mix(color,texelFetch(targets,ivec2(x,6),0).xyz,w);
+          pigment=mix(pigment,texelFetch(targets,ivec2(x,6),0).xyz,w);
         }
         // The coarse strip samples only the bright outer edges. Carry a
         // transverse coordinate so the centre keeps its deeper green.
         int id=gl_VertexID-${bladeStart};
         float u=float(max(id,0)%4)/3.;
         ribbon=vec3(mix(u,step(.5,u),w),blade.y,w);
+        if(stone>.5)ribbon.xy=blade.xz+vec2(habit*11.);
         float h=max(0.,blade.y-.38);
         // Stable per-site variation. Keep the roots and common period fixed.
         float flex=.85+.15*fract(17.*habit);
@@ -105,26 +115,36 @@ function stand(uniforms,common){
         float keelGap=length(vec3(root.x,min(0.,root.y+5.),max(0.,abs(root.z)-43.)));
         blade.y*=mix(.09,1.,smoothstep(.4,2.6,keelGap));
         // Sink the pale bases into the shelf. Keep the stalks connected.
+        blade.y-=.034*smoothstep(12.,20.,dist)*(1.-smoothstep(.2,.38,blade.y));
         blade.y-=.077+.014*fract(habit*32.)+1.45*smoothstep(54.,84.,range);
         p=(basis*vec4(blade,1.)).xyz;
         // A shared current gives the differently rotated plants a common lean.
         p.xz+=mat2(modelMatrix[0].xz,modelMatrix[2].xz)*vec2(.32,-.14)*h*h*flex*length(instanceMatrix[0].xyz);
         normalSea=normalize(mat3(basis)*n);
         vec3 olive=mix(vec3(.77,1.05,.91),vec3(1.10,.94,.74),habit);
-        albedo=pigment*(gl_VertexID<${data.ranges[0].vertices}?vec3(.35,.43,.43):olive);
+        albedo=stone>.5?pigment:olive*pigment;
         gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
       }`,
     fragmentShader:common+`
       varying vec3 normalSea,albedo;
-      varying float ambient;
+      varying float ambient,stone;
       varying vec3 ribbon;
       void main(){
         vec3 ray=p-cameraPosition;
         float range=length(ray);
         vec3 L=normalize(vec3(lightAxis.x,.84,lightAxis.y));
-        float light=.62*ambient+.84*abs(dot(normalize(normalSea),L));
-        // Preserve thin tips when the blade spans only a few pixels.
+        float exposure=dot(normalize(normalSea),L);
         float broad=1.-smoothstep(.18,.68,fwidth(ribbon.x));
+        if(stone>.5){
+          // Opaque stone catches light on the sunward face only.
+          vec3 mineral=mix(albedo,vec3(.17),.43)*vec3(.59,1.27,1.39)*waterTint.rgb;
+          mineral*=.63+.53*n(ribbon.xy*8.)+.23*texture2D(noiseField,ribbon.xy*.12).r;
+          mineral*=(.54*ambient+.82*max(0.,exposure))*(2.6-1.55*sink);
+          gl_FragColor=vec4(mix(deep(ray/range),mineral,exp(-.0061*range)),1.);
+          return;
+        }
+        float light=.62*ambient+.84*abs(exposure);
+        // Preserve thin tips when the blade spans only a few pixels.
         float fold=4.*ribbon.x*(1.-ribbon.x)*ribbon.z*broad;
         float ribs=.92+.18*sin(24.*ribbon.y+4.*ribbon.x);
         vec3 olive=albedo*(1.-vec3(.48,.38,.40)*fold*ribs);

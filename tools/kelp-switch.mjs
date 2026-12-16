@@ -8,7 +8,7 @@ import {relative} from 'node:path'
 import {build} from 'esbuild'
 import {chromium} from 'playwright-core'
 
-const before=process.argv.includes('--before'),base='c990b5e80c0613b20e860161edc55d7166c1707d'
+const before=process.argv.includes('--before'),base=process.env.BASE||'c990b5e80c0613b20e860161edc55d7166c1707d'
 const out=process.env.OUT||'results/kelp-switch/'+(before?'before':'after')
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex')
 const pinned=path=>execFileSync('git',['show',base+':'+path],{encoding:'utf8',maxBuffer:32*1024*1024})
