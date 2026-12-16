@@ -184,7 +184,7 @@ columns=[
  (248,[('1987    /    SUPPORT','sacramento wichita protecteur zuiderkruis durance emory spear yellowstone olna ugra mars kilauea rover whidbey newport fearless edenton hecla dubna amur')]),
  (264,[('1987    /    CRUISERS','kirov longbeach california virginia ticonderoga belknap leahy kresta2 kresta1 kynda'),('1987    /    ESCORTS','kidd spruance udaloy sovremenny bristol kashin hamburg suffren tourville tromp wielingen')]),
  (184,[('1987    /    ESCORTS','leygues perry knox adams garcia brooke type22 type42 type21 leander skram juel iroquois annapolis stlaurent restigouche kortenaer bremen petya grisha narvik nordkapp'),('1987    /    SUBMARINES','typhoon delta3 oscar')]),
- (145,[('1987    /    SUBMARINES','yankee resolution redoutable franklin lafayette madison echo2 losangeles november golf charlie foxtrot tango sturgeon porpoise valiant churchill juliett permit swiftsure alfa skipjack romeo whiskey kilo rubis zwaardvis agosta daphne type206 kobben'),('1987    /    DENMARK','hvid agdlek')])]
+ (145,[('1987    /    SUBMARINES','yankee resolution redoutable franklin lafayette madison echo2 losangeles akula sierra november golf charlie foxtrot tango sturgeon porpoise valiant churchill juliett permit swiftsure alfa skipjack romeo whiskey kilo rubis zwaardvis agosta daphne type206 kobben'),('1987    /    DENMARK','hvid agdlek')])]
 left=-744.5
 placed=set()
 for width,sections in columns:
@@ -192,7 +192,8 @@ for width,sections in columns:
     def height(n):
         l,r,d,u=bounds(pair(n))
         return u-d
-    gap=(1307-sum(height(n) for n in rows)-32*len(sections)-15)/(len(rows)-1)
+    # Leave room for descenders between labels and the following silhouette.
+    gap=max(13.4,(1307-sum(height(n) for n in rows)-32*len(sections)-15)/(len(rows)-1))
     print('gap',gap,flush=True)
     y=622
     for section_index,(header,names) in enumerate(sections):

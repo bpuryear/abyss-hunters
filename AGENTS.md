@@ -307,3 +307,5 @@ Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art owns `art/northern-patrol` on #296. [Compare five small 1987 naval ships](docs/NORTHERN_PATROL.md) in Coastal drill 4 and 5, check Deck detail, zoom, reload and Home. Build owns the schedule, controls, simulation and merge.
 
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3 and #37. Art owns `art/deck-finish` on #302. [Check the deck fittings](docs/DECK_FINISH.md) at close range in Coastal drill, compare their contact shading and paint as the ship moves, cycle the viewer's three power settings and return Home. Build owns the simulation, controls and merge.
+
+Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3 and #8. Art owns `art/northern-submarines` on #305. [Compare the two 1987 submarine exteriors](docs/NORTHERN_SUBMARINES.md) in Coastal drill encounters 4 and 5, check deck animation, zoom, reload and return to Sable. Build owns simulation, saves and merge.

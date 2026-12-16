@@ -136,7 +136,11 @@ export const northernPatrol=[
   hull('hvid','Hvidbjørnen','Denmark',72.8,11.5,'ship',1987,'Frigate'),
   hull('agdlek','Agdlek','Denmark',31.4,7.7,'ship',1987,'Patrol')
 ]
-export const yardShips=[...waveThree,...waveFour,...auxiliaryDecks,...norwegianPair,...atlanticStudies,...pacificStudies,...mediterraneanStudies,...europeanStudies,...coastalStudies,...canadianStudies,...northernStudies,...frenchStudies,...frenchSurface,...northernPatrol]
+export const northernSubs=[
+  hull('sierra','Sierra I','USSR',107,12.3,'sub'),
+  hull('akula','Akula','USSR',110.3,13.6,'sub')
+]
+export const yardShips=[...waveThree,...waveFour,...auxiliaryDecks,...norwegianPair,...atlanticStudies,...pacificStudies,...mediterraneanStudies,...europeanStudies,...coastalStudies,...canadianStudies,...northernStudies,...frenchStudies,...frenchSurface,...northernPatrol,...northernSubs]
 export const navalRegister=[
   hull('losangeles','Los Angeles','US',110,10,'sub'),
   hull('sturgeon','Sturgeon','US',89,9.7,'sub'),
