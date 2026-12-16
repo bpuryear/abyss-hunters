@@ -1,4 +1,4 @@
-import {diversionAt,reopenAt,eastReserved,surveySeconds} from './captain-calendar.js'
+import {diversionAt,reopenAt,eastReserved,surveySeconds,morrowSchedule,westReserved,westEnd} from './captain-calendar.js'
 import {clock} from './operations.js'
 
 // A captain can help on a free patrol. The responder depends on who
@@ -6,6 +6,10 @@ import {clock} from './operations.js'
 export function advanceCareer(s){
   const c=s.battle.career,f=c.ferry
   if(!f){
+    if(c.morrowWindow){
+      const event=morrowSchedule(c.survey?.at).find(e=>e.second===s.time)
+      if(event)return event.title+'. '+event.detail
+    }
     if(!c.legacy){
       if(s.time===diversionAt-120)return 'North Haven diversion. East exit closes 06:30–06:35 UTC. West remains available.'
       if(s.time===diversionAt)return 'Diverted traffic closed East exit. Wait until 06:35 UTC or use West.'
@@ -54,6 +58,7 @@ export function advanceCareer(s){
 
 export function careerTask(s){
   const b=s.battle,c=b.career,f=c.ferry
+  if(westReserved(s)&&b.traffic.diverted)return {task:'West exit closed',deadline:'Morrow · '+clock(westEnd-s.time)+' left'}
   if(eastReserved(s)&&!b.traffic.diverted)return {task:'East exit closed',deadline:'Use West or wait '+clock(reopenAt-s.time)}
   if(b.plan.seconds)return {task:'Returning via '+s.goal.name,deadline:'Hold '+b.plan.seconds+' / '+s.goal.hold+' s'}
   if(!f){

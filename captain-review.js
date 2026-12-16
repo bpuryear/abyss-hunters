@@ -1,3 +1,4 @@
+import {ferryUpdate} from './captain-calendar.js'
 import {showTimeline} from './captain-timeline.js'
 
 // Both patrols depart at 06:00 UTC. A first return can fall on the next day.
@@ -51,9 +52,9 @@ function creditLine(entry){
   return `<p class="creditLine">${label} · ${duration(entry.seconds)} at sea</p>`
 }
 
-function firstPatrol(report,entry){
+function firstPatrol(report,entry,hasFollowUp){
   const {responder,at,time,reliefAvailable}=report
-  const transfer=ferryCredit(report)
+  const transfer=hasFollowUp?'Morrow’s passengers were still waiting when Sable returned.':ferryCredit(report)
   const pickup=responder==='Sable'||responder==='Lark'?' · '+stamp(at)+' passengers boarded '+responder:''
   const consequence=!reliefAvailable?'Lark was unavailable.':
     responder==='Sable'?'That freed Lark for the 19 June mail run.':
@@ -97,6 +98,7 @@ export function portUpdate(career){
 }
 
 function recordBody(career){
+  const ferry=ferryUpdate(career)
   const {entries,commandSeconds,seaSeconds,returns,assigned,completed,assisted}=serviceLedger(career)
   const assignments=assigned?completed+' of '+assigned:'None assigned'
   return `
@@ -116,9 +118,10 @@ function recordBody(career){
       <div><dt>Time at sea</dt><dd>${duration(seaSeconds)}</dd></div>
     </dl>
     <div class="reviewLedger">
-      ${firstPatrol(career.portReport,entries[0])}
+      ${firstPatrol(career.portReport,entries[0],!!ferry)}
       ${entries[1]?secondPatrol(career,entries[1]):''}
-    </div>`
+    </div>
+    ${ferry?`<p class="portStay">${ferry}</p>`:''}`
 }
 
 export function serviceRecord(show,career,back){

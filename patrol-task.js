@@ -1,4 +1,4 @@
-import {diversionAt,reopenAt} from './captain-calendar.js'
+import {diversionAt,reopenAt,westStart,westEnd} from './captain-calendar.js'
 import {careerTask} from './captain-watch.js'
 import {watchStart,watchEnd,bookingEnd,bookingIssue,watchIssue,closing} from './cargo.js'
 import {arrivalStatus} from './arrival-status.js'
@@ -147,6 +147,8 @@ export function patrolTask(s,objective='',command,projection){
     career&&'Elapsed from 06:00 UTC',
     career&&!b.career.ferry&&!b.career.legacy&&s.time<reopenAt&&
       'East closed '+clock(diversionAt)+'–'+clock(reopenAt),
+    b.career?.morrowWindow&&b.career.survey?.at&&s.time<westEnd&&
+      'West closed '+clock(westStart)+'–'+clock(westEnd)+' · Morrow',
     career&&'Traffic resets exit holds.',
     ...routes, offer&&(career?'Optional 90 s exit booking by ':'Booking closes ')+clock(offer.until),
     s.repairing&&(b.repairResume?'16 kn queued':'Stay stopped after repair'),

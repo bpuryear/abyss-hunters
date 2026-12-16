@@ -16,3 +16,45 @@ export const reliefScheduled=seed=>seed!==8
 export const surveySite={x:1000,y:2500,radius:500,due:1200}
 export const surveySeconds=60
 export const surveyOffered=({portReport:r,seed})=>seed===8&&r?.responder==='none'&&!r.reliefAvailable
+
+// A local report gives Morrow's own crew a sailing window on 19 June.
+// The dated service comes from the report, even after Sable returns to port.
+export const morrowDeparture=1500
+export const westStart=2220
+export const westEnd=2340
+export const morrowWindow='morrow-window'
+const held={second:morrowDeparture,place:'Morrow',title:'Morrow stayed at Linden Roads',
+  detail:'No weather report arrived by 06:20. The passengers are still waiting.'}
+const sailed={second:morrowDeparture,place:'Morrow',title:'Morrow sailed',
+  detail:'With Sable’s report, the ferry crew took the passengers west. West exit reserved 06:37–06:39 UTC.'}
+const crossing={second:westStart,place:'West',title:'West reserved for Morrow',
+  detail:'The ferry is crossing West. Return holds reset until 06:39 UTC.'}
+const clear={second:westEnd,place:'West',title:'Morrow cleared West',
+  detail:'Sable’s report let the ferry crew sail with the waiting passengers. West reopened.'}
+
+const sailing=[sailed,crossing,clear],waiting=[held]
+const timely=at=>at>0&&at<=surveySite.due
+export function morrowSchedule(reportedAt){
+  return timely(reportedAt)?sailing:waiting
+}
+export function westReserved(s){
+  const c=s.battle?.career
+  return !!(c?.morrowWindow&&timely(c.survey?.at)&&s.time>=westStart&&s.time<westEnd)
+}
+export function morrowPosition(s){
+  const c=s.battle?.career
+  if(!c?.morrowWindow||s.time<morrowDeparture||s.time>=westEnd||!timely(c.survey?.at))return null
+  const west=s.battle.traffic.alternate
+  const fraction=(s.time-morrowDeparture)/((westStart+westEnd)/2-morrowDeparture)
+  return {x:surveySite.x+(west.x-surveySite.x)*fraction,y:surveySite.y+(west.y-surveySite.y)*fraction}
+}
+
+export function ferryUpdate(career){
+  if(!career.events?.includes(morrowWindow))return ''
+  const now=(Date.parse(career.calendar)-Date.parse('1984-06-19T06:00:00Z'))/1000
+  const sent=(career.secondReport??career.ending)?.reportedAt
+  const event=morrowSchedule(sent).findLast(e=>e.second<=now)
+  if(!event)return sent?'Morrow is due to sail at 06:25 UTC.':'No report sent. Morrow remains at Linden Roads.'
+  const stamp=new Date((21600+event.second)*1000).toISOString().slice(11,16)
+  return '19 June · '+stamp+' UTC · '+event.title+'. '+event.detail
+}
