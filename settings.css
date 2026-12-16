@@ -44,3 +44,16 @@
   .keyGuide div{padding:.32rem 0}
   #settingsPage label{min-height:2.1rem}
 }
+#keyFields{display:grid;grid-template-columns:1fr 1fr;gap:0 1.35rem}
+#keyFields select{min-width:5rem}
+#keyFields label{font-size:.85rem}
+#keyFields select:disabled{opacity:.65}
+#keyConflict{padding:.6rem;background:#0d1716;border-left:3px solid var(--hot)}
+#keyActions{display:flex;align-items:center;gap:.8rem;margin:.4rem 0}
+#keyStatus{color:#afe3cb;font-size:.8rem}
+#settingsPage :is(#keyConflict,#keyActions) button{
+  display:inline-block;color:var(--paper);width:auto;padding:.45rem .7rem;
+  border:1px solid #73887e;font-size:.82rem;background:#1c2b28
+}
+#settingsPage :is(#keyConflict,#keyActions) button:hover{background:#344d43}
+@media(max-width:780px){#keyFields{grid-template-columns:1fr}}

@@ -1,0 +1,619 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "52648801bcc4828546cc79cdfc5e7b55ee0151c29812906d52aebbdabf353d91",
+  "method": "Observe Sable’s drawn 15 px ring and chart width legend. Positions are CSS pixels relative to the map, not backing pixels.",
+  "runs": [
+    {
+      "width": 1280,
+      "scale": 100,
+      "dpr": 1,
+      "stages": {
+        "start": {
+          "focus": "map",
+          "ring": true,
+          "width": "53.7 km wide",
+          "positions": [
+            [
+              640.8131103515625,
+              428.46282958984375
+            ]
+          ],
+          "center": [
+            640,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "right": {
+          "focus": "map",
+          "ring": true,
+          "width": "53.7 km wide",
+          "positions": [
+            [
+              560.8131103515625,
+              428.46282958984375
+            ]
+          ],
+          "center": [
+            640,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "pan": {
+          "focus": "map",
+          "ring": true,
+          "width": "53.7 km wide",
+          "positions": [
+            [
+              560.8131103515625,
+              348.46282958984375
+            ]
+          ],
+          "center": [
+            640,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "zoom": {
+          "focus": "map",
+          "ring": true,
+          "width": "41.3 km wide",
+          "positions": [
+            [
+              537.0570678710938,
+              345.0016784667969
+            ]
+          ],
+          "center": [
+            640,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "watchReturn": {
+          "focus": "map",
+          "ring": true,
+          "width": "41.3 km wide",
+          "positions": [
+            [
+              537.0570678710938,
+              345.0016784667969
+            ]
+          ],
+          "center": [
+            640,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "exterior": {
+          "focus": "chart",
+          "ring": true,
+          "width": "41.3 km wide",
+          "positions": [
+            [
+              0,
+              0
+            ]
+          ],
+          "center": [
+            0,
+            0
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "back": {
+          "focus": "map",
+          "ring": true,
+          "width": "41.3 km wide",
+          "positions": [
+            [
+              537.0570678710938,
+              345.0016784667969
+            ]
+          ],
+          "center": [
+            640,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "minus": {
+          "focus": "map",
+          "ring": true,
+          "width": "53.7 km wide",
+          "positions": [
+            [
+              560.8131103515625,
+              348.46282958984375
+            ]
+          ],
+          "center": [
+            640,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "home": {
+          "focus": "map",
+          "ring": true,
+          "width": "53.7 km wide",
+          "positions": [
+            [
+              640,
+              360
+            ]
+          ],
+          "center": [
+            640,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "deskStart": {
+          "focus": "map",
+          "ring": true,
+          "width": "53.7 km wide",
+          "positions": [
+            [
+              640,
+              360
+            ]
+          ],
+          "center": [
+            640,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": true
+          }
+        },
+        "deskPan": {
+          "focus": "map",
+          "ring": true,
+          "width": "53.7 km wide",
+          "positions": [
+            [
+              560,
+              360
+            ]
+          ],
+          "center": [
+            640,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": true
+          }
+        }
+      }
+    },
+    {
+      "width": 1152,
+      "scale": 120,
+      "dpr": 2,
+      "stages": {
+        "start": {
+          "focus": "map",
+          "ring": true,
+          "width": "48.3 km wide",
+          "positions": [
+            [
+              576.8131103515625,
+              428.46282958984375
+            ]
+          ],
+          "center": [
+            576,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "right": {
+          "focus": "map",
+          "ring": true,
+          "width": "48.3 km wide",
+          "positions": [
+            [
+              496.8131408691406,
+              428.46282958984375
+            ]
+          ],
+          "center": [
+            576,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "pan": {
+          "focus": "map",
+          "ring": true,
+          "width": "48.3 km wide",
+          "positions": [
+            [
+              496.8131408691406,
+              348.46282958984375
+            ]
+          ],
+          "center": [
+            576,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "zoom": {
+          "focus": "map",
+          "ring": true,
+          "width": "37.2 km wide",
+          "positions": [
+            [
+              473.05706787109375,
+              345.0016784667969
+            ]
+          ],
+          "center": [
+            576,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "watchReturn": {
+          "focus": "map",
+          "ring": true,
+          "width": "37.2 km wide",
+          "positions": [
+            [
+              473.05706787109375,
+              345.0016784667969
+            ]
+          ],
+          "center": [
+            576,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "exterior": {
+          "focus": "chart",
+          "ring": true,
+          "width": "37.2 km wide",
+          "positions": [
+            [
+              0,
+              0
+            ]
+          ],
+          "center": [
+            0,
+            0
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "back": {
+          "focus": "map",
+          "ring": true,
+          "width": "37.2 km wide",
+          "positions": [
+            [
+              473.05706787109375,
+              345.0016784667969
+            ]
+          ],
+          "center": [
+            576,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "minus": {
+          "focus": "map",
+          "ring": true,
+          "width": "48.3 km wide",
+          "positions": [
+            [
+              496.8131408691406,
+              348.46282958984375
+            ]
+          ],
+          "center": [
+            576,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "home": {
+          "focus": "map",
+          "ring": true,
+          "width": "48.3 km wide",
+          "positions": [
+            [
+              576,
+              360
+            ]
+          ],
+          "center": [
+            576,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": false
+          }
+        },
+        "deskStart": {
+          "focus": "map",
+          "ring": true,
+          "width": "48.3 km wide",
+          "positions": [
+            [
+              576,
+              360
+            ]
+          ],
+          "center": [
+            576,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": true
+          }
+        },
+        "deskPan": {
+          "focus": "map",
+          "ring": true,
+          "width": "48.3 km wide",
+          "positions": [
+            [
+              496,
+              360
+            ]
+          ],
+          "center": [
+            576,
+            360
+          ],
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false,
+            "desk": true
+          }
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "passed": true
+}

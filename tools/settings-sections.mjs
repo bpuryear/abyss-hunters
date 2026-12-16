@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
 const fixture='[103,7,204,[[0,"ocean207-2",0,"manual"],[0,"speed",0],[0,"survey","Visual"],[60,"survey","Visual"],[84,"survey","Visual"],[108,"survey","Visual"],[192,"survey","Visual"]],232933716]'
+// --baseline covers both the original dialog and the five-section menu before rebinding.
 const baseline=process.argv.includes('--baseline')
 const out=process.env.OUT||'results/settings-sections'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
@@ -17,6 +18,7 @@ const report={baseline,browser:browser.version(),sha256:createHash('sha256').upd
   stages:{},losses:[],errors:[]}
 
 const sections=['controls','display','audio','accessibility','help']
+const bindings=['bind-pause','bind-view','bind-log','bind-rate']
 const p=await browser.newPage({viewport:{width:960,height:600},storageState:{cookies:[],origins:[
   {origin:new URL(url).origin,localStorage:[{name:key,value:fixture}]}
 ]}})
@@ -49,6 +51,7 @@ async function capture(stage,section){
       game:q('#game').hidden?null:{clock:q('#clock').innerText,paused:!!q('[data-act=pause].active'),
         rate:q('[data-rate].active').dataset.rate,orders:['heading','speed','depth'].map(id=>+q('#'+id).value)}}
   },{section,sections})
+  state.values.shortcuts=await p.locator('#settings-controls select').evaluateAll(els=>Object.fromEntries(els.map(el=>[el.id,el.value])))
   await p.screenshot({path:out+'/'+stage+'.jpg',quality:90})
   check(!state.overflow,stage+' horizontal overflow')
   if(section){
@@ -79,27 +82,44 @@ try{
   const initial=await capture('title')
   check(initial.links.join()===sections.join(),'Missing section navigation')
   check(initial.values.highContrast===false&&initial.values.reduceMotion===false,'Missing accessibility checkboxes or unexpected defaults')
-  if(!baseline){
+  const sectioned=!baseline||initial.links.length>0
+  if(sectioned){
     assert.deepEqual(initial.links,sections)
-    await jump('title','controls')
-    for(const id of ['assist','convoyStops','quality','followHits','statsOn','volume','muted','scale']){
-      await press('Tab')
-      const {focus,section,current}=await p.evaluate(()=>{
+    if(!baseline)assert.deepEqual(Object.keys(initial.values.shortcuts),bindings)
+    report.tabOrder=[]
+    async function focusAt(id){
+      const state=await p.evaluate(()=>{
         const el=document.activeElement
-        return {focus:el.id,section:el.closest('section')?.id,current:document.querySelector('[data-section][aria-current]').getAttribute('aria-controls')}
+        return {focus:el.id||el.dataset.section||el.dataset.act,section:el.closest('section')?.id,
+          current:document.querySelector('[data-section][aria-current]').getAttribute('aria-controls'),
+          tag:el.tagName,ring:el.matches(':focus-visible')}
       })
-      assert.equal(focus,id)
-      assert.equal(current,section,id)
+      report.tabOrder.push(state)
+      assert.equal(state.focus,id)
+      assert.ok(state.ring,id+' keyboard focus')
+      if(state.section)assert.equal(state.current,state.section,id)
+      if(bindings.includes(id))assert.equal(state.tag,'SELECT')
+      if(sections.includes(id)||id==='resetKeys'||id==='close')assert.equal(state.tag,'BUTTON')
+    }
+    for(const id of sections){
+      if(id!==sections[0])await press('Tab')
+      await focusAt(id)
+    }
+    await jump('title','controls')
+    const keys=baseline?[]:[...bindings,'resetKeys']
+    for(const id of [...keys,'assist','convoyStops','quality','followHits','statsOn','volume','muted','scale','highContrast','reduceMotion','captions','close']){
+      await press('Tab')
+      await focusAt(id)
     }
     await jump('title','display')
   }
   await p.selectOption('#quality','economy')
-  if(!baseline)await jump('title','audio')
+  if(sectioned)await jump('title','audio')
   await p.locator('#volume').press('ArrowLeft')
-  if(!baseline)await p.check('#muted')
-  if(!baseline)await jump('title','accessibility')
+  if(sectioned)await p.check('#muted')
+  if(sectioned)await jump('title','accessibility')
   await p.selectOption('#scale','120')
-  if(!baseline){
+  if(sectioned){
     for(const id of ['highContrast','reduceMotion'])await p.locator('#'+id).press('Space')
     const enabled=await capture('enabled')
     assert.equal(enabled.values.captions,false)
@@ -126,7 +146,7 @@ try{
   assert.equal(changed.font,19.2)
   assert.equal(changed.values.quality,'economy')
   assert.equal(+changed.values.volume,+initial.values.volume-1)
-  if(!baseline){
+  if(sectioned){
     assert.ok(changed.values.highContrast&&changed.values.reduceMotion)
     assert.ok(changed.automaticDisabled)
     assert.equal(changed.label,changed.values.volume+'%')
@@ -141,7 +161,7 @@ try{
   assert.deepEqual(restored.values,changed.values)
   assert.equal(restored.font,19.2)
   assert.equal(restored.root,changed.root)
-  if(!baseline)assert.ok(restored.sample)
+  if(sectioned)assert.ok(restored.sample)
   await press('Escape')
   await p.waitForSelector('#panel',{state:'hidden'})
   await p.click('[data-act=continueBattle]:visible')
@@ -150,12 +170,12 @@ try{
   await p.locator('#panel [data-act=settings]').press('Enter')
   const paused=await capture('pause')
   assert.deepEqual(paused.values,changed.values)
-  if(!baseline)for(const id of sections)await jump('pause',id)
+  if(sectioned)for(const id of sections)await jump('pause',id)
   await press('Escape')
   await p.waitForSelector('#panel [data-act=saveLoad]:visible')
   const back=await capture('returned')
   assert.equal(back.focus,'settings')
-  if(!baseline){
+  if(sectioned){
     await press('Escape')
     await p.mouse.click(650,290)
     await p.click('#detourPreview [data-act=confirmHeading]')
@@ -168,7 +188,7 @@ try{
   }
   assert.deepEqual(report.errors,[])
   report.passed=report.losses.length===0
-  if(!baseline)assert.deepEqual(report.losses,[])
+  if(sectioned)assert.deepEqual(report.losses,[])
 }finally{
   await writeFile(out+'/report.json',JSON.stringify(report,null,2)+'\n')
   await browser.close()

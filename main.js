@@ -1,3 +1,4 @@
+import {readKeys,keyLabels} from './shortcuts.js'
 import {resumeBrief,replacementBrief,resumeLabels} from './resume-brief.js'
 import {distanceLabel,measureTool,travelTime} from './chart-measure.js'
 import {liveForecast} from './live-forecast.js'
@@ -138,6 +139,22 @@ let front=checkpoint.front??newFront()
 let port,pending
 try{port=decodeDock(localStorage.getItem(dockKey))}catch{port=null}
 let prefs={volume:.65,muted:false,assist:true,convoyStops:true,followHits:true,scale:100,stats:false,...read('options')}
+prefs.keys=readKeys(prefs.keys)
+let keys=keyLabels(prefs.keys)
+function displayKeys(){
+  keys=keyLabels(prefs.keys)
+  for(const [id,key,title] of [
+    ['pause',keys.pause,'Pause or resume'],['rate',keys.rate,'Cycle time compression'],
+    ['chart',keys.view,'Switch views'],['external',keys.view,'Switch views'],
+    ['log',keys.log,'Watch log'],['watchHistory',keys.log,'Watch log and depth history']
+  ]){
+    const button=act(id)
+    button.title=title+' ('+key+')'
+    button.setAttribute('aria-keyshortcuts',key)
+  }
+  act('watchHistory').textContent='Watch ['+keys.log+']'
+  if(s&&$('game').classList.contains('patrolShell'))act('rate').title='Time controls ('+keys.rate+' cycles rate)'
+}
 let listening=false,listenFocus='mix'
 const updateOwnership=mountOwnership($('watch'),act('center'))
 const listenButton=act('listen')
@@ -184,7 +201,9 @@ function options(){
   act('mute').setAttribute('aria-label',audioLabel)
   act('mute').innerHTML='<i data-lucide="'+(prefs.muted||!prefs.volume?'volume-x':'volume-2')+'"></i>'
   $('stats').hidden=!prefs.stats
-  write('options',prefs);icons()
+  const saved=write('options',prefs)
+  icons()
+  return saved
 }
 function releaseModel(){cleanupModel?.();cleanupModel=null}
 const menu=$('home').querySelector('nav')
@@ -247,7 +266,7 @@ function describeMode(button){
   $('menuLocation').textContent=state?(source?source+' · ':'')+boatLocation(state):button.textContent
   if(button===act('resume')&&patrolSlot)$('menuLocation').textContent='Patrol save · Sable · '+clock(patrolSlot.time)+' elapsed'
   $('menuConditions').hidden=!state
-  const recap=state&&state!==opening&&resumeBrief(state)
+  const recap=state&&state!==opening&&resumeBrief(state,keys.pause)
   $('menuRecap').hidden=!recap
   $('menuOrders').hidden=!state||!!recap
   if(recap){
@@ -264,7 +283,7 @@ function describeMode(button){
     const limit=state===opening?' · Limit '+deadline/60+' min':''
     $('menuConditions').textContent=(battle.guided?'Auto':'Manual')+' helm · '+battle.weather+' · '+Math.round(speed)+' kn · '+Math.round(depth)+' m'+limit
   }
-  $('menuHint').textContent=button.dataset.hint
+  $('menuHint').textContent=button.dataset.hint.replace('{pause}',keys.pause).replace('{view}',keys.view)
 }
 menu.addEventListener('focusin',e=>describeMode(e.target))
 // Replacing a submenu under a stationary pointer also fires pointerover.
@@ -284,7 +303,7 @@ function refreshBattleSlot({slot,expected}=battleSnapshot()){
   const resume=act('continueBattle')
   const focused=menu.contains(document.activeElement)?document.activeElement:null
   resume.hidden=!slot.state&&!slot.invalid
-  resume.dataset.hint=slot.state?'Opens on the paused chart. Space resumes play.':
+  resume.dataset.hint=slot.state?'Opens on the paused chart. {pause} resumes play.':
     rejectedJournal(expected?.current??expected?.prior)+' Review recovery details.'
   resumeButtons()
   if(focused&&focused.closest('[hidden]'))titleItems()[0].focus()
@@ -304,7 +323,7 @@ function home(){
   refreshBattleSlot()
   document.title='Project Abyss'
 }
-options();home()
+displayKeys();options();home()
 const visual=sceneClock(),poses=poseBuffer()
 let breaches=breachHistory()
 let photo=false,wasPaused=false,priorSubject=null,photoOpener
@@ -1060,7 +1079,7 @@ function patrolShell(active,objective,inlineDamage){
   }
   $('clock').textContent=clock(s.time)
   $('clock').setAttribute('aria-label','Elapsed '+clock(s.time))
-  act('rate').title='Time controls (T cycles rate)'
+  act('rate').title='Time controls ('+keys.rate+' cycles rate)'
   const values=patrolTask(s,objective)
   updateCell($('patrolTaskNow').firstElementChild,values.task)
   updateCell($('patrolTaskNow').lastElementChild,values.deadline)
@@ -1347,21 +1366,21 @@ function refresh(){
   registerPanel.hidden=!!s.battle?.assigned
   if(!registerPanel.hidden)updateContacts()
   const recorded=updateRecent(s)
-  $('hintText').textContent=(paused?'PAUSED · Space to resume'+(inlineDamage?' · ':''):'')+(inlineDamage||
+  $('hintText').textContent=(paused?'PAUSED · '+keys.pause+' to resume'+(inlineDamage?' · ':''):'')+(inlineDamage||
     (paused?'':external?'Drag to orbit   ·   Scroll to zoom':'Click to steer   ·   Drag to pan   ·   Scroll to zoom'))
-  if(s.single&&paused&&!external&&!inlineDamage)$('hintText').textContent='Paused · Click to preview heading · Space to resume'
-  if(external&&paused&&!inlineDamage)$('hintText').textContent=s.battle?'PAUSED · Space to resume':'PAUSED · '+instruction+'  [V] Chart'
+  if(s.single&&paused&&!external&&!inlineDamage)$('hintText').textContent='Paused · Click to preview heading · '+keys.pause+' to resume'
+  if(external&&paused&&!inlineDamage)$('hintText').textContent=s.battle?'PAUSED · '+keys.pause+' to resume':'PAUSED · '+instruction+'  ['+keys.view+'] Chart'
   if(seeking)$('hintText').textContent=rate+'× · Running to next event · N to stop'
   if(paused&&stopReason){
     $('hintText').textContent=stopReason==='Drive heat'
       ?'AUTO-PAUSED · '+rate+'× · '+heatMessage(s,projection.trip)
-      :'PAUSED · '+incidentText(stopReason)
+      :'PAUSED · '+incidentText(stopReason).replace('{pause}',keys.pause)
     const restored=stopReason==='Battle restored'||stopReason==='Recovered earlier battle save'
     if(restored&&s.battle?.observation){
-      $('hintText').textContent+=' · Report in '+(s.battle.observation.until-s.time)+'s · Space to resume'
+      $('hintText').textContent+=' · Report in '+(s.battle.observation.until-s.time)+'s · '+keys.pause+' to resume'
     }
     if(restored&&s.single&&s.battle.convoy?.members.some(v=>v.id===focusId)){
-      $('hintText').textContent+=external?' · Orders to Sable':' · V to watch '+subjectName(s,focusId)
+      $('hintText').textContent+=external?' · Orders to Sable':' · '+keys.view+' to watch '+subjectName(s,focusId)
     }
   }
   if(measuring&&!inlineDamage&&!seeking&&(!paused||!stopReason||stopReason==='Battle restored')){
@@ -1424,7 +1443,7 @@ function refresh(){
   if(!film)filmDetails=false
   const priorFocus=document.activeElement
   $('game').classList.toggle('film',film&&!filmDetails)
-  if(film&&paused&&!$('hint').classList.contains('alarm'))$('hintText').textContent='Paused · Space to resume'
+  if(film&&paused&&!$('hint').classList.contains('alarm'))$('hintText').textContent='Paused · '+keys.pause+' to resume'
   const fold=act('fold')
   fold.textContent=film?'Details':'Sidebar'
   fold.title=film?'Toggle event details (O)':'Toggle sidebar (O)'
@@ -1643,7 +1662,7 @@ function summary(){
         chartMember=s.battle.convoy.members.find(v=>v.name===frame.outerTraffic)?.id
         if(chartMember)map.adjust('frame',s)
       }
-      stopReason='Retry from '+clock(frame.time)+' · Space to resume'
+      stopReason='Retry from '+clock(frame.time)+' · {pause} to resume'
       refresh()
     })
     return
@@ -1902,7 +1921,7 @@ function singleOrders(){
       <p>Choose a watch station to request a report. It takes 12 game seconds. The chart shows a contact for three minutes. The contact log keeps the original position and time.</p>
       <p>${b.patrol204?'To return after completion or expiry,':'After the objective,'} stay inside the gold circle for ${s.goal.hold} uninterrupted seconds. Traffic or switching exits restarts the timer.${shortcut?' Press Q to '+(shortcut==='Port waits'?'open Port waits.':'compare exits.'):''}</p>
       ${terms?'<p>'+terms+'</p>':''}
-      <p>Home returns the camera to Sable. V changes view. Space pauses or resumes.</p>
+      <p>Home returns the camera to Sable. ${keys.view} changes view. ${keys.pause} pauses or resumes.</p>
       <small>Modern GEBCO 2026 terrain via Seafloor Atlas · Generalized for play</small>`
   }
   const hold='Stay inside the gold circle at '+s.goal.name+' for '+s.goal.hold+' seconds while open.'
@@ -1925,7 +1944,7 @@ function singleOrders(){
     <p><strong>${task}</strong></p><p>${s.battle.duty.line!=null&&!s.battle.secured?'Remote watch. Bergen must cross the chart line 500 m north of her departure. If port holds her at 01:00, be beyond 900 m from your own start at 03:00. Otherwise be within 900 m then. If she runs late, stay inside until she crosses or shore relief arrives at 04:00.':s.battle.duty.handedAt?'Assignment forfeited. Shore covers the watch.':s.battle.ocean112&&!s.battle.secured?'At 01:00 the port sets your station order. Press W to review the 03:00 check or give up mission credit for shore relief.':s.time<60?'Be within 900 m of the start at 03:00 for handover. Check for revised orders at 01:00.':s.battle.secured?'Station duty complete.':'The ring is centred on your departure position. Your position at exactly 03:00 decides the outcome.'}</p>
     <p>${next} You may switch exits.</p>
     ${s.battle.ocean112?'<p>Return holds · '+pilotTimes(s.battle.traffic)+'. '+(s.battle.duty.handedAt?'Shore duty prevents pilot transfers.':s.battle.transfer?'Fjord arrived alone. The pilot has moved.':s.battle.missedPilot?'Fjord missed the appointment. Holds unchanged.':s.battle.convoy.arrivedAt?'Pilot assignments final.':'Fjord must arrive alone by '+clock(s.battle.convoy.pilotAt)+' to swap holds. A hold in progress is protected.')+' Traffic resets a hold. Compare exits before switching.</p>':''}
-    <p>${sealedHelm(s)?'Set heading, speed and depth at the helm. Q compares exits without changing orders.':'Auto helm heads straight for the exit. Set speed to zero to wait. Restore speed to leave.'} N advances to the next report. V changes view.</p>`
+    <p>${sealedHelm(s)?'Set heading, speed and depth at the helm. Q compares exits without changing orders.':'Auto helm heads straight for the exit. Set speed to zero to wait. Restore speed to leave.'} N advances to the next report. ${keys.view} changes view.</p>`
   return `<div class="briefLead">Sable · ${regions[s.battle.relief164??2].name} · 1987 <span>Clock held · ${clock(s.time)} / ${clock(s.deadline)}</span></div>
 <p><strong>Now · ${task}</strong><br>${next}</p>
 ${s.battle.survey164?'<p><strong>Sable · Watch</strong> Choose '+(s.battle.reports166?'Sonar, Radar, Periscope or Visual':'Sonar, Periscope or Visual')+' for a 12-second crew report. Each report adds one track for three game minutes. Home returns the camera to Sable. Civilian traffic stays public.</p><p>Modern GEBCO 2026 terrain via Seafloor Atlas · Generalized relief for play only.</p>':''}
@@ -1934,7 +1953,7 @@ ${watchOffer(s)}
 ${c?.ferry?'<p><strong>'+(c.ferry.at?'Port · '+clock(c.ferry.at):'Timetable')+'</strong> '+ferryReport(c.ferry)+'</p>':''}
 ${cargoBrief(s)}
 ${canWithdraw(s)&&(failedWatch||c?.state!=='Diverted')?button('askWithdraw','Withdraw from Kelda…'):''}
-<p>You command Sable. Switching views keeps your orders. V changes view. Space pauses or resumes.</p>
+<p>You command Sable. Switching views keeps your orders. ${keys.view} changes view. ${keys.pause} pauses or resumes.</p>
 <details><summary>Routes and timing</summary>
 ${s.battle.civilianCrossing?'<p>'+(s.battle.ocean110?'Open ocean · Fjord may leave a delayed convoy to meet its pilot at '+clock(s.battle.convoy.pilotAt)+'. Bergen and Puffin then travel together. ':'Convoy crossing · ')+(s.battle.traffic.main.hold!==s.battle.traffic.alternate.hold?'Return holds · '+pilotTimes(s.battle.traffic)+'. '+(c?.reservedLane?'Your pilot stays at the booked exit. ':s.battle.transfer?'Fjord arrived alone. Sable’s pilot has changed exits. ':s.battle.convoy.arrivedAt?'Pilot assignments final. ':'If Fjord arrives alone, Sable’s pilot switches exits. A hold in progress is protected. '):'West exit needs 12 uninterrupted seconds. ')+'Civilian traffic at West exit resets its timer. Next event pauses when Bergen comes within 1.8 km of the circle and when a nearby traffic delay ends. Press I for convoy updates. Crossing times are uncertain while the convoy waits.</p>':''}
 <p>Compare exits pauses the clock. Press Esc to keep your orders. Switching exits resets the timer.</p>
@@ -1945,7 +1964,7 @@ ${s.battle.reports166?'<p>On the local chart, Measure shows the distance between
 </details>
 <details><summary>Camera controls</summary>
 <p>W watches the current event. Auto camera switches the exterior view and slows time to 1×. Turn it off to keep your framing. In Convoy, choose a Report to read about a ship without moving the camera or pausing.</p>
-<p>In Open ocean, click a civilian convoy on the chart or inset, or press I for reports. Select the traffic notice to review a ship’s delay. Its timer includes time spent slowing down. Frame places both ships on the chart. Press R to restore your previous chart after inspection. Patrol clears that choice. Follow changes the exterior camera. Choose View formation to see the entire convoy. The horizontal ruler measures the sea at its own row. Labels show speed and distance from Sable. L hides the labels and ruler. The banner names the widest pair and points toward Sable from the center. Each ship shows its distance to Sable. G widens the view once and fixes the camera. Press G again to resume tracking. Tracking also resumes when a ship nears the edge, a panel leaves too little room or you leave the view. Click a ship label or roster row to inspect its orbit. Press G there to hold a close overhead view as the ship moves through it. Press G again to orbit. From a fixed formation, R returns to the saved view if the ships still fit. In Open ocean, Hold view (Shift+G) follows Sable without rotating through a turn. Drag to change the held direction. Fix camera (G) stays in one place. Drag to orbit, scroll to zoom. V switches to the chart. Space pauses.</p>
+<p>In Open ocean, click a civilian convoy on the chart or inset, or press I for reports. Select the traffic notice to review a ship’s delay. Its timer includes time spent slowing down. Frame places both ships on the chart. Press R to restore your previous chart after inspection. Patrol clears that choice. Follow changes the exterior camera. Choose View formation to see the entire convoy. The horizontal ruler measures the sea at its own row. Labels show speed and distance from Sable. L hides the labels and ruler. The banner names the widest pair and points toward Sable from the center. Each ship shows its distance to Sable. G widens the view once and fixes the camera. Press G again to resume tracking. Tracking also resumes when a ship nears the edge, a panel leaves too little room or you leave the view. Click a ship label or roster row to inspect its orbit. Press G there to hold a close overhead view as the ship moves through it. Press G again to orbit. From a fixed formation, R returns to the saved view if the ships still fit. In Open ocean, Hold view (Shift+G) follows Sable without rotating through a turn. Drag to change the held direction. Fix camera (G) stays in one place. Drag to orbit, scroll to zoom. ${keys.view} switches to the chart. ${keys.pause} pauses.</p>
 </details>
 <details><summary>Crew and damage</summary>
 <p>Press C for Combat watch. Choose Manual, Pumps or Patch for the next breach. The order applies once and remains queued outside the station. Drag the camera to take over, or turn Cinematic back on.</p>
@@ -2258,7 +2277,7 @@ const actions={
     }
     if(chartStart){
       paused=true
-      stopReason='Crossing #'+seed+' · Space to start'
+      stopReason='Crossing #'+seed+' · {pause} to start'
       refresh()
       return
     }
@@ -2366,17 +2385,22 @@ const actions={
     options()
   },
   full:async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{show('Fullscreen unavailable','Try opening the game in a separate browser window.')} },
-  brief:()=>s?.battle?show('Battle orders',s.single?singleOrders():s.battle.assigned?theatreOrders:doctrine,s.single?(paused?'Back to helm · Paused':'Back to helm · Resume'):'Close'):s?.operation?show('Sound Passage',passageBrief(s)):show('Operation Glass Tide',`<label>North Atlantic · 17 October 1987</label>
+  brief:()=>s?.battle?show('Battle orders',s.single?singleOrders():s.battle.assigned?theatreOrders:doctrine(keys),s.single?(paused?'Back to helm · Paused':'Back to helm · Resume'):'Close'):s?.operation?show('Sound Passage',passageBrief(s)):show('Operation Glass Tide',`<label>North Atlantic · 17 October 1987</label>
   <p>The survey ship Runa has gone silent. Take Sable to her last report, retrieve the recorder before Kestrel claims it, then return within 45 minutes.</p>
   <p><strong>Recovery.</strong> Stay in the marked circle for 35 seconds. At the recorder, hold 30–60 m and slow to 6 kn or less for 90 seconds. Start slowing about 1 km out.</p>
   <p><strong>Optional rescue.</strong> Return directly or divert for six survivors. Stop inside the rescue circle, wait for Wren and surface for 90 seconds. Heavy seas can still damage Sable.</p>
   <p><strong>Navigation.</strong> The green line projects six minutes of current orders. Dots mark one minute each. The chart marks maximum safe depths. In heavy seas stay at least 15 m down. Repairs lock propulsion for 60 seconds. Wider contact circles mean lower confidence.</p>
-  <p><strong>Controls.</strong> Space pauses for orders. T cycles time speed up to 32×. V switches views. Esc opens the patrol menu.</p>`+(s?'':'<p>Bring the recorder home to unlock the next patrol, Sound Passage.</p><div class="seed"><label for="series">Series</label><input id="series" type="number" min="0" max="4294967295" required value="1987">'+button('shuffle','Randomize')+'</div>'+button('launch','Begin patrol'))),
+  <p><strong>Controls.</strong> ${keys.pause} pauses for orders. ${keys.rate} cycles time speed up to 32×. ${keys.view} switches views. Esc opens the patrol menu.</p>`+(s?'':'<p>Bring the recorder home to unlock the next patrol, Sound Passage.</p><div class="seed"><label for="series">Series</label><input id="series" type="number" min="0" max="4294967295" required value="1987">'+button('shuffle','Randomize')+'</div>'+button('launch','Begin patrol'))),
   settings:()=>{
     const fromPause=panel.open&&panel.querySelector('[data-act=saveLoad]')
     show('Settings',settingsPage(),fromPause?'Back to pause':'Close')
     if(fromPause)panel.querySelector('[data-act=close]').dataset.act='menu'
-    bindSettings(panel,prefs,options,()=>adaptive.reset())
+    bindSettings(panel,prefs,options,()=>adaptive.reset(),()=>{
+      displayKeys()
+      if(s)refresh()
+      else restoreHint()
+      return write('options',prefs)
+    })
   },
   menu:()=>{
     const fromSettings=panel.open&&panel.querySelector('#volume')
@@ -2617,7 +2641,7 @@ const actions={
     paused=true
     rate=1
     acc=0
-    stopReason='Depth ordered · '+depth+' m · Space to resume'
+    stopReason='Depth ordered · '+depth+' m · {pause} to resume'
     panel.close()
     refresh()
   },
@@ -2952,6 +2976,11 @@ document.onclick=e=>{
 }
 panel.oncancel=e=>{
   if(saving){e.preventDefault();return}
+  if($('keyConflict')&&!$('keyConflict').hidden){
+    e.preventDefault()
+    $('cancelKeys').click()
+    return
+  }
   if(s&&!s.result&&panel.querySelector('[data-act=menu]')){
     e.preventDefault()
     actions.menu()
@@ -3066,7 +3095,7 @@ document.onkeydown=e=>{
     else actions.shipLabels()
     return
   }
-  if(e.code==='KeyK'&&s.single){
+  if(e.code===prefs.keys.log){
     e.preventDefault()
     actions.log()
     return
@@ -3083,7 +3112,8 @@ document.onkeydown=e=>{
   }
   if(plotting&&e.code==='Escape'){e.preventDefault();actions.waypoint();return}
   if(external&&e.code==='KeyP'){e.preventDefault();setPhoto(true);return}
-  const a={Space:'pause',KeyW:'watchEvent',KeyC:'combat',KeyD:'damage',KeyJ:'patch',KeyB:'pump',KeyO:'fold',KeyM:'wide',KeyN:'nextEvent',KeyT:'rate',KeyV:external?'chart':'external',Escape:'menu'}[e.code]
+  const a=e.code===prefs.keys.pause?'pause':e.code===prefs.keys.view?(external?'chart':'external'):
+    e.code===prefs.keys.rate?'rate':{KeyW:'watchEvent',KeyC:'combat',KeyD:'damage',KeyJ:'patch',KeyB:'pump',KeyO:'fold',KeyM:'wide',KeyN:'nextEvent',Escape:'menu'}[e.code]
   if(a){e.preventDefault();actions[a]()}
 }
 window.onresize=()=>{scene.invalidate();if(s)refresh()}
