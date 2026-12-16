@@ -1279,6 +1279,11 @@ export function createOcean(canvas){
      m.rotation.order='YXZ'
      m.rotation.y=(s.heading-c.heading)*Math.PI/180
      if(kind==='ship'){
+       if(m.userData.flyPennant){
+         const distance=camera.position.distanceTo(m.position)
+         const ppm=.5*height*camera.projectionMatrix.elements[5]/Math.max(1,distance)
+         m.userData.flyPennant(s.time+fraction,c.speed??0,localStorm(c.y),ppm)
+       }
        const index=uniforms.hullCount.value
        const unit=vesselFor(b?.c,c.id)
        const length=unit?.length??(civilian?(c.kind==='liner'?148:42):c.id==='C03'?37:c.id==='C02'?126:110)

@@ -1,0 +1,144 @@
+// Fictional yard finishes for the North Atlantic gallery. The ten rings
+// preserve the shared skin's seam positions around each cross section.
+export function atlanticStations({name}){
+  if(name==='Victor III')return [
+    [-.5,.01],[-.494,.47],[-.476,.77],[-.445,.93],[-.385,1],
+    [.165,1],[.275,.93],[.38,.71],[.455,.38],[.5,.11]
+  ]
+  if(name==='Oberon')return [
+    [-.5,.01],[-.487,.34],[-.449,.66],[-.39,.88],[-.265,1],
+    [.19,1],[.292,.9],[.375,.69],[.46,.31],[.5,.11]
+  ]
+}
+
+export function atlanticCasing({block,quad,tri},{name,beam:B,length:L}){
+  const broad=name==='Victor III',y=B/2
+  const coal=0x111c21,steel=broad?0x37464c:0x435152
+  const rim=broad?0x536167:0x646f69,wall=broad?0x29353c:0x354244
+  const deck=broad?.23:.72
+
+  // A deep skirt buries the joins in the curved plating. Roll the light
+  // over the shoulder and leave the top walk a dull charcoal.
+  const spine=broad?
+    [[-.433,-.5,.045],[-.372,.12,.119],[-.238,deck,.154],[.16,deck,.154],[.26,.04,.11],[.335,-1.27,.038]]:
+    [[-.471,-2.3,.05],[-.438,-.65,.106],[-.402,.24,.175],[-.312,deck,.21],[.218,deck,.21],[.298,.47,.176],[.339,-.04,.132],[.398,-1.94,.046]]
+  let previous
+  for(const [z,h,w] of spine){
+    const edge=[[1,-1.35],[1,-.31],[.97,-.16],[.84,-.045],[.72,0]]
+    const row=edge.concat(edge.slice().reverse().map(([x,v])=>[-x,v]))
+      .map(([x,v])=>[x*w*B,y+h+v,z*L])
+    if(previous)for(let i=0;i<9;i++){
+      const paint=[wall,coal,steel,wall,coal][Math.min(i,8-i)]
+      quad(paint,previous[i],previous[i+1],row[i+1],row[i])
+    }
+    previous=row
+  }
+  for(const z of broad?[-.299,.065,.129]:[-.274,-.203,.091,.174]){
+    // Foremost panel on the swept casing sits on the sloped section.
+    const h=broad&&z<-.238?deck-.05:deck
+    block(steel,0,y+h-.055,z*L,1.53,.113,2.02,.48)
+    block(wall,0,y+h+.058,z*L,1.27,.042,1.77,.39)
+  }
+  // Broken runs of dark inset paint on the tall casing.
+  if(!broad)for(const side of [-1,1]){
+    for(let i=0;i<21;i++){
+      if([3,7,8,14,19].includes(i))continue
+      const x=side*(.21*B+.024),z=L*(-.29+i*.024),w=i%3===0?.49:.77
+      const corners=[[x,y+.08,z-w],[x,y+.29,z-w],[x,y+.29,z+w],[x,y+.08,z+w]]
+      quad(coal,...(side>0?corners:corners.reverse()))
+    }
+  }
+
+  // Each course gives height over the walk, half-width, and the two
+  // ends of the outline. Rake the long blue sail into the deck or
+  // carry the green one nearly upright to its projecting eyebrow.
+  const courses=broad?[
+    [-1.04,2.39,-.254,.029],[.34,2.16,-.239,.014,steel],
+    [.89,1.85,-.225,-.008,wall],[3.93,1.67,-.211,-.048,wall],
+    [4.06,1.69,-.21,-.051,rim],[4.65,1.65,-.204,-.059,coal],
+    [4.86,1.57,-.202,-.063,steel],[5.07,1.31,-.194,-.073,rim]
+  ]:[
+    [-.36,1.66,-.152,.055],[.43,1.62,-.142,.044,steel],
+    [.69,1.43,-.139,.04,coal],[4.91,1.37,-.132,.019,wall],
+    [5.17,1.51,-.142,.017,steel],[5.29,1.54,-.143,.016,rim],
+    [6.03,1.54,-.143,.013,coal],[6.19,1.59,-.146,.013,rim],
+    [6.45,1.41,-.142,.01,wall]
+  ]
+  const edge=broad?
+    [[.19,0],[.61,.022],[.9,.072],[1,.164],[1,.5],[.77,.735],[.39,.936],[.12,1]]:
+    [[.32,0],[.71,.021],[.94,.066],[1,.123],[1,.662],[.84,.863],[.56,.966],[.31,1]]
+  const outline=edge.concat(edge.slice().reverse().map(([x,t])=>[-x,t]))
+  const blend=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t)
+  let lower
+  for(const [height,width,fore,aft,paint] of courses){
+    const upper=outline.map(([x,t])=>[x*width,y+deck+height,L*(fore+(aft-fore)*t)])
+    if(lower)for(let i=0;i<outline.length;i++){
+      const j=(i+1)%outline.length
+      const a=lower[i],b=upper[i],c=upper[j],d=lower[j]
+      const face=Math.min(i,outline.length-2-i)
+      if(height===(broad?4.65:6.03)&&face<=3){
+        // Split the glass and mullions into the band itself. Leave a
+        // narrow reflected sky along the head of each pane.
+        const panes=face===3?(broad?4:6):1
+        for(let k=0;k<panes;k++){
+          const u=k/panes,v=(k+.85)/panes,w=(k+1)/panes
+          const p=blend(a,d,u),q=blend(b,c,u),r=blend(b,c,v),s=blend(a,d,v)
+          const left=blend(p,q,.78),right=blend(s,r,.78)
+          quad(face===3?0x10222b:0x1c3740,p,left,right,s)
+          quad(0x49636a,left,q,r,right)
+          quad(steel,s,r,blend(b,c,w),blend(a,d,w))
+        }
+      }else if(face===3&&height===(broad?3.93:4.91)){
+        // A pair of worn diagonal yard marks versus a single warm bar.
+        const [lo,hi,end,start]=i===3?[a,b,c,d]:[d,c,b,a]
+        const band=(color,...points)=>quad(color,...(i===3?points:points.reverse()))
+        const point=(u,t)=>blend(blend(lo,start,u),blend(hi,end,u),t)
+        const v=broad?.31:.53,w=broad?.71:.63
+        band(paint,lo,point(0,v),point(1,v),start)
+        band(paint,point(0,w),hi,end,point(1,w))
+        const stops=broad?[.29,.36,.43,.5,1]:[.21,.67,1]
+        const shift=u=>broad&&u>0&&u<1?u+.12:u
+        const enamel=broad?0xb2b3a1:0xbf8454
+        let last=0
+        for(const [k,stop] of stops.entries()){
+          const color=k%2?enamel:paint
+          band(color,point(last,v),point(shift(last),w),point(shift(stop),w),point(stop,v))
+          last=stop
+        }
+      }else quad(paint,a,b,c,d)
+    }
+    lower=upper
+  }
+  for(let i=1;i<lower.length-1;i++)tri(coal,lower[0],lower[i+1],lower[i])
+  if(!broad){
+    // A small raised step finishes the square brow.
+    block(wall,0,y+deck+6.44,-.093*L,2.03,.59,5.42,.87,.22)
+    block(steel,0,y+deck+7.03,-.093*L+.22,2.08,.14,5.47,.89)
+  }
+}
+
+// Tapered edges replace the shared rectangular tail silhouette.
+export function atlanticTail({quad,tri},{name,beam:B,length:L}){
+  const swept=name==='Victor III'
+  for(const [x,y] of [[1,0],[0,1],[-1,0],[0,-1]]){
+    const span=B*(x?.675:y>0?(swept?.625:.59):.55)
+    const section=(r,fore,aft,w)=>{
+      const profile=[[0,0],[.68,.04],[1,.22],[.44,.77],[.1,1],[-.1,1],[-.44,.77],[-1,.22],[-.68,.04]]
+      return profile.map(([u,t])=>[r*x-y*u*w,r*y+x*u*w,L*(fore+(aft-fore)*t)])
+    }
+    let last=section(.11*B,swept?.344:.355,.453,B*(x?.031:.054))
+    for(const [r,fore,aft,w,paint] of [
+      [.9,swept?.397:.374,.448,.16,0x2c393f],
+      [.95,swept?.401:.376,.448,.15,0x425055],
+      [1,swept?.408:.38,.445,.1,0x1a2428]
+    ]){
+      const row=section(span*r,fore,aft,w)
+      for(let i=0;i<row.length;i++){
+        const j=(i+1)%row.length
+        quad(paint,last[i],last[j],row[j],row[i])
+      }
+      last=row
+    }
+    for(let i=1;i<last.length-1;i++)tri(0x384548,last[0],last[i],last[i+1])
+  }
+}
