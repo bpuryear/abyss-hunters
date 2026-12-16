@@ -101,8 +101,8 @@ test('missing, damaged and blocked storage remain distinct and never erase anoth
   }
 })
 
-test('the same ferry patrol can save and resume across the standalone two-hour limit',()=>{
-  const storage=memory(),c=newCaptain('Lee','ferry'),s=startCareerPatrol('ferry'),inputs=journal()
+for(const seed of [7,8,10])test('the ferry patrol can save and resume across the standalone two-hour limit · '+seed,()=>{
+  const storage=memory(),c=newCaptain('Lee','ferry',seed),s=startCareerPatrol('ferry',false,seed),inputs=journal()
   helm(s,inputs,'speed',0)
   advance(s,7199)
   const first=saveCaptain(c,s,inputs,null,storage)
@@ -122,10 +122,10 @@ test('the same ferry patrol can save and resume across the standalone two-hour l
   assert.deepEqual(after.replay.inputs,inputs)
   assert.equal(after.replay.review.at(-1).time,7201)
   const {ferry,stormAt}=after.replay.state.battle.career
-  assert.equal(ferry.responder,'Lark')
+  assert.equal(ferry.responder,seed===8?'none':'Lark')
   assert.equal(ferry.at,900)
   assert.equal(stormAt,1200)
-  assert.equal(after.replay.state.log.filter(text=>text.includes('Lark took')).length,1)
+  assert.equal(after.replay.state.log.filter(text=>text.includes(seed===8?'No relief vessel available':'Lark took')).length,1)
   assert.equal(after.replay.state.log.filter(text=>text.includes('Storm closes North Haven')).length,1)
   // The envelope supplies the extended clock. A plain standalone journal cannot.
   assert.equal(decodeBattle(JSON.parse(second.raw).journal),null)

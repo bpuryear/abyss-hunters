@@ -1,4 +1,4 @@
-import {ceasefireAt} from './captain-calendar.js'
+import {campaignSeeds,ceasefireAt} from './captain-calendar.js'
 import {startCareerPatrol} from './captain-patrol.js'
 import {crossingHull} from './naval-register.js'
 import {bookingDue} from './permit104.js'
@@ -130,11 +130,11 @@ export function decodeBattle(raw,mission,larkSailing=false){
     if(['slot','exchange'].includes(brief)&&(code%2||helm==='manual'))return null
     const patrol=version>=47
     if(mission!==undefined){
-      if(!['ferry','free','onward','replacement','explore'].includes(mission)||storedVersion!==103||seed!==7||code!==0||helm!=='manual'||time>=86400)return null
+      if(!['ferry','free','onward','replacement','explore'].includes(mission)||storedVersion!==103||!campaignSeeds.includes(seed)||code!==0||helm!=='manual'||time>=86400)return null
     }else if(patrol&&(!automatic||helm!=='manual'||time>=7200))return null
     const ordinary=version>=20
     if(ordinary&&isWatch(seed))return null
-    const state=mission?startCareerPatrol(mission,larkSailing):startEncounter(seed,!!(code%2),Math.floor(code/2),planned,offshore,helm)
+    const state=mission?startCareerPatrol(mission,larkSailing,seed):startEncounter(seed,!!(code%2),Math.floor(code/2),planned,offshore,helm)
     // A pre-accord journal already beyond the ending keeps the old return rules.
     if(mission&&!state.battle.career.ferry&&time>=ceasefireAt)state.battle.career.legacy=true
     if(patrol&&state.battle.patrol204!==true)return null

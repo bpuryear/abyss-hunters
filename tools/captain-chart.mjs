@@ -117,7 +117,7 @@ async function play(source,mission){
     if(!baseline){
       const {paths,label,labels}=run.schematic
       assert.ok(label.includes((east?'East':'West')+' exit selected'))
-      run.schematic.route=free?[207,65]:[east?280.5:249,170.5]
+      run.schematic.route=free?[207,65.1]:[east?280.5:249,170.5]
       assert.deepEqual(paths,['M270 223L'+run.schematic.route.join(' ')])
       if(free){
         assert.ok(!labels.some(t=>/Pickup|West Pier/.test(t)))

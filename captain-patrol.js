@@ -1,9 +1,11 @@
+import {campaignSeeds,reliefScheduled} from './captain-calendar.js'
 import {startEncounter} from './planner.js'
 import {switchRoute} from './traffic.js'
 
-export function startCareerPatrol(mission,larkSailing=false){
+export function startCareerPatrol(mission,larkSailing=false,seed=7){
+  if(!campaignSeeds.includes(seed))throw Error('Unknown campaign seed')
   if(!['ferry','free','onward','replacement','explore'].includes(mission))throw Error('Unknown patrol')
-  const s=startEncounter(7,false,0,true,'ocean207-2','manual')
+  const s=startEncounter(seed,false,0,true,'ocean207-2','manual')
   const b=s.battle
   b.wake.automatic=true
   b.assigned='patrol'
@@ -24,7 +26,7 @@ export function startCareerPatrol(mission,larkSailing=false){
     return s
   }
   b.rival='Morrow'
-  b.career={mission,ferry:{x:1000,y:2500,radius:400,due:900},reliefAvailable:true}
+  b.career={mission,ferry:{x:1000,y:2500,radius:400,due:900},reliefAvailable:reliefScheduled(seed)}
   b.assignmentDue=b.career.ferry.due
   return s
 }

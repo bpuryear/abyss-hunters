@@ -1,5 +1,5 @@
 import {encodeBattle,decodeBattle} from './single-check.js'
-import {ceasefireAt} from './captain-calendar.js'
+import {campaignSeeds,ceasefireAt,reliefScheduled} from './captain-calendar.js'
 
 export const captainKey='abyss.captain.1'
 const departure='1984-06-18T06:00:00Z'
@@ -7,13 +7,14 @@ const secondDeparture='1984-06-19T06:00:00Z'
 const opening=[0,'ocean207-2',0,'manual']
 const maxLength=2*1024*1024
 
-export function newCaptain(name,mission){
+export function newCaptain(name,mission,seed=7){
+  if(!campaignSeeds.includes(seed))return null
   if(typeof name!=='string'||!['ferry','free'].includes(mission))return null
   name=name.trim()
   if(!name||name.length>40||/[<>\p{Cc}\p{Cf}]/u.test(name))return null
   return {version:1,name,mission,service:'Royal Navy',rank:'Commander',boat:'HMS Sable',
-    port:'Faslane',departure,calendar:departure,seed:7,
-    events:['ferry-request','relief-sailing','north-haven-forecast']}
+    port:'Faslane',departure,calendar:departure,seed,
+    events:['ferry-request',reliefScheduled(seed)?'relief-sailing':'relief-unavailable','north-haven-forecast']}
 }
 
 function calendar(date,time){
@@ -54,10 +55,12 @@ const inPort=c=>c.departure===departure?!!c.portReport:!!c.secondReport
 // Existing first-day saves have neither report and retain their original format.
 function validCareer(c){
   const first=c?.portReport,second=c?.secondReport
-  const canonical=newCaptain(c?.name,first?.mission??c?.mission)
+  const canonical=newCaptain(c?.name,first?.mission??c?.mission,c?.seed)
   if(!canonical)return false
   if(first){
     if(!validReport(first))return false
+    // Original seed 7 reports already record availability independently.
+    if(c.seed!==7&&first.reliefAvailable!==reliefScheduled(c.seed))return false
     canonical.portReport=first
     if(c.stayed===true){
       Object.assign(canonical,stayedAtFaslane(canonical))

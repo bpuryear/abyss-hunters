@@ -22,15 +22,15 @@ export function captainFlow(show,launch,button,home){
   window.addEventListener('storage',e=>{
     if(!document.getElementById('home').hidden&&(!e.key||e.key===captainKey))refresh()
   })
-  function create(name=''){
-    captainForm(show,entered=>{
-      if(!newCaptain(entered,'free'))return create('')
+  function create(name='',priorSeed=7){
+    captainForm(show,(entered,seed)=>{
+      if(!newCaptain(entered,'free',seed))return create('')
       function choices(){
         const prior=loadCaptain()
         patrolBoard(show,entered,mission=>{
           const sail=()=>{
-            const appointment=newCaptain(entered,mission)
-            const state=startCareerPatrol(mission)
+            const appointment=newCaptain(entered,mission,seed)
+            const state=startCareerPatrol(mission,false,seed)
             const inputs=[[0,'ocean207-2',0,'manual']]
             const result=saveCaptain(appointment,state,inputs,prior.raw)
             if(!result.ok)return failed(result.reason,false)
@@ -44,10 +44,10 @@ export function captainFlow(show,launch,button,home){
           const keep=document.getElementById('keepCareer')
           keep.onclick=choices
           keep.focus()
-        },()=>create(entered))
+        },()=>create(entered,seed),seed)
       }
       choices()
-    },name)
+    },name,priorSeed)
   }
   function resume(){
     const slot=loadCaptain()
@@ -79,7 +79,7 @@ export function captainFlow(show,launch,button,home){
   function sailAgain(mission){
     const next=nextCaptain(captain,mission)
     if(!next)return port()
-    const state=startCareerPatrol(mission,next.events.includes('lark-sailing')),inputs=[[0,'ocean207-2',0,'manual']]
+    const state=startCareerPatrol(mission,next.events.includes('lark-sailing'),next.seed),inputs=[[0,'ocean207-2',0,'manual']]
     const saved=saveCaptain(next,state,inputs,expected)
     if(!saved.ok)return portError(saved.reason)
     captain=next
@@ -133,13 +133,13 @@ export function captainFlow(show,launch,button,home){
     const first=captain.portReport,second=captain.secondReport
     const archived=second&&second.time>=ceasefireAt
     const passengers=ferryCredit(first)
-    const sailing=!first.reliefAvailable?'Lark unavailable. West Pier needs transport.':
-      first.responder==='Sable'?'Lark can sail with the mail on 19 June at 06:00 UTC.':
+    const sailing=!first.reliefAvailable?'Lark unavailable since departure. West Pier needs supplies moved on 19 June at 06:00 UTC.':
+      first.responder==='Sable'?'Your transfer freed Lark to carry the mail on 19 June at 06:00 UTC.':
       first.responder==='Lark'?'Lark cancelled its supply run to cover the ferry. Cargo awaits pickup at West Pier.':'No island assignment confirmed.'
     const delivery=second&&(second.collectedAt?assignment(captain)+' delivered.':captain.mission==='explore'?'West Sound patrol complete.':'Returned without cargo.')
     const storm=first.time>=1200||second?'18 June · 06:20 UTC · Storm closed North Haven through Thursday.':'Storm forecast for North Haven at 06:20 UTC.'
     show('HMS Sable · Patrol '+(second?2:1),
-      '<p>'+(second?assignment(captain):firstDuty(first))+'<br>Faslane · '+date(captain,(second??first).time)+'</p><p><b>'+(delivery||passengers)+'</b></p><p>'+
+      '<p>'+(second?assignment(captain):'At departure · '+firstDuty(first))+'<br>Faslane · '+date(captain,(second??first).time)+'</p><p><b>'+(delivery||passengers)+'</b></p><p>'+
       (second?(archived?'Archived patrol · This return predates the accord update.':'Reykjavík talks continue. A joint statement is due at 06:45 UTC.'):sailing)+'</p><p>'+storm+'</p>'+
       (second?(archived?'':'<button id="waitAccord">Wait for the 06:45 report</button>'):'<button id="reviewOrders">Review orders</button>')+
       '<button id="serviceRecord">Service record</button>'+button('home','Title screen'),'')
