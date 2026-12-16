@@ -1,0 +1,177 @@
+{
+  "baseline": false,
+  "sha256": "d57f5c16ecdade1fcc557f379e3d2069c96ab8ac8da08e11127f9ff961196422",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "glass-win",
+      "action": "debriefDock",
+      "from": "33:00",
+      "to": "33:01",
+      "reason": "Recorder delivered. The survey ship’s final log is safe.",
+      "result": {
+        "title": "Patrol complete",
+        "screen": "passageResult",
+        "focus": "panelTitle",
+        "reason": "Recorder delivered. The survey ship’s final log is safe.",
+        "confirmed": "CONFIRMED\nRecorder\nDelivered\nRuna crew\nNo transfer\nNext patrol\nSound Passage\nRequired per buoy\n60 s",
+        "summary": "Review · Recent watch reports",
+        "actions": [
+          "debriefDock",
+          "replay",
+          "home"
+        ]
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "tabOrder": [
+        "debriefDock",
+        "replay",
+        "home",
+        "SUMMARY"
+      ],
+      "review": "Review · Recent watch reports\n\nObservations and orders · Newest first\n\nKestrel withdraws. Wren is assisting Runa.\nWren reports six survivors from Runa. Diversion possible.\nC03 identified as Tug · Wren.\nC01 identified as Freighter · Linnet.\nHelm set for the survey ship’s last report."
+    },
+    {
+      "name": "glass-loss",
+      "action": "resumePassage",
+      "from": "44:59",
+      "to": "45:00",
+      "reason": "The 45-minute passage window closed.",
+      "result": {
+        "title": "Patrol failed",
+        "screen": "passageResult",
+        "focus": "panelTitle",
+        "reason": "The 45-minute passage window closed.",
+        "confirmed": "CONFIRMED\nRecorder\nUnrecovered\nRuna crew\nNo report",
+        "summary": "Review · Recent watch reports",
+        "actions": [
+          "replay",
+          "resumePassage",
+          "home"
+        ]
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "tabOrder": [
+        "replay",
+        "resumePassage",
+        "home",
+        "SUMMARY"
+      ],
+      "review": "Review · Recent watch reports\n\nObservations and orders · Newest first\n\nC03 identified as Tug · Wren.\nC01 identified as Freighter · Linnet.\nHelm set for the survey ship’s last report.",
+      "returned": {
+        "clock": "44:59 / 45:00",
+        "mission": "Glass Tide",
+        "paused": true
+      }
+    },
+    {
+      "name": "sound-win",
+      "action": "replay",
+      "from": "22:47",
+      "to": "22:48",
+      "reason": "Both buoys marked. Orla has a clear route and an escort.",
+      "result": {
+        "title": "Operation complete",
+        "screen": "passageResult",
+        "focus": "panelTitle",
+        "reason": "Both buoys marked. Orla has a clear route and an escort.",
+        "confirmed": "CONFIRMED\nBuoys marked\n2 of 2\nOrla\nEscorted\nDeparture\nAfter refit\nRuna pilot notes\nUnavailable\nRequired per buoy\n60 s",
+        "summary": "Review · Recent watch reports",
+        "actions": [
+          "replay",
+          "home"
+        ]
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "tabOrder": [
+        "replay",
+        "home",
+        "SUMMARY"
+      ],
+      "review": "Review · Recent watch reports\n\nObservations and orders · Newest first\n\nEast marked. Orla is sending her position. Set a new course.\nC04 identified as Rival · Kestrel.\nC01 identified as Freighter · Linnet.\nWest marked. Cross Vik Shoal at 22 m or shallower.\nC02 identified as Ferry · Orla.\nC03 identified as Tug · Wren.\nLead Bank ahead. Rise to 20 m. Slow to 10 kn at 1.1 km.\nAllow 60 s of survey time per buoy.\nRefit complete. Orla has a two-minute lead.",
+      "returned": {
+        "clock": "00:00 / 35:00",
+        "mission": "Sound Passage",
+        "paused": false
+      }
+    },
+    {
+      "name": "sound-loss",
+      "action": "dock",
+      "from": "14:18",
+      "to": "14:19",
+      "reason": "Orla arrived at West buoy before your survey was complete.",
+      "result": {
+        "title": "Patrol failed",
+        "screen": "passageResult",
+        "focus": "panelTitle",
+        "reason": "Orla arrived at West buoy before your survey was complete.",
+        "confirmed": "CONFIRMED\nBuoys marked\n0 of 2\nOrla\nNo escort\nDeparture\nImmediate\nRuna pilot notes\nUnavailable\nWest check\n0 of 60 s",
+        "summary": "Review · Recent watch reports",
+        "actions": [
+          "dock",
+          "replay",
+          "resumePassage",
+          "home"
+        ]
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "tabOrder": [
+        "dock",
+        "replay",
+        "resumePassage",
+        "home",
+        "SUMMARY"
+      ],
+      "review": "Review · Recent watch reports\n\nObservations and orders · Newest first\n\nC01 identified as Freighter · Linnet.\nC02 identified as Ferry · Orla.\nC03 identified as Tug · Wren.\nLead Bank ahead. Rise to 20 m. Slow to 10 kn at 1.1 km.\nAllow 60 s of survey time per buoy.\nQuick departure. Hull and stores carried over."
+    },
+    {
+      "name": "tie-loss",
+      "action": "dock",
+      "from": "12:18",
+      "to": "12:19",
+      "reason": "Orla arrived at West buoy before your survey was complete.",
+      "result": {
+        "title": "Patrol failed",
+        "screen": "passageResult",
+        "focus": "panelTitle",
+        "reason": "Orla arrived at West buoy before your survey was complete.",
+        "confirmed": "CONFIRMED\nBuoys marked\n0 of 2\nOrla\nNo escort\nDeparture\nAfter refit\nRuna pilot notes\nUnavailable\nWest check\n59 of 60 s",
+        "summary": "Review · Recent watch reports",
+        "actions": [
+          "dock",
+          "replay",
+          "resumePassage",
+          "home"
+        ]
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "tabOrder": [
+        "dock",
+        "replay",
+        "resumePassage",
+        "home",
+        "SUMMARY"
+      ],
+      "review": "Review · Recent watch reports\n\nObservations and orders · Newest first\n\nC01 identified as Freighter · Linnet.\nC03 identified as Tug · Wren.\nC02 identified as Ferry · Orla.\nLead Bank ahead. Rise to 20 m. Slow to 10 kn at 1.1 km.\nAllow 60 s of survey time per buoy.\nRefit complete. Orla has a two-minute lead."
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "passed": true
+}
