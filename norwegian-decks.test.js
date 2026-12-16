@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {Raycaster,Vector3} from 'three'
+import {Color,Raycaster,Vector3} from 'three'
 import {historical} from './historical.js'
 import {vesselFor} from './regions.js'
 import {weatherHull} from './weathering.js'
@@ -111,4 +111,36 @@ test('the distant carrier retains the aircraft, tractor and tool cart in the sam
   assert.equal(g.drawRange.count,Infinity)
   assert.equal(top(8.7,43),close[0])
   assert.ok(chock()>.08)
+})
+
+test('Krivak I keeps 713 legible from both sides and the panes recessed at both ranges',()=>{
+  const ship=historical(vesselFor({region:2},'C06'),1987)
+  const g=ship.children[0].geometry
+  const paint=hit=>new Color().fromBufferAttribute(g.attributes.color,hit.face.a).getHex()
+  const front=x=>new Raycaster(new Vector3(x,13.57,-35),new Vector3(0,0,1)).intersectObject(ship)[0]
+  for(const ppm of [1.15,1.149,1.15]){
+    ship.userData.flyPennant(0,11,.3,ppm)
+    if(ppm<1.15)assert.ok(g.drawRange.count/3<5000)
+    const pane=front(-.12),frame=front(.4714)
+    if(ppm>=1.15)assert.equal(paint(front(.06)),0x2b3e45)
+    assert.ok(Math.abs(pane.point.z-frame.point.z-.065)<1e-5)
+    for(const side of [-1,1]){
+      const beam=(y,z)=>new Raycaster(new Vector3(10*side,y,z),new Vector3(-side,0,0)).intersectObject(ship)
+      // Sample each glyph in screen order. The upper and lower strokes of
+      // the 7 and 3 expose a reversed panel even with both windings present.
+      for(const [u,v] of [[-1.25,1.18],[-1,1.93],[0,1.2],[1.6,.12],[1.45,1.05],[1.9,.57]]){
+        const [face,shade,hull]=beam(1.42+v,-39.65-side*u)
+        assert.equal(paint(face),0xe9e5cf)
+        assert.equal(paint(shade),0x394d56)
+        assert.ok(shade.distance<hull.distance&&hull.distance-face.distance<.06)
+      }
+      assert.equal(paint(beam(12.46,-19.17)[0]),ppm<1.15?0x9aaeb1:0xcd5527)
+      // Sample the diagonal return between the forward rail and each wing.
+      if(ppm>=1.15)for(const y of [12.16,12.63]){
+        const ray=new Raycaster(new Vector3(5.45*side,y,-30),new Vector3(0,0,1))
+        const [corner]=ray.intersectObject(ship)
+        assert.ok(Math.abs(corner.point.z+23.28)<.08)
+      }
+    }
+  }
 })

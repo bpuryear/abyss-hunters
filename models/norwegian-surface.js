@@ -1,3 +1,4 @@
+import {escortNumber} from './escort-paint.js'
 import {escortDeck} from './escort-deck.js'
 import {flightDeck} from './flight-deck.js'
 import {pennant,pennantMotion} from './pennant.js'
@@ -22,7 +23,7 @@ export function norwegianSurface(unit,primitives,vertexCount){
   const y=flight?10:4.6
   const shell=flight?0x63777e:0x728891
   const rim=flight?0x465860:0x9cafaf
-  const deck=flight?0x35464b:0x475859
+  const deck=flight?0x35464b:0x8d5b48
   const ink=0x1c3038
   const stations=[
     [-.5,.002],[-.488,.055],[-.466,.145],[-.436,.251],
@@ -48,8 +49,19 @@ export function norwegianSurface(unit,primitives,vertexCount){
       const a=row[i-1],b=row[i]
       if(!k)quad(0x522f2a,a,b,mirror(b),mirror(a))
       else{
-        quad(color,low[i-1],a,b,low[i])
-        quad(color,mirror(low[i]),mirror(b),mirror(a),mirror(low[i-1]))
+        if(!flight&&(k===6||k===8||k===9)){
+          const foot=k===6?0x485e67:k===8?shell:0x546b73
+          const lip=k===8?0x536870:color
+          const side=(a,b,c,d)=>{
+            primitives.gradient([a,foot],[b,lip],[c,lip])
+            primitives.gradient([a,foot],[c,lip],[d,foot])
+          }
+          side(low[i-1],a,b,low[i])
+          side(mirror(low[i]),mirror(b),mirror(a),mirror(low[i-1]))
+        }else{
+          quad(color,low[i-1],a,b,low[i])
+          quad(color,mirror(low[i]),mirror(b),mirror(a),mirror(low[i-1]))
+        }
       }
       if(k===rows.length-1)quad(deck,a,mirror(a),mirror(b),b)
     }
@@ -59,6 +71,7 @@ export function norwegianSurface(unit,primitives,vertexCount){
     quad(color,c,d,mirror(d),mirror(c))
   }
   if(!flight){
+    escortNumber(primitives,rows[5],rows[6])
     for(const s of [-1,1]){
       let last
       for(const [z,b] of stations){

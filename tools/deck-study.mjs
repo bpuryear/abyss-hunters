@@ -9,7 +9,8 @@ import assert from 'node:assert/strict'
 
 const out=process.env.OUT
 assert.ok(out,'Set OUT to a capture directory')
-const base=process.argv.includes('--before')?execFileSync('git',['rev-parse','--verify',process.env.BASE||(process.env.SWEEP?'c77f78a':'ed406f1')],{encoding:'utf8'}).trim():null
+const escort=process.env.ESCORT==='1'
+const base=process.argv.includes('--before')?execFileSync('git',['rev-parse','--verify',process.env.BASE||(escort?'ae0f388':process.env.SWEEP?'c77f78a':'ed406f1')],{encoding:'utf8'}).trim():null
 const pair=process.env.PAIR?JSON.parse(await readFile(process.env.PAIR+'/report.json','utf8')):null
 const mesh=base?execFileSync('git',['show',base+':historical.js']):await readFile('historical.js')
 const hash=data=>createHash('sha256').update(data).digest('hex')
@@ -85,7 +86,7 @@ const bundle=await build({stdin:{contents:probe,resolveDir:process.cwd()},write:
   plugins:[{name:'atlantic-source',setup(b){
     b.onLoad({filter:/\/historical\.js$/},()=>({contents:mesh}))
     // A newer baseline may import the same modules by name as the candidate.
-    if(base)b.onLoad({filter:/\/models\/(norwegian-surface|flight-deck|deck-rescue|deck-tug)\.js$/},({path})=>
+    if(base)b.onLoad({filter:/\/models\/(norwegian-surface|escort-deck|flight-deck|deck-rescue|deck-tug)\.js$/},({path})=>
       ({contents:execFileSync('git',['show',base+':'+path.slice(process.cwd().length+1)])}))
   }}]})
 const viewport={width:1440,height:900}
@@ -95,6 +96,7 @@ try{
   await mkdir(out,{recursive:true})
   const report={viewport,base,browser:browser.version(),historical:hash(mesh),frames:[]},errors=[]
   for(const id of ['P5','C06']){
+    if(escort&&id!=='C06')continue
     if((process.env.DETAIL||process.env.SWEEP)&&id!=='P5')continue
     if(process.env.UNITS&&!process.env.UNITS.split(',').includes(id))continue
     const page=await browser.newPage({viewport})
@@ -105,6 +107,13 @@ try{
     await page.addScriptTag({content:bundle.outputFiles[0].text})
     const views=[['beam',90,6],['quarter',132,11],['raised',55,26],['port',-82,14]]
     views.push(['motion',132,11,6])
+    if(escort){
+      views.length=0
+      views.push(['beam',90,6],['port',-82,14],['observer',132,11,3,255],
+        ['glazing',134,5,3,18,[0,13.25,-18.1]],['bridge',-95,12,3,17,[0,12.1,-18.4]],
+        ['starboard',111,7,3,21,[5,3.2,-40]],['bow',-121,10,3,22,[-5,3.2,-40]],
+        ['raised',55,26],['close',90,6,3,920],['distant',90,6,3,925],['return',90,6,3,920])
+    }
     if(process.env.DETAIL){
       views.length=0
       views.push(['apron',94,21,3,22,[8.7,16.1,40]],
@@ -146,6 +155,10 @@ try{
         const previous=pair.frames.find(f=>f.file===file)
         assert.ok(previous,'Missing paired frame '+file)
         assert.deepEqual(pair.viewport,viewport)
+        if(escort){
+          assert.equal(frame.calls,previous.calls)
+          assert.deepEqual(detail,previous.detail)
+        }
         if(process.env.SWEEP){
           assert.equal(frame.calls,previous.calls)
           if(range<=920){
@@ -160,7 +173,7 @@ try{
       if(pose==='return'){
         const close=report.frames.at(-2),far=report.frames.at(-1)
         assert.equal(frame.triangles,close.triangles)
-        if(process.env.SWEEP)assert.equal(hash(bytes),close.sha256,'Full detail did not return')
+        if(escort||process.env.SWEEP)assert.equal(hash(bytes),close.sha256,'Full detail did not return')
         if(!base)assert.ok(far.triangles<close.triangles)
       }
       await writeFile(out+'/'+file,bytes)

@@ -100,3 +100,34 @@ SWEEP=1 PAIR=/tmp/deck-before OUT=/tmp/deck-after node tools/deck-study.mjs
 node tools/deck-range.mjs /tmp/naval-models
 node tools/deck-export.mjs /tmp/naval-models P5 C06
 ```
+
+## Escort 713
+
+[Surface scale #3](https://github.com/bpuryear/abyss-hunters/issues/3) · [Port side](evidence/norwegian-decks/escort/port.jpg) · [Coastal drill 4](evidence/norwegian-decks/escort/observer.jpg) · [Both bows](evidence/norwegian-decks/escort/number.jpg)
+
+The 123 m Krivak I used to lose its bridge depth in shade. Painting darker panes would have preserved the flat profile. Instead, 31 recessed windows wrap the existing wheelhouse. A cooler shadow falls under the roof, the decks have an oxide finish and the pale numerals follow the bow flare on both sides. The number 713 is fictional. Hull scale, roster identity and simulation state are unchanged.
+
+The [broadside comparison](evidence/norwegian-decks/escort/beam.jpg) shows ae0f388 above the revision. The [wheelhouse sequence](evidence/norwegian-decks/escort/bridge.jpg) follows the four capture records in order. The two blinded reviews used eight shuffled pairs each at 1440 × 900 with the same clock, light and cameras. Both compared internal game images.
+
+| Capture record | Near triangles | Distant triangles | Result |
+| --- | ---: | ---: | --- |
+| [ae0f388](evidence/norwegian-decks/escort/old.json) | 10,014 | 6,566 | Clear side windows, flat surrounds and an unmarked bow. |
+| [First revision](evidence/norwegian-decks/escort/first.json) | 10,046 | 4,958 | Preferred in 8 of 8 pairs overall. The earlier windows read better from the beam. The new roof was bright, the numeral shadow heavy and the braces obscured some glass. |
+| [Second revision](evidence/norwegian-decks/escort/final.json) | 10,390 | 4,958 | Softer paint, a guardrail, wipers and life rings. Preferred over the first revision in 7 of 8 pairs. The observer view tied. The reviewer spotted an open rail corner and some remaining overlap. |
+| [Corrected model](evidence/norwegian-decks/escort/revised.json) | 10,470 | 4,958 | A separate unblinded recheck confirmed both rail returns meet the walls and the raised supports clear the windows. Life rings still look faceted at close zoom. |
+
+Below 1.15 projected pixels per metre, one hull draw retains the windows and number while dropping small trim, louvers and deck fittings. Compared with ae0f388 this saves 1,608 submitted triangles at distance (24.5%) and adds 456 up close (4.6%). The resident attributes grew from 1,081,512 to 1,130,760 bytes. All 11 matched views retained their scene draw counts. The [range crops](evidence/norwegian-decks/escort/range.jpg) show 920 m and 925 m at twice the captured size, earlier model above revised. The return to 920 m reproduced the original 920 m image byte for byte in each run. Motion through the switch and hardware frame pacing on Mac remain untested.
+
+The [Blender 4.3.2 checks](evidence/norwegian-decks/escort/export.jsonl) covered the full escort with 49 pennant samples and both static distant meshes. The full escort GLB is 1,173,388 bytes and its distant GLB is 468,540 bytes. Positions and colors matched exactly. Maximum normal error was below 0.000342.
+
+For the player check, open Scenario setup → Coastal drill, enter scenario ID 4, begin battle and select Tern (Krivak I). Check both bows in orbit and return to normal observer zoom at 1×. Invincible remains available in the same drill. These observer checks leave the wider camera issue open.
+
+```sh
+node --test norwegian-decks.test.js
+ESCORT=1 OUT=/tmp/escort-before node tools/deck-study.mjs --before
+ESCORT=1 PAIR=/tmp/escort-before OUT=/tmp/escort-after node tools/deck-study.mjs
+node tools/deck-export.mjs /tmp/escort C06
+node tools/deck-range.mjs /tmp/escort
+npm run offline
+OUT=/tmp/escort-patrol node tools/deck-patrol.mjs
+```

@@ -1,0 +1,405 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "base": null,
+  "browser": "156.0.8078.79",
+  "historical": "d6875077cc97466d0997c31bbd4c7c4cbb9e401b9a39bab4c1f9ba986aff4633",
+  "frames": [
+    {
+      "file": "C06-beam.jpg",
+      "sha256": "3da815bfa1697b1fe71fbae85ec1332628e5e7204e78b7a5099feb6fc94c2c6e",
+      "id": "C06",
+      "pose": "beam",
+      "yaw": 90,
+      "pitch": 6,
+      "t": 3,
+      "hullTriangles": 10390,
+      "eye": [
+        127.21924085550958,
+        13.371281021198236,
+        0
+      ],
+      "distance": 127.92000000000006,
+      "rotation": [
+        -0.02938811037010741,
+        0.6896802856613393,
+        0.028034754503379875,
+        0.7229740625215423
+      ],
+      "fov": 46,
+      "calls": 3,
+      "triangles": 191862,
+      "points": 0,
+      "lines": 0,
+      "name": "Krivak I",
+      "length": 123,
+      "beam": 14,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0
+    },
+    {
+      "file": "C06-port.jpg",
+      "sha256": "354dc054c9d8ccd6be9e6c6f07eacb119827e8231e42d72a7fcae1cc2116de31",
+      "id": "C06",
+      "pose": "port",
+      "yaw": -82,
+      "pitch": 14,
+      "t": 3,
+      "hullTriangles": 10390,
+      "eye": [
+        -122.91229976584647,
+        30.946648885109525,
+        17.274197204282586
+      ],
+      "distance": 127.91999999999999,
+      "rotation": [
+        -0.08445851943169148,
+        -0.6340975183122035,
+        -0.06996660785322646,
+        0.7654356730328317
+      ],
+      "fov": 46,
+      "calls": 4,
+      "triangles": 208704,
+      "points": 0,
+      "lines": 0,
+      "name": "Krivak I",
+      "length": 123,
+      "beam": 14,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0
+    },
+    {
+      "file": "C06-observer.jpg",
+      "sha256": "eadb8d22276b66885aa8f58a4a9e62dbb5f02591971b33283defb28c4c29436c",
+      "id": "C06",
+      "pose": "observer",
+      "yaw": 132,
+      "pitch": 11,
+      "t": 3,
+      "hullTriangles": 10390,
+      "eye": [
+        186.0202462914055,
+        48.65629382101895,
+        -167.49338208206177
+      ],
+      "distance": 255.00000000000003,
+      "rotation": [
+        -0.03797190486209057,
+        0.9060100829517983,
+        0.08325023686911576,
+        0.41324721667793
+      ],
+      "fov": 46,
+      "calls": 4,
+      "triangles": 200184,
+      "points": 0,
+      "lines": 0,
+      "name": "Krivak I",
+      "length": 123,
+      "beam": 14,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0
+    },
+    {
+      "file": "C06-glazing.jpg",
+      "sha256": "44be426bc3b561adf9927b9e295afdc8c4f19bc33075ec8115e1004b1ab5bca0",
+      "id": "C06",
+      "pose": "glazing",
+      "yaw": 134,
+      "pitch": 5,
+      "t": 3,
+      "detail": [
+        0,
+        13.25,
+        -18.1
+      ],
+      "hullTriangles": 10390,
+      "eye": [
+        12.898844914027343,
+        1.5688033694578465,
+        -12.456269741453525
+      ],
+      "distance": 18.000000000000057,
+      "rotation": [
+        -0.017043452449268442,
+        0.9196287367991292,
+        0.0401518577744137,
+        0.39035923903388126
+      ],
+      "fov": 46,
+      "calls": 3,
+      "triangles": 191862,
+      "points": 0,
+      "lines": 0,
+      "name": "Krivak I",
+      "length": 123,
+      "beam": 14,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0
+    },
+    {
+      "file": "C06-bridge.jpg",
+      "sha256": "e501193bf1bb4603843e4d6b051f86dee39091a5aac392ad4861ae330c7c3bed",
+      "id": "C06",
+      "pose": "bridge",
+      "yaw": -95,
+      "pitch": 12,
+      "t": 3,
+      "detail": [
+        0,
+        12.1,
+        -18.4
+      ],
+      "hullTriangles": 10390,
+      "eye": [
+        -16.565232714637,
+        3.5344987439019064,
+        -1.4492700711995212
+      ],
+      "distance": 16.99999999999996,
+      "rotation": [
+        -0.07061840620074,
+        -0.7332384544164776,
+        -0.07706646701883059,
+        0.6718892537701714
+      ],
+      "fov": 46,
+      "calls": 4,
+      "triangles": 208704,
+      "points": 0,
+      "lines": 0,
+      "name": "Krivak I",
+      "length": 123,
+      "beam": 14,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0
+    },
+    {
+      "file": "C06-starboard.jpg",
+      "sha256": "02b4168ecb6ce63e51ee5f956fc702d1f3fe79007031596ee2319bde95c22cb2",
+      "id": "C06",
+      "pose": "starboard",
+      "yaw": 111,
+      "pitch": 7,
+      "t": 3,
+      "detail": [
+        5,
+        3.2,
+        -40
+      ],
+      "hullTriangles": 10390,
+      "eye": [
+        19.459054850916736,
+        2.5592562115080995,
+        -7.469631313048353
+      ],
+      "distance": 21.000000000000036,
+      "rotation": [
+        -0.03457827354769517,
+        0.8225890271544167,
+        0.05031170020780197,
+        0.5653497751178568
+      ],
+      "fov": 46,
+      "calls": 3,
+      "triangles": 191862,
+      "points": 0,
+      "lines": 0,
+      "name": "Krivak I",
+      "length": 123,
+      "beam": 14,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0
+    },
+    {
+      "file": "C06-bow.jpg",
+      "sha256": "84aa69f2891c33459aaa89a9ce07ba22498a0ef30815fbc44eb22bdb5561385c",
+      "id": "C06",
+      "pose": "bow",
+      "yaw": -121,
+      "pitch": 10,
+      "t": 3,
+      "detail": [
+        -5,
+        3.2,
+        -40
+      ],
+      "hullTriangles": 10390,
+      "eye": [
+        -18.571190073919666,
+        3.820259908672469,
+        -11.158696763893886
+      ],
+      "distance": 21.999999999999964,
+      "rotation": [
+        0.042917541127263814,
+        0.8670437297492797,
+        0.07585649713429707,
+        -0.49054973979053546
+      ],
+      "fov": 46,
+      "calls": 4,
+      "triangles": 208704,
+      "points": 0,
+      "lines": 0,
+      "name": "Krivak I",
+      "length": 123,
+      "beam": 14,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0
+    },
+    {
+      "file": "C06-raised.jpg",
+      "sha256": "33e92859089e84f82fbb65ed773ee1d52976dfbfaaca8d80a069c3e27301173e",
+      "id": "C06",
+      "pose": "raised",
+      "yaw": 55,
+      "pitch": 26,
+      "t": 3,
+      "hullTriangles": 10390,
+      "eye": [
+        94.18096957542078,
+        56.07643709725882,
+        65.9462248526089
+      ],
+      "distance": 127.92000000000004,
+      "rotation": [
+        -0.18732481898299158,
+        0.43346651578028944,
+        0.09262900703806205,
+        0.8766048476625189
+      ],
+      "fov": 46,
+      "calls": 3,
+      "triangles": 191862,
+      "points": 0,
+      "lines": 0,
+      "name": "Krivak I",
+      "length": 123,
+      "beam": 14,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0
+    },
+    {
+      "file": "C06-close.jpg",
+      "sha256": "69d2232810838f3f543295af6582d55c46286d2553f3a5afed3f5b22f6b9f277",
+      "id": "C06",
+      "pose": "close",
+      "yaw": 90,
+      "pitch": 6,
+      "t": 3,
+      "hullTriangles": 10390,
+      "eye": [
+        914.9601437388114,
+        96.16618620624133,
+        0
+      ],
+      "distance": 920,
+      "rotation": [
+        -0.03597829258565632,
+        0.7038775942015193,
+        0.035743132656478625,
+        0.7085085202815867
+      ],
+      "fov": 46,
+      "calls": 4,
+      "triangles": 200184,
+      "points": 0,
+      "lines": 0,
+      "name": "Krivak I",
+      "length": 123,
+      "beam": 14,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0
+    },
+    {
+      "file": "C06-distant.jpg",
+      "sha256": "1600c3e316cfd45f23675ad05d9885ff97af93cc1a02252afece3a5a7ac9543c",
+      "id": "C06",
+      "pose": "distant",
+      "yaw": 90,
+      "pitch": 6,
+      "t": 3,
+      "hullTriangles": 4958,
+      "eye": [
+        919.9327532156528,
+        96.68882852257953,
+        0
+      ],
+      "distance": 925,
+      "rotation": [
+        -0.03598388130463781,
+        0.7038898368049502,
+        0.03574995201943909,
+        0.7084957295986773
+      ],
+      "fov": 46,
+      "calls": 4,
+      "triangles": 194752,
+      "points": 0,
+      "lines": 0,
+      "name": "Krivak I",
+      "length": 123,
+      "beam": 14,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0
+    },
+    {
+      "file": "C06-return.jpg",
+      "sha256": "69d2232810838f3f543295af6582d55c46286d2553f3a5afed3f5b22f6b9f277",
+      "id": "C06",
+      "pose": "return",
+      "yaw": 90,
+      "pitch": 6,
+      "t": 3,
+      "hullTriangles": 10390,
+      "eye": [
+        914.9601437388114,
+        96.16618620624133,
+        0
+      ],
+      "distance": 920,
+      "rotation": [
+        -0.03597829258565632,
+        0.7038775942015193,
+        0.035743132656478625,
+        0.7085085202815867
+      ],
+      "fov": 46,
+      "calls": 4,
+      "triangles": 200184,
+      "points": 0,
+      "lines": 0,
+      "name": "Krivak I",
+      "length": 123,
+      "beam": 14,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0
+    }
+  ]
+}

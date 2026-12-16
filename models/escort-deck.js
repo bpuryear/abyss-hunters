@@ -1,6 +1,8 @@
+import {escortGlass,bridgeTrim} from './escort-glass.js'
+
 // C06. Heights above the weather deck, bow at -Z.
-export function escortDeck({block,quad,tri,pole},L,B,y){
-  const pale=0xb5c3c5, fog=0x9baeb4, steel=0x788e98, seam=0x536870
+export function escortDeck({block,quad,tri,pole,near,gradient},L,B,y){
+  const pale=0xbcc6c1, fog=0x9aaeb1, steel=0x788e98, seam=0x536870
   const tread=0x465b60, iron=0x35484f, soot=0x212d32, glass=0x1d3946
   const chalk=0xd7d7c3, faded=0x9baba4, ember=0xbb542e, ochre=0xce9648
   const sides=[-1,1]
@@ -17,7 +19,11 @@ export function escortDeck({block,quad,tri,pole},L,B,y){
     const b=ring(lo),t=ring(hi)
     for(let i=0;i<8;i++){
       const j=(i+1)%8
-      quad(c,b[i],t[i],t[j],b[j])
+      if(c===fog||c===steel){
+        const base=c===fog?0x71868b:0x526971
+        gradient([b[i],base],[t[i],c],[t[j],c])
+        gradient([b[i],base],[t[j],c],[b[j],base])
+      }else quad(c,b[i],t[i],t[j],b[j])
       if(i>0&&i<7){
         tri(top,t[0],t[j],t[i])
         if(closeBase)tri(seam,b[0],b[i],b[j])
@@ -27,13 +33,15 @@ export function escortDeck({block,quad,tri,pole},L,B,y){
 
   // Long forecastle, anchor runs, twin warping drums and a low breakwater.
   for(const s of sides){
-    for(const [x,z] of [[2.3,-51],[4,-43],[4.6,51],[3,58]]){
-      box(seam,s*x,0,z,.85,.13,1.9)
-      for(const dz of [-.46,.46]){
-        rod(iron,[s*x,.13,z+dz],[s*x,.8,z+dz],.22)
-        box(steel,s*x,.78,z+dz,.58,.09,.58)
+    near(()=>{
+      for(const [x,z] of [[2.3,-51],[4,-43],[4.6,51],[3,58]]){
+        box(seam,s*x,0,z,.85,.13,1.9)
+        for(const dz of [-.46,.46]){
+          rod(iron,[s*x,.13,z+dz],[s*x,.8,z+dz],.22)
+          box(steel,s*x,.78,z+dz,.58,.09,.58)
+        }
       }
-    }
+    })
     rod(iron,[s*.9,.12,-54],[s*1.65,.12,-47],.16)
     box(steel,s*1.65,0,-46.8,1.58,.5,1.9,.26)
     rod(iron,[s*1.65,.5,-46.8],[s*1.65,1.12,-46.8],.53)
@@ -46,37 +54,44 @@ export function escortDeck({block,quad,tri,pole},L,B,y){
   }
   box(steel,0,0,-37,5.5,.82,6.4,.85)
   box(tread,0,.82,-37,5.75,.16,6.6,.95)
-  for(let j=0;j<5;j++)box(seam,0,.98,-39.3+j*1.14,4.85,.08,.97)
+  near(()=>{
+    for(let j=0;j<5;j++)box(seam,0,.98,-39.3+j*1.14,4.85,.08,.97)
+  })
   rod(fog,[0,0,-56],[0,3,-56],.105)
 
   tier(fog,tread,[0,5.85,-32,12,2.2],[3.3,5.65,-30,12,2])
-  box(steel,0,3.3,-9,11.75,.18,42.5,2.1)
+  box(0x895a47,0,3.3,-9,11.75,.18,42.5,2.1)
   tier(fog,tread,[3.48,4.95,-26,-5,1.5],[6.64,4.64,-24.85,-5,1.5])
   box(seam,0,6.64,-17,13.3,.27,14.5,1.65)
-  box(pale,0,6.91,-17,13.4,.16,14.6,1.65)
+  box(0x95a7a6,0,6.91,-17,13.4,.16,14.6,1.65)
   tier(fog,pale,[7.07,4.82,-23.6,-12,1.52],[8.33,4.82,-23.6,-12,1.52])
-  tier(glass,iron,[8.33,4.82,-23.6,-12,1.52],[9.61,5.12,-24,-12,1.82],0,false)
+  escortGlass({quad,gradient},y)
+  near(()=>bridgeTrim({quad,pole},y))
   box(pale,0,9.61,-18,10.85,.26,12.6,1.9)
-  box(tread,0,9.87,-18,10.38,.07,12.15,1.86)
-  for(let i=-3;i<=3;i++)box(fog,i*1.06,8.32,-23.62,.11,1.3,.12,0,-.4)
+  box(0x714f43,0,9.87,-18,10.38,.07,12.15,1.86)
   for(const s of sides){
-    rod(pale,[s*4.03,8.3,-22.9],[s*4.22,9.65,-23.13],.08)
-    for(let j=0;j<8;j++)rod(fog,[s*4.85,8.3,-22+j*1.18],[s*5.15,9.64,-22+j*1.18],.078)
     box(fog,s*6.55,7.07,-16.8,.25,1,11.2)
     box(fog,s*5.47,7.07,-22.36,2.1,1,.19)
-    for(const z of [-21,-16,-12])rod(steel,[s*4.68,5.18,z],[s*6.46,6.7,z],.12)
+    for(const z of [-21,-15,-11])rod(steel,[s*4.68,6.02,z],[s*6.46,6.7,z],.12)
     for(const z of [-22,-20,-18,-16,-12,-10,-8]){
-      box(glass,s*4.81,5.1,z,.16,.7,1.07)
-      box(pale,s*4.86,5.8,z,.24,.09,1.27)
+      // Seat the lower lights against the sloped wall beneath the bridge.
+      const pane=(h,u)=>p(s*(4.95-(h-3.48)*.31/3.16+.026),h,z+s*u)
+      const a=pane(5.1,-.53),b=pane(5.76,-.53),c=pane(5.76,.53),d=pane(5.1,.53)
+      gradient([a,0x39535e],[b,glass],[c,glass])
+      gradient([a,0x39535e],[c,glass],[d,0x39535e])
+      near(()=>box(pale,s*4.78,5.8,z,.24,.09,1.27))
     }
     for(const z of [-26,-19,-8,8]){
       box(seam,s*5.8,.28,z,.14,2.16,1.13)
-      box(steel,s*5.89,.35,z,.08,2.01,.98)
-      box(iron,s*5.95,1.36,z+.31,.07,.09,.3)
+      near(()=>{
+        box(steel,s*5.89,.35,z,.08,2.01,.98)
+        box(iron,s*5.95,1.36,z+.31,.07,.09,.3)
+      })
     }
-    for(const z of [-23,-21,-16,-14,-12,-5,-3,-1,2,4]){
-      box(iron,s*5.78,1.86,z,.11,.44,.54)
-    }
+    near(()=>{
+      for(const z of [-23,-21,-16,-14,-12,-5,-3,-1,2,4])
+        box(iron,s*5.78,1.86,z,.11,.44,.54)
+    })
     rod(steel,[s*4.7,9.9,-14],[s*5.6,15.4,-13.7],.055)
   }
 
@@ -117,7 +132,9 @@ export function escortDeck({block,quad,tri,pole},L,B,y){
     rod(iron,[s*1.13,15,3],[s*1.13,15.43,3.1],1.06)
     rod(soot,[s*1.13,15.41,3.1],[s*1.13,15.47,3.1],.87)
     box(iron,s*3.89,3.92,.4,.18,1.78,6)
-    for(let i=0;i<6;i++)box(steel,s*4,4.05+i*.29,.4,.19,.09,6.14)
+    near(()=>{
+      for(let i=0;i<6;i++)box(steel,s*4,4.05+i*.29,.4,.19,.09,6.14)
+    })
     for(const z of [7.6,9.35]){
       box(iron,s*4.4,3.48,z,1.95,.37,1.43)
       rod(faded,[s*3.44,4.29,z],[s*5.36,4.29,z],.56)
@@ -146,9 +163,11 @@ export function escortDeck({block,quad,tri,pole},L,B,y){
 
   tier(steel,tread,[0,5.74,21,37,1.43],[5.89,5.4,22.2,37,1.16])
   box(fog,0,5.89,29.6,11.25,.27,15.65,1.25)
-  box(tread,0,6.16,29.6,10.88,.08,15.18,1.16)
+  box(0x805444,0,6.16,29.6,10.88,.08,15.18,1.16)
   box(iron,0,.12,37.05,8.02,5.36,.13)
-  for(let j=0;j<15;j++)box(j%4===0?steel:seam,0,.25+j*.34,37.14,7.59,.29,.09)
+  near(()=>{
+    for(let j=0;j<15;j++)box(j%4===0?steel:seam,0,.25+j*.34,37.14,7.59,.29,.09)
+  })
   box(fog,0,6.24,25.7,6.9,1.55,5.79,.8)
   box(seam,0,7.79,25.7,7.12,.19,6.04,.87)
   rod(steel,[0,7.98,25],[0,14.61,26.2],.24)
@@ -158,11 +177,15 @@ export function escortDeck({block,quad,tri,pole},L,B,y){
     rod(iron,[s*3.75,13,25.9],[s*3.84,22,-9.1],.045)
     rod(iron,[s*3.75,13,25.9],[s*5,6.24,36],.045)
     box(iron,s*5.57,3,26,.25,1.82,4.37)
-    for(let j=0;j<5;j++)box(fog,s*5.75,3.18+j*.36,26,.15,.12,4.5)
+    near(()=>{
+      for(let j=0;j<5;j++)box(fog,s*5.75,3.18+j*.36,26,.15,.12,4.5)
+    })
     for(const z of [30,33]){
       box(seam,s*5.71,.08,z,.18,5.75,.22)
-      box(steel,s*5.86,1,z,.29,2.45,1.86)
-      box(pale,s*5.86,3.45,z,.42,.1,1.96)
+      near(()=>{
+        box(steel,s*5.86,1,z,.29,2.45,1.86)
+        box(pale,s*5.86,3.45,z,.42,.1,1.96)
+      })
     }
     // Paired slashes echo the patrol fleet's painted house mark.
     for(const z of [30,31.23]){
@@ -184,7 +207,9 @@ export function escortDeck({block,quad,tri,pole},L,B,y){
   box(tread,0,0,aft,B*.59,.07,19.5,.72)
   for(const s of sides){
     box(faded,s*3.84,.07,aft,.14,.025,18.2)
-    for(let i=0;i<8;i++)box(i%3?ochre:faded,s*2.92,.07,aft-8.4+i*2.4,.46,.025,.16)
+    near(()=>{
+      for(let i=0;i<8;i++)box(i%3?ochre:faded,s*2.92,.07,aft-8.4+i*2.4,.46,.025,.16)
+    })
     box(faded,0,.07,aft+s*8.98,7.64,.026,.16)
     box(chalk,0,.07,aft+s*5.6,.2,.027,3.4)
   }
