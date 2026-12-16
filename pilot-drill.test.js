@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {pilotDrill,encodeBattle,decodeBattle} from './single-check.js'
+import {pilotDrill,pilotWatchSeed,retryAt,encodeBattle,decodeBattle} from './single-check.js'
 import {comparePassages,passageMarkup} from './passage-review.js'
 import {projectHold,passageWindows} from './passage-window.js'
 import {step,order} from './sim.js'
@@ -14,6 +14,24 @@ test('pilot exercises limit replay to the paired watches and use the same orders
   assert.ok(a.inputs.every(([t])=>t<643))
 })
 for(const [seed,stay,turn] of [[512345145,1304,null],[512345241,null,1317]]){
+  test('watch '+seed+' recognizes only the exact opening on resume and log retry',()=>{
+    const {state,inputs,review}=pilotDrill(seed)
+    const identify=slot=>pilotWatchSeed(slot.state,slot.inputs)
+    assert.equal(identify(decodeBattle(encodeBattle(state,inputs))),seed)
+    for(const at of [642,643]){
+      const replay=decodeBattle(encodeBattle(state,[...inputs,[at,'speed',16]]))
+      assert.equal(replay.state.battle.transfer.time,643)
+      assert.equal(identify(replay),at===643?seed:null)
+    }
+    assert.ok(order(state,'selectExit'))
+    inputs.push([643,'selectExit',null])
+    step(state)
+    respond(state)
+    assert.equal(identify(decodeBattle(encodeBattle(state,inputs))),seed)
+    while(!state.result&&state.time<state.deadline){step(state);respond(state)}
+    assert.equal(identify(retryAt(state,inputs,review.at(-1))),seed)
+    assert.equal(identify(retryAt(state,inputs,review.at(-2))),null)
+  })
   test('pilot watch '+seed+' replays to the transfer, forecasts both courses and finishes as shown',()=>{
     const {state,inputs}=pilotDrill(seed)
     assert.equal(state.time,643)

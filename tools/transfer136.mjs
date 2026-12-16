@@ -10,7 +10,8 @@ const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const width=Number(process.env.WIDTH||1280),height=width*9/16
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader','--use-angle=swiftshader']})
-const report={width,height,sha256:createHash('sha256').update(body).digest('hex'),chromium:browser.version(),captures:[],errors:[]}
+const reload=process.argv.includes('--reload')
+const report={reload,width,height,sha256:createHash('sha256').update(body).digest('hex'),chromium:browser.version(),captures:[],errors:[]}
 try{
   const p=await browser.newPage({viewport:{width,height}})
   p.setDefaultTimeout(90000)
@@ -53,6 +54,7 @@ try{
     await p.screenshot({quality:88,path:resolve(out,name+'.jpg')})
     return capture
   }
+  let saved
   if(await p.isVisible('#newPatrol')){
     await click('#newPatrol')
     await click('#training')
@@ -115,6 +117,23 @@ try{
           await p.keyboard.press('Escape')
           await tick(100)
         }
+        if(reload&&!divert&&watch===first){
+          for(const selector of ['#stationsToggle','[data-act=menu]','[data-act=saveLoad]','[data-act=saveBattle]']){
+            await click(selector)
+            await tick(100)
+          }
+          saved=await p.evaluate(()=>localStorage.getItem('abyss.single.1'))
+          assert.ok(saved)
+          await p.reload()
+          await tick(300)
+          if(await p.isVisible('#chooseSave'))await click('#chooseSave')
+          await tick(100)
+          await click('[data-act=continueBattle]')
+          await tick(100)
+          assert.equal(await paused(),true)
+          assert.match(await p.innerText('#clock'),/^10:43/)
+          await shot(watch+'-restored')
+        }
         for(let i=0;i<25&&!await done();i++){
           await p.keyboard.press('n')
           await tick(100)
@@ -144,7 +163,10 @@ try{
       }
     }
   }
-  assert.deepEqual(await saves(),[])
+  if(saved){
+    assert.deepEqual(await saves(),['abyss.single.1'])
+    assert.equal(await p.evaluate(()=>localStorage.getItem('abyss.single.1')),saved)
+  }else assert.deepEqual(await saves(),[])
   assert.deepEqual(report.errors,[])
   assert.deepEqual(report.captures.flatMap(c=>c.clipped),[])
   console.log('PASS')

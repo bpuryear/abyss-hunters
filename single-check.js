@@ -206,10 +206,21 @@ export function dispatchDrill(seed,at,action){
 
 // Both watches start with the same public orders. Keep the transfer second
 // free of inputs so Retry from log can revisit the decision unchanged.
+const pilotOrders=[[0,'ocean112',0,'auto'],[0,'speed',16],[60,'speed',0],[180,'speed',16]]
+const pilotSeeds=[512345145,512345241]
+
+// Old saves have no exercise flag. Recognize only the complete scripted
+// opening of a validated replay. Player orders may begin at the transfer.
+export function pilotWatchSeed(state,inputs){
+  if(!state.single||state.time<643||state.battle.transfer?.time!==643)return null
+  const seed=state.battle.c.seed
+  if(!pilotSeeds.includes(seed)||inputs[pilotOrders.length]?.[0]<643)return null
+  return JSON.stringify(inputs.slice(0,pilotOrders.length))===JSON.stringify(pilotOrders)?seed:null
+}
+
 export function pilotDrill(seed){
-  if(seed!==512345145&&seed!==512345241)return null
-  const inputs=[[0,'ocean112',0,'auto'],[0,'speed',16],[60,'speed',0],[180,'speed',16]]
-  const packet=[15,seed,643,inputs]
+  if(!pilotSeeds.includes(seed))return null
+  const packet=[15,seed,643,pilotOrders]
   const lesson=decodeBattle(JSON.stringify([...packet,checksum(JSON.stringify(packet))]))
   return lesson?.state.battle.transfer?.time===643?lesson:null
 }
