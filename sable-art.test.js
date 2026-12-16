@@ -82,13 +82,21 @@ test('rounded bow closes on axis and widens smoothly to the registered beam',()=
   }
 })
 
-test('detail flag preserves other hulls and both wartime boats below their original tower footings',()=>{
+test('detail flag preserves other hulls and the original wartime decks outside the new fittings',()=>{
   for(const [i,{year}] of regions.entries()){
     const units=year===1987?fleets[i].filter(u=>u.shape==='sub'&&u!==sable):[vesselFor({region:i},'Sable')]
     for(const unit of units){
       const normal=mesh(unit,year),detailed=mesh(unit,year,true)
       for(const key of ['position','normal','color']){
-        if((year===1944&&unit.name==='Gato class')||(year===1943&&unit.name==='T class')){
+        if(year===1917&&unit.name==='E class'){
+          // The E class replaces only the single mast. Compare everything
+          // outside its narrow footprint, including the tower and deck.
+          const outside=g=>g.attributes[key].array.filter((_,j)=>{
+            const p=g.attributes.position,i=Math.floor(j/3)
+            return p.getY(i)<5.949||Math.abs(p.getX(i))>.15||Math.abs(p.getZ(i)-1.1)>.15
+          })
+          assert.deepEqual(outside(detailed),outside(normal),key)
+        }else if((year===1944&&unit.name==='Gato class')||(year===1943&&unit.name==='T class')){
           // The old tower extended down inside the deck to 0.87 times the hull radius.
           const belowDeck=g=>g.attributes[key].array.filter((_,j)=>
             g.attributes.position.getY(Math.floor(j/3))<.435*unit.beam-.001)

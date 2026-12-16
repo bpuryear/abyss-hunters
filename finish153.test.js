@@ -19,7 +19,7 @@ test('Sable contact shading footprint matches the raised footing vertices',()=>{
       footprint.add('end '+Math.sign(x)+' '+Math.sign(z))
   }
   assert.equal(footprint.size,8)
-  assert.equal(p.count,4002*3)
+  assert.equal(p.count,4092*3)
 })
 test('other player eras and standard hulls opt out of Sable-specific shading',()=>{
   regions.forEach(({year},region)=>{
