@@ -77,7 +77,7 @@ export function mountDesk(game,$,act){
     }
     if(filter.remaining!==remaining){
       filter.remaining=remaining
-      $('deskTitle').textContent=remaining===filter.ids.length?'Overlapping names':
+      $('deskTitle').textContent=remaining===filter.ids.length?remaining+' names from chart':
         remaining===0?'No names left':remaining===1?'1 name left':remaining+' names left'
     }
   }

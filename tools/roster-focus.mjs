@@ -15,7 +15,8 @@ await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
 const report={grouped,contacts,baseline,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),
-  method:'Live 1× roster expiry. Compare focused DOM nodes by identity across 04:12.',
+  method:'Live 1× roster expiry. Compare focused DOM nodes by identity across 04:12.'+
+    (grouped&&!baseline?' Follow the Skeld group at 32× through the final expiry.':''),
   runs:[],losses:[],errors:[]}
 
 try{
@@ -33,7 +34,7 @@ try{
     const press=k=>p.keyboard.press(k)
     const check=(ok,stage)=>{if(!ok)report.losses.push({target,stage})}
     let original
-    async function capture(stage,expected){
+    async function capture(stage,expected,rate='1'){
       const s=run[stage]=await p.evaluate(original=>{
         const q=sel=>document.querySelector(sel),f=document.activeElement,desk=q('#patrolDesk')
         const style=getComputedStyle(f),{x,y,width,height}=f.getBoundingClientRect()
@@ -45,6 +46,7 @@ try{
           focus:f.matches('[data-unit]')?name(f):f.id||f.tagName,
           rows:[...document.querySelectorAll('#unitList [data-unit]:not([hidden])')].map(name),
           inside:desk.hidden||x-margin>=clip.left&&x+width+margin<=clip.right&&y-margin>=clip.top&&y+height+margin<=clip.bottom,
+          actions:[...document.querySelectorAll('#deskBody button:enabled')].filter(el=>el.checkVisibility()).map(el=>el.innerText),
           originalConnected:original.isConnected,same:f===original,
           ring:f.matches(':focus-visible')&&(parseFloat(style.outlineWidth)>0||style.boxShadow!=='none'),
           visible:f.contains(document.elementFromPoint(x+width/2,y+height/2)),
@@ -52,8 +54,9 @@ try{
             orders:['heading','speed','depth'].map(k=>+q('#'+k).value),modal:!!q('dialog[open]')}}
       },original)
       await p.screenshot({path:out+'/'+target+'-'+stage+'.jpg',quality:88,scale:'css'})
-      assert.deepEqual(s.controls,{rate:'1',paused:false,orders:[36,0,38],modal:false})
-      assert.equal(s.desk,stage==='returned'?null:contacts?'Contacts':'Names')
+      assert.equal(await p.evaluate(key=>localStorage.getItem(key),key),fixture)
+      assert.deepEqual(s.controls,{rate,paused:false,orders:[36,0,38],modal:false})
+      assert.equal(s.desk,stage==='returned'||stage==='closed'?null:contacts?'Contacts':'Names')
       check(s.focus===expected&&s.ring&&s.visible&&s.inside,stage+' expected '+expected+', saw '+s.focus)
       console.log(target,stage,s.clock,s.focus,s.ring,s.rows)
       return s
@@ -115,7 +118,7 @@ try{
     const after=await capture('expired',target==='PETREL'?'deskClose':target)
     assert.equal(after.clock,'04:12')
     if(grouped){
-      assert.equal(before.title,'Overlapping names')
+      assert.equal(before.title,baseline?'Overlapping names':'2 names from chart')
       check(after.title==='1 name left','group heading after expiry')
     }
     assert.deepEqual(after.rows,before.rows.filter(name=>name!=='PETREL'))
@@ -124,9 +127,33 @@ try{
       await press('ArrowDown')
       await capture('next',grouped?'SKELD':target==='PETREL'?'KELDA':'SKELD')
     }
+    const finalExpiry=grouped&&!baseline&&target==='SKELD'
+    if(finalExpiry){
+      // The 03:24 report is the last one in this group. A compressed frame
+      // may cross 06:24 without ever displaying that exact second.
+      for(let i=0;i<5;i++)await press('t')
+      await p.waitForFunction(()=>document.querySelector('#clock').innerText.slice(0,5)>='06:24')
+      const empty=await capture('empty','deskClose','32')
+      assert.equal(empty.title,'No names left')
+      assert.deepEqual(empty.rows,[])
+      assert.deepEqual(empty.actions,[])
+      assert.ok(!empty.originalConnected)
+    }
     await press('Escape')
-    const returned=await capture('returned',contacts?'stationsToggle':'map')
-    if(grouped)assert.deepEqual(returned.rows,['KELDA','SKELD','TERN','TRAFFIC'])
+    const returned=await capture('returned',contacts?'stationsToggle':'map',finalExpiry?'32':'1')
+    if(finalExpiry){
+      assert.deepEqual(returned.rows,['TRAFFIC'])
+      await press('Enter')
+      const first=await p.locator('#deskBody button:visible').first().evaluate(el=>el.matches('[data-unit]')?'TRAFFIC':'BUTTON')
+      const full=await capture('reopened',first,'32')
+      assert.ok(await p.locator('#deskBody button:visible').first().evaluate(el=>el===document.activeElement))
+      assert.equal(full.title,'Chart names')
+      assert.deepEqual(full.rows,['TRAFFIC'])
+      assert.equal(await p.locator('#deskBody [data-report]:visible').count(),3)
+      assert.ok(full.actions.every(label=>!/Petrel|Skeld|Kelda|Tern/i.test(label)))
+      await press('Escape')
+      await capture('closed','map','32')
+    }else if(grouped)assert.deepEqual(returned.rows,['KELDA','SKELD','TERN','TRAFFIC'])
     await p.close()
   }
   assert.deepEqual(report.errors,[])

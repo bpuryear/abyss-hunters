@@ -145,3 +145,35 @@ Compare [before](evidence/chart-expiry/before.json) and [after](evidence/chart-e
 The four-name shortcut [overflowed its button](evidence/chart-expiry/before.jpg) by 7.05 and 13.66 CSS pixels. Sizing rows to their content left [7.05 and 7.66 pixels of clearance](evidence/chart-expiry/after.jpg). At 04:12 the heading now reads “1 name left”. [Petrel’s removal](evidence/chart-expiry/PETREL-expired.jpg) moved focus to Close, while [Skeld retained focus](evidence/chart-expiry/SKELD-expired.jpg) on the same button. Both runs kept 036/0/38 at 1×.
 
 The open chooser retains the groups from when Enter was pressed. After resizing, they can differ from the new chart counts. This keeps the action under the player's finger stable. Escape and Enter rebuild the groups from the current view. The 280-pixel window cannot fit the entire header and list together. The two runs exercise one surviving row, leaving an empty group untested.
+
+## Stable choices after resize
+
+[Roadmap’s #102 handoff](https://github.com/bpuryear/abyss-hunters/issues/102#issuecomment-7761265473) asked Build to keep an open shortcut stable even when the marks separate. The title now uses the number of names from the chart. No changes to marker positions, camera or save format.
+
+- At 03:24, zoom out twice and press Enter. Increase height from 720 to 900 while focused on Royal Viking Star and Fjord. The chart separates the markers. Enter still opens [the original two names](evidence/chart-resize/1152-pair.jpg). Escape and Enter rebuild the list without that shortcut.
+- Focus Fjord in the separate list and shrink to 720. [Focus stays on Fjord](evidence/chart-resize/1152-reduced.jpg) even though the count is back. Enter opens Fjord’s report. Reopen the list to see the two-name shortcut again.
+- The [prior replay](evidence/chart-resize/old.json) showed the misleading heading at both widths. The [new replay](evidence/chart-resize/final.json) verified the focused DOM node, report identity, clock, orders and manual journal at 1280 / 100% / DPR 1 and 1152 / 120% / DPR 2.
+- In the [extended expiry replay](evidence/chart-resize/expiry.json), Petrel expired at 04:12. Five T presses took the clock to 32×. At the 06:24 sample, [No names left](evidence/chart-resize/SKELD-empty.jpg) had no actionable rows and focus was on Close. Escape returned to the chart. Reopening restored Traffic and three current reports. The sampled time can vary with rendering.
+
+### Finding Fjord after Watch
+
+After Escape the [separate caption](evidence/chart-resize/1152-separate-return.jpg) reads “FJORD · Solo”. At two zoom steps out the same answer takes two clicks, first “2 names” then “Fjord · Report”. The [report row](evidence/chart-resize/1152-grouped-answer.jpg) reads “Sailing independently”. No additional zoom was required.
+
+| Automated replay | Width | Separate | Grouped |
+| --- | ---: | ---: | ---: |
+| [Independent on 2a31983](evidence/chart-resize/independent.json) | 1280 | 105 ms | 484 ms |
+| Independent on 2a31983 | 1152 | 139 ms | 448 ms |
+| [Candidate](evidence/chart-resize/status.json) | 1280 | 77 ms | 324 ms |
+| Candidate | 1152 | 149 ms | 291 ms |
+
+Medians of three scripted trials per view from Escape to displayed answer, after a screenshot warmup. These runs always tried separate first and knew the click positions. Browser automation, frame waits and machine load affect the timings. They establish the extra inputs. They cannot establish human discovery time, the value of the wording change, or a speed improvement between builds.
+
+Save the 2a31983 standalone as /tmp/resize-before.html before rebuilding. Use the current scripts for both files.
+
+```sh
+BUILD=/tmp/resize-before.html OUT=/tmp/resize-old node tools/chart-groups.mjs --resize --baseline
+OUT=/tmp/resize-final node tools/chart-groups.mjs --resize
+OUT=/tmp/resize-normal node tools/chart-groups.mjs
+OUT=/tmp/resize-expiry node tools/roster-focus.mjs --group
+OUT=/tmp/resize-status node tools/chart-groups.mjs --status
+```
