@@ -1,0 +1,542 @@
+{
+  "hash": "52648801bcc4828546cc79cdfc5e7b55ee0151c29812906d52aebbdabf353d91",
+  "browser": "156.0.8078.79",
+  "runs": [],
+  "errors": [],
+  "keyboard": [
+    {
+      "view": "exterior",
+      "key": "heading",
+      "issues": [],
+      "pause": {
+        "returned": true,
+        "before": {
+          "clock": "00:32",
+          "paused": false,
+          "rate": "1",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "editor": null,
+          "focus": "group",
+          "toggles": 0
+        },
+        "after": {
+          "clock": "00:32",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "editor": null,
+          "focus": "group",
+          "toggles": 1
+        }
+      },
+      "held": {
+        "clock": "00:32",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "editor": null,
+        "focus": "group",
+        "toggles": 1
+      },
+      "resume": {
+        "returned": true,
+        "before": {
+          "clock": "00:32",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "editor": null,
+          "focus": "group",
+          "toggles": 1
+        },
+        "after": {
+          "clock": "00:32",
+          "paused": false,
+          "rate": "1",
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "editor": null,
+          "focus": "group",
+          "toggles": 2
+        }
+      },
+      "end": {
+        "clock": "00:38",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "editor": null,
+        "focus": "group",
+        "toggles": 3
+      }
+    },
+    {
+      "view": "exterior",
+      "key": "speed",
+      "issues": [],
+      "pause": {
+        "returned": true,
+        "before": {
+          "clock": "00:51",
+          "paused": false,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": null,
+          "focus": "group",
+          "toggles": 4
+        },
+        "after": {
+          "clock": "00:51",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": null,
+          "focus": "group",
+          "toggles": 5
+        }
+      },
+      "held": {
+        "clock": "00:51",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          36,
+          10,
+          38
+        ],
+        "editor": null,
+        "focus": "group",
+        "toggles": 5
+      },
+      "resume": {
+        "returned": true,
+        "before": {
+          "clock": "00:51",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": null,
+          "focus": "group",
+          "toggles": 5
+        },
+        "after": {
+          "clock": "00:52",
+          "paused": false,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": null,
+          "focus": "group",
+          "toggles": 6
+        }
+      },
+      "end": {
+        "clock": "00:56",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          36,
+          10,
+          38
+        ],
+        "editor": null,
+        "focus": "group",
+        "toggles": 7
+      }
+    },
+    {
+      "view": "exterior",
+      "key": "depth",
+      "issues": [],
+      "pause": {
+        "returned": true,
+        "before": {
+          "clock": "01:09",
+          "paused": false,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": null,
+          "focus": "group",
+          "toggles": 8
+        },
+        "after": {
+          "clock": "01:09",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": null,
+          "focus": "group",
+          "toggles": 9
+        }
+      },
+      "held": {
+        "clock": "01:09",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          36,
+          10,
+          38
+        ],
+        "editor": null,
+        "focus": "group",
+        "toggles": 9
+      },
+      "resume": {
+        "returned": true,
+        "before": {
+          "clock": "01:09",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": null,
+          "focus": "group",
+          "toggles": 9
+        },
+        "after": {
+          "clock": "01:09",
+          "paused": false,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": null,
+          "focus": "group",
+          "toggles": 10
+        }
+      },
+      "end": {
+        "clock": "01:14",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          36,
+          10,
+          38
+        ],
+        "editor": null,
+        "focus": "group",
+        "toggles": 11
+      }
+    },
+    {
+      "view": "chart",
+      "key": "heading",
+      "issues": [],
+      "pause": {
+        "returned": true,
+        "before": {
+          "clock": "01:14",
+          "paused": false,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": null,
+          "focus": "group",
+          "toggles": 12
+        },
+        "after": {
+          "clock": "01:14",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": null,
+          "focus": "group",
+          "toggles": 13
+        }
+      },
+      "held": {
+        "clock": "01:14",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          36,
+          10,
+          38
+        ],
+        "editor": null,
+        "focus": "group",
+        "toggles": 13
+      },
+      "resume": {
+        "returned": true,
+        "before": {
+          "clock": "01:14",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": null,
+          "focus": "group",
+          "toggles": 13
+        },
+        "after": {
+          "clock": "01:14",
+          "paused": false,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": null,
+          "focus": "group",
+          "toggles": 14
+        }
+      },
+      "end": {
+        "clock": "01:15",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          36,
+          10,
+          38
+        ],
+        "editor": null,
+        "focus": "group",
+        "toggles": 15
+      }
+    },
+    {
+      "view": "chart",
+      "key": "speed",
+      "issues": [],
+      "pause": {
+        "returned": true,
+        "before": {
+          "clock": "01:15",
+          "paused": false,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": null,
+          "focus": "group",
+          "toggles": 16
+        },
+        "after": {
+          "clock": "01:15",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": null,
+          "focus": "group",
+          "toggles": 17
+        }
+      },
+      "held": {
+        "clock": "01:15",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          36,
+          10,
+          38
+        ],
+        "editor": null,
+        "focus": "group",
+        "toggles": 17
+      },
+      "resume": {
+        "returned": true,
+        "before": {
+          "clock": "01:15",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": null,
+          "focus": "group",
+          "toggles": 17
+        },
+        "after": {
+          "clock": "01:15",
+          "paused": false,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": null,
+          "focus": "group",
+          "toggles": 18
+        }
+      },
+      "end": {
+        "clock": "01:16",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          36,
+          10,
+          38
+        ],
+        "editor": null,
+        "focus": "group",
+        "toggles": 19
+      }
+    },
+    {
+      "view": "chart",
+      "key": "depth",
+      "issues": [],
+      "pause": {
+        "returned": true,
+        "before": {
+          "clock": "01:16",
+          "paused": false,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": null,
+          "focus": "group",
+          "toggles": 20
+        },
+        "after": {
+          "clock": "01:16",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": null,
+          "focus": "group",
+          "toggles": 21
+        }
+      },
+      "held": {
+        "clock": "01:16",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          36,
+          10,
+          38
+        ],
+        "editor": null,
+        "focus": "group",
+        "toggles": 21
+      },
+      "resume": {
+        "returned": true,
+        "before": {
+          "clock": "01:16",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": null,
+          "focus": "group",
+          "toggles": 21
+        },
+        "after": {
+          "clock": "01:16",
+          "paused": false,
+          "rate": "1",
+          "orders": [
+            36,
+            10,
+            38
+          ],
+          "editor": null,
+          "focus": "group",
+          "toggles": 22
+        }
+      },
+      "end": {
+        "clock": "01:17",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          36,
+          10,
+          38
+        ],
+        "editor": null,
+        "focus": "group",
+        "toggles": 23
+      }
+    }
+  ]
+}

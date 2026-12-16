@@ -1,3 +1,4 @@
+import {keyFields,bindKeys} from './shortcuts.js'
 const sections=['Controls','Display','Audio','Accessibility','Help']
 const descriptions={
   balanced:'Full vessel detail. Moving deep water renders at reduced resolution.',
@@ -19,11 +20,8 @@ export function settingsPage(){
     <div role="navigation" aria-label="Settings sections">${links.join('')}</div>
     <div id="settingsScroll">
     ${section('Controls',`
+      ${keyFields()}
       <dl class="keyGuide">
-        <div><dt>Pause or resume</dt><dd>Space</dd></div>
-        <div><dt>Change view</dt><dd>V</dd></div>
-        <div><dt>Watch log</dt><dd>K</dd></div>
-        <div><dt>Cycle time</dt><dd>T</dd></div>
         <div><dt>Center on Sable</dt><dd>Home</dd></div>
         <div><dt>Back or pause menu</dt><dd>Esc</dd></div>
       </dl>
@@ -57,7 +55,7 @@ export function settingsPage(){
   </div>`
 }
 
-export function bindSettings(panel,prefs,apply,resetQuality){
+export function bindSettings(panel,prefs,apply,resetQuality,applyKeys){
   const get=id=>panel.querySelector('#'+id)
   const scroll=get('settingsScroll')
   const links=[...panel.querySelectorAll('[data-section]')]
@@ -71,7 +69,7 @@ export function bindSettings(panel,prefs,apply,resetQuality){
   function track(){
     const {top,bottom}=scroll.getBoundingClientRect()
     const active=panel.ownerDocument.activeElement
-    if(scroll.contains(active)&&active.matches('input,select')){
+    if(scroll.contains(active)&&active.matches('input,select,button')){
       const rect=active.getBoundingClientRect()
       if(rect.top>=top&&rect.bottom<=bottom)return mark(headings.findIndex(h=>h.parentElement.contains(active)))
     }
@@ -80,8 +78,8 @@ export function bindSettings(panel,prefs,apply,resetQuality){
   }
   scroll.onscroll=track
   scroll.addEventListener('focusin',e=>{
-    if(e.target.matches('input,select')){
-      e.target.closest('label').scrollIntoView({block:'nearest'})
+    if(e.target.matches('input,select,button')){
+      (e.target.closest('label')||e.target).scrollIntoView({block:'nearest'})
       track()
     }
   })
@@ -123,6 +121,7 @@ export function bindSettings(panel,prefs,apply,resetQuality){
   scale.onchange=()=>{prefs.scale=+scale.value;apply();scale.closest('label').scrollIntoView({block:'nearest'});track()}
   volume.value=Math.round(prefs.volume*100)
   volume.oninput=()=>{prefs.volume=volume.value/100;preview();apply()}
+  bindKeys(panel,prefs,applyKeys)
   preview()
   mark(0)
   links[0].focus()

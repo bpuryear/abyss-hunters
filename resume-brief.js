@@ -4,7 +4,7 @@ import {supportState,workrooms} from './support.js'
 
 // The input journal also contains rejected commands. Show standing orders
 // from the reconstructed boat, never the last attempted button press.
-export function resumeBrief(s){
+export function resumeBrief(s,pauseKey='Space'){
   const b=s.battle
   if(!b?.survey164)return null
   const t=b.traffic
@@ -35,7 +35,7 @@ export function resumeBrief(s){
   // The work line may already hold three jobs. Keep the local deadline
   // alongside traffic when work is pending, separate from patrol time left.
   const booking=b.exitBooking?t[b.exitBooking.lane].name+' booked':''
-  const window=[booking,east,!booking&&'Chart paused',jobs.length>0&&assignment,'Space to resume']
+  const window=[booking,east,!booking&&'Chart paused',jobs.length>0&&assignment,pauseKey+' to resume']
   return {
     orders:'Orders · '+heading+'° · Speed '+s.targetSpeed+' kn · Depth '+s.targetDepth+' m'+(b.wake?.run?' · Result pending':''),
     status:selected+' · '+activity,

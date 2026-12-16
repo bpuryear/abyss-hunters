@@ -1,0 +1,548 @@
+{
+  "baseline": true,
+  "browser": "156.0.8078.79",
+  "sha256": "0b9ca187427a3da1983b762c160540442d0a5cca6f30622b10ec5536b23d00a0",
+  "method": "Keyboard remapping in title and pause Settings. Real chart and Watch input after reload.",
+  "stages": {
+    "title": {
+      "focus": "BUTTON",
+      "conflict": false,
+      "warning": null,
+      "hints": {
+        "pause": {
+          "title": "Pause or resume (Space)",
+          "key": null,
+          "text": "",
+          "visible": false
+        },
+        "rate": {
+          "title": "Cycle time compression (T)",
+          "key": null,
+          "text": "1×",
+          "visible": false
+        },
+        "external": {
+          "title": "Switch views (V)",
+          "key": null,
+          "text": "Exterior",
+          "visible": false
+        },
+        "chart": {
+          "title": "Switch views (V)",
+          "key": null,
+          "text": "Chart",
+          "visible": false
+        },
+        "log": {
+          "title": "Watch log and depth history (K)",
+          "key": "K",
+          "text": "Watch log ＋",
+          "visible": false
+        },
+        "watchHistory": {
+          "title": "Watch log and depth history",
+          "key": "K",
+          "text": "Watch [K]",
+          "visible": false
+        }
+      },
+      "brief": "Manual save · Sable · Norwegian Sea · Patrol 03:24 elapsed · 116:36 left\n\nOrders · 036° · Speed 0 kn · Depth 38 m\n\nEast exit selected · Assignment due 22:00\n\nEast closes in 10:06 · Chart paused · Space to resume",
+      "bindings": {
+        "view": null,
+        "log": null,
+        "rate": null,
+        "pause": null
+      },
+      "watch": false,
+      "exterior": false,
+      "game": null
+    },
+    "reloaded": {
+      "focus": "BUTTON",
+      "conflict": false,
+      "warning": null,
+      "hints": {
+        "pause": {
+          "title": "Pause or resume (Space)",
+          "key": null,
+          "text": "",
+          "visible": false
+        },
+        "rate": {
+          "title": "Cycle time compression (T)",
+          "key": null,
+          "text": "1×",
+          "visible": false
+        },
+        "external": {
+          "title": "Switch views (V)",
+          "key": null,
+          "text": "Exterior",
+          "visible": false
+        },
+        "chart": {
+          "title": "Switch views (V)",
+          "key": null,
+          "text": "Chart",
+          "visible": false
+        },
+        "log": {
+          "title": "Watch log and depth history (K)",
+          "key": "K",
+          "text": "Watch log ＋",
+          "visible": false
+        },
+        "watchHistory": {
+          "title": "Watch log and depth history",
+          "key": "K",
+          "text": "Watch [K]",
+          "visible": false
+        }
+      },
+      "brief": "Manual save · Sable · Norwegian Sea · Patrol 03:24 elapsed · 116:36 left\n\nOrders · 036° · Speed 0 kn · Depth 38 m\n\nEast exit selected · Assignment due 22:00\n\nEast closes in 10:06 · Chart paused · Space to resume",
+      "bindings": {
+        "view": null,
+        "log": null,
+        "rate": null,
+        "pause": null
+      },
+      "watch": false,
+      "exterior": false,
+      "game": null
+    },
+    "title-hint": {
+      "focus": "continueBattle",
+      "conflict": false,
+      "warning": null,
+      "hints": {
+        "pause": {
+          "title": "Pause or resume (Space)",
+          "key": null,
+          "text": "",
+          "visible": false
+        },
+        "rate": {
+          "title": "Cycle time compression (T)",
+          "key": null,
+          "text": "1×",
+          "visible": false
+        },
+        "external": {
+          "title": "Switch views (V)",
+          "key": null,
+          "text": "Exterior",
+          "visible": false
+        },
+        "chart": {
+          "title": "Switch views (V)",
+          "key": null,
+          "text": "Chart",
+          "visible": false
+        },
+        "log": {
+          "title": "Watch log and depth history (K)",
+          "key": "K",
+          "text": "Watch log ＋",
+          "visible": false
+        },
+        "watchHistory": {
+          "title": "Watch log and depth history",
+          "key": "K",
+          "text": "Watch [K]",
+          "visible": false
+        }
+      },
+      "brief": "Manual save · Sable · Norwegian Sea · Patrol 03:24 elapsed · 116:36 left\n\nOrders · 036° · Speed 0 kn · Depth 38 m\n\nEast exit selected · Assignment due 22:00\n\nEast closes in 10:06 · Chart paused · Space to resume",
+      "bindings": {
+        "view": null,
+        "log": null,
+        "rate": null,
+        "pause": null
+      },
+      "watch": false,
+      "exterior": false,
+      "game": null
+    },
+    "first-chart": {
+      "focus": "external",
+      "conflict": false,
+      "warning": null,
+      "hints": {
+        "pause": {
+          "title": "Pause or resume (Space)",
+          "key": null,
+          "text": "",
+          "visible": true
+        },
+        "rate": {
+          "title": "Time controls (T cycles rate)",
+          "key": null,
+          "text": "1×",
+          "visible": true
+        },
+        "external": {
+          "title": "Switch views (V)",
+          "key": null,
+          "text": "Exterior",
+          "visible": true
+        },
+        "chart": {
+          "title": "Switch views (V)",
+          "key": null,
+          "text": "Chart",
+          "visible": false
+        },
+        "log": {
+          "title": "Watch log and depth history (K)",
+          "key": "K",
+          "text": "Watch log ＋",
+          "visible": false
+        },
+        "watchHistory": {
+          "title": "Watch log and depth history",
+          "key": "K",
+          "text": "Watch [K]",
+          "visible": true
+        }
+      },
+      "brief": null,
+      "bindings": {
+        "view": null,
+        "log": null,
+        "rate": null,
+        "pause": null
+      },
+      "watch": false,
+      "exterior": false,
+      "game": {
+        "clock": "03:24",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          36,
+          0,
+          38
+        ]
+      }
+    },
+    "first-search": {
+      "focus": "reportSearch",
+      "conflict": false,
+      "warning": null,
+      "hints": {
+        "pause": {
+          "title": "Pause or resume (Space)",
+          "key": null,
+          "text": "",
+          "visible": true
+        },
+        "rate": {
+          "title": "Time controls (T cycles rate)",
+          "key": null,
+          "text": "1×",
+          "visible": true
+        },
+        "external": {
+          "title": "Switch views (V)",
+          "key": null,
+          "text": "Exterior",
+          "visible": true
+        },
+        "chart": {
+          "title": "Switch views (V)",
+          "key": null,
+          "text": "Chart",
+          "visible": false
+        },
+        "log": {
+          "title": "Watch log and depth history (K)",
+          "key": "K",
+          "text": "Watch log ＋",
+          "visible": false
+        },
+        "watchHistory": {
+          "title": "Watch log and depth history",
+          "key": "K",
+          "text": "Watch [K]",
+          "visible": true
+        }
+      },
+      "brief": null,
+      "bindings": {
+        "view": null,
+        "log": null,
+        "rate": null,
+        "pause": null
+      },
+      "watch": true,
+      "search": "vkaf t",
+      "exterior": false,
+      "game": {
+        "clock": "03:24",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          36,
+          0,
+          38
+        ]
+      }
+    },
+    "first-exterior": {
+      "focus": "chart",
+      "conflict": false,
+      "warning": null,
+      "hints": {
+        "pause": {
+          "title": "Pause or resume (Space)",
+          "key": null,
+          "text": "",
+          "visible": true
+        },
+        "rate": {
+          "title": "Time controls (T cycles rate)",
+          "key": null,
+          "text": "1×",
+          "visible": true
+        },
+        "external": {
+          "title": "Switch views (V)",
+          "key": null,
+          "text": "Exterior",
+          "visible": false
+        },
+        "chart": {
+          "title": "Switch views (V)",
+          "key": null,
+          "text": "Chart",
+          "visible": true
+        },
+        "log": {
+          "title": "Watch log and depth history (K)",
+          "key": "K",
+          "text": "Watch log ＋",
+          "visible": false
+        },
+        "watchHistory": {
+          "title": "Watch log and depth history",
+          "key": "K",
+          "text": "Watch [K]",
+          "visible": true
+        }
+      },
+      "brief": null,
+      "bindings": {
+        "view": null,
+        "log": null,
+        "rate": null,
+        "pause": null
+      },
+      "watch": false,
+      "search": "",
+      "exterior": true,
+      "game": {
+        "clock": "03:24",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          36,
+          0,
+          38
+        ]
+      }
+    },
+    "first-rate": {
+      "focus": "external",
+      "conflict": false,
+      "warning": null,
+      "hints": {
+        "pause": {
+          "title": "Pause or resume (Space)",
+          "key": null,
+          "text": "",
+          "visible": true
+        },
+        "rate": {
+          "title": "Time controls (T cycles rate)",
+          "key": null,
+          "text": "2×",
+          "visible": true
+        },
+        "external": {
+          "title": "Switch views (V)",
+          "key": null,
+          "text": "Exterior",
+          "visible": true
+        },
+        "chart": {
+          "title": "Switch views (V)",
+          "key": null,
+          "text": "Chart",
+          "visible": false
+        },
+        "log": {
+          "title": "Watch log and depth history (K)",
+          "key": "K",
+          "text": "Watch log ＋",
+          "visible": false
+        },
+        "watchHistory": {
+          "title": "Watch log and depth history",
+          "key": "K",
+          "text": "Watch [K]",
+          "visible": true
+        }
+      },
+      "brief": null,
+      "bindings": {
+        "view": null,
+        "log": null,
+        "rate": null,
+        "pause": null
+      },
+      "watch": false,
+      "search": "",
+      "exterior": false,
+      "game": {
+        "clock": "03:24",
+        "paused": true,
+        "rate": "2",
+        "orders": [
+          36,
+          0,
+          38
+        ]
+      }
+    },
+    "first-pause": {
+      "focus": "external",
+      "conflict": false,
+      "warning": null,
+      "hints": {
+        "pause": {
+          "title": "Pause or resume (Space)",
+          "key": null,
+          "text": "",
+          "visible": true
+        },
+        "rate": {
+          "title": "Time controls (T cycles rate)",
+          "key": null,
+          "text": "2×",
+          "visible": true
+        },
+        "external": {
+          "title": "Switch views (V)",
+          "key": null,
+          "text": "Exterior",
+          "visible": true
+        },
+        "chart": {
+          "title": "Switch views (V)",
+          "key": null,
+          "text": "Chart",
+          "visible": false
+        },
+        "log": {
+          "title": "Watch log and depth history (K)",
+          "key": "K",
+          "text": "Watch log ＋",
+          "visible": false
+        },
+        "watchHistory": {
+          "title": "Watch log and depth history",
+          "key": "K",
+          "text": "Watch [K]",
+          "visible": true
+        }
+      },
+      "brief": null,
+      "bindings": {
+        "view": null,
+        "log": null,
+        "rate": null,
+        "pause": null
+      },
+      "watch": false,
+      "search": "",
+      "exterior": false,
+      "game": {
+        "clock": "03:24",
+        "paused": true,
+        "rate": "2",
+        "orders": [
+          36,
+          0,
+          38
+        ]
+      }
+    },
+    "pause-settings": {
+      "focus": "BUTTON",
+      "conflict": false,
+      "warning": null,
+      "hints": {
+        "pause": {
+          "title": "Pause or resume (Space)",
+          "key": null,
+          "text": "",
+          "visible": true
+        },
+        "rate": {
+          "title": "Time controls (T cycles rate)",
+          "key": null,
+          "text": "2×",
+          "visible": true
+        },
+        "external": {
+          "title": "Switch views (V)",
+          "key": null,
+          "text": "Exterior",
+          "visible": true
+        },
+        "chart": {
+          "title": "Switch views (V)",
+          "key": null,
+          "text": "Chart",
+          "visible": false
+        },
+        "log": {
+          "title": "Watch log and depth history (K)",
+          "key": "K",
+          "text": "Watch log ＋",
+          "visible": false
+        },
+        "watchHistory": {
+          "title": "Watch log and depth history",
+          "key": "K",
+          "text": "Watch [K]",
+          "visible": true
+        }
+      },
+      "brief": null,
+      "bindings": {
+        "view": null,
+        "log": null,
+        "rate": null,
+        "pause": null
+      },
+      "watch": false,
+      "exterior": false,
+      "game": {
+        "clock": "03:24",
+        "paused": true,
+        "rate": "2",
+        "orders": [
+          36,
+          0,
+          38
+        ]
+      }
+    }
+  },
+  "losses": [
+    "No key assignments in Settings"
+  ],
+  "errors": [],
+  "passed": false
+}
