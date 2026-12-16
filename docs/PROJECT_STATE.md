@@ -1,4 +1,5 @@
 # Handoff · 15 December 2026
+[Chart recovery and Watch controls](RECOVERY_WATCH.md) · Earlier saves retain their own chart details. Watch follows interface size.
 [Patrol review](PATROL_REVIEW.md) · Chart, convoy, loss review and journal corrections. [Civilian comparison](CAPTAINS199.md) · Two independent readers compared four departures.
 [Integrated exterior](INTEGRATION84.md) · Combined camera, chart and waterline checks for #84.
 [Patrol losses](LOSS_REVIEW.md) · The log distinguishes flooding from hull failure and lets the player revisit a repair order.

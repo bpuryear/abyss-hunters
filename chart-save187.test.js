@@ -82,3 +82,56 @@ test('clear and replacement also work when storage allows overwrite but refuses 
   storage.setItem=()=>{throw Error('read only')}
   assert.equal(rememberInspection(state,null,storage,[]),false)
 })
+
+test('recovery restores only the rotated checkpoint’s own subject and line',()=>{
+  const {state,inputs,id,slot,storage,read}=fixture()
+  assert.ok(rememberInspection(state,id,storage,points))
+  order(state,'speed',8)
+  inputs.push([0,'speed',8])
+  assert.ok(saveBattle(state,inputs,slot.raw,storage))
+  assert.ok(rememberInspection(state,null,storage,[...points].reverse()))
+  assert.deepEqual(read(),{id:null,points:[...points].reverse(),label:'5.00 km'})
+  // Replacing only the latest annotation must leave the backup intact.
+  assert.ok(rememberInspection(state,null,storage,[]))
+  assert.deepEqual(read(),empty)
+  storage.setItem('abyss.single.1','damaged')
+  assert.equal(loadBattle(storage).raw,slot.raw)
+  assert.deepEqual(read(),{id,points,label:'5.00 km'})
+  storage.setItem('abyss.single.1.backup',fixture(1).slot.raw)
+  assert.deepEqual(read(),empty)
+})
+
+test('constrained storage prioritizes the primary annotation over the backup',()=>{
+  const {state,inputs,id,slot,storage,read}=fixture()
+  assert.ok(rememberInspection(state,id,storage,points))
+  order(state,'speed',8)
+  inputs.push([0,'speed',8])
+  assert.ok(saveBattle(state,inputs,slot.raw,storage))
+  const write=storage.setItem
+  storage.setItem=(key,value)=>{
+    if(key.endsWith('.inspection')&&JSON.parse(value).backup)throw Error('quota')
+    write(key,value)
+  }
+  assert.ok(rememberInspection(state,id,storage,[...points].reverse()))
+  assert.deepEqual(read(),{id,points:[...points].reverse(),label:'5.00 km'})
+  storage.setItem('abyss.single.1','damaged')
+  assert.deepEqual(read(),empty)
+})
+
+test('clearing the line after saving a recovery cannot resurrect the older line',()=>{
+  const {state,inputs,slot,storage,read}=fixture()
+  assert.ok(rememberInspection(state,null,storage,points))
+  order(state,'speed',8)
+  inputs.push([0,'speed',8])
+  assert.ok(saveBattle(state,inputs,slot.raw,storage))
+  assert.ok(rememberInspection(state,null,storage,[]))
+  storage.setItem('abyss.single.1','damaged')
+  const recovered=loadBattle(storage)
+  assert.deepEqual(read().points,points)
+  assert.ok(saveBattle(recovered.state,recovered.inputs,recovered.raw,storage))
+  assert.ok(rememberInspection(recovered.state,null,storage,[]))
+  assert.ok(saveBattle(state,inputs,recovered.raw,storage))
+  assert.ok(rememberInspection(state,null,storage,[]))
+  storage.setItem('abyss.single.1','damaged')
+  assert.deepEqual(read(),empty)
+})
