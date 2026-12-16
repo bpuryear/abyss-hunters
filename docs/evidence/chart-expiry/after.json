@@ -1,0 +1,251 @@
+{
+  "grouped": true,
+  "contacts": false,
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "3c25c0d4f259d6c2ddfbf39d6c1129181845fd47902d63e7c74c04835f92683a",
+  "method": "Live 1× roster expiry. Compare focused DOM nodes by identity across 04:12.",
+  "runs": [
+    {
+      "target": "PETREL",
+      "width": 1280,
+      "scale": 100,
+      "dpr": 1,
+      "shortcut": "2 names · Petrel, Skeld",
+      "wrap": [
+        {
+          "label": "2 names · Petrel, Skeld",
+          "top": 7.96875,
+          "bottom": 9.03125
+        },
+        {
+          "label": "4 names · Royal Viking Star, Fjord, Bergen, Puffin",
+          "top": 6,
+          "bottom": 7.046875
+        }
+      ],
+      "before": {
+        "clock": "04:08",
+        "desk": "Names",
+        "title": "Overlapping names",
+        "focus": "PETREL",
+        "rows": [
+          "PETREL",
+          "SKELD"
+        ],
+        "inside": true,
+        "originalConnected": true,
+        "same": true,
+        "ring": true,
+        "visible": true,
+        "controls": {
+          "rate": "1",
+          "paused": false,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "expired": {
+        "clock": "04:12",
+        "desk": "Names",
+        "title": "1 name left",
+        "focus": "deskClose",
+        "rows": [
+          "SKELD"
+        ],
+        "inside": true,
+        "originalConnected": false,
+        "same": false,
+        "ring": true,
+        "visible": true,
+        "controls": {
+          "rate": "1",
+          "paused": false,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "next": {
+        "clock": "04:12",
+        "desk": "Names",
+        "title": "1 name left",
+        "focus": "SKELD",
+        "rows": [
+          "SKELD"
+        ],
+        "inside": true,
+        "originalConnected": false,
+        "same": false,
+        "ring": true,
+        "visible": true,
+        "controls": {
+          "rate": "1",
+          "paused": false,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "returned": {
+        "clock": "04:12",
+        "desk": null,
+        "title": null,
+        "focus": "map",
+        "rows": [
+          "KELDA",
+          "SKELD",
+          "TERN",
+          "TRAFFIC"
+        ],
+        "inside": true,
+        "originalConnected": false,
+        "same": false,
+        "ring": true,
+        "visible": true,
+        "controls": {
+          "rate": "1",
+          "paused": false,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      }
+    },
+    {
+      "target": "SKELD",
+      "width": 1152,
+      "scale": 120,
+      "dpr": 2,
+      "shortcut": "2 names · Petrel, Skeld",
+      "wrap": [
+        {
+          "label": "2 names · Petrel, Skeld",
+          "top": 7.171875,
+          "bottom": 7.828125
+        },
+        {
+          "label": "4 names · Royal Viking Star, Fjord, Bergen, Puffin",
+          "top": 7,
+          "bottom": 7.65625
+        }
+      ],
+      "before": {
+        "clock": "04:09",
+        "desk": "Names",
+        "title": "Overlapping names",
+        "focus": "SKELD",
+        "rows": [
+          "PETREL",
+          "SKELD"
+        ],
+        "inside": true,
+        "originalConnected": true,
+        "same": true,
+        "ring": true,
+        "visible": true,
+        "controls": {
+          "rate": "1",
+          "paused": false,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "expired": {
+        "clock": "04:12",
+        "desk": "Names",
+        "title": "1 name left",
+        "focus": "SKELD",
+        "rows": [
+          "SKELD"
+        ],
+        "inside": true,
+        "originalConnected": true,
+        "same": true,
+        "ring": true,
+        "visible": true,
+        "controls": {
+          "rate": "1",
+          "paused": false,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "next": {
+        "clock": "04:12",
+        "desk": "Names",
+        "title": "1 name left",
+        "focus": "SKELD",
+        "rows": [
+          "SKELD"
+        ],
+        "inside": true,
+        "originalConnected": true,
+        "same": true,
+        "ring": true,
+        "visible": true,
+        "controls": {
+          "rate": "1",
+          "paused": false,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "returned": {
+        "clock": "04:12",
+        "desk": null,
+        "title": null,
+        "focus": "map",
+        "rows": [
+          "KELDA",
+          "SKELD",
+          "TERN",
+          "TRAFFIC"
+        ],
+        "inside": true,
+        "originalConnected": true,
+        "same": false,
+        "ring": true,
+        "visible": true,
+        "controls": {
+          "rate": "1",
+          "paused": false,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      }
+    }
+  ],
+  "losses": [],
+  "errors": [],
+  "passed": true
+}

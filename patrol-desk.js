@@ -69,18 +69,26 @@ export function mountDesk(game,$,act){
       }
     }
     if(!filter)return
+    let remaining=filter.reports
     for(const row of $('unitList').children){
-      const hidden=!filter.includes(row.dataset.unit)
+      const hidden=!filter.ids.includes(row.dataset.unit)
+      if(!hidden)remaining++
       if(row.hidden!==hidden)row.hidden=hidden
+    }
+    if(filter.remaining!==remaining){
+      filter.remaining=remaining
+      $('deskTitle').textContent=remaining===filter.ids.length?'Overlapping names':
+        remaining===0?'No names left':remaining===1?'1 name left':remaining+' names left'
     }
   }
   function names(members,ids,clusters=[]){
     if(!desk.hidden)return
     open('Names',$('map'))
-    filter=ids
-    $('deskTitle').textContent=ids?'Overlapping names':'Chart names'
+    if(ids)filter={ids,reports:0}
+    else $('deskTitle').textContent='Chart names'
     for(const member of members){
       if(ids&&!ids.includes(member.id))continue
+      if(filter)filter.reports++
       const row=document.createElement('button')
       row.dataset.report=member.id
       row.textContent=member.name+' · Report'

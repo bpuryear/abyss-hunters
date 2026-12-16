@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
 const fixture='[103,7,246,[[0,"ocean207-2",0,"manual"],[0,"speed",0],[0,"survey","Visual"],[60,"survey","Visual"],[84,"survey","Visual"],[108,"survey","Visual"],[192,"survey","Visual"]],2225375102]'
+const grouped=process.argv.includes('--group')
 const contacts=process.argv.includes('--contacts')
 const baseline=process.argv.includes('--baseline')
 const out=process.env.OUT||'results/roster-focus'
@@ -13,12 +14,14 @@ const url='http://localhost/play',key='abyss.single.1'
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
-const report={contacts,baseline,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),
+const report={grouped,contacts,baseline,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),
   method:'Live 1× roster expiry. Compare focused DOM nodes by identity across 04:12.',
   runs:[],losses:[],errors:[]}
 
 try{
-  const cases=contacts?[['TRAFFIC',1152,120,1],['PETREL',1152,120,1]]:[['PETREL',1280,100,1],['KELDA',1152,120,2]]
+  const cases=grouped?[['PETREL',1280,100,1],['SKELD',1152,120,2]]:
+    contacts?[['TRAFFIC',1152,120,1],['PETREL',1152,120,1]]:
+    [['PETREL',1280,100,1],['KELDA',1152,120,2]]
   for(const [target,width,scale,dpr] of cases){
     const run={target,width,scale,dpr}
     report.runs.push(run)
@@ -38,8 +41,9 @@ try{
         const clip=(f.closest('#deskBody')&&getComputedStyle(q('#deskBody')).overflowY==='auto'?q('#deskBody'):desk).getBoundingClientRect()
         const name=el=>el.querySelector('strong').innerText.toUpperCase().replace(/^◆\s*/,'')
         return {clock:q('#clock').innerText.split(' ')[0],desk:desk.hidden?null:desk.dataset.page,
+          title:desk.hidden?null:q('#deskTitle').textContent,
           focus:f.matches('[data-unit]')?name(f):f.id||f.tagName,
-          rows:[...document.querySelectorAll('#unitList [data-unit]')].map(name),
+          rows:[...document.querySelectorAll('#unitList [data-unit]:not([hidden])')].map(name),
           inside:desk.hidden||x-margin>=clip.left&&x+width+margin<=clip.right&&y-margin>=clip.top&&y+height+margin<=clip.bottom,
           originalConnected:original.isConnected,same:f===original,
           ring:f.matches(':focus-visible')&&(parseFloat(style.outlineWidth)>0||style.boxShadow!=='none'),
@@ -79,23 +83,50 @@ try{
       await p.focus('[data-act=rate]:visible')
       await press('Tab')
       assert.equal(await p.evaluate(()=>document.activeElement.id),'map')
+      if(grouped){
+        // Keep real game positions. A short window brings the two public
+        // markers together before the next zoom step switches to overview.
+        await p.setViewportSize({width,height:280})
+        for(let i=0;i<3;i++)await press('Minus')
+        await p.waitForFunction(()=>document.querySelector('#map').clientHeight===280)
+        await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true)))))
+        await press('Enter')
+        run.shortcut=await p.evaluate(()=>document.activeElement.textContent)
+        assert.match(run.shortcut,/2 names · Petrel, Skeld/i)
+        await p.setViewportSize({width,height:720})
+        run.wrap=await p.locator('#deskBody > button:not([data-report])').evaluateAll(rows=>rows.map(row=>{
+          const text=document.createRange()
+          text.selectNodeContents(row)
+          const ink=text.getBoundingClientRect(),box=row.getBoundingClientRect()
+          return {label:row.textContent,top:ink.top-box.top,bottom:box.bottom-ink.bottom}
+        }))
+        assert.equal(run.wrap.length,2)
+        check(run.wrap.every(r=>r.top>=0&&r.bottom>=0),'shortcut text within button')
+        await p.screenshot({path:out+'/'+target+'-wrap.jpg',quality:88,scale:'css'})
+      }
       await press('Enter')
-      if(target==='KELDA')await press('ArrowDown')
+      if(target==='SKELD'||target==='KELDA')await press('ArrowDown')
     }
     original=await p.evaluateHandle(()=>document.activeElement)
     const before=await capture('before',target)
+    if(grouped)assert.deepEqual(before.rows,['PETREL','SKELD'])
     assert.ok(before.clock<'04:12'&&before.focus===target&&before.rows.includes('PETREL'))
     await p.waitForFunction(()=>document.querySelector('#clock').innerText.startsWith('04:12'))
     const after=await capture('expired',target==='PETREL'?'deskClose':target)
     assert.equal(after.clock,'04:12')
+    if(grouped){
+      assert.equal(before.title,'Overlapping names')
+      check(after.title==='1 name left','group heading after expiry')
+    }
     assert.deepEqual(after.rows,before.rows.filter(name=>name!=='PETREL'))
     check(target==='PETREL'?!after.originalConnected:after.same&&after.originalConnected,'button identity')
     if(!contacts){
       await press('ArrowDown')
-      await capture('next',target==='PETREL'?'KELDA':'SKELD')
+      await capture('next',grouped?'SKELD':target==='PETREL'?'KELDA':'SKELD')
     }
     await press('Escape')
-    await capture('returned',contacts?'stationsToggle':'map')
+    const returned=await capture('returned',contacts?'stationsToggle':'map')
+    if(grouped)assert.deepEqual(returned.rows,['KELDA','SKELD','TERN','TRAFFIC'])
     await p.close()
   }
   assert.deepEqual(report.errors,[])
