@@ -1,0 +1,75 @@
+{
+  "pixelsPerMetre": 2.4,
+  "rows": [
+    {
+      "id": "cavour",
+      "triangles": 24668,
+      "distant": 17366,
+      "reductionPct": 29.6011026,
+      "side": 0.9968311,
+      "top": 1,
+      "sha256": "6f8d70c39a99f397190400d840013ec36b272ff85328f14d6f39c072ce4054ad"
+    },
+    {
+      "id": "courbet",
+      "triangles": 23822,
+      "distant": 16866,
+      "reductionPct": 29.1998993,
+      "side": 0.9982577,
+      "top": 1,
+      "sha256": "aa789cfd8af58f28e272e920cf2fea861f2a124cd982cfcb9c7545ba9335b3b1"
+    },
+    {
+      "id": "tegetthoff",
+      "triangles": 24316,
+      "distant": 18212,
+      "reductionPct": 25.102813,
+      "side": 0.9990058,
+      "top": 1,
+      "sha256": "343ff340d78b6325cad4bfa86208dcc34326942507abe53838f97b6c21976248"
+    }
+  ],
+  "motion": [
+    {
+      "id": "cavour",
+      "tracks": [
+        "Giglio launch swings out",
+        "Tricolore",
+        "Port aft cowl",
+        "Port fore cowl",
+        "Starboard aft cowl",
+        "Starboard fore cowl"
+      ],
+      "samples": 103,
+      "maximumErrorM": 8.798634699767111e-07,
+      "sha256": "aac2d6ff3d5a2d9d193297e74ea38667ce1f92ac6d4290d003fa788725b86abc"
+    },
+    {
+      "id": "courbet",
+      "tracks": [
+        "Drying linen 1",
+        "Drying linen 2",
+        "Drying linen 3",
+        "Drying linen 4",
+        "Drying linen 5",
+        "Drying linen 6",
+        "Tricolore"
+      ],
+      "samples": 103,
+      "maximumErrorM": 6.023841077034678e-07,
+      "sha256": "2bde5f7eb06915ad9238189836c3f67974ac916088f230fdab88af86df891d2f"
+    },
+    {
+      "id": "tegetthoff",
+      "tracks": [
+        "Harbour colours",
+        "Timber sling",
+        "Hauling drum -1",
+        "Hauling drum 1"
+      ],
+      "samples": 103,
+      "maximumErrorM": 6.483630023706764e-07,
+      "sha256": "fbb94e8e07b80e8d45387a06bce9e1ca1ba6c70b6a1ad4bf3a4bbb34ba4d890d"
+    }
+  ]
+}

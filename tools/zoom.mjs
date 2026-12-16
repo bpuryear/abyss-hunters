@@ -1,8 +1,15 @@
-// BUILD=dist/Abyss.html OUT=results/zoom node tools/zoom.mjs
-import {pacificStudies} from '../naval-register.js'
+// BUILD=dist/Abyss.html OUT=results/zoom node tools/zoom.mjs [model ...]
+import {crossingHull,pacificStudies} from '../naval-register.js'
 import {chromium} from 'playwright-core'
 import {readFile,mkdir} from 'node:fs/promises'
 import assert from 'node:assert/strict'
+
+const models=process.argv.slice(2)
+const studies=models.length?models.map(id=>{
+  const hull=crossingHull('transit-'+id)
+  assert.ok(hull,'Unknown crossing model '+id)
+  return hull
+}):pacificStudies
 
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const out=process.env.OUT||'results/zoom'
@@ -10,9 +17,9 @@ await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
  args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 try{
- for(const {model:id,length} of pacificStudies){
-  // A tall window lets all three subjects cross 650 m within the wheel limits.
-  const page=await browser.newPage({viewport:{width:960,height:length<140?1450:900},offline:true})
+ for(const {model:id,name,length} of studies){
+  // A tall window lets shorter subjects cross 650 m within the wheel limits.
+  const page=await browser.newPage({viewport:{width:960,height:length<140?1450:length<180?1200:900},offline:true})
   page.setDefaultTimeout(90000)
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
@@ -55,7 +62,8 @@ try{
   await page.click('#stationsToggle')
   await page.getByText('Contacts',{exact:true}).last().click()
   const row=page.locator('#unitList [data-unit]').filter({hasText:/Transit/i})
-  assert.ok((await row.innerText()).toLowerCase().includes(id))
+  const contact=await row.innerText()
+  assert.ok(contact.toLowerCase().includes(name.toLowerCase()),'Expected '+name+' in '+contact)
   await row.click()
   if(await page.isVisible('#patrolDesk'))await page.click('#deskClose')
   await page.clock.fastForward(2000)
@@ -76,7 +84,7 @@ try{
   const [near,far,back]=samples
   for(const s of samples){
     assert.ok(s, id+" missing hull draw")
-    assert.ok(Math.abs(s.length-length)<3)
+    assert.ok(Math.abs(s.length-length)<3,id+' rendered '+s.length+' m, expected '+length+' m')
     assert.equal(s.geometry,near.geometry)
     assert.equal(s.total,near.total)
     assert.equal(s.start,0)

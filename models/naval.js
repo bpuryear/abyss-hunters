@@ -1,3 +1,4 @@
+import {installFunnels} from './funnels.js'
 import {installLamps} from './lamps.js'
 import {workingDeck} from './deck.js'
 import refit from './refit.json' with {type:'json'}
@@ -22,7 +23,8 @@ const closeViews={
   yellowstone:19,emory:20,ugra:20,edenton:18,spear:33,algol:31,
   tide:34,regent:33,hecla:19.5,
   amur:33,dubna:36,tarawa:27,iwojima:20,newport:24,
-  narvik:16,nordkapp:20,whidbey:25,blackswan:14,bogue:23,u175:11,fletcher:16,enterprise:24,yamato:27
+  narvik:16,nordkapp:20,whidbey:25,blackswan:14,bogue:23,u175:11,fletcher:16,enterprise:24,yamato:27,
+  cavour:18,courbet:16,tegetthoff:20
 }
 export function deckDistance(unit,mode){
   if(mode==='pennant')return 16.275
@@ -57,6 +59,7 @@ export function navalModel(unit){
   }
   if(cloth)root.add(cloth.mesh)
   root.add(deck.mesh)
+  const smoke=installFunnels(root.children[0],unit.model)
   const lamps=installLamps(root.children[0],unit.model)
   if(lamps){
     hull.addEventListener('dispose',()=>lamps.group.traverse(o=>{
@@ -66,12 +69,14 @@ export function navalModel(unit){
   let moving=true
   root.userData.animate=(t,pose)=>{
     if(!moving)return
+    smoke?.sample(t)
     lamps?.sample(t,pose)
     cloth?.sample(t)
     deck.sample(t)
   }
   root.userData.detail=near=>{
     moving=near
+    smoke?.detail(near)
     lamps?.detail(near)
     if(rig.parking)material.userData.deckClose.value=near
     hull.setDrawRange(0,(near?asset.triangles:asset.distant)*3)

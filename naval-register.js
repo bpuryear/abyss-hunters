@@ -86,7 +86,12 @@ export const pacificStudies=[
   hull('enterprise','Enterprise','US',251.4,33.4,'ship',1944,'Carrier'),
   hull('yamato','Yamato','Japan',263,38.9,'ship',1944,'Battleship')
 ]
-export const yardShips=[...waveThree,...waveFour,...auxiliaryDecks,...norwegianPair,...atlanticStudies,...pacificStudies]
+export const mediterraneanStudies=[
+  hull('cavour','Conte di Cavour','Italy',176.1,28,'ship',1917,'Battleship'),
+  hull('courbet','Courbet','France',166,27,'ship',1917,'Battleship'),
+  hull('tegetthoff','Tegetthoff','Austria-Hungary',152.2,27.3,'ship',1917,'Battleship')
+]
+export const yardShips=[...waveThree,...waveFour,...auxiliaryDecks,...norwegianPair,...atlanticStudies,...pacificStudies,...mediterraneanStudies]
 export const navalRegister=[
   hull('losangeles','Los Angeles','US',110,10,'sub'),
   hull('sturgeon','Sturgeon','US',89,9.7,'sub'),

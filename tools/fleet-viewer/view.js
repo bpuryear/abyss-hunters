@@ -1,3 +1,4 @@
+import {installFunnels} from '../../models/funnels.js'
 import {installLamps} from '../../models/lamps.js'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
@@ -32,6 +33,7 @@ async function load(v){
  const stream=new Blob([Uint8Array.from(atob(v.data),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))
  const {scene:m,animations}=await loader.parseAsync(await new Response(stream).arrayBuffer(),'')
  const box=new T.Box3().setFromObject(m,true)
+ const smoke=installFunnels(m,v.model)
  const lamps=installLamps(m,v.model)
  const root=new T.Group()
  root.add(m)
@@ -44,7 +46,7 @@ async function load(v){
  root.updateMatrixWorld()
  const size=v.kind==='sub'?Math.max(3.5,v.beam*.62):Math.max(5.5,v.beam*.53)
  const center=m.localToWorld(new T.Vector3(...v.focus))
- root.userData={mixer,lamps,detail:{size,center}}
+ root.userData={mixer,lamps,smoke,detail:{size,center}}
  if(lamps){
    const center=m.localToWorld(new T.Vector3(...lamps.focus))
    center.x+=Math.sign(center.x)*1.8
@@ -205,6 +207,7 @@ function render(){
  renderer.setViewport(0,y,w,h)
  renderer.setScissor(0,y,w,h)
  model.userData.mixer?.setTime(elapsed)
+ model.userData.smoke?.sample(elapsed)
  model.userData.lamps?.sample(elapsed,pose==='mount'?manual:undefined)
  if(closeUp()){
    const {center}=model.userData[pose]

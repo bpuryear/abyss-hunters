@@ -8,8 +8,8 @@ const dir=(process.env.FLEET_MODELS||'../atlantic12/models')+'/'
 writeFileSync('register.json',JSON.stringify(navalRegister,null,2))
 // Start each new study beside its visual comparison. Keep years contiguous
 // so filtering and the era headings agree even when a batch spans two eras.
-const periods=[1944,1987,1943,1917]
-const pairs=['enterprise','essex','yamato','fletcher','whidbey','newport','narvik','nordkapp','blackswan','river','bogue','u175','viic']
+const periods=[1917,1944,1987,1943]
+const pairs=['cavour','courbet','tegetthoff','enterprise','essex','yamato','fletcher','whidbey','newport','narvik','nordkapp','blackswan','river','bogue','u175','viic']
 const rank=v=>pairs.includes(v.model)?pairs.indexOf(v.model):pairs.length
 const order=[...navalRegister].sort((a,b)=>periods.indexOf(a.year)-periods.indexOf(b.year)||rank(a)-rank(b))
 if(order.length!==navalRegister.length||new Set(order.map(v=>v.model)).size!==order.length)throw Error('Incomplete or duplicate roster')
