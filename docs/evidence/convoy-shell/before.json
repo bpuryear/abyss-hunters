@@ -1,0 +1,194 @@
+{
+  "baseline": true,
+  "viewport": {
+    "width": 960,
+    "height": 600
+  },
+  "scale": 120,
+  "sha256": "651582449959b317ab060cab5b3c29d65f4e9506333191d4c9459a000ec244c5",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "action": "bookWatch",
+      "when": "03:30",
+      "raw": "[19,8,210,[[0,\"kelda155\",4,\"auto\"]],1368948613]",
+      "expected": "[19,8,210,[[0,\"kelda155\",4,\"auto\"],[210,\"bookWatch\",null]],709854543]",
+      "before": {
+        "time": "03:30 / 22:00",
+        "paused": true,
+        "orders": [
+          "25",
+          "16",
+          "38"
+        ],
+        "task": "",
+        "next": "",
+        "hint": "PAUSED · Battle restored",
+        "focus": ""
+      },
+      "offer": {
+        "text": "Battle orders\nSable · Norwegian Sea · 1987\nClock held · 03:30 / 22:00\n\nNow · Prevent delivery to East Quay by 11:00.\nThen · Stay inside the gold circle at East exit for 12 seconds while open.\n\nPilot booking · 00:30 left\n30 s crew\nKelda · Inbound\nEast hold\n12 s fixed\nWest hold\n210 s fixed\nBooking fixes the pilot at East exit. Otherwise Fjord’s solo arrival can swap holds. Traffic can still interrupt either hold.\nOriginal assignment\nPrevent delivery. If Kelda diverts, file for 30 s of crew time. After booking closes at 04:00, you can still accept the watch until 06:00.\nWait for reports\nArrival watch\nFleet needs proof East Quay is operating. Record Kelda’s delivery instead. No credit for diversion. This change is final.\nAccept watch + pilot · 30 s now · 0 s left\n\nPort · 01:50 Aster at East Quay until 03:45. Kelda must yield on approach.\n\nWithdraw from Kelda…\n\nYou command Sable. Switching views keeps your orders. V changes view. Space pauses or resumes.\n\nRoutes and timing\nCamera controls\nCrew and damage\nSaving and returning\nBack to helm · Paused",
+        "focus": "keepOrders",
+        "clipped": [
+          "askWithdraw"
+        ],
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "decision": {
+        "text": "Battle orders\nSable · Norwegian Sea · 1987\nClock held · 03:30 / 22:00\n\nNow · Prevent delivery to East Quay by 11:00.\nThen · Stay inside the gold circle at East exit for 12 seconds while open.\n\nPilot booking · 00:30 left\n30 s crew\nKelda · Inbound\nEast hold\n12 s fixed\nWest hold\n210 s fixed\nBooking fixes the pilot at East exit. Otherwise Fjord’s solo arrival can swap holds. Traffic can still interrupt either hold.\nOriginal assignment\nPrevent delivery. If Kelda diverts, file for 30 s of crew time. After booking closes at 04:00, you can still accept the watch until 06:00.\nWait for reports\nArrival watch\nFleet needs proof East Quay is operating. Record Kelda’s delivery instead. No credit for diversion. This change is final.\nAccept watch + pilot · 30 s now · 0 s left\n\nPort · 01:50 Aster at East Quay until 03:45. Kelda must yield on approach.\n\nWithdraw from Kelda…\n\nYou command Sable. Switching views keeps your orders. V changes view. Space pauses or resumes.\n\nRoutes and timing\nCamera controls\nCrew and damage\nSaving and returning\nBack to helm · Paused",
+        "focus": "keepOrders",
+        "clipped": [
+          "askWithdraw"
+        ],
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "accepted": {
+        "time": "03:30 / 22:00",
+        "paused": true,
+        "orders": [
+          "25",
+          "16",
+          "38"
+        ],
+        "task": "",
+        "next": "",
+        "hint": "PAUSED · Arrival watch accepted. Pilot reserved at East exit · 12 s hold. Only delivery earns credit.",
+        "focus": ""
+      },
+      "receipt": {
+        "text": "Battle orders\nSable · Norwegian Sea · 1987\nClock held · 03:30 / 22:00\n\nNow · Arrival watch · Record Kelda’s delivery at East Quay by 11:00.\nThen · Stay inside the gold circle at East exit for 12 seconds while open.\n\nPort · 01:50 Aster at East Quay until 03:45. Kelda must yield on approach.\n\n00:00 · Kelda bound for East Quay. Arrival watch accepted at 03:30. 0 s of support left. Pilot reserved at East exit · East 12 s · West 210 s.\n\nWithdraw from Kelda…\n\nYou command Sable. Switching views keeps your orders. V changes view. Space pauses or resumes.\n\nRoutes and timing\nCamera controls\nCrew and damage\nSaving and returning\nBack to helm · Paused",
+        "focus": "",
+        "clipped": [],
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "saved": "[19,8,210,[[0,\"kelda155\",4,\"auto\"],[210,\"bookWatch\",null]],709854543]",
+      "restored": {
+        "time": "03:30 / 22:00",
+        "paused": true,
+        "orders": [
+          "25",
+          "16",
+          "38"
+        ],
+        "task": "",
+        "next": "",
+        "hint": "PAUSED · Battle restored",
+        "focus": ""
+      },
+      "reopened": {
+        "text": "Battle orders\nSable · Norwegian Sea · 1987\nClock held · 03:30 / 22:00\n\nNow · Arrival watch · Record Kelda’s delivery at East Quay by 11:00.\nThen · Stay inside the gold circle at East exit for 12 seconds while open.\n\nPort · 01:50 Aster at East Quay until 03:45. Kelda must yield on approach.\n\n00:00 · Kelda bound for East Quay. Arrival watch accepted at 03:30. 0 s of support left. Pilot reserved at East exit · East 12 s · West 210 s.\n\nWithdraw from Kelda…\n\nYou command Sable. Switching views keeps your orders. V changes view. Space pauses or resumes.\n\nRoutes and timing\nCamera controls\nCrew and damage\nSaving and returning\nBack to helm · Paused",
+        "focus": "",
+        "clipped": [],
+        "overflow": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "action": "arrivalWatch",
+      "when": "05:30",
+      "raw": "[19,8,330,[[0,\"kelda155\",4,\"auto\"]],1826078194]",
+      "expected": "[19,8,330,[[0,\"kelda155\",4,\"auto\"],[330,\"arrivalWatch\",null]],3760772349]",
+      "before": {
+        "time": "05:30 / 22:00",
+        "paused": true,
+        "orders": [
+          "25",
+          "16",
+          "38"
+        ],
+        "task": "",
+        "next": "",
+        "hint": "PAUSED · Battle restored",
+        "focus": ""
+      },
+      "offer": {
+        "text": "Battle orders\nSable · Norwegian Sea · 1987\nClock held · 05:30 / 22:00\n\nNow · Prevent delivery to East Quay by 11:00.\nThen · Stay inside the gold circle at East exit for 12 seconds while open.\n\nRevised orders · Decide before 06:00\n30 s crew\nKelda · Inbound\nOriginal assignment\nPrevent delivery. If Kelda diverts, file for 30 s of crew time. You can reconsider until 06:00.\nKeep current orders\nArrival watch\nFleet needs proof East Quay is operating. Record Kelda’s delivery instead. No credit for diversion. This change is final.\nAccept watch · 30 s now · 0 s left\n\nPort · 03:45 Aster cleared East Quay at 03:45.\n\nWithdraw from Kelda…\n\nYou command Sable. Switching views keeps your orders. V changes view. Space pauses or resumes.\n\nRoutes and timing\nCamera controls\nCrew and damage\nSaving and returning\nBack to helm · Paused",
+        "focus": "keepOrders",
+        "clipped": [
+          "askWithdraw"
+        ],
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "decision": {
+        "text": "Battle orders\nSable · Norwegian Sea · 1987\nClock held · 05:30 / 22:00\n\nNow · Prevent delivery to East Quay by 11:00.\nThen · Stay inside the gold circle at East exit for 12 seconds while open.\n\nRevised orders · Decide before 06:00\n30 s crew\nKelda · Inbound\nOriginal assignment\nPrevent delivery. If Kelda diverts, file for 30 s of crew time. You can reconsider until 06:00.\nKeep current orders\nArrival watch\nFleet needs proof East Quay is operating. Record Kelda’s delivery instead. No credit for diversion. This change is final.\nAccept watch · 30 s now · 0 s left\n\nPort · 03:45 Aster cleared East Quay at 03:45.\n\nWithdraw from Kelda…\n\nYou command Sable. Switching views keeps your orders. V changes view. Space pauses or resumes.\n\nRoutes and timing\nCamera controls\nCrew and damage\nSaving and returning\nBack to helm · Paused",
+        "focus": "keepOrders",
+        "clipped": [
+          "askWithdraw"
+        ],
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "accepted": {
+        "time": "05:30 / 22:00",
+        "paused": true,
+        "orders": [
+          "25",
+          "16",
+          "38"
+        ],
+        "task": "",
+        "next": "",
+        "hint": "PAUSED · Arrival watch accepted. Record Kelda’s delivery to East Quay. Diversion no longer earns credit.",
+        "focus": ""
+      },
+      "receipt": {
+        "text": "Battle orders\nSable · Norwegian Sea · 1987\nClock held · 05:30 / 22:00\n\nNow · Arrival watch · Record Kelda’s delivery at East Quay by 11:00.\nThen · Stay inside the gold circle at East exit for 12 seconds while open.\n\nPort · 03:45 Aster cleared East Quay at 03:45.\n\n00:00 · Kelda bound for East Quay. Arrival watch accepted at 05:30. 0 s of support left.\n\nWithdraw from Kelda…\n\nYou command Sable. Switching views keeps your orders. V changes view. Space pauses or resumes.\n\nRoutes and timing\nCamera controls\nCrew and damage\nSaving and returning\nBack to helm · Paused",
+        "focus": "",
+        "clipped": [],
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "saved": "[19,8,330,[[0,\"kelda155\",4,\"auto\"],[330,\"arrivalWatch\",null]],3760772349]",
+      "restored": {
+        "time": "05:30 / 22:00",
+        "paused": true,
+        "orders": [
+          "25",
+          "16",
+          "38"
+        ],
+        "task": "",
+        "next": "",
+        "hint": "PAUSED · Battle restored",
+        "focus": ""
+      },
+      "reopened": {
+        "text": "Battle orders\nSable · Norwegian Sea · 1987\nClock held · 05:30 / 22:00\n\nNow · Arrival watch · Record Kelda’s delivery at East Quay by 11:00.\nThen · Stay inside the gold circle at East exit for 12 seconds while open.\n\nPort · 03:45 Aster cleared East Quay at 03:45.\n\n00:00 · Kelda bound for East Quay. Arrival watch accepted at 05:30. 0 s of support left.\n\nWithdraw from Kelda…\n\nYou command Sable. Switching views keeps your orders. V changes view. Space pauses or resumes.\n\nRoutes and timing\nCamera controls\nCrew and damage\nSaving and returning\nBack to helm · Paused",
+        "focus": "",
+        "clipped": [],
+        "overflow": [
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "losses": [
+    "03:30 before: no task entry",
+    "03:30 accepted: no task entry",
+    "03:30 restored: no task entry",
+    "05:30 before: no task entry",
+    "05:30 accepted: no task entry",
+    "05:30 restored: no task entry"
+  ],
+  "passed": false
+}

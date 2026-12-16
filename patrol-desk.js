@@ -38,8 +38,12 @@ export function mountDesk(game,$,act,onOrders){
     $('deskTitle').textContent=name
     if(opener!==$('map'))opener.setAttribute('aria-expanded','true')
     const outside=game.classList.contains('exterior')
-    const controls=name==='Orders'&&game.classList.contains('sealedHelm')
-      ?['watchEvent','changeLane','#orderDetails','brief']:groups[name]
+    let controls=groups[name]
+    if(name==='Orders'&&game.classList.contains('sealedHelm'))controls=['watchEvent','changeLane','#orderDetails','brief']
+    if(game.classList.contains('brokenConvoy')){
+      if(name==='Orders')controls=['brief','changeLane','guide','#orderDetails']
+      if(name==='Tools'&&!outside)controls=['waypoint','direct',...controls]
+    }
     for(const key of controls){
       if(key.startsWith('@')){
         if(key==='@Camera'&&!outside)continue
@@ -143,7 +147,7 @@ export function mountDesk(game,$,act,onOrders){
     }else if(button===act('rate')){
       e.stopPropagation()
       open('Time',button)
-    }else if(button?.matches('[data-rate],[data-act=nextEvent],[data-act=measure],[data-act=clearMeasure],#toggleAhead')){
+    }else if(button?.matches('[data-act=waypoint],[data-act=guide],[data-rate],[data-act=nextEvent],[data-act=measure],[data-act=clearMeasure],#toggleAhead')){
       close()
     }else if(!desk.hidden&&!e.composedPath().includes(desk)&&button!==stations&&button!==task)close(false)
   })

@@ -1,0 +1,60 @@
+{
+  "baseline": false,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "scale": 100,
+  "sha256": "c4cf2f0ae6a16140576a068956f27fea2e456fce569bee597746ad129fd09f92",
+  "browser": "156.0.8078.79",
+  "steps": [
+    "brief",
+    "confirm",
+    "active",
+    "Kelda assignment abandoned at 08:00. Sable returned via East exit at 10:56 after a 12 s hold.",
+    "returned",
+    "selected-after",
+    "retry-after",
+    "Kelda assignment abandoned at 08:00. Sable returned via East exit at 10:56 after a 12 s hold.",
+    "returned-again",
+    "selected-before",
+    "retry-before",
+    "Sable was lost. Flooding overwhelmed the crew.",
+    "lost"
+  ],
+  "retries": [
+    {
+      "moment": "08:01",
+      "label": "Retry from 08:01",
+      "clock": "08:01",
+      "withdrawAvailable": false
+    },
+    {
+      "moment": "08:00",
+      "label": "Retry before orders",
+      "clock": "08:00",
+      "withdrawAvailable": true
+    }
+  ],
+  "briefings": [
+    {
+      "clipped": [],
+      "scroll": 0,
+      "overflow": 0
+    },
+    {
+      "clipped": [],
+      "scroll": 0,
+      "overflow": 0
+    },
+    {
+      "clipped": [],
+      "scroll": 0,
+      "overflow": 0
+    }
+  ],
+  "errors": [],
+  "save": "[16,8,480,[[0,\"kelda145\",0,\"auto\"]],1395867700]",
+  "storageUnchanged": true,
+  "passed": true
+}

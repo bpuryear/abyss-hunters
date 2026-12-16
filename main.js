@@ -864,7 +864,8 @@ function start(state,restored=null){
     stopReason=restored.recovered?'Recovered earlier battle save':'Battle restored'
   }
   desk.close(false)
-  const shell=state.single&&manualOrders(state)&&patrolWidth.matches
+  updateCell(patrolBrief,'Briefing')
+  const shell=patrolLayout(state)&&patrolWidth.matches
   if(shell)inset=false
   $('game').classList.toggle('folded',!!state.single&&!!state.battle?.assigned&&(shell||prefs.foldedSidebar===true))
   $('game').classList.toggle('wide',!!state.single&&prefs.wideInset===true)
@@ -873,6 +874,7 @@ function start(state,restored=null){
   const sealed=sealedHelm(state)
   const manual=manualOrders(state)
   $('game').classList.toggle('manualOrders',manual)
+  $('game').classList.toggle('brokenConvoy',!!state.battle?.kelda145)
   $('game').classList.toggle('regionalOrders',!!state.battle?.reports166)
   for(const name of ['course','guide','foldGuide','waypoint'])act(name).hidden=manual
   act('cuts').hidden=sealed
@@ -931,12 +933,19 @@ function show(title,html,back='Close',paper=false,screen='message'){
   if(screen==='battleOrders'){
     const controls=$('game').classList.contains('patrolShell')
       ?'<p><b>Controls</b> · Select a helm reading to edit it. Arrow keys step the order. Escape closes the editor. Tab to the chart. Use arrows to pan, + and − to zoom, and Home to return to Sable. Press Enter on the chart to browse names with the up and down arrows. Enter selects and Escape returns.'+(s.battle?.reports166?' In Measure, Enter marks the center and Shift+arrows pan in smaller steps.':'')+' Stations holds contacts and chart tools. Select the task for Orders. O and H layout shortcuts have retired.</p>':''
-    html='<div class="briefBody">'+controls+html+'</div>'
+    html='<div class="briefBody">'+(s?.battle?.kelda145?html+controls:controls+html)+'</div>'
   }
   panel.innerHTML='<h2 id="panelTitle"></h2>'+html+(back?button('close',back.label??back):'')
   $('panelTitle').textContent=title
-  // Neither route comparison may default to a binding reservation.
-  const heading=panel.querySelector('#passageReview')&&$('panelTitle')
+  // Keep the separate withdrawal action reachable beside Back. The diversion
+  // decision has its own paired choices inside the report.
+  if(screen==='battleOrders'&&s?.battle?.kelda145){
+    const leave=panel.querySelector('.briefBody > [data-act=askWithdraw]')
+    if(leave)panel.lastElementChild.before(leave)
+  }
+  // Opening orders must never confirm a binding decision.
+  const passage=panel.querySelector('#passageReview')
+  const heading=(passage||screen==='battleOrders'&&s?.battle?.kelda145)&&$('panelTitle')
   if(heading){
     heading.tabIndex=-1
     heading.autofocus=true
@@ -944,7 +953,7 @@ function show(title,html,back='Close',paper=false,screen='message'){
   if(!panel.open)panel.showModal()
   panel.scrollTop=0
   if(heading){
-    observeForecasts(panel)
+    if(passage)observeForecasts(panel)
     return heading.focus({preventScroll:true})
   }
   const neutral=back?.focus||panel.querySelector('#seaBrief')?'close':'keepOrders'
@@ -1102,6 +1111,7 @@ function holdView(on){
 }
 let quickPatrol=false
 const tips=quickHints(read('quickHints'),value=>write('quickHints',value))
+const patrolBrief=$('game').querySelector('[data-act=brief]')
 const desk=mountDesk($('game'),$,act,()=>{
   if(quickPatrol){
     tips.complete('orders')
@@ -1122,7 +1132,7 @@ $('dismissTips').onclick=()=>{
   tips.dismiss()
   showQuickHint()
 }
-function patrolShell(active,objective,inlineDamage,commandLine){
+function patrolShell(active,objective,inlineDamage,commandLine,projection){
   const game=$('game')
   game.classList.toggle('patrolShell',active)
   if(!active){
@@ -1133,7 +1143,7 @@ function patrolShell(active,objective,inlineDamage,commandLine){
   $('clock').textContent=clock(s.time)
   $('clock').setAttribute('aria-label','Elapsed '+clock(s.time))
   act('rate').title='Time controls ('+keys.rate+' cycles rate)'
-  const values=patrolTask(s,objective,commandLine)
+  const values=patrolTask(s,objective,commandLine,projection)
   updateCell($('patrolTaskNow').firstElementChild,values.task)
   updateCell($('patrolTaskNow').lastElementChild,values.deadline)
   updateCell($('orderDetails'),values.orders)
@@ -1143,11 +1153,12 @@ function patrolShell(active,objective,inlineDamage,commandLine){
     const lane=$(s.battle.traffic.diverted?'alternateLane':'mainLane')
     const route=lane.matches('.holdReset,.closed,.inbound')||lane.firstElementChild.id==='holdClock'||s.battle.plan?.seconds
       ?[lane.firstElementChild.textContent,lane.lastElementChild.textContent].join(' · '):''
-    hint.textContent=values.exception||route||caption
+    const warning=s.battle.kelda145&&!$('plotNotice').hidden?$('plotNotice').textContent:''
+    hint.textContent=values.exception||route||warning||caption
   }
 }
 function canHoldView(){
-  return external&&s.single&&manualOrders(s)&&!station&&!photo&&!s.result&&!focusId&&!formation&&!shot&&!inWake()
+  return external&&patrolLayout(s)&&!station&&!photo&&!s.result&&!focusId&&!formation&&!shot&&!inWake()
 }
 function cameraControls(){
   const available=canHoldView()
@@ -1267,7 +1278,7 @@ function refresh(){
   if(s.rescued)instruction='Six aboard. Return to rendezvous. Keep 15–25 m across Black Ridge.'
   if(s.operation)instruction=gateOrders(s,remaining)
   const film=inWake()&&!station
-  const shell=patrolWidth.matches&&$('game').matches('.single.manualOrders.folded')&&
+  const shell=patrolWidth.matches&&patrolLayout(s)&&$('game').classList.contains('folded')&&
     !film&&!photo&&!station&&!s.result
   let objective=instruction
   if(!shell)$('objective').textContent=instruction
@@ -1395,7 +1406,7 @@ function refresh(){
     $('relay').hidden=s.goal.level===undefined
     if(!$('relay').hidden)relayDepth()
     $('liveLeg').hidden=!b.plan||!external
-    if(b.plan&&!shell)routeOrders(b,projection)
+    if(b.plan&&(!shell||b.kelda145))routeOrders(b,projection)
     $('traffic').hidden=!b.traffic
     $('unitList').hidden=!b.assigned
     if(b.assigned){
@@ -1467,6 +1478,7 @@ function refresh(){
     $('plotNotice').textContent=warnings.join(' / ')
     if(plotting)$('hintText').textContent=plotError||(s.battle.bluewater?'Click to preview W1':'Click to set W1')+' · Drag to pan · Esc cancels'
     updateWatchLine(watchView(s),$,act,autoCamera(),projection,commandLine,recentHoldLoss(s,review))
+    if(s.battle.kelda145)updateCell(patrolBrief,battleBriefLabel(s))
     const routeButton=act('changeLane')
     const preview=needsPassageReview(s)&&!isPilot(s.battle.duty)
     routeButton.textContent=preview?(plotting||s.repairing?'Compare exits':'Compare exits [Q]'):'Switch exit'
@@ -1507,7 +1519,7 @@ function refresh(){
   updateOwnership(!!s.battle,external,!!s.battle&&(!!chartSubject()||inWake()||formation),inWake(),s,inSidebar)
   updateHelm(s,projection)
   updateAhead(s,photo)
-  patrolShell(shell,objective,inlineDamage,commandLine)
+  patrolShell(shell,objective,inlineDamage,commandLine,projection)
   showQuickHint()
   cameraControls()
   if(!$('map').hidden&&(!film||filmDetails)){
@@ -2071,6 +2083,9 @@ function exitShortcut(){
   if(plotting||!needsPassageReview(s)||isPilot(s.battle.duty))return ''
   return !s.repairing?'Compare exits':exitOffer(s)?'Port waits':''
 }
+function battleBriefLabel(state){
+  return eventReadout(state).cargo?'Kelda orders [W]':'Kelda orders'
+}
 function singleOrders(){
   if(s.battle.reports166){
     const b=s.battle,offer=exitOffer(s),shortcut=exitShortcut()
@@ -2273,14 +2288,18 @@ async function finishBattleSave(leave,expected){
 // The patrol uses the three reading bank. Other modes still offer the
 // wider optional compact helm from helm.css.
 const compactWidth=matchMedia('(min-width:1100px)')
+// Broken convoy uses the same layout with the original Auto and waypoint orders.
+function patrolLayout(state){
+  return state?.single&&(manualOrders(state)||state.battle?.kelda145)
+}
 const patrolWidth=matchMedia('(min-width:960px)')
 compactWidth.addEventListener('change',()=>{
-  if(!s?.single||manualOrders(s))return
+  if(!s?.single||patrolLayout(s))return
   setCompactHelm(compactWidth.matches&&prefs.compactHelm===true)
   refresh()
 })
 patrolWidth.addEventListener('change',()=>{
-  if(!s?.single||!manualOrders(s))return
+  if(!patrolLayout(s))return
   const prior=document.activeElement
   if(station)previousFold=patrolWidth.matches
   else{

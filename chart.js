@@ -623,7 +623,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     // Move the whole legend and its label exclusion box together.
     // Test only the units disclosed to this chart.
     let lift=0
-    if(layout&&bed){
+    if(layout&&(bed||edge&&s.battle?.kelda145)){
       const obstacles=[...vessels,...(members??[]),g,...(wp?[wp]:[])]
         .map(v=>({x:X(v.x),y:Y(v.y)})).filter(v=>v.x>=0&&v.x<245)
       const occupied=delta=>obstacles.some(v=>v.y>=(edge?base-50:h-146)-delta&&v.y<=(edge?base+16:h-24)-delta)
