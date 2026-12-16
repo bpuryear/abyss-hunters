@@ -12,9 +12,10 @@ for view in chart external; do
   dir="$out/$view"
   mkdir -p "$dir"
   for run in visible1 hidden1 hidden2 visible2; do
-    flags=()
+    # Bash 3.2 treats an empty array as unset under nounset.
+    flags=("$mode" --view="$view" "${timing[@]}")
     if [[ $run == hidden* ]]; then flags+=(--hideHud); fi
-    node tools/desktop-perf.mjs "$mode" --view="$view" "${timing[@]}" "${flags[@]}" \
+    node tools/desktop-perf.mjs "${flags[@]}" \
       --capture="$dir/$run.jpg" --out="$dir/$run.json"
   done
   node tools/score154.mjs "$dir" --hud > "$dir/score.json"
