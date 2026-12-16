@@ -1,0 +1,187 @@
+{
+  "errors": [],
+  "name": {
+    "focus": "reportSearch",
+    "ring": true,
+    "focusClear": true,
+    "searchClear": true,
+    "clock": "119:59",
+    "paused": true,
+    "save": true,
+    "helm": [
+      "36",
+      "0",
+      "38"
+    ],
+    "query": "puffin",
+    "count": "7 of 33",
+    "reading": "Review 27:15",
+    "age": "92:44 EARLIER",
+    "rows": [
+      [
+        "116:01",
+        "Puffin · Arrived at south berth. Northbound 123:00.",
+        true
+      ],
+      [
+        "91:00",
+        "Puffin · Southbound.",
+        true
+      ],
+      [
+        "84:42",
+        "Puffin · Arrived at north berth. Southbound 91:00.",
+        false
+      ],
+      [
+        "64:00",
+        "Puffin · Northbound.",
+        false
+      ],
+      [
+        "57:16",
+        "Puffin · Cargo delivered at south berth. Northbound 64:00.",
+        false
+      ],
+      [
+        "32:15",
+        "Puffin · Southbound with Bergen’s cargo.",
+        false
+      ],
+      [
+        "27:15",
+        "Puffin takes Bergen’s delayed cargo. Southbound 32:15 instead of 29:15.",
+        false
+      ]
+    ]
+  },
+  "cargoBoth": {
+    "focus": "reportSearch",
+    "ring": true,
+    "focusClear": true,
+    "searchClear": true,
+    "clock": "119:59",
+    "paused": true,
+    "save": true,
+    "helm": [
+      "36",
+      "0",
+      "38"
+    ],
+    "query": "cargo",
+    "count": "3 of 33",
+    "reading": "Review 27:15",
+    "age": "92:44 EARLIER",
+    "rows": [
+      [
+        "57:16",
+        "Puffin · Cargo delivered at south berth. Northbound 64:00.",
+        true
+      ],
+      [
+        "32:15",
+        "Puffin · Southbound with Bergen’s cargo.",
+        true
+      ],
+      [
+        "27:15",
+        "Puffin takes Bergen’s delayed cargo. Southbound 32:15 instead of 29:15.",
+        false
+      ]
+    ]
+  },
+  "mixed": {
+    "focus": "reportSearch",
+    "ring": true,
+    "focusClear": true,
+    "searchClear": true,
+    "clock": "119:59",
+    "paused": true,
+    "save": true,
+    "helm": [
+      "36",
+      "0",
+      "38"
+    ],
+    "query": " PuFFiN   cArgo 27:15 ",
+    "count": "1 of 33",
+    "reading": "Review 27:15",
+    "age": "92:44 EARLIER",
+    "rows": [
+      [
+        "27:15",
+        "Puffin takes Bergen’s delayed cargo. Southbound 32:15 instead of 29:15.",
+        true
+      ]
+    ]
+  },
+  "enter": {
+    "focus": "1635",
+    "ring": true,
+    "focusClear": true,
+    "searchClear": true,
+    "clock": "119:59",
+    "paused": true,
+    "save": true,
+    "helm": [
+      "36",
+      "0",
+      "38"
+    ],
+    "query": "27:15 Puffin",
+    "count": "1 of 33",
+    "reading": "Review 27:15",
+    "age": "92:44 EARLIER",
+    "rows": [
+      [
+        "27:15",
+        "Puffin takes Bergen’s delayed cargo. Southbound 32:15 instead of 29:15.",
+        true
+      ]
+    ]
+  },
+  "pointer": {
+    "focus": "1635",
+    "ring": false,
+    "focusClear": true,
+    "searchClear": true,
+    "clock": "119:59",
+    "paused": true,
+    "save": true,
+    "helm": [
+      "36",
+      "0",
+      "38"
+    ],
+    "query": "delayed cargo",
+    "count": "1 of 33",
+    "reading": "Review 27:15",
+    "age": "92:44 EARLIER",
+    "rows": [
+      [
+        "27:15",
+        "Puffin takes Bergen’s delayed cargo. Southbound 32:15 instead of 29:15.",
+        true
+      ]
+    ]
+  },
+  "none": {
+    "focus": "reportSearch",
+    "ring": true,
+    "focusClear": true,
+    "searchClear": true,
+    "clock": "119:59",
+    "paused": true,
+    "save": true,
+    "helm": [
+      "36",
+      "0",
+      "38"
+    ],
+    "query": "27:15 delivered",
+    "count": "No matches",
+    "reading": "Review 27:15",
+    "age": "92:44 EARLIER",
+    "rows": []
+  }
+}

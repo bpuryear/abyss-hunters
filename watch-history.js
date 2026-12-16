@@ -99,6 +99,8 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
   const details=root.querySelector('.logDetails span')
   rows(list,lines,lines.length,times)
   const reports=Array.from(list.children)
+  const revisions=[]
+  const reportRows=()=>list.querySelectorAll('[data-time]')
   const crewPanel=root.querySelector('#crewRecord')
   function showCrew(f){
     crewPanel.querySelector("small").textContent=crewCaption(f,state)
@@ -138,7 +140,7 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
     latest.disabled=time===last&&!search.value
     // Reports jump to a sample. The time is shared, keyboard focus is not.
     let matches=0
-    for(const row of reports){
+    for(const row of reportRows()){
       const stamp=Number(row.dataset.time)
       if(!row.hidden&&stamp===time)matches++
       row.classList.toggle('reviewTime',stamp===time)
@@ -146,17 +148,7 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
     }
     count.textContent=matches>1?' · '+matches+' at '+clock(time):''
   }
-  for(const [i,row] of reports.entries()){
-    const time=times[i]
-    const earlier=earlierChange(frames,lines,times,i)
-    if(earlier){
-      const link=document.createElement('details')
-      link.className='earlierChange'
-      const summary=document.createElement('summary')
-      summary.textContent='Earlier change'
-      link.append(summary,earlier)
-      row.after(link)
-    }
+  function bindReport(row,time){
     row.dataset.time=time
     row.tabIndex=0
     row.setAttribute('role','button')
@@ -169,12 +161,34 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
       }
     }
   }
+  for(const [i,row] of reports.entries()){
+    const time=times[i]
+    const earlier=earlierChange(frames,lines,times,i)
+    if(earlier){
+      const link=document.createElement('details')
+      link.className='earlierChange'
+      const summary=document.createElement('summary')
+      summary.textContent='Earlier change'
+      link.append(summary,earlier)
+      row.after(link)
+      // Search can review the public change at its own time without
+      // adding another entry to the unfiltered patrol log.
+      const stamp=frames[time].shuttleDelivery
+      const hit=document.createElement('div')
+      hit.dataset.stamp=clock(stamp)
+      hit.textContent=frames[stamp].convoy
+      bindReport(hit,stamp)
+      revisions.push({link,hit})
+    }
+    bindReport(row,time)
+  }
   function filter(){
     const query=search.value.trim()
     const match=reportFilter(query)
     // Hold the original list height so filtering cannot move the input.
     if(!query)list.style.height=''
     else if(!list.style.height)list.style.height=list.getBoundingClientRect().height+'px'
+    for(const {hit} of revisions)hit.remove()
     let visible=0
     for(const row of reports){
       row.hidden=!match(row.dataset.stamp+' '+row.textContent)
@@ -182,7 +196,14 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
       if(link?.classList.contains('earlierChange'))link.hidden=row.hidden
       if(!row.hidden)visible++
     }
-    results.textContent=query?(visible?visible+' of '+reports.length:'No matches'):'Newest first'
+    for(const {link,hit} of revisions){
+      if(!query||!match(hit.dataset.stamp+' '+hit.textContent))continue
+      link.hidden=true
+      const older=Array.from(reportRows()).find(row=>Number(row.dataset.time)<Number(hit.dataset.time))
+      list.insertBefore(hit,older??null)
+      visible++
+    }
+    results.textContent=query?(visible?visible+' of '+(reports.length+revisions.length):'No matches'):'Newest first'
     footer.textContent=!query?instructions:visible?'Newest first · Enter to review · Esc clears search':
       'No matching reports. Press Esc to show all '+reports.length+'.'
     markReports(Number(range.value))
@@ -211,7 +232,7 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
       search.focus()
     }else if(e.target===search&&e.key==='Enter'){
       e.preventDefault()
-      const first=reports.find(row=>!row.hidden)
+      const first=list.querySelector('[data-time]:not([hidden])')
       if(first){
         first.focus()
         select(Number(first.dataset.time))
