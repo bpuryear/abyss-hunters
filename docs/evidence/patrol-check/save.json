@@ -1,0 +1,12 @@
+{
+  "build": "dist/Abyss.html",
+  "dialog": "Replace battle save?\n\nSaved battle\nSable · Norwegian Sea · 00:08 elapsed\nScenario ID 7 · Open ocean · Standard\nEast exit selected · Calm\nManual helm · Orders · 036° · Speed 9 kn · Depth 38 m · No ruler line\n\nCurrent battle\nSable · Norwegian Sea · 00:04 elapsed\nScenario ID 7 · Long patrol · Standard\nWest exit selected · Assignment due 22:00\nManual helm · Orders · 036° · Speed 9 kn · Depth 38 m · No ruler line\n\nReplace saveCancel",
+  "buttons": [
+    "Replace save",
+    "Cancel"
+  ],
+  "focus": "Cancel",
+  "errors": [],
+  "cancelPreservedSave": true,
+  "restored": "East exit · "
+}

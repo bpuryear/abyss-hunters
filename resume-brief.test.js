@@ -1,7 +1,8 @@
+import {encodeBattle,decodeBattle} from './single-check.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {startEncounter} from './planner.js'
-import {resumeBrief} from './resume-brief.js'
+import {resumeBrief,replacementBrief} from './resume-brief.js'
 import {order} from './sim.js'
 import {clock} from './operations.js'
 
@@ -51,4 +52,31 @@ test('pending work keeps the accepted exit visible after a rejected change',()=>
   assert.match(brief.status,/^West exit selected · Report in 12s · Repair/)
   assert.match(brief.window,/^East closes in 13:30 · Chart paused/)
   assert.deepEqual(s,before)
+})
+
+test('replacement distinguishes same-second saves by current exit and patrol length',()=>{
+  const labels=new Set()
+  for(const mode of ['ocean199-2','ocean207-2']){
+    for(const west of [false,true]){
+      const s=startEncounter(7,false,0,true,mode,'manual')
+      s.battle.wake.automatic=true
+      const inputs=[[0,mode,0,'manual']]
+      if(west){
+        assert.ok(order(s,'selectExit'))
+        inputs.push([0,'selectExit',null])
+      }
+      assert.ok(order(s,'survey','Visual'))
+      inputs.push([0,'survey','Visual'])
+      const raw=encodeBattle(s,inputs)
+      const brief=replacementBrief(s)
+      assert.equal(brief.mode,mode==='ocean207-2'?'Long patrol':'Open ocean')
+      assert.equal(brief.status,(west?'West':'East')+' exit selected · Report in 12s')
+      assert.match(brief.orders,/Manual helm .*Speed .*Depth/)
+      assert.deepEqual(replacementBrief(decodeBattle(raw).state),brief)
+      assert.equal(encodeBattle(s,inputs),raw)
+      labels.add(brief.mode+' '+brief.status)
+    }
+  }
+  assert.equal(labels.size,4)
+  assert.equal(replacementBrief(startEncounter(7,false,0,true,'ocean160')),null)
 })

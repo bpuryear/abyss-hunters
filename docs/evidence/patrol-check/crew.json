@@ -1,0 +1,95 @@
+{
+  "runs": [
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "title": "Sable · Norwegian Sea · 06:15 elapsed · 15:45 left\n\nOrders · 036° · Speed 0 kn · Depth 38 m\n\nEast exit selected · Report in 12s · Workshop 45s · Repair 60s · Stay stopped\n\nEast closes in 06:43 · Chart paused · Space to resume",
+      "lines": [
+        {
+          "id": "menuLocation",
+          "top": 275.203125,
+          "bottom": 301.640625,
+          "overflow": false
+        },
+        {
+          "id": "menuRecap",
+          "top": 301.640625,
+          "bottom": 327.890625,
+          "overflow": false
+        },
+        {
+          "id": "menuConditions",
+          "top": 332.34375,
+          "bottom": 353.875,
+          "overflow": false
+        },
+        {
+          "id": "menuHint",
+          "top": 358.328125,
+          "bottom": 379.859375,
+          "overflow": false
+        },
+        {
+          "id": "menuColumns",
+          "top": 403.0625,
+          "bottom": 613.296875,
+          "overflow": false
+        }
+      ],
+      "clock": "06:15 / 22:00",
+      "crew": "Crew 06:15 · 60 s left\n‹ Prev\nNext ›\nSupport\tFlooding\tSpent\tLeft\tState\nWorkshop\tDrive 0%\t0s\t45s\tReady\nQuarters\tHelm 0%\t0s\t15s\tReady\nStores\tTrim 0%\t0s\t30s\tReady\nOrder · Workshop next second",
+      "folded": "PAUSED · Battle restored · Report in 12s · Space to resume",
+      "recovered": "PAUSED · Recovered earlier battle save · Report in 12s · Space to resume"
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "title": "Sable · Norwegian Sea · 06:15 elapsed · 15:45 left\n\nOrders · 036° · Speed 0 kn · Depth 38 m\n\nEast exit selected · Report in 12s · Workshop 45s · Repair 60s · Stay stopped\n\nEast closes in 06:43 · Chart paused · Space to resume",
+      "lines": [
+        {
+          "id": "menuLocation",
+          "top": 343.15625,
+          "bottom": 376.203125,
+          "overflow": false
+        },
+        {
+          "id": "menuRecap",
+          "top": 376.203125,
+          "bottom": 409.015625,
+          "overflow": false
+        },
+        {
+          "id": "menuConditions",
+          "top": 414.578125,
+          "bottom": 441.515625,
+          "overflow": false
+        },
+        {
+          "id": "menuHint",
+          "top": 447.078125,
+          "bottom": 474.015625,
+          "overflow": false
+        },
+        {
+          "id": "menuColumns",
+          "top": 502.984375,
+          "bottom": 765.796875,
+          "overflow": false
+        }
+      ],
+      "clock": "06:15 / 22:00",
+      "crew": "Crew 06:15 · 60 s left\n‹ Prev\nNext ›\nSupport\tFlooding\tSpent\tLeft\tState\nWorkshop\tDrive 0%\t0s\t45s\tReady\nQuarters\tHelm 0%\t0s\t15s\tReady\nStores\tTrim 0%\t0s\t30s\tReady\nOrder · Workshop next second",
+      "folded": "PAUSED · Battle restored · Report in 12s · Space to resume",
+      "recovered": "PAUSED · Recovered earlier battle save · Report in 12s · Space to resume"
+    }
+  ],
+  "baseline": false,
+  "sha256": "0bd27ed066e7d9663cf22b1fa8adc70be91c23f4a36dc9df6623b16bbe7f8710",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "passed": true
+}

@@ -58,3 +58,12 @@ export function crewNotes(previous,frame,following){
   else if(job===-1&&following.status!=='Lost')notes.push('Paused '+workrooms[crew.active])
   return notes
 }
+
+// The last recorded second precedes any new order issued while paused.
+export function crewCaption(frame,state){
+  const active=state.battle?.support?.active
+  if(frame.time===state.time&&frame.crew&&active!=null&&active!==frame.crew.active){
+    return active<0?'Order · Pause support next second':'Order · '+workrooms[active]+' next second'
+  }
+  return '50% water holds work. Switching keeps time spent.'
+}

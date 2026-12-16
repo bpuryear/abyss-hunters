@@ -1,5 +1,5 @@
 import {comparePassages,passageMarkup,portTerms} from './passage-review.js'
-import {resumeBrief} from './resume-brief.js'
+import {resumeBrief,replacementBrief} from './resume-brief.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {startEncounter} from './planner.js'
@@ -180,6 +180,7 @@ test('booking removes both transfer forecasts while preserving the exit closure 
   issue(trip,'selectExit')
   assert.match(resumeBrief(s).status,/^West exit selected/)
   assert.match(resumeBrief(s).window,/East exit booked/)
+  assert.match(replacementBrief(s).status,/West exit selected .*East exit booked/)
 })
 
 test('a quiet port leaves both unbooked waits unchanged at the group arrival',()=>{

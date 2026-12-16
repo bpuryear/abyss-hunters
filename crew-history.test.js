@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {crewChanges,crewRows} from './crew-history.js'
+import {crewChanges,crewRows,crewCaption} from './crew-history.js'
 import {crewDrill,encodeBattle,decodeBattle,record} from './single-check.js'
 import {reviewFrame} from './review.js'
 import {step,order} from './sim.js'
@@ -84,4 +84,18 @@ test('The first dry tick below half full reopens the assigned room',()=>{
   const rows=crewRows({...trial.review[362].crew,rooms:[99,1,0]})
   assert.match(rows,/Drive 49%/)
   assert.match(rows,/Helm &lt;1%/)
+})
+
+test('Watch distinguishes orders saved on the current second from sampled crew work',()=>{
+  const trial=crewDrill()
+  const latest=trial.review.at(-1)
+  const normal=crewCaption(latest,trial.state)
+  assign(trial,'support',2)
+  const {state,review}=decodeBattle(encodeBattle(trial.state,trial.inputs))
+  assert.equal(crewCaption(review.at(-1),state),'Order · Stores next second')
+  assert.equal(crewCaption(review.at(-2),state),normal)
+  order(state,'support',-1)
+  assert.equal(crewCaption(review.at(-1),state),'Order · Pause support next second')
+  advance({state,review},184)
+  assert.equal(crewCaption(review.at(-1),state),normal)
 })
