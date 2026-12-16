@@ -75,7 +75,13 @@ export const norwegianPair=[
   hull('narvik','Narvik','Norway',96.6,11,'ship',1987,'Frigate'),
   hull('nordkapp','Nordkapp','Norway',105,14.6,'ship',1987,'Patrol')
 ]
-export const yardShips=[...waveThree,...waveFour,...auxiliaryDecks,...norwegianPair]
+export const atlanticStudies=[
+  hull('whidbey','Whidbey Island','US',185.8,25.6,'ship',1987,'Landing ship'),
+  hull('blackswan','Black Swan','UK',91.3,11.43,'ship',1943,'Sloop'),
+  hull('bogue','Bogue','US',151,21.2,'ship',1943,'Carrier'),
+  hull('u175','U-175','Germany',76.76,6.76,'sub',1943)
+]
+export const yardShips=[...waveThree,...waveFour,...auxiliaryDecks,...norwegianPair,...atlanticStudies]
 export const navalRegister=[
   hull('losangeles','Los Angeles','US',110,10,'sub'),
   hull('sturgeon','Sturgeon','US',89,9.7,'sub'),

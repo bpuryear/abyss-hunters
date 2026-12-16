@@ -2,13 +2,15 @@ import {gzipSync} from 'node:zlib'
 import {build} from 'esbuild'
 import {readFileSync as read,writeFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
-import {waveTwo,yardShips,navalRegister,norwegianPair} from '../../naval-register.js'
+import {waveTwo,navalRegister} from '../../naval-register.js'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
 const dir=(process.env.FLEET_MODELS||'../atlantic12/models')+'/'
 writeFileSync('register.json',JSON.stringify(navalRegister,null,2))
-const others=yardShips.filter(v=>!norwegianPair.includes(v))
-const order=[...norwegianPair,...others.filter(v=>v.kind==='ship'),...yardShips.filter(v=>v.kind==='sub'),
- ...waveTwo,...navalRegister.filter(v=>!waveTwo.includes(v)&&!yardShips.includes(v))]
+// Start each new study beside its visual comparison. Keep years contiguous
+// so filtering and the era headings agree even when a batch spans two eras.
+const pairs=['whidbey','newport','narvik','nordkapp','blackswan','river','bogue','u175','viic']
+const rank=v=>pairs.includes(v.model)?pairs.indexOf(v.model):pairs.length
+const order=[...navalRegister].sort((a,b)=>b.year-a.year||rank(a)-rank(b))
 if(order.length!==navalRegister.length||new Set(order.map(v=>v.model)).size!==order.length)throw Error('Incomplete or duplicate roster')
 const fleet=order.map(v=>{
  const {focus}=JSON.parse(read(dir+v.model+'.motion.json'))

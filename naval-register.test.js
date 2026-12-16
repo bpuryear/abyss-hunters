@@ -12,8 +12,8 @@ import {transitOrbit} from './scale.js'
 import {Vector3,Matrix4} from 'three'
 
 test('Coastal transit options do not replace the standard fleet',()=>{
-  assert.equal(new Set(navalRegister.map(v=>v.model)).size,98)
-  assert.deepEqual(regions.map(r=>navalRegister.filter(v=>v.year===r.year).length),[6,6,80,6])
+  assert.equal(new Set(navalRegister.map(v=>v.model)).size,102)
+  assert.deepEqual(regions.map(r=>navalRegister.filter(v=>v.year===r.year).length),[9,6,81,6])
   for(const key of ['','transit-constructor','transit-__proto__',null])assert.equal(crossingHull(key),undefined)
   const s=startEncounter(5,false,0,true,true)
   assert.equal(vesselFor(s.battle.c,'P6'),fleets[2][6])

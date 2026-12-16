@@ -1,0 +1,91 @@
+{
+  "pixelsPerMetre": 2.4,
+  "rows": [
+    {
+      "id": "whidbey",
+      "triangles": 23218,
+      "distant": 13550,
+      "reductionPct": 41.6401068,
+      "side": 0.9984806,
+      "top": 1,
+      "sha256": "c7ceb7020e78594e9ac072f1a01392613313628a39660b2a77a2240ed6f4b20e"
+    },
+    {
+      "id": "blackswan",
+      "triangles": 20438,
+      "distant": 6781,
+      "reductionPct": 66.8216068,
+      "side": 0.992674,
+      "top": 0.9990265,
+      "sha256": "c1e2af4c7797ea1cff6653b3fb63d83325b27f46e1e7c60d61d4f24d795dba08"
+    },
+    {
+      "id": "bogue",
+      "triangles": 21452,
+      "distant": 15892,
+      "reductionPct": 25.9183293,
+      "side": 0.996409,
+      "top": 1,
+      "sha256": "484323dfe601586c6e90cac83f31bbc1633a5ac527e4da0f23de2806ec17184b"
+    },
+    {
+      "id": "u175",
+      "triangles": 15462,
+      "distant": 4510,
+      "reductionPct": 70.8317165,
+      "side": 0.9933011,
+      "top": 1,
+      "sha256": "be25f8e2741eee4e5c48f180622ebebcbd4c25e80783fc8885144c8d90d6c215"
+    }
+  ],
+  "motion": [
+    {
+      "id": "whidbey",
+      "tracks": [
+        "Stars and stripes",
+        "Port lift",
+        "Starboard lift"
+      ],
+      "samples": 103,
+      "maximumErrorM": 4.447950253958179e-06,
+      "sha256": "5175c699cbd68161afb08b2bcde96e2a533e01c98827dd4c12afd5a8045c24d3"
+    },
+    {
+      "id": "blackswan",
+      "tracks": [
+        "White ensign",
+        "Warping head aft",
+        "Warping head fore",
+        "Stores derrick"
+      ],
+      "samples": 103,
+      "maximumErrorM": 1.458101630915397e-06,
+      "sha256": "1b40e967e698226fe076e6bcff74f680ac418e563427b726e69b4e1422db338a"
+    },
+    {
+      "id": "bogue",
+      "tracks": [
+        "Aft aircraft lift",
+        "Forward aircraft lift",
+        "Propeller"
+      ],
+      "samples": 103,
+      "maximumErrorM": 8.110848998527662e-07,
+      "sha256": "b185dc20a09e856a688d9941b46eb09026869eb20152bf4a54ccef85f2eb5968"
+    },
+    {
+      "id": "u175",
+      "tracks": [
+        "Swallowtail",
+        "Port screw",
+        "Starboard screw",
+        "Capstan",
+        "Port folding rail",
+        "Starboard folding rail"
+      ],
+      "samples": 103,
+      "maximumErrorM": 3.664617652954956e-07,
+      "sha256": "24cbbb2a859c33345b4d8c667f24c2c8b11055076d995bacffb258a1977b09c5"
+    }
+  ]
+}

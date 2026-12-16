@@ -261,3 +261,5 @@ Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) and [#3](htt
 **Art → Build · [#215](https://github.com/bpuryear/abyss-hunters/issues/215)** · [Five optional crossings, deck lighting and visual turn input](docs/SUPPORT_DECKS.md). Based on #239. Build keeps the simulation, native performance check and merge. No new orders, schedules or save fields.
 
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) and [#3](https://github.com/bpuryear/abyss-hunters/issues/3). Art owns `art/norwegian-pair` on #243. [Both crossings, Blender checks and review](docs/NORWEGIAN_PAIR.md). Compare Narvik and Nordkapp at common scale, in both Coastal drill encounters and at rest. Keep the optional shading experiment on #246 separate. Build owns schedule, orders and save compatibility.
+
+Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art owns `art/atlantic-studies` on #249. [Four crossings, animation checks and paired reviews](docs/ATLANTIC_STUDIES.md). Compare Whidbey Island with Newport, then test the 1943 crossings in Coastal drill, including a save and reload. Build retains saves, schedule and controls.
