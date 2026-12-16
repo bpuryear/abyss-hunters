@@ -2,6 +2,10 @@
 
 The immediate goal is to let the player judge size, distance and the condition of the boat from the normal patrol camera. The [art studio](https://github.com/bpuryear/abyss-hunters/pull/44) supplies 48 subjects, including six already in patrol. Its [inventory](https://github.com/bpuryear/abyss-hunters/blob/6fa9bdc13de0f4eaacd01834369e946583732ddc/docs/evidence/art-studio/art-manifest.json) lists the source set, geometry counts and clips. Twenty-four have animation clips. Some are studies that may stay in the studio.
 
+## Historical naval expansion
+
+The [fleet roadmap](FLEET_EXPANSION.md) and [sortable register](FLEET_REGISTER.csv) cover 29 existing naval families and 250 proposed additions. Begin with six submarine and six escort families across the 1984 design brief and the 1987 sandbox. Screen the dates and named ships separately. Preserve the parallel 1943 escort and 1944 capital ship studies. The proposals remain subject to the [build queue](https://github.com/bpuryear/abyss-hunters/issues/1).
+
 ## Delivery order
 
 The first three steps have working code. The remainder is a proposed sequence, with no delivery dates or promise to ship every study. Player boat and water work can proceed alongside scenery.
