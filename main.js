@@ -59,7 +59,7 @@ function order(state,key,value){
   if(['guide','heading','divert','selectExit'].includes(key))plotting=false
   return accepted
 }
-import {recentHoldLoss,returnState,outcomeLine,reviewFrame,singleTitle,reviewMarkup,setupReview} from './review.js'
+import {closingPatch,recentPatchExpiry,recentHoldLoss,returnState,outcomeLine,reviewFrame,singleTitle,reviewMarkup,setupReview} from './review.js'
 import {bergenNear,transitConflict} from './traffic.js'
 import {planView} from './interior-plan.js'
 import {suspended,floodRisk,supportState,workrooms} from './support.js'
@@ -1365,7 +1365,7 @@ function refresh(){
     // Expiry can hide both decisions during a live tick. Capture focus
     // before the browser drops it, without interrupting another station.
     const choice=shell&&$('crewCall').contains(document.activeElement)?document.activeElement:null
-    const prompt=s.single?updateCrew(s,projection,$,act):null
+    const prompt=s.single?updateCrew(s,projection,$,act,shell&&recentPatchExpiry(s,review)):null
     if(choice&&(!prompt||choice.disabled)){
       const fallback=$('patrolDesk').hidden?$('stationsToggle'):$('deskClose')
       fallback.focus()
@@ -3411,9 +3411,10 @@ function tick(){
     recentCourse.push({x,y,heading,depth,speed,time})
     if(recentCourse.length>38)recentCourse.shift()
   }
+  const patchExpiry=closingPatch(s)
   step(s)
   processCrew()
-  if(s.single)review.push(reviewFrame(s))
+  if(s.single)review.push(reviewFrame(s,patchExpiry))
   render?.sample(s)
   breaches.sample(s)
   if(s.battle?.cue)sound.cue(s.battle.cue)

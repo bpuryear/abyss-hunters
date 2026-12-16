@@ -1,0 +1,98 @@
+{
+  "baseline": true,
+  "browser": "156.0.8078.79",
+  "sha256": "8399e82c4dfab6109aeb66e28222d941b7d6d3c3dbdeeaaff5e9852ce26f79fb",
+  "viewport": {
+    "width": 960,
+    "height": 600
+  },
+  "scale": 120,
+  "runs": [
+    {
+      "choice": "timeout",
+      "paused": {
+        "time": "03:16",
+        "paused": true,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "crew": null,
+        "chart": "Hunt Petrel\nPatrol ends 05:30\nStations\nExterior\nWatch [K]\n03:16\nEast exit · ETA 05:10\n1×\nWater 23% rising · Breach fatal\nHeading\n036°\nManual helm\nSpeed\n5 kn\nOrder 9 kn\nDrive max 5 kn\nDepth\n38 m"
+      },
+      "raw": "[1,1,196,[[0,\"plan\",0],[179,\"support\",0]],1195179062]",
+      "restored": {
+        "time": "03:16",
+        "paused": true,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "crew": null,
+        "chart": "Hunt Petrel\nPatrol ends 05:30\nStations\nExterior\nWatch [K]\n03:16\nEast exit · ETA 05:10\n1×\nWater 23% rising · Breach fatal\nHeading\n036°\nManual helm\nSpeed\n5 kn\nOrder 9 kn\nDrive max 5 kn\nDepth\n38 m"
+      },
+      "count": "No matches",
+      "rows": []
+    },
+    {
+      "choice": "declinePatch",
+      "paused": {
+        "time": "03:16",
+        "paused": true,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "crew": null,
+        "chart": "Hunt Petrel\nPatrol ends 05:30\nStations\nExterior\nWatch [K]\n03:16\nEast exit · ETA 05:10\n1×\nWater 23% rising · Breach fatal\nHeading\n036°\nManual helm\nSpeed\n5 kn\nOrder 9 kn\nDrive max 5 kn\nDepth\n38 m"
+      },
+      "raw": "[1,1,196,[[0,\"plan\",0],[179,\"support\",0],[183,\"declinePatch\",null]],3940249105]",
+      "restored": {
+        "time": "03:16",
+        "paused": true,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "crew": null,
+        "chart": "Hunt Petrel\nPatrol ends 05:30\nStations\nExterior\nWatch [K]\n03:16\nEast exit · ETA 05:10\n1×\nWater 23% rising · Breach fatal\nHeading\n036°\nManual helm\nSpeed\n5 kn\nOrder 9 kn\nDrive max 5 kn\nDepth\n38 m"
+      },
+      "count": "No matches",
+      "rows": []
+    },
+    {
+      "choice": "patch",
+      "paused": {
+        "time": "03:16",
+        "paused": true,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "crew": "Drive patch · 17s\n4 kn limit · pumps off · ordered 9 kn\nEntry 05:16",
+        "chart": "Hunt Petrel\nPatrol ends 05:30\nStations\nExterior\nWatch [K]\n03:16\nEast exit · ETA 05:16\n1×\nWater 23% rising · Breach fatal\nDrive patch · 17s\n4 kn limit · pumps off · ordered 9 kn\nEntry 05:16\nHeading\n036°\nManual helm\nSpeed\n4 kn\nOrder 9 kn\nPatch max 4 kn\nDepth\n38 m"
+      },
+      "raw": "[1,1,196,[[0,\"plan\",0],[179,\"support\",0],[183,\"patch\",null]],946271793]",
+      "restored": {
+        "time": "03:16",
+        "paused": true,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "crew": "Drive patch · 17s\n4 kn limit · pumps off · ordered 9 kn\nEntry 05:16",
+        "chart": "Hunt Petrel\nPatrol ends 05:30\nStations\nExterior\nWatch [K]\n03:16\nEast exit · ETA 05:16\n1×\nWater 23% rising · Breach fatal\nDrive patch · 17s\n4 kn limit · pumps off · ordered 9 kn\nEntry 05:16\nHeading\n036°\nManual helm\nSpeed\n4 kn\nOrder 9 kn\nPatch max 4 kn\nDepth\n38 m"
+      },
+      "count": "No matches",
+      "rows": []
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

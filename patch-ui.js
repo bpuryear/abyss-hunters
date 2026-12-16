@@ -15,11 +15,17 @@ function entryEstimate(s,projection,offer){
   return 'Entry · Skip '+current+' / Patch '+patched
 }
 
-export function updateCrew(s,projection,$,act){
+export function updateCrew(s,projection,$,act,expiry){
   const p=s.battle.patch,offer=patchOffer(s)
-  const show=offer||p?.remaining||s.time-p?.finished<6
+  const show=offer||p?.remaining||s.time-p?.finished<6||expiry
   $('crewCall').hidden=!show
   if(!show)return
+  if(expiry&&!offer&&!p){
+    act('patch').hidden=act('declinePatch').hidden=true
+    $('crewTask').textContent=expiry
+    $('crewCost').textContent=$('crewETA').textContent=''
+    return
+  }
   const key=offer?.key??p.key
   const name=key[0].toUpperCase()+key.slice(1)
   act('patch').hidden=act('declinePatch').hidden=!offer

@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {crewChanges,crewRows,crewCaption} from './crew-history.js'
 import {crewDrill,encodeBattle,decodeBattle,record} from './single-check.js'
-import {reviewFrame} from './review.js'
+import {closingPatch,reviewFrame} from './review.js'
 import {step,order} from './sim.js'
 import {respond} from './combat-watch.js'
 import {damageSheet} from './damage-sheet.js'
@@ -11,9 +11,10 @@ import {supportReadout} from './support-readout.js'
 function advance({state:s,review},end){
   while(s.time<end){
     assert.ok(!s.result)
+    const expiry=closingPatch(s)
     step(s)
     respond(s)
-    review.push(reviewFrame(s))
+    review.push(reviewFrame(s,expiry))
   }
 }
 function assign({state:s,inputs},key,value=null){

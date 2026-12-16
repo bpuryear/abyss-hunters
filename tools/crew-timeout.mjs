@@ -44,7 +44,7 @@ async function check(open,target,tools=false){
         focus:focus.dataset.act||focus.id||focus.tagName,
         hit:focus.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)),
         visible:focus.matches(':focus-visible'),outline:getComputedStyle(focus).outline,
-        offer:q('#crewCall:not([hidden]) #crewTask')?.innerText??null,
+        offer:q('#crewCall button').checkVisibility()?q('#crewTask').innerText:null,
         orders:['heading','speed','depth'].map(id=>+q('#'+id).value),
         saves:[Object.entries(localStorage).filter(([k])=>k!=='options'),Object.entries(sessionStorage)]}
     })

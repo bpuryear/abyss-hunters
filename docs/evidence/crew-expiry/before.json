@@ -1,0 +1,213 @@
+{
+  "baseline": true,
+  "sha256": "8399e82c4dfab6109aeb66e28222d941b7d6d3c3dbdeeaaff5e9852ce26f79fb",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "view": "chart",
+      "width": 960,
+      "height": 600,
+      "scale": 120,
+      "start": {
+        "time": "03:03",
+        "paused": true,
+        "exterior": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "message": "Drive · Decide in 12s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "task": "Drive · Decide in 12s",
+        "buttons": [
+          "patch",
+          "declinePatch"
+        ],
+        "warning": "PAUSED · Drive flooding · Reopen Workshop or reassign support"
+      },
+      "last": {
+        "time": "03:14",
+        "paused": false,
+        "exterior": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "message": "Drive · Decide in 1s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "task": "Drive · Decide in 1s",
+        "buttons": [
+          "patch",
+          "declinePatch"
+        ],
+        "warning": "Water 22% rising · Breach fatal"
+      },
+      "expired": {
+        "time": "03:15",
+        "paused": false,
+        "exterior": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "message": "",
+        "task": "",
+        "buttons": [],
+        "warning": "Water 23% rising · Breach fatal"
+      },
+      "receipt": {
+        "time": "03:20",
+        "paused": false,
+        "exterior": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "message": "",
+        "task": "",
+        "buttons": [],
+        "warning": "Water 25% rising · Breach fatal"
+      },
+      "clear": {
+        "time": "03:21",
+        "paused": false,
+        "exterior": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "message": "",
+        "task": "",
+        "buttons": [],
+        "warning": "Water 26% rising · Breach fatal"
+      },
+      "matches": [],
+      "live": {
+        "time": "03:22",
+        "paused": false,
+        "exterior": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "message": "",
+        "task": "",
+        "buttons": [],
+        "warning": "Water 26% rising · Breach fatal"
+      },
+      "storageUnchanged": true
+    },
+    {
+      "view": "exterior",
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "start": {
+        "time": "03:03",
+        "paused": true,
+        "exterior": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "message": "Drive · Decide in 12s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "task": "Drive · Decide in 12s",
+        "buttons": [
+          "patch",
+          "declinePatch"
+        ],
+        "warning": "PAUSED · Drive flooding · Reopen Workshop or reassign support"
+      },
+      "last": {
+        "time": "03:14",
+        "paused": false,
+        "exterior": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "message": "Drive · Decide in 1s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+        "task": "Drive · Decide in 1s",
+        "buttons": [
+          "patch",
+          "declinePatch"
+        ],
+        "warning": "Water 22% rising · Breach fatal"
+      },
+      "expired": {
+        "time": "03:15",
+        "paused": false,
+        "exterior": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "message": "",
+        "task": "",
+        "buttons": [],
+        "warning": "Water 23% rising · Breach fatal"
+      },
+      "receipt": {
+        "time": "03:20",
+        "paused": false,
+        "exterior": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "message": "",
+        "task": "",
+        "buttons": [],
+        "warning": "Water 25% rising · Breach fatal"
+      },
+      "clear": {
+        "time": "03:21",
+        "paused": false,
+        "exterior": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "message": "",
+        "task": "",
+        "buttons": [],
+        "warning": "Water 26% rising · Breach fatal"
+      },
+      "matches": [],
+      "live": {
+        "time": "03:22",
+        "paused": false,
+        "exterior": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "message": "",
+        "task": "",
+        "buttons": [],
+        "warning": "Water 26% rising · Breach fatal"
+      },
+      "storageUnchanged": true
+    }
+  ],
+  "errors": [],
+  "losses": [
+    "chart 03:15 missing receipt",
+    "chart 03:20 missing receipt",
+    "chart Watch matches: 0",
+    "exterior 03:15 missing receipt",
+    "exterior 03:20 missing receipt",
+    "exterior Watch matches: 0"
+  ],
+  "passed": false
+}
