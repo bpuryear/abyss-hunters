@@ -11,8 +11,8 @@ function patrol(){
   const update=pod(scene,sunPosition)
   const [mesh]=scene.children
   assert.equal(mesh.material.uniforms.sunPosition.value,sunPosition)
-  function view(t=20,x=0,y=0,heading=0,water=50,bottom=200){
-    update(x,y,heading,water,camera,t,{elevation:()=>-bottom},[],1)
+  function view(t=20,x=0,y=0,heading=0,water=50,bottom=200,hullY=0){
+    update(x,y,heading,water,camera,t,{elevation:()=>-bottom},[],1,hullY)
     return Array.from({length:mesh.count},(_,i)=>new T.Vector3().fromArray(mesh.instanceMatrix.array,16*i+12))
   }
   return {mesh,camera,view,update}
@@ -60,4 +60,20 @@ test('one bounded pod draw respects camera, hull, surface and bed',()=>{
   view()
   update.hide()
   assert.equal(mesh.visible,false)
+})
+
+test('pod clearance follows the displayed hull height',()=>{
+  const {camera,view}=patrol()
+  camera.position.set(22,10,-18)
+  camera.lookAt(0,5,0)
+  let observed=0
+  for(const hullY of [-5,5]){
+    for(let i=0;i<300;i++){
+      for(const p of view(i,i*12,i*7,.03*i,45,100,hullY)){
+        observed++
+        assert.ok(Math.hypot(p.x,p.y-hullY,Math.max(0,Math.abs(p.z)-52))>11)
+      }
+    }
+  }
+  assert.ok(observed>100)
 })

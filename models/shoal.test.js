@@ -9,8 +9,8 @@ function orbit(){
   camera.lookAt(0,0,0)
   const update=shoal(scene)
   const [fish]=scene.children
-  function view(t=0,x=0,y=0,heading=0,water=65,bottom=200){
-    update(x,y,heading,water,camera,t,{elevation:()=>-bottom},[],1)
+  function view(t=0,x=0,y=0,heading=0,water=65,bottom=200,hullY=0){
+    update(x,y,heading,water,camera,t,{elevation:()=>-bottom},[],1,hullY)
     return Array.from({length:fish.count},(_,i)=>new T.Vector3().fromArray(fish.instanceMatrix.array,16*i+12))
   }
   return {camera,fish,view,update}
@@ -77,4 +77,20 @@ test('a small translation in a crowded wide view retains fully visible fish',()=
     assert.ok(after.some(q=>q.distanceTo(p)<.001),'lost a fully visible fish')
   }
   assert.ok(after.length>120)
+})
+
+test('shoal clearance follows the displayed hull height',()=>{
+  const {camera,view}=orbit()
+  camera.position.set(22,10,-18)
+  camera.lookAt(0,5,0)
+  let observed=0
+  for(const hullY of [-5,5]){
+    for(let i=0;i<300;i++){
+      for(const p of view(i,i*12,i*7,.03*i,45,100,hullY)){
+        observed++
+        assert.ok(Math.hypot(p.x,p.y-hullY,Math.max(0,Math.abs(p.z)-52))>10)
+      }
+    }
+  }
+  assert.ok(observed>100)
 })
