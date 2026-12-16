@@ -1,0 +1,93 @@
+// BUILD=dist/Abyss.html OUT=results/zoom node tools/zoom.mjs
+import {pacificStudies} from '../naval-register.js'
+import {chromium} from 'playwright-core'
+import {readFile,mkdir} from 'node:fs/promises'
+import assert from 'node:assert/strict'
+
+const body=await readFile(process.env.BUILD||'dist/Abyss.html')
+const out=process.env.OUT||'results/zoom'
+await mkdir(out,{recursive:true})
+const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
+ args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
+try{
+ for(const {model:id,length} of pacificStudies){
+  // A tall window lets all three subjects cross 650 m within the wheel limits.
+  const page=await browser.newPage({viewport:{width:960,height:length<140?1450:900},offline:true})
+  page.setDefaultTimeout(90000)
+  const errors=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
+  const url='http://localhost/Abyss.html'
+  await page.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
+  await page.addInitScript(()=>{
+    const events=window.__THREE_DEVTOOLS__=new EventTarget()
+    events.addEventListener('observe',({detail:renderer})=>{
+      if(!renderer.isWebGLRenderer||renderer.domElement.id!=='sea')return
+      // Record only hull meshes actually submitted to the renderer.
+      const draw=renderer.renderBufferDirect
+      renderer.renderBufferDirect=function(camera,scene,g,material,object){
+        const root=object.parent
+        const result=draw.apply(this,arguments)
+        if(root?.userData.detail&&root.children[0]===object){
+          const box=g.boundingBox
+          window.hullSample={frame:renderer.info.render.frame,geometry:g.id,
+            length:box.max.z-box.min.z,distance:root.position.distanceTo(camera.position),
+            start:g.drawRange.start,count:g.drawRange.count,total:g.index.count}
+        }
+        return result
+      }
+    })
+  })
+  const time=new Date('2026-01-01')
+  await page.clock.install({time})
+  await page.clock.pauseAt(new Date(+time+20000))
+  await page.goto(url)
+  await page.click('#newPatrol')
+  await page.click('[data-act=planner]')
+  await page.click('[data-mission=drill]')
+  await page.selectOption('#transitHull','transit-'+id)
+  await page.click('#advancedPlan')
+  await page.fill('#encounterNumber','5')
+  await page.click('#advancedPlan')
+  await page.click('[data-act=launchPlan]')
+  await page.clock.fastForward(100)
+  await page.locator('[data-act=pause]:visible').click()
+  await page.click('#stationsToggle')
+  await page.getByText('Contacts',{exact:true}).last().click()
+  const row=page.locator('#unitList [data-unit]').filter({hasText:/Transit/i})
+  assert.ok((await row.innerText()).toLowerCase().includes(id))
+  await row.click()
+  if(await page.isVisible('#patrolDesk'))await page.click('#deskClose')
+  await page.clock.fastForward(2000)
+  await page.keyboard.press('p')
+  await page.selectOption('#orbit','beam')
+  const samples=[]
+  for(const [tag,deltaY] of [['near',0],['far',1500],['return',-Math.log(224/122)*1000]]){
+    await page.evaluate(()=>{window.hullSample=null})
+    if(deltaY)await page.locator('#sea').dispatchEvent('wheel',{deltaY})
+    await page.mouse.move(2,2)
+    await page.clock.fastForward(2200)
+    const sample=await page.evaluate(()=>window.hullSample)
+    console.log(JSON.stringify({id,tag,...sample}))
+    await page.screenshot({path:out+'/'+id+'-'+tag+'.jpg',quality:90})
+    samples.push(sample)
+  }
+  assert.deepEqual(errors,[])
+  const [near,far,back]=samples
+  for(const s of samples){
+    assert.ok(s, id+" missing hull draw")
+    assert.ok(Math.abs(s.length-length)<3)
+    assert.equal(s.geometry,near.geometry)
+    assert.equal(s.total,near.total)
+    assert.equal(s.start,0)
+    assert.equal(s.count%3,0)
+  }
+  assert.ok(near.frame<far.frame&&far.frame<back.frame)
+  assert.ok(near.distance<650&&far.distance>650)
+  assert.ok(Math.abs(back.distance-near.distance)<0.1)
+  assert.equal(near.count,near.total)
+  assert.ok(far.count>0&&far.count<near.count)
+  assert.equal(back.count,near.count)
+  await page.close()
+ }
+}finally{await browser.close()}

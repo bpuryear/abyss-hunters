@@ -1,0 +1,68 @@
+{
+  "pixelsPerMetre": 2.4,
+  "rows": [
+    {
+      "id": "fletcher",
+      "triangles": 22708,
+      "distant": 11425,
+      "reductionPct": 49.6873349,
+      "side": 0.9947076,
+      "top": 1,
+      "sha256": "abfb31af5006a4c3893c99acd0cb0e963d03dc520b18a0bca75490086e7236f9"
+    },
+    {
+      "id": "enterprise",
+      "triangles": 28972,
+      "distant": 22570,
+      "reductionPct": 22.0971973,
+      "side": 0.9978848,
+      "top": 1,
+      "sha256": "e482687b76bb758a0a6f48784d6d3ab182c96189f8959c9c575e5f3979c623b8"
+    },
+    {
+      "id": "yamato",
+      "triangles": 29566,
+      "distant": 21048,
+      "reductionPct": 28.8101197,
+      "side": 0.9994571,
+      "top": 0.9998603,
+      "sha256": "5b40798ddbf801b9056aad78ef6c3f39b9e6c9633c8ad83175931f3a3789d77c"
+    }
+  ],
+  "motion": [
+    {
+      "id": "fletcher",
+      "tracks": [
+        "Gig on travelling falls",
+        "Capstan 45",
+        "Capstan -51",
+        "Ensign"
+      ],
+      "samples": 103,
+      "maximumErrorM": 4.1511750736330914e-07,
+      "sha256": "c0fd6270894ba87bd9a50eadf4b602e7ab3cdbdf1cb7f28bbb5c095ce0c8c55c"
+    },
+    {
+      "id": "enterprise",
+      "tracks": [
+        "Aft propeller",
+        "Forward propeller",
+        "Hangar lift"
+      ],
+      "samples": 103,
+      "maximumErrorM": 1.0084659473883222e-06,
+      "sha256": "3ac1e9701738ccdbb972ac94e7d24a2d6080692752808dd425ccc83b5a061998"
+    },
+    {
+      "id": "yamato",
+      "tracks": [
+        "Floatplane propeller",
+        "Launch cradle",
+        "Crane and canvas sling"
+      ],
+      "samples": 103,
+      "maximumErrorM": 3.814697265625e-06,
+      "sha256": "ad4015752e6f1690817c673057048058b2ae964365d32d27a1745e834422e683"
+    }
+  ]
+}

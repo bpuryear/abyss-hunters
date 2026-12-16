@@ -1,0 +1,101 @@
+[
+  {
+    "id": "fletcher",
+    "tag": "near",
+    "frame": 5,
+    "geometry": 973,
+    "length": 114.83528900146484,
+    "distance": 477.7613291884459,
+    "start": 0,
+    "count": 68124,
+    "total": 68124
+  },
+  {
+    "id": "fletcher",
+    "tag": "far",
+    "frame": 6,
+    "geometry": 973,
+    "length": 114.83528900146484,
+    "distance": 877.0869261538716,
+    "start": 0,
+    "count": 34275,
+    "total": 68124
+  },
+  {
+    "id": "fletcher",
+    "tag": "return",
+    "frame": 7,
+    "geometry": 973,
+    "length": 114.83528900146484,
+    "distance": 477.7613291884457,
+    "start": 0,
+    "count": 68124,
+    "total": 68124
+  },
+  {
+    "id": "enterprise",
+    "tag": "near",
+    "frame": 5,
+    "geometry": 973,
+    "length": 251.43181610107422,
+    "distance": 523.6355934903098,
+    "start": 0,
+    "count": 86916,
+    "total": 86916
+  },
+  {
+    "id": "enterprise",
+    "tag": "far",
+    "frame": 6,
+    "geometry": 973,
+    "length": 251.43181610107422,
+    "distance": 961.2979807696548,
+    "start": 0,
+    "count": 67710,
+    "total": 86916
+  },
+  {
+    "id": "enterprise",
+    "tag": "return",
+    "frame": 7,
+    "geometry": 973,
+    "length": 251.43181610107422,
+    "distance": 523.6355934903098,
+    "start": 0,
+    "count": 86916,
+    "total": 86916
+  },
+  {
+    "id": "yamato",
+    "tag": "near",
+    "frame": 5,
+    "geometry": 973,
+    "length": 263.1678009033203,
+    "distance": 547.7901828565108,
+    "start": 0,
+    "count": 88698,
+    "total": 88698
+  },
+  {
+    "id": "yamato",
+    "tag": "far",
+    "frame": 6,
+    "geometry": 973,
+    "length": 263.1678009033203,
+    "distance": 1005.647448929133,
+    "start": 0,
+    "count": 63144,
+    "total": 88698
+  },
+  {
+    "id": "yamato",
+    "tag": "return",
+    "frame": 7,
+    "geometry": 973,
+    "length": 263.1678009033203,
+    "distance": 547.7901828565108,
+    "start": 0,
+    "count": 88698,
+    "total": 88698
+  }
+]
