@@ -10,7 +10,8 @@ const orientations={mount:[1000,365,-245],lamp:[630,460,-860],quarter:[900,390,-
 // Frame the close-up past foreground lamps and flagpoles, and above railings.
 const lampYaw={bremen:-.35,fletcher:1.24,adams:1.9,nordkapp:-.35,suffren:-1.12}
 const mountYaw={skram:2.69,hamburg:2.48,juel:2.54,iroquois:2.08,annapolis:-1.06,stlaurent:-1.37,restigouche:-2.66,enterprise:.35,suffren:1.24,kortenaer:1.24,nimitz:-1.22,forrestal:.65,kittyhawk:.65,kiev:.65,kashin:-1.22}
-const detailSize={restigouche:3.9,protecteur:6.4,zwaardvis:6.35,
+const detailSize={daphne:2.75,agosta:2.35,rubis:1.7,redoutable:3.4,
+ restigouche:3.9,protecteur:6.4,zwaardvis:6.35,
  skram:5.1,juel:4.55,wielingen:4.05,hamburg:6.4,zuiderkruis:8.25}
 const raisedMountView=new Set(['longbeach','leander','type21','type42','casablanca'])
 let primary=0,secondary=1,pair=false,pose='quarter',renderer,controls,w,h,token=0
@@ -39,7 +40,7 @@ async function load(v){
  const box=new T.Box3().setFromObject(m,true)
  const hull=m.getObjectByName(v.model)
  // glTF may reuse hull paint on moving parts. Only the deck receives local shading.
- if(v.kind==='ship')hull.material=hull.material.clone()
+ if(v.kind==='ship'||v.model==='agosta'||v.model==='redoutable')hull.material=hull.material.clone()
  const shadow=loadShadow(v.model,hull,m.children)
  const smoke=installFunnels(m,v.model)
  const lamps=installLamps(m,v.model,hull)
@@ -235,6 +236,8 @@ function render(){
    const {center}=model.userData[pose]
    model.rotation.y=center.x<0?Math.PI:0
    if(pose==='detail'&&['kortenaer','stlaurent'].includes(fleet[id].model))model.rotation.y+=1.43
+   if(pose==='detail'&&fleet[id].model==='redoutable')model.rotation.y+=.97
+   if(pose==='detail'&&fleet[id].model==='rubis')model.rotation.y+=.48
    if(pose==='lamp')model.rotation.y+=lampYaw[fleet[id].model]??0
    if(pose==='mount')model.rotation.y+=mountYaw[fleet[id].model]??0
    model.position.copy(center).negate().applyEuler(model.rotation)

@@ -1,0 +1,91 @@
+{
+  "pixelsPerMetre": 2.4,
+  "motion": [
+    {
+      "id": "daphne",
+      "tracks": [
+        "Tricolore",
+        "After fender",
+        "Waist fender",
+        "Bow fender"
+      ],
+      "samples": 103,
+      "maximumErrorM": 3.934975807662348e-07,
+      "sha256": "eeae1a0c90203eb65f537cc800d7345d56de9e3e44f7a88e291d8519730906f9"
+    },
+    {
+      "id": "agosta",
+      "tracks": [
+        "Pavillon national",
+        "Sail loft trolley",
+        "Quay roller 14.29",
+        "Quay roller 14.98",
+        "Landing barrier"
+      ],
+      "samples": 103,
+      "maximumErrorM": 1.0619059793083167e-06,
+      "sha256": "19b373cb9d3b0564f9a32ea31c7f1f8f2b68a4ee28df97815d324818a4e77142"
+    },
+    {
+      "id": "rubis",
+      "tracks": [
+        "Tricolore",
+        "Wave",
+        "Outstretched sleeve",
+        "Looking along the quay"
+      ],
+      "samples": 103,
+      "maximumErrorM": 3.241459657553372e-07,
+      "sha256": "5fbb067cebfe1a69524da99c490070f57a96be06cd325d05225d99af833de784"
+    },
+    {
+      "id": "redoutable",
+      "tracks": [
+        "Brest colours",
+        "Quayside stores derrick",
+        "Signal from the deck"
+      ],
+      "samples": 103,
+      "maximumErrorM": 1.1135386058421354e-06,
+      "sha256": "3dcb6a6b49aab462eec908a2bfa8f15086cb2cbd957dcc742e93fee27aa81978"
+    }
+  ],
+  "hulls": [
+    {
+      "id": "daphne",
+      "triangles": 27792,
+      "distant": 12680,
+      "reductionPct": 54.3753598,
+      "side": 0.9926867,
+      "top": 1,
+      "sha256": "6514e4377def8ab49562bee571175dd2ed827ef7c908c95da8ecf7e60485b227"
+    },
+    {
+      "id": "agosta",
+      "triangles": 22464,
+      "distant": 11080,
+      "reductionPct": 50.6766382,
+      "side": 0.996095,
+      "top": 1,
+      "sha256": "8251866b55f2bdee28eb4d32cd9f3c42e1f532ba8b168e3bc37a449d225b8263"
+    },
+    {
+      "id": "rubis",
+      "triangles": 27352,
+      "distant": 12036,
+      "reductionPct": 55.9959052,
+      "side": 0.9944954,
+      "top": 0.9992801,
+      "sha256": "26ebf74cbc10556c330b2dfdd98b9c489b85ecda88417421f9e52d244ac26198"
+    },
+    {
+      "id": "redoutable",
+      "triangles": 28867,
+      "distant": 15300,
+      "reductionPct": 46.9983026,
+      "side": 0.9972927,
+      "top": 0.9994576,
+      "sha256": "da10caceb9c3df52e3ce65c72e76de2e2fbca9500bcbd1f1e111a9aa3348d486"
+    }
+  ]
+}

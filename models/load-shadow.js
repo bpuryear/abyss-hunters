@@ -1,8 +1,10 @@
 import {Vector3,Vector4} from 'three'
 
-// Deck elevation, half-width, half-length, maximum darkening, local Z offset.
+// Deck elevation, half-width, half-length, maximum darkening, local Z offset, optional local X offset.
 // These numbers describe the underside of a load in the exported Y-up rig.
 const loads={
+  agosta:['Sail loft trolley',2.035,.53,.53,.9,0],
+  redoutable:['Quayside stores derrick',3.25,.65,.5,.56,0,2.71],
   protecteur:['Waist travelling stores',7,1.61,1.19,.44,0],
   stlaurent:['Canvas stores cart',7,1.31,1.66,.76,0],
   tromp:['Stores crane and drum pallet',5,1.13,1.13,.66,-5],
@@ -14,7 +16,7 @@ const loads={
 // The source is a rigid bone in the game and a glTF node in the viewer.
 export function loadShadow(id,hull,parts){
   if(!Object.hasOwn(loads,id))return
-  const [label,height,w,h,dark,z]=loads[id]
+  const [label,height,w,h,dark,z,x=0]=loads[id]
   const source=parts.find(o=>(o.userData.fitting??o.name)===label)
   if(!source)throw Error(id+' missing deck animation '+label)
   const material=hull.material
@@ -23,7 +25,7 @@ export function loadShadow(id,hull,parts){
   const center=new Vector3()
   function sample(){
     const q=source.quaternion
-    center.set(0,0,z).applyQuaternion(q).add(source.position)
+    center.set(x,0,z).applyQuaternion(q).add(source.position)
     // Local +X in the deck plane. Both animated transforms are rigid.
     pose.set(center.x,center.z,1-2*q.y*q.y,-2*q.w*q.y)
   }
