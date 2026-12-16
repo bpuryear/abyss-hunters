@@ -1,0 +1,293 @@
+{
+  "baseline": false,
+  "runs": [
+    {
+      "name": "regular-1152",
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "raw": "[95,7,160,[[0,\"ocean199-2\",0,\"manual\"],[159,\"survey\",\"Visual\"]],2159886578]",
+      "before": [
+        "36",
+        "9",
+        "38",
+        "02:40 / 22:00"
+      ],
+      "layout": {
+        "heading": true,
+        "text": "Compare exits\nPaused 02:40 → Limit 22:00\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:00 or Fjord’s arrival, whichever comes first.\nBoth waits become fixed. Arrival may vary. You can switch exits.\n\nCurrent orders reach neither exit by 22:00.\n\nEast exit\n5.60 km\n\nTraffic 13:30–15:04\n\nWest exit\n7.37 km\n\nNo traffic\n\nConvoy timing uncertain\n\nUnbooked waits swap if Fjord arrives alone before your wait begins.\n\nStripes mark traffic. After the objective, stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nEsc keeps paused\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+        "scroll": 0,
+        "overflowX": 0,
+        "overflowY": 0,
+        "table": {
+          "x": 819,
+          "y": 119,
+          "width": 318,
+          "height": 83.671875,
+          "fits": true,
+          "clear": true,
+          "rows": [
+            "East · selected\t210 s\t90 s",
+            "West\t12 s\t210 s"
+          ]
+        },
+        "footer": {
+          "x": 819,
+          "y": 582.09375,
+          "width": 318,
+          "height": 78.59375,
+          "fits": true,
+          "clear": true
+        },
+        "buttons": [
+          {
+            "action": "close",
+            "label": "Keep East exit",
+            "x": 819,
+            "y": 608.09375,
+            "width": 100.65625,
+            "height": 49.59375,
+            "fits": true,
+            "clear": true
+          },
+          {
+            "action": "confirmPassage",
+            "label": "Select West exit",
+            "x": 927.65625,
+            "y": 608.09375,
+            "width": 100.671875,
+            "height": 49.59375,
+            "fits": true,
+            "clear": true
+          },
+          {
+            "action": "bookExit",
+            "label": "Book East exit · 90 s",
+            "x": 1036.328125,
+            "y": 608.09375,
+            "width": 100.65625,
+            "height": 49.59375,
+            "fits": true,
+            "clear": true
+          }
+        ],
+        "buttonOverlap": false,
+        "obscured": []
+      },
+      "neutral": true
+    },
+    {
+      "name": "repair-1152",
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "raw": "[95,28,415,[[0,\"ocean199-2\",0,\"manual\"],[415,\"support\",0],[415,\"repair\",null],[415,\"survey\",\"Visual\"]],3684468380]",
+      "before": [
+        "36",
+        "0",
+        "38",
+        "06:55 / 22:00"
+      ],
+      "layout": {
+        "heading": true,
+        "text": "Port waits\nPaused 06:55 · Repair 60 s\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 12:00 or Fjord’s arrival, whichever comes first.\nBoth waits become fixed. Arrival may vary. Switch exits after repair.\n\nBooking leaves helm orders unchanged.\n\nKeep waits\nBook East exit · 90 s",
+        "scroll": 0,
+        "overflowX": 0,
+        "overflowY": 0,
+        "table": {
+          "x": 819,
+          "y": 119,
+          "width": 318,
+          "height": 83.671875,
+          "fits": true,
+          "clear": true,
+          "rows": [
+            "East · selected\t210 s\t90 s",
+            "West\t12 s\t210 s"
+          ]
+        },
+        "footer": {
+          "x": 819,
+          "y": 323.3125,
+          "width": 318,
+          "height": 51,
+          "fits": true,
+          "clear": true
+        },
+        "buttons": [
+          {
+            "action": "close",
+            "label": "Keep waits",
+            "x": 819,
+            "y": 329.3125,
+            "width": 155,
+            "height": 42,
+            "fits": true,
+            "clear": true
+          },
+          {
+            "action": "bookExit",
+            "label": "Book East exit · 90 s",
+            "x": 982,
+            "y": 329.3125,
+            "width": 155,
+            "height": 42,
+            "fits": true,
+            "clear": true
+          }
+        ],
+        "buttonOverlap": false,
+        "obscured": []
+      },
+      "neutral": true
+    },
+    {
+      "name": "regular-1440",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "raw": "[95,7,160,[[0,\"ocean199-2\",0,\"manual\"],[159,\"survey\",\"Visual\"]],2159886578]",
+      "before": [
+        "36",
+        "9",
+        "38",
+        "02:40 / 22:00"
+      ],
+      "layout": {
+        "heading": true,
+        "text": "Compare exits\nPaused 02:40 → Limit 22:00\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:00 or Fjord’s arrival, whichever comes first.\nBoth waits become fixed. Arrival may vary. You can switch exits.\n\nCurrent orders reach neither exit by 22:00.\n\nEast exit\n5.60 km\n\nTraffic 13:30–15:04\n\nWest exit\n7.37 km\n\nNo traffic\n\nConvoy timing uncertain\n\nUnbooked waits swap if Fjord arrives alone before your wait begins.\n\nStripes mark traffic. After the objective, stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nEsc keeps paused\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+        "scroll": 0,
+        "overflowX": 0,
+        "overflowY": 0,
+        "table": {
+          "x": 1095,
+          "y": 119,
+          "width": 330,
+          "height": 83.671875,
+          "fits": true,
+          "clear": true,
+          "rows": [
+            "East · selected\t210 s\t90 s",
+            "West\t12 s\t210 s"
+          ]
+        },
+        "footer": {
+          "x": 1095,
+          "y": 582.09375,
+          "width": 330,
+          "height": 78.59375,
+          "fits": true,
+          "clear": true
+        },
+        "buttons": [
+          {
+            "action": "close",
+            "label": "Keep East exit",
+            "x": 1095,
+            "y": 608.09375,
+            "width": 104.65625,
+            "height": 49.59375,
+            "fits": true,
+            "clear": true
+          },
+          {
+            "action": "confirmPassage",
+            "label": "Select West exit",
+            "x": 1207.65625,
+            "y": 608.09375,
+            "width": 104.671875,
+            "height": 49.59375,
+            "fits": true,
+            "clear": true
+          },
+          {
+            "action": "bookExit",
+            "label": "Book East exit · 90 s",
+            "x": 1320.328125,
+            "y": 608.09375,
+            "width": 104.65625,
+            "height": 49.59375,
+            "fits": true,
+            "clear": true
+          }
+        ],
+        "buttonOverlap": false,
+        "obscured": []
+      },
+      "neutral": true
+    },
+    {
+      "name": "repair-1440",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "raw": "[95,28,415,[[0,\"ocean199-2\",0,\"manual\"],[415,\"support\",0],[415,\"repair\",null],[415,\"survey\",\"Visual\"]],3684468380]",
+      "before": [
+        "36",
+        "0",
+        "38",
+        "06:55 / 22:00"
+      ],
+      "layout": {
+        "heading": true,
+        "text": "Port waits\nPaused 06:55 · Repair 60 s\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 12:00 or Fjord’s arrival, whichever comes first.\nBoth waits become fixed. Arrival may vary. Switch exits after repair.\n\nBooking leaves helm orders unchanged.\n\nKeep waits\nBook East exit · 90 s",
+        "scroll": 0,
+        "overflowX": 0,
+        "overflowY": 0,
+        "table": {
+          "x": 1095,
+          "y": 119,
+          "width": 330,
+          "height": 83.671875,
+          "fits": true,
+          "clear": true,
+          "rows": [
+            "East · selected\t210 s\t90 s",
+            "West\t12 s\t210 s"
+          ]
+        },
+        "footer": {
+          "x": 1095,
+          "y": 323.3125,
+          "width": 330,
+          "height": 51,
+          "fits": true,
+          "clear": true
+        },
+        "buttons": [
+          {
+            "action": "close",
+            "label": "Keep waits",
+            "x": 1095,
+            "y": 329.3125,
+            "width": 161,
+            "height": 42,
+            "fits": true,
+            "clear": true
+          },
+          {
+            "action": "bookExit",
+            "label": "Book East exit · 90 s",
+            "x": 1264,
+            "y": 329.3125,
+            "width": 161,
+            "height": 42,
+            "fits": true,
+            "clear": true
+          }
+        ],
+        "buttonOverlap": false,
+        "obscured": []
+      },
+      "neutral": true
+    }
+  ],
+  "sha256": "16dbc30e4258b0c3d13161431276e94befb16aca2d3220107331697ca3830ffc",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "passed": true
+}
