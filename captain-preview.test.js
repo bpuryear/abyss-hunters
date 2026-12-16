@@ -50,10 +50,12 @@ test('Next-day preview identifies the closing exit and avoids stale cargo deadli
   const first=fixture('service-ledger').cases.find(x=>x.id==='B').first
   const p=watch(nextCaptain(read(first).career,'onward'))
   p.act('speed',0)
-  assert.match(p.at(899),/Reach Lark .*00:01 left/)
+  const pending=p.at(899)
+  assert.match(pending,/Reach Lark .*00:01 left/)
+  assert.doesNotMatch(pending,/missed|aboard/i)
   assert.match(p.at(900),/Transfer missed/)
-  assert.match(p.at(1800),/East exit closed · Use West or wait 05:00/)
-  assert.doesNotMatch(p.at(2100),/closed|wait/)
+  assert.match(p.at(1800),/East exit selected · Closed · Use West or wait 05:00/)
+  assert.doesNotMatch(p.at(2100),/closed|wait/i)
 })
 
 test('Port, loss and accord previews never advertise a paused voyage',()=>{
@@ -65,4 +67,34 @@ test('Port, loss and accord previews never advertise a paused voyage',()=>{
     assert.doesNotMatch(hint,/selected|Chart paused/)
   }
   assert.match(campaignHint(read('{')),/unreadable/)
+})
+
+test('The same East closure leaves the two mail histories distinguishable',()=>{
+  const first=fixture('service-ledger').cases.find(x=>x.id==='B').first
+  const c=nextCaptain(read(first).career,'onward')
+  const missed=watch(c),loaded=watch(c)
+  missed.act('speed',0)
+  loaded.act('heading',22)
+  assert.doesNotMatch(loaded.at(446),/aboard|missed/i)
+  assert.match(loaded.at(447),/Island mail aboard/)
+  loaded.at(500)
+  loaded.act('speed',0)
+  for(const [time,wait] of [[1799,null],[1800,'05:00'],[2099,'00:01'],[2100,null]]){
+    const a=missed.at(time),b=loaded.at(time)
+    assert.match(a,/Island mail · Transfer missed/)
+    assert.match(b,/Island mail aboard/)
+    assert.doesNotMatch(a+b,/deliver|complete/i)
+    const route='East exit selected'+(wait?' · Closed · Use West or wait '+wait:'')+' · Chart paused'
+    for(const hint of [a,b])assert.equal(hint.split('\n')[1],route)
+  }
+})
+
+test('A missed pier transfer remains visible after switching to the closed exit',()=>{
+  const first=fixture('service-ledger').cases.find(x=>x.id==='A').first
+  const p=watch(nextCaptain(read(first).career,'replacement'))
+  p.act('speed',0)
+  assert.doesNotMatch(p.at(1199),/missed|aboard/i)
+  assert.match(p.at(1200),/Pier supplies · Transfer missed/)
+  p.act('selectExit')
+  assert.match(p.at(1800),/Pier supplies · Transfer missed .*\nEast exit selected · Closed/)
 })

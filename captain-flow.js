@@ -34,8 +34,14 @@ export function campaignHint({career,loss,ended,inPort,replay}){
   const {state}=replay
   const {task,deadline}=careerTask(state)
   const watch=[state.goal.name+' selected']
-  if(task.startsWith(status+' · '))summary[2]=task
-  else if(task!==status)watch.push(task)
+  // A closure takes priority on Watch. Keep the independent pickup result
+  // with the assignment so the route warning never hides what is aboard.
+  const {pickup}=state.battle.career
+  const resolved=pickup&&(pickup.at!=null||state.time>=pickup.due)
+  if(resolved)summary[2]=status+(pickup.at!=null?' aboard':' · Transfer missed')
+  if(task===state.goal.name+' closed')watch.push('Closed')
+  else if(task.startsWith(status+' · '))summary[2]=task
+  else if(!resolved&&task!==status)watch.push(task)
   if(!deadline.startsWith('Return via '))watch.push(deadline)
   watch.push('Chart paused')
   return summary.join(' · ')+'\n'+watch.join(' · ')

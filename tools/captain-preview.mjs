@@ -1,9 +1,14 @@
-// BUILD=dist/Abyss.html OUT=results/captain-preview node tools/captain-preview.mjs [--baseline]
+// BUILD=dist/Abyss.html OUT=results/captain-preview node tools/captain-preview.mjs [--cargo] [--baseline]
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
-import {captainKey,loadCaptain} from '../captain-save.js'
+import {captainKey,loadCaptain,nextCaptain,saveCaptain} from '../captain-save.js'
+
+import {prepareDeparture} from '../captain-flow.js'
+import {order,step} from '../sim.js'
+import {respond} from '../combat-watch.js'
+import {record} from '../single-check.js'
 
 const out=process.env.OUT||'results/captain-preview',body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const {runs}=JSON.parse(await readFile(new URL('../docs/evidence/captain-credit/report.json',import.meta.url)))
@@ -25,10 +30,102 @@ function hintBounds(el){
       r.bottom<=Math.min(innerHeight,document.querySelector('#home footer').getBoundingClientRect().top))}
 }
 
-async function pair(width,height,scale,mission){
+// Play both histories from the same return and save through the normal journal.
+async function cargoPairs(){
+  const {cases}=JSON.parse(await readFile(new URL('../docs/evidence/service-ledger/report.json',import.meta.url)))
+  const first=cases.find(x=>x.id==='B').first
+  const career=nextCaptain(loadCaptain({getItem:()=>first}).career,'onward')
+  const pairs=[1799,1800,2099,2100].map(time=>({time}))
+  for(const history of ['A','B']){
+    const {state,inputs}=prepareDeparture(career)
+    let raw=null
+    const store={getItem:()=>raw,setItem:(_,v)=>{raw=v}}
+    function act(key,value){
+      order(state,key,value)
+      record(inputs,state,key,value)
+    }
+    if(history==='A')act('speed',0)
+    else act('heading',22)
+    for(const pair of pairs){
+      while(state.time<pair.time&&!state.result){
+        if(history==='B'&&state.time===500)act('speed',0)
+        step(state)
+        respond(state)
+      }
+      assert.equal(state.time,pair.time)
+      assert.ok(saveCaptain(career,state,inputs,raw,store).ok)
+      const {career:saved,replay}=loadCaptain(store)
+      assert.equal(replay.state.battle.career.pickup.at??null,history==='A'?null:447)
+      assert.equal(replay.state.goal.name,'East exit')
+      pair[history]={raw,saved,history}
+    }
+  }
+  for(const {A,B} of pairs)assert.deepEqual(A.saved,B.saved)
+  return pairs
+}
+
+async function checkCargo({width,height,scale,mail,p,slot,chart,shot,enter}){
+  const {time,A,B}=mail,closed=time>=1800&&time<2100
+  const elapsed=new Date(time*1000).toISOString().slice(14,19)
+  const date='19 June 1984 at 06:'+elapsed+' UTC'
+  const peer=await p.context().newPage()
+  await peer.route('**/*',r=>r.fulfill({body:'<title>Other tab</title>',contentType:'text/html'}))
+  await peer.goto(url)
+  const preview=()=>p.locator('#menuHint:visible').evaluate(hintBounds)
+  let prior
+  for(const [from,to] of [[A,B],[B,A]]){
+    if(prior)await p.reload()
+    await p.clock.fastForward(100)
+    assert.equal(await slot(),from.raw)
+    await p.locator('#continueCareer').focus()
+    const before=await preview()
+    if(prior)assert.equal(before.hint,prior.hint)
+    // Even identical baseline hints must be inspected after the storage event.
+    await p.evaluate(key=>{
+      window.changed=new Promise(resolve=>window.addEventListener('storage',e=>resolve(e.key===key),{once:true}))
+    },captainKey)
+    await peer.evaluate(([key,v])=>localStorage.setItem(key,v),[captainKey,to.raw])
+    assert.ok(await p.evaluate(()=>window.changed))
+    const after=await preview(),{history,raw}=to
+    await shot(history+'-title')
+    assert.equal(await p.evaluate(()=>document.activeElement.id),'continueCareer')
+    assert.equal(await slot(),raw)
+    assert.ok(before.visible&&after.visible)
+    assert.equal(before.hint===after.hint,baseline&&closed)
+    const cargo=history==='A'?'Transfer missed':'Island mail aboard'
+    assert.ok(after.hint.includes(date),after.hint)
+    assert.match(after.hint,/East exit selected.*Chart paused$/)
+    if(!baseline||!closed)assert.ok(after.hint.includes(cargo))
+    if(closed)assert.ok(after.hint.includes('Use West or wait '+(time===1800?'05:00':'00:01')))
+    else assert.doesNotMatch(after.hint,/closed|wait/i)
+    await p.keyboard.press('Enter')
+    const restored=await chart()
+    restored.task=await p.innerText('#patrolTaskNow')
+    await shot(history+'-chart')
+    await enter('#patrolTaskNow')
+    await enter('#patrolDesk [data-act=brief]')
+    restored.orders=await p.innerText('.briefBody:visible')
+    await shot(history+'-orders')
+    const {state,inputs}=loadCaptain({getItem:()=>raw}).replay
+    const run={width,height,scale,time,history,raw,inputs,collectedAt:state.battle.career.pickup.at??null,
+      before:before.hint,...after,restored}
+    report.runs.push(run)
+    console.log(width,time,history,after,restored)
+    assert.equal(restored.clock,elapsed)
+    assert.ok(restored.paused)
+    assert.ok(restored.goal.includes('East exit'))
+    assert.deepEqual(restored.helm,[state.targetHeading,state.targetSpeed,state.targetDepth])
+    assert.ok(restored.task.includes(closed?'East exit closed':cargo))
+    assert.ok(restored.orders.includes(cargo)&&restored.orders.includes(date))
+    assert.equal(await slot(),raw)
+    prior=after
+  }
+}
+
+async function pair(width,height,scale,mission,mail){
   const first=mission==='free',id=width+'-'+mission
   const context=await browser.newContext({viewport:{width,height},offline:true,storageState:{cookies:[],origins:[
-    {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale})},...(first?[]:[{name:captainKey,value:port}])]}
+    {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale})},...(first?[]:[{name:captainKey,value:mail?.A.raw??port}])]}
   ]}})
   const p=await context.newPage()
   p.on('pageerror',e=>report.errors.push(id+' '+e.message))
@@ -52,6 +149,7 @@ async function pair(width,height,scale,mission){
     await p.clock.install({time:start})
     await p.goto(url)
     await p.clock.pauseAt(new Date(+start+60000))
+    if(mail)return await checkCargo({width,height,scale,mail,p,slot,chart,shot,enter})
     if(first){
       await enter('#newCareer')
       await p.fill('#captainName','Sam Reid')
@@ -136,7 +234,12 @@ async function pair(width,height,scale,mission){
   }finally{await context.close()}
 }
 try{
-  for(const mission of ['free','explore']){
+  if(process.argv.includes('--cargo')){
+    for(const mail of await cargoPairs()){
+      await pair(1440,900,120,'mail-'+mail.time,mail)
+      await pair(1920,1080,100,'mail-'+mail.time,mail)
+    }
+  }else for(const mission of ['free','explore']){
     await pair(1440,900,120,mission)
     await pair(1920,1080,100,mission)
   }
