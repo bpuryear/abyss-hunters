@@ -3,7 +3,7 @@ import {yardSummary,ferryCredit,firstDuty,portUpdate,retrospective,serviceRecord
 import {loseCommand,restoreEarlier,newCaptain,loadCaptain,saveCaptain,settleCaptain,nextCaptain,endCaptain,stayCaptain,waitCaptain} from './captain-save.js'
 import {captainForm,patrolBoard,secondBoard} from './captain-ui.js'
 import {careerTask} from './captain-watch.js'
-import {startCareerPatrol} from './captain-patrol.js'
+import {startCareerPatrol,approachCourses} from './captain-patrol.js'
 
 const assignment=c=>({ferry:'Ferry request',onward:'Island mail',replacement:'Pier supplies',recovery:'Recorder recovery',survey:'Weather survey'})[c.mission]??'Free patrol'
 const date=(c,elapsed)=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',
@@ -14,12 +14,13 @@ function escapeName(name){
 
 // Keep the original West departure pose for old journals. New patrols
 // carry an explicit manual heading order that can be edited before unpausing.
-export function prepareDeparture(c){
+export function prepareDeparture(c,approach=false){
   const {mission,events,seed}=c
   const state=startCareerPatrol(mission,events.includes('lark-sailing'),seed,events.includes(morrowWindow),atLinden(c))
   const inputs=[[0,'ocean207-2',0,'manual']]
-  if(mission==='free'||mission==='explore'){
-    state.targetHeading=atLinden(c)?22:338
+  const free=mission==='free'||mission==='explore'
+  if(free||approach){
+    state.targetHeading=free?(atLinden(c)?22:338):approachCourses[mission].heading
     inputs.push([0,'heading',state.targetHeading])
   }
   return {state,inputs}
@@ -60,10 +61,10 @@ export function captainFlow(show,launch,button,home){
       if(!newCaptain(entered,'free',seed))return create('',priorSeed,back)
       function choices(){
         const prior=loadCaptain()
-        patrolBoard(show,entered,(mission,linden)=>{
+        patrolBoard(show,entered,(mission,linden,approach)=>{
           const sail=()=>{
             const appointment=newCaptain(entered,mission,seed,linden)
-            const {state,inputs}=prepareDeparture(appointment)
+            const {state,inputs}=prepareDeparture(appointment,approach)
             const result=saveCaptain(appointment,state,inputs,prior.raw)
             if(!result.ok)return failed(result.reason,false)
             captain=appointment
@@ -117,10 +118,10 @@ export function captainFlow(show,launch,button,home){
     if(leave)return home()
     show('Patrol saved',record(s)+button('close','Resume')+button('home','Title screen'),'')
   }
-  function sailAgain(mission,linden){
+  function sailAgain(mission,linden,approach){
     const next=nextCaptain(captain,mission,linden)
     if(!next)return port()
-    const {state,inputs}=prepareDeparture(next)
+    const {state,inputs}=prepareDeparture(next,approach)
     const saved=saveCaptain(next,state,inputs,expected)
     if(!saved.ok)return portError(saved.reason)
     captain=next

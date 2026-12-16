@@ -640,3 +640,21 @@ Reproduce with `OUT=/tmp/free-mail node tools/free-mail.mjs`. The [browser recor
 Both branches ran at 1440×900 with 120% UI and 1920×1080 with 100% UI. A separate simulation test keeps the mail aboard through the ceasefire and checks that only the earlier assist counts. Run `node --test captain-mail*.test.js` for the boundary, replay, service history and headline checks.
 
 An independent Astra reader understood the choice and flagged a repeated instruction inside Orders and the scope of “No deadline”. The revised [board](evidence/free-mail/board.jpg) names the patrol deadline separately and [Orders](evidence/free-mail/offer.jpg) explains delivery credit. At this zoom Sable can cover Lark’s symbol while alongside. Lark’s label remains visible. The reader also wanted separate headings for the mission and area rows. These checks do not establish unprompted discovery by human players.
+
+### Choose the opening heading
+
+[#223](https://github.com/bpuryear/abyss-hunters/issues/223) and [#102](https://github.com/bpuryear/abyss-hunters/issues/102). On an assigned patrol, the briefing now offers the current 036° course or one toward the job. The white arrow shows the starting order. The dashed line marks the task. Previewing either choice leaves the checkpoint untouched. Accepting a new heading records one ordinary manual helm order at 00:00. The player can still turn, change speed, compare exits and ignore the task. Free patrol retains its area choices.
+
+An independent Astra implementation compared both starts in the simulation, including reload and a paused override back to 036°. With no later turns, 036° completed one of ten jobs. The alternative completed all ten. Both trials slowed manually on entering the survey or recorder circle. Without slowing, neither low-speed job completed on the new course. These are scripted approaches in the three fictional mornings, not a measure of player success or a return to port.
+
+| Task | Initial order | Seconds to task completion by seed (7 / 8 / 10) |
+| --- | --- | --- |
+| Morrow transfer | 022° | 451 / 447 / 457 |
+| West Pier | 334° | 462 / 449 / 459 |
+| Lark | 022° | 447 / — / 452 |
+| Survey | 022° | — / 496 / — |
+| Recorder | 323° | — / — / 555 |
+
+A reader initially mistook the West Pier line for the active course. A second reader identified the two orders and unchanged mission after the arrow was added, but still found the dashed line ambiguous. The final pass labels the existing course “Current”. Compare [036°](evidence/departure-course/current.jpg) and [334°](evidence/departure-course/pier.jpg). Human discovery remains open.
+
+Run `node --test captain-course.test.js` for the simulation. After `npm run build && npm run offline`, run `OUT=/tmp/current node tools/captain-estimates.mjs` and `OUT=/tmp/planned node tools/captain-estimates.mjs --course`. The [current](evidence/departure-course/current.json) and [planned](evidence/departure-course/planned.json) offline runs check preview, launch and reload with keyboard at 1440×900 (120%) and pointer at 1920×1080 (100%).
