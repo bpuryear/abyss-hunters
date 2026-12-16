@@ -1,0 +1,137 @@
+{
+  "baseline": true,
+  "sha256": "2f35735f9e08dd65e1146d6d6498f1a153d26ee4e4e28eaf4ddc2dc3e49c61ea",
+  "errors": [],
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "take": false,
+      "speed": 9,
+      "departure": "a5d2744d1a51449d66499e5ef6317c71874ff9ccad834d666bdb2bebe89bb541",
+      "samples": [
+        448,
+        480,
+        512,
+        544,
+        576,
+        608
+      ],
+      "changes": [
+        {
+          "time": 32,
+          "task": "Free patrol · Linden Roads\nReturn via East exit · 210 s"
+        },
+        {
+          "time": 448,
+          "task": "Lark alongside · Optional mail\nOpen Orders · By 06:15 UTC"
+        },
+        {
+          "time": 640,
+          "task": "Free patrol · Linden Roads\nReturn via East exit · 12 s"
+        }
+      ],
+      "port": "97f6e484cd2a0125a9ab0ac392d22b9313ea3d3c7c5e9551aa5d4e353ba5db2c",
+      "assisted": 1
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "take": false,
+      "speed": 16,
+      "departure": "a5d2744d1a51449d66499e5ef6317c71874ff9ccad834d666bdb2bebe89bb541",
+      "samples": [
+        288,
+        320
+      ],
+      "changes": [
+        {
+          "time": 32,
+          "task": "Free patrol · Linden Roads\nReturn via East exit · 210 s"
+        },
+        {
+          "time": 288,
+          "task": "Lark alongside · Optional mail\nOpen Orders · By 06:15 UTC"
+        },
+        {
+          "time": 352,
+          "task": "Free patrol · Linden Roads\nReturn via East exit · 210 s"
+        },
+        {
+          "time": 576,
+          "task": "Free patrol · Linden Roads\nReturn via East exit · 12 s"
+        }
+      ],
+      "port": "8386995f619d930d048e8a026d89cd94b20456b8e902fbf6a4cfd053f78eada7",
+      "assisted": 1
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "take": false,
+      "speed": 9,
+      "departure": "a5d2744d1a51449d66499e5ef6317c71874ff9ccad834d666bdb2bebe89bb541",
+      "samples": [
+        448,
+        480,
+        512,
+        544,
+        576,
+        608
+      ],
+      "changes": [
+        {
+          "time": 32,
+          "task": "Free patrol · Linden Roads\nReturn via East exit · 210 s"
+        },
+        {
+          "time": 448,
+          "task": "Lark alongside · Optional mail\nOpen Orders · By 06:15 UTC"
+        },
+        {
+          "time": 640,
+          "task": "Free patrol · Linden Roads\nReturn via East exit · 12 s"
+        }
+      ],
+      "port": "97f6e484cd2a0125a9ab0ac392d22b9313ea3d3c7c5e9551aa5d4e353ba5db2c",
+      "assisted": 1
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "take": false,
+      "speed": 16,
+      "departure": "a5d2744d1a51449d66499e5ef6317c71874ff9ccad834d666bdb2bebe89bb541",
+      "samples": [
+        288,
+        320
+      ],
+      "changes": [
+        {
+          "time": 32,
+          "task": "Free patrol · Linden Roads\nReturn via East exit · 210 s"
+        },
+        {
+          "time": 288,
+          "task": "Lark alongside · Optional mail\nOpen Orders · By 06:15 UTC"
+        },
+        {
+          "time": 352,
+          "task": "Free patrol · Linden Roads\nReturn via East exit · 210 s"
+        },
+        {
+          "time": 576,
+          "task": "Free patrol · Linden Roads\nReturn via East exit · 12 s"
+        }
+      ],
+      "port": "8386995f619d930d048e8a026d89cd94b20456b8e902fbf6a4cfd053f78eada7",
+      "assisted": 1
+    }
+  ],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}
