@@ -2,7 +2,22 @@
 
 Art handoff for [surface scale #3](https://github.com/bpuryear/abyss-hunters/issues/3) and [the 1987 theatre #7](https://github.com/bpuryear/abyss-hunters/issues/7). The art team owns the ship. Build owns the orbit, HUD and state. The observation and performance questions in #3 remain open.
 
-## What changed for the player
+## Revision · Turret silhouettes
+
+The first pass omitted the nine barrels, a defining part of the battleship silhouette. **da65465** replaces the three blank covers with two forward and one aft triple silhouettes. The tips use a dark painted spiral. The art branch alone provides static exteriors and named light positions. Standard scheduled traffic still follows its original route.
+
+![Previous covers on the left and revised decks on the right](evidence/capital-deck/revision/deck.jpg)
+
+Compared with [fab9a14](evidence/capital-deck/revision/before.json), all eight [revised views](evidence/capital-deck/revision/after.json) match camera and clock. One blinded reviewer chose the revision in five of six shuffled pairs, winning low beam B, fore A, low bow B, head-on A and quarter aft B. The former version narrowly won the aft close-up B for its visual weight and space around the landing markings. Glazing, contact shadows and separation from the horizon still need work. The Cold Waters manual images serve as composition references only.
+
+The first draft reached 21,986 triangles. Simpler thin rails, broader plank runs and distance culling of small gallery details brought that to 19,858 near and 15,542 far in one hull draw. The nine face checks pass in both ranges. [Blender export](evidence/capital-deck/revision/export.json) preserves all 49 cloth samples. The original evidence below records the earlier pass.
+
+```sh
+DECK=1 BEFORE_DECK=fab9a14 OUT=/tmp/p6-former node tools/capital-study.mjs
+DECK=1 PAIR=/tmp/p6-former OUT=/tmp/p6-final node tools/capital-study.mjs
+```
+
+## Initial pass
 
 At 270 m the old capital ship read as two low blocks with identical windows. Extra paint on that outline would have left it almost unchanged at dusk. The new P6 keeps the 270 × 33 m envelope, lifts the stem, steps the bridge back from its projecting galleries, and breaks the skyline with a lattice mast and two hollow, raked funnels. Four covered launches give the viewer a human scale. A weathered timber deck, paired house stripes and an aft landing square separate the ends. The pennant bends from a fixed edge with the game clock. These are fictional exterior details at the roster dimensions. Deck shelters are stylized. No historical fit, interior or gameplay system is represented by the new fittings.
 
