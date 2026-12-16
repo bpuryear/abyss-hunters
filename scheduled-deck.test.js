@@ -36,7 +36,7 @@ for(const id of scheduled){
     const [a,y,c]=lamp
     if(mount)assert.ok(new Vector3(a,y,c).distanceTo(new Vector3(...mount))>2.46)
     const roof=[],normal=new Vector3()
-    const pads=mount?[[lamp,.96,.5],[mount,1.5,1.4]]:[[lamp,.96,.5]]
+    const pads=mount?[[lamp,.96,.5],[mount,1.98,1.4]]:[[lamp,.96,.5]]
     const clearances=pads.map(([[x,y,z],r])=>
       new Box3(new Vector3(x-r,y+.001,z-r),new Vector3(x+r,y+2.5,z+r)))
     for(let i=0;i<position.count;i+=3){
@@ -100,5 +100,77 @@ for(const id of scheduled){
     })
     hull.geometry.dispose()
     assert.equal(released,4)
+  })
+}
+
+for(const [id,figure,beats] of [['P5','puffin',2],['P6','bison',1],['C06','petrel',3]]){
+  test(figure+' keeps its local pivot and independent art channels in one opaque draw',()=>{
+    const unit=vesselFor({region:2},id)
+    assert.equal(scheduledSite(unit).figure,figure)
+    const root=weatherHull(historical(unit,1987))
+    const {animate,detail,setDamage}=root.userData
+    const group=root.getObjectByName('Deck lighting')
+    const solid=group.children[0]
+    const [lamp,base,pod,crest]=solid.skeleton.bones
+    assert.equal(crest.parent,pod)
+    assert.equal(solid.geometry.groups.length,0)
+    assert.ok(solid.geometry.index.count/3<=3200)
+    const {skinIndex,skinWeight}=solid.geometry.attributes
+    const slots=new Set()
+    for(let i=0;i<skinIndex.count;i++){
+      slots.add(skinIndex.getX(i))
+      assert.equal(skinWeight.getX(i),1)
+    }
+    assert.deepEqual([...slots],[0,1,2,3])
+    function pose(t,override){
+      animate(t,override)
+      root.updateMatrixWorld(true)
+      return [lamp.rotation.y,pod.rotation.y,crest.rotation.x]
+    }
+    // The clearance probe above uses a square prism. A circular footprint
+    // inside it stays clear for any turn, including a hand-posed preview.
+    const point=new Vector3()
+    for(let step=0;step<=16;step++){
+      pose(0,{lift:step/8-1})
+      for(let i=0;i<skinIndex.count;i++){
+        const part=skinIndex.getX(i)
+        if(part<2)continue
+        point.fromBufferAttribute(solid.geometry.attributes.position,i)
+        if(part===3)point.applyMatrix4(crest.matrix)
+        assert.ok(Math.hypot(point.x,point.z)<=1.98)
+        assert.ok(point.y>=0&&point.y+.46<2.5)
+      }
+    }
+    const rest=pose(0)
+    let maxima=0
+    const pivot=new Vector3()
+    for(let i=0;i<288;i++){
+      const prev=pose((i+287)%288/24)[2]
+      const angle=pose(i/24)[2]
+      const centre=base.getWorldPosition(pivot)
+      centre.y+=1.51
+      assert.ok(crest.getWorldPosition(new Vector3()).distanceTo(centre)<1e-5)
+      if(angle>prev&&angle>=pose((i+1)/24)[2])maxima++
+    }
+    assert.equal(maxima,beats)
+    assert.deepEqual(pose(12),rest)
+    assert.deepEqual(pose(0,{turn:NaN,lift:Infinity}),rest)
+    const low=pose(2,{turn:1,lift:-1}),high=pose(2,{turn:1,lift:1})
+    assert.deepEqual(low.slice(0,2),high.slice(0,2))
+    assert.ok(low[2]<high[2])
+    assert.deepEqual(high,pose(2,{turn:4,lift:4}))
+    assert.equal(pose(2,{turn:-1,lift:1})[2],high[2])
+    detail(false)
+    assert.deepEqual(pose(4),pose(8))
+    detail(true)
+    setDamage(2)
+    const parked=pose(2,{turn:1,lift:1})
+    assert.deepEqual(parked,pose(8,{turn:-1,lift:-1}))
+    setDamage(1)
+    const dim=pose(2,{turn:1,lift:1})
+    assert.ok(Math.abs(dim[2]-parked[2]-.24*(high[2]-parked[2]))<1e-8)
+    setDamage(0)
+    assert.deepEqual(pose(0),rest)
+    root.children[0].geometry.dispose()
   })
 }

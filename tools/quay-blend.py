@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import bpy
+import numpy as np
 from mathutils import Vector
 
 
@@ -25,13 +26,16 @@ def fitting(hull, collection, material, part):
     mesh.materials.append(material)
     obj = bpy.data.objects.new(mesh.name, mesh)
     collection.objects.link(obj)
-    obj.parent = hull
     obj.location = xyz(part["pivot"])
-    if len(set(part["yaw"])) > 1:
-        for frame, angle in enumerate(part["yaw"]):
-            obj.rotation_euler.z = angle
-            obj.keyframe_insert("rotation_euler", index=2, frame=frame)
-        obj.animation_data.action.name = obj.name + " turn"
+    for axis, channel in ((0, "pitch"), (2, "yaw")):
+        angles = part[channel]
+        obj.rotation_euler[axis] = angles[0]
+        if len(set(angles)) > 1:
+            for frame, angle in enumerate(angles):
+                obj.rotation_euler[axis] = angle
+                obj.keyframe_insert("rotation_euler", index=axis, frame=frame)
+            obj.animation_data.action.name = obj.name + (" pitch" if axis == 0 else " turn")
+    return obj
 
 
 def assemble(ship, offset):
@@ -54,35 +58,57 @@ def assemble(ship, offset):
     material.name = hull.name + " fittings"
     material.use_backface_culling = False
     material.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = .72
-    for part in ship["parts"]:
-        fitting(hull, collection, material, part)
+    objects = [fitting(hull, collection, material, part) for part in ship["parts"]]
+    for obj, part in zip(objects, ship["parts"]):
+        obj.parent = hull if part["parent"] < 0 else objects[part["parent"]]
 
 
 def verify():
     scene = bpy.context.scene
     assert len(scene.objects) == sum(2 + len(ship["parts"]) for ship in ships) and not bpy.data.libraries
+    assert (scene.frame_start, scene.frame_end, scene.render.fps) == (0, 12 * fps - 1, fps)
+    # Basis change from Three's Y-up, -Z forward to Blender's Z-up, +Y forward.
+    basis = np.array(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
     for ship in ships:
         hull = next(obj for obj in scene.objects if obj.get("Roster slot") == ship["id"])
-        keys = next(obj.data.shape_keys for obj in hull.children if obj.data.shape_keys)
-        for part in ship["parts"]:
-            obj = scene.objects[hull.name + " " + part["name"]]
-            assert obj.parent == hull
+        flag = next(obj for obj in hull.children if obj.data.shape_keys)
+        cloth = np.array(ship["cloth"]).reshape(2 * fps, -1, 3) @ basis[:3, :3].T
+        assert len(flag.data.vertices) == cloth.shape[1]
+        coords = np.empty(cloth.shape[1:], dtype=np.float32)
+        objects = [scene.objects[hull.name + " " + part["name"]] for part in ship["parts"]]
+        transforms = []
+        for obj, part in zip(objects, ship["parts"]):
+            parent = hull if part["parent"] < 0 else objects[part["parent"]]
+            assert obj.parent == parent
             assert (obj.location - Vector(xyz(part["pivot"]))).length < .0001
             assert len(obj.data.polygons) * 3 == len(part["indices"])
             assert len(obj.data.color_attributes["Paint"].data) == len(part["points"])
             if part["name"] != "plinth":
-                assert len(set(part["yaw"])) > 1 and part["yaw"][0] == part["yaw"][-1]
+                channel = "pitch" if part["name"] == "crest" else "yaw"
+                assert len(set(part[channel])) > 1
+            # Three serializes matrices in column-major order.
+            world = np.array(part["world"]).reshape(-1, 4, 4).transpose(0, 2, 1)
+            assert np.allclose(world[0], world[-1], atol=1e-7, rtol=0)
+            transforms.append(basis @ world @ basis.T)
         poses = []
         for frame in range(12 * fps + 1):
             scene.frame_set(frame)
-            pose = tuple(key.value for key in keys.key_blocks)
+            pose = tuple(key.value for key in flag.data.shape_keys.key_blocks)
             if frame < 2 * fps:
                 poses.append(pose)
             else:
                 assert pose == poses[frame % (2 * fps)]
-            for part in ship["parts"]:
-                obj = scene.objects[hull.name + " " + part["name"]]
+            local = hull.matrix_world.inverted()
+            evaluated = flag.evaluated_get(bpy.context.evaluated_depsgraph_get())
+            evaluated.data.vertices.foreach_get("co", coords.ravel())
+            matrix = np.array(local @ evaluated.matrix_world)
+            actual = coords @ matrix[:3, :3].T + matrix[:3, 3]
+            assert np.max(abs(actual - cloth[frame % (2 * fps)])) < .0001, (flag.name, frame)
+            for obj, part, expected in zip(objects, ship["parts"], transforms):
                 assert abs(obj.rotation_euler.z - part["yaw"][frame]) < .000001
+                assert abs(obj.rotation_euler.x - part["pitch"][frame]) < .000001
+                actual = np.array(local @ obj.matrix_world)
+                assert np.max(abs(actual - expected[frame])) < .0001, (obj.name, frame)
         assert len(set(poses)) == 2 * fps
         print(hull.name, "verified fitting poses and six pennant cycles")
 
@@ -113,3 +139,21 @@ for area in bpy.context.screen.areas:
 bpy.ops.wm.save_as_mainfile(filepath=output, compress=True)
 bpy.ops.wm.open_mainfile(filepath=output)
 verify()
+
+# The assembly stays spaced for inspection. Each GLB has its own origin
+# and one complete loop, including the endpoint for interpolating players.
+scene = bpy.context.scene
+scene.frame_end = 12 * fps
+scene.frame_set(0)
+for collection in scene.collection.children:
+    bpy.ops.object.select_all(action='DESELECT')
+    for obj in collection.objects:
+        obj.select_set(True)
+    hull = next(obj for obj in collection.objects if 'Roster slot' in obj)
+    hull.location.x = 0
+    bpy.context.view_layer.objects.active = hull
+    path = Path(output).with_name(hull['Roster slot'] + '-rig.glb')
+    bpy.ops.export_scene.gltf(filepath=str(path), export_format='GLB',
+                              export_vertex_color='ACTIVE', use_selection=True,
+                              export_animations=True, export_animation_mode='SCENE',
+                              export_anim_scene_split_object=False, export_frame_range=True)

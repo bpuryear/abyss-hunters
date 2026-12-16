@@ -87,15 +87,35 @@ async function inspect(seed,id){
         const rect=document.querySelector('#sea').getBoundingClientRect()
         const bar=document.querySelector('#photoTools').getBoundingClientRect()
         const point=object.position.clone()
-        let margin=Infinity
-        for(let i=0;i<object.geometry.attributes.position.count;i++){
-          object.getVertexPosition(i,point).applyMatrix4(object.matrixWorld).project(camera)
-          const x=(1+point.x)*rect.width/2,y=(1-point.y)*rect.height/2
-          margin=Math.min(margin,x,rect.width-x,y,bar.top-rect.top-y)
+        const root=object.parent.parent.parent
+        const bones=object.skeleton.bones
+        if(bones.map(b=>b.name).join()!=='lamp,plinth,pod,crest')return null
+        const [,base,pod,crest]=bones
+        const marginAtPose=()=>{
+          object.updateMatrixWorld(true)
+          let margin=Infinity
+          for(let i=0;i<object.geometry.attributes.position.count;i++){
+            object.getVertexPosition(i,point).applyMatrix4(object.matrixWorld).project(camera)
+            const x=(1+point.x)*rect.width/2,y=(1-point.y)*rect.height/2
+            margin=Math.min(margin,x,rect.width-x,y,bar.top-rect.top-y)
+          }
+          return margin
         }
-        return {triangles:object.geometry.index.count/3,margin}
+        const margin=marginAtPose(),poses=new Set()
+        let minimum=margin
+        // Hold the game camera fixed and evaluate a complete art loop.
+        // The live scene is paused at 00:00. Restore it before capture.
+        for(let frame=0;frame<48;frame++){
+          root.userData.animate(frame/4)
+          poses.add([pod.rotation.y,crest.rotation.x].join())
+          minimum=Math.min(minimum,marginAtPose())
+        }
+        root.userData.animate(0)
+        object.updateMatrixWorld(true)
+        return {triangles:object.geometry.index.count/3,margin,minimum,poses:poses.size,
+          hierarchy:crest.parent===pod&&base.parent===object}
       })
-      assert.ok(bounds&&bounds.margin>=12,name+' clearance '+JSON.stringify(bounds))
+      assert.ok(bounds&&bounds.hierarchy&&bounds.poses===48&&bounds.minimum>=12,name+' clearance '+JSON.stringify(bounds))
       const file=seed+'-'+id+'.jpg'
       await p.screenshot({path:out+'/'+file,quality:94})
       report.frames.push({seed,id,name,subject,file,clock,...bounds})
