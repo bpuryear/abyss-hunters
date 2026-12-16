@@ -45,7 +45,10 @@ document.body.style.margin='0'
 canvas.style.cssText='width:${viewport.width}px;height:${viewport.height}px;display:block'
 document.body.replaceChildren(canvas)
 const draw=createOcean(canvas)
+// Keep the close orbits in follow. Free the camera for the surface crossing
+// so the shallow-dive pitch limit cannot keep it under the waves.
 draw.followBoat=true
+window.releasePitch=()=>{draw.followBoat=false}
 let eye
 T.Scene.prototype.onBeforeRender=function(renderer,scene,camera){eye=camera.position.clone()}
 let wall=0
@@ -119,6 +122,7 @@ try{
    assert.deepEqual(log.fixture,prior.fixture)
    const poses=r=>r.frames.map(({sha256,...pose})=>pose)
    assert.deepEqual(poses(log),poses(prior))
+   await page.evaluate(()=>window.releasePitch())
    log.rise=[]
    await page.mouse.move(400,320)
    await page.mouse.down()
