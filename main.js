@@ -155,8 +155,9 @@ function displayKeys(){
     const button=act(id)
     button.title=title+' ('+key+')'
     button.setAttribute('aria-keyshortcuts',key)
+    const binding=button.querySelector('kbd')
+    if(binding)binding.textContent=key
   }
-  act('watchHistory').textContent='Watch ['+keys.log+']'
   if(s&&$('game').classList.contains('patrolShell'))act('rate').title='Time controls ('+keys.rate+' cycles rate)'
 }
 let listening=false,listenFocus='mix'

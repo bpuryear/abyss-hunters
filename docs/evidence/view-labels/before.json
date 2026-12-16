@@ -1,0 +1,368 @@
+{
+  "baseline": true,
+  "raw": "[95,28,532,[[0,\"ocean199-2\",0,\"manual\"]],63935589]",
+  "browser": "156.0.8078.79",
+  "sha256": "0ce83daf69fd4e2e444f908228b25b7a745fe4960ba366ea52000ab0a199e04d",
+  "runs": [
+    {
+      "width": 1280,
+      "height": 720,
+      "keys": {
+        "pause": "Space",
+        "rate": "KeyT",
+        "log": "KeyV",
+        "view": "KeyK"
+      },
+      "steps": [
+        {
+          "stage": "start",
+          "sea": false,
+          "focus": "speed",
+          "clock": "08:52",
+          "paused": true,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "gap": 550.953125,
+          "buttons": [
+            {
+              "id": "stationsToggle",
+              "key": null,
+              "title": "",
+              "clipped": false
+            },
+            {
+              "id": "external",
+              "key": "K",
+              "title": "Switch views (K)",
+              "clipped": false
+            },
+            {
+              "id": "watchHistory",
+              "key": "V",
+              "title": "Watch log and depth history (V)",
+              "clipped": false
+            }
+          ]
+        },
+        {
+          "stage": "miss",
+          "sea": false,
+          "focus": "speed",
+          "clock": "08:52",
+          "paused": true,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "gap": 550.953125,
+          "buttons": [
+            {
+              "id": "stationsToggle",
+              "key": null,
+              "title": "",
+              "clipped": false
+            },
+            {
+              "id": "external",
+              "key": "K",
+              "title": "Switch views (K)",
+              "clipped": false
+            },
+            {
+              "id": "watchHistory",
+              "key": "V",
+              "title": "Watch log and depth history (V)",
+              "clipped": false
+            }
+          ]
+        },
+        {
+          "stage": "outside",
+          "sea": true,
+          "focus": "speed",
+          "clock": "08:52",
+          "paused": true,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "gap": 572.71875,
+          "buttons": [
+            {
+              "id": "stationsToggle",
+              "key": null,
+              "title": "",
+              "clipped": false
+            },
+            {
+              "id": "chart",
+              "key": "K",
+              "title": "Switch views (K)",
+              "clipped": false
+            },
+            {
+              "id": "watchHistory",
+              "key": "V",
+              "title": "Watch log and depth history (V)",
+              "clipped": false
+            }
+          ]
+        },
+        {
+          "stage": "watch return",
+          "sea": true,
+          "focus": "speed",
+          "clock": "08:52",
+          "paused": true,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "gap": 572.71875,
+          "buttons": [
+            {
+              "id": "stationsToggle",
+              "key": null,
+              "title": "",
+              "clipped": false
+            },
+            {
+              "id": "chart",
+              "key": "K",
+              "title": "Switch views (K)",
+              "clipped": false
+            },
+            {
+              "id": "watchHistory",
+              "key": "V",
+              "title": "Watch log and depth history (V)",
+              "clipped": false
+            }
+          ]
+        },
+        {
+          "stage": "back",
+          "sea": false,
+          "focus": "speed",
+          "clock": "08:52",
+          "paused": true,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "gap": 550.953125,
+          "buttons": [
+            {
+              "id": "stationsToggle",
+              "key": null,
+              "title": "",
+              "clipped": false
+            },
+            {
+              "id": "external",
+              "key": "K",
+              "title": "Switch views (K)",
+              "clipped": false
+            },
+            {
+              "id": "watchHistory",
+              "key": "V",
+              "title": "Watch log and depth history (V)",
+              "clipped": false
+            }
+          ]
+        }
+      ],
+      "guess": true,
+      "attempt": "KeyE"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "keys": {
+        "pause": "Space",
+        "rate": "KeyT",
+        "log": "KeyV",
+        "view": "Digit8"
+      },
+      "steps": [
+        {
+          "stage": "start",
+          "sea": false,
+          "focus": "speed",
+          "clock": "08:52",
+          "paused": true,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "gap": 710.953125,
+          "buttons": [
+            {
+              "id": "stationsToggle",
+              "key": null,
+              "title": "",
+              "clipped": false
+            },
+            {
+              "id": "external",
+              "key": "8",
+              "title": "Switch views (8)",
+              "clipped": false
+            },
+            {
+              "id": "watchHistory",
+              "key": "V",
+              "title": "Watch log and depth history (V)",
+              "clipped": false
+            }
+          ]
+        },
+        {
+          "stage": "miss",
+          "sea": false,
+          "focus": "speed",
+          "clock": "08:52",
+          "paused": true,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "gap": 710.953125,
+          "buttons": [
+            {
+              "id": "stationsToggle",
+              "key": null,
+              "title": "",
+              "clipped": false
+            },
+            {
+              "id": "external",
+              "key": "8",
+              "title": "Switch views (8)",
+              "clipped": false
+            },
+            {
+              "id": "watchHistory",
+              "key": "V",
+              "title": "Watch log and depth history (V)",
+              "clipped": false
+            }
+          ]
+        },
+        {
+          "stage": "outside",
+          "sea": true,
+          "focus": "speed",
+          "clock": "08:52",
+          "paused": true,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "gap": 732.71875,
+          "buttons": [
+            {
+              "id": "stationsToggle",
+              "key": null,
+              "title": "",
+              "clipped": false
+            },
+            {
+              "id": "chart",
+              "key": "8",
+              "title": "Switch views (8)",
+              "clipped": false
+            },
+            {
+              "id": "watchHistory",
+              "key": "V",
+              "title": "Watch log and depth history (V)",
+              "clipped": false
+            }
+          ]
+        },
+        {
+          "stage": "watch return",
+          "sea": true,
+          "focus": "speed",
+          "clock": "08:52",
+          "paused": true,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "gap": 732.71875,
+          "buttons": [
+            {
+              "id": "stationsToggle",
+              "key": null,
+              "title": "",
+              "clipped": false
+            },
+            {
+              "id": "chart",
+              "key": "8",
+              "title": "Switch views (8)",
+              "clipped": false
+            },
+            {
+              "id": "watchHistory",
+              "key": "V",
+              "title": "Watch log and depth history (V)",
+              "clipped": false
+            }
+          ]
+        },
+        {
+          "stage": "back",
+          "sea": false,
+          "focus": "speed",
+          "clock": "08:52",
+          "paused": true,
+          "orders": [
+            36,
+            9,
+            38
+          ],
+          "gap": 710.953125,
+          "buttons": [
+            {
+              "id": "stationsToggle",
+              "key": null,
+              "title": "",
+              "clipped": false
+            },
+            {
+              "id": "external",
+              "key": "8",
+              "title": "Switch views (8)",
+              "clipped": false
+            },
+            {
+              "id": "watchHistory",
+              "key": "V",
+              "title": "Watch log and depth history (V)",
+              "clipped": false
+            }
+          ]
+        }
+      ],
+      "guess": true,
+      "attempt": "KeyK"
+    }
+  ],
+  "losses": [],
+  "errors": []
+}
