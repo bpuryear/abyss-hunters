@@ -48,6 +48,8 @@ export function mountDesk(game,$,act,onOrders){
       if(key.startsWith('@')){
         if(key==='@Camera'&&!outside)continue
         const row=document.createElement('button')
+        // Reserve Camera's place on the chart so later actions stay aligned.
+        if(key==='@Tools'&&!outside)row.className='wide'
         row.textContent=key==='@Tools'?'Chart tools':key.slice(1)
         row.onclick=()=>open(key.slice(1),button)
         body.append(row)
@@ -62,6 +64,7 @@ export function mountDesk(game,$,act,onOrders){
     }
     desk.hidden=false
     desk.scrollTop=0
+    body.scrollTop=0
     $('deskClose').focus({preventScroll:true})
   }
   function filterNames(){
