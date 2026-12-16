@@ -1,0 +1,289 @@
+{
+  "slot": 4,
+  "hashes": [
+    "165096824fad2710923c6370b21fb87e74c47812bc9d20fbf933b4d36afe0619",
+    "bc0c0dcac9df242e0324747d7d2e1bc14f8638eaa7afec851d1ad1588bd00a6b"
+  ],
+  "width": 1440,
+  "height": 900,
+  "results": [
+    {
+      "build": 1,
+      "task": "look",
+      "save": "repair",
+      "running": true,
+      "reason": "elapsed",
+      "before": {
+        "clock": "06:55",
+        "paused": false,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "chart": true
+      },
+      "after": {
+        "clock": "07:00",
+        "paused": false,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "chart": true
+      },
+      "ms": 4973,
+      "events": [],
+      "unchanged": true,
+      "exposureMs": 5002,
+      "answers": [
+        "AUTOMATED CHECK",
+        "AUTOMATED CHECK",
+        "AUTOMATED CHECK",
+        "AUTOMATED CHECK"
+      ]
+    },
+    {
+      "build": 0,
+      "task": "look",
+      "save": "report",
+      "running": false,
+      "reason": "elapsed",
+      "before": {
+        "clock": "02:40",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "chart": true
+      },
+      "after": {
+        "clock": "02:40",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "chart": true
+      },
+      "ms": 4997,
+      "events": [],
+      "unchanged": true,
+      "exposureMs": 5000,
+      "answers": [
+        "AUTOMATED CHECK",
+        "AUTOMATED CHECK",
+        "AUTOMATED CHECK",
+        "AUTOMATED CHECK"
+      ]
+    },
+    {
+      "task": "speed",
+      "save": "repair",
+      "build": 1,
+      "running": false,
+      "reason": "skip",
+      "before": {
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "chart": true
+      },
+      "after": {
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "chart": true
+      },
+      "ms": 9,
+      "events": [],
+      "unchanged": true,
+      "exposureMs": 14
+    },
+    {
+      "task": "speed",
+      "save": "repair",
+      "build": 0,
+      "running": false,
+      "reason": "skip",
+      "before": {
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "chart": true
+      },
+      "after": {
+        "clock": "06:55",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "chart": true
+      },
+      "ms": 12,
+      "events": [],
+      "unchanged": true,
+      "exposureMs": 15
+    },
+    {
+      "task": "decline",
+      "save": "report",
+      "build": 0,
+      "running": false,
+      "reason": "bookExit",
+      "before": {
+        "clock": "02:40",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "chart": true
+      },
+      "after": {
+        "clock": "02:40",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "chart": true
+      },
+      "ms": 4926,
+      "events": [
+        {
+          "action": "opened",
+          "ms": 153
+        },
+        {
+          "action": "bookExit",
+          "ms": 4844
+        }
+      ],
+      "unchanged": true,
+      "exposureMs": 4947
+    },
+    {
+      "task": "decline",
+      "save": "report",
+      "build": 1,
+      "running": false,
+      "reason": "bookExit",
+      "before": {
+        "clock": "02:40",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "chart": true
+      },
+      "after": {
+        "clock": "02:40",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "chart": true
+      },
+      "ms": 5401,
+      "events": [
+        {
+          "action": "opened",
+          "ms": 278
+        },
+        {
+          "action": "bookExit",
+          "ms": 5328
+        }
+      ],
+      "unchanged": true,
+      "exposureMs": 5449
+    },
+    {
+      "task": "history",
+      "save": "history",
+      "build": 1,
+      "running": false,
+      "reason": "skip",
+      "before": {
+        "clock": "03:24",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "chart": true
+      },
+      "after": {
+        "clock": "03:24",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "chart": true
+      },
+      "ms": 41,
+      "events": [],
+      "unchanged": true,
+      "exposureMs": 46
+    },
+    {
+      "task": "history",
+      "save": "history",
+      "build": 0,
+      "running": false,
+      "reason": "skip",
+      "before": {
+        "clock": "03:24",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "chart": true
+      },
+      "after": {
+        "clock": "03:24",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "chart": true
+      },
+      "ms": 15,
+      "events": [],
+      "unchanged": true,
+      "exposureMs": 23
+    }
+  ]
+}
