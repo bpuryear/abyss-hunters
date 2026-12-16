@@ -1468,11 +1468,12 @@ dialog:has(.returnCheck) [data-act=close]:focus{outline:2px solid #a8d5bf;outlin
   color:#d1dcd7;
 }
 
-/* The helm carries routine hull readings. Keep the inspection button
-   and the log in place when the boat has no damage to show. */
-#hullDock:not(.healthy) .inspectLabel,
-#game.regionalOrders #hullDock.healthy :is(#faults,#cutaway,#hullState,.hullLabel){display:none}
-#game.regionalOrders #hullDock.healthy .stamp{border:0;margin-bottom:0}
+/* Regional charts keep handling penalties beside the Damage shortcut.
+   The helm carries the hull and bilge readings in both sizes. */
+#game:not(.regionalOrders) #hullDock .inspectLabel,
+#game.regionalOrders #hullDock :is(#faults:empty,#cutaway,#hullState,.hullLabel){display:none}
+#game.regionalOrders #hullDock .stamp{border:0;margin-bottom:0}
+#game.regionalOrders #hullDock #faults{white-space:pre-line}
 #game.regionalOrders:not(.exterior) aside .slip #objective{
   font-size:1rem;line-height:1.35;margin:5px 0 4px
 }

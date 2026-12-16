@@ -1,0 +1,234 @@
+{
+  "old": [
+    {
+      "name": "regional",
+      "view": "chart",
+      "clock": "02:40 / 22:00",
+      "total": 136,
+      "counts": {
+        "top": 13,
+        "stage": 18,
+        "aside": 42,
+        "watchLine": 18,
+        "helm": 45
+      }
+    },
+    {
+      "name": "regional",
+      "view": "exterior",
+      "clock": "02:40 / 22:00",
+      "total": 86,
+      "counts": {
+        "top": 6,
+        "stage": 39,
+        "watchLine": 7,
+        "helm": 34
+      }
+    },
+    {
+      "name": "regional",
+      "view": "chartFolded",
+      "clock": "02:40 / 22:00",
+      "total": 104,
+      "counts": {
+        "top": 15,
+        "stage": 18,
+        "watchLine": 18,
+        "dispatch": 8,
+        "helm": 45
+      }
+    },
+    {
+      "name": "busy",
+      "view": "chart",
+      "clock": "06:55 / 22:00",
+      "total": 153,
+      "counts": {
+        "top": 21,
+        "stage": 18,
+        "aside": 50,
+        "watchLine": 18,
+        "helm": 46
+      }
+    },
+    {
+      "name": "busy",
+      "view": "exterior",
+      "clock": "06:55 / 22:00",
+      "total": 94,
+      "counts": {
+        "top": 12,
+        "stage": 40,
+        "watchLine": 7,
+        "helm": 35
+      }
+    },
+    {
+      "name": "busy",
+      "view": "chartFolded",
+      "clock": "06:55 / 22:00",
+      "total": 114,
+      "counts": {
+        "top": 23,
+        "stage": 18,
+        "watchLine": 18,
+        "dispatch": 9,
+        "helm": 46
+      }
+    },
+    {
+      "name": "expired",
+      "view": "chart",
+      "clock": "22:03 / 120:00",
+      "total": 136,
+      "counts": {
+        "top": 13,
+        "stage": 12,
+        "aside": 45,
+        "watchLine": 21,
+        "helm": 45
+      }
+    },
+    {
+      "name": "expired",
+      "view": "exterior",
+      "clock": "22:03 / 120:00",
+      "total": 87,
+      "counts": {
+        "top": 6,
+        "stage": 39,
+        "watchLine": 8,
+        "helm": 34
+      }
+    },
+    {
+      "name": "expired",
+      "view": "chartFolded",
+      "clock": "22:03 / 120:00",
+      "total": 109,
+      "counts": {
+        "top": 15,
+        "stage": 12,
+        "watchLine": 21,
+        "dispatch": 16,
+        "helm": 45
+      }
+    }
+  ],
+  "final": [
+    {
+      "name": "regional",
+      "view": "chart",
+      "clock": "02:40 / 22:00",
+      "total": 136,
+      "counts": {
+        "top": 13,
+        "stage": 18,
+        "aside": 42,
+        "watchLine": 18,
+        "helm": 45
+      }
+    },
+    {
+      "name": "regional",
+      "view": "exterior",
+      "clock": "02:40 / 22:00",
+      "total": 86,
+      "counts": {
+        "top": 6,
+        "stage": 39,
+        "watchLine": 7,
+        "helm": 34
+      }
+    },
+    {
+      "name": "regional",
+      "view": "chartFolded",
+      "clock": "02:40 / 22:00",
+      "total": 104,
+      "counts": {
+        "top": 15,
+        "stage": 18,
+        "watchLine": 18,
+        "dispatch": 8,
+        "helm": 45
+      }
+    },
+    {
+      "name": "busy",
+      "view": "chart",
+      "clock": "06:55 / 22:00",
+      "total": 144,
+      "counts": {
+        "top": 21,
+        "stage": 18,
+        "aside": 41,
+        "watchLine": 18,
+        "helm": 46
+      }
+    },
+    {
+      "name": "busy",
+      "view": "exterior",
+      "clock": "06:55 / 22:00",
+      "total": 94,
+      "counts": {
+        "top": 12,
+        "stage": 40,
+        "watchLine": 7,
+        "helm": 35
+      }
+    },
+    {
+      "name": "busy",
+      "view": "chartFolded",
+      "clock": "06:55 / 22:00",
+      "total": 114,
+      "counts": {
+        "top": 23,
+        "stage": 18,
+        "watchLine": 18,
+        "dispatch": 9,
+        "helm": 46
+      }
+    },
+    {
+      "name": "expired",
+      "view": "chart",
+      "clock": "22:03 / 120:00",
+      "total": 136,
+      "counts": {
+        "top": 13,
+        "stage": 12,
+        "aside": 45,
+        "watchLine": 21,
+        "helm": 45
+      }
+    },
+    {
+      "name": "expired",
+      "view": "exterior",
+      "clock": "22:03 / 120:00",
+      "total": 87,
+      "counts": {
+        "top": 6,
+        "stage": 39,
+        "watchLine": 8,
+        "helm": 34
+      }
+    },
+    {
+      "name": "expired",
+      "view": "chartFolded",
+      "clock": "22:03 / 120:00",
+      "total": 109,
+      "counts": {
+        "top": 15,
+        "stage": 12,
+        "watchLine": 21,
+        "dispatch": 16,
+        "helm": 45
+      }
+    }
+  ]
+}

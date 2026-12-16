@@ -153,6 +153,16 @@ export function waterReadout(m,repairing=false,pumping=false){
   return {percent,level,trend,badge,label,leak,urgent,summary}
 }
 
+// The chart helm already shows water level, trend and urgent water states.
+// Keep the remaining handling restrictions readable without opening Damage.
+export function chartFaults(m,hull){
+  if(!hull||m.water>=full)return ''
+  const lines=keys.filter(k=>m[k]).map(k=>
+    names[k]+(m[k]===2?' failed':' damaged')+' · '+effects[k])
+  if(!lines.length&&m.water&&(m.water>=highWater||hull<100))return 'Draining'
+  return lines.join('\n')
+}
+
 export function modules(m){
   return [...keys.map(k=>({name:names[k],status:['Sound','Damaged','Failed'][m[k]],bad:!!m[k]})),
     {name:'Water',status:waterBadge(m),bad:!!marks(m)||!!m.water}]
