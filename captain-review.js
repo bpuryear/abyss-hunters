@@ -50,7 +50,7 @@ function creditLine(entry,patrol,event){
   const label=entry.assigned?(entry.helped?'Assignment completed':'Assignment incomplete'):
     entry.helped?'Free patrol assistance':'Free patrol'
   return `<p class="creditLine"><span>${label} · ${duration(entry.seconds)} at sea</span>
-    <button id="patrolEvent${patrol}" data-patrol-event="${patrol}" aria-label="View ${event} for patrol ${patrol}">View ${event}</button></p>`
+    ${event?`<button id="patrolEvent${patrol}" data-patrol-event="${patrol}" aria-label="View ${event} for patrol ${patrol}">View ${event}</button>`:''}</p>`
 }
 
 export function yardSummary(report){
@@ -63,7 +63,7 @@ export function yardSummary(report){
     'Ready '+when.getUTCDate()+' June at '+when.toISOString().slice(11,19)+' UTC.'
 }
 
-function firstPatrol(report,entry,hasFollowUp){
+function firstPatrol(report,entry,hasFollowUp,interactive=true){
   const {responder,at,time,reliefAvailable}=report
   const transfer=hasFollowUp?'Morrow’s passengers were still waiting when Sable returned.':ferryCredit(report)
   const pickup=responder==='Sable'||responder==='Lark'?' · '+stamp(at)+' passengers boarded '+responder:''
@@ -75,7 +75,7 @@ function firstPatrol(report,entry,hasFollowUp){
     <p class="reviewTimes">06:00 departure${pickup} · ${stamp(time)} return</p>
     <p>${transfer} ${consequence}</p>
     ${report.yard?`<p>${yardSummary(report)}</p>`:''}
-    ${creditLine(entry,1,at==null?'return':responder==='none'?'notice':'transfer')}
+    ${creditLine(entry,1,!interactive?null:at==null?'return':responder==='none'?'notice':'transfer')}
   </section>`
 }
 
@@ -152,6 +152,31 @@ function bindRecord(show,career,restore,focus){
     button.onclick=()=>showTimeline(show,career,()=>restore(id),Number(button.dataset.patrolEvent))
   }
   document.getElementById(focus).focus()
+}
+
+// A loss stores no final voyage journal. Only settled patrols have a credit row.
+export function lossRecord(show,career,when,duty,back){
+  const first=career.portReport
+  const prior=first?firstPatrol(first,serviceLedger(career).entries[0],!!ferryUpdate(career),false):''
+  show('Service record',`<div id="captainReview">
+    <section class="reviewCommand">
+      <h3>Commander <bdi id="reviewName"></bdi></h3>
+      <strong>Royal Navy · HMS Sable</strong>
+    </section>
+    <div class="reviewLedger">
+      ${prior}
+      <section>
+        <h3>Patrol ${first?2:1} · ${duty}</h3>
+        <p class="reviewTimes">${when}</p>
+        <p>Command lost at sea.</p>
+      </section>
+    </div>
+    <button id="lossBack">Back to Command lost</button>
+  </div>`,'',false,'captain')
+  document.getElementById('reviewName').textContent=career.name
+  const button=document.getElementById('lossBack')
+  button.onclick=back
+  button.focus()
 }
 
 export function serviceRecord(show,career,back,focus='portBack'){

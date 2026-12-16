@@ -123,7 +123,10 @@
 }
 #panel[data-screen=captain] .creditLine button:hover{background:#37413c}
 #captainReview .creditLine{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:auto;padding-top:.55rem;color:#a6efca;font-size:.89rem}
-#captainReview #portBack{margin-top:1rem}
+#captainReview .reviewLedger section:only-child{grid-column:1/-1}
+#panel[data-screen=captain] #lossRecord{margin-bottom:1.1rem}
+#panel[data-screen=captain] #lossNew{margin-bottom:.4rem}
+#captainReview #lossBack,#captainReview #portBack{margin-top:1rem}
 #panel[data-screen=captain]:has(#campaignTimeline){width:min(94vw,65rem)}
 .reviewActions,.eventControls,#eventFrame{display:grid;gap:.7rem;align-items:center}
 .reviewActions{grid-template-columns:1fr 1fr}

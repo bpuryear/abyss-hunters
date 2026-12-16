@@ -316,3 +316,21 @@ Run `node --test captain-areas.test.js` for twelve first returns across seeds 7,
 After `npm run build && npm run offline`, run `node tools/captain-areas.mjs` and `node tools/captain-volunteer.mjs`. The [Linden runs](evidence/free-areas/report.json) start a new campaign or load the recorded seed 8 port, restore the departure and check the pickup or optional call. The [West runs](evidence/free-areas/west-volunteer.json) compare accepting and ignoring the call. Both use offline Chromium at 1440×900 with 120% UI and 1920×1080 with 100% UI. An independent agent reading the earlier Linden preview identified the pickup but could not tell how to switch exits or whether the boat would stop. The revised brief explains both. Human comprehension and Mac performance remain unverified.
 
 The 1,561-test suite ran before the last copy and map corrections. Both browser reports precede the final service-history map correction. The final source passed all 138 captain tests, a fresh build and offline packaging, and a repeat of the 24 area and timeline tests. The West Sound departure now highlights West Sound in history. The following passenger event still shows Morrow.
+
+## Service record after command loss
+
+[Roadmap reproduction for #9](https://github.com/bpuryear/abyss-hunters/issues/9#issuecomment-7781159267) · From **Continue campaign** open [Command lost](evidence/loss-record/1440-replacement-empty-loss.jpg) and choose **Service record**. Back or Escape returns focus to that button. Loading the earlier save remains a separate decision.
+
+- [First patrol](evidence/loss-record/1440-free-empty-record.jpg) shows the loss on 18 June at 06:05:05 UTC. There is no prior return.
+- [Second patrol](evidence/loss-record/1440-replacement-empty-record.jpg) retains the first return at 06:36:59 on 18 June. Lark took Morrow’s passengers. The captain gets no assist for that transfer. The Pier supplies patrol ends on 19 June at 06:05:05 UTC. Both earlier saves were at 06:00:00.
+- **Reference → Standalone results** reads the existing operations history. Compare [empty](evidence/loss-record/1920-replacement-empty-results.jpg) and [populated](evidence/loss-record/1920-replacement-populated-results.jpg) history with the same captain.
+
+The record uses the settled patrol and the stored loss timestamp. It does not reconstruct events between the earlier save and the loss. A blind Astra reader of the second record identified Lark, both patrol dates and the time of loss. The reader could not tell why command ended or what to do beyond Back from that image alone. The preceding screen gives the reason and available choices. The captain’s fate remains open.
+
+After `npm run build && npm run offline`, run these from the repository root.
+
+- `node tools/captain-loss.mjs` plays forward from saved departures through loss, reload, cancellation, deliberate rewind and confirmed replacement. [Live runs](evidence/loss-record/live.json)
+- `node tools/captain-loss-record.mjs` opens the two saved loss reports at 1440×900 with 120% text and 1920×1080 with 100% text, each with and without prior standalone results. It compares the stored campaign, standalone save and history at each step, including cancellation and reload. [Read-only runs](evidence/loss-record/report.json)
+- `node tools/dialog-reference.mjs` checks keyboard access, dialog naming, focus restoration and unchanged storage at 1440×900. [Reference checks](evidence/loss-record/reference.json)
+
+The eight read-only runs made 120 storage comparisons. A separate live rerun initially timed out on Chromium navigation at five seconds while the suite was running. The harness now permits 30 seconds for navigation while retaining the five-second action timeout. These controlled-clock checks do not measure real-time performance.

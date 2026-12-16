@@ -37,6 +37,7 @@ async function play(c,width,height,scale){
       {name:'options',value:JSON.stringify({scale,assist:false})}]}
   ]}})
   p.setDefaultTimeout(5000)
+  p.setDefaultNavigationTimeout(30000)
   p.on('pageerror',e=>report.errors.push(e.message))
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
   const start=new Date('2026-01-01'),press=k=>p.keyboard.press(k),tick=ms=>p.clock.fastForward(ms)
