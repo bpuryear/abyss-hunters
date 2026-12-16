@@ -9,7 +9,7 @@ writeFileSync('register.json',JSON.stringify(navalRegister,null,2))
 // Start each new study beside its visual comparison. Keep years contiguous
 // so filtering and the era headings agree even when a batch spans two eras.
 const periods=[1987,1917,1944,1943]
-const pairs=['kortenaer','bremen','sierra','akula','castle','island','hunt','hvid','agdlek','tourville','leygues','jeanne','durance','daphne','agosta','rubis','redoutable','skram','juel','wielingen','hamburg','zuiderkruis','iroquois','annapolis','stlaurent','restigouche','protecteur','tromp','suffren','fearless','kobben','type206','zwaardvis','whidbey','newport','narvik','nordkapp','cavour','courbet','tegetthoff','enterprise','essex','yamato','fletcher','blackswan','river','bogue','u175','viic']
+const pairs=['kortenaer','bremen','clemenceau','slava','ouragan','estienne','descubierta','sierra','akula','castle','island','hunt','hvid','agdlek','tourville','leygues','jeanne','durance','daphne','agosta','rubis','redoutable','skram','juel','wielingen','hamburg','zuiderkruis','iroquois','annapolis','stlaurent','restigouche','protecteur','tromp','suffren','fearless','kobben','type206','zwaardvis','whidbey','newport','narvik','nordkapp','cavour','courbet','tegetthoff','enterprise','essex','yamato','fletcher','blackswan','river','bogue','u175','viic']
 const rank=v=>pairs.includes(v.model)?pairs.indexOf(v.model):pairs.length
 const order=[...navalRegister].sort((a,b)=>periods.indexOf(a.year)-periods.indexOf(b.year)||rank(a)-rank(b))
 if(order.length!==navalRegister.length||new Set(order.map(v=>v.model)).size!==order.length)throw Error('Incomplete or duplicate roster')

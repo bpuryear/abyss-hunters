@@ -23,7 +23,7 @@ def check(folder, model):
     assert len(parts) >= 2, model
     # These rigs have fixed sockets on the hull, except for the fender.
     # Its ropes run through two moving mitts without piercing the hands.
-    supported = model in {'castle', 'island', 'hunt', 'hvid', 'agdlek', 'sierra', 'akula'}
+    supported = model in {'castle', 'island', 'hunt', 'hvid', 'agdlek', 'sierra', 'akula', 'slava', 'estienne'}
     if supported:
         hull, = [o for o in scene.objects if o.type == 'MESH' and not o.get('fitting')]
         body = surfaces(hull)

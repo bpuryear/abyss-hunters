@@ -140,7 +140,14 @@ export const northernSubs=[
   hull('sierra','Sierra I','USSR',107,12.3,'sub'),
   hull('akula','Akula','USSR',110.3,13.6,'sub')
 ]
-export const yardShips=[...waveThree,...waveFour,...auxiliaryDecks,...norwegianPair,...atlanticStudies,...pacificStudies,...mediterraneanStudies,...europeanStudies,...coastalStudies,...canadianStudies,...northernStudies,...frenchStudies,...frenchSurface,...northernPatrol,...northernSubs]
+export const waveSixSurface=[
+  hull('clemenceau','Clemenceau','France',265,32,'ship',1987,'Carrier'),
+  hull('slava','Slava','USSR',186.4,20.8,'ship',1987,'Cruiser'),
+  hull('ouragan','Ouragan','France',149,21.5,'ship',1987,'Landing ship'),
+  hull('estienne','D’Estienne d’Orves','France',80.5,10.3),
+  hull('descubierta','Descubierta','Spain',88.9,10.4,'ship',1987,'Corvette')
+]
+export const yardShips=[...waveThree,...waveFour,...auxiliaryDecks,...norwegianPair,...atlanticStudies,...pacificStudies,...mediterraneanStudies,...europeanStudies,...coastalStudies,...canadianStudies,...northernStudies,...frenchStudies,...frenchSurface,...northernPatrol,...northernSubs,...waveSixSurface]
 export const navalRegister=[
   hull('losangeles','Los Angeles','US',110,10,'sub'),
   hull('sturgeon','Sturgeon','US',89,9.7,'sub'),

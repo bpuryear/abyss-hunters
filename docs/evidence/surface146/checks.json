@@ -1,0 +1,854 @@
+{
+  "main": "59921d0d0324079898e8110f8b8964b0dc998d3d",
+  "offline": "9f32541bbdf8adf1bc601f21175391227e5b3b96df04acf0b3db40ea7cdbe504",
+  "viewer": "5a402ed6d081721b146c0636feeb05b2b55bbe3ab15a288324cbd5834b71defb",
+  "motion": [
+    {
+      "id": "clemenceau",
+      "tracks": [
+        "Ascenseur tribord",
+        "Tracteur",
+        "Essieu -1",
+        "Essieu 1"
+      ],
+      "samples": 103,
+      "maximumErrorM": 2.374033745453362e-06,
+      "sha256": "8315fd2253b783144bf5468865b3b68513ba23fb2f5752b7ec4c6697acad5bb7"
+    },
+    {
+      "id": "slava",
+      "tracks": [
+        "Weather balloon",
+        "Striped windsock",
+        "Deck signal 2.41 -1",
+        "Deck signal 2.41 1",
+        "Deck signal -2 -1",
+        "Deck signal -2 1",
+        "Deck signal 3 -1",
+        "Deck signal 3 1"
+      ],
+      "samples": 103,
+      "maximumErrorM": 6.634010494157565e-07,
+      "sha256": "abde60c9a9910b9eb4f3a59bad7df5fa02749fe9cd60a51727b1067c46ee58f2"
+    },
+    {
+      "id": "ouragan",
+      "tracks": [
+        "Tricolore",
+        "Cross travel and sling",
+        "Well cradle and landing craft"
+      ],
+      "samples": 103,
+      "maximumErrorM": 9.605162287572974e-07,
+      "sha256": "6600b18b912adf412fcdd58b6139d89f8a32cacaed9d94ee7efacef5c1adcfc0"
+    },
+    {
+      "id": "estienne",
+      "tracks": [
+        "Tricolore",
+        "Hose take-up",
+        "Ratchet and sleeve"
+      ],
+      "samples": 103,
+      "maximumErrorM": 5.630950063115777e-07,
+      "sha256": "245ef1696d0d2987599ef05458be135a26ea96805ba4388d798600ee9e578d86"
+    },
+    {
+      "id": "descubierta",
+      "tracks": [
+        "Rojigualda",
+        "Bote de servicio"
+      ],
+      "samples": 103,
+      "maximumErrorM": 5.664112917647879e-07,
+      "sha256": "589bfc83bd71a19c03056612fd75253f75c1ddfd492d09c7278026ade69bd33d"
+    }
+  ],
+  "geometry": [
+    {
+      "id": "clemenceau",
+      "triangles": 21798,
+      "distant": 13460,
+      "reductionPct": 38.2512157,
+      "side": 0.9990359,
+      "top": 0.9987997,
+      "sha256": "2fcc7b53b694f1f23f269b25e1d9e8d021910fd9d12e95cdf845bcf40dcae9db"
+    },
+    {
+      "id": "slava",
+      "triangles": 19778,
+      "distant": 5350,
+      "reductionPct": 72.9497421,
+      "side": 0.9965835,
+      "top": 1,
+      "sha256": "96aa8bee5bb27c81e7aa589595eed26b49b60e1607d6ed49cf5382ed937a3bfe"
+    },
+    {
+      "id": "ouragan",
+      "triangles": 15782,
+      "distant": 4510,
+      "reductionPct": 71.4231403,
+      "side": 0.995478,
+      "top": 1,
+      "sha256": "451883b9f623114931dca07634f66eca21e2014ef4c81b8b1d40a0b983c5e794"
+    },
+    {
+      "id": "estienne",
+      "triangles": 15098,
+      "distant": 8165,
+      "reductionPct": 45.9199894,
+      "side": 0.9963277,
+      "top": 1,
+      "sha256": "7af0a8568ac3fefdf9f24cb322b7eef2f5eaec08960adeaef39ccd6e27444098"
+    },
+    {
+      "id": "descubierta",
+      "triangles": 9760,
+      "distant": 4652,
+      "reductionPct": 52.3360656,
+      "side": 0.994185,
+      "top": 1,
+      "sha256": "fad322eef5b3270b80e7fd01413a31bf8ece83576088c13386ad099bc0f20122"
+    }
+  ],
+  "mounts": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "browser": "156.0.8078.79",
+    "sha256": "9f32541bbdf8adf1bc601f21175391227e5b3b96df04acf0b3db40ea7cdbe504",
+    "frames": [
+      {
+        "id": "clemenceau",
+        "name": "Clemenceau",
+        "margin": 112.57556896775009,
+        "triangles": 2998,
+        "length": 265.34519958496094,
+        "hierarchy": true
+      },
+      {
+        "id": "slava",
+        "name": "Slava",
+        "margin": 103.58607515425683,
+        "triangles": 2830,
+        "length": 186.47528076171875,
+        "hierarchy": true
+      },
+      {
+        "id": "estienne",
+        "name": "D’Estienne d’Orves",
+        "margin": 156.4603742154129,
+        "triangles": 2300,
+        "length": 80.55731582641602,
+        "hierarchy": true
+      },
+      {
+        "id": "descubierta",
+        "name": "Descubierta",
+        "margin": 104.97616605216876,
+        "triangles": 2914,
+        "length": 88.97528839111328,
+        "hierarchy": true
+      }
+    ],
+    "errors": [],
+    "passed": true
+  },
+  "miniatures": [
+    {
+      "id": "clemenceau",
+      "frames": 288,
+      "delta": 4.6511318358560816e-07,
+      "bytes": 170824
+    },
+    {
+      "id": "slava",
+      "frames": 288,
+      "delta": 4.210021372630379e-07,
+      "bytes": 159848
+    },
+    {
+      "id": "estienne",
+      "frames": 288,
+      "delta": 4.593590361423594e-07,
+      "bytes": 119944
+    },
+    {
+      "id": "descubierta",
+      "frames": 288,
+      "delta": 4.977734240352305e-07,
+      "bytes": 165284
+    }
+  ],
+  "clearance": [
+    "clemenceau 4 parts, 96 poses clear",
+    "slava 8 parts, 96 poses clear",
+    "ouragan 3 parts, 96 poses clear",
+    "estienne 3 parts, 96 poses clear",
+    "descubierta 2 parts, 96 poses clear"
+  ],
+  "contacts": [
+    {
+      "model": "clemenceau",
+      "site": "lamp",
+      "part": "box_lamp",
+      "centre_dy_m": "0.0000000",
+      "foot_m": "0.3542",
+      "clear_m": "0.8",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "clemenceau",
+      "site": "mount",
+      "part": "plinth",
+      "centre_dy_m": "0.0000000",
+      "foot_m": "1.3200",
+      "clear_m": "1.84",
+      "ring149": "1",
+      "ring155": "1",
+      "ring168": "1",
+      "ring183": "1"
+    },
+    {
+      "model": "slava",
+      "site": "lamp",
+      "part": "box_lamp",
+      "centre_dy_m": "0.0000001",
+      "foot_m": "0.3542",
+      "clear_m": "0.38",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "slava",
+      "site": "mount",
+      "part": "plinth",
+      "centre_dy_m": "0.0000005",
+      "foot_m": "1.3200",
+      "clear_m": "1.61",
+      "ring149": "1",
+      "ring155": "1",
+      "ring168": "0",
+      "ring183": "0"
+    },
+    {
+      "model": "ouragan",
+      "site": "lamp",
+      "part": "lamp",
+      "centre_dy_m": "0.0000004",
+      "foot_m": "0.3650",
+      "clear_m": "0.67",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "estienne",
+      "site": "lamp",
+      "part": "box_lamp",
+      "centre_dy_m": "-0.0000003",
+      "foot_m": "0.3542",
+      "clear_m": "0.76",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "estienne",
+      "site": "mount",
+      "part": "plinth",
+      "centre_dy_m": "-0.0000003",
+      "foot_m": "1.3200",
+      "clear_m": "1.66",
+      "ring149": "1",
+      "ring155": "1",
+      "ring168": "0",
+      "ring183": "0"
+    },
+    {
+      "model": "descubierta",
+      "site": "lamp",
+      "part": "box_lamp",
+      "centre_dy_m": "0.0000004",
+      "foot_m": "0.3542",
+      "clear_m": "0.44",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "descubierta",
+      "site": "mount",
+      "part": "plinth",
+      "centre_dy_m": "0.0000004",
+      "foot_m": "1.3200",
+      "clear_m": "1.88",
+      "ring149": "1",
+      "ring155": "1",
+      "ring168": "1",
+      "ring183": "1"
+    }
+  ],
+  "zoom": [
+    {
+      "id": "clemenceau",
+      "tag": "near",
+      "frame": 5,
+      "geometry": 983,
+      "length": 265.34519958496094,
+      "deckTriangles": 1116,
+      "distance": 551.9516452855291,
+      "start": 0,
+      "count": 65394,
+      "total": 65394
+    },
+    {
+      "id": "clemenceau",
+      "tag": "far",
+      "frame": 6,
+      "geometry": 983,
+      "length": 265.34519958496094,
+      "deckTriangles": 1116,
+      "distance": 1013.2909780634739,
+      "start": 0,
+      "count": 40380,
+      "total": 65394
+    },
+    {
+      "id": "clemenceau",
+      "tag": "return",
+      "frame": 7,
+      "geometry": 983,
+      "length": 265.34519958496094,
+      "deckTriangles": 1116,
+      "distance": 551.951645285529,
+      "start": 0,
+      "count": 65394,
+      "total": 65394
+    },
+    {
+      "id": "slava",
+      "tag": "near",
+      "frame": 5,
+      "geometry": 983,
+      "length": 186.47528076171875,
+      "deckTriangles": 1188,
+      "distance": 388.29357578324044,
+      "start": 0,
+      "count": 59334,
+      "total": 59334
+    },
+    {
+      "id": "slava",
+      "tag": "far",
+      "frame": 6,
+      "geometry": 983,
+      "length": 186.47528076171875,
+      "deckTriangles": 1188,
+      "distance": 712.7940646331018,
+      "start": 0,
+      "count": 16050,
+      "total": 59334
+    },
+    {
+      "id": "slava",
+      "tag": "return",
+      "frame": 7,
+      "geometry": 983,
+      "length": 186.47528076171875,
+      "deckTriangles": 1188,
+      "distance": 388.2935757832404,
+      "start": 0,
+      "count": 59334,
+      "total": 59334
+    },
+    {
+      "id": "ouragan",
+      "tag": "near",
+      "frame": 5,
+      "geometry": 983,
+      "length": 149.03182220458984,
+      "deckTriangles": 2868,
+      "distance": 413.8319593592489,
+      "start": 0,
+      "count": 47346,
+      "total": 47346
+    },
+    {
+      "id": "ouragan",
+      "tag": "far",
+      "frame": 6,
+      "geometry": 983,
+      "length": 149.03182220458984,
+      "deckTriangles": 2868,
+      "distance": 759.6884565566983,
+      "start": 0,
+      "count": 13530,
+      "total": 47346
+    },
+    {
+      "id": "ouragan",
+      "tag": "return",
+      "frame": 7,
+      "geometry": 983,
+      "length": 149.03182220458984,
+      "deckTriangles": 2868,
+      "distance": 413.83195935924886,
+      "start": 0,
+      "count": 47346,
+      "total": 47346
+    },
+    {
+      "id": "estienne",
+      "tag": "near",
+      "frame": 5,
+      "geometry": 983,
+      "length": 80.55731582641602,
+      "deckTriangles": 1204,
+      "distance": 389.37367534581944,
+      "start": 0,
+      "count": 45294,
+      "total": 45294
+    },
+    {
+      "id": "estienne",
+      "tag": "far",
+      "frame": 6,
+      "geometry": 983,
+      "length": 80.55731582641602,
+      "deckTriangles": 1204,
+      "distance": 714.7940204841871,
+      "start": 0,
+      "count": 24495,
+      "total": 45294
+    },
+    {
+      "id": "estienne",
+      "tag": "return",
+      "frame": 7,
+      "geometry": 983,
+      "length": 80.55731582641602,
+      "deckTriangles": 1204,
+      "distance": 389.3736753458194,
+      "start": 0,
+      "count": 45294,
+      "total": 45294
+    },
+    {
+      "id": "descubierta",
+      "tag": "near",
+      "frame": 5,
+      "geometry": 983,
+      "length": 88.97528839111328,
+      "deckTriangles": 1320,
+      "distance": 391.9114045352689,
+      "start": 0,
+      "count": 29280,
+      "total": 29280
+    },
+    {
+      "id": "descubierta",
+      "tag": "far",
+      "frame": 6,
+      "geometry": 983,
+      "length": 88.97528839111328,
+      "deckTriangles": 1320,
+      "distance": 719.4381167096592,
+      "start": 0,
+      "count": 13956,
+      "total": 29280
+    },
+    {
+      "id": "descubierta",
+      "tag": "return",
+      "frame": 7,
+      "geometry": 983,
+      "length": 88.97528839111328,
+      "deckTriangles": 1320,
+      "distance": 391.9114045352689,
+      "start": 0,
+      "count": 29280,
+      "total": 29280
+    }
+  ],
+  "restored": [
+    "Restored clemenceau 00:01 Clemenceau 265 m",
+    "Restored slava 00:01 Slava 186.4 m",
+    "Restored ouragan 00:01 Ouragan 149 m",
+    "Restored estienne 00:01 D’Estienne d’Orves 80.5 m",
+    "Restored descubierta 00:00 Descubierta 88.9 m"
+  ],
+  "chart": {
+    "blender": "4.3.2",
+    "file": "Fleet.blend",
+    "bytes": 52426992,
+    "animated_parts": 711,
+    "external_dependencies": [],
+    "checks": "Reopened, verified mesh counts, paint hashes, unit scale, camera framing and separated model and text bounds at frame 0. Verified movement and loop at frame 288.",
+    "sha256": "1c8115cd5fe85f58eabe892eb2a087e289c0c9949105f1112ea041a753a0f902",
+    "vessels": 146,
+    "new": {
+      "clemenceau": {
+        "title": "Clemenceau",
+        "year": 1987,
+        "length": 265,
+        "mesh": {
+          "vertices": 42654,
+          "faces": 10428,
+          "paint": "Paint",
+          "paint_sha256": "41b10ed2aaaec399e6598943b8968cdd73277b9ce37c08aff406ed96e603fc04",
+          "keys": 0
+        },
+        "parts": {
+          "Clemenceau | Deck03": {
+            "vertices": 312,
+            "faces": 64,
+            "paint": "Paint",
+            "paint_sha256": "85da6e77719f86c8dd7b5a4b171fecdf97c9b2c6db8bed5bb35c68e20e68e477",
+            "keys": 0
+          },
+          "Clemenceau | Deck02": {
+            "vertices": 312,
+            "faces": 64,
+            "paint": "Paint",
+            "paint_sha256": "85da6e77719f86c8dd7b5a4b171fecdf97c9b2c6db8bed5bb35c68e20e68e477",
+            "keys": 0
+          },
+          "Clemenceau | Deck01": {
+            "vertices": 360,
+            "faces": 84,
+            "paint": "Paint",
+            "paint_sha256": "70e39aa0c8ac18e3c66de4f34d4758d8348d19b3228314ba7a1978ad7efb8da9",
+            "keys": 0
+          },
+          "Clemenceau | Deck00": {
+            "vertices": 1030,
+            "faces": 237,
+            "paint": "Paint",
+            "paint_sha256": "f7702686f312ec90bf409aca5c8d7a68104d4165aed4bdebf1be4321ede2d7e3",
+            "keys": 0
+          },
+          "Clemenceau | Lamp": {
+            "vertices": 1600,
+            "faces": 352,
+            "paint": "Paint",
+            "paint_sha256": "db71c7fcf742a8be1b5e067b5409704373efa13111b982c410e72f9bd6f17863",
+            "keys": 0
+          },
+          "Clemenceau | Plinth": {
+            "vertices": 760,
+            "faces": 182,
+            "paint": "Paint",
+            "paint_sha256": "95c10c59ca462921c9c230e02bac3b6c68578ad73e4fc2dcd1754419bda2c81e",
+            "keys": 0
+          },
+          "Clemenceau | Pod": {
+            "vertices": 2116,
+            "faces": 508,
+            "paint": "Paint",
+            "paint_sha256": "d6fe88d59ce973350e5c3bd5bf3896b4de38326c10f7ece04abb587a6787f933",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          -537.699951171875,
+          -272.35479736328125,
+          -224.34889221191406,
+          -137.6195068359375
+        ]
+      },
+      "slava": {
+        "title": "Slava",
+        "year": 1987,
+        "length": 186.4,
+        "mesh": {
+          "vertices": 36822,
+          "faces": 8522,
+          "paint": "Paint",
+          "paint_sha256": "40760982462b3087b1e669b4c4dc0ae5b3bfe9644f96d0e1cd0592f9dc95254a",
+          "keys": 0
+        },
+        "parts": {
+          "Slava | Deck07": {
+            "vertices": 108,
+            "faces": 24,
+            "paint": "Paint",
+            "paint_sha256": "e9e0343d45d28d06fbfa092fde7ebd4ce943904b5f35ddb71d42f92bcbe1b933",
+            "keys": 0
+          },
+          "Slava | Deck06": {
+            "vertices": 108,
+            "faces": 24,
+            "paint": "Paint",
+            "paint_sha256": "e9e0343d45d28d06fbfa092fde7ebd4ce943904b5f35ddb71d42f92bcbe1b933",
+            "keys": 0
+          },
+          "Slava | Deck05": {
+            "vertices": 72,
+            "faces": 16,
+            "paint": "Paint",
+            "paint_sha256": "7008fbb3b05b931f3cface40115d2dbd07d3158ffa19c7dffe0e5fdb21d112dd",
+            "keys": 0
+          },
+          "Slava | Deck04": {
+            "vertices": 72,
+            "faces": 16,
+            "paint": "Paint",
+            "paint_sha256": "7008fbb3b05b931f3cface40115d2dbd07d3158ffa19c7dffe0e5fdb21d112dd",
+            "keys": 0
+          },
+          "Slava | Deck03": {
+            "vertices": 72,
+            "faces": 16,
+            "paint": "Paint",
+            "paint_sha256": "b0c046ec73a44e98583bd172c59756c9b3daa1008168bf61b1489c00738b0f85",
+            "keys": 0
+          },
+          "Slava | Deck02": {
+            "vertices": 72,
+            "faces": 16,
+            "paint": "Paint",
+            "paint_sha256": "b0c046ec73a44e98583bd172c59756c9b3daa1008168bf61b1489c00738b0f85",
+            "keys": 0
+          },
+          "Slava | Deck01": {
+            "vertices": 564,
+            "faces": 112,
+            "paint": "Paint",
+            "paint_sha256": "f9eb7bbb2796d2fd48cada06436bc3ac237a04e9b204294152d1e57a21e0eae7",
+            "keys": 0
+          },
+          "Slava | Deck00": {
+            "vertices": 1186,
+            "faces": 309,
+            "paint": "Paint",
+            "paint_sha256": "8fd5313e9f9d3ad7c29f9fb470a7692b04be498f7a2a07c4789057fc4d6b57e2",
+            "keys": 0
+          },
+          "Slava | Lamp": {
+            "vertices": 1600,
+            "faces": 352,
+            "paint": "Paint",
+            "paint_sha256": "db71c7fcf742a8be1b5e067b5409704373efa13111b982c410e72f9bd6f17863",
+            "keys": 0
+          },
+          "Slava | Plinth": {
+            "vertices": 760,
+            "faces": 182,
+            "paint": "Paint",
+            "paint_sha256": "95c10c59ca462921c9c230e02bac3b6c68578ad73e4fc2dcd1754419bda2c81e",
+            "keys": 0
+          },
+          "Slava | Pod": {
+            "vertices": 2116,
+            "faces": 508,
+            "paint": "Paint",
+            "paint_sha256": "d6fe88d59ce973350e5c3bd5bf3896b4de38326c10f7ece04abb587a6787f933",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          99.89997863769531,
+          286.3752746582031,
+          431.5572814941406,
+          481.5662841796875
+        ]
+      },
+      "ouragan": {
+        "title": "Ouragan",
+        "year": 1987,
+        "length": 149,
+        "mesh": {
+          "vertices": 30832,
+          "faces": 7525,
+          "paint": "Paint",
+          "paint_sha256": "0a200bb4f424df5a7fa54351655bcefe703dbb91352085ffe71ba920344485b5",
+          "keys": 0
+        },
+        "parts": {
+          "Ouragan | Deck02": {
+            "vertices": 3944,
+            "faces": 906,
+            "paint": "Paint",
+            "paint_sha256": "d78080665b8cf7c91bb2a9ae7fe2b754f6a0645d634461335cb8c2f0b099b559",
+            "keys": 0
+          },
+          "Ouragan | Deck01": {
+            "vertices": 1320,
+            "faces": 316,
+            "paint": "Paint",
+            "paint_sha256": "bd34ddca0339d84f36baab559575495b65dbae67fd9ba90361dcc107a369acbf",
+            "keys": 0
+          },
+          "Ouragan | Deck00": {
+            "vertices": 96,
+            "faces": 24,
+            "paint": "Paint",
+            "paint_sha256": "f2a33ea226534a463761c80cbdad2d407b21543798c40be73390e5a6ec84483a",
+            "keys": 0
+          },
+          "Ouragan | Lamp": {
+            "vertices": 2200,
+            "faces": 510,
+            "paint": "Paint",
+            "paint_sha256": "b553e198cbcffb91c410a0117aec87e2317b48146120282556b3173fda50740b",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          -173.89999389648438,
+          -24.86817741394043,
+          -431.0447082519531,
+          -381.52325439453125
+        ]
+      },
+      "estienne": {
+        "title": "D’Estienne d’Orves",
+        "year": 1987,
+        "length": 80.5,
+        "mesh": {
+          "vertices": 28448,
+          "faces": 6675,
+          "paint": "Paint",
+          "paint_sha256": "fac80283d085fc9455ade69109a265fb7928411faf289c44d6773ddf9f1d5a41",
+          "keys": 0
+        },
+        "parts": {
+          "D’Estienne d’Orves | Deck02": {
+            "vertices": 404,
+            "faces": 90,
+            "paint": "Paint",
+            "paint_sha256": "c2b3c6c0ce8bf487dcbd649e775b929ff39e4777e0153cb6bb1d17fe58eda1ce",
+            "keys": 0
+          },
+          "D’Estienne d’Orves | Deck01": {
+            "vertices": 1560,
+            "faces": 308,
+            "paint": "Paint",
+            "paint_sha256": "25ec5d8310487c7301dc91ecbc8529ba29e4f4c44c04b729372e12790eea3d7a",
+            "keys": 0
+          },
+          "D’Estienne d’Orves | Deck00": {
+            "vertices": 72,
+            "faces": 18,
+            "paint": "Paint",
+            "paint_sha256": "f827b7fb38dd280c9651d5d693a9e22f14ffc608c2fdbefecf769e3a69caa462",
+            "keys": 0
+          },
+          "D’Estienne d’Orves | Lamp": {
+            "vertices": 1600,
+            "faces": 352,
+            "paint": "Paint",
+            "paint_sha256": "db71c7fcf742a8be1b5e067b5409704373efa13111b982c410e72f9bd6f17863",
+            "keys": 0
+          },
+          "D’Estienne d’Orves | Plinth": {
+            "vertices": 760,
+            "faces": 182,
+            "paint": "Paint",
+            "paint_sha256": "95c10c59ca462921c9c230e02bac3b6c68578ad73e4fc2dcd1754419bda2c81e",
+            "keys": 0
+          },
+          "D’Estienne d’Orves | Pod": {
+            "vertices": 2116,
+            "faces": 508,
+            "paint": "Paint",
+            "paint_sha256": "d6fe88d59ce973350e5c3bd5bf3896b4de38326c10f7ece04abb587a6787f933",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          389.70001220703125,
+          470.2572937011719,
+          -399.5596923828125,
+          -369.8722229003906
+        ]
+      },
+      "descubierta": {
+        "title": "Descubierta",
+        "year": 1987,
+        "length": 88.9,
+        "mesh": {
+          "vertices": 19054,
+          "faces": 4647,
+          "paint": "Paint",
+          "paint_sha256": "b0b6d649895eea4b7de0e4aa182f1f0c2d3f95eefb74768fbea04d7a3bceaa01",
+          "keys": 0
+        },
+        "parts": {
+          "Descubierta | Deck01": {
+            "vertices": 2228,
+            "faces": 514,
+            "paint": "Paint",
+            "paint_sha256": "131ea7637b5b35329386bb20d64f3a2977116af746514eafb34e3d7c46200c76",
+            "keys": 0
+          },
+          "Descubierta | Deck00": {
+            "vertices": 240,
+            "faces": 60,
+            "paint": "Paint",
+            "paint_sha256": "d2f070bf4d2ff5ca20c17b068618f8586dcf9dec21337cc071b5999c7ba569d6",
+            "keys": 0
+          },
+          "Descubierta | Lamp": {
+            "vertices": 1600,
+            "faces": 352,
+            "paint": "Paint",
+            "paint_sha256": "db71c7fcf742a8be1b5e067b5409704373efa13111b982c410e72f9bd6f17863",
+            "keys": 0
+          },
+          "Descubierta | Plinth": {
+            "vertices": 760,
+            "faces": 182,
+            "paint": "Paint",
+            "paint_sha256": "95c10c59ca462921c9c230e02bac3b6c68578ad73e4fc2dcd1754419bda2c81e",
+            "keys": 0
+          },
+          "Descubierta | Pod": {
+            "vertices": 2116,
+            "faces": 508,
+            "paint": "Paint",
+            "paint_sha256": "d6fe88d59ce973350e5c3bd5bf3896b4de38326c10f7ece04abb587a6787f933",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          389.6999816894531,
+          478.67523193359375,
+          -441.48309326171875,
+          -412.959716796875
+        ]
+      }
+    }
+  },
+  "rebuild": [
+    "clemenceau all three match",
+    "slava all three match",
+    "ouragan all three match",
+    "estienne all three match",
+    "descubierta all three match"
+  ],
+  "suite": [
+    "ℹ 12862 triangles, 938828 geometry bytes, 0 collapsed",
+    "ℹ 11052 triangles, 797728 geometry bytes, 0 collapsed",
+    "ℹ 9324 triangles, 526140 geometry bytes, 0 collapsed",
+    "ℹ 1996 → 4092 triangles, 85 m overall",
+    "ℹ tests 2164",
+    "ℹ suites 0",
+    "ℹ pass 2164",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0",
+    "ℹ duration_ms 149329.590271"
+  ]
+}

@@ -20,7 +20,8 @@ const mountYaw={
  forrestal:.65,kittyhawk:.65,kiev:.65,kashin:3.14,spruance:1.56,brooke:-1.04,
  knox:-2.6,kresta1:-1.04,bremen:1.05,bristol:1.05,kynda:-.52,longbeach:.52
 }
-const detailSize={sierra:1.38,akula:1.17,castle:3.1,island:4.9,hunt:3.5,hvid:8.1,agdlek:3.2,
+const detailSize={clemenceau:13,slava:6.2,ouragan:12,estienne:2.55,descubierta:4.5,
+ sierra:1.38,akula:1.17,castle:3.1,island:4.9,hunt:3.5,hvid:8.1,agdlek:3.2,
  jeanne:11.4,tourville:6.5,leygues:4.7,durance:8.8,
  daphne:2.75,agosta:2.35,rubis:1.7,redoutable:3.4,
  restigouche:3.9,protecteur:6.4,zwaardvis:6.35,
