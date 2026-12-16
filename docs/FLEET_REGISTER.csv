@@ -1,0 +1,280 @@
+wave,period,nation,role,family,status,review
+0,1987,UK,Submarine,Trafalgar,Existing art,Player model and moving mast
+0,1987,Canada,Submarine,Oberon,Existing art,Shared UK family. Keep Canadian markings
+0,1987,USSR,Submarine,Victor III,Existing art,Group Victor I and II as separate later studies under Victor
+0,1987,UK,Carrier,Invincible,Existing art,Compare period deck and island changes
+0,1987,USA,Capital,Iowa,Existing art,Also a 1944 slot. Commission a separate wartime fit
+0,1987,UK,Support,Fort Grange,Existing art,Keep period RFA naming
+0,1987,USSR,Support,Boris Chilikin,Existing art,
+0,1987,USSR,Escort,Krivak I,Existing art,Krivak II belongs in this art family
+1,1984 + 1987,USA,Submarine,Los Angeles,New family,Early hull first. Hold later sail changes
+1,1984 + 1987,USA,Submarine,Sturgeon,New family,Start with short hull
+1,1984 + 1987,UK,Submarine,Swiftsure,New family,Compare with Trafalgar at equal scale
+1,1984 + 1987,USSR,Submarine,Tango,New family,High casing comparison
+1,1984 + 1987,USSR,Submarine,Foxtrot,New family,Older silhouette beside Tango
+1,1984 + 1987,USSR,Submarine,Oscar I,New family,Keep Oscar II as a later fit
+1,1984 + 1987,USA,Escort,Oliver Hazard Perry,New family,Short hull first. Spanish Santa María is a separate 1987 fit
+1,1984 + 1987,USA,Escort,Spruance,New family,Keep period deck profile
+1,1984 + 1987,UK,Escort,Type 42,New family,Sheffield class. Use an in-service sister
+1,1984 + 1987,UK,Escort,Type 22,New family,Broadsword class. Batch 1 first
+1,1984 + 1987,USSR,Escort,Udaloy I,New family,Compare afterdeck with Sovremenny
+1,1984 + 1987,USSR,Escort,Sovremenny,New family,Check actual 1984 sister
+2,1984 + 1987,USA,Carrier,Nimitz,New family,Start with Dwight D. Eisenhower
+2,1984 + 1987,USA,Carrier,Forrestal,New family,
+2,1984 + 1987,USA,Carrier,Kitty Hawk,New family,Include America as a variant
+2,1984 + 1987,UK,Escort,Leander,New family,Include Van Speijk derivative. Check transfer dates
+2,1984 + 1987,UK,Escort,Type 21,New family,Amazon class
+2,1984 + 1987,UK,Escort,Bristol,New family,Single ship
+2,1984 + 1987,USSR,Carrier,Kiev,New family,Exclude Baku from early fits
+2,1984 + 1987,USSR,Cruiser,Kirov,New family,Use Soviet-era names
+2,1984 + 1987,USSR,Cruiser,Kresta I,New family,
+2,1984 + 1987,USSR,Cruiser,Kresta II,New family,
+2,1984 + 1987,USSR,Cruiser,Kynda,New family,
+2,1984 + 1987,USSR,Escort,Kashin,New family,
+2,1984 + 1987,USSR,Escort,Grisha,New family,Begin with Grisha III
+2,1984 + 1987,USSR,Escort,Petya,New family,
+2,1984 + 1987,USA,Cruiser,Ticonderoga,New family,Early fit first. Check sister by year
+2,1984 + 1987,USA,Cruiser,Long Beach,New family,Single ship. Hold for Pacific
+2,1984 + 1987,USA,Cruiser,Belknap,New family,
+2,1984 + 1987,USA,Cruiser,Leahy,New family,
+2,1984 + 1987,USA,Cruiser,Virginia,New family,
+2,1984 + 1987,USA,Cruiser,California,New family,
+2,1984 + 1987,USA,Escort,Kidd,New family,
+2,1984 + 1987,USA,Escort,Knox,New family,Group Spanish Baleares derivative here
+2,1984 + 1987,USA,Escort,Garcia,New family,
+2,1984 + 1987,USA,Escort,Brooke,New family,
+2,1984 + 1987,USA,Escort,Charles F. Adams,New family,Group Lütjens derivatives separately within family
+3,1984 + 1987,USA,Submarine,Permit,New family,
+3,1984 + 1987,USA,Submarine,Skipjack,New family,
+3,1984 + 1987,USA,Submarine,Benjamin Franklin,New family,
+3,1984 + 1987,USA,Submarine,Lafayette,New family,
+3,1984 + 1987,USA,Submarine,James Madison,New family,
+3,1984 + 1987,UK,Submarine,Valiant,New family,
+3,1984 + 1987,UK,Submarine,Churchill,New family,
+3,1984 + 1987,UK,Submarine,Resolution,New family,
+3,1984 + 1987,UK,Submarine,Porpoise,New family,Verify individual active dates
+3,1984 + 1987,USSR,Submarine,Alfa,New family,
+3,1984 + 1987,USSR,Submarine,Delta,New family,Start with Delta III. Keep I to IV as separate shapes
+3,1984 + 1987,USSR,Submarine,Typhoon,New family,NATO name. Do not confuse with NATO Akula
+3,1984 + 1987,USSR,Submarine,Yankee,New family,
+3,1984 + 1987,USSR,Submarine,Charlie,New family,Separate I and II fits
+3,1984 + 1987,USSR,Submarine,Echo II,New family,
+3,1984 + 1987,USSR,Submarine,November,New family,
+3,1984 + 1987,USSR,Submarine,Kilo,New family,Early Soviet form. Polish Orzeł as a 1987 Baltic fit
+3,1984 + 1987,USSR,Submarine,Juliett,New family,
+3,1984 + 1987,USSR,Submarine,Romeo,New family,
+3,1984 + 1987,USSR,Submarine,Whiskey,New family,
+3,1984 + 1987,USSR,Submarine,Golf,New family,Check remaining examples
+4,1984 + 1987,USA,Support,Sacramento,New family,
+4,1984 + 1987,USA,Support,Wichita,New family,
+4,1984 + 1987,USA,Support,Mars,New family,
+4,1984 + 1987,USA,Support,Kilauea,New family,
+4,1984 + 1987,USA,Support,Yellowstone,New family,Destroyer tender
+4,1984 + 1987,USA,Support,Emory S. Land,New family,Submarine tender
+4,1984 + 1987,USA,Support,L. Y. Spear,New family,Submarine tender
+4,1984 + 1987,USA,Support,Edenton,New family,Salvage tug
+4,1984 + 1987,USA,Support,Algol,New family,Check conversion dates by ship
+4,1984 + 1987,UK,Support,Rover,New family,
+4,1984 + 1987,UK,Support,Ol,New family,RFA Olna group
+4,1984 + 1987,UK,Support,Tide,New family,Check Tidespring only
+4,1984 + 1987,UK,Support,Regent,New family,
+4,1984 + 1987,UK,Support,Hecla,New family,Survey vessel
+4,1984 + 1987,USSR,Support,Ugra,New family,Submarine tender
+4,1984 + 1987,USSR,Support,Don,New family,Submarine tender
+4,1984 + 1987,USSR,Support,Amur,New family,Workshop
+4,1984 + 1987,USSR,Support,Dubna,New family,
+4,1984 + 1987,USSR,Support,Ob,New family,Hospital ship
+4,1984 + 1987,USSR,Support,Kazbek,New family,Check active hulls
+4,1984 + 1987,USA,Landing,Tarawa,New family,
+4,1984 + 1987,USA,Landing,Iwo Jima,New family,
+4,1984 + 1987,USA,Landing,Newport,New family,
+4,1984 + 1987,USA,Landing,Austin,New family,
+4,1984 + 1987,USA,Landing,Charleston,New family,
+4,1984 + 1987,UK,Landing,Fearless,New family,
+4,1984 + 1987,UK,Landing,Round Table,New family,Sir class
+4,1984 + 1987,USSR,Landing,Ropucha,New family,Early series only
+4,1984 + 1987,USSR,Landing,Alligator,New family,
+4,1984 + 1987,USSR,Landing,Ivan Rogov,New family,Hold for Pacific pending dated evidence
+5,1987,Norway,Escort,Oslo,New family,
+5,1987,Norway,Escort,Sleipner,New family,
+5,1987,Norway,Coastal,Hauk,New family,
+5,1987,Norway,Coastal,Storm,New family,
+5,1987,Norway,Coastal,Snøgg,New family,
+5,1987,Norway,Coastal,Nordkapp,New family,Coast Guard
+5,1987,Norway,Coastal,Sauda,New family,Check surviving ships
+5,1987,Norway,Submarine,Kobben,New family,
+5,1987,Norway,Support,Horten,New family,Single ship
+5,1987,Iceland,Coastal,Ægir,New family,Include Týr as a sister. Coast Guard
+5,1987,Iceland,Coastal,Óðinn,New family,Coast Guard
+5,1987,Denmark,Escort,Peder Skram,New family,
+5,1987,Denmark,Escort,Niels Juel,New family,
+5,1987,Denmark,Coastal,Willemoes,New family,
+5,1987,Denmark,Coastal,Daphne,New family,Danish patrol craft
+5,1987,Denmark,Coastal,Hvidbjørnen,New family,
+5,1987,Denmark,Coastal,Agdlek,New family,
+5,1987,Denmark,Support,Falster,New family,
+5,1987,Canada,Escort,Iroquois,New family,Original profile before TRUMP
+5,1987,Canada,Escort,Annapolis,New family,
+5,1987,Canada,Escort,Restigouche,New family,
+5,1987,Canada,Escort,St. Laurent,New family,
+5,1987,Canada,Support,Protecteur,New family,Check Preserver for Atlantic
+5,1987,Netherlands,Escort,Kortenaer,New family,
+5,1987,Netherlands,Escort,Tromp,New family,
+5,1987,Netherlands,Submarine,Zwaardvis,New family,
+5,1987,Netherlands,Support,Poolster,New family,
+5,1987,Netherlands,Support,Zuiderkruis,New family,
+5,1987,Netherlands,Coastal,Tripartite,New family,"Alkmaar, Éridan and Belgian Aster share one art family"
+5,1987,Netherlands,Coastal,Dokkum,New family,
+5,1987,Belgium,Escort,Wielingen,New family,
+5,1987,Belgium,Support,Godetia,New family,1960s ship A960
+5,1987,West Germany,Escort,Bremen,New family,
+5,1987,West Germany,Escort,Hamburg,New family,
+5,1987,West Germany,Submarine,Type 206,New family,
+5,1987,West Germany,Support,Rhein,New family,Tender
+5,1987,West Germany,Support,Lüneburg,New family,
+5,1987,West Germany,Support,Rhön,New family,
+5,1987,UK,Coastal,Hunt,New family,1980s class
+5,1987,UK,Coastal,Island,New family,
+5,1987,UK,Coastal,Castle,New family,
+6,1987,USA,Support,Henry J. Kaiser,New family,Check in-service date
+6,1987,USA,Landing,Whidbey Island,New family,
+6,1987,USSR,Cruiser,Slava,New family,Check Marshal Ustinov for Northern setting
+6,1987,USSR,Submarine,Sierra I,New family,
+6,1987,USSR,Submarine,Akula,New family,Early example only. Hold for Pacific
+6,1987,USSR,Coastal,Tarantul,New family,
+6,1987,USSR,Coastal,Osa,New family,
+6,1987,USSR,Coastal,Nanuchka,New family,
+6,1987,USSR,Coastal,Zhuk,New family,
+6,1987,USSR,Coastal,Stenka,New family,
+6,1987,USSR,Coastal,Turya,New family,
+6,1987,USSR,Support,Sliva,New family,Ocean tug
+6,1987,France,Carrier,Clemenceau,New family,
+6,1987,France,Carrier,Jeanne d’Arc,New family,Training ship with aft flight deck
+6,1987,France,Escort,Suffren,New family,
+6,1987,France,Escort,Tourville,New family,
+6,1987,France,Escort,Georges Leygues,New family,
+6,1987,France,Escort,D’Estienne d’Orves,New family,
+6,1987,France,Submarine,Daphné,New family,Group Spanish Delfín and Portuguese Albacora here
+6,1987,France,Submarine,Agosta,New family,Include Galerna variant
+6,1987,France,Submarine,Rubis,New family,
+6,1987,France,Submarine,Le Redoutable,New family,
+6,1987,France,Support,Durance,New family,
+6,1987,France,Landing,Ouragan,New family,
+6,1987,Spain,Escort,Descubierta,New family,
+6,1987,Portugal,Escort,João Belo,New family,Commandant Rivière derivative
+6,1987,Portugal,Escort,João Coutinho,New family,Include Baptista de Andrade derivative
+6,1987,Portugal,Coastal,Cacine,New family,
+6,1987,Portugal,Support,São Gabriel,New family,
+7,1987 Baltic,East Germany,Escort,Parchim I,New family,
+7,1987 Baltic,East Germany,Escort,Koni,New family,
+7,1987 Baltic,East Germany,Coastal,Kondor,New family,Use Kondor II first
+7,1987 Baltic,East Germany,Landing,Frosch I,New family,
+7,1987 Baltic,Poland,Landing,Północny,New family,
+7,1987 Baltic,Poland,Coastal,Project 206F,New family,Original form
+7,1987 Baltic,Poland,Support,Wodnik,New family,
+7,1987 Baltic,Poland,Support,Piast,New family,
+7,1987 Baltic,Sweden,Submarine,Näcken,New family,
+7,1987 Baltic,Sweden,Submarine,Västergötland,New family,Date check first boat
+7,1987 Baltic,Sweden,Coastal,Stockholm,New family,
+7,1987 Baltic,Sweden,Coastal,Norrköping,New family,
+7,1987 Baltic,Sweden,Support,Atle,New family,Icebreaker. Check Urho sister
+7,1987 Baltic,Finland,Coastal,Helsinki,New family,
+7,1987 Baltic,Finland,Coastal,Turunmaa,New family,
+7,1987 Baltic,Finland,Coastal,Pohjanmaa,New family,
+8,1943 Atlantic,Germany,Escort,Type 1936A,Roster only,First WWII pair
+8,1943 Atlantic,Canada,Escort,Flower corvette,Roster only,First WWII pair. Distinct from WWI sloop
+8,1943 Atlantic,Germany,Submarine,Type VII,Roster only,VIIC first
+8,1943 Atlantic,Germany,Support,Dithmarschen,Roster only,
+8,1943 Atlantic,Germany,Capital,Bismarck,Roster only,Use Tirpitz in 1943
+8,1943 Atlantic,UK,Capital,King George V,Roster only,
+8,1943 Atlantic,UK,Submarine,T class,Player art,Keep separate from Trafalgar
+8,1943 Atlantic,UK,Escort,River,New family,
+8,1943 Atlantic,UK,Escort,Black Swan,New family,
+8,1943 Atlantic,UK,Escort,Hunt destroyer,New family,WWII
+8,1943 Atlantic,UK,Escort,Tribal,New family,1930s design
+8,1943 Atlantic,UK,Escort,J class,New family,
+8,1943 Atlantic,UK,Escort,Town,New family,Start with one conversion design
+8,1943 Atlantic,UK,Carrier,Illustrious,New family,
+8,1943 Atlantic,UK,Cruiser,Crown Colony,New family,
+8,1943 Atlantic,UK,Cruiser,Town cruiser,New family,1930s design
+8,1943 Atlantic,UK,Cruiser,Dido,New family,
+8,1943 Atlantic,UK,Cruiser,County cruiser,New family,
+8,1943 Atlantic,USA,Escort,Benson,New family,
+8,1943 Atlantic,USA,Escort,Gleaves,New family,
+8,1943 Atlantic,USA,Escort,Buckley,New family,
+8,1943 Atlantic,USA,Escort,Cannon,New family,Check month
+8,1943 Atlantic,USA,Carrier,Bogue,New family,UK Attacker as a separate fit
+8,1943 Atlantic,USA,Cruiser,Brooklyn,New family,
+8,1943 Atlantic,Germany,Submarine,Type IX,New family,
+8,1943 Atlantic,Germany,Submarine,Type II,New family,Training use check
+8,1943 Atlantic,Germany,Cruiser,Admiral Hipper,New family,
+8,1943 Atlantic,Germany,Cruiser,Deutschland,New family,
+8,1943 Atlantic,Germany,Capital,Scharnhorst,New family,Check month
+9,1944 Pacific,USA,Carrier,Essex,Roster only,Short hull first. Spanish Santa María is a separate 1987 fit
+9,1944 Pacific,USA,Capital,North Carolina,Roster only,
+9,1944 Pacific,Japan,Submarine,Type B1,Roster only,
+9,1944 Pacific,Japan,Escort,Matsu,Roster only,Check month
+9,1944 Pacific,USA,Support,Cimarron,Roster only,1939 design
+9,1944 Pacific,USA,Submarine,Gato,Player art,
+9,1944 Pacific,USA,Submarine,Balao,New family,
+9,1944 Pacific,USA,Submarine,Tambor,New family,
+9,1944 Pacific,USA,Escort,Fletcher,New family,
+9,1944 Pacific,USA,Escort,Allen M. Sumner,New family,
+9,1944 Pacific,USA,Escort,Evarts,New family,
+9,1944 Pacific,USA,Escort,John C. Butler,New family,
+9,1944 Pacific,USA,Cruiser,Cleveland,New family,
+9,1944 Pacific,USA,Cruiser,Baltimore,New family,
+9,1944 Pacific,USA,Cruiser,Atlanta,New family,
+9,1944 Pacific,USA,Cruiser,New Orleans,New family,
+9,1944 Pacific,USA,Carrier,Lexington,New family,Saratoga CV-3 in this year
+9,1944 Pacific,USA,Carrier,Yorktown,New family,Enterprise CV-6 only for 1944
+9,1944 Pacific,USA,Carrier,Casablanca,New family,
+9,1944 Pacific,USA,Carrier,Independence,New family,"Also Spanish Dédalo in 1987, with a separate flight deck fit"
+9,1944 Pacific,USA,Capital,South Dakota,New family,1939 design
+9,1944 Pacific,USA,Capital,Colorado,New family,
+9,1944 Pacific,USA,Capital,Tennessee,New family,
+9,1944 Pacific,USA,Landing,LST-1,New family,
+9,1944 Pacific,USA,Landing,LSD Ashland,New family,
+9,1944 Pacific,Japan,Carrier,Shōkaku,New family,Check month
+9,1944 Pacific,Japan,Carrier,Hiyō,New family,Check Jun’yō for later months
+9,1944 Pacific,Japan,Carrier,Taihō,New family,Check spring 1944 only
+9,1944 Pacific,Japan,Carrier,Unryū,New family,Late 1944 only
+9,1944 Pacific,Japan,Capital,Yamato,New family,
+9,1944 Pacific,Japan,Capital,Nagato,New family,
+9,1944 Pacific,Japan,Capital,Kongō,New family,
+9,1944 Pacific,Japan,Capital,Ise,New family,Hybrid conversion
+9,1944 Pacific,Japan,Cruiser,Takao,New family,
+9,1944 Pacific,Japan,Cruiser,Myōkō,New family,
+9,1944 Pacific,Japan,Cruiser,Mogami,New family,
+9,1944 Pacific,Japan,Cruiser,Agano,New family,
+9,1944 Pacific,Japan,Cruiser,Tone,New family,
+9,1944 Pacific,Japan,Escort,Kagerō,New family,
+9,1944 Pacific,Japan,Escort,Yūgumo,New family,
+9,1944 Pacific,Japan,Escort,Akizuki,New family,
+9,1944 Pacific,Japan,Escort,Fubuki,New family,
+9,1944 Pacific,Japan,Escort,Shimakaze,New family,Single ship
+9,1944 Pacific,Japan,Submarine,Type C1,New family,Check I-16 in early 1944 only
+9,1944 Pacific,Japan,Submarine,Kaidai,New family,
+10,1917 Mediterranean,Austria-Hungary,Submarine,U-27,Roster only,Group with German UB II for initial art research
+10,1917 Mediterranean,Austria-Hungary,Support,Gäa,Roster only,Converted depot ship
+10,1917 Mediterranean,Austria-Hungary,Escort,Huszár,Roster only,
+10,1917 Mediterranean,Italy,Capital,Conte di Cavour,Roster only,
+10,1917 Mediterranean,France,Capital,Courbet,Roster only,
+10,1917 Mediterranean,UK,Escort,Flower sloop,Roster only,WWI. Choose one subgroup
+10,1917 Mediterranean,France,Submarine,Brumaire,Roster only,
+10,1917 Mediterranean,UK,Submarine,E class,Player art,Shared hull with mast study
+10,1917 Mediterranean,Austria-Hungary,Capital,Tegetthoff,New family,
+10,1917 Mediterranean,Austria-Hungary,Capital,Radetzky,New family,
+10,1917 Mediterranean,Austria-Hungary,Cruiser,Novara,New family,
+10,1917 Mediterranean,Austria-Hungary,Escort,Tátra,New family,
+10,1917 Mediterranean,Austria-Hungary,Submarine,U-5,New family,
+10,1917 Mediterranean,Italy,Capital,Andrea Doria,New family,
+10,1917 Mediterranean,Italy,Cruiser,Pisa,New family,
+10,1917 Mediterranean,Italy,Escort,Indomito,New family,
+10,1917 Mediterranean,Italy,Submarine,F class,New family,Italian boats
+10,1917 Mediterranean,France,Capital,Bretagne,New family,
+10,1917 Mediterranean,France,Escort,Bisson,New family,
+10,1917 Mediterranean,France,Submarine,Pluviôse,New family,
+10,1917 Mediterranean,UK,Escort,Acorn,New family,
+10,1917 Mediterranean,UK,Submarine,B class,New family,Check conversions
+10,1917 Mediterranean,Germany,Submarine,UC II,New family,
