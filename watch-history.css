@@ -103,3 +103,7 @@
   padding:3px 7px;font:500 .875rem/1.29 var(--display);color-scheme:dark
 }
 #reportSearch::placeholder{color:#adc6c1}
+
+#watchAge{color:#a4e1d0;font-weight:500}
+#watchHistory[data-past] :is(#watchAge,#watchReading output b){color:#ffce81}
+#watchHistory[data-past] header{background:linear-gradient(90deg,#42311d,transparent);border-left:3px solid #edb863;padding-left:7px}
