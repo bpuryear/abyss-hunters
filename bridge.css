@@ -120,3 +120,12 @@
   & #stage #watch strong{font:600 13px/1.45 var(--display)}
   & #helm .instrument:has(#speedVal) .ordered{font:500 11px/12px var(--mono)}
 }
+
+#game.bridge #battle #report:not(:empty)[data-stamp]:not([data-stamp=""]){
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;
+  border-top:1px solid #516778;padding-top:5px;text-wrap:pretty;
+  &::before{
+    content:"Log " attr(data-stamp);
+    color:#a8dce7;font:500 .8125rem/1.4 var(--mono);white-space:nowrap
+  }
+}

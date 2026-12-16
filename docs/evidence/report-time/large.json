@@ -1,0 +1,74 @@
+{
+  "baseline": false,
+  "viewport": {
+    "width": 1152,
+    "height": 720
+  },
+  "scale": 120,
+  "sha256": "ea6064bc7bb4b6bdff3742797163fcec39e0dc6d605402f3a0481f70764ff320",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "regional",
+      "before": {
+        "clock": "02:40 / 22:00",
+        "paused": true,
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "rate": "1"
+      },
+      "exterior": {
+        "message": "Fjord leaves for pilot · Puffin stays with Bergen.",
+        "stamp": "\"Log 01:59\"",
+        "visible": true,
+        "hint": "PAUSED · Battle restored · Report in 11s · Space to resume"
+      },
+      "watchStamp": "01:59"
+    },
+    {
+      "name": "repair",
+      "before": {
+        "clock": "06:55 / 22:00",
+        "paused": true,
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ],
+        "rate": "1"
+      },
+      "exterior": {
+        "message": "East exit booked · East 90 s · West 210 s.",
+        "stamp": "none",
+        "visible": true,
+        "hint": "PAUSED · Battle restored · Report in 12s · Space to resume"
+      },
+      "watchStamp": "06:55"
+    },
+    {
+      "name": "expired",
+      "before": {
+        "clock": "22:03 / 120:00",
+        "paused": true,
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ],
+        "rate": "1"
+      },
+      "exterior": {
+        "message": "Assignment expired. Return via either exit or continue patrol.",
+        "stamp": "\"Log 22:00\"",
+        "visible": true,
+        "hint": "PAUSED · Battle restored"
+      },
+      "watchStamp": "22:00"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

@@ -74,3 +74,10 @@ export function mountRecent(history,rows,open){
 export function helmEvent(text){
   return text?.replace(/\. (?:Manual helm\. Heading, speed and depth orders|Helm orders|Helm) unchanged\.$/,'.')
 }
+
+// Look up the original message, before shortening it for the live feed.
+// The journal is newest first and the same notice can recur.
+export function priorReportStamp(s){
+  const time=s.logTimes?.[s.log.indexOf(s.battle.report)]
+  return Number.isInteger(time)&&time>=0&&time<s.time?clock(time):''
+}

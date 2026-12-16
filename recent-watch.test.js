@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {recentWatch,helmEvent} from './recent-watch.js'
+import {recentWatch,helmEvent,priorReportStamp} from './recent-watch.js'
 import {watchEntries} from './watch-history.js'
 import {addReport} from './watch-stamps.js'
 import {appendReport} from './ledger166.js'
@@ -40,4 +40,22 @@ test('the live feed reports past decisions without asserting present helm state'
   assert.equal(helmEvent('Kelda assignment abandoned. Return via West exit. Helm orders unchanged.'),'Kelda assignment abandoned. Return via West exit.')
   assert.equal(helmEvent('Pilot missed. Holds unchanged.'),'Pilot missed. Holds unchanged.')
   assert.equal(helmEvent(undefined),undefined)
+})
+
+test('the corner HUD dates only a retained earlier occurrence of the displayed report',()=>{
+  const s=start()
+  s.battle.report='Started'
+  assert.equal(priorReportStamp(s),'')
+  s.time=40
+  assert.equal(priorReportStamp(s),'00:00')
+  addReport(s,'Started')
+  assert.equal(priorReportStamp(s),'')
+  s.time=61
+  addReport(s,'Another message')
+  assert.equal(priorReportStamp(s),'00:40')
+  s.battle.report='Unrecorded'
+  assert.equal(priorReportStamp(s),'')
+  s.battle.report='Started'
+  for(let i=0;i<32;i++)addReport(s,'Later')
+  assert.equal(priorReportStamp(s),'')
 })
