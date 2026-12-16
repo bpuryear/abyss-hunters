@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {advance, newFront} from './front.js'
-import {readFront, writeFront} from './checkpoint.js'
+import {campaignSlot, readFront, writeFront} from './checkpoint.js'
+import {newTheatre, validFleet, nextDay} from './breakwater.js'
 
 const key = 'abyss.line.1'
 const backup = key + '.backup'
@@ -71,4 +72,82 @@ test('denied reads, failed writes and a full quota leave the current front safe'
     assert.deepEqual(readFront(db),{front:c,recovered:false})
     assert.ok(writeFront(c,limited))
   }
+})
+
+
+const fleetKey='abyss.breakwater.1'
+function fleet(storage,region){
+  return campaignSlot(()=>newTheatre(1987,region),{
+    key:fleetKey+(region===undefined?'':'.'+region),storage,
+    accepts:c=>c.region===region&&validFleet(c)
+  })
+}
+for(const [name,id,make,refit] of [
+  ['North Line',key,storage=>campaignSlot(newFront,{storage}),c=>advance(c,0,null)],
+  ['Breakwater',fleetKey,fleet,c=>nextDay(c,null)]
+]){
+  test(name+' previews cannot authorize a stale edit or debrief',()=>{
+    const storage=memory(),a=make(storage),b=make(storage)
+    const first=a.open().turn
+    const second=refit(b.open().turn)
+    assert.equal(b.save(second),true)
+    const bytes=storage.getItem(id)
+    const preview=a.preview()
+    assert.deepEqual(preview.turn,second)
+    assert.equal(a.changed(),true)
+    assert.equal(a.save({...first,seed:11}),null)
+    assert.equal(storage.getItem(id),bytes)
+    const third=refit(second)
+    assert.ok(b.save(third))
+    assert.equal(preview.adopt(),false)
+    assert.equal(a.save(first),null)
+    assert.deepEqual(a.open().turn,third)
+    assert.ok(a.save(refit(third)))
+  })
+  test(name+' can play locally when storage is full without overwriting another tab',()=>{
+    const storage=memory(),b=make(storage)
+    const first=b.open().turn
+    const a=make({...storage,setItem:()=>{throw Error('full')}})
+    a.open()
+    const second=refit(first)
+    assert.equal(a.save(second),false)
+    assert.deepEqual(a.open().turn,second)
+    assert.equal(storage.getItem(id),JSON.stringify(first))
+    assert.ok(b.save({...first,seed:81}))
+    assert.equal(a.save(second),null)
+    assert.equal(a.open().turn.seed,81)
+  })
+}
+test('recover North Line from a distinct backup and reject misplaced fleet saves',()=>{
+  const storage=memory(),a=campaignSlot(newFront,{storage})
+  const legacy=newFront(74)
+  delete legacy.reserveUsed
+  storage.setItem(backup,JSON.stringify(legacy))
+  storage.setItem(key,JSON.stringify(newTheatre()))
+  assert.deepEqual(a.open(),{turn:legacy,saved:true,recovered:true})
+  assert.equal(storage.getItem(key),JSON.stringify(legacy))
+  assert.equal(storage.getItem(backup),JSON.stringify(legacy))
+  assert.equal(a.open().recovered,false)
+  assert.equal(a.save(newTheatre()),false)
+})
+test('regional passage checkpoints reject stale pagehide writes and mismatched regions',()=>{
+  const storage=memory(),a=fleet(storage,1),b=fleet(storage,1)
+  const id=fleetKey+'.1'
+  const misplaced=JSON.stringify(newTheatre(53,2))
+  storage.setItem(id,misplaced)
+  const first=a.open().turn
+  assert.equal(first.region,1)
+  assert.equal(storage.getItem(id),misplaced)
+  first.voyage={job:0,route:null,elapsed:0}
+  assert.ok(a.save(first))
+  const elsewhere=fleet(storage,2)
+  elsewhere.open()
+  assert.equal(a.changed(),false)
+  const other=b.open().turn
+  other.voyage.elapsed=20
+  assert.ok(b.save(other))
+  first.voyage.elapsed=10
+  assert.equal(a.save(first),null)
+  assert.equal(a.open().turn.voyage.elapsed,20)
+  assert.equal(storage.getItem(fleetKey),null)
 })
