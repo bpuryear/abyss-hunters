@@ -55,6 +55,17 @@ export function watchBack(time,paused,rate,seeking){
   return 'Back to '+clock(time)+' · '+resume
 }
 
+// Replay records the speed target before accepting commands for that second.
+// Only the newest reading may mention a change still waiting for a sample.
+export function watchSpeed(frame,currentTarget){
+  const actual=frame.speed.toFixed(1)+' kn'
+  if(!Number.isFinite(frame.orderedSpeed))return actual
+  const pending=Number.isFinite(currentTarget)&&currentTarget!==frame.orderedSpeed
+  const target=pending?currentTarget:frame.orderedSpeed
+  if(!pending&&target.toFixed(1)===frame.speed.toFixed(1))return actual
+  return actual+(pending?' · Pending ':' · Order ')+Number(target.toFixed(1))+' kn'
+}
+
 export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialTime){
   const last=frames.length-1
   const {lines,times}=watchEntries(state,last,frames)
@@ -64,10 +75,10 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
     <div class="logTools"><button data-log-edge>Move left</button><button data-log-size>Expand</button></div>
     <header><b>SABLE</b>　/　<strong id="watchAge"></strong> <span>Paused ${clock(last)} · ${frames[last].depth} m</span></header>
     <div id="depthRecord"></div>
-    <input id="logClock" type="range" min="0" max="${last}" value="${last}" step="1" aria-label="Review elapsed time">
+    <input id="logClock" type="range" min="0" max="${last}" value="${last}" step="1" aria-label="Review elapsed time" aria-describedby="watchDetails">
     <div id="watchReading">
       <output for="logClock"><b></b><span></span><span></span></output>
-      <div class="logDetails"><span></span><button type="button">Latest</button></div>
+      <div class="logDetails"><span id="watchDetails"></span><button type="button">Latest</button></div>
     </div>
     <div class="logMarks"><button data-first></button><button data-end></button></div>
     ${changes.length?`<section id="crewRecord">
@@ -151,7 +162,7 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
     position.textContent=(past?'Review ':'Now ')+clock(time)
     actual.textContent='Actual '+f.depth+' m'
     ordered.textContent=order
-    details.textContent=[f.speed.toFixed(1)+' kn',String(f.heading).padStart(3,'0')+'°','Water '+f.water+'%'].join('　·　')
+    details.textContent=[watchSpeed(f,past?undefined:state.targetSpeed),String(f.heading).padStart(3,'0')+'°','Water '+f.water+'%'].join(' · ')
     const {start,reached,changed}=depthInterval(frames,time)
     const same=reached===start
     const sampled=pending?Number(f.orderedDepth.toFixed(1))+' m · ':''

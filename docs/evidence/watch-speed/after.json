@@ -1,0 +1,187 @@
+{
+  "baseline": false,
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scale": 120,
+  "browser": "156.0.8078.79",
+  "sha256": "d32916cc50038c4a99c269600fe3b243a059af4a1d0725c6bd7c343d9c2e6c29",
+  "runs": [
+    {
+      "stage": "steady",
+      "expected": "",
+      "lines": 1,
+      "gap": 186.859375,
+      "clock": "00:00",
+      "paused": true,
+      "time": 0,
+      "orders": [
+        36,
+        9,
+        38
+      ],
+      "focus": "logClock",
+      "detail": "9.0 kn · 036° · Water 0%",
+      "slider": "00:00, current",
+      "depth": "Now 00:00 Actual 38 m Ordered 38 m",
+      "fits": true
+    },
+    {
+      "stage": "accelerating",
+      "expected": "Order 24 kn",
+      "lines": 1,
+      "gap": 69.859375,
+      "clock": "00:10",
+      "paused": true,
+      "time": 10,
+      "orders": [
+        36,
+        24,
+        38
+      ],
+      "focus": "logClock",
+      "detail": "14.0 kn · Order 24 kn · 036° · Water 0%",
+      "slider": "00:10, current",
+      "depth": "Now 00:10 Actual 38 m Ordered 38 m",
+      "fits": true
+    },
+    {
+      "stage": "pending",
+      "expected": "Pending 16 kn",
+      "lines": 1,
+      "gap": 54.25,
+      "clock": "00:10",
+      "paused": true,
+      "time": 10,
+      "orders": [
+        36,
+        16,
+        38
+      ],
+      "focus": "logClock",
+      "detail": "14.0 kn · Pending 16 kn · 036° · Water 0%",
+      "slider": "00:10, current",
+      "depth": "Now 00:10 Actual 38 m Ordered 38 m",
+      "fits": true
+    },
+    {
+      "stage": "earlier",
+      "expected": "Order 24 kn",
+      "lines": 1,
+      "gap": 69.859375,
+      "clock": "00:10",
+      "paused": true,
+      "time": 9,
+      "orders": [
+        36,
+        16,
+        38
+      ],
+      "focus": "logClock",
+      "detail": "13.5 kn · Order 24 kn · 036° · Water 0%",
+      "slider": "00:09, 00:01 earlier, patrol held at 00:10",
+      "depth": "Review 00:09 Actual 38 m Ordered 38 m",
+      "fits": true
+    },
+    {
+      "stage": "latest",
+      "expected": "Pending 16 kn",
+      "lines": 1,
+      "gap": 54.25,
+      "clock": "00:10",
+      "paused": true,
+      "time": 10,
+      "orders": [
+        36,
+        16,
+        38
+      ],
+      "focus": "logClock",
+      "detail": "14.0 kn · Pending 16 kn · 036° · Water 0%",
+      "slider": "00:10, current",
+      "depth": "Now 00:10 Actual 38 m Ordered 38 m",
+      "fits": true
+    },
+    {
+      "stage": "sample",
+      "expected": "Order 16 kn",
+      "lines": 1,
+      "gap": 69.859375,
+      "clock": "00:11",
+      "paused": true,
+      "time": 11,
+      "orders": [
+        36,
+        16,
+        38
+      ],
+      "focus": "logClock",
+      "detail": "14.5 kn · Order 16 kn · 036° · Water 0%",
+      "slider": "00:11, current",
+      "depth": "Now 00:11 Actual 38 m Ordered 38 m",
+      "fits": true
+    },
+    {
+      "stage": "previous",
+      "expected": "Order 24 kn",
+      "lines": 1,
+      "gap": 69.859375,
+      "clock": "00:11",
+      "paused": true,
+      "time": 10,
+      "orders": [
+        36,
+        16,
+        38
+      ],
+      "focus": "logClock",
+      "detail": "14.0 kn · Order 24 kn · 036° · Water 0%",
+      "slider": "00:10, 00:01 earlier, patrol held at 00:11",
+      "depth": "Review 00:10 Actual 38 m Ordered 38 m",
+      "fits": true
+    },
+    {
+      "stage": "reload",
+      "expected": "Order 16 kn",
+      "lines": 1,
+      "gap": 69.859375,
+      "clock": "00:11",
+      "paused": true,
+      "time": 11,
+      "orders": [
+        36,
+        16,
+        38
+      ],
+      "focus": "logClock",
+      "detail": "14.5 kn · Order 16 kn · 036° · Water 0%",
+      "slider": "00:11, current",
+      "depth": "Now 00:11 Actual 38 m Ordered 38 m",
+      "fits": true
+    },
+    {
+      "stage": "reload-earlier",
+      "expected": "Order 24 kn",
+      "lines": 1,
+      "gap": 69.859375,
+      "clock": "00:11",
+      "paused": true,
+      "time": 9,
+      "orders": [
+        36,
+        16,
+        38
+      ],
+      "focus": "logClock",
+      "detail": "13.5 kn · Order 24 kn · 036° · Water 0%",
+      "slider": "00:09, 00:02 earlier, patrol held at 00:11",
+      "depth": "Review 00:09 Actual 38 m Ordered 38 m",
+      "fits": true
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "passed": true,
+  "journal": "[95,1987,11,[[0,\"ocean199-2\",0,\"manual\"],[0,\"speed\",24],[10,\"speed\",16]],1497906804]"
+}
