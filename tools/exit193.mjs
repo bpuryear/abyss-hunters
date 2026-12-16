@@ -53,14 +53,10 @@ async function check(viewport){
       const lines=state.objective.split('\n')
       const lane=selected===west?'West':'East'
       assert.match(lines[0],/^Now · Hunt Petrel/,name)
-      if(chart){
-        assert.equal(lines.length,1,name)
-        assert.ok(await p.isVisible('#watchLine'),name)
-        assert.equal(lanes.find(l=>l.id===selected).heading,'◆ Return · '+lane+' · 12 s',name)
-      }else{
-        assert.equal(lines.length,2,name)
-        assert.ok(lines[1].startsWith('Return · '+lane+' exit'),name)
-      }
+      assert.equal(lines.length,1,name)
+      assert.ok(await p.isVisible('#watchLine'),name)
+      assert.equal(lanes.find(l=>l.id===selected).heading,'◆ Return · '+lane+(chart?' · 12 s':' · Hold 12 s'),name)
+      assert.ok(await p.locator('.selectedExit small').evaluate(el=>el.scrollWidth<=el.clientWidth+1),name)
     }
     assert.ok(await p.isVisible('[data-act=pause].active')&&!await p.isVisible('#panel[open]'),name)
     assert.equal(await p.isVisible('#game.bridge'),!chart,name)

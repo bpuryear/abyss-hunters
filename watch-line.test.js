@@ -58,3 +58,18 @@ test('an arrival warning never hides earlier traffic or recolors a current closu
   assert.equal(flags.mainLaneinbound,false)
   assert.equal(nodes.mainLane.lastElementChild.title,'')
 })
+
+test('compact return preserves both exits and yields to timing and reset warnings',()=>{
+  const s=startEncounter(1987,false,0,true,'ocean199-2','manual')
+  const nodes={}
+  const get=id=>nodes[id]??={firstElementChild:{},lastElementChild:{},classList:{toggle(){}},setAttribute(){}}
+  for(const [lane,name] of [['main','East'],['alternate','West']]){
+    s.battle.traffic.diverted=lane==='alternate'
+    const summary=updateWatchLine(s,get,get,true,{})
+    assert.equal(summary.heading,get(lane+'Lane').firstElementChild)
+    assert.equal(summary.text,'◆ Return · '+name+' · Hold '+s.battle.traffic[lane].hold+' s')
+    assert.equal(updateWatchLine(s,get,get,true,{arrival:12}),undefined)
+    assert.equal(updateWatchLine(s,get,get,true,{},undefined,{lane,seconds:6,time:0,detail:'Left circle'}),undefined)
+    assert.match(summary.heading.textContent,/6 s lost/)
+  }
+})
