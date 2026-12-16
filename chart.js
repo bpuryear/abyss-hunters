@@ -981,7 +981,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     const compact=historical&&!physical&&w<740
     const labels=[]
     for(const v of s.contacts){
-      const trafficName=s.battle?.reports166&&v.role==='Traffic'?vesselFor(s.battle.c,v.id)?.name:null
+      const trafficName=(s.battle?.reports166||s.battle?.c?.transit)&&v.role==='Traffic'?vesselFor(s.battle.c,v.id)?.name:null
       const callout=(trafficName??v.name).toUpperCase()
       let a=X(v.x)
       const b=Y(v.y),color=v.role==='Traffic'?mint:v.kind==='site'?'#f5c384':v.kind==='sub'?'#ffae96':'#bddeed'
