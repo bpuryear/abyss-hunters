@@ -97,11 +97,11 @@ fearless,transit-fearless,Fearless,UK,Landing ship,1987,Norwegian Sea,158.5,24.4
 kobben,transit-kobben,Kobben,Norway,Submarine,1987,Norwegian Sea,45.2,4.7,266,new,Art,-,-,Coastal drill,-,-,20916,13040,2,1,858960,132025,-,0.9967062,1,1004,0,5474,3,21920,13040,0,-,0
 type206,transit-type206,Type 206,West Germany,Submarine,1987,Norwegian Sea,48.6,4.6,266,new,Art,-,-,Coastal drill,-,-,13378,6736,2,1,586908,85425,-,0.9966353,1,4416,0,27187,7,17794,6736,0,-,0
 zwaardvis,transit-zwaardvis,Zwaardvis,Netherlands,Submarine,1987,Norwegian Sea,66.9,8.4,266,new,Art,-,-,Coastal drill,-,-,19140,11036,2,2,816672,130726,-,0.998757,1,2672,1040,19719,4,21812,12076,0,-,0
-iroquois,transit-iroquois,Iroquois,Canada,Escort,1987,Norwegian Sea,129.8,15.2,canada,new,Art,-,-,Coastal drill,-,-,17102,9071,4,2,882372,142238,-,0.9983907,1,648,240,3152,6,20100,9311,2350,yes,0
-annapolis,transit-annapolis,Annapolis,Canada,Escort,1987,Norwegian Sea,113.1,12.8,canada,new,Art,-,-,Coastal drill,-,-,13522,7773,4,2,712284,114843,-,0.996119,1,476,476,3496,8,16632,8249,2634,yes,0
-stlaurent,transit-stlaurent,St. Laurent,Canada,Escort,1987,Norwegian Sea,112.8,12.8,canada,new,Art,-,-,Coastal drill,-,-,16454,9296,4,2,855780,118538,-,0.9982156,0.9995772,1632,648,5705,11,20720,9944,2634,yes,0
-restigouche,transit-restigouche,Restigouche,Canada,Escort,1987,Norwegian Sea,112.8,12.8,canada,new,Art,-,-,Coastal drill,-,-,14690,7208,4,2,762588,112356,-,0.9960159,0.9995705,2080,1360,10650,7,19404,8568,2634,yes,0
-protecteur,transit-protecteur,Protecteur,Canada,Oiler,1987,Norwegian Sea,171.9,23.2,canada,new,Art,-,-,Coastal drill,-,-,25952,12736,4,2,1356912,174597,-,0.9964735,1,5016,1272,15954,10,31898,14008,930,-,0
+iroquois,transit-iroquois,Iroquois,Canada,Escort,1987,Norwegian Sea,129.8,15.2,267,new,Art,-,-,Coastal drill,-,-,17102,9071,4,2,882372,142238,-,0.9983907,1,648,240,3152,6,20100,9311,2350,yes,0
+annapolis,transit-annapolis,Annapolis,Canada,Escort,1987,Norwegian Sea,113.1,12.8,267,new,Art,-,-,Coastal drill,-,-,13522,7773,4,2,712284,114843,-,0.996119,1,476,476,3496,8,16632,8249,2634,yes,0
+stlaurent,transit-stlaurent,St. Laurent,Canada,Escort,1987,Norwegian Sea,112.8,12.8,267,new,Art,-,-,Coastal drill,-,-,16454,9296,4,2,855780,118538,-,0.9982156,0.9995772,1632,648,5705,11,20720,9944,2634,yes,0
+restigouche,transit-restigouche,Restigouche,Canada,Escort,1987,Norwegian Sea,112.8,12.8,267,new,Art,-,-,Coastal drill,-,-,14690,7208,4,2,762588,112356,-,0.9960159,0.9995705,2080,1360,10650,7,19404,8568,2634,yes,0
+protecteur,transit-protecteur,Protecteur,Canada,Oiler,1987,Norwegian Sea,171.9,23.2,267,new,Art,-,-,Coastal drill,-,-,25952,12736,4,2,1356912,174597,-,0.9964735,1,5016,1272,15954,10,31898,14008,930,-,0
 u27,transit-u27,U-27,Austria-Hungary,Submarine,1917,Mediterranean,37,4,207,refit,Art,C04,U-27,Coastal drill,-,10990,10990,9110,2,1,570612,87024,0.9947753,0.9947753,1,284,0,1093,3,11274,9110,0,-,0
 eclass,transit-eclass,E class,UK,Submarine,1917,Mediterranean,55,7,207,refit,Art,-,-,Coastal drill,-,13188,13188,11362,2,1,688248,105309,0.9993548,0.9993548,1,936,0,4024,2,14124,11362,0,-,0
 huszar,transit-huszar,Huszár,Austria-Hungary,Destroyer,1917,Mediterranean,68,6,207,refit,Art,C06,Huszár,Coastal drill,-,8214,8214,5998,4,2,398100,58055,0.9917907,0.9917907,0.9994874,804,804,3294,3,10232,6802,1214,-,0
