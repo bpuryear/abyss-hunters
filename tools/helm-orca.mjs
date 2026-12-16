@@ -24,5 +24,12 @@ for(const [key,actual,order,unit] of [['Heading',36,37,'degrees'],['Speed',9,10,
   expect(baseline?String(order+1):order+1+' '+unit+' ordered')
   if(!baseline)expect(key+' actual '+actual+' '+unit+', '+(order+1)+' '+unit+' ordered clickable')
 }
+if(process.argv.includes('--north')){
+  const final=lines.indexOf('Heading actual 36 degrees, 359 degrees ordered clickable.',end+1)
+  assert.ok(final>end,'No heading focus return after crossing north')
+  speech.push(...lines.slice(end+1,final+1))
+  expect('Heading horizontal slider 38 degrees ordered')
+  for(const n of [359,0,1,0,359])expect(n+(n===1?' degree':' degrees')+' ordered')
+}
 await writeFile(out+'/speech.txt',speech.join('\n')+'\n')
 console.log(speech.join('\n'))

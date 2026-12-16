@@ -3,6 +3,7 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 
+const north=process.argv.includes('--north')
 const out=process.env.OUT||'results/helm-speech'
 await mkdir(out,{recursive:true})
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
@@ -20,7 +21,8 @@ try{
   await p.bringToFront()
   await p.locator('#home [data-act=continueBattle]').press('Enter')
   await p.waitForSelector('#game.patrolShell')
-  await p.waitForTimeout(4500)
+  // Allow automatic page reading to settle before the extended run.
+  await p.waitForTimeout(north?15000:4500)
   const baseline=process.argv.includes('--baseline')
   for(const [key,actual,order,unit] of [['heading',36,37,'degrees'],['speed',9,10,'knots'],['depth',38,39,'meters']]){
     const button=p.locator('[data-helm-edit='+key+']')
@@ -57,6 +59,20 @@ try{
         !group.querySelector('label[aria-hidden],.actual[aria-hidden],.ordered[aria-hidden],.edgeNotice[aria-hidden]')
     }))
     await p.waitForTimeout(600)
+  }
+  if(north){
+    await p.locator('#headingEdit').press('Enter')
+    await p.waitForTimeout(1500)
+    for(const [action,value] of [['End',359],['ArrowRight',0],['ArrowRight',1],['ArrowLeft',0],['ArrowLeft',359]]){
+      await p.keyboard.press(action)
+      await p.waitForTimeout(1500)
+      const order=+await p.inputValue('#heading')
+      report.events.push({key:'heading',action,order})
+      if(!baseline)assert.equal(order,value)
+    }
+    await p.keyboard.press('Escape')
+    await p.waitForTimeout(1500)
+    assert.equal(await p.innerText('#clock'),'00:00')
   }
   assert.equal(await p.evaluate(()=>localStorage.getItem('abyss.single.1')),raw)
   assert.deepEqual(report.errors,[])

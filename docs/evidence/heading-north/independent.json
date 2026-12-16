@@ -1,0 +1,536 @@
+{
+  "sha256": "a2deaca65a84087f06ec29ed270986235bc84190f061e02c8c6fde08f65af4d1",
+  "raw": "[99,7,0,[[0,\"ocean204-2\",0,\"manual\"],[0,\"heading\",37],[0,\"speed\",10],[0,\"depth\",39]],386443104]",
+  "browser": "156.0.8078.79",
+  "events": [
+    {
+      "stage": "initial",
+      "focus": "heading",
+      "ring": true,
+      "orders": [
+        "37",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "37 degrees ordered",
+      "visible": "Order 037°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "End",
+      "focus": "heading",
+      "ring": true,
+      "orders": [
+        "359",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "359 degrees ordered",
+      "visible": "Order 359°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "EndArrowRight",
+      "focus": "heading",
+      "ring": true,
+      "orders": [
+        "0",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "0 degrees ordered",
+      "visible": "Order 000°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "End",
+      "focus": "heading",
+      "ring": true,
+      "orders": [
+        "359",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "359 degrees ordered",
+      "visible": "Order 359°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "EndArrowUp",
+      "focus": "heading",
+      "ring": true,
+      "orders": [
+        "0",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "0 degrees ordered",
+      "visible": "Order 000°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "buttonEnd",
+      "focus": "Increase heading",
+      "ring": true,
+      "orders": [
+        "0",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "0 degrees ordered",
+      "visible": "Order 000°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "Home",
+      "focus": "heading",
+      "ring": true,
+      "orders": [
+        "0",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "0 degrees ordered",
+      "visible": "Order 000°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "HomeArrowLeft",
+      "focus": "heading",
+      "ring": true,
+      "orders": [
+        "359",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "359 degrees ordered",
+      "visible": "Order 359°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "Home",
+      "focus": "heading",
+      "ring": true,
+      "orders": [
+        "0",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "0 degrees ordered",
+      "visible": "Order 000°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "HomeArrowDown",
+      "focus": "heading",
+      "ring": true,
+      "orders": [
+        "359",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "359 degrees ordered",
+      "visible": "Order 359°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "buttonHome",
+      "focus": "Decrease heading",
+      "ring": true,
+      "orders": [
+        "359",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "359 degrees ordered",
+      "visible": "Order 359°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "repeat-ArrowRight-0",
+      "focus": "heading",
+      "ring": true,
+      "orders": [
+        "359",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "359 degrees ordered",
+      "visible": "Order 359°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "repeat-ArrowRight-1",
+      "focus": "heading",
+      "ring": true,
+      "orders": [
+        "0",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "0 degrees ordered",
+      "visible": "Order 000°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "repeat-ArrowRight-2",
+      "focus": "heading",
+      "ring": true,
+      "orders": [
+        "1",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "1 degree ordered",
+      "visible": "Order 001°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "repeat-ArrowRight-3",
+      "focus": "heading",
+      "ring": true,
+      "orders": [
+        "2",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "2 degrees ordered",
+      "visible": "Order 002°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "repeat-ArrowLeft-0",
+      "focus": "heading",
+      "ring": true,
+      "orders": [
+        "0",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "0 degrees ordered",
+      "visible": "Order 000°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "repeat-ArrowLeft-1",
+      "focus": "heading",
+      "ring": true,
+      "orders": [
+        "359",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "359 degrees ordered",
+      "visible": "Order 359°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "repeat-ArrowLeft-2",
+      "focus": "heading",
+      "ring": true,
+      "orders": [
+        "358",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "358 degrees ordered",
+      "visible": "Order 358°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "repeat-ArrowLeft-3",
+      "focus": "heading",
+      "ring": true,
+      "orders": [
+        "357",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "357 degrees ordered",
+      "visible": "Order 357°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "repeat-ArrowUp-0",
+      "focus": "heading",
+      "ring": true,
+      "orders": [
+        "359",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "359 degrees ordered",
+      "visible": "Order 359°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "repeat-ArrowUp-1",
+      "focus": "heading",
+      "ring": true,
+      "orders": [
+        "0",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "0 degrees ordered",
+      "visible": "Order 000°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "repeat-ArrowUp-2",
+      "focus": "heading",
+      "ring": true,
+      "orders": [
+        "1",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "1 degree ordered",
+      "visible": "Order 001°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "repeat-ArrowUp-3",
+      "focus": "heading",
+      "ring": true,
+      "orders": [
+        "2",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "2 degrees ordered",
+      "visible": "Order 002°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "repeat-ArrowDown-0",
+      "focus": "heading",
+      "ring": true,
+      "orders": [
+        "0",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "0 degrees ordered",
+      "visible": "Order 000°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "repeat-ArrowDown-1",
+      "focus": "heading",
+      "ring": true,
+      "orders": [
+        "359",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "359 degrees ordered",
+      "visible": "Order 359°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "repeat-ArrowDown-2",
+      "focus": "heading",
+      "ring": true,
+      "orders": [
+        "358",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "358 degrees ordered",
+      "visible": "Order 358°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "repeat-ArrowDown-3",
+      "focus": "heading",
+      "ring": true,
+      "orders": [
+        "357",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "357 degrees ordered",
+      "visible": "Order 357°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "escape",
+      "focus": "Heading helm",
+      "ring": true,
+      "orders": [
+        "357",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "357 degrees ordered",
+      "visible": "Order 357°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "pointer",
+      "focus": "heading",
+      "ring": false,
+      "orders": [
+        "180",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "180 degrees ordered",
+      "visible": "Order 180°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "escapePointer",
+      "focus": "Heading helm",
+      "ring": true,
+      "orders": [
+        "180",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "180 degrees ordered",
+      "visible": "Order 180°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "pointerEnd",
+      "focus": "heading",
+      "ring": false,
+      "orders": [
+        "359",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "359 degrees ordered",
+      "visible": "Order 359°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "pointerArrowRight",
+      "focus": "heading",
+      "ring": true,
+      "orders": [
+        "0",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "0 degrees ordered",
+      "visible": "Order 000°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    },
+    {
+      "stage": "escapeNorth",
+      "focus": "Heading helm",
+      "ring": true,
+      "orders": [
+        "0",
+        "10",
+        "39"
+      ],
+      "actual": "036°",
+      "aria": "0 degrees ordered",
+      "visible": "Order 000°",
+      "time": "00:00",
+      "paused": true,
+      "saved": true
+    }
+  ],
+  "errors": []
+}

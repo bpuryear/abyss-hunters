@@ -201,6 +201,18 @@ export function mountHelm(container,command){
     }
     const actual=find('#'+key+'Val'), requested=root.querySelector('.ordered span')
     input.oninput=()=>command(key,+input.value)
+    // A range clamps at its ends. Only heading continues through north.
+    if(key==='heading')input.onkeydown=e=>{
+      if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return
+      const value=+input.value
+      if(value===max&&(e.key==='ArrowRight'||e.key==='ArrowUp')){
+        e.preventDefault()
+        command(key,0)
+      }else if(value===0&&(e.key==='ArrowLeft'||e.key==='ArrowDown')){
+        e.preventDefault()
+        command(key,max)
+      }
+    }
     down.onclick=()=>command(key,+input.value-1)
     up.onclick=()=>command(key,+input.value+1)
     return (s,limit,water)=>{
