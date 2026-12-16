@@ -94,7 +94,7 @@ const report={node:process.version,platform:process.platform,cpu:cpus()[0]?.mode
   method:'Model construction after module load. First pass then three warmups then twelve alternating paired runs with rotating vessel order. Totals sum three individual construction intervals per run. Wall time includes scheduling and GC. CPU uses threadCpuUsage. No disk reads, JSON imports, shader compilation, GPU uploads, rendering or FPS inside timings.',
   memory:'Unique backing bytes per mesh for attributes, indices and typed data textures. No JS objects, temporary allocations, source strings or GPU memory. Asset file sizes reported separately. Full geometry before distance culling.',
   assets,results}
-const out='docs/evidence/core216'
+const out=process.env.OUT||'docs/evidence/core216'
 await mkdir(out,{recursive:true})
 await writeFile(out+'/cpu.json',JSON.stringify(report,null,2)+'\n')
 for(const {name,legacy,current} of results)console.log(name,...[legacy,current].map(v=>[v.triangles,v.totalBytes,v.cpuMs.median,v.wallMs.median]))

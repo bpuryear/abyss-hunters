@@ -1,0 +1,91 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "802b4d26f2f646a827177e8d4ac00741848746ec1c638b2895c729051bcff4b2",
+  "quality": "balanced",
+  "runs": [
+    {
+      "name": "Puffin",
+      "id": "G3",
+      "frames": [
+        {
+          "angle": "beam",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "subject": "PUFFIN",
+          "buffer": [
+            1440,
+            900
+          ],
+          "file": "puffin-beam.jpg",
+          "sha256": "647843af6b6051babac626984489310f17951131f7f5a09890bbedc3023bea1e"
+        },
+        {
+          "angle": "quarter",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "subject": "PUFFIN",
+          "buffer": [
+            1440,
+            900
+          ],
+          "file": "puffin-quarter.jpg",
+          "sha256": "2071681d07d3263abb4b7a750fc10d666f8478ea5372345c271d16d03189861a"
+        },
+        {
+          "angle": "bow",
+          "clock": "00:00 / 22:00",
+          "paused": true,
+          "subject": "PUFFIN",
+          "buffer": [
+            1440,
+            900
+          ],
+          "file": "puffin-bow.jpg",
+          "sha256": "456e1e84a5037937205049240c4837cd7c1bf5c1f97fc39abaced3c87c4b1687"
+        },
+        {
+          "angle": "live",
+          "clock": "00:04 / 22:00",
+          "paused": false,
+          "subject": "OBSERVING AI · PUFFIN · 6.51 KM FROM SABLEVIEW 233° SW\nReturn to Sable [Home]\nUnder way · Tug",
+          "buffer": [
+            1440,
+            690
+          ],
+          "file": "puffin-live.jpg",
+          "sha256": "11c9d03fd662bac8f55268b24e4febdea116e0e3d260c0c482628ed119711d52"
+        },
+        {
+          "angle": "bow4",
+          "clock": "00:04 / 22:00",
+          "paused": true,
+          "subject": "PUFFIN",
+          "buffer": [
+            1440,
+            900
+          ],
+          "file": "puffin-bow4.jpg",
+          "sha256": "2768e5e86d4bf854cd3909ad354de0554496a0c83677c523ab36f056a951b819"
+        }
+      ],
+      "start": [
+        "36",
+        "9",
+        "38"
+      ],
+      "details": "Puffin · Tug\n6.51 km from Sable\nFjord’s pilot · 11:00 · With convoy\nWest exit · No convoy inside.\nThrough water\n017°\n9.0 kn\nOver ground\n013°\n10.0 kn\nCurrent to\n341°\n1.2 kn",
+      "end": [
+        "36",
+        "9",
+        "38"
+      ]
+    }
+  ],
+  "errors": [],
+  "method": "Open ocean, Convoy, Follow. Photograph beam, quarter and a forward oblique orbit. Keep view, run four seconds at 1×, pause and repeat the oblique view. Hide the toolbar only in photos.",
+  "passed": true
+}
