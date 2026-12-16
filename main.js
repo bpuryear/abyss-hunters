@@ -985,8 +985,8 @@ function bridgeLayout(){
 function refresh(){
   if(s?.battle?.survey164)selectedId=s.battle.selected
   if(!canObserve(focusId)){focusId=null;render?.cut()}
-  retireFollowNotice(s,external&&!station&&!photo&&!formation&&!inWake()?focusId:null)
   if(formation&&(station||photo||inWake()||!s.battle?.convoy?.members.some(v=>v.id===focusId)))formation=false
+  retireFollowNotice(s,external&&!station&&!photo&&!formation&&!inWake()?focusId:null)
   // drawSea revalidates both fixed views against the current viewport on return.
   if(!formation)fixedFrame=undefined
   if(!formation||!external){
