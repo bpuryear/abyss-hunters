@@ -971,8 +971,8 @@ export function createOcean(canvas){
    const key=c.region+':'+id
    if(!models.has(key)){
      const unit=vesselFor(c,id)
-     const year=regions[c.region].year,sable=id==='Sable'&&year===1987
-     const m=historical(unit,year,sable,id==='Sable')
+     const year=regions[c.region].year,player=id==='Sable'
+     const m=historical(unit,year,player,player)
      if(id==='Sable')m.userData.bottom=new T.Box3().setFromObject(m,true).min.y
      if(m.userData.sailBase)for(const {material} of m.children)
        material.defines={...material.defines,ABYSS_SABLE_FINISH:1}

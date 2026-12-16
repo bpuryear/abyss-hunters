@@ -123,10 +123,46 @@ export function historical(unit,year,playerHull=false,flexible=false){
       for(let i=-16;i<=16;i++)for(const s of [-1,1])
         block(ink,s*.27*B,.435*B,L*i*.022,.04,.18,L*.012)
     }
-    block(skinColor,0,y*.87,L*tower,.28*B,h+.13*y,.135*L,.135*B,old?0:.5)
-    block(old?grey:iron,0,y+h,L*tower+(old?0:.5),.29*B,.19,.135*L,.135*B)
-    if(old&&!steam)block(iron,0,y+h+.18,L*tower,.37*B,.72,.095*L,.18*B)
-    for(let i=0;i<(steam?1:3);i++)pole(i===1?iron:grey,[0,y+h,L*tower+i*.54],[0,y+h+2.1+i*.45,L*tower+i*.54],.095)
+    if(playerHull&&year===1944&&unit.name==='Gato class'){
+      // A cut-down fairwater with stepped, open lookout platforms.
+      // Keep the deck and bridge in the same vertex batch as the hull.
+      const z=L*tower,walk=y+h*.63,top=y+h+.18
+      block(iron,0,.52*B,0,.52*B,.07,.797*L,.25*B)
+      block(skinColor,0,.52*B,z,2.62,walk-.52*B,12.8,1.24,.28)
+      block(grey,0,walk,z+.25,3.55,.16,14.7,1.68)
+      block(iron,0,walk+.16,z+.25,3.39,.045,14.54,1.6)
+      block(grey,0,walk+.205,z-.55,2.44,top-walk-.205,6.4,1.13,.34)
+      block(light,0,top,z-.21,2.63,.105,6.61,1.22)
+      block(ink,0,top+.105,z-.21,2.35,.04,6.33,1.08)
+      for(const sign of [-1,1]){
+        // Two levels of railing with return corners around each end.
+        const rail=[[-1.68,-5.4],[-1,-6.56],[0,-6.94],[1,-6.56],[1.68,-5.4]]
+          .map(([x,d])=>[x,z+.25+sign*d])
+        for(const side of [-1,1]){
+          const x=side*1.68
+          for(const d of [3.4,1.4])rail[side<0?'unshift':'push']([x,z+.25-sign*d])
+          for(let i=0;i<5;i++)block(ink,side*1.31,walk-.65,z+sign*3.9+(i-2)*.51,.05,.33,.28)
+          pole(iron,[side*1.26,walk-.8,z+sign*4],[x,walk,z+sign*4.65],.07)
+        }
+        for(const [i,[x,d]] of rail.entries()){
+          pole(grey,[x,walk+.2,d],[x,walk+1.12,d],.04)
+          if(i)for(const dy of [.65,1.12]){
+            const [px,pd]=rail[i-1]
+            pole(light,[px,walk+dy,pd],[x,walk+dy,d],.034)
+          }
+        }
+        for(let i=0;i<3;i++)block(ink,sign*1.22,top-.59,z-1.86+i*.66,.06,.31,.45)
+      }
+      for(const [d,height] of [[-.31,2.74],[.63,3.28],[2.17,2.03]]){
+        pole(iron,[0,top+.14,z+d],[0,top+height,z+d],.105)
+        pole(grey,[0,top+.14,z+d],[0,top+height*.58,z+d],.21)
+      }
+    }else{
+      block(skinColor,0,y*.87,L*tower,.28*B,h+.13*y,.135*L,.135*B,old?0:.5)
+      block(old?grey:iron,0,y+h,L*tower+(old?0:.5),.29*B,.19,.135*L,.135*B)
+      if(old&&!steam)block(iron,0,y+h+.18,L*tower,.37*B,.72,.095*L,.18*B)
+      for(let i=0;i<(steam?1:3);i++)pole(i===1?iron:grey,[0,y+h,L*tower+i*.54],[0,y+h+2.1+i*.45,L*tower+i*.54],.095)
+    }
     if(detailed){
       // Contact shading uses the same dimensions as the stepped footing below.
       sailBase=new T.Vector4(.1845*B,y,L*tower,.0755*L)
