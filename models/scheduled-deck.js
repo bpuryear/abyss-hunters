@@ -38,6 +38,7 @@ const angles={
   skram:0.51,juel:-1.25,wielingen:-1.25,hamburg:-2.6,
   jeanne:1.25,tourville:1.59,leygues:-1.25,hvid:-1.25,
   clemenceau:.86,slava:0,estienne:-.86,descubierta:-1.25,
+  belo:-1.25,coutinho:-1.25,
 }
 const portraits=new Map()
 function frame(site,yaw){

@@ -31,11 +31,11 @@ function movingBounds(root){
 // use the class ID to stay stable when the roster changes.
 const families={
   orca:'clemenceau jeanne nimitz forrestal kittyhawk tarawa iwojima longbeach virginia kidd',
-  puffin:'descubierta type42 type22 leander type21 tromp bremen',
+  puffin:'belo descubierta type42 type22 leander type21 tromp bremen',
   bison:'spruance ticonderoga belknap leahy california adams',
   petrel:'slava udaloy kiev kirov kresta1 kresta2 kynda',
   loon:'tourville iroquois annapolis stlaurent restigouche',
-  auk:'estienne hvid leygues perry sovremenny bristol kashin knox garcia brooke narvik kortenaer suffren skram juel wielingen hamburg'
+  auk:'coutinho estienne hvid leygues perry sovremenny bristol kashin knox garcia brooke narvik kortenaer suffren skram juel wielingen hamburg'
 }
 
 function locate(unit){
@@ -105,14 +105,14 @@ function locate(unit){
   const lamp=find(1.05,.38)
   if(!lamp)throw Error('No lamp site on '+unit.model)
   const mount=['Carrier','Escort','Destroyer','Cruiser','Frigate','Corvette'].includes(unit.role)
-    ?find(({slava:1.99,descubierta:1.89})[unit.model]??1.65,1.55,lamp):undefined
+    ?find(({slava:1.99,descubierta:1.89,belo:1.89})[unit.model]??1.65,1.55,lamp):undefined
   // Art direction for the fictional deck scenes. Leave legacy paint on
   // older 1987 subjects and give the squarer superstructures a pale case.
   const modern=['perry','spruance','type42','type22','udaloy','sovremenny','nimitz',
     'kiev','kirov','ticonderoga','virginia','california','kidd','tarawa','whidbey',
     'narvik','nordkapp','kortenaer','bremen','suffren','iroquois','protecteur',
     'juel','wielingen','zuiderkruis','jeanne','tourville','leygues','durance','castle','hunt','hvid',
-    'clemenceau','slava','estienne','descubierta'].includes(unit.model)
+    'clemenceau','slava','estienne','descubierta','belo','coutinho','cacine'].includes(unit.model)
   const lightMesh=unit.year===1917?'brass_lamp':unit.year<1950?'hood_lamp':modern?'box_lamp':undefined
   if(!mount)return {lamp,lightMesh}
   if(unit.year!==1987)return {lamp,mount,lightMesh,coverMesh:'canvas_pod'}

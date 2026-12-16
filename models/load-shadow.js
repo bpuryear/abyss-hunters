@@ -8,6 +8,7 @@ const loads={
   jeanne:['Tracteur et hélicoptère',10.2,1.29,3.24,.7,-.43],
   tourville:['Tracteur et remorque',5.1,1,1.74,.84,0],
   durance:['Swing pallet outboard',6,1.44,1.15,.48,-10],
+  gabriel:['Swing the cargo net',6.4,1.54,1.54,.45,9],
   agosta:['Sail loft trolley',2.035,.53,.53,.9,0],
   redoutable:['Quayside stores derrick',3.25,.65,.5,.56,0,2.71],
   protecteur:['Waist travelling stores',7,1.61,1.19,.44,0],
