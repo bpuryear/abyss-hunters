@@ -15,7 +15,10 @@ const body=await readFile(process.env.BUILD??'dist/Abyss.html')
 const hash=data=>createHash('sha256').update(data).digest('hex')
 const url='http://localhost/play'
 // With --compare, hold the original inputs and save hashes fixed across builds.
-const compare=process.argv.includes('--compare')
+// --helm tests Loch and Nash at 014 and Mackenzie before booking at 009. Dismiss the
+// new review before continuing the original recovery inputs.
+const helm=process.argv.includes('--helm'),baseline=process.argv.includes('--baseline')
+const compare=helm||process.argv.includes('--compare')
 if(compare)assert.ok(replay,'--compare needs a REPLAY trace')
 if(replay&&!compare)assert.equal(hash(body),replay.sha256,'Use the recorded offline build')
 await mkdir(out)
@@ -34,6 +37,72 @@ try{
   await p.clock.install({time:start})
   await p.goto(url)
   await p.clock.pauseAt(new Date(+start+60000))
+  async function checkHelm(){
+    const read=()=>p.evaluate(()=>({
+      focus:document.activeElement.id,editor:document.querySelector('#helm').dataset.editor,
+      time:document.querySelector('#clock').textContent,
+      paused:document.querySelector('[data-act=pause]').classList.contains('active'),
+      orders:['heading','speed','depth'].map(id=>document.getElementById(id).value),
+      task:document.querySelector('#patrolTaskNow').innerText,
+      save:localStorage.getItem('abyss.captain.1')
+    }))
+    const dialog=p.locator('#panel[open] #passageReview')
+    const east=report.steps.length===9
+    const first=east?'speed':(await read()).time==='16:04'?'heading':'speed'
+    if(east)await p.click('#speedEdit')
+    const initial=await read()
+    assert.equal(initial.time,east?'04:22':first==='heading'?'16:04':'26:13')
+    report.helm=[]
+    for(const key of [first,'depth']){
+      if(key!==first)await p.click('#'+key+'Edit')
+      const before=await read()
+      assert.equal(before.focus,key)
+      assert.equal(before.editor,key)
+      assert.ok(before.paused)
+      await p.keyboard.press('Shift+q')
+      assert.equal(await dialog.count(),0)
+      await p.keyboard.press('q')
+      const opened=await dialog.isVisible()
+      assert.equal(opened,!baseline)
+      if(opened){
+        assert.equal(await p.evaluate(()=>document.activeElement.id),'panelTitle')
+        assert.equal(await dialog.locator('[data-act=close]').innerText(),east?'Keep East exit':'Keep West exit')
+        assert.equal(await dialog.locator('[data-act=bookExit]').count(),east?1:0)
+        await p.clock.fastForward(1000)
+        await p.screenshot({path:out+'/'+key+'-review.jpg',quality:88})
+        await p.keyboard.press('Escape')
+        await dialog.waitFor({state:'hidden'})
+      }
+      const after=await read()
+      assert.deepEqual(after,before)
+      report.helm.push({...after,save:hash(after.save),opened})
+      console.log(key,after.time,{opened,returned:after.focus})
+    }
+    const depth=p.locator('#depth'),value=Number(await depth.inputValue())
+    await p.keyboard.press('ArrowRight')
+    assert.equal(Number(await depth.inputValue()),value+1)
+    await p.keyboard.press('ArrowLeft')
+    assert.equal(Number(await depth.inputValue()),value)
+    // Exercise the live patrol handler with an editable target outside a modal.
+    await p.evaluate(()=>{
+      const field=document.createElement('input')
+      field.id='typingProbe'
+      document.body.append(field)
+      field.focus()
+    })
+    await p.keyboard.press('q')
+    assert.equal(await p.inputValue('#typingProbe'),'q')
+    assert.equal(await dialog.count(),0)
+    await p.locator('#typingProbe').evaluate(el=>el.remove())
+    await p.click('#'+first+'Edit')
+    assert.deepEqual(await read(),initial)
+    if(east){
+      await p.keyboard.press('Escape')
+      await p.keyboard.press('q')
+      assert.ok(await dialog.isVisible())
+      assert.ok(await dialog.locator('[data-act=bookExit]').isVisible())
+    }
+  }
   async function capture(actions){
     const name=String(report.steps.length).padStart(3,'0')+'.jpg'
     const raw=await p.evaluate(()=>localStorage.getItem('abyss.captain.1'))
@@ -69,7 +138,8 @@ try{
     let actions
     try{actions=JSON.parse(line)}catch{console.log('Expected a JSON list');continue}
     for(const a of actions){
-      if(a==='reload'){await p.reload();await p.clock.fastForward(100)}
+      if(helm&&[9,14].includes(report.steps.length)&&a==='q')await checkHelm()
+      else if(a==='reload'){await p.reload();await p.clock.fastForward(100)}
       else if(typeof a==='string')await p.keyboard.press(a)
       else if(Array.isArray(a))await p.mouse.click(...a)
       else if(a.text)await p.keyboard.insertText(a.text)
@@ -80,6 +150,7 @@ try{
     }
     await capture(actions)
   }
+  if(helm)assert.equal(report.helm?.length,2)
   assert.deepEqual(report.errors,[])
   if(replay)assert.equal(report.steps.length,replay.steps.length)
 }finally{await browser.close()}
