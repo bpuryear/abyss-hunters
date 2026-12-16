@@ -2529,12 +2529,17 @@ const actions={
     // on the receipt when the opener can no longer receive it.
     const opener=document.activeElement
     refresh()
-    if(opener.disabled||document.activeElement===document.body){
-      const receipt=document.querySelector('#watchLine .booked')
-      if(receipt){
-        receipt.tabIndex=-1
-        receipt.focus({preventScroll:true})
-      }
+    if(!opener.disabled&&opener!==document.body&&opener.getClientRects().length)return
+    if($('game').classList.contains('patrolShell')){
+      // The task carries the booking and opens the updated terms on Enter.
+      desk.close(false)
+      $('patrolTaskNow').focus({preventScroll:true})
+      return
+    }
+    const receipt=document.querySelector('#watchLine .booked')
+    if(receipt){
+      receipt.tabIndex=-1
+      receipt.focus({preventScroll:true})
     }
   },
   switchLane:()=>{
