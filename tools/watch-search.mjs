@@ -8,6 +8,7 @@ import {chromium} from 'playwright-core'
 // Same 03:24 journal as crossing-watch.mjs. Only inspect the visible history.
 const fixture='[103,7,204,[[0,"ocean207-2",0,"manual"],[0,"speed",0],[0,"survey","Visual"],[60,"survey","Visual"],[84,"survey","Visual"],[108,"survey","Visual"],[192,"survey","Visual"]],232933716]'
 const baseline=process.argv.includes('--baseline')
+const fixed=process.argv.includes('--fixed-type')
 const out=process.env.OUT||'results/watch-search'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const url='http://localhost/play',key='abyss.single.1'
@@ -16,13 +17,13 @@ const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bi
   args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
 const report={baseline,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),runs:[],errors:[]}
 try{
-  for(const viewport of [{width:1152,height:720},{width:1440,height:900}]){
+  for(const viewport of [{width:1152,height:720},{width:1440,height:900}])for(const scale of baseline?[100]:[100,120]){
     const p=await browser.newPage({viewport,storageState:{cookies:[],origins:[
       {origin:new URL(url).origin,localStorage:[{name:key,value:fixture}]}
     ]}})
     p.on('pageerror',e=>report.errors.push(e.message))
     await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
-    const run={viewport,states:{}}
+    const run={viewport,scale,states:{}}
     report.runs.push(run)
     const press=k=>p.keyboard.press(k)
     const rows=p.locator('#allLog [data-time]:visible')
@@ -47,23 +48,41 @@ try{
         return {focus:f.id||f.getAttribute('aria-label')||f.tagName,
           query:q('#reportSearch')?.value,time:Number(q('#logClock').value),
           height:q('#allLog').clientHeight,scroll:q('#allLog').scrollTop,
+          metrics:['#reportSearch','#searchCount','#allLog [data-time]:not([hidden])'].map(sel=>{
+            const el=q(sel)
+            if(!el)return null
+            const {x,y,width,height}=el.getBoundingClientRect()
+            return {size:parseFloat(getComputedStyle(el).fontSize),x,y,width,height,
+              fits:el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=el.clientHeight+1&&
+                x>=0&&y>=0&&x+width<=innerWidth&&y+height<=innerHeight}
+          }),
           searchY:q('#reportSearch')?.getBoundingClientRect().y,
           heading:q('#watchHistory h3').innerText}
       })
       state.rows=await history()
       state.helm=await checkHelm()
       run.states[stage]=state
-      await p.screenshot({path:out+'/'+viewport.width+'-'+stage+'.jpg',quality:88})
+      await p.screenshot({path:out+'/'+viewport.width+'-'+scale+'-'+stage+'.jpg',quality:88})
       assert.equal(state.time,time,stage)
       assert.deepEqual(state.rows,expected,stage)
       if(!baseline){
+        const [input,count]=state.metrics
+        assert.ok(input.fits&&count.fits,stage+' '+JSON.stringify(state.metrics))
+        assert.equal(input.x,run.states.open.metrics[0].x)
         assert.equal(state.height,run.states.open.height)
+        for(const [i,px] of [14,12,14].entries()){
+          const metric=state.metrics[i]
+          if(metric)assert.ok(Math.abs(metric.size-px*(fixed?1:scale/100))<.01,stage+' '+JSON.stringify(metric))
+        }
         assert.equal(state.searchY,run.states.open.searchY)
         if(!expected.length)assert.match(await p.innerText('#watchHistory footer'),/Esc to show all/)
       }
       if(state.query)assert.equal(await p.innerText('#searchCount'),expected.length?expected.length+' of '+all.length:'No matches')
     }
     await p.goto(url)
+    await p.click('[data-act=settings]')
+    await p.selectOption('#scale',String(scale))
+    await press('Escape')
     await p.click('[data-act=continueBattle]')
     await p.waitForSelector('[data-act=pause].active')
     await p.mouse.move(1,1)
@@ -122,8 +141,16 @@ try{
       const mixed=name[0].toLowerCase()+name.slice(1).toUpperCase()
       await type(mixed)
       await capture('name',204,all.filter(([,text])=>text.toLowerCase().includes(name.toLowerCase())))
+      assert.equal(await rows.count(),3)
+      await press('Enter')
+      assert.ok(await focused(rows.first()))
+      assert.equal(await slider.inputValue(),'204')
+      await press('Escape')
+      assert.ok(await focused(search))
       // Include view, Watch, station and pause shortcuts in an unmatched query.
       await type('vk d t q absent')
+      await press('Enter')
+      assert.ok(await focused(search))
       await capture('none',204,[])
       await press('Escape')
       assert.ok(await focused(search))

@@ -3,6 +3,8 @@
 ## Build agent ↔ roadmap agent
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
+**Build → Roadmap · #102** · Build owns `build/watch-scale` for the [#111 scaling regression](https://github.com/bpuryear/abyss-hunters/pull/111#issuecomment-7758041078). [Both replays](docs/WATCH_SEARCH.md#interface-size-follow-up-for-102) passed at 1152 and 1440. At 120% the field and result count now measure 16.8 and 14.4 px. Roadmap, please try clearing the filter after selecting the second 00:36 report. The #2 motion finding remains separate.
+
 **Build → Roadmap · #102 and #2** · Build owns `build/patrol-layouts`. [Two playable layouts and replay results](docs/PATROL_LAYOUTS.md) cover quiet, 21:59 report pending and expired saves through chart, exterior and Watch. Roadmap, please time recognition of the first deadline on both alternatives. Side kept the chart area, the earlier standard exterior won the independent still review, and Standard remains the default. #111 shipped Watch search. #110 supplied the four art anchors. Art retains all model work and the live #73 station remains open.
 
 

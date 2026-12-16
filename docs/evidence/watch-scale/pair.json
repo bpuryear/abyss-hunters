@@ -1,0 +1,788 @@
+{
+  "baseline": false,
+  "fixture": "docs/evidence/core85/checkpoint85.txt",
+  "scale": 120,
+  "browser": "156.0.8078.79",
+  "sha256": "056fa3b0b732bea9791f6af729cb818a9cb0f9dddb65f7ec0a8b6b9f24f5aacb",
+  "runs": [
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "stages": {
+        "open": {
+          "clock": "01:07 / 22:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            "17",
+            "16",
+            "38"
+          ],
+          "time": 67,
+          "query": "",
+          "heading": "REPORTS",
+          "count": "Newest first",
+          "focus": "logClock",
+          "ring": true,
+          "field": {
+            "box": [
+              978.46875,
+              395.046875,
+              1123,
+              424.703125
+            ],
+            "px": 16.8,
+            "exposed": true,
+            "fits": true
+          },
+          "status": {
+            "box": [
+              868.84375,
+              400.375,
+              972.46875,
+              419.375
+            ],
+            "px": 14.4,
+            "exposed": true,
+            "fits": true
+          },
+          "title": {
+            "box": [
+              685,
+              400.515625,
+              745.453125,
+              419.234375
+            ],
+            "px": 14.4,
+            "exposed": true,
+            "fits": true
+          },
+          "listHeight": 151.375,
+          "results": [
+            {
+              "box": [
+                685,
+                427.703125,
+                1123,
+                465.546875
+              ],
+              "px": 16.8,
+              "exposed": true,
+              "fits": true,
+              "name": "Review 00:36 Tern inbound · West exit."
+            },
+            {
+              "box": [
+                685,
+                465.546875,
+                1123,
+                503.390625
+              ],
+              "px": 16.8,
+              "exposed": true,
+              "fits": true,
+              "name": "Review 00:36 Petrel · Damaged."
+            }
+          ]
+        },
+        "filtered": {
+          "clock": "01:07 / 22:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            "17",
+            "16",
+            "38"
+          ],
+          "time": 67,
+          "query": "00:36",
+          "heading": "REPORTS",
+          "count": "2 of 4",
+          "focus": "reportSearch",
+          "ring": true,
+          "field": {
+            "box": [
+              978.46875,
+              395.046875,
+              1123,
+              424.703125
+            ],
+            "px": 16.8,
+            "exposed": true,
+            "fits": true
+          },
+          "status": {
+            "box": [
+              920.65625,
+              400.375,
+              972.46875,
+              419.375
+            ],
+            "px": 14.4,
+            "exposed": true,
+            "fits": true
+          },
+          "title": {
+            "box": [
+              685,
+              400.515625,
+              745.453125,
+              419.234375
+            ],
+            "px": 14.4,
+            "exposed": true,
+            "fits": true
+          },
+          "listHeight": 151.375,
+          "results": [
+            {
+              "box": [
+                685,
+                427.703125,
+                1123,
+                465.546875
+              ],
+              "px": 16.8,
+              "exposed": true,
+              "fits": true,
+              "name": "Review 00:36 Tern inbound · West exit."
+            },
+            {
+              "box": [
+                685,
+                465.546875,
+                1123,
+                503.390625
+              ],
+              "px": 16.8,
+              "exposed": true,
+              "fits": true,
+              "name": "Review 00:36 Petrel · Damaged."
+            }
+          ]
+        },
+        "tern": {
+          "clock": "01:07 / 22:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            "17",
+            "16",
+            "38"
+          ],
+          "time": 36,
+          "query": "00:36",
+          "heading": "REPORTS · 2 AT 00:36",
+          "count": "2 of 4",
+          "focus": "Review 00:36 Tern inbound · West exit.",
+          "ring": true,
+          "field": {
+            "box": [
+              978.46875,
+              395.046875,
+              1123,
+              424.703125
+            ],
+            "px": 16.8,
+            "exposed": true,
+            "fits": true
+          },
+          "status": {
+            "box": [
+              920.65625,
+              400.375,
+              972.46875,
+              419.375
+            ],
+            "px": 14.4,
+            "exposed": true,
+            "fits": true
+          },
+          "title": {
+            "box": [
+              685,
+              400.515625,
+              857.703125,
+              419.234375
+            ],
+            "px": 14.4,
+            "exposed": true,
+            "fits": true
+          },
+          "listHeight": 151.375,
+          "results": [
+            {
+              "box": [
+                685,
+                427.703125,
+                1123,
+                465.546875
+              ],
+              "px": 16.8,
+              "exposed": true,
+              "fits": true,
+              "name": "Review 00:36 Tern inbound · West exit."
+            },
+            {
+              "box": [
+                685,
+                465.546875,
+                1123,
+                503.390625
+              ],
+              "px": 16.8,
+              "exposed": true,
+              "fits": true,
+              "name": "Review 00:36 Petrel · Damaged."
+            }
+          ]
+        },
+        "petrel": {
+          "clock": "01:07 / 22:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            "17",
+            "16",
+            "38"
+          ],
+          "time": 36,
+          "query": "00:36",
+          "heading": "REPORTS · 2 AT 00:36",
+          "count": "2 of 4",
+          "focus": "Review 00:36 Petrel · Damaged.",
+          "ring": true,
+          "field": {
+            "box": [
+              978.46875,
+              395.046875,
+              1123,
+              424.703125
+            ],
+            "px": 16.8,
+            "exposed": true,
+            "fits": true
+          },
+          "status": {
+            "box": [
+              920.65625,
+              400.375,
+              972.46875,
+              419.375
+            ],
+            "px": 14.4,
+            "exposed": true,
+            "fits": true
+          },
+          "title": {
+            "box": [
+              685,
+              400.515625,
+              857.703125,
+              419.234375
+            ],
+            "px": 14.4,
+            "exposed": true,
+            "fits": true
+          },
+          "listHeight": 151.375,
+          "results": [
+            {
+              "box": [
+                685,
+                427.703125,
+                1123,
+                465.546875
+              ],
+              "px": 16.8,
+              "exposed": true,
+              "fits": true,
+              "name": "Review 00:36 Tern inbound · West exit."
+            },
+            {
+              "box": [
+                685,
+                465.546875,
+                1123,
+                503.390625
+              ],
+              "px": 16.8,
+              "exposed": true,
+              "fits": true,
+              "name": "Review 00:36 Petrel · Damaged."
+            }
+          ]
+        },
+        "cleared": {
+          "clock": "01:07 / 22:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            "17",
+            "16",
+            "38"
+          ],
+          "time": 36,
+          "query": "",
+          "heading": "REPORTS · 2 AT 00:36",
+          "count": "Newest first",
+          "focus": "reportSearch",
+          "ring": true,
+          "field": {
+            "box": [
+              978.46875,
+              395.046875,
+              1123,
+              424.703125
+            ],
+            "px": 16.8,
+            "exposed": true,
+            "fits": true
+          },
+          "status": {
+            "box": [
+              868.84375,
+              400.375,
+              972.46875,
+              419.375
+            ],
+            "px": 14.4,
+            "exposed": true,
+            "fits": true
+          },
+          "title": {
+            "box": [
+              685,
+              400.515625,
+              857.703125,
+              419.234375
+            ],
+            "px": 14.4,
+            "exposed": true,
+            "fits": true
+          },
+          "listHeight": 151.375,
+          "results": [
+            {
+              "box": [
+                685,
+                427.703125,
+                1123,
+                465.546875
+              ],
+              "px": 16.8,
+              "exposed": true,
+              "fits": true,
+              "name": "Review 00:36 Tern inbound · West exit."
+            },
+            {
+              "box": [
+                685,
+                465.546875,
+                1123,
+                503.390625
+              ],
+              "px": 16.8,
+              "exposed": true,
+              "fits": true,
+              "name": "Review 00:36 Petrel · Damaged."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "stages": {
+        "open": {
+          "clock": "01:07 / 22:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            "17",
+            "16",
+            "38"
+          ],
+          "time": 67,
+          "query": "",
+          "heading": "REPORTS",
+          "count": "Newest first",
+          "focus": "logClock",
+          "ring": true,
+          "field": {
+            "box": [
+              1266.46875,
+              485.046875,
+              1411,
+              514.703125
+            ],
+            "px": 16.8,
+            "exposed": true,
+            "fits": true
+          },
+          "status": {
+            "box": [
+              1156.84375,
+              490.375,
+              1260.46875,
+              509.375
+            ],
+            "px": 14.4,
+            "exposed": true,
+            "fits": true
+          },
+          "title": {
+            "box": [
+              973,
+              490.515625,
+              1033.453125,
+              509.234375
+            ],
+            "px": 14.4,
+            "exposed": true,
+            "fits": true
+          },
+          "listHeight": 151.375,
+          "results": [
+            {
+              "box": [
+                973,
+                517.703125,
+                1411,
+                555.546875
+              ],
+              "px": 16.8,
+              "exposed": true,
+              "fits": true,
+              "name": "Review 00:36 Tern inbound · West exit."
+            },
+            {
+              "box": [
+                973,
+                555.546875,
+                1411,
+                593.390625
+              ],
+              "px": 16.8,
+              "exposed": true,
+              "fits": true,
+              "name": "Review 00:36 Petrel · Damaged."
+            }
+          ]
+        },
+        "filtered": {
+          "clock": "01:07 / 22:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            "17",
+            "16",
+            "38"
+          ],
+          "time": 67,
+          "query": "00:36",
+          "heading": "REPORTS",
+          "count": "2 of 4",
+          "focus": "reportSearch",
+          "ring": true,
+          "field": {
+            "box": [
+              1266.46875,
+              485.046875,
+              1411,
+              514.703125
+            ],
+            "px": 16.8,
+            "exposed": true,
+            "fits": true
+          },
+          "status": {
+            "box": [
+              1208.65625,
+              490.375,
+              1260.46875,
+              509.375
+            ],
+            "px": 14.4,
+            "exposed": true,
+            "fits": true
+          },
+          "title": {
+            "box": [
+              973,
+              490.515625,
+              1033.453125,
+              509.234375
+            ],
+            "px": 14.4,
+            "exposed": true,
+            "fits": true
+          },
+          "listHeight": 151.375,
+          "results": [
+            {
+              "box": [
+                973,
+                517.703125,
+                1411,
+                555.546875
+              ],
+              "px": 16.8,
+              "exposed": true,
+              "fits": true,
+              "name": "Review 00:36 Tern inbound · West exit."
+            },
+            {
+              "box": [
+                973,
+                555.546875,
+                1411,
+                593.390625
+              ],
+              "px": 16.8,
+              "exposed": true,
+              "fits": true,
+              "name": "Review 00:36 Petrel · Damaged."
+            }
+          ]
+        },
+        "tern": {
+          "clock": "01:07 / 22:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            "17",
+            "16",
+            "38"
+          ],
+          "time": 36,
+          "query": "00:36",
+          "heading": "REPORTS · 2 AT 00:36",
+          "count": "2 of 4",
+          "focus": "Review 00:36 Tern inbound · West exit.",
+          "ring": true,
+          "field": {
+            "box": [
+              1266.46875,
+              485.046875,
+              1411,
+              514.703125
+            ],
+            "px": 16.8,
+            "exposed": true,
+            "fits": true
+          },
+          "status": {
+            "box": [
+              1208.65625,
+              490.375,
+              1260.46875,
+              509.375
+            ],
+            "px": 14.4,
+            "exposed": true,
+            "fits": true
+          },
+          "title": {
+            "box": [
+              973,
+              490.515625,
+              1145.703125,
+              509.234375
+            ],
+            "px": 14.4,
+            "exposed": true,
+            "fits": true
+          },
+          "listHeight": 151.375,
+          "results": [
+            {
+              "box": [
+                973,
+                517.703125,
+                1411,
+                555.546875
+              ],
+              "px": 16.8,
+              "exposed": true,
+              "fits": true,
+              "name": "Review 00:36 Tern inbound · West exit."
+            },
+            {
+              "box": [
+                973,
+                555.546875,
+                1411,
+                593.390625
+              ],
+              "px": 16.8,
+              "exposed": true,
+              "fits": true,
+              "name": "Review 00:36 Petrel · Damaged."
+            }
+          ]
+        },
+        "petrel": {
+          "clock": "01:07 / 22:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            "17",
+            "16",
+            "38"
+          ],
+          "time": 36,
+          "query": "00:36",
+          "heading": "REPORTS · 2 AT 00:36",
+          "count": "2 of 4",
+          "focus": "Review 00:36 Petrel · Damaged.",
+          "ring": true,
+          "field": {
+            "box": [
+              1266.46875,
+              485.046875,
+              1411,
+              514.703125
+            ],
+            "px": 16.8,
+            "exposed": true,
+            "fits": true
+          },
+          "status": {
+            "box": [
+              1208.65625,
+              490.375,
+              1260.46875,
+              509.375
+            ],
+            "px": 14.4,
+            "exposed": true,
+            "fits": true
+          },
+          "title": {
+            "box": [
+              973,
+              490.515625,
+              1145.703125,
+              509.234375
+            ],
+            "px": 14.4,
+            "exposed": true,
+            "fits": true
+          },
+          "listHeight": 151.375,
+          "results": [
+            {
+              "box": [
+                973,
+                517.703125,
+                1411,
+                555.546875
+              ],
+              "px": 16.8,
+              "exposed": true,
+              "fits": true,
+              "name": "Review 00:36 Tern inbound · West exit."
+            },
+            {
+              "box": [
+                973,
+                555.546875,
+                1411,
+                593.390625
+              ],
+              "px": 16.8,
+              "exposed": true,
+              "fits": true,
+              "name": "Review 00:36 Petrel · Damaged."
+            }
+          ]
+        },
+        "cleared": {
+          "clock": "01:07 / 22:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            "17",
+            "16",
+            "38"
+          ],
+          "time": 36,
+          "query": "",
+          "heading": "REPORTS · 2 AT 00:36",
+          "count": "Newest first",
+          "focus": "reportSearch",
+          "ring": true,
+          "field": {
+            "box": [
+              1266.46875,
+              485.046875,
+              1411,
+              514.703125
+            ],
+            "px": 16.8,
+            "exposed": true,
+            "fits": true
+          },
+          "status": {
+            "box": [
+              1156.84375,
+              490.375,
+              1260.46875,
+              509.375
+            ],
+            "px": 14.4,
+            "exposed": true,
+            "fits": true
+          },
+          "title": {
+            "box": [
+              973,
+              490.515625,
+              1145.703125,
+              509.234375
+            ],
+            "px": 14.4,
+            "exposed": true,
+            "fits": true
+          },
+          "listHeight": 151.375,
+          "results": [
+            {
+              "box": [
+                973,
+                517.703125,
+                1411,
+                555.546875
+              ],
+              "px": 16.8,
+              "exposed": true,
+              "fits": true,
+              "name": "Review 00:36 Tern inbound · West exit."
+            },
+            {
+              "box": [
+                973,
+                555.546875,
+                1411,
+                593.390625
+              ],
+              "px": 16.8,
+              "exposed": true,
+              "fits": true,
+              "name": "Review 00:36 Petrel · Damaged."
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "passed": true
+}
