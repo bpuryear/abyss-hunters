@@ -79,7 +79,7 @@ function firstPatrol(report,entry,hasFollowUp,interactive=true){
   </section>`
 }
 
-function secondPatrol(career,entry){
+function secondPatrol(career,entry,interactive=true){
   const {mission,ending,secondReport}=career
   const returned=!!secondReport
   const collected=returned?secondReport.collectedAt:ending.collectedAt
@@ -108,7 +108,7 @@ function secondPatrol(career,entry){
     <h3>Patrol 2 · 19 June · ${title}</h3>
     <p class="reviewTimes">06:00 departure · ${returned?stamp(secondReport.time,19)+' return':'06:45 at sea'}</p>
     <p>${outcome}</p>
-    ${creditLine(entry,2,event??(returned?'return':'accord'))}
+    ${creditLine(entry,2,interactive?event??(returned?'return':'accord'):null)}
   </section>`
 }
 
@@ -116,6 +116,43 @@ export function portUpdate(career){
   if(career.events.includes('lark-sailing'))return 'Lark sailed at 06:00 with the island mail.'
   if(career.events.includes('west-pier-replacement'))return 'The West Pier pickup window closed at 06:20.'
   return 'No pickup was scheduled.'
+}
+
+function patrolRows(career,entries,interactive){
+  return `<div class="reviewLedger">
+      ${firstPatrol(career.portReport,entries[0],!!ferryUpdate(career),interactive)}
+      ${entries[1]?secondPatrol(career,entries[1],interactive):''}
+    </div>`
+}
+
+// The 1984 campaign has one commissioned player boat and no other openings.
+// Consideration is a service judgement only. It never changes an appointment.
+export function commandReview(career){
+  const {entries}=serviceLedger(career)
+  const credits=entries.flatMap((entry,i)=>entry.helped?
+    ['Patrol '+(i+1)+(entry.assigned?' assignment':' free patrol assist')]:[])
+  const when=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',
+    hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'UTC'}).format(Date.parse(career.calendar))
+  return `<div id="captainReview">
+    <section class="reviewAccord">
+      <h3>${credits.length?'Eligible for consideration':career.ending?'Ineligible at ceasefire':'Not yet eligible'}</h3>
+      <p>Requirement · One completed assignment or free patrol assist.</p>
+      ${career.ending?'<p>The ceasefire ended this campaign. Choose New campaign on the title screen to sail again.</p>':''}
+      <p>${credits.length?'Qualifying service · '+credits.join(' · '):'No qualifying service recorded.'}</p>
+    </section>
+    <section class="reviewCommand">
+      <div>
+        <h3>Commander <bdi id="reviewName"></bdi></h3>
+        <p>Royal Navy · HMS Sable</p>
+      </div>
+      <div>
+        <strong>No openings for another command</strong>
+        <p>${when} UTC</p>
+      </div>
+    </section>
+    ${patrolRows(career,entries,false)}
+    <button id="commandBack">Back to ${career.ending?'ceasefire':'service record'}</button>
+  </div>`
 }
 
 function recordBody(career){
@@ -136,20 +173,27 @@ function recordBody(career){
         <p>${entries.length===1?'1 patrol':'2 patrols'} · ${returns===1?'1 return':'2 returns'}</p>
       </div>
     </section>
+    <div class="reviewSummary">
     <dl id="reviewTotals" data-assigned="${assigned}" data-completed="${completed}" data-assisted="${assisted}">
       <div><dt>Assignments completed</dt><dd>${assignments}</dd></div>
       <div><dt>Free patrol assists</dt><dd>${assisted}</dd></div>
       <div><dt>Time at sea</dt><dd>${duration(seaSeconds)}</dd></div>
     </dl>
-    <div class="reviewLedger">
-      ${firstPatrol(career.portReport,entries[0],!!ferry)}
-      ${entries[1]?secondPatrol(career,entries[1]):''}
+    <button id="commandReview">Command review</button>
     </div>
+    ${patrolRows(career,entries,true)}
     ${ferry?`<p class="portStay">${ferry}</p>`:''}`
 }
 
 function bindRecord(show,career,restore,focus){
   document.getElementById('reviewName').textContent=career.name
+  document.getElementById('commandReview').onclick=()=>{
+    show('Command review',commandReview(career),'',false,'captain')
+    document.getElementById('reviewName').textContent=career.name
+    const back=document.getElementById('commandBack')
+    back.onclick=()=>restore('commandReview')
+    back.focus()
+  }
   for(const button of document.querySelectorAll('#captainReview [data-patrol-event], #openTimeline')){
     const {id}=button
     button.onclick=()=>showTimeline(show,career,()=>restore(id),Number(button.dataset.patrolEvent))

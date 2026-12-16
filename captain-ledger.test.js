@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {serviceLedger} from './captain-review.js'
+import {commandReview,serviceLedger} from './captain-review.js'
 import {loadCaptain} from './captain-save.js'
 
 const {runs}=JSON.parse(readFileSync(new URL('./docs/evidence/captain-credit/report.json',import.meta.url)))
@@ -35,4 +35,36 @@ test('Cargo still aboard counts sea time and earns no delivery',()=>{
   assert.equal(ledger.assigned,2)
   assert.equal(ledger.completed,1)
   assert.equal(ledger.assisted,0)
+})
+
+const {cases}=JSON.parse(readFileSync(new URL('./docs/evidence/service-ledger/report.json',import.meta.url)))
+function review(id,stage){
+  const raw=cases.find(c=>c.id===id)[stage]
+  const {career}=loadCaptain({getItem:()=>raw})
+  const before=structuredClone(career)
+  const html=commandReview(career)
+  assert.deepEqual(career,before)
+  assert.match(html,/No openings for another command/)
+  assert.doesNotMatch(html,/data-patrol-event/)
+  return html
+}
+
+test('Same date and boat, different service including a voluntary assist',()=>{
+  const helped=review('C','ending'),missed=review('D','ending')
+  for(const html of [helped,missed])assert.match(html,/19 June 1984 at 06:45:00 UTC/)
+  assert.match(helped,/Eligible for consideration/)
+  assert.match(helped,/Qualifying service · Patrol 1 free patrol assist/)
+  assert.match(missed,/Ineligible at ceasefire/)
+  assert.match(missed,/New campaign/)
+  assert.doesNotMatch(missed,/Qualifying service/)
+})
+
+test('Only a return earns delivery credit and restoring an earlier save removes it',()=>{
+  const before=review('A','first')
+  assert.match(before,/Not yet eligible/)
+  assert.doesNotMatch(before,/Patrol 2|19 June 1984|New campaign/)
+  assert.match(review('A','second'),/Qualifying service · Patrol 2 assignment/)
+  assert.equal(review('A','first'),before)
+  assert.match(review('B','ending'),/Qualifying service · Patrol 1 assignment<\/p>/)
+  assert.match(review('Long','ending'),/Qualifying service · Patrol 1 assignment · Patrol 2 assignment/)
 })

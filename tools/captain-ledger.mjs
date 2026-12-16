@@ -8,6 +8,8 @@ import {startCareerPatrol} from '../captain-patrol.js'
 import {order,step} from '../sim.js'
 import {respond} from '../combat-watch.js'
 
+// Use --baseline with a build predating command review.
+const baseline=process.argv.includes('--baseline')
 const out=process.env.OUT||'results/captain-ledger',body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const {runs}=JSON.parse(await readFile(new URL('../docs/evidence/captain-credit/report.json',import.meta.url)))
 const url='http://localhost/play'
@@ -71,7 +73,7 @@ await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
 const report={browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),
-  cases,runs:[],errors:[],losses:[],passed:false}
+  baseline,cases,runs:[],errors:[],losses:[],passed:false}
 async function play(width,height,scale){
   const p=await browser.newPage({viewport:{width,height},offline:true,storageState:{cookies:[],origins:[
     {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale})}]}
@@ -100,7 +102,7 @@ async function play(width,height,scale){
         await enter('#continueCareer')
         const port=await p.innerText('#panel[open]')
         if(!ended)await enter('#serviceRecord')
-        const data=run[stage]=await p.locator('#captainReview:visible').evaluate(review=>{
+        const inspect=()=>p.locator('#captainReview:visible').evaluate(review=>{
           const q=s=>review.querySelector(s),panel=review.closest('dialog'),issues=[]
           const totals=q('#reviewTotals')
           for(const el of [panel,...panel.querySelectorAll('*')]){
@@ -111,13 +113,17 @@ async function play(width,height,scale){
               el.scrollHeight>el.clientHeight+1&&style.overflowY!=='visible')
               issues.push(el.id||el.className||el.tagName)
           }
-          return {title:document.getElementById('panelTitle').innerText,text:review.innerText,
+          const page={title:document.getElementById('panelTitle').innerText,text:review.innerText,
+            focus:document.activeElement.id,issues}
+          if(!totals)return page
+          return {...page,
             command:q('.reviewCommand strong').innerText,
             values:[...totals.querySelectorAll('dd')].map(d=>d.innerText),
             count:['assigned','completed','assisted'].map(k=>totals.dataset[k]),
             entries:[...review.querySelectorAll('.reviewLedger section')].map(s=>s.innerText),
-            focus:document.activeElement.id,issues}
+            reviewButton:!!q('button#commandReview')}
         })
+        const data=run[stage]=await inspect()
         await shot(id+'-'+stage)
         if(data.issues.length)report.losses.push([width,id,stage,data.issues])
         assert.equal(data.title,ended?'Ceasefire':'Service record')
@@ -134,6 +140,26 @@ async function play(width,height,scale){
         assert.equal(data.entries.length,raw===first||career.stayed?1:2)
         // A scheduled mail run is known on return. Its actual departure is not.
         if(raw===first)assert.doesNotMatch(data.text.replace('That freed Lark for the 19 June mail run.',''),/19 June|ceasefire|accord|patrol 2|cargo delivered|06:45|24 h/i)
+        assert.equal(data.reviewButton,!baseline)
+        if(!baseline){
+          await enter('#commandReview')
+          const review=data.review=await inspect()
+          await shot(id+'-'+stage+'-command')
+          if(review.issues.length)report.losses.push([width,id,stage+'-command',review.issues])
+          assert.ok(review.text.includes(completed+assisted?'Eligible for consideration':ended?'Ineligible at ceasefire':'Not yet eligible'))
+          assert.equal(review.text.includes('The ceasefire ended this campaign.'),!!ended)
+          assert.match(review.text,/No openings/)
+          assert.ok(review.text.includes(new Date(career.calendar).getUTCDate()+' June'))
+          assert.match(review.text,/UTC/)
+          assert.equal(review.focus,'commandBack')
+          assert.equal(await slot(),raw)
+          await p.keyboard.press('Enter')
+          const back=await inspect()
+          assert.equal(back.focus,'commandReview')
+          assert.equal(back.title,data.title)
+          assert.equal(back.text,data.text)
+          assert.equal(await slot(),raw)
+        }
         if(ended){
           assert.match(data.text,/24 h 45 min/)
           if(id==='B')assert.match(data.entries[1],/cargo still aboard/i)
