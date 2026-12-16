@@ -45,8 +45,7 @@ export function helmMotion(s){
   return motion
 }
 
-export function helmTrack(s){
-  const motion=helmMotion(s)
+export function helmTrack(s,motion=helmMotion(s)){
   if(!motion.groundSpeed&&s.battle.coast165&&s.battle.coastStop)return {text:'Shore stop',course:null}
   const course=motion.groundSpeed?motion.course:null
   const bearing=course===null?'—':display(instruments[0],course)
@@ -76,6 +75,7 @@ function panel(d) {
   }
   return `<section class="instrument">
     <div class="dial-head"><label for="${d.key}">${d.title}</label>
+      ${d.key==='speed'?'<span id="helmDrift" hidden title="Speed over ground with propulsion stopped"></span>':''}
       <span class="actual" id="${d.key}Val"></span><span class="ordered"><span></span></span></div>
     <div class="control-line" id="${d.key}Controls">
       <button aria-label="Decrease ${d.key}">−</button>
@@ -108,7 +108,7 @@ export function mountHelm(container,command){
     </section>`
   const find=q=>container.querySelector(q)
   const mode=find('#helmMode'),ground=find('#groundTrack'),diamond=find('.gyro-course')
-  const current=find('#helmCurrent')
+  const current=find('#helmCurrent'),driftSpeed=find('#helmDrift')
   const column=find('#helmColumn'),depthPanel=column.closest('section')
   const [gap,rating,stress]=column.children
   const depthInput=find('#depth')
@@ -176,8 +176,14 @@ export function mountHelm(container,command){
     if(s.single)mode.textContent=helmMode(s)
     const profile=b?.current
     ground.hidden=!profile
+    driftSpeed.hidden=true
     if(profile){
-      const track=helmTrack(s)
+      const motion=helmMotion(s)
+      const track=helmTrack(s,motion)
+      if(!s.speed&&motion.groundSpeed){
+        driftSpeed.textContent='Drift '+civilianSpeed(motion.groundSpeed)
+        driftSpeed.hidden=false
+      }
       ground.textContent=track.text
       diamond.setAttribute('visibility',track.course===null?'hidden':'visible')
       if(track.course!==null)diamond.setAttribute('transform','rotate('+track.course+')')

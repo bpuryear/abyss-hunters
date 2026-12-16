@@ -1,0 +1,255 @@
+{
+  "before": true,
+  "browser": "156.0.8078.79",
+  "sha256": "5fea8262726a467c9c294786fda8d13fa981077f3af7ac67a9c88c6d683436d4",
+  "runs": [
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "name": "slowing",
+      "fixture": "[103,7,10,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],1479029416]",
+      "chartTrack": "Ground 031° · 4.8 kn",
+      "start": {
+        "clock": "00:10 / 120:00",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "labels": {
+        "head": {
+          "left": 269.90625,
+          "right": 543.90625,
+          "top": 517,
+          "bottom": 537
+        },
+        "actual": {
+          "text": "4 kn",
+          "left": 426.5,
+          "right": 464.90625,
+          "top": 517,
+          "bottom": 537
+        },
+        "order": {
+          "text": "Set 0 kn",
+          "left": 478.90625,
+          "right": 536.515625,
+          "top": 519.40625,
+          "bottom": 534.40625
+        },
+        "drift": null
+      }
+    },
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "name": "drifting",
+      "fixture": "[103,7,25,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],2682764656]",
+      "chartTrack": "Ground 006° · 0.9 kn",
+      "start": {
+        "clock": "00:25 / 120:00",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "labels": {
+        "head": {
+          "left": 269.90625,
+          "right": 543.90625,
+          "top": 517,
+          "bottom": 537
+        },
+        "actual": {
+          "text": "0 kn",
+          "left": 426.5,
+          "right": 464.90625,
+          "top": 517,
+          "bottom": 537
+        },
+        "order": {
+          "text": "Set 0 kn",
+          "left": 478.90625,
+          "right": 536.515625,
+          "top": 519.40625,
+          "bottom": 534.40625
+        },
+        "drift": null
+      }
+    },
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "name": "repair",
+      "fixture": "[95,28,445,[[0,\"ocean199-2\",0,\"manual\"],[415,\"support\",0],[415,\"repair\",null],[415,\"survey\",\"Visual\"]],1073013763]",
+      "chartTrack": "Ground 168° · 1.3 kn",
+      "start": {
+        "clock": "07:25 / 22:00",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "labels": {
+        "head": {
+          "left": 269.90625,
+          "right": 543.90625,
+          "top": 514.90625,
+          "bottom": 539.09375
+        },
+        "actual": {
+          "text": "0 kn",
+          "left": 425.5,
+          "right": 463.90625,
+          "top": 517,
+          "bottom": 537
+        },
+        "order": {
+          "text": "Set 0 kn\nRepair 30s",
+          "left": 477.90625,
+          "right": 543.90625,
+          "top": 513.90625,
+          "bottom": 540
+        },
+        "drift": null
+      }
+    },
+    {
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "name": "slowing",
+      "fixture": "[103,7,10,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],1479029416]",
+      "chartTrack": "Ground 031° · 4.8 kn",
+      "start": {
+        "clock": "00:10 / 120:00",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "labels": {
+        "head": {
+          "left": 637.328125,
+          "right": 912.65625,
+          "top": 1000,
+          "bottom": 1020
+        },
+        "actual": {
+          "text": "4 kn",
+          "left": 795.25,
+          "right": 833.65625,
+          "top": 1000,
+          "bottom": 1020
+        },
+        "order": {
+          "text": "Set 0 kn",
+          "left": 847.65625,
+          "right": 905.265625,
+          "top": 1002.40625,
+          "bottom": 1017.40625
+        },
+        "drift": null
+      }
+    },
+    {
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "name": "drifting",
+      "fixture": "[103,7,25,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],2682764656]",
+      "chartTrack": "Ground 006° · 0.9 kn",
+      "start": {
+        "clock": "00:25 / 120:00",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "labels": {
+        "head": {
+          "left": 637.328125,
+          "right": 912.65625,
+          "top": 1000,
+          "bottom": 1020
+        },
+        "actual": {
+          "text": "0 kn",
+          "left": 795.25,
+          "right": 833.65625,
+          "top": 1000,
+          "bottom": 1020
+        },
+        "order": {
+          "text": "Set 0 kn",
+          "left": 847.65625,
+          "right": 905.265625,
+          "top": 1002.40625,
+          "bottom": 1017.40625
+        },
+        "drift": null
+      }
+    },
+    {
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "name": "repair",
+      "fixture": "[95,28,445,[[0,\"ocean199-2\",0,\"manual\"],[415,\"support\",0],[415,\"repair\",null],[415,\"survey\",\"Visual\"]],1073013763]",
+      "chartTrack": "Ground 168° · 1.3 kn",
+      "start": {
+        "clock": "07:25 / 22:00",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ]
+      },
+      "labels": {
+        "head": {
+          "left": 637.328125,
+          "right": 912.65625,
+          "top": 997.90625,
+          "bottom": 1022.09375
+        },
+        "actual": {
+          "text": "0 kn",
+          "left": 794.25,
+          "right": 832.65625,
+          "top": 1000,
+          "bottom": 1020
+        },
+        "order": {
+          "text": "Set 0 kn\nRepair 30s",
+          "left": 846.65625,
+          "right": 912.65625,
+          "top": 996.90625,
+          "bottom": 1023
+        },
+        "drift": null
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

@@ -1,4 +1,5 @@
 # Handoff · 15 December 2026
+[Drift and grounding](DRIFT_STATUS.md) · The corner helm shows residual motion and the chart keeps warnings visible when engines stop.
 [Forecast distance](TRACK_DISTANCE.md) · The depth profile pairs travel time with distance along the projected track.
 [Pilot outcomes](CAPTAINS199.md) · Convoy and Compare exits explain when Fjord changed the posted waits.
 [Convoy reports](TERMINAL212.md) · Bergen and Puffin now share cargo status through delivery. All three ships report braking before stopping.
