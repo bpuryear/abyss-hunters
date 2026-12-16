@@ -52,3 +52,47 @@ for(const [choice,seed,heading,side] of [['survey',8,22,'east'],['replacement',7
     assert.ok(s.time>=forecast.low*60&&s.time<=forecast.high*60,'Return at '+s.time+' s')
   })
 }
+
+test('Reid can compare the pier detour and both exit holds before departure',()=>{
+  const plan=patrolEstimate('recovery',10)
+  assert.equal(plan.speed,9)
+  assert.equal(plan.pier.minutes,3)
+  assert.deepEqual(plan.west,{selected:true,low:27,high:31,delayed:false})
+  assert.deepEqual(plan.pier.west,{selected:true,low:30,high:34,delayed:false})
+  assert.deepEqual(plan.east,{selected:false,low:29,high:39,delayed:true})
+  assert.deepEqual(plan.pier.east,{selected:false,low:35,high:39,delayed:true})
+  assert.equal(patrolEstimate('replacement',10).pier,undefined)
+  const start=startCareerPatrol('recovery',false,10)
+  function advance(s,until){
+    while(!s.result&&s.time<until){step(s);respond(s)}
+  }
+  order(start,'heading',323)
+  advance(start,576)
+  order(start,'speed',0)
+  advance(start,608)
+  assert.equal(start.battle.career.pickup.at,590)
+
+  for(const exit of ['east','west']){
+    const returns=[]
+    for(const detour of [false,true]){
+      const s=structuredClone(start)
+      if(detour){
+        order(s,'heading',108)
+        order(s,'speed',9)
+        advance(s,768)
+        assert.ok(order(s,'takeSupplies'))
+      }
+      if(exit==='east')order(s,'selectExit')
+      order(s,'guide')
+      order(s,'speed',plan.speed)
+      advance(s,2700)
+      assert.equal(s.result,'win')
+      const estimate=(detour?plan.pier:plan)[exit]
+      assert.ok(s.time>=estimate.low*60&&s.time<=estimate.high*60,exit+' at '+s.time)
+      returns.push(s.time)
+    }
+    // The East closure resets both holds. At West the extra leg costs time.
+    if(exit==='east')assert.deepEqual(returns,[2309,2309])
+    else assert.deepEqual(returns,[1678,1867])
+  }
+})

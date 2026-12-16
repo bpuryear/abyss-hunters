@@ -72,7 +72,8 @@ try{
         await p.screenshot({path:out+'/'+width+'-'+id+'-'+choice+'.jpg',quality:90})
         assert.equal(await p.evaluate(k=>localStorage.getItem(k),captainKey),raw)
         assert.ok(result.selected.startsWith(['explore','free','replacement','recovery'].includes(choice)?'West':'East'))
-        assert.match(result.estimate,/East · [0-9]+–[0-9]+ min.*West · [0-9]+–[0-9]+ min/s)
+        if(choice==='recovery')assert.match(result.estimate,/East exit.*West exit.*Recorder only.*27–31 min.*West Pier.*30–34 min/s)
+        else assert.match(result.estimate,/East · [0-9]+–[0-9]+ min.*West · [0-9]+–[0-9]+ min/s)
       }
       await use('#sailPatrol')
       await p.waitForSelector('#game.patrolShell #map:visible')
