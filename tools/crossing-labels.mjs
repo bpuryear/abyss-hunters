@@ -7,6 +7,7 @@ import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 
+const drift=process.argv.includes('--drift')
 const out=process.env.OUT||'results/crossing-labels'
 await mkdir(out,{recursive:true})
 const source=await readFile(process.env.SOURCE||'chart-labels.js')
@@ -23,9 +24,11 @@ try{
   })
   await p.goto('http://localhost/')
   const report={description:'Synthetic fixed zoom. Frames 0–60, selected vessel crosses the second at frame 30. Five message rectangles accumulate at frames 10–50. Control has none. No gameplay or human input.',
+    westStar:drift?'Moves from (282,236) to (302,246) over 60 intervals in CSS pixels':'Fixed at (282,236)',
+    leaderMethod:'Unordered pairs of trimmed leader centerlines per frame. Includes endpoint touches and collinear overlap. Ignores stroke thickness.',
     viewport,browser:browser.version(),sha256:createHash('sha256').update(source).digest('hex'),runs:[]}
   for(const messages of [false,true])for(const scale of [1,1.25,1.5]){
-    const run=await p.evaluate(async({scale,messages})=>{
+    const run=await p.evaluate(async({scale,messages,drift})=>{
       const {paintLabels}=await import('/labels.js')
       const canvas=document.querySelector('canvas')
       const w=canvas.width=innerWidth,h=canvas.height=innerHeight
@@ -35,13 +38,25 @@ try{
       if(!faces.length)throw Error('IBM Plex Mono unavailable')
       const names=['KITE 7','GREY TERN','ELDER','NORTH SOUND','WEST STAR','JUNIPER','MARSH LIGHT','SKYLARK']
       const summary={travel:0,moves:0,leaderFrames:0,crossings:{},worstLength:0,scale,messages,font,widths:{},missing:0,selectedMissing:0,markerMoves:0,
+        leaderPairs:0,leaderPairFrames:0,westStarPairs:0,leaderPairCounts:{},
         overlaps:0,inkOverlaps:0,hitOverlaps:0,sideFlips:0,selectedFlips:0,slotJumps:0,worstMissing:0,frames:[]}
       const overlap=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom
+      const side=([x,y],[u,v],[a,b])=>{
+        const area=(u-x)*(b-y)-(v-y)*(a-x)
+        return Math.abs(area)<1e-8?0:Math.sign(area)
+      }
+      function intersects({a,b},{a:c,b:d}){
+        for(const i of [0,1]){
+          if(Math.max(a[i],b[i])<Math.min(c[i],d[i])||Math.max(c[i],d[i])<Math.min(a[i],b[i]))return false
+        }
+        return side(a,b,c)*side(a,b,d)<=0&&side(c,d,a)*side(c,d,b)<=0
+      }
       const slots=names.map(()=>({}))
       let previous=new Map()
       for(let frame=0;frame<=60;frame++){
         const d=(frame-30)*4
         const marks=[[380+d,220+d/2],[380-d,220+d/2],[305,168],[451,167],[282,236],[474,240],[329,295],[433,296]]
+        if(drift)marks[4]=[282+frame/3,236+frame/6]
         const blocks=marks.map(([x,y])=>({left:x-19,right:x+19,top:y-19,bottom:y+19}))
         const count=messages?Math.floor(frame/10):0
         for(let i=0;i<Math.min(5,count);i++)blocks.push({left:526,right:752,top:68+i*38,bottom:102+i*38,opaque:true})
@@ -57,7 +72,7 @@ try{
         }
         // As on the main chart, each contact keeps its slot at fixed zoom.
         paintLabels(c,items,blocks,w,h)
-        const row={frame,missing:[],flips:[],jumps:[],overlaps:0,inkOverlaps:0,hitOverlaps:0}
+        const row={frame,missing:[],flips:[],jumps:[],leaderPairs:[],overlaps:0,inkOverlaps:0,hitOverlaps:0}
         const current=new Map(),labels=[],ink=[],hits=[]
         c.font=font
         for(const {x,y,hit,id,lines,width,height} of items){
@@ -95,12 +110,24 @@ try{
         }
         // Measure each visible segment independently of the placement score.
         // The single-line painter starts 12 px from the marker and stops 3 px short.
+        const leaders=[]
         for(const [i,box] of labels.entries()){
           const id=ink[i].id,[x,y]=marks[id]
           const dx=Math.max(box.left,Math.min(box.right,x))-x
           const dy=Math.max(box.top,Math.min(box.bottom,y))-y
           const length=Math.hypot(dx,dy)
           if(length<=17)continue
+          const point=t=>[x+t*dx/length,y+t*dy/length]
+          const leader={id,a:point(12),b:point(length-3)}
+          for(const previous of leaders){
+            if(!intersects(previous,leader))continue
+            const pair=[names[previous.id],names[id]].sort()
+            row.leaderPairs.push(pair)
+            const key=pair.join(' × ')
+            summary.leaderPairCounts[key]=(summary.leaderPairCounts[key]||0)+1
+            if(pair.includes('WEST STAR'))summary.westStarPairs++
+          }
+          leaders.push(leader)
           for(const b of ink){
             if(b.id===id)continue
             let inside=0
@@ -117,6 +144,8 @@ try{
           }
         }
         if(row.crossings)summary.leaderFrames++
+        summary.leaderPairs+=row.leaderPairs.length
+        if(row.leaderPairs.length)summary.leaderPairFrames++
         previous=current
         summary.missing+=row.missing.length
         summary.worstMissing=Math.max(summary.worstMissing,row.missing.length)
@@ -127,7 +156,7 @@ try{
         if(frame===30)summary.crossing=canvas.toDataURL()
       }
       return summary
-    },{scale,messages})
+    },{scale,messages,drift})
     const {crossing,frames,widths,...totals}=run
     await writeFile(out+'/'+(messages?'messages':'control')+'-'+scale*100+'.png',Buffer.from(crossing.split(',')[1],'base64'))
     report.runs.push({...totals,widths,frames})
@@ -135,10 +164,16 @@ try{
   }
   await writeFile(out+'/report.json',JSON.stringify(report,null,2)+'\n')
   if(!process.argv.includes('--baseline')){
-    const previous=JSON.parse(await readFile('docs/evidence/chart-caption-hits/report.json','utf8'))
+    const reference=drift?'leader-edges/moving-before.json':'chart-caption-hits/report.json'
+    const previous=JSON.parse(await readFile('docs/evidence/'+reference,'utf8'))
     for(const run of report.runs){
       const old=previous.runs.find(r=>r.scale===run.scale&&r.messages===run.messages)
       assert.equal(run.leaderFrames,0)
+      if(drift){
+        assert.ok(run.leaderPairs<=old.leaderPairs&&run.westStarPairs<=old.westStarPairs)
+        assert.ok(!run.frames.some(f=>f.flips.includes('WEST STAR')))
+      }else assert.ok(run.westStarPairs<=1,'West Star leader repeatedly crosses another leader')
+      assert.equal(run.leaderPairCounts['MARSH LIGHT × WEST STAR']??0,0)
       assert.ok(run.sideFlips<=old.sideFlips&&run.slotJumps<=old.slotJumps)
     }
   }

@@ -95,3 +95,18 @@ test('a new caption can use the gap above a wide panel on its first frame',()=>{
   assert.ok(placed.bottom<panel.top)
   assert.equal(placeLabels([item],[panel],600,400)[0].cy,placed.cy)
 })
+
+test('a long name can stay on its own side when its normal gap misses the margin',()=>{
+  for(const side of [-1,1]){
+    const x=side<0?282:760-6-248,y=236
+    const item={x,y,side,width:227,slot:{},hit:{}}
+    const occupied=side<0?{left:x+20,right:760}:{left:0,right:x-20}
+    const blocks=[box(x,y),{...occupied,top:0,bottom:460}]
+    const [placed]=placeLabels([item],blocks,760,460)
+    assert.ok(placed)
+    assert.equal(side<0?placed.left:placed.right,side<0?34:754)
+    assert.ok(side<0?placed.right<x:placed.left>x)
+    assert.ok(blocks.every(b=>!overlaps(placed,b)))
+    assert.deepEqual(placeLabels([item],blocks,760,460),[placed])
+  }
+})
