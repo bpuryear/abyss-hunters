@@ -1,4 +1,4 @@
-import {utc,eastReserved,westReserved,morrowPosition,optionalMail,mailSite,canVolunteer,surveySite} from './captain-calendar.js'
+import {utc,eastReserved,westReserved,morrowPosition,optionalSupplies,optionalMail,mailSite,canVolunteer,surveySite} from './captain-calendar.js'
 import {covered} from './scene-bounds.js'
 import {passLabel} from './chart-measure.js'
 import {manualOrders,waypointControls} from './helm-action.js'
@@ -872,9 +872,9 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     // A future return is a landmark until the player orders a route.
     const later=s.single&&!unlocked(s.battle)&&!s.battle.guided&&!wp&&!draft?.goal
     const career=s.battle?.career,pickup=career?.pickup
-    const mail=optionalMail(s),optional=mail||canVolunteer(s)
-    const transfer=mail??(optional?surveySite:career?.ferry??career?.survey??pickup)
-    const pending=transfer&&!transfer.responder&&!transfer.at&&(mail||s.time<transfer.due)
+    const pier=optionalSupplies(s),mail=optionalMail(s),optional=pier||mail||canVolunteer(s)
+    const transfer=pier??mail??(optional?surveySite:career?.ferry??career?.survey??pickup)
+    const pending=transfer&&!transfer.responder&&!transfer.at&&(pier||mail||s.time<transfer.due)
     const collecting=pending&&!optional&&career.mission!=='free'&&!s.battle.plan.seconds
     const stationInk=later||collecting?cream:gold
     if(wp){
@@ -917,7 +917,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       if(layout){
         reserve(u,v,Math.min(62,r)+4)
         const name=career?.survey?'LINDEN':pickup?pickup.name.toUpperCase():'MORROW'
-        const caption=mail?'LARK · OPTIONAL MAIL':optional?'LINDEN · OPTIONAL':name+(career?.survey?' · SURVEY':collecting?' · PICKUP':'')+' · '+utc(transfer.due)+' UTC'
+        const caption=pier?'WEST PIER · OPTIONAL':mail?'LARK · OPTIONAL MAIL':optional?'LINDEN · OPTIONAL':name+(career?.survey?' · SURVEY':collecting?' · PICKUP':'')+' · '+utc(transfer.due)+' UTC'
         note(0,u,v,caption,small,color,{gap:r+10,start:r,required:optional||!!collecting})
       }
     }

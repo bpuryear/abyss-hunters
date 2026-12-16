@@ -58,7 +58,7 @@ function order(state,key,value){
   const accepted=key==='fire'&&state?.single
     ?tryCrewAction(state,inputs,()=>simulateOrder(state,key,value))
     :simulateOrder(state,key,value)
-  if(state?.single&&(!['fire','bookExit','survey','card','beat','selectExit','takeMail','volunteerSurvey','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
+  if(state?.single&&(!['fire','bookExit','survey','card','beat','selectExit','takeSupplies','takeMail','volunteerSurvey','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
   if(['guide','heading','divert','selectExit'].includes(key))plotting=false
   return accepted
 }
@@ -106,7 +106,7 @@ import './settings.css'
 import './settings-access.css'
 import {patrolTask} from './patrol-task.js'
 import {quickHints} from './quick-hints.js'
-import {optionalMail,canTakeMail,canVolunteer,surveyWindowOpen,surveyBlocker} from './captain-calendar.js'
+import {optionalSupplies,canTakeSupplies,optionalMail,canTakeMail,canVolunteer,surveyWindowOpen,surveyBlocker} from './captain-calendar.js'
 import {mountDesk} from './patrol-desk.js'
 import {profileLink} from './profile-link.js'
 import {mountAhead} from './ahead-ui.js'
@@ -1271,17 +1271,19 @@ function patrolShell(active,objective,inlineDamage,commandLine,projection){
   updateCell($('patrolTaskNow').lastElementChild,values.deadline)
   const details=$('orderDetails')
   updateCell(details,values.orders)
-  const mail=canTakeMail(s),offered=mail||canVolunteer(s)
-  if(offered&&volunteer.dataset.act!==(mail?'takeMail':'volunteerSurvey')){
-    volunteer.dataset.act=mail?'takeMail':'volunteerSurvey'
-    volunteer.textContent=mail?'Take island mail':'Volunteer for weather survey'
+  const offered=canTakeSupplies(s)?'takeSupplies':canTakeMail(s)?'takeMail':canVolunteer(s)?'volunteerSurvey':null
+  if(offered&&volunteer.dataset.act!==offered){
+    volunteer.dataset.act=offered
+    volunteer.textContent=offered==='takeSupplies'?'Take pier supplies':offered==='takeMail'?'Take island mail':'Volunteer for weather survey'
   }
   const lostOffer=!offered&&document.activeElement===volunteer
   if(lostOffer)volunteer.replaceWith(surveyStatus)
   if(surveyStatus.isConnected){
     if(!details.closest('#patrolDesk')||offered&&document.activeElement!==surveyStatus)surveyStatus.remove()
-    else updateCell(surveyStatus,volunteer.dataset.act==='takeMail'?
-      (mail?'Mail available · Tab to collect':optionalMail(s)?'Outside transfer circle · Free patrol continues':'Mail closed · Free patrol continues'):
+    else updateCell(surveyStatus,volunteer.dataset.act==='takeSupplies'?
+      (offered?'Supplies available · Tab to collect':optionalSupplies(s)?'Outside transfer circle · Recorder aboard':'Pier closed · Recorder aboard'):
+      volunteer.dataset.act==='takeMail'?
+      (offered?'Mail available · Tab to collect':optionalMail(s)?'Outside transfer circle · Free patrol continues':'Mail closed · Free patrol continues'):
       offered?'Survey available · Tab to volunteer':
       surveyWindowOpen(s)?'Survey out of reach · Free patrol continues':'Survey closed · Free patrol continues')
     if(lostOffer)surveyStatus.focus()
@@ -2267,6 +2269,8 @@ function singleOrders(){
     const {ferry:f,pickup:p,survey}=s.battle.career
     const task=survey?(survey.at?'Weather report sent to Morrow.':s.time>=survey.due?'Survey expired. No weather report sent.':
       'Linden Roads · Stay within 500 m at 4 kn or less for 60 continuous seconds by 06:20 UTC. Leaving or speeding up resets the count. The report goes to Morrow automatically.'):
+      s.battle.career.suppliesAt?'Weather recorder and pier supplies aboard. Return to port to deliver both.':
+      optionalSupplies(s)?'Weather recorder aboard. West Pier requests a pickup. Take supplies in Orders within 400 m by 06:20 UTC or return directly.':
       optionalMail(s)?'Optional · Within 400 m of Lark, take island mail in Orders by 06:15 UTC and deliver in port, or sail on.':
       canVolunteer(s)?'Morrow needs weather at Linden Roads. Volunteer in Orders or continue free patrol. Start by 06:19 UTC. Remain within 500 m at 4 kn or less for 60 continuous seconds. The report goes out automatically and earns one assist. Morrow then sails at 06:25 and West closes 06:37–06:39 UTC.':
       surveyWindowOpen(s)?surveyBlocker(s)+' Continue free patrol or return to port.':
@@ -2540,6 +2544,7 @@ function acceptPatrolOffer(key){
   refresh()
 }
 const actions={
+  takeSupplies:()=>acceptPatrolOffer('takeSupplies'),
   takeMail:()=>acceptPatrolOffer('takeMail'),
   volunteerSurvey:()=>acceptPatrolOffer('volunteerSurvey'),
   newCareer:()=>career.create(),

@@ -73,6 +73,7 @@ export function serviceHistory(career){
   const missed=missedPickup(career)
   const freeMail=collectedFreeMail(career)
   const recovering=mission==='recovery'
+  const suppliesAt=recovering?outcome?.suppliesAt:null
   for(const job of pickupOffers(events)){
     const site=sites[job]
     if(job==='onward')add(tomorrow,site,'Island mail sailed','Lark left with the island mail.',site)
@@ -81,6 +82,7 @@ export function serviceHistory(career){
       'The storm dislodged a weather recorder. Its signal would last until '+utc(recorderSite.due)+' UTC.',site)
 
     if(job==='onward'&&freeMail)continue
+    if(job==='replacement'&&suppliesAt!=null)continue
     const accepted=mission===job
     if(accepted&&outcome?.collectedAt!=null)continue
     const title=job==='onward'?'Mail pickup closed':job==='replacement'?'Pier pickup closed':'Recorder signal lost'
@@ -125,7 +127,10 @@ export function serviceHistory(career){
       add(tomorrow+outcome.collectedAt,ship,recovering?'Recorder aboard':'Cargo aboard',
         freeMail?'You took island mail from Lark on free patrol. Delivery required a return to port.':
         'You collected the '+cargo+'. Delivery required a return to port.',place)
+    if(suppliesAt!=null)add(tomorrow+suppliesAt,ship,'Pier supplies aboard',
+      'After recovering the recorder, you stopped at West Pier for supplies. Both needed a return to port.',sites.replacement)
     if(second)add(tomorrow+second.time,ship,'Return to Faslane',
+      suppliesAt!=null?'You delivered the weather recorder and West Pier supplies. One assignment completed.':
       freeMail?'You delivered the island mail. One free patrol assist credited.':
       free?'Free patrol ended in port.':second.collectedAt===null?'You returned without the '+cargo+'.':'You delivered the '+cargo+'.',
       'Faslane',departureLink||missed?undefined:2)
@@ -139,6 +144,7 @@ export function serviceHistory(career){
     const cargoAtSea=!second&&(freeMail||!!cargoNames[mission])
     const status=ending.location==='port'&&first.time<=tomorrow+ceasefireAt?'Sable was in Faslane.':
       freeMail?'Sable was at sea with the island mail aboard. No delivery credited.':
+      suppliesAt!=null?'The recorder and West Pier supplies were still aboard at sea. No delivery credited.':
       recovering&&ending.collectedAt!=null?'Sable was still at sea with the recorder aboard. No delivery credited.':
       ending.collectedAt!=null?'Sable was at sea with undelivered cargo.':
       cargoAtSea?'Sable was at sea without collecting the '+cargoNames[mission]+'.':
@@ -208,7 +214,12 @@ export function finalHeadlines(career){
     for(const job of pickupOffers(career.events)){
       const cargo=cargoNames[job],site=sites[job]
       const freeMail=job==='onward'&&collectedFreeMail(career)
-      if(freeMail||career.mission===job&&career.ending.collectedAt!=null){
+      if(job==='replacement'&&career.mission==='recovery'&&career.ending.suppliesAt!=null){
+        story(e=>e.source==='HMS Sable'&&e.place===site&&e.second===tomorrow+career.ending.suppliesAt,
+          'Sable collects pier supplies',career.secondReport?
+            'You delivered West Pier supplies with the recorder. One assignment credited.':
+            'West Pier supplies remained aboard at the ceasefire. No delivery was credited.')
+      }else if(freeMail||career.mission===job&&career.ending.collectedAt!=null){
         if(career.secondReport)story(e=>e.patrol===2,'Sable delivers '+cargo,
           freeMail?'You delivered Lark’s mail to Faslane on free patrol. One assist credited.':'You brought the '+cargo+' home to Faslane.')
         else story(e=>e.source==='HMS Sable'&&e.second===tomorrow+career.ending.collectedAt&&e.place===site,
