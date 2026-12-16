@@ -1,0 +1,111 @@
+{
+  "pixelsPerMetre": 2.4,
+  "motion": [
+    {
+      "id": "kortenaer",
+      "tracks": [
+        "Port inner shutter",
+        "Port outer shutter",
+        "Starboard inner shutter",
+        "Starboard outer shutter",
+        "Dutch tricolour",
+        "Apron tug",
+        "Front wheels",
+        "Rear wheels"
+      ],
+      "samples": 103,
+      "maximumErrorM": 3.4353637495805524e-06,
+      "sha256": "e6a01fbb3d060a835150e172b80a5ab3e62a0e3c6acee91aca266c4019104ca8"
+    },
+    {
+      "id": "bremen",
+      "tracks": [
+        "Federal colours",
+        "Flight deck rotor",
+        "Tail rotor"
+      ],
+      "samples": 103,
+      "maximumErrorM": 1.741568445700259e-06,
+      "sha256": "9aaeb0ba608cd15338f336ba3fc27b20f6352eda851c6cc2388dfa125ae0f5dd"
+    },
+    {
+      "id": "tromp",
+      "tracks": [
+        "Dutch ensign",
+        "Stores crane and drum pallet"
+      ],
+      "samples": 103,
+      "maximumErrorM": 2.534748178329053e-06,
+      "sha256": "820a2b5d0b205ddd3b6dd42e33bc1f8894617bafc0c15309af08c5e279fa9d58"
+    },
+    {
+      "id": "suffren",
+      "tracks": [
+        "Canot de servitude",
+        "Tricolore",
+        "Guindeau 62",
+        "Guindeau -74"
+      ],
+      "samples": 103,
+      "maximumErrorM": 5.401599370195732e-07,
+      "sha256": "75138527325631b07f767f356e4eaa4ec8697bc8460cb66f3834ab734b464619"
+    },
+    {
+      "id": "fearless",
+      "tracks": [
+        "White ensign",
+        "Starboard forward lighter"
+      ],
+      "samples": 103,
+      "maximumErrorM": 6.271836341598749e-07,
+      "sha256": "1fd20280a5c1852a523ecf19dad0bd08fd9e525653ae35ff7e2cdda02ca6713f"
+    }
+  ],
+  "hulls": [
+    {
+      "id": "kortenaer",
+      "triangles": 21798,
+      "distant": 8639,
+      "reductionPct": 60.3679237,
+      "side": 0.9963341,
+      "top": 0.9997926,
+      "sha256": "559d4ef5750d70edde37b317c00673cda762f0b05a0e507ea9e94eccfbf7deb5"
+    },
+    {
+      "id": "bremen",
+      "triangles": 27666,
+      "distant": 14226,
+      "reductionPct": 48.5794838,
+      "side": 0.9968019,
+      "top": 0.9990786,
+      "sha256": "f951221fd294e39ece3d4b029efb6308feca4b917bff12dc5383f119ec10a606"
+    },
+    {
+      "id": "tromp",
+      "triangles": 24654,
+      "distant": 11647,
+      "reductionPct": 52.7581731,
+      "side": 0.9978975,
+      "top": 0.9996095,
+      "sha256": "b33ed9114341df56b090f868b383092e9944b3e54eb2858d8776b24fb802a5e8"
+    },
+    {
+      "id": "suffren",
+      "triangles": 25422,
+      "distant": 11497,
+      "reductionPct": 54.7753914,
+      "side": 0.9961872,
+      "top": 1,
+      "sha256": "7a90d880f7d7dad6e88092733b0b4d5e6afb5054f681c1a0563fe24b2c3674df"
+    },
+    {
+      "id": "fearless",
+      "triangles": 28644,
+      "distant": 16108,
+      "reductionPct": 43.7648373,
+      "side": 0.9962933,
+      "top": 0.9998635,
+      "sha256": "54a97bf03d64fc6ab9d5c1fa852ce307a8152759dee8f6a077fbea5069dcf3d2"
+    }
+  ]
+}

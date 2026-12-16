@@ -160,43 +160,105 @@ def skyline():
     rod((0,-43,21),(0,-17.4,36),.034,slate,3)
 
 def launch():
-    # Parallel runway beams, matching travelling blocks and canvas slings.
-    for y in (-5,1):
+    # Flanged runways. The forward bridle clears the cabin brow.
+    stations=((-5,1.11),(1.37,.94))
+    for y,_ in stations:
         post(4.1,y,4.5,.23,8.72,pale)
-        rod((4.1,y,10.98),(9.28,y,10.98),.234,steel,6)
-        rod((4.1,y,8.58),(5.07,y,10.98),.128,shade)
-        rod((4.1,y,13.21),(9.21,y,11.08),.088,slate)
-        for s in sides:rod((4.12,y+s*1.06,4.5),(4.1,y,9.34),.14,ash)
-        box(9.2,y,10.65,.19,.56,.62,gold)
+        for z,r,h,c in [(4.5,.43,.28,slate),(4.78,.34,.67,steel),
+                        (8.18,.28,.34,slate),(10.59,.32,.76,steel),
+                        (12.91,.28,.32,shade),(13.23,.29,.09,gold)]:
+            post(4.1,y,z,r,h,c)
+        box(6.66,y,10.78,5.26,.16,.39,steel)
+        box(6.66,y,11.17,5.26,.43,.08,pale)
+        box(6.66,y,10.68,5.26,.48,.1,slate)
+        for u in (4.52,5.12,6.43,7.74,9):
+            box(u,y,10.78,.065,.4,.39,ash)
+        rod((4.1,y,8.34),(5.24,y,10.74),.155,shade)
+        rod((4.1,y,13.11),(9.08,y,11.2),.077,slate)
+        rod((7.62,y,11.76),(8.35,y,11.48),.121,steel)
+        for s in sides:
+            rod((4.12,y+s*1.06,4.5),(4.1,y,8.36),.14,ash)
+            box(4.16,y+s*1.06,4.5,.54,.53,.17,slate)
+        box(9.2,y,10.58,.2,.56,.71,gold)
+        for h in (10.69,11.05):
+            rod((9.28,y,h),(9.35,y,h),.083,night,6)
+        box(9.31,y,10.83,.05,.56,.15,slate)
     x=6.07
     with moving('Canot de servitude',(x,-2,7),'tx',2.51,12):
-        for y in (-5,1):
-            box(x,y,10.33,.79,.52,.48,night)
-            box(x,y,10.38,.56,.63,.27,gold)
-            post(x,y,8.54,.055,1.79,line)
+        lift=.44
+        for y,w in stations:
+            box(x,y,10.31,.79,.52,.38,night)
+            box(x,y,10.39,.56,.62,.31,gold)
+            rod((x-.32,y,10.52),(x+.32,y,10.52),.193,slate,8)
+            rod((x-.34,y,10.52),(x+.34,y,10.52),.087,pale,6)
+            z=8.74+lift
             for s in sides:
-                rod((x,y,8.54),(x+s*1.11,y,7.04),.056,line)
-                post(x+s*1.11,y,6.81,.086,.29,night)
+                post(x,y+s*.143,z,.039,10.35-z,line,5)
+                rod((x,y,z-.18),(x+s*w,y,7.04+lift),.064,'e7c589')
+                post(x+s*w,y,6.76+lift,.099,.35,night,6)
+                post(x+s*w,y,7.01+lift,.11,.07,gold,6)
+            rod((x-.13,y,z),(x+.13,y,z),.208,slate,8)
+            rod((x-.15,y,z),(x+.15,y,z),.115,gold,6)
+            post(x,y,z-.32,.094,.2,night,6)
+        first=len(base.v)
         last=None
-        for y,w in [(-6.66,.76),(-5,1.11),(-3,1.24),(-1,1.24),(1,1.11),(2.1,.62),(2.8,.028)]:
-            half=[(w,y,6.89),(w,y,6.69),(.94*w,y,6.01),(.7*w,y,5.72),(.32*w,y,5.51)]
+        for y,w,rise in [(-6.66,.76,.09),(-5,1.11,0),(-3,1.24,0),(-1,1.24,0),
+                         (1,1.11,0),(2.1,.62,.14),(2.8,.028,.32)]:
+            half=[(w,y,6.89+rise),(w*1.014,y,6.83+rise),(w*1.014,y,6.7+rise),
+                  (w,y,6.65+rise),(.974*w,y,6.32+rise*.75),(.918*w,y,6.04+rise*.5),
+                  (.841*w,y,5.91+rise*.4),(.61*w,y,5.68+rise*.35),(.28*w,y,5.51+rise*.3)]
             q=[(x+i,u,z) for i,u,z in half]+[(x-i,u,z) for i,u,z in half[::-1]]
-            if last:join(last,q,[teak,night,tangerine,white,deck,night,deck,white,tangerine,night])
+            tones=['e7b676',night,'934525',tangerine,'da5224',chalk,'304858',black]
+            if last:
+                join(last,q,[teak]+tones+[ink]+tones[::-1])
+                # Rub marks below the gunwale and broken, sun-faded edges.
+                for s in sides:
+                    def mark(i,t,d):
+                        def edge(k):
+                            j=k if s>0 else -1-k
+                            return V(last[j]).lerp(V(q[j]),t)
+                        return edge(i).lerp(edge(i+1),d)+V((s*.017,0,0))
+                    for t in (.18,.66):
+                        add([mark(3,t,.01),mark(3,t+.022,.56 if t<.5 else .36),
+                             mark(3,t+.047,.01)][::s],'b04c29')
+                        add([mark(4,t,.89),mark(4,t+.08,.98),
+                             mark(4,t+.23,.96)][::s],'f09455')
             else:add(q[::-1],orange)
             last=q
         add(q,tangerine)
         box(x,-3.94,6.89,1.74,4.29,.08,shade,.32,deck)
-        for j in range(5):box(x,-5.8+j*.75,6.97,1.73,.34,.12,line)
+        for j in range(5):box(x,-5.8+j*.75,6.97,1.73,.34,.12,'99623b',top=line)
         box(x,-.51,6.89,1.73,3.26,.54,white,.29)
         box(x,-.51,7.43,1.69,3.21,.68,glass,.29,t=.85)
+        box(x,-.51,8.03,1.79,3.03,.08,slate,.29)
         box(x,-.51,8.11,1.81,3.08,.14,white,.29)
         for s in sides:
             for y in (-1.71,-.52,.69):
                 rod((x+s*.849,y,7.43),(x+s*.73,y-.14*(y+.51),8.11),.062,white,4)
-            for y in (-4.48,-2.56,-.22):
-                post(x+s*1.26,y,6.13,.16,.68,white)
-                post(x+s*1.26,y,6.68,.18,.1,'346492')
+            for y in (-1.48,-.53,.42):
+                u=x+s*.866
+                rod((u,y,7.17),(u+s*.043,y,7.17),.167,'a97c47',8)
+                rod((u+s*.043,y,7.17),(u+s*.065,y,7.17),.117,ink,8)
+            # Polished grab rail and short boarding ladder below the aft benches.
+            u=x+s*.69
+            for y in (-1.62,.56):post(u,y,8.25,.035,.14,steel,4)
+            rod((u,-1.62,8.39),(u,.56,8.39),.035,chalk,4)
+            u=x+s*1.31
+            for y in (-3.93,-3.39):
+                rod((u,y,5.95),(u,y,7.14),.042,pale,4)
+                rod((u,y,7.14),(x+s*1.12,y,6.88),.042,pale,4)
+            for z in (6.01,6.33,6.65):box(u,-3.66,z,.14,.54,.065,teak,top=line)
+            for y,w in ((-4.48,1.15),(-2.56,1.24),(-.22,1.19)):
+                u=x+s*(w+.105)
+                post(u,y,6.09,.085,.12,mist,6,1.84)
+                post(u,y,6.21,.157,.48,white,6)
+                post(u,y,6.69,.158,.12,'346492',6,.48)
+                rod((u,y,6.8),(x+s*(w-.09),y,6.91),.029,line,4)
         circle(x,-.55,8.26,.42,.19,orange)
+        for i in range(first,len(base.v)):
+            base.v[i]=V(base.v[i])+V((0,0,lift))
+        # Self-occlusion remains local to the assembly throughout its travel.
+        bake(base,radius=.78)
     post(0,-77,4.62,.107,7.48,steel)
     with moving('Tricolore',(0,-77,11.93),'z',24,2):
         for i in range(21):

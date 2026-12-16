@@ -1,0 +1,40 @@
+{
+  "pixelsPerMetre": 2.4,
+  "poses": 8,
+  "views": [
+    "top",
+    "side"
+  ],
+  "rows": [
+    {
+      "id": "kortenaer",
+      "saved": 0,
+      "minimumOverlap": 1,
+      "maxPixelsLost": 0
+    },
+    {
+      "id": "bremen",
+      "saved": 204,
+      "minimumOverlap": 1,
+      "maxPixelsLost": 0
+    },
+    {
+      "id": "tromp",
+      "saved": 328,
+      "minimumOverlap": 1,
+      "maxPixelsLost": 0
+    },
+    {
+      "id": "suffren",
+      "saved": 1020,
+      "minimumOverlap": 0.9999169,
+      "maxPixelsLost": 1
+    },
+    {
+      "id": "fearless",
+      "saved": 264,
+      "minimumOverlap": 1,
+      "maxPixelsLost": 0
+    }
+  ]
+}

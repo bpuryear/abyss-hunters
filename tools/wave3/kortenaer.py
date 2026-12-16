@@ -57,13 +57,17 @@ def shell():
                 if y==53:
                     # Narrow block paint follows the rake on both bows.
                     for i,ch in enumerate('F807'):
-                        rows={'F':(7,4,6,4,4),'8':(7,5,7,5,7),'0':(7,5,5,5,7),'7':(7,1,1,1,1)}
+                        rows={'F':(7,4,6,4,4),'8':(7,5,7,5,7),'0':(7,5,5,5,7)}
+                        if ch=='7':
+                            paint([(.5+s*(4.5+u)*.049,.175+v*.108)
+                                   for u,v in [(0,0),(0,1),(1.95,1),(.43,5),(1.5,5),(3,1),(3,0)]][::s],ink,.094)
+                            continue
                         for j,row in enumerate(rows[ch]):
                             for a,b in {7:[(0,3)],4:[(0,1)],6:[(0,2)],5:[(0,1),(2,3)],1:[(2,3)]}[row]:
                                 l=.5+s*(4*i+a-7.5)*.049
                                 r=l+s*(b-a)*.049
-                                top=.205+.094*j
-                                paint([(l,top),(l,top+.094),(r,top+.094),(r,top)][::s],milk,.094)
+                                top=.175+.108*j
+                                paint([(l,top),(l,top+.108),(r,top+.108),(r,top)][::s],ink,.094)
         else:add(frame[::-1],steel)
         previous=frame
     add(frame,mist)
@@ -142,32 +146,97 @@ def tractor():
     # One shared cosine profile for door aperture, tyre roll and chassis.
     y=-28
     with moving('Apron tug',(0,y,4.4),'ty',-24,12,2.5):
-        box(0,y,4.71,1.34,3.58,.65,'bc6323',.11)
-        box(0,y,5.36,2.21,3.74,.19,ochre,.16)
-        box(0,y+.65,5.55,1.84,1.79,1.09,glass,.14,dy=.12,t=.93)
-        box(0,y+.77,6.64,1.95,1.94,.13,milk,.15)
-        box(0,y-.94,5.55,1.72,1.35,.32,ochre,.11)
-        post(.55,y+.77,6.77,.13,.21,orange)
-        for i in range(-3,4):
-            box(.14*i,y-1.79,4.97,.068,.064,.34,black)
-            box(0,y-1.46+i*.148,5.87,.85,.055,.045,black)
+        enamel='be772f'
+        faded='da9c4b'
+        grime='87512e'
+        rubber='202629'
+        # Box frame, dropped step wells and separate pressed wheel guards.
+        box(0,y,4.68,1.23,3.56,.66,deck,.09)
+        box(0,y,5.34,1.51,3.47,.13,grime,.08)
+        for a in sides:
+            box(0,y+a*1.22,5.35,2.19,1.29,.105,enamel,.12,faded)
+            box(0,y+a*1.78,4.81,2.01,.22,.54,enamel,.06)
+            box(0,y+a*1.89,4.77,2.08,.15,.18,rubber,.045,slate)
+            for s in sides:
+                box(s*.74,y+a*1.898,5.04,.39,.055,.215,coal)
+                box(s*.74,y+a*1.93,5.077,.29,.03,.14,'ffefbd' if a<0 else 'ac4027')
+                box(s*1.066,y+a*1.22,5.326,.06,1.05,.044,deck)
+                box(s*1.101,y+a*1.53,5.37,.02,.26,.066,milk)
+        for z in (4.83,5.035):
+            box(0,y+1.97,z,.39,.35,.066,slate,.045,steel)
+        post(0,y+2.032,4.78,.064,.37,black)
+        post(0,y+2.032,5.15,.091,.042,grime)
+        # Louvered power pack ahead of the driver.
+        box(0,y-1.015,5.455,1.56,1.55,.25,enamel,.09,faded)
+        box(0,y-1.01,5.705,1.41,1.45,.043,ochre,.055)
+        box(0,y-1.1,5.748,1.12,.81,.02,coal)
+        for i in range(7):
+            box(0,y-1.43+i*.108,5.766,1.07,.052,.027,slate,top=shade)
+            box(0,y-1.895,4.97+i*.057,.95,.04,.035,black)
+        # Raked windshield, rubber seals, split sliding side lights.
+        box(0,y+.457,5.455,1.59,1.39,.247,enamel,.05)
+        box(0,y+.457,5.702,1.57,1.39,.756,black,.05,dy=.105)
+        box(0,y+.562,6.458,1.75,1.59,.053,deck,.08)
+        box(0,y+.562,6.511,1.76,1.61,.071,'b7aa8a',.084,'d5cfb6',t=.96)
+        post(.54,y+.94,6.582,.119,.066,coal)
+        post(.54,y+.94,6.648,.096,.161,'ef6925',8,.83)
+        post(.54,y+.94,6.809,.08,.025,'ffb347')
         for s in sides:
-            for a in sides:
-                rod((s*.9,y+.65+a*.76,5.55),(s*.84,y+.77+a*.71,6.65),.063,ochre)
-                box(s*.71,y+a*1.88,5.37,.29,.06,.16,milk if a<0 else red)
-            box(s*.92,y+.7,5.57,.06,1.46,.26,ochre)
-            box(s*.97,y+.7,5.72,.06,.33,.055,coal)
-            box(s*.91,y,4.75,.44,.78,.08,steel)
-            box(s*.74,y,4.81,.12,.75,.55,ochre)
+            def panel(x,points,c):
+                add([(s*x,y+u,z) for u,z in points][::s],c)
+            def patch(x,u,z,w,h,c):
+                panel(x,[(u,z),(u+w,z),(u+w,z+h),(u,z+h)],c)
+            box(s*.71,y,4.78,.15,1.15,.56,grime)
+            for i in range(2):
+                box(s*(.94-.07*i),y,4.72+.302*i,.38,.97,.066,deck,top=steel)
+            box(s*.79,y+.26,5.28,.045,.941,.431,black)
+            box(s*.819,y+.26,5.305,.032,.875,.378,faded)
+            box(s*.853,y+.56,5.56,.055,.187,.046,coal)
+            box(s*.85,y-.12,5.344,.04,.06,.29,grime)
+            box(s*.8,y+.925,5.47,.04,.37,.235,enamel)
+            for u in (-.19,.727,1.1):
+                rod((s*.79,y+u,5.695),(s*.79,y+u+.105,6.47),.037,faded,5)
+            for l,r in [(-.125,.657),(.79,1.04)]:
+                panel(.798,[(l,5.757),(r,5.757),(r+.09,6.393),(l+.09,6.393)],'294350')
+                panel(.8,[(l+.056,6.139),(r+.069,6.241),(r+.09,6.393),(l+.09,6.393)],'47636d')
+            patch(.803,-.205,5.696,1.325,.035,steel)
+            patch(.805,.342,5.75,.037,.646,black)
+            patch(.786,-1.575,5.481,1.114,.187,grime)
+            for j in range(8):
+                patch(.793,-1.526+j*.125,5.51,.067,.131,black)
+            for u,w in [(-1.41,.15),(-.99,.27),(.81,.13),(1.13,.24)]:
+                panel(1.099,[(u,5.45),(u+.047,5.411),(u+w,5.45)],grime)
+            rod((s*.79,y-.139,6.25),(s*1.024,y-.274,6.21),.023,deck)
+            box(s*1.026,y-.272,6.04,.139,.055,.233,black)
+            box(s*1.026,y-.239,6.059,.112,.024,.194,steel)
+            box(0,y+.468+s*.695,5.771,1.371,.021,.616,glass,dy=.085)
+            box(0,y+.457+s*.695,5.702,.054,.052,.756,enamel,dy=.105)
+        rod((.52,y-.254,5.75),(-.12,y-.199,6.152),.022,black)
     for a in sides:
         b=y+1.18*a
         with moving(('Front' if a<0 else 'Rear')+' wheels',(0,b,4.855),'ty',-24,12,2.5,radius=.46):
             for s in sides:
-                for x,w,r,c in [(.69,.37,.46,'1c2327'),(1.06,.04,.302,steel),(1.1,.05,.24,ochre),(1.15,.03,.117,deck)]:
-                    rod((s*x,b,4.855),(s*(x+w),b,4.855),r,c,16)
-                for i in range(5):
-                    box(s*1.156,b+.18*sin(tau*i/5),4.822+.18*cos(tau*i/5),.04,.066,.066,coal)
-                box(s*1.07,b,5.189,.03,.09,.091,milk)
+                def point(x,r,i):
+                    angle=s*tau*i/16
+                    return (s*x,b+r*cos(angle),4.855+r*sin(angle))
+                # Shoulder, sidewall, silver lip, inset dish and axle cap.
+                last=None
+                for x,r,c in [(.625,.41,rubber),(.69,.45,black),(1,.45,rubber),
+                              (1.06,.389,'30383b'),(1.074,.274,rubber),(1.085,.238,ash),
+                              (1.039,.208,deck),(1.061,.108,steel),(1.118,.091,slate)]:
+                    row=[point(x,r,i) for i in range(16)]
+                    if last:join(last,row,c)
+                    else:add(row[::-1],rubber)
+                    last=row
+                add(last,deck)
+                for i in range(16):
+                    add([point(x,r,i+j) for x,r,j in [(1,.46,0),(1,.46,.36),
+                         (1.067,.377,.61),(1.067,.377,.25)]],rubber)
+                    add([point(x,.46,i+j) for x,j in [(.69,0),(.69,.32),(1,.32),(1,0)]],deck)
+                for i in range(6):
+                    add([point(1.07,r,i*16/6+j) for r,j in
+                         [(.13,-.29),(.172,-.29),(.172,.29),(.13,.29)]],black)
+                add([point(1.077,r,j) for r,j in [(.317,0),(.38,0),(.38,.42),(.317,.42)]],ash)
 
 def apron():
     circle(0,-52,4.42,4.49,.19,milk)

@@ -1,3 +1,4 @@
+import {componentSpan} from '../component-span.mjs'
 import {readFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {packFleetMesh} from '../pack-fleet.mjs'
@@ -8,7 +9,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 
 // Keep the fitting vertices in their local spaces. The Y-up pivot and the
 // number of consecutive vertices in each group are enough to bind the deck.
-export async function packDeck(dir,id){
+export async function packDeck(dir,id,cutoff=0){
   const {focus,tracks,parking}=JSON.parse(readFileSync(join(dir,id+'.motion.json'),'utf8'))
   const bytes=readFileSync(join(dir,'animated',id+'.glb'))
   const {scene,animations}=await new GLTFLoader().parseAsync(Uint8Array.from(bytes).buffer,'')
@@ -54,8 +55,12 @@ export async function packDeck(dir,id){
     // A chassis is immediately followed by its two rolling axle tracks.
     // Keep shutters, elevators and rotors independent of vehicle culling.
     const vehicle=tracks[i].radius||tracks[i+1]?.radius
-    const list=!vehicle&&Math.max(max.x-min.x,max.y-min.y,max.z-min.z)>3?large:small
-    for(let i=0;i<part.index.count;i++)list.push(geometry.index.getX(first++))
+    const keep=!vehicle&&Math.max(max.x-min.x,max.y-min.y,max.z-min.z)>3
+    const span=keep&&cutoff>0?componentSpan(part):null
+    for(let j=0;j<part.index.count;j+=3){
+      const list=keep&&(!span||span(part.index.getX(j))>cutoff)?large:small
+      for(let k=0;k<3;k++)list.push(geometry.index.getX(first++))
+    }
   }
   geometry.setIndex(large.concat(small))
   const mesh=new Mesh(geometry)
