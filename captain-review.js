@@ -1,5 +1,5 @@
-import {lindenSecond,inYardAtDeparture,readyAt,ferryUpdate,missedDeparture,missedPickup,pickupDue} from './captain-calendar.js'
-import {showTimeline} from './captain-timeline.js'
+import {ceasefireAt,nextMorning,lindenSecond,inYardAtDeparture,readyAt,ferryUpdate,missedDeparture,missedPickup,pickupDue} from './captain-calendar.js'
+import {showTimeline,showHeadlines} from './captain-timeline.js'
 
 // Both patrols depart at 06:00 UTC. A first return can fall on the next day.
 function stamp(seconds,day=18){
@@ -121,12 +121,15 @@ export function portUpdate(career){
 function recordBody(career){
   const ferry=ferryUpdate(career)
   const {entries,commandSeconds,seaSeconds,returns,assigned,completed,assisted}=serviceLedger(career)
+  const location=career.ending?
+    career.ending.location==='sea'||career.portReport.time>nextMorning+ceasefireAt?
+      'At sea at ceasefire':'In Faslane at ceasefire':'In port at Faslane'
   const assignments=assigned?completed+' of '+assigned:'None assigned'
   return `
     <section class="reviewCommand">
       <div>
         <h3>Commander <bdi id="reviewName"></bdi></h3>
-        <p>Royal Navy · HMS Sable · ${career.ending?.location==='sea'?'At sea':'In port at Faslane'}</p>
+        <p>Royal Navy · HMS Sable · ${location}</p>
       </div>
       <div>
         <strong>${duration(commandSeconds)} in command</strong>
@@ -190,8 +193,8 @@ export function retrospective(show,career,home,focus='reviewHome'){
   show('Ceasefire',`
     <div id="captainReview">
       <section class="reviewAccord">
-        <h3>Norwegian Sea · 19 June 1984 · 06:45 UTC</h3>
-        <p>Both delegations ratified the Reykjavík accord, ending the conflict independently of Sable’s patrols.</p>
+        <h3>Norwegian Sea · 18–19 June 1984 · ${duration(nextMorning+ceasefireAt)}</h3>
+        <p>At 06:45 UTC on 19 June, both delegations ratified the Reykjavík accord independently of Sable’s patrols.</p>
       </section>
       ${recordBody(career)}
       ${missedDeparture(career)?'<p class="portStay">19 June · Sable was still at sea for the 06:00 departure. No second patrol.</p>':''}
@@ -202,9 +205,11 @@ export function retrospective(show,career,home,focus='reviewHome'){
       </section>
       <div class="reviewActions">
         <button id="openTimeline">Campaign timeline</button>
+        <button id="headlines">Final headlines</button>
         <button class="sail" id="reviewHome">Title screen</button>
       </div>
     </div>`,'',false,'captain')
+  document.getElementById('headlines').onclick=()=>showHeadlines(show,career,()=>retrospective(show,career,home,'headlines'))
   document.getElementById('reviewHome').onclick=()=>home()
   bindRecord(show,career,id=>retrospective(show,career,home,id),focus)
 }

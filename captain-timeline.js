@@ -1,4 +1,4 @@
-import {lindenFirst,lindenSecond,readyAt,inYardAtDeparture,missedPickup,pickupDue,ceasefireAt,nextMorning as tomorrow,diversionAt,reopenAt,morrowWindow,morrowSchedule,westStart,westEnd} from './captain-calendar.js'
+import {lindenFirst,lindenSecond,readyAt,inYardAtDeparture,missedPickup,pickupDue,ceasefireAt,nextMorning as tomorrow,diversionAt,reopenAt,morrowWindow,morrowDeparture,morrowSchedule,westStart,westEnd} from './captain-calendar.js'
 import {campaignExits,chartCoast} from './captain-ui.js'
 
 const storm=1200
@@ -135,7 +135,73 @@ function chart({haven,east,west,place},exits){
   </svg>`
 }
 
-export function showTimeline(show,career,back,patrol){
+function eventStamp(second){
+  const date=new Date(Date.UTC(1984,5,18,6,0,second))
+  return date.getUTCDate()+' June · '+date.toISOString().slice(11,19)+' UTC'
+}
+
+// Select the original event by its role, never by display text or time alone.
+// Several reports arrive at 06:00. A late return can also follow the accord.
+export function finalHeadlines(career){
+  const history=campaignHistory(career)
+  if(!history.length)return []
+  const stories=[]
+  function story(match,headline,copy){
+    const index=history.findIndex(match)
+    if(index<0)return
+    const event=history[index]
+    stories.push({index,stamp:eventStamp(event.second),title:headline??event.title,detail:copy??event.detail})
+  }
+  story(e=>e.source==='Elsewhere'&&e.second===tomorrow+ceasefireAt,
+    'Delegations agree to ceasefire','The Reykjavík accord ended the conflict independently of Sable’s patrols.')
+  story(e=>e.place==='North Haven','Storm shuts North Haven','The closure diverted traffic to the East exit the next morning.')
+  const {responder,reliefAvailable,mission}=career.portReport
+  const transfer=responder==='Sable'?
+    (reliefAvailable?'Your transfer freed Lark to carry the island mail.':'You took the passengers aboard without relief from Lark.'):
+    responder==='Lark'?(mission==='free'?'Your free patrol passed up the transfer.':'Sable missed the transfer.')+
+      ' Lark took Morrow’s passengers and cancelled her supply run.':undefined
+  story(e=>e.patrol===1&&e.second<=tomorrow+ceasefireAt,
+    responder==='Sable'?'Sable takes Morrow’s passengers':undefined,transfer)
+  if(career.events.includes(morrowWindow)){
+    story(e=>e.source==='Morrow'&&e.second===tomorrow+morrowDeparture)
+  }else{
+    const mail=career.events.includes('lark-sailing')
+    const cargo=mail?'island mail':'pier supplies'
+    if(career.ending.collectedAt!=null){
+      if(career.secondReport)story(e=>e.patrol===2,'Sable delivers '+cargo,
+        'You brought the '+cargo+' home to Faslane.')
+      else story(e=>e.source==='HMS Sable'&&e.second===tomorrow+career.ending.collectedAt&&e.place===(mail?'Lark':'West Pier'),
+        'Sable collects '+cargo,'The '+cargo+' remained aboard at the ceasefire. No delivery was credited.')
+    }else if(mail||career.events.includes('west-pier-replacement')){
+      const site=mail?'Lark':'West Pier'
+      story(e=>e.source===site&&e.second===tomorrow+pickupDue(mail?'onward':'replacement'),
+        mail?'Island mail pickup closes':'West Pier pickup closes')
+    }
+  }
+  return stories
+}
+
+export function showHeadlines(show,career,back,focus){
+  const stories=finalHeadlines(career)
+  const column=(title,items)=>`<section><h3>${title}</h3>${items.map(item=>`
+    <button data-story="${item.index}">
+      <span>${item.stamp}</span><strong>${item.title}</strong>${item.detail}
+    </button>`).join('')}</section>`
+  show('Final headlines',`<div id="finalNews">
+    <header>Norwegian Sea · 19 June 1984 <span>Select a story to view its map</span></header>
+    <div>${column('Beyond your command',stories.slice(0,2))}${column('Ferry and island services',stories.slice(2))}</div>
+    <button id="newsBack">Back to ceasefire</button>
+  </div>`,'',false,'captain')
+  const root=document.getElementById('finalNews')
+  for(const button of root.querySelectorAll('[data-story]')){
+    const index=Number(button.dataset.story)
+    button.onclick=()=>showTimeline(show,career,()=>showHeadlines(show,career,back,index),null,index)
+  }
+  document.getElementById('newsBack').onclick=back
+  root.querySelector(focus==null?'[data-story]':'[data-story="'+focus+'"]').focus()
+}
+
+export function showTimeline(show,career,back,patrol,story){
   const exits=campaignExits(career.seed)
   const history=serviceHistory(career)
   const last=history.length-1
@@ -146,15 +212,14 @@ export function showTimeline(show,career,back,patrol){
       <input id="eventSeek" type="range" min="0" max="${last}" value="0" aria-label="Campaign event">
       <button id="nextEvent" class="sail">Next event</button>
     </div>
-    <button id="backToReview">Back to ${career.ending?'ceasefire':'service record'}</button>
+    <button id="backToReview">Back to ${story!=null?'headlines':career.ending?'ceasefire':'service record'}</button>
   </div>`,'',false,'captain')
   const frame=document.getElementById('eventFrame'),seek=document.getElementById('eventSeek')
   const prev=document.getElementById('previousEvent'),next=document.getElementById('nextEvent')
   function render(index){
     const event=history[index]
     const {second,east,haven,title,source,detail}=event
-    const date=new Date(Date.UTC(1984,5,18,6,0,second))
-    const stamp=date.getUTCDate()+' June · '+date.toISOString().slice(11,19)+' UTC'
+    const stamp=eventStamp(second)
     Object.assign(frame.dataset,{second,east,haven,west:event.west})
     frame.innerHTML=chart(event,exits)+`<section>
       <div class="captainStamp">${index+1} / ${history.length} · ${source}</div>
@@ -172,7 +237,7 @@ export function showTimeline(show,career,back,patrol){
   seek.oninput=()=>render(seek.valueAsNumber)
   document.getElementById('backToReview').onclick=back
   const index=patrol?history.findIndex(e=>e.patrol===patrol):0
-  render(Math.max(0,index))
-  if(patrol)seek.focus()
+  render(story??Math.max(0,index))
+  if(patrol||story!=null)seek.focus()
   else next.focus()
 }
