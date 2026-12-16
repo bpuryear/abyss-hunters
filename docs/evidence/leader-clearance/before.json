@@ -1,0 +1,5335 @@
+{
+  "description": "Synthetic fixed zoom. Frames 0–60, selected vessel crosses the second at frame 30. Five message rectangles accumulate at frames 10–50. Control has none. No gameplay or human input.",
+  "viewport": {
+    "width": 760,
+    "height": 460
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "a720ce5991590c94e303cfd6211035e37de67808a89f24a3470964904080d082",
+  "runs": [
+    {
+      "travel": 965.0916411950259,
+      "moves": 29,
+      "leaderFrames": 11,
+      "crossings": {
+        "ELDER → KITE 7": 6,
+        "NORTH SOUND → GREY TERN": 5,
+        "GREY TERN → MARSH LIGHT": 5
+      },
+      "worstLength": 27.75,
+      "scale": 1,
+      "messages": false,
+      "font": "500 14px \"IBM Plex Mono\",monospace",
+      "missing": 0,
+      "selectedMissing": 0,
+      "markerMoves": 0,
+      "overlaps": 0,
+      "inkOverlaps": 0,
+      "hitOverlaps": 0,
+      "sideFlips": 0,
+      "selectedFlips": 0,
+      "slotJumps": 24,
+      "worstMissing": 0,
+      "widths": {
+        "KITE 7": 125.99945068359375,
+        "GREY TERN": 151.1993408203125,
+        "ELDER": 117.5994873046875,
+        "NORTH SOUND": 167.999267578125,
+        "WEST STAR": 151.1993408203125,
+        "JUNIPER": 134.3994140625,
+        "MARSH LIGHT": 167.999267578125,
+        "SKYLARK": 134.3994140625
+      },
+      "frames": [
+        {
+          "frame": 0,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 1,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "ELDER",
+            "NORTH SOUND",
+            "WEST STAR"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 2,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 3,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 4,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 5,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 6,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 7,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 8,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 9,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 10,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 11,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              7.5
+            ],
+            [
+              "NORTH SOUND → GREY TERN",
+              5
+            ]
+          ]
+        },
+        {
+          "frame": 12,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              15.75
+            ],
+            [
+              "NORTH SOUND → GREY TERN",
+              13.5
+            ]
+          ]
+        },
+        {
+          "frame": 13,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              5.25
+            ],
+            [
+              "NORTH SOUND → GREY TERN",
+              22
+            ]
+          ]
+        },
+        {
+          "frame": 14,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              13.75
+            ],
+            [
+              "NORTH SOUND → GREY TERN",
+              11.25
+            ]
+          ]
+        },
+        {
+          "frame": 15,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              22.25
+            ],
+            [
+              "NORTH SOUND → GREY TERN",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 16,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              27.75
+            ]
+          ]
+        },
+        {
+          "frame": 17,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 18,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 19,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 20,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 21,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 22,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 23,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 24,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 25,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN",
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 26,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 27,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "GREY TERN"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 28,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 29,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 30,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 31,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 32,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 33,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 34,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 35,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 36,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 37,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 38,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "GREY TERN",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 39,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 40,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 41,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 42,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 43,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 44,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 45,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 46,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 47,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 48,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 49,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 50,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 51,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 52,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 53,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "MARSH LIGHT",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 54,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 55,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 56,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "WEST STAR"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → MARSH LIGHT",
+              1.5
+            ]
+          ]
+        },
+        {
+          "frame": 57,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → MARSH LIGHT",
+              11
+            ]
+          ]
+        },
+        {
+          "frame": 58,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → MARSH LIGHT",
+              18.25
+            ]
+          ]
+        },
+        {
+          "frame": 59,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → MARSH LIGHT",
+              18
+            ]
+          ]
+        },
+        {
+          "frame": 60,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → MARSH LIGHT",
+              18.25
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "travel": 965.0916411950259,
+      "moves": 29,
+      "leaderFrames": 11,
+      "crossings": {
+        "ELDER → KITE 7": 6,
+        "NORTH SOUND → GREY TERN": 5,
+        "GREY TERN → MARSH LIGHT": 5
+      },
+      "worstLength": 30.5,
+      "scale": 1.25,
+      "messages": false,
+      "font": "500 17.5px \"IBM Plex Mono\",monospace",
+      "missing": 0,
+      "selectedMissing": 0,
+      "markerMoves": 0,
+      "overlaps": 0,
+      "inkOverlaps": 0,
+      "hitOverlaps": 0,
+      "sideFlips": 0,
+      "selectedFlips": 0,
+      "slotJumps": 24,
+      "worstMissing": 0,
+      "widths": {
+        "KITE 7": 157.4993133544922,
+        "GREY TERN": 188.99917602539062,
+        "ELDER": 146.99935913085938,
+        "NORTH SOUND": 209.99908447265625,
+        "WEST STAR": 188.99917602539062,
+        "JUNIPER": 167.999267578125,
+        "MARSH LIGHT": 209.99908447265625,
+        "SKYLARK": 167.999267578125
+      },
+      "frames": [
+        {
+          "frame": 0,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 1,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "ELDER",
+            "NORTH SOUND",
+            "WEST STAR"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 2,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 3,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 4,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 5,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 6,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 7,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 8,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 9,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 10,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 11,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              7.25
+            ],
+            [
+              "NORTH SOUND → GREY TERN",
+              5
+            ]
+          ]
+        },
+        {
+          "frame": 12,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              15.5
+            ],
+            [
+              "NORTH SOUND → GREY TERN",
+              13.5
+            ]
+          ]
+        },
+        {
+          "frame": 13,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              5
+            ],
+            [
+              "NORTH SOUND → GREY TERN",
+              22
+            ]
+          ]
+        },
+        {
+          "frame": 14,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              13.5
+            ],
+            [
+              "NORTH SOUND → GREY TERN",
+              11.25
+            ]
+          ]
+        },
+        {
+          "frame": 15,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              22
+            ],
+            [
+              "NORTH SOUND → GREY TERN",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 16,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              30.5
+            ]
+          ]
+        },
+        {
+          "frame": 17,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 18,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 19,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 20,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 21,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 22,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 23,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 24,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 25,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN",
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 26,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 27,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "GREY TERN"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 28,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 29,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 30,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 31,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 32,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 33,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 34,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 35,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 36,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 37,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 38,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "GREY TERN",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 39,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 40,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 41,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 42,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 43,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 44,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 45,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 46,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 47,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 48,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 49,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 50,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 51,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 52,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 53,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "MARSH LIGHT",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 54,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 55,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 56,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "WEST STAR"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → MARSH LIGHT",
+              3.75
+            ]
+          ]
+        },
+        {
+          "frame": 57,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → MARSH LIGHT",
+              13.25
+            ]
+          ]
+        },
+        {
+          "frame": 58,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → MARSH LIGHT",
+              20.5
+            ]
+          ]
+        },
+        {
+          "frame": 59,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → MARSH LIGHT",
+              20.5
+            ]
+          ]
+        },
+        {
+          "frame": 60,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → MARSH LIGHT",
+              20.75
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "travel": 1116.915532104288,
+      "moves": 29,
+      "leaderFrames": 61,
+      "crossings": {
+        "WEST STAR → MARSH LIGHT": 53,
+        "ELDER → KITE 7": 6,
+        "SKYLARK → WEST STAR": 1,
+        "GREY TERN → WEST STAR": 8,
+        "GREY TERN → MARSH LIGHT": 5
+      },
+      "worstLength": 30.5,
+      "scale": 1.5,
+      "messages": false,
+      "font": "500 21px \"IBM Plex Mono\",monospace",
+      "missing": 0,
+      "selectedMissing": 0,
+      "markerMoves": 0,
+      "overlaps": 0,
+      "inkOverlaps": 0,
+      "hitOverlaps": 0,
+      "sideFlips": 0,
+      "selectedFlips": 0,
+      "slotJumps": 24,
+      "worstMissing": 0,
+      "widths": {
+        "KITE 7": 188.99917602539062,
+        "GREY TERN": 226.79901123046875,
+        "ELDER": 176.39923095703125,
+        "NORTH SOUND": 251.9989013671875,
+        "WEST STAR": 226.79901123046875,
+        "JUNIPER": 201.59912109375,
+        "MARSH LIGHT": 251.9989013671875,
+        "SKYLARK": 201.59912109375
+      },
+      "frames": [
+        {
+          "frame": 0,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 1,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "ELDER",
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 2,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 3,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 4,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 5,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 6,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 7,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 8,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 9,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 10,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 11,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              7.25
+            ],
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 12,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              15.5
+            ],
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 13,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              5
+            ],
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 14,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              13.5
+            ],
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 15,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              22
+            ],
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 16,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              30.5
+            ],
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 17,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 18,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 19,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 20,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 21,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 22,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 23,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 24,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 25,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 26,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 27,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "GREY TERN"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 28,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 29,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 30,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 31,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 32,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 33,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 34,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 35,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 36,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 37,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ],
+            [
+              "SKYLARK → WEST STAR",
+              23.25
+            ]
+          ]
+        },
+        {
+          "frame": 38,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "GREY TERN",
+            "WEST STAR",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.5
+            ]
+          ]
+        },
+        {
+          "frame": 39,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "WEST STAR"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.5
+            ]
+          ]
+        },
+        {
+          "frame": 40,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.5
+            ]
+          ]
+        },
+        {
+          "frame": 41,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.5
+            ]
+          ]
+        },
+        {
+          "frame": 42,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.5
+            ]
+          ]
+        },
+        {
+          "frame": 43,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.5
+            ]
+          ]
+        },
+        {
+          "frame": 44,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.5
+            ]
+          ]
+        },
+        {
+          "frame": 45,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.5
+            ]
+          ]
+        },
+        {
+          "frame": 46,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.5
+            ]
+          ]
+        },
+        {
+          "frame": 47,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.5
+            ]
+          ]
+        },
+        {
+          "frame": 48,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.5
+            ]
+          ]
+        },
+        {
+          "frame": 49,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.5
+            ]
+          ]
+        },
+        {
+          "frame": 50,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.5
+            ]
+          ]
+        },
+        {
+          "frame": 51,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "WEST STAR"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → WEST STAR",
+              23
+            ],
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 52,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → WEST STAR",
+              23
+            ],
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 53,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "MARSH LIGHT",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → WEST STAR",
+              23.25
+            ]
+          ]
+        },
+        {
+          "frame": 54,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → WEST STAR",
+              23
+            ]
+          ]
+        },
+        {
+          "frame": 55,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → WEST STAR",
+              23
+            ]
+          ]
+        },
+        {
+          "frame": 56,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → WEST STAR",
+              23.25
+            ],
+            [
+              "GREY TERN → MARSH LIGHT",
+              6
+            ]
+          ]
+        },
+        {
+          "frame": 57,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → WEST STAR",
+              17
+            ],
+            [
+              "GREY TERN → MARSH LIGHT",
+              15.5
+            ]
+          ]
+        },
+        {
+          "frame": 58,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → WEST STAR",
+              7.5
+            ],
+            [
+              "GREY TERN → MARSH LIGHT",
+              23
+            ]
+          ]
+        },
+        {
+          "frame": 59,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → MARSH LIGHT",
+              23
+            ]
+          ]
+        },
+        {
+          "frame": 60,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → MARSH LIGHT",
+              23.25
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "travel": 1564.0250902161529,
+      "moves": 40,
+      "leaderFrames": 34,
+      "crossings": {
+        "ELDER → KITE 7": 6,
+        "NORTH SOUND → GREY TERN": 14,
+        "JUNIPER → GREY TERN": 1,
+        "SKYLARK → GREY TERN": 16,
+        "JUNIPER → NORTH SOUND": 3,
+        "GREY TERN → MARSH LIGHT": 5
+      },
+      "worstLength": 27.75,
+      "scale": 1,
+      "messages": true,
+      "font": "500 14px \"IBM Plex Mono\",monospace",
+      "missing": 0,
+      "selectedMissing": 0,
+      "markerMoves": 0,
+      "overlaps": 0,
+      "inkOverlaps": 0,
+      "hitOverlaps": 0,
+      "sideFlips": 0,
+      "selectedFlips": 0,
+      "slotJumps": 34,
+      "worstMissing": 0,
+      "widths": {
+        "KITE 7": 125.99945068359375,
+        "GREY TERN": 151.1993408203125,
+        "ELDER": 117.5994873046875,
+        "NORTH SOUND": 167.999267578125,
+        "WEST STAR": 151.1993408203125,
+        "JUNIPER": 134.3994140625,
+        "MARSH LIGHT": 167.999267578125,
+        "SKYLARK": 134.3994140625
+      },
+      "frames": [
+        {
+          "frame": 0,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 1,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "ELDER",
+            "NORTH SOUND",
+            "WEST STAR"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 2,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 3,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 4,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 5,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 6,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 7,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 8,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 9,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 10,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 11,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              7.5
+            ],
+            [
+              "NORTH SOUND → GREY TERN",
+              5
+            ]
+          ]
+        },
+        {
+          "frame": 12,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              15.75
+            ],
+            [
+              "NORTH SOUND → GREY TERN",
+              13.5
+            ]
+          ]
+        },
+        {
+          "frame": 13,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              5.25
+            ],
+            [
+              "NORTH SOUND → GREY TERN",
+              22
+            ]
+          ]
+        },
+        {
+          "frame": 14,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              13.75
+            ],
+            [
+              "NORTH SOUND → GREY TERN",
+              11.25
+            ]
+          ]
+        },
+        {
+          "frame": 15,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              22.25
+            ],
+            [
+              "NORTH SOUND → GREY TERN",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 16,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              27.75
+            ]
+          ]
+        },
+        {
+          "frame": 17,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 18,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 19,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 20,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 21,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 22,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 23,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 24,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 25,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN",
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "NORTH SOUND → GREY TERN",
+              22
+            ]
+          ]
+        },
+        {
+          "frame": 26,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN",
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 27,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "GREY TERN",
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "NORTH SOUND → GREY TERN",
+              3
+            ]
+          ]
+        },
+        {
+          "frame": 28,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 29,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 30,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "NORTH SOUND",
+            "JUNIPER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "NORTH SOUND → GREY TERN",
+              3.25
+            ]
+          ]
+        },
+        {
+          "frame": 31,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "NORTH SOUND → GREY TERN",
+              11.75
+            ]
+          ]
+        },
+        {
+          "frame": 32,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "NORTH SOUND → GREY TERN",
+              20.25
+            ]
+          ]
+        },
+        {
+          "frame": 33,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "NORTH SOUND → GREY TERN",
+              20.5
+            ]
+          ]
+        },
+        {
+          "frame": 34,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "NORTH SOUND → GREY TERN",
+              20.5
+            ]
+          ]
+        },
+        {
+          "frame": 35,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "NORTH SOUND → GREY TERN",
+              20.5
+            ]
+          ]
+        },
+        {
+          "frame": 36,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "NORTH SOUND → GREY TERN",
+              20.75
+            ]
+          ]
+        },
+        {
+          "frame": 37,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN",
+            "JUNIPER",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "JUNIPER → GREY TERN",
+              16.25
+            ]
+          ]
+        },
+        {
+          "frame": 38,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "GREY TERN",
+            "JUNIPER",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "SKYLARK → GREY TERN",
+              16.25
+            ]
+          ]
+        },
+        {
+          "frame": 39,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "SKYLARK → GREY TERN",
+              16.5
+            ]
+          ]
+        },
+        {
+          "frame": 40,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "SKYLARK → GREY TERN",
+              16.5
+            ]
+          ]
+        },
+        {
+          "frame": 41,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "SKYLARK → GREY TERN",
+              16.25
+            ]
+          ]
+        },
+        {
+          "frame": 42,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "SKYLARK → GREY TERN",
+              16.25
+            ]
+          ]
+        },
+        {
+          "frame": 43,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "SKYLARK → GREY TERN",
+              16.5
+            ]
+          ]
+        },
+        {
+          "frame": 44,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "SKYLARK → GREY TERN",
+              16.25
+            ]
+          ]
+        },
+        {
+          "frame": 45,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 46,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 47,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 48,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 49,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 50,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "NORTH SOUND",
+            "JUNIPER",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "JUNIPER → NORTH SOUND",
+              11.25
+            ],
+            [
+              "SKYLARK → GREY TERN",
+              18.25
+            ]
+          ]
+        },
+        {
+          "frame": 51,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "JUNIPER → NORTH SOUND",
+              11.25
+            ],
+            [
+              "SKYLARK → GREY TERN",
+              18.25
+            ]
+          ]
+        },
+        {
+          "frame": 52,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "JUNIPER → NORTH SOUND",
+              11.25
+            ],
+            [
+              "SKYLARK → GREY TERN",
+              18.25
+            ]
+          ]
+        },
+        {
+          "frame": 53,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "MARSH LIGHT"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "SKYLARK → GREY TERN",
+              18.25
+            ]
+          ]
+        },
+        {
+          "frame": 54,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "SKYLARK → GREY TERN",
+              18
+            ]
+          ]
+        },
+        {
+          "frame": 55,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "SKYLARK → GREY TERN",
+              18.25
+            ]
+          ]
+        },
+        {
+          "frame": 56,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "WEST STAR"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → MARSH LIGHT",
+              1.5
+            ],
+            [
+              "SKYLARK → GREY TERN",
+              18.25
+            ]
+          ]
+        },
+        {
+          "frame": 57,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → MARSH LIGHT",
+              11
+            ],
+            [
+              "SKYLARK → GREY TERN",
+              9.75
+            ]
+          ]
+        },
+        {
+          "frame": 58,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → MARSH LIGHT",
+              18.25
+            ],
+            [
+              "SKYLARK → GREY TERN",
+              0.25
+            ]
+          ]
+        },
+        {
+          "frame": 59,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → MARSH LIGHT",
+              18
+            ]
+          ]
+        },
+        {
+          "frame": 60,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → MARSH LIGHT",
+              18.25
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "travel": 1605.234227801784,
+      "moves": 41,
+      "leaderFrames": 34,
+      "crossings": {
+        "ELDER → KITE 7": 6,
+        "NORTH SOUND → GREY TERN": 14,
+        "JUNIPER → GREY TERN": 1,
+        "SKYLARK → GREY TERN": 14,
+        "JUNIPER → NORTH SOUND": 3,
+        "GREY TERN → MARSH LIGHT": 5
+      },
+      "worstLength": 30.5,
+      "scale": 1.25,
+      "messages": true,
+      "font": "500 17.5px \"IBM Plex Mono\",monospace",
+      "missing": 0,
+      "selectedMissing": 0,
+      "markerMoves": 0,
+      "overlaps": 0,
+      "inkOverlaps": 0,
+      "hitOverlaps": 0,
+      "sideFlips": 0,
+      "selectedFlips": 0,
+      "slotJumps": 35,
+      "worstMissing": 0,
+      "widths": {
+        "KITE 7": 157.4993133544922,
+        "GREY TERN": 188.99917602539062,
+        "ELDER": 146.99935913085938,
+        "NORTH SOUND": 209.99908447265625,
+        "WEST STAR": 188.99917602539062,
+        "JUNIPER": 167.999267578125,
+        "MARSH LIGHT": 209.99908447265625,
+        "SKYLARK": 167.999267578125
+      },
+      "frames": [
+        {
+          "frame": 0,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 1,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "ELDER",
+            "NORTH SOUND",
+            "WEST STAR"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 2,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 3,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 4,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 5,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 6,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 7,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 8,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 9,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 10,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 11,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              7.25
+            ],
+            [
+              "NORTH SOUND → GREY TERN",
+              5
+            ]
+          ]
+        },
+        {
+          "frame": 12,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              15.5
+            ],
+            [
+              "NORTH SOUND → GREY TERN",
+              13.5
+            ]
+          ]
+        },
+        {
+          "frame": 13,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              5
+            ],
+            [
+              "NORTH SOUND → GREY TERN",
+              22
+            ]
+          ]
+        },
+        {
+          "frame": 14,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              13.5
+            ],
+            [
+              "NORTH SOUND → GREY TERN",
+              11.25
+            ]
+          ]
+        },
+        {
+          "frame": 15,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              22
+            ],
+            [
+              "NORTH SOUND → GREY TERN",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 16,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              30.5
+            ]
+          ]
+        },
+        {
+          "frame": 17,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 18,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 19,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 20,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 21,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 22,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 23,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 24,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 25,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN",
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "NORTH SOUND → GREY TERN",
+              22
+            ]
+          ]
+        },
+        {
+          "frame": 26,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN",
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 27,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "GREY TERN",
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "NORTH SOUND → GREY TERN",
+              3
+            ]
+          ]
+        },
+        {
+          "frame": 28,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 29,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 30,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "NORTH SOUND",
+            "JUNIPER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "NORTH SOUND → GREY TERN",
+              3.25
+            ]
+          ]
+        },
+        {
+          "frame": 31,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "NORTH SOUND → GREY TERN",
+              11.75
+            ]
+          ]
+        },
+        {
+          "frame": 32,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "NORTH SOUND → GREY TERN",
+              20.25
+            ]
+          ]
+        },
+        {
+          "frame": 33,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "NORTH SOUND → GREY TERN",
+              23.25
+            ]
+          ]
+        },
+        {
+          "frame": 34,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "NORTH SOUND → GREY TERN",
+              23.25
+            ]
+          ]
+        },
+        {
+          "frame": 35,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "NORTH SOUND → GREY TERN",
+              23.25
+            ]
+          ]
+        },
+        {
+          "frame": 36,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "NORTH SOUND → GREY TERN",
+              23.5
+            ]
+          ]
+        },
+        {
+          "frame": 37,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN",
+            "JUNIPER",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "JUNIPER → GREY TERN",
+              18.5
+            ]
+          ]
+        },
+        {
+          "frame": 38,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "GREY TERN",
+            "JUNIPER",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "SKYLARK → GREY TERN",
+              18.5
+            ]
+          ]
+        },
+        {
+          "frame": 39,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "SKYLARK → GREY TERN",
+              18.5
+            ]
+          ]
+        },
+        {
+          "frame": 40,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "SKYLARK → GREY TERN",
+              18.75
+            ]
+          ]
+        },
+        {
+          "frame": 41,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "SKYLARK → GREY TERN",
+              18.5
+            ]
+          ]
+        },
+        {
+          "frame": 42,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "SKYLARK → GREY TERN",
+              18.5
+            ]
+          ]
+        },
+        {
+          "frame": 43,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "SKYLARK → GREY TERN",
+              18.5
+            ]
+          ]
+        },
+        {
+          "frame": 44,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "SKYLARK → GREY TERN",
+              18.5
+            ]
+          ]
+        },
+        {
+          "frame": 45,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 46,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 47,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 48,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 49,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0
+        },
+        {
+          "frame": 50,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "NORTH SOUND",
+            "JUNIPER",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "JUNIPER → NORTH SOUND",
+              11.25
+            ],
+            [
+              "SKYLARK → GREY TERN",
+              17.75
+            ]
+          ]
+        },
+        {
+          "frame": 51,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "JUNIPER → NORTH SOUND",
+              11.25
+            ],
+            [
+              "SKYLARK → GREY TERN",
+              17.75
+            ]
+          ]
+        },
+        {
+          "frame": 52,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "JUNIPER → NORTH SOUND",
+              11.25
+            ],
+            [
+              "SKYLARK → GREY TERN",
+              17.75
+            ]
+          ]
+        },
+        {
+          "frame": 53,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "MARSH LIGHT"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "SKYLARK → GREY TERN",
+              18
+            ]
+          ]
+        },
+        {
+          "frame": 54,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "SKYLARK → GREY TERN",
+              17.75
+            ]
+          ]
+        },
+        {
+          "frame": 55,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "SKYLARK → GREY TERN",
+              17.75
+            ]
+          ]
+        },
+        {
+          "frame": 56,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "WEST STAR"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → MARSH LIGHT",
+              3.75
+            ],
+            [
+              "SKYLARK → GREY TERN",
+              18
+            ]
+          ]
+        },
+        {
+          "frame": 57,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → MARSH LIGHT",
+              13.25
+            ]
+          ]
+        },
+        {
+          "frame": 58,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → MARSH LIGHT",
+              20.5
+            ]
+          ]
+        },
+        {
+          "frame": 59,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → MARSH LIGHT",
+              20.5
+            ]
+          ]
+        },
+        {
+          "frame": 60,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → MARSH LIGHT",
+              20.75
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "travel": 1697.1946574558476,
+      "moves": 32,
+      "leaderFrames": 61,
+      "crossings": {
+        "WEST STAR → MARSH LIGHT": 53,
+        "ELDER → KITE 7": 6,
+        "SKYLARK → WEST STAR": 7,
+        "GREY TERN → WEST STAR": 8,
+        "SKYLARK → GREY TERN": 6,
+        "GREY TERN → MARSH LIGHT": 5,
+        "NORTH SOUND → KITE 7": 1
+      },
+      "worstLength": 30.5,
+      "scale": 1.5,
+      "messages": true,
+      "font": "500 21px \"IBM Plex Mono\",monospace",
+      "missing": 0,
+      "selectedMissing": 0,
+      "markerMoves": 0,
+      "overlaps": 0,
+      "inkOverlaps": 0,
+      "hitOverlaps": 0,
+      "sideFlips": 1,
+      "selectedFlips": 0,
+      "slotJumps": 28,
+      "worstMissing": 0,
+      "widths": {
+        "KITE 7": 188.99917602539062,
+        "GREY TERN": 226.79901123046875,
+        "ELDER": 176.39923095703125,
+        "NORTH SOUND": 251.9989013671875,
+        "WEST STAR": 226.79901123046875,
+        "JUNIPER": 201.59912109375,
+        "MARSH LIGHT": 251.9989013671875,
+        "SKYLARK": 201.59912109375
+      },
+      "frames": [
+        {
+          "frame": 0,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 1,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "ELDER",
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 2,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 3,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 4,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 5,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 6,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 7,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 8,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 9,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 10,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 11,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              7.25
+            ],
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 12,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              15.5
+            ],
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 13,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              5
+            ],
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 14,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              13.5
+            ],
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 15,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              22
+            ],
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 16,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "ELDER → KITE 7",
+              30.5
+            ],
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 17,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 18,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 19,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 20,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 21,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 22,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 23,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 24,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 25,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN",
+            "NORTH SOUND"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 26,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 27,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "GREY TERN"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 28,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 29,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 30,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 31,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 32,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 33,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 34,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 35,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "ELDER"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 36,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ]
+          ]
+        },
+        {
+          "frame": 37,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7",
+            "GREY TERN",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ],
+            [
+              "SKYLARK → WEST STAR",
+              23.25
+            ]
+          ]
+        },
+        {
+          "frame": 38,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "GREY TERN",
+            "WEST STAR",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.5
+            ]
+          ]
+        },
+        {
+          "frame": 39,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "WEST STAR"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.5
+            ]
+          ]
+        },
+        {
+          "frame": 40,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.5
+            ]
+          ]
+        },
+        {
+          "frame": 41,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.5
+            ]
+          ]
+        },
+        {
+          "frame": 42,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.5
+            ]
+          ]
+        },
+        {
+          "frame": 43,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.5
+            ]
+          ]
+        },
+        {
+          "frame": 44,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.5
+            ]
+          ]
+        },
+        {
+          "frame": 45,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.5
+            ]
+          ]
+        },
+        {
+          "frame": 46,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.5
+            ]
+          ]
+        },
+        {
+          "frame": 47,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.5
+            ]
+          ]
+        },
+        {
+          "frame": 48,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.5
+            ]
+          ]
+        },
+        {
+          "frame": 49,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "KITE 7"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.5
+            ]
+          ]
+        },
+        {
+          "frame": 50,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "JUNIPER",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.5
+            ]
+          ]
+        },
+        {
+          "frame": 51,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "WEST STAR",
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → WEST STAR",
+              23
+            ],
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ],
+            [
+              "SKYLARK → GREY TERN",
+              23
+            ],
+            [
+              "SKYLARK → WEST STAR",
+              23
+            ]
+          ]
+        },
+        {
+          "frame": 52,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → WEST STAR",
+              23
+            ],
+            [
+              "WEST STAR → MARSH LIGHT",
+              19.75
+            ],
+            [
+              "SKYLARK → GREY TERN",
+              23
+            ],
+            [
+              "SKYLARK → WEST STAR",
+              23
+            ]
+          ]
+        },
+        {
+          "frame": 53,
+          "missing": [],
+          "flips": [],
+          "jumps": [
+            "MARSH LIGHT"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → WEST STAR",
+              23.25
+            ],
+            [
+              "SKYLARK → GREY TERN",
+              23.25
+            ],
+            [
+              "SKYLARK → WEST STAR",
+              23
+            ]
+          ]
+        },
+        {
+          "frame": 54,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → WEST STAR",
+              23
+            ],
+            [
+              "SKYLARK → GREY TERN",
+              23
+            ],
+            [
+              "SKYLARK → WEST STAR",
+              23
+            ]
+          ]
+        },
+        {
+          "frame": 55,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → WEST STAR",
+              23
+            ],
+            [
+              "SKYLARK → GREY TERN",
+              23
+            ],
+            [
+              "SKYLARK → WEST STAR",
+              23
+            ]
+          ]
+        },
+        {
+          "frame": 56,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → WEST STAR",
+              23.25
+            ],
+            [
+              "GREY TERN → MARSH LIGHT",
+              6
+            ],
+            [
+              "SKYLARK → GREY TERN",
+              23
+            ],
+            [
+              "SKYLARK → WEST STAR",
+              23
+            ]
+          ]
+        },
+        {
+          "frame": 57,
+          "missing": [],
+          "flips": [
+            "SKYLARK"
+          ],
+          "jumps": [
+            "SKYLARK"
+          ],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → WEST STAR",
+              17
+            ],
+            [
+              "GREY TERN → MARSH LIGHT",
+              15.5
+            ]
+          ]
+        },
+        {
+          "frame": 58,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → WEST STAR",
+              7.5
+            ],
+            [
+              "GREY TERN → MARSH LIGHT",
+              23
+            ]
+          ]
+        },
+        {
+          "frame": 59,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → MARSH LIGHT",
+              23
+            ]
+          ]
+        },
+        {
+          "frame": 60,
+          "missing": [],
+          "flips": [],
+          "jumps": [],
+          "overlaps": 0,
+          "inkOverlaps": 0,
+          "hitOverlaps": 0,
+          "crossings": [
+            [
+              "GREY TERN → MARSH LIGHT",
+              23.25
+            ],
+            [
+              "NORTH SOUND → KITE 7",
+              6.5
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
