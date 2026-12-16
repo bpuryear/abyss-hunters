@@ -75,9 +75,15 @@ try{
       for(let i=0;i<30;i++)await p.keyboard.press('ArrowLeft')
     }
     await click('[data-course="repair"]')
+    if(await p.isVisible('#dispatchStart')){
+      assert.equal(await p.getAttribute('[data-course="repair"]','aria-pressed'),'true')
+      assert.equal(await p.isVisible('#game'),false)
+      await click('#dispatchStart')
+    }
     const paused=await shot('orders')
     assert.match(paused.time,width===1280?/01:30/:/02:00/)
     assert.ok(await p.isVisible('[data-act=pause].active'))
+    if(!await p.isVisible('[data-rate="32"]'))await click('[data-act=rate]')
     await click('[data-rate="32"]')
     await p.keyboard.press('Space')
     for(let i=0;i<100&&!(await p.innerText('#clock')).startsWith('03:');i++){

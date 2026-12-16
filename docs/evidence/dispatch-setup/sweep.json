@@ -1,0 +1,80 @@
+{
+  "sha256": "64517ce107fb7c15d19ef8f8c10f88536bb3080089ab104bdb7a60c19edf43e8",
+  "browser": "156.0.8078.79",
+  "checked": 366,
+  "passes": 183,
+  "changes": [
+    {
+      "seed": 45,
+      "action": "keep",
+      "at": 60,
+      "pass": false,
+      "distance": 1459
+    },
+    {
+      "seed": 45,
+      "action": "stop",
+      "at": 60,
+      "pass": true,
+      "distance": 599
+    },
+    {
+      "seed": 45,
+      "action": "repair",
+      "at": 60,
+      "pass": true,
+      "distance": 599
+    },
+    {
+      "seed": 45,
+      "action": "stop",
+      "at": 97,
+      "pass": false,
+      "distance": 903
+    },
+    {
+      "seed": 45,
+      "action": "repair",
+      "at": 97,
+      "pass": false,
+      "distance": 903
+    },
+    {
+      "seed": 60,
+      "action": "keep",
+      "at": 60,
+      "pass": true,
+      "distance": 1458
+    },
+    {
+      "seed": 60,
+      "action": "stop",
+      "at": 60,
+      "pass": false,
+      "distance": 598
+    },
+    {
+      "seed": 60,
+      "action": "repair",
+      "at": 60,
+      "pass": false,
+      "distance": 598
+    },
+    {
+      "seed": 60,
+      "action": "stop",
+      "at": 97,
+      "pass": true,
+      "distance": 902
+    },
+    {
+      "seed": 60,
+      "action": "repair",
+      "at": 97,
+      "pass": true,
+      "distance": 902
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

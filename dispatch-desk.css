@@ -1,36 +1,76 @@
-#panel.paper:has(#dispatchDesk){width:min(720px,94vw);padding:22px 28px}
-#panel:has(#dispatchDesk)>h2{margin:0 0 10px;font:400 28px var(--book)}
-#dispatchDesk{font:15px/1.4 var(--display);color:#213a38}
-#dispatchDesk header,#dispatchDesk .bounds,#panel #dispatchDesk label{display:flex;align-items:center;justify-content:space-between;font:500 13px var(--mono)}
-#dispatchDesk header{border-block:1px solid #58635b;padding:8px 0;text-transform:uppercase}
-#dispatchDesk .cases{display:flex;gap:6px;margin-top:14px}
-#panel #dispatchDesk button{margin:0;padding:9px;font-size:15px}
-#dispatchDesk .cases button{flex:1}
-#dispatchDesk [aria-pressed=true]{background:#21403e;color:#fff6df;box-shadow:inset 0 -3px #bf8b48}
-#panel #dispatchDesk p{font:15px/1.4 var(--display);margin:10px 0}
-#panel #dispatchDesk #dispatchOrder{font-weight:650;font-size:17px}
-#panel #dispatchDesk label{padding:0;border:none;margin:14px 0 0;font-size:15px}
-#dispatchDesk output{font-size:18px;font-weight:600}
-#dispatchDesk input{width:100%;margin:6px 0;accent-color:#813d25;cursor:pointer}
-#dispatchDesk .plot{background:#112f32;color:#ecf5ed;padding:12px 14px;margin:14px 0 8px;font:500 13px var(--mono)}
-#dispatchDesk .legend{display:grid;grid-template-columns:24% 1fr 65px 50px;color:#bdd3c9;margin-bottom:6px}
-#dispatchDesk .legend span:nth-last-child(-n+2){text-align:right}
-#panel #dispatchRows button{width:100%;display:grid;align-items:center;grid-template-columns:24% 1fr 90px 65px 50px;padding:0;background:transparent;color:inherit;box-shadow:none;border:0;border-top:1px solid #45605e;text-align:right;font:500 14px var(--mono)}
-#panel #dispatchRows button:is(:hover,:focus-visible){background:#315652;color:white;outline:1px solid #f6ca88}
-#dispatchRows button>span:first-child{text-align:left;padding-left:5px;font:600 15px var(--display)}
-#dispatchRows button>span:last-child{padding-right:8px}
-#dispatchRows .track{position:relative;display:flex;align-items:center;height:39px;background:linear-gradient(to right,#39645b 56.25%,#203f40 56.25%)}
+#panel.paper:has(#dispatchDesk){
+  width:min(96vw,1040px);max-height:96dvh;padding:14px 24px;
+  background:linear-gradient(108deg,#e9e9df,#d2d9d0);color:#172f30
+}
+#panel:has(#dispatchDesk)>h2{font:400 28px/1.2 var(--book);margin:0 0 10px}
+#dispatchDesk{font:clamp(14px,.925rem,19px)/1.4 var(--display)}
+#dispatchDesk header,#dispatchDesk .bounds,#panel #dispatchDesk label,#dispatchDesk .cases,#dispatchDesk footer{
+  display:flex;align-items:center;justify-content:space-between;gap:8px
+}
+#dispatchDesk header,#dispatchDesk h3,#dispatchDesk .bounds{
+  font:600 clamp(13px,.8rem,17px)/1.35 var(--mono);color:#355955
+}
+#dispatchDesk header,#dispatchDesk h3{text-transform:uppercase;letter-spacing:.06em}
+#dispatchDesk header{border-block:1px solid #8a9b93;padding:8px 0}
+#dispatchDesk .cases{margin:10px 0 12px}
+#panel #dispatchDesk button{margin:0;padding:9px;font-size:inherit;min-height:38px}
+#dispatchDesk .cases button,#dispatchDesk footer button{background:transparent;color:#1d3937;border:1px solid #6c827d;box-shadow:none}
+#dispatchDesk .cases button:hover,#dispatchDesk footer button:hover{background:#ffffff75}
+#dispatchDesk .cases [aria-pressed=true],#dispatchDesk .cases [aria-pressed=true]:hover{background:#173e3d;color:#fff4cf;box-shadow:inset 0 -3px #bd8847}
+#dispatchDesk :is(button,input):focus-visible{outline:2px solid #99431b;outline-offset:2px}
+#dispatchDesk .exercise{display:grid;grid-template-columns:31% minmax(0,1fr);gap:24px}
+#dispatchDesk h3{margin:0}
+#panel #dispatchDesk p{font:inherit;margin:10px 0 0}
+#panel #dispatchDesk #dispatchOrder{font-size:1.1em;font-weight:650}
+#panel #dispatchDesk label{padding:0;margin:0;border:0;font:600 1em var(--display)}
+#dispatchDesk output{font:600 1.1em var(--mono)}
+#dispatchDesk input{display:block;width:100%;height:28px;margin:0;accent-color:#813d25;cursor:pointer}
+#dispatchDesk .plot{
+  --order:26%;--distance:5.5em;--hull:4.2em;--kits:3.6em;
+  background:#112f32;color:#ecf5ed;padding:12px;margin-top:10px;font:500 clamp(13px,.85rem,17px)/1.3 var(--mono)
+}
+#dispatchDesk .legend,#panel #dispatchRows button{
+  display:grid;align-items:center;grid-template-columns:var(--order) 1fr var(--distance) var(--hull) var(--kits);
+  text-align:right
+}
+#dispatchDesk .legend{color:#bdd3c9;margin-bottom:6px}
+#dispatchDesk .legend span:nth-child(2){grid-column:span 2;text-align:left}
+#panel #dispatchRows button{
+  padding:0;background:transparent;color:inherit;box-shadow:none;border:0;
+  border-top:1px solid #537472;font:inherit
+}
+#panel #dispatchRows button:hover{background:#23484a}
+#panel #dispatchRows button[aria-pressed=true]{background:#305953;box-shadow:inset 4px 0 #ffd286;color:#fff4cf}
+#panel #dispatchRows button:focus-visible{outline:2px solid #f6ca88;outline-offset:-2px}
+#dispatchRows button>span:first-child,#dispatchDesk .legend span:first-child{text-align:left;padding-left:9px}
+#dispatchRows button>span:first-child{
+  display:flex;align-items:center;gap:7px;font:600 1.04em var(--display)
+}
+#dispatchRows button>span:first-child::before{
+  content:"";flex:none;width:11px;height:11px;box-sizing:border-box;border:1px solid #adc7c3;border-radius:50%
+}
+#dispatchRows button[aria-pressed=true]>span:first-child::before{
+  background:#ffda8d;box-shadow:inset 0 0 0 2px #305953;border-color:#ffda8d
+}
+#dispatchRows button>span:last-child,#dispatchDesk .legend span:last-child{padding-right:6px}
+#dispatchRows .track{position:relative;display:flex;align-items:center;height:36px;background:linear-gradient(to right,#39645b 56.25%,#203f40 56.25%)}
 #dispatchDesk .recall .track{background:linear-gradient(to right,#203f40 56.25%,#39645b 56.25%)}
-#dispatchRows .track:after{content:'';position:absolute;left:56.25%;height:100%;border-left:1px dashed #f3c77b}
+#dispatchRows .track:after{content:"";position:absolute;left:56.25%;height:100%;border-left:1px dashed #f3c77b}
 #dispatchRows i{background:#d1e8dd;height:4px;position:relative}
-#dispatchRows i:after{content:'';position:absolute;right:-4px;top:-2px;width:8px;height:8px;background:#f7e4af;transform:rotate(45deg)}
-#dispatchDesk .scale{margin:6px 205px 0 24%;position:relative;display:flex;justify-content:space-between;color:#bdd3c9}
+#dispatchRows i:after{content:"";position:absolute;right:-4px;top:-2px;width:8px;height:8px;background:#f7e4af;transform:rotate(45deg)}
+#dispatchDesk .scale{margin:6px calc(var(--distance) + var(--hull) + var(--kits)) 0 var(--order);position:relative;display:flex;justify-content:space-between;color:#bdd3c9}
+#dispatchDesk .scale span:last-child{transform:translateX(50%)}
 #dispatchDesk .scale span:nth-child(2){position:absolute;left:56.25%;transform:translateX(-50%);color:#f3c77b}
-#panel #dispatchDesk .hint{font-size:14px}
-#dispatchRows button>span:first-child{margin-right:12px;padding:5px 8px;border:1px solid #73968e;background:#294b4a;display:flex;align-items:center;justify-content:space-between}
-#dispatchRows button>span:first-child:after{content:"";display:block;width:6px;height:6px;border-right:2px solid #f7d091;border-top:2px solid #f7d091;transform:rotate(45deg)}
-#dispatchRows button:is(:hover,:focus-visible)>span:first-child{background:#43675f}
-#dispatchDesk footer,#pilotDesk header,#pilotDesk div,#pilotDesk footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#dispatchPreview{margin:10px 0;padding:10px 12px;background:#ffffff75;font-weight:600}
+#panel #dispatchDesk footer button{width:auto;padding-inline:18px}
+#panel #dispatchDesk #dispatchStart{margin-left:auto;background:#173e3d;color:white}
+#panel #dispatchDesk #dispatchStart:enabled:hover{background:#245552}
+#panel #dispatchStart:disabled{opacity:.55}
+@media(max-width:820px){
+  #dispatchDesk .exercise{grid-template-columns:1fr;gap:12px}
+  #dispatchDesk footer{flex-wrap:wrap}
+}
+#pilotDesk header,#pilotDesk div,#pilotDesk footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
 #panel.paper:has(#pilotDesk){width:min(640px,94vw)}
 #pilotDesk header,#pilotDesk div{font:500 14px var(--mono);border-block:1px solid #647169;padding:10px 0;color:#284742}
 #pilotDesk div{background:#253e3b;color:#f2ecd8;padding:14px}
