@@ -1,0 +1,244 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "0b9ca187427a3da1983b762c160540442d0a5cca6f30622b10ec5536b23d00a0",
+  "method": "Paused manual save with one unsaved speed order. Another tab replaces the manual slot during load confirmation.",
+  "stages": {
+    "restored": {
+      "focus": "external",
+      "modal": false,
+      "text": "",
+      "actions": [],
+      "orders": [
+        36,
+        0,
+        38
+      ],
+      "clock": "03:24",
+      "paused": true,
+      "rate": "1",
+      "slots": [
+        "[103,7,204,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0],[0,\"survey\",\"Visual\"],[60,\"survey\",\"Visual\"],[84,\"survey\",\"Visual\"],[108,\"survey\",\"Visual\"],[192,\"survey\",\"Visual\"]],232933716]",
+        null
+      ]
+    },
+    "changed": {
+      "focus": "DIV",
+      "modal": false,
+      "text": "",
+      "actions": [],
+      "orders": [
+        36,
+        1,
+        38
+      ],
+      "clock": "03:24",
+      "paused": true,
+      "rate": "1",
+      "slots": [
+        "[103,7,204,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0],[0,\"survey\",\"Visual\"],[60,\"survey\",\"Visual\"],[84,\"survey\",\"Visual\"],[108,\"survey\",\"Visual\"],[192,\"survey\",\"Visual\"]],232933716]",
+        null
+      ]
+    },
+    "pause": {
+      "focus": "close",
+      "modal": true,
+      "text": "Single battle paused\n\nSable · Norwegian Sea · 03:24 elapsed\nScenario ID 7 · Long patrol · East exit · Standard · manual helm\n\nResumeSave / LoadSettingsLeave",
+      "actions": [
+        "close",
+        "saveLoad",
+        "settings",
+        "quit"
+      ],
+      "orders": [
+        36,
+        1,
+        38
+      ],
+      "clock": "03:24",
+      "paused": true,
+      "rate": "1",
+      "slots": [
+        "[103,7,204,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0],[0,\"survey\",\"Visual\"],[60,\"survey\",\"Visual\"],[84,\"survey\",\"Visual\"],[108,\"survey\",\"Visual\"],[192,\"survey\",\"Visual\"]],232933716]",
+        null
+      ]
+    },
+    "quit": {
+      "focus": "menu",
+      "modal": true,
+      "text": "Leave battle?\n\nLeaving without saving discards unsaved progress.\n\nSave and leaveLeave without savingRestart battle…New battle…Cancel",
+      "actions": [
+        "leaveBattle",
+        "home",
+        "restart",
+        "newBattle",
+        "menu"
+      ],
+      "orders": [
+        36,
+        1,
+        38
+      ],
+      "clock": "03:24",
+      "paused": true,
+      "rate": "1",
+      "slots": [
+        "[103,7,204,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0],[0,\"survey\",\"Visual\"],[60,\"survey\",\"Visual\"],[84,\"survey\",\"Visual\"],[108,\"survey\",\"Visual\"],[192,\"survey\",\"Visual\"]],232933716]",
+        null
+      ]
+    },
+    "quit-cancel": {
+      "focus": "close",
+      "modal": true,
+      "text": "Single battle paused\n\nSable · Norwegian Sea · 03:24 elapsed\nScenario ID 7 · Long patrol · East exit · Standard · manual helm\n\nResumeSave / LoadSettingsLeave",
+      "actions": [
+        "close",
+        "saveLoad",
+        "settings",
+        "quit"
+      ],
+      "orders": [
+        36,
+        1,
+        38
+      ],
+      "clock": "03:24",
+      "paused": true,
+      "rate": "1",
+      "slots": [
+        "[103,7,204,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0],[0,\"survey\",\"Visual\"],[60,\"survey\",\"Visual\"],[84,\"survey\",\"Visual\"],[108,\"survey\",\"Visual\"],[192,\"survey\",\"Visual\"]],232933716]",
+        null
+      ]
+    },
+    "settings-back": {
+      "focus": "settings",
+      "modal": true,
+      "text": "Single battle paused\n\nSable · Norwegian Sea · 03:24 elapsed\nScenario ID 7 · Long patrol · East exit · Standard · manual helm\n\nResumeSave / LoadSettingsLeave",
+      "actions": [
+        "close",
+        "saveLoad",
+        "settings",
+        "quit"
+      ],
+      "orders": [
+        36,
+        1,
+        38
+      ],
+      "clock": "03:24",
+      "paused": true,
+      "rate": "1",
+      "slots": [
+        "[103,7,204,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0],[0,\"survey\",\"Visual\"],[60,\"survey\",\"Visual\"],[84,\"survey\",\"Visual\"],[108,\"survey\",\"Visual\"],[192,\"survey\",\"Visual\"]],232933716]",
+        null
+      ]
+    },
+    "save-load": {
+      "focus": "menu",
+      "modal": true,
+      "text": "Save / Load\n\nManual save · 03:24 elapsed\n\nSave battleLoad manual saveBack",
+      "actions": [
+        "saveBattle",
+        "loadBattle",
+        "menu"
+      ],
+      "orders": [
+        36,
+        1,
+        38
+      ],
+      "clock": "03:24",
+      "paused": true,
+      "rate": "1",
+      "slots": [
+        "[103,7,204,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0],[0,\"survey\",\"Visual\"],[60,\"survey\",\"Visual\"],[84,\"survey\",\"Visual\"],[108,\"survey\",\"Visual\"],[192,\"survey\",\"Visual\"]],232933716]",
+        null
+      ]
+    },
+    "comparison": {
+      "focus": "menu",
+      "modal": true,
+      "text": "Load manual save?\n\nManual save\nSable · Norwegian Sea · 03:24 elapsed\nScenario ID 7 · Long patrol · Standard\nEast exit selected · Assignment due 22:00\nManual helm · Orders · 036° · Speed 0 kn · Depth 38 m · No ruler line\n\nCurrent battle\nSable · Norwegian Sea · 03:24 elapsed\nScenario ID 7 · Long patrol · Standard\nEast exit selected · Assignment due 22:00\nManual helm · Orders · 036° · Speed 1 kn · Depth 38 m · No ruler line\n\nUnsaved progress will be lost.\n\nLoad and replace current battleCancel",
+      "actions": [
+        "confirmLoad",
+        "menu"
+      ],
+      "orders": [
+        36,
+        1,
+        38
+      ],
+      "clock": "03:24",
+      "paused": true,
+      "rate": "1",
+      "slots": [
+        "[103,7,204,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0],[0,\"survey\",\"Visual\"],[60,\"survey\",\"Visual\"],[84,\"survey\",\"Visual\"],[108,\"survey\",\"Visual\"],[192,\"survey\",\"Visual\"]],232933716]",
+        null
+      ]
+    },
+    "load-cancel": {
+      "focus": "close",
+      "modal": true,
+      "text": "Single battle paused\n\nSable · Norwegian Sea · 03:24 elapsed\nScenario ID 7 · Long patrol · East exit · Standard · manual helm\n\nResumeSave / LoadSettingsLeave",
+      "actions": [
+        "close",
+        "saveLoad",
+        "settings",
+        "quit"
+      ],
+      "orders": [
+        36,
+        1,
+        38
+      ],
+      "clock": "03:24",
+      "paused": true,
+      "rate": "1",
+      "slots": [
+        "[103,7,204,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0],[0,\"survey\",\"Visual\"],[60,\"survey\",\"Visual\"],[84,\"survey\",\"Visual\"],[108,\"survey\",\"Visual\"],[192,\"survey\",\"Visual\"]],232933716]",
+        null
+      ]
+    },
+    "stale": {
+      "focus": "menu",
+      "modal": true,
+      "text": "Save changed\n\nReview the checkpoint again. Your current patrol is still open.\n\nBack",
+      "actions": [
+        "menu"
+      ],
+      "orders": [
+        36,
+        1,
+        38
+      ],
+      "clock": "03:24",
+      "paused": true,
+      "rate": "1",
+      "slots": [
+        "[103,7,246,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0],[0,\"survey\",\"Visual\"],[60,\"survey\",\"Visual\"],[84,\"survey\",\"Visual\"],[108,\"survey\",\"Visual\"],[192,\"survey\",\"Visual\"]],2225375102]",
+        null
+      ]
+    },
+    "loaded": {
+      "focus": "external",
+      "modal": false,
+      "text": "",
+      "actions": [],
+      "orders": [
+        36,
+        0,
+        38
+      ],
+      "clock": "03:24",
+      "paused": true,
+      "rate": "1",
+      "slots": [
+        "[103,7,204,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0],[0,\"survey\",\"Visual\"],[60,\"survey\",\"Visual\"],[84,\"survey\",\"Visual\"],[108,\"survey\",\"Visual\"],[192,\"survey\",\"Visual\"]],232933716]",
+        null
+      ]
+    }
+  },
+  "losses": [],
+  "errors": [],
+  "passed": true
+}

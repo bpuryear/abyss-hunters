@@ -1,0 +1,46 @@
+#panel[open]:has(#settingsPage){
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+  width:min(92vw,880px);height:min(90dvh,690px);max-height:96dvh;
+  overflow:hidden;background:#162120;padding:1.25rem 1.5rem;gap:1rem
+}
+#panel:has(#settingsPage)>h2{margin:0}
+#panel:has(#settingsPage)>button{justify-self:end;width:auto;min-width:9rem;margin:0;padding:.62rem 1rem}
+#settingsPage{min-height:0;display:grid;grid-template-columns:10rem minmax(0,1fr);gap:1rem;border-block:1px solid #445551}
+#settingsPage [role=navigation]{padding:.6rem .35rem .6rem 0;overflow:auto}
+#settingsPage button{display:block;text-align:left;border:0;border-left:3px solid transparent;background:none;box-shadow:none;margin:0;padding:.76rem .65rem;font-size:.9rem;color:#bccec7}
+#settingsPage button[aria-current]{color:#f2ce92;border-color:var(--hot);background:#2d3d37}
+#settingsPage :focus-visible{outline:2px solid var(--hot);outline-offset:-2px}
+#settingsScroll{overflow:auto;scrollbar-color:#61756d #162120;scroll-padding:10px;padding:0 .85rem 0 .35rem}
+#settingsPage section{border-bottom:1px solid #405451;padding:.65rem 0 1rem}
+#settingsPage section:last-child{min-height:100%;border:0}
+#settingsPage h3{font:400 1.15rem var(--book);letter-spacing:0;color:#f2ce92;padding:.35rem 0;text-transform:none;border:0;margin:0 0 .5rem}
+#settingsPage h4{font:600 .92rem var(--display);margin:1rem 0 .25rem}
+#settingsPage p{font:.86rem/1.48 var(--display);color:#b9ccc4;margin:.35rem 0 .65rem}
+#settingsPage label{margin:0;min-height:2.45rem;padding:.35rem 0;font-size:.925rem;gap:.5rem}
+#settingsPage input,#settingsPage input[type=checkbox]:focus-visible{outline-offset:2px}
+#settingsPage select{accent-color:var(--hot);flex-shrink:0}
+#settingsPage input[type=checkbox]:focus-visible{outline-offset:2px}
+#settingsPage select{font-size:.9rem;max-width:55%}
+#settingsPage input[type=checkbox]{width:1.15rem;height:1.15rem;margin-right:.2rem}
+#volumeLevel{margin-left:auto;font:.84rem var(--mono)}
+#settingsPage #volume{width:42%}
+#settingsPage .keyGuide{display:grid;grid-template-columns:1fr 1fr;column-gap:1.35rem;margin:0 0 .8rem;font-size:.85rem}
+.keyGuide div,#settingsPreview{display:flex;align-items:center;justify-content:space-between;gap:.45rem;padding:.5rem 0;border-bottom:1px solid #33433e}
+.keyGuide dd{margin:0;color:#a8e1cf;font:500 .85rem var(--mono)}
+#settingsPreview{background:#0d1819;color:#c0e5d7;padding:.65rem;font-size:.875rem;flex-wrap:wrap}
+#settingsPreview span:first-child{font:500 1rem var(--mono);color:#f7d397}
+@media(max-width:780px){
+  #panel[open]:has(#settingsPage){padding:.7rem;gap:.5rem}
+  #settingsPage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0}
+  #settingsPage [role=navigation]{display:flex;padding:.2rem 0}
+  #settingsPage button{width:auto;padding:.55rem}
+  #settingsPage .keyGuide{grid-template-columns:1fr}
+}
+
+@media(max-height:540px) and (min-width:781px){
+  #panel[open]:has(#settingsPage){padding:.65rem 1rem;gap:.55rem;height:95dvh}
+  #settingsPage button{padding:.55rem .6rem}
+  #settingsPage .keyGuide{margin-bottom:.3rem}
+  .keyGuide div{padding:.32rem 0}
+  #settingsPage label{min-height:2.1rem}
+}

@@ -1,0 +1,763 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "0b9ca187427a3da1983b762c160540442d0a5cca6f30622b10ec5536b23d00a0",
+  "method": "Title and pause Settings at 960×600. Keyboard section navigation, preference persistence, unchanged patrol.",
+  "stages": {
+    "title": {
+      "focus": "controls",
+      "ring": true,
+      "links": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "sections": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "targetFocused": false,
+      "headingVisible": false,
+      "scroll": 0,
+      "overflow": 0,
+      "current": "controls",
+      "automaticDisabled": false,
+      "label": "65%",
+      "preview": false,
+      "sample": false,
+      "sampleText": "Crew · Order acknowledged",
+      "values": {
+        "quality": "balanced",
+        "volume": "65",
+        "scale": "100",
+        "captions": false,
+        "highContrast": false,
+        "reduceMotion": false
+      },
+      "root": "",
+      "font": 16,
+      "game": null
+    },
+    "title-controls": {
+      "focus": "settings-controls-title",
+      "ring": true,
+      "links": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "sections": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "targetFocused": true,
+      "headingVisible": true,
+      "heading": "Controls",
+      "scroll": 0,
+      "overflow": 0,
+      "current": "controls",
+      "automaticDisabled": false,
+      "label": "65%",
+      "preview": false,
+      "sample": false,
+      "sampleText": "Crew · Order acknowledged",
+      "values": {
+        "quality": "balanced",
+        "volume": "65",
+        "scale": "100",
+        "captions": false,
+        "highContrast": false,
+        "reduceMotion": false
+      },
+      "root": "",
+      "font": 16,
+      "game": null
+    },
+    "title-display": {
+      "focus": "settings-display-title",
+      "ring": true,
+      "links": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "sections": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "targetFocused": true,
+      "headingVisible": true,
+      "heading": "Display",
+      "scroll": 297,
+      "overflow": 0,
+      "current": "display",
+      "automaticDisabled": false,
+      "label": "65%",
+      "preview": false,
+      "sample": false,
+      "sampleText": "Crew · Order acknowledged",
+      "values": {
+        "quality": "balanced",
+        "volume": "65",
+        "scale": "100",
+        "captions": false,
+        "highContrast": false,
+        "reduceMotion": false
+      },
+      "root": "",
+      "font": 16,
+      "game": null
+    },
+    "title-audio": {
+      "focus": "settings-audio-title",
+      "ring": true,
+      "links": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "sections": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "targetFocused": true,
+      "headingVisible": true,
+      "heading": "Audio",
+      "scroll": 524,
+      "overflow": 0,
+      "current": "audio",
+      "automaticDisabled": false,
+      "label": "65%",
+      "preview": false,
+      "sample": false,
+      "sampleText": "Crew · Order acknowledged",
+      "values": {
+        "quality": "economy",
+        "volume": "65",
+        "scale": "100",
+        "captions": false,
+        "highContrast": false,
+        "reduceMotion": false
+      },
+      "root": "",
+      "font": 16,
+      "game": null
+    },
+    "title-accessibility": {
+      "focus": "settings-accessibility-title",
+      "ring": true,
+      "links": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "sections": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "targetFocused": true,
+      "headingVisible": true,
+      "heading": "Accessibility",
+      "scroll": 672,
+      "overflow": 0,
+      "current": "accessibility",
+      "automaticDisabled": false,
+      "label": "64%",
+      "preview": false,
+      "sample": false,
+      "sampleText": "Crew · Order acknowledged",
+      "values": {
+        "quality": "economy",
+        "volume": "64",
+        "scale": "100",
+        "captions": false,
+        "highContrast": false,
+        "reduceMotion": false
+      },
+      "root": "",
+      "font": 16,
+      "game": null
+    },
+    "enabled": {
+      "focus": "reduceMotion",
+      "ring": true,
+      "links": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "sections": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "targetFocused": false,
+      "headingVisible": false,
+      "scroll": 672,
+      "overflow": 0,
+      "current": "accessibility",
+      "automaticDisabled": true,
+      "label": "64%",
+      "preview": false,
+      "sample": false,
+      "sampleText": "Crew · Order acknowledged",
+      "values": {
+        "quality": "economy",
+        "volume": "64",
+        "scale": "120",
+        "captions": false,
+        "highContrast": true,
+        "reduceMotion": true
+      },
+      "root": "highContrast reduceMotion",
+      "font": 19.2,
+      "game": null
+    },
+    "captions": {
+      "focus": "captions",
+      "ring": true,
+      "links": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "sections": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "targetFocused": false,
+      "headingVisible": false,
+      "scroll": 915,
+      "overflow": 0,
+      "current": "accessibility",
+      "automaticDisabled": true,
+      "label": "64%",
+      "preview": true,
+      "sample": true,
+      "sampleText": "Crew · Order acknowledged",
+      "values": {
+        "quality": "economy",
+        "volume": "64",
+        "scale": "120",
+        "captions": true,
+        "highContrast": true,
+        "reduceMotion": true
+      },
+      "root": "highContrast reduceMotion",
+      "font": 19.2,
+      "game": null
+    },
+    "preview": {
+      "focus": "captions",
+      "ring": true,
+      "links": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "sections": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "targetFocused": false,
+      "headingVisible": false,
+      "scroll": 915,
+      "overflow": 0,
+      "current": "accessibility",
+      "automaticDisabled": true,
+      "label": "64%",
+      "preview": true,
+      "sample": true,
+      "sampleText": "Crew · Order acknowledged",
+      "values": {
+        "quality": "economy",
+        "volume": "64",
+        "scale": "120",
+        "captions": true,
+        "highContrast": true,
+        "reduceMotion": true
+      },
+      "root": "highContrast reduceMotion",
+      "font": 19.2,
+      "game": null
+    },
+    "title-help": {
+      "focus": "settings-help-title",
+      "ring": true,
+      "links": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "sections": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "targetFocused": true,
+      "headingVisible": true,
+      "heading": "Help",
+      "scroll": 1262,
+      "overflow": 0,
+      "current": "help",
+      "automaticDisabled": true,
+      "label": "64%",
+      "preview": false,
+      "sample": true,
+      "sampleText": "Crew · Order acknowledged",
+      "values": {
+        "quality": "economy",
+        "volume": "64",
+        "scale": "120",
+        "captions": true,
+        "highContrast": true,
+        "reduceMotion": true
+      },
+      "root": "highContrast reduceMotion",
+      "font": 19.2,
+      "game": null
+    },
+    "changed": {
+      "focus": "settings-help-title",
+      "ring": true,
+      "links": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "sections": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "targetFocused": false,
+      "headingVisible": false,
+      "scroll": 1262,
+      "overflow": 0,
+      "current": "help",
+      "automaticDisabled": true,
+      "label": "64%",
+      "preview": false,
+      "sample": true,
+      "sampleText": "Crew · Order acknowledged",
+      "values": {
+        "quality": "economy",
+        "volume": "64",
+        "scale": "120",
+        "captions": true,
+        "highContrast": true,
+        "reduceMotion": true
+      },
+      "root": "highContrast reduceMotion",
+      "font": 19.2,
+      "game": null
+    },
+    "reloaded": {
+      "focus": "controls",
+      "ring": true,
+      "links": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "sections": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "targetFocused": false,
+      "headingVisible": false,
+      "scroll": 0,
+      "overflow": 0,
+      "current": "controls",
+      "automaticDisabled": true,
+      "label": "64%",
+      "preview": false,
+      "sample": true,
+      "sampleText": "Crew · Order acknowledged",
+      "values": {
+        "quality": "economy",
+        "volume": "64",
+        "scale": "120",
+        "captions": true,
+        "highContrast": true,
+        "reduceMotion": true
+      },
+      "root": "highContrast reduceMotion",
+      "font": 19.2,
+      "game": null
+    },
+    "pause": {
+      "focus": "controls",
+      "ring": true,
+      "links": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "sections": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "targetFocused": false,
+      "headingVisible": false,
+      "scroll": 0,
+      "overflow": 0,
+      "current": "controls",
+      "automaticDisabled": true,
+      "label": "64%",
+      "preview": false,
+      "sample": true,
+      "sampleText": "Crew · Order acknowledged",
+      "values": {
+        "quality": "economy",
+        "volume": "64",
+        "scale": "120",
+        "captions": true,
+        "highContrast": true,
+        "reduceMotion": true
+      },
+      "root": "highContrast reduceMotion",
+      "font": 19.2,
+      "game": {
+        "clock": "03:24",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          36,
+          0,
+          38
+        ]
+      }
+    },
+    "pause-controls": {
+      "focus": "settings-controls-title",
+      "ring": true,
+      "links": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "sections": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "targetFocused": true,
+      "headingVisible": true,
+      "heading": "Controls",
+      "scroll": 2,
+      "overflow": 0,
+      "current": "controls",
+      "automaticDisabled": true,
+      "label": "64%",
+      "preview": false,
+      "sample": true,
+      "sampleText": "Crew · Order acknowledged",
+      "values": {
+        "quality": "economy",
+        "volume": "64",
+        "scale": "120",
+        "captions": true,
+        "highContrast": true,
+        "reduceMotion": true
+      },
+      "root": "highContrast reduceMotion",
+      "font": 19.2,
+      "game": {
+        "clock": "03:24",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          36,
+          0,
+          38
+        ]
+      }
+    },
+    "pause-display": {
+      "focus": "settings-display-title",
+      "ring": true,
+      "links": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "sections": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "targetFocused": true,
+      "headingVisible": true,
+      "heading": "Display",
+      "scroll": 355,
+      "overflow": 0,
+      "current": "display",
+      "automaticDisabled": true,
+      "label": "64%",
+      "preview": false,
+      "sample": true,
+      "sampleText": "Crew · Order acknowledged",
+      "values": {
+        "quality": "economy",
+        "volume": "64",
+        "scale": "120",
+        "captions": true,
+        "highContrast": true,
+        "reduceMotion": true
+      },
+      "root": "highContrast reduceMotion",
+      "font": 19.2,
+      "game": {
+        "clock": "03:24",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          36,
+          0,
+          38
+        ]
+      }
+    },
+    "pause-audio": {
+      "focus": "settings-audio-title",
+      "ring": true,
+      "links": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "sections": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "targetFocused": true,
+      "headingVisible": true,
+      "heading": "Audio",
+      "scroll": 625,
+      "overflow": 0,
+      "current": "audio",
+      "automaticDisabled": true,
+      "label": "64%",
+      "preview": false,
+      "sample": true,
+      "sampleText": "Crew · Order acknowledged",
+      "values": {
+        "quality": "economy",
+        "volume": "64",
+        "scale": "120",
+        "captions": true,
+        "highContrast": true,
+        "reduceMotion": true
+      },
+      "root": "highContrast reduceMotion",
+      "font": 19.2,
+      "game": {
+        "clock": "03:24",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          36,
+          0,
+          38
+        ]
+      }
+    },
+    "pause-accessibility": {
+      "focus": "settings-accessibility-title",
+      "ring": true,
+      "links": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "sections": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "targetFocused": true,
+      "headingVisible": true,
+      "heading": "Accessibility",
+      "scroll": 802,
+      "overflow": 0,
+      "current": "accessibility",
+      "automaticDisabled": true,
+      "label": "64%",
+      "preview": false,
+      "sample": true,
+      "sampleText": "Crew · Order acknowledged",
+      "values": {
+        "quality": "economy",
+        "volume": "64",
+        "scale": "120",
+        "captions": true,
+        "highContrast": true,
+        "reduceMotion": true
+      },
+      "root": "highContrast reduceMotion",
+      "font": 19.2,
+      "game": {
+        "clock": "03:24",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          36,
+          0,
+          38
+        ]
+      }
+    },
+    "pause-help": {
+      "focus": "settings-help-title",
+      "ring": true,
+      "links": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "sections": [
+        "controls",
+        "display",
+        "audio",
+        "accessibility",
+        "help"
+      ],
+      "targetFocused": true,
+      "headingVisible": true,
+      "heading": "Help",
+      "scroll": 1262,
+      "overflow": 0,
+      "current": "help",
+      "automaticDisabled": true,
+      "label": "64%",
+      "preview": false,
+      "sample": true,
+      "sampleText": "Crew · Order acknowledged",
+      "values": {
+        "quality": "economy",
+        "volume": "64",
+        "scale": "120",
+        "captions": true,
+        "highContrast": true,
+        "reduceMotion": true
+      },
+      "root": "highContrast reduceMotion",
+      "font": 19.2,
+      "game": {
+        "clock": "03:24",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          36,
+          0,
+          38
+        ]
+      }
+    },
+    "returned": {
+      "focus": "settings",
+      "ring": true,
+      "links": [],
+      "sections": [],
+      "targetFocused": false,
+      "headingVisible": false,
+      "scroll": 0,
+      "overflow": 0,
+      "preview": false,
+      "values": {},
+      "root": "highContrast reduceMotion",
+      "font": 19.2,
+      "game": {
+        "clock": "03:24",
+        "paused": true,
+        "rate": "1",
+        "orders": [
+          36,
+          0,
+          38
+        ]
+      }
+    }
+  },
+  "losses": [],
+  "errors": [],
+  "cue": "Crew · Order acknowledged",
+  "passed": true
+}
