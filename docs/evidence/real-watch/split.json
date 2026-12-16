@@ -1,0 +1,2942 @@
+{
+  "smoke": false,
+  "width": 1440,
+  "height": 900,
+  "scale": 120,
+  "browser": "156.0.8078.79",
+  "sha256": "044654cb2bd7edc8cbf6a3a99a779f8f55ae4fe10d920635a1981fc165323bf8",
+  "started": "2026-12-16T18:42:21.295Z",
+  "activeMs": 7201756.718294,
+  "samples": [
+    {
+      "activeMs": 30015,
+      "time": 30,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2641 m\nWithin 400 m · 14:30 left",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 60391,
+      "time": 60,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2627 m\nWithin 400 m · 14:00 left",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 90427,
+      "time": 90,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2613 m\nWithin 400 m · 13:30 left",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 120460,
+      "time": 120,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2599 m\nWithin 400 m · 13:00 left",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 150476,
+      "time": 150,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2586 m\nWithin 400 m · 12:30 left",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 180487,
+      "time": 180,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2572 m\nWithin 400 m · 12:00 left",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 210556,
+      "time": 210,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2558 m\nWithin 400 m · 11:30 left",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 240637,
+      "time": 240,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2544 m\nWithin 400 m · 11:00 left",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 270677,
+      "time": 270,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2530 m\nWithin 400 m · 10:30 left",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 300723,
+      "time": 300,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2516 m\nWithin 400 m · 10:00 left",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 330765,
+      "time": 330,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2503 m\nWithin 400 m · 09:30 left",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 360774,
+      "time": 360,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2489 m\nWithin 400 m · 09:00 left",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 390817,
+      "time": 390,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2475 m\nWithin 400 m · 08:30 left",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 420848,
+      "time": 420,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2461 m\nWithin 400 m · 08:00 left",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 450886,
+      "time": 450,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2447 m\nWithin 400 m · 07:30 left",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 480919,
+      "time": 480,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2434 m\nWithin 400 m · 07:00 left",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 510955,
+      "time": 510,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2420 m\nWithin 400 m · 06:30 left",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 540967,
+      "time": 540,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2406 m\nWithin 400 m · 06:00 left",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 570979,
+      "time": 570,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2392 m\nWithin 400 m · 05:30 left",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 601020,
+      "time": 601,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2378 m\nWithin 400 m · 04:59 left",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 631048,
+      "time": 631,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2364 m\nWithin 400 m · 04:29 left",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 661059,
+      "time": 661,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2351 m\nWithin 400 m · 03:59 left",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 691102,
+      "time": 691,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2337 m\nWithin 400 m · 03:29 left",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 721124,
+      "time": 721,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2323 m\nWithin 400 m · 02:59 left",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 751157,
+      "time": 751,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2309 m\nWithin 400 m · 02:29 left",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 781188,
+      "time": 781,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2296 m\nWithin 400 m · 01:59 left",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 811218,
+      "time": 811,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2282 m\nWithin 400 m · 01:29 left",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 841233,
+      "time": 841,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2268 m\nWithin 400 m · 00:59 left",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 871266,
+      "time": 871,
+      "paused": false,
+      "rate": 1,
+      "task": "Reach Morrow · 2255 m\nWithin 400 m · 00:29 left",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 901297,
+      "time": 901,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 931315,
+      "time": 931,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 961347,
+      "time": 961,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 991380,
+      "time": 991,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1021393,
+      "time": 1021,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1051424,
+      "time": 1051,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1081447,
+      "time": 1081,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1111479,
+      "time": 1111,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1141491,
+      "time": 1141,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1171527,
+      "time": 1171,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1201561,
+      "time": 1201,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1231593,
+      "time": 1231,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1261624,
+      "time": 1261,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1291653,
+      "time": 1291,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1321688,
+      "time": 1321,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1351735,
+      "time": 1351,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1381769,
+      "time": 1381,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1411804,
+      "time": 1411,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1441835,
+      "time": 1441,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1471868,
+      "time": 1471,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1501904,
+      "time": 1502,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1531942,
+      "time": 1532,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1561955,
+      "time": 1562,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1591964,
+      "time": 1592,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1621996,
+      "time": 1622,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1652036,
+      "time": 1652,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1682080,
+      "time": 1682,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1712099,
+      "time": 1712,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1742127,
+      "time": 1742,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1772159,
+      "time": 1772,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1802177,
+      "time": 1802,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1832206,
+      "time": 1832,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1862235,
+      "time": 1862,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1892265,
+      "time": 1892,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1922297,
+      "time": 1922,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1952327,
+      "time": 1952,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 1982356,
+      "time": 1982,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2012386,
+      "time": 2012,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2042414,
+      "time": 2042,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2072424,
+      "time": 2072,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2102458,
+      "time": 2102,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2132488,
+      "time": 2132,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2162524,
+      "time": 2162,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2192557,
+      "time": 2192,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2222588,
+      "time": 2222,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2252603,
+      "time": 2252,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2282634,
+      "time": 2282,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2312644,
+      "time": 2312,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2342675,
+      "time": 2342,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2372708,
+      "time": 2372,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2402748,
+      "time": 2402,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2432786,
+      "time": 2432,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2462821,
+      "time": 2462,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2492840,
+      "time": 2492,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2522879,
+      "time": 2522,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2552904,
+      "time": 2553,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2582934,
+      "time": 2583,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2612966,
+      "time": 2613,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2643000,
+      "time": 2643,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2673037,
+      "time": 2673,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2703074,
+      "time": 2703,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2733113,
+      "time": 2733,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2763127,
+      "time": 2763,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2793162,
+      "time": 2793,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2823194,
+      "time": 2823,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2853230,
+      "time": 2853,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2883266,
+      "time": 2883,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2913296,
+      "time": 2913,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2943328,
+      "time": 2943,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 2973352,
+      "time": 2973,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3003388,
+      "time": 3003,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3033426,
+      "time": 3033,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3063458,
+      "time": 3063,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3093494,
+      "time": 3093,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3123529,
+      "time": 3123,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3153549,
+      "time": 3153,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3183581,
+      "time": 3183,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3213628,
+      "time": 3213,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3243654,
+      "time": 3243,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3273691,
+      "time": 3273,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3303722,
+      "time": 3303,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3333744,
+      "time": 3333,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3363781,
+      "time": 3363,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3393819,
+      "time": 3393,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3423853,
+      "time": 3423,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3453887,
+      "time": 3454,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3483915,
+      "time": 3484,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3513946,
+      "time": 3514,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3543976,
+      "time": 3544,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3574014,
+      "time": 3574,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3600053,
+      "time": 3600,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3630092,
+      "time": 3630,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3660117,
+      "time": 3660,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3690147,
+      "time": 3690,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3720181,
+      "time": 3720,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3750211,
+      "time": 3750,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3780246,
+      "time": 3780,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3810278,
+      "time": 3810,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3840314,
+      "time": 3840,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3870338,
+      "time": 3870,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3900371,
+      "time": 3900,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3930389,
+      "time": 3930,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3960422,
+      "time": 3960,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 3990456,
+      "time": 3990,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4020481,
+      "time": 4020,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4050516,
+      "time": 4050,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4080547,
+      "time": 4080,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4110578,
+      "time": 4110,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4140609,
+      "time": 4140,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4170630,
+      "time": 4170,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4200659,
+      "time": 4200,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4230689,
+      "time": 4230,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4260722,
+      "time": 4260,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4290756,
+      "time": 4290,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4320793,
+      "time": 4320,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4350826,
+      "time": 4350,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4380839,
+      "time": 4380,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4410867,
+      "time": 4410,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4440897,
+      "time": 4440,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4470927,
+      "time": 4470,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4500947,
+      "time": 4500,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4530978,
+      "time": 4530,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4560987,
+      "time": 4560,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4591018,
+      "time": 4590,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4621029,
+      "time": 4620,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4651063,
+      "time": 4651,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4681096,
+      "time": 4681,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4711126,
+      "time": 4711,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4741152,
+      "time": 4741,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4771176,
+      "time": 4771,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4801207,
+      "time": 4801,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4831222,
+      "time": 4831,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4861234,
+      "time": 4861,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4891270,
+      "time": 4891,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4921302,
+      "time": 4921,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4951308,
+      "time": 4951,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 4981321,
+      "time": 4981,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5011355,
+      "time": 5011,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5041389,
+      "time": 5041,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5071420,
+      "time": 5071,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5101446,
+      "time": 5101,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5131474,
+      "time": 5131,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5161507,
+      "time": 5161,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5191545,
+      "time": 5191,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5221585,
+      "time": 5221,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5251614,
+      "time": 5251,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5281650,
+      "time": 5281,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5311679,
+      "time": 5311,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5341694,
+      "time": 5341,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5371725,
+      "time": 5371,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5401807,
+      "time": 5401,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5431841,
+      "time": 5431,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5461879,
+      "time": 5461,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5491912,
+      "time": 5491,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5521944,
+      "time": 5521,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5551978,
+      "time": 5551,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5582009,
+      "time": 5581,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5612050,
+      "time": 5612,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5642082,
+      "time": 5642,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5672108,
+      "time": 5672,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5702140,
+      "time": 5702,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5732174,
+      "time": 5732,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5762206,
+      "time": 5762,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5792301,
+      "time": 5792,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5822330,
+      "time": 5822,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5852359,
+      "time": 5852,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5882375,
+      "time": 5882,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5912416,
+      "time": 5912,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5942449,
+      "time": 5942,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 5972469,
+      "time": 5972,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6002512,
+      "time": 6002,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6032564,
+      "time": 6032,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6062601,
+      "time": 6062,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6092643,
+      "time": 6092,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6122686,
+      "time": 6122,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6152763,
+      "time": 6152,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6182796,
+      "time": 6182,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6212816,
+      "time": 6212,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6242843,
+      "time": 6242,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6272875,
+      "time": 6272,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6302909,
+      "time": 6302,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6332926,
+      "time": 6332,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6362957,
+      "time": 6362,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6392991,
+      "time": 6392,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6423031,
+      "time": 6422,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6453080,
+      "time": 6453,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6483115,
+      "time": 6483,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6513149,
+      "time": 6513,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6543180,
+      "time": 6543,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6573212,
+      "time": 6573,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6603245,
+      "time": 6603,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6633258,
+      "time": 6633,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6663291,
+      "time": 6663,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6693327,
+      "time": 6693,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6723338,
+      "time": 6723,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6753361,
+      "time": 6753,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6783387,
+      "time": 6783,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6813419,
+      "time": 6813,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6843452,
+      "time": 6843,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6873484,
+      "time": 6873,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6903517,
+      "time": 6903,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6933529,
+      "time": 6933,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6963548,
+      "time": 6963,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 6993562,
+      "time": 6993,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 7023593,
+      "time": 7023,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 7053625,
+      "time": 7053,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 7083641,
+      "time": 7083,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 7113666,
+      "time": 7113,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 7143698,
+      "time": 7143,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 7173729,
+      "time": 7173,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    },
+    {
+      "activeMs": 7201756,
+      "time": 7201,
+      "paused": false,
+      "rate": 1,
+      "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+      "helm": [
+        36,
+        0,
+        38
+      ]
+    }
+  ],
+  "saves": [
+    {
+      "before": {
+        "time": 601,
+        "paused": true,
+        "rate": 1,
+        "task": "Reach Morrow · 2378 m\nWithin 400 m · 04:59 left",
+        "helm": [
+          36,
+          0,
+          38
+        ]
+      },
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Jamie Ellis\",\"mission\":\"ferry\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-18T06:10:01Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\"]},\"journal\":\"[103,7,601,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"speed\\\",0]],1572968514]\",\"check\":3163018315}",
+      "hint": "Commander Jamie Ellis · HMS Sable · Ferry request · 18 June 1984 at 06:10:01 UTC · East exit selected · Reach Morrow · 2378 m · Within 400 m · 04:59 left · Chart paused"
+    },
+    {
+      "before": {
+        "time": 3600,
+        "paused": true,
+        "rate": 1,
+        "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+        "helm": [
+          36,
+          0,
+          38
+        ]
+      },
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Jamie Ellis\",\"mission\":\"ferry\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-18T07:00:00Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\"]},\"journal\":\"[103,7,3600,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"speed\\\",0]],1998484240]\",\"check\":854868347}",
+      "hint": "Commander Jamie Ellis · HMS Sable · Ferry request · 18 June 1984 at 07:00:00 UTC · East exit selected · Lark covered Morrow · Chart paused"
+    },
+    {
+      "before": {
+        "time": 7201,
+        "paused": true,
+        "rate": 1,
+        "task": "Lark covered Morrow\nReturn via East exit · 12 s",
+        "helm": [
+          36,
+          0,
+          38
+        ]
+      },
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Jamie Ellis\",\"mission\":\"ferry\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-18T08:00:01Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\"]},\"journal\":\"[103,7,7201,[[0,\\\"ocean207-2\\\",0,\\\"manual\\\"],[0,\\\"speed\\\",0]],1646811565]\",\"check\":3243521314}",
+      "hint": "Commander Jamie Ellis · HMS Sable · Ferry request · 18 June 1984 at 08:00:01 UTC · East exit selected · Lark covered Morrow · Chart paused"
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "finished": "2026-12-16T20:42:35.259Z"
+}
