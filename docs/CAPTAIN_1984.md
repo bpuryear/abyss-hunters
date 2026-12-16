@@ -709,3 +709,18 @@ The two pier runs used 108° then 334°. The 3 min 11 s difference measures the 
 An independent Astra reader correctly identified the delivery condition and all three credit categories but had to consult the service record to identify the destination and assist category. [Revised Orders](evidence/pier-credit/orders.jpg) names both. A human discovery test remains open.
 
 Run `node --test captain-followup*.test.js captain-ledger.test.js` for chronology, repeated review, at-sea endings and older records. For the [six offline journeys](evidence/pier-credit/report.json), run `npm run build && npm run offline && OUT=/tmp/pier-credit node tools/recovery-followup.mjs`. Chromium uses a controlled clock at 1440×900 with 120% UI and 1920×1080 with 100% UI. The harness compares checkpoint hashes and checks that reopening the service record after reload leaves the port save unchanged.
+
+### Reid at the final radio watch
+
+After the 06:40 broadcast on 19 June, [Continue](evidence/reid-accord/1440-sea-1x-hint.jpg) and [Orders](evidence/reid-accord/1440-sea-1x-orders.jpg) show the expected Reykjavík statement time and countdown. Orders also names the delivery requirement while both cargoes are aboard. The outcome stays unknown until the statement.
+
+[Eight offline runs](evidence/reid-accord/report.json) started from the same recorder pickup at 06:09:50 and pier transfer at 06:12:48. The test forked the saved patrol there. One branch stopped and restored at 06:44:59. The other used guided return at 06:23:48 and restored the port radio watch at 06:44:55. This guided route differs from the manual detour measured above.
+
+| 19 June at 06:45 UTC | Completed assignments | West Pier assists | Free patrol assists |
+| --- | ---: | ---: | ---: |
+| [Still at sea](evidence/reid-accord/1920-sea-32x-ending.jpg) | 0 | 0 | 0 |
+| [Delivered at Faslane](evidence/reid-accord/1920-port-32x-ending.jpg) | 1 | 1 | 0 |
+
+At 1× and 32×, each branch recorded one Reykjavík ceasefire. Reopening the review after reload preserved the text and save bytes. Reproduce with `npm run build && npm run offline && RECOVERY=1 OUT=/tmp/reid-end node tools/captain-ending.mjs`. Chromium used a controlled clock at 1440×900 with 120% UI and 1920×1080 with 100% UI.
+
+An independent Astra reader identified the time, cargo and delivery condition from the laptop captures. They found the routes dense and were unsure whether 12 seconds meant the full hold or time remaining. Human comprehension remains untested. [Compare exits still shows the nominal 24-hour limit](https://github.com/bpuryear/abyss-hunters/issues/300).

@@ -1,5 +1,12 @@
-import {optionalSupplies,canTakeSupplies,mailSite,canTakeMail,reliefResponder,patrolArea,diversionAt,reopenAt,morningTime,ceasefireAt,canVolunteer,surveyWindowOpen,volunteerFrom,eastReserved,surveySeconds,morrowSchedule,westReserved,westEnd} from './captain-calendar.js'
+import {utc,optionalSupplies,canTakeSupplies,mailSite,canTakeMail,reliefResponder,patrolArea,diversionAt,reopenAt,morningTime,ceasefireAt,canVolunteer,surveyWindowOpen,volunteerFrom,eastReserved,surveySeconds,morrowSchedule,westReserved,westEnd} from './captain-calendar.js'
 import {clock} from './operations.js'
+
+const talksAt=ceasefireAt-300
+export function statementNotice(s){
+  const t=morningTime(s)
+  if(s.battle.career.legacy||t<talksAt||t>=ceasefireAt)return ''
+  return 'Reykjavík statement expected '+utc(ceasefireAt)+' UTC · '+clock(ceasefireAt-t)
+}
 
 // A captain can help on a free patrol. The responder depends on who
 // actually reached the passenger transfer, independent of the brief.
@@ -12,7 +19,7 @@ export function advanceCareer(s){
     if(t===diversionAt-120)return 'North Haven diversion. East exit closes 06:30–06:35 UTC. West remains available.'
     if(t===diversionAt)return 'Diverted traffic closed East exit. Wait until 06:35 UTC or use West.'
     if(t===reopenAt)return 'North Haven traffic clear. East exit reopened.'
-    if(t===2400)return 'Reykjavík talks resume. Joint statement expected at 06:45 UTC.'
+    if(t===talksAt)return 'Reykjavík talks resume. Joint statement expected at '+utc(ceasefireAt)+' UTC.'
   }
   if(!f){
     if(s.time===volunteerFrom&&canVolunteer(s))

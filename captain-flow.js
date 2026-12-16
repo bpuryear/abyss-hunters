@@ -2,7 +2,7 @@ import {reliefNews,atLinden,lindenSecond,inYardAtDeparture,ceasefireAt,missedDep
 import {yardSummary,ferryCredit,firstDuty,portUpdate,retrospective,serviceRecord,lossRecord} from './captain-review.js'
 import {loseCommand,restoreEarlier,newCaptain,loadCaptain,saveCaptain,settleCaptain,nextCaptain,endCaptain,stayCaptain,waitCaptain} from './captain-save.js'
 import {captainForm,patrolBoard,secondBoard} from './captain-ui.js'
-import {careerTask} from './captain-watch.js'
+import {careerTask,statementNotice} from './captain-watch.js'
 import {startCareerPatrol,approachCourses} from './captain-patrol.js'
 
 const assignment=c=>({ferry:'Ferry request',onward:'Island mail',replacement:'Pier supplies',recovery:'Recorder recovery',survey:'Weather survey'})[c.mission]??'Free patrol'
@@ -45,6 +45,8 @@ export function campaignHint({career,loss,ended,inPort,replay}){
   else if(task.startsWith(status+' · '))summary[2]=task
   else if(!resolved&&task!==status)watch.push(task)
   if(!deadline.startsWith('Return via '))watch.push(deadline)
+  const notice=statementNotice(state)
+  if(notice)watch.push(notice)
   watch.push('Chart paused')
   return summary.join(' · ')+'\n'+watch.join(' · ')
 }

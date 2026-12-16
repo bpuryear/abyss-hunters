@@ -6,6 +6,8 @@ import {chromium} from 'playwright-core'
 import {startCareerPatrol} from '../captain-patrol.js'
 import {newCaptain,nextCaptain,settleCaptain,loadCaptain,saveCaptain,captainKey} from '../captain-save.js'
 import {order,step} from '../sim.js'
+import {prepareDeparture} from '../captain-flow.js'
+import {record} from '../single-check.js'
 import {respond} from '../combat-watch.js'
 
 const out=process.env.OUT||'results/captain-ending',body=await readFile(process.env.BUILD||'dist/Abyss.html')
@@ -56,17 +58,61 @@ function fixtures(){
   return {sea,port,diversion:diversion.raw}
 }
 
-const checkpoints=fixtures()
+// RECOVERY=1 forks Reid's recorded port save after taking both cargoes.
+async function recoveryFixtures(){
+  const trace=JSON.parse(await readFile(new URL('../docs/evidence/recorder-recovery/reid.json',import.meta.url)))
+  let raw=trace.slots[trace.startSlot]
+  const store={getItem:()=>raw,setItem:(_,value)=>{raw=value}}
+  const career=nextCaptain(decode(raw).career,'recovery')
+  assert.equal(career.name,'Reid')
+  assert.equal(career.portReport.responder,'Lark')
+  const {state:s,inputs}=prepareDeparture(career,true)
+  function command(time,key,value){
+    while(!s.result&&s.time<time){step(s);respond(s)}
+    assert.equal(s.time,time)
+    assert.notEqual(order(s,key,value),false)
+    record(inputs,s,key,value)
+  }
+  command(576,'speed',0)
+  command(608,'heading',108)
+  command(608,'speed',9)
+  command(768,'takeSupplies')
+  assert.ok(saveCaptain(career,s,inputs,raw,store).ok)
+  const fork=raw
+  function branch(home){
+    raw=fork
+    const {state,inputs}=decode(raw).replay
+    const key=home?'guide':'speed',value=home?undefined:0
+    assert.notEqual(order(state,key,value),false)
+    record(inputs,state,key,value)
+    while(!state.result&&state.time<2699){step(state);respond(state)}
+    if(home){
+      assert.equal(state.result,'win')
+      assert.ok(settleCaptain(career,state,raw,store).ok)
+      assert.ok(decode(raw).inPort)
+    }else{
+      assert.ok(saveCaptain(career,state,inputs,raw,store).ok)
+      assert.equal(decode(raw).replay.state.time,2699)
+    }
+    return raw
+  }
+  return {sea:branch(false),port:branch(true)}
+}
+
+const recovery=process.env.RECOVERY==='1'
+const checkpoints=recovery?await recoveryFixtures():fixtures()
+const sizes=recovery?[{width:1440,height:900,scale:120},{width:1920,height:1080,scale:100}]:[viewport]
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
-const report={viewport,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),
+const report={...(recovery?{sizes}:{viewport}),browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),
   checkpoints,runs:[],errors:[],passed:false}
-async function play(location,rate){
-  const id=location+'-'+rate+'x',raw=checkpoints[location],run={id,location,rate}
+async function play(location,rate,{width,height,scale}=viewport){
+  const options=scale?[{name:'options',value:JSON.stringify({scale})}]:[]
+  const id=(recovery?width+'-':'')+location+'-'+rate+'x',raw=checkpoints[location],run={id,location,rate,width,height,scale}
   report.runs.push(run)
-  const p=await browser.newPage({viewport,offline:true,storageState:{cookies:[],origins:[
-    {origin:new URL(url).origin,localStorage:[{name:captainKey,value:raw}]}
+  const p=await browser.newPage({viewport:{width,height},offline:true,storageState:{cookies:[],origins:[
+    {origin:new URL(url).origin,localStorage:[...options,{name:captainKey,value:raw}]}
   ]}})
   p.on('pageerror',e=>report.errors.push(e.message))
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
@@ -86,15 +132,26 @@ async function play(location,rate){
     const text=run[stage]=await p.innerText('#panel[open]')
     console.log(id,stage,text)
     await shot(stage)
-    assert.match(text,/Sam Reid/)
+    assert.match(text,recovery?/Commander Reid/:/Sam Reid/)
     assert.match(text,/HMS Sable/)
     assert.match(text,/06:45/)
     assert.match(text,/Reykjavík/i)
     const entries=await p.locator('#captainReview .reviewLedger section').allInnerTexts()
     assert.equal(entries.length,2)
-    assert.match(entries[0],/18 June · Ferry request[\s\S]*06:07:31/)
-    assert.match(entries[1],/19 June · Island mail/)
-    assert.match(entries[1],location==='port'?/06:07:27[\s\S]*delivered/i:/missed the mail/i)
+    if(recovery){
+      const home=location==='port',credit=Number(home)
+      assert.match(entries[0],/passengers boarded Lark/)
+      assert.match(entries[1],/19 June · Recorder recovery[\s\S]*06:09:50 · Weather recorder aboard. 06:12:48 · West Pier supplies aboard/)
+      assert.match(entries[1],home?/Both delivered to Faslane. One assignment and one West Pier assist credited/:/Both still aboard at ceasefire. No delivery credited/)
+      assert.equal(text.includes('West Pier assist'),home)
+      const totals=await p.locator('#reviewTotals').evaluate(el=>({...el.dataset}))
+      assert.deepEqual(totals,{assigned:'1',completed:String(credit),assisted:'0',followups:String(credit)})
+      run.totals=totals
+    }else{
+      assert.match(entries[0],/18 June · Ferry request[\s\S]*06:07:31/)
+      assert.match(entries[1],/19 June · Island mail/)
+      assert.match(entries[1],location==='port'?/06:07:27[\s\S]*delivered/i:/missed the mail/i)
+    }
     assert.match(text,location==='port'?/2 patrols · 2 returns/:/2 patrols · 1 return/)
     assert.ok(await p.isVisible('#reviewHome:focus'))
     return text
@@ -103,6 +160,13 @@ async function play(location,rate){
     await p.clock.install({time:start})
     await p.goto(url)
     await p.clock.pauseAt(new Date(+start+60000))
+    if(recovery&&location==='sea'){
+      await p.focus('#continueCareer')
+      run.hint=await p.getAttribute('#continueCareer','data-hint')
+      await shot('hint')
+      assert.match(run.hint,/Recorder \+ supplies aboard/)
+      assert.match(run.hint,/06:45 UTC/)
+    }
     await enter('#continueCareer')
     assert.equal(await slot(),raw)
     if(location==='diversion'){
@@ -144,6 +208,15 @@ async function play(location,rate){
       await p.waitForSelector('#game.patrolShell #map:visible')
       assert.equal(await p.innerText('#clock'),'44:59')
       assert.ok(await p.isVisible('[data-act=pause].active'))
+      if(recovery){
+        await enter('#patrolTaskNow')
+        run.orders=await p.innerText('#patrolDesk[data-page=Orders]')
+        await shot('orders')
+        assert.match(run.orders,/06:45 UTC/)
+        assert.ok(!await p.isVisible('[data-act=takeSupplies]'))
+        await press('Escape')
+        assert.equal(await slot(),raw)
+      }
       if(rate===32)for(let i=0;i<5;i++)await press('t')
       assert.equal(await p.innerText('[data-act=rate]'),rate+'×')
       await shot('at-sea')
@@ -160,7 +233,8 @@ async function play(location,rate){
     assert.equal(c.ending.location,location)
     assert.equal(c.events.filter(e=>e==='ceasefire').length,1)
     assert.equal(c.events.filter(e=>e==='north-haven-diversion').length,1)
-    assert.equal(c.ending.collectedAt,location==='port'?447:null)
+    assert.equal(c.ending.collectedAt,recovery?590:location==='port'?447:null)
+    if(recovery)assert.equal(c.ending.suppliesAt,768)
     const earlier=decode(raw).career
     assert.deepEqual(c.portReport,earlier.portReport)
     assert.deepEqual(c.secondReport,earlier.secondReport)
@@ -168,7 +242,7 @@ async function play(location,rate){
     assert.equal(await slot(),settled)
     await resume(settled)
     assert.equal(await finish('restored'),text)
-    if(location==='sea'){
+    if(!recovery&&location==='sea'){
       assert.equal(await p.innerText('#patrolEvent2'),'View deadline')
       await enter('#patrolEvent2')
       run.deadline=await p.innerText('#eventFrame')
@@ -192,9 +266,9 @@ async function play(location,rate){
   }finally{await p.close()}
 }
 try{
-  await play('diversion',1)
-  for(const location of ['sea','port']){
-    for(const rate of [1,32])await play(location,rate)
+  if(!recovery)await play('diversion',1)
+  for(const size of sizes)for(const location of ['sea','port']){
+    for(const rate of [1,32])await play(location,rate,size)
     const [slow,fast]=report.runs.slice(-2)
     assert.deepEqual(slow.career,fast.career)
     assert.equal(slow.ending,fast.ending)
