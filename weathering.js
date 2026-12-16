@@ -108,7 +108,7 @@ export function weatherHull(model){
   const length={value:1}
   const materials=new Set()
   model.traverse(mesh=>{
-    if(!mesh.isMesh||mesh.userData.fabric)return
+    if(!mesh.isMesh||mesh.userData.fabric||mesh.userData.fitting)return
     if(!mesh.geometry.boundingBox)mesh.geometry.computeBoundingBox()
     const bounds=mesh.geometry.boundingBox
     length.value=Math.max(length.value,bounds.max.z-bounds.min.z)

@@ -2,7 +2,7 @@
 // approximate art scale, independent of the ship's national or wartime role.
 const hull=(model,name,nation,length,beam,kind='ship',year=1987,role=kind==='sub'?'Submarine':'Escort')=>({
   model,name,nation,length,beam,kind,year,role,shape:kind==='sub'?'sub':
-    ({Carrier:'carrier',Tender:'cargo',Oiler:'tanker','Landing ship':'cargo'})[role]??'escort'
+    ({Carrier:'carrier',Support:'cargo',Tender:'cargo',Oiler:'tanker','Landing ship':'cargo'})[role]??'escort'
 })
 export const waveTwo=[
   hull('nimitz','Nimitz','US',333,40.8,'ship',1987,'Carrier'),
@@ -31,6 +31,33 @@ export const waveTwo=[
   hull('brooke','Brooke','US',126.3,13.5,'ship',1987,'Escort'),
   hull('adams','Charles F. Adams','US',133.2,14.3,'ship',1987,'Escort'),
 ]
+export const waveThree=[
+  hull('permit','Permit','US',84.9,9.65,'sub',1987,'Submarine'),
+  hull('skipjack','Skipjack','US',76.8,9.65,'sub',1987,'Submarine'),
+  hull('franklin','Benjamin Franklin','US',129.5,10.1,'sub',1987,'Submarine'),
+  hull('lafayette','Lafayette','US',129.5,10.1,'sub',1987,'Submarine'),
+  hull('madison','James Madison','US',129.5,10.1,'sub',1987,'Submarine'),
+  hull('valiant','Valiant','UK',87,10.13,'sub',1987,'Submarine'),
+  hull('churchill','Churchill','UK',86.9,10.1,'sub',1987,'Submarine'),
+  hull('porpoise','Porpoise','UK',88.5,8.08,'sub',1987,'Submarine'),
+  hull('romeo','Romeo','USSR',76.6,6.7,'sub',1987,'Submarine'),
+  hull('whiskey','Whiskey','USSR',76,6.3,'sub',1987,'Submarine'),
+  hull('golf','Golf','USSR',98.4,8.2,'sub',1987,'Submarine'),
+  hull('delta3','Delta III','USSR',155,11.7,'sub',1987,'Submarine'),
+  hull('yankee','Yankee','USSR',132,11.6,'sub',1987,'Submarine'),
+  hull('charlie','Charlie I','USSR',94,9.9,'sub',1987,'Submarine'),
+  hull('echo2','Echo II','USSR',115.4,9.3,'sub',1987,'Submarine'),
+  hull('november','November','USSR',107.4,7.9,'sub',1987,'Submarine'),
+  hull('juliett','Juliett','USSR',85.9,9.7,'sub',1987,'Submarine'),
+  hull('sacramento','Sacramento','US',241.3,32.6,'ship',1987,'Support'),
+  hull('wichita','Wichita','US',200.9,29.3,'ship',1987,'Oiler'),
+  hull('mars','Mars','US',177,24.1,'ship',1987,'Support'),
+  hull('kilauea','Kilauea','US',171.9,24.7,'ship',1987,'Support'),
+  hull('spear','L. Y. Spear','US',196.3,25.9,'ship',1987,'Tender'),
+  hull('algol','Algol','US',288.4,32.3,'ship',1987,'Support'),
+  hull('rover','Rover','UK',140.6,19.2,'ship',1987,'Oiler'),
+  hull('olna','Ol (Olna)','UK',195.1,25.6,'ship',1987,'Oiler'),
+]
 export const navalRegister=[
   hull('losangeles','Los Angeles','US',110,10,'sub'),
   hull('sturgeon','Sturgeon','US',89,9.7,'sub'),
@@ -54,6 +81,7 @@ export const navalRegister=[
   hull('edenton','Edenton','US',86,15.2,'ship',1987,'Tug'),
 
   ...waveTwo,
+  ...waveThree,
   hull('u27','U-27','Austria-Hungary',37,4,'sub',1917),
   hull('eclass','E class','UK',55,7,'sub',1917),
   hull('huszar','Huszár','Austria-Hungary',68,6,'ship',1917,'Destroyer'),

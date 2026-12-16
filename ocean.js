@@ -31,7 +31,7 @@ import {floatPose,eyeWave,seaShader as swell} from './float.js'
 import {squall} from './squall.js'
 import {coastRange} from './horizon.js'
 import {regions,vesselFor} from './regions.js'
-import {navalModel,skySheen,pennantPin} from './models/naval.js'
+import {navalModel,skySheen,deckFocus,deckDistance} from './models/naval.js'
 import {historical} from './historical.js'
 import {shipEffects} from './ship-effects.js'
 import {installGrounding} from './grounding-hull.js'
@@ -913,8 +913,8 @@ export function createOcean(canvas){
      shader.uniforms.surfaceLevel=level
      shader.uniforms.rippleField=uniforms.noiseField
      shader.uniforms.hullFrame=uniforms.seaFrame
-     shader.vertexShader='varying vec3 localHull;\n'+shader.vertexShader.replace('#include <begin_vertex>',
-       '#include <begin_vertex>\n localHull=vec3((modelMatrix*vec4(position,1.)).xz,position.y).xzy;')
+     shader.vertexShader='varying vec3 localHull;\n'+shader.vertexShader.replace('#include <skinning_vertex>',
+       '#include <skinning_vertex>\n localHull=vec3((modelMatrix*vec4(transformed,1.)).xz,transformed.y).xzy;')
      shader.fragmentShader=`
        varying vec3 localHull;
        uniform float abyssClock,surfaceLevel;
@@ -1008,7 +1008,7 @@ export function createOcean(canvas){
  scene.add(snow)
  const detailPoint=new T.Vector3()
  let deckDetail=false
- const poses={detail:[1.95,.18,105],low:[2.18,.105,105],quarter:[2.18,.205,105],beam:[Math.PI/2,.04,122],bow:[2.82,-.11,95],overhead:[1.57,1.28,145]}
+ const poses={pennant:[1.95,.18,105],detail:[1.87,.295,105],low:[2.18,.105,105],quarter:[2.18,.205,105],beam:[Math.PI/2,.04,122],bow:[2.82,-.11,95],overhead:[1.57,1.28,145]}
  let sharedOrbit=false,autoElevation=false,lowOrbit=true
  let [a,e,r]=poses.low,az=a,el=e,rad=r,last,drag
  canvas.style.touchAction='none'
@@ -1166,12 +1166,12 @@ export function createOcean(canvas){
    displayed.surfacedTransit=!!(unit?.model&&unit.kind==='sub'&&focus?.depth===0)
    const ownLow=lowOrbit&&!focus&&bluewater&&!sharedOrbit
    const distance=ownLow?submergedOrbit(rad,depth):seaOrbit(rad,convoy)
-   const pin=deckDetail&&focus&&!group&&!inWake&&!sharedOrbit&&!focus.loss&&pennantPin(unit)
-   const orbit=pin?rad*.155:bluewater&&!sharedOrbit?Math.max(distance,(unit?.length??105)*.5+12):
+   const pin=deckDetail&&focus&&!group&&!inWake&&!sharedOrbit&&!focus.loss&&deckFocus(unit,deckDetail)
+   const orbit=pin?rad/105*deckDistance(unit,deckDetail):bluewater&&!sharedOrbit?Math.max(distance,(unit?.length??105)*.5+12):
      focus&&unit?.model&&!sharedOrbit?transitOrbit(unit.length,rad):
      b?.offshore&&focus&&focus.kind!=='site'&&!sharedOrbit?Math.max(125,rad*1.6):
      orbitDistance(unit?.length??105,focus?.kind==='site',sharedOrbit,rad)
-   const elevation=autoElevation&&depth-origin.y>8?-.055:el
+   const elevation=autoElevation&&depth-origin.y>8?-.055:el+(pin&&deckDistance(unit,deckDetail)<11?.13:0)
    baseElevation=elevation
    lastMotion=motion
    const viewRadius=orbit*motion.zoom*Math.max(1,1.62*h/Math.max(1,w-sidebar-chartWidth))
@@ -1187,7 +1187,8 @@ export function createOcean(canvas){
    camera.position.setFromSphericalCoords(viewRadius,inclination,side*az+yaw+focusAngle+motion.azimuth)
    camera.position.add(origin)
    if(pin){
-     detailPoint.set(pin[0],pin[1]-.2*pin[3],pin[2]+.45*pin[3]).applyAxisAngle(up,focusAngle)
+     const cloth=pin[3]??0
+     detailPoint.set(pin[0],pin[1]-.2*cloth,pin[2]+.45*cloth).applyAxisAngle(up,focusAngle)
      camera.position.add(detailPoint)
      detailPoint.add(origin)
    }else camera.position.y+=liftCamera
@@ -1561,7 +1562,7 @@ export function createOcean(canvas){
  const submergedPhotos={bow:[2.66,-.16,76],quarter:[2.34,.145,80],beam:[Math.PI/2,.04,85]}
  render.preset=(pose,submerged=false)=>{
    if(!Object.hasOwn(poses,pose))return
-   deckDetail=pose==='detail'
+   deckDetail=(pose==='detail'||pose==='pennant')&&pose
    lowOrbit=pose==='low'
    lastMotion=null
    autoElevation=false

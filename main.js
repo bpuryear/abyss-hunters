@@ -2021,9 +2021,11 @@ function boardPrompt(screen,opener,keep,html){
 function photoSubject(){
   $('subject').textContent=subjectName(s,focusId)
   const unit=focusId&&vesselFor(s.battle?.c,focusId)
-  const available=waveTwo.includes(unit)
+  const available=!!unit?.model
   $('detailAngle').hidden=!available
-  if(!available&&$('orbit').value==='detail')$('orbit').value='quarter'
+  $('pennantAngle').hidden=!waveTwo.includes(unit)
+  const preset=$('orbit').selectedOptions[0]
+  if(preset?.hidden)$('orbit').value='quarter'
 }
 function setPhoto(on,keep=false){
   if(on===photo||!external)return
