@@ -7,13 +7,14 @@ export const clock=n=>two(Math.floor(n/60))+':'+two(n%60)
 export const missionName=s=>s.single?'Single battle · '+regions[s.battle?.relief164??2].name:s.battle?.assigned?'Breakwater · '+s.battle.rival:s.battle?sectors[s.battle.index]+' Sound':s.operation?'Sound Passage':'Glass Tide'
 
 // All readable route information comes from the signed orders, never world.vessels.
-export function passageBrief(s){
+const passageDate='<div class="dispatch-line">NORTH ATLANTIC <span>18 OCT 1987</span></div>'
+export function passageBrief(s,inPort=false){
   const op=s.operation
   const pilot=op.prior.rescued
     ? 'Among the six you brought home was Runa’s pilot, Liv Eide. With her notes, each check takes 45 seconds.'
     : 'Runa’s recorder survived, but her pilot is unavailable. Allow one minute for each check.'
   const route=[{x:0,y:0,name:'Sable'},...op.gates]
-  return `<div class="dispatch"><div class="dispatch-line">NORTH ATLANTIC <span>18 OCT 1987</span></div>
+  return `<div class="dispatch">${inPort?'':passageDate}
     <p>Runa’s log shows the channel has shifted. The passenger ferry <em>Orla</em> is already at sea. Check both buoys before she arrives, then meet her in the channel.</p>
     <div class="route">${routeCard(route)}</div>
     <p>${pilot}</p>
@@ -21,16 +22,34 @@ export function passageBrief(s){
   </div>`
 }
 export function dockOrders(rush,yard){
-  function choice(s,description){
-    const op=s.operation
-    return `<button class="departure" data-act="${op.refit}">
-      <strong>${description}</strong>
-      <span>${s.hull<50?"Critical hull":s.hull<100?"Damaged hull":"Sound hull"} · ${s.repairs} repair${s.repairs===1?"":"s"}</span>
-      <span>West buoy by ${clock(op.gates[0].by)}</span>
-    </button>`
+  const cost=rush.operation.gates[0].by-yard.operation.gates[0].by
+  const hull=s=>{
+    const state=s.hull===100?'Sound':s.hull<50?'Critical':'Damaged'
+    const value=s.hull<0.01?'&lt;0.01':Math.floor(s.hull*100)/100
+    return `<b>${value}%</b><br>${state}`
   }
-  return passageBrief(rush)+`<div class="dispatch-line">DEPARTURE <span>Yard time costs 2 min</span></div>
-    <div class="departures">${choice(rush,"Sail now")}${choice(yard,"Refit in port")}</div>`
+  const row=(label,value)=>`<tr><th scope="row">${label}</th><td>${value(rush)}</td><td>${value(yard)}</td></tr>`
+  return `${passageDate}<div class="soundPort">
+    ${passageBrief(rush,true)}
+    <section aria-label="Departure options">
+      <table>
+        <caption>Port service</caption>
+        <thead><tr><th scope="col">Sable</th>
+          <th scope="col"><label><input type="radio" name="service" value="rush" checked>Leave now</label></th>
+          <th scope="col"><label><input type="radio" name="service" value="yard">Refit</label></th>
+        </tr></thead>
+        <tbody>
+          ${row('Hull',hull)}
+          ${row('Repair kits',s=>s.repairs)}
+          ${row('In port',s=>s===rush?'None':clock(cost))}
+          ${rush.operation.gates.map((gate,i)=>row(gate.name,s=>clock(s.operation.gates[i].by))).join('')}
+        </tbody>
+      </table>
+      <p>Finish each check before Orla reaches the buoy. Refit gives her a ${cost/60}-minute lead at both buoys.</p>
+      <p>Meet Orla before <b>${clock(rush.deadline)}</b> on either sailing.</p>
+      <button id="confirmService" data-act="rush">Sail now</button>
+    </section>
+  </div>`
 }
 export function gateOrders(s,remaining){
   const {hold,seconds,leg}=s.operation

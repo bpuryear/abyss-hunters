@@ -1673,11 +1673,18 @@ function newDeparture(sealed,mode=sealed?'ocean112':(s.battle.patrol204?'ocean20
   const seed=drawDeparture(sealed,s.battle.c.seed)
   actions.single(seed,!!(code%2),Math.floor(code/2),true,mode,helm)
 }
+panel.addEventListener('change',event=>{
+  if(!event.target.matches('.soundPort input[name=service]'))return
+  const confirm=$('confirmService')
+  confirm.dataset.act=event.target.value
+  confirm.textContent=event.target.value==='yard'?'Refit and sail':'Sail now'
+})
 function dock(){
   pending=s?.operation?{...s.operation.prior,result:'win'}:port
   if(!pending)return home()
   const body=dockOrders(nextPatrol(pending,'rush'),nextPatrol(pending,'yard'))
   showPage('soundPassage',body+(s?.result?button('home','Title screen'):''),s?.result?'':'Close')
+  focusBoard()
 }
 function timeSheet(b){
   if(!b.times)return ''

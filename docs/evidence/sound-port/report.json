@@ -1,0 +1,350 @@
+{
+  "baseline": false,
+  "sha256": "d9b79033a030f9318916d8d5018bcd0689d1f27f0f456b35e475e950bc0ab1cb",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "service": "rush",
+      "due": "14:19",
+      "scale": 100,
+      "stages": {
+        "open": {
+          "focus": "panelTitle",
+          "ring": true,
+          "title": "Sound Passage",
+          "radios": [
+            "rush",
+            "yard"
+          ],
+          "checked": [
+            "rush"
+          ],
+          "focusedRadio": null,
+          "confirm": "rush",
+          "actions": [
+            "rush"
+          ],
+          "text": "Sound Passage\nNORTH ATLANTIC\n18 OCT 1987\n\nRuna’s log shows the channel has shifted. The passenger ferry Orla is already at sea. Check both buoys before she arrives, then meet her in the channel.\n\nN\n2 km\n1\n2\n3\nROUTE INDEX\n1\nSable\n2\nWest buoy\n3\nEast buoy\n\nRuna’s recorder survived, but her pilot is unavailable. Allow one minute for each check.\n\nAt each buoy hold 8–12 kn at 15–25 m inside the circle. Allow 1.1 km to slow down. Stay at the same depth when you meet Orla.\n\nPort service\nSable\t\nLeave now\n\t\nRefit\n\nHull\t63.75%\nDamaged\t100%\nSound\nRepair kits\t1\t3\nIn port\tNone\t02:00\nWest buoy\t14:19\t12:19\nEast buoy\t29:06\t27:06\n\nFinish each check before Orla reaches the buoy. Refit gives her a 2-minute lead at both buoys.\n\nMeet Orla before 35:00 on either sailing.\n\nSail now\nClose"
+        },
+        "yard-choice": {
+          "focus": "INPUT",
+          "ring": true,
+          "title": "Sound Passage",
+          "radios": [
+            "rush",
+            "yard"
+          ],
+          "checked": [
+            "yard"
+          ],
+          "focusedRadio": "yard",
+          "confirm": "yard",
+          "actions": [
+            "yard"
+          ],
+          "text": "Sound Passage\nNORTH ATLANTIC\n18 OCT 1987\n\nRuna’s log shows the channel has shifted. The passenger ferry Orla is already at sea. Check both buoys before she arrives, then meet her in the channel.\n\nN\n2 km\n1\n2\n3\nROUTE INDEX\n1\nSable\n2\nWest buoy\n3\nEast buoy\n\nRuna’s recorder survived, but her pilot is unavailable. Allow one minute for each check.\n\nAt each buoy hold 8–12 kn at 15–25 m inside the circle. Allow 1.1 km to slow down. Stay at the same depth when you meet Orla.\n\nPort service\nSable\t\nLeave now\n\t\nRefit\n\nHull\t63.75%\nDamaged\t100%\nSound\nRepair kits\t1\t3\nIn port\tNone\t02:00\nWest buoy\t14:19\t12:19\nEast buoy\t29:06\t27:06\n\nFinish each check before Orla reaches the buoy. Refit gives her a 2-minute lead at both buoys.\n\nMeet Orla before 35:00 on either sailing.\n\nRefit and sail\nClose"
+        },
+        "rush-choice": {
+          "focus": "INPUT",
+          "ring": true,
+          "title": "Sound Passage",
+          "radios": [
+            "rush",
+            "yard"
+          ],
+          "checked": [
+            "rush"
+          ],
+          "focusedRadio": "rush",
+          "confirm": "rush",
+          "actions": [
+            "rush"
+          ],
+          "text": "Sound Passage\nNORTH ATLANTIC\n18 OCT 1987\n\nRuna’s log shows the channel has shifted. The passenger ferry Orla is already at sea. Check both buoys before she arrives, then meet her in the channel.\n\nN\n2 km\n1\n2\n3\nROUTE INDEX\n1\nSable\n2\nWest buoy\n3\nEast buoy\n\nRuna’s recorder survived, but her pilot is unavailable. Allow one minute for each check.\n\nAt each buoy hold 8–12 kn at 15–25 m inside the circle. Allow 1.1 km to slow down. Stay at the same depth when you meet Orla.\n\nPort service\nSable\t\nLeave now\n\t\nRefit\n\nHull\t63.75%\nDamaged\t100%\nSound\nRepair kits\t1\t3\nIn port\tNone\t02:00\nWest buoy\t14:19\t12:19\nEast buoy\t29:06\t27:06\n\nFinish each check before Orla reaches the buoy. Refit gives her a 2-minute lead at both buoys.\n\nMeet Orla before 35:00 on either sailing.\n\nSail now\nClose"
+        },
+        "reopen": {
+          "focus": "panelTitle",
+          "ring": true,
+          "title": "Sound Passage",
+          "radios": [
+            "rush",
+            "yard"
+          ],
+          "checked": [
+            "rush"
+          ],
+          "focusedRadio": null,
+          "confirm": "rush",
+          "actions": [
+            "rush"
+          ],
+          "text": "Sound Passage\nNORTH ATLANTIC\n18 OCT 1987\n\nRuna’s log shows the channel has shifted. The passenger ferry Orla is already at sea. Check both buoys before she arrives, then meet her in the channel.\n\nN\n2 km\n1\n2\n3\nROUTE INDEX\n1\nSable\n2\nWest buoy\n3\nEast buoy\n\nRuna’s recorder survived, but her pilot is unavailable. Allow one minute for each check.\n\nAt each buoy hold 8–12 kn at 15–25 m inside the circle. Allow 1.1 km to slow down. Stay at the same depth when you meet Orla.\n\nPort service\nSable\t\nLeave now\n\t\nRefit\n\nHull\t63.75%\nDamaged\t100%\nSound\nRepair kits\t1\t3\nIn port\tNone\t02:00\nWest buoy\t14:19\t12:19\nEast buoy\t29:06\t27:06\n\nFinish each check before Orla reaches the buoy. Refit gives her a 2-minute lead at both buoys.\n\nMeet Orla before 35:00 on either sailing.\n\nSail now\nClose"
+        },
+        "selected": {
+          "focus": "INPUT",
+          "ring": true,
+          "title": "Sound Passage",
+          "radios": [
+            "rush",
+            "yard"
+          ],
+          "checked": [
+            "rush"
+          ],
+          "focusedRadio": "rush",
+          "confirm": "rush",
+          "actions": [
+            "rush"
+          ],
+          "text": "Sound Passage\nNORTH ATLANTIC\n18 OCT 1987\n\nRuna’s log shows the channel has shifted. The passenger ferry Orla is already at sea. Check both buoys before she arrives, then meet her in the channel.\n\nN\n2 km\n1\n2\n3\nROUTE INDEX\n1\nSable\n2\nWest buoy\n3\nEast buoy\n\nRuna’s recorder survived, but her pilot is unavailable. Allow one minute for each check.\n\nAt each buoy hold 8–12 kn at 15–25 m inside the circle. Allow 1.1 km to slow down. Stay at the same depth when you meet Orla.\n\nPort service\nSable\t\nLeave now\n\t\nRefit\n\nHull\t63.75%\nDamaged\t100%\nSound\nRepair kits\t1\t3\nIn port\tNone\t02:00\nWest buoy\t14:19\t12:19\nEast buoy\t29:06\t27:06\n\nFinish each check before Orla reaches the buoy. Refit gives her a 2-minute lead at both buoys.\n\nMeet Orla before 35:00 on either sailing.\n\nSail now\nClose"
+        }
+      },
+      "widths": [
+        {
+          "width": 960,
+          "height": 600,
+          "overflow": [
+            0,
+            0
+          ],
+          "misses": []
+        },
+        {
+          "width": 1024,
+          "height": 720,
+          "overflow": [
+            0,
+            0
+          ],
+          "misses": []
+        },
+        {
+          "width": 1080,
+          "height": 720,
+          "overflow": [
+            0,
+            0
+          ],
+          "misses": []
+        },
+        {
+          "width": 1152,
+          "height": 720,
+          "overflow": [
+            0,
+            0
+          ],
+          "misses": []
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "overflow": [
+            0,
+            0
+          ],
+          "misses": []
+        },
+        {
+          "width": 1440,
+          "height": 720,
+          "overflow": [
+            0,
+            0
+          ],
+          "misses": []
+        },
+        {
+          "width": 1920,
+          "height": 720,
+          "overflow": [
+            0,
+            0
+          ],
+          "misses": []
+        }
+      ],
+      "actual": {
+        "mission": "Sound Passage",
+        "clock": "00:00 / 35:00",
+        "schedule": "Orla arrives in 14:19",
+        "hull": "Damaged",
+        "repair": "Repair · 1 left",
+        "integrity": 63.75
+      }
+    },
+    {
+      "service": "yard",
+      "due": "12:19",
+      "scale": 120,
+      "stages": {
+        "open": {
+          "focus": "panelTitle",
+          "ring": true,
+          "title": "Sound Passage",
+          "radios": [
+            "rush",
+            "yard"
+          ],
+          "checked": [
+            "rush"
+          ],
+          "focusedRadio": null,
+          "confirm": "rush",
+          "actions": [
+            "rush"
+          ],
+          "text": "Sound Passage\nNORTH ATLANTIC\n18 OCT 1987\n\nRuna’s log shows the channel has shifted. The passenger ferry Orla is already at sea. Check both buoys before she arrives, then meet her in the channel.\n\nN\n2 km\n1\n2\n3\nROUTE INDEX\n1\nSable\n2\nWest buoy\n3\nEast buoy\n\nRuna’s recorder survived, but her pilot is unavailable. Allow one minute for each check.\n\nAt each buoy hold 8–12 kn at 15–25 m inside the circle. Allow 1.1 km to slow down. Stay at the same depth when you meet Orla.\n\nPort service\nSable\t\nLeave now\n\t\nRefit\n\nHull\t63.75%\nDamaged\t100%\nSound\nRepair kits\t1\t3\nIn port\tNone\t02:00\nWest buoy\t14:19\t12:19\nEast buoy\t29:06\t27:06\n\nFinish each check before Orla reaches the buoy. Refit gives her a 2-minute lead at both buoys.\n\nMeet Orla before 35:00 on either sailing.\n\nSail now\nClose"
+        },
+        "yard-choice": {
+          "focus": "INPUT",
+          "ring": true,
+          "title": "Sound Passage",
+          "radios": [
+            "rush",
+            "yard"
+          ],
+          "checked": [
+            "yard"
+          ],
+          "focusedRadio": "yard",
+          "confirm": "yard",
+          "actions": [
+            "yard"
+          ],
+          "text": "Sound Passage\nNORTH ATLANTIC\n18 OCT 1987\n\nRuna’s log shows the channel has shifted. The passenger ferry Orla is already at sea. Check both buoys before she arrives, then meet her in the channel.\n\nN\n2 km\n1\n2\n3\nROUTE INDEX\n1\nSable\n2\nWest buoy\n3\nEast buoy\n\nRuna’s recorder survived, but her pilot is unavailable. Allow one minute for each check.\n\nAt each buoy hold 8–12 kn at 15–25 m inside the circle. Allow 1.1 km to slow down. Stay at the same depth when you meet Orla.\n\nPort service\nSable\t\nLeave now\n\t\nRefit\n\nHull\t63.75%\nDamaged\t100%\nSound\nRepair kits\t1\t3\nIn port\tNone\t02:00\nWest buoy\t14:19\t12:19\nEast buoy\t29:06\t27:06\n\nFinish each check before Orla reaches the buoy. Refit gives her a 2-minute lead at both buoys.\n\nMeet Orla before 35:00 on either sailing.\n\nRefit and sail\nClose"
+        },
+        "rush-choice": {
+          "focus": "INPUT",
+          "ring": true,
+          "title": "Sound Passage",
+          "radios": [
+            "rush",
+            "yard"
+          ],
+          "checked": [
+            "rush"
+          ],
+          "focusedRadio": "rush",
+          "confirm": "rush",
+          "actions": [
+            "rush"
+          ],
+          "text": "Sound Passage\nNORTH ATLANTIC\n18 OCT 1987\n\nRuna’s log shows the channel has shifted. The passenger ferry Orla is already at sea. Check both buoys before she arrives, then meet her in the channel.\n\nN\n2 km\n1\n2\n3\nROUTE INDEX\n1\nSable\n2\nWest buoy\n3\nEast buoy\n\nRuna’s recorder survived, but her pilot is unavailable. Allow one minute for each check.\n\nAt each buoy hold 8–12 kn at 15–25 m inside the circle. Allow 1.1 km to slow down. Stay at the same depth when you meet Orla.\n\nPort service\nSable\t\nLeave now\n\t\nRefit\n\nHull\t63.75%\nDamaged\t100%\nSound\nRepair kits\t1\t3\nIn port\tNone\t02:00\nWest buoy\t14:19\t12:19\nEast buoy\t29:06\t27:06\n\nFinish each check before Orla reaches the buoy. Refit gives her a 2-minute lead at both buoys.\n\nMeet Orla before 35:00 on either sailing.\n\nSail now\nClose"
+        },
+        "reopen": {
+          "focus": "panelTitle",
+          "ring": true,
+          "title": "Sound Passage",
+          "radios": [
+            "rush",
+            "yard"
+          ],
+          "checked": [
+            "rush"
+          ],
+          "focusedRadio": null,
+          "confirm": "rush",
+          "actions": [
+            "rush"
+          ],
+          "text": "Sound Passage\nNORTH ATLANTIC\n18 OCT 1987\n\nRuna’s log shows the channel has shifted. The passenger ferry Orla is already at sea. Check both buoys before she arrives, then meet her in the channel.\n\nN\n2 km\n1\n2\n3\nROUTE INDEX\n1\nSable\n2\nWest buoy\n3\nEast buoy\n\nRuna’s recorder survived, but her pilot is unavailable. Allow one minute for each check.\n\nAt each buoy hold 8–12 kn at 15–25 m inside the circle. Allow 1.1 km to slow down. Stay at the same depth when you meet Orla.\n\nPort service\nSable\t\nLeave now\n\t\nRefit\n\nHull\t63.75%\nDamaged\t100%\nSound\nRepair kits\t1\t3\nIn port\tNone\t02:00\nWest buoy\t14:19\t12:19\nEast buoy\t29:06\t27:06\n\nFinish each check before Orla reaches the buoy. Refit gives her a 2-minute lead at both buoys.\n\nMeet Orla before 35:00 on either sailing.\n\nSail now\nClose"
+        },
+        "selected": {
+          "focus": "INPUT",
+          "ring": true,
+          "title": "Sound Passage",
+          "radios": [
+            "rush",
+            "yard"
+          ],
+          "checked": [
+            "yard"
+          ],
+          "focusedRadio": "yard",
+          "confirm": "yard",
+          "actions": [
+            "yard"
+          ],
+          "text": "Sound Passage\nNORTH ATLANTIC\n18 OCT 1987\n\nRuna’s log shows the channel has shifted. The passenger ferry Orla is already at sea. Check both buoys before she arrives, then meet her in the channel.\n\nN\n2 km\n1\n2\n3\nROUTE INDEX\n1\nSable\n2\nWest buoy\n3\nEast buoy\n\nRuna’s recorder survived, but her pilot is unavailable. Allow one minute for each check.\n\nAt each buoy hold 8–12 kn at 15–25 m inside the circle. Allow 1.1 km to slow down. Stay at the same depth when you meet Orla.\n\nPort service\nSable\t\nLeave now\n\t\nRefit\n\nHull\t63.75%\nDamaged\t100%\nSound\nRepair kits\t1\t3\nIn port\tNone\t02:00\nWest buoy\t14:19\t12:19\nEast buoy\t29:06\t27:06\n\nFinish each check before Orla reaches the buoy. Refit gives her a 2-minute lead at both buoys.\n\nMeet Orla before 35:00 on either sailing.\n\nRefit and sail\nClose"
+        }
+      },
+      "widths": [
+        {
+          "width": 960,
+          "height": 600,
+          "overflow": [
+            0,
+            0
+          ],
+          "misses": []
+        },
+        {
+          "width": 1024,
+          "height": 720,
+          "overflow": [
+            0,
+            0
+          ],
+          "misses": []
+        },
+        {
+          "width": 1080,
+          "height": 720,
+          "overflow": [
+            0,
+            0
+          ],
+          "misses": []
+        },
+        {
+          "width": 1152,
+          "height": 720,
+          "overflow": [
+            0,
+            0
+          ],
+          "misses": []
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "overflow": [
+            0,
+            0
+          ],
+          "misses": []
+        },
+        {
+          "width": 1440,
+          "height": 720,
+          "overflow": [
+            0,
+            0
+          ],
+          "misses": []
+        },
+        {
+          "width": 1920,
+          "height": 720,
+          "overflow": [
+            0,
+            0
+          ],
+          "misses": []
+        }
+      ],
+      "actual": {
+        "mission": "Sound Passage",
+        "clock": "00:00 / 35:00",
+        "schedule": "Orla arrives in 12:19",
+        "hull": "Sound",
+        "repair": "Repair · 3 left",
+        "integrity": 100
+      }
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "passed": true
+}
