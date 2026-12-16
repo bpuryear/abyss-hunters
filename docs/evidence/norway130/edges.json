@@ -1,0 +1,79 @@
+{
+  "sha256": "fd627103c0fbb054d7c89845e45d3031175c2e11619da492a88f5510c78671f8",
+  "baseline": false,
+  "frames": [
+    {
+      "name": "Iowa",
+      "seed": 5,
+      "pose": "quarter",
+      "measured": 270,
+      "frame": 5,
+      "left": 341.5073732138813,
+      "right": 145.72857546499424
+    },
+    {
+      "name": "Iowa",
+      "seed": 5,
+      "pose": "beam",
+      "measured": 270,
+      "frame": 6,
+      "left": 236.1420646794909,
+      "right": 292.09771227882874
+    },
+    {
+      "name": "Invincible",
+      "seed": 4,
+      "pose": "quarter",
+      "measured": 210,
+      "frame": 5,
+      "left": 323.81826229880915,
+      "right": 139.20560022965282
+    },
+    {
+      "name": "Invincible",
+      "seed": 4,
+      "pose": "beam",
+      "measured": 210,
+      "frame": 6,
+      "left": 221.53107277407275,
+      "right": 289.0142731035486
+    },
+    {
+      "name": "Nimitz",
+      "seed": 4,
+      "pose": "quarter",
+      "measured": 333.12567138671875,
+      "frame": 5,
+      "left": 385.3984721142125,
+      "right": 244.88916626454173
+    },
+    {
+      "name": "Nimitz",
+      "seed": 4,
+      "pose": "beam",
+      "measured": 333.12567138671875,
+      "frame": 6,
+      "left": 310.8762003963011,
+      "right": 341.1623766569303
+    },
+    {
+      "name": "Krivak I",
+      "seed": 4,
+      "pose": "quarter",
+      "measured": 123.06062316894531,
+      "frame": 5,
+      "left": 407.45739771436996,
+      "right": 358.79616221308845
+    },
+    {
+      "name": "Krivak I",
+      "seed": 4,
+      "pose": "beam",
+      "measured": 123.06062316894531,
+      "frame": 6,
+      "left": 346.9793627857529,
+      "right": 424.6763768134984
+    }
+  ],
+  "errors": []
+}

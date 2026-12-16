@@ -7,6 +7,9 @@ varying vec3 yardNormal;
 uniform float yardLoss;
 uniform vec3 yardScars;
 uniform float yardLength;
+#ifdef DECK_FINISH
+uniform float yardDeck;
+#endif
 
 float yardHash(vec2 p){
   vec3 a=fract(p.xyx*vec3(.1031,.1030,.0973));
@@ -54,6 +57,11 @@ const paint=`
   #endif
   float stud=length(vec2(edge.x-.082,(fract(plate.y*8.)-.5)*.20875));
   float rivet=yardLine(stud,.026,pixel*.6)*nearSpecks;
+  #ifdef DECK_FINISH
+    // Keep the high-contrast joint grid off the glazing and pale paint.
+    seam*=.26+.34*coating;
+    rivet*=.55;
+  #endif
   float runoff=yardNoise(metal*vec2(5.2,.34));
   float rust=upright*smoothstep(.56,.9,runoff+.18*(coating-.5))*
              (.06+.24*mottling+.21*seam)*nearPlates;
@@ -72,6 +80,19 @@ const paint=`
     yPaint+=vec3(.006,.007,.006)*salt*(.3+.7*runoff);
   #else
     yPaint+=vec3(.047,.053,.045)*salt*(.3+.7*runoff);
+  #endif
+  #ifdef DECK_FINISH
+    // Broad bands of aged coating stay visible after the plate seams recede.
+    // Project the flanks vertically and the walkways along the deck.
+    float flank=yardNoise(yardPos.zy*vec2(.16,.21));
+    float topcoat=yardNoise(yardPos.zx*vec2(.12,.5));
+    float exposure=mix(topcoat,flank,upright)-.5;
+    float hullSide=upright*smoothstep(1.,5.,abs(yardPos.x));
+    float damp=1.-smoothstep(.25,4.2,yardPos.y+.7*(flank-.5));
+    float landing=1.-smoothstep(.2,1.6,abs(yardPos.y-yardDeck+.27));
+    float shade=hullSide*(.34*damp+.29*landing);
+    yPaint*=1.-shade+exposure*mix(.47,.32,upright)*(1.-smoothstep(.7,2.6,pixel));
+    yPaint=mix(yPaint,vec3(.055,.093,.10),hullSide*damp*.18);
   #endif
   float charred=0.;
   if(any(greaterThan(yardScars,vec3(0.)))){
@@ -120,6 +141,7 @@ export function weatherHull(model){
     model.userData.setDeckDamage?.(loss.value)
   }
   for(const mat of materials){
+    if(model.userData.deckFinish)mat.defines={...mat.defines,DECK_FINISH:1}
     if(model.userData.subFinish)mat.defines={...mat.defines,SUB_FINISH:1}
     const previous=mat.onBeforeCompile
     // Capture before wrapping. Three's default key is the hook source.
@@ -130,6 +152,7 @@ export function weatherHull(model){
       shader.uniforms.yardScars=scars
       shader.uniforms.yardLoss=loss
       shader.uniforms.yardLength=length
+      if(model.userData.deckFinish)shader.uniforms.yardDeck={value:model.userData.deckHeight}
       shader.vertexShader='varying vec3 yardPos;\nvarying vec3 yardNormal;\n'+
         shader.vertexShader.replace('#include <begin_vertex>',
           '#include <begin_vertex>\nyardPos=position;yardNormal=normal;')

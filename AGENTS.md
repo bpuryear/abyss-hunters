@@ -291,3 +291,5 @@ Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art owns `art/deck-views` on #272. [Review deck views](docs/DECK_VIEWS.md) at Full, Dim and Off in the viewer. Check rail and cable occlusion, return to Full, mobile and Compare. No changes to patrol cameras or gameplay.
 
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) and #3. Art owns `art/fleet-compat` on #275. Verify a clean dry run with main, matching hull and deck framing, Home and reload in both Coastal drill sizes, and unchanged campaign preview. Build retains integration and merge ownership.
+
+Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art owns `art/norway-returns` on #277. [Check the scheduled 1987 P5, P6 and C06 exteriors](docs/NORWAY_RETURNS.md) from #107 and #117 in Coastal drill 4 and 5, reload, Photo and an optional crossing. Preserve the 1944 roster, player rig and campaign. Build retains integration.
