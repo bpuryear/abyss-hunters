@@ -160,7 +160,12 @@ export function capitalBridge({block,pole,quad,tri,glazing},y){
       pole(steel,level(t-.15)[s>0?1:0],end,.105)
       const mid=[s*(w+.3),y+17+(h-y-17)*.42,t===1?-27.6:-31]
       pole(shadow,end,mid,.036)
-      pole(shadow,mid,[s*9,y+16.63,t===1?-28:-33],.036)
+      // Give the thin stays visible feet where they meet the bridge roof.
+      const x=s*9,base=y+16.63,d=t===1?-28:-33
+      const rim=[[x-.17,base,d-.2],[x-.17,base,d+.2],[x+.17,base,d+.2],[x+.17,base,d-.2]]
+      const toe=[x,base+.24,d]
+      for(let i=0;i<4;i++)tri(i%2?slate:0x987753,rim[i],rim[(i+1)%4],toe)
+      pole(shadow,mid,[x,base+.16,d],.036)
     }
   }
   return tip

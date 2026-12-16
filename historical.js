@@ -3,6 +3,8 @@ import * as T from 'three'
 import {drawMast,installMast} from './models/mast.js'
 import {norwegianSurface} from './models/norwegian-surface.js'
 import {capitalDeck} from './models/capital-deck.js'
+import {scheduledSite} from './models/scheduled-deck.js'
+import {fitDeckLights} from './models/lamps.js'
 
 // Original period impressions. Metres, -Z forward, +Y up. Bake a single
 // coloured mesh per hull so the number of fittings doesn't cost draw calls.
@@ -583,6 +585,12 @@ export function historical(unit,year,playerHull=false,flexible=false){
   if(mastRig)installMast(root,mastRig)
   if(surfaceRig){
     root.userData.flyPennant=surfaceRig(geo)
+    const site=scheduledSite(unit)
+    if(site){
+      const lights=fitDeckLights(root,null,site)
+      root.userData.detail=lights.detail
+      root.userData.animate=lights.sample
+    }
     root.userData.deckFinish=true
     root.userData.deckHeight=capital?8.4:carrier?14.6:4.6
   }

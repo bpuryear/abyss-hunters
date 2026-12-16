@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {yardNoise} from '../weathering.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {gunzipSync} from 'three/addons/libs/fflate.module.js'
 import {decode,unpack} from './packed.js'
@@ -100,7 +101,15 @@ function deckBounce(material,site,power){
         if(lampSweep.z>0. && deckSurface.w>.95){
           if(deckBase.w>0. && abs(deckSurface.y-deckBase.y)<.09){
             vec2 p=deckSurface.xz-deckBase.xz;
-            outgoingLight*=.55+.45*smoothstep(1.71,3.43,dot(p,p));
+            #ifdef DECK_FINISH
+              // Scuffed walkway and worn paint on the three close-up decks.
+              float radius=length(p);
+              float line=yardLine(abs(radius-1.68),.036,pixel)*nearSpecks;
+              outgoingLight=mix(outgoingLight,vec3(.57,.39,.135),line*(.025+.17*coating)*(1.-pit));
+              outgoingLight*=.28+.72*smoothstep(1.19,1.94,radius+.09*(coating-.5));
+            #else
+              outgoingLight*=.55+.45*smoothstep(1.71,3.43,dot(p,p));
+            #endif
           }
           if(abs(deckSurface.y-lampSite.y)<.09){
             vec2 delta=deckSurface.xz-lampSite.xz;
@@ -109,7 +118,11 @@ function deckBounce(material,site,power){
               float along=dot(delta,lampSweep.xy);
               float across2=max(0.,r2-along*along);
               float glow=exp(-1.45*across2-.37*(along-.72)*(along-.72));
-              outgoingLight*=.46+.54*smoothstep(.09,.61,r2);
+              #ifdef DECK_FINISH
+                outgoingLight*=.25+.75*smoothstep(.06,.8,r2);
+              #else
+                outgoingLight*=.46+.54*smoothstep(.09,.61,r2);
+              #endif
               outgoingLight+=vec3(.12,.078,.04)*lampPower*glow*smoothstep(-.22,.68,along);
             }
           }
@@ -120,8 +133,7 @@ function deckBounce(material,site,power){
   return sweep
 }
 
-export function installLamps(root,id,hull=root){
-  const site=anchors[id]
+export function installLamps(root,id,hull=root,site=anchors[id]){
   if(!site)return null
   const group=new T.Group()
   group.name='Deck lighting'
@@ -184,16 +196,30 @@ export function installLamps(root,id,hull=root){
     power.value=loss===2 ? 0 : loss===1 ? .24 : 1
     beam.visible=power.value>0
   }
+  if(site.weathered)material.defines={...material.defines,DECK_WEAR:1}
   material.onBeforeCompile=shader=>{
     shader.uniforms.lampPower=power
     // All four designs share a 32 cm glass radius. Use the rest position
     // before skinning so the glass follows both standalone and rigged heads.
-    const glass='varying vec2 glassUV;\n'
+    const glass='varying vec2 glassUV;\n#ifdef DECK_WEAR\nvarying vec3 enamel;\n#endif\n'
     shader.vertexShader=glass+shader.vertexShader.replace('#include <begin_vertex>',`
       #include <begin_vertex>
+      #ifdef DECK_WEAR
+        enamel=position;
+      #endif
       glassUV=vec2(position.x,(position.y-1.55)/.984808)/.32;
     `)
-    shader.fragmentShader=glass+'uniform float lampPower;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+    shader.fragmentShader=(site.weathered?yardNoise:'')+glass+'uniform float lampPower;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+      #ifdef DECK_WEAR
+        // Use rest coordinates so paint moves with each rotating part.
+        vec2 uvPaint=enamel.xz+enamel.y*vec2(.57,.81);
+        float grain=yardNoise(uvPaint*32.);
+        float salt=yardNoise(uvPaint*4.7);
+        float closePaint=1.-smoothstep(.012,.075,length(fwidth(uvPaint)));
+        float foot=1.-smoothstep(.0,.38,enamel.y);
+        outgoingLight*=1.-.32*foot+closePaint*(.23*(salt-.5)+.17*(grain-.5));
+        outgoingLight=mix(outgoingLight,vec3(.11,.082,.053),.37*smoothstep(.81,.95,grain)*closePaint);
+      #endif
       if(vColor.r>.96 && vColor.g>.78 && vColor.b<.64){
         float r2=dot(glassUV,glassUV);
         float rim=1.-smoothstep(.61,.99,r2);
@@ -228,4 +254,18 @@ export function installLamps(root,id,hull=root){
   sample(0)
   root.add(group)
   return {focus:[x,y+1.55,z],mountFocus,sample,setDamage,detail(near){group.visible=near;sweep.z=near?1:0},group}
+}
+
+// The scheduled exteriors and the optional fleet share the same lifecycle.
+// Keep the nested fitting draws out of hull paint and geometry accounting.
+export function fitDeckLights(root,id,site){
+  const hull=root.children[0]
+  const lamps=installLamps(hull,id,hull,site)
+  if(lamps){
+    root.userData.setDeckDamage=lamps.setDamage
+    hull.geometry.addEventListener('dispose',()=>lamps.group.traverse(o=>{
+      if(o.isMesh){o.geometry.dispose();o.material.dispose()}
+    }))
+  }
+  return lamps
 }

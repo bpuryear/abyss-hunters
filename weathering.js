@@ -1,4 +1,17 @@
 import {plumeOffsets} from './breach.js'
+export const yardNoise=`
+float yardHash(vec2 p){
+  vec3 a=fract(p.xyx*vec3(.1031,.1030,.0973));
+  a+=dot(a,a.yzx+33.33);
+  return fract((a.x+a.y)*a.z);
+}
+float yardNoise(vec2 p){
+  vec2 a=floor(p),f=fract(p);
+  f=f*f*(3.-2.*f);
+  return mix(mix(yardHash(a),yardHash(a+vec2(1.,0.)),f.x),
+             mix(yardHash(a+vec2(0.,1.)),yardHash(a+1.),f.x),f.y);
+}
+`
 // Plate layout and weathering use model metres, independent of camera and time.
 // Flat decks and end faces have their own projection so seams do not smear.
 export const yardHeader=`
@@ -11,17 +24,7 @@ uniform float yardLength;
 uniform float yardDeck;
 #endif
 
-float yardHash(vec2 p){
-  vec3 a=fract(p.xyx*vec3(.1031,.1030,.0973));
-  a+=dot(a,a.yzx+33.33);
-  return fract((a.x+a.y)*a.z);
-}
-float yardNoise(vec2 p){
-  vec2 a=floor(p),f=fract(p);
-  f=f*f*(3.-2.*f);
-  return mix(mix(yardHash(a),yardHash(a+vec2(1.,0.)),f.x),
-             mix(yardHash(a+vec2(0.,1.)),yardHash(a+1.),f.x),f.y);
-}
+${yardNoise}
 float yardLine(float x,float w,float aa){
   return 1.-smoothstep(max(0.,w-aa),w+aa,x);
 }

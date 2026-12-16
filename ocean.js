@@ -1311,9 +1311,9 @@ export function createOcean(canvas){
      }
      m.rotation.order='YXZ'
      m.rotation.y=(s.heading-c.heading)*Math.PI/180
-     if(naval){
+     if(m.userData.detail){
        m.userData.detail(pin&&focus===c||!eco&&m.position.distanceTo(camera.position)<650)
-       m.userData.animate?.(s.time+fraction)
+       m.userData.animate?.(s.time+(naval?fraction:poseFraction))
      }
      if(m.userData.flyPennant){
        const distance=camera.position.distanceTo(m.position)
