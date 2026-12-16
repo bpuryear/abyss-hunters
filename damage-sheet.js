@@ -12,7 +12,7 @@ import {holdClock} from './hold-clock.js'
 import {overflowPercent,closedAt,workrooms,suspended,chooseSupport,tickSupport,supportState} from './support.js'
 import {nextJobs,crewMargin} from './support-cost.js'
 import {diagram} from './diagram.js'
-import {full,waterLevel,waterReadout,modules,repairPlan,tickIntegrity,pumpLimit} from './integrity.js'
+import {waterFlow,full,waterLevel,waterReadout,modules,repairPlan,tickIntegrity,pumpLimit} from './integrity.js'
 import {advancePatch,patchOffer,patchSeconds,patchSpeed} from './patch.js'
 import {clock} from './operations.js'
 
@@ -327,8 +327,11 @@ function strainStrip(s){
     return `<div class="${percent>=75?'high':''}"><b>${bay.name}</b><i style="--wear:${percent}%"></i>${label} · strain ${wear>0&&!percent?'&lt;1':percent}%</div>`
   })
   const max=waterMax(b),limit=speedLimit(s)
+  const draining=b.own.water&&!waterReadout(b.own).leak&&!s.repairing&&!b.pumping&&!(b.support?.active>=0)
+  const dryAt=draining&&s.time+Math.ceil(b.own.water/-waterFlow(b.own))
+  const estimate=dryAt&&dryAt<=s.deadline?'Draining automatically · Dry ~'+clock(dryAt):''
   const note=max<28&&limit.cause!=='Water'?limit.cause+' max '+limit.max+' kn · Water cap '+max+' kn':
-    max<28?'Water limits speed to '+max+' kn. The limit eases as water drains.':'Full bars cause a leak, then failure. Residual strain survives repairs. Pressure strains Helm. Grounding strains the contact area.'
+    max<28?'Water limits speed to '+max+' kn. '+(estimate||'The limit eases as water drains.'):estimate||'Full bars cause a leak, then failure. Residual strain survives repairs. Pressure strains Helm. Grounding strains the contact area.'
   return `<div class="strainStrip">${bars.join('')}
     <small>${note}</small></div>`
 }

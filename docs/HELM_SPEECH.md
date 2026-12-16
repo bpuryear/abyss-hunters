@@ -16,7 +16,7 @@ The recordings contain the six ArrowRight and Escape utterances, in order. Speec
 
 - [Baseline](evidence/helm-speech/before.json) and [candidate](evidence/helm-speech/after.json) use the same journal. The three pairs of 1152×720 captures after ArrowRight matched byte for byte, so each pair shares one image. The browser harness directly focuses each starting button and sends Enter, ArrowRight, Escape, Tab. It checks that the stored journal stays intact and the reading group releases its temporary label on blur.
 - [Live keyboard checks](evidence/helm-speech/keyboard.json) cover Space after Escape, focus, rate and clock in chart and exterior on the build before the final singular-unit correction. These ran without Orca.
-- [Browser lock checks](evidence/helm-speech/locks.json) verify the disabled queued speed at 04:59 and the 23 knot order limited to 6 knots at 12:15. The older flood-play.mjs replay stops on its “Set 23 kn” text assertion because the compact helm says “Order 23 kn”. Its full drainage sequence remains unverified here. The independent critic also flagged “1 meters” and missing Tab coverage. Both have regression checks.
+- [Browser lock checks](evidence/helm-speech/locks.json) verify the disabled queued speed at 04:59 and the 23 knot order limited to 6 knots at 12:15. The older flood-play.mjs replay stops on its “Set 23 kn” text assertion because the compact helm says “Order 23 kn”. The [updated shell replay](FLOOD_RECOVERY.md#patrol-shell-replay-for-102) covers the full sequence. The independent critic also flagged “1 meters” and missing Tab coverage. Both have regression checks.
 
 ## Reproduce
 
