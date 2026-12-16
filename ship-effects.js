@@ -87,7 +87,12 @@ export function shipEffects(scene) {
     tint.setXYZW(count,r,g,b,alpha)
     count++
   }
-  return function update(model,unit,t,height,water,simTime){
+  update.reset=()=>{
+    marker=undefined
+    mesh.visible=false
+  }
+  return update
+  function update(model,unit,t,height,water,simTime){
     mesh.visible=false
     if(!model || !unit?.loss) {
       if(model) marker=undefined

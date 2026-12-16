@@ -1318,8 +1318,11 @@ export function createOcean(canvas){
      if(b?.clash&&c.id==='Iowa'){
        const geo=m.children[0].geometry
        m.userData.pose??=deckPose(geo)
-       m.userData.pose(s.time+fraction-(b.clash.poseAt??0),b.clash.side??0)
-       const age=s.time+fraction-b.clash.flash
+       // Events start on the published tick. A held pose samples its end
+       // until the next pair of snapshots is available for interpolation.
+       const displayedTime=s.time+poseFraction
+       m.userData.pose(displayedTime-(b.clash.poseAt??0),b.clash.side??0)
+       const age=displayedTime-b.clash.flash
        if(age>=0&&age<3){
          burst??=deckFlash(scene)
          burst(m,geo.userData.deckLights,age)
@@ -1567,6 +1570,7 @@ export function createOcean(canvas){
    target.set(0,0,0)
    foam(null,0,0)
    effects?.forEach(effect=>effect(null,null))
+   for(const update of fires.values())update.reset()
  }
  return render
 }
