@@ -11,9 +11,10 @@ const out=process.env.OUT||'results/orbit-touch',body=await readFile(process.env
 await mkdir(out,{recursive:true})
 const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
-const report={baseline,raw,browser:b.version(),sha256:createHash('sha256').update(body).digest('hex'),runs:[],losses:[],errors:[]}
+const viewport=process.argv.includes('--desktop')?{width:1920,height:1080}:{width:1440,height:900}
+const report={baseline,viewport,raw,browser:b.version(),sha256:createHash('sha256').update(body).digest('hex'),runs:[],losses:[],errors:[]}
 try{
-  const p=await b.newPage({viewport:{width:1152,height:720},hasTouch:true,storageState:{cookies:[],origins:[
+  const p=await b.newPage({viewport,hasTouch:true,storageState:{cookies:[],origins:[
     {origin:new URL(url).origin,localStorage:[{name:key,value:raw}]}
   ]}})
   p.on('pageerror',e=>report.errors.push(e.message))
@@ -38,7 +39,8 @@ try{
     console.log(stage,row.angle,row.moving,row.held)
     report.runs.push({stage,...row})
     if(stage!=='end')assert.equal(row.held,'Held')
-    assert.ok(row.paused&&row.time==='00:00')
+    assert.ok(row.paused)
+    assert.equal(row.time,stage==='photo-exit-before'?'00:00 / 120:00':'00:00')
     assert.deepEqual(row.orders,[37,10,39])
     assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),raw)
     if(['first','second','continued'].includes(stage))await p.screenshot({path:out+'/'+stage+'.jpg',quality:87})
@@ -94,6 +96,54 @@ try{
   await p.keyboard.press('Escape')
   const restored=await sample('restored')
   check(restored.angle===up.angle,'photo changed held view')
+  // Keep the mouse button down while the keyboard changes who owns the sea.
+  await p.evaluate(()=>{
+    document.querySelector('#sea').addEventListener('pointerdown',e=>{window.dragId=e.pointerId})
+  })
+  const ownsPointer=()=>p.evaluate(()=>document.querySelector('#sea').hasPointerCapture(window.dragId))
+  async function beginDrag(){
+    await p.mouse.move(420,360)
+    await p.mouse.down()
+    await p.mouse.move(490,360)
+    assert.ok(await ownsPointer())
+  }
+  for(const mode of ['photo','watch','chart','photo-exit']){
+    const prior=report.runs.at(-1).angle
+    if(mode==='photo-exit')await p.keyboard.press('p')
+    await beginDrag()
+    const before=await sample(mode+'-before')
+    if(mode!=='photo-exit')assert.ok(before.moving)
+    if(mode==='photo'){
+      await p.keyboard.press('p')
+      await p.selectOption('#orbit','bow')
+    }else if(mode==='watch'){
+      await p.keyboard.press('k')
+      await p.waitForSelector('#allLog:visible')
+    }else if(mode==='chart'){
+      await p.keyboard.press('v')
+      await p.waitForSelector('#game:not(.exterior) #map:visible')
+    }else await p.keyboard.press('Escape')
+    const captured=await ownsPointer()
+    check(!captured,mode+' kept capture')
+    await p.mouse.move(640,360)
+    if(mode==='photo'){
+      report.presetAfterMove=await p.inputValue('#orbit')
+      check(report.presetAfterMove==='bow','old drag cleared Bow')
+      await p.screenshot({path:out+'/bow.jpg',quality:87})
+    }
+    if(mode!=='photo-exit')await p.keyboard.press(mode==='chart'?'v':'Escape')
+    await p.waitForSelector('#game.exterior:not(.photo) #sea:visible')
+    await p.mouse.move(720,360)
+    const back=await sample(mode+'-back')
+    await p.mouse.up()
+    check(!back.moving,mode+' left drag active')
+    check(back.angle===(mode==='photo-exit'?prior:before.angle),mode+' turned held view')
+    if(mode==='watch')await p.screenshot({path:out+'/returned.jpg',quality:87})
+    await beginDrag()
+    const fresh=await sample(mode+'-fresh')
+    check(fresh.moving&&fresh.angle!==back.angle,mode+' blocked fresh drag')
+    await p.mouse.up()
+  }
   await p.keyboard.press('Shift+g')
   const end=await sample('end')
   assert.ok(!end.moving&&!end.held)

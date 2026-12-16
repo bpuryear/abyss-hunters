@@ -803,6 +803,7 @@ function view(useSea,keepPlot=false){
   if(switching&&!desk.followsView())desk.close(false)
   if(!keepPlot)plotting=false
   if(!useSea){
+    render?.cancelOrbit()
     if(seaRequest?.opening)last=performance.now()
     seaRequest=null
     leaveStation()
@@ -1017,6 +1018,7 @@ function show(title,html,back='Close',paper=false,screen='message'){
   }
   if(!panel.open){
     map.cancelDrag()
+    render?.cancelOrbit()
     panel.showModal()
   }
   placeCaption()
@@ -3492,6 +3494,7 @@ document.onvisibilitychange=()=>{
   adaptive.sample(performance.now(),false)
   if(!document.hidden)return
   map.cancelDrag()
+  render?.cancelOrbit()
   // The browser may stop animation frames before the next mix update.
   sound?.update(watchView(s),true,0)
   if(s&&!s.result){
