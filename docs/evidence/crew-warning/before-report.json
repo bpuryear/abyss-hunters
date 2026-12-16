@@ -1,0 +1,122 @@
+{
+  "baseline": true,
+  "sha256": "9edb6f16e4b28e8631f3f3ebfaf08f6148ccc4d8c1b7ef99764c1a2ee769871d",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 800,
+      "height": 600,
+      "scale": 120,
+      "late": false,
+      "chart": {
+        "hint": "PAUSED · Patch saved for a later breach",
+        "free": true,
+        "lines": 2,
+        "paused": true,
+        "clock": "03:03",
+        "crew": false,
+        "fits": true
+      },
+      "exterior": {
+        "hint": "PAUSED · Patch saved for a later breach",
+        "free": true,
+        "lines": 2,
+        "paused": true,
+        "clock": "03:03",
+        "crew": false,
+        "fits": true
+      },
+      "plot": "Click to set W1 · Drag to pan · Esc cancels",
+      "live": "Water 17% rising · Drive max 5 kn"
+    },
+    {
+      "width": 800,
+      "height": 600,
+      "scale": 120,
+      "late": true,
+      "chart": {
+        "hint": "PAUSED · Patch saved for a later breach",
+        "free": true,
+        "lines": 2,
+        "paused": true,
+        "clock": "03:14",
+        "crew": false,
+        "fits": true
+      },
+      "exterior": {
+        "hint": "PAUSED · Patch saved for a later breach",
+        "free": true,
+        "lines": 2,
+        "paused": true,
+        "clock": "03:14",
+        "crew": false,
+        "fits": true
+      },
+      "plot": "Click to set W1 · Drag to pan · Esc cancels",
+      "live": "Water 23% rising · Breach fatal"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "late": false,
+      "chart": {
+        "hint": "PAUSED · Patch saved for a later breach",
+        "free": true,
+        "lines": 1,
+        "paused": true,
+        "clock": "03:03",
+        "crew": false,
+        "fits": true
+      },
+      "exterior": {
+        "hint": "PAUSED · Patch saved for a later breach",
+        "free": true,
+        "lines": 1,
+        "paused": true,
+        "clock": "03:03",
+        "crew": false,
+        "fits": true
+      },
+      "plot": "Click to set W1 · Drag to pan · Esc cancels",
+      "live": "Water 17% rising · Drive max 5 kn"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "late": true,
+      "chart": {
+        "hint": "PAUSED · Patch saved for a later breach",
+        "free": true,
+        "lines": 1,
+        "paused": true,
+        "clock": "03:14",
+        "crew": false,
+        "fits": true
+      },
+      "exterior": {
+        "hint": "PAUSED · Patch saved for a later breach",
+        "free": true,
+        "lines": 1,
+        "paused": true,
+        "clock": "03:14",
+        "crew": false,
+        "fits": true
+      },
+      "plot": "Click to set W1 · Drag to pan · Esc cancels",
+      "live": "Water 23% rising · Breach fatal"
+    }
+  ],
+  "errors": [],
+  "losses": [
+    "800-early-chart",
+    "800-early-exterior",
+    "800-late-chart",
+    "800-late-exterior",
+    "1280-early-chart",
+    "1280-early-exterior",
+    "1280-late-chart",
+    "1280-late-exterior"
+  ]
+}
