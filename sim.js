@@ -537,15 +537,25 @@ function damage(s) {
   const rock=!s.battle?.pressure&&s.hazards.find(h=>range(h,s)<h.radius && s.depth>h.limit)
   const traffic=s.depth<15 && s.world.vessels.some(v=>v.kind==='ship' && range(s,v)<tugClearance)
   let warning=applyPressure(s),cost=0
+  // Record damage actually taken, independently of the current helm advice.
+  const pressure=s.hull<previous?(s.battle.pressure.grounded?'Grounding':'Pressure damage'):''
+  let impact=''
   if (rock) {
     warning=rock.name+' grounding. Rise to ' + rock.limit + ' m or shallower.'
+    impact='Grounding'
     cost=1
   } else if (traffic) {
     warning='Surface collision. Descend to 15 m or deeper.'
+    impact='Surface collision'
     cost=3
   } else if (exposed(s.depth,s.storm)) {
     if(!warning)warning=s.battle?.own.trim?'Storm damage. Depth control locked.':'Storm damage. Descend to 15 m or deeper.'
+    impact='Storm damage'
     cost=stormCost
+  }
+  if(s.battle){
+    if(pressure||impact)s.battle.hullDamage=pressure&&impact&&s.hull?pressure+' and '+impact.toLowerCase():pressure||impact
+    else if(s.battle.hullDamage)delete s.battle.hullDamage
   }
   if (warning!==s.damage) report(s,warning || hazardEnded(s.damage))
   s.damage=warning

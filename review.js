@@ -55,6 +55,7 @@ export function reviewFrame(s){
     ...(b.expiredAt?{expiredAt:b.expiredAt,returned:!!b.returned}:{}),
     ...(b.withdrawnAt!=null?{withdrawnAt:b.withdrawnAt,returned:!!b.returned}:{}),
     ...(b.duty?.handedAt?{handedAt:b.duty.handedAt,returned:!!b.duty.returned}:{}),
+    hull:s.hull,hullDamage:b.hullDamage,
     trend:water.trend,water:m.water&&!water.percent?'<1':water.percent,
     ...(b.lastOwn>=0&&m.rooms?{crew:{active:b.support.active,left:b.support.left,progress:b.support.progress.slice(),rooms:m.rooms.slice()}}:{}),
     patch:b.patch?.finished===s.time,repair:s.repairing,completed:b.support.progress.map((v,i)=>v>0&&supportState(s,i).done),
@@ -146,19 +147,20 @@ export function outcomeLine(s,frames){
   if(last.withdrawnAt!=null){
     const choice=(last.watchAt!=null?'Arrival watch':'Kelda assignment')+' abandoned at '+clock(last.withdrawnAt)+'. '
     if(last.returned)return choice+'Sable returned via '+last.gate+' at '+clock(last.time)+' after a '+last.hold+' s hold.'
-    if(!s.hull)return choice+'Sable was lost before returning.'
+    if(!s.hull)return choice+s.reason
     return choice+'Return window closed. '+last.gate+' · '+last.passage+'.'
   }
   if(duty?.handedAt){
     const assignment='Watch surrendered at '+clock(duty.handedAt)+'. '
     if(duty.returned)return assignment+'Sable returned via '+last.gate+' at '+clock(last.time)+' after a '+last.hold+' s hold.'
-    if(!s.hull)return assignment+(last.water===100?'Flooding overwhelmed Sable.':'Sable was lost before returning.')
+    if(!s.hull)return assignment+s.reason
     return assignment+'Return failed. '+last.gate+' · '+(last.passage==='Closed'?'closed':last.passage)+'.'
   }
   if(s.result==='win')return (last.watchAt!=null?'Kelda’s arrival recorded at '+clock(last.secure)+'. ':last.filedAt?'Diversion filed at '+clock(last.filedAt)+'. ':'Mission complete. ')+'Sable cleared '+last.gate+' after '+last.hold+' consecutive seconds.'
   if(!s.hull){
-    if(last.incident&&last.water===100)return 'A '+last.incident+' overwhelmed Sable. Water was at '+frames.at(-2).water+'% at '+clock(frames.at(-2).time)+'.'
-    return last.water===100?'Flooding overwhelmed Sable.':s.reason
+    if(s.battle.hullFailed)return s.reason
+    if(last.incident&&last.water===100&&frames.length>1)return 'A '+last.incident+' overwhelmed Sable. Water was at '+frames.at(-2).water+'% at '+clock(frames.at(-2).time)+'.'
+    return s.reason
   }
   if(last.dispatch&&!last.secure)return last.dispatch+' Distance '+last.stationRange+' m.'
   if(!last.secure&&last.watchAt!=null)return 'Arrival watch failed. Kelda did not deliver to East Quay. No withdrawal was ordered.'
@@ -285,6 +287,8 @@ export function bindReview(panel,frames,retry){
     if(!i)notes.push('Under way')
     if(f.expiredAt===f.time)notes.push('Assignment expired · Return optional')
     if(f.incident)notes.push(f.incident)
+    if(f.hullDamage&&f.hullDamage!==prev?.hullDamage)notes.push(f.hullDamage+' at '+f.depth+' m')
+    if(prev?.hull>=50&&f.hull<50&&f.hull>0)notes.push('Hull below 50%')
     if(f.dispatch)notes.push(f.dispatch)
     else if(!f.handedAt&&f.secure===f.time&&i)notes.push('Objective complete')
     // Orders are issued after sampling. Jump to the pre-order frame so
@@ -292,6 +296,7 @@ export function bindReview(panel,frames,retry){
     const following=frames[i+1]
     if(f.ferry&&f.ferry!==prev?.ferry)notes.push('Aster · '+f.ferry)
     if(f.cargo&&(f.cargo!==prev?.cargo||f.priority!==prev?.priority))notes.push('Kelda cargo · '+f.cargo+(f.cargo==='Waiting'&&f.priority?' for '+f.priority:''))
+    if(!f.repair&&following?.repair===59)notes.push('Repair ordered')
     const filing=following?.filedAt===f.time
     const jobs=crewNotes(prev,f,following)
     if(filing&&f.crew?.active>=0)notes.push(...jobs)
@@ -365,7 +370,7 @@ export function bindReview(panel,frames,retry){
     const f=frames[i]
     recordAt(f)
     const after=frames[i+1]
-    const beforeOrders=after?.watchAt===f.time||after?.filedAt===f.time||after?.withdrawnAt===f.time
+    const beforeOrders=(!f.repair&&after?.repair===59)||after?.watchAt===f.time||after?.filedAt===f.time||after?.withdrawnAt===f.time
     if(retry){
       const button=get('retryMoment')
       button.disabled=i===frames.length-1
@@ -377,7 +382,8 @@ export function bindReview(panel,frames,retry){
     get('reviewChart').innerHTML=coursePlot(frames,i)
     const loss=byIndex.get(i)
     const passage=loss?.route?loss.seconds+' s → 0 s':f.passage==='Locked'?(f.alternateExit?'Objective incomplete':'Hold locked'):f.passage
-    const fields=[(beforeOrders?'Before orders · ':f.cargo||f.withdrawnAt!=null?'Recorded · ':'Selected · ')+clock(f.time),f.depth+' m','Water '+f.water+'%'+(f.trend==='Dry'||f.trend==='Lost'?'':' · '+f.trend),f.status==='All clear'?'Hull clear':f.status,f.stationRange!=null&&(!f.secure||f.time<=f.secure)?f.stationRange+' m from start':f.gate+' · '+passage]
+    const hull=f.hull>0&&f.hull<100?'Hull '+(f.hull<1?'<1':Math.floor(f.hull))+'%':'Hull clear'
+    const fields=[(beforeOrders?'Before orders · ':f.cargo||f.withdrawnAt!=null?'Recorded · ':'Selected · ')+clock(f.time),f.depth+' m','Water '+f.water+'%'+(f.trend==='Dry'||f.trend==='Lost'?'':' · '+f.trend),f.status==='All clear'?hull:f.status,f.stationRange!=null&&(!f.secure||f.time<=f.secure)?f.stationRange+' m from start':f.gate+' · '+passage]
     get('reviewReadout').replaceChildren(...fields.map(value=>{
       const field=document.createElement('span')
       field.textContent=value
