@@ -68,7 +68,8 @@ try{
       await p.goto(url)
       await p.evaluate(()=>document.fonts.ready.then(()=>true))
       const before=await storage()
-      for(const sel of ['#newPatrol','#training','[data-act=dispatchDrill]','[data-act=pilotDesk]',
+      if(baseline&&!await p.isVisible('#training'))await p.locator('#newPatrol').press('Enter')
+      for(const sel of ['#training','[data-act=dispatchDrill]','[data-act=pilotDesk]',
         watch==='A'?'[data-act=pilotFirst]':'[data-act=pilotSecond]'])
         await p.locator(sel+':visible').press('Enter')
       if(!baseline)await p.locator('#pilotStart').press('Enter')

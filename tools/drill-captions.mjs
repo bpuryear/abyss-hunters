@@ -23,7 +23,8 @@ try{
     await p.clock.install({time:start})
     async function open(){
       await p.goto(url)
-      for(const sel of ['#newPatrol','#training','[data-act=crewDrill]'])await p.locator(sel).press('Enter')
+      if(baseline&&!await p.isVisible('#training'))await p.locator('#newPatrol').press('Enter')
+      for(const sel of ['#training','[data-act=crewDrill]'])await p.locator(sel).press('Enter')
       await p.waitForSelector('#damageSheet[data-ready=true]')
       if(!run.work)await p.clock.pauseAt(new Date(+start+120000))
       await press('Escape')

@@ -1,3 +1,4 @@
+import {careerTask} from './captain-watch.js'
 import {watchStart,watchEnd,bookingEnd,bookingIssue,watchIssue,closing} from './cargo.js'
 import {arrivalStatus} from './arrival-status.js'
 import {sealedHelm,waypointControls} from './helm-action.js'
@@ -89,9 +90,11 @@ export function patrolTask(s,objective='',command,projection){
     if(open&&lane?.closed&&inside(s))task=s.goal.name+' closed'
     if(hold)task='Hold '+s.goal.name+' · '+hold+'/'+s.goal.hold+' s'
   }
+  const career=b.career&&careerTask(s)
+  if(career)task=career.task
   const detail=convoy?.detail||((sealed||waypoints)&&open&&!hold&&!booking?s.goal.hold+' s hold':'')
   const decision=choosing?(s.time<60?'East or West at 01:00':'Orders · '+(review?'Keep East or switch West':'Book East or West')):''
-  const deadline=decision||dispatch?.deadline||join([station?command?.text:detail,active&&b.assignmentDue<s.deadline?assignment:
+  const deadline=career?.deadline||decision||dispatch?.deadline||join([station?command?.text:detail,active&&b.assignmentDue<s.deadline?assignment:
     expired&&left>60&&!short?'Optional return · '+s.goal.name:due('Patrol',s.deadline,s.time),booking])
 
   const work=[]
@@ -138,7 +141,9 @@ export function patrolTask(s,objective='',command,projection){
   const orders=[
     summary,
     command&&join([command.title,command.text]),
-    join([assignment,patrol]), drill?join(restrictions):restrictions.join('\n'),
+    career?career.deadline:join([assignment,patrol]), drill?join(restrictions):restrictions.join('\n'),
+    career&&(!b.career.ferry.responder?'Morrow · 06:15 UTC':b.career.ferry.responder==='Lark'?'Lark missed her sailing.':''),
+    career&&'Route times · elapsed from departure',
     ...routes, offer&&'Booking closes '+clock(offer.until),
     s.repairing&&(b.repairResume?'16 kn queued':'Stay stopped after repair'),
     expired&&'Returning via either exit gives no assignment credit.',

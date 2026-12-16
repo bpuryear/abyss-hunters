@@ -885,6 +885,16 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     }
     c.lineWidth=1
     circle(gx,gy,2,gold,gold)
+    const ferry=s.battle?.career?.ferry
+    if(ferry&&!ferry.responder){
+      const u=X(ferry.x),v=Y(ferry.y),r=ferry.radius*scale
+      circle(u,v,r,mint,'#82dfcf19')
+      circle(u,v,3,mint,mint)
+      if(layout){
+        reserve(u,v,Math.min(62,r)+4)
+        note(0,u,v,'MORROW · 06:15 UTC',small,mint,{gap:r+10,start:r})
+      }
+    }
     const goalY=gy-radius<54?gy+radius+22:gy-radius-13
     if(layout){
       reserve(gx,gy,Math.min(62,radius)+4)

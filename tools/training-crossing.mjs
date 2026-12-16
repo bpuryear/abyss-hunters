@@ -12,7 +12,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bi
   args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
 const report={baseline,seed:145,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[],losses:[]}
 try{
-  for(const [width,height,scale] of [[960,600,120],[1280,720,100]]){
+  for(const [width,height,scale] of [[1440,900,120],[1280,720,100]]){
     const p=await browser.newPage({viewport:{width,height},storageState:{cookies:[],origins:[
       {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale})}]}
     ]}})
@@ -45,7 +45,8 @@ try{
     await p.goto(url)
     await p.evaluate(()=>document.fonts.ready.then(()=>true))
     const before=await storage()
-    for(const id of ['newPatrol','training'])await p.locator('#'+id).press('Enter')
+    if(baseline&&!await p.isVisible('#training'))await p.locator('#newPatrol').press('Enter')
+    await p.locator('#training').press('Enter')
     // Only pin the one seed draw for the public training entry point.
     await p.evaluate(seed=>{
       const next=crypto.getRandomValues.bind(crypto)

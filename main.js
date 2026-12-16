@@ -1,3 +1,5 @@
+import './captain.css'
+import {captainFlow} from './captain-flow.js'
 import {readKeys,keyLabels} from './shortcuts.js'
 import {resumeBrief,replacementBrief,resumeLabels} from './resume-brief.js'
 import {distanceLabel,measureTool,travelTime} from './chart-measure.js'
@@ -211,6 +213,15 @@ function options(){
   return saved
 }
 function releaseModel(){cleanupModel?.();cleanupModel=null}
+const button=(a,t)=>`<button data-act="${a}">${t}</button>`
+const career=captainFlow(show,(state,journal,replay)=>{
+  inset=true
+  start(state,replay)
+  inputs=journal
+  paused=true
+  stopReason=''
+  refresh()
+},button,home)
 const menu=$('home').querySelector('nav')
 const quickStart=[1987,false,0,true,'ocean199-2']
 // Restarts and checkpoints must preserve the departure rules of the original voyage.
@@ -229,10 +240,11 @@ function titleChoices(page,focus){
   if(page==='saveChoices'&&!multiple)page='mainChoices'
   titlePage=page
   for(const group of menu.querySelectorAll('.titleChoices > div'))group.hidden=group.id!==page
+  $('careerChoices').hidden=page!=='mainChoices'
   $('chooseSave').hidden=!multiple
   if(page==='mainChoices'&&saves.length===1){
     $('saveChoices').hidden=false
-    if(saves[0]!==act('continueBattle')||titleSlot.state)saves[0].textContent='Continue'
+    if(saves[0]!==act('continueBattle')||titleSlot.state)saves[0].textContent='Continue patrol'
   }
   $('titleBack').hidden=page==='mainChoices'
   describeSaves()
@@ -273,7 +285,7 @@ function describeSaves(){
     ['tabSummary',act('resumeTab'),tab,saved,'This tab']
   ]){
     const recap=state&&resumeBrief(state,keys.pause,peer)
-    const single=button.textContent==='Continue'
+    const single=button.textContent==='Continue patrol'
     const text=state?[
       single&&source,recap?.lead,boatLocation(state),single&&clock(state.time)+' elapsed',
       clock(Math.max(0,state.deadline-state.time))+' left',recap?.status,
@@ -350,6 +362,7 @@ function home(){
   releaseModel()
   s=null;listening=false;listenFocus='mix';panel.close();$('game').hidden=true;$('home').hidden=false
   titlePage='mainChoices'
+  career.refresh()
   patrolSlot=loadPatrol().state
   act('resume').hidden=!patrolSlot
   act('resume').dataset.hint=olderThanTitle()?'Review the earlier save before resuming.':'Resume on the chart with the clock running.'
@@ -938,7 +951,7 @@ function start(state,restored=null){
   $('chartReading').hidden=true
   chartMember=null;focusId=null;selectedId=state.battle?.selected??null;s=state;paused=!!restored;rate=1;acc=0;meter.reset();adaptive.reset();last=performance.now()
   $('mission').textContent=s.single?regions[s.battle.relief164??2].name:missionName(s)
-  document.title='Project Abyss — '+missionName(s)
+  document.title='Project Abyss — '+(s.battle?.career?'HMS Sable · 1984':missionName(s))
   document.querySelector('aside').scrollTo(0,0)
   $('trackBody').hidden=false
   $('home').hidden=true;$('game').hidden=false;panel.close()
@@ -951,7 +964,7 @@ function start(state,restored=null){
     if(s===state&&paused&&!panel.open)refresh()
   })
 }
-const button=(a,t)=>`<button data-act="${a}">${t}</button>`
+
 // Screen identity stays stable when the heading changes or is translated.
 const cancelBack={label:'Cancel',focus:true},resumeBack={label:'Resume',focus:true}
 const pageTitles={
@@ -1305,7 +1318,7 @@ function refresh(){
   else act('formation').removeAttribute('aria-keyshortcuts')
   act('formation').textContent=formationOrigin?'Back to fixed view [R]':formation?'View '+subjectName(s,focusId):'View formation'
   $('weather').textContent=s.single?s.battle.weather:s.battle?.weather?(s.battle.weather==='Gale'?'Gale · outer return':s.battle.weather==='Calm'?'Calm · near return':'Settled seas'):s.storm>.7?'Heavy seas':'Moderate seas'
-  act('combat').hidden=!s.single||!!s.battle?.duty
+  act('combat').hidden=!s.single||!!s.battle?.duty||!!s.battle?.career
   act('combat').setAttribute('aria-pressed',station)
   const job=s.battle?.watchJob
   act('combat').textContent=job&&job!=='hold'?'Combat · '+job:'Combat [C]'
@@ -1328,9 +1341,9 @@ function refresh(){
   }
   act('damage').classList.toggle('leaking',!!s.single&&condition(s.battle.own).flooding)
   const timer=$('clock')
-  timer.textContent=clock(s.time)+' / '+clock(s.deadline)
+  timer.textContent=s.battle?.career?clock(s.time):clock(s.time)+' / '+clock(s.deadline)
   timer.classList.toggle('patrolClock',!!s.battle?.patrol204)
-  if(s.battle?.patrol204){
+  if(s.battle?.patrol204&&!s.battle.career){
     timer.title='Elapsed game time / Patrol limit'
     timer.setAttribute('aria-label','Elapsed '+clock(s.time)+', patrol limit '+clock(s.deadline))
   }else{
@@ -1832,6 +1845,7 @@ function departure(state=s,journal=inputs){
   return prefix+(state.battle.kelda145?'Broken convoy · Kelda · ':state.battle.ocean110?'Open ocean · ':state.battle.civilianCrossing?(state.battle.variableConvoy?'Convoy crossing · ':'Convoy crossing (classic) · '):state.battle.bluewater?'Open ocean · ':'')+(code%2?'West exit':'East exit')+' · '+watches[Math.floor(code/2)].name+(helm?' · '+helm+' helm':'')
 }
 function summary(){
+  if(s.battle?.career)return career.result(s)
   const won=s.result==='win'
   if(s.single){
     const b=s.battle
@@ -2197,6 +2211,11 @@ function battleBriefLabel(state){
   return eventReadout(state).cargo?'Kelda orders [W]':'Kelda orders'
 }
 function singleOrders(){
+  if(s.battle.career){
+    const f=s.battle.career.ferry
+    const task=f.responder==='Sable'?'Passengers aboard.':f.responder==='Lark'?'Lark covered the ferry.':f.responder?'No relief available.':'Morrow needs help at Linden Roads. Enter the marked 400 m circle within the first 15 minutes, by 06:15 UTC. Lark may respond if you miss the transfer.'
+    return career.record(s)+'<p>'+task+'</p><p>Continue exploring or return by holding inside the gold circle at '+s.goal.name+' for '+s.goal.hold+' uninterrupted seconds. Traffic resets the hold.</p>'
+  }
   if(s.battle.reports166){
     const b=s.battle,offer=exitOffer(s),shortcut=exitShortcut()
     const terms=b.exitBooking?b.traffic[b.exitBooking.lane].name+' booked · '+pilotTimes(b.traffic)+'.':
@@ -2454,6 +2473,11 @@ function acceptPilot(key){
   refresh()
 }
 const actions={
+  newCareer:()=>career.create(),
+  continueCareer:()=>career.resume(),
+  saveCaptain:()=>career.save(s,inputs,false),
+  saveCaptainExit:()=>career.save(s,inputs,true),
+  leaveCareer:()=>pausePage('Leave patrol?','<p>Continue campaign will load your last save.</p>'+button('saveCaptainExit','Save and leave')+button('home','Leave without saving')),
   listen:()=>toggleListening(!listening),
   northSlot:()=>acceptPilot('northSlot'),
   outerSlot:()=>acceptPilot('outerSlot'),
@@ -2634,7 +2658,7 @@ const actions={
   },
   hulls:()=>{map.adjust('hulls',s,chartSubject());refresh()},
   combat:async()=>{
-    if(s?.battle?.duty)return
+    if(s?.battle?.duty||s?.battle?.career)return
     if(!s?.single)return
     if(station){leaveStation();view(true);refresh();return}
     if(!external)await actions.external()
@@ -2719,6 +2743,7 @@ const actions={
     }
   },
   menu:()=>{
+    if(s.battle?.career)return career.pause(s)
     const fromSettings=panel.open&&panel.querySelector('#volume')
     const detail=s.single?boatLocation(s)+' · '+clock(s.time)+' elapsed<br>Scenario ID '+s.battle.c.seed+' · '+departure():patrolDetail(s)
     show(s.single?'Single battle paused':'Patrol paused','<p>'+detail+'</p>'+button('close','Resume')+

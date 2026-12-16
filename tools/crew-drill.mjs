@@ -59,7 +59,7 @@ async function drill(width,height,scale){
     console.log(width,stage,state.time,state.status,state.crew)
     return state
   }
-  await click('#newPatrol')
+  if(baseline&&!await p.isVisible('#training'))await click('#newPatrol')
   await click('#training')
   await act('crewDrill')
   await p.waitForSelector('#damageSheet[data-deck=support][data-ready=true]')

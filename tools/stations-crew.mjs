@@ -26,7 +26,7 @@ async function drill(width,height,scale){
   const saves=()=>p.evaluate(()=>Object.entries(localStorage).filter(([k])=>k!=='options').sort())
   await p.goto(url)
   await p.evaluate(()=>document.fonts.ready.then(()=>true))
-  await click('#newPatrol')
+  if(baseline&&!await p.isVisible('#training'))await click('#newPatrol')
   await click('#training')
   await click('[data-act=crewDrill]')
   await p.waitForSelector('#damageSheet[data-deck=support][data-ready=true]')

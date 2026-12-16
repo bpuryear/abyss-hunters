@@ -41,7 +41,8 @@ try{
     return state
   }
   await p.goto(url)
-  for(const sel of ['#newPatrol','#training','[data-act=crewDrill]'])await p.locator(sel+':visible').press('Enter')
+  if(baseline&&!await p.isVisible('#training'))await p.locator('#newPatrol').press('Enter')
+  for(const sel of ['#training','[data-act=crewDrill]'])await p.locator(sel+':visible').press('Enter')
   await p.waitForSelector('#damageSheet[data-deck=support][data-ready=true]')
   await press('Escape')
   await p.clock.pauseAt(new Date(+start+60000))

@@ -46,7 +46,7 @@ try{
     await click('close')
   }
   if(await p.isVisible('#newPatrol')){
-    await p.click('#newPatrol')
+    if(!await p.isVisible('#training'))await p.click('#newPatrol')
     await p.click('#training')
   }
   await action('single').waitFor()

@@ -52,7 +52,7 @@ async function check(choice){
     }
     assert.equal(await p.locator('#crewCall button:visible').count(),0)
   }
-  await p.click('#newPatrol')
+  if(baseline&&!await p.isVisible('#training'))await p.click('#newPatrol')
   await p.click('#training')
   await act('crewDrill')
   await p.waitForSelector('#damageSheet[data-deck=support][data-ready=true]')

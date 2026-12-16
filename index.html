@@ -11,22 +11,26 @@
 <div class="project">PROJECT</div><h1>ABYSS</h1>
 <nav aria-label="Main menu">
 <div class="titleChoices">
+<div id="careerChoices">
+<button id="continueCareer" data-act="continueCareer" data-hint="Return to your captain’s campaign." hidden>Continue campaign</button>
+<button id="newCareer" data-act="newCareer" data-hint="Name a Royal Navy captain and take command in 1984.">New campaign</button>
+</div>
 <div id="saveChoices" hidden>
 <button data-act="continueBattle" aria-describedby="manualSummary backupNotice" hidden></button>
 <button data-act="resumeTab" aria-describedby="tabSummary tabNotice" data-hint="Resume the latest interruption on the paused chart." hidden></button>
 <button data-act="resume" hidden></button>
 </div>
 <div id="mainChoices">
-<button id="chooseSave" data-open="saveChoices" data-hint="Compare available checkpoints before returning to sea." hidden>Continue</button>
-<button id="newPatrol" data-open="patrolChoices" data-hint="Choose open ocean, scenario setup or training.">New patrol</button>
-<button id="campaignMenu" data-open="campaignChoices" data-hint="North Line, Breakwater and the Glass Tide patrols.">Campaign</button>
+<button id="chooseSave" data-open="saveChoices" data-hint="Compare single patrol checkpoints before returning to sea." hidden>Continue patrol</button>
+<button id="newPatrol" data-open="patrolChoices" data-hint="Choose Quick for open ocean or Custom to set up a patrol.">Single patrol</button>
+<button id="training" data-open="trainingChoices" data-hint="Practice coastal navigation, crossings and damage control.">Training</button>
+<button id="campaignMenu" data-open="campaignChoices" data-hint="North Line, Breakwater and the Glass Tide patrols.">Operations</button>
 <button id="referenceMenu" data-open="referenceChoices" data-hint="Browse ships and theatres or review your service record.">Reference</button>
 <button data-act="settings" data-hint="Adjust sound, graphics, display and controls.">Settings</button>
 </div>
 <div id="patrolChoices" hidden>
 <button data-act="ocean" data-hint="Open ocean starts live in exterior view. {pause} pauses. {view} opens the chart.">Quick</button>
 <button data-act="planner" data-hint="Choose an assignment, starting speed, exit and repair crew.">Custom</button>
-<button id="training" data-open="trainingChoices" data-hint="Practice coastal navigation, crossings and damage control.">Training</button>
 </div>
 <div id="trainingChoices" hidden>
 <button data-act="single" data-hint="Practice steering toward the East exit. Starts live. {pause} pauses.">Coastal drill</button>
