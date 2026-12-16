@@ -1,0 +1,232 @@
+{
+  "baseline": true,
+  "sha256": "95dfe5f69ad0d63ac6151c9cd96ad74f9167b670d63326e58060870a186dcd2a",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "steps": [],
+      "early": {
+        "before": {
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "raw": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]"
+        },
+        "entries": [],
+        "count": "No matches"
+      },
+      "event": {
+        "before": {
+          "clock": "08:41",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "raw": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]"
+        },
+        "entries": [],
+        "count": "No matches"
+      },
+      "later": {
+        "before": {
+          "clock": "08:52",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "raw": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]"
+        },
+        "entries": [],
+        "count": "No matches"
+      },
+      "reload": {
+        "before": {
+          "clock": "08:52",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "raw": "[95,28,532,[[0,\"ocean199-2\",0,\"manual\"]],63935589]"
+        },
+        "entries": [],
+        "count": "No matches"
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "steps": [],
+      "early": {
+        "before": {
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "raw": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]"
+        },
+        "entries": [],
+        "count": "No matches"
+      },
+      "event": {
+        "before": {
+          "clock": "08:41",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "raw": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]"
+        },
+        "entries": [],
+        "count": "No matches"
+      },
+      "later": {
+        "before": {
+          "clock": "08:52",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "raw": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]"
+        },
+        "entries": [],
+        "count": "No matches"
+      },
+      "reload": {
+        "before": {
+          "clock": "08:52",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "raw": "[95,28,532,[[0,\"ocean199-2\",0,\"manual\"]],63935589]"
+        },
+        "entries": [],
+        "count": "No matches"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 120,
+      "steps": [],
+      "early": {
+        "before": {
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "raw": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]"
+        },
+        "entries": [],
+        "count": "No matches"
+      },
+      "event": {
+        "before": {
+          "clock": "08:41",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "raw": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]"
+        },
+        "entries": [],
+        "count": "No matches"
+      },
+      "later": {
+        "before": {
+          "clock": "08:52",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "raw": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]"
+        },
+        "entries": [],
+        "count": "No matches"
+      },
+      "reload": {
+        "before": {
+          "clock": "08:52",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "raw": "[95,28,532,[[0,\"ocean199-2\",0,\"manual\"]],63935589]"
+        },
+        "entries": [],
+        "count": "No matches"
+      }
+    }
+  ],
+  "errors": [],
+  "losses": [
+    [
+      1280,
+      "event"
+    ],
+    [
+      1280,
+      "later"
+    ],
+    [
+      1280,
+      "reload"
+    ],
+    [
+      1440,
+      "event"
+    ],
+    [
+      1440,
+      "later"
+    ],
+    [
+      1440,
+      "reload"
+    ],
+    [
+      1920,
+      "event"
+    ],
+    [
+      1920,
+      "later"
+    ],
+    [
+      1920,
+      "reload"
+    ]
+  ]
+}

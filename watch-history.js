@@ -8,10 +8,16 @@ export function watchEntries(state,last,frames){
   const reports=state.battle?.reports166
   // Full Watch can reconstruct missed decisions from the replay. The live
   // sidebar has no frame history and keeps its bounded log.
-  const expired=frames?.filter(f=>f.patchExpiry)
-  if(!reports&&!expired?.length)return {lines:state.log,times:state.logTimes}
+  if(!reports&&!frames)return {lines:state.log,times:state.logTimes}
   const entries=state.log.map((line,i)=>({line,time:state.logTimes[i]}))
-  for(const f of expired??[])entries.push({time:f.time,line:f.patchExpiry})
+  frames?.forEach((frame,i)=>{
+    if(frame.patchExpiry)entries.push({time:frame.time,line:frame.patchExpiry})
+    // Record the public approach once, regardless of time compression.
+    // A gap or a first sighting inside the area cannot date an arrival.
+    const prior=frames[i-1]
+    if(frame.bergenNear&&prior?.bergenNear===false&&prior.time+1===frame.time)
+      entries.push({time:frame.time,line:'Traffic · Bergen near '+state.battle.traffic.alternate.name})
+  })
   for(const r of reports??[]){
     // Reports are newest first. A same-tick renewal therefore sorts above
     // its predecessor's expiry, matching the order the crew saw them.

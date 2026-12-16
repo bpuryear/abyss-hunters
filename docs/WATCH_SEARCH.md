@@ -81,7 +81,7 @@ Resume the [stored 119:59 journal](evidence/watch-search/earlier.json). Change s
 | 1280×720, 100% | [No matches](evidence/late-watch/1280-before.jpg) | [Review 27:15](evidence/late-watch/1280-after.jpg) | [119:59](evidence/late-watch/1280-return.jpg) |
 | 960×540, 120% | [No matches](evidence/late-watch/960-before.jpg) | [Review 27:15](evidence/late-watch/960-after.jpg) | [119:59](evidence/late-watch/960-return.jpg) |
 
-The original revision is 92:44 old. The log retains 32 reports and one attached change, giving 33 searchable records. Search for **Cargo delivered** to review the delivery at 57:16. Searching **27:15 delivered** finds nothing because the timestamp and text belong to different events. Escape clears the query but keeps the selected depth sample. Latest returns to 119:59. Escape with no query closes Watch. V returns to the chart.
+The original revision is 92:44 old. The original run retained 32 reports and one attached change. The Bergen approach below now brings this fixture to 34 searchable records. Search for **Cargo delivered** to review the delivery at 57:16. Searching **27:15 delivered** finds nothing because the timestamp and text belong to different events. Escape clears the query but keeps the selected depth sample. Latest returns to 119:59. Escape with no query closes Watch. V returns to the chart.
 
 The test compares the paused chart canvas PNG hashes before and after the trip, checks map focus and all three orders, and compares the stored manual journal byte for byte. This exercises a late save. Continuous two-hour rendering, Mac performance and human search times remain unverified.
 
@@ -119,3 +119,25 @@ OUT=results/crew-speech node tools/watch-crew-focus.mjs --speech
 Orca 48.1 on Linux with Chromium at 1152×720 used Enter on Watch. The [original speech log](evidence/watch-crew-focus/orca-before.json) omitted the destination on both buttons. In the [revised log](evidence/watch-crew-focus/orca-after.json), Orca announces “Previous crew change at 05:55” and “Next crew change at 05:53” on arrival. Both slider announcements give the reviewed time, age and held clock. The excerpts cover first Previous focus through the last Next activation.
 
 Speech still repeats the time at both limits. On the way forward Orca announces the new Next destination before the selected sample. Independent review flagged that suppressing the whole readout while the slider is focused could also silence depth updates. The shipped change preserves the existing readout. Human comprehension, VoiceOver and NVDA remain unverified.
+
+## Bergen approach in Watch
+
+The [08:41 stop](PATROL_SHELL.md#alert-priority-during-chart-work) used to disappear from history. Watch now derives the approach from consecutive public samples. It reports proximity, without implying that the exit closed or the clock paused. Normal play and Next event produce the same entry. The original journal and rolling log stay unchanged.
+
+At 08:10 search **08:41 Bergen**. No match should appear yet. Press Escape twice, then N. At the 08:41 stop press K, /, enter the same search and press Enter. After another eleven seconds, save from the pause menu, reload and repeat. Watch selects 08:41 and says the patrol is paused at 08:52.
+
+| 1440×900, 120% | Before | After |
+| --- | --- | --- |
+| Search after reload | [No matches](evidence/bergen-watch/before.jpg) | [One report, 11 seconds earlier](evidence/bergen-watch/after.jpg) |
+
+On [ca5837b](evidence/bergen-watch/before.json) the search missed all nine checks at or after the approach. The [revised replay](evidence/bergen-watch/after.json) found one result each time at 1280×720, 1440×900 and 1920×1080. All three early searches stayed empty. The [independent pointer replay](evidence/bergen-watch/pointer.json) returned to the [6.48 km measurement and water warning](evidence/bergen-watch/return.jpg) with map focus intact.
+
+Independent review flagged false arrivals across missing samples. Tests cover that gap, an initially nearby vessel, departure and return, coincident crew reports, and replay of the exact 08:52 journal. The [119:59 save](evidence/bergen-watch/late.json) has a different approach at 07:56. Its 27:15 cargo revision and 57:16 delivery remain searchable. Both desktop return charts matched their panned canvas hashes. These are Linux Chromium replays, with no human find-time measurement.
+
+```sh
+BUILD=/tmp/ca5837b.html OUT=results/bergen-before node tools/bergen-watch.mjs --baseline
+npm run build && npm run offline
+node tools/bergen-watch.mjs
+node tools/late-watch-chart.mjs
+npm test
+```
