@@ -70,3 +70,28 @@ The [candidate trace](evidence/helm-pause/after.json) records 12 single pause or
 An independent Astra replay found that the two focus rings can be confused. Enter acts on the edit button after Tab. It does nothing on the reading group. Screen-reader announcements and testing with players remain open.
 
 Run `node tools/shell-input.mjs --keyboard-only` after building the offline file. Set BUILD to the previous standalone file and use a separate OUT directory to reproduce the failing assertions. Omit the flag to include restored patrols. The [live camera and helm replay](evidence/helm-pause/live.json) also checks the return group and order persistence.
+
+## View and Watch from an open scale
+
+[Issue #102](https://github.com/bpuryear/abyss-hunters/issues/102) calls for direct access to both views and Watch. On 9ad0f36 the open scale consumed both shortcuts. The player had to close the editor and find the instrument again after reviewing a report. Now V changes view while the scale stays focused. K opens Watch. Escape or Back returns to the same scale. Space and the rate shortcut remain local while editing.
+
+On the paused 00:00 journal, open Heading with Enter, step right, press Space and T, then K. Leave Watch with Escape. Press V, step left and close the editor with Escape. Repeat on Speed using the Watch Back button. On Depth press / in Watch, type `vk` and press Escape twice. The first clears the query and the second returns to Depth.
+
+| 1440×900 at 100% | Original | Revised |
+| --- | --- | --- |
+| Heading after V | [Chart remained](evidence/helm-navigation/before-view.jpg) | [Exterior, 038° still ordered](evidence/helm-navigation/after-view.jpg) |
+| Speed after K | [Scale kept focus](evidence/helm-navigation/before-watch.jpg) | [Watch opened](evidence/helm-navigation/after-watch.jpg) |
+| Direct navigation from three scales | [0 of 6](evidence/helm-navigation/before-report.json) | [6 of 6](evidence/helm-navigation/after-report.json) |
+
+The sequence alternates views on the revised build. The original stays on the chart throughout. Each requested arrow step changed only its own order. Both builds stayed paused at 00:00 and 1× with the original journal intact.
+
+An [independent 1920×1080 run](evidence/helm-navigation/remapped.json) used 120% text and swapped V and K. V opened Watch and K changed view on all three scales. The reviewer found the [actual and ordered headings](evidence/helm-navigation/remapped.jpg) legible and the focus rings clear. Watch shows its binding directly. Chart exposes its binding in the tooltip and accessibility metadata. Human discoverability and VoiceOver remain untested.
+
+The [live 1280×720 replay](evidence/helm-navigation/live.json) started from New patrol → Open ocean. Each instrument in both views kept Space local while editing. Escape returned to the reading. A fresh Space paused or resumed once. Each pause held for two seconds.
+
+```sh
+BUILD=/path/to/9ad0f36.html OUT=results/helm-before node tools/helm-navigation.mjs --baseline
+OUT=results/helm-after node tools/helm-navigation.mjs
+OUT=results/helm-swapped node tools/helm-navigation.mjs --desktop
+LIVE_WIDTH=1280 OUT=results/helm-live node tools/shell-input.mjs --keyboard-only
+```

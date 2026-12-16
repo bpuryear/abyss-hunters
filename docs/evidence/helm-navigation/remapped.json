@@ -1,0 +1,260 @@
+{
+  "baseline": false,
+  "raw": "[99,7,0,[[0,\"ocean204-2\",0,\"manual\"],[0,\"heading\",37],[0,\"speed\",10],[0,\"depth\",39]],386443104]",
+  "browser": "156.0.8078.79",
+  "sha256": "5e8817c5e4653e71d881cb65ce1b1924fb6abe6f27b16d9fd7ba6ca5e806c9e2",
+  "runs": [
+    {
+      "stage": "heading edited",
+      "focus": "heading",
+      "sea": false,
+      "watch": false,
+      "editor": "heading",
+      "clock": "00:00",
+      "paused": true,
+      "rate": "1×",
+      "orders": [
+        38,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "heading Watch",
+      "focus": "logClock",
+      "sea": false,
+      "watch": true,
+      "editor": "heading",
+      "clock": "00:00",
+      "paused": true,
+      "rate": "1×",
+      "orders": [
+        38,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "heading return",
+      "focus": "heading",
+      "sea": false,
+      "watch": false,
+      "editor": "heading",
+      "clock": "00:00",
+      "paused": true,
+      "rate": "1×",
+      "orders": [
+        38,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "heading view",
+      "focus": "heading",
+      "sea": true,
+      "watch": false,
+      "editor": "heading",
+      "clock": "00:00",
+      "paused": true,
+      "rate": "1×",
+      "orders": [
+        38,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "heading closed",
+      "focus": "",
+      "sea": true,
+      "watch": false,
+      "clock": "00:00",
+      "paused": true,
+      "rate": "1×",
+      "orders": [
+        37,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "speed edited",
+      "focus": "speed",
+      "sea": true,
+      "watch": false,
+      "editor": "speed",
+      "clock": "00:00",
+      "paused": true,
+      "rate": "1×",
+      "orders": [
+        37,
+        11,
+        39
+      ]
+    },
+    {
+      "stage": "speed Watch",
+      "focus": "logClock",
+      "sea": true,
+      "watch": true,
+      "editor": "speed",
+      "clock": "00:00",
+      "paused": true,
+      "rate": "1×",
+      "orders": [
+        37,
+        11,
+        39
+      ]
+    },
+    {
+      "stage": "speed return",
+      "focus": "speed",
+      "sea": true,
+      "watch": false,
+      "editor": "speed",
+      "clock": "00:00",
+      "paused": true,
+      "rate": "1×",
+      "orders": [
+        37,
+        11,
+        39
+      ]
+    },
+    {
+      "stage": "speed view",
+      "focus": "speed",
+      "sea": false,
+      "watch": false,
+      "editor": "speed",
+      "clock": "00:00",
+      "paused": true,
+      "rate": "1×",
+      "orders": [
+        37,
+        11,
+        39
+      ]
+    },
+    {
+      "stage": "speed closed",
+      "focus": "",
+      "sea": false,
+      "watch": false,
+      "clock": "00:00",
+      "paused": true,
+      "rate": "1×",
+      "orders": [
+        37,
+        10,
+        39
+      ]
+    },
+    {
+      "stage": "depth edited",
+      "focus": "depth",
+      "sea": false,
+      "watch": false,
+      "editor": "depth",
+      "clock": "00:00",
+      "paused": true,
+      "rate": "1×",
+      "orders": [
+        37,
+        10,
+        40
+      ]
+    },
+    {
+      "stage": "depth Watch",
+      "focus": "logClock",
+      "sea": false,
+      "watch": true,
+      "editor": "depth",
+      "clock": "00:00",
+      "paused": true,
+      "rate": "1×",
+      "orders": [
+        37,
+        10,
+        40
+      ]
+    },
+    {
+      "stage": "clear search",
+      "focus": "reportSearch",
+      "sea": false,
+      "watch": true,
+      "editor": "depth",
+      "clock": "00:00",
+      "paused": true,
+      "rate": "1×",
+      "orders": [
+        37,
+        10,
+        40
+      ]
+    },
+    {
+      "stage": "depth return",
+      "focus": "depth",
+      "sea": false,
+      "watch": false,
+      "editor": "depth",
+      "clock": "00:00",
+      "paused": true,
+      "rate": "1×",
+      "orders": [
+        37,
+        10,
+        40
+      ]
+    },
+    {
+      "stage": "depth view",
+      "focus": "depth",
+      "sea": true,
+      "watch": false,
+      "editor": "depth",
+      "clock": "00:00",
+      "paused": true,
+      "rate": "1×",
+      "orders": [
+        37,
+        10,
+        40
+      ]
+    },
+    {
+      "stage": "depth closed",
+      "focus": "",
+      "sea": true,
+      "watch": false,
+      "clock": "00:00",
+      "paused": true,
+      "rate": "1×",
+      "orders": [
+        37,
+        10,
+        39
+      ]
+    }
+  ],
+  "losses": [],
+  "errors": [],
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "options": {
+    "scale": 120,
+    "keys": {
+      "view": "KeyK",
+      "log": "KeyV",
+      "pause": "Space",
+      "rate": "KeyT"
+    }
+  }
+}

@@ -113,7 +113,7 @@ function panel(d) {
   </section>`
 }
 
-export function mountHelm(container,command){
+export function mountHelm(container,command,{navigation,inWatch}){
   container.classList.add('helm-bank')
   container.innerHTML=`<div class="compass">${gyro()}</div>${instruments.map(panel).join('')}
     <section class="damage-panel">
@@ -189,7 +189,9 @@ export function mountHelm(container,command){
     }
     const line=input.closest('.control-line')
     line.onkeydown=e=>{
-      if(editor!==trigger)return
+      // Pass only view and Watch to the patrol shortcut handler. Keep
+      // clock controls and native range editing local to the open scale.
+      if(editor!==trigger||navigation(e.code))return
       e.stopPropagation()
       if(e.key==='Escape'||(e.key==='Enter'&&e.target===input)){
         e.preventDefault()
@@ -197,7 +199,8 @@ export function mountHelm(container,command){
       }
     }
     root.onfocusout=e=>{
-      if(editor===trigger&&!root.contains(e.relatedTarget))closeEditor()
+      // Watch borrows focus. Leave its opener visible for native dialog return.
+      if(editor===trigger&&!root.contains(e.relatedTarget)&&!inWatch())closeEditor()
     }
     const actual=find('#'+key+'Val'), requested=root.querySelector('.ordered span')
     input.oninput=()=>command(key,+input.value)
