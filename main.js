@@ -117,7 +117,7 @@ import {createSound} from './sound.js'
 
 const $=id=>document.getElementById(id),act=k=>document.querySelector('[data-act="'+k+'"]')
 const icons=()=>createIcons({icons:{FileText,Maximize,Menu,LocateFixed,Play,Volume2,VolumeX,Pause}})
-const panel=$('panel')
+const panel=$('panel'),crewCaption=$('crewCaption')
 const read=key=>{try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
 const write=(key,data)=>{try{localStorage.setItem(key,JSON.stringify(data));return true}catch{return false}}
 const dockKey='abyss.dock.1'
@@ -188,7 +188,7 @@ delete prefs.nativeWater
 delete prefs.patrolLayout
 delete prefs.fullExterior
 const meter=frameMeter(),adaptive=adaptiveScale()
-let wakeCamera=false,filmDetails=false,caption='',captionTimer
+let wakeCamera=false,filmDetails=false,captionTimer
 const autoCamera=()=>prefs.followHits&&!prefs.reduceMotion
 function options(){
   document.documentElement.classList.toggle('highContrast',!!prefs.highContrast)
@@ -402,18 +402,26 @@ function manualCamera(){
   director=false;shot=null
   refresh()
 }
+// Keep one status region in the active surface. The modal backdrop blurs the HUD.
+function placeCaption(){
+  const sheet=panel.open&&$('damageSheet')
+  if(sheet)sheet.append(crewCaption)
+  else if(crewCaption.parentElement!==$('stage'))$('clearance').before(crewCaption)
+}
 const crewCaptions={crewAck:'Order acknowledged',crewCancel:'Order cancelled',crewStart:'Work started'}
 function clearCaption(){
   clearTimeout(captionTimer)
-  if(caption&&$('hintText').textContent===caption)$('hintText').textContent=''
-  caption=''
+  crewCaption.textContent=''
 }
-function crewSound(name){
+function crewSound(name,label=crewCaptions[name]){
   sound?.cue(name)
-  if(!prefs.captions||!s?.battle?.reports166||!crewCaptions[name])return
-  clearCaption()
-  caption='Crew · '+crewCaptions[name]
-  captionTimer=setTimeout(clearCaption,3000)
+  if(!prefs.captions||!s?.single||!label)return
+  clearTimeout(captionTimer)
+  crewCaption.textContent='Crew · '+label
+  captionTimer=setTimeout(()=>{
+    clearCaption()
+    showQuickHint()
+  },3000)
 }
 function processCrew(){
   if(!s.single)return
@@ -423,7 +431,8 @@ function processCrew(){
 function stand(job){
   if(!assignWatch(s,job))return
   record(inputs,s,"watch",job)
-  crewSound(job==='hold'?'crewCancel':'crewAck')
+  if(job==='hold')crewSound('crewCancel','Next breach order cancelled')
+  else crewSound('crewAck')
   refresh()
 }
 // An explicit chart frame survives trips to the exterior. The inset always
@@ -1009,6 +1018,7 @@ function show(title,html,back='Close',paper=false,screen='message'){
     map.cancelDrag()
     panel.showModal()
   }
+  placeCaption()
   panel.scrollTop=0
   if(heading){
     if(passage)observeForecasts(panel)
@@ -1183,7 +1193,7 @@ const desk=mountDesk($('game'),$,act,()=>{
 function showQuickHint(){
   const box=$('quickHint'),dismiss=$('dismissTips')
   if(!quickPatrol&&box.hidden)return
-  const free=quickPatrol&&!listening&&$('game').classList.contains('patrolShell')&&!$('hintText').textContent&&
+  const free=quickPatrol&&!listening&&$('game').classList.contains('patrolShell')&&!$('hintText').textContent&&!crewCaption.textContent&&
     act('compareCrews').hidden&&act('incidentReport').hidden&&$('inspectConvoy').hidden
   const tip=free?tips.prompt({paused,external,task:$('patrolTaskNow').firstElementChild.textContent},keys):''
   if(!tip&&document.activeElement===dismiss)act('pause').focus({preventScroll:true})
@@ -1235,7 +1245,7 @@ function patrolShell(active,objective,inlineDamage,commandLine,projection){
     const route=lane.matches('.holdReset,.closed,.inbound')||lane.firstElementChild.id==='holdClock'||s.battle.plan?.seconds
       ?[lane.firstElementChild.textContent,lane.lastElementChild.textContent].join(' · '):''
     const warning=waypointControls(s)&&!$('plotNotice').hidden?$('plotNotice').textContent:''
-    hint.textContent=values.exception||route||warning||caption
+    hint.textContent=values.exception||route||warning
   }
 }
 function canHoldView(){
@@ -1913,6 +1923,7 @@ function summary(){
 }
 panel.addEventListener('close',()=>{
   if(panel.open)return
+  placeCaption()
   releaseModel()
   const review=$('detourPreview')||$('passageReview')
   if(review?.draft){

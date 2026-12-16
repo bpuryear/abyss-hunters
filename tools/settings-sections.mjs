@@ -14,12 +14,12 @@ await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
 const report={baseline,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),
-  method:'Title and pause Settings at 960×600. Keyboard section navigation, preference persistence, unchanged patrol.',
+  method:'Title and pause Settings at 1440×900. Keyboard section navigation, preference persistence, unchanged patrol.',
   stages:{},losses:[],errors:[]}
 
 const sections=['controls','display','audio','accessibility','help']
 const bindings=['bind-pause','bind-view','bind-log','bind-rate']
-const p=await browser.newPage({viewport:{width:960,height:600},storageState:{cookies:[],origins:[
+const p=await browser.newPage({viewport:{width:1440,height:900},storageState:{cookies:[],origins:[
   {origin:new URL(url).origin,localStorage:[{name:key,value:fixture}]}
 ]}})
 p.on('pageerror',e=>report.errors.push(e.message))
@@ -180,13 +180,13 @@ try{
   assert.equal(back.focus,'settings')
   if(sectioned){
     await press('Escape')
-    await p.mouse.click(650,290)
+    await p.mouse.click(965,435)
     await p.click('#detourPreview [data-act=confirmHeading]')
-    await p.waitForSelector('#hintText:visible',{timeout:4000})
-    report.cue=await p.innerText('#hintText')
+    await p.waitForSelector('#crewCaption:visible',{timeout:4000})
+    report.cue=await p.innerText('#crewCaption')
     assert.equal(report.cue,'Crew · Order acknowledged')
     await p.screenshot({path:out+'/crew.jpg',quality:90})
-    await p.waitForFunction(()=>!document.querySelector('#hintText').textContent,{},{timeout:5000})
+    await p.waitForFunction(()=>!document.querySelector('#crewCaption').textContent,{},{timeout:5000})
     assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),fixture)
   }
   assert.deepEqual(report.errors,[])

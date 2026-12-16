@@ -1,0 +1,414 @@
+{
+  "baseline": false,
+  "sha256": "412f85fd93daa5178a38c0ce9099943c32f4d35c59f7919d1390dfe6e12a7e9a",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "captions": false,
+      "start": {
+        "caption": "",
+        "alert": "Water 45% · Draining",
+        "fits": false,
+        "overlaps": [],
+        "focus": "external",
+        "time": "12:15",
+        "orders": [
+          "36",
+          "23",
+          "38"
+        ]
+      },
+      "chart": {
+        "caption": "",
+        "alert": "Water 45% · Draining",
+        "fits": false,
+        "overlaps": [],
+        "focus": "map",
+        "time": "12:15",
+        "orders": [
+          "48",
+          "23",
+          "38"
+        ]
+      },
+      "exterior": {
+        "caption": "",
+        "alert": "Water 45% · Draining",
+        "fits": false,
+        "overlaps": [],
+        "focus": "chart",
+        "time": "12:15",
+        "orders": [
+          "48",
+          "23",
+          "38"
+        ]
+      },
+      "after": {
+        "caption": "",
+        "alert": "Water 45% · Draining",
+        "fits": false,
+        "overlaps": [],
+        "focus": "chart",
+        "time": "12:15",
+        "orders": [
+          "48",
+          "23",
+          "38"
+        ]
+      }
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "captions": true,
+      "start": {
+        "caption": "",
+        "alert": "Water 45% · Draining",
+        "fits": false,
+        "overlaps": [],
+        "focus": "external",
+        "time": "12:15",
+        "orders": [
+          "36",
+          "23",
+          "38"
+        ]
+      },
+      "chart": {
+        "caption": "Crew · Order acknowledged",
+        "alert": "Water 45% · Draining",
+        "fits": true,
+        "overlaps": [],
+        "focus": "map",
+        "time": "12:15",
+        "orders": [
+          "52",
+          "23",
+          "38"
+        ]
+      },
+      "exterior": {
+        "caption": "Crew · Order acknowledged",
+        "alert": "Water 45% · Draining",
+        "fits": true,
+        "overlaps": [],
+        "focus": "chart",
+        "time": "12:15",
+        "orders": [
+          "52",
+          "23",
+          "38"
+        ]
+      },
+      "after": {
+        "caption": "",
+        "alert": "Water 45% · Draining",
+        "fits": false,
+        "overlaps": [],
+        "focus": "chart",
+        "time": "12:15",
+        "orders": [
+          "52",
+          "23",
+          "38"
+        ]
+      }
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 120,
+      "captions": true,
+      "start": {
+        "caption": "",
+        "alert": "Water 45% · Draining",
+        "fits": false,
+        "overlaps": [],
+        "focus": "external",
+        "time": "12:15",
+        "orders": [
+          "36",
+          "23",
+          "38"
+        ]
+      },
+      "chart": {
+        "caption": "Crew · Order acknowledged",
+        "alert": "Water 45% · Draining",
+        "fits": true,
+        "overlaps": [],
+        "focus": "map",
+        "time": "12:15",
+        "orders": [
+          "52",
+          "23",
+          "38"
+        ]
+      },
+      "exterior": {
+        "caption": "Crew · Order acknowledged",
+        "alert": "Water 45% · Draining",
+        "fits": true,
+        "overlaps": [],
+        "focus": "chart",
+        "time": "12:15",
+        "orders": [
+          "52",
+          "23",
+          "38"
+        ]
+      },
+      "after": {
+        "caption": "",
+        "alert": "Water 45% · Draining",
+        "fits": false,
+        "overlaps": [],
+        "focus": "chart",
+        "time": "12:15",
+        "orders": [
+          "52",
+          "23",
+          "38"
+        ]
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 100,
+      "captions": true,
+      "start": {
+        "caption": "",
+        "alert": "Water 45% · Draining",
+        "fits": false,
+        "overlaps": [],
+        "focus": "external",
+        "time": "12:15",
+        "orders": [
+          "36",
+          "23",
+          "38"
+        ]
+      },
+      "chart": {
+        "caption": "Crew · Order acknowledged",
+        "alert": "Water 45% · Draining",
+        "fits": true,
+        "overlaps": [],
+        "focus": "map",
+        "time": "12:15",
+        "orders": [
+          "48",
+          "23",
+          "38"
+        ]
+      },
+      "exterior": {
+        "caption": "Crew · Order acknowledged",
+        "alert": "Water 45% · Draining",
+        "fits": true,
+        "overlaps": [],
+        "focus": "chart",
+        "time": "12:15",
+        "orders": [
+          "48",
+          "23",
+          "38"
+        ]
+      },
+      "after": {
+        "caption": "",
+        "alert": "Water 45% · Draining",
+        "fits": false,
+        "overlaps": [],
+        "focus": "chart",
+        "time": "12:15",
+        "orders": [
+          "48",
+          "23",
+          "38"
+        ]
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "captions": true,
+      "start": {
+        "caption": "",
+        "alert": "Water 45% · Draining",
+        "fits": false,
+        "overlaps": [],
+        "focus": "external",
+        "time": "12:15",
+        "orders": [
+          "36",
+          "23",
+          "38"
+        ]
+      },
+      "chart": {
+        "caption": "Crew · Order acknowledged",
+        "alert": "Water 45% · Draining",
+        "fits": true,
+        "overlaps": [],
+        "focus": "map",
+        "time": "12:15",
+        "orders": [
+          "48",
+          "23",
+          "38"
+        ]
+      },
+      "exterior": {
+        "caption": "Crew · Order acknowledged",
+        "alert": "Water 45% · Draining",
+        "fits": true,
+        "overlaps": [],
+        "focus": "chart",
+        "time": "12:15",
+        "orders": [
+          "48",
+          "23",
+          "38"
+        ]
+      },
+      "after": {
+        "caption": "",
+        "alert": "Water 45% · Draining",
+        "fits": false,
+        "overlaps": [],
+        "focus": "chart",
+        "time": "12:15",
+        "orders": [
+          "48",
+          "23",
+          "38"
+        ]
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "captions": true,
+      "start": {
+        "caption": "",
+        "alert": "Water 45% · Draining",
+        "fits": false,
+        "overlaps": [],
+        "focus": "external",
+        "time": "12:15",
+        "orders": [
+          "36",
+          "23",
+          "38"
+        ]
+      },
+      "chart": {
+        "caption": "Crew · Order acknowledged",
+        "alert": "Water 45% · Draining",
+        "fits": true,
+        "overlaps": [],
+        "focus": "map",
+        "time": "12:15",
+        "orders": [
+          "51",
+          "23",
+          "38"
+        ]
+      },
+      "exterior": {
+        "caption": "Crew · Order acknowledged",
+        "alert": "Water 45% · Draining",
+        "fits": true,
+        "overlaps": [],
+        "focus": "chart",
+        "time": "12:15",
+        "orders": [
+          "51",
+          "23",
+          "38"
+        ]
+      },
+      "after": {
+        "caption": "",
+        "alert": "Water 45% · Draining",
+        "fits": false,
+        "overlaps": [],
+        "focus": "chart",
+        "time": "12:15",
+        "orders": [
+          "51",
+          "23",
+          "38"
+        ]
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 120,
+      "captions": true,
+      "start": {
+        "caption": "",
+        "alert": "Water 45% · Draining",
+        "fits": false,
+        "overlaps": [],
+        "focus": "external",
+        "time": "12:15",
+        "orders": [
+          "36",
+          "23",
+          "38"
+        ]
+      },
+      "chart": {
+        "caption": "Crew · Order acknowledged",
+        "alert": "Water 45% · Draining",
+        "fits": true,
+        "overlaps": [],
+        "focus": "map",
+        "time": "12:15",
+        "orders": [
+          "51",
+          "23",
+          "38"
+        ]
+      },
+      "exterior": {
+        "caption": "Crew · Order acknowledged",
+        "alert": "Water 45% · Draining",
+        "fits": true,
+        "overlaps": [],
+        "focus": "chart",
+        "time": "12:15",
+        "orders": [
+          "51",
+          "23",
+          "38"
+        ]
+      },
+      "after": {
+        "caption": "",
+        "alert": "Water 45% · Draining",
+        "fits": false,
+        "overlaps": [],
+        "focus": "chart",
+        "time": "12:15",
+        "orders": [
+          "51",
+          "23",
+          "38"
+        ]
+      }
+    }
+  ],
+  "errors": []
+}
