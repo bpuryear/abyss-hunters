@@ -1,0 +1,166 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "7566a5c91d7802d8e63e4df65325723c66aa8e2775500aff5031d069cb011fe3",
+  "method": "Pointer launch, save and resume at 10:43. Compare the full manual journal with pilotDrill.",
+  "runs": [
+    {
+      "seed": 512345145,
+      "action": "pilotFirst",
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "scale": 120,
+      "expected": "[15,512345145,643,[[0,\"ocean112\",0,\"auto\"],[0,\"speed\",16],[60,\"speed\",0],[180,\"speed\",16]],2195645479]",
+      "label": "Watch A\nHeading 017°",
+      "preview": "Watch A · Auto helm · 16 kn · 38 m. Press Q after starting to compare exits.",
+      "launch": {
+        "time": "10:43",
+        "paused": true,
+        "orders": [
+          17,
+          16,
+          38
+        ],
+        "helm": "Heading\n017°\nAuto helm\nSpeed\n16 kn\nDepth\n38 m",
+        "task": "Return via East exit\n210 s hold · Patrol ends 22:00"
+      },
+      "saved": "[15,512345145,643,[[0,\"ocean112\",0,\"auto\"],[0,\"speed\",16],[60,\"speed\",0],[180,\"speed\",16]],2195645479]",
+      "restored": {
+        "time": "10:43",
+        "paused": true,
+        "orders": [
+          17,
+          16,
+          38
+        ],
+        "helm": "Heading\n017°\nAuto helm\nSpeed\n16 kn\nDepth\n38 m",
+        "task": "Return via East exit\n210 s hold · Patrol ends 22:00"
+      },
+      "transfer": {
+        "time": 643,
+        "message": "Fjord arrived · Pilot moved · East 210 s · West 12 s"
+      }
+    },
+    {
+      "seed": 512345241,
+      "action": "pilotSecond",
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "scale": 120,
+      "expected": "[15,512345241,643,[[0,\"ocean112\",0,\"auto\"],[0,\"speed\",16],[60,\"speed\",0],[180,\"speed\",16]],801568254]",
+      "label": "Watch B\nHeading 033°",
+      "preview": "Watch B · Auto helm · 16 kn · 38 m. Press Q after starting to compare exits.",
+      "launch": {
+        "time": "10:43",
+        "paused": true,
+        "orders": [
+          33,
+          16,
+          38
+        ],
+        "helm": "Heading\n033°\nAuto helm\nSpeed\n16 kn\nDepth\n38 m",
+        "task": "Return via East exit\n210 s hold · Patrol ends 22:00"
+      },
+      "saved": "[15,512345241,643,[[0,\"ocean112\",0,\"auto\"],[0,\"speed\",16],[60,\"speed\",0],[180,\"speed\",16]],801568254]",
+      "restored": {
+        "time": "10:43",
+        "paused": true,
+        "orders": [
+          33,
+          16,
+          38
+        ],
+        "helm": "Heading\n033°\nAuto helm\nSpeed\n16 kn\nDepth\n38 m",
+        "task": "Return via East exit\n210 s hold · Patrol ends 22:00"
+      },
+      "transfer": {
+        "time": 643,
+        "message": "Fjord arrived · Pilot moved · East 210 s · West 12 s"
+      }
+    },
+    {
+      "seed": 512345145,
+      "action": "pilotFirst",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "scale": 100,
+      "expected": "[15,512345145,643,[[0,\"ocean112\",0,\"auto\"],[0,\"speed\",16],[60,\"speed\",0],[180,\"speed\",16]],2195645479]",
+      "label": "Watch A\nHeading 017°",
+      "preview": "Watch A · Auto helm · 16 kn · 38 m. Press Q after starting to compare exits.",
+      "launch": {
+        "time": "10:43",
+        "paused": true,
+        "orders": [
+          17,
+          16,
+          38
+        ],
+        "helm": "Heading\n017°\nAuto helm\nSpeed\n16 kn\nDepth\n38 m",
+        "task": "Return via East exit\n210 s hold · Patrol ends 22:00"
+      },
+      "saved": "[15,512345145,643,[[0,\"ocean112\",0,\"auto\"],[0,\"speed\",16],[60,\"speed\",0],[180,\"speed\",16]],2195645479]",
+      "restored": {
+        "time": "10:43",
+        "paused": true,
+        "orders": [
+          17,
+          16,
+          38
+        ],
+        "helm": "Heading\n017°\nAuto helm\nSpeed\n16 kn\nDepth\n38 m",
+        "task": "Return via East exit\n210 s hold · Patrol ends 22:00"
+      },
+      "transfer": {
+        "time": 643,
+        "message": "Fjord arrived · Pilot moved · East 210 s · West 12 s"
+      }
+    },
+    {
+      "seed": 512345241,
+      "action": "pilotSecond",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "scale": 100,
+      "expected": "[15,512345241,643,[[0,\"ocean112\",0,\"auto\"],[0,\"speed\",16],[60,\"speed\",0],[180,\"speed\",16]],801568254]",
+      "label": "Watch B\nHeading 033°",
+      "preview": "Watch B · Auto helm · 16 kn · 38 m. Press Q after starting to compare exits.",
+      "launch": {
+        "time": "10:43",
+        "paused": true,
+        "orders": [
+          33,
+          16,
+          38
+        ],
+        "helm": "Heading\n033°\nAuto helm\nSpeed\n16 kn\nDepth\n38 m",
+        "task": "Return via East exit\n210 s hold · Patrol ends 22:00"
+      },
+      "saved": "[15,512345241,643,[[0,\"ocean112\",0,\"auto\"],[0,\"speed\",16],[60,\"speed\",0],[180,\"speed\",16]],801568254]",
+      "restored": {
+        "time": "10:43",
+        "paused": true,
+        "orders": [
+          33,
+          16,
+          38
+        ],
+        "helm": "Heading\n033°\nAuto helm\nSpeed\n16 kn\nDepth\n38 m",
+        "task": "Return via East exit\n210 s hold · Patrol ends 22:00"
+      },
+      "transfer": {
+        "time": 643,
+        "message": "Fjord arrived · Pilot moved · East 210 s · West 12 s"
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

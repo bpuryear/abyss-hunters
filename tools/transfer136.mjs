@@ -69,6 +69,7 @@ try{
       for(const divert of [false,true]){
         const action=divert?'retryPilot':watch!==first?'otherPilot':first==='A'?'pilotFirst':'pilotSecond'
         await click('[data-act='+action+']')
+        if(!divert&&watch===first)await click('#pilotStart')
         await tick(100)
         assert.equal(await paused(),true)
         assert.match(await p.innerText('#chartReading'),/Fjord · 10:43.*Holds swapped.*East 210 s · West 12 s/s)
@@ -122,7 +123,22 @@ try{
         const end=await shot(watch+(divert?'-divert':'-stay'))
         assert.ok(await done())
         const won=watch==='A'?!divert:divert
-        assert.ok(end.dialog.includes('#512345'+(watch==='A'?'145':'241')))
+        assert.ok(end.dialog.includes('Pilot transfer · Watch '+watch))
+        const seed='#512345'+(watch==='A'?'145':'241')
+        assert.ok(!end.dialog.includes(seed))
+        await p.locator('#singleReview summary').press('Enter')
+        await tick(100)
+        const id=p.locator('#reviewMission').getByText(seed,{exact:true})
+        assert.ok(await id.isVisible())
+        await id.scrollIntoViewIfNeeded()
+        assert.ok(await id.evaluate(e=>{
+          const r=e.getBoundingClientRect()
+          return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+        }))
+        if(!divert)await p.screenshot({path:resolve(out,watch+'-review.jpg'),quality:88})
+        await p.keyboard.press('Escape')
+        await tick(100)
+        assert.ok(!await id.isVisible())
         assert.equal(end.dialog.includes('Patrol complete'),won)
         assert.ok(end.time.startsWith(won?watch==='A'?'21:44':'21:59':'22:00'))
       }
