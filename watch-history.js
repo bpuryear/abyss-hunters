@@ -77,6 +77,10 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
   const range=root.querySelector('#logClock')
   const age=root.querySelector('#watchAge')
   const graph=root.querySelector('#depthRecord')
+  const short=matchMedia('(max-height:579px)')
+  const plot=()=>{graph.innerHTML=depthStrip(frames,Number(range.value),compact,short.matches)}
+  short.addEventListener('change',plot)
+  root.closest('dialog').addEventListener('close',()=>short.removeEventListener('change',plot),{once:true})
   const readout=root.querySelector('output')
   const list=root.querySelector('#allLog')
   const count=root.querySelector('#reportCount')
@@ -115,7 +119,7 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
     root.toggleAttribute('data-past',past)
     age.textContent=past?clock(last-time)+' earlier':'Current depth'
     range.setAttribute('aria-valuetext',clock(time)+(past?', '+age.textContent+', patrol held at '+clock(last):', current'))
-    graph.innerHTML=depthStrip(frames,time,compact)
+    plot()
     position.textContent=(past?'Review ':'Now ')+clock(time)
     actual.textContent='Actual '+f.depth+' m'
     ordered.textContent='Ordered '+Number(f.orderedDepth.toFixed(1))+' m'

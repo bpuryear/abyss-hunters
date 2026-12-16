@@ -1,0 +1,84 @@
+{
+  "baseline": false,
+  "raw": "[2,0,359,[[0,\"ocean\",0],[352,\"support\",0],[359,\"pump\",null]],4097739365]",
+  "width": 960,
+  "height": 540,
+  "sha256": "961c851db149933668297ab713d3c78837dacd1e6cad82ee928bc3f091c90ee7",
+  "chromium": "156.0.8078.79",
+  "captures": [
+    {
+      "name": "held",
+      "time": "05:59",
+      "title": "Workshop · Water hold",
+      "detail": "Held 43s · Crew 58s",
+      "main": "Main · Pump · Auto",
+      "paused": true,
+      "log": null,
+      "crew": null,
+      "cursor": null,
+      "clipped": [
+        "top"
+      ]
+    },
+    {
+      "name": "held-log",
+      "time": "05:59",
+      "title": "Workshop · Water hold",
+      "detail": "Held 43s · Crew 58s",
+      "main": "Main · Pump · Auto",
+      "paused": true,
+      "log": "Watch log\nMove left\nExpand\nSABLE　/　CURRENT DEPTH\nPAUSED 05:59 · 38 M\n0 m\n15 m\n30 m\n45 m\n00:00\n01:30\n03:00\n04:30\n05:59\nNow 05:59\nActual 38 m\nOrdered 38 m\n5.0 kn　·　036°　·　Water 17%\nLatest\nFirst sample 00:00\nReached 00:00\nCrew 05:59 · 58 s left\n‹ Prev 05:55\nNext ›\nSupport\tFlooding\tSpent\tLeft\tState\nWorkshop\tDrive 52%\t2s\t43s\tHeld\nQuarters\tHelm 0%\t0s\t15s\tReady\nStores\tTrim 0%\t0s\t30s\tReady\n50% water holds work. Switching keeps time spent.\nREPORTS\nNewest first\nPumps running. Limited to 4 kn. Leaks remain.\nWorkshop suspended by flooding.\nDrive patch window closed\nBergen reports engine trouble cleared.\nSable hit. Drive damaged · speed limited. Flooding.\nBergen reports engine trouble.\nPatrol started.\nSelect a report to review depth. Orders appear one second later.\nBack to 05:59 · Stay paused",
+      "crew": "Crew 05:59 · 58 s left\n‹ Prev 05:55\nNext ›\nSupport\tFlooding\tSpent\tLeft\tState\nWorkshop\tDrive 52%\t2s\t43s\tHeld\nQuarters\tHelm 0%\t0s\t15s\tReady\nStores\tTrim 0%\t0s\t30s\tReady\n50% water holds work. Switching keeps time spent.",
+      "cursor": 359,
+      "clipped": [
+        "top",
+        "watchHistory"
+      ]
+    },
+    {
+      "name": "resumed",
+      "time": "06:02",
+      "title": "Support · Workshop",
+      "detail": "42s left · Crew 57s",
+      "main": "Main · Pump · Auto",
+      "paused": true,
+      "log": null,
+      "crew": null,
+      "cursor": null,
+      "clipped": [
+        "top"
+      ]
+    },
+    {
+      "name": "resumed-log",
+      "time": "06:02",
+      "title": "Support · Workshop",
+      "detail": "42s left · Crew 57s",
+      "main": "Main · Pump · Auto",
+      "paused": true,
+      "log": "Watch log\nMove left\nExpand\nSABLE　/　CURRENT DEPTH\nPAUSED 06:02 · 38 M\n0 m\n15 m\n30 m\n45 m\n00:00\n01:30\n03:00\n04:30\n06:02\nNow 06:02\nActual 38 m\nOrdered 38 m\n4.0 kn　·　036°　·　Water 16%\nLatest\nFirst sample 00:00\nReached 00:00\nCrew 06:02 · 57 s left\n‹ Prev 05:55\nNext ›\nSupport\tFlooding\tSpent\tLeft\tState\nWorkshop\tDrive 49%\t3s\t42s\tWorking\nQuarters\tHelm 0%\t0s\t15s\tReady\nStores\tTrim 0%\t0s\t30s\tReady\n50% water holds work. Switching keeps time spent.\nREPORTS\nNewest first\nWorkshop resumed.\nPumps running. Limited to 4 kn. Leaks remain.\nWorkshop suspended by flooding.\nDrive patch window closed\nBergen reports engine trouble cleared.\nSable hit. Drive damaged · speed limited. Flooding.\nBergen reports engine trouble.\nPatrol started.\nSelect a report to review depth. Orders appear one second later.\nBack to 06:02 · Stay paused",
+      "crew": "Crew 06:02 · 57 s left\n‹ Prev 05:55\nNext ›\nSupport\tFlooding\tSpent\tLeft\tState\nWorkshop\tDrive 49%\t3s\t42s\tWorking\nQuarters\tHelm 0%\t0s\t15s\tReady\nStores\tTrim 0%\t0s\t30s\tReady\n50% water holds work. Switching keeps time spent.",
+      "cursor": 362,
+      "clipped": [
+        "top",
+        "watchHistory"
+      ]
+    },
+    {
+      "name": "inspect",
+      "time": "06:02",
+      "title": "Support · Workshop",
+      "detail": "42s left · Crew 57s",
+      "main": "Main · Pump · Auto",
+      "paused": true,
+      "log": "Watch log\nMove left\nExpand\nSABLE　/　00:07 EARLIER\nPAUSED 06:02 · 38 M\n0 m\n15 m\n30 m\n45 m\n00:00\n01:30\n03:00\n04:30\n06:02\nReview 05:55\nActual 38 m\nOrdered 38 m\n5.0 kn　·　036°　·　Water 16%\nLatest\nFirst sample 00:00\nReached 00:00\nCrew 05:55 · 58 s left\n‹ Prev 05:53\nNext › 06:02\nSupport\tFlooding\tSpent\tLeft\tState\nWorkshop\tDrive 50%\t2s\t43s\tHeld\nQuarters\tHelm 0%\t0s\t15s\tReady\nStores\tTrim 0%\t0s\t30s\tReady\n50% water holds work. Switching keeps time spent.\nREPORTS\nNewest first\nWorkshop resumed.\nPumps running. Limited to 4 kn. Leaks remain.\nWorkshop suspended by flooding.\nDrive patch window closed\nBergen reports engine trouble cleared.\nSable hit. Drive damaged · speed limited. Flooding.\nBergen reports engine trouble.\nPatrol started.\nSelect a report to review depth. Orders appear one second later.\nBack to 06:02 · Stay paused",
+      "crew": "Crew 05:55 · 58 s left\n‹ Prev 05:53\nNext › 06:02\nSupport\tFlooding\tSpent\tLeft\tState\nWorkshop\tDrive 50%\t2s\t43s\tHeld\nQuarters\tHelm 0%\t0s\t15s\tReady\nStores\tTrim 0%\t0s\t30s\tReady\n50% water holds work. Switching keeps time spent.",
+      "cursor": 355,
+      "clipped": [
+        "top",
+        "watchHistory"
+      ]
+    }
+  ],
+  "errors": []
+}
