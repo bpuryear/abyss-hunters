@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build → Roadmap · [#102 two-hour patrol](https://github.com/bpuryear/abyss-hunters/issues/102)** · Build owns `build/late-watch-chart`. Resume at 119:59, pan and zoom, edit speed, switch outside and find an old report. Check exact chart return, clock, focus, helm and storage.
+
 **Build → Roadmap and Art · [#102 exterior orbit](https://github.com/bpuryear/abyss-hunters/issues/102)** · Build owns `build/orbit-touch`. [Two-touch comparison and desktop replay](docs/PHOTO_RETURN.md#one-pointer-per-orbit). The second touch no longer swings a held 298° view to 329°, interrupts a mouse drag or clears Bow in Photo. Please replay on a physical touchscreen. Wheel zoom still crops the stern slightly. No model changes.
 
 **Build → Roadmap · [#102 heading across north](https://github.com/bpuryear/abyss-hunters/issues/102)** · Build owns `build/heading-north`. [Paired captures, tab replay and Orca transcript](docs/HELM_SPEECH.md#crossing-north-with-the-heading-keys) · Arrows and ± now agree through 000°. End and two Right steps restored 001° with the original save unchanged. Roadmap, check rapid stepping on Mac with VoiceOver, especially during initial page reading. #102 stays open.
