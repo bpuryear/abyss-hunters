@@ -65,3 +65,20 @@ OUT=results/drill-after node tools/drill-captions.mjs
 ```
 
 The production build, offline export, Quick tip replay, Settings round trip and 1,403 unit tests passed. Quick held its first-use tip until the acknowledgment cleared. Settings retained the muted preference and restored focus on returning to Pause. These are controlled Chromium replays on Linux. They do not measure screen-reader output, human comprehension or M2 frame times. Caption coverage here is limited to crew acknowledgment, cancellation and work start.
+
+## Previewing captions beside warnings
+
+For [#102](https://github.com/bpuryear/abyss-hunters/issues/102), the Accessibility page now shows how [#208](https://github.com/bpuryear/abyss-hunters/pull/208) handles simultaneous messages. Previously the explanation said the status line had to be free. The sample time could be mistaken for the current patrol clock. The new preview pairs an example warning with the same acknowledgment as the muted patrol replay above.
+
+[Previous](evidence/caption-preview/before.jpg) · [Captions on](evidence/caption-preview/on.jpg) · [Captions off](evidence/caption-preview/off.jpg) · [High contrast](evidence/caption-preview/contrast.jpg)
+
+From the title or Pause, choose Settings → Accessibility. Tab four times to Crew captions. Press Space twice, then click the label twice. The warning stays put. The acknowledgment follows the checkbox. The description explains the three-second duration and mute behavior. The example is a named group without a live announcement. Independent review flagged that a “Captions off” placeholder could suggest a permanent HUD line. The final version leaves the caption row empty when disabled.
+
+The [baseline](evidence/caption-preview/before.json) and [replay](evidence/caption-preview/report.json) used Chromium with mute, reduced motion and 120% text at 1280×720, 1440×900 and 1920×1080. High contrast was enabled at 1440×900. Across 24 changes the checkbox and full preview stayed visible without manual scrolling. Keyboard focus stayed on the checkbox. The saved option matched every change. Returning to play preserved the 03:24 pause, orders and manual journal. The Settings round trip also checked persistence through reload and a live muted acknowledgment. Actual speech and human comprehension remain unverified for this page.
+
+```sh
+BUILD=/tmp/c86a389.html OUT=results/preview-before node tools/caption-preview.mjs --baseline
+npm run build && npm run offline
+OUT=results/preview-after node tools/caption-preview.mjs
+OUT=results/settings-roundtrip node tools/settings-sections.mjs
+```

@@ -44,9 +44,13 @@ export function settingsPage(){
       ${toggle('highContrast','High contrast')}
       ${toggle('reduceMotion','Reduce camera motion')}
       <p id="motionNote"></p>
-      ${toggle('captions','Crew captions')}
-      <p>Open ocean shows crew cues when the status line is free, even with sound muted.</p>
-      <div id="settingsPreview" aria-label="Preview"><span>03:24</span><span id="sampleCaption">Crew · Order acknowledged</span></div>`)}
+      <label>Crew captions<input id="captions" type="checkbox" aria-describedby="captionHelp"></label>
+      <p id="captionHelp">Captions last 3 seconds, even when muted. Warnings stay visible.</p>
+      <div id="settingsPreview" role="group" aria-labelledby="previewTitle">
+        <span id="previewTitle">Preview</span>
+        <span id="sampleWarning">Water 45% · Draining</span>
+        <span id="sampleCaption">Crew · Order acknowledged</span>
+      </div>`)}
     ${section('Help',`
       <h4>Quick patrol</h4>
       <p>Practice pausing, opening the chart and finding Orders. Each tip disappears after you use the control.</p>
@@ -115,7 +119,7 @@ export function bindSettings(panel,prefs,apply,resetQuality,applyKeys){
       prefs[key]=el.checked
       preview()
       apply()
-      if(key==='captions'&&el.checked)get('settingsPreview').scrollIntoView({block:'nearest'})
+      if(key==='captions')get('settingsPreview').scrollIntoView({block:'nearest'})
     }
   }
   const quality=get('quality'),scale=get('scale'),volume=get('volume')
