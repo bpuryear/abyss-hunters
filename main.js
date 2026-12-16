@@ -2055,14 +2055,6 @@ function photoAngle(){
   render.preset($('orbit').value,!focusId&&s.battle?.bluewater&&s.depth>=30)
 }
 $('orbit').onchange=photoAngle
-for(const event of ['pointermove','wheel'])$('sea').addEventListener(event,e=>{
-  if(!photo&&(event==='wheel'||e.buttons)){
-    manualCamera()
-    if(event==='pointermove'&&e.currentTarget.hasPointerCapture(e.pointerId))$('watch').classList.add('orbiting')
-  }
-  if(photo&&(event==='wheel'||e.buttons))$('orbit').value='free'
-})
-$('sea').addEventListener('lostpointercapture',()=>$('watch').classList.remove('orbiting'))
 function drawSea(wall,force=false){
   const {sidebar,chart,free,height}=scene.read().sea
   render.formation=formation?placeShip:null
@@ -3083,6 +3075,12 @@ const actions={
         const ocean=await import('./ocean.js')
         if(request!==seaRequest)return
         render=ocean.createOcean($('sea'))
+        render.onOrbit=wheel=>{
+          if(photo){$('orbit').value='free';return}
+          manualCamera()
+          if(!wheel)$('watch').classList.add('orbiting')
+        }
+        render.onOrbitEnd=()=>$('watch').classList.remove('orbiting')
         render.onPin=held=>{
           cameraCue(held?'Fixed':null)
           const button=act('pinCamera')
