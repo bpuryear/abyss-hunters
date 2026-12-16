@@ -48,7 +48,9 @@ const paint=`
   float seam=yardLine(min(edge.x,edge.y),.014,pixel*.66)*nearPlates;
   #ifdef ABYSS_GALLERY
     // Fine joints on painted upper walls should recede before the waterline plating.
-    seam*=1.-.78*smoothstep(4.,9.,yardPos.y);
+    // Attenuate subpixel seams so they do not turn into a dark grid at range.
+    seam*=(1.-.78*smoothstep(4.,9.,yardPos.y))*mix(.24,1.,smoothstep(.07,.42,.028/pixel));
+    nearPlates*=1.-.5*smoothstep(.08,.35,pixel);
   #endif
   float stud=length(vec2(edge.x-.082,(fract(plate.y*8.)-.5)*.20875));
   float rivet=yardLine(stud,.026,pixel*.6)*nearSpecks;

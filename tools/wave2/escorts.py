@@ -137,9 +137,16 @@ def shutter(x,y,z,w,h):
 def tower(y,z,h,w):
     start=len(base.colors)
     mast(y,z,h,w)
+    # Keep dark uprights against sky but pick out the bracing against water.
+    if key in ('kidd','adams'):
+        def rgb(c):
+            return tuple(v/255 for v in bytes.fromhex(c))
+        paint={rgb(steel):rgb(pale),rgb(ash):rgb(white),rgb(shade):rgb('526977')}
     for i in range(start,len(base.colors),4):
         c=base.colors[i:i+3]
-        if c[0]<.87:
+        if key in ('kidd','adams'):
+            base.colors[i:i+3]=paint.get(tuple(c),c)
+        elif c[0]<.87:
             base.colors[i:i+3]=[v*.56 for v in c]
     for s in sides:
         rod((s*w,y+w*.63,z),(s*7.3,y-1.16,z+h*.58),.044,black,3)
@@ -165,16 +172,23 @@ def mack(y,z,h,wide):
         rail((s*3.32,yy-2.75,z+h-.51),(s*3.32,yy+2.75,z+h-.51))
     box(0,yy,z+h-.76,6.96,7.24,.26,steel,.64,deck)
     if key=='brooke':
-        post(0,yy,z+h,.64,10.64,black,8,.48)
+        # Splayed feet and two collars keep the single peak visible end-on.
+        post(0,yy,z+h,.64,10.64,shade,8,.48)
+        for s in sides:
+            foot=(s*1.75,yy-1.65,z+h)
+            rod(foot,(0,yy,z+h+7.7),.21,pale,6,.68)
+            rod(foot,(0,yy,z+h+2.07),.12,steel)
+        for dz in (2,5.88):
+            box(0,yy,z+h+dz,5.32,1.72,.21,pale,.29,shade)
         box(0,yy,z+h+2.16,5,1.38,3.73,deck,.39)
         for i in range(-5,6):
-            box(i*.465,yy,z+h+2.14,.081,1.45,3.76,black)
-        box(0,yy,z+h+8.25,14,.83,.25,black)
+            box(i*.465,yy,z+h+2.14,.11,1.49,3.76,ash)
+        box(0,yy,z+h+8.25,14,.83,.29,pale,0,steel)
         for s in sides:
-            rod((0,yy,z+h+5.91),(s*6.7,yy,z+h+8.42),.124,black)
+            rod((0,yy,z+h+5.91),(s*6.7,yy,z+h+8.42),.145,ash)
             rod((s*6.7,yy,z+h+8.42),(0,yy,z+h+13.21),.048,black)
-            post(s*6.7,yy,z+h+8.41,.062,2.54,deck)
-        post(0,yy,z+h+10.5,.23,5.72,black,6,.54)
+            post(s*6.7,yy,z+h+8.41,.078,2.54,pale)
+        post(0,yy,z+h+10.5,.23,5.72,pale,6,.54)
     else:
         tower(yy-1.19,z+h-.49,11.83 if wide else 10.32,1.52)
     box(0,yy+3.35,z+h-.78,4.48,4.21,.33,steel,.48,deck)
@@ -245,7 +259,7 @@ def destroyer():
         for y in [46,-62]:
             box(0,y,Z,6.7,7.18,2.87,steel,.58,deck)
             shelter(y,Z+2.87,.72)
-        rod((0,17.8,Z+31.8),(0,-25.2,Z+27.7),.047,black,3)
+        rod((0,17.8,Z+31.8),(0,-25.2,Z+27.7),.073,shade,3)
         for s in sides:
             box(s*4.13,25,Z+11.56,2.66,2.42,1.53,ash,.39,deck)
             oval(s*4.13,25,Z+13.61,.91,.91,1.09,white)
@@ -264,7 +278,7 @@ def destroyer():
         house(-30,-17,Z+3,8.59,2.82)
         tower(-21,Z+5.82,10.17,1.71)
         for s in sides:
-            rod((s*4,10.44,Z+19.41),(s*4,-22.56,Z+13.75),.047,black,3)
+            rod((s*4,10.44,Z+19.41),(s*4,-22.56,Z+13.75),.061,shade,3)
             boat(s*5.78,-4,Z)
             rail((s*5.89,7,Z+3),(s*5.89,24,Z+3))
         rafts(-24,Z,6.06)
@@ -274,6 +288,26 @@ def destroyer():
         box(0,-51,Z,5.83,7.7,2.37,steel,.57,deck)
         shelter(-51,Z+2.37,.71)
         oval(0,-27,Z+7.01,1.63,1.84,1.64,pale)
+
+
+def quarterdeck():
+    # Flagstaff socket and stays are close to the Deck detail camera.
+    y=-L+.48
+    post(0,y,Z,.27,.19,shade)
+    post(0,y,Z+.19,.16,.48,steel)
+    for s in sides:
+        rod((0,y,Z+1.53),(s*.89,y+.59,Z),.052,ash)
+        x=s*B*.269
+        cy=-L*.95
+        # Raised lip, waisted drum and pale wear ring above each plinth.
+        box(x,cy,Z+.64,1.45,1.86,.07,shade,.21,deck)
+        post(x,cy,Z+.87,.49,.09,steel,12)
+        post(x,cy,Z+.96,.38,.16,black,12,.75)
+        post(x,cy,Z+1.12,.285,.18,black,12,1.32)
+        post(x,cy,Z+1.30,.42,.08,ash,12)
+        post(x,cy,Z+1.38,.21,.06,shade,8)
+        for j in sides:
+            stripe(x-.54,cy+j*.78,Z+.716,x+.54,cy+j*.78,.082,'d8b772')
 
 
 if __name__=='__main__':
@@ -297,4 +331,6 @@ if __name__=='__main__':
             box(x,-L+.55,Z,.46,.92,.43,shade)
             post(x,-L+.55,Z+.43,.16,.28,orange)
         post(0,-L+.48,Z,.098,4.72,pale,6,.61)
+        if key in ('kidd','adams','brooke'):
+            quarterdeck()
         finish(0,-L+.48,Z+4.72)
