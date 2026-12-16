@@ -117,7 +117,12 @@
 #reviewTotals dt{color:#b2cbc2;font-size:.92rem}
 #reviewTotals dd{margin:0;font:600 1.1rem var(--mono)}
 #captainReview .reviewLedger section{display:flex;flex-direction:column}
-#captainReview .creditLine{margin-top:auto;padding-top:.55rem;color:#a6efca;font-size:.89rem}
+#panel[data-screen=captain] .creditLine button{
+  width:auto;flex:none;padding:.3rem .55rem;color:var(--hot);font-size:.86rem;
+  border-color:#7a745f;background:#202a27;box-shadow:none
+}
+#panel[data-screen=captain] .creditLine button:hover{background:#37413c}
+#captainReview .creditLine{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:auto;padding-top:.55rem;color:#a6efca;font-size:.89rem}
 #captainReview #portBack{margin-top:1rem}
 #panel[data-screen=captain]:has(#campaignTimeline){width:min(94vw,65rem)}
 .reviewActions,.eventControls,#eventFrame{display:grid;gap:.7rem;align-items:center}

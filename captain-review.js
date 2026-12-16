@@ -46,10 +46,11 @@ export function serviceLedger(career){
   }
 }
 
-function creditLine(entry){
+function creditLine(entry,patrol,event){
   const label=entry.assigned?(entry.helped?'Assignment completed':'Assignment incomplete'):
     entry.helped?'Free patrol assistance':'Free patrol'
-  return `<p class="creditLine">${label} · ${duration(entry.seconds)} at sea</p>`
+  return `<p class="creditLine"><span>${label} · ${duration(entry.seconds)} at sea</span>
+    <button id="patrolEvent${patrol}" data-patrol-event="${patrol}" aria-label="View ${event} for patrol ${patrol}">View ${event}</button></p>`
 }
 
 function firstPatrol(report,entry,hasFollowUp){
@@ -63,7 +64,7 @@ function firstPatrol(report,entry,hasFollowUp){
     <h3>Patrol 1 · 18 June · ${firstDuty(report)}</h3>
     <p class="reviewTimes">06:00 departure${pickup} · ${stamp(time)} return</p>
     <p>${transfer} ${consequence}</p>
-    ${creditLine(entry)}
+    ${creditLine(entry,1,at==null?'return':responder==='none'?'notice':'transfer')}
   </section>`
 }
 
@@ -71,11 +72,13 @@ function secondPatrol({mission,ending,secondReport},entry){
   const returned=!!secondReport
   const collected=returned?secondReport.collectedAt:ending.collectedAt
   const title=mission==='survey'?'Weather survey':mission==='onward'?'Island mail':mission==='replacement'?'Pier supplies':'Free patrol'
-  let outcome
+  let outcome,event
   if(mission==='survey'){
     const sent=(secondReport??ending).reportedAt
-    outcome=sent?stamp(sent)+' · Sable sent Morrow the weather report.':'No weather report sent to Morrow.'
+    event=sent?'report':returned&&secondReport.time<1200?'return':'deadline'
+    outcome=sent?stamp(sent)+' · Sable sent Morrow the weather report. Survey credited on transmission.':'No weather report sent to Morrow.'
   }else if(mission==='explore'){
+    event='departure'
     outcome='West Sound · No pickup assigned.'
   }else if(collected===null){
     outcome=mission==='onward'?'Sable missed the mail pickup from Lark.':'Sable missed the supply pickup at West Pier.'
@@ -87,7 +90,7 @@ function secondPatrol({mission,ending,secondReport},entry){
     <h3>Patrol 2 · 19 June · ${title}</h3>
     <p class="reviewTimes">06:00 departure · ${returned?stamp(secondReport.time,19)+' return':'06:45 at sea'}</p>
     <p>${outcome}</p>
-    ${creditLine(entry)}
+    ${creditLine(entry,2,event??(returned?'return':'accord'))}
   </section>`
 }
 
@@ -124,16 +127,23 @@ function recordBody(career){
     ${ferry?`<p class="portStay">${ferry}</p>`:''}`
 }
 
-export function serviceRecord(show,career,back){
-  show('Service record',`<div id="captainReview">${recordBody(career)}
-    <button id="portBack">Back to port</button></div>`,'',false,'captain')
+function bindRecord(show,career,restore,focus){
   document.getElementById('reviewName').textContent=career.name
-  const button=document.getElementById('portBack')
-  button.onclick=back
-  button.focus()
+  for(const button of document.querySelectorAll('#captainReview [data-patrol-event], #openTimeline')){
+    const {id}=button
+    button.onclick=()=>showTimeline(show,career,()=>restore(id),Number(button.dataset.patrolEvent))
+  }
+  document.getElementById(focus).focus()
 }
 
-export function retrospective(show,career,home){
+export function serviceRecord(show,career,back,focus='portBack'){
+  show('Service record',`<div id="captainReview">${recordBody(career)}
+    <button id="portBack">Back to port</button></div>`,'',false,'captain')
+  document.getElementById('portBack').onclick=back
+  bindRecord(show,career,id=>serviceRecord(show,career,back,id),focus)
+}
+
+export function retrospective(show,career,home,focus='reviewHome'){
   show('Ceasefire',`
     <div id="captainReview">
       <section class="reviewAccord">
@@ -152,12 +162,6 @@ export function retrospective(show,career,home){
         <button class="sail" id="reviewHome">Title screen</button>
       </div>
     </div>`,'',false,'captain')
-  document.getElementById('reviewName').textContent=career.name
-  document.getElementById('openTimeline').onclick=()=>showTimeline(show,career,()=>{
-    retrospective(show,career,home)
-    document.getElementById('openTimeline').focus()
-  })
-  const button=document.getElementById('reviewHome')
-  button.onclick=()=>home()
-  button.focus()
+  document.getElementById('reviewHome').onclick=()=>home()
+  bindRecord(show,career,id=>retrospective(show,career,home,id),focus)
 }

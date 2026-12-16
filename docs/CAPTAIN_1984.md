@@ -179,6 +179,24 @@ Run `node --test captain-ledger.test.js` for six recorded returns and the undeli
 
 An initial Astra reader could not distinguish two possible mail sailings. After dating the run, two fresh Astra readers each saw one ending (B or C). Both identified Commander Reid, the effect on Lark, the correct credit and the independent accord. They asked how the transfer freed Lark and where delivery counted. The final copy links the transfer to Lark’s availability and explains the return via either exit. These were screen readings. Human comprehension, longer careers and command changes remain untested.
 
+## Why a patrol earned credit
+
+From **Service record** in Faslane or the [ceasefire review](evidence/patrol-evidence/1440-sent-review.jpg), open the event beside a patrol. The timeline starts on the entry that explains that patrol’s result. Use the arrow keys to compare nearby reports. Back restores focus to the same patrol button. **Campaign timeline** still starts on the first departure.
+
+| Record | What the link shows |
+| --- | --- |
+| First patrol | The actual transfer by Sable or Lark, the no-relief notice or a return before the deadline |
+| Weather survey | The [transmission](evidence/patrol-evidence/1440-sent-event2.jpg) that earned credit, the expired window or an early return without a report |
+| Pier supplies or island mail | The [return](evidence/patrol-evidence/1440-interim-event2.jpg) that decides delivery, or the [accord at sea](evidence/patrol-evidence/1440-aboard-event2.jpg) if the patrol ended before delivery |
+| Second free patrol | Sable’s departure decision, including when another vessel sailed that same second |
+| Stay in port or miss the sailing | Only the first patrol has a link |
+
+An [earlier return](evidence/patrol-evidence/1440-earlier-end1.jpg) limits the slider to what had already happened. The view reads the loaded record without saving. A scheduled job can be known before sailing. Its outcome cannot.
+
+Two independent Astra readers saw separate reviews with a generic **View event** button. Both chose the second patrol. One questioned whether credit depended on Morrow’s later sailing. The other wondered whether the link opened the mail pickup or the accord. The revised buttons name their destinations and the survey record specifies when credit was earned. Two fresh readers picked View report and [View accord](evidence/patrol-evidence/1440-aboard-review.jpg) and identified the right times. One needed a second reading to recognize Morrow as the ferry. These were screen readings, without a human success rate.
+
+Run `npm run build && npm run offline`, then `node tools/captain-evidence.mjs` and `node tools/captain-ledger.mjs`. The [keyboard replay](evidence/patrol-evidence/report.json) checks destinations, visible focus, save bytes and timeline limits on 18 restored screens at 1440×900 with 120% UI and 1920×1080 with 100% UI. This is a service review of one command. Promotion and reassignment remain open under [#9](https://github.com/bpuryear/abyss-hunters/issues/9).
+
 ## Campaign timeline
 
 From **Ceasefire**, select **Campaign timeline**. Use Previous event and Next event or move the slider. With the slider focused, Home and End jump to departure and the accord. Steps are events, so two events can share the same time. Back to ceasefire returns focus to the timeline button.
