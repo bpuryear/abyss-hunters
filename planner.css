@@ -1,37 +1,71 @@
-#panel.paper:has(#planner){width:min(94vw,860px);padding:22px 28px}
-#panel:has(#planner)>h2{margin:0 0 10px;font:400 26px var(--book)}
-.planStamp,#planner h3{font:600 12px var(--display);text-transform:uppercase;letter-spacing:.12em}
-.planStamp{display:flex;justify-content:space-between;border-block:1px solid #58635b;padding:8px 0}
-.planGrid{display:grid;grid-template-columns:364px 1fr;gap:24px;margin:18px 0 14px}
-#planner h3{margin:0 0 8px;color:#374c47}
-#planner h3:not(:first-child){margin-top:18px}
-#planner button{margin:0;padding:10px 4px;font-size:min(15px,.88rem)}
-#planner button[aria-pressed]{border:1px solid #566762;box-shadow:none;background:transparent;color:#243835}
-#planner button[aria-pressed=false]:hover{background:#fff3}
-#planner button[aria-pressed=true]{background:#243f3e;color:#fff0cb;box-shadow:inset 0 -3px #bd8847}
-#planner button:focus-visible,#planner input:focus-visible{outline-color:#97431f}
+#panel.paper:has(#planner){
+  width:min(96vw,1080px);max-height:96dvh;padding:20px 26px;
+  background:linear-gradient(108deg,#e9e9df,#d2d9d0);color:#172f30
+}
+#panel:has(#planner)>h2{margin:0 0 16px;font:400 25px/38px var(--book)}
+#planner .planStamp{position:absolute;right:26px;top:20px;display:flex;gap:10px}
+#planner h3,#planFacts{margin:0 0 10px;color:#355955;font:600 13px/1.35 var(--mono);text-transform:uppercase;letter-spacing:.1em}
+#planner button{margin:0;padding:9px 6px;font-size:clamp(14px,.92rem,18px)}
+#planner button[aria-pressed],#planner :is(#areaMap,#advancedPlan){
+  border:1px solid #6c827d;box-shadow:none;background:transparent;color:#1d3937
+}
+#planner button[aria-pressed=false]:hover,#planner :is(#areaMap,#advancedPlan):hover{background:#fff7}
+#planner button[aria-pressed=true]{background:#173e3d;color:#fff4cf;box-shadow:inset 0 -3px #bd8847}
+#planner button:focus-visible,#planner input:focus-visible{outline:2px solid #99431b;outline-offset:2px}
+#planner button:disabled{opacity:.56;border-style:dashed}
+#planner .planGrid,#advancedSettings{
+  display:grid;grid-template-columns:23% minmax(0,1fr);gap:24px;
+  border-block:1px solid #8a9b93;padding-block:14px
+}
+#assignments{max-height:calc(96dvh - 188px);overflow:auto;padding:4px 8px 4px 4px;scroll-padding:5px}
+#assignments h3{margin:0 0 7px 12px}
+#planner #assignments button{
+  display:block;border:0;text-align:left;padding:7px 12px;font-weight:500;line-height:1.3;
+  min-height:36px;scroll-margin-block:4px
+}
+#planner #assignments button[aria-pressed=true]{box-shadow:inset 4px 0 #d5a358}
+#missionBrief{
+  display:grid;grid-template-columns:minmax(0,1fr) 51%;gap:16px 18px;
+  align-content:center;padding-block:6px
+}
+#planner .planSummary{display:flex;flex-direction:column}
+#missionName{margin:0;font:400 clamp(21px,2vw,30px)/1.25 var(--book)}
+#planner p{margin:10px 0;font-size:clamp(14px,.95rem,18px);line-height:1.45}
+#missionBrief dl{margin:auto 0 0;display:grid;grid-template-columns:1fr auto;font-size:clamp(14px,.9rem,18px)}
+#missionBrief :is(dd,dt){padding:6px 0;border-top:1px solid #aab5ac}
+#missionBrief dd{margin:0;font-weight:600;text-align:right}
+#returnChart{display:grid;align-items:center;background:#122c31}
+#sailingNote{grid-column:1/-1;padding:14px 18px;background:#ffffff59;line-height:1.48;font-size:clamp(14px,.93rem,18px)}
+#sailingNote strong{display:block;color:#1d4944;font:600 15px/1.4 var(--mono);margin-bottom:5px}
+#planner .planFooter{display:flex;gap:12px;padding-top:14px}
+#planner .planFooter button{width:auto;min-width:124px;padding:11px 22px}
+#planner #advancedPlan{margin-left:auto}
+#planner [data-act=launchPlan],#planner #advancedPlan[aria-expanded=true]{background:#173e3d;color:#fff4cf;min-width:190px}
+#planner #advancedSettings{grid-template-columns:1fr 1fr;padding-block:24px}
+#planner #advancedSettings h3:not(:first-child),#planner .helmPick h3{margin-top:22px}
 #planner small{display:block;font:500 12px var(--mono);margin-top:5px}
 .planOptions{display:flex;gap:5px}
 .planEntry{display:grid;grid-template-columns:auto 1fr 82px;gap:8px;align-items:center;margin-top:12px}
 #panel .planEntry label{margin:0;padding:0;font:500 14px var(--display);border:0}
 .planEntry input{min-width:0;width:100%;font:500 16px var(--mono);padding:7px;background:#fff9;border:1px solid #516460;color:#1a3332}
 #planError{margin-top:4px;color:#842912;font:600 13px var(--display)}
-#returnChart{background:#122c31;min-height:295px}
-#sailingNote{margin-top:10px;font:400 14px/1.45 var(--display)}
-#sailingNote strong{display:block;font:600 15px var(--mono);margin-bottom:4px}
-#planner p{margin:9px 0 0;font-size:14px;line-height:1.35}
-.planFooter{border-top:1px solid #58635b;padding-top:13px;display:grid;grid-template-columns:1fr 2fr;gap:10px}
-#planner [data-act=launchPlan]{background:#23423f;color:#fff1d2}
-.planStamp{align-items:center;gap:8px;flex-wrap:wrap}
-#planner .planScale{display:flex;gap:5px;flex-wrap:wrap}
-#planner .planScale button{width:auto;padding:6px 12px;font-size:13px;white-space:nowrap}
+#panel .nextBrief{font:500 13px/1.3 var(--display);margin:9px 0 0;color:#243835}
 @media(max-height:760px){
-  #panel.paper:has(#planner){padding-block:14px}
-  #planner .planGrid{margin-block:12px}
-  #planner #sailingNote{line-height:1.35}
+  #panel.paper:has(#planner){padding:14px 20px}
+  #planner .planStamp{top:14px;right:20px}
+  #panel:has(#planner)>h2{margin-bottom:10px}
+  #planner .planGrid{padding-block:10px}
+  #assignments{max-height:calc(96dvh - 158px)}
+  #missionBrief{gap:12px;padding-block:0}
+  #sailingNote{padding:10px 14px;line-height:1.36}
+  #planner .planFooter{padding-top:10px}
 }
-
-.planFooter{grid-template-columns:.58fr .8fr 1.27fr .99fr 1.37fr 1.04fr 1.08fr}
+@media(max-height:660px){
+  #planner #assignments button{min-height:29px;padding-block:3px;font-size:15px}
+  #planner #assignments h3{margin-bottom:3px}
+  #missionBrief :is(dd,dt){padding-block:4px}
+  #sailingNote{font-size:14px}
+}
 #crossTrial{width:min(910px,94vw);max-height:96vh;padding:0;border:1px solid #516769;background:#102c32}
 #crossTrial::backdrop{background:#071419de}
 #crossTrial button{width:auto}
@@ -96,7 +130,7 @@
 #planner .jobLimits{font:400 13px/1.3 var(--display);margin-top:4px}
 
 #planner #areaMap{width:auto;padding:6px 10px;font-size:13px}
-#planner:has(#areaSheet:not([hidden])) :is(.planScale,#planDuty,.planGrid,.planFooter){display:none}
+#planner:has(#areaSheet:not([hidden])) :is(.planGrid,.planFooter){display:none}
 #areaSheet nav{display:flex;gap:5px;margin-block:12px}
 #planner #areaSheet nav button{padding:6px}
 #areaSheet .areaBody{display:grid;grid-template-columns:540px 1fr;gap:20px}

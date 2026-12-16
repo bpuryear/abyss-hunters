@@ -1,0 +1,2725 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "b6ada35053c9aa68befd0e31d81e8b57e5139b3769e46350cec9ebcd82dbead6",
+  "method": "Offline Custom planner. Count rendered controls and fully exposed controls by hit testing four inset corners. Dimensions in CSS pixels.",
+  "runs": [
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "mission": "#longPatrol",
+      "deadline": "120:00",
+      "stages": {
+        "default": {
+          "controls": [
+            {
+              "label": "Norwegian Sea · Area chart",
+              "id": "areaMap",
+              "left": 969.84375,
+              "right": 1159,
+              "top": 48.71875,
+              "bottom": 78.71875,
+              "visible": true
+            },
+            {
+              "label": "Open ocean",
+              "id": "timedPatrol",
+              "left": 125,
+              "right": 351.734375,
+              "top": 136.265625,
+              "bottom": 172.265625,
+              "visible": true
+            },
+            {
+              "label": "Long patrol",
+              "id": "longPatrol",
+              "left": 125,
+              "right": 351.734375,
+              "top": 172.265625,
+              "bottom": 208.265625,
+              "visible": true
+            },
+            {
+              "label": "Broken convoy",
+              "id": "kelda",
+              "left": 125,
+              "right": 351.734375,
+              "top": 208.265625,
+              "bottom": 244.265625,
+              "visible": true
+            },
+            {
+              "label": "Sealed watch",
+              "id": "watch",
+              "left": 125,
+              "right": 351.734375,
+              "top": 244.265625,
+              "bottom": 280.265625,
+              "visible": true
+            },
+            {
+              "label": "Convoy crossing",
+              "id": "crossing",
+              "left": 125,
+              "right": 351.734375,
+              "top": 280.265625,
+              "bottom": 316.265625,
+              "visible": true
+            },
+            {
+              "label": "Sealed orders",
+              "id": "sealed",
+              "left": 125,
+              "right": 351.734375,
+              "top": 316.265625,
+              "bottom": 352.265625,
+              "visible": true
+            },
+            {
+              "label": "Watch relief",
+              "id": "relief",
+              "left": 125,
+              "right": 351.734375,
+              "top": 352.265625,
+              "bottom": 388.265625,
+              "visible": true
+            },
+            {
+              "label": "Early recall",
+              "id": "recall",
+              "left": 125,
+              "right": 351.734375,
+              "top": 388.265625,
+              "bottom": 424.265625,
+              "visible": true
+            },
+            {
+              "label": "Bergen",
+              "id": "berth",
+              "left": 125,
+              "right": 351.734375,
+              "top": 424.265625,
+              "bottom": 460.265625,
+              "visible": true
+            },
+            {
+              "label": "Bergen held",
+              "id": "queue",
+              "left": 125,
+              "right": 351.734375,
+              "top": 460.265625,
+              "bottom": 496.265625,
+              "visible": true
+            },
+            {
+              "label": "Pilot slots",
+              "id": "slot",
+              "left": 125,
+              "right": 351.734375,
+              "top": 496.265625,
+              "bottom": 532.265625,
+              "visible": true
+            },
+            {
+              "label": "Exchange",
+              "id": "exchange",
+              "left": 125,
+              "right": 351.734375,
+              "top": 532.265625,
+              "bottom": 568.265625,
+              "visible": true
+            },
+            {
+              "label": "Coastal drill",
+              "id": "drill",
+              "left": 125,
+              "right": 351.734375,
+              "top": 568.265625,
+              "bottom": 604.265625,
+              "visible": true
+            },
+            {
+              "label": "Back",
+              "id": "close",
+              "left": 121,
+              "right": 245,
+              "top": 629.265625,
+              "bottom": 671.265625,
+              "visible": true
+            },
+            {
+              "label": "Advanced",
+              "id": "advancedPlan",
+              "left": 899,
+              "right": 1023,
+              "top": 629.265625,
+              "bottom": 671.265625,
+              "visible": true
+            },
+            {
+              "label": "Start",
+              "id": "launchPlan",
+              "left": 1035,
+              "right": 1159,
+              "top": 629.265625,
+              "bottom": 671.265625,
+              "visible": true
+            }
+          ],
+          "rendered": 17,
+          "exposed": 17,
+          "panel": {
+            "left": 100,
+            "right": 1180,
+            "top": 33.71875,
+            "bottom": 686.265625,
+            "visible": true
+          },
+          "overflow": [
+            0,
+            0
+          ],
+          "brief": {
+            "text": "SABLE · 1987\nOpen ocean\n\nHunt Petrel, then return through your chosen exit.\n\nDifficulty\nStandard\nDuration\n22 min\nStart\nLive exterior\nExit\nEast exit\nWest exit\n7.76 km\nEast exit\n8.66 km\nCourse · 360 s\nDirect route\nSABLE\nN\n2 km\nManual · 9 kn · Change course or speed to reach the exit\nCalm · East exit closed 13:58–15:28.\nAfter the objective, stay inside the East exit for 12 s. Traffic restarts the timer.",
+            "left": 383.734375,
+            "right": 1159,
+            "top": 107.71875,
+            "bottom": 608.265625,
+            "visible": true,
+            "overflow": [
+              0,
+              0
+            ]
+          },
+          "selected": [
+            "battle"
+          ],
+          "advanced": false,
+          "focus": "battle"
+        },
+        "advanced": {
+          "controls": [
+            {
+              "label": "Calm\n#1",
+              "left": 121,
+              "right": 286.671875,
+              "top": 264,
+              "bottom": 322,
+              "visible": true
+            },
+            {
+              "label": "Settled\n#197",
+              "left": 291.671875,
+              "right": 457.328125,
+              "top": 264,
+              "bottom": 322,
+              "visible": true
+            },
+            {
+              "label": "Gale\n#92",
+              "left": 462.328125,
+              "right": 628,
+              "top": 264,
+              "bottom": 322,
+              "visible": true
+            },
+            {
+              "label": "encounterNumber",
+              "id": "encounterNumber",
+              "left": 203.71875,
+              "right": 538,
+              "top": 335,
+              "bottom": 371,
+              "visible": true
+            },
+            {
+              "label": "Random",
+              "id": "drawPlan",
+              "left": 546,
+              "right": 628,
+              "top": 334,
+              "bottom": 372,
+              "visible": true
+            },
+            {
+              "label": "East exit\n330 m radius · 16:53 still water",
+              "left": 121,
+              "right": 372,
+              "top": 421.546875,
+              "bottom": 479.546875,
+              "visible": true
+            },
+            {
+              "label": "West exit\n290 m radius · 15:08 still water",
+              "left": 377,
+              "right": 628,
+              "top": 421.546875,
+              "bottom": 479.546875,
+              "visible": true
+            },
+            {
+              "label": "Standard\n2 kits · 60s",
+              "left": 652,
+              "right": 817.671875,
+              "top": 264,
+              "bottom": 322,
+              "visible": true
+            },
+            {
+              "label": "Extra hands\n1 kit · 90s",
+              "left": 822.671875,
+              "right": 988.328125,
+              "top": 264,
+              "bottom": 322,
+              "visible": true
+            },
+            {
+              "label": "Extra stores\n3 kits · 30s",
+              "left": 993.328125,
+              "right": 1159,
+              "top": 264,
+              "bottom": 322,
+              "visible": true
+            },
+            {
+              "label": "Route trial",
+              "id": "openCrossing",
+              "left": 121,
+              "right": 245,
+              "top": 514.546875,
+              "bottom": 556.546875,
+              "visible": true
+            },
+            {
+              "label": "Review briefing",
+              "id": "advancedPlan",
+              "left": 969,
+              "right": 1159,
+              "top": 514.546875,
+              "bottom": 556.546875,
+              "visible": true
+            }
+          ],
+          "rendered": 12,
+          "exposed": 12,
+          "panel": {
+            "left": 100,
+            "right": 1180,
+            "top": 148.453125,
+            "bottom": 571.546875,
+            "visible": true
+          },
+          "overflow": [
+            0,
+            0
+          ],
+          "brief": {
+            "text": "\n        \n          Sable · 1987\n          Open ocean\n          Hunt Petrel, then return through your chosen exit.\n          \n            DifficultyStandard\n            Duration22 min\n            StartLive exterior\n            ExitEast exit\n          \n        \n        \n    \n    \n    \n    \n      \n      \n      \n        \n        \n      \n      \n      West exit\n      7.76 km\n    \n      \n      \n      \n        \n        \n      \n      \n      East exit\n      8.66 km\n    \n    \n    \n    Course · 360 s\n    Direct route\n  \n    \n      \n      \n      SABLE\n    \n    \n      \n      \n      \n      N\n    \n    \n      \n      2 km\n    \n  \n        Manual · 9 kn · Change course or speed to reach the exitCalm · East exit closed 13:58–15:28.After the objective, stay inside the East exit for 12 s. Traffic restarts the timer.\n      ",
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "visible": false,
+            "overflow": [
+              0,
+              0
+            ]
+          },
+          "selected": [
+            "battle"
+          ],
+          "advanced": true,
+          "focus": "encounterNumber"
+        },
+        "returned": {
+          "controls": [
+            {
+              "label": "Norwegian Sea · Area chart",
+              "id": "areaMap",
+              "left": 969.84375,
+              "right": 1159,
+              "top": 48.71875,
+              "bottom": 78.71875,
+              "visible": true
+            },
+            {
+              "label": "Open ocean",
+              "id": "timedPatrol",
+              "left": 125,
+              "right": 351.734375,
+              "top": 136.265625,
+              "bottom": 172.265625,
+              "visible": true
+            },
+            {
+              "label": "Long patrol",
+              "id": "longPatrol",
+              "left": 125,
+              "right": 351.734375,
+              "top": 172.265625,
+              "bottom": 208.265625,
+              "visible": true
+            },
+            {
+              "label": "Broken convoy",
+              "id": "kelda",
+              "left": 125,
+              "right": 351.734375,
+              "top": 208.265625,
+              "bottom": 244.265625,
+              "visible": true
+            },
+            {
+              "label": "Sealed watch",
+              "id": "watch",
+              "left": 125,
+              "right": 351.734375,
+              "top": 244.265625,
+              "bottom": 280.265625,
+              "visible": true
+            },
+            {
+              "label": "Convoy crossing",
+              "id": "crossing",
+              "left": 125,
+              "right": 351.734375,
+              "top": 280.265625,
+              "bottom": 316.265625,
+              "visible": true
+            },
+            {
+              "label": "Sealed orders",
+              "id": "sealed",
+              "left": 125,
+              "right": 351.734375,
+              "top": 316.265625,
+              "bottom": 352.265625,
+              "visible": true
+            },
+            {
+              "label": "Watch relief",
+              "id": "relief",
+              "left": 125,
+              "right": 351.734375,
+              "top": 352.265625,
+              "bottom": 388.265625,
+              "visible": true
+            },
+            {
+              "label": "Early recall",
+              "id": "recall",
+              "left": 125,
+              "right": 351.734375,
+              "top": 388.265625,
+              "bottom": 424.265625,
+              "visible": true
+            },
+            {
+              "label": "Bergen",
+              "id": "berth",
+              "left": 125,
+              "right": 351.734375,
+              "top": 424.265625,
+              "bottom": 460.265625,
+              "visible": true
+            },
+            {
+              "label": "Bergen held",
+              "id": "queue",
+              "left": 125,
+              "right": 351.734375,
+              "top": 460.265625,
+              "bottom": 496.265625,
+              "visible": true
+            },
+            {
+              "label": "Pilot slots",
+              "id": "slot",
+              "left": 125,
+              "right": 351.734375,
+              "top": 496.265625,
+              "bottom": 532.265625,
+              "visible": true
+            },
+            {
+              "label": "Exchange",
+              "id": "exchange",
+              "left": 125,
+              "right": 351.734375,
+              "top": 532.265625,
+              "bottom": 568.265625,
+              "visible": true
+            },
+            {
+              "label": "Coastal drill",
+              "id": "drill",
+              "left": 125,
+              "right": 351.734375,
+              "top": 568.265625,
+              "bottom": 604.265625,
+              "visible": true
+            },
+            {
+              "label": "Back",
+              "id": "close",
+              "left": 121,
+              "right": 245,
+              "top": 629.265625,
+              "bottom": 671.265625,
+              "visible": true
+            },
+            {
+              "label": "Advanced",
+              "id": "advancedPlan",
+              "left": 899,
+              "right": 1023,
+              "top": 629.265625,
+              "bottom": 671.265625,
+              "visible": true
+            },
+            {
+              "label": "Start",
+              "id": "launchPlan",
+              "left": 1035,
+              "right": 1159,
+              "top": 629.265625,
+              "bottom": 671.265625,
+              "visible": true
+            }
+          ],
+          "rendered": 17,
+          "exposed": 17,
+          "panel": {
+            "left": 100,
+            "right": 1180,
+            "top": 33.71875,
+            "bottom": 686.265625,
+            "visible": true
+          },
+          "overflow": [
+            0,
+            0
+          ],
+          "brief": {
+            "text": "SABLE · 1987\nOpen ocean\n\nHunt Petrel, then return through your chosen exit.\n\nDifficulty\nStandard\nDuration\n22 min\nStart\nLive exterior\nExit\nEast exit\nWest exit\n7.76 km\nEast exit\n8.66 km\nCourse · 360 s\nDirect route\nSABLE\nN\n2 km\nManual · 9 kn · Change course or speed to reach the exit\nCalm · East exit closed 13:58–15:28.\nAfter the objective, stay inside the East exit for 12 s. Traffic restarts the timer.",
+            "left": 383.734375,
+            "right": 1159,
+            "top": 107.71875,
+            "bottom": 608.265625,
+            "visible": true,
+            "overflow": [
+              0,
+              0
+            ]
+          },
+          "selected": [
+            "battle"
+          ],
+          "advanced": false,
+          "focus": "areaMap"
+        },
+        "selected": {
+          "controls": [
+            {
+              "label": "Norwegian Sea · Area chart",
+              "id": "areaMap",
+              "left": 969.84375,
+              "right": 1159,
+              "top": 48.71875,
+              "bottom": 78.71875,
+              "visible": true
+            },
+            {
+              "label": "Open ocean",
+              "id": "timedPatrol",
+              "left": 125,
+              "right": 351.734375,
+              "top": 136.265625,
+              "bottom": 172.265625,
+              "visible": true
+            },
+            {
+              "label": "Long patrol",
+              "id": "longPatrol",
+              "left": 125,
+              "right": 351.734375,
+              "top": 172.265625,
+              "bottom": 208.265625,
+              "visible": true
+            },
+            {
+              "label": "Broken convoy",
+              "id": "kelda",
+              "left": 125,
+              "right": 351.734375,
+              "top": 208.265625,
+              "bottom": 244.265625,
+              "visible": true
+            },
+            {
+              "label": "Sealed watch",
+              "id": "watch",
+              "left": 125,
+              "right": 351.734375,
+              "top": 244.265625,
+              "bottom": 280.265625,
+              "visible": true
+            },
+            {
+              "label": "Convoy crossing",
+              "id": "crossing",
+              "left": 125,
+              "right": 351.734375,
+              "top": 280.265625,
+              "bottom": 316.265625,
+              "visible": true
+            },
+            {
+              "label": "Sealed orders",
+              "id": "sealed",
+              "left": 125,
+              "right": 351.734375,
+              "top": 316.265625,
+              "bottom": 352.265625,
+              "visible": true
+            },
+            {
+              "label": "Watch relief",
+              "id": "relief",
+              "left": 125,
+              "right": 351.734375,
+              "top": 352.265625,
+              "bottom": 388.265625,
+              "visible": true
+            },
+            {
+              "label": "Early recall",
+              "id": "recall",
+              "left": 125,
+              "right": 351.734375,
+              "top": 388.265625,
+              "bottom": 424.265625,
+              "visible": true
+            },
+            {
+              "label": "Bergen",
+              "id": "berth",
+              "left": 125,
+              "right": 351.734375,
+              "top": 424.265625,
+              "bottom": 460.265625,
+              "visible": true
+            },
+            {
+              "label": "Bergen held",
+              "id": "queue",
+              "left": 125,
+              "right": 351.734375,
+              "top": 460.265625,
+              "bottom": 496.265625,
+              "visible": true
+            },
+            {
+              "label": "Pilot slots",
+              "id": "slot",
+              "left": 125,
+              "right": 351.734375,
+              "top": 496.265625,
+              "bottom": 532.265625,
+              "visible": true
+            },
+            {
+              "label": "Exchange",
+              "id": "exchange",
+              "left": 125,
+              "right": 351.734375,
+              "top": 532.265625,
+              "bottom": 568.265625,
+              "visible": true
+            },
+            {
+              "label": "Coastal drill",
+              "id": "drill",
+              "left": 125,
+              "right": 351.734375,
+              "top": 568.265625,
+              "bottom": 604.265625,
+              "visible": true
+            },
+            {
+              "label": "Back",
+              "id": "close",
+              "left": 121,
+              "right": 245,
+              "top": 629.265625,
+              "bottom": 671.265625,
+              "visible": true
+            },
+            {
+              "label": "Advanced",
+              "id": "advancedPlan",
+              "left": 899,
+              "right": 1023,
+              "top": 629.265625,
+              "bottom": 671.265625,
+              "visible": true
+            },
+            {
+              "label": "Start",
+              "id": "launchPlan",
+              "left": 1035,
+              "right": 1159,
+              "top": 629.265625,
+              "bottom": 671.265625,
+              "visible": true
+            }
+          ],
+          "rendered": 17,
+          "exposed": 17,
+          "panel": {
+            "left": 100,
+            "right": 1180,
+            "top": 33.71875,
+            "bottom": 686.265625,
+            "visible": true
+          },
+          "overflow": [
+            0,
+            0
+          ],
+          "brief": {
+            "text": "SABLE · 1987\nLong patrol\n\nHunt Petrel by 22:00. You can stay at sea after expiry, but missing the deadline costs the assignment.\n\nDifficulty\nDemanding\nDuration\n2 h\nStart\nLive exterior\nExit\nEast exit\nWest exit\n7.76 km\nEast exit\n8.66 km\nCourse · 360 s\nDirect route\nSABLE\nN\n2 km\nManual · 9 kn · Change course or speed to reach the exit\nCalm · East exit closed 13:58–15:28.\nNo scheduled damage. Return after completion or expiry · East exit · Hold 12 s.",
+            "left": 383.734375,
+            "right": 1159,
+            "top": 107.71875,
+            "bottom": 608.265625,
+            "visible": true,
+            "overflow": [
+              0,
+              0
+            ]
+          },
+          "selected": [
+            "long"
+          ],
+          "advanced": false,
+          "focus": "long"
+        }
+      },
+      "order": [
+        {
+          "id": "timedPatrol",
+          "mission": "battle",
+          "pressed": "true"
+        },
+        {
+          "id": "longPatrol",
+          "mission": "long",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "kelda",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "watch",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "crossing",
+          "duty": "crossing",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "sealed",
+          "duty": "sealed",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "relief",
+          "duty": "relief",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "recall",
+          "duty": "recall",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "berth",
+          "duty": "berth",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "queue",
+          "duty": "queue",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "slot",
+          "duty": "slot",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "exchange",
+          "duty": "exchange",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "drill",
+          "pressed": "false"
+        }
+      ],
+      "cycle": [
+        {
+          "focus": 1,
+          "ring": true,
+          "selected": [
+            1
+          ],
+          "visible": true
+        },
+        {
+          "focus": 2,
+          "ring": true,
+          "selected": [
+            2
+          ],
+          "visible": true
+        },
+        {
+          "focus": 3,
+          "ring": true,
+          "selected": [
+            3
+          ],
+          "visible": true
+        },
+        {
+          "focus": 4,
+          "ring": true,
+          "selected": [
+            4
+          ],
+          "visible": true
+        },
+        {
+          "focus": 5,
+          "ring": true,
+          "selected": [
+            5
+          ],
+          "visible": true
+        },
+        {
+          "focus": 6,
+          "ring": true,
+          "selected": [
+            6
+          ],
+          "visible": true
+        },
+        {
+          "focus": 7,
+          "ring": true,
+          "selected": [
+            7
+          ],
+          "visible": true
+        },
+        {
+          "focus": 8,
+          "ring": true,
+          "selected": [
+            8
+          ],
+          "visible": true
+        },
+        {
+          "focus": 9,
+          "ring": true,
+          "selected": [
+            9
+          ],
+          "visible": true
+        },
+        {
+          "focus": 10,
+          "ring": true,
+          "selected": [
+            10
+          ],
+          "visible": true
+        },
+        {
+          "focus": 11,
+          "ring": true,
+          "selected": [
+            11
+          ],
+          "visible": true
+        },
+        {
+          "focus": 12,
+          "ring": true,
+          "selected": [
+            12
+          ],
+          "visible": true
+        },
+        {
+          "focus": 0,
+          "ring": true,
+          "selected": [
+            0
+          ],
+          "visible": true
+        },
+        {
+          "focus": 12,
+          "ring": true,
+          "selected": [
+            12
+          ],
+          "visible": true
+        },
+        {
+          "focus": 0,
+          "ring": true,
+          "selected": [
+            0
+          ],
+          "visible": true
+        }
+      ],
+      "clock": "00:03",
+      "paused": false,
+      "orderClock": {
+        "elapsed": "00:06",
+        "task": "Hunt Petrel\nAssignment due 22:00",
+        "patrol": "119:54"
+      }
+    },
+    {
+      "width": 960,
+      "height": 600,
+      "scale": 100,
+      "mission": "[data-mission=drill]",
+      "deadline": "05:30",
+      "stages": {
+        "default": {
+          "controls": [
+            {
+              "label": "Norwegian Sea · Area chart",
+              "id": "areaMap",
+              "left": 730.640625,
+              "right": 919.796875,
+              "top": 36.21875,
+              "bottom": 66.21875,
+              "visible": true
+            },
+            {
+              "label": "Open ocean",
+              "id": "timedPatrol",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 119.765625,
+              "bottom": 148.765625,
+              "visible": true
+            },
+            {
+              "label": "Long patrol",
+              "id": "longPatrol",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 148.765625,
+              "bottom": 177.765625,
+              "visible": true
+            },
+            {
+              "label": "Broken convoy",
+              "id": "kelda",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 177.765625,
+              "bottom": 206.765625,
+              "visible": true
+            },
+            {
+              "label": "Sealed watch",
+              "id": "watch",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 206.765625,
+              "bottom": 235.765625,
+              "visible": true
+            },
+            {
+              "label": "Convoy crossing",
+              "id": "crossing",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 235.765625,
+              "bottom": 264.765625,
+              "visible": true
+            },
+            {
+              "label": "Sealed orders",
+              "id": "sealed",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 264.765625,
+              "bottom": 293.765625,
+              "visible": true
+            },
+            {
+              "label": "Watch relief",
+              "id": "relief",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 293.765625,
+              "bottom": 322.765625,
+              "visible": true
+            },
+            {
+              "label": "Early recall",
+              "id": "recall",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 322.765625,
+              "bottom": 351.765625,
+              "visible": true
+            },
+            {
+              "label": "Bergen",
+              "id": "berth",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 351.765625,
+              "bottom": 380.765625,
+              "visible": true
+            },
+            {
+              "label": "Bergen held",
+              "id": "queue",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 380.765625,
+              "bottom": 409.765625,
+              "visible": true
+            },
+            {
+              "label": "Pilot slots",
+              "id": "slot",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 409.765625,
+              "bottom": 438.765625,
+              "visible": true
+            },
+            {
+              "label": "Exchange",
+              "id": "exchange",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 438.765625,
+              "bottom": 467.765625,
+              "visible": true
+            },
+            {
+              "label": "Coastal drill",
+              "id": "drill",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 467.765625,
+              "bottom": 496.765625,
+              "visible": true
+            },
+            {
+              "label": "Back",
+              "id": "close",
+              "left": 40.203125,
+              "right": 164.203125,
+              "top": 521.765625,
+              "bottom": 563.765625,
+              "visible": true
+            },
+            {
+              "label": "Advanced",
+              "id": "advancedPlan",
+              "left": 659.796875,
+              "right": 783.796875,
+              "top": 521.765625,
+              "bottom": 563.765625,
+              "visible": true
+            },
+            {
+              "label": "Start",
+              "id": "launchPlan",
+              "left": 795.796875,
+              "right": 919.796875,
+              "top": 521.765625,
+              "bottom": 563.765625,
+              "visible": true
+            }
+          ],
+          "rendered": 17,
+          "exposed": 17,
+          "panel": {
+            "left": 19.203125,
+            "right": 940.796875,
+            "top": 21.21875,
+            "bottom": 578.765625,
+            "visible": true
+          },
+          "overflow": [
+            0,
+            0
+          ],
+          "brief": {
+            "text": "SABLE · 1987\nOpen ocean\n\nHunt Petrel, then return through your chosen exit.\n\nDifficulty\nStandard\nDuration\n22 min\nStart\nLive exterior\nExit\nEast exit\nWest exit\n7.76 km\nEast exit\n8.66 km\nCourse · 360 s\nDirect route\nSABLE\nN\n2 km\nManual · 9 kn · Change course or speed to reach the exit\nCalm · East exit closed 13:58–15:28.\nAfter the objective, stay inside the East exit for 12 s. Traffic restarts the timer.",
+            "left": 266.5,
+            "right": 919.796875,
+            "top": 95.21875,
+            "bottom": 500.765625,
+            "visible": true,
+            "overflow": [
+              0,
+              0
+            ]
+          },
+          "selected": [
+            "battle"
+          ],
+          "advanced": false,
+          "focus": "battle"
+        },
+        "advanced": {
+          "controls": [
+            {
+              "label": "Calm\n#1",
+              "left": 40.203125,
+              "right": 179.46875,
+              "top": 196.5,
+              "bottom": 254.5,
+              "visible": true
+            },
+            {
+              "label": "Settled\n#197",
+              "left": 184.46875,
+              "right": 323.734375,
+              "top": 196.5,
+              "bottom": 254.5,
+              "visible": true
+            },
+            {
+              "label": "Gale\n#92",
+              "left": 328.734375,
+              "right": 468,
+              "top": 196.5,
+              "bottom": 254.5,
+              "visible": true
+            },
+            {
+              "label": "encounterNumber",
+              "id": "encounterNumber",
+              "left": 122.921875,
+              "right": 378,
+              "top": 267.5,
+              "bottom": 303.5,
+              "visible": true
+            },
+            {
+              "label": "Random",
+              "id": "drawPlan",
+              "left": 386,
+              "right": 468,
+              "top": 266.5,
+              "bottom": 304.5,
+              "visible": true
+            },
+            {
+              "label": "East exit\n330 m radius · 16:53 still water",
+              "left": 40.203125,
+              "right": 251.609375,
+              "top": 354.046875,
+              "bottom": 427.046875,
+              "visible": true
+            },
+            {
+              "label": "West exit\n290 m radius · 15:08 still water",
+              "left": 256.609375,
+              "right": 468,
+              "top": 354.046875,
+              "bottom": 427.046875,
+              "visible": true
+            },
+            {
+              "label": "Standard\n2 kits · 60s",
+              "left": 492,
+              "right": 631.265625,
+              "top": 196.5,
+              "bottom": 254.5,
+              "visible": true
+            },
+            {
+              "label": "Extra hands\n1 kit · 90s",
+              "left": 636.265625,
+              "right": 775.53125,
+              "top": 196.5,
+              "bottom": 254.5,
+              "visible": true
+            },
+            {
+              "label": "Extra stores\n3 kits · 30s",
+              "left": 780.53125,
+              "right": 919.796875,
+              "top": 196.5,
+              "bottom": 254.5,
+              "visible": true
+            },
+            {
+              "label": "Route trial",
+              "id": "openCrossing",
+              "left": 40.203125,
+              "right": 164.203125,
+              "top": 462.046875,
+              "bottom": 504.046875,
+              "visible": true
+            },
+            {
+              "label": "Review briefing",
+              "id": "advancedPlan",
+              "left": 729.796875,
+              "right": 919.796875,
+              "top": 462.046875,
+              "bottom": 504.046875,
+              "visible": true
+            }
+          ],
+          "rendered": 12,
+          "exposed": 12,
+          "panel": {
+            "left": 19.203125,
+            "right": 940.796875,
+            "top": 80.953125,
+            "bottom": 519.046875,
+            "visible": true
+          },
+          "overflow": [
+            0,
+            0
+          ],
+          "brief": {
+            "text": "\n        \n          Sable · 1987\n          Open ocean\n          Hunt Petrel, then return through your chosen exit.\n          \n            DifficultyStandard\n            Duration22 min\n            StartLive exterior\n            ExitEast exit\n          \n        \n        \n    \n    \n    \n    \n      \n      \n      \n        \n        \n      \n      \n      West exit\n      7.76 km\n    \n      \n      \n      \n        \n        \n      \n      \n      East exit\n      8.66 km\n    \n    \n    \n    Course · 360 s\n    Direct route\n  \n    \n      \n      \n      SABLE\n    \n    \n      \n      \n      \n      N\n    \n    \n      \n      2 km\n    \n  \n        Manual · 9 kn · Change course or speed to reach the exitCalm · East exit closed 13:58–15:28.After the objective, stay inside the East exit for 12 s. Traffic restarts the timer.\n      ",
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "visible": false,
+            "overflow": [
+              0,
+              0
+            ]
+          },
+          "selected": [
+            "battle"
+          ],
+          "advanced": true,
+          "focus": "encounterNumber"
+        },
+        "returned": {
+          "controls": [
+            {
+              "label": "Norwegian Sea · Area chart",
+              "id": "areaMap",
+              "left": 730.640625,
+              "right": 919.796875,
+              "top": 36.21875,
+              "bottom": 66.21875,
+              "visible": true
+            },
+            {
+              "label": "Open ocean",
+              "id": "timedPatrol",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 119.765625,
+              "bottom": 148.765625,
+              "visible": true
+            },
+            {
+              "label": "Long patrol",
+              "id": "longPatrol",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 148.765625,
+              "bottom": 177.765625,
+              "visible": true
+            },
+            {
+              "label": "Broken convoy",
+              "id": "kelda",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 177.765625,
+              "bottom": 206.765625,
+              "visible": true
+            },
+            {
+              "label": "Sealed watch",
+              "id": "watch",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 206.765625,
+              "bottom": 235.765625,
+              "visible": true
+            },
+            {
+              "label": "Convoy crossing",
+              "id": "crossing",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 235.765625,
+              "bottom": 264.765625,
+              "visible": true
+            },
+            {
+              "label": "Sealed orders",
+              "id": "sealed",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 264.765625,
+              "bottom": 293.765625,
+              "visible": true
+            },
+            {
+              "label": "Watch relief",
+              "id": "relief",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 293.765625,
+              "bottom": 322.765625,
+              "visible": true
+            },
+            {
+              "label": "Early recall",
+              "id": "recall",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 322.765625,
+              "bottom": 351.765625,
+              "visible": true
+            },
+            {
+              "label": "Bergen",
+              "id": "berth",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 351.765625,
+              "bottom": 380.765625,
+              "visible": true
+            },
+            {
+              "label": "Bergen held",
+              "id": "queue",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 380.765625,
+              "bottom": 409.765625,
+              "visible": true
+            },
+            {
+              "label": "Pilot slots",
+              "id": "slot",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 409.765625,
+              "bottom": 438.765625,
+              "visible": true
+            },
+            {
+              "label": "Exchange",
+              "id": "exchange",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 438.765625,
+              "bottom": 467.765625,
+              "visible": true
+            },
+            {
+              "label": "Coastal drill",
+              "id": "drill",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 467.765625,
+              "bottom": 496.765625,
+              "visible": true
+            },
+            {
+              "label": "Back",
+              "id": "close",
+              "left": 40.203125,
+              "right": 164.203125,
+              "top": 521.765625,
+              "bottom": 563.765625,
+              "visible": true
+            },
+            {
+              "label": "Advanced",
+              "id": "advancedPlan",
+              "left": 659.796875,
+              "right": 783.796875,
+              "top": 521.765625,
+              "bottom": 563.765625,
+              "visible": true
+            },
+            {
+              "label": "Start",
+              "id": "launchPlan",
+              "left": 795.796875,
+              "right": 919.796875,
+              "top": 521.765625,
+              "bottom": 563.765625,
+              "visible": true
+            }
+          ],
+          "rendered": 17,
+          "exposed": 17,
+          "panel": {
+            "left": 19.203125,
+            "right": 940.796875,
+            "top": 21.21875,
+            "bottom": 578.765625,
+            "visible": true
+          },
+          "overflow": [
+            0,
+            0
+          ],
+          "brief": {
+            "text": "SABLE · 1987\nOpen ocean\n\nHunt Petrel, then return through your chosen exit.\n\nDifficulty\nStandard\nDuration\n22 min\nStart\nLive exterior\nExit\nEast exit\nWest exit\n7.76 km\nEast exit\n8.66 km\nCourse · 360 s\nDirect route\nSABLE\nN\n2 km\nManual · 9 kn · Change course or speed to reach the exit\nCalm · East exit closed 13:58–15:28.\nAfter the objective, stay inside the East exit for 12 s. Traffic restarts the timer.",
+            "left": 266.5,
+            "right": 919.796875,
+            "top": 95.21875,
+            "bottom": 500.765625,
+            "visible": true,
+            "overflow": [
+              0,
+              0
+            ]
+          },
+          "selected": [
+            "battle"
+          ],
+          "advanced": false,
+          "focus": "areaMap"
+        },
+        "selected": {
+          "controls": [
+            {
+              "label": "Norwegian Sea · Area chart",
+              "id": "areaMap",
+              "left": 730.640625,
+              "right": 919.796875,
+              "top": 36.21875,
+              "bottom": 66.21875,
+              "visible": true
+            },
+            {
+              "label": "Open ocean",
+              "id": "timedPatrol",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 119.765625,
+              "bottom": 148.765625,
+              "visible": true
+            },
+            {
+              "label": "Long patrol",
+              "id": "longPatrol",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 148.765625,
+              "bottom": 177.765625,
+              "visible": true
+            },
+            {
+              "label": "Broken convoy",
+              "id": "kelda",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 177.765625,
+              "bottom": 206.765625,
+              "visible": true
+            },
+            {
+              "label": "Sealed watch",
+              "id": "watch",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 206.765625,
+              "bottom": 235.765625,
+              "visible": true
+            },
+            {
+              "label": "Convoy crossing",
+              "id": "crossing",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 235.765625,
+              "bottom": 264.765625,
+              "visible": true
+            },
+            {
+              "label": "Sealed orders",
+              "id": "sealed",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 264.765625,
+              "bottom": 293.765625,
+              "visible": true
+            },
+            {
+              "label": "Watch relief",
+              "id": "relief",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 293.765625,
+              "bottom": 322.765625,
+              "visible": true
+            },
+            {
+              "label": "Early recall",
+              "id": "recall",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 322.765625,
+              "bottom": 351.765625,
+              "visible": true
+            },
+            {
+              "label": "Bergen",
+              "id": "berth",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 351.765625,
+              "bottom": 380.765625,
+              "visible": true
+            },
+            {
+              "label": "Bergen held",
+              "id": "queue",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 380.765625,
+              "bottom": 409.765625,
+              "visible": true
+            },
+            {
+              "label": "Pilot slots",
+              "id": "slot",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 409.765625,
+              "bottom": 438.765625,
+              "visible": true
+            },
+            {
+              "label": "Exchange",
+              "id": "exchange",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 438.765625,
+              "bottom": 467.765625,
+              "visible": true
+            },
+            {
+              "label": "Coastal drill",
+              "id": "drill",
+              "left": 44.203125,
+              "right": 234.5,
+              "top": 467.765625,
+              "bottom": 496.765625,
+              "visible": true
+            },
+            {
+              "label": "Back",
+              "id": "close",
+              "left": 40.203125,
+              "right": 164.203125,
+              "top": 521.765625,
+              "bottom": 563.765625,
+              "visible": true
+            },
+            {
+              "label": "Advanced",
+              "id": "advancedPlan",
+              "left": 659.796875,
+              "right": 783.796875,
+              "top": 521.765625,
+              "bottom": 563.765625,
+              "visible": true
+            },
+            {
+              "label": "Start",
+              "id": "launchPlan",
+              "left": 795.796875,
+              "right": 919.796875,
+              "top": 521.765625,
+              "bottom": 563.765625,
+              "visible": true
+            }
+          ],
+          "rendered": 17,
+          "exposed": 17,
+          "panel": {
+            "left": 19.203125,
+            "right": 940.796875,
+            "top": 21.21875,
+            "bottom": 578.765625,
+            "visible": true
+          },
+          "overflow": [
+            0,
+            0
+          ],
+          "brief": {
+            "text": "SABLE · 1987\nCoastal drill\n\nHunt Petrel and return through either exit on a short coastal route.\n\nDifficulty\nIntroductory\nDuration\n05:30 limit\nStart\nLive exterior\nExit\nEast exit\nWest exit\n1.10 km\nEast exit\n1.16 km\nCourse · 215 s\nDirect route\nSABLE\nN\n500 m\nManual · 9 kn · Exit entry at ~03:35\nCalm · East closed 02:33–04:03.\nHold blocked until 04:03.\nAfter the objective, hold East exit for 12 s.",
+            "left": 266.5,
+            "right": 919.796875,
+            "top": 95.21875,
+            "bottom": 500.765625,
+            "visible": true,
+            "overflow": [
+              0,
+              0
+            ]
+          },
+          "selected": [
+            "drill"
+          ],
+          "advanced": false,
+          "focus": "drill"
+        }
+      },
+      "order": [
+        {
+          "id": "timedPatrol",
+          "mission": "battle",
+          "pressed": "true"
+        },
+        {
+          "id": "longPatrol",
+          "mission": "long",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "kelda",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "watch",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "crossing",
+          "duty": "crossing",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "sealed",
+          "duty": "sealed",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "relief",
+          "duty": "relief",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "recall",
+          "duty": "recall",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "berth",
+          "duty": "berth",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "queue",
+          "duty": "queue",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "slot",
+          "duty": "slot",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "exchange",
+          "duty": "exchange",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "drill",
+          "pressed": "false"
+        }
+      ],
+      "cycle": [
+        {
+          "focus": 1,
+          "ring": true,
+          "selected": [
+            1
+          ],
+          "visible": true
+        },
+        {
+          "focus": 2,
+          "ring": true,
+          "selected": [
+            2
+          ],
+          "visible": true
+        },
+        {
+          "focus": 3,
+          "ring": true,
+          "selected": [
+            3
+          ],
+          "visible": true
+        },
+        {
+          "focus": 4,
+          "ring": true,
+          "selected": [
+            4
+          ],
+          "visible": true
+        },
+        {
+          "focus": 5,
+          "ring": true,
+          "selected": [
+            5
+          ],
+          "visible": true
+        },
+        {
+          "focus": 6,
+          "ring": true,
+          "selected": [
+            6
+          ],
+          "visible": true
+        },
+        {
+          "focus": 7,
+          "ring": true,
+          "selected": [
+            7
+          ],
+          "visible": true
+        },
+        {
+          "focus": 8,
+          "ring": true,
+          "selected": [
+            8
+          ],
+          "visible": true
+        },
+        {
+          "focus": 9,
+          "ring": true,
+          "selected": [
+            9
+          ],
+          "visible": true
+        },
+        {
+          "focus": 10,
+          "ring": true,
+          "selected": [
+            10
+          ],
+          "visible": true
+        },
+        {
+          "focus": 11,
+          "ring": true,
+          "selected": [
+            11
+          ],
+          "visible": true
+        },
+        {
+          "focus": 12,
+          "ring": true,
+          "selected": [
+            12
+          ],
+          "visible": true
+        },
+        {
+          "focus": 0,
+          "ring": true,
+          "selected": [
+            0
+          ],
+          "visible": true
+        },
+        {
+          "focus": 12,
+          "ring": true,
+          "selected": [
+            12
+          ],
+          "visible": true
+        },
+        {
+          "focus": 0,
+          "ring": true,
+          "selected": [
+            0
+          ],
+          "visible": true
+        }
+      ],
+      "clock": "00:01 / 05:30",
+      "paused": false
+    },
+    {
+      "width": 1152,
+      "height": 720,
+      "scale": 120,
+      "mission": "[data-duty=exchange]",
+      "deadline": "22:00",
+      "stages": {
+        "default": {
+          "controls": [
+            {
+              "label": "Norwegian Sea · Area chart",
+              "id": "areaMap",
+              "left": 905.84375,
+              "right": 1095,
+              "top": 41.03125,
+              "bottom": 71.03125,
+              "visible": true
+            },
+            {
+              "label": "Open ocean",
+              "id": "timedPatrol",
+              "left": 61,
+              "right": 287.734375,
+              "top": 128.578125,
+              "bottom": 165.53125,
+              "visible": true
+            },
+            {
+              "label": "Long patrol",
+              "id": "longPatrol",
+              "left": 61,
+              "right": 287.734375,
+              "top": 165.53125,
+              "bottom": 202.484375,
+              "visible": true
+            },
+            {
+              "label": "Broken convoy",
+              "id": "kelda",
+              "left": 61,
+              "right": 287.734375,
+              "top": 202.484375,
+              "bottom": 239.4375,
+              "visible": true
+            },
+            {
+              "label": "Sealed watch",
+              "id": "watch",
+              "left": 61,
+              "right": 287.734375,
+              "top": 239.4375,
+              "bottom": 276.390625,
+              "visible": true
+            },
+            {
+              "label": "Convoy crossing",
+              "id": "crossing",
+              "left": 61,
+              "right": 287.734375,
+              "top": 276.390625,
+              "bottom": 313.34375,
+              "visible": true
+            },
+            {
+              "label": "Sealed orders",
+              "id": "sealed",
+              "left": 61,
+              "right": 287.734375,
+              "top": 313.34375,
+              "bottom": 350.296875,
+              "visible": true
+            },
+            {
+              "label": "Watch relief",
+              "id": "relief",
+              "left": 61,
+              "right": 287.734375,
+              "top": 350.296875,
+              "bottom": 387.25,
+              "visible": true
+            },
+            {
+              "label": "Early recall",
+              "id": "recall",
+              "left": 61,
+              "right": 287.734375,
+              "top": 387.25,
+              "bottom": 424.203125,
+              "visible": true
+            },
+            {
+              "label": "Bergen",
+              "id": "berth",
+              "left": 61,
+              "right": 287.734375,
+              "top": 424.203125,
+              "bottom": 461.15625,
+              "visible": true
+            },
+            {
+              "label": "Bergen held",
+              "id": "queue",
+              "left": 61,
+              "right": 287.734375,
+              "top": 461.15625,
+              "bottom": 498.109375,
+              "visible": true
+            },
+            {
+              "label": "Pilot slots",
+              "id": "slot",
+              "left": 61,
+              "right": 287.734375,
+              "top": 498.109375,
+              "bottom": 535.0625,
+              "visible": true
+            },
+            {
+              "label": "Exchange",
+              "id": "exchange",
+              "left": 61,
+              "right": 287.734375,
+              "top": 535.0625,
+              "bottom": 572.015625,
+              "visible": true
+            },
+            {
+              "label": "Coastal drill",
+              "id": "drill",
+              "left": 61,
+              "right": 287.734375,
+              "top": 572.015625,
+              "bottom": 608.96875,
+              "visible": true
+            },
+            {
+              "label": "Back",
+              "id": "close",
+              "left": 57,
+              "right": 181,
+              "top": 633.96875,
+              "bottom": 678.96875,
+              "visible": true
+            },
+            {
+              "label": "Advanced",
+              "id": "advancedPlan",
+              "left": 828.859375,
+              "right": 959,
+              "top": 633.96875,
+              "bottom": 678.96875,
+              "visible": true
+            },
+            {
+              "label": "Start",
+              "id": "launchPlan",
+              "left": 971,
+              "right": 1095,
+              "top": 633.96875,
+              "bottom": 678.96875,
+              "visible": true
+            }
+          ],
+          "rendered": 17,
+          "exposed": 17,
+          "panel": {
+            "left": 36,
+            "right": 1116,
+            "top": 26.03125,
+            "bottom": 693.96875,
+            "visible": true
+          },
+          "overflow": [
+            0,
+            0
+          ],
+          "brief": {
+            "text": "SABLE · 1987\nOpen ocean\n\nHunt Petrel, then return through your chosen exit.\n\nDifficulty\nStandard\nDuration\n22 min\nStart\nLive exterior\nExit\nEast exit\nWest exit\n7.76 km\nEast exit\n8.66 km\nCourse · 360 s\nDirect route\nSABLE\nN\n2 km\nManual · 9 kn · Change course or speed to reach the exit\nCalm · East exit closed 13:58–15:28.\nAfter the objective, stay inside the East exit for 12 s. Traffic restarts the timer.",
+            "left": 319.734375,
+            "right": 1095,
+            "top": 100.03125,
+            "bottom": 612.96875,
+            "visible": true,
+            "overflow": [
+              0,
+              0
+            ]
+          },
+          "selected": [
+            "battle"
+          ],
+          "advanced": false,
+          "focus": "battle"
+        },
+        "advanced": {
+          "controls": [
+            {
+              "label": "Calm\n#1",
+              "left": 57,
+              "right": 222.671875,
+              "top": 258,
+              "bottom": 319,
+              "visible": true
+            },
+            {
+              "label": "Settled\n#197",
+              "left": 227.671875,
+              "right": 393.328125,
+              "top": 258,
+              "bottom": 319,
+              "visible": true
+            },
+            {
+              "label": "Gale\n#92",
+              "left": 398.328125,
+              "right": 564,
+              "top": 258,
+              "bottom": 319,
+              "visible": true
+            },
+            {
+              "label": "encounterNumber",
+              "id": "encounterNumber",
+              "left": 139.71875,
+              "right": 474,
+              "top": 333.5,
+              "bottom": 369.5,
+              "visible": true
+            },
+            {
+              "label": "Random",
+              "id": "drawPlan",
+              "left": 482,
+              "right": 564,
+              "top": 331,
+              "bottom": 372,
+              "visible": true
+            },
+            {
+              "label": "East exit\n330 m radius · 16:53 still water",
+              "left": 57,
+              "right": 308,
+              "top": 421.546875,
+              "bottom": 482.546875,
+              "visible": true
+            },
+            {
+              "label": "West exit\n290 m radius · 15:08 still water",
+              "left": 313,
+              "right": 564,
+              "top": 421.546875,
+              "bottom": 482.546875,
+              "visible": true
+            },
+            {
+              "label": "Standard\n2 kits · 60s",
+              "left": 588,
+              "right": 753.671875,
+              "top": 258,
+              "bottom": 319,
+              "visible": true
+            },
+            {
+              "label": "Extra hands\n1 kit · 90s",
+              "left": 758.671875,
+              "right": 924.328125,
+              "top": 258,
+              "bottom": 319,
+              "visible": true
+            },
+            {
+              "label": "Extra stores\n3 kits · 30s",
+              "left": 929.328125,
+              "right": 1095,
+              "top": 258,
+              "bottom": 319,
+              "visible": true
+            },
+            {
+              "label": "Route trial",
+              "id": "openCrossing",
+              "left": 57,
+              "right": 190.5625,
+              "top": 517.546875,
+              "bottom": 562.546875,
+              "visible": true
+            },
+            {
+              "label": "Review briefing",
+              "id": "advancedPlan",
+              "left": 905,
+              "right": 1095,
+              "top": 517.546875,
+              "bottom": 562.546875,
+              "visible": true
+            }
+          ],
+          "rendered": 12,
+          "exposed": 12,
+          "panel": {
+            "left": 36,
+            "right": 1116,
+            "top": 142.453125,
+            "bottom": 577.546875,
+            "visible": true
+          },
+          "overflow": [
+            0,
+            0
+          ],
+          "brief": {
+            "text": "\n        \n          Sable · 1987\n          Open ocean\n          Hunt Petrel, then return through your chosen exit.\n          \n            DifficultyStandard\n            Duration22 min\n            StartLive exterior\n            ExitEast exit\n          \n        \n        \n    \n    \n    \n    \n      \n      \n      \n        \n        \n      \n      \n      West exit\n      7.76 km\n    \n      \n      \n      \n        \n        \n      \n      \n      East exit\n      8.66 km\n    \n    \n    \n    Course · 360 s\n    Direct route\n  \n    \n      \n      \n      SABLE\n    \n    \n      \n      \n      \n      N\n    \n    \n      \n      2 km\n    \n  \n        Manual · 9 kn · Change course or speed to reach the exitCalm · East exit closed 13:58–15:28.After the objective, stay inside the East exit for 12 s. Traffic restarts the timer.\n      ",
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "visible": false,
+            "overflow": [
+              0,
+              0
+            ]
+          },
+          "selected": [
+            "battle"
+          ],
+          "advanced": true,
+          "focus": "encounterNumber"
+        },
+        "returned": {
+          "controls": [
+            {
+              "label": "Norwegian Sea · Area chart",
+              "id": "areaMap",
+              "left": 905.84375,
+              "right": 1095,
+              "top": 41.03125,
+              "bottom": 71.03125,
+              "visible": true
+            },
+            {
+              "label": "Open ocean",
+              "id": "timedPatrol",
+              "left": 61,
+              "right": 287.734375,
+              "top": 128.578125,
+              "bottom": 165.53125,
+              "visible": true
+            },
+            {
+              "label": "Long patrol",
+              "id": "longPatrol",
+              "left": 61,
+              "right": 287.734375,
+              "top": 165.53125,
+              "bottom": 202.484375,
+              "visible": true
+            },
+            {
+              "label": "Broken convoy",
+              "id": "kelda",
+              "left": 61,
+              "right": 287.734375,
+              "top": 202.484375,
+              "bottom": 239.4375,
+              "visible": true
+            },
+            {
+              "label": "Sealed watch",
+              "id": "watch",
+              "left": 61,
+              "right": 287.734375,
+              "top": 239.4375,
+              "bottom": 276.390625,
+              "visible": true
+            },
+            {
+              "label": "Convoy crossing",
+              "id": "crossing",
+              "left": 61,
+              "right": 287.734375,
+              "top": 276.390625,
+              "bottom": 313.34375,
+              "visible": true
+            },
+            {
+              "label": "Sealed orders",
+              "id": "sealed",
+              "left": 61,
+              "right": 287.734375,
+              "top": 313.34375,
+              "bottom": 350.296875,
+              "visible": true
+            },
+            {
+              "label": "Watch relief",
+              "id": "relief",
+              "left": 61,
+              "right": 287.734375,
+              "top": 350.296875,
+              "bottom": 387.25,
+              "visible": true
+            },
+            {
+              "label": "Early recall",
+              "id": "recall",
+              "left": 61,
+              "right": 287.734375,
+              "top": 387.25,
+              "bottom": 424.203125,
+              "visible": true
+            },
+            {
+              "label": "Bergen",
+              "id": "berth",
+              "left": 61,
+              "right": 287.734375,
+              "top": 424.203125,
+              "bottom": 461.15625,
+              "visible": true
+            },
+            {
+              "label": "Bergen held",
+              "id": "queue",
+              "left": 61,
+              "right": 287.734375,
+              "top": 461.15625,
+              "bottom": 498.109375,
+              "visible": true
+            },
+            {
+              "label": "Pilot slots",
+              "id": "slot",
+              "left": 61,
+              "right": 287.734375,
+              "top": 498.109375,
+              "bottom": 535.0625,
+              "visible": true
+            },
+            {
+              "label": "Exchange",
+              "id": "exchange",
+              "left": 61,
+              "right": 287.734375,
+              "top": 535.0625,
+              "bottom": 572.015625,
+              "visible": true
+            },
+            {
+              "label": "Coastal drill",
+              "id": "drill",
+              "left": 61,
+              "right": 287.734375,
+              "top": 572.015625,
+              "bottom": 608.96875,
+              "visible": true
+            },
+            {
+              "label": "Back",
+              "id": "close",
+              "left": 57,
+              "right": 181,
+              "top": 633.96875,
+              "bottom": 678.96875,
+              "visible": true
+            },
+            {
+              "label": "Advanced",
+              "id": "advancedPlan",
+              "left": 828.859375,
+              "right": 959,
+              "top": 633.96875,
+              "bottom": 678.96875,
+              "visible": true
+            },
+            {
+              "label": "Start",
+              "id": "launchPlan",
+              "left": 971,
+              "right": 1095,
+              "top": 633.96875,
+              "bottom": 678.96875,
+              "visible": true
+            }
+          ],
+          "rendered": 17,
+          "exposed": 17,
+          "panel": {
+            "left": 36,
+            "right": 1116,
+            "top": 26.03125,
+            "bottom": 693.96875,
+            "visible": true
+          },
+          "overflow": [
+            0,
+            0
+          ],
+          "brief": {
+            "text": "SABLE · 1987\nOpen ocean\n\nHunt Petrel, then return through your chosen exit.\n\nDifficulty\nStandard\nDuration\n22 min\nStart\nLive exterior\nExit\nEast exit\nWest exit\n7.76 km\nEast exit\n8.66 km\nCourse · 360 s\nDirect route\nSABLE\nN\n2 km\nManual · 9 kn · Change course or speed to reach the exit\nCalm · East exit closed 13:58–15:28.\nAfter the objective, stay inside the East exit for 12 s. Traffic restarts the timer.",
+            "left": 319.734375,
+            "right": 1095,
+            "top": 100.03125,
+            "bottom": 612.96875,
+            "visible": true,
+            "overflow": [
+              0,
+              0
+            ]
+          },
+          "selected": [
+            "battle"
+          ],
+          "advanced": false,
+          "focus": "areaMap"
+        },
+        "selected": {
+          "controls": [
+            {
+              "label": "Norwegian Sea · Area chart",
+              "id": "areaMap",
+              "left": 905.84375,
+              "right": 1095,
+              "top": 41.03125,
+              "bottom": 71.03125,
+              "visible": true
+            },
+            {
+              "label": "Open ocean",
+              "id": "timedPatrol",
+              "left": 61,
+              "right": 287.734375,
+              "top": 128.578125,
+              "bottom": 165.53125,
+              "visible": true
+            },
+            {
+              "label": "Long patrol",
+              "id": "longPatrol",
+              "left": 61,
+              "right": 287.734375,
+              "top": 165.53125,
+              "bottom": 202.484375,
+              "visible": true
+            },
+            {
+              "label": "Broken convoy",
+              "id": "kelda",
+              "left": 61,
+              "right": 287.734375,
+              "top": 202.484375,
+              "bottom": 239.4375,
+              "visible": true
+            },
+            {
+              "label": "Sealed watch",
+              "id": "watch",
+              "left": 61,
+              "right": 287.734375,
+              "top": 239.4375,
+              "bottom": 276.390625,
+              "visible": true
+            },
+            {
+              "label": "Convoy crossing",
+              "id": "crossing",
+              "left": 61,
+              "right": 287.734375,
+              "top": 276.390625,
+              "bottom": 313.34375,
+              "visible": true
+            },
+            {
+              "label": "Sealed orders",
+              "id": "sealed",
+              "left": 61,
+              "right": 287.734375,
+              "top": 313.34375,
+              "bottom": 350.296875,
+              "visible": true
+            },
+            {
+              "label": "Watch relief",
+              "id": "relief",
+              "left": 61,
+              "right": 287.734375,
+              "top": 350.296875,
+              "bottom": 387.25,
+              "visible": true
+            },
+            {
+              "label": "Early recall",
+              "id": "recall",
+              "left": 61,
+              "right": 287.734375,
+              "top": 387.25,
+              "bottom": 424.203125,
+              "visible": true
+            },
+            {
+              "label": "Bergen",
+              "id": "berth",
+              "left": 61,
+              "right": 287.734375,
+              "top": 424.203125,
+              "bottom": 461.15625,
+              "visible": true
+            },
+            {
+              "label": "Bergen held",
+              "id": "queue",
+              "left": 61,
+              "right": 287.734375,
+              "top": 461.15625,
+              "bottom": 498.109375,
+              "visible": true
+            },
+            {
+              "label": "Pilot slots",
+              "id": "slot",
+              "left": 61,
+              "right": 287.734375,
+              "top": 498.109375,
+              "bottom": 535.0625,
+              "visible": true
+            },
+            {
+              "label": "Exchange",
+              "id": "exchange",
+              "left": 61,
+              "right": 287.734375,
+              "top": 535.0625,
+              "bottom": 572.015625,
+              "visible": true
+            },
+            {
+              "label": "Coastal drill",
+              "id": "drill",
+              "left": 61,
+              "right": 287.734375,
+              "top": 572.015625,
+              "bottom": 608.96875,
+              "visible": true
+            },
+            {
+              "label": "Back",
+              "id": "close",
+              "left": 57,
+              "right": 181,
+              "top": 633.96875,
+              "bottom": 678.96875,
+              "visible": true
+            },
+            {
+              "label": "Advanced",
+              "id": "advancedPlan",
+              "left": 828.859375,
+              "right": 959,
+              "top": 633.96875,
+              "bottom": 678.96875,
+              "visible": true
+            },
+            {
+              "label": "Start",
+              "id": "launchPlan",
+              "left": 971,
+              "right": 1095,
+              "top": 633.96875,
+              "bottom": 678.96875,
+              "visible": true
+            }
+          ],
+          "rendered": 17,
+          "exposed": 17,
+          "panel": {
+            "left": 36,
+            "right": 1116,
+            "top": 26.03125,
+            "bottom": 693.96875,
+            "visible": true
+          },
+          "overflow": [
+            0,
+            0
+          ],
+          "brief": {
+            "text": "SABLE · 1987\nExchange\n\nBook at 01:00. East pilots receive a revised schedule at 02:00 and may switch to West.\n\nDifficulty\nDemanding\nDuration\n22 min\nStart\nPaused chart\nExit\nEast exit\nWest exit\n7.76 km\nEast exit\n8.66 km\nCourse · 360 s\nDirect route\n03:00 estimate\n1459 m from start\nSABLE\nN\n2 km\nAuto · 16 kn · East exit\nCalm · East closed 13:58–15:28.\nChoose one pilot slot at 01:00. Complete the exit hold before your slot closes.",
+            "left": 319.734375,
+            "right": 1095,
+            "top": 100.03125,
+            "bottom": 612.96875,
+            "visible": true,
+            "overflow": [
+              0,
+              0
+            ]
+          },
+          "selected": [
+            "exchange"
+          ],
+          "advanced": false,
+          "focus": "exchange"
+        }
+      },
+      "order": [
+        {
+          "id": "timedPatrol",
+          "mission": "battle",
+          "pressed": "true"
+        },
+        {
+          "id": "longPatrol",
+          "mission": "long",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "kelda",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "watch",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "crossing",
+          "duty": "crossing",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "sealed",
+          "duty": "sealed",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "relief",
+          "duty": "relief",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "recall",
+          "duty": "recall",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "berth",
+          "duty": "berth",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "queue",
+          "duty": "queue",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "slot",
+          "duty": "slot",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "exchange",
+          "duty": "exchange",
+          "pressed": "false"
+        },
+        {
+          "id": "",
+          "mission": "drill",
+          "pressed": "false"
+        }
+      ],
+      "cycle": [
+        {
+          "focus": 1,
+          "ring": true,
+          "selected": [
+            1
+          ],
+          "visible": true
+        },
+        {
+          "focus": 2,
+          "ring": true,
+          "selected": [
+            2
+          ],
+          "visible": true
+        },
+        {
+          "focus": 3,
+          "ring": true,
+          "selected": [
+            3
+          ],
+          "visible": true
+        },
+        {
+          "focus": 4,
+          "ring": true,
+          "selected": [
+            4
+          ],
+          "visible": true
+        },
+        {
+          "focus": 5,
+          "ring": true,
+          "selected": [
+            5
+          ],
+          "visible": true
+        },
+        {
+          "focus": 6,
+          "ring": true,
+          "selected": [
+            6
+          ],
+          "visible": true
+        },
+        {
+          "focus": 7,
+          "ring": true,
+          "selected": [
+            7
+          ],
+          "visible": true
+        },
+        {
+          "focus": 8,
+          "ring": true,
+          "selected": [
+            8
+          ],
+          "visible": true
+        },
+        {
+          "focus": 9,
+          "ring": true,
+          "selected": [
+            9
+          ],
+          "visible": true
+        },
+        {
+          "focus": 10,
+          "ring": true,
+          "selected": [
+            10
+          ],
+          "visible": true
+        },
+        {
+          "focus": 11,
+          "ring": true,
+          "selected": [
+            11
+          ],
+          "visible": true
+        },
+        {
+          "focus": 12,
+          "ring": true,
+          "selected": [
+            12
+          ],
+          "visible": true
+        },
+        {
+          "focus": 0,
+          "ring": true,
+          "selected": [
+            0
+          ],
+          "visible": true
+        },
+        {
+          "focus": 12,
+          "ring": true,
+          "selected": [
+            12
+          ],
+          "visible": true
+        },
+        {
+          "focus": 0,
+          "ring": true,
+          "selected": [
+            0
+          ],
+          "visible": true
+        }
+      ],
+      "clock": "00:00 / 22:00",
+      "paused": true
+    }
+  ],
+  "losses": [],
+  "errors": [],
+  "passed": true
+}

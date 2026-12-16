@@ -1,0 +1,666 @@
+{
+  "baseline": true,
+  "browser": "156.0.8078.79",
+  "sha256": "5d295cac25eb7a5274dda9eb88640044cef4c29698cbe061e85faadcf6ffda8e",
+  "method": "Offline Custom planner. Count rendered controls and fully exposed controls by hit testing four inset corners. Dimensions in CSS pixels.",
+  "runs": [
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "mission": "#longPatrol",
+      "deadline": "120:00",
+      "stages": {
+        "default": {
+          "controls": [
+            {
+              "label": "Norwegian Sea · 1987 · Area chart",
+              "id": "areaMap",
+              "left": 239,
+              "right": 468.578125,
+              "top": 106.203125,
+              "bottom": 136.203125,
+              "visible": true
+            },
+            {
+              "label": "Open ocean",
+              "left": 705.046875,
+              "right": 804.328125,
+              "top": 106.203125,
+              "bottom": 136.203125,
+              "visible": true
+            },
+            {
+              "label": "Convoy crossing",
+              "left": 809.328125,
+              "right": 937.03125,
+              "top": 106.203125,
+              "bottom": 136.203125,
+              "visible": true
+            },
+            {
+              "label": "Coastal drill",
+              "left": 942.03125,
+              "right": 1041,
+              "top": 106.203125,
+              "bottom": 136.203125,
+              "visible": true
+            },
+            {
+              "label": "Timed · 22 min",
+              "id": "timedPatrol",
+              "left": 239,
+              "right": 418.5,
+              "top": 453.203125,
+              "bottom": 484.203125,
+              "visible": true
+            },
+            {
+              "label": "Long patrol · 2 h",
+              "id": "longPatrol",
+              "left": 423.5,
+              "right": 603,
+              "top": 453.203125,
+              "bottom": 484.203125,
+              "visible": true
+            },
+            {
+              "label": "Standard battle",
+              "left": 627,
+              "right": 761.671875,
+              "top": 150.203125,
+              "bottom": 181.203125,
+              "visible": true
+            },
+            {
+              "label": "Broken convoy",
+              "left": 766.671875,
+              "right": 901.328125,
+              "top": 150.203125,
+              "bottom": 181.203125,
+              "visible": true
+            },
+            {
+              "label": "Sealed watch",
+              "left": 906.328125,
+              "right": 1041,
+              "top": 150.203125,
+              "bottom": 181.203125,
+              "visible": true
+            },
+            {
+              "label": "Calm\n#1",
+              "left": 627,
+              "right": 761.671875,
+              "top": 187.203125,
+              "bottom": 238.203125,
+              "visible": true
+            },
+            {
+              "label": "Settled\n#197",
+              "left": 766.671875,
+              "right": 901.328125,
+              "top": 187.203125,
+              "bottom": 238.203125,
+              "visible": true
+            },
+            {
+              "label": "Gale\n#92",
+              "left": 906.328125,
+              "right": 1041,
+              "top": 187.203125,
+              "bottom": 238.203125,
+              "visible": true
+            },
+            {
+              "label": "encounterNumber",
+              "id": "encounterNumber",
+              "left": 709.71875,
+              "right": 951,
+              "top": 246.203125,
+              "bottom": 282.203125,
+              "visible": true
+            },
+            {
+              "label": "Random",
+              "id": "drawPlan",
+              "left": 959,
+              "right": 1041,
+              "top": 249.203125,
+              "bottom": 279.203125,
+              "visible": true
+            },
+            {
+              "label": "East exit\n330 m radius · 16:53 still water",
+              "left": 627,
+              "right": 831.5,
+              "top": 313.203125,
+              "bottom": 379.203125,
+              "visible": true
+            },
+            {
+              "label": "West exit\n290 m radius · 15:08 still water",
+              "left": 836.5,
+              "right": 1041,
+              "top": 313.203125,
+              "bottom": 379.203125,
+              "visible": true
+            },
+            {
+              "label": "Standard\n2 kits · 60s",
+              "left": 627,
+              "right": 761.671875,
+              "top": 410.203125,
+              "bottom": 461.203125,
+              "visible": true
+            },
+            {
+              "label": "Extra hands\n1 kit · 90s",
+              "left": 766.671875,
+              "right": 901.328125,
+              "top": 410.203125,
+              "bottom": 461.203125,
+              "visible": true
+            },
+            {
+              "label": "Extra stores\n3 kits · 30s",
+              "left": 906.328125,
+              "right": 1041,
+              "top": 410.203125,
+              "bottom": 461.203125,
+              "visible": true
+            },
+            {
+              "label": "Back",
+              "id": "close",
+              "left": 239,
+              "right": 299.34375,
+              "top": 611.78125,
+              "bottom": 650.78125,
+              "visible": true
+            },
+            {
+              "label": "Route trial",
+              "id": "openCrossing",
+              "left": 309.34375,
+              "right": 392.609375,
+              "top": 611.78125,
+              "bottom": 650.78125,
+              "visible": true
+            },
+            {
+              "label": "Begin battle",
+              "id": "launchPlan",
+              "left": 402.609375,
+              "right": 534.765625,
+              "top": 611.78125,
+              "bottom": 650.78125,
+              "visible": true
+            }
+          ],
+          "rendered": 22,
+          "exposed": 22,
+          "panel": {
+            "left": 210,
+            "right": 1070,
+            "top": 59.203125,
+            "bottom": 660.78125,
+            "visible": true
+          },
+          "overflow": [
+            0,
+            0
+          ],
+          "brief": null,
+          "selected": [],
+          "advanced": true,
+          "focus": "encounterNumber"
+        }
+      }
+    },
+    {
+      "width": 960,
+      "height": 600,
+      "scale": 100,
+      "mission": "[data-mission=drill]",
+      "deadline": "05:30",
+      "stages": {
+        "default": {
+          "controls": [
+            {
+              "label": "Norwegian Sea · 1987 · Area chart",
+              "id": "areaMap",
+              "left": 79,
+              "right": 308.578125,
+              "top": 77.15625,
+              "bottom": 107.15625,
+              "visible": true
+            },
+            {
+              "label": "Open ocean",
+              "left": 545.046875,
+              "right": 644.328125,
+              "top": 77.15625,
+              "bottom": 107.15625,
+              "visible": true
+            },
+            {
+              "label": "Convoy crossing",
+              "left": 649.328125,
+              "right": 777.03125,
+              "top": 77.15625,
+              "bottom": 107.15625,
+              "visible": true
+            },
+            {
+              "label": "Coastal drill",
+              "left": 782.03125,
+              "right": 881,
+              "top": 77.15625,
+              "bottom": 107.15625,
+              "visible": true
+            },
+            {
+              "label": "Timed · 22 min",
+              "id": "timedPatrol",
+              "left": 79,
+              "right": 226.5,
+              "top": 369.28125,
+              "bottom": 398.28125,
+              "visible": true
+            },
+            {
+              "label": "Long patrol · 2 h",
+              "id": "longPatrol",
+              "left": 231.5,
+              "right": 379,
+              "top": 369.28125,
+              "bottom": 398.28125,
+              "visible": true
+            },
+            {
+              "label": "Standard battle",
+              "left": 397,
+              "right": 555,
+              "top": 118.15625,
+              "bottom": 143.15625,
+              "visible": true
+            },
+            {
+              "label": "Broken convoy",
+              "left": 560,
+              "right": 718,
+              "top": 118.15625,
+              "bottom": 143.15625,
+              "visible": true
+            },
+            {
+              "label": "Sealed watch",
+              "left": 723,
+              "right": 881,
+              "top": 118.15625,
+              "bottom": 143.15625,
+              "visible": true
+            },
+            {
+              "label": "Calm\n#1",
+              "left": 397,
+              "right": 555,
+              "top": 147.15625,
+              "bottom": 196.15625,
+              "visible": true
+            },
+            {
+              "label": "Settled\n#197",
+              "left": 560,
+              "right": 718,
+              "top": 147.15625,
+              "bottom": 196.15625,
+              "visible": true
+            },
+            {
+              "label": "Gale\n#92",
+              "left": 723,
+              "right": 881,
+              "top": 147.15625,
+              "bottom": 196.15625,
+              "visible": true
+            },
+            {
+              "label": "encounterNumber",
+              "id": "encounterNumber",
+              "left": 479.71875,
+              "right": 791,
+              "top": 204.15625,
+              "bottom": 240.15625,
+              "visible": true
+            },
+            {
+              "label": "Random",
+              "id": "drawPlan",
+              "left": 799,
+              "right": 881,
+              "top": 208.15625,
+              "bottom": 236.15625,
+              "visible": true
+            },
+            {
+              "label": "East exit\n330 m radius · 16:53 still water",
+              "left": 397,
+              "right": 636.5,
+              "top": 267.15625,
+              "bottom": 331.15625,
+              "visible": true
+            },
+            {
+              "label": "West exit\n290 m radius · 15:08 still water",
+              "left": 641.5,
+              "right": 881,
+              "top": 267.15625,
+              "bottom": 331.15625,
+              "visible": true
+            },
+            {
+              "label": "Standard\n2 kits · 60s",
+              "left": 397,
+              "right": 555,
+              "top": 358.15625,
+              "bottom": 407.15625,
+              "visible": true
+            },
+            {
+              "label": "Extra hands\n1 kit · 90s",
+              "left": 560,
+              "right": 718,
+              "top": 358.15625,
+              "bottom": 407.15625,
+              "visible": true
+            },
+            {
+              "label": "Extra stores\n3 kits · 30s",
+              "left": 723,
+              "right": 881,
+              "top": 358.15625,
+              "bottom": 407.15625,
+              "visible": true
+            },
+            {
+              "label": "Back",
+              "id": "close",
+              "left": 79,
+              "right": 139.34375,
+              "top": 530.828125,
+              "bottom": 559.828125,
+              "visible": true
+            },
+            {
+              "label": "Route trial",
+              "id": "openCrossing",
+              "left": 149.34375,
+              "right": 232.609375,
+              "top": 530.828125,
+              "bottom": 559.828125,
+              "visible": true
+            },
+            {
+              "label": "Begin battle",
+              "id": "launchPlan",
+              "left": 242.609375,
+              "right": 374.765625,
+              "top": 530.828125,
+              "bottom": 559.828125,
+              "visible": true
+            }
+          ],
+          "rendered": 22,
+          "exposed": 22,
+          "panel": {
+            "left": 50,
+            "right": 910,
+            "top": 30.15625,
+            "bottom": 569.828125,
+            "visible": true
+          },
+          "overflow": [
+            0,
+            0
+          ],
+          "brief": null,
+          "selected": [],
+          "advanced": true,
+          "focus": "encounterNumber"
+        }
+      }
+    },
+    {
+      "width": 1152,
+      "height": 720,
+      "scale": 120,
+      "mission": "[data-duty=exchange]",
+      "deadline": "22:00",
+      "stages": {
+        "default": {
+          "controls": [
+            {
+              "label": "Norwegian Sea · 1987 · Area chart",
+              "id": "areaMap",
+              "left": 175,
+              "right": 404.578125,
+              "top": 94.703125,
+              "bottom": 124.703125,
+              "visible": true
+            },
+            {
+              "label": "Open ocean",
+              "left": 641.046875,
+              "right": 740.328125,
+              "top": 94.703125,
+              "bottom": 124.703125,
+              "visible": true
+            },
+            {
+              "label": "Convoy crossing",
+              "left": 745.328125,
+              "right": 873.03125,
+              "top": 94.703125,
+              "bottom": 124.703125,
+              "visible": true
+            },
+            {
+              "label": "Coastal drill",
+              "left": 878.03125,
+              "right": 977,
+              "top": 94.703125,
+              "bottom": 124.703125,
+              "visible": true
+            },
+            {
+              "label": "Timed · 22 min",
+              "id": "timedPatrol",
+              "left": 175,
+              "right": 354.5,
+              "top": 441.703125,
+              "bottom": 473.703125,
+              "visible": true
+            },
+            {
+              "label": "Long patrol · 2 h",
+              "id": "longPatrol",
+              "left": 359.5,
+              "right": 539,
+              "top": 441.703125,
+              "bottom": 473.703125,
+              "visible": true
+            },
+            {
+              "label": "Standard battle",
+              "left": 563,
+              "right": 697.671875,
+              "top": 138.703125,
+              "bottom": 170.703125,
+              "visible": true
+            },
+            {
+              "label": "Broken convoy",
+              "left": 702.671875,
+              "right": 837.328125,
+              "top": 138.703125,
+              "bottom": 170.703125,
+              "visible": true
+            },
+            {
+              "label": "Sealed watch",
+              "left": 842.328125,
+              "right": 977,
+              "top": 138.703125,
+              "bottom": 170.703125,
+              "visible": true
+            },
+            {
+              "label": "Calm\n#1",
+              "left": 563,
+              "right": 697.671875,
+              "top": 176.703125,
+              "bottom": 228.703125,
+              "visible": true
+            },
+            {
+              "label": "Settled\n#197",
+              "left": 702.671875,
+              "right": 837.328125,
+              "top": 176.703125,
+              "bottom": 228.703125,
+              "visible": true
+            },
+            {
+              "label": "Gale\n#92",
+              "left": 842.328125,
+              "right": 977,
+              "top": 176.703125,
+              "bottom": 228.703125,
+              "visible": true
+            },
+            {
+              "label": "encounterNumber",
+              "id": "encounterNumber",
+              "left": 645.71875,
+              "right": 887,
+              "top": 236.703125,
+              "bottom": 272.703125,
+              "visible": true
+            },
+            {
+              "label": "Random",
+              "id": "drawPlan",
+              "left": 895,
+              "right": 977,
+              "top": 239.703125,
+              "bottom": 269.703125,
+              "visible": true
+            },
+            {
+              "label": "East exit\n330 m radius · 16:53 still water",
+              "left": 563,
+              "right": 767.5,
+              "top": 303.703125,
+              "bottom": 370.703125,
+              "visible": true
+            },
+            {
+              "label": "West exit\n290 m radius · 15:08 still water",
+              "left": 772.5,
+              "right": 977,
+              "top": 303.703125,
+              "bottom": 370.703125,
+              "visible": true
+            },
+            {
+              "label": "Standard\n2 kits · 60s",
+              "left": 563,
+              "right": 697.671875,
+              "top": 401.703125,
+              "bottom": 453.703125,
+              "visible": true
+            },
+            {
+              "label": "Extra hands\n1 kit · 90s",
+              "left": 702.671875,
+              "right": 837.328125,
+              "top": 401.703125,
+              "bottom": 453.703125,
+              "visible": true
+            },
+            {
+              "label": "Extra stores\n3 kits · 30s",
+              "left": 842.328125,
+              "right": 977,
+              "top": 401.703125,
+              "bottom": 453.703125,
+              "visible": true
+            },
+            {
+              "label": "Back",
+              "id": "close",
+              "left": 175,
+              "right": 235.34375,
+              "top": 604.28125,
+              "bottom": 662.28125,
+              "visible": true
+            },
+            {
+              "label": "Route trial",
+              "id": "openCrossing",
+              "left": 245.34375,
+              "right": 328.609375,
+              "top": 604.28125,
+              "bottom": 662.28125,
+              "visible": true
+            },
+            {
+              "label": "Begin battle",
+              "id": "launchPlan",
+              "left": 338.609375,
+              "right": 470.765625,
+              "top": 604.28125,
+              "bottom": 662.28125,
+              "visible": true
+            }
+          ],
+          "rendered": 22,
+          "exposed": 22,
+          "panel": {
+            "left": 146,
+            "right": 1006,
+            "top": 47.703125,
+            "bottom": 672.28125,
+            "visible": true
+          },
+          "overflow": [
+            0,
+            0
+          ],
+          "brief": null,
+          "selected": [],
+          "advanced": true,
+          "focus": "encounterNumber"
+        }
+      }
+    }
+  ],
+  "losses": [
+    {
+      "width": 1280,
+      "issue": "No mission briefing"
+    },
+    {
+      "width": 960,
+      "issue": "No mission briefing"
+    },
+    {
+      "width": 1152,
+      "issue": "No mission briefing"
+    }
+  ],
+  "errors": [],
+  "passed": false
+}

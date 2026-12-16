@@ -2,7 +2,6 @@ import {regions} from './regions.js'
 import {depthPractice} from './shelf-ui.js'
 import {regionalChart} from './regional-chart.js'
 import {drawDeparture,featuredOcean,isWatch} from './ocean-choice.js'
-import './planner-duty.css'
 import {pilotTimes} from './return-pilot.js'
 import {openCrossing} from './late-crossing.js'
 import {parseEncounter,planFor,watches} from './planner.js'
@@ -12,64 +11,88 @@ import {ferryNotice} from './ferry.js'
 import {recordCost} from './cargo.js'
 
 const picks=[97,197,92]
+// Editorial difficulty reflects decision load. It never changes a departure.
+const missions={
+  battle:['Open ocean','Standard','Hunt Petrel, then return through your chosen exit.'],
+  long:['Long patrol','Demanding','Hunt Petrel by 22:00. You can stay at sea after expiry, but missing the deadline costs the assignment.'],
+  kelda:['Broken convoy','Demanding','Prevent Kelda’s delivery by 11:00. An arrival watch can reverse your objective.'],
+  watch:['Sealed watch','Demanding','Read the dispatch at 01:00. It determines where to be at 03:00.'],
+  crossing:['Convoy crossing','Standard','Hunt Petrel. Clear either exit while the convoy passes.'],
+  sealed:['Sealed orders','Demanding','Plan a handover within 900 m at 03:00. The 01:00 dispatch may cancel it. Then clear either exit.'],
+  relief:['Watch relief','Standard','Handover is confirmed at 01:00. Stay within 900 m of departure at 03:00. Then clear either exit.'],
+  recall:['Early recall','Standard','At 01:00 the handover is cancelled. Be beyond 900 m at 03:00. Then clear either exit.'],
+  berth:['Bergen','Standard','Stay within 900 m at 03:00. If Bergen is late, wait for her arrival or shore relief at 04:00.'],
+  queue:['Bergen held','Standard','At 01:00 Bergen is held in port. Be beyond 900 m at 03:00.'],
+  slot:['Pilot slots','Demanding','At 01:00 take East with shore relief or wait for Bergen and use West.'],
+  exchange:['Exchange','Demanding','Book at 01:00. East pilots receive a revised schedule at 02:00 and may switch to West.'],
+  drill:['Coastal drill','Introductory','Hunt Petrel and return through either exit on a short coastal route.']
+}
+
 export function chooseEncounter(show,launch){
-  let region=2
-  let sealed=false,kelda=false,long=false
-  const manualOnly=()=>size==='ocean'&&!kelda
-  const oceanMode=()=>kelda?'kelda155':sealed?'ocean112':(long?'ocean207-':'ocean199-')+region
-  const remembered=[1,15,8]
-  let chosenOuter=false,watch=0,size='ocean',chosenHelm,duty='crossing'
-  const departure=()=>size==='crossing'&&['slot','exchange'].includes(duty)
+  let region=2,mission='battle',long=false
+  let chosenOuter=false,watch=0,chosenHelm
+  const remembered={battle:1,watch:15,kelda:8}
+  const regional=()=>mission==='battle'||mission==='long'
+  const ocean=()=>regional()||mission==='watch'||mission==='kelda'
+  const manualOnly=()=>regional()||mission==='watch'
+  const seedKey=()=>regional()?'battle':mission
+  const departure=()=>['slot','exchange'].includes(mission)
     ?{slot:true,outer:false,helm:'auto'}
     :{slot:false,outer:chosenOuter,helm:manualOnly()?'manual':chosenHelm}
-  show('Plan single battle',`<div id="planner">
-    <div class="planStamp"><button id="areaMap" aria-expanded="false" aria-controls="areaSheet">Norwegian Sea · 1987 · Area chart</button>
+  function mode(){
+    if(regional())return (mission==='long'?'ocean207-':'ocean199-')+region
+    if(mission==='watch')return 'ocean112'
+    if(mission==='kelda')return 'kelda155'
+    return mission
+  }
+  show('Custom patrol',`<div id="planner">
+    <div class="planStamp">
+      <button id="areaMap" aria-expanded="false" aria-controls="areaSheet">Area chart</button>
       <button id="practiceDepth" hidden>Depth practice</button>
-      <span class="planScale" role="group" aria-label="Scenario">
-        <span>Scenario</span>
-        <button data-size="ocean">Open ocean</button>
-        <button data-size="crossing">Convoy crossing</button>
-        <button data-size="drill">Coastal drill</button>
-      </span>
     </div>
     <div id="areaSheet" hidden></div>
-    <div id="planDuty" hidden>
-      <div class="planOptions" role="group" aria-label="Assignment" aria-describedby="dutyNote">
-        <button data-duty="crossing">Standard</button>
-        <button data-duty="sealed">Sealed orders</button>
-        <button data-duty="relief">Watch relief</button>
-        <button data-duty="recall">Early recall</button>
-        <button data-duty="berth">Bergen</button>
-        <button data-duty="queue">Bergen held</button>
-        <button data-duty="slot">Pilot slots</button>
-        <button data-duty="exchange">Exchange</button>
-      </div>
-      <div id="dutyNote" aria-live="polite"></div>
-    </div>
     <div class="planGrid">
-      <section><div id="returnChart"></div>
-        <div class="planOptions helmPick" role="group" aria-label="Departure helm">
-          <button data-helm="manual">Manual · 9 kn</button>
-          <button data-helm="auto">Auto · 16 kn</button>
-        </div>
-        <div id="patrolLength" class="planOptions" role="group" aria-label="Patrol duration" hidden>
-          <button id="timedPatrol">Timed · 22 min</button>
-          <button id="longPatrol">Long patrol · 2 h</button>
-        </div>
-        <div id="sailingNote" aria-live="polite"></div>
+      <section id="assignments" role="group" aria-label="Assignments">
+        <h3>Assignments</h3>
+        ${Object.entries(missions).map(([id,[name]])=>{
+          const attr=['battle','long','kelda','watch'].includes(id)?'data-brief="'+id+'"':id==='drill'?'data-size="drill"':'data-duty="'+id+'"'
+          const key=id==='long'?'id="longPatrol"':id==='battle'?'id="timedPatrol"':''
+          return '<button data-mission="'+id+'" '+attr+' '+key+'>'+name+'</button>'
+        }).join('')}
       </section>
-      <section>
-        <div id="assignment" role="group" aria-label="Open ocean assignment">
-          <button data-brief="battle">Standard battle</button>
-          <button data-brief="kelda">Broken convoy</button>
-          <button data-brief="watch">Sealed watch</button>
+      <section id="missionBrief" aria-label="Selected briefing">
+        <div class="planSummary" aria-live="polite">
+          <div id="planFacts">Sable · 1987</div>
+          <h4 id="missionName"></h4>
+          <p id="missionOrder"></p>
+          <dl>
+            <dt>Difficulty</dt><dd id="planDifficulty"></dd>
+            <dt>Duration</dt><dd id="planDuration"></dd>
+            <dt>Start</dt><dd id="planStart"></dd>
+            <dt>Exit</dt><dd id="planExit"></dd>
+          </dl>
         </div>
-        <h3 id="featuredHeading">Featured encounters</h3>
+        <div id="returnChart"></div>
+        <div id="sailingNote"></div>
+      </section>
+    </div>
+    <div id="advancedSettings" hidden>
+      <section>
+        <h3>Conditions</h3>
         <div class="planOptions">${picks.map(seed=>'<button data-preset="'+seed+'">'+planFor(seed).weather+'<small>#'+seed+'</small></button>').join('')}</div>
         <div class="planEntry"><label for="encounterNumber">Scenario ID</label><input id="encounterNumber" inputmode="numeric" autocomplete="off" value="1" aria-describedby="planError"><button id="drawPlan">Random</button></div>
         <div id="planError" role="alert" hidden>Enter a number from 0 to 4294967295.</div>
         <h3>Return route <span>Direct at constant 16 kn</span></h3>
         <div class="planOptions"><button data-route="north">East exit</button><button data-route="outer">West exit</button></div>
+        <div class="helmPick">
+          <h3>Departure helm</h3>
+          <div class="planOptions">
+            <button data-helm="manual">Manual · 9 kn</button>
+            <button data-helm="auto">Auto · 16 kn</button>
+          </div>
+        </div>
+      </section>
+      <section>
         <h3>Repair detail <span>1 kit per patch or repair</span></h3>
         <div class="planOptions">${watches.map((w,i)=>'<button data-watch="'+i+'">'+w.name+'<small>'+w.kits+(w.kits===1?' kit':' kits')+' · '+w.seconds+'s</small></button>').join('')}</div>
         <div class="planJobs">
@@ -81,8 +104,13 @@ export function chooseEncounter(show,launch){
         <div class="jobLimits">After the first breach, each job runs once at most. Work pauses when its room is half flooded.</div>
       </section>
     </div>
-    <div class="planFooter"><button data-act="close">Back</button><button id="openCrossing">Route trial</button><button data-act="launchPlan">Begin battle</button></div>
-  </div>`,'')
+    <div class="planFooter">
+      <button data-act="close">Back</button>
+      <button id="openCrossing" hidden>Route trial</button>
+      <button id="advancedPlan" aria-controls="advancedSettings" aria-expanded="false">Advanced</button>
+      <button data-act="launchPlan">Start</button>
+    </div>
+  </div>`,'',true)
   const root=document.getElementById('planner')
   const get=q=>root.querySelector(q)
   const field=get('#encounterNumber'),go=get('[data-act=launchPlan]')
@@ -103,10 +131,36 @@ export function chooseEncounter(show,launch){
       showArea()
     }
   }
-  const standard=()=>size==='ocean'&&!kelda&&!sealed
-  const location=()=>regions[standard()?region:2].name+' · 1987 · Area chart'
+  const advanced=get('#advancedSettings'),toggle=get('#advancedPlan')
+  const list=[...root.querySelectorAll('[data-mission]')]
+  const selected=()=>get('[data-mission][aria-pressed=true]')
+  const title=root.previousElementSibling
+  function details(open){
+    if(!open&&go.disabled){
+      field.focus()
+      return
+    }
+    advanced.hidden=!open
+    get('.planGrid').hidden=open
+    get('#openCrossing').hidden=!open
+    get('[data-act=close]').hidden=open
+    go.hidden=open
+    map.hidden=open
+    toggle.setAttribute('aria-expanded',String(open))
+    toggle.textContent=open?'Review briefing':'Advanced'
+    title.textContent=open?'Advanced · '+selected().textContent:'Custom patrol'
+    if(open){
+      field.focus()
+      field.select()
+    }else{
+      selected().scrollIntoView({block:'nearest'})
+      toggle.focus()
+    }
+  }
+  toggle.onclick=()=>details(advanced.hidden)
+  const location=()=>regions[regional()?region:2].name+' · Area chart'
   function showArea(){
-    regionalChart(sheet,size==='ocean'&&kelda?1:0,standard()?region:2,standard()?i=>{
+    regionalChart(sheet,mission==='kelda'?1:0,regional()?region:2,regional()?i=>{
       region=i
       map.click()
       update()
@@ -132,62 +186,56 @@ export function chooseEncounter(show,launch){
     map.focus()
   }
   root.onkeydown=e=>{
-    if(e.key==='Escape'&&!sheet.hidden){
+    if(e.key!=='Escape')return
+    if(!sheet.hidden){
       e.preventDefault()
       map.click()
+    }else if(!advanced.hidden){
+      e.preventDefault()
+      if(go.disabled)field.value=lastValid
+      update()
+      details(false)
     }
   }
+  let lastValid=field.value
   function update(commit=true){
     const seed=parseEncounter(field.value)
-    if(size==='ocean'&&seed!==null){
-      sealed=!kelda&&isWatch(seed)
-      if(commit)remembered[kelda?2:Number(sealed)]=seed
+    if(commit&&seed!==null)lastValid=field.value
+    if(ocean()&&seed!==null){
+      if(manualOnly())mission=isWatch(seed)?'watch':long?'long':'battle'
+      if(commit)remembered[seedKey()]=seed
     }
+    const sealed=mission==='watch',kelda=mission==='kelda'
+    const crossing=!ocean()&&mission!=='drill'
+    const paused=sealed||crossing&&mission!=='crossing'
     const {slot,outer,helm}=departure()
     get('.helmPick').hidden=manualOnly()
     get('[data-helm=manual]').disabled=slot
     get('[data-route=outer]').disabled=slot
-    go.textContent=size==='crossing'&&duty!=='crossing'?'Start paused':'Begin battle'
-    get('#planDuty').hidden=size!=='crossing'
-    for(const el of root.querySelectorAll('[data-duty]'))el.setAttribute('aria-pressed',String(el.dataset.duty===duty))
-    get('#dutyNote').textContent={
-      crossing:'Complete the objective, then return through either exit.',
-      sealed:'Handover planned inside 900 m at 03:00. The 01:00 dispatch may cancel it. Then clear either exit.',
-      relief:'01:00 confirms handover. At 03:00 be within 900 m of departure. Then clear either exit.',
-      berth:'Within 900 m at 03:00. If Bergen is late, hold until she arrives or shore relief at 04:00.',
-      exchange:'Book at 01:00. East pilots receive a revised sailing schedule at 02:00 and may switch to West.',
-      slot:'Start on Auto toward East exit. At 01:00 take East with shore relief or wait for Bergen and use West exit.',
-      queue:'At 01:00 Bergen is held. Be beyond 900 m at 03:00.',
-      recall:'01:00 cancels handover. At 03:00 be beyond 900 m from departure. Then clear either exit.'
-    }[duty]
-    for(const el of root.querySelectorAll('[data-size]'))el.setAttribute('aria-pressed',String(size===el.dataset.size))
+    for(const el of list){
+      const active=el.dataset.mission===mission
+      el.setAttribute('aria-pressed',String(active))
+      el.tabIndex=active?0:-1
+    }
+    const [name,difficulty,order]=missions[mission]
+    if(!advanced.hidden)title.textContent='Advanced · '+name
+    get('#missionName').textContent=name
+    get('#missionOrder').textContent=order
+    get('#planDifficulty').textContent=difficulty
+    get('#planStart').textContent=paused?'Paused chart':'Live exterior'
+    if(sheet.hidden)map.textContent=location()
     for(const el of root.querySelectorAll('[data-helm]'))el.setAttribute('aria-pressed',String(el.dataset.helm===(helm??(outer?'auto':'manual'))))
     get('#crewScope').textContent=[
       '60s shared. Quarters fits with either Workshop or Stores.',
       '90s shared. Budget covers all three jobs. One kit aboard.',
       '30s shared. Choose Stores or Quarters. Workshop needs 15s more.'
     ][watch]
-    get('#assignment').hidden=size!=='ocean'
-    get('#featuredHeading').hidden=size==='ocean'
-    if(sheet.hidden)map.textContent=location()
-    for(const el of root.querySelectorAll('[data-brief]')){
-      el.setAttribute('aria-pressed',String(seed!==null&&el.dataset.brief===(kelda?'kelda':sealed?'watch':'battle')))
-    }
-    const regional=standard()
-    get('#patrolLength').hidden=!regional||seed===null
-    get('#timedPatrol').setAttribute('aria-pressed',String(!long))
-    get('#longPatrol').setAttribute('aria-pressed',String(long))
-    if(regional&&long)go.textContent='Begin patrol'
-    const objective=kelda?'Prevent Kelda’s delivery by 11:00':'Hunt Petrel'
-    root.previousElementSibling.textContent=size==='ocean'&&seed!==null&&!sealed
-      ?objective+' · Return via '+(outer?'West exit':'East exit')
-      :'Plan single battle'
-    const presets=size==='ocean'?(kelda?[8,1,4]:featuredOcean(sealed)):size==='crossing'?[145,197,92]:picks
+    const presets=ocean()?(kelda?[8,1,4]:featuredOcean(sealed)):crossing?[145,197,92]:picks
     root.querySelectorAll('[data-preset]').forEach((el,i)=>{
       el.dataset.preset=String(presets[i])
       el.querySelector('small').textContent='#'+presets[i]
     })
-    get('#drawPlan').title=size==='ocean'?'Another '+(sealed?'sealed watch':kelda?'Broken convoy battle':'standard battle'):'Random encounter'
+    get('#drawPlan').title=ocean()?'Another '+(sealed?'sealed watch':kelda?'Broken convoy battle':'standard battle'):'Random encounter'
     go.disabled=seed===null
     field.setAttribute('aria-invalid',String(go.disabled))
     get('#planError').hidden=!go.disabled
@@ -202,21 +250,21 @@ export function chooseEncounter(show,launch){
       get('#sailingNote').textContent='No encounter selected'
       return
     }
-    const ocean=size!=='drill'
-    const p=planFor(seed,size==='crossing'?'crossing':ocean&&oceanMode(),{outer,helm})
-    get('#returnChart').innerHTML=planChart(p,outer,p.watch||size==='crossing'&&duty!=='crossing')
+    const p=planFor(seed,mode(),{outer,helm})
+    get('#planDuration').textContent=p.deadline===7200?'2 h':p.deadline%60?clock(p.deadline)+' limit':p.deadline/60+' min'
+    get('#planExit').textContent=(outer?p.alternate:p.main).name
+    get('#returnChart').innerHTML=planChart(p,outer,paused)
     for(const [route,g] of [['north',p.main],['outer',p.alternate]]){
       const label=document.createElement('small')
       const seconds=Math.ceil((Math.hypot(g.x,g.y)-g.radius)/(16*.514444))
-      label.textContent=g.radius+' m radius · '+clock(seconds)+(size==='ocean'&&!sealed&&!kelda?' still water':'')
+      label.textContent=g.radius+' m radius · '+clock(seconds)+(regional()?' still water':'')
       get('[data-route='+route+']').append(label)
     }
     const {entry,guided,speed}=p.opening
     const destination=outer?p.alternate:p.main
-    const arrival=entry?'Reach circle ~'+clock(entry):regional&&long?'No arrival by '+clock(p.deadline):'No arrival by deadline'
+    const arrival=entry?'Exit entry at ~'+clock(entry):'Change course or speed to reach the exit'
     const warning=p.opening.conflict==='Transit during hold'?'Closure interrupts hold':p.opening.conflict?'Hold blocked until '+clock(p.opens):''
     if(p.watch){
-      go.textContent='Start paused'
       get('#sailingNote').innerHTML='<strong>Sealed watch · Manual · '+speed+' kn</strong>'+
         'Orders at 01:00 tell you which side of the 900 m ring to be on at 03:00.<br>'+
         pilotTimes(p)+' · Limit '+clock(p.deadline)+'<br>'+
@@ -229,38 +277,44 @@ export function chooseEncounter(show,launch){
         'Choose one pilot slot at 01:00. Complete the exit hold before your slot closes.'
       return
     }
-    if(regional){
+    if(regional()){
       get('#sailingNote').innerHTML='<strong>'+(guided?'Auto':'Manual')+' · '+speed+' kn · '+arrival+'</strong>'+
-        p.weather+' · '+(long?'':clock(p.deadline)+' limit · ')+'East exit closed '+clock(p.closes)+'–'+clock(p.opens)+
-        (long?'.<br>Assignment expires at 22 min. Stay out up to 2 game hours. No scheduled damage.<br>Return after completion or expiry · '+destination.name+' · Hold '+destination.hold+' s.':
+        p.weather+' · East exit closed '+clock(p.closes)+'–'+clock(p.opens)+
+        (long?'.<br>No scheduled damage. Return after completion or expiry · '+destination.name+' · Hold '+destination.hold+' s.':
           '.<br>After the objective, stay inside the '+destination.name+' for '+destination.hold+' s. Traffic restarts the timer.')+
         (warning?'<br><b>'+warning+'</b>':'')
       return
     }
     get('#sailingNote').innerHTML='<strong>'+(guided?'Auto':'Manual')+' · '+speed+' kn · '+arrival+'</strong>'+
-      p.weather+' · '+clock(p.deadline)+' limit · East closed '+clock(p.closes)+'–'+clock(p.opens)+'.<br>'+
-      (size==='ocean'&&kelda?ferryNotice(seed)+(p.main.hold!==p.alternate.hold?'<br>03:00–04:00 · Watch with pilot · ':'<br>03:00 · Arrival watch · ')+recordCost+' s of crew time.<br>':'')+
+      p.weather+' · East closed '+clock(p.closes)+'–'+clock(p.opens)+'.<br>'+
+      (kelda?ferryNotice(seed)+'.<br>File a diversion or take arrival watch (03:00–06:00) for '+recordCost+' s of crew time.'+
+        (p.main.hold!==p.alternate.hold?' Pilot reservations close at 04:00.':'')+'<br>':'')+
       (warning?'<b>'+warning+'.</b><br>':'')+
       (p.main.hold!==p.alternate.hold?'Return holds · '+pilotTimes(p):'After the objective, hold '+destination.name+' for '+destination.hold+' s.')+
-      (p.main.hold!==p.alternate.hold?(kelda?'<br>Unreserved pilot moves if Fjord arrives alone · ':'<br>Fjord’s solo arrival swaps holds · Due ')+clock(p.pilotAt):size==='ocean'?'<br>Fjord · Pilot due '+clock(p.pilotAt)+'. Traffic can reset the West exit timer.':size==='crossing'?'<br><b>Convoy traffic can reset the West exit timer.</b>':'')
+      (p.main.hold!==p.alternate.hold?(kelda?'<br>Unreserved pilot moves if Fjord arrives alone · ':'<br>Fjord’s solo arrival swaps holds · Due ')+clock(p.pilotAt):ocean()?'<br>Fjord · Pilot due '+clock(p.pilotAt)+'. Traffic can reset the West exit timer.':crossing?'<br><b>Convoy traffic can reset the West exit timer.</b>':'')
   }
-  get('#timedPatrol').onclick=()=>{long=false;update()}
-  get('#longPatrol').onclick=()=>{long=true;update()}
-  for(const el of root.querySelectorAll('[data-duty]'))el.onclick=()=>{duty=el.dataset.duty;update()}
-  for(const el of root.querySelectorAll('[data-size]'))el.onclick=()=>{size=el.dataset.size;update()}
+  for(const el of list)el.onclick=()=>{
+    mission=el.dataset.mission
+    long=mission==='long'
+    if(ocean())field.value=remembered[seedKey()]
+    update()
+  }
+  get('#assignments').onkeydown=e=>{
+    const i=list.indexOf(e.target)
+    const next={ArrowDown:(i+1)%list.length,ArrowUp:(i+list.length-1)%list.length,Home:0,End:list.length-1}[e.key]
+    if(i<0||next===undefined)return
+    e.preventDefault()
+    list[next].click()
+    list[next].focus()
+  }
   for(const el of root.querySelectorAll('[data-helm]'))el.onclick=()=>{if(!departure().slot)chosenHelm=el.dataset.helm;update()}
   get('#openCrossing').onclick=openCrossing
   // Intermediate digits can refer to the other assignment.
   field.oninput=()=>update(false)
   field.onchange=()=>update()
-  field.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go.click()}}
-  for(const el of root.querySelectorAll('[data-brief]'))el.onclick=()=>{
-    kelda=el.dataset.brief==='kelda'
-    field.value=remembered[kelda?2:Number(el.dataset.brief==='watch')]
-    update()
-  }
+  field.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();details(false)}}
   get('#drawPlan').onclick=()=>{
-    field.value=size==='ocean'?drawDeparture(sealed,parseEncounter(field.value)):crypto.getRandomValues(new Uint32Array(1))[0]
+    field.value=ocean()?drawDeparture(mission==='watch',parseEncounter(field.value)):crypto.getRandomValues(new Uint32Array(1))[0]
     update()
   }
   for(const el of root.querySelectorAll('[data-preset]'))el.onclick=()=>{field.value=el.dataset.preset;update()}
@@ -270,9 +324,9 @@ export function chooseEncounter(show,launch){
     e.stopPropagation()
     const seed=parseEncounter(field.value)
     const {outer,helm}=departure()
-    if(seed!==null)launch(seed,outer,watch,true,size==='drill'?true:size==='crossing'?duty:oceanMode(),helm)
+    // The original coastal journal uses the boolean offshore flag.
+    if(seed!==null)launch(seed,outer,watch,true,mission==='drill'?true:mode(),helm)
   }
   update()
-  field.focus()
-  field.select()
+  selected().focus()
 }

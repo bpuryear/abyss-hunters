@@ -1,0 +1,273 @@
+{
+  "browser": "156.0.8078.79",
+  "sha256": "b6ada35053c9aa68befd0e31d81e8b57e5139b3769e46350cec9ebcd82dbead6",
+  "runs": [
+    {
+      "mission": "battle",
+      "exit": "East exit",
+      "brief": "SABLE · 1987\nOpen ocean\n\nHunt Petrel, then return through your chosen exit.\n\nDifficulty\nStandard\nDuration\n22 min\nStart\nLive exterior\nExit\nEast exit\nWest exit\n7.76 km\nEast exit\n8.66 km\nCourse · 360 s\nDirect route\nSABLE\nN\n2 km\nManual · 9 kn · Change course or speed to reach the exit\nCalm · East exit closed 13:58–15:28.\nAfter the objective, stay inside the East exit for 12 s. Traffic restarts the timer.",
+      "paused": false,
+      "packet": [
+        95,
+        1,
+        5,
+        [
+          [
+            0,
+            "ocean199-2",
+            0,
+            "manual"
+          ]
+        ],
+        2850551309
+      ],
+      "limit": 1320
+    },
+    {
+      "mission": "long",
+      "exit": "East exit",
+      "brief": "SABLE · 1987\nLong patrol\n\nHunt Petrel by 22:00. You can stay at sea after expiry, but missing the deadline costs the assignment.\n\nDifficulty\nDemanding\nDuration\n2 h\nStart\nLive exterior\nExit\nEast exit\nWest exit\n7.76 km\nEast exit\n8.66 km\nCourse · 360 s\nDirect route\nSABLE\nN\n2 km\nManual · 9 kn · Change course or speed to reach the exit\nCalm · East exit closed 13:58–15:28.\nNo scheduled damage. Return after completion or expiry · East exit · Hold 12 s.",
+      "paused": false,
+      "packet": [
+        103,
+        1,
+        6,
+        [
+          [
+            0,
+            "ocean207-2",
+            0,
+            "manual"
+          ]
+        ],
+        4064743676
+      ],
+      "limit": 7200
+    },
+    {
+      "mission": "kelda",
+      "exit": "East exit",
+      "brief": "SABLE · 1987\nBroken convoy\n\nPrevent Kelda’s delivery by 11:00. An arrival watch can reverse your objective.\n\nDifficulty\nDemanding\nDuration\n22 min\nStart\nLive exterior\nExit\nEast exit\nWest exit\n7.88 km\nEast exit\n5.61 km\nCourse · 360 s\nDirect route\nSABLE\nN\n2 km\nManual · 9 kn · Change course or speed to reach the exit\nCalm · East closed 13:36–15:22.\nAster ferry due 01:50 · 115 s berth.\nFile a diversion or take arrival watch (03:00–06:00) for 30 s of crew time. Pilot reservations close at 04:00.\nReturn holds · East 12 s · West 210 s\nUnreserved pilot moves if Fjord arrives alone · 17:00",
+      "paused": false,
+      "packet": [
+        69,
+        8,
+        3,
+        [
+          [
+            0,
+            "kelda155",
+            0
+          ]
+        ],
+        539241345
+      ],
+      "limit": 1320
+    },
+    {
+      "mission": "watch",
+      "exit": "East exit",
+      "brief": "SABLE · 1987\nSealed watch\n\nRead the dispatch at 01:00. It determines where to be at 03:00.\n\nDifficulty\nDemanding\nDuration\n22 min\nStart\nPaused chart\nExit\nEast exit\nWest exit\n8.53 km\nEast exit\n9.27 km\nCourse · 360 s\nDirect route\n03:00 estimate\n834 m from start\nSABLE\nN\n2 km\nSealed watch · Manual · 9 kn\nOrders at 01:00 tell you which side of the 900 m ring to be on at 03:00.\nEast 210 s · West 12 s · Limit 22:00\nHolds swap if Fjord arrives alone by 11:00.",
+      "paused": true,
+      "packet": [
+        15,
+        15,
+        0,
+        [
+          [
+            0,
+            "ocean112",
+            0,
+            "manual"
+          ]
+        ],
+        1213638517
+      ],
+      "limit": 1320
+    },
+    {
+      "mission": "crossing",
+      "exit": "East exit",
+      "brief": "SABLE · 1987\nConvoy crossing\n\nHunt Petrel. Clear either exit while the convoy passes.\n\nDifficulty\nStandard\nDuration\n22 min\nStart\nLive exterior\nExit\nEast exit\nWest exit\n7.76 km\nEast exit\n8.66 km\nCourse · 360 s\nDirect route\nSABLE\nN\n2 km\nManual · 9 kn · Change course or speed to reach the exit\nCalm · East closed 13:58–15:28.\nAfter the objective, hold East exit for 12 s.\nConvoy traffic can reset the West exit timer.",
+      "paused": false,
+      "packet": [
+        54,
+        1,
+        2,
+        [
+          [
+            0,
+            "crossing",
+            0
+          ]
+        ],
+        205642421
+      ],
+      "limit": 1320
+    },
+    {
+      "mission": "sealed",
+      "exit": "East exit",
+      "brief": "SABLE · 1987\nSealed orders\n\nPlan a handover within 900 m at 03:00. The 01:00 dispatch may cancel it. Then clear either exit.\n\nDifficulty\nDemanding\nDuration\n22 min\nStart\nPaused chart\nExit\nEast exit\nWest exit\n7.76 km\nEast exit\n8.66 km\nCourse · 360 s\nDirect route\n03:00 estimate\n834 m from start\nSABLE\nN\n2 km\nManual · 9 kn · Change course or speed to reach the exit\nCalm · East closed 13:58–15:28.\nAfter the objective, hold East exit for 12 s.\nConvoy traffic can reset the West exit timer.",
+      "paused": true,
+      "packet": [
+        8,
+        1,
+        0,
+        [
+          [
+            0,
+            "sealed",
+            0
+          ]
+        ],
+        1621320058
+      ],
+      "limit": 1320
+    },
+    {
+      "mission": "relief",
+      "exit": "East exit",
+      "brief": "SABLE · 1987\nWatch relief\n\nHandover is confirmed at 01:00. Stay within 900 m of departure at 03:00. Then clear either exit.\n\nDifficulty\nStandard\nDuration\n22 min\nStart\nPaused chart\nExit\nEast exit\nWest exit\n7.76 km\nEast exit\n8.66 km\nCourse · 360 s\nDirect route\n03:00 estimate\n834 m from start\nSABLE\nN\n2 km\nManual · 9 kn · Change course or speed to reach the exit\nCalm · East closed 13:58–15:28.\nAfter the objective, hold East exit for 12 s.\nConvoy traffic can reset the West exit timer.",
+      "paused": true,
+      "packet": [
+        6,
+        1,
+        0,
+        [
+          [
+            0,
+            "relief",
+            0
+          ]
+        ],
+        1321605073
+      ],
+      "limit": 1320
+    },
+    {
+      "mission": "recall",
+      "exit": "East exit",
+      "brief": "SABLE · 1987\nEarly recall\n\nAt 01:00 the handover is cancelled. Be beyond 900 m at 03:00. Then clear either exit.\n\nDifficulty\nStandard\nDuration\n22 min\nStart\nPaused chart\nExit\nEast exit\nWest exit\n7.76 km\nEast exit\n8.66 km\nCourse · 360 s\nDirect route\n03:00 estimate\n834 m from start\nSABLE\nN\n2 km\nManual · 9 kn · Change course or speed to reach the exit\nCalm · East closed 13:58–15:28.\nAfter the objective, hold East exit for 12 s.\nConvoy traffic can reset the West exit timer.",
+      "paused": true,
+      "packet": [
+        7,
+        1,
+        0,
+        [
+          [
+            0,
+            "recall",
+            0
+          ]
+        ],
+        2047056010
+      ],
+      "limit": 1320
+    },
+    {
+      "mission": "berth",
+      "exit": "East exit",
+      "brief": "SABLE · 1987\nBergen\n\nStay within 900 m at 03:00. If Bergen is late, wait for her arrival or shore relief at 04:00.\n\nDifficulty\nStandard\nDuration\n22 min\nStart\nPaused chart\nExit\nEast exit\nWest exit\n7.76 km\nEast exit\n8.66 km\nCourse · 360 s\nDirect route\n03:00 estimate\n834 m from start\nSABLE\nN\n2 km\nManual · 9 kn · Change course or speed to reach the exit\nCalm · East closed 13:58–15:28.\nAfter the objective, hold East exit for 12 s.\nConvoy traffic can reset the West exit timer.",
+      "paused": true,
+      "packet": [
+        9,
+        1,
+        0,
+        [
+          [
+            0,
+            "berth",
+            0
+          ]
+        ],
+        3848039792
+      ],
+      "limit": 1320
+    },
+    {
+      "mission": "queue",
+      "exit": "East exit",
+      "brief": "SABLE · 1987\nBergen held\n\nAt 01:00 Bergen is held in port. Be beyond 900 m at 03:00.\n\nDifficulty\nStandard\nDuration\n22 min\nStart\nPaused chart\nExit\nEast exit\nWest exit\n7.76 km\nEast exit\n8.66 km\nCourse · 360 s\nDirect route\n03:00 estimate\n834 m from start\nSABLE\nN\n2 km\nManual · 9 kn · Change course or speed to reach the exit\nCalm · East closed 13:58–15:28.\nAfter the objective, hold East exit for 12 s.\nConvoy traffic can reset the West exit timer.",
+      "paused": true,
+      "packet": [
+        10,
+        1,
+        0,
+        [
+          [
+            0,
+            "queue",
+            0
+          ]
+        ],
+        3478863964
+      ],
+      "limit": 1320
+    },
+    {
+      "mission": "slot",
+      "exit": "East exit",
+      "brief": "SABLE · 1987\nPilot slots\n\nAt 01:00 take East with shore relief or wait for Bergen and use West.\n\nDifficulty\nDemanding\nDuration\n22 min\nStart\nPaused chart\nExit\nEast exit\nWest exit\n7.76 km\nEast exit\n8.66 km\nCourse · 360 s\nDirect route\n03:00 estimate\n1459 m from start\nSABLE\nN\n2 km\nAuto · 16 kn · East exit\nCalm · East closed 13:58–15:28.\nChoose one pilot slot at 01:00. Complete the exit hold before your slot closes.",
+      "paused": true,
+      "packet": [
+        11,
+        1,
+        0,
+        [
+          [
+            0,
+            "slot",
+            0,
+            "auto"
+          ]
+        ],
+        4030566241
+      ],
+      "limit": 1320
+    },
+    {
+      "mission": "exchange",
+      "exit": "East exit",
+      "brief": "SABLE · 1987\nExchange\n\nBook at 01:00. East pilots receive a revised schedule at 02:00 and may switch to West.\n\nDifficulty\nDemanding\nDuration\n22 min\nStart\nPaused chart\nExit\nEast exit\nWest exit\n7.76 km\nEast exit\n8.66 km\nCourse · 360 s\nDirect route\n03:00 estimate\n1459 m from start\nSABLE\nN\n2 km\nAuto · 16 kn · East exit\nCalm · East closed 13:58–15:28.\nChoose one pilot slot at 01:00. Complete the exit hold before your slot closes.",
+      "paused": true,
+      "packet": [
+        12,
+        1,
+        0,
+        [
+          [
+            0,
+            "exchange",
+            0,
+            "auto"
+          ]
+        ],
+        3487466269
+      ],
+      "limit": 1320
+    },
+    {
+      "mission": "drill",
+      "exit": "East exit",
+      "brief": "SABLE · 1987\nCoastal drill\n\nHunt Petrel and return through either exit on a short coastal route.\n\nDifficulty\nIntroductory\nDuration\n05:30 limit\nStart\nLive exterior\nExit\nEast exit\nWest exit\n1.10 km\nEast exit\n1.16 km\nCourse · 215 s\nDirect route\nSABLE\nN\n500 m\nManual · 9 kn · Exit entry at ~03:35\nCalm · East closed 02:33–04:03.\nHold blocked until 04:03.\nAfter the objective, hold East exit for 12 s.",
+      "paused": false,
+      "packet": [
+        51,
+        1,
+        1,
+        [
+          [
+            0,
+            "offshore",
+            0
+          ]
+        ],
+        507369045
+      ],
+      "limit": 330
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

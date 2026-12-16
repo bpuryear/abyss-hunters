@@ -1,0 +1,403 @@
+{
+  "sha256": "b6ada35053c9aa68befd0e31d81e8b57e5139b3769e46350cec9ebcd82dbead6",
+  "errors": [],
+  "opening": {
+    "font": "19.2px",
+    "title": "Custom patrol",
+    "focus": "timedPatrol",
+    "ring": true,
+    "hit": true,
+    "blocked": [],
+    "over": [],
+    "panelOverflow": [
+      0,
+      0
+    ],
+    "seed": "1",
+    "disabled": [],
+    "selected": [
+      "timedPatrol"
+    ],
+    "invalid": "false",
+    "goDisabled": false,
+    "err": null,
+    "brief": "SABLE · 1987\nOpen ocean\n\nHunt Petrel, then return through your chosen exit.\n\nDifficulty\nStandard\nDuration\n22 min\nStart\nLive exterior\nExit\nEast exit\nWest exit\n7.76 km\nEast exit\n8.66 km\nCourse · 360 s\nDirect route\nSABLE\nN\n2 km\nManual · 9 kn · Change course or speed to reach the exit\nCalm · East exit closed 13:58–15:28.\nAfter the objective, stay inside the East exit for 12 s. Traffic restarts the timer.",
+    "clock": "",
+    "orders": [
+      "180",
+      "14",
+      "110"
+    ],
+    "exit": "",
+    "paused": false
+  },
+  "advanced": {
+    "font": "19.2px",
+    "title": "Advanced · Open ocean",
+    "focus": "encounterNumber",
+    "ring": true,
+    "hit": true,
+    "blocked": [],
+    "over": [],
+    "panelOverflow": [
+      0,
+      0
+    ],
+    "seed": "1",
+    "disabled": [],
+    "selected": [
+      "Calm\n#1",
+      "East exit\n330 m radius ·",
+      "Standard\n2 kits · 60s"
+    ],
+    "invalid": "false",
+    "goDisabled": false,
+    "err": null,
+    "brief": "\n        \n          Sable · 1987\n          Open ocean\n          Hunt Petrel, then return through your chosen exit.\n          \n            DifficultyStandard\n            Duration22 min\n            StartLive exterior\n            ExitEast exit\n          \n        \n        \n    \n    \n    \n    \n      \n      \n      \n        \n        \n      \n      \n      West exit\n      7.76 km\n    \n      \n      \n      \n        \n        \n      \n      \n      East exit\n      8.66 km\n    \n    \n    \n    Course · 360 s\n    Direct route\n  \n    \n      \n      \n      SABLE\n    \n    \n      \n      \n      \n      N\n    \n    \n      \n      2 km\n    \n  \n        Manual · 9 kn · Change course or speed to reach the exitCalm · East exit closed 13:58–15:28.After the objective, stay inside the East exit for 12 s. Traffic restarts the timer.\n      ",
+    "clock": "",
+    "orders": [
+      "180",
+      "14",
+      "110"
+    ],
+    "exit": "",
+    "paused": false
+  },
+  "invalid": {
+    "font": "19.2px",
+    "title": "Advanced · Open ocean",
+    "focus": "encounterNumber",
+    "ring": true,
+    "hit": true,
+    "blocked": [],
+    "over": [],
+    "panelOverflow": [
+      0,
+      0
+    ],
+    "seed": "4294967296",
+    "disabled": [],
+    "selected": [
+      "East exit",
+      "Standard\n2 kits · 60s"
+    ],
+    "invalid": "true",
+    "goDisabled": true,
+    "err": "Enter a number from 0 to 4294967295.",
+    "brief": "\n        \n          Sable · 1987\n          Open ocean\n          Hunt Petrel, then return through your chosen exit.\n          \n            DifficultyStandard\n            Duration22 min\n            StartLive exterior\n            ExitEast exit\n          \n        \n        \n        No encounter selected\n      ",
+    "clock": "",
+    "orders": [
+      "180",
+      "14",
+      "110"
+    ],
+    "exit": "",
+    "paused": false
+  },
+  "invalidReview": {
+    "font": "19.2px",
+    "title": "Advanced · Open ocean",
+    "focus": "encounterNumber",
+    "ring": true,
+    "hit": true,
+    "blocked": [],
+    "over": [],
+    "panelOverflow": [
+      0,
+      0
+    ],
+    "seed": "4294967296",
+    "disabled": [],
+    "selected": [
+      "East exit",
+      "Standard\n2 kits · 60s"
+    ],
+    "invalid": "true",
+    "goDisabled": true,
+    "err": "Enter a number from 0 to 4294967295.",
+    "brief": "\n        \n          Sable · 1987\n          Open ocean\n          Hunt Petrel, then return through your chosen exit.\n          \n            DifficultyStandard\n            Duration22 min\n            StartLive exterior\n            ExitEast exit\n          \n        \n        \n        No encounter selected\n      ",
+    "clock": "",
+    "orders": [
+      "180",
+      "14",
+      "110"
+    ],
+    "exit": "",
+    "paused": false
+  },
+  "cancel": {
+    "font": "19.2px",
+    "title": "Custom patrol",
+    "focus": "advancedPlan",
+    "ring": true,
+    "hit": true,
+    "blocked": [],
+    "over": [],
+    "panelOverflow": [
+      0,
+      0
+    ],
+    "seed": "1",
+    "disabled": [],
+    "selected": [
+      "timedPatrol"
+    ],
+    "invalid": "false",
+    "goDisabled": false,
+    "err": null,
+    "brief": "SABLE · 1987\nOpen ocean\n\nHunt Petrel, then return through your chosen exit.\n\nDifficulty\nStandard\nDuration\n22 min\nStart\nLive exterior\nExit\nEast exit\nWest exit\n7.76 km\nEast exit\n8.66 km\nCourse · 360 s\nDirect route\nSABLE\nN\n2 km\nManual · 9 kn · Change course or speed to reach the exit\nCalm · East exit closed 13:58–15:28.\nAfter the objective, stay inside the East exit for 12 s. Traffic restarts the timer.",
+    "clock": "",
+    "orders": [
+      "180",
+      "14",
+      "110"
+    ],
+    "exit": "",
+    "paused": false
+  },
+  "area": {
+    "font": "19.2px",
+    "title": "Regional depth atlas",
+    "focus": "areaMap",
+    "ring": true,
+    "hit": true,
+    "blocked": [],
+    "over": [],
+    "panelOverflow": [
+      0,
+      0
+    ],
+    "seed": "1",
+    "disabled": [],
+    "selected": [
+      "Norway"
+    ],
+    "invalid": "false",
+    "goDisabled": false,
+    "err": null,
+    "brief": "\n        \n          Sable · 1987\n          Open ocean\n          Hunt Petrel, then return through your chosen exit.\n          \n            DifficultyStandard\n            Duration22 min\n            StartLive exterior\n            ExitEast exit\n          \n        \n        \n    \n    \n    \n    \n      \n      \n      \n        \n        \n      \n      \n      West exit\n      7.76 km\n    \n      \n      \n      \n        \n        \n      \n      \n      East exit\n      8.66 km\n    \n    \n    \n    Course · 360 s\n    Direct route\n  \n    \n      \n      \n      SABLE\n    \n    \n      \n      \n      \n      N\n    \n    \n      \n      2 km\n    \n  \n        Manual · 9 kn · Change course or speed to reach the exitCalm · East exit closed 13:58–15:28.After the objective, stay inside the East exit for 12 s. Traffic restarts the timer.\n      ",
+    "clock": "",
+    "orders": [
+      "180",
+      "14",
+      "110"
+    ],
+    "exit": "",
+    "paused": false
+  },
+  "area1": {
+    "font": "19.2px",
+    "title": "Regional depth atlas",
+    "focus": "Philippines",
+    "ring": true,
+    "hit": true,
+    "blocked": [],
+    "over": [],
+    "panelOverflow": [
+      0,
+      0
+    ],
+    "seed": "1",
+    "disabled": [],
+    "selected": [
+      "Philippines"
+    ],
+    "invalid": "false",
+    "goDisabled": false,
+    "err": null,
+    "brief": "\n        \n          Sable · 1987\n          Open ocean\n          Hunt Petrel, then return through your chosen exit.\n          \n            DifficultyStandard\n            Duration22 min\n            StartLive exterior\n            ExitEast exit\n          \n        \n        \n    \n    \n    \n    \n      \n      \n      \n        \n        \n      \n      \n      West exit\n      7.76 km\n    \n      \n      \n      \n        \n        \n      \n      \n      East exit\n      8.66 km\n    \n    \n    \n    Course · 360 s\n    Direct route\n  \n    \n      \n      \n      SABLE\n    \n    \n      \n      \n      \n      N\n    \n    \n      \n      2 km\n    \n  \n        Manual · 9 kn · Change course or speed to reach the exitCalm · East exit closed 13:58–15:28.After the objective, stay inside the East exit for 12 s. Traffic restarts the timer.\n      ",
+    "clock": "",
+    "orders": [
+      "180",
+      "14",
+      "110"
+    ],
+    "exit": "",
+    "paused": false
+  },
+  "areaReturn": {
+    "font": "19.2px",
+    "title": "Custom patrol",
+    "focus": "areaMap",
+    "ring": true,
+    "hit": true,
+    "blocked": [],
+    "over": [],
+    "panelOverflow": [
+      0,
+      0
+    ],
+    "seed": "1",
+    "disabled": [],
+    "selected": [
+      "timedPatrol"
+    ],
+    "invalid": "false",
+    "goDisabled": false,
+    "err": null,
+    "brief": "SABLE · 1987\nOpen ocean\n\nHunt Petrel, then return through your chosen exit.\n\nDifficulty\nStandard\nDuration\n22 min\nStart\nLive exterior\nExit\nEast exit\nWest exit\n7.76 km\nEast exit\n8.66 km\nCourse · 360 s\nDirect route\nSABLE\nN\n2 km\nManual · 9 kn · Change course or speed to reach the exit\nCalm · East exit closed 13:58–15:28.\nAfter the objective, stay inside the East exit for 12 s. Traffic restarts the timer.",
+    "clock": "",
+    "orders": [
+      "180",
+      "14",
+      "110"
+    ],
+    "exit": "",
+    "paused": false
+  },
+  "westManual": {
+    "font": "19.2px",
+    "title": "Advanced · Watch relief",
+    "focus": "Manual · 9 kn",
+    "ring": true,
+    "hit": true,
+    "blocked": [],
+    "over": [],
+    "panelOverflow": [
+      0,
+      0
+    ],
+    "seed": "7",
+    "disabled": [],
+    "selected": [
+      "West exit\n290 m radius ·",
+      "Manual · 9 kn",
+      "Standard\n2 kits · 60s"
+    ],
+    "invalid": "false",
+    "goDisabled": false,
+    "err": null,
+    "brief": "\n        \n          Sable · 1987\n          Watch relief\n          Handover is confirmed at 01:00. Stay within 900 m of departure at 03:00. Then clear either exit.\n          \n            DifficultyStandard\n            Duration22 min\n            StartPaused chart\n            ExitWest exit\n          \n        \n        \n    \n    \n    \n    \n      \n      \n      \n        \n        \n      \n      \n      West exit\n      8.10 km\n    \n      \n      \n      \n        \n        \n      \n      \n      East exit\n      6.72 km\n    \n    \n    \n    Course · 360 s\n    Direct route\n  \n    \n    \n    03:00 estimate\n    834 m from start\n  \n    \n      \n      \n      SABLE\n    \n    \n      \n      \n      \n      N\n    \n    \n      \n      2 km\n    \n  \n        Manual · 9 kn · Change course or speed to reach the exitCalm · East closed 13:30–15:04.After the objective, hold West exit for 12 s.Convoy traffic can reset the West exit timer.\n      ",
+    "clock": "",
+    "orders": [
+      "180",
+      "14",
+      "110"
+    ],
+    "exit": "",
+    "paused": false
+  },
+  "review": {
+    "font": "19.2px",
+    "title": "Custom patrol",
+    "focus": "advancedPlan",
+    "ring": true,
+    "hit": true,
+    "blocked": [],
+    "over": [],
+    "panelOverflow": [
+      0,
+      0
+    ],
+    "seed": "7",
+    "disabled": [],
+    "selected": [
+      "relief"
+    ],
+    "invalid": "false",
+    "goDisabled": false,
+    "err": null,
+    "brief": "SABLE · 1987\nWatch relief\n\nHandover is confirmed at 01:00. Stay within 900 m of departure at 03:00. Then clear either exit.\n\nDifficulty\nStandard\nDuration\n22 min\nStart\nPaused chart\nExit\nWest exit\nWest exit\n8.10 km\nEast exit\n6.72 km\nCourse · 360 s\nDirect route\n03:00 estimate\n834 m from start\nSABLE\nN\n2 km\nManual · 9 kn · Change course or speed to reach the exit\nCalm · East closed 13:30–15:04.\nAfter the objective, hold West exit for 12 s.\nConvoy traffic can reset the West exit timer.",
+    "clock": "",
+    "orders": [
+      "180",
+      "14",
+      "110"
+    ],
+    "exit": "",
+    "paused": false
+  },
+  "locked": {
+    "font": "19.2px",
+    "title": "Advanced · Exchange",
+    "focus": "encounterNumber",
+    "ring": true,
+    "hit": true,
+    "blocked": [],
+    "over": [],
+    "panelOverflow": [
+      0,
+      0
+    ],
+    "seed": "7",
+    "disabled": [
+      "West exit\n290 m radius ·",
+      "Manual · 9 kn"
+    ],
+    "selected": [
+      "East exit\n330 m radius ·",
+      "Auto · 16 kn",
+      "Standard\n2 kits · 60s"
+    ],
+    "invalid": "false",
+    "goDisabled": false,
+    "err": null,
+    "brief": "\n        \n          Sable · 1987\n          Exchange\n          Book at 01:00. East pilots receive a revised schedule at 02:00 and may switch to West.\n          \n            DifficultyDemanding\n            Duration22 min\n            StartPaused chart\n            ExitEast exit\n          \n        \n        \n    \n    \n    \n    \n      \n      \n      \n        \n        \n      \n      \n      West exit\n      8.10 km\n    \n      \n      \n      \n        \n        \n      \n      \n      East exit\n      6.72 km\n    \n    \n    \n    Course · 360 s\n    Direct route\n  \n    \n    \n    03:00 estimate\n    1458 m from start\n  \n    \n      \n      \n      SABLE\n    \n    \n      \n      \n      \n      N\n    \n    \n      \n      2 km\n    \n  \n        Auto · 16 kn · East exitCalm · East closed 13:30–15:04.Choose one pilot slot at 01:00. Complete the exit hold before your slot closes.\n      ",
+    "clock": "",
+    "orders": [
+      "180",
+      "14",
+      "110"
+    ],
+    "exit": "",
+    "paused": false
+  },
+  "unlocked": {
+    "font": "19.2px",
+    "title": "Custom patrol",
+    "focus": "relief",
+    "ring": true,
+    "hit": true,
+    "blocked": [],
+    "over": [],
+    "panelOverflow": [
+      0,
+      0
+    ],
+    "seed": "7",
+    "disabled": [],
+    "selected": [
+      "relief"
+    ],
+    "invalid": "false",
+    "goDisabled": false,
+    "err": null,
+    "brief": "SABLE · 1987\nWatch relief\n\nHandover is confirmed at 01:00. Stay within 900 m of departure at 03:00. Then clear either exit.\n\nDifficulty\nStandard\nDuration\n22 min\nStart\nPaused chart\nExit\nWest exit\nWest exit\n8.10 km\nEast exit\n6.72 km\nCourse · 360 s\nDirect route\n03:00 estimate\n834 m from start\nSABLE\nN\n2 km\nManual · 9 kn · Change course or speed to reach the exit\nCalm · East closed 13:30–15:04.\nAfter the objective, hold West exit for 12 s.\nConvoy traffic can reset the West exit timer.",
+    "clock": "",
+    "orders": [
+      "180",
+      "14",
+      "110"
+    ],
+    "exit": "",
+    "paused": false
+  },
+  "launch": {
+    "font": "19.2px",
+    "title": "Custom patrol",
+    "focus": "Chart\nExterior\nSidebar\nD",
+    "ring": false,
+    "hit": true,
+    "blocked": [],
+    "over": [],
+    "panelOverflow": [
+      0,
+      0
+    ],
+    "seed": "7",
+    "disabled": [],
+    "selected": [],
+    "invalid": "false",
+    "goDisabled": false,
+    "err": null,
+    "brief": "\n        \n          Sable · 1987\n          Watch relief\n          Handover is confirmed at 01:00. Stay within 900 m of departure at 03:00. Then clear either exit.\n          \n            DifficultyStandard\n            Duration22 min\n            StartPaused chart\n            ExitWest exit\n          \n        \n        \n    \n    \n    \n    \n      \n      \n      \n        \n        \n      \n      \n      West exit\n      8.10 km\n    \n      \n      \n      \n        \n        \n      \n      \n      East exit\n      6.72 km\n    \n    \n    \n    Course · 360 s\n    Direct route\n  \n    \n    \n    03:00 estimate\n    834 m from start\n  \n    \n      \n      \n      SABLE\n    \n    \n      \n      \n      \n      N\n    \n    \n      \n      2 km\n    \n  \n        Manual · 9 kn · Change course or speed to reach the exitCalm · East closed 13:30–15:04.After the objective, hold West exit for 12 s.Convoy traffic can reset the West exit timer.\n      ",
+    "clock": "00:00 / 22:00",
+    "orders": [
+      "36",
+      "9",
+      "38"
+    ],
+    "exit": "West exit · 8.10 km\nNo ETA",
+    "paused": true
+  }
+}
