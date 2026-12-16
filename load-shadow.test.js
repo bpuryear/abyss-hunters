@@ -11,6 +11,7 @@ for(const [id,label,z,height,x=0] of [['tromp','Stores crane and drum pallet',-5
   ['clemenceau','Tracteur',0,16],
   ['ouragan','Well cradle and landing craft',0,7],
   ['durance','Swing pallet outboard',-10,6],
+  ['gabriel','Swing the cargo net',9,6.4],
   ['protecteur','Waist travelling stores',0,7],['agosta','Sail loft trolley',0,2.035],
   ['redoutable','Quayside stores derrick',0,3.25,2.71]]){
   test(id+' keeps the contact patch beneath the load through orbit, skips and restoration',()=>{

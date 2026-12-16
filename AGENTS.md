@@ -313,3 +313,5 @@ Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3 and 
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3 and #8. Art owns `art/surface-five` on #308. [Compare the five Wave 6 surface ships](docs/SURFACE_FIVE.md) in 1987 Coastal drill encounters 4 and 5. Check deck motion, lighting, scale, zoom, saves and Home. Build owns controls, simulation and merge.
 
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art owns `art/working-shadows` on #314. [Compare the moving tractor and cradle](docs/WORKING_SHADOWS.md) on Clemenceau and Ouragan in 1987 Coastal drill and in the viewer. Check wheel contact, deck detail and the return from distance. Build retains simulation, controls and merge.
+
+Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3 and #8. Art owns `art/portugal` on #316. [Compare four 1987 Portuguese crossings](docs/PORTUGAL.md) in Coastal drill encounters 4 and 5. Check silhouette, scale, deck animation, zoom, saves and Home. Build owns simulation, controls and merge.

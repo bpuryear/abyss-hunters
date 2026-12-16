@@ -147,7 +147,13 @@ export const waveSixSurface=[
   hull('estienne','D’Estienne d’Orves','France',80.5,10.3),
   hull('descubierta','Descubierta','Spain',88.9,10.4,'ship',1987,'Corvette')
 ]
-export const yardShips=[...waveThree,...waveFour,...auxiliaryDecks,...norwegianPair,...atlanticStudies,...pacificStudies,...mediterraneanStudies,...europeanStudies,...coastalStudies,...canadianStudies,...northernStudies,...frenchStudies,...frenchSurface,...northernPatrol,...northernSubs,...waveSixSurface]
+export const portugueseStudies=[
+  hull('belo','João Belo','Portugal',102.7,11.8,'ship',1987,'Frigate'),
+  hull('coutinho','João Coutinho','Portugal',81,10.3,'ship',1987,'Corvette'),
+  hull('cacine','Cacine','Portugal',44,7.7,'ship',1987,'Patrol'),
+  hull('gabriel','São Gabriel','Portugal',146,18.3,'ship',1987,'Oiler')
+]
+export const yardShips=[...waveThree,...waveFour,...auxiliaryDecks,...norwegianPair,...atlanticStudies,...pacificStudies,...mediterraneanStudies,...europeanStudies,...coastalStudies,...canadianStudies,...northernStudies,...frenchStudies,...frenchSurface,...northernPatrol,...northernSubs,...waveSixSurface,...portugueseStudies]
 export const navalRegister=[
   hull('losangeles','Los Angeles','US',110,10,'sub'),
   hull('sturgeon','Sturgeon','US',89,9.7,'sub'),

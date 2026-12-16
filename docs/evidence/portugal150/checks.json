@@ -1,0 +1,624 @@
+{
+  "main": "70767fbe2bc022b9f75fa34e1fd0ae0e5c21c469",
+  "offline": "2da2a22ebc8803ca743d16610d0e3f81d1c6ac722505e5d2607a6357768427dc",
+  "viewer": "4759126ade23d6b691a7ff698c96de3fa9b1a763a38f7c69170944042cc75050",
+  "motion": [
+    {
+      "id": "belo",
+      "tracks": [
+        "Bandeira",
+        "Lookout",
+        "Lifting the lifebuoy"
+      ],
+      "samples": 103,
+      "maximumErrorM": 6.956680200051649e-07,
+      "sha256": "c8733a2328ffe504b0d19378ec73319a8476933b7489f8169ed9682d7ad7e565"
+    },
+    {
+      "id": "coutinho",
+      "tracks": [
+        "Bandeira",
+        "Sinal B",
+        "Sinal A"
+      ],
+      "samples": 103,
+      "maximumErrorM": 1.221749161469477e-06,
+      "sha256": "098415a0623dd764c6f5f14abb4ffcd070718e840c063c4fbb31b963f47dd2fb"
+    },
+    {
+      "id": "cacine",
+      "tracks": [
+        "White sweep",
+        "Portuguese colours",
+        "Lookout scans the horizon"
+      ],
+      "samples": 103,
+      "maximumErrorM": 5.394281407057588e-07,
+      "sha256": "c049fa113287dcb56a04bcedca9fa7d954fee48a155801d11afe7fd17a6d83ee"
+    },
+    {
+      "id": "gabriel",
+      "tracks": [
+        "Swing the cargo net",
+        "Signal glove -1",
+        "Signal glove 1"
+      ],
+      "samples": 103,
+      "maximumErrorM": 3.3946850977734422e-06,
+      "sha256": "34b7b031af7946b09a759b3843455b00b971ed11bcda253634f2de03b2fce863"
+    }
+  ],
+  "geometry": [
+    {
+      "id": "belo",
+      "triangles": 14660,
+      "distant": 6968,
+      "reductionPct": 52.4693042,
+      "side": 0.9946732,
+      "top": 1,
+      "sha256": "830bf07a69c77654727919437786b06a00cb8ef29c60272c8be2a1c717b36009"
+    },
+    {
+      "id": "coutinho",
+      "triangles": 11442,
+      "distant": 5907,
+      "reductionPct": 48.3744101,
+      "side": 0.9941672,
+      "top": 0.9997578,
+      "sha256": "f1691b7c20dd1ba4339d3f543dc561f502e04fb1a0132b31055c597b57ea979d"
+    },
+    {
+      "id": "cacine",
+      "triangles": 9692,
+      "distant": 2872,
+      "reductionPct": 70.3673132,
+      "side": 0.994302,
+      "top": 1,
+      "sha256": "732fd4fbace66fafe0aef36b244ccd935f413f239d4fb57cf4691f77a4bcecec"
+    },
+    {
+      "id": "gabriel",
+      "triangles": 13396,
+      "distant": 6940,
+      "reductionPct": 48.1934906,
+      "side": 0.9950256,
+      "top": 1,
+      "sha256": "74e4985df5bd556f923b9fcc4351cab87d852ac5b87bd694430688954396741b"
+    }
+  ],
+  "mounts": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "browser": "156.0.8078.79",
+    "sha256": "2da2a22ebc8803ca743d16610d0e3f81d1c6ac722505e5d2607a6357768427dc",
+    "frames": [
+      {
+        "id": "belo",
+        "name": "João Belo",
+        "margin": 82.27397506944419,
+        "triangles": 2914,
+        "length": 102.77528381347656,
+        "hierarchy": true
+      },
+      {
+        "id": "coutinho",
+        "name": "João Coutinho",
+        "margin": 149.33734096554076,
+        "triangles": 2300,
+        "length": 81.05752944946289,
+        "hierarchy": true
+      }
+    ],
+    "errors": [],
+    "passed": true
+  },
+  "miniatures": [
+    {
+      "id": "belo",
+      "frames": 288,
+      "delta": 5.150997012294545e-07,
+      "bytes": 165240
+    },
+    {
+      "id": "coutinho",
+      "frames": 288,
+      "delta": 4.3821551365397227e-07,
+      "bytes": 119944
+    }
+  ],
+  "clearance": [
+    "belo 3 parts, 96 poses clear",
+    "coutinho 3 parts, 96 poses clear",
+    "cacine 3 parts, 96 poses clear",
+    "gabriel 3 parts, 96 poses clear"
+  ],
+  "contacts": [
+    {
+      "model": "belo",
+      "site": "lamp",
+      "part": "box_lamp",
+      "centre_dy_m": "0.0000002",
+      "foot_m": "0.3542",
+      "clear_m": "0.46",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "belo",
+      "site": "mount",
+      "part": "plinth",
+      "centre_dy_m": "0.0000002",
+      "foot_m": "1.3200",
+      "clear_m": "1.8",
+      "ring149": "1",
+      "ring155": "1",
+      "ring168": "1",
+      "ring183": "0"
+    },
+    {
+      "model": "coutinho",
+      "site": "lamp",
+      "part": "box_lamp",
+      "centre_dy_m": "0.0000002",
+      "foot_m": "0.3542",
+      "clear_m": "0.38",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "coutinho",
+      "site": "mount",
+      "part": "plinth",
+      "centre_dy_m": "0.0000002",
+      "foot_m": "1.3200",
+      "clear_m": "1.7",
+      "ring149": "1",
+      "ring155": "1",
+      "ring168": "1",
+      "ring183": "0"
+    },
+    {
+      "model": "cacine",
+      "site": "lamp",
+      "part": "box_lamp",
+      "centre_dy_m": "0.0000002",
+      "foot_m": "0.3542",
+      "clear_m": "0.56",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    },
+    {
+      "model": "gabriel",
+      "site": "lamp",
+      "part": "lamp",
+      "centre_dy_m": "0.0000000",
+      "foot_m": "0.3650",
+      "clear_m": "0.73",
+      "ring149": "",
+      "ring155": "",
+      "ring168": "",
+      "ring183": ""
+    }
+  ],
+  "zoom": [
+    {
+      "id": "belo",
+      "tag": "near",
+      "frame": 5,
+      "geometry": 983,
+      "length": 102.77528381347656,
+      "deckTriangles": 2004,
+      "distance": 452.72770114023865,
+      "start": 0,
+      "count": 43980,
+      "total": 43980
+    },
+    {
+      "id": "belo",
+      "tag": "far",
+      "frame": 6,
+      "geometry": 983,
+      "length": 102.77528381347656,
+      "deckTriangles": 2004,
+      "distance": 831.0981937517213,
+      "start": 0,
+      "count": 20904,
+      "total": 43980
+    },
+    {
+      "id": "belo",
+      "tag": "return",
+      "frame": 7,
+      "geometry": 983,
+      "length": 102.77528381347656,
+      "deckTriangles": 2004,
+      "distance": 452.72770114023865,
+      "start": 0,
+      "count": 43980,
+      "total": 43980
+    },
+    {
+      "id": "coutinho",
+      "tag": "near",
+      "frame": 5,
+      "geometry": 983,
+      "length": 81.05752944946289,
+      "deckTriangles": 464,
+      "distance": 389.3297936557868,
+      "start": 0,
+      "count": 34326,
+      "total": 34326
+    },
+    {
+      "id": "coutinho",
+      "tag": "far",
+      "frame": 6,
+      "geometry": 983,
+      "length": 81.05752944946289,
+      "deckTriangles": 464,
+      "distance": 714.7132811316797,
+      "start": 0,
+      "count": 17721,
+      "total": 34326
+    },
+    {
+      "id": "coutinho",
+      "tag": "return",
+      "frame": 7,
+      "geometry": 983,
+      "length": 81.05752944946289,
+      "deckTriangles": 464,
+      "distance": 389.3297936557867,
+      "start": 0,
+      "count": 34326,
+      "total": 34326
+    },
+    {
+      "id": "cacine",
+      "tag": "near",
+      "frame": 4,
+      "geometry": 957,
+      "length": 44.07415008544922,
+      "deckTriangles": 808,
+      "distance": 389.2848709686107,
+      "start": 0,
+      "count": 29076,
+      "total": 29076
+    },
+    {
+      "id": "cacine",
+      "tag": "far",
+      "frame": 5,
+      "geometry": 957,
+      "length": 44.07415008544922,
+      "deckTriangles": 808,
+      "distance": 714.6134796438666,
+      "start": 0,
+      "count": 8616,
+      "total": 29076
+    },
+    {
+      "id": "cacine",
+      "tag": "return",
+      "frame": 6,
+      "geometry": 957,
+      "length": 44.07415008544922,
+      "deckTriangles": 808,
+      "distance": 389.2848709686107,
+      "start": 0,
+      "count": 29076,
+      "total": 29076
+    },
+    {
+      "id": "gabriel",
+      "tag": "near",
+      "frame": 5,
+      "geometry": 983,
+      "length": 146.1152801513672,
+      "deckTriangles": 1284,
+      "distance": 405.50247817669253,
+      "start": 0,
+      "count": 40188,
+      "total": 40188
+    },
+    {
+      "id": "gabriel",
+      "tag": "far",
+      "frame": 6,
+      "geometry": 983,
+      "length": 146.1152801513672,
+      "deckTriangles": 1284,
+      "distance": 744.3952077955354,
+      "start": 0,
+      "count": 20820,
+      "total": 40188
+    },
+    {
+      "id": "gabriel",
+      "tag": "return",
+      "frame": 7,
+      "geometry": 983,
+      "length": 146.1152801513672,
+      "deckTriangles": 1284,
+      "distance": 405.50247817669253,
+      "start": 0,
+      "count": 40188,
+      "total": 40188
+    }
+  ],
+  "restored": [
+    "Restored belo 00:01 João Belo 102.7 m",
+    "Restored coutinho 00:01 João Coutinho 81 m",
+    "Restored cacine 00:01 Cacine 44 m",
+    "Restored gabriel 00:01 São Gabriel 146 m"
+  ],
+  "chart": {
+    "blender": "4.3.2",
+    "file": "Fleet.blend",
+    "bytes": 53400035,
+    "animated_parts": 733,
+    "external_dependencies": [],
+    "checks": "Reopened, verified mesh counts, paint hashes, unit scale, camera framing and separated model and text bounds at frame 0. Verified movement and loop at frame 288.",
+    "sha256": "41419afa76133bad9000c6bf1d20825d2da5c65321f2a3899e24ba3ef7b45db7",
+    "vessels": 150,
+    "new": {
+      "belo": {
+        "title": "João Belo",
+        "year": 1987,
+        "length": 102.7,
+        "mesh": {
+          "vertices": 27710,
+          "faces": 6525,
+          "paint": "Paint",
+          "paint_sha256": "f2de4696ec73db8f1720fd362fc5a8c170768ed798d828c5223f593d794a0e37",
+          "keys": 0
+        },
+        "parts": {
+          "João Belo | Deck02": {
+            "vertices": 2928,
+            "faces": 716,
+            "paint": "Paint",
+            "paint_sha256": "0a1b172131bb005cbab57f2434db86d377c4a593b95ce851fcd37036e5a1bc08",
+            "keys": 0
+          },
+          "João Belo | Deck01": {
+            "vertices": 658,
+            "faces": 153,
+            "paint": "Paint",
+            "paint_sha256": "07ad7d52da59b039bd4811be1d24bed0cd65eaef6b2e79d9e869bd50c8302d27",
+            "keys": 0
+          },
+          "João Belo | Deck00": {
+            "vertices": 272,
+            "faces": 58,
+            "paint": "Paint",
+            "paint_sha256": "fb7a7e5b8c7db3f066e11d93fa0f52b942db1a458a3d6cd00c0bc982071b26d4",
+            "keys": 0
+          },
+          "João Belo | Lamp": {
+            "vertices": 1600,
+            "faces": 352,
+            "paint": "Paint",
+            "paint_sha256": "db71c7fcf742a8be1b5e067b5409704373efa13111b982c410e72f9bd6f17863",
+            "keys": 0
+          },
+          "João Belo | Plinth": {
+            "vertices": 760,
+            "faces": 182,
+            "paint": "Paint",
+            "paint_sha256": "95c10c59ca462921c9c230e02bac3b6c68578ad73e4fc2dcd1754419bda2c81e",
+            "keys": 0
+          },
+          "João Belo | Pod": {
+            "vertices": 2116,
+            "faces": 508,
+            "paint": "Paint",
+            "paint_sha256": "d6fe88d59ce973350e5c3bd5bf3896b4de38326c10f7ece04abb587a6787f933",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          99.89997863769531,
+          204.98179626464844,
+          -731.4825439453125,
+          -700.3577270507812
+        ]
+      },
+      "coutinho": {
+        "title": "João Coutinho",
+        "year": 1987,
+        "length": 81,
+        "mesh": {
+          "vertices": 21916,
+          "faces": 5237,
+          "paint": "Paint",
+          "paint_sha256": "2d4586444afc00adca5b74b39814e098e98eba29c6b6c9a1b9b45bc5fb959603",
+          "keys": 0
+        },
+        "parts": {
+          "João Coutinho | Deck02": {
+            "vertices": 338,
+            "faces": 81,
+            "paint": "Paint",
+            "paint_sha256": "6924dcac4e99cf7406363c9b7153d0c7c66b18043bab205b3e41479d64e2cb71",
+            "keys": 0
+          },
+          "João Coutinho | Deck01": {
+            "vertices": 338,
+            "faces": 81,
+            "paint": "Paint",
+            "paint_sha256": "6924dcac4e99cf7406363c9b7153d0c7c66b18043bab205b3e41479d64e2cb71",
+            "keys": 0
+          },
+          "João Coutinho | Deck00": {
+            "vertices": 200,
+            "faces": 44,
+            "paint": "Paint",
+            "paint_sha256": "33d13658441c9764c3e19bdce2f84ebef6ec1bfdf57b95d0c286c8c4a7c5bfdc",
+            "keys": 0
+          },
+          "João Coutinho | Lamp": {
+            "vertices": 1600,
+            "faces": 352,
+            "paint": "Paint",
+            "paint_sha256": "db71c7fcf742a8be1b5e067b5409704373efa13111b982c410e72f9bd6f17863",
+            "keys": 0
+          },
+          "João Coutinho | Plinth": {
+            "vertices": 760,
+            "faces": 182,
+            "paint": "Paint",
+            "paint_sha256": "95c10c59ca462921c9c230e02bac3b6c68578ad73e4fc2dcd1754419bda2c81e",
+            "keys": 0
+          },
+          "João Coutinho | Pod": {
+            "vertices": 2116,
+            "faces": 508,
+            "paint": "Paint",
+            "paint_sha256": "d6fe88d59ce973350e5c3bd5bf3896b4de38326c10f7ece04abb587a6787f933",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          389.70001220703125,
+          470.7575378417969,
+          -461.87127685546875,
+          -434.49493408203125
+        ]
+      },
+      "cacine": {
+        "title": "Cacine",
+        "year": 1987,
+        "length": 44,
+        "mesh": {
+          "vertices": 18290,
+          "faces": 4299,
+          "paint": "Paint",
+          "paint_sha256": "af27dde4d0cf2a557708db9c5e9f2e68de1dfe495626e7aca820e6ca65cdd3a0",
+          "keys": 0
+        },
+        "parts": {
+          "Cacine | Deck02": {
+            "vertices": 1142,
+            "faces": 255,
+            "paint": "Paint",
+            "paint_sha256": "32c73ff22e1828d661cdd4550cc3e8d3a0a9542dcc336ca74fb1e2a6d6dd46b3",
+            "keys": 0
+          },
+          "Cacine | Deck01": {
+            "vertices": 176,
+            "faces": 28,
+            "paint": "Paint",
+            "paint_sha256": "c6904267459c23c57b30ced048e519d2f913193d8b8c1ebac732a7ebd9ea56c5",
+            "keys": 0
+          },
+          "Cacine | Deck00": {
+            "vertices": 96,
+            "faces": 20,
+            "paint": "Paint",
+            "paint_sha256": "8547d8690562352c63459560e352d22c180e6faf7983807d2dbc716b53f87fbb",
+            "keys": 0
+          },
+          "Cacine | Lamp": {
+            "vertices": 1600,
+            "faces": 352,
+            "paint": "Paint",
+            "paint_sha256": "db71c7fcf742a8be1b5e067b5409704373efa13111b982c410e72f9bd6f17863",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          -744.4999389648438,
+          -699.3792114257812,
+          -731.4826049804688,
+          -709.8804321289062
+        ]
+      },
+      "gabriel": {
+        "title": "São Gabriel",
+        "year": 1987,
+        "length": 146,
+        "mesh": {
+          "vertices": 24846,
+          "faces": 5725,
+          "paint": "Paint",
+          "paint_sha256": "bf6318a3f8a482373c9f74d1f346672ebadbfce3817de2c56a46fc36cd9b44f0",
+          "keys": 0
+        },
+        "parts": {
+          "São Gabriel | Deck02": {
+            "vertices": 108,
+            "faces": 24,
+            "paint": "Paint",
+            "paint_sha256": "d9049ac2705653336e3f7daaebaa5db09d99da0b9514776f22c5f98d67708209",
+            "keys": 0
+          },
+          "São Gabriel | Deck01": {
+            "vertices": 108,
+            "faces": 24,
+            "paint": "Paint",
+            "paint_sha256": "d9049ac2705653336e3f7daaebaa5db09d99da0b9514776f22c5f98d67708209",
+            "keys": 0
+          },
+          "São Gabriel | Deck00": {
+            "vertices": 2268,
+            "faces": 552,
+            "paint": "Paint",
+            "paint_sha256": "6cb00345a7714fe4ea97e9c963459633e083ef95d609e4f0619a0d1dbcd643c8",
+            "keys": 0
+          },
+          "São Gabriel | Lamp": {
+            "vertices": 2200,
+            "faces": 510,
+            "paint": "Paint",
+            "paint_sha256": "b553e198cbcffb91c410a0117aec87e2317b48146120282556b3173fda50740b",
+            "keys": 0
+          }
+        },
+        "projected_m": [
+          -537.699951171875,
+          -391.584716796875,
+          -731.4825439453125,
+          -690.5193481445312
+        ]
+      }
+    }
+  },
+  "rebuild": [
+    "belo all three match",
+    "coutinho all three match",
+    "cacine all three match",
+    "gabriel all three match"
+  ],
+  "suite": [
+    "ℹ tests 2194",
+    "ℹ suites 0",
+    "ℹ pass 2194",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0",
+    "ℹ duration_ms 185793.288606"
+  ],
+  "latestMain": {
+    "commit": "d6e5d715582b7b1f244b7370bcc959f07da3dad2",
+    "suite": [
+      "ℹ tests 2209",
+      "ℹ suites 0",
+      "ℹ pass 2209",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ duration_ms 54051.015163"
+    ]
+  }
+}
