@@ -111,9 +111,10 @@ export function secondBoard(show,career,sail,back,stay,selection){
   const onlyFree=responder==='none'&&reliefAvailable
   const yesterday=responder==='Lark'?'Lark covered the ferry, cancelling its supply run.':
     responder==='Sable'?'Sable brought Morrow’s passengers home.':'Morrow’s request remains open.'
-  const today=onlyFree?'No pickup assigned.':onward?'Lark sails with the island mail.':
-    (reliefAvailable?'':'Lark unavailable. ')+'Supplies await pickup at West Pier.'
   const survey=surveyOffered(career)
+  const today=onlyFree?'No pickup assigned.':onward?'Lark sails with the island mail.':
+    reliefAvailable?'Supplies await pickup at West Pier.':'Lark unavailable from departure · Supplies at West Pier.'
+  const request=survey?'<p>Passengers still waiting · Weather report requested.</p>':''
   function confirm(choice){
     const cost=survey?'The weather survey and West Pier pickup windows will close while Sable is in port.':onlyFree?'Free patrol will no longer be available.':onward?
       'Lark will sail without meeting Sable. The island mail pickup will expire.':
@@ -129,7 +130,7 @@ export function secondBoard(show,career,sail,back,stay,selection){
     document.getElementById('confirmStay').onclick=stay
   }
   departureBoard(show,career.name,sail,back,onlyFree?'explore':onward?'onward':'replacement',
-    `<p><b>18 June</b> · ${yesterday}</p><p><b>18 June 06:20</b> · Storm closed North Haven through Thursday.</p><p><b>19 June 06:00</b> · ${today}</p>`,confirm,selection,career.seed,survey)
+    `<p><b>18 June</b> · ${yesterday}</p><p><b>18 June 06:20</b> · Storm closed North Haven through Thursday.</p><p><b>19 June 06:00</b> · ${today}</p>${request}`,confirm,selection,career.seed,survey)
 }
 
 const previews={

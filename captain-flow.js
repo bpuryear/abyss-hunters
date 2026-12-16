@@ -133,8 +133,8 @@ export function captainFlow(show,launch,button,home){
     const first=captain.portReport,second=captain.secondReport
     const archived=second&&second.time>=ceasefireAt
     const passengers=ferryCredit(first)
-    const sailing=surveyOffered(captain)?'Lark unavailable. On 19 June, Morrow needs a weather report and West Pier needs supplies moved.':
-      !first.reliefAvailable?'Lark unavailable since departure. West Pier needs supplies moved on 19 June at 06:00 UTC.':
+    const sailing=!first.reliefAvailable?'Lark unavailable from departure. Supplies at West Pier on 19 June at 06:00 UTC.'+
+      (surveyOffered(captain)?'<br>Passengers still waiting. Morrow requests a weather report.':''):
       first.responder==='Sable'?'Your transfer freed Lark to carry the mail on 19 June at 06:00 UTC.':
       first.responder==='Lark'?'Lark cancelled its supply run to cover the ferry. Cargo awaits pickup at West Pier.':'No island assignment confirmed.'
     const delivery=second&&(captain.mission==='survey'?(second.reportedAt?'Weather report sent to Morrow.':'No weather report sent.'):

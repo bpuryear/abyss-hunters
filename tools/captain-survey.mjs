@@ -125,6 +125,44 @@ async function play(width,height,scale){
     await press('Escape')
     return rows
   }
+  async function timeline(suffix=''){
+    await enter('#openTimeline')
+    const last=Number(await p.getAttribute('#eventSeek','max'))
+    const events=[]
+    for(let i=0;i<=last;i++){
+      if(i)await enter('#nextEvent')
+      const frame=p.locator('#eventFrame')
+      const text=await frame.innerText(),second=Number(await frame.getAttribute('data-second'))
+      events.push({second,text,haven:await frame.getAttribute('data-haven')})
+      assert.doesNotMatch(text,/cargo aboard|undelivered cargo|transfer missed|assignment incomplete/i)
+      if(second===900)await shot('no-relief'+suffix)
+      if(second===1200)await shot('storm'+suffix)
+      if(text.includes('Weather report sent'))await shot('timeline'+suffix)
+    }
+    await enter('#backToReview')
+    return events
+  }
+  function verifyTimeline(events,reportedAt){
+    const unique=(phrase,time)=>{
+      const matches=events.filter(e=>e.text.includes(phrase))
+      assert.equal(matches.length,1,phrase)
+      assert.equal(matches[0].second,time)
+      return matches[0]
+    }
+    const relief=unique('No relief vessel available',900)
+    assert.equal(relief.haven,'normal')
+    assert.doesNotMatch(relief.text,/missed|failed|storm/i)
+    assert.match(relief.text,/Passengers still waiting/i)
+    assert.match(relief.text,/18 June · 06:15:00 UTC/)
+    const storm=unique('Storm at North Haven',1200)
+    assert.equal(storm.haven,'closed')
+    assert.match(storm.text,/18 June · 06:20:00 UTC/)
+    const weather=unique('Weather report sent',86400+reportedAt)
+    assert.equal(events.indexOf(relief)+1,events.indexOf(storm))
+    assert.ok(events.indexOf(storm)<events.indexOf(weather))
+    assert.equal(events.filter(e=>e.second===900).length,1)
+    assert.match(events[0].text,/free patrol/i)
+  }
   try{
     const start=new Date('2026-01-01')
     await p.clock.install({time:start})
@@ -136,6 +174,8 @@ async function play(width,height,scale){
     await enter(choice)
     run.orders=await p.innerText('#patrolBoard')
     await shot('orders')
+    for(const phrase of ['Lark unavailable from departure','Supplies at West Pier',
+      'Passengers still waiting','Weather report requested'])assert.ok(run.orders.includes(phrase),phrase)
     await enter('#stayPort')
     assert.equal(await slot(),port)
     await enter('#keepOrdersAtPort')
@@ -199,27 +239,22 @@ async function play(width,height,scale){
     assert.doesNotMatch(run.ending,/cargo|delivered|passengers home/i)
     assert.equal(await p.getAttribute('#reviewTotals','data-completed'),'1')
     assert.equal(await p.getAttribute('#reviewTotals','data-assisted'),'0')
+    assert.equal(await p.getAttribute('#reviewTotals','data-assigned'),'1')
+    assert.match(await p.locator('.reviewLedger section').first().innerText(),/Free patrol/)
+    assert.doesNotMatch(run.ending,/transfer missed|assignment incomplete|missed assignment/i)
     await shot('ending')
-    await enter('#openTimeline')
-    const seek=p.locator('#eventSeek')
-    const last=Number(await seek.getAttribute('max'))
-    let reports=0
-    for(let i=0;i<=last;i++){
-      if(i)await enter('#nextEvent')
-      const text=await p.innerText('#eventFrame')
-      assert.doesNotMatch(text,/cargo aboard|undelivered cargo/i)
-      if(text.includes('Weather report sent')){
-        reports++
-        assert.equal(await p.getAttribute('#eventFrame','data-second'),String(86400+near+1))
-        await shot('timeline')
-      }
-    }
-    assert.equal(reports,1)
-    await enter('#backToReview')
+    run.timeline=await timeline()
+    verifyTimeline(run.timeline,near+1)
+    assert.equal(await slot(),end.raw)
     await p.reload()
     await p.clock.fastForward(100)
     await enter('#continueCareer')
     assert.equal(await p.innerText('#captainReview'),run.ending)
+    const restored=await timeline('-restored')
+    verifyTimeline(restored,near+1)
+    assert.deepEqual(restored,run.timeline)
+    assert.equal(await slot(),end.raw)
+    run.timelineRestored=true
     assert.equal(await p.evaluate(()=>localStorage.getItem('abyss.single.1')),null)
   }catch(e){
     await shot('failure')

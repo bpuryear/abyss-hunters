@@ -26,13 +26,26 @@ Choose **New campaign → [Advanced](evidence/campaign-seeds/1440-8-ferry-advanc
 | 8 | 7.4 / 8.3 km | [Lark unavailable](evidence/campaign-seeds/1440-8-ferry-port.jpg), [West Pier needs supplies moved](evidence/campaign-seeds/1440-8-ferry-orders.jpg) | [Request stays open](evidence/campaign-seeds/1440-8-free-port.jpg) |
 | 10 | 7.4 / 8.5 km | Lark carries mail | Lark takes passengers |
 
-The second offer follows the actual responder and relief schedule. Across nine simulated careers (assigned transfer, voluntary transfer and free patrol elsewhere in each world), four offered island mail and five offered pier supplies. All nine also offered free patrol. All assigned pickups in these runs were feasible. Changing who helped changed the next job on seeds 7 and 10. Seed 8 kept the same job while the passenger outcome changed. Those runs preceded the conditional weather survey. The storm and ceasefire still follow a fixed schedule.
+The second offer follows the actual responder and relief schedule. Across twelve simulated careers, four offered island mail and eight offered pier supplies. All twelve also offered free patrol. The two seed 8 cases with passengers still waiting offered a weather survey alongside supplies. Every chosen pickup was feasible. The storm and ceasefire still follow a fixed schedule.
 
 An independent Astra reader predicted both assignments but was unsure whether a second request had been accepted. The report now labels the original duty at departure. A second reader distinguished Lark’s prior unavailability from the player freeing her for mail, but could not tell what West Pier needed. The final report names supplies and the collection date. Both readings used port screenshots.
 
 - `node --test captain-seeds.test.js captain-save.test.js` checks both departures through the accord, replay before and after the ferry deadline and continuity from 7,199 through 7,201 simulated seconds in all three worlds.
 - After `npm run build` and `npm run offline`, run `node tools/captain-seeds.mjs`. The [matrix](evidence/campaign-seeds/report.json) compares five starts each at 1440×900 with 120% UI and 1920×1080 with 100% UI. Chromium selects and launches both departures. Node drives the first return from the actual launch packet. The runner compares preview distances, selected holds and both chart markers with the live departure and reloads the saved patrols.
 - `SCENARIO_SEED=8 node tools/captain-transfer.mjs` uses the [browser helm and watch log](evidence/campaign-seeds/transfer.json) with controlled time. The boat was 405 m away at 06:07:26 UTC. One second later the transfer succeeded. [After reload](evidence/campaign-seeds/restored-watch.jpg), a single watch entry recorded the transfer and Lark’s unavailability.
+
+## Why Morrow is still waiting
+
+[Roadmap’s comparison](https://github.com/bpuryear/abyss-hunters/issues/223#issuecomment-7779302345) exposed a missing report. Before the fix, both seed 8 histories without a transfer jumped from departure to the storm. Run `node --test captain-seeds.test.js captain-timeline.test.js` to compare both duties, with and without a transfer, across three seeds. On the six trips where Sable stayed away, Lark handled four transfers and Morrow reported no relief twice. Returning before the deadline without a recorded time creates no report.
+
+- [18 June at 06:15 UTC](evidence/morrow-history/1440-no-relief.jpg) · Morrow still needed passenger transport. Lark had been unavailable since departure.
+- [18 June at 06:20 UTC](evidence/morrow-history/1440-storm.jpg) · The storm closed North Haven five minutes later.
+- [19 June orders](evidence/morrow-history/1440-orders.jpg) · West Pier needs supplies in both seed 8 outcomes. Only the waiting passengers prompt the weather request.
+- [19 June at 06:09:09 UTC](evidence/morrow-history/1440-timeline.jpg) · Sable sent the report. The passengers still needed transport.
+
+Two fresh Astra readers saw one outcome each. The first distinguished the unmet passenger request from the later storm and understood that the survey supplied information only. That reader was unsure whether Morrow was a place or a boat, so the final report names the ferry and Linden Roads together. The other reader saw the [completed transfer](evidence/morrow-history/1440-8-ferry-port.jpg) and correctly identified the independent pier job. Neither comparison establishes a human success rate.
+
+The [browser replay](evidence/morrow-history/report.json) checks every entry before and after reloading the accord at 1440×900 with 120% UI and 1920×1080 with 100% UI. Run `node tools/captain-survey.mjs` after the offline build. The [offer matrix](evidence/morrow-history/offers.json) from `node tools/captain-seeds.mjs` checks the pier and weather text against the saved outcome.
 
 ## Weather survey at Linden Roads
 

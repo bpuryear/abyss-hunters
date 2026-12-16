@@ -23,6 +23,9 @@ export function campaignHistory({ending,portReport:first,secondReport:second,mis
       'You took Morrow’s passengers. Lark was unavailable.','Morrow')
   }else if(first.responder==='Lark'){
     add(first.at,'Lark','Lark covered the ferry','Lark took Morrow’s passengers and cancelled her supply run.','Morrow')
+  }else if(first.responder==='none'&&first.at!=null){
+    add(first.at,'Morrow','No relief vessel available',
+      'Passengers still waiting aboard the ferry Morrow at Linden Roads. Lark was unavailable from departure.','Morrow')
   }
   add(storm,world,'Storm at North Haven','The storm closed the harbor. Traffic would have to divert.','North Haven')
   add(first.time,ship,'Return to Faslane',first.responder==='Sable'?

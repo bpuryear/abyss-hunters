@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {campaignHistory} from './captain-timeline.js'
-import {loadCaptain} from './captain-save.js'
+import {loadCaptain,stayCaptain,endCaptain} from './captain-save.js'
 
 const {cases}=JSON.parse(readFileSync(new URL('./docs/evidence/service-ledger/report.json',import.meta.url)))
 const career=raw=>loadCaptain({getItem:()=>raw}).career
@@ -58,4 +58,30 @@ test('The closure reports whether Sable was away without inventing an exit choic
   assert.match(status(c),/in Faslane/)
   c.secondReport.time=1801
   assert.match(status(c),/at sea/)
+})
+
+test('The ferry reported no relief before the storm, without blaming a free patrol',()=>{
+  let {port}=JSON.parse(readFileSync(new URL('./docs/evidence/morrow-survey/report.json',import.meta.url)))
+  const store={getItem:()=>port,setItem:(_,v)=>{port=v}}
+  const wait=stayCaptain(career(port),port,store)
+  assert.ok(wait.ok)
+  assert.ok(endCaptain(wait.career,null,wait.raw,store).ok)
+  const history=campaignHistory(career(port))
+  const atDeadline=history.filter(e=>e.second===900)
+  assert.equal(atDeadline.length,1)
+  const [notice]=atDeadline
+  assert.equal(notice.source,'Morrow')
+  assert.equal(notice.place,'Morrow')
+  assert.equal(notice.haven,'normal')
+  assert.equal(notice.title,'No relief vessel available')
+  assert.match(notice.detail,/Passengers still waiting aboard the ferry Morrow at Linden Roads/)
+  assert.doesNotMatch(notice.detail,/missed|failed|storm/i)
+  assert.equal(history.findIndex(e=>e.second===1200),history.indexOf(notice)+1)
+})
+
+test('Returning before the ferry deadline leaves no recorded no-relief event',()=>{
+  const c=saved('D')
+  c.portReport={mission:'ferry',responder:'none',at:null,reliefAvailable:false,time:899}
+  const history=campaignHistory(c)
+  assert.ok(history.every(e=>e.second!==900&&e.second!==null&&e.title!=='No relief vessel available'))
 })
