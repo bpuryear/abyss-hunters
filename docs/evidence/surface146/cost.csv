@@ -122,11 +122,11 @@ hvid,transit-hvid,Hvidbjørnen,Denmark,Frigate,1987,Norwegian Sea,72.8,11.5,302,
 agdlek,transit-agdlek,Agdlek,Denmark,Patrol,1987,Norwegian Sea,31.4,7.7,302,new,Art,-,-,Coastal drill,-,-,7228,3988,4,2,371544,43089,-,0.9942053,1,960,960,6265,5,9402,4948,1214,-,0
 sierra,transit-sierra,Sierra I,USSR,Submarine,1987,Norwegian Sea,107,12.3,308,new,Art,-,-,Coastal drill,-,-,28241,14348,2,2,1123446,102751,-,0.9955442,0.9990088,2452,2452,11292,3,30693,16800,0,-,0
 akula,transit-akula,Akula,USSR,Submarine,1987,Norwegian Sea,110.3,13.6,308,new,Art,-,-,Coastal drill,-,-,31032,13260,2,2,1247376,117760,-,0.9947705,1,2260,2260,10252,4,33292,15520,0,-,0
-clemenceau,transit-clemenceau,Clemenceau,France,Carrier,1987,Norwegian Sea,265,32,pending,new,Art,-,-,Coastal drill,-,-,21798,13460,4,2,1154484,90900,-,0.9990359,0.9987997,1116,1116,4396,7,25946,14576,3032,yes,0
-slava,transit-slava,Slava,USSR,Cruiser,1987,Norwegian Sea,186.4,20.8,pending,new,Art,-,-,Coastal drill,-,-,19778,5350,4,2,1002396,75835,-,0.9965835,1,1188,1188,8020,11,23830,6538,2864,yes,0
-ouragan,transit-ouragan,Ouragan,France,Landing ship,1987,Norwegian Sea,149,21.5,pending,new,Art,-,-,Coastal drill,-,-,15782,4510,4,2,834660,61318,-,0.995478,1,2868,2868,5710,4,19864,7378,1214,-,0
-estienne,transit-estienne,D’Estienne d’Orves,France,Escort,1987,Norwegian Sea,80.5,10.3,pending,new,Art,-,-,Coastal drill,-,-,15098,8165,4,2,773340,74575,-,0.9963277,1,1204,1204,3735,6,18636,9369,2334,yes,0
-descubierta,transit-descubierta,Descubierta,Spain,Corvette,1987,Norwegian Sea,88.9,10.4,pending,new,Art,-,-,Coastal drill,-,-,9760,4652,4,2,515856,51003,-,0.994185,1,1320,1320,6749,5,14028,5972,2948,yes,0
+clemenceau,transit-clemenceau,Clemenceau,France,Carrier,1987,Norwegian Sea,265,32,314,new,Art,-,-,Coastal drill,-,-,21798,13460,4,2,1154484,90900,-,0.9990359,0.9987997,1116,1116,4396,7,25946,14576,3032,yes,0
+slava,transit-slava,Slava,USSR,Cruiser,1987,Norwegian Sea,186.4,20.8,314,new,Art,-,-,Coastal drill,-,-,19778,5350,4,2,1002396,75835,-,0.9965835,1,1188,1188,8020,11,23830,6538,2864,yes,0
+ouragan,transit-ouragan,Ouragan,France,Landing ship,1987,Norwegian Sea,149,21.5,314,new,Art,-,-,Coastal drill,-,-,15782,4510,4,2,834660,61318,-,0.995478,1,2868,2868,5710,4,19864,7378,1214,-,0
+estienne,transit-estienne,D’Estienne d’Orves,France,Escort,1987,Norwegian Sea,80.5,10.3,314,new,Art,-,-,Coastal drill,-,-,15098,8165,4,2,773340,74575,-,0.9963277,1,1204,1204,3735,6,18636,9369,2334,yes,0
+descubierta,transit-descubierta,Descubierta,Spain,Corvette,1987,Norwegian Sea,88.9,10.4,314,new,Art,-,-,Coastal drill,-,-,9760,4652,4,2,515856,51003,-,0.994185,1,1320,1320,6749,5,14028,5972,2948,yes,0
 u27,transit-u27,U-27,Austria-Hungary,Submarine,1917,Mediterranean,37,4,207,refit,Art,C04,U-27,Coastal drill,-,10990,10990,9110,2,1,570612,57187,0.9947753,0.9947753,1,284,0,717,3,11274,9110,0,-,0
 eclass,transit-eclass,E class,UK,Submarine,1917,Mediterranean,55,7,207,refit,Art,-,-,Coastal drill,-,13188,13188,11362,2,1,688248,65410,0.9993548,0.9993548,1,936,0,2474,2,14124,11362,0,-,0
 huszar,transit-huszar,Huszár,Austria-Hungary,Destroyer,1917,Mediterranean,68,6,207,refit,Art,C06,Huszár,Coastal drill,-,8214,8214,5998,4,2,398100,34182,0.9917907,0.9917907,0.9994874,804,804,1204,3,10232,6802,1214,-,0
