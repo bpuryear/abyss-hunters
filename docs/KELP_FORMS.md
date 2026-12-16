@@ -81,3 +81,43 @@ Two independent reviewers rated three rounds of shuffled internal pairs against 
 The first approach lost the shared sweep of the blades. Lifting the base then exposed a dark oval despite a softer shadow. Lowering it another 7.7–9.1 cm from the original 0.219 position before scaling gave the best result. Both reviewers preferred the [final close](evidence/kelp-cover/close.json) frond and root views. At [ordinary distance](evidence/kelp-cover/play.json) beam and quarter views tied. Several stems still end in a straight line and smooth tips can look waxy.
 
 The [isolated draw](evidence/kelp-cover/draw.json) reproduced the paused frame and five-second return exactly. Median times were 5.55, 4.85 and 5.10 ms for quarter, beam and stern using the procedure above. Scheduling noise was substantial during parallel rendering. The offline build grew another 1,097 bytes to 7,869,644. All 1,129 tests, production and offline builds, standalone Chromium and [the 105 m helm run](evidence/kelp-cover/helm.json) passed. Native frame pacing remains open.
+
+## Follow-up · Changing detail in motion
+
+At 25 m each stand drops from 2,082 to 210 triangles. The previous distance test proved the same form and anchor survived. A new test found a visible change in shape and brightness. The highest image difference occurred exactly at the switch on all 27 baseline camera paths.
+
+![Fan, original and spire in successive 25 cm steps across the boundary, enlarged twice](evidence/kelp-switch/transition.png)
+
+The Blender bake uses the stone rings, stalk UVs and blade grid to assign each redundant vertex to a retained corner. On approach to 25 m the shader moves those vertices onto their destinations and blends their normals and colours before applying the animated current. The movement starts at 20 m and finishes at 24.9 m. The same plant uses one mesh at a time. The next draw omits the collapsed triangles. A test checks all 210 surviving triangles including winding and multiplicity.
+
+The 224 destinations use a shared 25,088-byte texture. The selector adds 1,450 bytes. No extra draw calls are required. The offline build grew by 3,164 bytes over c990b5e to 7,872,808. Blender sources remain unchanged.
+
+### Measurements
+
+[Baseline](evidence/kelp-switch/before.json) and [revision](evidence/kelp-switch/after.json) use the real plant material on a neutral background with a flat occluding floor. Three growth forms, three angles and three fixed wave phases give 27 comparisons. Each path takes 41 steps of 25 cm away from the plant. At each step we sum absolute changes across RGB channels in the central 256 × 192 pixels of a 1440 × 900 projection.
+
+| Form | RGB change at 24.875 → 25.125 m before | After | Paths with largest change at switch |
+| --- | ---: | ---: | ---: |
+| Fan | 592,625 | 64,567 | 9 → 0 |
+| Spire | 332,604 | 46,589 | 9 → 0 |
+| Original | 515,622 | 66,942 | 9 → 0 |
+
+The summed change at the switch fell 87.6%. Total change across every step fell 13.1%. The much narrower 24.999 → 25.001 m check fell from 1,419,068 to 3,521. Camera movement and antialiasing still change some pixels. This metric measures image differences, not subjective quality.
+
+[Three alternating process pairs](evidence/kelp-switch/timings.json) returned median-of-median times of 7.55 → 4.70 ms at quarter view, 5.80 → 4.90 ms at beam and 6.25 → 4.80 ms at stern. The last quarter and beam trials were slower on the revision. The Linux SwiftShader test includes readback and scheduling. These variable results leave the cost on native M2 hardware open.
+
+### Critique and playback
+
+Two independent internal reviewers assessed shuffled sequences for each form. Both preferred gradual motion in every pair, but the first revision turned waxy too early. It sampled the brighter outer margins without the darker middle. Restoring the darker folds split the second round three votes each. Both reviewers preferred the final width-dependent correction on all three forms. It preserves the lighter tips where a blade becomes very narrow. The fan can still merge with dark rock. The spire keeps its upright shape but the thin tips shimmer. Overlapping blades merge at distance on the original.
+
+[The full patrol renderer](evidence/kelp-switch/pullback.json) used the normal wheel handler and running wave clock for 80 frames over five seconds. The boat was held fixed. The foreground spire moved from 15.12 to 32.68 m from the camera, crossing 25 m between frames 46 and [47](evidence/kelp-switch/patrol.jpg). Separate review of [close](evidence/kelp-switch/close.json) and [ordinary](evidence/kelp-switch/play.json) samples found no obvious pop. A separate [live helm run](evidence/kelp-switch/helm.json) reached 105 m depth and 5 m keel clearance. Neither test establishes hardware frame pacing.
+
+Repeat after the normal build and inspection steps above. The switch tool preserves individual frame hashes in its local reports. The checked-in summaries omit the frame list.
+
+```sh
+node tools/kelp-switch.mjs --before
+node tools/kelp-switch.mjs
+CLOSE=1 FILM=1 PULLBACK=1 OUT=results/kelp/pullback node tools/kelp219.mjs
+```
+
+All 1,130 branch tests and the standalone check passed. The local combination with [the stone branch](https://github.com/bpuryear/abyss-hunters/pull/62) passed 1,139 tests.

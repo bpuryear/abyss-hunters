@@ -1,0 +1,53 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "156.0.8078.79",
+  "source": "working tree",
+  "bundle": "1e7e1baa7e8451ef10948d8814eabc66817c8875e8ca210e44def98d7d0d34fb",
+  "frames": [
+    {
+      "name": "canopy",
+      "t": 0,
+      "x": -11128.21976750816,
+      "y": -27586.687713736,
+      "depth": 17.80795581514694,
+      "bedDepth": 20.80795581514694,
+      "glError": 0,
+      "sha256": "b186bc48e2432cd4ddf938e624721ad18306165e6e57c17ee3a9599d5ae7cea9"
+    },
+    {
+      "name": "fronds",
+      "t": 0,
+      "x": -11053.7571777322,
+      "y": -27611.82686692365,
+      "depth": 16.467629199179626,
+      "bedDepth": 19.467629199179626,
+      "glError": 0,
+      "sha256": "1484f2d920b4f02429ad6f3175990b29eff19e0b659efa6aa5f8c4d754d0c6a3"
+    },
+    {
+      "name": "roots",
+      "t": 0,
+      "x": -11020.292746383648,
+      "y": -27656.56692318863,
+      "depth": 15.865269434905628,
+      "bedDepth": 18.865269434905628,
+      "glError": 0,
+      "sha256": "d7f0d0d1aae7278a8c059d2fdc82d3448586620cd3d03688bd0b16da85ea98cf"
+    }
+  ],
+  "errors": [],
+  "fixture": {
+    "pose": {
+      "x": -11125,
+      "y": -27700,
+      "depth": 9,
+      "heading": 0
+    },
+    "hullFloor": 20.628499999999995,
+    "bed": "gebco26-2-0"
+  },
+  "passed": true
+}

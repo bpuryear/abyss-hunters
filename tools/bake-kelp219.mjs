@@ -13,7 +13,8 @@ const {scene}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOff
 scene.updateMatrixWorld(true)
 const geometry=new T.BufferGeometry()
 const values={position:[],normal:[],color:[]},indices=[],ranges=[]
-const distant=[]
+const distant=[],target=[]
+const nearest=(n,rows)=>rows.reduce((a,b)=>Math.abs(a-n)<=Math.abs(b-n)?a:b)
 function strip(a,b,c,d){
   distant.push(a,b,c,a,c,d)
 }
@@ -38,7 +39,7 @@ function source(name,triangles){
   function copy(first,count){
     for(let k=first*3;k<(first+count)*3;k++)indices.push(vertex(g.index.getX(k)))
   }
-  return {vertex,copy,uv:g.attributes.uv}
+  return {vertex,copy,uv:g.attributes.uv,ids}
 }
 
 // Retain the main mooring stone. Omit the scattered gravel.
@@ -53,6 +54,12 @@ for(let k=0;k<stoneVertices;k++){
   const row=Math.round((1-stone.uv.getY(k))*13)
   const col=Math.round(stone.uv.getX(k)*26)
   rock.set(row*27+(row===0||row===13?0:col),stone.vertex(k))
+}
+// Collapse neighbouring rings and angular sectors onto retained points.
+for(const [k,i] of stone.ids){
+  const row=nearest((1-stone.uv.getY(k))*13,[0,3,7,10,13])
+  const side=Math.round(stone.uv.getX(k)*8)%8
+  target[i]=rock.get(row*27+(row===0||row===13?0:Math.round(side*26/8)))
 }
 for(let j=0;j<8;j++){
   const side=row=>rock.get(row*27+Math.round(j*26/8))
@@ -71,12 +78,19 @@ for(let i=0;i<9;i++){
   const low=side=>indices[start+6*side]
   const high=side=>indices[start+4*36+6*side+5]
   strip(low(0),low(3),high(3),high(0))
+  // Flatten each tube onto its two-sided strip. Split seam vertices
+  // let one column survive without folding a second copy over the first.
+  for(const [k,index] of stalks.ids){
+    if(target[index]!==undefined)continue
+    const end=stalks.uv.getY(k)>.5?low:high
+    target[index]=end(stalks.uv.getX(k)<.25?0:3)
+  }
 }
 
 // Preserve both edges and the tip of every ribbon. Sample the original
 // 51 x 11 grid at 18 x 4 stations and check the exporter's row order.
 const bladeStart=values.position.length/3
-const selected=[]
+const selected=[],rows=[0,1,3,5,7,9,12,15,17]
 const {vertex,uv}=source('Saccharina_laminae',9000)
 for(let i=0;i<9;i++){
   let prev,outer
@@ -91,7 +105,8 @@ for(let i=0;i<9;i++){
     })
     if(prev)for(let c=0;c<3;c++)indices.push(prev[c],prev[c+1],ring[c+1],prev[c],ring[c+1],ring[c])
     // Keep the root, early widening, and both outer margins through the tip.
-    if([0,1,3,5,7,9,12,15,17].includes(j)){
+    for(let c=0;c<4;c++)target[ring[c]]=bladeStart+72*i+4*nearest(j,rows)+(c<2?0:3)
+    if(rows.includes(j)){
       if(outer)strip(outer[0],outer[3],ring[3],ring[0])
       outer=ring
     }
@@ -133,7 +148,17 @@ async function blades(name){
   return gzipSync(buffer,{level:9}).toString('base64')
 }
 const forms={bladeStart,fan:await blades('kelp_fan'),spire:await blades('kelp_spire')}
-const output={vertices,triangles,ranges,distant,forms,data:gzipSync(binary,{level:9}).toString('base64')}
+// Slot zero marks a retained vertex. The runtime reads only a single
+// byte per vertex and gathers the destinations from the shared buffers.
+const retained=[...new Set(distant)]
+assert.ok(retained.length<256&&target.length===vertices)
+const slots=Uint8Array.from(target,(index,i)=>{
+  const slot=retained.indexOf(index)
+  assert.ok(slot>=0)
+  return index===i?0:slot+1
+})
+const collapse=gzipSync(slots,{level:9}).toString('base64')
+const output={vertices,triangles,ranges,distant,forms,collapse,data:gzipSync(binary,{level:9}).toString('base64')}
 const raw=gunzipSync(decode(output.data))
 const g=unpack(output,raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.length))
 for(let i=0;i<g.index.count;i++)assert.equal(g.index.getX(i)<stoneVertices,i<stoneTriangles*3)

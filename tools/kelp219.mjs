@@ -1,6 +1,7 @@
 // --before renders pinned 0.218 or the BASE ref. Without --before use working sources.
 // OUT=results/kelp/close CLOSE=1 node tools/kelp219.mjs for three planted foreground views.
 // Add FILM=1 to sample the last close orbit for five seconds at 16 fps.
+// PULLBACK=1 also rolls the camera away through the 25 m plant transition.
 import {build} from 'esbuild'
 import {chromium} from 'playwright-core'
 import {execFileSync} from 'node:child_process'
@@ -31,6 +32,7 @@ Object.assign(s,pose,{targetDepth:9,targetHeading:0,speed:0})
 const hullFloor=sampleHull(bed,s.x,s.y,0).floor
 if(!(hullFloor>=s.depth+keel&&hullFloor<=25&&hullFloor>=15&&bed.id==='gebco26-2-0'))throw Error('Invalid fixture')
 window.fixture={pose,hullFloor,bed:bed.id}
+window.rootDepth=(x,y)=>-bed.elevation(x,y)
 const canvas=document.createElement('canvas')
 document.body.style.margin='0'
 canvas.style.cssText='width:${viewport.width}px;height:${viewport.height}px;display:block'
@@ -82,8 +84,15 @@ try{
  assert.equal(new Set(log.frames.map(f=>f.sha256)).size,views.length)
  if(film){
    const fps=16,seconds=5,frames=[]
-   log.film={view:'roots',fps,seconds,quality:94,frames}
+   const pullback=process.env.PULLBACK==='1'
+   log.film={view:'roots',fps,seconds,quality:94,pullback,frames}
+   if(pullback){
+     // Largest foreground spire in this fixed camera, in chart coordinates.
+     log.film.root={x:-11034.44,y:-27660.81}
+     log.film.root.depth=await page.evaluate(({x,y})=>window.rootDepth(x,y),log.film.root)
+   }
    for(let i=0;i<fps*seconds;i++){
+     if(pullback&&i)await page.mouse.wheel(0,1.8)
      const result=await page.evaluate(t=>{
        const sample=window.renderFrame(t)
        if(document.querySelector('canvas').getContext('webgl2').isContextLost())throw Error('Lost WebGL context')
@@ -93,10 +102,15 @@ try{
      assert.ok(result.depth>0&&result.depth<result.bedDepth)
      const file='frame-'+String(i).padStart(3,'0')+'.jpg'
      const sha256=hash(await page.screenshot({path:out+'/'+file,quality:log.film.quality}))
+     if(pullback){
+       const root=log.film.root
+       result.distance=Math.hypot(result.x-root.x,result.y-root.y,result.depth-root.depth)
+     }
      frames.push({file,...result,sha256})
      if((i+1)%fps===0)console.log(file,result.t)
    }
    assert.equal(new Set(frames.map(f=>f.sha256)).size,fps*seconds)
+   if(pullback)assert.ok(frames[0].distance<20&&frames.at(-1).distance>27)
  }
  if(!before&&!close){
    const prior=JSON.parse(await readFile('docs/evidence/core219/before/report.json','utf8'))

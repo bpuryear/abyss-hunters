@@ -4,6 +4,32 @@ import {decode,unpack} from './packed.js'
 import {kelpSites} from '../kelp.js'
 import data from './kelp.json' with {type:'json'}
 
+// Columns are the retained vertices in first-use order. Only vertices
+// dropped by the distant draw need to read their destination. Each pair
+// of rows stores one form's positions and normals. All share row 6 for tint.
+function destinations(g){
+  const kept=[...new Set(data.distant)]
+  const rgba=new Float32Array(kept.length*7*4)
+  function row(y,attr,scale=1){
+    for(const [x,i] of kept.entries()){
+      if(y>=2&&y<6&&i<data.forms.bladeStart)continue
+      const k=4*(y*kept.length+x)
+      for(let c=0;c<3;c++)rgba[k+c]=attr.getComponent(i,c)*scale
+    }
+  }
+  const a=g.attributes
+  row(0,a.position)
+  row(1,a.normal)
+  row(2,a.fanPosition,2)
+  row(3,a.fanNormal)
+  row(4,a.spirePosition,2)
+  row(5,a.spireNormal)
+  row(6,a.color)
+  const texture=new T.DataTexture(rgba,kept.length,7,T.RGBAFormat,T.FloatType)
+  texture.needsUpdate=true
+  return texture
+}
+
 // The art studio's four orthogonal surge poses reduce to a single wave
 // in local Y-up coordinates. Stipes and holdfasts below 38 cm stay fixed.
 function stand(uniforms,common){
@@ -20,27 +46,48 @@ function stand(uniforms,common){
       geometry.setAttribute(name+attr,new T.BufferAttribute(values,3,true))
     }
   }
+  geometry.setAttribute('collapse',new T.BufferAttribute(gunzipSync(decode(data.collapse)),1))
   const material=new T.ShaderMaterial({
-    side:T.DoubleSide,vertexColors:true,uniforms:{...uniforms,swellTime:{value:0}},
+    side:T.DoubleSide,vertexColors:true,uniforms:{...uniforms,targets:{value:destinations(geometry)},swellTime:{value:0}},
     vertexShader:`
       uniform float swellTime;
       attribute vec3 fanPosition,fanNormal,spirePosition,spireNormal;
-      attribute float habit,cover;
+      uniform highp sampler2D targets;
+      attribute float habit,cover,collapse;
       varying vec3 p,normalSea,albedo;
       varying float ambient;
+      varying vec3 ribbon;
       void main(){
         mat4 basis=modelMatrix*instanceMatrix;
         vec3 root=basis[3].xyz;
-        vec3 blade=position,n=normal;
+        vec3 blade=position,n=normal,pigment=color;
+        int row=0;
         if(gl_VertexID>=${bladeStart}){
           if(habit<.333333){
             blade=2.*fanPosition;
             n=fanNormal;
+            row=2;
           }else if(habit<.666667){
             blade=2.*spirePosition;
             n=spireNormal;
+            row=4;
           }
         }
+        // LOD selection uses the floor point before root burial. Move
+        // extra vertices into retained corners before animating them.
+        float dist=distance(root+vec3(0.,.068*instanceMatrix[1].y,0.),cameraPosition);
+        float w=smoothstep(20.,24.9,dist);
+        if(collapse>0.&&w>0.){
+          int x=int(collapse)-1;
+          blade=mix(blade,texelFetch(targets,ivec2(x,row),0).xyz,w);
+          n=mix(n,texelFetch(targets,ivec2(x,row+1),0).xyz,w);
+          pigment=mix(color,texelFetch(targets,ivec2(x,6),0).xyz,w);
+        }
+        // The coarse strip samples only the bright outer edges. Carry a
+        // transverse coordinate so the centre keeps its deeper green.
+        int id=gl_VertexID-${bladeStart};
+        float u=float(max(id,0)%4)/3.;
+        ribbon=vec3(mix(u,step(.5,u),w),blade.y,w);
         float h=max(0.,blade.y-.38);
         // Stable per-site variation. Keep the roots and common period fixed.
         float flex=.85+.15*fract(17.*habit);
@@ -64,18 +111,24 @@ function stand(uniforms,common){
         p.xz+=mat2(modelMatrix[0].xz,modelMatrix[2].xz)*vec2(.32,-.14)*h*h*flex*length(instanceMatrix[0].xyz);
         normalSea=normalize(mat3(basis)*n);
         vec3 olive=mix(vec3(.77,1.05,.91),vec3(1.10,.94,.74),habit);
-        albedo=color*(gl_VertexID<${data.ranges[0].vertices}?vec3(.35,.43,.43):olive);
+        albedo=pigment*(gl_VertexID<${data.ranges[0].vertices}?vec3(.35,.43,.43):olive);
         gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
       }`,
     fragmentShader:common+`
       varying vec3 normalSea,albedo;
       varying float ambient;
+      varying vec3 ribbon;
       void main(){
         vec3 ray=p-cameraPosition;
         float range=length(ray);
         vec3 L=normalize(vec3(lightAxis.x,.84,lightAxis.y));
         float light=.62*ambient+.84*abs(dot(normalize(normalSea),L));
-        vec3 frond=albedo*vec3(.86,1.37,1.72)*light*waterTint.rgb+vec3(.013,.058,.065);
+        // Preserve thin tips when the blade spans only a few pixels.
+        float broad=1.-smoothstep(.18,.68,fwidth(ribbon.x));
+        float fold=4.*ribbon.x*(1.-ribbon.x)*ribbon.z*broad;
+        float ribs=.92+.18*sin(24.*ribbon.y+4.*ribbon.x);
+        vec3 olive=albedo*(1.-vec3(.48,.38,.40)*fold*ribs);
+        vec3 frond=olive*vec3(.86,1.37,1.72)*light*waterTint.rgb+vec3(.013,.058,.065);
         frond=mix(frond,frond*vec3(.46,.64,.84),1.-smoothstep(2.,9.,range));
         gl_FragColor=vec4(mix(deep(ray/range),frond,exp(-.019*range)),1.);
       }`
