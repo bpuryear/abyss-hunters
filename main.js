@@ -78,7 +78,7 @@ import {openVoyage} from './voyage-ui.js'
 import {regionalDeparture,regionBrief} from './weather-board.js'
 import {registerSheet} from './region-ui.js'
 import {waveTwo} from './naval-register.js'
-import {scheduledSite} from './models/scheduled-deck.js'
+import {mountView,scheduledSite} from './models/scheduled-deck.js'
 import {regions,fleets,vesselFor} from './regions.js'
 import {cameraEvent,retireFollowNotice,sceneClock,poseBuffer} from './playback.js'
 import {newTheatre,validFleet,nextDay,roster,status} from './breakwater.js'
@@ -2024,6 +2024,7 @@ function photoSubject(){
   const unit=focusId&&vesselFor(s.battle?.c,focusId)
   const available=!!unit?.model||!!scheduledSite(unit)
   $('detailAngle').hidden=!available
+  $('mountAngle').hidden=!mountView(unit)
   $('pennantAngle').hidden=!waveTwo.includes(unit)
   const preset=$('orbit').selectedOptions[0]
   if(preset?.hidden)$('orbit').value='quarter'

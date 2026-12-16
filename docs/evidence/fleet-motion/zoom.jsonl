@@ -1,0 +1,6 @@
+{"id":"nimitz","tag":"near","frame":5,"geometry":983,"length":333.12567138671875,"deckTriangles":3750,"distance":577.9815615855489,"start":0,"count":51456,"total":51456}
+{"id":"nimitz","tag":"far","frame":6,"geometry":983,"length":333.12567138671875,"deckTriangles":0,"distance":1061.0825174045199,"start":0,"count":43404,"total":51456}
+{"id":"nimitz","tag":"return","frame":7,"geometry":983,"length":333.12567138671875,"deckTriangles":3750,"distance":577.9815615855487,"start":0,"count":51456,"total":51456}
+{"id":"perry","tag":"near","frame":5,"geometry":983,"length":136.53844451904297,"deckTriangles":824,"distance":477.7793944359341,"start":0,"count":44148,"total":44148}
+{"id":"perry","tag":"far","frame":6,"geometry":983,"length":136.53844451904297,"deckTriangles":344,"distance":877.1038021351718,"start":0,"count":27708,"total":44148}
+{"id":"perry","tag":"return","frame":7,"geometry":983,"length":136.53844451904297,"deckTriangles":824,"distance":477.779394435934,"start":0,"count":44148,"total":44148}

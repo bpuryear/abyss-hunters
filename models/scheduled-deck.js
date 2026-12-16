@@ -1,3 +1,4 @@
+import anchors from './anchors.json' with {type:'json'}
 import {later} from '../fleet-late.js'
 
 // Key by the actual roster entry. Other periods reuse both the contact slots
@@ -22,3 +23,27 @@ for(const site of sites.values()){
   site.focus[1]+=1.1
 }
 export const scheduledSite=unit=>sites.get(unit)
+
+// A separate Photo preset preserves each ship's existing Deck detail view.
+// Aim across the visible side of the pivot, clear of cranes, stays and lamps.
+const angles={
+  perry:-2.6,spruance:-1.59,type42:-2.6,type22:0.86,udaloy:-0.51,
+  sovremenny:-0.51,nimitz:1.59,forrestal:0.86,kittyhawk:1.25,kiev:0.86,
+  kirov:2.6,kresta1:1.59,kresta2:1.59,kynda:-0.51,ticonderoga:-1.59,
+  longbeach:0.51,belknap:-1.59,leahy:-2.6,virginia:-1.59,california:-0.86,
+  leander:-0.86,type21:-1.25,bristol:2.6,kashin:-0.86,kidd:-1.59,
+  knox:-0.51,garcia:-2.6,brooke:-0.51,adams:-1.25,tarawa:2.6,
+  iwojima:1.59,narvik:-1.25,kortenaer:0.86,bremen:1.59,tromp:1.59,
+  suffren:0.51,iroquois:0.86,annapolis:-0.51,stlaurent:-1.25,restigouche:-0.86,
+  skram:0.51,juel:-1.25,wielingen:-1.25,hamburg:-2.6,
+}
+const portraits=new Map()
+function frame(site,yaw){
+  const [x,y,z]=site.mount
+  portraits.set(site,{focus:[x,y+1.04,z],yaw})
+}
+for(const [id,yaw] of Object.entries(angles))frame(anchors[id],yaw)
+frame(sites.get(norway[5]),.86)
+frame(sites.get(norway[6]),1.25)
+frame(sites.get(norway[2]),-1.25)
+export const mountView=unit=>portraits.get(anchors[unit?.model]??scheduledSite(unit))

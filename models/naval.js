@@ -1,7 +1,7 @@
 import {loadShadow} from './load-shadow.js'
 import {installFunnels} from './funnels.js'
 import {fitDeckLights} from './lamps.js'
-import {scheduledSite} from './scheduled-deck.js'
+import {mountView,scheduledSite} from './scheduled-deck.js'
 import {workingDeck} from './deck.js'
 import refit from './refit.json' with {type:'json'}
 import yard from './yard.json' with {type:'json'}
@@ -11,7 +11,8 @@ import {gunzipSync} from 'three/addons/libs/fflate.module.js'
 import {decode,unpack} from './packed.js'
 import hulls from './naval.json' with {type:'json'}
 
-export const deckFocus=(unit,mode)=>mode==='pennant'?hulls[unit?.model]?.pin:
+export const deckFocus=(unit,mode)=>mode==='mount'?mountView(unit)?.focus:
+  mode==='pennant'?hulls[unit?.model]?.pin:
   (refit[unit?.model]??yard[unit?.model]?.deck)?.focus??scheduledSite(unit)?.focus
 
 // Distance in metres at the default Photo zoom. Keep small motions readable
@@ -38,9 +39,11 @@ const closeViews={
 const detailYaw={stlaurent:-1.64,protecteur:.33,skram:-.38,juel:.37,wielingen:.19,hamburg:-.42,zuiderkruis:-.48,
   daphne:.08,agosta:.3,rubis:-.43,redoutable:-1.12}
 export function deckYaw(unit,mode){
+  if(mode==='mount')return mountView(unit)?.yaw??0
   return mode==='detail'?(detailYaw[unit.model]??scheduledSite(unit)?.yaw??0):0
 }
 export function deckDistance(unit,mode){
+  if(mode==='mount')return 6.65
   if(mode==='pennant')return 16.275
   return closeViews[unit.model]??scheduledSite(unit)?.distance??(unit.kind==='sub'?14.7:24.15)
 }
