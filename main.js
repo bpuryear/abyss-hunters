@@ -267,7 +267,7 @@ function home(){
 options();home()
 const visual=sceneClock(),poses=poseBuffer()
 let breaches=breachHistory()
-let photo=false,wasPaused=false,priorSubject=null
+let photo=false,wasPaused=false,priorSubject=null,photoOpener
 let formation=false,priorFormation=false,shipLabels=true
 let closeFrame,priorCloseFrame
 let fixedFrame,priorFixedFrame,resumeNotice,rejoining
@@ -979,7 +979,11 @@ const desk=mountDesk($('game'),$,act)
 function patrolShell(active,objective,inlineDamage){
   const game=$('game')
   game.classList.toggle('patrolShell',active)
-  if(!active){desk.close(false);return}
+  if(!active){
+    // Photo temporarily covers the station. Preserve its controls and scroll.
+    if(!photo)desk.close(false)
+    return
+  }
   $('clock').textContent=clock(s.time)
   $('clock').setAttribute('aria-label','Elapsed '+clock(s.time))
   act('rate').title='Time controls (T cycles rate)'
@@ -1003,7 +1007,7 @@ function cameraControls(){
   const available=canHoldView()
   const show=available&&$('game').classList.contains('patrolShell')
   for(const key of ['resetView','pinCamera','holdView'])act(key).hidden=!show
-  if(!available){
+  if(!available&&!photo){
     // A chart visit keeps compass hold. A new patrol starts with a fresh camera.
     if(external||station||s.result)holdView(false)
     render?.releasePin()
@@ -1665,11 +1669,12 @@ function campaign(){
 }
 function setPhoto(on,keep=false){
   if(on===photo||!external)return
-  if(on)holdView(false)
+  if(on)photoOpener=document.activeElement
   if(on&&shot)render.adoptMotion()
   if(!on&&station&&director)shot=null
   if(keep)manualCamera()
   render.photo(on,keep)
+  if(keep)holdView(false)
   photo=on
   if(on){
     priorSubject=focusId
@@ -1695,9 +1700,18 @@ function setPhoto(on,keep=false){
   $('subject').textContent=subjectName(s,focusId)
   $('orbit').value='free'
   act('capture').textContent='Save PNG'
-  if(on)act('leavePhoto').focus({preventScroll:true})
-  else act('photo').focus({preventScroll:true})
   refresh()
+  if(on)act('leavePhoto').focus({preventScroll:true})
+  else{
+    // A resize can retire the source station while Photo is open.
+    const fallback=$('game').classList.contains('patrolShell')?$('stationsToggle'):act('photo')
+    const target=photoOpener!==document.body&&photoOpener?.getClientRects().length&&!photoOpener.disabled
+      ?photoOpener:fallback
+    photoOpener=null
+    target.focus({preventScroll:true})
+    // The station may now be shorter than when the player entered Photo.
+    if($('patrolDesk').contains(target))target.scrollIntoView({block:'nearest'})
+  }
 }
 $('priority').onchange=e=>{order(s,'priority',Number(e.target.value));refresh()}
 function photoAngle(){
