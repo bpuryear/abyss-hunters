@@ -47,6 +47,11 @@
     font:600 1rem/1.3 var(--display);padding:8px 12px;box-shadow:none
   }
   & #stage #hint:has(#hintText:empty):not(:has(button:not([hidden]))){display:none}
+  /* Borrow the empty hint only while the full chart has keyboard focus. */
+  &:not(.exterior):has(#map:focus-visible):has(#patrolDesk[hidden]) #stage #hint:has(#hintText:empty):not(:has(button:not([hidden]))){
+    display:block;
+    &::before{content:'Enter · Chart names'}
+  }
   & #stage #watch{top:96px;left:16px}
   & #stage #watch[data-mode=own]>:not(#lookDirection){display:none}
   &.exterior #stage #watch[data-mode=own]:not([hidden]):has(#lookDirection:not(:empty)):is(.orbiting,[data-camera]){
@@ -64,10 +69,10 @@
     position:absolute;bottom:132px;right:16px;z-index:5;width:340px;max-height:calc(100% - 244px);
     overflow:auto;overscroll-behavior:contain;background:var(--hud);border:1px solid var(--edge);padding:12px
   }
-  /* Keep Camera and Close visible. Let the whole desk scroll on screens
+  /* Keep station headings and Close visible. Let the whole desk scroll on screens
      too short for a header and a usable row. */
   @media (min-height:420px){
-    & #patrolDesk[data-page=Camera]{
+    & #patrolDesk:is([data-page=Camera],[data-page=Names]){
       display:grid;grid-template-rows:auto minmax(0,1fr);overflow:clip;
       & #deskBody{
         overflow:auto;overscroll-behavior:contain;
@@ -75,6 +80,14 @@
         margin:-5px;padding:5px
       }
     }
+  }
+  & #patrolDesk[data-page=Names]{
+    & #unitList:not([hidden]){display:grid;gap:6px;margin:0}
+    & #unitList button{grid-template-columns:auto 1fr;gap:8px;overflow-wrap:anywhere}
+    & #unitList button[aria-pressed=true]{border-left:4px solid var(--mint);color:var(--mint)}
+    & #unitList :is(small,time){display:none}
+    & #unitList span{font-size:.875rem;text-align:right}
+    & [data-report]{text-align:left}
   }
   & #patrolDesk[data-page=Time]{bottom:auto;top:112px}
   & #patrolDesk header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
