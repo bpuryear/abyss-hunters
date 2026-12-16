@@ -1,0 +1,148 @@
+{
+  "baseline": true,
+  "browser": "156.0.8078.79",
+  "sha256": "52648801bcc4828546cc79cdfc5e7b55ee0151c29812906d52aebbdabf353d91",
+  "method": "Fresh Quick launch, first-use sequence and reload. Monitor checkpoint writes including during navigation.",
+  "stages": {
+    "first": {
+      "focus": "chart",
+      "ring": true,
+      "tip": "",
+      "dismiss": false,
+      "visible": false,
+      "replay": false,
+      "desk": null,
+      "checkpoints": [],
+      "game": {
+        "clock": "00:04",
+        "paused": false,
+        "exterior": true,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      }
+    },
+    "paused": {
+      "focus": "chart",
+      "ring": true,
+      "tip": "",
+      "dismiss": false,
+      "visible": false,
+      "replay": false,
+      "desk": null,
+      "checkpoints": [],
+      "game": {
+        "clock": "00:06",
+        "paused": true,
+        "exterior": true,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      }
+    },
+    "chart": {
+      "focus": "external",
+      "ring": true,
+      "tip": "",
+      "dismiss": false,
+      "visible": false,
+      "replay": false,
+      "desk": null,
+      "checkpoints": [],
+      "game": {
+        "clock": "00:06",
+        "paused": true,
+        "exterior": false,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      }
+    },
+    "orders": {
+      "focus": "deskClose",
+      "ring": false,
+      "tip": "",
+      "dismiss": false,
+      "visible": false,
+      "replay": false,
+      "desk": "Orders",
+      "checkpoints": [],
+      "game": {
+        "clock": "00:06",
+        "paused": true,
+        "exterior": false,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      }
+    },
+    "closed": {
+      "focus": "patrolTaskNow",
+      "ring": true,
+      "tip": "",
+      "dismiss": false,
+      "visible": false,
+      "replay": false,
+      "desk": null,
+      "checkpoints": [],
+      "game": {
+        "clock": "00:06",
+        "paused": true,
+        "exterior": false,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      }
+    },
+    "retired": {
+      "focus": "chart",
+      "ring": true,
+      "tip": "",
+      "dismiss": false,
+      "visible": false,
+      "replay": false,
+      "desk": null,
+      "checkpoints": [],
+      "game": {
+        "clock": "00:07",
+        "paused": false,
+        "exterior": true,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      }
+    },
+    "help": {
+      "focus": "settings-help-title",
+      "ring": true,
+      "tip": "",
+      "dismiss": false,
+      "visible": false,
+      "replay": false,
+      "desk": null,
+      "checkpoints": [],
+      "game": null
+    }
+  },
+  "losses": [
+    "No Space hint on Quick entry",
+    "No V hint after pausing",
+    "No Orders hint on chart",
+    "No replay button in Help"
+  ],
+  "errors": [],
+  "writes": [],
+  "passed": false
+}

@@ -48,9 +48,11 @@
   }
   & #stage #hint:has(#hintText:empty):not(:has(button:not([hidden]))){display:none}
   /* Borrow the empty hint only while the full chart has keyboard focus. */
-  &:not(.exterior):has(#map:focus-visible):has(#patrolDesk[hidden]) #stage #hint:has(#hintText:empty):not(:has(button:not([hidden]))){
+  &:not(.exterior):has(#map:focus-visible):has(#patrolDesk[hidden]) #stage #hint:has(#hintText:empty):not(:has(>button:not([hidden]))){
     display:block;
-    &::before{content:'Enter · Chart names'}
+    /* Keep Dismiss in the Tab order immediately after the canvas. */
+    & #quickTip{display:none}
+    &:has(#quickHint[hidden])::before,& #quickHint::before{content:'Enter · Chart names'}
   }
   & #stage #watch{top:96px;left:16px}
   & #stage #watch[data-mode=own]>:not(#lookDirection){display:none}
@@ -133,3 +135,13 @@
 #game.single.regionalOrders.exterior:not(.patrolShell) #watch[data-mode=own][data-camera]::after{
   content:attr(data-camera);color:#92e9cf;font-weight:600
 }
+#game.patrolShell #stage #hint:has(#quickHint:not([hidden])){
+  padding:4px 5px 4px 12px;pointer-events:auto;color:var(--mint);
+  border:1px solid var(--edge);text-align:left
+}
+#quickHint{display:flex;align-items:center;gap:12px}
+#quickHint #dismissTips{
+  pointer-events:auto;flex:none;padding:6px 8px;color:var(--paper);
+  font:500 .81rem var(--display);background:var(--key);border:1px solid var(--edge)
+}
+#game.patrolShell:has(#patrolDesk:not([hidden])) #stage #hint:has(#quickHint:not([hidden])){display:none}

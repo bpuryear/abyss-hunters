@@ -48,6 +48,10 @@ export function settingsPage(){
       <p>Open ocean shows crew cues when the status line is free, even with sound muted.</p>
       <div id="settingsPreview" aria-label="Preview"><span>03:24</span><span id="sampleCaption">Crew · Order acknowledged</span></div>`)}
     ${section('Help',`
+      <h4>Quick patrol</h4>
+      <p>Practice pausing, opening the chart and finding Orders. Each tip disappears after you use the control.</p>
+      <button id="replayTips">Replay Quick tips</button>
+      <p id="tipStatus" role="status"></p>
       <h4>Helm</h4><p>Tab to a reading and press Enter. Use the arrow keys to change the order and Escape to finish.</p>
       <h4>Chart</h4><p>Tab to the chart. Pan with the arrows and zoom with + or −. Press Enter to browse names. In Measure, Enter marks the center and Shift with an arrow pans in smaller steps.</p>
       <h4>Save and return</h4><p>Press Escape to open Pause. Choose Save / Load to review your manual checkpoint. A readable backup appears if that save fails. Tab recovery is on the title screen.</p>`)}

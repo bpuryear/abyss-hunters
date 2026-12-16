@@ -1,0 +1,390 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "45288148305520ce4c6f3fe209994bfbb7925ab6006718e40405622ff0a4c564",
+  "method": "Fresh Quick launch, first-use sequence and reload. Monitor checkpoint writes including during navigation.",
+  "stages": {
+    "first": {
+      "focus": "chart",
+      "ring": true,
+      "tip": "Space to pause",
+      "dismiss": true,
+      "visible": true,
+      "replay": false,
+      "desk": null,
+      "progress": null,
+      "checkpoints": [],
+      "game": {
+        "clock": "00:04",
+        "paused": false,
+        "exterior": true,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      }
+    },
+    "paused": {
+      "focus": "chart",
+      "ring": true,
+      "tip": "V to open Chart",
+      "dismiss": true,
+      "visible": true,
+      "replay": false,
+      "desk": null,
+      "progress": {
+        "pause": true,
+        "chart": false,
+        "orders": false
+      },
+      "checkpoints": [],
+      "game": {
+        "clock": "00:10",
+        "paused": true,
+        "exterior": true,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      }
+    },
+    "chart": {
+      "focus": "external",
+      "ring": true,
+      "tip": "Select Hunt Petrel for Orders",
+      "dismiss": true,
+      "visible": true,
+      "replay": false,
+      "desk": null,
+      "progress": {
+        "pause": true,
+        "chart": true,
+        "orders": false
+      },
+      "checkpoints": [],
+      "game": {
+        "clock": "00:10",
+        "paused": true,
+        "exterior": false,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      }
+    },
+    "map-focus": {
+      "focus": "map",
+      "ring": true,
+      "tip": "\"Enter · Chart names\"",
+      "dismiss": true,
+      "visible": true,
+      "replay": false,
+      "desk": null,
+      "progress": {
+        "pause": true,
+        "chart": true,
+        "orders": false
+      },
+      "checkpoints": [],
+      "game": {
+        "clock": "00:10",
+        "paused": true,
+        "exterior": false,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      }
+    },
+    "after-map": {
+      "focus": "dismissTips",
+      "ring": true,
+      "tip": "Select Hunt Petrel for Orders",
+      "dismiss": true,
+      "visible": true,
+      "replay": false,
+      "desk": null,
+      "progress": {
+        "pause": true,
+        "chart": true,
+        "orders": false
+      },
+      "checkpoints": [],
+      "game": {
+        "clock": "00:10",
+        "paused": true,
+        "exterior": false,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      }
+    },
+    "names-closed": {
+      "focus": "map",
+      "ring": true,
+      "tip": "\"Enter · Chart names\"",
+      "dismiss": true,
+      "visible": true,
+      "replay": false,
+      "desk": null,
+      "progress": {
+        "pause": true,
+        "chart": true,
+        "orders": false
+      },
+      "checkpoints": [],
+      "game": {
+        "clock": "00:10",
+        "paused": true,
+        "exterior": false,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      }
+    },
+    "orders": {
+      "focus": "deskClose",
+      "ring": false,
+      "tip": "",
+      "dismiss": false,
+      "visible": false,
+      "replay": false,
+      "desk": "Orders",
+      "progress": {
+        "pause": true,
+        "chart": true,
+        "orders": true
+      },
+      "checkpoints": [],
+      "game": {
+        "clock": "00:10",
+        "paused": true,
+        "exterior": false,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      }
+    },
+    "closed": {
+      "focus": "patrolTaskNow",
+      "ring": true,
+      "tip": "",
+      "dismiss": false,
+      "visible": false,
+      "replay": false,
+      "desk": null,
+      "progress": {
+        "pause": true,
+        "chart": true,
+        "orders": true
+      },
+      "checkpoints": [],
+      "game": {
+        "clock": "00:10",
+        "paused": true,
+        "exterior": false,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      }
+    },
+    "retired": {
+      "focus": "chart",
+      "ring": true,
+      "tip": "",
+      "dismiss": false,
+      "visible": false,
+      "replay": false,
+      "desk": null,
+      "progress": {
+        "pause": true,
+        "chart": true,
+        "orders": true
+      },
+      "checkpoints": [],
+      "game": {
+        "clock": "00:06",
+        "paused": false,
+        "exterior": true,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      }
+    },
+    "help": {
+      "focus": "settings-help-title",
+      "ring": true,
+      "tip": "",
+      "dismiss": false,
+      "visible": false,
+      "replay": true,
+      "desk": null,
+      "progress": {
+        "pause": true,
+        "chart": true,
+        "orders": true
+      },
+      "checkpoints": [],
+      "game": null
+    },
+    "replay": {
+      "focus": "replayTips",
+      "ring": true,
+      "tip": "",
+      "dismiss": false,
+      "visible": false,
+      "replay": true,
+      "desk": null,
+      "progress": {
+        "pause": false,
+        "chart": false,
+        "orders": false
+      },
+      "checkpoints": [],
+      "game": null
+    },
+    "again": {
+      "focus": "chart",
+      "ring": true,
+      "tip": "Space to pause",
+      "dismiss": true,
+      "visible": true,
+      "replay": false,
+      "desk": null,
+      "progress": {
+        "pause": false,
+        "chart": false,
+        "orders": false
+      },
+      "checkpoints": [],
+      "game": {
+        "clock": "00:05",
+        "paused": false,
+        "exterior": true,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      }
+    },
+    "dismiss-focus": {
+      "focus": "dismissTips",
+      "ring": true,
+      "tip": "Space to pause",
+      "dismiss": true,
+      "visible": true,
+      "replay": false,
+      "desk": null,
+      "progress": {
+        "pause": false,
+        "chart": false,
+        "orders": false
+      },
+      "checkpoints": [],
+      "game": {
+        "clock": "00:18",
+        "paused": false,
+        "exterior": true,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      }
+    },
+    "dismissed": {
+      "focus": "pause",
+      "ring": true,
+      "tip": "",
+      "dismiss": false,
+      "visible": false,
+      "replay": false,
+      "desk": null,
+      "progress": {
+        "pause": true,
+        "chart": true,
+        "orders": true
+      },
+      "checkpoints": [],
+      "game": {
+        "clock": "00:24",
+        "paused": false,
+        "exterior": true,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      }
+    },
+    "dismissed-reload": {
+      "focus": "chart",
+      "ring": true,
+      "tip": "",
+      "dismiss": false,
+      "visible": false,
+      "replay": false,
+      "desk": null,
+      "progress": {
+        "pause": true,
+        "chart": true,
+        "orders": true
+      },
+      "checkpoints": [],
+      "game": {
+        "clock": "00:03",
+        "paused": false,
+        "exterior": true,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      }
+    },
+    "dismissed-pause": {
+      "focus": "chart",
+      "ring": true,
+      "tip": "",
+      "dismiss": false,
+      "visible": false,
+      "replay": false,
+      "desk": null,
+      "progress": {
+        "pause": true,
+        "chart": true,
+        "orders": true
+      },
+      "checkpoints": [],
+      "game": {
+        "clock": "00:06",
+        "paused": true,
+        "exterior": true,
+        "orders": [
+          36,
+          9,
+          38
+        ]
+      }
+    }
+  },
+  "losses": [],
+  "errors": [],
+  "writes": [],
+  "passed": true
+}

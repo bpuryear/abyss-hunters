@@ -57,3 +57,5 @@
 }
 #settingsPage :is(#keyConflict,#keyActions) button:hover{background:#344d43}
 @media(max-width:780px){#keyFields{grid-template-columns:1fr}}
+#settingsPage #replayTips{display:inline-block;width:auto;border:1px solid #73887e;padding:.6rem .8rem;color:var(--mint,#afe3cb);background:#1c2b28}
+#settingsPage #replayTips:hover{background:#344d43}

@@ -16,7 +16,10 @@ try{
   await p.evaluate(()=>document.fonts.ready.then(()=>true))
   const bindings=['bind-pause','bind-view','bind-log','bind-rate']
   report.controls=await p.locator('#settings-controls :is(button,input,select):visible').evaluateAll(els=>els.map(el=>el.id))
-  assert.deepEqual(report.controls,[...(baseline?[]:[...bindings,'resetKeys']),'assist','convoyStops'])
+  const hasKeys=!baseline||report.controls.includes('bind-pause')
+  assert.deepEqual(report.controls,[...(hasKeys?[...bindings,'resetKeys']:[]),'assist','convoyStops'])
+  report.help=await p.locator('#settings-help button:visible').evaluateAll(els=>els.map(el=>el.id))
+  assert.deepEqual(report.help,baseline?[]:['replayTips'])
   for(const width of [800,960,1150,1151,1152,1280,1440,1920]){
     for(const height of new Set([720,width===800?480:Math.round(width*10/16)])){
       await p.setViewportSize({width,height})
