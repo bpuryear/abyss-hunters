@@ -1,0 +1,147 @@
+import * as T from 'three'
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
+import {gunzipSync} from 'three/addons/libs/fflate.module.js'
+import {decode,unpack} from './packed.js'
+import anchors from './anchors.json' with {type:'json'}
+import outfit from './outfit.json' with {type:'json'}
+
+// One translucent draw for the shaft and lens bloom. The strip rotates about
+// the optical axis to face the camera. It neither casts light nor queries the
+// scene. Depth testing hides it behind the ship.
+function shaft(){
+  const points=[],faces=[]
+  function strip(n,mode){
+    const first=points.length/3
+    for(let i=0;i<=n;i++){
+      for(const k of [-1,1])points.push(k,i/n,mode)
+      const j=first+2*i
+      if(i)faces.push(j-2,j-1,j,j,j-1,j+1)
+    }
+  }
+  strip(16,0)
+  strip(1,1)
+  const g=new T.BufferGeometry()
+  g.setAttribute('position',new T.Float32BufferAttribute(points,3))
+  g.setIndex(faces)
+  g.boundingSphere=new T.Sphere(new T.Vector3(0,-3,-19),21)
+  const m=new T.ShaderMaterial({
+    transparent:true,depthWrite:false,side:T.DoubleSide,forceSinglePass:true,
+    blending:T.AdditiveBlending,
+    vertexShader:`
+      varying vec3 param;
+      varying float strength;
+      void main(){
+        param=position;
+        vec3 axis=mat3(modelViewMatrix)*vec3(0.,-.173648,-.984808);
+        vec3 eye=(modelViewMatrix*vec4(0.,1.55,-.66,1.)).xyz;
+        float head=dot(normalize(-eye),normalize(axis));
+        float away=isOrthographic?1.:1.-smoothstep(170.,410.,length(eye));
+        if(position.z<.5){
+          vec3 right=cross(axis,normalize(-eye));
+          float size=length(right);
+          eye+=axis*(position.y*37.)+right/max(size,.001)*position.x*(.34+2.4*position.y);
+          strength=away*smoothstep(.015,.16,size);
+        }else{
+          eye.z+=.42;
+          eye.xy+=vec2(position.x,position.y*2.-1.)*1.18;
+          strength=away*smoothstep(.02,.65,head)*(.65+pow(max(head,0.),8.));
+        }
+        gl_Position=projectionMatrix*vec4(eye,1.);
+      }`,
+    fragmentShader:`
+      varying vec3 param;
+      varying float strength;
+      void main(){
+        float w;
+        if(param.z<.5){
+          float u=param.y;
+          w=(1.-smoothstep(.32,1.,abs(param.x)))*(.28+.42*exp(-u*22.))*pow(max(0.,1.-u),2.);
+        }else{
+          vec2 d=vec2(param.x,param.y*2.-1.);
+          w=.58*exp(-dot(d,d)*4.5)+1.5*exp(-dot(d,d)*23.);
+        }
+        gl_FragColor=vec4(1.,.895,.68,w*strength);
+      }`
+  })
+  return new T.Mesh(g,m)
+}
+
+export function installLamps(root,id){
+  const site=anchors[id]
+  if(!site)return null
+  const group=new T.Group()
+  group.name='Deck lighting'
+  const material=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.72})
+  function geometry(key){
+    const asset=outfit[key]
+    return unpack(asset,gunzipSync(decode(asset.data)).buffer)
+  }
+  let head,pod,home,mountFocus
+  if(site.mount){
+    // The fittings share one opaque draw. Each part has a rigid pivot.
+    const parts=['lamp','plinth','pod']
+    const g=mergeGeometries(parts.map(geometry))
+    const mesh=new T.SkinnedMesh(g,material)
+    const indices=new Uint8Array(g.attributes.position.count*4)
+    const weights=new Uint8Array(indices.length)
+    let at=0
+    const bones=parts.map((key,i)=>{
+      const bone=new T.Bone()
+      bone.name=key
+      for(let j=0;j<outfit[key].vertices;j++,at+=4){
+        indices[at]=i
+        weights[at]=255
+      }
+      mesh.add(bone)
+      return bone
+    })
+    g.setAttribute('skinIndex',new T.Uint8BufferAttribute(indices,4))
+    g.setAttribute('skinWeight',new T.Uint8BufferAttribute(weights,4,true))
+    const skeleton=new T.Skeleton(bones)
+    mesh.bind(skeleton)
+    g.addEventListener('dispose',()=>skeleton.dispose())
+    const [a,b,c]=site.mount
+    head=bones[0]
+    bones[1].position.fromArray(site.mount)
+    pod=bones[2]
+    pod.position.set(a,b+.46,c)
+    home=a<0?1.1:-1.1
+    mountFocus=[a,b+1,c]
+    mesh.boundingSphere=new T.Sphere(new T.Vector3(...site.lamp),3)
+    mesh.boundingSphere.union(new T.Sphere(new T.Vector3(...site.mount),3))
+    mesh.userData.fitting=true
+    group.add(mesh)
+  }else{
+    head=new T.Mesh(geometry('lamp'),material)
+    head.name='lamp'
+    head.userData.fitting=true
+    group.add(head)
+  }
+  head.position.fromArray(site.lamp)
+  const beam=shaft()
+  beam.userData.fitting=true
+  // Give just the ivory glass a warm core even in a shaded bridge wing.
+  material.onBeforeCompile=shader=>{
+    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+      if(vColor.r>.96 && vColor.g>.78 && vColor.b<.64)
+        outgoingLight+=vec3(2.8,2.28,1.42);
+      #include <opaque_fragment>
+    `)
+  }
+  head.add(beam)
+  const [x,y,z]=site.lamp
+  const phase=(Math.abs(x)*.61+z*.13)%(Math.PI*2)
+  const yaw=x<0?Math.PI/2:-Math.PI/2
+  function sample(t,pose){
+    if(!group.visible)return
+    const a=phase+Math.PI*(t%12)/6
+    head.rotation.y=yaw+.56*Math.sin(a)+.06*Math.sin(2*a)
+    if(pod){
+      const turn=Number.isFinite(pose?.turn)?T.MathUtils.clamp(pose.turn,-1,1):Math.sin(a+1.4)
+      pod.rotation.y=home+.62*turn
+    }
+  }
+  sample(0)
+  root.add(group)
+  return {focus:[x,y+1.55,z],mountFocus,sample,detail(near){group.visible=near},group}
+}

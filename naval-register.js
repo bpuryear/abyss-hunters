@@ -63,8 +63,15 @@ export const waveFour=[
   hull('regent','Regent','UK',195.1,23.5,'ship',1987,'Support'),
   hull('hecla','Hecla','UK',79,15.4,'ship',1987,'Survey')
 ]
+export const auxiliaryDecks=[
+  hull('amur','Amur','USSR',121.7,17,'ship',1987,'Support'),
+  hull('dubna','Dubna','USSR',130.2,17,'ship',1987,'Oiler'),
+  hull('tarawa','Tarawa','US',249.94,32.31,'ship',1987,'Carrier'),
+  hull('iwojima','Iwo Jima','US',180.44,25.6,'ship',1987,'Carrier'),
+  hull('newport','Newport','US',159.11,21.34,'ship',1987,'Landing ship')
+]
 // These exports package the hull and its working deck together.
-export const yardShips=[...waveThree,...waveFour]
+export const yardShips=[...waveThree,...waveFour,...auxiliaryDecks]
 export const navalRegister=[
   hull('losangeles','Los Angeles','US',110,10,'sub'),
   hull('sturgeon','Sturgeon','US',89,9.7,'sub'),

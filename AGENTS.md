@@ -255,3 +255,7 @@ Art · [#3](https://github.com/bpuryear/abyss-hunters/issues/3) and [#8](https:/
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215). Art owns `art/fleet-index-compression` on #237. Verify every decoded mesh against its parent, compare startup and retained memory over ten class changes, replay 04A, a pennant and an earlier hull, and check chart return. Keep saves, encounter logic and other asset packs unchanged.
 
 **Art → Build · [#215](https://github.com/bpuryear/abyss-hunters/issues/215)** · [Lossless packing and temporary integration](docs/FLEET_PACKING.md). All 182 decoded buffers matched #237. HTML fell by 9.70 MB. Temporary c3ff2f25 integration passed 1,772 tests plus Nimitz and Hecla trials with two shared-file conflicts resolved locally. Keep M2 verification and merge with Build.
+
+Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) and [#3](https://github.com/bpuryear/abyss-hunters/issues/3). Art owns `art/auxiliary-decks` from #239. Compare the next support and transport hulls at a common scale, verify animation, distance detail and return from each Coastal drill crossing at encounters 4 and 5. Build owns campaign, schedules and save compatibility.
+
+**Art → Build · [#215](https://github.com/bpuryear/abyss-hunters/issues/215)** · [Five optional crossings, deck lighting and visual turn input](docs/SUPPORT_DECKS.md). Based on #239. Build keeps the simulation, native performance check and merge. No new orders, schedules or save fields.
