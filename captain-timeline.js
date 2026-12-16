@@ -281,13 +281,13 @@ export function showHeadlines(show,career,back,focus){
   const root=document.getElementById('finalNews')
   for(const button of root.querySelectorAll('[data-story]')){
     const index=Number(button.dataset.story)
-    button.onclick=()=>showTimeline(show,career,()=>showHeadlines(show,career,back,index),null,index)
+    button.onclick=()=>showTimeline(show,career,()=>showHeadlines(show,career,back,index),{story:index,returnTo:'headlines'})
   }
   document.getElementById('newsBack').onclick=back
   root.querySelector(focus==null?'[data-story]':'[data-story="'+focus+'"]').focus()
 }
 
-export function showTimeline(show,career,back,patrol,story){
+export function showTimeline(show,career,back,{patrol,story,returnTo}){
   const exits=campaignExits(career.seed)
   const history=serviceHistory(career)
   const last=history.length-1
@@ -298,7 +298,7 @@ export function showTimeline(show,career,back,patrol,story){
       <input id="eventSeek" type="range" min="0" max="${last}" value="0" aria-label="Campaign event">
       <button id="nextEvent" class="sail">Next event</button>
     </div>
-    <button id="backToReview">Back to ${story!=null?'headlines':career.ending?'ceasefire':'service record'}</button>
+    <button id="backToReview">Back to ${returnTo??(career.ending?'ceasefire':'service record')}</button>
   </div>`,'',false,'captain')
   const frame=document.getElementById('eventFrame'),seek=document.getElementById('eventSeek')
   const prev=document.getElementById('previousEvent'),next=document.getElementById('nextEvent')

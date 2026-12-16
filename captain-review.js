@@ -82,7 +82,7 @@ function firstPatrol(report,entry,hasFollowUp,interactive=true){
   </section>`
 }
 
-function secondPatrol(career,entry,interactive=true){
+function secondPatrol(career,entry){
   const {mission,ending,secondReport}=career
   const returned=!!secondReport
   const collected=returned?secondReport.collectedAt:ending.collectedAt
@@ -140,7 +140,7 @@ function secondPatrol(career,entry,interactive=true){
     <h3>Patrol 2 · 19 June · ${title}</h3>
     <p class="reviewTimes">06:00 departure · ${returned?stamp(secondReport.time,19)+' return':'06:45 at sea'}</p>
     <p>${outcome}</p>
-    ${creditLine(entry,2,interactive?event??(returned?'return':'accord'):null)}
+    ${creditLine(entry,2,event??(returned?'return':'accord'))}
   </section>`
 }
 
@@ -151,10 +151,10 @@ export function portUpdate(career){
   return 'No pickup was scheduled.'
 }
 
-function patrolRows(career,entries,interactive){
+function patrolRows(career,entries){
   return `<div class="reviewLedger">
-      ${firstPatrol(career.portReport,entries[0],!!ferryUpdate(career),interactive)}
-      ${entries[1]?secondPatrol(career,entries[1],interactive):''}
+      ${firstPatrol(career.portReport,entries[0],!!ferryUpdate(career))}
+      ${entries[1]?secondPatrol(career,entries[1]):''}
     </div>`
 }
 
@@ -183,7 +183,7 @@ export function commandReview(career){
         <p>${when} UTC</p>
       </div>
     </section>
-    ${patrolRows(career,entries,false)}
+    ${patrolRows(career,entries)}
     <button id="commandBack">Back to ${career.ending?'ceasefire':'service record'}</button>
   </div>`
 }
@@ -215,24 +215,31 @@ function recordBody(career){
     </dl>
     <button id="commandReview">Command review</button>
     </div>
-    ${patrolRows(career,entries,true)}
+    ${patrolRows(career,entries)}
     ${reliefNews(career)?`<p class="portStay">${reliefNews(career)}</p>`:''}
     ${ferry?`<p class="portStay">${ferry}</p>`:''}`
 }
 
-function bindRecord(show,career,restore,focus){
-  document.getElementById('reviewName').textContent=career.name
-  document.getElementById('commandReview').onclick=()=>{
-    show('Command review',commandReview(career),'',false,'captain')
-    document.getElementById('reviewName').textContent=career.name
-    const back=document.getElementById('commandBack')
-    back.onclick=()=>restore('commandReview')
-    back.focus()
-  }
+function bindLogLinks(show,career,restore,returnTo){
   for(const button of document.querySelectorAll('#captainReview [data-patrol-event], #openTimeline')){
     const {id}=button
-    button.onclick=()=>showTimeline(show,career,()=>restore(id),Number(button.dataset.patrolEvent))
+    button.onclick=()=>showTimeline(show,career,()=>restore(id),{
+      patrol:Number(button.dataset.patrolEvent),returnTo
+    })
   }
+}
+
+function bindRecord(show,career,restore,focus){
+  document.getElementById('reviewName').textContent=career.name
+  function openCommand(source='commandBack'){
+    show('Command review',commandReview(career),'',false,'captain')
+    document.getElementById('reviewName').textContent=career.name
+    document.getElementById('commandBack').onclick=()=>restore('commandReview')
+    bindLogLinks(show,career,openCommand,'command review')
+    document.getElementById(source).focus()
+  }
+  document.getElementById('commandReview').onclick=()=>openCommand()
+  bindLogLinks(show,career,restore)
   document.getElementById(focus).focus()
 }
 

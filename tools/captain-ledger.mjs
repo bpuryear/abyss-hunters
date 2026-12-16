@@ -68,6 +68,15 @@ const cases=[
   fixture('D','replacement',null,null,[1,0,0],[2,0,0]),
   fixture('Long','onward',22,null,[1,1,0],[2,2,0])
 ]
+// Expected log entries from these sailings, independent of the timeline's patrol tags.
+const lark=['Lark covered the ferry',900],sable=['Passengers aboard',451]
+const targets={
+  A:[lark,['Return to Faslane',86400+1764]],
+  B:[sable,['Reykjavík accord',89100]],
+  C:[sable],
+  D:[lark,['Pier pickup closed',87600]],
+  Long:[sable,['Return to Faslane',86400+1267]]
+}
 
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
@@ -114,6 +123,7 @@ async function play(width,height,scale){
               issues.push(el.id||el.className||el.tagName)
           }
           const page={title:document.getElementById('panelTitle').innerText,text:review.innerText,
+            links:[...review.querySelectorAll('[id^=patrolEvent]')].map(b=>[b.id,b.innerText]),
             focus:document.activeElement.id,issues}
           if(!totals)return page
           return {...page,
@@ -153,7 +163,34 @@ async function play(width,height,scale){
           assert.match(review.text,/UTC/)
           assert.equal(review.focus,'commandBack')
           assert.equal(await slot(),raw)
-          await p.keyboard.press('Enter')
+          assert.deepEqual(review.links,data.links)
+          assert.equal(review.links.length,data.entries.length)
+          review.events=[]
+          for(const [j,[source]] of review.links.entries()){
+            assert.equal(source,'patrolEvent'+(j+1))
+            await enter('#'+source)
+            const event=await p.locator('#eventFrame:visible').evaluate(frame=>({
+              title:frame.querySelector('h3').innerText,second:Number(frame.dataset.second),
+              stamp:frame.querySelector('.captainDate').innerText,focus:document.activeElement.id
+            }))
+            review.events.push(event)
+            const [title,second]=targets[id][j]
+            assert.equal(event.title,title)
+            assert.equal(event.second,second)
+            const date=new Date(Date.UTC(1984,5,18,6,0,second))
+            assert.equal(event.stamp,date.getUTCDate()+' June · '+date.toISOString().slice(11,19)+' UTC')
+            assert.equal(event.focus,'eventSeek')
+            assert.equal(await p.innerText('#backToReview'),'Back to command review')
+            assert.equal(await slot(),raw)
+            if(id==='B'&&stage==='ending'&&j===1)await shot(id+'-'+stage+'-accord')
+            await enter('#backToReview')
+            const restored=await inspect()
+            assert.equal(restored.focus,source)
+            assert.equal(restored.title,review.title)
+            assert.equal(restored.text,review.text)
+            assert.equal(await slot(),raw)
+          }
+          await enter('#commandBack')
           const back=await inspect()
           assert.equal(back.focus,'commandReview')
           assert.equal(back.title,data.title)
