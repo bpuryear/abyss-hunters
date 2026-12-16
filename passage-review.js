@@ -7,6 +7,7 @@ import {speedLimit} from './speed-limit.js'
 import {order} from './sim.js'
 import {waterPreview} from './damage-sheet.js'
 import {clock} from './operations.js'
+import {campaignStamp,utc} from './captain-calendar.js'
 import {inside} from './battle.js'
 import {laneReadout,holdStatus} from './watch-line.js'
 import {passageWindows,projectHold} from './passage-window.js'
@@ -198,7 +199,7 @@ export function passageMarkup(s,{current,alternate,speed,heading,limit,lossAt,cr
   const change=`<button data-act="confirmPassage">${exits?'Select':'Switch to'} ${alternate.lane.title}</button>`
   return `<section id="passageReview">
     <div class="routeReadings" role="region" aria-label="Exit forecasts">
-    <header>Paused ${clock(s.time)} → Limit ${clock(s.deadline)}${held?' · mm:ss':''}${cap}</header>
+    <header>${reviewTime(s)} → Limit ${clock(s.deadline)}${held&&!s.battle.career?' · mm:ss':''}${cap}</header>
     ${reset?`<p class="holdCost">${clock(reset.time)} · ${reset.gate} · ${reset.seconds} s lost<br>${reset.detail}. ${reset.route||s.goal.name!==reset.gate?'':'Stay inside for '+s.goal.hold+' uninterrupted seconds once clear.'}</p>`:''}
     ${lossAt?'<p class="late">Flooding · loss at '+clock(lossAt)+' on current orders.</p>':''}
     ${outcome?'<p class="holdNote">'+outcome+'</p>':''}
@@ -220,9 +221,13 @@ export function passageMarkup(s,{current,alternate,speed,heading,limit,lossAt,cr
   </section>`
 }
 
+export function reviewTime(s){
+  return s.battle.career?'Paused · '+campaignStamp(s)+'<br>Elapsed mm:ss · '+clock(s.time):'Paused '+clock(s.time)
+}
+
 export function portTerms(s){
   const offer=exitOffer(s),b=s.battle
-  if(b.exitBooking)return `<div class="portTerms">${pilotReservation(b)} at ${clock(b.exitBooking.time)}. Both holds fixed.</div>`
+  if(b.exitBooking)return `<div class="portTerms">${pilotReservation(b)} at ${b.career?utc(b.exitBooking.time,true)+' UTC':clock(b.exitBooking.time)}. Both holds fixed.</div>`
   if(!offer)return ''
   const row=key=>{
     const lane=b.traffic[key],selected=key===offer.lane
@@ -233,7 +238,7 @@ export function portTerms(s){
       <thead><tr><th scope="col">Exit</th><th scope="col">Now</th><th scope="col">If you book ${offer.lane==='main'?'East':'West'}</th></tr></thead>
       <tbody>${row('main')}${row('alternate')}</tbody>
     </table>
-    <span>Book before ${clock(offer.until)} or Fjord’s arrival, whichever comes first.</span>
+    <span>Book before ${b.career?utc(offer.until,offer.until%60!==0)+' UTC':clock(offer.until)} or Fjord’s arrival, whichever comes first.</span>
     <span>Both waits become fixed. Arrival may vary.${s.repairing?' Switch exits after repair.':' You can switch exits.'}</span>
   </div>`
 }

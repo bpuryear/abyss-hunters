@@ -39,7 +39,7 @@ import {offerMarkup,bookingDue} from './slot-offer.js'
 import {dutyText,dutyEvent,pilotOffer} from './patrol-duty.js'
 import {formationGuide,fixedFormation,fitsFormation,resumeFormation} from './formation.js'
 import {yieldNearOuter,resumedOutlook} from './passage-window.js'
-import {bookingButton,portTerms,comparePassages,passageMarkup,needsPassageReview,observeForecasts} from './passage-review.js'
+import {bookingButton,portTerms,reviewTime,comparePassages,passageMarkup,needsPassageReview,observeForecasts} from './passage-review.js'
 import {showMotion} from './motion-reading.js'
 import {civilianSpeed,civilianReport,recentActivity,activity,trafficNotice} from './civilian-report.js'
 import {heatDecision,heatMessage} from './drive.js'
@@ -1394,7 +1394,8 @@ function refresh(){
     timer.removeAttribute('title')
     timer.removeAttribute('aria-label')
   }
-  const icon=paused?'play':'pause'
+  const heldForReview=panel.open&&!!$('passageReview')
+  const icon=paused||heldForReview?'play':'pause'
   if(act('pause').dataset.icon!==icon){
     act('pause').innerHTML='<i data-lucide="'+icon+'"></i>';act('pause').dataset.icon=icon;icons()
   }
@@ -1407,7 +1408,7 @@ function refresh(){
     key.classList.toggle('active',active)
     if(key.getAttribute('aria-pressed')!==String(active))key.setAttribute('aria-pressed',String(active))
   }
-  act('pause').classList.toggle('active',paused)
+  act('pause').classList.toggle('active',paused||heldForReview)
   const diverting=s.rescue?.active
   $('phase').textContent=diverting?'rescue':s.phase
   rescueOrders()
@@ -1993,7 +1994,7 @@ panel.addEventListener('close',()=>{
   placeCaption()
   releaseModel()
   const review=$('detourPreview')||$('passageReview')
-  if(review?.draft){
+  if(review?.draft||$('passageReview')){
     delete review.draft
     if(s)refresh()
   }
@@ -3130,12 +3131,13 @@ const actions={
     if(s.repairing&&exitOffer(s)){
       showPage('portWaits',`<section id="passageReview">
         <div class="routeReadings">
-          <header>Paused ${clock(s.time)} · Repair ${s.repairing} s</header>
+          <header>${reviewTime(s)} · Repair ${s.repairing} s</header>
           ${portTerms(s)}
           <p>Booking leaves helm orders unchanged.</p>
         </div>
         <footer><button data-act="close">Keep waits</button>${bookingButton(s)}</footer>
       </section>`,'')
+      refresh()
       return
     }
     if(!needsPassageReview(s)){order(s,manualOrders(s)?'selectExit':'divert');refresh();return}

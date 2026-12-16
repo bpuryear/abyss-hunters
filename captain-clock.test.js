@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import {startCareerPatrol} from './captain-patrol.js'
 import {patrolTask} from './patrol-task.js'
 import {laneReadout} from './watch-line.js'
+import {comparePassages,passageMarkup,portTerms} from './passage-review.js'
+import {bookExit} from './return-pilot.js'
 
 test('First patrol Orders cross midnight and use the second morning for East closures',()=>{
   const s=startCareerPatrol('free')
@@ -25,7 +27,7 @@ test('Second patrol UTC timetable preserves traffic seconds and relative countdo
   assert.match(orders,/19 June · 06:00:00 UTC/)
   assert.match(orders,/20:00 left/)
   assert.match(orders,/Traffic 06:14:31–06:15:43 UTC/)
-  assert.match(orders,/booking by 06:12 UTC/)
+  assert.match(orders,/booking before 06:12 UTC/)
   assert.match(laneReadout(s,'main').text,/Traffic 14:31–15:43/)
   assert.doesNotMatch(orders,/West closed/)
   s.time=1800
@@ -34,4 +36,28 @@ test('Second patrol UTC timetable preserves traffic seconds and relative countdo
   assert.match(patrolTask(s).deadline,/05:00/)
   s.time=2340
   assert.doesNotMatch(patrolTask(s).orders,/West closed|East closed/)
+})
+
+test('Linden Roads at 04:22 elapsed still offers the 06:06 UTC booking',()=>{
+  const s=startCareerPatrol('free',false,7,false,true)
+  s.time=262
+  const html=passageMarkup(s,comparePassages(s),{paused:false,rate:32})
+  assert.match(html,/Paused · 18 June · 06:04:22 UTC/)
+  assert.match(html,/Elapsed mm:ss · 04:22 → Limit 1440:00/)
+  assert.match(html,/Esc resumes 32×/)
+  assert.match(html,/Book before 06:06 UTC or Fjord’s arrival/)
+  assert.match(patrolTask(s).orders,/exit booking before 06:06 UTC/)
+  assert.ok(bookExit(s))
+  assert.match(portTerms(s),/at 06:04:22 UTC. Both holds fixed/)
+})
+
+test('Exit booking ends strictly before the advertised campaign time',()=>{
+  const s=startCareerPatrol('survey',false,8,true)
+  s.time=719
+  assert.match(portTerms(s),/Book before 06:12 UTC/)
+  assert.ok(bookExit(structuredClone(s)))
+  s.time++
+  assert.equal(portTerms(s),'')
+  assert.doesNotMatch(patrolTask(s).orders,/exit booking/)
+  assert.equal(bookExit(s),false)
 })

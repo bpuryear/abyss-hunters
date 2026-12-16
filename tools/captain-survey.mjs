@@ -228,7 +228,7 @@ async function play(width,height,scale){
     assert.ok(before.orders.includes('19 June · '+new Date((21600+near)*1000).toISOString().slice(11,19)+' UTC'))
     assert.match(before.orders,/East closed 06:30–06:35 UTC/)
     assert.match(before.orders,/Traffic resets exit holds/)
-    assert.match(before.orders,/Optional 90 s exit booking by 06:12 UTC/)
+    assert.match(before.orders,/Optional 90 s exit booking before 06:12 UTC/)
     assert.match(before.task,/Survey · 59 \/ 60 s/)
     const partial=await save('partial')
     assert.equal(partial.time,near)

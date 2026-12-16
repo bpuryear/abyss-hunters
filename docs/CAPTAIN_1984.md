@@ -473,3 +473,18 @@ for id in l m n; do
   cmp "$trace" "/tmp/first-use-$id/report.json" || exit 1
 done
 ```
+
+## Campaign exit clock
+
+[#223](https://github.com/bpuryear/abyss-hunters/issues/223) · [#102](https://github.com/bpuryear/abyss-hunters/issues/102) · [#214](https://github.com/bpuryear/abyss-hunters/issues/214)
+
+- At Linden Roads, [04:22 elapsed](evidence/captain-first-use/m-009.jpg) looked like a different clock from Orders. [The revised comparison](evidence/campaign-exit-clock/m-009.jpg) gives the date, 06:04:22 UTC and a strict cutoff before 06:06 UTC or Fjord's arrival. One independent Astra reader per version calculated 98 seconds and understood that Esc keeps the game paused. Only the revised reader could give the date and UTC time. No observed gain in countdown accuracy.
+- At West Sound, [the top bar said Running](evidence/captain-first-use/l-011.jpg) during review. [The revised bar says Paused](evidence/campaign-exit-clock/l-011.jpg). A third independent reader recognized the hold and 32× resume, but found the resume hint small and the large elapsed time easy to misread. These were single-screen checks. Human recognition and Q after slider focus remain open.
+
+After building the offline game, rerun the three original patrols with the command below. Across 56 captures, the reports matched #284 except for the build hash. Eight open comparisons showed Paused, a dated UTC clock and elapsed units with no horizontal overflow of the review container. The original booking, resumed voyages and final saves matched. Node tests cover the last bookable second, cutoff and receipt. Offline SHA-256 was cad7132ba96b87e757e372e390a2d4acee3175b24907af7735ca84b091d424d6.
+
+```sh
+for id in l m n; do
+  REPLAY="docs/evidence/captain-first-use/$id.json" OUT="/tmp/exit-$id" node tools/captain-first-use.mjs --compare || exit 1
+done
+```
