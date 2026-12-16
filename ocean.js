@@ -1012,7 +1012,7 @@ export function createOcean(canvas){
  scene.add(snow)
  const detailPoint=new T.Vector3()
  let deckDetail=false
- const poses={pennant:[1.95,.18,105],detail:[1.87,.295,105],low:[2.18,.105,105],quarter:[2.18,.205,105],beam:[Math.PI/2,.04,122],bow:[2.82,-.11,95],overhead:[1.57,1.28,145]}
+ const poses={mount:[0,.34,105],pennant:[1.95,.18,105],detail:[1.87,.295,105],low:[2.18,.105,105],quarter:[2.18,.205,105],beam:[Math.PI/2,.04,122],bow:[2.82,-.11,95],overhead:[1.57,1.28,145]}
  let sharedOrbit=false,autoElevation=false,lowOrbit=true
  let [a,e,r]=poses.low,az=a,el=e,rad=r,last,drag
  canvas.style.touchAction='none'
@@ -1576,7 +1576,7 @@ export function createOcean(canvas){
  const submergedPhotos={bow:[2.66,-.16,76],quarter:[2.34,.145,80],beam:[Math.PI/2,.04,85]}
  render.preset=(pose,submerged=false)=>{
    if(!Object.hasOwn(poses,pose))return
-   deckDetail=(pose==='detail'||pose==='pennant')&&pose
+   deckDetail=(pose==='detail'||pose==='mount'||pose==='pennant')&&pose
    lowOrbit=pose==='low'
    lastMotion=null
    autoElevation=false

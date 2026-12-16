@@ -1,4 +1,4 @@
-// Run each tools/wave3/{puffin,bison,petrel}.py in Blender with a shared
+// Run each tools/wave3/{puffin,bison,petrel,loon,auk,orca}.py in Blender with a shared
 // output directory, then pass that directory to this script.
 import {readFileSync,writeFileSync} from 'node:fs'
 import {join} from 'node:path'
@@ -7,7 +7,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {packFleetMesh} from './pack-fleet.mjs'
 
 const assets={}
-for(const id of ['puffin','bison','petrel']){
+for(const id of ['puffin','bison','petrel','loon','auk','orca']){
   for(const key of [id,id+'_top']){
     const bytes=readFileSync(join(process.argv[2],key+'.glb'))
     const {scene}=await new GLTFLoader().parseAsync(Uint8Array.from(bytes).buffer,'')

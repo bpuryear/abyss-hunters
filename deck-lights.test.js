@@ -1,10 +1,11 @@
 import {weatherHull} from './weathering.js'
-import {ShaderLib,Vector3} from 'three'
+import {Box3,ShaderLib,Triangle,Vector3} from 'three'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {navalRegister} from './naval-register.js'
-import {navalModel} from './models/naval.js'
+import {deckFocus,deckDistance,deckYaw,navalModel} from './models/naval.js'
 import sites from './models/anchors.json' with {type:'json'}
+import figures from './models/deck-pair.json' with {type:'json'}
 import outfit from './models/outfit.json' with {type:'json'}
 
 test('Exterior fittings follow the art clock, cull together and release with the hull',()=>{
@@ -29,8 +30,10 @@ test('Exterior fittings follow the art clock, cull together and release with the
         o.material.addEventListener('dispose',()=>releases++)
       })
       assert.equal(meshes.length,2)
+      const ornament=site.figure?figures[site.figure].triangles+figures[site.figure+'_top'].triangles:
+        pod?outfit[site.coverMesh].triangles:0
       assert.equal(meshes[0].geometry.index.count/3,outfit[site.lightMesh??'lamp'].triangles+
-        (pod?outfit[site.coverMesh??'pod'].triangles+outfit.plinth.triangles:0))
+        ornament+(pod?outfit.plinth.triangles:0))
       assert.equal(meshes[1].geometry.index.count/3,34)
       const pose=()=>[head.rotation.y,pod?.rotation.y]
       const rest=pose()
@@ -123,7 +126,7 @@ test('deck light spill follows the lens on the correct receiver through power ch
     assert.match(shader.fragmentShader,/lampPower\*glow/)
     if(['tromp','suffren'].includes(unit.model))assert.ok(shader.uniforms.loadPose)
     lights.add(site.lightMesh??'lamp')
-    if(site.mount)covers.add(site.coverMesh??'pod')
+    if(site.mount)covers.add(site.figure??site.coverMesh)
     for(const t of [1,5,9,12,1]){
       animate(t)
       const axis=new Vector3(0,0,-1).applyQuaternion(head.quaternion)
@@ -143,7 +146,7 @@ test('deck light spill follows the lens on the correct receiver through power ch
     root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
   }
   assert.deepEqual(lights,new Set(['brass_lamp','hood_lamp','box_lamp','lamp']))
-  assert.deepEqual(covers,new Set(['canvas_pod','enamel','pod','maple']))
+  assert.deepEqual(covers,new Set(['canvas_pod','bison','puffin','petrel','auk','loon','orca']))
 })
 
 test('Lamp pose is independent of the cover and returns to its loop on every surface ship',()=>{
@@ -156,7 +159,7 @@ test('Lamp pose is independent of the cover and returns to its loop on every sur
     root.children[0].material.onBeforeCompile(shader)
     const {deckBase,lampSweep}=shader.uniforms
     const base=sites[unit.model].mount
-    assert.deepEqual(deckBase.value.toArray(),base?[...base,1]:[0,0,0,0])
+    assert.deepEqual(deckBase.value.toArray(),base?[...base,sites[unit.model].figure?2:1]:[0,0,0,0])
     const pose=()=>[head.rotation.y,pod?.rotation.y]
     animate(3)
     const clock=pose()
@@ -189,4 +192,77 @@ test('Lamp pose is independent of the cover and returns to its loop on every sur
     }
     root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
   }
+})
+
+test('Mount view frames only the 44 paired 1987 crossings and each pose restores after zoom',()=>{
+  const loops=new Set()
+  for(const unit of navalRegister){
+    const id=unit.model,site=sites[id],pin=deckFocus(unit,'mount')
+    const active=unit.year===1987&&!!site?.mount
+    assert.equal(!!pin,active,id)
+    assert.equal(!!site?.figure,active,id)
+    if(!active)continue
+    const [x,y,z]=site.mount
+    assert.deepEqual(pin,[x,y+1.04,z])
+    assert.ok(Number.isFinite(deckYaw(unit,'mount'))&&deckDistance(unit,'mount')>6)
+    const root=navalModel(unit),{animate,detail,setDeckDamage}=root.userData
+    const rig=root.getObjectByName('Deck lighting')
+    const {geometry,skeleton}=rig.children[0]
+    const [lamp,,pod,crest]=skeleton.bones
+    assert.equal(crest.parent,pod)
+    const pose=(t,override)=>{
+      animate(t,override)
+      return [lamp.rotation.y,pod.rotation.y,crest.rotation.x]
+    }
+    const start=pose(0)
+    loops.add(JSON.stringify(start.slice(1)))
+    assert.deepEqual(pose(12),start)
+    const low=pose(2,{lift:-1}),high=pose(2,{lift:1})
+    assert.deepEqual(low.slice(0,2),high.slice(0,2))
+    assert.ok(low[2]<high[2])
+    detail(false)
+    assert.equal(rig.visible,false)
+    assert.deepEqual(pose(6),high)
+    detail(true)
+    setDeckDamage(2)
+    assert.deepEqual(pose(2,{lift:1}),pose(7,{lift:-1}))
+    setDeckDamage(0)
+    assert.deepEqual(pose(0),start)
+    // A circular bound stays inside the clearance box through every turn.
+    const radius={puffin:1.89,bison:1.99,petrel:1.99}[site.figure]??1.65
+    const {position,skinIndex}=geometry.attributes
+    const point=new Vector3()
+    for(let j=0;j<=16;j++){
+      animate(0,{lift:j/8-1})
+      crest.updateMatrix()
+      for(let i=0;i<position.count;i++){
+        const part=skinIndex.getX(i)
+        if(part<2)continue
+        point.fromBufferAttribute(position,i)
+        if(part===3)point.applyMatrix4(crest.matrix)
+        assert.ok(Math.hypot(point.x,point.z)<=radius&&point.y>=0&&point.y+.46<2.5,id)
+      }
+    }
+    const box=new Box3(new Vector3(x-radius,y+.001,z-radius),new Vector3(x+radius,y+2.5,z+radius))
+    const g=root.children[0].geometry,tri=new Triangle(),index=g.index.array
+    for(let i=0;i<index.length;i+=3){
+      tri.setFromAttributeAndIndices(g.attributes.position,index[i],index[i+1],index[i+2])
+      assert.ok(!box.intersectsTriangle(tri),id+' blocked by hull triangle '+i/3)
+    }
+    const deck=root.getObjectByName('Working deck')
+    const bounds=deck.skeleton.bones.map(()=>new Box3())
+    const a=deck.geometry.attributes
+    for(let i=0;i<a.position.count;i++)
+      bounds[a.skinIndex.getX(i)].expandByPoint(point.fromBufferAttribute(a.position,i))
+    for(let i=0;i<96;i++){
+      animate(i/8)
+      deck.skeleton.bones.forEach((bone,j)=>{
+        bone.updateMatrix()
+        const part=bounds[j].clone().applyMatrix4(bone.matrix).expandByScalar(.2)
+        assert.ok(!part.intersectsBox(box),id+' overlap with '+bone.name)
+      })
+    }
+    root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
+  }
+  assert.equal(loops.size,44)
 })

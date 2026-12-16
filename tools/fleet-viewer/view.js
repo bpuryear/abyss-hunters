@@ -15,10 +15,10 @@ const lampYaw={
  type21:1.56,yamato:2.08
 }
 const mountYaw={
- skram:-2.08,hamburg:1.56,juel:2.54,iroquois:2.08,annapolis:-1.56,
+ skram:2.62,hamburg:1.56,juel:2.54,iroquois:.52,annapolis:-1.56,
  restigouche:-2.66,enterprise:-2.6,suffren:1.24,kortenaer:1.24,nimitz:-1.22,
- forrestal:.65,kittyhawk:.65,kiev:.65,kashin:-1.22,spruance:1.56,brooke:-1.04,
- knox:-2.6,kresta1:-1.04
+ forrestal:.65,kittyhawk:.65,kiev:.65,kashin:3.14,spruance:1.56,brooke:-1.04,
+ knox:-2.6,kresta1:-1.04,bremen:1.05,bristol:1.05,kynda:-.52,longbeach:.52
 }
 const detailSize={daphne:2.75,agosta:2.35,rubis:1.7,redoutable:3.4,
  restigouche:3.9,protecteur:6.4,zwaardvis:6.35,
@@ -134,29 +134,41 @@ for(const b of years.querySelectorAll('button')){
   }
  }
 }
-const turn=$('#turn'),auto=$('#auto'),preview=$('#preview')
+const turn=$('#turn'),tilt=$('#tilt'),auto=$('#auto'),preview=$('#preview')
 let manual
-function setTurn(value){
- manual=value===undefined?undefined:pose==='lamp'?{lampTurn:value}:{turn:value}
- pressed(auto,!manual)
- if(!manual)turn.value=0
+function setManual(active){
+ if(active){
+   const value=Number(turn.value)
+   manual=pose==='lamp'?{lampTurn:value}:{turn:value}
+   if(!tilt.hidden)manual.lift=Number(tilt.value)
+ }else{
+   manual=undefined
+   turn.value=tilt.value=0
+ }
+ pressed(auto,!active)
 }
-turn.oninput=()=>{setTurn(Number(turn.value));render()}
-auto.onclick=()=>{setTurn(manual?undefined:Number(turn.value));render()}
+turn.oninput=tilt.oninput=()=>{setManual(true);render()}
+auto.onclick=()=>{setManual(!manual);render()}
 const power=$('#power')
 let loss=0
 function setLoss(value){
  loss=value
  power.textContent='Power · '+['Full','Dim','Off'][loss]
- turn.disabled=auto.disabled=loss===2
+ turn.disabled=tilt.disabled=auto.disabled=loss===2
 }
 power.onclick=()=>{setLoss((loss+1)%3);render()}
+function hasTilt(i){
+ const crest=fleet[i].mesh?.userData.lamps?.group.getObjectByName('crest')
+ return crest?.isBone&&crest.parent?.isBone&&crest.parent.name==='pod'
+}
 function syncPreview(){
  power.hidden=pose!=='mount'&&pose!=='lamp'
  if(power.hidden)setLoss(0)
  preview.hidden=power.hidden
  const label=pose==='lamp'?'Lamp turn':'Mount turn'
- if(preview.hidden||turn.getAttribute('aria-label')!==label)setTurn()
+ tilt.hidden=tilt.labels[0].hidden=pose!=='mount'||!selected().every(hasTilt)
+ if(tilt.hidden)tilt.value=0
+ setManual(!!manual&&!preview.hidden&&turn.getAttribute('aria-label')===label)
  turn.setAttribute('aria-label',label)
 }
 function refresh(){
@@ -185,8 +197,8 @@ function refresh(){
   if(t!==token)return
   $('#mount').hidden=!models.every(model=>model.userData.mount)
   if($('#mount').hidden&&pose==='mount')pose='detail'
-  syncPreview()
   models.forEach((model,i)=>fleet[ids[i]].mesh=model)
+  syncPreview()
   for(const v of fleet){
    if(!v.mesh||models.includes(v.mesh))continue
    v.mesh.traverse(o=>{

@@ -1,0 +1,364 @@
+{
+  "viewport": {
+    "width": 960,
+    "height": 600
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "0e41e4a651cf64622a41e342942b4bef06b8c7dca70de94aaee5449625df2636",
+  "frames": [
+    {
+      "id": "perry",
+      "name": "Oliver Hazard Perry",
+      "margin": 54.89149391443243,
+      "triangles": 2300,
+      "length": 136.53844451904297,
+      "hierarchy": true
+    },
+    {
+      "id": "spruance",
+      "name": "Spruance",
+      "margin": 56.20071028352203,
+      "triangles": 3004,
+      "length": 172.23845672607422,
+      "hierarchy": true
+    },
+    {
+      "id": "type42",
+      "name": "Type 42",
+      "margin": 40.06391998928899,
+      "triangles": 2914,
+      "length": 125.05703353881836,
+      "hierarchy": true
+    },
+    {
+      "id": "type22",
+      "name": "Type 22",
+      "margin": 53.124435815334095,
+      "triangles": 2914,
+      "length": 131.3812484741211,
+      "hierarchy": true
+    },
+    {
+      "id": "udaloy",
+      "name": "Udaloy I",
+      "margin": 50.95040713525833,
+      "triangles": 2830,
+      "length": 165.7381820678711,
+      "hierarchy": true
+    },
+    {
+      "id": "sovremenny",
+      "name": "Sovremenny",
+      "margin": 56.641810966945,
+      "triangles": 2300,
+      "length": 158.7381820678711,
+      "hierarchy": true
+    },
+    {
+      "id": "nimitz",
+      "name": "Nimitz",
+      "margin": 52.92454460247126,
+      "triangles": 2998,
+      "length": 333.12567138671875,
+      "hierarchy": true
+    },
+    {
+      "id": "forrestal",
+      "name": "Forrestal",
+      "margin": 53.34849306391743,
+      "triangles": 3282,
+      "length": 325.1387481689453,
+      "hierarchy": true
+    },
+    {
+      "id": "kittyhawk",
+      "name": "Kitty Hawk",
+      "margin": 53.3144918851155,
+      "triangles": 3282,
+      "length": 323.9234924316406,
+      "hierarchy": true
+    },
+    {
+      "id": "kiev",
+      "name": "Kiev",
+      "margin": 53.988181398413985,
+      "triangles": 2830,
+      "length": 273.1250305175781,
+      "hierarchy": true
+    },
+    {
+      "id": "kirov",
+      "name": "Kirov",
+      "margin": 60.893919431984955,
+      "triangles": 2830,
+      "length": 252.36182403564453,
+      "hierarchy": true
+    },
+    {
+      "id": "kresta1",
+      "name": "Kresta I",
+      "margin": 51.462138932956464,
+      "triangles": 3114,
+      "length": 156.86182403564453,
+      "hierarchy": true
+    },
+    {
+      "id": "kresta2",
+      "name": "Kresta II",
+      "margin": 52.596299791381625,
+      "triangles": 3114,
+      "length": 158.86182403564453,
+      "hierarchy": true
+    },
+    {
+      "id": "kynda",
+      "name": "Kynda",
+      "margin": 58.874953757289404,
+      "triangles": 3114,
+      "length": 143.06182098388672,
+      "hierarchy": true
+    },
+    {
+      "id": "ticonderoga",
+      "name": "Ticonderoga",
+      "margin": 55.8540242942841,
+      "triangles": 3004,
+      "length": 173.1618194580078,
+      "hierarchy": true
+    },
+    {
+      "id": "longbeach",
+      "name": "Long Beach",
+      "margin": 55.28196296537919,
+      "triangles": 3282,
+      "length": 219.96182250976562,
+      "hierarchy": true
+    },
+    {
+      "id": "belknap",
+      "name": "Belknap",
+      "margin": 47.90215152526093,
+      "triangles": 3288,
+      "length": 166.86182403564453,
+      "hierarchy": true
+    },
+    {
+      "id": "leahy",
+      "name": "Leahy",
+      "margin": 45.90183860279825,
+      "triangles": 3288,
+      "length": 162.6618194580078,
+      "hierarchy": true
+    },
+    {
+      "id": "virginia",
+      "name": "Virginia",
+      "margin": 65.28038604189288,
+      "triangles": 2998,
+      "length": 178.1618194580078,
+      "hierarchy": true
+    },
+    {
+      "id": "california",
+      "name": "California",
+      "margin": 55.90557269834363,
+      "triangles": 3004,
+      "length": 181.86182403564453,
+      "hierarchy": true
+    },
+    {
+      "id": "leander",
+      "name": "Leander",
+      "margin": 50.17059479972079,
+      "triangles": 3198,
+      "length": 113.45115661621094,
+      "hierarchy": true
+    },
+    {
+      "id": "type21",
+      "name": "Type 21",
+      "margin": 52.62144439942,
+      "triangles": 3198,
+      "length": 117.05341720581055,
+      "hierarchy": true
+    },
+    {
+      "id": "bristol",
+      "name": "Bristol",
+      "margin": 45.737367476171755,
+      "triangles": 2584,
+      "length": 154.5493621826172,
+      "hierarchy": true
+    },
+    {
+      "id": "kashin",
+      "name": "Kashin",
+      "margin": 70.37166224805708,
+      "triangles": 2584,
+      "length": 144.05364227294922,
+      "hierarchy": true
+    },
+    {
+      "id": "kidd",
+      "name": "Kidd",
+      "margin": 56.16859475771429,
+      "triangles": 2998,
+      "length": 171.67529296875,
+      "hierarchy": true
+    },
+    {
+      "id": "knox",
+      "name": "Knox",
+      "margin": 63.32483712622377,
+      "triangles": 2584,
+      "length": 133.57528686523438,
+      "hierarchy": true
+    },
+    {
+      "id": "garcia",
+      "name": "Garcia",
+      "margin": 67.4523849231577,
+      "triangles": 2584,
+      "length": 126.37528991699219,
+      "hierarchy": true
+    },
+    {
+      "id": "brooke",
+      "name": "Brooke",
+      "margin": 54.36576614389338,
+      "triangles": 2584,
+      "length": 126.37528991699219,
+      "hierarchy": true
+    },
+    {
+      "id": "adams",
+      "name": "Charles F. Adams",
+      "margin": 67.14520685790376,
+      "triangles": 3288,
+      "length": 133.27528381347656,
+      "hierarchy": true
+    },
+    {
+      "id": "tarawa",
+      "name": "Tarawa",
+      "margin": 58.975146541029744,
+      "triangles": 2998,
+      "length": 249.98346710205078,
+      "hierarchy": true
+    },
+    {
+      "id": "iwojima",
+      "name": "Iwo Jima",
+      "margin": 44.146211496119975,
+      "triangles": 3282,
+      "length": 180.46346282958984,
+      "hierarchy": true
+    },
+    {
+      "id": "narvik",
+      "name": "Narvik",
+      "margin": 56.49008428153752,
+      "triangles": 2300,
+      "length": 96.67528533935547,
+      "hierarchy": true
+    },
+    {
+      "id": "kortenaer",
+      "name": "Kortenaer",
+      "margin": 48.32841177411859,
+      "triangles": 2300,
+      "length": 130.57528686523438,
+      "hierarchy": true
+    },
+    {
+      "id": "bremen",
+      "name": "Bremen",
+      "margin": 74.88176428885907,
+      "triangles": 2914,
+      "length": 130.57058715820312,
+      "hierarchy": true
+    },
+    {
+      "id": "tromp",
+      "name": "Tromp",
+      "margin": 43.64865867696324,
+      "triangles": 3198,
+      "length": 138.17422485351562,
+      "hierarchy": true
+    },
+    {
+      "id": "suffren",
+      "name": "Suffren",
+      "margin": 53.55297346878825,
+      "triangles": 2300,
+      "length": 158.07528686523438,
+      "hierarchy": true
+    },
+    {
+      "id": "iroquois",
+      "name": "Iroquois",
+      "margin": 53.39632815481326,
+      "triangles": 2966,
+      "length": 129.8651580810547,
+      "hierarchy": true
+    },
+    {
+      "id": "annapolis",
+      "name": "Annapolis",
+      "margin": 52.30116453622355,
+      "triangles": 3250,
+      "length": 113.17528533935547,
+      "hierarchy": true
+    },
+    {
+      "id": "stlaurent",
+      "name": "St. Laurent",
+      "margin": 42.236622091868526,
+      "triangles": 3250,
+      "length": 112.87528991699219,
+      "hierarchy": true
+    },
+    {
+      "id": "restigouche",
+      "name": "Restigouche",
+      "margin": 46.12941744241334,
+      "triangles": 3250,
+      "length": 112.87528991699219,
+      "hierarchy": true
+    },
+    {
+      "id": "skram",
+      "name": "Peder Skram",
+      "margin": 48.05822633587212,
+      "triangles": 2584,
+      "length": 112.72528839111328,
+      "hierarchy": true
+    },
+    {
+      "id": "juel",
+      "name": "Niels Juel",
+      "margin": 36.36089395988995,
+      "triangles": 2300,
+      "length": 84,
+      "hierarchy": true
+    },
+    {
+      "id": "wielingen",
+      "name": "Wielingen",
+      "margin": 33.23061837722014,
+      "triangles": 2300,
+      "length": 106.45528411865234,
+      "hierarchy": true
+    },
+    {
+      "id": "hamburg",
+      "name": "Hamburg",
+      "margin": 75.79853542149363,
+      "triangles": 2584,
+      "length": 133.77528381347656,
+      "hierarchy": true
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

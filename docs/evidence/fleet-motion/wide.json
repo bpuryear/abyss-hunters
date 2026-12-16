@@ -1,0 +1,60 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "dd8dfb0a85962cbae9d9a6baeb0fc37fb617eb9eb38d003eaa3e8b4df2ef6f06",
+  "frames": [
+    {
+      "id": "perry",
+      "name": "Oliver Hazard Perry",
+      "margin": 116.33724087164865,
+      "triangles": 2300,
+      "length": 136.53844451904297,
+      "hierarchy": true
+    },
+    {
+      "id": "type42",
+      "name": "Type 42",
+      "margin": 94.09587998393351,
+      "triangles": 2914,
+      "length": 125.05703353881836,
+      "hierarchy": true
+    },
+    {
+      "id": "nimitz",
+      "name": "Nimitz",
+      "margin": 113.38681690370697,
+      "triangles": 2998,
+      "length": 333.12567138671875,
+      "hierarchy": true
+    },
+    {
+      "id": "kirov",
+      "name": "Kirov",
+      "margin": 125.34087914797749,
+      "triangles": 2830,
+      "length": 252.36182403564453,
+      "hierarchy": true
+    },
+    {
+      "id": "adams",
+      "name": "Charles F. Adams",
+      "margin": 134.71781028685564,
+      "triangles": 3288,
+      "length": 133.27528381347656,
+      "hierarchy": true
+    },
+    {
+      "id": "iroquois",
+      "name": "Iroquois",
+      "margin": 114.09449223221986,
+      "triangles": 2966,
+      "length": 129.8651580810547,
+      "hierarchy": true
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

@@ -7,6 +7,7 @@ import {regions,fleets,transitRegion,vesselFor} from '../regions.js'
 import yard from '../models/yard.json' with {type:'json'}
 import refit from '../models/refit.json' with {type:'json'}
 import anchors from '../models/anchors.json' with {type:'json'}
+import figures from '../models/deck-pair.json' with {type:'json'}
 import outfit from '../models/outfit.json' with {type:'json'}
 import {plumeTriangles} from '../models/funnels.js'
 import {pennant} from '../models/pennant.js'
@@ -31,7 +32,9 @@ for(const unit of navalRegister){
   const actor=slots[slot]
   const record=packed[id]??yard[id],now=get(rows,id)
   const site=anchors[id],smoke=plumeTriangles(id)
-  const extra=site?outfit[site.lightMesh??'lamp'].triangles+34+(site.mount?outfit.plinth.triangles+outfit[site.coverMesh??'pod'].triangles:0):0
+  const ornament=site?.figure?figures[site.figure].triangles+figures[site.figure+'_top'].triangles:
+    site?.mount?outfit[site.coverMesh].triangles:0
+  const extra=site?outfit[site.lightMesh??'lamp'].triangles+34+(site.mount?outfit.plinth.triangles+ornament:0):0
   const gear=record.deck??refit[id]
   const clothTriangles=record.pin?pennant(record.pin).mesh.geometry.index.count/3:0
   const old=get(additions.rows,id)??get(eras.rows,id)
@@ -48,6 +51,6 @@ for(const unit of navalRegister){
     source,edition,'Art',actor??'-',actor?fleets[region][slot].name:'-','Coastal drill',record.pin?'pennant':'-',
     old?.triangles??'-',now.triangles,now.distant,(record.pin?3:2)+(site?2:0)+Number(smoke>0),gear.distant?2:1,record.vertices*24+record.triangles*6,
     Buffer.from(record.data,'base64').length,old?.side??'-',now.side,now.top,gear.triangles,gear.distant,
-    Buffer.from(gear.data,'base64').length,gear.tracks.filter(t=>t.amplitude!==0).length+Number(!!site)+Number(!!site?.mount),
+    Buffer.from(gear.data,'base64').length,gear.tracks.filter(t=>t.amplitude!==0).length+Number(!!site)+Number(!!site?.mount)+Number(!!site?.figure),
     now.triangles+gear.triangles+clothTriangles+extra+smoke,now.distant+gear.distant,extra,site?.mount?'yes':'-',smoke])
 }

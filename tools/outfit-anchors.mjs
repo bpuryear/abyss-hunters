@@ -26,6 +26,18 @@ function movingBounds(root){
   return swept.map(box=>box.expandByScalar(.2))
 }
 
+// The silhouettes are original game art. Larger ornaments only go on
+// platforms with spare space around the existing base. Phase and cadence
+// use the class ID to stay stable when the roster changes.
+const families={
+  orca:'nimitz forrestal kittyhawk tarawa iwojima longbeach virginia kidd',
+  puffin:'type42 type22 leander type21 tromp bremen',
+  bison:'spruance ticonderoga belknap leahy california adams',
+  petrel:'udaloy kiev kirov kresta1 kresta2 kynda',
+  loon:'iroquois annapolis stlaurent restigouche',
+  auk:'perry sovremenny bristol kashin knox garcia brooke narvik kortenaer suffren skram juel wielingen hamburg'
+}
+
 function locate(unit){
   const root=navalModel(unit)
   const moving=movingBounds(root)
@@ -98,8 +110,12 @@ function locate(unit){
     'narvik','nordkapp','kortenaer','bremen','suffren','iroquois','protecteur',
     'juel','wielingen','zuiderkruis'].includes(unit.model)
   const lightMesh=unit.year===1917?'brass_lamp':unit.year<1950?'hood_lamp':modern?'box_lamp':undefined
-  const coverMesh=mount&&(unit.nation==='Canada'?'maple':unit.year<1950?'canvas_pod':modern?'enamel':undefined)
-  return {lamp,mount,lightMesh,coverMesh}
+  if(!mount)return {lamp,lightMesh}
+  if(unit.year!==1987)return {lamp,mount,lightMesh,coverMesh:'canvas_pod'}
+  const figure=Object.keys(families).find(key=>families[key].split(' ').includes(unit.model))
+  if(!figure)throw Error('Choose a deck miniature for '+unit.model)
+  const seed=[...unit.model].reduce((n,c)=>(31*n+c.charCodeAt(0))>>>0,0)
+  return {lamp,mount,lightMesh,figure,beats:1+seed%3,offset:(seed%628)/100,weathered:true}
 }
 
 const anchors={}
