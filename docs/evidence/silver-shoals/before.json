@@ -1,0 +1,130 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "093285801690023d83d92eeda06bf9711655cd6fe46d192e68f1c52141982d0c",
+  "samples": [
+    {
+      "quality": "balanced",
+      "elapsedMs": 0,
+      "clock": "00:00 / 22:00",
+      "angle": "122°",
+      "paused": true,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-herring--422.jpg",
+      "sha256": "5f70d3b62b39332333301c913f317374aa2ce56bdd9f48d1707b02c32596f770"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 0,
+      "clock": "00:00 / 22:00",
+      "angle": "034°",
+      "paused": true,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-herring-358.jpg",
+      "sha256": "6f44f5cae5a83d8e934f2a2d79a8bc30dbfc7b5f945bae950be43e939aaabb4a"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 0,
+      "clock": "00:00 / 22:00",
+      "angle": "071°",
+      "paused": true,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-herring-472.jpg",
+      "sha256": "c43d48b2b4d5c13ad02dd86fdd8cc7c1be9cccb96b9bb41ba89b588568524a21"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 200,
+      "clock": "00:00 / 22:00",
+      "angle": "071°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-1.jpg",
+      "sha256": "7d2b4760ed4d984299cd2dc521144e25a4d09f4974109ca6ebb8f4bfaa2aa8dc"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 400,
+      "clock": "00:00 / 22:00",
+      "angle": "071°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-2.jpg",
+      "sha256": "b071a04a45b9360880f56721181a14f3c7f9b7b6f2261fca08e58a204eb6b801"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 600,
+      "clock": "00:00 / 22:00",
+      "angle": "071°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-3.jpg",
+      "sha256": "2717d8c1a8cf4be179b6042433d2301dccb7948f0a5ef8479d9ce7ac43ffc4b7"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 800,
+      "clock": "00:00 / 22:00",
+      "angle": "071°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-4.jpg",
+      "sha256": "2873b7f493412c50811e3140eab529ae9e0f833df3805ab130fd8a6a4959958d"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 1000,
+      "clock": "00:01 / 22:00",
+      "angle": "071°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-5.jpg",
+      "sha256": "d6cc0d84436ece5189b32fe4c488b6e7f598c968d65720a823a65ebf7f310ddd"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 1200,
+      "clock": "00:01 / 22:00",
+      "angle": "071°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-6.jpg",
+      "sha256": "164aa86d14a87de46988d93e7ee2de7b0101d93eee5f70454f056bbecd426026"
+    }
+  ],
+  "errors": [],
+  "method": "Open ocean at 1× with a controlled Chromium clock. Pause, drag from (720,350) to each sampled orbit, settle 1.2 s, then resume at 071° for six 200 ms steps. Full-frame JPEG hashes include water, hull and UI.",
+  "passed": true
+}

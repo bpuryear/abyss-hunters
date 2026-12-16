@@ -4,14 +4,17 @@ import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright-core'
 
-const viewport={width:1440,height:900},out=process.env.OUT||'docs/evidence/core215/play'
+const school=process.argv.includes('--school')
+const close=process.argv.includes('--close')
+const viewport={width:1440,height:900}
+const out=process.env.OUT||(school?(close?'results/shoal-close':'results/shoal'):'docs/evidence/core215/play')
 const hash=data=>createHash('sha256').update(data).digest('hex')
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader','--use-angle=swiftshader','--disk-cache-size=1048576']})
 const log={viewport,browser:browser.version(),sha256:hash(body),samples:[],errors:[],
-  method:'Open ocean through the UI at 1×. Advance the controlled Chromium clock while running, then compare central scene PNG hashes across two paused seconds. Scene changes include the ocean and boat. Inspect animals separately in captures.'}
+  method:school?'Open Ocean paused orbit, then 1.2 seconds in controlled steps at 1×.':'Open ocean through the UI at 1×. Advance the controlled Chromium clock while running, then compare central scene PNG hashes across two paused seconds. Scene changes include the ocean and boat. Inspect animals separately in captures.'}
 
 async function capture(quality){
   const p=await browser.newPage({viewport})
@@ -37,7 +40,7 @@ async function capture(quality){
     const clock=await p.innerText('#clock'),angle=await p.innerText('#viewRibbon b')
     const buffer=await p.locator('#sea').evaluate(c=>[c.width,c.height])
     const file=quality+'-'+name+'.jpg'
-    const data=await p.screenshot({path:out+'/'+file,quality:74})
+    const data=await p.screenshot({path:out+'/'+file,quality:school?96:74})
     const item={quality,elapsedMs,clock,angle,paused:await paused(),buffer,file,sha256:hash(data)}
     log.samples.push(item)
     console.log(file,clock,angle,buffer,item.paused)
@@ -47,6 +50,29 @@ async function capture(quality){
   await p.mouse.move(720,350)
   await p.mouse.down()
   await tick(1200)
+  if(school){
+    const poses=close?[[-422,2,'122°']]:
+      [[-422,2,'122°'],[358,-62,'034°'],[472,-24,'071°']]
+    for(const [dx,dy,bearing] of poses){
+      await p.mouse.move(720+dx,350+dy)
+      await tick(1200)
+      const frame=await sample('herring-'+dx,0)
+      assert.equal(frame.angle,bearing)
+      assert.ok(frame.paused)
+    }
+    await p.mouse.up()
+    await p.keyboard.press('Space')
+    const step=poses.length===1?50:200
+    for(let n=1;n<=1200/step;n++){
+      await tick(step)
+      assert.equal((await sample('swim-'+n,n*step)).paused,false)
+    }
+    await p.keyboard.press('Space')
+    assert.ok(await paused())
+    assert.equal(await p.inputValue('#speed'),speed)
+    await p.context().close()
+    return
+  }
   await p.mouse.move(806,362)
   await tick(1200)
   const shoal=await sample('herring',0)
@@ -84,7 +110,7 @@ async function capture(quality){
   await p.context().close()
 }
 try{
-  for(const quality of ['balanced','economy'])await capture(quality)
+  for(const quality of school?['balanced']:['balanced','economy'])await capture(quality)
   assert.deepEqual(log.errors,[])
   log.passed=true
 }finally{

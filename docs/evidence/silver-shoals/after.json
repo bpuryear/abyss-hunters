@@ -1,0 +1,130 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "fba5f66b335dfb849c6e0ab7b913f1424c35dc70095e93945c1a63b54f07c35e",
+  "samples": [
+    {
+      "quality": "balanced",
+      "elapsedMs": 0,
+      "clock": "00:00 / 22:00",
+      "angle": "122°",
+      "paused": true,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-herring--422.jpg",
+      "sha256": "97b4d9dc19d712b6dbf98be45af52d046f555ea9bcbd5ca8ee186cdac70f4b3a"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 0,
+      "clock": "00:00 / 22:00",
+      "angle": "034°",
+      "paused": true,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-herring-358.jpg",
+      "sha256": "83369d5ea314f49081ceb862f57105df5135044b51f729e9afa2a4a62462a3b9"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 0,
+      "clock": "00:00 / 22:00",
+      "angle": "071°",
+      "paused": true,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-herring-472.jpg",
+      "sha256": "f114d92e2e011fd7b3a9a77de554ed828dcdd5798b15a3067763f389f09991ad"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 200,
+      "clock": "00:00 / 22:00",
+      "angle": "071°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-1.jpg",
+      "sha256": "04600d9af10036cc7a13404dedac08e01d8add98b43506f694dfbcb5ef7d2278"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 400,
+      "clock": "00:00 / 22:00",
+      "angle": "071°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-2.jpg",
+      "sha256": "cd19a0d91bee5ed19261e63edf1ecdc719f930d9dec692dacd19a0ef13531e3f"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 600,
+      "clock": "00:00 / 22:00",
+      "angle": "071°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-3.jpg",
+      "sha256": "fd03378cdd47b6deac953b06cbc281e366e164c462e66dfb3b6dc1932df96bd5"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 800,
+      "clock": "00:00 / 22:00",
+      "angle": "071°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-4.jpg",
+      "sha256": "847c8e654a1db6115a3871b89dbd918ddadf3ca01829315ac4fbbcd99232c777"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 1000,
+      "clock": "00:01 / 22:00",
+      "angle": "071°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-5.jpg",
+      "sha256": "a2aa8f3063994e4a267772c1c95c587758a7b0c6dc321254fdae4444950e4e77"
+    },
+    {
+      "quality": "balanced",
+      "elapsedMs": 1200,
+      "clock": "00:01 / 22:00",
+      "angle": "071°",
+      "paused": false,
+      "buffer": [
+        1440,
+        900
+      ],
+      "file": "balanced-swim-6.jpg",
+      "sha256": "c73e59495c5db59566be961bff2712d5ed60601f972908becc2244441a13da45"
+    }
+  ],
+  "errors": [],
+  "method": "Open Ocean paused orbit, then 1.2 seconds in controlled steps at 1×.",
+  "passed": true
+}
