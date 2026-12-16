@@ -1,5 +1,5 @@
 import {utc,recorderWindow,reliefNews,ceasefireAt,nextMorning,lindenSecond,inYardAtDeparture,readyAt,ferryUpdate,missedDeparture,missedPickup,pickupDue} from './captain-calendar.js'
-import {uncollectedOffer,offerOutcome,freePickupJob,showTimeline,showHeadlines} from './captain-timeline.js'
+import {pierFollowupAt,uncollectedOffer,offerOutcome,freePickupJob,showTimeline,showHeadlines} from './captain-timeline.js'
 
 // Both patrols depart at 06:00 UTC. A first return can fall on the next day.
 function stamp(seconds,day=18){
@@ -42,7 +42,7 @@ export function serviceLedger(career){
     seaSeconds:entries.reduce((sum,entry)=>sum+entry.seconds,0),
     returns:entries.length-Number(away),
     assigned:entries.filter(e=>e.assigned).length,
-    followupAssists:Number(mission==='recovery'&&delivered&&second.suppliesAt!=null),
+    followupAssists:Number(!!second&&pierFollowupAt(career)!=null),
     completed:entries.filter(e=>e.assigned&&e.helped).length,
     assisted:entries.filter(e=>!e.assigned&&e.helped).length
   }
@@ -95,6 +95,9 @@ function secondPatrol(career,entry,interactive=true){
     event=sent?'report':returned&&secondReport.time<1200?'return':'deadline'
     outcome=voluntary?(sent?stamp(sent)+' · Sable sent the weather report. Assist credited on transmission.':stamp(voluntary)+' · Volunteered for the survey. No report sent.'):
       sent?stamp(sent)+' · Sable sent Morrow the weather report. Survey credited on transmission.':'No weather report sent to Morrow.'
+    const suppliesAt=pierFollowupAt(career)
+    if(suppliesAt!=null)outcome+=' '+stamp(suppliesAt)+' · West Pier supplies aboard. '+
+      (returned?'Delivered to Faslane. One West Pier assist credited.':'Still aboard at ceasefire. No delivery credited.')
   }else if(freeJob){
     const cargo=freeJob==='replacement'?'supplies from West Pier':'island mail from Lark'
     outcome=stamp(collected)+' · Sable took '+cargo+' on free patrol. '+

@@ -875,3 +875,19 @@ A blind Astra reader interpreted the first pier draft correctly but flagged “l
 Run `node --test captain-approach.test.js`. Each pair starts from a simulated first return. Compare every eligible second through the cutoff. For the seed 7 browser checks run `npm run build && npm run offline`, then `node tools/free-mail.mjs` and `node tools/free-pier.mjs`. [Mail](evidence/pickup-approach/mail.json) and [pier](evidence/pickup-approach/pier.json) compare both areas, save preservation, collection and passing at 1440×900/120% and 1920×1080/100%.
 
 One blind Astra reader distinguished the [West Sound miss](evidence/pickup-approach/west.jpg) from the [Linden Roads opportunity](evidence/pickup-approach/linden.jpg) and planned to act at the start of the window. The first draft left the delivery port unclear. The final wording names Faslane. This was a still reading. Human discovery at 32× remains open.
+
+### West Pier after the weather survey
+
+[#223](https://github.com/bpuryear/abyss-hunters/issues/223) · On seed 8 the passengers are waiting and Lark is unavailable. Accept the weather survey on 19 June. Sending the report completes the assignment and lets Morrow sail. If the West Pier pickup is still within reach, [Orders](evidence/survey-pier/1440-take-offer.jpg) offers supplies within 400 m through 06:20 UTC. Continue straight home or take the cargo to Faslane for one separate assist. Free patrol volunteers and older departures without the scheduled Morrow crossing keep their existing choices.
+
+| Same report at 06:09:09 | Outcome | Completed | Pier assists |
+|---|---|---|---|
+| Direct East return in simulation | 06:18:08 | 1 | 0 |
+| Edge of transfer circle, collect at 06:16:12, then East in simulation | 06:26:44 | 1 | 1 |
+| Pass at 06:16:00, manual East return in Chromium | 06:27:07 | 1 | 0 |
+| Collect at 06:16:00, same manual return | 06:27:07 | 1 | 1 |
+| Collect and remain at sea | Ceasefire at 06:45 | 1 | 0 |
+
+The first detour cost 8 min 36 s. Its 270° leg at 9 kn starting at second 549 had only ten eligible seconds. On the wider approach, 255° at 9 kn from second 550, eligibility lasted from 908 through 1082. The browser test starts from a paused save at second 960. Taking supplies leaves the helm, clock and selected exit unchanged. Both branches save again, reload and use the same manual return. No claim of unprompted discovery at speed.
+
+Run `node --test captain-survey-pier*.test.js`, then `npm run build && npm run offline`. Run `node tools/survey-pier.mjs` for the [paired returns](evidence/survey-pier/returns.json) and `node tools/captain-headlines.mjs --survey-pier` for [ending reviews](evidence/survey-pier/news.json) at 1440×900/120% and 1920×1080/100%. The latter simulates delivery or waiting at sea before opening each ending in Chromium. All five headlines link to dated events. An independent Astra reader distinguished [delivery](evidence/survey-pier/1440-delivered-review.jpg) from [supplies still aboard](evidence/survey-pier/1440-aboard-review.jpg) and suggested showing an explicit zero for an unearned pier assist.

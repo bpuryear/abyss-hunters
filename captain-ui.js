@@ -330,7 +330,7 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
     document.getElementById('patrolContext').textContent=first?
       (reliefScheduled(seed)?'If Sable stays away, Lark may cover the ferry and cancel its supply run.':
         'Lark is unavailable. If Sable stays away, Morrow’s passengers will have no relief vessel.'):
-      choice==='survey'?'Your report lets Morrow sail at 06:25. West closes for the ferry from 06:37 to 06:39 UTC.':
+      choice==='survey'?'Your report lets Morrow sail at 06:25. West closes for the ferry from 06:37 to 06:39 UTC. After reporting, you can also take West Pier supplies by 06:20 UTC.':
       survey&&choice==='explore'?'Morrow will call at 06:03 UTC. Volunteer in Orders or continue free patrol.':
       survey?'Without a weather report, Morrow will stay at Linden Roads.':
       choice==='recovery'?`After recovery, West Pier is ${pierSite.x-recorderSite.x} m east. Allow ${estimate.pier.minutes} min at ${estimate.speed} kn plus turning and acceleration. Take supplies by ${utc(pierSite.due)} UTC. Deliver for one West Pier assist.`:

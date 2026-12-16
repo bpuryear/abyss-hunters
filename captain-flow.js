@@ -39,11 +39,11 @@ export function campaignHint({career,loss,ended,inPort,replay}){
   // with the assignment so the route warning never hides what is aboard.
   const {pickup}=state.battle.career
   const resolved=pickup&&(pickup.at!=null||state.time>=pickup.due)
-  if(state.battle.career.suppliesAt)summary[2]='Recorder + supplies aboard'
+  if(state.battle.career.suppliesAt)summary[2]=career.mission==='survey'?'Report sent · Supplies aboard':'Recorder + supplies aboard'
   else if(resolved)summary[2]=pickup.maxSpeed?(pickup.at?'Weather recorder aboard':'Recorder signal lost'):(career.mission==='explore'?pickup.cargo:status)+(pickup.at!=null?' aboard':' · Transfer missed')
   if(task===state.goal.name+' closed')watch.push('Closed')
   else if(task.startsWith(status+' · '))summary[2]=task
-  else if(!resolved&&task!==status)watch.push(task)
+  else if(!resolved&&task!==status&&task!==summary[2])watch.push(task)
   if(!deadline.startsWith('Return via '))watch.push(deadline)
   const notice=statementNotice(state)
   if(notice)watch.push(notice)
@@ -192,6 +192,7 @@ export function captainFlow(show,launch,button,home){
       first.responder==='Lark'?'Lark cancelled its supply run to cover the ferry. Cargo awaits pickup at West Pier.':'Lark is due to cover Morrow at 06:15 UTC. West Pier will need a replacement pickup.'
     const delivery=second&&(second.volunteeredAt?
       (second.reportedAt?'Free patrol assist · Weather report sent to Morrow.':'Free patrol · No weather report sent.'):
+      captain.mission==='survey'&&second.suppliesAt?'Weather report sent to Morrow. West Pier supplies delivered. One assignment and one West Pier assist credited.':
       captain.mission==='survey'?(second.reportedAt?'Weather report sent to Morrow.':'No weather report sent.'):
       collectedFreePier(captain)?'Pier supplies delivered. One free patrol assist credited.':
       second.suppliesAt?'Weather recorder and pier supplies delivered. One assignment and one West Pier assist credited.':

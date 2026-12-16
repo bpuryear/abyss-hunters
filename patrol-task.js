@@ -160,7 +160,8 @@ export function patrolTask(s,objective='',command,projection){
     b.career?.morrowWindow&&b.career.survey?.at&&s.time<westEnd&&
       'West closed '+utc(westStart)+'–'+utc(westEnd)+' UTC · Morrow',
     career&&statementNotice(s),
-    b.career?.suppliesAt&&'Return to Faslane to deliver both cargoes and earn the West Pier assist.',
+    b.career?.suppliesAt&&(b.career.survey?'Survey credited. Deliver supplies to Faslane for one West Pier assist.':
+      'Return to Faslane to deliver both cargoes and earn the West Pier assist.'),
     career&&'Traffic resets exit holds.',
     ...routes, offer&&(career?'Optional 90 s exit booking before '+utc(offer.until,offer.until%60!==0)+' UTC':'Booking closes '+clock(offer.until)),
     s.repairing&&(b.repairResume?'16 kn queued':'Stay stopped after repair'),
