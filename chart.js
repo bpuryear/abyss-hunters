@@ -384,17 +384,30 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
         members.slice(i+1).some(u=>Math.hypot(u.x-v.x,u.y-v.y)*scale<42)))
       const tint='#7ed8df'
       if(grouped&&!paired&&!draft?.goal){
-        const splitAt=s.battle.convoy.splitAt
-        const split=Number.isFinite(splitAt)&&splitAt<=s.time
+        // Puffin starts a separate schedule at check-in, even if Fjord
+        // waited for Bergen. This remains true during both berth stops.
+        const {splitAt,shuttle}=s.battle.convoy
+        const released=Number.isFinite(shuttle?.alongside)&&shuttle.alongside<=s.time
+        const split=released||(Number.isFinite(splitAt)&&splitAt<=s.time)
         // A close pair must not pull the independent ship back to a false
         // centroid. Use true positions and keep each caption selectable.
-        if(layout&&split){
+        if(split&&(layout||mini)){
+          const compact=[]
+          const tug=members.find(v=>v.kind==='tug')
+          const apart=released&&tug&&members.every(v=>v===tug||Math.hypot(v.x-tug.x,v.y-tug.y)*scale>14)
           for(const v of members){
             const a=X(v.x),b=Y(v.y)
             const color=v===current?cream:v.job==='Port hold'?gold:tint
             const hit={id:v.id,x:a,y:b,radius:7}
             hits.push(hit)
             reserve(a,b,8)
+            if(mini){
+              circle(a,b,v===current?4:3,'#07181b',color)
+              if(v===current||(!current&&apart&&v===tug)){
+                compact.push({x:a,y:b,lines:[[v.name.toUpperCase(),small]],color,gap:12,start:5,hit})
+              }
+              continue
+            }
             c.save()
             c.translate(a,b)
             c.rotate(v.heading*Math.PI/180)
@@ -404,9 +417,14 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
             const text=v.name.toUpperCase()+' · '+job
             const lines=[[text,small]]
             if(v===current&&!savedChart)lines.push([independent?'Chart focus':'Camera',small,cream])
+            // Prefer the side away from the plotted exit leg at this row.
+            const along=(b-y)/(gy-y)
+            const side=!mark&&along>=0&&along<=1
+              ?(a<x+along*(gx-x)?-1:1):(v.id==='G3'?1:-1)
             note(v===current?2:3,a,b,text,small,color,{hit,lines,required:true,
-              start:7,gap:25,outlineLeader:true,side:v.id==='G3'?1:-1})
+              start:7,gap:25,outlineLeader:true,side})
           }
+          if(compact.length)paintLabels(c,compact,blocks,w,h)
           return
         }
         const center=members.reduce((p,v)=>({x:p.x+v.x/members.length,y:p.y+v.y/members.length}),{x:0,y:0})

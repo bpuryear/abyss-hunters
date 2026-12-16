@@ -1,0 +1,60 @@
+{
+  "before": true,
+  "browser": "156.0.8078.79",
+  "sha256": "f6ef389e5bc80b0ea0fcc78988821a19370af89abb716dada81a2a77f7a8f0e9",
+  "fixture": "[103,5,3380,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],2946622495]",
+  "runs": [
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "start": {
+        "clock": "56:20 / 120:00",
+        "paused": true,
+        "orders": [
+          36,
+          0,
+          38
+        ]
+      },
+      "labels": [
+        {
+          "text": "CONVOY · 3",
+          "x": 495.27586284683605,
+          "y": 193.42574412745262,
+          "hit": true
+        }
+      ],
+      "selected": "G1",
+      "details": "Fjord · Cargo liner\n9.75 km from Sable\nNorth berth · Finished 34:08\nPilot · 11:00 (no cutoff) · Stayed with Bergen at 02:00\n11:04 · Fjord stayed with Bergen. Exit waits unchanged.\nEast 210 s · West 12 s\nThrough water\n027°\n0.0 kn\nOver ground\n—\n0.0 kn\nCurrent to\n000°\n0.7 kn"
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "start": {
+        "clock": "56:20 / 120:00",
+        "paused": true,
+        "orders": [
+          36,
+          0,
+          38
+        ]
+      },
+      "labels": [
+        {
+          "text": "CONVOY · 3",
+          "x": 626.8628993724859,
+          "y": 246.07607081755373,
+          "hit": true
+        }
+      ],
+      "selected": "G1",
+      "details": "Fjord · Cargo liner\n9.75 km from Sable\nNorth berth · Finished 34:08\nPilot · 11:00 (no cutoff) · Stayed with Bergen at 02:00\n11:04 · Fjord stayed with Bergen. Exit waits unchanged.\nEast 210 s · West 12 s\nThrough water\n027°\n0.0 kn\nOver ground\n—\n0.0 kn\nCurrent to\n000°\n0.7 kn"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
