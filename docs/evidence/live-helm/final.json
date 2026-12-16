@@ -1,0 +1,1332 @@
+{
+  "baseline": false,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "3099f2021925fd0097611a807135795aea75b2fd047878c48b01fcb1563caf12",
+  "method": "8 px grid, overlays temporarily hit-testable. Latin and numeric DOM tokens by visible center. Canvas content and CSS-generated text excluded. Exposed sea is a hit-test proxy, not pixel opacity.",
+  "stages": {
+    "open": {
+      "clock": "00:06",
+      "paused": true,
+      "rate": "1",
+      "readings": [
+        {
+          "id": "heading",
+          "actual": "036°",
+          "box": {
+            "left": 28,
+            "top": 633.796875,
+            "right": 88,
+            "bottom": 660.1875
+          },
+          "pending": "",
+          "value": 36
+        },
+        {
+          "id": "speed",
+          "actual": "9 kn",
+          "box": {
+            "left": 162.328125,
+            "top": 633.796875,
+            "right": 211.921875,
+            "bottom": 660.1875
+          },
+          "pending": "",
+          "value": 9
+        },
+        {
+          "id": "depth",
+          "actual": "38 m",
+          "box": {
+            "left": 295.65625,
+            "top": 633.796875,
+            "right": 354.6875,
+            "bottom": 660.1875
+          },
+          "pending": "",
+          "value": 38
+        }
+      ],
+      "orders": [
+        36,
+        9,
+        38
+      ],
+      "editors": [],
+      "collisions": [],
+      "focus": "chart",
+      "ring": true,
+      "direction": "View 273° W",
+      "visible": false,
+      "hold": "false",
+      "inset": false,
+      "ribbon": false
+    },
+    "heading-arrow": {
+      "clock": "00:06",
+      "paused": true,
+      "rate": "1",
+      "readings": [
+        {
+          "id": "heading",
+          "actual": "036°",
+          "box": {
+            "left": 28,
+            "top": 633.796875,
+            "right": 88,
+            "bottom": 660.1875
+          },
+          "pending": "Order 037°",
+          "value": 37
+        },
+        {
+          "id": "speed",
+          "actual": "9 kn",
+          "box": {
+            "left": 162.328125,
+            "top": 633.796875,
+            "right": 211.921875,
+            "bottom": 660.1875
+          },
+          "pending": "",
+          "value": 9
+        },
+        {
+          "id": "depth",
+          "actual": "38 m",
+          "box": {
+            "left": 295.65625,
+            "top": 633.796875,
+            "right": 354.6875,
+            "bottom": 660.1875
+          },
+          "pending": "",
+          "value": 38
+        }
+      ],
+      "orders": [
+        37,
+        9,
+        38
+      ],
+      "editors": [
+        "headingControls"
+      ],
+      "collisions": [],
+      "focus": "heading",
+      "ring": true,
+      "direction": "View 273° W",
+      "visible": false,
+      "hold": "false",
+      "inset": false,
+      "ribbon": false
+    },
+    "heading-pointer": {
+      "clock": "00:06",
+      "paused": true,
+      "rate": "1",
+      "readings": [
+        {
+          "id": "heading",
+          "actual": "036°",
+          "box": {
+            "left": 28,
+            "top": 633.796875,
+            "right": 88,
+            "bottom": 660.1875
+          },
+          "pending": "Order 215°",
+          "value": 215
+        },
+        {
+          "id": "speed",
+          "actual": "9 kn",
+          "box": {
+            "left": 162.328125,
+            "top": 633.796875,
+            "right": 211.921875,
+            "bottom": 660.1875
+          },
+          "pending": "",
+          "value": 9
+        },
+        {
+          "id": "depth",
+          "actual": "38 m",
+          "box": {
+            "left": 295.65625,
+            "top": 633.796875,
+            "right": 354.6875,
+            "bottom": 660.1875
+          },
+          "pending": "",
+          "value": 38
+        }
+      ],
+      "orders": [
+        215,
+        9,
+        38
+      ],
+      "editors": [
+        "headingControls"
+      ],
+      "collisions": [],
+      "focus": "heading",
+      "ring": true,
+      "direction": "View 273° W",
+      "visible": false,
+      "hold": "false",
+      "inset": false,
+      "ribbon": false
+    },
+    "heading-closed": {
+      "clock": "00:06",
+      "paused": true,
+      "rate": "1",
+      "readings": [
+        {
+          "id": "heading",
+          "actual": "036°",
+          "box": {
+            "left": 28,
+            "top": 633.796875,
+            "right": 88,
+            "bottom": 660.1875
+          },
+          "pending": "Order 215°",
+          "value": 215
+        },
+        {
+          "id": "speed",
+          "actual": "9 kn",
+          "box": {
+            "left": 162.328125,
+            "top": 633.796875,
+            "right": 211.921875,
+            "bottom": 660.1875
+          },
+          "pending": "",
+          "value": 9
+        },
+        {
+          "id": "depth",
+          "actual": "38 m",
+          "box": {
+            "left": 295.65625,
+            "top": 633.796875,
+            "right": 354.6875,
+            "bottom": 660.1875
+          },
+          "pending": "",
+          "value": 38
+        }
+      ],
+      "orders": [
+        215,
+        9,
+        38
+      ],
+      "editors": [],
+      "collisions": [],
+      "focus": "heading",
+      "ring": true,
+      "direction": "View 273° W",
+      "visible": false,
+      "hold": "false",
+      "inset": false,
+      "ribbon": false
+    },
+    "speed-arrow": {
+      "clock": "00:06",
+      "paused": true,
+      "rate": "1",
+      "readings": [
+        {
+          "id": "heading",
+          "actual": "036°",
+          "box": {
+            "left": 28,
+            "top": 633.796875,
+            "right": 88,
+            "bottom": 660.1875
+          },
+          "pending": "Order 215°",
+          "value": 215
+        },
+        {
+          "id": "speed",
+          "actual": "9 kn",
+          "box": {
+            "left": 162.328125,
+            "top": 633.796875,
+            "right": 211.921875,
+            "bottom": 660.1875
+          },
+          "pending": "Order 10 kn",
+          "value": 10
+        },
+        {
+          "id": "depth",
+          "actual": "38 m",
+          "box": {
+            "left": 295.65625,
+            "top": 633.796875,
+            "right": 354.6875,
+            "bottom": 660.1875
+          },
+          "pending": "",
+          "value": 38
+        }
+      ],
+      "orders": [
+        215,
+        10,
+        38
+      ],
+      "editors": [
+        "speedControls"
+      ],
+      "collisions": [],
+      "focus": "speed",
+      "ring": true,
+      "direction": "View 273° W",
+      "visible": false,
+      "hold": "false",
+      "inset": false,
+      "ribbon": false
+    },
+    "speed-pointer": {
+      "clock": "00:06",
+      "paused": true,
+      "rate": "1",
+      "readings": [
+        {
+          "id": "heading",
+          "actual": "036°",
+          "box": {
+            "left": 28,
+            "top": 633.796875,
+            "right": 88,
+            "bottom": 660.1875
+          },
+          "pending": "Order 215°",
+          "value": 215
+        },
+        {
+          "id": "speed",
+          "actual": "9 kn",
+          "box": {
+            "left": 162.328125,
+            "top": 633.796875,
+            "right": 211.921875,
+            "bottom": 660.1875
+          },
+          "pending": "Order 17 kn",
+          "value": 17
+        },
+        {
+          "id": "depth",
+          "actual": "38 m",
+          "box": {
+            "left": 295.65625,
+            "top": 633.796875,
+            "right": 354.6875,
+            "bottom": 660.1875
+          },
+          "pending": "",
+          "value": 38
+        }
+      ],
+      "orders": [
+        215,
+        17,
+        38
+      ],
+      "editors": [
+        "speedControls"
+      ],
+      "collisions": [],
+      "focus": "speed",
+      "ring": true,
+      "direction": "View 273° W",
+      "visible": false,
+      "hold": "false",
+      "inset": false,
+      "ribbon": false
+    },
+    "speed-closed": {
+      "clock": "00:06",
+      "paused": true,
+      "rate": "1",
+      "readings": [
+        {
+          "id": "heading",
+          "actual": "036°",
+          "box": {
+            "left": 28,
+            "top": 633.796875,
+            "right": 88,
+            "bottom": 660.1875
+          },
+          "pending": "Order 215°",
+          "value": 215
+        },
+        {
+          "id": "speed",
+          "actual": "9 kn",
+          "box": {
+            "left": 162.328125,
+            "top": 633.796875,
+            "right": 211.921875,
+            "bottom": 660.1875
+          },
+          "pending": "Order 17 kn",
+          "value": 17
+        },
+        {
+          "id": "depth",
+          "actual": "38 m",
+          "box": {
+            "left": 295.65625,
+            "top": 633.796875,
+            "right": 354.6875,
+            "bottom": 660.1875
+          },
+          "pending": "",
+          "value": 38
+        }
+      ],
+      "orders": [
+        215,
+        17,
+        38
+      ],
+      "editors": [],
+      "collisions": [],
+      "focus": "speed",
+      "ring": true,
+      "direction": "View 273° W",
+      "visible": false,
+      "hold": "false",
+      "inset": false,
+      "ribbon": false
+    },
+    "depth-arrow": {
+      "clock": "00:06",
+      "paused": true,
+      "rate": "1",
+      "readings": [
+        {
+          "id": "heading",
+          "actual": "036°",
+          "box": {
+            "left": 28,
+            "top": 633.796875,
+            "right": 88,
+            "bottom": 660.1875
+          },
+          "pending": "Order 215°",
+          "value": 215
+        },
+        {
+          "id": "speed",
+          "actual": "9 kn",
+          "box": {
+            "left": 162.328125,
+            "top": 633.796875,
+            "right": 211.921875,
+            "bottom": 660.1875
+          },
+          "pending": "Order 17 kn",
+          "value": 17
+        },
+        {
+          "id": "depth",
+          "actual": "38 m",
+          "box": {
+            "left": 295.65625,
+            "top": 633.796875,
+            "right": 354.6875,
+            "bottom": 660.1875
+          },
+          "pending": "Order 39 m",
+          "value": 39
+        }
+      ],
+      "orders": [
+        215,
+        17,
+        39
+      ],
+      "editors": [
+        "depthControls"
+      ],
+      "collisions": [],
+      "focus": "depth",
+      "ring": true,
+      "direction": "View 273° W",
+      "visible": false,
+      "hold": "false",
+      "inset": false,
+      "ribbon": false
+    },
+    "depth-pointer": {
+      "clock": "00:06",
+      "paused": true,
+      "rate": "1",
+      "readings": [
+        {
+          "id": "heading",
+          "actual": "036°",
+          "box": {
+            "left": 28,
+            "top": 633.796875,
+            "right": 88,
+            "bottom": 660.1875
+          },
+          "pending": "Order 215°",
+          "value": 215
+        },
+        {
+          "id": "speed",
+          "actual": "9 kn",
+          "box": {
+            "left": 162.328125,
+            "top": 633.796875,
+            "right": 211.921875,
+            "bottom": 660.1875
+          },
+          "pending": "Order 17 kn",
+          "value": 17
+        },
+        {
+          "id": "depth",
+          "actual": "38 m",
+          "box": {
+            "left": 295.65625,
+            "top": 633.796875,
+            "right": 354.6875,
+            "bottom": 660.1875
+          },
+          "pending": "Order 132 m",
+          "value": 132
+        }
+      ],
+      "orders": [
+        215,
+        17,
+        132
+      ],
+      "editors": [
+        "depthControls"
+      ],
+      "collisions": [],
+      "focus": "depth",
+      "ring": true,
+      "direction": "View 273° W",
+      "visible": false,
+      "hold": "false",
+      "inset": false,
+      "ribbon": false
+    },
+    "depth-closed": {
+      "clock": "00:06",
+      "paused": true,
+      "rate": "1",
+      "readings": [
+        {
+          "id": "heading",
+          "actual": "036°",
+          "box": {
+            "left": 28,
+            "top": 633.796875,
+            "right": 88,
+            "bottom": 660.1875
+          },
+          "pending": "Order 215°",
+          "value": 215
+        },
+        {
+          "id": "speed",
+          "actual": "9 kn",
+          "box": {
+            "left": 162.328125,
+            "top": 633.796875,
+            "right": 211.921875,
+            "bottom": 660.1875
+          },
+          "pending": "Order 17 kn",
+          "value": 17
+        },
+        {
+          "id": "depth",
+          "actual": "38 m",
+          "box": {
+            "left": 295.65625,
+            "top": 633.796875,
+            "right": 354.6875,
+            "bottom": 660.1875
+          },
+          "pending": "Order 132 m",
+          "value": 132
+        }
+      ],
+      "orders": [
+        215,
+        17,
+        132
+      ],
+      "editors": [],
+      "collisions": [],
+      "focus": "depth",
+      "ring": true,
+      "direction": "View 273° W",
+      "visible": false,
+      "hold": "false",
+      "inset": false,
+      "ribbon": false
+    },
+    "stations": {
+      "clock": "00:06",
+      "paused": true,
+      "rate": "1",
+      "readings": [
+        {
+          "id": "heading",
+          "actual": "036°",
+          "box": {
+            "left": 28,
+            "top": 633.796875,
+            "right": 88,
+            "bottom": 660.1875
+          },
+          "pending": "Order 215°",
+          "value": 215
+        },
+        {
+          "id": "speed",
+          "actual": "9 kn",
+          "box": {
+            "left": 162.328125,
+            "top": 633.796875,
+            "right": 211.921875,
+            "bottom": 660.1875
+          },
+          "pending": "Order 17 kn",
+          "value": 17
+        },
+        {
+          "id": "depth",
+          "actual": "38 m",
+          "box": {
+            "left": 295.65625,
+            "top": 633.796875,
+            "right": 354.6875,
+            "bottom": 660.1875
+          },
+          "pending": "Order 132 m",
+          "value": 132
+        }
+      ],
+      "orders": [
+        215,
+        17,
+        132
+      ],
+      "editors": [],
+      "collisions": [],
+      "focus": "deskClose",
+      "ring": false,
+      "direction": "View 273° W",
+      "visible": false,
+      "hold": "false",
+      "inset": false,
+      "ribbon": false
+    },
+    "pending": {
+      "clock": "00:06",
+      "paused": true,
+      "rate": "1",
+      "readings": [
+        {
+          "id": "heading",
+          "actual": "036°",
+          "box": {
+            "left": 28,
+            "top": 633.796875,
+            "right": 88,
+            "bottom": 660.1875
+          },
+          "pending": "Order 215°",
+          "value": 215
+        },
+        {
+          "id": "speed",
+          "actual": "9 kn",
+          "box": {
+            "left": 162.328125,
+            "top": 633.796875,
+            "right": 211.921875,
+            "bottom": 660.1875
+          },
+          "pending": "Order 17 kn",
+          "value": 17
+        },
+        {
+          "id": "depth",
+          "actual": "38 m",
+          "box": {
+            "left": 295.65625,
+            "top": 633.796875,
+            "right": 354.6875,
+            "bottom": 660.1875
+          },
+          "pending": "Order 132 m",
+          "value": 132
+        }
+      ],
+      "orders": [
+        215,
+        17,
+        132
+      ],
+      "editors": [],
+      "collisions": [],
+      "focus": "stationsToggle",
+      "ring": true,
+      "direction": "View 273° W",
+      "visible": false,
+      "hold": "false",
+      "inset": false,
+      "ribbon": false
+    },
+    "orbit": {
+      "clock": "00:06",
+      "paused": true,
+      "rate": "1",
+      "readings": [
+        {
+          "id": "heading",
+          "actual": "036°",
+          "box": {
+            "left": 28,
+            "top": 633.796875,
+            "right": 88,
+            "bottom": 660.1875
+          },
+          "pending": "Order 215°",
+          "value": 215
+        },
+        {
+          "id": "speed",
+          "actual": "9 kn",
+          "box": {
+            "left": 162.328125,
+            "top": 633.796875,
+            "right": 211.921875,
+            "bottom": 660.1875
+          },
+          "pending": "Order 17 kn",
+          "value": 17
+        },
+        {
+          "id": "depth",
+          "actual": "38 m",
+          "box": {
+            "left": 295.65625,
+            "top": 633.796875,
+            "right": 354.6875,
+            "bottom": 660.1875
+          },
+          "pending": "Order 132 m",
+          "value": 132
+        }
+      ],
+      "orders": [
+        215,
+        17,
+        132
+      ],
+      "editors": [],
+      "collisions": [],
+      "focus": "BODY",
+      "ring": false,
+      "direction": "View 351° N",
+      "visible": true,
+      "hold": "false",
+      "inset": false,
+      "ribbon": false
+    },
+    "held": {
+      "clock": "00:06",
+      "paused": true,
+      "rate": "1",
+      "readings": [
+        {
+          "id": "heading",
+          "actual": "036°",
+          "box": {
+            "left": 28,
+            "top": 633.796875,
+            "right": 88,
+            "bottom": 660.1875
+          },
+          "pending": "Order 215°",
+          "value": 215
+        },
+        {
+          "id": "speed",
+          "actual": "9 kn",
+          "box": {
+            "left": 162.328125,
+            "top": 633.796875,
+            "right": 211.921875,
+            "bottom": 660.1875
+          },
+          "pending": "Order 17 kn",
+          "value": 17
+        },
+        {
+          "id": "depth",
+          "actual": "38 m",
+          "box": {
+            "left": 295.65625,
+            "top": 633.796875,
+            "right": 354.6875,
+            "bottom": 660.1875
+          },
+          "pending": "Order 132 m",
+          "value": 132
+        }
+      ],
+      "orders": [
+        215,
+        17,
+        132
+      ],
+      "editors": [],
+      "collisions": [],
+      "focus": "BODY",
+      "ring": false,
+      "direction": "View 352° N",
+      "visible": true,
+      "hold": "true",
+      "inset": false,
+      "ribbon": false
+    },
+    "released": {
+      "clock": "00:06",
+      "paused": true,
+      "rate": "1",
+      "readings": [
+        {
+          "id": "heading",
+          "actual": "036°",
+          "box": {
+            "left": 28,
+            "top": 633.796875,
+            "right": 88,
+            "bottom": 660.1875
+          },
+          "pending": "Order 215°",
+          "value": 215
+        },
+        {
+          "id": "speed",
+          "actual": "9 kn",
+          "box": {
+            "left": 162.328125,
+            "top": 633.796875,
+            "right": 211.921875,
+            "bottom": 660.1875
+          },
+          "pending": "Order 17 kn",
+          "value": 17
+        },
+        {
+          "id": "depth",
+          "actual": "38 m",
+          "box": {
+            "left": 295.65625,
+            "top": 633.796875,
+            "right": 354.6875,
+            "bottom": 660.1875
+          },
+          "pending": "Order 132 m",
+          "value": 132
+        }
+      ],
+      "orders": [
+        215,
+        17,
+        132
+      ],
+      "editors": [],
+      "collisions": [],
+      "focus": "BODY",
+      "ring": false,
+      "direction": "View 352° N",
+      "visible": false,
+      "hold": "false",
+      "inset": false,
+      "ribbon": false
+    },
+    "fixed": {
+      "clock": "00:06",
+      "paused": true,
+      "rate": "1",
+      "readings": [
+        {
+          "id": "heading",
+          "actual": "036°",
+          "box": {
+            "left": 28,
+            "top": 633.796875,
+            "right": 88,
+            "bottom": 660.1875
+          },
+          "pending": "Order 215°",
+          "value": 215
+        },
+        {
+          "id": "speed",
+          "actual": "9 kn",
+          "box": {
+            "left": 162.328125,
+            "top": 633.796875,
+            "right": 211.921875,
+            "bottom": 660.1875
+          },
+          "pending": "Order 17 kn",
+          "value": 17
+        },
+        {
+          "id": "depth",
+          "actual": "38 m",
+          "box": {
+            "left": 295.65625,
+            "top": 633.796875,
+            "right": 354.6875,
+            "bottom": 660.1875
+          },
+          "pending": "Order 132 m",
+          "value": 132
+        }
+      ],
+      "orders": [
+        215,
+        17,
+        132
+      ],
+      "editors": [],
+      "collisions": [],
+      "focus": "BODY",
+      "ring": false,
+      "direction": "View 351° N",
+      "visible": true,
+      "hold": "false",
+      "inset": false,
+      "ribbon": false
+    },
+    "reset": {
+      "clock": "00:06",
+      "paused": true,
+      "rate": "1",
+      "readings": [
+        {
+          "id": "heading",
+          "actual": "036°",
+          "box": {
+            "left": 28,
+            "top": 633.796875,
+            "right": 88,
+            "bottom": 660.1875
+          },
+          "pending": "Order 215°",
+          "value": 215
+        },
+        {
+          "id": "speed",
+          "actual": "9 kn",
+          "box": {
+            "left": 162.328125,
+            "top": 633.796875,
+            "right": 211.921875,
+            "bottom": 660.1875
+          },
+          "pending": "Order 17 kn",
+          "value": 17
+        },
+        {
+          "id": "depth",
+          "actual": "38 m",
+          "box": {
+            "left": 295.65625,
+            "top": 633.796875,
+            "right": 354.6875,
+            "bottom": 660.1875
+          },
+          "pending": "Order 132 m",
+          "value": 132
+        }
+      ],
+      "orders": [
+        215,
+        17,
+        132
+      ],
+      "editors": [],
+      "collisions": [],
+      "focus": "stationsToggle",
+      "ring": false,
+      "direction": "View 273° W",
+      "visible": false,
+      "hold": "false",
+      "inset": false,
+      "ribbon": false
+    },
+    "wide": {
+      "clock": "00:06",
+      "paused": true,
+      "rate": "1",
+      "readings": [
+        {
+          "id": "heading",
+          "actual": "036°",
+          "box": {
+            "left": 28,
+            "top": 633.796875,
+            "right": 88,
+            "bottom": 660.1875
+          },
+          "pending": "Order 215°",
+          "value": 215
+        },
+        {
+          "id": "speed",
+          "actual": "9 kn",
+          "box": {
+            "left": 162.328125,
+            "top": 633.796875,
+            "right": 211.921875,
+            "bottom": 660.1875
+          },
+          "pending": "Order 17 kn",
+          "value": 17
+        },
+        {
+          "id": "depth",
+          "actual": "38 m",
+          "box": {
+            "left": 295.65625,
+            "top": 633.796875,
+            "right": 354.6875,
+            "bottom": 660.1875
+          },
+          "pending": "Order 132 m",
+          "value": 132
+        }
+      ],
+      "orders": [
+        215,
+        17,
+        132
+      ],
+      "editors": [
+        "speedControls"
+      ],
+      "collisions": [],
+      "focus": "speed",
+      "ring": false,
+      "direction": "View 272° W",
+      "visible": true,
+      "hold": "true",
+      "inset": true,
+      "ribbon": false
+    },
+    "chart": {
+      "clock": "00:06",
+      "paused": true,
+      "rate": "1",
+      "readings": [
+        {
+          "id": "heading",
+          "actual": "036°",
+          "box": {
+            "left": 28,
+            "top": 633.796875,
+            "right": 88,
+            "bottom": 660.1875
+          },
+          "pending": "Order 215°",
+          "value": 215
+        },
+        {
+          "id": "speed",
+          "actual": "9 kn",
+          "box": {
+            "left": 162.328125,
+            "top": 633.796875,
+            "right": 211.921875,
+            "bottom": 660.1875
+          },
+          "pending": "Order 17 kn",
+          "value": 17
+        },
+        {
+          "id": "depth",
+          "actual": "38 m",
+          "box": {
+            "left": 295.65625,
+            "top": 633.796875,
+            "right": 354.6875,
+            "bottom": 660.1875
+          },
+          "pending": "Order 132 m",
+          "value": 132
+        }
+      ],
+      "orders": [
+        215,
+        17,
+        132
+      ],
+      "editors": [],
+      "collisions": [],
+      "focus": "stationsToggle",
+      "ring": true,
+      "direction": "View 273° W",
+      "visible": false,
+      "hold": "false",
+      "inset": true,
+      "ribbon": false
+    },
+    "back": {
+      "clock": "00:06",
+      "paused": true,
+      "rate": "1",
+      "readings": [
+        {
+          "id": "heading",
+          "actual": "036°",
+          "box": {
+            "left": 28,
+            "top": 633.796875,
+            "right": 88,
+            "bottom": 660.1875
+          },
+          "pending": "Order 215°",
+          "value": 215
+        },
+        {
+          "id": "speed",
+          "actual": "9 kn",
+          "box": {
+            "left": 162.328125,
+            "top": 633.796875,
+            "right": 211.921875,
+            "bottom": 660.1875
+          },
+          "pending": "Order 17 kn",
+          "value": 17
+        },
+        {
+          "id": "depth",
+          "actual": "38 m",
+          "box": {
+            "left": 295.65625,
+            "top": 633.796875,
+            "right": 354.6875,
+            "bottom": 660.1875
+          },
+          "pending": "Order 132 m",
+          "value": 132
+        }
+      ],
+      "orders": [
+        215,
+        17,
+        132
+      ],
+      "editors": [],
+      "collisions": [],
+      "focus": "stationsToggle",
+      "ring": true,
+      "direction": "View 273° W",
+      "visible": false,
+      "hold": "false",
+      "inset": false,
+      "ribbon": false
+    }
+  },
+  "errors": [],
+  "losses": [],
+  "live": {
+    "clock": "00:05",
+    "paused": false,
+    "rate": "1",
+    "readings": [
+      {
+        "id": "heading",
+        "actual": "036°",
+        "box": {
+          "left": 28,
+          "top": 633.796875,
+          "right": 88,
+          "bottom": 660.1875
+        },
+        "pending": "",
+        "value": 36
+      },
+      {
+        "id": "speed",
+        "actual": "9 kn",
+        "box": {
+          "left": 162.328125,
+          "top": 633.796875,
+          "right": 211.921875,
+          "bottom": 660.1875
+        },
+        "pending": "",
+        "value": 9
+      },
+      {
+        "id": "depth",
+        "actual": "38 m",
+        "box": {
+          "left": 295.65625,
+          "top": 633.796875,
+          "right": 354.6875,
+          "bottom": 660.1875
+        },
+        "pending": "",
+        "value": 38
+      }
+    ],
+    "orders": [
+      36,
+      9,
+      38
+    ],
+    "editors": [],
+    "collisions": [],
+    "focus": "chart",
+    "ring": false,
+    "direction": "View 273° W",
+    "visible": false,
+    "hold": "false",
+    "inset": false,
+    "ribbon": false
+  },
+  "density": {
+    "total": 14400,
+    "hits": {
+      "sea": 13278,
+      "patrolTaskNow": 51,
+      "DIV": 106,
+      "BUTTON": 801,
+      "STRONG": 45,
+      "clock": 30,
+      "svg": 4,
+      "SPAN": 30,
+      "stationsToggle": 55
+    },
+    "seaPercent": 92.20833333333333,
+    "controls": [
+      "patrolTaskNow",
+      "stationsToggle",
+      "chart",
+      "watchHistory",
+      "pause",
+      "rate",
+      "heading",
+      "speed",
+      "depth"
+    ],
+    "words": [
+      "Hunt",
+      "Petrel",
+      "Patrol",
+      "ends",
+      "Stations",
+      "Chart",
+      "Watch",
+      "[K]",
+      "Heading",
+      "Speed",
+      "kn",
+      "Depth",
+      "m"
+    ],
+    "numbers": [
+      "22:00",
+      "00:06",
+      "1×",
+      "036°",
+      "9",
+      "38"
+    ]
+  },
+  "resumed": {
+    "clock": "00:09",
+    "paused": false,
+    "rate": "1",
+    "readings": [
+      {
+        "id": "heading",
+        "actual": "038°",
+        "box": {
+          "left": 28,
+          "top": 633.796875,
+          "right": 88.03125,
+          "bottom": 660.1875
+        },
+        "pending": "Order 215°",
+        "value": 215
+      },
+      {
+        "id": "speed",
+        "actual": "10.5 kn",
+        "box": {
+          "left": 162.328125,
+          "top": 633.796875,
+          "right": 246.140625,
+          "bottom": 660.1875
+        },
+        "pending": "Order 17 kn",
+        "value": 17
+      },
+      {
+        "id": "depth",
+        "actual": "41 m",
+        "box": {
+          "left": 295.65625,
+          "top": 633.796875,
+          "right": 350.671875,
+          "bottom": 660.1875
+        },
+        "pending": "Order 132 m",
+        "value": 132
+      }
+    ],
+    "orders": [
+      215,
+      17,
+      132
+    ],
+    "editors": [],
+    "collisions": [],
+    "focus": "stationsToggle",
+    "ring": true,
+    "direction": "View 273° W",
+    "visible": false,
+    "hold": "false",
+    "inset": false,
+    "ribbon": false
+  },
+  "passed": true
+}

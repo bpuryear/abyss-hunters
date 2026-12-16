@@ -971,10 +971,17 @@ $('moreDetails').onclick=()=>{
 $('seaTab').onclick=()=>{conditions=usingPatrolLayout()?!conditions:true;refresh()}
 $('ordersTab').onclick=()=>{conditions=false;refresh()}
 $('bridgeDamage').onclick=()=>act('damage').click()
+function cameraCue(label){
+  const watch=$('watch')
+  if(label)watch.dataset.camera=label
+  else delete watch.dataset.camera
+  watch.classList.remove('orbiting')
+}
 function holdView(on){
   const button=act('holdView')
   if((button.getAttribute('aria-pressed')==='true')===on)return
   render.holdView(on)
+  cameraCue(on?'Held':null)
   button.setAttribute('aria-pressed',String(on))
   button.textContent=on?'Release view':'Hold view'
   button.title=on?'Turn with Sable again (Shift+G)':'Follow Sable without turning the view. Drag to change direction (Shift+G)'
@@ -1055,6 +1062,7 @@ function bridgeLayout(compactReturn){
   $('bridgeTabs').hidden=!available
   const ownView=game.classList.contains('patrolShell')&&external&&!focusId&&!formation
   const pin=(active||ownView)&&!shot&&!inWake()
+  act('resetView').hidden=!ownView||!pin
   act('pinCamera').hidden=!pin
   act('holdView').hidden=!pin
   if(!pin){
@@ -1788,9 +1796,13 @@ function photoAngle(){
 }
 $('orbit').onchange=photoAngle
 for(const event of ['pointermove','wheel'])$('sea').addEventListener(event,e=>{
-  if(!photo&&(event==='wheel'||e.buttons))manualCamera()
+  if(!photo&&(event==='wheel'||e.buttons)){
+    manualCamera()
+    if(event==='pointermove'&&e.currentTarget.hasPointerCapture(e.pointerId))$('watch').classList.add('orbiting')
+  }
   if(photo&&(event==='wheel'||e.buttons))$('orbit').value='free'
 })
+$('sea').addEventListener('lostpointercapture',()=>$('watch').classList.remove('orbiting'))
 function seaViewport(){
   if($('game').classList.contains('bridge'))return {sidebar:0,chart:0,free:$('sea').clientWidth,height:$('sea').clientHeight}
   const right=$('battle').offsetWidth
@@ -2330,6 +2342,16 @@ const actions={
   },
   incidentReport:()=>inspectGroup(incidentMember()),
   inspectConvoy:()=>observeMember(incidentMember()),
+  resetView:()=>{
+    if(act('resetView').hidden)return
+    manualCamera()
+    holdView(false)
+    act('common').setAttribute('aria-pressed','false')
+    render.common(false)
+    render.cut()
+    desk.close()
+    refresh()
+  },
   holdView:()=>{
     if(!act('holdView').hidden)holdView(act('holdView').getAttribute('aria-pressed')!=='true')
   },
@@ -2672,6 +2694,7 @@ const actions={
         if(request!==seaRequest)return
         render=ocean.createOcean($('sea'))
         render.onPin=held=>{
+          cameraCue(held?'Fixed':null)
           const button=act('pinCamera')
           button.setAttribute('aria-pressed',String(held))
           button.textContent=held?'Follow Sable':'Fix camera'

@@ -10,7 +10,7 @@ export function mountDesk(game,$,act){
     Systems:['#hull','#bilge','pump','repair','.thermal','#helmColumn','#helmCurrent','#groundTrack','#weather'],
     Contacts:['#surveyStations','#unitList','#cameras','#groupWatch','#shipReading','convoyReport','fire'],
     Tools:['coast','local','pair','hulls','in','out','center','measure','clearMeasure','#toggleAhead','convoyReport'],
-    Camera:['#cameras','common','inset','wide','pinCamera','holdView','lockFrame','shipLabels','backFrame','cuts','photo'],
+    Camera:['#cameras','resetView','common','inset','wide','pinCamera','holdView','lockFrame','shipLabels','backFrame','cuts','photo'],
     Time:['.rates','nextEvent']
   }
   function close(focus=true){
