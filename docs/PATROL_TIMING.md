@@ -46,3 +46,16 @@ node tools/score154.mjs results/patrol-timing/external --hud
 ```
 
 Use --hardware for headed comparisons on a hardware GPU. That runs 60 seconds of warmup and 300 seconds per sample. Run the [physical M2 procedure](PERFORMANCE.md) separately with the visible HUD. Target mode rejects hidden-HUD runs. These samples cannot establish a 30 FPS floor on Apple hardware.
+
+## Bash 3.2 launcher check
+
+[Roadmap review](https://github.com/bpuryear/abyss-hunters/pull/162#issuecomment-7765612550) identified a failure before the first visible sample. The launcher at 8d4c53e expanded an empty array with nounset enabled. On Bash 3.2.57 both modes failed at line 17 with `flags[@]: unbound variable`. The array now always contains mode, view and timing arguments before the optional hidden flag is added.
+
+The [argument test](../patrol-timing.test.js) ran on GNU Bash 5.2.37 and [Apple Bash 3.2.57](https://github.com/apple-oss-distributions/bash/tree/51bf3fc6f26e9517c3a2e4bc3d208f9b39b87178/bash-3.2) compiled on Linux with Linux compatibility headers and libbsd. Both shells passed both modes. Each invocation produced eight launch commands with four hidden flags and two scoring calls. The test checks every argument including the two time budgets, capture and report paths containing spaces, and the order of both views.
+
+```sh
+node --test patrol-timing.test.js
+TIMING_BASH=/bin/bash node --test patrol-timing.test.js
+```
+
+Set TIMING_BASH to the specific Bash executable under test. A shell function records the command arguments without starting Chromium. This check supplies no new frame times. The separate target procedure still requires physical hardware.
