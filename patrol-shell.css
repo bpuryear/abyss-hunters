@@ -115,6 +115,7 @@
   & #patrolDesk header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
   & #deskBody{display:grid;gap:6px}
   & #deskBody :is(#orderDetails,#mainLane,#alternateLane){display:block;white-space:pre-line;line-height:1.45}
+  & #deskBody :is(#mainStatus,#supportStatus):not([hidden]){display:block;font-size:.88rem;font-weight:400}
   & #deskBody small,& #deskBody strong{display:block}
   & #deskBody #surveyStations>div,& #deskBody :is(#cameras,.rates){display:flex;flex-wrap:wrap}
   & #deskBody button{scroll-margin-block:5px;width:auto;min-height:36px;height:auto;font-size:.94rem;white-space:normal}

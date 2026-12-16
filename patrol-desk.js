@@ -147,7 +147,7 @@ export function mountDesk(game,$,act,onOrders){
     }else if(button===act('rate')){
       e.stopPropagation()
       open('Time',button)
-    }else if(button?.matches('[data-act=waypoint],[data-act=guide],[data-rate],[data-act=nextEvent],[data-act=measure],[data-act=clearMeasure],#toggleAhead')){
+    }else if(button?.matches('[data-act=waypoint],[data-act=direct],[data-act=guide],[data-rate],[data-act=nextEvent],[data-act=measure],[data-act=clearMeasure],#toggleAhead')){
       close()
     }else if(!desk.hidden&&!e.composedPath().includes(desk)&&button!==stations&&button!==task)close(false)
   })

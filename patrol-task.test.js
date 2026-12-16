@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {commandWatch} from './command-watch.js'
 import {manualOrders,waypointPatrol} from './helm-action.js'
 import {startEncounter} from './planner.js'
-import {decodeBattle,pilotDrill} from './single-check.js'
+import {crewDrill,decodeBattle,encodeBattle,pilotDrill} from './single-check.js'
 import {forecast,order,step} from './sim.js'
 import {patrolTask} from './patrol-task.js'
 
@@ -160,4 +160,50 @@ test('a closed West exit replaces the five-second hold with the traffic state',(
   assert.equal(view.task,'West exit closed')
   assert.match(view.orders,/Bergen in circle/)
   assert.equal(s.battle.plan.seconds,0)
+})
+
+test('Coastal drill updates W1, Direct and exit forecasts without spending paused time',()=>{
+  const s=startEncounter(1987,false,0,true,true)
+  const view=()=>patrolTask(s,'',undefined,forecast(s))
+  assert.equal(waypointPatrol(s),true)
+  assert.equal(manualOrders(s),false)
+  assert.equal(view().next,'East exit · Current course misses deadline')
+  assert.equal(order(s,'waypoint',[100,500]),true)
+  assert.match(view().next,/^Via W1 · East exit/)
+  assert.equal(s.targetSpeed,16)
+  assert.equal(order(s,'waypoint',null),true)
+  assert.match(view().next,/^East exit/)
+  assert.equal(s.battle.guided,true)
+  order(s,'guide')
+  assert.equal(s.battle.guided,false)
+  assert.equal(order(s,'divert'),true)
+  assert.equal(s.battle.guided,true)
+  assert.match(view().next,/^West exit · ETA/)
+  assert.equal(s.time,0)
+})
+
+test('Crew drill keeps blocked work and both route states across a journal restore',()=>{
+  const {state,inputs}=crewDrill()
+  const raw=encodeBattle(state,inputs)
+  for(const s of [state,decodeBattle(raw).state]){
+    assert.equal(waypointPatrol(s),true)
+    assert.equal(manualOrders(s),false)
+    const view=patrolTask(s,'',undefined,forecast(s))
+    assert.equal(view.exception,'Water 17% rising · Drive max 5 kn')
+    assert.equal(view.next,'East exit · ETA 05:10')
+    assert.match(view.orders,/East exit · Hold 12 s · Closed · 01:00 left/)
+    assert.match(view.orders,/West exit · Hold 12 s · Open/)
+    assert.match(view.orders,/Workshop blocked/)
+    assert.equal(encodeBattle(s,inputs),raw)
+  }
+})
+
+test('Crew drill prioritizes the fatal breach warning over a repeated speed limit',()=>{
+  const s=crewDrill().state
+  order(s,'support',2)
+  for(let i=0;i<16;i++)step(s)
+  const view=patrolTask(s)
+  assert.equal(view.next,'Stores in 14 s')
+  assert.equal(view.exception,'Water 25% rising · Breach fatal')
+  assert.match(view.orders,/Drive max 5 kn/)
 })

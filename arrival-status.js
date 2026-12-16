@@ -32,5 +32,6 @@ export function arrivalStatus(s,projection,onStation,offDepth){
   }
   if(s.deadline-s.time>360)return 'No entry in 6 min'
   if(!b.assigned)return 'No entry by relief'
+  if(s.single&&!b.guided)return 'Current course misses deadline'
   return b.guided?'Too late at current speed':'No entry before deadline'
 }

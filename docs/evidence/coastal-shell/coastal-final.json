@@ -1,0 +1,314 @@
+{
+  "baseline": false,
+  "sha256": "de710b80dcc3e89faef184e9f529c96fd24cd60757d58a10d45d0d574ab13e2c",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 960,
+      "height": 600,
+      "scale": 120,
+      "live": {
+        "time": "00:05",
+        "readable": true,
+        "paused": false,
+        "sea": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "task": "Hunt Petrel\nPatrol ends 05:30",
+        "next": "East exit · Current course misses deadline"
+      },
+      "paused": {
+        "time": "00:10",
+        "readable": true,
+        "paused": true,
+        "sea": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "task": "Hunt Petrel\nPatrol ends 05:30",
+        "next": "East exit · Current course misses deadline"
+      },
+      "chart": {
+        "time": "00:10",
+        "readable": true,
+        "paused": true,
+        "sea": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "task": "Hunt Petrel\nPatrol ends 05:30",
+        "next": "East exit · Current course misses deadline"
+      },
+      "routes": "Battle orders\nSable · Norwegian Sea · 1987\nClock held · 00:10 / 05:30\n\nNow · Complete the Petrel objective.\nThen · Stay inside the gold circle at East exit for 12 seconds while open.\n\nYou command Sable. Switching views keeps your orders. V changes view. Space pauses or resumes.\n\nRoutes and timing\n\nSwitch exit starts Auto helm immediately. During a hold, Compare exits pauses the clock first. Switching resets the hold.\n\nOn the chart, Add waypoint sets W1 immediately and orders at least 16 kn. Direct clears W1 and keeps Auto helm on. ETA shows projected entry at the selected exit.\n\nClick open water to steer. While paused, Enter confirms the preview and Escape cancels. Steering releases Auto helm and clears W1.\n\nTern can move to hold one return circle. An amber ring marks its approach. A red cross resets your hold. Exit times use the battle clock. The diamond marks your selected route.\n\nCamera controls\nCrew and damage\nSaving and returning\nHelm and chart controls\nBack to helm · Paused",
+      "cancel": {
+        "time": "00:10",
+        "readable": true,
+        "paused": true,
+        "sea": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "task": "Hunt Petrel\nPatrol ends 05:30",
+        "next": "East exit · Current course misses deadline"
+      },
+      "w1": {
+        "time": "00:10",
+        "readable": true,
+        "paused": true,
+        "sea": false,
+        "orders": [
+          "291",
+          "16",
+          "38"
+        ],
+        "mode": "Auto · W1",
+        "task": "Hunt Petrel\nPatrol ends 05:30",
+        "next": "Via W1 · East exit · Too late at current speed"
+      },
+      "w1-sea": {
+        "time": "00:10",
+        "readable": true,
+        "paused": true,
+        "sea": true,
+        "orders": [
+          "291",
+          "16",
+          "38"
+        ],
+        "mode": "Auto · W1",
+        "task": "Hunt Petrel\nPatrol ends 05:30",
+        "next": "Via W1 · East exit · Too late at current speed"
+      },
+      "directFocus": {
+        "desk": false,
+        "focus": "stationsToggle",
+        "visible": true
+      },
+      "direct": {
+        "time": "00:10",
+        "readable": true,
+        "paused": true,
+        "sea": false,
+        "orders": [
+          "20",
+          "16",
+          "38"
+        ],
+        "mode": "Auto · East exit",
+        "task": "Hunt Petrel\nPatrol ends 05:30",
+        "next": "East exit · ETA 03:23"
+      },
+      "Manual": {
+        "time": "00:10",
+        "readable": true,
+        "paused": true,
+        "sea": false,
+        "orders": [
+          "20",
+          "16",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "task": "Hunt Petrel\nPatrol ends 05:30",
+        "next": "East exit · ETA 03:23"
+      },
+      "Auto": {
+        "time": "00:10",
+        "readable": true,
+        "paused": true,
+        "sea": false,
+        "orders": [
+          "20",
+          "16",
+          "38"
+        ],
+        "mode": "Auto · East exit",
+        "task": "Hunt Petrel\nPatrol ends 05:30",
+        "next": "East exit · ETA 03:23"
+      },
+      "west": {
+        "time": "00:10",
+        "readable": true,
+        "paused": true,
+        "sea": false,
+        "orders": [
+          "346",
+          "16",
+          "38"
+        ],
+        "mode": "Auto · West exit",
+        "task": "Hunt Petrel\nPatrol ends 05:30",
+        "next": "West exit · ETA 03:49"
+      },
+      "storageUnchanged": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "live": {
+        "time": "00:05",
+        "readable": true,
+        "paused": false,
+        "sea": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "task": "Hunt Petrel\nPatrol ends 05:30",
+        "next": "East exit · Current course misses deadline"
+      },
+      "paused": {
+        "time": "00:12",
+        "readable": true,
+        "paused": true,
+        "sea": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "task": "Hunt Petrel\nPatrol ends 05:30",
+        "next": "East exit · Current course misses deadline"
+      },
+      "chart": {
+        "time": "00:12",
+        "readable": true,
+        "paused": true,
+        "sea": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "task": "Hunt Petrel\nPatrol ends 05:30",
+        "next": "East exit · Current course misses deadline"
+      },
+      "routes": "Battle orders\nSable · Norwegian Sea · 1987\nClock held · 00:12 / 05:30\n\nNow · Complete the Petrel objective.\nThen · Stay inside the gold circle at East exit for 12 seconds while open.\n\nYou command Sable. Switching views keeps your orders. V changes view. Space pauses or resumes.\n\nRoutes and timing\n\nSwitch exit starts Auto helm immediately. During a hold, Compare exits pauses the clock first. Switching resets the hold.\n\nOn the chart, Add waypoint sets W1 immediately and orders at least 16 kn. Direct clears W1 and keeps Auto helm on. ETA shows projected entry at the selected exit.\n\nClick open water to steer. While paused, Enter confirms the preview and Escape cancels. Steering releases Auto helm and clears W1.\n\nTern can move to hold one return circle. An amber ring marks its approach. A red cross resets your hold. Exit times use the battle clock. The diamond marks your selected route.\n\nCamera controls\nCrew and damage\nSaving and returning\nHelm and chart controls\nBack to helm · Paused",
+      "cancel": {
+        "time": "00:12",
+        "readable": true,
+        "paused": true,
+        "sea": false,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "task": "Hunt Petrel\nPatrol ends 05:30",
+        "next": "East exit · Current course misses deadline"
+      },
+      "w1": {
+        "time": "00:12",
+        "readable": true,
+        "paused": true,
+        "sea": false,
+        "orders": [
+          "289",
+          "16",
+          "38"
+        ],
+        "mode": "Auto · W1",
+        "task": "Hunt Petrel\nPatrol ends 05:30",
+        "next": "Via W1 · East exit · Too late at current speed"
+      },
+      "w1-sea": {
+        "time": "00:12",
+        "readable": true,
+        "paused": true,
+        "sea": true,
+        "orders": [
+          "289",
+          "16",
+          "38"
+        ],
+        "mode": "Auto · W1",
+        "task": "Hunt Petrel\nPatrol ends 05:30",
+        "next": "Via W1 · East exit · Too late at current speed"
+      },
+      "directFocus": {
+        "desk": false,
+        "focus": "stationsToggle",
+        "visible": true
+      },
+      "direct": {
+        "time": "00:12",
+        "readable": true,
+        "paused": true,
+        "sea": false,
+        "orders": [
+          "20",
+          "16",
+          "38"
+        ],
+        "mode": "Auto · East exit",
+        "task": "Hunt Petrel\nPatrol ends 05:30",
+        "next": "East exit · ETA 03:24"
+      },
+      "Manual": {
+        "time": "00:12",
+        "readable": true,
+        "paused": true,
+        "sea": false,
+        "orders": [
+          "20",
+          "16",
+          "38"
+        ],
+        "mode": "Manual helm",
+        "task": "Hunt Petrel\nPatrol ends 05:30",
+        "next": "East exit · ETA 03:24"
+      },
+      "Auto": {
+        "time": "00:12",
+        "readable": true,
+        "paused": true,
+        "sea": false,
+        "orders": [
+          "20",
+          "16",
+          "38"
+        ],
+        "mode": "Auto · East exit",
+        "task": "Hunt Petrel\nPatrol ends 05:30",
+        "next": "East exit · ETA 03:24"
+      },
+      "west": {
+        "time": "00:12",
+        "readable": true,
+        "paused": true,
+        "sea": false,
+        "orders": [
+          "346",
+          "16",
+          "38"
+        ],
+        "mode": "Auto · West exit",
+        "task": "Hunt Petrel\nPatrol ends 05:30",
+        "next": "West exit · ETA 03:50"
+      },
+      "storageUnchanged": true
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "passed": true
+}

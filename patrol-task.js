@@ -6,7 +6,7 @@ import {roster} from './breakwater.js'
 import {inside} from './battle.js'
 import {unlocked} from './withdrawal.js'
 import {speedLimit} from './speed-limit.js'
-import {waterReadout} from './integrity.js'
+import {breachRisk,waterReadout} from './integrity.js'
 import {supportState,workrooms} from './support.js'
 import {exitOffer} from './return-pilot.js'
 import {laneReadout} from './watch-line.js'
@@ -86,6 +86,7 @@ export function patrolTask(s,objective='',command,projection){
   const restrictions=[
     b.pressure?.grounded?'Grounded':s.damage,
     water.urgent&&(water.trend==='Holding'?'Leak contained':'Water '+water.level+' '+water.trend.toLowerCase()),
+    waypoints&&!b.bluewater&&breachRisk(b.own)&&'Breach fatal',
     b.own.trim&&'Depth locked', b.own.helm&&'Slow turns',
     s.repairing?join([b.own.drive&&'Drive limited','Repair '+s.repairing+' s']):
       limit.cause&&join([limit.cause+' max '+limit.max+' kn',patch&&patch+' s']),
@@ -100,11 +101,11 @@ export function patrolTask(s,objective='',command,projection){
   const leg=waypoints&&projection?join([b.waypoint&&(b.waypoint.stop?'Brake at W1':'Via W1'),
     s.goal.name,arrivalStatus(s,projection,inside(s),false)]):''
   // The drill's return hold is already listed alongside the selected exit.
-  const crossing=waypoints&&!b.kelda145
+  const drill=waypoints&&!b.kelda145
   const orders=[
-    crossing?join([task,leg]):[objective||task,leg].filter(Boolean).join('\n'),
+    drill?join([task,leg]):[objective||task,leg].filter(Boolean).join('\n'),
     command&&join([command.title,command.text]),
-    join([assignment,patrol]), crossing?join(restrictions):restrictions.join('\n'),
+    join([assignment,patrol]), drill?join(restrictions):restrictions.join('\n'),
     ...routes, offer&&'Booking closes '+clock(offer.until),
     s.repairing&&(b.repairResume?'16 kn queued':'Stay stopped after repair'),
     expired&&'Returning via either exit gives no assignment credit.',
