@@ -19,14 +19,24 @@ export function submergedWash(scene,history){
       uniform vec4 path[9];
       uniform vec2 axis[9];
       uniform float clock,firstAge,duration,heightPx,beam,surface;
-      varying vec2 tint;
+      varying vec3 tint;
       void main(){
         float age=mod(position.x*8.+clock,8.);
+        // Avoid projecting large, transparent sprites during startup, on a
+        // stop or after their last visible frame. Keep the history intact.
+        gl_Position=vec4(2.,2.,2.,1.);
+        gl_PointSize=1.;
+        tint=vec3(0.);
+        if(age<=0.||age>=min(duration,6.8))return;
         float sampleAt=age<firstAge ? age/max(firstAge,.00001) : 1.+age-firstAge;
         int k=int(min(7.,floor(sampleAt)));
         float f=clamp(sampleAt-float(k),0.,1.);
         vec4 source=mix(path[k],path[k+1],f);
+        if(source.w<=0.)return;
         vec2 aft=mix(axis[k],axis[k+1],f);
+
+        // Keep the rolling motion in chart space. The viewing angle affects
+        // light, never particle positions.
         float seed=position.y*6.283185;
         float swirl=seed+2.3*log(1.+age*2.)+.4*sin(seed*4.+age);
         float width=beam*(.14+.07*age)*sqrt(position.z);
@@ -35,8 +45,9 @@ export function submergedWash(scene,history){
         p.xz+=vec2(aft.y,-aft.x)*width*cos(swirl);
         p.y+=width*sin(swirl)*.83+.17*age;
         vec4 view=viewMatrix*vec4(p,1.);
-        gl_Position=projectionMatrix*view;
         float range=length(view.xyz);
+        if(range<=.8||range>=260.||p.y>=surface||view.z>=0.)return;
+        gl_Position=projectionMatrix*view;
         float fade=(1.-smoothstep(115.,260.,range))*smoothstep(0.,2.,surface-p.y);
         // An aft orbit can pass through older releases. Fade before near
         // clipping and bound the sprite relative to the active resolution.
@@ -48,14 +59,24 @@ export function submergedWash(scene,history){
         float px=.5*projectionMatrix[1][1]*size*heightPx/max(1.,-view.z);
         gl_PointSize=clamp(px,2.,max(2.,heightPx*.09));
         float cover=min(1.,px/gl_PointSize);
-        tint=vec2(speck,fade*source.w*mix(.080,.54,speck)*cover*cover);
+        // At a distance the thin side view loses contact with the hull.
+        // Increase contrast only for young, under-resolved wisps. A camera
+        // looking down the trail already sees many layers of particles.
+        float alignment=abs(dot((cameraPosition-p).xz,aft))/range;
+        float fresh=1.-smoothstep(.28,3.7,age);
+        float side=1.-smoothstep(.34,.72,alignment);
+        float light=fresh*side*smoothstep(60.,115.,range);
+        float opacity=mix(.08+.062*light,.54+.26*light,speck);
+        tint=vec3(speck,fade*source.w*opacity*cover*cover,light);
       }`,
     fragmentShader:`
-      varying vec2 tint;
+      varying vec3 tint;
       void main(){
         vec2 v=2.*gl_PointCoord-1.;
         float a=max(0.,1.-dot(v,v));
-        gl_FragColor=vec4(mix(vec3(.22,.48,.56),vec3(.64,.86,.89),tint.x),tint.y*a*a);
+        vec3 water=mix(vec3(.22,.48,.56),vec3(.34,.63,.68),tint.z);
+        vec3 hue=mix(water,vec3(.64,.86,.89),tint.x);
+        gl_FragColor=vec4(hue,tint.y*a*a);
       }`
   })
   const cloud=new T.Points(geometry,material)
@@ -95,7 +116,9 @@ export function submergedWash(scene,history){
       path[i].copy(path[count])
       axis[i].copy(axis[count])
     }
-    uniforms.clock.value=now
+    // Wrap before uploading to the float uniform so long sessions retain
+    // sub-frame precision. History and its timestamps remain absolute.
+    uniforms.clock.value=now%8
     uniforms.heightPx.value=height
     uniforms.beam.value=hull?.beam??10
     uniforms.surface.value=s.depth+2.3
