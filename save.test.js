@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {create,step,nextPatrol} from './sim.js'
-import {savePatrol,loadPatrol,decodeDock} from './save.js'
+import {savePatrol,loadPatrol,decodeDock,patrolSnapshot,unchangedPatrol} from './save.js'
 
 function storage() {
   const data = new Map()
@@ -143,4 +143,27 @@ test('the ferry timetable can extend past the player clock for a synthetic early
   assert.ok(s.operation.gates[1].by>s.deadline)
   assert.ok(savePatrol(s,db))
   assert.deepEqual(loadPatrol(db).state,s)
+})
+
+test('patrol preview checks both original slots even when recovering a backup',()=>{
+  const db=storage(), state=create()
+  const empty=patrolSnapshot(db)
+  assert.ok(unchangedPatrol(empty,db))
+  assert.ok(savePatrol(state,db))
+  assert.equal(unchangedPatrol(empty,db),false)
+  step(state)
+  assert.ok(savePatrol(state,db))
+  db.setItem('abyss.1','damaged')
+  const backup=patrolSnapshot(db)
+  assert.ok(backup.recovered)
+  assert.equal(backup.state.time,0)
+  assert.ok(unchangedPatrol(backup,db))
+  db.setItem('abyss.1','different damage')
+  assert.equal(unchangedPatrol(backup,db),false)
+  const reviewed=patrolSnapshot(db)
+  db.setItem('abyss.1.backup',JSON.stringify(state))
+  assert.equal(unchangedPatrol(reviewed,db),false)
+  const denied={getItem(){throw new Error('denied')}}
+  assert.ok(patrolSnapshot(denied).unavailable)
+  assert.equal(unchangedPatrol(reviewed,denied),false)
 })

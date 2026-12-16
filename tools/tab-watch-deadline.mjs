@@ -84,6 +84,7 @@ try{
   await advance('21:59')
   if(await page.isVisible('#stationsToggle'))await page.click('#stationsToggle')
   await action('menu').click()
+  if(await action('saveLoad').isVisible())await action('saveLoad').click()
   await action('saveBattle').click()
   await action('replaceBattle').click()
   await page.getByText('Battle saved',{exact:true}).waitFor()

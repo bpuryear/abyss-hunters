@@ -37,6 +37,7 @@ try{
     assert.equal(run.paused,paused)
     if(!paused)await page.keyboard.press('Space')
     await page.keyboard.press('Escape')
+    if(await page.isVisible('#panel [data-act=saveLoad]'))await page.click('#panel [data-act=saveLoad]')
     await page.click('#panel [data-act=saveBattle]')
     await page.waitForFunction(()=>localStorage.getItem('abyss.single.1')!==null)
     const raw=await page.evaluate(()=>localStorage.getItem('abyss.single.1'))

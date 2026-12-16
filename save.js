@@ -167,6 +167,29 @@ export function loadPatrol(storage) {
   return {state:null, recovered:false}
 }
 
+// Compare the two original strings, including a damaged primary when the
+// player is offered a backup. Read both before allowing a destructive action.
+export function patrolSnapshot(storage) {
+  try {
+    storage ??= globalThis.localStorage
+    const current = storage.getItem(primary), prior = storage.getItem(backup)
+    const slot = loadPatrol({getItem:key => key === primary ? current : prior})
+    return {...slot, current, prior}
+  } catch {
+    return {unavailable:true}
+  }
+}
+
+export function unchangedPatrol(expected, storage) {
+  try {
+    storage ??= globalThis.localStorage
+    return !expected.unavailable && storage.getItem(primary) === expected.current &&
+      storage.getItem(backup) === expected.prior
+  } catch {
+    return false
+  }
+}
+
 export function savePatrol(state, storage) {
   try {
     storage ??= globalThis.localStorage

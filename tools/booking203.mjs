@@ -129,6 +129,7 @@ async function check(seed,busy=false){
     assert.match(await p.innerText('#clock'),clock)
     if(await p.isVisible('#stationsToggle'))await p.click('#stationsToggle')
     await p.click('[data-act=menu]:visible')
+    if(await p.isVisible('#panel [data-act=saveLoad]'))await p.click('#panel [data-act=saveLoad]')
     await p.click('[data-act=saveBattle]')
     await p.click('[data-act=replaceBattle]')
     await p.locator('#panel[open] h2').filter({hasText:'Battle saved'}).waitFor()
