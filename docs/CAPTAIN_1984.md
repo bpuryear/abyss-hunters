@@ -724,3 +724,21 @@ After the 06:40 broadcast on 19 June, [Continue](evidence/reid-accord/1440-sea-1
 At 1× and 32×, each branch recorded one Reykjavík ceasefire. Reopening the review after reload preserved the text and save bytes. Reproduce with `npm run build && npm run offline && RECOVERY=1 OUT=/tmp/reid-end node tools/captain-ending.mjs`. Chromium used a controlled clock at 1440×900 with 120% UI and 1920×1080 with 100% UI.
 
 An independent Astra reader identified the time, cargo and delivery condition from the laptop captures. They found the routes dense and were unsure whether 12 seconds meant the full hold or time remaining. Human comprehension remains untested. [Compare exits still shows the nominal 24-hour limit](https://github.com/bpuryear/abyss-hunters/issues/300).
+
+### Lark’s distance in Orders
+
+[Issue #5](https://github.com/bpuryear/abyss-hunters/issues/5#issuecomment-7787666480) asks whether the player can tell why a transfer ends. Orders now shows distance to Lark, rounded up so that even a fraction beyond 400 m reads outside the circle. The readout disappears after collection or when the deadline passes.
+
+On Mackenzie’s 9 kn Linden Roads patrol, Tab focused **Take island mail** while time ran at 32×. Two branches differed by one simulation tick.
+
+| Time on 19 June | Orders | Result |
+| --- | --- | --- |
+| [06:10:08](evidence/lark-orders/1440-decline-focused.jpg) | 397 m away | Enter accepted mail. Delivery earned one additional free patrol assist. |
+| [06:10:09](evidence/lark-orders/1440-decline-stale.jpg) | 402 m away | Focus moved to the reason. Enter had no effect. The 06:15 UTC deadline remained visible. |
+| [06:15:01](evidence/lark-orders/1920-decline-expired.jpg) | Mail closed | The second branch showed no pickup or distance. |
+
+[Keyboard runs](evidence/lark-orders/report.json) used offline Chromium at 1440×900 with 120% UI and 1920×1080 with 100% UI. Both choices preserved the departure save until port at 06:21:07. Reproduce with `npm run build && npm run offline && OUT=/tmp/lark-focus node tools/free-mail.mjs --focus`. The controlled browser clock tests input handling at the boundary. It cannot measure a player’s reaction time.
+
+Two independent Astra readers saw the separation on the [prior build](evidence/lark-orders/before.json) and the first distance revision respectively. Both were uncertain whether they could return. The focused message now explicitly invites a return while the offer is open. A fresh reader proposed turning back but was unsure how to collect once alongside. The overlapping chart markers and unprompted human discovery remain open with Roadmap.
+
+The four recorded runs matched #301 after removing the two text changes. To compare, use the offline build from 8db2c83 with `BUILD=/path/to/Abyss.html OUT=/tmp/lark-prior node tools/free-mail.mjs --focus --baseline`. In a separate simulation test, a 180° turn at 06:10:09 brought Mackenzie back into range at 06:12:11. The mail stayed aboard Lark until explicitly accepted. Run `node --test captain-mail.test.js` to repeat the turn and check the inclusive deadline.

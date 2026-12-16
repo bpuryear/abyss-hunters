@@ -1283,7 +1283,7 @@ function patrolShell(active,objective,inlineDamage,commandLine,projection){
     else updateCell(surveyStatus,volunteer.dataset.act==='takeSupplies'?
       (offered?'Supplies available · Tab to collect':optionalSupplies(s)?'Outside transfer circle · Recorder aboard':'Pier closed · Recorder aboard'):
       volunteer.dataset.act==='takeMail'?
-      (offered?'Mail available · Tab to collect':optionalMail(s)?'Outside transfer circle · Free patrol continues':'Mail closed · Free patrol continues'):
+      (offered?'Mail available · Tab to collect':optionalMail(s)?'Outside 400 m · Return within range before mail closes':'Mail closed · Free patrol continues'):
       offered?'Survey available · Tab to volunteer':
       surveyWindowOpen(s)?'Survey out of reach · Free patrol continues':'Survey closed · Free patrol continues')
     if(lostOffer)surveyStatus.focus()
