@@ -29,3 +29,29 @@ OUT=/tmp/sections node tools/settings-sections.mjs
 OUT=/tmp/chart node tools/chart-keys.mjs
 OUT=/tmp/helm node tools/shell-input.mjs --keyboard-only
 ```
+
+## Holding Escape during a shortcut conflict
+
+[Issue #102](https://github.com/bpuryear/abyss-hunters/issues/102) · [Before on bd3134f](evidence/escape-repeat/before.json) · [After](evidence/escape-repeat/after.json)
+
+Open Settings → Controls. Change view from V to K, already used by Watch. Hold Escape while the swap is pending. The first keydown discards the proposal and restores focus to Change view with V selected. Further keydowns from the same press leave Settings open. From a live patrol, release and press Escape once to return to Pause. A separate press resumes play.
+
+| Held Escape in Chromium | Previous | Revised |
+| --- | --- | --- |
+| Title settings | [Closed Settings](evidence/escape-repeat/title-before.jpg) | [Change view focused](evidence/escape-repeat/title.jpg) |
+| Patrol settings at 03:25 | [Resumed to 03:27](evidence/escape-repeat/patrol-before.jpg) | [Still 03:25](evidence/escape-repeat/patrol.jpg) |
+
+The 960×600 replay started with a 03:24 journal and advanced one second before opening Pause. It sent four repeats and advanced browser time by two seconds. The binding, manual journal and helm orders stayed unchanged. Chromium delivered a non-cancelable dialog cancel on the old path. Suppressing repeats alone left a separate problem on the next fresh press.
+
+An [independent first pass](evidence/escape-repeat/first-pass.json) also resumed live play while backing out of Leave after Save / Load. Nested pause pages now handle Escape before native cancellation. In the [live Quick replay](evidence/escape-repeat/live.json), six repeats per hold left the clock at 00:04 through Settings, Save / Load and [Leave](evidence/escape-repeat/quit-hold.jpg). A fresh press from Pause resumed to 00:06. These checks use Linux Chromium with browser-generated keyboard repeats. Physical keyboards, native select popups on other platforms and Mac accessibility remain unverified.
+
+```sh
+BUILD=/tmp/bd3134f.html OUT=results/escape-before node tools/escape-repeat.mjs --baseline
+npm run build && npm run offline
+OUT=results/escape-after node tools/escape-repeat.mjs
+node tools/remap-keys.mjs
+node tools/watch-search.mjs
+node tools/pause-recovery.mjs
+node tools/pause-patrol.mjs
+node tools/settings-sections.mjs
+```

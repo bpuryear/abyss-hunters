@@ -222,8 +222,6 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
       e.preventDefault()
       search.focus()
       search.select()
-    }else if(e.key==='Escape'&&e.repeat){
-      e.preventDefault()
     }else if(e.key==='Escape'&&search.value){
       e.preventDefault()
       search.value=''

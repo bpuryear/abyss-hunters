@@ -3260,6 +3260,31 @@ document.onclick=e=>{
   sound??=createSound();sound.cue('click')
   if(Object.hasOwn(actions,a))actions[a]();else{map.adjust(a);refresh()}
 }
+// One press can back out of a nested choice. Its repeats must not reach
+// the parent screen or trigger the dialog's native cancel and resume play.
+panel.addEventListener('keydown',e=>{
+  if(e.key!=='Escape'||e.isComposing)return
+  if(e.repeat){
+    e.preventDefault()
+    e.stopPropagation()
+  }else if(!e.defaultPrevented)backWithinPause(e)
+},true)
+// Chromium can make successive native dialog cancels non-cancelable.
+// Handle nested screens before that default action can resume the patrol.
+function backWithinPause(e){
+  if(saving){e.preventDefault();return true}
+  if($('keyConflict')&&!$('keyConflict').hidden){
+    e.preventDefault()
+    $('cancelKeys').click()
+    return true
+  }
+  if(s&&!s.result&&panel.querySelector('[data-act=menu]')){
+    e.preventDefault()
+    actions.menu()
+    return true
+  }
+  return false
+}
 panel.oncancel=e=>{
   const review=panel.querySelector('#singleReview[open]')
   if(review){
@@ -3270,17 +3295,7 @@ panel.oncancel=e=>{
   }
   const keep=panel.querySelector('[data-keep-board]')
   if(keep){e.preventDefault();keep.click();return}
-  if(saving){e.preventDefault();return}
-  if($('keyConflict')&&!$('keyConflict').hidden){
-    e.preventDefault()
-    $('cancelKeys').click()
-    return
-  }
-  if(s&&!s.result&&panel.querySelector('[data-act=menu]')){
-    e.preventDefault()
-    actions.menu()
-    return
-  }
+  if(backWithinPause(e))return
   if(s?.result||!settleSheet()||returnFromCrew())e.preventDefault()
 }
 document.onkeydown=e=>{
