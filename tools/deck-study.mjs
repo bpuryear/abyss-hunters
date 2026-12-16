@@ -109,7 +109,10 @@ try{
     }
     if(process.env.FILM){
       views.length=0
-      for(let i=0;i<72;i++)views.push([i,55+i,24-i*.24,3+i/24])
+      for(let i=0;i<72;i++){
+        if(process.env.DETAIL)views.push([i,58+i*.9,32-i*.25,3+i/24,23,[8.7,16.3,40.5]])
+        else views.push([i,55+i,24-i*.24,3+i/24])
+      }
     }
     for(const [pose,yaw,pitch,t=3,range,detail] of views){
       const {data,...frame}=await page.evaluate(args=>window.shoot(args),{yaw,pitch,t,range,detail})

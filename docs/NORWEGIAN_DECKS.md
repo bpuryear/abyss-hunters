@@ -1,0 +1,60 @@
+# Norwegian Sea · naval decks
+
+[Scale issue #3](https://github.com/bpuryear/abyss-hunters/issues/3) · [Fleet handoff #100](https://github.com/bpuryear/abyss-hunters/pull/100) · [Cold Waters composition study](COLD_VISUALS.md)
+
+The 1987 carrier and escort now use original exteriors. Both keep the register length, contact and save data. The helicopter, tractor and tool cart are parked scenery on the carrier. No new contacts, aircraft behavior, weapon systems or station controls are included. Other periods still use the existing builder. The changes to the shared ocean loop, pennant and Blender utility are identical to those in #100.
+
+## Player test
+
+Open the scenario setup, choose Coastal drill, enter 4, tab out and begin. Pause with Space. Select Invincible and Krivak I from the observation roster. Check the deck ends against the water, the negative space through the tower, the bridge against the sky and the separation between the two silhouettes. The observed headings were 326° and 313°. The default observer renders the carrier about 640 pixels wide and the escort about 360 pixels wide at 1440 × 900.
+
+| Roster slot | Earlier | Revised | Matched exterior | Gameplay result |
+| --- | --- | --- | --- | --- |
+| Invincible · P5 · 210 m | [Observer](evidence/norwegian-decks/patrol/invincible-prior.jpg) | [Observer](evidence/norwegian-decks/patrol/invincible.jpg) | [Before](evidence/norwegian-decks/prior/P5-quarter.jpg) and [after](evidence/norwegian-decks/final/P5-quarter.jpg) | The ramp flows into the bow. A larger island with two glazed wings, exhaust casings, gallery structure and a parked rescue aircraft replaces the small box atop a flat deck. |
+| Krivak I · C06 · 123 m | [Observer](evidence/norwegian-decks/patrol/krivak-i-prior.jpg) | [Observer](evidence/norwegian-decks/patrol/krivak-i.jpg) | [Before](evidence/norwegian-decks/prior/C06-beam.jpg) and [after](evidence/norwegian-decks/final/C06-beam.jpg) | The angled bridge, open lattice, raised bow, raked funnel and low service deck give the escort a distinct profile. |
+
+[Side comparison at a shared scale](evidence/norwegian-decks/scale.jpg) · [Rescue helicopter](evidence/norwegian-decks/detail/P5-rescue.jpg) · [Tractor and cart](evidence/norwegian-decks/detail/P5-tractor.jpg) · [Island](evidence/norwegian-decks/detail/P5-gallery.jpg)
+
+## Art review and losses
+
+Two independent internal reviewers compared coded A/B pairs at five poses per ship. Both chose B for P5 and A for C06. They used the reference study and the prior surface view as context. These are agent judgments of original game captures. No human preference or head-to-head result against another game was measured.
+
+- **P5**. Adding paint to the old slab would have left the open bow gap. The first replacement raised the ramp, but the dark triangular underside still looked hollow. Raised shoulders and a lighter underside closed that gap. Broader yellow circles read better at low angles. Narrow white lines still break up, and the gray hull side looks flat in the observer.
+- **C06**. The old model retained a better bow rise in the first comparison. Restored the rise with a curved bulwark, raised the diagonal lines clear of the funnel and muted the brightest small fittings. Fine cables fade against the water. The shaded bow rail is hard to see. Shared paint shading now reduces the repetitive plate grid on the new hulls only.
+- **Parked rescue aircraft**. Folded blades, cabin glazing, the orange band and small wheels establish scale. The first contact shadow looked polygonal. A tapered color gradient softens the edge. The current wheel shadows are light, and the aircraft is static.
+- **Tow tractor and cart**. Reviewers could distinguish both at close zoom. The cart largely disappears in the normal observer. The ochre hood chips look triangular up close. A tight camera also exposed a floating island pane. Shortening the window row removed it, confirmed by an independent close check.
+- **Export**. The Blender round trip exposed duplicate internal tier faces. Removed the overlapping caps. Final positions and paint matched, with maximum normal component error below 0.00035. The two pennants passed 98 samples at 24 Hz. The Blender files use tiled UVs and editable vertex paint. The deck vehicles are separate source functions baked into the same game draw.
+
+## Cost
+
+| Ship | Earlier triangles | Near | Distant | Attribute bytes |
+| --- | ---: | ---: | ---: | ---: |
+| P5 | 10,624 | 14,117 | 10,329 | 1,524,636 |
+| C06 | 3,740 | 10,014 | 6,566 | 1,081,512 |
+
+Each ship uses one hull mesh. All ten matched views held at the same three or four total scene draws as before. Below 1.15 projected pixels per metre, fine rods and cloth retire together. The [range check](evidence/norwegian-decks/range/report.json) moves 850 → 1,000 → 850 m at a fixed time. Submitted scene triangles fell by 3,788 and 3,448, then returned to the original counts. This saves submission work and keeps the full vertex buffers. The escort remains much heavier than its predecessor. GPU time, distant shimmer during free play, crowded scenes and Mac performance remain unverified.
+
+## Reproduction
+
+Use Chromium and Blender 4.3.2 with the repository dependencies. CHROME overrides the browser path. Metres, +X starboard, −Z bow and +Y up in Three.js and GLB. Blender uses +Y bow and +Z up.
+
+```sh
+npm test -- --test-concurrency=3
+npm run build && npm run offline
+node tools/standalone.js
+OUT=/tmp/patrol node tools/deck-patrol.mjs
+OUT=/tmp/helm WIDTH=1440 HEIGHT=900 node tools/sea164.mjs
+BASE=ed406f1 OUT=/tmp/prior node tools/deck-study.mjs --before
+PAIR=/tmp/prior OUT=/tmp/final node tools/deck-study.mjs
+RANGE=1 OUT=/tmp/range node tools/deck-study.mjs
+DETAIL=1 OUT=/tmp/inspection node tools/deck-study.mjs
+FILM=1 OUT=/tmp/orbit node tools/deck-study.mjs
+DETAIL=1 FILM=1 OUT=/tmp/apron node tools/deck-study.mjs
+node tools/deck-export.mjs /tmp/naval-models
+```
+
+At 8d02233 on ed406f1, 1,302 tests passed. The production build, offline build, standalone check, [helm](evidence/norwegian-decks/patrol/helm.json) and two observer selections passed. A separate local combined tree with #100 at 7361977 passed 29 targeted tests and all six observer selections. No changes to main are implied.
+
+The [baseline](evidence/norwegian-decks/prior/report.json) captured e83cc2d. Its historical builder and ocean renderer were unchanged at ed406f1. The [paired run](evidence/norwegian-decks/final/report.json) checked the same public track, lens, distance of 1.04 lengths, time, orientation and viewport. The [inspection tool](evidence/norwegian-decks/detail/report.json) additionally translates and aims the camera at a local point on the rolled ship. These close shots assess art only. The normal UI route uses the unmodified spectator camera. Capture hashes describe the originals before compression for review. [Geometry and export record](evidence/norwegian-decks/export.jsonl).
+
+This covers surface scale in #3. The broader player-camera and handling questions remain open.

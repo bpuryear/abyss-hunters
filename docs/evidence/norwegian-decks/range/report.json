@@ -1,0 +1,209 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "base": null,
+  "browser": "156.0.8078.79",
+  "historical": "d6875077cc97466d0997c31bbd4c7c4cbb9e401b9a39bab4c1f9ba986aff4633",
+  "frames": [
+    {
+      "file": "P5-close.jpg",
+      "id": "P5",
+      "pose": "close",
+      "yaw": 90,
+      "pitch": 6,
+      "t": 3,
+      "eye": [
+        845.3436110630323,
+        88.84919377750556,
+        0
+      ],
+      "distance": 850,
+      "rotation": [
+        -0.03589311000674825,
+        0.7036910402390876,
+        0.03563925537215447,
+        0.7087033568551744
+      ],
+      "fov": 46,
+      "calls": 4,
+      "triangles": 203911,
+      "points": 0,
+      "lines": 0,
+      "name": "Invincible",
+      "length": 210,
+      "beam": 28,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0,
+      "originalSha256": "a5f43332b66e41376ad594dbe78ed9a1e84363abba34671eb7e7b50b15a01eb5"
+    },
+    {
+      "file": "P5-distant.jpg",
+      "id": "P5",
+      "pose": "distant",
+      "yaw": 90,
+      "pitch": 6,
+      "t": 3,
+      "eye": [
+        994.5218953682731,
+        104.52846326765355,
+        1.1368683772161603e-13
+      ],
+      "distance": 999.9999999999998,
+      "rotation": [
+        -0.036060975210568676,
+        0.7040587563756452,
+        0.03584407381780669,
+        0.7083191907676837
+      ],
+      "fov": 46,
+      "calls": 4,
+      "triangles": 200123,
+      "points": 0,
+      "lines": 0,
+      "name": "Invincible",
+      "length": 210,
+      "beam": 28,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0,
+      "originalSha256": "755befc62632afee4ade4784ca7fd39b306de0235f8fcd9ac9bfe134c6c3be93"
+    },
+    {
+      "file": "P5-return.jpg",
+      "id": "P5",
+      "pose": "return",
+      "yaw": 90,
+      "pitch": 6,
+      "t": 3,
+      "eye": [
+        845.3436110630323,
+        88.84919377750556,
+        0
+      ],
+      "distance": 850,
+      "rotation": [
+        -0.03589311000674825,
+        0.7036910402390876,
+        0.03563925537215447,
+        0.7087033568551744
+      ],
+      "fov": 46,
+      "calls": 4,
+      "triangles": 203911,
+      "points": 0,
+      "lines": 0,
+      "name": "Invincible",
+      "length": 210,
+      "beam": 28,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0,
+      "originalSha256": "a5f43332b66e41376ad594dbe78ed9a1e84363abba34671eb7e7b50b15a01eb5"
+    },
+    {
+      "file": "C06-close.jpg",
+      "id": "C06",
+      "pose": "close",
+      "yaw": 90,
+      "pitch": 6,
+      "t": 3,
+      "eye": [
+        845.3436110630323,
+        88.84919377750556,
+        0
+      ],
+      "distance": 850,
+      "rotation": [
+        -0.03589311000674825,
+        0.7036910402390876,
+        0.03563925537215447,
+        0.7087033568551744
+      ],
+      "fov": 46,
+      "calls": 4,
+      "triangles": 199808,
+      "points": 0,
+      "lines": 0,
+      "name": "Krivak I",
+      "length": 123,
+      "beam": 14,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0,
+      "originalSha256": "3aa4e0b35987b2852f56383c78b62a9107155ab07f084488dc8bd07af7bfff6f"
+    },
+    {
+      "file": "C06-distant.jpg",
+      "id": "C06",
+      "pose": "distant",
+      "yaw": 90,
+      "pitch": 6,
+      "t": 3,
+      "eye": [
+        994.5218953682732,
+        104.52846326765358,
+        1.1368683772161603e-13
+      ],
+      "distance": 999.9999999999999,
+      "rotation": [
+        -0.036060975210568676,
+        0.7040587563756452,
+        0.03584407381780669,
+        0.7083191907676837
+      ],
+      "fov": 46,
+      "calls": 4,
+      "triangles": 196360,
+      "points": 0,
+      "lines": 0,
+      "name": "Krivak I",
+      "length": 123,
+      "beam": 14,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0,
+      "originalSha256": "fecdeb1334444d29578a1371ade9c550ffdb9257114a0f75b017f48f589a5256"
+    },
+    {
+      "file": "C06-return.jpg",
+      "id": "C06",
+      "pose": "return",
+      "yaw": 90,
+      "pitch": 6,
+      "t": 3,
+      "eye": [
+        845.3436110630323,
+        88.84919377750556,
+        0
+      ],
+      "distance": 850,
+      "rotation": [
+        -0.03589311000674825,
+        0.7036910402390876,
+        0.03563925537215447,
+        0.7087033568551744
+      ],
+      "fov": 46,
+      "calls": 4,
+      "triangles": 199808,
+      "points": 0,
+      "lines": 0,
+      "name": "Krivak I",
+      "length": 123,
+      "beam": 14,
+      "depth": 0,
+      "speed": 11,
+      "heading": 36,
+      "glError": 0,
+      "originalSha256": "3aa4e0b35987b2852f56383c78b62a9107155ab07f084488dc8bd07af7bfff6f"
+    }
+  ]
+}
