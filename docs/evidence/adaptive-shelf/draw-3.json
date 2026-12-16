@@ -1,0 +1,212 @@
+{
+  "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "bed": "gebco26-2-0",
+  "width": 640,
+  "height": 400,
+  "warmup": 3,
+  "samples": 12,
+  "rows": [
+    {
+      "name": "canopy",
+      "fast": {
+        "instances": 0,
+        "ms": [
+          19.9,
+          17.4,
+          19.3,
+          19,
+          20.4,
+          28.7,
+          20,
+          33.8,
+          17.6,
+          20.9,
+          36.4,
+          17.6
+        ],
+        "calls": 1,
+        "triangles": 18432,
+        "median": 19.95,
+        "max": 36.4
+      },
+      "adaptive": {
+        "instances": 8,
+        "ms": [
+          22.9,
+          47.1,
+          33.1,
+          22.1,
+          35.6,
+          25.9,
+          41.5,
+          19.1,
+          23.3,
+          28.3,
+          19,
+          19.5
+        ],
+        "calls": 3,
+        "triangles": 21207,
+        "median": 24.6,
+        "max": 47.1
+      },
+      "full": {
+        "instances": 23,
+        "ms": [
+          68.4,
+          29.8,
+          25.7,
+          25.3,
+          33.2,
+          24.9,
+          22.4,
+          21.2,
+          21.3,
+          21.2,
+          21.8,
+          21.7
+        ],
+        "calls": 5,
+        "triangles": 24322,
+        "median": 23.65,
+        "max": 68.4
+      }
+    },
+    {
+      "name": "fronds",
+      "fast": {
+        "instances": 0,
+        "ms": [
+          16.2,
+          17,
+          17.1,
+          16.5,
+          17.1,
+          16.8,
+          16,
+          28,
+          27.4,
+          21.5,
+          17.9,
+          32.8
+        ],
+        "calls": 1,
+        "triangles": 18432,
+        "median": 17.1,
+        "max": 32.8
+      },
+      "adaptive": {
+        "instances": 4,
+        "ms": [
+          17.3,
+          18.3,
+          37,
+          17.8,
+          18.7,
+          34.9,
+          18,
+          35.3,
+          23.2,
+          19.8,
+          18.7,
+          22.6
+        ],
+        "calls": 3,
+        "triangles": 19806,
+        "median": 19.25,
+        "max": 37
+      },
+      "full": {
+        "instances": 26,
+        "ms": [
+          20.4,
+          36.6,
+          21,
+          20.7,
+          37.1,
+          21.3,
+          21.5,
+          21.7,
+          22.6,
+          35,
+          21.9,
+          22.2
+        ],
+        "calls": 5,
+        "triangles": 24782,
+        "median": 21.8,
+        "max": 37.1
+      }
+    },
+    {
+      "name": "roots",
+      "fast": {
+        "instances": 0,
+        "ms": [
+          34.1,
+          15.1,
+          16.1,
+          34.8,
+          16.3,
+          17.6,
+          32.8,
+          17.9,
+          19.3,
+          16.8,
+          18.3,
+          18.4
+        ],
+        "calls": 1,
+        "triangles": 18432,
+        "median": 18.1,
+        "max": 34.8
+      },
+      "adaptive": {
+        "instances": 5,
+        "ms": [
+          19.5,
+          22.4,
+          19.3,
+          19.8,
+          19.3,
+          18.2,
+          17.9,
+          17.9,
+          34.5,
+          17.3,
+          21,
+          34.4
+        ],
+        "calls": 3,
+        "triangles": 20163,
+        "median": 19.4,
+        "max": 34.5
+      },
+      "full": {
+        "instances": 21,
+        "ms": [
+          24.4,
+          35.7,
+          19,
+          21.5,
+          37.2,
+          21.2,
+          19.6,
+          38.9,
+          21.7,
+          19.4,
+          37.2,
+          25.1
+        ],
+        "calls": 5,
+        "triangles": 23742,
+        "median": 23.05,
+        "max": 38.9
+      }
+    }
+  ],
+  "browser": "156.0.8078.79",
+  "bundle": "d50053a46e458005ce4e4bf60e18cfe82ce15287829c4f4b368b5c00ea4b5d67",
+  "source": "docs/evidence/holdfast/orbit-after.json",
+  "method": "Antialiased Norwegian shelf floor and gravel only, excluding kelp. Fast uses fastWater without stones. Adaptive uses fastWater with adaptiveShelf and reduced gravel. Full uses the detailed floor and gravel. Counts include the floor. Rotating draw order, one synchronous pixel readback per draw. Wall milliseconds include host scheduling and readback, excluding grid and scatter updates. Isolated software draw times do not measure game FPS or target hardware."
+}

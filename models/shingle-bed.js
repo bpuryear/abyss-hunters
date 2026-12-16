@@ -11,6 +11,7 @@ function groups(uniforms,common,grid){
     vertexColors:true,uniforms:{...uniforms,heights:{value:grid}},
     vertexShader:`
       uniform sampler2D heights;
+      uniform bool adaptiveShelf;
       attribute float island;
       varying vec3 p,face,tint;
       varying vec2 grainUV;
@@ -29,8 +30,10 @@ function groups(uniforms,common,grid){
         vec3 q=(instanceMatrix*vec4(position,1.)).xyz;
         vec3 center=(modelMatrix*instanceMatrix[3]).xyz;
         float range=distance(center,cameraPosition);
-        // All faces removed at 23 m are already below the sediment.
-        float fade=.10*smoothstep(14.,23.,range)+.20*smoothstep(23.,34.,range);
+        // Preserve nearby silhouettes. At low Adaptive widths bury the
+        // complete cluster by 17 m. Otherwise hide the low faces by 23 m.
+        float fade=adaptiveShelf?.30*smoothstep(12.,17.,range)
+          :.10*smoothstep(14.,23.,range)+.20*smoothstep(23.,34.,range);
         // Use the stable yaw and size as seeds. Different amounts of
         // burial expose different fragments of the same glacial deposit.
         float seed=instanceMatrix[0].x;
@@ -106,7 +109,8 @@ export function shingleBed(uniforms,common){
     if(!floor)return
     const {anchor,gravelShade,hasGravel}=floor.material.uniforms
     hasGravel.value=false
-    if(light||!bed)return
+    const reduced=uniforms.adaptiveShelf?.value
+    if(!bed||light&&!reduced)return
     const p=floor.geometry.attributes.position
     if(version!==p.version){
       version=p.version
@@ -142,11 +146,14 @@ export function shingleBed(uniforms,common){
     clip.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(floor.matrixWorld)
     frustum.setFromProjectionMatrix(clip)
     floor.worldToLocal(eye.copy(camera.position))
+    // At low resolution keep the complete nearby clusters in two draws.
+    // The shorter fade is finished before the normal 23 m index switch.
+    const radius=reduced?17:34
     for(const site of sites){
       sphere.center.set(site.x,site.y,site.z)
       sphere.radius=1.6
       const d2=eye.distanceToSquared(sphere.center)
-      if(d2>34*34||!frustum.intersectsSphere(sphere))continue
+      if(d2>radius*radius||!frustum.intersectsSphere(sphere))continue
       const mesh=meshes[2*site.kind+(d2>23*23?1:0)]
       scale.set(1,.86+.14*Math.sin(5*site.angle),.82+.18*Math.cos(7*site.angle))
       matrix.makeRotationY(site.angle).scale(scale.multiplyScalar(site.scale))

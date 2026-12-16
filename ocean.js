@@ -843,6 +843,7 @@ export function createOcean(canvas){
  uniforms.noiseField={value:noise}
  uniforms.waterTint={value:new T.Vector4()}
  uniforms.fastWater={value:false}
+ uniforms.adaptiveShelf={value:false}
  uniforms.regionalSea={value:false}
  uniforms.wetEye={value:false}
  uniforms.aerial={value:1}
@@ -1187,6 +1188,7 @@ export function createOcean(canvas){
    uniforms.front.value.set(front??0,front===undefined?0:1)
    const localStorm=y=>uniforms.storm.value+extraSea*roughWater(b?.convoy,seaTime,y)
    uniforms.fastWater.value=light
+   uniforms.adaptiveShelf.value=light&&!eco
    uniforms.speed.value=s.speed
    uniforms.t.value=t
    // Only the camera changes medium. Keep the chart and hull datum fixed.

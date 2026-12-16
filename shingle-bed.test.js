@@ -6,7 +6,8 @@ import {shingleBed} from './models/shingle-bed.js'
 
 function fixture(){
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(63,1.6,.1,500)
-  const floor=floorMesh(scene,{},''),scatter=shingleBed({},'')
+  const uniforms={adaptiveShelf:{value:false}}
+  const floor=floorMesh(scene,uniforms,''),scatter=shingleBed(uniforms,'')
   const s={x:0,y:0,depth:9,hazards:[]}
   const bed={id:'gebco26-0-0',elevation:(x,y)=>-18+.02*x-.03*y+.00012*x*y}
   function render(x,light=false,chart=bed,alt=0){
@@ -16,19 +17,21 @@ function fixture(){
     scatter(patch,chart,camera,light)
     return patch
   }
-  return {render,bed}
+  return {render,bed,camera,adaptiveShelf:uniforms.adaptiveShelf}
+}
+
+function meshMatrices(mesh){
+  const m=new T.Matrix4(),result=[]
+  assert.ok(mesh.visible&&mesh.count>0&&mesh.count<=mesh.instanceMatrix.count)
+  for(let i=0;i<mesh.count;i++){
+    mesh.getMatrixAt(i,m)
+    result.push(m.clone())
+  }
+  return result
 }
 
 function matrices(patch){
-  const m=new T.Matrix4(),result=[]
-  for(const mesh of patch.children){
-    assert.ok(mesh.visible&&mesh.count>0&&mesh.count<=mesh.instanceMatrix.count)
-    for(let i=0;i<mesh.count;i++){
-      mesh.getMatrixAt(i,m)
-      result.push(m.clone())
-    }
-  }
-  return result
+  return patch.children.flatMap(meshMatrices)
 }
 
 test('both stone groups draw within allocated capacity from first focus and hide on inactive views',()=>{
@@ -49,6 +52,39 @@ test('both stone groups draw within allocated capacity from first focus and hide
   render(0,false,{id:'other',elevation:()=>-18})
   assert.equal(hasGravel.value,false)
   assert.ok(patch.children.every(m=>!m.visible&&!m.count))
+})
+
+test('adaptive detail keeps the same stones within 17 m through Economy and restores full detail',()=>{
+  const {render,camera,adaptiveShelf}=fixture()
+  const x=40,patch=render(x),meshes=patch.children.slice()
+  const {hasGravel,gravelShade}=patch.material.uniforms
+  const map=gravelShade.value,version=map.version
+  const full=meshes.map(meshMatrices)
+  const distance=m=>new T.Vector3().setFromMatrixPosition(m).applyMatrix4(patch.matrixWorld).distanceTo(camera.position)
+  const near=[0,2].map(i=>full[i].filter(m=>distance(m)<=17))
+  assert.ok(full.flat().every(m=>distance(m)<=34))
+  assert.ok(full.flat().some(m=>distance(m)>33))
+
+  function reduced(){
+    adaptiveShelf.value=true
+    render(x,true)
+    assert.equal(hasGravel.value,true)
+    assert.equal(gravelShade.value,map)
+    assert.equal(map.version,version)
+    assert.equal(patch.children.length,4)
+    meshes.forEach((mesh,i)=>assert.equal(patch.children[i],mesh))
+    assert.deepEqual([meshes[0],meshes[2]].map(meshMatrices),near)
+    assert.ok([meshes[1],meshes[3]].every(m=>!m.visible&&!m.count))
+  }
+  reduced()
+  adaptiveShelf.value=false
+  render(x,true)
+  assert.equal(hasGravel.value,false)
+  assert.ok(meshes.every(m=>!m.visible&&!m.count))
+  reduced()
+  adaptiveShelf.value=false
+  render(x)
+  assert.deepEqual(patch.children.map(meshMatrices),full)
 })
 
 test('culling centres lie on the actual floor triangles and height samples track refreshed geometry',()=>{
