@@ -1,5 +1,39 @@
 # Test log · 14 December 2026
 
+**0.220 · [Depth forecast cursor](PROFILE220.md)** · Six paired desktop views and a live dive checked linked inspection, zoom, pan and measurement. All 1,123 tests passed. Native M2 performance remains open.
+
+**[0.219 · Northern kelp](KELP219.md)** · Matched five exterior frames, sampled a waterline crossing, isolated a complete swell cycle and replayed the deep patrol controls.
+
+**[0.218 · Coast](COAST218.md)** · Compared the full exterior at a reproducible shallow Norwegian camera position. Tested a near clip volume, distant shore and a separate above-water camera.
+
+**[0.217 · Shelf](SHELF217.md)** · Compared two revisions against the same three paused Norwegian Sea camera views. The first revision lost five of six votes. Both reviewers preferred the second in all three views.
+
+**[0.216 · Convoy](CONVOY216.md)** · Compare three civilian Follow views at 1440 × 900 against 0.215, then return to live play and check orders.
+
+**[0.215 · Patrol wildlife](WILDLIFE215.md)** · Compared first-watch orbits against 0.214 and sampled live motion followed by a pause. Tested steep shorelines and clearance around a lifted hull.
+
+**[0.214 · Containment](CONTAINMENT214.md)** · Compared four phases in the exterior, checked sidebar and helm labels during repairs, and measured deformation on all four player models.
+
+**[0.213 · Grounding](GROUNDING213.md)** · Compared Norway before and after at 02:05 and repeated the exterior view after reload. Reviewed ten isolated model comparisons.
+
+**[0.212 · Terminal service](TERMINAL212.md)** · Compared crew demand with a zero-service control, restored a queue and a sailing, and checked an older cargo notice after log rollover.
+
+**[0.211 · Exterior repairs](REPAIR211.md)** · Checked corner and full views, wide-screen controls, repair completion, same-build reload and manual restart.
+
+**[0.210 · Chart review](QUIET210.md)** · Matched nine views against 0.209, verified the repair lock in both chart layouts and tested keyboard access to a long comparison.
+
+**[0.209 · Forecast timing](FORECAST209.md)** · Compared results at 22 and 60 minutes. Checked repeated gate closures, delays and input preservation.
+
+**[0.208 · Exit comparison](COMPARE208.md)** · Matched desktop captures cover a normal offer and an active repair. Checked heading focus, keyboard dismissal, explicit booking and reload.
+
+**[0.207 · Puffin](SHUTTLE207.md)** · Compared 12 paired starts, a matched removal of pending cargo, independent movement, delayed departure, and restoration while under way.
+
+**[0.206 · Keyboard booking](FOCUS206.md)** · Reproduced accidental booking on 0.205 with both Enter and Space. Verified neutral focus in both dialogs and explicit booking after dismissal.
+
+**[0.205 · Late checkpoint](REPLAY205.md)** · Restored a patrol one second before the limit, changed a helm order, replaced the save and verified the new order and backup.
+
+**[0.204 · Long patrol](LONG204.md)** · Browser checks cover setup, assignment expiry, save and restore, and the busy booking hint reported on #27.
+
 ## Initial patrol
 
 Ran the ten Node cases, production build and scripted Chromium inputs. The [initial chart](evidence/before.png) at 1440×900 required players to infer how long it would take to reach the 35 s survey. A separate agent played to approach at 32× and flagged misleading early deceleration, hidden pause controls, labels crossing East Bank and a clipped narrow layout. No human blind trial occurred.
@@ -2194,3 +2228,15 @@ All 991 Node checks passed with concurrency four. Production, offline, standalon
 ## 0.200 · Regional resume
 
 [Menu comparison and two restarts](RESUME200.md) cover paused orders and four regional journals.
+
+## 0.201 · Watch reports
+
+[Paired viewing paths and three civilian decisions](INTERVAL201.md) include journal compatibility checks.
+
+## 0.202 · Busy watch
+
+[Three concurrent tasks](CREW202.md) were tested across reload, chart folding and subsequent completions.
+
+## 0.203 · Port reservations
+
+[Booking and quiet paths](PORT203.md) compare the same civilian arrivals under different player commitments.

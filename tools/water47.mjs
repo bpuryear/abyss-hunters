@@ -68,9 +68,10 @@ try{
       const hud=sample.hud
       assert.equal(sample.percent,percent,name)
       assert.equal(hud['#bilge'],'Water '+percent+'% · '+trend,name)
-      assert.equal(hud['#hull'],'Leaking',name)
-      assert.equal(hud['#hullState'],'LEAKING',name)
-      assert.equal(hud['#faults'],'Leaking · slow turns',name)
+      const label=trend==='Holding'?'Contained':'Leaking'
+      assert.equal(hud['#hull'],label,name)
+      assert.equal(hud['#hullState'],label.toUpperCase(),name)
+      assert.equal(hud['#faults'],label+' · slow turns',name)
       assert.equal(hud['#mainStatus'],pumping?'Main · Pumping':'Main · Ready',name)
       assert.equal(hud['[data-act=pump]'],pumping?'Stop pump':'Pump · 4 kn',name)
       assert.equal(hud['[data-act=repair]'],'Repair · 2 left',name)

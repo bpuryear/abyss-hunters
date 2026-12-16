@@ -9,7 +9,7 @@ import {regions,vesselFor} from './regions.js'
 for(const [region,{year}] of regions.entries()){
   const unit=vesselFor({region},'Sable')
   test(year+' '+unit.name+' preserves surface draft and matches keel clearance underwater',()=>{
-    const boat=historical(unit,year,year===1987)
+    const boat=historical(unit,year,true)
     const bottom=new Box3().setFromObject(boat,true).min.y
     assert.equal(submergedLift(0,bottom),0)
     const full=submergedLift(16,bottom)

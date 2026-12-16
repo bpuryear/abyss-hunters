@@ -1,0 +1,183 @@
+{
+  "node": "v24.22.3",
+  "platform": "linux",
+  "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+  "warmups": 3,
+  "runs": 12,
+  "nativeBase64": false,
+  "decoderSha256": "2f9be66ced9b8d4db41d1dd6e3d8427a965242c859c07a31e6af1cae5d4bbeb0",
+  "method": "Model construction after module load. First pass then three warmups then twelve alternating paired runs with rotating vessel order. Totals sum three individual construction intervals per run. Wall time includes scheduling and GC. CPU uses threadCpuUsage. No disk reads, JSON imports, shader compilation, GPU uploads, rendering or FPS inside timings.",
+  "memory": "Unique backing bytes per mesh for attributes, indices and typed data textures. No JS objects, temporary allocations, source strings or GPU memory. Asset file sizes reported separately. Full geometry before distance culling.",
+  "assets": {
+    "models/crossing/fjord.json": {
+      "bytes": 560339,
+      "sha256": "fe297b8a13ddaa626003525264ea6b56dc8d78b33e4aca414daba4c6c3b036db"
+    },
+    "models/crossing/bergen.json": {
+      "bytes": 579749,
+      "sha256": "7c53d2e986e7668eac6f402e3f665aa92b5d1c4049fcff075e0786bc264f29eb"
+    },
+    "models/crossing/puffin.json": {
+      "bytes": 475859,
+      "sha256": "99e169f0269e4e853bc171bd80f430ea06dd1dcbe48cc24dd7f55fd6794f9cad"
+    }
+  },
+  "results": [
+    {
+      "name": "Fjord",
+      "legacy": {
+        "meshes": 1,
+        "vertices": 23288,
+        "triangles": 12862,
+        "geometryBytes": 938828,
+        "textureBytes": 65536,
+        "totalBytes": 1004364,
+        "wallMs": {
+          "first": 195.9689,
+          "median": 56.4713,
+          "max": 147.7492
+        },
+        "cpuMs": {
+          "first": 89.529,
+          "median": 26.099,
+          "max": 98.242
+        }
+      },
+      "current": {
+        "meshes": 1,
+        "vertices": 50956,
+        "triangles": 26398,
+        "geometryBytes": 1432288,
+        "textureBytes": 65536,
+        "totalBytes": 1497824,
+        "wallMs": {
+          "first": 144.3799,
+          "median": 27.1713,
+          "max": 49.0738
+        },
+        "cpuMs": {
+          "first": 87.088,
+          "median": 17.075,
+          "max": 28.01
+        }
+      }
+    },
+    {
+      "name": "Bergen",
+      "legacy": {
+        "meshes": 1,
+        "vertices": 19768,
+        "triangles": 11052,
+        "geometryBytes": 797728,
+        "textureBytes": 65536,
+        "totalBytes": 863264,
+        "wallMs": {
+          "first": 157.2725,
+          "median": 33.4661,
+          "max": 101.6824
+        },
+        "cpuMs": {
+          "first": 64.603,
+          "median": 19.132,
+          "max": 68.74
+        }
+      },
+      "current": {
+        "meshes": 1,
+        "vertices": 59728,
+        "triangles": 31068,
+        "geometryBytes": 1679608,
+        "textureBytes": 65536,
+        "totalBytes": 1745144,
+        "wallMs": {
+          "first": 73.3771,
+          "median": 35.3794,
+          "max": 66.3334
+        },
+        "cpuMs": {
+          "first": 32.367,
+          "median": 19.1225,
+          "max": 33.714
+        }
+      }
+    },
+    {
+      "name": "Puffin",
+      "legacy": {
+        "meshes": 1,
+        "vertices": 12708,
+        "triangles": 9324,
+        "geometryBytes": 526140,
+        "textureBytes": 65536,
+        "totalBytes": 591676,
+        "wallMs": {
+          "first": 93.4635,
+          "median": 39.7079,
+          "max": 216.8613
+        },
+        "cpuMs": {
+          "first": 46.509,
+          "median": 20.567,
+          "max": 64.507
+        }
+      },
+      "current": {
+        "meshes": 1,
+        "vertices": 33597,
+        "triangles": 22712,
+        "geometryBytes": 976197,
+        "textureBytes": 65536,
+        "totalBytes": 1041733,
+        "wallMs": {
+          "first": 69.0994,
+          "median": 20.5379,
+          "max": 42.9317
+        },
+        "cpuMs": {
+          "first": 31.856,
+          "median": 12.018,
+          "max": 15.321
+        }
+      }
+    },
+    {
+      "name": "all",
+      "legacy": {
+        "meshes": 3,
+        "vertices": 55764,
+        "triangles": 33238,
+        "geometryBytes": 2262696,
+        "textureBytes": 196608,
+        "totalBytes": 2459304,
+        "wallMs": {
+          "first": 446.705,
+          "median": 142.8961,
+          "max": 309.4149
+        },
+        "cpuMs": {
+          "first": 200.641,
+          "median": 76.2045,
+          "max": 148.777
+        }
+      },
+      "current": {
+        "meshes": 3,
+        "vertices": 144281,
+        "triangles": 80178,
+        "geometryBytes": 4088093,
+        "textureBytes": 196608,
+        "totalBytes": 4284701,
+        "wallMs": {
+          "first": 286.8564,
+          "median": 82.7441,
+          "max": 114.3231
+        },
+        "cpuMs": {
+          "first": 151.311,
+          "median": 49.0015,
+          "max": 67.958
+        }
+      }
+    }
+  ]
+}

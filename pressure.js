@@ -12,6 +12,14 @@ export const hullLimit=s=>125+Math.floor(.4*s.hull)
 const sections=['drive','helm','trim']
 export const wearLimit=10
 
+// Rendering samples the completed tick, after depth has already been clamped.
+// A projection uses a distinct boat object and cannot overwrite live contact.
+const contacts=new WeakMap()
+export function groundingAt(s){
+  const hit=contacts.get(s)
+  if(hit?.time===s.time&&s.battle.pressure?.grounded)return hit
+}
+
 // Charge only the hull damage already applied. Replace the ledger so
 // forecasts can share the old one without changing the live boat.
 function charge(b,bay,amount){
@@ -72,6 +80,7 @@ export function applyPressure(s,column){
   if(p.grounded){
     s.depth=Math.max(0,column.floor-keel)
     cost=Math.min(3,-clearance*(.4+s.speed/20))
+    contacts.set(s,{time:s.time,bay:column.bay,cost:Math.min(s.hull,cost)})
     charge(s.battle,column.bay,Math.min(s.hull,cost))
   }
   const excess=s.depth-limit

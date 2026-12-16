@@ -8,6 +8,7 @@ import {stepPressure,waterColumn} from './pressure.js'
 import {currentAt} from './current.js'
 import {fileDiversion,acceptWatch,bookWatch} from './cargo.js'
 import {canWithdraw} from './withdrawal.js'
+import {bookExit} from './return-pilot.js'
 import {pilotOffer} from './patrol-duty.js'
 import {addReport as report} from './watch-stamps.js'
 import {bookPassage,bookingDue,isPilot} from './permit104.js'
@@ -111,6 +112,11 @@ function offerRescue(s) {
 
 export function order(s,key,value) {
   if(key==='survey')return beginSurvey(s,value)
+  if(key==='bookExit'){
+    if(value!=null||!bookExit(s))return false
+    report(s,s.battle.report)
+    return true
+  }
   if(key==='takePilot'){
     if(!pilotOffer(s))return false
     s.battle.duty.boarding='waiting'
@@ -477,6 +483,16 @@ function applyPressure(s){
   return warning
 }
 
+// Ending contact or pressure stress says nothing about an existing leak.
+function hazardEnded(warning=''){
+  if(warning.startsWith('Keel scraping'))return 'Keel scraping stopped.'
+  if(warning.startsWith('Storm damage'))return 'Storm damage stopped.'
+  if(warning.startsWith('Surface collision'))return 'Surface collision ended.'
+  if(warning.includes('grounding.'))return 'Grounding ended.'
+  if(warning.startsWith('Pressure damage')||warning.startsWith('Beyond hull limit'))return 'Back within hull depth limit.'
+  return 'Hazard cleared.'
+}
+
 function damage(s) {
   const previous=s.hull
   const rock=!s.battle?.pressure&&s.hazards.find(h=>range(h,s)<h.radius && s.depth>h.limit)
@@ -492,7 +508,7 @@ function damage(s) {
     warning='Storm damage. Descend to 15 m or deeper.'
     cost=.25
   }
-  if (warning!==s.damage) report(s,warning || 'Hull damage contained.')
+  if (warning!==s.damage) report(s,warning || hazardEnded(s.damage))
   s.damage=warning
   s.hull=Math.max(0,s.hull-cost)
   if (previous>=50 && s.hull<50) report(s,'Hull critical. Limited to 14 kn until repaired.')

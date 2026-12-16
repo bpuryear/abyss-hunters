@@ -1,5 +1,7 @@
 # Cold Waters visual reference
 
+See [the three-episode gameplay study](COLD_WATERS_FIELD_NOTES.md) for timestamped screen text, player choices, motion and layout comparisons, a four-save test and the proposed order of work.
+
 ## Original manual
 
 The strongest evidence is the [Killerfish Games Operations Manual](https://github.com/pclaurent/ColdWaters/blob/e945c357f67787efccea3d0850637dda09fe9b15/Docs/Cold_Waters_Operations_Manual.pdf), dated June 2017 in the PDF metadata and hosted in a community repository. I inspected the embedded interface images at their original pixel dimensions. Sizes below describe the illustrations. The original game viewport and graphics settings are unknown.

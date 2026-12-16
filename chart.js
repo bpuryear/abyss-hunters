@@ -21,7 +21,7 @@ import {clock} from './operations.js'
 // historical roster selection independent of chart geography.
 const chartRegion=s=>s.battle?.relief164??s.battle?.c.region
 
-export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},report,monitor,measure){
+export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},report,monitor,measure,profile){
   let relief=terrain(),insetRelief
   let reviewRelief
   let hits=[],occupiedText,waypointSlot
@@ -135,6 +135,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
   }
   canvas.onpointerdown=e=>{
     if(drag||(e.button??0)!==0)return
+    profile?.hover(null)
     preview()
     canvas.setPointerCapture(e.pointerId)
     // Keep the intended label if the boat moves before pointer release.
@@ -151,7 +152,9 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     if(!drag){
       const plot=plotting()&&!overview
       preview(plot?{x:e.offsetX,y:e.offsetY}:null)
-      canvas.style.cursor=!measure?.active&&!plot&&hits.some(v=>over(v,e))?'pointer':'crosshair'
+      const hit=!measure?.active&&!plot&&hits.some(v=>over(v,e))
+      canvas.style.cursor=hit?'pointer':'crosshair'
+      if(profile?.active)profile.hover(plot||measure?.active||hit||e.buttons?null:world({x:e.offsetX,y:e.offsetY}),scale)
       return
     }
     if(e.pointerId!==drag.id)return
@@ -162,7 +165,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       repaint?.()
     }
   }
-  canvas.onpointerleave=()=>preview()
+  canvas.onpointerleave=()=>{profile?.hover(null);preview()}
   canvas.onpointercancel=canvas.onlostpointercapture=e=>{
     if(drag&&e.pointerId===drag.id){drag=null;preview()}
   }
@@ -245,7 +248,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     if(!plotting()||canvas.hidden)hover=null
     if(drag&&(w!==canvas.clientWidth||h!==canvas.clientHeight))drag=null
     w=canvas.clientWidth;h=canvas.clientHeight
-    if(!w||!h)return
+    if(!w||!h){profile?.frame(null);return}
     const mini=(h<300||w<315)&&(!bluewater||!!savedChart)
     smallInset=mini
     historical=chartRegion(s)!==undefined
@@ -296,7 +299,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
         zoom=scale*.32/fit
       }else scale=fit*(mini?1:zoom/.32)
     }
-    if(scale<=0)return
+    if(scale<=0){profile?.frame(null);return}
     // Panning may leave the live terrain sheet centred off screen. The
     // comparison uses its own cache to keep that exact sampling origin.
     const backdrop=draft?.goal?(reviewRelief??=terrain()):savedChart?(insetRelief??=terrain()):relief
@@ -371,6 +374,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     canvas.classList.toggle('overview',overview)
     const layout=s.single&&!mini&&!overview
     const marks=!draft&&measure?.display(layout&&!savedChart)
+    profile?.frame(!draft&&!overview&&!plotting()&&!measure?.active&&bed?{X,Y,w,h,mini}:null)
     function drawConvoy(){
       if(!members?.length)return
       // Resolve individual hulls only when the group has room to spread.
@@ -662,8 +666,11 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     // courses. Use the existing caption's priority and collision box.
     function closure(outer){
       const text=outer?outerClosure:northClosure
-      if(savedChart||s.battle?.reports166)return text===' · CLEAR NOW'?'':text
       const lane=outer?'alternate':'main'
+      if(savedChart||s.battle?.reports166){
+        const marker=!savedChart&&s.battle?.exitBooking?.lane===lane?' · BOOKED':''
+        return marker+(text===' · CLEAR NOW'?'':text)
+      }
       return s.battle?.cargo?.reservedLane===lane?' · PILOT'+text:text
     }
     if(traffic){
@@ -781,7 +788,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       c.lineWidth=1.7;line(last.x,last.y,a,b,color);c.lineWidth=1
       if(!mini&&point.t%60===0 && Math.hypot(a-x,b-y)>22){
         circle(a,b,2,color,'#172b29')
-        if(!draft?.goal&&point.t===360&&km>=30&&Math.hypot(a-x,b-y)>64){
+        if(!draft?.goal&&!profile?.active&&point.t===360&&km>=30&&Math.hypot(a-x,b-y)>64){
           const width=54
           for(const [dx,dy] of [[9,14],[9,-9],[-62,-9],[-62,14]]){
             const cx=a+dx+width/2,cy=b+dy-5

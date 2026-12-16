@@ -17,10 +17,11 @@ export function arrivalStatus(s,projection,onStation,offDepth){
     return projection.warning.name==='Seabed'?'Grounding risk':projection.warning.name
   }
   if(!s.targetSpeed)return s.speed>0?'Slowing':'Stopped'
-  if(b.waypoint?.stop)return projection.stoppedAt?'At rest '+clock(s.time+projection.stoppedAt):projection.interruption??'No stop by deadline'
+  if(b.waypoint?.stop)return projection.stoppedAt?'At rest '+clock(s.time+projection.stoppedAt):projection.interruption??(projection.until?'No stop in 10 min':'No stop by deadline')
   if(projection.arrival)return 'ETA '+clock((s.single?s.time:0)+projection.arrival)
   if(projection.interruption)return projection.interruption
   if(b.bluewater){
+    if(projection.until)return 'No entry in 10 min'
     if(b.reports166)return 'Won’t reach exit'
     return b.guided?'Late at this speed':s.single?'No ETA':'Manual helm'
   }

@@ -1,0 +1,468 @@
+{
+  "sha256": "b234af77adb0c39c138c730f21c369b32c1f73be71915561125e82447485db03",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "steps": [
+        {
+          "step": "departure",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": false,
+          "focus": "chart",
+          "orders": [
+            36,
+            9,
+            38
+          ]
+        },
+        {
+          "step": "Increase heading",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": false,
+          "focus": "Increase heading",
+          "orders": [
+            37,
+            9,
+            38
+          ]
+        },
+        {
+          "step": "Decrease speed",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": false,
+          "focus": "Decrease speed",
+          "orders": [
+            37,
+            8,
+            38
+          ]
+        },
+        {
+          "step": "Increase depth",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": false,
+          "focus": "Increase depth",
+          "orders": [
+            37,
+            8,
+            39
+          ]
+        },
+        {
+          "step": "Compare from East",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": true,
+          "focus": "H2",
+          "orders": [
+            37,
+            8,
+            39
+          ]
+        },
+        {
+          "step": "Enter on title",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": true,
+          "focus": "H2",
+          "orders": [
+            37,
+            8,
+            39
+          ]
+        },
+        {
+          "step": "Space on title",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": true,
+          "focus": "H2",
+          "orders": [
+            37,
+            8,
+            39
+          ]
+        },
+        {
+          "step": "cancel comparison",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": false,
+          "focus": "Increase depth",
+          "orders": [
+            37,
+            8,
+            39
+          ]
+        },
+        {
+          "step": "Compare from East",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": true,
+          "focus": "H2",
+          "orders": [
+            37,
+            8,
+            39
+          ]
+        },
+        {
+          "step": "select West",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": false,
+          "focus": "Increase depth",
+          "orders": [
+            37,
+            8,
+            39
+          ]
+        },
+        {
+          "step": "Compare from West",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": true,
+          "focus": "H2",
+          "orders": [
+            37,
+            8,
+            39
+          ]
+        },
+        {
+          "step": "keep West",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": false,
+          "focus": "Increase depth",
+          "orders": [
+            37,
+            8,
+            39
+          ]
+        },
+        {
+          "step": "first chart point",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": false,
+          "focus": "BODY",
+          "orders": [
+            37,
+            8,
+            39
+          ]
+        },
+        {
+          "step": "second chart point",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": false,
+          "focus": "BODY",
+          "orders": [
+            37,
+            8,
+            39
+          ]
+        },
+        {
+          "step": "clear measurement",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": false,
+          "focus": "BODY",
+          "orders": [
+            37,
+            8,
+            39
+          ]
+        },
+        {
+          "step": "Compare from West",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": true,
+          "focus": "H2",
+          "orders": [
+            37,
+            8,
+            39
+          ]
+        },
+        {
+          "step": "return to chart",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": false,
+          "focus": "BODY",
+          "orders": [
+            37,
+            8,
+            39
+          ]
+        }
+      ],
+      "distance": "14.51 km"
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "steps": [
+        {
+          "step": "departure",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": false,
+          "focus": "chart",
+          "orders": [
+            36,
+            9,
+            38
+          ]
+        },
+        {
+          "step": "Increase heading",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": false,
+          "focus": "Increase heading",
+          "orders": [
+            37,
+            9,
+            38
+          ]
+        },
+        {
+          "step": "Decrease speed",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": false,
+          "focus": "Decrease speed",
+          "orders": [
+            37,
+            8,
+            38
+          ]
+        },
+        {
+          "step": "Increase depth",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": false,
+          "focus": "Increase depth",
+          "orders": [
+            37,
+            8,
+            39
+          ]
+        },
+        {
+          "step": "Compare from East",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": true,
+          "focus": "H2",
+          "orders": [
+            37,
+            8,
+            39
+          ]
+        },
+        {
+          "step": "Enter on title",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": true,
+          "focus": "H2",
+          "orders": [
+            37,
+            8,
+            39
+          ]
+        },
+        {
+          "step": "Space on title",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": true,
+          "focus": "H2",
+          "orders": [
+            37,
+            8,
+            39
+          ]
+        },
+        {
+          "step": "cancel comparison",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": false,
+          "focus": "Increase depth",
+          "orders": [
+            37,
+            8,
+            39
+          ]
+        },
+        {
+          "step": "Compare from East",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": true,
+          "focus": "H2",
+          "orders": [
+            37,
+            8,
+            39
+          ]
+        },
+        {
+          "step": "select West",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": false,
+          "focus": "Increase depth",
+          "orders": [
+            37,
+            8,
+            39
+          ]
+        },
+        {
+          "step": "Compare from West",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": true,
+          "focus": "H2",
+          "orders": [
+            37,
+            8,
+            39
+          ]
+        },
+        {
+          "step": "keep West",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": false,
+          "focus": "Increase depth",
+          "orders": [
+            37,
+            8,
+            39
+          ]
+        },
+        {
+          "step": "first chart point",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": false,
+          "focus": "BODY",
+          "orders": [
+            37,
+            8,
+            39
+          ]
+        },
+        {
+          "step": "second chart point",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": false,
+          "focus": "BODY",
+          "orders": [
+            37,
+            8,
+            39
+          ]
+        },
+        {
+          "step": "clear measurement",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": false,
+          "focus": "BODY",
+          "orders": [
+            37,
+            8,
+            39
+          ]
+        },
+        {
+          "step": "Compare from West",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": true,
+          "focus": "H2",
+          "orders": [
+            37,
+            8,
+            39
+          ]
+        },
+        {
+          "step": "return to chart",
+          "clock": "00:00 / 22:00",
+          "mode": "Sable · Manual helm",
+          "paused": true,
+          "dialog": false,
+          "focus": "BODY",
+          "orders": [
+            37,
+            8,
+            39
+          ]
+        }
+      ],
+      "distance": "13.22 km"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

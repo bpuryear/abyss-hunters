@@ -1,6 +1,44 @@
 # Open risks
 
-- 0.200 Resume shows up to two jobs and the East schedule. It omits decision history and actual speed. Timed battles still end at 22 minutes in Open ocean.
+**0.220 · [Depth forecast cursor](PROFILE220.md)** · A focused time can crowd the first grounding mark as the clock advances. At crossings hover favors the first equally close sample. Use the graph at coarse scales.
+
+- [0.219](KELP219.md) One kelp shape repeats, pale stone bases can show, and the coast can leave a thin seam in the top 3 m. Adaptive resolution may hide kelp during motion.
+
+- [0.218](COAST218.md) The shallow Norwegian orbit obstruction is fixed in the test case. Check the 320 m transition on grazing views and as the eye crosses the surface.
+
+- [0.217](SHELF217.md) The revised material still has regular ripples and needs native frame timings.
+
+- [0.216](CONVOY216.md) Detailed ships increase offline size and retained memory. Check first focus on native hardware, rail aliasing and bow foam.
+
+- [0.215](WILDLIFE215.md) Dolphin setup took 21 ms in one isolated CPU sample. Distant fish can resemble particles. The two northern charts use the same wildlife set.
+
+- [0.214](CONTAINMENT214.md) A contained plume is hard to see in bright water. The full view repeats incident text. Geometry updates still upload full attributes.
+
+- [0.213](GROUNDING213.md) Three fixed contact sections limit dent placement. Fine scratches fade at distance. Only Norway has a full exterior comparison.
+
+- [0.212](TERMINAL212.md) Older shuttle saves may replay under new timings. Four regions still share the same civilian lane. At anchor can appear before actual check-in.
+
+- [0.211](REPAIR211.md) Full exterior remains dense. A new damage escalation can still force a camera reframe. No human readability test yet.
+
+- [0.210](QUIET210.md) Repeated warnings persist on the full repair exterior. Free patrol still gives exit distance in two units. Human comprehension remains untested.
+
+- [0.209](FORECAST209.md) Median calculation time improved but the slowest comparison took 301 ms before rendering. Chart text still repeats the selected exit.
+
+- [0.208](COMPARE208.md) The comparison uses more chart width. Long patrol projections add synchronous cost when opening Q. Player comprehension still needs testing.
+
+- [0.207](SHUTTLE207.md) One recurring service uses common timings across regions. General vessel separation remains unverified. The original approach can show At anchor before the boat stops.
+
+- [0.206](FOCUS206.md) Neutral focus addresses accidental booking. The comparison footer can still obscure explanatory text until scrolled. The chart remains dense.
+
+- [0.205](REPLAY205.md) Cold title loads and changed saves still perform synchronous replay. Browser timings cover one late journal on Linux.
+
+- [0.204](LONG204.md) Long patrol has finite traffic and no scheduled damage. Late saves can pause the UI during replay. The two-hour game clock has only been tested to its limit in simulation.
+
+- 0.203 The optional booking has a local deadline. Overall battle time is still limited. Fixed waits are fictional and human understanding of the tradeoff is unverified.
+
+- 0.201 The three inventory entries currently share an outcome rule. Pending legacy events keep old scores without accepting new taps. Old reports can still mention those scores. The control convoy panel omits waits visible on the chart.
+
+- 0.202 The expanded recap still omits decision history and actual speed. Timed battles still end at 22 minutes in Open ocean.
 
 - 0.199 Only Fjord chooses between two priorities. One decision per voyage, one shared lane layout and one closure window. No human or cross-game trial yet.
 

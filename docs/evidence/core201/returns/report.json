@@ -1,0 +1,71 @@
+{
+  "viewport": {
+    "width": 1152,
+    "height": 720
+  },
+  "runs": [
+    {
+      "seed": 7,
+      "file": "A",
+      "raw": "[95,7,160,[[0,\"ocean199-2\",0,\"manual\"]],3092931949]",
+      "current": [
+        210,
+        12
+      ],
+      "sheet": "Convoy\n02:40 · Paused\n\nCamera · Sable\n\nFjord\nSailing independently\nBergen\nPort hold\nPuffin\nHolding back for convoy\nFjord · Cargo liner\n6.21 km from Sable\nFjord’s pilot · 11:00 · Left group at 01:59\nCurrent waits · East 210 s · West 12 s\nIf Fjord reaches the pilot alone\nEast 12 s · West 210 s\nThrough water\n038°\n9.0 kn\nOver ground\n035°\n9.8 kn\nCurrent to\n006°\n0.9 kn\nRecent activity\n01:59\nSailing independently\n00:00\nUnder way\nLive report · Fjord\nFit Sable + Fjord on chart\nBack\nFollow Fjord in exterior",
+      "arrival": 559,
+      "transfer": 559,
+      "after": [
+        12,
+        210
+      ],
+      "log": [
+        "Fjord arrived · Pilot moved · East 12 s · West 210 s",
+        "Fjord leaves for pilot · Puffin stays with Bergen."
+      ]
+    },
+    {
+      "seed": 5,
+      "file": "B",
+      "raw": "[95,5,160,[[0,\"ocean199-2\",0,\"manual\"]],3492485755]",
+      "current": [
+        210,
+        12
+      ],
+      "sheet": "Convoy\n02:40 · Paused\n\nCamera · Sable\n\nFjord\nHolding back for convoy\nBergen\nPort hold\nPuffin\nHolding back for convoy\nFjord · Cargo liner\n5.63 km from Sable\nFjord’s pilot · 11:00 · Stayed with Bergen at 02:00\nCurrent waits · East 210 s · West 12 s\nThrough water\n040°\n5.0 kn\nOver ground\n035°\n5.5 kn\nCurrent to\n000°\n0.7 kn\nRecent activity\n02:00\nHolding back for convoy\n00:00\nUnder way\nLive report · Fjord\nFit Sable + Fjord on chart\nBack\nFollow Fjord in exterior",
+      "arrival": 664,
+      "transfer": null,
+      "after": [
+        210,
+        12
+      ],
+      "log": [
+        "Fjord reached the pilot station.",
+        "Fjord waits for Bergen. Pilot appointment at risk."
+      ]
+    },
+    {
+      "seed": 28,
+      "file": "C",
+      "raw": "[95,28,160,[[0,\"ocean199-2\",0,\"manual\"]],1372759856]",
+      "current": [
+        210,
+        12
+      ],
+      "sheet": "Convoy\n02:40 · Paused\n\nCamera · Sable\n\nFjord\nUnder way\nBergen\nPort hold\nPuffin\nHeavy seas · speed limited\nFjord · Cargo liner\n7.50 km from Sable\nFjord’s pilot · 17:00 · With convoy\nWest exit · No convoy inside.\nThrough water\n029°\n9.0 kn\nOver ground\n036°\n8.1 kn\nCurrent to\n168°\n1.3 kn\nRecent activity\n01:40\nUnder way\n00:38\nHeavy seas · speed limited\n00:00\nUnder way\nLive report · Fjord\nFit Sable + Fjord on chart\nBack\nFollow Fjord in exterior",
+      "arrival": 779,
+      "transfer": null,
+      "after": [
+        210,
+        12
+      ],
+      "log": [
+        "Fjord reached the pilot station."
+      ]
+    }
+  ],
+  "sha256": "d45d572c3409c091b2ec7ae9ab9260a31027a5df787b1b862f970ceb8db00bfe",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "passed": true
+}

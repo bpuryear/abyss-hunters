@@ -1,0 +1,75 @@
+{
+  "node": "v24.22.3",
+  "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+  "platform": "linux",
+  "bed": "gebco26-2-0",
+  "sha256": "27d920fff68b38dc0e8e2c23dbd6152e61dcc3865ef85572fb7f9b606ba14b16",
+  "side": 32,
+  "step": 62.5,
+  "warmups": 128,
+  "method": "Norwegian Sea surveyed grid. Zigzag across 32 rows of 32 anchors, 62.5 m per shift. Count sites returned per patch, including overlap. Per-call wall time includes scheduling. Mean thread CPU includes loop bookkeeping. Excludes rendering, uploads, terrain loading and initial warmup.",
+  "results": [
+    {
+      "area": "shelf",
+      "east": -19750,
+      "north": -49125,
+      "depthMetres": [
+        5,
+        32
+      ],
+      "samples": 1024,
+      "sites": {
+        "min": 134,
+        "mean": 338.696289,
+        "p50": 339,
+        "p95": 391,
+        "p99": 407,
+        "max": 420
+      },
+      "peakSiteAnchor": [
+        -19062.5,
+        -47937.5
+      ],
+      "wallMs": {
+        "min": 0.04033199999997805,
+        "mean": 0.06971,
+        "p50": 0.050095,
+        "p95": 0.170291,
+        "p99": 0.331169,
+        "max": 0.901805
+      },
+      "meanThreadCpuMs": 0.070322
+    },
+    {
+      "area": "deep",
+      "east": -17250,
+      "north": 20000,
+      "depthMetres": [
+        1005.078125,
+        1174.75
+      ],
+      "samples": 1024,
+      "sites": {
+        "min": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "peakSiteAnchor": [
+        -17250,
+        20000
+      ],
+      "wallMs": {
+        "min": 0.032633999999973184,
+        "mean": 0.052826,
+        "p50": 0.040194,
+        "p95": 0.117456,
+        "p99": 0.258469,
+        "max": 0.90847
+      },
+      "meanThreadCpuMs": 0.053322
+    }
+  ]
+}

@@ -51,11 +51,10 @@
 <div class="rates" aria-label="Time compression"><button data-rate="1">1×</button><button data-rate="2">2×</button><button data-rate="4">4×</button><button data-rate="8">8×</button><button data-rate="16">16×</button><button data-rate="32">32×</button></div>
 <button data-act="rate" title="Cycle time compression (T)">1×</button></div>
 </div>
-<div id="stage"><div id="viewRibbon" role="group" aria-label="Camera direction"></div><canvas id="sea" hidden></canvas><canvas id="map"></canvas>
+<div id="stage"><div id="viewRibbon" role="group" aria-label="Camera direction"></div><canvas id="sea" hidden></canvas><canvas id="map"></canvas><span id="profileMark" aria-hidden="true" hidden></span>
 <div id="wakeResult" role="status" hidden></div>
 <section id="wakeRun" hidden>
-<div><strong id="wakeTitle"></strong><span id="notes"></span></div>
-<div id="beatMeter"><i></i></div><span id="wakeBenefit"></span><div id="echoTrack" hidden aria-hidden="true"><i></i></div><button data-act="beat">Pulse · F</button>
+<strong id="wakeTitle" role="status"></strong><span id="wakePlan"></span><span id="wakeView"></span>
 </section>
 <section id="chartReading" hidden aria-label="Live ship report">
 <button id="openReading" title="Inspect ship and recent activity"><strong></strong><span></span><small></small></button>
@@ -161,7 +160,7 @@
   <span><small>Pump · 4 kn max</small><b></b></span>
   <span><small>Repair · 60s stop</small><b></b></span>
 </div>
-<button data-act="inspectHullDamage" title="Inspect damage (D)"><span class="stamp">Sable · Hull <span id="hullState"></span></span></button>
+<button data-act="inspectHullDamage" title="Inspect damage (D)"><span class="stamp"><span class="inspectLabel">Inspect hull</span><span class="hullLabel">Sable · Hull</span> <span id="hullState"></span></span></button>
 </section>
 </aside>
 <div id="watchLine">

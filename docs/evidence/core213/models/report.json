@@ -1,0 +1,480 @@
+{
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "sources": {
+    "/node_modules/three/build/three.module.js": "c8211c69345d2e9949dc7a8ac969380497aa0600a5a8ac6a459c8cd02dd9cb8a",
+    "/node_modules/three/build/three.core.js": "eb077d2417f61d3e6d9264c317cabc4ea35769ed6b0ab533067292a550784c20",
+    "/historical.js": "d0fc1b077a51f6dca1a97a9e8ed9bf0b2ec9a7ced04de6f51eaa0a755251f54b",
+    "/regions.js": "c2ee95fde490b1e498a5a14bec5e8df5940695d37b9b21fb057a47936d22d061",
+    "/fleet.js": "7b986cdf29a658e38baad26ccc10674ab27589d4542e3db91d8852f47a0ecf47",
+    "/fleet-late.js": "9162f0342660735c47a09cb2f77f4038419e15f90b782f2198f3271b5131871d",
+    "/light.js": "09bf6fe3c32ed77cf5d3b0824be6fd96063446c6e0a5dbeade9dc8accd806fd7",
+    "/weathering.js": "dcdb508e29f0c4d135338c1294703cbd8b111f71ec246f0de1039f88e494f9e0",
+    "/breach.js": "497ca2622445ec68caee0995ea48df3a632ee66d7757a7ac4e69e791a85ebfb9",
+    "/patch.js": "31206bdc1806bd3ddde14a9a04a93ea41ecfbc9c1861ef0d586ce8f227b513c6",
+    "/playback.js": "54838cc64af3ce4bf13caa7d59e2c256bf941a5301202a99abf1d90cfc6f66c3",
+    "/pressure.js": "eb459378dae65004bbb8179947ec3cfb4fbe686bedfb8cb661a28c08b023db08",
+    "/support.js": "3570050c6d4ab3465baea83c6845735bf51e72c7acb062535c90df701c16651f",
+    "/integrity.js": "f97ea669f5faf6881ce2a1b11045e00958d0e10ea8d6e7d6b32c1e3beeb91e28",
+    "/footprint.js": "44007bb3a2dbd8b6d388967d47dee5dd2f941b00a8a1757ab72eed6122fca1a1",
+    "/regional-bed.js": "7595224b026d976b45714e225ff88352377910bedb89b41c022a31ff8d207a56",
+    "/seabed.js": "9264ba1c0ef4f39df36eee21c0f58bdd1727c94ee00b687686441f2859bfe850",
+    "/stern.js": "e2a482b95edfea78c428f8709b5d6665cacd5cf18bad741d8398ee7788f32fc3",
+    "/centers.js": "1501ecaf9e7ec9338147e80e54e0bccdc95f2d1cd2d1a14ada2de76ffeff0e68",
+    "/relief-grid.js": "aa93730f7f81824a910d679fe31d4f5f539323c91487163bb99138380902f092",
+    "/relief-data.js": "f6a9759f47b43517d043a314ee35eb685850a8f5b1a019c6324a7020305b496d",
+    "/grounding-hull.js": "802e3b832598e140510eec232a0875908fcff1deada56b0c86d3c9c1fe1661f0"
+  },
+  "views": [
+    {
+      "name": "Trafalgar",
+      "year": 1987,
+      "region": 2,
+      "view": "beam",
+      "target": 700,
+      "previousTriangles": 4002,
+      "projectedWidth": 699.9178068450194,
+      "width": 760,
+      "height": 185,
+      "camera": [
+        -98.77389463584788,
+        -31.607646283471325,
+        0
+      ],
+      "rows": [
+        {
+          "severity": 0,
+          "changed": 0,
+          "peak": 0,
+          "total": 0,
+          "calls": 1,
+          "triangles": 8322
+        },
+        {
+          "severity": 0.09,
+          "changed": 1173,
+          "peak": 49,
+          "total": 21268,
+          "calls": 1,
+          "triangles": 8322
+        },
+        {
+          "severity": 0.99,
+          "changed": 6713,
+          "peak": 86,
+          "total": 176551,
+          "calls": 1,
+          "triangles": 8322
+        }
+      ],
+      "file": "1987-beam-700.jpg",
+      "bytes": 44024
+    },
+    {
+      "name": "Trafalgar",
+      "year": 1987,
+      "region": 2,
+      "view": "quarter",
+      "target": 700,
+      "previousTriangles": 4002,
+      "projectedWidth": 699.9315380940004,
+      "width": 760,
+      "height": 321,
+      "camera": [
+        -62.94231706442038,
+        -32.10058170285439,
+        -54.13039267540152
+      ],
+      "rows": [
+        {
+          "severity": 0,
+          "changed": 0,
+          "peak": 0,
+          "total": 0,
+          "calls": 1,
+          "triangles": 8322
+        },
+        {
+          "severity": 0.09,
+          "changed": 938,
+          "peak": 44,
+          "total": 15690,
+          "calls": 1,
+          "triangles": 8322
+        },
+        {
+          "severity": 0.99,
+          "changed": 5024,
+          "peak": 88,
+          "total": 123220,
+          "calls": 1,
+          "triangles": 8322
+        }
+      ],
+      "file": "1987-quarter-700.jpg",
+      "bytes": 61187
+    },
+    {
+      "name": "Trafalgar",
+      "year": 1987,
+      "region": 2,
+      "view": "beam",
+      "target": 330,
+      "previousTriangles": 4002,
+      "projectedWidth": 329.9984565495623,
+      "width": 390,
+      "height": 108,
+      "camera": [
+        -208.52310566815126,
+        -66.7273938138084,
+        0
+      ],
+      "rows": [
+        {
+          "severity": 0,
+          "changed": 0,
+          "peak": 0,
+          "total": 0,
+          "calls": 1,
+          "triangles": 8322
+        },
+        {
+          "severity": 0.09,
+          "changed": 268,
+          "peak": 39,
+          "total": 3851,
+          "calls": 1,
+          "triangles": 8322
+        },
+        {
+          "severity": 0.99,
+          "changed": 1329,
+          "peak": 69,
+          "total": 30180,
+          "calls": 1,
+          "triangles": 8322
+        }
+      ],
+      "file": "1987-beam-330.jpg",
+      "bytes": 13639
+    },
+    {
+      "name": "Trafalgar",
+      "year": 1987,
+      "region": 2,
+      "view": "quarter",
+      "target": 330,
+      "previousTriangles": 4002,
+      "projectedWidth": 329.9744393500473,
+      "width": 390,
+      "height": 173,
+      "camera": [
+        -124.96157993487185,
+        -63.73040576678464,
+        -107.46695874398978
+      ],
+      "rows": [
+        {
+          "severity": 0,
+          "changed": 0,
+          "peak": 0,
+          "total": 0,
+          "calls": 1,
+          "triangles": 8322
+        },
+        {
+          "severity": 0.09,
+          "changed": 294,
+          "peak": 40,
+          "total": 4522,
+          "calls": 1,
+          "triangles": 8322
+        },
+        {
+          "severity": 0.99,
+          "changed": 1519,
+          "peak": 76,
+          "total": 34081,
+          "calls": 1,
+          "triangles": 8322
+        }
+      ],
+      "file": "1987-quarter-330.jpg",
+      "bytes": 20375
+    },
+    {
+      "name": "T class",
+      "year": 1943,
+      "region": 0,
+      "view": "beam",
+      "target": 700,
+      "previousTriangles": 1532,
+      "projectedWidth": 699.8552780847235,
+      "width": 760,
+      "height": 157,
+      "camera": [
+        -97.11768578007234,
+        -31.077659449623148,
+        0
+      ],
+      "rows": [
+        {
+          "severity": 0,
+          "changed": 0,
+          "peak": 0,
+          "total": 0,
+          "calls": 1,
+          "triangles": 4604
+        },
+        {
+          "severity": 0.09,
+          "changed": 924,
+          "peak": 52,
+          "total": 17230,
+          "calls": 1,
+          "triangles": 4604
+        },
+        {
+          "severity": 0.99,
+          "changed": 4646,
+          "peak": 89,
+          "total": 138109,
+          "calls": 1,
+          "triangles": 4604
+        }
+      ],
+      "file": "1943-beam-700.jpg",
+      "bytes": 40385
+    },
+    {
+      "name": "T class",
+      "year": 1943,
+      "region": 0,
+      "view": "quarter",
+      "target": 700,
+      "previousTriangles": 1532,
+      "projectedWidth": 699.9609135061246,
+      "width": 760,
+      "height": 295,
+      "camera": [
+        -60.59061357556833,
+        -30.90121292353985,
+        -52.10792767498876
+      ],
+      "rows": [
+        {
+          "severity": 0,
+          "changed": 0,
+          "peak": 0,
+          "total": 0,
+          "calls": 1,
+          "triangles": 4604
+        },
+        {
+          "severity": 0.09,
+          "changed": 772,
+          "peak": 52,
+          "total": 15592,
+          "calls": 1,
+          "triangles": 4604
+        },
+        {
+          "severity": 0.99,
+          "changed": 3414,
+          "peak": 95,
+          "total": 105339,
+          "calls": 1,
+          "triangles": 4604
+        }
+      ],
+      "file": "1943-quarter-700.jpg",
+      "bytes": 59739
+    },
+    {
+      "name": "Gato class",
+      "year": 1944,
+      "region": 1,
+      "view": "beam",
+      "target": 700,
+      "previousTriangles": 1532,
+      "projectedWidth": 699.9391643327167,
+      "width": 760,
+      "height": 148,
+      "camera": [
+        -109.81117905848224,
+        -35.139577298714315,
+        0
+      ],
+      "rows": [
+        {
+          "severity": 0,
+          "changed": 0,
+          "peak": 0,
+          "total": 0,
+          "calls": 1,
+          "triangles": 4604
+        },
+        {
+          "severity": 0.09,
+          "changed": 862,
+          "peak": 48,
+          "total": 15575,
+          "calls": 1,
+          "triangles": 4604
+        },
+        {
+          "severity": 0.99,
+          "changed": 4315,
+          "peak": 88,
+          "total": 127029,
+          "calls": 1,
+          "triangles": 4604
+        }
+      ],
+      "file": "1944-beam-700.jpg",
+      "bytes": 39902
+    },
+    {
+      "name": "Gato class",
+      "year": 1944,
+      "region": 1,
+      "view": "quarter",
+      "target": 700,
+      "previousTriangles": 1532,
+      "projectedWidth": 699.9874543139894,
+      "width": 760,
+      "height": 292,
+      "camera": [
+        -68.38076626242236,
+        -34.8741907938354,
+        -58.80745898568322
+      ],
+      "rows": [
+        {
+          "severity": 0,
+          "changed": 0,
+          "peak": 0,
+          "total": 0,
+          "calls": 1,
+          "triangles": 4604
+        },
+        {
+          "severity": 0.09,
+          "changed": 731,
+          "peak": 50,
+          "total": 13256,
+          "calls": 1,
+          "triangles": 4604
+        },
+        {
+          "severity": 0.99,
+          "changed": 3250,
+          "peak": 94,
+          "total": 99624,
+          "calls": 1,
+          "triangles": 4604
+        }
+      ],
+      "file": "1944-quarter-700.jpg",
+      "bytes": 58263
+    },
+    {
+      "name": "E class",
+      "year": 1917,
+      "region": 3,
+      "view": "beam",
+      "target": 700,
+      "previousTriangles": 1464,
+      "projectedWidth": 699.9918751723103,
+      "width": 760,
+      "height": 181,
+      "camera": [
+        -63.61709650404236,
+        -20.357470881293555,
+        0
+      ],
+      "rows": [
+        {
+          "severity": 0,
+          "changed": 0,
+          "peak": 0,
+          "total": 0,
+          "calls": 1,
+          "triangles": 4536
+        },
+        {
+          "severity": 0.09,
+          "changed": 1232,
+          "peak": 51,
+          "total": 27952,
+          "calls": 1,
+          "triangles": 4536
+        },
+        {
+          "severity": 0.99,
+          "changed": 6266,
+          "peak": 93,
+          "total": 187204,
+          "calls": 1,
+          "triangles": 4536
+        }
+      ],
+      "file": "1917-beam-700.jpg",
+      "bytes": 49237
+    },
+    {
+      "name": "E class",
+      "year": 1917,
+      "region": 3,
+      "view": "quarter",
+      "target": 700,
+      "previousTriangles": 1464,
+      "projectedWidth": 699.9386350933829,
+      "width": 760,
+      "height": 315,
+      "camera": [
+        -40.236461476444724,
+        -20.52059535298681,
+        -34.603356869742456
+      ],
+      "rows": [
+        {
+          "severity": 0,
+          "changed": 0,
+          "peak": 0,
+          "total": 0,
+          "calls": 1,
+          "triangles": 4536
+        },
+        {
+          "severity": 0.09,
+          "changed": 951,
+          "peak": 52,
+          "total": 20621,
+          "calls": 1,
+          "triangles": 4536
+        },
+        {
+          "severity": 0.99,
+          "changed": 4429,
+          "peak": 98,
+          "total": 136517,
+          "calls": 1,
+          "triangles": 4536
+        }
+      ],
+      "file": "1917-quarter-700.jpg",
+      "bytes": 66340
+    }
+  ],
+  "scope": "Isolated player meshes and live material hooks. Matched 46° perspective with a centred crop, fixed underwater lights and fog at 38 m depth. Solid fog colour background. No seabed, motion, UI or particle effects.",
+  "rows": [
+    "Clean",
+    "Scrape 0.09",
+    "Severe 0.99"
+  ],
+  "time": 3,
+  "bay": 0,
+  "metric": "Changed pixels compare lossless RGBA before JPEG encoding, maximum absolute RGB channel difference from clean >= 3.",
+  "passed": true
+}

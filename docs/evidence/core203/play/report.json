@@ -1,0 +1,67 @@
+{
+  "viewport": {
+    "width": 1152,
+    "height": 720
+  },
+  "runs": [
+    {
+      "seed": 7,
+      "baseline": false,
+      "raw": "[95,7,160,[[0,\"ocean199-2\",0,\"manual\"],[159,\"survey\",\"Visual\"]],2159886578]",
+      "current": [
+        210,
+        12
+      ],
+      "helm": [
+        "36",
+        "38",
+        "9"
+      ],
+      "comparison": "Compare exits\nPaused 02:40 → Limit 22:00\nMANUAL COURSE · HOLD 210 S\nEast exit\n5.60 km\n\nTraffic 13:30–15:04\n\nNo entry by 22:00 on current orders.\n\nIf Fjord arrives solo · 12 s · no full hold\n\nOTHER EXIT · HOLD 12 S\nWest exit\n7.37 km\n\nNo traffic\n\nNo entry by 22:00 on current orders.\n\nConvoy timing uncertain\n\nIf Fjord arrives solo · 210 s · uncertain\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nAfter the objective, stay inside the selected exit for the time shown. Stripes mark traffic.\n\nBook East exit · 90 s\nBooking sets West exit to 210 s. Both waits are final, even if Fjord arrives solo. You can still switch exits. Book before 06:00 or Fjord’s arrival, whichever comes first.\nEsc keeps paused\nSelect West exit\nKeep East exit",
+      "footer": {
+        "x": 863,
+        "y": 490.0625,
+        "width": 274,
+        "height": 212.9375
+      },
+      "kept": true,
+      "booking": {
+        "x": 863,
+        "y": 496.0625,
+        "width": 273.984375,
+        "height": 42
+      },
+      "saved": "[95,7,160,[[0,\"ocean199-2\",0,\"manual\"],[159,\"survey\",\"Visual\"],[160,\"bookExit\",null]],818753623]",
+      "restored": "Compare exits\nPaused 02:40 → Limit 22:00\nMANUAL COURSE · HOLD 90 S\nEast exit\n5.60 km\n\nTraffic 13:30–15:04\n\nNo entry by 22:00 on current orders.\n\nOTHER EXIT · HOLD 210 S\nWest exit\n7.37 km\n\nNo traffic\n\nNo entry by 22:00 on current orders.\n\nConvoy timing uncertain\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nAfter the objective, stay inside the selected exit for the time shown. Stripes mark traffic.\n\nEast exit booked at 02:40. Both holds fixed.\nEsc keeps paused\nSelect West exit\nKeep East exit",
+      "convoy": "Convoy\n02:40 · Paused\n\nCamera · Sable\n\nFjord\nSailing independently\nBergen\nPort hold\nPuffin\nHolding back for convoy\nFjord · Cargo liner\n6.21 km from Sable\nFjord’s pilot · 11:00 · Left group at 01:59\nEast exit booked\nCurrent waits · East 90 s · West 210 s\nThrough water\n038°\n9.0 kn\nOver ground\n035°\n9.8 kn\nCurrent to\n006°\n0.9 kn\nRecent activity\n01:59\nSailing independently\n00:00\nUnder way\nLive report · Fjord\nFit Sable + Fjord on chart\nBack\nFollow Fjord in exterior"
+    },
+    {
+      "seed": 28,
+      "baseline": false,
+      "raw": "[95,28,415,[[0,\"ocean199-2\",0,\"manual\"],[415,\"support\",0],[415,\"repair\",null],[415,\"survey\",\"Visual\"]],3684468380]",
+      "current": [
+        210,
+        12
+      ],
+      "helm": [
+        "36",
+        "38",
+        "0"
+      ],
+      "comparison": "Port waits\n06:55 · Repair 60s\n\nCurrent waits · East 210 s · West 12 s\n\nExit changes resume after repair. Booking leaves your orders unchanged.\n\nBook East exit · 90 s\nBooking sets West exit to 210 s. Both waits are final, even if Fjord arrives solo. Book before 12:00 or Fjord’s arrival, whichever comes first.\nKeep waits",
+      "kept": true,
+      "booking": {
+        "x": 863,
+        "y": 192.671875,
+        "width": 273.984375,
+        "height": 42
+      },
+      "saved": "[95,28,415,[[0,\"ocean199-2\",0,\"manual\"],[415,\"support\",0],[415,\"repair\",null],[415,\"survey\",\"Visual\"],[415,\"bookExit\",null]],2231184264]",
+      "convoy": "Convoy\n06:55 · Paused\n\nCamera · Sable\n\nFjord\nUnder way\nBergen\nUnder way\nPuffin\nUnder way\nFjord · Cargo liner\n7.54 km from Sable\nFjord’s pilot · 17:00 · With convoy\nEast exit booked\nCurrent waits · East 90 s · West 210 s\nThrough water\n027°\n9.0 kn\nOver ground\n033°\n8.1 kn\nCurrent to\n168°\n1.3 kn\nRecent activity\n05:51\nUnder way\n02:45\nHolding back for convoy\n01:40\nUnder way\n00:38\nHeavy seas · speed limited\n00:00\nUnder way\nLive report · Fjord\nFit Sable + Fjord on chart\nBack\nFollow Fjord in exterior"
+    }
+  ],
+  "sha256": "b2eae218b081aeaf547a3351fd5ca4cf0d08e96413e658a36f6690ff2520d143",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "passed": true
+}

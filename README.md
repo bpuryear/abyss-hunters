@@ -1,5 +1,45 @@
 # Project Abyss
 
+**0.220 · [Depth forecast cursor](docs/PROFILE220.md)** · Press Y and hover over the profile or projected chart path to see the same moment in both views. Chart clicks still control the helm.
+
+**0.219 · [Northern kelp](docs/KELP219.md)** · Look for moving stands in water 5–32 m deep off Norway and Iceland. Use Balanced or higher in the submerged exterior.
+
+**0.218 · [Shallow camera](docs/COAST218.md)** · Near shore, the detailed seabed now takes precedence over distant coast geometry in submerged views.
+
+**0.217 · [Shelf material](docs/SHELF217.md)** · In the Norwegian Sea, inspect the seabed in the exterior view. Balanced and higher settings show broken stone and gravel. Economy keeps the lighter floor.
+
+**0.216 · [Convoy exteriors](docs/CONVOY216.md)** · In Open ocean, open Convoy, select a ship and choose Follow. See the [model and environment roadmap](docs/ASSET_ROADMAP.md).
+
+**0.215 · [Wildlife](docs/WILDLIFE215.md)** · Orbit your submerged boat in Open ocean for a sense of scale. Herring and dolphins also appear off Iceland and Norway. Economy gameplay omits them.
+
+**0.214 · [Leak status](docs/CONTAINMENT214.md)** · The exterior shows when water is rising, a leak is contained or a section has been sealed. A contained leak can still limit handling.
+
+**0.213 · [Grounding](docs/GROUNDING213.md)** · Check the underside in the exterior view after touching bottom. A heavy scrape can leave a lasting dent even after the crew seals a leak.
+
+**0.212 · [Shared terminal crew](docs/TERMINAL212.md)** · Check the berth queue in Convoy (I) and open Earlier change in Watch (K) to trace a delayed delivery. Older patrol saves may replay differently.
+
+**0.211 · [Exterior repairs](docs/REPAIR211.md)** · Repairs at zero water can keep the corner HUD. Shift+O toggles the full view.
+
+**0.210 · [Patrol chart](docs/QUIET210.md)** · The current task stays in the sidebar. Look for Return in the exit strip and the repair countdown beside speed.
+
+**0.209 · [Long patrol performance](docs/FORECAST209.md)** · Comparing exits takes less calculation time on typical measured runs. Slow openings remain possible.
+
+**0.208 · [Compare exit waits](docs/COMPARE208.md)** · Press Q to see how booking the selected exit affects both waits. Selection and booking stay separate.
+
+**0.207 · [Puffin’s berth service](docs/SHUTTLE207.md)** · New long patrols keep the tug moving after the convoy arrives. Inspect Puffin in Convoy (I) to see how delayed cargo changes its schedule.
+
+**0.206 · [Keyboard control](docs/FOCUS206.md)** · Q opens the comparison without selecting a booking. The long patrol clock labels elapsed time and the limit. Free patrol shows an optional return after the assignment expires.
+
+**0.205 · [Long patrol saves](docs/REPLAY205.md)** · Continue opens the paused patrol without replaying the whole voyage again when the checkpoint is unchanged.
+
+**0.204 · [Long patrol](docs/LONG204.md)** · Choose Long patrol in regional Open ocean to keep sailing after the 22-minute assignment expires. Return through either exit or stay out for up to two game hours.
+
+**0.203 · [Port reservations](docs/PORT203.md)** · In regional Open ocean with unequal exit waits, press Q to compare a fixed 90-second hold against the changing pilot schedule. Booking is final. You can still switch exits after booking.
+
+**0.202 · [Busy watch](docs/CREW202.md)** · Continue battle shows the next crew task first. A pending report stays visible on the restored chart even with the sidebar folded.
+
+**0.201 · [Watch reports](docs/INTERVAL201.md)** · The timing game has been retired. Crew reports continue while you work, with the selected exit visible.
+
 **0.200 · [Resume recap](docs/RESUME200.md)** · Hover or focus Continue battle to review saved Open ocean orders, work in progress and the East exit schedule. The chart opens paused.
 
 **0.199 · [Civilian captains](docs/CAPTAINS199.md)** · Fjord may slow down for Bergen even when it risks missing the pilot appointment. Press I on the chart to compare current waits with a possible change, or K to see when the captain decided.
@@ -294,17 +334,9 @@ Compare encounters 97 and 197 in **Choose patrol**. The nearer passage changes b
 
 **Damage control** now pins the crew assignment and remaining time to the compartment. A separate color marks the room being inspected. Both crews are listed on Main when both have orders.
 
-### Pulse practice
+### Watch reports
 
-From **Ammo → Pulse practice**, choose **Start**, then press **F** or click **Pulse** as the white line crosses each striped band. A counted tap stays marked. An early press can be corrected while the band is open. Try **Half speed** to double the time available, or pause and resume. At the end, **Retry same** repeats the exercise and **New pattern** moves all three bands. Escape returns to the loadout.
-
-Before any completed run, practice lasts 18 seconds at normal speed. After that it copies the latest completed run, which lasts 18 to 36 seconds. A practice score stays separate from the encounter. Practice holds the battle clock without spending supplies. Switching away from the window pauses practice and requires a manual resume.
-
-### Contact challenge
-
-Open **Ammo** at lower left and select **Echo** for the contact challenge. Press **W** for the underwater camera. At 1×, press **F** once in the bright band on each of three sweeps. Watch the brackets close around the vessel. Zero or one success means a miss, two advances the vessel by one damage stage and three by two.
-
-A cyan line on the chart and camera inset shows how far the timed scene has progressed. The line uses the positions at the start of the scene and disappears when it ends. The game returns to 1× as the scene begins. A bell marks the start of each bright band at 1×. Early, late and repeated presses are ignored. Fold orders with **O** to place the console above the chart. Opening either crew deck holds the clock during the challenge. Drift and Tide keep their support and pumping bonuses. Scene length varies from 18 to 36 seconds with opening distance. Older checkpoints keep their original layout.
+A pending event needs no timed response. Stay on the chart, inspect the crew or switch views. Press K for the Watch log. The crew acknowledges the event and reports the result separately.
 
 Choose **Single battle** for a live, repeatable Norwegian Sea encounter. It opens in External with a chart inset. **Space** pauses, **V** changes view, **O** folds orders and **Esc** lets you restart. Choose **Save battle** from Esc or **Save and leave** under Return to title. **Continue single battle** restores the last manual checkpoint paused on the chart. Press Space to continue. Patrols and campaigns keep their own saves. If another tab is saving, Single battle keeps your current session open. Review the existing checkpoint before retrying. Use the same browser profile and file location. Private browsing, moving the HTML or clearing site data may lose access.
 
