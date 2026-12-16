@@ -1,0 +1,371 @@
+{
+  "errors": [],
+  "normal": {
+    "before": {
+      "journalUnchanged": true,
+      "focus": "external",
+      "time": "00:18",
+      "paused": true,
+      "orders": [
+        "36",
+        "0",
+        "220"
+      ],
+      "hit": "map",
+      "ahead": false,
+      "hint": ""
+    },
+    "held": {
+      "journalUnchanged": true,
+      "focus": "map",
+      "time": "00:18",
+      "paused": true,
+      "orders": [
+        "36",
+        "0",
+        "220"
+      ],
+      "hit": "map",
+      "ahead": false,
+      "hint": ""
+    },
+    "released": {
+      "journalUnchanged": true,
+      "focus": "confirmHeading",
+      "time": "00:18",
+      "paused": true,
+      "orders": [
+        "36",
+        "0",
+        "220"
+      ],
+      "hit": "",
+      "ahead": false,
+      "modal": "Review heading",
+      "hint": "PREVIEW · Gold proposal · Dotted current track"
+    },
+    "returned": {
+      "journalUnchanged": true,
+      "focus": "map",
+      "time": "00:18",
+      "paused": true,
+      "orders": [
+        "36",
+        "0",
+        "220"
+      ],
+      "hit": "map",
+      "ahead": false,
+      "hint": ""
+    },
+    "next": {
+      "journalUnchanged": true,
+      "focus": "confirmHeading",
+      "time": "00:18",
+      "paused": true,
+      "orders": [
+        "36",
+        "0",
+        "220"
+      ],
+      "hit": "",
+      "ahead": false,
+      "modal": "Review heading",
+      "hint": "PREVIEW · Gold proposal · Dotted current track"
+    }
+  },
+  "watchBack": {
+    "before": {
+      "journalUnchanged": true,
+      "focus": "external",
+      "time": "00:18",
+      "paused": true,
+      "orders": [
+        "36",
+        "0",
+        "220"
+      ],
+      "hit": "map",
+      "ahead": false,
+      "hint": ""
+    },
+    "held": {
+      "journalUnchanged": true,
+      "focus": "map",
+      "time": "00:18",
+      "paused": true,
+      "orders": [
+        "36",
+        "0",
+        "220"
+      ],
+      "hit": "map",
+      "ahead": false,
+      "hint": ""
+    },
+    "released": {
+      "journalUnchanged": true,
+      "focus": "map",
+      "time": "00:18",
+      "paused": true,
+      "orders": [
+        "36",
+        "0",
+        "220"
+      ],
+      "hit": "map",
+      "ahead": false,
+      "hint": ""
+    },
+    "returned": {
+      "journalUnchanged": true,
+      "focus": "map",
+      "time": "00:18",
+      "paused": true,
+      "orders": [
+        "36",
+        "0",
+        "220"
+      ],
+      "hit": "map",
+      "ahead": false,
+      "hint": ""
+    },
+    "next": {
+      "journalUnchanged": true,
+      "focus": "confirmHeading",
+      "time": "00:18",
+      "paused": true,
+      "orders": [
+        "36",
+        "0",
+        "220"
+      ],
+      "hit": "",
+      "ahead": false,
+      "modal": "Review heading",
+      "hint": "PREVIEW · Gold proposal · Dotted current track"
+    }
+  },
+  "profile": {
+    "before": {
+      "journalUnchanged": true,
+      "focus": "external",
+      "time": "00:18",
+      "paused": true,
+      "orders": [
+        "36",
+        "0",
+        "220"
+      ],
+      "hit": "map",
+      "ahead": false,
+      "hint": ""
+    },
+    "held": {
+      "journalUnchanged": true,
+      "focus": "aheadGraph",
+      "time": "00:18",
+      "paused": true,
+      "orders": [
+        "36",
+        "0",
+        "220"
+      ],
+      "hit": "map",
+      "ahead": true,
+      "hint": ""
+    },
+    "released": {
+      "journalUnchanged": true,
+      "focus": "aheadGraph",
+      "time": "00:18",
+      "paused": true,
+      "orders": [
+        "36",
+        "0",
+        "220"
+      ],
+      "hit": "map",
+      "ahead": true,
+      "hint": ""
+    },
+    "returned": {
+      "journalUnchanged": true,
+      "focus": "map",
+      "time": "00:18",
+      "paused": true,
+      "orders": [
+        "36",
+        "0",
+        "220"
+      ],
+      "hit": "map",
+      "ahead": false,
+      "hint": ""
+    },
+    "next": {
+      "journalUnchanged": true,
+      "focus": "confirmHeading",
+      "time": "00:18",
+      "paused": true,
+      "orders": [
+        "36",
+        "0",
+        "220"
+      ],
+      "hit": "",
+      "ahead": false,
+      "modal": "Review heading",
+      "hint": "PREVIEW · Gold proposal · Dotted current track"
+    }
+  },
+  "watch": {
+    "before": {
+      "journalUnchanged": true,
+      "focus": "external",
+      "time": "00:18",
+      "paused": true,
+      "orders": [
+        "36",
+        "0",
+        "220"
+      ],
+      "hit": "map",
+      "ahead": false,
+      "hint": ""
+    },
+    "held": {
+      "journalUnchanged": true,
+      "focus": "logClock",
+      "time": "00:18",
+      "paused": true,
+      "orders": [
+        "36",
+        "0",
+        "220"
+      ],
+      "hit": "searchCount",
+      "ahead": false,
+      "modal": "Watch log",
+      "hint": ""
+    },
+    "released": {
+      "journalUnchanged": true,
+      "focus": "logClock",
+      "time": "00:18",
+      "paused": true,
+      "orders": [
+        "36",
+        "0",
+        "220"
+      ],
+      "hit": "searchCount",
+      "ahead": false,
+      "modal": "Watch log",
+      "hint": ""
+    },
+    "returned": {
+      "journalUnchanged": true,
+      "focus": "map",
+      "time": "00:18",
+      "paused": true,
+      "orders": [
+        "36",
+        "0",
+        "220"
+      ],
+      "hit": "map",
+      "ahead": false,
+      "hint": ""
+    },
+    "next": {
+      "journalUnchanged": true,
+      "focus": "confirmHeading",
+      "time": "00:18",
+      "paused": true,
+      "orders": [
+        "36",
+        "0",
+        "220"
+      ],
+      "hit": "",
+      "ahead": false,
+      "modal": "Review heading",
+      "hint": "PREVIEW · Gold proposal · Dotted current track"
+    }
+  },
+  "resume": {
+    "before": {
+      "journalUnchanged": true,
+      "focus": "external",
+      "time": "00:18",
+      "paused": true,
+      "orders": [
+        "36",
+        "0",
+        "220"
+      ],
+      "hit": "map",
+      "ahead": false,
+      "hint": ""
+    },
+    "held": {
+      "journalUnchanged": true,
+      "focus": "map",
+      "time": "00:18",
+      "paused": false,
+      "orders": [
+        "36",
+        "0",
+        "220"
+      ],
+      "hit": "map",
+      "ahead": false,
+      "hint": ""
+    },
+    "released": {
+      "journalUnchanged": true,
+      "focus": "map",
+      "time": "00:18",
+      "paused": false,
+      "orders": [
+        "36",
+        "0",
+        "220"
+      ],
+      "hit": "map",
+      "ahead": false,
+      "hint": ""
+    },
+    "returned": {
+      "journalUnchanged": true,
+      "focus": "map",
+      "time": "00:18",
+      "paused": true,
+      "orders": [
+        "36",
+        "0",
+        "220"
+      ],
+      "hit": "map",
+      "ahead": false,
+      "hint": ""
+    },
+    "next": {
+      "journalUnchanged": true,
+      "focus": "confirmHeading",
+      "time": "00:18",
+      "paused": true,
+      "orders": [
+        "36",
+        "0",
+        "220"
+      ],
+      "hit": "",
+      "ahead": false,
+      "modal": "Review heading",
+      "hint": "PREVIEW · Gold proposal · Dotted current track"
+    }
+  }
+}

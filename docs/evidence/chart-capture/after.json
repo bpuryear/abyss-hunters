@@ -1,0 +1,682 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "a18a8f8988c49421ffc63d9a5cf679a2c6180d27ebd83e34952d32d9ead0ccba",
+  "runs": [
+    {
+      "width": 960,
+      "height": 540,
+      "scale": 120,
+      "mode": "manual",
+      "raw": "[103,1987,18,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0],[0,\"depth\",220]],1189939941]",
+      "steps": {
+        "forecast": {
+          "during": {
+            "clock": "00:18",
+            "paused": true,
+            "focus": "aheadGraph",
+            "orders": [
+              36,
+              0,
+              220
+            ],
+            "screen": "",
+            "profile": true,
+            "ring": [
+              480.3282165527344,
+              320.0561828613281
+            ],
+            "captured": false
+          },
+          "after": {
+            "clock": "00:18",
+            "paused": true,
+            "focus": "aheadGraph",
+            "orders": [
+              36,
+              0,
+              220
+            ],
+            "screen": "",
+            "profile": true,
+            "ring": [
+              480.3282165527344,
+              320.0561828613281
+            ],
+            "captured": false
+          }
+        },
+        "closeForecast": {
+          "during": {
+            "clock": "00:18",
+            "paused": true,
+            "focus": "map",
+            "orders": [
+              36,
+              0,
+              220
+            ],
+            "screen": "",
+            "profile": false,
+            "ring": [
+              480.3282165527344,
+              320.0561828613281
+            ],
+            "captured": false
+          },
+          "after": {
+            "clock": "00:18",
+            "paused": true,
+            "focus": "map",
+            "orders": [
+              36,
+              0,
+              220
+            ],
+            "screen": "",
+            "profile": false,
+            "ring": [
+              480.3282165527344,
+              320.0561828613281
+            ],
+            "captured": false
+          }
+        },
+        "watch": {
+          "during": {
+            "clock": "00:18",
+            "paused": true,
+            "focus": "logClock",
+            "orders": [
+              36,
+              0,
+              220
+            ],
+            "screen": "message",
+            "profile": false,
+            "ring": [
+              480.3282165527344,
+              320.0561828613281
+            ],
+            "captured": false
+          },
+          "after": {
+            "clock": "00:18",
+            "paused": true,
+            "focus": "logClock",
+            "orders": [
+              36,
+              0,
+              220
+            ],
+            "screen": "message",
+            "profile": false,
+            "ring": [
+              480.3282165527344,
+              320.0561828613281
+            ],
+            "captured": false
+          }
+        },
+        "watchBack": {
+          "during": {
+            "clock": "00:18",
+            "paused": true,
+            "focus": "map",
+            "orders": [
+              36,
+              0,
+              220
+            ],
+            "screen": "",
+            "profile": false,
+            "ring": [
+              480.3282165527344,
+              320.0561828613281
+            ],
+            "captured": false
+          },
+          "after": {
+            "clock": "00:18",
+            "paused": true,
+            "focus": "map",
+            "orders": [
+              36,
+              0,
+              220
+            ],
+            "screen": "",
+            "profile": false,
+            "ring": [
+              480.3282165527344,
+              320.0561828613281
+            ],
+            "captured": false
+          }
+        },
+        "resume": {
+          "during": {
+            "clock": "00:18",
+            "paused": false,
+            "focus": "map",
+            "orders": [
+              36,
+              0,
+              220
+            ],
+            "screen": "",
+            "profile": false,
+            "ring": [
+              480.3282165527344,
+              320.0561828613281
+            ],
+            "captured": false
+          },
+          "after": {
+            "clock": "00:18",
+            "paused": false,
+            "focus": "map",
+            "orders": [
+              36,
+              0,
+              220
+            ],
+            "screen": "",
+            "profile": false,
+            "ring": [
+              480.3282165527344,
+              320.0561828613281
+            ],
+            "captured": false
+          }
+        }
+      },
+      "start": {
+        "clock": "00:18",
+        "paused": true,
+        "focus": "external",
+        "orders": [
+          36,
+          0,
+          220
+        ],
+        "screen": "",
+        "profile": false,
+        "ring": [
+          480.3282165527344,
+          320.0561828613281
+        ],
+        "captured": false
+      },
+      "drag": {
+        "clock": "00:18",
+        "paused": false,
+        "focus": "map",
+        "orders": [
+          36,
+          0,
+          220
+        ],
+        "screen": "",
+        "profile": false,
+        "ring": [
+          415.3282165527344,
+          320.0561828613281
+        ],
+        "captured": false
+      },
+      "fresh": {
+        "clock": "00:18",
+        "paused": false,
+        "focus": "map",
+        "orders": [
+          87,
+          0,
+          220
+        ],
+        "screen": "",
+        "profile": false,
+        "ring": [
+          415.3282165527344,
+          320.0561828613281
+        ],
+        "captured": false
+      }
+    },
+    {
+      "width": 960,
+      "height": 540,
+      "scale": 120,
+      "mode": "waypoint",
+      "raw": "[22,7,1,[[0,\"ocean160\",0,\"auto\"],[0,\"waypoint\",[200,350,\"stop\"]]],3439210216]",
+      "steps": {
+        "cancel": {
+          "during": {
+            "clock": "00:01",
+            "paused": true,
+            "focus": "map",
+            "orders": [
+              30,
+              16,
+              38
+            ],
+            "screen": "",
+            "profile": false,
+            "ring": [
+              480.0471496582031,
+              320.6925964355469
+            ],
+            "captured": false
+          },
+          "after": {
+            "clock": "00:01",
+            "paused": true,
+            "focus": "map",
+            "orders": [
+              30,
+              16,
+              38
+            ],
+            "screen": "",
+            "profile": false,
+            "ring": [
+              480.0471496582031,
+              320.6925964355469
+            ],
+            "captured": false
+          }
+        }
+      },
+      "start": {
+        "clock": "00:01",
+        "paused": true,
+        "focus": "external",
+        "orders": [
+          30,
+          16,
+          38
+        ],
+        "screen": "",
+        "profile": false,
+        "ring": [
+          480.0471496582031,
+          320.6925964355469
+        ],
+        "captured": false
+      },
+      "drag": {
+        "clock": "00:01",
+        "paused": true,
+        "focus": "map",
+        "orders": [
+          30,
+          16,
+          38
+        ],
+        "screen": "",
+        "profile": false,
+        "ring": [
+          415.0471496582031,
+          320.6925964355469
+        ],
+        "captured": false
+      },
+      "fresh": {
+        "clock": "00:01",
+        "paused": true,
+        "focus": "confirmHeading",
+        "orders": [
+          30,
+          16,
+          38
+        ],
+        "screen": "reviewHeading",
+        "profile": false,
+        "ring": [
+          415.0471496582031,
+          320.6925964355469
+        ],
+        "captured": false
+      }
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "mode": "manual",
+      "raw": "[103,1987,18,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0],[0,\"depth\",220]],1189939941]",
+      "steps": {
+        "forecast": {
+          "during": {
+            "clock": "00:18",
+            "paused": true,
+            "focus": "aheadGraph",
+            "orders": [
+              36,
+              0,
+              220
+            ],
+            "screen": "",
+            "profile": true,
+            "ring": [
+              640.4625244140625,
+              430.53369140625
+            ],
+            "captured": false
+          },
+          "after": {
+            "clock": "00:18",
+            "paused": true,
+            "focus": "aheadGraph",
+            "orders": [
+              36,
+              0,
+              220
+            ],
+            "screen": "",
+            "profile": true,
+            "ring": [
+              640.4625244140625,
+              430.53369140625
+            ],
+            "captured": false
+          }
+        },
+        "closeForecast": {
+          "during": {
+            "clock": "00:18",
+            "paused": true,
+            "focus": "map",
+            "orders": [
+              36,
+              0,
+              220
+            ],
+            "screen": "",
+            "profile": false,
+            "ring": [
+              640.4625244140625,
+              430.53369140625
+            ],
+            "captured": false
+          },
+          "after": {
+            "clock": "00:18",
+            "paused": true,
+            "focus": "map",
+            "orders": [
+              36,
+              0,
+              220
+            ],
+            "screen": "",
+            "profile": false,
+            "ring": [
+              640.4625244140625,
+              430.53369140625
+            ],
+            "captured": false
+          }
+        },
+        "watch": {
+          "during": {
+            "clock": "00:18",
+            "paused": true,
+            "focus": "logClock",
+            "orders": [
+              36,
+              0,
+              220
+            ],
+            "screen": "message",
+            "profile": false,
+            "ring": [
+              640.4625244140625,
+              430.53369140625
+            ],
+            "captured": false
+          },
+          "after": {
+            "clock": "00:18",
+            "paused": true,
+            "focus": "logClock",
+            "orders": [
+              36,
+              0,
+              220
+            ],
+            "screen": "message",
+            "profile": false,
+            "ring": [
+              640.4625244140625,
+              430.53369140625
+            ],
+            "captured": false
+          }
+        },
+        "watchBack": {
+          "during": {
+            "clock": "00:18",
+            "paused": true,
+            "focus": "map",
+            "orders": [
+              36,
+              0,
+              220
+            ],
+            "screen": "",
+            "profile": false,
+            "ring": [
+              640.4625244140625,
+              430.53369140625
+            ],
+            "captured": false
+          },
+          "after": {
+            "clock": "00:18",
+            "paused": true,
+            "focus": "map",
+            "orders": [
+              36,
+              0,
+              220
+            ],
+            "screen": "",
+            "profile": false,
+            "ring": [
+              640.4625244140625,
+              430.53369140625
+            ],
+            "captured": false
+          }
+        },
+        "resume": {
+          "during": {
+            "clock": "00:18",
+            "paused": false,
+            "focus": "map",
+            "orders": [
+              36,
+              0,
+              220
+            ],
+            "screen": "",
+            "profile": false,
+            "ring": [
+              640.4625244140625,
+              430.53369140625
+            ],
+            "captured": false
+          },
+          "after": {
+            "clock": "00:18",
+            "paused": false,
+            "focus": "map",
+            "orders": [
+              36,
+              0,
+              220
+            ],
+            "screen": "",
+            "profile": false,
+            "ring": [
+              640.4625244140625,
+              430.53369140625
+            ],
+            "captured": false
+          }
+        }
+      },
+      "start": {
+        "clock": "00:18",
+        "paused": true,
+        "focus": "external",
+        "orders": [
+          36,
+          0,
+          220
+        ],
+        "screen": "",
+        "profile": false,
+        "ring": [
+          640.4625244140625,
+          430.53369140625
+        ],
+        "captured": false
+      },
+      "drag": {
+        "clock": "00:18",
+        "paused": false,
+        "focus": "map",
+        "orders": [
+          36,
+          0,
+          220
+        ],
+        "screen": "",
+        "profile": false,
+        "ring": [
+          575.4625244140625,
+          430.53369140625
+        ],
+        "captured": false
+      },
+      "fresh": {
+        "clock": "00:18",
+        "paused": false,
+        "focus": "map",
+        "orders": [
+          86,
+          0,
+          220
+        ],
+        "screen": "",
+        "profile": false,
+        "ring": [
+          575.4625244140625,
+          430.53369140625
+        ],
+        "captured": false
+      }
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "mode": "waypoint",
+      "raw": "[22,7,1,[[0,\"ocean160\",0,\"auto\"],[0,\"waypoint\",[200,350,\"stop\"]]],3439210216]",
+      "steps": {
+        "cancel": {
+          "during": {
+            "clock": "00:01",
+            "paused": true,
+            "focus": "map",
+            "orders": [
+              30,
+              16,
+              38
+            ],
+            "screen": "",
+            "profile": false,
+            "ring": [
+              640.0664672851562,
+              431.43048095703125
+            ],
+            "captured": false
+          },
+          "after": {
+            "clock": "00:01",
+            "paused": true,
+            "focus": "map",
+            "orders": [
+              30,
+              16,
+              38
+            ],
+            "screen": "",
+            "profile": false,
+            "ring": [
+              640.0664672851562,
+              431.43048095703125
+            ],
+            "captured": false
+          }
+        }
+      },
+      "start": {
+        "clock": "00:01",
+        "paused": true,
+        "focus": "external",
+        "orders": [
+          30,
+          16,
+          38
+        ],
+        "screen": "",
+        "profile": false,
+        "ring": [
+          640.0664672851562,
+          431.43048095703125
+        ],
+        "captured": false
+      },
+      "drag": {
+        "clock": "00:01",
+        "paused": true,
+        "focus": "map",
+        "orders": [
+          30,
+          16,
+          38
+        ],
+        "screen": "",
+        "profile": false,
+        "ring": [
+          575.0664672851562,
+          431.43048095703125
+        ],
+        "captured": false
+      },
+      "fresh": {
+        "clock": "00:01",
+        "paused": true,
+        "focus": "confirmHeading",
+        "orders": [
+          30,
+          16,
+          38
+        ],
+        "screen": "reviewHeading",
+        "profile": false,
+        "ring": [
+          575.0664672851562,
+          431.43048095703125
+        ],
+        "captured": false
+      }
+    }
+  ],
+  "losses": [],
+  "errors": [],
+  "passed": true
+}

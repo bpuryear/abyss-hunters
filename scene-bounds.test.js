@@ -47,7 +47,7 @@ test('a panel blocks chart clicks and opening mid-click cancels the order',t=>{
   canvas.onpointerup(p)
   assert.equal(orders.length,1)
   orders.length=0
-  for(const cancel of [()=>canvas.onpointercancel(p),()=>map.adjust('in'),()=>map.setInset(true)]){
+  for(const cancel of [()=>canvas.onblur(),()=>canvas.onpointercancel(p),()=>map.adjust('in'),()=>map.setInset(true)]){
     canvas.onpointerdown(p)
     assert.equal(captured,8)
     cancel()

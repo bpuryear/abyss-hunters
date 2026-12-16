@@ -994,7 +994,10 @@ function show(title,html,back='Close',paper=false,screen='message'){
     heading.tabIndex=-1
     heading.autofocus=true
   }
-  if(!panel.open)panel.showModal()
+  if(!panel.open){
+    map.cancelDrag()
+    panel.showModal()
+  }
   panel.scrollTop=0
   if(heading){
     if(passage)observeForecasts(panel)
@@ -1218,7 +1221,15 @@ function cameraControls(){
     render?.releasePin()
   }
 }
+let chartTool,chartPaused
 function refresh(){
+  // A held chart press must never turn into a different command on release.
+  const tool=measuring?'measure':plotting?'waypoint':'heading'
+  if(tool!==chartTool||paused!==chartPaused){
+    map.cancelDrag()
+    chartTool=tool
+    chartPaused=paused
+  }
   if(s?.battle?.survey164)selectedId=s.battle.selected
   if(!canObserve(focusId)){focusId=null;render?.cut()}
   if(formation&&(station||photo||inWake()||!s.battle?.convoy?.members.some(v=>v.id===focusId)))formation=false
@@ -3356,6 +3367,8 @@ document.onkeydown=e=>{
   if(measuring&&e.code==='Escape'){e.preventDefault();endMeasure();refresh();return}
   if(e.code==='KeyY'&&!$('toggleAhead').hidden&&!e.target.closest('input,textarea,select,[contenteditable]')){
     e.preventDefault()
+    // Closing the graph can leave focus on the pressed chart.
+    map.cancelDrag()
     $('toggleAhead').click()
     return
   }
@@ -3424,6 +3437,7 @@ document.onvisibilitychange=()=>{
   meter.reset()
   adaptive.sample(performance.now(),false)
   if(!document.hidden)return
+  map.cancelDrag()
   // The browser may stop animation frames before the next mix update.
   sound?.update(watchView(s),true,0)
   if(s&&!s.result){
