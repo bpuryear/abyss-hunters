@@ -1166,19 +1166,22 @@ export function createOcean(canvas){
    displayed.surfacedTransit=!!(unit?.model&&unit.kind==='sub'&&focus?.depth===0)
    const ownLow=lowOrbit&&!focus&&bluewater&&!sharedOrbit
    const distance=ownLow?submergedOrbit(rad,depth):seaOrbit(rad,convoy)
+   const orbit=bluewater&&!sharedOrbit?Math.max(distance,(unit?.length??105)*.5+12):
+     orbitDistance(unit?.length??105,focus?.kind==='site',sharedOrbit,rad,b?.offshore&&!!focus)
+   const elevation=autoElevation&&depth-origin.y>8?-.055:el
+   // Keep model framing when leaving Photo with Keep angle. Common scale
+   // and ordinary contacts use the helm orbit, even on the same patrol.
    const pin=deckDetail&&focus&&!group&&!inWake&&!sharedOrbit&&!focus.loss&&deckFocus(unit,deckDetail)
-   const orbit=pin?rad/105*deckDistance(unit,deckDetail):bluewater&&!sharedOrbit?Math.max(distance,(unit?.length??105)*.5+12):
-     focus&&unit?.model&&!sharedOrbit?transitOrbit(unit.length,rad):
-     b?.offshore&&focus&&focus.kind!=='site'&&!sharedOrbit?Math.max(125,rad*1.6):
-     orbitDistance(unit?.length??105,focus?.kind==='site',sharedOrbit,rad)
-   const elevation=autoElevation&&depth-origin.y>8?-.055:el+(pin&&deckDistance(unit,deckDetail)<11?.13:0)
-   baseElevation=elevation
+   const detailRange=pin?deckDistance(unit,deckDetail):0
+   const framed=pin?rad/105*detailRange:
+     focus&&unit?.model&&!bluewater&&!sharedOrbit?transitOrbit(unit.length,rad):orbit
+   baseElevation=elevation+(pin&&detailRange<11?.13:0)
    lastMotion=motion
-   const viewRadius=orbit*motion.zoom*Math.max(1,1.62*h/Math.max(1,w-sidebar-chartWidth))
+   const viewRadius=framed*motion.zoom*Math.max(1,1.62*h/Math.max(1,w-sidebar-chartWidth))
    const liftCamera=(focus?.kind==='site'?8:3)+.46*Math.cos(t*.36)
    const pitch=ownLow&&render.followBoat&&!transit?
-     followPitch(elevation,viewRadius,depth-origin.y-liftCamera):elevation
-   followElevation=pitch!==elevation?pitch:undefined
+     followPitch(baseElevation,viewRadius,depth-origin.y-liftCamera):baseElevation
+   followElevation=pitch!==baseElevation?pitch:undefined
    const inclination=Math.PI/2-pitch-motion.elevation
    const normalYaw=turnYaw+.025*Math.sin(t*.24)
    const yaw=savedOrbit?normalYaw:compass.update(s.heading,normalYaw,az,viewRadius*Math.sin(inclination))

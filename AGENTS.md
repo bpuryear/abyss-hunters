@@ -289,3 +289,5 @@ Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art owns `art/biscay-boats` on #270. [Compare four French submarine profiles](docs/FRENCH_SUBMARINES.md) at common scale. Check their 1987 Coastal drill crossings in scenarios 4 and 5, deck animation, zoom, Home, chart and reload. Build owns scheduled encounters and patrol controls.
 
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art owns `art/deck-views` on #272. [Review deck views](docs/DECK_VIEWS.md) at Full, Dim and Off in the viewer. Check rail and cable occlusion, return to Full, mobile and Compare. No changes to patrol cameras or gameplay.
+
+Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) and #3. Art owns `art/fleet-compat` on #275. Verify a clean dry run with main, matching hull and deck framing, Home and reload in both Coastal drill sizes, and unchanged campaign preview. Build retains integration and merge ownership.
