@@ -1,3 +1,5 @@
+import {manualOrders} from './helm-action.js'
+import {exitDistance} from './arrival-status.js'
 import {unlocked} from './withdrawal.js'
 import {isPilot} from './permit104.js'
 import {recalled} from './patrol-duty.js'
@@ -1037,7 +1039,8 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       c.textAlign='center'
       if(convoyFocus&&s.battle.survey164)label('SABLE',x,y+24,mint,small)
       if(gx>=0&&gx<=w&&gy>=0&&gy<=h&&Math.hypot(gx-x,gy-y)>32){
-        const title=g.name+' · '+(Math.hypot(g.x-s.x,g.y-s.y)/1000).toFixed(1)+' km'
+        const centre=Math.hypot(g.x-s.x,g.y-s.y)
+        const title=g.name+' · '+(manualOrders(s)?exitDistance(centre-g.radius):(centre/1000).toFixed(1)+' km')
         c.font=small
         const margin=c.measureText(title).width/2+6
         label(title,Math.max(margin,Math.min(w-margin,gx)),gy-12,stationInk,small)

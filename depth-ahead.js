@@ -9,7 +9,10 @@ export function depthAhead(s){
   function sampleBoat(t,boat){
     const {depth,x,y,battle}=boat
     const {floor,clearance,limit}=waterColumn(boat)
-    samples.push({t,depth,floor,clearance,limit,
+    // Sum the ground track, including drift and turns, before rounding.
+    const prev=samples.at(-1)
+    const trackMetres=prev?prev.trackMetres+Math.hypot(x-prev.x,y-prev.y):0
+    samples.push({t,depth,floor,clearance,limit,trackMetres,
       grounded:!!battle.pressure?.grounded,coastStop:!!battle.coastStop,x,y})
   }
   sampleBoat(0,s)

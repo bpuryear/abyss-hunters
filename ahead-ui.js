@@ -1,4 +1,5 @@
 import './ahead.css'
+import {distanceLabel} from './chart-measure.js'
 import {depthAhead} from './depth-ahead.js'
 import {aheadGraph,aheadIndex,scrubAhead,firstHazard} from './ahead-graph.js'
 import {keel} from './seabed.js'
@@ -11,10 +12,13 @@ export function mountAhead(panel,toggle,refresh,link){
   panel.innerHTML=`<div><strong>Depth forecast</strong><span id="aheadEnd"></span>
     <small title="Clearance is rounded down to whole metres.">Least clearance</small><b></b><button type="button" id="aheadJump" aria-pressed="false" title="Track the first forecast hazard" hidden><span id="aheadAlert"></span></button><button type="button" id="closeAhead" aria-label="Close depth forecast">Close · Y</button></div>
     <div id="aheadGraph" tabindex="0" role="slider" aria-label="Time ahead" title="Hover over the profile or chart forecast to inspect depth. Chart clicks still control the helm. Arrow keys move one second." aria-valuemin="0"></div>
-    <div><strong></strong><span>Keel (+${keel} m) <output></output></span><span title="Shallowest seabed under the projected hull">Seabed <output></output></span>
+    <div><strong></strong>
+    <span title="Distance over ground from now to the selected time, including turns and drift.">Along track <span id="aheadDistance"></span></span>
+    <span>Keel (+${keel} m) <output></output></span><span title="Shallowest seabed under the projected hull">Seabed <output></output></span>
     <span title="Clearance is rounded down to whole metres.">Clearance <output></output></span><span title="Hull stress starts below this helm depth. The dashed line shows the corresponding keel depth.">Hull limit <output></output></span></div>`
   const graph=panel.querySelector('#aheadGraph'),minimum=panel.querySelector('b')
   const stamp=panel.querySelector('div:last-child strong'),alert=panel.querySelector('#aheadAlert')
+  const distance=panel.querySelector('#aheadDistance')
   const fields=panel.querySelectorAll('output')
   let open=false,session,points,index,least,riskIndex
   let prior=null,tracking=false
@@ -46,10 +50,11 @@ export function mountAhead(panel,toggle,refresh,link){
     index=i
     const p=points[i]
     const values=[metres(p.depth+keel),metres(p.floor),gap(p.clearance),metres(p.limit)]
+    distance.textContent=distanceLabel(p.trackMetres)
     stamp.textContent=time(p.t)+' · Depth '+metres(p.depth)
     fields.forEach((el,j)=>el.textContent=values[j])
     graph.setAttribute('aria-valuenow',p.t)
-    graph.setAttribute('aria-valuetext',p.t+' seconds ahead, '+values[2]+' under keel')
+    graph.setAttribute('aria-valuetext',p.t+' seconds ahead, '+values[2]+' under keel, '+distance.textContent+' along track')
     scrubAhead(graph.firstElementChild,points,i)
     link.select(points,i,inspect)
   }

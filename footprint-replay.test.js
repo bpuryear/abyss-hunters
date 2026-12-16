@@ -37,9 +37,12 @@ for(const [region,[checksum,floor,hull]] of prior.entries()){
     const samples=depthAhead(s)
     assert.deepEqual(s,before)
     assert.ok(samples.length>90)
+    let trackMetres=0
     for(let t=0;t<=360;t++){
       if(t){
+        const {x,y}=s
         step(s)
+        trackMetres+=Math.hypot(s.x-x,s.y-y)
         if(s.result){
           assert.equal(s.result,'loss')
           assert.equal(samples.length,t)
@@ -56,7 +59,7 @@ for(const [region,[checksum,floor,hull]] of prior.entries()){
         s=restored.state
       }
       const {floor,clearance,limit}=waterColumn(s)
-      assert.deepEqual(samples[t],{t,depth:s.depth,floor,clearance,limit,
+      assert.deepEqual(samples[t],{t,trackMetres,depth:s.depth,floor,clearance,limit,
         grounded:s.battle.pressure.grounded,coastStop:!!s.battle.coastStop,x:s.x,y:s.y})
     }
     assert.equal(samples.length,361)

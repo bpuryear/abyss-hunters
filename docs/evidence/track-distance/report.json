@@ -1,0 +1,201 @@
+{
+  "before": false,
+  "browser": "156.0.8078.79",
+  "sha256": "5fea8262726a467c9c294786fda8d13fa981077f3af7ac67a9c88c6d683436d4",
+  "runs": [
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "name": "straight",
+      "fixture": "[103,1987,0,[[0,\"ocean207-2\",0,\"manual\"]],1194761262]",
+      "chord": 1804.0617476948782,
+      "metres": 1804.061747694868,
+      "steps": [
+        {
+          "key": "Home",
+          "t": 0,
+          "aria": "0 seconds ahead, 62 m under keel, 0 m along track",
+          "distance": "0 m",
+          "label": "Along track\n0 m",
+          "visible": true,
+          "fits": true
+        },
+        {
+          "key": "ArrowRight",
+          "t": 1,
+          "aria": "1 seconds ahead, 63 m under keel, 5 m along track",
+          "distance": "5 m",
+          "label": "Along track\n5 m",
+          "visible": true,
+          "fits": true
+        },
+        {
+          "key": "End",
+          "t": 360,
+          "aria": "360 seconds ahead, 112 m under keel, 1.80 km along track",
+          "distance": "1.80 km",
+          "label": "Along track\n1.80 km",
+          "visible": true,
+          "fits": true
+        },
+        {
+          "key": "ArrowLeft",
+          "t": 359,
+          "aria": "359 seconds ahead, 112 m under keel, 1.80 km along track",
+          "distance": "1.80 km",
+          "label": "Along track\n1.80 km",
+          "visible": true,
+          "fits": true
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "name": "turn",
+      "fixture": "[103,1987,0,[[0,\"ocean207-2\",0,\"manual\"],[0,\"heading\",196]],1578665246]",
+      "chord": 1171.3425116091198,
+      "metres": 1506.0756832804307,
+      "steps": [
+        {
+          "key": "Home",
+          "t": 0,
+          "aria": "0 seconds ahead, 62 m under keel, 0 m along track",
+          "distance": "0 m",
+          "label": "Along track\n0 m",
+          "visible": true,
+          "fits": true
+        },
+        {
+          "key": "ArrowRight",
+          "t": 1,
+          "aria": "1 seconds ahead, 63 m under keel, 5 m along track",
+          "distance": "5 m",
+          "label": "Along track\n5 m",
+          "visible": true,
+          "fits": true
+        },
+        {
+          "key": "End",
+          "t": 360,
+          "aria": "360 seconds ahead, 47 m under keel, 1.51 km along track",
+          "distance": "1.51 km",
+          "label": "Along track\n1.51 km",
+          "visible": true,
+          "fits": true
+        },
+        {
+          "key": "ArrowLeft",
+          "t": 359,
+          "aria": "359 seconds ahead, 47 m under keel, 1.50 km along track",
+          "distance": "1.50 km",
+          "label": "Along track\n1.50 km",
+          "visible": true,
+          "fits": true
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "name": "straight",
+      "fixture": "[103,1987,0,[[0,\"ocean207-2\",0,\"manual\"]],1194761262]",
+      "chord": 1804.0617476948782,
+      "metres": 1804.061747694868,
+      "steps": [
+        {
+          "key": "Home",
+          "t": 0,
+          "aria": "0 seconds ahead, 62 m under keel, 0 m along track",
+          "distance": "0 m",
+          "label": "Along track\n0 m",
+          "visible": true,
+          "fits": true
+        },
+        {
+          "key": "ArrowRight",
+          "t": 1,
+          "aria": "1 seconds ahead, 63 m under keel, 5 m along track",
+          "distance": "5 m",
+          "label": "Along track\n5 m",
+          "visible": true,
+          "fits": true
+        },
+        {
+          "key": "End",
+          "t": 360,
+          "aria": "360 seconds ahead, 112 m under keel, 1.80 km along track",
+          "distance": "1.80 km",
+          "label": "Along track\n1.80 km",
+          "visible": true,
+          "fits": true
+        },
+        {
+          "key": "ArrowLeft",
+          "t": 359,
+          "aria": "359 seconds ahead, 112 m under keel, 1.80 km along track",
+          "distance": "1.80 km",
+          "label": "Along track\n1.80 km",
+          "visible": true,
+          "fits": true
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "name": "turn",
+      "fixture": "[103,1987,0,[[0,\"ocean207-2\",0,\"manual\"],[0,\"heading\",196]],1578665246]",
+      "chord": 1171.3425116091198,
+      "metres": 1506.0756832804307,
+      "steps": [
+        {
+          "key": "Home",
+          "t": 0,
+          "aria": "0 seconds ahead, 62 m under keel, 0 m along track",
+          "distance": "0 m",
+          "label": "Along track\n0 m",
+          "visible": true,
+          "fits": true
+        },
+        {
+          "key": "ArrowRight",
+          "t": 1,
+          "aria": "1 seconds ahead, 63 m under keel, 5 m along track",
+          "distance": "5 m",
+          "label": "Along track\n5 m",
+          "visible": true,
+          "fits": true
+        },
+        {
+          "key": "End",
+          "t": 360,
+          "aria": "360 seconds ahead, 47 m under keel, 1.51 km along track",
+          "distance": "1.51 km",
+          "label": "Along track\n1.51 km",
+          "visible": true,
+          "fits": true
+        },
+        {
+          "key": "ArrowLeft",
+          "t": 359,
+          "aria": "359 seconds ahead, 47 m under keel, 1.50 km along track",
+          "distance": "1.50 km",
+          "label": "Along track\n1.50 km",
+          "visible": true,
+          "fits": true
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

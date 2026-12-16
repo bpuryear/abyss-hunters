@@ -13,10 +13,11 @@
 #depthAhead strong{color:#eff5e9;font:600 17px/24px var(--display)}
 #depthAhead small{margin-top:6px;text-transform:uppercase;letter-spacing:1px}
 #depthAhead b{color:white;font-size:16px}
-#depthAhead output{float:right}
+#depthAhead output,#aheadDistance{float:right}
+#aheadDistance{color:#eff5e9}
 #aheadGraph{cursor:crosshair}
-#depthAhead span:nth-child(2) output{color:#94efce}
-#depthAhead span:nth-child(3) output{color:#edbf74}
+#depthAhead span:nth-child(3) output{color:#94efce}
+#depthAhead span:nth-child(4) output{color:#edbf74}
 #depthAhead span:last-child output,#aheadAlert{color:#f18d79}
 #helmColumn{clear:both}
 @media(max-height:820px){
@@ -53,3 +54,12 @@
 #profileMark.below:not(:empty){margin:8px 0 0 13px}
 #profileMark.below:not(:empty)::before{width:12px;height:12px;left:-19px;top:-14px}
 #map[hidden]+#profileMark{display:none}
+
+/* Leave the boat name readable at patrol zoom. Keep the ring at the
+   projected coordinate while moving only its timestamp. */
+#profileMark.near:not(:empty){margin: -9px 0 0 48px}
+#profileMark.near:not(:empty)::before{left:-54px;top:3px}
+#profileMark.near:not(:empty)::after{
+ content:"";position:absolute;right:100%;top:9px;width:42px;
+ border-top:1px solid currentColor;opacity:.7
+}

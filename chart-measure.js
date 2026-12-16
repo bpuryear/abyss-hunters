@@ -43,10 +43,13 @@ export function measureTool(){
     get label(){
       if(draft)return draft.length?'Choose end':'Choose start'
       if(!segment.length)return ''
-      const metres=this.metres
-      return Math.round(metres)<1000?Math.round(metres)+' m':(metres/1000).toFixed(2)+' km'
+      return distanceLabel(this.metres)
     }
   }
+}
+
+export function distanceLabel(metres){
+  return Math.round(metres)<1000?Math.round(metres)+' m':(metres/1000).toFixed(2)+' km'
 }
 
 // This is a scale reference for any segment, independent of its orientation.

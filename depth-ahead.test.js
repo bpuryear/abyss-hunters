@@ -16,9 +16,12 @@ for(let r=0;r<4;r++){
     const before=structuredClone(s)
     const samples=depthAhead(s)
     assert.deepEqual(s,before)
+    let trackMetres=0
     for(let t=0;t<=360;t++){
       if(t){
+        const {x,y}=s
         step(s)
+        trackMetres+=Math.hypot(s.x-x,s.y-y)
         if(s.result){
           assert.equal(s.result,'loss')
           assert.equal(samples.length,t)
@@ -27,7 +30,7 @@ for(let r=0;r<4;r++){
         respond(s)
       }
       const {floor,clearance,limit}=waterColumn(s)
-      assert.deepEqual(samples[t],{t,depth:s.depth,floor,clearance,limit,
+      assert.deepEqual(samples[t],{t,trackMetres,depth:s.depth,floor,clearance,limit,
         grounded:s.battle.pressure.grounded,coastStop:!!s.battle.coastStop,x:s.x,y:s.y})
     }
     assert.equal(samples.length,361)
