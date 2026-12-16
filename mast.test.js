@@ -24,7 +24,7 @@ for(const [region,{year}] of regions.entries()){
     assert.equal(model.children.length,1)
     assert.equal(g.groups.length,0)
     const {position}=g.attributes
-    const initial=position.array.slice()
+    const initial=position.array.slice(),normals=g.attributes.normal.array.slice()
     const lens=model.getObjectByName('MastLens')
     assert.equal(lens.parent,mesh)
     const [low,high,z]=poses[year]
@@ -53,6 +53,7 @@ for(const [region,{year}] of regions.entries()){
         assert.ok(sphere.containsPoint(point))
       }
       assert.equal(moved,amount?240:0)
+      assert.deepEqual(g.attributes.normal.array,normals)
       const version=position.version
       set(fraction)
       set(NaN)

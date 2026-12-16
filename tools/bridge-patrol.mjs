@@ -1,10 +1,15 @@
 // BUILD=dist/Abyss.html OUT=results/bridge-patrol node tools/bridge-patrol.mjs
+// Optional YEAR=1987 DRAWS=1 selects a different boat and counts submitted triangles.
 // Use only the standalone game's interface. Control elapsed time to match frames.
 import {chromium} from 'playwright-core'
 import {createHash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
+import {regions} from '../regions.js'
 
+const years=regions.map(r=>r.year)
+const year=Number(process.env.YEAR||1943),count=process.env.DRAWS==='1'
+assert.ok(years.includes(year))
 const viewport={width:1600,height:900},out=process.env.OUT||'results/bridge-patrol'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const hash=b=>createHash('sha256').update(b).digest('hex')
@@ -18,6 +23,18 @@ try{
   p.on('pageerror',e=>log.errors.push(e.message))
   p.on('console',m=>{if(m.type()==='error')log.errors.push(m.text())})
   await p.route('**/*',r=>r.request().url()==='http://localhost/play'?r.fulfill({body,contentType:'text/html'}):r.abort())
+  if(count)await p.addInitScript(()=>{
+    const proto=WebGL2RenderingContext.prototype
+    const totals=window.artTotals={calls:0,triangles:0}
+    for(const key of ['drawArrays','drawElements','drawArraysInstanced','drawElementsInstanced']){
+      const old=proto[key]
+      proto[key]=function(...args){
+        totals.calls++
+        if(args[0]===4)totals.triangles+=args[key.startsWith('drawArrays')?2:1]*(key.endsWith('Instanced')?args.at(-1):1)/3
+        return old.apply(this,args)
+      }
+    }
+  })
   const now=new Date('2026-01-01')
   await p.clock.install({time:now})
   await p.goto('http://localhost/play')
@@ -26,9 +43,11 @@ try{
   const click=q=>p.locator(q+':visible').last().evaluate(b=>b.click())
   const action=k=>click('[data-act="'+k+'"]')
   await action('periods')
+  if(process.env.YEAR)await click('[data-region="'+years.indexOf(year)+'"]')
   await action('enterPeriod')
   log.theatre=await p.innerText('#panel p:first-of-type strong')
-  assert.match(log.theatre,/1943 · North Atlantic · T class/)
+  if(year===1943)assert.match(log.theatre,/1943 · North Atlantic · T class/)
+  else assert.ok(log.theatre.startsWith(year+' · '))
   await click('[data-job="0"]')
   await action('pause')
   await action('external')
@@ -40,11 +59,14 @@ try{
     depth:await p.innerText('#depthVal'),paused:await p.isVisible('[data-act=pause].active')||await p.isVisible('#photoTools')
   })
   async function shot(name){
+    if(count)await p.evaluate(()=>Object.assign(window.artTotals,{calls:0,triangles:0}))
     await tick(1200)
     const file=name+'.jpg'
-    const data=await p.screenshot({path:out+'/'+file,quality:95})
+    const data=await p.screenshot({path:out+'/'+file,quality:Number(process.env.QUALITY||95)})
     const buffer=await p.locator('#sea').evaluate(c=>[c.width,c.height])
     const frame={file,...await state(),buffer,sha256:hash(data)}
+    // A paused scene may reuse its previous frame without submitting any work.
+    if(count)frame.submitted=await p.evaluate(()=>window.artTotals)
     assert.ok(frame.paused)
     log.shots.push(frame)
     console.log(frame)
