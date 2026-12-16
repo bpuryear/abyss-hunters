@@ -24,3 +24,14 @@ export function registerSheet(index,slot,c,underway=[]){
  ${u.kind==='site'?'':`<button data-act="inspectHull">Inspect 3D model</button>`}
  </section></div>`
 }
+
+export function regionalChart(c,roster,selected){
+  const pins=centers[c.region].map(([x,y],i)=>{
+    const active=i===selected,clear=c.fleet[i]===2
+    const state=clear?'Clear':c.fleet[i]?'Damaged':'Open'
+    return `<button data-pick="${i}" aria-pressed="${active}" aria-controls="lineBrief" tabindex="${active?0:-1}"
+      ${clear||c.result?'disabled':''} aria-label="${i+1} · ${roster[i].title} · ${state}"
+      style="left:${100*(270+x*3)/540}%;top:${100*(195-y*3)/390}%">${clear?'✓':i+1}</button>`
+  }).join('')
+  return `<div class="regionChart" role="group" aria-label="Regional assignments">${atlas(coasts[c.region],regions[c.region],c.region)}${pins}</div>`
+}

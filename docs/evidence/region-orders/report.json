@@ -1,0 +1,1727 @@
+{
+  "baseline": false,
+  "sha256": "156b190ebe28073a127a2e7e91167443973f8fdbc92c7f0398db5c771f6e7ab5",
+  "browser": "156.0.8078.79",
+  "regions": [
+    {
+      "region": 0,
+      "expected": [
+        {
+          "title": "Silent passage",
+          "limit": "05:30",
+          "ship": "Bismarck class",
+          "closes": "02:43",
+          "opens": "04:26"
+        },
+        {
+          "title": "Broken convoy",
+          "limit": "04:40",
+          "ship": "Flower class",
+          "closes": "01:48",
+          "opens": "02:55"
+        },
+        {
+          "title": "Dark coast",
+          "limit": "06:15",
+          "ship": "King George V class",
+          "closes": "02:59",
+          "opens": "04:37"
+        }
+      ],
+      "stages": {
+        "board": {
+          "radios": [
+            "quickRoute",
+            "sailRoute"
+          ],
+          "markers": [
+            [
+              0,
+              "true"
+            ],
+            [
+              1,
+              "false"
+            ],
+            [
+              2,
+              "false"
+            ]
+          ],
+          "chosen": 0,
+          "forecast": [
+            [
+              "calm",
+              "settled",
+              "gale",
+              "gale",
+              "calm"
+            ],
+            [
+              "settled",
+              "gale",
+              "calm",
+              "calm",
+              "settled"
+            ],
+            [
+              "gale",
+              "calm",
+              "settled",
+              "settled",
+              "gale"
+            ]
+          ],
+          "brief": "1 · Silent passage Hunt Petrel · Type VIIC Petrel leaves the theatre. Later patrols face fewer incidents. Calm · Both exits 375 m closer Quick start Sail approach Patrol limit 05:30 · Main exit closed 02:43–04:26 · Bismarck class crossing Quick start · Silent passage",
+          "quick": true,
+          "sail": false,
+          "launch": [
+            [
+              "job",
+              0
+            ]
+          ],
+          "ring": false,
+          "writes": []
+        },
+        "arrow-second": {
+          "radios": [
+            "quickRoute",
+            "sailRoute"
+          ],
+          "markers": [
+            [
+              0,
+              "false"
+            ],
+            [
+              1,
+              "true"
+            ],
+            [
+              2,
+              "false"
+            ]
+          ],
+          "chosen": 1,
+          "forecast": [
+            [
+              "calm",
+              "settled",
+              "gale",
+              "gale",
+              "calm"
+            ],
+            [
+              "settled",
+              "gale",
+              "calm",
+              "calm",
+              "settled"
+            ],
+            [
+              "gale",
+              "calm",
+              "settled",
+              "settled",
+              "gale"
+            ]
+          ],
+          "brief": "2 · Broken convoy Stop the naval supply ship · Dithmarschen class Supply trips end. Damage to other units persists through refits. Settled · Both exits at normal distance Quick start Sail approach Patrol limit 04:40 · Main exit closed 01:48–02:55 · Flower class crossing Quick start · Broken convoy",
+          "quick": true,
+          "sail": false,
+          "launch": [
+            [
+              "job",
+              1
+            ]
+          ],
+          "focus": "1",
+          "ring": true,
+          "writes": []
+        },
+        "arrow-third": {
+          "radios": [
+            "quickRoute",
+            "sailRoute"
+          ],
+          "markers": [
+            [
+              0,
+              "false"
+            ],
+            [
+              1,
+              "false"
+            ],
+            [
+              2,
+              "true"
+            ]
+          ],
+          "chosen": 2,
+          "forecast": [
+            [
+              "calm",
+              "settled",
+              "gale",
+              "gale",
+              "calm"
+            ],
+            [
+              "settled",
+              "gale",
+              "calm",
+              "calm",
+              "settled"
+            ],
+            [
+              "gale",
+              "calm",
+              "settled",
+              "settled",
+              "gale"
+            ]
+          ],
+          "brief": "3 · Dark coast Disable Skeld station · Quayside storehouse The island goes dark. Later withdrawals gain a minute. Gale · Both exits 400 m farther out Quick start Sail approach Patrol limit 06:15 · Main exit closed 02:59–04:37 · King George V class crossing Quick start · Dark coast",
+          "quick": true,
+          "sail": false,
+          "launch": [
+            [
+              "job",
+              2
+            ]
+          ],
+          "focus": "2",
+          "ring": true,
+          "writes": []
+        },
+        "arrow-return": {
+          "radios": [
+            "quickRoute",
+            "sailRoute"
+          ],
+          "markers": [
+            [
+              0,
+              "false"
+            ],
+            [
+              1,
+              "true"
+            ],
+            [
+              2,
+              "false"
+            ]
+          ],
+          "chosen": 1,
+          "forecast": [
+            [
+              "calm",
+              "settled",
+              "gale",
+              "gale",
+              "calm"
+            ],
+            [
+              "settled",
+              "gale",
+              "calm",
+              "calm",
+              "settled"
+            ],
+            [
+              "gale",
+              "calm",
+              "settled",
+              "settled",
+              "gale"
+            ]
+          ],
+          "brief": "2 · Broken convoy Stop the naval supply ship · Dithmarschen class Supply trips end. Damage to other units persists through refits. Settled · Both exits at normal distance Quick start Sail approach Patrol limit 04:40 · Main exit closed 01:48–02:55 · Flower class crossing Quick start · Broken convoy",
+          "quick": true,
+          "sail": false,
+          "launch": [
+            [
+              "job",
+              1
+            ]
+          ],
+          "focus": "1",
+          "ring": true,
+          "writes": []
+        },
+        "sail": {
+          "radios": [
+            "quickRoute",
+            "sailRoute"
+          ],
+          "markers": [
+            [
+              0,
+              "false"
+            ],
+            [
+              1,
+              "true"
+            ],
+            [
+              2,
+              "false"
+            ]
+          ],
+          "chosen": 1,
+          "forecast": [
+            [
+              "calm",
+              "settled",
+              "gale",
+              "gale",
+              "calm"
+            ],
+            [
+              "settled",
+              "gale",
+              "calm",
+              "calm",
+              "settled"
+            ],
+            [
+              "gale",
+              "calm",
+              "settled",
+              "settled",
+              "gale"
+            ]
+          ],
+          "brief": "2 · Broken convoy Stop the naval supply ship · Dithmarschen class Supply trips end. Damage to other units persists through refits. Settled · Both exits at normal distance Quick start Sail approach Choose at 11:14 · Patrol limits Direct 9.7 km · 05:00 or Tender · 04:25 + return service Sail to dispatch · Broken convoy",
+          "quick": false,
+          "sail": true,
+          "launch": [
+            [
+              "voyage",
+              1
+            ]
+          ],
+          "ring": false,
+          "writes": []
+        },
+        "arrow-sail": {
+          "radios": [
+            "quickRoute",
+            "sailRoute"
+          ],
+          "markers": [
+            [
+              0,
+              "false"
+            ],
+            [
+              1,
+              "false"
+            ],
+            [
+              2,
+              "true"
+            ]
+          ],
+          "chosen": 2,
+          "forecast": [
+            [
+              "calm",
+              "settled",
+              "gale",
+              "gale",
+              "calm"
+            ],
+            [
+              "settled",
+              "gale",
+              "calm",
+              "calm",
+              "settled"
+            ],
+            [
+              "gale",
+              "calm",
+              "settled",
+              "settled",
+              "gale"
+            ]
+          ],
+          "brief": "3 · Dark coast Disable Skeld station · Quayside storehouse The island goes dark. Later withdrawals gain a minute. Gale · Both exits 400 m farther out Quick start Sail approach Choose at 10:43 · Patrol limits Direct 8.8 km · 07:15 or Tender · 06:00 + return service Sail to dispatch · Dark coast",
+          "quick": false,
+          "sail": true,
+          "launch": [
+            [
+              "voyage",
+              2
+            ]
+          ],
+          "focus": "2",
+          "ring": true,
+          "writes": []
+        },
+        "quick": {
+          "radios": [
+            "quickRoute",
+            "sailRoute"
+          ],
+          "markers": [
+            [
+              0,
+              "false"
+            ],
+            [
+              1,
+              "true"
+            ],
+            [
+              2,
+              "false"
+            ]
+          ],
+          "chosen": 1,
+          "forecast": [
+            [
+              "calm",
+              "settled",
+              "gale",
+              "gale",
+              "calm"
+            ],
+            [
+              "settled",
+              "gale",
+              "calm",
+              "calm",
+              "settled"
+            ],
+            [
+              "gale",
+              "calm",
+              "settled",
+              "settled",
+              "gale"
+            ]
+          ],
+          "brief": "2 · Broken convoy Stop the naval supply ship · Dithmarschen class Supply trips end. Damage to other units persists through refits. Settled · Both exits at normal distance Quick start Sail approach Patrol limit 04:40 · Main exit closed 01:48–02:55 · Flower class crossing Quick start · Broken convoy",
+          "quick": true,
+          "sail": false,
+          "launch": [
+            [
+              "job",
+              1
+            ]
+          ],
+          "ring": false,
+          "writes": []
+        }
+      }
+    },
+    {
+      "region": 1,
+      "expected": [
+        {
+          "title": "Silent passage",
+          "limit": "05:30",
+          "ship": "Essex class",
+          "closes": "01:34",
+          "opens": "03:20"
+        },
+        {
+          "title": "Broken convoy",
+          "limit": "04:40",
+          "ship": "North Carolina class",
+          "closes": "02:45",
+          "opens": "04:22"
+        },
+        {
+          "title": "Dark coast",
+          "limit": "06:15",
+          "ship": "Victory ship",
+          "closes": "01:50",
+          "opens": "03:11"
+        }
+      ],
+      "stages": {
+        "board": {
+          "radios": [
+            "quickRoute",
+            "sailRoute"
+          ],
+          "markers": [
+            [
+              0,
+              "true"
+            ],
+            [
+              1,
+              "false"
+            ],
+            [
+              2,
+              "false"
+            ]
+          ],
+          "chosen": 0,
+          "forecast": [
+            [
+              "gale",
+              "gale",
+              "calm",
+              "settled",
+              "gale"
+            ],
+            [
+              "calm",
+              "calm",
+              "settled",
+              "gale",
+              "calm"
+            ],
+            [
+              "settled",
+              "settled",
+              "gale",
+              "calm",
+              "settled"
+            ]
+          ],
+          "brief": "1 · Silent passage Hunt Petrel · Type B1 Petrel leaves the theatre. Later patrols face fewer incidents. Gale · Both exits 400 m farther out Quick start Sail approach Patrol limit 05:30 · Main exit closed 01:34–03:20 · Essex class crossing Quick start · Silent passage",
+          "quick": true,
+          "sail": false,
+          "launch": [
+            [
+              "job",
+              0
+            ]
+          ],
+          "ring": false,
+          "writes": []
+        },
+        "arrow-second": {
+          "radios": [
+            "quickRoute",
+            "sailRoute"
+          ],
+          "markers": [
+            [
+              0,
+              "false"
+            ],
+            [
+              1,
+              "true"
+            ],
+            [
+              2,
+              "false"
+            ]
+          ],
+          "chosen": 1,
+          "forecast": [
+            [
+              "gale",
+              "gale",
+              "calm",
+              "settled",
+              "gale"
+            ],
+            [
+              "calm",
+              "calm",
+              "settled",
+              "gale",
+              "calm"
+            ],
+            [
+              "settled",
+              "settled",
+              "gale",
+              "calm",
+              "settled"
+            ]
+          ],
+          "brief": "2 · Broken convoy Stop the naval supply ship · Type 1A freighter Supply trips end. Damage to other units persists through refits. Calm · Both exits 375 m closer Quick start Sail approach Patrol limit 04:40 · Main exit closed 02:45–04:22 · North Carolina class crossing Quick start · Broken convoy",
+          "quick": true,
+          "sail": false,
+          "launch": [
+            [
+              "job",
+              1
+            ]
+          ],
+          "focus": "1",
+          "ring": true,
+          "writes": []
+        },
+        "arrow-third": {
+          "radios": [
+            "quickRoute",
+            "sailRoute"
+          ],
+          "markers": [
+            [
+              0,
+              "false"
+            ],
+            [
+              1,
+              "false"
+            ],
+            [
+              2,
+              "true"
+            ]
+          ],
+          "chosen": 2,
+          "forecast": [
+            [
+              "gale",
+              "gale",
+              "calm",
+              "settled",
+              "gale"
+            ],
+            [
+              "calm",
+              "calm",
+              "settled",
+              "gale",
+              "calm"
+            ],
+            [
+              "settled",
+              "settled",
+              "gale",
+              "calm",
+              "settled"
+            ]
+          ],
+          "brief": "3 · Dark coast Disable Skeld station · Island depot The island goes dark. Later withdrawals gain a minute. Settled · Both exits at normal distance Quick start Sail approach Patrol limit 06:15 · Main exit closed 01:50–03:11 · Victory ship crossing Quick start · Dark coast",
+          "quick": true,
+          "sail": false,
+          "launch": [
+            [
+              "job",
+              2
+            ]
+          ],
+          "focus": "2",
+          "ring": true,
+          "writes": []
+        },
+        "arrow-return": {
+          "radios": [
+            "quickRoute",
+            "sailRoute"
+          ],
+          "markers": [
+            [
+              0,
+              "false"
+            ],
+            [
+              1,
+              "true"
+            ],
+            [
+              2,
+              "false"
+            ]
+          ],
+          "chosen": 1,
+          "forecast": [
+            [
+              "gale",
+              "gale",
+              "calm",
+              "settled",
+              "gale"
+            ],
+            [
+              "calm",
+              "calm",
+              "settled",
+              "gale",
+              "calm"
+            ],
+            [
+              "settled",
+              "settled",
+              "gale",
+              "calm",
+              "settled"
+            ]
+          ],
+          "brief": "2 · Broken convoy Stop the naval supply ship · Type 1A freighter Supply trips end. Damage to other units persists through refits. Calm · Both exits 375 m closer Quick start Sail approach Patrol limit 04:40 · Main exit closed 02:45–04:22 · North Carolina class crossing Quick start · Broken convoy",
+          "quick": true,
+          "sail": false,
+          "launch": [
+            [
+              "job",
+              1
+            ]
+          ],
+          "focus": "1",
+          "ring": true,
+          "writes": []
+        },
+        "sail": {
+          "radios": [
+            "quickRoute",
+            "sailRoute"
+          ],
+          "markers": [
+            [
+              0,
+              "false"
+            ],
+            [
+              1,
+              "true"
+            ],
+            [
+              2,
+              "false"
+            ]
+          ],
+          "chosen": 1,
+          "forecast": [
+            [
+              "gale",
+              "gale",
+              "calm",
+              "settled",
+              "gale"
+            ],
+            [
+              "calm",
+              "calm",
+              "settled",
+              "gale",
+              "calm"
+            ],
+            [
+              "settled",
+              "settled",
+              "gale",
+              "calm",
+              "settled"
+            ]
+          ],
+          "brief": "2 · Broken convoy Stop the naval supply ship · Type 1A freighter Supply trips end. Damage to other units persists through refits. Calm · Both exits 375 m closer Quick start Sail approach Choose at 10:08 · Patrol limits Direct 9.5 km · 05:10 or Tender · 04:25 + return service Sail to dispatch · Broken convoy",
+          "quick": false,
+          "sail": true,
+          "launch": [
+            [
+              "voyage",
+              1
+            ]
+          ],
+          "ring": false,
+          "writes": []
+        },
+        "arrow-sail": {
+          "radios": [
+            "quickRoute",
+            "sailRoute"
+          ],
+          "markers": [
+            [
+              0,
+              "false"
+            ],
+            [
+              1,
+              "false"
+            ],
+            [
+              2,
+              "true"
+            ]
+          ],
+          "chosen": 2,
+          "forecast": [
+            [
+              "gale",
+              "gale",
+              "calm",
+              "settled",
+              "gale"
+            ],
+            [
+              "calm",
+              "calm",
+              "settled",
+              "gale",
+              "calm"
+            ],
+            [
+              "settled",
+              "settled",
+              "gale",
+              "calm",
+              "settled"
+            ]
+          ],
+          "brief": "3 · Dark coast Disable Skeld station · Island depot The island goes dark. Later withdrawals gain a minute. Settled · Both exits at normal distance Quick start Sail approach Choose at 08:52 · Patrol limits Direct 8.6 km · 06:25 or Tender · 06:00 + return service Sail to dispatch · Dark coast",
+          "quick": false,
+          "sail": true,
+          "launch": [
+            [
+              "voyage",
+              2
+            ]
+          ],
+          "focus": "2",
+          "ring": true,
+          "writes": []
+        },
+        "quick": {
+          "radios": [
+            "quickRoute",
+            "sailRoute"
+          ],
+          "markers": [
+            [
+              0,
+              "false"
+            ],
+            [
+              1,
+              "true"
+            ],
+            [
+              2,
+              "false"
+            ]
+          ],
+          "chosen": 1,
+          "forecast": [
+            [
+              "gale",
+              "gale",
+              "calm",
+              "settled",
+              "gale"
+            ],
+            [
+              "calm",
+              "calm",
+              "settled",
+              "gale",
+              "calm"
+            ],
+            [
+              "settled",
+              "settled",
+              "gale",
+              "calm",
+              "settled"
+            ]
+          ],
+          "brief": "2 · Broken convoy Stop the naval supply ship · Type 1A freighter Supply trips end. Damage to other units persists through refits. Calm · Both exits 375 m closer Quick start Sail approach Patrol limit 04:40 · Main exit closed 02:45–04:22 · North Carolina class crossing Quick start · Broken convoy",
+          "quick": true,
+          "sail": false,
+          "launch": [
+            [
+              "job",
+              1
+            ]
+          ],
+          "ring": false,
+          "writes": []
+        }
+      }
+    },
+    {
+      "region": 2,
+      "expected": [
+        {
+          "title": "Silent passage",
+          "limit": "05:30",
+          "ship": "Royal Viking Star",
+          "closes": "01:33",
+          "opens": "03:07"
+        },
+        {
+          "title": "Broken convoy",
+          "limit": "04:40",
+          "ship": "Invincible",
+          "closes": "02:44",
+          "opens": "04:19"
+        },
+        {
+          "title": "Dark coast",
+          "limit": "06:15",
+          "ship": "Fort Grange",
+          "closes": "01:49",
+          "opens": "03:19"
+        }
+      ],
+      "stages": {
+        "board": {
+          "radios": [
+            "quickRoute",
+            "sailRoute"
+          ],
+          "markers": [
+            [
+              0,
+              "true"
+            ],
+            [
+              1,
+              "false"
+            ],
+            [
+              2,
+              "false"
+            ]
+          ],
+          "chosen": 0,
+          "forecast": [
+            [
+              "gale",
+              "calm",
+              "settled",
+              "gale",
+              "gale"
+            ],
+            [
+              "calm",
+              "settled",
+              "gale",
+              "calm",
+              "calm"
+            ],
+            [
+              "settled",
+              "gale",
+              "calm",
+              "settled",
+              "settled"
+            ]
+          ],
+          "brief": "1 · Silent passage Hunt Petrel · Victor III Petrel leaves the theatre. Later patrols face fewer incidents. Gale · Both exits 400 m farther out Quick start Sail approach Patrol limit 05:30 · Main exit closed 01:33–03:07 · Royal Viking Star crossing Quick start · Silent passage",
+          "quick": true,
+          "sail": false,
+          "launch": [
+            [
+              "job",
+              0
+            ]
+          ],
+          "ring": false,
+          "writes": []
+        },
+        "arrow-second": {
+          "radios": [
+            "quickRoute",
+            "sailRoute"
+          ],
+          "markers": [
+            [
+              0,
+              "false"
+            ],
+            [
+              1,
+              "true"
+            ],
+            [
+              2,
+              "false"
+            ]
+          ],
+          "chosen": 1,
+          "forecast": [
+            [
+              "gale",
+              "calm",
+              "settled",
+              "gale",
+              "gale"
+            ],
+            [
+              "calm",
+              "settled",
+              "gale",
+              "calm",
+              "calm"
+            ],
+            [
+              "settled",
+              "gale",
+              "calm",
+              "settled",
+              "settled"
+            ]
+          ],
+          "brief": "2 · Broken convoy Stop the naval supply ship · Boris Chilikin Supply trips end. Damage to other units persists through refits. Calm · Both exits 375 m closer Quick start Sail approach Patrol limit 04:40 · Main exit closed 02:44–04:19 · Invincible crossing Quick start · Broken convoy",
+          "quick": true,
+          "sail": false,
+          "launch": [
+            [
+              "job",
+              1
+            ]
+          ],
+          "focus": "1",
+          "ring": true,
+          "writes": []
+        },
+        "arrow-third": {
+          "radios": [
+            "quickRoute",
+            "sailRoute"
+          ],
+          "markers": [
+            [
+              0,
+              "false"
+            ],
+            [
+              1,
+              "false"
+            ],
+            [
+              2,
+              "true"
+            ]
+          ],
+          "chosen": 2,
+          "forecast": [
+            [
+              "gale",
+              "calm",
+              "settled",
+              "gale",
+              "gale"
+            ],
+            [
+              "calm",
+              "settled",
+              "gale",
+              "calm",
+              "calm"
+            ],
+            [
+              "settled",
+              "gale",
+              "calm",
+              "settled",
+              "settled"
+            ]
+          ],
+          "brief": "3 · Dark coast Disable Skeld station · Kola wharf The island goes dark. Later withdrawals gain a minute. Settled · Both exits at normal distance Quick start Sail approach Patrol limit 06:15 · Main exit closed 01:49–03:19 · Fort Grange crossing Quick start · Dark coast",
+          "quick": true,
+          "sail": false,
+          "launch": [
+            [
+              "job",
+              2
+            ]
+          ],
+          "focus": "2",
+          "ring": true,
+          "writes": []
+        },
+        "arrow-return": {
+          "radios": [
+            "quickRoute",
+            "sailRoute"
+          ],
+          "markers": [
+            [
+              0,
+              "false"
+            ],
+            [
+              1,
+              "true"
+            ],
+            [
+              2,
+              "false"
+            ]
+          ],
+          "chosen": 1,
+          "forecast": [
+            [
+              "gale",
+              "calm",
+              "settled",
+              "gale",
+              "gale"
+            ],
+            [
+              "calm",
+              "settled",
+              "gale",
+              "calm",
+              "calm"
+            ],
+            [
+              "settled",
+              "gale",
+              "calm",
+              "settled",
+              "settled"
+            ]
+          ],
+          "brief": "2 · Broken convoy Stop the naval supply ship · Boris Chilikin Supply trips end. Damage to other units persists through refits. Calm · Both exits 375 m closer Quick start Sail approach Patrol limit 04:40 · Main exit closed 02:44–04:19 · Invincible crossing Quick start · Broken convoy",
+          "quick": true,
+          "sail": false,
+          "launch": [
+            [
+              "job",
+              1
+            ]
+          ],
+          "focus": "1",
+          "ring": true,
+          "writes": []
+        },
+        "sail": {
+          "radios": [
+            "quickRoute",
+            "sailRoute"
+          ],
+          "markers": [
+            [
+              0,
+              "false"
+            ],
+            [
+              1,
+              "true"
+            ],
+            [
+              2,
+              "false"
+            ]
+          ],
+          "chosen": 1,
+          "forecast": [
+            [
+              "gale",
+              "calm",
+              "settled",
+              "gale",
+              "gale"
+            ],
+            [
+              "calm",
+              "settled",
+              "gale",
+              "calm",
+              "calm"
+            ],
+            [
+              "settled",
+              "gale",
+              "calm",
+              "settled",
+              "settled"
+            ]
+          ],
+          "brief": "2 · Broken convoy Stop the naval supply ship · Boris Chilikin Supply trips end. Damage to other units persists through refits. Calm · Both exits 375 m closer Quick start Sail approach Choose at 08:31 · Patrol limits Direct 8.7 km · 05:30 or Tender · 04:25 + return service Sail to dispatch · Broken convoy",
+          "quick": false,
+          "sail": true,
+          "launch": [
+            [
+              "voyage",
+              1
+            ]
+          ],
+          "ring": false,
+          "writes": []
+        },
+        "arrow-sail": {
+          "radios": [
+            "quickRoute",
+            "sailRoute"
+          ],
+          "markers": [
+            [
+              0,
+              "false"
+            ],
+            [
+              1,
+              "false"
+            ],
+            [
+              2,
+              "true"
+            ]
+          ],
+          "chosen": 2,
+          "forecast": [
+            [
+              "gale",
+              "calm",
+              "settled",
+              "gale",
+              "gale"
+            ],
+            [
+              "calm",
+              "settled",
+              "gale",
+              "calm",
+              "calm"
+            ],
+            [
+              "settled",
+              "gale",
+              "calm",
+              "settled",
+              "settled"
+            ]
+          ],
+          "brief": "3 · Dark coast Disable Skeld station · Kola wharf The island goes dark. Later withdrawals gain a minute. Settled · Both exits at normal distance Quick start Sail approach Choose at 10:10 · Patrol limits Direct 9.2 km · 06:45 or Tender · 06:00 + return service Sail to dispatch · Dark coast",
+          "quick": false,
+          "sail": true,
+          "launch": [
+            [
+              "voyage",
+              2
+            ]
+          ],
+          "focus": "2",
+          "ring": true,
+          "writes": []
+        },
+        "quick": {
+          "radios": [
+            "quickRoute",
+            "sailRoute"
+          ],
+          "markers": [
+            [
+              0,
+              "false"
+            ],
+            [
+              1,
+              "true"
+            ],
+            [
+              2,
+              "false"
+            ]
+          ],
+          "chosen": 1,
+          "forecast": [
+            [
+              "gale",
+              "calm",
+              "settled",
+              "gale",
+              "gale"
+            ],
+            [
+              "calm",
+              "settled",
+              "gale",
+              "calm",
+              "calm"
+            ],
+            [
+              "settled",
+              "gale",
+              "calm",
+              "settled",
+              "settled"
+            ]
+          ],
+          "brief": "2 · Broken convoy Stop the naval supply ship · Boris Chilikin Supply trips end. Damage to other units persists through refits. Calm · Both exits 375 m closer Quick start Sail approach Patrol limit 04:40 · Main exit closed 02:44–04:19 · Invincible crossing Quick start · Broken convoy",
+          "quick": true,
+          "sail": false,
+          "launch": [
+            [
+              "job",
+              1
+            ]
+          ],
+          "ring": false,
+          "writes": []
+        }
+      }
+    },
+    {
+      "region": 3,
+      "expected": [
+        {
+          "title": "Silent passage",
+          "limit": "05:30",
+          "ship": "Kaiser Franz Joseph I",
+          "closes": "02:33",
+          "opens": "03:57"
+        },
+        {
+          "title": "Broken convoy",
+          "limit": "04:40",
+          "ship": "Conte di Cavour",
+          "closes": "01:38",
+          "opens": "03:06"
+        },
+        {
+          "title": "Dark coast",
+          "limit": "06:15",
+          "ship": "Flower",
+          "closes": "02:49",
+          "opens": "03:59"
+        }
+      ],
+      "stages": {
+        "board": {
+          "radios": [
+            "quickRoute",
+            "sailRoute"
+          ],
+          "markers": [
+            [
+              0,
+              "true"
+            ],
+            [
+              1,
+              "false"
+            ],
+            [
+              2,
+              "false"
+            ]
+          ],
+          "chosen": 0,
+          "forecast": [
+            [
+              "calm",
+              "settled",
+              "gale",
+              "calm",
+              "calm"
+            ],
+            [
+              "gale",
+              "calm",
+              "settled",
+              "gale",
+              "gale"
+            ],
+            [
+              "settled",
+              "gale",
+              "calm",
+              "settled",
+              "settled"
+            ]
+          ],
+          "brief": "1 · Silent passage Hunt Petrel · U-27 Petrel leaves the theatre. Later patrols face fewer incidents. Calm · Both exits 375 m closer Quick start Sail approach Patrol limit 05:30 · Main exit closed 02:33–03:57 · Kaiser Franz Joseph I crossing Quick start · Silent passage",
+          "quick": true,
+          "sail": false,
+          "launch": [
+            [
+              "job",
+              0
+            ]
+          ],
+          "ring": false,
+          "writes": []
+        },
+        "arrow-second": {
+          "radios": [
+            "quickRoute",
+            "sailRoute"
+          ],
+          "markers": [
+            [
+              0,
+              "false"
+            ],
+            [
+              1,
+              "true"
+            ],
+            [
+              2,
+              "false"
+            ]
+          ],
+          "chosen": 1,
+          "forecast": [
+            [
+              "calm",
+              "settled",
+              "gale",
+              "calm",
+              "calm"
+            ],
+            [
+              "gale",
+              "calm",
+              "settled",
+              "gale",
+              "gale"
+            ],
+            [
+              "settled",
+              "gale",
+              "calm",
+              "settled",
+              "settled"
+            ]
+          ],
+          "brief": "2 · Broken convoy Stop the naval supply ship · Gäa Supply trips end. Damage to other units persists through refits. Gale · Both exits 400 m farther out Quick start Sail approach Patrol limit 04:40 · Main exit closed 01:38–03:06 · Conte di Cavour crossing Quick start · Broken convoy",
+          "quick": true,
+          "sail": false,
+          "launch": [
+            [
+              "job",
+              1
+            ]
+          ],
+          "focus": "1",
+          "ring": true,
+          "writes": []
+        },
+        "arrow-third": {
+          "radios": [
+            "quickRoute",
+            "sailRoute"
+          ],
+          "markers": [
+            [
+              0,
+              "false"
+            ],
+            [
+              1,
+              "false"
+            ],
+            [
+              2,
+              "true"
+            ]
+          ],
+          "chosen": 2,
+          "forecast": [
+            [
+              "calm",
+              "settled",
+              "gale",
+              "calm",
+              "calm"
+            ],
+            [
+              "gale",
+              "calm",
+              "settled",
+              "gale",
+              "gale"
+            ],
+            [
+              "settled",
+              "gale",
+              "calm",
+              "settled",
+              "settled"
+            ]
+          ],
+          "brief": "3 · Dark coast Disable Skeld station · Pola wharf The island goes dark. Later withdrawals gain a minute. Settled · Both exits at normal distance Quick start Sail approach Patrol limit 06:15 · Main exit closed 02:49–03:59 · Flower crossing Quick start · Dark coast",
+          "quick": true,
+          "sail": false,
+          "launch": [
+            [
+              "job",
+              2
+            ]
+          ],
+          "focus": "2",
+          "ring": true,
+          "writes": []
+        },
+        "arrow-return": {
+          "radios": [
+            "quickRoute",
+            "sailRoute"
+          ],
+          "markers": [
+            [
+              0,
+              "false"
+            ],
+            [
+              1,
+              "true"
+            ],
+            [
+              2,
+              "false"
+            ]
+          ],
+          "chosen": 1,
+          "forecast": [
+            [
+              "calm",
+              "settled",
+              "gale",
+              "calm",
+              "calm"
+            ],
+            [
+              "gale",
+              "calm",
+              "settled",
+              "gale",
+              "gale"
+            ],
+            [
+              "settled",
+              "gale",
+              "calm",
+              "settled",
+              "settled"
+            ]
+          ],
+          "brief": "2 · Broken convoy Stop the naval supply ship · Gäa Supply trips end. Damage to other units persists through refits. Gale · Both exits 400 m farther out Quick start Sail approach Patrol limit 04:40 · Main exit closed 01:38–03:06 · Conte di Cavour crossing Quick start · Broken convoy",
+          "quick": true,
+          "sail": false,
+          "launch": [
+            [
+              "job",
+              1
+            ]
+          ],
+          "focus": "1",
+          "ring": true,
+          "writes": []
+        },
+        "sail": {
+          "radios": [
+            "quickRoute",
+            "sailRoute"
+          ],
+          "markers": [
+            [
+              0,
+              "false"
+            ],
+            [
+              1,
+              "true"
+            ],
+            [
+              2,
+              "false"
+            ]
+          ],
+          "chosen": 1,
+          "forecast": [
+            [
+              "calm",
+              "settled",
+              "gale",
+              "calm",
+              "calm"
+            ],
+            [
+              "gale",
+              "calm",
+              "settled",
+              "gale",
+              "gale"
+            ],
+            [
+              "settled",
+              "gale",
+              "calm",
+              "settled",
+              "settled"
+            ]
+          ],
+          "brief": "2 · Broken convoy Stop the naval supply ship · Gäa Supply trips end. Damage to other units persists through refits. Gale · Both exits 400 m farther out Quick start Sail approach Choose at 10:43 · Patrol limits Direct 8.8 km · 05:20 or Tender · 04:25 + return service Sail to dispatch · Broken convoy",
+          "quick": false,
+          "sail": true,
+          "launch": [
+            [
+              "voyage",
+              1
+            ]
+          ],
+          "ring": false,
+          "writes": []
+        },
+        "arrow-sail": {
+          "radios": [
+            "quickRoute",
+            "sailRoute"
+          ],
+          "markers": [
+            [
+              0,
+              "false"
+            ],
+            [
+              1,
+              "false"
+            ],
+            [
+              2,
+              "true"
+            ]
+          ],
+          "chosen": 2,
+          "forecast": [
+            [
+              "calm",
+              "settled",
+              "gale",
+              "calm",
+              "calm"
+            ],
+            [
+              "gale",
+              "calm",
+              "settled",
+              "gale",
+              "gale"
+            ],
+            [
+              "settled",
+              "gale",
+              "calm",
+              "settled",
+              "settled"
+            ]
+          ],
+          "brief": "3 · Dark coast Disable Skeld station · Pola wharf The island goes dark. Later withdrawals gain a minute. Settled · Both exits at normal distance Quick start Sail approach Choose at 10:23 · Patrol limits Direct 9.3 km · 06:35 or Tender · 06:00 + return service Sail to dispatch · Dark coast",
+          "quick": false,
+          "sail": true,
+          "launch": [
+            [
+              "voyage",
+              2
+            ]
+          ],
+          "focus": "2",
+          "ring": true,
+          "writes": []
+        },
+        "quick": {
+          "radios": [
+            "quickRoute",
+            "sailRoute"
+          ],
+          "markers": [
+            [
+              0,
+              "false"
+            ],
+            [
+              1,
+              "true"
+            ],
+            [
+              2,
+              "false"
+            ]
+          ],
+          "chosen": 1,
+          "forecast": [
+            [
+              "calm",
+              "settled",
+              "gale",
+              "calm",
+              "calm"
+            ],
+            [
+              "gale",
+              "calm",
+              "settled",
+              "gale",
+              "gale"
+            ],
+            [
+              "settled",
+              "gale",
+              "calm",
+              "settled",
+              "settled"
+            ]
+          ],
+          "brief": "2 · Broken convoy Stop the naval supply ship · Gäa Supply trips end. Damage to other units persists through refits. Gale · Both exits 400 m farther out Quick start Sail approach Patrol limit 04:40 · Main exit closed 01:38–03:06 · Conte di Cavour crossing Quick start · Broken convoy",
+          "quick": true,
+          "sail": false,
+          "launch": [
+            [
+              "job",
+              1
+            ]
+          ],
+          "ring": false,
+          "writes": []
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "clearedSequence": [
+    0,
+    2,
+    0
+  ],
+  "passage": [
+    {
+      "name": "sailing",
+      "key": "0",
+      "ring": true,
+      "elapsed": "00:00 elapsed",
+      "overflow": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "dispatch",
+      "key": "direct",
+      "ring": true,
+      "elapsed": "08:31 elapsed",
+      "overflow": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "sailing",
+      "key": "0",
+      "ring": true,
+      "elapsed": "08:31 elapsed",
+      "overflow": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "arrived",
+      "key": "enter",
+      "ring": true,
+      "elapsed": "22:45 elapsed",
+      "overflow": [
+        0,
+        0
+      ]
+    }
+  ],
+  "tenderClock": "00:00 / 04:25",
+  "clock": "00:00 / 04:40",
+  "passed": true
+}

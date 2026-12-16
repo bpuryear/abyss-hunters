@@ -54,6 +54,8 @@ export function openVoyage(c,panel,save,enter,cancel,leave,signal,conflict){
       message.textContent=(approaching?'Proceed to dispatch for route orders':v.route==='direct'?'Direct passage · patrol window +'+adjustment+' s':'Tender booked · service after patrol')+' · '+clock(remaining)+' remaining'
     }
     if(keys.dataset.phase!==phase){
+      // Preserve keyboard navigation without pulling focus away from the footer.
+      const replacingFocus=keys.contains(document.activeElement)
       keys.dataset.phase=phase
       if(phase==='dispatch'){
         message.textContent='Fleet dispatch · Take extra time or book service on return.'
@@ -64,6 +66,7 @@ export function openVoyage(c,panel,save,enter,cancel,leave,signal,conflict){
         message.textContent=(v.route==='direct'?'Direct passage complete':'Tender arranged for return')+' · Patrol window '+clock(base+info.window)+' · '+roster[v.job].task+'.'
         keys.innerHTML=button('enter','Begin patrol')
       }else keys.innerHTML=[0,1,32,128].map(n=>button(n,n?n+'×':'Pause')).join('')
+      if(replacingFocus)keys.querySelector('button').focus()
     }
     if(phase==='sailing'&&!rate)message.textContent+=' · Choose speed'
     if(phase==='sailing')for(const b of keys.children)b.setAttribute('aria-pressed',String(+b.dataset.sail===rate))

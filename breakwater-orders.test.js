@@ -1,3 +1,4 @@
+import {regionBrief} from './weather-board.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {newTheatre,nextDay,roster,patrolWindow} from './breakwater.js'
@@ -45,10 +46,21 @@ test('Breakwater reports Kelda service, including when it can no longer repair s
 })
 test('historical boards retain their own forecast, quick starts and passage actions',()=>{
   for(let i=0;i<4;i++){
-    const sheet=theatreSheet(newTheatre(1987,i))
+    const c=newTheatre(1987,i)
+    const sheet=theatreSheet(c)
     assert.match(sheet,/Five-day forecast/)
-    assert.equal(sheet.match(/data-job=/g).length,3)
-    assert.equal(sheet.match(/data-voyage=/g).length,3)
-    assert.doesNotMatch(sheet,/data-pick=/)
+    assert.equal(sheet.match(/<td /g).length,15)
+    assert.equal(sheet.match(/data-pick=/g).length,3)
+    assert.equal(sheet.match(/data-job=/g).length,1)
+    assert.doesNotMatch(sheet,/data-voyage=/)
+    for(let j=0;j<3;j++){
+      const brief=regionBrief(c,j,true)
+      assert.ok(brief.includes('data-voyage="'+j+'"'))
+      assert.doesNotMatch(brief,/data-job=/)
+    }
+    c.fleet[0]=2
+    assert.match(theatreSheet(c),/data-job="1"/)
+    c.result='loss'
+    assert.doesNotMatch(theatreSheet(c),/data-(job|voyage)=/)
   }
 })

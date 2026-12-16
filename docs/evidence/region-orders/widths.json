@@ -1,0 +1,247 @@
+{
+  "operation": true,
+  "regional": true,
+  "sha256": "156b190ebe28073a127a2e7e91167443973f8fdbc92c7f0398db5c771f6e7ab5",
+  "runs": [
+    {
+      "width": 960,
+      "height": 600,
+      "scale": 100,
+      "map": [
+        372,
+        269
+      ],
+      "status": "18px",
+      "scroll": [
+        0,
+        0
+      ],
+      "misses": [],
+      "focus": "sailRoute",
+      "ring": true
+    },
+    {
+      "width": 1150,
+      "height": 720,
+      "scale": 100,
+      "map": [
+        504,
+        364
+      ],
+      "status": "18px",
+      "scroll": [
+        0,
+        0
+      ],
+      "misses": [],
+      "focus": "sailRoute",
+      "ring": true
+    },
+    {
+      "width": 1151,
+      "height": 720,
+      "scale": 100,
+      "map": [
+        504,
+        364
+      ],
+      "status": "18px",
+      "scroll": [
+        0,
+        0
+      ],
+      "misses": [],
+      "focus": "sailRoute",
+      "ring": true
+    },
+    {
+      "width": 1152,
+      "height": 720,
+      "scale": 100,
+      "map": [
+        504,
+        364
+      ],
+      "status": "18px",
+      "scroll": [
+        0,
+        0
+      ],
+      "misses": [],
+      "focus": "sailRoute",
+      "ring": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "map": [
+        504,
+        364
+      ],
+      "status": "18px",
+      "scroll": [
+        0,
+        0
+      ],
+      "misses": [],
+      "focus": "sailRoute",
+      "ring": true
+    },
+    {
+      "width": 1440,
+      "height": 720,
+      "scale": 100,
+      "map": [
+        504,
+        364
+      ],
+      "status": "18px",
+      "scroll": [
+        0,
+        0
+      ],
+      "misses": [],
+      "focus": "sailRoute",
+      "ring": true
+    },
+    {
+      "width": 1920,
+      "height": 720,
+      "scale": 100,
+      "map": [
+        504,
+        364
+      ],
+      "status": "18px",
+      "scroll": [
+        0,
+        0
+      ],
+      "misses": [],
+      "focus": "sailRoute",
+      "ring": true
+    },
+    {
+      "width": 960,
+      "height": 600,
+      "scale": 120,
+      "map": [
+        372,
+        269
+      ],
+      "status": "18px",
+      "scroll": [
+        0,
+        0
+      ],
+      "misses": [],
+      "focus": "sailRoute",
+      "ring": true
+    },
+    {
+      "width": 1150,
+      "height": 720,
+      "scale": 120,
+      "map": [
+        504,
+        364
+      ],
+      "status": "18px",
+      "scroll": [
+        0,
+        0
+      ],
+      "misses": [],
+      "focus": "sailRoute",
+      "ring": true
+    },
+    {
+      "width": 1151,
+      "height": 720,
+      "scale": 120,
+      "map": [
+        504,
+        364
+      ],
+      "status": "18px",
+      "scroll": [
+        0,
+        0
+      ],
+      "misses": [],
+      "focus": "sailRoute",
+      "ring": true
+    },
+    {
+      "width": 1152,
+      "height": 720,
+      "scale": 120,
+      "map": [
+        504,
+        364
+      ],
+      "status": "18px",
+      "scroll": [
+        0,
+        0
+      ],
+      "misses": [],
+      "focus": "sailRoute",
+      "ring": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 120,
+      "map": [
+        504,
+        364
+      ],
+      "status": "18px",
+      "scroll": [
+        0,
+        0
+      ],
+      "misses": [],
+      "focus": "sailRoute",
+      "ring": true
+    },
+    {
+      "width": 1440,
+      "height": 720,
+      "scale": 120,
+      "map": [
+        504,
+        364
+      ],
+      "status": "18px",
+      "scroll": [
+        0,
+        0
+      ],
+      "misses": [],
+      "focus": "sailRoute",
+      "ring": true
+    },
+    {
+      "width": 1920,
+      "height": 720,
+      "scale": 120,
+      "map": [
+        504,
+        364
+      ],
+      "status": "18px",
+      "scroll": [
+        0,
+        0
+      ],
+      "misses": [],
+      "focus": "sailRoute",
+      "ring": true
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
