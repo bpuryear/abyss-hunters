@@ -1225,8 +1225,17 @@ const tips=quickHints(read('quickHints'),value=>write('quickHints',value))
 const volunteer=document.createElement('button')
 volunteer.dataset.act='volunteerSurvey'
 volunteer.textContent='Volunteer for weather survey'
+// A key aimed at a disappearing offer must not activate the next control.
+const surveyStatus=document.createElement('strong')
+surveyStatus.id='surveyStatus'
+surveyStatus.tabIndex=0
+surveyStatus.setAttribute('role','status')
+surveyStatus.onkeydown=e=>{
+  if(e.key==='Enter'||e.code==='Space')e.preventDefault()
+}
 const patrolBrief=$('game').querySelector('[data-act=brief]')
 const desk=mountDesk($('game'),$,act,()=>{
+  surveyStatus.remove()
   if(quickPatrol){
     tips.complete('orders')
     showQuickHint()
@@ -1262,12 +1271,17 @@ function patrolShell(active,objective,inlineDamage,commandLine,projection){
   updateCell($('patrolTaskNow').lastElementChild,values.deadline)
   const details=$('orderDetails')
   updateCell(details,values.orders)
-  if(canVolunteer(s)){
-    if(!volunteer.isConnected)details.append(volunteer)
-  }else if(volunteer.isConnected){
-    if(document.activeElement===volunteer)$('deskClose').focus()
-    volunteer.remove()
+  const offered=canVolunteer(s)
+  const lostOffer=!offered&&document.activeElement===volunteer
+  if(lostOffer)volunteer.replaceWith(surveyStatus)
+  if(surveyStatus.isConnected){
+    if(!details.closest('#patrolDesk')||offered&&document.activeElement!==surveyStatus)surveyStatus.remove()
+    else updateCell(surveyStatus,offered?'Survey available · Tab to volunteer':
+      surveyWindowOpen(s)?'Survey out of reach · Free patrol continues':'Survey closed · Free patrol continues')
+    if(lostOffer)surveyStatus.focus()
   }
+  if(offered&&!volunteer.isConnected)details.append(volunteer)
+  if(!offered&&volunteer.isConnected)volunteer.remove()
   updateCell($('nextChange'),values.next)
   const hint=$('hintText')
   hint.toggleAttribute('data-danger',values.floodDanger)

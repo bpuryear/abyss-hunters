@@ -81,7 +81,7 @@ async function play(width,height,scale,location){
       await button.click({trial:true})
       assert.doesNotMatch(run.before.task,/Survey out of reach/i)
     }else assert.match(run.before.task,/Survey out of reach/i)
-    if(!baseline)assert.match(run.orders,location==='near'?/Start now\./:location==='fast'?/Too fast.*06:20 UTC/:/too far away.*06:20 UTC/)
+    if(!baseline)assert.match(run.orders,location==='near'?/Last start now · Finish at 06:20 UTC/:location==='fast'?/Too fast.*06:20 UTC/:/too far away.*06:20 UTC/)
     if(location==='near')await button.click()
     else await p.keyboard.press('Escape')
     await p.waitForSelector('#patrolDesk',{state:'hidden'})

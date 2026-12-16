@@ -1,0 +1,358 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "159665d96679bf33c94731b23011f0377c43d22562cbe9d2b89f3c511c5e1997",
+  "saveSha256": "8ef21219ba82d07a969a8d8e1f171d9e88c321e9e29a94e42c72b58698ef55bc",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "paused": false,
+      "key": "held",
+      "before": {
+        "taskLines": [
+          1,
+          1
+        ],
+        "ordersOpen": false,
+        "focus": "external",
+        "clock": "19:00",
+        "caption": "\"Elapsed\"",
+        "captionVisible": true,
+        "size": [
+          88,
+          88,
+          47,
+          47
+        ],
+        "fits": true,
+        "paused": true,
+        "task": "Free patrol · West Sound\nOptional survey · Open Orders",
+        "helm": [
+          22,
+          0,
+          38
+        ]
+      },
+      "after": {
+        "taskLines": [
+          1,
+          1
+        ],
+        "ordersOpen": true,
+        "focus": "surveyStatus",
+        "clock": "19:01",
+        "caption": "\"Elapsed\"",
+        "captionVisible": true,
+        "size": [
+          88,
+          88,
+          47,
+          47
+        ],
+        "fits": true,
+        "paused": false,
+        "task": "Free patrol · West Sound\nReturn via West exit · 210 s",
+        "helm": [
+          22,
+          0,
+          38
+        ]
+      },
+      "updated": "Orders\nClose\n19 June · 06:19:01 UTC\nFree patrol · West Sound\nReturn via West exit · 210 s\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · West exit · Hold 210 s · Clear now · Bergen moving away\nAlternate · East exit · Hold 12 s · Open\nSurvey closed · Free patrol continues\nCompare exits [Q]\nBriefing"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "paused": false,
+      "key": "held",
+      "before": {
+        "taskLines": [
+          1,
+          1
+        ],
+        "ordersOpen": false,
+        "focus": "external",
+        "clock": "19:00",
+        "caption": "\"Elapsed\"",
+        "captionVisible": true,
+        "size": [
+          76,
+          76,
+          40,
+          40
+        ],
+        "fits": true,
+        "paused": true,
+        "task": "Free patrol · West Sound\nOptional survey · Open Orders",
+        "helm": [
+          22,
+          0,
+          38
+        ]
+      },
+      "after": {
+        "taskLines": [
+          1,
+          1
+        ],
+        "ordersOpen": true,
+        "focus": "surveyStatus",
+        "clock": "19:01",
+        "caption": "\"Elapsed\"",
+        "captionVisible": true,
+        "size": [
+          76,
+          76,
+          40,
+          40
+        ],
+        "fits": true,
+        "paused": false,
+        "task": "Free patrol · West Sound\nReturn via West exit · 210 s",
+        "helm": [
+          22,
+          0,
+          38
+        ]
+      },
+      "updated": "Orders\nClose\n19 June · 06:19:01 UTC\nFree patrol · West Sound\nReturn via West exit · 210 s\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · West exit · Hold 210 s · Clear now · Bergen moving away\nAlternate · East exit · Hold 12 s · Open\nSurvey closed · Free patrol continues\nCompare exits [Q]\nBriefing"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "paused": false,
+      "key": "elsewhere",
+      "before": {
+        "taskLines": [
+          1,
+          1
+        ],
+        "ordersOpen": false,
+        "focus": "external",
+        "clock": "19:00",
+        "caption": "\"Elapsed\"",
+        "captionVisible": true,
+        "size": [
+          88,
+          88,
+          47,
+          47
+        ],
+        "fits": true,
+        "paused": true,
+        "task": "Free patrol · West Sound\nOptional survey · Open Orders",
+        "helm": [
+          22,
+          0,
+          38
+        ]
+      },
+      "after": {
+        "taskLines": [
+          1,
+          1
+        ],
+        "ordersOpen": true,
+        "focus": "changeLane",
+        "clock": "19:01",
+        "caption": "\"Elapsed\"",
+        "captionVisible": true,
+        "size": [
+          88,
+          88,
+          47,
+          47
+        ],
+        "fits": true,
+        "paused": false,
+        "task": "Free patrol · West Sound\nReturn via West exit · 210 s",
+        "helm": [
+          22,
+          0,
+          38
+        ]
+      },
+      "updated": "Orders\nClose\n19 June · 06:19:01 UTC\nFree patrol · West Sound\nReturn via West exit · 210 s\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · West exit · Hold 210 s · Clear now · Bergen moving away\nAlternate · East exit · Hold 12 s · Open\nCompare exits [Q]\nBriefing"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "paused": false,
+      "key": "elsewhere",
+      "before": {
+        "taskLines": [
+          1,
+          1
+        ],
+        "ordersOpen": false,
+        "focus": "external",
+        "clock": "19:00",
+        "caption": "\"Elapsed\"",
+        "captionVisible": true,
+        "size": [
+          76,
+          76,
+          40,
+          40
+        ],
+        "fits": true,
+        "paused": true,
+        "task": "Free patrol · West Sound\nOptional survey · Open Orders",
+        "helm": [
+          22,
+          0,
+          38
+        ]
+      },
+      "after": {
+        "taskLines": [
+          1,
+          1
+        ],
+        "ordersOpen": true,
+        "focus": "changeLane",
+        "clock": "19:01",
+        "caption": "\"Elapsed\"",
+        "captionVisible": true,
+        "size": [
+          76,
+          76,
+          40,
+          40
+        ],
+        "fits": true,
+        "paused": false,
+        "task": "Free patrol · West Sound\nReturn via West exit · 210 s",
+        "helm": [
+          22,
+          0,
+          38
+        ]
+      },
+      "updated": "Orders\nClose\n19 June · 06:19:01 UTC\nFree patrol · West Sound\nReturn via West exit · 210 s\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · West exit · Hold 210 s · Clear now · Bergen moving away\nAlternate · East exit · Hold 12 s · Open\nCompare exits [Q]\nBriefing"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "paused": false,
+      "key": "distance",
+      "before": {
+        "taskLines": [
+          1,
+          1
+        ],
+        "ordersOpen": false,
+        "focus": "external",
+        "clock": "16:49",
+        "caption": "\"Elapsed\"",
+        "captionVisible": true,
+        "size": [
+          88,
+          88,
+          47,
+          47
+        ],
+        "fits": true,
+        "paused": true,
+        "task": "Free patrol · West Sound\nOptional survey · Open Orders",
+        "helm": [
+          338,
+          0,
+          38
+        ]
+      },
+      "after": {
+        "taskLines": [
+          1,
+          1
+        ],
+        "ordersOpen": true,
+        "focus": "surveyStatus",
+        "clock": "16:50",
+        "caption": "\"Elapsed\"",
+        "captionVisible": true,
+        "size": [
+          88,
+          88,
+          47,
+          47
+        ],
+        "fits": true,
+        "paused": false,
+        "task": "Free patrol · West Sound\nSurvey out of reach · Continue patrol",
+        "helm": [
+          338,
+          0,
+          38
+        ]
+      },
+      "updated": "Orders\nClose\n19 June · 06:16:50 UTC\nFree patrol · West Sound\nSurvey out of reach · Continue patrol\nLinden Roads · 2133 m · too far away to spend a full minute on site by 06:20 UTC.\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · West exit · Hold 210 s · Clear now · Bergen moving away\nAlternate · East exit · Hold 12 s · Open\nSurvey out of reach · Free patrol continues\nCompare exits [Q]\nBriefing"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "paused": false,
+      "key": "distance",
+      "before": {
+        "taskLines": [
+          1,
+          1
+        ],
+        "ordersOpen": false,
+        "focus": "external",
+        "clock": "16:49",
+        "caption": "\"Elapsed\"",
+        "captionVisible": true,
+        "size": [
+          76,
+          76,
+          40,
+          40
+        ],
+        "fits": true,
+        "paused": true,
+        "task": "Free patrol · West Sound\nOptional survey · Open Orders",
+        "helm": [
+          338,
+          0,
+          38
+        ]
+      },
+      "after": {
+        "taskLines": [
+          1,
+          1
+        ],
+        "ordersOpen": true,
+        "focus": "surveyStatus",
+        "clock": "16:50",
+        "caption": "\"Elapsed\"",
+        "captionVisible": true,
+        "size": [
+          76,
+          76,
+          40,
+          40
+        ],
+        "fits": true,
+        "paused": false,
+        "task": "Free patrol · West Sound\nSurvey out of reach · Continue patrol",
+        "helm": [
+          338,
+          0,
+          38
+        ]
+      },
+      "updated": "Orders\nClose\n19 June · 06:16:50 UTC\nFree patrol · West Sound\nSurvey out of reach · Continue patrol\nLinden Roads · 2133 m · too far away to spend a full minute on site by 06:20 UTC.\nEast closed 06:30–06:35 UTC\nTraffic resets exit holds.\nSelected · West exit · Hold 210 s · Clear now · Bergen moving away\nAlternate · East exit · Hold 12 s · Open\nSurvey out of reach · Free patrol continues\nCompare exits [Q]\nBriefing"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
