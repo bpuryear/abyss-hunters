@@ -4,15 +4,16 @@ import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
+const captionRun=process.argv.includes('--caption')
 const baseline=process.argv.includes('--baseline')
-const out=process.env.OUT||'results/quick-hints'
+const out=process.env.OUT||(captionRun?'results/quick-caption':'results/quick-hints')
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const url='http://localhost/play'
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
 const report={baseline,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),
-  method:'Fresh Quick launch, first-use sequence and reload. Monitor checkpoint writes including during navigation.',
+  method:captionRun?'Resume during a crew acknowledgment, then wait for the Pause prompt.':'Fresh Quick launch, first-use sequence and reload. Monitor checkpoint writes including during navigation.',
   stages:{},losses:[],errors:[]}
 
 const p=await browser.newPage({viewport:{width:1280,height:720}})
@@ -44,7 +45,7 @@ async function capture(stage){
     }
     const tip=visible('#hint #quickHint #quickTip')?q('#quickTip').innerText:
       visible('#quickHint')?getComputedStyle(q('#quickHint'),'::before').content:''
-    return {focus:f.id||f.dataset.act||f.tagName,ring:f.matches(':focus-visible'),tip,dismiss:hit(dismiss),
+    return {message:q('#hintText').textContent,focus:f.id||f.dataset.act||f.tagName,ring:f.matches(':focus-visible'),tip,dismiss:hit(dismiss),
       visible:visible('#hint #quickHint'),replay:visible('#replayTips'),desk:q('#patrolDesk').hidden?null:q('#patrolDesk').dataset.page,
       progress:JSON.parse(localStorage.getItem('quickHints')),
       checkpoints:[...Object.keys(localStorage),...Object.keys(sessionStorage)].filter(k=>/^abyss\.(single|long\.tab)\./.test(k)),
@@ -70,8 +71,93 @@ async function reload(){
   await p.waitForSelector('#newPatrol:visible')
   await p.evaluate(()=>document.fonts.ready.then(()=>true))
 }
-try{
-  await p.goto(url)
+// Begin paused, after Orders. Resuming must leave the new Pause lesson pending.
+async function replayPaused(mode){
+  const key=mode==='remapped'?'f':'Space'
+  const expected=key==='f'?'F to pause':'Space to pause'
+  await press('Escape')
+  await p.locator('#panel [data-act=settings]').press('Enter')
+  if(key==='f'){
+    await p.selectOption('#bind-pause','KeyF')
+    await p.click('#applyKey')
+  }
+  await p.locator('[data-section=help]').press('Enter')
+  await p.locator('#replayTips').press('Enter')
+  await press('Escape')
+  await press('Escape')
+  await p.waitForSelector('#panel',{state:'hidden'})
+  const reset=await capture(mode+'-reset')
+  assert.ok(reset.game.paused&&!reset.game.exterior)
+  assert.deepEqual(reset.progress,{pause:false,chart:false,orders:false})
+  await press('v')
+  // Observe the first live frame, including any higher-priority messages.
+  await p.evaluate(()=>{
+    window.lessonFrames=[]
+    function sample(){
+      if(!document.querySelector('[data-act=pause].active')){
+        const box=document.querySelector('#quickHint'),message=document.querySelector('#hintText').textContent
+        window.lessonFrames.push({message,tip:box.checkVisibility()?document.querySelector('#quickTip').innerText:''})
+        if(!message||window.lessonFrames.length>=120)return
+      }
+      requestAnimationFrame(sample)
+    }
+    requestAnimationFrame(sample)
+  })
+  if(mode==='pointer')await p.click('[data-act=pause]:visible')
+  else await press(key)
+  await p.waitForFunction(()=>window.lessonFrames.length>0&&!window.lessonFrames.at(-1).message)
+  const live=await capture(mode+'-live')
+  const frames=await p.evaluate(()=>window.lessonFrames)
+  live.firstFrame=frames.at(-1)
+  assert.ok(frames.every(f=>!f.message||!f.tip))
+  assert.ok(!live.game.paused&&live.game.exterior)
+  assert.deepEqual(live.game.orders,reset.game.orders)
+  check(live.firstFrame.tip===expected&&live.tip===expected,mode+' missing first live Pause')
+  check(!live.progress.pause,mode+' resume retired Pause')
+  await reload()
+  const fresh=await start(mode+'-reload')
+  check(!fresh.progress.pause&&fresh.tip===expected,mode+' missing Pause after reload')
+  await press(key)
+  const stopped=await capture(mode+'-stopped')
+  assert.ok(stopped.game.paused&&stopped.progress.pause)
+  assert.equal(stopped.tip,'V to open Chart')
+  await press(key)
+  const running=await capture(mode+'-running')
+  assert.ok(!running.game.paused&&running.progress.pause)
+  assert.equal(running.tip,stopped.tip)
+  await press(key)
+  await press('v')
+  await p.locator('#patrolTaskNow').press('Enter')
+  await press('Escape')
+  const done=await capture(mode+'-done')
+  assert.deepEqual(done.progress,{pause:true,chart:true,orders:true})
+  assert.ok(!done.visible)
+}
+// A real crew acknowledgement must defer the lesson until the caption clears.
+async function captionPriority(){
+  await press('Escape')
+  await p.click('#panel [data-act=settings]')
+  await p.click('[data-section=accessibility]')
+  await p.check('#captions')
+  await p.click('[data-section=help]')
+  await p.click('#replayTips')
+  await press('Escape')
+  await press('Escape')
+  const map=p.locator('#map')
+  const {width,height}=await map.boundingBox()
+  await map.click({position:{x:width*.72,y:height*.68}})
+  await p.click('#panel [data-act=confirmHeading]')
+  await p.click('[data-act=pause]:visible')
+  const during=await capture('caption')
+  assert.ok(!during.visible&&!during.game.paused&&!during.progress.pause)
+  assert.equal(during.message,'Crew · Order acknowledged')
+  await p.waitForSelector('#quickHint:visible')
+  const after=await capture('caption-clear')
+  assert.equal(after.message,'')
+  assert.equal(after.tip,'Space to pause')
+  assert.deepEqual(after.game.orders,during.game.orders)
+}
+async function lessons(){
   await p.evaluate(()=>document.fonts.ready.then(()=>true))
   await p.mouse.move(1,1)
   const first=await start('first')
@@ -150,7 +236,20 @@ try{
     assert.deepEqual(final.progress,hidden.progress)
     await press('Space')
     assert.ok(!(await capture('dismissed-pause')).visible)
+    await press('v')
+    await p.locator('#patrolTaskNow').press('Enter')
+    await press('Escape')
+    for(const mode of ['keyboard','pointer','remapped'])await replayPaused(mode)
   }
+}
+try{
+  await p.goto(url)
+  if(captionRun){
+    await start('first')
+    await press('Space')
+    await press('v')
+    await captionPriority()
+  }else await lessons()
   assert.deepEqual(report.errors,[])
   assert.deepEqual(report.writes,[])
   report.passed=report.losses.length===0

@@ -2512,7 +2512,7 @@ const actions={
   pause:()=>{
     cancelSeek()
     paused=!paused
-    if(quickPatrol)tips.complete('pause')
+    if(quickPatrol&&paused)tips.complete('pause')
     refresh()
   },
   rate:()=>{cancelSeek();rate=rate===32?1:rate*2;refresh()},
