@@ -1,0 +1,113 @@
+{
+  "baseline": false,
+  "sha256": "f99f02199e16ea71f5d285497bedf1549a46f19a3568ec25574255ed4bd1bce6",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 800,
+      "height": 600,
+      "scale": 120,
+      "late": false,
+      "chart": {
+        "hint": "Water 17% rising\nPatch saved for a later breach",
+        "free": true,
+        "lines": 2,
+        "paused": true,
+        "clock": "03:03",
+        "crew": false,
+        "fits": true
+      },
+      "exterior": {
+        "hint": "Water 17% rising\nPatch saved for a later breach",
+        "free": true,
+        "lines": 2,
+        "paused": true,
+        "clock": "03:03",
+        "crew": false,
+        "fits": true
+      },
+      "plot": "Water 17% rising\nClick to set W1 · Esc cancels",
+      "live": "Water 17% rising · Drive max 5 kn"
+    },
+    {
+      "width": 800,
+      "height": 600,
+      "scale": 120,
+      "late": true,
+      "chart": {
+        "hint": "Water 22% rising · Breach fatal\nPatch saved for a later breach",
+        "free": true,
+        "lines": 2,
+        "paused": true,
+        "clock": "03:14",
+        "crew": false,
+        "fits": true
+      },
+      "exterior": {
+        "hint": "Water 22% rising · Breach fatal\nPatch saved for a later breach",
+        "free": true,
+        "lines": 2,
+        "paused": true,
+        "clock": "03:14",
+        "crew": false,
+        "fits": true
+      },
+      "plot": "Water 22% rising · Breach fatal\nClick to set W1 · Esc cancels",
+      "live": "Water 23% rising · Breach fatal"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "late": false,
+      "chart": {
+        "hint": "Water 17% rising\nPatch saved for a later breach",
+        "free": true,
+        "lines": 2,
+        "paused": true,
+        "clock": "03:03",
+        "crew": false,
+        "fits": true
+      },
+      "exterior": {
+        "hint": "Water 17% rising\nPatch saved for a later breach",
+        "free": true,
+        "lines": 2,
+        "paused": true,
+        "clock": "03:03",
+        "crew": false,
+        "fits": true
+      },
+      "plot": "Water 17% rising\nClick to set W1 · Esc cancels",
+      "live": "Water 17% rising · Drive max 5 kn"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "late": true,
+      "chart": {
+        "hint": "Water 22% rising · Breach fatal\nPatch saved for a later breach",
+        "free": true,
+        "lines": 2,
+        "paused": true,
+        "clock": "03:14",
+        "crew": false,
+        "fits": true
+      },
+      "exterior": {
+        "hint": "Water 22% rising · Breach fatal\nPatch saved for a later breach",
+        "free": true,
+        "lines": 2,
+        "paused": true,
+        "clock": "03:14",
+        "crew": false,
+        "fits": true
+      },
+      "plot": "Water 22% rising · Breach fatal\nClick to set W1 · Esc cancels",
+      "live": "Water 23% rising · Breach fatal"
+    }
+  ],
+  "errors": [],
+  "losses": []
+}

@@ -593,6 +593,10 @@ function selectTrack(id,incident=false){
   refresh()
 }
 let plotting=false,plotError=''
+function plotPrompt(compact=false){
+  const action=s.battle.bluewater?'Click to preview W1':'Click to set W1'
+  return plotError||action+(compact?' · Esc cancels':' · Drag to pan · Esc cancels')
+}
 function proposeDetour(point,brake=!!(point&&s.battle.waypoint?.stop),speedChoice){
   const command=brake?[...point,'stop']:point
   const options=detourOptions(s,command)
@@ -847,6 +851,9 @@ function view(useSea,keepPlot=false){
     else if(document.activeElement!==prior)prior.focus()
   }
 }
+const patchSaved='Patch saved for a later breach'
+const hintDetail=document.createElement('span')
+hintDetail.className='hintDetail'
 let seeking=false,stopReason=''
 function cancelSeek(){
   if(seeking)rate=1
@@ -1200,6 +1207,12 @@ function patrolShell(active,objective,inlineDamage,commandLine,projection){
   updateCell($('orderDetails'),values.orders)
   updateCell($('nextChange'),values.next)
   const hint=$('hintText')
+  // Skipping a patch leaves the leak active. The clock already says Paused.
+  if(values.floodWarning&&(plotting||paused&&stopReason===patchSaved)){
+    updateCell(hintDetail,plotting?plotPrompt(true):patchSaved)
+    hint.replaceChildren(values.floodWarning,hintDetail)
+    return
+  }
   if(!plotting&&!measuring&&!seeking&&!inlineDamage&&(!paused||!stopReason||stopReason==='Battle restored')){
     const lane=$(s.battle.traffic.diverted?'alternateLane':'mainLane')
     const route=lane.matches('.holdReset,.closed,.inbound')||lane.firstElementChild.id==='holdClock'||s.battle.plan?.seconds
@@ -1545,7 +1558,7 @@ function refresh(){
     $('plotNotice').hidden=plotting||(!via&&!s.battle.bluewater)||!warnings.length
     act('convoyReport').hidden=!s.battle.convoy||plotting||incident||!$('plotNotice').hidden
     $('plotNotice').textContent=warnings.join(' / ')
-    if(plotting)$('hintText').textContent=plotError||(s.battle.bluewater?'Click to preview W1':'Click to set W1')+' · Drag to pan · Esc cancels'
+    if(plotting)$('hintText').textContent=plotPrompt()
     updateWatchLine(watchView(s),$,act,autoCamera(),projection,commandLine,recentHoldLoss(s,review))
     if(s.battle.kelda145)updateCell(patrolBrief,battleBriefLabel(s))
     const routeButton=act('changeLane')
@@ -2840,7 +2853,7 @@ const actions={
     })
   },
   patch:()=>{if(order(s,'patch')){stopReason='';crewSound('crewStart');processCrew()}refresh()},
-  declinePatch:()=>{if(order(s,'declinePatch'))stopReason='Patch saved for a later breach';refresh()},
+  declinePatch:()=>{if(order(s,'declinePatch'))stopReason=patchSaved;refresh()},
   pump:()=>{order(s,'pump');refresh()},
   repair:()=>{
     if(s.battle&&floodRisk(s)){

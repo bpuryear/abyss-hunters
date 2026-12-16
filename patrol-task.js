@@ -109,10 +109,11 @@ export function patrolTask(s,objective='',command,projection){
   const draining=b.strain&&!water.leak&&water.trend==='Falling'
   const progress=draining&&'Water '+water.level+' · Draining'
   const limitLine=limit.cause&&join([limit.cause+' max '+limit.max+' kn',patch&&patch+' s'])
+  const flood=water.urgent&&(progress||(water.trend==='Holding'?'Leak contained':'Water '+water.level+' '+water.trend.toLowerCase()))
+  const fatal=waypoints&&!b.bluewater&&breachRisk(b.own)&&'Breach fatal'
   const restrictions=[
     b.pressure?.grounded?'Grounded':s.damage,
-    water.urgent&&(progress||(water.trend==='Holding'?'Leak contained':'Water '+water.level+' '+water.trend.toLowerCase())),
-    waypoints&&!b.bluewater&&breachRisk(b.own)&&'Breach fatal',
+    flood,fatal,
     b.own.trim&&'Depth locked', b.own.helm&&'Slow turns',
     s.repairing?join([b.own.drive&&'Drive limited','Repair '+s.repairing+' s']):
       limitLine,
@@ -153,5 +154,5 @@ export function patrolTask(s,objective='',command,projection){
     if(draining&&limit.cause==='Water'&&line===limitLine)return false
     return water.urgent||line!==progress||!convoy?.waiting
   })
-  return {task,deadline,next,exception:join(alerts.slice(0,2))||convoy?.waiting||'',orders}
+  return {task,deadline,next,floodWarning:join([flood,fatal]),exception:join(alerts.slice(0,2))||convoy?.waiting||'',orders}
 }

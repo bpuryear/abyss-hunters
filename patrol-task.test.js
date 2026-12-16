@@ -374,3 +374,18 @@ test('archived ocean crossings preserve manual starts, W1, both hold times and c
     assert.equal(s.time,0)
   }
 })
+
+test('Skip keeps the current leak and breach risk separate from the crew receipt',()=>{
+  for(const [elapsed,warning] of [[0,'Water 17% rising'],[11,'Water 22% rising · Breach fatal']]){
+    const {state:s,inputs}=crewDrill()
+    for(let i=0;i<elapsed;i++)step(s)
+    assert.equal(patrolTask(s).floodWarning,warning)
+    assert.equal(order(s,'declinePatch'),true)
+    record(inputs,s,'declinePatch')
+    const restored=decodeBattle(encodeBattle(s,inputs)).state
+    for(const boat of [s,restored]){
+      assert.equal(patrolTask(boat).floodWarning,warning)
+      assert.equal(boat.time,183+elapsed)
+    }
+  }
+})
