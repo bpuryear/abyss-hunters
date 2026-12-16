@@ -1,5 +1,7 @@
 # Project Abyss
 
+**[Drain faster](docs/FLOOD_RECOVERY.md#drain-faster)** · After sealing a leak on a regional patrol, open Damage (D) to compare drainage with travel. Press B to pump at a 4 kn limit or stop early. Compare exits (Q) shows the effect on arrival.
+
 **[Hold view](docs/TURN_CAMERA.md#hold-the-view-through-a-turn)** · In Open ocean’s exterior corner HUD, press Shift+G to follow Sable while holding the compass direction. Drag to adjust. Press Shift+G again to turn with the boat. G alone fixes the camera in place.
 
 **[Long patrol recovery](docs/TAB_RECOVERY.md)** · After reloading an interrupted Long patrol in the same browser tab, choose Resume tab for the paused boat. Continue battle opens the manual save. When regional clocks match, compare Manual save or Backup with Resume tab for a differing order. Use Save battle before closing the tab.

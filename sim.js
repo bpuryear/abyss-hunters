@@ -21,7 +21,7 @@ import {tickDrive} from './drive.js'
 import {weatherAt} from './weather.js'
 import {switchRoute} from './traffic.js'
 import {regions} from './regions.js'
-import {full,pumpLimit,openBay,condition,tickIntegrity} from './integrity.js'
+import {canDrain,releaseDryPumps,full,pumpLimit,openBay,condition,tickIntegrity} from './integrity.js'
 import {deploy,contest,fire} from './battle.js'
 // Glass Tide. Each tick is one second. Only the chart's contacts are public tracks.
 import * as passage from './passage.js'
@@ -264,9 +264,17 @@ export function order(s,key,value) {
     report(s,value===-1?'Pumps automatic.':'Pumps · '+['Drive','Helm','Trim'][value]+' first.')
     return true
   }
+  if(key==='drain'){
+    const b=s.battle
+    if(!canDrain(s)||b.pumping||value!=null)return false
+    b.pumping=true
+    b.report='Draining faster. Limited to '+pumpLimit+' kn until dry.'
+    report(s,b.report)
+    return true
+  }
   if(key==='pump'){
     const b=s.battle
-    if(!b||s.repairing||!condition(b.own).flooding)return false
+    if(!b||s.repairing||(!b.pumping&&!condition(b.own).flooding))return false
     delete b.pumpFocus
     if(b.pumping)delete b.pumping
     else b.pumping=true
@@ -713,6 +721,7 @@ export function forecast(s,previewPatch=false,samplePosition,restartSpeed,resume
         if(working&&!boat.repairing)delete team.priority
         if(team.patch?.remaining)advancePatch(team)
         if(team.support?.active>=0)tickSupport(boat)
+        releaseDryPumps(team)
         if(team.watchJob)respond(boat)
       }
     }

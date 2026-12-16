@@ -1,0 +1,38 @@
+{
+  "before": false,
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "74099b7f42e65a6e15490a0f44fb77028e48340f8ff302bb19591350a010b985",
+  "errors": [],
+  "start": {
+    "clock": "12:15 / 120:00",
+    "actual": "6 kn",
+    "order": "23",
+    "aria": "23 knots ordered, Water maximum 6 knots",
+    "label": "Set 23 kn\nWater Max 6",
+    "water": "Water 45% · Falling",
+    "drainingCount": 1
+  },
+  "note": "Water limits speed to 6 kn. The limit eases as water drains.",
+  "draining": {
+    "clock": "12:45 / 120:00",
+    "actual": "15 kn",
+    "order": "23",
+    "aria": "23 knots ordered, Water maximum 16 knots",
+    "label": "Set 23 kn\nWater Max 16",
+    "water": "Water 25% · Falling",
+    "drainingCount": 1
+  },
+  "end": {
+    "clock": "13:24 / 120:00",
+    "actual": "23 kn",
+    "order": "23",
+    "aria": "23 knots ordered",
+    "label": "Set 23 kn",
+    "water": "Water 0% · Dry",
+    "drainingCount": 0
+  }
+}

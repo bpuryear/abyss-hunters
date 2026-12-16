@@ -1,4 +1,5 @@
 # Handoff · 15 December 2026
+[Drain faster](FLOOD_RECOVERY.md#drain-faster) · Compare time to dry and distance covered after the crew seals the leak.
 [Compass hold](TURN_CAMERA.md#hold-the-view-through-a-turn) · Shift+G keeps the exterior looking in one direction while following Sable.
 [Same-tab recovery](TAB_RECOVERY.md) · Reload an interrupted Long patrol without rotating the manual save.
 [Inspection time](PROFILE220.md#distinguishing-two-nearby-times) · The chart identifies the cursor time beside a warning for a different second.

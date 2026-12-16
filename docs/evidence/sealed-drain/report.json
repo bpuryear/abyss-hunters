@@ -1,0 +1,58 @@
+{
+  "before": false,
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "74099b7f42e65a6e15490a0f44fb77028e48340f8ff302bb19591350a010b985",
+  "errors": [],
+  "start": {
+    "clock": "12:15 / 120:00",
+    "actual": "6 kn",
+    "order": "23",
+    "aria": "23 knots ordered, Water maximum 6 knots",
+    "water": "Water 45% · Falling",
+    "disabled": false,
+    "pressed": "false"
+  },
+  "damage": "Sable · 12:15\nCrew ready\n1 kit left\nHull 100% · Boat water 45% · falling\nDRIVE\nSound\nHELM\nSealed · 67% water\nTRIM\nSealed · 69% water\nDrive\nSealed · strain 5%\nHelm\nSealed · strain 0%\nTrim\nSealed · strain 0%\nWater limits speed to 6 kn. The limit eases as water drains.\nMain deck\nSupport deck\nFull cutaway\nClick a room · Drag to turn\nRun 1×\nNEXT BREACH\nManual\nPumps\nPatch\nManual · No order queued\nEast exit hold · locked until assignment complete\n12s needed · 6465s left\n6453s before travel or delays\nNo credit before unlock. Repairs can overlap the hold.\nCREW ORDERS\nCOST\nFORECAST AT 13:15\nCurrent orders\nMain · Crew ready\n5% water · Travel 492 m · Speed cap 26 kn\nDrain faster\n4 kn max until dry · no kit\nDry at 12:55 · Travel 203 m · Max 28 kn\n\nPaused. Forecasts exclude external incidents.",
+  "routes": "Preview\tWater +60s\tEntry\tHold end\nPumping\t0%\t—\t—\nStop pumps\t5%\t—\t—\nPump cap 4 kn. Pumps stop when dry. No kit needed.",
+  "active": {
+    "clock": "12:15 / 120:00",
+    "actual": "6 kn",
+    "order": "23",
+    "aria": "23 knots ordered, Pump maximum 4 knots",
+    "water": "Water 45% · Falling",
+    "disabled": false,
+    "pressed": "true"
+  },
+  "wet": {
+    "clock": "12:54 / 120:00",
+    "actual": "4 kn",
+    "order": "23",
+    "aria": "23 knots ordered, Pump maximum 4 knots",
+    "water": "Water <1% · Falling",
+    "disabled": false,
+    "pressed": "true"
+  },
+  "dry": {
+    "clock": "12:55 / 120:00",
+    "actual": "4 kn",
+    "order": "23",
+    "aria": "23 knots ordered",
+    "water": "Water 0% · Dry",
+    "disabled": true,
+    "pressed": "false"
+  },
+  "accelerating": {
+    "clock": "12:59 / 120:00",
+    "actual": "6 kn",
+    "order": "23",
+    "aria": "23 knots ordered",
+    "water": "Water 0% · Dry",
+    "disabled": true,
+    "pressed": "false"
+  },
+  "passed": true
+}

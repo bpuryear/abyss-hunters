@@ -92,6 +92,23 @@ export function repairPlan(m,priority){
   return {key:k,name:names[k],effect:m[k]===2?'stabilize only':restoration[k]}
 }
 
+// Extra pumping is a separate journal order. Old, rejected pump presses
+// on a sealed boat must remain inert when a checkpoint is reconstructed.
+export function canDrain(s){
+  const b=s.battle
+  return !!(s.single&&b?.strain&&!s.result&&!s.repairing&&!b.patch?.remaining&&
+    b.own.water>0&&b.own.water<full&&!marks(b.own))
+}
+
+// Both crews can remove the last water. An open leak at zero still needs
+// the pumps, so release only after checking the end-of-tick room ledger.
+export function releaseDryPumps(b){
+  if(!b.pumping||b.own.water||marks(b.own))return false
+  delete b.pumping
+  delete b.pumpFocus
+  return true
+}
+
 export const pumpLimit=4
 export function waterFlow(m,repairing,pumping){
   const n=marks(m)

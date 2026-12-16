@@ -12,7 +12,7 @@ import {holdClock} from './hold-clock.js'
 import {overflowPercent,closedAt,workrooms,suspended,chooseSupport,tickSupport,supportState} from './support.js'
 import {nextJobs,crewMargin} from './support-cost.js'
 import {diagram} from './diagram.js'
-import {full,waterLevel,waterReadout,modules,repairPlan,tickIntegrity,pumpLimit} from './integrity.js'
+import {canDrain,releaseDryPumps,full,waterLevel,waterReadout,modules,repairPlan,tickIntegrity,pumpLimit} from './integrity.js'
 import {advancePatch,patchOffer,patchSeconds,patchSpeed} from './patch.js'
 import {clock} from './operations.js'
 
@@ -47,12 +47,16 @@ export function waterPreview(s,action,assignment,seconds=60,access){
   if(b.strain)copy.battle.pumping=pumping
   const priority=repair?action:b.priority
   let stall,drained,kitAt,completion,peak=own.water,peakAt=0
+  const compareDrain=canDrain(s)&&!repair
+  let travelled=0,dryAt
   let working=repair?60:s.repairing
   const horizon=Math.min(seconds,s.deadline-s.time)
   for(let i=1;i<=horizon;i++){
     copy.time++
     if(b.strain){
+      const {x,y}=copy
       moveProjection(copy)
+      if(compareDrain)travelled+=Math.hypot(copy.x-x,copy.y-y)
       if(!copy.hull)return {lost:i,hullLost:true}
     }
     tickIntegrity(own,!!working,priority,pumping,b.pumpFocus)
@@ -68,6 +72,8 @@ export function waterPreview(s,action,assignment,seconds=60,access){
         if(copy.repairs>priorKits)kitAt=copy.time
       }
     }
+    if(compareDrain&&!own.water&&!waterReadout(own).leak)dryAt??=copy.time
+    if(b.strain&&releaseDryPumps(copy.battle))pumping=false
     if(b.strain&&copy.battle.watchJob){
       respond(copy)
       pumping=copy.battle.pumping
@@ -77,7 +83,7 @@ export function waterPreview(s,action,assignment,seconds=60,access){
     if(own.water>peak){peak=own.water;peakAt=i}
   }
   const kits=copy.repairs-Number(repair||action==='patch')
-  return {...(b.strain?{hull:copy.hull,limit:speedLimit(copy)}:{}),own,stall,drained,completion,kits,kitAt,peak,peakAt,support:copy.battle.support,...reading(own,working,pumping)}
+  return {...(compareDrain?{travelled,dryAt}:{}),...(b.strain?{hull:copy.hull,limit:speedLimit(copy)}:{}),own,stall,drained,completion,kits,kitAt,peak,peakAt,support:copy.battle.support,...reading(own,working,pumping)}
 }
 // Both columns assume an immediate order. The pump action toggles in
 // waterPreview, so leave a running pump alone to model continued pumping.
@@ -138,15 +144,17 @@ function pairing(s,plan){
   <div class="detailRow standaloneJob"><button data-detail="only" ${changed?'':'disabled'}>${!changed?'Support only':active<0?'Pause support only':'Assign '+workrooms[active]+' only'}</button><span>Keep main orders</span><span>${changed?outcome(plan,undefined,true):'Same as current orders'}</span></div>`
 }
 function outcome(s,action,paired=false){
-  const {own,lost,hullLost,hull,limit,level,trend,kits,kitAt,drained,support,peak,peakAt}=waterPreview(s,action)
+  const {own,lost,hullLost,hull,limit,level,trend,kits,kitAt,drained,support,peak,peakAt,travelled,dryAt}=waterPreview(s,action)
   if(lost)return '<b>'+(hullLost?'Hull failure':'Flooded')+' at +'+clock(lost)+'</b>'
   const left=bays(own).map(b=>b.name)
   // The limit after both crews finish this tick is the next helm ceiling.
   // It says nothing about actual speed or a restart after repairs.
-  const cap=limit&&(limit.cause||speedLimit(s).cause)?
+  const cap=travelled!==undefined&&limit?.cause==='Water'?' · Speed cap '+limit.max+' kn':limit&&(limit.cause||speedLimit(s).cause)?
     ' · '+(limit.cause?limit.cause+' max ':'Max ')+limit.max+' kn':''
   if(action===-1)return 'Hull '+Math.floor(hull)+'% · '+(left.length?left.join(' + ')+' leaking':'sealed')+cap
-  const water=htmlLevel(level)+' '+trend+' · '+(left.length?left.join(' + ')+' leaking':'sealed')+cap
+  const water=travelled!==undefined&&!left.length?
+    (dryAt?'Dry at '+clock(dryAt):htmlLevel(level)+' water')+' · Travel '+Math.round(travelled)+' m'+cap:
+    htmlLevel(level)+' '+trend+' · '+(left.length?left.join(' + ')+' leaking':'sealed')+cap
   const high=peak>own.water&&peakAt>0?
     '<small class="peak">Peak '+htmlLevel(waterReadout({...own,water:peak}).level)+' at '+clock(s.time+peakAt)+'</small>':''
   if(!paired&&!(s.battle.support?.active>=0))return water+high
@@ -357,6 +365,8 @@ export function damageSheet(s,live=false,deck='main',job){
   const row=(key,label,cost,blocked=false)=>'<div class="detailRow" data-bay="'+(key==='patch'?['drive','helm','trim'].indexOf(offer.key):key)+'"><button data-detail="'+key+'"'+(blocked?' disabled':'')+'>'+label+'</button><span>'+cost+'</span><span>'+(blocked?'Unavailable':outcome(orders,key,s!==orders))+'</span></div>'
   const timeLeft=s.deadline-s.time
   const choices=[]
+  const drain=canDrain(s)
+  if(!support&&drain)choices.push(row('pump',b.pumping?'Stop pumps':'Drain faster',b.pumping?pumpRelease(s):pumpLimit+' kn max until dry · no kit'))
   if(!support&&!busy&&bays(m).length){
     choices.push(row('pump',b.pumping?'Stop pumps':'Start pumps',b.pumping?pumpRelease(s):pumpLimit+' kn max · no kit'))
     if(offer)choices.push(row('patch','Patch '+offer.key[0].toUpperCase()+offer.key.slice(1),timeLeft<patchSeconds?'Past deadline · 1 kit':patchSeconds+'s · '+patchSpeed+' kn · 1 kit · only patch',offer.unsafe))
@@ -365,8 +375,8 @@ export function damageSheet(s,live=false,deck='main',job){
       if(bay.bad)choices.push(row(i,(bay.status==='Failed'?'Stabilize ':'Repair ')+bay.name,timeLeft<60?'Past deadline · stopped · 1 kit':'60s stopped · 1 kit',!s.repairs))
     }
   }
-  const pair=choices.length&&!live&&b.support?pairing(s,orders):''
-  const canPump=support&&!busy&&bays(m).length>0
+  const pair=choices.length&&!drain&&!live&&b.support?pairing(s,orders):''
+  const canPump=support&&!busy&&(drain||bays(m).length>0)
   const hullOnly=b.ocean112&&!support&&!busy&&s.hull<100&&!bays(m).length
   const comparison=!support&&(b.repairResume||!bays(m).length)&&repairChoices(s)
   const hullRow=hullOnly?`<div class="detailRow"><button data-detail="hull" ${s.repairs?'':'disabled'}>Repair hull</button><span>60s · engines off · 1 kit</span><span>${!s.repairs?'No kits left':timeLeft<60?'Past deadline':b.strain?outcome(s,-1):'Hull '+Math.floor(Math.min(100,s.hull+25))+'% · set speed to move'}</span></div>`:''
@@ -379,7 +389,7 @@ export function damageSheet(s,live=false,deck='main',job){
     </div>
     ${strainStrip(s)}
     <div class="pumpPanel">${pumpPanel(s)}</div>
-    <button class="supportPump" ${canPump?'data-detail="pump"':''} data-running="${!!b.pumping}" ${canPump?'':'disabled hidden'}>${b.pumping?'Stop pumps · '+pumpRelease(s):'Start pumps · '+pumpLimit+' kn max'}</button>
+    <button class="supportPump" ${canPump?'data-detail="pump"':''} data-running="${!!b.pumping}" ${canPump?'':'disabled hidden'}>${b.pumping?'Stop pumps · '+pumpRelease(s):drain?'Drain faster · '+pumpLimit+' kn until dry':'Start pumps · '+pumpLimit+' kn max'}</button>
     <div class="lens"><button disabled data-deck="main">Main deck</button><button disabled data-deck="support">Support deck</button><button disabled data-room="-1">Full cutaway</button><span class="inspectHint">Compartment plan</span></div>
     ${b.ocean112&&b.duty&&unlocked(b)?'<button class="sheetStep" data-act="sheetStep" title="Advance the watch one second and stay paused">Step +1s</button>':''}
     <button class="sheetClock" data-act="sheetClock" disabled>Run 1×</button>

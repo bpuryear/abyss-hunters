@@ -6,7 +6,7 @@ import {advanceRace,newRace} from './rival.js'
 import {plan,progress} from './sector.js'
 // Continuous fictional encounter. Events use the simulation clock only.
 import {sectors} from './front.js'
-import {integrity,condition,breach,tickIntegrity} from './integrity.js'
+import {releaseDryPumps,integrity,condition,breach,tickIntegrity} from './integrity.js'
 const boats=['Gannet','Osprey','Kite','Shrike','Merlin']
 export function deploy(s,c,index){
   const angle=(18+s.rng%49)*Math.PI/180
@@ -70,7 +70,7 @@ export function contest(s,report,finish,random,working){
   const ownUpdate=tickIntegrity(b.own,working,b.priority,b.pumping,b.pumpFocus)
   if(working&&!s.repairing)delete b.priority
   const damage=condition(b.own)
-  if(ownUpdate){
+  if(ownUpdate&&!(b.pumping&&!b.own.water&&!damage.flooding)){
     let cue=''
     if(s.hull&&!damage.lost){
       if(hadLeak&&!s.repairing)cue=damage.flooding?'crewAck':'clear'
@@ -103,6 +103,7 @@ export function contest(s,report,finish,random,working){
     const notice=tickSupport(s)||(blocked!==held&&room+(blocked?' suspended by flooding.':' resumed.'))
     if(notice)message(s,report,notice,b.cue||(blocked?'crewCancel':'crewAck'))
   }
+  if(releaseDryPumps(b))message(s,report,'Pumps stopped. Compartments dry.','clear')
   if(b.assigned)return runTheatre(s,report,finish,random)
   if(!b.ended){
     // Some crews spend a single repair detail during the engagement.

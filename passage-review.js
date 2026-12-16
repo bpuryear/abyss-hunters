@@ -11,7 +11,7 @@ import {inside} from './battle.js'
 import {laneReadout,holdStatus} from './watch-line.js'
 import {passageWindows,projectHold} from './passage-window.js'
 import {transitConflict} from './traffic.js'
-import {condition,pumpLimit} from './integrity.js'
+import {canDrain,condition,pumpLimit} from './integrity.js'
 
 // Preserve the heading-to-actions tab order when all readings fit.
 export function observeForecasts(panel){
@@ -67,7 +67,13 @@ export function comparePassages(s){
     return lossAt
   }
   let lossAt
-  if(condition(s.battle.own).flooding&&!s.battle.patch?.remaining){
+  if(canDrain(s)){
+    const running=s.battle.pumping
+    lossAt=preview(s,running?'Pumping':'Passive',current)
+    const alternate=structuredClone(s)
+    if(order(alternate,running?'pump':'drain'))
+      preview(alternate,running?'Stop pumps':'Drain faster',estimate(alternate,s,current.schedule))
+  }else if(condition(s.battle.own).flooding&&!s.battle.patch?.remaining){
     lossAt=preview(s,s.battle.pumping?'Pumping':'Keep',current)
     const pump=structuredClone(s)
     if(order(pump,'pump'))preview(pump,s.battle.pumping?'Pumps off':'Pump',estimate(pump,s,current.schedule))
@@ -86,7 +92,7 @@ export function comparePassages(s){
 function crewTable(s,crew){
   if(!crew.length)return ''
   const span=Math.min(s.deadline-s.time,60)
-  const repair=!s.repairs?'No kits.':span<60?'Repair exceeds limit.':
+  const repair=canDrain(s)?'Pumps stop when dry. No kit needed.':!s.repairs?'No kits.':span<60?'Repair exceeds limit.':
     manualOrders(s)?'Repair uses 1 kit. Engines stay stopped until you set speed.':
     'Repair uses 1 kit. '+(s.targetSpeed?'Assumes you reset '+s.targetSpeed+' kn at '+clock(s.time+60)+'.':'Speed stays at zero.')
   const rows=crew.map(({label,water,lossAt,entry,finish,unknown})=>{
@@ -200,7 +206,7 @@ export function passageMarkup(s,{current,alternate,speed,heading,limit,lossAt,cr
     <div class="routeReadings" role="region" aria-label="Exit forecasts">
     <header>Paused ${clock(s.time)} → Limit ${clock(s.deadline)}${held?' · mm:ss':''}${cap}</header>
     ${reset?`<p class="holdCost">${clock(reset.time)} · ${reset.gate} · ${reset.seconds} s lost<br>${reset.detail}. ${reset.route||s.goal.name!==reset.gate?'':'Stay inside for '+s.goal.hold+' uninterrupted seconds once clear.'}</p>`:''}
-    ${lossAt?'<p class="late">Flooding · loss at '+clock(lossAt)+' on current orders.</p>':''}
+    ${lossAt?'<p class="late">Boat loss at '+clock(lossAt)+' on current orders.</p>':''}
     ${outcome?'<p class="holdNote">'+outcome+'</p>':''}
     ${offer?portTerms(s):''}
     ${neither?'<p class="late">Current orders reach neither exit by '+clock(s.deadline)+'.</p>':''}

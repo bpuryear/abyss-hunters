@@ -51,10 +51,11 @@ import {guardedSave} from './save-lock.js'
 import {checkpointTab,readTab,consumeTab,tryCrewAction,record,saveBattle,unchangedBattle,battleSnapshot,retryAt,pilotDrill,holdDrill,stormDrill,crewDrill} from './single-check.js'
 let inputs=[],replacement=null,manualJournal
 function order(state,key,value){
+  if(key==='pump'&&!state.battle?.pumping&&canDrain(state))key='drain'
   const accepted=key==='fire'&&state?.single
     ?tryCrewAction(state,inputs,()=>simulateOrder(state,key,value))
     :simulateOrder(state,key,value)
-  if(state?.single&&(!['fire','bookExit','survey','card','beat','selectExit','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
+  if(state?.single&&(!['drain','fire','bookExit','survey','card','beat','selectExit','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
   if(['guide','heading','divert','selectExit'].includes(key))plotting=false
   return accepted
 }
@@ -83,7 +84,7 @@ import {band,inBand} from './sector.js'
 import {raceHold} from './rival.js'
 import {readFront,writeFront} from './checkpoint.js'
 import {diagram} from './diagram.js'
-import {chartFaults,waterLevel,waterReadout,leakWatch,modules,condition,repairPlan} from './integrity.js'
+import {canDrain,chartFaults,waterLevel,waterReadout,leakWatch,modules,condition,repairPlan} from './integrity.js'
 import {newFront,advance,sectors} from './front.js'
 import {validFront,hullState,command,doctrine} from './campaign.js'
 import {inside} from './battle.js'
@@ -1855,7 +1856,7 @@ ${s.battle.reports166?'<p>On the local chart, Measure shows the distance between
 <p>Press C for Combat watch. Choose Manual, Pumps or Patch for the next breach. The order applies once and remains queued outside the station. Drag the camera to take over, or turn Cinematic back on.</p>
 <p>D opens Damage control. Press D again to switch decks, or Shift+D to open Support directly. After the first breach, the support crew can work for the time allotted at departure. A section at 50% water suspends its support job. The main crew can work at the same time.</p>
 <p>Compare water levels and assign a repair to a specific compartment. Once per battle, press J within 18 seconds of a breach to patch one level of damage for one kit. The crew needs 30 seconds at reduced speed with pumps off. Skip this breach closes the offer and keeps the kit for a later breach. Entry times use the encounter clock and exclude future events.</p>
-<p>Press B to run the pumps after a breach. Open Damage (D) while pumping to choose which compartment drains first. Auto draws from the fullest. Support rooms reopen below 50% water. Stopping resets the choice. They limit speed to 4 kn and leave the leak open. Repair stops the pumps and engines for one minute and uses one kit. Set speed again afterwards.</p>
+<p>Press B to run the pumps after a breach. Open Damage (D) while pumping to choose which compartment drains first. Auto draws from the fullest. Support rooms reopen below 50% water. Stopping resets the choice. Pumps limit speed to 4 kn and leave the leak open. On regional patrols, press B after sealing a leak to drain faster. The pumps stop when dry and the standing speed order resumes. Repair stops the pumps and engines for one minute and uses one kit. Set speed again afterwards.</p>
 </details>
 <details><summary>Saving and returning</summary>
 <p>Press Esc to save this battle separately from patrols and campaigns. Continue from the title to resume paused on the chart.</p>
