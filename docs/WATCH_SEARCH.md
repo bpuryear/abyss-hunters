@@ -21,3 +21,13 @@ Run `npm ci`, `npm test`, `npm run build` and `npm run offline`. Use a separate 
 - `OUT=results/search-pair node tools/watch-pair.mjs` checks the two 00:36 reports and their filtered count.
 - `OUT=results/search-earlier node tools/earlier212.mjs` checks [the linked change](evidence/watch-search/earlier.json) at 119:59.
 - `OUT=results/search-crew node tools/crewdesk108.mjs` checks the held crew record and clipping. `OUT=results/search-route node tools/crossing-watch.mjs` checks the camera and Watch return path.
+
+## Interface size follow-up for #102
+
+The [roadmap review of #111](https://github.com/bpuryear/abyss-hunters/pull/111#issuecomment-7758041078) reproduced fixed-size text. At 1152 × 720 and 1440 × 900, [main 9f1ca13](evidence/watch-scale/before.json) used 14 px for the input, 12 px for its count and 14 px for the report body at both settings. The comparison uses Settings → Interface size before continuing, then K and / on the 03:24 checkpoint. The [original view](evidence/watch-scale/before.jpg) shows five Visual matches at 120%.
+
+Run `node tools/watch-search.mjs` against the new offline build. For 9f1ca13 use `BUILD=/path/to/old.html OUT=results/fixed node tools/watch-search.mjs --fixed-type`. That mode asserts the old failure. The older `--baseline` option is for the pre-search version.
+
+The first relative-size change failed a second replay. After reviewing both 00:36 reports, clearing the filter brought back “Newest first” beside the longer heading. The field wrapped and moved 293.47 px left at both desktop sizes. Reducing the field share and spacing keeps that state on one line. Run `node tools/watch-pair-scale.mjs` to check both focus outlines, hit areas, clear and return. The smaller type elsewhere in the Watch panel still needs review. Human reading time and screen reader output remain unmeasured.
+
+[Four search replays](evidence/watch-scale/after.json) measured 14 / 12 / 14 px at 100% and 16.8 / 14.4 / 16.8 px at 120% for field, count and row text. [Visual](evidence/watch-scale/1152-120-visual.jpg) returned five rows, Skeld three and 00:12 one. Enter on Skeld selected 03:24. With [zero matches](evidence/watch-scale/1152-120-none.jpg), Enter kept focus in the field and Escape restored all ten reports. The [failed wrap](evidence/watch-scale/wrapped.json) is retained alongside the [final pair replay](evidence/watch-scale/pair.json) and [cleared filter](evidence/watch-scale/pair.jpg). A 31% field also clipped the long unmatched query. The final 33% field uses tighter heading spacing and passed both replays.
