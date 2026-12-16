@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from slip import *
+from parking import positions
 
 # Port and starboard edges in metres, stations as fractions of half-length
 plans={
@@ -172,7 +173,7 @@ def paint():
             for s in sides:stripe(x+s*2,y-3,z,x+s*2,y+3,.5,white)
             stripe(x-2,y,z,x+2,y,.5,white)
         for s in sides:stripe(-3+s*9,-122,z,-23+s*9,44,.39,gold)
-        for y in (-88,-62,-49):tractor(10,y)
+        for x,y in positions(key):tractor(x,y)
         return
     digits(0,L-14,z,3.5)
     for x in [-9,10]:
@@ -192,9 +193,7 @@ def paint():
     for x in [-20,-14]:
         stripe(x,-53,z,x-11,48,.78,black)
         stripe(x,-53,z+.03,x-11,48,.23,pale)
-    for y in [-86,-66,-58,38]:
-        tractor(19,y)
-        tractor(22,y+1)
+    for x,y in positions(key):tractor(x,y)
     # Worn non-skid, interrupted tie-down rows and scuffs
     for i in range(150):
         y=random.uniform(-106,-35)

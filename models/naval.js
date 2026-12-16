@@ -40,6 +40,17 @@ export function navalModel(unit){
   const rig=asset.deck??refit[unit.model]
   const deck=workingDeck(rig)
   material.defines={...material.defines,ABYSS_GALLERY:1}
+  if(rig.parking){
+    // Bind directly to the animated chassis. Parked positions are exported
+    // from the same stations that place the static Blender vehicles.
+    const vehicles=deck.mesh.skeleton.bones.filter((_,i)=>!rig.tracks[i].radius)
+      .map(bone=>bone.position)
+    const height=vehicles[0].y
+    for(const [x,z] of rig.parking)vehicles.push(new T.Vector3(x,height,z))
+    material.defines.DECK_VEHICLES=vehicles.length
+    material.userData.vehicles=vehicles
+    material.userData.deckClose={value:true}
+  }
   if(cloth)root.add(cloth.mesh)
   root.add(deck.mesh)
   let moving=true
@@ -50,6 +61,7 @@ export function navalModel(unit){
   }
   root.userData.detail=near=>{
     moving=near
+    if(rig.parking)material.userData.deckClose.value=near
     hull.setDrawRange(0,(near?asset.triangles:asset.distant)*3)
     if(cloth)cloth.mesh.visible=near
     deck.mesh.visible=near||rig.distant>0
@@ -67,6 +79,11 @@ export function skySheen(root){
   mat.customProgramCacheKey=()=>key+'|transit-sky'
   mat.onBeforeCompile=function(shader,renderer){
     previous.call(this,shader,renderer)
+    if(mat.userData.vehicles){
+      shader.uniforms.vehicles={value:mat.userData.vehicles}
+      shader.uniforms.deckClose=mat.userData.deckClose
+      shader.fragmentShader='uniform bool deckClose; uniform vec3 vehicles[DECK_VEHICLES];\n'+shader.fragmentShader
+    }
     shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
       vec3 transitEye=normalize(vViewPosition);
       vec3 transitRay=inverseTransformDirection(reflect(-transitEye,normal),viewMatrix);
@@ -77,6 +94,26 @@ export function skySheen(root){
         outgoingLight+=vec3(.075,.093,.106)*glint;
       #else
         outgoingLight+=vec3(.14,.105,.075)*glint;
+      #endif
+      #ifdef DECK_VEHICLES
+        // In deck space the contact patch stays under the wheels through
+        // pitch, yaw, pause and replay. Keep it off vertical sides and roofs.
+        if(deckClose && abs(yardPos.y-vehicles[0].y)<.14 && yardNormal.y>.95 && pixel<.34){
+          float clarity=1.-smoothstep(.08,.34,pixel);
+          float shade=0.;
+          for(int i=0;i<DECK_VEHICLES;i++){
+            vec2 d=abs(yardPos.xz-vehicles[i].xz);
+            if(d.x>2.4 || d.y>3.2)continue;
+            vec2 edgeDist=max(d-vec2(.67,1.53),vec2(0.));
+            float under=.73*(1.-smoothstep(.05,1.31,length(edgeDist)));
+            vec2 tire=(d-vec2(1.,1.24))*vec2(1.,.78);
+            float contactShade=1.-smoothstep(.07,.44,length(tire));
+            shade=max(shade,under+(.95-under)*contactShade);
+          }
+          // Faint aggregate breaks up the gloss of uninterrupted non-skid.
+          outgoingLight*=1.+.25*(flecks-.5)*nearSpecks;
+          outgoingLight*=1.-shade*clarity;
+        }
       #endif
       // Nearly black paint (010101) marks recessed wells in the Blender deck.
       // Suppress specular sky reflections on these shadowed faces.

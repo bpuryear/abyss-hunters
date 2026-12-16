@@ -192,3 +192,39 @@ for(const unit of navalRegister){
     assert.ok(disposed)
   })
 }
+
+for(const id of ['nimitz','forrestal','kittyhawk','kiev']){
+  test(id+' rolls both axle pairs with the chassis and culls each vehicle intact',()=>{
+    const root=navalModel(navalRegister.find(unit=>unit.model===id))
+    const hull=root.children[0].material
+    const deck=root.children.find(child=>child.userData.fitting)
+    const bones=deck.skeleton.bones
+    assert.equal(bones.length,6)
+    assert.equal(hull.userData.vehicles.length,id==='kiev'?5:10)
+    // The contact shader reads the same mutable positions as the skin.
+    for(const [i,j] of [[0,0],[1,3]]){
+      assert.equal(hull.userData.vehicles[i],bones[j].position)
+      for(const k of [j+1,j+2]){
+        const wheel=bones[k]
+        root.userData.animate(0)
+        const offset=wheel.position.clone().sub(bones[j].position)
+        assert.ok(Math.abs(offset.y-.46)<.00001)
+        const initial=wheel.position.z
+        const q=wheel.quaternion.clone()
+        for(let frame=1;frame<=288;frame++){
+          root.userData.animate(frame/24)
+          assert.ok(wheel.position.clone().sub(bones[j].position).distanceTo(offset)<1e-5)
+          const turn=(wheel.position.z-initial)/.46
+          const expected=q.clone().multiply(q.clone().setFromAxisAngle(new Vector3(1,0,0),turn))
+          assert.ok(wheel.quaternion.angleTo(expected)<1e-5)
+        }
+      }
+    }
+    root.userData.detail(false)
+    assert.equal(deck.visible,false)
+    assert.equal(hull.userData.deckClose.value,false)
+    root.userData.detail(true)
+    assert.equal(hull.userData.deckClose.value,true)
+    root.children.forEach(o=>{o.material.dispose();o.geometry.dispose()})
+  })
+}
