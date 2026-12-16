@@ -76,7 +76,7 @@ import {watchReport} from './voyage.js'
 import {openVoyage} from './voyage-ui.js'
 import {registerSheet} from './region-ui.js'
 import {regions,fleets,vesselFor} from './regions.js'
-import {cameraEvent,sceneClock,poseBuffer} from './playback.js'
+import {cameraEvent,retireFollowNotice,sceneClock,poseBuffer} from './playback.js'
 import {newTheatre,validFleet,nextDay,roster,status} from './breakwater.js'
 import {openingOrders,renderUnits,theatreSheet,subjectName,theatreOrders} from './theatre-ui.js'
 import {band,inBand} from './sector.js'
@@ -985,6 +985,7 @@ function bridgeLayout(){
 function refresh(){
   if(s?.battle?.survey164)selectedId=s.battle.selected
   if(!canObserve(focusId)){focusId=null;render?.cut()}
+  retireFollowNotice(s,external&&!station&&!photo&&!formation&&!inWake()?focusId:null)
   if(formation&&(station||photo||inWake()||!s.battle?.convoy?.members.some(v=>v.id===focusId)))formation=false
   // drawSea revalidates both fixed views against the current viewport on return.
   if(!formation)fixedFrame=undefined
@@ -2947,6 +2948,7 @@ function tick(){
       if(s.single){
         const text=event.preview?'Following '+subjectName(s,event.id):event.id?'Impact · '+subjectName(s,event.id):'Sable hit'
         s.followNotice={text,until:s.time+4}
+        if(event.preview)s.followNotice.following=event.id
       }
       focusId=event.id
       render.cut()

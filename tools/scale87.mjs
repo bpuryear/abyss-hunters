@@ -36,6 +36,21 @@ window.begin=depth=>{
  draw.preset('quarter',true)
  draw.sample(s)
 }
+window.photoCheck=()=>{
+ const yaw=()=>Math.atan2(camera.x,camera.z)
+ const follow=yaw()
+ draw.photo(true)
+ draw.followBoat=false
+ window.take(s.time)
+ const free=yaw()
+ draw.preset('beam',true)
+ window.take(s.time)
+ const beam=yaw()
+ draw.photo(false,true)
+ draw.followBoat=true
+ window.take(s.time)
+ return {follow,free,beam,kept:yaw()}
+}
 window.take=t=>{
  while(s.time<t&&!s.result){step(s);respond(s);draw.sample(s)}
  if(s.result)throw Error('Unexpected patrol end')
@@ -79,6 +94,12 @@ try{
      }
    }
    assert.ok(frames.at(-1).heading>frames[0].heading&&distance>80)
+   const angles=await p.evaluate(()=>window.photoCheck())
+   report.runs.at(-1).angles=angles
+   const bob=.025*Math.sin(12*.24)
+   assert.ok(Math.abs(angles.follow-angles.free)<1e-6)
+   assert.ok(Math.abs(angles.beam-Math.PI/2-bob)<1e-6)
+   assert.ok(Math.abs(angles.kept-angles.beam)<1e-6)
  }
  assert.deepEqual(report.errors,[])
  report.passed=true
