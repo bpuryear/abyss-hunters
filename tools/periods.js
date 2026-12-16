@@ -16,6 +16,7 @@ try{
  const click=a=>{console.log('click',a);return p.locator('[data-act='+a+']:visible').last().click()}
  const shot=name=>p.screenshot({path:'results/era-'+name+'.png'})
  await shot('home')
+ await p.click('#referenceMenu')
  await click('periods')
  for(const i of [0,2,3,1]){
    await p.click('[data-region="'+i+'"]')
@@ -33,18 +34,20 @@ try{
    }
    if(i===3){
      await p.reload()
+     await p.click('#referenceMenu')
      await click('periods')
      await p.click('[data-region="0"]')
      assert.match(await p.innerText('[data-act=enterPeriod]'),/Day 2/)
      await p.click('[data-region="3"]')
    }
    await click('enterPeriod')
-   console.log(await p.innerText('.dispatch-line'))
+   console.log(await p.innerText('#panelTitle'))
    if(i!==1){
      await click('refitTheatre')
-     await click('periods')
+     await p.click('#panel [data-act=periods]')
    }
  }
+ await p.click('[data-pick="1"]')
  await p.click('[data-job="1"]')
  await click('pause')
  await p.setViewportSize({width:1280,height:720})

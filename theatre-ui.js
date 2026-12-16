@@ -5,7 +5,8 @@ import {unlocked} from './withdrawal.js'
 import {dutyText} from './patrol-duty.js'
 import {returnState} from './review.js'
 import {laneReadout} from './watch-line.js'
-import {sailingBoard} from './weather-board.js'
+import {regionalChart} from './region-ui.js'
+import {sailingBoard,regionBrief} from './weather-board.js'
 import {operationMap} from './warMap.js'
 import {blocked} from './traffic.js'
 import {regions,vesselFor,periodOrder} from './regions.js'
@@ -39,19 +40,22 @@ export function operationBrief(c,i){
   </div>
   <button data-job="${i}">Sail · ${job.title}</button>`
 }
-function operationSheet(c,complete,spare,saved){
+function operationSheet(c,complete,spare,saved,area){
   const first=c.result?-1:c.fleet.slice(0,3).findIndex(loss=>loss!==2)
   const tern=['Patrolling','Damaged','Lost'][c.fleet[3]]
-  return `<div class="lineMeta">${complete} of 3 complete <b>DAY ${c.turn} / 5</b></div>
-    <div class="lineLayout">
+  return `<div class="lineMeta">${area?`<span>${area.year} · ${area.name} · ${vesselFor(c,'Sable').name}</span>`:''}${complete} of 3 complete <b>DAY ${c.turn} / 5</b></div>
+    <div class="lineLayout${area?' regional':''}">
       <section class="lineChart">
-        ${operationMap(c,roster,first)}
+        ${area?regionalChart(c,roster,first):operationMap(c,roster,first)}
         <div class="lineScore"><span>Tern · ${tern}${c.fleet[3]===2?'':' (optional)'}</span>${c.result?'':`<b>${spare} spare ${spare===1?'day':'days'}</b>`}</div>
         ${c.result?'':'<p class="linePush"><b>One day per patrol or refit</b> Select an assignment · ← →</p>'}
       </section>
+      <div class="orderDesk">
       <section id="lineBrief" aria-live="polite" aria-atomic="true">
-        ${c.result?`<h3>Operation ${c.result==='win'?'complete':'lost'}</h3><p>${c.reason}</p><p>Sable · ${hullState(c)}</p>`:operationBrief(c,first)}
+        ${c.result?`<h3>Operation ${c.result==='win'?'complete':'lost'}</h3><p>${c.reason}</p><p>Sable · ${hullState(c)}</p>`:area?regionBrief(c,first):operationBrief(c,first)}
       </section>
+      ${area?sailingBoard(c,first):''}
+      </div>
     </div>
     <div class="lineFoot">
       <p class="lineReport">${saved?'':'<strong>Storage unavailable. Progress is temporary.</strong> '}${c.result==='loss'?'':c.report}</p>
@@ -64,6 +68,7 @@ function operationSheet(c,complete,spare,saved){
       <div class="ports">${daybook(c)}<details><summary>Operation rules</summary>
         <p>Complete three assignments in five days. Losing Sable ends the operation. A missed return costs a day and leaves the assignment open.
         ${c.fleet[3]===2?'Tern is out of the operation.':'Tern is optional. Removing the escort reduces pressure on later patrols.'}</p></details>
+        ${area?'<button data-act="periods">Theatre chart</button>':''}
         <button data-act="resetTheatre">New operation</button><button data-act="home">Title screen</button>
       </div>
     </div>`
@@ -72,19 +77,7 @@ export function theatreSheet(c,saved=true){
   const area=regions[c.region]
   const complete=c.fleet.slice(0,3).filter(v=>v===2).length
   const spare=6-c.turn-(3-complete)
-  if(!area)return operationSheet(c,complete,spare,saved)
-  return `<div class="dispatch-line"><span>DAY ${c.turn} / 5  ·  ${complete} OF 3 COMPLETE</span><span>SABLE · ${hullState(c).toUpperCase()} · ${c.ammo} TORPEDOES · ${c.repairs} KITS</span></div>
-  <p><strong>${area.year} · ${area.name} · ${vesselFor(c,'Sable').name}</strong> &nbsp; ${c.report}</p>
-  ${c.result?`<h3>Operation ${c.result==='win'?'complete':'lost'}</h3><p>${c.reason}</p>`:'<p>Quick start opens the patrol. Sail 8+ km for a choice of extra time or service. Each patrol or refit costs a day.</p>'}
-  ${daybook(c)}
-  ${!c.result?sailingBoard(c,roster):`<section class="assignments">${roster.slice(0,3).map((v,i)=>`<button data-job="${i}" ${c.fleet[i]===2||c.result?'disabled':''}>
-  <span>${i+1} · ${v.title}<small>${vesselFor(c,v.id).name} · ${v.name}</small></span>
-  <span>${v.task}<small>${v.effect}</small></span>
-  <b>${c.fleet[i]===2?'Clear':c.fleet[i]?'Damaged':'Sail'}</b></button>`).join('')}</section>`}
-  <p><strong>Tern · ${['Patrolling','Damaged','Lost'][c.fleet[3]]}</strong> · ${c.fleet[3]===2?'The escort is out of the operation.':'The escort is an optional objective. Removing it reduces pressure on later patrols.'}</p>
-  ${c.result?'':`<p><strong>${spare} spare ${spare===1?'day':'days'}</strong> · ${c.fleet[1]===2?'Only Sable benefits from refitting.':'Refitting also lets Kelda restore damaged enemy ships.'}</p>`}
-  ${saved?'':'<p>Storage unavailable.</p>'}
-  <div class="ports"><button data-act="periods">Theatre chart</button>${c.result?'':'<button data-act="refitTheatre">Refit · '+(spare?'1 day':'Defeat')+'</button>'}<button data-act="resetTheatre">New operation</button><button data-act="home">Title screen</button></div>`
+  return operationSheet(c,complete,spare,saved,area)
 }
 export const currentUnit=s=>watchView(s).contacts.find(v=>v.id===s.battle.selected)
 export function subjectName(s,id){

@@ -31,6 +31,11 @@ async function enter(p){
  await p.click('[data-region="1"]')
  await act(p,'enterPeriod')
 }
+async function depart(p){
+ await p.click('[data-pick="0"]')
+ await p.check('#sailRoute')
+ await p.click('[data-voyage="0"]')
+}
 async function move(p,n){
  await sail(p,32)
  await p.waitForTimeout(n)
@@ -40,7 +45,7 @@ try{
 const a=await init()
 await enter(a)
 const original=await save(a,'first')
-await a.click('[data-voyage="0"]')
+await depart(a)
 await save(a,'start')
 await move(a,650)
 const at=await save(a,'advanced')
@@ -54,7 +59,7 @@ assert.equal(await save(a,'cancelled'),original)
 await a.keyboard.press('Escape')
 await enter(a)
 assert.equal(await save(a,'reopened'),original)
-await a.click('[data-voyage="0"]')
+await depart(a)
 const d=await init()
 await enter(d)
 await save(d,'second')

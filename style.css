@@ -391,10 +391,6 @@ dialog.paper.war{width:min(94vw,724px);padding:1.2rem 1.65rem}
   .lineMap button span{font-size:2.55cqw}
   .linePort,.operationPort.linePort{grid-template-columns:1fr}
 }
-.assignments button{display:grid;grid-template-columns:1.2fr 2fr .6fr;align-items:center;gap:12px;text-align:left;margin:0;border-radius:0;background:none;box-shadow:none;border:0;border-block-start:1px solid #35483b80;color:#20342e;padding:1rem .3rem}
-.assignments small{display:block;font:400 .82rem/1.4 var(--display);margin-top:.28rem}
-.assignments b{background:#29493e;color:#fff6da;text-align:center;padding:.5rem .25rem;font:500 .82rem var(--mono)}
-.assignments button:enabled:hover{background:#30423217}
 #unitList{margin-top:.6rem}
 #unitList button{display:grid;grid-template-columns:1fr 1.28fr 1fr;width:100%;align-items:center;background:transparent;box-shadow:none;border:0;border-top:1px solid #35483b66;border-radius:0;font:500 .77rem var(--mono);padding:.44rem .25rem;color:#243a32;text-align:left}
 #unitList button[aria-pressed=true]{background:#253e39;color:#fcf3d7}
@@ -438,28 +434,47 @@ dialog.paper.folioPage{width:min(94vw,1270px);padding:1rem 1.55rem}
 #battle:has(#traffic:not([hidden])) :is(#report,.stamp,#cutaway,#faults,#detailOrder,#repairEffect){order:1}
 #battle:has(#traffic:not([hidden])) #report:empty{display:none}
 #battle:has(#traffic:not([hidden])) [data-act=fire]{margin:.25rem 0}
-dialog.paper.war:has(.met){width:min(94vw,1010px);padding:1rem 1.5rem}
-.met{width:100%;border-collapse:collapse;table-layout:fixed;font:500 .84rem var(--mono);color:#253832}
-.met :is(td,th){text-align:center;padding:.45rem .22rem}
-.met thead{border-block:1px solid #465448;text-transform:uppercase;font-size:.75rem;letter-spacing:.04em}
-.met th:first-child{width:38%;text-align:left}
-.met tbody th{font:600 .96rem/1.35 var(--display);padding-top:.68rem}
-.met th small{display:block;font-weight:400;font-size:.8rem}
-.met th:last-child{width:12%}
-.met td:last-child button{padding:.62rem .25rem;margin:0;color:#fff9dc;font-size:.84rem}
+@media(min-width:861px){
+  .regional{grid-template-columns:minmax(0,1fr) minmax(420px,47%)}
+}
+.lineLayout:not(.regional) .orderDesk{display:contents}
+.regional .orderDesk{align-self:center;display:grid;gap:.8rem}
+.regional #lineBrief{gap:.5rem;padding:0;border:none;font-size:.94rem;line-height:1.25}
+.regionChart{position:relative;max-width:78dvh;margin:auto}
+.regionChart svg{margin:0}
+.regionChart button{position:absolute;transform:translate(-50%,-50%);margin:0;border-radius:50%;width:38px;height:38px;padding:0;background:#17373a;color:#fff3ca;border:2px solid #ffefca;font:700 18px var(--mono)}
+.regionChart button[aria-pressed=true]{background:#ffcf75;color:#152e32;border-color:#19393a;box-shadow:0 0 0 4px #ffefca}
+.regionChart button:enabled:hover{background:#fff4cf;color:#152e32;filter:none}
+.regionChart button:disabled{opacity:1;background:#535e58}
+.routes{display:flex;gap:1rem;border-block:1px solid #677167}
+dialog.paper .routes label{margin:0;gap:.45rem;padding:.48rem 0;border:none;cursor:pointer;font:600 .93rem var(--display)}
+.routes input{margin:0;accent-color:#164646;width:1em;height:1em}
+.routes input:focus-visible{outline-color:#81320d}
+#departure{display:grid;gap:.55rem}
+#departure div{min-height:2.5em}
+.met{width:100%;border-collapse:collapse;font:500 .86rem var(--display);color:#253832}
+.met :is(td,th){text-align:center;padding:.32rem .1rem}
+.met thead{border-block:1px solid #465448;font-size:.8rem}
+.met th:first-child{text-align:left}
 .met [aria-current]{background:#22443812;border-inline:1px solid #435d4c}
 .met th[aria-current]{background:#254538;color:#fff9dc}
-.met .shipping td{text-align:left;font-size:.78rem;border-bottom:1px solid #4250477a;padding:.1rem .22rem .55rem;color:#534328}
+.met .chosen{background:#eac27566}
 .met .Calm{color:#185241}
 .met .Gale{color:#8b351c;font-weight:bold}
 .met .past,.met .complete{color:#61665a}
-.met .complete{border-bottom:1px solid #4250477a}
-.war .metKey{font-size:.84rem}
-@media(max-height:780px){
- .war:has(.met) p{font-size:.84rem;margin:.42rem 0}
- .met tbody th{padding-block:.42rem .18rem}
- .met .shipping td{padding-bottom:.32rem}
- .war:has(.met) h2{margin-bottom:.6rem}
+@media(max-height:800px),(max-width:1152px){
+  .regional #lineBrief,.regional .orderDesk,#departure{gap:.38rem;font-size:.84rem}
+  .regional #lineBrief h3{margin:0;font-size:1.3rem}
+  .met :is(td,th){padding:.16rem .08rem;font-size:.78rem}
+  dialog.paper .routes label{padding:.34rem 0;font-size:.85rem}
+  .regionChart{max-width:70dvh}
+  .lineMeta:has(span){font-size:.8rem;gap:.7rem}
+}
+@media(max-height:660px){
+  .regionChart{max-width:62dvh}
+  .regional #lineBrief,.regional .orderDesk,#departure{gap:.25rem;font-size:.8rem}
+  .met :is(td,th){padding:.11rem .06rem}
+  .regional #lineBrief button{padding:.44rem}
 }
 #zoom button[data-act=coast],#zoom button[data-act=local],#zoom button[data-act=pair],#zoom button[data-act=hulls]{padding:0 8px;font:500 12px var(--mono)}
 #zoom button[aria-pressed=true],#viewTools button[aria-pressed=true]{background:#d4ceae;color:#192425}
@@ -477,9 +492,21 @@ dialog.paper.war:has(.met){width:min(94vw,1010px);padding:1rem 1.5rem}
   #battle:has(#traffic:not([hidden])) #faults{margin:.05rem 0 .22rem}
   #battle:has(#traffic:not([hidden])) #cutaway svg{max-height:52px}
 }
-.met td:last-child button[data-job],.met td:last-child button[data-voyage]{padding:.32rem .15rem;font-size:.76rem}
-.met td:last-child button[data-job]{background:none;box-shadow:none;color:#20423e;border-color:#75827a;margin-bottom:2px}
-.met td:last-child button[data-job]:hover{background:#d0ccaf}
+@media(max-height:800px){
+  #panel:has(.regional) .linePort{padding:.32rem 0}
+  #panel:has(.regional) .ports{padding:.28rem 0}
+  #panel:has(.regional) .linePush{margin-top:.25rem}
+}
+@media(max-height:660px){
+  #panel:has(.regional) .linePort button{padding:.3rem}
+  #panel:has(.regional) .ports button{padding:.32rem .58rem}
+  #panel:has(.regional) .lineReport{margin:.2rem 0}
+  .regional{margin-top:9px}
+}
+@media(min-height:690px) and (min-width:1153px){
+  .regional #lineBrief,#departure{font-size:.93rem;gap:.55rem}
+  .met :is(td,th){font-size:.85rem;padding:.27rem .1rem}
+}
 dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem}
 .war .crossingSheet :is(header,footer,.sailStats,#voyageKeys){display:flex;align-items:center;justify-content:space-between;gap:.65rem}
 .crossingSheet header span,.sailStats,.crossingSheet footer span{font:500 .82rem var(--mono);letter-spacing:.02em}
@@ -502,6 +529,21 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
 .crossingSheet .wire{background:#e2dcc6;border-block:1px solid #aca786;color:#23332c;font:500 .82rem/1.3 var(--mono);padding:.48rem .7rem}
 .war .crossingSheet #voyageKeys{align-items:stretch}
 
+@media(max-height:820px){
+  #panel:has(.crossingSheet){max-height:96dvh;padding:.48rem .9rem}
+  .crossingSheet .coursePlot svg{max-height:49dvh;margin:0}
+  .crossingSheet:has([data-phase=dispatch]) .coursePlot svg{max-height:35dvh}
+  .war .crossingSheet header h2{font-size:1.32rem;margin:0 0 .32rem}
+  .crossingSheet .wire,.crossingSheet .sailStats{padding:.3rem .55rem}
+  .war .crossingSheet #message{margin:.32rem 0;font-size:.88rem}
+  .crossingSheet footer{margin-top:.32rem;padding-top:.32rem}
+  .war .crossingSheet button{padding:.4rem}
+  .war .crossingSheet button small{line-height:1.2}
+}
+@media(max-height:660px){
+  .crossingSheet .coursePlot svg{max-height:44dvh}
+  .crossingSheet:has([data-phase=dispatch]) .coursePlot svg{max-height:34dvh}
+}
 /* Keep the patrol clock and the helm live when the paper orders are stowed. */
 #dispatch{display:none}
 #game.folded:not(.photo){grid-template-columns:100%;grid-template-rows:48px minmax(310px,1fr) 32px auto}

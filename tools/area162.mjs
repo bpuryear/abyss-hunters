@@ -96,6 +96,8 @@ try{
     await click('#areaMap')
   }
   await act('close')
+  if(await p.isVisible('#titleBack'))await click('#titleBack')
+  if(await p.isVisible('#referenceMenu'))await click('#referenceMenu')
   await act('periods')
   for(let i=0;i<4;i++){
     await click('[data-region="'+i+'"]')

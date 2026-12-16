@@ -75,6 +75,7 @@ import './planner.css'
 import {eventReadout,laneReadout,updateWatchLine} from './watch-line.js'
 import {watchReport} from './voyage.js'
 import {openVoyage} from './voyage-ui.js'
+import {regionalDeparture,regionBrief} from './weather-board.js'
 import {registerSheet} from './region-ui.js'
 import {regions,fleets,vesselFor} from './regions.js'
 import {cameraEvent,retireFollowNotice,sceneClock,poseBuffer} from './playback.js'
@@ -1852,13 +1853,20 @@ function campaign(){
   showPage('northLine',command(front,saved,recovered),'')
   focusBoard()
 }
-function selectAssignment(button){
+panel.addEventListener('change',event=>{
+  if(!event.target.matches('.routes input'))return
+  const selected=panel.querySelector('[data-pick][aria-pressed=true]')
+  $('departure').innerHTML=regionalDeparture(theatre,+selected.dataset.pick,$('sailRoute').checked)
+})
+function selectAssignment(button,sail=$('sailRoute')?.checked){
   for(const marker of panel.querySelectorAll('[data-pick]')){
     marker.tabIndex=marker===button?0:-1
     marker.setAttribute('aria-pressed',String(marker===button))
   }
   const i=+button.dataset.pick
-  $('lineBrief').innerHTML=panel.dataset.screen==='northLine'?lineBrief(front,i):operationBrief(theatre,i)
+  $('lineBrief').innerHTML=panel.dataset.screen==='northLine'?lineBrief(front,i):
+    theatre.region===undefined?operationBrief(theatre,i):regionBrief(theatre,i,sail)
+  panel.querySelectorAll('.met tbody tr').forEach((row,j)=>row.classList.toggle('chosen',j===i))
   button.focus()
 }
 function focusBoard(){
@@ -2419,10 +2427,11 @@ const actions={
     if(after.result==='loss')return boardPrompt('refitLoss','refitTheatre','theatre',
       '<p>'+after.reason+'</p>'+button('theatre','Return to orders')+button('endTheatre','Refit and accept defeat'))
     const selected=panel.querySelector('[data-pick][aria-pressed=true]')?.dataset.pick
+    const sail=$('sailRoute')?.checked
     updateTheatre(after)
     if(selected!==undefined){
       const marker=panel.querySelector('[data-pick="'+selected+'"]:enabled')
-      if(marker)selectAssignment(marker)
+      if(marker)selectAssignment(marker,sail)
     }
   },
   endTheatre:()=>updateTheatre(nextDay(theatre,null)),

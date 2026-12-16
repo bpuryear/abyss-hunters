@@ -1,0 +1,239 @@
+{
+  "hash": "156b190ebe28073a127a2e7e91167443973f8fdbc92c7f0398db5c771f6e7ab5",
+  "errors": [],
+  "steps": [
+    {
+      "name": "first",
+      "title": "Breakwater",
+      "focus": "panelTitle",
+      "focusVisible": true,
+      "inside": true,
+      "keys": [
+        "abyss.breakwater.1.1",
+        "options"
+      ],
+      "raw": "{\"seed\":1944,\"turn\":1,\"front\":[0,1,-2,-1,0],\"hull\":100,\"repairs\":2,\"ammo\":6,\"result\":null,\"reason\":\"\",\"report\":\"Three assignments. Five days. Your choice of order.\",\"region\":1,\"journal\":[],\"fleet\":[0,0,0,0]}"
+    },
+    {
+      "name": "start",
+      "title": "Silent passage",
+      "focus": "0",
+      "focusVisible": false,
+      "inside": true,
+      "time": "00:00 elapsed",
+      "msg": "Saved in Historical theatres",
+      "keys": [
+        "abyss.breakwater.1.1",
+        "options"
+      ],
+      "raw": "{\"seed\":1944,\"turn\":1,\"front\":[0,1,-2,-1,0],\"hull\":100,\"repairs\":2,\"ammo\":6,\"result\":null,\"reason\":\"\",\"report\":\"Three assignments. Five days. Your choice of order.\",\"region\":1,\"journal\":[],\"fleet\":[0,0,0,0],\"voyage\":{\"job\":0,\"route\":null,\"elapsed\":0}}"
+    },
+    {
+      "name": "advanced",
+      "title": "Silent passage",
+      "focus": "0",
+      "focusVisible": false,
+      "inside": true,
+      "time": "00:19 elapsed",
+      "msg": "Saved in Historical theatres",
+      "keys": [
+        "abyss.breakwater.1.1",
+        "options"
+      ],
+      "raw": "{\"seed\":1944,\"turn\":1,\"front\":[0,1,-2,-1,0],\"hull\":100,\"repairs\":2,\"ammo\":6,\"result\":null,\"reason\":\"\",\"report\":\"Three assignments. Five days. Your choice of order.\",\"region\":1,\"journal\":[],\"fleet\":[0,0,0,0],\"voyage\":{\"job\":0,\"route\":null,\"elapsed\":19}}"
+    },
+    {
+      "name": "exit",
+      "focus": "newPatrol",
+      "focusVisible": true,
+      "inside": false,
+      "keys": [
+        "abyss.breakwater.1.1",
+        "options"
+      ],
+      "raw": "{\"seed\":1944,\"turn\":1,\"front\":[0,1,-2,-1,0],\"hull\":100,\"repairs\":2,\"ammo\":6,\"result\":null,\"reason\":\"\",\"report\":\"Three assignments. Five days. Your choice of order.\",\"region\":1,\"journal\":[],\"fleet\":[0,0,0,0],\"voyage\":{\"job\":0,\"route\":null,\"elapsed\":19}}"
+    },
+    {
+      "name": "resumed",
+      "title": "Silent passage",
+      "focus": "0",
+      "focusVisible": true,
+      "inside": true,
+      "time": "00:19 elapsed",
+      "msg": "Saved in Historical theatres",
+      "keys": [
+        "abyss.breakwater.1.1",
+        "options"
+      ],
+      "raw": "{\"seed\":1944,\"turn\":1,\"front\":[0,1,-2,-1,0],\"hull\":100,\"repairs\":2,\"ammo\":6,\"result\":null,\"reason\":\"\",\"report\":\"Three assignments. Five days. Your choice of order.\",\"region\":1,\"journal\":[],\"fleet\":[0,0,0,0],\"voyage\":{\"job\":0,\"route\":null,\"elapsed\":19}}"
+    },
+    {
+      "name": "cancelled",
+      "title": "Breakwater",
+      "focus": "panelTitle",
+      "focusVisible": false,
+      "inside": true,
+      "keys": [
+        "abyss.breakwater.1.1",
+        "options"
+      ],
+      "raw": "{\"seed\":1944,\"turn\":1,\"front\":[0,1,-2,-1,0],\"hull\":100,\"repairs\":2,\"ammo\":6,\"result\":null,\"reason\":\"\",\"report\":\"Three assignments. Five days. Your choice of order.\",\"region\":1,\"journal\":[],\"fleet\":[0,0,0,0]}"
+    },
+    {
+      "name": "reopened",
+      "title": "Breakwater",
+      "focus": "panelTitle",
+      "focusVisible": true,
+      "inside": true,
+      "keys": [
+        "abyss.breakwater.1.1",
+        "options"
+      ],
+      "raw": "{\"seed\":1944,\"turn\":1,\"front\":[0,1,-2,-1,0],\"hull\":100,\"repairs\":2,\"ammo\":6,\"result\":null,\"reason\":\"\",\"report\":\"Three assignments. Five days. Your choice of order.\",\"region\":1,\"journal\":[],\"fleet\":[0,0,0,0]}"
+    },
+    {
+      "name": "second",
+      "title": "Silent passage",
+      "focus": "0",
+      "focusVisible": true,
+      "inside": true,
+      "time": "00:00 elapsed",
+      "msg": "Saved in Historical theatres",
+      "keys": [
+        "abyss.breakwater.1.1",
+        "options"
+      ],
+      "raw": "{\"seed\":1944,\"turn\":1,\"front\":[0,1,-2,-1,0],\"hull\":100,\"repairs\":2,\"ammo\":6,\"result\":null,\"reason\":\"\",\"report\":\"Three assignments. Five days. Your choice of order.\",\"region\":1,\"journal\":[],\"fleet\":[0,0,0,0],\"voyage\":{\"job\":0,\"route\":null,\"elapsed\":0}}"
+    },
+    {
+      "name": "current",
+      "title": "Silent passage",
+      "focus": "0",
+      "focusVisible": false,
+      "inside": true,
+      "time": "01:44 elapsed",
+      "msg": "Saved in Historical theatres",
+      "keys": [
+        "abyss.breakwater.1.1",
+        "options"
+      ],
+      "raw": "{\"seed\":1944,\"turn\":1,\"front\":[0,1,-2,-1,0],\"hull\":100,\"repairs\":2,\"ammo\":6,\"result\":null,\"reason\":\"\",\"report\":\"Three assignments. Five days. Your choice of order.\",\"region\":1,\"journal\":[],\"fleet\":[0,0,0,0],\"voyage\":{\"job\":0,\"route\":null,\"elapsed\":104}}"
+    },
+    {
+      "name": "stale pause",
+      "title": "Silent passage",
+      "focus": "0",
+      "focusVisible": false,
+      "inside": true,
+      "time": "00:18 elapsed",
+      "msg": "Campaign changed in another tab · Esc to review",
+      "keys": [
+        "abyss.breakwater.1.1",
+        "options"
+      ],
+      "raw": "{\"seed\":1944,\"turn\":1,\"front\":[0,1,-2,-1,0],\"hull\":100,\"repairs\":2,\"ammo\":6,\"result\":null,\"reason\":\"\",\"report\":\"Three assignments. Five days. Your choice of order.\",\"region\":1,\"journal\":[],\"fleet\":[0,0,0,0],\"voyage\":{\"job\":0,\"route\":null,\"elapsed\":104}}"
+    },
+    {
+      "name": "stale cancel",
+      "title": "Breakwater save changed",
+      "focus": "reloadBoard",
+      "focusVisible": false,
+      "inside": true,
+      "keys": [
+        "abyss.breakwater.1.1",
+        "options"
+      ],
+      "raw": "{\"seed\":1944,\"turn\":1,\"front\":[0,1,-2,-1,0],\"hull\":100,\"repairs\":2,\"ammo\":6,\"result\":null,\"reason\":\"\",\"report\":\"Three assignments. Five days. Your choice of order.\",\"region\":1,\"journal\":[],\"fleet\":[0,0,0,0],\"voyage\":{\"job\":0,\"route\":null,\"elapsed\":104}}"
+    },
+    {
+      "name": "reload",
+      "title": "Silent passage",
+      "focus": "0",
+      "focusVisible": true,
+      "inside": true,
+      "time": "01:44 elapsed",
+      "msg": "Saved in Historical theatres",
+      "keys": [
+        "abyss.breakwater.1.1",
+        "options"
+      ],
+      "raw": "{\"seed\":1944,\"turn\":1,\"front\":[0,1,-2,-1,0],\"hull\":100,\"repairs\":2,\"ammo\":6,\"result\":null,\"reason\":\"\",\"report\":\"Three assignments. Five days. Your choice of order.\",\"region\":1,\"journal\":[],\"fleet\":[0,0,0,0],\"voyage\":{\"job\":0,\"route\":null,\"elapsed\":104}}"
+    },
+    {
+      "name": "later",
+      "title": "Silent passage",
+      "focus": "0",
+      "focusVisible": false,
+      "inside": true,
+      "time": "02:46 elapsed",
+      "msg": "Saved in Historical theatres",
+      "keys": [
+        "abyss.breakwater.1.1",
+        "options"
+      ],
+      "raw": "{\"seed\":1944,\"turn\":1,\"front\":[0,1,-2,-1,0],\"hull\":100,\"repairs\":2,\"ammo\":6,\"result\":null,\"reason\":\"\",\"report\":\"Three assignments. Five days. Your choice of order.\",\"region\":1,\"journal\":[],\"fleet\":[0,0,0,0],\"voyage\":{\"job\":0,\"route\":null,\"elapsed\":166}}"
+    },
+    {
+      "name": "stale Escape",
+      "title": "Breakwater save changed",
+      "focus": "reloadBoard",
+      "focusVisible": true,
+      "inside": true,
+      "keys": [
+        "abyss.breakwater.1.1",
+        "options"
+      ],
+      "raw": "{\"seed\":1944,\"turn\":1,\"front\":[0,1,-2,-1,0],\"hull\":100,\"repairs\":2,\"ammo\":6,\"result\":null,\"reason\":\"\",\"report\":\"Three assignments. Five days. Your choice of order.\",\"region\":1,\"journal\":[],\"fleet\":[0,0,0,0],\"voyage\":{\"job\":0,\"route\":null,\"elapsed\":166}}"
+    },
+    {
+      "name": "reentry",
+      "title": "Silent passage",
+      "focus": "0",
+      "focusVisible": true,
+      "inside": true,
+      "time": "02:46 elapsed",
+      "msg": "Saved in Historical theatres",
+      "keys": [
+        "abyss.breakwater.1.1",
+        "options"
+      ],
+      "raw": "{\"seed\":1944,\"turn\":1,\"front\":[0,1,-2,-1,0],\"hull\":100,\"repairs\":2,\"ammo\":6,\"result\":null,\"reason\":\"\",\"report\":\"Three assignments. Five days. Your choice of order.\",\"region\":1,\"journal\":[],\"fleet\":[0,0,0,0],\"voyage\":{\"job\":0,\"route\":null,\"elapsed\":166}}"
+    },
+    {
+      "name": "valid cancel",
+      "title": "Breakwater",
+      "focus": "panelTitle",
+      "focusVisible": false,
+      "inside": true,
+      "keys": [
+        "abyss.breakwater.1.1",
+        "options"
+      ],
+      "raw": "{\"seed\":1944,\"turn\":1,\"front\":[0,1,-2,-1,0],\"hull\":100,\"repairs\":2,\"ammo\":6,\"result\":null,\"reason\":\"\",\"report\":\"Three assignments. Five days. Your choice of order.\",\"region\":1,\"journal\":[],\"fleet\":[0,0,0,0]}"
+    },
+    {
+      "name": "pagehide",
+      "focus": "BODY",
+      "focusVisible": false,
+      "inside": false,
+      "keys": [
+        "abyss.breakwater.1.1",
+        "options"
+      ],
+      "raw": "{\"seed\":1944,\"turn\":1,\"front\":[0,1,-2,-1,0],\"hull\":100,\"repairs\":2,\"ammo\":6,\"result\":null,\"reason\":\"\",\"report\":\"Three assignments. Five days. Your choice of order.\",\"region\":1,\"journal\":[],\"fleet\":[0,0,0,0]}"
+    },
+    {
+      "name": "final",
+      "title": "Breakwater",
+      "focus": "panelTitle",
+      "focusVisible": true,
+      "inside": true,
+      "keys": [
+        "abyss.breakwater.1.1",
+        "options"
+      ],
+      "raw": "{\"seed\":1944,\"turn\":1,\"front\":[0,1,-2,-1,0],\"hull\":100,\"repairs\":2,\"ammo\":6,\"result\":null,\"reason\":\"\",\"report\":\"Three assignments. Five days. Your choice of order.\",\"region\":1,\"journal\":[],\"fleet\":[0,0,0,0]}"
+    }
+  ],
+  "passed": true
+}

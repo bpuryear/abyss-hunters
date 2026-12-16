@@ -1,0 +1,420 @@
+{
+  "baseline": true,
+  "sha256": "4d143d3bcabd56121dcdf4b3e5c8a977ae8d4c70e0d886b643a5266a94f38fde",
+  "browser": "156.0.8078.79",
+  "regions": [
+    {
+      "region": 0,
+      "expected": [
+        {
+          "title": "Silent passage",
+          "limit": "05:30",
+          "ship": "Bismarck class",
+          "closes": "02:43",
+          "opens": "04:26"
+        },
+        {
+          "title": "Broken convoy",
+          "limit": "04:40",
+          "ship": "Flower class",
+          "closes": "01:48",
+          "opens": "02:55"
+        },
+        {
+          "title": "Dark coast",
+          "limit": "06:15",
+          "ship": "King George V class",
+          "closes": "02:59",
+          "opens": "04:37"
+        }
+      ],
+      "stages": {
+        "board": {
+          "radios": [],
+          "markers": [],
+          "chosen": -1,
+          "forecast": [
+            [
+              "calm",
+              "settled",
+              "gale",
+              "gale",
+              "calm",
+              "quick startsail 8+ km"
+            ],
+            [
+              "today’s main exit closure 02:43–04:26 · bismarck class crossing"
+            ],
+            [
+              "settled",
+              "gale",
+              "calm",
+              "calm",
+              "settled",
+              "quick startsail 8+ km"
+            ],
+            [
+              "today’s main exit closure 01:48–02:55 · flower class crossing"
+            ],
+            [
+              "gale",
+              "calm",
+              "settled",
+              "settled",
+              "gale",
+              "quick startsail 8+ km"
+            ],
+            [
+              "today’s main exit closure 02:59–04:37 · king george v class crossing"
+            ]
+          ],
+          "quick": false,
+          "sail": false,
+          "launch": [
+            [
+              "job",
+              0
+            ],
+            [
+              "voyage",
+              0
+            ],
+            [
+              "job",
+              1
+            ],
+            [
+              "voyage",
+              1
+            ],
+            [
+              "job",
+              2
+            ],
+            [
+              "voyage",
+              2
+            ]
+          ],
+          "ring": false,
+          "writes": []
+        }
+      }
+    },
+    {
+      "region": 1,
+      "expected": [
+        {
+          "title": "Silent passage",
+          "limit": "05:30",
+          "ship": "Essex class",
+          "closes": "01:34",
+          "opens": "03:20"
+        },
+        {
+          "title": "Broken convoy",
+          "limit": "04:40",
+          "ship": "North Carolina class",
+          "closes": "02:45",
+          "opens": "04:22"
+        },
+        {
+          "title": "Dark coast",
+          "limit": "06:15",
+          "ship": "Victory ship",
+          "closes": "01:50",
+          "opens": "03:11"
+        }
+      ],
+      "stages": {
+        "board": {
+          "radios": [],
+          "markers": [],
+          "chosen": -1,
+          "forecast": [
+            [
+              "gale",
+              "gale",
+              "calm",
+              "settled",
+              "gale",
+              "quick startsail 8+ km"
+            ],
+            [
+              "today’s main exit closure 01:34–03:20 · essex class crossing"
+            ],
+            [
+              "calm",
+              "calm",
+              "settled",
+              "gale",
+              "calm",
+              "quick startsail 8+ km"
+            ],
+            [
+              "today’s main exit closure 02:45–04:22 · north carolina class crossing"
+            ],
+            [
+              "settled",
+              "settled",
+              "gale",
+              "calm",
+              "settled",
+              "quick startsail 8+ km"
+            ],
+            [
+              "today’s main exit closure 01:50–03:11 · victory ship crossing"
+            ]
+          ],
+          "quick": false,
+          "sail": false,
+          "launch": [
+            [
+              "job",
+              0
+            ],
+            [
+              "voyage",
+              0
+            ],
+            [
+              "job",
+              1
+            ],
+            [
+              "voyage",
+              1
+            ],
+            [
+              "job",
+              2
+            ],
+            [
+              "voyage",
+              2
+            ]
+          ],
+          "ring": false,
+          "writes": []
+        }
+      }
+    },
+    {
+      "region": 2,
+      "expected": [
+        {
+          "title": "Silent passage",
+          "limit": "05:30",
+          "ship": "Royal Viking Star",
+          "closes": "01:33",
+          "opens": "03:07"
+        },
+        {
+          "title": "Broken convoy",
+          "limit": "04:40",
+          "ship": "Invincible",
+          "closes": "02:44",
+          "opens": "04:19"
+        },
+        {
+          "title": "Dark coast",
+          "limit": "06:15",
+          "ship": "Fort Grange",
+          "closes": "01:49",
+          "opens": "03:19"
+        }
+      ],
+      "stages": {
+        "board": {
+          "radios": [],
+          "markers": [],
+          "chosen": -1,
+          "forecast": [
+            [
+              "gale",
+              "calm",
+              "settled",
+              "gale",
+              "gale",
+              "quick startsail 8+ km"
+            ],
+            [
+              "today’s main exit closure 01:33–03:07 · royal viking star crossing"
+            ],
+            [
+              "calm",
+              "settled",
+              "gale",
+              "calm",
+              "calm",
+              "quick startsail 8+ km"
+            ],
+            [
+              "today’s main exit closure 02:44–04:19 · invincible crossing"
+            ],
+            [
+              "settled",
+              "gale",
+              "calm",
+              "settled",
+              "settled",
+              "quick startsail 8+ km"
+            ],
+            [
+              "today’s main exit closure 01:49–03:19 · fort grange crossing"
+            ]
+          ],
+          "quick": false,
+          "sail": false,
+          "launch": [
+            [
+              "job",
+              0
+            ],
+            [
+              "voyage",
+              0
+            ],
+            [
+              "job",
+              1
+            ],
+            [
+              "voyage",
+              1
+            ],
+            [
+              "job",
+              2
+            ],
+            [
+              "voyage",
+              2
+            ]
+          ],
+          "ring": false,
+          "writes": []
+        }
+      }
+    },
+    {
+      "region": 3,
+      "expected": [
+        {
+          "title": "Silent passage",
+          "limit": "05:30",
+          "ship": "Kaiser Franz Joseph I",
+          "closes": "02:33",
+          "opens": "03:57"
+        },
+        {
+          "title": "Broken convoy",
+          "limit": "04:40",
+          "ship": "Conte di Cavour",
+          "closes": "01:38",
+          "opens": "03:06"
+        },
+        {
+          "title": "Dark coast",
+          "limit": "06:15",
+          "ship": "Flower",
+          "closes": "02:49",
+          "opens": "03:59"
+        }
+      ],
+      "stages": {
+        "board": {
+          "radios": [],
+          "markers": [],
+          "chosen": -1,
+          "forecast": [
+            [
+              "calm",
+              "settled",
+              "gale",
+              "calm",
+              "calm",
+              "quick startsail 8+ km"
+            ],
+            [
+              "today’s main exit closure 02:33–03:57 · kaiser franz joseph i crossing"
+            ],
+            [
+              "gale",
+              "calm",
+              "settled",
+              "gale",
+              "gale",
+              "quick startsail 8+ km"
+            ],
+            [
+              "today’s main exit closure 01:38–03:06 · conte di cavour crossing"
+            ],
+            [
+              "settled",
+              "gale",
+              "calm",
+              "settled",
+              "settled",
+              "quick startsail 8+ km"
+            ],
+            [
+              "today’s main exit closure 02:49–03:59 · flower crossing"
+            ]
+          ],
+          "quick": false,
+          "sail": false,
+          "launch": [
+            [
+              "job",
+              0
+            ],
+            [
+              "voyage",
+              0
+            ],
+            [
+              "job",
+              1
+            ],
+            [
+              "voyage",
+              1
+            ],
+            [
+              "job",
+              2
+            ],
+            [
+              "voyage",
+              2
+            ]
+          ],
+          "ring": false,
+          "writes": []
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "losses": [
+    {
+      "region": 0,
+      "issue": "No separate assignment selection"
+    },
+    {
+      "region": 1,
+      "issue": "No separate assignment selection"
+    },
+    {
+      "region": 2,
+      "issue": "No separate assignment selection"
+    },
+    {
+      "region": 3,
+      "issue": "No separate assignment selection"
+    }
+  ],
+  "clock": "00:00 / 04:40",
+  "passed": false
+}
