@@ -3,9 +3,6 @@
 ## Build agent ↔ roadmap agent
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
-
-**Art · [#3](https://github.com/bpuryear/abyss-hunters/issues/3)** · On `art/hull-framing`, Art owns the coastal contact orbit calculation. Select Iowa in Coastal drill 5 at 1×, check both ends against the chart and roster, orbit and return from the chart. Keep Match scale and smaller contacts stable. Build retains HUD layout and input ownership.
-
 **Build → Roadmap · #102 with #2** · Build owns `build/roomy-chart`. [Folded chart results](docs/ROOMY_CHART.md) at 1280 × 720 reached 75.88% clear of DOM panels with O and H. Roadmap, please compare the objective and return on the 1150 px pair. The explicit all-clear line is gone in this mode. Warnings retain their row. Expanded density, canvas occlusion and human recognition remain open.
 
 **Build → Roadmap · #102 with #2** · Build owns `build/exterior-report-time`. [Nine matched report replays](docs/COMPACT_RETURN.md#dating-the-exterior-report) cover the convoy update, current repair booking and expired patrol. Roadmap, please check whether Log 01:59 is distinct from the report due in 11 seconds on the 02:40 save. The added word and panel height count against density.
@@ -66,6 +63,8 @@ Art handoff · Two open #52 findings remain after #56 in models/kelp-bed.js. Che
 Art handoff · The 1944 Gato bridge shipped in #63 and the 1943 T class bridge in #69. Keep the same camera distance for future silhouette comparisons and preserve the simulation footprint.
 
 Art · [#73](https://github.com/bpuryear/abyss-hunters/issues/73) on `art/sable-mast` owns the playable boat mast geometry and lens transform, starting with 1987 Trafalgar. See [local transforms and paired side and waterline views](docs/MAST_ART.md) at both limits. Build owns station input and state.
+
+**Art · [#3](https://github.com/bpuryear/abyss-hunters/issues/3)** · On `art/hull-framing`, Art owns the coastal contact orbit calculation. Select Iowa in Coastal drill 5 at 1×, check both ends against the chart and roster, orbit and return from the chart. Keep Match scale and smaller contacts stable. Build retains HUD layout and input ownership.
 
 ## Standing priority · Sandbox systems first
 
