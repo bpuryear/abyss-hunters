@@ -969,6 +969,26 @@ dialog.paper.war:has(.crossingSheet){width:min(94vw,930px);padding:1.1rem 1.6rem
 #panel.battleBrief summary{cursor:pointer;padding:10px 2px;font-weight:600}
 #panel.battleBrief summary:hover{background:#ffffff42}
 #panel.battleBrief summary:focus-visible{outline:2px solid #296159}
+/* The final disclosure grows towards the title. Keep its row and the
+   decisions below it still, including when the dialog starts to scroll. */
+@supports selector(details::details-content){
+  #panel.battleBrief:has(#patrolHelp){
+    inset-block:0 max(20px,50vh - 390px);margin-block:auto 0
+  }
+  #panel.battleBrief #patrolHelp{
+    display:flex;flex-direction:column;border-top:0;
+    background:#d3dfd4;color:#1d3832;border-left:4px solid #376759
+  }
+  #patrolHelp::details-content{order:-1}
+  #panel.battleBrief #patrolHelp p{margin:0;padding:10px 14px 0}
+  #panel.battleBrief #patrolHelp summary{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:10px 14px;box-shadow:inset 0 1px #37675966
+  }
+  #patrolHelp summary::after{content:'Show  ↑';font-size:.88em}
+  #patrolHelp[open] summary::after{content:'Hide  ↓'}
+  #panel.battleBrief #patrolHelp[open] summary{margin-top:10px;background:#254a42;color:#fff9e9}
+}
 #detourPreview>div{font:500 14px var(--mono);color:#40504c}
 #detourPreview dl{display:grid;grid-template-columns:1fr auto;gap:12px;padding:16px 0;border-block:1px solid #878a80}
 #detourPreview dd{margin:0;text-align:right;font:600 1rem var(--mono)}

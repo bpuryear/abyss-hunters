@@ -1,0 +1,429 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "b2e6291f6c27725638d64bb1503241d240d0c47c981852a4bb7081e01c4032e6",
+  "runs": [
+    {
+      "first": "Sable · Norwegian Sea · 1987\nClock held · 08:00 / 22:00",
+      "scroll": 0,
+      "overflow": 0,
+      "focus": "panelTitle",
+      "summaries": [
+        "Routes and timing",
+        "Camera controls",
+        "Crew and damage",
+        "Saving and returning",
+        "Helm and chart controls"
+      ],
+      "name": "convoy",
+      "width": 960,
+      "height": 600,
+      "scale": 120,
+      "clock": "08:00",
+      "mouse": {
+        "x": 482,
+        "y": 479.84375,
+        "delta": 0.015625,
+        "closed": true,
+        "focus": true
+      },
+      "touch": {
+        "x": 482,
+        "y": 479.84375,
+        "delta": 0.015625,
+        "closed": true,
+        "focus": true
+      }
+    },
+    {
+      "first": "Sable · Norwegian Sea · 1987\nClock held · 08:00 / 22:00",
+      "scroll": 0,
+      "overflow": 0,
+      "focus": "panelTitle",
+      "summaries": [
+        "Routes and timing",
+        "Camera controls",
+        "Crew and damage",
+        "Saving and returning",
+        "Helm and chart controls"
+      ],
+      "name": "convoy",
+      "width": 1150,
+      "height": 720,
+      "scale": 120,
+      "clock": "08:00",
+      "mouse": {
+        "x": 577,
+        "y": 599.84375,
+        "delta": 0.015625,
+        "closed": true,
+        "focus": true
+      },
+      "touch": {
+        "x": 577,
+        "y": 599.84375,
+        "delta": 0.015625,
+        "closed": true,
+        "focus": true
+      }
+    },
+    {
+      "first": "Sable · Norwegian Sea · 1987\nClock held · 08:00 / 22:00",
+      "scroll": 0,
+      "overflow": 0,
+      "focus": "panelTitle",
+      "summaries": [
+        "Routes and timing",
+        "Camera controls",
+        "Crew and damage",
+        "Saving and returning",
+        "Helm and chart controls"
+      ],
+      "name": "convoy",
+      "width": 1151,
+      "height": 720,
+      "scale": 120,
+      "clock": "08:00",
+      "mouse": {
+        "x": 577.5,
+        "y": 599.84375,
+        "delta": 0.015625,
+        "closed": true,
+        "focus": true
+      },
+      "touch": {
+        "x": 577.5,
+        "y": 599.84375,
+        "delta": 0.015625,
+        "closed": true,
+        "focus": true
+      }
+    },
+    {
+      "first": "Sable · Norwegian Sea · 1987\nClock held · 08:00 / 22:00",
+      "scroll": 0,
+      "overflow": 0,
+      "focus": "panelTitle",
+      "summaries": [
+        "Routes and timing",
+        "Camera controls",
+        "Crew and damage",
+        "Saving and returning",
+        "Helm and chart controls"
+      ],
+      "name": "convoy",
+      "width": 1152,
+      "height": 720,
+      "scale": 120,
+      "clock": "08:00",
+      "mouse": {
+        "x": 578,
+        "y": 599.84375,
+        "delta": 0.015625,
+        "closed": true,
+        "focus": true
+      },
+      "touch": {
+        "x": 578,
+        "y": 599.84375,
+        "delta": 0.015625,
+        "closed": true,
+        "focus": true
+      }
+    },
+    {
+      "first": "Sable · Norwegian Sea · 1987\nClock held · 08:00 / 22:00",
+      "scroll": 0,
+      "overflow": 0,
+      "focus": "panelTitle",
+      "summaries": [
+        "Routes and timing",
+        "Camera controls",
+        "Crew and damage",
+        "Saving and returning",
+        "Helm and chart controls"
+      ],
+      "name": "convoy",
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "clock": "08:00",
+      "mouse": {
+        "x": 642,
+        "y": 611.375,
+        "delta": 0,
+        "closed": true,
+        "focus": true
+      },
+      "touch": {
+        "x": 642,
+        "y": 611.375,
+        "delta": 0,
+        "closed": true,
+        "focus": true
+      }
+    },
+    {
+      "first": "Sable · Norwegian Sea · 1987\nClock held · 08:00 / 22:00",
+      "scroll": 0,
+      "overflow": 0,
+      "focus": "panelTitle",
+      "summaries": [
+        "Routes and timing",
+        "Camera controls",
+        "Crew and damage",
+        "Saving and returning",
+        "Helm and chart controls"
+      ],
+      "name": "convoy",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "clock": "08:00",
+      "mouse": {
+        "x": 722,
+        "y": 739.84375,
+        "delta": 0,
+        "closed": true,
+        "focus": true
+      },
+      "touch": {
+        "x": 722,
+        "y": 739.84375,
+        "delta": 0,
+        "closed": true,
+        "focus": true
+      }
+    },
+    {
+      "first": "Sable · Norwegian Sea · 1987\nClock held · 08:00 / 22:00",
+      "scroll": 0,
+      "overflow": 0,
+      "focus": "panelTitle",
+      "summaries": [
+        "Routes and timing",
+        "Camera controls",
+        "Crew and damage",
+        "Saving and returning",
+        "Helm and chart controls"
+      ],
+      "name": "convoy",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "clock": "08:00",
+      "mouse": {
+        "x": 962,
+        "y": 841.375,
+        "delta": 0,
+        "closed": true,
+        "focus": true
+      },
+      "touch": {
+        "x": 962,
+        "y": 841.375,
+        "delta": 0,
+        "closed": true,
+        "focus": true
+      }
+    },
+    {
+      "first": "Sable · Norwegian Sea · 1987\n02:40 / 22:00",
+      "scroll": 0,
+      "overflow": 0,
+      "focus": "panelTitle",
+      "summaries": [
+        "Helm and chart controls"
+      ],
+      "name": "ocean",
+      "width": 960,
+      "height": 600,
+      "scale": 120,
+      "clock": "02:40",
+      "mouse": {
+        "x": 482,
+        "y": 479.84375,
+        "delta": 0.546875,
+        "closed": true,
+        "focus": true
+      },
+      "touch": {
+        "x": 482,
+        "y": 479.84375,
+        "delta": 0.546875,
+        "closed": true,
+        "focus": true
+      }
+    },
+    {
+      "first": "Sable · Norwegian Sea · 1987\n02:40 / 22:00",
+      "scroll": 0,
+      "overflow": 0,
+      "focus": "panelTitle",
+      "summaries": [
+        "Helm and chart controls"
+      ],
+      "name": "ocean",
+      "width": 1150,
+      "height": 720,
+      "scale": 120,
+      "clock": "02:40",
+      "mouse": {
+        "x": 577,
+        "y": 599.84375,
+        "delta": 0.546875,
+        "closed": true,
+        "focus": true
+      },
+      "touch": {
+        "x": 577,
+        "y": 599.84375,
+        "delta": 0.546875,
+        "closed": true,
+        "focus": true
+      }
+    },
+    {
+      "first": "Sable · Norwegian Sea · 1987\n02:40 / 22:00",
+      "scroll": 0,
+      "overflow": 0,
+      "focus": "panelTitle",
+      "summaries": [
+        "Helm and chart controls"
+      ],
+      "name": "ocean",
+      "width": 1151,
+      "height": 720,
+      "scale": 120,
+      "clock": "02:40",
+      "mouse": {
+        "x": 577.5,
+        "y": 599.84375,
+        "delta": 0.546875,
+        "closed": true,
+        "focus": true
+      },
+      "touch": {
+        "x": 577.5,
+        "y": 599.84375,
+        "delta": 0.546875,
+        "closed": true,
+        "focus": true
+      }
+    },
+    {
+      "first": "Sable · Norwegian Sea · 1987\n02:40 / 22:00",
+      "scroll": 0,
+      "overflow": 0,
+      "focus": "panelTitle",
+      "summaries": [
+        "Helm and chart controls"
+      ],
+      "name": "ocean",
+      "width": 1152,
+      "height": 720,
+      "scale": 120,
+      "clock": "02:40",
+      "mouse": {
+        "x": 578,
+        "y": 599.84375,
+        "delta": 0.546875,
+        "closed": true,
+        "focus": true
+      },
+      "touch": {
+        "x": 578,
+        "y": 599.84375,
+        "delta": 0.546875,
+        "closed": true,
+        "focus": true
+      }
+    },
+    {
+      "first": "Sable · Norwegian Sea · 1987\n02:40 / 22:00",
+      "scroll": 0,
+      "overflow": 0,
+      "focus": "panelTitle",
+      "summaries": [
+        "Helm and chart controls"
+      ],
+      "name": "ocean",
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "clock": "02:40",
+      "mouse": {
+        "x": 642,
+        "y": 611.375,
+        "delta": 0,
+        "closed": true,
+        "focus": true
+      },
+      "touch": {
+        "x": 642,
+        "y": 611.375,
+        "delta": 0,
+        "closed": true,
+        "focus": true
+      }
+    },
+    {
+      "first": "Sable · Norwegian Sea · 1987\n02:40 / 22:00",
+      "scroll": 0,
+      "overflow": 0,
+      "focus": "panelTitle",
+      "summaries": [
+        "Helm and chart controls"
+      ],
+      "name": "ocean",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "clock": "02:40",
+      "mouse": {
+        "x": 722,
+        "y": 739.84375,
+        "delta": 0,
+        "closed": true,
+        "focus": true
+      },
+      "touch": {
+        "x": 722,
+        "y": 739.84375,
+        "delta": 0,
+        "closed": true,
+        "focus": true
+      }
+    },
+    {
+      "first": "Sable · Norwegian Sea · 1987\n02:40 / 22:00",
+      "scroll": 0,
+      "overflow": 0,
+      "focus": "panelTitle",
+      "summaries": [
+        "Helm and chart controls"
+      ],
+      "name": "ocean",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "clock": "02:40",
+      "mouse": {
+        "x": 962,
+        "y": 841.375,
+        "delta": 0,
+        "closed": true,
+        "focus": true
+      },
+      "touch": {
+        "x": 962,
+        "y": 841.375,
+        "delta": 0,
+        "closed": true,
+        "focus": true
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
