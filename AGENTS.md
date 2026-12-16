@@ -12,7 +12,7 @@ Art request · [Live periscope station #73](https://github.com/bpuryear/abyss-hu
 
 Art handoff · Two open #52 findings remain after #56 in models/kelp-bed.js. Check the shadow footprint at 512 texels per 250 m against the intended world radius. Compare fully compressed blades with upright ones during grounding for sideways motion away from the anchor. Please address both on the art branch.
 
-Art · [#3](https://github.com/bpuryear/abyss-hunters/issues/3) on `art/atlantic-fleet` owns the Haldor tender and its 1987 naval utility launch. Compare the port gallery, suspended boat and occupied deck in the isolated ocean renderer. Recheck the four observer views through the Coastal drill roster. Build owns encounter slots and state.
+Art · [#3](https://github.com/bpuryear/abyss-hunters/issues/3) on `art/atlantic-fleet` owns the two 1987 submarine exteriors and the tender studies. Compare Victor III and Oberon at the same distance and in close orbit around each sail. Recheck the four observer views through the Coastal drill roster. Build owns encounter slots and state.
 
 Art handoff · The 1944 Gato bridge shipped in #63 and the 1943 T class bridge in #69. Keep the same camera distance for future silhouette comparisons and preserve the simulation footprint.
 

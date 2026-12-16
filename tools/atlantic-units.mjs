@@ -9,11 +9,12 @@ import assert from 'node:assert/strict'
 
 const out=process.env.OUT
 assert.ok(out,'Set OUT to a capture directory')
+const sails=process.env.SAILS==='1'
 const studio=process.env.UNITS==='Haldor'
 const launch=studio&&process.env.LAUNCH==='1'
-const base=process.argv.includes('--before')?execFileSync('git',['rev-parse','--verify',process.env.BASE||(launch?'5bacca0':'4ce2227')],{encoding:'utf8'}).trim():null
+const base=process.argv.includes('--before')?execFileSync('git',['rev-parse','--verify',process.env.BASE||(sails?'1736868':launch?'5bacca0':'4ce2227')],{encoding:'utf8'}).trim():null
 const pair=process.env.PAIR?JSON.parse(await readFile(process.env.PAIR+'/report.json','utf8')):null
-const source=launch?'models/haldor.js':'historical.js'
+const source=sails?'models/atlantic-hulls.js':launch?'models/haldor.js':'historical.js'
 const mesh=base?execFileSync('git',['show',base+':'+source]):await readFile(source)
 const hash=data=>createHash('sha256').update(data).digest('hex')
 assert.ok(!studio||launch||(!base&&!pair),'Studio study has no baseline')
@@ -39,13 +40,13 @@ const track={id,kind:unit.kind,heading:s.heading,depth:sub?65:0,speed:11,confide
 s.contacts=[track]
 s.storm=.3
 const pivot=new T.Vector3()
-// Follow the launch on the rolled tender while retaining the beam camera offset.
-let detail
+// Keep the requested camera offset while following a local point on the moving hull.
+let detail,focus
 T.Scene.prototype.onBeforeRender=function(renderer,scene,camera){
   if(!detail||!camera.isPerspectiveCamera)return
-  const tender=scene.children.find(c=>c.visible&&c.userData.year===1987)
+  const subject=scene.children.find(c=>c.visible&&c.userData.year===1987)
   camera.position.sub(pivot)
-  tender.localToWorld(pivot.set(-11.8,14.6,-9.5))
+  subject.localToWorld(pivot.fromArray(focus))
   camera.position.add(pivot)
   camera.lookAt(pivot)
   camera.updateMatrixWorld()
@@ -58,7 +59,8 @@ T.Scene.prototype.onAfterRender=function(renderer,scene,camera){
     calls,triangles,points,lines}
 }
 const render=createOcean(canvas)
-window.shoot=({yaw,pitch,t,range})=>{
+window.shoot=({yaw,pitch,t,range,aim})=>{
+  focus=aim||[-11.8,14.6,-9.5]
   detail=!!range
   s.time=Math.floor(t)
   const radius=range||unit.length*1.04
@@ -85,14 +87,19 @@ window.shoot=({yaw,pitch,t,range})=>{
 }
 `
 const bundle=await build({stdin:{contents:probe,resolveDir:process.cwd()},write:false,bundle:true,
-  plugins:[{name:'atlantic-source',setup(b){b.onLoad({filter:launch?/\/models\/haldor\.js$/:/\/historical\.js$/},()=>({contents:mesh}))}}]})
+  plugins:[{name:'atlantic-source',setup(b){
+    if(sails&&base)b.onLoad({filter:/\/historical\.js$/},()=>({
+      contents:execFileSync('git',['show',base+':historical.js'])
+    }))
+    b.onLoad({filter:sails?/\/models\/atlantic-hulls\.js$/:launch?/\/models\/haldor\.js$/:/\/historical\.js$/},()=>({contents:mesh}))
+  }}]})
 const viewport={width:1440,height:900}
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 try{
   await mkdir(out,{recursive:true})
-  const report={viewport,base,browser:browser.version(),[launch?'haldor':'historical']:hash(mesh),frames:[]},errors=[]
-  for(const id of (studio?['Haldor']:['C04','C05','P7','P9'])){
+  const report={viewport,base,browser:browser.version(),[sails?'casings':launch?'haldor':'historical']:hash(mesh),frames:[]},errors=[]
+  for(const id of (sails?['C04','P9']:studio?['Haldor']:['C04','C05','P7','P9'])){
     if(process.env.UNITS&&!process.env.UNITS.split(',').includes(id))continue
     const page=await browser.newPage({viewport})
     page.on('pageerror',e=>errors.push(e.message))
@@ -104,12 +111,21 @@ try{
       ['port',-90,6],['gallery',-116,10,3,15],['aft',-48,24,3,14],['bow',-167,8,3,13.5]
     ]:[['beam',90,6],['quarter',132,11],['raised',55,26]]
     if(!launch&&(studio||id==='C05'||id==='P7'))views.push(['motion',132,11,6])
+    if(sails){
+      const target=id==='P9'?[0,9.2,-6.5]:[0,9.4,-13.5]
+      const bow=[0,1,id==='P9'?-37:-46]
+      views.length=0
+      views.push(['beam',90,6,3,114,[0,0,0]],['quarter',132,11],
+        ['sail',126,18,3,22,target],['port',-76,9,3,25,target],
+        ['crown',-144,41,3,17,target],['bow',112,4,3,23,bow],
+        ['aft',58,22,6,40,target])
+    }
     if(process.env.FILM){
       views.length=0
       for(let i=0;i<72;i++)views.push([i,55+i,24-i*.24,3+i/24])
     }
-    for(const [pose,yaw,pitch,t=3,range] of views){
-      const {data,...frame}=await page.evaluate(args=>window.shoot(args),{yaw,pitch,t,range})
+    for(const [pose,yaw,pitch,t=3,range,aim] of views){
+      const {data,...frame}=await page.evaluate(args=>window.shoot(args),{yaw,pitch,t,range,aim})
       assert.equal(frame.glError,0)
       assert.ok(frame.calls>0)
       const {eye,distance,length}=frame,deg=180/Math.PI

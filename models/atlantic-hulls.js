@@ -1,12 +1,19 @@
-// Fictional yard finishes for the North Atlantic gallery. The ten rings
-// preserve the shared skin's seam positions around each cross section.
+import {oberonBridge} from './oberon-bridge.js'
+import {victorBridge} from './victor-bridge.js'
+
+// Spend rings on the bow where the silhouette turns quickly. Preserve the
+// original shoulder stations and the two full-width rings used for paint.
 export function atlanticStations({name}){
   if(name==='Victor III')return [
-    [-.5,.01],[-.494,.47],[-.476,.77],[-.445,.93],[-.385,1],
+    [-.5,.01],[-.49965,.12],[-.49855,.24],[-.4967,.355],[-.494,.47],
+    [-.4903,.565],[-.4857,.647],[-.481,.715],[-.476,.77],
+    [-.468,.833],[-.458,.885],[-.445,.93],[-.427,.973],[-.408,.993],[-.385,1],
     [.165,1],[.275,.93],[.38,.71],[.455,.38],[.5,.11]
   ]
   if(name==='Oberon')return [
-    [-.5,.01],[-.487,.34],[-.449,.66],[-.39,.88],[-.265,1],
+    [-.5,.01],[-.4997,.063],[-.4987,.123],[-.4966,.19],[-.493,.26],
+    [-.487,.34],[-.478,.444],[-.465,.555],[-.449,.66],
+    [-.432,.743],[-.412,.818],[-.39,.88],[-.358,.938],[-.316,.982],[-.265,1],
     [.19,1],[.292,.9],[.375,.69],[.46,.31],[.5,.11]
   ]
 }
@@ -77,16 +84,32 @@ export function atlanticCasing({block,quad,tri},{name,beam:B,length:L}){
       const a=lower[i],b=upper[i],c=upper[j],d=lower[j]
       const face=Math.min(i,outline.length-2-i)
       if(height===(broad?4.65:6.03)&&face<=3){
-        // Split the glass and mullions into the band itself. Leave a
-        // narrow reflected sky along the head of each pane.
+        // Frame each pane in the band itself. Carry the dark reveal
+        // inward along the face normal and reflect a sliver of sky.
         const panes=face===3?(broad?4:6):1
+        const dx=d[0]-a[0],dz=d[2]-a[2],span=Math.hypot(dx,dz)
+        const point=(u,t,r=0)=>{
+          const [x,h,z]=blend(blend(a,d,u),blend(b,c,u),t)
+          return [x-r*dz/span,h,z+r*dx/span]
+        }
+        function frame(outer,inner,colors){
+          for(let n=0;n<4;n++){
+            const j=(n+1)%4
+            quad(colors[n],outer[n],outer[j],inner[j],inner[n])
+          }
+        }
         for(let k=0;k<panes;k++){
-          const u=k/panes,v=(k+.85)/panes,w=(k+1)/panes
-          const p=blend(a,d,u),q=blend(b,c,u),r=blend(b,c,v),s=blend(a,d,v)
-          const left=blend(p,q,.78),right=blend(s,r,.78)
+          const corners=(gap,v,r)=>{
+            const l=k/panes+gap/span,h=(k+1)/panes-gap/span
+            return [point(l,v,r),point(l,1-v,r),point(h,1-v,r),point(h,v,r)]
+          }
+          const border=corners(0,0,0),opening=corners(.075,.075,0),glass=corners(.105,.135,.076)
+          frame(border,opening,[steel,wall,steel,steel])
+          frame(opening,glass,[wall,coal,wall,rim])
+          const [p,q,r,s]=glass
+          const left=blend(p,q,.79),right=blend(s,r,.79)
           quad(face===3?0x10222b:0x1c3740,p,left,right,s)
           quad(0x49636a,left,q,r,right)
-          quad(steel,s,r,blend(b,c,w),blend(a,d,w))
         }
       }else if(face===3&&height===(broad?3.93:4.91)){
         // A pair of worn diagonal yard marks versus a single warm bar.
@@ -110,11 +133,8 @@ export function atlanticCasing({block,quad,tri},{name,beam:B,length:L}){
     lower=upper
   }
   for(let i=1;i<lower.length-1;i++)tri(coal,lower[0],lower[i+1],lower[i])
-  if(!broad){
-    // A small raised step finishes the square brow.
-    block(wall,0,y+deck+6.44,-.093*L,2.03,.59,5.42,.87,.22)
-    block(steel,0,y+deck+7.03,-.093*L+.22,2.08,.14,5.47,.89)
-  }
+  const crown=broad?victorBridge:oberonBridge
+  crown({block,quad,tri},{beam:B,length:L})
 }
 
 // Tapered edges replace the shared rectangular tail silhouette.
@@ -129,8 +149,8 @@ export function atlanticTail({quad,tri},{name,beam:B,length:L}){
     let last=section(.11*B,swept?.344:.355,.453,B*(x?.031:.054))
     for(const [r,fore,aft,w,paint] of [
       [.9,swept?.397:.374,.448,.16,0x2c393f],
-      [.95,swept?.401:.376,.448,.15,0x425055],
-      [1,swept?.408:.38,.445,.1,0x1a2428]
+      [.95,swept?.401:.376,.448,.15,0x52646b],
+      [1,swept?.408:.38,.445,.1,0x263339]
     ]){
       const row=section(span*r,fore,aft,w)
       for(let i=0;i<row.length;i++){

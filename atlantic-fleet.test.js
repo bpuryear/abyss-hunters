@@ -19,7 +19,7 @@ for(const unit of units)test(unit.name+' has one finite exterior and preserves t
     assert.ok(Math.abs(Math.hypot(normal.getX(i),normal.getY(i),normal.getZ(i))-1)<1e-5,'face or vertex '+i)
   }
   const sub=unit.kind==='sub'
-  assert.ok(position.count/3<(sub?2200:11000))
+  assert.ok(position.count/3<(sub?3600:11000))
   geometry.computeBoundingBox()
   for(const {x,z} of [geometry.boundingBox.min,geometry.boundingBox.max]){
     // Rail tube ends can extend just beyond the sheer line.
@@ -127,5 +127,26 @@ test('the hanging launch retains both pairs of falls and seats above the gallery
         }
       }
     }
+  }
+})
+
+for(const unit of units.slice(0,2))test(unit.name+' has a rounded bow, recessed glazing and an open bridge',()=>{
+  const root=historical(unit,1987)
+  const swept=unit.name==='Victor III',L=unit.length
+  // Across the first half metre the old straight nose reached only
+  // 0.58 m on Oberon. Sample under the trim on the centreline of the beam.
+  const half=sample(root,[9,0,-L/2+.5],[-1,0,0]).point.x
+  const quarter=sample(root,[9,0,-L/2+.25],[-1,0,0]).point.x
+  assert.ok(half>(swept?2:.8)&&quarter>half*.65)
+  const floor=swept?10.8:11.17
+  const z=L*(swept?-.166:-.107)
+  const fromAbove=x=>sample(root,[x,18,z],[0,-1,0]).point.y
+  assert.ok(Math.abs(fromAbove(0)-floor)<.06)
+  for(const sign of [-1,1]){
+    assert.ok(fromAbove(sign*(swept?.68:1.08))>floor+.75)
+    const h=swept?10.05:10.3
+    const pane=sample(root,[8*sign,h,L*(swept?-.174:-.117)],[-sign,0,0])
+    assert.equal(pane.color,0x10222b)
+    assert.ok(Math.abs(pane.point.x)<(swept?1.61:1.48))
   }
 })

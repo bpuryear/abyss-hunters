@@ -330,7 +330,8 @@ export function historical(unit,year,playerHull=false,flexible=false){
         else quad(col,at(b,lo),at(a,lo),at(a,hi),at(b,hi))
       }
       if(atlantic){
-        const fore=stations[4][0],aft=stations[5][0]
+        // Shoulder paint starts where the curved bow reaches full beam.
+        const [[fore],[aft]]=stations.filter(([,radius])=>radius===1)
         for(const sign of [-1,1]){
           strip(soot,sign,-1,-.87,-.45,.41)
           strip(pewter,sign,-.87,-.8,-.45,.41)

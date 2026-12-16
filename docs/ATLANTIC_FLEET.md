@@ -4,6 +4,46 @@
 
 Four contacts now have distinct exterior art in the existing roster. Haldor and Kestrel are fictional naval studies for studio review. Fort Grange remains a stores ship. These are original period impressions at the game's dimensions. The models do not establish historical accuracy.
 
+## Submarine bridges
+
+[Matched 114 m broadside](evidence/atlantic-fleet/casings/scale.jpg) · [Oberon bridge](evidence/atlantic-fleet/casings/P9-sail.jpg) · [Victor III bridge](evidence/atlantic-fleet/casings/C04-sail.jpg) · [Oberon bow](evidence/atlantic-fleet/casings/P9-bow.jpg) · [Victor III bow](evidence/atlantic-fleet/casings/C04-bow.jpg)
+
+At 1736868, both bows had large flat segments and the window bands read as paint in close orbit. More surface texture would leave the outline unchanged. Ten extra cross sections on each bow keep the shoulder paint in place and smooth the outline. Each pane now sits behind a narrow frame. The 90 m [Oberon](evidence/atlantic-fleet/casings/P9-crown.jpg) has a raised lip, open rails and tread strips. The 106 m [Victor III](evidence/atlantic-fleet/casings/C04-crown.jpg) has a swept rim and two bevelled plates. These are fictional exterior studies with the original simulation dimensions. The broadside shows Victor III above Oberon. The other paired crops show the original above the revised hull.
+
+### What survived review
+
+Two independent reviewers each judged one boat in seven shuffled pairs, then exchanged boats for the second round. Views were beam, forward quarter, starboard sail, port sail, overhead, bow and aft quarter, in that order. They used the [composition study](COLD_VISUALS.md) and the earlier Coastal drill frames for context. These were internal comparisons. Each 1440 × 900 frame used the game renderer, the same light, pose, lens and time, three scene draws and one hull mesh. The large views used a single staged underwater contact. The ordinary game observer is a separate check.
+
+| Review | Victor III | Oberon |
+| --- | --- | --- |
+| [Round one](evidence/atlantic-fleet/casings/round-one.txt) | A A B B B A A · first revision won 7 | Tie A A A A B B · first revision won 6, tied broadside |
+| [Round two](evidence/atlantic-fleet/casings/round-two.txt) | Tie tie A A B A A · second revision won 3, lost 2, tied 2 | B tie B A B A B · second revision won 2, lost 4, tied 1 |
+
+The first review found the rims too bright, the rail posts thick, the miniature repeated stripes distracting and some contact seams almost black. Muting the rims and shallowing the seams helped. Cutting geometry made both bows visibly angular again. Breaking up the shoulder pattern cost Victor III a useful scale cue. Darkening Oberon's railing hurt the side views. The last revision restored the fuller curves, continuous shoulder paint and lighter rail finish. A final unblinded inspection of six views confirmed those corrections. Some faceting remains on the roof edges and the deck transition above Oberon's bow. The lower hull fades into dark water at distance.
+
+### Measured cost
+
+| Model | [Before](evidence/atlantic-fleet/casings/old.json) | [First](evidence/atlantic-fleet/casings/first.json) | [Second](evidence/atlantic-fleet/casings/final.json) | [Revised](evidence/atlantic-fleet/casings/revised.json) | Revised attribute bytes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Victor III | 1,768 | 3,334 | 3,174 | 3,326 | 359,208 |
+| Oberon | 2,044 | 3,660 | 3,378 | 3,570 | 385,560 |
+
+Triangle counts apply at all ranges. The two revised meshes add 333,072 resident attribute bytes together. The first full run failed the general 2,200 triangle check. The new 3,600 limit applies only to these two 1987 contacts. The skin test now checks continuity and outward normals across all 19 bands on both hulls. Ray tests sample the curvature, both window bands and the open wells. The [Blender 4.3.2 export check](evidence/atlantic-fleet/casings/export.jsonl) verifies corner data, finite UVs and geometry counts. The other four GLBs in this export matched their prior files byte for byte. Distance reduction for these two submarines, motion shimmer and native GPU timing remain open.
+
+[Coastal drill crops](evidence/atlantic-fleet/casings/observer.png) show the second pass above the last revision, Victor III on the left and Oberon on the right. At 1×, paused at 00:01, the restored detail made a small difference at observer zoom. In the full 1440 × 900 frames, 334 pixels changed on the Victor III view and 347 on Oberon. Of these, 4 and 39 respectively differed by more than eight levels in any RGB channel. The two unchanged surface controls each differed by one level at one pixel in the sidebar. [Whole-frame measurements](evidence/atlantic-fleet/casings/pixels.json) include that area. These checks used the six-branch preview on 4ec28e9. The wider camera and travel checks remain open in #3.
+
+Use Scenario setup → Coastal drill. In scenario 1 select Petrel (Victor III), then in scenario 53 select Transit (Oberon). For the paired stills use a single graphics backend for both runs.
+
+```sh
+node --test atlantic-fleet.test.js regions.test.js
+SAILS=1 OUT=/tmp/sub-before node tools/atlantic-units.mjs --before
+SAILS=1 OUT=/tmp/sub-after PAIR=/tmp/sub-before node tools/atlantic-units.mjs
+node tools/atlas1987.mjs /tmp/sub-models
+node tools/check-atlas1987.mjs /tmp/sub-models
+npm run offline
+OUT=/tmp/sub-play node tools/atlantic-patrol.mjs
+```
+
 ## Kestrel utility launch
 
 Kestrel is a fictional 12.46 × 3.44 m naval launch for the 1987 Norwegian Sea study. The same hull, cabin and working deck appear as a standalone model and as part of Haldor. Both remain outside the roster. The hull has a raked stem, tapered transom, projecting rubber rail and a dark waterline. The cabin sits between the rising bow rail and an open well with paired slatted seats, a striped life ring and a locker. The roof carries the fictional number 12.
