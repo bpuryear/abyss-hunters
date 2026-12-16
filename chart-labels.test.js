@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {placeLabels} from './chart-labels.js'
+import {placeLabels,groupMarkers} from './chart-labels.js'
 
 const box=(x,y)=>({left:x-18,right:x+18,top:y-18,bottom:y+18})
 const overlaps=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top
@@ -108,5 +108,54 @@ test('a long name can stay on its own side when its normal gap misses the margin
     assert.ok(side<0?placed.right<x:placed.left>x)
     assert.ok(blocks.every(b=>!overlaps(placed,b)))
     assert.deepEqual(placeLabels([item],blocks,760,460),[placed])
+  }
+})
+
+test('a connected cluster shares one count and keeps the selected reading and each marker',()=>{
+  const mark=(id,x,priority=4)=>({x,y:170,priority,hit:{id,x,y:170},lines:[[id,'mono']]})
+  const a=mark('Selected',120,2),b=mark('Near',132),c=mark('Far',144)
+  const separate=mark('Separate',158)
+  const convoy=mark('Convoy',121)
+  convoy.hit.grouped=true
+  const hidden=mark('Off chart',-1),edge=mark('Edge',3)
+  const notes=groupMarkers([a,c,b,separate,convoy,hidden,edge],600,400,'sans')
+  assert.deepEqual(notes,[a,separate,convoy,hidden,edge])
+  assert.deepEqual(a.lines,[['3 names','sans'],['Selected','mono']])
+  assert.deepEqual(a.hit.ids,['Selected','Near','Far'])
+  for(const n of [a,b,c]){
+    assert.equal(n.hit.ids,a.hit.ids)
+    assert.equal(n.x,n.hit.x)
+    assert.equal(n.y,n.hit.y)
+  }
+  for(const n of [separate,convoy,hidden,edge])assert.equal(n.hit.ids,undefined)
+})
+
+test('a moving pair groups only during overlap and retains both original click locations',async t=>{
+  const {chart}=await import('./chart.js')
+  const {chartCanvas}=await import('./test-support/chart-canvas.js')
+  const {startEncounter}=await import('./planner.js')
+  const s=startEncounter(7,false,0,true,'ocean204-2','manual')
+  const vessel=s.contacts.find(v=>v.name==='Petrel')
+  const traffic=s.contacts.find(v=>v.role==='Traffic')
+  const canvas=chartCanvas(t)
+  canvas.closest=()=>true
+  const calls=[]
+  const map=chart(canvas,()=>assert.fail('group click steered'),(...args)=>calls.push(args))
+  map.adjust('reset',s)
+  const scale=(canvas.clientHeight-100)/26000
+  for(const dx of [-40,-11,0,11,40]){
+    traffic.x=vessel.x+dx/scale
+    traffic.y=vessel.y
+    map.draw(s,vessel.id,{points:[]})
+    const overlap=Math.abs(dx)<14
+    assert.equal(map.groups().length,overlap?1:0)
+    for(const v of [vessel,traffic]){
+      const e={pointerId:8,offsetX:canvas.clientWidth/2+v.x*scale,offsetY:canvas.clientHeight/2-(v.y-3000)*scale}
+      canvas.onpointerdown(e)
+      canvas.onpointerup(e)
+      const [id,,,ids]=calls.pop()
+      if(overlap)assert.deepEqual(ids,[vessel.id,traffic.id])
+      else assert.equal(id,v.id)
+    }
   }
 })

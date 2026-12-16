@@ -111,6 +111,31 @@ export function placeLabels(items,blocks,w,h){
   return placements
 }
 
+// Merge connected clusters of overlapping small symbols. Keep every original
+// hit at its public position so the player can click either the count or a mark.
+export function groupMarkers(notes,w,h,font){
+  const candidates=notes.filter(n=>n.hit?.id&&!n.hit.grouped&&n.x>=0&&n.x<w&&n.y>=0&&n.y<h)
+  const grouped=new Set()
+  for(const first of candidates){
+    if(grouped.has(first))continue
+    const cluster=[first]
+    for(const a of cluster)for(const b of candidates){
+      if(grouped.has(b)||cluster.includes(b))continue
+      if((a.x-b.x)**2+(a.y-b.y)**2<14**2)cluster.push(b)
+    }
+    if(cluster.length<2)continue
+    const ids=cluster.map(n=>n.hit.id)
+    for(const n of cluster){
+      n.hit.ids=ids
+      if(n!==first)grouped.add(n)
+    }
+    const lines=[[ids.length+' names',font]]
+    if(first.priority<=2)lines.push(...first.lines)
+    Object.assign(first,{lines,count:true,required:true,color:'#92e9cf'})
+  }
+  return grouped.size?notes.filter(n=>!grouped.has(n)):notes
+}
+
 export function paintLabels(c,items,blocks,w,h){
   c.save()
   c.textAlign='left'
@@ -121,6 +146,7 @@ export function paintLabels(c,items,blocks,w,h){
       item.width=Math.max(item.width,c.measureText(text).width)
     }
     item.height=item.lines.length*18+2
+    if(item.count){item.width+=16;item.height+=12}
   }
   const placed=placeLabels(items,blocks,w,h)
   for(const {item,endX,endY} of placed){
@@ -147,12 +173,22 @@ export function paintLabels(c,items,blocks,w,h){
   c.lineWidth=4
   for(const {item,left,right,cy,top} of placed){
     if(item.hit)Object.assign(item.hit,{l:left,r:right,ly:cy,hitHeight:Math.max(12,item.height/2)})
+    if(item.count){
+      c.save()
+      c.fillStyle='#091923'
+      c.fillRect(left,top,item.width,item.height)
+      c.lineWidth=1
+      c.strokeStyle=item.color
+      c.strokeRect(left+.5,top+.5,item.width-1,item.height-1)
+      c.restore()
+    }
     for(const [i,[text,font,color]] of item.lines.entries()){
       c.font=font
       c.fillStyle=color||item.color
-      const row=top+15+i*18
-      c.strokeText(text,left,row)
-      c.fillText(text,left,row)
+      const row=top+15+i*18+(item.count?6:0)
+      const x=left+(item.count?8:0)
+      c.strokeText(text,x,row)
+      c.fillText(text,x,row)
     }
   }
   c.restore()

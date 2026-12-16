@@ -1,0 +1,238 @@
+{
+  "baseline": true,
+  "browser": "156.0.8078.79",
+  "sha256": "a407fd5a95cbf4a3355bfa45cf160a16466779f9eb550133cdf0ee2a8d4491aa",
+  "method": "Click and drag the measured center of the grouped caption ink in CSS pixels. Inspect only visible Names rows.",
+  "runs": [
+    {
+      "width": 1280,
+      "scale": 100,
+      "dpr": 1,
+      "start": {
+        "labels": [
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo"
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way"
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back"
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR"
+          }
+        ],
+        "ranges": [],
+        "focus": "map",
+        "ring": true,
+        "desk": null,
+        "rows": [],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "zoom": {
+        "labels": [
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo"
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way"
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back"
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR"
+          }
+        ],
+        "ranges": [],
+        "focus": "map",
+        "ring": true,
+        "desk": null,
+        "rows": [],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      }
+    },
+    {
+      "width": 1152,
+      "scale": 120,
+      "dpr": 2,
+      "start": {
+        "labels": [
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo"
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way"
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back"
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR"
+          }
+        ],
+        "ranges": [],
+        "focus": "map",
+        "ring": true,
+        "desk": null,
+        "rows": [],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      },
+      "zoom": {
+        "labels": [
+          {
+            "name": "FJORD",
+            "text": "FJORD · Solo"
+          },
+          {
+            "name": "BERGEN",
+            "text": "BERGEN · Under way"
+          },
+          {
+            "name": "PUFFIN",
+            "text": "PUFFIN · Holding back"
+          },
+          {
+            "name": "PETREL",
+            "text": "PETREL ◆"
+          },
+          {
+            "name": "KELDA",
+            "text": "KELDA"
+          },
+          {
+            "name": "SKELD",
+            "text": "SKELD"
+          },
+          {
+            "name": "TERN",
+            "text": "TERN"
+          },
+          {
+            "name": "ROYAL VIKING STAR",
+            "text": "ROYAL VIKING STAR"
+          }
+        ],
+        "ranges": [],
+        "focus": "map",
+        "ring": true,
+        "desk": null,
+        "rows": [],
+        "controls": {
+          "clock": "03:24",
+          "rate": "1",
+          "paused": true,
+          "orders": [
+            36,
+            0,
+            38
+          ],
+          "modal": false
+        }
+      }
+    }
+  ],
+  "losses": [
+    {
+      "width": 1280,
+      "reason": "No 2 names caption after Minus twice"
+    },
+    {
+      "width": 1152,
+      "reason": "No 2 names caption after Minus twice"
+    }
+  ],
+  "errors": [],
+  "passed": false
+}

@@ -113,3 +113,18 @@ The linked totals retain the West Star frame numbers. The commands also generate
 The original fixture keeps West Star fixed while Kite 7 and Grey Tern cross. Add `--drift` to both benchmark commands to move West Star from (282, 236) to (302, 246) over the same interval. Against the [matching moving baseline](evidence/leader-edges/moving-before.json), [West Star intersections](evidence/leader-edges/moving-after.json) fell from 124 to nine, all with Grey Tern. West Star no longer switched sides. Marsh Light still switched once in each 150% run, and Grey Tern switched once with five messages at 100%. The moving check compares jumps and flips with its own baseline. It also checks that West Star never flips or crosses Marsh Light. The one-intersection limit from the fixed West Star fixture would fail on this path.
 
 The standalone build `a407fd5a95cbf4a3355bfa45cf160a16466779f9eb550133cdf0ee2a8d4491aa` passed `node tools/selected-range.mjs` at both sizes and `node tools/overlay-chart.mjs` at four display settings. These replays cover real chart clicks and repositioning near an open station. They use different vessels from the synthetic crossing.
+
+## Choosing overlapping markers
+
+For [#102](https://github.com/bpuryear/abyss-hunters/issues/102), resume at 03:24 and zoom out twice. Compare [the previous view](evidence/chart-groups/before.jpg) with [the count](evidence/chart-groups/1152-zoom.jpg). Click the count to [choose between two reports](evidence/chart-groups/1152-names.jpg), or focus the map and press Enter for [group shortcuts and the full roster](evidence/chart-groups/1152-shortcuts.jpg). Use the arrows and Enter to [pick a row](evidence/chart-groups/1152-traffic.jpg). Escape or a click on water returns focus to the chart. Dragging the count pans.
+
+The full patrol chart groups connected small markers whose centers are less than 14 CSS pixels apart. This keeps individual names at the starting zoom in this replay. The count costs some detail at a glance, including Fjord’s Solo status. The chooser keeps the membership from opening time while filtering expired contacts. Crowded captions with separated markers still use the full roster. Measurement, planning, paired and physical views keep their existing labels.
+
+Run after building each offline file with `npm run build && npm run offline`. Save the ade88cc file separately before building the candidate.
+
+```sh
+BUILD=/tmp/groups-before.html OUT=/tmp/groups-old node tools/chart-groups.mjs --baseline
+OUT=/tmp/groups-final node tools/chart-groups.mjs
+```
+
+[Baseline](evidence/chart-groups/before.json) lacked a count. [Candidate](evidence/chart-groups/after.json) passed both 1280 at 100% and 1152 at 120% in Chromium. Independent play exposed a water click passing through to the helm. After the input fix, [12 independent dismissals](evidence/chart-groups/independent.json) across both widths, paused and running, kept 036/0/38 and returned focus to the chart. The separate roster replay covered Petrel expiring at 04:12 in the full list. Expiry of a member inside an open pair and unaided player discovery remain unverified.
