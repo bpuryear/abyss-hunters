@@ -54,7 +54,7 @@ try{
     return capture
   }
   if(await p.isVisible('#newPatrol')){
-    await click('#newPatrol')
+    if(!await p.isVisible('#training'))await click('#newPatrol')
     await click('#training')
   }else await click('[data-act=planner]')
   await shot('planner')

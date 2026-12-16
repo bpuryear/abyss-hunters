@@ -1,3 +1,4 @@
+import {advanceCareer} from './captain-watch.js'
 import {moveCargo} from './cargo.js'
 import {advanceFerry} from './ferry.js'
 import {unlocked} from './withdrawal.js'
@@ -207,7 +208,10 @@ export function runTheatre(s,report,finish,random){
     }
   }
   // Honor a result on the last second. Expiry does not issue helm orders.
-  if(b.patrol204&&s.time===b.assignmentDue&&!unlocked(b)){
+  if(b.career){
+    const notice=advanceCareer(s)
+    if(notice)log(s,report,notice)
+  }else if(b.patrol204&&s.time===b.assignmentDue&&!unlocked(b)){
     b.expiredAt=s.time
     log(s,report,'Assignment expired. Return via either exit or continue patrol.')
   }
@@ -215,6 +219,12 @@ export function runTheatre(s,report,finish,random){
   const contested=s.single&&escortAt(s,b.traffic.diverted?'alternate':'main')
   b.plan.seconds=unlocked(b)&&!contested&&!blocked(s)&&Math.hypot(g.x-s.x,g.y-s.y)<=g.radius?b.plan.seconds+1:0
   s.progress=unlocked(b) ? .5+.5*b.plan.seconds/g.hold : 0
+  if(b.career){
+    if(b.plan.seconds===g.hold)return finish(s,'win','Sable returned via '+g.name+'.')
+    // Keep a finite planning horizon without turning it into a loss.
+    if(s.time>=s.deadline-3600)s.deadline+=86400
+    return
+  }
   if(b.plan.seconds===g.hold&&b.expiredAt!=null){
     b.returned=true
     return finish(s,'loss','Sable cleared '+g.name+'. Assignment missed.')

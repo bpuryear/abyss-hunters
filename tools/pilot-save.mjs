@@ -44,7 +44,7 @@ async function check(seed,action,viewport,scale){
     assert.deepEqual(info.orders,[Math.round(state.targetHeading),state.targetSpeed,state.targetDepth])
   }
   await p.goto(url)
-  await p.click('#newPatrol')
+  if(baseline&&!await p.isVisible('#training'))await p.click('#newPatrol')
   await p.click('#training')
   await act('dispatchDrill')
   await act('pilotDesk')

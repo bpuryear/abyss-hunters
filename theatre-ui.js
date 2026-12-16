@@ -1,3 +1,4 @@
+import {careerTask} from './captain-watch.js'
 import {inside as insideExit} from './battle.js'
 import {watchView} from './watch-view.js'
 import {holdClock} from './hold-clock.js'
@@ -143,7 +144,7 @@ export function renderUnits(s,focusId,$,act,showSidebar=true){
 function updateUnitList(s,focusId,$,act,selected){
   const b=s.battle
   $('progress').hidden=true
-  $('count').textContent=b.expiredAt?'Free patrol':unlocked(b)?'Return ordered':b.rival+' assigned'
+  $('count').textContent=b.career?'Public reports':b.expiredAt?'Free patrol':unlocked(b)?'Return ordered':b.rival+' assigned'
   const box=$('unitList')
   let keepVisible
   if(box.children.length!==s.contacts.length||s.contacts.some((v,i)=>box.children[i].dataset.unit!==v.id)){
@@ -252,6 +253,7 @@ export function openingOrders(s){
 // Keep the same priorities in the chart, folded strip and exterior.
 // A deadline warning or a locked exit takes precedence over routine text.
 export function patrolOrders(s){
+  if(s.battle.career)return careerTask(s).task
   if(s.battle.expiredAt)return 'Optional return · '+withdrawal(s)
   if(s.battle.patrol204&&!unlocked(s.battle)){
     const task=roster[s.battle.index].task+' by '+clock(s.battle.assignmentDue)

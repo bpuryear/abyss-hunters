@@ -1,3 +1,4 @@
+import {startCareerPatrol} from './captain-patrol.js'
 import {crossingHull} from './naval-register.js'
 import {bookingDue} from './permit104.js'
 // Single battle uses a bounded, deterministic clock. Store player inputs only.
@@ -100,7 +101,7 @@ function checksum(text){
   return n>>>0
 }
 
-export function decodeBattle(raw){
+export function decodeBattle(raw,mission){
   if(typeof raw!=='string'||raw.length>maxBytes)return null
   try{
     const packet=JSON.parse(raw)
@@ -127,10 +128,12 @@ export function decodeBattle(raw){
         !Number.isInteger(code)||code<0||code>=2*watches.length))return null
     if(['slot','exchange'].includes(brief)&&(code%2||helm==='manual'))return null
     const patrol=version>=47
-    if(patrol&&(!automatic||helm!=='manual'||time>=7200))return null
+    if(mission!==undefined){
+      if(!['ferry','free'].includes(mission)||storedVersion!==103||seed!==7||code!==0||helm!=='manual'||time>=86400)return null
+    }else if(patrol&&(!automatic||helm!=='manual'||time>=7200))return null
     const ordinary=version>=20
     if(ordinary&&isWatch(seed))return null
-    const state=startEncounter(seed,!!(code%2),Math.floor(code/2),planned,offshore,helm)
+    const state=mission?startCareerPatrol(mission):startEncounter(seed,!!(code%2),Math.floor(code/2),planned,offshore,helm)
     if(patrol&&state.battle.patrol204!==true)return null
     if(version>=51&&state.battle.convoy?.shuttle207!==true)return null
     if(automatic){
@@ -257,7 +260,7 @@ function checkpoint(raw,summary){
 export function encodeBattle(s,inputs){
   if(!s.single||s.result)throw Error('No ongoing single battle')
   const raw=packetFor(s,s.time,inputs)
-  const replay=verified?.raw===raw?verified:decodeBattle(raw)
+  const replay=s.battle.career?decodeBattle(raw,s.battle.career.mission):verified?.raw===raw?verified:decodeBattle(raw)
   // A cinematic banner expires on its own and is not part of the simulation.
   const live={...s}
   delete live.followNotice
@@ -308,6 +311,7 @@ export function loadBattle(storage){
 }
 
 export function saveBattle(s,inputs,expected,storage){
+  if(s?.battle?.career)return false
   try{
     storage??=globalThis.localStorage
     const raw=encodeBattle(s,inputs)
@@ -342,7 +346,7 @@ function tabFingerprint(s){
   return checksum(JSON.stringify(live))
 }
 export function checkpointTab(s,inputs,storage,{manualJournal,pending}={}){
-  if(!s?.single||!s.battle?.patrol204||s.result||inputs.length>maxInputs)return false
+  if(!s?.single||s.battle?.career||!s.battle?.patrol204||s.result||inputs.length>maxInputs)return false
   try{
     storage??=globalThis.sessionStorage
     const raw=packetFor(s,s.time,inputs)

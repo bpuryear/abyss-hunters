@@ -48,7 +48,7 @@ async function check(seed,action){
     assert.deepEqual(info.orders,[Math.round(state.targetHeading),state.targetSpeed,state.targetDepth])
   }
   await p.goto(url)
-  await p.click('#newPatrol')
+  if(baseline&&!await p.isVisible('#training'))await p.click('#newPatrol')
   await p.click('#training')
   await act('dispatchDrill')
   await p.click('[data-seed="'+seed+'"]')

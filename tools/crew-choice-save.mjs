@@ -27,7 +27,7 @@ try{
         offer:q('#crewCall button').checkVisibility(),job:q('#crewCall').checkVisibility()?q('#crewTask').innerText:null}
     })
     await p.goto(url)
-    await p.click('#newPatrol')
+    if(!await p.isVisible('#training'))await p.click('#newPatrol')
     await p.click('#training')
     await click('crewDrill')
     await p.waitForSelector('#damageSheet[data-ready=true]')
