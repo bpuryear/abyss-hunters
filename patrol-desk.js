@@ -59,7 +59,7 @@ export function mountDesk(game,$,act){
     if(button===act('rate')){
       e.stopPropagation()
       open('Time',button)
-    }else if(button?.matches('[data-rate],[data-act=nextEvent],[data-act=measure],#toggleAhead')){
+    }else if(button?.matches('[data-rate],[data-act=nextEvent],[data-act=measure],[data-act=clearMeasure],#toggleAhead')){
       close()
     }else if(!desk.hidden&&!e.composedPath().includes(desk)&&button!==stations&&button!==task)close(false)
   })

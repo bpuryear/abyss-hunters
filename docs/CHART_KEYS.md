@@ -29,4 +29,34 @@ OUT=/tmp/overlay node tools/overlay-chart.mjs
 npm test
 ```
 
-Use BUILD with a 41c4fe3 standalone and --baseline on the chart replay to record the old behavior. The reference skips the additional Watch and desk cases. The production and offline builds passed with the existing Vite chunk size warning. All 1,322 automated tests passed. All [six live helm cases](evidence/chart-keys/helm.json) passed. The [four checkpoint routes](evidence/chart-keys/checkpoints.json) passed, and the four pointer replays still opened Puffin after panning with Stations open. These checks cover viewport navigation. Keyboard measurement, grouped chart names, assistive technology output and target Mac performance remain open.
+Use BUILD with a 41c4fe3 standalone and --baseline on the chart replay to record the old behavior. The reference skips the additional Watch and desk cases. The production and offline builds passed with the existing Vite chunk size warning. All 1,322 automated tests passed. All [six live helm cases](evidence/chart-keys/helm.json) passed. The [four checkpoint routes](evidence/chart-keys/checkpoints.json) passed, and the four pointer replays still opened Puffin after panning with Stations open. These checks cover viewport navigation. At that revision, keyboard measurement, grouped chart names, assistive technology output and target Mac performance remained open.
+
+## Measuring from the keyboard
+
+In the [reference build](evidence/chart-keys/ruler-before.json) at 9125c0a, choosing Measure left focus on Stations. Pressing Enter [reopened the desk](evidence/chart-keys/ruler-before.jpg) and placed no mark. The [revised replay](evidence/chart-keys/ruler-after.json) uses the same paused 03:24 journal at both sizes above.
+
+Choose **Stations → Chart tools → Measure**. The chart takes focus and four violet ticks mark its center. Press Enter for A, pan with the arrows and press Enter for B. Shift reduces the step from 80 to 8 CSS pixels. A click still marks the pointer location. Enter always uses the center, even when the mouse has moved. Escape closes an open station first. On the chart it ends measurement, keeping the last completed line. Clear removes that line.
+
+[Preview after Right](evidence/chart-keys/ruler-preview.jpg) · [Completed line after Escape](evidence/chart-keys/ruler-done.jpg)
+
+| 03:24 replay | Visible reading |
+| --- | ---: |
+| Right from A | 3.35 km |
+| Shift+Left | 3.02 km |
+| Shift+Right then move the pointer 120 px right of center | 8.39 km |
+| Enter held through a repeat, then Escape | 3.35 km |
+| Two clicks 80 px apart | 3.35 km |
+
+The [browser probe](../tools/ruler-keys.mjs) checks the canvas text and chart description at preview, commit and finish. It also checks the unchanged clock, pause, rate, orders and saved journal. The unit test covers an obscured center, pointer capture, duplicate points, fine movement and zoom. A chart description does not establish what a screen reader announces. Live player testing and grouped names remain open under #102.
+
+```sh
+npm run build && npm run offline
+OUT=/tmp/ruler-final node tools/ruler-keys.mjs
+BUILD=/tmp/ruler-before.html OUT=/tmp/ruler-base node tools/ruler-keys.mjs --baseline
+```
+
+Use the offline file built from 9125c0a for the baseline. Its report intentionally records the failed checks.
+
+Opening Stations during a replacement and pressing Escape preserved A. Tabbing back to the chart restored a 335 m preview. Two V presses discarded the unfinished replacement and recovered the previous 3.35 km line. Clear left visible keyboard focus on the map.
+
+Independent visual review found the preview and completed line hard to distinguish. The hint changes to “Measure again” and the dash pattern lengthens. After Escape, Clear is inside Chart tools. The small ruler type and “steady speed” estimate while drifting at zero ordered speed also need player review.

@@ -39,3 +39,50 @@ test('measurement intercepts ship clicks, ignores drags and cannot steer on rele
   canvas.onpointerup(center)
   assert.equal(selection,member.id)
 })
+
+test('Enter marks the visible center, releases pending clicks and keeps fine pan proportional',t=>{
+  const canvas=chartCanvas(t)
+  const s=startEncounter(1987,false,0,true,'ocean172-2','manual')
+  const tool=measureTool()
+  tool.start()
+  let cursor,released
+  const blocks=[{left:470,right:510,top:240,bottom:270}]
+  const measure={
+    active:true,
+    get label(){return tool.label},
+    get picking(){return tool.points.length===1},
+    place(point){tool.place(point);paint()},
+    display(local,preview){cursor=preview;return local?tool.points:null}
+  }
+  const map=chart(canvas,assert.fail,assert.fail,undefined,undefined,null,null,measure,null,()=>blocks)
+  const paint=()=>map.draw(s,null,{points:[]})
+  map.adjust('reset',s)
+  paint()
+  assert.ok(map.navigate('Enter'))
+  assert.equal(tool.points.length,0)
+  blocks.pop()
+  canvas.hasPointerCapture=()=>true
+  canvas.releasePointerCapture=id=>released=id
+  const pending={pointerId:4,offsetX:630,offsetY:220}
+  canvas.onpointerdown(pending)
+  map.navigate('Enter')
+  canvas.onpointerup(pending)
+  assert.equal(released,4)
+  const [a]=tool.points
+  map.navigate('Enter')
+  assert.equal(tool.points.length,1)
+  map.navigate('ArrowRight',true)
+  const fine=cursor.x-a.x
+  assert.ok(fine>0)
+  map.navigate('ArrowRight')
+  assert.ok(Math.abs(cursor.x-a.x-11*fine)<1e-6)
+  assert.equal(tool.completed.length,0)
+  const b=cursor
+  map.navigate('+')
+  assert.deepEqual(cursor,b)
+  map.navigate('Enter')
+  map.navigate('ArrowUp')
+  assert.deepEqual(tool.completed,[a,b])
+  measure.active=false
+  assert.equal(map.navigate('Enter'),false)
+})

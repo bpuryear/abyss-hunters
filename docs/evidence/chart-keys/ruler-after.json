@@ -1,0 +1,1081 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "2bcadd54bde58997f3179f3267ba4aad47e7d20a5043c7844e88439a0fb06c40",
+  "method": "Observe Sable’s drawn 15 px ring and ruler marks. Compare Enter, Right, Enter against two pointer clicks 80 px apart. Positions are CSS pixels relative to the map, not backing pixels.",
+  "runs": [
+    {
+      "width": 1280,
+      "scale": 100,
+      "dpr": 1,
+      "stages": {
+        "start": {
+          "focus": "map",
+          "ring": true,
+          "labels": [],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom. Enter marks the center. Shift and arrows pan in smaller steps. Escape finishes. Choose start",
+          "length": "Choose start",
+          "active": true,
+          "clear": false,
+          "desk": false,
+          "center": [
+            640,
+            360
+          ],
+          "sable": [
+            640.8131103515625,
+            428.46282958984375
+          ],
+          "width": "53.7 km wide",
+          "marks": {},
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "first": {
+          "focus": "map",
+          "ring": true,
+          "labels": [
+            "A"
+          ],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom. Enter marks the center. Shift and arrows pan in smaller steps. Escape finishes. Choose end",
+          "length": "Choose end",
+          "active": true,
+          "clear": true,
+          "desk": false,
+          "center": [
+            640,
+            360
+          ],
+          "sable": [
+            640.8131103515625,
+            428.46282958984375
+          ],
+          "width": "53.7 km wide",
+          "marks": {
+            "A": [
+              640,
+              360
+            ]
+          },
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "preview": {
+          "focus": "map",
+          "ring": true,
+          "labels": [
+            "A",
+            "B",
+            "3.35 km · ≈ 1h 56m at steady speed"
+          ],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom. Enter marks the center. Shift and arrows pan in smaller steps. Escape finishes. 3.35 km",
+          "length": "3.35 km",
+          "active": true,
+          "clear": true,
+          "desk": false,
+          "center": [
+            640,
+            360
+          ],
+          "sable": [
+            560.8131103515625,
+            428.46282958984375
+          ],
+          "width": "53.7 km wide",
+          "marks": {
+            "A": [
+              560,
+              360
+            ],
+            "B": [
+              640,
+              360
+            ]
+          },
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "fine": {
+          "focus": "map",
+          "ring": true,
+          "labels": [
+            "A",
+            "B",
+            "3.02 km · ≈ 1h 45m at steady speed"
+          ],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom. Enter marks the center. Shift and arrows pan in smaller steps. Escape finishes. 3.02 km",
+          "length": "3.02 km",
+          "active": true,
+          "clear": true,
+          "desk": false,
+          "center": [
+            640,
+            360
+          ],
+          "sable": [
+            568.8131103515625,
+            428.46282958984375
+          ],
+          "width": "53.7 km wide",
+          "marks": {
+            "A": [
+              568,
+              360
+            ],
+            "B": [
+              640,
+              360
+            ]
+          },
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "mousePreview": {
+          "focus": "map",
+          "ring": true,
+          "labels": [
+            "A",
+            "B",
+            "8.39 km · ≈ 4h 51m at steady speed"
+          ],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom. Enter marks the center. Shift and arrows pan in smaller steps. Escape finishes. 8.39 km",
+          "length": "8.39 km",
+          "active": true,
+          "clear": true,
+          "desk": false,
+          "center": [
+            640,
+            360
+          ],
+          "sable": [
+            560.8131103515625,
+            428.46282958984375
+          ],
+          "width": "53.7 km wide",
+          "marks": {
+            "A": [
+              560,
+              360
+            ],
+            "B": [
+              760,
+              360
+            ]
+          },
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "fixed": {
+          "focus": "map",
+          "ring": true,
+          "labels": [
+            "A",
+            "B",
+            "3.35 km · ≈ 1h 56m at steady speed"
+          ],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom. Enter marks the center. Shift and arrows pan in smaller steps. Escape finishes. 3.35 km",
+          "length": "3.35 km",
+          "active": true,
+          "clear": true,
+          "desk": false,
+          "center": [
+            640,
+            360
+          ],
+          "sable": [
+            560.8131103515625,
+            428.46282958984375
+          ],
+          "width": "53.7 km wide",
+          "marks": {
+            "A": [
+              560,
+              360
+            ],
+            "B": [
+              640,
+              360
+            ]
+          },
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "done": {
+          "focus": "map",
+          "ring": true,
+          "labels": [
+            "3.35 km · ≈ 1h 56m at steady speed"
+          ],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom. 3.35 km",
+          "length": "3.35 km",
+          "active": false,
+          "clear": true,
+          "desk": false,
+          "center": [
+            640,
+            360
+          ],
+          "sable": [
+            560.8131103515625,
+            428.46282958984375
+          ],
+          "width": "53.7 km wide",
+          "marks": {},
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "replacement": {
+          "focus": "map",
+          "ring": true,
+          "labels": [
+            "A"
+          ],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom. Enter marks the center. Shift and arrows pan in smaller steps. Escape finishes. Choose end",
+          "length": "Choose end",
+          "active": true,
+          "clear": true,
+          "desk": false,
+          "center": [
+            640,
+            360
+          ],
+          "sable": [
+            560.8131103515625,
+            428.46282958984375
+          ],
+          "width": "53.7 km wide",
+          "marks": {
+            "A": [
+              640,
+              360
+            ]
+          },
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "cancel": {
+          "focus": "map",
+          "ring": true,
+          "labels": [
+            "3.35 km · ≈ 1h 56m at steady speed"
+          ],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom. 3.35 km",
+          "length": "3.35 km",
+          "active": false,
+          "clear": true,
+          "desk": false,
+          "center": [
+            640,
+            360
+          ],
+          "sable": [
+            560.8131103515625,
+            428.46282958984375
+          ],
+          "width": "53.7 km wide",
+          "marks": {},
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "deskClosed": {
+          "focus": "stationsToggle",
+          "ring": true,
+          "labels": [
+            "A"
+          ],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom. Enter marks the center. Shift and arrows pan in smaller steps. Escape finishes. Choose end",
+          "length": "Choose end",
+          "active": true,
+          "clear": true,
+          "desk": false,
+          "center": [
+            640,
+            360
+          ],
+          "sable": [
+            560.8131103515625,
+            420.46282958984375
+          ],
+          "width": "53.7 km wide",
+          "marks": {
+            "A": [
+              640,
+              352
+            ]
+          },
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "resumed": {
+          "focus": "map",
+          "ring": true,
+          "labels": [
+            "A",
+            "B",
+            "335 m · ≈ 11m 41s at steady speed"
+          ],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom. Enter marks the center. Shift and arrows pan in smaller steps. Escape finishes. 335 m",
+          "length": "335 m",
+          "active": true,
+          "clear": true,
+          "desk": false,
+          "center": [
+            640,
+            360
+          ],
+          "sable": [
+            560.8131103515625,
+            420.46282958984375
+          ],
+          "width": "53.7 km wide",
+          "marks": {
+            "A": [
+              640,
+              352
+            ],
+            "B": [
+              640,
+              360
+            ]
+          },
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "back": {
+          "focus": "map",
+          "ring": true,
+          "labels": [
+            "3.35 km · ≈ 1h 56m at steady speed"
+          ],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom. 3.35 km",
+          "length": "3.35 km",
+          "active": false,
+          "clear": true,
+          "desk": false,
+          "center": [
+            640,
+            360
+          ],
+          "sable": [
+            560.8131103515625,
+            420.46282958984375
+          ],
+          "width": "53.7 km wide",
+          "marks": {},
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "clear": {
+          "focus": "map",
+          "ring": true,
+          "labels": [],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom.",
+          "length": "",
+          "active": false,
+          "clear": false,
+          "desk": false,
+          "center": [
+            640,
+            360
+          ],
+          "sable": [
+            560.8131103515625,
+            420.46282958984375
+          ],
+          "width": "53.7 km wide",
+          "marks": {},
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "pointer": {
+          "focus": "map",
+          "ring": true,
+          "labels": [
+            "3.35 km · ≈ 1h 56m at steady speed"
+          ],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom. 3.35 km",
+          "length": "3.35 km",
+          "active": false,
+          "clear": true,
+          "desk": false,
+          "center": [
+            640,
+            360
+          ],
+          "sable": [
+            560.8131103515625,
+            420.46282958984375
+          ],
+          "width": "53.7 km wide",
+          "marks": {},
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        }
+      }
+    },
+    {
+      "width": 1152,
+      "scale": 120,
+      "dpr": 2,
+      "stages": {
+        "start": {
+          "focus": "map",
+          "ring": true,
+          "labels": [],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom. Enter marks the center. Shift and arrows pan in smaller steps. Escape finishes. Choose start",
+          "length": "Choose start",
+          "active": true,
+          "clear": false,
+          "desk": false,
+          "center": [
+            576,
+            360
+          ],
+          "sable": [
+            576.8131103515625,
+            428.46282958984375
+          ],
+          "width": "48.3 km wide",
+          "marks": {},
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "first": {
+          "focus": "map",
+          "ring": true,
+          "labels": [
+            "A"
+          ],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom. Enter marks the center. Shift and arrows pan in smaller steps. Escape finishes. Choose end",
+          "length": "Choose end",
+          "active": true,
+          "clear": true,
+          "desk": false,
+          "center": [
+            576,
+            360
+          ],
+          "sable": [
+            576.8131103515625,
+            428.46282958984375
+          ],
+          "width": "48.3 km wide",
+          "marks": {
+            "A": [
+              576,
+              360
+            ]
+          },
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "preview": {
+          "focus": "map",
+          "ring": true,
+          "labels": [
+            "A",
+            "B",
+            "3.35 km · ≈ 1h 56m at steady speed"
+          ],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom. Enter marks the center. Shift and arrows pan in smaller steps. Escape finishes. 3.35 km",
+          "length": "3.35 km",
+          "active": true,
+          "clear": true,
+          "desk": false,
+          "center": [
+            576,
+            360
+          ],
+          "sable": [
+            496.8131408691406,
+            428.46282958984375
+          ],
+          "width": "48.3 km wide",
+          "marks": {
+            "A": [
+              496,
+              360
+            ],
+            "B": [
+              576,
+              360
+            ]
+          },
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "fine": {
+          "focus": "map",
+          "ring": true,
+          "labels": [
+            "A",
+            "B",
+            "3.02 km · ≈ 1h 45m at steady speed"
+          ],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom. Enter marks the center. Shift and arrows pan in smaller steps. Escape finishes. 3.02 km",
+          "length": "3.02 km",
+          "active": true,
+          "clear": true,
+          "desk": false,
+          "center": [
+            576,
+            360
+          ],
+          "sable": [
+            504.8131408691406,
+            428.46282958984375
+          ],
+          "width": "48.3 km wide",
+          "marks": {
+            "A": [
+              504,
+              360
+            ],
+            "B": [
+              576,
+              360
+            ]
+          },
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "mousePreview": {
+          "focus": "map",
+          "ring": true,
+          "labels": [
+            "A",
+            "B",
+            "8.39 km · ≈ 4h 51m at steady speed"
+          ],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom. Enter marks the center. Shift and arrows pan in smaller steps. Escape finishes. 8.39 km",
+          "length": "8.39 km",
+          "active": true,
+          "clear": true,
+          "desk": false,
+          "center": [
+            576,
+            360
+          ],
+          "sable": [
+            496.8131408691406,
+            428.46282958984375
+          ],
+          "width": "48.3 km wide",
+          "marks": {
+            "A": [
+              496,
+              360
+            ],
+            "B": [
+              696,
+              360
+            ]
+          },
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "fixed": {
+          "focus": "map",
+          "ring": true,
+          "labels": [
+            "A",
+            "B",
+            "3.35 km · ≈ 1h 56m at steady speed"
+          ],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom. Enter marks the center. Shift and arrows pan in smaller steps. Escape finishes. 3.35 km",
+          "length": "3.35 km",
+          "active": true,
+          "clear": true,
+          "desk": false,
+          "center": [
+            576,
+            360
+          ],
+          "sable": [
+            496.8131408691406,
+            428.46282958984375
+          ],
+          "width": "48.3 km wide",
+          "marks": {
+            "A": [
+              496,
+              360
+            ],
+            "B": [
+              576,
+              360
+            ]
+          },
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "done": {
+          "focus": "map",
+          "ring": true,
+          "labels": [
+            "3.35 km · ≈ 1h 56m at steady speed"
+          ],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom. 3.35 km",
+          "length": "3.35 km",
+          "active": false,
+          "clear": true,
+          "desk": false,
+          "center": [
+            576,
+            360
+          ],
+          "sable": [
+            496.8131408691406,
+            428.46282958984375
+          ],
+          "width": "48.3 km wide",
+          "marks": {},
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "replacement": {
+          "focus": "map",
+          "ring": true,
+          "labels": [
+            "A"
+          ],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom. Enter marks the center. Shift and arrows pan in smaller steps. Escape finishes. Choose end",
+          "length": "Choose end",
+          "active": true,
+          "clear": true,
+          "desk": false,
+          "center": [
+            576,
+            360
+          ],
+          "sable": [
+            496.8131408691406,
+            428.46282958984375
+          ],
+          "width": "48.3 km wide",
+          "marks": {
+            "A": [
+              576,
+              360
+            ]
+          },
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "cancel": {
+          "focus": "map",
+          "ring": true,
+          "labels": [
+            "3.35 km · ≈ 1h 56m at steady speed"
+          ],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom. 3.35 km",
+          "length": "3.35 km",
+          "active": false,
+          "clear": true,
+          "desk": false,
+          "center": [
+            576,
+            360
+          ],
+          "sable": [
+            496.8131408691406,
+            428.46282958984375
+          ],
+          "width": "48.3 km wide",
+          "marks": {},
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "deskClosed": {
+          "focus": "stationsToggle",
+          "ring": true,
+          "labels": [
+            "A"
+          ],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom. Enter marks the center. Shift and arrows pan in smaller steps. Escape finishes. Choose end",
+          "length": "Choose end",
+          "active": true,
+          "clear": true,
+          "desk": false,
+          "center": [
+            576,
+            360
+          ],
+          "sable": [
+            496.8131408691406,
+            420.46282958984375
+          ],
+          "width": "48.3 km wide",
+          "marks": {
+            "A": [
+              576,
+              352
+            ]
+          },
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "resumed": {
+          "focus": "map",
+          "ring": true,
+          "labels": [
+            "A",
+            "B",
+            "335 m · ≈ 11m 41s at steady speed"
+          ],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom. Enter marks the center. Shift and arrows pan in smaller steps. Escape finishes. 335 m",
+          "length": "335 m",
+          "active": true,
+          "clear": true,
+          "desk": false,
+          "center": [
+            576,
+            360
+          ],
+          "sable": [
+            496.8131408691406,
+            420.46282958984375
+          ],
+          "width": "48.3 km wide",
+          "marks": {
+            "A": [
+              576,
+              352
+            ],
+            "B": [
+              576,
+              360
+            ]
+          },
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "back": {
+          "focus": "map",
+          "ring": true,
+          "labels": [
+            "3.35 km · ≈ 1h 56m at steady speed"
+          ],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom. 3.35 km",
+          "length": "3.35 km",
+          "active": false,
+          "clear": true,
+          "desk": false,
+          "center": [
+            576,
+            360
+          ],
+          "sable": [
+            496.8131408691406,
+            420.46282958984375
+          ],
+          "width": "48.3 km wide",
+          "marks": {},
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "clear": {
+          "focus": "map",
+          "ring": true,
+          "labels": [],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom.",
+          "length": "",
+          "active": false,
+          "clear": false,
+          "desk": false,
+          "center": [
+            576,
+            360
+          ],
+          "sable": [
+            496.8131408691406,
+            420.46282958984375
+          ],
+          "width": "48.3 km wide",
+          "marks": {},
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "pointer": {
+          "focus": "map",
+          "ring": true,
+          "labels": [
+            "3.35 km · ≈ 1h 56m at steady speed"
+          ],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom. 3.35 km",
+          "length": "3.35 km",
+          "active": false,
+          "clear": true,
+          "desk": false,
+          "center": [
+            576,
+            360
+          ],
+          "sable": [
+            496.8131408691406,
+            420.46282958984375
+          ],
+          "width": "48.3 km wide",
+          "marks": {},
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "passed": true
+}

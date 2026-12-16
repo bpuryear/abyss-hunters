@@ -34,7 +34,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
   const captionSlots=new WeakMap()
   const c=canvas.getContext('2d')
   let zoom=1,follow=false,focus={x:4100,y:2900},scale,w,h,drag
-  let repaint,hover,rulerCursor,previewFrame,historical=false,overview=false
+  let repaint,hover,rulerCursor,centerRuler=false,previewFrame,historical=false,overview=false
   let bluewater=false,smallInset=false,savedChart,tracked
   function cancelDrag(){
     if(!drag)return
@@ -88,8 +88,9 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     focus=bluewater?{x:0,y:3000}:{x:180,y:460}
   }
   const world=({x,y})=>({x:focus.x+(x-w/2)/scale,y:focus.y-(y-h/2)/scale})
-  function preview(point,cursor){
-    if(!point&&!hover&&!cursor&&!rulerCursor)return
+  function preview(point,cursor,center=false){
+    if(!point&&!hover&&!cursor&&!rulerCursor&&centerRuler===center)return
+    centerRuler=center
     rulerCursor=cursor
     hover=point
     previewFrame??=requestAnimationFrame(()=>{
@@ -144,10 +145,23 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     follow=false
     focus={x:start.x-dx/scale,y:start.y+dy/scale}
   }
-  function navigate(key){
+  canvas.onfocus=()=>{
+    if(measure?.active&&canvas.matches(':focus-visible'))preview(null,null,true)
+  }
+  canvas.onblur=()=>{if(centerRuler)preview()}
+  function navigate(key,fine=false){
     if(!repaint||!(scale>0)||savedChart||canvas.hidden)return false
-    const dx=key==='ArrowLeft'?80:key==='ArrowRight'?-80:0
-    const dy=key==='ArrowUp'?80:key==='ArrowDown'?-80:0
+    if(key==='Enter'&&measure?.active&&!overview){
+      cancelDrag()
+      if(covered(readBlocks(),w/2,h/2))return true
+      centerRuler=true
+      rulerCursor=null
+      measure.place({...focus})
+      return true
+    }
+    const step=fine&&measure?.active?8:80
+    const dx=key==='ArrowLeft'?step:key==='ArrowRight'?-step:0
+    const dy=key==='ArrowUp'?step:key==='ArrowDown'?-step:0
     if(dx||dy){
       cancelDrag()
       pan(focus,dx,dy)
@@ -156,6 +170,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     else return false
     profile?.hover(null)
     hover=rulerCursor=null
+    centerRuler=!!measure?.active
     repaint()
     return true
   }
@@ -174,7 +189,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
   canvas.onpointerdown=e=>{
     if(drag||(e.button??0)!==0||blocked(e))return
     profile?.hover(null)
-    if(!measure?.picking)preview()
+    if(centerRuler||!measure?.picking)preview()
     canvas.setPointerCapture(e.pointerId)
     // Keep the intended label if the boat moves before pointer release.
     drag={measuring:measure?.active,id:e.pointerId,x:e.offsetX,y:e.offsetY,start:focus,hit:hits.find(v=>over(v,e))}
@@ -210,7 +225,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       repaint?.()
     }
   }
-  canvas.onpointerleave=()=>{profile?.hover(null);preview()}
+  canvas.onpointerleave=()=>{profile?.hover(null);if(!centerRuler)preview()}
   canvas.onpointercancel=canvas.onlostpointercapture=e=>{
     if(drag&&e.pointerId===drag.id){cancelDrag();preview()}
   }
@@ -427,7 +442,10 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       if(b.left<225&&b.right>14&&b.top>h/2)base=Math.min(base,b.top-14)
     }
     if(!measure?.picking||!layout||savedChart||canvas.hidden||draft)rulerCursor=null
-    const marks=!draft&&measure?.display(layout&&!savedChart,rulerCursor&&world(rulerCursor))
+    if(!measure?.active||!layout||savedChart||canvas.hidden)centerRuler=false
+    const center=centerRuler&&!draft&&!covered(hud,w/2,h/2)
+    const cursor=center&&measure.picking?focus:rulerCursor&&world(rulerCursor)
+    const marks=!draft&&measure?.display(layout&&!savedChart,cursor)
     profile?.frame(!draft&&!overview&&!plotting()&&!measure?.active&&bed?{X,Y,w,h,mini,warning:projection?.warning}:null)
     function drawConvoy(){
       if(!members?.length)return
@@ -617,13 +635,27 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     }
     function finishLabels(){
       if(layout)paintLabels(c,notes.sort((a,b)=>a.priority-b.priority),blocks,w,h)
+      if(center){
+        // Leave the middle open so a mark at the cursor stays readable.
+        c.save()
+        c.translate(w/2,h/2)
+        for(let i=0;i<4;i++){
+          c.rotate(Math.PI/2)
+          c.lineWidth=4
+          line(0,13,0,22,'#091923')
+          c.lineWidth=2
+          line(0,13,0,22,'#dfc5ff')
+        }
+        c.restore()
+      }
     }
+    if(center)reserve(w/2,h/2,22)
     if(marks?.length){
       const [a,b]=marks,ink='#dfc5ff'
       c.save()
       c.lineWidth=2
       if(b){
-        c.setLineDash(rulerCursor?[2,5]:[6,4])
+        c.setLineDash(cursor?[2,5]:[6,4])
         line(X(a.x),Y(a.y),X(b.x),Y(b.y),ink)
         c.setLineDash([])
         const lines=[[measure.label,mono]]

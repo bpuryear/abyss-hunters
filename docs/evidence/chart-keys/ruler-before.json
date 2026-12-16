@@ -1,0 +1,430 @@
+{
+  "baseline": true,
+  "browser": "156.0.8078.79",
+  "sha256": "7cf85d26103552f4daba22d28bae8666d1b65940024bb3bdd015692b6781b812",
+  "method": "Observe Sable’s drawn 15 px ring and ruler marks. Compare Enter, Right, Enter against two pointer clicks 80 px apart. Positions are CSS pixels relative to the map, not backing pixels.",
+  "runs": [
+    {
+      "width": 1280,
+      "scale": 100,
+      "dpr": 1,
+      "stages": {
+        "start": {
+          "focus": "stationsToggle",
+          "ring": true,
+          "labels": [],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom.",
+          "length": "Choose start",
+          "active": true,
+          "clear": false,
+          "desk": false,
+          "center": [
+            640,
+            360
+          ],
+          "sable": [
+            640.8131103515625,
+            428.46282958984375
+          ],
+          "width": "53.7 km wide",
+          "marks": {},
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "first": {
+          "focus": "deskClose",
+          "ring": true,
+          "labels": [],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom.",
+          "length": "Choose start",
+          "active": true,
+          "clear": false,
+          "desk": true,
+          "center": [
+            640,
+            360
+          ],
+          "sable": [
+            640.8131103515625,
+            428.46282958984375
+          ],
+          "width": "53.7 km wide",
+          "marks": {},
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "preview": {
+          "focus": "deskClose",
+          "ring": true,
+          "labels": [],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom.",
+          "length": "Choose start",
+          "active": true,
+          "clear": false,
+          "desk": true,
+          "center": [
+            640,
+            360
+          ],
+          "sable": [
+            640.8131103515625,
+            428.46282958984375
+          ],
+          "width": "53.7 km wide",
+          "marks": {},
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "fixed": {
+          "focus": "stationsToggle",
+          "ring": true,
+          "labels": [],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom.",
+          "length": "Choose start",
+          "active": true,
+          "clear": false,
+          "desk": false,
+          "center": [
+            640,
+            360
+          ],
+          "sable": [
+            640.8131103515625,
+            428.46282958984375
+          ],
+          "width": "53.7 km wide",
+          "marks": {},
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "done": {
+          "focus": "stationsToggle",
+          "ring": true,
+          "labels": [],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom.",
+          "length": "",
+          "active": false,
+          "clear": false,
+          "desk": false,
+          "center": [
+            640,
+            360
+          ],
+          "sable": [
+            640.8131103515625,
+            428.46282958984375
+          ],
+          "width": "53.7 km wide",
+          "marks": {},
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "pointer": {
+          "focus": "map",
+          "ring": true,
+          "labels": [
+            "3.35 km · ≈ 1h 56m at steady speed"
+          ],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom.",
+          "length": "3.35 km",
+          "active": false,
+          "clear": true,
+          "desk": false,
+          "center": [
+            640,
+            360
+          ],
+          "sable": [
+            640.8131103515625,
+            428.46282958984375
+          ],
+          "width": "53.7 km wide",
+          "marks": {},
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        }
+      }
+    },
+    {
+      "width": 1152,
+      "scale": 120,
+      "dpr": 2,
+      "stages": {
+        "start": {
+          "focus": "stationsToggle",
+          "ring": true,
+          "labels": [],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom.",
+          "length": "Choose start",
+          "active": true,
+          "clear": false,
+          "desk": false,
+          "center": [
+            576,
+            360
+          ],
+          "sable": [
+            576.8131103515625,
+            428.46282958984375
+          ],
+          "width": "48.3 km wide",
+          "marks": {},
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "first": {
+          "focus": "deskClose",
+          "ring": true,
+          "labels": [],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom.",
+          "length": "Choose start",
+          "active": true,
+          "clear": false,
+          "desk": true,
+          "center": [
+            576,
+            360
+          ],
+          "sable": [
+            576.8131103515625,
+            428.46282958984375
+          ],
+          "width": "48.3 km wide",
+          "marks": {},
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "preview": {
+          "focus": "deskClose",
+          "ring": true,
+          "labels": [],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom.",
+          "length": "Choose start",
+          "active": true,
+          "clear": false,
+          "desk": true,
+          "center": [
+            576,
+            360
+          ],
+          "sable": [
+            576.8131103515625,
+            428.46282958984375
+          ],
+          "width": "48.3 km wide",
+          "marks": {},
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "fixed": {
+          "focus": "stationsToggle",
+          "ring": true,
+          "labels": [],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom.",
+          "length": "Choose start",
+          "active": true,
+          "clear": false,
+          "desk": false,
+          "center": [
+            576,
+            360
+          ],
+          "sable": [
+            576.8131103515625,
+            428.46282958984375
+          ],
+          "width": "48.3 km wide",
+          "marks": {},
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "done": {
+          "focus": "stationsToggle",
+          "ring": true,
+          "labels": [],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom.",
+          "length": "",
+          "active": false,
+          "clear": false,
+          "desk": false,
+          "center": [
+            576,
+            360
+          ],
+          "sable": [
+            576.8131103515625,
+            428.46282958984375
+          ],
+          "width": "48.3 km wide",
+          "marks": {},
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        },
+        "pointer": {
+          "focus": "map",
+          "ring": true,
+          "labels": [
+            "3.35 km · ≈ 1h 56m at steady speed"
+          ],
+          "description": "Arrow keys pan the full chart. Plus and minus zoom.",
+          "length": "3.35 km",
+          "active": false,
+          "clear": true,
+          "desk": false,
+          "center": [
+            576,
+            360
+          ],
+          "sable": [
+            576.8131103515625,
+            428.46282958984375
+          ],
+          "width": "48.3 km wide",
+          "marks": {},
+          "controls": {
+            "clock": "03:24",
+            "rate": "1",
+            "paused": true,
+            "orders": [
+              36,
+              0,
+              38
+            ],
+            "modal": false
+          }
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "losses": [
+    "1280 Measure did not focus map",
+    "1280 Enter did not place A",
+    "1280 Right pan",
+    "1280 No distance preview",
+    "1280 Enter did not place B",
+    "1280 No completed line after Escape",
+    "1280 Missing chart distance",
+    "1280 Missing chart distance",
+    "1280 Missing chart distance",
+    "1280 first map focus",
+    "1280 preview map focus",
+    "1280 fixed map focus",
+    "1280 done map focus",
+    "1280 Pointer and keyboard distances differ",
+    "1152 Measure did not focus map",
+    "1152 Enter did not place A",
+    "1152 Right pan",
+    "1152 No distance preview",
+    "1152 Enter did not place B",
+    "1152 No completed line after Escape",
+    "1152 Missing chart distance",
+    "1152 Missing chart distance",
+    "1152 Missing chart distance",
+    "1152 first map focus",
+    "1152 preview map focus",
+    "1152 fixed map focus",
+    "1152 done map focus",
+    "1152 Pointer and keyboard distances differ"
+  ],
+  "passed": false
+}
