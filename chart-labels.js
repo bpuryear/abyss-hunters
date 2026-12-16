@@ -19,7 +19,10 @@ export function placeLabels(items,blocks,w,h){
       if(left<34||right>w-6||top<32||bottom>h-47)return
       if(left<128&&top<132||left<170&&bottom>h-91)return
       for(const b of used){
-        if(left<b.right+5&&right>b.left-5&&top<b.bottom+2&&bottom>b.top-2)return
+        if(left>=b.right+5||right<=b.left-5)continue
+        // Two single-row captions have 24px pointer targets around 20px of text.
+        const gap=item.hit&&b.item?.hit&&height===20&&b.item.height===20?4:2
+        if(top<b.bottom+gap&&bottom>b.top-gap)return
       }
       const endX=Math.max(left,Math.min(right,x)),endY=Math.max(top,Math.min(bottom,y))
       const dx=endX-x,dy=endY-y
@@ -41,7 +44,7 @@ export function placeLabels(items,blocks,w,h){
       if(extra>=score)break
       for(const dir of [side,-side]){
         const left=dir>0?x+gap+extra:x-gap-extra-width
-        for(const dy of [0,-24,24,-48,48,-72,72,-96,96,-120,120]){
+        for(const dy of [0,-24,24,-48,48,-72,72,-96,96,-120,120,-144,144]){
           const cost=Math.abs(dy)+extra+(dir===side?1:17)
           if(cost>=score)break
           tryAt(left,y+dy,cost)

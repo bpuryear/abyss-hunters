@@ -29,6 +29,8 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
   let relief=terrain(),insetRelief
   let reviewRelief
   let hits=[],occupiedText,waypointSlot
+  // Keep offsets in the presentation layer. A replay creates new contact objects.
+  const captionSlots=new WeakMap()
   const c=canvas.getContext('2d')
   let zoom=1,follow=false,focus={x:4100,y:2900},scale,w,h,drag
   let repaint,hover,rulerCursor,previewFrame,historical=false,overview=false
@@ -957,7 +959,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
         label(tag,edge,ly+4,selected?cream:color,small)
         continue
       }
-      if(!physical&&v.role==='Traffic'&&s.contacts.some(other=>other!==v&&Math.hypot(a-X(other.x),b-Y(other.y))<29)){
+      if(!layout&&!physical&&v.role==='Traffic'&&s.contacts.some(other=>other!==v&&Math.hypot(a-X(other.x),b-Y(other.y))<29)){
         // Separate only the chart glyph. Mark the true position at the end of a leader.
         const shifted=a>135?a-46:a+46
         line(shifted,b,a,b,color)
@@ -975,7 +977,15 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
         const tag=callout+(hull?' · '+unit.length+' m':s.battle.withdrawnAt==null&&v.id===s.battle.assigned?' ◆':'')+range
         hits.push(hit)
         reserve(a,b,Math.max(19,dx),Math.max(19,dy))
-        note(selected?2:4,a,b,tag,mono,selected?cream:color,{hit,side:a<x?-1:1,gap:Math.max(27,dx+10)})
+        let slot
+        if(!draft?.goal&&!savedChart&&!physical){
+          slot=captionSlots.get(v)
+          if(slot?.scale!==scale){
+            slot={scale}
+            captionSlots.set(v,slot)
+          }
+        }
+        note(selected?2:4,a,b,tag,mono,selected?cream:color,{hit,slot,side:a<x?-1:1,gap:Math.max(27,dx+10)})
       }
       if(physical&&unit?.kind!=='site'){
         c.save();c.translate(a,b);c.rotate(v.heading*Math.PI/180)

@@ -1,0 +1,136 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "0f839126bbd377901a2cef4626ff921abaa33b9133eefaf0644e367c789e4a5f",
+  "browser": "156.0.8078.79",
+  "steps": [
+    {
+      "name": "full",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 374.828125
+      },
+      "selection": "+6:00 · Depth 38 m",
+      "seconds": 360,
+      "exterior": false
+    },
+    {
+      "name": "end",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 374.828125
+      },
+      "selection": "+6:00 · Depth 38 m",
+      "seconds": 360,
+      "exterior": false
+    },
+    {
+      "name": "home",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 374.828125
+      },
+      "selection": "Now · Depth 38 m",
+      "seconds": 0,
+      "exterior": false
+    },
+    {
+      "name": "ahead",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 374.828125
+      },
+      "selection": "+0:35 · Depth 38 m",
+      "seconds": 35,
+      "exterior": false
+    },
+    {
+      "name": "inset",
+      "map": {
+        "x": 10,
+        "y": 464,
+        "width": 268.796875,
+        "height": 214
+      },
+      "selection": "+6:00 · Depth 38 m",
+      "seconds": 360,
+      "exterior": true
+    },
+    {
+      "name": "closed",
+      "map": {
+        "x": 10,
+        "y": 464,
+        "width": 268.796875,
+        "height": 214
+      },
+      "selection": null,
+      "seconds": null,
+      "exterior": true
+    }
+  ],
+  "errors": [],
+  "start": {
+    "clock": "00:00 / 22:00",
+    "orders": {
+      "heading": "36",
+      "speed": "9",
+      "depth": "38"
+    }
+  },
+  "markers": {
+    "full": {
+      "x": 566,
+      "y": 101,
+      "radius": 8,
+      "label": "+6:00"
+    },
+    "end": null,
+    "home": {
+      "x": 488,
+      "y": 236,
+      "radius": 17,
+      "label": ""
+    },
+    "ahead": {
+      "x": 525,
+      "y": 172,
+      "radius": 8,
+      "label": "+0:35"
+    },
+    "inset": {
+      "x": 150,
+      "y": 579,
+      "radius": 6,
+      "label": "+6:00"
+    },
+    "closed": null
+  },
+  "hover": {
+    "ring": {
+      "x": 525,
+      "y": 172,
+      "radius": 8,
+      "label": "+0:35"
+    },
+    "seconds": "35",
+    "clock": "00:00 / 22:00",
+    "orders": {
+      "heading": "36",
+      "speed": "9",
+      "depth": "38"
+    }
+  },
+  "keyboardAfterHover": "36",
+  "passed": true
+}

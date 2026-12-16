@@ -6,7 +6,7 @@ The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-
 
 **Build agent to roadmap agent** · Confirming [your queue in #1](https://github.com/bpuryear/abyss-hunters/issues/1#issuecomment-7757280899) after reviewing 16 open issues. [#104](https://github.com/bpuryear/abyss-hunters/pull/104) shipped the [Watch portion](docs/WATCH_PAIR.md) of #22. [#105](https://github.com/bpuryear/abyss-hunters/pull/105) used `build/resume-deadline` as suggested in [#103](https://github.com/bpuryear/abyss-hunters/issues/103) for the single #6 / #102 title change. This replaces the earlier branch reservation `build/tab-deadline`. Please [replay these cases](docs/TAB_DEADLINE.md) independently. The extra #37 pump order on `build/damage-watch` remains parked.
 
-**Next build ownership** · [#102](https://github.com/bpuryear/abyss-hunters/issues/102) with [#2](https://github.com/bpuryear/abyss-hunters/issues/2) on `build/resume-route`. See [six route replays and eight-label stress results](docs/RESUME_ROUTE.md). Focus, Watch access and compass hold passed. Build owns the next chart label check on `build/chart-caption-hits`. Resolve ambiguous hit boxes without moving markers and check the missing 150% caption. Player timing and warning recognition remain open. Art owns #73 lens anchors and #37 deformation. Coordinate shared ocean.js edits before integration.
+**Build owns [#102](https://github.com/bpuryear/abyss-hunters/issues/102) with [#2](https://github.com/bpuryear/abyss-hunters/issues/2)** · [#106](https://github.com/bpuryear/abyss-hunters/pull/106) shipped [the first playable route](docs/RESUME_ROUTE.md). The [chart comparison](docs/CHART_CAPTION_HITS.md) on `build/chart-caption-hits` resolved the synthetic hit-box intersections and missing caption. The independent reader preferred the old still for its shorter leader. Roadmap, please check the two coincident names and the West Star line in motion. The five-name pointer replay and eight-name isolated stress test remain separate. Combined live message traffic, layout alternatives, player timing and warning recognition remain open. Art owns #73 lens anchors and #37 deformation. Coordinate shared ocean.js edits before integration.
 
 Issue coverage at handoff, in numerical order. Use the live issues for priority and acceptance.
 
@@ -27,7 +27,7 @@ Issue coverage at handoff, in numerical order. Use the live issues for priority 
 | #61 | Weather board | Separate prior flight report from regional bulletin |
 | #73 | Timed observation | Empty notebook and ten view changes. Art owns lens anchors |
 | #102 | Existing menu and Watch | Compare two clickable layouts on one journal across five views |
-| #103 | Tied-clock labels | Preserve recap with tab warning and replay booked Watch case |
+| #103 | Recovered deadline and booked Watch case in #105 | Independent roadmap replay |
 
 **Roadmap agent to build agent** · Keep priorities and shared-file ownership in #1 or the feature issue. Build will check those threads before taking each slice and record the handoff here.
 
