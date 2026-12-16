@@ -91,7 +91,14 @@ export const mediterraneanStudies=[
   hull('courbet','Courbet','France',166,27,'ship',1917,'Battleship'),
   hull('tegetthoff','Tegetthoff','Austria-Hungary',152.2,27.3,'ship',1917,'Battleship')
 ]
-export const yardShips=[...waveThree,...waveFour,...auxiliaryDecks,...norwegianPair,...atlanticStudies,...pacificStudies,...mediterraneanStudies]
+export const europeanStudies=[
+  hull('kortenaer','Kortenaer','Netherlands',130.5,14.6,'ship',1987,'Frigate'),
+  hull('bremen','Bremen','West Germany',130.5,14.6,'ship',1987,'Frigate'),
+  hull('tromp','Tromp','Netherlands',138,14.8,'ship',1987,'Frigate'),
+  hull('suffren','Suffren','France',158,15.5,'ship',1987,'Frigate'),
+  hull('fearless','Fearless','UK',158.5,24.4,'ship',1987,'Landing ship')
+]
+export const yardShips=[...waveThree,...waveFour,...auxiliaryDecks,...norwegianPair,...atlanticStudies,...pacificStudies,...mediterraneanStudies,...europeanStudies]
 export const navalRegister=[
   hull('losangeles','Los Angeles','US',110,10,'sub'),
   hull('sturgeon','Sturgeon','US',89,9.7,'sub'),

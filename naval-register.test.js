@@ -12,8 +12,8 @@ import {transitOrbit} from './scale.js'
 import {Vector3,Matrix4} from 'three'
 
 test('Coastal transit options do not replace the standard fleet',()=>{
-  assert.equal(new Set(navalRegister.map(v=>v.model)).size,108)
-  assert.deepEqual(regions.map(r=>navalRegister.filter(v=>v.year===r.year).length),[9,9,81,9])
+  assert.equal(new Set(navalRegister.map(v=>v.model)).size,113)
+  assert.deepEqual(regions.map(r=>navalRegister.filter(v=>v.year===r.year).length),[9,9,86,9])
   for(const key of ['','transit-constructor','transit-__proto__',null])assert.equal(crossingHull(key),undefined)
   const s=startEncounter(5,false,0,true,true)
   assert.equal(vesselFor(s.battle.c,'P6'),fleets[2][6])
@@ -226,5 +226,44 @@ for(const id of ['nimitz','forrestal','kittyhawk','kiev']){
     root.userData.detail(true)
     assert.equal(hull.userData.deckClose.value,true)
     root.children.forEach(o=>{o.material.dispose();o.geometry.dispose()})
+  })
+}
+
+for(const [id,chassis,radius] of [['kortenaer',5,.46],['iwojima',4,.48]]){
+  test(id+' keeps the moving shadow under the tug and culls both axles with it',()=>{
+    const root=navalModel(navalRegister.find(v=>v.model===id))
+    const deck=root.children.find(o=>o.userData.fitting)
+    const bones=deck.skeleton.bones
+    const hull=root.children[0].material
+    const truck=bones[chassis]
+    assert.equal(hull.userData.vehicles.length,1)
+    assert.equal(hull.userData.vehicles[0],truck.position)
+    const wheels=bones.slice(chassis+1)
+    assert.equal(wheels.length,2)
+    const start=wheels.map(w=>({z:w.position.z,q:w.quaternion.clone(),
+      delta:w.position.clone().sub(truck.position)}))
+    for(let i=0;i<=288;i++){
+      root.userData.animate(i/24)
+      wheels.forEach((w,k)=>{
+        const {z,q,delta}=start[k]
+        assert.ok(w.position.clone().sub(truck.position).distanceTo(delta)<1e-5)
+        const angle=(w.position.z-z)/radius
+        const expected=q.clone().multiply(q.clone().setFromAxisAngle(new Vector3(1,0,0),angle))
+        assert.ok(w.quaternion.angleTo(expected)<1e-5)
+      })
+    }
+    const included=()=>{
+      const g=deck.geometry
+      const ids=new Set()
+      for(let i=0;i<g.drawRange.count;i++)ids.add(g.attributes.skinIndex.getX(g.index.getX(i)))
+      return [...ids].sort()
+    }
+    root.userData.detail(false)
+    assert.deepEqual(included(),[0,1,2,3])
+    assert.equal(hull.userData.deckClose.value,false)
+    root.userData.detail(true)
+    assert.deepEqual(included(),bones.map((_,i)=>i))
+    assert.equal(hull.userData.deckClose.value,true)
+    root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
   })
 }

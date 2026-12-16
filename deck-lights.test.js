@@ -65,7 +65,7 @@ test('Exterior fittings follow the art clock, cull together and release with the
     root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})
     assert.equal(releases,group?4:0)
   }
-  assert.deepEqual([lights,mounts],[74,36])
+  assert.deepEqual([lights,mounts],[79,40])
 })
 
 

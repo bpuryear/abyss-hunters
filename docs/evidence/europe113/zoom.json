@@ -1,0 +1,167 @@
+[
+  {
+    "id": "kortenaer",
+    "tag": "near",
+    "frame": 5,
+    "geometry": 975,
+    "length": 130.57528686523438,
+    "distance": 477.7758636166163,
+    "start": 0,
+    "count": 65424,
+    "total": 65424
+  },
+  {
+    "id": "kortenaer",
+    "tag": "far",
+    "frame": 6,
+    "geometry": 975,
+    "length": 130.57528686523438,
+    "distance": 877.1005132510344,
+    "start": 0,
+    "count": 25947,
+    "total": 65424
+  },
+  {
+    "id": "kortenaer",
+    "tag": "return",
+    "frame": 7,
+    "geometry": 975,
+    "length": 130.57528686523438,
+    "distance": 477.7758636166163,
+    "start": 0,
+    "count": 65424,
+    "total": 65424
+  },
+  {
+    "id": "bremen",
+    "tag": "near",
+    "frame": 5,
+    "geometry": 975,
+    "length": 130.57058715820312,
+    "distance": 477.7758636166163,
+    "start": 0,
+    "count": 69612,
+    "total": 69612
+  },
+  {
+    "id": "bremen",
+    "tag": "far",
+    "frame": 6,
+    "geometry": 975,
+    "length": 130.57058715820312,
+    "distance": 877.1005132510344,
+    "start": 0,
+    "count": 38208,
+    "total": 69612
+  },
+  {
+    "id": "bremen",
+    "tag": "return",
+    "frame": 7,
+    "geometry": 975,
+    "length": 130.57058715820312,
+    "distance": 477.7758636166163,
+    "start": 0,
+    "count": 69612,
+    "total": 69612
+  },
+  {
+    "id": "tromp",
+    "tag": "near",
+    "frame": 5,
+    "geometry": 975,
+    "length": 138.17422485351562,
+    "distance": 477.77981934791705,
+    "start": 0,
+    "count": 72702,
+    "total": 72702
+  },
+  {
+    "id": "tromp",
+    "tag": "far",
+    "frame": 6,
+    "geometry": 975,
+    "length": 138.17422485351562,
+    "distance": 877.1041976262179,
+    "start": 0,
+    "count": 34821,
+    "total": 72702
+  },
+  {
+    "id": "tromp",
+    "tag": "return",
+    "frame": 7,
+    "geometry": 975,
+    "length": 138.17422485351562,
+    "distance": 477.779819347917,
+    "start": 0,
+    "count": 72702,
+    "total": 72702
+  },
+  {
+    "id": "suffren",
+    "tag": "near",
+    "frame": 5,
+    "geometry": 975,
+    "length": 158.07528686523438,
+    "distance": 438.8173248580349,
+    "start": 0,
+    "count": 74250,
+    "total": 74250
+  },
+  {
+    "id": "suffren",
+    "tag": "far",
+    "frame": 6,
+    "geometry": 975,
+    "length": 158.07528686523438,
+    "distance": 805.5653389381849,
+    "start": 0,
+    "count": 34395,
+    "total": 74250
+  },
+  {
+    "id": "suffren",
+    "tag": "return",
+    "frame": 7,
+    "geometry": 975,
+    "length": 158.07528686523438,
+    "distance": 438.81732485803485,
+    "start": 0,
+    "count": 74250,
+    "total": 74250
+  },
+  {
+    "id": "fearless",
+    "tag": "near",
+    "frame": 5,
+    "geometry": 975,
+    "length": 158.53182220458984,
+    "distance": 440.2049928380743,
+    "start": 0,
+    "count": 80712,
+    "total": 80712
+  },
+  {
+    "id": "fearless",
+    "tag": "far",
+    "frame": 6,
+    "geometry": 975,
+    "length": 158.53182220458984,
+    "distance": 808.1136756566252,
+    "start": 0,
+    "count": 49296,
+    "total": 80712
+  },
+  {
+    "id": "fearless",
+    "tag": "return",
+    "frame": 7,
+    "geometry": 975,
+    "length": 158.53182220458984,
+    "distance": 440.20499283807425,
+    "start": 0,
+    "count": 80712,
+    "total": 80712
+  }
+]
