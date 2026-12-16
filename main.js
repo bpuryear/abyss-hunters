@@ -96,6 +96,7 @@ import './style.css'
 import './helm.css'
 import './bridge.css'
 import './bridge-helm.css'
+import './patrol-layout.css'
 import {mountRibbon} from './view-ribbon.js'
 import {profileLink} from './profile-link.js'
 import {mountAhead} from './ahead-ui.js'
@@ -954,7 +955,7 @@ $('moreDetails').onclick=()=>{
   const nextFocus=$('moreDetails').getClientRects().length?$('moreDetails'):$('toggleAhead')
   nextFocus.focus({preventScroll:true})
 }
-$('seaTab').onclick=()=>{conditions=true;refresh()}
+$('seaTab').onclick=()=>{conditions=usingPatrolLayout()?!conditions:true;refresh()}
 $('ordersTab').onclick=()=>{conditions=false;refresh()}
 $('bridgeDamage').onclick=()=>act('damage').click()
 function holdView(on){
@@ -965,6 +966,45 @@ function holdView(on){
   button.textContent=on?'Release view':'Hold view'
   button.title=on?'Turn with Sable again (Shift+G)':'Follow Sable without turning the view. Drag to change direction (Shift+G)'
 }
+$('patrolTask').onclick=()=>actions.brief()
+function usingPatrolLayout(){
+  return s.single&&s.battle?.patrol204&&!photo&&!s.result&&['strip','side'].includes(prefs.patrolLayout)
+}
+function patrolLayout(){
+  const b=s.battle,game=$('game'),orders=$('patrolOrders')
+  if(!usingPatrolLayout()){
+    if(!orders.hidden){
+      orders.hidden=true
+      game.classList.remove('patrolSummary')
+    }
+    return
+  }
+  game.classList.add('patrolSummary')
+  // A folded chart and the full exterior have no persistent orders panel.
+  const side=prefs.patrolLayout==='side'&&!game.matches('.folded,.combat')&&
+    (!external||game.classList.contains('bridge'))
+  const anchor=external?$('bridgeTabs'):$('objective')
+  if(side){
+    if(orders.previousElementSibling!==anchor)anchor.after(orders)
+  }else if(orders.parentNode!==$('patrolBand'))$('patrolBand').append(orders)
+  orders.hidden=false
+  const active=!b.expiredAt&&!b.secured
+  const short=s.deadline-s.time<s.goal.hold-b.plan.seconds
+  const task=short?'Too little time to exit':active?roster[b.index].task+(inside(s)?' · Hold locked':''):
+    (b.expiredAt?'Optional return':'Return')+' · '+s.goal.name
+  $('patrolView').textContent=external?'Exterior':'Chart'
+  $('patrolTask').textContent=task
+  const due=b.assignmentDue-s.time
+  const soon=active&&due<=60
+  $('assignmentTime').textContent=active?'Assignment due '+clock(b.assignmentDue)+(soon?' · in '+due+'s':''):
+    b.expiredAt?'Free patrol':'Assignment complete'
+  $('assignmentTime').classList.toggle('soon',soon)
+  $('patrolReport').textContent=b.observation?'Report in '+(b.observation.until-s.time)+'s':''
+  $('patrolLeft').textContent='Patrol · '+clock(s.deadline-s.time)+' left'
+  $('patrolRate').textContent=(paused?'Paused':'Running')+' · '+rate+'×'
+  $('patrolRate').classList.toggle('running',!paused)
+}
+
 function bridgeLayout(){
   const game=$('game')
   const available=external&&s.single&&s.battle?.reports166&&bridgeSize.matches&&
@@ -1274,10 +1314,13 @@ function refresh(){
     $('hintText').textContent=stopReason==='Drive heat'
       ?'AUTO-PAUSED · '+rate+'× · '+heatMessage(s,projection.trip)
       :'PAUSED · '+incidentText(stopReason)
-    if((stopReason==='Battle restored'||stopReason==='Recovered earlier battle save')&&s.battle?.observation){
+    const restored=stopReason==='Battle restored'||stopReason==='Recovered earlier battle save'
+    if(restored&&usingPatrolLayout()){
+      $('hintText').textContent=stopReason+' · Space to resume'
+    }else if(restored&&s.battle?.observation){
       $('hintText').textContent+=' · Report in '+(s.battle.observation.until-s.time)+'s · Space to resume'
     }
-    if((stopReason==='Battle restored'||stopReason==='Recovered earlier battle save')&&s.single&&s.battle.convoy?.members.some(v=>v.id===focusId)){
+    if(restored&&s.single&&s.battle.convoy?.members.some(v=>v.id===focusId)){
       $('hintText').textContent+=external?' · Orders to Sable':' · V to watch '+subjectName(s,focusId)
     }
   }
@@ -1354,6 +1397,7 @@ function refresh(){
   updateHelm(s,projection)
   updateAhead(s,photo)
   bridgeLayout()
+  patrolLayout()
   if(!$('map').hidden&&(!film||filmDetails)){
     const draft=panel.open&&($('detourPreview')||$('passageReview'))?.draft
     if(draft&&!(external&&draft.goal)){
@@ -2200,6 +2244,10 @@ const actions={
       <option value="adaptive">Adaptive · 30 FPS target</option><option value="economy">Economy</option>
     </select></label>
     <p id="qualityNote"></p>
+    <label>Long patrol layout<select id="patrolLayout">
+      <option value="standard">Standard</option><option value="strip">Orders across top</option>
+      <option value="side">Orders beside view</option>
+    </select></label>
     <label>Interface size<select id="scale">${[90,100,110,120].map(x=>'<option value="'+x+'">'+x+'%</option>').join('')}</select></label>`)
     for(const k of ['muted','assist','convoyStops','followHits','stats']){
       const el=$(k==='stats'?'statsOn':k);el.checked=prefs[k];el.onchange=()=>{prefs[k]=el.checked;options()}
@@ -2213,6 +2261,8 @@ const actions={
     $('quality').value=prefs.quality
     $('quality').onchange=e=>{prefs.quality=e.target.value;adaptive.reset();describeQuality();options()}
     describeQuality()
+    $('patrolLayout').value=prefs.patrolLayout||'standard'
+    $('patrolLayout').onchange=e=>{prefs.patrolLayout=e.target.value;options();if(s)refresh()}
     $('scale').value=prefs.scale;$('scale').onchange=e=>{prefs.scale=+e.target.value;options()}
     $('volume').oninput=e=>{prefs.volume=e.target.value/100;options()}
   },
