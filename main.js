@@ -1362,7 +1362,14 @@ function refresh(){
     $('faults').classList.toggle('sound',ownStatus==='All clear')
     const docked=s.single&&b.reports166&&!external
     const nextRepair=repairPlan(b.own,b.priority)
+    // Expiry can hide both decisions during a live tick. Capture focus
+    // before the browser drops it, without interrupting another station.
+    const choice=shell&&$('crewCall').contains(document.activeElement)?document.activeElement:null
     const prompt=s.single?updateCrew(s,projection,$,act):null
+    if(choice&&(!prompt||choice.disabled)){
+      const fallback=$('patrolDesk').hidden?$('stationsToggle'):$('deskClose')
+      fallback.focus()
+    }
     const repeated=prompt&&prompt.key===nextRepair?.key&&prompt.benefit===nextRepair.effect
     // Keep the outcome when priority matters or a repair can only stabilize.
     const damagedCount=list.slice(0,3).filter(x=>x.bad).length
@@ -3301,7 +3308,7 @@ document.onkeydown=e=>{
     }
     if(e.code==='Escape'&&!$('patrolDesk').hidden){e.preventDefault();desk.close();return}
     if(e.code==='KeyH'||e.code==='KeyO'){e.preventDefault();return}
-    if(e.code==='Space'&&e.target.closest('#dismissTips, #patrolDesk, #helm button, #helm input'))return
+    if(e.code==='Space'&&e.target.closest('#dismissTips, #patrolDesk, #crewCall button, #helm button, #helm input'))return
   }
   if(measuring&&e.code==='Escape'){e.preventDefault();endMeasure();refresh();return}
   if(e.code==='KeyY'&&!$('toggleAhead').hidden&&!e.target.closest('input,textarea,select,[contenteditable]')){
