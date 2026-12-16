@@ -1,0 +1,131 @@
+{
+  "baseline": true,
+  "options": {
+    "scale": 120,
+    "captions": true,
+    "muted": true
+  },
+  "sha256": "279159b3d73085c7e9d29d3e8d7fce04d543be22a6dacb5e8965700b27fbacc8",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "work": {
+        "visible": false,
+        "conflicts": [],
+        "sheet": false,
+        "inside": false,
+        "clock": "03:03",
+        "paused": true,
+        "warning": "Water 17% rising · Patch max 4 kn · 30 s",
+        "focus": "stationsToggle",
+        "job": "Drive patch · 30s"
+      },
+      "standing": {
+        "visible": false,
+        "conflicts": [],
+        "sheet": true,
+        "inside": false,
+        "clock": "03:03",
+        "paused": true,
+        "warning": "Water 17% rising\nDrive flooding · Reopen Workshop or reassign support",
+        "focus": "pump",
+        "job": "Drive · Decide in 12s"
+      },
+      "manual": {
+        "visible": false,
+        "conflicts": [],
+        "sheet": true,
+        "inside": false,
+        "clock": "03:03",
+        "paused": true,
+        "warning": "Water 17% rising\nDrive flooding · Reopen Workshop or reassign support",
+        "focus": "hold",
+        "job": "Drive · Decide in 12s"
+      },
+      "returned": {
+        "visible": false,
+        "conflicts": [],
+        "sheet": false,
+        "inside": false,
+        "clock": "03:03",
+        "paused": true,
+        "warning": "Water 17% rising\nDrive flooding · Reopen Workshop or reassign support",
+        "focus": "",
+        "job": "Drive · Decide in 12s"
+      },
+      "expired": {
+        "visible": false,
+        "conflicts": [],
+        "sheet": false,
+        "inside": false,
+        "clock": "03:03",
+        "paused": true,
+        "warning": "Water 17% rising\nDrive flooding · Reopen Workshop or reassign support",
+        "focus": "",
+        "job": "Drive · Decide in 12s"
+      }
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "work": {
+        "visible": false,
+        "conflicts": [],
+        "sheet": false,
+        "inside": false,
+        "clock": "03:03",
+        "paused": true,
+        "warning": "Water 17% rising · Patch max 4 kn · 30 s",
+        "focus": "stationsToggle",
+        "job": "Drive patch · 30s"
+      },
+      "standing": {
+        "visible": false,
+        "conflicts": [],
+        "sheet": true,
+        "inside": false,
+        "clock": "03:03",
+        "paused": true,
+        "warning": "Water 17% rising\nDrive flooding · Reopen Workshop or reassign support",
+        "focus": "pump",
+        "job": "Drive · Decide in 12s"
+      },
+      "manual": {
+        "visible": false,
+        "conflicts": [],
+        "sheet": true,
+        "inside": false,
+        "clock": "03:03",
+        "paused": true,
+        "warning": "Water 17% rising\nDrive flooding · Reopen Workshop or reassign support",
+        "focus": "hold",
+        "job": "Drive · Decide in 12s"
+      },
+      "returned": {
+        "visible": false,
+        "conflicts": [],
+        "sheet": false,
+        "inside": false,
+        "clock": "03:03",
+        "paused": true,
+        "warning": "Water 17% rising\nDrive flooding · Reopen Workshop or reassign support",
+        "focus": "",
+        "job": "Drive · Decide in 12s"
+      },
+      "expired": {
+        "visible": false,
+        "conflicts": [],
+        "sheet": false,
+        "inside": false,
+        "clock": "03:03",
+        "paused": true,
+        "warning": "Water 17% rising\nDrive flooding · Reopen Workshop or reassign support",
+        "focus": "",
+        "job": "Drive · Decide in 12s"
+      }
+    }
+  ],
+  "errors": []
+}
