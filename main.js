@@ -234,6 +234,7 @@ function titleChoices(page,focus){
     if(saves[0]!==act('continueBattle')||titleSlot.state)saves[0].textContent='Continue'
   }
   $('titleBack').hidden=page==='mainChoices'
+  describeSaves()
   const first=titleItems()[0]
   if(focus===true)first.focus()
   else if(focus)focus.focus()
@@ -259,6 +260,29 @@ function resumeButtons(){
   titleChoices(titlePage,false)
 }
 const boatLocation=state=>'Sable · '+regions[state.battle.relief164??2].name
+function titleConditions({battle,speed,depth}){
+  return (battle.guided?'Auto':'Manual')+' helm · '+battle.weather+' · '+Math.round(speed)+' kn · '+Math.round(depth)+' m'
+}
+// Focus can arrive before the visible preview changes. Each choice needs its
+// own description, including the source when the button just says Continue.
+function describeSaves(){
+  for(const [id,button,state,source] of [
+    ['manualSummary',act('continueBattle'),titleSlot.state,titleSlot.recovered?'Backup':'Manual save'],
+    ['tabSummary',act('resumeTab'),tabSlot?.replay.state,'This tab']
+  ]){
+    const recap=state&&resumeBrief(state,keys.pause)
+    const single=button.textContent==='Continue'
+    const text=state?[
+      single&&source,boatLocation(state),single&&clock(state.time)+' elapsed',
+      clock(Math.max(0,state.deadline-state.time))+' left',recap?.status,
+      recap?.window.replace(keys.pause+' to resume','After loading, '+keys.pause+' to resume'),
+      recap?.orders||titleConditions(state),!recap&&button.dataset.hint.replace('{pause}',keys.pause)
+    ].filter(Boolean).join('. ').replace(/(\d+)s\b/g,(_,n)=>n+(n==='1'?' second':' seconds'))
+      .replace(/(\d+) kn\b/g,(_,n)=>n+(n==='1'?' knot':' knots'))
+      .replace(/(\d+) m\b/g,(_,n)=>n+(n==='1'?' meter':' meters'))+'.':''
+    if($(id).textContent!==text)$(id).textContent=text
+  }
+}
 function describeMode(button){
   if(!button?.dataset.hint)return
   menu.querySelector('.preferred')?.classList.remove('preferred')
@@ -267,6 +291,9 @@ function describeMode(button){
     button===act('resumeTab')?tabSlot?.replay.state:null
   const source=button===act('resumeTab')?'This tab':button===act('continueBattle')?
     (titleSlot.recovered?'Backup':'Manual save'):''
+  const preview=menu.querySelector('.menuBrief')
+  if(source&&state)preview.removeAttribute('aria-live')
+  else preview.setAttribute('aria-live','polite')
   $('menuLocation').textContent=state?(source?source+' · ':'')+boatLocation(state):button.textContent
   if(button===act('resume')&&patrolSlot)$('menuLocation').textContent='Patrol save · Sable · '+clock(patrolSlot.time)+' elapsed'
   $('menuConditions').hidden=!state
@@ -281,11 +308,11 @@ function describeMode(button){
     return
   }
   if(state){
-    const {battle,speed,depth,time,deadline}=state
+    const {time,deadline}=state
     $('menuOrders').textContent=state===opening?openingOrders(state):
       clock(time)+' elapsed · '+clock(Math.max(0,deadline-time))+' remaining'
     const limit=state===opening?' · Limit '+deadline/60+' min':''
-    $('menuConditions').textContent=(battle.guided?'Auto':'Manual')+' helm · '+battle.weather+' · '+Math.round(speed)+' kn · '+Math.round(depth)+' m'+limit
+    $('menuConditions').textContent=titleConditions(state)+limit
   }
   $('menuHint').textContent=button.dataset.hint.replace('{pause}',keys.pause).replace('{view}',keys.view)
 }
@@ -2627,7 +2654,7 @@ const actions={
     bindSettings(panel,prefs,options,()=>adaptive.reset(),()=>{
       displayKeys()
       if(s)refresh()
-      else restoreHint()
+      else {describeSaves();restoreHint()}
       return write('options',prefs)
     })
     $('replayTips').onclick=()=>{

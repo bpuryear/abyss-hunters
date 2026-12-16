@@ -1,0 +1,169 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "45d5f01f6b2957bb49fb7d618083efa498a15005de1574f39fab59bde5fd859e",
+  "runs": [
+    {
+      "id": "2159-1280-large-hover-0",
+      "label": "Manual save · 21:59 · 0 kn",
+      "brief": "Manual save · Sable · Norwegian Sea · Patrol 21:59 elapsed · 98:01 left Orders · 036° · Speed 0 kn · Depth 38 m East exit selected · Report in 12s East open · Chart paused · Assignment due 22:00 · Space to resume"
+    },
+    {
+      "id": "2159-1280-large-hover-1",
+      "label": "Resume tab · 21:59 · 1 kn",
+      "brief": "This tab · Sable · Norwegian Sea · Patrol 21:59 elapsed · 98:01 left Orders · 036° · Speed 1 kn · Depth 38 m East exit selected · Report in 12s East open · Chart paused · Assignment due 22:00 · Space to resume This tab only · Manual save unchanged"
+    },
+    {
+      "id": "2159-1280-large-keyboard-0",
+      "label": "Manual save · 21:59 · 0 kn",
+      "brief": "Manual save · Sable · Norwegian Sea · Patrol 21:59 elapsed · 98:01 left Orders · 036° · Speed 0 kn · Depth 38 m East exit selected · Report in 12s East open · Chart paused · Assignment due 22:00 · Space to resume"
+    },
+    {
+      "id": "2159-1280-large-keyboard-1",
+      "label": "Resume tab · 21:59 · 1 kn",
+      "brief": "This tab · Sable · Norwegian Sea · Patrol 21:59 elapsed · 98:01 left Orders · 036° · Speed 1 kn · Depth 38 m East exit selected · Report in 12s East open · Chart paused · Assignment due 22:00 · Space to resume This tab only · Manual save unchanged"
+    },
+    {
+      "id": "2159-1280-hover-0",
+      "label": "Manual save · 21:59 · 0 kn",
+      "brief": "Manual save · Sable · Norwegian Sea · Patrol 21:59 elapsed · 98:01 left Orders · 036° · Speed 0 kn · Depth 38 m East exit selected · Report in 12s East open · Chart paused · Assignment due 22:00 · Space to resume"
+    },
+    {
+      "id": "2159-1280-hover-1",
+      "label": "Resume tab · 21:59 · 1 kn",
+      "brief": "This tab · Sable · Norwegian Sea · Patrol 21:59 elapsed · 98:01 left Orders · 036° · Speed 1 kn · Depth 38 m East exit selected · Report in 12s East open · Chart paused · Assignment due 22:00 · Space to resume This tab only · Manual save unchanged"
+    },
+    {
+      "id": "2159-1280-keyboard-0",
+      "label": "Manual save · 21:59 · 0 kn",
+      "brief": "Manual save · Sable · Norwegian Sea · Patrol 21:59 elapsed · 98:01 left Orders · 036° · Speed 0 kn · Depth 38 m East exit selected · Report in 12s East open · Chart paused · Assignment due 22:00 · Space to resume"
+    },
+    {
+      "id": "2159-1280-keyboard-1",
+      "label": "Resume tab · 21:59 · 1 kn",
+      "brief": "This tab · Sable · Norwegian Sea · Patrol 21:59 elapsed · 98:01 left Orders · 036° · Speed 1 kn · Depth 38 m East exit selected · Report in 12s East open · Chart paused · Assignment due 22:00 · Space to resume This tab only · Manual save unchanged"
+    },
+    {
+      "id": "2159-1152-large-hover-0",
+      "label": "Manual save · 21:59 · 0 kn",
+      "brief": "Manual save · Sable · Norwegian Sea · Patrol 21:59 elapsed · 98:01 left Orders · 036° · Speed 0 kn · Depth 38 m East exit selected · Report in 12s East open · Chart paused · Assignment due 22:00 · Space to resume"
+    },
+    {
+      "id": "2159-1152-large-hover-1",
+      "label": "Resume tab · 21:59 · 1 kn",
+      "brief": "This tab · Sable · Norwegian Sea · Patrol 21:59 elapsed · 98:01 left Orders · 036° · Speed 1 kn · Depth 38 m East exit selected · Report in 12s East open · Chart paused · Assignment due 22:00 · Space to resume This tab only · Manual save unchanged"
+    },
+    {
+      "id": "2159-1152-large-keyboard-0",
+      "label": "Manual save · 21:59 · 0 kn",
+      "brief": "Manual save · Sable · Norwegian Sea · Patrol 21:59 elapsed · 98:01 left Orders · 036° · Speed 0 kn · Depth 38 m East exit selected · Report in 12s East open · Chart paused · Assignment due 22:00 · Space to resume"
+    },
+    {
+      "id": "2159-1152-large-keyboard-1",
+      "label": "Resume tab · 21:59 · 1 kn",
+      "brief": "This tab · Sable · Norwegian Sea · Patrol 21:59 elapsed · 98:01 left Orders · 036° · Speed 1 kn · Depth 38 m East exit selected · Report in 12s East open · Chart paused · Assignment due 22:00 · Space to resume This tab only · Manual save unchanged"
+    },
+    {
+      "id": "2159-1152-hover-0",
+      "label": "Manual save · 21:59 · 0 kn",
+      "brief": "Manual save · Sable · Norwegian Sea · Patrol 21:59 elapsed · 98:01 left Orders · 036° · Speed 0 kn · Depth 38 m East exit selected · Report in 12s East open · Chart paused · Assignment due 22:00 · Space to resume"
+    },
+    {
+      "id": "2159-1152-hover-1",
+      "label": "Resume tab · 21:59 · 1 kn",
+      "brief": "This tab · Sable · Norwegian Sea · Patrol 21:59 elapsed · 98:01 left Orders · 036° · Speed 1 kn · Depth 38 m East exit selected · Report in 12s East open · Chart paused · Assignment due 22:00 · Space to resume This tab only · Manual save unchanged"
+    },
+    {
+      "id": "2159-1152-keyboard-0",
+      "label": "Manual save · 21:59 · 0 kn",
+      "brief": "Manual save · Sable · Norwegian Sea · Patrol 21:59 elapsed · 98:01 left Orders · 036° · Speed 0 kn · Depth 38 m East exit selected · Report in 12s East open · Chart paused · Assignment due 22:00 · Space to resume"
+    },
+    {
+      "id": "2159-1152-keyboard-1",
+      "label": "Resume tab · 21:59 · 1 kn",
+      "brief": "This tab · Sable · Norwegian Sea · Patrol 21:59 elapsed · 98:01 left Orders · 036° · Speed 1 kn · Depth 38 m East exit selected · Report in 12s East open · Chart paused · Assignment due 22:00 · Space to resume This tab only · Manual save unchanged"
+    },
+    {
+      "id": "2200-1280-large-hover-0",
+      "label": "Manual save · 22:00 · 0 kn",
+      "brief": "Manual save · Sable · Norwegian Sea · Patrol 22:00 elapsed · 98:00 left Orders · 036° · Speed 0 kn · Depth 38 m East exit selected · Report in 11s East open · Chart paused · Assignment expired · Space to resume"
+    },
+    {
+      "id": "2200-1280-large-hover-1",
+      "label": "Resume tab · 22:00 · 1 kn",
+      "brief": "This tab · Sable · Norwegian Sea · Patrol 22:00 elapsed · 98:00 left Orders · 036° · Speed 1 kn · Depth 38 m East exit selected · Report in 11s East open · Chart paused · Assignment expired · Space to resume This tab only · Manual save unchanged"
+    },
+    {
+      "id": "2200-1280-large-keyboard-0",
+      "label": "Manual save · 22:00 · 0 kn",
+      "brief": "Manual save · Sable · Norwegian Sea · Patrol 22:00 elapsed · 98:00 left Orders · 036° · Speed 0 kn · Depth 38 m East exit selected · Report in 11s East open · Chart paused · Assignment expired · Space to resume"
+    },
+    {
+      "id": "2200-1280-large-keyboard-1",
+      "label": "Resume tab · 22:00 · 1 kn",
+      "brief": "This tab · Sable · Norwegian Sea · Patrol 22:00 elapsed · 98:00 left Orders · 036° · Speed 1 kn · Depth 38 m East exit selected · Report in 11s East open · Chart paused · Assignment expired · Space to resume This tab only · Manual save unchanged"
+    },
+    {
+      "id": "2200-1280-hover-0",
+      "label": "Manual save · 22:00 · 0 kn",
+      "brief": "Manual save · Sable · Norwegian Sea · Patrol 22:00 elapsed · 98:00 left Orders · 036° · Speed 0 kn · Depth 38 m East exit selected · Report in 11s East open · Chart paused · Assignment expired · Space to resume"
+    },
+    {
+      "id": "2200-1280-hover-1",
+      "label": "Resume tab · 22:00 · 1 kn",
+      "brief": "This tab · Sable · Norwegian Sea · Patrol 22:00 elapsed · 98:00 left Orders · 036° · Speed 1 kn · Depth 38 m East exit selected · Report in 11s East open · Chart paused · Assignment expired · Space to resume This tab only · Manual save unchanged"
+    },
+    {
+      "id": "2200-1280-keyboard-0",
+      "label": "Manual save · 22:00 · 0 kn",
+      "brief": "Manual save · Sable · Norwegian Sea · Patrol 22:00 elapsed · 98:00 left Orders · 036° · Speed 0 kn · Depth 38 m East exit selected · Report in 11s East open · Chart paused · Assignment expired · Space to resume"
+    },
+    {
+      "id": "2200-1280-keyboard-1",
+      "label": "Resume tab · 22:00 · 1 kn",
+      "brief": "This tab · Sable · Norwegian Sea · Patrol 22:00 elapsed · 98:00 left Orders · 036° · Speed 1 kn · Depth 38 m East exit selected · Report in 11s East open · Chart paused · Assignment expired · Space to resume This tab only · Manual save unchanged"
+    },
+    {
+      "id": "2200-1152-large-hover-0",
+      "label": "Manual save · 22:00 · 0 kn",
+      "brief": "Manual save · Sable · Norwegian Sea · Patrol 22:00 elapsed · 98:00 left Orders · 036° · Speed 0 kn · Depth 38 m East exit selected · Report in 11s East open · Chart paused · Assignment expired · Space to resume"
+    },
+    {
+      "id": "2200-1152-large-hover-1",
+      "label": "Resume tab · 22:00 · 1 kn",
+      "brief": "This tab · Sable · Norwegian Sea · Patrol 22:00 elapsed · 98:00 left Orders · 036° · Speed 1 kn · Depth 38 m East exit selected · Report in 11s East open · Chart paused · Assignment expired · Space to resume This tab only · Manual save unchanged"
+    },
+    {
+      "id": "2200-1152-large-keyboard-0",
+      "label": "Manual save · 22:00 · 0 kn",
+      "brief": "Manual save · Sable · Norwegian Sea · Patrol 22:00 elapsed · 98:00 left Orders · 036° · Speed 0 kn · Depth 38 m East exit selected · Report in 11s East open · Chart paused · Assignment expired · Space to resume"
+    },
+    {
+      "id": "2200-1152-large-keyboard-1",
+      "label": "Resume tab · 22:00 · 1 kn",
+      "brief": "This tab · Sable · Norwegian Sea · Patrol 22:00 elapsed · 98:00 left Orders · 036° · Speed 1 kn · Depth 38 m East exit selected · Report in 11s East open · Chart paused · Assignment expired · Space to resume This tab only · Manual save unchanged"
+    },
+    {
+      "id": "2200-1152-hover-0",
+      "label": "Manual save · 22:00 · 0 kn",
+      "brief": "Manual save · Sable · Norwegian Sea · Patrol 22:00 elapsed · 98:00 left Orders · 036° · Speed 0 kn · Depth 38 m East exit selected · Report in 11s East open · Chart paused · Assignment expired · Space to resume"
+    },
+    {
+      "id": "2200-1152-hover-1",
+      "label": "Resume tab · 22:00 · 1 kn",
+      "brief": "This tab · Sable · Norwegian Sea · Patrol 22:00 elapsed · 98:00 left Orders · 036° · Speed 1 kn · Depth 38 m East exit selected · Report in 11s East open · Chart paused · Assignment expired · Space to resume This tab only · Manual save unchanged"
+    },
+    {
+      "id": "2200-1152-keyboard-0",
+      "label": "Manual save · 22:00 · 0 kn",
+      "brief": "Manual save · Sable · Norwegian Sea · Patrol 22:00 elapsed · 98:00 left Orders · 036° · Speed 0 kn · Depth 38 m East exit selected · Report in 11s East open · Chart paused · Assignment expired · Space to resume"
+    },
+    {
+      "id": "2200-1152-keyboard-1",
+      "label": "Resume tab · 22:00 · 1 kn",
+      "brief": "This tab · Sable · Norwegian Sea · Patrol 22:00 elapsed · 98:00 left Orders · 036° · Speed 1 kn · Depth 38 m East exit selected · Report in 11s East open · Chart paused · Assignment expired · Space to resume This tab only · Manual save unchanged"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
