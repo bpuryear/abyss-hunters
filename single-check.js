@@ -12,12 +12,13 @@ import {positionOf,publicFrame} from './playback.js'
 const primary='abyss.single.1',backup=primary+'.backup'
 // Versions 3–5 keep their original crossing geometry. Updated orders
 // replay from the selected brief and elapsed time, never a saved status.
-const briefByVersion=new Map([[3,'crossing75'],[4,'crossing80'],[5,'crossing'],[6,'relief'],[7,'recall'],[8,'sealed'],[9,'berth'],[10,'queue'],[11,'slot'],[12,'exchange'],[13,'ocean110'],[14,'ocean111'],[15,'ocean112'],[16,'kelda145'],[17,'kelda147'],[18,'kelda151'],[19,'kelda155'],[20,'ocean158'],[21,'ocean159'],[22,'ocean160'],...[0,1,2,3].map(i=>[23+i,'ocean164-'+i]),...[0,1,2,3].map(i=>[27+i,'ocean165-'+i]),...[0,1,2,3].map(i=>[31+i,'ocean166-'+i]),...[0,1,2,3].map(i=>[35+i,'ocean172-'+i]),...[0,1,2,3].map(i=>[39+i,'ocean197-'+i]),...[0,1,2,3].map(i=>[43+i,'ocean199-'+i]),...[0,1,2,3].map(i=>[47+i,'ocean204-'+i])])
+const briefByVersion=new Map([[3,'crossing75'],[4,'crossing80'],[5,'crossing'],[6,'relief'],[7,'recall'],[8,'sealed'],[9,'berth'],[10,'queue'],[11,'slot'],[12,'exchange'],[13,'ocean110'],[14,'ocean111'],[15,'ocean112'],[16,'kelda145'],[17,'kelda147'],[18,'kelda151'],[19,'kelda155'],[20,'ocean158'],[21,'ocean159'],[22,'ocean160'],...[0,1,2,3].map(i=>[23+i,'ocean164-'+i]),...[0,1,2,3].map(i=>[27+i,'ocean165-'+i]),...[0,1,2,3].map(i=>[31+i,'ocean166-'+i]),...[0,1,2,3].map(i=>[35+i,'ocean172-'+i]),...[0,1,2,3].map(i=>[39+i,'ocean197-'+i]),...[0,1,2,3].map(i=>[43+i,'ocean199-'+i]),...[0,1,2,3].map(i=>[47+i,'ocean204-'+i]),...[0,1,2,3].map(i=>[51+i,'ocean207-'+i])])
 const departureVersion=new Map([...briefByVersion].filter(([version])=>version>=6).map(([version,brief])=>[brief,version]))
 const maxInputs=16384,maxBytes=768*1024
 // Journal versions 51–96 retain the original departure rules but omit
 // rhythm scoring. Keep the version in the checksum and across retries.
-// Extended patrols use only 97–100. Base ids 47–50 have no legacy form.
+// Extended patrols store 97–100 (original) or 101–104 (civilian shuttle).
+// Base ids 47+ have no legacy form. Strip the offset exactly once.
 const automaticOffset=50
 const dial=['heading','depth','speed']
 const simple=['guide','divert','fire','patch','declinePatch','repair','pump']
@@ -108,6 +109,7 @@ export function decodeBattle(raw){
     if(ordinary&&isWatch(seed))return null
     const state=startEncounter(seed,!!(code%2),Math.floor(code/2),planned,offshore,helm)
     if(patrol&&state.battle.patrol204!==true)return null
+    if(version>=51&&state.battle.convoy?.shuttle207!==true)return null
     if(automatic){
       if(!state.battle.wake)return null
       state.battle.wake.automatic=true
@@ -128,8 +130,7 @@ export function decodeBattle(raw){
     for(;;){
       review.push(reviewFrame(state))
       breaches.sample(state)
-      course.push({...positionOf(state),time:state.time})
-      if(course.length>38)course.shift()
+      if(state.time>=time-37)course.push({...positionOf(state),time:state.time})
       while(index<inputs.length){
         const row=inputs[index]
         if(!Array.isArray(row)||row.length!==3||!Number.isInteger(row[0])||
@@ -149,7 +150,7 @@ export function decodeBattle(raw){
 }
 
 function packetFor(s,time,inputs){
-  const version=s.battle.survey164?(s.battle.patrol204?47:s.battle.convoy?.priority?43:s.battle.convoy?.port197?39:s.battle.footprint172===true?35:s.battle.reports166?31:s.battle.coast165?27:23)+s.battle.relief164:s.battle.convoy?.flow?22:s.battle.strain?21:s.battle.current&&s.battle.pressure?20:s.battle.cargo?.revisions?19:s.battle.cargo?.ferry?18:s.battle.cargo?17:s.battle.kelda145?16:s.battle.ocean112?15:s.battle.ocean111?14:s.battle.ocean110?13:s.battle.duty?departureVersion.get(s.battle.duty.mode):
+  const version=s.battle.survey164?(s.battle.convoy?.shuttle207?51:s.battle.patrol204?47:s.battle.convoy?.priority?43:s.battle.convoy?.port197?39:s.battle.footprint172===true?35:s.battle.reports166?31:s.battle.coast165?27:23)+s.battle.relief164:s.battle.convoy?.flow?22:s.battle.strain?21:s.battle.current&&s.battle.pressure?20:s.battle.cargo?.revisions?19:s.battle.cargo?.ferry?18:s.battle.cargo?17:s.battle.kelda145?16:s.battle.ocean112?15:s.battle.ocean111?14:s.battle.ocean110?13:s.battle.duty?departureVersion.get(s.battle.duty.mode):
     s.battle.civilianCrossing?(s.battle.convoy.front!==undefined?5:s.battle.variableConvoy?4:3):s.battle.bluewater&&!s.battle.legacyOcean?2:1
   const storedVersion=s.battle.wake?.automatic===true&&!s.battle.wake.legacyStart?version+automaticOffset:version
   const packet=[storedVersion,s.battle.c.seed,time,inputs]
@@ -205,33 +206,54 @@ export function crewDrill(){
   return decodeBattle(JSON.stringify([...packet,checksum(JSON.stringify(packet))]))
 }
 
+// Keep one verified checkpoint, never a reference into the running boat.
+// Full restores always own their mutable review, course and breach history.
+let verified
+function remember(raw,state){
+  verified={raw,state:structuredClone(state),json:JSON.stringify(state)}
+}
+function checkpoint(raw,summary){
+  if(summary&&verified&&verified.raw===raw)
+    return {state:structuredClone(verified.state),inputs:JSON.parse(raw)[3]}
+  const replay=decodeBattle(raw)
+  if(replay)remember(raw,replay.state)
+  return replay
+}
 export function encodeBattle(s,inputs){
   if(!s.single||s.result)throw Error('No ongoing single battle')
   const raw=packetFor(s,s.time,inputs)
-  const replay=decodeBattle(raw)
+  const replay=verified?.raw===raw?verified:decodeBattle(raw)
   // A cinematic banner expires on its own and is not part of the simulation.
   const live={...s}
   delete live.followNotice
-  if(!replay||JSON.stringify(live)!==JSON.stringify(replay.state))
+  if(!replay||JSON.stringify(live)!==(replay.json??JSON.stringify(replay.state)))
     throw Error('Battle did not replay exactly')
   return raw
 }
 
 // Keep both original strings for the confirmation dialog. A decoded backup
 // can stay identical even when a different damaged primary arrives.
-export function battleSnapshot(storage){
+export function battleSnapshot(storage,summary=false){
   try{
     storage??=globalThis.localStorage
     const current=storage.getItem(primary),prior=storage.getItem(backup)
     const expected={current,prior}
-    const live=decodeBattle(current)
+    const live=checkpoint(current,summary)
     if(live)return {slot:{...live,raw:current,recovered:false},expected}
-    const old=decodeBattle(prior)
+    const old=checkpoint(prior,summary)
     if(old)return {slot:{...old,raw:prior,recovered:true},expected}
     return {slot:{invalid:current!==null||prior!==null},expected}
   }catch{return {slot:{unavailable:true}}}
 }
 
+// Consume the title screen replay only if BOTH original strings still match.
+export function unchangedBattle(expected,storage){
+  try{
+    storage??=globalThis.localStorage
+    return !!expected&&storage.getItem(primary)===expected.current&&
+      storage.getItem(backup)===expected.prior
+  }catch{return false}
+}
 export function loadBattle(storage){
   return battleSnapshot(storage).slot
 }
@@ -240,7 +262,7 @@ export function saveBattle(s,inputs,expected,storage){
   try{
     storage??=globalThis.localStorage
     const raw=encodeBattle(s,inputs)
-    const {slot,expected:actual}=battleSnapshot(storage)
+    const {slot,expected:actual}=battleSnapshot(storage,true)
     if(slot.unavailable)return false
     if(expected&&typeof expected==='object'){
       if(actual.current!==expected.current||actual.prior!==expected.prior)return false

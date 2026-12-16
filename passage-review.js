@@ -13,6 +13,20 @@ import {passageWindows,projectHold} from './passage-window.js'
 import {transitConflict} from './traffic.js'
 import {condition,pumpLimit} from './integrity.js'
 
+// Preserve the heading-to-actions tab order when all readings fit.
+export function observeForecasts(panel){
+  const readings=panel.querySelector('.routeReadings')
+  const measure=()=>{
+    readings.tabIndex=readings.scrollHeight>readings.clientHeight?0:-1
+  }
+  measure()
+  const observer=new ResizeObserver(()=>{
+    if(!readings.isConnected||!panel.open)observer.disconnect()
+    else measure()
+  })
+  observer.observe(readings)
+}
+
 function estimate(s,live,schedule=passageWindows(s),restartSpeed){
   const {projection,finish,noWindow,eta}=projectHold(s,schedule,restartSpeed)
   const {traffic,convoy}=s.battle
@@ -92,6 +106,8 @@ function crewTable(s,crew){
 export function passageMarkup(s,{current,alternate,speed,heading,limit,lossAt,crew},{paused=true,seeking=false,rate=1,reset}={}){
   const exits=manualOrders(s)
   const pending=!unlocked(s.battle)
+  const offer=exitOffer(s)
+  const neither=offer&&exits&&!s.battle.guided&&current.entry==='No entry'&&alternate.entry==='No entry'
   const showHolds=s.battle.duty?.handedAt||current.required!==alternate.required
   const entryDelta=alternate.eta-current.eta
   const finishDelta=alternate.finish-current.finish
@@ -112,6 +128,7 @@ export function passageMarkup(s,{current,alternate,speed,heading,limit,lossAt,cr
     const {minLate,finish}=route.revised
     if(minLate)return '≥'+minLate+' s late'
     if(route.schedule.unknown)return 'uncertain'
+    if(pending)return 'wait applies after the assignment'
     return finish?'ends '+clock(finish):'no full hold'
   }
   function timing({schedule,lane,required,entry,eta,finish,late,noWindow}){
@@ -148,24 +165,25 @@ export function passageMarkup(s,{current,alternate,speed,heading,limit,lossAt,cr
         else notes.push('◆ Possible finish '+clock(finish))
       }
     }
-    return track+notes.map(line=>'<p class="'+(line==='Convoy at entry'||line==='Convoy during hold'||line.startsWith('◆ Hold after')?'late':'holdNote')+'">'+line+'</p>').join('')
+    return (offer&&!bars&&!pin?'':track)+notes.map(line=>'<p class="'+(line==='Convoy at entry'||line==='Convoy during hold'||line.startsWith('◆ Hold after')?'late':'holdNote')+'">'+line+'</p>').join('')
   }
   const row=(route,label)=>{
     const {lane,entry,late,conflict,hold}=route
     const revisedTone=route.revised?.finish?'holdNote':route.revised?.minLate||!route.schedule.unknown?'late':''
     const miss=unlocked(s.battle)&&!route.revised&&route.minLate>0?
       'Hold at least '+route.minLate+' s late':'Too late for a full hold'
-    return `<section>
-    <div>${label}${showHolds?' · Hold '+route.required+' s':''}${route===current&&crew.length?'<button data-act="reviewCrew" aria-keyshortcuts="D">Review crew · D</button>':''}</div>
+    const compact=offer&&!crew.length
+    return `<section${compact?' class="compactExit"':''}>
+    ${compact?'':'<div>'+label+(showHolds&&!offer?' · Hold '+route.required+' s':'')+(route===current&&crew.length?'<button data-act="reviewCrew" aria-keyshortcuts="D">Review crew · D</button>':'')+'</div>'}
     <strong>${lane.title}<b>${entry==='On station'?'Inside':entry==='No entry'?(exits?exitDistance(route.distance):'No ETA'):'ETA '+entry}</b></strong>
     <p class="${lane.closed?'late':''}">${lane.text==='Open'?'Traffic clear now':lane.text.replace(' · no convoy',' · no convoy now')}</p>
     ${lane.detail?'<p>'+lane.detail+'</p>':''}
     ${entry==='On station'?'<p>'+hold+'</p>':''}
     ${conflict?'<p class="late">'+conflict+'</p>':''}
-    ${entry==='No entry'?'<p class="late">No entry by '+clock(s.deadline)+(route===current||exits&&!s.battle.guided?' on current orders.':held?' at the proposed speed.':' if switched.')+'</p>':''}
+    ${!neither&&entry==='No entry'?'<p class="late">No entry by '+clock(s.deadline)+(route===current||exits&&!s.battle.guided?' on current orders.':held?' at the proposed speed.':' if switched.')+'</p>':''}
     ${late?'<p class="late">'+miss+'</p>':''}
     ${timing(route)}
-    ${route.revised?'<p class="'+revisedTone+'">'+(s.battle.convoy?.priority?'If Fjord arrives solo':'After transfer')+' · '+route.revised.hold+' s · '+afterTransfer(route)+'</p>':''}
+    ${route.revised&&!neither?'<p class="'+revisedTone+'">'+(s.battle.convoy?.priority?'If Fjord arrives solo':'After transfer')+' · '+route.revised.hold+' s'+' · '+afterTransfer(route)+'</p>':''}
     ${route===current?crewTable(s,crew):''}
   </section>`
   }
@@ -175,18 +193,28 @@ export function passageMarkup(s,{current,alternate,speed,heading,limit,lossAt,cr
   const cap=limit.max<Math.max(s.targetSpeed,speed)?'<br><b class="late">'+limit.cause+' max '+limit.max+' kn</b>':''
   const command=held?'Auto helm · '+String(heading).padStart(3,'0')+'° · Order '+speed+' kn':'Switching sets Auto helm to '+speed+'&nbsp;kn'
   const resume=paused?'Esc keeps paused':seeking?'Esc resumes Next event':'Esc resumes '+rate+'×'
+  const keep=`<button data-act="close">Keep ${exits?current.lane.title:'course'}</button>`
+  const change=`<button data-act="confirmPassage">${exits?'Select':'Switch to'} ${alternate.lane.title}</button>`
   return `<section id="passageReview">
+    <div class="routeReadings" role="region" aria-label="Exit forecasts">
     <header>Paused ${clock(s.time)} → Limit ${clock(s.deadline)}${held?' · mm:ss':''}${cap}</header>
     ${reset?`<p class="holdCost">${clock(reset.time)} · ${reset.gate} · ${reset.seconds} s lost<br>${reset.detail}. ${reset.route||s.goal.name!==reset.gate?'':'Stay inside for '+s.goal.hold+' uninterrupted seconds once clear.'}</p>`:''}
     ${lossAt?'<p class="late">Flooding · loss at '+clock(lossAt)+' on current orders.</p>':''}
+    ${offer?portTerms(s):''}
+    ${neither?'<p class="late">Current orders reach neither exit by '+clock(s.deadline)+'.</p>':''}
     ${row(current,s.battle.guided?'Current course':'Manual course')}
     ${row(alternate,exits?'Other exit':'Proposed course')}
+    ${neither&&current.revised?'<p>Unbooked waits swap if Fjord arrives alone before your wait begins.</p>':''}
     ${comparison}
     ${warning}
-    ${exits?`<p>Selecting an exit keeps your heading, speed and depth orders${s.battle.guided?' and releases Auto helm':''}${s.battle.waypoint?' (W1 cleared)':''}.</p>
-    <p>${unlocked(s.battle)?'Stay':'After the objective, stay'} inside the selected exit for ${showHolds?'the time shown':s.goal.hold+' s'}. ${current.revised&&s.battle.duty?'Fjord must arrive alone by '+clock(s.battle.convoy.pilotAt)+' to swap holds.':'Stripes mark traffic.'}</p>`:`<p>${command}${s.battle.waypoint?' · clears W1':''}.</p>
+    ${offer?`<p>Stripes mark traffic. ${pending?(s.battle.patrol204?'After completion or expiry, ':'After the objective, '):''}${pending?'stay':'Stay'} inside for the listed wait.</p>
+    <p>Switching keeps helm orders${s.battle.guided?' and releases Auto helm':''}${s.battle.waypoint?' (W1 cleared)':''}.</p>`:exits?`<p>Selecting an exit keeps your heading, speed and depth orders${s.battle.guided?' and releases Auto helm':''}${s.battle.waypoint?' (W1 cleared)':''}.</p>
+    <p>${unlocked(s.battle)?'Stay':s.battle.patrol204?'After completion or expiry, stay':'After the objective, stay'} inside the selected exit for ${showHolds?'the time shown':s.goal.hold+' s'}. ${current.revised&&s.battle.duty?'Fjord must arrive alone by '+clock(s.battle.convoy.pilotAt)+' to swap holds.':'Stripes mark traffic.'}</p>`:`<p>${command}${s.battle.waypoint?' · clears W1':''}.</p>
     <p>${unlocked(s.battle)?'':'Finish the objective first. '}${showHolds?'Stay inside for the time shown.':'Stay inside for '+s.goal.hold+'&nbsp;s.'} ${reservation?reservation+' even if you switch.':current.revised?(s.battle.ocean112&&s.battle.duty?'Fjord must arrive alone by '+clock(s.battle.convoy.pilotAt)+' to swap holds.':'Fjord’s solo arrival will swap holds unless yours has started.'):'Stripes show traffic. No new damage or delays assumed.'}</p>`}
-    <footer class="${alternate.noWindow?'miss':''}">${portTerms(s)}<small>${resume}</small><button data-act="confirmPassage">${exits?'Select':'Switch to'} ${alternate.lane.title}</button><button data-act="close">Keep ${exits?current.lane.title:'course'}</button></footer>
+    </div>
+    <footer class="${alternate.noWindow?'miss':''}">
+      ${s.battle.exitBooking?portTerms(s):''}<small>${resume}</small>
+      ${offer?keep+change+bookingButton(s):change+keep}</footer>
   </section>`
 }
 
@@ -194,9 +222,20 @@ export function portTerms(s){
   const offer=exitOffer(s),b=s.battle
   if(b.exitBooking)return `<div class="portTerms">${pilotReservation(b)} at ${clock(b.exitBooking.time)}. Both holds fixed.</div>`
   if(!offer)return ''
-  const other=b.traffic[offer.lane==='main'?'alternate':'main'].name
-  return `<div class="portTerms">
-    <button data-act="bookExit" aria-describedby="bookingTerms">Book ${s.goal.name} · 90 s</button>
-    <span id="bookingTerms">Booking sets ${other} to 210 s. Both waits are final, even if Fjord arrives solo.${s.repairing?'':' You can still switch exits.'} Book before ${clock(offer.until)} or Fjord’s arrival, whichever comes first.</span>
+  const row=key=>{
+    const lane=b.traffic[key],selected=key===offer.lane
+    return `<tr${selected?' class="selectedWait"':''}><th scope="row">${lane.name.replace(' exit','')}${selected?' · selected':''}</th><td>${lane.hold} s</td><td>${selected?90:210} s</td></tr>`
+  }
+  return `<div class="portTerms" id="bookingTerms">
+    <table class="waitComparison" aria-label="Required time inside each exit">
+      <thead><tr><th scope="col">Exit</th><th scope="col">Now</th><th scope="col">If you book ${offer.lane==='main'?'East':'West'}</th></tr></thead>
+      <tbody>${row('main')}${row('alternate')}</tbody>
+    </table>
+    <span>Book before ${clock(offer.until)} or Fjord’s arrival, whichever comes first.</span>
+    <span>Both waits become fixed. Arrival may vary.${s.repairing?' Switch exits after repair.':' You can switch exits.'}</span>
   </div>`
+}
+
+export function bookingButton(s){
+  return exitOffer(s)?`<button data-act="bookExit" aria-describedby="bookingTerms">Book ${s.goal.name} · 90 s</button>`:''
 }

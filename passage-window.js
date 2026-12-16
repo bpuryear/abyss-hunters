@@ -1,7 +1,7 @@
 import {watchView} from './watch-view.js'
 import {unlocked} from './withdrawal.js'
 import {forecast} from './sim.js'
-import {scheduledTraffic} from './bluewater.js'
+import {forecastTraffic} from './bluewater.js'
 import {moveConvoy} from './convoy.js'
 import {bergenNear,convoyAtOuter} from './traffic.js'
 
@@ -30,15 +30,23 @@ export function civilianWindow(s){
   const gate=traffic.alternate
   const members=convoy.members.map(({id,name,kind,x,y,heading,speed,job})=>({id,name,kind,x,y,heading,speed,job}))
   if(members.some(interrupted))return {uncertain:true}
-  const group={splitAt:convoy.splitAt,front:convoy.front,west:convoy.west,north:convoy.north,members,delay:0,service:0,
-    history:Object.fromEntries(members.map(v=>[v.id,[{time:s.time,job:v.job}]]))}
+  const group={splitAt:convoy.splitAt,front:convoy.front,west:convoy.west,north:convoy.north,members,delay:0,service:0,outlook:true}
+  const trafficAt=forecastTraffic(traffic,group)
   // The chart publishes the surface current. Project the same lane
   // correction and drift without sharing any mutable live motion state.
   if(convoy.flow)group.flow={x:convoy.flow.x,y:convoy.flow.y}
+  // The posted tug schedule is public. Keep the projection independent of
+  // both live job history and the original port closure draw.
+  if(convoy.shuttle207){
+    group.shuttle207=true
+    if(convoy.terminal)group.terminal=convoy.terminal
+    if(convoy.shuttle)group.shuttle={...convoy.shuttle}
+    if(convoy.cargoPending)group.cargoPending=true
+  }
   const windows=[]
   let active,delay
   for(let t=s.time;t<=s.deadline;t++){
-    if(t>s.time)moveConvoy(group,t,scheduledTraffic(traffic,t))
+    if(t>s.time)moveConvoy(group,t,trafficAt(t))
     if(!delay){
       const ship=members.find(v=>v.job==='Yielding')
       if(ship)delay={name:ship.name,start:t}
@@ -52,6 +60,7 @@ export function civilianWindow(s){
       active=null
     }
     // A waiting ship can drift back across the edge on an adverse current.
+    if(group.shuttle207)continue
     if(group.flow?members.every(v=>v.job==='At anchor'&&!v.speed):
       members.every(v=>v.y>gate.y+gate.radius))break
   }

@@ -1,3 +1,7 @@
+import {kelpBed} from './models/kelp-bed.js'
+import {showAtlanticLife} from './models/patrol-life.js'
+import {pod} from './models/pod.js'
+import {shoal} from './models/shoal.js'
 import {pinView,pinnedView} from './stationary-view.js'
 import {departureFilm} from './departure-film.js'
 import {sediment} from './sediment.js'
@@ -22,11 +26,13 @@ import {coastRange} from './horizon.js'
 import {regions,vesselFor} from './regions.js'
 import {historical} from './historical.js'
 import {shipEffects} from './ship-effects.js'
+import {installGrounding} from './grounding-hull.js'
 import {weatherHull} from './weathering.js'
 import {skyShader} from './atmosphere.js'
 import {escort} from './escort.js'
 import {outpost} from './outpost.js'
 import {leakBay,openBay} from './integrity.js'
+import {crossingModel,showCrossing} from './models/crossing.js'
 import {groupModel} from './group-models.js'
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
@@ -856,6 +862,7 @@ export function createOcean(canvas){
  underwater.renderOrder=2
  const backdrop=waterBackdrop(scene,underwater)
  const floor=floorMesh(scene,uniforms,common)
+ const kelp=kelpBed(uniforms,common)
  const disturb=sediment(scene,uniforms,common)
  const sky=environment(dome,vertex,common+`
  void main(){
@@ -959,13 +966,13 @@ export function createOcean(canvas){
  let boat=baseBoat
  const rain=squall(scene)
  const models=new Map(),fires=new Map(),stock=new Map()
- let coast,coastKey
+ let coast,coastKey,fish,dolphins
  function periodModel(c,id){
    const key=c.region+':'+id
    if(!models.has(key)){
      const unit=vesselFor(c,id)
-     const year=regions[c.region].year,sable=id==='Sable'&&year===1987
-     const m=historical(unit,year,sable)
+     const year=regions[c.region].year,player=id==='Sable'
+     const m=historical(unit,year,player,player)
      if(id==='Sable')m.userData.bottom=new T.Box3().setFromObject(m,true).min.y
      if(m.userData.sailBase)for(const {material} of m.children)
        material.defines={...material.defines,ABYSS_SABLE_FINISH:1}
@@ -974,6 +981,7 @@ export function createOcean(canvas){
        filteredLight(m,m.userData.level)
      }
      weatherHull(m)
+     if(id==='Sable')m.userData.setGrounding=installGrounding(m,unit)
      scene.add(m)
      models.set(key,m)
    }
@@ -1060,6 +1068,7 @@ export function createOcean(canvas){
    const region=regions[b?.c.region], year=region?.year
    boat.visible=false
    boat=region?periodModel(b.c,'Sable'):baseBoat
+   boat.userData.setGrounding?.(s.single?history?.grounding:null,s.time+fraction)
    boat.userData.setDamage?.(Math.min(2,b.own.drive+b.own.helm+b.own.trim),s.single?history?.scars:null)
    const publicTrack=c=>s.contacts?.includes(c)&&c.confidence>=.85 &&
      (Math.hypot(c.x-s.x,c.y-s.y)<=2400||(b&&(b.assigned||c.id==='C04')))
@@ -1099,7 +1108,7 @@ export function createOcean(canvas){
      az=a;el=e;rad=r;focusAngle=angle
      // A contact can disappear while the simulation clock is paused.
      const publicIds=s.contacts?.filter(publicTrack).map(c=>c.id).join(',')
-     const key=[bed?.id,publicIds,singleLock?.id,group?.x,group?.y,group?.radius,light,fraction,poseFraction,render.followBoat,render.bridgeInset,autoElevation,lowOrbit,bluewater,inWake,b?.wake?.run?.start,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
+     const key=[eco,bed?.id,publicIds,singleLock?.id,group?.x,group?.y,group?.radius,light,fraction,poseFraction,render.followBoat,render.bridgeInset,autoElevation,lowOrbit,bluewater,inWake,b?.wake?.run?.start,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
      if(!force&&cached===key)return
      cached=key
    }else cached=''
@@ -1159,7 +1168,7 @@ export function createOcean(canvas){
    sky.position.copy(origin)
    waterMesh.position.copy(origin)
    const heading=(s.heading??0)*Math.PI/180
-   floor(s,camera.position,heading,depth,bed)
+   const patch=floor(s,camera.position,heading,depth,bed)
    const below=depth-camera.position.y,submerged=below>0
    const sink=.23+.77*Math.exp(-Math.max(below,0)*.006)
    uniforms.seaFrame.value.set(s.x??0,-(s.y??0),Math.cos(heading),Math.sin(heading))
@@ -1179,7 +1188,9 @@ export function createOcean(canvas){
    if(group)sky.visible=false
    if(coast)coast.visible=false
    sky.renderOrder=2
-   if(region&&!underwater.visible&&(!group||bed)){
+   // Once below the wave zone, the floor fades to open water at 320 m.
+   // A distant sunlit coast beyond it would read as a floating orange seam.
+   if(region&&!underwater.visible&&(!group||bed)&&(!bed||below<=3)){
      // Free sailing changes geography without changing the period fleet.
      const area=bed?b.relief164:b.c.region
      const key=area+':'+b.index+':'+(bed?.id??'scenic')
@@ -1268,16 +1279,18 @@ export function createOcean(canvas){
      // ships beyond the finite water grid could appear above its edge.
      const pivot=group||focus||s
      if(bluewater&&focus!==c&&!(group&&civilian)&&Math.hypot(c.x-pivot.x,c.y-pivot.y)>1900)continue
+     const detailed=civilian&&showCrossing(year,c.id,focus===c&&!group&&!inWake,eco)
      let m=contacts.get(c.id)
-     if(!m||m.userData.year!==year){
+     if(!m||m.userData.year!==year||m.userData.crossing!==detailed){
        const silhouette=c.id==='C02'?'ferry':c.id==='C03'?'tug':'cargo'
-       const key=(year??0)+':'+c.id
+       const key=(year??0)+':'+c.id+(detailed?':detail':'')
        if(!stock.has(key)){
-         const model=civilian?groupModel(c.id==='G2'?'bergen':c.kind):c.id==='C07'?outpost(year):region?periodModel(b.c,c.id):c.id==='C06'?escort():vessel(kind==='ship'?silhouette:c.id==='C04'?'gannet':false)
+         const model=detailed?crossingModel(c.id):civilian?groupModel(c.id==='G2'?'bergen':c.kind):c.id==='C07'?outpost(year):region?periodModel(b.c,c.id):c.id==='C06'?escort():vessel(kind==='ship'?silhouette:c.id==='C04'?'gannet':false)
          stock.set(key,model)
        }
        m=stock.get(key)
        m.userData.year=year
+       m.userData.crossing=detailed
        if(kind==='sub'&&!region&&!m.userData.level){
          m.userData.level={value:0}
          filteredLight(m,m.userData.level)
@@ -1366,14 +1379,26 @@ export function createOcean(canvas){
        }
        if(!model?.visible||!model.userData.setRiggingDetail)continue
        const distance=-eyePoint.copy(model.position).applyMatrix4(camera.matrixWorldInverse).z
-       const ppm=light&&distance>0?.5*height*camera.projectionMatrix.elements[5]/distance:Infinity
+       const ppm=(light||model.userData.crossing)&&distance>0?.5*height*camera.projectionMatrix.elements[5]/distance:Infinity
        model.userData.setRiggingDetail(ppm)
      }
    }
+   kelp(patch,bed,camera,s.time+fraction,light)
    disturb(s,submerged&&boat.visible&&!inWake?history?.silt:null,bed,camera.position,depth,fraction,light)
    rain(camera,t,s.storm,submerged,light)
    trail.underwater(s,seaTime,submerged&&boat.visible&&!inWake&&camera.position.lengthSq()<400*400,height,bed&&region?hullLift:undefined)
    trail.draw(s,t,light,camera.position.y>depth)
+   const wildlife=showAtlanticLife(b,submerged,eco,focus||group||inWake||transit>0)
+   if(wildlife){
+     const swim=s.time+fraction
+     fish??=shoal(scene,sun.position)
+     fish(s.x,s.y,heading,depth,camera,swim,bed,s.hazards,sink,boat.position.y)
+     dolphins??=pod(scene,sun.position)
+     dolphins(s.x,s.y,heading,depth,camera,swim,bed,s.hazards,sink,boat.position.y)
+   }else{
+     fish?.hide()
+     dolphins?.hide()
+   }
    backdrop(renderer,camera,width,height,!force&&!frozen&&!render.nativeWater&&!eco)
    renderer.render(scene,camera)
  }

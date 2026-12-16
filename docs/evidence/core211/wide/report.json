@@ -1,0 +1,127 @@
+{
+  "sha256": "60a48ec2c385cb3303d50d86315e1377e4911b7816a51d99f45d0c8bd9ffecbc",
+  "browser": "156.0.8078.79",
+  "fixture": "[95,28,415,[[0,\"ocean199-2\",0,\"manual\"],[415,\"support\",0],[415,\"repair\",null],[415,\"survey\",\"Visual\"]],3684468380]",
+  "runs": [
+    {
+      "viewport": {
+        "width": 1700,
+        "height": 720
+      },
+      "opened": [
+        "main",
+        "support"
+      ],
+      "start": {
+        "bridge": true,
+        "clock": "06:55 / 22:00",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "locked": true,
+        "controls": [
+          {
+            "selector": "#bridgeDamage",
+            "label": "Damage",
+            "usable": true,
+            "x": 1464.3125,
+            "y": 597.8125,
+            "width": 106.640625,
+            "height": 32
+          },
+          {
+            "selector": "[data-act=supportDeck]",
+            "label": "Support · Workshop 45s left · Crew 60s",
+            "usable": true,
+            "x": 98.0625,
+            "y": 10,
+            "width": 174,
+            "height": 39
+          }
+        ],
+        "readings": {
+          "heading": {
+            "text": "036°",
+            "visible": true
+          },
+          "speed": {
+            "text": "9 kn",
+            "visible": true
+          },
+          "order": {
+            "text": "Set 0 kn Repair 60s",
+            "visible": true
+          },
+          "support": {
+            "text": "45s left · Crew 60s",
+            "visible": true
+          }
+        }
+      }
+    },
+    {
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "opened": [
+        "main",
+        "support"
+      ],
+      "start": {
+        "bridge": true,
+        "clock": "06:55 / 22:00",
+        "paused": true,
+        "orders": [
+          "36",
+          "0",
+          "38"
+        ],
+        "locked": true,
+        "controls": [
+          {
+            "selector": "#bridgeDamage",
+            "label": "Damage",
+            "usable": true,
+            "x": 1681.3125,
+            "y": 950.40625,
+            "width": 108.140625,
+            "height": 32
+          },
+          {
+            "selector": "[data-act=supportDeck]",
+            "label": "Support · Workshop 45s left · Crew 60s",
+            "usable": true,
+            "x": 117.0625,
+            "y": 10,
+            "width": 174,
+            "height": 39
+          }
+        ],
+        "readings": {
+          "heading": {
+            "text": "036°",
+            "visible": true
+          },
+          "speed": {
+            "text": "9 kn",
+            "visible": true
+          },
+          "order": {
+            "text": "Set 0 kn Repair 60s",
+            "visible": true
+          },
+          "support": {
+            "text": "45s left · Crew 60s",
+            "visible": true
+          }
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

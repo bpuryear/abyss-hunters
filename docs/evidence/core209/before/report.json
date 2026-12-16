@@ -1,0 +1,114 @@
+{
+  "baseline": true,
+  "viewport": {
+    "width": 1152,
+    "height": 720
+  },
+  "fixture": "[103,7,1320,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],31943149]",
+  "sha256": "fe0de859dbe79a16028adc2231bab092f4c4f4a5aa312b78044a433e1549844d",
+  "browser": "156.0.8078.79",
+  "method": "Three fresh browser contexts. Real time in milliseconds from Q keydown capture to first animation frame with visible exit controls, then to the following frame. Repeat after Escape without advancing simulation. No virtual clock.",
+  "runs": [
+    {
+      "before": {
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ],
+        "mode": "Sable · Manual helm",
+        "clock": "22:00 / 120:00",
+        "paused": true
+      },
+      "first": {
+        "visibleMs": 260,
+        "nextFrameMs": 273
+      },
+      "repeat": {
+        "visibleMs": 204,
+        "nextFrameMs": 216
+      },
+      "after": {
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ],
+        "mode": "Sable · Manual helm",
+        "clock": "22:00 / 120:00",
+        "paused": true
+      }
+    },
+    {
+      "before": {
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ],
+        "mode": "Sable · Manual helm",
+        "clock": "22:00 / 120:00",
+        "paused": true
+      },
+      "first": {
+        "visibleMs": 1710,
+        "nextFrameMs": 1810
+      },
+      "repeat": {
+        "visibleMs": 506,
+        "nextFrameMs": 527
+      },
+      "after": {
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ],
+        "mode": "Sable · Manual helm",
+        "clock": "22:00 / 120:00",
+        "paused": true
+      }
+    },
+    {
+      "before": {
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ],
+        "mode": "Sable · Manual helm",
+        "clock": "22:00 / 120:00",
+        "paused": true
+      },
+      "first": {
+        "visibleMs": 350,
+        "nextFrameMs": 357
+      },
+      "repeat": {
+        "visibleMs": 397,
+        "nextFrameMs": 412
+      },
+      "after": {
+        "helm": [
+          "36",
+          "0",
+          "38"
+        ],
+        "mode": "Sable · Manual helm",
+        "clock": "22:00 / 120:00",
+        "paused": true
+      }
+    }
+  ],
+  "errors": [],
+  "text": "Compare exits\nPaused 22:00 → Limit 120:00\nMANUAL COURSE · HOLD 12 S\nEast exit\n5.74 km\n\nTraffic clear now\n\nNo entry by 120:00 on current orders.\n\nOTHER EXIT · HOLD 210 S\nWest exit\n7.24 km\n\nClear now · Bergen nearby\n\n1682 m from the circle edge\n\nNo entry by 120:00 on current orders.\n\nSelecting an exit keeps your heading, speed and depth orders.\n\nStay inside the selected exit for the time shown. Stripes mark traffic.\n\nEsc keeps paused\nSelect West exit\nKeep East exit",
+  "first": {
+    "medianVisibleMs": 350,
+    "medianNextFrameMs": 357
+  },
+  "repeat": {
+    "medianVisibleMs": 397,
+    "medianNextFrameMs": 412
+  },
+  "passed": true
+}

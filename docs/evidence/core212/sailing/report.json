@@ -1,0 +1,74 @@
+{
+  "viewport": {
+    "width": 1152,
+    "height": 720
+  },
+  "sha256": "7458d5d78ab129a9704eb33f27ddf1e663f53408b260586622996850c90e91a1",
+  "browser": "156.0.8078.79",
+  "fixture": "[103,7,1934,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],3490474664]",
+  "before": {
+    "x": -1512.3636896731375,
+    "y": 9108.138713081233,
+    "speed": 0,
+    "job": "At anchor",
+    "history": [
+      {
+        "time": 0,
+        "job": "Under way"
+      },
+      {
+        "time": 106,
+        "job": "Waiting"
+      },
+      {
+        "time": 596,
+        "job": "Under way"
+      },
+      {
+        "time": 1268,
+        "job": "At anchor"
+      }
+    ]
+  },
+  "departure": 1935,
+  "event": "Puffin · Southbound with Bergen’s cargo.",
+  "errors": [],
+  "start": "32:14 / 120:00",
+  "anchored": "32:14 · Paused\n\nCamera · Sable\n\nFjord\nAt anchor\nBergen\nAt anchor\nPuffin\nAt anchor\nPuffin · Tug\n8.32 km from Sable\nNorth berth · Crew until 32:15\nBergen’s cargo · Southbound 32:15 · Original 28:00\nThrough water\n186°\n0.0 kn\nOver ground\n—\n0.0 kn\nCurrent to\n006°\n0.9 kn\nRecent activity\n21:08\nAt anchor\n09:56\nUnder way\n01:46\nHolding back for convoy\n00:00\nUnder way\nLive report · Puffin\nFit Sable + Puffin on chart\nBack\nFollow Puffin in exterior",
+  "after": "32:59 / 120:00",
+  "moving": "32:59 · Paused\n\nCamera · Sable\n\nFjord\nAt anchor\nBergen\nAt anchor\nPuffin\nSouthbound\nPuffin · Tug\n8.27 km from Sable\nBergen’s cargo · Southbound since 32:15 · Original 28:00\nThrough water\n186°\n4.0 kn\nOver ground\n186°\n3.1 kn\nCurrent to\n006°\n0.9 kn\nRecent activity\n32:15\nSouthbound\n21:08\nAt anchor\n09:56\nUnder way\n01:46\nHolding back for convoy\n00:00\nUnder way\nLive report · Puffin\nFit Sable + Puffin on chart\nBack\nFollow Puffin in exterior",
+  "watch": "Watch log\nMove left\nExpand\nSABLE　/　DEPTH RECORD\nPAUSED 32:59 · 38 M\n0 m\n15 m\n30 m\n45 m\n00:00\n06:36\n13:12\n19:48\n26:24\n32:59\nReview 32:59\nActual 38 m\nOrdered 38 m\n0.0 kn　·　036°　·　Water 0%\nLatest\nFirst sample 00:00\nReached 00:00\nREPORTS\nNEWEST FIRST · PATROL AND CONTACTS\nPuffin · Southbound with Bergen’s cargo.\nPuffin takes Bergen’s delayed cargo. Southbound 32:15 instead of 29:15.\nAssignment expired. Return via either exit or continue patrol.\nPuffin · At north berth. Crew busy. Southbound 29:15 instead of 28:00.\nConvoy traffic clear of West exit.\nEast exit · transit clear.\nBergen entering West exit.\nEast exit closed for traffic.\nFjord arrived · Pilot moved · East 12 s · West 210 s\nHeavy seas building. Stay at least 15 m below.\nPort booking closed. No fixed waits reserved.\nBergen · Berth reopened. Under way.\nFjord leaves for pilot · Puffin stays with Bergen.\nBergen · Berth closed. Slowing to a stop.\nPatrol started.\nSelect a report to review depth. Orders appear one second later.\nClose · Stay paused",
+  "saved": "[103,7,1979,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],3155146773]",
+  "puffin": {
+    "x": -1514.9119901006454,
+    "y": 9081.904368559093,
+    "speed": 4.049999999999998,
+    "job": "Southbound",
+    "history": [
+      {
+        "time": 0,
+        "job": "Under way"
+      },
+      {
+        "time": 106,
+        "job": "Waiting"
+      },
+      {
+        "time": 596,
+        "job": "Under way"
+      },
+      {
+        "time": 1268,
+        "job": "At anchor"
+      },
+      {
+        "time": 1935,
+        "job": "Southbound"
+      }
+    ]
+  },
+  "travelMetres": 26.357819856261788,
+  "reloaded": "32:59 / 120:00",
+  "restored": "32:59 · Paused\n\nCamera · Sable\n\nFjord\nAt anchor\nBergen\nAt anchor\nPuffin\nSouthbound\nPuffin · Tug\n8.27 km from Sable\nBergen’s cargo · Southbound since 32:15 · Original 28:00\nThrough water\n186°\n4.0 kn\nOver ground\n186°\n3.1 kn\nCurrent to\n006°\n0.9 kn\nRecent activity\n32:15\nSouthbound\n21:08\nAt anchor\n09:56\nUnder way\n01:46\nHolding back for convoy\n00:00\nUnder way\nLive report · Puffin\nFit Sable + Puffin on chart\nBack\nFollow Puffin in exterior",
+  "passed": true
+}

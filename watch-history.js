@@ -18,6 +18,18 @@ export function watchEntries(state,last){
   return {lines:visible.map(e=>e.line),times:visible.map(e=>e.time)}
 }
 
+// A delivery may outlive its schedule revision in the rolling patrol log.
+// Keep the revision attached to that report, outside the live message stream.
+export function earlierChange(frames,lines,times,index){
+  const delivery=frames[times[index]]
+  const time=delivery?.shuttleDelivery
+  if(!Number.isInteger(time)||time>=delivery.time||delivery.convoy!==lines[index])return
+  const change=frames[time]
+  if(!change?.shuttleChange||!change.convoy||change.time!==time)return
+  if(times.some((t,i)=>t===time&&lines[i]===change.convoy))return
+  return clock(time)+' · '+change.convoy
+}
+
 export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialTime){
   const last=frames.length-1
   const {lines,times}=watchEntries(state,last)
@@ -56,6 +68,7 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
   const end=root.querySelector('[data-end]')
   const details=root.querySelector('.logDetails span')
   rows(list,lines,lines.length,times)
+  const reports=Array.from(list.children)
   const crewPanel=root.querySelector('#crewRecord')
   function showCrew(f){
     const c=f.crew
@@ -86,14 +99,23 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
     end.disabled=reached==null&&changed==null
     end.onclick=()=>select(reached??changed)
     latest.disabled=time===last
-    for(const row of list.children){
+    for(const row of reports){
       const stamp=Number(row.dataset.time)
       row.setAttribute('aria-pressed',String(stamp===time))
       row.classList.toggle('laterReport',stamp>time)
     }
   }
-  for(const [i,row] of Array.from(list.children).entries()){
+  for(const [i,row] of reports.entries()){
     const time=times[i]
+    const earlier=earlierChange(frames,lines,times,i)
+    if(earlier){
+      const link=document.createElement('details')
+      link.className='earlierChange'
+      const summary=document.createElement('summary')
+      summary.textContent='Earlier change'
+      link.append(summary,earlier)
+      row.after(link)
+    }
     row.dataset.time=time
     row.tabIndex=0
     row.setAttribute('role','button')

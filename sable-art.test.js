@@ -82,13 +82,18 @@ test('rounded bow closes on axis and widens smoothly to the registered beam',()=
   }
 })
 
-test('detail flag leaves early Sable models and other 1987 submarines unchanged',()=>{
+test('detail flag preserves other hulls and the Gato below the original tower footing',()=>{
   for(const [i,{year}] of regions.entries()){
     const units=year===1987?fleets[i].filter(u=>u.shape==='sub'&&u!==sable):[vesselFor({region:i},'Sable')]
     for(const unit of units){
       const normal=mesh(unit,year),detailed=mesh(unit,year,true)
       for(const key of ['position','normal','color']){
-        assert.deepEqual(detailed.attributes[key].array,normal.attributes[key].array,unit.name+' '+key)
+        if(year===1944&&unit.name==='Gato class'){
+          // The old tower extended down inside the deck to 0.87 times the hull radius.
+          const belowDeck=g=>g.attributes[key].array.filter((_,j)=>
+            g.attributes.position.getY(Math.floor(j/3))<.435*unit.beam-.001)
+          assert.deepEqual(belowDeck(detailed),belowDeck(normal),key)
+        }else assert.deepEqual(detailed.attributes[key].array,normal.attributes[key].array,unit.name+' '+key)
       }
     }
   }

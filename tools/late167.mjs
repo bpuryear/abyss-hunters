@@ -54,7 +54,11 @@ try{
   await tick(250)
   assert.match(await p.innerText('[data-act=confirmPassage]'),/West/i)
   await act('confirmPassage')
-  assert.match(await p.innerText('#objective'),/West exit/i)
+  if(out.endsWith('/before'))assert.match(await p.innerText('#objective'),/West exit/i)
+  else{
+    assert.equal(await p.innerText('#objective:visible'),'Now · Hunt Petrel')
+    assert.equal(await p.textContent('#alternateLane small:visible'),'◆ Return · West · 12 s')
+  }
   await setRate(32)
   async function capture(name){
     const clock=await p.innerText('#clock')

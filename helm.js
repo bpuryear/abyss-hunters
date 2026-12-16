@@ -6,7 +6,20 @@ import {clock} from './operations.js'
 import {floodRisk} from './support.js'
 import {speedLimit} from './speed-limit.js'
 import {hullState} from './campaign.js'
-import {breachRisk,waterReadout,pumpLimit} from './integrity.js'
+import {breachRisk,waterReadout,waterFlow,pumpLimit} from './integrity.js'
+// A repair can hold a single leak at zero. Keep the larger damage
+// readout for accumulated water, increasing flow or structural danger.
+export function stableRepair(s){
+  return s.repairing>0&&!s.damage&&s.hull>=50&&s.battle.own.water===0&&
+    waterFlow(s.battle.own,true,false)===0
+}
+
+// Crossing news can be appended to the same report on the same tick.
+// Only the isolated damage notice duplicates the active watch.
+export function repairNotice(text){
+  return /^Sable hit\. (Drive|Helm|Trim) damaged · [^.]+\.$/.test(text)
+}
+
 export function helmMode(s){
   const b=s.battle
   return (b.survey164?'Sable · ':'')+(b.guided?'Auto · '+(b.waypoint?.stop?'W1 brake':b.waypoint?'W1':s.goal.name):'Manual helm')
@@ -129,7 +142,9 @@ export function mountHelm(container,command){
         root.style.setProperty('--speed-limit',100*limit.max/max+'%')
         input.setAttribute('aria-valuetext',s.battle?.repairResume?'Engines locked. 16 knots queued at '+clock(s.time+s.repairing):blocked?'Engines locked until '+clock(s.time+s.repairing):value+(value===1?' knot ordered':' knots ordered')+(limit.cause?', '+limit.cause+' maximum '+limit.max+' knots':''))
       }
-      requested.textContent=blocked?(key==='speed'&&s.battle?.repairResume?'16 kn queued':'Locked'):'Set '+display(d,value)+(key==='speed'&&limit.cause?'\n'+limit.cause+' Max '+limit.max:'')
+      const locked=key!=='speed'?'Locked':s.battle?.repairResume?'16 kn queued':
+        s.battle?.reports166?'Set '+display(d,value)+'\nRepair '+s.repairing+'s':'Locked'
+      requested.textContent=blocked?locked:'Set '+display(d,value)+(key==='speed'&&limit.cause?'\n'+limit.cause+' Max '+limit.max:'')
       root.style.setProperty('--reading',Math.min(100,s[key]/max*100)+'%')
       root.classList.toggle('pending',value!==Math.round(s[key])||blocked)
     }
@@ -199,7 +214,7 @@ export function mountHelm(container,command){
     const water=b&&waterReadout(b.own,s.repairing,b.pumping)
     const leak=water?.leak
     // Keep independent structural damage visible after a leak is sealed.
-    const status=s.hull&&water&&(water.urgent||s.hull===100&&b.own.water)?water.badge:hullState(s)
+    const status=s.hull&&water&&(water.urgent||s.hull===100&&b.own.water)?water.label:hullState(s)
     hull.textContent=status
     hull.style.color=status==='Sound'?'var(--mint)':'#ff9b78'
     bar.style.width=s.hull+'%'

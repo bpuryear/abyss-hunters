@@ -87,7 +87,7 @@
   & #depthAhead output{float:none;display:block}
   & #depthAhead>div:last-child span{font:500 12px var(--display);color:#adc2d4}
   & #depthAhead>div:last-child output{font:500 14px var(--mono)}
-  & #depthAhead>div:last-child strong{max-width:125px}
+  & #depthAhead>div:last-child strong{white-space:nowrap}
   & #depthAhead span{white-space:nowrap}
   & #aheadJump{order:1;width:100%}
   & #closeAhead{
@@ -104,4 +104,15 @@
 #game.regionalOrders :is(#objective,#liveLeg p){
   white-space:pre-line;
   &::first-line{font-weight:650;color:#a6e5ef}
+}
+
+/* During a stable repair the watch carries the fault, the speed dial
+   carries the order, and the support button keeps its own live timer. */
+#game.bridge.bridgeRepair.single.exterior{
+  & #top .stations button[data-act=supportDeck]:not([hidden]){
+    display:block;border-bottom-color:#a0d2c9
+  }
+  & #stage #battle :is(#faults,#repairEffect){display:none}
+  & #stage #watch strong{font:600 13px/1.45 var(--display)}
+  & #helm .instrument:has(#speedVal) .ordered{font:500 11px/12px var(--mono)}
 }

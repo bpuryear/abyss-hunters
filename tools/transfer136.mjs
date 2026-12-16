@@ -70,6 +70,7 @@ try{
         assert.equal(await paused(),true)
         assert.match(await p.innerText('#chartReading'),/Fjord · 10:43.*Holds swapped.*East 210 s · West 12 s/s)
         if(!divert)await shot(watch)
+        const originalHeading=await p.inputValue('#heading')
         await p.keyboard.press('q')
         await tick(100)
         assert.ok(await p.isVisible('#passageReview'))
@@ -93,6 +94,18 @@ try{
         assert.equal(await paused(),true)
         assert.match(await p.innerText('#clock'),/^10:43/)
         assert.equal(await p.inputValue('#speed'),'16')
+        assert.equal(await p.inputValue('#heading'),originalHeading)
+        // Selecting West now releases automatic steering. Issue a separate
+        // helm command via the visible range input for each manual crossing.
+        if(divert){
+          assert.match(await p.innerText('#helmMode'),/Manual/)
+          const heading=watch==='A'?318:332
+          await p.locator('#heading').press('End')
+          for(let h=359;h>heading;h--)await p.keyboard.press('ArrowLeft')
+          assert.equal(await p.inputValue('#heading'),String(heading))
+          await p.locator('#heading').blur()
+          await tick(100)
+        }
         for(let i=0;i<25&&!await done();i++){
           await p.keyboard.press('n')
           await tick(100)
@@ -103,7 +116,7 @@ try{
         const won=watch==='A'?!divert:divert
         assert.ok(end.dialog.includes('#512345'+(watch==='A'?'145':'241')))
         assert.equal(end.dialog.includes('Patrol complete'),won)
-        assert.ok(end.time.startsWith(won?watch==='A'?'21:44':'21:57':'22:00'))
+        assert.ok(end.time.startsWith(won?watch==='A'?'21:44':'21:59':'22:00'))
       }
     }
   }

@@ -1,0 +1,92 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "sha256": "92e0948a8603e5a59cbe1281d2fa10d6349e65d4bd8a00096fdc26fe4d12f2ba",
+  "browser": "156.0.8078.79",
+  "steps": [
+    {
+      "name": "full",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 374.828125
+      },
+      "selection": "+6:00 · Depth 38 m",
+      "seconds": 360,
+      "exterior": false
+    },
+    {
+      "name": "end",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 374.828125
+      },
+      "selection": "+6:00 · Depth 38 m",
+      "seconds": 360,
+      "exterior": false
+    },
+    {
+      "name": "home",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 374.828125
+      },
+      "selection": "Now · Depth 38 m",
+      "seconds": 0,
+      "exterior": false
+    },
+    {
+      "name": "ahead",
+      "map": {
+        "x": 0,
+        "y": 48,
+        "width": 976,
+        "height": 374.828125
+      },
+      "selection": "+0:35 · Depth 38 m",
+      "seconds": 35,
+      "exterior": false
+    },
+    {
+      "name": "inset",
+      "map": {
+        "x": 10,
+        "y": 464,
+        "width": 268.796875,
+        "height": 214
+      },
+      "selection": "+6:00 · Depth 38 m",
+      "seconds": 360,
+      "exterior": true
+    },
+    {
+      "name": "closed",
+      "map": {
+        "x": 10,
+        "y": 464,
+        "width": 268.796875,
+        "height": 214
+      },
+      "selection": null,
+      "seconds": null,
+      "exterior": true
+    }
+  ],
+  "errors": [],
+  "start": {
+    "clock": "00:00 / 22:00",
+    "orders": {
+      "heading": "36",
+      "speed": "9",
+      "depth": "38"
+    }
+  },
+  "passed": true
+}

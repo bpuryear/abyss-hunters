@@ -1,0 +1,93 @@
+{
+  "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "bed": "gebco26-2-0",
+  "floor": 107.25,
+  "width": 640,
+  "height": 360,
+  "warmup": 3,
+  "samples": 10,
+  "rows": [
+    {
+      "clearance": 6,
+      "pitch": 52,
+      "changedPixels": 134474,
+      "previous": {
+        "median": 48.2,
+        "max": 60.1,
+        "ms": [
+          54.4,
+          58.8,
+          43.1,
+          40.7,
+          60.1,
+          47.7,
+          48.7,
+          43.3,
+          58.5,
+          46.2
+        ]
+      },
+      "current": {
+        "median": 60.7,
+        "max": 117.4,
+        "ms": [
+          72.4,
+          55.4,
+          74,
+          63.5,
+          50.2,
+          57.9,
+          51.5,
+          65.3,
+          117.4,
+          49.9
+        ]
+      }
+    },
+    {
+      "clearance": 32,
+      "pitch": 20,
+      "changedPixels": 83562,
+      "previous": {
+        "median": 87.5,
+        "max": 130.7,
+        "ms": [
+          67.5,
+          77.4,
+          85.1,
+          64,
+          79.1,
+          100.6,
+          89.9,
+          109.2,
+          130.7,
+          116.4
+        ]
+      },
+      "current": {
+        "median": 102.2,
+        "max": 191.9,
+        "ms": [
+          86.1,
+          88.7,
+          91.3,
+          77.5,
+          102.7,
+          101.7,
+          191.9,
+          133.8,
+          127.6,
+          152.1
+        ]
+      }
+    }
+  ],
+  "browser": "156.0.8078.79",
+  "revision": "5f8fde3532ce7f8055dc6461a7d5445b24477049",
+  "files": {
+    "previous": "c9377f89164f4c349fbcc8c24e7f89f5b13e7803d27f45be4be8b2e62d5b846b",
+    "current": "e0c4d1fbab152cb7af60e998f4cb03057f8fd23493d119f9991de1c1bbc51924",
+    "shingle": "a1afa434ebf14125e6e69214db81fdc43f8323efe585952de698ef0565ed39c3"
+  },
+  "method": "Single isolated floor draw with antialiasing and synchronous one-pixel readback. Alternating order after warmup. Real shared noise, underwater tint, GEBCO at Norwegian Sea origin. Camera height in metres off bed, pitch degrees below horizontal. Changed pixels have RGB channel delta ≥3. Milliseconds include host scheduling, software rendering and readback. Excludes grid generation, scene construction and other draws. No game FPS or target GPU measurement."
+}

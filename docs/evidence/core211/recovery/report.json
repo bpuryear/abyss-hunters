@@ -1,0 +1,175 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "fixture": "[95,28,415,[[0,\"ocean199-2\",0,\"manual\"],[415,\"support\",0],[415,\"repair\",null],[415,\"survey\",\"Visual\"]],3684468380]",
+  "sha256": "60a48ec2c385cb3303d50d86315e1377e4911b7816a51d99f45d0c8bd9ffecbc",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "initial": {
+    "time": "06:55",
+    "paused": true,
+    "helm": [
+      "36",
+      "0",
+      "38"
+    ],
+    "actual": "9 kn",
+    "label": "Set 0 kn Repair 60s",
+    "spoken": "Engines locked until 07:55",
+    "disabled": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "halfway": {
+    "time": "07:25",
+    "paused": true,
+    "helm": [
+      "36",
+      "0",
+      "38"
+    ],
+    "actual": "0 kn",
+    "label": "Set 0 kn Repair 30s",
+    "spoken": "Engines locked until 07:55",
+    "disabled": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "checkpoint": "[95,28,445,[[0,\"ocean199-2\",0,\"manual\"],[415,\"support\",0],[415,\"repair\",null],[415,\"survey\",\"Visual\"]],1073013763]",
+  "restored": {
+    "time": "07:25",
+    "paused": true,
+    "helm": [
+      "36",
+      "0",
+      "38"
+    ],
+    "actual": "0 kn",
+    "label": "Set 0 kn Repair 30s",
+    "spoken": "Engines locked until 07:55",
+    "disabled": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "lastSecond": {
+    "time": "07:54",
+    "paused": true,
+    "helm": [
+      "36",
+      "0",
+      "38"
+    ],
+    "actual": "0 kn",
+    "label": "Set 0 kn Repair 1s",
+    "spoken": "Engines locked until 07:55",
+    "disabled": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "unlocked": {
+    "time": "07:55",
+    "paused": true,
+    "helm": [
+      "36",
+      "0",
+      "38"
+    ],
+    "actual": "0 kn",
+    "label": "Set 0 kn",
+    "spoken": "0 knots ordered",
+    "disabled": [
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "stillStopped": {
+    "time": "07:59",
+    "paused": true,
+    "helm": [
+      "36",
+      "0",
+      "38"
+    ],
+    "actual": "0 kn",
+    "label": "Set 0 kn",
+    "spoken": "0 knots ordered",
+    "disabled": [
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "ordered": {
+    "time": "07:59",
+    "paused": true,
+    "helm": [
+      "36",
+      "1",
+      "38"
+    ],
+    "actual": "0 kn",
+    "label": "Set 1 kn",
+    "spoken": "1 knot ordered",
+    "disabled": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "moving": {
+    "time": "08:03",
+    "paused": true,
+    "helm": [
+      "36",
+      "1",
+      "38"
+    ],
+    "actual": "1 kn",
+    "label": "Set 1 kn",
+    "spoken": "1 knot ordered",
+    "disabled": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "afterRepair": "[95,28,483,[[0,\"ocean199-2\",0,\"manual\"],[415,\"support\",0],[415,\"repair\",null],[415,\"survey\",\"Visual\"],[479,\"speed\",1]],521582213]",
+  "reloaded": {
+    "time": "08:03",
+    "paused": true,
+    "helm": [
+      "36",
+      "1",
+      "38"
+    ],
+    "actual": "1 kn",
+    "label": "Set 1 kn",
+    "spoken": "1 knot ordered",
+    "disabled": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "passed": true
+}

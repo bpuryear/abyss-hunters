@@ -1,0 +1,90 @@
+{
+  "baseline": true,
+  "viewport": {
+    "width": 1152,
+    "height": 720
+  },
+  "fixture": "[99,7,7199,[[0,\"ocean204-2\",0,\"manual\"],[0,\"speed\",0]],1375070250]",
+  "sha256": "cb802f72f28c7547ed459661a806977a3c8354b7823a3845a4f91e914da706f2",
+  "browser": "156.0.8078.79",
+  "method": "Headless Chromium, real localStorage. Milliseconds from capture-phase click to visible result at animation frame, then one more animation frame. Navigation measured separately to load event end. No virtual clock.",
+  "runs": [
+    {
+      "continue": {
+        "loadMs": 1529,
+        "visibleMs": 1283,
+        "nextFrameMs": 1296,
+        "clock": "119:59 / 120:00",
+        "speed": 0
+      },
+      "savePrompt": {
+        "visibleMs": 502,
+        "nextFrameMs": 505
+      },
+      "replace": {
+        "visibleMs": 865,
+        "nextFrameMs": 870
+      },
+      "saved": "[99,7,7199,[[0,\"ocean204-2\",0,\"manual\"],[0,\"speed\",0],[7199,\"speed\",1]],2982689982]",
+      "restored": {
+        "loadMs": 1066,
+        "visibleMs": 662,
+        "nextFrameMs": 671,
+        "clock": "119:59 / 120:00",
+        "speed": 1
+      }
+    },
+    {
+      "continue": {
+        "loadMs": 1049,
+        "visibleMs": 710,
+        "nextFrameMs": 724,
+        "clock": "119:59 / 120:00",
+        "speed": 0
+      },
+      "savePrompt": {
+        "visibleMs": 450,
+        "nextFrameMs": 456
+      },
+      "replace": {
+        "visibleMs": 1251,
+        "nextFrameMs": 1258
+      },
+      "saved": "[99,7,7199,[[0,\"ocean204-2\",0,\"manual\"],[0,\"speed\",0],[7199,\"speed\",1]],2982689982]",
+      "restored": {
+        "loadMs": 1484,
+        "visibleMs": 764,
+        "nextFrameMs": 774,
+        "clock": "119:59 / 120:00",
+        "speed": 1
+      }
+    },
+    {
+      "continue": {
+        "loadMs": 1355,
+        "visibleMs": 784,
+        "nextFrameMs": 796,
+        "clock": "119:59 / 120:00",
+        "speed": 0
+      },
+      "savePrompt": {
+        "visibleMs": 412,
+        "nextFrameMs": 416
+      },
+      "replace": {
+        "visibleMs": 976,
+        "nextFrameMs": 981
+      },
+      "saved": "[99,7,7199,[[0,\"ocean204-2\",0,\"manual\"],[0,\"speed\",0],[7199,\"speed\",1]],2982689982]",
+      "restored": {
+        "loadMs": 1202,
+        "visibleMs": 661,
+        "nextFrameMs": 671,
+        "clock": "119:59 / 120:00",
+        "speed": 1
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

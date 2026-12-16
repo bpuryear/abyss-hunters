@@ -1,10 +1,12 @@
 # Project Abyss · Sandbox systems
 
+For current work, start with [Gameplay priorities](../ROADMAP.md). This study records the 0.161 baseline.
+
 **Desktop roadmap · 0.161** · [Cold Waters study](cold-waters.md) · [Sea Power study](sea-power.md) · [Performance results](load154.md)
 
 Build rules that still work after changing the map, vessel, weather and starting position. Use encounters as regression fixtures only. Defer campaign work. A useful improvement gives the player a decision and makes the consequence observable across many starting states.
 
-## What to build next
+## Proposed work at 0.161
 
 | System | Present gap | Evidence required |
 |---|---|---|
@@ -17,7 +19,7 @@ Build rules that still work after changing the map, vessel, weather and starting
 
 ## Historical audit
 
-The material below records older release goals, experiments and losses. The current sandbox priorities above supersede all earlier build orders and scenario proposals.
+The material below records older release goals, experiments and losses. The 0.161 sandbox priorities above superseded these earlier build orders and scenario proposals.
 
 ## 01 / The 0.143 baseline · Petrel quick start
 

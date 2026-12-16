@@ -1,5 +1,37 @@
 # Project Abyss
 
+**0.220 · [Depth forecast cursor](docs/PROFILE220.md)** · Press Y and hover over the profile or projected chart path to see the same moment in both views. Chart clicks still control the helm.
+
+**0.219 · [Northern kelp](docs/KELP219.md)** · Look for moving stands in water 5–32 m deep off Norway and Iceland. Use Balanced or higher in the submerged exterior.
+
+**0.218 · [Shallow camera](docs/COAST218.md)** · Near shore, the detailed seabed now takes precedence over distant coast geometry in submerged views.
+
+**0.217 · [Shelf material](docs/SHELF217.md)** · In the Norwegian Sea, inspect the seabed in the exterior view. Balanced and higher settings show broken stone and gravel. Economy keeps the lighter floor.
+
+**0.216 · [Convoy exteriors](docs/CONVOY216.md)** · In Open ocean, open Convoy, select a ship and choose Follow. See the [model and environment roadmap](docs/ASSET_ROADMAP.md).
+
+**0.215 · [Wildlife](docs/WILDLIFE215.md)** · Orbit your submerged boat in Open ocean for a sense of scale. Herring and dolphins also appear off Iceland and Norway. Economy gameplay omits them.
+
+**0.214 · [Leak status](docs/CONTAINMENT214.md)** · The exterior shows when water is rising, a leak is contained or a section has been sealed. A contained leak can still limit handling.
+
+**0.213 · [Grounding](docs/GROUNDING213.md)** · Check the underside in the exterior view after touching bottom. A heavy scrape can leave a lasting dent even after the crew seals a leak.
+
+**0.212 · [Shared terminal crew](docs/TERMINAL212.md)** · Check the berth queue in Convoy (I) and open Earlier change in Watch (K) to trace a delayed delivery. Older patrol saves may replay differently.
+
+**0.211 · [Exterior repairs](docs/REPAIR211.md)** · Repairs at zero water can keep the corner HUD. Shift+O toggles the full view.
+
+**0.210 · [Patrol chart](docs/QUIET210.md)** · The current task stays in the sidebar. Look for Return in the exit strip and the repair countdown beside speed.
+
+**0.209 · [Long patrol performance](docs/FORECAST209.md)** · Comparing exits takes less calculation time on typical measured runs. Slow openings remain possible.
+
+**0.208 · [Compare exit waits](docs/COMPARE208.md)** · Press Q to see how booking the selected exit affects both waits. Selection and booking stay separate.
+
+**0.207 · [Puffin’s berth service](docs/SHUTTLE207.md)** · New long patrols keep the tug moving after the convoy arrives. Inspect Puffin in Convoy (I) to see how delayed cargo changes its schedule.
+
+**0.206 · [Keyboard control](docs/FOCUS206.md)** · Q opens the comparison without selecting a booking. The long patrol clock labels elapsed time and the limit. Free patrol shows an optional return after the assignment expires.
+
+**0.205 · [Long patrol saves](docs/REPLAY205.md)** · Continue opens the paused patrol without replaying the whole voyage again when the checkpoint is unchanged.
+
 **0.204 · [Long patrol](docs/LONG204.md)** · Choose Long patrol in regional Open ocean to keep sailing after the 22-minute assignment expires. Return through either exit or stay out for up to two game hours.
 
 **0.203 · [Port reservations](docs/PORT203.md)** · In regional Open ocean with unequal exit waits, press Q to compare a fixed 90-second hold against the changing pilot schedule. Booking is final. You can still switch exits after booking.

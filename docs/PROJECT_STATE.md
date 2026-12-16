@@ -1,4 +1,37 @@
 # Handoff · 15 December 2026
+[1944 Gato bridge](GATO.md) · Revised the player silhouette and checked both exterior presets.
+
+**0.220 · [Depth forecast cursor](PROFILE220.md)** · The six-minute forecast now shares a cursor with the chart and exterior inset. Inspection leaves orders and zoom alone.
+
+**0.219 · [Kelp](KELP219.md)** · Added a northern shelf plant from the art library. Test the 25 m mesh change and shallow camera transition on native hardware.
+
+**0.218 · [Shoreline clearance](COAST218.md)** · Fixed a camera obstruction caused by overlapping regional meshes. Test waterline crossings and the edge of the floor at grazing angles on native hardware.
+
+**0.217 · [Norway shelf](SHELF217.md)** · Added chart-anchored fractured rock and gravel to the shared floor material. Follow up on the coarse coastline overlapping the fine floor in shallow water.
+
+**0.216 · [Convoy exteriors](CONVOY216.md)** · Three focused civilian ships now use baked Blender geometry. The [asset roadmap](ASSET_ROADMAP.md) proposes Norwegian terrain and player boat passes next.
+
+**0.215 · [Wildlife integration](WILDLIFE215.md)** · The art branch supplies the models and bakers. Geography follows the chart. Time follows patrol seconds. Check cold setup and swimming at higher compression on native hardware.
+
+**0.214 · [Leak status and hull cost](CONTAINMENT214.md)** · Player hulls now update only changing sections. Run the default geometry suite after art changes. The optional 0.213 digest check is for comparisons using the original meshes.
+
+**0.213 · [Grounding](GROUNDING213.md)** · The four player hulls now retain local wear through replay. Next compare motion and active versus sealed leaks at ordinary camera distance.
+
+**0.212 · [Shared terminal crew](TERMINAL212.md)** · Actual arrival order determines service, transfer eligibility and sailing time. Later deliveries retain a link to the public cargo change after the original entry leaves Watch. The contributor’s [new roadmap](https://github.com/bpuryear/abyss-hunters/pull/39) prioritizes combat and survival. Compare grounding damage at normal exterior distance under [issue 37](https://github.com/bpuryear/abyss-hunters/issues/37).
+
+**0.211 · [Exterior repairs](REPAIR211.md)** · Keep the camera and corner instruments stable while a single leak is contained. Next, test a shared terminal crew across civilian vessels. Older save compatibility is no longer a requirement.
+
+**0.210 · [Patrol chart](QUIET210.md)** · Separated the current task from return terms, collapsed the healthy diagram and added keyboard scrolling to long forecasts.
+
+**0.209 · [Forecast timing](FORECAST209.md)** · Long patrol comparisons skip distant civilian traffic samples and presentation history. Save versions are unchanged.
+
+**0.208 · [Compare exit waits](COMPARE208.md)** · The two regular and repair comparisons share one table. Booking terms precede the controls. Longer forecasts scroll above the actions.
+
+**0.207 · [Independent civilian service](SHUTTLE207.md)** · Puffin visits two berths, takes delayed cargo and publishes its revised departure. New long patrols use versions 101–104.
+
+**0.206 · [Review before booking](FOCUS206.md)** · First keyboard correction from #29. The study remains separate. Keep direct controls and preserve the busy repair shortcut rules.
+
+**0.205 · [Checkpoint performance](REPLAY205.md)** · Reuse the title replay once. Keep backup and annotation checks. No journal format change.
 
 **0.204 · [Long patrol](LONG204.md)** · Optional in all four regional Open ocean starts. Assignment expiry leaves the player at the helm. Timed starts and older journals retain their rules.
 
