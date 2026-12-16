@@ -1,13 +1,12 @@
 import {packDeck} from './wave3/pack.mjs'
 // node tools/pack-naval.mjs path/to/exported/models
 import {readFileSync,writeFileSync} from 'node:fs'
-import {gzipSync} from 'node:zlib'
+import {packFleetMesh} from './pack-fleet.mjs'
 import {join} from 'node:path'
 import assert from 'node:assert/strict'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Box3,Vector3} from 'three'
 import {navalRegister,waveTwo,yardShips} from '../naval-register.js'
-import {packMesh} from './pack-mesh.mjs'
 
 const yard=process.argv.includes('--yard')
 const entries={}
@@ -60,7 +59,7 @@ for(const unit of navalRegister){
     batch.push(idx[i],idx[i+1],idx[i+2])
   }
   geo.setIndex(large.concat(small))
-  const {binary,...stats}=packMesh(mesh)
+  const packed=packFleetMesh(mesh)
   if(waveTwo.includes(unit)){
     const pin=JSON.parse(readFileSync(join(process.argv[2],unit.model+'.rig.json'),'utf8'))
     assert.equal(pin.length,4)
@@ -72,9 +71,9 @@ for(const unit of navalRegister){
       gap=Math.min(gap,pt.distanceTo(top))
     }
     assert(gap<.35,unit.model+' unattached halyard '+gap)
-    stats.pin=pin
+    packed.pin=pin
   }
-  if(yard)stats.deck=await packDeck(process.argv[2],unit.model)
-  entries[unit.model]={...stats,distant:large.length/3,data:gzipSync(binary,{level:9}).toString('base64')}
+  if(yard)packed.deck=await packDeck(process.argv[2],unit.model)
+  entries[unit.model]={...packed,distant:large.length/3}
 }
 writeFileSync(yard?'models/yard.json':'models/naval.json',JSON.stringify(entries,null,1)+'\n')

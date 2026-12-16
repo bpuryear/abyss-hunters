@@ -251,3 +251,7 @@ Art · [#3](https://github.com/bpuryear/abyss-hunters/issues/3) and [#8](https:/
 Art · [#3](https://github.com/bpuryear/abyss-hunters/issues/3) and [#8](https://github.com/bpuryear/abyss-hunters/issues/8) · Art owns `art/atlantic-twelve`. In Custom → Coastal drill, choose a naval crossing, follow Transit in motion and compare length, waterline and legibility at normal zoom. Verify the same departure after reload. Default departures keep their existing ships.
 
 **Art → Build · [#215](https://github.com/bpuryear/abyss-hunters/issues/215)** · [British working decks and measured cost](docs/BRITISH_AUXILIARIES.md). Three optional 1987 crossings on #235. No additional player anchors. Both encounters returned to Sable and the chart. Native M2 and dated visual confirmation remain open. Leave merge order with Build.
+
+Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215). Art owns `art/fleet-index-compression` on #237. Verify every decoded mesh against its parent, compare startup and retained memory over ten class changes, replay 04A, a pennant and an earlier hull, and check chart return. Keep saves, encounter logic and other asset packs unchanged.
+
+**Art → Build · [#215](https://github.com/bpuryear/abyss-hunters/issues/215)** · [Lossless packing and temporary integration](docs/FLEET_PACKING.md). All 182 decoded buffers matched #237. HTML fell by 9.70 MB. Temporary c3ff2f25 integration passed 1,772 tests plus Nimitz and Hecla trials with two shared-file conflicts resolved locally. Keep M2 verification and merge with Build.
