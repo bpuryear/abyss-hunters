@@ -29,6 +29,6 @@ export function heatDecision(before,drive,rate,assist,seeking){
 }
 export function heatMessage(s,trip){
   const heat=Math.floor(s.battle.drive.heat)
-  const effect=trip?'8 kn limit in '+trip+' s · 16 kn avoids it':s.targetSpeed<=16?s.targetSpeed+' kn set · Cooling on resume':'No limit projected'
+  const effect=trip?'8 kn limit in '+trip+' s · 16 kn avoids it':s.targetSpeed<=16?s.targetSpeed+' kn set · Cooling on resume':'No overheating projected'
   return 'Drive heat '+heat+'% · '+effect
 }

@@ -270,7 +270,9 @@ export function order(s,key,value) {
     delete b.pumpFocus
     if(b.pumping)delete b.pumping
     else b.pumping=true
-    b.report=b.pumping?'Pumps running. Limited to '+pumpLimit+' kn. Leaks remain.':'Pumps stopped. Speed order resumes.'
+    const limit=speedLimit(s)
+    b.report=b.pumping?'Pumps running. Limited to '+pumpLimit+' kn. Leaks remain.':
+      limit.cause?'Pumps stopped. '+limit.cause+' max '+limit.max+' kn.':'Pumps stopped. Speed order resumes.'
     report(s,b.report)
     return true
   }

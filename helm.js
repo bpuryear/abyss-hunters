@@ -4,7 +4,7 @@ import {initGroundTrack} from './surface-motion.js'
 import {civilianSpeed} from './civilian-report.js'
 import {clock} from './operations.js'
 import {floodRisk} from './support.js'
-import {speedLimit} from './speed-limit.js'
+import {speedLimit,pumpRelease} from './speed-limit.js'
 import {hullState} from './campaign.js'
 import {breachRisk,waterReadout,waterFlow,pumpLimit} from './integrity.js'
 // A repair can hold a single leak at zero. Keep the larger damage
@@ -232,7 +232,7 @@ export function mountHelm(container,command){
       pump.disabled=!!b.patch?.remaining||!leak||!!s.repairing
       pump.setAttribute('aria-pressed',!!b.pumping)
       pump.textContent=b.pumping?'Stop pump':'Pump · '+pumpLimit+' kn'
-      pump.title=b.pumping?'Stop pumps and resume the ordered speed (B)':'Slow flooding at up to '+pumpLimit+' kn. Leaks remain until repaired (B)'
+      pump.title=b.pumping?'Stop pumps · '+pumpRelease(s)+' (B)':'Slow flooding at up to '+pumpLimit+' kn. Leaks remain until repaired (B)'
     }
     repair.title=b?.repairResume?'Restart at 16 kn at '+clock(s.time+s.repairing)+'. Open Damage (D) to cancel restart.':'Use one kit to '+(b?.pumping?'stop pumps and engines':'stop engines')+' for 60 s. Set speed again after repair.'
     repair.disabled=!!b?.patch?.remaining||!!s.repairing||!s.repairs||s.hull===100&&!leak

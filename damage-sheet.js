@@ -1,3 +1,4 @@
+import {speedLimit,waterMax,pumpRelease} from './speed-limit.js'
 import {wearLimit,waterColumn} from './pressure.js'
 import {damageWatch,respond} from './combat-watch.js'
 import {unlocked} from './withdrawal.js'
@@ -311,7 +312,8 @@ function sheetHold(s){
     <div class="holdRule"><span>${rule}</span>${stop}</div></div>`
 }
 
-function strainStrip(b){
+function strainStrip(s){
+  const b=s.battle
   if(!b.strain)return ''
   const bays=modules(b.own)
   const bars=b.strain.wear.map((wear,i)=>{
@@ -320,8 +322,11 @@ function strainStrip(b){
     const label=bay.status==='Failed'?'Failed':bay.bad?'Leaking':'Sealed'
     return `<div class="${percent>=75?'high':''}"><b>${bay.name}</b><i style="--wear:${percent}%"></i>${label} · strain ${wear>0&&!percent?'&lt;1':percent}%</div>`
   })
+  const max=waterMax(b),limit=speedLimit(s)
+  const note=max<28&&limit.max<max?limit.cause+' max '+limit.max+' kn · Water cap '+max+' kn':
+    max<28?'Water limits speed to '+max+' kn. The limit eases as water drains.':'Full bars cause a leak, then failure. Residual strain survives repairs. Pressure strains Helm. Grounding strains the contact area.'
   return `<div class="strainStrip">${bars.join('')}
-    <small>Full bars cause a leak, then failure. Residual strain survives repairs. Pressure strains Helm. Grounding strains the contact area.</small></div>`
+    <small>${note}</small></div>`
 }
 
 export function damageSheet(s,live=false,deck='main',job){
@@ -349,7 +354,7 @@ export function damageSheet(s,live=false,deck='main',job){
   const timeLeft=s.deadline-s.time
   const choices=[]
   if(!support&&!busy&&bays(m).length){
-    choices.push(row('pump',b.pumping?'Stop pumps':'Start pumps',b.pumping?'Resume speed order':pumpLimit+' kn max · no kit'))
+    choices.push(row('pump',b.pumping?'Stop pumps':'Start pumps',b.pumping?pumpRelease(s):pumpLimit+' kn max · no kit'))
     if(offer)choices.push(row('patch','Patch '+offer.key[0].toUpperCase()+offer.key.slice(1),timeLeft<patchSeconds?'Past deadline · 1 kit':patchSeconds+'s · '+patchSpeed+' kn · 1 kit · only patch',offer.unsafe))
     for(let i=0;i<3;i++){
       const bay=modules(m)[i]
@@ -368,9 +373,9 @@ export function damageSheet(s,live=false,deck='main',job){
     <div class="roomBar">
       ${rooms.map((bay,i)=>'<button disabled data-room="'+i+'" class="'+(bay.bad?'hurt':bay.assigned?'assigned':'')+(bay.leak?' linkedLeak':'')+'"><strong>'+bay.name+(bay.local?'<em> · '+bay.local+'</em>':'')+'</strong><span>'+bay.label+'</span></button>').join('')}
     </div>
-    ${strainStrip(b)}
+    ${strainStrip(s)}
     <div class="pumpPanel">${pumpPanel(s)}</div>
-    <button class="supportPump" ${canPump?'data-detail="pump"':''} data-running="${!!b.pumping}" ${canPump?'':'disabled hidden'}>${b.pumping?'Stop pumps · resume speed':'Start pumps · '+pumpLimit+' kn max'}</button>
+    <button class="supportPump" ${canPump?'data-detail="pump"':''} data-running="${!!b.pumping}" ${canPump?'':'disabled hidden'}>${b.pumping?'Stop pumps · '+pumpRelease(s):'Start pumps · '+pumpLimit+' kn max'}</button>
     <div class="lens"><button disabled data-deck="main">Main deck</button><button disabled data-deck="support">Support deck</button><button disabled data-room="-1">Full cutaway</button><span class="inspectHint">Compartment plan</span></div>
     ${b.ocean112&&b.duty&&unlocked(b)?'<button class="sheetStep" data-act="sheetStep" title="Advance the watch one second and stay paused">Step +1s</button>':''}
     <button class="sheetClock" data-act="sheetClock" disabled>Run 1×</button>

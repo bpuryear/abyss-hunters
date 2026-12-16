@@ -1,3 +1,4 @@
+import {speedLimit} from './speed-limit.js'
 import {suspended,workrooms,tickSupport} from './support.js'
 import {advancePatch} from './patch.js'
 import {assemble,commit,runTheatre} from './breakwater.js'
@@ -50,6 +51,11 @@ export function fire(s,report){
   message(s,report,'Torpedo away.','departure')
   return true
 }
+// Record the remaining restriction at closure, before any later crew work.
+function afterSeal(s,text){
+  const limit=speedLimit(s)
+  return limit.cause==='Water'?text+' Draining. Water max '+limit.max+' kn.':text
+}
 export function contest(s,report,finish,random,working){
   const b=s.battle,v=s.contacts[0]
   let rivalEvent
@@ -70,7 +76,7 @@ export function contest(s,report,finish,random,working){
       if(hadLeak&&!s.repairing)cue=damage.flooding?'crewAck':'clear'
       else if(working&&b.own.water>priorWater)cue='waterRise'
     }
-    message(s,report,ownUpdate,cue)
+    message(s,report,hadLeak&&!s.repairing&&!damage.flooding&&!damage.lost&&s.hull?afterSeal(s,ownUpdate):ownUpdate,cue)
   }
   if(!s.hull||damage.lost){
     s.hull=0
@@ -81,7 +87,8 @@ export function contest(s,report,finish,random,working){
     if(result){
       b.patch.finished=s.time
       b.patch.result=result
-      message(s,report,'Emergency crew clear. '+result,condition(b.own).flooding?'crewAck':'clear')
+      const leaking=condition(b.own).flooding
+      message(s,report,'Emergency crew clear. '+(leaking?result:afterSeal(s,result)),leaking?'crewAck':'clear')
     }
   }
   if(s.single&&b.support?.active>=0){
