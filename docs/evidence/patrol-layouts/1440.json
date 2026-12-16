@@ -1,0 +1,457 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scale": 120,
+  "browser": "156.0.8078.79",
+  "sha256": "d5ca655696807951cf5d8abebda9057fe36fce20ddb5cc486d7924028f16ef7f",
+  "runs": [
+    {
+      "layout": "standard",
+      "name": "busy",
+      "clock": "21:59",
+      "stages": {
+        "chart": {
+          "clock": "21:59 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            0,
+            38
+          ],
+          "focus": "chart",
+          "focusRing": true,
+          "bottom": 900,
+          "surface": [
+            1075,
+            684
+          ],
+          "classes": "single manualOrders regionalOrders",
+          "orders": null,
+          "bounds": null,
+          "fits": false
+        },
+        "folded": {
+          "clock": "21:59 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            0,
+            38
+          ],
+          "focus": "chart",
+          "focusRing": true,
+          "bottom": 900,
+          "surface": [
+            1440,
+            652
+          ],
+          "classes": "single manualOrders regionalOrders folded",
+          "orders": null,
+          "bounds": null,
+          "fits": false
+        },
+        "exterior": {
+          "clock": "21:59 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            0,
+            38
+          ],
+          "focus": "chart",
+          "focusRing": true,
+          "bottom": 900,
+          "surface": [
+            1440,
+            900
+          ],
+          "classes": "single manualOrders regionalOrders exterior bridge",
+          "orders": null,
+          "bounds": null,
+          "fits": false
+        },
+        "watch": {
+          "clock": "21:59 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            0,
+            38
+          ],
+          "focus": "logClock",
+          "focusRing": true,
+          "bottom": 900,
+          "surface": [
+            1440,
+            900
+          ],
+          "classes": "single manualOrders regionalOrders exterior bridge",
+          "orders": null,
+          "bounds": null,
+          "fits": false,
+          "dialog": "Watch log"
+        },
+        "back": {
+          "clock": "21:59 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            0,
+            38
+          ],
+          "focus": "chart",
+          "focusRing": true,
+          "bottom": 900,
+          "surface": [
+            1075,
+            684
+          ],
+          "classes": "single manualOrders regionalOrders",
+          "orders": null,
+          "bounds": null,
+          "fits": false
+        }
+      }
+    },
+    {
+      "layout": "strip",
+      "name": "busy",
+      "clock": "21:59",
+      "stages": {
+        "chart": {
+          "clock": "21:59 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            0,
+            38
+          ],
+          "focus": "chart",
+          "focusRing": true,
+          "bottom": 899.984375,
+          "surface": [
+            1075,
+            638
+          ],
+          "classes": "single manualOrders regionalOrders patrolSummary",
+          "orders": "CHART Hunt Petrel Assignment due 22:00 · in 1s Report in 12s Patrol · 98:01 left Paused · 1×",
+          "bounds": [
+            0,
+            0,
+            1440,
+            46.078125
+          ],
+          "fits": true
+        },
+        "brief": {
+          "clock": "21:59 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            0,
+            38
+          ],
+          "focus": "close",
+          "focusRing": false,
+          "bottom": 899.984375,
+          "surface": [
+            1075,
+            638
+          ],
+          "classes": "single manualOrders regionalOrders patrolSummary",
+          "orders": "CHART Hunt Petrel Assignment due 22:00 · in 1s Report in 12s Patrol · 98:01 left Paused · 1×",
+          "bounds": [
+            0,
+            0,
+            1440,
+            46.078125
+          ],
+          "fits": true,
+          "dialog": "Battle orders"
+        },
+        "folded": {
+          "clock": "21:59 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            0,
+            38
+          ],
+          "focus": "patrolTask",
+          "focusRing": true,
+          "bottom": 899.984375,
+          "surface": [
+            1440,
+            606
+          ],
+          "classes": "single manualOrders regionalOrders patrolSummary folded",
+          "orders": "CHART Hunt Petrel Assignment due 22:00 · in 1s Report in 12s Patrol · 98:01 left Paused · 1×",
+          "bounds": [
+            0,
+            0,
+            1440,
+            46.078125
+          ],
+          "fits": true
+        },
+        "exterior": {
+          "clock": "21:59 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            0,
+            38
+          ],
+          "focus": "patrolTask",
+          "focusRing": true,
+          "bottom": 899.984375,
+          "surface": [
+            1440,
+            854
+          ],
+          "classes": "single manualOrders regionalOrders patrolSummary exterior bridge",
+          "orders": "EXTERIOR Hunt Petrel Assignment due 22:00 · in 1s Report in 12s Patrol · 98:01 left Paused · 1×",
+          "bounds": [
+            0,
+            0,
+            1440,
+            46.078125
+          ],
+          "fits": true
+        },
+        "watch": {
+          "clock": "21:59 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            0,
+            38
+          ],
+          "focus": "logClock",
+          "focusRing": true,
+          "bottom": 899.984375,
+          "surface": [
+            1440,
+            854
+          ],
+          "classes": "single manualOrders regionalOrders patrolSummary exterior bridge",
+          "orders": "EXTERIOR Hunt Petrel Assignment due 22:00 · in 1s Report in 12s Patrol · 98:01 left Paused · 1×",
+          "bounds": [
+            0,
+            0,
+            1440,
+            46.078125
+          ],
+          "fits": true,
+          "dialog": "Watch log"
+        },
+        "back": {
+          "clock": "21:59 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            0,
+            38
+          ],
+          "focus": "chart",
+          "focusRing": true,
+          "bottom": 899.984375,
+          "surface": [
+            1075,
+            638
+          ],
+          "classes": "single manualOrders regionalOrders patrolSummary",
+          "orders": "CHART Hunt Petrel Assignment due 22:00 · in 1s Report in 12s Patrol · 98:01 left Paused · 1×",
+          "bounds": [
+            0,
+            0,
+            1440,
+            46.078125
+          ],
+          "fits": true
+        }
+      }
+    },
+    {
+      "layout": "side",
+      "name": "busy",
+      "clock": "21:59",
+      "stages": {
+        "chart": {
+          "clock": "21:59 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            0,
+            38
+          ],
+          "focus": "chart",
+          "focusRing": true,
+          "bottom": 900,
+          "surface": [
+            1075,
+            684
+          ],
+          "classes": "single manualOrders regionalOrders patrolSummary",
+          "orders": "Hunt Petrel Assignment due 22:00 · in 1s Report in 12s Patrol · 98:01 left Paused · 1×",
+          "bounds": [
+            1091.203125,
+            139.46875,
+            1427,
+            250.765625
+          ],
+          "fits": true
+        },
+        "brief": {
+          "clock": "21:59 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            0,
+            38
+          ],
+          "focus": "close",
+          "focusRing": false,
+          "bottom": 900,
+          "surface": [
+            1075,
+            684
+          ],
+          "classes": "single manualOrders regionalOrders patrolSummary",
+          "orders": "Hunt Petrel Assignment due 22:00 · in 1s Report in 12s Patrol · 98:01 left Paused · 1×",
+          "bounds": [
+            1091.203125,
+            139.46875,
+            1427,
+            250.765625
+          ],
+          "fits": true,
+          "dialog": "Battle orders"
+        },
+        "folded": {
+          "clock": "21:59 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            0,
+            38
+          ],
+          "focus": "chart",
+          "focusRing": true,
+          "bottom": 899.984375,
+          "surface": [
+            1440,
+            606
+          ],
+          "classes": "single manualOrders regionalOrders patrolSummary folded",
+          "orders": "CHART Hunt Petrel Assignment due 22:00 · in 1s Report in 12s Patrol · 98:01 left Paused · 1×",
+          "bounds": [
+            0,
+            0,
+            1440,
+            46.078125
+          ],
+          "fits": true
+        },
+        "exterior": {
+          "clock": "21:59 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            0,
+            38
+          ],
+          "focus": "chart",
+          "focusRing": true,
+          "bottom": 900,
+          "surface": [
+            1440,
+            900
+          ],
+          "classes": "single manualOrders regionalOrders patrolSummary exterior bridge",
+          "orders": "Hunt Petrel Assignment due 22:00 · in 1s Report in 12s Patrol · 98:01 left Paused · 1×",
+          "bounds": [
+            1049.203125,
+            678.96875,
+            1422,
+            802.265625
+          ],
+          "fits": true
+        },
+        "watch": {
+          "clock": "21:59 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            0,
+            38
+          ],
+          "focus": "logClock",
+          "focusRing": true,
+          "bottom": 900,
+          "surface": [
+            1440,
+            900
+          ],
+          "classes": "single manualOrders regionalOrders patrolSummary exterior bridge",
+          "orders": "Hunt Petrel Assignment due 22:00 · in 1s Report in 12s Patrol · 98:01 left Paused · 1×",
+          "bounds": [
+            1049.203125,
+            678.96875,
+            1422,
+            802.265625
+          ],
+          "fits": true,
+          "dialog": "Watch log"
+        },
+        "back": {
+          "clock": "21:59 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            0,
+            38
+          ],
+          "focus": "chart",
+          "focusRing": true,
+          "bottom": 900,
+          "surface": [
+            1075,
+            684
+          ],
+          "classes": "single manualOrders regionalOrders patrolSummary",
+          "orders": "Hunt Petrel Assignment due 22:00 · in 1s Report in 12s Patrol · 98:01 left Paused · 1×",
+          "bounds": [
+            1091.203125,
+            139.46875,
+            1427,
+            250.765625
+          ],
+          "fits": true
+        }
+      },
+      "switchAt": "22:00 / 120:00"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

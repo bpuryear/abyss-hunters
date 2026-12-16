@@ -1,0 +1,515 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "scale": 100,
+  "recovery": true,
+  "browser": "156.0.8078.79",
+  "sha256": "d5ca655696807951cf5d8abebda9057fe36fce20ddb5cc486d7924028f16ef7f",
+  "runs": [
+    {
+      "layout": "standard",
+      "name": "quiet",
+      "clock": "00:00",
+      "stages": {
+        "backup": {
+          "clock": "00:00 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            9,
+            38
+          ],
+          "focus": "chart",
+          "focusRing": true,
+          "bottom": 720,
+          "surface": [
+            976,
+            510
+          ],
+          "classes": "single manualOrders regionalOrders",
+          "orders": null,
+          "bounds": null,
+          "fits": false
+        },
+        "tab": {
+          "clock": "00:00 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            10,
+            38
+          ],
+          "focus": "chart",
+          "focusRing": false,
+          "bottom": 720,
+          "surface": [
+            976,
+            510
+          ],
+          "classes": "single manualOrders regionalOrders",
+          "orders": null,
+          "bounds": null,
+          "fits": false
+        }
+      }
+    },
+    {
+      "layout": "strip",
+      "name": "quiet",
+      "clock": "00:00",
+      "stages": {
+        "backup": {
+          "clock": "00:00 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            9,
+            38
+          ],
+          "focus": "chart",
+          "focusRing": true,
+          "bottom": 719.984375,
+          "surface": [
+            976,
+            471
+          ],
+          "classes": "single manualOrders regionalOrders patrolSummary",
+          "orders": "CHART Hunt Petrel Assignment due 22:00 Patrol · 120:00 left Paused · 1×",
+          "bounds": [
+            0,
+            0,
+            1280,
+            38.390625
+          ],
+          "fits": true
+        },
+        "tab": {
+          "clock": "00:00 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            10,
+            38
+          ],
+          "focus": "chart",
+          "focusRing": false,
+          "bottom": 719.984375,
+          "surface": [
+            976,
+            471
+          ],
+          "classes": "single manualOrders regionalOrders patrolSummary",
+          "orders": "CHART Hunt Petrel Assignment due 22:00 Patrol · 120:00 left Paused · 1×",
+          "bounds": [
+            0,
+            0,
+            1280,
+            38.390625
+          ],
+          "fits": true
+        }
+      }
+    },
+    {
+      "layout": "side",
+      "name": "quiet",
+      "clock": "00:00",
+      "stages": {
+        "backup": {
+          "clock": "00:00 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            9,
+            38
+          ],
+          "focus": "chart",
+          "focusRing": true,
+          "bottom": 720,
+          "surface": [
+            976,
+            510
+          ],
+          "classes": "single manualOrders regionalOrders patrolSummary",
+          "orders": "Hunt Petrel Assignment due 22:00 Patrol · 120:00 left Paused · 1×",
+          "bounds": [
+            989,
+            85,
+            1270,
+            161.078125
+          ],
+          "fits": true
+        },
+        "tab": {
+          "clock": "00:00 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            10,
+            38
+          ],
+          "focus": "chart",
+          "focusRing": false,
+          "bottom": 720,
+          "surface": [
+            976,
+            510
+          ],
+          "classes": "single manualOrders regionalOrders patrolSummary",
+          "orders": "Hunt Petrel Assignment due 22:00 Patrol · 120:00 left Paused · 1×",
+          "bounds": [
+            989,
+            85,
+            1270,
+            161.078125
+          ],
+          "fits": true
+        }
+      }
+    },
+    {
+      "layout": "standard",
+      "name": "busy",
+      "clock": "21:59",
+      "stages": {
+        "backup": {
+          "clock": "21:59 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            0,
+            38
+          ],
+          "focus": "chart",
+          "focusRing": true,
+          "bottom": 720,
+          "surface": [
+            976,
+            510
+          ],
+          "classes": "single manualOrders regionalOrders",
+          "orders": null,
+          "bounds": null,
+          "fits": false
+        },
+        "tab": {
+          "clock": "21:59 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            1,
+            38
+          ],
+          "focus": "chart",
+          "focusRing": false,
+          "bottom": 720,
+          "surface": [
+            976,
+            510
+          ],
+          "classes": "single manualOrders regionalOrders",
+          "orders": null,
+          "bounds": null,
+          "fits": false
+        }
+      }
+    },
+    {
+      "layout": "strip",
+      "name": "busy",
+      "clock": "21:59",
+      "stages": {
+        "backup": {
+          "clock": "21:59 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            0,
+            38
+          ],
+          "focus": "chart",
+          "focusRing": true,
+          "bottom": 719.984375,
+          "surface": [
+            976,
+            471
+          ],
+          "classes": "single manualOrders regionalOrders patrolSummary",
+          "orders": "CHART Hunt Petrel Assignment due 22:00 · in 1s Report in 12s Patrol · 98:01 left Paused · 1×",
+          "bounds": [
+            0,
+            0,
+            1280,
+            38.390625
+          ],
+          "fits": true
+        },
+        "tab": {
+          "clock": "21:59 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            1,
+            38
+          ],
+          "focus": "chart",
+          "focusRing": false,
+          "bottom": 719.984375,
+          "surface": [
+            976,
+            471
+          ],
+          "classes": "single manualOrders regionalOrders patrolSummary",
+          "orders": "CHART Hunt Petrel Assignment due 22:00 · in 1s Report in 12s Patrol · 98:01 left Paused · 1×",
+          "bounds": [
+            0,
+            0,
+            1280,
+            38.390625
+          ],
+          "fits": true
+        }
+      }
+    },
+    {
+      "layout": "side",
+      "name": "busy",
+      "clock": "21:59",
+      "stages": {
+        "backup": {
+          "clock": "21:59 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            0,
+            38
+          ],
+          "focus": "chart",
+          "focusRing": true,
+          "bottom": 720,
+          "surface": [
+            976,
+            510
+          ],
+          "classes": "single manualOrders regionalOrders patrolSummary",
+          "orders": "Hunt Petrel Assignment due 22:00 · in 1s Report in 12s Patrol · 98:01 left Paused · 1×",
+          "bounds": [
+            989,
+            85,
+            1270,
+            182.671875
+          ],
+          "fits": true
+        },
+        "tab": {
+          "clock": "21:59 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            1,
+            38
+          ],
+          "focus": "chart",
+          "focusRing": false,
+          "bottom": 720,
+          "surface": [
+            976,
+            510
+          ],
+          "classes": "single manualOrders regionalOrders patrolSummary",
+          "orders": "Hunt Petrel Assignment due 22:00 · in 1s Report in 12s Patrol · 98:01 left Paused · 1×",
+          "bounds": [
+            989,
+            85,
+            1270,
+            182.671875
+          ],
+          "fits": true
+        }
+      }
+    },
+    {
+      "layout": "standard",
+      "name": "free",
+      "clock": "22:00",
+      "stages": {
+        "backup": {
+          "clock": "22:00 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            0,
+            38
+          ],
+          "focus": "chart",
+          "focusRing": true,
+          "bottom": 720,
+          "surface": [
+            976,
+            510
+          ],
+          "classes": "single manualOrders regionalOrders",
+          "orders": null,
+          "bounds": null,
+          "fits": false
+        },
+        "tab": {
+          "clock": "22:00 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            1,
+            38
+          ],
+          "focus": "chart",
+          "focusRing": false,
+          "bottom": 720,
+          "surface": [
+            976,
+            510
+          ],
+          "classes": "single manualOrders regionalOrders",
+          "orders": null,
+          "bounds": null,
+          "fits": false
+        }
+      }
+    },
+    {
+      "layout": "strip",
+      "name": "free",
+      "clock": "22:00",
+      "stages": {
+        "backup": {
+          "clock": "22:00 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            0,
+            38
+          ],
+          "focus": "chart",
+          "focusRing": true,
+          "bottom": 719.984375,
+          "surface": [
+            976,
+            471
+          ],
+          "classes": "single manualOrders regionalOrders patrolSummary",
+          "orders": "CHART Optional return · East exit Free patrol Report in 11s Patrol · 98:00 left Paused · 1×",
+          "bounds": [
+            0,
+            0,
+            1280,
+            38.390625
+          ],
+          "fits": true
+        },
+        "tab": {
+          "clock": "22:00 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            1,
+            38
+          ],
+          "focus": "chart",
+          "focusRing": false,
+          "bottom": 719.984375,
+          "surface": [
+            976,
+            471
+          ],
+          "classes": "single manualOrders regionalOrders patrolSummary",
+          "orders": "CHART Optional return · East exit Free patrol Report in 11s Patrol · 98:00 left Paused · 1×",
+          "bounds": [
+            0,
+            0,
+            1280,
+            38.390625
+          ],
+          "fits": true
+        }
+      }
+    },
+    {
+      "layout": "side",
+      "name": "free",
+      "clock": "22:00",
+      "stages": {
+        "backup": {
+          "clock": "22:00 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            0,
+            38
+          ],
+          "focus": "chart",
+          "focusRing": true,
+          "bottom": 720,
+          "surface": [
+            976,
+            510
+          ],
+          "classes": "single manualOrders regionalOrders patrolSummary",
+          "orders": "Optional return · East exit Free patrol Report in 11s Patrol · 98:00 left Paused · 1×",
+          "bounds": [
+            989,
+            85,
+            1270,
+            180.671875
+          ],
+          "fits": true
+        },
+        "tab": {
+          "clock": "22:00 / 120:00",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            36,
+            1,
+            38
+          ],
+          "focus": "chart",
+          "focusRing": false,
+          "bottom": 720,
+          "surface": [
+            976,
+            510
+          ],
+          "classes": "single manualOrders regionalOrders patrolSummary",
+          "orders": "Optional return · East exit Free patrol Report in 11s Patrol · 98:00 left Paused · 1×",
+          "bounds": [
+            989,
+            85,
+            1270,
+            180.671875
+          ],
+          "fits": true
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
