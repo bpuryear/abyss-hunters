@@ -18,7 +18,8 @@ const closeViews={
   kynda:15,leahy:16,adams:15,longbeach:19,bristol:18,type21:15,california:17,garcia:17,
   huszar:9,novara:12,flower:10,river:10,tribal:11,z36:12,cimarron:9,lst:13,
   eclass:9,u27:9,tclass:9,viic:9,gato:9,b1:10,
-  yellowstone:19,emory:20,ugra:20,edenton:18,spear:33,algol:31
+  yellowstone:19,emory:20,ugra:20,edenton:18,spear:33,algol:31,
+  tide:34,regent:33,hecla:19.5
 }
 export function deckDistance(unit,mode){
   if(mode==='pennant')return 16.275

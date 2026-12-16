@@ -2,7 +2,7 @@
 // node tools/fleet-scorecard.mjs /tmp/silhouettes.json
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {navalRegister,waveTwo,waveThree} from '../naval-register.js'
+import {navalRegister,waveTwo,waveFour,yardShips} from '../naval-register.js'
 import {regions,fleets,transitRegion,vesselFor} from '../regions.js'
 import yard from '../models/yard.json' with {type:'json'}
 import refit from '../models/refit.json' with {type:'json'}
@@ -30,8 +30,8 @@ for(const unit of navalRegister){
   const gear=record.deck??refit[id]
   const clothTriangles=record.pin?pennant(record.pin).mesh.geometry.index.count/3:0
   const old=get(additions.rows,id)??get(eras.rows,id)
-  assert.ok(now.sha256&&(waveThree.includes(unit)||old.sha256),'Run check-naval.mjs with the path to the Blender exports')
-  const source=waveThree.includes(unit)?'yard':waveTwo.includes(unit)?218:get(initial.rows,id)?203:207
+  assert.ok(now.sha256&&(yardShips.includes(unit)||old?.sha256),'Run check-naval.mjs with the path to the Blender exports')
+  const source=waveFour.includes(unit)?'04A':yardShips.includes(unit)?228:waveTwo.includes(unit)?218:get(initial.rows,id)?203:207
   const edition=old?'refit':'new'
   assert.equal(regions[region].year,unit.year)
   assert.equal(now.triangles,record.triangles)

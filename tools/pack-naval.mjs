@@ -6,13 +6,13 @@ import {join} from 'node:path'
 import assert from 'node:assert/strict'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Box3,Vector3} from 'three'
-import {navalRegister,waveTwo,waveThree} from '../naval-register.js'
+import {navalRegister,waveTwo,yardShips} from '../naval-register.js'
 import {packMesh} from './pack-mesh.mjs'
 
 const yard=process.argv.includes('--yard')
 const entries={}
 for(const unit of navalRegister){
-  if(waveThree.includes(unit)!==yard)continue
+  if(yardShips.includes(unit)!==yard)continue
   const path=join(process.argv[2],unit.model+'.glb')
   const bytes=readFileSync(path)
   const {scene}=await new GLTFLoader().parseAsync(Uint8Array.from(bytes).buffer,'')

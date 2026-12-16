@@ -2,7 +2,7 @@
 // approximate art scale, independent of the ship's national or wartime role.
 const hull=(model,name,nation,length,beam,kind='ship',year=1987,role=kind==='sub'?'Submarine':'Escort')=>({
   model,name,nation,length,beam,kind,year,role,shape:kind==='sub'?'sub':
-    ({Carrier:'carrier',Support:'cargo',Tender:'cargo',Oiler:'tanker','Landing ship':'cargo'})[role]??'escort'
+    ({Carrier:'carrier',Support:'cargo',Survey:'cargo',Tender:'cargo',Oiler:'tanker','Landing ship':'cargo'})[role]??'escort'
 })
 export const waveTwo=[
   hull('nimitz','Nimitz','US',333,40.8,'ship',1987,'Carrier'),
@@ -58,6 +58,13 @@ export const waveThree=[
   hull('rover','Rover','UK',140.6,19.2,'ship',1987,'Oiler'),
   hull('olna','Ol (Olna)','UK',195.1,25.6,'ship',1987,'Oiler'),
 ]
+export const waveFour=[
+  hull('tide','Tide (Tidespring)','UK',177.7,21.6,'ship',1987,'Oiler'),
+  hull('regent','Regent','UK',195.1,23.5,'ship',1987,'Support'),
+  hull('hecla','Hecla','UK',79,15.4,'ship',1987,'Survey')
+]
+// These exports package the hull and its working deck together.
+export const yardShips=[...waveThree,...waveFour]
 export const navalRegister=[
   hull('losangeles','Los Angeles','US',110,10,'sub'),
   hull('sturgeon','Sturgeon','US',89,9.7,'sub'),
@@ -81,7 +88,7 @@ export const navalRegister=[
   hull('edenton','Edenton','US',86,15.2,'ship',1987,'Tug'),
 
   ...waveTwo,
-  ...waveThree,
+  ...yardShips,
   hull('u27','U-27','Austria-Hungary',37,4,'sub',1917),
   hull('eclass','E class','UK',55,7,'sub',1917),
   hull('huszar','Huszár','Austria-Hungary',68,6,'ship',1917,'Destroyer'),

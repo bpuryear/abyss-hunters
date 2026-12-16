@@ -1,0 +1,45 @@
+[
+  {
+    "id": "tide",
+    "tracks": [
+      "Foredeck hoses port",
+      "Foredeck hoses starboard",
+      "Waist hoses port",
+      "Waist hoses starboard",
+      "After hoses port",
+      "After hoses starboard",
+      "Waist winding drum port",
+      "Waist winding drum starboard"
+    ],
+    "samples": 103,
+    "maximumErrorM": 3.027847567495208e-06,
+    "sha256": "158a64599f7c187b649e5923c528ea4d083e563dcf14c7798b78944f7a537550",
+    "attachedSamples": 24
+  },
+  {
+    "id": "regent",
+    "tracks": [
+      "Port hatch leaf",
+      "Starboard hatch leaf",
+      "Forward canvas sling",
+      "Aft drum cage"
+    ],
+    "samples": 103,
+    "maximumErrorM": 1.7122435925616903e-06,
+    "sha256": "f281e2ff8171b396f032675c32b87875b59c71bd0f2eb24ee329b805f1a03f9e",
+    "attachedSamples": 24
+  },
+  {
+    "id": "hecla",
+    "tracks": [
+      "Survey launch port",
+      "Survey launch starboard",
+      "Bridge lamp -1",
+      "Bridge lamp 1"
+    ],
+    "samples": 103,
+    "maximumErrorM": 4.291534425604482e-07,
+    "sha256": "fd3d641112535f254fef3f61bfd29ff3f215ec58ef48ee9d445e3c7bfab01afb",
+    "attachedSamples": 24
+  }
+]

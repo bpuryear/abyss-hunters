@@ -327,7 +327,8 @@ def algol():
         for s in sides:box(s*8.25,y,h+.68,.31,10,.21,shade)
     finish((15,61,33))
 
-rover()
-olna()
-spear()
-algol()
+if __name__=="__main__":
+    rover()
+    olna()
+    spear()
+    algol()
