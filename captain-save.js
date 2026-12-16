@@ -1,5 +1,5 @@
 import {encodeBattle,decodeBattle} from './single-check.js'
-import {campaignSeeds,ceasefireAt,morrowWindow,reliefScheduled,surveyOffered,surveySeconds,surveySite} from './captain-calendar.js'
+import {campaignSeeds,ceasefireAt,missedDeparture,nextMorning,replayLimit,morrowWindow,reliefScheduled,surveyOffered,surveySeconds,surveySite} from './captain-calendar.js'
 
 export const captainKey='abyss.captain.1'
 const departure='1984-06-18T06:00:00Z'
@@ -21,7 +21,7 @@ function calendar(date,time){
   return new Date(Date.parse(date)+time*1000).toISOString().replace('.000Z','Z')
 }
 
-const returnTime=t=>Number.isInteger(t)&&t>0&&t<=86400
+const returnTime=t=>Number.isSafeInteger(t)&&t>0
 function validReport(r){
   if(!r||Object.keys(r).length!==5||!['ferry','free'].includes(r.mission)||
      !returnTime(r.time)||typeof r.reliefAvailable!=='boolean')return false
@@ -49,6 +49,22 @@ function stayedAtFaslane(career,scheduled=true){
     events:secondEvents(career,scheduled)}
 }
 const endingEvents=['north-haven-diversion','ceasefire']
+
+// The boat was still out when the second departure left. Preserve the first
+// return even when the accord was announced before the boat reached port.
+function lateReturn(first,waiting=false,ended=false){
+  const time=first.portReport.time
+  const saved={...first,events:secondEvents(first)}
+  if(ended||time>=nextMorning+ceasefireAt){
+    saved.ending={location:'port',collectedAt:null}
+    saved.events.push(...endingEvents)
+    saved.calendar=calendar(departure,Math.max(time,nextMorning+ceasefireAt))
+  }else if(waiting){
+    saved.waiting=true
+    saved.calendar=calendar(secondDeparture,waitStart({time:time-nextMorning}))
+  }else saved.calendar=calendar(departure,time)
+  return saved
+}
 function validOutcome(mission,time,{collectedAt,reportedAt}){
   if(mission==='survey')return reportedAt===null||Number.isInteger(reportedAt)&&
     reportedAt>=surveySeconds&&reportedAt<=Math.min(time,surveySite.due)
@@ -68,6 +84,11 @@ function validCareer(c){
     // Original seed 7 reports already record availability independently.
     if(c.seed!==7&&first.reliefAvailable!==reliefScheduled(c.seed))return false
     canonical.portReport=first
+    if(missedDeparture(c)){
+      const late=lateReturn(canonical,c.waiting===true,!!c.ending)
+      return Object.keys(c).length===Object.keys(late).length&&
+        Object.keys(late).every(k=>JSON.stringify(c[k])===JSON.stringify(late[k]))
+    }
     const scheduled=c.events?.includes(morrowWindow)
     if(c.stayed===true){
       Object.assign(canonical,stayedAtFaslane(canonical,scheduled))
@@ -84,7 +105,7 @@ function validCareer(c){
       canonical.events=secondEvents(canonical,scheduled)
       if(second){
         const {time}=second
-        if(Object.keys(second).length!==2||!returnTime(time)||!validOutcome(c.mission,time,second))return false
+        if(Object.keys(second).length!==2||!returnTime(time)||time>nextMorning||!validOutcome(c.mission,time,second))return false
         canonical.secondReport=second
       }
       if(c.waiting===true){
@@ -109,14 +130,14 @@ function validCareer(c){
     if(elapsed!==ceasefireAt)return false
   }else if(canonical.waiting){
     if(elapsed!==waitStart(second))return false
-  }else if(inPort(c)?elapsed!==(second??first).time:elapsed>=86400)return false
+  }else if(inPort(c)?elapsed!==(second??first).time:elapsed>=replayLimit(c.mission))return false
   canonical.calendar=calendar(clockStart,elapsed)
   return Object.keys(canonical).every(k=>k==='events'?
     JSON.stringify(c.events)===JSON.stringify(canonical.events):c[k]===canonical[k])
 }
 
 export function nextCaptain(career,mission){
-  if(!validCareer(career)||!inPort(career)||career.stayed||career.secondReport||!available(career.portReport,mission,career.seed))return null
+  if(!validCareer(career)||!inPort(career)||missedDeparture(career)||career.stayed||career.secondReport||!available(career.portReport,mission,career.seed))return null
   return {...career,mission,departure:secondDeparture,calendar:secondDeparture,
     portReport:{...career.portReport},events:secondEvents(career)}
 }
@@ -167,12 +188,13 @@ export function settleCaptain(career,state,expected,storage){
   try{
     const c=state.battle.career,time=state.time
     if(!validCareer(career)||career.ending||inPort(career)||state.result!=='win'||!samePatrol(career,state)||!returnTime(time))return invalid()
-    const saved={...career,calendar:calendar(career.departure,time)}
+    let saved={...career,calendar:calendar(career.departure,time)}
     if(career.portReport){
       saved.secondReport=c.survey?{time,reportedAt:c.survey.at??null}:{time,collectedAt:c.pickup?.at??null}
     }else{
       const {mission,reliefAvailable,ferry}=c
       saved.portReport={mission,responder:ferry.responder??'none',at:ferry.at??null,time,reliefAvailable}
+      if(missedDeparture(saved))saved=lateReturn(saved)
     }
     if(!validCareer(saved))return invalid()
     const result=write(saved,null,expected,storage)
@@ -181,7 +203,7 @@ export function settleCaptain(career,state,expected,storage){
 }
 
 export function stayCaptain(career,expected,storage){
-  if(!validCareer(career)||!inPort(career)||career.departure!==departure||career.stayed)return invalid()
+  if(!validCareer(career)||!inPort(career)||missedDeparture(career)||career.departure!==departure||career.stayed)return invalid()
   const saved=stayedAtFaslane(career)
   const result=write(saved,null,expected,storage)
   return result.ok?{...result,career:saved}:result
@@ -189,9 +211,11 @@ export function stayCaptain(career,expected,storage){
 
 export function waitCaptain(career,expected,storage){
   try{
-    if(!validCareer(career)||!career.secondReport||career.waiting||career.ending||
-       career.secondReport.time>=ceasefireAt)return invalid()
-    const saved={...career,waiting:true,calendar:calendar(secondDeparture,waitStart(career.secondReport))}
+    if(!validCareer(career)||career.waiting||career.ending)return invalid()
+    const late=missedDeparture(career)
+    if(!late&&(!career.secondReport||career.secondReport.time>=ceasefireAt))return invalid()
+    const saved=late?{...career,waiting:true,calendar:calendar(secondDeparture,waitStart({time:career.portReport.time-nextMorning}))}:
+      {...career,waiting:true,calendar:calendar(secondDeparture,waitStart(career.secondReport))}
     const result=write(saved,null,expected,storage)
     return result.ok?{...result,career:saved}:result
   }catch{return invalid()}
@@ -201,10 +225,12 @@ export function waitCaptain(career,expected,storage){
 // from the last port report. The terminal record never needs a replay.
 export function endCaptain(career,state,expected,storage){
   try{
-    if(!validCareer(career)||(!career.stayed&&career.departure!==secondDeparture)||career.ending)return invalid()
+    if(!validCareer(career)||career.ending)return invalid()
+    const late=missedDeparture(career)
+    if(!late&&!career.stayed&&career.departure!==secondDeparture)return invalid()
     let ending
     if(state===null){
-      if(!career.secondReport&&!career.stayed)return invalid()
+      if(!career.secondReport&&!career.stayed&&!late)return invalid()
       ending=career.mission==='survey'?{location:'port',reportedAt:career.secondReport.reportedAt}:
         {location:'port',collectedAt:career.secondReport?.collectedAt??null}
     }else{
