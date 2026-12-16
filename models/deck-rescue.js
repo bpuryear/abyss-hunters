@@ -1,5 +1,5 @@
 // Parked rescue helicopter on the P5. The origin is on deck below the rotor head.
-export function deckRescue({block,pole,quad,tri},x,y,z){
+export function deckRescue({block,pole,quad,tri,near},x,y,z){
   const navy=0x354e62,blue=0x476176,roof=0x728894,keel=0x283d50,metal=0x96a6a8
   const orange=0xe96830,cream=0xeee1c3,rubber=0x1a242b,glass=0x102a37,sky=0x224252
   const p=(u,h,v)=>[x+u,y+h,z+v]
@@ -61,43 +61,47 @@ export function deckRescue({block,pole,quad,tri},x,y,z){
       }
       for(let i=2;i<points.length;i++)tri(color,points[0],points[i-1],points[i])
     }
+    // Keep the seal, orange panel and glazing in paint order. At range
+    // their depth values can coincide, so drawing the seal last masks the door.
     patch(keel,1.376,2.01,-.15,2.43,1.93,.14)
     patch(orange,1.392,2.01,-.15,2.34,1.84,.12)
-    // Cream sill and a dark inset step. The stop at the aft end of
-    // the door keeps the paint clear of the projecting wheel fairing.
-    patch(cream,1.407,1.225,-.18,2.18,.092)
-    patch(keel,1.41,1.365,-.91,.53,.105,.04)
-    // Stencilled rescue number. Reverse the layout on the other side
-    // to read from left to right when viewed from outside the cabin.
-    const mark=(u,h,w,t)=>patch(cream,1.415,h-.065,-.17-s*u,w,t)
-    for(const h of [1.47,1.81])mark(-.18,h,.255,.065)
-    for(const u of [-.275,-.085])mark(u,1.64,.065,.275)
-    mark(.166,1.81,.28,.065)
-    const seven=(u,h)=>p(s*1.415,h-.065,-.17-s*u)
-    quad(cream,seven(.06,1.4375),seven(.15,1.4375),seven(.30,1.7775),seven(.21,1.7775))
     for(const v of [-.69,.39]){
       patch(rubber,1.409,2.31,v,.94,.88,.16)
       patch(glass,1.425,2.31,v,.84,.78,.14)
-      patch(sky,1.44,2.54,v,.74,.18,.08)
     }
-    patch(keel,1.41,1.68,-1.04,.38,.14,.045)
-    patch(cream,1.42,1.68,-1.04,.31,.071)
-    patch(cream,1.38,1.68,-1.93,.24,.067)
-    block(metal,x+s*1.37,y+2.91,z-.15,.115,.073,2.55)
-    // Paired roof fairings and short cheek fairings above the main wheels.
-    function fairing(offset,stations,start,end){
-      const rings=stations.map(([v,h,w,r])=>Array.from({length:8},(_,i)=>{
-        const a=(i+.5)*Math.PI/4
-        return p(s*offset+w*Math.sin(a),h+r*Math.cos(a),v)
-      }))
-      loft(rings,(i,j)=>i===1?metal:j===7?roof:j>=2&&j<=4?keel:blue,start,end)
-    }
-    fairing(.65,[[-1.69,3.47,.32,.29],[-1.46,3.48,.48,.43],[.44,3.53,.53,.51],
-      [1.72,3.43,.47,.42],[2.61,3.31,.28,.26]],rubber,keel)
-    fairing(1.39,[[.17,1.12,.09,.1],[.82,1.15,.4,.3],[1.67,1.19,.42,.34],
-      [2.47,1.31,.14,.14]],navy,blue)
-    pole(metal,p(s*1.43,1.15,1.1),p(s*1.74,.35,1.4),.108)
-    pole(keel,p(s*1.04,.97,1.76),p(s*1.74,.35,1.4),.069)
+    near(()=>{
+      // Cream sill and a dark inset step. The stop at the aft end of
+      // the door keeps the paint clear of the projecting wheel fairing.
+      patch(cream,1.407,1.225,-.18,2.18,.092)
+      patch(keel,1.41,1.365,-.91,.53,.105,.04)
+      // Stencilled rescue number. Reverse the layout on the other side
+      // to read from left to right when viewed from outside the cabin.
+      const mark=(u,h,w,t)=>patch(cream,1.415,h-.065,-.17-s*u,w,t)
+      for(const h of [1.47,1.81])mark(-.18,h,.255,.065)
+      for(const u of [-.275,-.085])mark(u,1.64,.065,.275)
+      mark(.166,1.81,.28,.065)
+      const seven=(u,h)=>p(s*1.415,h-.065,-.17-s*u)
+      quad(cream,seven(.06,1.4375),seven(.15,1.4375),seven(.30,1.7775),seven(.21,1.7775))
+      for(const v of [-.69,.39])patch(sky,1.44,2.54,v,.74,.18,.08)
+      patch(keel,1.41,1.68,-1.04,.38,.14,.045)
+      patch(cream,1.42,1.68,-1.04,.31,.071)
+      patch(cream,1.38,1.68,-1.93,.24,.067)
+      block(metal,x+s*1.37,y+2.91,z-.15,.115,.073,2.55)
+      // Paired roof fairings and short cheek fairings above the main wheels.
+      function fairing(offset,stations,start,end){
+        const rings=stations.map(([v,h,w,r])=>Array.from({length:8},(_,i)=>{
+          const a=(i+.5)*Math.PI/4
+          return p(s*offset+w*Math.sin(a),h+r*Math.cos(a),v)
+        }))
+        loft(rings,(i,j)=>i===1?metal:j===7?roof:j>=2&&j<=4?keel:blue,start,end)
+      }
+      fairing(.65,[[-1.69,3.47,.32,.29],[-1.46,3.48,.48,.43],[.44,3.53,.53,.51],
+        [1.72,3.43,.47,.42],[2.61,3.31,.28,.26]],rubber,keel)
+      fairing(1.39,[[.17,1.12,.09,.1],[.82,1.15,.4,.3],[1.67,1.19,.42,.34],
+        [2.47,1.31,.14,.14]],navy,blue)
+      pole(metal,p(s*1.43,1.15,1.1),p(s*1.74,.35,1.4),.108)
+      pole(keel,p(s*1.04,.97,1.76),p(s*1.74,.35,1.4),.069)
+    })
   }
   function wheel(u,v,r){
     const rings=[[-.39,.45],[-.37,.76],[-.23,1],[.23,1],[.37,.76],[.39,.45]].map(([a,b])=>
@@ -107,9 +111,11 @@ export function deckRescue({block,pole,quad,tri},x,y,z){
       }))
     loft(rings,(i)=>i===1||i===5?keel:rubber,metal,metal)
   }
-  for(const s of [-1,1])wheel(s*1.78,1.4,.36)
-  pole(metal,p(0,.98,-3.1),p(0,.28,-3.35),.108)
-  wheel(0,-3.35,.28)
+  near(()=>{
+    for(const s of [-1,1])wheel(s*1.78,1.4,.36)
+    pole(metal,p(0,.98,-3.1),p(0,.28,-3.35),.108)
+    wheel(0,-3.35,.28)
+  })
   // Swept fin and small stabilizer. Stations run up the fin, then across the tail.
   loft([[2.86,8.1,9.09,.17],[4.65,8.68,9.48,.106],[5.18,8.9,9.58,.08]].map(
     ([h,a,b,w])=>[p(w,h,a),p(w,h,b),p(-w,h,b),p(-w,h,a)]),
@@ -118,26 +124,32 @@ export function deckRescue({block,pole,quad,tri},x,y,z){
     const a=7.51+Math.abs(u)*.23,b=8.42+Math.abs(u)*.12,h=2.85+Math.abs(u)*.06
     return [p(u,h+.07,a),p(u,h-.04,a),p(u,h-.04,b),p(u,h+.07,b)]
   }),i=>i===1||i===4?orange:blue,cream,cream)
-  pole(metal,p(.04,4.09,8.99),p(.42,4.09,8.99),.147)
-  for(let i=0;i<4;i++){
-    const angle=.57+i*Math.PI/2
-    const point=(u,r,w)=>p(u,4.09+r*Math.cos(angle)-w*Math.sin(angle),
-      8.99+r*Math.sin(angle)+w*Math.cos(angle))
-    loft([.06,.86,1.03].map(r=>[point(.32,r,-.075),point(.32,r,.075),
-      point(.38,r,.075),point(.38,r,-.075)]),i=>i===2?cream:rubber,rubber,orange)
-  }
+  near(()=>{
+    pole(metal,p(.04,4.09,8.99),p(.42,4.09,8.99),.147)
+    for(let i=0;i<4;i++){
+      const angle=.57+i*Math.PI/2
+      const point=(u,r,w)=>p(u,4.09+r*Math.cos(angle)-w*Math.sin(angle),
+        8.99+r*Math.sin(angle)+w*Math.cos(angle))
+      loft([.06,.86,1.03].map(r=>[point(.32,r,-.075),point(.32,r,.075),
+        point(.38,r,.075),point(.38,r,-.075)]),i=>i===2?cream:rubber,rubber,orange)
+    }
+  })
   // Two pairs of folded blades. Stagger the inner pair above the outer pair.
   pole(keel,p(0,3.25,0),p(0,4.27,0),.31)
   pole(metal,p(0,4.24,0),p(0,4.77,0),.168)
   pole(keel,p(0,4.48,0),p(0,4.81,0),.4)
-  // Capped rotor crown and folded blade hinges.
-  pole(metal,p(0,4.79,0),p(0,4.87,0),.36)
-  pole(roof,p(0,4.87,0),p(0,4.98,0),.23)
+  near(()=>{
+    // Capped rotor crown and folded blade hinges.
+    pole(metal,p(0,4.79,0),p(0,4.87,0),.36)
+    pole(roof,p(0,4.87,0),p(0,4.98,0),.23)
+  })
   for(const s of [-1,1])for(const inner of [false,true]){
     const u=inner?.34:.82,h=inner?4.72:4.54,v=inner?.35:-.22
     pole(metal,p(0,h,0),p(s*u,h,v),.102)
-    pole(keel,p(s*u,h-.13,v),p(s*u,h+.13,v),.15)
-    block(orange,x+s*u,y+h+.075,z+v,.18,.065,.19,.03)
+    near(()=>{
+      pole(keel,p(s*u,h-.13,v),p(s*u,h+.13,v),.15)
+      block(orange,x+s*u,y+h+.075,z+v,.18,.065,.19,.03)
+    })
     const blade=[[v,u,.09,h],[v+.81,u+.16,.184,h-.02],
       [v+6.85,u+.52,.156,h-.32],[v+7.21,u+.53,.146,h-.36]]
     loft(blade.map(([d,a,w,b])=>[p(s*a-w,b+.036,d),p(s*a+w,b+.036,d),

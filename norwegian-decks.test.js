@@ -89,3 +89,26 @@ test('both rescue numbers read 07 from outside and all three tyres have paired c
     }
   }
 })
+
+test('the distant carrier retains the aircraft, tractor and tool cart in the same draw',()=>{
+  const ship=historical(vesselFor({region:2},'P5'),1987)
+  const g=ship.children[0].geometry
+  const view=ppm=>ship.userData.flyPennant(3,11,.3,ppm)
+  const top=(x,z)=>new Raycaster(new Vector3(x,50,z),new Vector3(0,-1,0))
+    .intersectObject(ship)[0].point.y-14.6
+  view(1.15)
+  const close=[top(8.7,43),top(8.7,30.99),top(8.7,34.82)]
+  assert.ok(close[0]>4.9&&close[1]>1&&close[2]>.9)
+  const chock=()=>top(10.48,44.4+.36*1.07)
+  assert.ok(chock()>.08)
+  view(1.149)
+  assert.ok(g.drawRange.count/3<7500)
+  assert.ok(top(8.7,43)>4.75)
+  assert.equal(top(8.7,30.99),close[1])
+  assert.equal(top(8.7,34.82),close[2])
+  assert.ok(chock()<.03)
+  view(1.15)
+  assert.equal(g.drawRange.count,Infinity)
+  assert.equal(top(8.7,43),close[0])
+  assert.ok(chock()>.08)
+})

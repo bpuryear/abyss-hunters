@@ -1,0 +1,4 @@
+{"id":"P5-LOD1","triangles":7038,"glbBytes":661876,"errors":{"position":0,"normal":0.0003000000142492354,"color":0}}
+{"id":"C06-LOD1","triangles":6566,"glbBytes":611472,"errors":{"position":0,"normal":0.000239446759223938,"color":0}}
+{"id":"P5","triangles":14473,"far":7038,"bytes":1563084,"glbBytes":1521052,"errors":{"position":0,"normal":0.0003000000142492354,"color":0},"clothError":1.0007514994470057e-7,"samples":49}
+{"id":"C06","triangles":10014,"far":6566,"bytes":1081512,"glbBytes":1121284,"errors":{"position":0,"normal":0.0003416091203689575,"color":0},"clothError":1.010248873445363e-7,"samples":49}

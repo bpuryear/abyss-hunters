@@ -103,8 +103,12 @@ export function norwegianSurface(unit,primitives,vertexCount){
       panel(0x95a3a2,y-1.24,L*t,flight?2.48:1.42,.1)
     }
   }
-  const tie=fit({...primitives,pole:spar},L,B,y)
+  // Pack small fittings after the continuous silhouette. The existing
+  // draw range then hides fittings, fine lines and cloth in one cut.
+  const detail=[]
+  const tie=fit({...primitives,pole:spar,near:draw=>detail.push(draw)},L,B,y)
   const solid=vertexCount()
+  for(const draw of detail)draw()
   for(const args of lines)pole(...args)
   pennant(quad,tie,!flight)
   return geometry=>{

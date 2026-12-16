@@ -9,7 +9,7 @@ import assert from 'node:assert/strict'
 
 const out=process.env.OUT
 assert.ok(out,'Set OUT to a capture directory')
-const base=process.argv.includes('--before')?execFileSync('git',['rev-parse','--verify',process.env.BASE||'ed406f1'],{encoding:'utf8'}).trim():null
+const base=process.argv.includes('--before')?execFileSync('git',['rev-parse','--verify',process.env.BASE||(process.env.SWEEP?'c77f78a':'ed406f1')],{encoding:'utf8'}).trim():null
 const pair=process.env.PAIR?JSON.parse(await readFile(process.env.PAIR+'/report.json','utf8')):null
 const mesh=base?execFileSync('git',['show',base+':historical.js']):await readFile('historical.js')
 const hash=data=>createHash('sha256').update(data).digest('hex')
@@ -48,7 +48,10 @@ T.Scene.prototype.onAfterRender=function(renderer,scene,camera){
   if(!camera.isPerspectiveCamera)return
   const eye=camera.position.clone().sub(pivot)
   const {calls,triangles,points,lines}=renderer.info.render
-  stats={eye:eye.toArray(),distance:eye.length(),rotation:camera.quaternion.toArray(),fov:camera.fov,
+  const ship=scene.children.find(c=>c.visible&&c.userData.flyPennant)
+  const geo=ship?.children[0].geometry
+  const hullTriangles=geo?Math.min(geo.drawRange.count,geo.attributes.position.count)/3:null
+  stats={hullTriangles,eye:eye.toArray(),distance:eye.length(),rotation:camera.quaternion.toArray(),fov:camera.fov,
     calls,triangles,points,lines}
 }
 const render=createOcean(canvas)
@@ -73,13 +76,18 @@ window.shoot=({yaw,pitch,t,range,detail})=>{
   stats=null
   render(s,t,false,id,0,t,true,true,0,undefined,t-s.time,motion)
   if(canvas.width!==1440||canvas.height!==900||!stats)throw Error('missing desktop camera')
-  const data=canvas.toDataURL('image/jpeg',.96)
+  const data=canvas.toDataURL(window.lossless?'image/png':'image/jpeg',.96)
   return {data,...stats,name:unit.name,length:unit.length,beam:unit.beam,depth:track.depth,
     speed:track.speed,heading:track.heading,glError:canvas.getContext('webgl2').getError()}
 }
 `
 const bundle=await build({stdin:{contents:probe,resolveDir:process.cwd()},write:false,bundle:true,
-  plugins:[{name:'atlantic-source',setup(b){b.onLoad({filter:/\/historical\.js$/},()=>({contents:mesh}))}}]})
+  plugins:[{name:'atlantic-source',setup(b){
+    b.onLoad({filter:/\/historical\.js$/},()=>({contents:mesh}))
+    // A newer baseline may import the same modules by name as the candidate.
+    if(base)b.onLoad({filter:/\/models\/(norwegian-surface|flight-deck|deck-rescue|deck-tug)\.js$/},({path})=>
+      ({contents:execFileSync('git',['show',base+':'+path.slice(process.cwd().length+1)])}))
+  }}]})
 const viewport={width:1440,height:900}
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
@@ -87,7 +95,7 @@ try{
   await mkdir(out,{recursive:true})
   const report={viewport,base,browser:browser.version(),historical:hash(mesh),frames:[]},errors=[]
   for(const id of ['P5','C06']){
-    if(process.env.DETAIL&&id!=='P5')continue
+    if((process.env.DETAIL||process.env.SWEEP)&&id!=='P5')continue
     if(process.env.UNITS&&!process.env.UNITS.split(',').includes(id))continue
     const page=await browser.newPage({viewport})
     page.on('pageerror',e=>errors.push(e.message))
@@ -110,6 +118,13 @@ try{
       views.length=0
       views.push(['close',90,6,3,850],['distant',90,6,3,1000],['return',90,6,3,850])
     }
+    if(process.env.SWEEP){
+      await page.evaluate(()=>window.lossless=true)
+      views.length=0
+      views.push(['deck',128,16,3,15,[8.7,16.8,45]],['observer',132,11,3,255],
+        ['close',90,6,3,920],['distant',90,6,3,925],['return',90,6,3,920],
+        ['quarter',132,12,3,930],['raised',55,38,3,1000],['port',-90,4,3,1250])
+    }
     if(process.env.FILM){
       views.length=0
       for(let i=0;i<72;i++){
@@ -125,12 +140,19 @@ try{
       assert.ok(Math.abs(Math.asin(eye[1]/distance)*deg-pitch)<1e-6)
       assert.ok(Math.abs(Math.atan2(eye[0],eye[2])*deg-yaw)<1e-6)
       assert.ok(Math.abs(distance-(range||length*1.04))<1e-6)
-      const file=process.env.FILM?'frame-'+String(report.frames.length).padStart(3,'0')+'.jpg':id+'-'+pose+'.jpg'
+      const file=process.env.FILM?'frame-'+String(report.frames.length).padStart(3,'0')+'.jpg':id+'-'+pose+(process.env.SWEEP?'.png':'.jpg')
       const bytes=Buffer.from(data.split(',')[1],'base64')
       if(pair){
         const previous=pair.frames.find(f=>f.file===file)
         assert.ok(previous,'Missing paired frame '+file)
         assert.deepEqual(pair.viewport,viewport)
+        if(process.env.SWEEP){
+          assert.equal(frame.calls,previous.calls)
+          if(range<=920){
+            assert.equal(frame.hullTriangles,previous.hullTriangles)
+            assert.equal(hash(bytes),previous.sha256,file+' changed at full detail')
+          }else assert.ok(frame.hullTriangles<previous.hullTriangles)
+        }
         const camera={yaw,pitch,t,eye,rotation:frame.rotation,distance,fov:frame.fov,heading:frame.heading,
           speed:frame.speed,depth:frame.depth,length,beam:frame.beam}
         for(const [key,value] of Object.entries(camera))assert.deepEqual(value,previous[key],file+' '+key)
@@ -138,6 +160,7 @@ try{
       if(pose==='return'){
         const close=report.frames.at(-2),far=report.frames.at(-1)
         assert.equal(frame.triangles,close.triangles)
+        if(process.env.SWEEP)assert.equal(hash(bytes),close.sha256,'Full detail did not return')
         if(!base)assert.ok(far.triangles<close.triangles)
       }
       await writeFile(out+'/'+file,bytes)

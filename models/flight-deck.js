@@ -3,7 +3,7 @@ import {deckTug} from './deck-tug.js'
 
 // P5, a fictional North Atlantic through-deck ship. Local metres, bow at -Z.
 // Keep the shadow under the flight deck open between the hanging galleries.
-export function flightDeck({block,quad,tri,pole,gradient},L,B,y){
+export function flightDeck({block,quad,tri,pole,gradient,near},L,B,y){
   const steel=0x798b90,light=0xa1afb0,pale=0xb7c4bf,shade=0x53666c,deep=0x303f46
   const glass=0x1d343e,black=0x222d32,white=0xd7d4bb,gold=0xd2a453,red=0xab5035
   const d=y+4.6
@@ -56,10 +56,14 @@ export function flightDeck({block,quad,tri,pole,gradient},L,B,y){
       if(open){
         for(const k of [-4,4]){
           block(steel,x+s*.25,y+.28,z+k,.5,2.81,3.6)
-          for(let j=1;j<=5;j++)block(light,x+s*.53,y+.28+j*.44,z+k,.08,.07,3.6)
+          near(()=>{
+            for(let j=1;j<=5;j++)block(light,x+s*.53,y+.28+j*.44,z+k,.08,.07,3.6)
+          })
         }
       }else{
-        for(let j=0;j<5;j++)block(deep,x+s*.05,y+1.74,z-4+j*2,.08,.63,1.15)
+        near(()=>{
+          for(let j=0;j<5;j++)block(deep,x+s*.05,y+1.74,z-4+j*2,.08,.63,1.15)
+        })
       }
       const edge=x+s*1.82
       block(shade,x+s*.91,y+.08,z,1.86,.19,14.96)
@@ -105,14 +109,18 @@ export function flightDeck({block,quad,tri,pole,gradient},L,B,y){
   }
   for(const [x,w] of [[-8.3,2.7],[-1.4,3.4],[3,1.2]]){
     stripe(0x404a4e,x,w,-104,103,.014)
-    for(let i=0;i<21;i++){
-      const z=-98+i*9.4
-      stripe(i%3?0x3b4548:0x495256,x+Math.sin(i*x)*.46,.31+(i%5)*.16,z,z+3+i%6,.026)
-    }
+    near(()=>{
+      for(let i=0;i<21;i++){
+        const z=-98+i*9.4
+        stripe(i%3?0x3b4548:0x495256,x+Math.sin(i*x)*.46,.31+(i%5)*.16,z,z+3+i%6,.026)
+      }
+    })
   }
   for(const x of [-9.2,4.2]){
     stripe(white,x,.26,-103,102)
-    for(const z of [-92,-73,-51,-20,15,48,86])stripe(0x999f92,x,.28,z,z+3.6,.067)
+    near(()=>{
+      for(const z of [-92,-73,-51,-20,15,48,86])stripe(0x999f92,x,.28,z,z+3.6,.067)
+    })
   }
   for(let i=-10;i<=9;i++)stripe(i%3?white:0xbbbba7,-2.5,.44,i*10,i*10+5.5)
   for(const z of [-49,42,78]){
@@ -126,7 +134,9 @@ export function flightDeck({block,quad,tri,pole,gradient},L,B,y){
   for(const z of [-63,61]){
     stripe(deep,9,7.2,z-7,z+7)
     stripe(0x556065,9,6.88,z-6.85,z+6.85,.079)
-    for(let i=-6;i<=6;i++)stripe(i%2?gold:white,5.98,.46,z+i,z+i+.65,.104)
+    near(()=>{
+      for(let i=-6;i<=6;i++)stripe(i%2?gold:white,5.98,.46,z+i,z+i+.65,.104)
+    })
   }
   // Parked, folded rescue aircraft and service equipment. Keep the
   // aircraft behind the island and outboard of the painted centre strip.
@@ -143,15 +153,17 @@ export function flightDeck({block,quad,tri,pole,gradient},L,B,y){
     }
     gradient(patch[0],patch[1],patch[2])
     gradient(patch[0],patch[2],patch[3])
-    for(const s of [-1,1]){
-      // Rise alongside the tyre's lower facet, clear of its first corner.
-      const end=u=>[point(u,.024,s*.48),point(u,.47*r,s*.9),point(u,.024,s*1.24)]
-      const a=end(s*.57),b=end(-s*.57)
-      tri(0xbf8233,...a)
-      tri(0xbf8233,b[2],b[1],b[0])
-      quad(0xd89f3e,a[0],b[0],b[1],a[1])
-      quad(0xe8b754,a[1],b[1],b[2],a[2])
-    }
+    near(()=>{
+      for(const s of [-1,1]){
+        // Rise alongside the tyre's lower facet, clear of its first corner.
+        const end=u=>[point(u,.024,s*.48),point(u,.47*r,s*.9),point(u,.024,s*1.24)]
+        const a=end(s*.57),b=end(-s*.57)
+        tri(0xbf8233,...a)
+        tri(0xbf8233,b[2],b[1],b[0])
+        quad(0xd89f3e,a[0],b[0],b[1],a[1])
+        quad(0xe8b754,a[1],b[1],b[2],a[2])
+      }
+    })
   }
   function shadeDeck(rows){
     let previous
@@ -174,8 +186,8 @@ export function flightDeck({block,quad,tri,pole,gradient},L,B,y){
     [46.7,2.41,0x313c40],[48.4,1.68,0x384247],[51.2,1.36,0x40494f],[53.5,.64,0x465156]])
   shadeDeck([[29.92,1,0x465156],[30.94,1.54,0x222a30],[32.9,1.62,0x20292f],
     [33.87,1,0x3e484c],[34.35,.93,0x2f383c],[35.32,.92,0x303a3f],[35.95,.73,0x465156]])
-  deckRescue({block,pole,tri,quad},8.7,d,43)
-  deckTug({block,pole,tri,quad},8.7,d,31.9)
+  deckRescue({block,pole,tri,quad,near},8.7,d,43)
+  deckTug({block,pole,tri,quad,near},8.7,d,31.9)
 
   // Long island with a forward glazed overhang and lower aft gallery.
   const x=B*.35
@@ -192,10 +204,12 @@ export function flightDeck({block,quad,tri,pole,gradient},L,B,y){
       block(glass,x+s*3.23,d+6.8,z,.09,.86,1.76)
       if(i%4===1){
         block(deep,x+s*3.64,d+1.7,z,.11,2.43,3.91)
-        for(let k=0;k<5;k++)block(steel,x+s*3.72,d+1.97+.44*k,z,.13,.13,3.94)
+        near(()=>{
+          for(let k=0;k<5;k++)block(steel,x+s*3.72,d+1.97+.44*k,z,.13,.13,3.94)
+        })
       }else if(i%4===3){
         block(light,x+s*3.67,d+.65,z,.11,2.23,1.16)
-        block(glass,x+s*3.75,d+2.12,z,.08,.46,.46)
+        near(()=>block(glass,x+s*3.75,d+2.12,z,.08,.46,.46))
       }
     }
   }

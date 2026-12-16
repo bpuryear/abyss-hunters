@@ -71,6 +71,32 @@ The wheels looked suspended above a single soft shadow. Brightening the whole sh
 
 An independent reviewer preferred the new treatment in both shuffled pairs at 1440 × 900. The orange doors separated the two dark panes and the wedges helped ground the tyres. The first port view lost the diagonal stroke of the seven. A winding correction and ray checks cover both numbers and all six wedges. The folded tips still overlap the tail visually from some angles. The orange patch is visible in the ordinary observer, but the small stencil needs close zoom. The aircraft stays parked.
 
-The carrier now uses 14,473 near and 10,685 distant triangles, up 356 in each view, with 1,563,084 attribute bytes. Five matched inspection views kept the same draw counts. Repeating the Blender 4.3.2 round trip reproduced positions and colors exactly. Maximum normal error was 0.00031 or less, and the pennant passed 49 animation samples. The new paint and contact details remain in the distant mesh. This increases the submitted triangles even when the aircraft shrinks below a useful size. No native GPU comparison was made.
+At c77f78a the carrier used 14,473 near and 10,685 distant triangles, up 356 in each view, with 1,563,084 attribute bytes. Five matched inspection views kept the same draw counts. Repeating the Blender 4.3.2 round trip reproduced positions and colors exactly. Maximum normal error was 0.00031 or less, and the pennant passed 49 animation samples. The new paint and contact details remain in the distant mesh. This increases the submitted triangles even when the aircraft shrinks below a useful size. No native GPU comparison was made.
 
 Run the detail and patrol commands above and compare [camera and draw records](evidence/norwegian-decks/rescue/report.json) with the [earlier pass](evidence/norwegian-decks/detail/report.json). Re-export the carrier alone with `node tools/deck-export.mjs /tmp/rescue P5`.
+
+## Carrier distance pass
+
+At less than 1.15 projected pixels per metre the carrier now omits small fittings, thin trim, tyre wedges and paint wear. The aircraft, folded blades, orange doors, tractor, cart, glazing and landing marks remain. The same hull mesh submits a shorter vertex range. Full detail holds at 14,473 triangles. The distant draw fell from 10,685 to 7,038 triangles (34.1%). Resident attributes stayed at 1,563,084 bytes. The escort remains at 10,014 and 6,566. Hardware frame time remains unmeasured.
+
+The first cut to 6,970 triangles changed 23 pixels in the full-detail observer image. Keeping the seal and rubber in the original paint order restored those pixels. An independent geometry check matched both full meshes against c77f78a, including colors and normals. The [before](evidence/norwegian-decks/distance/before.json) and [after](evidence/norwegian-decks/distance/after.json) captures used identical cameras, lighting, time and draw counts. Four full-detail PNGs matched byte for byte at 15 m, 255 m, 920 m and again at 920 m after the switch at 925 m.
+
+[Native crops, prior left and revised right](evidence/norwegian-decks/distance/pairs.png) follow the table order. [Pixel differences](evidence/norwegian-decks/distance/scores.json) count pixels where any 8-bit RGB channel changed in the 1440 × 900 SwiftShader captures.
+
+| View | Changed | Change over 16 | Change over 32 |
+| --- | ---: | ---: | ---: |
+| Beam, 925 m | 200 | 31 | 6 |
+| Quarter, 930 m | 223 | 30 | 4 |
+| Raised, 1,000 m | 224 | 37 | 9 |
+| Port, 1,250 m | 86 | 5 | 2 |
+
+A blinded reviewer tied silhouette and clarity in all four pairs. The prior aircraft looked slightly fuller in the hazy port view. Deck occupancy tied in the other three views. Motion across the switch on native hardware still needs review.
+
+Run both captures with the same browser and graphics backend. The sweep checks PNG hashes for the four full-detail pairs and the return to 920 m. The separate LOD1 Blender and GLB files contain the static distant geometry. The full exports retain animated pennants. [Blender 4.3.2 conversion checks](evidence/norwegian-decks/distance/export.jsonl) compared every exported triangle corner against the runtime geometry.
+
+```sh
+SWEEP=1 OUT=/tmp/deck-before node tools/deck-study.mjs --before
+SWEEP=1 PAIR=/tmp/deck-before OUT=/tmp/deck-after node tools/deck-study.mjs
+node tools/deck-range.mjs /tmp/naval-models
+node tools/deck-export.mjs /tmp/naval-models P5 C06
+```
