@@ -1,6 +1,8 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {nextPatrol,order,step} from './sim.js'
+import {create,nextPatrol,order,step} from './sim.js'
+import {schedule} from './operations.js'
+import {savePatrol,loadPatrol} from './save.js'
 
 const prior={seed:1987,time:2400,hull:75,repairs:1,rescued:0,result:'win'}
 function run(s,until=()=>false) {
@@ -89,4 +91,63 @@ test('buoy success does not complete the escort',()=>{
   run(s)
   assert.equal(s.time,s.deadline)
   assert.match(s.reason,/escort window/)
+})
+
+test('West schedule warns for every remaining tick of a tied or late check',()=>{
+  const arrival=create(1746340732)
+  Object.assign(arrival,{x:2500,y:-1000,time:1980,phase:'escape',hull:63.75,repairs:1,
+    goal:{x:2500,y:-1000,radius:700,name:'Rendezvous'}})
+  step(arrival)
+  assert.equal(arrival.result,'win')
+  for(const refit of ['yard','rush'])for(const rescued of [0,6])for(const offset of [-1,0,1]){
+    const wait=(refit==='yard'?247:367)+(rescued?15:0)+offset
+    const s=nextPatrol({...arrival,rescued},refit)
+    const west=s.goal
+    order(s,'depth',20)
+    order(s,'speed',0)
+    run(s,()=>s.time===wait)
+    order(s,'heading',Math.atan2(west.x-s.x,west.y-s.y)*180/Math.PI)
+    order(s,'speed',20)
+    run(s,()=>Math.hypot(west.x-s.x,west.y-s.y)<=1100)
+    order(s,'speed',10)
+    run(s,()=>s.operation.seconds===1)
+    const data=new Map()
+    const storage={getItem:key=>data.get(key),setItem:(key,value)=>data.set(key,value)}
+    assert.ok(savePatrol(s,storage))
+    const before=storage.getItem('abyss.1')
+    const restored=loadPatrol(storage).state
+    assert.deepEqual(schedule(restored,0),schedule(s,0))
+    let samples=0
+    while(!s.result&&s.phase==='west'){
+      const advice=schedule(s,0)
+      assert.equal(advice.urgent,offset>=0,`${refit} wait ${wait} · ${s.time}`)
+      assert.equal(advice.text.startsWith('Too late'),offset>=0)
+      samples++
+      step(s)
+      step(restored)
+    }
+    assert.deepEqual(restored,s)
+    assert.equal(storage.getItem('abyss.1'),before)
+    assert.equal(samples,s.operation.hold-1-Math.max(offset,0))
+    if(offset===-1){
+      assert.equal(s.phase,'east')
+      assert.equal(s.time,west.by-1)
+    }else{
+      assert.equal(s.result,'loss')
+      assert.match(s.reason,/West buoy/)
+      assert.equal(s.time,west.by)
+      assert.equal(s.operation.seconds,s.operation.hold-1-offset)
+    }
+  }
+})
+
+test('travel can earn credit on entry, but a stopped boat inside also needs a spare second',()=>{
+  const s=nextPatrol(prior,'rush')
+  s.time=s.goal.by-s.operation.hold-1
+  assert.equal(schedule(s,1).urgent,false)
+  assert.equal(schedule(s,2).urgent,true)
+  s.time++
+  assert.equal(schedule(s,null).urgent,false)
+  Object.assign(s,{x:s.goal.x,y:s.goal.y,speed:0})
+  assert.equal(schedule(s,null).urgent,true)
 })

@@ -71,8 +71,11 @@ export function schedule(s,eta){
   const {leg,gates,hold,seconds}=s.operation
   if(leg>=2)return {text:'Meet Orla by '+clock(s.deadline),urgent:false}
   const left=Math.max(0,gates[leg].by-s.time)
-  const urgent=left<(eta||0)+hold-seconds
-  return {text:'Orla arrives in '+clock(left),urgent}
+  // Orla arrives before survey credit on the same tick. A boat still
+  // travelling can earn the first second on its entry tick.
+  const inside=Math.hypot(s.x-s.goal.x,s.y-s.goal.y)<=s.goal.radius
+  if(inside&&left<=hold-seconds)return {text:'Too late · Orla in '+clock(left),urgent:true}
+  return {text:'Orla arrives in '+clock(left),urgent:left<(eta||0)+hold-seconds}
 }
 
 // A checkpoint from the other sailing can share the same series and clock.
