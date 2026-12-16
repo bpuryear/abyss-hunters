@@ -181,8 +181,10 @@ async function begin(){
    ctx.fillStyle='#efce92';ctx.font='32px Chart';ctx.fillText('PROJECT ABYSS   /   PELAGIC SURVEY                                     N ATLANTIC · SUMMER 1987',80,80)
    for(const [i,image] of entries){
      const x=80+i%2*1140,y=144+Math.floor(i/2)*780
-     const s=Math.min(1100/image.width,660/image.height)
-     ctx.drawImage(image,x+(1100-image.width*s)/2,y+(660-image.height*s)/2,image.width*s,image.height*s)
+     // The logbook resizes thumbnails as the screen rotates. Fit the photo itself.
+     const scale=Math.min(1100/image.naturalWidth,660/image.naturalHeight)
+     const w=image.naturalWidth*scale,h=image.naturalHeight*scale
+     ctx.drawImage(image,x+(1100-w)/2,y+(660-h)/2,w,h)
      ctx.fillStyle='#dce8df';ctx.font='34px Deck'
      ctx.fillText('0'+(i+1)+'   '+animals[i].name,x,y+726)
    }

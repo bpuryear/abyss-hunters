@@ -69,3 +69,11 @@ The [offline play report](evidence/pelagic/play.json) records both rolls at 1440
 The bluefin now uses the linear branch of the sRGB transfer function for dark channels. Comparing the new export to `3c06486` found 1,215 changed vertex colors among 10,125. All bytes outside the color buffer matched. A clean second export reproduced the revised GLB. An independent review of all three matched bluefin views at 1440 × 900 found no perceptible change. The bright upper companion still lacks separation and the eye rim and gill line look sharp at a quarter angle. Scene counters were unchanged. The JPEG hashes in the culling comparison above are from before this color correction.
 
 Orbit now accepts uppercase WASD, including Caps Lock. The second roll in the browser test alternates upper and lower case at the framing thresholds and checks both S keys undo the vertical adjustment. Both rolls, JPEG export and the desktop and touch host flows passed after the correction.
+
+## Saved photo proportions
+
+The [export review on #51](https://github.com/bpuryear/abyss-hunters/pull/51#issuecomment-7754515015) found that the logbook thumbnail dimensions stretched saved photos. The new rotation check caught this on e5c22d5. A 390 × 844 shot filled 763 × 660 pixels on the JPEG. Using decoded photo dimensions centers it at 305 × 660 and produces identical files when the phone rotates before saving. Left and right show the old and revised exports at the same scale.
+
+![Original stretched photo and corrected proportions](evidence/pelagic/rotation.jpg)
+
+The [browser check](evidence/pelagic/rotation.json) also saves a mixed roll. The second shot, taken in landscape, fills 1100 × 508 pixels. The desktop roll retains four 1056 × 660 photos on a 2400 × 1760 sheet. The tests observe the actual canvas draws and download the files. An independent reviewer checked JPEG boundaries and the rotation hashes. Use the play command above to repeat the checks in Chromium with touch emulation. A physical phone remains untested.

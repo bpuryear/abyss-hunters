@@ -28,6 +28,17 @@ async function load(file,viewport){
     report.errors.push('Unexpected network request '+r.request().url().slice(0,140))
     return r.abort()
   })
+  // Observe the real contact-sheet rectangles before JPEG encoding.
+  await page.addInitScript(()=>{
+    window.sheetDraws=[]
+    const draw=CanvasRenderingContext2D.prototype.drawImage
+    CanvasRenderingContext2D.prototype.drawImage=function(image,...args){
+      if(this.canvas.width===2400&&this.canvas.height===1760&&image instanceof HTMLImageElement){
+        window.sheetDraws.push({source:[image.naturalWidth,image.naturalHeight],destination:args})
+      }
+      return draw.call(this,image,...args)
+    }
+  })
   await page.goto(url)
   return page
 }
@@ -36,6 +47,48 @@ async function screenshot(page,name){
   const data=await page.screenshot({path:dir+file,quality:92})
   report.steps.push({file,viewport:page.viewportSize(),sha256:hash(data)})
   console.log(file)
+}
+async function sheet(page,file,photos){
+  const [download]=await Promise.all([page.waitForEvent('download'),click(page,'save')])
+  await download.saveAs(dir+file)
+  const jpeg=readFileSync(dir+file)
+  assert.equal(jpeg.readUInt16BE(),0xffd8)
+  assert.equal(jpeg.readUInt16BE(jpeg.length-2),0xffd9)
+  const size=await page.evaluate(async source=>{
+    const image=new Image()
+    image.src=source
+    await image.decode()
+    return [image.naturalWidth,image.naturalHeight]
+  },'data:image/jpeg;base64,'+jpeg.toString('base64'))
+  assert.deepEqual(size,[2400,1760])
+  const draws=await page.evaluate(()=>window.sheetDraws.splice(0))
+  assert.equal(draws.length,photos.length)
+  for(const [i,{source,destination}] of draws.entries()){
+    const {slot,width,height,w,h}=photos[i]
+    assert.deepEqual(source,[width,height])
+    const expected=[80+slot%2*1140+(1100-w)/2,144+Math.floor(slot/2)*780+(660-h)/2,w,h]
+    assert.ok(destination.length===4&&destination.every((v,j)=>Math.abs(v-expected[j])<.01),
+      JSON.stringify({source,destination,expected}))
+  }
+  return {file,bytes:jpeg.length,sha256:hash(jpeg),size,draws}
+}
+async function rotate(){
+  const page=await load('Survey.html',phone)
+  await ready(page)
+  await click(page,'pause')
+  await click(page,'shutter')
+  await click(page,'log')
+  const photo={slot:0,...phone,w:660*390/844,h:660}
+  report.portrait=await sheet(page,'portrait.jpg',[photo])
+  await page.setViewportSize({width:phone.height,height:phone.width})
+  report.rotated=await sheet(page,'rotated.jpg',[photo])
+  assert.equal(report.portrait.sha256,report.rotated.sha256)
+  await click(page,'resume')
+  await click(page,'next')
+  await click(page,'shutter')
+  await click(page,'log')
+  report.mixed=await sheet(page,'mixed.jpg',[photo,{slot:1,width:844,height:390,w:1100,h:1100*390/844}])
+  await page.close()
 }
 async function roll(){
   const page=await load('Survey.html',desktop)
@@ -82,20 +135,8 @@ async function roll(){
   })))
   assert.deepEqual(pictures,species)
   await screenshot(page,'logbook')
-  const [download]=await Promise.all([page.waitForEvent('download'),click(page,'save')])
-  const file='contact-sheet.jpg'
-  await download.saveAs(dir+file)
-  const jpeg=readFileSync(dir+file)
-  assert.equal(jpeg.readUInt16BE(),0xffd8)
-  assert.equal(jpeg.readUInt16BE(jpeg.length-2),0xffd9)
-  const size=await page.evaluate(async source=>{
-    const image=new Image()
-    image.src=source
-    await image.decode()
-    return [image.naturalWidth,image.naturalHeight]
-  },'data:image/jpeg;base64,'+jpeg.toString('base64'))
-  assert.deepEqual(size,[2400,1760])
-  report.download={file,bytes:jpeg.length,sha256:hash(jpeg),size,pictures}
+  const photos=species.map((_,slot)=>({slot,...desktop,w:1056,h:660}))
+  report.download={...await sheet(page,'contact-sheet.jpg',photos),pictures}
   await click(page,'again')
   assert.equal(await text(page,'saved'),'0 / 4')
   assert.equal(await text(page,'name'),species[0])
@@ -145,6 +186,7 @@ async function embedded(viewport,id){
   await page.close()
 }
 try{
+  await rotate()
   await roll()
   await embedded(desktop,'desktop')
   await embedded(phone,'phone')
