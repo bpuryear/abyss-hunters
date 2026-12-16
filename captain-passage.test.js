@@ -1,3 +1,4 @@
+import {comparePassages,passageMarkup} from './passage-review.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -54,6 +55,13 @@ test('Morrow interrupts a real West return and the same helm recovers across bot
     if(time===2340)assert.equal(s.battle.plan.seconds,1)
     assert.ok(saveCaptain(career,s,inputs,store.getItem(),store).ok)
     replay=loadCaptain(store).replay.state
+    if(time>=2219){
+      const routes=comparePassages(replay)
+      const html=passageMarkup(replay,routes)
+      assert.equal(routes.current.finish,2549)
+      assert.equal(html.includes("Morrow · 06:37–06:39 UTC · Holds reset"),time<2340)
+      if(time===2219)assert.doesNotMatch(html,/33 s left/)
+    }
     assert.deepEqual(replay,s)
   }
   advance(s,2700)
@@ -82,6 +90,7 @@ for(const choice of ['sent','missed','replacement','explore','stay']){
       const replay=loadCaptain(store).replay.state
       advance(replay,2220)
       assert.equal(westReserved(replay),sent)
+      assert.equal(passageMarkup(replay,comparePassages(replay)).includes("Morrow · 06:37"),sent)
       assert.equal(!!morrowPosition(replay),sent)
       advance(replay,2700)
       assert.ok(endCaptain(career,replay,store.getItem(),store).ok)

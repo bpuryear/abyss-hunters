@@ -1,3 +1,4 @@
+import {campaignClosure} from './captain-calendar.js'
 import {watchView} from './watch-view.js'
 import {unlocked} from './withdrawal.js'
 import {forecast} from './sim.js'
@@ -72,6 +73,8 @@ export function passageWindows(s){
   const outer=t.diverted
   const estimate=outer&&s.battle.civilianCrossing?civilianWindow(s):undefined
   const windows=estimate?.windows??[]
+  const closure=campaignClosure(s,outer)
+  if(closure)windows.push(closure)
   if(!outer&&t.opens>s.time)windows.push({start:t.closes,end:t.opens,source:'Transit'})
   if(sweep&&!sweep.done&&sweep.clear>s.time&&sweep.lane===(outer?'alternate':'main'))
     windows.push({start:sweep.enter,end:sweep.clear,source:'Tern'})
