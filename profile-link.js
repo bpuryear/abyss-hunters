@@ -37,17 +37,30 @@ export function profileLink(canvas,marker){
   let frame,points,pick,inspect
   function place(){
     if(!frame||!pick){marker.hidden=true;return}
-    const {X,Y,w,h,left,top,mini}=frame
+    const {X,Y,w,h,left,top,mini,warning}=frame
     const a=X(pick.x),b=Y(pick.y)
     const near=Math.hypot(a-X(points[0].x),b-Y(points[0].y))<14
-    const r=near?17:8
+    // Keep the chart's 9 px warning visible inside the cursor. Mask only
+    // the overlapping arc so neither position moves as the clock advances.
+    const dx=warning?X(warning.x)-a:Infinity,dy=warning?Y(warning.y)-b:Infinity
+    const close=Math.hypot(dx,dy)<25
+    const r=near?17:close?14:8
     marker.hidden=!(a>=r&&b>=r&&a<=w-r&&b<=h-r)
     if(marker.hidden)return
     marker.classList.toggle('near',near)
-    marker.classList.toggle('risk',pick.grounded||pick.coastStop||pick.depth>pick.limit)
+    marker.classList.toggle('risk',pick.grounded||pick.coastStop||pick.storm||pick.depth>pick.limit)
     marker.style.transform='translate('+Math.round(left+a)+'px,'+Math.round(top+b)+'px)'
-    marker.classList.toggle('below',mini||near)
-    const fits=near?a+100<=w:a+64<=w&&(mini?b+30<=h:b>=26)
+    marker.classList.toggle('aroundWarning',close)
+    if(close){
+      marker.style.setProperty('--warningX',14+dx+'px')
+      marker.style.setProperty('--warningY',14+dy+'px')
+    }
+    // Put the time on the opposite side of the warning when it would
+    // cover the symbol. At the edge the graph still carries the time.
+    const below=near||((dx>=-2&&dx<=66&&Math.abs(dy)<36)?dy<0:mini)
+    marker.classList.toggle('below',below)
+    const fits=near?a+100<=w&&!(dx>=-4&&dx<=58&&Math.abs(dy)<=11)&&!(dx>36&&dx<110&&Math.abs(dy)<21)
+      :a+(close?68:64)<=w&&(below?b+30<=h:b>=26)
     marker.textContent=!pick.t||!fits?'':'+'+Math.floor(pick.t/60)+':'+String(pick.t%60).padStart(2,'0')
   }
   return {

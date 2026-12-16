@@ -1,4 +1,4 @@
-import {crewChanges,crewRows} from './crew-history.js'
+import {crewChanges,crewRows,crewCaption} from './crew-history.js'
 import {depthInterval} from './depth-interval.js'
 import {depthStrip} from './depth-strip.js'
 import {clock} from './operations.js'
@@ -49,7 +49,7 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
     ${changes.length?`<section id="crewRecord">
       <div><b></b><button data-prev-crew aria-label="Previous crew change"></button><button data-next-crew aria-label="Next crew change"></button></div>
       <table><thead><tr><th>Support</th><th>Flooding</th><th>Spent</th><th>Left</th><th>State</th></tr></thead><tbody></tbody></table>
-      <small>50% water holds work. Switching keeps time spent.</small>
+      <small></small>
     </section>`:''}
     <h3>Reports <span>Newest first · ${state.battle?.reports166?'Patrol and contacts':'Keeps last 32'}</span></h3>
     <div id="allLog"></div>
@@ -71,6 +71,7 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
   const reports=Array.from(list.children)
   const crewPanel=root.querySelector('#crewRecord')
   function showCrew(f){
+    crewPanel.querySelector("small").textContent=crewCaption(f,state)
     const c=f.crew
     crewPanel.querySelector('b').textContent=c?'Crew '+clock(f.time)+' · '+c.left+' s left':'Before first breach'
     crewPanel.querySelector('tbody').innerHTML=c?crewRows(c):'<tr><td colspan="5">No support assignment yet</td></tr>'

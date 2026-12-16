@@ -56,6 +56,16 @@ async function check(viewport){
   assert.ok(await p.isVisible('#map')&&!await p.isVisible('#game.exterior'))
   assert.ok(!await p.isVisible('#panel[open]'))
   await capture('chart')
+  if(process.argv.includes('--check-order')){
+    await p.keyboard.press('k')
+    await tick(300)
+    run.crew=await p.innerText('#crewRecord')
+    assert.match(run.crew,/Order · Workshop next second/)
+    await capture('crew')
+    await p.keyboard.press('Escape')
+    await tick(300)
+    assert.equal(await p.innerText('#clock'),run.clock)
+  }
   await p.keyboard.press('o')
   await tick(300)
   assert.ok(await p.isVisible('#game.folded'))

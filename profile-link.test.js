@@ -73,7 +73,7 @@ test('world coordinates must be finite numbers even at the chart origin',()=>{
 function overlay(){
   const canvas={offsetLeft:17,offsetTop:33,clientLeft:2,clientTop:1}
   const classes=new Set()
-  const marker={hidden:true,style:{},classList:{
+  const marker={hidden:true,style:{setProperty(key,value){this[key]=value}},classList:{
     toggle(name,on){if(on)classes.add(name);else classes.delete(name)}
   }}
   const view={X:x=>x+250,Y:y=>160-y,w:300,h:200,mini:false}
@@ -164,4 +164,59 @@ test('a near timestamp needs room for the own-boat name and leader',()=>{
   assert.equal(marker.textContent,'')
   link.frame({...view,w:380})
   assert.equal(marker.textContent,'+1:00')
+})
+
+test('live warning keeps a clear center while inspection stays at a fixed offset',()=>{
+  const {link,marker,view,classes}=overlay()
+  link.select(points,2)
+  link.frame({...view,warning:points[2]})
+  assert.ok(classes.has('aroundWarning'))
+  assert.equal(marker.style['--warningX'],'14px')
+  assert.equal(marker.style['--warningY'],'14px')
+  link.frame({...view,warning:{x:-92,y:90}})
+  assert.equal(marker.style['--warningX'],'22px')
+  assert.equal(marker.style['--warningY'],'4px')
+  assert.ok(classes.has('below'))
+  assert.equal(marker.style.transform,'translate(169px,114px)')
+  assert.equal(marker.textContent,'+1:30')
+  link.select(points,1)
+  assert.ok(!classes.has('aroundWarning'))
+  link.select(points,2)
+  link.frame(view)
+  assert.ok(!classes.has('below'))
+  assert.ok(!classes.has('aroundWarning'))
+})
+test('the chart ends at the last surviving profile sample even between five-second marks',()=>{
+  for(const seed of [1,2,1987]){
+    const s=startEncounter(seed,false,0,true,'ocean207-2','manual')
+    order(s,'depth',220)
+    const samples=depthAhead(s)
+    const {t,x,y}=samples.at(-1)
+    assert.ok(t<360)
+    const path=liveForecast(s).points
+    assert.deepEqual(path.at(-1),{t,x,y})
+    assert.ok(path.at(-2).t<t)
+  }
+})
+
+test('a surface storm marks the chart ring and clears on a safe sample',()=>{
+  const {link,view,classes}=overlay()
+  const samples=[points[0],{...points[1],storm:true},points[2]]
+  link.select(samples,1)
+  link.frame(view)
+  assert.ok(classes.has('risk'))
+  link.select(samples,2)
+  assert.ok(!classes.has('risk'))
+})
+
+test('the wider ring fits the inset and its leader never crosses a nearby warning',()=>{
+  const {link,marker,view}=overlay()
+  link.select(points,2)
+  link.frame({...view,w:160,warning:points[2]})
+  assert.ok(marker.hidden)
+  const near=[points[0],{t:2,x:-194,y:80}]
+  link.select(near,1)
+  link.frame({...view,warning:{x:-182,y:80}})
+  assert.equal(marker.hidden,false)
+  assert.equal(marker.textContent,'')
 })

@@ -48,6 +48,7 @@ try{
       ahead:Number(byId('aheadGraph').getAttribute('aria-valuenow')),
       selected:document.querySelector('#depthAhead div:last-child strong').innerText,
       clearance:document.querySelectorAll('#depthAhead output')[2].innerText,
+      aroundWarning:el.classList.contains("aroundWarning"),
       marker:el.checkVisibility()?{label:el.textContent,risk:el.classList.contains('risk'),
         x:rect.x+parseFloat(ring.left)+r,y:rect.y+parseFloat(ring.top)+r}:null
     }
@@ -98,6 +99,7 @@ try{
   // One explicit slider step returns to relative time inspection.
   await graph.press('ArrowRight')
   const manual=await record('manual')
+  assert.ok(manual.aroundWarning)
   assert.equal(manual.tracking,'false')
   assert.equal(manual.ahead,focused.ahead+1)
   assert.equal(manual.elapsed,focused.elapsed)
@@ -106,6 +108,7 @@ try{
   for(let i=0;i<5;i++)await tick(1000)
   await key('Space')
   const offset=await record('offset')
+  assert.ok(offset.aroundWarning)
   assert.equal(offset.tracking,'false')
   assert.equal(offset.elapsed,manual.elapsed+5)
   assert.equal(offset.ahead,manual.ahead)
@@ -148,6 +151,13 @@ try{
   await click('#aheadJump')
   assert.equal((await read()).tracking,'true')
   await depth.press('Home')
+  await tick(200)
+  const storm=await record('storm',0)
+  assert.equal(storm.hazard,'Storm damage · '+storm.marker.label)
+  assert.equal(storm.tracking,'true')
+  assert.ok(storm.marker.risk)
+  // Surfacing swaps one hazard for another. Choose clear water to release tracking.
+  await depth.fill('38')
   await tick(200)
   assert.equal((await read()).hazard,'')
   assert.equal((await read()).tracking,'false')

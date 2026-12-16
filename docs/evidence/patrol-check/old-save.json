@@ -1,0 +1,12 @@
+{
+  "build": "../Abyss-Review.html",
+  "dialog": "Replace battle save?\n\nSaved battle\nSable · Norwegian Sea · 00:08 elapsed\nScenario ID 7 · Open ocean · East exit · Standard · manual helm · No ruler line\n\nCurrent battle\nSable · Norwegian Sea · 00:07 elapsed\nScenario ID 7 · Open ocean · East exit · Standard · manual helm · No ruler line\n\nReplace saveCancel",
+  "buttons": [
+    "Replace save",
+    "Cancel"
+  ],
+  "focus": "Cancel",
+  "errors": [],
+  "cancelPreservedSave": true,
+  "restored": "East exit · "
+}

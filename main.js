@@ -1,4 +1,4 @@
-import {resumeBrief} from './resume-brief.js'
+import {resumeBrief,replacementBrief} from './resume-brief.js'
 import {distanceLabel,measureTool,travelTime} from './chart-measure.js'
 import {liveForecast} from './live-forecast.js'
 import {arrivalStatus,exitDistance} from './arrival-status.js'
@@ -1847,7 +1847,13 @@ function requestBattleSave(leave){
   if(!current.state&&!current.invalid)return finishBattleSave(leave,expected)
   replacement={leave,expected}
   const old=current.state
-  const summary=(state,journal)=>boatLocation(state)+' · '+clock(state.time)+' elapsed<br>Scenario ID '+state.battle.c.seed+' · '+departure(state,journal)
+  const summary=(state,journal)=>{
+    const heading=boatLocation(state)+' · '+clock(state.time)+' elapsed<br>Scenario ID '+state.battle.c.seed+' · '
+    const brief=replacementBrief(state)
+    if(!brief)return heading+departure(state,journal)
+    const crew=watches[Math.floor(journal[0][2]/2)].name
+    return heading+brief.mode+' · '+crew+'<br>'+brief.status+'<br>'+brief.orders
+  }
   const mark=(state,label)=>state.battle.reports166?' · '+(label?'Ruler '+label:'No ruler line'):''
   const completed=measureTool()
   completed.restore(ruler.completed)

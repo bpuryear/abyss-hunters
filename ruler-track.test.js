@@ -46,15 +46,18 @@ for(const mode of ['straight','turn','drift']){
   })
 }
 
-test('gale loss truncates the estimate at the last published five-second sample',()=>{
+test('gale loss truncates the estimate at the last surviving second',()=>{
   const {state:s}=decodeBattle('[103,2,380,[[0,"ocean207-2",0,"manual"],[0,"depth",0],[0,"speed",0]],3456697376]')
   const {points}=liveForecast(s)
   const live=structuredClone(s)
-  for(let i=0;i<43;i++)step(live)
+  for(let i=0;i<42;i++)step(live)
+  assert.ok(!live.result)
+  assert.deepEqual(points.at(-1),{x:live.x,y:live.y,t:42})
+  step(live)
   assert.ok(live.result)
   assert.equal(live.time-s.time,43)
   const pass=closestPass(s,points,{x:live.x,y:live.y})
-  assert.equal(pass.until,40)
-  assert.equal(pass.t,40)
+  assert.equal(pass.until,42)
+  assert.equal(pass.t,42)
   assert.ok(pass.metres>0)
 })

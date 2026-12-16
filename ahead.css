@@ -63,3 +63,14 @@
  content:"";position:absolute;right:100%;top:9px;width:42px;
  border-top:1px solid currentColor;opacity:.7
 }
+
+/* Keep the cursor centered on the inspected second even when it shares
+   the chart warning's position. */
+#profileMark.aroundWarning::before,#profileMark.aroundWarning:empty::before{
+ width:28px;height:28px;left:-14px;top:-14px;
+ mask-image:radial-gradient(circle at var(--warningX) var(--warningY),transparent 11px,black 12px)
+}
+#profileMark.aroundWarning:not(.near):not(:empty){margin-left:16px}
+#profileMark.aroundWarning:not(:empty)::before{left:-30px;top:8px}
+#profileMark.aroundWarning.below:not(:empty)::before{width:28px;height:28px;left:-30px;top:-22px}
+#profileMark.aroundWarning.near:not(:empty)::before{left:-62px;top:-5px}

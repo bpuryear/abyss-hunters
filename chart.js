@@ -382,7 +382,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     const layout=s.single&&!mini&&!overview
     if(!measure?.picking||!layout||savedChart||canvas.hidden||draft)rulerCursor=null
     const marks=!draft&&measure?.display(layout&&!savedChart,rulerCursor&&world(rulerCursor))
-    profile?.frame(!draft&&!overview&&!plotting()&&!measure?.active&&bed?{X,Y,w,h,mini}:null)
+    profile?.frame(!draft&&!overview&&!plotting()&&!measure?.active&&bed?{X,Y,w,h,mini,warning:projection?.warning}:null)
     function drawConvoy(){
       if(!members?.length)return
       // Resolve individual hulls only when the group has room to spread.

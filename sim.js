@@ -691,6 +691,7 @@ export function forecast(s,previewPatch=false,samplePosition,restartSpeed,resume
   }
   const points=[]
   let warning,arrival,trip,waypointArrival,wideBy,stop,interruption
+  let lastX,lastY,lastTime=0
   const horizon=Math.min(maxSeconds,b?.bluewater?s.deadline-s.time:b?Math.min(360,s.deadline-s.time):360)
   for(let t=1;t<=horizon;t++){
     if(b?.strain)boat.time=s.time+t
@@ -738,8 +739,15 @@ export function forecast(s,previewPatch=false,samplePosition,restartSpeed,resume
     }
     samplePosition?.(t,boat.x,boat.y)
     sampleBoat?.(t,boat)
-    if(t<=360&&(t%5===0||t===horizon))points.push({x:boat.x,y:boat.y,t})
+    if(t<=360){
+      lastX=boat.x
+      lastY=boat.y
+      lastTime=t
+      if(t%5===0||t===horizon)points.push({x:lastX,y:lastY,t})
+    }
   }
+  // An interrupted leg ends on the last surviving tick, even between chart marks.
+  if(interruption&&lastTime%5)points.push({x:lastX,y:lastY,t:lastTime})
   return {points,warning,arrival,trip,waypointArrival,wideBy,...stop,
     ...(b?.reports166&&interruption&&!arrival?{interruption}:{})}
 }

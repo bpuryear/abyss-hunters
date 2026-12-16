@@ -39,6 +39,18 @@ export function resumeBrief(s){
   return {
     orders:'Orders · '+heading+'° · Speed '+s.targetSpeed+' kn · Depth '+s.targetDepth+' m'+(b.wake?.run?' · Result pending':''),
     status:selected+' · '+activity,
+    booking,
     window:window.filter(Boolean).join(' · ')
+  }
+}
+
+// Compare the two boats as they are now, even when both left by the same exit.
+export function replacementBrief(s){
+  const brief=resumeBrief(s)
+  if(!brief)return null
+  return {
+    mode:s.battle.patrol204?'Long patrol':'Open ocean',
+    status:[brief.status,brief.booking].filter(Boolean).join(' · '),
+    orders:(s.battle.guided?'Auto helm':'Manual helm')+' · '+brief.orders
   }
 }

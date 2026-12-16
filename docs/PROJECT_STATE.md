@@ -1,4 +1,6 @@
 # Handoff · 15 December 2026
+[Chart warnings](PROFILE220.md#keeping-the-chart-warning-visible) · Grounding and storm warnings, final chart position and ruler.
+[Comparing checkpoints](PATROL_CONTEXT.md#comparing-checkpoints) · Current exits, active orders and the latest Watch sample.
 [Patrol context](PATROL_CONTEXT.md) · Assignment deadlines, locked exits, post-repair speed limits and traffic delays.
 [Following a turn](TURN_CAMERA.md) · Sable turns within the frame while the camera follows the boat.
 [Live ruler and perceived scale](CHART_SCALE.md) · Preview a measurement and see the nearest forecast pass to its endpoint.
