@@ -1,0 +1,477 @@
+{
+  "browser": "156.0.8078.79",
+  "sha256": "4ca1905ba3afeb8975764d9bd0bb9992a4d4184f1f9917e84765558e63c4b167",
+  "runs": [
+    {
+      "id": "1440-light",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "heavy": false,
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"ferry\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-18T06:21:04Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"Sable\",\"at\":451,\"time\":1264,\"reliefAvailable\":true,\"yard\":{\"points\":8,\"kits\":0}}},\"journal\":null,\"check\":4160519057}",
+      "screens": {
+        "port": {
+          "text": "HMS Sable · Patrol 1\n\nFerry request accepted\nReturned to Faslane · 18 June 1984 at 06:21:04 UTC\n\nFerry request complete. You brought Morrow’s passengers home.\n\nYard work · 4 h to restore 8 hull points. Ready 18 June at 10:21:04 UTC.\n\n19 June · 06:00 UTC · Next departure. Preview orders without advancing time. Sailing skips the wait.\n\nYour transfer freed Lark to carry the mail on 19 June at 06:00 UTC.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nReview ordersService recordTitle screen",
+          "focus": "reviewOrders",
+          "width": 490,
+          "height": 808.734375,
+          "issues": []
+        },
+        "service": {
+          "text": "Service record\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n21 min 4 s in command\n\n1 patrol · 1 return\n\nAssignments completed\n1 of 1\nFree patrol assists\n0\nTime at sea\n21 min 4 s\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:07:31 passengers boarded Sable · 06:21:04 return\n\nFerry request complete. You brought Morrow’s passengers home. That freed Lark for the 19 June mail run.\n\nYard work · 4 h to restore 8 hull points. Ready 18 June at 10:21:04 UTC.\n\nAssignment completed · 21 min 4 s at sea\nView transfer\n\nBack to port",
+          "focus": "portBack",
+          "width": 1152,
+          "height": 539.09375,
+          "issues": []
+        },
+        "restored-port": {
+          "text": "HMS Sable · Patrol 1\n\nFerry request accepted\nReturned to Faslane · 18 June 1984 at 06:21:04 UTC\n\nFerry request complete. You brought Morrow’s passengers home.\n\nYard work · 4 h to restore 8 hull points. Ready 18 June at 10:21:04 UTC.\n\n19 June · 06:00 UTC · Next departure. Preview orders without advancing time. Sailing skips the wait.\n\nYour transfer freed Lark to carry the mail on 19 June at 06:00 UTC.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nReview ordersService recordTitle screen",
+          "focus": "reviewOrders",
+          "width": 490,
+          "height": 808.734375,
+          "issues": []
+        },
+        "orders": {
+          "text": "Second patrol\nCommander Sam Reid\nRoyal Navy · HMS Sable\nReturn to report\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nLark · Pickup\nHMS Sable\nNorth Haven\nCLOSED\nN\nSCHEMATIC · NOT TO SCALE\n19 June 1984 · 06:00 UTC\n\n18 June · Sable brought Morrow’s passengers home.\n\n18 June 06:20 · Storm closed North Haven through Thursday.\n\n19 June 06:00 · Lark sails with the island mail.\n\nVia pickup at 9 kn · Est. time away incl. holds\nEast · 21–25 min\nWest · 28–32 min\nPREVIEW ORDERS\nIsland mail\nFree patrol\nMeet Lark · 06:00–06:15 UTC\nCome within 400 m of Lark to collect island mail. Return via either exit to deliver it. East selected. Hold 210 s at the selected exit. Q shows updated holds if the port pilot switches exits.\n\nLark sails east, 2.5 km north of your starting point.\n\nEast exit 6.7 km, West 8.1 km. Start paused. Esc to save.\n\nEast exit closed · 06:30–06:35 UTC\nNorth Haven traffic diverts through East. Wait or use West.\n\nAccept island mail and sail\nStay in port",
+          "focus": "",
+          "width": 1248,
+          "height": 752.09375,
+          "issues": []
+        },
+        "reopened": {
+          "text": "Second patrol\nCommander Sam Reid\nRoyal Navy · HMS Sable\nReturn to report\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nLark · Pickup\nHMS Sable\nNorth Haven\nCLOSED\nN\nSCHEMATIC · NOT TO SCALE\n19 June 1984 · 06:00 UTC\n\n18 June · Sable brought Morrow’s passengers home.\n\n18 June 06:20 · Storm closed North Haven through Thursday.\n\n19 June 06:00 · Lark sails with the island mail.\n\nVia pickup at 9 kn · Est. time away incl. holds\nEast · 21–25 min\nWest · 28–32 min\nPREVIEW ORDERS\nIsland mail\nFree patrol\nMeet Lark · 06:00–06:15 UTC\nCome within 400 m of Lark to collect island mail. Return via either exit to deliver it. East selected. Hold 210 s at the selected exit. Q shows updated holds if the port pilot switches exits.\n\nLark sails east, 2.5 km north of your starting point.\n\nEast exit 6.7 km, West 8.1 km. Start paused. Esc to save.\n\nEast exit closed · 06:30–06:35 UTC\nNorth Haven traffic diverts through East. Wait or use West.\n\nAccept island mail and sail\nStay in port",
+          "focus": "",
+          "width": 1248,
+          "height": 752.09375,
+          "issues": []
+        }
+      },
+      "departure": {
+        "time": 0,
+        "hull": 100,
+        "repairs": 2,
+        "career": {
+          "version": 1,
+          "name": "Sam Reid",
+          "mission": "onward",
+          "service": "Royal Navy",
+          "rank": "Commander",
+          "boat": "HMS Sable",
+          "port": "Faslane",
+          "departure": "1984-06-19T06:00:00Z",
+          "calendar": "1984-06-19T06:00:00Z",
+          "seed": 7,
+          "events": [
+            "ferry-request",
+            "relief-sailing",
+            "north-haven-forecast",
+            "lark-sailing",
+            "north-haven-closed"
+          ],
+          "portReport": {
+            "mission": "ferry",
+            "responder": "Sable",
+            "at": 451,
+            "time": 1264,
+            "reliefAvailable": true,
+            "yard": {
+              "points": 8,
+              "kits": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "1920-light",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "heavy": false,
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"ferry\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-18T06:21:04Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"Sable\",\"at\":451,\"time\":1264,\"reliefAvailable\":true,\"yard\":{\"points\":8,\"kits\":0}}},\"journal\":null,\"check\":4160519057}",
+      "screens": {
+        "port": {
+          "text": "HMS Sable · Patrol 1\n\nFerry request accepted\nReturned to Faslane · 18 June 1984 at 06:21:04 UTC\n\nFerry request complete. You brought Morrow’s passengers home.\n\nYard work · 4 h to restore 8 hull points. Ready 18 June at 10:21:04 UTC.\n\n19 June · 06:00 UTC · Next departure. Preview orders without advancing time. Sailing skips the wait.\n\nYour transfer freed Lark to carry the mail on 19 June at 06:00 UTC.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nReview ordersService recordTitle screen",
+          "focus": "reviewOrders",
+          "width": 490,
+          "height": 628.78125,
+          "issues": []
+        },
+        "service": {
+          "text": "Service record\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n21 min 4 s in command\n\n1 patrol · 1 return\n\nAssignments completed\n1 of 1\nFree patrol assists\n0\nTime at sea\n21 min 4 s\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:07:31 passengers boarded Sable · 06:21:04 return\n\nFerry request complete. You brought Morrow’s passengers home. That freed Lark for the 19 June mail run.\n\nYard work · 4 h to restore 8 hull points. Ready 18 June at 10:21:04 UTC.\n\nAssignment completed · 21 min 4 s at sea\nView transfer\n\nBack to port",
+          "focus": "portBack",
+          "width": 960,
+          "height": 451.96875,
+          "issues": []
+        },
+        "restored-port": {
+          "text": "HMS Sable · Patrol 1\n\nFerry request accepted\nReturned to Faslane · 18 June 1984 at 06:21:04 UTC\n\nFerry request complete. You brought Morrow’s passengers home.\n\nYard work · 4 h to restore 8 hull points. Ready 18 June at 10:21:04 UTC.\n\n19 June · 06:00 UTC · Next departure. Preview orders without advancing time. Sailing skips the wait.\n\nYour transfer freed Lark to carry the mail on 19 June at 06:00 UTC.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nReview ordersService recordTitle screen",
+          "focus": "reviewOrders",
+          "width": 490,
+          "height": 628.78125,
+          "issues": []
+        },
+        "orders": {
+          "text": "Second patrol\nCommander Sam Reid\nRoyal Navy · HMS Sable\nReturn to report\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nLark · Pickup\nHMS Sable\nNorth Haven\nCLOSED\nN\nSCHEMATIC · NOT TO SCALE\n19 June 1984 · 06:00 UTC\n\n18 June · Sable brought Morrow’s passengers home.\n\n18 June 06:20 · Storm closed North Haven through Thursday.\n\n19 June 06:00 · Lark sails with the island mail.\n\nVia pickup at 9 kn · Est. time away incl. holds\nEast · 21–25 min\nWest · 28–32 min\nPREVIEW ORDERS\nIsland mail\nFree patrol\nMeet Lark · 06:00–06:15 UTC\nCome within 400 m of Lark to collect island mail. Return via either exit to deliver it. East selected. Hold 210 s at the selected exit. Q shows updated holds if the port pilot switches exits.\n\nLark sails east, 2.5 km north of your starting point.\n\nEast exit 6.7 km, West 8.1 km. Start paused. Esc to save.\n\nEast exit closed · 06:30–06:35 UTC\nNorth Haven traffic diverts through East. Wait or use West.\n\nAccept island mail and sail\nStay in port",
+          "focus": "",
+          "width": 1040,
+          "height": 628.390625,
+          "issues": []
+        },
+        "reopened": {
+          "text": "Second patrol\nCommander Sam Reid\nRoyal Navy · HMS Sable\nReturn to report\nNORWEGIAN SEA · FICTIONAL CONFLICT\nWest exit\nEast exit\nLark · Pickup\nHMS Sable\nNorth Haven\nCLOSED\nN\nSCHEMATIC · NOT TO SCALE\n19 June 1984 · 06:00 UTC\n\n18 June · Sable brought Morrow’s passengers home.\n\n18 June 06:20 · Storm closed North Haven through Thursday.\n\n19 June 06:00 · Lark sails with the island mail.\n\nVia pickup at 9 kn · Est. time away incl. holds\nEast · 21–25 min\nWest · 28–32 min\nPREVIEW ORDERS\nIsland mail\nFree patrol\nMeet Lark · 06:00–06:15 UTC\nCome within 400 m of Lark to collect island mail. Return via either exit to deliver it. East selected. Hold 210 s at the selected exit. Q shows updated holds if the port pilot switches exits.\n\nLark sails east, 2.5 km north of your starting point.\n\nEast exit 6.7 km, West 8.1 km. Start paused. Esc to save.\n\nEast exit closed · 06:30–06:35 UTC\nNorth Haven traffic diverts through East. Wait or use West.\n\nAccept island mail and sail\nStay in port",
+          "focus": "",
+          "width": 1040,
+          "height": 628.390625,
+          "issues": []
+        }
+      },
+      "departure": {
+        "time": 0,
+        "hull": 100,
+        "repairs": 2,
+        "career": {
+          "version": 1,
+          "name": "Sam Reid",
+          "mission": "onward",
+          "service": "Royal Navy",
+          "rank": "Commander",
+          "boat": "HMS Sable",
+          "port": "Faslane",
+          "departure": "1984-06-19T06:00:00Z",
+          "calendar": "1984-06-19T06:00:00Z",
+          "seed": 7,
+          "events": [
+            "ferry-request",
+            "relief-sailing",
+            "north-haven-forecast",
+            "lark-sailing",
+            "north-haven-closed"
+          ],
+          "portReport": {
+            "mission": "ferry",
+            "responder": "Sable",
+            "at": 451,
+            "time": 1264,
+            "reliefAvailable": true,
+            "yard": {
+              "points": 8,
+              "kits": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "1440-heavy",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "heavy": true,
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"ferry\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-18T06:23:19Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"Sable\",\"at\":451,\"time\":1399,\"reliefAvailable\":true,\"yard\":{\"points\":74,\"kits\":0}}},\"journal\":null,\"check\":3623145725}",
+      "screens": {
+        "port": {
+          "text": "HMS Sable · Patrol 1\n\nFerry request accepted\nReturned to Faslane · 18 June 1984 at 06:23:19 UTC\n\nFerry request complete. You brought Morrow’s passengers home.\n\nYard work · 37 h to restore 74 hull points. Ready 19 June at 19:23:19 UTC.\n\n19 June · 06:00 UTC · Sable will miss this departure. No later sailing this morning.\n\nYour transfer freed Lark to carry the mail on 19 June at 06:00 UTC.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nWait for the 19 June 06:45 reportService recordTitle screen",
+          "focus": "waitAccord",
+          "width": 490,
+          "height": 780.4375,
+          "issues": []
+        },
+        "service": {
+          "text": "Service record\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n23 min 19 s in command\n\n1 patrol · 1 return\n\nAssignments completed\n1 of 1\nFree patrol assists\n0\nTime at sea\n23 min 19 s\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:07:31 passengers boarded Sable · 06:23:19 return\n\nFerry request complete. You brought Morrow’s passengers home. That freed Lark for the 19 June mail run.\n\nYard work · 37 h to restore 74 hull points. Ready 19 June at 19:23:19 UTC.\n\nAssignment completed · 23 min 19 s at sea\nView transfer\n\nBack to port",
+          "focus": "portBack",
+          "width": 1152,
+          "height": 539.09375,
+          "issues": []
+        },
+        "restored-port": {
+          "text": "HMS Sable · Patrol 1\n\nFerry request accepted\nReturned to Faslane · 18 June 1984 at 06:23:19 UTC\n\nFerry request complete. You brought Morrow’s passengers home.\n\nYard work · 37 h to restore 74 hull points. Ready 19 June at 19:23:19 UTC.\n\n19 June · 06:00 UTC · Sable will miss this departure. No later sailing this morning.\n\nYour transfer freed Lark to carry the mail on 19 June at 06:00 UTC.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nWait for the 19 June 06:45 reportService recordTitle screen",
+          "focus": "waitAccord",
+          "width": 490,
+          "height": 780.4375,
+          "issues": []
+        },
+        "radio": {
+          "text": "Faslane · Radio watch\n\n19 June 1984 · 06:44:55 UTC\n\nHMS Sable remained in port. Lark sailed at 06:00 with the island mail.\n\nNorth Haven traffic cleared East at 06:35. Both delegations will report from Reykjavík at 06:45.\n\nListen at 1×Listen at 32×Title screen",
+          "focus": "",
+          "width": 490,
+          "height": 498.234375,
+          "issues": []
+        },
+        "restored-radio": {
+          "text": "Faslane · Radio watch\n\n19 June 1984 · 06:44:55 UTC\n\nHMS Sable remained in port. Lark sailed at 06:00 with the island mail.\n\nNorth Haven traffic cleared East at 06:35. Both delegations will report from Reykjavík at 06:45.\n\nListen at 1×Listen at 32×Title screen",
+          "focus": "waitNormal",
+          "width": 490,
+          "height": 498.234375,
+          "issues": []
+        },
+        "ending": {
+          "text": "Ceasefire\nNorwegian Sea · 19 June 1984 · 06:45 UTC\n\nBoth delegations ratified the Reykjavík accord, ending the conflict independently of Sable’s patrols.\n\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n24 h 45 min in command\n\n1 patrol · 1 return\n\nAssignments completed\n1 of 1\nFree patrol assists\n0\nTime at sea\n23 min 19 s\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:07:31 passengers boarded Sable · 06:23:19 return\n\nFerry request complete. You brought Morrow’s passengers home. That freed Lark for the 19 June mail run.\n\nYard work · 37 h to restore 74 hull points. Ready 19 June at 19:23:19 UTC.\n\nAssignment completed · 23 min 19 s at sea\nView transfer\n\n19 June · Faslane · Yard work kept Sable in port at 06:00. Lark sailed at 06:00 with the island mail.\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nTitle screen",
+          "focus": "reviewHome",
+          "width": 1152,
+          "height": 767.78125,
+          "issues": []
+        },
+        "restored": {
+          "text": "Ceasefire\nNorwegian Sea · 19 June 1984 · 06:45 UTC\n\nBoth delegations ratified the Reykjavík accord, ending the conflict independently of Sable’s patrols.\n\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n24 h 45 min in command\n\n1 patrol · 1 return\n\nAssignments completed\n1 of 1\nFree patrol assists\n0\nTime at sea\n23 min 19 s\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:07:31 passengers boarded Sable · 06:23:19 return\n\nFerry request complete. You brought Morrow’s passengers home. That freed Lark for the 19 June mail run.\n\nYard work · 37 h to restore 74 hull points. Ready 19 June at 19:23:19 UTC.\n\nAssignment completed · 23 min 19 s at sea\nView transfer\n\n19 June · Faslane · Yard work kept Sable in port at 06:00. Lark sailed at 06:00 with the island mail.\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nTitle screen",
+          "focus": "reviewHome",
+          "width": 1152,
+          "height": 767.78125,
+          "issues": []
+        },
+        "mail": {
+          "text": "Campaign timeline\nNorth Haven closed\nWest exit\nEast · Normal\nLark\n↓ Faslane\nSCHEMATIC · FOCUS Lark\n5 / 10 · Lark\n19 June · 06:00:00 UTC\nIsland mail sailed\n\nLark left with the island mail.\n\nPrevious event\nNext event\nBack to ceasefire",
+          "focus": "nextEvent",
+          "width": 1248,
+          "height": 606.484375,
+          "issues": []
+        },
+        "yard": {
+          "text": "Campaign timeline\nNorth Haven closed\nWest exit\nEast · Normal\n↓ Faslane\nSCHEMATIC · FOCUS Faslane\n6 / 10 · Faslane\n19 June · 06:00:00 UTC\nSable still in the yard\n\nThe departure passed before Sable was ready. No second patrol.\n\nPrevious event\nNext event\nBack to ceasefire",
+          "focus": "nextEvent",
+          "width": 1248,
+          "height": 606.484375,
+          "issues": []
+        }
+      },
+      "waiting": {
+        "version": 1,
+        "name": "Sam Reid",
+        "mission": "ferry",
+        "service": "Royal Navy",
+        "rank": "Commander",
+        "boat": "HMS Sable",
+        "port": "Faslane",
+        "departure": "1984-06-18T06:00:00Z",
+        "calendar": "1984-06-19T06:44:55Z",
+        "seed": 7,
+        "events": [
+          "ferry-request",
+          "relief-sailing",
+          "north-haven-forecast",
+          "lark-sailing",
+          "north-haven-closed"
+        ],
+        "portReport": {
+          "mission": "ferry",
+          "responder": "Sable",
+          "at": 451,
+          "time": 1399,
+          "reliefAvailable": true,
+          "yard": {
+            "points": 74,
+            "kits": 0
+          }
+        },
+        "stayed": true,
+        "waiting": true
+      },
+      "ending": {
+        "version": 1,
+        "name": "Sam Reid",
+        "mission": "ferry",
+        "service": "Royal Navy",
+        "rank": "Commander",
+        "boat": "HMS Sable",
+        "port": "Faslane",
+        "departure": "1984-06-18T06:00:00Z",
+        "calendar": "1984-06-19T06:45:00Z",
+        "seed": 7,
+        "events": [
+          "ferry-request",
+          "relief-sailing",
+          "north-haven-forecast",
+          "lark-sailing",
+          "north-haven-closed",
+          "north-haven-diversion",
+          "ceasefire"
+        ],
+        "portReport": {
+          "mission": "ferry",
+          "responder": "Sable",
+          "at": 451,
+          "time": 1399,
+          "reliefAvailable": true,
+          "yard": {
+            "points": 74,
+            "kits": 0
+          }
+        },
+        "stayed": true,
+        "ending": {
+          "location": "port",
+          "collectedAt": null
+        }
+      },
+      "timeline": [
+        "1 / 10 · HMS Sable\n18 June · 06:00:00 UTC\nFirst departure\n\nYou accepted Morrow’s request to take passengers home.",
+        "2 / 10 · HMS Sable\n18 June · 06:07:31 UTC\nPassengers aboard\n\nYou took Morrow’s passengers, freeing Lark for the mail run.",
+        "3 / 10 · Elsewhere\n18 June · 06:20:00 UTC\nStorm at North Haven\n\nThe storm closed the harbor. Traffic would have to divert.",
+        "4 / 10 · HMS Sable\n18 June · 06:23:19 UTC\nReturn to Faslane\n\nMorrow’s passengers reached port.",
+        "5 / 10 · Lark\n19 June · 06:00:00 UTC\nIsland mail sailed\n\nLark left with the island mail.",
+        "6 / 10 · Faslane\n19 June · 06:00:00 UTC\nSable still in the yard\n\nThe departure passed before Sable was ready. No second patrol.",
+        "7 / 10 · Lark\n19 June · 06:15:00 UTC\nMail pickup closed\n\nSable remained in port. No pickup assigned.",
+        "8 / 10 · Elsewhere\n19 June · 06:30:00 UTC\nEast exit closed\n\nDiverted traffic from North Haven closed East for five minutes. West kept its usual traffic rules. Sable was in Faslane.",
+        "9 / 10 · Elsewhere\n19 June · 06:35:00 UTC\nEast exit reopened\n\nThe diversion ended. Normal traffic rules resumed at East.",
+        "10 / 10 · Elsewhere\n19 June · 06:45:00 UTC\nReykjavík accord\n\nBoth delegations ratified the ceasefire. Sable was in Faslane."
+      ]
+    },
+    {
+      "id": "1920-heavy",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "heavy": true,
+      "raw": "{\"career\":{\"version\":1,\"name\":\"Sam Reid\",\"mission\":\"ferry\",\"service\":\"Royal Navy\",\"rank\":\"Commander\",\"boat\":\"HMS Sable\",\"port\":\"Faslane\",\"departure\":\"1984-06-18T06:00:00Z\",\"calendar\":\"1984-06-18T06:23:19Z\",\"seed\":7,\"events\":[\"ferry-request\",\"relief-sailing\",\"north-haven-forecast\"],\"portReport\":{\"mission\":\"ferry\",\"responder\":\"Sable\",\"at\":451,\"time\":1399,\"reliefAvailable\":true,\"yard\":{\"points\":74,\"kits\":0}}},\"journal\":null,\"check\":3623145725}",
+      "screens": {
+        "port": {
+          "text": "HMS Sable · Patrol 1\n\nFerry request accepted\nReturned to Faslane · 18 June 1984 at 06:23:19 UTC\n\nFerry request complete. You brought Morrow’s passengers home.\n\nYard work · 37 h to restore 74 hull points. Ready 19 June at 19:23:19 UTC.\n\n19 June · 06:00 UTC · Sable will miss this departure. No later sailing this morning.\n\nYour transfer freed Lark to carry the mail on 19 June at 06:00 UTC.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nWait for the 19 June 06:45 reportService recordTitle screen",
+          "focus": "waitAccord",
+          "width": 490,
+          "height": 628.78125,
+          "issues": []
+        },
+        "service": {
+          "text": "Service record\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n23 min 19 s in command\n\n1 patrol · 1 return\n\nAssignments completed\n1 of 1\nFree patrol assists\n0\nTime at sea\n23 min 19 s\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:07:31 passengers boarded Sable · 06:23:19 return\n\nFerry request complete. You brought Morrow’s passengers home. That freed Lark for the 19 June mail run.\n\nYard work · 37 h to restore 74 hull points. Ready 19 June at 19:23:19 UTC.\n\nAssignment completed · 23 min 19 s at sea\nView transfer\n\nBack to port",
+          "focus": "portBack",
+          "width": 960,
+          "height": 451.96875,
+          "issues": []
+        },
+        "restored-port": {
+          "text": "HMS Sable · Patrol 1\n\nFerry request accepted\nReturned to Faslane · 18 June 1984 at 06:23:19 UTC\n\nFerry request complete. You brought Morrow’s passengers home.\n\nYard work · 37 h to restore 74 hull points. Ready 19 June at 19:23:19 UTC.\n\n19 June · 06:00 UTC · Sable will miss this departure. No later sailing this morning.\n\nYour transfer freed Lark to carry the mail on 19 June at 06:00 UTC.\n\n18 June · 06:20 UTC · Storm closed North Haven through Thursday.\n\nWait for the 19 June 06:45 reportService recordTitle screen",
+          "focus": "waitAccord",
+          "width": 490,
+          "height": 628.78125,
+          "issues": []
+        },
+        "radio": {
+          "text": "Faslane · Radio watch\n\n19 June 1984 · 06:44:55 UTC\n\nHMS Sable remained in port. Lark sailed at 06:00 with the island mail.\n\nNorth Haven traffic cleared East at 06:35. Both delegations will report from Reykjavík at 06:45.\n\nListen at 1×Listen at 32×Title screen",
+          "focus": "",
+          "width": 490,
+          "height": 417.1875,
+          "issues": []
+        },
+        "restored-radio": {
+          "text": "Faslane · Radio watch\n\n19 June 1984 · 06:44:55 UTC\n\nHMS Sable remained in port. Lark sailed at 06:00 with the island mail.\n\nNorth Haven traffic cleared East at 06:35. Both delegations will report from Reykjavík at 06:45.\n\nListen at 1×Listen at 32×Title screen",
+          "focus": "waitNormal",
+          "width": 490,
+          "height": 417.1875,
+          "issues": []
+        },
+        "ending": {
+          "text": "Ceasefire\nNorwegian Sea · 19 June 1984 · 06:45 UTC\n\nBoth delegations ratified the Reykjavík accord, ending the conflict independently of Sable’s patrols.\n\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n24 h 45 min in command\n\n1 patrol · 1 return\n\nAssignments completed\n1 of 1\nFree patrol assists\n0\nTime at sea\n23 min 19 s\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:07:31 passengers boarded Sable · 06:23:19 return\n\nFerry request complete. You brought Morrow’s passengers home. That freed Lark for the 19 June mail run.\n\nYard work · 37 h to restore 74 hull points. Ready 19 June at 19:23:19 UTC.\n\nAssignment completed · 23 min 19 s at sea\nView transfer\n\n19 June · Faslane · Yard work kept Sable in port at 06:00. Lark sailed at 06:00 with the island mail.\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nTitle screen",
+          "focus": "reviewHome",
+          "width": 960,
+          "height": 643.859375,
+          "issues": []
+        },
+        "restored": {
+          "text": "Ceasefire\nNorwegian Sea · 19 June 1984 · 06:45 UTC\n\nBoth delegations ratified the Reykjavík accord, ending the conflict independently of Sable’s patrols.\n\nCommander Sam Reid\n\nRoyal Navy · HMS Sable · In port at Faslane\n\n24 h 45 min in command\n\n1 patrol · 1 return\n\nAssignments completed\n1 of 1\nFree patrol assists\n0\nTime at sea\n23 min 19 s\nPatrol 1 · 18 June · Ferry request accepted\n\n06:00 departure · 06:07:31 passengers boarded Sable · 06:23:19 return\n\nFerry request complete. You brought Morrow’s passengers home. That freed Lark for the 19 June mail run.\n\nYard work · 37 h to restore 74 hull points. Ready 19 June at 19:23:19 UTC.\n\nAssignment completed · 23 min 19 s at sea\nView transfer\n\n19 June · Faslane · Yard work kept Sable in port at 06:00. Lark sailed at 06:00 with the island mail.\n\nElsewhere · North Haven\n\nThe storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.\n\nCampaign timeline\nTitle screen",
+          "focus": "reviewHome",
+          "width": 960,
+          "height": 643.859375,
+          "issues": []
+        },
+        "mail": {
+          "text": "Campaign timeline\nNorth Haven closed\nWest exit\nEast · Normal\nLark\n↓ Faslane\nSCHEMATIC · FOCUS Lark\n5 / 10 · Lark\n19 June · 06:00:00 UTC\nIsland mail sailed\n\nLark left with the island mail.\n\nPrevious event\nNext event\nBack to ceasefire",
+          "focus": "nextEvent",
+          "width": 1040,
+          "height": 506.65625,
+          "issues": []
+        },
+        "yard": {
+          "text": "Campaign timeline\nNorth Haven closed\nWest exit\nEast · Normal\n↓ Faslane\nSCHEMATIC · FOCUS Faslane\n6 / 10 · Faslane\n19 June · 06:00:00 UTC\nSable still in the yard\n\nThe departure passed before Sable was ready. No second patrol.\n\nPrevious event\nNext event\nBack to ceasefire",
+          "focus": "nextEvent",
+          "width": 1040,
+          "height": 506.65625,
+          "issues": []
+        }
+      },
+      "waiting": {
+        "version": 1,
+        "name": "Sam Reid",
+        "mission": "ferry",
+        "service": "Royal Navy",
+        "rank": "Commander",
+        "boat": "HMS Sable",
+        "port": "Faslane",
+        "departure": "1984-06-18T06:00:00Z",
+        "calendar": "1984-06-19T06:44:55Z",
+        "seed": 7,
+        "events": [
+          "ferry-request",
+          "relief-sailing",
+          "north-haven-forecast",
+          "lark-sailing",
+          "north-haven-closed"
+        ],
+        "portReport": {
+          "mission": "ferry",
+          "responder": "Sable",
+          "at": 451,
+          "time": 1399,
+          "reliefAvailable": true,
+          "yard": {
+            "points": 74,
+            "kits": 0
+          }
+        },
+        "stayed": true,
+        "waiting": true
+      },
+      "ending": {
+        "version": 1,
+        "name": "Sam Reid",
+        "mission": "ferry",
+        "service": "Royal Navy",
+        "rank": "Commander",
+        "boat": "HMS Sable",
+        "port": "Faslane",
+        "departure": "1984-06-18T06:00:00Z",
+        "calendar": "1984-06-19T06:45:00Z",
+        "seed": 7,
+        "events": [
+          "ferry-request",
+          "relief-sailing",
+          "north-haven-forecast",
+          "lark-sailing",
+          "north-haven-closed",
+          "north-haven-diversion",
+          "ceasefire"
+        ],
+        "portReport": {
+          "mission": "ferry",
+          "responder": "Sable",
+          "at": 451,
+          "time": 1399,
+          "reliefAvailable": true,
+          "yard": {
+            "points": 74,
+            "kits": 0
+          }
+        },
+        "stayed": true,
+        "ending": {
+          "location": "port",
+          "collectedAt": null
+        }
+      },
+      "timeline": [
+        "1 / 10 · HMS Sable\n18 June · 06:00:00 UTC\nFirst departure\n\nYou accepted Morrow’s request to take passengers home.",
+        "2 / 10 · HMS Sable\n18 June · 06:07:31 UTC\nPassengers aboard\n\nYou took Morrow’s passengers, freeing Lark for the mail run.",
+        "3 / 10 · Elsewhere\n18 June · 06:20:00 UTC\nStorm at North Haven\n\nThe storm closed the harbor. Traffic would have to divert.",
+        "4 / 10 · HMS Sable\n18 June · 06:23:19 UTC\nReturn to Faslane\n\nMorrow’s passengers reached port.",
+        "5 / 10 · Lark\n19 June · 06:00:00 UTC\nIsland mail sailed\n\nLark left with the island mail.",
+        "6 / 10 · Faslane\n19 June · 06:00:00 UTC\nSable still in the yard\n\nThe departure passed before Sable was ready. No second patrol.",
+        "7 / 10 · Lark\n19 June · 06:15:00 UTC\nMail pickup closed\n\nSable remained in port. No pickup assigned.",
+        "8 / 10 · Elsewhere\n19 June · 06:30:00 UTC\nEast exit closed\n\nDiverted traffic from North Haven closed East for five minutes. West kept its usual traffic rules. Sable was in Faslane.",
+        "9 / 10 · Elsewhere\n19 June · 06:35:00 UTC\nEast exit reopened\n\nThe diversion ended. Normal traffic rules resumed at East.",
+        "10 / 10 · Elsewhere\n19 June · 06:45:00 UTC\nReykjavík accord\n\nBoth delegations ratified the ceasefire. Sable was in Faslane."
+      ]
+    }
+  ],
+  "errors": [],
+  "losses": [],
+  "passed": true
+}

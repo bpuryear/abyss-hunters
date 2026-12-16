@@ -1,4 +1,4 @@
-import {ferryUpdate,missedDeparture,missedPickup,pickupDue} from './captain-calendar.js'
+import {inYardAtDeparture,readyAt,ferryUpdate,missedDeparture,missedPickup,pickupDue} from './captain-calendar.js'
 import {showTimeline} from './captain-timeline.js'
 
 // Both patrols depart at 06:00 UTC. A first return can fall on the next day.
@@ -53,6 +53,16 @@ function creditLine(entry,patrol,event){
     <button id="patrolEvent${patrol}" data-patrol-event="${patrol}" aria-label="View ${event} for patrol ${patrol}">View ${event}</button></p>`
 }
 
+export function yardSummary(report){
+  if(!report.yard)return ''
+  const {points,kits}=report.yard
+  const jobs=[points&&'restore '+points+' hull '+(points===1?'point':'points'),kits&&'replace '+kits+' repair '+(kits===1?'kit':'kits')].filter(Boolean)
+  const ready=readyAt(report)
+  const when=new Date(Date.UTC(1984,5,18,6,0,ready))
+  return 'Yard work · '+duration(ready-report.time)+' to '+jobs.join(' and ')+'. '+
+    'Ready '+when.getUTCDate()+' June at '+when.toISOString().slice(11,19)+' UTC.'
+}
+
 function firstPatrol(report,entry,hasFollowUp){
   const {responder,at,time,reliefAvailable}=report
   const transfer=hasFollowUp?'Morrow’s passengers were still waiting when Sable returned.':ferryCredit(report)
@@ -64,6 +74,7 @@ function firstPatrol(report,entry,hasFollowUp){
     <h3>Patrol 1 · 18 June · ${firstDuty(report)}</h3>
     <p class="reviewTimes">06:00 departure${pickup} · ${stamp(time)} return</p>
     <p>${transfer} ${consequence}</p>
+    ${report.yard?`<p>${yardSummary(report)}</p>`:''}
     ${creditLine(entry,1,at==null?'return':responder==='none'?'notice':'transfer')}
   </section>`
 }
@@ -159,7 +170,7 @@ export function retrospective(show,career,home,focus='reviewHome'){
       </section>
       ${recordBody(career)}
       ${missedDeparture(career)?'<p class="portStay">19 June · Sable was still at sea for the 06:00 departure. No second patrol.</p>':''}
-      ${career.stayed?`<p class="portStay"><b>19 June · Faslane</b> · Sable remained in port. ${portUpdate(career)}</p>`:''}
+      ${career.stayed?`<p class="portStay"><b>19 June · Faslane</b> · ${inYardAtDeparture(career.portReport)?'Yard work kept Sable in port at 06:00.':'Sable remained in port.'} ${portUpdate(career)}</p>`:''}
       <section class="reviewStorm">
         <h3>Elsewhere · North Haven</h3>
         <p>The storm closed North Haven on 18 June at 06:20 UTC. Diverted traffic closed the East exit on 19 June from 06:30 to 06:35 UTC.</p>

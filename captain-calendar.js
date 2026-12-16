@@ -1,6 +1,14 @@
 // Elapsed seconds from the second departure, 19 June 1984 at 06:00 UTC.
 export const nextMorning=86400
 export const missedDeparture=career=>career.portReport?.time>nextMorning
+// Fictional campaign pacing. Faslane restores the first patrol's missing
+// hull points and stores in sequence during the overnight stop.
+export function readyAt(report){
+  const {yard,time}=report
+  return time+(yard?yard.points*1800+yard.kits*3600:0)
+}
+export const inYardAtDeparture=report=>report.time<=nextMorning&&readyAt(report)>nextMorning
+
 // Journal reconstruction is bounded. A completed return needs no journal.
 export const replayLimit=mission=>mission==='free'||mission==='ferry'?2*nextMorning:nextMorning
 export const morningTime=s=>s.time-(s.battle?.career?.ferry?nextMorning:0)

@@ -246,7 +246,7 @@ The test restores the full simulation at 86,399, 86,400 and 86,401 seconds. A si
 
 ## Remaining campaign work
 
-The current conflict allows one or two patrols and has one fixed diplomatic outcome. The next departure uses a fixed overnight interval and resets the boat. North Haven itself has no selectable harbor route. The diversion uses a timed restriction without new ship models. Morrow and Lark use chart symbols only. More services, repair and supply accounting, longer campaigns, command progression, other war outcomes and the fate of a captain after losing a boat remain open. A lost command preserves the previous checkpoint for an explicit rewind. At-sea journal replay is bounded to less than 48 simulated hours on the first patrol and 24 on the second. A first return commits without replay, including after the journal limit. Simultaneous cross-tab writes, recovery from a damaged slot, a real two-hour soak and target Mac performance remain unverified.
+The current conflict allows one or two patrols and has one fixed diplomatic outcome. The second sailing has a fixed departure time and requires completed yard work. North Haven itself has no selectable harbor route. The diversion uses a timed restriction without new ship models. Morrow and Lark use chart symbols only. More services, broader supply accounting, longer campaigns, command progression, other war outcomes and the fate of a captain after losing a boat remain open. A lost command preserves the previous checkpoint for an explicit rewind. At-sea journal replay is bounded to less than 48 simulated hours on the first patrol and 24 on the second. A first return commits without replay, including after the journal limit. Simultaneous cross-tab writes, recovery from a damaged slot, a real two-hour soak and target Mac performance remain unverified.
 
 ## Comparing time away
 
@@ -289,3 +289,18 @@ If Sable is lost, the [dated report](evidence/lost-command/1440-replacement-loss
 The loss time and reason are included in the campaign checksum alongside the previous appointment and journal. Existing healthy checkpoints keep their format. If the browser refuses the write, the earlier save may still be available and the report warns that the loss could not be stored. A stale tab cannot replace an already changed checkpoint. Truly simultaneous writes remain untested.
 
 Run `node --test captain-loss.test.js` for nonzero checkpoints, changed slots, corrupt reports and failed writes. After `npm run build && npm run offline`, run `node tools/captain-loss.mjs` for the [four browser comparisons](evidence/lost-command/report.json). These start from saved departures on 18 and 19 June. A keyboard run in offline Chromium with a controlled clock reaches flooding loss at 06:05:05, then tests reload, both cancellation paths, rewind and confirmed replacement. The standalone save remains unchanged. A separate Astra reader of the first draft could not predict the result of Continue or New campaign. A fresh reader of the [revised report](evidence/lost-command/1440-free-loss.jpg) predicted all three choices, but needed to see setup to find Back.
+
+## Time in Faslane
+
+For a first return by 06:00 UTC on 19 June, missing hull points and repair kits consume time in port. The yard has until the scheduled departure. Finishing at 06:00 allows sailing. Finishing one second later leaves the boat in Faslane. Reviewing orders preserves the saved return. Committing to the sailing advances the calendar and starts Sable with full hull and two kits.
+
+| First return on 18 June | Time in port | Boat ready, UTC | Next playable outcome |
+| --- | --- | --- | --- |
+| [06:21:04 · 8 points missing](evidence/faslane-yard/1440-light-port.jpg) | 4 h | 18 June 10:21:04 | [Island mail](evidence/faslane-yard/1440-light-onward.jpg) or Free patrol on 19 June |
+| [06:23:19 · 74 points missing](evidence/faslane-yard/1440-heavy-port.jpg) | 37 h | 19 June 19:23:19 projected | [Lark sails](evidence/faslane-yard/1920-heavy-mail.jpg) while [Sable stays in the yard](evidence/faslane-yard/1920-heavy-yard.jpg) |
+
+Both voyages transferred the passengers at 06:07:31. Both earned the same assignment credit. On the longer stop the accord arrived before yard work finished. The [review](evidence/faslane-yard/1440-heavy-ending.jpg) records one patrol. No completed work appears in the timeline after the accord.
+
+Run `node --test captain-yard.test.js` for three branches from the same 21:50 elapsed checkpoint. Remaining work took 37 h, 25 h 30 min and 14 h. Only the last branch made the sailing. Its second return preserved two assignments and excluded time in port from sea time. The exact cutoff cases use controlled returns. After `npm run build && npm run offline`, run `node tools/captain-yard.mjs` for the [Chromium comparison](evidence/faslane-yard/report.json). The simulation generated the two returns above. Browser checks at 1440×900 with 120% UI and 1920×1080 with 100% UI began in port.
+
+The fictional pacing uses 30 minutes per missing hull point rounded up to whole points and one hour per missing kit. This is a balance choice for the current two-departure campaign. Previous saves without a yard record retain their old schedule. The first draft confused boat readiness with the next departure. The revised port report dates both and explains that previewing orders takes no time.
