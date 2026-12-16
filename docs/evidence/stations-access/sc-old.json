@@ -1,0 +1,2122 @@
+{
+  "baseline": true,
+  "browser": "156.0.8078.79",
+  "sha256": "de710b80dcc3e89faef184e9f529c96fd24cd60757d58a10d45d0d574ab13e2c",
+  "note": "150% is a synthetic stress case beyond the Settings list.",
+  "runs": [
+    {
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "scale": 120,
+      "views": {
+        "chart": {
+          "open": {
+            "crew": [
+              {
+                "action": "patch",
+                "text": "Patch once · 1 kit [J]",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              },
+              {
+                "action": "declinePatch",
+                "text": "Skip this breach",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              }
+            ],
+            "close": {
+              "label": "Close",
+              "text": "Close",
+              "x": 892.2578125,
+              "y": 145,
+              "full": true,
+              "hit": true,
+              "clipped": false
+            },
+            "scroll": [
+              0,
+              0
+            ],
+            "overflow": false,
+            "rows": [
+              {
+                "label": "Orders",
+                "text": "Orders",
+                "x": 774,
+                "y": 195,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Contacts",
+                "text": "Contacts",
+                "x": 774,
+                "y": 237,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Chart tools",
+                "text": "Chart tools",
+                "x": 774,
+                "y": 279,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Systems",
+                "text": "Systems",
+                "x": 774,
+                "y": 321,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "damage",
+                "text": "Damage [D]\nMain · Ready",
+                "x": 774,
+                "y": 372.9609375,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "supportDeck",
+                "text": "Workshop · Water hold\nHeld 42s · Crew 57s",
+                "x": 774,
+                "y": 434.8828125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "combat",
+                "text": "Combat [C]",
+                "x": 774,
+                "y": 486.84375,
+                "full": false,
+                "hit": false,
+                "clipped": false
+              },
+              {
+                "label": "brief",
+                "text": "Briefing",
+                "x": 774,
+                "y": 528.84375,
+                "full": false,
+                "hit": false,
+                "clipped": false
+              },
+              {
+                "label": "menu",
+                "text": "",
+                "x": 774,
+                "y": 571.5859375,
+                "full": false,
+                "hit": false,
+                "clipped": false
+              }
+            ],
+            "timerLines": 1,
+            "timerClipped": false
+          },
+          "bottom": {
+            "crew": [
+              {
+                "action": "patch",
+                "text": "Patch once · 1 kit [J]",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              },
+              {
+                "action": "declinePatch",
+                "text": "Skip this breach",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              }
+            ],
+            "close": {
+              "label": "Close",
+              "text": "Close",
+              "x": 892.2578125,
+              "y": 10,
+              "full": false,
+              "hit": false,
+              "clipped": false
+            },
+            "scroll": [
+              135,
+              0
+            ],
+            "overflow": false,
+            "rows": [
+              {
+                "label": "Orders",
+                "text": "Orders",
+                "x": 774,
+                "y": 60,
+                "full": false,
+                "hit": false,
+                "clipped": false
+              },
+              {
+                "label": "Contacts",
+                "text": "Contacts",
+                "x": 774,
+                "y": 102,
+                "full": false,
+                "hit": false,
+                "clipped": false
+              },
+              {
+                "label": "Chart tools",
+                "text": "Chart tools",
+                "x": 774,
+                "y": 144,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Systems",
+                "text": "Systems",
+                "x": 774,
+                "y": 186,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "damage",
+                "text": "Damage [D]\nMain · Ready",
+                "x": 774,
+                "y": 237.9609375,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "supportDeck",
+                "text": "Workshop · Water hold\nHeld 42s · Crew 57s",
+                "x": 774,
+                "y": 299.8828125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "combat",
+                "text": "Combat [C]",
+                "x": 774,
+                "y": 351.84375,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "brief",
+                "text": "Briefing",
+                "x": 774,
+                "y": 393.84375,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "menu",
+                "text": "",
+                "x": 774,
+                "y": 436.5859375,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              }
+            ],
+            "timerLines": 1,
+            "timerClipped": false
+          },
+          "reopened": {
+            "crew": [
+              {
+                "action": "patch",
+                "text": "Patch once · 1 kit [J]",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              },
+              {
+                "action": "declinePatch",
+                "text": "Skip this breach",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              }
+            ],
+            "close": {
+              "label": "Close",
+              "text": "Close",
+              "x": 892.2578125,
+              "y": 145,
+              "full": true,
+              "hit": true,
+              "clipped": false
+            },
+            "scroll": [
+              0,
+              0
+            ],
+            "overflow": false,
+            "rows": [
+              {
+                "label": "Orders",
+                "text": "Orders",
+                "x": 774,
+                "y": 195,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Contacts",
+                "text": "Contacts",
+                "x": 774,
+                "y": 237,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Chart tools",
+                "text": "Chart tools",
+                "x": 774,
+                "y": 279,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Systems",
+                "text": "Systems",
+                "x": 774,
+                "y": 321,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "damage",
+                "text": "Damage [D]\nMain · Ready",
+                "x": 774,
+                "y": 372.9609375,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "supportDeck",
+                "text": "Workshop · Water hold\nHeld 42s · Crew 57s",
+                "x": 774,
+                "y": 434.8828125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "combat",
+                "text": "Combat [C]",
+                "x": 774,
+                "y": 486.84375,
+                "full": false,
+                "hit": false,
+                "clipped": false
+              },
+              {
+                "label": "brief",
+                "text": "Briefing",
+                "x": 774,
+                "y": 528.84375,
+                "full": false,
+                "hit": false,
+                "clipped": false
+              },
+              {
+                "label": "menu",
+                "text": "",
+                "x": 774,
+                "y": 571.5859375,
+                "full": false,
+                "hit": false,
+                "clipped": false
+              }
+            ],
+            "timerLines": 1,
+            "timerClipped": false
+          }
+        },
+        "exterior": {
+          "open": {
+            "crew": [
+              {
+                "action": "patch",
+                "text": "Patch once · 1 kit [J]",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              },
+              {
+                "action": "declinePatch",
+                "text": "Skip this breach",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              }
+            ],
+            "close": {
+              "label": "Close",
+              "text": "Close",
+              "x": 892.2578125,
+              "y": 145,
+              "full": true,
+              "hit": true,
+              "clipped": false
+            },
+            "scroll": [
+              0,
+              0
+            ],
+            "overflow": false,
+            "rows": [
+              {
+                "label": "Orders",
+                "text": "Orders",
+                "x": 774,
+                "y": 195,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Contacts",
+                "text": "Contacts",
+                "x": 774,
+                "y": 237,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Chart tools",
+                "text": "Chart tools",
+                "x": 774,
+                "y": 279,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Camera",
+                "text": "Camera",
+                "x": 774,
+                "y": 321,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Systems",
+                "text": "Systems",
+                "x": 774,
+                "y": 363,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "damage",
+                "text": "Damage [D]\nMain · Ready",
+                "x": 774,
+                "y": 414.9609375,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "supportDeck",
+                "text": "Workshop · Water hold\nHeld 42s · Crew 57s",
+                "x": 774,
+                "y": 476.8828125,
+                "full": false,
+                "hit": false,
+                "clipped": false
+              },
+              {
+                "label": "combat",
+                "text": "Combat [C]",
+                "x": 774,
+                "y": 528.84375,
+                "full": false,
+                "hit": false,
+                "clipped": false
+              },
+              {
+                "label": "brief",
+                "text": "Briefing",
+                "x": 774,
+                "y": 570.84375,
+                "full": false,
+                "hit": false,
+                "clipped": false
+              },
+              {
+                "label": "menu",
+                "text": "",
+                "x": 774,
+                "y": 613.5859375,
+                "full": false,
+                "hit": false,
+                "clipped": false
+              }
+            ],
+            "timerLines": 1,
+            "timerClipped": false
+          },
+          "bottom": {
+            "crew": [
+              {
+                "action": "patch",
+                "text": "Patch once · 1 kit [J]",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              },
+              {
+                "action": "declinePatch",
+                "text": "Skip this breach",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              }
+            ],
+            "close": {
+              "label": "Close",
+              "text": "Close",
+              "x": 892.2578125,
+              "y": -32,
+              "full": false,
+              "hit": false,
+              "clipped": false
+            },
+            "scroll": [
+              177,
+              0
+            ],
+            "overflow": false,
+            "rows": [
+              {
+                "label": "Orders",
+                "text": "Orders",
+                "x": 774,
+                "y": 18,
+                "full": false,
+                "hit": false,
+                "clipped": false
+              },
+              {
+                "label": "Contacts",
+                "text": "Contacts",
+                "x": 774,
+                "y": 60,
+                "full": false,
+                "hit": false,
+                "clipped": false
+              },
+              {
+                "label": "Chart tools",
+                "text": "Chart tools",
+                "x": 774,
+                "y": 102,
+                "full": false,
+                "hit": false,
+                "clipped": false
+              },
+              {
+                "label": "Camera",
+                "text": "Camera",
+                "x": 774,
+                "y": 144,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Systems",
+                "text": "Systems",
+                "x": 774,
+                "y": 186,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "damage",
+                "text": "Damage [D]\nMain · Ready",
+                "x": 774,
+                "y": 237.9609375,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "supportDeck",
+                "text": "Workshop · Water hold\nHeld 42s · Crew 57s",
+                "x": 774,
+                "y": 299.8828125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "combat",
+                "text": "Combat [C]",
+                "x": 774,
+                "y": 351.84375,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "brief",
+                "text": "Briefing",
+                "x": 774,
+                "y": 393.84375,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "menu",
+                "text": "",
+                "x": 774,
+                "y": 436.5859375,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              }
+            ],
+            "timerLines": 1,
+            "timerClipped": false
+          },
+          "reopened": {
+            "crew": [
+              {
+                "action": "patch",
+                "text": "Patch once · 1 kit [J]",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              },
+              {
+                "action": "declinePatch",
+                "text": "Skip this breach",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              }
+            ],
+            "close": {
+              "label": "Close",
+              "text": "Close",
+              "x": 892.2578125,
+              "y": 145,
+              "full": true,
+              "hit": true,
+              "clipped": false
+            },
+            "scroll": [
+              0,
+              0
+            ],
+            "overflow": false,
+            "rows": [
+              {
+                "label": "Orders",
+                "text": "Orders",
+                "x": 774,
+                "y": 195,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Contacts",
+                "text": "Contacts",
+                "x": 774,
+                "y": 237,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Chart tools",
+                "text": "Chart tools",
+                "x": 774,
+                "y": 279,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Camera",
+                "text": "Camera",
+                "x": 774,
+                "y": 321,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Systems",
+                "text": "Systems",
+                "x": 774,
+                "y": 363,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "damage",
+                "text": "Damage [D]\nMain · Ready",
+                "x": 774,
+                "y": 414.9609375,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "supportDeck",
+                "text": "Workshop · Water hold\nHeld 42s · Crew 57s",
+                "x": 774,
+                "y": 476.8828125,
+                "full": false,
+                "hit": false,
+                "clipped": false
+              },
+              {
+                "label": "combat",
+                "text": "Combat [C]",
+                "x": 774,
+                "y": 528.84375,
+                "full": false,
+                "hit": false,
+                "clipped": false
+              },
+              {
+                "label": "brief",
+                "text": "Briefing",
+                "x": 774,
+                "y": 570.84375,
+                "full": false,
+                "hit": false,
+                "clipped": false
+              },
+              {
+                "label": "menu",
+                "text": "",
+                "x": 774,
+                "y": 613.5859375,
+                "full": false,
+                "hit": false,
+                "clipped": false
+              }
+            ],
+            "timerLines": 1,
+            "timerClipped": false
+          }
+        }
+      },
+      "saves": []
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "scale": 100,
+      "views": {
+        "chart": {
+          "open": {
+            "crew": [
+              {
+                "action": "patch",
+                "text": "Patch once · 1 kit [J]",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              },
+              {
+                "action": "declinePatch",
+                "text": "Skip this breach",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              }
+            ],
+            "close": {
+              "label": "Close",
+              "text": "Close",
+              "x": 1216.53125,
+              "y": 145.125,
+              "full": true,
+              "hit": true,
+              "clipped": false
+            },
+            "scroll": [
+              0,
+              0
+            ],
+            "overflow": false,
+            "rows": [
+              {
+                "label": "Orders",
+                "text": "Orders",
+                "x": 1094,
+                "y": 195.125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Contacts",
+                "text": "Contacts",
+                "x": 1094,
+                "y": 237.125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Chart tools",
+                "text": "Chart tools",
+                "x": 1094,
+                "y": 279.125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Systems",
+                "text": "Systems",
+                "x": 1094,
+                "y": 321.125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "damage",
+                "text": "Damage [D]\nMain · Ready",
+                "x": 1094,
+                "y": 369.59375,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "supportDeck",
+                "text": "Workshop · Water hold\nHeld 42s · Crew 57s",
+                "x": 1094,
+                "y": 424.53125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "combat",
+                "text": "Combat [C]",
+                "x": 1094,
+                "y": 473,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "brief",
+                "text": "Briefing",
+                "x": 1094,
+                "y": 515,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "menu",
+                "text": "",
+                "x": 1094,
+                "y": 557,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              }
+            ],
+            "timerLines": 1,
+            "timerClipped": false
+          },
+          "reopened": {
+            "crew": [
+              {
+                "action": "patch",
+                "text": "Patch once · 1 kit [J]",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              },
+              {
+                "action": "declinePatch",
+                "text": "Skip this breach",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              }
+            ],
+            "close": {
+              "label": "Close",
+              "text": "Close",
+              "x": 1216.53125,
+              "y": 145.125,
+              "full": true,
+              "hit": true,
+              "clipped": false
+            },
+            "scroll": [
+              0,
+              0
+            ],
+            "overflow": false,
+            "rows": [
+              {
+                "label": "Orders",
+                "text": "Orders",
+                "x": 1094,
+                "y": 195.125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Contacts",
+                "text": "Contacts",
+                "x": 1094,
+                "y": 237.125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Chart tools",
+                "text": "Chart tools",
+                "x": 1094,
+                "y": 279.125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Systems",
+                "text": "Systems",
+                "x": 1094,
+                "y": 321.125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "damage",
+                "text": "Damage [D]\nMain · Ready",
+                "x": 1094,
+                "y": 369.59375,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "supportDeck",
+                "text": "Workshop · Water hold\nHeld 42s · Crew 57s",
+                "x": 1094,
+                "y": 424.53125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "combat",
+                "text": "Combat [C]",
+                "x": 1094,
+                "y": 473,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "brief",
+                "text": "Briefing",
+                "x": 1094,
+                "y": 515,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "menu",
+                "text": "",
+                "x": 1094,
+                "y": 557,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              }
+            ],
+            "timerLines": 1,
+            "timerClipped": false
+          }
+        },
+        "exterior": {
+          "open": {
+            "crew": [
+              {
+                "action": "patch",
+                "text": "Patch once · 1 kit [J]",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              },
+              {
+                "action": "declinePatch",
+                "text": "Skip this breach",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              }
+            ],
+            "close": {
+              "label": "Close",
+              "text": "Close",
+              "x": 1216.53125,
+              "y": 145,
+              "full": true,
+              "hit": true,
+              "clipped": false
+            },
+            "scroll": [
+              0,
+              0
+            ],
+            "overflow": false,
+            "rows": [
+              {
+                "label": "Orders",
+                "text": "Orders",
+                "x": 1094,
+                "y": 195,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Contacts",
+                "text": "Contacts",
+                "x": 1094,
+                "y": 237,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Chart tools",
+                "text": "Chart tools",
+                "x": 1094,
+                "y": 279,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Camera",
+                "text": "Camera",
+                "x": 1094,
+                "y": 321,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Systems",
+                "text": "Systems",
+                "x": 1094,
+                "y": 363,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "damage",
+                "text": "Damage [D]\nMain · Ready",
+                "x": 1094,
+                "y": 411.46875,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "supportDeck",
+                "text": "Workshop · Water hold\nHeld 42s · Crew 57s",
+                "x": 1094,
+                "y": 466.40625,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "combat",
+                "text": "Combat [C]",
+                "x": 1094,
+                "y": 514.875,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "brief",
+                "text": "Briefing",
+                "x": 1094,
+                "y": 556.875,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "menu",
+                "text": "",
+                "x": 1094,
+                "y": 598.875,
+                "full": false,
+                "hit": false,
+                "clipped": false
+              }
+            ],
+            "timerLines": 1,
+            "timerClipped": false
+          },
+          "bottom": {
+            "crew": [
+              {
+                "action": "patch",
+                "text": "Patch once · 1 kit [J]",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              },
+              {
+                "action": "declinePatch",
+                "text": "Skip this breach",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              }
+            ],
+            "close": {
+              "label": "Close",
+              "text": "Close",
+              "x": 1216.53125,
+              "y": 103,
+              "full": false,
+              "hit": false,
+              "clipped": false
+            },
+            "scroll": [
+              42,
+              0
+            ],
+            "overflow": false,
+            "rows": [
+              {
+                "label": "Orders",
+                "text": "Orders",
+                "x": 1094,
+                "y": 153,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Contacts",
+                "text": "Contacts",
+                "x": 1094,
+                "y": 195,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Chart tools",
+                "text": "Chart tools",
+                "x": 1094,
+                "y": 237,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Camera",
+                "text": "Camera",
+                "x": 1094,
+                "y": 279,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Systems",
+                "text": "Systems",
+                "x": 1094,
+                "y": 321,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "damage",
+                "text": "Damage [D]\nMain · Ready",
+                "x": 1094,
+                "y": 369.46875,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "supportDeck",
+                "text": "Workshop · Water hold\nHeld 42s · Crew 57s",
+                "x": 1094,
+                "y": 424.40625,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "combat",
+                "text": "Combat [C]",
+                "x": 1094,
+                "y": 472.875,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "brief",
+                "text": "Briefing",
+                "x": 1094,
+                "y": 514.875,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "menu",
+                "text": "",
+                "x": 1094,
+                "y": 556.875,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              }
+            ],
+            "timerLines": 1,
+            "timerClipped": false
+          },
+          "reopened": {
+            "crew": [
+              {
+                "action": "patch",
+                "text": "Patch once · 1 kit [J]",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              },
+              {
+                "action": "declinePatch",
+                "text": "Skip this breach",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              }
+            ],
+            "close": {
+              "label": "Close",
+              "text": "Close",
+              "x": 1216.53125,
+              "y": 145,
+              "full": true,
+              "hit": true,
+              "clipped": false
+            },
+            "scroll": [
+              0,
+              0
+            ],
+            "overflow": false,
+            "rows": [
+              {
+                "label": "Orders",
+                "text": "Orders",
+                "x": 1094,
+                "y": 195,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Contacts",
+                "text": "Contacts",
+                "x": 1094,
+                "y": 237,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Chart tools",
+                "text": "Chart tools",
+                "x": 1094,
+                "y": 279,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Camera",
+                "text": "Camera",
+                "x": 1094,
+                "y": 321,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Systems",
+                "text": "Systems",
+                "x": 1094,
+                "y": 363,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "damage",
+                "text": "Damage [D]\nMain · Ready",
+                "x": 1094,
+                "y": 411.46875,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "supportDeck",
+                "text": "Workshop · Water hold\nHeld 42s · Crew 57s",
+                "x": 1094,
+                "y": 466.40625,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "combat",
+                "text": "Combat [C]",
+                "x": 1094,
+                "y": 514.875,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "brief",
+                "text": "Briefing",
+                "x": 1094,
+                "y": 556.875,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "menu",
+                "text": "",
+                "x": 1094,
+                "y": 598.875,
+                "full": false,
+                "hit": false,
+                "clipped": false
+              }
+            ],
+            "timerLines": 1,
+            "timerClipped": false
+          }
+        }
+      },
+      "saves": []
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "scale": 150,
+      "views": {
+        "chart": {
+          "open": {
+            "crew": [
+              {
+                "action": "patch",
+                "text": "Patch once · 1 kit [J]",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              },
+              {
+                "action": "declinePatch",
+                "text": "Skip this breach",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              }
+            ],
+            "close": {
+              "label": "Close",
+              "text": "Close",
+              "x": 1205.796875,
+              "y": 146.3984375,
+              "full": true,
+              "hit": true,
+              "clipped": false
+            },
+            "scroll": [
+              0,
+              0
+            ],
+            "overflow": false,
+            "rows": [
+              {
+                "label": "Orders",
+                "text": "Orders",
+                "x": 1094,
+                "y": 200.328125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Contacts",
+                "text": "Contacts",
+                "x": 1094,
+                "y": 247.390625,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Chart tools",
+                "text": "Chart tools",
+                "x": 1094,
+                "y": 294.453125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Systems",
+                "text": "Systems",
+                "x": 1094,
+                "y": 341.515625,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "damage",
+                "text": "Damage [D]\nMain · Ready",
+                "x": 1094,
+                "y": 401.25,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "supportDeck",
+                "text": "Workshop · Water hold\nHeld 42s · Crew 57s",
+                "x": 1094,
+                "y": 473.65625,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "combat",
+                "text": "Combat [C]",
+                "x": 1094,
+                "y": 533.390625,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "brief",
+                "text": "Briefing",
+                "x": 1094,
+                "y": 580.453125,
+                "full": false,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "menu",
+                "text": "",
+                "x": 1094,
+                "y": 628.5390625,
+                "full": false,
+                "hit": false,
+                "clipped": false
+              }
+            ],
+            "timerLines": 1,
+            "timerClipped": false
+          },
+          "bottom": {
+            "crew": [
+              {
+                "action": "patch",
+                "text": "Patch once · 1 kit [J]",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              },
+              {
+                "action": "declinePatch",
+                "text": "Skip this breach",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              }
+            ],
+            "close": {
+              "label": "Close",
+              "text": "Close",
+              "x": 1205.796875,
+              "y": 71.3984375,
+              "full": false,
+              "hit": false,
+              "clipped": false
+            },
+            "scroll": [
+              75,
+              0
+            ],
+            "overflow": false,
+            "rows": [
+              {
+                "label": "Orders",
+                "text": "Orders",
+                "x": 1094,
+                "y": 125.328125,
+                "full": false,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Contacts",
+                "text": "Contacts",
+                "x": 1094,
+                "y": 172.390625,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Chart tools",
+                "text": "Chart tools",
+                "x": 1094,
+                "y": 219.453125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Systems",
+                "text": "Systems",
+                "x": 1094,
+                "y": 266.515625,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "damage",
+                "text": "Damage [D]\nMain · Ready",
+                "x": 1094,
+                "y": 326.25,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "supportDeck",
+                "text": "Workshop · Water hold\nHeld 42s · Crew 57s",
+                "x": 1094,
+                "y": 398.65625,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "combat",
+                "text": "Combat [C]",
+                "x": 1094,
+                "y": 458.390625,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "brief",
+                "text": "Briefing",
+                "x": 1094,
+                "y": 505.453125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "menu",
+                "text": "",
+                "x": 1094,
+                "y": 553.5390625,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              }
+            ],
+            "timerLines": 1,
+            "timerClipped": false
+          },
+          "reopened": {
+            "crew": [
+              {
+                "action": "patch",
+                "text": "Patch once · 1 kit [J]",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              },
+              {
+                "action": "declinePatch",
+                "text": "Skip this breach",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              }
+            ],
+            "close": {
+              "label": "Close",
+              "text": "Close",
+              "x": 1205.796875,
+              "y": 146.3984375,
+              "full": true,
+              "hit": true,
+              "clipped": false
+            },
+            "scroll": [
+              0,
+              0
+            ],
+            "overflow": false,
+            "rows": [
+              {
+                "label": "Orders",
+                "text": "Orders",
+                "x": 1094,
+                "y": 200.328125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Contacts",
+                "text": "Contacts",
+                "x": 1094,
+                "y": 247.390625,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Chart tools",
+                "text": "Chart tools",
+                "x": 1094,
+                "y": 294.453125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Systems",
+                "text": "Systems",
+                "x": 1094,
+                "y": 341.515625,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "damage",
+                "text": "Damage [D]\nMain · Ready",
+                "x": 1094,
+                "y": 401.25,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "supportDeck",
+                "text": "Workshop · Water hold\nHeld 42s · Crew 57s",
+                "x": 1094,
+                "y": 473.65625,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "combat",
+                "text": "Combat [C]",
+                "x": 1094,
+                "y": 533.390625,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "brief",
+                "text": "Briefing",
+                "x": 1094,
+                "y": 580.453125,
+                "full": false,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "menu",
+                "text": "",
+                "x": 1094,
+                "y": 628.5390625,
+                "full": false,
+                "hit": false,
+                "clipped": false
+              }
+            ],
+            "timerLines": 1,
+            "timerClipped": false
+          }
+        },
+        "exterior": {
+          "open": {
+            "crew": [
+              {
+                "action": "patch",
+                "text": "Patch once · 1 kit [J]",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              },
+              {
+                "action": "declinePatch",
+                "text": "Skip this breach",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              }
+            ],
+            "close": {
+              "label": "Close",
+              "text": "Close",
+              "x": 1205.796875,
+              "y": 146.3984375,
+              "full": true,
+              "hit": true,
+              "clipped": false
+            },
+            "scroll": [
+              0,
+              0
+            ],
+            "overflow": false,
+            "rows": [
+              {
+                "label": "Orders",
+                "text": "Orders",
+                "x": 1094,
+                "y": 200.328125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Contacts",
+                "text": "Contacts",
+                "x": 1094,
+                "y": 247.390625,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Chart tools",
+                "text": "Chart tools",
+                "x": 1094,
+                "y": 294.453125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Camera",
+                "text": "Camera",
+                "x": 1094,
+                "y": 341.515625,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Systems",
+                "text": "Systems",
+                "x": 1094,
+                "y": 388.578125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "damage",
+                "text": "Damage [D]\nMain · Ready",
+                "x": 1094,
+                "y": 448.3125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "supportDeck",
+                "text": "Workshop · Water hold\nHeld 42s · Crew 57s",
+                "x": 1094,
+                "y": 520.71875,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "combat",
+                "text": "Combat [C]",
+                "x": 1094,
+                "y": 580.453125,
+                "full": false,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "brief",
+                "text": "Briefing",
+                "x": 1094,
+                "y": 627.515625,
+                "full": false,
+                "hit": false,
+                "clipped": false
+              },
+              {
+                "label": "menu",
+                "text": "",
+                "x": 1094,
+                "y": 675.6015625,
+                "full": false,
+                "hit": false,
+                "clipped": false
+              }
+            ],
+            "timerLines": 1,
+            "timerClipped": false
+          },
+          "bottom": {
+            "crew": [
+              {
+                "action": "patch",
+                "text": "Patch once · 1 kit [J]",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              },
+              {
+                "action": "declinePatch",
+                "text": "Skip this breach",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              }
+            ],
+            "close": {
+              "label": "Close",
+              "text": "Close",
+              "x": 1205.796875,
+              "y": 24.3984375,
+              "full": false,
+              "hit": false,
+              "clipped": false
+            },
+            "scroll": [
+              122,
+              0
+            ],
+            "overflow": false,
+            "rows": [
+              {
+                "label": "Orders",
+                "text": "Orders",
+                "x": 1094,
+                "y": 78.328125,
+                "full": false,
+                "hit": false,
+                "clipped": false
+              },
+              {
+                "label": "Contacts",
+                "text": "Contacts",
+                "x": 1094,
+                "y": 125.390625,
+                "full": false,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Chart tools",
+                "text": "Chart tools",
+                "x": 1094,
+                "y": 172.453125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Camera",
+                "text": "Camera",
+                "x": 1094,
+                "y": 219.515625,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Systems",
+                "text": "Systems",
+                "x": 1094,
+                "y": 266.578125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "damage",
+                "text": "Damage [D]\nMain · Ready",
+                "x": 1094,
+                "y": 326.3125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "supportDeck",
+                "text": "Workshop · Water hold\nHeld 42s · Crew 57s",
+                "x": 1094,
+                "y": 398.71875,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "combat",
+                "text": "Combat [C]",
+                "x": 1094,
+                "y": 458.453125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "brief",
+                "text": "Briefing",
+                "x": 1094,
+                "y": 505.515625,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "menu",
+                "text": "",
+                "x": 1094,
+                "y": 553.6015625,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              }
+            ],
+            "timerLines": 1,
+            "timerClipped": false
+          },
+          "reopened": {
+            "crew": [
+              {
+                "action": "patch",
+                "text": "Patch once · 1 kit [J]",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              },
+              {
+                "action": "declinePatch",
+                "text": "Skip this breach",
+                "center": false,
+                "corners": false,
+                "overlap": true
+              }
+            ],
+            "close": {
+              "label": "Close",
+              "text": "Close",
+              "x": 1205.796875,
+              "y": 146.3984375,
+              "full": true,
+              "hit": true,
+              "clipped": false
+            },
+            "scroll": [
+              0,
+              0
+            ],
+            "overflow": false,
+            "rows": [
+              {
+                "label": "Orders",
+                "text": "Orders",
+                "x": 1094,
+                "y": 200.328125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Contacts",
+                "text": "Contacts",
+                "x": 1094,
+                "y": 247.390625,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Chart tools",
+                "text": "Chart tools",
+                "x": 1094,
+                "y": 294.453125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Camera",
+                "text": "Camera",
+                "x": 1094,
+                "y": 341.515625,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "Systems",
+                "text": "Systems",
+                "x": 1094,
+                "y": 388.578125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "damage",
+                "text": "Damage [D]\nMain · Ready",
+                "x": 1094,
+                "y": 448.3125,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "supportDeck",
+                "text": "Workshop · Water hold\nHeld 42s · Crew 57s",
+                "x": 1094,
+                "y": 520.71875,
+                "full": true,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "combat",
+                "text": "Combat [C]",
+                "x": 1094,
+                "y": 580.453125,
+                "full": false,
+                "hit": true,
+                "clipped": false
+              },
+              {
+                "label": "brief",
+                "text": "Briefing",
+                "x": 1094,
+                "y": 627.515625,
+                "full": false,
+                "hit": false,
+                "clipped": false
+              },
+              {
+                "label": "menu",
+                "text": "",
+                "x": 1094,
+                "y": 675.6015625,
+                "full": false,
+                "hit": false,
+                "clipped": false
+              }
+            ],
+            "timerLines": 1,
+            "timerClipped": false
+          }
+        }
+      },
+      "saves": []
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

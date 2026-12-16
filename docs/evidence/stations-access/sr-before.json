@@ -1,0 +1,291 @@
+{
+  "baseline": true,
+  "sha256": "de710b80dcc3e89faef184e9f529c96fd24cd60757d58a10d45d0d574ab13e2c",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 960,
+      "height": 600,
+      "scale": 100,
+      "page": "Stations",
+      "focus": "deskClose",
+      "close": true,
+      "rows": 9,
+      "visible": 6,
+      "overflow": [],
+      "clock": "03:19",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    {
+      "width": 1150,
+      "height": 720,
+      "scale": 100,
+      "page": "Stations",
+      "focus": "deskClose",
+      "close": true,
+      "rows": 9,
+      "visible": 9,
+      "overflow": [],
+      "clock": "03:19",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    {
+      "width": 1151,
+      "height": 720,
+      "scale": 100,
+      "page": "Stations",
+      "focus": "deskClose",
+      "close": true,
+      "rows": 9,
+      "visible": 9,
+      "overflow": [],
+      "clock": "03:19",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    {
+      "width": 1152,
+      "height": 720,
+      "scale": 100,
+      "page": "Stations",
+      "focus": "deskClose",
+      "close": true,
+      "rows": 9,
+      "visible": 9,
+      "overflow": [],
+      "clock": "03:19",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "page": "Stations",
+      "focus": "deskClose",
+      "close": true,
+      "rows": 9,
+      "visible": 9,
+      "overflow": [],
+      "clock": "03:19",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 720,
+      "scale": 100,
+      "page": "Stations",
+      "focus": "deskClose",
+      "close": true,
+      "rows": 9,
+      "visible": 9,
+      "overflow": [],
+      "clock": "03:19",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 720,
+      "scale": 100,
+      "page": "Stations",
+      "focus": "deskClose",
+      "close": true,
+      "rows": 9,
+      "visible": 9,
+      "overflow": [],
+      "clock": "03:19",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    {
+      "width": 960,
+      "height": 480,
+      "scale": 100,
+      "page": "Stations",
+      "focus": "deskClose",
+      "close": true,
+      "rows": 9,
+      "visible": 4,
+      "overflow": [],
+      "clock": "03:19",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "end": {
+        "focus": "menu",
+        "menu": true,
+        "close": false
+      }
+    },
+    {
+      "width": 960,
+      "height": 600,
+      "scale": 120,
+      "page": "Stations",
+      "focus": "deskClose",
+      "close": true,
+      "rows": 9,
+      "visible": 6,
+      "overflow": [],
+      "clock": "03:19",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    {
+      "width": 1150,
+      "height": 720,
+      "scale": 120,
+      "page": "Stations",
+      "focus": "deskClose",
+      "close": true,
+      "rows": 9,
+      "visible": 8,
+      "overflow": [],
+      "clock": "03:19",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    {
+      "width": 1151,
+      "height": 720,
+      "scale": 120,
+      "page": "Stations",
+      "focus": "deskClose",
+      "close": true,
+      "rows": 9,
+      "visible": 8,
+      "overflow": [],
+      "clock": "03:19",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    {
+      "width": 1152,
+      "height": 720,
+      "scale": 120,
+      "page": "Stations",
+      "focus": "deskClose",
+      "close": true,
+      "rows": 9,
+      "visible": 8,
+      "overflow": [],
+      "clock": "03:19",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 120,
+      "page": "Stations",
+      "focus": "deskClose",
+      "close": true,
+      "rows": 9,
+      "visible": 8,
+      "overflow": [],
+      "clock": "03:19",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 720,
+      "scale": 120,
+      "page": "Stations",
+      "focus": "deskClose",
+      "close": true,
+      "rows": 9,
+      "visible": 8,
+      "overflow": [],
+      "clock": "03:19",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 720,
+      "scale": 120,
+      "page": "Stations",
+      "focus": "deskClose",
+      "close": true,
+      "rows": 9,
+      "visible": 8,
+      "overflow": [],
+      "clock": "03:19",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ]
+    },
+    {
+      "width": 960,
+      "height": 480,
+      "scale": 120,
+      "page": "Stations",
+      "focus": "deskClose",
+      "close": true,
+      "rows": 9,
+      "visible": 4,
+      "overflow": [],
+      "clock": "03:19",
+      "orders": [
+        "36",
+        "9",
+        "38"
+      ],
+      "end": {
+        "focus": "menu",
+        "menu": true,
+        "close": false
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

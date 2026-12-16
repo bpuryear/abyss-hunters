@@ -1,0 +1,900 @@
+{
+  "baseline": true,
+  "sha256": "de710b80dcc3e89faef184e9f529c96fd24cd60757d58a10d45d0d574ab13e2c",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 960,
+      "height": 600,
+      "scale": 120,
+      "view": "exterior",
+      "start": {
+        "time": "00:04",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "open": {
+        "focus": "deskClose",
+        "ring": true,
+        "positions": {
+          "Orders": [
+            617,
+            177,
+            314,
+            36
+          ],
+          "Contacts": [
+            617,
+            219,
+            314,
+            36
+          ],
+          "Chart tools": [
+            617,
+            261,
+            314,
+            36
+          ],
+          "Camera": [
+            617,
+            303,
+            314,
+            36
+          ],
+          "Systems": [
+            617,
+            345,
+            314,
+            36
+          ],
+          "damage": [
+            617,
+            387,
+            314,
+            36
+          ],
+          "listen": [
+            617,
+            429,
+            314,
+            36
+          ],
+          "combat": [
+            617,
+            471,
+            314,
+            36
+          ],
+          "loadout": [
+            617,
+            513,
+            314,
+            54
+          ],
+          "brief": [
+            617,
+            573,
+            314,
+            36
+          ],
+          "Patrol menu": [
+            617,
+            615,
+            314,
+            37
+          ]
+        },
+        "rows": [
+          "Orders",
+          "Contacts",
+          "Chart tools",
+          "Camera",
+          "Systems",
+          "damage",
+          "listen",
+          "combat",
+          "loadout",
+          "brief",
+          "Patrol menu"
+        ],
+        "clipped": [
+          "combat",
+          "loadout",
+          "brief",
+          "Patrol menu"
+        ],
+        "close": true,
+        "menu": false,
+        "menuBottom": -184.1875,
+        "deskScroll": 0,
+        "bodyScroll": 0,
+        "overflow": [
+          197,
+          0
+        ]
+      },
+      "close": {
+        "focus": "stationsToggle",
+        "ring": true
+      },
+      "tabs": 11,
+      "last": {
+        "focus": "Patrol menu",
+        "ring": true,
+        "positions": {
+          "Orders": [
+            617,
+            -20,
+            314,
+            36
+          ],
+          "Contacts": [
+            617,
+            22,
+            314,
+            36
+          ],
+          "Chart tools": [
+            617,
+            64,
+            314,
+            36
+          ],
+          "Camera": [
+            617,
+            106,
+            314,
+            36
+          ],
+          "Systems": [
+            617,
+            148,
+            314,
+            36
+          ],
+          "damage": [
+            617,
+            190,
+            314,
+            36
+          ],
+          "listen": [
+            617,
+            232,
+            314,
+            36
+          ],
+          "combat": [
+            617,
+            274,
+            314,
+            36
+          ],
+          "loadout": [
+            617,
+            316,
+            314,
+            54
+          ],
+          "brief": [
+            617,
+            376,
+            314,
+            36
+          ],
+          "Patrol menu": [
+            617,
+            418,
+            314,
+            37
+          ]
+        },
+        "rows": [
+          "Orders",
+          "Contacts",
+          "Chart tools",
+          "Camera",
+          "Systems",
+          "damage",
+          "listen",
+          "combat",
+          "loadout",
+          "brief",
+          "Patrol menu"
+        ],
+        "clipped": [
+          "Orders",
+          "Contacts",
+          "Chart tools",
+          "Camera"
+        ],
+        "close": false,
+        "menu": true,
+        "menuBottom": 12.8125,
+        "deskScroll": 197,
+        "bodyScroll": 0,
+        "overflow": [
+          197,
+          0
+        ]
+      },
+      "menuFocus": "menu",
+      "escape": {
+        "focus": "stationsToggle",
+        "ring": true
+      },
+      "storageUnchanged": true
+    },
+    {
+      "width": 960,
+      "height": 600,
+      "scale": 120,
+      "view": "chart",
+      "start": {
+        "time": "00:04",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "open": {
+        "focus": "deskClose",
+        "ring": true,
+        "positions": {
+          "Orders": [
+            617,
+            177,
+            314,
+            36
+          ],
+          "Contacts": [
+            617,
+            219,
+            314,
+            36
+          ],
+          "Chart tools": [
+            617,
+            261,
+            314,
+            36
+          ],
+          "Systems": [
+            617,
+            303,
+            314,
+            36
+          ],
+          "damage": [
+            617,
+            345,
+            314,
+            36
+          ],
+          "listen": [
+            617,
+            387,
+            314,
+            36
+          ],
+          "combat": [
+            617,
+            429,
+            314,
+            36
+          ],
+          "loadout": [
+            617,
+            471,
+            314,
+            54
+          ],
+          "brief": [
+            617,
+            531,
+            314,
+            36
+          ],
+          "Patrol menu": [
+            617,
+            573,
+            314,
+            37
+          ]
+        },
+        "rows": [
+          "Orders",
+          "Contacts",
+          "Chart tools",
+          "Systems",
+          "damage",
+          "listen",
+          "combat",
+          "loadout",
+          "brief",
+          "Patrol menu"
+        ],
+        "clipped": [
+          "loadout",
+          "brief",
+          "Patrol menu"
+        ],
+        "close": true,
+        "menu": false,
+        "menuBottom": -142.1875,
+        "deskScroll": 0,
+        "bodyScroll": 0,
+        "overflow": [
+          155,
+          0
+        ]
+      },
+      "shifted": [
+        "Systems",
+        "damage",
+        "listen",
+        "combat",
+        "loadout",
+        "brief",
+        "Patrol menu"
+      ],
+      "close": {
+        "focus": "stationsToggle",
+        "ring": true
+      },
+      "tabs": 10,
+      "last": {
+        "focus": "Patrol menu",
+        "ring": true,
+        "positions": {
+          "Orders": [
+            617,
+            22,
+            314,
+            36
+          ],
+          "Contacts": [
+            617,
+            64,
+            314,
+            36
+          ],
+          "Chart tools": [
+            617,
+            106,
+            314,
+            36
+          ],
+          "Systems": [
+            617,
+            148,
+            314,
+            36
+          ],
+          "damage": [
+            617,
+            190,
+            314,
+            36
+          ],
+          "listen": [
+            617,
+            232,
+            314,
+            36
+          ],
+          "combat": [
+            617,
+            274,
+            314,
+            36
+          ],
+          "loadout": [
+            617,
+            316,
+            314,
+            54
+          ],
+          "brief": [
+            617,
+            376,
+            314,
+            36
+          ],
+          "Patrol menu": [
+            617,
+            418,
+            314,
+            37
+          ]
+        },
+        "rows": [
+          "Orders",
+          "Contacts",
+          "Chart tools",
+          "Systems",
+          "damage",
+          "listen",
+          "combat",
+          "loadout",
+          "brief",
+          "Patrol menu"
+        ],
+        "clipped": [
+          "Orders",
+          "Contacts",
+          "Chart tools"
+        ],
+        "close": false,
+        "menu": true,
+        "menuBottom": 12.8125,
+        "deskScroll": 155,
+        "bodyScroll": 0,
+        "overflow": [
+          155,
+          0
+        ]
+      },
+      "menuFocus": "menu",
+      "escape": {
+        "focus": "stationsToggle",
+        "ring": true
+      },
+      "storageUnchanged": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "view": "exterior",
+      "start": {
+        "time": "00:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "open": {
+        "focus": "deskClose",
+        "ring": true,
+        "positions": {
+          "Orders": [
+            937,
+            177,
+            314,
+            36
+          ],
+          "Contacts": [
+            937,
+            219,
+            314,
+            36
+          ],
+          "Chart tools": [
+            937,
+            261,
+            314,
+            36
+          ],
+          "Camera": [
+            937,
+            303,
+            314,
+            36
+          ],
+          "Systems": [
+            937,
+            345,
+            314,
+            36
+          ],
+          "damage": [
+            937,
+            387,
+            314,
+            36
+          ],
+          "listen": [
+            937,
+            429,
+            314,
+            36
+          ],
+          "combat": [
+            937,
+            471,
+            314,
+            36
+          ],
+          "loadout": [
+            937,
+            513,
+            314,
+            47
+          ],
+          "brief": [
+            937,
+            566,
+            314,
+            36
+          ],
+          "Patrol menu": [
+            937,
+            608,
+            314,
+            36
+          ]
+        },
+        "rows": [
+          "Orders",
+          "Contacts",
+          "Chart tools",
+          "Camera",
+          "Systems",
+          "damage",
+          "listen",
+          "combat",
+          "loadout",
+          "brief",
+          "Patrol menu"
+        ],
+        "clipped": [
+          "brief",
+          "Patrol menu"
+        ],
+        "close": true,
+        "menu": false,
+        "menuBottom": -56.078125,
+        "deskScroll": 0,
+        "bodyScroll": 0,
+        "overflow": [
+          69,
+          0
+        ]
+      },
+      "close": {
+        "focus": "stationsToggle",
+        "ring": true
+      },
+      "tabs": 11,
+      "last": {
+        "focus": "Patrol menu",
+        "ring": true,
+        "positions": {
+          "Orders": [
+            937,
+            108,
+            314,
+            36
+          ],
+          "Contacts": [
+            937,
+            150,
+            314,
+            36
+          ],
+          "Chart tools": [
+            937,
+            192,
+            314,
+            36
+          ],
+          "Camera": [
+            937,
+            234,
+            314,
+            36
+          ],
+          "Systems": [
+            937,
+            276,
+            314,
+            36
+          ],
+          "damage": [
+            937,
+            318,
+            314,
+            36
+          ],
+          "listen": [
+            937,
+            360,
+            314,
+            36
+          ],
+          "combat": [
+            937,
+            402,
+            314,
+            36
+          ],
+          "loadout": [
+            937,
+            444,
+            314,
+            47
+          ],
+          "brief": [
+            937,
+            497,
+            314,
+            36
+          ],
+          "Patrol menu": [
+            937,
+            539,
+            314,
+            36
+          ]
+        },
+        "rows": [
+          "Orders",
+          "Contacts",
+          "Chart tools",
+          "Camera",
+          "Systems",
+          "damage",
+          "listen",
+          "combat",
+          "loadout",
+          "brief",
+          "Patrol menu"
+        ],
+        "clipped": [
+          "Orders"
+        ],
+        "close": false,
+        "menu": true,
+        "menuBottom": 12.921875,
+        "deskScroll": 69,
+        "bodyScroll": 0,
+        "overflow": [
+          69,
+          0
+        ]
+      },
+      "menuFocus": "menu",
+      "escape": {
+        "focus": "stationsToggle",
+        "ring": true
+      },
+      "storageUnchanged": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "view": "chart",
+      "start": {
+        "time": "00:03",
+        "paused": true,
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "open": {
+        "focus": "deskClose",
+        "ring": true,
+        "positions": {
+          "Orders": [
+            937,
+            177,
+            314,
+            36
+          ],
+          "Contacts": [
+            937,
+            219,
+            314,
+            36
+          ],
+          "Chart tools": [
+            937,
+            261,
+            314,
+            36
+          ],
+          "Systems": [
+            937,
+            303,
+            314,
+            36
+          ],
+          "damage": [
+            937,
+            345,
+            314,
+            36
+          ],
+          "listen": [
+            937,
+            387,
+            314,
+            36
+          ],
+          "combat": [
+            937,
+            429,
+            314,
+            36
+          ],
+          "loadout": [
+            937,
+            471,
+            314,
+            47
+          ],
+          "brief": [
+            937,
+            524,
+            314,
+            36
+          ],
+          "Patrol menu": [
+            937,
+            566,
+            314,
+            36
+          ]
+        },
+        "rows": [
+          "Orders",
+          "Contacts",
+          "Chart tools",
+          "Systems",
+          "damage",
+          "listen",
+          "combat",
+          "loadout",
+          "brief",
+          "Patrol menu"
+        ],
+        "clipped": [
+          "Patrol menu"
+        ],
+        "close": true,
+        "menu": false,
+        "menuBottom": -14.078125,
+        "deskScroll": 0,
+        "bodyScroll": 0,
+        "overflow": [
+          27,
+          0
+        ]
+      },
+      "shifted": [
+        "Systems",
+        "damage",
+        "listen",
+        "combat",
+        "loadout",
+        "brief",
+        "Patrol menu"
+      ],
+      "close": {
+        "focus": "stationsToggle",
+        "ring": true
+      },
+      "tabs": 10,
+      "last": {
+        "focus": "Patrol menu",
+        "ring": true,
+        "positions": {
+          "Orders": [
+            937,
+            157,
+            314,
+            36
+          ],
+          "Contacts": [
+            937,
+            199,
+            314,
+            36
+          ],
+          "Chart tools": [
+            937,
+            241,
+            314,
+            36
+          ],
+          "Systems": [
+            937,
+            283,
+            314,
+            36
+          ],
+          "damage": [
+            937,
+            325,
+            314,
+            36
+          ],
+          "listen": [
+            937,
+            367,
+            314,
+            36
+          ],
+          "combat": [
+            937,
+            409,
+            314,
+            36
+          ],
+          "loadout": [
+            937,
+            451,
+            314,
+            47
+          ],
+          "brief": [
+            937,
+            504,
+            314,
+            36
+          ],
+          "Patrol menu": [
+            937,
+            546,
+            314,
+            36
+          ]
+        },
+        "rows": [
+          "Orders",
+          "Contacts",
+          "Chart tools",
+          "Systems",
+          "damage",
+          "listen",
+          "combat",
+          "loadout",
+          "brief",
+          "Patrol menu"
+        ],
+        "clipped": [],
+        "close": false,
+        "menu": true,
+        "menuBottom": 5.921875,
+        "deskScroll": 20,
+        "bodyScroll": 0,
+        "overflow": [
+          27,
+          0
+        ]
+      },
+      "menuFocus": "menu",
+      "escape": {
+        "focus": "stationsToggle",
+        "ring": true
+      },
+      "storageUnchanged": true
+    }
+  ],
+  "errors": [],
+  "losses": [
+    "960-exterior clipped on opening: combat, loadout, brief, Patrol menu",
+    "960-exterior Close hidden after Tab",
+    "960-chart moved: Systems, damage, listen, combat, loadout, brief, Patrol menu",
+    "960-chart clipped on opening: loadout, brief, Patrol menu",
+    "960-chart Close hidden after Tab",
+    "1280-exterior clipped on opening: brief, Patrol menu",
+    "1280-exterior Close hidden after Tab",
+    "1280-chart moved: Systems, damage, listen, combat, loadout, brief, Patrol menu",
+    "1280-chart clipped on opening: Patrol menu",
+    "1280-chart Close hidden after Tab"
+  ],
+  "passed": false
+}
