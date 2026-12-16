@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict'
+import {chromium} from 'playwright-core'
+import {mkdir,readFile,writeFile} from 'node:fs/promises'
+import {createHash} from 'node:crypto'
+
+const out=process.env.OUT||'results/north-widths'
+const body=await readFile(process.env.BUILD||'dist/Abyss.html')
+const url='http://localhost/play'
+const report={sha256:createHash('sha256').update(body).digest('hex'),runs:[],errors:[]}
+await mkdir(out,{recursive:true})
+const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium'})
+try{
+  for(const scale of [100,120]){
+    const page=await browser.newPage({storageState:{cookies:[],origins:[
+      {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale})}]}
+    ]}})
+    page.on('pageerror',e=>report.errors.push(e.message))
+    await page.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
+    await page.goto(url)
+    await page.click('#campaignMenu')
+    await page.click('#home [data-act=campaign]')
+    await page.evaluate(()=>document.fonts.ready.then(()=>true))
+    for(const width of [960,1150,1151,1152,1280,1440,1920]){
+      const height=width===960?600:720
+      await page.setViewportSize({width,height})
+      await page.locator('[data-pick="0"]').press('ArrowRight')
+      await page.keyboard.press('Tab')
+      const state=await page.evaluate(()=>{
+        const panel=document.querySelector('#panel')
+        const map=panel.querySelector('.lineMap')
+        const targets=[...panel.querySelectorAll('button')]
+        const misses=targets.filter(el=>{
+          const r=el.getBoundingClientRect()
+          return !el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+        }).map(el=>el.dataset.act??el.dataset.pick??el.dataset.sector)
+        return {map:[map.clientWidth,map.clientHeight],status:getComputedStyle(map.querySelector('span')).fontSize,
+          scroll:[panel.scrollWidth-panel.clientWidth,panel.scrollHeight-panel.clientHeight],misses,
+          focus:document.activeElement.dataset.sector,ring:document.activeElement.matches(':focus-visible')}
+      })
+      if(width===960||width===1280)await page.screenshot({path:out+'/'+width+'-'+scale+'.jpg',quality:90})
+      report.runs.push({width,height,scale,...state})
+      console.log(width,scale,state.scroll,state.misses)
+      assert.equal(state.focus,'1')
+      assert.ok(state.ring)
+      await page.keyboard.press('Shift+Tab')
+      assert.equal(await page.evaluate(()=>document.activeElement.dataset.pick),'1')
+    }
+    await page.close()
+  }
+  assert.deepEqual(report.errors,[])
+  assert.ok(report.runs.every(s=>s.scroll[0]===0&&!s.misses.length))
+  report.passed=true
+}finally{
+  await writeFile(out+'/report.json',JSON.stringify(report,null,2)+'\n')
+  await browser.close()
+}

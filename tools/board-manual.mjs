@@ -26,7 +26,10 @@ try{
     const second=next(first),third=next(second)
     await a.click('#campaignMenu')
     await a.click('#home [data-act='+action+']')
-    await a.click(action==='campaign'?'[data-sector="0"]':'[data-job="0"]')
+    if(action==='campaign'){
+      await a.click('button[data-pick="0"]')
+      await a.click('button[data-sector="0"]')
+    }else await a.click('[data-job="0"]')
     await a.waitForSelector('#game:visible')
     await a.keyboard.press('Escape')
     await press('saveLoad')

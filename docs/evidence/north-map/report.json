@@ -1,0 +1,302 @@
+{
+  "baseline": false,
+  "sha256": "7247c37208b939ca819dc5e0e7ec3519f2b3270a936258b01ba7aaf184dc80d1",
+  "browser": "156.0.8078.79",
+  "stages": {
+    "board": {
+      "reachable": true,
+      "markers": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pressed": [
+        0
+      ],
+      "sail": [
+        0
+      ],
+      "ring": false,
+      "brief": "PATROL ORDERS Rime Hold station Relief 04:45 ON VICTORY Control 0 → +2 Balance -2 → 0 Blocks the push at Rime. Return without a win · Balance -3 Sail to Rime"
+    },
+    "pointer-0": {
+      "reachable": true,
+      "markers": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pressed": [
+        0
+      ],
+      "sail": [
+        0
+      ],
+      "focus": "0",
+      "ring": false,
+      "brief": "PATROL ORDERS Rime Hold station Relief 04:45 ON VICTORY Control 0 → +2 Balance -2 → 0 Blocks the push at Rime. Return without a win · Balance -3 Sail to Rime"
+    },
+    "pointer-1": {
+      "reachable": true,
+      "markers": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pressed": [
+        1
+      ],
+      "sail": [
+        1
+      ],
+      "focus": "1",
+      "ring": false,
+      "brief": "PATROL ORDERS Sula Cross the gates Relief 05:50 ON VICTORY Control -1 → +1 Balance -2 → -1 Rime still loses one step. Return without a win · Balance -3 Sail to Sula"
+    },
+    "pointer-2": {
+      "reachable": true,
+      "markers": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pressed": [
+        2
+      ],
+      "sail": [
+        2
+      ],
+      "focus": "2",
+      "ring": false,
+      "brief": "PATROL ORDERS Varg Relay watch Relief 06:50 ON VICTORY Control +1 → +2 Balance -2 → -2 Rime still loses one step. Return without a win · Balance -3 Sail to Varg"
+    },
+    "pointer-3": {
+      "reachable": true,
+      "markers": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pressed": [
+        3
+      ],
+      "sail": [
+        3
+      ],
+      "focus": "3",
+      "ring": false,
+      "brief": "PATROL ORDERS Hest Cross the gates Relief 05:50 ON VICTORY Control 0 → +2 Balance -2 → -1 Rime still loses one step. Return without a win · Balance -3 Sail to Hest"
+    },
+    "pointer-4": {
+      "reachable": true,
+      "markers": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pressed": [
+        4
+      ],
+      "sail": [
+        4
+      ],
+      "focus": "4",
+      "ring": false,
+      "brief": "PATROL ORDERS Narvik Relay watch Relief 06:20 ON VICTORY Control -2 → 0 Balance -2 → -1 Rime still loses one step. Return without a win · Balance -3 Sail to Narvik"
+    },
+    "arrow-4": {
+      "reachable": true,
+      "markers": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pressed": [
+        4
+      ],
+      "sail": [
+        4
+      ],
+      "focus": "4",
+      "ring": true,
+      "brief": "PATROL ORDERS Narvik Relay watch Relief 06:20 ON VICTORY Control -2 → 0 Balance -2 → -1 Rime still loses one step. Return without a win · Balance -3 Sail to Narvik"
+    },
+    "arrow-3": {
+      "reachable": true,
+      "markers": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pressed": [
+        3
+      ],
+      "sail": [
+        3
+      ],
+      "focus": "3",
+      "ring": true,
+      "brief": "PATROL ORDERS Hest Cross the gates Relief 05:50 ON VICTORY Control 0 → +2 Balance -2 → -1 Rime still loses one step. Return without a win · Balance -3 Sail to Hest"
+    },
+    "arrow-2": {
+      "reachable": true,
+      "markers": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pressed": [
+        2
+      ],
+      "sail": [
+        2
+      ],
+      "focus": "2",
+      "ring": true,
+      "brief": "PATROL ORDERS Varg Relay watch Relief 06:50 ON VICTORY Control +1 → +2 Balance -2 → -2 Rime still loses one step. Return without a win · Balance -3 Sail to Varg"
+    },
+    "arrow-1": {
+      "reachable": true,
+      "markers": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pressed": [
+        1
+      ],
+      "sail": [
+        1
+      ],
+      "focus": "1",
+      "ring": true,
+      "brief": "PATROL ORDERS Sula Cross the gates Relief 05:50 ON VICTORY Control -1 → +1 Balance -2 → -1 Rime still loses one step. Return without a win · Balance -3 Sail to Sula"
+    },
+    "arrow-0": {
+      "reachable": true,
+      "markers": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pressed": [
+        0
+      ],
+      "sail": [
+        0
+      ],
+      "focus": "0",
+      "ring": true,
+      "brief": "PATROL ORDERS Rime Hold station Relief 04:45 ON VICTORY Control 0 → +2 Balance -2 → 0 Blocks the push at Rime. Return without a win · Balance -3 Sail to Rime"
+    },
+    "arrow-right": {
+      "reachable": true,
+      "markers": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pressed": [
+        1
+      ],
+      "sail": [
+        1
+      ],
+      "focus": "1",
+      "ring": true,
+      "brief": "PATROL ORDERS Sula Cross the gates Relief 05:50 ON VICTORY Control -1 → +1 Balance -2 → -1 Rime still loses one step. Return without a win · Balance -3 Sail to Sula"
+    },
+    "chosen": {
+      "reachable": true,
+      "markers": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pressed": [
+        3
+      ],
+      "sail": [
+        3
+      ],
+      "focus": "3",
+      "ring": false,
+      "brief": "PATROL ORDERS Hest Cross the gates Relief 05:50 ON VICTORY Control 0 → +2 Balance -2 → -1 Rime still loses one step. Return without a win · Balance -3 Sail to Hest"
+    }
+  },
+  "errors": [],
+  "losses": [],
+  "expected": [
+    {
+      "name": "Rime",
+      "duty": "Hold station",
+      "deadline": "04:45",
+      "control": "0 → +2",
+      "balance": "-2 → 0"
+    },
+    {
+      "name": "Sula",
+      "duty": "Cross the gates",
+      "deadline": "05:50",
+      "control": "-1 → +1",
+      "balance": "-2 → -1"
+    },
+    {
+      "name": "Varg",
+      "duty": "Relay watch",
+      "deadline": "06:50",
+      "control": "+1 → +2",
+      "balance": "-2 → -2"
+    },
+    {
+      "name": "Hest",
+      "duty": "Cross the gates",
+      "deadline": "05:50",
+      "control": "0 → +2",
+      "balance": "-2 → -1"
+    },
+    {
+      "name": "Narvik",
+      "duty": "Relay watch",
+      "deadline": "06:20",
+      "control": "-2 → 0",
+      "balance": "-2 → -1"
+    }
+  ],
+  "launch": {
+    "index": 3,
+    "timer": "00:00 / 05:50",
+    "sector": true
+  },
+  "stale": {
+    "focus": "reloadBoard",
+    "home": true
+  },
+  "passed": true
+}

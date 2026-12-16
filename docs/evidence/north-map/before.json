@@ -1,0 +1,71 @@
+{
+  "baseline": true,
+  "sha256": "fde360e35b8578893e9a06bb3ee968ac4166d46f7e29928ccc9bc43e6b38f316",
+  "browser": "156.0.8078.79",
+  "stages": {
+    "board": {
+      "reachable": true,
+      "markers": [],
+      "pressed": [],
+      "sail": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "ring": false
+    }
+  },
+  "errors": [],
+  "losses": [
+    "No separate map selection, 5 immediate launch buttons"
+  ],
+  "expected": [
+    {
+      "name": "Rime",
+      "duty": "Hold station",
+      "deadline": "04:45",
+      "control": "0 → +2",
+      "balance": "-2 → 0"
+    },
+    {
+      "name": "Sula",
+      "duty": "Cross the gates",
+      "deadline": "05:50",
+      "control": "-1 → +1",
+      "balance": "-2 → -1"
+    },
+    {
+      "name": "Varg",
+      "duty": "Relay watch",
+      "deadline": "06:50",
+      "control": "+1 → +2",
+      "balance": "-2 → -2"
+    },
+    {
+      "name": "Hest",
+      "duty": "Cross the gates",
+      "deadline": "05:50",
+      "control": "0 → +2",
+      "balance": "-2 → -1"
+    },
+    {
+      "name": "Narvik",
+      "duty": "Relay watch",
+      "deadline": "06:20",
+      "control": "-2 → 0",
+      "balance": "-2 → -1"
+    }
+  ],
+  "launch": {
+    "index": 3,
+    "timer": "00:00 / 05:50",
+    "sector": true
+  },
+  "stale": {
+    "focus": "reloadBoard",
+    "home": true
+  },
+  "passed": false
+}

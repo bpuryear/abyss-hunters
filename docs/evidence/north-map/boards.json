@@ -1,0 +1,203 @@
+{
+  "baseline": false,
+  "browser": "156.0.8078.79",
+  "sha256": "7247c37208b939ca819dc5e0e7ec3519f2b3270a936258b01ba7aaf184dc80d1",
+  "method": "Offline campaign boards. Mouse then keyboard opening, Escape then Enter on Keep. Separate contexts for stale edits and title re-entry. Compare exact stored values and rendered board text after a second tab refits.",
+  "runs": [
+    {
+      "screen": "northLine",
+      "stages": {
+        "board": {
+          "open": true,
+          "screen": "northLine",
+          "title": "North Line",
+          "labelledby": "panelTitle",
+          "focus": "panelTitle",
+          "focusVisible": false,
+          "hit": true,
+          "named": true
+        },
+        "prompt": {
+          "open": true,
+          "screen": "campaignSeed",
+          "title": "Campaign seed",
+          "labelledby": "panelTitle",
+          "focus": "returnLine",
+          "focusVisible": false,
+          "hit": true,
+          "named": true
+        },
+        "escape": {
+          "open": true,
+          "screen": "northLine",
+          "title": "North Line",
+          "labelledby": "panelTitle",
+          "focus": "newWar",
+          "focusVisible": true,
+          "hit": true,
+          "named": true
+        },
+        "prompt-keyboard": {
+          "open": true,
+          "screen": "campaignSeed",
+          "title": "Campaign seed",
+          "labelledby": "panelTitle",
+          "focus": "returnLine",
+          "focusVisible": true,
+          "hit": true,
+          "named": true
+        },
+        "keep": {
+          "open": true,
+          "screen": "northLine",
+          "title": "North Line",
+          "labelledby": "panelTitle",
+          "focus": "newWar",
+          "focusVisible": true,
+          "hit": true,
+          "named": true
+        },
+        "other-escape": {
+          "newPrimary": "5776aed40516b1e127591383b4e6b1199575a9fc2ecaa65984a630b0b9790613",
+          "newText": "711bf8a3c2a16f8f04042e6f6ef58b3499472e510e956b6bc89eff8a8a572ab6",
+          "cancelFocus": "newWar",
+          "primary": "5776aed40516b1e127591383b4e6b1199575a9fc2ecaa65984a630b0b9790613",
+          "visible": "711bf8a3c2a16f8f04042e6f6ef58b3499472e510e956b6bc89eff8a8a572ab6",
+          "state": "Turn 2/12",
+          "writes": []
+        },
+        "other-keep": {
+          "newPrimary": "5776aed40516b1e127591383b4e6b1199575a9fc2ecaa65984a630b0b9790613",
+          "newText": "711bf8a3c2a16f8f04042e6f6ef58b3499472e510e956b6bc89eff8a8a572ab6",
+          "cancelFocus": "newWar",
+          "primary": "5776aed40516b1e127591383b4e6b1199575a9fc2ecaa65984a630b0b9790613",
+          "visible": "711bf8a3c2a16f8f04042e6f6ef58b3499472e510e956b6bc89eff8a8a572ab6",
+          "state": "Turn 2/12",
+          "writes": []
+        },
+        "other-stale": {
+          "newPrimary": "5776aed40516b1e127591383b4e6b1199575a9fc2ecaa65984a630b0b9790613",
+          "newText": "711bf8a3c2a16f8f04042e6f6ef58b3499472e510e956b6bc89eff8a8a572ab6",
+          "cancelFocus": "newWar",
+          "reload": {
+            "text": "Reload board",
+            "focus": true,
+            "visible": true
+          },
+          "primary": "5776aed40516b1e127591383b4e6b1199575a9fc2ecaa65984a630b0b9790613",
+          "visible": "711bf8a3c2a16f8f04042e6f6ef58b3499472e510e956b6bc89eff8a8a572ab6",
+          "state": "Turn 2/12",
+          "writes": []
+        }
+      },
+      "storageKeys": [
+        [
+          "abyss.line.1",
+          "abyss.single.1",
+          "options"
+        ],
+        []
+      ],
+      "storageHash": "e5c1d61a9b12b48853acb2d429f76be6489e55047a8304370b73f93255b8d2e0"
+    },
+    {
+      "screen": "breakwater",
+      "stages": {
+        "board": {
+          "open": true,
+          "screen": "breakwater",
+          "title": "Breakwater",
+          "labelledby": "panelTitle",
+          "focus": "panelTitle",
+          "focusVisible": false,
+          "hit": true,
+          "named": true
+        },
+        "prompt": {
+          "open": true,
+          "screen": "newOperation",
+          "title": "New operation",
+          "labelledby": "panelTitle",
+          "focus": "theatre",
+          "focusVisible": false,
+          "hit": true,
+          "named": true
+        },
+        "escape": {
+          "open": true,
+          "screen": "breakwater",
+          "title": "Breakwater",
+          "labelledby": "panelTitle",
+          "focus": "resetTheatre",
+          "focusVisible": true,
+          "hit": true,
+          "named": true
+        },
+        "prompt-keyboard": {
+          "open": true,
+          "screen": "newOperation",
+          "title": "New operation",
+          "labelledby": "panelTitle",
+          "focus": "theatre",
+          "focusVisible": true,
+          "hit": true,
+          "named": true
+        },
+        "keep": {
+          "open": true,
+          "screen": "breakwater",
+          "title": "Breakwater",
+          "labelledby": "panelTitle",
+          "focus": "resetTheatre",
+          "focusVisible": true,
+          "hit": true,
+          "named": true
+        },
+        "other-escape": {
+          "newPrimary": "7e354f14d105f6fe1fcc954470aaa655cf06fb02b55068caa772007ec8eb0e04",
+          "newText": "3cee9a730a5521b9bc5bd0ad293877547957c64d1ed6f636b7465d64b3502178",
+          "cancelFocus": "resetTheatre",
+          "primary": "7e354f14d105f6fe1fcc954470aaa655cf06fb02b55068caa772007ec8eb0e04",
+          "visible": "3cee9a730a5521b9bc5bd0ad293877547957c64d1ed6f636b7465d64b3502178",
+          "state": "DAY 2 / 5",
+          "writes": []
+        },
+        "other-keep": {
+          "newPrimary": "7e354f14d105f6fe1fcc954470aaa655cf06fb02b55068caa772007ec8eb0e04",
+          "newText": "3cee9a730a5521b9bc5bd0ad293877547957c64d1ed6f636b7465d64b3502178",
+          "cancelFocus": "resetTheatre",
+          "primary": "7e354f14d105f6fe1fcc954470aaa655cf06fb02b55068caa772007ec8eb0e04",
+          "visible": "3cee9a730a5521b9bc5bd0ad293877547957c64d1ed6f636b7465d64b3502178",
+          "state": "DAY 2 / 5",
+          "writes": []
+        },
+        "other-stale": {
+          "newPrimary": "7e354f14d105f6fe1fcc954470aaa655cf06fb02b55068caa772007ec8eb0e04",
+          "newText": "3cee9a730a5521b9bc5bd0ad293877547957c64d1ed6f636b7465d64b3502178",
+          "cancelFocus": "resetTheatre",
+          "reload": {
+            "text": "Reload board",
+            "focus": true,
+            "visible": true
+          },
+          "primary": "7e354f14d105f6fe1fcc954470aaa655cf06fb02b55068caa772007ec8eb0e04",
+          "visible": "3cee9a730a5521b9bc5bd0ad293877547957c64d1ed6f636b7465d64b3502178",
+          "state": "DAY 2 / 5",
+          "writes": []
+        }
+      },
+      "storageKeys": [
+        [
+          "abyss.breakwater.1",
+          "abyss.single.1",
+          "options"
+        ],
+        []
+      ],
+      "storageHash": "a74590083527e0dec0e96a03b086c92dc45dc4110426e83314c66d068d4280b2"
+    }
+  ],
+  "losses": [],
+  "errors": [],
+  "passed": true
+}
