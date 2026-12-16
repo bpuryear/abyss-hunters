@@ -34,6 +34,8 @@ export function observeScene(game,repaint){
   const review=document.getElementById('panel')
   panels.push(review)
   const hint=game.querySelector('#hint'),desk=game.querySelector('#patrolDesk')
+  const task=game.querySelector('#patrolTaskNow'),timer=game.querySelector('#top .timer')
+  const warning=game.querySelector('#clearance')
   let dirty=true,cached,frame,messageHeight
   function invalidate(){
     dirty=true
@@ -50,6 +52,12 @@ export function observeScene(game,repaint){
   }
   const resize=new ResizeObserver(entries=>{
     for(const entry of entries){
+      // Only the warning consumes these measurements, so neither observed
+      // corner resizes in response to the warning wrapping.
+      if(entry.target===task||entry.target===timer){
+        const width=entry.borderBoxSize?.[0]?.inlineSize??entry.target.getBoundingClientRect().width
+        warning.style.setProperty(entry.target===task?'--task-width':'--timer-width',width+'px')
+      }
       if(entry.target===hint){
         messageHeight=entry.borderBoxSize?.[0]?.blockSize??hint.getBoundingClientRect().height
       }
@@ -59,7 +67,7 @@ export function observeScene(game,repaint){
     }
     invalidate()
   })
-  for(const el of [sea,...panels])resize.observe(el,el===hint?{box:'border-box'}:undefined)
+  for(const el of [sea,...panels])resize.observe(el,el===hint||el===task||el===timer?{box:'border-box'}:undefined)
   // Position can change without a change in size, e.g. a different desk page.
   const changes=new MutationObserver(invalidate)
   changes.observe(game,{attributeFilter:['class']})

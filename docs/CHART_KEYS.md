@@ -122,3 +122,27 @@ OUT=/tmp/contacts-live node tools/roster-focus.mjs --contacts
 ```
 
 The [width sweep](evidence/contact-rows/widths.json) covered 1150, 1151, 1152, 1280, 1440 and 1920 px at 720 px height. Each width ran with 100% text at device scale 1 and 120% at device scale 2. All 60 focused rows passed the width, spacing, overflow, focus and Close checks. This is a Chromium layout test. Native Mac rendering, other aspect ratios and human reading speed remain unverified.
+
+## Inspecting depth without moving the chart
+
+[Before](evidence/profile-keys/before.jpg) · [Forecast focused](evidence/profile-keys/open.jpg) · [One second ahead](evidence/profile-keys/right.jpg) · [After Space on Close](evidence/profile-keys/closed.jpg)
+
+On ff99145, Y opened the depth forecast with focus still on the chart. Home centered the boat and Right panned the map. The cursor stayed at +0:46. An independent keyboard replay also found that Space on either forecast button resumed play. The existing drift check explicitly focused the graph before pressing Home, so it missed the handoff.
+
+Restore the paused 00:18 journal in [the replay](../tools/profile-keys.mjs). Tab from rate to the chart, pan right, press Y, Home and Right. The orange outline follows the graph. Home selects Now and Right selects +0:01. Y returns to the chart. Open Stations → Chart tools → Profile with Enter. Shift+Tab twice and Space track the first hazard. Shift+Tab and Space close the forecast and return to Stations. Escape closes the forecast while focus is inside. Outside it, Escape retains the surrounding view's behavior.
+
+At 960 × 540 with 120% text the task overlapped the warning by 25.6 CSS pixels. The warning now wraps between the measured corners with 12 pixels clear on each side. Independent review caught the [first revision](evidence/profile-keys/first.jpg) covering the scale and a [second revision](evidence/profile-keys/second.jpg) covering the boat. Short charts now place the forecast under the top controls. This can still cover other chart symbols. Close the forecast to see the full chart. Arbitrary panning can also put Sable behind a panel.
+
+[Baseline replay](evidence/profile-keys/before.json) · [Updated replay](evidence/profile-keys/after.json) · [Drift and grounding](evidence/profile-keys/drift.json) · [Chart navigation](evidence/profile-keys/chart.json)
+
+The final run covered 900 × 600, 960 × 540, 1152 × 720 and 1440 × 900 at 120%, plus 1280 × 720 at 100%. All five retained the paused 00:18 clock, 036° / 0 kn / 220 m orders, original journal, chart scale and boat position. The smallest clearance from the open forecast was 30.2 px for Sable's ring and 10 px for the ruler.
+
+The probe reads the drawn scale, Sable's ring and panel geometry. Its gaps are signed distances along the measured axis. A negative gap indicates overlap. The baseline uses direct focus on Close to isolate Space after the initial focus failure. The revised keyboard route reaches both buttons by Shift+Tab. The separate pointer pass clicks Profile and Close. These controlled Linux Chromium tests do not measure native Mac rendering or player reaction time.
+
+```sh
+npm run build && npm run offline
+BUILD=/tmp/before.html OUT=results/profile-old node tools/profile-keys.mjs --baseline
+OUT=results/profile-new node tools/profile-keys.mjs
+OUT=results/profile-drift node tools/drift-status.mjs
+OUT=results/profile-chart node tools/chart-keys.mjs
+```
