@@ -17,10 +17,10 @@ export function waypointPatrol(s){
   return !!b.kelda145||!b.ocean110
 }
 
-// Versions 6–10 have a station assignment and the original waypoint helm.
-// Newer sealed orders use manual controls and pilot bookings lock the route.
+// Versions 6–12 have a station assignment and the original waypoint helm.
+// Newer sealed orders use manual controls and pilot bookings only lock the exit.
 export function waypointControls(s){
   const b=s?.battle
   return waypointPatrol(s)||!!(s?.single&&b?.traffic&&!b.ocean112&&
-    ['relief','recall','sealed','berth','queue'].includes(b.duty?.mode))
+    ['relief','recall','sealed','berth','queue','slot','exchange'].includes(b.duty?.mode))
 }

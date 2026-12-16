@@ -10,3 +10,23 @@
 #slotOffer small{display:block;font-weight:500}
 #slotOffer .tight{color:#913825;font-weight:bold}
 #slotOffer footer{color:#4c5b55;border-top:1px solid #919686;padding:10px 0 15px;font-size:14px}
+
+/* Keep inspection beside the neutral heading, before either binding choice. */
+#panel[open]:has(#slotOffer){
+  display:grid;grid-template-columns:1fr auto;align-items:center;gap:.5rem;
+  width:min(960px,96vw);max-height:96dvh;padding:1rem 1.3rem
+}
+#panel:has(#slotOffer) h2{margin:0;font-size:1.6rem}
+#panel:has(#slotOffer)>button{grid-area:1/2;width:auto;margin:0}
+#panel:has(#slotOffer) :focus-visible{outline:3px solid #81320d;outline-offset:2px}
+#slotOffer{grid-column:1/-1;font-size:1rem;line-height:1.3}
+#slotOffer p{font:inherit;margin:.5em 0}
+#slotOffer footer{padding:.4rem 0 0;font-size:.9rem}
+#slotOffer header,#slotOffer thead{font-size:.82rem}
+@media(max-height:720px){
+  #panel[open]:has(#slotOffer){padding:.65rem 1rem}
+  #panel:has(#slotOffer) h2{font-size:1.34rem}
+  #panel:has(#slotOffer) button{padding:.45rem .75rem;min-height:40px}
+  #slotOffer :is(th,td,header){padding-block:.25rem}
+  #slotOffer p{margin:.32em 0}
+}

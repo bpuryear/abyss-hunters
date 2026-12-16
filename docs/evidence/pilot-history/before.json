@@ -1,0 +1,544 @@
+{
+  "baseline": true,
+  "viewport": {
+    "width": 960,
+    "height": 540
+  },
+  "scale": 120,
+  "sha256": "d98d0e1e894446e13f4bf28bc9b5020bc006549b14289da95fe7f6de634b2ea3",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "duty": "slot",
+      "raw": "[11,1987,59,[[0,\"slot\",0,\"auto\"]],3933293969]",
+      "events": [
+        {
+          "clock": "01:00",
+          "hint": "PAUSED · Choose pilot · Book before resuming"
+        }
+      ],
+      "restore": {
+        "time": "00:59",
+        "paused": true,
+        "shell": false,
+        "task": "",
+        "taskVisible": false,
+        "clockVisible": false,
+        "next": "",
+        "hint": "PAUSED · Battle restored",
+        "objective": "Pilot slots · Choose at 01:00 · East 16:45 or West 20:15",
+        "mode": "Auto · East exit",
+        "helm": [
+          "17",
+          "16",
+          "38"
+        ],
+        "focus": "chart",
+        "ring": true,
+        "focusVisible": true,
+        "dialog": "",
+        "modal": false,
+        "view": "chart"
+      },
+      "offer": {
+        "time": "01:00",
+        "paused": true,
+        "shell": false,
+        "task": "",
+        "taskVisible": false,
+        "clockVisible": false,
+        "next": "",
+        "hint": "PAUSED · Choose pilot · Book before resuming",
+        "objective": "Pilot slots · Choose at 01:00 · East 16:45 or West 20:15",
+        "mode": "Auto · East exit",
+        "helm": [
+          "17",
+          "16",
+          "38"
+        ],
+        "focus": "close",
+        "ring": true,
+        "focusVisible": false,
+        "dialog": "Pilot booking\nPORT CONTROL　 /　01:00\nCLOCK · MIN / SEC\n\nOne pilot per ship. Booking sets direct Auto helm and gives up the other exit.\n\nEXIT\tFINISH BY\tEST. FINISH\tMARGIN\t\nEast exit\nAuto · 16 kn\n\t16:45\t15:58\t47 s spare\tBook East\nWest exit\nAuto · stop\n\t20:15\t20:59*\t44 s late\tBook West\n\nEast　Shore takes your watch. Auto sets 16 kn for immediate departure.\n\nWest　Auto stops Sable. Be within 900 m of the start at 03:00. If Bergen is late, hold until she arrives or shore takes over at 04:00. After relief, set 16 kn manually.\n\nEstimates include the 12 s hold at destination and assume 16 kn, with West restarting at 03:00. * West traffic is unconfirmed and may delay your finish.\nInspect scene · Reopen before resuming",
+        "modal": true,
+        "view": "chart"
+      },
+      "offerInspect": {
+        "time": "01:00",
+        "paused": true,
+        "shell": false,
+        "task": "",
+        "taskVisible": false,
+        "clockVisible": false,
+        "next": "",
+        "hint": "PAUSED · Choose pilot · Book before resuming",
+        "objective": "Pilot slots · Choose at 01:00 · East 16:45 or West 20:15",
+        "mode": "Auto · East exit",
+        "helm": [
+          "17",
+          "16",
+          "38"
+        ],
+        "focus": "chart",
+        "ring": true,
+        "focusVisible": true,
+        "dialog": "",
+        "modal": false,
+        "view": "chart"
+      },
+      "offerReopen": {
+        "time": "01:00",
+        "paused": true,
+        "shell": false,
+        "task": "",
+        "taskVisible": false,
+        "clockVisible": false,
+        "next": "",
+        "hint": "PAUSED · Choose pilot · Book before resuming",
+        "objective": "Pilot slots · Choose at 01:00 · East 16:45 or West 20:15",
+        "mode": "Auto · East exit",
+        "helm": [
+          "17",
+          "16",
+          "38"
+        ],
+        "focus": "close",
+        "ring": true,
+        "focusVisible": false,
+        "dialog": "Pilot booking\nPORT CONTROL　 /　01:00\nCLOCK · MIN / SEC\n\nOne pilot per ship. Booking sets direct Auto helm and gives up the other exit.\n\nEXIT\tFINISH BY\tEST. FINISH\tMARGIN\t\nEast exit\nAuto · 16 kn\n\t16:45\t15:58\t47 s spare\tBook East\nWest exit\nAuto · stop\n\t20:15\t20:59*\t44 s late\tBook West\n\nEast　Shore takes your watch. Auto sets 16 kn for immediate departure.\n\nWest　Auto stops Sable. Be within 900 m of the start at 03:00. If Bergen is late, hold until she arrives or shore takes over at 04:00. After relief, set 16 kn manually.\n\nEstimates include the 12 s hold at destination and assume 16 kn, with West restarting at 03:00. * West traffic is unconfirmed and may delay your finish.\nInspect scene · Reopen before resuming",
+        "modal": true,
+        "view": "chart"
+      },
+      "offerFocus": {
+        "time": "01:00",
+        "paused": true,
+        "shell": false,
+        "task": "",
+        "taskVisible": false,
+        "clockVisible": false,
+        "next": "",
+        "hint": "PAUSED · Choose pilot · Book before resuming",
+        "objective": "Pilot slots · Choose at 01:00 · East 16:45 or West 20:15",
+        "mode": "Auto · East exit",
+        "helm": [
+          "17",
+          "16",
+          "38"
+        ],
+        "focus": "outerSlot",
+        "ring": true,
+        "focusVisible": true,
+        "dialog": "Pilot booking\nPORT CONTROL　 /　01:00\nCLOCK · MIN / SEC\n\nOne pilot per ship. Booking sets direct Auto helm and gives up the other exit.\n\nEXIT\tFINISH BY\tEST. FINISH\tMARGIN\t\nEast exit\nAuto · 16 kn\n\t16:45\t15:58\t47 s spare\tBook East\nWest exit\nAuto · stop\n\t20:15\t20:59*\t44 s late\tBook West\n\nEast　Shore takes your watch. Auto sets 16 kn for immediate departure.\n\nWest　Auto stops Sable. Be within 900 m of the start at 03:00. If Bergen is late, hold until she arrives or shore takes over at 04:00. After relief, set 16 kn manually.\n\nEstimates include the 12 s hold at destination and assume 16 kn, with West restarting at 03:00. * West traffic is unconfirmed and may delay your finish.\nInspect scene · Reopen before resuming",
+        "modal": true,
+        "view": "chart"
+      },
+      "booked": {
+        "time": "01:00",
+        "paused": true,
+        "shell": false,
+        "task": "",
+        "taskVisible": false,
+        "clockVisible": false,
+        "next": "",
+        "hint": "PAUSED · West booked · East forfeited. Stop for Bergen. Finish by 20:15.",
+        "objective": "Bergen 253 m to line · Within 900 m at 03:00 · 470 m from start",
+        "mode": "Auto · West exit",
+        "helm": [
+          "340",
+          "0",
+          "38"
+        ],
+        "focus": "chart",
+        "ring": true,
+        "focusVisible": true,
+        "dialog": "",
+        "modal": false,
+        "view": "chart"
+      },
+      "exterior": {
+        "time": "01:00",
+        "paused": true,
+        "shell": false,
+        "task": "",
+        "taskVisible": false,
+        "clockVisible": false,
+        "next": "",
+        "hint": "PAUSED · West booked · East forfeited. Stop for Bergen. Finish by 20:15.",
+        "objective": "Bergen 253 m to line · Within 900 m at 03:00 · 470 m from start",
+        "mode": "Auto · West exit",
+        "helm": [
+          "340",
+          "0",
+          "38"
+        ],
+        "focus": "external",
+        "ring": true,
+        "focusVisible": true,
+        "dialog": "",
+        "modal": false,
+        "view": "sea"
+      },
+      "chart": {
+        "time": "01:00",
+        "paused": true,
+        "shell": false,
+        "task": "",
+        "taskVisible": false,
+        "clockVisible": false,
+        "next": "",
+        "hint": "PAUSED · West booked · East forfeited. Stop for Bergen. Finish by 20:15.",
+        "objective": "Bergen 253 m to line · Within 900 m at 03:00 · 470 m from start",
+        "mode": "Auto · West exit",
+        "helm": [
+          "340",
+          "0",
+          "38"
+        ],
+        "focus": "chart",
+        "ring": true,
+        "focusVisible": true,
+        "dialog": "",
+        "modal": false,
+        "view": "chart"
+      },
+      "storageUnchanged": true
+    },
+    {
+      "duty": "exchange",
+      "raw": "[12,70019,59,[[0,\"exchange\",0,\"auto\"]],3581666811]",
+      "events": [
+        {
+          "clock": "01:00",
+          "hint": "PAUSED · Choose pilot · Book before resuming"
+        },
+        {
+          "clock": "01:31",
+          "hint": "PAUSED · Bergen reports engine trouble."
+        },
+        {
+          "clock": "02:00",
+          "hint": "PAUSED · Choose pilot · Book before resuming"
+        }
+      ],
+      "restore": {
+        "time": "00:59",
+        "paused": true,
+        "shell": false,
+        "task": "",
+        "taskVisible": false,
+        "clockVisible": false,
+        "next": "",
+        "hint": "PAUSED · Battle restored",
+        "objective": "Pilot slots · Choose at 01:00 · East 16:45 or West 20:15",
+        "mode": "Auto · East exit",
+        "helm": [
+          "17",
+          "16",
+          "38"
+        ],
+        "focus": "chart",
+        "ring": true,
+        "focusVisible": true,
+        "dialog": "",
+        "modal": false,
+        "view": "chart"
+      },
+      "offer": {
+        "time": "01:00",
+        "paused": true,
+        "shell": false,
+        "task": "",
+        "taskVisible": false,
+        "clockVisible": false,
+        "next": "",
+        "hint": "PAUSED · Choose pilot · Book before resuming",
+        "objective": "Pilot slots · Choose at 01:00 · East 16:45 or West 20:15",
+        "mode": "Auto · East exit",
+        "helm": [
+          "17",
+          "16",
+          "38"
+        ],
+        "focus": "close",
+        "ring": true,
+        "focusVisible": false,
+        "dialog": "Pilot booking\nPORT CONTROL　 /　01:00\nCLOCK · MIN / SEC\n\nEast bookings get a schedule update and one chance to switch at 02:00. West bookings are final.\n\nEXIT\tFINISH BY\tEST. FINISH\tMARGIN\t\nEast exit\nAuto · 16 kn\n\t16:45\t16:10\t35 s spare\tBook East\nWest exit\nAuto · stop\n\t20:15\t20:49*\t34 s late\tBook West\n\nEast　Shore takes your watch. Auto sets 16 kn for immediate departure.\n\nWest　Auto stops Sable. Be within 900 m of the start at 03:00. If Bergen is late, hold until she arrives or shore takes over at 04:00. After relief, set 16 kn manually.\n\nEstimates include the 12 s hold at destination and assume 16 kn, with West restarting at 03:00. * West traffic is unconfirmed and may delay your finish.\nInspect scene · Reopen before resuming",
+        "modal": true,
+        "view": "chart"
+      },
+      "offerInspect": {
+        "time": "01:00",
+        "paused": true,
+        "shell": false,
+        "task": "",
+        "taskVisible": false,
+        "clockVisible": false,
+        "next": "",
+        "hint": "PAUSED · Choose pilot · Book before resuming",
+        "objective": "Pilot slots · Choose at 01:00 · East 16:45 or West 20:15",
+        "mode": "Auto · East exit",
+        "helm": [
+          "17",
+          "16",
+          "38"
+        ],
+        "focus": "chart",
+        "ring": true,
+        "focusVisible": true,
+        "dialog": "",
+        "modal": false,
+        "view": "chart"
+      },
+      "offerReopen": {
+        "time": "01:00",
+        "paused": true,
+        "shell": false,
+        "task": "",
+        "taskVisible": false,
+        "clockVisible": false,
+        "next": "",
+        "hint": "PAUSED · Choose pilot · Book before resuming",
+        "objective": "Pilot slots · Choose at 01:00 · East 16:45 or West 20:15",
+        "mode": "Auto · East exit",
+        "helm": [
+          "17",
+          "16",
+          "38"
+        ],
+        "focus": "close",
+        "ring": true,
+        "focusVisible": false,
+        "dialog": "Pilot booking\nPORT CONTROL　 /　01:00\nCLOCK · MIN / SEC\n\nEast bookings get a schedule update and one chance to switch at 02:00. West bookings are final.\n\nEXIT\tFINISH BY\tEST. FINISH\tMARGIN\t\nEast exit\nAuto · 16 kn\n\t16:45\t16:10\t35 s spare\tBook East\nWest exit\nAuto · stop\n\t20:15\t20:49*\t34 s late\tBook West\n\nEast　Shore takes your watch. Auto sets 16 kn for immediate departure.\n\nWest　Auto stops Sable. Be within 900 m of the start at 03:00. If Bergen is late, hold until she arrives or shore takes over at 04:00. After relief, set 16 kn manually.\n\nEstimates include the 12 s hold at destination and assume 16 kn, with West restarting at 03:00. * West traffic is unconfirmed and may delay your finish.\nInspect scene · Reopen before resuming",
+        "modal": true,
+        "view": "chart"
+      },
+      "offerFocus": {
+        "time": "01:00",
+        "paused": true,
+        "shell": false,
+        "task": "",
+        "taskVisible": false,
+        "clockVisible": false,
+        "next": "",
+        "hint": "PAUSED · Choose pilot · Book before resuming",
+        "objective": "Pilot slots · Choose at 01:00 · East 16:45 or West 20:15",
+        "mode": "Auto · East exit",
+        "helm": [
+          "17",
+          "16",
+          "38"
+        ],
+        "focus": "northSlot",
+        "ring": true,
+        "focusVisible": true,
+        "dialog": "Pilot booking\nPORT CONTROL　 /　01:00\nCLOCK · MIN / SEC\n\nEast bookings get a schedule update and one chance to switch at 02:00. West bookings are final.\n\nEXIT\tFINISH BY\tEST. FINISH\tMARGIN\t\nEast exit\nAuto · 16 kn\n\t16:45\t16:10\t35 s spare\tBook East\nWest exit\nAuto · stop\n\t20:15\t20:49*\t34 s late\tBook West\n\nEast　Shore takes your watch. Auto sets 16 kn for immediate departure.\n\nWest　Auto stops Sable. Be within 900 m of the start at 03:00. If Bergen is late, hold until she arrives or shore takes over at 04:00. After relief, set 16 kn manually.\n\nEstimates include the 12 s hold at destination and assume 16 kn, with West restarting at 03:00. * West traffic is unconfirmed and may delay your finish.\nInspect scene · Reopen before resuming",
+        "modal": true,
+        "view": "chart"
+      },
+      "booked": {
+        "time": "01:00",
+        "paused": true,
+        "shell": false,
+        "task": "",
+        "taskVisible": false,
+        "clockVisible": false,
+        "next": "",
+        "hint": "PAUSED · East booked · Shore takes watch. Review at 02:00. Finish by 16:45.",
+        "objective": "Pilot booked · East exit · 7396 m to circle · hold inside for 12 s",
+        "mode": "Auto · East exit",
+        "helm": [
+          "17",
+          "16",
+          "38"
+        ],
+        "focus": "chart",
+        "ring": true,
+        "focusVisible": true,
+        "dialog": "",
+        "modal": false,
+        "view": "chart"
+      },
+      "review": {
+        "time": "02:00",
+        "paused": true,
+        "shell": false,
+        "task": "",
+        "taskVisible": false,
+        "clockVisible": false,
+        "next": "",
+        "hint": "PAUSED · Choose pilot · Book before resuming",
+        "objective": "Pilot booked · East exit · 6902 m to circle · hold inside for 12 s",
+        "mode": "Auto · East exit",
+        "helm": [
+          "17",
+          "16",
+          "38"
+        ],
+        "focus": "close",
+        "ring": true,
+        "focusVisible": false,
+        "dialog": "Revised sailing times\nPORT CONTROL　 /　02:00\nCLOCK · MIN / SEC\n\nPort recalls East pilot · 16:45 → 14:45. Exchange available.\n\nEast is booked. Keep it or switch to West. This choice is final. Shore keeps the watch either way.\n\nEXIT\tFINISH BY\tEST. FINISH\tMARGIN\t\nEast exit\nAuto · 16 kn\n\t14:45\t16:10\t85 s late\tKeep East\nWest exit\nAuto · 16 kn\n\t20:15\t19:02*\t73 s spare\tSwitch to West\n\nBoth choices clear your waypoint and set direct Auto helm at 16 kn. Missing the deadline ends the patrol.\n\nEstimates include the 12 s hold. * Unconfirmed traffic may delay your finish.\nInspect scene · Reopen before resuming",
+        "modal": true,
+        "view": "chart"
+      },
+      "reviewInspect": {
+        "time": "02:00",
+        "paused": true,
+        "shell": false,
+        "task": "",
+        "taskVisible": false,
+        "clockVisible": false,
+        "next": "",
+        "hint": "PAUSED · Choose pilot · Book before resuming",
+        "objective": "Pilot booked · East exit · 6902 m to circle · hold inside for 12 s",
+        "mode": "Auto · East exit",
+        "helm": [
+          "17",
+          "16",
+          "38"
+        ],
+        "focus": "chart",
+        "ring": true,
+        "focusVisible": true,
+        "dialog": "",
+        "modal": false,
+        "view": "chart"
+      },
+      "reviewReopen": {
+        "time": "02:00",
+        "paused": true,
+        "shell": false,
+        "task": "",
+        "taskVisible": false,
+        "clockVisible": false,
+        "next": "",
+        "hint": "PAUSED · Choose pilot · Book before resuming",
+        "objective": "Pilot booked · East exit · 6902 m to circle · hold inside for 12 s",
+        "mode": "Auto · East exit",
+        "helm": [
+          "17",
+          "16",
+          "38"
+        ],
+        "focus": "close",
+        "ring": true,
+        "focusVisible": false,
+        "dialog": "Revised sailing times\nPORT CONTROL　 /　02:00\nCLOCK · MIN / SEC\n\nPort recalls East pilot · 16:45 → 14:45. Exchange available.\n\nEast is booked. Keep it or switch to West. This choice is final. Shore keeps the watch either way.\n\nEXIT\tFINISH BY\tEST. FINISH\tMARGIN\t\nEast exit\nAuto · 16 kn\n\t14:45\t16:10\t85 s late\tKeep East\nWest exit\nAuto · 16 kn\n\t20:15\t19:02*\t73 s spare\tSwitch to West\n\nBoth choices clear your waypoint and set direct Auto helm at 16 kn. Missing the deadline ends the patrol.\n\nEstimates include the 12 s hold. * Unconfirmed traffic may delay your finish.\nInspect scene · Reopen before resuming",
+        "modal": true,
+        "view": "chart"
+      },
+      "reviewFocus": {
+        "time": "02:00",
+        "paused": true,
+        "shell": false,
+        "task": "",
+        "taskVisible": false,
+        "clockVisible": false,
+        "next": "",
+        "hint": "PAUSED · Choose pilot · Book before resuming",
+        "objective": "Pilot booked · East exit · 6902 m to circle · hold inside for 12 s",
+        "mode": "Auto · East exit",
+        "helm": [
+          "17",
+          "16",
+          "38"
+        ],
+        "focus": "outerSlot",
+        "ring": true,
+        "focusVisible": true,
+        "dialog": "Revised sailing times\nPORT CONTROL　 /　02:00\nCLOCK · MIN / SEC\n\nPort recalls East pilot · 16:45 → 14:45. Exchange available.\n\nEast is booked. Keep it or switch to West. This choice is final. Shore keeps the watch either way.\n\nEXIT\tFINISH BY\tEST. FINISH\tMARGIN\t\nEast exit\nAuto · 16 kn\n\t14:45\t16:10\t85 s late\tKeep East\nWest exit\nAuto · 16 kn\n\t20:15\t19:02*\t73 s spare\tSwitch to West\n\nBoth choices clear your waypoint and set direct Auto helm at 16 kn. Missing the deadline ends the patrol.\n\nEstimates include the 12 s hold. * Unconfirmed traffic may delay your finish.\nInspect scene · Reopen before resuming",
+        "modal": true,
+        "view": "chart"
+      },
+      "switched": {
+        "time": "02:00",
+        "paused": true,
+        "shell": false,
+        "task": "",
+        "taskVisible": false,
+        "clockVisible": false,
+        "next": "",
+        "hint": "PAUSED · West booked · Shore retains watch. Auto 16 kn. Finish by 20:15.",
+        "objective": "Pilot booked · West exit · 8307 m to circle · hold inside for 12 s",
+        "mode": "Auto · West exit",
+        "helm": [
+          "338",
+          "16",
+          "38"
+        ],
+        "focus": "chart",
+        "ring": true,
+        "focusVisible": true,
+        "dialog": "",
+        "modal": false,
+        "view": "chart"
+      },
+      "exterior": {
+        "time": "02:00",
+        "paused": true,
+        "shell": false,
+        "task": "",
+        "taskVisible": false,
+        "clockVisible": false,
+        "next": "",
+        "hint": "PAUSED · West booked · Shore retains watch. Auto 16 kn. Finish by 20:15.",
+        "objective": "Pilot booked · West exit · 8307 m to circle · hold inside for 12 s",
+        "mode": "Auto · West exit",
+        "helm": [
+          "338",
+          "16",
+          "38"
+        ],
+        "focus": "external",
+        "ring": true,
+        "focusVisible": true,
+        "dialog": "",
+        "modal": false,
+        "view": "sea"
+      },
+      "chart": {
+        "time": "02:00",
+        "paused": true,
+        "shell": false,
+        "task": "",
+        "taskVisible": false,
+        "clockVisible": false,
+        "next": "",
+        "hint": "PAUSED · West booked · Shore retains watch. Auto 16 kn. Finish by 20:15.",
+        "objective": "Pilot booked · West exit · 8307 m to circle · hold inside for 12 s",
+        "mode": "Auto · West exit",
+        "helm": [
+          "338",
+          "16",
+          "38"
+        ],
+        "focus": "chart",
+        "ring": true,
+        "focusVisible": true,
+        "dialog": "",
+        "modal": false,
+        "view": "chart"
+      },
+      "storageUnchanged": true
+    }
+  ],
+  "errors": [],
+  "losses": [
+    "slot restore task or clock missing or clipped",
+    "slot offer opening focus clipped",
+    "slot offerInspect task or clock missing or clipped",
+    "slot booked task or clock missing or clipped",
+    "slot exterior task or clock missing or clipped",
+    "slot chart task or clock missing or clipped",
+    "exchange restore task or clock missing or clipped",
+    "exchange offer opening focus clipped",
+    "exchange offerInspect task or clock missing or clipped",
+    "exchange booked task or clock missing or clipped",
+    "exchange review opening focus clipped",
+    "exchange reviewInspect task or clock missing or clipped",
+    "exchange switched task or clock missing or clipped",
+    "exchange exterior task or clock missing or clipped",
+    "exchange chart task or clock missing or clipped"
+  ],
+  "passed": false
+}

@@ -960,7 +960,9 @@ function show(title,html,back='Close',paper=false,screen='message'){
   }
   // Opening orders must never confirm a binding decision.
   const passage=panel.querySelector('#passageReview')
-  const heading=(passage||patrolOrders||screen==='battleOrders'&&s?.battle?.kelda145)&&$('panelTitle')
+  const slots=panel.querySelector('#slotOffer')
+  if(slots)slots.before(panel.lastElementChild)
+  const heading=(passage||slots||patrolOrders||screen==='battleOrders'&&s?.battle?.kelda145)&&$('panelTitle')
   if(heading){
     heading.tabIndex=-1
     heading.autofocus=true
@@ -2358,14 +2360,14 @@ function offerPilot(){
   paused=true
   acc=0
   stopReason='Choose pilot · Book before resuming'
-  show(s.time===120?'Revised sailing times':'Pilot booking',offerMarkup(s),'Inspect scene · Reopen before resuming',true)
-  panel.querySelector('[data-act=close]').focus({preventScroll:true})
+  show(s.time===120?'Revised sailing times':'Pilot booking',offerMarkup(s),'Inspect scene · Esc',true)
 }
 function acceptPilot(key){
   if(!bookingDue(s)||!order(s,key))return
   plotting=false
   stopReason=s.battle.report
   panel.close()
+  if(document.activeElement===act('changeLane')&&!$('patrolDesk').hidden)$('deskClose').focus()
   refresh()
 }
 const actions={
@@ -2955,7 +2957,10 @@ const actions={
     }
   },
   switchLane:()=>{
-    if(bookingDue(s))return offerPilot()
+    if(isPilot(s.battle?.duty)){
+      if(bookingDue(s))offerPilot()
+      return
+    }
     if(s.repairing&&exitOffer(s)){
       showPage('portWaits',`<section id="passageReview">
         <div class="routeReadings">

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {commandWatch} from './command-watch.js'
 import {manualOrders,waypointPatrol,waypointControls} from './helm-action.js'
 import {startEncounter} from './planner.js'
-import {crewDrill,decodeBattle,encodeBattle,pilotDrill} from './single-check.js'
+import {crewDrill,decodeBattle,encodeBattle,pilotDrill,record} from './single-check.js'
 import {forecast,order,step} from './sim.js'
 import {patrolTask} from './patrol-task.js'
 
@@ -285,6 +285,59 @@ test('archived dispatches keep route controls and reveal the ring order only at 
     assert.equal(end.task,'Return via West exit')
     assert.match(end.deadline,/12 s hold · Patrol ends 22:00/)
   }
-  for(const mode of ['slot','exchange','ocean112','ocean207-2'])
+  for(const mode of ['ocean112','ocean207-2'])
     assert.equal(waypointControls(startEncounter(0,false,0,true,mode)),false,mode)
+})
+
+test('pilot journals restore pending choices, locked exits and revised times',()=>{
+  for(const [mode,seed,first,revision] of [
+    ['slot',1987,'outerSlot'],['slot',1,'northSlot'],['exchange',159,'outerSlot'],
+    ['exchange',70019,'northSlot','outerSlot'],['exchange',70019,'northSlot','northSlot'],
+    ['exchange',70018,'northSlot','outerSlot'],['exchange',70018,'northSlot','northSlot']
+  ]){
+    const s=startEncounter(seed,false,0,true,mode,'auto')
+    const inputs=[[0,mode,0,'auto']]
+    function view(time,choice){
+      while(!s.result&&s.time<time)step(s)
+      assert.equal(s.time,time)
+      if(choice){
+        assert.equal(order(s,choice),true)
+        record(inputs,s,choice)
+      }
+      const raw=encodeBattle(s,inputs)
+      assert.equal(JSON.parse(raw)[0],mode==='slot'?11:12)
+      const {state}=decodeBattle(raw)
+      assert.ok(waypointControls(state))
+      const read=boat=>patrolTask(boat,'',null,forecast(boat))
+      assert.deepEqual(read(state),read(s))
+      return read(state)
+    }
+    assert.match(view(59).deadline,/01:00/)
+    const pending=view(60)
+    assert.match(pending.deadline,/Book East or West/)
+    assert.doesNotMatch(pending.orders,/Booked|Selected/)
+    const booked=view(60,first)
+    if(first==='outerSlot'){
+      assert.equal(s.targetSpeed,0)
+      assert.match(booked.task,/Within 900/)
+      assert.match(booked.orders,/Booked · West exit · By 20:15/)
+      assert.doesNotMatch(booked.orders,/East exit/)
+      const released=view(seed===159?240:180)
+      assert.match(released.task,/Return via West/)
+      assert.equal(released.next,'Set speed to depart')
+    }else{
+      assert.match(booked.task,/Return via East/)
+      assert.doesNotMatch(booked.orders,/West exit/)
+      if(!revision)continue
+      assert.match(view(119).next,/02:00/)
+      const review=view(120)
+      assert.match(review.task,/Review East/)
+      assert.match(review.orders,seed===70019?/14:45/:/18:15/)
+      const final=view(120,revision)
+      assert.equal(s.targetSpeed,16)
+      assert.match(final.task,revision==='northSlot'?/Return via East/:/Return via West/)
+      assert.doesNotMatch(final.orders,revision==='northSlot'?/West exit/:/East exit/)
+      assert.doesNotMatch(final.next,/review|depart/i)
+    }
+  }
 })

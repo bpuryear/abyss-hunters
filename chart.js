@@ -3,7 +3,7 @@ import {passLabel} from './chart-measure.js'
 import {manualOrders,waypointControls} from './helm-action.js'
 import {exitDistance} from './arrival-status.js'
 import {unlocked} from './withdrawal.js'
-import {isPilot} from './permit104.js'
+import {bookingDue,isPilot} from './permit104.js'
 import {recalled} from './patrol-duty.js'
 import {activity} from './civilian-report.js'
 import {escortAt} from './crossing.js'
@@ -350,9 +350,11 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
       }else if(follow==='duty'&&reliefShip&&fit>0){
         // Keep the station and the distant handover in one fixed frame.
         // Use the public lane origin so the view does not drift with Bergen.
+        // Leave the boat clear of the lower booking receipt on short charts.
+        const receipt=isPilot(duty)&&canvas.closest?.('.patrolShell:not(.exterior)')?Math.min(150,h*.3):0
         const frame=pairFrame({x:duty.x+900,y:duty.y-900},
-          {x:s.battle.convoy.west-900,y:duty.line+500},w,h)
-        focus={x:frame.x,y:frame.y}
+          {x:s.battle.convoy.west-900,y:duty.line+500},w,h-receipt)
+        focus={x:frame.x,y:frame.y-receipt/6/frame.scale}
         scale=frame.scale
         zoom=scale*.32/fit
       }else if(paired&&fit>0){
@@ -790,6 +792,11 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     function closure(outer){
       const text=outer?outerClosure:northClosure
       const lane=outer?'alternate':'main'
+      const pilot=s.battle?.duty
+      if(isPilot(pilot)&&pilot.permit&&!savedChart){
+        if(!!outer!==(pilot.permit==='outer'))return bookingDue(s)?' · OPTION':' · NO PERMIT'
+        return ' · BOOKED'+(text===' · CLEAR NOW'?'':text)
+      }
       if(savedChart||s.battle?.reports166){
         const marker=!savedChart&&!canvas.closest?.('.patrolShell')&&s.battle?.exitBooking?.lane===lane?' · BOOKED':''
         return marker+(text===' · CLEAR NOW'?'':text)

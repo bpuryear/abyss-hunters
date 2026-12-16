@@ -1,6 +1,7 @@
 import {watchStart,watchEnd,bookingEnd,bookingIssue,watchIssue,closing} from './cargo.js'
 import {arrivalStatus} from './arrival-status.js'
 import {sealedHelm,waypointControls} from './helm-action.js'
+import {bookingDue,isPilot} from './permit104.js'
 import {dutyText,recalled} from './patrol-duty.js'
 import {clock} from './operations.js'
 import {roster} from './breakwater.js'
@@ -71,10 +72,14 @@ export function patrolTask(s,objective='',command,projection){
   const assignment=active?due('Assignment',b.assignmentDue,s.time):''
   let task=objective.split('\n')[0]||roster[b.index]?.task||s.goal.name
   const sealed=sealedHelm(s),waypoints=waypointControls(s)
-  const dispatch=waypoints&&b.duty&&!open?dispatchTask(s):null
+  const pilot=isPilot(b.duty)?b.duty:null
+  const choosing=pilot&&(!pilot.permit||bookingDue(s))
+  const review=pilot?.mode==='exchange'&&pilot.permit==='north'&&!pilot.confirmed
+  const dispatch=waypoints&&b.duty&&!open&&!choosing?dispatchTask(s):null
   const station=sealed&&(command?.station||b.duty.boarding==='waiting')
   const convoy=b.kelda145&&!open?convoyTask(s):null
-  if(dispatch)task=dispatch.task
+  if(choosing)task=review?'Review East booking':'Choose a pilot'
+  else if(dispatch)task=dispatch.task
   else if(convoy)task=convoy.task
   else if(sealed&&(!open||station))task=command?.title??'Orders at 01:00'
   else if(b.reports166||sealed||waypoints){
@@ -85,7 +90,8 @@ export function patrolTask(s,objective='',command,projection){
     if(hold)task='Hold '+s.goal.name+' · '+hold+'/'+s.goal.hold+' s'
   }
   const detail=convoy?.detail||((sealed||waypoints)&&open&&!hold&&!booking?s.goal.hold+' s hold':'')
-  const deadline=dispatch?.deadline||join([station?command?.text:detail,active&&b.assignmentDue<s.deadline?assignment:
+  const decision=choosing?(s.time<60?'East or West at 01:00':'Orders · '+(review?'Keep East or switch West':'Book East or West')):''
+  const deadline=decision||dispatch?.deadline||join([station?command?.text:detail,active&&b.assignmentDue<s.deadline?assignment:
     expired&&left>60&&!short?'Optional return · '+s.goal.name:due('Patrol',s.deadline,s.time),booking])
 
   const work=[]
@@ -111,16 +117,21 @@ export function patrolTask(s,objective='',command,projection){
     expired&&'Assignment expired · Patrol continues'
   ].filter(Boolean)
   const offer=exitOffer(s)
-  const routes=lanes?[selected,selected==='main'?'alternate':'main'].map(key=>
-    join([key===selected?'Selected':'Alternate',lanes[key].title,key===reserved&&'Booked',
+  const showBoth=!pilot||choosing
+  const exits=showBoth?[selected,selected==='main'?'alternate':'main']:[selected]
+  const routes=lanes?exits.map(key=>
+    join([pilot?(key===selected&&pilot.permit?'Booked':''):key===selected?'Selected':'Alternate',
+      lanes[key].title,pilot&&'By '+clock(key==='main'?pilot.northClose:pilot.outerClose),key===reserved&&'Booked',
       'Hold '+t[key].hold+' s',lanes[key].text])):[]
   work.sort((a,b)=>a.seconds-b.seconds)
   const leg=waypoints&&projection?join([b.waypoint&&(b.waypoint.stop?'Brake at W1':'Via W1'),
-    s.goal.name,arrivalStatus(s,projection,inside(s),false)]):''
+    !pilot&&s.goal.name,arrivalStatus(s,projection,inside(s),false)]):''
   // The drill's return hold is already listed alongside the selected exit.
   const drill=waypoints&&!b.kelda145
+  const summary=choosing?join([task,decision]):dispatch?join([dutyText(s),leg]):
+    drill?join([task,leg]):[objective||task,leg].filter(Boolean).join('\n')
   const orders=[
-    dispatch?join([dutyText(s),leg]):drill?join([task,leg]):[objective||task,leg].filter(Boolean).join('\n'),
+    summary,
     command&&join([command.title,command.text]),
     join([assignment,patrol]), drill?join(restrictions):restrictions.join('\n'),
     ...routes, offer&&'Booking closes '+clock(offer.until),
@@ -130,6 +141,8 @@ export function patrolTask(s,objective='',command,projection){
   ].filter(Boolean).join('\n')
   const forecast=sealed&&!station?command?.text:''
   const held=waypoints&&b.bluewater&&!b.civilianCrossing&&support?.blocked&&workrooms[i]+' · Water hold'
-  const next=dispatch?.next||convoy?.offer||work[0]?.text||held||forecast||(dispatch?'':leg)
+  const pilotNext=choosing?'':review?'East review at 02:00':
+    pilot&&open&&!s.targetSpeed&&!hold&&!inside(s)&&!s.repairing?'Set speed to depart':''
+  const next=pilotNext||dispatch?.next||convoy?.offer||work[0]?.text||held||forecast||(dispatch||choosing?'':leg)
   return {task,deadline,next,exception:join(restrictions.slice(0,2))||convoy?.waiting||'',orders}
 }

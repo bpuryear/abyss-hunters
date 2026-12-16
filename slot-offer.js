@@ -40,10 +40,10 @@ export function offerMarkup(s){
   </section>`
   return `<section id="slotOffer">
     <header>PORT CONTROL　 /　01:00 <span>Clock · min / sec</span></header>
-    <p>${d.mode==='exchange'?'East bookings get a schedule update and one chance to switch at 02:00. West bookings are final.':'One pilot per ship. Booking sets direct Auto helm and gives up the other exit.'}</p>
+    <p>${d.mode==='exchange'?'Booking clears W1 and sets direct Auto helm. East may switch at 02:00. West is final.':'Booking clears W1, sets direct Auto helm and locks your exit.'}</p>
     ${table}
-    <p><b>East</b>　Shore takes your watch. Auto sets 16 kn for immediate departure.</p>
-    <p><b>West</b>　Auto stops Sable. Be within 900 m of the start at 03:00. If Bergen is late, hold until she arrives or shore takes over at 04:00. <strong>After relief, set 16 kn manually.</strong></p>
-    <footer>Estimates include the ${s.goal.hold} s hold at destination and assume 16 kn, with West restarting at 03:00. * West traffic is unconfirmed and may delay your finish.</footer>
+    <p><b>East</b>　Shore takes the watch. Depart now at 16 kn.</p>
+    <p><b>West</b>　Stop within 900 m of the start at 03:00. If Bergen is late, stay until arrival or shore relief at 04:00. <strong>After relief, set 16 kn manually.</strong></p>
+    <footer>Estimates include the ${s.goal.hold} s hold and assume 16 kn with West restarting at 03:00. * Unconfirmed traffic may delay arrival.</footer>
   </section>`
 }
