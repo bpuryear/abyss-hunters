@@ -45,7 +45,7 @@ for(const unit of navalRegister){
     const pin=JSON.parse(readFileSync(join(process.argv[2],unit.model+'.rig.json'),'utf8'))
     assert.equal(pin.length,4)
     assert(pin.every(Number.isFinite)&&pin[1]>0&&pin[3]>0)
-    const top=new Vector3(...pin)
+    const top=new Vector3(...pin),pt=new Vector3()
     let gap=Infinity
     for(let i=0;i<p.count;i++){
       pt.fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld)

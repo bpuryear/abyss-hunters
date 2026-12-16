@@ -1,0 +1,173 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "software": true,
+  "results": [
+    {
+      "file": "before.html",
+      "bytes": 28051347,
+      "browser": "156.0.8078.79",
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "menuMs": 1349,
+      "medianSwitchHelmMs": 244,
+      "patrols": [
+        {
+          "id": "sacramento",
+          "helmMs": 2201,
+          "heapMiB": 31.36,
+          "backingMiB": 43.37,
+          "navigationToHelmMs": 5482
+        },
+        {
+          "id": "rover",
+          "helmMs": 234,
+          "heapMiB": 31.87,
+          "backingMiB": 44.29
+        },
+        {
+          "id": "olna",
+          "helmMs": 197,
+          "heapMiB": 32.33,
+          "backingMiB": 45.61
+        },
+        {
+          "id": "algol",
+          "helmMs": 183,
+          "heapMiB": 32.54,
+          "backingMiB": 46.67
+        },
+        {
+          "id": "wichita",
+          "helmMs": 374,
+          "heapMiB": 32.69,
+          "backingMiB": 48.03
+        },
+        {
+          "id": "mars",
+          "helmMs": 273,
+          "heapMiB": 32.77,
+          "backingMiB": 48.87
+        },
+        {
+          "id": "rover",
+          "helmMs": 255,
+          "heapMiB": 32.81,
+          "backingMiB": 48.87
+        },
+        {
+          "id": "olna",
+          "helmMs": 248,
+          "heapMiB": 32.92,
+          "backingMiB": 48.87
+        },
+        {
+          "id": "algol",
+          "helmMs": 209,
+          "heapMiB": 33.1,
+          "backingMiB": 48.87
+        },
+        {
+          "id": "wichita",
+          "helmMs": 240,
+          "heapMiB": 33.14,
+          "backingMiB": 48.87
+        },
+        {
+          "id": "mars",
+          "helmMs": 280,
+          "heapMiB": 33.17,
+          "backingMiB": 48.87
+        }
+      ]
+    },
+    {
+      "file": "after.html",
+      "bytes": 18935876,
+      "browser": "156.0.8078.79",
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "menuMs": 1774,
+      "medianSwitchHelmMs": 233,
+      "patrols": [
+        {
+          "id": "sacramento",
+          "helmMs": 2302,
+          "heapMiB": 22.67,
+          "backingMiB": 34.68,
+          "navigationToHelmMs": 5987
+        },
+        {
+          "id": "rover",
+          "helmMs": 268,
+          "heapMiB": 23.19,
+          "backingMiB": 35.6
+        },
+        {
+          "id": "olna",
+          "helmMs": 215,
+          "heapMiB": 23.65,
+          "backingMiB": 36.92
+        },
+        {
+          "id": "algol",
+          "helmMs": 281,
+          "heapMiB": 23.85,
+          "backingMiB": 37.98
+        },
+        {
+          "id": "wichita",
+          "helmMs": 260,
+          "heapMiB": 24,
+          "backingMiB": 39.34
+        },
+        {
+          "id": "mars",
+          "helmMs": 264,
+          "heapMiB": 24.1,
+          "backingMiB": 40.18
+        },
+        {
+          "id": "rover",
+          "helmMs": 219,
+          "heapMiB": 24.14,
+          "backingMiB": 40.18
+        },
+        {
+          "id": "olna",
+          "helmMs": 202,
+          "heapMiB": 24.24,
+          "backingMiB": 40.18
+        },
+        {
+          "id": "algol",
+          "helmMs": 199,
+          "heapMiB": 24.43,
+          "backingMiB": 40.18
+        },
+        {
+          "id": "wichita",
+          "helmMs": 222,
+          "heapMiB": 24.47,
+          "backingMiB": 40.18
+        },
+        {
+          "id": "mars",
+          "helmMs": 244,
+          "heapMiB": 24.49,
+          "backingMiB": 40.18
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "file": "after.html",
+      "menuDeltaMs": 425,
+      "navigationToHelmDeltaMs": 505,
+      "medianSwitchHelmDeltaMs": -11,
+      "finalHeapDeltaMiB": -8.68,
+      "finalBackingDeltaMiB": -8.69
+    }
+  ]
+}

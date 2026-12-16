@@ -1,0 +1,3 @@
+{"id":"hamburg","tag":"near","frame":5,"geometry":975,"length":133.77528381347656,"deckTriangles":1960,"distance":477.77692791754896,"start":0,"count":69552,"total":69552}
+{"id":"hamburg","tag":"far","frame":6,"geometry":975,"length":133.77528381347656,"deckTriangles":192,"distance":877.101505103547,"start":0,"count":36366,"total":69552}
+{"id":"hamburg","tag":"return","frame":7,"geometry":975,"length":133.77528381347656,"deckTriangles":1960,"distance":477.77692791754896,"start":0,"count":69552,"total":69552}
