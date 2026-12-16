@@ -39,7 +39,8 @@ export function campaignHint({career,loss,ended,inPort,replay}){
   // with the assignment so the route warning never hides what is aboard.
   const {pickup}=state.battle.career
   const resolved=pickup&&(pickup.at!=null||state.time>=pickup.due)
-  if(resolved)summary[2]=pickup.maxSpeed?(pickup.at?'Weather recorder aboard':'Recorder signal lost'):(career.mission==='explore'?pickup.cargo:status)+(pickup.at!=null?' aboard':' · Transfer missed')
+  if(state.battle.career.suppliesAt)summary[2]='Recorder + supplies aboard'
+  else if(resolved)summary[2]=pickup.maxSpeed?(pickup.at?'Weather recorder aboard':'Recorder signal lost'):(career.mission==='explore'?pickup.cargo:status)+(pickup.at!=null?' aboard':' · Transfer missed')
   if(task===state.goal.name+' closed')watch.push('Closed')
   else if(task.startsWith(status+' · '))summary[2]=task
   else if(!resolved&&task!==status)watch.push(task)
@@ -190,6 +191,7 @@ export function captainFlow(show,launch,button,home){
     const delivery=second&&(second.volunteeredAt?
       (second.reportedAt?'Free patrol assist · Weather report sent to Morrow.':'Free patrol · No weather report sent.'):
       captain.mission==='survey'?(second.reportedAt?'Weather report sent to Morrow.':'No weather report sent.'):
+      second.suppliesAt?'Weather recorder and pier supplies delivered.':
       captain.mission==='recovery'?(second.collectedAt?'Weather recorder delivered.':'Returned without the weather recorder.'):
       second.collectedAt?(captain.mission==='explore'?'Island mail':assignment(captain))+' delivered.':captain.mission==='explore'?(captain.events.includes(lindenSecond)?'Linden Roads':'West Sound')+' patrol complete.':'Returned without cargo.')
     const storm=first.time>=1200||second?'18 June · 06:20 UTC · Storm closed North Haven through Thursday.':'Storm forecast for North Haven at 06:20 UTC.'

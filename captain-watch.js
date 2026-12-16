@@ -1,4 +1,4 @@
-import {mailSite,canTakeMail,reliefResponder,patrolArea,diversionAt,reopenAt,morningTime,ceasefireAt,canVolunteer,surveyWindowOpen,volunteerFrom,eastReserved,surveySeconds,morrowSchedule,westReserved,westEnd} from './captain-calendar.js'
+import {optionalSupplies,canTakeSupplies,mailSite,canTakeMail,reliefResponder,patrolArea,diversionAt,reopenAt,morningTime,ceasefireAt,canVolunteer,surveyWindowOpen,volunteerFrom,eastReserved,surveySeconds,morrowSchedule,westReserved,westEnd} from './captain-calendar.js'
 import {clock} from './operations.js'
 
 // A captain can help on a free patrol. The responder depends on who
@@ -81,6 +81,13 @@ export function careerTask(s){
         deadline:'Within 500 m · ≤4 kn · '+clock(due-s.time)+' left'}
     }
     const p=c.pickup
+    if(c.suppliesAt)return {task:'Recorder + supplies aboard',deadline:'Return via '+s.goal.name+' · '+s.goal.hold+' s'}
+    const pier=optionalSupplies(s)
+    if(pier){
+      const near=canTakeSupplies(s),meters=Math.ceil(Math.hypot(s.x-pier.x,s.y-pier.y))
+      return {task:'Weather recorder aboard',pierOffer:near?'In range':meters+' m away',
+        deadline:near?'Pier in range · By 06:20 UTC':'Optional pier · '+meters+' m'}
+    }
     if(p?.maxSpeed&&!p.at&&s.time<p.due){
       const d=Math.ceil(Math.hypot(s.x-p.x,s.y-p.y))
       return {task:d>p.radius?'Recorder · '+d+' m':'Slow to '+p.maxSpeed+' kn or less',

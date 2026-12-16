@@ -658,3 +658,19 @@ An independent Astra implementation compared both starts in the simulation, incl
 A reader initially mistook the West Pier line for the active course. A second reader identified the two orders and unchanged mission after the arrow was added, but still found the dashed line ambiguous. The final pass labels the existing course “Current”. Compare [036°](evidence/departure-course/current.jpg) and [334°](evidence/departure-course/pier.jpg). Human discovery remains open.
 
 Run `node --test captain-course.test.js` for the simulation. After `npm run build && npm run offline`, run `OUT=/tmp/current node tools/captain-estimates.mjs` and `OUT=/tmp/planned node tools/captain-estimates.mjs --course`. The [current](evidence/departure-course/current.json) and [planned](evidence/departure-course/planned.json) offline runs check preview, launch and reload with keyboard at 1440×900 (120%) and pointer at 1920×1080 (100%).
+
+### West Pier follow-up at sea
+
+[#223](https://github.com/bpuryear/abyss-hunters/issues/223) · #5 · #6 · #9. On Reid’s outer route, Lark covered Morrow on the first morning. On the second morning both West Pier supplies and the storm recorder needed transport. Taking the recovery assignment now leaves the pier available as a voluntary follow-up once the recorder is aboard. The captain can go straight home, stop for supplies, or stay at sea. The recovery still counts as one assignment. A second cargo changes the port report, timeline and final news. It grants no second assignment or free patrol credit.
+
+| Reid’s watch on 19 June | Result |
+| --- | --- |
+| 06:09:50 UTC | Recorder recovered after slowing manually. |
+| 06:10:08 UTC | [West Pier 523 m away](evidence/recovery-followup/approach.jpg). The transfer is unavailable outside 400 m. |
+| 06:12:48 UTC | [In range](evidence/recovery-followup/offer.jpg). Take supplies or close Orders. |
+| 06:20:01 UTC | The pier window has passed. A skipped transfer remains uncollected. |
+| 06:31:08 UTC | Return with the recorder alone or [deliver both](evidence/recovery-followup/return.jpg). |
+
+The two browser branches follow the same route past West Pier to isolate the effect of accepting. Equal return times do not measure the cost of a detour. A separate simulation stays at sea through the ceasefire and receives no delivery credit. Older Reid reports retain their original single pickup. An independent Astra reader noted that enlarged symbols can overlap outside transfer range. Orders now names the distance or says “In range”. The symbols can still overlap.
+
+Run `node --test captain-followup*.test.js` for the pickup limits, duplicated input, save validation, chronology and credit. Run `npm run build && npm run offline && OUT=/tmp/pier node tools/recovery-followup.mjs` for the [controlled-clock browser runs](evidence/recovery-followup/report.json) at 1440×900 (120%) and 1920×1080 (100%). Each run saves and reloads before and after the decision.

@@ -101,7 +101,11 @@ function secondPatrol(career,entry,interactive=true){
     outcome=(career.events.includes(lindenSecond)?'Linden Roads':'West Sound')+' · No pickup assigned.'
   }else if(mission==='recovery'){
     if(collected!=null){
-      outcome=stamp(collected)+' · Weather recorder aboard. '+(returned?'Delivered to Faslane on return.':'Still aboard at ceasefire. No delivery credited.')
+      const {suppliesAt}=secondReport??ending
+      outcome=stamp(collected)+' · Weather recorder aboard. '
+      if(suppliesAt!=null)outcome+=stamp(suppliesAt)+' · West Pier supplies aboard. '+
+        (returned?'Both delivered to Faslane. One assignment credited.':'Both still aboard at ceasefire. No delivery credited.')
+      else outcome+=returned?'Delivered to Faslane on return.':'Still aboard at ceasefire. No delivery credited.'
     }else if(missedPickup(career)){
       event='deadline'
       outcome=stamp(pickupDue(mission))+' · Recorder signal lost. Sable missed the recovery.'

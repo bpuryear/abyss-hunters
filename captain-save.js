@@ -75,14 +75,18 @@ function lateReturn(first,waiting=false,ended=false){
   return saved
 }
 function patrolOutcome(c){
+  if(c.suppliesAt!=null)return {collectedAt:c.pickup.at,suppliesAt:c.suppliesAt}
   if(!c.survey)return {collectedAt:c.pickup?.at??null}
   const {at,volunteeredAt}=c.survey
   return volunteeredAt==null?{reportedAt:at??null}:{volunteeredAt,reportedAt:at??null}
 }
 function validOutcome({mission,events},time,result,scheduled){
-  const {collectedAt,reportedAt,volunteeredAt}=result
+  const {collectedAt,reportedAt,volunteeredAt,suppliesAt}=result
+  const followup=suppliesAt!==undefined
+  if(followup&&(mission!=='recovery'||!returnTime(collectedAt)||!returnTime(suppliesAt)||
+    suppliesAt<collectedAt||suppliesAt>Math.min(time,pickupDue('replacement'))))return false
   const voluntary=volunteeredAt!==undefined
-  if(Object.keys(result).length!==(voluntary?3:2))return false
+  if(Object.keys(result).length!==(voluntary||followup?3:2))return false
   if(voluntary&&(!scheduled||mission!=='explore'||!Number.isInteger(volunteeredAt)||
     volunteeredAt<volunteerFrom||volunteeredAt>Math.min(time,volunteerUntil)))return false
   if(mission==='survey'||voluntary)return reportedAt===null||Number.isInteger(reportedAt)&&
@@ -142,7 +146,7 @@ function validCareer(c){
         if(location!==(second?'port':'sea')||
            !validOutcome(canonical,ceasefireAt,c.ending,scheduled))return false
         if(second&&(second.time>=ceasefireAt||collectedAt!==second.collectedAt||c.ending.reportedAt!==second.reportedAt||
-          c.ending.volunteeredAt!==second.volunteeredAt))return false
+          c.ending.suppliesAt!==second.suppliesAt||c.ending.volunteeredAt!==second.volunteeredAt))return false
         canonical.ending=c.ending
         canonical.events.push(...endingEvents)
       }

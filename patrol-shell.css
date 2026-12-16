@@ -269,7 +269,7 @@
   & #stage .hintDetail{display:none}
 }
 
-#game #patrolDesk #orderDetails :is([data-act=volunteerSurvey],[data-act=takeMail]){
+#game #patrolDesk #orderDetails :is([data-act=volunteerSurvey],[data-act=takeMail],[data-act=takeSupplies]){
   display:block;width:100%;margin-top:.6rem;color:var(--hot);border-color:currentColor
 }
 

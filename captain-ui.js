@@ -283,7 +283,7 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
       choice==='survey'?'Your report lets Morrow sail at 06:25. West closes for the ferry from 06:37 to 06:39 UTC.':
       survey&&choice==='explore'?'Morrow will call at 06:03 UTC. Volunteer in Orders or continue free patrol.':
       survey?'Without a weather report, Morrow will stay at Linden Roads.':
-      choice==='recovery'?`Recorder ${-recorderSite.x/1000} km west and ${recorderSite.y/1000} km north. Supplies stay at West Pier.`:
+      choice==='recovery'?`Recorder ${-recorderSite.x/1000} km west and ${recorderSite.y/1000} km north. After recovery, West Pier can offer supplies until 06:20.`:
       recovery&&choice==='replacement'?'Taking supplies leaves the recorder at sea when its signal cuts out.':
       recovery?'On free patrol you skip both pickups. The gold line marks the selected return exit.':
       choice==='explore'&&mission==='onward'?'Optional mail · Within 400 m of Lark, use Orders by 06:15 UTC or sail on.':

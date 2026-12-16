@@ -59,6 +59,15 @@ export const recoveryOffered=({seed,portReport})=>seed===10&&!!portReport&&after
 export const recorderSite={name:'Recorder',cargo:'Weather recorder',x:-1600,y:2500,radius:300,due:1080,maxSpeed:2}
 // Seconds after the second departure. Collection on the final tick counts.
 export const pickupDue=mission=>mission==='onward'?900:mission==='replacement'?1200:mission==='recovery'?recorderSite.due:0
+export const pierSite={name:'West Pier',x:-1000,y:2500,radius:400,cargo:'Supplies',due:pickupDue('replacement')}
+export function optionalSupplies(s){
+  const c=s.battle?.career
+  if(c?.mission==='recovery'&&c.pickup.at&&!c.suppliesAt&&!s.result&&s.time<=pierSite.due)return pierSite
+}
+export function canTakeSupplies(s){
+  const p=optionalSupplies(s)
+  return !!p&&Math.hypot(s.x-p.x,s.y-p.y)<=p.radius
+}
 export const mailSite=time=>({name:'Lark',cargo:'Island mail',x:500+time,y:2500,radius:400,due:pickupDue('onward')})
 export function optionalMail(s){
   const c=s.battle?.career
