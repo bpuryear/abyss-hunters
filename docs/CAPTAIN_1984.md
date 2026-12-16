@@ -16,6 +16,24 @@ Previewing orders leaves the campaign untouched. Sailing saves the departure and
 
 Run `npm test`, `npm run build`, `npm run offline`, `node tools/captain-first.mjs` and `node tools/captain-transfer.mjs`. The browser tests used software Chromium on Linux with controlled time.
 
+## Pickup and return
+
+The dashed gold line shows the current destination. It does not change heading or predict where a moving ship will be. The solid line shows the boat’s projected movement. Select **Compare exits** with Q to change the return independently of the pickup.
+
+| Assignment | Before sailing | At departure |
+| --- | --- | --- |
+| Island mail | [Lark to the northeast](evidence/pickup-chart/B-onward-preview.jpg) | [East selected for return](evidence/pickup-chart/B-onward-chart.jpg) |
+| Pier supplies | [West Pier to the northwest](evidence/pickup-chart/A-replacement-preview.jpg) | [West selected for return](evidence/pickup-chart/A-replacement-chart.jpg) |
+| Free patrol | [No pickup](evidence/pickup-chart/B-explore-preview.jpg) | [Lark sails independently](evidence/pickup-chart/B-explore-chart.jpg) |
+
+The [prior build](evidence/pickup-chart/baseline.json) drew a horizontal line west even while previewing Island mail. Its live chart drew the gold line to East past Lark. The [revised comparison](evidence/pickup-chart/report.json) measures actual canvas strokes against the corresponding SVG directions at 1440×900. Switching the return from East to West and [reloading](evidence/pickup-chart/B-onward-restored.jpg) preserves the Lark objective and helm orders. Free patrol retains its selected return line. The inset is schematic and uses fictional coast outlines.
+
+Two fresh Astra readers saw only unlabeled versions X and Y, with the revised build second for West Pier and first for Lark. Both preferred the revised directions. Each identified the pickup first and the correct return. Both described the previous live line as pointing to the exit too early. These were paired stills, one reader per mission, without human participants or external game comparisons.
+
+In the [ferry replay](evidence/pickup-chart/transfer.json) the target changes from [Morrow at 07:30 elapsed](evidence/pickup-chart/approach.jpg) to [East at 07:31](evidence/pickup-chart/transfer.jpg) when the passengers come aboard. Canvas tests cover moving pickups, expiration and voluntary assistance.
+
+Run `node tools/captain-chart.mjs` after the offline build. For the baseline use `BUILD=/path/to/4150170.html OUT=/tmp/baseline node tools/captain-chart.mjs --baseline`. Both runs start from the same two first returns. The old screenshots in earlier campaign studies below document their original builds.
+
 ## Who handled the transfer?
 
 For the [Roadmap comparison](https://github.com/bpuryear/abyss-hunters/issues/223#issuecomment-7777789219), show each reader one port screen, then its preview. Ask which vessel they commanded, whether the transfer was assigned, who handled it and what changed between the two dates. Keep the report and other pairs hidden until after the reading.

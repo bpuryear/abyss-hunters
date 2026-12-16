@@ -38,13 +38,26 @@ export function captainForm(show,onName,name=''){
 }
 
 // Schematic coastal inset. Exit distances are measured from Sable at departure.
-function chart(mission){
+function chart(mission,choice){
   const first=mission==='ferry',pier=mission==='replacement'
-  const waypoint=first?'Linden Roads':pier?'West Pier':'Lark'
-  const x=pier?259:first?321:306,y=104
-  const description=mission==='explore'?'North Haven closed.':first?'Linden Roads lies 1 km east and 2.5 km north of Sable.':waypoint+' pickup. North Haven closed.'
+  const free=choice==='free'||choice==='explore'
+  const west=free||pier
+  // Same north-up offsets as the departure chart, 21 SVG units per km.
+  const x=pier?249:first?291:280.5,y=170.5
+  const waypoint=first?'Morrow':pier?'West Pier':'Lark'
+  const pending=!free
+  const visible=pending||first||mission==='onward'
+  const description=pending?'Pickup at '+waypoint+' first.':first?'Morrow is optional.':'Free patrol.'
+  const exit=(name,x,y,selected,side)=>{
+    const ink=selected?(pending?'#f3ebd3':'#ffce77'):'#a6efca'
+    return `<g fill="${ink}">
+      <circle cx="${x}" cy="${y}" r="8" fill="none" stroke="${ink}" stroke-width="2" ${selected?'':'stroke-dasharray="3 3"'}/>
+      ${selected?`<circle cx="${x}" cy="${y}" r="3"/>`:''}
+      <text x="${x+side*15}" y="${y+5}" text-anchor="${side<0?'end':'start'}">${name} exit</text>
+    </g>`
+  }
   return `
-<svg class="departureChart" viewBox="0 0 540 288" role="img" aria-label="Norwegian Sea, schematic. ${description} West Sound lies west. North Haven lies north.">
+<svg class="departureChart" viewBox="0 0 540 288" role="img" aria-label="Norwegian Sea. ${description} ${west?'West':'East'} exit selected for return. ${first?'':'North Haven closed.'}">
   <defs>
     <pattern id="seaSquares" width="52" height="52" patternUnits="userSpaceOnUse">
       <path d="M52 0H0V52" fill="none" stroke="#668b89" opacity=".42"/>
@@ -57,27 +70,23 @@ function chart(mission){
     <path d="M0 288V236L31 220 47 231 28 251 70 234 81 250 142 215 163 220 123 252 136 262 91 288ZM540 288V232L495 229 482 251 453 248 421 277 426 288Z"/>
     <path d="M188 45l23 -11 2 10 -12 11ZM163 247l22 -20 9 6 -10 15ZM371 69l18 -4 -14 18 -18 -2ZM404 83l17 9 -15 11 -12 -9Z"/>
   </g>
-  <path d="M45 182H498" stroke="#98b9b2" stroke-dasharray="5 6"/>
-  ${mission==='explore'?'':`<g class="missionTrack">
-    <path d="M290 182L${x} ${y}" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5"/>
+  <path d="M270 223L${pending?x:207} ${pending?y:65}" fill="none" stroke="#ffce77" stroke-width="3" stroke-dasharray="6 5"/>
+  ${exit('West',207,65,west,1)}
+  ${exit('East',320.4,91.2,!west,-1)}
+  ${visible?`<g fill="currentColor" color="${pending?'#ffce77':'#a6efca'}">
     <circle cx="${x}" cy="${y}" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
     <circle cx="${x}" cy="${y}" r="4"/>
-    ${mission==='onward'?'<path d="M316 104h18l-6 -5v10l6 -5" stroke="currentColor" stroke-width="2"/>':''}
-    <text x="${pier?x-98:x+23}" y="${y+22}">${waypoint}</text>
-  </g>`}
-  <g class="freeTrack">
-    <path d="M290 182H45" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5"/>
-    <text x="100" y="159">West Sound</text>
-  </g>
-  <path d="M45 171v22M498 171v22" stroke="#e3f4e9" stroke-width="3"/>
-  <circle cx="290" cy="182" r="7" fill="#fff"/>
-  <text x="290" y="213" text-anchor="middle" font-weight="700">HMS Sable</text>
-  <text x="28" y="161">West</text><text x="468" y="161">East</text>
-  <text x="237" y="42">North Haven</text>
-  ${first?'':'<text x="247" y="66" fill="#ffb095">CLOSED</text>'}
+    ${mission==='onward'?'<path d="M292 170h18l-6 -5v10l6 -5" stroke="currentColor" stroke-width="2"/>':''}
+    <text x="${pier?x-16:x+18}" y="${pier?y+5:y-13}" text-anchor="${pier?'end':'start'}" font-weight="700">${waypoint}${pending?' · Pickup':''}</text>
+  </g>`:''}
+  ${free?'<text x="104" y="158" fill="#ffce77">West Sound</text>':''}
+  <circle cx="270" cy="223" r="7" fill="#fff"/>
+  <text x="270" y="250" text-anchor="middle" font-weight="700">HMS Sable</text>
+  <text x="280" y="21" text-anchor="middle">North Haven</text>
+  ${first?'':'<text x="280" y="41" text-anchor="middle" fill="#ffb095">CLOSED</text>'}
   <path d="M29 42l-8 19 8 -5 8 5Z" fill="#fff"/>
   <text x="29" y="33" text-anchor="middle">N</text>
-  <text x="290" y="268" text-anchor="middle" class="chartNote">SCHEMATIC · NOT TO SCALE</text>
+  <text x="290" y="276" text-anchor="middle" class="chartNote">SCHEMATIC · NOT TO SCALE</text>
 </svg>`
 }
 
@@ -132,7 +141,7 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
       <div class="departureLayout">
         <section>
           <div class="captainStamp">${theatre}</div>
-          ${chart(mission)}
+          <div id="patrolMap"></div>
           <div class="captainDate">${first?date:'19 June 1984 · 06:00 UTC'}</div>
           ${reports}
         </section>
@@ -143,11 +152,8 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
             <button data-patrol="${free}">Free patrol</button>
           </div>
           <div id="patrolBrief" aria-live="polite" aria-atomic="true"></div>
-          <p>${first?'If Sable stays away, Lark may cover the ferry and cancel its supply run.':
-            mission==='onward'?'Lark sails east, 2.5 km north of your starting point.':
-            mission==='replacement'?'West Pier lies 1 km west and 2.5 km north of your starting point.':
-            'No scheduled pickup is available today.'}</p>
-          <p><b>Total patrol · 15–35 min</b> · East exit 6.7 km, West 8 km. Start paused at sea. Press Esc to save.</p>
+          <p id="patrolContext"></p>
+          <p><b>Total patrol · 15–35 min</b> · East exit 6.7 km, West 8 km. Start paused. Q compares exits. Esc to save.</p>
           ${first?'':`<p id="eastWindow"><b>East exit closed · ${utc(diversionAt)}–${utc(reopenAt)} UTC</b><br>North Haven traffic diverts through East. Wait or use West.</p>`}
           <div class="sailingChoices">
             <button id="sailPatrol" class="sail"></button>
@@ -163,7 +169,13 @@ function departureBoard(show,name,onSail,onBack,mission,reports,confirm,selectio
   const sail=document.getElementById('sailPatrol')
   function preview(choice){
     board.dataset.preview=choice
+    document.getElementById('patrolMap').innerHTML=chart(mission,choice)
     for(const option of options)option.setAttribute('aria-pressed',option.dataset.patrol===choice)
+    document.getElementById('patrolContext').textContent=first?
+      'If Sable stays away, Lark may cover the ferry and cancel its supply run.':
+      choice==='explore'?'You choose where to go. The gold line marks the selected return exit.':
+      choice==='onward'?'Lark sails east, 2.5 km north of your starting point.':
+      'West Pier lies 1 km west and 2.5 km north of your starting point.'
     const [label,heading,detail]=previews[choice]
     document.getElementById('patrolBrief').innerHTML=`<strong>${heading}</strong>${detail}`
     sail.textContent=choice===free?'Sail on free patrol':'Accept '+label.toLowerCase()+' and sail'
