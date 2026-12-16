@@ -18,7 +18,7 @@ test('Campaign excludes unsupported ocean and training seeds',()=>{
 })
 
 for(const seed of campaignSeeds){
-  for(const [mission,heading] of [['ferry',22],['free',36],['free',22]]){
+  for(const [mission,heading] of [['ferry',22],['ferry',36],['free',36],['free',22]]){
     test('Seed '+seed+' · '+mission+' · '+heading+'° through two departures and accord',()=>{
       let raw=null
       const store={getItem:()=>raw,setItem:(k,v)=>{raw=v}}
@@ -52,6 +52,8 @@ for(const seed of campaignSeeds){
       assert.equal(first.portReport.responder,helped?'Sable':seed===8?'none':'Lark')
       assert.equal(first.portReport.reliefAvailable,seed!==8)
       assert.equal(nextCaptain(first,mail?'replacement':'onward'),null)
+      assert.ok(nextCaptain(first,'explore'))
+      assert.equal(!!nextCaptain(first,'survey'),seed===8&&!helped)
       const second=voyage(nextCaptain(first,mail?'onward':'replacement'),mail?22:335)
       assert.ok(second.secondReport.collectedAt>0)
       assert.ok(endCaptain(second,null,raw,store).ok)
@@ -59,7 +61,13 @@ for(const seed of campaignSeeds){
       assert.deepEqual(career.portReport,first.portReport)
       assert.equal(career.events.includes('lark-sailing'),mail)
       assert.equal(serviceLedger(career).assisted,Number(mission==='free'&&helped))
-      assert.equal(campaignHistory(career).some(e=>e.source==='Lark'),seed!==8)
+      const history=campaignHistory(career)
+      assert.equal(history.some(e=>e.source==='Lark'),seed!==8)
+      const messages=history.filter(e=>e.second===900)
+      assert.deepEqual(messages.map(e=>e.source),helped?[]:[seed===8?'Morrow':'Lark'])
+      assert.equal(serviceLedger(career).assigned,mission==='free'?1:2)
+      assert.equal(serviceLedger(career).completed,mission==='ferry'&&helped?2:1)
+      assert.deepEqual(campaignHistory(loadCaptain(store).career),history)
     })
   }
 }
