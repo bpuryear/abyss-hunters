@@ -1,0 +1,829 @@
+{
+  "watch-pair-scale": {
+    "sha256": "ade63e21566b38b86fcb6937baba27041bd9f2b7e34cd55164ffeff79f55033e",
+    "browser": "156.0.8078.79",
+    "passed": true,
+    "errors": [],
+    "losses": [],
+    "observations": {
+      "viewport": {
+        "width": 760,
+        "height": 600
+      },
+      "stages": {
+        "open": {
+          "clock": "01:07",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            "17",
+            "16",
+            "38"
+          ],
+          "time": 67,
+          "query": "",
+          "heading": "REPORTS",
+          "count": "Newest first",
+          "focus": "logClock",
+          "ring": true,
+          "clips": false,
+          "searchGutter": 0,
+          "back": {
+            "box": [
+              293,
+              530.28125,
+              731,
+              568.28125
+            ],
+            "px": 16.8,
+            "exposed": true,
+            "fits": true
+          },
+          "footer": {
+            "box": [
+              293,
+              503.390625,
+              731,
+              520.28125
+            ],
+            "px": 13,
+            "exposed": true,
+            "fits": true
+          },
+          "field": {
+            "box": [
+              586.46875,
+              358.734375,
+              731,
+              388.390625
+            ],
+            "px": 16.8,
+            "exposed": true,
+            "fits": true
+          },
+          "status": {
+            "box": [
+              476.84375,
+              364.0625,
+              580.46875,
+              383.0625
+            ],
+            "px": 14.4,
+            "exposed": true,
+            "fits": true
+          },
+          "title": {
+            "box": [
+              293,
+              364.203125,
+              353.453125,
+              382.921875
+            ],
+            "px": 14.4,
+            "exposed": true,
+            "fits": true
+          },
+          "listHeight": 104,
+          "results": [
+            {
+              "box": [
+                293,
+                391.390625,
+                731,
+                429.234375
+              ],
+              "px": 16.8,
+              "exposed": true,
+              "fits": true,
+              "name": "Review 00:36 Tern inbound · West exit."
+            },
+            {
+              "box": [
+                293,
+                429.234375,
+                731,
+                467.078125
+              ],
+              "px": 16.8,
+              "exposed": true,
+              "fits": true,
+              "name": "Review 00:36 Petrel · Damaged."
+            }
+          ]
+        },
+        "filtered": {
+          "clock": "01:07",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            "17",
+            "16",
+            "38"
+          ],
+          "time": 67,
+          "query": "00:36",
+          "heading": "REPORTS",
+          "count": "2 of 4",
+          "focus": "reportSearch",
+          "ring": true,
+          "clips": false,
+          "searchGutter": 0,
+          "back": {
+            "box": [
+              293,
+              530.28125,
+              731,
+              568.28125
+            ],
+            "px": 16.8,
+            "exposed": true,
+            "fits": true
+          },
+          "footer": {
+            "box": [
+              293,
+              503.390625,
+              731,
+              520.28125
+            ],
+            "px": 13,
+            "exposed": true,
+            "fits": true
+          },
+          "field": {
+            "box": [
+              586.46875,
+              358.734375,
+              731,
+              388.390625
+            ],
+            "px": 16.8,
+            "exposed": true,
+            "fits": true
+          },
+          "status": {
+            "box": [
+              528.65625,
+              364.0625,
+              580.46875,
+              383.0625
+            ],
+            "px": 14.4,
+            "exposed": true,
+            "fits": true
+          },
+          "title": {
+            "box": [
+              293,
+              364.203125,
+              353.453125,
+              382.921875
+            ],
+            "px": 14.4,
+            "exposed": true,
+            "fits": true
+          },
+          "listHeight": 104,
+          "results": [
+            {
+              "box": [
+                293,
+                391.390625,
+                731,
+                429.234375
+              ],
+              "px": 16.8,
+              "exposed": true,
+              "fits": true,
+              "name": "Review 00:36 Tern inbound · West exit."
+            },
+            {
+              "box": [
+                293,
+                429.234375,
+                731,
+                467.078125
+              ],
+              "px": 16.8,
+              "exposed": true,
+              "fits": true,
+              "name": "Review 00:36 Petrel · Damaged."
+            }
+          ]
+        },
+        "tern": {
+          "clock": "01:07",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            "17",
+            "16",
+            "38"
+          ],
+          "time": 36,
+          "query": "00:36",
+          "heading": "REPORTS · 2 AT 00:36",
+          "count": "2 of 4",
+          "focus": "Review 00:36 Tern inbound · West exit.",
+          "ring": true,
+          "clips": false,
+          "searchGutter": 0,
+          "back": {
+            "box": [
+              293,
+              530.28125,
+              731,
+              568.28125
+            ],
+            "px": 16.8,
+            "exposed": true,
+            "fits": true
+          },
+          "footer": {
+            "box": [
+              293,
+              503.390625,
+              731,
+              520.28125
+            ],
+            "px": 13,
+            "exposed": true,
+            "fits": true
+          },
+          "field": {
+            "box": [
+              586.46875,
+              358.734375,
+              731,
+              388.390625
+            ],
+            "px": 16.8,
+            "exposed": true,
+            "fits": true
+          },
+          "status": {
+            "box": [
+              528.65625,
+              364.0625,
+              580.46875,
+              383.0625
+            ],
+            "px": 14.4,
+            "exposed": true,
+            "fits": true
+          },
+          "title": {
+            "box": [
+              293,
+              364.203125,
+              465.703125,
+              382.921875
+            ],
+            "px": 14.4,
+            "exposed": true,
+            "fits": true
+          },
+          "listHeight": 104,
+          "results": [
+            {
+              "box": [
+                293,
+                391.390625,
+                731,
+                429.234375
+              ],
+              "px": 16.8,
+              "exposed": true,
+              "fits": true,
+              "name": "Review 00:36 Tern inbound · West exit."
+            },
+            {
+              "box": [
+                293,
+                429.234375,
+                731,
+                467.078125
+              ],
+              "px": 16.8,
+              "exposed": true,
+              "fits": true,
+              "name": "Review 00:36 Petrel · Damaged."
+            }
+          ]
+        },
+        "petrel": {
+          "clock": "01:07",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            "17",
+            "16",
+            "38"
+          ],
+          "time": 36,
+          "query": "00:36",
+          "heading": "REPORTS · 2 AT 00:36",
+          "count": "2 of 4",
+          "focus": "Review 00:36 Petrel · Damaged.",
+          "ring": true,
+          "clips": false,
+          "searchGutter": 0,
+          "back": {
+            "box": [
+              293,
+              530.28125,
+              731,
+              568.28125
+            ],
+            "px": 16.8,
+            "exposed": true,
+            "fits": true
+          },
+          "footer": {
+            "box": [
+              293,
+              503.390625,
+              731,
+              520.28125
+            ],
+            "px": 13,
+            "exposed": true,
+            "fits": true
+          },
+          "field": {
+            "box": [
+              586.46875,
+              358.734375,
+              731,
+              388.390625
+            ],
+            "px": 16.8,
+            "exposed": true,
+            "fits": true
+          },
+          "status": {
+            "box": [
+              528.65625,
+              364.0625,
+              580.46875,
+              383.0625
+            ],
+            "px": 14.4,
+            "exposed": true,
+            "fits": true
+          },
+          "title": {
+            "box": [
+              293,
+              364.203125,
+              465.703125,
+              382.921875
+            ],
+            "px": 14.4,
+            "exposed": true,
+            "fits": true
+          },
+          "listHeight": 104,
+          "results": [
+            {
+              "box": [
+                293,
+                391.390625,
+                731,
+                429.234375
+              ],
+              "px": 16.8,
+              "exposed": true,
+              "fits": true,
+              "name": "Review 00:36 Tern inbound · West exit."
+            },
+            {
+              "box": [
+                293,
+                429.234375,
+                731,
+                467.078125
+              ],
+              "px": 16.8,
+              "exposed": true,
+              "fits": true,
+              "name": "Review 00:36 Petrel · Damaged."
+            }
+          ]
+        },
+        "cleared": {
+          "clock": "01:07",
+          "paused": true,
+          "rate": "1",
+          "helm": [
+            "17",
+            "16",
+            "38"
+          ],
+          "time": 36,
+          "query": "",
+          "heading": "REPORTS · 2 AT 00:36",
+          "count": "Newest first",
+          "focus": "reportSearch",
+          "ring": true,
+          "clips": false,
+          "searchGutter": 0,
+          "back": {
+            "box": [
+              293,
+              530.28125,
+              731,
+              568.28125
+            ],
+            "px": 16.8,
+            "exposed": true,
+            "fits": true
+          },
+          "footer": {
+            "box": [
+              293,
+              503.390625,
+              731,
+              520.28125
+            ],
+            "px": 13,
+            "exposed": true,
+            "fits": true
+          },
+          "field": {
+            "box": [
+              586.46875,
+              358.734375,
+              731,
+              388.390625
+            ],
+            "px": 16.8,
+            "exposed": true,
+            "fits": true
+          },
+          "status": {
+            "box": [
+              476.84375,
+              364.0625,
+              580.46875,
+              383.0625
+            ],
+            "px": 14.4,
+            "exposed": true,
+            "fits": true
+          },
+          "title": {
+            "box": [
+              293,
+              364.203125,
+              465.703125,
+              382.921875
+            ],
+            "px": 14.4,
+            "exposed": true,
+            "fits": true
+          },
+          "listHeight": 104,
+          "results": [
+            {
+              "box": [
+                293,
+                391.390625,
+                731,
+                429.234375
+              ],
+              "px": 16.8,
+              "exposed": true,
+              "fits": true,
+              "name": "Review 00:36 Tern inbound · West exit."
+            },
+            {
+              "box": [
+                293,
+                429.234375,
+                731,
+                467.078125
+              ],
+              "px": 16.8,
+              "exposed": true,
+              "fits": true,
+              "name": "Review 00:36 Petrel · Damaged."
+            }
+          ]
+        }
+      }
+    }
+  },
+  "patrol-dom": {
+    "sha256": "ade63e21566b38b86fcb6937baba27041bd9f2b7e34cd55164ffeff79f55033e",
+    "browser": "156.0.8078.79",
+    "passed": true,
+    "errors": [],
+    "observations": [
+      {
+        "width": 1100,
+        "hold": "true",
+        "controls": {
+          "clock": "06:55",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ]
+        }
+      },
+      {
+        "width": 960,
+        "hold": "true",
+        "controls": {
+          "clock": "06:55",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ]
+        }
+      },
+      {
+        "width": 959,
+        "hold": "true",
+        "controls": {
+          "clock": "06:55",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ]
+        }
+      },
+      {
+        "width": 900,
+        "hold": "true",
+        "controls": {
+          "clock": "06:55",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ]
+        }
+      },
+      {
+        "width": 899,
+        "hold": "true",
+        "controls": {
+          "clock": "06:55",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ]
+        }
+      },
+      {
+        "width": 800,
+        "hold": "true",
+        "controls": {
+          "clock": "06:55",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ]
+        }
+      },
+      {
+        "width": 799,
+        "hold": "true",
+        "controls": {
+          "clock": "06:55",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ]
+        }
+      },
+      {
+        "width": 768,
+        "hold": "true",
+        "controls": {
+          "clock": "06:55",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ]
+        }
+      },
+      {
+        "width": 760,
+        "hold": "true",
+        "controls": {
+          "clock": "06:55",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ]
+        }
+      },
+      {
+        "width": 759,
+        "hold": "true",
+        "controls": {
+          "clock": "06:55 / 22:00",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ]
+        }
+      },
+      {
+        "width": 800,
+        "hold": "true",
+        "controls": {
+          "clock": "06:55",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ]
+        }
+      },
+      {
+        "width": 899,
+        "hold": "true",
+        "controls": {
+          "clock": "06:55",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ]
+        }
+      },
+      {
+        "width": 900,
+        "hold": "true",
+        "controls": {
+          "clock": "06:55",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ]
+        }
+      },
+      {
+        "width": 960,
+        "hold": "true",
+        "controls": {
+          "clock": "06:55",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ]
+        }
+      },
+      {
+        "width": 1100,
+        "hold": "true",
+        "controls": {
+          "clock": "06:55",
+          "paused": true,
+          "rate": "1",
+          "orders": [
+            "36",
+            "0",
+            "38"
+          ]
+        }
+      }
+    ]
+  },
+  "crew-expiry": {
+    "sha256": "ade63e21566b38b86fcb6937baba27041bd9f2b7e34cd55164ffeff79f55033e",
+    "browser": "156.0.8078.79",
+    "passed": true,
+    "errors": [],
+    "losses": [],
+    "observations": [
+      {
+        "view": "chart",
+        "width": 960,
+        "height": 600,
+        "scale": 120,
+        "gap": "resize",
+        "start": {
+          "separate": true,
+          "time": "03:03",
+          "paused": true,
+          "exterior": false,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "message": "Drive · Decide in 12s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+          "task": "Drive · Decide in 12s",
+          "buttons": [
+            "patch",
+            "declinePatch"
+          ],
+          "warning": "PAUSED · Drive flooding · Reopen Workshop or reassign support"
+        },
+        "last": {
+          "separate": true,
+          "time": "03:14",
+          "paused": false,
+          "exterior": false,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "message": "Drive · Decide in 1s\nPatch takes 30s · 4 kn limit · pumps off · reduce leak only\nEntry · Skip 05:10 / Patch 05:16\nPatch once · 1 kit [J]\nSkip this breach",
+          "task": "Drive · Decide in 1s",
+          "buttons": [
+            "patch",
+            "declinePatch"
+          ],
+          "warning": "Water 22% rising · Breach fatal"
+        },
+        "returned": {
+          "separate": true,
+          "time": "03:30",
+          "paused": false,
+          "exterior": false,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "message": "",
+          "task": "",
+          "buttons": [],
+          "warning": "Water 30% rising · Breach fatal"
+        }
+      }
+    ]
+  },
+  "photo-return": {
+    "sha256": "ade63e21566b38b86fcb6937baba27041bd9f2b7e34cd55164ffeff79f55033e",
+    "browser": "156.0.8078.79",
+    "passed": true,
+    "errors": [],
+    "losses": [],
+    "observations": {
+      "focus": "watchHistory",
+      "desk": null,
+      "visible": true,
+      "ringFits": true,
+      "ring": true,
+      "held": false,
+      "angle": "View 245° SW",
+      "indicator": true,
+      "controls": {
+        "clock": "00:00",
+        "paused": true,
+        "orders": [
+          36,
+          9,
+          38
+        ],
+        "rate": "1"
+      }
+    }
+  }
+}

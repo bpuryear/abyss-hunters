@@ -134,7 +134,7 @@
 #watchHistory footer{flex-shrink:0}
 /* Keep crew and reports in view together on short landscape displays.
    Expand still provides a full-width depth trace. */
-@media(min-width:800px) and (max-height:679px){
+@media(min-width:760px) and (max-height:679px){
   #panel:has(#watchHistory:not([data-side=wide]) #crewRecord){width:min(880px,100vw - 20px)}
   #watchHistory:not([data-side=wide]):has(#crewRecord){
     display:grid;grid-template-columns:392px minmax(0,1fr);column-gap:12px;
