@@ -1,0 +1,216 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "156.0.8078.79",
+  "sha256": "b75ee31ad96ee237fa339169f36bfbe06452ca87b2a93e00669e54c3b299d082",
+  "frames": [
+    {
+      "seed": 1,
+      "id": "C04",
+      "name": "Victor III",
+      "subject": "Petrel",
+      "pose": "quarter",
+      "file": "1-C04-quarter.jpg",
+      "clock": "00:00",
+      "draw": {
+        "geometry": 169,
+        "start": 0,
+        "triangles": 3326,
+        "distance": 167.09236810979067,
+        "lod": true,
+        "lamp": false
+      }
+    },
+    {
+      "seed": 1,
+      "id": "C04",
+      "name": "Victor III",
+      "subject": "Petrel",
+      "pose": "beam",
+      "file": "1-C04-beam.jpg",
+      "clock": "00:00",
+      "draw": {
+        "geometry": 169,
+        "start": 0,
+        "triangles": 3326,
+        "distance": 193.456454457674,
+        "lod": true,
+        "lamp": false
+      }
+    },
+    {
+      "seed": 1,
+      "id": "C04",
+      "name": "Victor III",
+      "subject": "Petrel",
+      "pose": "detail",
+      "file": "1-C04-detail.jpg",
+      "clock": "00:00",
+      "draw": {
+        "geometry": 169,
+        "start": 0,
+        "triangles": 3326,
+        "distance": 32.355241313222365,
+        "lod": true,
+        "lamp": false
+      }
+    },
+    {
+      "seed": 53,
+      "id": "P9",
+      "name": "Oberon",
+      "subject": "Transit",
+      "pose": "quarter",
+      "file": "53-P9-quarter.jpg",
+      "clock": "00:00",
+      "draw": {
+        "geometry": 170,
+        "start": 0,
+        "triangles": 3570,
+        "distance": 141.98758271298226,
+        "lod": true,
+        "lamp": false
+      }
+    },
+    {
+      "seed": 53,
+      "id": "P9",
+      "name": "Oberon",
+      "subject": "Transit",
+      "pose": "beam",
+      "file": "53-P9-beam.jpg",
+      "clock": "00:00",
+      "draw": {
+        "geometry": 170,
+        "start": 0,
+        "triangles": 3570,
+        "distance": 164.57153693245635,
+        "lod": true,
+        "lamp": false
+      }
+    },
+    {
+      "seed": 53,
+      "id": "P9",
+      "name": "Oberon",
+      "subject": "Transit",
+      "pose": "detail",
+      "file": "53-P9-detail.jpg",
+      "clock": "00:00",
+      "draw": {
+        "geometry": 170,
+        "start": 0,
+        "triangles": 3570,
+        "distance": 23.81720438067109,
+        "lod": true,
+        "lamp": false
+      }
+    },
+    {
+      "seed": 1,
+      "id": "C05",
+      "name": "Boris Chilikin",
+      "subject": "Kelda",
+      "pose": "quarter",
+      "file": "1-C05-quarter.jpg",
+      "clock": "00:00",
+      "draw": {
+        "geometry": 197,
+        "start": 0,
+        "triangles": 9602,
+        "distance": 170.83622192081108,
+        "lod": false,
+        "lamp": true
+      }
+    },
+    {
+      "seed": 1,
+      "id": "C05",
+      "name": "Boris Chilikin",
+      "subject": "Kelda",
+      "pose": "beam",
+      "file": "1-C05-beam.jpg",
+      "clock": "00:00",
+      "draw": {
+        "geometry": 197,
+        "start": 0,
+        "triangles": 9602,
+        "distance": 197.80813713954484,
+        "lod": false,
+        "lamp": true
+      }
+    },
+    {
+      "seed": 1,
+      "id": "C05",
+      "name": "Boris Chilikin",
+      "subject": "Kelda",
+      "pose": "detail",
+      "file": "1-C05-detail.jpg",
+      "clock": "00:00",
+      "draw": {
+        "geometry": 197,
+        "start": 0,
+        "triangles": 9602,
+        "distance": 48.96576476399046,
+        "lod": false,
+        "lamp": true
+      }
+    },
+    {
+      "seed": 1,
+      "id": "P7",
+      "name": "Fort Grange",
+      "subject": "Transit",
+      "pose": "quarter",
+      "file": "1-P7-quarter.jpg",
+      "clock": "00:00",
+      "draw": {
+        "geometry": 982,
+        "start": 0,
+        "triangles": 9418,
+        "distance": 188.02656019515845,
+        "lod": false,
+        "lamp": true
+      }
+    },
+    {
+      "seed": 1,
+      "id": "P7",
+      "name": "Fort Grange",
+      "subject": "Transit",
+      "pose": "beam",
+      "file": "1-P7-beam.jpg",
+      "clock": "00:00",
+      "draw": {
+        "geometry": 982,
+        "start": 0,
+        "triangles": 9418,
+        "distance": 217.7998524608488,
+        "lod": false,
+        "lamp": true
+      }
+    },
+    {
+      "seed": 1,
+      "id": "P7",
+      "name": "Fort Grange",
+      "subject": "Transit",
+      "pose": "detail",
+      "file": "1-P7-detail.jpg",
+      "clock": "00:00",
+      "draw": {
+        "geometry": 982,
+        "start": 0,
+        "triangles": 9418,
+        "distance": 37.865483903819765,
+        "lod": false,
+        "lamp": true
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

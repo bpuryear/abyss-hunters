@@ -60,7 +60,7 @@ def assemble(ship, offset):
 
 def verify():
     scene = bpy.context.scene
-    assert len(scene.objects) == 15 and not bpy.data.libraries
+    assert len(scene.objects) == sum(2 + len(ship["parts"]) for ship in ships) and not bpy.data.libraries
     for ship in ships:
         hull = next(obj for obj in scene.objects if obj.get("Roster slot") == ship["id"])
         keys = next(obj.data.shape_keys for obj in hull.children if obj.data.shape_keys)
@@ -97,7 +97,8 @@ scene.name = "Norwegian Sea • 1987"
 scene.unit_settings.system = 'METRIC'
 scene.render.fps = fps
 scene.frame_start, scene.frame_end = 0, 12 * fps - 1
-for ship, offset in zip(ships, (-65, 0, 58)):
+offsets = (-65, 0, 58) if len(ships) == 3 else [65 * (i - (len(ships)-1)/2) for i in range(len(ships))]
+for ship, offset in zip(ships, offsets):
     assemble(ship, offset)
 scene.frame_set(0)
 for area in bpy.context.screen.areas:

@@ -63,9 +63,11 @@ test('submarine skins use unit-length continuous normals without softening deck 
     assert.equal(mesh.material.defines.SUB_FINISH,1)
     const {normal,position}=mesh.geometry.attributes
     assert.equal(normal.count,position.count)
-    assert.ok(normal.count/3<2200)
+    // Only these two exteriors use the denser bow and open bridge meshes.
+    const upgraded=regions[i].year===1987&&['Oberon','Victor III'].includes(unit.name)
+    assert.ok(normal.count/3<(upgraded?3600:2200))
     const normals=new Map()
-    const bands=regions[i].year<1950?8:9
+    const bands=upgraded?19:regions[i].year<1950?8:9
     for(let j=0;j<bands*32*6;j++){
       const nx=normal.getX(j),ny=normal.getY(j),nz=normal.getZ(j)
       const x=position.getX(j),y=position.getY(j),z=position.getZ(j)

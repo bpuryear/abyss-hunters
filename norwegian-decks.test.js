@@ -145,8 +145,8 @@ test('Krivak I keeps 713 legible from both sides and the panes recessed at both 
   }
 })
 
-test('scheduled deck paint follows the three Norwegian Sea hulls only',()=>{
-  for(const [id,height] of [['C06',4.6],['P5',14.6],['P6',8.4],['P7',undefined]]){
+test('scheduled deck paint follows the five Norwegian Sea hulls only',()=>{
+  for(const [id,height] of [['C06',4.6],['P5',14.6],['P6',8.4],['P7',24*.33],['C05',21*.33],['P8',undefined]]){
     const unit=vesselFor({region:2},id)
     const root=weatherHull(historical(unit,1987))
     const shader={uniforms:{},vertexShader:'#include <begin_vertex>',fragmentShader:'#include <color_fragment>'}
