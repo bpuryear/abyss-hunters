@@ -2,7 +2,7 @@
 
 Build owns Watch for [#102](https://github.com/bpuryear/abyss-hunters/issues/102). Press K and then / or click Find report. Type part of a name, a source such as Visual, or a time. Combine terms in any order. Results stay newest first. Enter reviews the first match. Tab moves through individual results. Esc clears the search within Watch, and Latest clears it and returns the depth record to the live sample. Closing Watch discards the query.
 
-Only the retained report lines and their displayed timestamps are searchable. The search never reads hidden contacts. A linked earlier schedule change stays attached to its delivery and does not become a separate report.
+Search covers retained reports and public schedule changes already linked to a delivery. A matching change appears at its original time for review. Clearing search restores the link under the delivery. The saved log stays unchanged.
 
 ## Finding the first Skeld entry at 03:24
 
@@ -69,3 +69,28 @@ npm test
 ```
 
 Both builds and 1,383 tests passed. All four paused cases (1152×720 and 1440×900 at 100% and 120%) kept the selected row visible. [4× and Next event](evidence/watch-escape/return.json) both returned at the held clock and advanced to 03:28. The baseline mode for watch-search asserts the old behavior. The live baseline records an expected loss. Linux Chromium only. No measurements of human recognition time, speech output or Mac performance.
+
+## Finding a linked change at 119:59
+
+[Issue #102](https://github.com/bpuryear/abyss-hunters/issues/102) · [Before on cbc95ab](evidence/late-watch/before.json) · [After](evidence/late-watch/after.json)
+
+Resume the [stored 119:59 journal](evidence/watch-search/earlier.json). Change speed from 0 to 1 kn. Escape, then Tab from the rate control onto the chart. Press = and Right, V, K, / and search for **27:15 Puffin**. Press Enter.
+
+| Watch search | Previous | Revised | Back on chart |
+| --- | --- | --- | --- |
+| 1280×720, 100% | [No matches](evidence/late-watch/1280-before.jpg) | [Review 27:15](evidence/late-watch/1280-after.jpg) | [119:59](evidence/late-watch/1280-return.jpg) |
+| 960×540, 120% | [No matches](evidence/late-watch/960-before.jpg) | [Review 27:15](evidence/late-watch/960-after.jpg) | [119:59](evidence/late-watch/960-return.jpg) |
+
+The original revision is 92:44 old. The log retains 32 reports and one attached change, giving 33 searchable records. Search for **Cargo delivered** to review the delivery at 57:16. Searching **27:15 delivered** finds nothing because the timestamp and text belong to different events. Escape clears the query but keeps the selected depth sample. Latest returns to 119:59. Escape with no query closes Watch. V returns to the chart.
+
+The test compares the paused chart canvas PNG hashes before and after the trip, checks map focus and all three orders, and compares the stored manual journal byte for byte. This exercises a late save. Continuous two-hour rendering, Mac performance and human search times remain unverified.
+
+```sh
+BUILD=/tmp/cbc95ab.html OUT=results/late-before node tools/late-watch-chart.mjs --baseline
+npm run build && npm run offline
+OUT=results/late-after node tools/late-watch-chart.mjs
+OUT=results/late-delivery node tools/earlier212.mjs
+OUT=results/late-search node tools/watch-search.mjs
+```
+
+The [independent compact replay](evidence/late-watch/first-pass.json) found that a first pass still buried the change when the delivery also matched. The [same replay on the revised build](evidence/late-watch/recheck.json) found seven Puffin results and three cargo results, including the 27:15 revision in both. The query temporarily replaces the matching disclosure with a chronological result. Clearing the query removes that temporary row, so the selected sample can remain visible in the graph without a highlighted report.

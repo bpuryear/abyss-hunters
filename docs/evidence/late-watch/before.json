@@ -1,0 +1,120 @@
+{
+  "baseline": true,
+  "sha256": "9475ec0d91aeb05b3e72a5778b072cd9c85621fbf3e432d3c56a745461d2c9ce",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "initial": "0151093f5865bb91cc3fbad640a8018ffdbc602e53d800c2ba69c04d8eb81102",
+      "before": {
+        "clock": "119:59",
+        "paused": true,
+        "orders": [
+          36,
+          1,
+          38
+        ],
+        "focus": "map"
+      },
+      "panned": "580865521b4243b41bd7ffabbaa6a76f0bc7f5bf3ef5cab68462a54f9f2f8eb7",
+      "match": {
+        "clock": "119:59",
+        "paused": true,
+        "orders": [
+          36,
+          1,
+          38
+        ],
+        "focus": "reportSearch",
+        "count": "No matches",
+        "review": "Now 119:59",
+        "visible": ""
+      },
+      "delivery": {
+        "clock": "119:59",
+        "paused": true,
+        "orders": [
+          36,
+          1,
+          38
+        ],
+        "focus": "Review 57:16 Puffin · Cargo delivered at south berth. Northbound 64:00.",
+        "count": "1 of 32",
+        "review": "Review 57:16",
+        "visible": "Puffin · Cargo delivered at south berth. Northbound 64:00.\nEarlier change"
+      },
+      "returned": "580865521b4243b41bd7ffabbaa6a76f0bc7f5bf3ef5cab68462a54f9f2f8eb7",
+      "after": {
+        "clock": "119:59",
+        "paused": true,
+        "orders": [
+          36,
+          1,
+          38
+        ],
+        "focus": "map"
+      }
+    },
+    {
+      "width": 960,
+      "height": 540,
+      "scale": 120,
+      "initial": "697b54accf7fe4b19c0e9f499efb62dc7c7f96291ed4b459e72357953e799352",
+      "before": {
+        "clock": "119:59",
+        "paused": true,
+        "orders": [
+          36,
+          1,
+          38
+        ],
+        "focus": "map"
+      },
+      "panned": "adb1978620515f01c2f9ae41afdd3ceac840485c7745466828f5481c4bb6de29",
+      "match": {
+        "clock": "119:59",
+        "paused": true,
+        "orders": [
+          36,
+          1,
+          38
+        ],
+        "focus": "reportSearch",
+        "count": "No matches",
+        "review": "Now 119:59",
+        "visible": ""
+      },
+      "delivery": {
+        "clock": "119:59",
+        "paused": true,
+        "orders": [
+          36,
+          1,
+          38
+        ],
+        "focus": "Review 57:16 Puffin · Cargo delivered at south berth. Northbound 64:00.",
+        "count": "1 of 32",
+        "review": "Review 57:16",
+        "visible": "Puffin · Cargo delivered at south berth. Northbound 64:00.\nEarlier change"
+      },
+      "returned": "adb1978620515f01c2f9ae41afdd3ceac840485c7745466828f5481c4bb6de29",
+      "after": {
+        "clock": "119:59",
+        "paused": true,
+        "orders": [
+          36,
+          1,
+          38
+        ],
+        "focus": "map"
+      }
+    }
+  ],
+  "errors": [],
+  "losses": [
+    "1280 missing revision",
+    "960 missing revision"
+  ]
+}
