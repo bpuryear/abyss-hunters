@@ -10,16 +10,20 @@ const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const url='http://localhost/play'
 const key='abyss.single.1'
 // Seed 7, manual Long patrol from tools/backup-browser.mjs.
+const rotate=process.argv.includes('--rotate')
+const backup=process.argv.includes('--backup')
 const late=process.argv.includes('--late')
 const journal=late?'[99,7,7199,[[0,"ocean204-2",0,"manual"],[0,"speed",0]],1375070250]':'[99,7,0,[[0,"ocean204-2",0,"manual"]],847703655]'
+const saves=backup?[{name:key,value:'damaged'},{name:key+'.backup',value:journal}]:[{name:key,value:journal}]
 const viewport={width:late?1152:1280,height:720}
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
 try{
   // Seed once. Reapplying the fixture on reload would mask accidental writes.
-  const page=await browser.newPage({viewport,storageState:{cookies:[],origins:[
-    {origin:new URL(url).origin,localStorage:[{name:key,value:journal}]}
+  const context=await browser.newContext({viewport,storageState:{cookies:[],origins:[
+    {origin:new URL(url).origin,localStorage:saves}
   ]}})
+  const page=await context.newPage()
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   page.setDefaultTimeout(30000)
@@ -27,7 +31,7 @@ try{
   const action=name=>page.locator('[data-act='+name+']:visible')
   const speed=page.locator('#speed')
   async function checkPrimary(){
-    assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),journal,'manual save changed')
+    for(const {name,value} of saves)assert.equal(await page.evaluate(k=>localStorage.getItem(k),name),value,'manual save changed')
   }
   async function readPaused(){
     await page.locator('[data-act=pause].active').waitFor()
@@ -48,6 +52,13 @@ try{
   await page.reload()
   await action('continueBattle').waitFor()
   await checkPrimary()
+  for(const [name,label,order] of [['continueBattle',backup?'Backup':'Manual save',original],['resumeTab','Resume tab',ordered]]){
+    const button=action(name)
+    assert.equal(await button.innerText(),label+' · '+order.clock.split(' ')[0]+' · '+order.speed+' kn')
+    assert.ok(await button.evaluate(b=>b.offsetHeight<=Math.ceil(parseFloat(getComputedStyle(b).lineHeight))))
+  }
+  await action('resumeTab').focus()
+  assert.ok((await page.innerText('#menuRecap')).includes('Speed '+ordered.speed+' kn'))
   await action('resumeTab').hover()
   assert.match(await page.innerText('#menuHint'),/this tab only/i)
   assert.ok((await page.innerText('#menuRecap')).includes('Speed '+ordered.speed+' kn'))
@@ -59,6 +70,18 @@ try{
   await page.reload()
   await action('continueBattle').click()
   assert.deepEqual(await readPaused(),original)
+  if(rotate){
+    const other=await page.context().newPage()
+    await other.route('**/*',r=>r.fulfill({body:'<!doctype html>',contentType:'text/html'}))
+    await other.goto(url)
+    saves.splice(0,saves.length,
+      {name:key+'.backup',value:journal},
+      {name:key,value:'[99,7,0,[[0,"ocean204-2",0,"manual"],[0,"speed",8]],1776995618]'})
+    await other.evaluate(entries=>{
+      for(const {name,value} of entries)localStorage.setItem(name,value)
+    },saves)
+    await other.close()
+  }
   // Reopening the original without changes must preserve the interrupted order.
   await page.reload()
   await action('resumeTab').click()
@@ -66,7 +89,7 @@ try{
   assert.deepEqual(restored,ordered)
   assert.deepEqual(errors,[])
   const report={sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),
-    viewport,original,ordered,restored,errors,passed:true}
+    viewport,backup,rotate,original,ordered,restored,errors,passed:true}
   await writeFile(out+'/report.json',JSON.stringify(report,null,2)+'\n')
   console.log('Recovered the paused order and independently loaded the original manual save.')
 }finally{

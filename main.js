@@ -1,4 +1,4 @@
-import {resumeBrief,replacementBrief} from './resume-brief.js'
+import {resumeBrief,replacementBrief,resumeLabels} from './resume-brief.js'
 import {distanceLabel,measureTool,travelTime} from './chart-measure.js'
 import {liveForecast} from './live-forecast.js'
 import {arrivalStatus,exitDistance} from './arrival-status.js'
@@ -49,7 +49,7 @@ import {convoyEvent,convoyIncident} from './convoy.js'
 import {wakePanel,updateWake} from './wake-ui.js'
 import {guardedSave} from './save-lock.js'
 import {checkpointTab,readTab,consumeTab,tryCrewAction,record,saveBattle,unchangedBattle,battleSnapshot,retryAt,pilotDrill,holdDrill,stormDrill,crewDrill} from './single-check.js'
-let inputs=[],replacement=null
+let inputs=[],replacement=null,manualJournal
 function order(state,key,value){
   const accepted=key==='fire'&&state?.single
     ?tryCrewAction(state,inputs,()=>simulateOrder(state,key,value))
@@ -182,12 +182,13 @@ function regionalMode(b){
 const opening=startEncounter(...quickStart)
 let titleSlot,titleExpected
 let tabSlot=readTab()
-function tabButton(){
+function resumeButtons(){
+  const labels=resumeLabels(titleSlot,tabSlot?.replay.state)
+  act('continueBattle').textContent=labels.manual
   const button=act('resumeTab')
   button.hidden=!tabSlot
-  if(tabSlot)button.textContent='Resume tab · '+clock(tabSlot.replay.state.time)
+  button.textContent=labels.interrupted
 }
-tabButton()
 const boatLocation=state=>'Sable · '+regions[state.battle.relief164??2].name
 function describeMode(button){
   if(!button?.dataset.hint)return
@@ -233,7 +234,7 @@ function refreshBattleSlot({slot,expected}=battleSnapshot()){
   const resume=act('continueBattle')
   const selected=resume.classList.contains('preferred')
   resume.hidden=!slot.state&&!slot.invalid
-  resume.textContent=slot.state?(slot.recovered?'Recover battle':'Continue battle')+' · '+clock(slot.state.time):'Battle save unavailable'
+  resumeButtons()
   resume.dataset.hint=slot.state?'Opens on the paused chart. Space resumes play.':'Review the problem with your saved battle.'
   if(selected){
     if(resume.hidden)act('ocean').focus()
@@ -729,6 +730,7 @@ function start(state,restored=null){
   closeFrame=priorCloseFrame=priorFixedFrame=undefined
   shipLabels=true
   inputs=restored?.inputs??[]
+  manualJournal=restored?.raw
   conditions=false
   filmDetails=false
   wakeCamera=prefs.followHits&&!!state.battle?.wake?.run
@@ -1891,7 +1893,7 @@ async function finishBattleSave(leave,expected){
     return show('Battle saved','<p>Chart changes could not be saved. Continuing later may show an older line or no line.</p>'+exit,'Resume')
   }
   if(leave)return home()
-  show('Battle saved','<p>'+boatLocation(s)+' · '+clock(s.time)+'. Choose Continue battle on the title screen to open the paused chart.</p>','Resume')
+  show('Battle saved','<p>'+boatLocation(s)+' · '+clock(s.time)+'. Open the saved battle from the title screen to return to the paused chart.</p>','Resume')
 }
 // Mirror helm.css without replacing the player's choice at narrow widths.
 const compactWidth=matchMedia('(min-width:1100px)')
@@ -1980,13 +1982,13 @@ const actions={
   resumeTab:()=>{
     if(!consumeTab(tabSlot)){
       tabSlot=readTab()
-      tabButton()
+      resumeButtons()
       restoreHint()
       return show('Tab recovery changed','<p>Check the title screen for the available saves.</p>')
     }
     const {replay}=tabSlot
     tabSlot=null
-    tabButton()
+    resumeButtons()
     inset=true
     start(replay.state,replay)
   },
@@ -2858,7 +2860,7 @@ document.onkeydown=e=>{
 window.onresize=()=>{if(s)refresh()}
 window.addEventListener('pagehide',event=>{
   // A cached page already retains the live simulation.
-  if(!event.persisted)checkpointTab(s,inputs)
+  if(!event.persisted)checkpointTab(s,inputs,undefined,{manualJournal,pending:tabSlot?.value})
 })
 document.onvisibilitychange=()=>{
   meter.reset()
