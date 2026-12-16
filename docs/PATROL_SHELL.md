@@ -1,5 +1,7 @@
 # Four-corner patrol HUD
 
+[Run the live comparison with the original HUD](HUD_TRIAL.md) for the five-second read and paired hands-on tasks.
+
 ## Keeping a station open across views
 
 Open Systems from Stations and press V. The same controls stay in place while the chart gives way to the exterior. Press V again to return. Orders works the same way whether opened from Stations or the task. Escape returns focus to the original opener. Clicking the view switch instead of pressing V keeps focus on the button for the return trip.
