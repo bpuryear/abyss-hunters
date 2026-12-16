@@ -737,6 +737,10 @@ function endMeasure(){
   measuring=false
   ruler.cancel()
 }
+function measurePrompt(compact=false){
+  const step=ruler.active?'Mark '+(ruler.points.length?'B':'A'):'Measure again'
+  return step+(compact?' · Enter or click · Esc ends':' · Arrows pan · Enter at center or click · Esc to finish')
+}
 const chartMeasure={
   get active(){return measuring},
   get picking(){return measuring&&ruler.active&&ruler.points.length===1},
@@ -1207,11 +1211,24 @@ function patrolShell(active,objective,inlineDamage,commandLine,projection){
   updateCell($('orderDetails'),values.orders)
   updateCell($('nextChange'),values.next)
   const hint=$('hintText')
-  // Skipping a patch leaves the leak active. The clock already says Paused.
-  if(values.floodWarning&&(plotting||paused&&stopReason===patchSaved)){
-    updateCell(hintDetail,plotting?plotPrompt(true):patchSaved)
-    hint.replaceChildren(values.floodWarning,hintDetail)
-    return
+  hint.toggleAttribute('data-danger',values.floodDanger)
+  // Keep the current water state above transient instructions. The clock
+  // already carries the pause state and rate.
+  if(values.floodWarning){
+    // Coast hides routine hints. Keep the alert visible there too.
+    $('hint').classList.add('alarm')
+    let detail=''
+    if(paused&&stopReason&&stopReason!=='Battle restored'&&!plotting)
+      detail=hint.textContent.replace(/^PAUSED · /,'')
+    else if(seeking&&!paused)detail='Next event · N to stop'
+    else if(plotting)detail=plotPrompt(true)
+    else if(measuring)detail=measurePrompt(true)
+    else if(inlineDamage)detail=inlineDamage
+    if(detail){
+      updateCell(hintDetail,detail)
+      hint.replaceChildren(values.floodWarning,hintDetail)
+      return
+    }
   }
   if(!plotting&&!measuring&&!seeking&&!inlineDamage&&(!paused||!stopReason||stopReason==='Battle restored')){
     const lane=$(s.battle.traffic.diverted?'alternateLane':'mainLane')
@@ -1530,8 +1547,7 @@ function refresh(){
     }
   }
   if(measuring&&!inlineDamage&&!seeking&&(!paused||!stopReason||stopReason==='Battle restored')){
-    const step=ruler.active?'Mark '+(ruler.points.length?'B':'A'):'Measure again'
-    $('hintText').textContent=(paused&&!shell?'Paused · ':'')+step+' · Arrows pan · Enter at center or click · Esc to finish'
+    $('hintText').textContent=(paused&&!shell?'Paused · ':'')+measurePrompt()
   }
   // Compact and exterior views have no sidebar history. Keep their incident strip.
   const inSidebar=s.single&&!external&&!$('game').classList.contains('folded')&&innerHeight>=700

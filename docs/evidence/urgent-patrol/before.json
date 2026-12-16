@@ -1,0 +1,778 @@
+{
+  "baseline": true,
+  "sha256": "a4b6dc6d82852db85c543ae3b754c2697798c346b7813a29d9ef02f5ede29d89",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 100,
+      "steps": [
+        {
+          "stage": "restored",
+          "hint": "Water 12% rising · Drive max 5 kn",
+          "visible": true,
+          "symbol": "none",
+          "free": true,
+          "lines": 1,
+          "fits": true,
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "",
+          "measure": "false",
+          "distance": ""
+        },
+        {
+          "stage": "first",
+          "hint": "Mark A · Arrows pan · Enter at center or click · Esc to finish",
+          "visible": true,
+          "symbol": "none",
+          "free": true,
+          "lines": 2,
+          "fits": true,
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "map",
+          "measure": "true",
+          "distance": "Choose start"
+        },
+        {
+          "stage": "second",
+          "hint": "Mark B · Arrows pan · Enter at center or click · Esc to finish",
+          "visible": true,
+          "symbol": "none",
+          "free": true,
+          "lines": 2,
+          "fits": true,
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "map",
+          "measure": "true",
+          "distance": "3.35 km"
+        },
+        {
+          "stage": "distance",
+          "hint": "Measure again · Arrows pan · Enter at center or click · Esc to finish",
+          "visible": true,
+          "symbol": "none",
+          "free": true,
+          "lines": 2,
+          "fits": true,
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "map",
+          "measure": "true",
+          "distance": "3.35 km"
+        },
+        {
+          "stage": "cancel",
+          "hint": "Water 12% rising · Drive max 5 kn",
+          "visible": true,
+          "symbol": "none",
+          "free": true,
+          "lines": 1,
+          "fits": true,
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "map",
+          "measure": "false",
+          "distance": "3.35 km"
+        },
+        {
+          "stage": "seek",
+          "hint": "32× · Running to next event · N to stop",
+          "visible": true,
+          "symbol": "none",
+          "free": true,
+          "lines": 1,
+          "fits": true,
+          "clock": "08:10",
+          "paused": false,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "map",
+          "measure": "false",
+          "distance": "3.35 km"
+        },
+        {
+          "stage": "stopped",
+          "hint": "Water 12% rising · Drive max 5 kn",
+          "visible": true,
+          "symbol": "none",
+          "free": true,
+          "lines": 1,
+          "fits": true,
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "map",
+          "measure": "false",
+          "distance": "3.35 km"
+        },
+        {
+          "stage": "returned",
+          "hint": "Water 12% rising · Drive max 5 kn",
+          "visible": true,
+          "symbol": "none",
+          "free": true,
+          "lines": 1,
+          "fits": true,
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "map",
+          "measure": "false",
+          "distance": "3.35 km"
+        },
+        {
+          "stage": "coast",
+          "hint": "Water 12% rising · Drive max 5 kn",
+          "visible": false,
+          "symbol": "none",
+          "free": true,
+          "lines": 0,
+          "fits": true,
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "stationsToggle",
+          "measure": "false",
+          "distance": "3.35 km"
+        },
+        {
+          "stage": "event",
+          "hint": "PAUSED · Bergen near West exit · Compare exits",
+          "visible": true,
+          "symbol": "none",
+          "free": true,
+          "lines": 2,
+          "fits": true,
+          "clock": "08:41",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "stationsToggle",
+          "measure": "false",
+          "distance": "3.35 km"
+        },
+        {
+          "stage": "pump",
+          "hint": "PAUSED · Bergen near West exit · Compare exits",
+          "visible": true,
+          "symbol": "none",
+          "free": true,
+          "lines": 2,
+          "fits": true,
+          "clock": "08:41",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "stationsToggle",
+          "measure": "false",
+          "distance": "3.35 km"
+        }
+      ],
+      "history": "Heavy seas building. Stay at least 15 m below.\nDrive patch window closed\nSable hit. Drive damaged · speed limited. Flooding.\nBergen · Berth reopened. Under way.\nBergen · Berth closed. Slowing to a stop.\nPatrol started."
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "steps": [
+        {
+          "stage": "restored",
+          "hint": "Water 12% rising · Drive max 5 kn",
+          "visible": true,
+          "symbol": "none",
+          "free": true,
+          "lines": 1,
+          "fits": true,
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "",
+          "measure": "false",
+          "distance": ""
+        },
+        {
+          "stage": "first",
+          "hint": "Mark A · Arrows pan · Enter at center or click · Esc to finish",
+          "visible": true,
+          "symbol": "none",
+          "free": true,
+          "lines": 2,
+          "fits": true,
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "map",
+          "measure": "true",
+          "distance": "Choose start"
+        },
+        {
+          "stage": "second",
+          "hint": "Mark B · Arrows pan · Enter at center or click · Esc to finish",
+          "visible": true,
+          "symbol": "none",
+          "free": true,
+          "lines": 2,
+          "fits": true,
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "map",
+          "measure": "true",
+          "distance": "2.60 km"
+        },
+        {
+          "stage": "distance",
+          "hint": "Measure again · Arrows pan · Enter at center or click · Esc to finish",
+          "visible": true,
+          "symbol": "none",
+          "free": true,
+          "lines": 2,
+          "fits": true,
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "map",
+          "measure": "true",
+          "distance": "2.60 km"
+        },
+        {
+          "stage": "cancel",
+          "hint": "Water 12% rising · Drive max 5 kn",
+          "visible": true,
+          "symbol": "none",
+          "free": true,
+          "lines": 1,
+          "fits": true,
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "map",
+          "measure": "false",
+          "distance": "2.60 km"
+        },
+        {
+          "stage": "seek",
+          "hint": "32× · Running to next event · N to stop",
+          "visible": true,
+          "symbol": "none",
+          "free": true,
+          "lines": 2,
+          "fits": true,
+          "clock": "08:10",
+          "paused": false,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "map",
+          "measure": "false",
+          "distance": "2.60 km"
+        },
+        {
+          "stage": "stopped",
+          "hint": "Water 12% rising · Drive max 5 kn",
+          "visible": true,
+          "symbol": "none",
+          "free": true,
+          "lines": 1,
+          "fits": true,
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "map",
+          "measure": "false",
+          "distance": "2.60 km"
+        },
+        {
+          "stage": "returned",
+          "hint": "Water 12% rising · Drive max 5 kn",
+          "visible": true,
+          "symbol": "none",
+          "free": true,
+          "lines": 1,
+          "fits": true,
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "map",
+          "measure": "false",
+          "distance": "2.60 km"
+        },
+        {
+          "stage": "coast",
+          "hint": "Water 12% rising · Drive max 5 kn",
+          "visible": false,
+          "symbol": "none",
+          "free": true,
+          "lines": 0,
+          "fits": true,
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "stationsToggle",
+          "measure": "false",
+          "distance": "2.60 km"
+        },
+        {
+          "stage": "event",
+          "hint": "PAUSED · Bergen near West exit · Compare exits",
+          "visible": true,
+          "symbol": "none",
+          "free": true,
+          "lines": 2,
+          "fits": true,
+          "clock": "08:41",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "stationsToggle",
+          "measure": "false",
+          "distance": "2.60 km"
+        },
+        {
+          "stage": "pump",
+          "hint": "PAUSED · Bergen near West exit · Compare exits",
+          "visible": true,
+          "symbol": "none",
+          "free": true,
+          "lines": 2,
+          "fits": true,
+          "clock": "08:41",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "stationsToggle",
+          "measure": "false",
+          "distance": "2.60 km"
+        }
+      ],
+      "history": "Heavy seas building. Stay at least 15 m below.\nDrive patch window closed\nSable hit. Drive damaged · speed limited. Flooding.\nBergen · Berth reopened. Under way.\nBergen · Berth closed. Slowing to a stop.\nPatrol started."
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 120,
+      "steps": [
+        {
+          "stage": "restored",
+          "hint": "Water 12% rising · Drive max 5 kn",
+          "visible": true,
+          "symbol": "none",
+          "free": true,
+          "lines": 1,
+          "fits": true,
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "",
+          "measure": "false",
+          "distance": ""
+        },
+        {
+          "stage": "first",
+          "hint": "Mark A · Arrows pan · Enter at center or click · Esc to finish",
+          "visible": true,
+          "symbol": "none",
+          "free": true,
+          "lines": 2,
+          "fits": true,
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "map",
+          "measure": "true",
+          "distance": "Choose start"
+        },
+        {
+          "stage": "second",
+          "hint": "Mark B · Arrows pan · Enter at center or click · Esc to finish",
+          "visible": true,
+          "symbol": "none",
+          "free": true,
+          "lines": 2,
+          "fits": true,
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "map",
+          "measure": "true",
+          "distance": "2.12 km"
+        },
+        {
+          "stage": "distance",
+          "hint": "Measure again · Arrows pan · Enter at center or click · Esc to finish",
+          "visible": true,
+          "symbol": "none",
+          "free": true,
+          "lines": 2,
+          "fits": true,
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "map",
+          "measure": "true",
+          "distance": "2.12 km"
+        },
+        {
+          "stage": "cancel",
+          "hint": "Water 12% rising · Drive max 5 kn",
+          "visible": true,
+          "symbol": "none",
+          "free": true,
+          "lines": 1,
+          "fits": true,
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "map",
+          "measure": "false",
+          "distance": "2.12 km"
+        },
+        {
+          "stage": "seek",
+          "hint": "32× · Running to next event · N to stop",
+          "visible": true,
+          "symbol": "none",
+          "free": true,
+          "lines": 2,
+          "fits": true,
+          "clock": "08:10",
+          "paused": false,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "map",
+          "measure": "false",
+          "distance": "2.12 km"
+        },
+        {
+          "stage": "stopped",
+          "hint": "Water 12% rising · Drive max 5 kn",
+          "visible": true,
+          "symbol": "none",
+          "free": true,
+          "lines": 1,
+          "fits": true,
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "map",
+          "measure": "false",
+          "distance": "2.12 km"
+        },
+        {
+          "stage": "returned",
+          "hint": "Water 12% rising · Drive max 5 kn",
+          "visible": true,
+          "symbol": "none",
+          "free": true,
+          "lines": 1,
+          "fits": true,
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "map",
+          "measure": "false",
+          "distance": "2.12 km"
+        },
+        {
+          "stage": "coast",
+          "hint": "Water 12% rising · Drive max 5 kn",
+          "visible": false,
+          "symbol": "none",
+          "free": true,
+          "lines": 0,
+          "fits": true,
+          "clock": "08:10",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "stationsToggle",
+          "measure": "false",
+          "distance": "2.12 km"
+        },
+        {
+          "stage": "event",
+          "hint": "PAUSED · Bergen near West exit · Compare exits",
+          "visible": true,
+          "symbol": "none",
+          "free": true,
+          "lines": 2,
+          "fits": true,
+          "clock": "08:41",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "stationsToggle",
+          "measure": "false",
+          "distance": "2.12 km"
+        },
+        {
+          "stage": "pump",
+          "hint": "PAUSED · Bergen near West exit · Compare exits",
+          "visible": true,
+          "symbol": "none",
+          "free": true,
+          "lines": 2,
+          "fits": true,
+          "clock": "08:41",
+          "paused": true,
+          "orders": [
+            "36",
+            "9",
+            "38"
+          ],
+          "journal": "[95,28,490,[[0,\"ocean199-2\",0,\"manual\"]],1576797068]",
+          "focus": "stationsToggle",
+          "measure": "false",
+          "distance": "2.12 km"
+        }
+      ],
+      "history": "Heavy seas building. Stay at least 15 m below.\nDrive patch window closed\nSable hit. Drive damaged · speed limited. Flooding.\nBergen · Berth reopened. Under way.\nBergen · Berth closed. Slowing to a stop.\nPatrol started."
+    }
+  ],
+  "errors": [],
+  "losses": [
+    [
+      1280,
+      "first"
+    ],
+    [
+      1280,
+      "second"
+    ],
+    [
+      1280,
+      "distance"
+    ],
+    [
+      1280,
+      "seek"
+    ],
+    [
+      1280,
+      "coast"
+    ],
+    [
+      1280,
+      "event"
+    ],
+    [
+      1280,
+      "pump"
+    ],
+    [
+      1440,
+      "first"
+    ],
+    [
+      1440,
+      "second"
+    ],
+    [
+      1440,
+      "distance"
+    ],
+    [
+      1440,
+      "seek"
+    ],
+    [
+      1440,
+      "coast"
+    ],
+    [
+      1440,
+      "event"
+    ],
+    [
+      1440,
+      "pump"
+    ],
+    [
+      1920,
+      "first"
+    ],
+    [
+      1920,
+      "second"
+    ],
+    [
+      1920,
+      "distance"
+    ],
+    [
+      1920,
+      "seek"
+    ],
+    [
+      1920,
+      "coast"
+    ],
+    [
+      1920,
+      "event"
+    ],
+    [
+      1920,
+      "pump"
+    ]
+  ]
+}

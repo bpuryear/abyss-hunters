@@ -11,7 +11,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bi
   args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader']})
 const report={baseline,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[],losses:[]}
 try{
-  for(const [width,height,scale] of [[800,600,120],[1280,720,100]])for(const late of [false,true]){
+  for(const [width,height,scale] of [[1440,900,120],[1280,720,100]])for(const late of [false,true]){
     const run={width,height,scale,late}
     report.runs.push(run)
     const p=await browser.newPage({viewport:{width,height},storageState:{cookies:[],origins:[

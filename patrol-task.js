@@ -154,5 +154,6 @@ export function patrolTask(s,objective='',command,projection){
     if(draining&&limit.cause==='Water'&&line===limitLine)return false
     return water.urgent||line!==progress||!convoy?.waiting
   })
-  return {task,deadline,next,floodWarning:join([flood,fatal]),exception:join(alerts.slice(0,2))||convoy?.waiting||'',orders}
+  const floodDanger=!!fatal||water.trend==='Rising'
+  return {task,deadline,next,floodDanger,floodWarning:join([flood,fatal]),exception:join(alerts.slice(0,2))||convoy?.waiting||'',orders}
 }

@@ -99,3 +99,25 @@ npm test
 ```
 
 An [independent fresh patrol](evidence/station-continuity/fresh.json) at 1440×900 started outside. Tab to the lane button in Orders and press V. The button kept keyboard focus on the chart. Clicking Exterior left Orders open. Escape returned to the task. Systems survived V both ways, then Escape returned to Stations. Camera and Chart tools each closed on V. The focused element passed a center hit test in all 13 samples.
+
+## Alert priority during chart work
+
+Continue the damaged 08:10 journal from the [desktop replay](evidence/urgent-patrol/after.json). Under Stations → Chart tools choose Measure, press Enter, pan right and press Enter again. Escape ends measurement. Press N to advance to the next event. Pressing N again cancels the advance. Try Coast after canceling, then return and let the next event stop the clock at 08:41. Press B to start the pumps.
+
+| 1440×900 at 120% | [Main at 8d24c24](evidence/urgent-patrol/before.json) | [Revised](evidence/urgent-patrol/after.json) |
+| --- | --- | --- |
+| Mark B | [Instructions only](evidence/urgent-patrol/second-before.jpg) | [Water and ruler](evidence/urgent-patrol/second-after.jpg) |
+| Coast | [Hidden](evidence/urgent-patrol/coast-before.jpg) | [Water and speed limit](evidence/urgent-patrol/coast-after.jpg) |
+| 08:41 automatic stop | [Bergen only](evidence/urgent-patrol/event-before.jpg) | [Water and stop reason](evidence/urgent-patrol/event-after.jpg) |
+
+Across 1280×720 at 100%, 1440×900 and 1920×1080 at 120%, seven of eleven samples per display lost the water status on main. All 33 revised samples showed the current state in one or two lines without overlapping the checked controls. Water rose from 12% to 17%. Starting the pumps at 08:41 changed rising to falling and removed the warning glyph. Orders, pause, time, distance, stored journal and the pre-event Watch text matched the baseline. The replay uses a controlled browser clock on Linux Chromium.
+
+Independent review called out a paused event that could otherwise show an instruction to stop time. An [independent pointer replay](evidence/urgent-patrol/pointer.json) measured 6.48 km and checked Watch and Escape after the stop. [Repeating that path on the final build](evidence/urgent-patrol/pointer-final.json) checks the same return. Watch retains the original flooding report but omits the Bergen proximity stop. The live chart explains that stop. Persistent event history remains open under #102.
+
+```sh
+BUILD=/tmp/8d24c24.html OUT=results/urgent-before node tools/urgent-patrol.mjs --baseline
+npm run build && npm run offline
+OUT=results/urgent-after node tools/urgent-patrol.mjs
+OUT=results/crew-desktop node tools/crew-warning.mjs
+npm test
+```

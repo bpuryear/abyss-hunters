@@ -49,6 +49,12 @@
     font:600 1rem/1.3 var(--display);padding:8px 12px;box-shadow:none
   }
   & #hintText:has(.hintDetail){display:block}
+  /* Let a two-line warning grow with enlarged desktop text. */
+  @media(min-width:1280px){
+    & #stage #hint:has(.hintDetail){max-width:23rem}
+  }
+  & #hintText[data-danger]{color:#ff998c}
+  & #hintText[data-danger]::before{content:'⚠ ';font-family:system-ui}
   & .hintDetail{display:block;color:#c5d6db;font-weight:500}
   & #stage #hint:has(#hintText:empty):not(:has(button:not([hidden]))){display:none}
   /* Borrow the empty hint only while the full chart has keyboard focus. */

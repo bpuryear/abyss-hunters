@@ -380,6 +380,7 @@ test('Skip keeps the current leak and breach risk separate from the crew receipt
     const {state:s,inputs}=crewDrill()
     for(let i=0;i<elapsed;i++)step(s)
     assert.equal(patrolTask(s).floodWarning,warning)
+    assert.equal(patrolTask(s).floodDanger,true)
     assert.equal(order(s,'declinePatch'),true)
     record(inputs,s,'declinePatch')
     const restored=decodeBattle(encodeBattle(s,inputs)).state
