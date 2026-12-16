@@ -1,5 +1,7 @@
 # Project Abyss
 
+**[Long patrol recovery](docs/TAB_RECOVERY.md)** · After reloading an interrupted Long patrol in the same browser tab, choose Resume tab for the paused boat. Continue battle opens the manual save. Use Save battle before closing the tab.
+
 **0.220 · [Depth forecast cursor](docs/PROFILE220.md)** · Press Y and hover over the profile or projected chart path to see the same moment in both views. Chart clicks still control the helm.
 
 **0.219 · [Northern kelp](docs/KELP219.md)** · Look for moving stands in water 5–32 m deep off Norway and Iceland. Use Balanced or higher in the submerged exterior.

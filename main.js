@@ -48,7 +48,7 @@ import {exitOffer,pilotTimes} from './return-pilot.js'
 import {convoyEvent,convoyIncident} from './convoy.js'
 import {wakePanel,updateWake} from './wake-ui.js'
 import {guardedSave} from './save-lock.js'
-import {tryCrewAction,record,saveBattle,unchangedBattle,battleSnapshot,retryAt,pilotDrill,holdDrill,stormDrill,crewDrill} from './single-check.js'
+import {checkpointTab,readTab,consumeTab,tryCrewAction,record,saveBattle,unchangedBattle,battleSnapshot,retryAt,pilotDrill,holdDrill,stormDrill,crewDrill} from './single-check.js'
 let inputs=[],replacement=null
 function order(state,key,value){
   const accepted=key==='fire'&&state?.single
@@ -181,12 +181,20 @@ function regionalMode(b){
 }
 const opening=startEncounter(...quickStart)
 let titleSlot,titleExpected
+let tabSlot=readTab()
+function tabButton(){
+  const button=act('resumeTab')
+  button.hidden=!tabSlot
+  if(tabSlot)button.textContent='Resume tab · '+clock(tabSlot.replay.state.time)
+}
+tabButton()
 const boatLocation=state=>'Sable · '+regions[state.battle.relief164??2].name
 function describeMode(button){
   if(!button?.dataset.hint)return
   menu.querySelector('.preferred')?.classList.remove('preferred')
   button.classList.add('preferred')
-  const state=button===act('ocean')?opening:button===act('continueBattle')?titleSlot.state:null
+  const state=button===act('ocean')?opening:button===act('continueBattle')?titleSlot.state:
+    button===act('resumeTab')?tabSlot?.replay.state:null
   $('menuLocation').textContent=state?boatLocation(state):button.textContent
   $('menuConditions').hidden=!state
   const recap=state&&state!==opening&&resumeBrief(state)
@@ -196,7 +204,7 @@ function describeMode(button){
     $('menuLocation').textContent+=' · '+clock(state.time)+' elapsed · '+clock(state.deadline-state.time)+' left'
     $('menuRecap').textContent=recap.orders
     $('menuConditions').textContent=recap.status
-    $('menuHint').textContent=recap.window
+    $('menuHint').textContent=button===act('resumeTab')?button.dataset.hint:recap.window
     return
   }
   if(state){
@@ -1969,6 +1977,19 @@ const actions={
     refresh()
     actions.supportDeck()
   },
+  resumeTab:()=>{
+    if(!consumeTab(tabSlot)){
+      tabSlot=readTab()
+      tabButton()
+      restoreHint()
+      return show('Tab recovery changed','<p>Check the title screen for the available saves.</p>')
+    }
+    const {replay}=tabSlot
+    tabSlot=null
+    tabButton()
+    inset=true
+    start(replay.state,replay)
+  },
   continueBattle:()=>{
     const snapshot=unchangedBattle(titleExpected)?{slot:titleSlot}:battleSnapshot()
     const slot=snapshot.slot
@@ -2835,6 +2856,10 @@ document.onkeydown=e=>{
   if(a){e.preventDefault();actions[a]()}
 }
 window.onresize=()=>{if(s)refresh()}
+window.addEventListener('pagehide',event=>{
+  // A cached page already retains the live simulation.
+  if(!event.persisted)checkpointTab(s,inputs)
+})
 document.onvisibilitychange=()=>{
   meter.reset()
   adaptive.sample(performance.now(),false)

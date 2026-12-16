@@ -1101,7 +1101,7 @@ body:has(#panel[open] #convoySheet) #hint{visibility:hidden}
 .menuGroup+.menuGroup{margin-top:1em}
 .menuGroup h2{font:500 max(12px,.72em)/1.8 var(--mono);text-transform:uppercase;letter-spacing:.15em;color:#c2bca9;margin-bottom:.3em}
 #home .menuGroup button{font-size:.97em;line-height:1.93;letter-spacing:.012em;text-align:left}
-#home nav:has(.menuGroup button[data-act=continueBattle]:not([hidden]),[data-act=resume]:not([hidden]),[data-act=dock]:not([hidden])) .menuGroup button{line-height:1.68}
+#home nav:has(.menuGroup button[data-act=continueBattle]:not([hidden]),[data-act=resumeTab]:not([hidden]),[data-act=resume]:not([hidden]),[data-act=dock]:not([hidden])) .menuGroup button{line-height:1.68}
 #holdLoss:not([hidden]){
   display:flex;align-items:center;gap:14px;margin-top:10px;padding:6px 8px 6px 12px;
   border-left:3px solid #903d2b;background:#d6d0bc;color:#273c39;font:14px var(--display)
