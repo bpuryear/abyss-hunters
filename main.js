@@ -1,3 +1,6 @@
+import './sub-study.css'
+import {study} from './sub-study.js'
+let refreshStudy
 import {resumeBrief,replacementBrief,resumeLabels} from './resume-brief.js'
 import {distanceLabel,measureTool,travelTime} from './chart-measure.js'
 import {liveForecast} from './live-forecast.js'
@@ -1403,6 +1406,7 @@ function refresh(){
   updateAhead(s,photo)
   bridgeLayout(compactReturn)
   patrolLayout()
+  refreshStudy??=study();refreshStudy()
   if(!$('map').hidden&&(!film||filmDetails)){
     const draft=panel.open&&($('detourPreview')||$('passageReview'))?.draft
     if(draft&&!(external&&draft.goal)){

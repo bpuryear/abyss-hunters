@@ -1,4 +1,5 @@
 # Working agreements
+**#102 · Roadmap study/sub-helm** · Test Open ocean, change one helm order, orbit, Watch and return. Isolated study only. Build owns production integration.
 
 ## Build agent ↔ roadmap agent
 

@@ -1,0 +1,47 @@
+#helmStudy,#studyTools,.readDial{display:none}
+#game.single.exterior.bridge:has(#depthAhead[hidden]){
+ & #studyTools{position:fixed;z-index:5;right:16px;bottom:148px;display:block}
+ & #studyTools, & #helmStudy button, & .readDial{color:#edf6f0;background:#081b23f7;border:0;box-shadow:none;padding:0 15px;height:44px;font:600 15px var(--display);border-radius:0}
+ & :is(#studyTools,#helmStudy button,.readDial):hover{background:#254652}
+ & :is(#studyTools,#helmStudy button,.readDial):focus-visible{outline:2px solid #ffd48a;outline-offset:-3px}
+}
+#game.single.exterior.bridge.cleanSea{
+ & #studyTools{bottom:18px;border-left:1px solid #486267}
+ & #helmStudy{display:flex;position:fixed;z-index:4;right:calc(16px + var(--tools));bottom:18px}
+ & #helmStudy button{border-right:1px solid #39505b}
+ & #top .stations, & #top .timer [data-act=nextEvent], & #viewTools, & #stage #battle, & #watchLine, & #stage #map, & #stage #watch, & #viewRibbon, & #patrolBand{display:none!important}
+ & #stage #hint{top:74px;right:16px;font:15px var(--display)}
+ & #stage #hint.simplePause{display:none}
+ & #top{inset:16px 16px auto;align-items:center;gap:0}
+ & #top button, & #top #clock{height:44px;background:#081b23f7;color:#f2f7f4;border:0;box-shadow:none;font-size:15px;min-width:44px}
+ & #top #clock{padding:4px 10px}
+ & #top [data-act=pause]{width:auto;display:flex;align-items:center;padding:0 10px;gap:8px}
+ & #top [data-act=pause]::after{content:'Running'}
+ & #top [data-act=pause].active::after{content:'Paused';color:#a4e7d4}
+ & #top #studyTask{pointer-events:auto;text-align:left;border-left:2px solid #97d8c6;padding:0 15px;max-width:54vw}
+ & #helm.helm-bank{left:16px;bottom:18px;width:408px;height:108px;display:flex;gap:0;overflow:visible;background:#071b23f7;border:0;border-top:2px solid #9bd8cc;box-shadow:none;z-index:4}
+ & #helm .instrument{width:136px;display:flex;flex-direction:column;align-items:stretch;justify-content:start;border-right:1px solid #38535c;padding:0;background:none;box-shadow:none;overflow:visible}
+ & #helm .instrument :is(.helm-tools,.thermal,#helmColumn,#toggleAhead,.dial-head label), & #helm .damage-panel{display:none}
+ & #helm .readDial{display:block;text-align:left;text-transform:uppercase;letter-spacing:1px;color:#a4cdc7;background:transparent;height:100%;width:100%;padding:0 0 64px 15px;position:absolute;inset:0;cursor:pointer;z-index:2;font-size:14px}
+ & #helm .readDial:hover,& #helm .readDial[aria-expanded=true]{background:#b0f8ef15}
+ & #helm .dial-head{position:absolute;left:15px;top:36px;display:block;pointer-events:none}
+ & #helm .actual{font:25px/30px var(--mono);color:#f7fbf4;display:block;margin:0}
+ & #helm .ordered{display:none}
+ & #helm .pending .ordered{display:block;font:14px/23px var(--mono);padding:0;border:none;color:#ffd187}
+ & #helm #helmTurn{position:absolute;left:83px;top:6px}
+ & #helm .instrument .control-line{display:none}
+ & #helm .instrument.editDial .control-line{display:grid;position:absolute;bottom:116px;left:0;width:320px;padding:12px;background:#081b23fa;border-top:2px solid #ffcf80;grid-template-columns:42px auto 42px;z-index:4}
+ & #helm .control-line :is(button,.tape){height:42px}
+ & #helm .control-line .increments{top:12px}
+ & #helm .control-line .increments i span{font-size:13px;top:6px}
+}
+#game:not(.cleanSea) #studyTask{display:none}
+#game #studyTools[hidden]{display:none!important} #game #studyTools{width:143px;padding:0 5px!important} #game{--tools:143px}
+#game.single.exterior.bridge.cleanSea #studyTools{bottom:18px!important}
+#game.single.exterior.bridge.cleanSea #top #studyTask{font-size:15px}
+#game.single.exterior.bridge.cleanSea #helm .instrument.editDial{z-index:6}
+#game.single.exterior.bridge.cleanSea #helm .instrument.editDial .control-line{overflow:visible}
+#game.single.exterior.bridge.cleanSea #helm .instrument.editDial .control-line button{width:42px}
+#game.single.exterior.bridge.cleanSea #helm .instrument .readDial{background:transparent!important;box-shadow:none!important}
+#game.single.exterior.bridge.cleanSea #helm .instrument:has(.readDial:hover),#game.single.exterior.bridge.cleanSea #helm .instrument.editDial{background:#183c45}
+#game.single.exterior.bridge.cleanSea #helm .instrument .readDial:focus-visible{outline:2px solid #fbd38b!important;outline-offset:-3px}
