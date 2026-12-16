@@ -265,3 +265,5 @@ Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) and [#3](htt
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art owns `art/atlantic-studies` on #249. [Four crossings, animation checks and paired reviews](docs/ATLANTIC_STUDIES.md). Compare Whidbey Island with Newport, then test the 1943 crossings in Coastal drill, including a save and reload. Build retains saves, schedule and controls.
 
 Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art owns `art/pacific-1944` on #254. [Review Fletcher, Enterprise and Yamato](docs/PACIFIC_STUDIES.md) in Coastal drill at 960 and 1440, check the deck loops at common scale and restore each crossing. Build retains the campaign and controls.
+
+Art · [#215](https://github.com/bpuryear/abyss-hunters/issues/215) with #3. Art owns `art/mediterranean-1917` on #257. [Review Conte di Cavour, Courbet and Tegetthoff](docs/MEDITERRANEAN.md) in Coastal drill. Check the three silhouettes in motion, deck view, zoom and save restoration at common scale. Build retains schedule, campaign and controls.

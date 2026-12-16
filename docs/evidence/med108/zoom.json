@@ -1,0 +1,101 @@
+[
+  {
+    "id": "cavour",
+    "tag": "near",
+    "frame": 5,
+    "geometry": 979,
+    "length": 176.17529296875,
+    "distance": 489.07736249516273,
+    "start": 0,
+    "count": 74004,
+    "total": 74004
+  },
+  {
+    "id": "cavour",
+    "tag": "far",
+    "frame": 6,
+    "geometry": 979,
+    "length": 176.17529296875,
+    "distance": 897.839608803864,
+    "start": 0,
+    "count": 52098,
+    "total": 74004
+  },
+  {
+    "id": "cavour",
+    "tag": "return",
+    "frame": 7,
+    "geometry": 979,
+    "length": 176.17529296875,
+    "distance": 489.07736249516273,
+    "start": 0,
+    "count": 74004,
+    "total": 74004
+  },
+  {
+    "id": "courbet",
+    "tag": "near",
+    "frame": 5,
+    "geometry": 979,
+    "length": 166.07528686523438,
+    "distance": 461.0391629194016,
+    "start": 0,
+    "count": 71466,
+    "total": 71466
+  },
+  {
+    "id": "courbet",
+    "tag": "far",
+    "frame": 6,
+    "geometry": 979,
+    "length": 166.07528686523438,
+    "distance": 846.3564539445912,
+    "start": 0,
+    "count": 50598,
+    "total": 71466
+  },
+  {
+    "id": "courbet",
+    "tag": "return",
+    "frame": 7,
+    "geometry": 979,
+    "length": 166.07528686523438,
+    "distance": 461.0391629194015,
+    "start": 0,
+    "count": 71466,
+    "total": 71466
+  },
+  {
+    "id": "tegetthoff",
+    "tag": "near",
+    "frame": 5,
+    "geometry": 979,
+    "length": 152.27528381347656,
+    "distance": 422.7150101621212,
+    "start": 0,
+    "count": 72948,
+    "total": 72948
+  },
+  {
+    "id": "tegetthoff",
+    "tag": "far",
+    "frame": 6,
+    "geometry": 979,
+    "length": 152.27528381347656,
+    "distance": 775.9996562814806,
+    "start": 0,
+    "count": 54636,
+    "total": 72948
+  },
+  {
+    "id": "tegetthoff",
+    "tag": "return",
+    "frame": 7,
+    "geometry": 979,
+    "length": 152.27528381347656,
+    "distance": 422.7150101621212,
+    "start": 0,
+    "count": 72948,
+    "total": 72948
+  }
+]

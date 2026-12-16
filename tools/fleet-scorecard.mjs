@@ -2,12 +2,13 @@
 // node tools/fleet-scorecard.mjs /tmp/silhouettes.json
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {navalRegister,waveTwo,waveFour,auxiliaryDecks,norwegianPair,atlanticStudies,pacificStudies,yardShips} from '../naval-register.js'
+import {navalRegister,waveTwo,waveFour,auxiliaryDecks,norwegianPair,atlanticStudies,pacificStudies,mediterraneanStudies,yardShips} from '../naval-register.js'
 import {regions,fleets,transitRegion,vesselFor} from '../regions.js'
 import yard from '../models/yard.json' with {type:'json'}
 import refit from '../models/refit.json' with {type:'json'}
 import anchors from '../models/anchors.json' with {type:'json'}
 import outfit from '../models/outfit.json' with {type:'json'}
+import {plumeTriangles} from '../models/funnels.js'
 import {pennant} from '../models/pennant.js'
 import packed from '../models/naval.json' with {type:'json'}
 import initial from '../docs/evidence/atlantic12/metrics.json' with {type:'json'}
@@ -22,20 +23,20 @@ csv(['model','selection','name','nation','role','year','region','length_m','beam
      'source_PR','edition','owner','scheduled_actor','scheduled_name','crossing','pin',
      'before_hull','hull','distant_hull','near_draws','distant_draws','hull_buffer_bytes','hull_gzip_bytes',
      'before_side_IoU','side_IoU','top_IoU','fittings','distant_fittings','fittings_gzip_bytes',
-     'independent_motions','near_total','distant_total','outfit_triangles','mount'])
+     'independent_motions','near_total','distant_total','outfit_triangles','mount','smoke_triangles'])
 for(const unit of navalRegister){
   const id=unit.model,transit='transit-'+id
   const region=transitRegion(transit)
   const slot=fleets[region].findIndex(x=>x.model===id)
   const actor=slots[slot]
   const record=packed[id]??yard[id],now=get(rows,id)
-  const site=anchors[id]
+  const site=anchors[id],smoke=plumeTriangles(id)
   const extra=site?outfit.lamp.triangles+34+(site.mount?outfit.plinth.triangles+outfit.pod.triangles:0):0
   const gear=record.deck??refit[id]
   const clothTriangles=record.pin?pennant(record.pin).mesh.geometry.index.count/3:0
   const old=get(additions.rows,id)??get(eras.rows,id)
   assert.ok(now.sha256&&(yardShips.includes(unit)||old?.sha256),'Run check-naval.mjs with the path to the Blender exports')
-  const source=pacificStudies.includes(unit)?'pacific':atlanticStudies.includes(unit)?254:norwegianPair.includes(unit)?249:auxiliaryDecks.includes(unit)?243:waveFour.includes(unit)?237:yardShips.includes(unit)?228:waveTwo.includes(unit)?218:get(initial.rows,id)?203:207
+  const source=mediterraneanStudies.includes(unit)?'mediterranean':pacificStudies.includes(unit)?257:atlanticStudies.includes(unit)?254:norwegianPair.includes(unit)?249:auxiliaryDecks.includes(unit)?243:waveFour.includes(unit)?237:yardShips.includes(unit)?228:waveTwo.includes(unit)?218:get(initial.rows,id)?203:207
   const edition=old?'refit':'new'
   assert.equal(regions[region].year,unit.year)
   assert.equal(now.triangles,record.triangles)
@@ -45,8 +46,8 @@ for(const unit of navalRegister){
   for(const key of slots.slice(5))assert.equal(vesselFor({region,transit},key),unit)
   csv([id,transit,unit.name,unit.nation,unit.role,unit.year,regions[region].name,unit.length,unit.beam,
     source,edition,'Art',actor??'-',actor?fleets[region][slot].name:'-','Coastal drill',record.pin?'pennant':'-',
-    old?.triangles??'-',now.triangles,now.distant,(record.pin?3:2)+(site?2:0),gear.distant?2:1,record.vertices*24+record.triangles*6,
+    old?.triangles??'-',now.triangles,now.distant,(record.pin?3:2)+(site?2:0)+Number(smoke>0),gear.distant?2:1,record.vertices*24+record.triangles*6,
     Buffer.from(record.data,'base64').length,old?.side??'-',now.side,now.top,gear.triangles,gear.distant,
     Buffer.from(gear.data,'base64').length,gear.tracks.filter(t=>t.amplitude!==0).length+Number(!!site)+Number(!!site?.mount),
-    now.triangles+gear.triangles+clothTriangles+extra,now.distant+gear.distant,extra,site?.mount?'yes':'-'])
+    now.triangles+gear.triangles+clothTriangles+extra+smoke,now.distant+gear.distant,extra,site?.mount?'yes':'-',smoke])
 }
