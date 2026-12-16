@@ -1,0 +1,252 @@
+{
+  "sha": "0a4822d28b1072c318ef09af9ffa62526bc48943c891826811eb085c4cb56661",
+  "errors": [],
+  "shots": [
+    {
+      "name": "ordered",
+      "time": "00:00",
+      "turn": "",
+      "order": "108",
+      "actual": "036°",
+      "gyro": "rotate(36)",
+      "speed": "9 kn",
+      "depth": "38 m",
+      "rate": "1×"
+    },
+    {
+      "name": "reversed",
+      "time": "00:06",
+      "turn": "Turning right",
+      "order": "0",
+      "actual": "043°",
+      "gyro": "rotate(42.825000000000045)",
+      "speed": "9 kn",
+      "depth": "38 m",
+      "rate": "1×"
+    },
+    {
+      "name": "momentum",
+      "time": "00:09",
+      "turn": "Turning right",
+      "order": "0",
+      "actual": "045°",
+      "gyro": "rotate(44.85000000000002)",
+      "speed": "9 kn",
+      "depth": "38 m",
+      "rate": "1×"
+    },
+    {
+      "name": "return",
+      "time": "00:16",
+      "turn": "Turning left",
+      "order": "0",
+      "actual": "038°",
+      "gyro": "rotate(37.52499999999998)",
+      "speed": "9 kn",
+      "depth": "38 m",
+      "rate": "1×"
+    }
+  ],
+  "samples": [
+    {
+      "time": "00:00",
+      "turn": "",
+      "order": "36",
+      "actual": "036°",
+      "gyro": "rotate(36)",
+      "speed": "9 kn",
+      "depth": "38 m",
+      "rate": "1×"
+    },
+    {
+      "time": "00:00",
+      "turn": "",
+      "order": "72",
+      "actual": "036°",
+      "gyro": "rotate(36)",
+      "speed": "9 kn",
+      "depth": "38 m",
+      "rate": "1×"
+    },
+    {
+      "time": "00:00",
+      "turn": "",
+      "order": "108",
+      "actual": "036°",
+      "gyro": "rotate(36)",
+      "speed": "9 kn",
+      "depth": "38 m",
+      "rate": "1×"
+    },
+    {
+      "time": "00:01",
+      "turn": "Turning right",
+      "order": "108",
+      "actual": "036°",
+      "gyro": "rotate(36.39999999999998)",
+      "speed": "9 kn",
+      "depth": "38 m",
+      "rate": "1×"
+    },
+    {
+      "time": "00:02",
+      "turn": "Turning right",
+      "order": "108",
+      "actual": "037°",
+      "gyro": "rotate(37.19999999999999)",
+      "speed": "9 kn",
+      "depth": "38 m",
+      "rate": "1×"
+    },
+    {
+      "time": "00:03",
+      "turn": "Turning right",
+      "order": "108",
+      "actual": "038°",
+      "gyro": "rotate(38.39999999999998)",
+      "speed": "9 kn",
+      "depth": "38 m",
+      "rate": "1×"
+    },
+    {
+      "time": "00:04",
+      "turn": "Turning right",
+      "order": "108",
+      "actual": "040°",
+      "gyro": "rotate(39.875)",
+      "speed": "9 kn",
+      "depth": "38 m",
+      "rate": "1×"
+    },
+    {
+      "time": "00:05",
+      "turn": "Turning right",
+      "order": "108",
+      "actual": "041°",
+      "gyro": "rotate(41.35000000000002)",
+      "speed": "9 kn",
+      "depth": "38 m",
+      "rate": "1×"
+    },
+    {
+      "time": "00:06",
+      "turn": "Turning right",
+      "order": "108",
+      "actual": "043°",
+      "gyro": "rotate(42.825000000000045)",
+      "speed": "9 kn",
+      "depth": "38 m",
+      "rate": "1×"
+    },
+    {
+      "time": "00:06",
+      "turn": "Turning right",
+      "order": "0",
+      "actual": "043°",
+      "gyro": "rotate(42.825000000000045)",
+      "speed": "9 kn",
+      "depth": "38 m",
+      "rate": "1×"
+    },
+    {
+      "time": "00:07",
+      "turn": "Turning right",
+      "order": "0",
+      "actual": "044°",
+      "gyro": "rotate(43.900000000000034)",
+      "speed": "9 kn",
+      "depth": "38 m",
+      "rate": "1×"
+    },
+    {
+      "time": "00:08",
+      "turn": "Turning right",
+      "order": "0",
+      "actual": "045°",
+      "gyro": "rotate(44.575000000000045)",
+      "speed": "9 kn",
+      "depth": "38 m",
+      "rate": "1×"
+    },
+    {
+      "time": "00:09",
+      "turn": "Turning right",
+      "order": "0",
+      "actual": "045°",
+      "gyro": "rotate(44.85000000000002)",
+      "speed": "9 kn",
+      "depth": "38 m",
+      "rate": "1×"
+    },
+    {
+      "time": "00:10",
+      "turn": "Turning left",
+      "order": "0",
+      "actual": "045°",
+      "gyro": "rotate(44.72500000000002)",
+      "speed": "9 kn",
+      "depth": "38 m",
+      "rate": "1×"
+    },
+    {
+      "time": "00:11",
+      "turn": "Turning left",
+      "order": "0",
+      "actual": "044°",
+      "gyro": "rotate(44.200000000000045)",
+      "speed": "9 kn",
+      "depth": "38 m",
+      "rate": "1×"
+    },
+    {
+      "time": "00:12",
+      "turn": "Turning left",
+      "order": "0",
+      "actual": "043°",
+      "gyro": "rotate(43.275000000000034)",
+      "speed": "9 kn",
+      "depth": "38 m",
+      "rate": "1×"
+    },
+    {
+      "time": "00:13",
+      "turn": "Turning left",
+      "order": "0",
+      "actual": "042°",
+      "gyro": "rotate(41.950000000000045)",
+      "speed": "9 kn",
+      "depth": "38 m",
+      "rate": "1×"
+    },
+    {
+      "time": "00:14",
+      "turn": "Turning left",
+      "order": "0",
+      "actual": "040°",
+      "gyro": "rotate(40.47500000000002)",
+      "speed": "9 kn",
+      "depth": "38 m",
+      "rate": "1×"
+    },
+    {
+      "time": "00:15",
+      "turn": "Turning left",
+      "order": "0",
+      "actual": "039°",
+      "gyro": "rotate(39)",
+      "speed": "9 kn",
+      "depth": "38 m",
+      "rate": "1×"
+    },
+    {
+      "time": "00:16",
+      "turn": "Turning left",
+      "order": "0",
+      "actual": "038°",
+      "gyro": "rotate(37.52499999999998)",
+      "speed": "9 kn",
+      "depth": "38 m",
+      "rate": "1×"
+    }
+  ]
+}

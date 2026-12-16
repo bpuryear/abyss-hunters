@@ -32,7 +32,7 @@ test('expiry opens the return without credit or automatic helm changes',()=>{
   assert.equal(s.result,'loss')
   assert.equal(s.battle.returned,true)
   assert.ok(!s.battle.secured)
-  assert.equal(outcomeLine(s,[reviewFrame(s)]),'Assignment expired at 22:00. Sable returned via East exit at 36:49.')
+  assert.equal(outcomeLine(s,[reviewFrame(s)]),'Assignment expired at 22:00. Sable returned via East exit at 36:50.')
 })
 
 test('the patrol limit is separate from assignment expiry',()=>{

@@ -75,6 +75,7 @@ function panel(d) {
   }
   return `<section class="instrument">
     <div class="dial-head"><label for="${d.key}">${d.title}</label>
+      ${d.key==='heading'?'<span id="helmTurn" role="img" hidden><svg width="18" height="16" viewBox="0 0 18 16" aria-hidden="true"><path d="M2 14V10Q2 5 7 5H15M11 1L15 5L11 9" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>':''}
       ${d.key==='speed'?'<span id="helmDrift" hidden title="Speed over ground with propulsion stopped"></span>':''}
       <span class="actual" id="${d.key}Val"></span><span class="ordered"><span></span></span></div>
     <div class="control-line" id="${d.key}Controls">
@@ -124,6 +125,7 @@ export function mountHelm(container,command){
   const panels=instruments.map(d=>{
     const {key,max}=d, target='target'+d.title
     const input=find('#'+key), root=input.closest('section')
+    const turn=key==='heading'&&find('#helmTurn')
     const [down,up]=root.querySelectorAll('button')
     const actual=find('#'+key+'Val'), requested=root.querySelector('.ordered span')
     input.oninput=()=>command(key,+input.value)
@@ -146,7 +148,18 @@ export function mountHelm(container,command){
         s.battle?.reports166?'Set '+display(d,value)+'\nRepair '+s.repairing+'s':'Locked'
       requested.textContent=blocked?locked:'Set '+display(d,value)+(key==='speed'&&limit.cause?'\n'+limit.cause+' Max '+limit.max:'')
       root.style.setProperty('--reading',Math.min(100,s[key]/max*100)+'%')
-      root.classList.toggle('pending',value!==Math.round(s[key])||blocked)
+      if(turn){
+        turn.hidden=!s.turnRate
+        if(s.turnRate){
+          turn.title=s.turnRate>0?'Turning right':'Turning left'
+          turn.setAttribute('aria-label',turn.title)
+          turn.style.transform=s.turnRate>0?'none':'scaleX(-1)'
+        }
+      }
+      const pending=key==='heading'
+        ?!!s.turnRate||Math.abs((s[target]-s.heading+540)%360-180)>=.5
+        :value!==Math.round(s[key])
+      root.classList.toggle('pending',pending||blocked)
     }
   })
   const pump=find('[data-act=pump]'), bilge=find('#bilge')

@@ -1,4 +1,5 @@
 # Handoff · 15 December 2026
+[Turn response](TURN_HANDLING.md) · The regional helm carries momentum through course changes and shows the current direction of turn.
 [Independent shuttle](SHUTTLE_CHART.md) · Puffin stays selectable on the patrol chart during its own trips and berth stops.
 [Storm exposure](STORM_PREVIEW.md) · Repair and route forecasts include storm damage in patrols with compartment strain.
 [Drift and grounding](DRIFT_STATUS.md) · The corner helm shows residual motion and the chart keeps warnings visible when engines stop.
