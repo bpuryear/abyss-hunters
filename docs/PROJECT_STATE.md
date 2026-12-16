@@ -1,4 +1,5 @@
 # Handoff · 15 December 2026
+[Chart damage](CHART_HULL.md) · Inspect hull lists module penalties. Water readings stay at the helm.
 [Water and recovery](FLOOD_RECOVERY.md) · Flooding now affects speed after the crew seals the leak.
 [Continue battle](CONTINUE_EXIT.md) · The selected exit remains visible while crew work is pending.
 [1944 Gato bridge](GATO.md) · Revised the player silhouette and checked both exterior presets.
